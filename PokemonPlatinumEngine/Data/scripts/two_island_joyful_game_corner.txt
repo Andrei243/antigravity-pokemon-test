@@ -115,6 +115,8 @@ script InfoMan
   speaker "Man"
   say "This game corner's games are played by friends together, over a link. Nobody's linking up these days, though."
   say "Still, the owner keeps the place spotless. He's a good father, and a good host."
+  # No games while the family has its troubles: they are offered once her father says they are running again
+  if var VAR_MAP_SCENE_TWO_ISLAND_JOYFUL_GAME_CORNER < 4 end
   say "So Dot, Finn and Bea fill in for anyone who fancies a game. One's with a skipping rope, one's a race for berries."
   choose "Which game would you like?" "Skipping game" "Berry race" "No thanks"
   if result == 0 goto Rope

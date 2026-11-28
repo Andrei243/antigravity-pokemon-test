@@ -118,6 +118,39 @@ public class LinkRoomGameTests
     }
 
     [Fact]
+    public void TheRopeLiesStillForAMomentAfterAMissSoItIsSeen()
+    {
+        var rope = Rope();
+        while (!rope.Broken) rope.Step(AthlonInput.None);
+        Assert.False(rope.IsDone);
+        int still = 0;
+        while (!rope.IsDone)
+        {
+            rope.Step(new AthlonInput(Tap: true));
+            still++;
+        }
+        Assert.Equal(RopeSkip.MissFrames, still);
+        Assert.Equal(0, rope.Score);
+    }
+
+    [Fact]
+    public void APressDuringTheCountSpendsNoJump()
+    {
+        var screen = new RideScreen();
+        screen.OpenLink(LinkGame.Rope, Joyful, Jumper(), new RideRecords(), TimingAssist.Off, new Random(3));
+        screen.Confirm();
+        for (float t = 0f; t < RideScreen.CountIn - 0.2f; t += 0.1f)
+        {
+            screen.Input = new AthlonInput(Tap: true);
+            screen.Advance(0.1f);
+            Assert.False(screen.Input.Tap);
+        }
+        screen.Advance(0.5f);
+        Assert.True(screen.Rope!.Frames > 0);
+        Assert.Equal(-1, screen.Rope.Jumpers[0].JumpFrame);
+    }
+
+    [Fact]
     public void JumpsAllTogetherScoreMoreAndMoreInARow()
     {
         var rope = Rope();
@@ -334,6 +367,21 @@ public class LinkRoomGameTests
 
     // ------------------------------------------------------------------ the rooms' scripts
 
+    private const string Games = "VAR_MAP_SCENE_TWO_ISLAND_JOYFUL_GAME_CORNER";
+
+    [Fact]
+    public void TwoIslandsManOffersNoGameWhileTheFamilyHasItsTroubles()
+    {
+        foreach (int scene in new[] { 1, 3 })
+        {
+            var host = new HeadlessScriptHost();
+            host.Story.SetVar(Games, scene);
+            Play(host, "two_island_joyful_game_corner.InfoMan");
+            Assert.Empty(host.Asked);
+        }
+        Assert.Single(Play(new HeadlessScriptHost { RidePlace = 0 }, "two_island_joyful_game_corner.InfoMan", 2).Asked);
+    }
+
     private static HeadlessScriptHost Play(HeadlessScriptHost host, string script, params int[] answers)
     {
         foreach (int a in answers) host.Answers.Enqueue(a);
@@ -342,6 +390,8 @@ public class LinkRoomGameTests
         host.Map ??= MapDatabase.Get(found.File.StartsWith("mossdeep", StringComparison.Ordinal) ? "MossdeepCity_GameCorner_1F" : "TwoIsland_JoyfulGameCorner");
         var self = host.Map.Everyone.FirstOrDefault(n => n.Script == script.Split('.')[1]);
         var runner = new ScriptRunner(ScriptLibrary.Default, host);
+        // Two Island's games run once her father has said so (the room's own story)
+        if (found.File.StartsWith("two_island", StringComparison.Ordinal) && host.Story.Var(Games) == 0) host.Story.SetVar(Games, 4);
         runner.Start(found, self);
         runner.RunToEnd();
         Assert.Empty(host.Problems);

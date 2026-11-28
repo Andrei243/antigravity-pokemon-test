@@ -20,6 +20,9 @@ public sealed class RopeSkip : AthlonEvent
     /// <summary>The first turn's frames, the fewest a turn comes down to (one fewer each turn), and the most turns of a run.</summary>
     public const int FirstTurn = 40, QuickestTurn = 18, MostTurns = 100;
 
+    /// <summary>The frames the rope lies still after a miss before the run is over, so the miss is seen.</summary>
+    public const int MissFrames = 36;
+
     /// <summary>The most seconds a run lasts.</summary>
     public const int Seconds = 90;
 
@@ -45,7 +48,7 @@ public sealed class RopeSkip : AthlonEvent
     }
 
     private readonly Jumper[] jumpers = new Jumper[AthlonRun.TeamCount];
-    private int turnStart;
+    private int turnStart, brokenAt;
 
     /// <summary>The help with the player's press (plan 12 · Q24), held to Generous: the score stands on a board.</summary>
     public TimingAssist Assist { get; set; }
@@ -77,7 +80,7 @@ public sealed class RopeSkip : AthlonEvent
     public override int Length => Seconds * FramesPerSecond;
     public override AthleteStat Leans => AthleteStat.Jump;
     public IReadOnlyList<Jumper> Jumpers => jumpers;
-    protected override bool Finished => Broken || Turn >= MostTurns;
+    protected override bool Finished => Broken ? Frames > brokenAt + MissFrames : Turn >= MostTurns;
 
     /// <summary>How many frames a turn takes.</summary>
     public static int PeriodOf(int turn) => Math.Max(QuickestTurn, FirstTurn - turn);
@@ -99,6 +102,7 @@ public sealed class RopeSkip : AthlonEvent
 
     protected override void Play(AthlonInput[] inputs)
     {
+        if (Broken) return;
         for (int t = 0; t < jumpers.Length; t++)
         {
             var j = jumpers[t];
@@ -126,6 +130,7 @@ public sealed class RopeSkip : AthlonEvent
         if (!all)
         {
             Broken = true;
+            brokenAt = Frames;
             Streak = 0;
             return;
         }
@@ -148,7 +153,7 @@ public sealed class RopeSkip : AthlonEvent
     protected override AthlonInput Think(int team, float knack, Random rng)
     {
         var j = jumpers[team];
-        if (j.JumpFrame >= 0) return AthlonInput.None;
+        if (Broken || j.JumpFrame >= 0) return AthlonInput.None;
         if (j.PlanTurn != Turn)
         {
             // Where in its jump it means the rope to pass: the middle, off by more the less well it plays; past the

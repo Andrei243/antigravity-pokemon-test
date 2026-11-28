@@ -40782,21 +40782,9 @@ way -
   Lostelle's Daddy> Please, find Lostelle! She must be somewhere in Berry Forest on Three Island.
 === two_island_joyful_game_corner.InfoMan
 from Man at 4,2 of TwoIsland_JoyfulGameCorner
-way 0
+way -
   Man> This game corner's games are played by friends together, over a link. Nobody's linking up these days, though.
   Man> Still, the owner keeps the place spotless. He's a good father, and a good host.
-  Man> So Dot, Finn and Bea fill in for anyone who fancies a game. One's with a skipping rope, one's a race for berries.
-  Man> Which game would you like?
-  Man> A short run this time. That rope gets quick! Have another go whenever you like.
-  ? Which game would you like? = Skipping game
-  * open Ride
-way 2, from answer 1
-  Man> Any time you like. The rope and the basket aren't going anywhere.
-  ? Which game would you like? = No thanks
-way 1, from answer 1
-  Man> Not many berries in the basket this time. Have another go whenever you like.
-  ? Which game would you like? = Berry race
-  * open Ride
 === two_island_joyful_game_corner.JumpBoard
 from the tile read at 1,1 of TwoIsland_JoyfulGameCorner
 way -

@@ -1577,7 +1577,7 @@ The Blossom Road's stable (`kalos_route_12.RaceStable`) says them.
 | `ride ropebest` / `ride berrybest` | `RESULT` and `{number}` the game's best score. |
 | `ride ropeturns` | `RESULT` and `{number}` the most turns of the rope cleared in one run. |
 
-The two rooms' guides offer them (`two_island_joyful_game_corner.InfoMan`, `mossdeep_city_game_corner_1f.Attendant`), and their record boards read the bests (`JumpBoard`, `BerryBoard`).
+The two rooms' guides offer them (`two_island_joyful_game_corner.InfoMan`, from the room's scene value 4; `mossdeep_city_game_corner_1f.Attendant`), and their record boards read the bests (`JumpBoard`, `BerryBoard`).
 
 ### The film studio
 

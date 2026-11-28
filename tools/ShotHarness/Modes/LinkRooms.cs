@@ -95,6 +95,8 @@ partial class Harness
 
         // ---- The Joyful Game Corner: the board, the offer, the skipping game
         Begin("Kanto");
+        // Lostelle home and the games running again, as her father says once the story there is done
+        game.Story.SetVar("VAR_MAP_SCENE_TWO_ISLAND_JOYFUL_GAME_CORNER", 4);
         At("TwoIsland_JoyfulGameCorner", 1, 2, Direction.Up);
         Frames(30);
         Read("lr01_joyful_board", 1, 2);
@@ -114,12 +116,9 @@ partial class Harness
         Frames(1);
         Shot("lr04_all_together");
         for (int f = 0; f < 3000 && !rope.IsDone && rope.Turns < 24; f++) screen.PlayLink(1, e => e.Autopilot(1f));
-        for (int f = 0; f < 600 && !rope.Broken && !rope.IsDone; f++)
-        {
-            // The last frame is shot before the results come up
-            if (rope.PassFrame == rope.Frames) break;
-            screen.PlayLink(1, _ => AthlonInput.None);
-        }
+        // The player's jump left out: the miss, shot while the rope lies still
+        for (int f = 0; f < 600 && !rope.Broken && !rope.IsDone; f++) screen.PlayLink(1, _ => AthlonInput.None);
+        screen.PlayLink(6, _ => AthlonInput.None);
         Frames(1);
         Shot("lr05_miss");
         screen.PlayLink(int.MaxValue, _ => AthlonInput.None);

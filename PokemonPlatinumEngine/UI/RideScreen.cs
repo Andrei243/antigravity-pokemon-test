@@ -186,7 +186,17 @@ public sealed class RideScreen
         PhaseAge += dt;
         if (Phase != RidePhase.Riding || Event is not { } ride) return;
         float running = PhaseAge - Math.Max(before, CountIn);
-        if (running <= 0f) return;
+        if (running <= 0f)
+        {
+            // A link room's game: nothing pressed during the count is kept for its first frame (the skipping game's one
+            // jump of the turn would be spent long before the rope came round)
+            if (Link != null)
+            {
+                Input = Input with { Tap = false };
+                owedArrows = default;
+            }
+            return;
+        }
         if (ride.Advance(running, Input) > 0) Input = Input with { Tap = false };
         Hear();
         if (ride.IsDone) Finish();
