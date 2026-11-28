@@ -13670,7 +13670,7 @@ Paldea's rule and Kalos's, applied to the two regions that still had none. Where
   alike (`OpenWildField.InTheDraw`).
 - **Eggs of ours as a way.** The species checks count an open zone's rows of ours, as they already did Paldea's, so an Egg
   of one gives its line's first species: Galar's owed list is nine shorter by the report (thirteen names in
-  ), all of them had only after the Hall of Fame. A grid overlay's `ours` is not counted by those
+  `GalarSpeciesTests`), all of them had only after the Hall of Fame. A grid overlay's `ours` is not counted by those
   checks, so Alola's moved nothing.
 - **Not shown on the Pokédex's area page for Galar**, which has no habitats file (as Paldea's rows aren't). Alola's are
   shown, as every grid region's are.
