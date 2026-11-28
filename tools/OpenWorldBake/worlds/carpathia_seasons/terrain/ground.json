@@ -1,0 +1,10 @@
+{
+  "brushes": [
+    // The ridge in the north, climbing to about 28 m along its crest, its slopes long enough to walk up
+    { "kind": "ridge", "name": "the ridge", "points": [[-90, -74], [-20, -66], [20, -66], [90, -74]], "width": 120, "rise": 28 },
+    // A knoll in the south-west
+    { "kind": "dome", "name": "the knoll", "at": [-40, 34], "radius": 16, "rise": 5 },
+    // The pond's basin in the south-east
+    { "kind": "crater", "name": "the pond's basin", "at": [38, 32], "radius": 12, "depth": 2.6, "rim": 0.3 }
+  ]
+}

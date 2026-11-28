@@ -96,6 +96,13 @@ public sealed record OpenSlot(string Species, int MinLevel, int MaxLevel, int We
     public IReadOnlyList<Overworld.FieldWeather>? Weather { get; init; }
 
     /// <summary>
+    /// The seasons the row is met in (plan 46 · CP16, a region's tables by season), or null for every one: a row that
+    /// names some is passed over in any other, and where the region has no season it is met as in spring
+    /// (<see cref="OpenWildField.InSeason"/>).
+    /// </summary>
+    public IReadOnlyList<Core.Season>? Seasons { get; init; }
+
+    /// <summary>
     /// A row of a species of our own (plan 03 · D15 on an open map, plan 34 · PD9): met only once the region's slots of
     /// ours are open (<see cref="OpenWildField.OursOpen"/>, <see cref="Overworld.OursSlots.Open"/>), left out of the zone's
     /// draw before, and met at its own levels, never mapped by the region's.

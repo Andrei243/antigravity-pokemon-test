@@ -69,28 +69,40 @@ internal sealed class OpenFoliage
         for (int i = 0; i < OpenGrass.Looks; i++) grass[i] = new();
     }
 
-    /// <summary>The meshes and materials, made the first time (the window's thread).</summary>
-    public void Ensure(OpenShaders shaders)
+    // The season the trees' and tufts' meshes and the impostors were made for (plan 46 · CP16): null, the open world's own
+    private Core.Season? season;
+
+    /// <summary>The season the trees and tufts are drawn in now (null: the open world's own, no season or spring).</summary>
+    public Core.Season? Season => season;
+
+    /// <summary>
+    /// The meshes and materials, made the first time (the window's thread); and (plan 46 · CP16) the trees' and tufts'
+    /// meshes made again, and the impostors baked again, when the season wanted is another's (spring is no season's).
+    /// </summary>
+    public void Ensure(OpenShaders shaders, Core.Season? wanted = null)
     {
+        if (OpenSeasonLook.IsOwn(wanted)) wanted = null;
+        if (loaded && wanted != season)
+        {
+            foreach (var m in trees) Gpu.Unload(m);
+            foreach (var m in tufts) Gpu.Unload(m);
+            season = wanted;
+            MakeMeshes();
+            if (baked)
+            {
+                Gpu.Unload(atlas);
+                unsafe { Raylib.MemFree(impostor.Maps); }
+                baked = false;
+            }
+        }
         if (loaded) return;
+        season = wanted;
         // The trees' sheet: leaves, needles and bark, smooth at any size, what is cut out cut by its alpha
         sheet = OpenTreeArt.PaintSheet().ToTexture(1, "opentree");
         Raylib.GenTextureMipmaps(ref sheet);
         Raylib.SetTextureWrap(sheet, TextureWrap.Clamp);
         Raylib.SetTextureFilter(sheet, TextureFilter.Trilinear);
-        for (int row = 0; row < Rows; row++)
-        {
-            var b = TreeOf(row);
-            treeTriangles[row] = b.VertexCount / 3;
-            trees[row] = b.Upload("opentree");
-        }
-        for (int v = 0; v < OpenGrass.Looks; v++)
-        {
-            var b = new MeshBuilder();
-            var (root, tip) = OpenGrass.ColoursOf(v % OpenGrass.Variants);
-            OpenTreeArt.Tuft(b, 11 + v * 7, root, tip, flowers: v >= OpenGrass.Variants);
-            tufts[v] = b.Upload("opentree");
-        }
+        MakeMeshes();
         instanced = RenderContext.MaterialFor(shaders.Instanced, SceneTextures.White);
         leaves = RenderContext.MaterialFor(shaders.Instanced, sheet);
         leavesDepth = RenderContext.MaterialFor(shaders.InstancedDepth, sheet);
@@ -98,11 +110,32 @@ internal sealed class OpenFoliage
         loaded = true;
     }
 
-    /// <summary>A tree's shape of a row: the soft pine's or round tree's of the row's seed, standing at the origin.</summary>
-    private static MeshBuilder TreeOf(int row)
+    /// <summary>The trees' shapes and the tufts' in the season's look (the open world's own where there is none).</summary>
+    private void MakeMeshes()
+    {
+        var look = OpenSeasonLook.For(season);
+        for (int row = 0; row < Rows; row++)
+        {
+            var b = TreeOf(row, season);
+            treeTriangles[row] = b.VertexCount / 3;
+            trees[row] = b.Upload("opentree");
+        }
+        for (int v = 0; v < OpenGrass.Looks; v++)
+        {
+            var b = new MeshBuilder();
+            var (root, tip) = look.TuftOf(v % OpenGrass.Variants);
+            // (no flowers in a season without them: the flowered tuft is the plain one)
+            OpenTreeArt.Tuft(b, 11 + v * 7, root, tip, flowers: v >= OpenGrass.Variants && look.Flowers);
+            tufts[v] = b.Upload("opentree");
+        }
+    }
+
+    /// <summary>A tree's shape of a row: the soft pine's or round tree's of the row's seed, standing at the origin, in a season's look.</summary>
+    private static MeshBuilder TreeOf(int row, Core.Season? season = null)
     {
         int variant = row % OpenTree.Variants;
-        return row < OpenTree.Variants ? OpenTreeArt.Pine(variant) : OpenTreeArt.Broadleaf(variant);
+        var look = season == null ? null : OpenSeasonLook.For(season);
+        return row < OpenTree.Variants ? OpenTreeArt.Pine(variant, look) : OpenTreeArt.Broadleaf(variant, look);
     }
 
     /// <summary>
@@ -118,7 +151,7 @@ internal sealed class OpenFoliage
         for (int row = 0; row < Rows; row++)
         {
             var batches = new MeshBatches();
-            batches.For(sheet).Append(TreeOf(row), Matrix4x4.Identity);
+            batches.For(sheet).Append(TreeOf(row, season), Matrix4x4.Identity);
             float top = 0, half = 0;
             foreach (var (_, _, _, b) in batches.All)
             {

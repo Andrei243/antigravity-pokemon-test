@@ -74,6 +74,7 @@ internal sealed class OpenStream
     private readonly List<Task<Prepared>> draining = new();
     private readonly System.Diagnostics.Stopwatch clock = new();
     private OpenMap? map;
+    private Core.Season? season;
     private (int X0, int Z0, int X1, int Z1) bounds;
 
     /// <summary>The map whose chunks these are.</summary>
@@ -99,11 +100,24 @@ internal sealed class OpenStream
     /// <summary>The region's chunks' extent, in chunks (west, north, east, south), once a map is in use.</summary>
     public (int X0, int Z0, int X1, int Z1) Bounds => bounds;
 
-    /// <summary>The map drawn: another lets go of everything of the last.</summary>
-    public void Use(OpenMap? next)
+    /// <summary>The season whose covers the chunks are read with (plan 46 · CP16), null where the map's region has none.</summary>
+    public Core.Season? Season => season;
+
+    /// <summary>
+    /// The map drawn, in a season (null for none): another map lets go of everything of the last, and another season of
+    /// every chunk, which are read again with that season's covers (plan 46 · CP16; a turn of the season is behind a fade).
+    /// </summary>
+    public void Use(OpenMap? next, Core.Season? inSeason = null)
     {
-        if (ReferenceEquals(next, map)) return;
+        if (ReferenceEquals(next, map))
+        {
+            if (inSeason == season) return;
+            Clear();
+            season = inSeason;
+            return;
+        }
         Clear();
+        season = inSeason;
         map = next;
         bounds = (0, 0, -1, -1);
         if (map?.Land is { } land)
@@ -145,7 +159,7 @@ internal sealed class OpenStream
                 if (current == want) { coming.Remove((x, z), out var stale); Drop(stale); continue; }
                 if (coming.TryGetValue((x, z), out var c) && c.Level == want) continue;
                 if (c != null) { coming.Remove((x, z)); Drop(c); }
-                coming[(x, z)] = Begin(land.Folder, x, z, want, bounds);
+                coming[(x, z)] = Begin(land.Folder, x, z, want, bounds, season);
             }
 
         // The uploads: a seen chunk with nothing drawn now must be there now
@@ -200,11 +214,11 @@ internal sealed class OpenStream
     /// <summary>Whether nothing is under way: every chunk at the level it is wanted at.</summary>
     public bool Settled => coming.Count == 0;
 
-    private static Coming Begin(string folder, int x, int z, int level, (int X0, int Z0, int X1, int Z1) bounds) =>
-        new() { Level = level, Pending = Task.Run(() => Prepare(folder, x, z, level, bounds)) };
+    private static Coming Begin(string folder, int x, int z, int level, (int X0, int Z0, int X1, int Z1) bounds, Core.Season? season) =>
+        new() { Level = level, Pending = Task.Run(() => Prepare(folder, x, z, level, bounds, season)) };
 
-    /// <summary>On the worker, giving way: the chunk read from its file, its vertices worked out and packed.</summary>
-    private static Prepared Prepare(string folder, int x, int z, int level, (int X0, int Z0, int X1, int Z1) bounds)
+    /// <summary>On the worker, giving way: the chunk read from its file (with its season's covers where the bake has them), its vertices worked out and packed.</summary>
+    private static Prepared Prepare(string folder, int x, int z, int level, (int X0, int Z0, int X1, int Z1) bounds, Core.Season? season)
     {
         var thread = System.Threading.Thread.CurrentThread;
         var priority = thread.Priority;
@@ -213,6 +227,7 @@ internal sealed class OpenStream
         {
             BakedChunk chunk;
             using (var stream = File.OpenRead(Path.Combine(folder, BakedChunk.FileName(x, z, level)))) chunk = BakedChunk.Read(stream);
+            chunk = BakedSeasonCovers.Apply(folder, chunk, season);
             var (surface, skirts) = OpenTerrainMesh.Of(chunk);
             var water = OpenTerrainMesh.WaterOf(chunk);
             var meshes = new OpenChunkMeshes

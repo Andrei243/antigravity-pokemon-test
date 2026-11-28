@@ -786,13 +786,31 @@ void main()
         Impostor = Gpu.ShaderFrom(ImpostorVertex, ImpostorFragment, "shader");
         foreach (var shader in new[] { Terrain, Water, Scenery, Instanced })
             for (int i = 0; i < OpenCascades.Count; i++) SetInt(shader, $"shadow{i}", OpenCascades.Slots[i]);
-        // The covers' colours, which the ground's program keeps (they never change)
-        var (bases, patches, darks, lights) = OpenGroundArt.Palette();
+        // The covers' colours, which the ground's program keeps (changed only with a season, plan 46 · CP16)
+        coversOf = null;
+        SetCovers(null);
+        Loaded = true;
+    }
+
+    private Core.Season? coversOf;
+    private bool coversSet;
+
+    /// <summary>
+    /// The covers' colours the ground's program keeps, a season's greens where the map has one (plan 46 · CP16; style
+    /// guide, "Seasons in the open world"): handed over only when the season differs from the last handed.
+    /// </summary>
+    public void SetCovers(Core.Season? season)
+    {
+        // (spring is the table's own, as no season is)
+        if (OpenSeasonLook.IsOwn(season)) season = null;
+        if (coversSet && coversOf == season) return;
+        var (bases, patches, darks, lights) = OpenGroundArt.Palette(season);
         SetColours("coverBase", bases);
         SetColours("coverPatch", patches);
         SetColours("coverDark", darks);
         SetColours("coverLight", lights);
-        Loaded = true;
+        coversOf = season;
+        coversSet = true;
     }
 
     public void Unload()
@@ -806,6 +824,7 @@ void main()
         Gpu.Unload(InstancedDepth);
         Gpu.Unload(Impostor);
         Loaded = false;
+        coversSet = false;
     }
 
     private Shader[] Lit => new[] { Terrain, Water, Scenery, Instanced, Impostor };
