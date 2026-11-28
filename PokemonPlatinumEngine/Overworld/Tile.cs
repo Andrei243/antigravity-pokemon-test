@@ -381,7 +381,24 @@ public enum Architecture
     Crossroads,
     // Paldea (plan 34 · PD1): built on the open world's engine at metre scale, a row of the style guide's "Buildings" first
     /// <summary>Whitewashed stucco under terracotta tile roofs with shutters and flower boxes: the villages and the old city of the sunny south-west (Cabo Poco, Los Platos, Mesagoza).</summary>
-    Paldea
+    Paldea,
+
+    // Carpathia (plan 46 · CP17): seven ways of building after Romania's own, each a row of the style guide's "Buildings"
+    // first; the region's places (CP18 on) name them, and the harness's `carpathia` mode shows each
+    /// <summary>Painted plaster, a pastel to a house, under steep terracotta gables whose roofs have eyes: the walled towns of the plateau (after Sibiu, Brașov, Sighișoara).</summary>
+    Plateau,
+    /// <summary>Lime render with the stone showing through, under steep brown-red gables: the village under the castle on its crag (after Bran, Râșnov).</summary>
+    Castle,
+    /// <summary>Dark logs under steep gables of wooden shingles: the wooden north and its needle-spired churches (after Maramureș).</summary>
+    Wooden,
+    /// <summary>White stucco with blue shutters under hips of shingles with deep eaves: the villages round the painted monasteries (after Bucovina).</summary>
+    Monastery,
+    /// <summary>Ornate stucco of three storeys under steep hips of zinc patina: the capital's belle-époque boulevards (after Bucharest).</summary>
+    Capital,
+    /// <summary>Whitewash over a blue dado under hips of reed thatch with deep eaves: the fishermen's houses of the delta.</summary>
+    Delta,
+    /// <summary>White stucco blocks of four storeys with balconies under flat roofs: the resort along the beach (after the Black Sea coast).</summary>
+    Coast
 }
 
 /// <summary>Visual theme for indoor maps; <see cref="None"/> means the map is outdoors.</summary>

@@ -1,0 +1,35 @@
+{
+  // The streets of the architecture lab (plan 46 · CP17): the north street's fronts face south over its square, west to
+  // east the plateau's painted houses, the wooden north's houses and church, the monastery village's house and painted
+  // church, and the capital's blocks; the south street's the delta's houses, the coast's blocks and the castle village's
+  // houses. The markers are where the harness stands the player for each street
+  "markers": [
+    { "name": "north_square", "at": [-30, 0, -30], "yaw": 180 },
+    { "name": "south_square", "at": [-40, 0, 32], "yaw": 180 },
+    { "name": "crag_foot", "at": [44, 0, -14], "yaw": 90 },
+    { "name": "tunnel_west", "at": [46, 0, -18], "yaw": 90 }
+  ],
+  "solids": [
+    { "name": "plateau house one", "min": [-92, -1, -50], "max": [-84, 6, -43], "building": { "kind": "house", "town": "plateau" } },
+    { "name": "plateau house two", "min": [-82, -1, -51], "max": [-72, 7, -43], "building": { "kind": "house", "town": "plateau", "storeys": 2 } },
+    { "name": "plateau house three", "min": [-70, -1, -50], "max": [-62, 6, -43], "building": { "kind": "house", "town": "plateau" } },
+
+    { "name": "wooden house", "min": [-58, -1, -50], "max": [-50, 6, -43], "building": { "kind": "house", "town": "wooden" } },
+    { "name": "the wooden church", "min": [-46, -1, -52], "max": [-32, 9, -43], "building": { "kind": "chapel", "town": "wooden" } },
+
+    { "name": "monastery house", "min": [-28, -1, -50], "max": [-20, 6, -43], "building": { "kind": "house", "town": "monastery" } },
+    { "name": "the painted church", "min": [-16, -1, -54], "max": [2, 11, -43], "building": { "kind": "chapel", "town": "monastery" } },
+
+    { "name": "capital block one", "min": [8, -1, -52], "max": [20, 10, -43], "building": { "kind": "house", "town": "capital" } },
+    { "name": "capital block two", "min": [22, -1, -52], "max": [36, 10, -43], "building": { "kind": "house", "town": "capital" } },
+
+    { "name": "delta house one", "min": [-92, -1, 8], "max": [-84, 5, 15], "building": { "kind": "house", "town": "delta" } },
+    { "name": "delta house two", "min": [-80, -1, 8], "max": [-70, 5, 15], "building": { "kind": "house", "town": "delta" } },
+
+    { "name": "coast block one", "min": [-64, -1, 6], "max": [-50, 12, 15], "building": { "kind": "house", "town": "coast" } },
+    { "name": "coast block two", "min": [-46, -1, 6], "max": [-30, 12, 15], "building": { "kind": "house", "town": "coast" } },
+
+    { "name": "castle village house one", "min": [-24, -1, 8], "max": [-16, 6, 15], "building": { "kind": "house", "town": "castle" } },
+    { "name": "castle village house two", "min": [-12, -1, 8], "max": [-2, 7, 15], "building": { "kind": "house", "town": "castle", "storeys": 2 } }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  // The castle on the crag (plan 46 · CP17): its hall over the cavern, its keep at the courtyard's east side, both on the
+  // crag's top 15 m over the meadow
+  "markers": [
+    { "name": "castle_court", "at": [64, 15, -10], "yaw": 180 }
+  ],
+  "solids": [
+    { "name": "the castle", "min": [57, 13.5, -30], "max": [73, 25, -16], "building": { "kind": "hall", "town": "castle" } },
+    { "name": "the castle's keep", "min": [74, 13.5, -29], "max": [79, 31, -23], "building": { "kind": "tower", "town": "castle" } }
+  ]
+}

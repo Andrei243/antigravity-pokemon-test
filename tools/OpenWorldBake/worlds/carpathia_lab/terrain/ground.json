@@ -1,0 +1,16 @@
+{
+  "brushes": [
+    // The crag in the east: a block of rock 15 m over the meadow with cliffs for sides, the castle on its top
+    { "kind": "plateau", "name": "the crag", "polygon": [[52, -34], [80, -34], [84, -14], [78, -2], [54, -4], [48, -18]], "height": 15, "falloff": 4 },
+    // A gentle rise behind the streets, so the town has a skyline to stand against
+    { "kind": "ridge", "name": "the north rise", "points": [[-96, -62], [0, -60], [40, -62]], "width": 16, "rise": 3 }
+  ],
+  "paint": [
+    // The crag's top round the castle a courtyard of paving (the first paint that holds a vertex wins), its faces bare rock
+    { "cover": "Paving", "polygon": [[55, -32], [79, -32], [79, -8], [55, -8]], "minY": 13 },
+    { "cover": "Rock", "polygon": [[44, -40], [88, -40], [90, 2], [44, 2]], "minY": 1.5 },
+    // The squares before each street
+    { "cover": "Paving", "polygon": [[-94, -40], [40, -40], [40, -32], [-94, -32]] },
+    { "cover": "Paving", "polygon": [[-94, 18], [8, 18], [8, 26], [-94, 26]] }
+  ]
+}

@@ -502,7 +502,14 @@
                   "Hisuian",
                   "Galar",
                   "Crossroads",
-                  "Paldea"
+                  "Paldea",
+                  "Plateau",
+                  "Castle",
+                  "Wooden",
+                  "Monastery",
+                  "Capital",
+                  "Delta",
+                  "Coast"
                 ]
               },
               "storeys": {
