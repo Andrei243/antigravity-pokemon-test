@@ -5220,6 +5220,7 @@
     "Motorcyclist": "Motorcyclist",
     "Musician": "Musician",
     "NoDataM231": "Trainer",
+    "Neighbour": "Neighbour",
     "Nurse": "Nurse",
     "NurseryAide": "Nursery Aide",
     "Pilot": "Pilot",
@@ -8045,6 +8046,50 @@
       "puddle": "Puddle",
       "reeds": "Reeds",
       "pond": "Pond"
+    }
+  },
+  "neighbourLines": {
+    "greet": {
+      "mabry": "I dug this place out with my own two hands. Mine's the only flag in it worth having.",
+      "ottilie": "Oh, a visitor! Mind the cushions. Did you come to admire my flag or to take it?",
+      "cassius": "Good day. A home is only as proud as its flag, and mine is very proud indeed.",
+      "pippa": "Hi! I just moved my things in! You can't have my flag unless you beat me!",
+      "tobin": "This is my secret hideout! Well, it was secret. Want to fight over the flag?",
+      "sunniva": "I keep a window open for the birds, and the flag high where they can see it.",
+      "leander": "Interesting. My calculations say my flag is safe. Shall we test them?",
+      "greta": "I don't hand my flag to just anyone. Show me what your team can do.",
+      "fennick": "Ball up, ball down, and the flag in the middle! Care to catch it?",
+      "wilma_s": "Something's simmering, so let's be quick. You're here for the flag, aren't you?",
+      "ambrose": "Nice of you to drop in. I've been waiting for someone worth this flag.",
+      "isra": "Hah! Training in here all day. A battle for the flag is just what I need!"
+    },
+    "beaten": {
+      "mabry": "Fair and square. Take it, then. I'll sew myself another one.",
+      "ottilie": "How splendid! You've earned it. It will look lovely over your own computer.",
+      "cassius": "Well played. A gentleman pays his debts. The flag is yours.",
+      "pippa": "Aww, no fair! Okay, okay, it's yours. I'll get it back someday!",
+      "tobin": "Whoa, you're strong! Here, a deal's a deal.",
+      "sunniva": "You flew rings around me. The flag goes with you now.",
+      "leander": "Remarkable. My calculations need work. The flag is yours.",
+      "greta": "Sharp battling. You've earned a flag and a bit of my respect.",
+      "fennick": "Ha, you caught it! Take it with a bow.",
+      "wilma_s": "Delicious battle! The flag is yours, and so is a second helping next time.",
+      "ambrose": "You were worth it. Hang it somewhere good.",
+      "isra": "Splendid strength! The flag is yours. I have more training to do."
+    },
+    "again": {
+      "mabry": "You've had my flag for today. Come by tomorrow and try your luck again.",
+      "ottilie": "My flag's gone for today, dear. Stay for a while all the same.",
+      "cassius": "You have my flag already. Allow me until tomorrow to raise a new one.",
+      "pippa": "You already won my flag today! I'm still making the new one.",
+      "tobin": "No flag left today. I hid the spare so well I can't find it.",
+      "sunniva": "The flag has already flown off with you today. Tomorrow there'll be another.",
+      "leander": "Today's experiment is over. Do come back tomorrow for another trial.",
+      "greta": "One flag a day is all I give up. See you tomorrow.",
+      "fennick": "The show's done for today. The flag comes back with the next one.",
+      "wilma_s": "No more flags today. Come by tomorrow, and bring an appetite.",
+      "ambrose": "You've already got it for today. Rest your team and come back tomorrow.",
+      "isra": "My flag is yours for today. Tomorrow I'll be stronger."
     }
   }
 }

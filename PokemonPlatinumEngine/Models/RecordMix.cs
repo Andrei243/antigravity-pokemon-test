@@ -117,8 +117,8 @@ public static class RecordMix
     /// <summary>The most records kept: one for each other game, and at most this many.</summary>
     public const int Most = 8;
 
-    /// <summary>The most decorations a mixed base keeps standing: a base's own most (<see cref="SecretBases.MostOut"/>).</summary>
-    public const int MostStanding = SecretBases.MostOut;
+    /// <summary>The most decorations a mixed base keeps standing: the most a home of any rank holds (<see cref="Neighbours.MostPieces"/>).</summary>
+    public const int MostStanding = Neighbours.MostPieces;
 
     /// <summary>
     /// Mixes with <paramref name="others"/>: each gives its record, replacing what the same game gave before, and the newest

@@ -181,7 +181,7 @@ public static class SecretBases
 
     public static bool HasSpots(string? region) => region != null && RegionsWithSpots.Contains(region, StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>How many decorations may stand in a base at once (Emerald's <c>DECOR_MAX_SECRET_BASE</c>).</summary>
+    /// <summary>How many decorations may stand in a base at once at the home's first rank (Emerald's <c>DECOR_MAX_SECRET_BASE</c>; <see cref="Neighbours.PiecesAt"/>).</summary>
     public const int MostOut = 16;
 
     /// <summary>Whether the decoration PC has room for one more of a decoration's kind.</summary>
@@ -226,7 +226,7 @@ public static class SecretBases
     /// layout (<see cref="SecretBaseSave.Layouts"/>), its pieces back in the PC; the room come to is laid as it was last
     /// left, each piece that is still in the PC and not standing elsewhere. False where the door's room is the home's own.
     /// </summary>
-    public static bool MoveIn(SecretBaseSave home, List<StoredDecoration> store)
+    public static bool MoveIn(SecretBaseSave home, List<StoredDecoration> store, int most = MostOut)
     {
         int to = home.SpotRoom;
         if (to == home.Id || SecretBaseLayouts.Of(to) == null) return false;
@@ -236,7 +236,7 @@ public static class SecretBases
         home.Id = to;
         if (home.Layouts.TryGetValue(to, out var last))
             foreach (var p in last)
-                if (p.Slot >= 0 && p.Slot < store.Count && !store[p.Slot].Out && home.Placed.Count < MostOut)
+                if (p.Slot >= 0 && p.Slot < store.Count && !store[p.Slot].Out && home.Placed.Count < most)
                 {
                     store[p.Slot].Out = true;
                     home.Placed.Add(new PlacedDecoration { Slot = p.Slot, X = p.X, Y = p.Y });
@@ -269,9 +269,9 @@ public static class SecretBases
 
     /// <summary>
     /// The base's room to decorate: the floor and the wall over it inside their bounds, the tiles kept clear, what
-    /// stands there out of the PC, at most <see cref="MostOut"/>, and whether a decoration fits where it hangs.
+    /// stands there out of the PC, at most <paramref name="most"/> (the home's rank's, plan 43 · LF8), and whether a decoration fits where it hangs.
     /// </summary>
-    public static DecorationRoom Room(SecretBaseSave room, IReadOnlyList<StoredDecoration> store, BaseFloor floor)
+    public static DecorationRoom Room(SecretBaseSave room, IReadOnlyList<StoredDecoration> store, BaseFloor floor, int most = MostOut)
     {
         var all = floor.Floor.Concat(floor.Wall).ToList();
         int left = all.Count > 0 ? all.Min(t => t.X) : 0, top = all.Count > 0 ? all.Min(t => t.Y) : 0;
@@ -286,7 +286,7 @@ public static class SecretBases
         return new DecorationRoom
         {
             Left = left, Top = top, Width = right - left + 1, Height = bottom - top + 1,
-            KeptClear = floor.KeptClear.ToList(), Pieces = pieces, Limit = MostOut, Start = floor.Start,
+            KeptClear = floor.KeptClear.ToList(), Pieces = pieces, Limit = most, Start = floor.Start,
             Allows = (piece, x, y) => DecorationDatabase.Get(piece.Kind) is { } d && floor.Fits(d, x, y),
             TileAt = (x, y) => floor.Floor.Contains((x, y)) ? RoomTile.Floor : floor.Wall.Contains((x, y)) ? RoomTile.Wall : RoomTile.Rock
         };

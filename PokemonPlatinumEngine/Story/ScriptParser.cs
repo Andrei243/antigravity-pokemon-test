@@ -1298,6 +1298,10 @@ public static class ScriptParser
                 return new Instruction { Op = Op.Folk, Line = line, Name = folkWord, Other = folkWord == "here" ? r.Text("a café's id") : "" };
             }
 
+            // The neighbours (plan 43 · LF8), said of a neighbour in their home
+            case "neighbour":
+                return new Instruction { Op = Op.Neighbour, Line = line, Name = r.OneOf("greet", "beaten", "again", "taken", "battle", "take") };
+
             case "loop":
             {
                 string loopWord = r.OneOf("go");

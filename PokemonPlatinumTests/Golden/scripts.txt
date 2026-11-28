@@ -17999,6 +17999,13 @@ way -
 === common.LegendariesCaughtBefore
 from a trainer with lines of their own
 way -
+=== common.Neighbour
+from a trainer with lines of their own
+way -
+=== common.NeighbourPC
+from a trainer with lines of their own
+way -
+  > It's your neighbour's PC. Better leave it be!
 === common.NextHint
 from a trainer with lines of their own
 way 0

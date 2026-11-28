@@ -679,7 +679,8 @@
               "NetworkMachine",
               "BaseEntrance",
               "SafariObject",
-              "GiantOlive"
+              "GiantOlive",
+              "HomeFlag"
             ]
           },
           "x": {

@@ -223,7 +223,12 @@ public partial class GameEngine
         // and a secret base's decorations where they were set down, its door aimed at its spot (plan 21 · H10)
         if (SecretBaseLayouts.IsBaseMap(flow.Map.Name)) LayOutSecretBase(flow.Map);
         // and out of one, no friend's base is being visited any more (plan 40 · GE10)
-        else flow.Records.Visiting = null;
+        else
+        {
+            flow.Records.Visiting = null;
+            // nor a neighbour's (plan 43 · LF8)
+            flow.HomeFlags.Visiting = null;
+        }
         // and a bedroom at home with what was set down in it (plan 43 · LF7)
         LayOutBedroom(flow.Map);
         // The pasture's herd is the box shown, laid as the meadow is come to and taken off as it is left (plan 35 · BN5)

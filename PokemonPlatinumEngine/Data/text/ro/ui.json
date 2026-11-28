@@ -5301,6 +5301,7 @@
     "Motorcyclist": "Motociclist",
     "Musician": "Muzician",
     "NoDataM231": "Antrenor",
+    "Neighbour": "Vecin",
     "Nurse": "Asistentă",
     "NurseryAide": "Educatoare",
     "Pilot": "Pilot",
@@ -8394,6 +8395,50 @@
       "puddle": "Băltoacă",
       "reeds": "Trestii",
       "pond": "Iaz"
+    }
+  },
+  "neighbourLines": {
+    "greet": {
+      "mabry": "Am săpat locul ăsta cu mâinile mele. Singurul steag de aici care merită e al meu.",
+      "ottilie": "O, un musafir! Ai grijă la perne. Ai venit să-mi admiri steagul sau să-l iei?",
+      "cassius": "Bună ziua. O casă e atât de mândră cât îi e steagul, iar al meu e foarte mândru.",
+      "pippa": "Salut! Tocmai mi-am adus lucrurile! Nu primești steagul decât dacă mă învingi!",
+      "tobin": "Asta e ascunzătoarea mea secretă! Mă rog, era secretă. Ne batem pentru steag?",
+      "sunniva": "Țin o fereastră deschisă pentru păsări și steagul sus, unde îl pot vedea.",
+      "leander": "Interesant. Calculele mele spun că steagul e în siguranță. Le testăm?",
+      "greta": "Nu-mi dau steagul oricui. Arată-mi ce poate echipa ta.",
+      "fennick": "Mingea sus, mingea jos și steagul la mijloc! Vrei să-l prinzi?",
+      "wilma_s": "Fierbe ceva pe foc, hai repede. Ai venit pentru steag, nu-i așa?",
+      "ambrose": "Drăguț că ai trecut. Așteptam pe cineva demn de steagul ăsta.",
+      "isra": "Ha! Mă antrenez aici toată ziua. O luptă pentru steag e exact ce-mi trebuie!"
+    },
+    "beaten": {
+      "mabry": "Cinstit câștigat. Ia-l, atunci. Îmi cos altul.",
+      "ottilie": "Ce minunat! L-ai meritat. O să arate superb deasupra calculatorului tău.",
+      "cassius": "Bine jucat. Un domn își plătește datoriile. Steagul e al tău.",
+      "pippa": "Aaa, nu-i corect! Bine, bine, e al tău. Într-o zi îl iau înapoi!",
+      "tobin": "Uau, ce puternic ești! Poftim, vorba e vorbă.",
+      "sunniva": "M-ai învârtit pe degete. Steagul pleacă acum cu tine.",
+      "leander": "Remarcabil. Calculele mele mai trebuie lucrate. Steagul e al tău.",
+      "greta": "Luptă iscusită. Ai câștigat un steag și puțin din respectul meu.",
+      "fennick": "Ha, l-ai prins! Ia-l cu o plecăciune.",
+      "wilma_s": "O luptă delicioasă! Steagul e al tău, și data viitoare primești și porție dublă.",
+      "ambrose": "Ai meritat. Agață-l într-un loc bun.",
+      "isra": "Ce forță splendidă! Steagul e al tău. Mai am de antrenat."
+    },
+    "again": {
+      "mabry": "Mi-ai luat deja steagul azi. Treci mâine și încearcă din nou.",
+      "ottilie": "Steagul meu s-a dus pe azi, dragule. Rămâi totuși puțin.",
+      "cassius": "Ai deja steagul meu. Dă-mi răgaz până mâine să ridic altul.",
+      "pippa": "Mi-ai câștigat deja steagul azi! Încă îl fac pe cel nou.",
+      "tobin": "Azi nu mai e niciun steag. Am ascuns rezerva atât de bine că n-o mai găsesc.",
+      "sunniva": "Steagul a zburat deja cu tine azi. Mâine va fi altul.",
+      "leander": "Experimentul de azi s-a încheiat. Revino mâine pentru o nouă probă.",
+      "greta": "Cedez un singur steag pe zi. Pe mâine.",
+      "fennick": "Spectacolul de azi s-a terminat. Steagul revine la următorul.",
+      "wilma_s": "Gata cu steagurile pe azi. Vino mâine și adu-ți pofta de mâncare.",
+      "ambrose": "Pentru azi îl ai deja. Odihnește-ți echipa și revino mâine.",
+      "isra": "Steagul meu e al tău pentru azi. Mâine voi fi mai puternic."
     }
   }
 }

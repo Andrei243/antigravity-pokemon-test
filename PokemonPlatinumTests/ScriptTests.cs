@@ -316,6 +316,12 @@ public class ScriptTests
           folk swap
           folk chat
           folk teach
+          neighbour greet
+          neighbour beaten
+          neighbour again
+          neighbour taken
+          neighbour battle
+          neighbour take
           train open
           train drill
           train reset all

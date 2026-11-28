@@ -1,0 +1,86 @@
+// The neighbours (plan 43 · LF8): other people whose own homes stand at spots across the regions, by the day, all of
+// ours. A home of the player's own must be made before any neighbour is met. "people" are who they may be: a look of
+// characters.json and a room's layout (an index of "layouts", decorations set down by rule). Their lines are ui.json's
+// neighbourLines.greet.<id>, .beaten.<id> and .again.<id>. "kinds" are each kind of spot's lines of species, a stage to a
+// level of the region's own game ("Golbat@22" from level 22); "levels" is the level of a team by the region's Badges
+// (nought to eight) and once its Hall of Fame is entered ("champion"), in the region's own game's levels, which a region
+// crossed into maps (GameEngine.LevelHere). "ranks" are the home's four: the flags taken that reach one and the pieces
+// it lets stand.
+{
+  "people": [
+    { "id": "mabry", "name": "Mabry", "look": "hiker", "layout": 0 },
+    { "id": "ottilie", "name": "Ottilie", "look": "lady", "layout": 1 },
+    { "id": "cassius", "name": "Cassius", "look": "gentleman", "layout": 2 },
+    { "id": "pippa", "name": "Pippa", "look": "lass", "layout": 3 },
+    { "id": "tobin", "name": "Tobin", "look": "youngster", "layout": 4 },
+    { "id": "sunniva", "name": "Sunniva", "look": "bird_keeper", "layout": 5 },
+    { "id": "leander", "name": "Leander", "look": "scientist", "layout": 6 },
+    { "id": "greta", "name": "Greta", "look": "cooltrainer_f", "layout": 7 },
+    { "id": "fennick", "name": "Fennick", "look": "juggler", "layout": 0 },
+    { "id": "wilma_s", "name": "Wilhelmine", "look": "chef", "layout": 2 },
+    { "id": "ambrose", "name": "Ambrose", "look": "cooltrainer_m", "layout": 4 },
+    { "id": "isra", "name": "Isra", "look": "blackbelt", "layout": 6 }
+  ],
+  "layouts": [
+    [ "Small Desk", "Small Chair", "Red Plant", "Ball Poster", "Pikachu Doll" ],
+    [ "Pretty Desk", "Pretty Chair", "Pretty Flowers", "Cute Poster", "Clefairy Doll", "Round Cushion" ],
+    [ "Heavy Desk", "Heavy Chair", "Big Plant", "Sea Poster", "Glass Ornament" ],
+    [ "Pokémon Desk", "Pokémon Chair", "Colorful Plant", "Sky Poster", "Pichu Doll", "Pika Cushion" ],
+    [ "Camp Desk", "Camp Chair", "Red Tent", "Green Poster", "Totodile Doll" ],
+    [ "Brick Desk", "Brick Chair", "Tropical Plant", "Blue Poster", "Swablu Doll", "Water Cushion" ],
+    [ "Comfort Desk", "Comfort Chair", "TV", "Long Poster", "Ditto Doll" ],
+    [ "Hard Desk", "Hard Chair", "Gorgeous Plant", "Red Poster", "Torchic Doll", "Fire Cushion" ]
+  ],
+  "kinds": [
+    {
+      "kind": "RedCave",
+      "lines": [
+        [ "Ponyta", "Rapidash@40" ], [ "Slugma", "Magcargo@38" ], [ "Houndour", "Houndoom@24" ],
+        [ "Numel", "Camerupt@33" ], [ "Geodude", "Graveler@25", "Golem@42" ], [ "Torkoal" ]
+      ]
+    },
+    {
+      "kind": "BrownCave",
+      "lines": [
+        [ "Sandshrew", "Sandslash@22" ], [ "Cubone", "Marowak@28" ], [ "Phanpy", "Donphan@25" ],
+        [ "Trapinch", "Vibrava@35", "Flygon@45" ], [ "Diglett", "Dugtrio@26" ], [ "Onix", "Steelix@40" ]
+      ]
+    },
+    {
+      "kind": "BlueCave",
+      "lines": [
+        [ "Zubat", "Golbat@22", "Crobat@42" ], [ "Wooper", "Quagsire@20" ], [ "Barboach", "Whiscash@30" ],
+        [ "Spheal", "Sealeo@32", "Walrein@44" ], [ "Psyduck", "Golduck@33" ], [ "Snorunt", "Glalie@42" ]
+      ]
+    },
+    {
+      "kind": "YellowCave",
+      "lines": [
+        [ "Magnemite", "Magneton@30" ], [ "Shinx", "Luxio@15", "Luxray@30" ], [ "Electrike", "Manectric@26" ],
+        [ "Nosepass", "Probopass@45" ], [ "Aron", "Lairon@32", "Aggron@42" ], [ "Mareep", "Flaaffy@15", "Ampharos@30" ]
+      ]
+    },
+    {
+      "kind": "Tree",
+      "lines": [
+        [ "Budew", "Roselia@15", "Roserade@36" ], [ "Combee" ], [ "Kricketot", "Kricketune@10" ],
+        [ "Aipom", "Ambipom@32" ], [ "Heracross" ], [ "Seedot", "Nuzleaf@14", "Shiftry@36" ]
+      ]
+    },
+    {
+      "kind": "Shrub",
+      "lines": [
+        [ "Starly", "Staravia@14", "Staraptor@34" ], [ "Buneary", "Lopunny@28" ], [ "Cherubi", "Cherrim@25" ],
+        [ "Oddish", "Gloom@21", "Vileplume@38" ], [ "Zigzagoon", "Linoone@20" ], [ "Skiploom" ]
+      ]
+    }
+  ],
+  "levels": [ 9, 14, 19, 24, 29, 34, 39, 44, 49 ],
+  "champion": 56,
+  "ranks": [
+    { "flags": 0, "pieces": 16 },
+    { "flags": 3, "pieces": 20 },
+    { "flags": 10, "pieces": 24 },
+    { "flags": 25, "pieces": 30 }
+  ]
+}

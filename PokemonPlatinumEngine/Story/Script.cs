@@ -243,6 +243,8 @@ public enum Op
     // The travelling folk (plan 43 · LF9): who sits in the café, and the singer's, the storyteller's, the swapper's,
     // the chatterer's and the word-collector's turns
     Folk,
+    // The neighbours (plan 43 · LF8): their lines, their flag and the battle for it
+    Neighbour,
 }
 
 /// <summary>How two numbers are compared in a condition.</summary>

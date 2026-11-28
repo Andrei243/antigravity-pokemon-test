@@ -3418,6 +3418,7 @@ script SecretBaseSpot
   speaker none
   openbase check
   if result == 4 goto Friend
+  if result == 5 goto Friend
   if result == 2 goto Own
   if result == 3 goto Elsewhere
   if not knows "Secret Power" goto Cannot
@@ -3470,6 +3471,7 @@ label CannotShrub
 script UseSecretPower
   openbase check
   if result == 4 goto Friend
+  if result == 5 goto Neighbour
   if result == 2 goto Own
   if result != 3 goto Make
   ask "You already have a secret base. Move it here? Everything in the old one goes back into your PC."
@@ -3482,6 +3484,9 @@ label Own
   end
 label Friend
   text "A friend's secret base is already here. There's no room to make another."
+  end
+label Neighbour
+  text "A neighbour's home stands here today. There's no room to make another."
   end
 
 # Secret Power at work on a spot: what it opened, and the base made there and gone into (only by a Pokémon that knows it)
@@ -3545,6 +3550,36 @@ script FriendsBasePC
   text "It's your friend's PC. Better leave it be!"
   end
 
+
+# The neighbours (plan 43 · LF8; Models/Neighbours.cs): once the player has a home of their own, other homes stand at
+# spots by the day. The neighbour in theirs greets, and for the flag over their PC they battle; a loss costs nothing,
+# and a flag is won once a day from each. The flags raise the home's rank, which lets more pieces stand in it.
+script Neighbour
+  speaker none
+  neighbour taken
+  if result == 1 goto Again
+  neighbour greet
+  ask "Battle for the flag over their PC?"
+  if no end
+  neighbour battle
+  if result == 0 end
+  neighbour beaten
+  neighbour take
+  text "{player} took the flag! It hangs over the PC in {player}'s own home now."
+  if result >= 2 goto Rank
+  end
+label Rank
+  text "{player}'s home rose to a new rank! It can hold {price} decorations now."
+  end
+label Again
+  neighbour again
+  end
+
+# A neighbour's PC (plan 43 · LF8): theirs, not to be touched
+script NeighbourPC
+  speaker none
+  text "It's your neighbour's PC. Better leave it be!"
+  end
 
 # The computer in the player's bedroom at home, in every region (plan 43 · LF7; Emerald's own room is decorated from
 # its PC): once the decoration PC holds anything, the room is decorated from it, twelve pieces at most, each region's

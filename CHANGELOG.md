@@ -9,6 +9,8 @@ What changes from one release to the next, for players. Every session's close-ou
 
 - The game corners on Two Island and in Mossdeep City now have two games to play, with three players beside you: a skipping game, where your Pokémon jumps a rope that gets quicker and quicker and the score soars when all four jump in time, and a berry race, where a Dodrio catches falling berries with its three heads (your own, or one lent at the counter) and has to leave the rotten ones. A good game wins berries, and the record boards on the walls now show your best.
 
+- Neighbours: once you have a secret base of your own, other people's homes turn up each day at spots in every region (a small green pennant marks the way in). Visit one, and battle the neighbour for the flag over their computer. A loss costs nothing, and each neighbour gives one flag a day. The flags raise your home's rank, letting it hold up to 20, 24 and then 30 decorations, and your rank's flag hangs over your base's computer.
+
 - In a battle between two players, a Pokémon that used Transform (or came in with Imposter), Mimic or Sketch now shows its new moves in the menu, and the PP shown keeps up. Before, the menu kept the old moves and the battle could get stuck.
 
 - The four winter masks are now seen on the Pokémon that wears one in battle: the bear's fur and round ears, the goat's red carved face with its horns and ribbons, the horse's long white face and black mane, and the stag's branched antlers hung with beads, fitted to every kind of body and moving with its head.

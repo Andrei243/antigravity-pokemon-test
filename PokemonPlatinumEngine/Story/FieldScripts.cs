@@ -60,6 +60,10 @@ public static class FieldScripts
     /// <summary>The PC of a friend's secret base, mixed in at the record desk (plan 40 · GE10): it only tells whose it is.</summary>
     public const string FriendsBasePc = "common.FriendsBasePC";
 
+    /// <summary>A neighbour in their home, spoken to, and their PC (plan 43 · LF8).</summary>
+    public const string Neighbour = "common.Neighbour";
+    public const string NeighbourPc = "common.NeighbourPC";
+
     /// <summary>An Escape Rope used from the bag, and the Cycling Road's gate keepers turning back anyone not riding.</summary>
     public const string EscapeRope = "common.EscapeRope";
     public const string CyclistsOnly = "common.CyclistsOnly";

@@ -3181,6 +3181,14 @@
       "text": [
         "Aici e deja baza secretă a unui prieten. Nu mai e loc pentru încă una."
       ]
+    },
+    {
+      "en": [
+        "A neighbour's home stands here today. There's no room to make another."
+      ],
+      "text": [
+        "Aici e azi casa unui vecin. Nu mai e loc pentru încă una."
+      ]
     }
   ],
   "SecretBaseMake": [
@@ -3284,6 +3292,42 @@
       ],
       "text": [
         "E PC-ul prietenului tău. Mai bine nu-l atingi!"
+      ]
+    }
+  ],
+  "Neighbour": [
+    {
+      "en": [
+        "Battle for the flag over their PC?"
+      ],
+      "text": [
+        "Te lupți pentru steagul de deasupra calculatorului?"
+      ]
+    },
+    {
+      "en": [
+        "{player} took the flag! It hangs over the PC in {player}'s own home now."
+      ],
+      "text": [
+        "{player} a luat steagul! Acum atârnă deasupra calculatorului din casa lui {player}."
+      ]
+    },
+    {
+      "en": [
+        "{player}'s home rose to a new rank! It can hold {price} decorations now."
+      ],
+      "text": [
+        "Casa lui {player} a urcat un rang! Acum încap în ea {price} de decorațiuni."
+      ]
+    }
+  ],
+  "NeighbourPC": [
+    {
+      "en": [
+        "It's your neighbour's PC. Better leave it be!"
+      ],
+      "text": [
+        "E calculatorul vecinului tău. Mai bine lasă-l în pace!"
       ]
     }
   ],

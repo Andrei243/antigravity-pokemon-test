@@ -561,7 +561,7 @@ public partial class GameEngine
         flow.FashionCase.Load(null);
         flow.SealCase.Load(null);
         LoadUnderground(null);
-        LoadSecretBase(null, null, null);
+        LoadSecretBase(null, null, null, null);
         flow.Pastimes.Clear();
         flow.Apricorns.Clear();
         flow.SafariObjects.Clear();
@@ -850,7 +850,7 @@ public partial class GameEngine
         if (save.FashionCase == null && save.StoryFlags.Contains(ContestHallVisitedFlag)) flow.FashionCase.Add("Glitter Powder");
         flow.SealCase.Load(save.SealCase);
         LoadUnderground(save.Underground);
-        LoadSecretBase(save.SecretBase, save.Decorations, save.Bedrooms);
+        LoadSecretBase(save.SecretBase, save.Decorations, save.Bedrooms, save.HomeFlags);
         flow.Pastimes.Load(save.Pastimes);
         flow.Apricorns.Load(save.Apricorns);
         flow.SafariObjects.Load(save.SafariObjects);
@@ -1099,6 +1099,7 @@ public partial class GameEngine
             SecretBase = flow.SecretBase,
             Decorations = flow.Decorations.Count > 0 ? flow.Decorations : null,
             Bedrooms = flow.Bedrooms.Count > 0 ? flow.Bedrooms : null,
+            HomeFlags = flow.HomeFlags.ToSave(),
             Pastimes = flow.Pastimes.ToSave(),
             Apricorns = flow.Apricorns.ToSave(),
             SafariObjects = flow.SafariObjects.ToSave(),

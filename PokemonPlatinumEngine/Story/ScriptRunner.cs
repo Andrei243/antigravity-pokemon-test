@@ -406,6 +406,8 @@ public sealed partial class ScriptRunner
         // The cafés' menu and the swapper's offer are questions, the card a screen; the rest is paid, said or counted (plan 43 · LF9)
         Op.Cafe => i.Name is "menu" or "card",
         Op.Folk => i.Name == "swap",
+        // The battle for a neighbour's flag is the player's to fight; the rest is said or counted (plan 43 · LF8)
+        Op.Neighbour => i.Name == "battle",
         // A drill is a screen the player plays; the rest is asked and changed without one (plan 36 · TR2)
         Op.Train => i.Name == "drill" || i.Name is "peak" or "tera" && i.Other != "check",
         // A power is learned or granted without a screen (plan 36 · TR8)
@@ -1634,6 +1636,10 @@ public sealed partial class ScriptRunner
                 break;
             case Op.Folk:
                 FolkCommand(i);
+                break;
+            // The neighbours (plan 43 · LF8)
+            case Op.Neighbour:
+                NeighbourCommand(i);
                 break;
             // The training hall (plan 36 · TR2)
             case Op.Train:
