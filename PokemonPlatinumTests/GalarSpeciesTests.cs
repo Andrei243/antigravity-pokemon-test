@@ -38,7 +38,7 @@ public class GalarSpeciesTests
         "Gourgeist", "Raichu",  "Vaporeon", "Jolteon",
            "Leafeon", "Glaceon",  "Flapple",
         "Appletun", "Espurr", "Meowstic", "Swirlix", "Slurpuff",  "Aromatisse", "Dewpider",
-        "Araquanid", "Wynaut", "Wobbuffet", "Chinchou", "Lanturn",         "Scraggy", "Scrafty", "Shuckle", "Barboach", "Whiscash",         "Cursola",
+        "Araquanid", "Wynaut", "Wobbuffet", "Chinchou", "Lanturn",         "Scraggy", "Scrafty", "Shuckle", "Barboach", "Whiscash",
         "Salandit", "Salazzle", "Bonsly", "Sudowoodo", "Cleffa",
         "Clefairy", "Clefable", "Togepi", "Togetic", "Togekiss",
         "Whimsicott", "Gothita", "Gothorita", "Gothitelle", "Solosis",
@@ -48,7 +48,7 @@ public class GalarSpeciesTests
         "Frillish", "Jellicent", 
             
         "Heliolisk", "Hawlucha",   
-        "Runerigus", "Honedge", "Doublade", "Aegislash", 
+        "Honedge", "Doublade", "Aegislash", 
         "Sinistea", "Polteageist", "Trevenant", "Oranguru",
         "Passimian", "Falinks", "Drampa", "Turtonator",
         "Mantyke", "Mantine", 

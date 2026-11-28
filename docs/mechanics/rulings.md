@@ -13744,4 +13744,6 @@ Paldea's rule and Kalos's, applied to the two regions that still had none. Where
   grazed the cap's flank and stopped short of it, but the near plane's corner was inside the rock. Four more rays beside
   the arm, parallel to it and as far out as the near plane's corners (`OrbitCamera.CornerReach`, `CornerRise`), hold
   the arm in short of what any of them meets. Every open region's camera does this now.
-
+- **Runerigus is counted** by the species check: `SpeciesSources` keeps the forms it has by name and follows a form's own
+  evolution where that form is had and the place it asks for is (a Galarian Yamask that takes its hits by the Stone Arch,
+  `evolutionSites`), which counts Galarian Corsola's Cursola as well. Every region's check was run; Galar's alone moved.
