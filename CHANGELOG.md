@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- The pinball table ends on a card with your score, the coins you won and a new best; the Uriași', Spiriduș' and Solomonar's tales show more clearly over the battlefield; caps' peaks sit on the cap; and the reserve's arranging plan tells Pebbles from Puddle.
 - Hisui: once you have joined the Survey Corps, Professor Laventon sends you on to the Crimson Mirelands, a red marsh of mud and long grass with Pokémon of its own and a second camp. The gate's guards take you to either place, and each camp's warden takes you back to the village or across to the other camp. The camps now have tents and a fire.
 - In Hisui's wild places the shoulder buttons change what is in your hand: any of your Poké Balls, or your first Pokémon, which you send at a wild one to battle it. A throw now aims at a Pokémon a little off to one side too, not only straight ahead.
 - Hisui has songs of its own, for the village, the Fieldlands, the Mirelands and the camps, and its Town Map shows the village, the Fieldlands and the Mirelands together. A Pokémon from Hisui is shown coming out of a Strange Ball everywhere else.
