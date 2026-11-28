@@ -8168,6 +8168,9 @@
       "kalos_cyllage_cliffs": "Stâncile din Cyllage"
     }
   },
+  "kitCrossing": {
+    "into": "Spre {region}"
+  },
   "hearts": {
     "refused": "Inima lui {pokemon} e încuiată. Nu merge până nu i se deschide inima.",
     "opened": "Inima lui {pokemon} s-a deschis!",

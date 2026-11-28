@@ -57,6 +57,8 @@ public partial class GameEngine
                 pressed |= Bit(GameAction.Confirm);
                 clickHeld = true;
             }
+            // A click on the field's ground walks there, in a region that moves in eight ways or freely (plan 30 · FM11)
+            if (frame.Click && target == null && onThePicture) ClickOnTheField(frame.At);
             if (frame.RightClick) pressed |= Bit(RightClickAction());
             if (frame.Wheel > 0f) pressed |= Bit(GameAction.Up);
             else if (frame.Wheel < 0f) pressed |= Bit(GameAction.Down);

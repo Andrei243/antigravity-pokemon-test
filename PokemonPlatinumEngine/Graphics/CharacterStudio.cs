@@ -19,14 +19,16 @@ internal static class CharacterStudio
     /// <paramref name="lookY"/> (both times the character's scale). Call outside any other texture mode.
     /// </summary>
     public static void Render(RenderContext context, string npcType, RenderTexture2D target, CharacterPose pose, float yaw = 0f,
-        float viewHeight = 1.9f, float lookY = 0.8f)
+        float viewHeight = 1.9f, float lookY = 0.8f, (Color Color, float Amount)? flash = null, bool worldUnits = false)
     {
         context.EnsureLoaded();
         var rig = CharacterModels.Get(npcType, context.Shaders);
         var shaders = context.Shaders;
-        var look = new Vector3(0, lookY * rig.Scale, 0);
+        // In world units (plan 30, the crossing between kits): two bodies of different kits framed alike, so their heights compare
+        float scale = worldUnits ? 1f : rig.Scale;
+        var look = new Vector3(0, lookY * scale, 0);
         float pitch = 8f * MathF.PI / 180f;
-        var camera = new Camera3D(look + new Vector3(0, MathF.Sin(pitch), MathF.Cos(pitch)) * 6f, look, Vector3.UnitY, viewHeight * rig.Scale, CameraProjection.Orthographic);
+        var camera = new Camera3D(look + new Vector3(0, MathF.Sin(pitch), MathF.Cos(pitch)) * 6f, look, Vector3.UnitY, viewHeight * scale, CameraProjection.Orthographic);
 
         Raylib.BeginTextureMode(target);
         Raylib.ClearBackground(new Color(0, 0, 0, 0));
@@ -35,9 +37,12 @@ internal static class CharacterStudio
         shaders.SetLighting(Matrix4x4.Identity, Light, camera.Position, 1f);
         shaders.SetCharacterStyle(shadowStrength: 0f, rimStrength: 0.3f);
         shaders.SetStudio();
+        // A body gone white for a change (plan 30: the crossing between kits), by the characters' own flash
+        if (flash is { } f) shaders.SetFlash(f.Color, f.Amount);
         Rlgl.DisableBackfaceCulling();
         var root = Matrix4x4.CreateRotationY(yaw);
         CharacterRenderer.Draw(context, rig, pose, root, CharacterPass.Color);
+        if (flash != null) shaders.SetFlash(default, 0f);
         CharacterRenderer.Draw(context, rig, pose, root, CharacterPass.Outline);
         Rlgl.EnableBackfaceCulling();
         Raylib.EndMode3D();
