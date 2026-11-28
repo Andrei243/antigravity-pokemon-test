@@ -43,6 +43,9 @@ public sealed class KitCrossingScreen
     /// <summary>How white a body goes at the height of the change, by the characters' flash.</summary>
     public const float FullWhite = 0.9f;
 
+    /// <summary>How far the new body stands turned off the eye from the reveal on (w117: dead in front a grown figure read flat).</summary>
+    public const float NewYaw = 0.3f;
+
     /// <summary>The figure's picture: how many tiles of the field it is tall, and the height its middle stands at.</summary>
     public const float ViewTiles = 2.2f, MiddleTiles = 1.0f;
 
@@ -152,9 +155,9 @@ public sealed class KitCrossingScreen
             KitCrossingPhase.Gather => new(false, FullWhite * Smooth(t / GatherTime), Smooth(t / GatherTime), 0.12f + 0.3f * Smooth(t / GatherTime), 0f, 0f, false),
             KitCrossingPhase.Change => new(Core.Accessibility.ReduceFlashes ? t >= ChangeTime / 2f : NewAt(t), FullWhite, 0.85f + 0.15f * MathF.Sin(t * MathF.PI * 2f), 0.42f, 0f, 0f, false),
             KitCrossingPhase.Reveal => new(true, FullWhite * (1f - Smooth(t / RevealTime)), 1f - Smooth(t / RevealTime),
-                0.42f + 0.35f * MathF.Sin(Math.Clamp(t / RevealTime, 0f, 1f) * MathF.PI), 0f, 0f, false),
-            KitCrossingPhase.Settle => new(true, 0f, 0f, 0.38f, 0f, Smooth(t / 0.5f), true),
-            _ => new(true, 0f, 0f, 0.38f, 0f, 1f, false)
+                0.42f + 0.35f * MathF.Sin(Math.Clamp(t / RevealTime, 0f, 1f) * MathF.PI), NewYaw, 0f, false),
+            KitCrossingPhase.Settle => new(true, 0f, 0f, 0.38f, NewYaw, Smooth(t / 0.5f), true),
+            _ => new(true, 0f, 0f, 0.38f, NewYaw, 1f, false)
         };
     }
 

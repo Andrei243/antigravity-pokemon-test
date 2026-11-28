@@ -228,6 +228,7 @@ internal static partial class CharacterModels
             // A bare arm is the skin's; a swimsuit leaves it bare, and under a sleeve it is the wearer's own arm
             GrownArm(m, f, side, skin, skin, skin, upperSlim, foreSlim);
             GrownLeg(m, f, side, dress.BareShins ? skin : s.Bottom, skin);
+            if (dress.BareShins && !dress.BareThighs) GrownShortsLeg(m, f, side, s.Bottom, skin);
             GrownFoot(m, f, side, s.Shoes, s.Sole ?? Shade(s.Shoes, 0.62f), collar: dress.BareShins);
         }
         GrownSeat(m, f, s.Bottom, skin);
@@ -463,6 +464,30 @@ internal static partial class CharacterModels
             leg, shinB, 0.015f * sz, mat, AlignY(ankle - knee));
     }
 
+    /// <summary>How far down the thigh shorts reach, from the hip joint to the knee (style guide, "Grown characters", "The body under the clothes").</summary>
+    public const float GrownShortsHem = 0.6f;
+
+    /// <summary>
+    /// A leg of a pair of shorts (style guide, "Grown characters", "The body under the clothes"; w117): cloth of its own
+    /// round the thigh on its bone, as wide as the thigh's top and set outward so its inner side is the thigh's own at the
+    /// hem, so the outline never meets the other leg's.
+    /// </summary>
+    private static void GrownShortsLeg(SdfModel m, GrownFrame f, float side, Color bottom, Color skin)
+    {
+        float g = f.Girth, sz = f.Size;
+        int thighB = side > 0f ? HumanBones.ThighL : HumanBones.ThighR;
+        var hip = Side(f.LegTop, side);
+        var knee = Side(f.Knee, side);
+        var top = Vector3.Lerp(hip, knee, 0.22f);
+        var hem = Vector3.Lerp(hip, knee, GrownShortsHem);
+        // A straight leg as wide as the thigh's top, cut flat at the hem, so the cuff stands off the thigh below; set out
+        // so its inner side runs no nearer the other leg than the thigh's at the hem (fuller there, the two legs' outlines
+        // met in a run and tore)
+        float r = (0.074f + (0.046f - 0.074f) * 0.22f) * g, atHem = (0.074f + (0.046f - 0.074f) * GrownShortsHem) * g;
+        var middle = (top + hem) / 2f + new Vector3(side * (r - atHem), 0, 0.004f * g);
+        m.Cylinder(middle, r, Vector3.Distance(top, hem) / 2f, 0.006f * sz, bottom, thighB, 0.01f * sz, SurfaceOf(bottom, skin), AlignY(Vector3.Normalize(hem - top)));
+    }
+
     /// <summary>
     /// The seat (style guide, "Grown characters"): a piece of the pelvis between the tops of the thighs, on the hips'
     /// bone, made after both legs so the crotch moves with the pelvis and never with both thighs at once (it stretched
@@ -539,10 +564,11 @@ internal static partial class CharacterModels
             var ankle = Side(f.Ankle, side);
             if (dress.BareShins && !dress.BareThighs)
             {
-                // Shorts end at mid-thigh (a skirt is the clothes' own, over bare legs)
+                // Shorts end 0.6 down the thigh with a cuff a shade darker (a skirt is the clothes' own, over bare legs)
                 var along = Vector3.Normalize(knee - hip);
-                var hem = Vector3.Lerp(hip, knee, 0.5f);
+                var hem = Vector3.Lerp(hip, knee, GrownShortsHem);
                 PaintBox(m, hem - along * 0.2f, new Vector3(0.12f, 0.2f, 0.12f), AlignY(along), s.Bottom, Cloth, thighB, HumanBones.Hips);
+                PaintBox(m, hem - along * (0.009f * sz), new Vector3(0.12f, 0.009f * sz, 0.12f), AlignY(along), Shade(s.Bottom, 0.72f), Cloth, thighB);
             }
             if (!dress.BareShins)
             {
