@@ -39,12 +39,6 @@ partial class Harness
                 System.Threading.Thread.Sleep(5);
             }
             Frames(90);
-            foreach (var (look, _) in game.AlbumBustsInView.Distinct())
-            {
-                var ready = CharacterModels.TryGet(look, game.RenderContext.Shaders);
-                Console.WriteLine($"  look {look}: rig {ready?.Kind.ToString() ?? "not ready"}");
-                if (ready == null) try { CharacterModels.Get(look, game.RenderContext.Shaders); Console.WriteLine("  PROBE got it"); } catch (Exception ex) { Console.WriteLine("  PROBE " + ex); }
-            }
             Console.WriteLine($"  busts: {game.AlbumBustsRendered} of {game.AlbumBustsInView.Count} rendered ({string.Join(", ", game.AlbumBustsInView.Select(b => b.Look + (b.Large ? " large" : "")))})");
         }
 
