@@ -699,16 +699,19 @@ public class GalarTests
     [Fact]
     public void TheBayStopsAWalkerAtItsEdgeAndTheBikesKitTakesThemOver()
     {
-        // Plan 33 · GL5's done-when: Route 9's bay is crossed with the grant the mechanic's kit gives, and a walker without it
-        // stops at the water's edge (a swim of the player's own until the Rotom Bike has an engine)
+        // Plan 33 · GL5's done-when, with the Rotom Bike (rulings, "The Rotom Bike"): Route 9's bay is crossed on the bike
+        // with the kit the mechanic fits; on foot, kit or none, the walker stops at the water's edge, and so does the bike
+        // without the kit (the swim is the bike's alone in Galar)
         var map = Open.Value;
-        foreach (bool kit in new[] { false, true })
+        foreach (var (kit, cycling, crosses) in new[] { (false, false, false), (true, false, false), (false, true, false), (true, true, true) })
         {
             var story = new StoryState();
             if (kit) story.Set(OpenGrants.BikeWaterFlag);
             OpenPos start;
             lock (OpenRegions.Reading) start = OpenPos.FromMetres(34, map.Ground.Footing(34, -1470, 30, 10, walkableOnly: true)!.Value.Y, -1470);
             var field = new OpenField(map, start, 270) { Grants = OpenGrants.Of(story) };
+            field.Player.SwimOnTheBikeOnly = true;
+            if (cycling) field.Player.Body.GetOnTheBike();
             bool stopped = false;
             lock (OpenRegions.Reading)
                 for (int i = 0; i < 40000 && field.Player.Pos.MetresX > -78; i++)
@@ -716,10 +719,10 @@ public class GalarTests
                     field.Player.Step(field.Map, new OpenInput(-1, 0, Run: true), field.Grants);
                     stopped |= field.Player.Body.StoppedAtWater;
                 }
-            if (kit) Assert.True(field.Player.Pos.MetresX <= -78, $"the kit took the player only to x {field.Player.Pos.MetresX:0.0}");
+            if (crosses) Assert.True(field.Player.Pos.MetresX <= -78, $"the bike with its kit took the player only to x {field.Player.Pos.MetresX:0.0}");
             else
             {
-                Assert.True(stopped, "a walker without the kit never met the water's edge");
+                Assert.True(stopped, $"kit {kit}, on the bike {cycling}: never met the water's edge");
                 Assert.InRange(field.Player.Pos.MetresX, 8, 30);
             }
         }

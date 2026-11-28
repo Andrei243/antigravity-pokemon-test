@@ -84,6 +84,8 @@ public partial class GameEngine
             double moved = Math.Sqrt(dx * dx + dz * dz);
             speed = moved / dt;
             openWalked += moved;
+            // The bike's wheels and crank turn by the distance ridden on land (style guide, "The Rotom Bike")
+            if (open.Player.Body.Cycling && open.Player.Body.Stance != OpenStance.Swimming) openBikeRidden += moved;
         }
         openLastFeet = feet;
         // Over the mount while it is ridden (plan 30 · FM13): nothing of it reaches the camera on foot
@@ -147,13 +149,50 @@ public partial class GameEngine
         var figures = GatherOpenFigures(open);
         // The mount and the rider on it (plan 30 · FM13): nothing of it on foot once a dismount is over
         var (mount, riderRoot) = OpenMountNow(open, drawn, yaw, ref pose);
+        // The Rotom Bike and its rider (style guide, "The Rotom Bike"): nothing on foot
+        OpenBikeDraw? bike = null;
+        if (body.Cycling && mount == null) (bike, riderRoot) = OpenBikeNow(open, drawn, yaw, ref pose, riderRoot);
         // A script's zoom (`camera zoom`) is the grid's rig's, which runs beside the orbit camera: its lens, not its arm;
         // riding widens it by the mount's share (nothing of it on foot)
         return new OpenScene(open.Map, V(feet), yaw, pose, OpenPlayerLook,
             V(eye), V(target), GameClock.Hour, OpenWeatherHere(open), (float)openUnderRock.Share, FrameClock.Now,
             body.Stance == OpenStance.Swimming, (float)openCamera.RideLens(OrbitCamera.LensFor(world.Camera.Lens)), figures, OpenWalkersOf(open, figures),
-            mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share);
+            mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, bike);
     }
+
+    // The distance the bike has been ridden on land, which turns its wheels and its crank
+    private double openBikeRidden;
+
+    /// <summary>
+    /// The bike's frame and its rider on it (style guide, "The Rotom Bike"): the rider's pose made a Bicycle rider's,
+    /// their root raised so their crank is the bike's, the saddle under their hips, and on deep water both raised so the
+    /// kit's floats ride the surface. Null and the root it was given until the bike and the rider's rig are made, and in
+    /// a headless game.
+    /// </summary>
+    private (OpenBikeDraw? Bike, Matrix4x4? RiderRoot) OpenBikeNow(OpenField open, Vector3 feet, float yaw, ref CharacterPose pose, Matrix4x4? root)
+    {
+        if (IsHeadless) return (null, root);
+        if (RotomBikeArt.TryGet() is not { } model) return (null, root);
+        if (CharacterModels.TryGet(OpenPlayerLook, renderContext.Shaders) is not { } rig) return (null, root);
+        var body = open.Player.Body;
+        bool swimming = body.Stance == OpenStance.Swimming;
+        pose.Riding = Riding.Bicycle;
+        pose.Running = false;
+        pose.RunBlend = 0f;
+        pose.Walk = swimming ? 0f : (float)(openBikeRidden / RotomBikeArt.CrankStride % 1.0);
+        pose.WalkBlend = swimming ? 0f : pose.WalkBlend;
+        var crank = GrownAnimation.BicycleCrankOf(rig.Skeleton) * rig.Scale;
+        var seat = GrownAnimation.BicycleSeatOf(rig.Skeleton) * rig.Scale;
+        // The rider moved so their crank is the bike's; the saddle under their hips, in the bike's own space
+        var shift = RotomBikeArt.Crank - crank;
+        float lift = swimming ? (float)OpenBody.SwimDepth - RotomBikeArt.FloatDraught - (RotomBikeArt.WheelRadius - RotomBikeArt.FloatsUnderAxle) : 0f;
+        var draw = RotomBikeArt.Place(model, feet, yaw, lift, openBikeRidden, seat + shift, flow.Story.Has(OpenGrants.BikeWaterFlag));
+        var riderRoot = Matrix4x4.CreateTranslation(shift) * draw.Root;
+        openBikeTold = $"the bike: lift {lift:0.00} m, the rider's crank {crank.Y:0.000} m up and {crank.Z:0.000} m ahead moved by ({shift.Y:0.000}, {shift.Z:0.000}), the saddle {(seat + shift).Y:0.000} m up, the kit {(draw.Kit ? "on" : "off")}, ridden {openBikeRidden:0.0} m";
+        return (draw, riderRoot);
+    }
+
+    private string? openBikeTold;
 
     // ------------------------------------------------------------------ the dens' beams (plan 33 · GL3)
 

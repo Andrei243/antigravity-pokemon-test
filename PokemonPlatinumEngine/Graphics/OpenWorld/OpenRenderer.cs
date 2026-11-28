@@ -17,7 +17,7 @@ internal sealed record OpenScene(
     bool Swimming = false, float Lens = (float)OrbitCamera.LensDegrees,
     IReadOnlyList<OpenFigure>? Figures = null, IReadOnlyList<Vector3>? Walkers = null,
     OpenMountDraw? Mount = null, Matrix4x4? RiderRoot = null, IReadOnlyList<DenBeam>? Beams = null,
-    string? Mood = null, float MoodShare = 0f);
+    string? Mood = null, float MoodShare = 0f, OpenBikeDraw? Bike = null);
 
 /// <summary>
 /// The mount as a frame draws it (plan 30 · FM13; style guide, "Open world", "The mount"): its ride form's model, its
@@ -242,6 +242,8 @@ internal sealed class OpenRenderer
         }
         DrawMount(scene, CharacterPass.Color);
         DrawMount(scene, CharacterPass.Outline);
+        DrawBike(scene, CharacterPass.Color);
+        DrawBike(scene, CharacterPass.Outline);
         figureDraw.DrawLive(context, CharacterPass.Color, scene.Time);
         figureDraw.DrawLive(context, CharacterPass.Outline, scene.Time);
         FrameProfiler.Lap(FrameSection.Characters);
@@ -386,6 +388,7 @@ internal sealed class OpenRenderer
             ShadowTriangles[i] += foliage.DrawDepth((min, max) => InLightBox(min, max, lightCentre, right, up, forward, radius, back));
             if (rigModel != null && i < 2) CharacterRenderer.Draw(context, rigModel, scene.Pose, root, CharacterPass.Depth);
             if (i < 2) DrawMount(scene, CharacterPass.Depth);
+            if (i < 2) DrawBike(scene, CharacterPass.Depth);
             if (i < 2) figureDraw.DrawLive(context, CharacterPass.Depth, scene.Time, centre, radius);
             Rlgl.EnableBackfaceCulling();
             Raylib.EndMode3D();
@@ -423,6 +426,17 @@ internal sealed class OpenRenderer
         if (flash) context.Shaders.SetFlash(Color.White, Core.Accessibility.Flash(Math.Clamp(mount.Flash, 0f, 1f)));
         PokemonRenderer.Draw(context, mount.Model, mount.Pose, mount.Root, pass);
         if (flash) context.Shaders.SetFlash(default, 0f);
+    }
+
+    /// <summary>Whether the last frame drew the Rotom Bike.</summary>
+    public bool BikeDrawn { get; private set; }
+
+    /// <summary>The Rotom Bike in a pass (style guide, "The Rotom Bike").</summary>
+    private void DrawBike(OpenScene scene, CharacterPass pass)
+    {
+        if (pass == CharacterPass.Color) BikeDrawn = scene.Bike != null;
+        if (scene.Bike is not { } bike) return;
+        RotomBikeArt.Draw(context, bike, pass);
     }
 
     // ------------------------------------------------------------------ the mirror
@@ -463,12 +477,13 @@ internal sealed class OpenRenderer
         buildings.Draw();
         foliage.Draw();
         // A rider stands over the water even while the mount swims (plan 30 · FM13): the clip plane takes what is under it
-        if (rigModel != null && (!scene.Swimming || scene.Mount != null))
+        if (rigModel != null && (!scene.Swimming || scene.Mount != null || scene.Bike != null))
         {
             CharacterRenderer.Draw(context, rigModel, scene.Pose, root, CharacterPass.Color);
             CharacterRenderer.Draw(context, rigModel, scene.Pose, root, CharacterPass.Outline);
         }
         DrawMount(scene, CharacterPass.Color);
+        DrawBike(scene, CharacterPass.Color);
         figureDraw.DrawLive(context, CharacterPass.Color, scene.Time);
         shaders.SetMirrorClip(false, 0f);
         Raylib.EndMode3D();

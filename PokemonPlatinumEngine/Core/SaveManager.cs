@@ -31,8 +31,12 @@ public sealed class SavedOpenPlace
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public bool? Mounted { get; set; }
 
-    public static SavedOpenPlace From(OpenWorld.OpenPlace place, bool mounted = false) =>
-        new() { Map = place.Map, X = place.Pos.X, Y = place.Pos.Y, Z = place.Pos.Z, Yaw = place.Yaw, Mounted = mounted ? true : null };
+    /// <summary>Whether the player rode the Rotom Bike there (rulings, "The Rotom Bike"): true, or absent on foot, so no older save differs.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Cycling { get; set; }
+
+    public static SavedOpenPlace From(OpenWorld.OpenPlace place, bool mounted = false, bool cycling = false) =>
+        new() { Map = place.Map, X = place.Pos.X, Y = place.Pos.Y, Z = place.Pos.Z, Yaw = place.Yaw, Mounted = mounted ? true : null, Cycling = cycling ? true : null };
 
     /// <summary>The place as the field takes it (a yaw out of range brought into a turn).</summary>
     public OpenWorld.OpenPlace ToPlace() => new(Map, new OpenWorld.OpenPos(X, Y, Z), Yaw);
