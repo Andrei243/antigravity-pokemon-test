@@ -1,6 +1,6 @@
 # Plan 46 · CP18: the map's sketch, the towns' names and the first town, for the user's judgement
 
-Written 2026-11-28 for decision 16 of [plan 46](../46-carpathia.md): *the user judges the sketch, the first town and the names before the rest is built*. **Nothing here is built and everything is a proposal.** It follows [the chapters](CP-story-chapters.md) (scene ids such as P1 and II-2 are theirs) and does not restate them.
+Written 2026-11-28 for decision 16 of [plan 46](../46-carpathia.md): *the user judges the sketch, the first town and the names before the rest is built*. **The user approved it on 2026-11-28** (the answers are at the end); nothing here is built yet, and "proposal" below means what was put to the user. It follows [the chapters](CP-story-chapters.md) (scene ids such as P1 and II-2 are theirs) and does not restate them.
 
 **What "the first town" means here.** It is the player's **home village** on the southern plain, on the river's terrace, where the opening's P1 to P4 happen. The walled plateau town where Doina has her lab (P5) and Ilie's observatory on the first pass (P6) are CP18's other two places. They are on the region map only, and their plans come once the village is agreed.
 

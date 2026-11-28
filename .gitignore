@@ -59,6 +59,8 @@ overrides/
 /voice/*
 !/voice/en/
 !/voice/ro/
+# A pack's takes are Ogg; WAV takes (from before 2026-11-25, or written with --wav) never go into git
+/voice/**/*.wav
 # The voice engine chosen by plan 26's trials: its own folder and settings on the user's machine, never in git
 /tools/VoiceGen/engine.json
 /tools/VoiceGen/env/

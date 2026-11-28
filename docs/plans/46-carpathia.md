@@ -272,7 +272,7 @@ Three tracks. **Species and type** (CP1 to CP10) may start beside the waves now 
 - The style guide's rows, then the seven styles in the building kit, and the castle on a crag over a carve.
 
 ### CP18 · Carpathia's file and the first town (1 session; H, U)
-- The map's sketch, names, professor, rival and villain team agreed with the user (the proposal for the user's judgement: [CP18-map-and-first-town.md](decisions/CP18-map-and-first-town.md), 2026-11-28); the region's file, the link from Paldea, `--region Carpathia`, the player's home town, the lab, the starters, the first route. The user judges the first town before the rest.
+- The map's sketch, names, professor, rival and villain team agreed with the user (the proposal for the user's judgement: [CP18-map-and-first-town.md](decisions/CP18-map-and-first-town.md), 2026-11-28, approved the same day); the region's file, the link from Paldea, `--region Carpathia`, the player's home town, the lab, the starters, the first route. The user judges the first town before the rest.
 - Story ([the chapters](decisions/CP-story-chapters.md), section 7): the prologue P1 to P7 (the *șezătoare*, the painted chest, the pony, Doina's lab with the Book of Tales, Ilie's observatory), the crossing's version, the region's phone; Doina's and Ilie's voices designed; the rival named at P2 by `namerival`, Radu or Ilinca typed in by the player's look (decision 21).
 
 ### CP19 to CP24 · The provinces (6 sessions; H)
@@ -318,7 +318,7 @@ Three tracks. **Species and type** (CP1 to CP10) may start beside the waves now 
 - [x] CP15 The cap to 300 (2026-11-12; see "CP15 as built", above)
 - [x] CP16 Seasons in the open world (2026-11-28: the open renderer's seasons, the baker's and the reader's season covers, the zones' rows by season, shown on a lab world of its own; see "CP16 as built", at the end)
 - [x] CP17 Carpathian architecture (2026-11-28: the style guide's rows, the seven towns in the kit, the castle on a crag over a carve, shown on a lab world of its own; see "CP17 as built", at the end)
-- [ ] CP18 Carpathia's file and the first town (the sketch, the names and the first town proposed 2026-11-28 in [CP18-map-and-first-town.md](decisions/CP18-map-and-first-town.md), waiting for the user's judgement: decision 16)
+- [ ] CP18 Carpathia's file and the first town (the sketch, the names and the first town proposed 2026-11-28 in [CP18-map-and-first-town.md](decisions/CP18-map-and-first-town.md), approved by the user on 2026-11-28: decision 16; not built yet)
 - [ ] CP19 The coast and the delta
 - [ ] CP20 The plateau's towns
 - [ ] CP21 The ridge and its road
