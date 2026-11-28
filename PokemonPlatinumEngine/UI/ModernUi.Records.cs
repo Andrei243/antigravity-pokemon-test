@@ -915,11 +915,14 @@ internal static partial class ModernUi
     /// <summary>A team of a recording as its icons at twice their size, in a row on pale discs.</summary>
     private static void ReplayTeam(IEnumerable<RecordedPokemon> team, float x, float y, float wide)
     {
-        const float step = 116, radius = 52;
+        // A team of six stands closer, on discs a little smaller, so that all of it fits the panel
+        var members = team.ToList();
+        bool full = members.Count > 5;
+        float radius = full ? 48 : 52, step = full ? MathF.Min(116, (wide - radius * 2) / 5f) : 116;
         int i = 0;
-        foreach (var member in team)
+        foreach (var member in members)
         {
-            if (i * step + radius * 2 > wide) break;
+            if (i * step + radius * 2 > wide + 0.5f) break;
             var c = new Vector2(x + radius + i * step, y + radius + 20);
             UiShapes.Circle(c, radius, Disc);
             var icon = member.Pokemon.IsEgg ? PixelArtGenerator.EggIcon : PixelArtGenerator.GetPokemonIcon(PokemonLook.Of(member.Pokemon.Form ?? member.Pokemon.SpeciesName, member.Pokemon.Gender == Gender.Female, member.Pokemon.IsShiny));

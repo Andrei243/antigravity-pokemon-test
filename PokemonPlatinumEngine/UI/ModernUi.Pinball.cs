@@ -68,9 +68,12 @@ internal static partial class ModernUi
         DrawFlipper(Pinball.LeftPivot, table.LeftAngle, false, drop);
         DrawFlipper(Pinball.RightPivot, table.RightAngle, true, drop);
 
-        var ball = PinAt(table.Position, drop);
-        UiShapes.Circle(ball, Pinball.BallRadius * PinScale, new Color(196, 204, 214, 255));
-        UiShapes.Circle(ball - new Vector2(4, 4), 4, Color.White);
+        if (!table.Over)
+        {
+            var ball = PinAt(table.Position, drop);
+            UiShapes.Circle(ball, Pinball.BallRadius * PinScale, new Color(196, 204, 214, 255));
+            UiShapes.Circle(ball - new Vector2(4, 4), 4, Color.White);
+        }
 
         // ---- the panels
         var left = new Rectangle(80, 150 + drop, 440, 500);
@@ -93,16 +96,21 @@ internal static partial class ModernUi
         {
             var sprite = PixelArtGenerator.GetPokemonSprite(species, false);
             Raylib.DrawTexturePro(sprite, new Rectangle(0, 0, sprite.Width, sprite.Height),
-                new Rectangle(right.X + 130, right.Y + 60, 240, 240), Vector2.Zero, 0f, Color.White);
-            UiFonts.Draw(LocalNames.Species(species), right.X + 36, right.Y + 306, 40, Ink, UiWeight.Black);
+                new Rectangle(right.X + 140, right.Y + 54, 220, 220), Vector2.Zero, 0f, Color.White);
+            UiFonts.Draw(LocalNames.Species(species), right.X + 36, right.Y + 268, 40, Ink, UiWeight.Black);
+            UiFonts.Draw(Text.Of("cabinet.pinball.reward", ("points", Pinball.BonusScore.ToString("N0"))), right.X + 36, right.Y + 316,
+                26, Darker(ArcadeMagenta, 0.2f), UiWeight.ExtraBold);
         }
         else DrawWrapped(Text.Of("cabinet.pinball.light"), right.X + 36, right.Y + 100, right.Width - 72, 34, Ink, 44, UiWeight.Bold);
 
         var line = new Rectangle(80, 680 + drop, 440, 190);
         UiShapes.Fill(line, 22, new Color(14, 10, 34, 230));
         DrawWrapped(screen.Line, line.X + 24, line.Y + 20, line.Width - 48, 28, Color.White, 36, UiWeight.ExtraBold);
-        Hints(sw - Margin, 1040, Hint("shared.keys.arrows", "cabinet.pinball.hint.flippers"), Hint("shared.keys.z", "cabinet.pinball.hint.plunger"),
-            Hint("shared.keys.esc", "cabinet.hint.quit"));
+        if (screen.Phase == PinballPhase.Result)
+            Hints(sw - Margin, CabinetHintTop, Hint("shared.keys.z", "shared.hints.leave"));
+        else
+            Hints(sw - Margin, CabinetHintTop, Hint("shared.keys.arrows", "cabinet.pinball.hint.flippers"),
+                Hint("shared.keys.z", "cabinet.pinball.hint.plunger"), Hint("shared.keys.esc", "cabinet.hint.quit"));
 
         switch (screen.Phase)
         {

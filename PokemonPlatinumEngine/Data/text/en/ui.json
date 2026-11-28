@@ -2885,6 +2885,7 @@
       "lanes": "LANES LIT",
       "target": "ON THE TARGET",
       "light": "Light a lane three times to bring a Pokémon to the target.",
+      "reward": "Hit it: +{points} points",
       "hint": { "flippers": "Flippers", "plunger": "Plunger" },
       "ask": {
         "title": "Pinball",
@@ -5596,6 +5597,8 @@
       "served": "SERVED",
       "left": "LEFT",
       "ready": "READY",
+      "result": "SHIFT OVER",
+      "done": "DONE",
       "sweep": "CLEAR THE TRAY",
       "hint": { "lay": "Put on the tray", "sweep": "Clear the tray, or leave" },
       "ask": {

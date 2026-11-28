@@ -31,7 +31,7 @@ partial class Harness
     private void PinballShots()
     {
         game.State = GameState.Overworld;
-        At("LumioseCity_Arcade", 5, 5, Direction.Up);
+        At("LumioseCity_Arcade", 4, 5, Direction.Up);
         game.LocationSign.Hide();
         Frames(20);
         Shot("pb00_table_in_room");
@@ -77,9 +77,11 @@ partial class Harness
         Frames(20);
         Shot("cc01_first_order");
         var shift = counter.Shift!;
-        bool tray = false, made = false;
+        bool tray = false, made = false, pokemon = false;
         for (int i = 0; i < 40000 && counter.Phase == CafeOrdersPhase.Shift; i++)
         {
+            // A Pokémon of the team at the counter, once (cc01b)
+            if (!pokemon && shift.Waiting == 0 && shift.Guest.IsPokemon) { Frames(2); Shot("cc01b_pokemon_customer"); pokemon = true; }
             if (i % 24 == 0 && shift.NextPiece() is { } piece)
             {
                 counter.PointAt((int)piece);
@@ -195,6 +197,13 @@ partial class Harness
                 Shot("pz09_prize_counter");
                 break;
             }
+            game.Dialogue.FinishLine(); Frames(2);
+            game.Dialogue.Advance(); Frames(3);
+        }
+        // The list is put away with its last answer and the clerk read on, or the next part's shots keep her box
+        if (engine.Choice.IsOpen) { engine.Choice.Move(-1); Frames(2); engine.Choice.Confirm(); Frames(8); }
+        for (int i = 0; i < 30 && game.State == GameState.Dialogue; i++)
+        {
             game.Dialogue.FinishLine(); Frames(2);
             game.Dialogue.Advance(); Frames(3);
         }
