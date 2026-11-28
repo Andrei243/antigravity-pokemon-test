@@ -1,0 +1,25 @@
+{
+  // Carpathia's seasons lab (plan 46 · CP16): a meadow 128 m across under a ridge in the north that climbs to about
+  // 30 m, with a pond in its south-east, groves of broad-leaved trees and pines, a path and a cottage, where the
+  // harness's `openseasons` mode shows the year's four seasons on the open world. Its highland begins at 16 m all year;
+  // in winter snow lies from 11 m (the ridge white over a frosted valley), and in autumn the first snow on the crest
+  // from 24 m. Nothing of it is taken from any game; it is the harness's test bed until Carpathia's own places stand.
+  "region": "carpathia_seasons",
+  "chunks": [-2, -2, 1, 1],
+  "baseHeight": 0,
+  "cover": { "highland": 16, "shore": 0.6 },
+  "seasons": {
+    "autumn": { "cover": { "snow": 24 } },
+    "winter": {
+      "cover": { "snow": 11 },
+      // and a drift in the lee of the cottage, on the valley floor
+      "paint": [ { "cover": "Snow", "at": [-26, -12], "radius": 7 } ]
+    }
+  },
+  "areas": [
+    { "key": "carpathia_seasons_meadow", "name": "Seasons Lab", "polygon": [[-64, -64], [64, -64], [64, 64], [-64, 64]] }
+  ],
+  "maps": [
+    { "name": "OpenCarpathiaSeasons", "areas": ["carpathia_seasons_meadow"] }
+  ]
+}
