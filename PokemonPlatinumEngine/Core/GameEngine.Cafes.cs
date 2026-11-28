@@ -1,5 +1,7 @@
+using System;
 using System.Linq;
 using PokemonPlatinumEngine.Data;
+using PokemonPlatinumEngine.Graphics;
 using PokemonPlatinumEngine.Models;
 
 namespace PokemonPlatinumEngine.Core;
@@ -25,6 +27,36 @@ public partial class GameEngine
         if (!flow.CafeCardScreen.IsActive) flow.State = GameState.Overworld;
     }
 
+    /// <summary>
+    /// The café of orders (a script's <c>cafe orders</c>; plan 42 · PS10): a shift behind the counter, the team's Pokémon
+    /// among its customers. What it ends with is the script's answer: the tips of a shift worked through, or −1.
+    /// </summary>
+    internal void OpenCafeOrders(string id)
+    {
+        if (CafeDatabase.Get(id) is not { } cafe)
+        {
+            flow.ScriptAnswer = -1;
+            return;
+        }
+        var team = flow.Party.Members.Where(p => !p.IsEgg).Select(p => (p.DisplayName, p.LookName)).ToList();
+        if (!IsHeadless)
+            foreach (var (_, species) in team) PokemonSprites.Request(species);
+        var shift = new CafeOrders((uint)Dice.New().Next(), cafe, team.Count, Settings.TimingAssist);
+        flow.CafeOrdersScreen.Open(cafe, shift, team);
+        flow.ScriptAnswer = -1;
+        flow.State = GameState.CafeOrders;
+    }
+
+    private void UpdateCafeOrders(float dt)
+    {
+        var screen = flow.CafeOrdersScreen;
+        // A screen closed between frames (by a tool or the pointer) is taken up as one closed by its own update
+        screen.Update(dt);
+        if (screen.IsActive) return;
+        flow.ScriptAnswer = screen.Outcome;
+        flow.State = GameState.Overworld;
+    }
+
     /// <summary>What the storyteller tells of: the counters, the Badges of every region, the Halls of Fame entered and the medals.</summary>
     internal TaleFacts TaleFactsNow()
     {
@@ -45,5 +77,8 @@ public partial class GameEngine
         /// <summary>The cafés' cards and the card shown (plan 43 · LF9).</summary>
         public CafeCards CafeCards => game.flow.CafeCards;
         public UI.CafeCardScreen CafeCardScreen => game.flow.CafeCardScreen;
+        /// <summary>The café of orders (plan 42 · PS10): its screen, and the counter opened as a script's <c>cafe orders</c> does.</summary>
+        public UI.CafeOrdersScreen CafeOrdersScreen => game.flow.CafeOrdersScreen;
+        public void OpenCafeOrders(string cafe) => game.OpenCafeOrders(cafe);
     }
 }

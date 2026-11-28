@@ -197,7 +197,9 @@ public enum GameState
     /// <summary>A café's card, a script's <c>cafe card</c> waiting on it (plan 43 · LF9).</summary>
     CafeCard,
     /// <summary>The body between kits: a crossing between a chibi region and a grown one shows the change (plan 30).</summary>
-    KitCrossing
+    KitCrossing,
+    /// <summary>The café of orders, a script's <c>cafe orders</c> waiting on its shift (plan 42 · PS10).</summary>
+    CafeOrders
 }
 
 public partial class GameEngine
@@ -1860,6 +1862,9 @@ public partial class GameEngine
                 break;
             case GameState.TourReport:
                 UpdateTourReport();
+                break;
+            case GameState.CafeOrders:
+                UpdateCafeOrders(dt);
                 break;
             case GameState.CafeCard:
                 UpdateCafeCard();
@@ -3758,6 +3763,9 @@ public partial class GameEngine
             case GameState.TourReport:
                 DrawTourReport();
                 break;
+            case GameState.CafeOrders:
+                flow.CafeOrdersScreen.Draw(VirtualWidth, VirtualHeight);
+                break;
             case GameState.CafeCard:
                 ModernUi.DrawCafeCard(VirtualWidth, VirtualHeight, flow.CafeCardScreen);
                 break;
@@ -3939,6 +3947,7 @@ public partial class GameEngine
             case GameState.Cabinet:
                 flow.MatchThreeScreen.Draw(VirtualWidth, VirtualHeight);
                 flow.PictureLogicScreen.Draw(VirtualWidth, VirtualHeight);
+                flow.PinballScreen.Draw(VirtualWidth, VirtualHeight);
                 break;
             case GameState.Ride:
                 flow.RideScreen.Draw(VirtualWidth, VirtualHeight);

@@ -4,7 +4,8 @@
 # match-three (Models/Cabinets/MatchThree.cs, gamecorner cabinet match) and the picture-logic puzzle
 # (Models/Cabinets/PictureLogic.cs, gamecorner cabinet picture), both played with a Coin Case. The clerk hands a Coin
 # Case to whoever has none (a game begun in Kalos may never have had one), sells coins as Goldenrod's clerk does, and
-# keeps the arcade's prize counter (GameCornerPrizes.Lumiose).
+# keeps the arcade's prize counter (GameCornerPrizes.Lumiose). The pinball table (plan 42 · PS10) stands between the
+# counter and the match-three cabinets.
 
 
 # The match-three cabinets
@@ -99,4 +100,19 @@ script Sketcher
 script Regular
   speaker "Gentleman"
   say "Kalos never had a Game Corner, so the station's cellar made one. Quieter than the slots, and kinder to the purse."
+  end
+
+
+# The pinball table (plan 42 · PS10; Models/Cabinets/Pinball.cs, gamecorner cabinet pinball), played with a Coin Case
+script PinballTable
+  speaker none
+  if not item "Coin Case" goto NoCase
+  ask "A pinball table. Keep the ball up with the two flippers for as long as you can. Play?"
+  if no end
+  fade out 0.3
+  gamecorner cabinet pinball
+  fade in 0.3
+  end
+label NoCase
+  text "A pinball table. It takes coins, and coins need a Coin Case: the clerk has them."
   end

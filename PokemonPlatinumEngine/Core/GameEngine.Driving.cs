@@ -111,6 +111,7 @@ public partial class GameEngine
         /// <summary>The arcade's two cabinets and their records (plan 42 · PS6).</summary>
         public UI.MatchThreeScreen MatchThree => game.flow.MatchThreeScreen;
         public UI.PictureLogicScreen PictureLogic => game.flow.PictureLogicScreen;
+        public UI.PinballScreen Pinball => game.flow.PinballScreen;
         public Models.Cabinets.CabinetRecords Cabinets => game.flow.Cabinets;
         /// <summary>Opens a cabinet as its script's <c>gamecorner cabinet</c> does: 0 the match-three, 1 the picture-logic puzzle.</summary>
         public void OpenCabinet(int which) => game.OpenCabinet(which);

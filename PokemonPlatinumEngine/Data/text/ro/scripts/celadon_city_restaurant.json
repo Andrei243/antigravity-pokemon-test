@@ -157,6 +157,30 @@
       "text": [
         "Nu? Ei, scaunele sunt mereu aici dacă vrei să-ți odihnești picioarele."
       ]
+    },
+    {
+      "en": [
+        "While you're here, could you lend a hand with the orders? The tips are all yours."
+      ],
+      "text": [
+        "Cât ești aici, mă ajuți cu comenzile? Tot bacșișul e al tău."
+      ]
+    },
+    {
+      "en": [
+        "{player} made ${number} in tips."
+      ],
+      "text": [
+        "{player} a strâns ${number} din bacșiș."
+      ]
+    },
+    {
+      "en": [
+        "Thank you! Come and help again tomorrow."
+      ],
+      "text": [
+        "Mulțumesc! Mai vino să ajuți și mâine."
+      ]
     }
   ]
 }

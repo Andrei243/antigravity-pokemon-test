@@ -411,6 +411,8 @@ public enum PropType
     GiantOlive,
     /// <summary>A flag hung over a base's PC (plan 43 · LF8; style guide, "Secret bases", "The flag over the PC"): its <c>Model</c> <c>rank1</c> to <c>rank4</c> in the player's home, <c>neighbour</c> in a neighbour's; blocks nothing.</summary>
     HomeFlag,
+    /// <summary>The Lumiose arcade's pinball table (plan 42 · PS10; style guide, "The pinball table"): a sloping teal playfield on four legs with its backbox behind it, read from the tile before it.</summary>
+    PinballTable,
 }
 
 /// <summary>A piece of furniture or decoration placed in a room, covering a rectangle of tiles.</summary>

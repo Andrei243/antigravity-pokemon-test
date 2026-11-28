@@ -8,13 +8,14 @@ namespace PokemonPlatinumEngine.Core;
 
 /// <summary>
 /// The arcade's cabinets in the game (plan 42 · PS6): a script's <c>gamecorner cabinet match</c> opens the next stage of
-/// the match-three on the team's species, <c>gamecorner cabinet picture</c> the next picture of a species seen; what
-/// either wins goes into the Coin Case and the records (<see cref="CabinetRecords"/>) as it closes.
+/// the match-three on the team's species, <c>gamecorner cabinet picture</c> the next picture of a species seen and
+/// <c>gamecorner cabinet pinball</c> a game of the pinball table (plan 42 · PS10); what
+/// each wins goes into the Coin Case and the records (<see cref="CabinetRecords"/>) as it closes.
 /// </summary>
 public partial class GameEngine
 {
-    /// <summary>The cabinets: 0 the match-three, 1 the picture-logic puzzle.</summary>
-    public const int MatchCabinet = 0, PictureCabinet = 1;
+    /// <summary>The cabinets: 0 the match-three, 1 the picture-logic puzzle, 2 the pinball table.</summary>
+    public const int MatchCabinet = 0, PictureCabinet = 1, PinballCabinet = 2;
 
     /// <summary>The cabinet open now (<see cref="MatchCabinet"/> or <see cref="PictureCabinet"/>).</summary>
     private int cabinetOpen;
@@ -34,6 +35,11 @@ public partial class GameEngine
             }
             flow.MatchThreeScreen.Open(stage, species);
         }
+        else if (which == PinballCabinet)
+        {
+            var seen = SeenForPinball();
+            flow.PinballScreen.Open((uint)Dice.New().Next(), seen, flow.Cabinets.BestOf(CabinetRecords.PinballKey));
+        }
         else flow.PictureLogicScreen.Open(PicturesToOffer());
         flow.Journal.Tell(new Models.JournalEvent(Models.JournalEventKind.GameCorner));
         flow.State = GameState.Cabinet;
@@ -45,6 +51,14 @@ public partial class GameEngine
             .Select(n => PokemonDatabase.GetByDex(n)?.Name)
             .Where(name => name != null && !flow.Cabinets.HasSolved(name))
             .Select(name => name!);
+
+    /// <summary>The species the pinball table's target may show: every one the Pokédex has seen, in National order.</summary>
+    internal List<string> SeenForPinball() =>
+        flow.Pokedex.SeenSpecies.OrderBy(n => n)
+            .Select(n => PokemonDatabase.GetByDex(n)?.Name)
+            .Where(name => name != null)
+            .Select(name => name!)
+            .ToList();
 
     private void UpdateCabinet(float dt)
     {
@@ -61,6 +75,19 @@ public partial class GameEngine
                 if (match.Outcome > 0) flow.Pastimes.Coins.Add(match.Outcome);
             }
             flow.ScriptAnswer = match.Outcome;
+        }
+        else if (cabinetOpen == PinballCabinet)
+        {
+            var pinball = flow.PinballScreen;
+            if (!IsHeadless && pinball.Table?.Shown is { } shown) PokemonSprites.Request(shown);
+            pinball.Update(dt);
+            if (pinball.IsActive) return;
+            if (pinball.Played)
+            {
+                flow.Cabinets.RecordStage(CabinetRecords.PinballKey, pinball.Score, false);
+                if (pinball.Outcome > 0) flow.Pastimes.Coins.Add(pinball.Outcome);
+            }
+            flow.ScriptAnswer = pinball.Outcome;
         }
         else
         {

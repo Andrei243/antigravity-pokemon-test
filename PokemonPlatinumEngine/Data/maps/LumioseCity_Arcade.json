@@ -67,6 +67,13 @@
       "depth": 1
     },
     {
+      "type": "PinballTable",
+      "x": 5,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
       "type": "Counter",
       "x": 6,
       "y": 4,
@@ -158,6 +165,12 @@
       "y": 3,
       "text": "A match-three cabinet.",
       "script": "Match"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "text": "A pinball table.",
+      "script": "PinballTable"
     },
     {
       "x": 10,

@@ -135,7 +135,10 @@ public partial class GameEngine
                 return Pointable.ReadsOn;
             // The card-flip table (plan 42 · PS3)
             case GameState.Cabinet:
-                return flow.MatchThreeScreen.IsActive ? flow.MatchThreeScreen : flow.PictureLogicScreen;
+                return flow.MatchThreeScreen.IsActive ? flow.MatchThreeScreen
+                    : flow.PinballScreen.IsActive ? flow.PinballScreen : flow.PictureLogicScreen;
+            case GameState.CafeOrders:
+                return flow.CafeOrdersScreen;
             case GameState.CardFlip:
                 return flow.CardFlipScreen;
             // The cards of the people beaten, on the Trainer Card's last page (plan 43 · LF2)

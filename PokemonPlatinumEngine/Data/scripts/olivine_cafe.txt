@@ -89,4 +89,13 @@ label Full
   end
 label Bye
   say "No? Well, the seats are always here if you want to rest your feet."
+  # The café of orders (plan 42 · PS10): a shift behind the counter, once a day at each café, for its tips
+  if flag FLAG_DAILY_CAFE_ORDERS_OLIVINE end
+  ask "While you're here, could you lend a hand with the orders? The tips are all yours."
+  if no end
+  cafe orders "olivine"
+  if result == 0 end
+  setflag FLAG_DAILY_CAFE_ORDERS_OLIVINE
+  text "{player} made ${number} in tips."
+  say "Thank you! Come and help again tomorrow."
   end

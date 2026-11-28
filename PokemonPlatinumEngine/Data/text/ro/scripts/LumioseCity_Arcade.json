@@ -208,5 +208,23 @@
         "Kalos n-a avut niciodată o sală de jocuri, așa că pivnița gării și-a făcut una. Mai liniștită decât păcănelele și mai blândă cu punga."
       ]
     }
+  ],
+  "PinballTable": [
+    {
+      "en": [
+        "A pinball table. Keep the ball up with the two flippers for as long as you can. Play?"
+      ],
+      "text": [
+        "O masă de pinball. Ține bila sus cu cele două palete cât poți de mult. Joci?"
+      ]
+    },
+    {
+      "en": [
+        "A pinball table. It takes coins, and coins need a Coin Case: the clerk has them."
+      ],
+      "text": [
+        "O masă de pinball. Merge cu fise, iar fisele au nevoie de o Cutie de fise: le are funcționarul."
+      ]
+    }
   ]
 }
