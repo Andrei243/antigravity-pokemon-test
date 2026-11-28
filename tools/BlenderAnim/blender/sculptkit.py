@@ -180,11 +180,14 @@ class Kit:
         self.paints.append((mask, srgb(color) if isinstance(color, str) else color, on))
 
     def decal(self, center, normal, half, color, up=(0, 0, 1), eps=0.004, outline=None, rings=14, segs=44, surface=None,
-              mirror=False, flip=False):
+              mirror=False, flip=False, mirror_outline=False):
         """
         A patch laid over the fused surface, seen along -normal: an ellipse of half sizes (a, b) about center, or
         outline(theta) times it. color(u, v) gives each point's linear colour for u, v in -1..1 (or one colour).
-        mirror: also at -X, with u mirrored so that a picture keeps its inner and outer sides.
+        mirror: also at -X, with u mirrored so that a picture keeps its inner and outer sides. mirror_outline: the
+        copy at -X takes the outline mirrored too (an almond eye, a brow cut, any outline that is not the same on its
+        two sides); without it the copy's outline is the first one's turned round, as the scripts written before
+        the second kit session count on.
         """
         self.decals.append(dict(c=np.array(center, float), n=np.array(normal, float), half=half, color=color,
                                 up=np.array(up, float), eps=eps, outline=outline, rings=rings, segs=segs, mx=False,
@@ -193,7 +196,7 @@ class Kit:
             m = np.array([-1, 1, 1.0])
             self.decals.append(dict(c=np.array(center, float) * m, n=np.array(normal, float) * m, half=half,
                                     color=color, up=np.array(up, float) * m, eps=eps, outline=outline, rings=rings,
-                                    segs=segs, mx=True, surface=surface))
+                                    segs=segs, mx=True, surface=surface, mo=bool(mirror_outline)))
 
     # --- building --------------------------------------------------------------------------------------------
     def _fuse(self, voxel, smooth):
@@ -320,7 +323,9 @@ class Kit:
             for r in range(1, d["rings"] + 1):
                 for s in range(d["segs"]):
                     th = 2 * math.pi * s / d["segs"]
-                    k = (d["outline"](th) if d["outline"] else 1.0) * r / d["rings"]
+                    # The copy at -X is laid in a frame whose u runs the other way: its outline mirrored is the
+                    # outline asked at pi - theta
+                    k = (d["outline"](math.pi - th if d.get("mo") else th) if d["outline"] else 1.0) * r / d["rings"]
                     uv.append((k * math.cos(th), k * math.sin(th)))
             uv = np.array(uv)
             pts, ok = [], []
@@ -459,6 +464,32 @@ class Kit:
             export_draco_mesh_compression_enable=False, export_morph=False,
             export_cameras=False, export_lights=False, export_extras=True)
         print("KIT: wrote", out)
+        try:
+            self.board()
+        except Exception as e:           # the file is written: a measure that fails must not fail the build
+            print("KIT: the board was not measured:", e)
+
+    def points(self):
+        """Every point of every piece built so far, in the model's own space (N x 3): what the game will measure."""
+        P = [np.array([(o.matrix_world @ v.co)[:] for v in o.data.vertices]).reshape(-1, 3)
+             for o in bpy.data.objects if o.type == "MESH" and len(o.data.vertices)]
+        return np.vstack(P) if P else np.zeros((0, 3))
+
+    def board(self):
+        """
+        Prints how much of the game's board cell the model built so far fills (board() below has what the numbers
+        are), and returns them. export() ends with it, after the file is written, so every build tells; a script may
+        ask earlier, between builds, to steer.
+        """
+        b = board(self.points())
+        if b is None:
+            return None
+        cut = b["across"] > 1.0 or b["up"] > 1.0
+        print(f"KIT: {'!! ' if cut else ''}board across {b['across']:.2f} (0.90 at most) up {b['up']:.2f} of the cell"
+              f" (width {b['width']:.3f} length {b['length']:.3f} height {b['height']:.3f},"
+              f" its box's middle at x {b['middle'][0]:+.3f} y {b['middle'][1]:+.3f})"
+              + (": the game's board cuts it" if cut else ": close to the cell's edge" if b["across"] > 0.9 else ""))
+        return b
 
 
 # --- shapes the first batches needed (each written first inside a species' script) ---------------------------------
@@ -855,3 +886,272 @@ def sibling(name):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+# --- the second kit session's (plan 48, 2026-11-28): what Carpathia's scripts and the regions' before them each wrote
+# again. A new script uses these and writes none of its own; the scripts written before keep theirs.
+
+def board(V):
+    """
+    How much of the game's board cell a model fills, from its points in the kit's space (N x 3; front -Y, up +Z), as
+    the game itself frames a model file (ImportedModels.FromAsset, PokemonStudio.Strip as the harness's `dex` calls
+    it): the model is scaled to a height of 1 from its lowest point to its highest, its bounding box's middle is put
+    on the cell's middle line (not the model's origin), the cell is 1.3 times the larger of that height and 0.85
+    times the larger of its width and length, and it is looked at 10 degrees from above, turned 0.55 radians for the
+    front board and 2.6 for the back one. The two cameras stand nearly opposite one another, so both see the same
+    diagonal of the footprint: what counts across is the reach along (cos a, sin a) in x and y from the box's middle.
+    Returns across and up (the farthest reach sideways and up or down as shares of the half cell: over 1 the board
+    cuts the model), the width, length and height, and the box's middle in x and y. None for no points. Held against
+    the board's own pixels for Carpathia's 25 forms: across is what is drawn to within the outline's width (0.02 to
+    0.03 more is drawn), so 0.9 is the most to build to; up is the rest pose's, and the idle pose draws a standing
+    model 0.03 and a hovering one up to 0.13 higher, which a sculptor can do little about (a model as tall as it is
+    wide is 0.76 up, more the deeper it is).
+    """
+    V = np.asarray(V, float).reshape(-1, 3)
+    if len(V) == 0:
+        return None
+    lo, hi = V.min(axis=0), V.max(axis=0)
+    width, length, height = (hi - lo).tolist()
+    h = height if height > 1e-6 else max(width, length)
+    if h <= 1e-6:
+        return None
+    mid = (lo + hi) / 2
+    x, z, y = (V[:, 0] - mid[0]) / h, -(V[:, 1] - mid[1]) / h, (V[:, 2] - lo[2]) / h      # the game's x, z and y
+    top = float(y.max())
+    half = 0.65 * max(top, 0.85 * max(width, length) / h)
+    pitch = math.radians(10.0)
+    across = up = 0.0
+    for yaw in (-0.55, 2.6):
+        c, s = math.cos(yaw), math.sin(yaw)
+        sx, sz = x * c + z * s, -x * s + z * c
+        sy = (y - 0.5 * top) * math.cos(pitch) - sz * math.sin(pitch)
+        across = max(across, float(np.abs(sx).max()) / half)
+        up = max(up, float(np.abs(sy).max()) / half)
+    return dict(across=across, up=up, width=width, length=length, height=height, middle=(float(mid[0]), float(mid[1])))
+
+
+def on_ell(c, r, d, lift=0.0):
+    """
+    The point of an ellipsoid (centre c, radii r, unturned) along the direction d from its centre, and its outward
+    normal there: where a part sits on a body, where a decal is laid and along what. lift moves the point out along
+    the normal (a loose piece laid on a fused one stands some 0.004 off it).
+    """
+    d = unit(*d)
+    c, r = np.array(c, float), np.array(r, float)
+    p = c + d / math.sqrt(((d / r) ** 2).sum())
+    n = (p - c) / r ** 2
+    n = n / np.linalg.norm(n)
+    return (p + n * lift, n) if lift else (p, n)
+
+
+def spread(n, turn=0.0):
+    """n directions spread evenly over the sphere (N x 3, from the top down): where puffs, studs or tufts go."""
+    i = np.arange(n) + 0.5
+    z = 1 - 2 * i / n
+    th = math.pi * (3 - math.sqrt(5)) * i + turn
+    r = np.sqrt(np.clip(1 - z * z, 0, 1))
+    return np.stack([r * np.cos(th), r * np.sin(th), z], axis=1)
+
+
+def spline(pts, per=8, closed=False, n=None):
+    """
+    Points along the smooth curve through pts (the curve tube() draws): per to a span, the last point included; a
+    closed curve comes round to its first point without repeating it. n: that many points evenly by length instead.
+    """
+    pts = np.array(pts, float)
+    k = len(pts)
+    if closed:
+        ext = np.vstack([pts[-1], pts, pts[0], pts[1]])
+        spans = k
+    else:
+        ext = np.vstack([2 * pts[0] - pts[1], pts, 2 * pts[-1] - pts[-2]])
+        spans = k - 1
+    P = []
+    for i in range(spans):
+        p0, p1, p2, p3 = ext[i], ext[i + 1], ext[i + 2], ext[i + 3]
+        for j in range(per):
+            t = j / per
+            P.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
+                            + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+    if not closed:
+        P.append(pts[-1])
+    P = np.array(P)
+    if n is None:
+        return P
+    Q = np.vstack([P, P[:1]]) if closed else P
+    cum = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))])
+    s = np.linspace(0, cum[-1], n, endpoint=not closed)
+    return np.stack([np.interp(s, cum, Q[:, i]) for i in range(3)], axis=1)
+
+
+def frames(P, closed=False, face=None):
+    """
+    A frame at each point of a curve that does not twist along it: tangents T, sides A and faces B (N x 3 each, right-
+    handed: A x B = T). face: a direction each B is turned toward as nearly as the curve lets it (a ribbon's flat
+    side toward a camera); with none the frame is carried along from the first point. A closed curve's frames meet
+    at the seam.
+    """
+    P = np.array(P, float)
+    m = len(P)
+    if closed:
+        T = np.roll(P, -1, axis=0) - np.roll(P, 1, axis=0)
+    else:
+        T = np.gradient(P, axis=0)
+    T /= np.linalg.norm(T, axis=1, keepdims=True)
+    A, B = np.empty_like(P), np.empty_like(P)
+    if face is not None:
+        f = np.array(face, float); f /= np.linalg.norm(f)
+        last = None
+        for i in range(m):
+            a = np.cross(f, T[i])
+            if np.linalg.norm(a) < 1e-3:
+                a = last if last is not None else axes(T[i])[0]
+            a = a - T[i] * np.dot(a, T[i]); a /= np.linalg.norm(a)
+            A[i], B[i] = a, np.cross(T[i], a)
+            last = a
+        return T, A, B
+    a = axes(T[0])[0]
+    for i in range(m):
+        a = a - T[i] * np.dot(a, T[i]); a /= np.linalg.norm(a)
+        A[i] = a
+    if closed and m > 2:
+        # What the frame has turned by on its way round is shared out evenly, so the seam shows no step
+        a = A[-1] - T[0] * np.dot(A[-1], T[0]); a /= np.linalg.norm(a)
+        b0 = np.cross(T[0], A[0])
+        off = math.atan2(np.dot(a, b0), np.dot(a, A[0]))
+        for i in range(m):
+            w = -off * i / m
+            A[i] = A[i] * math.cos(w) + np.cross(T[i], A[i]) * math.sin(w)
+    for i in range(m):
+        B[i] = np.cross(T[i], A[i])
+    return T, A, B
+
+
+def _along(values, m, closed=False):
+    """A value given once or at each of a curve's points, at each of m stations along it."""
+    v = np.atleast_1d(np.array(values, float))
+    if len(v) == 1:
+        return np.full(m, float(v[0]))
+    if closed:
+        v = np.concatenate([v, v[:1]])
+        return np.interp(np.linspace(0, len(v) - 1, m, endpoint=False), np.arange(len(v)), v)
+    return np.interp(np.linspace(0, len(v) - 1, m), np.arange(len(v)), v)
+
+
+def loop(pts, radius, seg=12, per=8):
+    """
+    A closed round tube through points: a ring that follows a surface (a rim round a face, a collar, a hoop on a
+    dish), a bangle, a link. radius: one number, or one at each point. A loose piece, or fused.
+    """
+    P = spline(pts, per=per, closed=True)
+    m = len(P)
+    R = _along(radius, m, closed=True)
+    T, A, B = frames(P, closed=True)
+    ang = np.linspace(0, 2 * math.pi, seg, endpoint=False)
+    V = np.array([P[i] + R[i] * (math.cos(t) * A[i] + math.sin(t) * B[i]) for i in range(m) for t in ang])
+    F = [[i * seg + j, i * seg + (j + 1) % seg, ((i + 1) % m) * seg + (j + 1) % seg, ((i + 1) % m) * seg + j]
+         for i in range(m) for j in range(seg)]
+    return outward((V, F))
+
+
+def torus(c, d, R, r, seg=48, rseg=12):
+    """A ring: its middle circle R from the axis d through c, its tube r thick (a rolled lip, a ring, a tyre)."""
+    a, b = axes(d)
+    c = np.array(c, float)
+    return loop([c + R * (math.cos(t) * a + math.sin(t) * b) for t in np.linspace(0, 2 * math.pi, seg, endpoint=False)],
+                r, seg=rseg, per=1)
+
+
+def ribbon(pts, widths, thick=0.008, face=None, twist=None, per=8):
+    """
+    A flat strip with hard edges along the smooth curve through pts: a ribbon, a streamer, a strap, a plume, a tongue
+    of cloth. widths: its width at each point (one number for an even strip; nought at an end makes a point).
+    face: the direction its flat side is turned toward all along (the front camera's, (0.52, -0.85, 0.17), shows it
+    broad to both boards); with none it is carried along the curve without twisting. twist: degrees it is turned
+    about its own line at each point (a curl, a flutter), on top of that. A loose piece; thick 0.008 at least.
+    """
+    P = spline(pts, per=per)
+    m = len(P)
+    Wd = np.maximum(_along(widths, m), 2e-4)
+    T, A, B = frames(P, face=face)
+    if twist is not None:
+        for i, w in enumerate(np.radians(_along(twist, m))):
+            A[i], B[i] = A[i] * math.cos(w) + B[i] * math.sin(w), B[i] * math.cos(w) - A[i] * math.sin(w)
+    h = thick / 2
+    lt, rt = P - A * (Wd / 2)[:, None] + B * h, P + A * (Wd / 2)[:, None] + B * h
+    lb, rb = lt - B * thick, rt - B * thick
+    V, F = [], []
+    def quad(a, b, c, d):
+        F.append(list(range(len(V), len(V) + 4))); V.extend([a, b, c, d])
+    for i in range(m - 1):
+        quad(lt[i], rt[i], rt[i + 1], lt[i + 1])            # the face
+        quad(rb[i], lb[i], lb[i + 1], rb[i + 1])            # the back
+        quad(rt[i], rb[i], rb[i + 1], rt[i + 1])            # the two edges
+        quad(lb[i], lt[i], lt[i + 1], lb[i + 1])
+    quad(rt[0], lt[0], lb[0], rb[0])                        # the two ends
+    quad(lt[-1], rt[-1], rb[-1], lb[-1])
+    return outward((np.array(V), F))
+
+
+def cord(pts, radius, strands=2, turns=6.0, seg=8, per=8):
+    """
+    A twisted cord along the smooth curve through pts: strands tubes wound round one another, turns whole turns from
+    end to end. Returns one shape a strand, since each takes its own colour (a red and white cord: add each under
+    its own name); three strands read as a braid at the game's size. radius: the cord's own (half its thickness),
+    one number or one at each point. Loose pieces; a cord under 0.012 in radius is lost in the game.
+    """
+    P = spline(pts, per=per)
+    m = len(P)
+    cum = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+    k = max(int(round(turns * 10)), 8) + 1
+    s = np.linspace(0, cum[-1], k)
+    Q = np.stack([np.interp(s, cum, P[:, i]) for i in range(3)], axis=1)
+    R = np.interp(s, cum, _along(radius, m))
+    T, A, B = frames(Q)
+    out = []
+    for j in range(strands):
+        ph = 2 * math.pi * (turns * s / cum[-1] + j / strands)
+        line = Q + (R * 0.5)[:, None] * (np.cos(ph)[:, None] * A + np.sin(ph)[:, None] * B)
+        out.append(tube(line, R * 0.58, seg=seg, per=2))
+    return out
+
+
+def scroll(c, normal, up, r0, r1, turns, radius, hand=1):
+    """
+    A flat spiral of tube in the plane square to normal: an iron curl, a fern's crozier, a carved spiral standing
+    proud, a snail's line. It starts r0 from c toward up and winds out to r1 over turns (hand: 1 or -1, which way).
+    radius: the tube's, a number or (at its heart, at its end). Leave daylight between the turns: (r1 - r0) / turns
+    at least three times the tube's radius, or the game fills the spiral in.
+    """
+    n = np.array(normal, float); n /= np.linalg.norm(n)
+    u = np.array(up, float); u = u - n * np.dot(u, n); u /= np.linalg.norm(u)
+    w = np.cross(n, u) * hand
+    k = max(int(turns * 14), 6) + 1
+    t = np.linspace(0, 1, k)
+    th = 2 * math.pi * turns * t
+    r = r0 + (r1 - r0) * t
+    c = np.array(c, float)
+    P = c + r[:, None] * (np.cos(th)[:, None] * u + np.sin(th)[:, None] * w)
+    rad = np.atleast_1d(np.array(radius, float))
+    R = np.full(k, rad[0]) if len(rad) == 1 else rad[0] + (rad[1] - rad[0]) * t
+    return tube(P, R, seg=10, per=2)
+
+
+def flame(base, d, length, width, thick=0.02, lean=0.3, face=(0.52, -0.85, 0.17), n=9):
+    """
+    A tongue of flame as a flat pointed plate: from base along d, length long and width at its widest (a third of the
+    way up), its tip flicked aside by lean of its length (below nought, the other way). face: the direction its flat
+    side looks (the front camera's by default: a flame edge-on is a line). A loose piece, with glow=; a smaller one
+    of a paler colour laid 0.004 nearer the camera is its heart.
+    """
+    d = np.array(d, float); d /= np.linalg.norm(d)
+    f = np.array(face, float); f = f - d * np.dot(f, d)
+    if np.linalg.norm(f) < 1e-6:
+        f = axes(d)[0]
+    f /= np.linalg.norm(f)
+    side = np.cross(d, f)
+    t = np.linspace(0, 1, n)
+    half = (width / 2) * np.sin(np.pi * t ** 0.62) ** 0.9
+    mid = lean * length * t ** 2.2
+    outline = [(mid[i] + half[i], t[i] * length) for i in range(n)] + [(mid[i] - half[i], t[i] * length) for i in range(n - 2, 0, -1)]
+    return slab(outline, base, side, d, thick)
