@@ -36,6 +36,8 @@ public sealed record StudioFile
 public sealed record StudioFacts
 {
     public bool FrameGiven { get; init; }
+    /// <summary>The cafés' Teahouse backdrop is had (plan 43 · LF9: a tenth stamp's gift).</summary>
+    public bool CafeBackdrop { get; init; }
     public CardFacts Card { get; init; } = CardFacts.None;
 }
 
@@ -61,10 +63,13 @@ public static class StudioLooks
     public static CardBackground? Backdrop(string? id) => Backdrops.FirstOrDefault(b => b.Id == id);
     public static CardFrame? Frame(string? id) => Frames.FirstOrDefault(f => f.Id == id);
 
-    public static bool Unlocked(string unlock, StudioFacts facts) =>
-        unlock == Gift ? facts.FrameGiven : CardLooks.Unlocked(unlock, facts.Card);
+    /// <summary>The unlock of the backdrop a café's tenth stamp gives (plan 43 · LF9).</summary>
+    public const string CafeGift = "cafe:gift";
 
-    public static bool IsWellFormed(string unlock) => unlock == Gift || CardLooks.IsWellFormed(unlock);
+    public static bool Unlocked(string unlock, StudioFacts facts) =>
+        unlock == Gift ? facts.FrameGiven : unlock == CafeGift ? facts.CafeBackdrop : CardLooks.Unlocked(unlock, facts.Card);
+
+    public static bool IsWellFormed(string unlock) => unlock == Gift || unlock == CafeGift || CardLooks.IsWellFormed(unlock);
 
     public static List<string> BackdropsOpen(StudioFacts facts, IEnumerable<int>? fashionBackdrops = null) =>
         Backdrops.Where(b => Unlocked(b.Unlock, facts)).Select(b => b.Id)

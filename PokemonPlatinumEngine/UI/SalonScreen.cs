@@ -37,6 +37,7 @@ public sealed class SalonScreen
     private readonly HashSet<string> tried = new(StringComparer.OrdinalIgnoreCase);
     private Wardrobe wardrobe = new();
     private Func<string, bool> hasItem = _ => false;
+    private IReadOnlySet<string> giftedDyes = new HashSet<string>();
     private float openAge, time;
     private RenderTexture2D figure;
     private bool figureLoaded;
@@ -73,7 +74,12 @@ public sealed class SalonScreen
     public void OpenSalon(Wardrobe owned) => Open(owned, dyeing: false, _ => false);
 
     /// <summary>The dye house's counter, on <paramref name="owned"/>'s garments; <paramref name="has"/> says whether the bag holds an item.</summary>
-    public void OpenDye(Wardrobe owned, Func<string, bool> has) => Open(owned, dyeing: true, has);
+    /// <paramref name="gifted"/> are dyes no counter sells that the player was given (plan 43 · LF9: the cafés' teal), offered too.
+    public void OpenDye(Wardrobe owned, Func<string, bool> has, IReadOnlySet<string>? gifted = null)
+    {
+        giftedDyes = gifted ?? new HashSet<string>();
+        Open(owned, dyeing: true, has);
+    }
 
     private void Open(Wardrobe owned, bool dyeing, Func<string, bool> has)
     {
@@ -130,7 +136,7 @@ public sealed class SalonScreen
             keepOn = WornFor(Tab);
         }
         else if (Step == DyeStep.Garment) rows.AddRange(Dyeable());
-        else rows.AddRange(ClothingDatabase.Dyes.Where(d => d.Sold).Select(d => d.Id));
+        else rows.AddRange(ClothingDatabase.Dyes.Where(d => d.Sold || giftedDyes.Contains(d.Id)).Select(d => d.Id));
         int at = rows.FindIndex(r => string.Equals(r, keepOn, StringComparison.OrdinalIgnoreCase));
         SelectedIndex = Math.Max(0, at);
         FirstRow = UiNav.Window(0, SelectedIndex, rows.Count, VisibleRows);

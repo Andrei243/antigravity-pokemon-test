@@ -305,6 +305,17 @@ public class ScriptTests
           delve rank
           delve reward
           loop go "fallen_trunk"
+          cafe menu "cabin"
+          cafe order "cabin"
+          cafe sip "cabin"
+          cafe gift "cabin"
+          cafe card "cabin"
+          folk here "cabin"
+          folk sing
+          folk tell
+          folk swap
+          folk chat
+          folk teach
           train open
           train drill
           train reset all

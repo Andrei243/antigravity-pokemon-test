@@ -238,6 +238,11 @@ public enum Op
     StarRaid,
     // The loop catch (plan 44 · SD10): a try at one of the station's tasks
     Loop,
+    // The cafés (plan 43 · LF9): a drink asked for, paid for and drunk, the card stamped and shown, the tenth's gift
+    Cafe,
+    // The travelling folk (plan 43 · LF9): who sits in the café, and the singer's, the storyteller's, the swapper's,
+    // the chatterer's and the word-collector's turns
+    Folk,
 }
 
 /// <summary>How two numbers are compared in a condition.</summary>

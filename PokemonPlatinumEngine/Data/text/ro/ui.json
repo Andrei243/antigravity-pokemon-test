@@ -5395,7 +5395,7 @@
   "phrases": {
     "title": "Cuvintele tale",
     "prompt": { "slots": "Alege cele două cuvinte ale răspunsului.", "groups": "Ce fel de cuvânt?", "words": "Care cuvânt?", "ready": "Asta vrei să spui? Alege OK." },
-    "group": { "pokemon": "Pokémoni", "moves": "Mișcări", "types": "Tipuri", "feelings": "Sentimente", "people": "Oameni", "places": "Locuri", "time": "Timp", "small": "Cuvinte mici" },
+    "group": { "pokemon": "Pokémoni", "moves": "Mișcări", "types": "Tipuri", "feelings": "Sentimente", "people": "Oameni", "places": "Locuri", "time": "Timp", "small": "Cuvinte mici", "roadside": "Vorbe de drum" },
     "words": {
       "feelings": {
         "happy": "fericit",
@@ -5521,7 +5521,155 @@
         "goodbye": "pa",
         "sparrow": "vrabie",
         "clockwork": "mecanism"
+      },
+      "roadside": {
+        "hearth": "vatră",
+        "crossroads": "răscruce",
+        "tinker": "meșteșugar",
+        "lantern": "felinar",
+        "windfall": "noroc",
+        "stranger": "străin",
+        "milestone": "bornă",
+        "campfire": "foc de tabără",
+        "wayfarer": "drumeț",
+        "kettle": "ceainic",
+        "ferry": "bac",
+        "signpost": "indicator",
+        "horizon": "orizont",
+        "homecoming": "întoarcere",
+        "rucksack": "rucsac",
+        "almanac": "almanah",
+        "compass": "busolă",
+        "harvest": "recoltă",
+        "lodging": "han",
+        "journeyman": "calfă",
+        "weathervane": "morișcă",
+        "lullaby": "cântec de leagăn",
+        "keepsake": "amintire",
+        "farewell": "rămas-bun"
       }
+    }
+  },
+  "cafe": {
+    "menu": {
+      "question": "Ce vă aduc?",
+      "row": "{drink}   ${price}"
+    },
+    "card": {
+      "heading": "CARD DE CAFENEA",
+      "back": "Pune deoparte",
+      "count": "{n} din {of} ștampile",
+      "toGo": "Încă {n} pentru darul cardului",
+      "gifted": "Darul cardului e al tău. Mulțumim!"
+    },
+    "name": {
+      "cabin": "Cafeneaua Cabană",
+      "celadon": "Restaurantul din Celadon",
+      "olivine": "Cafeneaua din Olivine",
+      "sky_stand": "Taraba din Cer",
+      "avenue": "Cafeneaua de pe Join Avenue",
+      "lumiose": "Café Lumière"
+    },
+    "drink": {
+      "moomoo_latte": "Latte Moomoo",
+      "oran_tea": "Ceai de Oran",
+      "honey_cocoa": "Cacao cu miere",
+      "lemonade": "Limonadă",
+      "pecha_float": "Float de Pecha",
+      "rooftop_roast": "Cafea de pe acoperiș",
+      "harbour_tea": "Ceaiul portului",
+      "sailors_cocoa": "Cacaua marinarului",
+      "salted_caramel": "Caramel sărat",
+      "kettle_tea": "Ceai din ceainic",
+      "sea_breeze": "Briză de mare",
+      "spiced_milk": "Lapte cu mirodenii",
+      "city_espresso": "Espresso de oraș",
+      "iced_mint": "Mentă cu gheață",
+      "berry_smoothie": "Smoothie de bace",
+      "cafe_creme": "Cafea cu cremă",
+      "rose_tisane": "Ceai de trandafir",
+      "chocolat_chaud": "Ciocolată caldă"
+    },
+    "sip": {
+      "moomoo_latte": "Latte-ul e cald și cremos. {lead} soarbe spuma de deasupra.",
+      "oran_tea": "Ceaiul de Oran e viu și puțin acrișor. {lead} pare înviorat.",
+      "honey_cocoa": "Cacaua e groasă și dulce de la miere. {lead} se apleacă să-i simtă mirosul.",
+      "lemonade": "Limonada face bule pe limbă. {lead} privește bulele cum urcă.",
+      "pecha_float": "O cupă de înghețată plutește în sucul roz. {lead} primește prima linguriță.",
+      "rooftop_roast": "Cafeaua e tare și catifelată. {lead} se așază lângă tine.",
+      "harbour_tea": "Ceaiul are un gust slab de aer de mare. {lead} se ghemuiește la picioarele tale.",
+      "sailors_cocoa": "O cană mare, porție de marinar. {lead} te ajută s-o termini.",
+      "salted_caramel": "Dulce, apoi puțin sărat. {lead} își linge buzele.",
+      "kettle_tea": "Turnat din ceainicul de tablă, aburind. {lead} suflă în porția lui ca să se răcească.",
+      "sea_breeze": "Rece și fructat, cu tot golful dedesubt. {lead} privește peste apă.",
+      "spiced_milk": "Lapte cald cu un vârf de mirodenii. {lead} oftează mulțumit.",
+      "city_espresso": "Mic și tare. {lead} îl miroase și strănută.",
+      "iced_mint": "Gheața clinchetește în pahar. {lead} se bucură de răcoare.",
+      "berry_smoothie": "Toate bacele anotimpului într-un pahar. {lead} mai vrea unul.",
+      "cafe_creme": "Crema se învârte în cafea. {lead} își sprijină capul pe masă.",
+      "rose_tisane": "Miroase a grădină de vară. {lead} închide ochii.",
+      "chocolat_chaud": "Destul de groasă cât să stea lingurița în ea. {lead} se mânjește pe nas cu ciocolată."
+    },
+    "gift": {
+      "kettle": { "name": "Ceainicul de alamă", "where": "Ceainicul de alamă a fost trimis la PC-ul tău de decorațiuni." },
+      "teal": { "name": "Vopseaua turcoaz", "where": "Turcoazul se oferă acum la fiecare vopsitorie." },
+      "teahouse": { "name": "Fundalul Ceainăriei", "where": "Fundalul Ceainăriei e acum în studioul foto." }
+    }
+  },
+  "folk": {
+    "tune": {
+      "0": "Drumul de dimineață",
+      "1": "Ploaie pe pânză",
+      "2": "Gardul cel lung",
+      "3": "Ulița felinarelor",
+      "4": "Ultimul bac"
+    },
+    "song": {
+      "title": "Asta se cheamă {tune}. Începem!",
+      "0": {
+        "verse": "Cu soarele sus pe drumul de zori, o inimă {a} și-o povară de {b}...",
+        "refrain": "Of, drumul e lung și drumul e lat, cu {a} și {b} mereu lângă mine!"
+      },
+      "1": {
+        "verse": "Ploaie pe pânză, ploaie pe deal, {a} în vale și {b} la geam...",
+        "refrain": "Lasă să toarne, lasă să plouă, {a} și {b} până trece furtuna!"
+      },
+      "2": {
+        "verse": "Pe lângă gardul lung unde lunca se sfârșește, {a} pentru străin și {b} pentru prieteni...",
+        "refrain": "Par după par, milă după milă, {a} și {b} și-un zâmbet de drumeț!"
+      },
+      "3": {
+        "verse": "Pe Ulița felinarelor unde ferestrele ard, {a} deasupra și {b} dedesubt...",
+        "refrain": "Aprinde felinarele, unul câte unul, {a} și {b} până se termină noaptea!"
+      },
+      "4": {
+        "verse": "Ultimul bac strigă peste golf, {a} de păstrat și {b} de spus...",
+        "refrain": "Vâslește-ne acasă, vâslește încet, {a} și {b} oriunde-am merge!"
+      }
+    },
+    "tale": {
+      "0": "Strângeți-vă aici! Asta e povestea unui tânăr Antrenor pe nume {player}, care a pornit cu un singur Pokémon și un drum lung înainte.",
+      "1": "La prima Sală, {player} a câștigat o Insignă, și oamenii de pe drum au început să-i rostească numele.",
+      "2": "Curând o mulțime de Pokémoni călătoreau cu {player}, prinși prin iarbă, peșteri și ape.",
+      "3": "Antrenor după antrenor a ieșit la luptă, și antrenor după antrenor a plecat învins.",
+      "4": "Zece mii de pași și mai bine, se zice! {player} trebuie să fi tocit câteva perechi de pantofi.",
+      "5": "Opt Insigne străluceau în cutia lui {player}, și drumul Ligii s-a deschis în sfârșit.",
+      "6": "Și apoi Sala Gloriei! {player} a stat acolo unde stau doar Campionii.",
+      "7": "O sută de Pokémoni prinși și numărați. Unii zic că {player} îi caută pe toți câți există.",
+      "8": "Medalii cu duiumul, pentru lucruri pe care cei mai mulți nici nu le încearcă. Așa e {player}.",
+      "9": "Campion în trei regiuni acum, și tot pe drum. Povestea nu s-a terminat, nici pe departe."
+    },
+    "chat": {
+      "0": "„{phrase}”, ai zis! Ah, mi-a plăcut. Le-am spus tuturor.",
+      "1": "Știi că lumea tot zice „{phrase}” din cauza ta? Ce zici de asta?",
+      "2": "„{phrase}”... M-am tot gândit la asta toată săptămâna. Știi să umbli cu vorbele!"
+    },
+    "teach": {
+      "words": "Cuvinte noi pentru Vorbe de drum: {words}."
+    },
+    "swap": {
+      "which": "Uite ce car săptămâna asta. Ce-ți atrage privirea?",
+      "yours": "{thing}, o alegere bună! Și care dintre decorațiunile tale mi-o dai pe ea?"
     }
   },
   "homeBox": {
@@ -7949,7 +8097,8 @@
       "studio_sunburst": "Soare cu raze",
       "studio_tide": "Bălți de mare",
       "studio_peaks": "Vârfuri înzăpezite",
-      "studio_laurels": "Lauri"
+      "studio_laurels": "Lauri",
+      "studio_teahouse": "Ceainărie"
     },
     "frame": {
       "plain": "Simplă",

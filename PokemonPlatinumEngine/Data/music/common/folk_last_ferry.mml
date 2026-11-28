@@ -1,0 +1,20 @@
+# Last Ferry (plan 43 · LF9, the user's 35a): the last of the travelling singer's five tunes, an E-minor waltz for the
+# night crossing, a violin over a harp and a bowed bass. Original composition for this game. It waits for the user's
+# ear like every song of ours.
+title Last Ferry
+tempo 84
+meter 3/4
+reverb 0.36
+night none
+
+track lead violin vol=0.7 pan=0 rev=0.32
+  L o5 b4 e4 g4 | o5 f+4. e8 d4 | o5 e4 g4 b4 | o5 a2. |
+  o5 g4 f+4 e4 | o5 d4 f+4 a4 | o5 a4 f+4 d+4 | o5 e2. |
+
+track harp harp vol=0.46 pan=-0.25 rev=0.3
+  L o4 (e g b)2. | (d f+ a)2. | (e g b)2. | (c e a)2. |
+  (e g b)2. | (d f+ a)2. | (d+ f+ b)2. | (e g b)2. |
+
+track bass contrabass vol=0.52 rev=0.12
+  L o3 e2. | o3 d2. | o3 e2. | o3 a2. |
+  o3 e2. | o3 d2. | o3 b2. | o3 e2. |

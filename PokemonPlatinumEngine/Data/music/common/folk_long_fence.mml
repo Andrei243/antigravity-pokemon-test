@@ -1,0 +1,20 @@
+# The Long Fence (plan 43 · LF9, the user's 35a): the third of the travelling singer's five tunes, an easy D-major
+# country song, an ocarina's tune over a strummed guitar and a plucked bass, post after post along a meadow. Original
+# composition for this game. It waits for the user's ear like every song of ours.
+title The Long Fence
+tempo 100
+meter 4/4
+reverb 0.22
+night none
+
+track lead ocarina vol=0.64 pan=0 rev=0.24
+  L o5 f+4 a4 a4 b8 a8 | o5 f+2 e2 | o5 d4 f+4 a4 o6 d4 | o5 b2 a2 |
+  o5 g4 b4 a4 f+4 | o5 e4 f+8 e8 c+4 o4 a4 | o5 d4 e4 f+4 e4 | o5 d2. r4 |
+
+track guitar nylonguitar vol=0.42 pan=-0.3 rev=0.2
+  L o4 (d f+ a)4 (d f+ a)4 (d f+ a)4 (d f+ a)4 | (c+ e a)4 (c+ e a)4 (c+ e a)4 (c+ e a)4 | (d f+ a)4 (d f+ a)4 (d f+ a)4 (d f+ a)4 | (d g b)4 (d g b)4 (d g b)4 (d g b)4 |
+  (d g b)4 (d g b)4 (d g b)4 (d g b)4 | (c+ e a)4 (c+ e a)4 (c+ e a)4 (c+ e a)4 | (d f+ a)4 (d f+ a)4 (d f+ a)4 (d f+ a)4 | (d f+ a)4 (d f+ a)4 (d f+ a)2 |
+
+track bass contrabass vol=0.5 rev=0.1
+  L o3 d2 a2 | o3 a2 e2 | o3 d2 a2 | o3 g2 d2 |
+  o3 g2 d2 | o3 a2 e2 | o3 d2 a2 | o3 d2 a2 |

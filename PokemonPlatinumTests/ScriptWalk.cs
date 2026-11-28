@@ -342,6 +342,11 @@ internal sealed class ScriptWalk
                     foreach (string berry in new[] { "Cheri Berry", "Cheri Berry", "Cheri Berry", "Chesto Berry", "Pecha Berry", "Rawst Berry", "Aspear Berry" })
                         host.Bag.AddItem(ItemDatabase.Get(berry)!, 1);
                 });
+            // The travelling folk (plan 43 · LF9): a decoration in the PC for the swapper, a phrase given for the chatterer
+            if (i.Op == Op.Folk && i.Name == "swap")
+                Add("a decoration to swap", host => SecretBases.Add(host.Decorations, DecorationDatabase.IdOf("Pikachu Doll")));
+            if (i.Op == Op.Folk && i.Name == "chat")
+                Add("a phrase given", host => host.Story.SetPhrase("INTERVIEW", new[] { "feelings:happy", "people:friend" }));
             // A team that may enter any room of a later battle place (plan 37 · FC2): six of different species, for a triple room
             if (i.Op == Op.Facility && i.Other == "enough")
                 Add("a team of six that may enter", host =>

@@ -440,6 +440,10 @@
       "note": "first spoken at LumioseCity_BistroDeux.txt(27)",
       "provisional": true
     },
+    "bettina_quillfeather": {
+      "note": "first spoken at common.txt(5369)",
+      "provisional": true
+    },
     "bianca": {
       "note": "first spoken at aspertia_city.txt(128)",
       "provisional": true
@@ -5555,6 +5559,10 @@
         "accent": "en-us"
       }
     },
+    "juniper_tack": {
+      "note": "first spoken at common.txt(5347)",
+      "provisional": true
+    },
     "juno_barrow": {
       "brief": {
         "register": "woman",
@@ -9202,6 +9210,10 @@
       "note": "first spoken at motostoke.txt(49)",
       "provisional": true
     },
+    "marrow_finch": {
+      "note": "first spoken at common.txt(5319)",
+      "provisional": true
+    },
     "mars": {
       "brief": {
         "register": "woman",
@@ -9738,6 +9750,10 @@
         "pitch": 0.92,
         "accent": "en-us"
       }
+    },
+    "old_pell_dunmore": {
+      "note": "first spoken at common.txt(5337)",
+      "provisional": true
     },
     "oleana": {
       "note": "first spoken at Wyndon_RoseTower.txt(8)",
@@ -11247,6 +11263,10 @@
       "note": "first spoken at phone.txt(199)",
       "provisional": true
     },
+    "verbena_glossop": {
+      "note": "first spoken at common.txt(5383)",
+      "provisional": true
+    },
     "vesper": {
       "note": "first spoken at lumiose_city.txt(194)",
       "provisional": true
@@ -11592,6 +11612,7 @@
     "Berry Master": "berry_master",
     "Bertha": "bertha",
     "Bertrand": "bertrand",
+    "Bettina Quillfeather": "bettina_quillfeather",
     "Bianca": "bianca",
     "Big Man": "big_man",
     "Bike Shop owner": "bike_shop_owner",
@@ -11833,6 +11854,7 @@
     "Jessica": "jessica",
     "Joey": "joey",
     "Juan": "juan",
+    "Juniper Tack": "juniper_tack",
     "Jupiter": "jupiter",
     "Kabu": "kabu",
     "Kahili": "kahili",
@@ -11914,6 +11936,7 @@
     "Marley": "marley",
     "Marlon": "marlon",
     "Marnie": "marnie",
+    "Marrow Finch": "marrow_finch",
     "Mars": "mars",
     "Marshal": "marshal",
     "Mary": "mary",
@@ -11979,6 +12002,7 @@
     "Ola": "ola",
     "Old Lady": "old_lady",
     "Old Man": "look:old_man",
+    "Old Pell Dunmore": "old_pell_dunmore",
     "Old Woman": "look:old_woman",
     "Oleana": "oleana",
     "Olivia": "olivia",
@@ -12163,6 +12187,7 @@
     "Valerie": "valerie",
     "Valet": "valet",
     "Vance": "vance",
+    "Verbena Glossop": "verbena_glossop",
     "Vesper": "vesper",
     "Veteran": "veteran",
     "Veyra": "veyra",

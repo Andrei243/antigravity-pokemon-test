@@ -183,6 +183,8 @@ public sealed class VoiceKantoTests : IDisposable
         "script:TrainerTowerLobby.", "script:TrainerTowerRoof.", "script:celadon_city_restaurant.MealStand",
         // Lockwork's cell at Vermilion's harbour (plan 44 · SD3: its agents, its doorman and its admin, in battle too)
         "script:vermilion_city.Lockwork", "script:LockworkCellKanto.", "battle:lockwork_kanto_",
+        // The café counter in Celadon's restaurant (plan 43 · LF9), in the waitress's voice
+        "script:celadon_city_restaurant.Barista",
     };
 
     [Fact]

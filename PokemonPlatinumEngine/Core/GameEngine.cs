@@ -193,7 +193,9 @@ public enum GameState
     /// <summary>A ride of the beaches, trick surfing, a script's <c>ride surf</c> waiting on it (plan 42 · PS7).</summary>
     Ride,
     /// <summary>The loop catch at the warden's station, a script's <c>loop go</c> waiting on it (plan 44 · SD10).</summary>
-    Loop
+    Loop,
+    /// <summary>A café's card, a script's <c>cafe card</c> waiting on it (plan 43 · LF9).</summary>
+    CafeCard
 }
 
 public partial class GameEngine
@@ -1118,6 +1120,7 @@ public partial class GameEngine
             Photos = flow.Photos.ToSave(),
             CardDesign = CardDesignToSave(),
             CardAlbum = flow.CardAlbum.ToSave(),
+            CafeCards = flow.CafeCards.ToSave(),
             PhotoBook = flow.PhotoBook.ToSave(),
             LastStudioShot = flow.LastStudioShot,
             PhotoTour = flow.PhotoTour.ToSave(),
@@ -1849,6 +1852,9 @@ public partial class GameEngine
                 break;
             case GameState.TourReport:
                 UpdateTourReport();
+                break;
+            case GameState.CafeCard:
+                UpdateCafeCard();
                 break;
             case GameState.Phrases:
                 // The script that asked hears whether a phrase was given (plan 08 · P9), and the story keeps it
@@ -3721,6 +3727,9 @@ public partial class GameEngine
                 break;
             case GameState.TourReport:
                 DrawTourReport();
+                break;
+            case GameState.CafeCard:
+                ModernUi.DrawCafeCard(VirtualWidth, VirtualHeight, flow.CafeCardScreen);
                 break;
             case GameState.Studio:
                 ModernUi.DrawStudio(VirtualWidth, VirtualHeight, flow.StudioScreen, StudioFigureNow(), StudioPokemonNow());

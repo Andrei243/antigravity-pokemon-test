@@ -216,7 +216,8 @@ public class SecretBaseTests
         for (int i = 0; i < 10; i++) Assert.True(SecretBases.Add(store, desk));
         Assert.False(SecretBases.Add(store, desk));
         Assert.True(SecretBases.Add(store, DecorationDatabase.IdOf("Red Brick")));
-        Assert.Equal(120, DecorationDatabase.All.Count);
+        // Emerald's hundred and twenty and nine of ours (plan 43 · LF9: the cafés' kettle and the swapper's goods)
+        Assert.Equal(129, DecorationDatabase.All.Count);
         Assert.Equal(40, DecorationDatabase.Room(DecorationCategory.Doll));
         Assert.Equal((3, 2), DecorationDatabase.Get("Heavy Desk")!.Footprint);
         Assert.Equal(DecorationPlacement.Wall, DecorationDatabase.Get("DECOR_SEA_POSTER")!.Placement);

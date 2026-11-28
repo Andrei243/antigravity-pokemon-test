@@ -15,7 +15,7 @@ public enum BattleOutcome { None, Won, Lost, Fled, Caught }
 public sealed record LessonCatcher(string Name, Pokemon Own);
 
 /// <summary>The screens a script can open and wait for.</summary>
-public enum ScriptScreen { Starter, Shop, Pc, Travel, ChoosePokemon, HallOfFame, Wardrobe, ChooseItem, PoffinCooking, BallCapsules, SealShop, ContestPhoto, Ceremony, Credits, AlphPuzzle, TownMap, Phrase, NameRival, Crossing, BugContestResults, Athlon, Apricorns, ContestPainting, Bracket, Tournament, Jobs, PhotoAlbum, GlobalLink, Crafting, Training, GiftBox, TradeBoard, MissionBoard, DressingRoom, StageShow, PhotoBook, PhotoStudio, PhotoTour, TourReport, Delve, DelveBoard, Ride, LoopCatch }
+public enum ScriptScreen { Starter, Shop, Pc, Travel, ChoosePokemon, HallOfFame, Wardrobe, ChooseItem, PoffinCooking, BallCapsules, SealShop, ContestPhoto, Ceremony, Credits, AlphPuzzle, TownMap, Phrase, NameRival, Crossing, BugContestResults, Athlon, Apricorns, ContestPainting, Bracket, Tournament, Jobs, PhotoAlbum, GlobalLink, Crafting, Training, GiftBox, TradeBoard, MissionBoard, DressingRoom, StageShow, PhotoBook, PhotoStudio, PhotoTour, TourReport, Delve, DelveBoard, Ride, LoopCatch, CafeCard }
 
 /// <summary>
 /// What a script needs of the game it runs in. The <see cref="ScriptRunner"/> decides what happens and in what
@@ -825,6 +825,14 @@ public interface IScriptHost
 
     /// <summary>The Coin Case's coins, Pal Park's six and its show, and the game records the Villa's catalogue asks about.</summary>
     Models.Pastimes Pastimes { get; }
+
+    // ------------------------------------------------------------------ the cafés and the travelling folk (plan 43 · LF9)
+
+    /// <summary>The cafés' cards; null where a host keeps none (nothing is stamped).</summary>
+    Models.CafeCards? CafeCards => null;
+
+    /// <summary>What the storyteller's tale is told from: the counters, the Badges, the Halls of Fame, the medals.</summary>
+    Models.TaleFacts TaleFacts => Models.TaleFacts.None;
 
     /// <summary>What the Villa's catalogue reads of the game's records before it lists its later pieces.</summary>
     Models.VillaRecords VillaRecords { get; }

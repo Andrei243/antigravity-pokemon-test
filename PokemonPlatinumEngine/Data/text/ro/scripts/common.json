@@ -5300,5 +5300,199 @@
         "Altarul stă deschis și gol."
       ]
     }
+  ],
+  "FolkSinger": [
+    {
+      "en": [
+        "Marrow Finch"
+      ],
+      "text": [
+        "Marrow Finch"
+      ]
+    },
+    {
+      "en": [
+        "Marrow Finch, at your service! Songs are my trade, and every one's made to order."
+      ],
+      "text": [
+        "Marrow Finch, la dispoziția ta! Cântecele sunt meseria mea, și fiecare e făcut la comandă."
+      ]
+    },
+    {
+      "en": [
+        "Give me two words, and I'll make you a song out of them. How about it?"
+      ],
+      "text": [
+        "Dă-mi două cuvinte și-ți fac un cântec din ele. Ce zici?"
+      ]
+    },
+    {
+      "en": [
+        "There! That one's yours now. Hum it on the road, and think of old Marrow."
+      ],
+      "text": [
+        "Gata! Acum e al tău. Fredonează-l pe drum și gândește-te la bătrânul Marrow."
+      ]
+    },
+    {
+      "en": [
+        "No words today? That's all right. A song keeps until you're ready for it."
+      ],
+      "text": [
+        "Fără cuvinte azi? Nu-i nimic. Un cântec așteaptă până ești gata de el."
+      ]
+    }
+  ],
+  "FolkStoryteller": [
+    {
+      "en": [
+        "Old Pell Dunmore"
+      ],
+      "text": [
+        "Bătrânul Pell Dunmore"
+      ]
+    },
+    {
+      "en": [
+        "Sit down, sit down. Old Pell knows a tale or two, and there's one going round about you."
+      ],
+      "text": [
+        "Șezi, șezi. Bătrânul Pell știe o poveste-două, și umblă una și despre tine."
+      ]
+    },
+    {
+      "en": [
+        "And that's as far as it goes, for now. Come back when there's more to tell!"
+      ],
+      "text": [
+        "Și până aici merge, deocamdată. Revino când e mai mult de povestit!"
+      ]
+    }
+  ],
+  "FolkSwapper": [
+    {
+      "en": [
+        "Juniper Tack"
+      ],
+      "text": [
+        "Juniper Tack"
+      ]
+    },
+    {
+      "en": [
+        "Juniper Tack, swapper of bits and bobs! One of your decorations for one of mine?"
+      ],
+      "text": [
+        "Juniper Tack, schimbătoare de mărunțișuri! O decorațiune de-a ta pentru una de-a mea?"
+      ]
+    },
+    {
+      "en": [
+        "No? Fair enough. My satchel isn't going anywhere."
+      ],
+      "text": [
+        "Nu? Bine. Traista mea nu pleacă nicăieri."
+      ]
+    },
+    {
+      "en": [
+        "A fair swap! The {thing} is in your decoration PC now. Look after it!"
+      ],
+      "text": [
+        "Un schimb cinstit! {thing} e acum în PC-ul tău de decorațiuni. Ai grijă de ea!"
+      ]
+    },
+    {
+      "en": [
+        "Your decoration PC is empty! Come back when you've a thing or two to swap."
+      ],
+      "text": [
+        "PC-ul tău de decorațiuni e gol! Revino când ai ceva de schimbat."
+      ]
+    },
+    {
+      "en": [
+        "One swap a week, that's my rule. I'll have new bits next week!"
+      ],
+      "text": [
+        "Un schimb pe săptămână, asta-i regula mea. Săptămâna viitoare am lucruri noi!"
+      ]
+    }
+  ],
+  "FolkChatterer": [
+    {
+      "en": [
+        "Bettina Quillfeather"
+      ],
+      "text": [
+        "Bettina Quillfeather"
+      ]
+    },
+    {
+      "en": [
+        "Bettina Quillfeather, darling! I hear everything, you know. Everything!"
+      ],
+      "text": [
+        "Bettina Quillfeather, dragă! Eu aud tot, să știi. Tot!"
+      ]
+    },
+    {
+      "en": [
+        "But I've not heard a single word from you yet! Go on, say something to someone. Then I'll hear of it."
+      ],
+      "text": [
+        "Dar n-am auzit încă niciun cuvânt de la tine! Hai, spune ceva cuiva. Apoi o să aflu și eu."
+      ]
+    },
+    {
+      "en": [
+        "Oh, you do make the road more interesting. Do keep talking!"
+      ],
+      "text": [
+        "Ah, chiar faci drumul mai interesant. Mai vorbește!"
+      ]
+    }
+  ],
+  "FolkCollector": [
+    {
+      "en": [
+        "Verbena Glossop"
+      ],
+      "text": [
+        "Verbena Glossop"
+      ]
+    },
+    {
+      "en": [
+        "Verbena Glossop. I collect words, the old kind you only hear on the road."
+      ],
+      "text": [
+        "Verbena Glossop. Colecționez cuvinte, din cele vechi pe care le auzi doar pe drum."
+      ]
+    },
+    {
+      "en": [
+        "That's all I'll teach in one day. A head can only hold so much! Come and find me another day."
+      ],
+      "text": [
+        "Atât te învăț într-o zi. Un cap nu poate ține prea multe! Caută-mă altă dată."
+      ]
+    },
+    {
+      "en": [
+        "Use them well. A word is only worth something once it's said aloud."
+      ],
+      "text": [
+        "Folosește-le bine. Un cuvânt valorează ceva doar după ce e spus cu voce tare."
+      ]
+    },
+    {
+      "en": [
+        "You know every word I have! I shall have to go and collect some more."
+      ],
+      "text": [
+        "Știi toate cuvintele mele! Va trebui să mai adun altele."
+      ]
+    }
   ]
 }

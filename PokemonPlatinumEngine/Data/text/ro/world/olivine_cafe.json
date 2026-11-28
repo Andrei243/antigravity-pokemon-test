@@ -92,6 +92,66 @@
         ]
       }
     },
+    "olivine_cafe.barista": {
+      "name": {
+        "en": [
+          "Barista"
+        ],
+        "text": [
+          "Barista"
+        ]
+      }
+    },
+    "olivine_cafe.folk_singer": {
+      "name": {
+        "en": [
+          "Marrow Finch"
+        ],
+        "text": [
+          "Marrow Finch"
+        ]
+      }
+    },
+    "olivine_cafe.folk_storyteller": {
+      "name": {
+        "en": [
+          "Old Pell Dunmore"
+        ],
+        "text": [
+          "Bătrânul Pell Dunmore"
+        ]
+      }
+    },
+    "olivine_cafe.folk_swapper": {
+      "name": {
+        "en": [
+          "Juniper Tack"
+        ],
+        "text": [
+          "Juniper Tack"
+        ]
+      }
+    },
+    "olivine_cafe.folk_chatterer": {
+      "name": {
+        "en": [
+          "Bettina Quillfeather"
+        ],
+        "text": [
+          "Bettina Quillfeather"
+        ]
+      }
+    },
+    "olivine_cafe.folk_collector": {
+      "name": {
+        "en": [
+          "Verbena Glossop"
+        ],
+        "text": [
+          "Verbena Glossop"
+        ]
+      }
+    },
     "olivine_cafe.meal_stand": {
       "name": {
         "en": [

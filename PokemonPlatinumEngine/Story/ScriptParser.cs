@@ -1271,6 +1271,23 @@ public static class ScriptParser
             }
 
             // The loop catch (plan 44 · SD10): `loop go "<task>"`
+            // The cafés (plan 43 · LF9): `cafe menu "cabin"` asks the drinks, `cafe order "cabin"` pays for the one chosen
+            // and stamps the card, `cafe sip "cabin"` says its line, `cafe gift "cabin"` hands the tenth's gift over and
+            // `cafe card "cabin"` shows the card
+            case "cafe":
+            {
+                string cafeWord = r.OneOf("menu", "order", "sip", "gift", "card");
+                return new Instruction { Op = Op.Cafe, Line = line, Name = cafeWord, Other = r.Text("a café's id") };
+            }
+
+            // The travelling folk (plan 43 · LF9): `folk here "cabin"` (who sits in the café this week, RESULT 1 to 5 or 0),
+            // and what each of the five does: `folk sing`, `folk tell`, `folk swap`, `folk chat`, `folk teach`
+            case "folk":
+            {
+                string folkWord = r.OneOf("here", "sing", "tell", "swap", "chat", "teach");
+                return new Instruction { Op = Op.Folk, Line = line, Name = folkWord, Other = folkWord == "here" ? r.Text("a café's id") : "" };
+            }
+
             case "loop":
             {
                 string loopWord = r.OneOf("go");

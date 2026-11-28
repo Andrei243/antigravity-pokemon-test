@@ -14,6 +14,9 @@
 
 script OnEnter
   joinavenue visit
+  # The travelling folk (plan 43 · LF9): whoever of the five sits here this week
+  folk here "avenue"
+  call common.FolkSeat
   end
 
 
@@ -391,3 +394,34 @@ label Declined
 label NoRoom
   say "I'd love to open a shop here one day, but the avenue isn't busy enough for another yet. Bring in more visitors!"
   return
+
+
+# The café's counter (plan 43 · LF9): a drink of ours from cafes.json, paid for and drunk sitting with the lead; a
+# stamp on the café's card once a day, with a little of the lead's friendship, and the tenth stamp's gift once
+script Barista
+  face self player
+  speaker waitress "Barista"
+  say "Hi there! Something to sip while you watch the avenue go by?"
+  cafe menu "avenue"
+  if result == 0 goto Bye
+  cafe order "avenue"
+  if result == 0 goto Short
+  if result == 1 goto Served
+  say "Here you are! And that's another stamp on your café card."
+label Served
+  pose player sit
+  cafe sip "avenue"
+  cafe gift "avenue"
+  if result == 2 goto Full
+  cafe card "avenue"
+  say "Come back any day. Your card takes a stamp a day, and your Pokémon will like the company."
+  end
+label Short
+  say "Oh dear, you're a little short for that one. Another time!"
+  end
+label Full
+  say "Your card is full! There's a gift for it, but your decoration PC has no room. Make some, then come back."
+  end
+label Bye
+  say "No? Well, the seats are always here if you want to rest your feet."
+  end

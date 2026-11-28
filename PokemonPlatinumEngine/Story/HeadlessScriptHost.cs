@@ -401,6 +401,10 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     public Models.Pastimes Pastimes { get; } = new();
     public Models.VillaRecords VillaRecords { get; set; }
 
+    /// <summary>The cafés' cards (plan 43 · LF9), and what the storyteller tells from, as a test sets it.</summary>
+    public Models.CafeCards? CafeCards { get; } = new();
+    public Models.TaleFacts TaleFacts { get; set; } = Models.TaleFacts.None;
+
     public int? SlotsLeave { get; set; }
 
     public int PastimeAct(string what, int number, NPC? subject)

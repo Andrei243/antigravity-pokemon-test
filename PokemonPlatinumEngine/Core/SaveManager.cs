@@ -435,6 +435,10 @@ public class SaveData
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public List<Models.AlbumCard>? CardAlbum { get; set; }
 
+    /// <summary>The cafés' cards by café (plan 43 · LF9): stamps, the last stamp's day, the tenth's gift; null while empty, so an older save needs nothing.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Dictionary<string, Models.CafeCard>? CafeCards { get; set; }
+
     /// <summary>The photo book's records (plan 43 · LF4); null while empty. Its pictures are files of `photos/` beside the saves.</summary>
     public List<Models.PhotoPrint>? PhotoBook { get; set; }
 

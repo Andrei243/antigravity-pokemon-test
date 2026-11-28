@@ -3,6 +3,14 @@
   "area": "olivine_cafe",
   // A meal for the team (plan 39 · CR7; the place's MealStand script), shown once the crafting kit is in the bag
   "npcs": [
+    // The café's counter and the travelling folk (plan 43 · LF9): the barista's Barista script, and the five folk on one
+    // seat, each shown by the flag common.FolkSeat sets for the week
+    {"id": "olivine_cafe.barista", "name": "Barista", "npcType": "waitress", "x": 9, "y": 7, "facing": "Left", "script": "Barista"},
+    {"id": "olivine_cafe.folk_singer", "name": "Marrow Finch", "npcType": "musician", "x": 5, "y": 8, "facing": "Up", "script": "FolkSinger", "shownBy": "FLAG_FOLK_SINGER_HERE"},
+    {"id": "olivine_cafe.folk_storyteller", "name": "Old Pell Dunmore", "npcType": "old_man", "x": 5, "y": 8, "facing": "Up", "script": "FolkStoryteller", "shownBy": "FLAG_FOLK_STORYTELLER_HERE"},
+    {"id": "olivine_cafe.folk_swapper", "name": "Juniper Tack", "npcType": "backpacker_f", "x": 5, "y": 8, "facing": "Up", "script": "FolkSwapper", "shownBy": "FLAG_FOLK_SWAPPER_HERE"},
+    {"id": "olivine_cafe.folk_chatterer", "name": "Bettina Quillfeather", "npcType": "socialite", "x": 5, "y": 8, "facing": "Up", "script": "FolkChatterer", "shownBy": "FLAG_FOLK_CHATTERER_HERE"},
+    {"id": "olivine_cafe.folk_collector", "name": "Verbena Glossop", "npcType": "teacher", "x": 5, "y": 8, "facing": "Up", "script": "FolkCollector", "shownBy": "FLAG_FOLK_COLLECTOR_HERE"},
     {"id": "olivine_cafe.meal_stand", "name": "Waiter", "npcType": "waiter", "x": 9, "y": 3, "facing": "Down", "script": "MealStand", "shownBy": "FLAG_GOT_CRAFTING_KIT"}
   ],
   "bgmTrack": "johto/olivine",

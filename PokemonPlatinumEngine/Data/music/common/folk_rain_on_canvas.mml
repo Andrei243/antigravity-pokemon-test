@@ -1,0 +1,20 @@
+# Rain on Canvas (plan 43 · LF9, the user's 35a): the second of the travelling singer's five tunes, a slow A-minor
+# waltz, a flute over a harp's chords and a bowed bass, like rain heard from under a tent. Original composition for this
+# game. It waits for the user's ear like every song of ours.
+title Rain on Canvas
+tempo 96
+meter 3/4
+reverb 0.35
+night none
+
+track lead flute vol=0.66 pan=0 rev=0.32
+  L o5 e4 a4 b4 | o6 c2 o5 b4 | o5 a4 g4 e4 | o5 e2. |
+  o5 d4 f4 a4 | o5 g4. f8 e4 | o5 d4 e4 d4 | o4 a2. |
+
+track harp harp vol=0.4 pan=-0.25 rev=0.3
+  L o4 (c e a)2. | (c e a)2. | (c e g)2. | (e g b)2. |
+  (d f a)2. | (c e g)2. | (d g b)2. | (c e a)2. |
+
+track bass contrabass vol=0.46 rev=0.12
+  L o3 a2. | o3 a2. | o3 c2. | o3 e2. |
+  o3 d2. | o3 c2. | o3 g2. | o3 a2. |
