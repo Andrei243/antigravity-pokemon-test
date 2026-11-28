@@ -18,7 +18,10 @@
         { "species": "Dugtrio", "minLevel": 29, "maxLevel": 31, "weight": 15, "weather": ["Clear", "Cloudy", "Drought"] },
         { "species": "Trapinch", "minLevel": 28, "maxLevel": 30, "weight": 20, "weather": ["Sandstorm"] },
         // The strong one, sunk in the middle of the hollow
-        { "species": "Hippowdon", "minLevel": 46, "maxLevel": 48, "weight": 2 }
+        { "species": "Hippowdon", "minLevel": 46, "maxLevel": 48, "weight": 2 },
+        // Species of our own (plan 03 · D15): met once Galar's Hall of Fame is entered, at their own levels
+        { "species": "Duneconda", "minLevel": 231, "maxLevel": 235, "weight": 1 },
+        { "species": "Runedolmen", "minLevel": 234, "maxLevel": 238, "weight": 1 }
       ],
       "rustle": [
         { "species": "Drilbur", "minLevel": 28, "maxLevel": 31, "weight": 25 },

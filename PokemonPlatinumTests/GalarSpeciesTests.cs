@@ -20,7 +20,12 @@ public class GalarSpeciesTests
 
     private static Dictionary<string, string> Owe(string who, params string[] species) => species.ToDictionary(s => s, _ => who);
 
-    /// <summary>What the Galar Pokédex has that nothing in Galar gives yet, and who owes it. A session that gives one takes it off.</summary>
+    /// <summary>
+    /// What the Galar Pokédex has that nothing in Galar gives yet, and who owes it. A session that gives one takes it off.
+    /// (Since plan 03 · D15 thirteen are had after the Hall of Fame from the Eggs of the species of ours met in the
+    /// zones, which count as ways as Paldea's do: Basculin, Milcery, Stunfisk, Cufant and Copperajah, Qwilfish, Cramorant,
+    /// Ponyta and Rapidash, Indeedee, Morpeko, Pincurchin and Eiscue.)
+    /// </summary>
     public static readonly Dictionary<string, string> Owed = Owe(Places,
         "Vikavolt", "Obstagoon",
         "Shiftry", "Minccino", "Cinccino", 
@@ -34,15 +39,15 @@ public class GalarSpeciesTests
         "Cherubi", "Cherrim", "Stunky", "Skuntank",
         "Machop", "Machoke", "Machamp",
         "Goldeen", "Seaking", "Remoraid", "Octillery", "Shellder",
-        "Cloyster", "Feebas", "Milotic", "Basculin", "Wishiwashi", "Trubbish", "Garbodor",
+        "Cloyster", "Feebas", "Milotic", "Wishiwashi", "Trubbish", "Garbodor",
         
         "Gigalith", "Conkeldurr", 
         
-        "Milcery", "Alcremie", "Cutiefly", "Ribombee", "Ferroseed", "Ferrothorn",
+        "Alcremie", "Cutiefly", "Ribombee", "Ferroseed", "Ferrothorn",
         "Gourgeist", "Raichu",  "Vaporeon", "Jolteon",
            "Leafeon", "Glaceon",  "Flapple",
         "Appletun", "Espurr", "Meowstic", "Swirlix", "Slurpuff",  "Aromatisse", "Dewpider",
-        "Araquanid", "Wynaut", "Wobbuffet", "Chinchou", "Lanturn",         "Scraggy", "Scrafty", "Stunfisk", "Shuckle", "Barboach", "Whiscash",         "Cursola",
+        "Araquanid", "Wynaut", "Wobbuffet", "Chinchou", "Lanturn",         "Scraggy", "Scrafty", "Shuckle", "Barboach", "Whiscash",         "Cursola",
         "Salandit", "Salazzle", "Pawniard",
         "Bisharp", "Bonsly", "Sudowoodo", "Cleffa",
         "Clefairy", "Clefable", "Togepi", "Togetic", "Togekiss", "Munchlax", "Snorlax", "Cottonee",
@@ -50,16 +55,16 @@ public class GalarSpeciesTests
         "Duosion", "Reuniclus", "Escavalier", "Accelgor", "Elgyem", "Beheeyem",
         "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Skorupi", "Drapion",
         "Litwick", "Lampent", "Chandelure", "Weavile", "Sableye",
-        "Mawile", "Maractus", "Sigilyph",  "Mimikyu", "Cufant",
-        "Copperajah", "Qwilfish", "Frillish", "Jellicent", "Cramorant",
+        "Mawile", "Maractus", "Sigilyph",  "Mimikyu", 
+        "Frillish", "Jellicent", 
             
         "Heliolisk", "Hawlucha",   
-        "Runerigus", "Honedge", "Doublade", "Aegislash", "Ponyta", "Rapidash",
-        "Sinistea", "Polteageist", "Indeedee", "Trevenant", "Oranguru",
-        "Passimian", "Morpeko", "Falinks", "Drampa", "Turtonator", "Togedemaru",
-        "Pincurchin", "Mantyke", "Mantine", 
+        "Runerigus", "Honedge", "Doublade", "Aegislash", 
+        "Sinistea", "Polteageist", "Trevenant", "Oranguru",
+        "Passimian", "Falinks", "Drampa", "Turtonator", "Togedemaru",
+        "Mantyke", "Mantine", 
         "Dhelmise", "Lunatone", "Solrock", "Mime Jr.", "Mr. Mime", "Mr. Rime",
-        "Eiscue", "Rotom", "Ditto", "Dracozolt",
+        "Rotom", "Ditto", "Dracozolt",
         "Arctozolt", "Dracovish", "Arctovish", "Charmander", "Charmeleon", "Charizard", "Type: Null", "Silvally",
         "Deino", "Zweilous", "Hydreigon", 
         "Jangmo-o", "Hakamo-o", "Kommo-o", "Dreepy", "Drakloak", "Dragapult");

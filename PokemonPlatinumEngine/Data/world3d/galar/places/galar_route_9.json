@@ -23,7 +23,11 @@
         { "species": "Vanillish", "minLevel": 36, "maxLevel": 38, "weight": 20 },
         { "species": "Delibird", "minLevel": 36, "maxLevel": 38, "weight": 20 },
         { "species": "Cubchoo", "minLevel": 36, "maxLevel": 38, "weight": 20 },
-        { "species": "Bergmite", "minLevel": 36, "maxLevel": 38, "weight": 20 }
+        { "species": "Bergmite", "minLevel": 36, "maxLevel": 38, "weight": 20 },
+        // Species of our own (plan 03 · D15): met once Galar's Hall of Fame is entered, at their own levels
+        { "species": "Floeguin", "minLevel": 235, "maxLevel": 239, "weight": 1 },
+        { "species": "Auroramoth", "minLevel": 235, "maxLevel": 239, "weight": 1 },
+        { "species": "Frostruma", "minLevel": 231, "maxLevel": 235, "weight": 1 }
       ],
       "density": 2, "cap": 4
     },
@@ -36,7 +40,12 @@
         { "species": "Pelipper", "minLevel": 37, "maxLevel": 39, "weight": 20 },
         { "species": "Arrokuda", "minLevel": 36, "maxLevel": 38, "weight": 20 },
         { "species": "Pyukumuku", "minLevel": 36, "maxLevel": 38, "weight": 20 },
-        { "species": "Wailmer", "minLevel": 36, "maxLevel": 38, "weight": 20 }
+        { "species": "Wailmer", "minLevel": 36, "maxLevel": 38, "weight": 20 },
+        // Species of our own (plan 03 · D15): met once Galar's Hall of Fame is entered, at their own levels
+        { "species": "Rapierfin", "minLevel": 230, "maxLevel": 234, "weight": 1 },
+        { "species": "Gannetgulp", "minLevel": 229, "maxLevel": 233, "weight": 1 },
+        { "species": "Voltechinus", "minLevel": 229, "maxLevel": 233, "weight": 1 },
+        { "species": "Spinarmada", "minLevel": 238, "maxLevel": 242, "weight": 1 }
       ],
       "density": 2, "cap": 4
     },
@@ -49,7 +58,10 @@
         { "species": "Clobbopus", "minLevel": 36, "maxLevel": 38, "weight": 25 },
         { "species": "Binacle", "minLevel": 36, "maxLevel": 38, "weight": 25 },
         { "species": "Inkay", "minLevel": 36, "maxLevel": 38, "weight": 15, "time": "Night" },
-        { "species": "Mareanie", "minLevel": 36, "maxLevel": 38, "weight": 15 }
+        { "species": "Mareanie", "minLevel": 36, "maxLevel": 38, "weight": 15 },
+        // Species of our own (plan 03 · D15): met once Galar's Hall of Fame is entered, at their own levels
+        { "species": "Kraketsu", "minLevel": 233, "maxLevel": 237, "weight": 1 },
+        { "species": "Wraithreef", "minLevel": 234, "maxLevel": 238, "weight": 1 }
       ],
       "density": 2, "cap": 4
     }

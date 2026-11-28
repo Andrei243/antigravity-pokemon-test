@@ -18,7 +18,10 @@
         { "species": "Throh", "minLevel": 33, "maxLevel": 35, "weight": 15 },
         { "species": "Hattrem", "minLevel": 33, "maxLevel": 35, "weight": 15 },
         { "species": "Sirfetch'd", "minLevel": 35, "maxLevel": 36, "weight": 5 },
-        { "species": "Corsola-Galar", "minLevel": 33, "maxLevel": 35, "weight": 15 }
+        { "species": "Corsola-Galar", "minLevel": 33, "maxLevel": 35, "weight": 15 },
+        // Species of our own (plan 03 · D15): met once Galar's Hall of Fame is entered, at their own levels
+        { "species": "Paladrake", "minLevel": 234, "maxLevel": 238, "weight": 1 },
+        { "species": "Urngeist", "minLevel": 236, "maxLevel": 240, "weight": 1 }
       ],
       "density": 3, "cap": 5
     },
@@ -31,7 +34,9 @@
         { "species": "Snom", "minLevel": 34, "maxLevel": 36, "weight": 25 },
         { "species": "Vanillish", "minLevel": 34, "maxLevel": 36, "weight": 20 },
         { "species": "Sneasel", "minLevel": 34, "maxLevel": 36, "weight": 20 },
-        { "species": "Cubchoo", "minLevel": 34, "maxLevel": 36, "weight": 15 }
+        { "species": "Cubchoo", "minLevel": 34, "maxLevel": 36, "weight": 15 },
+        // Species of our own (plan 03 · D15): met once Galar's Hall of Fame is entered, at their own levels
+        { "species": "Wyrdstag", "minLevel": 238, "maxLevel": 242, "weight": 1 }
       ],
       "density": 3, "cap": 5
     }

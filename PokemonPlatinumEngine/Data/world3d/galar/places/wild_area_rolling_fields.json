@@ -21,7 +21,11 @@
         { "species": "Ralts", "minLevel": 9, "maxLevel": 12, "weight": 15, "weather": ["Fog"] },
         { "species": "Snom", "minLevel": 9, "maxLevel": 12, "weight": 20, "weather": ["Snow", "HeavySnow"] },
         // The strong one: over a Trainer's reach until three badges
-        { "species": "Onix", "minLevel": 36, "maxLevel": 38, "weight": 3 }
+        { "species": "Onix", "minLevel": 36, "maxLevel": 38, "weight": 3 },
+        // Species of our own (plan 03 · D15): met once Galar's Hall of Fame is entered, at their own levels
+        { "species": "Ramsworth", "minLevel": 227, "maxLevel": 231, "weight": 1 },
+        { "species": "Thistlewisp", "minLevel": 226, "maxLevel": 230, "weight": 1 },
+        { "species": "Crumbledrake", "minLevel": 230, "maxLevel": 234, "weight": 1 }
       ],
       "rustle": [
         { "species": "Hatenna", "minLevel": 9, "maxLevel": 12, "weight": 20 },

@@ -24,7 +24,10 @@
         { "species": "Sizzlipede", "minLevel": 13, "maxLevel": 16, "weight": 20, "weather": ["Drought"] },
         { "species": "Delibird", "minLevel": 13, "maxLevel": 16, "weight": 20, "weather": ["Snow", "HeavySnow"] },
         // The strong one, coiled on the top
-        { "species": "Steelix", "minLevel": 40, "maxLevel": 42, "weight": 2 }
+        { "species": "Steelix", "minLevel": 40, "maxLevel": 42, "weight": 2 },
+        // Species of our own (plan 03 · D15): met once Galar's Hall of Fame is entered, at their own levels
+        { "species": "Furnapede", "minLevel": 232, "maxLevel": 236, "weight": 1 },
+        { "species": "Glacivolt", "minLevel": 238, "maxLevel": 242, "weight": 1 }
       ],
       "rustle": [
         { "species": "Yamask-Galar", "minLevel": 13, "maxLevel": 16, "weight": 20 },

@@ -18,7 +18,10 @@
         { "species": "Crustle", "minLevel": 30, "maxLevel": 32, "weight": 15 },
         { "species": "Golett", "minLevel": 28, "maxLevel": 30, "weight": 15, "weather": ["Fog", "Cloudy"] },
         // The strong one, on the tallest stack
-        { "species": "Rhydon", "minLevel": 46, "maxLevel": 48, "weight": 2 }
+        { "species": "Rhydon", "minLevel": 46, "maxLevel": 48, "weight": 2 },
+        // Species of our own (plan 03 · D15): met once Galar's Hall of Fame is entered, at their own levels
+        { "species": "Henjourner", "minLevel": 235, "maxLevel": 239, "weight": 1 },
+        { "species": "Verdigrand", "minLevel": 236, "maxLevel": 240, "weight": 1 }
       ],
       "density": 3, "cap": 5
     }
