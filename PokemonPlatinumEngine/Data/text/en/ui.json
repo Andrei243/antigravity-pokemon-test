@@ -5377,7 +5377,7 @@
   "phrases": {
     "title": "Your words",
     "prompt": { "slots": "Choose the two words of your answer.", "groups": "What kind of word?", "words": "Which word?", "ready": "Is that what you want to say? Choose OK." },
-    "group": { "pokemon": "Pokémon", "moves": "Moves", "types": "Types", "feelings": "Feelings", "people": "People", "places": "Places", "time": "Time", "small": "Little words" },
+    "group": { "pokemon": "Pokémon", "moves": "Moves", "types": "Types", "feelings": "Feelings", "people": "People", "places": "Places", "time": "Time", "small": "Little words", "roadside": "Roadside Sayings" },
     "words": {
       "feelings": {
         "happy": "happy",
@@ -5503,7 +5503,155 @@
         "goodbye": "goodbye",
         "sparrow": "sparrow",
         "clockwork": "clockwork"
+      },
+      "roadside": {
+        "hearth": "hearth",
+        "crossroads": "crossroads",
+        "tinker": "tinker",
+        "lantern": "lantern",
+        "windfall": "windfall",
+        "stranger": "stranger",
+        "milestone": "milestone",
+        "campfire": "campfire",
+        "wayfarer": "wayfarer",
+        "kettle": "kettle",
+        "ferry": "ferry",
+        "signpost": "signpost",
+        "horizon": "horizon",
+        "homecoming": "homecoming",
+        "rucksack": "rucksack",
+        "almanac": "almanac",
+        "compass": "compass",
+        "harvest": "harvest",
+        "lodging": "lodging",
+        "journeyman": "journeyman",
+        "weathervane": "weathervane",
+        "lullaby": "lullaby",
+        "keepsake": "keepsake",
+        "farewell": "farewell"
       }
+    }
+  },
+  "cafe": {
+    "menu": {
+      "question": "What can I get you?",
+      "row": "{drink}   ${price}"
+    },
+    "card": {
+      "heading": "CAFÉ CARD",
+      "back": "Put away",
+      "count": "{n} of {of} stamps",
+      "toGo": "{n} more for the card's gift",
+      "gifted": "The card's gift is yours. Thank you!"
+    },
+    "name": {
+      "cabin": "Café Cabin",
+      "celadon": "Celadon Restaurant",
+      "olivine": "Olivine Café",
+      "sky_stand": "The Sky Stand",
+      "avenue": "Join Avenue Café",
+      "lumiose": "Café Lumière"
+    },
+    "drink": {
+      "moomoo_latte": "Moomoo Latte",
+      "oran_tea": "Oran Tea",
+      "honey_cocoa": "Honey Cocoa",
+      "lemonade": "Lemonade",
+      "pecha_float": "Pecha Float",
+      "rooftop_roast": "Rooftop Roast",
+      "harbour_tea": "Harbour Tea",
+      "sailors_cocoa": "Sailor's Cocoa",
+      "salted_caramel": "Salted Caramel",
+      "kettle_tea": "Kettle Tea",
+      "sea_breeze": "Sea Breeze",
+      "spiced_milk": "Spiced Milk",
+      "city_espresso": "City Espresso",
+      "iced_mint": "Iced Mint",
+      "berry_smoothie": "Berry Smoothie",
+      "cafe_creme": "Café Crème",
+      "rose_tisane": "Rose Tisane",
+      "chocolat_chaud": "Hot Chocolate"
+    },
+    "sip": {
+      "moomoo_latte": "The latte is warm and creamy. {lead} sips the froth off the top.",
+      "oran_tea": "The Oran Tea is bright and a little tart. {lead} looks refreshed.",
+      "honey_cocoa": "The cocoa is thick and sweet with honey. {lead} leans in for the smell.",
+      "lemonade": "The lemonade fizzes on the tongue. {lead} watches the bubbles rise.",
+      "pecha_float": "A scoop of ice cream bobs in the pink soda. {lead} gets the first spoonful.",
+      "rooftop_roast": "The coffee is dark and smooth. {lead} settles down beside you.",
+      "harbour_tea": "The tea tastes faintly of the sea air. {lead} curls up at your feet.",
+      "sailors_cocoa": "A big mug, a sailor's helping. {lead} helps you finish it.",
+      "salted_caramel": "Sweet, then a little salty. {lead} licks its lips.",
+      "kettle_tea": "Poured from the tin kettle, steaming. {lead} blows on its share to cool it.",
+      "sea_breeze": "Cool and fruity, with the whole cove below. {lead} looks out over the water.",
+      "spiced_milk": "Warm milk with a pinch of spice. {lead} sighs happily.",
+      "city_espresso": "Small and strong. {lead} sniffs it and sneezes.",
+      "iced_mint": "The ice clinks against the glass. {lead} enjoys the cool.",
+      "berry_smoothie": "Every berry of the season in one glass. {lead} wants another.",
+      "cafe_creme": "The cream swirls into the coffee. {lead} rests its head on the table.",
+      "rose_tisane": "It smells of a summer garden. {lead} closes its eyes.",
+      "chocolat_chaud": "Rich enough to stand a spoon in. {lead} gets chocolate on its nose."
+    },
+    "gift": {
+      "kettle": { "name": "Brass Kettle", "where": "The Brass Kettle was sent to your decoration PC." },
+      "teal": { "name": "Teal dye", "where": "Teal is now offered at every dye house." },
+      "teahouse": { "name": "Teahouse backdrop", "where": "The Teahouse backdrop is now in the photo studio." }
+    }
+  },
+  "folk": {
+    "tune": {
+      "0": "Morning Road",
+      "1": "Rain on Canvas",
+      "2": "The Long Fence",
+      "3": "Lamp Lane",
+      "4": "Last Ferry"
+    },
+    "song": {
+      "title": "This one is called {tune}. Here goes!",
+      "0": {
+        "verse": "Up with the sun on the morning road, a {a} heart and a {b} load...",
+        "refrain": "Oh, the road runs long and the road runs wide, with {a} and {b} by my side!"
+      },
+      "1": {
+        "verse": "Rain on the canvas, rain on the hill, {a} in the hollow and {b} on the sill...",
+        "refrain": "Let it pour, let it pour, {a} and {b} till the storm's no more!"
+      },
+      "2": {
+        "verse": "Along the long fence where the meadow ends, {a} for the stranger and {b} for friends...",
+        "refrain": "Post after post, mile after mile, {a} and {b} and a traveller's smile!"
+      },
+      "3": {
+        "verse": "Down Lamp Lane where the windows glow, {a} up above and {b} below...",
+        "refrain": "Light the lamps, one by one, {a} and {b} till the night is done!"
+      },
+      "4": {
+        "verse": "The last ferry's calling across the bay, {a} to keep and {b} to say...",
+        "refrain": "Row us home, row us slow, {a} and {b} wherever we go!"
+      }
+    },
+    "tale": {
+      "0": "Gather round! This is the tale of a young Trainer called {player}, who set out with one Pokémon and a long road ahead.",
+      "1": "At the first Gym, {player} won a Badge, and folk along the road began to say the name.",
+      "2": "Soon a whole crowd of Pokémon travelled with {player}, caught in grass and caves and water.",
+      "3": "Trainer after trainer stepped up to battle, and trainer after trainer walked away beaten.",
+      "4": "Ten thousand steps and more, they say! {player} must have worn out a few pairs of shoes.",
+      "5": "Eight Badges shone on {player}'s case, and the League's road opened at last.",
+      "6": "And then the Hall of Fame! {player} stood where only Champions stand.",
+      "7": "A hundred Pokémon caught and counted. Some say {player} is chasing every one there is.",
+      "8": "Medals by the dozen, for things most of us never even try. That's {player} for you.",
+      "9": "Champion of three regions now, and still on the road. The tale isn't finished, not by half."
+    },
+    "chat": {
+      "0": "\"{phrase}\", you said! Oh, I liked that. I've been telling everyone.",
+      "1": "Do you know, people are still saying \"{phrase}\" because of you? Isn't that something?",
+      "2": "\"{phrase}\"... I've been turning that over all week. You've a way with words!"
+    },
+    "teach": {
+      "words": "New words for your Roadside Sayings: {words}."
+    },
+    "swap": {
+      "which": "Here's what I'm carrying this week. Which catches your eye?",
+      "yours": "The {thing}, a fine pick! And which of your decorations will you give me for it?"
     }
   },
   "scriptLines": {
@@ -7600,7 +7748,8 @@
       "studio_sunburst": "Sunburst",
       "studio_tide": "Tide Pools",
       "studio_peaks": "Snowy Peaks",
-      "studio_laurels": "Laurels"
+      "studio_laurels": "Laurels",
+      "studio_teahouse": "Teahouse"
     },
     "frame": {
       "plain": "Plain",

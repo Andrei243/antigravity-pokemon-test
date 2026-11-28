@@ -288,6 +288,9 @@ public partial class GameEngine
     {
         public Pastimes Pastimes => game.flow.Pastimes;
         public VillaRecords VillaRecords => game.VillaRecordsNow;
+        // The cafés and the travelling folk (plan 43 · LF9)
+        public CafeCards? CafeCards => game.flow.CafeCards;
+        public TaleFacts TaleFacts => game.TaleFactsNow();
         public int PastimeAct(string what, int number, NPC? subject) => game.PastimeAct(what, number, subject);
     }
 }

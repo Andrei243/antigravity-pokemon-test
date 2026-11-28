@@ -4,6 +4,14 @@
   "area": "celadon_city_restaurant",
   // A meal for the team (plan 39 · CR7; the place's MealStand script), shown once the crafting kit is in the bag
   "npcs": [
+    // The café's counter and the travelling folk (plan 43 · LF9): the barista's Barista script, and the five folk on one
+    // seat, each shown by the flag common.FolkSeat sets for the week
+    {"id": "celadon_city_restaurant.barista", "name": "Barista", "npcType": "waitress", "x": 9, "y": 6, "facing": "Left", "script": "Barista"},
+    {"id": "celadon_city_restaurant.folk_singer", "name": "Marrow Finch", "npcType": "musician", "x": 3, "y": 4, "facing": "Left", "script": "FolkSinger", "shownBy": "FLAG_FOLK_SINGER_HERE"},
+    {"id": "celadon_city_restaurant.folk_storyteller", "name": "Old Pell Dunmore", "npcType": "old_man", "x": 3, "y": 4, "facing": "Left", "script": "FolkStoryteller", "shownBy": "FLAG_FOLK_STORYTELLER_HERE"},
+    {"id": "celadon_city_restaurant.folk_swapper", "name": "Juniper Tack", "npcType": "backpacker_f", "x": 3, "y": 4, "facing": "Left", "script": "FolkSwapper", "shownBy": "FLAG_FOLK_SWAPPER_HERE"},
+    {"id": "celadon_city_restaurant.folk_chatterer", "name": "Bettina Quillfeather", "npcType": "socialite", "x": 3, "y": 4, "facing": "Left", "script": "FolkChatterer", "shownBy": "FLAG_FOLK_CHATTERER_HERE"},
+    {"id": "celadon_city_restaurant.folk_collector", "name": "Verbena Glossop", "npcType": "teacher", "x": 3, "y": 4, "facing": "Left", "script": "FolkCollector", "shownBy": "FLAG_FOLK_COLLECTOR_HERE"},
     {"id": "celadon_city_restaurant.meal_stand", "name": "Waiter", "npcType": "waiter", "x": 9, "y": 8, "facing": "Left", "script": "MealStand", "shownBy": "FLAG_GOT_CRAFTING_KIT"}
   ],
   "bgmTrack": "kanto/celadon",

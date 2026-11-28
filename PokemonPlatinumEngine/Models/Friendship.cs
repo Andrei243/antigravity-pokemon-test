@@ -23,7 +23,9 @@ public enum FriendshipEvent
     /// <summary>Fed a berry or a Poffin in camp (plan 10 · F6, ours), once a visit.</summary>
     Fed,
     /// <summary>A mark a battle left cleaned off its coat (plan 35 · BN1, ours), once a day.</summary>
-    Groomed
+    Groomed,
+    /// <summary>A drink with the player at a café (plan 43 · LF9, ours), once a day at each café.</summary>
+    Cafe
 }
 
 /// <summary>
@@ -62,6 +64,8 @@ public static class FriendshipRules
         FriendshipEvent.Fed => (5, 3, 2),
         // The care book's grooming (plan 35 · BN1): a little less than a pat
         FriendshipEvent.Groomed => (2, 1, 1),
+        // A café's drink (plan 43 · LF9): as much as a grooming, once a day at each café
+        FriendshipEvent.Cafe => (2, 1, 1),
         _ => (0, 0, 0)
     };
 

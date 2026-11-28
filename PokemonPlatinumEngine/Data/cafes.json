@@ -1,0 +1,58 @@
+{
+  // The cafés (plan 43 · LF9; docs/data-files.md, "Cafés"): hand-written, ours. Each café is a counter in a room that
+  // was there (or the stand of ours on Lilycove's roof), with three drinks of ours at prices of ours. A drink's name and
+  // the line said as it is drunk are ui.json's `cafe.drink.<id>` and `cafe.sip.<id>`, the café's name `cafe.name.<id>`.
+  // "gift" is the café's own of the three tenth-stamp gifts (the Brass Kettle, the Teal dye, the Teahouse backdrop):
+  // a tenth stamp gives it, or the first of the other two not yet had where it is had already, and the kettle once all
+  // three are. The order of the cafés is the travelling folk's seats' order (Models/TravellingFolk.cs)
+  "cafes": [
+    {
+      "id": "cabin", "region": "sinnoh", "place": "CafeCabin", "gift": "kettle",
+      "drinks": [
+        { "id": "moomoo_latte", "price": 300 },
+        { "id": "oran_tea", "price": 200 },
+        { "id": "honey_cocoa", "price": 350 }
+      ]
+    },
+    {
+      "id": "celadon", "region": "kanto", "place": "celadon_city_restaurant", "gift": "teahouse",
+      "drinks": [
+        { "id": "lemonade", "price": 250 },
+        { "id": "pecha_float", "price": 400 },
+        { "id": "rooftop_roast", "price": 300 }
+      ]
+    },
+    {
+      "id": "olivine", "region": "johto", "place": "olivine_cafe", "gift": "teal",
+      "drinks": [
+        { "id": "harbour_tea", "price": 200 },
+        { "id": "sailors_cocoa", "price": 300 },
+        { "id": "salted_caramel", "price": 400 }
+      ]
+    },
+    {
+      "id": "sky_stand", "region": "hoenn", "place": "lilycove_city_department_store_rooftop", "gift": "kettle",
+      "drinks": [
+        { "id": "kettle_tea", "price": 150 },
+        { "id": "sea_breeze", "price": 250 },
+        { "id": "spiced_milk", "price": 300 }
+      ]
+    },
+    {
+      "id": "avenue", "region": "unova", "place": "join_avenue", "gift": "teahouse",
+      "drinks": [
+        { "id": "city_espresso", "price": 300 },
+        { "id": "iced_mint", "price": 250 },
+        { "id": "berry_smoothie", "price": 450 }
+      ]
+    },
+    {
+      "id": "lumiose", "region": "kalos", "place": "LumioseCity_Cafe", "gift": "teal",
+      "drinks": [
+        { "id": "cafe_creme", "price": 350 },
+        { "id": "rose_tisane", "price": 300 },
+        { "id": "chocolat_chaud", "price": 450 }
+      ]
+    }
+  ]
+}

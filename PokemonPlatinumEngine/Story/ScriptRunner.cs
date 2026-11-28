@@ -403,6 +403,9 @@ public sealed partial class ScriptRunner
         Op.Delve => i.Name is "go" or "board",
         // A try of the loop catch is the player's to play (plan 44 · SD10)
         Op.Loop => true,
+        // The cafés' menu and the swapper's offer are questions, the card a screen; the rest is paid, said or counted (plan 43 · LF9)
+        Op.Cafe => i.Name is "menu" or "card",
+        Op.Folk => i.Name == "swap",
         // A drill is a screen the player plays; the rest is asked and changed without one (plan 36 · TR2)
         Op.Train => i.Name == "drill" || i.Name is "peak" or "tera" && i.Other != "check",
         // A power is learned or granted without a screen (plan 36 · TR8)
@@ -1624,6 +1627,13 @@ public sealed partial class ScriptRunner
             // The loop catch (plan 44 · SD10)
             case Op.Loop:
                 LoopCommand(i);
+                break;
+            // The cafés and the travelling folk (plan 43 · LF9)
+            case Op.Cafe:
+                CafeCommand(i);
+                break;
+            case Op.Folk:
+                FolkCommand(i);
                 break;
             // The training hall (plan 36 · TR2)
             case Op.Train:

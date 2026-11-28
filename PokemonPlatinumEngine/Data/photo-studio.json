@@ -8,7 +8,8 @@
     { "id": "studio_sunburst", "top": "#fff0c2", "bottom": "#f7c070", "pattern": "Rays", "ink": "#eaa24c", "unlock": "start" },
     { "id": "studio_tide", "top": "#d4f2ee", "bottom": "#8fd3c8", "pattern": "Waves", "ink": "#5db8aa", "unlock": "badges:hoenn" },
     { "id": "studio_peaks", "top": "#dde6f4", "bottom": "#aebfdc", "pattern": "Hills", "ink": "#8499c2", "unlock": "badges:sinnoh" },
-    { "id": "studio_laurels", "top": "#fff6d6", "bottom": "#e9d78f", "pattern": "Leaves", "ink": "#c7ad55", "unlock": "champion:sinnoh" }
+    { "id": "studio_laurels", "top": "#fff6d6", "bottom": "#e9d78f", "pattern": "Leaves", "ink": "#c7ad55", "unlock": "champion:sinnoh" },
+    { "id": "studio_teahouse", "top": "#f4e6cc", "bottom": "#c89a6a", "pattern": "Stripes", "ink": "#a8784c", "unlock": "cafe:gift" }
   ],
   "frames": [
     { "id": "plain", "color": "#ffffff", "accent": "#d8d0bc", "style": "Plain", "unlock": "start" },

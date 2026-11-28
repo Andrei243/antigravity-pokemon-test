@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Graphics;
 using PokemonPlatinumEngine.UI;
@@ -16,7 +17,9 @@ public partial class GameEngine
     {
         flow.State = GameState.Salon;
         if (dye)
-            flow.SalonScreen.OpenDye(flow.Wardrobe, berry => ItemDatabase.Get(berry) is { } item && flow.Bag.GetQuantity(item) > 0);
+            flow.SalonScreen.OpenDye(flow.Wardrobe, berry => ItemDatabase.Get(berry) is { } item && flow.Bag.GetQuantity(item) > 0,
+                // The cafés' teal (plan 43 · LF9), a tenth stamp's gift, which no counter sells
+                flow.Story.Has(Models.CafeCards.FlagOf(Models.CafeGift.Teal)) ? new HashSet<string> { Models.CafeCards.TealDye } : null);
         else flow.SalonScreen.OpenSalon(flow.Wardrobe);
     }
 

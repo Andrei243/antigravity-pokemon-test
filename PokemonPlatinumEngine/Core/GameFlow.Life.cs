@@ -15,6 +15,12 @@ public sealed partial class GameFlow
     /// <summary>The cards of the people beaten (plan 43 · LF2).</summary>
     public CardAlbum CardAlbum { get; } = new();
 
+    /// <summary>The cafés' cards (plan 43 · LF9).</summary>
+    public CafeCards CafeCards { get; } = new();
+
+    /// <summary>The café card shown over the field (plan 43 · LF9).</summary>
+    public UI.CafeCardScreen CafeCardScreen { get; } = new();
+
     /// <summary>The card designer (plan 43 · LF1).</summary>
     public CardDesignScreen CardDesignScreen { get; } = new();
 

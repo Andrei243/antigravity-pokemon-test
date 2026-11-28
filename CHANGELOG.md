@@ -4,6 +4,9 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Cafés: the Café Cabin, Celadon City's restaurant, the Olivine Café, a new stand on the roof of Lilycove's Department Store, Join Avenue's café and Café Lumière in Lumiose City each have a counter with three drinks. Sit down with your Pokémon for a drink: once a day at each café it grows a little fonder of you and your café card gets a stamp, and ten stamps bring a gift (a Brass Kettle for your decorations, the Teal dye, or a Teahouse backdrop for the photo studio).
+- Five travelling folk move between the six cafés each week: a singer who makes a song of two words you give, to one of five tunes; a storyteller whose tale about you grows as your journey does; a swapper who trades one of your decorations for one of hers; a chatterer who remembers what you last said; and a word-collector who teaches the phrase picker a new group, Roadside Sayings.
+
 - Sixteen Carpathian Pokémon now wake into a Tale Form of their own when their trainer tells the tale they belong to: Sanziana and Buburoza turn midsummer gold, Fierander glows white-hot and Hutulmare grows a mane of golden fire, Spiriduke's smoke catches fire, Buciumbill's horn rings in a ring of light, Babadochia and Capraneagra frost over, Zimbrunt, Ursabrun and Hategant are crowned with standing stones, Codrulynx is cloaked in moss, and more.
 
 - Cards of the people you beat: your first win over a Gym Leader, one of an Elite Four or a Champion of any region gives you their card, with their portrait, their team, their colours and a line of theirs. They are on a new last page of the Trainer Card, nine to a sheet by region, and any one opens large. On a save from before this, a person you had already beaten gives their card only if you beat them again (a rematch, or their team beyond the League); one the game never lets you battle again has no card in that save.

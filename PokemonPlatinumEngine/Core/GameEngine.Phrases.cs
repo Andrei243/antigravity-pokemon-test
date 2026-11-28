@@ -21,7 +21,8 @@ public partial class GameEngine
         var moves = flow.Party.Members.Where(p => !p.IsEgg)
             .SelectMany(p => p.Moves)
             .Select(m => m.Data.Name);
-        return new PhraseGroups(seen, moves);
+        // The Roadside Sayings the travelling word-collector has taught (plan 43 · LF9)
+        return new PhraseGroups(seen, moves, Models.TravellingFolk.Taught(flow.Story.Var(Models.TravellingFolk.TaughtVar)));
     }
 
     /// <summary>The picker, open on the phrase kept under <paramref name="name"/>; the script waits on it.</summary>

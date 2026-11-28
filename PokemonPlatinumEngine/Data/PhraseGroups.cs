@@ -19,7 +19,9 @@ public enum PhraseGroup
     Places,
     Time,
     /// <summary>Small words that join the others: and, very, not, together…</summary>
-    Small
+    Small,
+    /// <summary>The Roadside Sayings (plan 43 · LF9, the user's 36a): only those the travelling word-collector has taught.</summary>
+    Roadside
 }
 
 /// <summary>
@@ -41,7 +43,7 @@ public sealed class PhraseGroups
     private readonly IReadOnlyList<string>[] words;
 
     /// <summary>The groups for a player who has seen <paramref name="pokemon"/> and whose team knows <paramref name="moves"/> (the data's names; unknown ones are passed over, repeats kept once).</summary>
-    public PhraseGroups(IEnumerable<string> pokemon, IEnumerable<string> moves)
+    public PhraseGroups(IEnumerable<string> pokemon, IEnumerable<string> moves, IEnumerable<string>? roadside = null)
     {
         words = new IReadOnlyList<string>[All.Count];
         foreach (var group in All)
@@ -50,6 +52,7 @@ public sealed class PhraseGroups
                 PhraseGroup.Pokemon => pokemon.Where(s => PokemonDatabase.Get(s)?.Name == s).Distinct().Select(s => Key(group, s)).ToList(),
                 PhraseGroup.Moves => moves.Where(m => MoveDatabase.Get(m).Name == m).Distinct().Select(m => Key(group, m)).ToList(),
                 PhraseGroup.Types => TypeChart.TypesWithSpecies.Select(t => Key(group, t.ToString())).ToList(),
+                PhraseGroup.Roadside => (roadside ?? Array.Empty<string>()).Where(w => OwnWords(group).Contains(w)).Distinct().Select(w => Key(group, w)).ToList(),
                 _ => OwnWords(group).Select(w => Key(group, w)).ToList()
             };
     }
@@ -80,6 +83,7 @@ public sealed class PhraseGroups
         PhraseGroup.People => "people",
         PhraseGroup.Places => "places",
         PhraseGroup.Time => "time",
+        PhraseGroup.Roadside => "roadside",
         _ => "small"
     };
 
@@ -165,6 +169,13 @@ public sealed class PhraseGroups
             "more", "together", "best", "number1", "please", "thanks", "hello", "goodbye",
             // Two odd ones at the end (plan 40 · GE7, the user's 19b): the answer that opens the gift box
             "sparrow", "clockwork"
+        },
+        PhraseGroup.Roadside => new[]
+        {
+            // The first six the collector teaches (the user's 36a), then ours, six at a visit
+            "hearth", "crossroads", "tinker", "lantern", "windfall", "stranger", "milestone", "campfire", "wayfarer", "kettle",
+            "ferry", "signpost", "horizon", "homecoming", "rucksack", "almanac", "compass", "harvest", "lodging", "journeyman",
+            "weathervane", "lullaby", "keepsake", "farewell"
         },
         _ => Array.Empty<string>()
     };

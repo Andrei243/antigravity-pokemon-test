@@ -44,6 +44,8 @@ public partial class GameEngine
     {
         flow.CardDesign = save?.CardDesign?.Copy();
         LoadTheAlbum(save);
+        // The cafés' cards (plan 43 · LF9)
+        flow.CafeCards.Load(save?.CafeCards);
         flow.PhotoBook.Load(save?.PhotoBook);
         // The studio's last composition (plan 43 · LF5's leftover): what is no longer had falls back as the studio opens
         flow.LastStudioShot = save?.LastStudioShot;

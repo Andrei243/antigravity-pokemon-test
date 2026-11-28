@@ -101,6 +101,65 @@
   "signboards": [],
   "npcs": [
     {
+      "id": "barista",
+      "name": "Barista",
+      "npcType": "waitress",
+      "x": 8,
+      "y": 4,
+      "facing": "Down",
+      "script": "Barista"
+    },
+    {
+      "id": "folk_singer",
+      "name": "Marrow Finch",
+      "npcType": "musician",
+      "x": 2,
+      "y": 5,
+      "facing": "Right",
+      "script": "FolkSinger",
+      "shownBy": "FLAG_FOLK_SINGER_HERE"
+    },
+    {
+      "id": "folk_storyteller",
+      "name": "Old Pell Dunmore",
+      "npcType": "old_man",
+      "x": 2,
+      "y": 5,
+      "facing": "Right",
+      "script": "FolkStoryteller",
+      "shownBy": "FLAG_FOLK_STORYTELLER_HERE"
+    },
+    {
+      "id": "folk_swapper",
+      "name": "Juniper Tack",
+      "npcType": "backpacker_f",
+      "x": 2,
+      "y": 5,
+      "facing": "Right",
+      "script": "FolkSwapper",
+      "shownBy": "FLAG_FOLK_SWAPPER_HERE"
+    },
+    {
+      "id": "folk_chatterer",
+      "name": "Bettina Quillfeather",
+      "npcType": "socialite",
+      "x": 2,
+      "y": 5,
+      "facing": "Right",
+      "script": "FolkChatterer",
+      "shownBy": "FLAG_FOLK_CHATTERER_HERE"
+    },
+    {
+      "id": "folk_collector",
+      "name": "Verbena Glossop",
+      "npcType": "teacher",
+      "x": 2,
+      "y": 5,
+      "facing": "Right",
+      "script": "FolkCollector",
+      "shownBy": "FLAG_FOLK_COLLECTOR_HERE"
+    },
+    {
       "id": "grandpa",
       "name": "Regular",
       "npcType": "old_man",

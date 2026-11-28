@@ -226,10 +226,19 @@ public sealed class StoryState
     public void SetPhrase(string name, IReadOnlyList<string> words)
     {
         if (name.Length == 0) return;
+        // The last phrase given, whatever it was given for, is kept under LAST too (plan 43 · LF9: the chatterer's)
+        if (name != LastPhrase && !(phrases.TryGetValue(LastPhrase, out var last) && last.SequenceEqual(words)))
+        {
+            phrases[LastPhrase] = words.ToList();
+            Revision++;
+        }
         if (phrases.TryGetValue(name, out var had) && had.SequenceEqual(words)) return;
         phrases[name] = words.ToList();
         Revision++;
     }
+
+    /// <summary>The name the last phrase given is kept under as well (plan 43 · LF9): the travelling chatterer's.</summary>
+    public const string LastPhrase = "LAST";
 
     /// <summary>The phrases a save kept (<c>SaveData.StoryPhrases</c>): none in a save from before they were kept.</summary>
     public void RestorePhrases(IReadOnlyDictionary<string, List<string>>? saved)

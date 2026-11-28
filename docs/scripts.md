@@ -1535,6 +1535,24 @@ Plan 42 · PS1, PS2 (`Models/StageShow/`, `Data/show-props.json`, `Data/stage-sh
 
 The card-flip tables (plan 42 · PS3) are words of `gamecorner`: `gamecorner cards` seats the player at a table (the script waits; the coins come back to the case), `gamecorner prize goldenrod` asks from Goldenrod's list (HeartGold's TMs and held items), and `gamecorner pokemon` asks which of Goldenrod's three Pokémon (`RESULT` 1 to 3, 0 none; `{thing}` and `{price}`), whose price `gamecorner pay` takes (`RESULT` 0 with too few coins).
 
+### The cafés and the travelling folk
+
+Plan 43 · LF9 (`Models/Cafes.cs`, `Models/TravellingFolk.cs`, `Data/cafes.json`, `Story/ScriptRunner.Cafes.cs`). A café's id must be one of `cafes.json`'s. The six cafés' counters are each place's own `Barista` script (the Café Cabin, Celadon City's restaurant, the Olivine Café, the Sky Stand on Lilycove's roof, Join Avenue's café and Café Lumière in Lumiose City), and each place's `OnEnter` says `folk here "<id>"` and calls `common.FolkSeat`, which turns the answer into the five `FLAG_FOLK_<WHO>_HERE` flags; the five folk stand on one seat of every café, each shown by their flag, and speak through `common.FolkSinger`, `FolkStoryteller`, `FolkSwapper`, `FolkChatterer` and `FolkCollector`.
+
+| Command | What it does |
+|---|---|
+| `cafe menu "cabin"` | Asks which of the café's three drinks, each with its price: `RESULT` 1 to 3, or 0 for none. `{thing}` names it and `{price}` its price. |
+| `cafe order "cabin"` | Pays for the drink chosen: `RESULT` 0 short of money (nothing paid), 1 paid with the card stamped already today, 2 paid and stamped (the lead's friendship raised a little, `FriendshipEvent.Cafe`), 3 the tenth stamp, its gift due. `{number}` the card's stamps. |
+| `cafe sip "cabin"` | Says the drink's line (`cafe.sip.<id>`, the lead named). |
+| `cafe gift "cabin"` | The tenth stamp's gift handed over with the item fanfare and its two lines: `RESULT` 1, 2 with no room for the kettle in the decoration PC (nothing given), 0 with none due. Once a card's. `{thing}` names it. |
+| `cafe card "cabin"` | The café's card on its screen (`ScriptScreen.CafeCard`); the script waits until it is put away. Nothing is shown in a game with no window. |
+| `folk here "cabin"` | Who of the five sits in the café this week (`TravellingFolk.Seating`, a stable hash of the week's number, Monday to Sunday): `RESULT` 1 the singer, 2 the storyteller, 3 the swapper, 4 the chatterer, 5 the word-collector, 0 nobody. |
+| `folk sing` | The phrase `SONG` sung (`phrase SONG` asks for it first) to the tune its two words' keys choose (FNV-1a, one of five songs of `Data/music/common/folk_*.mml`), which goes on playing (`music area` brings the place's own back): `RESULT` the tune, 1 to 5, or 0 with no whole phrase. `{thing}` the tune's name. |
+| `folk tell` | The tale of the player, a line to each chapter whose mark the counters, the Badges, the Halls of Fame and the medals have passed (`IScriptHost.TaleFacts`): `RESULT` the chapters past the opening. |
+| `folk swap` | Asks which of the week's three decorations of ours and then which of the decoration PC's own to give for it: `RESULT` 1 swapped (`{thing}` names what came), 2 not, 0 with nothing in the PC, 3 swapped already this week (`VAR_FOLK_SWAP_WEEK`). |
+| `folk chat` | Chatters with the last phrase the player gave, whatever it was for (`StoryState.LastPhrase`, `LAST`): `RESULT` 1, or 0 with none given. |
+| `folk teach` | Teaches the next six of the Roadside Sayings, the phrase picker's ninth group, once a day (`VAR_FOLK_WORDS_TAUGHT`, `VAR_FOLK_WORDS_DAY`): `RESULT` and `{number}` how many, 0 with today's lesson given or every word taught. |
+
 ### The rides
 
 Plan 42 · PS7 (`Models/Rides/TrickSurf.cs`, `Data/surf-courses.json`; `docs/mechanics/rulings.md`, "Trick surfing"). Words of `ride` (`Op.Ride`), told from the Ride Pager's `ride "Tauros"` and `ride off` (`Op.RidePokemon`) by the word after it; Hau'oli's surf hut (`hauoli_city.SurfHut`) says them. A course's id must be one of `surf-courses.json`'s.
