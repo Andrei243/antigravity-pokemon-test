@@ -31014,7 +31014,7 @@ way -
   Kleavor> Kleavor stamps and scrapes its great stone axes. Its eyes burn with a golden light!
   * cry Kleavor
 === obsidian_grandtree.Warden
-from Warden Ilka at 18,11 of ObsidianFieldlands
+from Warden Ilka at 18,12 of ObsidianFieldlands
 way -
   Warden Ilka> Stand back! Lord Kleavor is in a frenzy. No one goes near it without the Survey Corps' word.
 === oldale_town.BlockedPath

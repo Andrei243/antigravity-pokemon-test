@@ -32,7 +32,7 @@
         { "key": "obsidian_base_camp", "x": 36, "z": 76, "width": 24, "depth": 16 },
         // The Grandtree Arena (plan 23 · Z19): the clearing in the north-west where the frenzied Noble Kleavor waits and
         // its warden keeps watch, an area of its own with no wild Pokémon in sight
-        { "key": "obsidian_grandtree", "x": 5, "z": 4, "width": 27, "depth": 8 },
+        { "key": "obsidian_grandtree", "x": 5, "z": 4, "width": 27, "depth": 7 },
         { "key": "obsidian_fieldlands", "x": 0, "z": 0, "width": 96, "depth": 96 }
       ]
     },

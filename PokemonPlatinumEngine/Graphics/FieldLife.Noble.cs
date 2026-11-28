@@ -20,7 +20,7 @@ internal sealed partial class FieldLife
     public NobleFight? Noble { get; set; }
 
     /// <summary>How far apart the wind-up's rings lie, in tiles; how high over the ground the stunned Noble's stars wheel.</summary>
-    public const float NobleRingStep = 0.9f, NobleStarsOver = 1.7f;
+    public const float NobleRingStep = 0.9f, NobleStarsOver = 2.8f;
 
     private static readonly Color NobleGold = Rgb(255, 208, 92), NobleRed = Rgb(232, 64, 44), BalmAmber = Rgb(255, 176, 64), NobleDust = Rgb(214, 196, 160);
 

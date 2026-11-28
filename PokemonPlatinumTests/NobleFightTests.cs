@@ -13,7 +13,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class NobleFightTests
 {
-    private static readonly (float, float, float, float) Clearing = (5, 4, 31, 11);
+    private static readonly (float, float, float, float) Clearing = (5, 4, 31, 10);
     private const float Frame = 1f / 30f;
 
     private static NobleFight Kleavor(int seed = 7) => new("Kleavor", new Vector2(18, 6), Clearing, seed);
@@ -44,7 +44,7 @@ public class NobleFightTests
         var to = fight.ChargeTo;
         // Its line runs toward the player, as far as the clearing lets it
         Assert.True(to.Y > from.Y);
-        Assert.True(to.Y <= 11f);
+        Assert.True(to.Y <= 10f);
         var aside = new NobleInput(new Vector2(25, 11), Direction.Up, false, false);
         Assert.InRange(Until(fight, NoblePhase.Charging, aside), NobleFight.WindTime - 2 * Frame, NobleFight.WindTime + 2 * Frame);
         // Halfway through the charge it is halfway along the line

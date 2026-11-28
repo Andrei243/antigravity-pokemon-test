@@ -13737,8 +13737,9 @@ research (plan 15 · E1). Nothing of the original is read: every number below is
 
 **The research rank** (`Models/HisuiRank.cs`): the Survey Corps' rank is read from the Pokédex's research and saved nowhere:
 its score is the research points (plan 15 · E1's rungs) of every species of the Hisui Pokédex together, and the ranks ask
-0, 12, 30, 60, 100, 150, 220, 300, 400 and 520 points (ranks 1 to 10). Six species of the Fieldlands met and caught make
-rank 2. Scripts read it as the built-in `HISUI_RANK`. Legends: Arceus's rank promotions at Galaxy Hall, its Merit Points and
+0, 12, 30, 60, 100, 150, 220, 300, 400 and 520 points (ranks 1 to 10). Six species met in battle and caught make rank 2
+(each is two points); a catch from the field tells the research only of the catch (plan 23 · Z18), so twelve species caught
+that way do. Scripts read it as the built-in `HISUI_RANK`. Legends: Arceus's rank promotions at Galaxy Hall, its Merit Points and
 its money for research are not built; the professor tells of the rank where the story asks it.
 
 **The Nobles** (`Overworld/NobleFight.cs`, `Core/GameEngine.Noble.cs`): Kleavor, the Obsidian Fieldlands' Noble, stands in
@@ -13754,10 +13755,11 @@ the Grandtree Arena (`obsidian_grandtree`, the Fieldlands' north-west clearing, 
   thrown elsewhere is spent and lands nowhere); one that lands takes 6 off its frenzy of 100, unless it was charging as the
   balm arrived; a throw takes 0.6 of a second. Four landed between two charges stun it for five seconds.
 - **A stun opens a battle**: while it reels the Let's Go key sends the team's first Pokémon at it, a staged wild battle at
-  level 18 that can't be run from (no ball, no EXP: "Staged battles"); a battle won takes 40 off its frenzy, a battle lost
+  level 18 (mapped by the region's levels for a Champion who crossed in, as a wild Pokémon is) that can't be run from (no ball, no EXP: "Staged battles"); a battle won takes 40 off its frenzy, a battle lost
   puts the fight down. At no frenzy it is calmed: the place's `Calmed` gives the Black Augurite (the item Hisui's Kleavor
   evolves by) and hides it for good (`FLAG_HISUI_KLEAVOR_CALMED`). Driven back or out of balms, the place's `DrivenBack`
-  sends the player to try again; going more than three tiles outside the clearing puts the fight down. Nothing of a fight is saved, and the game isn't
-  saved while one is on.
+  sends the player to try again; going more than three tiles outside the clearing puts the fight down. Nothing of a fight is saved: the
+  autosave and the close button's SAVE AND QUIT wait for it to end, and a game saved from the start menu meanwhile comes back with Kleavor
+  in its frenzy where it stood. Speaking to the warden while a fight is on begins nothing new.
 - **Not built**: Legends: Arceus's balm crafting, dodge roll, the Noble's own HP bar in battle, and the other Nobles (Z20).
 

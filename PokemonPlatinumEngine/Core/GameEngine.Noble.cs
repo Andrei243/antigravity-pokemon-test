@@ -23,7 +23,7 @@ public partial class GameEngine
     /// <summary>The scripts a Noble's fight ends with, in the place's own file (<see cref="NobleFight.CalmedScript"/>).</summary>
     public const string NobleCalmedScript = NobleFight.CalmedScript, NobleDrivenBackScript = NobleFight.DrivenBackScript;
 
-    /// <summary>The level a Noble is battled at while it is stunned (ours: Kleavor's, the Fieldlands' Noble).</summary>
+    /// <summary>The level a Noble is battled at while it is stunned, in Hisui's own levels (ours: Kleavor's, the Fieldlands' Noble), mapped by <c>LevelHere</c>.</summary>
     public const int NobleLevel = 18;
 
     private NobleFight? noble;
@@ -46,15 +46,20 @@ public partial class GameEngine
     /// </summary>
     internal bool StartNoble(string species)
     {
+        // One fight at a time: asked again while one is on (its warden spoken to), nothing begins afresh
+        if (noble != null) return false;
         // The Noble of that species nearest the player, within a clearing's reach; its clearing is its own area
         var body = flow.Map.NPCs.Where(n => n.Species == species && Math.Abs(n.GridX - flow.Player.GridX) <= 24 && Math.Abs(n.GridY - flow.Player.GridY) <= 16)
             .OrderBy(n => Math.Abs(n.GridX - flow.Player.GridX) + Math.Abs(n.GridY - flow.Player.GridY)).FirstOrDefault();
         var area = body == null ? null : flow.Map.AreaAt(body.GridX, body.GridY);
         if (body == null || area == null) return false;
         int left = body.GridX, right = body.GridX, top = body.GridY, bottom = body.GridY;
+        // Its clearing keeps a tile clear of whoever else stands there (its warden), so it never charges onto them
+        var others = flow.Map.NPCs.Where(n => n != body && Math.Abs(n.GridX - body.GridX) <= 26 && Math.Abs(n.GridY - body.GridY) <= 18).ToList();
         for (int y = body.GridY - 16; y <= body.GridY + 16; y++)
             for (int x = body.GridX - 24; x <= body.GridX + 24; x++)
-                if (flow.Map.InBounds(x, y) && flow.Map.AreaAt(x, y) == area && !flow.Map.IsSolid(x, y))
+                if (flow.Map.InBounds(x, y) && flow.Map.AreaAt(x, y) == area && !flow.Map.IsSolid(x, y)
+                    && !others.Any(n => Math.Abs(n.GridX - x) <= 1 && Math.Abs(n.GridY - y) <= 1))
                 {
                     left = Math.Min(left, x); right = Math.Max(right, x);
                     top = Math.Min(top, y); bottom = Math.Max(bottom, y);
@@ -130,7 +135,8 @@ public partial class GameEngine
             return false;
         }
         nobleBattle = true;
-        var foe = new Pokemon(species, NobleLevel);
+        // At the region's own level, mapped as a wild Pokémon's is for a Champion who crossed in (plan 18 · W4)
+        var foe = new Pokemon(species, LevelHere(NobleLevel));
         AudioManager.PlaySound("ball_throw");
         MeetWildPokemon(foe, cannotFlee: true, terms: new BattleTerms(HideLevel: true));
         return true;

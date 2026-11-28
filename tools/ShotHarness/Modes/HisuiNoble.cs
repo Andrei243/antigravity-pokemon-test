@@ -76,7 +76,7 @@ partial class Harness
         Console.WriteLine($"word: FLAG_HISUI_KLEAVOR_WORD {story.Has("FLAG_HISUI_KLEAVOR_WORD")}, objective {Objectives.Current(story, RegionDatabase.Hisui)?.Name}");
 
         // ---- The Grandtree Arena: the warden lets the player try
-        At("ObsidianFieldlands", 18, 12, Direction.Up);
+        At("ObsidianFieldlands", 18, 13, Direction.Up);
         game.LocationSign.Hide();
         Frames(30);
         Shot("wh19m_grandtree_arena");
