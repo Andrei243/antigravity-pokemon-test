@@ -4,7 +4,13 @@ using PokemonPlatinumEngine.Overworld;
 
 namespace PokemonPlatinumEngine.Graphics;
 
-internal enum WallKind { Planks, Clapboard, Plaster, Brick, Panel, Boards, HalfTimber, Stone, OldStone, PaleStone, Log, Stucco, Metal, DarkPanel }
+internal enum WallKind
+{
+    Planks, Clapboard, Plaster, Brick, Panel, Boards, HalfTimber, Stone, OldStone, PaleStone, Log, Stucco, Metal, DarkPanel,
+    // Carpathia (plan 46 · CP17; style guide, "Buildings", the materials): a pastel to a house, render with the stone showing,
+    // dark logs, the painted monastery's fresco, the capital's ornate stucco, the delta's whitewash over a blue dado
+    Painted, Render, DarkLog, Fresco, Ornate, Whitewash
+}
 
 internal enum RoofShape { Gable, Hip, Flat }
 
@@ -22,13 +28,19 @@ internal enum RoofGear
     Battlements = 512, Turrets = 1024, Beacon = 2048,
     // Alola's last places (plan 23): a power plant's pipes along its front and its roof, a great tree grown through a
     // hall (the Battle Tree: its trunk round the door, roots at its foot and a crown over the roof), and a cooling tower
-    Pipes = 4096, GreatTree = 8192, Cooling = 16384
+    Pipes = 4096, GreatTree = 8192, Cooling = 16384,
+    // Carpathia (plan 46 · CP17): the plateau's roofs' eyes (eyebrow dormers on both slopes), the wooden church's belfry and
+    // needle spire over its west end, and the painted church's drum tower on its ridge
+    Eyes = 32768, Needle = 65536, Drum = 131072
 }
 
 /// <summary>How one building is put together: its wall material, roof, windows, door, sign and extras.</summary>
 internal sealed record BuildingStyle
 {
     public WallKind Wall { get; init; } = WallKind.Planks;
+
+    /// <summary>The colour a <see cref="WallKind.Painted"/> wall is painted (Carpathia's plateau: a pastel to a house); null for every other wall.</summary>
+    public Color? WallTint { get; init; }
     public RoofShape Roof { get; init; } = RoofShape.Gable;
     public Color RoofColor { get; init; }
     public int Storeys { get; init; } = 1;
@@ -260,7 +272,7 @@ internal static partial class BuildingArt
         byte light = WindowLight(b, s);
         var bays = BaysOf(b);
 
-        Wall(c, s.Wall, 0, 0, w, h - BaseHeight, seed);
+        Wall(c, s.Wall, 0, 0, w, h - BaseHeight, seed, s.WallTint);
         Base(c, s, 0, h - BaseHeight, w);
         if (s.Wall is WallKind.Planks or WallKind.Boards)
         {
@@ -388,7 +400,7 @@ internal static partial class BuildingArt
         int seed = b.X0 * 7 + b.Y0 * 13 + 3;
         byte light = WindowLight(b, s);
 
-        Wall(c, s.Wall, 0, 0, w, h - BaseHeight, seed);
+        Wall(c, s.Wall, 0, 0, w, h - BaseHeight, seed, s.WallTint);
         Base(c, s, 0, h - BaseHeight, w);
         if (s.Wall is WallKind.Planks or WallKind.Boards)
         {
@@ -464,8 +476,14 @@ internal static partial class BuildingArt
 
     // ------------------------------------------------------------------ materials
 
-    private static void Wall(PixelCanvas c, WallKind kind, int x, int y, int w, int h, int seed)
+    private static void Wall(PixelCanvas c, WallKind kind, int x, int y, int w, int h, int seed, Color? tint = null)
     {
+        // Carpathia's walls are painted as wholes: their plaster's colour, a fallen patch, a register of figures
+        if (kind >= WallKind.Painted)
+        {
+            CarpathianWall(c, kind, x, y, w, h, seed, tint);
+            return;
+        }
         bool own = kind <= WallKind.Panel;
         for (int py = 0; py < h; py++)
         {
@@ -534,7 +552,8 @@ internal static partial class BuildingArt
     /// <summary>The base course: stone blocks under timber and plaster, a granite plinth under city blocks.</summary>
     private static void Base(PixelCanvas c, BuildingStyle s, int x, int y, int w)
     {
-        bool city = s.Wall is WallKind.Panel or WallKind.Brick or WallKind.Stone or WallKind.OldStone or WallKind.PaleStone or WallKind.Metal or WallKind.DarkPanel;
+        bool city = s.Wall is WallKind.Panel or WallKind.Brick or WallKind.Stone or WallKind.OldStone or WallKind.PaleStone or WallKind.Metal or WallKind.DarkPanel
+            or WallKind.Render or WallKind.Fresco or WallKind.Ornate;
         for (int bx = 0; bx < w; bx += 16)
         {
             var tone = city ? Granite : bx / 16 % 3 == 1 ? StoneAlt : Stone;
@@ -1065,6 +1084,9 @@ internal static partial class BuildingArt
         // Two roofs aren't tiled: snow lies on one, the other is sheet metal
         if (color.Equals(SnowRoof)) return SnowSheet();
         if (color.Equals(MetalRoof)) return MetalSheet();
+        // Carpathia's (plan 46 · CP17): wooden shingles and reed thatch
+        if (color.Equals(ShingleRoof)) return ShingleSheet();
+        if (color.Equals(ReedRoof)) return ReedSheet();
         var tone = Tone.Of(color);
         var pale = Tone.Of(PixelCanvas.Light1(color, 0.14f));
         var c = new PixelCanvas(64, 64);
