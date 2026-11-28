@@ -1122,6 +1122,33 @@ The last eighty-five, sixteen of them on generated skeletons; eight were sent ba
   round a drum, a flame tongue, a fold-flat feather wing, a decal that ignores the parts in front of it, glow on
   paint.
 
+## What Carpathia's regional forms taught (2026-11-28)
+
+Twenty-five forms, each grown from its base species' script without editing it.
+
+- **Recolouring through `sibling`**: a colour the base reads from a module global when its function runs can be
+  set on the imported module before the call. A colour that is a function's default argument was frozen when the
+  base was imported: pass it again, or patch the function on the module. A colour written inside a function (a
+  shut-eye ink) cannot be reached: copy that function.
+- **A base that builds as it is read cannot be imported**: copy it into the form's script and change the copy. Keep
+  the copied centres, radii and eye places to the digit, and check the form's `KIT: eyes.*` lines against the
+  base's: the same numbers mean the same face.
+- **A line of forms shares its new parts** as its species share theirs: the first form's script builds under
+  `__main__` and holds the helpers (a horn, a fleece, a cord, a braid), the later forms import them through
+  `sibling`. Correcting the first form later must not change a helper the others call: add a new function.
+- **A new part must not push the form past its base's cell**: cords, halos and horns the picture flings wide are
+  pulled in to the base's reach. A base that stands off its origin gives its form the same reach from the origin;
+  say so and leave the base alone.
+- **What read as the wrong thing**: a halo standing on edge behind a head is a hoop (lay it nearly level over the
+  crown, tipped toward the front camera); a sash that flares at its lower edge is a bowl (keep it flush top and
+  bottom, at the widest part); a smock painted one colour is overalls (collar, cuffs and hem bands on a pale
+  shirt); a headscarf laid only over the back of the head is unseen from the front.
+- **Traps**: two decals with the same `eps` that overlap fight and speckle (lift one); `glow=` on thin raised
+  ridges washes them to flat yellow; white cloth in shade is the tone of a cream body, so its border must draw
+  it; a mask by radius against a cup's rim leaves out the cup's narrowing lower half with nothing printed;
+  importing an export brings a 42-vertex `Icosphere` that must be left out of any span check; a scratch folder's
+  name may meet another task's on a file system that ignores case (`f4` and `F4`).
+
 ## Not tried yet
 
 Record each here as verified or as failing, with what was run: moving or scaling a part by its bone's vertex group;
