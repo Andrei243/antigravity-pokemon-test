@@ -32,7 +32,7 @@ public partial class GameEngine
         var walk = tile is { } t ? ClickWalk.To(flow.Map, x, y, WalkerNow(), t.X, t.Y) : null;
         if (walk == null)
         {
-            StopClickWalk("no way");
+            StopClickWalk(ClickWalkEnd.NoWay);
             AudioManager.PlaySound("cancel");
             return false;
         }
@@ -51,9 +51,9 @@ public partial class GameEngine
     internal ClickWalk? ClickWalkNow => clickWalk;
 
     /// <summary>Why the last walk ended (arrived, steered, lost the way, interrupted, no way), for tests and the harness.</summary>
-    internal string? ClickWalkEnded { get; private set; }
+    internal ClickWalkEnd? ClickWalkEnded { get; private set; }
 
-    private void StopClickWalk(string why)
+    private void StopClickWalk(ClickWalkEnd why)
     {
         if (clickWalk != null) ClickWalkEnded = why;
         clickWalk = null;
@@ -75,14 +75,14 @@ public partial class GameEngine
         if (clickWalk is not { } walk) return false;
         if (PlayerSteers() || MovementHere.Directions == MovementDirections.Four)
         {
-            StopClickWalk("steered");
+            StopClickWalk(ClickWalkEnd.Steered);
             return false;
         }
         var player = flow.Player;
         var (x, y) = player.MovesFreely(flow.Map) ? (player.GridX, player.GridY) : player.Heading;
         if (walk.Next(flow.Map, x, y, WalkerNow(), dt) is not { } way)
         {
-            StopClickWalk(walk.Arrived ? "arrived" : "lost the way");
+            StopClickWalk(walk.Arrived ? ClickWalkEnd.Arrived : ClickWalkEnd.LostTheWay);
             return false;
         }
         bool run = InputManager.IsActionDown(GameAction.Run);
@@ -106,7 +106,7 @@ public partial class GameEngine
         if (clickWalk == null) return;
         if (flow.State != GameState.Overworld || flow.StartMenu.IsActive || flow.PoketchView.InHand
             || !string.Equals(clickWalk.MapName, flow.Map.Name, System.StringComparison.OrdinalIgnoreCase))
-            StopClickWalk($"interrupted ({flow.State}{(ScriptRunning ? ", " + flow.Runner?.Current?.FullName : "")})");
+            StopClickWalk(ClickWalkEnd.Interrupted);
     }
 
     internal sealed partial class Driver
@@ -114,7 +114,7 @@ public partial class GameEngine
         /// <summary>A click on the field at a point of the picture (layout units), as the pointer's click there (plan 30 · FM11).</summary>
         public bool ClickOnTheField(Vector2 layout) => game.ClickOnTheField(layout);
         public ClickWalk? ClickWalk => game.ClickWalkNow;
-        public string? ClickWalkEnded => game.ClickWalkEnded;
+        public ClickWalkEnd? ClickWalkEnded => game.ClickWalkEnded;
         /// <summary>The tile under a point of the picture (0 to 1), by the game's own camera.</summary>
         public (int X, int Y)? TileUnder(Vector2 picture) => game.world.TileUnder(game.flow.Map, game.flow.Player, picture);
         public (Vector2 At, float HalfTile)? WalkMarkOnPicture => game.world.WalkMarkOnPicture;
@@ -146,3 +146,6 @@ public partial class GameEngine
         UI.Kit.UiShapes.Circle(at, 2.5f, Raylib_cs.Color.White);
     }
 }
+
+/// <summary>How a walk to a tile clicked ended (plan 30 · FM11).</summary>
+public enum ClickWalkEnd { Arrived, Steered, LostTheWay, Interrupted, NoWay }

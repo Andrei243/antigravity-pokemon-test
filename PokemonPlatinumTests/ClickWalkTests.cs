@@ -141,7 +141,7 @@ public class ClickWalkTests
                 var walkTiles = game.ClickWalk.Tiles.ToList();
                 for (int f = 0; f < 60 * 8 && game.ClickWalk != null; f++) Run(engine, 1);
                 Assert.Null(game.ClickWalk);
-                Assert.True(game.ClickWalkEnded == "arrived", $"the walk to {goal} ended {game.ClickWalkEnded} at {game.Player.GridX},{game.Player.GridY}, its tiles {string.Join(" ", walkTiles)}");
+                Assert.True(game.ClickWalkEnded == ClickWalkEnd.Arrived, $"the walk to {goal} ended {game.ClickWalkEnded} at {game.Player.GridX},{game.Player.GridY}, its tiles {string.Join(" ", walkTiles)}");
                 Assert.Equal(goal.Value, (game.Player.GridX, game.Player.GridY));
                 Assert.Equal(GameState.Overworld, game.State);
                 walked += 1;
