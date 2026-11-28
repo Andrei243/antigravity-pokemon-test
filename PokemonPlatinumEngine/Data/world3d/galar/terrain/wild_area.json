@@ -46,6 +46,11 @@
     { "kind": "ridge", "name": "the watchtower's knoll", "points": [[-118, -440], [-96, -452], [-80, -436]], "width": 16, "rise": 3 }
   ],
   "paint": [
+    // The Stone Arch (carve/wild_area.json) is bare rock: its legs from a hand above the turf and its lintel over the
+    // way under it, laid before the Giant's Seat's thin turf, whose polygon would otherwise hold every point of it
+    { "cover": "Rock", "at": [-49, -528], "radius": 2.2, "minY": 4.4 },
+    { "cover": "Rock", "at": [-39, -528], "radius": 2.2, "minY": 4.4 },
+    { "cover": "Rock", "polygon": [[-53, -531], [-35, -531], [-35, -525], [-53, -525]], "minY": 7 },
     // The long grass of each part of the Wild Area, where its Pokémon live and its grass rustles, kept off the tracks (a
     // paint is laid over a road's surface)
     { "cover": "GrassDeep", "polygon": [[-146, -376], [-48, -376], [-48, -306], [-146, -306]] },
