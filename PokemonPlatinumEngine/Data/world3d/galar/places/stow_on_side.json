@@ -40,7 +40,7 @@
   ],
   "solids": [
     { "name": "Stow-on-Side Stadium", "min": [-80, 25.4, -1400], "max": [-48, 38, -1370], "building": { "kind": "hall", "town": "galar", "sign": "STOW-ON-SIDE STADIUM" } },
-    { "name": "Stow-on-Side's Pokémon Center", "min": [-130, 25.4, -1330], "max": [-116, 32, -1318], "building": { "kind": "pokemonCenter", "town": "galar" } },
+    { "name": "Stow-on-Side's Pokémon Center", "min": [-130, 25.4, -1330], "max": [-116, 32, -1318], "building": { "kind": "pokemonCenter", "town": "galar", "faces": "right" } },
     { "name": "a market stall, south", "min": [-112, 25.4, -1350], "max": [-104, 29, -1344], "building": { "kind": "shop", "town": "galar", "sign": "MARKET" } },
     { "name": "a market stall, north", "min": [-112, 25.4, -1338], "max": [-104, 29, -1332], "building": { "kind": "shop", "town": "galar", "sign": "MARKET" } },
     { "name": "a house on the hillside", "min": [-146, 25.4, -1356], "max": [-132, 33, -1342], "building": { "kind": "house", "town": "galar", "storeys": 3 } },

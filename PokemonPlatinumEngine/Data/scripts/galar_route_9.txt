@@ -18,6 +18,7 @@ script BikeKit
   text "{player}'s bike was fitted for the water! Circhester Bay can be crossed now."
   setflag FLAG_GALAR_BIKE_WATER
   if flag FLAG_GALAR_GOT_BIKE goto HadABike
+  if item "Bicycle" goto HadABike
   give "Bicycle"
   setflag FLAG_GALAR_GOT_BIKE
 label HadABike

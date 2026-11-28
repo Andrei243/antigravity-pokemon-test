@@ -165,16 +165,57 @@ public class RotomBikeTests
             Frames(engine, 2, rest: ActionFrame.Stick(127, 0));
             Assert.True(game.OpenCycling);
             Assert.Equal(Text.Of("bike.onTheWater"), game.Toast.Message);
-            bool swam = false;
-            for (int f = 0; f < 60 * 8 && game.OpenPlayer!.Pos.X < 24_000; f++)
+            bool swam = false, faded = false;
+            for (int f = 0; f < 60 * 12 && game.OpenPlayer!.Pos.X < 24_000; f++)
             {
                 Frames(engine, 1, rest: ActionFrame.Stick(127, 0));
                 swam |= game.OpenPlayer!.Body.Stance == OpenStance.Swimming && game.OpenCycling;
+                // A fade in the middle of the bay (a battle met there, say) takes the rider off; on the water again they are put back on
+                if (!faded && game.OpenPlayer!.Pos.X > 9_000)
+                {
+                    faded = true;
+                    game.StartTransition(GameState.Overworld);
+                    Frames(engine, 120);
+                    Assert.Equal(OpenStance.Swimming, game.OpenPlayer!.Body.Stance);
+                    Frames(engine, 2, rest: ActionFrame.Stick(127, 0));
+                    Assert.True(game.OpenCycling);
+                }
             }
+            Assert.True(faded);
             Assert.True(swam);
             Assert.True(game.OpenPlayer!.Pos.X >= 20_000, $"at {game.OpenPlayer!.Pos} {game.OpenPlayer!.Body.Stance} cycling {game.OpenCycling}");
             Assert.False(game.OpenCycling);
         });
+    }
+
+    [Fact]
+    public void TheBicycleFromTheBagIsTheRotomBikeInAnOpenMapAndRefusedOnGalarsGrid()
+    {
+        Headless.Play(engine =>
+        {
+            Headless.PastTheOpening(engine);
+            var game = engine.Drive;
+            engine.RegionMovementOverride = Galar;
+            GiveTheBike(game);
+            var bike = ItemDatabase.Get(BikeRules.Item)!;
+            game.PlaceOpen(Field(), "start");
+            Frames(engine, 2);
+            game.UseFieldItem(bike);
+            Assert.True(game.OpenCycling);
+            game.UseFieldItem(bike);
+            Assert.False(game.OpenCycling);
+        });
+        // In a Galar game's bedroom, a grid place of the region whose bike is the Rotom Bike: no riding there
+        Headless.Play(engine =>
+        {
+            var game = engine.Drive;
+            var bike = ItemDatabase.Get(BikeRules.Item)!;
+            GiveTheBike(game);
+            Assert.False(engine.InOpenField);
+            game.UseFieldItem(bike);
+            Assert.NotEqual(PokemonPlatinumEngine.Overworld.TravelMode.Cycling, game.Player.Mode);
+            Assert.Equal(Text.Of("bike.refused.OnTheGrid"), game.Toast.Message);
+        }, region: RegionDatabase.Galar);
     }
 
     [Fact]

@@ -27,6 +27,7 @@ label Fought
   say "Hulbury's along the path to the east. Nessa's gym is the second of the challenge. See you there!"
   say "Oh! The League staff at the gate gave me a bike for you. Every challenger gets one. It's a lot quicker than running!"
   if flag FLAG_GALAR_GOT_BIKE goto Bike
+  if item "Bicycle" goto Bike
   give "Bicycle"
 label Bike
   setflag FLAG_GALAR_GOT_BIKE

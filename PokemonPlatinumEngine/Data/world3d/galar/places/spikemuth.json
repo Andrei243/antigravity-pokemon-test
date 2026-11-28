@@ -17,7 +17,7 @@
     }
   ],
   "solids": [
-    { "name": "Spikemuth's Pokémon Center", "min": [-152, 25.4, -1482], "max": [-138, 32, -1466], "building": { "kind": "pokemonCenter", "town": "galar" } },
+    { "name": "Spikemuth's Pokémon Center", "min": [-152, 25.4, -1482], "max": [-138, 32, -1466], "building": { "kind": "pokemonCenter", "town": "galar", "faces": "right" } },
     { "name": "the stage's back wall", "min": [-146, 25.4, -1424], "max": [-122, 34, -1418], "building": { "kind": "hall", "town": "galar", "sign": "SPIKEMUTH" } },
     { "name": "a house on the street, west", "min": [-154, 25.4, -1460], "max": [-140, 34, -1440], "building": { "kind": "house", "town": "galar", "storeys": 3 } },
     { "name": "a house on the street, east", "min": [-128, 25.4, -1462], "max": [-112, 34, -1444], "building": { "kind": "house", "town": "galar", "storeys": 3 } },

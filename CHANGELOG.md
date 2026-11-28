@@ -5,6 +5,7 @@ What changes from one release to the next, for players. Every session's close-ou
 ## [Unreleased]
 
 - Galar's Rotom Bike: Hop hands you a bike on Route 5. Press C (the item button) or use it from the bag to ride it on the open world, much quicker than running, and hold the run button for a boost. Once Route 9's mechanic fits its water kit, walk to the edge of Circhester Bay and the bike takes to the water, floats and all; it puts you down again on the far shore. On foot, the bay now stops you at its edge.
+- In Galar, Hulbury Stadium and the Pokémon Centers of Hulbury, Circhester, Hammerlocke, Stow-on-Side and Spikemuth, and Route 5's Pokémon Nursery, now show their front and door on the side you walk in from.
 
 - The Lumiose Arcade has a pinball table: three balls, two flippers, bumpers, a spinner and three lanes. Light a lane three times and a Pokémon you have seen comes to the target for a big bonus. Points pay in coins.
 - At any of the six cafés, turn down a drink and the barista asks you to lend a hand: a shift behind the counter where customers (your own Pokémon among them) order drinks and dishes that you make by joining pieces on a tray before they run out of patience. The quicker you are, the bigger the tip. One paid shift a day at each café.

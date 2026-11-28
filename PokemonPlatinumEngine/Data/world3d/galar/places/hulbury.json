@@ -50,8 +50,8 @@
     { "name": "galar_mine_2_shut", "box": { "min": [90, 24, -972], "max": [102, 30, -964.5] }, "script": "MineTwoShut" }
   ],
   "solids": [
-    { "name": "Hulbury Stadium", "min": [112, 25.4, -990], "max": [146, 38, -966], "building": { "kind": "hall", "town": "galar", "sign": "HULBURY STADIUM" } },
-    { "name": "Hulbury's Pokémon Center", "min": [72, 25.4, -990], "max": [86, 32, -980], "building": { "kind": "pokemonCenter", "town": "galar" } },
+    { "name": "Hulbury Stadium", "min": [112, 25.4, -990], "max": [146, 38, -966], "building": { "kind": "hall", "town": "galar", "sign": "HULBURY STADIUM", "faces": "up" } },
+    { "name": "Hulbury's Pokémon Center", "min": [72, 25.4, -990], "max": [86, 32, -980], "building": { "kind": "pokemonCenter", "town": "galar", "faces": "up" } },
     { "name": "the seafood restaurant", "min": [74, 25.4, -1026], "max": [94, 32, -1012], "building": { "kind": "shop", "town": "galar", "sign": "SEAFOOD" } },
     { "name": "a house on the quay", "min": [116, 25.4, -1026], "max": [130, 32, -1014], "building": { "kind": "house", "town": "galar", "storeys": 2 } },
     { "name": "the lighthouse", "min": [138, 25.4, -1028], "max": [146, 44, -1020], "building": { "kind": "lighthouse", "town": "galar" } }

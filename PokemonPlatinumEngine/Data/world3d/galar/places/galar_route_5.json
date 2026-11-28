@@ -53,7 +53,7 @@
     }
   ],
   "solids": [
-    { "name": "the Pokémon Nursery", "min": [-30, 25.4, -976], "max": [-16, 32, -964], "building": { "kind": "house", "town": "galar", "storeys": 2 } }
+    { "name": "the Pokémon Nursery", "min": [-30, 25.4, -976], "max": [-16, 32, -964], "building": { "kind": "house", "town": "galar", "storeys": 2, "faces": "up" } }
   ],
   "people": [
     {

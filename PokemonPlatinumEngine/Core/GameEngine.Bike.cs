@@ -69,9 +69,13 @@ public partial class GameEngine
         field.Follower = OpenFollowerNow(field);
     }
 
-    /// <summary>The bike's frame, before the ticks: whose the swim is.</summary>
-    private void KeepTheBike(OpenField field) =>
-        field.Player.SwimOnTheBikeOnly = MovementHere.Offers(RegionMode.RotomBike);
+    /// <summary>The bike's frame, before the ticks: whose the swim is, and (with a window) the bike's model asked for ahead, so no frame is the first to want it.</summary>
+    private void KeepTheBike(OpenField field)
+    {
+        bool here = MovementHere.Offers(RegionMode.RotomBike);
+        field.Player.SwimOnTheBikeOnly = here;
+        if (here && !IsHeadless && HasTheBike) Graphics.OpenWorld.RotomBikeArt.TryGet();
+    }
 
     /// <summary>
     /// After the frame's ticks: a walker stopped at deep water with the kit fitted is put on the bike (told once on the
@@ -88,7 +92,8 @@ public partial class GameEngine
             else if (bikeOnTheWater && body.Stance == OpenStance.Standing && OutOfTheWater(field)) GetOffTheBike();
             return;
         }
-        if (!body.StoppedAtWater || !BikeRules.RidesOntoTheWater(BikeAskNow())) return;
+        // (a walker already swimming, a fade or a script having taken them off in the middle of the water, is put back on)
+        if (!body.StoppedAtWater && body.Stance != OpenStance.Swimming || !BikeRules.RidesOntoTheWater(BikeAskNow())) return;
         GetOnTheBike(field);
         bikeForTheWater = true;
         flow.Toast.Show(Text.Of("bike.onTheWater"));
