@@ -1155,3 +1155,58 @@ def flame(base, d, length, width, thick=0.02, lean=0.3, face=(0.52, -0.85, 0.17)
     mid = lean * length * t ** 2.2
     outline = [(mid[i] + half[i], t[i] * length) for i in range(n)] + [(mid[i] - half[i], t[i] * length) for i in range(n - 2, 0, -1)]
     return slab(outline, base, side, d, thick)
+
+
+MAX_RED = "#C81E48"
+
+
+def max_cloud(pts, size, tail=0.5, seg=12):
+    """
+    A wisp of Gigantamax cloud along the smooth curve through pts: a chain of round puffs run together, the first
+    (at pts[0]) the largest, size in radius, and the last tail of it. One loose piece: add it with fuse=False, the
+    colour MAX_RED and glow=MAX_RED, on the bone of the part it hangs about. Bold or lost: the pictures draw them
+    thin, and at the game's size a wisp wants a size of 0.04 to 0.055 of the model's height and five to eight puffs
+    (a path 6 to 10 sizes long). It trails in the open air beside or behind a part, a puff's width clear of it, and
+    never lies on the body or across the face (it then reads as a collar). Keep it inside the body's footprint and
+    under its highest point, or it sets the board's cell and the body is drawn smaller for it.
+    """
+    P = spline(pts, per=8)
+    cum = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+    L = float(cum[-1])
+    mids, s = [], 0.0
+    while s <= L:
+        mids.append(s)
+        s += 1.8 * size * (1 - (1 - tail) * s / L)
+    mids = np.array(mids)
+    if len(mids) > 1:
+        mids *= L / mids[-1]
+    rads = size * (1 - (1 - tail) * mids / L)
+    t = np.linspace(0, L, 8 * (len(mids) - 1) + 1 if len(mids) > 1 else 2)
+    R = np.sqrt(np.maximum(rads[None, :] ** 2 - (t[:, None] - mids[None, :]) ** 2, 0)).max(axis=1)
+    R = np.maximum(R, 0.4 * size * (1 - (1 - tail) * t / L))
+    Q = np.stack([np.interp(t, cum, P[:, i]) for i in range(3)], axis=1)
+    return tube(Q, R, seg=seg, per=1)
+
+
+def max_clouds(c, R, size, n=3, sweep=80.0, axis=(0, 0, 1), turn=0.0, arc=360.0, rise=0.3, tail=0.5):
+    """
+    The wisps of Gigantamax cloud that circle a head, a horn or a tail's tip: n of them evenly round the axis through
+    c, each an arc R out that sweeps sweep degrees, climbs rise of R along the axis and wavers a little, its largest
+    puff leading. Angles are in degrees about the axis; about an upright one, 0 is +X and 90 is +Y (behind a model
+    that faces -Y). The wisps begin at turn, turn + arc / n, ... (arc 360: evenly all round) and each runs back from
+    its beginning by sweep, so together they lie from turn - sweep to turn + arc (n - 1) / n. Returns a list of
+    max_cloud shapes (add each loose, MAX_RED, glowing). Three about a head is the pictures' usual, R at 1.6 to 2 of
+    the head's own radius, and with n=3, arc=270, turn=35 the face (at 270) is left clear.
+    """
+    w = np.array(axis, float); w /= np.linalg.norm(w)
+    u, v = axes(w)[:2]
+    c = np.array(c, float)
+    out = []
+    for i in range(n):
+        a0 = math.radians(turn + (360.0 if arc >= 360 else arc) * i / n)
+        f = np.linspace(0, 1, 9)
+        a = a0 - math.radians(sweep) * f
+        r = R * (1 + 0.07 * np.sin(2 * math.pi * 1.5 * f))
+        pts = c + r[:, None] * (np.cos(a)[:, None] * u + np.sin(a)[:, None] * v) + (R * rise * (0.5 - f))[:, None] * w
+        out.append(max_cloud(pts, size, tail=tail))
+    return out
