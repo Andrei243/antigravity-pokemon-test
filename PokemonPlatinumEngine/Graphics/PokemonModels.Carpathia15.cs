@@ -14,11 +14,11 @@ namespace PokemonPlatinumEngine.Graphics;
 // eyes. The designs are ours and the user's to approve.
 internal static partial class PokemonModels
 {
-    private static string[] CarpathiaNames15() => Tales15.Names;
+    private static string[] CarpathiaNames15() => TaleForms.Names;
 
-    private static PokeBuilder? CreateCarpathia15(string species) => Tales15.Make(species);
+    private static PokeBuilder? CreateCarpathia15(string species) => TaleForms.Make(species);
 
-    private static class Tales15
+    private static partial class TaleForms
     {
         public static readonly string[] Names =
         {
@@ -322,6 +322,18 @@ internal static partial class PokemonModels
             int head = BoneOf(b, "head");
             var c = V(0, 0.87f, 0.41f);
             b.PaintEll(head, c + V(0, 0.07f, 0.045f), V(0.032f, 0.03f, 0.03f), Rgb(250, 246, 236), soft: 0.006f);
+            // CP12b: the mane stood up as a crest of gold fire down its neck, a plume of flame over its brow
+            var bc = V(0, 0.52f, -0.02f);
+            for (int i = 0; i < 5; i++)
+            {
+                var root = Vector3.Lerp(c + V(0, 0.06f, -0.06f), bc + V(0, 0.2f, 0.2f), i / 4f);
+                FlameTongue(b, head, root, root + V(i % 2 == 0 ? 0.03f : -0.03f, 0.2f - 0.016f * i, -0.1f), 0.05f, HeroGold, WhiteHot);
+            }
+            FlameTongue(b, head, c + V(0, 0.07f, -0.01f), c + V(0, 0.22f, 0.02f), 0.036f, HeroGold, WhiteHot);
+            // The hero's caparison: its red blanket and breast band gone to gold
+            Swap(b, (Rgb(160, 40, 42), Rgb(236, 214, 150)));
+            var tr = bc + V(0.02f, -0.2f, -0.41f);
+            FlameTongue(b, BoneOf(b, "tail"), tr, tr + V(0.02f, 0.02f, -0.16f), 0.04f, HeroGold, WhiteHot);
             return b;
         }
 
@@ -508,14 +520,17 @@ internal static partial class PokemonModels
         private static PokeBuilder HategantTale()
         {
             var b = Take(Carp8Sauropod(1), "Hategant-Tale");
-            Swap(b, (Rgb(150, 144, 128), Granite), (Rgb(84, 128, 52), DeepMoss));
-            var top = Top(b, 0f, -0.04f, 0.04f);
-            b.Box(Body, top + V(0, 0.12f, 0), V(0.05f, 0.15f, 0.04f), 0.02f, DarkGranite, V(0, 15f, 4f), Shell, 0.02f);
-            foreach (var (x, z, h, yaw) in new[] { (0.09f, -0.15f, 0.08f, -20f), (-0.09f, 0.1f, 0.07f, 30f) })
-            {
-                var at = Top(b, x, z, 0.03f);
-                b.Box(Body, at + V(0, h * 0.7f, 0), V(0.035f, h, 0.03f), 0.014f, Granite, V(0, yaw, 6f), Shell, 0.015f);
-            }
+            // CP12b: its hide gone to lichened stone as well as its scutes, so the giants' hill reads at a glance
+            Swap(b, (Rgb(150, 144, 128), Granite), (Rgb(84, 128, 52), DeepMoss), (Rgb(136, 160, 94), Rgb(146, 144, 126)), (Rgb(122, 146, 84), Lichen));
+            // A dolmen on its back: two standing stones and a capstone laid across them, a smaller menhir behind
+            var front = Top(b, 0f, 0.06f, 0.04f);
+            var back = Top(b, 0f, -0.16f, 0.04f);
+            foreach (var (at, yaw) in new[] { (front, 8f), (back, -6f) })
+                b.Box(Body, at + V(0, 0.14f, 0), V(0.07f, 0.16f, 0.035f), 0.016f, DarkGranite, V(0, yaw, 0), Shell, 0.02f);
+            var cap = (front + back) / 2f + V(0, 0.31f, 0);
+            b.Box(Body, cap, V(0.11f, 0.035f, 0.17f), 0.02f, Granite, V(4f, 10f, 3f), Shell, 0.012f);
+            var behind = Top(b, 0.07f, -0.3f, 0.03f);
+            b.Box(Body, behind + V(0, 0.09f, 0), V(0.035f, 0.1f, 0.03f), 0.014f, Granite, V(0, -20f, 6f), Shell, 0.015f);
             return b;
         }
 
@@ -525,15 +540,30 @@ internal static partial class PokemonModels
         private static PokeBuilder CodrulynxTale()
         {
             var b = Take(Cp1Lynx(2), "Codrulynx-Tale");
-            Swap(b, (Rgb(170, 186, 140), Lichen));
+            // CP12b: its green coat gone the old forest's bark brown, so the moss it is cloaked in shows, and boughs grown out of its brow
+            Swap(b, (Rgb(170, 186, 140), Lichen), (Rgb(66, 100, 68), Rgb(92, 72, 52)), (Rgb(32, 44, 36), Rgb(52, 38, 28)));
+            var moss = Rgb(112, 158, 64);
             var bc = V(0, 0.54f, -0.05f);
             var br = V(0.19f, 0.17f, 0.35f);
             // The mantle of moss, draped from the spine
-            b.Ell(Body, bc + V(0, br.Y * 0.42f, -0.02f), V(br.X * 1.06f, br.Y * 0.6f, br.Z * 0.92f), DeepMoss, mat: Leaf, blend: 0.02f);
-            FurTufts(b, Body, bc + V(0, br.Y * 0.3f, -0.02f), V(br.X * 1.08f, br.Y * 0.72f, br.Z * 0.9f), 26, 0.07f, 0.024f, DeepMoss, 0.9f, -0.35f, 0.75f);
+            b.Ell(Body, bc + V(0, br.Y * 0.42f, -0.02f), V(br.X * 1.06f, br.Y * 0.6f, br.Z * 0.92f), moss, mat: Leaf, blend: 0.02f);
+            FurTufts(b, Body, bc + V(0, br.Y * 0.3f, -0.02f), V(br.X * 1.08f, br.Y * 0.72f, br.Z * 0.9f), 26, 0.07f, 0.024f, moss, 0.9f, -0.35f, 0.75f);
             // Foxfire caps on its shoulders and haunch
             foreach (var p in new[] { V(0.14f, 0.7f, 0.18f), V(-0.15f, 0.69f, 0.14f), V(0.15f, 0.66f, -0.3f) })
                 Glowcap(b, p, 0.02f);
+            // Boughs out of its brow like a stag's antlers, foxfire at their tips
+            int head = BoneOf(b, "head");
+            var hc = V(0, 0.77f, 0.34f);
+            PokeBuilder.Both(s =>
+            {
+                var root = Snap(b, hc + V(0.06f * s, 0.11f, -0.04f), 0.02f);
+                var bough = Smooth(3, root, root + V(0.06f * s, 0.1f, -0.02f), root + V(0.15f * s, 0.18f, -0.06f), root + V(0.2f * s, 0.26f, -0.04f));
+                b.Tube(head, bough, 0.024f, 0.01f, Rgb(70, 54, 40), Leaf, 0.008f);
+                var fork = bough[bough.Length / 2];
+                b.Spike(head, fork, fork + V(-0.02f * s, 0.12f, 0.01f), 0.012f, Rgb(70, 54, 40), mat: Leaf, blend: 0.006f);
+                b.Ell(head, bough[^1], V(0.022f, 0.018f, 0.022f), Foxfire, mat: Glow, blend: 0.006f);
+                b.Ell(head, fork + V(-0.02f * s, 0.125f, 0.01f), V(0.018f, 0.015f, 0.018f), Foxfire, mat: Glow, blend: 0.006f);
+            });
             return b;
         }
 
@@ -554,6 +584,23 @@ internal static partial class PokemonModels
             var br = V(0.25f, 0.3f, 0.22f);
             foreach (var dir in new[] { V(0.8f, -0.2f, -0.4f), V(-0.85f, -0.1f, -0.3f), V(0.2f, -0.6f, -0.9f) })
                 b.Ell(Body, Out(bc, br, default, dir), V(0.06f, 0.05f, 0.06f), DeepMoss, mat: Leaf, blend: 0.02f);
+            // CP12b: its cap gone the night forest's dark, a curtain of moss hung from its brim, and tall stalks of foxfire risen out of it
+            Swap(b, (Carp2Chestnut, Rgb(76, 46, 36)));
+            int head = BoneOf(b, "head");
+            for (int i = 0; i < 16; i++)
+            {
+                float a = (i + 0.5f) * MathF.Tau / 16f;
+                if (MathF.Cos(a) > 0.55f) continue; // the face's side stays clear
+                var rim = cc + V(MathF.Sin(a) * cr.X * 0.74f, -cr.Y * 0.6f, MathF.Cos(a) * cr.Z * 0.74f);
+                float len = 0.12f + 0.05f * (i % 3);
+                b.Spike(head, rim, rim + V(MathF.Sin(a) * 0.02f, -len, MathF.Cos(a) * 0.02f), 0.035f, i % 2 == 0 ? DeepMoss : Rgb(92, 128, 58), 0.55f, Leaf, 0.012f);
+            }
+            foreach (var (x, z, h) in new[] { (-0.1f, -0.05f, 0.2f), (0.08f, -0.14f, 0.16f), (0.0f, 0.06f, 0.13f) })
+            {
+                var foot = Top(b, x, z, 0.02f);
+                b.Limb(head, foot, foot + V(0, h, 0), 0.016f, 0.012f, Rgb(214, 236, 200), Leaf, 0.006f);
+                b.Ell(head, foot + V(0, h + 0.02f, 0), V(0.05f, 0.025f, 0.05f), Foxfire, mat: Glow, blend: 0.006f);
+            }
             return b;
         }
     }

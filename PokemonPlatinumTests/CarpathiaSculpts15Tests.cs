@@ -33,7 +33,8 @@ public class CarpathiaSculpts15Tests
         ("mumapadurii", new[] { "Codrulynx", "Hribarde" }),
     };
 
-    private static string[] All => PokemonDatabase.Carpathia().SelectMany(s => s.Forms ?? new()).Where(f => f.Kind == FormKind.Tale).Select(f => f.Name).ToArray();
+    /// <summary>CP12a's own sixteen, in the chapters' order (CarpathiaSculpts16Tests holds CP12b's and the table as a whole).</summary>
+    private static string[] All => Bound.SelectMany(t => t.Species).Select(s => s + "-Tale").ToArray();
 
     public static IEnumerable<object[]> Forms => All.Select(f => new object[] { f });
 
@@ -59,11 +60,6 @@ public class CarpathiaSculpts15Tests
                 Assert.Same(owner, PokemonDatabase.SpeciesOfForm(form.Name));
                 Assert.Equal(form.Name, tales.Get(tale)!.FormFor(name));
             }
-        // Every binding of the table names a Tale Form of its species, and no Tale Form is bound twice
-        var bindings = tales.All.SelectMany(t => t.Forms).ToList();
-        Assert.All(bindings, f => Assert.Equal(FormKind.Tale, PokemonDatabase.Get(f.Species)!.Form(f.Form)!.Kind));
-        Assert.Equal(bindings.Count, bindings.Select(f => f.Form).Distinct().Count());
-        Assert.Equal(All.OrderBy(n => n), bindings.Select(f => f.Form).OrderBy(n => n));
     }
 
     [Fact]
