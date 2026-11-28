@@ -729,6 +729,13 @@
     }
   },
 
+  "noble": {
+    "left": "You left the clearing. {name} settles where it stood.",
+    "stunned": "STUNNED",
+    "balms": "BALMS {count}",
+    "hint": "{key:letsgo} throw a balm. Step off the line it charges along!",
+    "hintStunned": "{key:letsgo} send out a Pokémon to battle it!"
+  },
   "fieldCatch": {
     "nothing": "There's no wild Pokémon ahead of you to throw at.",
     "noBalls": "You have no Poké Balls to throw.",
@@ -942,6 +949,8 @@
     "hisuiCatch": "Catch three Pokémon from the field, then go back to Professor Laventon at the base camp.",
     "hisuiMirelandsWord": "You are of the Survey Corps now. Speak to Professor Laventon at the Fieldlands Camp: he has word of another place.",
     "hisuiMirelands": "Ask the guards at the front gate to see you through to the Mirelands Camp in the Crimson Mirelands.",
+    "hisuiKleavorWord": "Fill the Pokédex's research until the Survey Corps' rank is 2, then see the professor at the Fieldlands Camp.",
+    "hisuiKleavor": "Calm the Noble Kleavor in the Grandtree Arena, north-west in the Obsidian Fieldlands.",
     "hisuiExplore": "Explore the Fieldlands and the Mirelands and fill the professor's Pokédex. That is as far as Hisui goes for now.",
     "galarDownstairs": "Go downstairs. Mum has news about Hop.",
     "galarHop": "Hop is waiting in front of the house.",

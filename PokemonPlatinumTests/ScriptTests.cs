@@ -324,6 +324,7 @@ public class ScriptTests
           neighbour battle
           neighbour take
           film
+          noble "Kleavor"
           train open
           train drill
           train reset all

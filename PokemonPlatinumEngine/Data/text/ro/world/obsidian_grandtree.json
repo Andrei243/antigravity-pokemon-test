@@ -1,0 +1,25 @@
+{
+  "people": {
+    "kleavor": {
+      "name": {
+        "en": [
+          "Kleavor"
+        ],
+        "text": [
+          "Kleavor"
+        ]
+      }
+    },
+    "warden": {
+      "name": {
+        "en": [
+          "Warden Ilka"
+        ],
+        "text": [
+          "Paznica Ilka"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

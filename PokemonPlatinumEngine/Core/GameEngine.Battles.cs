@@ -870,6 +870,8 @@ public partial class GameEngine
         OpenWildAfterBattle(flow.Battle);
         // Wild Pokémon felled or caught leave materials in the kit's pouch, if the kit is in the bag (plan 39 · CR1)
         if (flow.Battle != null) MaterialsAfterBattle(flow.Battle, isDefeat);
+        // A Noble battled while stunned hears how it went (plan 23 · Z19)
+        NobleAfterBattle(flow.Battle, isDefeat);
         // A first win over a Leader, one of an Elite Four or a Champion gives their card (plan 43 · LF2)
         if (flow.Battle != null) CardsAfterBattle(flow.Battle);
         // The care book hears how it went: the marks of where it was fought, and the mood (plan 35 · BN1)

@@ -408,6 +408,8 @@ public sealed partial class ScriptRunner
         Op.Folk => i.Name == "swap",
         // The film desk is the player's to work (plan 43 · LF10)
         Op.Film => true,
+        // A Noble's fight is the player's to play (plan 23 · Z19)
+        Op.Noble => true,
         // The battle for a neighbour's flag is the player's to fight; the rest is said or counted (plan 43 · LF8)
         Op.Neighbour => i.Name == "battle",
         // A drill is a screen the player plays; the rest is asked and changed without one (plan 36 · TR2)
@@ -1644,6 +1646,10 @@ public sealed partial class ScriptRunner
                 host.Open(ScriptScreen.FilmDesk, Subject);
                 afterBusy = () => Result = host.Answer;
                 break;
+            // A Noble's fight begun (plan 23 · Z19): RESULT 1, or 0 where it can't be (no such Noble standing here)
+            case Op.Noble:
+                Result = host.Noble(i.Name) ? 1 : 0;
+                break;
             // The neighbours (plan 43 · LF8)
             case Op.Neighbour:
                 NeighbourCommand(i);
@@ -2831,6 +2837,8 @@ public sealed partial class ScriptRunner
         "CAUGHT" => host.Caught,
         // How many Pokémon were caught from the field with a thrown ball (plan 23 · Z18: Hisui's entry trial)
         "FIELD_CAUGHT" => host.FieldCaught,
+        // The Survey Corps' rank in Hisui, from the Pokédex's research (plan 23 · Z19: Kleavor's request waits for it)
+        "HISUI_RANK" => host.HisuiRank,
         // How many Pokédexes' diplomas are held (plan 40 · GE4: a designer counts them)
         "DIPLOMAS" => host.Pokedex?.Diplomas.Count ?? 0,
         // How many of the team lie fainted just now, and the National Pokédex numbers of the first two that are no Egg

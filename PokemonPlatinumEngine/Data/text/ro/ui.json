@@ -1295,6 +1295,13 @@
     "yourScore": "Pokémonul tău a obținut {score} puncte."
   },
 
+  "noble": {
+    "left": "Ai părăsit poiana. {name} se liniștește unde stătea.",
+    "stunned": "AMEȚIT",
+    "balms": "ALIFII {count}",
+    "hint": "{key:letsgo} aruncă o alifie. Ferește-te din linia pe care atacă!",
+    "hintStunned": "{key:letsgo} trimite un Pokémon să-l înfrunte!"
+  },
   "fieldCatch": {
     "nothing": "Nu e niciun Pokémon sălbatic în fața ta la care să arunci.",
     "noBalls": "Nu ai nicio Poké Ball de aruncat.",
@@ -1465,6 +1472,8 @@
     "hisuiCatch": "Prinde trei Pokémon din câmp, apoi întoarce-te la profesorul Laventon, în tabăra de bază.",
     "hisuiMirelandsWord": "Acum ești în Survey Corps. Vorbește cu profesorul Laventon în Fieldlands Camp: are vești despre un alt loc.",
     "hisuiMirelands": "Roagă paznicii de la poarta din față să te ducă la Mirelands Camp, în Crimson Mirelands.",
+    "hisuiKleavorWord": "Completează cercetarea din Pokédex până ce rangul Survey Corps ajunge la 2, apoi vorbește cu profesorul în Fieldlands Camp.",
+    "hisuiKleavor": "Liniștește Nobilul Kleavor în Grandtree Arena, în nord-vestul Obsidian Fieldlands.",
     "hisuiExplore": "Explorează Fieldlands și Mirelands și completează Pokédex-ul profesorului. Până aici merge Hisui deocamdată.",
     "galarDownstairs": "Coboară. Mama are vești despre Hop.",
     "galarHop": "Hop te așteaptă în fața casei.",

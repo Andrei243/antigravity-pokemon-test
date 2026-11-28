@@ -39,6 +39,17 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     public int Caught { get; set; }
     public int FieldCaught { get; set; }
 
+    /// <summary>The Survey Corps' rank in Hisui (plan 23 · Z19, <c>HISUI_RANK</c>); a test sets it.</summary>
+    public int HisuiRank { get; set; } = 1;
+
+    /// <summary>The Nobles' fights begun (plan 23 · Z19), by species, in order; a host with no field plays none.</summary>
+    public List<string> NobleFights { get; } = new();
+    public bool Noble(string species)
+    {
+        NobleFights.Add(species);
+        return true;
+    }
+
     /// <summary>The player's Pokédex a test hands over, for the charms it has earned (plan 40 · GE5); none unless set, where nothing is due.</summary>
     public Pokedex? Pokedex { get; set; }
 

@@ -1,0 +1,15 @@
+{
+  // The Grandtree Arena (plan 23 · Z19): a clearing in the north-west of the Obsidian Fieldlands where the Noble Kleavor,
+  // gone into a frenzy, keeps the ground, and its warden turns away whoever the Survey Corps hasn't sent. Once the
+  // professor has given word (FLAG_HISUI_KLEAVOR_WORD) the warden lets the player try to calm it: the fight is the field's
+  // own (Overworld/NobleFight.cs), played by the engine, and its end runs this place's Calmed or DrivenBack
+  // (obsidian_grandtree.txt). No wild Pokémon stand in the clearing
+  "area": "obsidian_grandtree",
+  "bgmTrack": "hisui/obsidian_fieldlands",
+  "trees": "Pine",
+  "architecture": "Hisuian",
+  "people": {
+    "kleavor": { "name": "Kleavor", "npcType": "Pokemon", "species": "Kleavor", "script": "Kleavor", "still": true, "hiddenBy": "FLAG_HISUI_KLEAVOR_CALMED", "scale": 1.5 },
+    "warden": { "name": "Warden Ilka", "npcType": "warden", "script": "Warden", "still": true }
+  }
+}

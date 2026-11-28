@@ -31008,6 +31008,15 @@ way 0
 way 1, from answer 1
   Camp Warden> Keep your wits about you out there.
   ? Heading back to Jubilife Village? = No
+=== obsidian_grandtree.Kleavor
+from Kleavor at 18,6 of ObsidianFieldlands
+way -
+  Kleavor> Kleavor stamps and scrapes its great stone axes. Its eyes burn with a golden light!
+  * cry Kleavor
+=== obsidian_grandtree.Warden
+from Warden Ilka at 18,11 of ObsidianFieldlands
+way -
+  Warden Ilka> Stand back! Lord Kleavor is in a frenzy. No one goes near it without the Survey Corps' word.
 === oldale_town.BlockedPath
 from the trigger at 120,252 of Hoenn
 way -

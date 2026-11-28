@@ -1,0 +1,130 @@
+{
+  "Kleavor": [
+    {
+      "en": [
+        "Kleavor stamps and scrapes its great stone axes. Its eyes burn with a golden light!"
+      ],
+      "text": [
+        "Kleavor bate din picioare și își freacă marile topoare de piatră. Ochii îi ard cu o lumină aurie!"
+      ]
+    }
+  ],
+  "Warden": [
+    {
+      "en": [
+        "Warden Ilka"
+      ],
+      "text": [
+        "Paznica Ilka"
+      ]
+    },
+    {
+      "en": [
+        "Lord Kleavor has been in a frenzy since the light split the sky. It cuts down anyone who comes near."
+      ],
+      "text": [
+        "Lordul Kleavor e în furie de când lumina a despicat cerul. Îl doboară pe oricine se apropie."
+      ]
+    },
+    {
+      "en": [
+        "The Survey Corps says you can calm it. Will you try?"
+      ],
+      "text": [
+        "Survey Corps spune că tu îl poți liniști. Vrei să încerci?"
+      ]
+    },
+    {
+      "en": [
+        "Then take these balms, made from the berries it loves. Throw them at it with {key:letsgo}, and keep out of its way when it charges!"
+      ],
+      "text": [
+        "Atunci ia alifiile astea, făcute din boabele care îi plac. Aruncă-le spre el cu {key:letsgo} și ferește-te din calea lui când se năpustește!"
+      ]
+    },
+    {
+      "en": [
+        "Strike it with balms enough and it will reel. Then send out a Pokémon to battle it, and its frenzy will ebb all the faster."
+      ],
+      "text": [
+        "Lovește-l cu destule alifii și se va clătina. Atunci trimite un Pokémon să-l înfrunte, iar furia i se va stinge și mai repede."
+      ]
+    },
+    {
+      "en": [
+        "No shame in that. Come back when you're ready."
+      ],
+      "text": [
+        "Nu e nicio rușine. Întoarce-te când ești gata."
+      ]
+    },
+    {
+      "en": [
+        "Stand back! Lord Kleavor is in a frenzy. No one goes near it without the Survey Corps' word."
+      ],
+      "text": [
+        "Înapoi! Lordul Kleavor e în furie. Nimeni nu se apropie de el fără vorba celor de la Survey Corps."
+      ]
+    },
+    {
+      "en": [
+        "Lord Kleavor sleeps under the great tree now, calm as I've ever seen it. The Fieldlands owe you a great deal."
+      ],
+      "text": [
+        "Lordul Kleavor doarme acum sub copacul cel mare, mai liniștit ca oricând. Fieldlands îți datorează mult."
+      ]
+    }
+  ],
+  "Calmed": [
+    {
+      "en": [
+        "The golden light fades from Kleavor's eyes. It lowers its axes and lets out a long, slow breath."
+      ],
+      "text": [
+        "Lumina aurie se stinge din ochii lui Kleavor. Își coboară topoarele și scoate o răsuflare lungă și înceată."
+      ]
+    },
+    {
+      "en": [
+        "Warden Ilka"
+      ],
+      "text": [
+        "Paznica Ilka"
+      ]
+    },
+    {
+      "en": [
+        "It's calm... Lord Kleavor is itself again! I never thought I'd see it with my own eyes."
+      ],
+      "text": [
+        "S-a liniștit... Lordul Kleavor e iar el însuși! N-am crezut că o să văd asta cu ochii mei."
+      ]
+    },
+    {
+      "en": [
+        "It shed this shard when the frenzy left it. A black stone like that turns a Scyther into one of its kind, so the old stories say. Take it."
+      ],
+      "text": [
+        "A lepădat ciobul ăsta când l-a părăsit furia. O piatră neagră ca asta face dintr-un Scyther unul de-al lui, așa spun poveștile vechi. Ia-o."
+      ]
+    }
+  ],
+  "DrivenBack": [
+    {
+      "en": [
+        "Warden Ilka"
+      ],
+      "text": [
+        "Paznica Ilka"
+      ]
+    },
+    {
+      "en": [
+        "You're hurt! Its frenzy is too much for now. Rest a while, and come back to me when you want to try again."
+      ],
+      "text": [
+        "Ești rănit! Furia lui e prea mare deocamdată. Odihnește-te puțin și întoarce-te la mine când vrei să încerci din nou."
+      ]
+    }
+  ]
+}

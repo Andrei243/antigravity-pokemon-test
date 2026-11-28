@@ -8,12 +8,13 @@
     "15 16 17"
   ],
   "areas": [
-    " 1  1  1",
-    " 1  1  1",
-    " 1  1  1"
+    " 2  2  2",
+    " 2  2  2",
+    " 2  2  2"
   ],
   "areaKeys": [
     "obsidian_base_camp",
+    "obsidian_grandtree",
     "obsidian_fieldlands"
   ]
 }
