@@ -119,6 +119,8 @@ public sealed class BattleRenderer
         MoveFx.Totems(anim, places, fx);
         // While a giant stands, red-violet clouds low on the sky (plan 25 · YD1)
         GiantSky.Clouds(GiantSky.Presence(anim), anim.Time, Arena.Outdoors, fx);
+        // While a tale is told, its look on the sky and over the field (plan 46 · CP12)
+        TaleFx.Emit(anim, places, Arena.Outdoors, fx);
         ArenaFx.Emit(Arena, anim.Time, night, fx, Math.Max(anim.WeatherStrength, anim.FadingStrength));
         ArenaFx.Weather(anim.FadingWeather, BattleAnimator.WeatherFadeTime, anim.Time, places, fx, anim.FadingStrength);
         ArenaFx.Weather(anim.Weather, anim.WeatherAge, anim.Time, places, fx);
@@ -1227,7 +1229,7 @@ public sealed class BattleRenderer
         (Color Color, float Amount) strongest = (default, 0f);
         foreach (var cue in anim.Cues)
         {
-            if (cue.Kind is not (CueKind.Mega or CueKind.UltraBurst or CueKind.ZPower or CueKind.Dynamax or CueKind.DynamaxEnd or CueKind.Tera)
+            if (cue.Kind is not (CueKind.Mega or CueKind.UltraBurst or CueKind.ZPower or CueKind.Dynamax or CueKind.DynamaxEnd or CueKind.Tera or CueKind.Tale)
                 || cue.ToSide != side || cue.ToSlot != slot) continue;
             var cast = MoveFx.BodyCast(cue);
             if (cast.Amount > strongest.Amount) strongest = cast;

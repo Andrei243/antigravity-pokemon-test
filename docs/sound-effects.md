@@ -213,6 +213,7 @@ Every sound effect of the game (plan 05 · A3), what it stands for in the origin
 | `giant_fall` | — | A giant falls (plan 25 · YD3, our own): on its Dynamax's end it plays at the collapse, 0.3 s after `dynamax_end`'s sigh as the shudder ends; on a faint while giant it plays at once as the body sinks into its clouds. A falling groan and a low crash (1.3 s). With the Battle Scene off it is heard at once. |
 | `terastallize` | — | A Pokémon Terastallizes: crystal ringing as its facets lock on, a shatter 0.9 s in, and a chime as the crown stands (1.7 s). |
 | `tera_stellar` | — | A Stellar Terastallization: the crystal's ringing and shatter, and a rising run of seven notes (1.7 s). |
+| `tale_wake` | — | A Pokémon wakes into its Tale Form (plan 46 · CP12; our own, Platinum has none): a page turning, a rising breath over a drone in fifths, the change of shape 0.75 s in on a struck string and two bells (1.5 s). |
 
 **The later mechanics' set pieces** (plan 25 · Y14; `SoundBank.Later.cs`) run up to 2 s, where a move's own sound runs to 1 (`SoundBank.IsSetPiece`, which `SoundTests` allows its 2 s): each plays as its line appears, a Z-Move's with its cue in place of the move's own sound; with the Battle Scene off they are still heard.
 

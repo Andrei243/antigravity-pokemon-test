@@ -786,8 +786,23 @@ public partial class GameEngine
             yield return suffix != null && species.Form(species.Name + suffix) is { Kind: FormKind.Regional } regional ? regional.Name : species.Name;
     }
 
+    /// <summary>
+    /// The shapes a Pokémon may take in the battle (its own, below) and the Tale Form a tale told over the field wakes
+    /// it into (plan 46 · CP12), where the rules have the Tales: asked for ahead as a Mega's is, so the frame of the
+    /// waking is never the first to want its model.
+    /// </summary>
+    internal static IEnumerable<string> BattleShapesOf(Pokemon p) => BattleShapesOfItsOwn(p).Concat(TaleFormsOf(p));
+
+    /// <summary>The Tale Forms a Pokémon may wake into (plan 46 · CP12): every tale's binding of its species, none without the Tales.</summary>
+    internal static IReadOnlyList<string> TaleFormsOf(Pokemon p, Ruleset? rules = null)
+    {
+        if (!(rules ?? Ruleset.Current).Tales || p.IsEgg) return Array.Empty<string>();
+        return TaleTable.Default.All.Select(t => t.FormFor(p.Species.Name))
+            .Where(f => f != null && p.Species.Form(f) != null).Select(f => f!).Distinct().ToList();
+    }
+
     /// <summary>The shapes a Pokémon may take in the battle itself (plan 06 · R7): Castform's weather, Cherrim's sun, Arceus's plate. Their models are asked for with its own.</summary>
-    private static IEnumerable<string> BattleShapesOf(Pokemon p)
+    private static IEnumerable<string> BattleShapesOfItsOwn(Pokemon p)
     {
         // A Mega or primal form it may take (plan 06 · R20), only where the rules of the game have them
         if (Ruleset.Current.MegaEvolution && (PokemonPlatinumEngine.Battle.Sim.BattleCore.MegaFormOf(p) ?? PokemonPlatinumEngine.Battle.Sim.BattleCore.PrimalFormOf(p)) is { } mega)

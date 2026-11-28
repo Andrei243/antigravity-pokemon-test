@@ -211,7 +211,7 @@ public sealed class SubstituteView
 }
 
 /// <summary>What an effect cue shows: a move, something that happens to one Pokémon, the weather over the field, or a moment of the turn (plan 25 · Y3).</summary>
-public enum CueKind { Move, StatUp, StatDown, Heal, Status, Seals, Weather, Moment, Mega, UltraBurst, ZPower, Dynamax, DynamaxEnd, Tera, Shiny, Bright }
+public enum CueKind { Move, StatUp, StatDown, Heal, Status, Seals, Weather, Moment, Mega, UltraBurst, ZPower, Dynamax, DynamaxEnd, Tera, Shiny, Bright, Tale }
 
 /// <summary>
 /// An effect for the renderer to play (plan 04 · G8): a move from one place to another and how it landed, or a
@@ -303,6 +303,9 @@ public sealed class EffectCue
     /// <summary>For <see cref="CueKind.Tera"/> (plan 25 · Y15): a Stellar Terastallization, in seven colours turning (<see cref="Type"/> is then the Pokémon's own).</summary>
     public bool Stellar { get; init; }
 
+    /// <summary>For <see cref="CueKind.Tale"/> (plan 46 · CP12): the tale whose Tale Form the Pokémon wakes into, by its id.</summary>
+    public string? Tale { get; init; }
+
     /// <summary>
     /// For <see cref="CueKind.Move"/>: an attack sent ahead landing (Future Sight, Doom Desire), which plays its
     /// move's landing half from the place it was sent from, where nobody need stand any more.
@@ -360,6 +363,7 @@ public sealed class EffectCue
         CueKind.DynamaxEnd => BattleAnimator.DynamaxEndTime,
         CueKind.Tera => BattleAnimator.TeraTime,
         CueKind.Mega => BattleAnimator.MegaTime,
+        CueKind.Tale => BattleAnimator.TaleWakeTime,
         CueKind.UltraBurst => BattleAnimator.UltraBurstTime,
         CueKind.ZPower => BattleAnimator.ZPowerTime,
         CueKind.Seals => BattleAnimator.SealTime,

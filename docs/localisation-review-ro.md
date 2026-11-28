@@ -93,4 +93,6 @@ Written by a translation session (plan 17 · N6); for the user's review. Each ro
 
 | `ui.json` fieldCatch.*, objectives.hisuiTrial / hisuiCatch / hisuiExplore, statistics fieldCaught, controls.action.LetsGo | catching from the field and Hisui's entry trial (plan 23 · Z18) | Gotcha! {name} was caught! / The ball fell short. / CAUGHT FROM THE FIELD / Let's Go, or throw a ball | Prins! {name} a fost prins! / Mingea a căzut prea aproape. / PRINȘI DIN CÂMP / Hai, la luptă, sau aruncă o minge | written fresh, for the user's review; "din câmp" for "from the field"; `scripts/obsidian_base_camp.json`, `world/obsidian_base_camp.json` and the front gate's three lines of `scripts/jubilife_village.json` written fresh too ("tabăra de bază", "Paznicul taberei", "alfa" for an alpha; Feather Ball and Heavy Ball kept as items' names) |
 
+| `ui.json` bookOfTales.wakes, bookOfTales.unseen, captions.sound.taleWake | the Book of Tales' row of who wakes to each tale (plan 46 · CP12) | Who wakes to it / ??? / A Pokémon wakes to the tale | Cine se trezește la el / ??? / Un Pokémon se trezește la basm |
+
 Place names and people's names (Looker, Quincy Rowan-Pike, Ione Calder, towns of the games) are kept in English, as the existing files do.

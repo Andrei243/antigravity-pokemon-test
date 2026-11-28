@@ -29,10 +29,20 @@ public class BookOfTalesScreen
     /// <summary>How far the Book has come up, 0..1.</summary>
     public float Appear => Math.Clamp(openAge / AppearTime, 0f, 1f);
 
-    public void Open(IReadOnlyList<string> tales)
+    /// <summary>
+    /// Who wakes to each tale, as the Book was opened (plan 46 · CP12): the species bound to the tale by the names the
+    /// Pokédex has them by (an unseen one is null), in the table's order. A tale with none has no entry.
+    /// </summary>
+    public IReadOnlyDictionary<string, IReadOnlyList<string?>> Wakers { get; private set; } = new Dictionary<string, IReadOnlyList<string?>>();
+
+    /// <summary>Who wakes to the tale on the open page, or none.</summary>
+    public IReadOnlyList<string?> WakersNow => Current != null && Wakers.TryGetValue(Current, out var who) ? who : Array.Empty<string?>();
+
+    public void Open(IReadOnlyList<string> tales, IReadOnlyDictionary<string, IReadOnlyList<string?>>? wakers = null)
     {
         IsActive = true;
         Tales = tales;
+        Wakers = wakers ?? new Dictionary<string, IReadOnlyList<string?>>();
         Page = 0;
         openAge = 0f;
         AudioManager.PlaySound("page");
@@ -47,6 +57,26 @@ public class BookOfTalesScreen
         if (next == Page) return;
         Page = next;
         AudioManager.PlaySound("page");
+    }
+
+    /// <summary>The pointer (plan 12 · Q6): 0 the arrow to the page before, 1 the arrow to the next, where each is drawn.</summary>
+    public int? HitTest(System.Numerics.Vector2 at)
+    {
+        if (!IsActive) return null;
+        var (before, next) = ModernUi.BookArrows(GameEngine.VirtualWidth, GameEngine.VirtualHeight);
+        if (Page > 0 && Kit.UiPointer.Inside(before, at)) return 0;
+        if (Page < Tales.Count - 1 && Kit.UiPointer.Inside(next, at)) return 1;
+        return null;
+    }
+
+    /// <summary>Hovering an arrow changes nothing: the pages turn on a click alone.</summary>
+    public void PointAt(int index) { }
+
+    /// <summary>A click on an arrow turns the page.</summary>
+    public bool Press(int index)
+    {
+        Turn(index == 0 ? -1 : 1);
+        return true;
     }
 
     public void Update(float dt = 1f / 60f)

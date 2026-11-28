@@ -71,10 +71,24 @@ public partial class BattleEngine
                 Anim.TellTale(null);
                 break;
             case TaleFormChanged changed:
+            {
                 // The shape is the event's: the rules' copy may have gone back already
-                if (At(changed.Place).Pokemon is { } shown && (changed.Form == null || shown.Species.Form(changed.Form) != null))
-                    shown.ChangeForm(changed.Form);
+                if (At(changed.Place).Pokemon is not { } shown || (changed.Form != null && shown.Species.Form(changed.Form) == null)) break;
+                string? form = changed.Form;
+                // A waking plays in the tale's light and the shape changes inside it (plan 46 · CP12); going back is at once
+                if (changed.Woke && form != null && Scene)
+                {
+                    Sound("tale_wake", changed.Place.Side);
+                    string? tale = Anim.Tale ?? core.TaleTable.All.FirstOrDefault(t => t.Forms.Exists(f => f.Form == form))?.Id;
+                    if (Anim.TaleWake(changed.Place.Side, changed.Place.Slot, tale) != null)
+                    {
+                        After(BattleAnimator.TaleWakeSwapTime, () => { if (shown.Species.Form(form) != null) shown.ChangeForm(form); });
+                        break;
+                    }
+                }
+                shown.ChangeForm(form);
                 break;
+            }
             case Ended:
                 Anim.TellTale(null);
                 break;

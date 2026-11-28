@@ -303,6 +303,11 @@ public class ModernMusicTests
     [InlineData("mutedtrumpet")]
     [InlineData("castanets")]
     [InlineData("cajon")]
+    [InlineData("nai")]
+    [InlineData("caval")]
+    [InlineData("cimbalom")]
+    [InlineData("cobza")]
+    [InlineData("bucium")]
     public void TestEachAlolaInstrumentPlaysCleanlyAtTheBanksLevelInBothSounds(string name)
     {
         // As MusicRender --calibrate measures: quarter notes round middle C, dry; every instrument of the bank sits near −21 dB

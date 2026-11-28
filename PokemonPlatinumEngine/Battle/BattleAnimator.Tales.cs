@@ -31,6 +31,28 @@ public sealed partial class BattleAnimator
         TaleSince = Time - TaleSkyIn;
     }
 
+    /// <summary>A Tale Form's waking plays this long, and its shape changes <see cref="TaleWakeSwapTime"/> in, inside its light (plan 46 · CP12).</summary>
+    public const float TaleWakeTime = 1.5f, TaleWakeSwapTime = 0.75f;
+
+    private int taleWakeCount;
+
+    /// <summary>
+    /// A Pokémon wakes into its Tale Form (plan 46 · CP12; style guide, "A tale told on the field, and a Tale Form
+    /// waking"): the tale's light winds round it and its shape changes inside it. Seeded by a count of its own, so no
+    /// move's cue moves; nothing where the Pokémon can't be seen.
+    /// </summary>
+    public EffectCue? TaleWake(BattleSide side, int slot, string? tale)
+    {
+        if (!InSight(side, slot)) return null;
+        var cue = new EffectCue
+        {
+            Kind = CueKind.Tale, Tale = tale, Move = "Transform", FromSide = side, FromSlot = slot, ToSide = side, ToSlot = slot,
+            Seed = ++taleWakeCount * 4241 + slot * 31 + (int)side
+        };
+        cues.Add(cue);
+        return cue;
+    }
+
     /// <summary>How far the tale's sky has come in, 0..1.</summary>
     public float TaleStrength => Tale == null ? 0f : System.Math.Clamp((Time - TaleSince) / TaleSkyIn, 0f, 1f);
 }

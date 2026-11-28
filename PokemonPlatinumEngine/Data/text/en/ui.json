@@ -1659,7 +1659,9 @@
   "bookOfTales": {
     "title": "Book of Tales",
     "empty": "No tale is written in the Book yet.",
-    "when": "When it is told"
+    "when": "When it is told",
+    "wakes": "Who wakes to it",
+    "unseen": "???"
   },
   "journal": {
     "title": "JOURNAL",
@@ -6758,7 +6760,8 @@
       "maxGuardHit": "A blow rings off Max Guard",
       "giantFall": "A giant falls",
       "terastallize": "A Pokémon Terastallizes",
-      "teraStellar": "A Stellar Terastallization"
+      "teraStellar": "A Stellar Terastallization",
+      "taleWake": "A Pokémon wakes to the tale"
     }
   },
   "boxTools": {

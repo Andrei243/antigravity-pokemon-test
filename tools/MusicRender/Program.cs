@@ -2,7 +2,7 @@
 // ears: levels, clipping, NaNs, clicks, notes that clash (a minor second between two parts on a beat), and a
 // spectrogram picture of each sound (and of each song with --spectrogram) to look at.
 //
-//   dotnet run --project tools/MusicRender -- <out dir> [song id, folder or .mml file ...] [--night] [--lowhp] [--giant] [--stems] [--passes N] [--spectrogram] [--fail-on-clashes]
+//   dotnet run --project tools/MusicRender -- <out dir> [song id, folder or .mml file ...] [--night] [--lowhp] [--giant] [--tale <id>] [--stems] [--passes N] [--spectrogram] [--fail-on-clashes]
 //   (exit codes: 0 sound, 1 a bad command line, 2 a render that is broken: NaN, clipping, a click; 3 with
 //   --fail-on-clashes, a song whose notes clash, which the nightly reads: plan 16 · T4)
 //   dotnet run --project tools/MusicRender -- <out dir> --sounds [name ...]
@@ -25,7 +25,7 @@ using PokemonPlatinumEngine.Data;
 
 if (args.Length < 1)
 {
-    Console.WriteLine("usage: MusicRender <out dir> [song id or folder ...] [--night] [--lowhp] [--giant] [--stems] [--passes N] [--spectrogram]");
+    Console.WriteLine("usage: MusicRender <out dir> [song id or folder ...] [--night] [--lowhp] [--giant] [--tale <id>] [--stems] [--passes N] [--spectrogram]");
     Console.WriteLine("       MusicRender <out dir> --sounds [name ...]");
     Console.WriteLine("       MusicRender <out dir> --cries [species or form ...] [--all] [--modes]");
     Console.WriteLine("       MusicRender <out dir> --ambience [bed ...] [--handheld]");
@@ -67,6 +67,8 @@ bool stems = args.Contains("--stems");
 bool spectrograms = args.Contains("--spectrogram");
 bool lowHp = args.Contains("--lowhp");
 bool giant = args.Contains("--giant");
+// Plan 46 · CP12: --tale <id> renders a battle theme with that tale told (its song layer, tale_<id>)
+string? tale = null;
 int passes = 2;
 bool wide = args.Contains("--wide");
 // Plan 31 · MU0: --sound ds|modern renders the songs in that sound, with no mixer (OfflineMaster); without it they
@@ -77,6 +79,7 @@ for (int i = 1; i < args.Length; i++)
 {
     if (args[i] is "--night" or "--stems" or "--spectrogram" or "--sounds" or "--lowhp" or "--giant" or "--cries" or "--all" or "--modes" or "--ambience" or "--handheld" or "--wide" or "--mix" or "--fail-on-clashes") continue;
     if (args[i] == "--passes") { passes = int.Parse(args[++i]); continue; }
+    if (args[i] == "--tale") { string id = args[++i]; tale = id.StartsWith("tale_") ? id : "tale_" + id; continue; }
     if (args[i] == "--sound")
     {
         soundAsked = args[++i] switch { "ds" => SynthSound.Ds, "modern" => SynthSound.Modern, var x => throw new ArgumentException($"--sound takes ds or modern, not {x}") };
@@ -246,11 +249,11 @@ foreach (var song in songs)
     if (soundAsked is { } sound)
     {
         // The song in the sound asked for, with no mixer: the same last stage as the mixer's, at the sound's own rate
-        samples = OfflineMaster.Render(song, sound, seconds, out voices, night, lowHp, giant);
+        samples = OfflineMaster.Render(song, sound, seconds, out voices, night, lowHp, giant, tale: tale);
     }
     else
     {
-        var mixer = new AudioMixer { Volume = 0.8f, LowHp = lowHp, Giant = giant, Handheld = handheld };
+        var mixer = new AudioMixer { Volume = 0.8f, LowHp = lowHp, Giant = giant, Tale = tale, Handheld = handheld };
         if (song.Loops) mixer.Play(song, night);
         else mixer.PlayFanfare(song);
         samples = new float[frames * 2];
@@ -283,12 +286,12 @@ foreach (var song in songs)
         sum += s * s;
     }
     double rms = Math.Sqrt(sum / samples.Length);
-    string name = song.Id.Replace('/', '_') + (soundAsked is { } named ? "_" + named.ToString().ToLowerInvariant() : "") + (night ? "_night" : "") + (lowHp ? "_lowhp" : "") + (giant ? "_giant" : "") + (handheld ? "_handheld" : "");
+    string name = song.Id.Replace('/', '_') + (soundAsked is { } named ? "_" + named.ToString().ToLowerInvariant() : "") + (night ? "_night" : "") + (lowHp ? "_lowhp" : "") + (giant ? "_giant" : "") + (tale != null ? "_" + tale : "") + (handheld ? "_handheld" : "");
     WriteWav(Path.Combine(outDir, name + ".wav"), samples, rate);
     // --wide draws the spectrogram to 16 kHz, where the two sounds' top ends differ (the DS's stops at 16.4 kHz)
     if (spectrograms) WriteSpectrogram(Path.Combine(outDir, name + ".png"), samples, 1200, 256, wide ? 16000f : 8192f, rate);
 
-    var clashes = Clashes(song, lowHp, giant);
+    var clashes = Clashes(song, lowHp, giant, tale);
     if (clashes.Count > 0) clashing++;
     // Loudness is measured before the fade, as the game plays it
     var bus = song.Loops ? AudioBus.Music : AudioBus.Fanfare;
@@ -321,7 +324,7 @@ foreach (var song in songs)
             };
             solo.Tracks.Add(track);
             // In the arrangement rendered, so a layer of the red or of a giant is measured too
-            var player = new SongPlayer(soundAsked ?? SynthSound.Ds) { Agitated = lowHp, Giant = giant };
+            var player = new SongPlayer(soundAsked ?? SynthSound.Ds) { Agitated = lowHp, Giant = giant, Tale = tale };
             player.Start(solo, night);
             int n = (int)(song.Duration(night) * player.Rate);
             var buf = new float[n * 2];
@@ -356,11 +359,12 @@ static float LargestStep(float[] stereo, int at, int rate)
 // Two pitched parts a minor second (or minor ninth) apart, where one of them starts on a beat and lasts at least an eighth
 // Two parts a minor second or ninth apart on a beat, in the arrangement rendered: the low-HP one's tracks
 // (only=lowhp) or the normal one's (unless=lowhp), never both; and the giant one's (only=giant) with --giant
-static List<string> Clashes(Song song, bool lowHp, bool giant)
+static List<string> Clashes(Song song, bool lowHp, bool giant, string? tale = null)
 {
     var result = new List<string>();
     var pitched = song.Tracks.Where(t => !t.IsDrums && t.When != (lowHp ? TrackWhen.NotLowHp : TrackWhen.LowHp)
-        && t.When != (giant ? TrackWhen.NotGiant : TrackWhen.Giant)).ToList();
+        && t.When != (giant ? TrackWhen.NotGiant : TrackWhen.Giant)
+        && (t.When is not (TrackWhen.Tale or TrackWhen.NotTale) || Song.PlaysUnderTale(t, tale))).ToList();
     int beat = Song.TicksPerQuarter;
     bool Checked(NoteEvent n) => n.Tick % beat == 0 && n.Length >= Song.TicksPerWhole / 8;
     foreach (var a in pitched)

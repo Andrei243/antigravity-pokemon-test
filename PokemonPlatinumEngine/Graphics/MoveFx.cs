@@ -106,6 +106,10 @@ internal static partial class MoveFx
             case CueKind.Mega:
                 MegaEvolution(c, fx);
                 break;
+            // A Tale Form waking (plan 46, CP12)
+            case CueKind.Tale:
+                TaleWake(c, fx);
+                break;
             case CueKind.UltraBurst:
                 UltraBurst(c, fx);
                 break;

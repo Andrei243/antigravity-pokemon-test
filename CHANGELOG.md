@@ -11,6 +11,8 @@ What changes from one release to the next, for players. Every session's close-ou
 
 - The film desk: Editor Sprocket in Jubilife TV's lobby cuts a film from a battle kept on the Vs. Recorder. Pick up to six of its best turns (knockouts, critical hits, big powers, the finish), give each a two-word caption, name the film and choose a song you have heard. Watch it from the Vs. Recorder's new FILMS tab: only your cuts play, between title cards.
 
+
+- A tale told in battle now changes the field as well as the sky: the Zmeu's held sun and rising embers, the Vârcolac's eclipse, the Ielele's ring of dancing lights, Muma Pădurii's falling leaves and foxfire and the rest, each its own. A Pokémon bound to the tale wakes into its Tale Form inside a winding light of the tale's colours, and every battle theme takes on a folk voice for the tale told (a fiddle, a pan flute, a cimbalom, a shepherd's flute or a long wooden horn). The Book of Tales now names who wakes to each tale, once you have seen them, and its pages turn with the mouse.
 - Crossing between a region of small, round-headed people (Sinnoh to Unova) and one of grown people (Kalos, Alola, Galar, Paldea), by ship or by Fly, now plays a short scene: you stand on a lit stage in your own clothes, turn white, and change into your grown body, or back again, with the region's name under you. A or B hurries it; it also ends by itself.
 - Grown people's shorts are now cloth with a hem, not just colour painted on the leg, so they no longer look like bare legs; a grown wave raises the hand beside the head with the palm forward.
 - Tera crystals in Paldea, black ones too, are now faceted clusters of shards with a softer glow, where they were a stack of blocks.
