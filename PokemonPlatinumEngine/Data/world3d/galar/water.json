@@ -18,7 +18,7 @@
     // Plan 33 · wave 119: Bridge Field's pool at the foot of its stream, and the Giant's Mirror's sheet of still water,
     // a hand deep over its stone, each over what terrain/wild_area_north_west.json lays
     { "name": "Bridge Field's pool", "polygon": [[-100, -984], [-104, -975], [-112, -971], [-121, -975], [-125, -984], [-121, -993], [-112, -997], [-104, -993]], "level": 25.4 },
-    { "name": "the Giant's Mirror", "polygon": [[-62, -1022], [-65, -1030], [-71, -1034], [-77, -1034], [-83, -1030], [-86, -1022], [-83, -1014], [-77, -1010], [-71, -1010], [-65, -1014]], "level": 26.0 }
+    { "name": "the Giant's Mirror", "polygon": [[-58, -1022], [-61, -1033], [-69, -1039], [-79, -1039], [-87, -1033], [-90, -1022], [-87, -1011], [-79, -1005], [-69, -1005], [-61, -1011]], "level": 25.7 }
   ],
   "rivers": [
     { "name": "Bridge Field's stream", "points": [[-112, 25.4, -1062], [-114, 25.4, -1040], [-111, 25.4, -1022], [-110, 25.4, -1004], [-112, 25.4, -990]], "width": 8 }

@@ -13,8 +13,8 @@
     // The bridge: a bank of the field's own earth across the stream, walked over dry
     { "kind": "plateau", "name": "the bridge over Bridge Field's stream", "polygon": [[-120, -1025], [-102, -1025], [-102, -1019], [-120, -1019]], "height": 26, "falloff": 1 },
     { "kind": "dome", "name": "a down west of the stream", "at": [-136, -1006], "radius": 10, "rise": 1.6 },
-    // The Giant's Mirror's floor, a hand lower than the field under its sheet of water
-    { "kind": "plateau", "name": "the Giant's Mirror", "polygon": [[-60, -1022], [-63, -1031], [-70, -1036], [-78, -1036], [-85, -1031], [-88, -1022], [-85, -1013], [-78, -1008], [-70, -1008], [-63, -1013]], "height": 25.7, "falloff": 2 }
+    // The Giant's Mirror's floor, a shallow dish of stone under its sheet of water, whose edge the dish's rim hides
+    { "kind": "plateau", "name": "the Giant's Mirror", "polygon": [[-60, -1022], [-63, -1031], [-70, -1036], [-78, -1036], [-85, -1031], [-88, -1022], [-85, -1013], [-78, -1008], [-70, -1008], [-63, -1013]], "height": 25.2, "falloff": 3 }
   ],
   "paint": [
     // The Mirror's stone floor and the ground round it; Bridge Field's long grass either side of the stream

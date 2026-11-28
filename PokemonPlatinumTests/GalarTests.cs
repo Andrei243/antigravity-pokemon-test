@@ -220,6 +220,13 @@ public class GalarTests
         Assert.False(walk.Reaches(OpenPos.FromMetres(130, 40, -1155)));
         Assert.False(walk.Reaches(OpenPos.FromMetres(103, 40, -1340)));
         Assert.False(walk.Reaches(OpenPos.FromMetres(-100, 40, -1406)));
+        // Plan 33 · wave 119: Bridge Field's both banks (its bridge) and the Giant's Mirror, come to from the Dusty Bowl and
+        // the Stony Wilderness; the bank left between them and Route 5, and the mass south of them by Turffield, never are
+        Assert.True(walk.Reaches(OpenPos.FromMetres(-136, 26, -1030)));
+        Assert.True(walk.Reaches(OpenPos.FromMetres(-100, 26, -1030)));
+        Assert.True(walk.Reaches(OpenPos.FromMetres(-74, 26, -1046)));
+        Assert.False(walk.Reaches(OpenPos.FromMetres(-44, 40, -1000)));
+        Assert.False(walk.Reaches(OpenPos.FromMetres(-100, 40, -958)));
         // Plan 33 · GL6: Wyndon behind the mass north of Circhester, come to by the train from Hammerlocke alone: its
         // avenue and the way to Rose Tower's door are reached, the wall between it and Circhester never is. Since wave 119
         // Route 10 lies between, come to by the train to its station: the way west, the bend and Wyndon's south gate are

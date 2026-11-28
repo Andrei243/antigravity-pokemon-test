@@ -66,12 +66,12 @@
       "script": "TrainBack"
     },
     {
-      "name": "leon_wyndon", "at": [-100, 26.3, -1666], "yaw": 270, "look": "leon", "displayName": "Leon",
+      "name": "leon_wyndon", "at": [-86, 26.3, -1660], "yaw": 0, "look": "leon", "displayName": "Leon",
       "lines": ["The Cup's at the stadium, straight up the avenue. Rest up first, Champion-to-be."],
       "shownBy": "FLAG_GALAR_LEON_WYNDON"
     },
     {
-      "name": "hop_wyndon", "at": [-100, 26.3, -1660], "yaw": 270, "look": "hop", "displayName": "Hop",
+      "name": "hop_wyndon", "at": [-96, 26.3, -1660], "yaw": 0, "look": "hop", "displayName": "Hop",
       "lines": ["Wyndon! The whole city's here for the Cup. I can hardly stand still!"],
       "shownBy": "FLAG_GALAR_HOP_WYNDON"
     },

@@ -13710,11 +13710,12 @@ Paldea's rule and Kalos's, applied to the two regions that still had none. Where
 ## Route 10, the Wild Area's last parts and the camera's arm (2026-11-28, plan 33 · wave 119)
 
 - **Route 10 lies between Circhester and Wyndon, and Wyndon moved 96 m north to make room**: the region's chunks are
-  `[-5, -54, 4, 1]` (560 chunks, about 80 MB of bake, from 530), the route the three rows Wyndon stood in
+  `[-5, -54, 4, 1]` (560 chunks, about 82 MB of bake, from 530), the route the three rows Wyndon stood in
   (`terrain/wyndon_route10.json`, `places/galar_route_10.json`, area `galar_route_10`, snowing whatever the calendar says)
   and Wyndon the three beyond (`terrain/wyndon.json`, `places/wyndon.json`, every place in them 96 m further north). A
-  wall of the mass is left between Circhester's floor and the route, as Sword keeps Route 10 to its station: the route
-  is come to by the train alone. Our own route: a way west along the wall's foot from the station in the south-east,
+  wall of the mass is left between Circhester's floor and the route, as Sword's Route 10 joins a station north of
+  Hammerlocke's line to Wyndon (the train drops its challengers at the route's start; GL6's ruling above had it walked up
+  from Circhester, which it isn't): the route is come to by the train alone. Our own route: a way west along the wall's foot from the station in the south-east,
   north up the west side and east to Wyndon's south gate, round a high snowfield that is never walked; snow on what lies
   level, rock on the walls.
 - **The train**: Hammerlocke's station staff (`TrainToWyndon`) take an eight-badge challenger to Route 10's station

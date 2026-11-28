@@ -2,7 +2,7 @@
   // The Giant's Mirror's standing stones (plan 33 · wave 119): seven of the land's rock in a ring round its sheet of
   // water (terrain/wild_area_north_west.json), on its stone floor, whose paint holds them. Our own shape
   "additions": [
-    { "kind": "pillar", "name": "a standing stone of the Mirror, north", "at": [-74, -1040], "radius": 1.0, "bottom": 24, "top": 30.5 },
+    { "kind": "pillar", "name": "a standing stone of the Mirror, north", "at": [-80, -1041], "radius": 1.0, "bottom": 24, "top": 30.5 },
     { "kind": "pillar", "name": "a standing stone of the Mirror, north-east", "at": [-58, -1032], "radius": 0.9, "bottom": 24, "top": 29.5 },
     { "kind": "pillar", "name": "a standing stone of the Mirror, east", "at": [-55, -1014], "radius": 1.1, "bottom": 24, "top": 31 },
     { "kind": "pillar", "name": "a standing stone of the Mirror, south-east", "at": [-64, -1004], "radius": 0.9, "bottom": 24, "top": 29 },
