@@ -79,11 +79,11 @@ public class ClickWalkTests
     private static bool Quiet(Map map, int x, int y) =>
         map.GetWarpAt(x, y) == null && !map.Triggers.Any(t => t.Covers(x, y)) && FreeMovement.Plain(map, x, y) && !TileBehaviors.HasEncounters(map.BehaviourAt(x, y));
 
-    private static (int X, int Y)? PlainGoal(Map map, int x, int y, int reach)
+    private static (int X, int Y)? PlainGoal(Map map, int x, int y, int reach, int fromX, int fromY)
     {
         var walker = new Walker(TravelMode.OnFoot, map.HeightAt(x, y));
         foreach (var (tx, ty) in PokemonPlatinumEngine.Core.Autoplay.Policy.Reachable(map, x, y, walker, reach)
-                     .OrderByDescending(t => Math.Abs(t.X - x) + Math.Abs(t.Y - y)).ThenBy(t => t.Y).ThenBy(t => t.X))
+                     .OrderByDescending(t => Math.Abs(t.X - fromX) + Math.Abs(t.Y - fromY)).ThenBy(t => t.Y).ThenBy(t => t.X))
         {
             if (Math.Abs(ty - y) > 3) continue;
             if (!Quiet(map, tx, ty)) continue;
@@ -129,7 +129,7 @@ public class ClickWalkTests
             int walked = 0;
             for (int leg = 0; leg < 5; leg++)
             {
-                var goal = PlainGoal(kalos, game.Player.GridX, game.Player.GridY, 7);
+                var goal = PlainGoal(kalos, game.Player.GridX, game.Player.GridY, 7, startX, startY);
                 Assert.NotNull(goal);
                 var on = game.PictureOf(goal!.Value.X, goal.Value.Y)!.Value;
                 // The pointer's own click, through the game's frame of the mouse
@@ -147,7 +147,7 @@ public class ClickWalkTests
                 walked += 1;
             }
             Assert.Equal(5, walked);
-            Assert.True(Math.Abs(game.Player.GridX - startX) + Math.Abs(game.Player.GridY - startY) >= 6,
+            Assert.True(Math.Abs(game.Player.GridX - startX) + Math.Abs(game.Player.GridY - startY) >= 14,
                 $"the mouse took the player from {startX},{startY} only to {game.Player.GridX},{game.Player.GridY}");
         });
     }
@@ -159,7 +159,7 @@ public class ClickWalkTests
         {
             var game = engine.Drive;
             var kalos = Down(engine);
-            var goal = PlainGoal(kalos, game.Player.GridX, game.Player.GridY, 7)!.Value;
+            var goal = PlainGoal(kalos, game.Player.GridX, game.Player.GridY, 7, game.Player.GridX, game.Player.GridY)!.Value;
             var on = game.PictureOf(goal.X, goal.Y)!.Value;
             var layout = new Vector2(on.X * GameEngine.VirtualWidth, on.Y * GameEngine.VirtualHeight);
             Assert.True(game.ClickOnTheField(layout));
@@ -174,6 +174,48 @@ public class ClickWalkTests
             Assert.False(game.ClickOnTheField(layout));
             Assert.Null(game.ClickWalk);
             engine.RegionMovementOverride = null;
+        });
+    }
+
+    [Fact]
+    public void InARoomTheTileIsFoundFromTheRoomsOwnFrameAndWalkedTo()
+    {
+        Play(engine =>
+        {
+            var game = engine.Drive;
+            var kalos = Down(engine);
+            var door = kalos.Warps.Where(w => !w.Shut && MapDatabase.Get(w.TargetMap).IsIndoors)
+                .OrderBy(w => Math.Abs(w.SourceX - game.Player.GridX) + Math.Abs(w.SourceY - game.Player.GridY)).First();
+            var room = MapDatabase.Get(door.TargetMap);
+            game.Place(room, door.TargetX, door.TargetY, Direction.Up);
+            game.ArriveOnMap();
+            for (int f = 0; f < 1200 && (game.ScriptNow != null || game.State != GameState.Overworld); f++)
+            {
+                InputManager.Feed(f % 2 == 0 ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None);
+                engine.Update(Frame);
+            }
+            Run(engine, 30);
+            Assert.True(room.IsIndoors);
+            Assert.NotEqual(MovementDirections.Four, engine.MovementHere.Directions);
+            int px = game.Player.GridX, py = game.Player.GridY;
+            // No scene is made with no window: the pick frames the room from its plan (RoomFrame.Of)
+            Assert.Null(game.RoomFrames.Scene);
+            for (int y = 0; y < room.Height; y++)
+                for (int x = 0; x < room.Width; x++)
+                {
+                    if (!room.IsWalkable(x, y)) continue;
+                    var on = game.PictureOf(x, y)!.Value;
+                    Assert.InRange(on.X, 0f, 1f);
+                    Assert.InRange(on.Y, 0f, 1f);
+                    Assert.Equal((x, y), game.TileUnder(on));
+                }
+            var goal = PlainGoal(room, px, py, 5, px, py);
+            Assert.NotNull(goal);
+            var at = game.PictureOf(goal!.Value.X, goal.Value.Y)!.Value;
+            Assert.True(game.ClickOnTheField(new Vector2(at.X * GameEngine.VirtualWidth, at.Y * GameEngine.VirtualHeight)));
+            for (int f = 0; f < 60 * 8 && game.ClickWalk != null; f++) Run(engine, 1);
+            Assert.Equal(ClickWalkEnd.Arrived, game.ClickWalkEnded);
+            Assert.Equal(goal.Value, (game.Player.GridX, game.Player.GridY));
         });
     }
 }

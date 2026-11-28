@@ -14,7 +14,8 @@ partial class Harness
     // The body between kits and click to walk (kw*; not part of "all"; KITWALK_PART=crossing|click runs one): the boy in
     // the trail set crossing from Sinnoh into Kalos, the scene at each of its moments and the grown body arrived (kw01 to
     // kw09); the girl in the city set crossing back from Kalos into Sinnoh, the scene and the chibi body arrived (kw11 to
-    // kw19); then in Kalos a click on the ground, the ring and the walk under way and arrived, three times (kw21 to kw29).
+    // kw19), each closing (kw08, kw18); then in Kalos a click on the ground, the ring and the walk under way and arrived, three
+    // times across the town and once in a room (kw21a to kw24c).
     // It prints the scene's phase and which body shows at each shot, and the walk's tiles.
     public void KitWalkMode()
     {
@@ -63,16 +64,12 @@ partial class Harness
             Console.WriteLine($"{prefix}{name}: t {screen.Time:0.00}, phase {screen.Phase}, new {look.ShowsNew}, white {look.White:0.00}, caption {look.Caption:0.00}");
             Shot($"{prefix}{name}");
         }
-        for (int i = 0; i < 600 && (game.State != GameState.Overworld || game.TransitionClosing); i++)
-        {
-            Frames(1);
-            if (game.State == GameState.Overworld && game.ScriptNow != null) { InputManager.Feed(ActionFrame.Press(GameAction.Confirm)); Frames(1); InputManager.Feed(null); }
-        }
-        // Whatever the arrival's own scene says read on
-        for (int i = 0; i < 600 && (game.ScriptNow != null || game.State != GameState.Overworld); i++)
-        {
-            InputManager.Feed(i % 2 == 0 ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None); Frames(1); InputManager.Feed(null);
-        }
+        // The scene over, the picture closing on its last moment
+        for (int i = 0; i < 120 && screen.IsActive; i++) Frames(1);
+        Frames(8);
+        Console.WriteLine($"{prefix}8: state {game.State}, closing {game.TransitionClosing}");
+        Shot($"{prefix}8_closing");
+        ReadOnTheArrival();
         game.LocationSign.Hide();
         Frames(60);
         Console.WriteLine($"{prefix}9: arrived in {engine.Here.Id} on {game.Map.Name} {game.Player.GridX},{game.Player.GridY}, kit {engine.KitHere}");
@@ -84,26 +81,40 @@ partial class Harness
         if (engine.Here.Id != RegionDatabase.Kalos)
         {
             game.TravelTo(RegionDatabase.Kalos);
-            for (int i = 0; i < 900 && (game.State != GameState.Overworld || game.TransitionClosing || game.ScriptNow != null); i++)
-            {
-                if (game.State == GameState.KitCrossing) game.KitCrossing.Press();
-                InputManager.Feed(i % 2 == 0 ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None); Frames(1); InputManager.Feed(null);
-            }
+            for (int i = 0; i < 300 && game.State != GameState.Overworld; i++) { if (game.State == GameState.KitCrossing) game.KitCrossing.Press(); Frames(1); }
+            ReadOnTheArrival();
         }
         game.TrainersLookOnArrival = false;
         game.LocationSign.Hide();
         Frames(30);
         var map = game.Map;
-        for (int leg = 1; leg <= 3; leg++)
+        int startX = game.Player.GridX, startY = game.Player.GridY;
+        for (int leg = 1; leg <= 4; leg++)
         {
+            // The last leg in a room: the door the player stands by, its plan's frame held against the scene's
+            if (leg == 4)
+            {
+                var door = map.Warps.Where(w => !w.Shut && MapDatabase.Get(w.TargetMap).IsIndoors).OrderBy(w => Math.Abs(w.SourceX - game.Player.GridX) + Math.Abs(w.SourceY - game.Player.GridY)).FirstOrDefault();
+                if (door == null) break;
+                game.Place(MapDatabase.Get(door.TargetMap), door.TargetX, door.TargetY, Direction.Up);
+                game.ArriveOnMap();
+                ReadOnTheArrival();
+                game.LocationSign.Hide();
+                Frames(30);
+                map = game.Map;
+                var (of, scene) = game.RoomFrames;
+                Console.WriteLine($"kw24: in {map.Name} at {game.Player.GridX},{game.Player.GridY}, the room's frame from its plan {of}, from its scene {scene}");
+                (startX, startY) = (game.Player.GridX, game.Player.GridY);
+            }
             int px = game.Player.GridX, py = game.Player.GridY;
             var walker = new Walker(TravelMode.OnFoot, map.HeightAt(px, py));
             // A tile a few steps off whose whole way is quiet: no warp, trigger or grass on it, so the walk is seen to its end
             bool Quiet(int x, int y) => map.GetWarpAt(x, y) == null && !map.Triggers.Any(tr => tr.Covers(x, y)) && FreeMovement.Plain(map, x, y)
                 && !TileBehaviors.HasEncounters(map.BehaviourAt(x, y));
+            // Further from where the clicks began each time, so the legs cross the town
             var goal = PokemonPlatinumEngine.Core.Autoplay.Policy.Reachable(map, px, py, walker, 7)
                 .Where(t => Math.Abs(t.Y - py) <= 3 && Quiet(t.X, t.Y))
-                .OrderByDescending(t => Math.Abs(t.X - px) + Math.Abs(t.Y - py) + (leg % 2 == 0 ? -t.X : t.X) * 0.01)
+                .OrderByDescending(t => Math.Abs(t.X - startX) + Math.Abs(t.Y - startY)).ThenBy(t => t.Y).ThenBy(t => t.X)
                 .FirstOrDefault(t => ClickWalk.To(map, px, py, walker, t.X, t.Y) is { } w && w.Tiles.Skip(1).All(s => Quiet(s.X, s.Y)));
             if (goal == default) { Console.WriteLine($"!! kw2{leg}: no plain goal near {px},{py}"); break; }
             var on = game.PictureOf(goal.X, goal.Y)!.Value;
@@ -120,6 +131,29 @@ partial class Harness
             Frames(20);
             Console.WriteLine($"kw2{leg}: arrived at {game.Player.GridX},{game.Player.GridY} (goal {goal.X},{goal.Y}), ended {game.ClickWalkEnded}");
             Shot($"kw2{leg}c_arrived");
+        }
+    }
+}
+
+partial class Harness
+{
+    // Whatever the arrival's own scene says read on, a keyboard for a crossed-in region's rival answered with its OK
+    private void ReadOnTheArrival()
+    {
+        // Until the field has been quiet for half a second: a place's arrival can begin its scene a few frames in
+        for (int i = 0, quiet = 0; i < 1500 && quiet < 30; i++)
+        {
+            if (game.ScriptNow == null && game.State == GameState.Overworld) { quiet++; Frames(1); continue; }
+            quiet = 0;
+            if (game.State == GameState.KitCrossing) game.KitCrossing.Press();
+            if (game.State == GameState.RivalNaming && game.RivalNaming.IsActive)
+            {
+                game.RivalNaming.ToDone();
+                game.RivalNaming.Confirm();
+                Frames(1);
+                continue;
+            }
+            InputManager.Feed(i % 2 == 0 ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None); Frames(1); InputManager.Feed(null);
         }
     }
 }

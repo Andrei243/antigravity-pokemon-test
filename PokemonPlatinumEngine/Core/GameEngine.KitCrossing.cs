@@ -33,7 +33,7 @@ public partial class GameEngine
             CharacterModels.Get(from, renderContext.Shaders);
             CharacterModels.Get(into, renderContext.Shaders);
             flow.KitCrossingScreen.Begin(from, into, to == CharacterKit.Grown,
-                Text.Of("kitCrossing.into", ("region", ModernUi.PhotoRegionName(region.Id))));
+                Text.Of("kitCrossing.into", ("region", region.Name)));
         });
     }
 

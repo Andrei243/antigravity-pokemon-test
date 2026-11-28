@@ -150,7 +150,7 @@ public sealed class KitCrossingScreen
         {
             KitCrossingPhase.Stand => new(false, 0f, 0f, 0.12f, 0.6f * (1f - Smooth(t / StandTime)), 0f, false),
             KitCrossingPhase.Gather => new(false, FullWhite * Smooth(t / GatherTime), Smooth(t / GatherTime), 0.12f + 0.3f * Smooth(t / GatherTime), 0f, 0f, false),
-            KitCrossingPhase.Change => new(NewAt(t), FullWhite, 0.85f + 0.15f * MathF.Sin(t * MathF.PI * 2f), 0.42f, 0f, 0f, false),
+            KitCrossingPhase.Change => new(Core.Accessibility.ReduceFlashes ? t >= ChangeTime / 2f : NewAt(t), FullWhite, 0.85f + 0.15f * MathF.Sin(t * MathF.PI * 2f), 0.42f, 0f, 0f, false),
             KitCrossingPhase.Reveal => new(true, FullWhite * (1f - Smooth(t / RevealTime)), 1f - Smooth(t / RevealTime),
                 0.42f + 0.35f * MathF.Sin(Math.Clamp(t / RevealTime, 0f, 1f) * MathF.PI), 0f, 0f, false),
             KitCrossingPhase.Settle => new(true, 0f, 0f, 0.38f, 0f, Smooth(t / 0.5f), true),
@@ -176,7 +176,8 @@ public sealed class KitCrossingScreen
     /// <summary>Renders the body of this moment offscreen. Call outside any other texture mode.</summary>
     internal void Render(RenderContext context)
     {
-        if (!IsActive) return;
+        // Drawn on after its end too, as the picture closes over it (the closing fade shows the last moment, not black)
+        if (To.Length == 0) return;
         context.EnsureLoaded();
         if (!pictureLoaded)
         {
@@ -195,7 +196,7 @@ public sealed class KitCrossingScreen
 
     public void Draw(int sw, int sh)
     {
-        if (!IsActive) return;
+        if (To.Length == 0) return;
         ModernUi.DrawKitCrossing(sw, sh, this, Look(), pictureLoaded ? picture.Texture : null);
     }
 }

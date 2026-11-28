@@ -44,6 +44,10 @@ public sealed partial class WorldRenderer
         return new PickCamera(camera.Position, camera.Target, camera.FovY, aspect);
     }
 
+    /// <summary>A room's frame as its made scene has it; null where none is made (the pick then works it out, <see cref="RoomFrame.Of"/>).</summary>
+    internal RoomFrame? SceneRoomFrame(Map map) =>
+        scenes.TryGetValue(map.Name, out var scene) ? new RoomFrame(scene.RoomCenter, scene.RoomDepth, scene.RoomWidth) : null;
+
     /// <summary>The tile under a point of the field's picture (0 to 1 from the top left), or null where no ground is.</summary>
     internal (int X, int Y)? TileUnder(Map map, Player player, Vector2 picture)
     {

@@ -115,6 +115,8 @@ public partial class GameEngine
         public bool ClickOnTheField(Vector2 layout) => game.ClickOnTheField(layout);
         public ClickWalk? ClickWalk => game.ClickWalkNow;
         public ClickWalkEnd? ClickWalkEnded => game.ClickWalkEnded;
+        /// <summary>A room's frame worked out from its map and as its scene has it (the harness holds the two together).</summary>
+        public (Graphics.RoomFrame Of, Graphics.RoomFrame? Scene) RoomFrames => (Graphics.RoomFrame.Of(game.flow.Map), game.world.SceneRoomFrame(game.flow.Map));
         /// <summary>The tile under a point of the picture (0 to 1), by the game's own camera.</summary>
         public (int X, int Y)? TileUnder(Vector2 picture) => game.world.TileUnder(game.flow.Map, game.flow.Player, picture);
         public (Vector2 At, float HalfTile)? WalkMarkOnPicture => game.world.WalkMarkOnPicture;
