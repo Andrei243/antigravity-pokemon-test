@@ -4515,6 +4515,17 @@
     "maskWorn": "{trainer} i-a pus lui {pokemon} {mask}!",
     "maskRole": "{pokemon} dansează ca {role}, cu {ability}!",
     "stagLeads": "{pokemon} conduce dansul!",
+    "style": {
+      "notHere": "Stilurile de luptă nu se pot folosi aici!",
+      "cant": "{pokemon} nu poate folosi un stil cu asta!",
+      "notMastered": "{pokemon} n-a stăpânit încă {move}!",
+      "noPp": "Nu mai sunt destui PP ca {move} să fie folosită într-un stil!",
+      "strong": "{pokemon} pune toată puterea în lovitură!",
+      "agile": "{pokemon} se mișcă iute și ușor!",
+      "nameStrong": "PUTERNIC",
+      "nameAgile": "AGIL",
+      "nameNone": "STIL"
+    },
     "taleKeepsItem": "Basmul lui {tale} i-a păstrat lui {pokemon} {item} pentru altă dată!",
     "taleForestHeals": "Pădurea lui {tale} i-a refăcut HP-ul lui {pokemon}!",
     "taleHoldsFoe": "Pădurea lui {tale} îl ține pe loc pe {pokemon}!",

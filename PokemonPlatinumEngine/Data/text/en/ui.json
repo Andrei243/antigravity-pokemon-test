@@ -4438,6 +4438,17 @@
     "maskWorn": "{trainer} put the {mask} on {pokemon}!",
     "maskRole": "{pokemon} dances as {role}, with {ability}!",
     "stagLeads": "{pokemon} leads the dance!",
+    "style": {
+      "notHere": "Battle styles can't be used here!",
+      "cant": "{pokemon} can't use a style with that!",
+      "notMastered": "{pokemon} hasn't mastered {move} yet!",
+      "noPp": "There's not enough PP left to use {move} in a style!",
+      "strong": "{pokemon} puts all its strength into it!",
+      "agile": "{pokemon} moves in quick and light!",
+      "nameStrong": "STRONG",
+      "nameAgile": "AGILE",
+      "nameNone": "STYLE"
+    },
     "taleKeepsItem": "The tale of {tale} kept {pokemon}'s {item} for another time!",
     "taleForestHeals": "The forest of {tale} restored {pokemon}'s HP!",
     "taleHoldsFoe": "The forest of {tale} holds {pokemon} fast!",

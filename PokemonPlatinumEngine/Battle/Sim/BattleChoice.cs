@@ -11,6 +11,12 @@ namespace PokemonPlatinumEngine.Battle.Sim;
 public enum ChoiceKind { Fight, Switch, Item, Run, Bait, Mud, Stay, Shift, Forfeit, Pokeblock, GoNear, Calm }
 
 /// <summary>
+/// How a move is used in Hisui (plan 23 · Z19; <c>docs/mechanics/rulings.md</c>, "Battle styles"): as it is, in the strong
+/// style (more power, later among moves of its priority) or in the agile style (less power, sooner).
+/// </summary>
+public enum MoveStyle { None, Strong, Agile }
+
+/// <summary>
 /// What one Pokémon's trainer decides for a turn, as plain data: a seed and the choices made are a whole battle
 /// (a replay, a link battle's traffic).
 /// </summary>
@@ -77,6 +83,12 @@ public sealed record BattleChoice(Place Who, ChoiceKind Kind)
     /// 0 fights with the one in front. Refused where it can't (<see cref="BattleCore.WhyNotRotation"/>).
     /// </summary>
     public int Rotation { get; init; }
+
+    /// <summary>
+    /// With a move, in Hisui (plan 23 · Z19): it is used in the strong or the agile style, for a PP more. Refused where it
+    /// can't be (<see cref="BattleCore.WhyNotStyle"/>): a battle that offers no styles, a move not mastered.
+    /// </summary>
+    public MoveStyle Style { get; init; }
 
     /// <summary>
     /// With a move, in the Battle Palace (plan 14 · B9): the Pokémon chose it by its nature but can't bring itself to use
@@ -149,7 +161,7 @@ public sealed record BattleChoice(Place Who, ChoiceKind Kind)
 /// doesn't say (one written before, or a Vs. Recorder file's, whose setup names the format itself) isn't held to one.
 /// </summary>
 public sealed record BattleRecord(uint Seed, IReadOnlyList<IReadOnlyList<BattleChoice>> Answers, bool Inverse = false, bool OffersSwitch = false, Difficulty Difficulty = Difficulty.Normal, int RunLevelCap = 0,
-    BattleFormat? Format = null, bool CrossedExp = false, bool NoLaterMechanics = false, bool FriendPartner = false, bool InTheAir = false, bool Reclaimer = false);
+    BattleFormat? Format = null, bool CrossedExp = false, bool NoLaterMechanics = false, bool FriendPartner = false, bool InTheAir = false, bool Reclaimer = false, bool Styles = false);
 
 /// <summary>What the core is waiting for before it can go on.</summary>
 public abstract record BattleRequest;

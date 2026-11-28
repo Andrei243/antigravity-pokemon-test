@@ -307,6 +307,8 @@ public partial class GameEngine
         TotemAura = totem,
         // A sky trainer's battle is fought in the air (plan 14 · B2)
         InTheAir = inTheAir,
+        // Hisui's battles offer the strong and the agile style (plan 23 · Z19)
+        Styles = Here.Id == RegionDatabase.Hisui,
         // A Pokémon hooked on a rod is fought on the water, wherever the player stands (FieldBattleDTO_SetWaterTerrain)
         // (in an open map, the cover under the player's capsule: plan 32 · OW7)
         Terrain = flow.Hooked ? Battle.Sim.BattleTerrain.Water : flow.Open is { } open ? OpenTerrainHere(open) : TerrainAt(flow.Map, flow.Player.GridX, flow.Player.GridY),

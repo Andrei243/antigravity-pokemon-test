@@ -575,7 +575,7 @@ public sealed partial class BattleCore : IBattleContext
     /// given from outside. Null when its numbers aren't a <see cref="BattleRandom"/>'s: nothing else comes out
     /// the same everywhere.
     /// </summary>
-    public BattleRecord? Record => startedFrom is uint seed ? new BattleRecord(seed, answers.ToList(), Inverse, OffersSwitch, Difficulty, RunLevelCap ?? 0, Format, CrossedExp, LaterMechanicsBarred, FriendPartner, InTheAir, Reclaimer) : null;
+    public BattleRecord? Record => startedFrom is uint seed ? new BattleRecord(seed, answers.ToList(), Inverse, OffersSwitch, Difficulty, RunLevelCap ?? 0, Format, CrossedExp, LaterMechanicsBarred, FriendPartner, InTheAir, Reclaimer, Styles) : null;
 
     /// <summary>
     /// A friend chooses for the partner's place (plan 13 · V20): there is a partner, and nobody inside the rules thinks
@@ -599,6 +599,7 @@ public sealed partial class BattleCore : IBattleContext
         if (CrossedExp != record.CrossedExp) throw new ArgumentException("A replay gives the record's own EXP (plan 18 · W4b-3): a crossed region's half again as such");
         if (FriendPartner != record.FriendPartner) throw new ArgumentException("A replay is answered for the partner's place where the recorded battle was (plan 13 · V20): a friend's answers as a friend's");
         if (InTheAir != record.InTheAir) throw new ArgumentException("A replay is fought where the recorded battle was (plan 14 · B2): a sky battle's in the air");
+        if (Styles != record.Styles) throw new ArgumentException("A replay offers the battle styles where the recorded battle did (plan 23 · Z19): Hisui's as Hisui's");
         if (Reclaimer != record.Reclaimer) throw new ArgumentException("A replay carries the Reclaimer where the recorded battle did (plan 44 · SD1): a reclaim's ball as thrown");
         if (record.Format is { } format && format != Format) throw new ArgumentException("A replay is fought in the record's own format (plan 14 · B3): a horde's as a horde");
         Start();

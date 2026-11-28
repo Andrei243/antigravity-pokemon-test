@@ -187,6 +187,7 @@ public partial class BattleEngine
         ZArmed = false;
         DynamaxArmed = false;
         TeraArmed = false;
+        StyleArmed = MoveStyle.None;
         RotationArmed = 0;
         // Only the Pokémon the rules ask about: one in the middle of a move has nothing to choose
         asked = Asking is ActionRequest request ? request.Places.Where(p => p.Side == BattleSide.Player).Select(p => p.Slot).ToList() : new List<int>();
@@ -239,6 +240,8 @@ public partial class BattleEngine
         choice = WithTaleArmed(choice);
         // And with the mask armed for it (plan 46 · CP13)
         choice = WithMaskArmed(choice);
+        // And with the style armed for it (plan 23 · Z19)
+        choice = WithStyleArmed(choice);
         // A move chosen with a turn of a rotation battle's turntable goes alone (plan 14 · B7)
         if (choice.Rotation != 0) choice = choice with { Mega = false, ZMove = false, UltraBurst = false, Dynamax = false, Terastallize = false };
         RotationArmed = 0;
@@ -971,10 +974,11 @@ public partial class BattleEngine
                     HUD.MenuState = BattleMenuState.Main;
                     return;
                 }
-                // The item button arms the Mega Evolution for the move (plan 06 · R20)
+                // The item button arms the Mega Evolution for the move (plan 06 · R20); in a battle that offers the
+                // battle styles it is the STYLE button, and no later mechanic is offered (plan 23 · Z19)
                 if (InputManager.IsActionPressed(GameAction.Item))
                 {
-                    AudioManager.PlaySound(ToggleLaterMechanic() ? "select" : "cancel");
+                    AudioManager.PlaySound((StylesOffered ? ToggleStyle() : ToggleLaterMechanic()) ? "select" : "cancel");
                     return;
                 }
                 // And PageRight the tale (plan 46 · CP11), where it doesn't turn a rotation battle's turntable

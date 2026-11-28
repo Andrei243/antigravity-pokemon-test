@@ -1142,6 +1142,10 @@ public partial class BattleEngine
                 // A mask (plan 46 · CP13)
                 ShowMask(happening);
                 break;
+            case StyleUsed:
+                // A battle style (plan 23 · Z19)
+                ShowStyle(happening);
+                break;
             case UltraBursted burst:
                 // An Ultra Burst (plan 06 · R21): its own look and sound, the form taken inside its light (plan 25 · Y14)
                 Change(burst.Place, burst.Form, CueKind.UltraBurst, "ultra_burst", BattleAnimator.UltraBurstSwapTime);
