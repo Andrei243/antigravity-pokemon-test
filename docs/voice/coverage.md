@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 160 | 160 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1814 | 1751 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14318 | 13731 | 587 | 17 | 36 |
+| Scripts (`script:`) | 14330 | 13743 | 587 | 17 | 36 |
 | People of the world (`world:`) | 8102 | 8063 | 39 | 4 | 0 |
-| **All** | 24534 | 23842 | 692 | 22 | 36 |
+| **All** | 24546 | 23854 | 692 | 22 | 36 |
 
 ## Not voiced, by decision
 
@@ -23,10 +23,10 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 |---|---|
 | a Pokémon's cry | 260 |
 | a question's answers | 1253 |
-| a sign | 1785 |
+| a sign | 1786 |
 | a thing's words | 81 |
-| the game's own voice (speaker none) | 331 |
-| the game's own voice (text) | 2462 |
+| the game's own voice (speaker none) | 332 |
+| the game's own voice (text) | 2469 |
 
 ## The cast
 
@@ -98,6 +98,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:camper (any)` | 82 | 0 |
 | `kanto_rival` | 79 | 0 |
 | `class:veteran (any)` | 76 | 0 |
+| `waitress` | 76 | 0 |
 | `look:girl (any)` | 75 | 0 |
 | `prof_kukui` | 73 | 1 |
 | `class:pokémon_ranger (any)` | 70 | 0 |
@@ -110,7 +111,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `lance` | 68 | 0 |
 | `class:scientist (any)` | 66 | 0 |
 | `class:worker (any)` | 66 | 0 |
-| `waitress` | 64 | 0 |
 | `archie` | 62 | 3 |
 | `artist` | 62 | 1 |
 | `collector` | 62 | 0 |

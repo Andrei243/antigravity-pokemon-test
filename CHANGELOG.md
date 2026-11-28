@@ -4,6 +4,9 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- The Lumiose Arcade has a pinball table: three balls, two flippers, bumpers, a spinner and three lanes. Light a lane three times and a Pokémon you have seen comes to the target for a big bonus. Points pay in coins.
+- At any of the six cafés, turn down a drink and the barista asks you to lend a hand: a shift behind the counter where customers (your own Pokémon among them) order drinks and dishes that you make by joining pieces on a tray before they run out of patience. The quicker you are, the bigger the tip. One paid shift a day at each café.
+
 - Crossing between a region of small, round-headed people (Sinnoh to Unova) and one of grown people (Kalos, Alola, Galar, Paldea), by ship or by Fly, now plays a short scene: you stand on a lit stage in your own clothes, turn white, and change into your grown body, or back again, with the region's name under you. A or B hurries it; it also ends by itself.
 - Click to walk: in Kalos, Alola and every region you move freely in, a click on the ground walks you there, round whatever is in the way, with a ring marking where you are going. Any key or the stick stops it.
 
