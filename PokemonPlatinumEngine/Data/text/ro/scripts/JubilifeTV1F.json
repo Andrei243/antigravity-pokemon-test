@@ -340,5 +340,63 @@
         "Magnific! Din dubla asta se vor picta afișele!"
       ]
     }
+  ],
+  "FilmDesk": [
+    {
+      "en": [
+        "Editor Sprocket"
+      ],
+      "text": [
+        "Monteurul Sprocket"
+      ]
+    },
+    {
+      "en": [
+        "Sprocket's the name, and cutting film is the game. I take a battle off a Vs. Recorder and keep only the good parts."
+      ],
+      "text": [
+        "Mă cheamă Sprocket, iar meseria mea e montajul. Iau o luptă de pe un Vs. Recorder și păstrez numai părțile bune."
+      ]
+    },
+    {
+      "en": [
+        "Shall we have a look at your recordings?"
+      ],
+      "text": [
+        "Ne uităm la înregistrările tale?"
+      ]
+    },
+    {
+      "en": [
+        "Editor Sprocket"
+      ],
+      "text": [
+        "Monteurul Sprocket"
+      ]
+    },
+    {
+      "en": [
+        "That's one for the shelf! Open your Vs. Recorder and look for its films to watch it again."
+      ],
+      "text": [
+        "Încă un film pe raft! Deschide Vs. Recorder și caută-i filmele ca să-l revezi."
+      ]
+    },
+    {
+      "en": [
+        "Nothing on the shelf this time. The desk's here whenever you have a battle worth keeping."
+      ],
+      "text": [
+        "De data asta, nimic pe raft. Masa de montaj te așteaptă când ai o luptă care merită păstrată."
+      ]
+    },
+    {
+      "en": [
+        "Another day, then. Good battles keep."
+      ],
+      "text": [
+        "Atunci, altă dată. Luptele bune nu se strică."
+      ]
+    }
   ]
 }

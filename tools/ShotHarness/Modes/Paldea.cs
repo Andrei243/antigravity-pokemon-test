@@ -20,7 +20,8 @@ partial class Harness
     /// rooms (<c>pd20</c> Inlet Grotto, <c>pd60a</c> to <c>pd60f</c>), the same after dark (<c>pd*n</c>), and last the
     /// chapter played by the playthrough bot on <see cref="Itineraries.PaldeaToTheAcademy"/> in a new game of its own,
     /// shot at each scene (<c>pds00</c> the bedroom to <c>pds10</c> the director's welcome). It prints the area each shot
-    /// stands in, the wild Pokémon out in the field, and the bot's legs.
+    /// stands in, the wild Pokémon out in the field, and the bot's legs. <c>PALDEA_ONLY=postgame</c> runs plan 34 · PD9's
+    /// part alone (<c>pd90</c> to <c>pd93n</c>).
     /// </summary>
     public void PaldeaMode()
     {
@@ -34,6 +35,9 @@ partial class Harness
         Frames(10);
         var paldea = engine.OpenMapNamed("Paldea");
         if (paldea == null) { Console.WriteLine("!! no open map called Paldea"); return; }
+
+        // PALDEA_ONLY=postgame: after the Hall of Fame (plan 34 · PD9) alone
+        if (Environment.GetEnvironmentVariable("PALDEA_ONLY") == "postgame") { PaldeaPostgame(paldea); return; }
 
         PaldeaPlaces(paldea, "");
 

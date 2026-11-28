@@ -41,6 +41,20 @@ internal static class GrownAnimation
     /// <summary>Where a grown sitter's seat is, in model units before the rig's scale.</summary>
     public static float SeatOf(Skeleton sk) => SeatShare * LegsOf(sk).HipY;
 
+    /// <summary>The middle of a Bicycle rider's crank (<see cref="Ride"/>'s), in model units from the feet before the rig's scale.</summary>
+    public static Vector3 BicycleCrankOf(Skeleton sk)
+    {
+        var legs = LegsOf(sk);
+        return new Vector3(0, legs.HipY - 0.12f * legs.Length - 0.62f * legs.Length, sk[HumanBones.ThighL].Joint.Z + 0.2f * legs.Length);
+    }
+
+    /// <summary>Where a Bicycle rider's saddle top is (under the hip joints, lowered as <see cref="Ride"/> lowers them), in model units from the feet.</summary>
+    public static Vector3 BicycleSeatOf(Skeleton sk)
+    {
+        var legs = LegsOf(sk);
+        return new Vector3(0, legs.HipY - 0.12f * legs.Length - 0.07f * legs.Size, sk[HumanBones.ThighL].Joint.Z - 0.03f * legs.Size);
+    }
+
     [ThreadStatic] private static SkeletonPose? gaitScratch, emoteScratch;
 
     /// <summary>Where each foot's ankle should be in model space, and how far each foot is pitched against the ground (positive lifts the heel).</summary>
@@ -812,13 +826,16 @@ internal static class GrownAnimation
         {
             case Emote.Wave:
             {
-                // The right hand above the shoulder, waving from the elbow
+                // The upper arm out a little over the shoulder's line, the forearm upright beside the head with the palm
+                // to the front, waving from the elbow (w117: the elbow over the shoulder and the arm almost straight read
+                // as bent the wrong way)
                 float wave = MathF.Sin(t * Tau * 2.2f);
                 pose.Rotation[HumanBones.UpperArmR] = Quaternion.Identity;
-                pose.Turn(HumanBones.UpperArmR, -0.25f, 0f, -1.0f);
+                pose.Turn(HumanBones.UpperArmR, -0.15f, 0f, -1.12f);
                 pose.Rotation[HumanBones.ForeArmR] = Quaternion.Identity;
-                pose.Turn(HumanBones.ForeArmR, -0.15f, 0f, -1.35f + 0.4f * wave);
-                pose.Turn(HumanBones.ClavicleR, 0f, 0f, -0.4f);
+                pose.Turn(HumanBones.ForeArmR, -0.1f, 0f, -1.62f + 0.32f * wave);
+                pose.Turn(HumanBones.HandR, 0f, -1.2f, 0f);
+                pose.Turn(HumanBones.ClavicleR, 0f, 0f, -0.15f);
                 pose.Turn(HumanBones.Head, 0f, -0.08f, 0.06f);
                 pose.Turn(HumanBones.Hair, 0f, 0f, -0.03f * wave);
                 break;

@@ -26,7 +26,7 @@ public class HisuiTests
     private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
     private static Map MapNamed(string name) => BuiltMaps.Value.TryGetValue(name, out var map) ? map : Rooms.Value(name);
 
-    private static readonly string[] Areas = { "jubilife_village", "prelude_beach" };
+    private static readonly string[] Areas = { "jubilife_village", "prelude_beach", "obsidian_fieldlands", "obsidian_base_camp", "crimson_mirelands", "crimson_base_camp", "obsidian_grandtree" };
 
     [Fact]
     public void HisuiIsASideRegionBuiltWithItsFileAStartAndMapsOfItsOwn()
@@ -140,7 +140,7 @@ public class HisuiTests
     {
         var walked = Walked.Value;
         foreach (string key in Areas)
-            Assert.True(walked.Any(p => p.Key == Overworld && p.Value.Any(t => Overworld.AreaAt(t.X, t.Y)?.Key == key)), $"{key} is never reached");
+            Assert.True(walked.Any(p => p.Value.Any(t => p.Key.AreaAt(t.X, t.Y)?.Key == key)), $"{key} is never reached");
         foreach (string room in Region.Maps.Where(m => m != "JubilifeVillage"))
             Assert.True(walked.Keys.Any(m => m.Name == room), $"{room} is never reached");
     }
@@ -243,7 +243,85 @@ public class HisuiTests
         Play("JubilifeVillage_Quarters", "OnEnter", MapNamed("JubilifeVillage_Quarters"));
         Assert.Equal(7, story.Var("VAR_HISUI_STORY"));
         Assert.Equal("hisuiTrial", Next());
-        Assert.Equal(999, Objectives.Find("hisuiTrial")!.Id);
+        // Plan 23 · Z18: the front gate's guards see the player through to the Fieldlands Camp, where the trial is set
+        var fieldlands = BuiltMaps.Value["ObsidianFieldlands"];
+        var gate = new HeadlessScriptHost(story, party, bag) { Map = Overworld, Region = RegionDatabase.Hisui, MapNamed = MapNamed };
+        Run(library, gate, "jubilife_village", "FrontGate");
+        Assert.Equal("ObsidianFieldlands", gate.Map.Name);
+        int balls = bag.GetQuantity(ItemDatabase.Get("Poké Ball")!);
+        Play("obsidian_base_camp", "OnEnter", fieldlands);
+        Assert.Equal(8, story.Var("VAR_HISUI_STORY"));
+        Assert.Equal(balls + 10, bag.GetQuantity(ItemDatabase.Get("Poké Ball")!));
+        Assert.Equal("hisuiCatch", Next());
+        // Two caught from the field are not yet the trial; three are
+        var camp = new HeadlessScriptHost(story, party, bag) { Map = fieldlands, Region = RegionDatabase.Hisui, FieldCaught = 2 };
+        Run(library, camp, "obsidian_base_camp", "Laventon");
+        Assert.Equal(8, story.Var("VAR_HISUI_STORY"));
+        camp.FieldCaught = 3;
+        Run(library, camp, "obsidian_base_camp", "Laventon");
+        Assert.Equal(9, story.Var("VAR_HISUI_STORY"));
+        Assert.True(story.Has("FLAG_HISUI_SURVEY_CORPS"));
+        Assert.Equal(5, bag.GetQuantity(ItemDatabase.Get("Feather Ball")!));
+        Assert.Equal("hisuiMirelandsWord", Next());
+        // Plan 23 · Z18, second part: the professor's word of the Crimson Mirelands opens them; the gate's guards then see
+        // the player to either camp, the Mirelands Camp's first arrival reaches it, and the two wardens go between the camps
+        Run(library, camp, "obsidian_base_camp", "Laventon");
+        Assert.True(story.Has("FLAG_HISUI_MIRELANDS_OPEN"));
+        Assert.Equal("hisuiMirelands", Next());
+        var mirelands = BuiltMaps.Value["CrimsonMirelands"];
+        var gate2 = new HeadlessScriptHost(story, party, bag) { Map = Overworld, Region = RegionDatabase.Hisui, MapNamed = MapNamed };
+        gate2.Answers.Enqueue(1);
+        Run(library, gate2, "jubilife_village", "FrontGate");
+        Assert.Equal("CrimsonMirelands", gate2.Map.Name);
+        Assert.Equal("crimson_base_camp", mirelands.AreaAt(gate2.PlayerTile.X, gate2.PlayerTile.Y)?.Key);
+        Play("crimson_base_camp", "OnEnter", mirelands);
+        Assert.True(story.Has("FLAG_HISUI_CAMP_CRIMSON"));
+        Assert.Equal("hisuiExplore", Next());
+        Assert.Equal(999, Objectives.Find("hisuiExplore")!.Id);
+        var warden = new HeadlessScriptHost(story, party, bag) { Map = mirelands, Region = RegionDatabase.Hisui, MapNamed = MapNamed };
+        warden.Answers.Enqueue(1);
+        Run(library, warden, "crimson_base_camp", "Warden");
+        Assert.Equal("ObsidianFieldlands", warden.Map.Name);
+        warden.Answers.Enqueue(1);
+        Run(library, warden, "obsidian_base_camp", "Warden");
+        Assert.Equal("CrimsonMirelands", warden.Map.Name);
+        warden.Answers.Enqueue(0);
+        Run(library, warden, "crimson_base_camp", "Warden");
+        Assert.Equal("JubilifeVillage", warden.Map.Name);
+        // Plan 23 · Z19: the professor's word of the Noble Kleavor waits for the Survey Corps' rank 2, read from the research
+        var professor = new HeadlessScriptHost(story, party, bag) { Map = fieldlands, Region = RegionDatabase.Hisui, HisuiRank = 1 };
+        Run(library, professor, "obsidian_base_camp", "Laventon");
+        Assert.False(story.Has("FLAG_HISUI_KLEAVOR_WORD"));
+        professor.HisuiRank = 2;
+        Run(library, professor, "obsidian_base_camp", "Laventon");
+        Assert.True(story.Has("FLAG_HISUI_KLEAVOR_WORD"));
+        Assert.Equal("hisuiKleavor", Next());
+        // Kleavor's warden lets the player try, the fight is begun, and its calmed end gives the Black Augurite and hides it
+        Assert.Equal("obsidian_grandtree", fieldlands.AreaAt(18, 6)?.Key);
+        Assert.Contains(fieldlands.NPCs, n => n.Species == "Kleavor");
+        var arena = new HeadlessScriptHost(story, party, bag) { Map = fieldlands, Region = RegionDatabase.Hisui };
+        arena.Answers.Enqueue(0);
+        Run(library, arena, "obsidian_grandtree", "Warden");
+        Assert.Equal(new[] { "Kleavor" }, arena.NobleFights);
+        Run(library, arena, "obsidian_grandtree", "DrivenBack");
+        Assert.False(story.Has("FLAG_HISUI_KLEAVOR_CALMED"));
+        Run(library, arena, "obsidian_grandtree", "Calmed");
+        Assert.True(story.Has("FLAG_HISUI_KLEAVOR_CALMED"));
+        Assert.Equal(1, bag.GetQuantity(ItemDatabase.Get("Black Augurite")!));
+        Assert.Equal("hisuiExplore", Next());
+    }
+
+    [Fact]
+    public void AGameSavedWithTheTrialWaitingIsToldOfTheTrialAgain()
+    {
+        // Z17's quarters stored objective 999 for the trial, which is now the Survey Corps' own (plan 23 · Z18)
+        var story = new StoryState();
+        story.SetVar("VAR_HISUI_STORY", 7);
+        story.SetVar("VAR_OBJECTIVE", 999);
+        Assert.Equal("hisuiExplore", Objectives.Current(story, RegionDatabase.Hisui)?.Name);
+        var host = new HeadlessScriptHost(story, new Party(), new Inventory()) { Map = Overworld, Region = RegionDatabase.Hisui };
+        Run(ScriptLibrary.Default, host, "jubilife_village", "OnEnter");
+        Assert.Equal("hisuiTrial", Objectives.Current(story, RegionDatabase.Hisui)?.Name);
     }
 
     private static void Run(ScriptLibrary library, HeadlessScriptHost host, string file, string script)

@@ -1,0 +1,314 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "Prof. Laventon"
+      ],
+      "text": [
+        "Prof. Laventon"
+      ]
+    },
+    {
+      "en": [
+        "There you are, {player}! Welcome to the Fieldlands Camp, the Survey Corps' home away from home."
+      ],
+      "text": [
+        "Iată-te, {player}! Bine ai venit în tabăra din Fieldlands, a doua casă a Survey Corps."
+      ]
+    },
+    {
+      "en": [
+        "Now, your entry trial. It's simple enough to say: catch three Pokémon out there in the Fieldlands."
+      ],
+      "text": [
+        "Acum, proba ta de intrare. E ușor de spus: prinde trei Pokémon acolo, în Fieldlands."
+      ]
+    },
+    {
+      "en": [
+        "Here in Hisui we don't wait for a Pokémon to jump out at us. Walk up quietly, face one, and throw a Poké Ball with {key:letsgo}."
+      ],
+      "text": [
+        "Aici, în Hisui, nu așteptăm să sară un Pokémon la noi. Apropie-te încet, întoarce-te spre unul și aruncă o Poké Ball cu {key:letsgo}."
+      ]
+    },
+    {
+      "en": [
+        "Catch one with its back to you and your chances are much better! But be careful: one that breaks free may run, or turn to fight."
+      ],
+      "text": [
+        "Prinde-l cu spatele la tine și ai mult mai multe șanse! Dar ai grijă: unul care scapă poate fugi sau se poate întoarce să lupte."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "And stay away from the big ones with the red eyes! Alphas, we call them. They're stronger than anything else out there."
+      ],
+      "text": [
+        "Și ferește-te de cei mari, cu ochii roșii! Le spunem alfa. Sunt mai puternici decât orice altceva de acolo."
+      ]
+    },
+    {
+      "en": [
+        "Prof. Laventon"
+      ],
+      "text": [
+        "Prof. Laventon"
+      ]
+    },
+    {
+      "en": [
+        "Take these. Come back and tell me once you've caught three!"
+      ],
+      "text": [
+        "Ia-le pe acestea. Întoarce-te și spune-mi când ai prins trei!"
+      ]
+    }
+  ],
+  "Laventon": [
+    {
+      "en": [
+        "Prof. Laventon"
+      ],
+      "text": [
+        "Prof. Laventon"
+      ]
+    },
+    {
+      "en": [
+        "Three Pokémon caught from the field, that's the trial. Face one, and throw with {key:letsgo}. From behind, if you can!"
+      ],
+      "text": [
+        "Trei Pokémon prinși din câmp, asta e proba. Întoarce-te spre unul și aruncă cu {key:letsgo}. Din spate, dacă poți!"
+      ]
+    },
+    {
+      "en": [
+        "Three caught, and every one from the field! Splendid, simply splendid!"
+      ],
+      "text": [
+        "Trei prinși, și toți din câmp! Splendid, pur și simplu splendid!"
+      ]
+    },
+    {
+      "en": [
+        "I'd call that a trial passed. The Commander will be glad to hear it, and I shall tell him so myself."
+      ],
+      "text": [
+        "Aș zice că proba e trecută. Comandantul se va bucura să afle, și i-o voi spune chiar eu."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "Welcome to the Survey Corps for real this time! Here, every member gets a few of these."
+      ],
+      "text": [
+        "De data asta, bine ai venit în Survey Corps de-adevăratelea! Uite, fiecare membru primește câteva de-astea."
+      ]
+    },
+    {
+      "en": [
+        "Feather Balls fly far and straight, for Pokémon that keep their distance. Heavy Balls only go a few steps, but they're sturdy."
+      ],
+      "text": [
+        "Feather Ball zboară departe și drept, pentru Pokémonii care stau la distanță. Heavy Ball ajunge doar câțiva pași, dar e solidă."
+      ]
+    },
+    {
+      "en": [
+        "Prof. Laventon"
+      ],
+      "text": [
+        "Prof. Laventon"
+      ]
+    },
+    {
+      "en": [
+        "Now the real work begins: every Pokémon of the Fieldlands, written down in our Pokédex. Off you go!"
+      ],
+      "text": [
+        "Acum începe munca adevărată: fiecare Pokémon din Fieldlands, scris în Pokédex-ul nostru. La drum!"
+      ]
+    },
+    {
+      "en": [
+        "Every Pokémon you catch is a page of the Pokédex written. The Fieldlands have plenty more to show us!"
+      ],
+      "text": [
+        "Fiecare Pokémon pe care îl prinzi e o pagină scrisă în Pokédex. Fieldlands mai au multe să ne arate!"
+      ]
+    },
+    {
+      "en": [
+        "The Fieldlands! Pokémon everywhere you look. Isn't it marvellous?"
+      ],
+      "text": [
+        "Fieldlands! Pokémon oriunde te uiți. Nu-i minunat?"
+      ]
+    },
+    {
+      "en": [
+        "Ah, {player}! Word from the Commander: the Survey Corps is to set up a second camp, in the Crimson Mirelands."
+      ],
+      "text": [
+        "Ah, {player}! Vești de la Comandant: Survey Corps își face o a doua tabără, în Crimson Mirelands."
+      ]
+    },
+    {
+      "en": [
+        "A marsh east of here, all red mud and long grass. Pokémon live there that we've never seen in the Fieldlands!"
+      ],
+      "text": [
+        "O mlaștină la est de aici, numai noroi roșu și iarbă înaltă. Acolo trăiesc Pokémon pe care nu i-am văzut niciodată în Fieldlands!"
+      ]
+    },
+    {
+      "en": [
+        "The guards at the front gate will see you through to the Mirelands Camp now, and the wardens of the two camps can take you from one to the other."
+      ],
+      "text": [
+        "Paznicii de la poarta din față te vor duce acum la Mirelands Camp, iar paznicii celor două tabere te pot purta de la una la alta."
+      ]
+    },
+    {
+      "en": [
+        "{player}! Your research has the whole of Galaxy Hall talking. The Commander has raised your rank!"
+      ],
+      "text": [
+        "{player}! Toată Galaxy Hall vorbește despre cercetarea ta. Comandantul ți-a ridicat rangul!"
+      ]
+    },
+    {
+      "en": [
+        "And so I have a harder errand for you. In the Grandtree Arena, north-west of here, lives a Noble: Kleavor, a Pokémon the clans hold sacred."
+      ],
+      "text": [
+        "Așa că am pentru tine o însărcinare mai grea. În Grandtree Arena, la nord-vest de aici, trăiește un Nobil: Kleavor, un Pokémon pe care clanurile îl țin drept sfânt."
+      ]
+    },
+    {
+      "en": [
+        "Since the light split the sky it has been in a terrible frenzy. Its warden asks for the Survey Corps' help, and I can think of no one better."
+      ],
+      "text": [
+        "De când lumina a despicat cerul, e cuprins de o furie cumplită. Paznica lui cere ajutorul Survey Corps, și nu știu pe nimeni mai potrivit."
+      ]
+    },
+    {
+      "en": [
+        "Every Pokémon you meet, catch and battle fills the Pokédex's research. Fill enough and the Commander will raise your rank!"
+      ],
+      "text": [
+        "Fiecare Pokémon pe care îl întâlnești, îl prinzi sau îl înfrunți completează cercetarea din Pokédex. Completează destul și Comandantul îți va ridica rangul!"
+      ]
+    }
+  ],
+  "Partner": [
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "Creep up on them from behind. They're much easier to catch when they don't see you coming!"
+      ],
+      "text": [
+        "Furișează-te în spatele lor. Sunt mult mai ușor de prins când nu te văd venind!"
+      ]
+    },
+    {
+      "en": [
+        "There's always something new out in the Fieldlands. I never get tired of it!"
+      ],
+      "text": [
+        "Mereu e ceva nou în Fieldlands. Nu mă satur niciodată!"
+      ]
+    }
+  ],
+  "Warden": [
+    {
+      "en": [
+        "Camp Warden"
+      ],
+      "text": [
+        "Paznicul taberei"
+      ]
+    },
+    {
+      "en": [
+        "Heading back to Jubilife Village?"
+      ],
+      "text": [
+        "Te întorci în Jubilife Village?"
+      ]
+    },
+    {
+      "en": [
+        "Keep your wits about you out there."
+      ],
+      "text": [
+        "Fii cu ochii în patru acolo."
+      ]
+    },
+    {
+      "en": [
+        "Where to, Survey Corps?",
+        "Jubilife Village",
+        "The Mirelands Camp",
+        "Stay here"
+      ],
+      "text": [
+        "Încotro, Survey Corps?",
+        "Satul Jubilife",
+        "Mirelands Camp",
+        "Rămân aici"
+      ]
+    }
+  ],
+  "Keeper": [
+    {
+      "en": [
+        "Camp Keeper"
+      ],
+      "text": [
+        "Îngrijitorul taberei"
+      ]
+    },
+    {
+      "en": [
+        "Rest by the fire a while. The Fieldlands wear out anyone, Pokémon included."
+      ],
+      "text": [
+        "Odihnește-te puțin lângă foc. Fieldlands obosesc pe oricine, inclusiv pe Pokémoni."
+      ]
+    },
+    {
+      "en": [
+        "There, good as new. Any Pokémon you can't carry, I'll send back to the pastures for you."
+      ],
+      "text": [
+        "Gata, ca noi. Orice Pokémon pe care nu-l poți purta ți-l trimit eu înapoi la pășuni."
+      ]
+    }
+  ]
+}

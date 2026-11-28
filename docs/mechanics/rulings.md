@@ -283,7 +283,7 @@ The baseline is Platinum's own code (`Pokemon_GetEvolutionTargetSpecies`, `Evolu
 | Finizen | Level 38 while playing with another player | Level 38 | No shared field; can be tightened once plan 07 exists |
 | Tandemaus | Level 25, gained inside a battle | Level 25 | Evolution is checked after battles anyway |
 | Pawmo, Bramblin, Rellor | 1000 steps walking beside the player (Let's Go), then a level | 1000 steps at the head of the party, then a level | The steps are counted at the head of the party whether or not it walks beside the player: with the options' FOLLOWER row on (plan 10 · F3) it does, literally |
-| Stantler, Primeape | A move used 20 times (in Legends: Arceus, in the agile style) | The move used 20 times in battle, then a level | No battle styles |
+| Stantler, Primeape | A move used 20 times (in Legends: Arceus, in the agile style) | The move used 20 times in battle, then a level, in whatever style | Battle styles are Hisui's alone (plan 23 · Z19, "Battle styles"), and a Stantler raised elsewhere must still evolve: in Hisui too every use counts, styled or not |
 | Bisharp | Knock out three Bisharp that hold a Leader's Crest | Be on the field when three Bisharp are knocked out, then a level | No leader Bisharp with their followers; the battle doesn't record who struck the last blow |
 | Gimmighoul | 999 Gimmighoul Coins, then a level | The same: 999 in the bag, used up | |
 | Meltan | 400 Meltan Candies in Pokémon GO | 400 Meltan Candies in the bag at a level-up, used up | The only method there has ever been |
@@ -2629,7 +2629,7 @@ Our own, Carpathia's primary gimmick (plan 46, "The Tales, the primary gimmick")
 - **When**: after the turn's Mega Evolutions, Dynamaxes and Terastallizations and before its first move, the fastest first, and the moves still to come are put in order again; a tale goes with any move, and with any other later mechanic. "{trainer} told the tale of {tale}!" carries `TaleTold(Teller, Tale, Turns)`, then the tale's own line (`basme.<id>.told`).
 - **How long**: five turn ends from the end of the turn it is told in (`TaleState.Turns` in `FieldState.Tale`, counted after the terrain's), then "The tale of {tale} came to its end." with `TaleEnded`; with the battle it ends unsaid.
 - **What each does** is one effect, read where the field's rules already bite, for both sides alike (decision CP11 · "for both sides"): **the Zmeu's**, Fire moves at 130% (a line of both paths of `DamageCalculator`, in the power's chain under the modern rules beside Helping Hand's); **the Vârcolac's**, Dark and Ghost moves at 130% and every move's chance to hit at 80% (`Hits`, after every other change of accuracy); **the Solomonar's**, rain for the tale's turns through the core's own `SetWeather`; **Baba Dochia's**, hail the same way, which the modern rules make snow; **the Ielele's**, Sound-type moves and every move with the sound flag at 130%. **Settled here, where the plan's first list differs**: Baba Dochia's is the cold come back (the brief), not "each switch-in sheds a layer of its defence"; the Ielele's make Sound moves stronger (the brief), not strike twice; the Solomonar's storm is plain rain, its owner's only by its turns. A weather a tale brought goes with it as it ends or is answered, if it still holds; a weather that was there already is left alone.
-- **The other seven** (CP11's second session, 2026-11-14), on the plan's one-line rules, each a field of `TaleRule` read where its rule bites, never the tale's id, and every one with no Tale Form bound yet (the bindings wait on CP12's approval):
+- **The other seven** (CP11's second session, 2026-11-14), on the plan's one-line rules, each a field of `TaleRule` read where its rule bites, never the tale's id (their Tale Forms bound since CP12b, below):
   - **The Miorița's** (`fallenStrength` 1): a Pokémon that faints while it is told gives one stage of its higher attacking stat (Attack or Sp. Atk by its own stats, Attack on a tie) to an ally on the field, the first in order of places (never a foe: a Battle Royal's camps by `AreFoes`); with none there (a single battle) it is owed to the next to come into the fallen one's place while the tale is still told (`BattleCore.TaleTakesTheStrength`, `TakeUpOwedStrength`, from `ShapeOnEntry`), with "{pokemon} took up the strength of {fallen}!". Nothing is said where nobody takes it, nor after the battle is decided; what is owed goes with the tale. Both sides alike.
   - **Muma Pădurii's** (`grassHeals` 16, `holdsFoes`): a Grass type gets back a sixteenth of its HP at each turn's end, beside Grassy Terrain's and under the same guards (full HP, Heal Block), whichever side; and **the teller's foes alone** can't be switched out by choice nor run (`TrapOn`, after its Shed Shell, Run Away and Ghost-type exits, before the trapping abilities). A forced switch (Roar, U-turn, a faint) is untouched. The first tale that favours one side over the other (the decision "for both sides" holds for the rest, and for its Grass heal).
   - **Făt-Frumos'** (`noStatFalls`): no stage of any Pokémon falls through `ChangeStat`, a Pokémon's own moves' falls included (Close Combat, Overheat), after Simple and Contrary have had their say (`ScaleStatChange`, the modern rules' path, which every tale is under); said ("The tale of {tale} keeps {target}'s stats from falling!") where the change would say its failure. Outside it: what sets stages directly (Haze, Psych Up, the swaps, Topsy-Turvy).
@@ -2639,12 +2639,31 @@ Our own, Carpathia's primary gimmick (plan 46, "The Tales, the primary gimmick")
   - **The Draco's** (`rising` 10): **the teller's side's** damaging moves hit with 110% of their power on the turn it is told, 120% the next and so on to 150% on its fifth (`TaleState.Rounds`, the turn ends it has seen), in both paths beside the Uriași' line. The second tale that favours its teller. Both go by the teller's side (`TaleState.Teller`, as every tale since the first session), so in a Battle Royal the forest holds and the banner raises a whole side's camps alike; by camps is owed if a Royal ever tells tales.
   - **The trainer AI** weighs each (`TrainerAi.LaterTaleWorth`, drawing nothing): a heal doubled by its healing and draining moves and a berry held, stats kept by its moves that lower its own and its raised stages, a berry kept twice, a weight over each foe by its attacks, a Grass type's heal, the team behind it for the Miorița's, the Draco's by its teller's attacks, the forest's hold a hit to its teller. `TaleWorth` takes the teller now, so an answer weighs the other side's Draco and forest as theirs. The content check's `TaleFiles` counts the seven fields as something a tale does and holds each to its range; the schema has them.
 - **No night forms** (the Zmeu's `noNight`): since CP12 (2026-11-13) it holds the day for the Dusk Ball (`BattleCore.TaleHoldsTheDay`, handed to `CatchCalculator.Throw`): thrown at night under the Zmeu's tale it is a plain ball, in a cave it is still the Dusk Ball, since a cave is no night. Nothing in a battle has a night form today; one of Carpathia's species with one asks the same.
-- **Tale Forms** (`FormKind.Tale`): a tale's `forms` bind a species to a form it wakes into while its own side's tale is told, as the tale is told and as it comes in (`ShapeOnEntry`); "{pokemon} woke to the tale of {tale}!" carries `TaleFormChanged(Place, Form, Woke)`. Not a Pokémon transformed, Dynamaxed or in a Mega, primal or Ultra form. It goes back as the tale ends or is answered (a line for one on the field, the event's change alone for one on the bench) and with the battle. Its original is kept apart from the Megas' (`beforeTale`). **No species is bound yet**: CP12 writes the forms (`tools/DataImporter/Overrides/forms.json`) and their sculpts; `TaleTests` binds Rotom to its Heat form in a table of its own (`CoreSetup.TaleTable`), never the game's species.
+- **Tale Forms** (`FormKind.Tale`): a tale's `forms` bind a species to a form it wakes into while its own side's tale is told, as the tale is told and as it comes in (`ShapeOnEntry`); "{pokemon} woke to the tale of {tale}!" carries `TaleFormChanged(Place, Form, Woke)`. Not a Pokémon transformed, Dynamaxed or in a Mega, primal or Ultra form. It goes back as the tale ends or is answered (a line for one on the field, the event's change alone for one on the bench) and with the battle. Its original is kept apart from the Megas' (`beforeTale`). **Bound since CP12a** (2026-11-28): sixteen of the chapters' section 5 (the Sânziene's Sanziana and Buburoza, Făt-Frumos' Fierander and Hutulmare, the Spiriduș' Spiriduke and Harciogre, the Ielele's Buciumbill, Privigale and Ielele, Baba Dochia's Babadochia and Capraneagra, the Uriași' Zimbrunt, Ursabrun and Hategant, Muma Pădurii's Codrulynx and Hribarde), each `<Species>-Tale`, a form of the kind Tale of `tools/DataImporter/Overrides/forms-tale.json` (`SpeciesOfNothing.AddTaleForms`: Carpathian species alone, nothing but a name and the kind, so a Tale Form has its species' types, stats, abilities and moves; never a learnset) with a sculpt of its own (`PokemonModels.Carpathia15.cs`); **and since CP12b** (2026-11-28) the other sixteen, the same way with sculpts of `PokemonModels.Carpathia16.cs`: Muma Pădurii's Mumapadura, the Vârcolac's Lunacolac, Strigoion and Liliacon, the Zmeu's Solzmeu and Zburator, the Miorița's Mioritar, Turcanica and Nailar, the Solomonar's Furtunaur and Stimalaur, the Draco's Stindrac, Lupodac and Acviltor, Făt-Frumos' Nazdravan and the Sânziene's Maiastra (decision 21), so all thirty-two are bound. As the rule stands, a bound Pokémon's trainer AI now weighs telling its tale higher (`TaleWorth`); `TaleTests` binds Rotom to its Heat form in a table of its own (`CoreSetup.TaleTable`), never the game's species.
 - **The trainer AI** (`TrainerAi.TaleNow`, `TaleWorth`), drawing nothing: with no tale told it tells its tale worth most to its side over the foe's (the moves on the field it favours, theirs counted against, a third of a hit each; a rain's or a sun's by the Water and Fire moves; hail's by the Ice types; a Pokémon of its own that would wake), where that is above nothing; with the other side's tale told, it answers only where that tale is worth less than nothing to it.
 - **The record**: the tale is the choice's (`BattleChoice.Tale`, `RecordedChoice.Tale`), and the Vs. Recorder's file keeps the player's tales (`BattleRecordFile.Tales`) and each trainer's (`RecordedTrainer.Tales`), so a recorded battle replays to the same log. Since CP12 (2026-11-13) `GameDataFiles.Version` hashes `tales.json` beside the five tables, so a recording made before a tale's numbers change is refused afterwards rather than replayed otherwise (every recording, link room and Home box of an older build is refused once, as any change of the tables does).
 - **Learned in the world** (CP12, 2026-11-13): the script's `tale learn "<id>"` sets the tale's flag with the key item's fanfare and two lines (`basme.learned`, `basme.writtenDown`), once; `tale has "<id>"` asks it (`docs/scripts.md`, "The Tales"). The id is checked as the script is read. A tale is learned with or without the Book in the bag: the Book is what lets it be told.
 - **The tale layers of the battle songs** (CP12): a battle theme's track marked `only=tale_<id>` plays while that tale is told, `only=tale` while any is, `unless=tale` while none is (`docs/music-format.md`), switched by `AudioManager.Tale` from `BattleEngine.TaleLayer`, which is the animator's tale, never the rules'; tempo and instruments stay. **No theme has a layer yet**: they are music for the user's ear, written with Carpathia's own themes.
 - **On screen**: the move menu's TALE button (`PageRight`; style guide, "Battle panels") arms a tale, each press the next that can be told; the sky is the tale's (`StageLights.TaleLight`), taken from the log's events and never from the rules' field (`ArchitectureTests`). The Book of Tales' screen lists the tales learned, a page each (style guide, "Menu screens"). The tale layers' switch is built (above); a Tale Form's own cue and the tale's field look are CP12's still.
+
+## The winter masks (2026-11-28, plan 46 · CP13)
+
+Our own, Carpathia's second gimmick (plan 46, "The winter masks, the secondary gimmick"), on the Tales' pattern, behind `Ruleset.Masks` (the modern rules have it, Platinum's don't). Code: `Data/WinterMasks.cs` (the table: four masks, each an item, a second type and an ability; code, not a data file, since the roles are rules of the core as the abilities' effects are), `Battle/Sim/BattleCore.Masks.cs`, `Battle/BattleEngine.Masks.cs`, `UI/ModernUi.Masks.cs`; tests `MaskTests`.
+
+- **Who may**: a trainer holding a mask: the player for each of the four in the bag (the bag's MASKS pocket, `ItemPocket.Masks`, ids 9931 to 9934; `CoreSetup.Masks`, filled by `BattleEngine` from the bag, `WinterMasks.Held`), a trainer by `Trainer.Masks` (none of anyone's yet: CP19 to CP24 give Carpathia's leaders theirs from the sixth badge). Under Platinum's rules or the run's "No later mechanics" (`LaterMechanicsBarred`) nobody masks.
+- **Once a battle** (decision 15, as recommended): a trainer puts one mask on one Pokémon in the whole battle; the mask is not used up and stays in the bag. It goes with a move (`BattleChoice.Mask`, a mask's id), after the turn's tales and before its first move, the fastest first, and the moves still to come are put in order again. "{trainer} put the {mask} on {pokemon}!" carries `MaskWorn(Place, Mask)`, then "{pokemon} dances as {role}, with {ability}!", which names the ability through `AbilityOf` (so the information panel learns it).
+- **What a mask is**: for the rest of the battle, through switches (kept on the Pokémon, `Pokemon.WornMask`, as a Terastallization is), its **second type** is the mask's (its own first type kept; a Pokémon whose first type is the mask's is that type alone; a move that sets its types, Conversion or Soak, goes over it: `Battler.Types`), and its **ability** is the mask's (the one it had kept and given back as the battle ends, a copy kept for the battle by Skill Swap or the like patched as Embody Aspect's is). Not a Pokémon masked already, transformed, Dynamaxed, Terastallized, in a Tale Form or in a Mega, primal or Ultra form; and a masked Pokémon neither Mega Evolves, Ultra Bursts, Dynamaxes, Terastallizes nor wakes to a tale (one mechanic a Pokémon, decision 06 · 3). A Z-Move goes with a mask.
+- **The four** (decided here, each for the user to confirm; the plan names only the roles):
+  - **The bear** (*ursul*): Ground, **Fur Coat** (the bulk). As each turn begins, and on the turn it is put on, it draws the foes' single-target moves meant for its allies, as Follow Me does (`FieldState.Side.FollowMe`, read by `ResolveTargets`' `Centre`); a Follow Me used in the turn goes over it. In a single battle there is no ally, and nothing changes but the type and the ability.
+  - **The goat** (*capra*): Dark, **Prankster** (the mischief). Its damaging moves take the target's raised stat stages before they land, as Spectral Thief does (`StealBoosts`).
+  - **The horse** (*căluțul*): Fighting, **Regenerator**. Once its damaging move has landed it goes back as U-turn's user does (`Leaving.Returns`) and its trainer sends another in, in the middle of the turn: a free switch each turn it attacks, which Regenerator pays for. Not where nobody could come in, not after a status move, and not where the move takes it out already. "Carries an ally out" is read as the horse carrying its rider, the wearer, out.
+  - **The stag** (*cerbul*): Grass, **Sap Sipper**. At each turn's end while it stands, after its ability's turn (War Cry's place), "{pokemon} leads the dance!" and every Pokémon of its side on the field raises a stat a stage: Attack, Defense, Sp. Atk, Sp. Def and Speed in turn, five turn ends at most.
+- **The trainer AI** (`TrainerAi.MaskNow`, drawing nothing): only on its last able Pokémon, or on its ace (none of the team of a higher level) on the first turn it stands on the field, and only with no Mega Evolution, Ultra Burst, Dynamax or Terastallization chosen. The goat where a foe on the field has a stat raised, the bear where an ally stands beside it, the horse where another of the team could come in and this one is not the ace, else the stag; where the one wanted isn't held, the first held in the dances' order.
+- **The record**: the mask is the choice's (`RecordedChoice.Mask`), and the Vs. Recorder's file keeps the player's masks (`BattleRecordFile.Masks`) and each trainer's (`RecordedTrainer.Masks`). A battle with masks held and none worn writes the same log as one with none.
+- **On screen**: the move menu's MASK button (`PageLeft`, Q; style guide, "Battle panels", "The MASK button") arms a mask, each press the next that can be worn. The screen's Pokémon takes the mask, its types and its ability from `MaskWorn`, never from the rules, and gives the ability back at `Ended`. The mask drawn on the body is CP14's.
+- **The bag**: the MASKS pocket shows after the key items only while a mask is held (`BagScreen.ShowsMasks`, kept by the engine each frame), so a game with none is Platinum's eight pockets as it was. A mask can't be given to hold, sold or used from the battle's bag; the randomiser leaves masks alone.
+- **Making one** (plan 39's kit): each mask is a recipe of `recipes.json`'s `kit` that waits for its **pattern** (`CraftRecipe.Pattern`: `mask_bear`, `mask_goat`, `mask_horse`, `mask_stag`), listed and made only once learned. A pattern is learned by the script's `craft learn "<pattern>"` (`RESULT` 1 when new) and asked by `craft knows`, kept with the kit's save (`CraftingSave.Patterns`; null when none, no version raised). The materials are the plan's fur, horn, wood and felt as the kit has them: the bear 8 Night Fur, 6 Soft Fluff and 4 Timber; the goat 8 Soft Fluff, 6 Timber and an Umbral Claw for the horns; the horse 10 Timber, 8 Plant Fibre and 4 Torn Wrap; the stag 8 Timber, 6 Leaf Scrap, 2 Soft Fluff and a Plush Tuft; each worth 250 (a mask has no price), its materials worth no less.
+- **Owed**: the festival's gift (the New Year's mask dances give a mask: a gift of `gifts.json` by the dances' festival, or the dancers' own `give`, once Carpathia's towns and its festival exist, CP18 on); Ilie's bear pattern at the observatory (CP18's P6, `craft learn "mask_bear"`); the trainers' masks (CP19 to CP24); the masks on the body (CP14); the MASK button's shot (H).
 
 ## Terastallization (2026-10-18, plan 06 · R23)
 
@@ -5709,6 +5728,30 @@ the gate hall and the zone itself, from HeartGold's maps, events and tables (`sc
   `SaveData.SafariObjects`, null while none stands, so no version was raised.
 - **Not built**: HeartGold's areas swapped in and out (the twelve stay side by side), objects earned by visits (all
   twelve are in every store from the start), and the Safari Zone Link.
+
+### The Floccesy Reserve (2026-11-28, plan 38 · EX9)
+
+- **All ours.** Black 2 has no Safari Zone; the reserve is built for parity because the user asked for it (2026-11-22,
+  decision 9 of plan 38). No place, person, table or line of it comes from a game.
+- **The way in.** A warden of ours stands on Floccesy Ranch once Unova's Hall of Fame is entered (`shownBy`
+  `UnovaHallOfFame`; nobody is there before, so the story and its shots are untouched), and takes the player to the
+  reserve's gate, a room of ours (`UnovaReserve_Gate`), whose door leads back to the ranch beside the warden. No tile of the imported ranch changes, and no flag or story version is added but the gate's own variable.
+- **The game** is the Great Marsh's `SafariGame`: $500, thirty Safari Balls and five hundred steps (`safari start 500`),
+  Platinum's Safari battles with Bait and Mud. It ends at the last step or the last ball (the common ends bring a player
+  of Unova back to the gate, `VAR_UNOVA_RESERVE` 2) or when the player walks out through the way in and says so; no
+  sends them back in. Nobody flies or teleports out of it, and the BOXES entry is shut.
+- **The zone** (`UnovaReserve`, a map file of ours, 40 by 32) has three grounds: the Crags across the north, the Meadow
+  south-west and the Woods south-east. Each has a table of ten in its tall grass, met as often as one another, at Black 2's
+  scale of levels (55 to 61; a team that crossed into Unova meets them mapped as any wild Pokémon), and no water
+  encounters.
+- **The objects are EX8's**, with their points and days ("The Johto Safari Zone's objects", above), counted in the ground
+  alone. Each ground has six slots for them, Pokémon of other regions at 57 to 60 (`UnovaReserve.Grounds`); the k-th, open,
+  takes slot k of the ground's table. The ranger at the gate arranges a ground for anyone the gate has let in (no Owner's
+  test: the Hall of Fame is the gate's own), on the shared decorating screen (`safari reserve`). The floor is the ground's
+  open grass: no tall grass, no warp, nothing within two tiles of the ground's edge or of the way in. They are saved with
+  Johto's in `SaveData.SafariObjects`, so no version was raised.
+- **The Pokédex's area page** doesn't list the reserve, as it lists none of the objects' slots; the species checks count
+  its tables and slots as Unova's ways.
 
 ## The north of Johto, first part (2026-10-20, plan 20 · J10, part a)
 
@@ -9393,7 +9436,18 @@ Ours: Platinum's battles between two people need two consoles. `Battle/VersusMat
 - **Where**: the battle room's seventh row, not the title (the room is where the title's battles already are, as the friends' page ruled for V22), on two of the room's own teams (`teams.json`): the first player's, then the second's. No second save file and no party or boxes of a save are read: the plan's "nothing written to either save" holds because no save is opened.
 - **The room's rules** (`GameEngine.VersusRoom`): level 50 (Flat 50) under the modern rules, since the builder's teams may hold any species; as many of each team go in as the smaller brings, in the order built; **no clauses**, the teams being the players' own (a link room with strangers keeps both). Flat 100 and As is, and Platinum's rules, are not offered on screen yet.
 - **The curtain**: when the player at the controls has answered and the other is asked, the curtain comes down (`VersusMatch.Curtain`) and A lifts it onto the other player's own screen at their commands (`PassTo`). A turn plays on the screen of whoever chose last; the other's is played along unseen (`BattleEngine.Unseen`: no key read, its lines read on by themselves, its sounds and music hushed), so both screens end the turn at the same place. A question only one side is asked (a fainted Pokémon's replacement) brings the curtain only when it isn't the shown player's.
-- **Left**: two pads (`InputManager`'s pad index, with no curtain), VERSUS against the AI and with a friend beside each side (V20, V21), the rules on screen, and a title entry.
+- **Left**: two pads (`InputManager`'s pad index, with no curtain), VERSUS against the AI and with a friend beside each side (V20), the rules on screen, and a title entry. (Four at one machine is V21's, below.)
+
+## Four at one machine (2026-11-28, plan 13 · V21)
+
+Ours, after the later games' Multi Battle. `VersusMatch.OfFour`, `LinkSetup.BringMulti`, the battle room's VERSUS, TWO ON TWO row.
+
+- **The shape** is VERSUS's: a link battle in one process with two screens, one to a side. A side's second trainer is `CoreSetup.Partner` (side A) or the second of `CoreSetup.Trainers` (side B), with no mind (`PartnerController` and `EnemyController` null), so a side is asked both its places on its one screen, one after the other, as a friend beside the player is (V20). The curtain therefore stands between the sides and never between partners. There is no `VersusRules`: the room is `GameEngine.VersusRoom` given four sizes (a double room, each of the four bringing as many as the smallest team, Flat 50, modern rules, no clauses).
+- **A side loses when both its teams are down** (a change in `BattleCore.CheckBattleEnd`). Beside an AI partner the player is beaten once their own team is down (Platinum's `BattleControllerPlayer_CheckBattleOver`), which in a battle of four would have beaten side A with its second trainer still standing while side B needed both out. A battle between players (`CoreSetup.Link`) with a partner is now judged alike for both sides. No battle before this one was a link battle with a partner, so no other battle's outcome moves. The opening line is each side's own: each reads the other's two names.
+- **Giving up** (RUN, answered yes) by either trainer gives up for the side.
+- **A side's preview** is its two trainers' one after the other, each in the preview's own order. Each trainer brings only what goes in (`LinkSetup.BringMulti`, `VersusMatch`), because a view numbers the foe's stand-ins from the Pokémon that went in. The wire is unchanged: what a screen needs of the other two seats (`LinkSeats`) is handed to the client in the same process; online rooms of four are plan 07 · O8's.
+- **Controllers**: the four seats are the pad the options name and the three after it (`InputManager.Seat`, `PadFor`). A seat whose pad isn't plugged in reads the first pad, so one controller or the keyboard can be passed round; the keyboard answers every turn. The curtain is lifted on the first seat of the side it waits for.
+- **Left**: names typed on `NameEntry` (the four are Player 1 to 4), teams from a save's party or boxes, a second save file or a friend's trainer file (the teams are `teams.json`'s, as VERSUS's; a friend's team pasted on the friends' page is one of them), Flat 100 and As is, and two pads with no curtain.
 ## Teams and trainers as text; the live feed, the overlay and the splits file (2026-11-03, plan 13 · V22, V24)
 
 Our own: Platinum has neither. `Models/ShowdownPaste.cs`, `Models/TrainerFile.cs`, `UI/FriendsScreen.cs`, `Core/GameEngine.Friends.cs` (V22); `Core/LiveFeed.cs`, `Models/LiveSplitFile.cs`, `Core/StreamSafe.cs`, `Core/GameEngine.Stream.cs`, `Assets/stream/overlay.html`, `docs/stream-feed.md` (V24).
@@ -11379,6 +11433,32 @@ The user's word of 2026-11-07 ("build it", `decisions/USER-DECISIONS-2026-11-07.
 - **Levels and songs.** A crossed team meets Hisui's Pokémon at `levels` [[2, 62], [75, 104]] (ours: a side region off Sinnoh climbs as Kanto does from Cynthia's 62; Legends: Arceus's own levels reach about 75), until the user rules otherwise; with no Badges there is no cap table. Hisui has no songs of its own yet: Sinnoh's Jubilife City plays in the village and Sandgem Town's on the beach, the same ground a long time before; Hisui's own are owed to a session of plan 23 with the user's ears.
 - **What holds it**: `HisuiTests` (the record, the branch and everything a side region is refused, the world files the drawings give, the places and rooms, the start and the arrival, the walk from the beach to every room, the crossing through the painting and back by the stone, the stone that only shimmers for a game begun in Hisui, the chapter headless), `RegionTests` (the chain's links alone, every side region with one branch into it), `HisuiSpeciesTests` (plan 40 · GE1's check begun: the 242 of the Hisui Pokédex, all but the professor's three and what they grow into owed to Z18 to Z20, with every item and place the Pokédex's evolutions ask).
 
+## Catching from the field: the Obsidian Fieldlands and the entry trial (2026-11-28, plan 23 · Z18)
+
+The user's "Hisui: build it" of 2026-11-22 (`decisions/ANSWERS-2026-11-22.md`) makes Z18 a wanted session. Everything here is ours: Legends: Arceus has no decompilation, publishes no numbers for its throws, and no script, table or line of it is read.
+
+- **The frame: the tile grid, not plan 32's open world.** Plan 23's overview asked that the open areas' frame be checked against plan 32's engine first. A region is grid or open as a whole (`RegionFile.FieldKind`, `"field": "open"`, read region-wide), and Z17 drew Hisui on the grid (`tools/MapDraw/hisui`, the village a matrix of its own, `hisui.json` naming no `field`); plan 32's decision 8 left Hisui on plan 23. An open Fieldlands would have needed `Data/world3d/hisui` (terrain, water, places), a bake with its navigation mesh, an orbit camera beside a grid village, and a crossing from a grid map into an open one that no region has yet. On the grid the pieces are there: a place whose wild Pokémon stand in sight (plan 10 · F5's `FieldPokemon`, plan 38 · EX6's `wildVisible`), alphas (plan 10 · F10), and Z22's Wild Zones of Lumiose's era are grid areas that want the same throw. So the Fieldlands are a matrix of the hand-drawn world (`ObsidianFieldlands`, matrix 1), and the throw's rules (`Overworld/FieldCatch.cs`) know nothing of tiles but a distance and a facing, so they would serve an open map too.
+- **Where a ball may be thrown.** An overlay's `fieldCatch` (`MapArea.FieldCatch`), beside its `wildVisible` (`MapArea.WildVisible`, written here by an overlay for the first time: plan 23 · Z22 had been named for it). The Let's Go key (`GameAction.LetsGo`, R; read on the grid only there) throws, standing still, at the first wild Pokémon in sight straight ahead within ten tiles, stopped by anything solid or anyone else; no new action was made. The ball in hand is the last one thrown while any is left, else the first of the Poké Balls pocket in its shown order (never a Safari, Park or Sport Ball).
+- **The catch is a battle's.** `CatchCalculator.Throw` at turn 0, under the place's battle conditions and the game's rules: a throw's odds are a battle's first-turn ball's to the roll, the later balls' bonuses (a Quick Ball's too) and critical captures included. **From behind** (the Pokémon faces the way the thrower faces, as plan 10 · F5's back strike has it) the species' rate counts twice over, at most 255 (`CatchCalculator.UnawareTimes`, a parameter no battle passes). **Reach**, in tiles: a plain ball 5; the Feather, Wing and Jet Balls 7, 8 and 10; the Heavy, Leaden and Gigaton Balls 3. Hisui's Heavy Ball and Johto's are one item: its catch is Johto's weight rule everywhere and its short throw Hisui's. A ball short of its mark lands at its reach, is picked up again and costs nothing; nothing is drawn.
+- **One that breaks free** (one draw of a hundred on the field's own generator): under 35 it turns to fight and is met through the field's own wild battle (`MeetSeen`: the Pokédex, the streak, a back strike none, since it now faces the thrower); under 70 it runs and is gone; otherwise it stays, facing the thrower. An alpha always fights. With no Pokémon able to fight, one that would fight runs.
+- **A catch registers as a battle's does** (`GameEngine.KeepTheFieldCatch`): the Pokédex caught and its research, the ball and what it does (a Heal Ball, a Friend Ball), where and when it was met and the mark the moment gives, the team or the boxes, its id, the counters (an encounter, a catch, a new species, and `fieldCaught`), the Week's Work board, the day's outbreak count, the catch streak and an autosave. **No EXP and no materials**: there was no battle, and EXP given outside one would want the level panel, the moves and the evolutions a battle's end plays; plan 23 · Z19 may give the research points Legends: Arceus gives instead.
+- **The run's rules.** Under the Nuzlocke a ball is not thrown from the field (the place's first meeting is decided in a battle, so the Pokémon is met by walking into it); a run with no catching refuses it as a battle's bag does; a Monotype refuses one it may not carry.
+- **Alphas from the first day.** An overlay's `alphas.fromStart` lets its alphas walk before the region's Hall of Fame (Hisui has none until Z20); the Fieldlands' are a Ponyta and a Geodude of 14 to 16, met one time in a hundred in the tall grass as anywhere.
+- **The entry trial** (`VAR_HISUI_STORY` 8 and 9, `obsidian_base_camp.txt`): the front gate's guards see the player through to the Fieldlands Camp once a night has been slept in the quarters; the professor gives ten Poké Balls and asks for three Pokémon caught from the field (`FIELD_CAUGHT`, a variable of the game's own, against `VAR_HISUI_TRIAL_TO`); three caught, the player is a member of the Survey Corps (`FLAG_HISUI_SURVEY_CORPS`) and is given five Feather Balls and three Heavy Balls. The camp's warden takes the player back to the gate; its keeper rests the team and opens the pastures (the boxes). No wild Pokémon stands inside the camp's fence (an area of its own, `obsidian_base_camp`, that shows none). Sinnoh's Route 201 song stands in for the Fieldlands' own.
+- **Built in the second part** (below): the Crimson Mirelands and the travel between camps, a Pokémon sent at a wild one to battle it, aiming off the straight line, the Strange Ball on a Pokémon brought out of Hisui, Hisui's own songs and its Town Map.
+
+### The second part: the Crimson Mirelands, the camps, the hand and the aim (2026-11-28, plan 23 · Z18)
+
+- **The Crimson Mirelands** are a matrix of their own (`CrimsonMirelands`, matrix 2, three chunks by three, `tools/MapDraw/hisui/crimson_mirelands.txt`): mud flats in their long grass, a lake in the north-east with a pool the path crosses on a bridge, paths north and across, the **Mirelands Camp** fenced in the south as the Fieldlands' is (`crimson_base_camp`). Marsh mud is a new character of the drawings, `q` (the Great Marsh's cover and `TileBehavior.Mud`: walked at a walk, no running, fought over on the Great Marsh's ground); Hisui's mud never holds a walker, as deep mud would. Its twelve land slots (Croagunk, Hippopotas, Stunky, Glameow, Paras, Ralts, Teddiursa, Drifloon) at 12 to 15 and five water slots (Barboach, Shellos, Magikarp) are ours, of the Hisui Pokédex's species; two alphas from the first day, a Hippopotas and a Stunky of 24 to 26.
+- **How they open** (ours: Legends: Arceus opens them after the first Noble, which is Z19's): the first word with Professor Laventon after the entry trial is of the Mirelands (`obsidian_base_camp.Laventon`, label `Mirelands`, `FLAG_HISUI_MIRELANDS_OPEN`); from then the front gate's guards ask where to (`choose`: the Fieldlands, the Mirelands, not now). The first arrival at the Mirelands Camp (its `OnEnter`) sets `FLAG_HISUI_CAMP_CRIMSON`, the camp reached. Objectives 909 `hisuiMirelandsWord` and 910 `hisuiMirelands` stand before 999.
+- **"A second camp" is read as the Mirelands' own** (the Fieldlands keep one camp; Legends: Arceus's Fieldlands have more, which are rows of this rule when a session draws them), and **travel between camps is the wardens'**, as Legends: Arceus's is the gate's and its camps' (no Fly in Hisui, so its Town Map has no Fly places): each camp's warden takes the player to the village or to every other camp reached, a `choose` with a row to each camp, kept in the warden's own script so the walk of the whole game finds each warp.
+- **The hand** (ours, for Legends: Arceus's item and Pokémon wheels): where a ball may be thrown, the shoulders (`GameAction.PageLeft`, `PageRight`) turn what is in hand through each ball the bag holds that may be thrown, in the order the pocket shows them, and then the team's first Pokémon able to fight; a panel at the bottom right shows it (`ModernUi.FieldHand`). On the pad the shoulders are also the Pokétch's side buttons; in Hisui's open areas, standing still, the hand reads them first.
+- **A Pokémon sent at a wild one** (Legends: Arceus's way into a battle): with the Pokémon in hand the Let's Go key sends it at the one aimed at within a plain ball's reach (`FieldCatch.SendReach`, 5 tiles; further, it is told so and nothing happens), and the two battle through the field's own wild battle (`MeetSeen`), so a Pokémon taken from behind is surprised as walking into it surprises it. No ball is spent. **Cut down**: Legends: Arceus gives the first move of a battle begun from behind; here the battle is the field's own, `BattleCore` untouched, and its surprise is plan 10 · F5's.
+- **Aiming off the straight line** (`FieldCatch.Aim`): the nearest wild Pokémon straight ahead still wins; with none, the nearest within the cone before the thrower (a tile sideways for every two ahead, one sideways at one ahead), the distance as the crow flies rounded to whole tiles, every tile the line crosses between them open; ties go to the lesser sideways step and then west and north first, so a field always gives the same aim. A throw from behind is still told by the thrower's facing and the Pokémon's, so one aimed at off the line is unaware only when it faces the way the thrower faces. The ball flies along the true line and lands on the Pokémon's tile.
+- **The Strange Ball** (`Models/StrangeBall.cs`): a Pokémon that belongs to Hisui (`Pokemon.Region`) is shown in a Strange Ball wherever it is seen outside Hisui (as the later games show a Pokémon brought from Legends: Arceus, whose balls their makers don't know), and in its own ball in Hisui. It is a look alone, through the one function every ball shown goes through (`BattleBall.NameFor`); `Pokemon.Ball` is never changed, so the save and a ball's rules are as they were, and the Strange Ball still catches as a Poké Ball (R28b's ruling).
+- **Hisui's songs** are its own (`Data/music/hisui`, the DS sound, as Sinnoh's: Hisui is Sinnoh long ago): the village's (heard on Prelude Beach too), the Fieldlands', the Mirelands' and the base camps', on a bamboo flute and an ocarina over harps, guitars, strings and a hand drum, all ours; the user's ear is owed.
+- **Hisui's Town Map** (`Data/world/hisui/townmap.json`): the three matrices on one grid of six by six by the file's `islands`, the village's own overworld laid at 0,3 below the Fieldlands at 0,0 (a file may now lay its `map` elsewhere than 0,0, `RegionMap`; the drawings' `layout.json` takes an `island` for the overworld too, so the Pokédex's area page is on the same grid), the Mirelands at 3,1; the Mirelands' words wait for their camp's first arrival.
+
 ## Galar's first chapter, on the open world (2026-11-09, plan 33 · GL1)
 
 - **The plan's decisions, unanswered, at their recommendations** (plan 33 · "Decisions for the user"; the outline sheet
@@ -13285,13 +13365,16 @@ out where the rules already bite. Ids 3101 to 3107 for both the moves and the ab
   once they are spent the crystal's light swallows the raiders (attle.teraRaidTimeUp) and the raid is lost with no
   white-out. The clock is told as the raid opens (attle.teraRaidClock); TeraTurnsLeft counts it. CannotFail never
   loses, as for a den.
-- **The catch never fails**: aid catch after a Tera Raid takes the boss with any ball of the bag and throws no die
-  (Raids.CatchChance(…, tera: true)), and the Pokémon keeps the crystal's Tera Type. Before it aid shards puts the
+- **The catch never fails**: 
+aid catch after a Tera Raid takes the boss with any ball of the bag and throws no die
+  (Raids.CatchChance(…, tera: true)), and the Pokémon keeps the crystal's Tera Type. Before it 
+aid shards puts the
   boss's Tera Shards of its type into the bag (Raids.ShardsOf: two at one star up to sixteen at seven, ours), which plan
   36 · TR5's Tera keeper reads as any shards.
 - **The crystals** are Data/world/paldea/crystals.json, the dens' shape (RaidDensFile, RaidRowFile.Tera for a row whose
   type is fixed): twelve sites on Paldea's open map, each a trigger crystal_<id> of its place calling its own script
-  (aid crystal "<id>", call TeraCrystal). What a crystal holds on a day is drawn as a den's is, by the day's number,
+  (
+aid crystal "<id>", call TeraCrystal). What a crystal holds on a day is drawn as a den's is, by the day's number,
   the crystal's id and VAR_PALDEA_VERSION, never the dice (Raids.CrystalToday; the plan's "spawner on Dice" read as
   the dens' day-drawn spawner, so the picture and the script always agree): lit one day in two, a row by weight among the
   stars Paldea's badges allow (TeraMostStars: two to two badges, three to five, four to seven, five with eight), its
@@ -13305,7 +13388,8 @@ out where the rules already bite. Ids 3101 to 3107 for both the moves and the ab
   a den's beam's width and fourteen metres high, breathing as a den's beam does.
 - **Kept by the Vs. Recorder's file**: RaidTera (the Tera Type's name; none for a den's raid); a Tera Raid replays.
 - **Picnics** (decision 4 at its recommendation): Paldea's camp is a picnic, offered there whatever the FOLLOWER and TEAM
-  CARE rows say, and its pot makes **sandwiches**: ecipes.json's sandwiches, a second section of the camp's one table
+  CARE rows say, and its pot makes **sandwiches**: 
+ecipes.json's sandwiches, a second section of the camp's one table
   shape (KitchenRecipes) cooked on the same Kitchen (the stirring is the pot's for now, the table's own look owed), with
   no crafting kit needed in Paldea (GameEngine.CampKitchenNow). Seven sandwiches, ours: a plain one, and one for each of
   the Type, Encounter, Egg, EXP, Catching and Sparkling Powers, each lasting half an hour of play (1,800 seconds, every
@@ -13407,3 +13491,317 @@ out where the rules already bite. Ids 3101 to 3107 for both the moves and the ab
 - **Wild Pokémon**: the crater's tall grass has Glimmet, Garganacl, Tinkatuff, Bronzong, Rabsca and Glimmora at 52 to 57;
   two Paradox Pokémon of the version stand on its terraces to be battled once at 56 (Great Tusk and Flutter Mane, or Iron
   Treads and Iron Moth). Songs: none new (the gate's hall `paldea/titans`, the crater and the lab `paldea/alfornada`).
+
+  The flag counts toward the Hub's opening as every region's does; a way out of Paldea is left to plan 46 or to the user.
+
+## Area Zero and the Way Home (2026-11-23, plan 34 · PD8, its second session)
+
+- **Built as grid rooms behind a door, not carved open terrain.** The plan's design has Area Zero as the open map's carved
+  terrain at its deepest; this session built it as three grid maps behind the Zero Gate's door (plan 32 · decision 6), the
+  cheaper of the two faithful ways: a carved crater would have meant a new terrain file, the carve, the bake and the
+  navigation mesh's climbs and glides down 100 m of wall, and the open renderer draws no falls yet. The grid's cave
+  setting gives the crater's light and rock, ledges give the descent one way, and Inlet Grotto is the precedent. The
+  three: `AreaZero_Gate` (the gate's hall and its lift), `AreaZero` (a cave-set map of four terraces with a research
+  station on each, crystals, pools and tall grass, 21 by 40 tiles: our compressed scale) and `AreaZero_ZeroLab`. The
+  carved crater on the open map stays the plan's design for later, if the user wants it.
+- **The Zero Gate** is a hall of two storeys signed ZERO GATE on the east side of the North Province's first area, built
+  against the hills that wall the Great Crater off, its door facing south (`places/north_province_area_one.json`;
+  `zero_gate_door`, `zero_gate_front`). Its door waits for `FLAG_PALDEA_ZERO_GATE_OPEN`. The originals put the gate on the
+  crater's rim elsewhere; ours is where the North Province's road passes nearest the crater.
+- **The order**: the gate opens after all three paths, as the originals' "The Way Home" waits for Victory Road, the Path
+  of Legends and Starfall Street. Arven, Nemona and Penny stand before the gate once `PaldeaHallOfFame` is set; any of them
+  spoken to begins the meeting when `VAR_PALDEA_LEGENDS` is 12 and `VAR_PALDEA_STARFALL` 6, or says which path is
+  still open. The meeting is where Penny owns up to being Cassiopeia (PD5 left who she is to here) and the professor's
+  voice opens the gate.
+- **`VAR_PALDEA_ZERO`**: 1 the gate opened, 2 to 5 the four stations passed (each station's trigger lies across the whole
+  way down its terrace), 6 the AI beaten, 7 the legendary's battle won, 8 home (`FLAG_PALDEA_WAY_HOME`, objective 836
+  `paldeaAreaZero`).
+- **The professor's AI** is Sada's in a Scarlet game and Turo's in a Violet one (`VAR_PALDEA_VERSION`, plan 34 ·
+  decision 2), shown by the lab's arrival; looks `sada`, `turo` and `penny` are ours. Its team is the version's six
+  Paradox Pokémon at 66 and 67 (`paldea_ai_sada`: Slither Wing, Scream Tail, Brute Bonnet, Flutter Mane, Sandy Shocks,
+  Roaring Moon Tera Dark; `paldea_ai_turo`: Iron Moth, Iron Bundle, Iron Hands, Iron Jugulis, Iron Thorns, Iron Valiant
+  Tera Fairy), ours near the originals' as remembered, not checked against a source.
+- **The legendary's battle form** (plan 30 · decision 15): the Koraidon or Miraidon the professor kept comes out of the
+  machine in its battle form with a Roaring Moon or an Iron Valiant beside it (`paldea_ai_sada_legend`,
+  `paldea_ai_turo_legend`, 72 and 70), and the player's own mount fights beside them in its battle form (`battle … with
+  "paldea_partner_koraidon"`, a tag battle; the partner at 68). The originals have the player fight with the mount alone;
+  ours keeps the team and puts the mount beside it, the engine's tag battle, and the foe two so the double is a full one.
+- **The Way Home**: the AI goes through the machine and shuts it, the friends speak, the four climb out, and the mount
+  joins the team at last (`givepokemon "Koraidon" 68`; it still carries the player, as the ride is `VAR_PALDEA_MOUNT`'s,
+  not the team's); home to Cabo Poco with Mom, the save and the **credits, moved here** from after the Hall of Fame
+  (`PaldeaLeague_Court.txt` now ends with the save), as the originals hold them. A full team sends the mount to a box.
+- **Wild Pokémon**: the crater's tall grass has Glimmet, Garganacl, Tinkatuff, Bronzong, Rabsca and Glimmora at 52 to 57;
+  two Paradox Pokémon of the version stand on its terraces to be battled once at 56 (Great Tusk and Flutter Mane, or Iron
+  Treads and Iron Moth). Songs: none new (the gate's hall `paldea/titans`, the crater and the lab `paldea/alfornada`).
+
+## After Paldea's Hall of Fame (2026-11-28, plan 34 · PD9)
+
+- **The Academy Ace Tournament is fought as Galar's Cup is**, the plan's "as Galar's Cup is" read literally: three rounds
+  in order on one spot of the academy's battle court (`Mesagoza_AceCourt`, a room of ours reached from the entrance hall's
+  desk), the bracket not drawn and the other matches not fought. The plan's "on `Bracket`" is left for a later pass: the
+  World Tournament's `Tournament` brings every Pokémon to level 50 and a team of three, which the originals' Ace
+  Tournament doesn't, and a model of its own would be a new script command for one place. Its opponents are drawn at the
+  desk by `random` (a gym leader, one of the Elite Four, Geeta or Nemona) and fight with their rematch teams; the team is
+  healed before each round and a loss ends it. Open once the Way Home is behind the player (`FLAG_PALDEA_WAY_HOME`), as
+  the originals open it after the story's end. Each title gives three Rare Candies and an Exp. Candy XL (ours); the first
+  sets `FLAG_PALDEA_ACE_TOURNAMENT_WON`.
+- **The rematches**: each gym leader asks for a rematch once a day after `PaldeaHallOfFame` in their gym's test room
+  (`FLAG_DAILY_PALDEA_<WHO>_REMATCH`, the Leaders' rematches' rule of plan 41 · EG5) with `paldea_<who>_rematch`, five
+  Pokémon with the best at 70, the first team's species grown up and one more of the type (ours). The Elite Four's,
+  Geeta's and Nemona's rematch teams (the first teams raised to 72, 74 and 75) are fought in the tournament's second
+  round and final. The badge-scaled teams of plan 34 · decision 3 (`_b0` to `_b7`) are one leader's first team at other
+  levels and need no rematch of their own.
+- **The black crystals**: rows of six and seven stars at the end of every crystal's table (`crystals.json`, two of six
+  and one of seven each, the seven-star a Paldean partner's final form with its own Tera Type), drawn among only once
+  `PaldeaHallOfFame` is set (six) and the Ace Tournament has been won (seven) (`Raids.TeraMostStarsOf`); before the Hall of
+  Fame every crystal's day draws what PD7's did. A black crystal is drawn near black and lit from within (style guide,
+  "Tera crystals").
+- **The Treasures of Ruin: four shrines, not eight.** The plan's "eight shrines" is a slip: the originals have four
+  shrines, each sealed by eight stakes of its colour. Ours: 32 stakes as triggers of the open map, on its markers spread
+  over the provinces (purple in the south for Wo-Chien, yellow in the north for Chien-Pao, green in the east for Ting-Lu,
+  blue in the west and the desert for Chi-Yu), each pulled by walking onto it once the Way Home is behind the player; the
+  shrines are triggers at Alfornada's ruins, Glaseado's western foot, the East Province's third area's north end and the
+  desert's north end. With its eight pulled a shrine wakes its Treasure at 60; one beaten and not caught waits to be met
+  again. The stakes stand where nothing marks them yet (no drawn stake, owed).
+- **The partners' Mega Stones** (plan 40 · GE11; decisions/R20b-mega-proposals.md, "Where the stones are found"): the
+  professor is gone after the Way Home, so the academy's director, Clavell, stands in for the region's professor and
+  hands over the Meowscaradite, Skeledirgite and Quaquavalite once the bag holds a Key Stone. **The armours and the
+  Punching Glove** are Porto Marinada's auctioneer's oddities lot, given once after the Hall of Fame (the originals sell
+  the armours at that auction).
+- **Our species in the open map** (plan 03 · D15, design B on an open map): a zone row whose species is one of ours
+  (`OpenSlot.Ours`) is left out of its zone's draw until the region's slots of ours are open (Paldea's Hall of Fame,
+  `OpenWildField.OursOpen`), so nothing before it moves, and is met at its own levels, never mapped. Paldea's batch of 50
+  placeable species stand in the ten zones of level 22 and up, five to a zone (six on the western coast), weight 1 each
+  beside the zone's own 100 or so, at their evolution level to four above.
+
+## The loop catch (plan 44 · SD10)
+
+Ranger's drawn loop as a mechanic, everything in it ours: the station, its warden Mira Penhallow, the disc she lends and
+the eight tasks (decision 8, answered 2026-11-22: build it). The numbers are ours. The rules are `Models/LoopCatch.cs`,
+GPU-free; the tasks are `Data/loop-catch.json`.
+
+- **Nothing of the player's is in it.** The disc is lent and is no item; the team plays no part; no battle is fought and
+  nothing of `BattleCore` is touched. The Pokémon is never the player's: it does its task for the station and goes free,
+  so the Pokédex, the research record, the Nuzlocke and the randomiser's species are told nothing. The warden's rewards
+  are ordinary `give`s, which the randomiser maps as any gift.
+- **The field** is the screen's own, in layout units: the disc goes anywhere from 120 to 1800 across and 130 to 1010
+  down; the Pokémon keeps to 380 to 1540 across and 390 to 750 down, so a loop fits round it wherever it stands. The
+  game runs sixty ticks a second.
+- **The disc** moves with the pointer, or with the arrows or the stick at 900 units a second. It draws while Confirm or
+  the mouse's button is held, and lifting it takes the line away at no cost. The line is 1,900 units long at most: its
+  oldest end is let go.
+- **A loop** is counted when the newest stretch of the line crosses an earlier one, the shape so closed holds the middle
+  of the Pokémon's body, goes round the whole of it (it passes no nearer that middle than the body's 70) and is no smaller than 15,000 square units. A
+  shape closed that holds nothing is cut out of the line, which goes on from where it crossed. A counted loop clears the
+  line and calms the Pokémon a step, and it **startles**: any strike winding up is dropped and a new one begins 0.4 s
+  later, so every loop but the last is answered by a strike to be got away from. **Three loops calm it.**
+- **Its movement** goes by its Pokédex shape and base Speed (40 + 1.6 × Speed units a second, between 60 and 260):
+  a four-legged one runs and stands by turns, an upright one walks and stops, a winged one never stops and sweeps in
+  arcs, a long one weaves, a fish darts and glides, a round or floating one drifts. Each loop slows it by a fifth. Its
+  chance is its own generator on the seed (`SplitMix`, drawn from `Dice` once as the screen opens), and nothing the
+  player does draws from it.
+- **A strike**: every so often (each task's own interval, a quarter either way) it winds up for 0.9 s, moving at a third
+  of its pace, and strikes round itself at the task's reach. **A line any part of which is within the reach is broken**,
+  and the disc must be lifted before it draws again; it costs one of the disc's four charges, and a disc with none left
+  ends the try: the Pokémon slips away. Lifting the disc, or keeping the whole line out of reach, costs nothing. Each
+  loop counted makes the strikes after the startled one a quarter rarer. The timing assist (plan 12 · Q24) asks its usual: Generous doubles the
+  wind-up, Automatic lifts the disc for the player as a strike would have broken the line.
+- **Leaving** with Cancel is the try given up: the same as the Pokémon slipping away. A try costs nothing and may be had
+  again at once.
+- **The station's tasks** come one at a time in the order of the file, easiest first (the story's
+  `VAR_LOOP_CATCH_TASKS` counts those done; no save field). Each pays its own prize once. With all eight done the
+  station has one errand a day, one of the eight drawn on the script's die, paying a Revive (`FLAG_DAILY_LOOP_CATCH`,
+  set only when the Pokémon is calmed, so a try that fails may be had again that day).
+- **A game with no window** plays a try at once by the autopilot (`LoopAutopilot`: rings drawn round the Pokémon just
+  outside its reach, the disc lifted at a wind-up).
+
+## The link rooms' games, played alone (2026-11-28, plan 42 · PS9)
+
+Ideas from the two games FireRed and Emerald kept for linked friends, Pokémon Jump and Dodrio Berry Picking. They are played here alone, with three players of ours beside the player. The rules, the numbers, the players, the prizes and every word are ours; the games' names are on no screen.
+
+- **Each is an event of the Pokéathlon's shape** (`RopeSkip`, `AthlonEventKind.Rope`; `BerryRace`, `AthlonEventKind.Berries`; both `AthlonEvent.IsRide`, so no course of the dome names them): thirty frames a second, four players each a team of one, pure from its seed and the player's presses. Their two bonuses are counted only so the bonus tests hold every kind alike.
+- **Where**: both games in both rooms. Two Island's man (the one who says nobody links up) offers them after his lines, once the room's story is done and Lostelle's father says the games are running again (the scene's value 4; the boards are read at any time), and Mossdeep's guide offers them beside the look downstairs. The players are the room's own: at the Joyful Game Corner Dot (Marill), Finn (Pikachu) and Bea (Snubbull); at Mossdeep the girl who practises in the basement (Spoink), Marlo (Plusle) and Tess (Skitty). Their knacks are 0.82, 0.88 and 0.93.
+- **The skipping game**: the player's jumper is the first able Pokémon of the team (no Egg). The rope's first turn takes 40 frames and each after it one fewer, down to 18. A press jumps; **one jump a turn**, so a press made too soon is the turn's jump all the same (mashing the button never clears). The jump covers 8 + Jump frames: the rope is cleared if it passes within them. The timing assist doubles that for the player alone, and Automatic counts as Generous, since the score stands on a board. **A miss by anyone ends the run** (the rope lies still for 36 frames so the miss is seen, and nothing pressed during the count before a game is kept); a hundred turns end it too, or ninety seconds.
+- **Its score**: ten for a turn cleared. A turn where all four jumped in the middle of their window (within two frames of half their own jump before the pass) is **all together** and scores ten more, then twenty and thirty more as such turns follow one another. The three others plan their press on the game's own generator: wider of the middle the less they play well, and after the eighth turn now and then not at all, more often as the run goes on.
+- **The berry race**: forty-five seconds. All four see the same berries, drawn once from the race's seed: a berry every 24 frames at first and every 12 at the end, falling in 48 frames at first and 28 at the end, in one of three columns; one in six rotten, one in twelve golden. The left and right arrows raise a side head, up or the button the middle one. A head stays up 7 frames (14 for the player under the assist) and takes the first berry that reaches it. One head at a time; **a peck that takes nothing rests the heads** for 12 − Speed frames, so pecking blindly costs berries. Holding an arrow is one peck. A ripe berry scores 10, a golden one 30; a rotten one scores nothing and stuns the Dodrio for 48 − 4 × Skill frames. The rivals are the room's three players, each on a Dodrio.
+- **The player's Dodrio** is the first able Dodrio of the team, or the counter lends one.
+- **The pay is berries, by the score** (`LinkGames.TierOf`; the skipping game's bands are 200, 500 and 1,000 points, the berry race's 300, 500 and 660): the screen says which band, and **the room's own script hands the berries over** with plain `give` lines, so a randomised run swaps them and `ItemSources` sees them. Two Island pays two Oran Berries, two Sitrus or three Lum for the rope, and two Pecha, two Leppa or three Sitrus for the race. Mossdeep pays two Cheri, two Persim or three Lum for the rope, and two Chesto, two Sitrus or three Leppa for the race. No daily limit, as the originals had none; no Battle Points, coins or money.
+- **What is kept** (`RideRecords`, in the rides' own save field, no version raised): for each game its best score and its games played, and for the rope the most turns cleared in one run, under `link:rope`, `link:rope:turns` and `link:berries`. The bests are the game's, not the room's: both rooms' boards tell the same.
+- **The boards** are the two rooms' own signs, read through the overlays' `read`: unplayed, they say nothing is written up yet.
+
+## The pinball table and the café of orders (2026-11-28, plan 42 · PS10)
+
+The table is an idea from Pokémon Pinball and the orders from Pokémon Café Mix, which no game of the series had in its world, so every rule and number is ours.
+
+- **The table** (`Models/Cabinets/Pinball.cs`): 400 by 720 units of walls, three bumpers, three lanes, a spinner, a centre target and two flippers, stepped sixty frames a second and eight substeps a frame in single precision; the ball's speed is held to 18 units a frame, so a substep moves less than its radius. A bumper's kick turns by up to 0.2 radians and the plunger's pull varies, both drawn by SplitMix from the table's seed (drawn as the screen opens, like a ride's); a game is a pure function of that seed and the frames' presses. **A game is three balls.** A ball gone on for ninety seconds drains: the flippers give out then, so every ball ends; a ball lying still for three seconds with no flipper held is nudged. A ball that falls back into the plunger's lane rests there to be pulled again.
+- **The lanes**: a pass through a lane scores 50 and lights it, three times at most; a lane lit three times shows a species of the Pokédex's seen (one of the arcade's helpers where none is) on the centre target, one at a time. The target scores 150, and 2,500 with a species on it, which puts that lane out again.
+- **What it pays**: a coin for every 250 points, at most 80 a game. The cap bounds it at 80 coins a game of three balls, each ball at most ninety seconds. How long a player's game lasts, and so how the pay compares by time with the match-three's stages and the card tables, has not been measured: the tests' quick hand parks the ball on a raised flipper until the ninety seconds are up. A game given up pays nothing. The best score is kept among the arcade's records under `pinball` (the save's own field: no version raised). The table stands in the Lumiose Arcade between the counter and the match-three, with a prop of its own, and takes a Coin Case.
+- **The café of orders** (`Models/CafeOrders.cs`, `cafe orders "<id>"`): behind the counter of every café of plan 43 · LF9, offered by its barista once the player turns down a drink, **once a day at each café** (a `FLAG_DAILY_CAFE_ORDERS_<ID>`, set only once a shift is worked to its end; a shift left or given up pays nothing and may be tried again that day). Six customers: our six regulars, and as the second and fifth a Pokémon of the team (no Eggs). The first two order a drink of the café's menu, the rest a drink and one of six dishes of ours. A drink's pieces include the cup and a dish's the pastry, and no two things of a café are made of the same pieces.
+- **Patience** is 15 seconds for the two single drinks and 21, 20, 19 and 18 for the four after, doubled under the timing assist. A piece that makes nothing ordered is refused and costs two seconds. The tray is made into a thing as soon as it holds all its pieces.
+- **The tip** is $40 and up to $160 more by the share of patience left, so a shift pays at most $1,200 and a quick hand far more than a slow one; the recipe of everything ordered is always shown, so the game is speed, not memory. It is money, not coins, and one shift a day at each of six cafés keeps it small beside what battles pay.
+
+## Neighbours (plan 43 · LF8)
+
+The Underground's diggers across the regions, all of ours; nothing of the games'.
+
+- **Only a game with a home of its own meets them.** Before the player has made one, no spot holds a neighbour, so a game that touches none of this plays as it did.
+- **Up to three to a region a day**, at spots the home and any friend's mixed base aren't at, chosen by a stable hash of the day (`ApricornBox.DayOf`), the region and the player's trainer number: nothing is drawn from the game's chance, and a day is the same however often it is asked. A spot taken (the home moved) moves nobody else: the next spot in the day's order stands in. A neighbour's spot can't be made the home's, nor can the home's door be moved onto it, that day.
+- **Their battle is a trainer's battle like any other** (EXP and prize money as any trainer's, the run's rules and the difficulty laid on it, a region crossed into mapping their levels), but it may be lost: a loss wakes nobody anywhere and takes no money (a Nuzlocke still buries the fallen). Their team is of their spot's kind, two Pokémon to begin with, three from three Badges, four from six and for a Champion.
+- **A flag is won once a day from each**, and a neighbour whose flag is won won't battle again that day, so at most three battles a region a day come of it.
+- **The flags raise the home's rank**: sixteen pieces out at the first rank (Emerald's), twenty from three flags, twenty-four from ten, thirty from twenty-five. The rank's flag hangs over the home's PC once any flag has been won. The bedrooms keep their twelve. A friend's base mixed in keeps up to thirty pieces.
+- **Inside a neighbour's home the region is the spot's**, as in the player's own, and a save made inside wakes there with the same neighbour (the visit and its day are kept).
+- **In Sinnoh** the Underground keeps its own diggers, flags and ranks (decision 7): these neighbours' flags and ranks are the home's alone.
+
+
+## The film desk (plan 43 · LF10)
+
+Our own, after the film editors of later games: no game's desk, host or look is made again.
+
+- **A turn is what an answer works out.** What the rules work out for an answer of the record belongs to the turn they counted before it was given, so a replacement chosen after a faint is the faint's turn's. What is said before the first answer (the send-outs) is no turn's and is never a cut. The desk offers turns, not seconds: the rules have no clock.
+- **The moments** that make a turn worth offering: a knockout, a critical hit (told only by its line), a super effective hit, a Mega Evolution, Z-Move, Ultra Burst, Dynamax or Terastallization, a trainer's word as their last Pokémon comes out, a catch, and the finish. A turn with none is not offered.
+- **A film holds six cuts at most**, a title of sixteen letters (the keyboard's), one song the player has heard (jingles aside) or the battle's own, and for each cut a caption of two words from the phrase picker or none. A caption is kept by its keys in the film alone: the story and the folk's last phrase never hear of it.
+- **The whole record is played.** A film runs every turn of its recording, the cuts at the watch mode's pace and the rest unheard behind a card at many times the pace, so it ends where the recording ends. With a song chosen, the battle's own changes of music (the victory's song, a level's jingle, the low-HP, giant and tale arrangements) are left out.
+- **Nothing of the game moves**: the desk reads the Vs. Recorder's folder and writes only into `films/`; a film watched is a recording watched (no money, EXP, Pokédex or record).
+- **Where the desk stands**: Jubilife TV's lobby (decision 1), Editor Sprocket at (4, 17), beside the lobby's other desks; a name and person of ours.
+- **A film is shown to nobody else** until plan 07 sends one.
+
+## Alola's and Galar's species of ours (2026-11-28, plan 03 · D15, design B)
+
+Paldea's rule and Kalos's, applied to the two regions that still had none. Where each species stands is ours.
+
+- **Alola** (24 species, at their evolution level to four above, unmapped, once Alola's Hall of Fame is entered). The
+  places are the latest third of Alola's twelve-slot grass places by their tables' highest level (Poni's, Mount Lanakila,
+  Exeggutor Island, Vast Poni Canyon and Ancient Poni Path). The four Ultra Space Wilds, though higher, are left alone:
+  they are other worlds, whose tables are other regions' Pokémon. Resolution Cave and the foot of Mount Lanakila, of
+  that third, take none: the 24 are placed without them. Each stands by its forebear's home or its entry's habitat;
+  Venomreef and Chromagnash are on the water (Poni Coast, Poni Breakers), Diveweaver on Poni Meadow's pond and
+  Galleonghast on Poni Coast's Super Rod. The other sea kinds stand in the grass of the shores.
+- **Galar** (43 species, 226 to 244, once Galar's Hall of Fame is entered). As in Paldea, a row of weight 1 in a zone's
+  own table beside its 40 to 100 or so (about 1 in 100, up to 1 in 40 where a zone's table is small or the hour and
+  weather shut part of it), never in its rustling grass, one to four to a zone: Route 9's bay and shores and the
+  Wild Area's lakes take the sea's and the water's edge's, Routes 5, 7 and 8, the Hammerlocke Hills and the Wild Area's
+  later parts the rest, and the Dappled Grove the forest's four (the Slumbering Weald has no zone, and Glimwood Tangle
+  and the Galar Mine are grid maps with no area for an overlay). A zone's level before the Hall of Fame doesn't matter,
+  since the rows are in no draw until it. Nothing before it moves: a shut row is left out of the zone's total and pick
+  alike (`OpenWildField.InTheDraw`).
+- **Eggs of ours as a way.** The species checks count an open zone's rows of ours, as they already did Paldea's, so an Egg
+  of one gives its line's first species: Galar's owed list is nine shorter by the report (thirteen names in
+  `GalarSpeciesTests`), all of them had only after the Hall of Fame. A grid overlay's `ours` is not counted by those
+  checks, so Alola's moved nothing.
+- **Not shown on the Pokédex's area page for Galar**, which has no habitats file (as Paldea's rows aren't). Alola's are
+  shown, as every grid region's are.
+- **Hisui's six** are left: they are numbered in Hisui's block, and their gate would be Hisui's own Hall of Fame.
+- **No teams beyond** for Alola or Galar. The approved design T is the 26 teams of the five regions built then; Kalos's
+  five came from a later word of the user's that allowed two repeats for that batch alone, and Paldea has none. The
+  numbers, for when the user decides: Alola's Elite Four's four rematch teams are 24 places for its 24 species (no
+  repeat), and a team for Kukui as well makes 30, six repeats. Galar has no Elite Four; a team for Leon is six of its
+  43, and who else would have one is open.
+
+## The Rotom Bike (2026-11-28, plan 33 with plan 30's `RotomBike` mode)
+
+- **The Rotom Bike is the Bicycle item in Galar**, ridden on the open world (`OpenWorld/BikeRules.cs`, `Core/GameEngine.Bike.cs`, `OpenBody.Cycling`). The Mount key (C, the item button's key) gets on and off where the movement in force lists `RotomBike` (Galar's file alone); the Bicycle used from the bag does the same in an open map, and is refused in Galar's grid places (its rooms, mines and Glimwood Tangle), where the grid's own Bicycle would otherwise ride. Getting on is refused, in this order: anywhere the mode isn't listed, on the grid, with no bike in the bag, while a script runs, with company, on the mount, and off the ground (falling; swimming without the water kit). Off by the key only on the ground.
+- **Its paces are ours**: 6 m/s at a full tilt, 8.5 m/s with the run button held (its boost), 5 m/s over deep water; a walker's 1.5 and 4.5 m/s and the mount's paces are untouched to the micrometre. It never jumps.
+- **The water is the bike's.** Route 9's mechanic fits the water kit (`FLAG_GALAR_BIKE_WATER`); where the mode is listed, the field's swim reaches the body only on the bike (`OpenPlayer.SwimOnTheBikeOnly`), so a walker stops at the bay's edge with the kit or without, and the bike without its kit stops there too. The field's own grants keep the swim, which is what the playthrough bot finds its way by. A walker who comes to deep water with the kit fitted and a bike in the bag is put on the bike by itself ("The bike takes to the water!") and taken off again once the feet stand clear of the water on the far shore; a ride begun by the key stays on. A walker already swimming there (a fade or a script took them off mid-bay) is put back on the same way. This replaces GL5's walker's swim, which was owed to the bike's engine.
+- **A fade or a script takes the rider off**, as the mount's do; a Pokémon following the player goes into its ball while the bike is ridden. A save made riding says so (`SavedOpenPlace.Cycling`, absent on foot, so no version was raised) and wakes riding where the mode is listed and a bike is in the bag.
+- **A Champion who crossed into Galar** already carries a Bicycle (Sinnoh's, or a later region's), and rides it as the Rotom Bike from Postwick on (plan 33: the Rotom Bike is the Bicycle item in Galar); Hop and the mechanic give one only to a bag with none.
+- **The bike is given** by Hop at the end of his battle on Route 5 (in Sword, a League staffer hands it over there), and Route 9's mechanic hands one over with the kit to a bag with none. A save past Route 5 (`VAR_GALAR_STORY` 20 or more) or with the kit and no bike is handed one as it loads, with no story version (`GameEngine.OweTheBike`, `FLAG_GALAR_GOT_BIKE`).
+- **Its look is our own** (style guide, "Open world", "The Rotom Bike"): a challenger's step-through bike of the League's teal and coral with no face or mark of the games' on it; the water kit's floats and turbine are on it once fitted. Nothing of the boost's gauge, the bike's upgrades or Rotom's voice is built.
+
+## Battle styles, the research rank and the Nobles (2026-11-28, plan 23 · Z19)
+
+Legends: Arceus's battle styles, its Survey Corps rank and its frenzied Nobles, on this game's turn order, tile grid and
+research (plan 15 · E1). Nothing of the original is read: every number below is ours, and the lines are our own.
+
+**Battle styles** (`Battle/Sim/BattleCore.Styles.cs`, `Data/Ruleset.cs`'s `BattleStyles`, the modern rules only):
+- **Where**: only a battle whose conditions say so (`BattleConditions.Styles`), which the game sets in Hisui alone
+  (`GameEngine.BattleConditionsHere`); a record and the Vs. Recorder's file keep it, and a replay is refused under the other.
+  Anywhere else, and under Platinum's rules, a style is refused ("Battle styles can't be used here!"). Link battles never offer them.
+- **Mastery**: a move learned by level is mastered once its Pokémon stands ten levels past the level it learns it at
+  (`Models/Mastery.cs`; a move learned at 1 or on evolving, at 11); a machine's, a tutor's or an Egg's move is never mastered
+  by level. Mastery is kept on the move (`Move.Mastered`, saved, copied with the Pokémon) and is never lost. The game asks it
+  of the team as each battle in Hisui begins. Legends: Arceus's Seeds of Mastery are not built.
+- **The strong style**: the move hits with 13 tenths of its power (the move's power share, `MoveUse.Boost`, which both damage
+  formulas read, so the oracle's numbers stand) and comes after the other moves of its priority, as a Lagging Tail's holder
+  does. **The agile style**: 7 tenths of its power, and it comes before the other moves of its priority, as a Quick Claw's
+  holder does. Priority still comes first. Legends: Arceus's way of moving the user's next turns is not built: the style
+  changes this turn's order alone.
+- **The cost**: each style takes a PP more than the move's own; a move with too few left can't be styled.
+- **What can't be styled**: Struggle, a move the Pokémon is held to, a move chosen with a Mega Evolution, a Z-Move, a
+  Dynamax, a Terastallization, a tale or a mask, and a Dynamaxed Pokémon's. A status move may be styled: only its order and its
+  PP change.
+- **On screen**: in a battle that offers the styles the move menu's item button is the STYLE button (none, STRONG, AGILE),
+  and no later mechanic is offered there; a mastered move's card has a gold diamond, and a move that can't be styled is greyed
+  while one is armed (style guide, "Battle panels", "The STYLE button"). The style's line ("X puts all its strength into it!",
+  "X moves in quick and light!") comes before "X used Y!", with its event (`StyleUsed`).
+- **The trainer AI** chooses no style: Hisui's trainers and wild Pokémon fight as everywhere else. Left for a later session.
+
+**The research rank** (`Models/HisuiRank.cs`): the Survey Corps' rank is read from the Pokédex's research and saved nowhere:
+its score is the research points (plan 15 · E1's rungs) of every species of the Hisui Pokédex together, and the ranks ask
+0, 12, 30, 60, 100, 150, 220, 300, 400 and 520 points (ranks 1 to 10). Six species met in battle and caught make rank 2
+(each is two points); a catch from the field tells the research only of the catch (plan 23 · Z18), so twelve species caught
+that way do. Scripts read it as the built-in `HISUI_RANK`. Legends: Arceus's rank promotions at Galaxy Hall, its Merit Points and
+its money for research are not built; the professor tells of the rank where the story asks it.
+
+**The Nobles** (`Overworld/NobleFight.cs`, `Core/GameEngine.Noble.cs`): Kleavor, the Obsidian Fieldlands' Noble, stands in
+the Grandtree Arena (`obsidian_grandtree`, the Fieldlands' north-west clearing, an area with no wild Pokémon in sight).
+- **The way to it**: once the Mirelands are open, the professor at the Fieldlands Camp gives word of it when the rank is 2
+  (`FLAG_HISUI_KLEAVOR_WORD`, objective `hisuiKleavorWord`), and its warden (Warden Ilka, ours) then lets the player try
+  (`noble "Kleavor"`, objective `hisuiKleavor`).
+- **The fight** is the field's, on the grid, the player walking freely: the Noble watches and walks toward the player (1.6
+  tiles a second, to 4.5 tiles off) for 0.8 to 1.8 seconds, winds up for a second with its line laid on the ground toward the
+  player (seven tiles, kept within the clearing), charges along it in half a second, and recovers for 1.4 seconds. A player
+  within 0.8 of a tile of its line as it passes is struck and dazed for 1.2 seconds (no throw); three strikes drive them back.
+- **Balms**: thirty a fight, thrown with the Let's Go key at the Noble when the player faces it within eight tiles (a balm
+  thrown elsewhere is spent and lands nowhere); one that lands takes 6 off its frenzy of 100, unless it was charging as the
+  balm arrived; a throw takes 0.6 of a second. Four landed between two charges stun it for five seconds.
+- **A stun opens a battle**: while it reels the Let's Go key sends the team's first Pokémon at it, a staged wild battle at
+  level 18 (mapped by the region's levels for a Champion who crossed in, as a wild Pokémon is) that can't be run from (no ball, no EXP: "Staged battles"); a battle won takes 40 off its frenzy, a battle lost
+  puts the fight down. At no frenzy it is calmed: the place's `Calmed` gives the Black Augurite (the item Hisui's Kleavor
+  evolves by) and hides it for good (`FLAG_HISUI_KLEAVOR_CALMED`). Driven back or out of balms, the place's `DrivenBack`
+  sends the player to try again; going more than three tiles outside the clearing puts the fight down. Nothing of a fight is saved: the
+  autosave and the close button's SAVE AND QUIT wait for it to end, and a game saved from the start menu meanwhile comes back with Kleavor
+  in its frenzy where it stood. Speaking to the warden while a fight is on begins nothing new.
+- **Not built**: Legends: Arceus's balm crafting, dodge roll, the Noble's own HP bar in battle, and the other Nobles (Z20).
+
+
+## Route 10, the Wild Area's last parts and the camera's arm (2026-11-28, plan 33 · wave 119)
+
+- **Route 10 lies between Circhester and Wyndon, and Wyndon moved 96 m north to make room**: the region's chunks are
+  `[-5, -54, 4, 1]` (560 chunks, about 82 MB of bake, from 530), the route the three rows Wyndon stood in
+  (`terrain/wyndon_route10.json`, `places/galar_route_10.json`, area `galar_route_10`, snowing whatever the calendar says)
+  and Wyndon the three beyond (`terrain/wyndon.json`, `places/wyndon.json`, every place in them 96 m further north). A
+  wall of the mass is left between Circhester's floor and the route, as Sword's Route 10 joins a station north of
+  Hammerlocke's line to Wyndon (the train drops its challengers at the route's start; GL6's ruling above had it walked up
+  from Circhester, which it isn't): the route is come to by the train alone. Our own route: a way west along the wall's foot from the station in the south-east,
+  north up the west side and east to Wyndon's south gate, round a high snowfield that is never walked; snow on what lies
+  level, rock on the walls.
+- **The train**: Hammerlocke's station staff (`TrainToWyndon`) take an eight-badge challenger to Route 10's station
+  (`route10_station`) until `VAR_GALAR_STORY` is 37, the line past it snowed under; from Wyndon's arrival on they take
+  them through to Wyndon Station as before. Route 10's station staff send riders back to Hammerlocke. Wyndon's arrival
+  scene (`WyndonArrival`) now plays at the south gate (`wyndon_arrival`); the trigger by the station stays as
+  `wyndon_arrival_station`, for a game saved at Wyndon Station before Route 10 was walked. The playthrough bot follows the
+  route on foot with no leg of its own.
+- **Route 10's Pokémon** are the snow's, at 42 to 48, with Mamoswine and Rhyperior near the gate (52 to 54); two trainers
+  of ours (`galar_hiker_emrys`, `galar_beauty_nerys`).
+- **A save made in Wyndon before the move wakes where the city is now**: `SaveData.GalarRoute10` (`WorldVersion` 6) and
+  `SaveData.OpenPlaceToday`, which moves an older save's open place in Galar north of Circhester's wall (z of −1536 m or
+  less) by the 96 m, and nothing else; `TakeUpOpenPlace` asks it. The corpus has such a save
+  (`w5-s30-v3-in-wyndon-before-route-10.json`, written by hand) and today's of world 6 from the harness's `saves`.
+- **Bridge Field and the Giant's Mirror** are the Wild Area's last two parts, in the mass west of Route 5 and south of the
+  Dusty Bowl and the Stony Wilderness, open to them along their whole north side (`terrain/wild_area_north_west.json`,
+  `carve/wild_area_north.json`, two lakes and a river in `water.json`): Bridge Field's stream runs south into a pool,
+  deeper than a walker wades, with a bank of earth left across it for its bridge; the Giant's Mirror is a floor of stone
+  with a sheet of water a hand deep over its middle, ringed by seven standing stones. Each has a column of
+  `calendar.json` (Lake Axewell's a week later and the Giant's Seat's fifteen days later), its Pokémon (species the Galar
+  Pokédex owed, our own weights and levels at 26 to 31, the strong ones at 40 to 42) and a Max Raid den (`bridge_1`,
+  `mirror_1`); the Dusty Bowl has a den too (`dusty_1`), the northern half's first. Axew's Eye and the lakes' north and
+  south halves are not parts of their own.
+- **The Stone Arch is rock**: the Giant's Seat's thin turf was painted over every point of it, legs and lintel; a rock
+  paint over the arch from a hand above the turf, laid before the turf's, holds it.
+- **The white wedge under the Giant's Cap was the camera**, not the land: the orbit camera's one ray along its arm
+  grazed the cap's flank and stopped short of it, but the near plane's corner was inside the rock. Four more rays beside
+  the arm, parallel to it and as far out as the near plane's corners (`OrbitCamera.CornerReach`, `CornerRise`), hold
+  the arm in short of what any of them meets. Every open region's camera does this now.
+- **Runerigus is counted** by the species check: `SpeciesSources` keeps the forms it has by name and follows a form's own
+  evolution where that form is had and the place it asks for is (a Galarian Yamask that takes its hits by the Stone Arch,
+  `evolutionSites`), which counts Galarian Corsola's Cursola as well. Every region's check was run; Galar's alone moved.

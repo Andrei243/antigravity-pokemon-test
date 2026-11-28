@@ -2,6 +2,8 @@
   // Poni Meadow (plan 23, the wave after Ultra Space): drawn by hand, our words. Purple flowers round a pond south of Poni
   // Plains, where the Oricorio dance the Sensu Style, with the mouth of Resolution Cave in its rock to the east
   "area": "poni_meadow",
+  // Species of our own past level 100 (plan 03 · D15), once Alola's Hall of Fame is entered, at their own levels
+  "ours": { "land": [ ["Pollenoble", 210, 214], ["Wreathfey", 214, 218] ], "surf": [ ["Diveweaver", 212, 216] ] },
   "bgmTrack": "alola/poni",
   "trees": "Round",
   "architecture": "Islander",

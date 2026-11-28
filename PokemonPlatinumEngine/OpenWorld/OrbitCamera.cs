@@ -38,6 +38,9 @@ public sealed class OrbitCamera
     /// <summary>How far short of what its arm meets the camera stops, and the shortest the arm is ever held.</summary>
     public const double Margin = 0.3, Shortest = 0.6;
 
+    /// <summary>How far beside the arm (across it) and over and under it the near plane's corners reach, a little past them, in metres.</summary>
+    public const double CornerReach = 0.3, CornerRise = 0.18;
+
     /// <summary>How fast the arm lets out again once what held it in has gone, in metres a second (it is held in at once).</summary>
     public const double ArmOut = 3.0;
 
@@ -207,10 +210,20 @@ public sealed class OrbitCamera
         }
         double allowed = length;
         Held = false;
-        if (ground != null && ground.HasAnything && ground.Raycast(head, back, length + Margin) is { } hit)
+        if (ground != null && ground.HasAnything)
         {
-            allowed = Math.Max(Shortest, hit - Margin);
-            Held = true;
+            // The arm itself, and four more beside it, parallel to it, as far out as the near plane's corners reach: a slope
+            // the arm only grazes (the foot of the Giant's Cap, plan 33) would otherwise be inside the near plane's corner
+            // and the picture would show the rock from within
+            var right = new OpenVec(Math.Cos(Yaw), 0, -Math.Sin(Yaw));
+            var up = new OpenVec(0, 1, 0);
+            for (int i = 0; i < 5; i++)
+            {
+                var from = i == 0 ? head : head + right * (i % 2 == 0 ? CornerReach : -CornerReach) + up * (i < 3 ? CornerRise : -CornerRise);
+                if (ground.Raycast(from, back, length + Margin) is not { } hit) continue;
+                allowed = Math.Min(allowed, Math.Max(Shortest, hit - Margin));
+                Held = true;
+            }
         }
         if (!placed || allowed <= Arm) Arm = allowed;
         else Arm = Math.Min(allowed, Arm + ArmOut * Math.Max(0, seconds));

@@ -41,7 +41,7 @@ public partial class BattleEngine
     public bool WatchFast { get; private set; }
 
     /// <summary>The watching is over: left, broken off, or the battle shown to its end.</summary>
-    public bool WatchOver => WatchLeft || WatchBroke || IsBattleOver;
+    public bool WatchOver => WatchLeft || WatchBroke || (IsBattleOver && (Reel == null || Reel.Done));
 
     /// <summary>How many of the record's answers the rules have been handed.</summary>
     public int AnswersFed { get; private set; }
@@ -120,7 +120,14 @@ public partial class BattleEngine
             return;
         }
         WatchFast = fast;
-        float step = fast ? dt * WatchFastForward : dt;
+        // A film has its own pace (plan 43 · LF10)
+        if (Reel != null) WatchFilm(dt, fast);
+        else WatchStep(fast ? dt * WatchFastForward : dt);
+    }
+
+    /// <summary>A step of a battle watched: what moves moves, and a line that has stood its time is read on.</summary>
+    private void WatchStep(float step)
+    {
         Anim.Update(step, (side, slot) => SlotsOf(side).ElementAtOrDefault(slot)?.Pokemon);
         UpdatePendingEffects(step);
         HUD.LevelUp?.Advance(step);
@@ -156,6 +163,12 @@ public partial class BattleEngine
         if (AnswersFed >= answers.Count)
         {
             WatchBroke = true;
+            return;
+        }
+        // A film holds the record at the edges of its cuts (plan 43 · LF10)
+        if (Reel != null && !Reel.MayFeed(core.Turn))
+        {
+            answerHeld = true;
             return;
         }
         var answer = answers[AnswersFed++].Select(c => c.ToChoice()).ToList();

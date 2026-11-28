@@ -77,6 +77,32 @@ label Running
   end
 
 
+# The two games a link once played, played here with three players of ours (plan 42 · PS9; docs/mechanics/rulings.md,
+# "The link rooms' games, played alone"). The record boards on the wall tell the best of each.
+script JumpBoard
+  ride roperuns
+  if result == 0 goto Blank
+  ride ropeturns
+  text "The skipping game. The most turns jumped in one run: {number}."
+  ride ropebest
+  text "The best score: {number} points."
+  end
+label Blank
+  text "The records of the skipping game. Nothing has been written up yet."
+  end
+
+
+script BerryBoard
+  ride berryruns
+  if result == 0 goto Blank
+  ride berrybest
+  text "The berry race. The best score: {number} points."
+  end
+label Blank
+  text "The records of the berry race. Nothing has been written up yet."
+  end
+
+
 script Lostelle
   face joyful_game_corner_lostelle player
   speaker "Lostelle"
@@ -89,4 +115,56 @@ script InfoMan
   speaker "Man"
   say "This game corner's games are played by friends together, over a link. Nobody's linking up these days, though."
   say "Still, the owner keeps the place spotless. He's a good father, and a good host."
+  # No games while the family has its troubles: they are offered once her father says they are running again
+  if var VAR_MAP_SCENE_TWO_ISLAND_JOYFUL_GAME_CORNER < 4 end
+  say "So Dot, Finn and Bea fill in for anyone who fancies a game. One's with a skipping rope, one's a race for berries."
+  choose "Which game would you like?" "Skipping game" "Berry race" "No thanks"
+  if result == 0 goto Rope
+  if result == 1 goto Race
+label Later
+  say "Any time you like. The rope and the basket aren't going anywhere."
+  end
+label Rope
+  ride rope "joyful"
+  if result == -1 goto NoJumper
+  if result == 0 goto Later
+  if result == 1 goto RopeNothing
+  if result == 2 goto RopeFew
+  if result == 3 goto RopeMore
+  say "What a run! I haven't seen that rope go so fast in ages. Take the best I've got."
+  give "Lum Berry" 3
+  end
+label RopeMore
+  say "That was a fine long run! You've earned these."
+  give "Sitrus Berry" 2
+  end
+label RopeFew
+  say "Nice jumping! Here's a little something from the counter."
+  give "Oran Berry" 2
+  end
+label RopeNothing
+  say "A short run this time. That rope gets quick! Have another go whenever you like."
+  end
+label Race
+  ride berries "joyful"
+  if result == 0 goto Later
+  if result == 1 goto RaceNothing
+  if result == 2 goto RaceFew
+  if result == 3 goto RaceMore
+  say "What a harvest! Take the best of the basket."
+  give "Sitrus Berry" 3
+  end
+label RaceMore
+  say "That Dodrio's heads were busy! You've earned these."
+  give "Leppa Berry" 2
+  end
+label RaceFew
+  say "A tidy little haul! Here, take some home."
+  give "Pecha Berry" 2
+  end
+label RaceNothing
+  say "Not many berries in the basket this time. Have another go whenever you like."
+  end
+label NoJumper
+  say "You'll need a Pokémon that's fit to jump. Come back when one of yours is rested!"
   end

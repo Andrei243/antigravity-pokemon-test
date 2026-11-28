@@ -191,7 +191,17 @@ public enum GameState
     /// <summary>An arcade cabinet, the match-three or the picture-logic puzzle, a script's <c>gamecorner cabinet</c> waiting on it (plan 42 · PS6).</summary>
     Cabinet,
     /// <summary>A ride of the beaches, trick surfing, a script's <c>ride surf</c> waiting on it (plan 42 · PS7).</summary>
-    Ride
+    Ride,
+    /// <summary>The loop catch at the warden's station, a script's <c>loop go</c> waiting on it (plan 44 · SD10).</summary>
+    Loop,
+    /// <summary>A café's card, a script's <c>cafe card</c> waiting on it (plan 43 · LF9).</summary>
+    CafeCard,
+    /// <summary>The body between kits: a crossing between a chibi region and a grown one shows the change (plan 30).</summary>
+    KitCrossing,
+    /// <summary>The café of orders, a script's <c>cafe orders</c> waiting on its shift (plan 42 · PS10).</summary>
+    CafeOrders,
+    /// <summary>The film desk, a script's <c>film</c> waiting on it (plan 43 · LF10).</summary>
+    FilmDesk
 }
 
 public partial class GameEngine
@@ -291,6 +301,8 @@ public partial class GameEngine
         flow.PartyScreen.Helpers = GrantedMoves.Where(m => FieldMoveRules.Knower(flow.Party, m) == null).ToList();
         flow.PartyScreen.PartyTools = PartyToolsOn;
         flow.BagScreen.Sorting = BoxLinkOn;
+        // The MASKS pocket shows while a winter mask is held (plan 46 · CP13)
+        flow.BagScreen.ShowsMasks = flow.Bag.GetPocketItems(ItemPocket.Masks).Count > 0;
         flow.BagScreen.RunCap = CurrentLevelCap();
         flow.BagScreen.CubeMoves = FormChanges.CubeMovesFor(flow.Story.Has);
         flow.BagScreen.NoRevives = flow.Run.Nuzlocke;
@@ -553,7 +565,7 @@ public partial class GameEngine
         flow.FashionCase.Load(null);
         flow.SealCase.Load(null);
         LoadUnderground(null);
-        LoadSecretBase(null, null, null);
+        LoadSecretBase(null, null, null, null);
         flow.Pastimes.Clear();
         flow.Apricorns.Clear();
         flow.SafariObjects.Clear();
@@ -765,6 +777,10 @@ public partial class GameEngine
         flow.Open = null;
         // with no raid or Let's Go of an earlier game under way (plan 34 · PD5)
         ForgetTheLetsGo();
+        // nor a ball of one in the air (plan 23 · Z18)
+        ForgetTheThrow();
+        // nor a Noble's fight (plan 23 · Z19)
+        ForgetTheNoble();
         // As in Platinum, the adventure begins with an empty bag and no Pokémon: the first comes from the
         // professor's briefcase on Route 201 (plan 02 · S4). A region whose story isn't written yet (Kanto) still
         // starts as every game did before: a Pokémon, its first starter, and a few items (plan 18 · W1: by the record's HasStory).
@@ -842,7 +858,7 @@ public partial class GameEngine
         if (save.FashionCase == null && save.StoryFlags.Contains(ContestHallVisitedFlag)) flow.FashionCase.Add("Glitter Powder");
         flow.SealCase.Load(save.SealCase);
         LoadUnderground(save.Underground);
-        LoadSecretBase(save.SecretBase, save.Decorations, save.Bedrooms);
+        LoadSecretBase(save.SecretBase, save.Decorations, save.Bedrooms, save.HomeFlags);
         flow.Pastimes.Load(save.Pastimes);
         flow.Apricorns.Load(save.Apricorns);
         flow.SafariObjects.Load(save.SafariObjects);
@@ -948,6 +964,7 @@ public partial class GameEngine
         OweTheFashionCase();
         OweTheDexNav();
         OweTheRidePager();
+        OweTheBike();
         OweTheTravelPhone();
         MapDatabase.RestoreDefeatedTrainers(flow.Story.DefeatedTrainers);
         RefreshPresence(startOver: true);
@@ -1064,7 +1081,7 @@ public partial class GameEngine
             PlayerFacing = flow.Player.Facing,
             PlayerSubX = flow.Player.Offset.X,
             PlayerSubY = flow.Player.Offset.Y,
-            OpenPlace = flow.Open is { } open ? SavedOpenPlace.From(open.Place, open.Player.Body.Mounted) : null,
+            OpenPlace = flow.Open is { } open ? SavedOpenPlace.From(open.Place, open.Player.Body.Mounted, open.Player.Body.Cycling) : null,
             Travel = flow.Player.Mode,
             PlayerHeight = flow.Player.HeightOn(flow.Map),
             Exit = flow.ExitSpot,
@@ -1091,6 +1108,7 @@ public partial class GameEngine
             SecretBase = flow.SecretBase,
             Decorations = flow.Decorations.Count > 0 ? flow.Decorations : null,
             Bedrooms = flow.Bedrooms.Count > 0 ? flow.Bedrooms : null,
+            HomeFlags = flow.HomeFlags.ToSave(),
             Pastimes = flow.Pastimes.ToSave(),
             Apricorns = flow.Apricorns.ToSave(),
             SafariObjects = flow.SafariObjects.ToSave(),
@@ -1113,6 +1131,8 @@ public partial class GameEngine
             DexNav = flow.DexNav.IsEmpty ? null : flow.DexNav.ToSave(),
             Photos = flow.Photos.ToSave(),
             CardDesign = CardDesignToSave(),
+            CardAlbum = flow.CardAlbum.ToSave(),
+            CafeCards = flow.CafeCards.ToSave(),
             PhotoBook = flow.PhotoBook.ToSave(),
             LastStudioShot = flow.LastStudioShot,
             PhotoTour = flow.PhotoTour.ToSave(),
@@ -1242,7 +1262,7 @@ public partial class GameEngine
     /// (no script, fade, trainer walking up, rod, trap, puzzle or ride on a panel).
     /// </summary>
     private bool CanSaveNow => gameStarted && flow.State == GameState.Overworld && !flow.Runner.IsRunning && !flow.Arrived
-        && flow.TrainerApproach == null && flow.Fishing == null && flow.Trap == null && panelRide == null && !PuzzleHoldsField;
+        && flow.TrainerApproach == null && flow.Fishing == null && flow.Trap == null && panelRide == null && !PuzzleHoldsField && noble == null;
 
     /// <summary>Whether a warp panel has the player now, spinning before or after its carry (the playthrough bot waits it out).</summary>
     internal bool RidingAPanel => panelRide != null;
@@ -1313,6 +1333,8 @@ public partial class GameEngine
 
     private void UpdateFrame(float dt)
     {
+        // Where the game stands, for the one place a Pokémon of Hisui's is shown in a Strange Ball (plan 23 · Z18, second part)
+        StrangeBall.Here = flow.Map != null ? Here.Id : null;
         // Full screen on F11 or Alt+Enter: the Fullscreen action (plan 12 · Q4), read even while the game waits behind another window
         if (!IsHeadless && !InputManager.CaptureRequested && InputManager.IsActionPressed(GameAction.Fullscreen)) ToggleFullscreen();
         KeepTheReportKey(); // F8: a report of the session (plan 16 · T20)
@@ -1423,9 +1445,10 @@ public partial class GameEngine
 
         // The mouse (plan 12 · Q6, Q7): a hover moves the screen's cursor, a click is its Confirm, a right click its Cancel
         KeepThePointer(dt);
+        KeepTheClickWalk();
 
-        // A friend at the partner's place answers their turns on the second pad, read from the next frame (plan 13 · V20)
-        InputManager.FriendsTurn = flow.State == GameState.Battle && flow.Battle?.FriendChoosing == true;
+        // Whoever shares a battle answers on their own pad, read from the next frame (plan 13 · V20, V21)
+        InputManager.Seat = SeatNow();
 
         switch (flow.State)
         {
@@ -1540,6 +1563,8 @@ public partial class GameEngine
                     AudioManager.Giant = flow.Battle.Result == BattleResult.None && flow.Battle.GiantStands;
                     // ...and its tale layer while a tale is told over the field (plan 46 · CP12)
                     AudioManager.Tale = flow.Battle.Result == BattleResult.None ? flow.Battle.TaleLayer : null;
+                    // A film with a song of its own keeps it as it is (plan 43 · LF10)
+                    if (flow.Battle.Reel?.Film.Song != null) QuietTheBattlesArrangements();
                     // A recording watched (plan 08 · P11) ends back on the Vs. Recorder's list, and leaves nothing behind
                     if (KeepThePremiere())
                     {
@@ -1704,6 +1729,10 @@ public partial class GameEngine
                 flow.HeartOpeningScreen.Update(dt);
                 if (!flow.HeartOpeningScreen.IsActive) FinishHeartOpening();
                 break;
+            case GameState.KitCrossing:
+                flow.KitCrossingScreen.Update(dt);
+                if (!flow.KitCrossingScreen.IsActive) FinishKitCrossing();
+                break;
             case GameState.PokedexMenu:
                 flow.PokedexScreen.Update(dt);
                 // An entry's A opens the gallery on its species (plan 12 · Q30), and B there comes back to the entry
@@ -1836,11 +1865,23 @@ public partial class GameEngine
             case GameState.DelveBoard:
                 UpdateDelveBoard();
                 break;
+            case GameState.Loop:
+                UpdateLoop(dt);
+                break;
             case GameState.PhotoTour:
                 UpdatePhotoTour(dt);
                 break;
             case GameState.TourReport:
                 UpdateTourReport();
+                break;
+            case GameState.CafeOrders:
+                UpdateCafeOrders(dt);
+                break;
+            case GameState.FilmDesk:
+                UpdateFilmDesk(dt);
+                break;
+            case GameState.CafeCard:
+                UpdateCafeCard();
                 break;
             case GameState.Phrases:
                 // The script that asked hears whether a phrase was given (plan 08 · P9), and the story keeps it
@@ -2075,7 +2116,7 @@ public partial class GameEngine
     private void UpdateAmbience()
     {
         bool heard = gameStarted && flow.Map != null && flow.Player != null
-            && flow.Shown is not (GameState.Title or GameState.Intro or GameState.Battle or GameState.Evolution or GameState.Hatch or GameState.HeartOpening
+            && flow.Shown is not (GameState.Title or GameState.Intro or GameState.Battle or GameState.Evolution or GameState.Hatch or GameState.HeartOpening or GameState.KitCrossing
                 or GameState.HallOfFameCeremony or GameState.Credits);
         if (!heard)
         {
@@ -2158,6 +2199,10 @@ public partial class GameEngine
         else flow.Along?.Update(fieldDt, flow.Player.Stride);
         // The lead out of its ball, with the options' FOLLOWER row on (plan 10 · F3)
         KeepTheLeadAlong(fieldDt);
+        // A ball thrown from the field has the field until it has been seen to its end (plan 23 · Z18)
+        if (KeepTheThrow(dt)) return;
+        // A frenzied Noble's fight goes on round the player (plan 23 · Z19)
+        if (KeepTheNoble(fieldDt)) return;
         // Wild Pokémon in sight, with the options' WILD POKéMON row at VISIBLE (plan 10 · F5)
         if (KeepWildInSight(fieldDt)) return;
         KeepTheStroll(dt);
@@ -2275,10 +2320,21 @@ public partial class GameEngine
             return;
         }
 
+        // Where a ball may be thrown from the field, the shoulders turn what is in hand: each ball, then the team's first
+        // Pokémon (plan 23 · Z18, second part). They are read before the Pokétch's side buttons, which share them on the pad
+        if (FieldCatchHere && !flow.Player.IsMoving && fieldThrow == null)
+        {
+            if (InputManager.IsActionPressed(GameAction.PageRight) && TurnTheHand(1)) return;
+            if (InputManager.IsActionPressed(GameAction.PageLeft) && TurnTheHand(-1)) return;
+        }
+
         // The Pokétch comes out or goes away; its side button changes the app
         if (InputManager.IsActionPressed(GameAction.Poketch)) flow.PoketchView.Toggle(flow.Poketch);
         if (InputManager.IsActionPressed(GameAction.PoketchApp)) flow.PoketchView.NextApp(flow.Poketch);
         if (InputManager.IsActionPressed(GameAction.PoketchTouch) && !flow.Player.IsMoving && flow.PoketchView.TakeInHand(flow.Poketch, PoketchNow())) return;
+
+        // The Let's Go key throws the ball in hand where a place lets a ball be thrown from the field (plan 23 · Z18)
+        if (InputManager.IsActionPressed(GameAction.LetsGo) && ThrowFromTheField()) return;
 
         // The key item kept on the item button (the original's Y button)
         if (InputManager.IsActionPressed(GameAction.Item) && !flow.Player.IsMoving)
@@ -2316,6 +2372,8 @@ public partial class GameEngine
         if (Steering is { } steer) flow.Player.Advance(dt, flow.Map, steer.Want, steer.Run, MeetInTheField, HandleWarp, OnStep);
         // A tool's stick (plan 30 · FM9: the bot and the fuzzer in a free region): free where the place moves freely
         else if (Stick is { } held) flow.Player.SteerFreely(dt, flow.Map, held.Way, held.Run, MeetInTheField, HandleWarp, OnStep);
+        // A walk to a tile clicked (plan 30 · FM11), stopped by any key or the stick
+        else if (FollowTheClick(dt)) { }
         else flow.Player.Update(dt, flow.Map, MeetInTheField, HandleWarp, OnStep);
         // A snowball the slide broke bursts as it happens (plan 01 · M9, part 2b)
         ShatterSnowball();
@@ -3074,6 +3132,18 @@ public partial class GameEngine
         // The region is entered, and its harbour sails back to it from every other's from now on (plan 18 · W8)
         flow.Story.EnterRegion(region.Id);
         PlayAreaMusic(MapDatabase.Get(spot.Map), spot.X, spot.Y);
+        // Between a chibi region and a grown one the body changes on a stage of its own first (plan 30, decision 4's note)
+        if (ShowsTheKitCrossing(region))
+        {
+            BeginKitCrossing(region, spot);
+            return;
+        }
+        ArriveAcrossTheBorder(region, spot);
+    }
+
+    /// <summary>The arrival of a crossing (<see cref="CrossTo"/>): the new region's field faded into.</summary>
+    private void ArriveAcrossTheBorder(Region region, MapSpot spot)
+    {
         StartTransition(GameState.Overworld, () =>
         {
             flow.Map = MapDatabase.Get(spot.Map);
@@ -3192,7 +3262,7 @@ public partial class GameEngine
                 flow.State = GameState.TrainerCard;
             {
                 var card = TrainerCardNow();
-                flow.TrainerCardScreen.Open((IsHeadless ? null : world.Portrait(InTheKitHere(PlayerIdentity.Character))), card.RegionPages.Count, card.Run != null, card.Titles.Count, card.Counts is { IsEmpty: false }, card.Counts is { IsEmpty: false } || card.Medals is { IsEmpty: false });
+                flow.TrainerCardScreen.Open((IsHeadless ? null : world.Portrait(InTheKitHere(PlayerIdentity.Character))), card.RegionPages.Count, card.Run != null, card.Titles.Count, card.Counts is { IsEmpty: false }, card.Counts is { IsEmpty: false } || card.Medals is { IsEmpty: false }, ReadTheAlbum());
             }
                 break;
             case StartMenuChoice.Options:
@@ -3311,6 +3381,7 @@ public partial class GameEngine
                 .Concat(MasterTitles.Won(flow.Story).Select(t => new CardTitle(t.Number, MasterTitles.Title(t.Species)))).ToList(),
             TitlesOf = MasterTitles.Total,
             LatestTitle = CardTitleNow(),
+            Album = AlbumNow(),
             Design = CardFaceNow()
         };
     }
@@ -3494,6 +3565,8 @@ public partial class GameEngine
         if (shown == GameState.Transition && flow.Closing) band.Render(renderContext);
         // ... and a travel phone's caller's face while the call goes on (plan 43 · LF6)
         RenderTheCallersFace();
+        // ... and the busts of the cards of the people beaten, while their page is up (plan 43 · LF2)
+        RenderTheAlbumsBusts(scene);
 
         // The first run's measuring, a frame of it, and the share of the preset this frame's scene is drawn at (plan 16 · T23)
         MeasureAFrame();
@@ -3528,6 +3601,10 @@ public partial class GameEngine
         else if (scene == GameState.HeartOpening)
         {
             flow.HeartOpeningScreen.Render(renderContext);
+        }
+        else if (scene == GameState.KitCrossing)
+        {
+            flow.KitCrossingScreen.Render(renderContext);
         }
         else if (scene == GameState.Intro)
         {
@@ -3622,6 +3699,7 @@ public partial class GameEngine
             case GameState.Overworld:
             case GameState.Dialogue:
                 DrawTheField();
+                DrawWalkMark();
                 DrawPoisonFlash();
                 DrawTrap();
                 // A script's black screen covers the field and leaves the text over it
@@ -3637,6 +3715,10 @@ public partial class GameEngine
                 // A raid on a Team Star base's gate: its count and its clock (plan 34 · PD5)
                 DrawStarRaidCorner();
                 DrawBugContestCount();
+                // What is in hand where a ball may be thrown from the field (plan 23 · Z18, second part)
+                if (shown == GameState.Overworld) DrawFieldHand();
+                // A Noble's frenzy gauge (plan 23 · Z19)
+                if (shown == GameState.Overworld) DrawNobleGauge();
                 DrawParkCount();
                 DrawBattlePoints();
                 DrawCastlePoints();
@@ -3684,11 +3766,14 @@ public partial class GameEngine
             case GameState.HeartOpening:
                 flow.HeartOpeningScreen.Draw(VirtualWidth, VirtualHeight);
                 break;
+            case GameState.KitCrossing:
+                flow.KitCrossingScreen.Draw(VirtualWidth, VirtualHeight);
+                break;
             case GameState.PokedexMenu:
                 flow.PokedexScreen.Draw(VirtualWidth, VirtualHeight, flow.Pokedex);
                 break;
             case GameState.TrainerCard:
-                flow.TrainerCardScreen.Draw(VirtualWidth, VirtualHeight, TrainerCardNow());
+                flow.TrainerCardScreen.Draw(VirtualWidth, VirtualHeight, TrainerCardNow(), AlbumBustNow);
                 break;
             case GameState.Salon:
                 flow.SalonScreen.Draw(VirtualWidth, VirtualHeight, flow.Money);
@@ -3705,8 +3790,20 @@ public partial class GameEngine
             case GameState.DelveBoard:
                 DrawDelveBoard();
                 break;
+            case GameState.Loop:
+                DrawLoop();
+                break;
             case GameState.TourReport:
                 DrawTourReport();
+                break;
+            case GameState.CafeOrders:
+                flow.CafeOrdersScreen.Draw(VirtualWidth, VirtualHeight);
+                break;
+            case GameState.CafeCard:
+                ModernUi.DrawCafeCard(VirtualWidth, VirtualHeight, flow.CafeCardScreen);
+                break;
+            case GameState.FilmDesk:
+                ModernUi.DrawFilmDesk(VirtualWidth, VirtualHeight, flow.FilmDeskScreen);
                 break;
             case GameState.Studio:
                 ModernUi.DrawStudio(VirtualWidth, VirtualHeight, flow.StudioScreen, StudioFigureNow(), StudioPokemonNow());
@@ -3886,6 +3983,7 @@ public partial class GameEngine
             case GameState.Cabinet:
                 flow.MatchThreeScreen.Draw(VirtualWidth, VirtualHeight);
                 flow.PictureLogicScreen.Draw(VirtualWidth, VirtualHeight);
+                flow.PinballScreen.Draw(VirtualWidth, VirtualHeight);
                 break;
             case GameState.Ride:
                 flow.RideScreen.Draw(VirtualWidth, VirtualHeight);
@@ -3953,8 +4051,10 @@ public partial class GameEngine
                 else if (scene == GameState.Evolution) flow.EvolutionScreen.Draw(VirtualWidth, VirtualHeight);
                 else if (scene == GameState.Hatch) flow.HatchScreen.Draw(VirtualWidth, VirtualHeight);
                 else if (scene == GameState.HeartOpening) flow.HeartOpeningScreen.Draw(VirtualWidth, VirtualHeight);
+                else if (scene == GameState.KitCrossing) flow.KitCrossingScreen.Draw(VirtualWidth, VirtualHeight);
                 else if (scene == GameState.BagMenu) flow.BagScreen.Draw(VirtualWidth, VirtualHeight, flow.Bag, flow.Party, EvolutionContextNow());
                 else if (scene == GameState.ReplayList) flow.ReplayListScreen.Draw(VirtualWidth, VirtualHeight);
+                else if (scene == GameState.FilmDesk) ModernUi.DrawFilmDesk(VirtualWidth, VirtualHeight, flow.FilmDeskScreen);
                 else if (scene == GameState.SuperContest) flow.SuperContestScreen.Draw(VirtualWidth, VirtualHeight);
                 else if (scene == GameState.Appeals) flow.AppealScreen.Draw(VirtualWidth, VirtualHeight);
                 else if (scene == GameState.HallOfFameCeremony) flow.Ceremony.Draw(VirtualWidth, VirtualHeight);
@@ -4039,6 +4139,7 @@ public partial class GameEngine
     {
         if (IsHeadless) return;
         band.End();
+        albumBusts.End();
         openRenderer?.Unload();
         renderContext.Unload();
         RegionMapPictures.Unload();

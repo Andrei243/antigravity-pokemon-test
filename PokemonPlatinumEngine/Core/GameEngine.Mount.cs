@@ -65,6 +65,12 @@ public partial class GameEngine
     /// <summary>A fade's midpoint over an open field takes the player off the mount first (plan 30 · FM12: battles, doors, warps, crossings).</summary>
     private Action? OffTheMountBehind(Action? onMidpoint)
     {
+        if (OpenCycling)
+        {
+            // A fade takes the player off the bike too, behind it
+            var then = onMidpoint;
+            onMidpoint = () => { GetOffTheBike(); then?.Invoke(); };
+        }
         if (!OpenMounted) return onMidpoint;
         return () =>
         {

@@ -304,7 +304,7 @@ public class HoennPartNTests
     {
         var corner = Room("MossdeepCity_GameCorner_1F");
         var host = new HeadlessScriptHost { Map = corner, Region = RegionDatabase.Hoenn };
-        Run(host, "Attendant", "mossdeep_city_game_corner_1f", answers: 0);
+        Run(host, "Attendant", "mossdeep_city_game_corner_1f", answers: 2);
         Assert.Contains(host.Log, l => l.StartsWith("warp MossdeepCity_GameCorner_B1F 3 2"));
         var basement = Room("MossdeepCity_GameCorner_B1F");
         Assert.Contains(basement.NPCs, n => n.Name == "Girl");

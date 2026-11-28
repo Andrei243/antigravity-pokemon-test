@@ -186,6 +186,8 @@ public sealed partial class BattleCore
         if (act.Choice.ZMove && !goesOn) BecomeZMove(use, target);
         // A Dynamaxed Pokémon's move becomes its Max Move (plan 06 · R22)
         else if (v.Dynamaxed && !goesOn) BecomeMaxMove(use, target);
+        // A move chosen in a style is used in it, now that it is paid for (plan 23 · Z19)
+        else if (act.Choice.Style != MoveStyle.None && !goesOn) UseInStyle(use, act);
         failedNow = false;
         exits.Clear();
         bool wentOn = Perform(use, goesOn);
@@ -990,6 +992,8 @@ public sealed partial class BattleCore
             use.Hits.Add(hit);
             if (!Reaches(use, t, hit)) continue;
             effect.OnReach(this, use, t);
+            // The goat's mask takes the target's raised stats before the hit (plan 46 · CP13)
+            GoatSteals(use, t);
 
             float effectiveness = use.Data == StruggleData || effect.HitsAnything ? 1f : DamageCalculator.Effectiveness(user, t, move, Rules);
             var guards = BattleEffects.Of(t, includeAbility: !userBreaks).ToList();
@@ -1373,6 +1377,8 @@ public sealed partial class BattleCore
             }
 
             if (user.IsActive) use.Effect.AfterHits(this, use);
+            // The horse's mask carries its wearer out once its move has landed (plan 46 · CP13)
+            if (user.IsActive) HorseCarries(use);
         }
 
         // Now whoever the move knocked out goes down; the user of Explosion after its targets

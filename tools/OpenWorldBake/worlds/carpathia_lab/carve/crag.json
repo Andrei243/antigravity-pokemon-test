@@ -1,0 +1,19 @@
+{
+  // Under the castle (plan 46 · CP17): a tunnel through the crag's foot from west to east, and the vaulted cavern it opens
+  // on, its roof six metres of rock under the castle's courtyard
+  "carves": [
+    { "kind": "capsules", "name": "the crag's tunnel", "points": [[38, 1.2, -18], [94, 1.2, -18]], "radius": 2.6, "floor": 0 },
+    { "kind": "ellipsoid", "name": "the cavern under the castle", "centre": [66, 4, -18], "radii": [9, 4.5, 7], "floor": 0 }
+  ],
+  "additions": [
+    // Spurs and buttresses of rock about the crag, of other heights, so it rises out of the meadow as a crag and not a block
+    { "kind": "pillar", "name": "the south-west spur", "at": [51, -6], "radius": 3.2, "bottom": -1, "top": 9 },
+    { "kind": "pillar", "name": "the south spur", "at": [60, -1], "radius": 4.2, "bottom": -1, "top": 12.5 },
+    { "kind": "pillar", "name": "the south-east buttress", "at": [74, -1.5], "radius": 3.4, "bottom": -1, "top": 10.5 },
+    { "kind": "pillar", "name": "the north spur", "at": [70, -36], "radius": 3.6, "bottom": -1, "top": 11 },
+    { "kind": "pillar", "name": "the north-west spur", "at": [55, -33], "radius": 3.0, "bottom": -1, "top": 13.5 },
+    { "kind": "pillar", "name": "the east spur", "at": [84, -6], "radius": 2.6, "bottom": -1, "top": 7 },
+    { "kind": "pillar", "name": "the east tooth", "at": [85, -24], "radius": 2.2, "bottom": -1, "top": 16.5 },
+    { "kind": "ellipsoid", "name": "a boulder at the west foot", "centre": [46, 0.5, -6], "radii": [2.4, 1.8, 2.0] }
+  ]
+}

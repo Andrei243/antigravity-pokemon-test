@@ -14,7 +14,8 @@
       "enter": "Enter",
       "x": "X",
       "c": "C",
-      "pageRight": "E"
+      "pageRight": "E",
+      "pageLeft": "Q"
     },
     "hints": {
       "here": "Here",
@@ -728,6 +729,29 @@
     }
   },
 
+  "noble": {
+    "left": "You left the clearing. {name} settles where it stood.",
+    "stunned": "STUNNED",
+    "balms": "BALMS {count}",
+    "hint": "{key:letsgo} throw a balm. Step off the line it charges along!",
+    "hintStunned": "{key:letsgo} send out a Pokémon to battle it!"
+  },
+  "fieldCatch": {
+    "nothing": "There's no wild Pokémon ahead of you to throw at.",
+    "noBalls": "You have no Poké Balls to throw.",
+    "nuzlocke": "Your run's rules: meet it in battle to catch it.",
+    "runMayNot": "Your run's rules don't let you carry that Pokémon.",
+    "fights": "{name} broke free and turned to fight!",
+    "fled": "{name} broke free and ran off!",
+    "brokeFree": "{name} broke free! It's watching you now.",
+    "fellShort": "The ball fell short. You picked it up again.",
+    "caught": "Gotcha! {name} was caught!",
+    "caughtToBox": "Gotcha! {name} was caught, and sent to the boxes.",
+    "hand": "IN HAND",
+    "handBall": "{ball} ×{count}",
+    "handTurn": "{key:pageleft} / {key:pageright}: change",
+    "tooFar": "Too far for {name} to reach. Get closer!"
+  },
   "objectives": {
     "downstairs": "Go downstairs. Mom is wondering where you have got to.",
     "rivalHome": "Look in on {rival} next door. He is in a great hurry about something.",
@@ -921,7 +945,13 @@
     "hisuiWallflower": "Wait for the professor at the Wallflower, on Canala Avenue down the west side of the village.",
     "hisuiHall": "Go to Galaxy Hall on Floaro Main Street. Commander Kamado will see you.",
     "hisuiQuarters": "Rest in your quarters, just east of Galaxy Hall.",
-    "hisuiTrial": "The Survey Corps' entry trial waits beyond the front gate, in the Obsidian Fieldlands. That is as far as Hisui goes for now.",
+    "hisuiTrial": "Speak to the guards at the front gate: the Survey Corps' entry trial waits in the Obsidian Fieldlands.",
+    "hisuiCatch": "Catch three Pokémon from the field, then go back to Professor Laventon at the base camp.",
+    "hisuiMirelandsWord": "You are of the Survey Corps now. Speak to Professor Laventon at the Fieldlands Camp: he has word of another place.",
+    "hisuiMirelands": "Ask the guards at the front gate to see you through to the Mirelands Camp in the Crimson Mirelands.",
+    "hisuiKleavorWord": "Fill the Pokédex's research until the Survey Corps' rank is 2, then see the professor at the Fieldlands Camp.",
+    "hisuiKleavor": "Calm the Noble Kleavor in the Grandtree Arena, north-west in the Obsidian Fieldlands.",
+    "hisuiExplore": "Explore the Fieldlands and the Mirelands and fill the professor's Pokédex. That is as far as Hisui goes for now.",
     "galarDownstairs": "Go downstairs. Mum has news about Hop.",
     "galarHop": "Hop is waiting in front of the house.",
     "galarStation": "Go up Route 1 to Wedgehurst Station and welcome Leon home.",
@@ -1358,7 +1388,8 @@
       "Berries": "BERRIES",
       "Mail": "MAIL",
       "BattleItems": "BATTLE ITEMS",
-      "KeyItems": "KEY ITEMS"
+      "KeyItems": "KEY ITEMS",
+      "Masks": "MASKS"
     },
     "action": {
       "Use": "USE", "Give": "GIVE", "Toss": "TOSS", "Register": "REGISTER", "Deselect": "DESELECT", "Open": "OPEN", "Cancel": "CANCEL"
@@ -1558,6 +1589,12 @@
     "type": "TYPE",
     "earlier": "EARLIER TEAMS"
   },
+  "masks": {
+    "bear": { "role": "the bear" },
+    "goat": { "role": "the goat" },
+    "horse": { "role": "the horse" },
+    "stag": { "role": "the stag" }
+  },
   "basme": {
     "zmeu": {
       "name": "the Zmeu",
@@ -1637,7 +1674,9 @@
   "bookOfTales": {
     "title": "Book of Tales",
     "empty": "No tale is written in the Book yet.",
-    "when": "When it is told"
+    "when": "When it is told",
+    "wakes": "Who wakes to it",
+    "unseen": "???"
   },
   "journal": {
     "title": "JOURNAL",
@@ -1802,7 +1841,7 @@
       "stepsFoot": "STEPS ON FOOT", "stepsSurf": "STEPS SURFING", "stepsCycle": "STEPS CYCLING", "stepsDive": "STEPS DIVING",
       "wildWon": "WILD BATTLES WON", "wildLost": "WILD BATTLES LOST", "wildRan": "RUN FROM", "wildFled": "FLED FROM YOU",
       "trainerWon": "TRAINERS BEATEN", "trainerLost": "LOST TO TRAINERS", "whiteouts": "BLACKOUTS", "retries": "BATTLES TRIED AGAIN",
-      "encounters": "WILD POKÉMON MET", "caught": "POKÉMON CAUGHT", "newSpecies": "NEW SPECIES CAUGHT",
+      "encounters": "WILD POKÉMON MET", "caught": "POKÉMON CAUGHT", "newSpecies": "NEW SPECIES CAUGHT", "fieldCaught": "CAUGHT FROM THE FIELD",
       "levelled": "LEVELS GAINED IN BATTLE", "evolutions": "EVOLUTIONS"
     },
     "medals": {
@@ -2609,7 +2648,8 @@
     "banner": "REPLAY",
     "fast": "×3",
     "hintFast": "Hold: ×3",
-    "broke": "The recording can't be played on from here."
+    "broke": "The recording can't be played on from here.",
+    "tab": { "battles": "BATTLES", "films": "FILMS" }
   },
   "records": {
     "title": "BATTLE RECORDS",
@@ -2845,6 +2885,34 @@
         "board": "Fill in the {size} by {size} grid. The numbers give the runs of each row and column.",
         "mistake": "That cell isn't part of the picture. Mistakes: {mistakes}.",
         "solved": "It's {name}! You won {coins} coins."
+      }
+    },
+    "pinball": {
+      "score": "SCORE",
+      "best": "BEST",
+      "balls": "BALLS LEFT",
+      "none": "NONE",
+      "over": "GAME OVER",
+      "won": "COINS WON",
+      "newBest": "NEW BEST",
+      "done": "DONE",
+      "lanes": "LANES LIT",
+      "target": "ON THE TARGET",
+      "light": "Light a lane three times to bring a Pokémon to the target.",
+      "reward": "Hit it: +{points} points",
+      "hint": { "flippers": "Flippers", "plunger": "Plunger" },
+      "ask": {
+        "title": "Pinball",
+        "body": "{balls} balls. Keep them up with the flippers. Light a lane three times and a Pokémon stands on the target for a bonus. Points pay in coins."
+      },
+      "line": {
+        "intro": "{balls} balls on the table.",
+        "plunger": "Pull the plunger to send the ball up.",
+        "launched": "There it goes!",
+        "shown": "{name} is on the target! Hit it!",
+        "bonus": "Bonus! {points} points!",
+        "drain": "Down the drain. Balls left: {balls}.",
+        "over": "Game over! {score} points: you won {coins} coins."
       }
     }
   },
@@ -3797,7 +3865,7 @@
     "action": {
       "Up": "Up", "Down": "Down", "Left": "Left", "Right": "Right", "Confirm": "Confirm, talk, read", "Cancel": "Back", "Menu": "Menu",
       "Run": "Run (held)", "Item": "Registered item", "Poketch": "Pokétch out or away", "PoketchApp": "Next Pokétch app",
-      "PoketchTouch": "Touch the Pokétch", "PageLeft": "Page back", "PageRight": "Page on", "Fullscreen": "Full screen", "Mute": "Sound on or off", "Screenshot": "Take a screenshot", "Report": "Write a report to replay", "Photo": "Photo mode", "Mount": "Ride or get off", "LetsGo": "Let's Go"
+      "PoketchTouch": "Touch the Pokétch", "PageLeft": "Page back", "PageRight": "Page on", "Fullscreen": "Full screen", "Mute": "Sound on or off", "Screenshot": "Take a screenshot", "Report": "Write a report to replay", "Photo": "Photo mode", "Mount": "Ride or get off", "LetsGo": "Let's Go, or throw a ball"
     },
     "page": {
       "title": "CONTROLS",
@@ -3850,7 +3918,8 @@
     "putInCase": { "one": "{player} put it away in the Fashion Case.", "other": "{player} put them away in the Fashion Case." },
     "pocket": {
       "Items": "Items", "Medicine": "Medicine", "PokeBalls": "Poké Balls", "TMsAndHMs": "TMs & HMs", "KeyItems": "Key Items",
-      "Berries": "Berries", "Mail": "Mail", "BattleItems": "Battle Items"
+      "Berries": "Berries", "Mail": "Mail", "BattleItems": "Battle Items",
+      "Masks": "Masks"
     }
   },
   "engine": {
@@ -4378,6 +4447,22 @@
     "taleWoke": "{pokemon} woke to the tale of {tale}!",
     "taleSlept": "{pokemon} was itself again.",
     "taleKeepsStats": "The tale of {tale} keeps {target}'s stats from falling!",
+    "cantWearMask": "{pokemon} can't wear a mask now!",
+    "maskOnlyOnce": "Only one mask can be worn in a battle!",
+    "maskWorn": "{trainer} put the {mask} on {pokemon}!",
+    "maskRole": "{pokemon} dances as {role}, with {ability}!",
+    "stagLeads": "{pokemon} leads the dance!",
+    "style": {
+      "notHere": "Battle styles can't be used here!",
+      "cant": "{pokemon} can't use a style with that!",
+      "notMastered": "{pokemon} hasn't mastered {move} yet!",
+      "noPp": "There's not enough PP left to use {move} in a style!",
+      "strong": "{pokemon} puts all its strength into it!",
+      "agile": "{pokemon} moves in quick and light!",
+      "nameStrong": "STRONG",
+      "nameAgile": "AGILE",
+      "nameNone": "STYLE"
+    },
     "taleKeepsItem": "The tale of {tale} kept {pokemon}'s {item} for another time!",
     "taleForestHeals": "The forest of {tale} restored {pokemon}'s HP!",
     "taleHoldsFoe": "The forest of {tale} holds {pokemon} fast!",
@@ -5206,6 +5291,7 @@
     "Motorcyclist": "Motorcyclist",
     "Musician": "Musician",
     "NoDataM231": "Trainer",
+    "Neighbour": "Neighbour",
     "Nurse": "Nurse",
     "NurseryAide": "Nursery Aide",
     "Pilot": "Pilot",
@@ -5363,7 +5449,7 @@
   "phrases": {
     "title": "Your words",
     "prompt": { "slots": "Choose the two words of your answer.", "groups": "What kind of word?", "words": "Which word?", "ready": "Is that what you want to say? Choose OK." },
-    "group": { "pokemon": "Pokémon", "moves": "Moves", "types": "Types", "feelings": "Feelings", "people": "People", "places": "Places", "time": "Time", "small": "Little words" },
+    "group": { "pokemon": "Pokémon", "moves": "Moves", "types": "Types", "feelings": "Feelings", "people": "People", "places": "Places", "time": "Time", "small": "Little words", "roadside": "Roadside Sayings" },
     "words": {
       "feelings": {
         "happy": "happy",
@@ -5489,7 +5575,190 @@
         "goodbye": "goodbye",
         "sparrow": "sparrow",
         "clockwork": "clockwork"
+      },
+      "roadside": {
+        "hearth": "hearth",
+        "crossroads": "crossroads",
+        "tinker": "tinker",
+        "lantern": "lantern",
+        "windfall": "windfall",
+        "stranger": "stranger",
+        "milestone": "milestone",
+        "campfire": "campfire",
+        "wayfarer": "wayfarer",
+        "kettle": "kettle",
+        "ferry": "ferry",
+        "signpost": "signpost",
+        "horizon": "horizon",
+        "homecoming": "homecoming",
+        "rucksack": "rucksack",
+        "almanac": "almanac",
+        "compass": "compass",
+        "harvest": "harvest",
+        "lodging": "lodging",
+        "journeyman": "journeyman",
+        "weathervane": "weathervane",
+        "lullaby": "lullaby",
+        "keepsake": "keepsake",
+        "farewell": "farewell"
       }
+    }
+  },
+  "cafe": {
+    "menu": {
+      "question": "What can I get you?",
+      "row": "{drink}   ${price}"
+    },
+    "card": {
+      "heading": "CAFÉ CARD",
+      "back": "Put away",
+      "count": "{n} of {of} stamps",
+      "toGo": "{n} more for the card's gift",
+      "gifted": "The card's gift is yours. Thank you!"
+    },
+    "orders": {
+      "customer": "CUSTOMER {n} OF {of}",
+      "tips": "TIPS",
+      "served": "SERVED",
+      "left": "LEFT",
+      "ready": "READY",
+      "result": "SHIFT OVER",
+      "done": "DONE",
+      "sweep": "CLEAR THE TRAY",
+      "hint": { "lay": "Put on the tray", "sweep": "Clear the tray, or leave" },
+      "ask": {
+        "title": "Behind the counter",
+        "body": "{customers} customers are coming. Join the pieces on the tray to make what each one orders before they run out of patience. The quicker you are, the bigger the tip.",
+        "start": "START"
+      },
+      "quitAsk": { "title": "Leave the counter?", "body": "A shift left before its end earns no tips.", "yes": "LEAVE", "no": "KEEP SERVING" },
+      "line": {
+        "intro": "{customers} customers are on their way.",
+        "arrived": "{name} is at the counter!",
+        "made": "That's one made. Now the other.",
+        "served": "Served! A ${tip} tip.",
+        "wrong": "That doesn't go on this order.",
+        "left": "Too slow! The customer left.",
+        "over": "Shift over! Served {served}, for ${tips} in tips."
+      },
+      "regular": { "0": "Madame Bellerose", "1": "Old Tobias", "2": "Miss Clementine", "3": "Professor Quill", "4": "Dockhand Perry", "5": "Sunny the Courier" },
+      "piece": {
+        "cup": "Cup", "milk": "Milk", "leaves": "Tea leaves", "beans": "Coffee beans", "cocoa": "Cocoa",
+        "berry": "Berry", "honey": "Honey", "ice": "Ice", "bread": "Pastry", "cream": "Cream"
+      },
+      "dish": {
+        "toast": "Honey Toast", "berry_tart": "Berry Tart", "cocoa_roll": "Cocoa Roll", "cream_scone": "Cream Scone",
+        "berry_cake": "Berry Shortcake", "honey_cake": "Honey Cake"
+      }
+    },
+    "name": {
+      "cabin": "Café Cabin",
+      "celadon": "Celadon Restaurant",
+      "olivine": "Olivine Café",
+      "sky_stand": "The Sky Stand",
+      "avenue": "Join Avenue Café",
+      "lumiose": "Café Lumière"
+    },
+    "drink": {
+      "moomoo_latte": "Moomoo Latte",
+      "oran_tea": "Oran Tea",
+      "honey_cocoa": "Honey Cocoa",
+      "lemonade": "Lemonade",
+      "pecha_float": "Pecha Float",
+      "rooftop_roast": "Rooftop Roast",
+      "harbour_tea": "Harbour Tea",
+      "sailors_cocoa": "Sailor's Cocoa",
+      "salted_caramel": "Salted Caramel",
+      "kettle_tea": "Kettle Tea",
+      "sea_breeze": "Sea Breeze",
+      "spiced_milk": "Spiced Milk",
+      "city_espresso": "City Espresso",
+      "iced_mint": "Iced Mint",
+      "berry_smoothie": "Berry Smoothie",
+      "cafe_creme": "Café Crème",
+      "rose_tisane": "Rose Tisane",
+      "chocolat_chaud": "Hot Chocolate"
+    },
+    "sip": {
+      "moomoo_latte": "The latte is warm and creamy. {lead} sips the froth off the top.",
+      "oran_tea": "The Oran Tea is bright and a little tart. {lead} looks refreshed.",
+      "honey_cocoa": "The cocoa is thick and sweet with honey. {lead} leans in for the smell.",
+      "lemonade": "The lemonade fizzes on the tongue. {lead} watches the bubbles rise.",
+      "pecha_float": "A scoop of ice cream bobs in the pink soda. {lead} gets the first spoonful.",
+      "rooftop_roast": "The coffee is dark and smooth. {lead} settles down beside you.",
+      "harbour_tea": "The tea tastes faintly of the sea air. {lead} curls up at your feet.",
+      "sailors_cocoa": "A big mug, a sailor's helping. {lead} helps you finish it.",
+      "salted_caramel": "Sweet, then a little salty. {lead} licks its lips.",
+      "kettle_tea": "Poured from the tin kettle, steaming. {lead} blows on its share to cool it.",
+      "sea_breeze": "Cool and fruity, with the whole cove below. {lead} looks out over the water.",
+      "spiced_milk": "Warm milk with a pinch of spice. {lead} sighs happily.",
+      "city_espresso": "Small and strong. {lead} sniffs it and sneezes.",
+      "iced_mint": "The ice clinks against the glass. {lead} enjoys the cool.",
+      "berry_smoothie": "Every berry of the season in one glass. {lead} wants another.",
+      "cafe_creme": "The cream swirls into the coffee. {lead} rests its head on the table.",
+      "rose_tisane": "It smells of a summer garden. {lead} closes its eyes.",
+      "chocolat_chaud": "Rich enough to stand a spoon in. {lead} gets chocolate on its nose."
+    },
+    "gift": {
+      "kettle": { "name": "Brass Kettle", "where": "The Brass Kettle was sent to your decoration PC." },
+      "teal": { "name": "Teal dye", "where": "Teal is now offered at every dye house." },
+      "teahouse": { "name": "Teahouse backdrop", "where": "The Teahouse backdrop is now in the photo studio." }
+    }
+  },
+  "folk": {
+    "tune": {
+      "0": "Morning Road",
+      "1": "Rain on Canvas",
+      "2": "The Long Fence",
+      "3": "Lamp Lane",
+      "4": "Last Ferry"
+    },
+    "song": {
+      "title": "This one is called {tune}. Here goes!",
+      "0": {
+        "verse": "Up with the sun on the morning road, a {a} heart and a {b} load...",
+        "refrain": "Oh, the road runs long and the road runs wide, with {a} and {b} by my side!"
+      },
+      "1": {
+        "verse": "Rain on the canvas, rain on the hill, {a} in the hollow and {b} on the sill...",
+        "refrain": "Let it pour, let it pour, {a} and {b} till the storm's no more!"
+      },
+      "2": {
+        "verse": "Along the long fence where the meadow ends, {a} for the stranger and {b} for friends...",
+        "refrain": "Post after post, mile after mile, {a} and {b} and a traveller's smile!"
+      },
+      "3": {
+        "verse": "Down Lamp Lane where the windows glow, {a} up above and {b} below...",
+        "refrain": "Light the lamps, one by one, {a} and {b} till the night is done!"
+      },
+      "4": {
+        "verse": "The last ferry's calling across the bay, {a} to keep and {b} to say...",
+        "refrain": "Row us home, row us slow, {a} and {b} wherever we go!"
+      }
+    },
+    "tale": {
+      "0": "Gather round! This is the tale of a young Trainer called {player}, who set out with one Pokémon and a long road ahead.",
+      "1": "At the first Gym, {player} won a Badge, and folk along the road began to say the name.",
+      "2": "Soon a whole crowd of Pokémon travelled with {player}, caught in grass and caves and water.",
+      "3": "Trainer after trainer stepped up to battle, and trainer after trainer walked away beaten.",
+      "4": "Ten thousand steps and more, they say! {player} must have worn out a few pairs of shoes.",
+      "5": "Eight Badges shone on {player}'s case, and the League's road opened at last.",
+      "6": "And then the Hall of Fame! {player} stood where only Champions stand.",
+      "7": "A hundred Pokémon caught and counted. Some say {player} is chasing every one there is.",
+      "8": "Medals by the dozen, for things most of us never even try. That's {player} for you.",
+      "9": "Champion of three regions now, and still on the road. The tale isn't finished, not by half."
+    },
+    "chat": {
+      "0": "\"{phrase}\", you said! Oh, I liked that. I've been telling everyone.",
+      "1": "Do you know, people are still saying \"{phrase}\" because of you? Isn't that something?",
+      "2": "\"{phrase}\"... I've been turning that over all week. You've a way with words!"
+    },
+    "teach": {
+      "words": "New words for your Roadside Sayings: {words}."
+    },
+    "swap": {
+      "which": "Here's what I'm carrying this week. Which catches your eye?",
+      "yours": "The {thing}, a fine pick! And which of your decorations will you give me for it?"
     }
   },
   "scriptLines": {
@@ -5643,6 +5912,47 @@
     "cleared": "CLEARED!",
     "leaned": "LEANED!",
     "swung": "WIDE!",
+    "link": {
+      "start": "Play",
+      "unplayed": "NOT PLAYED YET",
+      "pays": "BERRIES FROM A SCORE OF {score}",
+      "berriesWon": "BERRIES",
+      "prize": {
+        "few": "A few berries",
+        "more": "A good share of berries",
+        "most": "A basketful of the best"
+      },
+      "rope": {
+        "name": "THE SKIPPING GAME",
+        "howTo": "Press the button to jump the rope as it comes round to your feet. You get one jump a turn, so don't jump too soon. The rope quickens, and one miss by anyone ends the run. When all four jump just in time together, the turn scores far more.",
+        "turns": "TURNS JUMPED: {n}",
+        "together": "ALL TOGETHER!",
+        "oops": "OOPS!",
+        "jumps": "TURNS CLEARED",
+        "inTime": "IN TIME",
+        "yourRun": "Turns jumped: {turns}   Best run all together: {row}   Score: {score}"
+      },
+      "berries": {
+        "name": "THE BERRY RACE",
+        "howTo": "Berries fall in three columns. Press left or right to raise a side head, and up or the button for the middle one, just as a berry lands. Golden berries are worth more. A rotten one leaves your Dodrio stunned, and a peck at nothing makes it pause.",
+        "own": "YOUR OWN DODRIO RUNS THIS RACE",
+        "lent": "THE COUNTER LENDS YOU A DODRIO",
+        "caught": "CAUGHT",
+        "rotten": "ROTTEN"
+      }
+    },
+    "room": {
+      "joyful": "JOYFUL GAME CORNER",
+      "mossdeep": "MOSSDEEP GAME CORNER"
+    },
+    "player": {
+      "dot": "DOT",
+      "finn": "FINN",
+      "bea": "BEA",
+      "practiser": "PIPPA",
+      "marlo": "MARLO",
+      "tess": "TESS"
+    },
     "course": {
       "hauoli": "Hau'oli Beach"
     },
@@ -6299,6 +6609,18 @@
       "help": "Keeps these choices and goes on to the title screen. This page won't be shown again."
     }
   },
+  "bike": {
+    "refused": {
+      "NotHere": "There's nowhere to ride the bike here.",
+      "OnTheGrid": "There's no room to ride here.",
+      "NoBike": "You have no bike to ride.",
+      "Scripted": "Not now.",
+      "Company": "Not with company.",
+      "NotOnTheGround": "Find your feet first.",
+      "Mounted": "Get down first."
+    },
+    "onTheWater": "The bike takes to the water!"
+  },
   "mount": {
     "refused": {
       "NotHere": "There's nothing to ride here.",
@@ -6484,7 +6806,8 @@
       "maxGuardHit": "A blow rings off Max Guard",
       "giantFall": "A giant falls",
       "terastallize": "A Pokémon Terastallizes",
-      "teraStellar": "A Stellar Terastallization"
+      "teraStellar": "A Stellar Terastallization",
+      "taleWake": "A Pokémon wakes to the tale"
     }
   },
   "boxTools": {
@@ -6916,6 +7239,7 @@
       "friends": "FRIENDS' TRAINERS",
       "daily": "DAILY RUN",
       "versus": "VERSUS",
+      "multi": "VERSUS, TWO ON TWO",
       "teamsCount": "{n} kept",
       "gauntletBest": "Best {n}/{of}",
       "streakBest": "Best {n}",
@@ -6928,7 +7252,8 @@
       "puzzles": "A battle stopped halfway, with a goal: win this turn, outlast an attack, make a catch. Every roll is fixed, so only the right idea works.",
       "friends": "Fight a friend's trainer at level 50: a trainer file dropped in the trainers folder, or a code pasted from the clipboard. You can send your own teams the same way.",
       "daily": "A round of the Battle Factory drawn from today's date: the same six rentals and the same seven trainers for everyone today. Rent three, trade after a win, and see how far you get. The first run of the day is the one kept.",
-      "versus": "Two people at one screen: each picks a team and they battle at level 50. Each chooses in turn behind a curtain, so neither sees the other's choice. Nothing is kept."
+      "versus": "Two people at one screen: each picks a team and they battle at level 50. Each chooses in turn behind a curtain, so neither sees the other's choice. Nothing is kept.",
+      "multi": "Four people at one screen, two on a side with a team each, in a double battle at level 50. Partners choose one after the other; a curtain comes down between the sides. Nothing is kept."
     },
     "clears": "Cleared {n} times",
     "daily": {
@@ -6948,6 +7273,8 @@
       "friend": "Which team takes on this trainer?",
       "versusFirst": "{player}: which team?",
       "versusSecond": "{player}: which team?",
+      "multiFirstSide": "{player}, first side: which team?",
+      "multiSecondSide": "{player}, second side: which team?",
       "speciesTitle": "Choose a species",
       "itemTitle": "Choose an item to hold",
       "moveTitle": "Choose a move"
@@ -7150,6 +7477,8 @@
   "versus": {
     "first": "Player 1",
     "second": "Player 2",
+    "third": "Player 3",
+    "fourth": "Player 4",
     "curtain": {
       "pass": "Pass the controller to {player}",
       "lookAway": "{player}, look away while they choose.",
@@ -7345,6 +7674,23 @@
       "row": "{stat}: {word}",
       "all": "ALL SIX ({item})",
       "never": "NEVER MIND"
+    }
+  },
+  "cardAlbum": {
+    "title": "THE PEOPLE BEATEN",
+    "count": "Cards: {count}",
+    "sheet": "Sheet {page} of {pages}",
+    "team": "THEIR TEAM",
+    "rank": {
+      "Leader": "GYM LEADER",
+      "EliteFour": "ELITE FOUR",
+      "Champion": "CHAMPION"
+    },
+    "hints": {
+      "choose": "choose",
+      "look": "look",
+      "putBack": "put back",
+      "other": "another card"
     }
   },
   "cardDesign": {
@@ -7563,7 +7909,8 @@
       "studio_sunburst": "Sunburst",
       "studio_tide": "Tide Pools",
       "studio_peaks": "Snowy Peaks",
-      "studio_laurels": "Laurels"
+      "studio_laurels": "Laurels",
+      "studio_teahouse": "Teahouse"
     },
     "frame": {
       "plain": "Plain",
@@ -7633,6 +7980,9 @@
       "kalos_cyllage_cliffs": "Cyllage's Cliffs"
     }
   },
+  "kitCrossing": {
+    "into": "Into {region}"
+  },
   "hearts": {
     "refused": "{pokemon}'s heart is locked. It won't go until its heart opens.",
     "opened": "{pokemon}'s heart opened!",
@@ -7672,6 +8022,24 @@
       "Hollow": "Hollow of the Day",
       "Peak": "Peak of the Day"
     }
+  },
+  "loopCatch": {
+    "title": "THE LOOP CATCH",
+    "calm": "CALM",
+    "disc": "DISC",
+    "start": "START",
+    "draw": "DRAW",
+    "giveUp": "GIVE UP",
+    "goOn": "GO ON",
+    "how": {
+      "draw": "Hold the disc down and move it to draw a line of light.",
+      "loops": "Close three loops right round the whole Pokémon to calm it.",
+      "strike": "A line within reach of a strike snaps. Lift the disc."
+    },
+    "calmed": "CALMED",
+    "slipped": "IT SLIPPED AWAY",
+    "calmedLine": "{pokemon} is ready to lend a hand.",
+    "slippedLine": "{pokemon} ran off. You can try again."
   },
   "delve": {
     "floor": "Floor {n} of {of}",
@@ -7766,6 +8134,7 @@
   },
   "safariObjects": {
     "title": "AREA CUSTOMIZER: {area}",
+    "reserveTitle": "RESERVE GROUNDS: {area}",
     "area": {
       "1": "PLAINS",
       "2": "MEADOW",
@@ -7778,7 +8147,10 @@
       "9": "MARSHLAND",
       "10": "WASTELAND",
       "11": "MOUNTAIN",
-      "12": "DESERT"
+      "12": "DESERT",
+      "13": "MEADOW",
+      "14": "WOODS",
+      "15": "CRAGS"
     },
     "name": {
       "flowerPatch": "Flower Patch",
@@ -7793,6 +8165,96 @@
       "puddle": "Puddle",
       "reeds": "Reeds",
       "pond": "Pond"
+    }
+  },
+  "neighbourLines": {
+    "greet": {
+      "mabry": "I dug this place out with my own two hands. Mine's the only flag in it worth having.",
+      "ottilie": "Oh, a visitor! Mind the cushions. Did you come to admire my flag or to take it?",
+      "cassius": "Good day. A home is only as proud as its flag, and mine is very proud indeed.",
+      "pippa": "Hi! I just moved my things in! You can't have my flag unless you beat me!",
+      "tobin": "This is my secret hideout! Well, it was secret. Want to fight over the flag?",
+      "sunniva": "I keep a window open for the birds, and the flag high where they can see it.",
+      "leander": "Interesting. My calculations say my flag is safe. Shall we test them?",
+      "greta": "I don't hand my flag to just anyone. Show me what your team can do.",
+      "fennick": "Ball up, ball down, and the flag in the middle! Care to catch it?",
+      "wilma_s": "Something's simmering, so let's be quick. You're here for the flag, aren't you?",
+      "ambrose": "Nice of you to drop in. I've been waiting for someone worth this flag.",
+      "isra": "Hah! Training in here all day. A battle for the flag is just what I need!"
+    },
+    "beaten": {
+      "mabry": "Fair and square. Take it, then. I'll sew myself another one.",
+      "ottilie": "How splendid! You've earned it. It will look lovely over your own computer.",
+      "cassius": "Well played. A gentleman pays his debts. The flag is yours.",
+      "pippa": "Aww, no fair! Okay, okay, it's yours. I'll get it back someday!",
+      "tobin": "Whoa, you're strong! Here, a deal's a deal.",
+      "sunniva": "You flew rings around me. The flag goes with you now.",
+      "leander": "Remarkable. My calculations need work. The flag is yours.",
+      "greta": "Sharp battling. You've earned a flag and a bit of my respect.",
+      "fennick": "Ha, you caught it! Take it with a bow.",
+      "wilma_s": "Delicious battle! The flag is yours, and so is a second helping next time.",
+      "ambrose": "You were worth it. Hang it somewhere good.",
+      "isra": "Splendid strength! The flag is yours. I have more training to do."
+    },
+    "again": {
+      "mabry": "You've had my flag for today. Come by tomorrow and try your luck again.",
+      "ottilie": "My flag's gone for today, dear. Stay for a while all the same.",
+      "cassius": "You have my flag already. Allow me until tomorrow to raise a new one.",
+      "pippa": "You already won my flag today! I'm still making the new one.",
+      "tobin": "No flag left today. I hid the spare so well I can't find it.",
+      "sunniva": "The flag has already flown off with you today. Tomorrow there'll be another.",
+      "leander": "Today's experiment is over. Do come back tomorrow for another trial.",
+      "greta": "One flag a day is all I give up. See you tomorrow.",
+      "fennick": "The show's done for today. The flag comes back with the next one.",
+      "wilma_s": "No more flags today. Come by tomorrow, and bring an appetite.",
+      "ambrose": "You've already got it for today. Rest your team and come back tomorrow.",
+      "isra": "My flag is yours for today. Tomorrow I'll be stronger."
+    }
+  },
+  "filmDesk": {
+    "heading": "FILM DESK",
+    "hint": {
+      "cut": "Cut",
+      "choose": "Choose",
+      "change": "Change"
+    },
+    "empty": "There's no battle on the Vs. Recorder to cut a film from yet.",
+    "nothing": "This battle has no moment to cut.",
+    "full": "A film holds {most} cuts at most.",
+    "noCuts": "Choose at least one cut first.",
+    "kept": "The film is kept.",
+    "notKept": "The film couldn't be kept.",
+    "untitled": "Untitled",
+    "titleOfFilm": "THE FILM'S TITLE",
+    "titleBlurb": "{most} letters at most. Left empty, the film is untitled.",
+    "ownMusic": "The battle's own music",
+    "cuts": "{n} / {most} CUTS",
+    "cutLine": "Cut {n}: turn {turn}",
+    "noCaption": "No caption",
+    "cutTag": "CUT",
+    "oneCut": "1 CUT",
+    "cutCount": "{n} CUTS",
+    "banner": "FILM",
+    "row": {
+      "title": "TITLE",
+      "song": "SONG",
+      "turn": "Turn {turn}",
+      "preview": "PREVIEW",
+      "keep": "KEEP"
+    },
+    "moment": {
+      "knockOut": "a knockout",
+      "criticalHit": "a critical hit",
+      "superEffective": "super effective",
+      "power": "a great power",
+      "lastPokemon": "the last Pokémon",
+      "catch": "a catch",
+      "finish": "the finish"
+    },
+    "card": {
+      "end": "The End",
+      "later": "A little later...",
+      "against": "{player}'s battle with {foe}"
     }
   }
 }

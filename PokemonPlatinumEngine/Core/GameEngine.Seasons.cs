@@ -22,7 +22,24 @@ public partial class GameEngine
     private readonly Dictionary<string, bool> seasonalMaps = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>The season of the place the player stands in, or null where the region has none (every region but Unova).</summary>
-    public Season? SeasonHere => flow.Map != null ? SeasonOn(flow.Map) : null;
+    public Season? SeasonHere => flow.Open is { } open ? SeasonOnOpen(open.Map) : flow.Map != null ? SeasonOn(flow.Map) : null;
+
+    /// <summary>
+    /// Whether an open map the game knows by no region of the data (a tool's lab) is drawn in the field's season (plan 46
+    /// · CP16): a tool's, null for the region's own word. The game's own open maps go by their region's record alone.
+    /// </summary>
+    internal bool? OpenSeasonsOverride { get; set; }
+
+    /// <summary>
+    /// The season an open map is drawn and met in (plan 46 · CP16; style guide, "Seasons in the open world"): the field's,
+    /// where the region its name belongs to has seasons (<see cref="Region.HasSeasons"/>), or a tool says so; null on any
+    /// other (Galar's, Paldea's), where nothing is baked, lit, read or met otherwise.
+    /// </summary>
+    internal Season? SeasonOnOpen(OpenWorld.OpenMap map)
+    {
+        bool seasonal = OpenSeasonsOverride ?? (OpenWorld.OpenRegions.MapNames.TryGetValue(map.Name, out var id) && RegionDatabase.Get(id)?.HasSeasons == true);
+        return seasonal ? season : null;
+    }
 
     /// <summary>The season a map is drawn in: the field's, on a map of a region with seasons; null on any other.</summary>
     internal Season? SeasonOn(Map map)

@@ -5,6 +5,8 @@
   // is back in Ultra Megalopolis (rulings, "Poni's last places, Blush Mountain, Route 11 and the rides of the rough
   // ground and the sea"). The grove's mossy stone is a Moss Rock, as Sun and Moon's is in the Lush Jungle
   "area": "poni_grove",
+  // Species of our own past level 100 (plan 03 · D15), once Alola's Hall of Fame is entered, at their own levels
+  "ours": { "land": [ ["Arborsage", 215, 219], ["Masqueradoll", 217, 221] ] },
   "bgmTrack": "alola/poni",
   "trees": "Round",
   "architecture": "Islander",

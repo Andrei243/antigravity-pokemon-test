@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Models;
+using PokemonPlatinumEngine.Models;
 
 namespace PokemonPlatinumEngine.Battle.Sim.Link;
 
@@ -54,11 +55,23 @@ public sealed record LinkPick(IReadOnlyList<int> Order) : LinkMessage;
 /// <summary>The server to a player: what their screen shows of the turn, once every answer it waited for is in (<see cref="SideView"/>).</summary>
 public sealed record LinkTurn(IReadOnlyList<BattleEvent> Events) : LinkMessage;
 
+/// <summary>One move of a list as it stands: its name, the PP left and the PP Ups taken.</summary>
+public sealed record LinkMove(string Name, int Pp, int PpUps);
+
+/// <summary>
+/// One of the asked side's own Pokémon's move list as the room has it at a question. A screen runs no rules, and a
+/// battle changes a list with no event that carries it (Transform and Imposter, Mimic, Sketch, the Crowned moves, the
+/// list given back as a Pokémon leaves the field, the PP spent), so the question brings every list as it stands.
+/// </summary>
+public sealed record LinkMoveList(Pokemon Pokemon, IReadOnlyList<LinkMove> Moves);
+
 /// <summary>
 /// The server to a player: the question for their own places alone (<paramref name="Request"/> names no place of the
-/// other side), numbered so that an answer names what it answers, with what each place may answer.
+/// other side), numbered so that an answer names what it answers, with what each place may answer, and in
+/// <paramref name="Lists"/> the move list of each of their own Pokémon (never one of the other side's).
 /// </summary>
-public sealed record LinkAsk(int Number, BattleRequest Request, IReadOnlyList<PlaceOptions> Options) : LinkMessage;
+public sealed record LinkAsk(int Number, BattleRequest Request, IReadOnlyList<PlaceOptions> Options,
+    IReadOnlyList<LinkMoveList>? Lists = null) : LinkMessage;
 
 /// <summary>A player to the server: the answer to question <paramref name="Number"/>, one choice for each place asked.</summary>
 public sealed record LinkAnswer(int Number, IReadOnlyList<BattleChoice> Choices) : LinkMessage;

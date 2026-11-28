@@ -289,6 +289,8 @@ public sealed class SpeciesSources
         public readonly Dictionary<string, string> items = new(StringComparer.Ordinal);
         public readonly HashSet<string> sites = new(StringComparer.Ordinal);
         public readonly HashSet<string> wild = new(StringComparer.Ordinal);
+        /// <summary>The forms had by name (Yamask-Galar), beside their species in <see cref="ways"/>: what a form's own evolution starts from.</summary>
+        public readonly HashSet<string> forms = new(StringComparer.Ordinal);
         public bool Changed;
 
         public void Species(string? name, string way, bool wildOne = false)
@@ -296,6 +298,7 @@ public sealed class SpeciesSources
             if (string.IsNullOrEmpty(name)) return;
             var species = PokemonDatabase.Get(name) ?? PokemonDatabase.SpeciesOfForm(name);
             if (species == null) return;
+            if (!string.Equals(species.Name, name, StringComparison.Ordinal) && forms.Add(name)) Changed = true;
             if (wildOne) wild.Add(species.Name);
             if (ways.TryAdd(species.Name, way)) Changed = true;
         }
@@ -406,6 +409,10 @@ public sealed class SpeciesSources
                     else f.Item(e.Item, $"{g.Area}: a Hidden Grotto");
                 }
 
+        // The Floccesy Reserve (plan 38 · EX9): its grounds' own tables and the slots its objects open, after Unova's Hall of Fame
+        if (rooms.Any(r => r.Name == Models.UnovaReserve.ZoneMap))
+            foreach (var (ground, species) in Models.UnovaReserve.Species()) f.Species(species, $"{ground}: the Floccesy Reserve", true);
+
         // The tables that belong to no one area (plan 06 · R13)
         if (tablesOf != null)
         {
@@ -502,6 +509,11 @@ public sealed class SpeciesSources
                 foreach (var e in species.Evolutions ?? new())
                     if (e.Region == null && e.FromForm == null && CanEvolve(e, f))
                         f.Species(e.TargetSpecies, $"evolves from {name} ({e.Method})");
+                    // A form's own evolution, where that form is had and the place it asks for is (a Galarian Yamask that
+                    // takes its hits by the Stone Arch becomes Runerigus: plan 33 · wave 119)
+                    else if (e.Region == null && e.FromForm != null && f.forms.Contains(e.FromForm) && CanEvolve(e, f)
+                        && (e.Location == null || f.sites.Contains(e.Location)))
+                        f.Species(e.TargetSpecies, $"evolves from {e.FromForm} ({e.Method})");
                 if (species.Offspring != null && Breeds(species, f)) f.Species(species.Offspring, $"hatches from {name}'s Egg");
                 // Manaphy's own Egg is a Phione's, as Breeding.EggSpecies has it (plan 29 · LS11a gives Manaphy a way)
                 if (name == "Manaphy" && Breeds(species, f)) f.Species("Phione", "hatches from Manaphy's Egg");

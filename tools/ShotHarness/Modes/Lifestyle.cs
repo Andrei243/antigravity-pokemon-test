@@ -11,7 +11,7 @@ partial class Harness
     // ---------------------------------------------------------------- the player's life (plan 43)
 
     // The card the player designs, the salon and the dye house, photographs (lf*; not part of "all"; LIFESTYLE_PART=card,
-    // salon or photo runs one): LF1's card before and after its design and the designer's rows, pad and six (lf10 to lf17),
+    // salon or photo runs one; cards, only when named, is LF2's album, lf20 to lf25, and cafes LF9's cafés, lf90 to lf98): LF1's card before and after its design and the designer's rows, pad and six (lf10 to lf17),
     // LF3's chair and counter and the player restyled in the field (lf30 to lf36), LF4's pose in photo mode, a spot's
     // plate and view and the book's page and opened photograph (lf40 to lf47). Everything through the game's own screens.
     public void LifestyleMode()
@@ -25,10 +25,14 @@ partial class Harness
         if (part is "" or "card") LifestyleCard();
         if (part is "" or "salon") LifestyleSalon();
         if (part is "" or "photo") LifestylePhoto();
+        if (part is "cards") LifestyleCards();
+        if (part is "cafes") LifestyleCafes();
         if (part is "studio") LifestyleStudio();
         if (part is "phone") LifestylePhone();
         if (part is "home") LifestyleHome();
         if (part is "spots") LifestyleSpots();
+        if (part is "neighbours") LifestyleNeighbours();
+        if (part is "films") LifestyleFilms();
     }
 
     private void LifestyleCard()

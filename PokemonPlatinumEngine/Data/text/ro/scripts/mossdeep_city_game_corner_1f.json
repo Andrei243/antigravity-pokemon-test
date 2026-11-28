@@ -10,18 +10,42 @@
     },
     {
       "en": [
-        "The record boards on the wall show the best scores at the games downstairs. They're all blank so far."
+        "The record boards on the wall show the best scores at our two games: a skipping rope and a race for berries."
       ],
       "text": [
-        "Tablele de recorduri de pe perete arată cele mai bune scoruri la jocurile de jos. Sunt toate goale deocamdată."
+        "Panourile de pe perete arată cele mai bune scoruri la cele două jocuri ale noastre: coarda și cursa după boabe."
       ]
     },
     {
       "en": [
-        "Downstairs is where friends play together with their Pokémon. Would you like to take a look?"
+        "Pippa, Marlo and Tess will play along with anyone who likes."
       ],
       "text": [
-        "Jos e locul unde prietenii se joacă împreună cu Pokémonii lor. Vrei să arunci o privire?"
+        "Pippa, Marlo și Tess joacă alături de oricine dorește."
+      ]
+    },
+    {
+      "en": [
+        "What would you like to do?",
+        "Skipping game",
+        "Berry race",
+        "Look downstairs",
+        "No thanks"
+      ],
+      "text": [
+        "Ce ai vrea să faci?",
+        "Săritul coardei",
+        "Cursa boabelor",
+        "Privesc jos",
+        "Nu, mersi"
+      ]
+    },
+    {
+      "en": [
+        "Come back any time. There's always room on the board for a better score!"
+      ],
+      "text": [
+        "Revino oricând. Pe panou e mereu loc pentru un scor mai bun!"
       ]
     },
     {
@@ -34,10 +58,118 @@
     },
     {
       "en": [
-        "Come back any time. Maybe one day someone will set a score worth writing up!"
+        "Marvellous! That's a score worth writing up. Take the best we have."
       ],
       "text": [
-        "Revino oricând. Poate într-o zi cineva va stabili un scor care merită scris!"
+        "Minunat! E un scor care merită scris pe panou. Ia ce avem mai bun."
+      ]
+    },
+    {
+      "en": [
+        "A fine long run! These are for you."
+      ],
+      "text": [
+        "Un joc lung și frumos! Astea sunt pentru tine."
+      ]
+    },
+    {
+      "en": [
+        "Good jumping! Here is your share of the berry basket."
+      ],
+      "text": [
+        "Bine sărit! Iată partea ta din coșul cu boabe."
+      ]
+    },
+    {
+      "en": [
+        "A short run this time. That rope gets quick! Come and try again."
+      ],
+      "text": [
+        "De data asta jocul a fost scurt. Coarda se iuțește tare! Vino să mai încerci."
+      ]
+    },
+    {
+      "en": [
+        "Marvellous! What a harvest. Take the best we have."
+      ],
+      "text": [
+        "Minunat! Ce recoltă. Ia ce avem mai bun."
+      ]
+    },
+    {
+      "en": [
+        "Your Dodrio's heads never stopped! These are for you."
+      ],
+      "text": [
+        "Capetele lui Dodrio al tău nu s-au oprit deloc! Astea sunt pentru tine."
+      ]
+    },
+    {
+      "en": [
+        "A nice little haul! Here is your share."
+      ],
+      "text": [
+        "O pradă frumușică! Iată partea ta."
+      ]
+    },
+    {
+      "en": [
+        "A light basket this time. Come and try again."
+      ],
+      "text": [
+        "De data asta coșul e ușor. Vino să mai încerci."
+      ]
+    },
+    {
+      "en": [
+        "You'll need a Pokémon that's fit to jump. Come back when one of yours is rested!"
+      ],
+      "text": [
+        "Îți trebuie un Pokémon în stare să sară. Revino când unul dintre ai tăi e odihnit!"
+      ]
+    }
+  ],
+  "JumpBoard": [
+    {
+      "en": [
+        "The skipping game. The most turns jumped in one run: {number}."
+      ],
+      "text": [
+        "Săritul coardei. Cele mai multe învârtiri sărite într-un joc: {number}."
+      ]
+    },
+    {
+      "en": [
+        "The best score: {number} points."
+      ],
+      "text": [
+        "Cel mai bun scor: {number} puncte."
+      ]
+    },
+    {
+      "en": [
+        "The records of the skipping game. Nothing has been written up yet."
+      ],
+      "text": [
+        "Recordurile la săritul coardei. Încă nu s-a scris nimic."
+      ]
+    }
+  ],
+  "BerryBoard": [
+    {
+      "en": [
+        "The berry race. The best score: {number} points."
+      ],
+      "text": [
+        "Cursa boabelor. Cel mai bun scor: {number} puncte."
+      ]
+    },
+    {
+      "en": [
+        "The records of the berry race. Nothing has been written up yet."
+      ],
+      "text": [
+        "Recordurile cursei boabelor. Încă nu s-a scris nimic."
       ]
     }
   ]

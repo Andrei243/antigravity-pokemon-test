@@ -16,6 +16,7 @@
     { "fileMatch": ["PokemonPlatinumEngine/Data/tales.json"], "url": "./docs/schemas/tales.schema.json" },
     { "fileMatch": ["PokemonPlatinumEngine/Data/skyplaces.json"], "url": "./docs/schemas/skyplaces.schema.json" },
     { "fileMatch": ["PokemonPlatinumEngine/Data/card-looks.json"], "url": "./docs/schemas/card-looks.schema.json" },
+    { "fileMatch": ["PokemonPlatinumEngine/Data/neighbours.json"], "url": "./docs/schemas/neighbours.schema.json" },
     { "fileMatch": ["PokemonPlatinumEngine/Data/photo-spots.json"], "url": "./docs/schemas/photo-spots.schema.json" },
     { "fileMatch": ["PokemonPlatinumEngine/Data/photo-tour.json"], "url": "./docs/schemas/photo-tour.schema.json" },
     { "fileMatch": ["PokemonPlatinumEngine/Data/recipes.json"], "url": "./docs/schemas/recipes.schema.json" },

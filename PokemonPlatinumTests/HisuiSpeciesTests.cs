@@ -17,10 +17,18 @@ public class HisuiSpeciesTests
 
     private const string OpenAreas = "plan 23 · Z18 to Z20: Hisui's open areas, their wild Pokémon seen in the field";
 
-    /// <summary>What Hisui gives today: the professor's three on Prelude Beach (plan 23 · Z17), and what they grow into.</summary>
+    /// <summary>What Hisui gives today: the professor's three on Prelude Beach (plan 23 · Z17), the Obsidian Fieldlands' Pokémon (plan 23 · Z18), and what they grow into.</summary>
     private static readonly string[] Given =
     {
-        "Rowlet", "Dartrix", "Decidueye", "Cyndaquil", "Quilava", "Typhlosion", "Oshawott", "Dewott", "Samurott"
+        "Rowlet", "Dartrix", "Decidueye", "Cyndaquil", "Quilava", "Typhlosion", "Oshawott", "Dewott", "Samurott",
+        // The Obsidian Fieldlands' grass and water (plan 23 · Z18), and what they grow into
+        "Bidoof", "Bibarel", "Starly", "Staravia", "Staraptor", "Shinx", "Luxio", "Luxray", "Wurmple", "Silcoon", "Beautifly",
+        "Cascoon", "Dustox", "Ponyta", "Rapidash", "Kricketot", "Kricketune", "Buizel", "Floatzel", "Geodude", "Graveler",
+        "Pichu", "Pikachu", "Abra", "Kadabra", "Psyduck", "Golduck", "Magikarp", "Gyarados",
+        // The Crimson Mirelands' grass and water (plan 23 · Z18, second part), and what they grow into by level (Gallade,
+        // Ursaluna and the rest that ask an item or a place stay owed)
+        "Croagunk", "Toxicroak", "Hippopotas", "Hippowdon", "Stunky", "Skuntank", "Glameow", "Purugly", "Paras", "Parasect",
+        "Ralts", "Kirlia", "Gardevoir", "Teddiursa", "Ursaring", "Drifloon", "Drifblim", "Barboach", "Whiscash", "Shellos", "Gastrodon"
     };
 
     /// <summary>What the Hisui Pokédex has that nothing in Hisui gives yet, and who owes it. A session that gives one adds it to <see cref="Given"/>.</summary>

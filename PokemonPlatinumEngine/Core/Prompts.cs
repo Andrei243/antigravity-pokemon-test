@@ -28,10 +28,12 @@ public static class Prompts
         ("capsules.keyC", GameAction.Item, KeyboardKey.C),
         ("shared.keys.c", GameAction.Item, KeyboardKey.C),
         // The move menu's TALE button (plan 46 · CP11)
-        ("shared.keys.pageRight", GameAction.PageRight, KeyboardKey.E)
+        ("shared.keys.pageRight", GameAction.PageRight, KeyboardKey.E),
+        // And its MASK button (plan 46 · CP13)
+        ("shared.keys.pageLeft", GameAction.PageLeft, KeyboardKey.Q)
     };
 
-    private static readonly Regex Placeholder = new(@"\{(key|KEY):(confirm|cancel|menu|item|run)\}", RegexOptions.Compiled);
+    private static readonly Regex Placeholder = new(@"\{(key|KEY):(confirm|cancel|menu|item|run|letsgo|pageleft|pageright)\}", RegexOptions.Compiled);
 
     /// <summary>
     /// The name of the control a hint's key stands for when it is not the table's own string (plan 12 · Q4, Q5): on the
@@ -99,6 +101,9 @@ public static class Prompts
                 "cancel" => GameAction.Cancel,
                 "menu" => GameAction.Menu,
                 "item" => GameAction.Item,
+                "letsgo" => GameAction.LetsGo,
+                "pageleft" => GameAction.PageLeft,
+                "pageright" => GameAction.PageRight,
                 _ => GameAction.Run
             };
             string name = NameOf(action);

@@ -440,6 +440,10 @@
       "note": "first spoken at LumioseCity_BistroDeux.txt(27)",
       "provisional": true
     },
+    "bettina_quillfeather": {
+      "note": "first spoken at common.txt(5369)",
+      "provisional": true
+    },
     "bianca": {
       "note": "first spoken at aspertia_city.txt(128)",
       "provisional": true
@@ -692,6 +696,14 @@
     },
     "cameron": {
       "note": "first spoken at common.txt(3387)",
+      "provisional": true
+    },
+    "camp_keeper": {
+      "note": "first spoken at obsidian_base_camp.txt(94)",
+      "provisional": true
+    },
+    "camp_warden": {
+      "note": "first spoken at obsidian_base_camp.txt(80)",
       "provisional": true
     },
     "candice": {
@@ -4448,6 +4460,10 @@
         "accent": "en-us"
       }
     },
+    "deli_clerk": {
+      "note": "first spoken at mesagoza.txt(22)",
+      "provisional": true
+    },
     "delivery_man": {
       "note": "first spoken at ResortAreaVilla.txt(168)",
       "brief": {
@@ -4646,6 +4662,10 @@
         "pitch": 1.136,
         "accent": "en-us"
       }
+    },
+    "editor_sprocket": {
+      "note": "first spoken at JubilifeTV1F.txt(156)",
+      "provisional": true
     },
     "edwin": {
       "note": "first spoken at phone.txt(238)",
@@ -5060,6 +5080,10 @@
       "note": "first spoken at Hulbury_StadiumMission.txt(8)",
       "provisional": true
     },
+    "geeta": {
+      "note": "first spoken at PaldeaLeague_Court.txt(142)",
+      "provisional": true
+    },
     "ghetsis": {
       "note": "first spoken at giant_chasm_6.txt(22)",
       "provisional": true
@@ -5215,6 +5239,10 @@
     },
     "harlequin": {
       "note": "first spoken at CasteliaCity.txt(22)",
+      "provisional": true
+    },
+    "hassel": {
+      "note": "first spoken at PaldeaLeague_Court.txt(120)",
       "provisional": true
     },
     "hau": {
@@ -5542,6 +5570,10 @@
         "pitch": 0.994,
         "accent": "en-us"
       }
+    },
+    "juniper_tack": {
+      "note": "first spoken at common.txt(5347)",
+      "provisional": true
     },
     "juno_barrow": {
       "brief": {
@@ -9190,6 +9222,10 @@
       "note": "first spoken at motostoke.txt(49)",
       "provisional": true
     },
+    "marrow_finch": {
+      "note": "first spoken at common.txt(5319)",
+      "provisional": true
+    },
     "mars": {
       "brief": {
         "register": "woman",
@@ -9727,6 +9763,10 @@
         "accent": "en-us"
       }
     },
+    "old_pell_dunmore": {
+      "note": "first spoken at common.txt(5337)",
+      "provisional": true
+    },
     "oleana": {
       "note": "first spoken at Wyndon_RoseTower.txt(8)",
       "provisional": true
@@ -9910,6 +9950,10 @@
         "accent": "en-us"
       }
     },
+    "penny": {
+      "note": "first spoken at AreaZero.txt(68)",
+      "provisional": true
+    },
     "petrel": {
       "note": "first spoken at goldenrod_radio_tower_5f.txt(51)",
       "provisional": true
@@ -10000,6 +10044,10 @@
       "note": "first spoken at route_114.txt(36)",
       "provisional": true
     },
+    "poppy": {
+      "note": "first spoken at PaldeaLeague_Court.txt(76)",
+      "provisional": true
+    },
     "president": {
       "note": "first spoken at PoketchCompany.txt(8)",
       "brief": {
@@ -10071,6 +10119,14 @@
     },
     "professor_oak": {
       "note": "first spoken at pallet_town_oaks_lab.txt(12)",
+      "provisional": true
+    },
+    "professor_sada": {
+      "note": "first spoken at AreaZero.txt(41)",
+      "provisional": true
+    },
+    "professor_turo": {
+      "note": "first spoken at AreaZero.txt(44)",
       "provisional": true
     },
     "prospector": {
@@ -10251,6 +10307,10 @@
       "note": "first spoken at Hub_HallOfChampions.txt(72)",
       "provisional": true
     },
+    "reserve_warden": {
+      "note": "first spoken at floccesy_ranch_2.txt(34)",
+      "provisional": true
+    },
     "restorer": {
       "note": "first spoken at AkalaRoute8_FossilCenter.txt(7)",
       "provisional": true
@@ -10292,6 +10352,10 @@
         "pitch": 1.104,
         "accent": "en-us"
       }
+    },
+    "rika": {
+      "note": "first spoken at PaldeaLeague_Court.txt(50)",
+      "provisional": true
     },
     "riley": {
       "brief": {
@@ -10903,6 +10967,10 @@
       "note": "first spoken at PoniGauntlet_BattleTree.txt(122)",
       "provisional": true
     },
+    "survey_corps_scout": {
+      "note": "first spoken at crimson_base_camp.txt(16)",
+      "provisional": true
+    },
     "tabitha": {
       "note": "first spoken at mossdeep_city_space_center_2f.txt(83)",
       "provisional": true
@@ -11211,6 +11279,10 @@
       "note": "first spoken at phone.txt(199)",
       "provisional": true
     },
+    "verbena_glossop": {
+      "note": "first spoken at common.txt(5383)",
+      "provisional": true
+    },
     "vesper": {
       "note": "first spoken at lumiose_city.txt(194)",
       "provisional": true
@@ -11399,6 +11471,10 @@
         "accent": "en-us"
       }
     },
+    "warden_ilka": {
+      "note": "first spoken at obsidian_grandtree.txt(20)",
+      "provisional": true
+    },
     "watt_trader": {
       "note": "first spoken at wild_area_meetup_spot.txt(39)",
       "provisional": true
@@ -11556,6 +11632,7 @@
     "Berry Master": "berry_master",
     "Bertha": "bertha",
     "Bertrand": "bertrand",
+    "Bettina Quillfeather": "bettina_quillfeather",
     "Bianca": "bianca",
     "Big Man": "big_man",
     "Bike Shop owner": "bike_shop_owner",
@@ -11585,6 +11662,8 @@
     "Cameraman": "cameraman",
     "Camerawoman": "camerawoman",
     "Cameron": "cameron",
+    "Camp Keeper": "camp_keeper",
+    "Camp Warden": "camp_warden",
     "Candice": "candice",
     "Captain": "captain",
     "Captain Cyllene": "captain_cyllene",
@@ -11653,6 +11732,7 @@
     "Darach": "darach",
     "Day-Care Lady": "day_care_lady",
     "Day-Care Man": "day_care_man",
+    "Deli Clerk": "deli_clerk",
     "Delivery Man": "delivery_man",
     "Denae": "denae",
     "Depot Agent": "depot_agent",
@@ -11676,6 +11756,7 @@
     "Dusty": "dusty",
     "Dyer": "dyer",
     "Dylan": "dylan",
+    "Editor Sprocket": "editor_sprocket",
     "Edwin": "edwin",
     "Elder": "elder",
     "Elder Li": "elder_li",
@@ -11727,6 +11808,7 @@
     "Gate Guard": "gate_guard",
     "Gate Keeper": "look:guard",
     "Gatekeeper": "gatekeeper",
+    "Geeta": "geeta",
     "Gentleman": "look:gentleman",
     "Ghetsis": "ghetsis",
     "Ghost": "ghost",
@@ -11757,6 +11839,7 @@
     "Hala": "hala",
     "Hapu": "hapu",
     "Harlequin": "harlequin",
+    "Hassel": "hassel",
     "Hau": "hau",
     "Head Coach": "head_coach",
     "Héloïse": "heloise",
@@ -11794,6 +11877,7 @@
     "Jessica": "jessica",
     "Joey": "joey",
     "Juan": "juan",
+    "Juniper Tack": "juniper_tack",
     "Jupiter": "jupiter",
     "Kabu": "kabu",
     "Kahili": "kahili",
@@ -11875,6 +11959,7 @@
     "Marley": "marley",
     "Marlon": "marlon",
     "Marnie": "marnie",
+    "Marrow Finch": "marrow_finch",
     "Mars": "mars",
     "Marshal": "marshal",
     "Mary": "mary",
@@ -11940,6 +12025,7 @@
     "Ola": "ola",
     "Old Lady": "old_lady",
     "Old Man": "look:old_man",
+    "Old Pell Dunmore": "old_pell_dunmore",
     "Old Woman": "look:old_woman",
     "Oleana": "oleana",
     "Olivia": "olivia",
@@ -11959,6 +12045,7 @@
     "Parry": "parry",
     "Pasture Keeper": "pasture_keeper",
     "Paxton": "paxton",
+    "Penny": "penny",
     "Petrel": "petrel",
     "Pharmacist": "pharmacist",
     "Philibert": "philibert",
@@ -11975,6 +12062,7 @@
     "Pokémon Ranger": "pokemon_ranger",
     "Policeman": "policeman",
     "Poochyena": "poochyena",
+    "Poppy": "poppy",
     "President": "president",
     "Prof. Birch": "prof_birch",
     "Prof. Cedric Juniper": "prof_cedric_juniper",
@@ -11989,6 +12077,8 @@
     "Prof. Sycamore": "prof_sycamore",
     "Professor Oak": "professor_oak",
     "Professor Rowan": "rowan",
+    "Professor Sada": "professor_sada",
+    "Professor Turo": "professor_turo",
     "Prospector": "prospector",
     "Proton": "proton",
     "Pryce": "pryce",
@@ -12016,6 +12106,7 @@
     "Rhona": "rhona",
     "Rich Boy Liam": "rich_boy_liam",
     "Ricky": "ricky",
+    "Rika": "rika",
     "Riley": "riley",
     "Roark": "roark",
     "Robert": "robert",
@@ -12086,6 +12177,7 @@
     "Sunny": "sunny",
     "Surf Captain": "surf_captain",
     "Surfer": "surfer",
+    "Survey Corps Scout": "survey_corps_scout",
     "Tabitha": "tabitha",
     "Tate": "tate",
     "Tate & Liza": "tate_liza",
@@ -12119,6 +12211,7 @@
     "Valerie": "valerie",
     "Valet": "valet",
     "Vance": "vance",
+    "Verbena Glossop": "verbena_glossop",
     "Vesper": "vesper",
     "Veteran": "veteran",
     "Veyra": "veyra",
@@ -12142,6 +12235,7 @@
     "Walter": "walter",
     "Wanda": "wanda",
     "Warden": "warden",
+    "Warden Ilka": "warden_ilka",
     "Watt Trader": "watt_trader",
     "Wattson": "wattson",
     "Wesley": "wesley",

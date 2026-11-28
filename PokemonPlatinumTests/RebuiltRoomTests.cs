@@ -972,7 +972,7 @@ public class RebuiltRoomTests
     [Fact]
     public void ASaveOnATileNobodyCanStandOnWakesWhereItsRoomIsComeIntoWhateverItsAge()
     {
-        Assert.Equal(SaveData.ImportedKanto, SaveData.CurrentWorld);
+        Assert.Equal(SaveData.GalarRoute10, SaveData.CurrentWorld);
         // In a wall, or off the room's edge: the one rule serves every room, rebuilt or not
         foreach (var (room, x, y, expected) in new[]
                  {

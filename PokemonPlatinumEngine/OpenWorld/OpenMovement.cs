@@ -135,6 +135,14 @@ public sealed class OpenBody
     /// <summary>How fast a glide sinks.</summary>
     public const double GlideSink = 2.0;
 
+    // The Rotom Bike (plan 30's RotomBike mode, plan 33's Galar): numbers of ours, metres a second
+
+    /// <summary>The bike at the stick's full tilt, and with the run button held (its boost).</summary>
+    public const double BikeSpeed = 6.0, BikeBoostSpeed = 8.5;
+
+    /// <summary>The bike over deep water, once its water kit is fitted (the swim granted to the bike alone).</summary>
+    public const double BikeWaterSpeed = 5.0;
+
     /// <summary>How near a sphere's centre a climbable face must be to be clung to, past the radius.</summary>
     private const double ClingReach = 0.08;
 
@@ -167,7 +175,29 @@ public sealed class OpenBody
     public bool Mounted { get; private set; }
 
     /// <summary>The player gets on (<see cref="OpenWorld.MountRules.WhyNot"/> has said yes): nothing else of the body changes.</summary>
-    public void Mount() => Mounted = true;
+    public void Mount()
+    {
+        Mounted = true;
+        Cycling = false;
+    }
+
+    /// <summary>
+    /// Whether the body rides the Rotom Bike (plan 30's <c>RotomBike</c> mode; rulings, "The Rotom Bike"): only its
+    /// paces change, on land (<see cref="BikeSpeed"/>, <see cref="BikeBoostSpeed"/>) and on the water
+    /// (<see cref="BikeWaterSpeed"/>). It never jumps and is never <see cref="Mounted"/> at once; a walker's and a
+    /// mount's arithmetic are untouched by it.
+    /// </summary>
+    public bool Cycling { get; private set; }
+
+    /// <summary>The player gets on the bike (<see cref="OpenWorld.BikeRules.WhyNot"/> has said yes).</summary>
+    public void GetOnTheBike()
+    {
+        if (Mounted) return;
+        Cycling = true;
+    }
+
+    /// <summary>The player gets off the bike, wherever the body is: on the water, the body swims on from there as a walker would.</summary>
+    public void GetOffTheBike() => Cycling = false;
 
     /// <summary>
     /// The player gets off, wherever the body is (a fade's or a script's dismount is forced): gliding or clinging, it
@@ -287,7 +317,8 @@ public sealed class OpenBody
         if (steered)
         {
             double tilt = Math.Min(1, length);
-            double pace = Stance == OpenStance.Swimming ? (Mounted ? MountSwimSpeed : SwimSpeed)
+            double pace = Cycling ? (Stance == OpenStance.Swimming ? BikeWaterSpeed : input.Run ? BikeBoostSpeed : BikeSpeed)
+                : Stance == OpenStance.Swimming ? (Mounted ? MountSwimSpeed : SwimSpeed)
                 : Mounted ? (input.Run && (grants & MovementGrants.Dash) != 0 && Stance != OpenStance.Gliding ? SprintSpeed : TrotSpeed)
                 : input.Run ? RunSpeed : WalkSpeed;
             double speed = pace * tilt / TicksPerSecond;

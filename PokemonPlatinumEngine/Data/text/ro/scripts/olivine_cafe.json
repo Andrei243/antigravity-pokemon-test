@@ -92,5 +92,87 @@
         "Revino când ți se face foame!"
       ]
     }
+  ],
+  "Barista": [
+    {
+      "en": [
+        "Barista"
+      ],
+      "text": [
+        "Barista"
+      ]
+    },
+    {
+      "en": [
+        "Welcome aboard, as the sailors say! A warm drink before you head back out on the water?"
+      ],
+      "text": [
+        "Bine ai venit la bord, cum zic marinarii! O băutură caldă înainte să ieși iar pe apă?"
+      ]
+    },
+    {
+      "en": [
+        "Here you are! And that's another stamp on your café card."
+      ],
+      "text": [
+        "Poftim! Și încă o ștampilă pe cardul tău de cafenea."
+      ]
+    },
+    {
+      "en": [
+        "Come back any day. Your card takes a stamp a day, and your Pokémon will like the company."
+      ],
+      "text": [
+        "Revino oricând. Cardul primește o ștampilă pe zi, iar Pokémonului tău îi va plăcea compania."
+      ]
+    },
+    {
+      "en": [
+        "Oh dear, you're a little short for that one. Another time!"
+      ],
+      "text": [
+        "Vai, nu-ți ajung banii pentru asta. Altă dată!"
+      ]
+    },
+    {
+      "en": [
+        "Your card is full! There's a gift for it, but your decoration PC has no room. Make some, then come back."
+      ],
+      "text": [
+        "Cardul tău e plin! Are un dar, dar PC-ul de decorațiuni n-are loc. Fă loc, apoi revino."
+      ]
+    },
+    {
+      "en": [
+        "No? Well, the seats are always here if you want to rest your feet."
+      ],
+      "text": [
+        "Nu? Ei, scaunele sunt mereu aici dacă vrei să-ți odihnești picioarele."
+      ]
+    },
+    {
+      "en": [
+        "While you're here, could you lend a hand with the orders? The tips are all yours."
+      ],
+      "text": [
+        "Cât ești aici, mă ajuți cu comenzile? Tot bacșișul e al tău."
+      ]
+    },
+    {
+      "en": [
+        "{player} made ${number} in tips."
+      ],
+      "text": [
+        "{player} a strâns ${number} din bacșiș."
+      ]
+    },
+    {
+      "en": [
+        "Thank you! Come and help again tomorrow."
+      ],
+      "text": [
+        "Mulțumesc! Mai vino să ajuți și mâine."
+      ]
+    }
   ]
 }

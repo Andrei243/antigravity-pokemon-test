@@ -15,7 +15,7 @@ public enum BattleOutcome { None, Won, Lost, Fled, Caught }
 public sealed record LessonCatcher(string Name, Pokemon Own);
 
 /// <summary>The screens a script can open and wait for.</summary>
-public enum ScriptScreen { Starter, Shop, Pc, Travel, ChoosePokemon, HallOfFame, Wardrobe, ChooseItem, PoffinCooking, BallCapsules, SealShop, ContestPhoto, Ceremony, Credits, AlphPuzzle, TownMap, Phrase, NameRival, Crossing, BugContestResults, Athlon, Apricorns, ContestPainting, Bracket, Tournament, Jobs, PhotoAlbum, GlobalLink, Crafting, Training, GiftBox, TradeBoard, MissionBoard, DressingRoom, StageShow, PhotoBook, PhotoStudio, PhotoTour, TourReport, Delve, DelveBoard, Ride }
+public enum ScriptScreen { Starter, Shop, Pc, Travel, ChoosePokemon, HallOfFame, Wardrobe, ChooseItem, PoffinCooking, BallCapsules, SealShop, ContestPhoto, Ceremony, Credits, AlphPuzzle, TownMap, Phrase, NameRival, Crossing, BugContestResults, Athlon, Apricorns, ContestPainting, Bracket, Tournament, Jobs, PhotoAlbum, GlobalLink, Crafting, Training, GiftBox, TradeBoard, MissionBoard, DressingRoom, StageShow, PhotoBook, PhotoStudio, PhotoTour, TourReport, Delve, DelveBoard, Ride, LoopCatch, CafeCard, CafeOrders, FilmDesk }
 
 /// <summary>
 /// What a script needs of the game it runs in. The <see cref="ScriptRunner"/> decides what happens and in what
@@ -98,6 +98,19 @@ public interface IScriptHost
     /// <summary>How many species the player has caught, every one the Pokédex has (plan 19 · K3, <c>CAUGHT</c>: the original's <c>GetPokedexCount</c>, which Oak's aides ask).</summary>
     int Caught => 0;
 
+    /// <summary>How many Pokémon the player has caught from the field with a thrown ball (plan 23 · Z18, <c>FIELD_CAUGHT</c>: Hisui's entry trial counts them).</summary>
+    int FieldCaught => 0;
+
+    /// <summary>The Survey Corps' rank in Hisui, 1 to 10, read from the Pokédex's research (plan 23 · Z19, <c>HISUI_RANK</c>: <see cref="Models.HisuiRank"/>).</summary>
+    int HisuiRank => 1;
+
+    /// <summary>
+    /// Begins a frenzied Noble's fight with the Noble of <paramref name="species"/> standing in the place (plan 23 · Z19,
+    /// <c>noble "Kleavor"</c>): the engine plays it in the field once the script has ended, and its end runs the place's
+    /// <c>Calmed</c> or <c>DrivenBack</c>. False where no such Noble stands here; a host with no field notes it.
+    /// </summary>
+    bool Noble(string species) => false;
+
     /// <summary>
     /// The player's Pokédex, which the charms a designer hands over are read from (plan 40 · GE5, <c>charm due</c>,
     /// <see cref="Charms.Due"/>); null for a host that has none, where nothing is due.
@@ -131,6 +144,14 @@ public interface IScriptHost
     /// is <see cref="ScriptScreen.Ride"/> with the counter <c>race:&lt;track&gt;</c>.
     /// </summary>
     string? RaceMount => null;
+
+    /// <summary>
+    /// The species of the Pokémon of the team that would skip in a link room (plan 42 · PS9, <c>ride rope</c>): the first
+    /// that is no Egg and able; null where there is none or the host has no link rooms. The link rooms' screen is
+    /// <see cref="ScriptScreen.Ride"/> with the counter <c>link:&lt;game&gt;:&lt;room&gt;</c>; <see cref="Answer"/> is 0 backed out
+    /// of, 1 with no prize and 2 to 4 for the first to the third prize of berries, which the script hands over.
+    /// </summary>
+    string? RopeJumper => null;
 
     /// <summary>
     /// The film studio's records (plan 42 · PS4, <c>studio</c>): each film's takes and best, the studio's rank; null for a
@@ -826,6 +847,14 @@ public interface IScriptHost
     /// <summary>The Coin Case's coins, Pal Park's six and its show, and the game records the Villa's catalogue asks about.</summary>
     Models.Pastimes Pastimes { get; }
 
+    // ------------------------------------------------------------------ the cafés and the travelling folk (plan 43 · LF9)
+
+    /// <summary>The cafés' cards; null where a host keeps none (nothing is stamped).</summary>
+    Models.CafeCards? CafeCards => null;
+
+    /// <summary>What the storyteller's tale is told from: the counters, the Badges, the Halls of Fame, the medals.</summary>
+    Models.TaleFacts TaleFacts => Models.TaleFacts.None;
+
     /// <summary>What the Villa's catalogue reads of the game's records before it lists its later pieces.</summary>
     Models.VillaRecords VillaRecords { get; }
 
@@ -912,6 +941,17 @@ public interface IScriptHost
 
     /// <summary>Who of the friends' hall has been beaten, and when (plan 13 · V23); null for a host with no hall.</summary>
     FriendsHallState? FriendsHall => null;
+
+    // ------------------------------------------------------------------ the neighbours (plan 43 · LF8)
+
+    /// <summary>The neighbour a person is, in their home; null for anyone else, and for a host with no homes.</summary>
+    Models.Neighbour? NeighbourOf(NPC? person) => null;
+
+    /// <summary>The flags taken from the neighbours; null for a host with none.</summary>
+    Models.HomeFlagsState? HomeFlags => null;
+
+    /// <summary>A neighbour's flag has just been taken: it is gone from over their PC.</summary>
+    void NeighbourFlagTaken() { }
 
     /// <summary>A friend's trainer beaten (plan 13 · V23): a trainer's battle won, for the game's counters. Nothing by default.</summary>
     void FriendWon() { }

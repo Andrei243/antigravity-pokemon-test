@@ -189,6 +189,24 @@ internal static partial class BuildingArt
             // Paldea (plan 34 · PD1): whitewashed stucco under terracotta tiles, shutters and flower boxes, the villages and the old
             // city of the sunny south-west, at the open world's metre scale
             Architecture.Paldea => Pitched(WallKind.Stucco, Rgb(186, 92, 58), RoofShape.Hip) with { Shutters = true, FlowerBoxes = true },
+            // Carpathia (plan 46 · CP17; style guide, the towns' rows): the plateau's painted walls under steep gables with
+            // eyes, the castle village's render, the north's dark logs under shingles, the monastery villages' white walls
+            // under deep shingle hips, the capital's ornate stucco under zinc patina, the delta's whitewash under reed
+            // thatch, and the coast's resort blocks
+            Architecture.Plateau => Pitched(WallKind.Painted, Rgb(176, 78, 52)) with { Steep = true, Gear = RoofGear.Eyes },
+            Architecture.Castle => Pitched(WallKind.Render, CastleRoof) with { Steep = true, Chimney = true },
+            Architecture.Wooden => Pitched(WallKind.DarkLog, ShingleRoof) with { Steep = true, Chimney = true },
+            Architecture.Monastery => Pitched(WallKind.Stucco, ShingleRoof, RoofShape.Hip) with { DeepEaves = true, Shutters = true, Accent = roof ?? Rgb(52, 92, 168) },
+            Architecture.Capital => Pitched(WallKind.Ornate, Rgb(104, 130, 124), RoofShape.Hip) with
+            {
+                Storeys = 3, Window = WindowKind.Sash, Chimney = true, Accent = roof ?? Rgb(70, 90, 88)
+            },
+            Architecture.Delta => Pitched(WallKind.Whitewash, ReedRoof, RoofShape.Hip) with { DeepEaves = true, Shutters = true, Accent = roof ?? Rgb(56, 112, 196) },
+            Architecture.Coast => new BuildingStyle
+            {
+                Wall = WallKind.Stucco, Roof = RoofShape.Flat, RoofColor = FlatGrey, Storeys = 4, Window = WindowKind.Sash, Balconies = true,
+                Band = true, Home = true, Accent = roof ?? Rgb(46, 132, 178), Gear = RoofGear.Vents
+            },
             _ => Pitched(WallKind.Planks, Teal) with { Chimney = true, Shutters = true, FlowerBoxes = true }
         };
     }
@@ -298,7 +316,26 @@ internal static partial class BuildingArt
             {
                 Storeys = 3, Window = WindowKind.Shop, Band = true, Accent = ArcadeMagenta, Gear = RoofGear.Skylight | RoofGear.Globe
             },
+            // Carpathia's castle on its crag (plan 46 · CP17): the village's render four storeys high under a steep hip of its
+            // brown-red tiles, arched windows, a tower at each front corner under a cap of the same tiles, no entrance block
+            BuildingKind.Hall when town == Architecture.Castle => new BuildingStyle
+            {
+                Wall = WallKind.Render, Roof = RoofShape.Hip, Steep = true, RoofColor = CastleRoof, Storeys = 4, Window = WindowKind.Slit,
+                Accent = CastleRoof, Gear = RoofGear.Turrets
+            },
             BuildingKind.Hall => shop with { RoofColor = HallColor(b.Sign), Accent = PixelCanvas.Shadow(HallColor(b.Sign), 0.1f), Portal = 84 },
+            // Carpathia's churches (plan 46 · CP17): the wooden north's of logs under a steep shingle gable with its belfry
+            // and needle spire, and the painted monastery's fresco under a steep shingle hip with its drum tower
+            BuildingKind.Chapel when town == Architecture.Wooden => new BuildingStyle
+            {
+                Wall = WallKind.DarkLog, Roof = RoofShape.Gable, Steep = true, PitchDegrees = 36f, DeepEaves = true, RoofColor = ShingleRoof, Storeys = 2, Window = WindowKind.Arched,
+                Accent = ShingleRoof, Gear = RoofGear.Needle
+            },
+            BuildingKind.Chapel when town == Architecture.Monastery => new BuildingStyle
+            {
+                Wall = WallKind.Fresco, Roof = RoofShape.Hip, Steep = true, PitchDegrees = 30f, DeepEaves = true, RoofColor = ShingleRoof, Storeys = 2,
+                Window = WindowKind.None, Accent = Rgb(52, 92, 168), Gear = RoofGear.Drum
+            },
             BuildingKind.Chapel => new BuildingStyle
             {
                 Wall = WallKind.Stone, Roof = RoofShape.Gable, RoofColor = Rgb(92, 104, 140), Storeys = 2, Window = WindowKind.Arched,
@@ -334,6 +371,12 @@ internal static partial class BuildingArt
             {
                 Wall = WallKind.DarkPanel, Roof = RoofShape.Flat, RoofColor = Rgb(66, 62, 82), Window = WindowKind.Ribbon, GlassDoor = true,
                 Band = true, Accent = Rgb(52, 48, 72), Shaft = 160, StageCount = 3, FlatTop = true, Gear = RoofGear.Vents
+            },
+            // The castle's keep (plan 46 · CP17): render, slit windows, a cap of the village's brown-red tiles (before
+            // Lavender's, which takes every tower with no model, as an open map's are)
+            BuildingKind.Tower when town == Architecture.Castle => new BuildingStyle
+            {
+                Wall = WallKind.Render, Roof = RoofShape.Flat, RoofColor = CastleRoof, Window = WindowKind.Slit, Accent = CastleRoof, StageCount = 2
             },
             // Lavender Town's Pokémon Tower (plan 19 · K5): grey stone under a lilac cap, the town's own colour, its narrow
             // windows arched as a chapel's
@@ -410,6 +453,8 @@ internal static partial class BuildingArt
             },
             _ => house
         };
+        // The plateau's painted walls: a pastel to a house, by where it stands
+        if (style.Wall == WallKind.Painted && style.WallTint == null) style = style with { WallTint = PaintedTint(b.X0, b.Y0) };
 
         // Storeys: what the model's catalogue entry says; else by how tall the model stands; else the style's own
         // (a tower's stages stand on a ground stage of one storey)

@@ -2,6 +2,16 @@
   // The Department Store's roof (plan 21 · H7, part a): its drinks machine and the woman who teaches Substitute once
   // (lilycove_city_department_store_rooftop.txt). Emerald's clearance sale on the roof is left with its woman hidden
   "area": "lilycove_city_department_store_rooftop",
+  "npcs": [
+    // The café's counter and the travelling folk (plan 43 · LF9): the barista's Barista script, and the five folk on one
+    // seat, each shown by the flag common.FolkSeat sets for the week
+    {"id": "lilycove_city_department_store_rooftop.barista", "name": "Barista", "npcType": "waitress", "x": 2, "y": 1, "facing": "Down", "script": "Barista"},
+    {"id": "lilycove_city_department_store_rooftop.folk_singer", "name": "Marrow Finch", "npcType": "musician", "x": 12, "y": 4, "facing": "Down", "script": "FolkSinger", "shownBy": "FLAG_FOLK_SINGER_HERE"},
+    {"id": "lilycove_city_department_store_rooftop.folk_storyteller", "name": "Old Pell Dunmore", "npcType": "old_man", "x": 12, "y": 4, "facing": "Down", "script": "FolkStoryteller", "shownBy": "FLAG_FOLK_STORYTELLER_HERE"},
+    {"id": "lilycove_city_department_store_rooftop.folk_swapper", "name": "Juniper Tack", "npcType": "backpacker_f", "x": 12, "y": 4, "facing": "Down", "script": "FolkSwapper", "shownBy": "FLAG_FOLK_SWAPPER_HERE"},
+    {"id": "lilycove_city_department_store_rooftop.folk_chatterer", "name": "Bettina Quillfeather", "npcType": "socialite", "x": 12, "y": 4, "facing": "Down", "script": "FolkChatterer", "shownBy": "FLAG_FOLK_CHATTERER_HERE"},
+    {"id": "lilycove_city_department_store_rooftop.folk_collector", "name": "Verbena Glossop", "npcType": "teacher", "x": 12, "y": 4, "facing": "Down", "script": "FolkCollector", "shownBy": "FLAG_FOLK_COLLECTOR_HERE"}
+  ],
   "bgmTrack": "hoenn/lilycove",
   "people": {
     "man_2": { "name": "Man", "dialog": ["From up here you can see the whole cove. On a clear day I swear I can see Mossdeep."] },

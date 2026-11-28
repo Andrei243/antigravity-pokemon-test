@@ -15,6 +15,8 @@ public partial class GameEngine
     private readonly UiPointer pointer = new();
     private PointerFrame? pointerSet;
     private bool clickHeld;
+    /// <summary>The mouse's frame as the pointer last took it, for what reads the button held itself (the loop catch's disc).</summary>
+    private PointerFrame pointerNow;
 
     /// <summary>Where the picture stands in the window, as the last frame drawn fitted it (plan 12 · Q6).</summary>
     public Viewport Viewport { get; private set; } = Viewport.Identity;
@@ -39,6 +41,7 @@ public partial class GameEngine
             frame = set;
             pointerSet = null;
         }
+        pointerNow = frame;
         var actions = InputManager.Fed ?? ActionFrame.None;
         pointer.Update(frame, actions.Pressed != 0, dt);
         if (!frame.Held) clickHeld = false;
@@ -54,6 +57,8 @@ public partial class GameEngine
                 pressed |= Bit(GameAction.Confirm);
                 clickHeld = true;
             }
+            // A click on the field's ground walks there, in a region that moves in eight ways or freely (plan 30 · FM11)
+            if (frame.Click && target == null && onThePicture) ClickOnTheField(frame.At);
             if (frame.RightClick) pressed |= Bit(RightClickAction());
             if (frame.Wheel > 0f) pressed |= Bit(GameAction.Up);
             else if (frame.Wheel < 0f) pressed |= Bit(GameAction.Down);
@@ -120,16 +125,34 @@ public partial class GameEngine
                 return new Pointable(flow.SaveScreen.HitTest, flow.SaveScreen.PointAt);
             case GameState.FlyMap:
                 return new Pointable(flow.TownMapScreen.HitTest, flow.TownMapScreen.PointAt);
+            // The Book of Tales' two arrows turn its pages (plan 46 · CP12)
+            case GameState.BookOfTales:
+                return new Pointable(flow.BookOfTalesScreen.HitTest, flow.BookOfTalesScreen.PointAt, flow.BookOfTalesScreen.Press);
             case GameState.Evolution:
                 return new Pointable(flow.EvolutionScreen.HitTest, flow.EvolutionScreen.PointAt);
+            // The body between kits: a click hurries it, as A does (plan 30)
+            case GameState.KitCrossing:
+                return Pointable.ReadsOn;
+            // The loop catch (plan 44 · SD10): a click reads on past its brief and its end; the try itself reads the button held
+            case GameState.Loop when flow.LoopScreen.Phase != LoopPhase.Playing:
+                return Pointable.ReadsOn;
             // The card-flip table (plan 42 · PS3)
             case GameState.Cabinet:
-                return flow.MatchThreeScreen.IsActive ? flow.MatchThreeScreen : flow.PictureLogicScreen;
+                return flow.MatchThreeScreen.IsActive ? flow.MatchThreeScreen
+                    : flow.PinballScreen.IsActive ? flow.PinballScreen : flow.PictureLogicScreen;
+            case GameState.CafeOrders:
+                return flow.CafeOrdersScreen;
             case GameState.CardFlip:
                 return flow.CardFlipScreen;
+            // The cards of the people beaten, on the Trainer Card's last page (plan 43 · LF2)
+            case GameState.TrainerCard when flow.TrainerCardScreen.OnCards:
+                return new Pointable(flow.TrainerCardScreen.HitTest, flow.TrainerCardScreen.PointAt);
             // The card designer (plan 43 · LF1): its rows, the six's list and the signature's pad
             case GameState.CardDesign:
                 return new Pointable(flow.CardDesignScreen.HitTest, flow.CardDesignScreen.PointAt);
+            // The film desk (plan 43 · LF10): its rows, and its title's keys
+            case GameState.FilmDesk:
+                return flow.FilmDeskScreen;
             // The photo studio (plan 43 · LF5): its rows, the case's Seals and the stage a Seal is carried over
             case GameState.Studio:
                 return new Pointable(flow.StudioScreen.HitTest, flow.StudioScreen.PointAt);

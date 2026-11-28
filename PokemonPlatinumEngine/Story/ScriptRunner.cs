@@ -355,7 +355,7 @@ public sealed partial class ScriptRunner
         Op.UseMove or Op.Surf or Op.Climb or Op.Fly or Op.Teleport or Op.Escape or Op.Dive => true,
         Op.Poketch or Op.PoketchApp or Op.Turnback or Op.Partner or Op.Defeat or Op.Bicycle or Op.RidePokemon => false,
         // A Safari Game begun or ended is as told; the Area Customizer's screen is the player's to work (plan 38 · EX8)
-        Op.Safari => i.Name == "objects",
+        Op.Safari => i.Name is "objects" or "reserve",
         // A puzzle's pieces move while the field waits
         Op.FlowerClock or Op.PressButton or Op.GearButton => true,
         Op.PlatformLift => !i.Option,
@@ -401,6 +401,17 @@ public sealed partial class ScriptRunner
         Op.Tour => i.Name is "ride" or "report",
         // A run down a hollow and the board are played by the player; the rest only reads or hands over
         Op.Delve => i.Name is "go" or "board",
+        // A try of the loop catch is the player's to play (plan 44 · SD10)
+        Op.Loop => true,
+        // The cafés' menu and the swapper's offer are questions, the card a screen; the rest is paid, said or counted (plan 43 · LF9)
+        Op.Cafe => i.Name is "menu" or "card" or "orders",
+        Op.Folk => i.Name == "swap",
+        // The film desk is the player's to work (plan 43 · LF10)
+        Op.Film => true,
+        // A Noble's fight is the player's to play (plan 23 · Z19)
+        Op.Noble => true,
+        // The battle for a neighbour's flag is the player's to fight; the rest is said or counted (plan 43 · LF8)
+        Op.Neighbour => i.Name == "battle",
         // A drill is a screen the player plays; the rest is asked and changed without one (plan 36 · TR2)
         Op.Train => i.Name == "drill" || i.Name is "peak" or "tera" && i.Other != "check",
         // A power is learned or granted without a screen (plan 36 · TR8)
@@ -476,7 +487,7 @@ public sealed partial class ScriptRunner
         // The film studio: a take is a battle the player plays; the rest only reads the records (plan 42 · PS4)
         Op.Studio => i.Name is "shoot" or "premiere",
         // A ride: the course is the player's to ride; its runs and best only read the records (plan 42 · PS7)
-        Op.Ride => i.Name is "surf" or "race",
+        Op.Ride => i.Name is "surf" or "race" or "rope" or "berries",
         _ => throw new ArgumentOutOfRangeException(nameof(i), i.Op, "This command doesn't say what it does in a hurry: name it in ScriptRunner.StopsAHurry.")
     };
 
@@ -1056,6 +1067,14 @@ public sealed partial class ScriptRunner
             case Op.PoketchApp:
                 host.Poketch.Register(Enum.Parse<PoketchApp>(i.Name));
                 break;
+            case Op.Safari when i.Name == "reserve":
+                // The reserve's grounds follow Johto's twelve areas (plan 38 · EX9); anything past them is none
+                {
+                    int ground = i.Number > 0 ? i.Number - 1 : Result;
+                    Result = ground >= 0 && ground < Models.UnovaReserve.Grounds.Count
+                        && host.ArrangeSafari(Models.SafariObjects.AreaKeys.Length + ground) ? 1 : 0;
+                }
+                break;
             case Op.Safari when i.Name == "objects":
                 // RESULT 1 where the area was opened to arrange, 0 where it wasn't (no such area, or nobody to arrange it)
                 Result = host.ArrangeSafari(i.Number > 0 ? i.Number - 1 : Result) ? 1 : 0;
@@ -1610,6 +1629,30 @@ public sealed partial class ScriptRunner
             // The delve (plan 44 · SD8, SD9)
             case Op.Delve:
                 DelveCommand(i);
+                break;
+            // The loop catch (plan 44 · SD10)
+            case Op.Loop:
+                LoopCommand(i);
+                break;
+            // The cafés and the travelling folk (plan 43 · LF9)
+            case Op.Cafe:
+                CafeCommand(i);
+                break;
+            case Op.Folk:
+                FolkCommand(i);
+                break;
+            // The film desk (plan 43 · LF10): waited for, RESULT the films kept
+            case Op.Film:
+                host.Open(ScriptScreen.FilmDesk, Subject);
+                afterBusy = () => Result = host.Answer;
+                break;
+            // A Noble's fight begun (plan 23 · Z19): RESULT 1, or 0 where it can't be (no such Noble standing here)
+            case Op.Noble:
+                Result = host.Noble(i.Name) ? 1 : 0;
+                break;
+            // The neighbours (plan 43 · LF8)
+            case Op.Neighbour:
+                NeighbourCommand(i);
                 break;
             // The training hall (plan 36 · TR2)
             case Op.Train:
@@ -2386,6 +2429,17 @@ public sealed partial class ScriptRunner
         }
     }
 
+    /// <summary>
+    /// The loop catch (plan 44 · SD10): <c>loop go "&lt;task&gt;"</c> opens a try at one of the station's tasks, the script
+    /// waiting until it is left; RESULT 1 when the Pokemon was calmed, else 0.
+    /// </summary>
+    private void LoopCommand(Instruction i)
+    {
+        if (Models.LoopTasks.Get(i.Other) is not { } task) throw Wrong(i, $"there is no loop catch task '{i.Other}'");
+        host.Open(ScriptScreen.LoopCatch, Subject, task.Id);
+        afterBusy = () => Result = host.Answer;
+    }
+
     private void TourCommand(Instruction i)
     {
         var course = PhotoTourCourses.Get(i.Other);
@@ -2735,6 +2789,7 @@ public sealed partial class ScriptRunner
         ItemPocket.Berries => Text.Of("found.pocket.Berries"),
         ItemPocket.Mail => Text.Of("found.pocket.Mail"),
         ItemPocket.BattleItems => Text.Of("found.pocket.BattleItems"),
+        ItemPocket.Masks => Text.Of("found.pocket.Masks"),
         _ => Text.Of("found.pocket.Items")
     };
 
@@ -2780,6 +2835,10 @@ public sealed partial class ScriptRunner
         "BIKE" => host.Bike,
         // How many species are caught (plan 19 · K3: Oak's aides, who hand out a reward for so many)
         "CAUGHT" => host.Caught,
+        // How many Pokémon were caught from the field with a thrown ball (plan 23 · Z18: Hisui's entry trial)
+        "FIELD_CAUGHT" => host.FieldCaught,
+        // The Survey Corps' rank in Hisui, from the Pokédex's research (plan 23 · Z19: Kleavor's request waits for it)
+        "HISUI_RANK" => host.HisuiRank,
         // How many Pokédexes' diplomas are held (plan 40 · GE4: a designer counts them)
         "DIPLOMAS" => host.Pokedex?.Diplomas.Count ?? 0,
         // How many of the team lie fainted just now, and the National Pokédex numbers of the first two that are no Egg

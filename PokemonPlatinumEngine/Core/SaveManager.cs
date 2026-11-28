@@ -31,8 +31,12 @@ public sealed class SavedOpenPlace
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public bool? Mounted { get; set; }
 
-    public static SavedOpenPlace From(OpenWorld.OpenPlace place, bool mounted = false) =>
-        new() { Map = place.Map, X = place.Pos.X, Y = place.Pos.Y, Z = place.Pos.Z, Yaw = place.Yaw, Mounted = mounted ? true : null };
+    /// <summary>Whether the player rode the Rotom Bike there (rulings, "The Rotom Bike"): true, or absent on foot, so no older save differs.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Cycling { get; set; }
+
+    public static SavedOpenPlace From(OpenWorld.OpenPlace place, bool mounted = false, bool cycling = false) =>
+        new() { Map = place.Map, X = place.Pos.X, Y = place.Pos.Y, Z = place.Pos.Z, Yaw = place.Yaw, Mounted = mounted ? true : null, Cycling = cycling ? true : null };
 
     /// <summary>The place as the field takes it (a yaw out of range brought into a turn).</summary>
     public OpenWorld.OpenPlace ToPlace() => new(Map, new OpenWorld.OpenPos(X, Y, Z), Yaw);
@@ -74,8 +78,32 @@ public class SaveData
     /// </summary>
     public const int ImportedKanto = 5;
 
+    /// <summary>
+    /// The <see cref="WorldVersion"/> from which Route 10 lies between Circhester and Wyndon on the open map of Galar
+    /// (plan 33 · wave 119), and Wyndon 96 m further north than it stood: a save made in an open place north of
+    /// Circhester's wall is moved north with the city (<see cref="OpenPlaceToday"/>).
+    /// </summary>
+    public const int GalarRoute10 = 6;
+
     /// <summary>The <see cref="WorldVersion"/> of saves made today.</summary>
-    public const int CurrentWorld = ImportedKanto;
+    public const int CurrentWorld = GalarRoute10;
+
+    /// <summary>The open map of Galar, and how far north Wyndon moved and from where (<see cref="GalarRoute10"/>), in millimetres.</summary>
+    private const string GalarOpenMap = RegionDatabase.Galar;
+    private const int WyndonMoved = -96_000, WyndonFrom = -1_536_000;
+
+    /// <summary>
+    /// Where the save's player stands in an open map on today's land: <see cref="OpenPlace"/> itself, but for a save
+    /// made in Wyndon before Route 10 was laid between it and Circhester (<see cref="GalarRoute10"/>), which stands as far
+    /// north again as the city moved. Null for a save made on the grid. The save is not changed.
+    /// </summary>
+    public SavedOpenPlace? OpenPlaceToday()
+    {
+        if (OpenPlace is not { } place) return null;
+        if (WorldVersion >= GalarRoute10 || !string.Equals(place.Map, GalarOpenMap, StringComparison.OrdinalIgnoreCase) || place.Z > WyndonFrom)
+            return place;
+        return new SavedOpenPlace { Map = place.Map, X = place.X, Y = place.Y, Z = place.Z + WyndonMoved, Yaw = place.Yaw, Mounted = place.Mounted, Cycling = place.Cycling };
+    }
 
     public string PlayerName { get; set; } = "Lucas";
 
@@ -375,6 +403,10 @@ public class SaveData
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public Dictionary<string, List<Models.PlacedDecoration>>? Bedrooms { get; set; }
 
+    /// <summary>The flags taken from the neighbours and a visit under way to one of their homes (plan 43 · LF8); null while none.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Models.HomeFlagsSave? HomeFlags { get; set; }
+
     /// <summary>
     /// Fossils, the Game Corner, the Villa and Pal Park (plan 06 · R16b): the Coin Case's coins, the six Pokémon that
     /// wait in Pal Park, and four of the original's game records. Null in saves from before them.
@@ -430,6 +462,14 @@ public class SaveData
 
     /// <summary>The Trainer Card as the player designed it (plan 43 · LF1); null for a card never designed, which is today's front.</summary>
     public Models.CardDesign? CardDesign { get; set; }
+
+    /// <summary>The cards of the people beaten (plan 43 · LF2), in the order they were won; null while empty, so an older save needs nothing.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public List<Models.AlbumCard>? CardAlbum { get; set; }
+
+    /// <summary>The cafés' cards by café (plan 43 · LF9): stamps, the last stamp's day, the tenth's gift; null while empty, so an older save needs nothing.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Dictionary<string, Models.CafeCard>? CafeCards { get; set; }
 
     /// <summary>The photo book's records (plan 43 · LF4); null while empty. Its pictures are files of `photos/` beside the saves.</summary>
     public List<Models.PhotoPrint>? PhotoBook { get; set; }
@@ -1030,7 +1070,7 @@ public class SavedPokemonData
 
         foreach (var m in p.Moves)
         {
-            saved.Moves.Add(new SavedMoveData { MoveName = m.Name, CurrentPP = m.CurrentPP, PPUps = m.PPUps });
+            saved.Moves.Add(new SavedMoveData { MoveName = m.Name, CurrentPP = m.CurrentPP, PPUps = m.PPUps, Mastered = m.Mastered });
         }
         return saved;
     }
@@ -1117,6 +1157,7 @@ public class SavedPokemonData
             {
                 var move = MoveDatabase.Create(sm.MoveName);
                 move.PPUps = Math.Clamp(sm.PPUps, 0, 3);
+                move.Mastered = sm.Mastered;
                 // A move whose modern PP is fewer (a game brought over from Platinum's rules) keeps no more than its most
                 move.CurrentPP = Math.Clamp(sm.CurrentPP, 0, move.MaxPP);
                 p.Moves.Add(move);
@@ -1134,6 +1175,10 @@ public class SavedMoveData
     /// <summary>The PP Ups it has taken (plan 06 · R11); a save from before has none.</summary>
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
     public int PPUps { get; set; }
+
+    /// <summary>The move is mastered (plan 23 · Z19, Hisui's battle styles); a save from before has none.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Mastered { get; set; }
 }
 
 public class SavedItemData

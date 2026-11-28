@@ -37,6 +37,7 @@ public partial class GameEngine
     {
         if (FriendsBaseAhead() is not { Base.Layout: { } layout } friend) return false;
         flow.Records.Visiting = friend;
+        flow.HomeFlags.Visiting = null;
         var map = MapDatabase.Get(layout.Map);
         var door = map.Warps.FirstOrDefault();
         var (x, y) = door == null ? (layout.PcFrontX, layout.PcFrontY) : (door.SourceX, door.SourceY - 1);
@@ -67,18 +68,7 @@ public partial class GameEngine
             if (DecorationDatabase.Get(standing.Id) is not { } decoration) continue;
             var (w, d) = decoration.Footprint;
             if (!room.InBounds(standing.X, standing.Y) || !room.InBounds(standing.X + w - 1, standing.Y + d - 1)) continue;
-            var prop = new Prop { Type = PropType.Decoration, X = standing.X, Y = standing.Y, Width = w, Depth = d, Model = Graphics.DecorationArt.ModelPrefix + decoration.Id };
-            room.Props.Add(prop);
-            baseProps.Add(prop);
-            if (!decoration.Blocks || decoration.Placement == DecorationPlacement.Wall) continue;
-            int top = decoration.Placement == DecorationPlacement.Tall && d > 1 ? 1 : 0;
-            for (int ty = standing.Y + top; ty < standing.Y + d; ty++)
-                for (int tx = standing.X; tx < standing.X + w; tx++)
-                    if (room.InBounds(tx, ty) && !room.IsSolid(tx, ty))
-                    {
-                        room.SetSolid(tx, ty, true);
-                        baseSolid.Add((tx, ty));
-                    }
+            LayPiece(room, decoration, standing.X, standing.Y);
         }
         if (room.Warps.FirstOrDefault() is { } door)
         {

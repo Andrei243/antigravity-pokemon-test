@@ -294,6 +294,20 @@
                       "Abnormal"
                     ]
                   }
+                },
+                "seasons": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "enum": [
+                      "Spring",
+                      "Summer",
+                      "Autumn",
+                      "Winter"
+                    ]
+                  }
                 }
               },
               "required": [
@@ -502,7 +516,14 @@
                   "Hisuian",
                   "Galar",
                   "Crossroads",
-                  "Paldea"
+                  "Paldea",
+                  "Plateau",
+                  "Castle",
+                  "Wooden",
+                  "Monastery",
+                  "Capital",
+                  "Delta",
+                  "Coast"
                 ]
               },
               "storeys": {

@@ -1,6 +1,8 @@
 {
   // Exeggutor Island (plan 23 · Z7): drawn by hand, our words. A ring of sand and palms with the kahuna of Poni at its middle.
   "area": "exeggutor_island",
+  // Species of our own past level 100 (plan 03 · D15), once Alola's Hall of Fame is entered, at their own levels
+  "ours": { "land": [ ["Scrummian", 215, 219], ["Orchimantis", 213, 217] ] },
   "bgmTrack": "alola/trial",
   "trees": "Round",
   "architecture": "Islander",

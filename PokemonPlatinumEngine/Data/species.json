@@ -386605,7 +386605,13 @@
     "abilities": [
       "Overgrow"
     ],
-    "hiddenAbility": "Forest Hush"
+    "hiddenAbility": "Forest Hush",
+    "forms": [
+      {
+        "name": "Codrulynx-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10004,
@@ -387011,7 +387017,13 @@
     "abilities": [
       "Blaze"
     ],
-    "hiddenAbility": "Anvil"
+    "hiddenAbility": "Anvil",
+    "forms": [
+      {
+        "name": "Fierander-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10007,
@@ -387439,7 +387451,13 @@
     "abilities": [
       "Torrent"
     ],
-    "hiddenAbility": "Echo Pouch"
+    "hiddenAbility": "Echo Pouch",
+    "forms": [
+      {
+        "name": "Buciumbill-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10010,
@@ -387880,7 +387898,13 @@
       "Keen Eye",
       "Early Bird"
     ],
-    "hiddenAbility": "Punk Rock"
+    "hiddenAbility": "Punk Rock",
+    "forms": [
+      {
+        "name": "Privigale-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10013,
@@ -388168,7 +388192,13 @@
       "Cheek Pouch",
       "Thick Fat"
     ],
-    "hiddenAbility": "Gluttony"
+    "hiddenAbility": "Gluttony",
+    "forms": [
+      {
+        "name": "Harciogre-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10015,
@@ -388720,7 +388750,13 @@
       "Flower Veil",
       "Serene Grace"
     ],
-    "hiddenAbility": "Triage"
+    "hiddenAbility": "Triage",
+    "forms": [
+      {
+        "name": "Buburoza-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10019,
@@ -389373,7 +389409,13 @@
       "Intimidate",
       "Guard Dog"
     ],
-    "hiddenAbility": "Justified"
+    "hiddenAbility": "Justified",
+    "forms": [
+      {
+        "name": "Mioritar-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10023,
@@ -389702,7 +389744,13 @@
       "Fluffy",
       "Healer"
     ],
-    "hiddenAbility": "Fur Coat"
+    "hiddenAbility": "Fur Coat",
+    "forms": [
+      {
+        "name": "Turcanica-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10025,
@@ -390336,7 +390384,13 @@
       "Prankster",
       "Pickpocket"
     ],
-    "hiddenAbility": "Magician"
+    "hiddenAbility": "Magician",
+    "forms": [
+      {
+        "name": "Spiriduke-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10029,
@@ -390657,7 +390711,13 @@
       "Effect Spore",
       "Regenerator"
     ],
-    "hiddenAbility": "Mycelium Might"
+    "hiddenAbility": "Mycelium Might",
+    "forms": [
+      {
+        "name": "Hribarde-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10031,
@@ -394030,7 +394090,13 @@
       "Guts",
       "Thick Fat"
     ],
-    "hiddenAbility": "Unnerve"
+    "hiddenAbility": "Unnerve",
+    "forms": [
+      {
+        "name": "Ursabrun-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10055,
@@ -394321,7 +394387,13 @@
       "Intimidate",
       "Strong Jaw"
     ],
-    "hiddenAbility": "Moxie"
+    "hiddenAbility": "Moxie",
+    "forms": [
+      {
+        "name": "Lupodac-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10057,
@@ -394595,7 +394667,13 @@
       "Rock Head",
       "Sturdy"
     ],
-    "hiddenAbility": "Defiant"
+    "hiddenAbility": "Defiant",
+    "forms": [
+      {
+        "name": "Capraneagra-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10059,
@@ -395161,7 +395239,13 @@
       "Thick Fat",
       "Stamina"
     ],
-    "hiddenAbility": "Rock Head"
+    "hiddenAbility": "Rock Head",
+    "forms": [
+      {
+        "name": "Zimbrunt-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10063,
@@ -395431,7 +395515,13 @@
       "Keen Eye",
       "Sniper"
     ],
-    "hiddenAbility": "Defiant"
+    "hiddenAbility": "Defiant",
+    "forms": [
+      {
+        "name": "Acviltor-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10065,
@@ -404520,7 +404610,13 @@
       "Stamina",
       "Sturdy"
     ],
-    "hiddenAbility": "Own Tempo"
+    "hiddenAbility": "Own Tempo",
+    "forms": [
+      {
+        "name": "Hutulmare-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10129,
@@ -406115,7 +406211,13 @@
       "Infiltrator",
       "Punk Rock"
     ],
-    "hiddenAbility": "Frisk"
+    "hiddenAbility": "Frisk",
+    "forms": [
+      {
+        "name": "Liliacon-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10141,
@@ -406702,7 +406804,13 @@
       "Solid Rock",
       "Regenerator"
     ],
-    "hiddenAbility": "Grass Pelt"
+    "hiddenAbility": "Grass Pelt",
+    "forms": [
+      {
+        "name": "Hategant-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10145,
@@ -411444,7 +411552,13 @@
       "Cursed Body",
       "Pressure"
     ],
-    "hiddenAbility": "Infiltrator"
+    "hiddenAbility": "Infiltrator",
+    "forms": [
+      {
+        "name": "Strigoion-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10176,
@@ -411756,7 +411870,13 @@
       "Flower Veil",
       "Natural Cure"
     ],
-    "hiddenAbility": "Dancer"
+    "hiddenAbility": "Dancer",
+    "forms": [
+      {
+        "name": "Sanziana-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10178,
@@ -412077,7 +412197,13 @@
       "Flame Body",
       "Flash Fire"
     ],
-    "hiddenAbility": "Gale Wings"
+    "hiddenAbility": "Gale Wings",
+    "forms": [
+      {
+        "name": "Zburator-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10180,
@@ -412553,7 +412679,13 @@
       "Inner Focus",
       "Hydration"
     ],
-    "hiddenAbility": "Multiscale"
+    "hiddenAbility": "Multiscale",
+    "forms": [
+      {
+        "name": "Stimalaur-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10183,
@@ -414736,7 +414868,13 @@
       "Wind Rider",
       "Punk Rock"
     ],
-    "hiddenAbility": "Natural Cure"
+    "hiddenAbility": "Natural Cure",
+    "forms": [
+      {
+        "name": "Nailar-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10197,
@@ -416088,7 +416226,13 @@
       "Snow Cloak",
       "Thick Fat"
     ],
-    "hiddenAbility": "Snow Warning"
+    "hiddenAbility": "Snow Warning",
+    "forms": [
+      {
+        "name": "Babadochia-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10207,
@@ -420618,6 +420762,12 @@
     ],
     "abilities": [
       "Noonday"
+    ],
+    "forms": [
+      {
+        "name": "Solzmeu-Tale",
+        "kind": "Tale"
+      }
     ]
   },
   {
@@ -420762,6 +420912,12 @@
     ],
     "abilities": [
       "Eclipse"
+    ],
+    "forms": [
+      {
+        "name": "Lunacolac-Tale",
+        "kind": "Tale"
+      }
     ]
   },
   {
@@ -420896,6 +421052,12 @@
     ],
     "abilities": [
       "Three Heads"
+    ],
+    "forms": [
+      {
+        "name": "Furtunaur-Tale",
+        "kind": "Tale"
+      }
     ]
   },
   {
@@ -421028,6 +421190,12 @@
     ],
     "abilities": [
       "War Cry"
+    ],
+    "forms": [
+      {
+        "name": "Stindrac-Tale",
+        "kind": "Tale"
+      }
     ]
   },
   {
@@ -421154,6 +421322,12 @@
     ],
     "abilities": [
       "Dancer"
+    ],
+    "forms": [
+      {
+        "name": "Ielele-Tale",
+        "kind": "Tale"
+      }
     ]
   },
   {
@@ -421298,6 +421472,12 @@
     ],
     "abilities": [
       "Natural Cure"
+    ],
+    "forms": [
+      {
+        "name": "Mumapadura-Tale",
+        "kind": "Tale"
+      }
     ]
   },
   {
@@ -421430,6 +421610,12 @@
     ],
     "abilities": [
       "Healer"
+    ],
+    "forms": [
+      {
+        "name": "Maiastra-Tale",
+        "kind": "Tale"
+      }
     ]
   },
   {
@@ -422026,6 +422212,12 @@
     ],
     "abilities": [
       "Flame Body"
+    ],
+    "forms": [
+      {
+        "name": "Nazdravan-Tale",
+        "kind": "Tale"
+      }
     ]
   }
 ]

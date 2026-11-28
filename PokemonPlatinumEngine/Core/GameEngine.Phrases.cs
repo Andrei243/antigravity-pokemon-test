@@ -21,7 +21,8 @@ public partial class GameEngine
         var moves = flow.Party.Members.Where(p => !p.IsEgg)
             .SelectMany(p => p.Moves)
             .Select(m => m.Data.Name);
-        return new PhraseGroups(seen, moves);
+        // The Roadside Sayings the travelling word-collector has taught (plan 43 · LF9)
+        return new PhraseGroups(seen, moves, Models.TravellingFolk.Taught(flow.Story.Var(Models.TravellingFolk.TaughtVar)));
     }
 
     /// <summary>The picker, open on the phrase kept under <paramref name="name"/>; the script waits on it.</summary>
@@ -39,6 +40,13 @@ public partial class GameEngine
         {
             flow.PhrasesReturn = GameState.Overworld;
             CloseGreetingPicker();
+            return;
+        }
+        // A film's caption (plan 43 · LF10): kept in the film alone, never the story, whose last phrase the folk chat with
+        if (flow.PhrasesReturn == GameState.FilmDesk)
+        {
+            flow.PhrasesReturn = GameState.Overworld;
+            CloseCaptionPicker();
             return;
         }
         if (flow.PhraseScreen.Outcome is IReadOnlyList<string> phrase && PhraseGroups.IsWhole(phrase))

@@ -23,7 +23,7 @@ internal sealed class BuildingTargets
 /// whose ridge runs east–west, a hip roof, or a flat roof behind a parapet), an entrance block, chimney, doorsteps
 /// and rooftop equipment. Measured in texels from the north-west corner of the footprint. No GPU calls.
 /// </summary>
-internal static class BuildingModels
+internal static partial class BuildingModels
 {
     private const int Eave = 8, BackEave = 4, Fascia = 3;
 
@@ -82,7 +82,7 @@ internal static class BuildingModels
         int eave = s.DeepEaves ? Eave * 2 : Eave;
 
         float half = depth / 2f;
-        var pitch = Pitch.For(half + eave, kit.VS, s.Steep ? SteepDeg : PitchDeg);
+        var pitch = Pitch.For(half + eave, kit.VS, s.PitchDegrees ?? (s.Steep ? SteepDeg : PitchDeg));
         float ridgeY = s.Roof == RoofShape.Gable ? h + pitch.Drop(half, kit.VS) : h - pitch.Drop(eave, kit.VS) + pitch.RiseRows;
         int gable = s.Roof == RoofShape.Gable ? (int)MathF.Ceiling(ridgeY - h) : 0;
 
@@ -333,12 +333,16 @@ internal static class BuildingModels
     /// </summary>
     private static void Turrets(KitBuilder kit, BuildingStyle s, BuildingTargets targets, string id, int x0, int x1, int zF, int h)
     {
-        var body = s with { Window = WindowKind.Slit, Band = false };
-        foreach (float tx in new[] { x0 - 4f, x1 + 4f - TurretSize })
+        var body = s with { Window = WindowKind.Slit, Band = false, StackedWindows = true };
+        // Carpathia's castle (plan 46 · CP17) has towers of its own size: wider, standing well over its steep roof's eaves
+        bool castle = s.Wall == WallKind.Render;
+        int size = castle ? CastleTowerSize : TurretSize, rise = castle ? CastleTowerRise : TurretRise, cap = castle ? CastleTowerCap : TurretCap;
+        if (!castle) body = body with { StackedWindows = false };
+        foreach (float tx in new[] { x0 - 4f, x1 + 4f - size })
         {
-            float z0 = zF - TurretSize + 6, top = h + TurretRise;
-            Stage(kit, body, $"{id}.turret", tx, tx + TurretSize, z0, z0 + TurretSize, 0, top);
-            Cap(kit, targets.RoofTiles(s.Accent), tx + TurretSize / 2f, z0 + TurretSize / 2f, TurretSize + 6, TurretSize + 6, top, TurretCap);
+            float z0 = zF - size + 6, top = h + rise;
+            Stage(kit, body, $"{id}.turret", tx, tx + size, z0, z0 + size, 0, top);
+            Cap(kit, targets.RoofTiles(s.Accent), tx + size / 2f, z0 + size / 2f, size + 6, size + 6, top, cap);
         }
     }
 
@@ -540,6 +544,10 @@ internal static class BuildingModels
         if (s.Gear.HasFlag(RoofGear.Spire))
             kit.Sprite(kit.Face("spire", 16, 44, BuildingArt.PaintSpire), cx, zMid + 1, ridgeY - 3);
         if (s.Gear.HasFlag(RoofGear.Solar)) SolarPanel(kit, cx, eaveY, zF + Eave, ridgeY, zMid, southN);
+        // Carpathia's (plan 46 · CP17): the plateau's roofs' eyes, the wooden church's belfry and needle spire
+        if (s.Gear.HasFlag(RoofGear.Eyes))
+            RoofEyes(kit, s, rx0, rx1, p, (eaveY, zF + Eave), (backY, zB - BackEave), ridgeY, zMid, half, Eave, southN, northN, allSides);
+        if (s.Gear.HasFlag(RoofGear.Needle)) Belfry(kit, s, targets, x0, zMid, h, ridgeY);
     }
 
     /// <summary>A solar panel lying on a roof's south slope, a third of the way up it.</summary>
@@ -595,6 +603,8 @@ internal static class BuildingModels
         kit.Box(rx0, rx1, rz0, rz1, eaveY - Fascia, eaveY, south: front, west: flank, east: flank, north: allSides ? front : null);
         if (s.Gear.HasFlag(RoofGear.Solar) && ex1 - ex0 >= 40)
             SolarPanel(kit, cx, eaveY, rz1, ridgeY, zMid, Vector3.Normalize(new Vector3(0, p.Run, rise)));
+        // The painted church's drum tower on the middle of its ridge (plan 46 · CP17)
+        if (s.Gear.HasFlag(RoofGear.Drum)) DrumTower(kit, s, targets, cx, zMid, h, ridgeY);
     }
 
     private static void RidgeCap(KitBuilder kit, BuildingStyle s, float x0, float x1, float z, float y)

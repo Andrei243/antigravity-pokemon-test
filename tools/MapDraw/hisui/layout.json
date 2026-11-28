@@ -12,10 +12,42 @@
   "region": "Hisui",
   "width": 3,
   "height": 3,
+  // On Hisui's map (townmap.json's islands) the village lies south of the Obsidian Fieldlands, the Crimson Mirelands east of both
+  "island": "0,3",
   "pieces": [
     { "file": "open_sea.txt", "x": 0, "z": 82 },
     { "file": "jubilife_village.txt", "x": 16, "z": 8 },
     { "file": "prelude_beach.txt", "x": 28, "z": 64 }
+  ],
+  // The Obsidian Fieldlands (plan 23 · Z18), the first of the open areas, a map of its own north of the front gate,
+  // three chunks by three: the base camp fenced round in the south, where the gate's guards put the player down, the
+  // meadows of tall grass, the river crossed by a bridge on the path north, the pond in the west and the rocks of the
+  // north-east. Its Pokémon stand in sight and a ball may be thrown at them (the overlay's wildVisible and fieldCatch);
+  // the camp is an area of its own where none stands
+  "maps": [
+    {
+      "matrix": 1, "area": "obsidian_fieldlands", "width": 3, "height": 3, "fill": "T", "island": "0,0",
+      "pieces": [ { "file": "obsidian_fieldlands.txt", "x": 0, "z": 0 } ],
+      "areas": [
+        { "key": "obsidian_base_camp", "x": 36, "z": 76, "width": 24, "depth": 16 },
+        // The Grandtree Arena (plan 23 · Z19): the clearing in the north-west where the frenzied Noble Kleavor waits and
+        // its warden keeps watch, an area of its own with no wild Pokémon in sight
+        { "key": "obsidian_grandtree", "x": 5, "z": 4, "width": 27, "depth": 7 },
+        { "key": "obsidian_fieldlands", "x": 0, "z": 0, "width": 96, "depth": 96 }
+      ]
+    },
+    // The Crimson Mirelands (plan 23 · Z18, second part), matrix 2, three chunks by three, reached by the front gate's
+    // guards and the camps' wardens once the player is of the Survey Corps: the Mirelands Camp fenced in the south as the
+    // Fieldlands' is, the marsh's mud flats in their long grass, the lake in the north-east and its pools, the paths north
+    // and across. Its Pokémon stand in sight and a ball may be thrown at them, as in the Fieldlands
+    {
+      "matrix": 2, "area": "crimson_mirelands", "width": 3, "height": 3, "fill": "T", "island": "3,1",
+      "pieces": [ { "file": "crimson_mirelands.txt", "x": 0, "z": 0 } ],
+      "areas": [
+        { "key": "crimson_base_camp", "x": 36, "z": 76, "width": 24, "depth": 16 },
+        { "key": "crimson_mirelands", "x": 0, "z": 0, "width": 96, "depth": 96 }
+      ]
+    }
   ],
   "areas": [
     { "key": "jubilife_village", "x": 0, "z": 0, "width": 96, "depth": 64 },

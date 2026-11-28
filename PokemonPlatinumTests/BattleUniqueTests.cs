@@ -23,7 +23,7 @@ namespace PokemonPlatinumTests;
 /// Chatot     136   70   50   97   47   96   Normal / Flying
 /// </code>
 /// </summary>
-public class BattleUniqueTests
+public partial class BattleUniqueTests
 {
     private static List<MoveShown> Shown(BattleCore core) => core.Log.OfType<Said>().SelectMany(s => s.Shows).OfType<MoveShown>().ToList();
 

@@ -183,6 +183,21 @@ public sealed class VoiceKantoTests : IDisposable
         "script:TrainerTowerLobby.", "script:TrainerTowerRoof.", "script:celadon_city_restaurant.MealStand",
         // Lockwork's cell at Vermilion's harbour (plan 44 · SD3: its agents, its doorman and its admin, in battle too)
         "script:vermilion_city.Lockwork", "script:LockworkCellKanto.", "battle:lockwork_kanto_",
+        // The café counter in Celadon's restaurant (plan 43 · LF9), in the waitress's voice
+        "script:celadon_city_restaurant.Barista",
+        // The link rooms' games offered on Two Island (plan 42 · PS9): the man's lines after his first two, which keep their takes
+        "script:two_island_joyful_game_corner.InfoMan#3.",
+        "script:two_island_joyful_game_corner.InfoMan#4.",
+        "script:two_island_joyful_game_corner.InfoMan#5.",
+        "script:two_island_joyful_game_corner.InfoMan#6.",
+        "script:two_island_joyful_game_corner.InfoMan#7.",
+        "script:two_island_joyful_game_corner.InfoMan#8.",
+        "script:two_island_joyful_game_corner.InfoMan#9.",
+        "script:two_island_joyful_game_corner.InfoMan#10.",
+        "script:two_island_joyful_game_corner.InfoMan#11.",
+        "script:two_island_joyful_game_corner.InfoMan#12.",
+        "script:two_island_joyful_game_corner.InfoMan#13.",
+        "script:two_island_joyful_game_corner.InfoMan#14.",
     };
 
     [Fact]

@@ -1,0 +1,26 @@
+{
+  // Plan 33 · wave 119: the last two parts of the Wild Area's northern half, in the mass west of Route 5 and south of
+  // the Dusty Bowl and the Stony Wilderness, open to them along its whole north side: Bridge Field in the west, its
+  // stream running south to a pool and crossed by a bank of earth left standing in it (the bridge the field is named
+  // for), and the Giant's Mirror in the east, a floor of bare stone with a sheet of still water over its middle that
+  // the sky stands in, ringed by standing stones (carve/wild_area_north.json). Route 5's west bank is left between them
+  // and the route. Our own land at about half the original's distances; read after wild_area_north_route7.json
+  "brushes": [
+    { "kind": "plateau", "name": "Bridge Field and the Giant's Mirror", "polygon": [[-150, -1068], [-50, -1068], [-50, -966], [-150, -966]], "height": 26, "falloff": 3 },
+    // Bridge Field's stream, south from the Dusty Bowl's side to its pool, deeper than a walker wades
+    { "kind": "channel", "name": "Bridge Field's stream", "points": [[-112, -1062], [-114, -1040], [-111, -1022], [-110, -1004], [-112, -990]], "width": 8, "depth": 2.4 },
+    { "kind": "crater", "name": "Bridge Field's pool", "at": [-112, -984], "radius": 13, "depth": 2.6, "rim": 0.2 },
+    // The bridge: a bank of the field's own earth across the stream, walked over dry
+    { "kind": "plateau", "name": "the bridge over Bridge Field's stream", "polygon": [[-120, -1025], [-102, -1025], [-102, -1019], [-120, -1019]], "height": 26, "falloff": 1 },
+    { "kind": "dome", "name": "a down west of the stream", "at": [-136, -1006], "radius": 10, "rise": 1.6 },
+    // The Giant's Mirror's floor, a shallow dish of stone under its sheet of water, whose edge the dish's rim hides
+    { "kind": "plateau", "name": "the Giant's Mirror", "polygon": [[-60, -1022], [-63, -1031], [-70, -1036], [-78, -1036], [-85, -1031], [-88, -1022], [-85, -1013], [-78, -1008], [-70, -1008], [-63, -1013]], "height": 25.2, "falloff": 3 }
+  ],
+  "paint": [
+    // The Mirror's stone floor and the ground round it; Bridge Field's long grass either side of the stream
+    { "cover": "Rock", "polygon": [[-94, -1042], [-54, -1042], [-54, -1002], [-94, -1002]] },
+    { "cover": "GrassDeep", "polygon": [[-148, -1060], [-120, -1060], [-120, -1030], [-148, -1030]] },
+    { "cover": "GrassDeep", "polygon": [[-104, -1062], [-90, -1062], [-90, -1000], [-104, -1000]] },
+    { "cover": "GrassLight", "polygon": [[-148, -1000], [-128, -1000], [-128, -970], [-148, -970]] }
+  ]
+}

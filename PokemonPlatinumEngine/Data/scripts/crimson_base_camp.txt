@@ -1,0 +1,62 @@
+# The Mirelands Camp in the Crimson Mirelands, Hisui (plan 23 · Z18, second part). The lines are our own, on Legends:
+# Arceus's beats as they are publicly described (docs/mechanics/rulings.md, "Catching from the field"): no script of the
+# original is read. The Mirelands are opened by the professor's word at the Fieldlands Camp (FLAG_HISUI_MIRELANDS_OPEN,
+# obsidian_base_camp.txt) and come to through the front gate's guards; the first arrival here sets
+# FLAG_HISUI_CAMP_CRIMSON, the camp reached, after which either camp's warden takes the player to the other.
+#
+# The people: warden (to the village or the Fieldlands Camp), keeper (a rest and the pastures) and scout, always.
+
+
+# The first time the player is put down here: the scout welcomes them to the second camp
+script OnEnter
+  if flag FLAG_HISUI_CAMP_CRIMSON end
+  scene "The Mirelands Camp"
+  walk player up 3
+  face scout player
+  speaker "Survey Corps Scout"
+  say "You made it! Welcome to the Mirelands Camp, the Survey Corps' second home away from home."
+  say "Mind the mud out there: it slows you to a walk, and the Pokémon of the marsh don't mind that one bit."
+  say "The camp's warden can take you back to the village, or across to the Fieldlands Camp, whenever you like."
+  setflag FLAG_HISUI_CAMP_CRIMSON
+  objective hisuiExplore
+  endscene
+  end
+
+
+# The scout: the marsh's word, and its alphas
+script Scout
+  speaker "Survey Corps Scout"
+  say "Some of the Pokémon out there are huge, with eyes that glow red. Alphas! Throw from behind, and from as far off as your ball will carry."
+  end
+
+
+# The camp's warden: back to the village, or across to the Fieldlands Camp (the camps reached, a row each)
+script Warden
+  speaker "Camp Warden"
+  choose "Where to, Survey Corps?" "Jubilife Village" "The Fieldlands Camp" "Stay here"
+  if result == 2 goto Stay
+  if result == 1 goto ToFieldlands
+  fade out
+  warp "JubilifeVillage" 47 11 down
+  fade in
+  end
+label ToFieldlands
+  fade out
+  warp "ObsidianFieldlands" 47 88 up
+  fade in
+  end
+label Stay
+  say "The mud's deep in places. Keep to the paths if you can."
+  end
+
+
+# The camp keeper: a rest by the fire, and the pastures' word for the Pokémon the player can't carry
+script Keeper
+  speaker "Camp Keeper"
+  say "Sit by the fire and dry off. Nobody leaves the Mirelands without mud to their knees."
+  fade out 0.6
+  heal
+  fade in
+  say "There, rested and dry. Any Pokémon you can't carry, I'll send back to the pastures for you."
+  pc
+  end

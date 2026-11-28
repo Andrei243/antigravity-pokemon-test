@@ -37,6 +37,18 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     public void PutInBox(Pokemon pokemon) => Box.Add(pokemon);
     public int SeenInSinnoh { get; set; }
     public int Caught { get; set; }
+    public int FieldCaught { get; set; }
+
+    /// <summary>The Survey Corps' rank in Hisui (plan 23 · Z19, <c>HISUI_RANK</c>); a test sets it.</summary>
+    public int HisuiRank { get; set; } = 1;
+
+    /// <summary>The Nobles' fights begun (plan 23 · Z19), by species, in order; a host with no field plays none.</summary>
+    public List<string> NobleFights { get; } = new();
+    public bool Noble(string species)
+    {
+        NobleFights.Add(species);
+        return true;
+    }
 
     /// <summary>The player's Pokédex a test hands over, for the charms it has earned (plan 40 · GE5); none unless set, where nothing is due.</summary>
     public Pokedex? Pokedex { get; set; }
@@ -85,6 +97,10 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     public int RidePlace { get; set; } = 1;
     /// <summary>The species that would carry the player in a riding race (null for none), and what a race's screen ends with is <see cref="RidePlace"/> and <see cref="RideScore"/>.</summary>
     public string? RaceMount { get; set; } = "Rhyhorn";
+
+    /// <summary>Who skips in a link room (plan 42 · PS9), and the turns a run of the skipping game came to.</summary>
+    public string? RopeJumper { get; set; } = "Pikachu";
+    public int RopeTurns { get; set; } = 20;
     public int RideScore { get; set; } = 6000;
     public GiftFacts GiftFacts { get; set; } = new();
 
@@ -244,6 +260,13 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     public Models.Delve.DelveRecord? DelveRecord { get; set; } = new();
     public uint DelveSeed { get; set; } = 1;
 
+    /// <summary>
+    /// The loop catch (plan 44 · SD10): a try is played at once by the autopilot on <see cref="LoopSeed"/>, unless
+    /// <see cref="LoopSlips"/> has the player give it up.
+    /// </summary>
+    public uint LoopSeed { get; set; } = 1;
+    public bool LoopSlips { get; set; }
+
     /// <summary>The runs played, the last last (a test's eye on what a run did).</summary>
     public List<Models.Delve.DelveRun> DelveRuns { get; } = new();
 
@@ -393,6 +416,12 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     /// </summary>
     public Models.Pastimes Pastimes { get; } = new();
     public Models.VillaRecords VillaRecords { get; set; }
+
+    /// <summary>The cafés' cards (plan 43 · LF9), and what the storyteller tells from, as a test sets it.</summary>
+    public Models.CafeCards? CafeCards { get; } = new();
+    /// <summary>What a shift of orders ends with here (plan 42 · PS10): its tips, or −1 for one left.</summary>
+    public int CafeShiftTips { get; set; } = 400;
+    public Models.TaleFacts TaleFacts { get; set; } = Models.TaleFacts.None;
 
     public int? SlotsLeave { get; set; }
 
@@ -1012,6 +1041,9 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     /// <summary>The phrase a test gives unless it says otherwise: two of our own words.</summary>
     public static IReadOnlyList<string> DefaultPhrase => new[] { "feelings:happy", "small:together" };
 
+    /// <summary>The films a visit to the film desk keeps, as a test says (plan 43 · LF10).</summary>
+    public int FilmsKept { get; set; }
+
     public void Open(ScriptScreen screen, NPC? subject, string? counter = null)
     {
         Shown("open a screen");
@@ -1028,6 +1060,8 @@ public sealed partial class HeadlessScriptHost : IScriptHost
         Answer = 0;
         // The team's Pokémon a script asks to have chosen: the one the test says (none, 255, to back out)
         if (screen == ScriptScreen.ChoosePokemon) Answer = PokemonChoice;
+        // The film desk (plan 43 · LF10): as many films kept as the test says
+        if (screen == ScriptScreen.FilmDesk) Answer = FilmsKept;
         // A panel of the Ruins of Alph: put together, unless the test says it was left (plan 20 · J5)
         if (screen == ScriptScreen.AlphPuzzle) Answer = PuzzleSolved ? 1 : 0;
         // A map on a wall (plan 08 · P8): it opens where the region has one, unless the test says it has none
@@ -1036,6 +1070,8 @@ public sealed partial class HeadlessScriptHost : IScriptHost
         if (screen == ScriptScreen.GiftBox) Answer = GiftChoice;
         // The theatre (plan 42 · PS1, PS2): a dressing kept, a show ended in the place the test says, its fan set waiting
         if (screen == ScriptScreen.DressingRoom) Answer = DressingAnswer;
+        // A shift of orders (plan 42 · PS10): worked to the tips the test says, or left (-1)
+        if (screen == ScriptScreen.CafeOrders) Answer = CafeShiftTips;
         // A course of trick surfing (plan 42 · PS7): ridden to the place the test says, recorded and paid as the game does
         if (screen == ScriptScreen.Ride)
         {
@@ -1045,6 +1081,8 @@ public sealed partial class HeadlessScriptHost : IScriptHost
             else if (RidePlace > 0 && Rides != null && (counter ?? "").StartsWith(Models.Rides.RaceTracks.Prefix, StringComparison.Ordinal)
                 && Models.Rides.RaceTracks.Get((counter ?? "").Substring(Models.Rides.RaceTracks.Prefix.Length)) is { } raceTrack)
                 Frontier.GivePoints(Rides.RecordRace(raceTrack, RideScore, RidePlace).Paid);
+            else if (RidePlace > 0 && Rides != null && Models.LinkRooms.LinkGames.TryRead(counter ?? "", out var linkGame, out _))
+                Rides.RecordLink(linkGame, RideScore, 1, RopeTurns);
         }
         if (screen == ScriptScreen.StageShow)
         {
@@ -1127,6 +1165,12 @@ public sealed partial class HeadlessScriptHost : IScriptHost
             TourAutopilot.Play(ride);
             Answer = PhotoTour.Take(ride);
             Log[^1] = $"open {screen} {course.Id} {Answer}";
+        }
+        // A try of the loop catch (plan 44 · SD10)
+        if (screen == ScriptScreen.LoopCatch && Models.LoopTasks.Get(counter) is { } loop)
+        {
+            Answer = !LoopSlips && Models.LoopAutopilot.Play(new Models.LoopCatch(loop, LoopSeed)) == Models.LoopOutcome.Calmed ? 1 : 0;
+            Log[^1] = $"open {screen} {loop.Id} {Answer}";
         }
         // A run down a hollow (plan 44 · SD8, SD9): played at once by the plain policy and settled at the camp
         if (screen == ScriptScreen.Delve && Models.Delve.DelveHollows.Get(counter) is { } hollow && DelveRecord != null)
@@ -1427,9 +1471,9 @@ public sealed partial class HeadlessScriptHost : IScriptHost
 
     public bool ArrangeSafari(int area)
     {
-        if (area < 0 || area >= Models.SafariObjects.AreaKeys.Length) return false;
+        if (area < 0 || area >= Models.SafariObjects.Arrangeable.Count) return false;
         Arranged.Add(area);
-        Log.Add($"safari objects {Models.SafariObjects.AreaKeys[area]}");
+        Log.Add($"safari objects {Models.SafariObjects.Arrangeable[area]}");
         return true;
     }
 
@@ -1790,6 +1834,17 @@ public sealed partial class HeadlessScriptHost : IScriptHost
         Outcome = Fight?.Invoke(null) ?? BattleOutcome.Won;
         Log.Add($"frontierbattle {string.Join(" and ", foes.Select(f => f.Id))}{(partner != null ? $" with {partner.Id}" : "")} {Outcome}");
     }
+
+    // ------------------------------------------------------------------ the neighbours (plan 43 · LF8)
+
+    /// <summary>The neighbours by the person who stands for them, as a test lays them out.</summary>
+    public Dictionary<NPC, Models.Neighbour> NeighbourPeople { get; } = new();
+
+    public Models.Neighbour? NeighbourOf(NPC? person) => person != null && NeighbourPeople.TryGetValue(person, out var n) ? n : null;
+
+    public Models.HomeFlagsState? HomeFlags { get; } = new();
+
+    public void NeighbourFlagTaken() => Log.Add("neighbour flag taken");
 
     // ------------------------------------------------------------------ the friends' hall (plan 13 · V23)
 

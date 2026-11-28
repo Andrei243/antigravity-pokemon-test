@@ -87,10 +87,18 @@ public partial class GameEngine
         // and with a sandwich's Type and Encounter Powers on the spawner's draws (plan 34 · PD7)
         field.Wild.Favoured = OpenWildField.FavouredBy(flow.Powers);
         field.Wild.MoreStanding = OpenWildField.MoreStandingBy(flow.Powers);
+        // and with the rows of our own species once the region's slots of ours are open (plan 03 · D15, plan 34 · PD9)
+        field.Wild.OursOpen = Overworld.OursSlots.Open(Here, flow.Story);
+        // and in the season where the region has seasons (plan 46 · CP16): its rows by season, and its land's covers
+        // (the ground a battle is fought on) read as the season has them; null everywhere else
+        var seasonHere = SeasonOnOpen(field.Map);
+        field.Wild.Season = seasonHere;
+        if (field.Map.Land is { } seasonalLand) seasonalLand.Season = seasonHere;
         if (ScriptRunning)
         {
-            // A script that begins takes the player off the mount (plan 30 · FM12)
+            // A script that begins takes the player off the mount (plan 30 · FM12), and off the bike
             GetOffTheMount();
+            GetOffTheBike();
             field.PeopleMayWander = false;
             field.WildMayAct = false;
             UpdateScript(dt);
@@ -109,10 +117,16 @@ public partial class GameEngine
         // A on someone speaks to them; ridden, A with nobody to speak to is the mount's button (plan 30 · FM12)
         bool pressed = InputManager.IsActionPressed(GameAction.Confirm);
         if (pressed && TalkInTheOpen(field)) return;
-        if (InputManager.IsActionPressed(GameAction.Mount)) ToggleMount();
+        // (the same key gets on the Rotom Bike where the movement in force lists it, rulings, "The Rotom Bike")
+        if (InputManager.IsActionPressed(GameAction.Mount))
+        {
+            if (MovementHere.Offers(RegionMode.RotomBike)) ToggleBike();
+            else ToggleMount();
+        }
         // Let's Go: the lead sent at the wild Pokémon nearest, or a raid's crew (plan 34 · PD5); a real battle met instead ends the frame
         if (InputManager.IsActionPressed(GameAction.LetsGo) && LetsGo(field)) return;
         KeepTheMountsPowers(field);
+        KeepTheBike(field);
         // What the story grants the walker (plan 33 · GL5: Galar's bike fitted for the water), derived every frame
         field.Grants = OpenGrants.Of(flow.Story);
         var stick = InputManager.GetStick();
@@ -126,6 +140,8 @@ public partial class GameEngine
             jump = false;
             return tick;
         }, f => RaidTick(f) || CrossTheVolumes(f) || LookForOpenTrainers(f) || starRaid == null && MeetOpenWild(f));
+        // The bike takes a walker over the water at its edge, and off again on the far shore
+        TakeTheBikeOverTheWater(field);
         // The area the player stands in now (plan 34 · PD3's second session): its song and its first arrival
         ComeToTheOpenArea(field);
         // A Let's Go's show played out is let go (plan 34 · PD5)
@@ -171,13 +187,17 @@ public partial class GameEngine
         openAreaKey = null;
         // A raid and a Let's Go are never saved (plan 34 · PD5)
         ForgetTheLetsGo();
-        if (save.OpenPlace is not { } saved) return;
+        // Where it stood on today's land (a save made in Wyndon before Route 10 moved the city north: SaveData.GalarRoute10)
+        if (save.OpenPlaceToday() is not { } saved) return;
         var place = saved.ToPlace();
         if (OpenMapNamed(place.Map) is { } map)
         {
             flow.Open = new OpenField(map, place.Pos, place.Yaw);
             // Saved riding, and where the mount may be ridden: wakes riding (plan 30 · FM12); anywhere else on foot
             if (saved.Mounted == true && MayWakeMounted()) flow.Open.Player.Body.Mount();
+            // and saved on the bike, where it may be ridden: wakes on it (rulings, "The Rotom Bike")
+            else if (saved.Cycling == true && MayWakeCycling()) flow.Open.Player.Body.GetOnTheBike();
+            bikeForTheWater = bikeOnTheWater = false;
             openCrossings.Settle(map, place.Pos);
             openWalk = null;
             BeginTheOpenPeople(flow.Open);

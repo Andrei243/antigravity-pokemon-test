@@ -1,19 +1,21 @@
 {
-  // Plan 33 · GL6: Wyndon, the capital at Galar's north end, three rows north of the land GL5 built, behind the mass
-  // (a wall of it between Circhester's and Route 9's floor and the city's), and come to by train from Hammerlocke's
-  // station: Route 10's snowy way north from Circhester is not built (docs/mechanics/rulings.md, "Wyndon, the Champion
-  // Cup and the Darkest Day"), which keeps the bake to three rows of ten chunks. One floor at the land's 26 m: the
-  // station square in the south-west, the avenue east past the Pokémon Center to the hotel, the stadium in the middle
-  // of the north side and Rose Tower east of it. Our own city at about half the original's distances; read after
-  // wild_area_north_route7.json (its name sorts after)
+  // Plan 33 · GL6: Wyndon, the capital at Galar's north end, behind the mass, come to by train from Hammerlocke's station
+  // and, since wave 119, up Route 10 from its station (terrain/wyndon_route10.json, three rows nearer Circhester: the
+  // city stood in them before and was moved north by 96 m, docs/mechanics/rulings.md, "Route 10"). One floor at the
+  // land's 26 m: the station square in the south-west, the avenue east past the Pokémon Center to the hotel, the stadium
+  // in the middle of the north side and Rose Tower east of it, and the south gate onto Route 10 between the station and
+  // the houses (cut through the mass in wyndon_route10.json). Our own city at about half the original's distances; read after wild_area_north_route7.json (its name
+  // sorts after)
   "brushes": [
-    { "kind": "plateau", "name": "the mass north of Circhester and Route 9", "polygon": [[-160, -1632], [160, -1632], [160, -1536], [-160, -1536]], "height": 40, "falloff": 0 },
-    { "kind": "plateau", "name": "Wyndon", "polygon": [[-150, -1626], [150, -1626], [150, -1544], [-150, -1544]], "height": 26, "falloff": 3 }
+    { "kind": "plateau", "name": "the mass round Wyndon", "polygon": [[-160, -1728], [160, -1728], [160, -1632], [-160, -1632]], "height": 40, "falloff": 0 },
+    { "kind": "plateau", "name": "Wyndon", "polygon": [[-150, -1722], [150, -1722], [150, -1640], [-150, -1640]], "height": 26, "falloff": 3 }
   ],
   "paint": [
     // The avenue's and the square's stone; the city's lawns are the floor's own grass
-    { "cover": "Rock", "polygon": [[-148, -1574], [148, -1574], [148, -1560], [-148, -1560]] },
-    { "cover": "Rock", "polygon": [[-36, -1590], [36, -1590], [36, -1574], [-36, -1574]] },
-    { "cover": "Rock", "polygon": [[84, -1592], [106, -1592], [106, -1574], [84, -1574]] }
+    { "cover": "Rock", "polygon": [[-148, -1670], [148, -1670], [148, -1656], [-148, -1656]] },
+    { "cover": "Rock", "polygon": [[-36, -1686], [36, -1686], [36, -1670], [-36, -1670]] },
+    { "cover": "Rock", "polygon": [[84, -1688], [106, -1688], [106, -1670], [84, -1670]] },
+    // The gate's way in, swept of snow
+    { "cover": "Rock", "polygon": [[-98, -1656], [-86, -1656], [-86, -1638], [-98, -1638]] }
   ]
 }

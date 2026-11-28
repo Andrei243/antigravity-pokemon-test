@@ -332,7 +332,8 @@ public partial class BattleEngine
         // A link battle's screen shows the client's own Pokémon and the foe's stand-ins as they are: they are the
         // view's, and the stage below holds copies it never touches (plan 28 · I3)
         if (linked != null)
-            foreach (var p in setup.PlayerParty.Members.Concat(setup.Trainers.SelectMany(t => t.Party.Members))) mirror.Know(p);
+            foreach (var p in setup.PlayerParty.Members.Concat(setup.Trainers.SelectMany(t => t.Party.Members))
+                .Concat(setup.Partner?.Party.Members ?? Enumerable.Empty<Pokemon>())) mirror.Know(p);
         PlayerParty = setup.PlayerParty;
         PlayerInventory = setup.Inventory;
         Pokeblocks = setup.Pokeblocks;
@@ -411,6 +412,8 @@ public partial class BattleEngine
             TeraOrb = watched?.TeraOrb ?? setup.Inventory.AllItems.Any(s => s.Name == BattleCore.TeraOrbItem),
             // And the Book of Tales lets the player tell the tales learned (plan 46 · CP11); with no Book, none
             Tales = watched != null ? watched.Tales : setup.Tales is { Count: > 0 } tales && setup.Inventory.AllItems.Any(s => s.Name == BattleCore.BookOfTalesItem) ? tales : null,
+            // And the winter masks in the bag let the player mask a Pokémon (plan 46 · CP13); with none, none
+            Masks = watched != null ? watched.Masks : WinterMasks.Held(setup.Inventory) is { Count: > 0 } masks ? masks : null,
             // A link battle's stage: given up, never run from (plan 28 · I4), and never started here (plan 28 · I3)
             Link = linked != null
         };
@@ -749,7 +752,7 @@ public partial class BattleEngine
                     CurrentSpeaker = line.Speaker;
                     waitingForMessageConfirm = true;
                     // A trainer's line starts its voice as it appears (plan 26 · V6); the battle's own lines are nobody's
-                    Voice.Start(line.Voice);
+                    if (Reel is not { CardUp: true }) Voice.Start(line.Voice);
                     HUD.MenuState = BattleMenuState.Message;
                     line.OnShow?.Invoke();
                     // Battle Style Shift's line is its question: Yes and No come up beside it as it is written, with
@@ -1108,8 +1111,10 @@ public partial class BattleEngine
                 break;
             case Reshaped reshaped:
             {
-                // Transform: the screen's Pokémon takes the rules' shape as the line appears, ahead of the next sync
-                if (core.At(reshaped.Place).Pokemon is { } theirs && At(reshaped.Place).Pokemon is { } shown)
+                // Transform: the screen's Pokémon takes the rules' shape as the line appears, ahead of the next sync.
+                // A link screen's own core is a stage that is never fought: its Pokémon are the leads as they began,
+                // whose shape must not go to whoever stands there now
+                if (link == null && core.At(reshaped.Place).Pokemon is { } theirs && At(reshaped.Place).Pokemon is { } shown)
                 {
                     shown.Species = theirs.Species;
                     shown.Form = theirs.Form;
@@ -1132,6 +1137,14 @@ public partial class BattleEngine
             case TaleTold or TaleAnswered or TaleEnded or TaleFormChanged:
                 // A tale (plan 46 · CP11)
                 ShowTale(happening);
+                break;
+            case MaskWorn:
+                // A mask (plan 46 · CP13)
+                ShowMask(happening);
+                break;
+            case StyleUsed:
+                // A battle style (plan 23 · Z19)
+                ShowStyle(happening);
                 break;
             case UltraBursted burst:
                 // An Ultra Burst (plan 06 · R21): its own look and sound, the form taken inside its light (plan 25 · Y14)
@@ -1286,7 +1299,8 @@ public partial class BattleEngine
                 // just beaten, which the rules' copy had by then: it takes the rules' numbers, so its HP box and
                 // the panel say the same
                 grown.TakeStats(level.After);
-                AudioManager.PlayFanfare(MusicRole.FanfareLevelUp);
+                // (a jingle would break into a film's own song, plan 43 · LF10)
+                if (!SongIsTheFilms) AudioManager.PlayFanfare(MusicRole.FanfareLevelUp);
                 // The panel goes up with the level's line, which comes next and stays under it (plan 08 · P5); its
                 // numbers are the event's, since the rules' copy is a whole turn ahead of this one
                 HUD.LevelUp = new LevelUpPanel(grown, level.Level, level.Before, level.After);
@@ -1325,7 +1339,7 @@ public partial class BattleEngine
             case Caught caught:
             {
                 var mine = mirror.Shown(caught.Pokemon);
-                AudioManager.PlayMusic(MusicRole.VictoryWild);
+                if (!SongIsTheFilms) AudioManager.PlayMusic(MusicRole.VictoryWild);
                 // A catch closes on the ball's own shots, whatever the manner (plan 45 · BC5)
                 if (Scene) Anim.NoteClosing(BattleClosing.Caught);
                 // The catching lesson's catch is the assistant's: neither the player's Pokédex nor their team hears of it
@@ -1376,7 +1390,7 @@ public partial class BattleEngine
                 }
                 break;
             case Won:
-                AudioManager.PlayMusic(victoryMusic ?? MusicDirector.VictoryRole(MusicDirector.BattleRole(Trainers.Select(t => t.TrainerClass))));
+                if (!SongIsTheFilms) AudioManager.PlayMusic(victoryMusic ?? MusicDirector.VictoryRole(MusicDirector.BattleRole(Trainers.Select(t => t.TrainerClass))));
                 // Whoever of the player's still stands cheers (plan 25 · Y5)
                 if (Scene)
                 {
@@ -1391,6 +1405,8 @@ public partial class BattleEngine
                 ShowTera(happening);
                 // And a tale's sky goes (plan 46 · CP11)
                 ShowTale(happening);
+                // And every mask comes off (plan 46 · CP13)
+                ShowMask(happening);
                 break;
         }
     }
@@ -1623,6 +1639,12 @@ public partial class BattleEngine
     /// <summary>Draws the HUD and menus over the battle field (see <see cref="Graphics.BattleRenderer"/>, which draws the move effects).</summary>
     public void Draw(int screenWidth, int screenHeight)
     {
+        // A film's card covers the battle that runs behind it (plan 43 · LF10)
+        if (Reel is { CardUp: true } card)
+        {
+            UI.ModernUi.FilmCard(screenWidth, screenHeight, card);
+            return;
+        }
         HUD.Draw(
             screenWidth,
             screenHeight,
@@ -1630,7 +1652,8 @@ public partial class BattleEngine
             currentMessage,
             Anim,
             PlayerInventory);
+        if (Reel is { } reel) UI.ModernUi.FilmOverlay(screenWidth, screenHeight, reel, WatchFast);
         // The tag that says it is a recording, and how to leave it (plan 08 · P11)
-        if (Watched is { } watched) UI.ModernUi.ReplayTag(screenWidth, watched, WatchFast);
+        else if (Watched is { } watched) UI.ModernUi.ReplayTag(screenWidth, watched, WatchFast);
     }
 }

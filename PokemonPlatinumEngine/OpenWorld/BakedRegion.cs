@@ -34,6 +34,13 @@ public sealed class BakedIndexFile
 
     /// <summary>A hash of the descriptions the bake was made from (FNV-1a of their text, carriage returns passed over).</summary>
     public string Source { get; set; } = "";
+
+    /// <summary>
+    /// The chunks each season gives covers of its own (plan 46 · CP16: <c>spring</c>, <c>summer</c>, <c>autumn</c>,
+    /// <c>winter</c>, each to its [x, z] chunks, <see cref="BakedSeasonCovers"/>); null, and left out of the file, where
+    /// the region's descriptions name no season.
+    /// </summary>
+    public SortedDictionary<string, List<int[]>>? Seasons { get; set; }
 }
 
 /// <summary>
@@ -45,6 +52,23 @@ public sealed class BakedRegion
 {
     private readonly Dictionary<(int X, int Z, int Level), BakedChunk> loaded = new();
     private readonly HashSet<(int X, int Z)> chunks;
+    private Core.Season? season;
+
+    /// <summary>
+    /// The season whose covers <see cref="Chunk"/> reads (plan 46 · CP16), null for the year's (a region without seasons:
+    /// every chunk read as baked). Set by the engine from its field's season; another lets go of every chunk read, whose
+    /// places and triangles are the same in every season.
+    /// </summary>
+    public Core.Season? Season
+    {
+        get => season;
+        set
+        {
+            if (value == season) return;
+            season = value;
+            loaded.Clear();
+        }
+    }
 
     public string Folder { get; }
     public BakedIndexFile Index { get; }
@@ -66,6 +90,12 @@ public sealed class BakedRegion
         if (index.Format != BakedChunk.Format) throw new InvalidDataException($"{path}: format {index.Format}, not {BakedChunk.Format}: bake the region again");
         if (index.ChunkSide != OpenMap.ChunkSide) throw new InvalidDataException($"{path}: chunks of {index.ChunkSide} mm, not {OpenMap.ChunkSide}");
         if (index.Chunks.Any(c => c.Length != 2)) throw new InvalidDataException($"{path}: a chunk is not [x, z]");
+        foreach (var (name, list) in index.Seasons ?? new())
+        {
+            if (!Enum.TryParse<Core.Season>(name, ignoreCase: true, out var season) || BakedSeasonCovers.NameOf(season) != name)
+                throw new InvalidDataException($"{path}: a season named {name}, not spring, summer, autumn or winter");
+            if (list.Any(c => c.Length != 2)) throw new InvalidDataException($"{path}: a chunk of {name} is not [x, z]");
+        }
         return new BakedRegion(folder, index);
     }
 
@@ -87,9 +117,15 @@ public sealed class BakedRegion
         using (var stream = File.OpenRead(path)) chunk = BakedChunk.Read(stream);
         if (chunk.ChunkX != x || chunk.ChunkZ != z || chunk.Level != level)
             throw new InvalidDataException($"{path}: holds chunk {chunk.ChunkX},{chunk.ChunkZ} level {chunk.Level}");
+        // (with the season's covers, plan 46 · CP16, where it has some for the chunk)
+        if (season is { } s && HasSeason(s, x, z)) chunk = BakedSeasonCovers.Apply(Folder, chunk, s);
         loaded[(x, z, level)] = chunk;
         return chunk;
     }
+
+    /// <summary>Whether a season gives a chunk covers of its own (the index's list).</summary>
+    public bool HasSeason(Core.Season s, int x, int z) =>
+        Index.Seasons is { } seasons && seasons.TryGetValue(BakedSeasonCovers.NameOf(s), out var list) && list.Exists(c => c[0] == x && c[1] == z);
 
     /// <summary>Lets go of every chunk read (they are read again when next asked for).</summary>
     public void Forget() => loaded.Clear();

@@ -236,6 +236,19 @@ public enum Op
     // A raid on a Team Star base's gate begun (plan 34 · PD5): the field's own play with Let's Go against the clock,
     // which the game ends by starting the base's script won or lost
     StarRaid,
+    // The loop catch (plan 44 · SD10): a try at one of the station's tasks
+    Loop,
+    // The cafés (plan 43 · LF9): a drink asked for, paid for and drunk, the card stamped and shown, the tenth's gift
+    Cafe,
+    // The travelling folk (plan 43 · LF9): who sits in the café, and the singer's, the storyteller's, the swapper's,
+    // the chatterer's and the word-collector's turns
+    Folk,
+    // The neighbours (plan 43 · LF8): their lines, their flag and the battle for it
+    Neighbour,
+    // The film desk (plan 43 · LF10): opened and waited for
+    Film,
+    // A frenzied Noble's fight in the field (plan 23 · Z19): begun, played by the engine, its end a script of the place's
+    Noble,
 }
 
 /// <summary>How two numbers are compared in a condition.</summary>

@@ -307,6 +307,8 @@ public partial class GameEngine
         TotemAura = totem,
         // A sky trainer's battle is fought in the air (plan 14 · B2)
         InTheAir = inTheAir,
+        // Hisui's battles offer the strong and the agile style (plan 23 · Z19)
+        Styles = Here.Id == RegionDatabase.Hisui,
         // A Pokémon hooked on a rod is fought on the water, wherever the player stands (FieldBattleDTO_SetWaterTerrain)
         // (in an open map, the cover under the player's capsule: plan 32 · OW7)
         Terrain = flow.Hooked ? Battle.Sim.BattleTerrain.Water : flow.Open is { } open ? OpenTerrainHere(open) : TerrainAt(flow.Map, flow.Player.GridX, flow.Player.GridY),
@@ -770,6 +772,8 @@ public partial class GameEngine
         var all = foes.Concat(flow.Party.Members).ToList();
         var species = all.Select(p => p.LookName).Concat(all.SelectMany(p => BattleShapesOf(p).Select(shape => PokemonLook.Of(shape, p.Gender == Gender.Female, p.IsShiny)))).Distinct().ToList();
         foreach (var name in species) flow.WantModel(name);
+        // The winter masks (plan 46 · CP14), made once on a worker where the rules have them
+        if (Ruleset.Current.Masks && !IsHeadless) WinterMaskModels.Request();
         return species;
     }
 
@@ -784,8 +788,23 @@ public partial class GameEngine
             yield return suffix != null && species.Form(species.Name + suffix) is { Kind: FormKind.Regional } regional ? regional.Name : species.Name;
     }
 
+    /// <summary>
+    /// The shapes a Pokémon may take in the battle (its own, below) and the Tale Form a tale told over the field wakes
+    /// it into (plan 46 · CP12), where the rules have the Tales: asked for ahead as a Mega's is, so the frame of the
+    /// waking is never the first to want its model.
+    /// </summary>
+    internal static IEnumerable<string> BattleShapesOf(Pokemon p) => BattleShapesOfItsOwn(p).Concat(TaleFormsOf(p));
+
+    /// <summary>The Tale Forms a Pokémon may wake into (plan 46 · CP12): every tale's binding of its species, none without the Tales.</summary>
+    internal static IReadOnlyList<string> TaleFormsOf(Pokemon p, Ruleset? rules = null)
+    {
+        if (!(rules ?? Ruleset.Current).Tales || p.IsEgg) return Array.Empty<string>();
+        return TaleTable.Default.All.Select(t => t.FormFor(p.Species.Name))
+            .Where(f => f != null && p.Species.Form(f) != null).Select(f => f!).Distinct().ToList();
+    }
+
     /// <summary>The shapes a Pokémon may take in the battle itself (plan 06 · R7): Castform's weather, Cherrim's sun, Arceus's plate. Their models are asked for with its own.</summary>
-    private static IEnumerable<string> BattleShapesOf(Pokemon p)
+    private static IEnumerable<string> BattleShapesOfItsOwn(Pokemon p)
     {
         // A Mega or primal form it may take (plan 06 · R20), only where the rules of the game have them
         if (Ruleset.Current.MegaEvolution && (PokemonPlatinumEngine.Battle.Sim.BattleCore.MegaFormOf(p) ?? PokemonPlatinumEngine.Battle.Sim.BattleCore.PrimalFormOf(p)) is { } mega)
@@ -851,6 +870,10 @@ public partial class GameEngine
         OpenWildAfterBattle(flow.Battle);
         // Wild Pokémon felled or caught leave materials in the kit's pouch, if the kit is in the bag (plan 39 · CR1)
         if (flow.Battle != null) MaterialsAfterBattle(flow.Battle, isDefeat);
+        // A Noble battled while stunned hears how it went (plan 23 · Z19)
+        NobleAfterBattle(flow.Battle, isDefeat);
+        // A first win over a Leader, one of an Elite Four or a Champion gives their card (plan 43 · LF2)
+        if (flow.Battle != null) CardsAfterBattle(flow.Battle);
         // The care book hears how it went: the marks of where it was fought, and the mood (plan 35 · BN1)
         if (flow.Battle != null) CareAfterBattle(flow.Battle, isDefeat);
         // Lockwork's locked Pokémon: those reclaimed come home, those knocked out are missed, and the team's own locks fall (plan 44 · SD1)

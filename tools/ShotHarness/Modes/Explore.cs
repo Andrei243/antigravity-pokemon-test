@@ -28,6 +28,7 @@ partial class Harness
         if (part.Length == 0 || part == "feebas") ExploreFeebas();
         if (part.Length == 0 || part == "safari") ExploreSafari();
         if (part.Length == 0 || part == "special") ExploreUnovaSpecial();
+        if (part.Length == 0 || part == "reserve") ExploreReserve();
     }
 
     private void ExploreUnovaMap()

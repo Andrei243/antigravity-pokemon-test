@@ -108,6 +108,8 @@ public class TextTests
         {
             "{f.Form}: size {f.Scale:0.000} m a unit, flash {f.Flash:0.00}, the rider {(f.Seated >= 1f ? ",
             ")}, {f.Stance} (crouch {f.RunBlend:0.00}), seat {seat.Rest.Y * f.Scale:0.00} m up on its line {seat.Rest.Z:0.000}, half width {seat.HalfWidth * f.Scale:0.00} m, astride {pose.Astride:0.000}",
+            // and what the Rotom Bike's drawing tells it (`openBikeTold`)
+            "the bike: lift {lift:0.00} m, the rider's crank {crank.Y:0.000} m up and {crank.Z:0.000} m ahead moved by ({shift.Y:0.000}, {shift.Z:0.000}), the saddle {(seat + shift).Y:0.000} m up, the kit on {draw.Kit}, ridden {openBikeRidden:0.0} m",
         },
         // A name of the story's flags, which is data and no word (plan 21 · H12)
         ["Core/GameEngine.Salt.cs"] = new[] { "FLAG_HOENN_ABNORMAL_WEATHER_" },

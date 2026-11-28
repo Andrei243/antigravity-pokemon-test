@@ -1,0 +1,142 @@
+# The Fieldlands Camp in the Obsidian Fieldlands, Hisui (plan 23 · Z18). The lines are our own, on Legends: Arceus's
+# beats as they are publicly described (docs/mechanics/rulings.md, "Catching from the field"): no script of the
+# original is read. VAR_HISUI_STORY is prelude_beach.txt's count: 7 the trial waits, 8 the trial set here (three
+# Pokémon to catch from the field: VAR_HISUI_TRIAL_TO is the count of FIELD_CAUGHT it waits for), 9 the trial passed
+# and the player a member of the Survey Corps (FLAG_HISUI_SURVEY_CORPS).
+#
+# The people: laventon, partner, warden (back to the village) and keeper (a rest and the pastures), always.
+
+
+# The first time the gate's guards put the player down here: the professor sets the entry trial
+script OnEnter
+  if var VAR_HISUI_STORY != 7 end
+  scene "The entry trial"
+  # Up the camp's path to where the professor and the young member wait
+  walk player up 3
+  face laventon player
+  face partner player
+  speaker "Prof. Laventon"
+  say "There you are, {player}! Welcome to the Fieldlands Camp, the Survey Corps' home away from home."
+  say "Now, your entry trial. It's simple enough to say: catch three Pokémon out there in the Fieldlands."
+  say "Here in Hisui we don't wait for a Pokémon to jump out at us. Walk up quietly, face one, and throw a Poké Ball with {key:letsgo}."
+  say "Catch one with its back to you and your chances are much better! But be careful: one that breaks free may run, or turn to fight."
+  speaker "{rival}"
+  say "And stay away from the big ones with the red eyes! Alphas, we call them. They're stronger than anything else out there."
+  speaker "Prof. Laventon"
+  say "Take these. Come back and tell me once you've caught three!"
+  give "Poké Ball" 10
+  setvar VAR_HISUI_TRIAL_TO FIELD_CAUGHT
+  addvar VAR_HISUI_TRIAL_TO 3
+  setvar VAR_HISUI_STORY 8
+  objective hisuiCatch
+  endscene
+  end
+
+
+# The professor: the trial, and afterwards his Pokédex
+script Laventon
+  speaker "Prof. Laventon"
+  if var VAR_HISUI_STORY >= 9 goto Member
+  if var VAR_HISUI_STORY < 8 goto Early
+  if var FIELD_CAUGHT >= VAR_HISUI_TRIAL_TO goto Passed
+  say "Three Pokémon caught from the field, that's the trial. Face one, and throw with {key:letsgo}. From behind, if you can!"
+  end
+label Passed
+  scene "The trial passed"
+  say "Three caught, and every one from the field! Splendid, simply splendid!"
+  say "I'd call that a trial passed. The Commander will be glad to hear it, and I shall tell him so myself."
+  speaker "{rival}"
+  say "Welcome to the Survey Corps for real this time! Here, every member gets a few of these."
+  give "Feather Ball" 5
+  give "Heavy Ball" 3
+  say "Feather Balls fly far and straight, for Pokémon that keep their distance. Heavy Balls only go a few steps, but they're sturdy."
+  speaker "Prof. Laventon"
+  say "Now the real work begins: every Pokémon of the Fieldlands, written down in our Pokédex. Off you go!"
+  setflag FLAG_HISUI_SURVEY_CORPS
+  setvar VAR_HISUI_STORY 9
+  objective hisuiMirelandsWord
+  endscene
+  end
+label Member
+  if not flag FLAG_HISUI_MIRELANDS_OPEN goto Mirelands
+  if not flag FLAG_HISUI_KLEAVOR_WORD goto Kleavor
+  say "Every Pokémon you catch is a page of the Pokédex written. The Fieldlands have plenty more to show us!"
+  end
+label Early
+  say "The Fieldlands! Pokémon everywhere you look. Isn't it marvellous?"
+  end
+# Plan 23 · Z18, second part: the first word after the trial is of the Crimson Mirelands, which the gate's guards open
+label Mirelands
+  say "Ah, {player}! Word from the Commander: the Survey Corps is to set up a second camp, in the Crimson Mirelands."
+  say "A marsh east of here, all red mud and long grass. Pokémon live there that we've never seen in the Fieldlands!"
+  say "The guards at the front gate will see you through to the Mirelands Camp now, and the wardens of the two camps can take you from one to the other."
+  setflag FLAG_HISUI_MIRELANDS_OPEN
+  objective hisuiMirelands
+  end
+# Plan 23 · Z19: the word of the Noble Kleavor, once the Pokédex's research has raised the Survey Corps' rank to 2
+# (HISUI_RANK, Models/HisuiRank.cs); until then the professor sends the player out to research
+label Kleavor
+  if var HISUI_RANK < 2 goto Rank
+  scene "The Noble's frenzy"
+  say "{player}! Your research has the whole of Galaxy Hall talking. The Commander has raised your rank!"
+  say "And so I have a harder errand for you. In the Grandtree Arena, north-west of here, lives a Noble: Kleavor, a Pokémon the clans hold sacred."
+  say "Since the light split the sky it has been in a terrible frenzy. Its warden asks for the Survey Corps' help, and I can think of no one better."
+  setflag FLAG_HISUI_KLEAVOR_WORD
+  objective hisuiKleavor
+  endscene
+  end
+label Rank
+  say "Every Pokémon you meet, catch and battle fills the Pokédex's research. Fill enough and the Commander will raise your rank!"
+  end
+
+
+script Partner
+  speaker "{rival}"
+  if var VAR_HISUI_STORY >= 9 goto Member
+  say "Creep up on them from behind. They're much easier to catch when they don't see you coming!"
+  end
+label Member
+  say "There's always something new out in the Fieldlands. I never get tired of it!"
+  end
+
+
+# The camp's warden: back to the village through the front gate
+script Warden
+  speaker "Camp Warden"
+  if flag FLAG_HISUI_CAMP_CRIMSON goto Travel
+  ask "Heading back to Jubilife Village?"
+  if no goto Stay
+  fade out
+  warp "JubilifeVillage" 47 11 down
+  fade in
+  end
+label Stay
+  say "Keep your wits about you out there."
+  end
+# Plan 23 · Z18, second part: once the Mirelands Camp has been come to, the warden takes the player there too (the camps
+# reached, a row each: a later camp is a choice more)
+label Travel
+  choose "Where to, Survey Corps?" "Jubilife Village" "The Mirelands Camp" "Stay here"
+  if result == 2 goto Stay
+  if result == 1 goto ToMirelands
+  fade out
+  warp "JubilifeVillage" 47 11 down
+  fade in
+  end
+label ToMirelands
+  fade out
+  warp "CrimsonMirelands" 47 88 up
+  fade in
+  end
+
+
+# The camp keeper: a rest by the fire, and the pastures' word for the Pokémon the player can't carry
+script Keeper
+  speaker "Camp Keeper"
+  say "Rest by the fire a while. The Fieldlands wear out anyone, Pokémon included."
+  fade out 0.6
+  heal
+  fade in
+  say "There, good as new. Any Pokémon you can't carry, I'll send back to the pastures for you."
+  pc
+  end

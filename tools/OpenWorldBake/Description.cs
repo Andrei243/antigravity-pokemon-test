@@ -50,6 +50,24 @@ public sealed class OpenWorldFile
 
     /// <summary>The open maps the region makes, each of some of its areas.</summary>
     public List<OpenMapEntryFile> Maps { get; set; } = new();
+
+    /// <summary>
+    /// What each season changes of the cover (plan 46 · CP16; keyed <c>spring</c>, <c>summer</c>, <c>autumn</c>,
+    /// <c>winter</c>): its own heights for the cover's rules and paint of its own laid before the year's. The bake writes
+    /// each chunk's covers that differ from the year's beside it (<c>baked/seasons/</c>); the land's shape is the year's.
+    /// Left out, as every region before it, nothing of the bake changes.
+    /// </summary>
+    public Dictionary<string, OpenSeasonFile>? Seasons { get; set; }
+}
+
+/// <summary>A season's cover (plan 46 · CP16): the rules' heights it moves, and its paint, which wins over the year's.</summary>
+public sealed class OpenSeasonFile
+{
+    /// <summary>The heights the season's cover goes by, each the year's where it says nothing.</summary>
+    public CoverRulesFile? Cover { get; set; }
+
+    /// <summary>Paint of the season's own, laid before the terrain's (the first paint that holds a vertex wins).</summary>
+    public List<PaintFile> Paint { get; set; } = new();
 }
 
 /// <summary>The heights the cover's rules go by.</summary>
@@ -363,6 +381,18 @@ public sealed class RegionDescription
         if (w.Chunks.Length != 4 || w.Chunks[2] < w.Chunks[0] || w.Chunks[3] < w.Chunks[1])
             Fail("world.json", "$.chunks", "is [west, north, east, south], east no less than west and south no less than north");
         if (w.BakeRing is < 0 or > 8) Fail("world.json", "$.bakeRing", $"is 0 to 8 chunks round the areas, not {w.BakeRing}");
+        foreach (var (name, season) in w.Seasons ?? new())
+        {
+            if (!SeasonNames.Contains(name)) Fail("world.json", $"$.seasons.{name}", "a season is spring, summer, autumn or winter");
+            for (int i = 0; i < season.Paint.Count; i++)
+            {
+                var p = season.Paint[i];
+                string at = $"$.seasons.{name}.paint[{i}]";
+                if ((p.Polygon == null) == (p.At == null)) Fail("world.json", at, "a paint has a polygon or a circle (at and radius), not both");
+                if (p.Polygon != null) Polygon(p.Polygon, "world.json", at + ".polygon");
+                if (p.At != null) { Point(p.At, 2, "world.json", at + ".at"); Positive(p.Radius, "world.json", at + ".radius"); }
+            }
+        }
         var keys = new HashSet<string>(StringComparer.Ordinal);
         for (int i = 0; i < w.Areas.Count; i++)
         {
@@ -453,10 +483,18 @@ public sealed class RegionDescription
     static List<P2> Ground(double[][] points) => points.Select(Ground).ToList();
     static D3 Air(double[] p) => new(p[0], p[1], p[2]);
 
-    /// <summary>The land the description makes, in the region's own chunk numbers (local chunk 0 is <c>chunks[0]</c>, <c>chunks[1]</c>).</summary>
-    public TerrainWorld Land()
+    /// <summary>The seasons' names, in the year's order, as <c>world.json</c>'s <c>seasons</c> keys them.</summary>
+    public static readonly string[] SeasonNames = { "spring", "summer", "autumn", "winter" };
+
+    /// <summary>
+    /// The land the description makes, in the region's own chunk numbers (local chunk 0 is <c>chunks[0]</c>, <c>chunks[1]</c>);
+    /// with a <paramref name="season"/> of its <c>seasons</c> (plan 46 · CP16), the same land under that season's cover:
+    /// its heights for the rules and its paint before the year's.
+    /// </summary>
+    public TerrainWorld Land(string? season = null)
     {
         var w = World;
+        var s = season != null ? w.Seasons?.GetValueOrDefault(season) ?? throw new InvalidDataException($"world.json: no season {season}") : null;
         var land = new TerrainWorld
         {
             Name = w.Region,
@@ -465,10 +503,13 @@ public sealed class RegionDescription
             MinX = w.Chunks[0] * 32.0,
             MinZ = w.Chunks[1] * 32.0,
             BaseHeight = w.BaseHeight,
-            HighlandAbove = w.Cover?.Highland ?? double.PositiveInfinity,
-            SnowAbove = w.Cover?.Snow ?? double.PositiveInfinity,
-            Shore = w.Cover?.Shore ?? 0.6
+            HighlandAbove = s?.Cover?.Highland ?? w.Cover?.Highland ?? double.PositiveInfinity,
+            SnowAbove = s?.Cover?.Snow ?? w.Cover?.Snow ?? double.PositiveInfinity,
+            Shore = s?.Cover?.Shore ?? w.Cover?.Shore ?? 0.6
         };
+        // A season's own paint first: the first paint that holds a vertex wins
+        foreach (var p in s?.Paint ?? new())
+            land.Paint.Add(new Paint(p.Cover, p.Polygon is { } poly ? Ground(poly) : null, p.At is { } at ? Ground(at) : null, p.Radius, p.MinY, p.MaxY));
         foreach (var (_, t) in Terrain)
         {
             if (t.Grid is { } g)

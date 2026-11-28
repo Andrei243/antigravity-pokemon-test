@@ -51,9 +51,9 @@ public class PhraseTests
         Assert.Empty(plain.WordsOf(PhraseGroup.Pokemon));
         Assert.Empty(plain.WordsOf(PhraseGroup.Moves));
         Assert.NotEmpty(plain.WordsOf(PhraseGroup.Feelings));
-        // Eight groups, each with a name of its own on the picker
-        Assert.Equal(8, PhraseGroups.All.Count);
-        Assert.Equal(8, PhraseGroups.All.Select(PhraseGroups.GroupName).Distinct().Count());
+        // Nine groups (the Roadside Sayings since plan 43 · LF9), each with a name of its own on the picker
+        Assert.Equal(9, PhraseGroups.All.Count);
+        Assert.Equal(9, PhraseGroups.All.Select(PhraseGroups.GroupName).Distinct().Count());
     }
 
     [Fact]

@@ -41,9 +41,11 @@ public class GalarTests
         "wild_area_hammerlocke_hills", "hammerlocke", "galar_route_6", "stow_on_side", "ballonlea",
         // The rest of the Wild Area's north, Routes 7 to 9, Circhester and Spikemuth (plan 33 · GL5, its second session)
         "wild_area_dusty_bowl", "wild_area_stony_wilderness", "wild_area_giants_cap", "wild_area_lake_of_outrage",
+        // and its last two parts, Bridge Field and the Giant's Mirror (plan 33 · wave 119)
+        "wild_area_bridge_field", "wild_area_giants_mirror",
         "galar_route_7", "galar_route_8", "circhester", "galar_route_9", "spikemuth",
-        // Wyndon (plan 33 · GL6)
-        "wyndon" };
+        // Route 10 (plan 33 · wave 119) and Wyndon (plan 33 · GL6)
+        "galar_route_10", "wyndon" };
 
     [Fact]
     public void GalarIsBuiltOnTheOpenWorldWithItsFileAStartAndRoomsOfItsOwn()
@@ -218,11 +220,24 @@ public class GalarTests
         Assert.False(walk.Reaches(OpenPos.FromMetres(130, 40, -1155)));
         Assert.False(walk.Reaches(OpenPos.FromMetres(103, 40, -1340)));
         Assert.False(walk.Reaches(OpenPos.FromMetres(-100, 40, -1406)));
+        // Plan 33 · wave 119: Bridge Field's both banks (its bridge) and the Giant's Mirror, come to from the Dusty Bowl and
+        // the Stony Wilderness; the bank left between them and Route 5, and the mass south of them by Turffield, never are
+        Assert.True(walk.Reaches(OpenPos.FromMetres(-136, 26, -1030)));
+        Assert.True(walk.Reaches(OpenPos.FromMetres(-100, 26, -1030)));
+        Assert.True(walk.Reaches(OpenPos.FromMetres(-74, 26, -1046)));
+        Assert.False(walk.Reaches(OpenPos.FromMetres(-44, 40, -1000)));
+        Assert.False(walk.Reaches(OpenPos.FromMetres(-100, 40, -958)));
         // Plan 33 · GL6: Wyndon behind the mass north of Circhester, come to by the train from Hammerlocke alone: its
-        // avenue and the way to Rose Tower's door are reached, the wall between it and Circhester never is
-        Assert.True(walk.Reaches(OpenPos.FromMetres(0, 26, -1567)));
-        Assert.True(walk.Reaches(OpenPos.FromMetres(96, 26, -1588)));
+        // avenue and the way to Rose Tower's door are reached, the wall between it and Circhester never is. Since wave 119
+        // Route 10 lies between, come to by the train to its station: the way west, the bend and Wyndon's south gate are
+        // reached, the snowfield inside the bend never is
+        Assert.True(walk.Reaches(OpenPos.FromMetres(0, 26, -1663)));
+        Assert.True(walk.Reaches(OpenPos.FromMetres(96, 26, -1684)));
+        Assert.True(walk.Reaches(OpenPos.FromMetres(128, 26, -1556)));
+        Assert.True(walk.Reaches(OpenPos.FromMetres(-134, 26, -1586)));
+        Assert.True(walk.Reaches(OpenPos.FromMetres(-92, 26, -1636)));
         Assert.False(walk.Reaches(OpenPos.FromMetres(60, 40, -1537)));
+        Assert.False(walk.Reaches(OpenPos.FromMetres(40, 34, -1604)));
     }
 
     [Fact]
@@ -699,16 +714,19 @@ public class GalarTests
     [Fact]
     public void TheBayStopsAWalkerAtItsEdgeAndTheBikesKitTakesThemOver()
     {
-        // Plan 33 · GL5's done-when: Route 9's bay is crossed with the grant the mechanic's kit gives, and a walker without it
-        // stops at the water's edge (a swim of the player's own until the Rotom Bike has an engine)
+        // Plan 33 · GL5's done-when, with the Rotom Bike (rulings, "The Rotom Bike"): Route 9's bay is crossed on the bike
+        // with the kit the mechanic fits; on foot, kit or none, the walker stops at the water's edge, and so does the bike
+        // without the kit (the swim is the bike's alone in Galar)
         var map = Open.Value;
-        foreach (bool kit in new[] { false, true })
+        foreach (var (kit, cycling, crosses) in new[] { (false, false, false), (true, false, false), (false, true, false), (true, true, true) })
         {
             var story = new StoryState();
             if (kit) story.Set(OpenGrants.BikeWaterFlag);
             OpenPos start;
             lock (OpenRegions.Reading) start = OpenPos.FromMetres(34, map.Ground.Footing(34, -1470, 30, 10, walkableOnly: true)!.Value.Y, -1470);
             var field = new OpenField(map, start, 270) { Grants = OpenGrants.Of(story) };
+            field.Player.SwimOnTheBikeOnly = true;
+            if (cycling) field.Player.Body.GetOnTheBike();
             bool stopped = false;
             lock (OpenRegions.Reading)
                 for (int i = 0; i < 40000 && field.Player.Pos.MetresX > -78; i++)
@@ -716,10 +734,10 @@ public class GalarTests
                     field.Player.Step(field.Map, new OpenInput(-1, 0, Run: true), field.Grants);
                     stopped |= field.Player.Body.StoppedAtWater;
                 }
-            if (kit) Assert.True(field.Player.Pos.MetresX <= -78, $"the kit took the player only to x {field.Player.Pos.MetresX:0.0}");
+            if (crosses) Assert.True(field.Player.Pos.MetresX <= -78, $"the bike with its kit took the player only to x {field.Player.Pos.MetresX:0.0}");
             else
             {
-                Assert.True(stopped, "a walker without the kit never met the water's edge");
+                Assert.True(stopped, $"kit {kit}, on the bike {cycling}: never met the water's edge");
                 Assert.InRange(field.Player.Pos.MetresX, 8, 30);
             }
         }
@@ -734,11 +752,11 @@ public class GalarTests
         var story = new StoryState();
         Assert.Equal(PokemonPlatinumEngine.Graphics.OpenWorld.OpenLook.Night,
             PokemonPlatinumEngine.Graphics.OpenWorld.OpenMoodEase.Wanted(At(-134, -1450), story.Has));
-        Assert.Null(PokemonPlatinumEngine.Graphics.OpenWorld.OpenMoodEase.Wanted(At(0, -1567), story.Has));
+        Assert.Null(PokemonPlatinumEngine.Graphics.OpenWorld.OpenMoodEase.Wanted(At(0, -1663), story.Has));
         Assert.Null(PokemonPlatinumEngine.Graphics.OpenWorld.OpenMoodEase.Wanted(At(100, -1448), story.Has));
         story.Set("FLAG_GALAR_DARKEST_DAY");
         Assert.Equal(PokemonPlatinumEngine.Graphics.OpenWorld.OpenLook.DarkestDay,
-            PokemonPlatinumEngine.Graphics.OpenWorld.OpenMoodEase.Wanted(At(0, -1567), story.Has));
+            PokemonPlatinumEngine.Graphics.OpenWorld.OpenMoodEase.Wanted(At(0, -1663), story.Has));
         // It eases in over a second and out again, and one light goes before another comes
         var ease = new PokemonPlatinumEngine.Graphics.OpenWorld.OpenMoodEase();
         ease.Settle(null);
@@ -777,5 +795,25 @@ public class GalarTests
             Assert.Empty(host.Problems);
             Assert.Contains(host.Log, l => l.StartsWith($"wildbattle {species} 70", StringComparison.Ordinal) && l.Contains("hidelevel untouchable passive endafter 3"));
         }
+    }
+
+    [Fact]
+    public void ASaveMadeInWyndonBeforeRoute10WakesWhereTheCityStandsNow()
+    {
+        // Plan 33 · wave 119 (SaveData.GalarRoute10): Wyndon moved 96 m north for Route 10, so an older save on its
+        // avenue is moved with it and wakes on the avenue still; one south of Circhester's wall, one of today's and one
+        // in another open map stand where they stood
+        PokemonPlatinumEngine.Core.SaveData Saved(int world, string map, double x, double z) => new()
+        {
+            WorldVersion = world,
+            OpenPlace = PokemonPlatinumEngine.Core.SavedOpenPlace.From(new OpenPlace(map, OpenPos.FromMetres(x, 26.3, z), 16384)),
+        };
+        var avenue = Saved(PokemonPlatinumEngine.Core.SaveData.GalarRoute10 - 1, "Galar", 0, -1567).OpenPlaceToday()!;
+        Assert.Equal(("Galar", 0, -1_663_000, 16384), (avenue.Map, avenue.X, avenue.Z, avenue.Yaw));
+        Assert.Equal("wyndon", Open.Value.AreaAt(avenue.ToPlace().Pos)?.Key);
+        Assert.Equal(-1_448_000, Saved(PokemonPlatinumEngine.Core.SaveData.GalarRoute10 - 1, "Galar", 100, -1448).OpenPlaceToday()!.Z);
+        Assert.Equal(-1_663_000, Saved(PokemonPlatinumEngine.Core.SaveData.CurrentWorld, "Galar", 0, -1663).OpenPlaceToday()!.Z);
+        Assert.Equal(-1_567_000, Saved(PokemonPlatinumEngine.Core.SaveData.GalarRoute10 - 1, "Paldea", 0, -1567).OpenPlaceToday()!.Z);
+        Assert.Null(new PokemonPlatinumEngine.Core.SaveData().OpenPlaceToday());
     }
 }

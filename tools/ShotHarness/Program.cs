@@ -37,7 +37,7 @@
 //   dotnet run --project tools/ShotHarness -- <output dir> legends            after the Hall of Fame, part b: Stark Mountain with Mars, Jupiter, Buck and Charon's arrest, Heatran, a rematch at the League, Snowpoint Temple and Regigigas, the sailor's son, Fullmoon Island, Cresselia and the Lunar Wing
 //   dotnet run --project tools/ShotHarness -- <output dir> arcade             the Battle Arcade: its lobby and counter, three entered, the corridor, the game room, the game board counting down, running and stopped, its events one after another, a battle under one, the round's Battle Points, a challenge put down, the bonuses, the Arcade Star
 //   dotnet run --project tools/ShotHarness -- <output dir> townmap            the map of the region: the Town Map out of the bag, a town, a route, a landmark, the way come, the map from near, the hidden places, Fly's mode, a wall's map, the Pokédex's area page
-//   dotnet run --project tools/ShotHarness -- <output dir> explore             the field beyond the tables (plan 38, not part of "all"; EXPLORE_PART=unova runs one part): EX10, Unova's Town Map, Fly tab and Pokédex area page (ex00*), EX1, a day's outbreak, its crowd of ten, its battle and Hoenn's Surskit (EXPLORE_PART=outbreaks: ex01 to ex03)
+//   dotnet run --project tools/ShotHarness -- <output dir> explore             the field beyond the tables (plan 38, not part of "all"; EXPLORE_PART=unova runs one part): EX10, Unova's Town Map, Fly tab and Pokédex area page (ex00*), EX1, a day's outbreak, its crowd of ten, its battle and Hoenn's Surskit (EXPLORE_PART=outbreaks: ex01 to ex03), EX9, the Floccesy Reserve (EXPLORE_PART=reserve: ex90 to ex94)
 //   dotnet run --project tools/ShotHarness -- <output dir> epilogue           after the Hall of Fame, part c: Rotom in the Old Chateau's television, the elder's book, Dialga's and Palkia's pillars, the Battleground with its guests and their rematches, Cynthia before the ruins' painting
 //   dotnet run --project tools/ShotHarness -- <output dir> amity              Amity Square's walk: the gate, the counter's check for a team that may not and one that may, a Pokémon let out and the walk with it through every turn, its mood, a find, the ruins' huts, the man of the park, the goodbye, every species behind the player, a game saved on a walk taken up again
 //   dotnet run --project tools/ShotHarness -- <output dir> saves              no shots: saves of today's game (a new game, past the first chapter, surfing, on a bridge, a Safari Game, the girl) into <output dir>/saves, for the tests' corpus
@@ -150,6 +150,7 @@ if (mode == "fulldex") h.FullDexMode();
 if (mode == "stage") h.StageMode();
 if (mode == "cabinets") h.CabinetsMode();
 if (mode == "rides") h.RidesMode();
+if (mode == "linkrooms") h.LinkRoomsMode();
 if (mode == "versus") h.VersusMode();
 if (mode == "link") h.LinkMode();
 if (mode == "clips") h.ClipsMode();
@@ -225,6 +226,9 @@ if (mode == "ulaula") h.UlaulaMode();
 // Plan 23 · Z6: the rest of Akala and a totem's battle
 if (mode == "akala") h.AlolaAkalaMode();
 if (mode == "alolaends") h.AlolaLooseEndsMode();
+// Plan 23 · Z18: Hisui's Obsidian Fieldlands and a ball thrown from the field (not part of all)
+if (mode == "hisuifield") h.HisuiFieldMode();
+if (mode == "hisuinoble") h.HisuiNobleMode();
 if (mode == "alolarest") h.AlolaRestMode();
 // Plan 23, the wave after Ultra Space: Poni's last places, Blush Mountain, Route 11 and the rides
 if (mode == "alolaponi") h.AlolaPoniMode();
@@ -241,6 +245,9 @@ if (mode == "freewalk") h.FreeWalkMode();
 if (mode == "openproto") h.OpenPrototypeMode();
 // Plan 32 · OW8: the open world's renderer I, the game's own, on the open test world
 if (mode == "open") h.OpenMode();
+// Plan 46 · CP17: Carpathia's seven ways of building and the castle on its crag, on a lab world of their own (not part of all)
+if (mode == "carpathia") h.CarpathiaMode();
+if (mode == "openseasons") h.OpenSeasonsMode();
 if (mode == "beats") h.LegendBeatsMode();
 if (mode == "seasons") h.SeasonsMode();
 if (mode == "pokegear") h.PokegearMode();
@@ -267,12 +274,15 @@ if (mode == "jobs") h.JobsMode();
 if (mode == "globallink") h.GlobalLinkMode();
 if (mode == "crafting") h.CraftingMode();
 if (mode == "tales") h.TalesMode();
+if (mode == "masks") h.MasksMode();
 if (mode == "hearts") h.HeartsMode();
 if (mode == "bonding") h.BondingMode();
 if (mode == "gifts") h.GiftsMode();
 if (mode == "lifestyle") h.LifestyleMode();
 if (mode == "tour") h.TourMode();
 if (mode == "delve") h.DelveMode();
+if (mode == "loop") h.LoopMode();
+if (mode == "kitwalk") h.KitWalkMode();
 
 h.Close();
 Raylib.CloseWindow();

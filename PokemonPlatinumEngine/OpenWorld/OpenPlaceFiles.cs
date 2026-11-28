@@ -214,6 +214,9 @@ public sealed class OpenSlotFile
 
     /// <summary>The weathers the row is met under (plan 33 · GL2: <c>Rain</c>, <c>Snow</c>...); left out, under any.</summary>
     public List<FieldWeather>? Weather { get; set; }
+
+    /// <summary>The seasons the row is met in (plan 46 · CP16: <c>Spring</c>, <c>Summer</c>, <c>Autumn</c>, <c>Winter</c>); left out, in every one.</summary>
+    public List<Core.Season>? Seasons { get; set; }
 }
 
 /// <summary>Water laid by hand: [x, z] corners and the surface's height.</summary>
@@ -320,7 +323,13 @@ public static class OpenPlaceFiles
 
     /// <summary>A row of a zone's table as the map keeps it.</summary>
     static OpenSlot SlotOf(OpenSlotFile s) =>
-        new(s.Species, s.MinLevel, s.MaxLevel, s.Weight, s.Time) { Weather = s.Weather is { Count: > 0 } w ? w.ToList() : null };
+        new(s.Species, s.MinLevel, s.MaxLevel, s.Weight, s.Time)
+        {
+            Weather = s.Weather is { Count: > 0 } w ? w.ToList() : null,
+            Seasons = s.Seasons is { Count: > 0 } seasons ? seasons.ToList() : null,
+            // (a species of ours: plan 03 · D15, its row waiting for the region's Hall of Fame)
+            Ours = Data.PokemonDatabase.Get(s.Species)?.IsPastHundred == true
+        };
 
     /// <summary>A tree of a place as the map keeps it (plan 32 · OW9).</summary>
     public static OpenTree TreeOf(OpenTreeFile t)
@@ -453,6 +462,9 @@ public static class OpenPlaceFiles
                 if (slot.MinLevel < 1 || slot.MaxLevel < slot.MinLevel) Fail(file, path, "levels from one, maxLevel no less than minLevel");
                 if (slot.MaxLevel > Ruleset.HighestLevel) Fail(file, $"{path}.maxLevel", $"is no more than {Ruleset.HighestLevel}, the highest level a Pokémon may have");
                 if (!Enum.IsDefined(slot.Time)) Fail(file, $"{path}.time", "is any, morning, day or night");
+                if (slot.Seasons is { } seasons)
+                    for (int k = 0; k < seasons.Count; k++)
+                        if (!Enum.IsDefined(seasons[k])) Fail(file, $"{path}.seasons[{k}]", "is spring, summer, autumn or winter");
                 if (slot.Weight < 1) Fail(file, $"{path}.weight", "is one or more");
             }
         }

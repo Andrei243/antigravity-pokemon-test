@@ -31,14 +31,15 @@ public partial class GameEngine
     {
         replaysFromBag = fromBag;
         ReplayBroke = false;
-        flow.ReplayListScreen.Open(ReplayListScreen.Read(ReplaysFolder));
+        flow.ReplayListScreen.Open(ReplayListScreen.Read(ReplaysFolder), ReplayListScreen.ReadFilms(FilmsFolder));
         flow.State = GameState.ReplayList;
     }
 
     private void UpdateReplayList(float dt)
     {
         flow.ReplayListScreen.Update(dt);
-        if (flow.ReplayListScreen.TakeChoice() is { File: { } file }) WatchReplay(file);
+        if (flow.ReplayListScreen.TakeFilmChoice() is { Film: { } film }) WatchFilm(film, GameState.ReplayList);
+        else if (flow.ReplayListScreen.TakeChoice() is { File: { } file }) WatchReplay(file);
         else if (!flow.ReplayListScreen.IsActive) CloseReplays();
     }
 
@@ -58,7 +59,16 @@ public partial class GameEngine
     /// A recording watched: the music and the models of the battle it was asked for, and behind a plain fade the
     /// battle made from the file alone, on the stage of the ground it was fought on.
     /// </summary>
-    private void WatchReplay(BattleRecordFile file)
+    private void WatchReplay(BattleRecordFile file) => WatchRecording(file, null);
+
+    /// <summary>A film watched (plan 43 · LF10), going back to <paramref name="back"/>: the Vs. Recorder's list or the film desk.</summary>
+    private void WatchFilm(Film film, GameState back)
+    {
+        flow.FilmReturn = back;
+        WatchRecording(film.Battle, film);
+    }
+
+    private void WatchRecording(BattleRecordFile file, Film? film)
     {
         // The Pokémon the battle will show, with the shapes they may take in it, asked for before the screen is dark
         var setup = file.ToSetup();
@@ -70,13 +80,15 @@ public partial class GameEngine
             .Select(t => CharacterStyles.Default.InBattle(t)));
 
         eyeThemePlaying = false;
-        if (setup.Trainers.Count > 0) AudioManager.PlayMusic(MusicDirector.BattleRole(setup.Trainers.Select(t => t.TrainerClass)), immediate: true);
+        if (film?.Song is { } song) AudioManager.PlayMusic(song, immediate: true);
+        else if (setup.Trainers.Count > 0) AudioManager.PlayMusic(MusicDirector.BattleRole(setup.Trainers.Select(t => t.TrainerClass)), immediate: true);
         else if (setup.WildPokemon.Count > 0) AudioManager.PlayWildBattleMusic(setup.WildPokemon[0].Species);
 
         StartTransition(GameState.Battle, () =>
         {
             AwaitModels(models);
-            flow.Battle = BattleEngine.ForReplay(file, Settings.BattleScene, TrainerLinesOn, PlayerIdentity.Character);
+            flow.Battle = film != null ? BattleEngine.ForFilm(film, Settings.BattleScene, TrainerLinesOn, PlayerIdentity.Character)
+                : BattleEngine.ForReplay(file, Settings.BattleScene, TrainerLinesOn, PlayerIdentity.Character);
             battleRenderer.SetArena(ArenaOf(file.Conditions.Terrain));
         });
     }
@@ -88,15 +100,17 @@ public partial class GameEngine
     private void EndWatching()
     {
         ReplayBroke = flow.Battle?.WatchBroke == true;
+        var back = flow.Battle?.Reel != null ? flow.FilmReturn : GameState.ReplayList;
         AudioManager.LowHp = false;
         AudioManager.Giant = false;
         AudioManager.Tale = null;
-        StartTransition(GameState.ReplayList, () =>
+        StartTransition(back, () =>
         {
             flow.Battle = null;
             PokemonModels.Trim(flow.Party.Members.Select(p => p.LookName));
             PlayFieldMusic();
-            flow.ReplayListScreen.Resume();
+            if (back == GameState.FilmDesk) flow.FilmDeskScreen.Resume();
+            else flow.ReplayListScreen.Resume();
             if (ReplayBroke) ShowNotification(Text.Of("replays.broke"));
         });
     }

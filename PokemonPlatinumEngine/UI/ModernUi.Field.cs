@@ -457,6 +457,21 @@ internal static partial class ModernUi
         if (hooks > 0) Count(Text.Of("field.hooks"), hooks, hooks >= 2);
     }
 
+    /// <summary>
+    /// What is in hand where a ball may be thrown from the field (plan 23 · Z18, second part; style guide, "Field menus and
+    /// notices", "In hand"): a panel at the bottom right, its label, the ball and how many are left or the Pokémon that
+    /// will be sent, and the shoulders that turn it.
+    /// </summary>
+    public static void FieldHand(int sw, int sh, string thing, string hint, bool pokemon)
+    {
+        const float width = 360;
+        var r = new Rectangle(sw - 32 - width, sh - 32 - 124, width, 124);
+        Panel(r, 24);
+        Label(Text.Of("fieldCatch.hand"), r.X + 28, r.Y + 18);
+        UiFonts.Draw(thing, r.X + 28, r.Y + 44, 34, pokemon ? Gold : Ink, UiWeight.Black);
+        UiFonts.Draw(hint, r.X + 28, r.Y + 88, 20, Muted, UiWeight.Bold);
+    }
+
     public static void SafariCount(int sw, int balls, int steps, bool endless = false)
     {
         float width = endless ? 150 : 300;

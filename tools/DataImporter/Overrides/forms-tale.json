@@ -1,0 +1,39 @@
+// Plan 46 · CP12a and CP12b (2026-11-28): the Tale Forms of Carpathia's own species (docs/plans/decisions/CP-story-chapters.md,
+// section 5, with decision 21's Nazdravan's and Maiastra's). Each is a look of its species woken while its tale is told
+// (Data/tales.json's "forms" bind it, FormKind.Tale): its species' types, stats, abilities and moves, its own sculpt
+// (PokemonModels.Carpathia15.cs for CP12a's sixteen, the first half: tales 1 to 6 and the first two of tale 7;
+// PokemonModels.Carpathia16.cs for CP12b's sixteen: Mumapadura's, the Vârcolac's to the Draco's, Nazdravan's and Maiastra's).
+{
+  "Sanziana": [ { "name": "Sanziana-Tale", "kind": "Tale" } ],
+  "Buburoza": [ { "name": "Buburoza-Tale", "kind": "Tale" } ],
+  "Fierander": [ { "name": "Fierander-Tale", "kind": "Tale" } ],
+  "Hutulmare": [ { "name": "Hutulmare-Tale", "kind": "Tale" } ],
+  "Spiriduke": [ { "name": "Spiriduke-Tale", "kind": "Tale" } ],
+  "Harciogre": [ { "name": "Harciogre-Tale", "kind": "Tale" } ],
+  "Buciumbill": [ { "name": "Buciumbill-Tale", "kind": "Tale" } ],
+  "Privigale": [ { "name": "Privigale-Tale", "kind": "Tale" } ],
+  "Ielele": [ { "name": "Ielele-Tale", "kind": "Tale" } ],
+  "Babadochia": [ { "name": "Babadochia-Tale", "kind": "Tale" } ],
+  "Capraneagra": [ { "name": "Capraneagra-Tale", "kind": "Tale" } ],
+  "Zimbrunt": [ { "name": "Zimbrunt-Tale", "kind": "Tale" } ],
+  "Ursabrun": [ { "name": "Ursabrun-Tale", "kind": "Tale" } ],
+  "Hategant": [ { "name": "Hategant-Tale", "kind": "Tale" } ],
+  "Codrulynx": [ { "name": "Codrulynx-Tale", "kind": "Tale" } ],
+  "Hribarde": [ { "name": "Hribarde-Tale", "kind": "Tale" } ],
+  "Mumapadura": [ { "name": "Mumapadura-Tale", "kind": "Tale" } ],
+  "Lunacolac": [ { "name": "Lunacolac-Tale", "kind": "Tale" } ],
+  "Strigoion": [ { "name": "Strigoion-Tale", "kind": "Tale" } ],
+  "Liliacon": [ { "name": "Liliacon-Tale", "kind": "Tale" } ],
+  "Solzmeu": [ { "name": "Solzmeu-Tale", "kind": "Tale" } ],
+  "Zburator": [ { "name": "Zburator-Tale", "kind": "Tale" } ],
+  "Mioritar": [ { "name": "Mioritar-Tale", "kind": "Tale" } ],
+  "Turcanica": [ { "name": "Turcanica-Tale", "kind": "Tale" } ],
+  "Nailar": [ { "name": "Nailar-Tale", "kind": "Tale" } ],
+  "Furtunaur": [ { "name": "Furtunaur-Tale", "kind": "Tale" } ],
+  "Stimalaur": [ { "name": "Stimalaur-Tale", "kind": "Tale" } ],
+  "Stindrac": [ { "name": "Stindrac-Tale", "kind": "Tale" } ],
+  "Lupodac": [ { "name": "Lupodac-Tale", "kind": "Tale" } ],
+  "Acviltor": [ { "name": "Acviltor-Tale", "kind": "Tale" } ],
+  "Nazdravan": [ { "name": "Nazdravan-Tale", "kind": "Tale" } ],
+  "Maiastra": [ { "name": "Maiastra-Tale", "kind": "Tale" } ]
+}

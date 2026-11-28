@@ -2,8 +2,8 @@
 # Data/world3d/galar/places/galar_route_9.json. The lines are our own, on Sword and Shield's beats as they are publicly
 # described (docs/mechanics/rulings.md, "Circhester, Route 9, Spikemuth and Hammerlocke's stadium"). VAR_GALAR_STORY is
 # postwick.txt's count: 32 the sixth badge, 33 the bike fitted for the water, 34 Marnie at Spikemuth's gate.
-# FLAG_GALAR_BIKE_WATER is what lets the player onto the bay's deep water (OpenWorld/OpenGrants.cs, handed to the field every frame): a swim of
-# the player's own until the Rotom Bike has an engine of its own.
+# FLAG_GALAR_BIKE_WATER is what lets the Rotom Bike onto the bay's deep water (OpenWorld/OpenGrants.cs, BikeRules.cs): the swim is the
+# bike's alone, and a walker who comes to the water with the kit fitted is put on the bike there. A bag with no bike is given one.
 
 
 # The mechanic on the east shore: fits the challenge's bike for the water once Circhester's gym is won
@@ -17,6 +17,11 @@ script BikeKit
   say "Hand it here a minute... a float under each wheel, a turbine on the back... There! Off you go across."
   text "{player}'s bike was fitted for the water! Circhester Bay can be crossed now."
   setflag FLAG_GALAR_BIKE_WATER
+  if flag FLAG_GALAR_GOT_BIKE goto HadABike
+  if item "Bicycle" goto HadABike
+  give "Bicycle"
+  setflag FLAG_GALAR_GOT_BIKE
+label HadABike
   setflag FLAG_GALAR_MARNIE_ROUTE_9
   setvar VAR_GALAR_STORY 33
   objective galarSpikemuth

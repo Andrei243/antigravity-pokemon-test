@@ -24,6 +24,14 @@
     { "type": "Counter", "x": 23, "y": 63, "width": 1, "depth": 3 }
   ],
   "npcs": [
+    // The café's counter and the travelling folk (plan 43 · LF9): the barista's Barista script, and the five folk on one
+    // seat, each shown by the flag common.FolkSeat sets for the week
+    {"id": "join_avenue.barista", "name": "Barista", "npcType": "waitress", "x": 6, "y": 43, "facing": "Right", "script": "Barista"},
+    {"id": "join_avenue.folk_singer", "name": "Marrow Finch", "npcType": "musician", "x": 10, "y": 40, "facing": "Down", "script": "FolkSinger", "shownBy": "FLAG_FOLK_SINGER_HERE"},
+    {"id": "join_avenue.folk_storyteller", "name": "Old Pell Dunmore", "npcType": "old_man", "x": 10, "y": 40, "facing": "Down", "script": "FolkStoryteller", "shownBy": "FLAG_FOLK_STORYTELLER_HERE"},
+    {"id": "join_avenue.folk_swapper", "name": "Juniper Tack", "npcType": "backpacker_f", "x": 10, "y": 40, "facing": "Down", "script": "FolkSwapper", "shownBy": "FLAG_FOLK_SWAPPER_HERE"},
+    {"id": "join_avenue.folk_chatterer", "name": "Bettina Quillfeather", "npcType": "socialite", "x": 10, "y": 40, "facing": "Down", "script": "FolkChatterer", "shownBy": "FLAG_FOLK_CHATTERER_HERE"},
+    {"id": "join_avenue.folk_collector", "name": "Verbena Glossop", "npcType": "teacher", "x": 10, "y": 40, "facing": "Down", "script": "FolkCollector", "shownBy": "FLAG_FOLK_COLLECTOR_HERE"},
     { "id": "market", "name": "Shopkeeper", "npcType": "Clerk", "x": 6, "y": 28, "facing": "Right", "script": "Market" },
     { "id": "florist", "name": "Florist", "npcType": "Lady", "x": 24, "y": 21, "facing": "Left", "script": "Flowers" },
     { "id": "waitress", "name": "Waitress", "npcType": "waitress", "x": 6, "y": 42, "facing": "Right", "script": "Cafe" },

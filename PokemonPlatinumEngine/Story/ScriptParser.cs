@@ -27,6 +27,10 @@ public static class ScriptParser
         "LEAGUE_VICTORIES",
         "CYCLING", "BIKE", "RIDING", "RAMMING",
         "CAUGHT",
+        // How many Pokémon were caught from the field (plan 23 · Z18)
+        "FIELD_CAUGHT",
+        // The Survey Corps' rank in Hisui (plan 23 · Z19)
+        "HISUI_RANK",
         // How many Pokédexes' diplomas the player holds (plan 40 · GE4)
         "DIPLOMAS",
         "FAINTED", "LEAD_SPECIES", "SECOND_SPECIES",
@@ -645,10 +649,12 @@ public static class ScriptParser
             case "safari":
             {
                 // A Safari Game of another game's own number of steps (plan 19 · K6: FireRed's Safari Zone is 600)
-                string safariWord = r.OneOf("start", "end", "objects");
+                string safariWord = r.OneOf("start", "end", "objects", "reserve");
                 // The Johto Safari Zone's Area Customizer (plan 38 · EX8): the area of the script's RESULT arranged
                 // (its number written, from 1 in the machine's order, or the RESULT a `choose` left, from 0)
                 if (safariWord == "objects") return new Instruction { Op = Op.Safari, Line = line, Name = "objects", Number = r.PeekNumber ? r.Int("an area from 1 to 12") : 0 };
+                // ...and a ground of Unova's reserve (plan 38 · EX9), of the script's RESULT or numbered from 1
+                if (safariWord == "reserve") return new Instruction { Op = Op.Safari, Line = line, Name = "reserve", Number = r.PeekNumber ? r.Int("a ground from 1 to 3") : 0 };
                 bool start = safariWord == "start";
                 // ...or of none: HeartGold's Safari Zone counts no steps (plan 20 · J8, part b: `safari start endless`)
                 bool endless = start && r.PeekWord("endless");
@@ -671,6 +677,16 @@ public static class ScriptParser
                     if (Models.Rides.RaceTracks.Get(track) == null) throw r.Error($"'{track}' is no track of race-tracks.json");
                     return new Instruction { Op = Op.Ride, Line = line, Name = raceWord, Other = track };
                 }
+                // ...and of the link rooms' games (plan 42 · PS9): `ride rope "joyful"`, `ride berries "mossdeep"`, and their bests
+                if (r.PeekWord("rope") || r.PeekWord("berries"))
+                {
+                    string gameWord = r.OneOf("rope", "berries");
+                    string linkRoom = r.Text("a link room's id");
+                    if (Models.LinkRooms.LinkGames.Room(linkRoom) == null) throw r.Error($"'{linkRoom}' is no link room");
+                    return new Instruction { Op = Op.Ride, Line = line, Name = gameWord, Other = linkRoom };
+                }
+                if (r.PeekWord("ropebest") || r.PeekWord("ropeturns") || r.PeekWord("roperuns") || r.PeekWord("berrybest") || r.PeekWord("berryruns"))
+                    return new Instruction { Op = Op.Ride, Line = line, Name = r.OneOf("ropebest", "ropeturns", "roperuns", "berrybest", "berryruns") };
                 if (r.PeekWord("surf") || r.PeekWord("runs") || r.PeekWord("best"))
                 {
                     string rideWord = r.OneOf("surf", "runs", "best");
@@ -966,8 +982,8 @@ public static class ScriptParser
                 string list = what == "prize" && r.PeekWord("mauville") ? r.OneOf("mauville")
                     : what == "prize" && r.PeekWord("goldenrod") ? r.OneOf("goldenrod")
                     : what == "prize" && r.PeekWord("lumiose") ? r.OneOf("lumiose") : "";
-                // An arcade cabinet (plan 42 · PS6): the match-three (0) or the picture-logic puzzle (1)
-                if (what == "cabinet") number = r.OneOf("match", "picture") == "match" ? 0 : 1;
+                // An arcade cabinet (plan 42 · PS6, PS10): the match-three (0), the picture-logic puzzle (1) or the pinball table (2)
+                if (what == "cabinet") number = Array.IndexOf(new[] { "match", "picture", "pinball" }, r.OneOf("match", "picture", "pinball"));
                 return new Instruction { Op = Op.GameCorner, Line = line, Name = what, Number = number, Other = list };
             }
             case "villa":
@@ -1268,6 +1284,43 @@ public static class ScriptParser
                 return new Instruction { Op = Op.Tour, Line = line, Name = tourWord, Other = tourWord is "ride" or "open" ? r.Text("a course's id") : null };
             }
 
+            // The loop catch (plan 44 · SD10): `loop go "<task>"`
+            // The cafés (plan 43 · LF9): `cafe menu "cabin"` asks the drinks, `cafe order "cabin"` pays for the one chosen
+            // and stamps the card, `cafe sip "cabin"` says its line, `cafe gift "cabin"` hands the tenth's gift over,
+            // `cafe card "cabin"` shows the card and `cafe orders "cabin"` works a shift behind the counter (plan 42 · PS10)
+            case "cafe":
+            {
+                string cafeWord = r.OneOf("menu", "order", "sip", "gift", "card", "orders");
+                return new Instruction { Op = Op.Cafe, Line = line, Name = cafeWord, Other = r.Text("a café's id") };
+            }
+
+            // The film desk (plan 43 · LF10): `film` opens it and waits; RESULT the films kept
+            case "film":
+                return new Instruction { Op = Op.Film, Line = line };
+
+            // A frenzied Noble's fight (plan 23 · Z19): `noble "Kleavor"` begins it with the Noble of that species standing
+            // in the place; the script ends there, and the fight's end runs the place's Calmed or DrivenBack
+            case "noble":
+                return new Instruction { Op = Op.Noble, Line = line, Name = r.Text("a Noble's species") };
+
+            // The travelling folk (plan 43 · LF9): `folk here "cabin"` (who sits in the café this week, RESULT 1 to 5 or 0),
+            // and what each of the five does: `folk sing`, `folk tell`, `folk swap`, `folk chat`, `folk teach`
+            case "folk":
+            {
+                string folkWord = r.OneOf("here", "sing", "tell", "swap", "chat", "teach");
+                return new Instruction { Op = Op.Folk, Line = line, Name = folkWord, Other = folkWord == "here" ? r.Text("a café's id") : "" };
+            }
+
+            // The neighbours (plan 43 · LF8), said of a neighbour in their home
+            case "neighbour":
+                return new Instruction { Op = Op.Neighbour, Line = line, Name = r.OneOf("greet", "beaten", "again", "taken", "battle", "take") };
+
+            case "loop":
+            {
+                string loopWord = r.OneOf("go");
+                return new Instruction { Op = Op.Loop, Line = line, Name = loopWord, Other = r.Text("a task's id") };
+            }
+
             // The delve (plan 44 · SD8, SD9): `delve go "<hollow>"`, `delve open "<hollow>"`, `delve able`, `delve board`,
             // `delve rank`, `delve reward`
             case "delve":
@@ -1343,7 +1396,7 @@ public static class ScriptParser
             case "craft":
             {
                 // (plan 34 · PD7's `craft deli`: the pantry's goods sold at a Paldean deli, with no kit needed)
-                string what = r.OneOf("has", "give", "take", "count", "open", "tm", "tradable", "trade", "pantry", "meal", "gather", "cleared", "crosses", "deli");
+                string what = r.OneOf("has", "give", "take", "count", "open", "tm", "tradable", "trade", "pantry", "meal", "gather", "cleared", "crosses", "deli", "learn", "knows");
                 // A dish eaten there and then (plan 39 · CR6): `craft meal "beanHotpot"`, or with its grade, `craft meal "beanHotpot" superb`
                 if (what == "meal")
                 {
@@ -1355,6 +1408,13 @@ public static class ScriptParser
                 // What a tree cut or a rock smashed leaves (plan 39 · CR2): `craft cleared tree`, `craft cleared rock`
                 if (what == "cleared")
                     return new Instruction { Op = Op.Craft, Line = line, Name = what, Other = r.OneOf("tree", "rock") };
+                // A pattern of the kit (plan 46 · CP13): `craft learn "mask_bear"`, `craft knows "mask_bear"`
+                if (what is "learn" or "knows")
+                {
+                    string pattern = r.Text("a pattern's id");
+                    if (!Models.Crafting.Patterns.Contains(pattern)) throw r.Error($"'{pattern}' is no pattern (Data/recipes.json's kit)");
+                    return new Instruction { Op = Op.Craft, Line = line, Name = what, Other = pattern };
+                }
                 if (what == "give" && r.PeekWord("kit"))
                 {
                     r.Next();

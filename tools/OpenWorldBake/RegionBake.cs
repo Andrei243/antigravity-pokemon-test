@@ -67,8 +67,12 @@ public static class RegionBake
         return held;
     }
 
-    /// <summary>A chunk's three levels as ChunkMeshes (what --seams and the pictures read), the finest first.</summary>
-    public static ChunkMesh[] Meshes(TerrainWorld land, OpenWorldFile world, int x, int z)
+    /// <summary>
+    /// A chunk's three levels as ChunkMeshes (what --seams and the pictures read), the finest first; with a
+    /// <paramref name="coverLand"/> (a season's land, plan 46 · CP16) every level's covers that land's, its shape and its
+    /// thinning the year's, so a season moves no vertex.
+    /// </summary>
+    public static ChunkMesh[] Meshes(TerrainWorld land, OpenWorldFile world, int x, int z, TerrainWorld? coverLand = null)
     {
         int cx = x - world.Chunks[0], cz = z - world.Chunks[1];
         var net = SurfaceNets.Net(land, cx, cz, Cell);
@@ -76,10 +80,12 @@ public static class RegionBake
         int n = net.VertexCount;
         var normals = new D3[n];
         for (int v = 0; v < n; v++) normals[v] = new D3(finest.Normals[v * 3], finest.Normals[v * 3 + 1], finest.Normals[v * 3 + 2]);
-        var covers = finest.Covers[..n];
         var meshes = new ChunkMesh[Levels];
+        // (the thinning goes by the year's covers, so a season's levels are the year's triangles)
+        var thinned = Thinning.Thin(net, finest.Covers[..n], Thinned);
+        if (coverLand != null) finest = SurfaceNets.Finish(coverLand, net, 0, Skirts[0]);
+        var covers = finest.Covers[..n];
         meshes[0] = finest;
-        var thinned = Thinning.Thin(net, covers, Thinned);
         for (int l = 0; l < thinned.Count; l++)
         {
             var (chunk, source) = thinned[l];
@@ -113,6 +119,19 @@ public static class RegionBake
     {
         var water = WaterOf(land, x, z);
         return Meshes(land, world, x, z).Select(m => ToBaked(m, x, z, water)).ToArray();
+    }
+
+    /// <summary>
+    /// A season's covers of a chunk's three levels (plan 46 · CP16): each level's vertices' covers under the season's land,
+    /// or null for a level whose covers are the year's (<paramref name="year"/>) to the last.
+    /// </summary>
+    public static OpenCover[]?[] SeasonCovers(TerrainWorld land, TerrainWorld seasonLand, OpenWorldFile world, int x, int z, BakedChunk[] year)
+    {
+        var meshes = Meshes(land, world, x, z, seasonLand);
+        var found = new OpenCover[]?[meshes.Length];
+        for (int l = 0; l < meshes.Length; l++)
+            if (!meshes[l].Covers.AsSpan().SequenceEqual(year[l].Covers)) found[l] = meshes[l].Covers;
+        return found;
     }
 
     static BakedChunk ToBaked(ChunkMesh mesh, int x, int z, int[] water)
@@ -184,15 +203,40 @@ public static class RegionBake
         var land = description.Land();
         var chunks = ChunksOf(world).ToList();
         var baked = new BakedChunk[chunks.Count][];
+        // The seasons' lands (plan 46 · CP16), in the year's order; none for a region whose descriptions name none
+        var seasons = RegionDescription.SeasonNames.Where(n => world.Seasons?.ContainsKey(n) == true).Select(n => (Name: n, Land: description.Land(n))).ToList();
+        var seasonal = new OpenCover[]?[chunks.Count][][];
         Parallel.For(0, chunks.Count, i =>
         {
             var (x, z) = chunks[i];
-            if (only == null || only(x, z)) baked[i] = Chunk(land, world, x, z);
+            if (only != null && !only(x, z)) return;
+            baked[i] = Chunk(land, world, x, z);
+            seasonal[i] = seasons.Select(s => SeasonCovers(land, s.Land, world, x, z, baked[i])).ToArray();
         });
         var files = new SortedDictionary<string, byte[]>(StringComparer.Ordinal);
         for (int i = 0; i < chunks.Count; i++)
             if (baked[i] != null)
                 foreach (var chunk in baked[i]) files[BakedChunk.FileName(chunk.ChunkX, chunk.ChunkZ, chunk.Level)] = chunk.Bytes();
+        // A season's covers beside the chunks it changes, and the index's list of them
+        SortedDictionary<string, List<int[]>>? seasonIndex = seasons.Count > 0 ? new(StringComparer.Ordinal) : null;
+        for (int s = 0; s < seasons.Count; s++)
+        {
+            var season = Enum.Parse<PokemonPlatinumEngine.Core.Season>(seasons[s].Name, ignoreCase: true);
+            var listed = new List<int[]>();
+            for (int i = 0; i < chunks.Count; i++)
+            {
+                if (seasonal[i] == null) continue;
+                bool any = false;
+                for (int l = 0; l < seasonal[i][s].Length; l++)
+                    if (seasonal[i][s][l] is { } covers)
+                    {
+                        files[BakedSeasonCovers.FileName(season, chunks[i].X, chunks[i].Z, l)] = BakedSeasonCovers.Bytes(chunks[i].X, chunks[i].Z, l, covers);
+                        any = true;
+                    }
+                if (any) listed.Add(new[] { chunks[i].X, chunks[i].Z });
+            }
+            seasonIndex![seasons[s].Name] = listed;
+        }
         // The navigation mesh (plan 32 · OW4) is the whole region's: baked only with every chunk, after them, on one thread
         // with the places' solids and water laid by hand (plan 32 · OW6: a house's block is walked round, never through)
         if (only == null)
@@ -208,7 +252,8 @@ public static class RegionBake
             CellMm = Mm.Of(Cell),
             LevelErrorsMm = new[] { 0 }.Concat(Thinned.Select(t => Mm.Of(t.MaxError))).ToList(),
             Chunks = chunks.Select(c => new[] { c.X, c.Z }).ToList(),
-            Source = description.Source
+            Source = description.Source,
+            Seasons = seasonIndex
         };
         files["index.json"] = System.Text.Encoding.UTF8.GetBytes(JsonSerializer.Serialize(index, GameDataFiles.Json) + "\n");
         return files;
@@ -243,8 +288,9 @@ public static class RegionBake
         return found;
     }
 
+    // (a season's covers too, plan 46 · CP16: a season that no longer changes a chunk leaves no file behind)
     static IEnumerable<string> ExistingChunkFiles(string baked) =>
         Directory.Exists(baked)
-            ? Directory.GetFiles(baked, "*.chunk", SearchOption.AllDirectories).Select(f => Path.GetRelativePath(baked, f).Replace('\\', '/')).OrderBy(f => f, StringComparer.Ordinal)
+            ? Directory.GetFiles(baked, "*.chunk", SearchOption.AllDirectories).Concat(Directory.GetFiles(baked, "*.covers", SearchOption.AllDirectories)).Select(f => Path.GetRelativePath(baked, f).Replace('\\', '/')).OrderBy(f => f, StringComparer.Ordinal)
             : Enumerable.Empty<string>();
 }

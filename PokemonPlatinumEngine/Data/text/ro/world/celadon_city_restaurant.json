@@ -82,6 +82,66 @@
         ]
       }
     },
+    "celadon_city_restaurant.barista": {
+      "name": {
+        "en": [
+          "Barista"
+        ],
+        "text": [
+          "Barista"
+        ]
+      }
+    },
+    "celadon_city_restaurant.folk_singer": {
+      "name": {
+        "en": [
+          "Marrow Finch"
+        ],
+        "text": [
+          "Marrow Finch"
+        ]
+      }
+    },
+    "celadon_city_restaurant.folk_storyteller": {
+      "name": {
+        "en": [
+          "Old Pell Dunmore"
+        ],
+        "text": [
+          "Bătrânul Pell Dunmore"
+        ]
+      }
+    },
+    "celadon_city_restaurant.folk_swapper": {
+      "name": {
+        "en": [
+          "Juniper Tack"
+        ],
+        "text": [
+          "Juniper Tack"
+        ]
+      }
+    },
+    "celadon_city_restaurant.folk_chatterer": {
+      "name": {
+        "en": [
+          "Bettina Quillfeather"
+        ],
+        "text": [
+          "Bettina Quillfeather"
+        ]
+      }
+    },
+    "celadon_city_restaurant.folk_collector": {
+      "name": {
+        "en": [
+          "Verbena Glossop"
+        ],
+        "text": [
+          "Verbena Glossop"
+        ]
+      }
+    },
     "celadon_city_restaurant.meal_stand": {
       "name": {
         "en": [

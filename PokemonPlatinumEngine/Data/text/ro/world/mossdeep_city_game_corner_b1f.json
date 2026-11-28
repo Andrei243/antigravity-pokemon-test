@@ -11,12 +11,12 @@
       },
       "dialog": {
         "en": [
-          "I'm practising Pokémon Jump. You count the turns of the rope and jump on the beat. Hup!",
-          "It's really a game for friends, all jumping together. Maybe one day enough people will come to play."
+          "I'm Pippa. I'm practising for the skipping game. You jump as the rope comes round to your feet. Hup!",
+          "Ask the guide upstairs for a game, and I'll jump right beside you."
         ],
         "text": [
-          "Exersez Pokémon Jump. Numeri învârtirile corzii și sari pe ritm. Hop!",
-          "E de fapt un joc pentru prieteni, care sar cu toții împreună. Poate într-o zi vor veni destui oameni să joace."
+          "Sunt Pippa. Exersez la săritul coardei. Sari când coarda îți ajunge la picioare. Hop!",
+          "Cere-i ghidului de sus un joc și sar chiar lângă tine."
         ]
       }
     }

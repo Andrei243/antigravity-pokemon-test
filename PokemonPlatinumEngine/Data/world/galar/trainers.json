@@ -2592,5 +2592,54 @@
         "personality": 3497779200
       }
     ]
+  },
+  // Plan 33 · wave 119 (ours): Route 10's two trainers, between the station and Wyndon's south gate
+  {
+    "id": "galar_hiker_emrys",
+    "name": "Emrys",
+    "class": "Hiker",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 100,
+    "party": [
+      {
+        "species": "Boldore",
+        "level": 43,
+        "ivScale": 0,
+        "personality": 2183390117
+      },
+      {
+        "species": "Rhydon",
+        "level": 44,
+        "ivScale": 0,
+        "personality": 905166652
+      }
+    ]
+  },
+  {
+    "id": "galar_beauty_nerys",
+    "name": "Nerys",
+    "class": "Beauty",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 120,
+    "party": [
+      {
+        "species": "Vanilluxe",
+        "level": 44,
+        "ivScale": 0,
+        "personality": 3611207890
+      },
+      {
+        "species": "Froslass",
+        "level": 45,
+        "ivScale": 0,
+        "personality": 1478832541
+      }
+    ]
   }
 ]

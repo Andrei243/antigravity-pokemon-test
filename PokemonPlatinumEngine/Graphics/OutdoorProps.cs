@@ -136,7 +136,7 @@ internal static class OutdoorProps
     {
         Architecture.Clapboard or Architecture.Cottage or Architecture.Resort => FenceKind.White,
         Architecture.City or Architecture.Brick or Architecture.Stone or Architecture.Townhouse or Architecture.Harbour
-            or Architecture.Seaside or Architecture.Snow => FenceKind.Iron,
+            or Architecture.Seaside or Architecture.Snow or Architecture.Capital or Architecture.Coast => FenceKind.Iron,
         _ => FenceKind.Wood
     };
 

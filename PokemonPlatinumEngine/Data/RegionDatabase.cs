@@ -954,6 +954,8 @@ public static class RegionDatabase
             {
                 // Plan 35 · BN5: the pasture every PC of the region leads to (a copy of one plan)
                 "UnovaPasture",
+                // Plan 38 · EX9: the Floccesy Reserve and its gate, maps of ours
+                "UnovaReserve_Gate", "UnovaReserve",
                 "Unova",
                 // Plan 22 · U2: Aspertia City's rooms, its gate to Route 19, its school and the Gym behind it, Floccesy
                 // Town's rooms and the ranch's field, each a matrix of the import
@@ -1274,6 +1276,8 @@ public static class RegionDatabase
                 // Plan 34 · PD8, its second session: the Zero Gate's hall on the crater's rim, Area Zero down the crater
                 // with its four research stations (a cave-set grid map), and the Zero Lab at its bottom
                 "AreaZero_Gate", "AreaZero", "AreaZero_ZeroLab",
+                // Plan 34 · PD9: the academy's battle court, where the Academy Ace Tournament is fought after the Way Home
+                "Mesagoza_AceCourt",
             }
         },
         // Side regions stand after the chain (plan 23 · Z17)
@@ -1290,6 +1294,10 @@ public static class RegionDatabase
                 "JubilifeVillage",
                 // Plan 23 · Z17: Galaxy Hall, the player's quarters, the Wallflower and the general store, hand-made map files
                 "JubilifeVillage_GalaxyHall", "JubilifeVillage_Quarters", "JubilifeVillage_Wallflower", "JubilifeVillage_GeneralStore",
+                // Plan 23 · Z18: the first open area, a matrix of its own
+                "ObsidianFieldlands",
+                // Plan 23 · Z18, second part: the Crimson Mirelands, a matrix of its own
+                "CrimsonMirelands",
             }
         },
         new()

@@ -111,8 +111,9 @@ public partial class GameEngine
         /// <summary>The arcade's two cabinets and their records (plan 42 · PS6).</summary>
         public UI.MatchThreeScreen MatchThree => game.flow.MatchThreeScreen;
         public UI.PictureLogicScreen PictureLogic => game.flow.PictureLogicScreen;
+        public UI.PinballScreen Pinball => game.flow.PinballScreen;
         public Models.Cabinets.CabinetRecords Cabinets => game.flow.Cabinets;
-        /// <summary>Opens a cabinet as its script's <c>gamecorner cabinet</c> does: 0 the match-three, 1 the picture-logic puzzle.</summary>
+        /// <summary>Opens a cabinet as its script's <c>gamecorner cabinet</c> does: 0 the match-three, 1 the picture-logic puzzle, 2 the pinball table.</summary>
         public void OpenCabinet(int which) => game.OpenCabinet(which);
         public UI.SlotMachineScreen Slots => game.flow.SlotMachineScreen;
         public UI.ReelMachineScreen Reels => game.flow.ReelMachineScreen;
@@ -174,6 +175,9 @@ public partial class GameEngine
         /// <summary>The player's base set by hand (a test of the way in at its spot, plan 43 · LF7).</summary>
         public void SecretBaseSet(Models.SecretBaseSave? home) => game.flow.SecretBase = home;
         public List<Models.StoredDecoration> Decorations => game.flow.Decorations;
+        /// <summary>Today's neighbours of a region and the flags taken from them (plan 43 · LF8).</summary>
+        public IReadOnlyList<Models.Neighbour> NeighboursIn(Data.Region region) => game.NeighboursIn(region);
+        public Models.HomeFlagsState HomeFlags => game.flow.HomeFlags;
         /// <summary>Each region's bedroom at home as it was decorated (plan 43 · LF7), and its decorating opened at its computer.</summary>
         public Dictionary<string, List<Models.PlacedDecoration>> Bedrooms => game.flow.Bedrooms;
         public bool OpenBedroomDecoration() => game.OpenBedroomDecoration();
@@ -423,6 +427,40 @@ public partial class GameEngine
         public bool KeepWildInSight(float dt) => game.KeepWildInSight(dt);
         /// <summary>One in sight met, as walking into it meets it (plan 10 · F5).</summary>
         public bool MeetSeen(FieldPokemon.Wild seen) => game.MeetSeen(seen);
+        /// <summary>A wild Pokémon a tool makes stands in sight at a tile of the player's map, facing a way (plan 23 · Z18).</summary>
+        public FieldPokemon.Wild StandWild(string species, int level, int x, int y, Direction facing, bool alpha = false)
+        {
+            var entry = new WildEncounterEntry { SpeciesName = species, MinLevel = level, MaxLevel = level, Weight = 1, Alpha = alpha };
+            var pokemon = new Pokemon(PokemonDatabase.Get(species)!, level, game.fieldRandom);
+            if (alpha) Alphas.Apply(pokemon, game.fieldRandom);
+            return game.wildInSight.Stand(game.flow.Map, x, y, facing, pokemon, entry, game.PutWild);
+        }
+        /// <summary>Whether a ball may be thrown from the field where the player stands (plan 23 · Z18).</summary>
+        public bool FieldCatchHere => game.FieldCatchHere;
+        /// <summary>The Let's Go key on the grid where a ball may be thrown, as the field reads it (plan 23 · Z18): true when the key was the throw's.</summary>
+        public bool ThrowFromTheField() => game.ThrowFromTheField();
+        /// <summary>The ball the next throw would take (plan 23 · Z18), or null with none.</summary>
+        public ItemData? BallInHand() => game.BallInHand();
+        /// <summary>The shoulders turning what is in hand a step (plan 23 · Z18, second part), as the field reads them.</summary>
+        public bool TurnTheHand(int step) => game.TurnTheHand(step);
+        /// <summary>Whether the hand holds the team's first Pokémon, to be sent at a wild one, rather than a ball (plan 23 · Z18, second part).</summary>
+        public bool HoldsPokemon => game.HoldsPokemon;
+        /// <summary>What the hand may hold, in turn: the balls by name, then null for the team's first Pokémon (plan 23 · Z18, second part).</summary>
+        public IReadOnlyList<string?> HandChoices() => game.HandChoices();
+        /// <summary>The wild Pokémon in sight the next throw is aimed at and how far off (plan 23 · Z18, second part), or null.</summary>
+        public (FieldPokemon.Wild Wild, int Distance)? WildAhead() => game.WildAhead();
+        /// <summary>The ball last thrown, which the next throw takes while any is left (plan 23 · Z18): a tool puts a ball in hand by naming it.</summary>
+        public string? LastFieldBallName { get => game.lastFieldBall; set => game.lastFieldBall = value; }
+        /// <summary>The throw playing now (plan 23 · Z18), or null.</summary>
+        public FieldThrowShow? FieldThrow => game.FieldThrowNow;
+
+        /// <summary>A frenzied Noble's fight under way (plan 23 · Z19), or null.</summary>
+        public NobleFight? Noble => game.NobleNow;
+        /// <summary>What the last throw came to, and the Pokémon it caught (plan 23 · Z18).</summary>
+        public FieldThrowResult? LastFieldThrow => game.LastFieldThrow;
+        public Pokemon? LastFieldCatch => game.LastFieldCatch;
+        /// <summary>A frame of the throw playing now (plan 23 · Z18), as the field runs it: true while it holds the field.</summary>
+        public bool KeepTheThrow(float dt) => game.KeepTheThrow(dt);
         /// <summary>A Pokémon of the team walks behind the player as a thing of the map, as <c>amity walk</c> has it (plan 06 · R16c).</summary>
         public void WalkWith(NPC body, Pokemon pokemon) => game.WalkWith(body, pokemon);
         /// <summary>The game written to its slot's save where the player stands, as the save screen writes it.</summary>
@@ -470,6 +508,10 @@ public partial class GameEngine
         public bool AskingToRecord => game.flow.RecordAsked;
         /// <summary>The Vs. Recorder's list of the battles it kept (plan 08 · P11).</summary>
         public ReplayListScreen ReplayList => game.flow.ReplayListScreen;
+        /// <summary>The film desk (plan 43 · LF10), the folder its films are kept in, and opening it.</summary>
+        public FilmDeskScreen FilmDesk => game.flow.FilmDeskScreen;
+        public string FilmsFolder { get => game.FilmsFolder; set => game.FilmsFolder = value; }
+        public void OpenFilmDesk() => game.OpenFilmDesk();
         /// <summary>The migration's screen (plan 08 · P21), the folder it reads and the clock it is done by.</summary>
         public MigrateScreen Migrate => game.flow.MigrateScreen;
         public string MigrateFolder { get => game.MigrateFolder; set => game.MigrateFolder = value; }

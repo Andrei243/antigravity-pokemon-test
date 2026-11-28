@@ -201,6 +201,8 @@ public class ScriptTests
           safari start endless
           safari objects
           safari objects 4
+          safari reserve
+          safari reserve 2
           safari end
           bicycle on
           bicycle off
@@ -255,6 +257,8 @@ public class ScriptTests
           craft tradable
           craft trade
           craft pantry
+          craft learn "mask_bear"
+          craft knows "mask_bear"
           craft crosses
           craft meal "beanHotpot"
           craft meal "campStew" superb
@@ -300,6 +304,27 @@ public class ScriptTests
           delve board
           delve rank
           delve reward
+          loop go "fallen_trunk"
+          cafe menu "cabin"
+          cafe order "cabin"
+          cafe sip "cabin"
+          cafe gift "cabin"
+          cafe card "cabin"
+          cafe orders "cabin"
+          folk here "cabin"
+          folk sing
+          folk tell
+          folk swap
+          folk chat
+          folk teach
+          neighbour greet
+          neighbour beaten
+          neighbour again
+          neighbour taken
+          neighbour battle
+          neighbour take
+          film
+          noble "Kleavor"
           train open
           train drill
           train reset all
@@ -395,6 +420,7 @@ public class ScriptTests
           gamecorner pay
           gamecorner cabinet match
           gamecorner cabinet picture
+          gamecorner cabinet pinball
           gamecorner prize lumiose
           villa catalogue
           villa choose "Table"
@@ -964,6 +990,13 @@ public class ScriptTests
           ride raceruns "blossom"
           ride racebest "blossom"
           ride race "blossom"
+          ride rope "joyful"
+          ride berries "mossdeep"
+          ride ropebest
+          ride ropeturns
+          ride roperuns
+          ride berrybest
+          ride berryruns
           studio shoot "emptySeat"
           studio open "gildedHour"
           studio stars "emptySeat"

@@ -109,6 +109,9 @@ public sealed class CabinetRecords
     public IReadOnlyCollection<string> StagesCleared => cleared;
     public IReadOnlyDictionary<string, int> Pictures => pictures;
 
+    /// <summary>The key the pinball table's best score is kept under among <see cref="CabinetsSave.BestScores"/> (plan 42 · PS10).</summary>
+    public const string PinballKey = "pinball";
+
     public bool HasCleared(string stage) => cleared.Contains(stage);
     public int BestOf(string stage) => best.TryGetValue(stage, out int b) ? b : 0;
     public bool HasSolved(string species) => pictures.ContainsKey(species);

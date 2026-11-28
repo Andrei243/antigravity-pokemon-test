@@ -70,10 +70,48 @@
     },
     {
       "en": [
-        "Your entry trial is out in the Fieldlands, is it? The captain will send for you when everything's ready. Rest up till then."
+        "Your entry trial is out in the Fieldlands, is it? The professor is waiting at the base camp. Shall we see you through?"
       ],
       "text": [
-        "Proba ta de intrare e afară, în Fieldlands, nu? Căpitana va trimite după tine când totul e gata. Odihnește-te până atunci."
+        "Proba ta de intrare e afară, în Fieldlands, nu? Profesorul te așteaptă în tabăra de bază. Te lăsăm să treci?"
+      ]
+    },
+    {
+      "en": [
+        "Out to the Obsidian Fieldlands again, Survey Corps?"
+      ],
+      "text": [
+        "Din nou spre Obsidian Fieldlands, Survey Corps?"
+      ]
+    },
+    {
+      "en": [
+        "Mind yourself out there. The gate stays open for the Galaxy Team."
+      ],
+      "text": [
+        "Ai grijă de tine acolo. Poarta rămâne deschisă pentru Galaxy Team."
+      ]
+    },
+    {
+      "en": [
+        "Out to the wilds, Survey Corps? Where to?",
+        "The Obsidian Fieldlands",
+        "The Crimson Mirelands",
+        "Not now"
+      ],
+      "text": [
+        "Mergi în sălbăticie, Survey Corps? Încotro?",
+        "Obsidian Fieldlands",
+        "Crimson Mirelands",
+        "Nu acum"
+      ]
+    },
+    {
+      "en": [
+        "The Mirelands, is it? Watch your footing in that mud."
+      ],
+      "text": [
+        "În Mirelands, deci? Ai grijă pe unde calci prin noroiul ăla."
       ]
     }
   ],

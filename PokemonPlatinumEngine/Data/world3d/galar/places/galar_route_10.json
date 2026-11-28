@@ -1,0 +1,79 @@
+{
+  // Route 10 (plan 33 · wave 119; docs/mechanics/rulings.md, "Route 10"): the snowfields between Circhester and Wyndon,
+  // snowing all year. The train from Hammerlocke stops at the route's little station in the south-east, the line beyond
+  // it buried, and the challengers walk on west along the foot of the wall, north up the west side and east to Wyndon's
+  // south gate. Two trainers on the way and the snow's own Pokémon, the strongest of them near the gate. Our own route
+  // at about half the original's distances. Scripts: Data/scripts/galar_route_10.txt
+  "markers": [
+    // Where the train from Hammerlocke lets its riders off, facing the way on
+    { "name": "route10_station", "at": [128, 26.3, -1556], "yaw": 270 },
+    { "name": "route10_bend", "at": [-134, 26.3, -1586], "yaw": 180 },
+    { "name": "route10_north", "at": [-92, 26.3, -1616], "yaw": 180 }
+  ],
+  "zones": [
+    {
+      "name": "route_10_south",
+      "polygon": [[-116, -1572], [116, -1572], [116, -1546], [-116, -1546]],
+      "minY": 20, "maxY": 34,
+      "slots": [
+        { "species": "Snom", "minLevel": 42, "maxLevel": 44, "weight": 20 },
+        { "species": "Vanillish", "minLevel": 42, "maxLevel": 44, "weight": 15 },
+        { "species": "Snorunt", "minLevel": 42, "maxLevel": 44, "weight": 15 },
+        { "species": "Swinub", "minLevel": 42, "maxLevel": 44, "weight": 15 },
+        { "species": "Piloswine", "minLevel": 43, "maxLevel": 45, "weight": 10 },
+        { "species": "Pawniard", "minLevel": 42, "maxLevel": 44, "weight": 15 },
+        { "species": "Froslass", "minLevel": 44, "maxLevel": 46, "weight": 10, "time": "Night" }
+      ],
+      "rustle": [
+        { "species": "Swinub", "minLevel": 42, "maxLevel": 44, "weight": 30 },
+        { "species": "Snom", "minLevel": 42, "maxLevel": 44, "weight": 30 },
+        { "species": "Bergmite", "minLevel": 43, "maxLevel": 45, "weight": 10 }
+      ],
+      "density": 3, "cap": 6
+    },
+    {
+      "name": "route_10_north",
+      "polygon": [[-150, -1626], [-60, -1626], [-60, -1600], [-118, -1600], [-118, -1572], [-150, -1572]],
+      "minY": 20, "maxY": 34,
+      "slots": [
+        { "species": "Klang", "minLevel": 44, "maxLevel": 46, "weight": 15 },
+        { "species": "Sneasel", "minLevel": 44, "maxLevel": 46, "weight": 15 },
+        { "species": "Beartic", "minLevel": 45, "maxLevel": 47, "weight": 10 },
+        { "species": "Duraludon", "minLevel": 45, "maxLevel": 47, "weight": 10 },
+        { "species": "Bisharp", "minLevel": 46, "maxLevel": 48, "weight": 10 },
+        { "species": "Weavile", "minLevel": 46, "maxLevel": 48, "weight": 8, "time": "Night" },
+        { "species": "Piloswine", "minLevel": 45, "maxLevel": 47, "weight": 15 },
+        // The strong ones, near the gate
+        { "species": "Mamoswine", "minLevel": 52, "maxLevel": 54, "weight": 4 },
+        { "species": "Rhyperior", "minLevel": 52, "maxLevel": 54, "weight": 3 }
+      ],
+      "density": 3, "cap": 5
+    }
+  ],
+  "solids": [
+    { "name": "Route 10's station", "min": [134, 25.4, -1564], "max": [152, 32, -1548], "building": { "kind": "terminal", "town": "galar", "sign": "ROUTE 10" } }
+  ],
+  "people": [
+    {
+      "name": "route10_station_staff", "at": [130, 26.3, -1566], "yaw": 270, "look": "clerk", "displayName": "Station Staff",
+      "script": "StationStaff"
+    },
+    {
+      "name": "route10_hiker", "at": [40, 26.3, -1560], "yaw": 90, "trainer": "galar_hiker_emrys",
+      "lines": ["The line's buried past the station every winter. Every winter I walk it, and every winter I battle!", "Walked into that one, didn't I."],
+      "sight": { "length": 9, "angle": 50 }
+    },
+    {
+      "name": "route10_beauty", "at": [-104, 26.3, -1612], "yaw": 270, "trainer": "galar_beauty_nerys",
+      "lines": ["Wyndon's just past the gate. Nobody walks into the capital without getting past me first!", "Go on, then. The capital's yours."],
+      "sight": { "length": 9, "angle": 50 }
+    }
+  ],
+  "trees": [
+    { "at": [112, -1548], "kind": "pine", "size": 1.0 },
+    { "at": [-20, -1548], "kind": "pine", "size": 1.1 },
+    { "at": [-146, -1556], "kind": "pine", "size": 0.9 },
+    { "at": [-146, -1622], "kind": "pine", "size": 1.0 },
+    { "at": [-64, -1624], "kind": "pine", "size": 0.9 }
+  ]
+}

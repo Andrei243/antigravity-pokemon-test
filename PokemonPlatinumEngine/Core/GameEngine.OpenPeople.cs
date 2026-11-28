@@ -109,7 +109,7 @@ public partial class GameEngine
 
     /// <summary>Whoever travels with the player, behind them on the player's own feet (none while the player rides, plan 30 · FM12).</summary>
     private OpenFollower? OpenFollowerNow(OpenField field) =>
-        flow.Along is { } along && !field.Player.Body.Mounted
+        flow.Along is { } along && !field.Player.Body.Mounted && !field.Player.Body.Cycling
             ? new OpenFollower(along.Pokemon?.LookName ?? along.Who.Key ?? along.Who.Name, field.Player.Pos, field.Player.Yaw, along.TrainerId)
             : null;
 

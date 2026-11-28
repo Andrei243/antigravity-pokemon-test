@@ -28,9 +28,11 @@ public partial class GameEngine
     /// <summary>Whether the decorating screen shows a secret base (and not the Underground's base).</summary>
     private bool decoratingBase;
 
-    private void LoadSecretBase(SecretBaseSave? save, List<StoredDecoration>? store, Dictionary<string, List<PlacedDecoration>>? bedrooms)
+    private void LoadSecretBase(SecretBaseSave? save, List<StoredDecoration>? store, Dictionary<string, List<PlacedDecoration>>? bedrooms, HomeFlagsSave? neighbours)
     {
         flow.SecretBase = save;
+        flow.HomeFlags.Load(neighbours);
+        ForgetTheNeighbourhood();
         flow.Decorations = store ?? new List<StoredDecoration>();
         flow.Bedrooms = bedrooms != null ? new Dictionary<string, List<PlacedDecoration>>(bedrooms, System.StringComparer.OrdinalIgnoreCase) : new(System.StringComparer.OrdinalIgnoreCase);
         // What stands in the base and the bedrooms is what the PC calls out, whatever an older file said
@@ -58,7 +60,8 @@ public partial class GameEngine
         if (flow.Map.SecretBaseSpots.ContainsKey((x, y)))
             return StartScript(FieldScripts.SecretBaseSpot);
         if (SecretBaseLayouts.IsBaseMap(flow.Map.Name) && flow.Map.InBounds(x, y) && flow.Map.BehaviourAt(x, y) == TileBehavior.Computer)
-            return StartScript(flow.Records.Visiting != null ? FieldScripts.FriendsBasePc : FieldScripts.SecretBasePc);
+            return StartScript(flow.Records.Visiting != null ? FieldScripts.FriendsBasePc
+                : flow.HomeFlags.Visiting != null ? FieldScripts.NeighbourPc : FieldScripts.SecretBasePc);
         // The computer in a bedroom at home, once the decoration PC holds anything (plan 43 · LF7): before then it is
         // the room's own computer, with whatever note is left on it
         if (Bedrooms.RegionOf(flow.Map.Name) != null && flow.Decorations.Count > 0 && Bedrooms.IsComputerAt(flow.Map, x, y))
@@ -76,12 +79,14 @@ public partial class GameEngine
                 // A friend's base mixed in at the record desk stands at its spot (plan 40 · GE10): visited, never made over
                 if (FriendsBaseAhead() != null) return 4;
                 if (flow.SecretBase == null) return 1;
-                return IsOwnBaseAt(flow.Map, spot.X, spot.Y) ? 2 : 3;
+                if (IsOwnBaseAt(flow.Map, spot.X, spot.Y)) return 2;
+                // A neighbour's home stands there today (plan 43 · LF8): visited, never made over
+                return NeighbourAhead() != null ? 5 : 3;
             case "kind":
                 return SpotAhead() is { } faced ? (int)(SecretBaseLayouts.Of(faced.Id)?.Kind ?? SecretBaseKind.None) : 0;
             case "open":
             {
-                if (SpotAhead() is not { } at || SecretBaseLayouts.Of(at.Id) == null) return 0;
+                if (SpotAhead() is not { } at || SecretBaseLayouts.Of(at.Id) == null || NeighbourAhead() != null) return 0;
                 flow.SecretBase = SecretBases.Open(flow.SecretBase, flow.Decorations, at.Id, flow.Map.Name, at.X, at.Y, flow.Player.GridX, flow.Player.GridY);
                 GoIntoSecretBase(first: true);
                 return 1;
@@ -89,7 +94,7 @@ public partial class GameEngine
             case "move":
             {
                 // The home's door to this spot, its room and pieces as they were (plan 43 · LF7)
-                if (SpotAhead() is not { } at || flow.SecretBase is not { } home || SecretBaseLayouts.Of(at.Id) == null) return 0;
+                if (SpotAhead() is not { } at || flow.SecretBase is not { } home || SecretBaseLayouts.Of(at.Id) == null || NeighbourAhead() != null) return 0;
                 SecretBases.MoveDoor(home, at.Id, flow.Map.Name, at.X, at.Y, flow.Player.GridX, flow.Player.GridY);
                 GoIntoSecretBase(first: false);
                 return 1;
@@ -97,7 +102,7 @@ public partial class GameEngine
             case "movein":
             {
                 // MOVE IN HERE at the home's PC: the room of the spot the door stands at, laid as it was last left
-                if (flow.Records.Visiting != null || flow.SecretBase is not { } home || !SecretBases.MoveIn(home, flow.Decorations)) return 0;
+                if (VisitingAnothersHome || flow.SecretBase is not { } home || !SecretBases.MoveIn(home, flow.Decorations, flow.HomeFlags.Pieces)) return 0;
                 GoIntoSecretBase(first: true);
                 return 1;
             }
@@ -105,13 +110,13 @@ public partial class GameEngine
                 // The bedroom at home decorated from the decoration PC (plan 43 · LF7), at its computer
                 return OpenBedroomDecoration() ? 1 : 0;
             case "visit":
-                return VisitFriendsBase() ? 1 : 0;
+                return VisitFriendsBase() || VisitNeighbour() ? 1 : 0;
             case "enter":
                 if (flow.SecretBase == null) return 0;
                 GoIntoSecretBase(first: false);
                 return 1;
             case "pc":
-                if (flow.Records.Visiting != null || flow.SecretBase == null || SecretBaseLayouts.OfMap(flow.Map.Name) != flow.SecretBase.Layout) return 0;
+                if (VisitingAnothersHome || flow.SecretBase == null || SecretBaseLayouts.OfMap(flow.Map.Name) != flow.SecretBase.Layout) return 0;
                 OpenSecretBaseDecoration();
                 return 1;
             case "packup":
@@ -142,6 +147,7 @@ public partial class GameEngine
     /// </summary>
     private void GoIntoSecretBase(bool first)
     {
+        flow.HomeFlags.Visiting = null;
         var room = flow.SecretBase!;
         var layout = room.Layout!;
         var map = MapDatabase.Get(layout.Map);
@@ -197,25 +203,15 @@ public partial class GameEngine
         // A friend's base being visited is laid out in its room in place of the player's own (plan 40 · GE10)
         if (flow.Records.Visiting is { Base: { } visited } friend && layout != null && visited.Layout == layout)
             LayOutFriendsBase(room, friend);
+        // and a neighbour's, with their flag over the PC while it is theirs (plan 43 · LF8)
+        else if (flow.HomeFlags.Visiting is { Neighbour: { } neighbour } call && layout != null && neighbour.Room == layout)
+            LayOutNeighbourBase(room, neighbour, call);
         else if (flow.SecretBase is { } own && layout != null && own.Layout == layout)
         {
             foreach (var (decoration, x, y) in SecretBases.Standing(own, flow.Decorations))
-            {
-                var (w, d) = decoration.Footprint;
-                var prop = new Prop { Type = PropType.Decoration, X = x, Y = y, Width = w, Depth = d, Model = DecorationArt.ModelPrefix + decoration.Id };
-                room.Props.Add(prop);
-                baseProps.Add(prop);
-                if (!decoration.Blocks || decoration.Placement == DecorationPlacement.Wall) continue;
-                // A tall one's top row stands before the wall, and is walked behind as Emerald's are
-                int top = decoration.Placement == DecorationPlacement.Tall && d > 1 ? 1 : 0;
-                for (int ty = y + top; ty < y + d; ty++)
-                    for (int tx = x; tx < x + w; tx++)
-                        if (room.InBounds(tx, ty) && !room.IsSolid(tx, ty))
-                        {
-                            room.SetSolid(tx, ty, true);
-                            baseSolid.Add((tx, ty));
-                        }
-            }
+                LayPiece(room, decoration, x, y);
+            // The flag of the home's rank, once a neighbour's flag has been taken (plan 43 · LF8)
+            if (flow.HomeFlags.Flags > 0) HangTheFlag(room, layout, "rank" + flow.HomeFlags.Rank);
             if (room.Warps.FirstOrDefault() is { } door)
             {
                 door.TargetMap = own.Map;
@@ -227,6 +223,25 @@ public partial class GameEngine
         world?.Forget(room, 0, 0, room.Width, room.Height);
     }
 
+    /// <summary>A decoration laid in a base's room as a prop, in the way where it blocks, and remembered to be taken back.</summary>
+    private void LayPiece(Map room, DecorationRecord decoration, int x, int y)
+    {
+        var (w, d) = decoration.Footprint;
+        var prop = new Prop { Type = PropType.Decoration, X = x, Y = y, Width = w, Depth = d, Model = DecorationArt.ModelPrefix + decoration.Id };
+        room.Props.Add(prop);
+        baseProps.Add(prop);
+        if (!decoration.Blocks || decoration.Placement == DecorationPlacement.Wall) return;
+        // A tall one's top row stands before the wall, and is walked behind as Emerald's are
+        int top = decoration.Placement == DecorationPlacement.Tall && d > 1 ? 1 : 0;
+        for (int ty = y + top; ty < y + d; ty++)
+            for (int tx = x; tx < x + w; tx++)
+                if (room.InBounds(tx, ty) && !room.IsSolid(tx, ty))
+                {
+                    room.SetSolid(tx, ty, true);
+                    baseSolid.Add((tx, ty));
+                }
+    }
+
     /// <summary>The base's PC (Emerald's <c>ShowSecretBaseDecorationMenu</c>): the shared decorating over its floor.</summary>
     private void OpenSecretBaseDecoration()
     {
@@ -234,7 +249,7 @@ public partial class GameEngine
         var floor = BaseFloor.Of(flow.Map, own.Layout!, baseSolid);
         decoratingBase = true;
         flow.State = GameState.Decoration;
-        var session = new DecoratingSession(SecretBases.Room(own, flow.Decorations, floor), flow.Decorations, SecretBases.KindOf);
+        var session = new DecoratingSession(SecretBases.Room(own, flow.Decorations, floor, flow.HomeFlags.Pieces), flow.Decorations, SecretBases.KindOf);
         flow.DecorationScreen.Open(session, Text.Of("secretBase.decorating"), piece => DecorationArt.PlanLook(piece.Kind));
     }
 

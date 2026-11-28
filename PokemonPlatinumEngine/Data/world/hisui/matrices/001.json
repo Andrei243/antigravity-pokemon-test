@@ -1,0 +1,20 @@
+{
+  "id": 1,
+  "width": 3,
+  "height": 3,
+  "chunks": [
+    " 9 10 11",
+    "12 13 14",
+    "15 16 17"
+  ],
+  "areas": [
+    " 2  2  2",
+    " 2  2  2",
+    " 2  2  2"
+  ],
+  "areaKeys": [
+    "obsidian_base_camp",
+    "obsidian_grandtree",
+    "obsidian_fieldlands"
+  ]
+}

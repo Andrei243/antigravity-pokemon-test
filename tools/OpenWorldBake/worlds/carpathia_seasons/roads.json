@@ -1,0 +1,6 @@
+{
+  "roads": [
+    // A path from the south edge past the cottage, ending at the ridge's foot
+    { "name": "the path", "points": [[0, 64], [-4, 30], [-14, 0], [-17, -11]], "width": 3, "shoulder": 1 }
+  ]
+}

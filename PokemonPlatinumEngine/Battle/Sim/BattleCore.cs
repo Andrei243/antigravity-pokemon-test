@@ -172,6 +172,12 @@ public sealed class CoreSetup
     public TaleTable? TaleTable { get; init; }
 
     /// <summary>
+    /// The winter masks the player holds (plan 46 · CP13; <see cref="WinterMasks"/>'s ids, those in the bag); null or
+    /// empty for none. A trainer has theirs as <see cref="Trainer.Masks"/>.
+    /// </summary>
+    public IReadOnlyList<string>? Masks { get; init; }
+
+    /// <summary>
     /// The player has a Tera Orb (plan 06 · R23): under rules with <see cref="Ruleset.Terastallization"/> one of their
     /// own Pokémon may Terastallize once in the battle. A trainer has theirs as <see cref="Trainer.TeraOrb"/>.
     /// </summary>
@@ -408,6 +414,7 @@ public sealed partial class BattleCore : IBattleContext
         TeraOrb = setup.TeraOrb;
         PlayerTales = setup.Tales;
         talesGiven = setup.TaleTable;
+        PlayerMasks = setup.Masks is { Count: > 0 } masks ? masks : null;
         Field.Frontier = Frontier;
         NoBattleItems = setup.NoBattleItems;
         Field.Inverse = Conditions.Inverse;
@@ -535,6 +542,8 @@ public sealed partial class BattleCore : IBattleContext
                 RefuseTwoTera(choices);
                 // And one tale (plan 46 · CP11)
                 RefuseTwoTales(choices);
+                // And one mask (plan 46 · CP13)
+                RefuseTwoMasks(choices);
                 break;
             case ReplacementRequest replacement:
                 if (choices.Count != 1 || choices[0].Kind != ChoiceKind.Switch || choices[0].Who != replacement.Place || !CanSendIn(At(replacement.Place), choices[0].SwitchTo))
@@ -566,7 +575,7 @@ public sealed partial class BattleCore : IBattleContext
     /// given from outside. Null when its numbers aren't a <see cref="BattleRandom"/>'s: nothing else comes out
     /// the same everywhere.
     /// </summary>
-    public BattleRecord? Record => startedFrom is uint seed ? new BattleRecord(seed, answers.ToList(), Inverse, OffersSwitch, Difficulty, RunLevelCap ?? 0, Format, CrossedExp, LaterMechanicsBarred, FriendPartner, InTheAir, Reclaimer) : null;
+    public BattleRecord? Record => startedFrom is uint seed ? new BattleRecord(seed, answers.ToList(), Inverse, OffersSwitch, Difficulty, RunLevelCap ?? 0, Format, CrossedExp, LaterMechanicsBarred, FriendPartner, InTheAir, Reclaimer, Styles) : null;
 
     /// <summary>
     /// A friend chooses for the partner's place (plan 13 · V20): there is a partner, and nobody inside the rules thinks
@@ -590,6 +599,7 @@ public sealed partial class BattleCore : IBattleContext
         if (CrossedExp != record.CrossedExp) throw new ArgumentException("A replay gives the record's own EXP (plan 18 · W4b-3): a crossed region's half again as such");
         if (FriendPartner != record.FriendPartner) throw new ArgumentException("A replay is answered for the partner's place where the recorded battle was (plan 13 · V20): a friend's answers as a friend's");
         if (InTheAir != record.InTheAir) throw new ArgumentException("A replay is fought where the recorded battle was (plan 14 · B2): a sky battle's in the air");
+        if (Styles != record.Styles) throw new ArgumentException("A replay offers the battle styles where the recorded battle did (plan 23 · Z19): Hisui's as Hisui's");
         if (Reclaimer != record.Reclaimer) throw new ArgumentException("A replay carries the Reclaimer where the recorded battle did (plan 44 · SD1): a reclaim's ball as thrown");
         if (record.Format is { } format && format != Format) throw new ArgumentException("A replay is fought in the record's own format (plan 14 · B3): a horde's as a horde");
         Start();
@@ -749,6 +759,8 @@ public sealed partial class BattleCore : IBattleContext
                 chosen = AsTheTeraRulesLet(b, chosen);
                 // And tell a tale only where they let it (plan 46 · CP11)
                 chosen = AsTheTaleRulesLet(b, chosen);
+                // And wear a mask only where they let it (plan 46 · CP13)
+                chosen = AsTheMaskRulesLet(b, chosen);
                 ChooseMegas(new[] { chosen });
                 choices.Add(chosen);
             }
@@ -776,6 +788,10 @@ public sealed partial class BattleCore : IBattleContext
         {
             Emit(new TrainersStand(Trainers[0].TrainerClass, Trainers.Count > 1 ? Trainers[1].TrainerClass : null));
             Say(IsRoyal ? RoyalBegins()
+                // A battle of four between players: each side reads the other's two (plan 13 · V21)
+                : Link && Partner != null && Trainers.Count > 1
+                ? Narration.Sided(BattleSide.Player, Text.Of("battle.wouldLikeToBattle", ("trainer", Trainers[0].FullTitle), ("trainer2", Trainers[1].FullTitle)),
+                    Text.Of("battle.wouldLikeToBattle", ("trainer", PlayerTitle), ("trainer2", Partner.FullTitle)))
                 : Trainers.Count > 1
                 ? Text.Of("battle.wouldLikeToBattle", ("trainer", Trainers[0].FullTitle), ("trainer2", Trainers[1].FullTitle))
                 : Link ? Narration.Sided(BattleSide.Player, Text.Of("battle.wantsToBattle", ("trainer", Trainers[0].FullTitle)), Text.Of("battle.wantsToBattle", ("trainer", PlayerTitle)))
@@ -854,6 +870,8 @@ public sealed partial class BattleCore : IBattleContext
         }
         Field.Side(BattleSide.Player).FollowMe = null;
         Field.Side(BattleSide.Enemy).FollowMe = null;
+        // A Pokémon in the bear's mask draws the foes' moves meant for its allies (plan 46 · CP13)
+        BearsDrawTheFoes();
 
         // Every place draws a number for the turn; a Quick Claw works on one in five of them
         for (int i = 0; i < speedRolls.Length; i++) speedRolls[i] = rng.Roll(RollKind.Speed, 65536);
@@ -877,7 +895,8 @@ public sealed partial class BattleCore : IBattleContext
                 // The Dynamaxes come after them (plan 06 · R22; Showdown's runDynamax, order 105)
                 // And the Terastallizations after those (plan 06 · R23; Showdown's terastallize, order 106)
                 // And the tales after those (plan 46 · CP11)
-                if (MegaEvolutions(waiting) | Dynamaxes(waiting) | Terastallizations(waiting) | TellTales(waiting))
+                // And the masks after the tales (plan 46 · CP13)
+                if (MegaEvolutions(waiting) | Dynamaxes(waiting) | Terastallizations(waiting) | TellTales(waiting) | WearMasks(waiting))
                 {
                     if (Result != BattleResult.None) yield break;
                     waiting = Order(waiting);
@@ -1418,8 +1437,9 @@ public sealed partial class BattleCore : IBattleContext
         // A raid ends at the raiders' fourth fall, or as the boss falls, and never because the raiders are all down at once (plan 33 · GL3)
         if (EndTheRaid()) return;
         // Beside a partner the player is beaten once their own party is down, whatever the partner has left
-        // (BattleControllerPlayer_CheckBattleOver, for a battle with an AI partner)
-        bool beaten = !IsRaid && (Partner != null ? !PlayerParty.Members.Any(p => !p.IsFainted) : SideDefeated(PlayerSlots));
+        // (BattleControllerPlayer_CheckBattleOver, for a battle with an AI partner). A battle of four between players
+        // has no AI partner: its first side, like its second, is beaten once both its teams are down (plan 13 · V21)
+        bool beaten = !IsRaid && (Partner != null && !Link ? !PlayerParty.Members.Any(p => !p.IsFainted) : SideDefeated(PlayerSlots));
         if (beaten)
         {
             // subscript_battle_lost: a share of the money, by the team's highest level and the badges
@@ -1483,6 +1503,8 @@ public sealed partial class BattleCore : IBattleContext
         GiveBackMegas();
         // And a Terastallization ends (plan 06 · R23)
         EndTerastallizations();
+        // And every mask comes off, its wearer's ability given back (plan 46 · CP13)
+        TakeOffMasks();
         foreach (var (pokemon, item) in knockedOff) pokemon.HeldItem ??= item;
         knockedOff.Clear();
         if (result == BattleResult.PlayerVictory && !Frontier && !NoRewards) PickUp();

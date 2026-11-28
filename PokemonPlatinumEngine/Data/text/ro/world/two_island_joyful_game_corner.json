@@ -57,22 +57,5 @@
       }
     }
   },
-  "signs": {
-    "TwoIsland_JoyfulGameCorner_EventScript_ShowPokemonJumpRecords": {
-      "en": [
-        "A board for the records of the game corner's games. It's blank for now."
-      ],
-      "text": [
-        "Un panou pentru recordurile jocurilor din sala de jocuri. Deocamdată e gol."
-      ]
-    },
-    "TwoIsland_JoyfulGameCorner_EventScript_ShowDodrioBerryPickingRecords": {
-      "en": [
-        "A board for the records of the game corner's games. It's blank for now."
-      ],
-      "text": [
-        "Un panou pentru recordurile jocurilor din sala de jocuri. Deocamdată e gol."
-      ]
-    }
-  }
+  "signs": {}
 }

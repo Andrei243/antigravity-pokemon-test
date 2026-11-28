@@ -5,6 +5,14 @@
 # The people: laventon at the south gate (FLAG_HISUI_HIDE_LAVENTON_VILLAGE, cleared as he leaves the beach).
 
 
+# Coming to the village with the trial waiting: a game saved before plan 23 · Z18 kept the last objective of Z17's
+# chapter (999), which is now the Survey Corps' own; the trial's is put back, and no story version is needed
+script OnEnter
+  if var VAR_HISUI_STORY != 7 end
+  objective hisuiTrial
+  end
+
+
 # Up from Prelude Beach into the village for the first time: the professor goes to report, and sends the player to wait
 script Welcome
   scene "The professor at the south gate"
@@ -32,14 +40,36 @@ script Laventon
 
 
 # The front gate's guards: the Obsidian Fieldlands lie beyond, for members of the Galaxy Team alone until the entry
-# trial (plan 23 · Z18)
+# trial; from the night in the quarters on they see the player through to the Fieldlands Camp (plan 23 · Z18)
 script FrontGate
   speaker "Gate Guard"
   if var VAR_HISUI_STORY >= 7 goto Trial
   say "Beyond this gate lie the Obsidian Fieldlands. Only members of the Galaxy Team may pass, and you're not one of us. Not yet."
   end
 label Trial
-  say "Your entry trial is out in the Fieldlands, is it? The captain will send for you when everything's ready. Rest up till then."
+  if var VAR_HISUI_STORY >= 9 goto Member
+  ask "Your entry trial is out in the Fieldlands, is it? The professor is waiting at the base camp. Shall we see you through?"
+  if no end
+  goto Through
+label Member
+  if flag FLAG_HISUI_MIRELANDS_OPEN goto Where
+  ask "Out to the Obsidian Fieldlands again, Survey Corps?"
+  if no end
+label Through
+  say "Mind yourself out there. The gate stays open for the Galaxy Team."
+  fade out
+  warp "ObsidianFieldlands" 47 88 up
+  fade in
+  end
+# Plan 23 · Z18, second part: once the professor has told of the Crimson Mirelands, the guards see the player to either camp
+label Where
+  choose "Out to the wilds, Survey Corps? Where to?" "The Obsidian Fieldlands" "The Crimson Mirelands" "Not now"
+  if result == 2 end
+  if result == 0 goto Through
+  say "The Mirelands, is it? Watch your footing in that mud."
+  fade out
+  warp "CrimsonMirelands" 47 88 up
+  fade in
   end
 
 

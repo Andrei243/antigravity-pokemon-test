@@ -27,6 +27,9 @@ partial class Harness
         if (galar == null) { Console.WriteLine("!! no open map called Galar"); return; }
         // GL7, part c: the Mega Max den's raid, played through the game by the stick
         if (Environment.GetEnvironmentVariable("GALAR_FROM") == "den") { GalarDenRaid(galar); return; }
+        // The Rotom Bike (rulings, "The Rotom Bike"), and the places of GL1 to GL4 the mode owed
+        if (Environment.GetEnvironmentVariable("GALAR_FROM") == "bike") { GalarBike(galar); return; }
+        if (Environment.GetEnvironmentVariable("GALAR_FROM") == "south") { GalarSouth(galar); return; }
         foreach (var (shot, marker) in new[]
         {
             ("ga70_hammerlocke", "hammerlocke_south_gate"),
@@ -43,6 +46,13 @@ partial class Harness
             ("ga81_spikemuth", "spikemuth_gate"),
             ("ga82_dusty_bowl", "dusty_bowl"),
             ("ga83_lake_of_outrage", "lake_of_outrage"),
+            // Plan 33 · wave 119: the Wild Area's last two parts, and Route 10 from its station to Wyndon's south gate
+            ("ga83b_bridge_field", "bridge_field"),
+            ("ga83c_giants_mirror", "giants_mirror"),
+            ("ga83d_route_10_station", "route10_station"),
+            ("ga83e_route_10_bend", "route10_bend"),
+            ("ga83f_route_10_gate", "route10_north"),
+            ("ga83g_wyndon_south_gate", "wyndon_south_gate"),
             // Plan 33 · GL6: Wyndon's station square, the stadium's door and Rose Tower's
             ("ga84_wyndon_station", "wyndon_station"),
             ("ga85_wyndon_stadium", "wyndon_stadium_door"),
@@ -68,14 +78,15 @@ partial class Harness
             ("ga90_ballonlea_front", "ballonlea_center_door", 40, -1360, 44),
             ("ga91_circhester_stadium_front", "heros_bath", 104, -1510, 50),
             ("ga92_spikemuth_stage", "spikemuth_gate", -134, -1421, 22),
-            ("ga93_wyndon_stadium_front", "wyndon_stadium_door", 0, -1609, 40),
-            ("ga94_rose_tower_front", "rose_tower_back", 96, -1610, 58),
+            ("ga83h_route_10_station_front", "route10_station", 143, -1556, 26),
+            ("ga93_wyndon_stadium_front", "wyndon_stadium_door", 0, -1705, 40),
+            ("ga94_rose_tower_front", "rose_tower_back", 96, -1706, 58),
         })
             ShootToward(galar, shot, marker, tx, tz, back);
         if (Wanted("ga95_rose_tower_darkest_day_front"))
         {
             game.Story.Set("FLAG_GALAR_DARKEST_DAY");
-            ShootToward(galar, "ga95_rose_tower_darkest_day_front", "rose_tower_back", 96, -1610, 58);
+            ShootToward(galar, "ga95_rose_tower_darkest_day_front", "rose_tower_back", 96, -1706, 58);
             game.Story.Unset("FLAG_GALAR_DARKEST_DAY");
         }
     }

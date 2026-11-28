@@ -36,7 +36,8 @@
       "enter": "Enter",
       "x": "X",
       "c": "C",
-      "pageRight": "E"
+      "pageRight": "E",
+      "pageLeft": "Q"
     },
     "hints": {
       "open": "Deschide",
@@ -1117,6 +1118,47 @@
     "cleared": "SĂRIT!",
     "leaned": "ÎNCLINAT!",
     "swung": "LARG!",
+    "link": {
+      "start": "Joacă",
+      "unplayed": "ÎNCĂ NEJUCAT",
+      "pays": "BOABE DE LA SCORUL {score}",
+      "berriesWon": "BOABE",
+      "prize": {
+        "few": "Câteva boabe",
+        "more": "O porție bună de boabe",
+        "most": "Un coș plin cu cele mai bune"
+      },
+      "rope": {
+        "name": "SĂRITUL COARDEI",
+        "howTo": "Apasă butonul ca să sari coarda când îți ajunge la picioare. Ai o singură săritură la o învârtire, așa că nu sări prea devreme. Coarda se iuțește, iar o greșeală a oricui oprește jocul. Când toți patru sar la țanc deodată, învârtirea aduce mult mai multe puncte.",
+        "turns": "ÎNVÂRTIRI SĂRITE: {n}",
+        "together": "TOȚI DEODATĂ!",
+        "oops": "VAI!",
+        "jumps": "SĂRITE",
+        "inTime": "LA ȚANC",
+        "yourRun": "Învârtiri sărite: {turns}   Cel mai lung șir deodată: {row}   Scor: {score}"
+      },
+      "berries": {
+        "name": "CURSA BOABELOR",
+        "howTo": "Boabele cad pe trei coloane. Apasă stânga sau dreapta ca să ridici un cap lateral și sus ori butonul pentru cel din mijloc, chiar când o boabă ajunge jos. Boabele aurii valorează mai mult. Una stricată îți amețește Dodrio, iar o ciugulitură în gol îl face să se oprească puțin.",
+        "own": "ALERGI CU PROPRIUL TĂU DODRIO",
+        "lent": "DE LA TEJGHEA PRIMEȘTI UN DODRIO CU ÎMPRUMUT",
+        "caught": "PRINSE",
+        "rotten": "STRICATE"
+      }
+    },
+    "room": {
+      "joyful": "SALA DE JOCURI VESELE",
+      "mossdeep": "SALA DE JOCURI DIN MOSSDEEP"
+    },
+    "player": {
+      "dot": "DOT",
+      "finn": "FINN",
+      "bea": "BEA",
+      "practiser": "PIPPA",
+      "marlo": "MARLO",
+      "tess": "TESS"
+    },
     "course": {
       "hauoli": "Hau'oli Beach"
     },
@@ -1253,6 +1295,29 @@
     "yourScore": "Pokémonul tău a obținut {score} puncte."
   },
 
+  "noble": {
+    "left": "Ai părăsit poiana. {name} se liniștește unde stătea.",
+    "stunned": "AMEȚIT",
+    "balms": "ALIFII {count}",
+    "hint": "{key:letsgo} aruncă o alifie. Ferește-te din linia pe care atacă!",
+    "hintStunned": "{key:letsgo} trimite un Pokémon să-l înfrunte!"
+  },
+  "fieldCatch": {
+    "nothing": "Nu e niciun Pokémon sălbatic în fața ta la care să arunci.",
+    "noBalls": "Nu ai nicio Poké Ball de aruncat.",
+    "nuzlocke": "Regulile aventurii tale: înfruntă-l în luptă ca să-l prinzi.",
+    "runMayNot": "Regulile aventurii tale nu te lasă să porți acest Pokémon.",
+    "fights": "{name} s-a eliberat și s-a întors să lupte!",
+    "fled": "{name} s-a eliberat și a fugit!",
+    "brokeFree": "{name} s-a eliberat! Acum stă cu ochii pe tine.",
+    "fellShort": "Mingea a căzut prea aproape. Ai ridicat-o din nou.",
+    "caught": "Prins! {name} a fost prins!",
+    "caughtToBox": "Prins! {name} a fost prins și trimis în cutii.",
+    "hand": "ÎN MÂNĂ",
+    "handBall": "{ball} ×{count}",
+    "handTurn": "{key:pageleft} / {key:pageright}: schimbă",
+    "tooFar": "Prea departe ca {name} să ajungă. Apropie-te!"
+  },
   "objectives": {
     "downstairs": "Coboară scările. Mama se întreabă unde ai rămas.",
     "rivalHome": "Treci pe la {rival}, alături. Se grăbește tare din cauza a ceva.",
@@ -1403,7 +1468,13 @@
     "hisuiWallflower": "Așteaptă-l pe profesor la Wallflower, pe Canala Avenue, în partea de vest a satului.",
     "hisuiHall": "Mergi la Galaxy Hall, pe Floaro Main Street. Comandantul Kamado te va primi.",
     "hisuiQuarters": "Odihnește-te în locuința ta, chiar la est de Galaxy Hall.",
-    "hisuiTrial": "Proba de intrare în Survey Corps te așteaptă dincolo de poarta din față, în Obsidian Fieldlands. Până aici merge Hisui deocamdată.",
+    "hisuiTrial": "Vorbește cu paznicii de la poarta din față: proba de intrare în Survey Corps te așteaptă în Obsidian Fieldlands.",
+    "hisuiCatch": "Prinde trei Pokémon din câmp, apoi întoarce-te la profesorul Laventon, în tabăra de bază.",
+    "hisuiMirelandsWord": "Acum ești în Survey Corps. Vorbește cu profesorul Laventon în Fieldlands Camp: are vești despre un alt loc.",
+    "hisuiMirelands": "Roagă paznicii de la poarta din față să te ducă la Mirelands Camp, în Crimson Mirelands.",
+    "hisuiKleavorWord": "Completează cercetarea din Pokédex până ce rangul Survey Corps ajunge la 2, apoi vorbește cu profesorul în Fieldlands Camp.",
+    "hisuiKleavor": "Liniștește Nobilul Kleavor în Grandtree Arena, în nord-vestul Obsidian Fieldlands.",
+    "hisuiExplore": "Explorează Fieldlands și Mirelands și completează Pokédex-ul profesorului. Până aici merge Hisui deocamdată.",
     "galarDownstairs": "Coboară. Mama are vești despre Hop.",
     "galarHop": "Hop te așteaptă în fața casei.",
     "galarStation": "Urcă pe Drumul 1 până la Gara din Wedgehurst și urează-i lui Leon bun venit acasă.",
@@ -1892,7 +1963,8 @@
       "Berries": "BOABE",
       "Mail": "SCRISORI",
       "BattleItems": "PENTRU LUPTĂ",
-      "KeyItems": "OBIECTE CHEIE"
+      "KeyItems": "OBIECTE CHEIE",
+      "Masks": "MĂȘTI"
     },
     "action": {
       "Use": "FOLOSEȘTE", "Give": "DĂ", "Toss": "ARUNCĂ", "Register": "ÎNREGISTREAZĂ", "Deselect": "SCOATE", "Open": "DESCHIDE", "Cancel": "ANULEAZĂ"
@@ -2090,6 +2162,12 @@
     "type": "TIP",
     "earlier": "ECHIPE MAI VECHI"
   },
+  "masks": {
+    "bear": { "role": "ursul" },
+    "goat": { "role": "capra" },
+    "horse": { "role": "căluțul" },
+    "stag": { "role": "cerbul" }
+  },
   "basme": {
     "zmeu": {
       "name": "Zmeu",
@@ -2169,7 +2247,9 @@
   "bookOfTales": {
     "title": "Cartea Basmelor",
     "empty": "Încă nu e scris niciun basm în Carte.",
-    "when": "Când e spus"
+    "when": "Când e spus",
+    "wakes": "Cine se trezește la el",
+    "unseen": "???"
   },
   "journal": {
     "title": "JURNAL",
@@ -2246,7 +2326,7 @@
       "stepsFoot": "PAȘI PE JOS", "stepsSurf": "PAȘI PE APĂ", "stepsCycle": "PAȘI CU BICICLETA", "stepsDive": "PAȘI SUB APĂ",
       "wildWon": "LUPTE SĂLBATICE CÂȘTIGATE", "wildLost": "LUPTE SĂLBATICE PIERDUTE", "wildRan": "FUGI DE POKÉMONI", "wildFled": "AU FUGIT DE TINE",
       "trainerWon": "ANTRENORI ÎNVINȘI", "trainerLost": "PIERDUT ÎN FAȚA ANTRENORILOR", "whiteouts": "LEȘINURI", "retries": "LUPTE REÎNCERCATE",
-      "encounters": "POKÉMONI SĂLBATICI ÎNTÂLNIȚI", "caught": "POKÉMONI PRINȘI", "newSpecies": "SPECII NOI PRINSE",
+      "encounters": "POKÉMONI SĂLBATICI ÎNTÂLNIȚI", "caught": "POKÉMONI PRINȘI", "newSpecies": "SPECII NOI PRINSE", "fieldCaught": "PRINȘI DIN CÂMP",
       "levelled": "NIVELURI CÂȘTIGATE ÎN LUPTĂ", "evolutions": "EVOLUȚII"
     },
     "medals": {
@@ -3113,6 +3193,34 @@
         "mistake": "Celula asta nu face parte din imagine. Greșeli: {mistakes}.",
         "solved": "E {name}! Ai câștigat {coins} fise."
       }
+    },
+    "pinball": {
+      "score": "SCOR",
+      "best": "CEL MAI BUN",
+      "balls": "BILE RĂMASE",
+      "none": "NICIUNA",
+      "over": "JOC TERMINAT",
+      "won": "FISE CÂȘTIGATE",
+      "newBest": "RECORD NOU",
+      "done": "GATA",
+      "lanes": "CULOARE APRINSE",
+      "target": "PE ȚINTĂ",
+      "light": "Aprinde un culoar de trei ori ca să aduci un Pokémon pe țintă.",
+      "reward": "Lovește-l: +{points} de puncte",
+      "hint": { "flippers": "Palete", "plunger": "Lansator" },
+      "ask": {
+        "title": "Pinball",
+        "body": "{balls} bile. Ține-le sus cu paletele. Aprinde un culoar de trei ori și un Pokémon apare pe țintă pentru un bonus. Punctele se plătesc în fise."
+      },
+      "line": {
+        "intro": "{balls} bile pe masă.",
+        "plunger": "Trage de lansator ca să trimiți bila sus.",
+        "launched": "Uite-o cum pleacă!",
+        "shown": "{name} e pe țintă! Lovește-l!",
+        "bonus": "Bonus! {points} de puncte!",
+        "drain": "A căzut. Bile rămase: {balls}.",
+        "over": "Joc terminat! {score} puncte: ai câștigat {coins} fise."
+      }
     }
   },
   "cardFlip": {
@@ -3834,7 +3942,7 @@
     "action": {
       "Up": "Sus", "Down": "Jos", "Left": "Stânga", "Right": "Dreapta", "Confirm": "Confirmă, vorbește, citește", "Cancel": "Înapoi", "Menu": "Meniu",
       "Run": "Fugă (ținut apăsat)", "Item": "Obiect înregistrat", "Poketch": "Scoate sau ascunde Pokétch-ul", "PoketchApp": "Următoarea aplicație Pokétch",
-      "PoketchTouch": "Atinge Pokétch-ul", "PageLeft": "Pagina înapoi", "PageRight": "Pagina înainte", "Fullscreen": "Ecran complet", "Mute": "Sunet pornit sau oprit", "Screenshot": "Fă o captură de ecran", "Report": "Scrie un raport de reluat", "Photo": "Modul foto", "Mount": "Urcă sau coboară", "LetsGo": "Hai, la luptă"
+      "PoketchTouch": "Atinge Pokétch-ul", "PageLeft": "Pagina înapoi", "PageRight": "Pagina înainte", "Fullscreen": "Ecran complet", "Mute": "Sunet pornit sau oprit", "Screenshot": "Fă o captură de ecran", "Report": "Scrie un raport de reluat", "Photo": "Modul foto", "Mount": "Urcă sau coboară", "LetsGo": "Hai, la luptă, sau aruncă o minge"
     },
     "page": {
       "title": "COMENZI",
@@ -3887,7 +3995,8 @@
     "putInCase": { "one": "{player} l-a pus în Cutia de Modă.", "few": "{player} le-a pus în Cutia de Modă.", "other": "{player} le-a pus în Cutia de Modă." },
     "pocket": {
       "Items": "Obiecte", "Medicine": "Medicamente", "PokeBalls": "Poké Balls", "TMsAndHMs": "TM & HM", "KeyItems": "Obiecte cheie",
-      "Berries": "Boabe", "Mail": "Scrisori", "BattleItems": "Pentru luptă"
+      "Berries": "Boabe", "Mail": "Scrisori", "BattleItems": "Pentru luptă",
+      "Masks": "Măști"
     }
   },
   "engine": {
@@ -4415,6 +4524,22 @@
     "taleWoke": "{pokemon} s-a trezit la basmul lui {tale}!",
     "taleSlept": "{pokemon} a redevenit ce era.",
     "taleKeepsStats": "Basmul lui {tale} nu lasă statisticile lui {target} să scadă!",
+    "cantWearMask": "{pokemon} nu poate purta o mască acum!",
+    "maskOnlyOnce": "O singură mască se poate purta într-o luptă!",
+    "maskWorn": "{trainer} i-a pus lui {pokemon} {mask}!",
+    "maskRole": "{pokemon} dansează ca {role}, cu {ability}!",
+    "stagLeads": "{pokemon} conduce dansul!",
+    "style": {
+      "notHere": "Stilurile de luptă nu se pot folosi aici!",
+      "cant": "{pokemon} nu poate folosi un stil cu asta!",
+      "notMastered": "{pokemon} n-a stăpânit încă {move}!",
+      "noPp": "Nu mai sunt destui PP ca {move} să fie folosită într-un stil!",
+      "strong": "{pokemon} pune toată puterea în lovitură!",
+      "agile": "{pokemon} se mișcă iute și ușor!",
+      "nameStrong": "PUTERNIC",
+      "nameAgile": "AGIL",
+      "nameNone": "STIL"
+    },
     "taleKeepsItem": "Basmul lui {tale} i-a păstrat lui {pokemon} {item} pentru altă dată!",
     "taleForestHeals": "Pădurea lui {tale} i-a refăcut HP-ul lui {pokemon}!",
     "taleHoldsFoe": "Pădurea lui {tale} îl ține pe loc pe {pokemon}!",
@@ -5246,6 +5371,7 @@
     "Motorcyclist": "Motociclist",
     "Musician": "Muzician",
     "NoDataM231": "Antrenor",
+    "Neighbour": "Vecin",
     "Nurse": "Asistentă",
     "NurseryAide": "Educatoare",
     "Pilot": "Pilot",
@@ -5381,7 +5507,7 @@
   "phrases": {
     "title": "Cuvintele tale",
     "prompt": { "slots": "Alege cele două cuvinte ale răspunsului.", "groups": "Ce fel de cuvânt?", "words": "Care cuvânt?", "ready": "Asta vrei să spui? Alege OK." },
-    "group": { "pokemon": "Pokémoni", "moves": "Mișcări", "types": "Tipuri", "feelings": "Sentimente", "people": "Oameni", "places": "Locuri", "time": "Timp", "small": "Cuvinte mici" },
+    "group": { "pokemon": "Pokémoni", "moves": "Mișcări", "types": "Tipuri", "feelings": "Sentimente", "people": "Oameni", "places": "Locuri", "time": "Timp", "small": "Cuvinte mici", "roadside": "Vorbe de drum" },
     "words": {
       "feelings": {
         "happy": "fericit",
@@ -5507,7 +5633,190 @@
         "goodbye": "pa",
         "sparrow": "vrabie",
         "clockwork": "mecanism"
+      },
+      "roadside": {
+        "hearth": "vatră",
+        "crossroads": "răscruce",
+        "tinker": "meșteșugar",
+        "lantern": "felinar",
+        "windfall": "noroc",
+        "stranger": "străin",
+        "milestone": "bornă",
+        "campfire": "foc de tabără",
+        "wayfarer": "drumeț",
+        "kettle": "ceainic",
+        "ferry": "bac",
+        "signpost": "indicator",
+        "horizon": "orizont",
+        "homecoming": "întoarcere",
+        "rucksack": "rucsac",
+        "almanac": "almanah",
+        "compass": "busolă",
+        "harvest": "recoltă",
+        "lodging": "han",
+        "journeyman": "calfă",
+        "weathervane": "morișcă",
+        "lullaby": "cântec de leagăn",
+        "keepsake": "amintire",
+        "farewell": "rămas-bun"
       }
+    }
+  },
+  "cafe": {
+    "menu": {
+      "question": "Ce vă aduc?",
+      "row": "{drink}   ${price}"
+    },
+    "card": {
+      "heading": "CARD DE CAFENEA",
+      "back": "Pune deoparte",
+      "count": "{n} din {of} ștampile",
+      "toGo": "Încă {n} pentru darul cardului",
+      "gifted": "Darul cardului e al tău. Mulțumim!"
+    },
+    "orders": {
+      "customer": "CLIENTUL {n} DIN {of}",
+      "tips": "BACȘIȘ",
+      "served": "SERVIȚI",
+      "left": "PLECAȚI",
+      "ready": "GATA",
+      "result": "TURĂ ÎNCHEIATĂ",
+      "done": "GATA",
+      "sweep": "GOLEȘTE TAVA",
+      "hint": { "lay": "Pune pe tavă", "sweep": "Golește tava sau pleacă" },
+      "ask": {
+        "title": "În spatele tejghelei",
+        "body": "Vin {customers} clienți. Adună piesele pe tavă ca să faci ce cere fiecare înainte să-și piardă răbdarea. Cu cât ești mai rapid, cu atât bacșișul e mai mare.",
+        "start": "START"
+      },
+      "quitAsk": { "title": "Pleci de la tejghea?", "body": "O tură lăsată înainte de final nu aduce niciun bacșiș.", "yes": "PLEACĂ", "no": "SERVEȘTE MAI DEPARTE" },
+      "line": {
+        "intro": "{customers} clienți sunt pe drum.",
+        "arrived": "{name} e la tejghea!",
+        "made": "Unul e gata. Acum celălalt.",
+        "served": "Servit! Un bacșiș de ${tip}.",
+        "wrong": "Asta nu merge la comanda asta.",
+        "left": "Prea încet! Clientul a plecat.",
+        "over": "Tura s-a încheiat! Ai servit {served}, cu ${tips} bacșiș."
+      },
+      "regular": { "0": "Madam Bellerose", "1": "Bătrânul Tobias", "2": "Domnișoara Clementine", "3": "Profesorul Quill", "4": "Perry docherul", "5": "Sunny curierul" },
+      "piece": {
+        "cup": "Ceașcă", "milk": "Lapte", "leaves": "Frunze de ceai", "beans": "Boabe de cafea", "cocoa": "Cacao",
+        "berry": "Fructă", "honey": "Miere", "ice": "Gheață", "bread": "Aluat", "cream": "Frișcă"
+      },
+      "dish": {
+        "toast": "Pâine prăjită cu miere", "berry_tart": "Tartă cu fructe", "cocoa_roll": "Rulou cu cacao", "cream_scone": "Pateu cu frișcă",
+        "berry_cake": "Prăjitură cu fructe și frișcă", "honey_cake": "Prăjitură cu miere"
+      }
+    },
+    "name": {
+      "cabin": "Cafeneaua Cabană",
+      "celadon": "Restaurantul din Celadon",
+      "olivine": "Cafeneaua din Olivine",
+      "sky_stand": "Taraba din Cer",
+      "avenue": "Cafeneaua de pe Join Avenue",
+      "lumiose": "Café Lumière"
+    },
+    "drink": {
+      "moomoo_latte": "Latte Moomoo",
+      "oran_tea": "Ceai de Oran",
+      "honey_cocoa": "Cacao cu miere",
+      "lemonade": "Limonadă",
+      "pecha_float": "Float de Pecha",
+      "rooftop_roast": "Cafea de pe acoperiș",
+      "harbour_tea": "Ceaiul portului",
+      "sailors_cocoa": "Cacaua marinarului",
+      "salted_caramel": "Caramel sărat",
+      "kettle_tea": "Ceai din ceainic",
+      "sea_breeze": "Briză de mare",
+      "spiced_milk": "Lapte cu mirodenii",
+      "city_espresso": "Espresso de oraș",
+      "iced_mint": "Mentă cu gheață",
+      "berry_smoothie": "Smoothie de bace",
+      "cafe_creme": "Cafea cu cremă",
+      "rose_tisane": "Ceai de trandafir",
+      "chocolat_chaud": "Ciocolată caldă"
+    },
+    "sip": {
+      "moomoo_latte": "Latte-ul e cald și cremos. {lead} soarbe spuma de deasupra.",
+      "oran_tea": "Ceaiul de Oran e viu și puțin acrișor. {lead} pare înviorat.",
+      "honey_cocoa": "Cacaua e groasă și dulce de la miere. {lead} se apleacă să-i simtă mirosul.",
+      "lemonade": "Limonada face bule pe limbă. {lead} privește bulele cum urcă.",
+      "pecha_float": "O cupă de înghețată plutește în sucul roz. {lead} primește prima linguriță.",
+      "rooftop_roast": "Cafeaua e tare și catifelată. {lead} se așază lângă tine.",
+      "harbour_tea": "Ceaiul are un gust slab de aer de mare. {lead} se ghemuiește la picioarele tale.",
+      "sailors_cocoa": "O cană mare, porție de marinar. {lead} te ajută s-o termini.",
+      "salted_caramel": "Dulce, apoi puțin sărat. {lead} își linge buzele.",
+      "kettle_tea": "Turnat din ceainicul de tablă, aburind. {lead} suflă în porția lui ca să se răcească.",
+      "sea_breeze": "Rece și fructat, cu tot golful dedesubt. {lead} privește peste apă.",
+      "spiced_milk": "Lapte cald cu un vârf de mirodenii. {lead} oftează mulțumit.",
+      "city_espresso": "Mic și tare. {lead} îl miroase și strănută.",
+      "iced_mint": "Gheața clinchetește în pahar. {lead} se bucură de răcoare.",
+      "berry_smoothie": "Toate bacele anotimpului într-un pahar. {lead} mai vrea unul.",
+      "cafe_creme": "Crema se învârte în cafea. {lead} își sprijină capul pe masă.",
+      "rose_tisane": "Miroase a grădină de vară. {lead} închide ochii.",
+      "chocolat_chaud": "Destul de groasă cât să stea lingurița în ea. {lead} se mânjește pe nas cu ciocolată."
+    },
+    "gift": {
+      "kettle": { "name": "Ceainicul de alamă", "where": "Ceainicul de alamă a fost trimis la PC-ul tău de decorațiuni." },
+      "teal": { "name": "Vopseaua turcoaz", "where": "Turcoazul se oferă acum la fiecare vopsitorie." },
+      "teahouse": { "name": "Fundalul Ceainăriei", "where": "Fundalul Ceainăriei e acum în studioul foto." }
+    }
+  },
+  "folk": {
+    "tune": {
+      "0": "Drumul de dimineață",
+      "1": "Ploaie pe pânză",
+      "2": "Gardul cel lung",
+      "3": "Ulița felinarelor",
+      "4": "Ultimul bac"
+    },
+    "song": {
+      "title": "Asta se cheamă {tune}. Începem!",
+      "0": {
+        "verse": "Cu soarele sus pe drumul de zori, o inimă {a} și-o povară de {b}...",
+        "refrain": "Of, drumul e lung și drumul e lat, cu {a} și {b} mereu lângă mine!"
+      },
+      "1": {
+        "verse": "Ploaie pe pânză, ploaie pe deal, {a} în vale și {b} la geam...",
+        "refrain": "Lasă să toarne, lasă să plouă, {a} și {b} până trece furtuna!"
+      },
+      "2": {
+        "verse": "Pe lângă gardul lung unde lunca se sfârșește, {a} pentru străin și {b} pentru prieteni...",
+        "refrain": "Par după par, milă după milă, {a} și {b} și-un zâmbet de drumeț!"
+      },
+      "3": {
+        "verse": "Pe Ulița felinarelor unde ferestrele ard, {a} deasupra și {b} dedesubt...",
+        "refrain": "Aprinde felinarele, unul câte unul, {a} și {b} până se termină noaptea!"
+      },
+      "4": {
+        "verse": "Ultimul bac strigă peste golf, {a} de păstrat și {b} de spus...",
+        "refrain": "Vâslește-ne acasă, vâslește încet, {a} și {b} oriunde-am merge!"
+      }
+    },
+    "tale": {
+      "0": "Strângeți-vă aici! Asta e povestea unui tânăr Antrenor pe nume {player}, care a pornit cu un singur Pokémon și un drum lung înainte.",
+      "1": "La prima Sală, {player} a câștigat o Insignă, și oamenii de pe drum au început să-i rostească numele.",
+      "2": "Curând o mulțime de Pokémoni călătoreau cu {player}, prinși prin iarbă, peșteri și ape.",
+      "3": "Antrenor după antrenor a ieșit la luptă, și antrenor după antrenor a plecat învins.",
+      "4": "Zece mii de pași și mai bine, se zice! {player} trebuie să fi tocit câteva perechi de pantofi.",
+      "5": "Opt Insigne străluceau în cutia lui {player}, și drumul Ligii s-a deschis în sfârșit.",
+      "6": "Și apoi Sala Gloriei! {player} a stat acolo unde stau doar Campionii.",
+      "7": "O sută de Pokémoni prinși și numărați. Unii zic că {player} îi caută pe toți câți există.",
+      "8": "Medalii cu duiumul, pentru lucruri pe care cei mai mulți nici nu le încearcă. Așa e {player}.",
+      "9": "Campion în trei regiuni acum, și tot pe drum. Povestea nu s-a terminat, nici pe departe."
+    },
+    "chat": {
+      "0": "„{phrase}”, ai zis! Ah, mi-a plăcut. Le-am spus tuturor.",
+      "1": "Știi că lumea tot zice „{phrase}” din cauza ta? Ce zici de asta?",
+      "2": "„{phrase}”... M-am tot gândit la asta toată săptămâna. Știi să umbli cu vorbele!"
+    },
+    "teach": {
+      "words": "Cuvinte noi pentru Vorbe de drum: {words}."
+    },
+    "swap": {
+      "which": "Uite ce car săptămâna asta. Ce-ți atrage privirea?",
+      "yours": "{thing}, o alegere bună! Și care dintre decorațiunile tale mi-o dai pe ea?"
     }
   },
   "homeBox": {
@@ -5685,7 +5994,8 @@
     "banner": "RELUARE",
     "fast": "×3",
     "hintFast": "Ține apăsat: ×3",
-    "broke": "Înregistrarea nu mai poate fi redată de aici."
+    "broke": "Înregistrarea nu mai poate fi redată de aici.",
+    "tab": { "battles": "LUPTE", "films": "FILME" }
   },
   "scriptLines": {
     "whichRemembered": "Ce mișcare să-și amintească {pokemon}?",
@@ -6359,6 +6669,18 @@
       "help": "Păstrează aceste alegeri și trece la ecranul de titlu. Pagina aceasta nu va mai apărea."
     }
   },
+  "bike": {
+    "refused": {
+      "NotHere": "Aici nu ai pe unde merge cu bicicleta.",
+      "OnTheGrid": "Aici nu e loc de mers cu bicicleta.",
+      "NoBike": "Nu ai nicio bicicletă.",
+      "Scripted": "Nu acum.",
+      "Company": "Nu când ești însoțit.",
+      "NotOnTheGround": "Mai întâi pune picioarele pe pământ.",
+      "Mounted": "Mai întâi coboară."
+    },
+    "onTheWater": "Bicicleta pornește pe apă!"
+  },
   "mount": {
     "refused": {
       "NotHere": "Aici nu ai pe ce călări.",
@@ -6544,7 +6866,8 @@
       "maxGuardHit": "O lovitură sună în Max Guard",
       "giantFall": "Un uriaș cade",
       "terastallize": "Un Pokémon se Terastalizează",
-      "teraStellar": "O Terastalizare Stelară"
+      "teraStellar": "O Terastalizare Stelară",
+      "taleWake": "Un Pokémon se trezește la basm"
     }
   },
   "boxTools": {
@@ -6979,7 +7302,8 @@
       "gauntletBest": "Record {n}/{of}",
       "streakBest": "Record {n}",
       "puzzlesSolved": "{n}/{of} rezolvate",
-      "versus": "VERSUS"
+      "versus": "VERSUS",
+      "multi": "VERSUS, DOI CONTRA DOI"
     },
     "blurb": {
       "teams": "Construiește echipe de la zero: orice specie, cu nivelul, firea, abilitatea, obiectul și patru atacuri pe care le poate ști. Echipele sunt păstrate pe acest calculator, separat de orice salvare.",
@@ -6988,7 +7312,8 @@
       "puzzles": "O luptă oprită la jumătate, cu un scop: câștigă tura aceasta, rezistă unui atac, prinde un Pokémon. Fiecare aruncare a zarului e fixată, așa că doar ideea bună merge.",
       "friends": "Luptă cu antrenorul unui prieten la nivelul 50: un fișier de antrenor pus în dosarul trainers sau un cod lipit din clipboard. Îți poți trimite echipele în același fel.",
       "daily": "O rundă a Fabricii de Luptă trasă din data de azi: aceleași șase Pokémon de închiriat și aceiași șapte antrenori pentru toată lumea azi. Închiriază trei, fă un schimb după o victorie și vezi cât de departe ajungi. Se păstrează prima rundă a zilei.",
-      "versus": "Doi oameni la același ecran: fiecare alege o echipă și se luptă la nivelul 50. Fiecare alege pe rând, în spatele unei perdele, ca să nu vadă celălalt alegerea. Nimic nu se păstrează."
+      "versus": "Doi oameni la același ecran: fiecare alege o echipă și se luptă la nivelul 50. Fiecare alege pe rând, în spatele unei perdele, ca să nu vadă celălalt alegerea. Nimic nu se păstrează.",
+      "multi": "Patru oameni la același ecran, câte doi de fiecare parte, fiecare cu echipa lui, într-o luptă dublă la nivelul 50. Partenerii aleg pe rând; între cele două părți cade o perdea. Nimic nu se păstrează."
     },
     "clears": "Terminată de {n} ori",
     "daily": {
@@ -7010,7 +7335,9 @@
       "itemTitle": "Alege un obiect de ținut",
       "moveTitle": "Alege un atac",
       "versusFirst": "{player}: ce echipă?",
-      "versusSecond": "{player}: ce echipă?"
+      "versusSecond": "{player}: ce echipă?",
+      "multiFirstSide": "{player}, prima parte: ce echipă?",
+      "multiSecondSide": "{player}, a doua parte: ce echipă?"
     },
     "hint": {
       "begin": "Începe",
@@ -7622,6 +7949,8 @@
   "versus": {
     "first": "Jucătorul 1",
     "second": "Jucătorul 2",
+    "third": "Jucătorul 3",
+    "fourth": "Jucătorul 4",
     "curtain": {
       "pass": "Dă controlerul lui {player}",
       "lookAway": "{player}, uită-te în altă parte cât alege celălalt.",
@@ -7694,6 +8023,23 @@
       "row": "{stat}: {word}",
       "all": "TOATE ȘASE ({item})",
       "never": "LASĂ"
+    }
+  },
+  "cardAlbum": {
+    "title": "CEI ÎNVINȘI",
+    "count": "Cartonașe: {count}",
+    "sheet": "Fila {page} din {pages}",
+    "team": "ECHIPA",
+    "rank": {
+      "Leader": "LIDER DE SALĂ",
+      "EliteFour": "ELITA CELOR PATRU",
+      "Champion": "CAMPION"
+    },
+    "hints": {
+      "choose": "alege",
+      "look": "privește",
+      "putBack": "pune la loc",
+      "other": "alt cartonaș"
     }
   },
   "cardDesign": {
@@ -7912,7 +8258,8 @@
       "studio_sunburst": "Soare cu raze",
       "studio_tide": "Bălți de mare",
       "studio_peaks": "Vârfuri înzăpezite",
-      "studio_laurels": "Lauri"
+      "studio_laurels": "Lauri",
+      "studio_teahouse": "Ceainărie"
     },
     "frame": {
       "plain": "Simplă",
@@ -7982,6 +8329,9 @@
       "kalos_cyllage_cliffs": "Stâncile din Cyllage"
     }
   },
+  "kitCrossing": {
+    "into": "Spre {region}"
+  },
   "hearts": {
     "refused": "Inima lui {pokemon} e încuiată. Nu merge până nu i se deschide inima.",
     "opened": "Inima lui {pokemon} s-a deschis!",
@@ -8021,6 +8371,24 @@
       "Hollow": "Grota zilei",
       "Peak": "Culmea zilei"
     }
+  },
+  "loopCatch": {
+    "title": "PRINDEREA ÎN BUCLĂ",
+    "calm": "CALM",
+    "disc": "DISC",
+    "start": "START",
+    "draw": "DESENEAZĂ",
+    "giveUp": "RENUNȚĂ",
+    "goOn": "CONTINUĂ",
+    "how": {
+      "draw": "Ține discul apăsat și mișcă-l ca să desenezi o linie de lumină.",
+      "loops": "Închide trei bucle de jur împrejurul întregului Pokémon ca să-l liniștești.",
+      "strike": "Linia prinsă de o lovitură se rupe. Ridică discul."
+    },
+    "calmed": "S-A LINIȘTIT",
+    "slipped": "A SCĂPAT",
+    "calmedLine": "{pokemon} e gata să dea o mână de ajutor.",
+    "slippedLine": "{pokemon} a fugit. Poți încerca din nou."
   },
   "delve": {
     "floor": "Etajul {n} din {of}",
@@ -8115,6 +8483,7 @@
   },
   "safariObjects": {
     "title": "PERSONALIZATORUL DE ZONE: {area}",
+    "reserveTitle": "TERENURILE REZERVAȚIEI: {area}",
     "area": {
       "1": "CÂMPIE",
       "2": "LUNCĂ",
@@ -8127,7 +8496,10 @@
       "9": "MLAȘTINĂ",
       "10": "PUSTIETATE",
       "11": "MUNTE",
-      "12": "DEȘERT"
+      "12": "DEȘERT",
+      "13": "LUNCĂ",
+      "14": "CRÂNG",
+      "15": "STÂNCĂRII"
     },
     "name": {
       "flowerPatch": "Strat de Flori",
@@ -8142,6 +8514,96 @@
       "puddle": "Băltoacă",
       "reeds": "Trestii",
       "pond": "Iaz"
+    }
+  },
+  "neighbourLines": {
+    "greet": {
+      "mabry": "Am săpat locul ăsta cu mâinile mele. Singurul steag de aici care merită e al meu.",
+      "ottilie": "O, un musafir! Ai grijă la perne. Ai venit să-mi admiri steagul sau să-l iei?",
+      "cassius": "Bună ziua. O casă e atât de mândră cât îi e steagul, iar al meu e foarte mândru.",
+      "pippa": "Salut! Tocmai mi-am adus lucrurile! Nu primești steagul decât dacă mă învingi!",
+      "tobin": "Asta e ascunzătoarea mea secretă! Mă rog, era secretă. Ne batem pentru steag?",
+      "sunniva": "Țin o fereastră deschisă pentru păsări și steagul sus, unde îl pot vedea.",
+      "leander": "Interesant. Calculele mele spun că steagul e în siguranță. Le testăm?",
+      "greta": "Nu-mi dau steagul oricui. Arată-mi ce poate echipa ta.",
+      "fennick": "Mingea sus, mingea jos și steagul la mijloc! Vrei să-l prinzi?",
+      "wilma_s": "Fierbe ceva pe foc, hai repede. Ai venit pentru steag, nu-i așa?",
+      "ambrose": "Drăguț că ai trecut. Așteptam pe cineva demn de steagul ăsta.",
+      "isra": "Ha! Mă antrenez aici toată ziua. O luptă pentru steag e exact ce-mi trebuie!"
+    },
+    "beaten": {
+      "mabry": "Cinstit câștigat. Ia-l, atunci. Îmi cos altul.",
+      "ottilie": "Ce minunat! L-ai meritat. O să arate superb deasupra calculatorului tău.",
+      "cassius": "Bine jucat. Un domn își plătește datoriile. Steagul e al tău.",
+      "pippa": "Aaa, nu-i corect! Bine, bine, e al tău. Într-o zi îl iau înapoi!",
+      "tobin": "Uau, ce puternic ești! Poftim, vorba e vorbă.",
+      "sunniva": "M-ai învârtit pe degete. Steagul pleacă acum cu tine.",
+      "leander": "Remarcabil. Calculele mele mai trebuie lucrate. Steagul e al tău.",
+      "greta": "Luptă iscusită. Ai câștigat un steag și puțin din respectul meu.",
+      "fennick": "Ha, l-ai prins! Ia-l cu o plecăciune.",
+      "wilma_s": "O luptă delicioasă! Steagul e al tău, și data viitoare primești și porție dublă.",
+      "ambrose": "Ai meritat. Agață-l într-un loc bun.",
+      "isra": "Ce forță splendidă! Steagul e al tău. Mai am de antrenat."
+    },
+    "again": {
+      "mabry": "Mi-ai luat deja steagul azi. Treci mâine și încearcă din nou.",
+      "ottilie": "Steagul meu s-a dus pe azi, dragule. Rămâi totuși puțin.",
+      "cassius": "Ai deja steagul meu. Dă-mi răgaz până mâine să ridic altul.",
+      "pippa": "Mi-ai câștigat deja steagul azi! Încă îl fac pe cel nou.",
+      "tobin": "Azi nu mai e niciun steag. Am ascuns rezerva atât de bine că n-o mai găsesc.",
+      "sunniva": "Steagul a zburat deja cu tine azi. Mâine va fi altul.",
+      "leander": "Experimentul de azi s-a încheiat. Revino mâine pentru o nouă probă.",
+      "greta": "Cedez un singur steag pe zi. Pe mâine.",
+      "fennick": "Spectacolul de azi s-a terminat. Steagul revine la următorul.",
+      "wilma_s": "Gata cu steagurile pe azi. Vino mâine și adu-ți pofta de mâncare.",
+      "ambrose": "Pentru azi îl ai deja. Odihnește-ți echipa și revino mâine.",
+      "isra": "Steagul meu e al tău pentru azi. Mâine voi fi mai puternic."
+    }
+  },
+  "filmDesk": {
+    "heading": "MASA DE MONTAJ",
+    "hint": {
+      "cut": "Montează",
+      "choose": "Alege",
+      "change": "Schimbă"
+    },
+    "empty": "Încă nu e nicio luptă pe Vs. Recorder din care să montezi un film.",
+    "nothing": "În lupta aceasta nu e niciun moment de montat.",
+    "full": "Un film are cel mult {most} secvențe.",
+    "noCuts": "Alege mai întâi cel puțin o secvență.",
+    "kept": "Filmul e păstrat.",
+    "notKept": "Filmul n-a putut fi păstrat.",
+    "untitled": "Fără titlu",
+    "titleOfFilm": "TITLUL FILMULUI",
+    "titleBlurb": "Cel mult {most} litere. Lăsat gol, filmul rămâne fără titlu.",
+    "ownMusic": "Muzica luptei",
+    "cuts": "{n} / {most} SECVENȚE",
+    "cutLine": "Secvența {n}: runda {turn}",
+    "noCaption": "Fără legendă",
+    "cutTag": "ALEASĂ",
+    "oneCut": "1 SECVENȚĂ",
+    "cutCount": "{n} SECVENȚE",
+    "banner": "FILM",
+    "row": {
+      "title": "TITLU",
+      "song": "MELODIE",
+      "turn": "Runda {turn}",
+      "preview": "PREVIZUALIZARE",
+      "keep": "PĂSTREAZĂ"
+    },
+    "moment": {
+      "knockOut": "knockout",
+      "criticalHit": "lovitură critică",
+      "superEffective": "super eficient",
+      "power": "o mare putere",
+      "lastPokemon": "ultimul Pokémon",
+      "catch": "o prindere",
+      "finish": "finalul"
+    },
+    "card": {
+      "end": "Sfârșit",
+      "later": "Ceva mai târziu...",
+      "against": "Lupta lui {player} cu {foe}"
     }
   }
 }

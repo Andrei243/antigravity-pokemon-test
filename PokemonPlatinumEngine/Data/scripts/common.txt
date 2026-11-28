@@ -1524,6 +1524,7 @@ script BlackOutHome
 # steps, and the player is taken back before the counter of the Safari Zone's gate hall, which sees them off
 # (HeartGold's VAR_SCENE_SAFARI_ZONE_ENTRANCE, our 2). In Hoenn (plan 21 · H6, part b) the player is taken back inside
 # the zone's door in Route 121's gate, whose arrival walks them out past the counter (Emerald's VAR_SAFARI_ZONE_STATE 1).
+# In Unova (plan 38 · EX9) the game is the Floccesy Reserve's, and the player is taken back to its gate (ours).
 script SafariTimeUp
   speaker "Attendant"
   say "Ding-dong! That's time! Your Safari Game is over."
@@ -1532,6 +1533,7 @@ script SafariTimeUp
   if region "Kanto" goto Kanto
   if region "Johto" goto Johto
   if region "Hoenn" goto Hoenn
+  if region "Unova" goto Unova
   setvar VAR_SAFARI_GAME_STATE 2
   warp "PastoriaCityObservatoryGate1F" 5 3 down
   end
@@ -1546,6 +1548,10 @@ label Johto
 label Hoenn
   setvar VAR_SAFARI_ZONE_STATE 1
   warp "Route121_SafariZoneEntrance" 2 4 right
+  end
+label Unova
+  setvar VAR_UNOVA_RESERVE 2
+  warp "UnovaReserve_Gate" 5 3 down
   end
 
 script SafariOutOfBalls
@@ -1556,6 +1562,7 @@ script SafariOutOfBalls
   if region "Kanto" goto Kanto
   if region "Johto" goto Johto
   if region "Hoenn" goto Hoenn
+  if region "Unova" goto Unova
   setvar VAR_SAFARI_GAME_STATE 2
   warp "PastoriaCityObservatoryGate1F" 5 3 down
   end
@@ -1570,6 +1577,10 @@ label Johto
 label Hoenn
   setvar VAR_SAFARI_ZONE_STATE 1
   warp "Route121_SafariZoneEntrance" 2 4 right
+  end
+label Unova
+  setvar VAR_UNOVA_RESERVE 2
+  warp "UnovaReserve_Gate" 5 3 down
   end
 
 # A Pokéblock feeder of Hoenn's Safari Zone (plan 21 · H11, part d; Emerald's EventScript_PokeBlockFeeder), read on its
@@ -3407,6 +3418,7 @@ script SecretBaseSpot
   speaker none
   openbase check
   if result == 4 goto Friend
+  if result == 5 goto Friend
   if result == 2 goto Own
   if result == 3 goto Elsewhere
   if not knows "Secret Power" goto Cannot
@@ -3459,6 +3471,7 @@ label CannotShrub
 script UseSecretPower
   openbase check
   if result == 4 goto Friend
+  if result == 5 goto Neighbour
   if result == 2 goto Own
   if result != 3 goto Make
   ask "You already have a secret base. Move it here? Everything in the old one goes back into your PC."
@@ -3471,6 +3484,9 @@ label Own
   end
 label Friend
   text "A friend's secret base is already here. There's no room to make another."
+  end
+label Neighbour
+  text "A neighbour's home stands here today. There's no room to make another."
   end
 
 # Secret Power at work on a spot: what it opened, and the base made there and gone into (only by a Pokémon that knows it)
@@ -3534,6 +3550,36 @@ script FriendsBasePC
   text "It's your friend's PC. Better leave it be!"
   end
 
+
+# The neighbours (plan 43 · LF8; Models/Neighbours.cs): once the player has a home of their own, other homes stand at
+# spots by the day. The neighbour in theirs greets, and for the flag over their PC they battle; a loss costs nothing,
+# and a flag is won once a day from each. The flags raise the home's rank, which lets more pieces stand in it.
+script Neighbour
+  speaker none
+  neighbour taken
+  if result == 1 goto Again
+  neighbour greet
+  ask "Battle for the flag over their PC?"
+  if no end
+  neighbour battle
+  if result == 0 end
+  neighbour beaten
+  neighbour take
+  text "{player} took the flag! It hangs over the PC in {player}'s own home now."
+  if result >= 2 goto Rank
+  end
+label Rank
+  text "{player}'s home rose to a new rank! It can hold {price} decorations now."
+  end
+label Again
+  neighbour again
+  end
+
+# A neighbour's PC (plan 43 · LF8): theirs, not to be touched
+script NeighbourPC
+  speaker none
+  text "It's your neighbour's PC. Better leave it be!"
+  end
 
 # The computer in the player's bedroom at home, in every region (plan 43 · LF7; Emerald's own room is decorated from
 # its PC): once the decoration PC holds anything, the room is decorated from it, twelve pieces at most, each region's
@@ -4822,4 +4868,563 @@ script PastureWorker
   end
 label Done
   say "{self} has finished in the {thing}. Bring it back at the board by the shed."
+  end
+
+
+# The Treasures of Ruin (plan 34 · PD9; docs/mechanics/rulings.md, "After Paldea's Hall of Fame"): four shrines, each sealed by
+# eight stakes of its colour scattered over Paldea's open map, every stake a trigger of its place whose script pulls it
+# once the Way Home is behind the player (FLAG_PALDEA_STAKE_<COLOUR>_<N>, counted in VAR_PALDEA_STAKES_<COLOUR>), and
+# every shrine a trigger that, with its eight pulled, wakes its Treasure at level 60: Wo-Chien by the purple stakes,
+# Chien-Pao the yellow, Ting-Lu the green and Chi-Yu the blue. One not caught waits in its shrine to be met again.
+# Before the Way Home a stake or a shrine says nothing. Our own lines
+
+
+script PaldeaStakePurple1
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_PURPLE_1 goto Quiet
+  setflag FLAG_PALDEA_STAKE_PURPLE_1
+  addvar VAR_PALDEA_STAKES_PURPLE 1
+  call PaldeaStakePulledPurple
+label Quiet
+  end
+
+
+script PaldeaStakePurple2
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_PURPLE_2 goto Quiet
+  setflag FLAG_PALDEA_STAKE_PURPLE_2
+  addvar VAR_PALDEA_STAKES_PURPLE 1
+  call PaldeaStakePulledPurple
+label Quiet
+  end
+
+
+script PaldeaStakePurple3
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_PURPLE_3 goto Quiet
+  setflag FLAG_PALDEA_STAKE_PURPLE_3
+  addvar VAR_PALDEA_STAKES_PURPLE 1
+  call PaldeaStakePulledPurple
+label Quiet
+  end
+
+
+script PaldeaStakePurple4
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_PURPLE_4 goto Quiet
+  setflag FLAG_PALDEA_STAKE_PURPLE_4
+  addvar VAR_PALDEA_STAKES_PURPLE 1
+  call PaldeaStakePulledPurple
+label Quiet
+  end
+
+
+script PaldeaStakePurple5
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_PURPLE_5 goto Quiet
+  setflag FLAG_PALDEA_STAKE_PURPLE_5
+  addvar VAR_PALDEA_STAKES_PURPLE 1
+  call PaldeaStakePulledPurple
+label Quiet
+  end
+
+
+script PaldeaStakePurple6
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_PURPLE_6 goto Quiet
+  setflag FLAG_PALDEA_STAKE_PURPLE_6
+  addvar VAR_PALDEA_STAKES_PURPLE 1
+  call PaldeaStakePulledPurple
+label Quiet
+  end
+
+
+script PaldeaStakePurple7
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_PURPLE_7 goto Quiet
+  setflag FLAG_PALDEA_STAKE_PURPLE_7
+  addvar VAR_PALDEA_STAKES_PURPLE 1
+  call PaldeaStakePulledPurple
+label Quiet
+  end
+
+
+script PaldeaStakePurple8
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_PURPLE_8 goto Quiet
+  setflag FLAG_PALDEA_STAKE_PURPLE_8
+  addvar VAR_PALDEA_STAKES_PURPLE 1
+  call PaldeaStakePulledPurple
+label Quiet
+  end
+
+
+script PaldeaStakePulledPurple
+  text "A purple stake stood in the ground, humming faintly. {player} pulled it out!"
+  if var VAR_PALDEA_STAKES_PURPLE >= 8 goto All
+  text "Purple stakes pulled so far: {var:VAR_PALDEA_STAKES_PURPLE} of eight."
+  return
+label All
+  text "That was the last of the eight purple stakes. Somewhere, a shrine's seal has broken."
+  return
+
+
+script PaldeaShrineWoChien
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_CAUGHT_WO_CHIEN goto Empty
+  if var VAR_PALDEA_STAKES_PURPLE < 8 goto Sealed
+  text "The shrine's seal has crumbled away. From the dark inside comes a rustle of withered leaves..."
+  cry "Wo-Chien"
+  wildbattle "Wo-Chien" 60
+  if result == 3 goto Caught
+  text "The presence sank back into the shrine. It is still in there, waiting."
+  end
+label Caught
+  setflag FLAG_PALDEA_CAUGHT_WO_CHIEN
+  end
+label Sealed
+  text "An old shrine, sealed shut. Eight purple stakes hold its seal. Pulled so far: {var:VAR_PALDEA_STAKES_PURPLE} of eight."
+  end
+label Empty
+  text "The shrine stands open, and empty."
+label Quiet
+  end
+
+
+script PaldeaStakeYellow1
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_YELLOW_1 goto Quiet
+  setflag FLAG_PALDEA_STAKE_YELLOW_1
+  addvar VAR_PALDEA_STAKES_YELLOW 1
+  call PaldeaStakePulledYellow
+label Quiet
+  end
+
+
+script PaldeaStakeYellow2
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_YELLOW_2 goto Quiet
+  setflag FLAG_PALDEA_STAKE_YELLOW_2
+  addvar VAR_PALDEA_STAKES_YELLOW 1
+  call PaldeaStakePulledYellow
+label Quiet
+  end
+
+
+script PaldeaStakeYellow3
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_YELLOW_3 goto Quiet
+  setflag FLAG_PALDEA_STAKE_YELLOW_3
+  addvar VAR_PALDEA_STAKES_YELLOW 1
+  call PaldeaStakePulledYellow
+label Quiet
+  end
+
+
+script PaldeaStakeYellow4
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_YELLOW_4 goto Quiet
+  setflag FLAG_PALDEA_STAKE_YELLOW_4
+  addvar VAR_PALDEA_STAKES_YELLOW 1
+  call PaldeaStakePulledYellow
+label Quiet
+  end
+
+
+script PaldeaStakeYellow5
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_YELLOW_5 goto Quiet
+  setflag FLAG_PALDEA_STAKE_YELLOW_5
+  addvar VAR_PALDEA_STAKES_YELLOW 1
+  call PaldeaStakePulledYellow
+label Quiet
+  end
+
+
+script PaldeaStakeYellow6
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_YELLOW_6 goto Quiet
+  setflag FLAG_PALDEA_STAKE_YELLOW_6
+  addvar VAR_PALDEA_STAKES_YELLOW 1
+  call PaldeaStakePulledYellow
+label Quiet
+  end
+
+
+script PaldeaStakeYellow7
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_YELLOW_7 goto Quiet
+  setflag FLAG_PALDEA_STAKE_YELLOW_7
+  addvar VAR_PALDEA_STAKES_YELLOW 1
+  call PaldeaStakePulledYellow
+label Quiet
+  end
+
+
+script PaldeaStakeYellow8
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_YELLOW_8 goto Quiet
+  setflag FLAG_PALDEA_STAKE_YELLOW_8
+  addvar VAR_PALDEA_STAKES_YELLOW 1
+  call PaldeaStakePulledYellow
+label Quiet
+  end
+
+
+script PaldeaStakePulledYellow
+  text "A yellow stake stood in the ground, humming faintly. {player} pulled it out!"
+  if var VAR_PALDEA_STAKES_YELLOW >= 8 goto All
+  text "Yellow stakes pulled so far: {var:VAR_PALDEA_STAKES_YELLOW} of eight."
+  return
+label All
+  text "That was the last of the eight yellow stakes. Somewhere, a shrine's seal has broken."
+  return
+
+
+script PaldeaShrineChienPao
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_CAUGHT_CHIEN_PAO goto Empty
+  if var VAR_PALDEA_STAKES_YELLOW < 8 goto Sealed
+  text "The shrine's seal has crumbled away. From the dark inside comes a frozen mist..."
+  cry "Chien-Pao"
+  wildbattle "Chien-Pao" 60
+  if result == 3 goto Caught
+  text "The presence sank back into the shrine. It is still in there, waiting."
+  end
+label Caught
+  setflag FLAG_PALDEA_CAUGHT_CHIEN_PAO
+  end
+label Sealed
+  text "An old shrine, sealed shut. Eight yellow stakes hold its seal. Pulled so far: {var:VAR_PALDEA_STAKES_YELLOW} of eight."
+  end
+label Empty
+  text "The shrine stands open, and empty."
+label Quiet
+  end
+
+
+script PaldeaStakeGreen1
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_GREEN_1 goto Quiet
+  setflag FLAG_PALDEA_STAKE_GREEN_1
+  addvar VAR_PALDEA_STAKES_GREEN 1
+  call PaldeaStakePulledGreen
+label Quiet
+  end
+
+
+script PaldeaStakeGreen2
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_GREEN_2 goto Quiet
+  setflag FLAG_PALDEA_STAKE_GREEN_2
+  addvar VAR_PALDEA_STAKES_GREEN 1
+  call PaldeaStakePulledGreen
+label Quiet
+  end
+
+
+script PaldeaStakeGreen3
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_GREEN_3 goto Quiet
+  setflag FLAG_PALDEA_STAKE_GREEN_3
+  addvar VAR_PALDEA_STAKES_GREEN 1
+  call PaldeaStakePulledGreen
+label Quiet
+  end
+
+
+script PaldeaStakeGreen4
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_GREEN_4 goto Quiet
+  setflag FLAG_PALDEA_STAKE_GREEN_4
+  addvar VAR_PALDEA_STAKES_GREEN 1
+  call PaldeaStakePulledGreen
+label Quiet
+  end
+
+
+script PaldeaStakeGreen5
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_GREEN_5 goto Quiet
+  setflag FLAG_PALDEA_STAKE_GREEN_5
+  addvar VAR_PALDEA_STAKES_GREEN 1
+  call PaldeaStakePulledGreen
+label Quiet
+  end
+
+
+script PaldeaStakeGreen6
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_GREEN_6 goto Quiet
+  setflag FLAG_PALDEA_STAKE_GREEN_6
+  addvar VAR_PALDEA_STAKES_GREEN 1
+  call PaldeaStakePulledGreen
+label Quiet
+  end
+
+
+script PaldeaStakeGreen7
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_GREEN_7 goto Quiet
+  setflag FLAG_PALDEA_STAKE_GREEN_7
+  addvar VAR_PALDEA_STAKES_GREEN 1
+  call PaldeaStakePulledGreen
+label Quiet
+  end
+
+
+script PaldeaStakeGreen8
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_GREEN_8 goto Quiet
+  setflag FLAG_PALDEA_STAKE_GREEN_8
+  addvar VAR_PALDEA_STAKES_GREEN 1
+  call PaldeaStakePulledGreen
+label Quiet
+  end
+
+
+script PaldeaStakePulledGreen
+  text "A green stake stood in the ground, humming faintly. {player} pulled it out!"
+  if var VAR_PALDEA_STAKES_GREEN >= 8 goto All
+  text "Green stakes pulled so far: {var:VAR_PALDEA_STAKES_GREEN} of eight."
+  return
+label All
+  text "That was the last of the eight green stakes. Somewhere, a shrine's seal has broken."
+  return
+
+
+script PaldeaShrineTingLu
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_CAUGHT_TING_LU goto Empty
+  if var VAR_PALDEA_STAKES_GREEN < 8 goto Sealed
+  text "The shrine's seal has crumbled away. From the dark inside comes a rumble of cracking earth..."
+  cry "Ting-Lu"
+  wildbattle "Ting-Lu" 60
+  if result == 3 goto Caught
+  text "The presence sank back into the shrine. It is still in there, waiting."
+  end
+label Caught
+  setflag FLAG_PALDEA_CAUGHT_TING_LU
+  end
+label Sealed
+  text "An old shrine, sealed shut. Eight green stakes hold its seal. Pulled so far: {var:VAR_PALDEA_STAKES_GREEN} of eight."
+  end
+label Empty
+  text "The shrine stands open, and empty."
+label Quiet
+  end
+
+
+script PaldeaStakeBlue1
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_BLUE_1 goto Quiet
+  setflag FLAG_PALDEA_STAKE_BLUE_1
+  addvar VAR_PALDEA_STAKES_BLUE 1
+  call PaldeaStakePulledBlue
+label Quiet
+  end
+
+
+script PaldeaStakeBlue2
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_BLUE_2 goto Quiet
+  setflag FLAG_PALDEA_STAKE_BLUE_2
+  addvar VAR_PALDEA_STAKES_BLUE 1
+  call PaldeaStakePulledBlue
+label Quiet
+  end
+
+
+script PaldeaStakeBlue3
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_BLUE_3 goto Quiet
+  setflag FLAG_PALDEA_STAKE_BLUE_3
+  addvar VAR_PALDEA_STAKES_BLUE 1
+  call PaldeaStakePulledBlue
+label Quiet
+  end
+
+
+script PaldeaStakeBlue4
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_BLUE_4 goto Quiet
+  setflag FLAG_PALDEA_STAKE_BLUE_4
+  addvar VAR_PALDEA_STAKES_BLUE 1
+  call PaldeaStakePulledBlue
+label Quiet
+  end
+
+
+script PaldeaStakeBlue5
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_BLUE_5 goto Quiet
+  setflag FLAG_PALDEA_STAKE_BLUE_5
+  addvar VAR_PALDEA_STAKES_BLUE 1
+  call PaldeaStakePulledBlue
+label Quiet
+  end
+
+
+script PaldeaStakeBlue6
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_BLUE_6 goto Quiet
+  setflag FLAG_PALDEA_STAKE_BLUE_6
+  addvar VAR_PALDEA_STAKES_BLUE 1
+  call PaldeaStakePulledBlue
+label Quiet
+  end
+
+
+script PaldeaStakeBlue7
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_BLUE_7 goto Quiet
+  setflag FLAG_PALDEA_STAKE_BLUE_7
+  addvar VAR_PALDEA_STAKES_BLUE 1
+  call PaldeaStakePulledBlue
+label Quiet
+  end
+
+
+script PaldeaStakeBlue8
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_STAKE_BLUE_8 goto Quiet
+  setflag FLAG_PALDEA_STAKE_BLUE_8
+  addvar VAR_PALDEA_STAKES_BLUE 1
+  call PaldeaStakePulledBlue
+label Quiet
+  end
+
+
+script PaldeaStakePulledBlue
+  text "A blue stake stood in the ground, humming faintly. {player} pulled it out!"
+  if var VAR_PALDEA_STAKES_BLUE >= 8 goto All
+  text "Blue stakes pulled so far: {var:VAR_PALDEA_STAKES_BLUE} of eight."
+  return
+label All
+  text "That was the last of the eight blue stakes. Somewhere, a shrine's seal has broken."
+  return
+
+
+script PaldeaShrineChiYu
+  if not flag FLAG_PALDEA_WAY_HOME goto Quiet
+  if flag FLAG_PALDEA_CAUGHT_CHI_YU goto Empty
+  if var VAR_PALDEA_STAKES_BLUE < 8 goto Sealed
+  text "The shrine's seal has crumbled away. From the dark inside comes a flicker of flame..."
+  cry "Chi-Yu"
+  wildbattle "Chi-Yu" 60
+  if result == 3 goto Caught
+  text "The presence sank back into the shrine. It is still in there, waiting."
+  end
+label Caught
+  setflag FLAG_PALDEA_CAUGHT_CHI_YU
+  end
+label Sealed
+  text "An old shrine, sealed shut. Eight blue stakes hold its seal. Pulled so far: {var:VAR_PALDEA_STAKES_BLUE} of eight."
+  end
+label Empty
+  text "The shrine stands open, and empty."
+label Quiet
+  end
+
+
+# ------------------------------------------------------------------ the travelling folk (plan 43 · LF9)
+#
+# Five travelling folk of ours (the user's 34a), one to a café each week and the sixth café empty (Models/TravellingFolk.cs,
+# a stable hash of the week's number). A café's own OnEnter asks `folk here "<café>"` and calls FolkSeat, which turns the
+# answer into the five flags that stand them at the café's seat for the folk (each café has all five there, shown by
+# their flags). They remember in the story's own variables and phrases, never a field of the save.
+
+script FolkSeat
+  clearflag FLAG_FOLK_SINGER_HERE
+  clearflag FLAG_FOLK_STORYTELLER_HERE
+  clearflag FLAG_FOLK_SWAPPER_HERE
+  clearflag FLAG_FOLK_CHATTERER_HERE
+  clearflag FLAG_FOLK_COLLECTOR_HERE
+  if result == 1 setflag FLAG_FOLK_SINGER_HERE
+  if result == 2 setflag FLAG_FOLK_STORYTELLER_HERE
+  if result == 3 setflag FLAG_FOLK_SWAPPER_HERE
+  if result == 4 setflag FLAG_FOLK_CHATTERER_HERE
+  if result == 5 setflag FLAG_FOLK_COLLECTOR_HERE
+  return
+
+
+# The singer: a song of the player's two words, to one of five tunes chosen by the words (folk sing)
+script FolkSinger
+  face self player
+  speaker "Marrow Finch"
+  say "Marrow Finch, at your service! Songs are my trade, and every one's made to order."
+  ask "Give me two words, and I'll make you a song out of them. How about it?"
+  if no goto Later
+  phrase SONG
+  if result == 0 goto Later
+  folk sing
+  music area
+  say "There! That one's yours now. Hum it on the road, and think of old Marrow."
+  end
+label Later
+  say "No words today? That's all right. A song keeps until you're ready for it."
+  end
+
+
+# The storyteller: the tale of the player, as far as the counters have come (folk tell)
+script FolkStoryteller
+  face self player
+  speaker "Old Pell Dunmore"
+  say "Sit down, sit down. Old Pell knows a tale or two, and there's one going round about you."
+  folk tell
+  say "And that's as far as it goes, for now. Come back when there's more to tell!"
+  end
+
+
+# The swapper: a decoration of the PC for one of the week's three (folk swap)
+script FolkSwapper
+  face self player
+  speaker "Juniper Tack"
+  say "Juniper Tack, swapper of bits and bobs! One of your decorations for one of mine?"
+  folk swap
+  if result == 0 goto Empty
+  if result == 1 goto Done
+  if result == 3 goto Week
+  say "No? Fair enough. My satchel isn't going anywhere."
+  end
+label Done
+  say "A fair swap! The {thing} is in your decoration PC now. Look after it!"
+  end
+label Empty
+  say "Your decoration PC is empty! Come back when you've a thing or two to swap."
+  end
+label Week
+  say "One swap a week, that's my rule. I'll have new bits next week!"
+  end
+
+
+# The chatterer: the last phrase the player gave anywhere, chattered back (folk chat)
+script FolkChatterer
+  face self player
+  speaker "Bettina Quillfeather"
+  say "Bettina Quillfeather, darling! I hear everything, you know. Everything!"
+  folk chat
+  if result == 1 goto Heard
+  say "But I've not heard a single word from you yet! Go on, say something to someone. Then I'll hear of it."
+  end
+label Heard
+  say "Oh, you do make the road more interesting. Do keep talking!"
+  end
+
+
+# The word-collector: six of the Roadside Sayings a visit, once a day (folk teach)
+script FolkCollector
+  face self player
+  speaker "Verbena Glossop"
+  say "Verbena Glossop. I collect words, the old kind you only hear on the road."
+  folk teach
+  if result < 0 goto All
+  if result > 0 goto Taught
+  say "That's all I'll teach in one day. A head can only hold so much! Come and find me another day."
+  end
+label Taught
+  say "Use them well. A word is only worth something once it's said aloud."
+  end
+label All
+  say "You know every word I have! I shall have to go and collect some more."
   end

@@ -18,7 +18,11 @@
         { "species": "Snorunt", "minLevel": 11, "maxLevel": 14, "weight": 20, "weather": ["Snow", "HeavySnow"] },
         { "species": "Noctowl", "minLevel": 14, "maxLevel": 16, "weight": 10, "time": "Night" },
         // The strong one: Axew grown up and minding the shore
-        { "species": "Haxorus", "minLevel": 38, "maxLevel": 40, "weight": 2 }
+        { "species": "Haxorus", "minLevel": 38, "maxLevel": 40, "weight": 2 },
+        // Species of our own (plan 03 · D15): met once Galar's Hall of Fame is entered, at their own levels
+        { "species": "Juggernaw", "minLevel": 228, "maxLevel": 232, "weight": 1 },
+        { "species": "Slowslinger", "minLevel": 230, "maxLevel": 234, "weight": 1 },
+        { "species": "Shoalwraith", "minLevel": 238, "maxLevel": 242, "weight": 1 }
       ],
       "rustle": [
         { "species": "Axew", "minLevel": 11, "maxLevel": 14, "weight": 15 },

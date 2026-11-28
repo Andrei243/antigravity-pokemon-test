@@ -339,8 +339,19 @@ public static class Objectives
         (904, "hisuiWallflower", AtLeast("VAR_HISUI_STORY", 5), true),
         (905, "hisuiHall", AtLeast("VAR_HISUI_STORY", 6), true),
         (906, "hisuiQuarters", AtLeast("VAR_HISUI_STORY", 7), true),
-        // The entry trial in the Obsidian Fieldlands is plan 23 · Z18's
-        (999, "hisuiTrial", null, false));
+        // Plan 23 · Z18: the entry trial in the Obsidian Fieldlands, through the front gate (8: the trial begun at the base camp,
+        // 9: three caught from the field and the trial passed)
+        (907, "hisuiTrial", AtLeast("VAR_HISUI_STORY", 8), true),
+        (908, "hisuiCatch", AtLeast("VAR_HISUI_STORY", 9), true),
+        // Plan 23 · Z18, second part: the professor's word of the Crimson Mirelands at the Fieldlands Camp, and the Mirelands
+        // Camp reached through the front gate
+        (909, "hisuiMirelandsWord", s => s.Has("FLAG_HISUI_MIRELANDS_OPEN"), true),
+        (910, "hisuiMirelands", s => s.Has("FLAG_HISUI_CAMP_CRIMSON"), true),
+        // Plan 23 · Z19: the research rank raised to 2 and the professor's word of the Noble Kleavor, then Kleavor calmed in the
+        // Grandtree Arena
+        (911, "hisuiKleavorWord", s => s.Has("FLAG_HISUI_KLEAVOR_WORD"), true),
+        (912, "hisuiKleavor", s => s.Has("FLAG_HISUI_KLEAVOR_CALMED"), true),
+        (999, "hisuiExplore", null, false));
 
     // Galar (plan 33 · GL1): the first chapter, Postwick to the train at Wedgehurst Station, by VAR_GALAR_STORY
     // (postwick.txt's header has its count). Its ids are the 700s; a later chapter adds its own before galarFree

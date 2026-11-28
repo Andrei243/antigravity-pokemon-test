@@ -9,7 +9,8 @@ namespace PokemonPlatinumEngine.Graphics.OpenWorld;
 
 /// <summary>
 /// What one frame of an open map shows: the map, the player, the camera, the hour, the weather and the cave's share, in
-/// metres; and (plan 32 · OW9) who and what stands there beside the player, and whom the grass parts round.
+/// metres; and (plan 32 · OW9) who and what stands there beside the player, and whom the grass parts round; and (plan
+/// 46 · CP16) the season it is drawn in, null where its region has none.
 /// </summary>
 internal sealed record OpenScene(
     OpenMap Map, Vector3 Feet, float Yaw, CharacterPose Pose, string? Look,
@@ -17,7 +18,7 @@ internal sealed record OpenScene(
     bool Swimming = false, float Lens = (float)OrbitCamera.LensDegrees,
     IReadOnlyList<OpenFigure>? Figures = null, IReadOnlyList<Vector3>? Walkers = null,
     OpenMountDraw? Mount = null, Matrix4x4? RiderRoot = null, IReadOnlyList<DenBeam>? Beams = null,
-    string? Mood = null, float MoodShare = 0f);
+    string? Mood = null, float MoodShare = 0f, Core.Season? Season = null, OpenBikeDraw? Bike = null);
 
 /// <summary>
 /// The mount as a frame draws it (plan 30 · FM13; style guide, "Open world", "The mount"): its ride form's model, its
@@ -52,6 +53,7 @@ internal sealed class OpenRenderer
     private readonly OpenRings rings = new();
     private readonly List<WeatherPiece> pieces = new();
     private readonly List<WeatherPiece> beamPieces = new();
+    private readonly List<WeatherPiece> beamSolids = new();
     private readonly OpenFoliage foliage = new();
     private readonly OpenBuildingKit buildings = new();
     private readonly OpenFigureDraw figureDraw = new();
@@ -111,12 +113,13 @@ internal sealed class OpenRenderer
     /// <summary>The step of the preset's target that is 1920 across: half of High's 4K, two thirds of Medium's, the whole of Low's.</summary>
     public static float StepFor(int targetWidth) => targetWidth <= SceneWidth ? 1f : SceneWidth / (float)targetWidth;
 
-    private void EnsureResources()
+    private void EnsureResources(Core.Season? season)
     {
         context.EnsureLoaded();
         shaders.Load();
         cascades.Ensure(context.Quality.ShadowMapSize);
-        foliage.Ensure(shaders);
+        // The trees and tufts in the season's look (plan 46 · CP16), made again and their impostors baked again only when it changes
+        foliage.Ensure(shaders, season);
         // The trees' impostors are baked once, before anything of a frame is set (the bake has its own light)
         foliage.BakeImpostors(context, shaders);
         if (resources) return;
@@ -134,7 +137,9 @@ internal sealed class OpenRenderer
     /// </summary>
     public void Render(OpenScene scene)
     {
-        EnsureResources();
+        EnsureResources(scene.Season);
+        // The covers' greens of the season (plan 46 · CP16), handed over only when it changes
+        shaders.SetCovers(scene.Season);
         // 1920×1080 on every preset; dynamic resolution steps under it, never over (plan 16 · T23)
         // (By the target's height in 16:9's width, so a wider canvas keeps its texels: the same number on 16:9)
         Step = StepFor((int)(context.Target.Texture.Height * 16L / 9)) * context.ResolutionStep;
@@ -143,7 +148,8 @@ internal sealed class OpenRenderer
         time = scene.Time;
         CaveShare = scene.CaveShare;
         // A place's own light (plan 33 · GL6: Spikemuth's night, the Darkest Day) over the hour's, before the weather
-        var rig = OpenLook.UnderRock(OpenLook.Weathered(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.CaveShare);
+        // and a season's light after the weather's, as the grid's (plan 46 · CP16; none is the rig itself)
+        var rig = OpenLook.UnderRock(ArtLook.Seasoned(OpenLook.Weathered(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.Season), scene.CaveShare);
         Rig = rig;
         float aspect = (float)context.PartWidth / context.PartHeight;
         var camera = new Camera3D(scene.Eye, scene.Target, Vector3.UnitY, Canvas2D.Layout.FovYFor(scene.Lens), CameraProjection.Perspective);
@@ -153,7 +159,8 @@ internal sealed class OpenRenderer
 
         // The chunks: what the camera sees first, then the rest within reach (another map begins the rings afresh)
         if (!ReferenceEquals(stream.Map, scene.Map)) rings.Reset();
-        stream.Use(scene.Map);
+        // (another season's covers read again, plan 46 · CP16)
+        stream.Use(scene.Map, scene.Season);
         rings.Move(feet);
         stream.Update(rings, feet, (x, z) => view.Sees(new Vector3(x * 32f, -400f, z * 32f), new Vector3(x * 32f + 32f, 800f, z * 32f + 32f)));
         PrepareHorizon(scene.Map);
@@ -241,6 +248,8 @@ internal sealed class OpenRenderer
         }
         DrawMount(scene, CharacterPass.Color);
         DrawMount(scene, CharacterPass.Outline);
+        DrawBike(scene, CharacterPass.Color);
+        DrawBike(scene, CharacterPass.Outline);
         figureDraw.DrawLive(context, CharacterPass.Color, scene.Time);
         figureDraw.DrawLive(context, CharacterPass.Outline, scene.Time);
         FrameProfiler.Lap(FrameSection.Characters);
@@ -385,6 +394,7 @@ internal sealed class OpenRenderer
             ShadowTriangles[i] += foliage.DrawDepth((min, max) => InLightBox(min, max, lightCentre, right, up, forward, radius, back));
             if (rigModel != null && i < 2) CharacterRenderer.Draw(context, rigModel, scene.Pose, root, CharacterPass.Depth);
             if (i < 2) DrawMount(scene, CharacterPass.Depth);
+            if (i < 2) DrawBike(scene, CharacterPass.Depth);
             if (i < 2) figureDraw.DrawLive(context, CharacterPass.Depth, scene.Time, centre, radius);
             Rlgl.EnableBackfaceCulling();
             Raylib.EndMode3D();
@@ -422,6 +432,17 @@ internal sealed class OpenRenderer
         if (flash) context.Shaders.SetFlash(Color.White, Core.Accessibility.Flash(Math.Clamp(mount.Flash, 0f, 1f)));
         PokemonRenderer.Draw(context, mount.Model, mount.Pose, mount.Root, pass);
         if (flash) context.Shaders.SetFlash(default, 0f);
+    }
+
+    /// <summary>Whether the last frame drew the Rotom Bike.</summary>
+    public bool BikeDrawn { get; private set; }
+
+    /// <summary>The Rotom Bike in a pass (style guide, "The Rotom Bike").</summary>
+    private void DrawBike(OpenScene scene, CharacterPass pass)
+    {
+        if (pass == CharacterPass.Color) BikeDrawn = scene.Bike != null;
+        if (scene.Bike is not { } bike) return;
+        RotomBikeArt.Draw(context, bike, pass);
     }
 
     // ------------------------------------------------------------------ the mirror
@@ -462,12 +483,13 @@ internal sealed class OpenRenderer
         buildings.Draw();
         foliage.Draw();
         // A rider stands over the water even while the mount swims (plan 30 · FM13): the clip plane takes what is under it
-        if (rigModel != null && (!scene.Swimming || scene.Mount != null))
+        if (rigModel != null && (!scene.Swimming || scene.Mount != null || scene.Bike != null))
         {
             CharacterRenderer.Draw(context, rigModel, scene.Pose, root, CharacterPass.Color);
             CharacterRenderer.Draw(context, rigModel, scene.Pose, root, CharacterPass.Outline);
         }
         DrawMount(scene, CharacterPass.Color);
+        DrawBike(scene, CharacterPass.Color);
         figureDraw.DrawLive(context, CharacterPass.Color, scene.Time);
         shaders.SetMirrorClip(false, 0f);
         Raylib.EndMode3D();
@@ -657,30 +679,42 @@ internal sealed class OpenRenderer
     /// </summary>
     private void DrawBeams(OpenScene scene)
     {
-        DenBeams.Pieces(scene.Beams ?? Array.Empty<DenBeam>(), scene.Eye, scene.Time, beamPieces);
-        BeamPieces = beamPieces.Count;
-        if (beamPieces.Count == 0) return;
+        DenBeams.Pieces(scene.Beams ?? Array.Empty<DenBeam>(), scene.Eye, scene.Time, beamPieces, beamSolids);
+        BeamPieces = beamPieces.Count + beamSolids.Count;
+        if (BeamPieces == 0) return;
+        // A black crystal's body first, over the picture; then every light, added to it
+        DrawBeamRibbons(scene, beamSolids, BlendMode.Alpha);
+        DrawBeamRibbons(scene, beamPieces, BlendMode.Additive);
+    }
+
+    private static void DrawBeamRibbons(OpenScene scene, List<WeatherPiece> pieces, BlendMode blend)
+    {
+        if (pieces.Count == 0) return;
         Rlgl.DrawRenderBatchActive();
-        Raylib.BeginBlendMode(BlendMode.Additive);
+        Raylib.BeginBlendMode(blend);
         Rlgl.DisableDepthMask();
         Rlgl.DisableBackfaceCulling();
         Rlgl.SetTexture(Rlgl.GetTextureIdDefault());
         Rlgl.Begin(DrawMode.Quads);
-        foreach (var piece in beamPieces)
+        foreach (var piece in pieces)
         {
             var along = piece.Head - piece.Tail;
             var toEye = scene.Eye - (piece.Head + piece.Tail) * 0.5f;
             var side = Vector3.Cross(along, toEye);
             if (side.LengthSquared() < 1e-10f) continue;
-            side = Vector3.Normalize(side) * (piece.Width * 0.5f);
+            side = Vector3.Normalize(side);
+            // A tapering piece (a crystal's facet) is as wide at each end as it says
+            var head = side * (piece.Width * 0.5f);
+            var tail = side * (piece.WidthAtTail * 0.5f);
             var c = piece.Colour;
             // Additive: the alpha scales the colour, so a faint halo adds little
             float a = c.A / 255f;
-            Rlgl.Color4ub((byte)(c.R * a), (byte)(c.G * a), (byte)(c.B * a), 255);
-            Rlgl.Vertex3f(piece.Head.X - side.X, piece.Head.Y - side.Y, piece.Head.Z - side.Z);
-            Rlgl.Vertex3f(piece.Tail.X - side.X, piece.Tail.Y - side.Y, piece.Tail.Z - side.Z);
-            Rlgl.Vertex3f(piece.Tail.X + side.X, piece.Tail.Y + side.Y, piece.Tail.Z + side.Z);
-            Rlgl.Vertex3f(piece.Head.X + side.X, piece.Head.Y + side.Y, piece.Head.Z + side.Z);
+            if (blend == BlendMode.Alpha) Rlgl.Color4ub(c.R, c.G, c.B, c.A);
+            else Rlgl.Color4ub((byte)(c.R * a), (byte)(c.G * a), (byte)(c.B * a), 255);
+            Rlgl.Vertex3f(piece.Head.X - head.X, piece.Head.Y - head.Y, piece.Head.Z - head.Z);
+            Rlgl.Vertex3f(piece.Tail.X - tail.X, piece.Tail.Y - tail.Y, piece.Tail.Z - tail.Z);
+            Rlgl.Vertex3f(piece.Tail.X + tail.X, piece.Tail.Y + tail.Y, piece.Tail.Z + tail.Z);
+            Rlgl.Vertex3f(piece.Head.X + head.X, piece.Head.Y + head.Y, piece.Head.Z + head.Z);
         }
         Rlgl.End();
         Rlgl.DrawRenderBatchActive();

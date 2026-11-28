@@ -1,6 +1,7 @@
 using System;
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.Models;
+using PokemonPlatinumEngine.Models.LinkRooms;
 using PokemonPlatinumEngine.Models.Rides;
 
 namespace PokemonPlatinumEngine.UI;
@@ -36,10 +37,25 @@ public sealed class RideScreen
     /// <summary>The player's mount in a race: its species and the athlete it is made into.</summary>
     public Athlete? Mount { get; private set; }
 
-    /// <summary>The event ridden, whichever it is.</summary>
-    public AthlonEvent? Event => (AthlonEvent?)Ride ?? Race;
+    /// <summary>A link room's game and its room (plan 42 · PS9), with the event once begun; all null otherwise.</summary>
+    public LinkGame? Link { get; private set; }
+    public LinkRoom? Room { get; private set; }
+    public RopeSkip? Rope { get; private set; }
+    public BerryRace? Berries { get; private set; }
 
-    /// <summary>The player's place once the ride is over (1 to 4); 0 when the briefing was left.</summary>
+    /// <summary>In the berry race, whether the Dodrio is the player's own (else the counter's).</summary>
+    public bool OwnDodrio { get; private set; }
+
+    /// <summary>The prize of berries a link room's game won, 0 none, 1 to 3.</summary>
+    public int Tier { get; private set; }
+
+    /// <summary>The event played, whichever it is.</summary>
+    public AthlonEvent? Event => (AthlonEvent?)Ride ?? (AthlonEvent?)Race ?? (AthlonEvent?)Rope ?? Berries;
+
+    /// <summary>
+    /// The player's place once the ride is over (1 to 4); 0 when the briefing was left. For a link room's game, one more
+    /// than the prize of berries (1 none, 2 to 4).
+    /// </summary>
     public int Outcome { get; private set; }
 
     /// <summary>What the run left once it is recorded.</summary>
@@ -74,8 +90,28 @@ public sealed class RideScreen
         Mount = mount;
     }
 
+    /// <summary>
+    /// Opens a link room's game (plan 42 · PS9) with <paramref name="mine"/>: the Pokémon that skips, or the Dodrio
+    /// that races (<paramref name="ownDodrio"/> where it is the player's own).
+    /// </summary>
+    public void OpenLink(LinkGame game, LinkRoom room, Athlete mine, RideRecords records, TimingAssist timing, Random random, bool ownDodrio = false)
+    {
+        Open(null, records, timing, random);
+        Link = game;
+        Room = room;
+        Mount = mine;
+        OwnDodrio = ownDodrio;
+    }
+
     public void Open(SurfCourse? course, RideRecords records, TimingAssist timing, Random random, int pointsHeld = 0)
     {
+        Link = null;
+        Room = null;
+        Rope = null;
+        Berries = null;
+        OwnDodrio = false;
+        Tier = 0;
+        owedArrows = default;
         PointsBefore = pointsHeld;
         Track = null;
         Race = null;
@@ -105,7 +141,14 @@ public sealed class RideScreen
         switch (Phase)
         {
             case RidePhase.Briefing:
-                if (Track != null) Race = new RidingRace(Track, RaceTracks.Teams(Track, Mount!), (rng ?? Dice.New()).Next());
+                if (Link is { } game)
+                {
+                    var teams = LinkGames.Teams(game, Room!, Mount!);
+                    int seed = (rng ?? Dice.New()).Next();
+                    if (game == LinkGame.Rope) Rope = new RopeSkip(teams, seed) { Assist = assist };
+                    else Berries = new BerryRace(teams, seed) { Assist = assist };
+                }
+                else if (Track != null) Race = new RidingRace(Track, RaceTracks.Teams(Track, Mount!), (rng ?? Dice.New()).Next());
                 else Ride = new TrickSurf(Course!, SurfCourses.Riders(Course!), (rng ?? Dice.New()).Next()) { Assist = assist };
                 Input = AthlonInput.None;
                 heard = default;
@@ -114,7 +157,7 @@ public sealed class RideScreen
                 break;
             case RidePhase.Results:
                 Enter(RidePhase.Points);
-                AudioManager.PlaySound(Result.Paid > 0 ? "coin_land" : "select");
+                AudioManager.PlaySound(Result.Paid > 0 || Tier > 0 ? "coin_land" : "select");
                 break;
             case RidePhase.Points:
                 AudioManager.PlaySound("select");
@@ -143,7 +186,17 @@ public sealed class RideScreen
         PhaseAge += dt;
         if (Phase != RidePhase.Riding || Event is not { } ride) return;
         float running = PhaseAge - Math.Max(before, CountIn);
-        if (running <= 0f) return;
+        if (running <= 0f)
+        {
+            // A link room's game: nothing pressed during the count is kept for its first frame (the skipping game's one
+            // jump of the turn would be spent long before the rope came round)
+            if (Link != null)
+            {
+                Input = Input with { Tap = false };
+                owedArrows = default;
+            }
+            return;
+        }
         if (ride.Advance(running, Input) > 0) Input = Input with { Tap = false };
         Hear();
         if (ride.IsDone) Finish();
@@ -162,6 +215,22 @@ public sealed class RideScreen
             Hear();
         }
         if (race.IsDone) Finish();
+        return played;
+    }
+
+    /// <summary>Plays a link room's game's frames one by one, as <see cref="Play"/> does a ride's (for tests and the harness).</summary>
+    public int PlayLink(int frames, Func<AthlonEvent, AthlonInput> input)
+    {
+        if (!IsActive || Phase != RidePhase.Riding || Link == null || Event is not { } game) return 0;
+        if (PhaseAge < CountIn) PhaseAge = CountIn;
+        int played = 0;
+        for (; played < frames && !game.IsDone; played++)
+        {
+            game.Step(input(game));
+            PhaseAge += AthlonEvent.Frame;
+            Hear();
+        }
+        if (game.IsDone) Finish();
         return played;
     }
 
@@ -186,7 +255,15 @@ public sealed class RideScreen
 
     private void Finish()
     {
-        if (Race is { } race)
+        if (Link is { } game)
+        {
+            int score = Event!.Points(0);
+            int place = Berries?.PlayerPlace ?? 0;
+            Tier = LinkGames.TierOf(game, score);
+            Outcome = 1 + Tier;
+            Result = Records.RecordLink(game, score, place, Rope?.Turns ?? 0);
+        }
+        else if (Race is { } race)
         {
             Outcome = race.PlayerPlace;
             Result = Records.RecordRace(Track!, race.Points(0), Outcome);
@@ -198,13 +275,30 @@ public sealed class RideScreen
             Result = Records.Record(Course!, ride.Riders[0].Score, Outcome);
         }
         Enter(RidePhase.Results);
-        AudioManager.PlaySound(Outcome == 1 ? "levelup" : "lift_ding");
+        AudioManager.PlaySound((Link != null ? Tier > 0 : Outcome == 1) ? "levelup" : "lift_ding");
     }
 
     // The player's own rider is heard as it rides: a straight landing, a fall and each jump off the crest (the game's own
     // sounds stand in; the rides' own wait for plan 31's fuller sound and the user's ear)
     private void Hear()
     {
+        if (Rope is { } rope)
+        {
+            var jumper = rope.Jumpers[0];
+            if (rope.Frames > 0 && jumper.LastJump == rope.Frames - 1) AudioManager.PlaySound("ledge");
+            if (rope.TogetherTurns > heard.Tricks) AudioManager.PlaySound("coin_land");
+            if (rope.Broken && heard.Falls == 0) AudioManager.PlaySound("bump");
+            heard = (rope.TogetherTurns, rope.Broken ? 1 : 0, 0);
+            return;
+        }
+        if (Berries is { } berries)
+        {
+            var pecker = berries.Peckers[0];
+            if (pecker.Ripe + pecker.Golden > heard.Tricks) AudioManager.PlaySound("coin_land");
+            if (pecker.Rotten > heard.Falls) AudioManager.PlaySound("bump");
+            heard = (pecker.Ripe + pecker.Golden, pecker.Rotten, 0);
+            return;
+        }
         if (Race is { } race)
         {
             var racer = race.Racers[0];
@@ -222,6 +316,9 @@ public sealed class RideScreen
         heard = (me.Landed, me.Falls, me.Jumps);
     }
 
+    // A link room's game: an arrow pressed and let go between two of the game's frames is kept for the next one
+    private (int Dx, int Dy) owedArrows;
+
     public void Update(float dt)
     {
         if (!IsActive) return;
@@ -229,11 +326,20 @@ public sealed class RideScreen
         {
             int dx = (InputManager.IsActionDown(GameAction.Right) ? 1 : 0) - (InputManager.IsActionDown(GameAction.Left) ? 1 : 0);
             int dy = (InputManager.IsActionDown(GameAction.Down) ? 1 : 0) - (InputManager.IsActionDown(GameAction.Up) ? 1 : 0);
+            if (Link != null)
+            {
+                if (InputManager.IsActionPressed(GameAction.Left)) owedArrows = (-1, 0);
+                else if (InputManager.IsActionPressed(GameAction.Right)) owedArrows = (1, 0);
+                else if (InputManager.IsActionPressed(GameAction.Up)) owedArrows = (0, -1);
+                if (dx == 0 && dy == 0) (dx, dy) = owedArrows;
+            }
             // A race: the button jumps and Run (B, Shift) held pushes; a ride's button is its jump and its landing's press
             Input = new AthlonInput(Tap: Input.Tap || InputManager.IsActionPressed(GameAction.Confirm),
                 Held: Track != null ? InputManager.IsActionDown(GameAction.Run) : InputManager.IsActionDown(GameAction.Confirm),
                 Dx: dx, Dy: dy);
+            int before = Event?.Frames ?? 0;
             Advance(dt);
+            if ((Event?.Frames ?? 0) > before) owedArrows = default;
             return;
         }
         Advance(dt);

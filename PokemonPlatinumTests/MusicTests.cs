@@ -538,7 +538,7 @@ public class MusicTests
             Assert.True(at > 0, id);
             var before = Mml.Parse(id, text[..at]);
             var now = MusicLibrary.Get(id)!;
-            Assert.Equal(before.Tracks.Count + now.Tracks.Count(t => t.When == TrackWhen.Giant), now.Tracks.Count);
+            Assert.Equal(before.Tracks.Count + now.Tracks.Count(t => t.When is TrackWhen.Giant or TrackWhen.Tale), now.Tracks.Count);
             float[] Render(Song s)
             {
                 var player = new SongPlayer();

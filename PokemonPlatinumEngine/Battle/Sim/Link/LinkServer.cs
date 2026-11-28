@@ -127,8 +127,12 @@ public sealed class LinkServer
         var setup = Setup.Battle(picks[0]!, picks[1]!, Seed);
         Opening = BattleRecordFile.Opening(setup);
         Core = new BattleCore(setup);
-        views[0] = new SideView(BattleSide.Player, new[] { Core.PlayerParty.Members }, Core.Trainers[0].Party.Members);
-        views[1] = new SideView(BattleSide.Enemy, new[] { Core.Trainers[0].Party.Members }, Core.PlayerParty.Members);
+        // A side's own teams (a battle of four has two a side, plan 13 · V21), and where the other side's second begins
+        var player = new[] { Core.PlayerParty }.Concat(Core.Partner is { } with ? new[] { with.Party } : Array.Empty<Models.Party>())
+            .Select(p => (IReadOnlyList<Models.Pokemon>)p.Members).ToList();
+        var enemy = Core.Trainers.Select(t => (IReadOnlyList<Models.Pokemon>)t.Party.Members).ToList();
+        views[0] = new SideView(BattleSide.Player, player, enemy.SelectMany(t => t).ToList(), foeSplit: enemy.Count > 1 ? enemy[0].Count : 0);
+        views[1] = new SideView(BattleSide.Enemy, enemy, player.SelectMany(t => t).ToList(), foeSplit: player.Count > 1 ? player[0].Count : 0);
         Core.Start();
         Flush();
     }
@@ -175,7 +179,18 @@ public sealed class LinkServer
     private LinkAsk AskFor(BattleSide side)
     {
         var places = PlacesOf(side);
-        return new LinkAsk(asking, views[Index(side)]!.Request(Core!.Request!, places), places.Select(OptionsOf).ToList());
+        var view = views[Index(side)]!;
+        return new LinkAsk(asking, view.Request(Core!.Request!, places), places.Select(OptionsOf).ToList(), ListsOf(view));
+    }
+
+    /// <summary>The move list of each of a side's own Pokémon as the battle has it now, both teams of a battle of four.</summary>
+    private List<LinkMoveList> ListsOf(SideView view)
+    {
+        var teams = new[] { Core!.PlayerParty }.Concat(Core.Partner is { } with ? new[] { with.Party } : Array.Empty<Models.Party>())
+            .Concat(Core.Trainers.Select(t => t.Party));
+        return teams.SelectMany(t => t.Members).Where(view.IsOwn)
+            .Select(p => new LinkMoveList(p, p.Moves.Select(m => new LinkMove(m.Name, m.CurrentPP, m.PPUps)).ToList()))
+            .ToList();
     }
 
     /// <summary>What a place may answer, by the rules' own refusals.</summary>

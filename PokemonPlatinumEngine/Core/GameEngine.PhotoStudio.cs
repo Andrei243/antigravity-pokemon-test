@@ -28,7 +28,12 @@ public partial class GameEngine
     /// <summary>The last studio photograph the book kept this run; null before any.</summary>
     public string? LastStudioPhoto { get; private set; }
 
-    internal StudioFacts StudioFactsNow() => new() { FrameGiven = flow.Story.Has(StudioFrameFlag), Card = CardFactsNow() };
+    internal StudioFacts StudioFactsNow() => new()
+    {
+        FrameGiven = flow.Story.Has(StudioFrameFlag),
+        CafeBackdrop = flow.Story.Has(Models.CafeCards.FlagOf(Models.CafeGift.Teahouse)),
+        Card = CardFactsNow()
+    };
 
     /// <summary>The studio opened (a script's <c>photo studio</c>); false where it can't (a full book).</summary>
     internal bool OpenStudio()

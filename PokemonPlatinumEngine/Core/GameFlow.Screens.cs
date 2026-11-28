@@ -45,6 +45,9 @@ public sealed partial class GameFlow
     /// <summary>The Book of Tales (plan 46 · CP11).</summary>
     public BookOfTalesScreen BookOfTalesScreen { get; } = new();
     public ReplayListScreen ReplayListScreen { get; } = new();
+    /// <summary>The film desk (plan 43 · LF10), and where a film watched goes back to: the Vs. Recorder's list or the desk.</summary>
+    public FilmDeskScreen FilmDeskScreen { get; } = new();
+    public GameState FilmReturn { get; set; } = GameState.ReplayList;
     public MigrateScreen MigrateScreen { get; } = new();
     /// <summary>The title's HOME (plan 12 · Q28, Q29).</summary>
     public HomeScreen HomeScreen { get; } = new();
@@ -71,6 +74,8 @@ public sealed partial class GameFlow
     public HatchScreen HatchScreen { get; } = new();
     /// <summary>A locked heart opening (plan 44 · SD2).</summary>
     public HeartOpeningScreen HeartOpeningScreen { get; } = new();
+    /// <summary>The body between kits, at a crossing between a chibi region and a grown one (plan 30).</summary>
+    public KitCrossingScreen KitCrossingScreen { get; } = new();
     public HallOfFameCeremony Ceremony { get; } = new();
     public CreditsScreen Credits { get; } = new();
     public SealCaseScreen SealCaseScreen { get; } = new();
@@ -84,6 +89,7 @@ public sealed partial class GameFlow
     public CardFlipScreen CardFlipScreen { get; } = new();
     public MatchThreeScreen MatchThreeScreen { get; } = new();
     public PictureLogicScreen PictureLogicScreen { get; } = new();
+    public PinballScreen PinballScreen { get; } = new();
     public TradeBoardScreen TradeBoardScreen { get; } = new();
     public PowersScreen PowersScreen { get; } = new();
     public StrollCounterScreen StrollScreen { get; } = new();

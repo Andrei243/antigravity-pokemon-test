@@ -134,6 +134,10 @@ public sealed class BattleRecordFile
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public List<string>? Tales { get; set; }
 
+    /// <summary>The winter masks the player held (plan 46 · CP13); null, as a file without them, for none.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? Masks { get; set; }
+
     /// <summary>A Battle Palace's battle and a Battle Arena's bouts (plan 14 · B9): both change how it goes. A file without them is neither.</summary>
     public bool Palace { get; set; }
     public int TurnLimit { get; set; }
@@ -224,6 +228,7 @@ public sealed class BattleRecordFile
             MegaMaxBand = setup.MegaMaxBand,
             TeraOrb = setup.TeraOrb,
             Tales = setup.Tales?.ToList(),
+            Masks = setup.Masks?.ToList(),
             Palace = setup.Palace,
             TurnLimit = setup.TurnLimit,
             HideLevel = setup.HideLevel,
@@ -247,6 +252,7 @@ public sealed class BattleRecordFile
                 CatchCeiling = conditions.CatchCeiling > 0 ? conditions.CatchCeiling : null,
                 Surprised = conditions.Surprised,
                 InTheAir = conditions.InTheAir,
+                Styles = conditions.Styles,
                 TotemAura = conditions.TotemAura,
                 // The only species a battle asks about having caught is the wild one's (the Repeat Ball)
                 Caught = setup.WildPokemon.Select(p => p.Species).Distinct().Where(conditions.HasCaught).Select(s => s.DexNumber).ToList(),
@@ -279,7 +285,7 @@ public sealed class BattleRecordFile
     /// <summary>The record the rules replay: the seed and the answers, with the two flags a record keeps.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public BattleRecord Record => new(Seed, Answers.Select(turn => (IReadOnlyList<BattleChoice>)turn.Select(c => c.ToChoice()).ToList()).ToList(),
-        Conditions.Inverse, OffersSwitch, Difficulty, RunLevelCap, CrossedExp: CrossedExp, NoLaterMechanics: NoLaterMechanics, FriendPartner: FriendPartner == true, InTheAir: Conditions.InTheAir, Reclaimer: Reclaimer);
+        Conditions.Inverse, OffersSwitch, Difficulty, RunLevelCap, CrossedExp: CrossedExp, NoLaterMechanics: NoLaterMechanics, FriendPartner: FriendPartner == true, InTheAir: Conditions.InTheAir, Reclaimer: Reclaimer, Styles: Conditions.Styles);
 
     /// <summary>Whom the battle was against: the first trainer's class and name, or the first wild Pokémon's species.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
@@ -328,6 +334,7 @@ public sealed class BattleRecordFile
                 CatchCeiling = Conditions.CatchCeiling ?? 0,
                 Surprised = Conditions.Surprised,
                 InTheAir = Conditions.InTheAir,
+                Styles = Conditions.Styles,
                 TotemAura = Conditions.TotemAura,
                 CaughtSpecies = Conditions.CaughtSpecies,
                 CatchingCharm = Conditions.CatchingCharm,
@@ -363,6 +370,7 @@ public sealed class BattleRecordFile
             MegaMaxBand = MegaMaxBand,
             TeraOrb = TeraOrb,
             Tales = Tales,
+            Masks = Masks,
             Palace = Palace,
             TurnLimit = TurnLimit,
             HideLevel = HideLevel,
@@ -405,11 +413,19 @@ public sealed class BattleRecordFile
         {
             return new RecordFileReading(null, ReplayRefusal.Damaged);
         }
-        if (file == null || file.Player.Count == 0 && file.Wild.Count == 0) return new RecordFileReading(null, ReplayRefusal.Damaged);
-        if (file.FileVersion > CurrentFileVersion || file.FileVersion < 1) return new RecordFileReading(null, ReplayRefusal.OtherFileVersion);
-        if (file.DataVersion != (dataVersion ?? GameDataFiles.Version)) return new RecordFileReading(null, ReplayRefusal.OtherDataVersion);
-        if (file.StudioFilm is { } film && StudioFilms.Get(film) == null) return new RecordFileReading(null, ReplayRefusal.NoSuchFilm);
-        return new RecordFileReading(file, ReplayRefusal.None);
+        if (file == null) return new RecordFileReading(null, ReplayRefusal.Damaged);
+        var refused = Refusal(file, dataVersion);
+        return new RecordFileReading(refused == ReplayRefusal.None ? file : null, refused);
+    }
+
+    /// <summary>Why a recording read from a file's text is not played, if it isn't (a film's own is held to the same, plan 43 · LF10).</summary>
+    public static ReplayRefusal Refusal(BattleRecordFile file, string? dataVersion = null)
+    {
+        if (file.Player == null || file.Wild == null || file.Player.Count == 0 && file.Wild.Count == 0) return ReplayRefusal.Damaged;
+        if (file.FileVersion > CurrentFileVersion || file.FileVersion < 1) return ReplayRefusal.OtherFileVersion;
+        if (file.DataVersion != (dataVersion ?? GameDataFiles.Version)) return ReplayRefusal.OtherDataVersion;
+        if (file.StudioFilm is { } film && StudioFilms.Get(film) == null) return ReplayRefusal.NoSuchFilm;
+        return ReplayRefusal.None;
     }
 
     /// <summary>Reads a file from the disk (<see cref="Read(string, string?)"/>); one that can't be opened is damaged.</summary>
@@ -516,6 +532,10 @@ public sealed class RecordedTrainer
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public List<string>? Tales { get; set; }
 
+    /// <summary>The winter masks the trainer held (plan 46 · CP13); null, as a file without them, for none.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? Masks { get; set; }
+
     /// <summary>The look the person who carries them is drawn in, for a replay's screen; the rules never read it.</summary>
     public string? Look { get; set; }
 
@@ -536,6 +556,7 @@ public sealed class RecordedTrainer
         MegaMaxBand = t.MegaMaxBand,
         TeraOrb = t.TeraOrb,
         Tales = t.Tales?.ToList(),
+        Masks = t.Masks?.ToList(),
         Look = t.Look,
         Party = t.Party.Members.Select(RecordedPokemon.Of).ToList()
     };
@@ -557,6 +578,7 @@ public sealed class RecordedTrainer
             MegaMaxBand = MegaMaxBand,
             TeraOrb = TeraOrb,
             Tales = Tales?.ToList(),
+            Masks = Masks?.ToList(),
             Look = Look
         };
         foreach (var p in Party) trainer.Party.Add(p.ToPokemon(rules));
@@ -586,6 +608,10 @@ public sealed class RecordedConditions
 
     /// <summary>A sky battle (plan 14 · B2): who may take part and which moves may be used. A file without it was fought on the ground.</summary>
     public bool InTheAir { get; set; }
+
+    /// <summary>A battle of Hisui's (plan 23 · Z19): the battle styles were offered. A file without it offered none.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Styles { get; set; }
 
     /// <summary>A trial's totem battle (plan 23 · Z6): the aura the totem took. A file without it was no totem's.</summary>
     public TotemAura? TotemAura { get; set; }
@@ -625,6 +651,14 @@ public sealed class RecordedChoice
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public string? Tale { get; set; }
 
+    /// <summary>The winter mask put on with the move (plan 46 · CP13); null in every other answer.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? Mask { get; set; }
+
+    /// <summary>The style the move was used in (plan 23 · Z19); none in every other answer.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public MoveStyle Style { get; set; }
+
     /// <summary>A rotation battle's turn of the turntable with the move (plan 14 · B7); 0 in every other answer.</summary>
     public int Rotation { get; set; }
 
@@ -644,6 +678,8 @@ public sealed class RecordedChoice
         Dynamax = c.Dynamax,
         Terastallize = c.Terastallize,
         Tale = c.Tale,
+        Mask = c.Mask,
+        Style = c.Style,
         Rotation = c.Rotation
     };
 
@@ -659,6 +695,8 @@ public sealed class RecordedChoice
         Dynamax = Dynamax,
         Terastallize = Terastallize,
         Tale = Tale,
+        Mask = Mask,
+        Style = Style,
         Rotation = Rotation
     };
 }

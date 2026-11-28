@@ -124,6 +124,13 @@
         "Galar",
         "Crossroads",
         "Paldea",
+        "Plateau",
+        "Castle",
+        "Wooden",
+        "Monastery",
+        "Capital",
+        "Delta",
+        "Coast",
         null
       ]
     },
@@ -672,7 +679,11 @@
               "NetworkMachine",
               "BaseEntrance",
               "SafariObject",
-              "GiantOlive"
+              "GiantOlive",
+              "HomeFlag",
+              "PinballTable",
+              "CampTent",
+              "Campfire"
             ]
           },
           "x": {

@@ -382,6 +382,13 @@ public sealed class BattleConditions
     public bool InTheAir { get; init; }
 
     /// <summary>
+    /// A battle fought in Hisui (plan 23 · Z19; <c>docs/mechanics/rulings.md</c>, "Battle styles"): a mastered move may be
+    /// used in the strong or the agile style, under rules with <see cref="Data.Ruleset.BattleStyles"/>. Handed in with the
+    /// battle's other conditions and never changed while it runs; a <see cref="BattleRecord"/>'s file keeps it.
+    /// </summary>
+    public bool Styles { get; init; }
+
+    /// <summary>
     /// A trial's totem battle (plan 23 · Z6; <c>docs/mechanics/rulings.md</c>, "Totems and their aura"): the first wild
     /// Pokémon is the totem, which takes these stat stages as the battle opens, calls an ally that always answers on its
     /// first action and can't be caught. Null in every other battle. Handed in with the battle's other conditions and

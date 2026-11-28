@@ -12,6 +12,16 @@ public sealed partial class GameFlow
     /// <summary>The Trainer Card as the player designed it (plan 43 · LF1); null for a card never designed.</summary>
     public CardDesign? CardDesign { get; set; }
 
+    /// <summary>The cards of the people beaten (plan 43 · LF2).</summary>
+    public CardAlbum CardAlbum { get; } = new();
+
+    /// <summary>The cafés' cards (plan 43 · LF9).</summary>
+    public CafeCards CafeCards { get; } = new();
+
+    /// <summary>The café card shown over the field (plan 43 · LF9).</summary>
+    public UI.CafeCardScreen CafeCardScreen { get; } = new();
+    public UI.CafeOrdersScreen CafeOrdersScreen { get; } = new();
+
     /// <summary>The card designer (plan 43 · LF1).</summary>
     public CardDesignScreen CardDesignScreen { get; } = new();
 
@@ -34,6 +44,9 @@ public sealed partial class GameFlow
 
     /// <summary>The camp's board on a screen of its own (plan 44 · SD9).</summary>
     public DelveBoardScreen DelveBoardScreen { get; } = new();
+
+    /// <summary>The loop catch's screen (plan 44 · SD10); a try is never saved.</summary>
+    public LoopScreen LoopScreen { get; } = new();
 
     /// <summary>The photo tour's report on a screen of its own (plan 44 · SD6).</summary>
     public TourReportScreen TourReportScreen { get; } = new();

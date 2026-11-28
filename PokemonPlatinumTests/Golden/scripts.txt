@@ -2502,6 +2502,48 @@ way 1, from answer 1
 from the sign at 5,4 of CaboPoco_PlayersHouse_2F
 way -
   * open Wardrobe
+=== CafeCabin.Barista
+from Barista at 9,4 of CafeCabin
+way 0
+  Barista> Welcome to the Café Cabin! Sit a while with your Pokémon, and I'll stamp your café card.
+  Barista> What can I get you?
+  Barista> Here you are! And that's another stamp on your café card.
+  > The latte is warm and creamy. Turtwig sips the froth off the top.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Moomoo Latte   $300
+  * fade out
+  * pose player Sit
+  * fade in
+  * open CafeCard
+way 3.0, from answer 1
+  Barista> No? Well, the seats are always here if you want to rest your feet.
+  Barista> While you're here, could you lend a hand with the orders? The tips are all yours.
+  > Lucas made $400 in tips.
+  Barista> Thank you! Come and help again tomorrow.
+  ? What can I get you? = No thanks
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = Yes
+  * open CafeOrders
+  + FLAG_DAILY_CAFE_ORDERS_CABIN
+way 3.1, from answer 2
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = No
+way 2, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > The cocoa is thick and sweet with honey. Turtwig leans in for the smell.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Honey Cocoa   $350
+  * fade out
+  * pose player Sit
+  * fade in
+  * open CafeCard
+way 1, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > The Oran Tea is bright and a little tart. Turtwig looks refreshed.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Oran Tea   $200
+  * fade out
+  * pose player Sit
+  * fade in
+  * open CafeCard
 === CafeCabin.Milk
 from Waitress at 8,4 of CafeCabin
 way 0
@@ -6038,6 +6080,17 @@ way -
   > Lucas put it away in the Items pocket.
   * fanfare FanfareItem
   + FLAG_RECEIVED_JUBILIFE_CITY_CONDOMINIUMS_1F_QUICK_CLAW
+=== JubilifeTV1F.FilmDesk
+from Editor Sprocket at 4,17 of JubilifeTV1F
+way 0
+  Editor Sprocket> Sprocket's the name, and cutting film is the game. I take a battle off a Vs. Recorder and keep only the good parts.
+  Editor Sprocket> Shall we have a look at your recordings?
+  Editor Sprocket> Nothing on the shelf this time. The desk's here whenever you have a battle worth keeping.
+  ? Shall we have a look at your recordings? = Yes
+  * open FilmDesk
+way 1, from answer 1
+  Editor Sprocket> Another day, then. Good battles keep.
+  ? Shall we have a look at your recordings? = No
 === JubilifeTV1F.LotteryClerk
 from Lottery Clerk at 9,7 of JubilifeTV1F
 way 0
@@ -6971,6 +7024,10 @@ from the sign at 11,3 of LumioseCity_Arcade
 from the sign at 12,3 of LumioseCity_Arcade
 way -
   > A picture-logic cabinet. It takes coins, and coins need a Coin Case: the clerk has them.
+=== LumioseCity_Arcade.PinballTable
+from the sign at 5,3 of LumioseCity_Arcade
+way -
+  > A pinball table. It takes coins, and coins need a Coin Case: the clerk has them.
 === LumioseCity_Arcade.Regular
 from Gentleman at 12,9 of LumioseCity_Arcade
 way -
@@ -7093,6 +7150,48 @@ way -
   Dyer> Bonjour! Bring me a garment and the right berry, and I'll steep it in any colour you please.
   Dyer> Magnifique. Lumiose will notice, I promise.
   * open Wardrobe dye:lumiose
+=== LumioseCity_Cafe.Barista
+from Barista at 8,4 of LumioseCity_Cafe
+way 0
+  Barista> Bienvenue! Take a seat with your Pokémon, and I'll stamp your café card.
+  Barista> What can I get you?
+  Barista> Here you are! And that's another stamp on your café card.
+  > The cream swirls into the coffee. Turtwig rests its head on the table.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Café Crème   $350
+  * fade out
+  * pose player Sit
+  * fade in
+  * open CafeCard
+way 3.0, from answer 1
+  Barista> No? Well, the seats are always here if you want to rest your feet.
+  Barista> While you're here, could you lend a hand with the orders? The tips are all yours.
+  > Lucas made $400 in tips.
+  Barista> Thank you! Come and help again tomorrow.
+  ? What can I get you? = No thanks
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = Yes
+  * open CafeOrders
+  + FLAG_DAILY_CAFE_ORDERS_LUMIOSE
+way 3.1, from answer 2
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = No
+way 2, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > Rich enough to stand a spoon in. Turtwig gets chocolate on its nose.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Hot Chocolate   $450
+  * fade out
+  * pose player Sit
+  * fade in
+  * open CafeCard
+way 1, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > It smells of a summer garden. Turtwig closes its eyes.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Rose Tisane   $300
+  * fade out
+  * pose player Sit
+  * fade in
+  * open CafeCard
 === LumioseCity_CafeKizahashi.Kizahashi
 from Owner at 5,4 of LumioseCity_CafeKizahashi
 way -
@@ -7709,10 +7808,34 @@ way -
 from Veyra at 5,7 of MegaloTower
 way -
   Veyra> Necrozma has never let anyone this close. It knows you are different.
+=== Mesagoza_AcademyHall.AceDesk
+from Tournament Desk at 13,9 of Mesagoza_AcademyHall
+way -
+  Receptionist> The Academy Ace Tournament is for students who've finished their treasure hunt. Come back once yours is done!
 === Mesagoza_AcademyHall.Clavell
 from Director Clavell at 7,4 of Mesagoza_AcademyHall
 way -
   Director Clavell> Welcome to the academy. Term begins properly tomorrow; tonight, settle in.
+=== Mesagoza_AceCourt.Match
+from Brassius at 7,5 of Mesagoza_AceCourt
+from Geeta at 7,5 of Mesagoza_AceCourt
+from Grusha at 7,5 of Mesagoza_AceCourt
+from Hassel at 7,5 of Mesagoza_AceCourt
+from Iono at 7,5 of Mesagoza_AceCourt
+from Katy at 7,5 of Mesagoza_AceCourt
+from Kofu at 7,5 of Mesagoza_AceCourt
+from Larry at 7,5 of Mesagoza_AceCourt
+from Larry at 7,5 of Mesagoza_AceCourt
+from Nemona at 7,5 of Mesagoza_AceCourt
+from Poppy at 7,5 of Mesagoza_AceCourt
+from Rika at 7,5 of Mesagoza_AceCourt
+from Ryme at 7,5 of Mesagoza_AceCourt
+from Tulip at 7,5 of Mesagoza_AceCourt
+way -
+=== Mesagoza_AceCourt.Referee
+from Referee at 12,12 of Mesagoza_AceCourt
+way -
+  Referee> The court's closed between tournaments. Sign up at the desk in the entrance hall.
 === Montenevera_Gym.GymGuide
 from Gym Guide at 2,7 of Montenevera_Gym
 way -
@@ -10587,6 +10710,39 @@ way -
 from Lamp Keeper's Wife at 7,6 of UltraMegalopolis_LampHouse
 way -
   Lamp Keeper's Wife> My husband keeps the city's lamps. Without them we'd never find our own front doors.
+=== UnovaReserve_Gate.Counter
+from Attendant at 2,4 of UnovaReserve_Gate
+way 0
+  Attendant> Welcome to the Floccesy Reserve! For $500 you get thirty Safari Balls and five hundred steps. Would you like to go in?
+  > Lucas received 30 Safari Balls from the attendant.
+  Attendant> We'll call you back when your time is up. Have fun out there!
+  ? Welcome to the Floccesy Reserve! For $500 you get thirty Safari Balls and five hundred steps. Would you like to go in? = Yes
+  * sound select
+  * warp UnovaReserve 20 30
+  = VAR_UNOVA_RESERVE 0 -> 1
+way 1, from answer 1
+  Attendant> All right. Come back whenever you like.
+  ? Welcome to the Floccesy Reserve! For $500 you get thirty Safari Balls and five hundred steps. Would you like to go in? = No
+=== UnovaReserve_Gate.Ranger
+from Ranger at 8,4 of UnovaReserve_Gate
+way 0.0
+  Ranger> I tend the grounds. Set objects down on one and different Pokémon move in.
+  Ranger> An object counts from the day after it's set down, and twice over once it has stood for ten days.
+  Ranger> Shall we arrange one of the grounds?
+  Ranger> Which ground?
+  ? Shall we arrange one of the grounds? = Yes
+  ? Which ground? = Meadow
+  * safari objects unova_reserve_meadow
+way 0.3, from answer 2
+  ? Which ground? = Cancel
+way 0.2, from answer 2
+  ? Which ground? = Crags
+  * safari objects unova_reserve_crags
+way 0.1, from answer 2
+  ? Which ground? = Woods
+  * safari objects unova_reserve_woods
+way 1, from answer 1
+  ? Shall we arrange one of the grounds? = No
 === ValleyWindworksBuilding.Girl
 from Little Girl at 10,8 of ValleyWindworksBuilding
 way -
@@ -14527,6 +14683,42 @@ way -
   > Lucas put it away in the Items pocket.
   Receptionist> Use it on the Pokémon as you would a stone. Come back for another once yours is used up.
   * fanfare FanfareItem
+=== celadon_city_restaurant.Barista
+from Barista at 9,6 of CeladonCity_Restaurant
+way 0
+  Barista> Welcome! The kitchen's not quite ready, but the drinks counter is open. What'll it be?
+  Barista> What can I get you?
+  Barista> Here you are! And that's another stamp on your café card.
+  > The lemonade fizzes on the tongue. Turtwig watches the bubbles rise.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Lemonade   $250
+  * pose player Sit
+  * open CafeCard
+way 3.0, from answer 1
+  Barista> No? Well, the seats are always here if you want to rest your feet.
+  Barista> While you're here, could you lend a hand with the orders? The tips are all yours.
+  > Lucas made $400 in tips.
+  Barista> Thank you! Come and help again tomorrow.
+  ? What can I get you? = No thanks
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = Yes
+  * open CafeOrders
+  + FLAG_DAILY_CAFE_ORDERS_CELADON
+way 3.1, from answer 2
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = No
+way 2, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > The coffee is dark and smooth. Turtwig settles down beside you.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Rooftop Roast   $300
+  * pose player Sit
+  * open CafeCard
+way 1, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > A scoop of ice cream bobs in the pink soda. Turtwig gets the first spoonful.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Pecha Float   $400
+  * pose player Sit
+  * open CafeCard
 === celadon_city_restaurant.CoinCaseMan
 from Man at 1,2 of CeladonCity_Restaurant
 way -
@@ -17001,6 +17193,49 @@ way -
 from a trainer with lines of their own
 way -
   > Lucas used an Escape Rope.
+=== common.FolkChatterer
+from a trainer with lines of their own
+way -
+  Bettina Quillfeather> Bettina Quillfeather, darling! I hear everything, you know. Everything!
+  Bettina Quillfeather> But I've not heard a single word from you yet! Go on, say something to someone. Then I'll hear of it.
+=== common.FolkCollector
+from a trainer with lines of their own
+way -
+  Verbena Glossop> Verbena Glossop. I collect words, the old kind you only hear on the road.
+  Verbena Glossop> New words for your Roadside Sayings: hearth, crossroads, tinker, lantern, windfall, stranger.
+  Verbena Glossop> Use them well. A word is only worth something once it's said aloud.
+  = VAR_FOLK_WORDS_DAY 0 -> 9512
+  = VAR_FOLK_WORDS_TAUGHT 0 -> 6
+=== common.FolkSeat
+from a trainer with lines of their own
+way -
+=== common.FolkSinger
+from a trainer with lines of their own
+way 0
+  Marrow Finch> Marrow Finch, at your service! Songs are my trade, and every one's made to order.
+  Marrow Finch> Give me two words, and I'll make you a song out of them. How about it?
+  Marrow Finch> This one is called Morning Road. Here goes!
+  Marrow Finch> Up with the sun on the morning road, a happy heart and a together load...
+  Marrow Finch> Oh, the road runs long and the road runs wide, with happy and together by my side!
+  Marrow Finch> There! That one's yours now. Hum it on the road, and think of old Marrow.
+  ? Give me two words, and I'll make you a song out of them. How about it? = Yes
+  * open Phrase SONG feelings:happy small:together
+  * music common/folk_morning_road
+  * music area
+way 1, from answer 1
+  Marrow Finch> No words today? That's all right. A song keeps until you're ready for it.
+  ? Give me two words, and I'll make you a song out of them. How about it? = No
+=== common.FolkStoryteller
+from a trainer with lines of their own
+way -
+  Old Pell Dunmore> Sit down, sit down. Old Pell knows a tale or two, and there's one going round about you.
+  Old Pell Dunmore> Gather round! This is the tale of a young Trainer called Lucas, who set out with one Pokémon and a long road ahead.
+  Old Pell Dunmore> And that's as far as it goes, for now. Come back when there's more to tell!
+=== common.FolkSwapper
+from a trainer with lines of their own
+way -
+  Juniper Tack> Juniper Tack, swapper of bits and bobs! One of your decorations for one of mine?
+  Juniper Tack> Your decoration PC is empty! Come back when you've a thing or two to swap.
 === common.FollowerFound
 from the follower with something found
 way -
@@ -17803,6 +18038,13 @@ way -
 === common.LegendariesCaughtBefore
 from a trainer with lines of their own
 way -
+=== common.Neighbour
+from a trainer with lines of their own
+way -
+=== common.NeighbourPC
+from a trainer with lines of their own
+way -
+  > It's your neighbour's PC. Better leave it be!
 === common.NextHint
 from a trainer with lines of their own
 way 0
@@ -17996,6 +18238,134 @@ way -
   + FLAG_PALDEA_HIDE_NEMONA_LIGHTHOUSE
   + FLAG_PALDEA_HIDE_NEMONA_TERRACE
   + FLAG_PALDEA_STORY_BEGUN
+=== common.PaldeaShrineChiYu
+from a trainer with lines of their own
+way -
+=== common.PaldeaShrineChienPao
+from a trainer with lines of their own
+way -
+=== common.PaldeaShrineTingLu
+from a trainer with lines of their own
+way -
+=== common.PaldeaShrineWoChien
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeBlue1
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeBlue2
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeBlue3
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeBlue4
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeBlue5
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeBlue6
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeBlue7
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeBlue8
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeGreen1
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeGreen2
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeGreen3
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeGreen4
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeGreen5
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeGreen6
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeGreen7
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeGreen8
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakePulledBlue
+from a trainer with lines of their own
+way -
+  > A blue stake stood in the ground, humming faintly. Lucas pulled it out!
+  > Blue stakes pulled so far: 0 of eight.
+=== common.PaldeaStakePulledGreen
+from a trainer with lines of their own
+way -
+  > A green stake stood in the ground, humming faintly. Lucas pulled it out!
+  > Green stakes pulled so far: 0 of eight.
+=== common.PaldeaStakePulledPurple
+from a trainer with lines of their own
+way -
+  > A purple stake stood in the ground, humming faintly. Lucas pulled it out!
+  > Purple stakes pulled so far: 0 of eight.
+=== common.PaldeaStakePulledYellow
+from a trainer with lines of their own
+way -
+  > A yellow stake stood in the ground, humming faintly. Lucas pulled it out!
+  > Yellow stakes pulled so far: 0 of eight.
+=== common.PaldeaStakePurple1
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakePurple2
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakePurple3
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakePurple4
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakePurple5
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakePurple6
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakePurple7
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakePurple8
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeYellow1
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeYellow2
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeYellow3
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeYellow4
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeYellow5
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeYellow6
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeYellow7
+from a trainer with lines of their own
+way -
+=== common.PaldeaStakeYellow8
+from a trainer with lines of their own
+way -
 === common.PastureBoard
 from a trainer with lines of their own
 way 0
@@ -20692,6 +21062,34 @@ way 0
 way 1, from answer 1
   * wildbattle Volcanion 70 Lost
   + seen couriway_town.Volcanion at the foot of the falls
+=== crimson_base_camp.Keeper
+from Camp Keeper at 55,86 of CrimsonMirelands
+way -
+  Camp Keeper> Sit by the fire and dry off. Nobody leaves the Mirelands without mud to their knees.
+  Camp Keeper> There, rested and dry. Any Pokémon you can't carry, I'll send back to the pastures for you.
+  * fade out
+  * fade in
+  * open Pc
+=== crimson_base_camp.Scout
+from Survey Corps Scout at 50,80 of CrimsonMirelands
+way -
+  Survey Corps Scout> Some of the Pokémon out there are huge, with eyes that glow red. Alphas! Throw from behind, and from as far off as your ball will carry.
+=== crimson_base_camp.Warden
+from Camp Warden at 46,89 of CrimsonMirelands
+way 0
+  Camp Warden> Where to, Survey Corps?
+  ? Where to, Survey Corps? = Jubilife Village
+  * fade out
+  * warp JubilifeVillage 47 11
+  * fade in
+way 2, from answer 1
+  Camp Warden> The mud's deep in places. Keep to the paths if you can.
+  ? Where to, Survey Corps? = Stay here
+way 1, from answer 1
+  ? Where to, Survey Corps? = The Fieldlands Camp
+  * fade out
+  * warp ObsidianFieldlands 47 88
+  * fade in
 === cyllage_city.Neighbour
 from the trigger at 102,358 of Kalos
 way 0
@@ -22524,6 +22922,28 @@ from Galactic Grunt at 163,641 of Sinnoh
 way -
   Galactic Grunt> Leaning on some old guy for his Honey... Is this really what I signed up to Team Galactic for?
   Galactic Grunt> Quit moaning. Orders are orders. Now look tough, there's a kid watching.
+=== floaroma_town.LoopWarden
+from Mira Penhallow at 168,662 of Sinnoh
+way 0
+  Mira Penhallow> I'm Mira Penhallow, warden of the field station. When a job is too big for me, I ask a Pokémon.
+  Mira Penhallow> A frightened one won't listen. This disc draws a loop of light round it, and three loops calm it.
+  Mira Penhallow> Will you take the disc and lend me a hand?
+  Mira Penhallow> A fallen trunk blocks the path to the meadow. A Bidoof lives nearby, and nothing gnaws like it.
+  Mira Penhallow> Look at those teeth go! The path is clear, and the Bidoof trots off home.
+  > Lucas received 3 × Potion!
+  > Lucas put them away in the Medicine pocket.
+  ? Will you take the disc and lend me a hand? = YES
+  * open LoopCatch fallen_trunk 1
+  * fanfare FanfareItem
+  = VAR_LOOP_CATCH_TASKS 0 -> 1
+way 2, from answer 1
+  Mira Penhallow> No hurry. The jobs will keep.
+  ? Will you take the disc and lend me a hand? = NOT NOW
+way 1, from answer 1
+  Mira Penhallow> Hold the disc down and draw right round the Pokémon, until your line crosses itself.
+  Mira Penhallow> When it winds up to strike, lift the disc or keep your line well clear. A struck line snaps.
+  Mira Penhallow> The disc holds four charges and each snapped line costs one. Come back whenever you're ready.
+  ? Will you take the disc and lend me a hand? = HOW?
 === floaroma_town.PhotoSpot
 from the tile read at 182,662 of Sinnoh
 way -
@@ -22606,6 +23026,11 @@ way -
 from Owner at 46,52 of FloccesyRanch
 way -
   Owner> It's strange for Herdier to wander off. It always plays with the other one, or helps out on the ranch.
+=== floccesy_ranch_2.ReserveWarden
+from Warden at 50,40 of FloccesyRanch
+way -
+  Warden> I look after a reserve beyond those trees, where rare Pokémon are left to roam.
+  Warden> We open its gate only to a Champion of Unova. Come back once you are one!
 === floccesy_ranch_2.TheHerdier
 from the trigger at 50,24 of FloccesyRanch
 way -
@@ -25513,6 +25938,42 @@ way -
 from the tile read at 23,63 of JoinAvenue
 way -
   > An empty shopfront.\nTo let: ask the manager!
+=== join_avenue.Barista
+from Barista at 6,43 of JoinAvenue
+way 0
+  Barista> Hi there! Something to sip while you watch the avenue go by?
+  Barista> What can I get you?
+  Barista> Here you are! And that's another stamp on your café card.
+  > Small and strong. Turtwig sniffs it and sneezes.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = City Espresso   $300
+  * pose player Sit
+  * open CafeCard
+way 3.0, from answer 1
+  Barista> No? Well, the seats are always here if you want to rest your feet.
+  Barista> While you're here, could you lend a hand with the orders? The tips are all yours.
+  > Lucas made $400 in tips.
+  Barista> Thank you! Come and help again tomorrow.
+  ? What can I get you? = No thanks
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = Yes
+  * open CafeOrders
+  + FLAG_DAILY_CAFE_ORDERS_AVENUE
+way 3.1, from answer 2
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = No
+way 2, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > Every berry of the season in one glass. Turtwig wants another.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Berry Smoothie   $450
+  * pose player Sit
+  * open CafeCard
+way 1, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > The ice clinks against the glass. Turtwig enjoys the cool.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Iced Mint   $250
+  * pose player Sit
+  * open CafeCard
 === join_avenue.Cafe
 from Waitress at 6,42 of JoinAvenue
 way -
@@ -27452,6 +27913,42 @@ from the trigger at 1,5 of LilycoveCity_DepartmentStoreElevator
 from the trigger at 2,5 of LilycoveCity_DepartmentStoreElevator
 way -
   * warp LilycoveCity_DepartmentStore_1F 2 2
+=== lilycove_city_department_store_rooftop.Barista
+from Barista at 2,1 of LilycoveCity_DepartmentStoreRooftop
+way 0
+  Barista> Welcome to the Sky Stand! Tea from the tin kettle, with the best view in Lilycove.
+  Barista> What can I get you?
+  Barista> Here you are! And that's another stamp on your café card.
+  > Poured from the tin kettle, steaming. Turtwig blows on its share to cool it.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Kettle Tea   $150
+  * pose player Sit
+  * open CafeCard
+way 3.0, from answer 1
+  Barista> No? Well, the seats are always here if you want to rest your feet.
+  Barista> While you're here, could you lend a hand with the orders? The tips are all yours.
+  > Lucas made $400 in tips.
+  Barista> Thank you! Come and help again tomorrow.
+  ? What can I get you? = No thanks
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = Yes
+  * open CafeOrders
+  + FLAG_DAILY_CAFE_ORDERS_SKY_STAND
+way 3.1, from answer 2
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = No
+way 2, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > Warm milk with a pinch of spice. Turtwig sighs happily.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Spiced Milk   $300
+  * pose player Sit
+  * open CafeCard
+way 1, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > Cool and fruity, with the whole cove below. Turtwig looks out over the water.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Sea Breeze   $250
+  * pose player Sit
+  * open CafeCard
 === lilycove_city_department_store_rooftop.SubstituteTutor
 from Woman at 15,5 of LilycoveCity_DepartmentStoreRooftop
 way 0
@@ -28990,16 +29487,33 @@ way -
 === mossdeep_city_game_corner_1f.Attendant
 from Guide at 9,4 of MossdeepCity_GameCorner_1F
 way 0
-  Guide> The record boards on the wall show the best scores at the games downstairs. They're all blank so far.
-  Guide> Downstairs is where friends play together with their Pokémon. Would you like to take a look?
+  Guide> The record boards on the wall show the best scores at our two games: a skipping rope and a race for berries.
+  Guide> Pippa, Marlo and Tess will play along with anyone who likes.
+  Guide> What would you like to do?
+  Guide> A short run this time. That rope gets quick! Come and try again.
+  ? What would you like to do? = Skipping game
+  * open Ride
+way 3, from answer 1
+  Guide> Come back any time. There's always room on the board for a better score!
+  ? What would you like to do? = No thanks
+way 2, from answer 1
   Guide> This way, then. Mind the stairs!
-  ? Downstairs is where friends play together with their Pokémon. Would you like to take a look? = Yes
+  ? What would you like to do? = Look downstairs
   * fade out
   * warp MossdeepCity_GameCorner_B1F 3 2
   * fade in
 way 1, from answer 1
-  Guide> Come back any time. Maybe one day someone will set a score worth writing up!
-  ? Downstairs is where friends play together with their Pokémon. Would you like to take a look? = No
+  Guide> A light basket this time. Come and try again.
+  ? What would you like to do? = Berry race
+  * open Ride
+=== mossdeep_city_game_corner_1f.BerryBoard
+from the tile read at 0,1 of MossdeepCity_GameCorner_1F
+way -
+  > The records of the berry race. Nothing has been written up yet.
+=== mossdeep_city_game_corner_1f.JumpBoard
+from the tile read at 1,1 of MossdeepCity_GameCorner_1F
+way -
+  > The records of the skipping game. Nothing has been written up yet.
 === mossdeep_city_gym.BackToTheDoor
 from the trigger at 21,6 of MossdeepCity_Gym
 way -
@@ -30467,6 +30981,42 @@ way -
   Prof. Juniper> Lucas! The new Champion, in my own lab! Come in, come in.
   Prof. Juniper> Keep filling in your Pokédex. Every page tells me a little more about where Pokémon came from.
   Prof. Juniper> My father has gone off to some cave on Route 20 again. He says something sleeps there. He always says that!
+=== obsidian_base_camp.Keeper
+from Camp Keeper at 55,86 of ObsidianFieldlands
+way -
+  Camp Keeper> Rest by the fire a while. The Fieldlands wear out anyone, Pokémon included.
+  Camp Keeper> There, good as new. Any Pokémon you can't carry, I'll send back to the pastures for you.
+  * fade out
+  * fade in
+  * open Pc
+=== obsidian_base_camp.Laventon
+from Prof. Laventon at 45,82 of ObsidianFieldlands
+way -
+  Prof. Laventon> The Fieldlands! Pokémon everywhere you look. Isn't it marvellous?
+=== obsidian_base_camp.Partner
+from {rival} at 50,82 of ObsidianFieldlands
+way -
+  Barry> Creep up on them from behind. They're much easier to catch when they don't see you coming!
+=== obsidian_base_camp.Warden
+from Camp Warden at 46,89 of ObsidianFieldlands
+way 0
+  Camp Warden> Heading back to Jubilife Village?
+  ? Heading back to Jubilife Village? = Yes
+  * fade out
+  * warp JubilifeVillage 47 11
+  * fade in
+way 1, from answer 1
+  Camp Warden> Keep your wits about you out there.
+  ? Heading back to Jubilife Village? = No
+=== obsidian_grandtree.Kleavor
+from Kleavor at 18,6 of ObsidianFieldlands
+way -
+  Kleavor> Kleavor stamps and scrapes its great stone axes. Its eyes burn with a golden light!
+  * cry Kleavor
+=== obsidian_grandtree.Warden
+from Warden Ilka at 18,12 of ObsidianFieldlands
+way -
+  Warden Ilka> Stand back! Lord Kleavor is in a frenzy. No one goes near it without the Survey Corps' word.
 === oldale_town.BlockedPath
 from the trigger at 120,252 of Hoenn
 way -
@@ -30563,6 +31113,42 @@ way -
   + FLAG_HIDE_OLIVINE_RIVAL
   = VAR_UNK_4078 0 -> 1
   + seen olivine.The red-haired boy at Olivine's Gym
+=== olivine_cafe.Barista
+from Barista at 9,7 of Olivine_Cafe
+way 0
+  Barista> Welcome aboard, as the sailors say! A warm drink before you head back out on the water?
+  Barista> What can I get you?
+  Barista> Here you are! And that's another stamp on your café card.
+  > The tea tastes faintly of the sea air. Turtwig curls up at your feet.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Harbour Tea   $200
+  * pose player Sit
+  * open CafeCard
+way 3.0, from answer 1
+  Barista> No? Well, the seats are always here if you want to rest your feet.
+  Barista> While you're here, could you lend a hand with the orders? The tips are all yours.
+  > Lucas made $400 in tips.
+  Barista> Thank you! Come and help again tomorrow.
+  ? What can I get you? = No thanks
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = Yes
+  * open CafeOrders
+  + FLAG_DAILY_CAFE_ORDERS_OLIVINE
+way 3.1, from answer 2
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = No
+way 2, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > Sweet, then a little salty. Turtwig licks its lips.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Salted Caramel   $400
+  * pose player Sit
+  * open CafeCard
+way 1, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > A big mug, a sailor's helping. Turtwig helps you finish it.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Sailor's Cocoa   $300
+  * pose player Sit
+  * open CafeCard
 === olivine_cafe.MealStand
 from Waiter at 9,3 of Olivine_Cafe
 way 0
@@ -40320,6 +40906,10 @@ way 1, from answer 1
 from Sailor at 8,6 of TwoIsland_Harbor
 way -
   Sailor> The Seagallop sails only for holders of a pass, I'm afraid.
+=== two_island_joyful_game_corner.BerryBoard
+from the tile read at 0,1 of TwoIsland_JoyfulGameCorner
+way -
+  > The records of the berry race. Nothing has been written up yet.
 === two_island_joyful_game_corner.Daddy
 from Lostelle's Daddy at 5,5 of TwoIsland_JoyfulGameCorner
 way -
@@ -40329,6 +40919,10 @@ from Man at 4,2 of TwoIsland_JoyfulGameCorner
 way -
   Man> This game corner's games are played by friends together, over a link. Nobody's linking up these days, though.
   Man> Still, the owner keeps the place spotless. He's a good father, and a good host.
+=== two_island_joyful_game_corner.JumpBoard
+from the tile read at 1,1 of TwoIsland_JoyfulGameCorner
+way -
+  > The records of the skipping game. Nothing has been written up yet.
 === two_island_joyful_game_corner.Lostelle
 from Lostelle at 6,5 of TwoIsland_JoyfulGameCorner
 way -

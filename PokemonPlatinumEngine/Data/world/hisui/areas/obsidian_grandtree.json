@@ -1,0 +1,24 @@
+{
+  "key": "obsidian_grandtree",
+  "index": 6,
+  "name": "Grandtree Arena",
+  "matrix": 1,
+  "kind": "Outdoors",
+  "sign": "Route",
+  "weather": "Clear",
+  "camera": "",
+  "battleBackground": "",
+  "dayMusic": "OBSIDIAN_FIELDLANDS",
+  "nightMusic": "OBSIDIAN_FIELDLANDS",
+  "bike": false,
+  "running": true,
+  "escapeRope": false,
+  "fly": false,
+  "warps": [],
+  "objects": [
+    { "id": "kleavor", "looks": "kleavor", "movement": "look_south", "x": 18, "z": 6, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "warden", "looks": "warden", "movement": "look_south", "x": 18, "z": 12, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" }
+  ],
+  "signs": [],
+  "triggers": []
+}

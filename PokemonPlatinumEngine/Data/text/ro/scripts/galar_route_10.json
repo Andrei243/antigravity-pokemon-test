@@ -1,0 +1,52 @@
+{
+  "StationStaff": [
+    {
+      "en": [
+        "Station Staff"
+      ],
+      "text": [
+        "Personalul gării"
+      ]
+    },
+    {
+      "en": [
+        "End of the line, I'm afraid. The snow's buried the track between here and Wyndon, same as every year."
+      ],
+      "text": [
+        "Aici se termină linia, din păcate. Zăpada a îngropat șinele dintre gară și Wyndon, ca în fiecare an."
+      ]
+    },
+    {
+      "en": [
+        "Follow the way west along the wall and round to the north. Wyndon's south gate is at the far end."
+      ],
+      "text": [
+        "Ia-o spre vest pe lângă zid și apoi spre nord. Poarta de sud a orașului Wyndon e la capătul drumului."
+      ]
+    },
+    {
+      "en": [
+        "Trains run south from here to Hammerlocke."
+      ],
+      "text": [
+        "De aici trenurile merg spre sud, la Hammerlocke."
+      ]
+    },
+    {
+      "en": [
+        "Take the train to Hammerlocke?"
+      ],
+      "text": [
+        "Iei trenul spre Hammerlocke?"
+      ]
+    },
+    {
+      "en": [
+        "Mind the drifts out there."
+      ],
+      "text": [
+        "Ai grijă la troienele de afară."
+      ]
+    }
+  ]
+}

@@ -36,7 +36,9 @@ public class GalarWildAreaTests
         // The northern half begun (plan 33 · GL5)
         "wild_area_hammerlocke_hills",
         // and the rest of it (plan 33 · GL5, its second session)
-        "wild_area_dusty_bowl", "wild_area_stony_wilderness", "wild_area_giants_cap", "wild_area_lake_of_outrage"
+        "wild_area_dusty_bowl", "wild_area_stony_wilderness", "wild_area_giants_cap", "wild_area_lake_of_outrage",
+        // and its last two parts, west of Route 5 (plan 33 · wave 119)
+        "wild_area_bridge_field", "wild_area_giants_mirror"
     };
 
     private static OpenPos On(OpenMap map, double x, double z)

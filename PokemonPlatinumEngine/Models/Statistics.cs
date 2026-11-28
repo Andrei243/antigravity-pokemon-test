@@ -25,6 +25,8 @@ public sealed class Statistics
     public const string Retries = "retries";
     // Wild Pokémon met, caught, and caught for the first time of their species
     public const string Encounters = "encounters", Catches = "caught", NewSpecies = "newSpecies";
+    /// <summary>Pokémon caught from the field with a thrown ball, no battle (plan 23 · Z18); each is a catch too.</summary>
+    public const string FieldCatches = "fieldCaught";
     // Pokémon that grew a level in a battle, and evolutions that happened
     public const string Levelled = "levelled", Evolutions = "evolutions";
 
@@ -34,7 +36,7 @@ public sealed class Statistics
         (StepsFoot, StatGroup.Journey), (StepsSurf, StatGroup.Journey), (StepsCycle, StatGroup.Journey), (StepsDive, StatGroup.Journey),
         (WildWon, StatGroup.Battles), (WildLost, StatGroup.Battles), (WildRan, StatGroup.Battles), (WildFled, StatGroup.Battles),
         (TrainerWon, StatGroup.Battles), (TrainerLost, StatGroup.Battles), (Whiteouts, StatGroup.Battles), (Retries, StatGroup.Battles),
-        (Encounters, StatGroup.Catching), (Catches, StatGroup.Catching), (NewSpecies, StatGroup.Catching),
+        (Encounters, StatGroup.Catching), (Catches, StatGroup.Catching), (NewSpecies, StatGroup.Catching), (FieldCatches, StatGroup.Catching),
         (Levelled, StatGroup.Growth), (Evolutions, StatGroup.Growth),
     };
 

@@ -1,0 +1,112 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "Survey Corps Scout"
+      ],
+      "text": [
+        "Cercetașul din Survey Corps"
+      ]
+    },
+    {
+      "en": [
+        "You made it! Welcome to the Mirelands Camp, the Survey Corps' second home away from home."
+      ],
+      "text": [
+        "Ai ajuns! Bine ai venit în Mirelands Camp, încă o casă a Survey Corps, departe de casă."
+      ]
+    },
+    {
+      "en": [
+        "Mind the mud out there: it slows you to a walk, and the Pokémon of the marsh don't mind that one bit."
+      ],
+      "text": [
+        "Ai grijă la noroi: te face să mergi la pas, iar Pokémon-ilor din mlaștină asta nu le pasă deloc."
+      ]
+    },
+    {
+      "en": [
+        "The camp's warden can take you back to the village, or across to the Fieldlands Camp, whenever you like."
+      ],
+      "text": [
+        "Paznicul taberei te poate duce înapoi în sat sau până la Fieldlands Camp, oricând vrei."
+      ]
+    }
+  ],
+  "Scout": [
+    {
+      "en": [
+        "Survey Corps Scout"
+      ],
+      "text": [
+        "Cercetașul din Survey Corps"
+      ]
+    },
+    {
+      "en": [
+        "Some of the Pokémon out there are huge, with eyes that glow red. Alphas! Throw from behind, and from as far off as your ball will carry."
+      ],
+      "text": [
+        "Unii Pokémon de acolo sunt uriași, cu ochi care strălucesc roșu. Alfa! Aruncă din spate și de cât mai departe poate ajunge mingea ta."
+      ]
+    }
+  ],
+  "Warden": [
+    {
+      "en": [
+        "Camp Warden"
+      ],
+      "text": [
+        "Paznicul taberei"
+      ]
+    },
+    {
+      "en": [
+        "Where to, Survey Corps?",
+        "Jubilife Village",
+        "The Fieldlands Camp",
+        "Stay here"
+      ],
+      "text": [
+        "Încotro, Survey Corps?",
+        "Satul Jubilife",
+        "Fieldlands Camp",
+        "Rămân aici"
+      ]
+    },
+    {
+      "en": [
+        "The mud's deep in places. Keep to the paths if you can."
+      ],
+      "text": [
+        "Noroiul e adânc pe alocuri. Ține-te de poteci dacă poți."
+      ]
+    }
+  ],
+  "Keeper": [
+    {
+      "en": [
+        "Camp Keeper"
+      ],
+      "text": [
+        "Îngrijitorul taberei"
+      ]
+    },
+    {
+      "en": [
+        "Sit by the fire and dry off. Nobody leaves the Mirelands without mud to their knees."
+      ],
+      "text": [
+        "Stai lângă foc și usucă-te. Nimeni nu pleacă din Mirelands fără noroi până la genunchi."
+      ]
+    },
+    {
+      "en": [
+        "There, rested and dry. Any Pokémon you can't carry, I'll send back to the pastures for you."
+      ],
+      "text": [
+        "Gata, odihniți și uscați. Pe orice Pokémon pe care nu-l poți lua cu tine, îl trimit eu înapoi la pășuni."
+      ]
+    }
+  ]
+}

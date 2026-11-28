@@ -3181,6 +3181,14 @@
       "text": [
         "Aici e deja baza secretă a unui prieten. Nu mai e loc pentru încă una."
       ]
+    },
+    {
+      "en": [
+        "A neighbour's home stands here today. There's no room to make another."
+      ],
+      "text": [
+        "Aici e azi casa unui vecin. Nu mai e loc pentru încă una."
+      ]
     }
   ],
   "SecretBaseMake": [
@@ -3284,6 +3292,42 @@
       ],
       "text": [
         "E PC-ul prietenului tău. Mai bine nu-l atingi!"
+      ]
+    }
+  ],
+  "Neighbour": [
+    {
+      "en": [
+        "Battle for the flag over their PC?"
+      ],
+      "text": [
+        "Te lupți pentru steagul de deasupra calculatorului?"
+      ]
+    },
+    {
+      "en": [
+        "{player} took the flag! It hangs over the PC in {player}'s own home now."
+      ],
+      "text": [
+        "{player} a luat steagul! Acum atârnă deasupra calculatorului din casa lui {player}."
+      ]
+    },
+    {
+      "en": [
+        "{player}'s home rose to a new rank! It can hold {price} decorations now."
+      ],
+      "text": [
+        "Casa lui {player} a urcat un rang! Acum încap în ea {price} de decorațiuni."
+      ]
+    }
+  ],
+  "NeighbourPC": [
+    {
+      "en": [
+        "It's your neighbour's PC. Better leave it be!"
+      ],
+      "text": [
+        "E calculatorul vecinului tău. Mai bine lasă-l în pace!"
       ]
     }
   ],
@@ -5058,6 +5102,440 @@
       ],
       "text": [
         "{self} a terminat la {thing}. Adu-l înapoi de la panoul de lângă șopron."
+      ]
+    }
+  ],
+  "PaldeaStakePulledPurple": [
+    {
+      "en": [
+        "A purple stake stood in the ground, humming faintly. {player} pulled it out!"
+      ],
+      "text": [
+        "Un țăruș mov stătea înfipt în pământ, bâzâind încet. {player} l-a smuls!"
+      ]
+    },
+    {
+      "en": [
+        "Purple stakes pulled so far: {var:VAR_PALDEA_STAKES_PURPLE} of eight."
+      ],
+      "text": [
+        "Țăruși mov smulși până acum: {var:VAR_PALDEA_STAKES_PURPLE} din opt."
+      ]
+    },
+    {
+      "en": [
+        "That was the last of the eight purple stakes. Somewhere, a shrine's seal has broken."
+      ],
+      "text": [
+        "A fost ultimul dintre cei opt țăruși mov. Undeva, sigiliul unui altar s-a rupt."
+      ]
+    }
+  ],
+  "PaldeaShrineWoChien": [
+    {
+      "en": [
+        "The shrine's seal has crumbled away. From the dark inside comes a rustle of withered leaves..."
+      ],
+      "text": [
+        "Sigiliul altarului s-a sfărâmat. Din întunericul dinăuntru vine un foșnet de frunze uscate..."
+      ]
+    },
+    {
+      "en": [
+        "The presence sank back into the shrine. It is still in there, waiting."
+      ],
+      "text": [
+        "Prezența s-a retras înapoi în altar. E încă acolo, așteptând."
+      ]
+    },
+    {
+      "en": [
+        "An old shrine, sealed shut. Eight purple stakes hold its seal. Pulled so far: {var:VAR_PALDEA_STAKES_PURPLE} of eight."
+      ],
+      "text": [
+        "Un altar vechi, sigilat. Opt țăruși mov îi țin sigiliul. Smulși până acum: {var:VAR_PALDEA_STAKES_PURPLE} din opt."
+      ]
+    },
+    {
+      "en": [
+        "The shrine stands open, and empty."
+      ],
+      "text": [
+        "Altarul stă deschis și gol."
+      ]
+    }
+  ],
+  "PaldeaStakePulledYellow": [
+    {
+      "en": [
+        "A yellow stake stood in the ground, humming faintly. {player} pulled it out!"
+      ],
+      "text": [
+        "Un țăruș galben stătea înfipt în pământ, bâzâind încet. {player} l-a smuls!"
+      ]
+    },
+    {
+      "en": [
+        "Yellow stakes pulled so far: {var:VAR_PALDEA_STAKES_YELLOW} of eight."
+      ],
+      "text": [
+        "Țăruși galbeni smulși până acum: {var:VAR_PALDEA_STAKES_YELLOW} din opt."
+      ]
+    },
+    {
+      "en": [
+        "That was the last of the eight yellow stakes. Somewhere, a shrine's seal has broken."
+      ],
+      "text": [
+        "A fost ultimul dintre cei opt țăruși galbeni. Undeva, sigiliul unui altar s-a rupt."
+      ]
+    }
+  ],
+  "PaldeaShrineChienPao": [
+    {
+      "en": [
+        "The shrine's seal has crumbled away. From the dark inside comes a frozen mist..."
+      ],
+      "text": [
+        "Sigiliul altarului s-a sfărâmat. Din întunericul dinăuntru vine o ceață înghețată..."
+      ]
+    },
+    {
+      "en": [
+        "The presence sank back into the shrine. It is still in there, waiting."
+      ],
+      "text": [
+        "Prezența s-a retras înapoi în altar. E încă acolo, așteptând."
+      ]
+    },
+    {
+      "en": [
+        "An old shrine, sealed shut. Eight yellow stakes hold its seal. Pulled so far: {var:VAR_PALDEA_STAKES_YELLOW} of eight."
+      ],
+      "text": [
+        "Un altar vechi, sigilat. Opt țăruși galbeni îi țin sigiliul. Smulși până acum: {var:VAR_PALDEA_STAKES_YELLOW} din opt."
+      ]
+    },
+    {
+      "en": [
+        "The shrine stands open, and empty."
+      ],
+      "text": [
+        "Altarul stă deschis și gol."
+      ]
+    }
+  ],
+  "PaldeaStakePulledGreen": [
+    {
+      "en": [
+        "A green stake stood in the ground, humming faintly. {player} pulled it out!"
+      ],
+      "text": [
+        "Un țăruș verde stătea înfipt în pământ, bâzâind încet. {player} l-a smuls!"
+      ]
+    },
+    {
+      "en": [
+        "Green stakes pulled so far: {var:VAR_PALDEA_STAKES_GREEN} of eight."
+      ],
+      "text": [
+        "Țăruși verzi smulși până acum: {var:VAR_PALDEA_STAKES_GREEN} din opt."
+      ]
+    },
+    {
+      "en": [
+        "That was the last of the eight green stakes. Somewhere, a shrine's seal has broken."
+      ],
+      "text": [
+        "A fost ultimul dintre cei opt țăruși verzi. Undeva, sigiliul unui altar s-a rupt."
+      ]
+    }
+  ],
+  "PaldeaShrineTingLu": [
+    {
+      "en": [
+        "The shrine's seal has crumbled away. From the dark inside comes a rumble of cracking earth..."
+      ],
+      "text": [
+        "Sigiliul altarului s-a sfărâmat. Din întunericul dinăuntru vine un huruit de pământ crăpat..."
+      ]
+    },
+    {
+      "en": [
+        "The presence sank back into the shrine. It is still in there, waiting."
+      ],
+      "text": [
+        "Prezența s-a retras înapoi în altar. E încă acolo, așteptând."
+      ]
+    },
+    {
+      "en": [
+        "An old shrine, sealed shut. Eight green stakes hold its seal. Pulled so far: {var:VAR_PALDEA_STAKES_GREEN} of eight."
+      ],
+      "text": [
+        "Un altar vechi, sigilat. Opt țăruși verzi îi țin sigiliul. Smulși până acum: {var:VAR_PALDEA_STAKES_GREEN} din opt."
+      ]
+    },
+    {
+      "en": [
+        "The shrine stands open, and empty."
+      ],
+      "text": [
+        "Altarul stă deschis și gol."
+      ]
+    }
+  ],
+  "PaldeaStakePulledBlue": [
+    {
+      "en": [
+        "A blue stake stood in the ground, humming faintly. {player} pulled it out!"
+      ],
+      "text": [
+        "Un țăruș albastru stătea înfipt în pământ, bâzâind încet. {player} l-a smuls!"
+      ]
+    },
+    {
+      "en": [
+        "Blue stakes pulled so far: {var:VAR_PALDEA_STAKES_BLUE} of eight."
+      ],
+      "text": [
+        "Țăruși albaștri smulși până acum: {var:VAR_PALDEA_STAKES_BLUE} din opt."
+      ]
+    },
+    {
+      "en": [
+        "That was the last of the eight blue stakes. Somewhere, a shrine's seal has broken."
+      ],
+      "text": [
+        "A fost ultimul dintre cei opt țăruși albaștri. Undeva, sigiliul unui altar s-a rupt."
+      ]
+    }
+  ],
+  "PaldeaShrineChiYu": [
+    {
+      "en": [
+        "The shrine's seal has crumbled away. From the dark inside comes a flicker of flame..."
+      ],
+      "text": [
+        "Sigiliul altarului s-a sfărâmat. Din întunericul dinăuntru vine o pâlpâire de flacără..."
+      ]
+    },
+    {
+      "en": [
+        "The presence sank back into the shrine. It is still in there, waiting."
+      ],
+      "text": [
+        "Prezența s-a retras înapoi în altar. E încă acolo, așteptând."
+      ]
+    },
+    {
+      "en": [
+        "An old shrine, sealed shut. Eight blue stakes hold its seal. Pulled so far: {var:VAR_PALDEA_STAKES_BLUE} of eight."
+      ],
+      "text": [
+        "Un altar vechi, sigilat. Opt țăruși albaștri îi țin sigiliul. Smulși până acum: {var:VAR_PALDEA_STAKES_BLUE} din opt."
+      ]
+    },
+    {
+      "en": [
+        "The shrine stands open, and empty."
+      ],
+      "text": [
+        "Altarul stă deschis și gol."
+      ]
+    }
+  ],
+  "FolkSinger": [
+    {
+      "en": [
+        "Marrow Finch"
+      ],
+      "text": [
+        "Marrow Finch"
+      ]
+    },
+    {
+      "en": [
+        "Marrow Finch, at your service! Songs are my trade, and every one's made to order."
+      ],
+      "text": [
+        "Marrow Finch, la dispoziția ta! Cântecele sunt meseria mea, și fiecare e făcut la comandă."
+      ]
+    },
+    {
+      "en": [
+        "Give me two words, and I'll make you a song out of them. How about it?"
+      ],
+      "text": [
+        "Dă-mi două cuvinte și-ți fac un cântec din ele. Ce zici?"
+      ]
+    },
+    {
+      "en": [
+        "There! That one's yours now. Hum it on the road, and think of old Marrow."
+      ],
+      "text": [
+        "Gata! Acum e al tău. Fredonează-l pe drum și gândește-te la bătrânul Marrow."
+      ]
+    },
+    {
+      "en": [
+        "No words today? That's all right. A song keeps until you're ready for it."
+      ],
+      "text": [
+        "Fără cuvinte azi? Nu-i nimic. Un cântec așteaptă până ești gata de el."
+      ]
+    }
+  ],
+  "FolkStoryteller": [
+    {
+      "en": [
+        "Old Pell Dunmore"
+      ],
+      "text": [
+        "Bătrânul Pell Dunmore"
+      ]
+    },
+    {
+      "en": [
+        "Sit down, sit down. Old Pell knows a tale or two, and there's one going round about you."
+      ],
+      "text": [
+        "Șezi, șezi. Bătrânul Pell știe o poveste-două, și umblă una și despre tine."
+      ]
+    },
+    {
+      "en": [
+        "And that's as far as it goes, for now. Come back when there's more to tell!"
+      ],
+      "text": [
+        "Și până aici merge, deocamdată. Revino când e mai mult de povestit!"
+      ]
+    }
+  ],
+  "FolkSwapper": [
+    {
+      "en": [
+        "Juniper Tack"
+      ],
+      "text": [
+        "Juniper Tack"
+      ]
+    },
+    {
+      "en": [
+        "Juniper Tack, swapper of bits and bobs! One of your decorations for one of mine?"
+      ],
+      "text": [
+        "Juniper Tack, schimbătoare de mărunțișuri! O decorațiune de-a ta pentru una de-a mea?"
+      ]
+    },
+    {
+      "en": [
+        "No? Fair enough. My satchel isn't going anywhere."
+      ],
+      "text": [
+        "Nu? Bine. Traista mea nu pleacă nicăieri."
+      ]
+    },
+    {
+      "en": [
+        "A fair swap! The {thing} is in your decoration PC now. Look after it!"
+      ],
+      "text": [
+        "Un schimb cinstit! {thing} e acum în PC-ul tău de decorațiuni. Ai grijă de ea!"
+      ]
+    },
+    {
+      "en": [
+        "Your decoration PC is empty! Come back when you've a thing or two to swap."
+      ],
+      "text": [
+        "PC-ul tău de decorațiuni e gol! Revino când ai ceva de schimbat."
+      ]
+    },
+    {
+      "en": [
+        "One swap a week, that's my rule. I'll have new bits next week!"
+      ],
+      "text": [
+        "Un schimb pe săptămână, asta-i regula mea. Săptămâna viitoare am lucruri noi!"
+      ]
+    }
+  ],
+  "FolkChatterer": [
+    {
+      "en": [
+        "Bettina Quillfeather"
+      ],
+      "text": [
+        "Bettina Quillfeather"
+      ]
+    },
+    {
+      "en": [
+        "Bettina Quillfeather, darling! I hear everything, you know. Everything!"
+      ],
+      "text": [
+        "Bettina Quillfeather, dragă! Eu aud tot, să știi. Tot!"
+      ]
+    },
+    {
+      "en": [
+        "But I've not heard a single word from you yet! Go on, say something to someone. Then I'll hear of it."
+      ],
+      "text": [
+        "Dar n-am auzit încă niciun cuvânt de la tine! Hai, spune ceva cuiva. Apoi o să aflu și eu."
+      ]
+    },
+    {
+      "en": [
+        "Oh, you do make the road more interesting. Do keep talking!"
+      ],
+      "text": [
+        "Ah, chiar faci drumul mai interesant. Mai vorbește!"
+      ]
+    }
+  ],
+  "FolkCollector": [
+    {
+      "en": [
+        "Verbena Glossop"
+      ],
+      "text": [
+        "Verbena Glossop"
+      ]
+    },
+    {
+      "en": [
+        "Verbena Glossop. I collect words, the old kind you only hear on the road."
+      ],
+      "text": [
+        "Verbena Glossop. Colecționez cuvinte, din cele vechi pe care le auzi doar pe drum."
+      ]
+    },
+    {
+      "en": [
+        "That's all I'll teach in one day. A head can only hold so much! Come and find me another day."
+      ],
+      "text": [
+        "Atât te învăț într-o zi. Un cap nu poate ține prea multe! Caută-mă altă dată."
+      ]
+    },
+    {
+      "en": [
+        "Use them well. A word is only worth something once it's said aloud."
+      ],
+      "text": [
+        "Folosește-le bine. Un cuvânt valorează ceva doar după ce e spus cu voce tare."
+      ]
+    },
+    {
+      "en": [
+        "You know every word I have! I shall have to go and collect some more."
+      ],
+      "text": [
+        "Știi toate cuvintele mele! Va trebui să mai adun altele."
       ]
     }
   ]

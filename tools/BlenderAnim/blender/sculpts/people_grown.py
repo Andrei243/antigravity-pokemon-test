@@ -576,8 +576,16 @@ if want("bottoms.Trousers"):
     hem_band(lerp(KN, AN, 0.97)[1], ["bshin"])
     piece("bottoms.Trousers", "bottom", "legs", voxel=0.0095)
 if want("bottoms.Shorts"):
-    trouser_top(); leg_parts(OFF * 0.9, "b", to=0.25)
-    hem_band(lerp(LT, KN, 0.5)[1], ["bthigh"])
+    # A leg of cloth of its own round each thigh (the C# kit's GrownShortsLeg, style guide, "Grown characters", "The
+    # body under the clothes"): a straight tube as wide as the thigh's top to 0.6 down the thigh, set out so its inner
+    # side is the thigh's own at the hem, with a cuff a shade darker; a tube hugging the thigh read as bare legs
+    trouser_top()
+    top = LT + (0, 0.015 * SZ, 0)
+    hem = lerp(LT, KN, 0.6)
+    r = lerp(TH0, TH1, 0.22) + OFF * 0.9
+    aside = np.array([lerp(TH0, TH1, 0.22) - lerp(TH0, TH1, 0.6), 0, 0.004 * SZ])
+    pp.add("bthigh", T([top + aside * 0.5, hem + aside], [r, r]), P, "thigh.{s}", mirror=True)
+    hem_band(hem[1], ["bthigh"], depth=0.018)
     piece("bottoms.Shorts", "bottom", "")
 if want("bottoms.Skirt"):
     hem = lerp(KN[1], HIP, 0.3)

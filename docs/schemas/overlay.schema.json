@@ -107,6 +107,13 @@
         "Galar",
         "Crossroads",
         "Paldea",
+        "Plateau",
+        "Castle",
+        "Wooden",
+        "Monastery",
+        "Capital",
+        "Delta",
+        "Coast",
         null
       ]
     },
@@ -120,6 +127,18 @@
       ]
     },
     "callsForHelp": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "wildVisible": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "fieldCatch": {
       "type": [
         "boolean",
         "null"
@@ -572,6 +591,12 @@
         "land": {
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "fromStart": {
+          "type": [
+            "boolean",
             "null"
           ]
         }
@@ -1096,7 +1121,11 @@
               "NetworkMachine",
               "BaseEntrance",
               "SafariObject",
-              "GiantOlive"
+              "GiantOlive",
+              "HomeFlag",
+              "PinballTable",
+              "CampTent",
+              "Campfire"
             ]
           },
           "x": {

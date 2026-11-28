@@ -211,7 +211,7 @@ public partial class GameEngine
         // The Villa's furniture stands where it is owned (plan 06 · R16b)
         if (flow.Map.Name == VillaMap) FurnishVilla();
         // The Johto Safari Zone's objects where an Owner set them down (plan 38 · EX8)
-        if (flow.Map.Name == SafariObjects.ZoneMap) LayOutSafariObjects();
+        if (flow.Map.Name is SafariObjects.ZoneMap or UnovaReserve.ZoneMap) LayOutSafariObjects(flow.Map.Name);
         // The Laurel Gallery's plinths stand for the regions finished (plan 41 · EG2)
         if (flow.Map.Name == LaurelGallery.Map) FurnishGallery();
         // Pennant Hall's stalls, keepers and the day's guests where the plaza has them (plan 41 · EG3)
@@ -223,7 +223,12 @@ public partial class GameEngine
         // and a secret base's decorations where they were set down, its door aimed at its spot (plan 21 · H10)
         if (SecretBaseLayouts.IsBaseMap(flow.Map.Name)) LayOutSecretBase(flow.Map);
         // and out of one, no friend's base is being visited any more (plan 40 · GE10)
-        else flow.Records.Visiting = null;
+        else
+        {
+            flow.Records.Visiting = null;
+            // nor a neighbour's (plan 43 · LF8)
+            flow.HomeFlags.Visiting = null;
+        }
         // and a bedroom at home with what was set down in it (plan 43 · LF7)
         LayOutBedroom(flow.Map);
         // The pasture's herd is the box shown, laid as the meadow is come to and taken off as it is left (plan 35 · BN5)
@@ -605,6 +610,21 @@ public partial class GameEngine
         if (partner != null && (item.FieldUse is "Bicycle" or "EscapeRope" || FishingAttempt.RodOf(item) != null))
         {
             ShowNotification(FieldMoveRules.Why(FieldMoveError.Partner));
+            AudioManager.PlaySound("error");
+            return;
+        }
+        // In an open map the Bicycle is the Rotom Bike where the movement lists it (rulings, "The Rotom Bike"), and the
+        // grid player's Bicycle never rides the open world
+        if (item.FieldUse == "Bicycle" && flow.Open != null)
+        {
+            if (MovementHere.Offers(Data.RegionMode.RotomBike)) ToggleBike();
+            else ShowNotification(Text.Of("bike.refused.NotHere"));
+            return;
+        }
+        // In a grid place of a region whose bike is the Rotom Bike (its rooms, mines and the Tangle): no riding there
+        if (item.FieldUse == "Bicycle" && Here.Movement.Offers(Data.RegionMode.RotomBike))
+        {
+            ShowNotification(Text.Of("bike.refused.OnTheGrid"));
             AudioManager.PlaySound("error");
             return;
         }
@@ -1049,12 +1069,16 @@ public partial class GameEngine
         // the professor counts them all, and the National Pokédex opens on the Hall of Fame alone (plan 13 · V6, rulings: "The randomiser")
         public int SeenInSinnoh => Randomizer.SinnohSeen(game.flow.Run, game.flow.Pokedex, game.flow.Story);
         public int Caught => game.flow.Pokedex.CaughtCount;
+        public int FieldCaught => (int)game.flow.Statistics.Get(Statistics.FieldCatches);
+        public int HisuiRank => Models.HisuiRank.Of(game.flow.Pokedex.Research);
+        public bool Noble(string species) => game.StartNoble(species);
         public Pokedex? Pokedex => game.flow.Pokedex;
         // The gift box and the trade board (plan 40 · GE7, GE8)
         public GiftBox? Gifts => game.flow.Gifts;
         public Models.StageShow.ShowRecords? StageShow => game.flow.StageShow;
         public Models.Rides.RideRecords? Rides => game.flow.Rides;
         public string? RaceMount => game.RaceMountNow()?.Species.Name;
+        public string? RopeJumper => game.RopeJumperNow()?.Species.Name;
         // The film studio (plan 42 · PS4)
         public Models.Studio.StudioRecords? Studio => game.flow.Studio;
         public void StudioShoot(Models.Studio.StudioFilm film) => game.StartStudioFilm(film);
@@ -1393,6 +1417,10 @@ public partial class GameEngine
                     // A course of trick surfing (plan 42 · PS7): the script hears the place as the field comes back
                     game.OpenRide(counter ?? "");
                     break;
+                case ScriptScreen.LoopCatch:
+                    // A try of the loop catch (plan 44 · SD10): the script hears whether the Pokémon was calmed
+                    game.OpenLoop(counter ?? "");
+                    break;
                 case ScriptScreen.DelveBoard:
                     // The camp's board (plan 44 · SD9): the script waits until it is put down
                     game.OpenDelveBoard();
@@ -1400,6 +1428,18 @@ public partial class GameEngine
                 case ScriptScreen.TourReport:
                     // The tour's report (plan 44 · SD6): the script waits until it is left
                     game.OpenTourReport();
+                    break;
+                case ScriptScreen.CafeOrders:
+                    // A shift of orders behind a café's counter (plan 42 · PS10): the script waits for its tips
+                    game.OpenCafeOrders(counter ?? "");
+                    break;
+                case ScriptScreen.FilmDesk:
+                    // The film desk (plan 43 · LF10): the script waits until it is left
+                    game.OpenFilmDesk();
+                    break;
+                case ScriptScreen.CafeCard:
+                    // A café's card (plan 43 · LF9): the script waits until it is put away
+                    game.OpenCafeCard(counter ?? "");
                     break;
                 case ScriptScreen.Wardrobe when counter == Instruction.SalonCounter || counter?.StartsWith(Instruction.DyeCounter, StringComparison.Ordinal) == true:
                     // The salon's chair and a boutique's dye house (plan 43 · LF3)

@@ -125,6 +125,16 @@
     { "id": 117, "key": "DECOR_WAILMER_DOLL", "name": "Wailmer Doll", "category": "Doll", "placement": "Doll", "width": 1, "depth": 2, "price": 10000 },
     { "id": 118, "key": "DECOR_REGIROCK_DOLL", "name": "Regirock Doll", "category": "Doll", "placement": "Doll", "width": 1, "depth": 2, "price": 10000 },
     { "id": 119, "key": "DECOR_REGICE_DOLL", "name": "Regice Doll", "category": "Doll", "placement": "Doll", "width": 1, "depth": 2, "price": 10000 },
-    { "id": 120, "key": "DECOR_REGISTEEL_DOLL", "name": "Registeel Doll", "category": "Doll", "placement": "Doll", "width": 1, "depth": 2, "price": 10000 }
+    { "id": 120, "key": "DECOR_REGISTEEL_DOLL", "name": "Registeel Doll", "category": "Doll", "placement": "Doll", "width": 1, "depth": 2, "price": 10000 },
+    // Ours (plan 43 · LF9): the cafés' Brass Kettle, a tenth stamp's gift, and the eight the travelling swapper carries
+    { "id": 121, "key": "DECOR_OURS_BRASS_KETTLE", "name": "Brass Kettle", "category": "Ornament", "placement": "Doll", "width": 1, "depth": 1, "price": 3000 },
+    { "id": 122, "key": "DECOR_OURS_TIN_LANTERN", "name": "Tin Lantern", "category": "Ornament", "placement": "Doll", "width": 1, "depth": 1, "price": 2000 },
+    { "id": 123, "key": "DECOR_OURS_PATCHWORK_RUG", "name": "Patchwork Rug", "category": "Mat", "placement": "Mat", "width": 2, "depth": 2, "price": 4000 },
+    { "id": 124, "key": "DECOR_OURS_TINKERS_CLOCK", "name": "Tinker's Clock", "category": "Ornament", "placement": "Doll", "width": 1, "depth": 1, "price": 3000 },
+    { "id": 125, "key": "DECOR_OURS_ROAD_MAP_POSTER", "name": "Road Map Poster", "category": "Poster", "placement": "Wall", "width": 2, "depth": 1, "price": 1500 },
+    { "id": 126, "key": "DECOR_OURS_WICKER_BASKET", "name": "Wicker Basket", "category": "Ornament", "placement": "Doll", "width": 1, "depth": 1, "price": 1500 },
+    { "id": 127, "key": "DECOR_OURS_PRESSED_FLOWERS", "name": "Pressed Flowers", "category": "Poster", "placement": "Wall", "width": 1, "depth": 1, "price": 1000 },
+    { "id": 128, "key": "DECOR_OURS_TRAVEL_TRUNK", "name": "Travel Trunk", "category": "Desk", "placement": "Solid", "width": 2, "depth": 1, "price": 5000 },
+    { "id": 129, "key": "DECOR_OURS_FOLK_FIDDLE", "name": "Folk Fiddle", "category": "Ornament", "placement": "Doll", "width": 1, "depth": 1, "price": 3000 }
   ]
 }

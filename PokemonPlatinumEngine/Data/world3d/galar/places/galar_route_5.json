@@ -35,7 +35,9 @@
         { "species": "Pancham", "minLevel": 15, "maxLevel": 17, "weight": 15 },
         { "species": "Lotad", "minLevel": 14, "maxLevel": 17, "weight": 15 },
         { "species": "Yamper", "minLevel": 14, "maxLevel": 17, "weight": 20 },
-        { "species": "Drifloon", "minLevel": 15, "maxLevel": 17, "weight": 10, "time": "Night" }
+        { "species": "Drifloon", "minLevel": 15, "maxLevel": 17, "weight": 10, "time": "Night" },
+        // Species of our own (plan 03 · D15): met once Galar's Hall of Fame is entered, at their own levels
+        { "species": "Voltcourser", "minLevel": 228, "maxLevel": 232, "weight": 1 }
       ],
       "density": 3, "cap": 5
     },
@@ -53,7 +55,7 @@
     }
   ],
   "solids": [
-    { "name": "the Pokémon Nursery", "min": [-30, 25.4, -976], "max": [-16, 32, -964], "building": { "kind": "house", "town": "galar", "storeys": 2 } }
+    { "name": "the Pokémon Nursery", "min": [-30, 25.4, -976], "max": [-16, 32, -964], "building": { "kind": "house", "town": "galar", "storeys": 2, "faces": "up" } }
   ],
   "people": [
     {

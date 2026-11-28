@@ -18,7 +18,7 @@ public static partial class SoundBank
     public static bool IsSetPiece(string name) =>
         name is "mega_evolve" or "primal_reversion" or "ultra_burst" or "z_power"
             or "dynamax" or "gigantamax" or "dynamax_end" or "dynamax_call" or "max_guard" or "max_land" or "max_guard_hit" or "giant_fall"
-            or "terastallize" or "tera_stellar"
+            or "terastallize" or "tera_stellar" or "tale_wake"
         || name.StartsWith("z_move_", StringComparison.OrdinalIgnoreCase) || name.StartsWith("max_move_", StringComparison.OrdinalIgnoreCase)
         || name.StartsWith("gmax_", StringComparison.OrdinalIgnoreCase);
 
@@ -81,6 +81,8 @@ public static partial class SoundBank
         add("giant_fall", SoundGroup.Battle, null, "A giant falls in on itself at its Dynamax's end, or sinks into its clouds as it faints: a heavy falling groan and a low crash (plan 25 · YD3).");
         add("terastallize", SoundGroup.Battle, null, "A Pokémon Terastallizes: crystal ringing as it forms, shattering, and a chime as the crown stands.");
         add("tera_stellar", SoundGroup.Battle, null, "A Stellar Terastallization: the crystal's ringing in a rising run of seven notes, and a shimmering chord.");
+        // A Tale Form waking (plan 46 · CP12)
+        add("tale_wake", SoundGroup.Battle, null, "A Pokémon wakes into its Tale Form: a page turning, a rising breath of the tale over a drone, the change of shape on a struck string and two bells (plan 46 · CP12).");
     }
 
     /// <summary>A sound of the later mechanics, or null for a name that isn't one.</summary>
@@ -118,6 +120,19 @@ public static partial class SoundBank
                 d.Bell(0.9f, 0.85f, N(93), 3.01f, 1.0f, 0.14f, 2f);
                 d.Notes(1.05f, 0.08f, 0.5f, Wave.Sine, Pitches(98, 102, 105), 0.05f, 0.01f);
                 return Finish(d.S, 0.46f);
+            case "tale_wake":
+                // A page turning, a breath rising over a drone in fifths, the shape changing 0.75 s in on a struck
+                // string, and two bells as the Book's mark stands (plan 46 · CP12)
+                d = new SoundDesign(1.5f, 0x7A1Eu);
+                d.Noise(0, 0.16f, Filter.Band, 1800f, 4200f, 0.12f, 1.2f, 0.02f, 1.4f, 30f, 0.6f);
+                d.Tone(0.05f, 0.7f, Wave.Triangle, N(50), N(50), 0.1f, 0.6f, 0.5f);
+                d.Tone(0.05f, 0.7f, Wave.Triangle, N(57), N(57), 0.07f, 0.6f, 0.5f);
+                d.Noise(0.1f, 0.65f, Filter.Band, 500f, 2600f, 0.1f, 1.3f, 0.8f, 0.5f, 8f, 0.4f);
+                d.Bell(0.75f, 0.7f, N(74), 3.98f, 0.9f, 0.16f, 3.2f);
+                d.Thump(0.75f, 0.4f, 150f, 50f, 0.45f, 0.5f);
+                d.Bell(0.9f, 0.6f, N(81), 2.01f, 0.7f, 0.1f, 2.4f);
+                d.Bell(1.0f, 0.5f, N(86), 2.01f, 0.6f, 0.08f, 2.4f);
+                return Finish(d.S, 0.42f);
             case "z_power":
                 d = new SoundDesign(1.3f, 0x2A0Eu);
                 d.Tone(0, 1.1f, Wave.Triangle, N(55), N(67), 0.16f, 0.4f, 0.7f, vibratoHz: 9f, vibratoDepth: 0.03f);

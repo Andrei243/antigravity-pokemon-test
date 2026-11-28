@@ -278,11 +278,15 @@ internal static partial class ModernUi
 
     /// <summary>The card on any of its pages (plan 18 · W2): <paramref name="shown"/> as it turns from <paramref name="from"/>.</summary>
     /// <param name="titleRow">The first row of the Masters' Hall's titles the titles' page shows (plan 14 · B15).</param>
-    public static void DrawTrainerCard(int sw, int sh, TrainerCardInfo info, Texture2D? portrait, float appear, CardSide shown, CardSide from, float flip, int titleRow = 0, int statTab = 0, int medalTab = 0)
+    public static void DrawTrainerCard(int sw, int sh, TrainerCardInfo info, Texture2D? portrait, float appear, CardSide shown, CardSide from, float flip, int titleRow = 0, int statTab = 0, int medalTab = 0, AlbumShown album = default)
     {
         Backdrop(sw, sh);
         ScreenTitle(Text.Of("card.title"));
-        if (info.RegionPages.Count > 0 || info.Run != null || info.Titles.Count > 0 || info.Counts is { IsEmpty: false } || info.Medals is { IsEmpty: false })
+        if (shown.Page == CardPage.Cards)
+            Hints(sw - Margin, 44, album.Opened
+                ? new[] { Hint("shared.keys.leftRight", "cardAlbum.hints.other"), Hint("shared.keys.z", "cardAlbum.hints.putBack"), Hint("shared.keys.esc", "shared.hints.back") }
+                : new[] { Hint("shared.keys.arrows", "cardAlbum.hints.choose"), Hint("shared.keys.z", "cardAlbum.hints.look"), Hint("shared.keys.esc", "shared.hints.back") });
+        else if (info.RegionPages.Count > 0 || info.Run != null || info.Titles.Count > 0 || info.Counts is { IsEmpty: false } || info.Medals is { IsEmpty: false } || info.Album.Count > 0)
             Hints(sw - Margin, 44, Hint("shared.keys.leftRight", "card.page"), Hint("shared.keys.z", "shared.hints.turnOver"), Hint("shared.keys.esc", "shared.hints.back"));
         else Hints(sw - Margin, 44, Hint("shared.keys.z", "shared.hints.turnOver"), Hint("shared.keys.esc", "shared.hints.back"));
 
@@ -347,6 +351,9 @@ internal static partial class ModernUi
                 break;
             case CardPage.Titles when info.Titles.Count > 0:
                 CardTitlesPage(card, info, titleRow);
+                break;
+            case CardPage.Cards when info.Album.Count > 0:
+                CardAlbumPage(card, info.Album, album);
                 break;
             default:
                 CardFront(card, info, portrait, colour);
@@ -817,19 +824,34 @@ internal static partial class ModernUi
         Hints(sw - Margin, 44, Hint("shared.keys.upDown", "shared.hints.choose"), Hint("shared.keys.z", "replays.watch"),
             Hint("shared.keys.esc", "shared.hints.back"));
         float rise = (1f - UiMotion.EaseOut(appear)) * 60f;
+        // The FILMS tab beside the recordings', once there is a film (plan 43 · LF10)
+        float top = ContentTop;
+        if (screen.HasFilms)
+        {
+            Tabs(new Rectangle(Margin, ContentTop, sw - Margin * 2, 76), new[]
+            {
+                (Text.Of("replays.tab.battles"), UiIcon.Disc, Blue), (Text.Of("replays.tab.films"), UiIcon.MapCard, Gold)
+            }, screen.OnFilms ? 1 : 0);
+            top += FilmTabsRoom;
+        }
+        if (screen.OnFilms)
+        {
+            DrawFilmList(sw, screen, top + rise);
+            return;
+        }
         var entries = screen.Entries;
         if (entries.Count == 0)
         {
-            var whole = new Rectangle(Margin, ContentTop + rise, sw - Margin * 2, ContentBottom - ContentTop);
+            var whole = new Rectangle(Margin, top + rise, sw - Margin * 2, ContentBottom - top);
             Panel(whole, 40);
             EmptyNote(whole, Text.Of("replays.empty"));
             return;
         }
 
         // ---- The list
-        var list = new Rectangle(Margin, ContentTop + rise, 1040, ContentBottom - ContentTop);
+        var list = new Rectangle(Margin, top + rise, 1040, ContentBottom - top);
         Panel(list, 40);
-        int visible = ReplayListScreen.VisibleRows;
+        int visible = screen.HasFilms ? ReplayListScreen.RowsUnderTabs : ReplayListScreen.VisibleRows;
         bool scrolls = entries.Count > visible;
         for (int row = 0; row < visible && screen.FirstRow + row < entries.Count; row++)
         {
@@ -853,7 +875,7 @@ internal static partial class ModernUi
         ScrollBar(list, screen.FirstRow, visible, entries.Count);
 
         // ---- The one under the cursor
-        var detail = new Rectangle(list.X + list.Width + Gutter, ContentTop + rise, sw - Margin * 2 - list.Width - Gutter, ContentBottom - ContentTop);
+        var detail = new Rectangle(list.X + list.Width + Gutter, top + rise, sw - Margin * 2 - list.Width - Gutter, ContentBottom - top);
         Panel(detail, 40);
         if (screen.Selected is not { } shown) return;
         float x = detail.X + 44, wide = detail.Width - 88, y = detail.Y + 48;
@@ -893,11 +915,14 @@ internal static partial class ModernUi
     /// <summary>A team of a recording as its icons at twice their size, in a row on pale discs.</summary>
     private static void ReplayTeam(IEnumerable<RecordedPokemon> team, float x, float y, float wide)
     {
-        const float step = 116, radius = 52;
+        // A team of six stands closer, on discs a little smaller, so that all of it fits the panel
+        var members = team.ToList();
+        bool full = members.Count > 5;
+        float radius = full ? 48 : 52, step = full ? MathF.Min(116, (wide - radius * 2) / 5f) : 116;
         int i = 0;
-        foreach (var member in team)
+        foreach (var member in members)
         {
-            if (i * step + radius * 2 > wide) break;
+            if (i * step + radius * 2 > wide + 0.5f) break;
             var c = new Vector2(x + radius + i * step, y + radius + 20);
             UiShapes.Circle(c, radius, Disc);
             var icon = member.Pokemon.IsEgg ? PixelArtGenerator.EggIcon : PixelArtGenerator.GetPokemonIcon(PokemonLook.Of(member.Pokemon.Form ?? member.Pokemon.SpeciesName, member.Pokemon.Gender == Gender.Female, member.Pokemon.IsShiny));
