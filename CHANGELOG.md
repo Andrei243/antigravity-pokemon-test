@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Alola and Galar now have their own new species in the wild: once you have entered a region's Hall of Fame, the 24 of Alola's turn up rarely in the grass, the sea and on the Super Rod round Poni and Mount Lanakila, and the 43 of Galar's in the later routes and the Wild Area.
 - The Lumiose Arcade has a pinball table: three balls, two flippers, bumpers, a spinner and three lanes. Light a lane three times and a Pokémon you have seen comes to the target for a big bonus. Points pay in coins.
 - At any of the six cafés, turn down a drink and the barista asks you to lend a hand: a shift behind the counter where customers (your own Pokémon among them) order drinks and dishes that you make by joining pieces on a tray before they run out of patience. The quicker you are, the bigger the tip. One paid shift a day at each café.
 

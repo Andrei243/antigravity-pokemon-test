@@ -13648,3 +13648,30 @@ Our own, after the film editors of later games: no game's desk, host or look is 
 - **Nothing of the game moves**: the desk reads the Vs. Recorder's folder and writes only into `films/`; a film watched is a recording watched (no money, EXP, Pokédex or record).
 - **Where the desk stands**: Jubilife TV's lobby (decision 1), Editor Sprocket at (4, 17), beside the lobby's other desks; a name and person of ours.
 - **A film is shown to nobody else** until plan 07 sends one.
+
+## Alola's and Galar's species of ours (2026-11-28, plan 03 · D15, design B)
+
+Paldea's rule and Kalos's, applied to the two regions that still had none. Where each species stands is ours.
+
+- **Alola** (24 species, at their evolution level to four above, unmapped, once Alola's Hall of Fame is entered). The
+  places are the latest third of Alola's twelve-slot grass places by their tables' highest level (Poni's, Mount Lanakila,
+  Exeggutor Island, Vast Poni Canyon and Ancient Poni Path). The four Ultra Space Wilds, though higher, are left alone:
+  they are other worlds, whose tables are other regions' Pokémon. Resolution Cave and the foot of Mount Lanakila, of
+  that third, take none: the 24 are placed without them. Each stands by its forebear's home or its entry's habitat;
+  Venomreef and Chromagnash are on the water (Poni Coast, Poni Breakers), Diveweaver on Poni Meadow's pond and
+  Galleonghast on Poni Coast's Super Rod. The other sea kinds stand in the grass of the shores.
+- **Galar** (43 species, 226 to 244, once Galar's Hall of Fame is entered). As in Paldea, a row of weight 1 in a zone's
+  own table beside its 40 to 100 or so (about 1 in 100, up to 1 in 40 where a zone's table is small or the hour and
+  weather shut part of it), never in its rustling grass, one to four to a zone: Route 9's bay and shores and the
+  Wild Area's lakes take the sea's and the water's edge's, Routes 5, 7 and 8, the Hammerlocke Hills and the Wild Area's
+  later parts the rest, and the Dappled Grove the forest's four (the Slumbering Weald has no zone, and Glimwood Tangle
+  and the Galar Mine are grid maps with no area for an overlay). A zone's level before the Hall of Fame doesn't matter,
+  since the rows are in no draw until it. Nothing before it moves: a shut row is left out of the zone's total and pick
+  alike (`OpenWildField.InTheDraw`).
+- **Not shown on the Pokédex's area page for Galar**, which has no habitats file (as Paldea's rows aren't). Alola's are
+  shown, as every grid region's are.
+- **Hisui's six** are left: they are numbered in Hisui's block, and their gate would be Hisui's own Hall of Fame.
+- **No teams beyond** for Alola or Galar. The approved design T is the 26 teams of the five regions built then; Kalos's
+  five came from a later word of the user's that allowed two repeats for that batch alone, and Paldea has none. Alola's
+  League (four rematch teams of six and Kukui's six, 30) would need six repeats over its 24 species, and Galar has no
+  Elite Four. Both wait for the user.
