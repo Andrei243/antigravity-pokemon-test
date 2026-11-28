@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- A tale told in battle now changes the field as well as the sky: the Zmeu's held sun and rising embers, the Vârcolac's eclipse, the Ielele's ring of dancing lights, Muma Pădurii's falling leaves and foxfire and the rest, each its own. A Pokémon bound to the tale wakes into its Tale Form inside a winding light of the tale's colours, and every battle theme takes on a folk voice for the tale told (a fiddle, a pan flute, a cimbalom, a shepherd's flute or a long wooden horn). The Book of Tales now names who wakes to each tale, once you have seen them, and its pages turn with the mouse.
 - Crossing between a region of small, round-headed people (Sinnoh to Unova) and one of grown people (Kalos, Alola, Galar, Paldea), by ship or by Fly, now plays a short scene: you stand on a lit stage in your own clothes, turn white, and change into your grown body, or back again, with the region's name under you. A or B hurries it; it also ends by itself.
 - Click to walk: in Kalos, Alola and every region you move freely in, a click on the ground walks you there, round whatever is in the way, with a ring marking where you are going. Any key or the stick stops it.
 
