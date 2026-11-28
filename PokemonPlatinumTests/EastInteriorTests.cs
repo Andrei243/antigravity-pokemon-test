@@ -143,9 +143,11 @@ public class EastInteriorTests
                 Assert.True(who.DialogLines.Count > 0 || who.Script != null || who.IsItemBall || who.IsTrainer, where + " has nothing to say");
                 if (who.Script != null) Assert.True(ScriptLibrary.Default.Find(who.Script, name) != null, where + $" runs '{who.Script}', which is nowhere");
                 // Nobody stands where another does (but the Pokémon Mansion's maids and prodigies, who come out one at a
-                // time onto the mat the first maid has stepped off), nor on a way out
+                // time onto the mat the first maid has stepped off, and plan 43 · LF9's travelling folk, who share one seat, each's
+                // own flag showing only whoever is at that café this week), nor on a way out
                 if (who.HiddenBy is not ("FLAG_HIDE_POKEMON_MANSION_FIVE_MAID_KNOCKOUT_MAID" or "FLAG_HIDE_POKEMON_MANSION_FIVE_MAID_KNOCKOUT_BOSS"))
-                    Assert.Single(map.Everyone, other => (other.GridX, other.GridY) == (who.GridX, who.GridY) && other.HiddenBy == who.HiddenBy);
+                    Assert.Single(map.Everyone, other => (other.GridX, other.GridY) == (who.GridX, who.GridY) && other.HiddenBy == who.HiddenBy
+                        && (!IsFolk(who) || !IsFolk(other) || other.ShownBy == who.ShownBy));
                 Assert.Null(map.GetWarpAt(who.GridX, who.GridY));
             }
             foreach (var (tile, script) in map.SignScripts)
@@ -162,6 +164,8 @@ public class EastInteriorTests
         // Every script of these rooms is free of what the library checks beyond grammar
         Assert.DoesNotContain(ScriptLibrary.Default.Problems().ToList(), p => AllRooms.Any(r => p.Contains(r + ".txt", StringComparison.Ordinal)));
     }
+
+    private static bool IsFolk(NPC who) => who.ShownBy?.StartsWith("FLAG_FOLK_", StringComparison.Ordinal) == true;
 
     // ------------------------------------------------------------------ ways through back walls, stairs and inner doors
 
