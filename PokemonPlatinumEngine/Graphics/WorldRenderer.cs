@@ -602,7 +602,7 @@ public sealed partial class WorldRenderer
         // The rig's own moves: where it has been sent, its lens, the bars and the field's pace (plan 09 · L4)
         Camera.Advance(step);
         var look = Camera.Look(new Vector2(px, pz));
-        var camera = BuildCamera(map, room, look.X, look.Y, easedGround);
+        var camera = BuildCamera(map, room == null ? null : new RoomFrame(room.RoomCenter, room.RoomDepth, room.RoomWidth), look.X, look.Y, easedGround);
         // A held lens's step (a mythical Pokémon's way in, plan 09 · L14) moves the camera and what it looks at
         // together, in whole texels, in a room as in the open
         if (Camera.HeldStep is var held && held != Vector2.Zero)
@@ -641,6 +641,8 @@ public sealed partial class WorldRenderer
         }
         // Where the player's middle is on the picture, for whatever closes on them (a cave's way into a battle)
         PlayerOnPicture = player != null ? OnPicture(new Vector3(px, groundY, pz), camera, out _) : new Vector2(0.5f, 0.5f);
+        // Where click to walk is going, for its ring over the picture (plan 30 · FM11)
+        PlaceWalkMark(map, camera);
 
         // In a dark room of the Hearthome Gym, where each light is on the picture: the player's and every trainer's
         gymLights.Clear();
@@ -982,7 +984,7 @@ public sealed partial class WorldRenderer
 
     /// <param name="room">The scene of an indoor map, whose middle the camera looks at; null outdoors.</param>
     /// <param name="groundY">The drawn height of the ground the camera follows.</param>
-    private Camera3D BuildCamera(Map map, MapScene? room, float px, float pz, float groundY = 0f)
+    private Camera3D BuildCamera(Map map, RoomFrame? room, float px, float pz, float groundY = 0f, float? aspect = null)
     {
         float pitch = MapScene.PitchOf(map) * MathF.PI / 180f;
         var dir = new Vector3(0, MathF.Sin(pitch), MathF.Cos(pitch));
@@ -992,10 +994,10 @@ public sealed partial class WorldRenderer
             // Deeper rooms pull the camera back a little so the whole room stays in frame; a hall deeper than
             // that (a Gym) keeps the deepest room's distance and follows the player along its length (style guide,
             // "A room is seen whole; a hall is followed")
-            var roomTarget = room.RoomCenter;
+            var roomTarget = room.Value.Center;
             // A room with relief (a Gym's tiers) is followed up and down them as the field is
             if (map.HasRelief) roomTarget.Y += groundY;
-            int depth = room.RoomDepth;
+            int depth = room.Value.Depth;
             float distance = MapScene.IndoorDistance * Math.Max(1f, (Math.Min(depth, DeepestRoom) - 1) / 8f);
             // A zoom in takes a share of the room out of the picture, and by that share the camera may look where it
             // is sent (or at the player) instead of at the room's middle (style guide, "The camera kit")
@@ -1007,9 +1009,9 @@ public sealed partial class WorldRenderer
             }
             // A hall wider than the picture (the floors of Team Galactic's headquarters, plan 02 · S11) is followed
             // across its width the same way, between its side walls
-            if (room.RoomWidth > WidestRoom || slack > 0f)
+            if (room.Value.Width > WidestRoom || slack > 0f)
             {
-                float reach = (room.RoomWidth > WidestRoom ? (room.RoomWidth - HallInView) / 2f : 0f) + slack * Math.Min(room.RoomWidth, HallInView) / 2f;
+                float reach = (room.Value.Width > WidestRoom ? (room.Value.Width - HallInView) / 2f : 0f) + slack * Math.Min(room.Value.Width, HallInView) / 2f;
                 roomTarget.X = SnapToTexel(Math.Clamp(px, roomTarget.X - reach, roomTarget.X + reach));
             }
             return new Camera3D(roomTarget + dir * distance, roomTarget, Vector3.UnitY,
@@ -1020,7 +1022,7 @@ public sealed partial class WorldRenderer
         // inside the map plus a few tiles of the surrounding forest
         var t = new Vector3(px, groundY + 0.6f * MapScene.VerticalScaleOf(map), pz);
         var lens = LensOf(map);
-        var (farOff, nearOff, halfW) = VisibleGround(t.Y - groundY, lens);
+        var (farOff, nearOff, halfW) = VisibleGround(t.Y - groundY, lens, aspect);
         // A cave ends at its rock and the Distortion World at its edge: the view stays inside them. The open country
         // shows a few tiles of forest past its edge
         float overscan = map.IsCave || map.IsVoid ? 0f : 4f;
@@ -1060,7 +1062,7 @@ public sealed partial class WorldRenderer
     /// Where the top and bottom screen edges meet the ground (as Z offsets from the target) and the
     /// half-width of the view at the far edge, for the outdoor perspective camera.
     /// </summary>
-    private (float FarOffset, float NearOffset, float HalfWidth) VisibleGround(float targetHeight, FieldView lens)
+    private (float FarOffset, float NearOffset, float HalfWidth) VisibleGround(float targetHeight, FieldView lens, float? aspect = null)
     {
         float pitch = lens.PitchDeg * MathF.PI / 180f;
         float half = lens.FovYDeg / 2f * MathF.PI / 180f;
@@ -1072,7 +1074,7 @@ public sealed partial class WorldRenderer
         float farOffset = camBack - camHeight / MathF.Tan(farAngle);
         float nearOffset = camBack - camHeight / MathF.Tan(nearAngle);
         float farDistance = camHeight / MathF.Sin(farAngle) * MathF.Cos(half);
-        float halfWidth = farDistance * MathF.Tan(half) * width / height;
+        float halfWidth = aspect is { } shape ? farDistance * MathF.Tan(half) * shape : farDistance * MathF.Tan(half) * width / height;
         return (farOffset, nearOffset, halfWidth);
     }
 

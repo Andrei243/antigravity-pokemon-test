@@ -195,7 +195,9 @@ public enum GameState
     /// <summary>The loop catch at the warden's station, a script's <c>loop go</c> waiting on it (plan 44 · SD10).</summary>
     Loop,
     /// <summary>A café's card, a script's <c>cafe card</c> waiting on it (plan 43 · LF9).</summary>
-    CafeCard
+    CafeCard,
+    /// <summary>The body between kits: a crossing between a chibi region and a grown one shows the change (plan 30).</summary>
+    KitCrossing
 }
 
 public partial class GameEngine
@@ -1431,6 +1433,7 @@ public partial class GameEngine
 
         // The mouse (plan 12 · Q6, Q7): a hover moves the screen's cursor, a click is its Confirm, a right click its Cancel
         KeepThePointer(dt);
+        KeepTheClickWalk();
 
         // Whoever shares a battle answers on their own pad, read from the next frame (plan 13 · V20, V21)
         InputManager.Seat = SeatNow();
@@ -1711,6 +1714,10 @@ public partial class GameEngine
             case GameState.HeartOpening:
                 flow.HeartOpeningScreen.Update(dt);
                 if (!flow.HeartOpeningScreen.IsActive) FinishHeartOpening();
+                break;
+            case GameState.KitCrossing:
+                flow.KitCrossingScreen.Update(dt);
+                if (!flow.KitCrossingScreen.IsActive) FinishKitCrossing();
                 break;
             case GameState.PokedexMenu:
                 flow.PokedexScreen.Update(dt);
@@ -2089,7 +2096,7 @@ public partial class GameEngine
     private void UpdateAmbience()
     {
         bool heard = gameStarted && flow.Map != null && flow.Player != null
-            && flow.Shown is not (GameState.Title or GameState.Intro or GameState.Battle or GameState.Evolution or GameState.Hatch or GameState.HeartOpening
+            && flow.Shown is not (GameState.Title or GameState.Intro or GameState.Battle or GameState.Evolution or GameState.Hatch or GameState.HeartOpening or GameState.KitCrossing
                 or GameState.HallOfFameCeremony or GameState.Credits);
         if (!heard)
         {
@@ -2330,6 +2337,8 @@ public partial class GameEngine
         if (Steering is { } steer) flow.Player.Advance(dt, flow.Map, steer.Want, steer.Run, MeetInTheField, HandleWarp, OnStep);
         // A tool's stick (plan 30 · FM9: the bot and the fuzzer in a free region): free where the place moves freely
         else if (Stick is { } held) flow.Player.SteerFreely(dt, flow.Map, held.Way, held.Run, MeetInTheField, HandleWarp, OnStep);
+        // A walk to a tile clicked (plan 30 · FM11), stopped by any key or the stick
+        else if (FollowTheClick(dt)) { }
         else flow.Player.Update(dt, flow.Map, MeetInTheField, HandleWarp, OnStep);
         // A snowball the slide broke bursts as it happens (plan 01 · M9, part 2b)
         ShatterSnowball();
@@ -3088,6 +3097,18 @@ public partial class GameEngine
         // The region is entered, and its harbour sails back to it from every other's from now on (plan 18 · W8)
         flow.Story.EnterRegion(region.Id);
         PlayAreaMusic(MapDatabase.Get(spot.Map), spot.X, spot.Y);
+        // Between a chibi region and a grown one the body changes on a stage of its own first (plan 30, decision 4's note)
+        if (ShowsTheKitCrossing(region))
+        {
+            BeginKitCrossing(region, spot);
+            return;
+        }
+        ArriveAcrossTheBorder(region, spot);
+    }
+
+    /// <summary>The arrival of a crossing (<see cref="CrossTo"/>): the new region's field faded into.</summary>
+    private void ArriveAcrossTheBorder(Region region, MapSpot spot)
+    {
         StartTransition(GameState.Overworld, () =>
         {
             flow.Map = MapDatabase.Get(spot.Map);
@@ -3546,6 +3567,10 @@ public partial class GameEngine
         {
             flow.HeartOpeningScreen.Render(renderContext);
         }
+        else if (scene == GameState.KitCrossing)
+        {
+            flow.KitCrossingScreen.Render(renderContext);
+        }
         else if (scene == GameState.Intro)
         {
             flow.IntroScreen.Render(renderContext);
@@ -3639,6 +3664,7 @@ public partial class GameEngine
             case GameState.Overworld:
             case GameState.Dialogue:
                 DrawTheField();
+                DrawWalkMark();
                 DrawPoisonFlash();
                 DrawTrap();
                 // A script's black screen covers the field and leaves the text over it
@@ -3700,6 +3726,9 @@ public partial class GameEngine
                 break;
             case GameState.HeartOpening:
                 flow.HeartOpeningScreen.Draw(VirtualWidth, VirtualHeight);
+                break;
+            case GameState.KitCrossing:
+                flow.KitCrossingScreen.Draw(VirtualWidth, VirtualHeight);
                 break;
             case GameState.PokedexMenu:
                 flow.PokedexScreen.Draw(VirtualWidth, VirtualHeight, flow.Pokedex);
@@ -3976,6 +4005,7 @@ public partial class GameEngine
                 else if (scene == GameState.Evolution) flow.EvolutionScreen.Draw(VirtualWidth, VirtualHeight);
                 else if (scene == GameState.Hatch) flow.HatchScreen.Draw(VirtualWidth, VirtualHeight);
                 else if (scene == GameState.HeartOpening) flow.HeartOpeningScreen.Draw(VirtualWidth, VirtualHeight);
+                else if (scene == GameState.KitCrossing) flow.KitCrossingScreen.Draw(VirtualWidth, VirtualHeight);
                 else if (scene == GameState.BagMenu) flow.BagScreen.Draw(VirtualWidth, VirtualHeight, flow.Bag, flow.Party, EvolutionContextNow());
                 else if (scene == GameState.ReplayList) flow.ReplayListScreen.Draw(VirtualWidth, VirtualHeight);
                 else if (scene == GameState.SuperContest) flow.SuperContestScreen.Draw(VirtualWidth, VirtualHeight);

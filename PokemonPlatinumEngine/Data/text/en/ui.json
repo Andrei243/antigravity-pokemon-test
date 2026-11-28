@@ -7819,6 +7819,9 @@
       "kalos_cyllage_cliffs": "Cyllage's Cliffs"
     }
   },
+  "kitCrossing": {
+    "into": "Into {region}"
+  },
   "hearts": {
     "refused": "{pokemon}'s heart is locked. It won't go until its heart opens.",
     "opened": "{pokemon}'s heart opened!",

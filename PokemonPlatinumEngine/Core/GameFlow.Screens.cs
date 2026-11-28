@@ -71,6 +71,8 @@ public sealed partial class GameFlow
     public HatchScreen HatchScreen { get; } = new();
     /// <summary>A locked heart opening (plan 44 · SD2).</summary>
     public HeartOpeningScreen HeartOpeningScreen { get; } = new();
+    /// <summary>The body between kits, at a crossing between a chibi region and a grown one (plan 30).</summary>
+    public KitCrossingScreen KitCrossingScreen { get; } = new();
     public HallOfFameCeremony Ceremony { get; } = new();
     public CreditsScreen Credits { get; } = new();
     public SealCaseScreen SealCaseScreen { get; } = new();

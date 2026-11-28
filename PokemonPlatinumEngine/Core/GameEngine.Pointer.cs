@@ -57,6 +57,8 @@ public partial class GameEngine
                 pressed |= Bit(GameAction.Confirm);
                 clickHeld = true;
             }
+            // A click on the field's ground walks there, in a region that moves in eight ways or freely (plan 30 · FM11)
+            if (frame.Click && target == null && onThePicture) ClickOnTheField(frame.At);
             if (frame.RightClick) pressed |= Bit(RightClickAction());
             if (frame.Wheel > 0f) pressed |= Bit(GameAction.Up);
             else if (frame.Wheel < 0f) pressed |= Bit(GameAction.Down);
@@ -125,6 +127,9 @@ public partial class GameEngine
                 return new Pointable(flow.TownMapScreen.HitTest, flow.TownMapScreen.PointAt);
             case GameState.Evolution:
                 return new Pointable(flow.EvolutionScreen.HitTest, flow.EvolutionScreen.PointAt);
+            // The body between kits: a click hurries it, as A does (plan 30)
+            case GameState.KitCrossing:
+                return Pointable.ReadsOn;
             // The loop catch (plan 44 · SD10): a click reads on past its brief and its end; the try itself reads the button held
             case GameState.Loop when flow.LoopScreen.Phase != LoopPhase.Playing:
                 return Pointable.ReadsOn;

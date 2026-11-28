@@ -277,6 +277,7 @@ if (mode == "lifestyle") h.LifestyleMode();
 if (mode == "tour") h.TourMode();
 if (mode == "delve") h.DelveMode();
 if (mode == "loop") h.LoopMode();
+if (mode == "kitwalk") h.KitWalkMode();
 
 h.Close();
 Raylib.CloseWindow();
