@@ -1,6 +1,8 @@
 {
   // The Ancient Poni Path (plan 23 · Z7): a map of its own, drawn by hand. A winding cave from Poni Wilds to the northern coast.
   "area": "ancient_poni_path",
+  // Species of our own past level 100 (plan 03 · D15), once Alola's Hall of Fame is entered, at their own levels
+  "ours": { "land": [ ["Smolderess", 215, 219] ] },
   "bgmTrack": "alola/trial",
   "trees": "Round",
   "people": {

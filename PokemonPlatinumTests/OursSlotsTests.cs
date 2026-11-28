@@ -28,6 +28,7 @@ public class OursSlotsTests
         RegionDatabase.Hoenn,
         RegionDatabase.Unova,
         RegionDatabase.Kalos,
+        RegionDatabase.Alola,
     };
 
     private static MapArea AreaWithTables()

@@ -1,6 +1,8 @@
 {
   // Vast Poni Canyon (plan 23 · Z7): a map of its own, drawn by hand, our words. Captain Dulse's trial: three dens and the totem Kommo-o's chamber.
   "area": "vast_poni_canyon",
+  // Species of our own past level 100 (plan 03 · D15), once Alola's Hall of Fame is entered, at their own levels
+  "ours": { "land": [ ["Lupinacle", 216, 220] ] },
   "bgmTrack": "alola/trial",
   "trees": "Round",
   "callsForHelp": true,

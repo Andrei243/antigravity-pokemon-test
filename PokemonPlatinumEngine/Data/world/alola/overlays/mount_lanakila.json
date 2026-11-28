@@ -1,6 +1,8 @@
 {
   // Mount Lanakila (plan 23 · Z7): a map of its own, drawn by hand. A winding snowy way up to the Pokémon League at its summit.
   "area": "mount_lanakila",
+  // Species of our own past level 100 (plan 03 · D15), once Alola's Hall of Fame is entered, at their own levels
+  "ours": { "land": [ ["Glacipincer", 218, 222], ["Elderdrake", 220, 224] ] },
   "bgmTrack": "alola/trial",
   "trees": "Round",
   // The mountain's ice-bound rock is an Ice Rock, as Sun and Moon's is (the wave after Ultra Space)

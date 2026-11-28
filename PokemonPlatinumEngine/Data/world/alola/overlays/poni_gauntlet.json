@@ -3,6 +3,8 @@
   // rough ground only Mudsdale crosses, a lake crossed by Surf and a pass in the cliffs, to the Battle Tree at its head
   // (PoniGauntlet_BattleTree and its hall, plan 23, the Battle Tree's inside)
   "area": "poni_gauntlet",
+  // Species of our own past level 100 (plan 03 · D15), once Alola's Hall of Fame is entered, at their own levels
+  "ours": { "land": [ ["Lumishroom", 211, 215], ["Inspectoose", 209, 213] ] },
   "bgmTrack": "alola/poni",
   "trees": "Round",
   "architecture": "Islander",
