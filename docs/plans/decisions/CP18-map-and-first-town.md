@@ -15,12 +15,12 @@ Source: [CP18-region-sketch.svg](CP18-region-sketch.svg). The map is 3.5 km by 2
 | Province | Session | What is in it |
 |---|---|---|
 | The plain | CP18 (the village), CP24 (the capital) | 1, 13, 18, 20 |
-| The plateau | CP18 (the town, the observatory), CP20 | 2, 3, 7, 9 |
-| The ridge and its road | CP21, CP25, CP25b | 4, 5, 6, 21 |
-| The west mountains | CP22 (with 9) | 8, 19 |
+| The plateau | CP18 (the town, the observatory), CP20 (7, 21) | 2, 3, 7, 9, 21 |
+| The ridge and its road | CP21, CP25 (6), CP25b (5) | 4, 5, 6 |
+| The west mountains | CP22 (8, with 9); CP27 (19, the sanctuary) | 8, 19 |
 | The wooden north | CP23 | 10, 11, 12 |
 | The delta and the coast | CP19 | 14, 15, 16 |
-| The eastern hills | CP24 or CP27 | 17 |
+| The eastern hills | none in the chapters: CP24 or CP27 (question 8) | 17 (and 18 on the plain) |
 
 **Reachable without the crest.** Every place but the crest is reachable without it. The plain and the plateau are joined twice: by the Red Gorge (20), a low river valley through the ridge that Route 1 and Route 2 follow, and by the castle's pass (6, R10). The hairpin road (R3 to R5) is climbed from the plateau's side to the observatory, the high-pass town and the glacial lake. What is shut until 7 badges, the plateau's and the castle's among them, is only the dashed red stretch: the tunnel, the crest and the road's south descent to the plain, which opens as a shortcut after III-10. The capital is the League (L-1), so there is no other League site and no Victory Road.
 
@@ -31,30 +31,30 @@ Source: [CP18-region-sketch.svg](CP18-region-sketch.svg). The map is 3.5 km by 2
 | 1 | **Vatra Nucului** | home village | none | P1 to P4, L-5 |
 | 2 | **Ochișoara** | walled plateau town (Plateau style), Doina's lab, market under the clock tower | none | P5, I-1, II-1, A-1 |
 | 3 | **Plaiul Soarelui** | Ilie's observatory on the first pass | none | P6, P7, I-2, III-10 |
-| 4 | **Colțul Vântului** | high-pass town on the hairpin road | Rock, Stâncu, Baba Dochia's | III-0 |
+| 4 | **Colțul Vântului** | high-pass town on the hairpin road (Wooden style: question 9) | Rock, Stâncu, Baba Dochia's | III-0 |
 | 5 | **Iezerul Fulgerului** and **Creasta Furtunii** | the glacial lake and the crest | none | III-1 to III-10 |
 | 6 | **Cetatea Corbului** | the castle on the crag in the eastern pass, with a hamlet at its foot (Castle style; question 7) | Ghost, Umbrescu, the Vârcolac's | II-2 |
-| 7 | **Chipeana** | village under the plateau of stone faces | Psychic, Chipescu, the Zmeu's | I-3 |
-| 8 | **Brumari** | mountain village by the ice cave | Ice, Ghețaru, the Uriași' | |
+| 7 | **Chipeana** | village under the plateau of stone faces (Plateau style: question 9) | Psychic, Chipescu, the Zmeu's | I-3 |
+| 8 | **Brumari** | mountain village by the ice cave (Wooden style: question 9) | Ice, Ghețaru, the Uriași' | |
 | 9 | **Ocna Adâncă** | the salt mine with its lake, wheel and foundry | none | II-3 |
-| 10 | **Șindrilești** | the wooden north's town (Wooden style) | Grass, Lemnaru, Muma Pădurii's | |
+| 10 | **Șindrilești** | the wooden north's town (Wooden style), with the cemetery of painted crosses beside its church | Grass, Lemnaru, Muma Pădurii's | |
 | 11 | **Zugrava** | the painted monastery (Monastery style) | none | I-5 |
-| 12 | **Codrul Bătrân** | the old forest and its carved gate | (the Grass tale's site) | A-7 Mumapadura |
+| 12 | **Codrul Bătrân** | the old forest and its carved gate, a site beside 10 (no road of its own) | (the Grass tale's site) | A-7 Mumapadura |
 | 13 | **Voioasa** | the capital (Capital style): boulevards, the arch, the opera, the palace | Sound, Cântărescu, the Miorița's; the League | II-4, L-1 to L-4 |
 | 14 | **Plaureni** | the delta's floating villages (Delta style) | Flying, Stufaru, the Ielele's | |
-| 15 | **Poiana Ielelor** | the trampled reed meadow | (the Flying tale's site) | I-4b, A-7 Ielele |
+| 15 | **Poiana Ielelor** | the trampled reed meadow, a site beside 14 | (the Flying tale's site) | I-4b, A-7 Ielele |
 | 16 | **Pescărușa** | the port, the old casino, the harbour (Coast style) | Water, Vălureanu, the Spiriduș' | I-6; a Champion's `Arrival` from Paldea |
 | 17 | **Fierbătoarea** | the mud volcanoes | none | side area |
 | 18 | **Porțile de Aramă** | the river's gorge with a face carved in the cliff | none | side area |
 | 19 | **Piatra Steagului** | the Dacian sanctuary in the forest (post-game; dotted path) | the Draco's | A-3, A-4 |
 | 20 | **Strunga Roșie** | the Red Gorge, Route 2's way from the plain to the plateau | none | |
-| 21 | **Platoul Chipurilor** | the plateau of stone faces, above Chipeana | (the Psychic tale's site) | I-3 |
+| 21 | **Platoul Chipurilor** | the plateau of stone faces, a site above 7 | (the Psychic tale's site) | I-3 |
 
 **Routes and scenes off the map.** Fifteen routes, R1 to R15, are numbered in the order the opening reaches them: R1 runs from the village to the gorge, R2 through it to Ochișoara, and R3 climbs to the observatory. I-4 (the rival on the road) and I-7 (the calls) happen wherever the player is, so they have no place. The great river is *Râul Mare* and the one through the gorge is *Râul Roșu*.
 
 ## (b) The names
 
-All are invented with Romanian roots (decision 4). **Searched** means a web search found no real locality of that name. **Not searched** means it was not looked for. The Romanian column is my own judgement and is the user's to correct (decision 7).
+All are invented with Romanian roots (decision 4). **Searched** means a quick web search turned up no locality of that name, which is not proof. **Not searched** means it was not looked for. The Romanian column is my own judgement and is the user's to correct (decision 7).
 
 | Name | Root and reason | Searched? | Romanian |
 |---|---|---|---|
@@ -81,7 +81,7 @@ All are invented with Romanian roots (decision 4). **Searched** means a web sear
 | Piatra Steagului | the banner's stone, for Stindrac (*steag*) | searched | Sure |
 | Strunga Roșie | *strungă*, a narrow pass; the red one | not searched | Check |
 
-**Names avoided:** none begins *Ceaș-*, and none is a real town of the study's table. None collides with a species of the briefs or a leader's surname, except Chipeana, which shares Chipescu's root on purpose.
+**Names avoided:** none begins *Ceaș-*, and none is a real town of the study's table. Some share a root with a species or a leader on purpose, so the place and its creature read together: *plaur* (Plaurel, Plaurnaut), *soare* (Soarel), *vânt* (Vantulet), *colț* (Coltarina) and *chip* (Chipescu). No name equals a species' or a leader's.
 
 ## (c) The first town: Vatra Nucului
 
@@ -129,8 +129,10 @@ Each has a recommendation; CP18 goes ahead on it unless the user says otherwise.
 
 1. **Is the first town the home village**, with Doina's lab in Ochișoara next? *Recommended*: yes.
 2. **The village's look**: Monastery village houses (white, blue shutters, shingle roofs), the farm Wooden and the hut Delta, rather than an eighth style for the plain (white walls, a tiled roof, a *prispă*)? *Recommended*: reuse the three; a plain style can come later if the shots look wrong.
-3. **The way to the plateau** goes through the Red Gorge, and the hairpin road is climbed from the plateau's side, its south descent shut with the crest. *Recommended*: yes.
+3. **The way to the plateau** goes through the Red Gorge, and the hairpin road is climbed from the plateau's side, its south descent shut with the crest. The village's "river terrace" is the Red River's, the gorge's river, not the great river's. *Recommended*: yes.
 4. **The names in (b)**, most of all the capital. *Recommended*: Voioasa, unless *Veselia* or another sounds more like a city to you.
 5. **Routes**: numbered (*Route 1*, *Drumul 1*) rather than named? *Recommended*: numbered.
 6. **The parent** in P1: Mom or Dad? *Recommended*: Mom, as every other region.
 7. **The castle's foot**: a hamlet of CP17's castle-village houses under the crag, sharing the castle's name, with the gym in the castle's lower halls? Or the castle alone in its pass? *Recommended*: the hamlet, since CP17 built its style for it.
+8. **The two side areas**, the mud volcanoes (17) and the carved gorge (18), have no session in the chapters. *Recommended*: CP24 builds both with the capital, as wild areas with no scene.
+9. **The styles of the three mountain villages** (4, 7, 8), which CP17 gave no row of their own: Wooden for the high pass and the ice cave, Plateau for Chipeana? *Recommended*: yes.
