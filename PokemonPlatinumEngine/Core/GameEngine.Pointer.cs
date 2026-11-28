@@ -125,6 +125,9 @@ public partial class GameEngine
                 return new Pointable(flow.SaveScreen.HitTest, flow.SaveScreen.PointAt);
             case GameState.FlyMap:
                 return new Pointable(flow.TownMapScreen.HitTest, flow.TownMapScreen.PointAt);
+            // The Book of Tales' two arrows turn its pages (plan 46 · CP12)
+            case GameState.BookOfTales:
+                return new Pointable(flow.BookOfTalesScreen.HitTest, flow.BookOfTalesScreen.PointAt, flow.BookOfTalesScreen.Press);
             case GameState.Evolution:
                 return new Pointable(flow.EvolutionScreen.HitTest, flow.EvolutionScreen.PointAt);
             // The body between kits: a click hurries it, as A does (plan 30)

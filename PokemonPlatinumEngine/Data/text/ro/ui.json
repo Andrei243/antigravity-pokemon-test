@@ -2218,7 +2218,9 @@
   "bookOfTales": {
     "title": "Cartea Basmelor",
     "empty": "Încă nu e scris niciun basm în Carte.",
-    "when": "Când e spus"
+    "when": "Când e spus",
+    "wakes": "Cine se trezește la el",
+    "unseen": "???"
   },
   "journal": {
     "title": "JURNAL",
@@ -6748,7 +6750,8 @@
       "maxGuardHit": "O lovitură sună în Max Guard",
       "giantFall": "Un uriaș cade",
       "terastallize": "Un Pokémon se Terastalizează",
-      "teraStellar": "O Terastalizare Stelară"
+      "teraStellar": "O Terastalizare Stelară",
+      "taleWake": "Un Pokémon se trezește la basm"
     }
   },
   "boxTools": {

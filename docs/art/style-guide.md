@@ -1646,6 +1646,31 @@ The later games' changes of shape and their strongest moves, as the rules of pla
 - **With the scene off** (plan 08 · P1): none of these plays; the sound does, and a Pokémon's shape changes as the line appears.
 - **Sounds** (*docs/sound-effects.md*, "Battles"): `mega_evolve`, `primal_reversion`, `ultra_burst`, `z_power` and `z_move_<type>`, one to a type (a species' own Z-Move is heard as its type's). They are set pieces of up to 2 s, longer than a move's `use_` sound (`SoundTests` allows them 2 s by name).
 
+### A tale told on the field, and a Tale Form waking (plan 46 · CP12)
+
+While a tale is told (the screen's tale, `BattleAnimator.Tale`, set by the log's `TaleTold`, `TaleAnswered` and `TaleEnded` as their lines are read, never by the rules) the stage takes the tale's sky (above, "A tale's sky") and the field takes **the tale's look** (`Graphics/TaleFx.cs`, GPU-free): a thing low on the sky north of the stage, outdoors only, and motes over the field in the box the overview takes in (x −13 to 7, y 0.3 to 4.5, z −6 to 18), both at the sky's strength (`TaleStrength`, in over 0.6 s, gone at once as the tale ends). State of the tale told, so it shows with the Battle Scene off too. Everything is our own; every piece sits in the scene (depth-tested) and is matter, alpha-blended, with only a glow of light added where it is light itself; none stands taller than a mote on the arc of a rim that faces the camera, and the whole look is under `TaleFx.Cap` (30) at every age. A tale that brings a weather (the Solomonar's rain, Baba Dochia's hail) keeps its motes few, since the weather draws already. The sky's thing stands at (−6, 11, −46), rising over the far trees; the motes are drawn at 1.5 times the sizes the table names (`TaleFx.MoteScale`), since the field is seen from far off.
+
+| Tale | On the sky | Over the field |
+|---|---|---|
+| The Zmeu | a held sun, a gold disc 14 across `255,196,96` in a corona `255,150,60` at 0.5 | 18 embers `255,130,40` rising and fading, 0.18 to 0.3 across |
+| The Vârcolac | the eclipse: a dark moon 12 across `34,26,60` inside a pale rim `224,214,255` | 14 dark wisps `60,40,96` drifting low, 0.6 across |
+| The Solomonar | two storm clouds `64,72,98` turning slowly | 6 dark drops of mist `90,104,140` |
+| Baba Dochia | two pale clouds `214,226,242` | 8 snowflakes `236,244,255` falling slowly |
+| The Ielele | a pale moon 9 across `226,220,255` | 14 lights `206,168,255` dancing in a ring round the field's middle, 4 notes `236,214,255` rising |
+| The Miorița | the evening star, a star `255,236,180` | 12 star candles `255,226,150` hanging and swaying, 4 notes |
+| Muma Pădurii | none | 12 leaves `70,96,40` and `110,82,46` falling, 8 foxfire lights `150,255,150` low |
+| Făt-Frumos | a low dawn sun `255,236,190` | 16 gold glints `255,226,140` turning |
+| The Uriași | none | 14 specks of dust `150,128,100`, 4 pebbles `120,104,84` drifting |
+| The Spiriduș | none | 18 hearth sparks `255,150,60` swirling up |
+| The Sânziene | a midsummer sun `250,226,110` | 14 yellow petals `255,220,70` falling, 6 fireflies `230,255,140` |
+| The Draco | none | 10 war-red streamers `186,52,44` blowing west to east, 0.06 *wide*, and 6 embers |
+
+**A Tale Form waking** (`CueKind.Tale`, 1.5 s, `BattleAnimator.TaleWakeTime`), on the line "X woke to the tale of Y!" (`TaleFormChanged` with `Woke`; going back has no cue, its shape taken at once as the line appears), in the tale's colours (the sky's colour lifted halfway to white as its light, the sky's colour as its body; `TaleFx.ColoursOf`):
+- *The telling* (0 to 0.75 s): three ribbons of the tale's light (a body at 0.7, a core added) wind up round the body on a helix 0.8 *w* out to 1.1 *h*, as a page of the Book turning about it, and eight of the tale's own motes (its embers, wisps, leaves, petals…) circle and rise with them; a ring of the tale's colour lies round the feet.
+- *The body*: the shader's flash casts it in the tale's light (from 0.25 s, whole by 0.65 s, held to 0.85 s, gone by 1.25 s). **Its shape changes inside the light**, 0.75 s in (`TaleWakeSwapTime`), as a Mega's does.
+- *The waking* (0.75 s): a ring facing the lens grows to 1.4 *h* in the tale's colour, twelve of its motes are thrown out, and the Book's mark (an open book of two pages, `Leaf` shapes turned to a spine, 0.36 *h* across over the head at 1.15 *h*) stands for 0.5 s and fades; no screen flash.
+- Everything is gone by 1.5 s, under `MoveFx.MaxQuads`. Sound `tale_wake`. With the Battle Scene off the form is taken at once and no cue plays.
+
 ### Dynamax, Max Moves and Terastallization (plan 25 · Y15)
 
 Plan 06 · R22's and R23's events (`Dynamaxed`, `DynamaxEnded`, `MaxMoveUsed` on a Max Move's own `MoveShown`, `Terastallized`) given looks of their own. Terastallization has no session of its own in this plan (R23 left its look to plan 25): it is done here, beside Dynamax. **Every look and beat is our own**, as Y14's are, and the same rules hold: pure functions of the cue's age and seed (`MoveFx.Giants.cs`, `MoveFx.MaxMoves.cs`), under `MoveFx.MaxQuads` (124) at every age, no screen flash over 0.35 or longer than a third of a second, no shake over 0.5, what circles a body split at its middle, nothing that stands over a Pokémon (a sign, an orb, a fist, a crown, a wreath) higher than 1.3 *h* above its feet, where only small things thrown out or falling out of the sky pass (*h* is the body as it stands, giant or not).

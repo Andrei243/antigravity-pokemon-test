@@ -24,7 +24,25 @@ public partial class GameEngine
     private void OpenBookOfTales()
     {
         flow.State = GameState.BookOfTales;
-        flow.BookOfTalesScreen.Open(TalesLearned());
+        flow.BookOfTalesScreen.Open(TalesLearned(), TaleWakers());
+    }
+
+    /// <summary>
+    /// Who wakes to each tale (plan 46 · CP12): the species each binds, by the name the Pokédex shows once seen and null
+    /// before, so the Book tells no more than the Pokédex does.
+    /// </summary>
+    internal IReadOnlyDictionary<string, IReadOnlyList<string?>> TaleWakers()
+    {
+        var wakers = new Dictionary<string, IReadOnlyList<string?>>();
+        foreach (var tale in TaleTable.Default.All)
+        {
+            var who = tale.Forms.Select(f => PokemonDatabase.Get(f.Species))
+                .Where(s => s != null)
+                .Select(s => flow.Pokedex.IsSeen(s!.DexNumber) ? s.DisplayName : null)
+                .ToList();
+            if (who.Count > 0) wakers[tale.Id] = who;
+        }
+        return wakers;
     }
 
     private void UpdateBookOfTales(float dt)
