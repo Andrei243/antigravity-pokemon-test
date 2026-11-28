@@ -1118,6 +1118,47 @@
     "cleared": "SĂRIT!",
     "leaned": "ÎNCLINAT!",
     "swung": "LARG!",
+    "link": {
+      "start": "Joacă",
+      "unplayed": "ÎNCĂ NEJUCAT",
+      "pays": "BOABE DE LA SCORUL {score}",
+      "berriesWon": "BOABE",
+      "prize": {
+        "few": "Câteva boabe",
+        "more": "O porție bună de boabe",
+        "most": "Un coș plin cu cele mai bune"
+      },
+      "rope": {
+        "name": "SĂRITUL COARDEI",
+        "howTo": "Apasă butonul ca să sari coarda când îți ajunge la picioare. Ai o singură săritură la o învârtire, așa că nu sări prea devreme. Coarda se iuțește, iar o greșeală a oricui oprește jocul. Când toți patru sar la țanc deodată, învârtirea aduce mult mai multe puncte.",
+        "turns": "ÎNVÂRTIRI SĂRITE: {n}",
+        "together": "TOȚI DEODATĂ!",
+        "oops": "VAI!",
+        "jumps": "SĂRITE",
+        "inTime": "LA ȚANC",
+        "yourRun": "Învârtiri sărite: {turns}   Cel mai lung șir deodată: {row}   Scor: {score}"
+      },
+      "berries": {
+        "name": "CURSA BOABELOR",
+        "howTo": "Boabele cad pe trei coloane. Apasă stânga sau dreapta ca să ridici un cap lateral și sus ori butonul pentru cel din mijloc, chiar când o boabă ajunge jos. Boabele aurii valorează mai mult. Una stricată îți amețește Dodrio, iar o ciugulitură în gol îl face să se oprească puțin.",
+        "own": "ALERGI CU PROPRIUL TĂU DODRIO",
+        "lent": "DE LA TEJGHEA PRIMEȘTI UN DODRIO CU ÎMPRUMUT",
+        "caught": "PRINSE",
+        "rotten": "STRICATE"
+      }
+    },
+    "room": {
+      "joyful": "SALA DE JOCURI VESELE",
+      "mossdeep": "SALA DE JOCURI DIN MOSSDEEP"
+    },
+    "player": {
+      "dot": "DOT",
+      "finn": "FINN",
+      "bea": "BEA",
+      "practiser": "PIPPA",
+      "marlo": "MARLO",
+      "tess": "TESS"
+    },
     "course": {
       "hauoli": "Hau'oli Beach"
     },

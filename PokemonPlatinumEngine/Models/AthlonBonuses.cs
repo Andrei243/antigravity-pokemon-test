@@ -70,6 +70,10 @@ public static class AthlonBonuses
         Rides.TrickSurf ts => (ts.Riders[team].Falls <= 2 && ts.Riders[team].Landed > 0, ts.Riders[team].BestCombo >= 4),
         // The riding race (plan 42 · PS8), also never offered by the dome: home without a stumble, and home first
         Rides.RidingRace rr => (rr.Racers[team].Finished && rr.Racers[team].Stumbles == 0, rr.Racers[team].Finished && rr.Ranking[0] == team),
+        // The link rooms' games (plan 42 · PS9), never offered by the dome: no miss of one's own and twenty jumps in the
+        // middle of the window; no rotten berry caught, and fifty-six ripe or golden
+        LinkRooms.RopeSkip j => (!j.Jumpers[team].Missed && j.Jumpers[team].Cleared > 0, j.Jumpers[team].Sweet >= 20),
+        LinkRooms.BerryRace b => (b.Peckers[team].Rotten == 0 && b.Peckers[team].Ripe > 0, b.Peckers[team].Ripe + b.Peckers[team].Golden >= 56),
         _ => (false, false)
     };
 }

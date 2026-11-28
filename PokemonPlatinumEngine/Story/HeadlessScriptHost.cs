@@ -85,6 +85,10 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     public int RidePlace { get; set; } = 1;
     /// <summary>The species that would carry the player in a riding race (null for none), and what a race's screen ends with is <see cref="RidePlace"/> and <see cref="RideScore"/>.</summary>
     public string? RaceMount { get; set; } = "Rhyhorn";
+
+    /// <summary>Who skips in a link room (plan 42 · PS9), and the turns a run of the skipping game came to.</summary>
+    public string? RopeJumper { get; set; } = "Pikachu";
+    public int RopeTurns { get; set; } = 20;
     public int RideScore { get; set; } = 6000;
     public GiftFacts GiftFacts { get; set; } = new();
 
@@ -1056,6 +1060,8 @@ public sealed partial class HeadlessScriptHost : IScriptHost
             else if (RidePlace > 0 && Rides != null && (counter ?? "").StartsWith(Models.Rides.RaceTracks.Prefix, StringComparison.Ordinal)
                 && Models.Rides.RaceTracks.Get((counter ?? "").Substring(Models.Rides.RaceTracks.Prefix.Length)) is { } raceTrack)
                 Frontier.GivePoints(Rides.RecordRace(raceTrack, RideScore, RidePlace).Paid);
+            else if (RidePlace > 0 && Rides != null && Models.LinkRooms.LinkGames.TryRead(counter ?? "", out var linkGame, out _))
+                Rides.RecordLink(linkGame, RideScore, 1, RopeTurns);
         }
         if (screen == ScriptScreen.StageShow)
         {

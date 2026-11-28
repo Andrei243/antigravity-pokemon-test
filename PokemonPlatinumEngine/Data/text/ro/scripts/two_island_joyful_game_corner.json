@@ -163,6 +163,50 @@
       ]
     }
   ],
+  "JumpBoard": [
+    {
+      "en": [
+        "The skipping game. The most turns jumped in one run: {number}."
+      ],
+      "text": [
+        "Săritul coardei. Cele mai multe învârtiri sărite într-un joc: {number}."
+      ]
+    },
+    {
+      "en": [
+        "The best score: {number} points."
+      ],
+      "text": [
+        "Cel mai bun scor: {number} puncte."
+      ]
+    },
+    {
+      "en": [
+        "The records of the skipping game. Nothing has been written up yet."
+      ],
+      "text": [
+        "Recordurile la săritul coardei. Încă nu s-a scris nimic."
+      ]
+    }
+  ],
+  "BerryBoard": [
+    {
+      "en": [
+        "The berry race. The best score: {number} points."
+      ],
+      "text": [
+        "Cursa boabelor. Cel mai bun scor: {number} puncte."
+      ]
+    },
+    {
+      "en": [
+        "The records of the berry race. Nothing has been written up yet."
+      ],
+      "text": [
+        "Recordurile cursei boabelor. Încă nu s-a scris nimic."
+      ]
+    }
+  ],
   "Lostelle": [
     {
       "en": [
@@ -204,6 +248,108 @@
       ],
       "text": [
         "Totuși, proprietarul ține locul impecabil. E un tată bun și o gazdă bună."
+      ]
+    },
+    {
+      "en": [
+        "So Dot, Finn and Bea fill in for anyone who fancies a game. One's with a skipping rope, one's a race for berries."
+      ],
+      "text": [
+        "Așa că Dot, Finn și Bea joacă alături de oricine are chef. Un joc e cu coarda, celălalt e o cursă după boabe."
+      ]
+    },
+    {
+      "en": [
+        "Which game would you like?",
+        "Skipping game",
+        "Berry race",
+        "No thanks"
+      ],
+      "text": [
+        "Ce joc ai vrea?",
+        "Săritul coardei",
+        "Cursa boabelor",
+        "Nu, mersi"
+      ]
+    },
+    {
+      "en": [
+        "Any time you like. The rope and the basket aren't going anywhere."
+      ],
+      "text": [
+        "Oricând vrei. Coarda și coșul nu pleacă nicăieri."
+      ]
+    },
+    {
+      "en": [
+        "What a run! I haven't seen that rope go so fast in ages. Take the best I've got."
+      ],
+      "text": [
+        "Ce joc! De mult n-am văzut coarda mergând așa de repede. Ia ce am mai bun."
+      ]
+    },
+    {
+      "en": [
+        "That was a fine long run! You've earned these."
+      ],
+      "text": [
+        "A fost un joc lung și frumos! Le meriți."
+      ]
+    },
+    {
+      "en": [
+        "Nice jumping! Here's a little something from the counter."
+      ],
+      "text": [
+        "Frumos sărit! Poftim ceva mic de la tejghea."
+      ]
+    },
+    {
+      "en": [
+        "A short run this time. That rope gets quick! Have another go whenever you like."
+      ],
+      "text": [
+        "De data asta jocul a fost scurt. Coarda se iuțește tare! Mai încearcă oricând."
+      ]
+    },
+    {
+      "en": [
+        "What a harvest! Take the best of the basket."
+      ],
+      "text": [
+        "Ce recoltă! Ia tot ce e mai bun din coș."
+      ]
+    },
+    {
+      "en": [
+        "That Dodrio's heads were busy! You've earned these."
+      ],
+      "text": [
+        "Capetele acelui Dodrio n-au stat deloc! Le meriți."
+      ]
+    },
+    {
+      "en": [
+        "A tidy little haul! Here, take some home."
+      ],
+      "text": [
+        "O pradă frumușică! Poftim, ia câteva acasă."
+      ]
+    },
+    {
+      "en": [
+        "Not many berries in the basket this time. Have another go whenever you like."
+      ],
+      "text": [
+        "De data asta nu s-au strâns multe boabe în coș. Mai încearcă oricând."
+      ]
+    },
+    {
+      "en": [
+        "You'll need a Pokémon that's fit to jump. Come back when one of yours is rested!"
+      ],
+      "text": [
+        "Îți trebuie un Pokémon în stare să sară. Revino când unul dintre ai tăi e odihnit!"
       ]
     }
   ]

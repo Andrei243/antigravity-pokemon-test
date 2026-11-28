@@ -29397,16 +29397,33 @@ way -
 === mossdeep_city_game_corner_1f.Attendant
 from Guide at 9,4 of MossdeepCity_GameCorner_1F
 way 0
-  Guide> The record boards on the wall show the best scores at the games downstairs. They're all blank so far.
-  Guide> Downstairs is where friends play together with their Pokémon. Would you like to take a look?
+  Guide> The record boards on the wall show the best scores at our two games: a skipping rope and a race for berries.
+  Guide> Pippa, Marlo and Tess will play along with anyone who likes.
+  Guide> What would you like to do?
+  Guide> A short run this time. That rope gets quick! Come and try again.
+  ? What would you like to do? = Skipping game
+  * open Ride
+way 3, from answer 1
+  Guide> Come back any time. There's always room on the board for a better score!
+  ? What would you like to do? = No thanks
+way 2, from answer 1
   Guide> This way, then. Mind the stairs!
-  ? Downstairs is where friends play together with their Pokémon. Would you like to take a look? = Yes
+  ? What would you like to do? = Look downstairs
   * fade out
   * warp MossdeepCity_GameCorner_B1F 3 2
   * fade in
 way 1, from answer 1
-  Guide> Come back any time. Maybe one day someone will set a score worth writing up!
-  ? Downstairs is where friends play together with their Pokémon. Would you like to take a look? = No
+  Guide> A light basket this time. Come and try again.
+  ? What would you like to do? = Berry race
+  * open Ride
+=== mossdeep_city_game_corner_1f.BerryBoard
+from the tile read at 0,1 of MossdeepCity_GameCorner_1F
+way -
+  > The records of the berry race. Nothing has been written up yet.
+=== mossdeep_city_game_corner_1f.JumpBoard
+from the tile read at 1,1 of MossdeepCity_GameCorner_1F
+way -
+  > The records of the skipping game. Nothing has been written up yet.
 === mossdeep_city_gym.BackToTheDoor
 from the trigger at 21,6 of MossdeepCity_Gym
 way -
@@ -40755,15 +40772,35 @@ way 1, from answer 1
 from Sailor at 8,6 of TwoIsland_Harbor
 way -
   Sailor> The Seagallop sails only for holders of a pass, I'm afraid.
+=== two_island_joyful_game_corner.BerryBoard
+from the tile read at 0,1 of TwoIsland_JoyfulGameCorner
+way -
+  > The records of the berry race. Nothing has been written up yet.
 === two_island_joyful_game_corner.Daddy
 from Lostelle's Daddy at 5,5 of TwoIsland_JoyfulGameCorner
 way -
   Lostelle's Daddy> Please, find Lostelle! She must be somewhere in Berry Forest on Three Island.
 === two_island_joyful_game_corner.InfoMan
 from Man at 4,2 of TwoIsland_JoyfulGameCorner
-way -
+way 0
   Man> This game corner's games are played by friends together, over a link. Nobody's linking up these days, though.
   Man> Still, the owner keeps the place spotless. He's a good father, and a good host.
+  Man> So Dot, Finn and Bea fill in for anyone who fancies a game. One's with a skipping rope, one's a race for berries.
+  Man> Which game would you like?
+  Man> A short run this time. That rope gets quick! Have another go whenever you like.
+  ? Which game would you like? = Skipping game
+  * open Ride
+way 2, from answer 1
+  Man> Any time you like. The rope and the basket aren't going anywhere.
+  ? Which game would you like? = No thanks
+way 1, from answer 1
+  Man> Not many berries in the basket this time. Have another go whenever you like.
+  ? Which game would you like? = Berry race
+  * open Ride
+=== two_island_joyful_game_corner.JumpBoard
+from the tile read at 1,1 of TwoIsland_JoyfulGameCorner
+way -
+  > The records of the skipping game. Nothing has been written up yet.
 === two_island_joyful_game_corner.Lostelle
 from Lostelle at 6,5 of TwoIsland_JoyfulGameCorner
 way -

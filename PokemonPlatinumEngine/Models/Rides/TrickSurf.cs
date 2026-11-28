@@ -405,6 +405,9 @@ public sealed class RideRecords
     /// <summary>What the last run recorded paid (not saved): the script's <c>{number}</c> after <c>ride surf</c>.</summary>
     public int LastPaid { get; private set; }
 
+    /// <summary>The last recorded run's score (not saved): the script's <c>{number}</c> after a link room's game.</summary>
+    public int LastScore { get; private set; }
+
     public int BestOf(string course) => best.TryGetValue(course, out int b) ? b : 0;
     public int RunsOf(string course) => runs.TryGetValue(course, out int n) ? n : 0;
 
@@ -419,6 +422,16 @@ public sealed class RideRecords
     public RideResult RecordRace(RaceTrack track, int score, int place) =>
         RecordRun(RaceTracks.KeyOf(track), score, place, track.PayFor(place));
 
+    /// <summary>
+    /// A link room's game ended (plan 42 · PS9): its score kept under the game's key whichever the room, and of the
+    /// skipping game the most turns cleared in one run. No Battle Points are paid: the room's script hands over berries.
+    /// </summary>
+    public RideResult RecordLink(LinkRooms.LinkGame game, int score, int place, int turns = 0)
+    {
+        if (game == LinkRooms.LinkGame.Rope && turns > BestOf(LinkRooms.LinkGames.TurnsKey)) best[LinkRooms.LinkGames.TurnsKey] = turns;
+        return RecordRun(LinkRooms.LinkGames.KeyOf(game), score, place, 0);
+    }
+
     private RideResult RecordRun(string key, int score, int place, int paid)
     {
         runs[key] = RunsOf(key) + 1;
@@ -426,6 +439,7 @@ public sealed class RideRecords
         if (newRecord) best[key] = score;
         PointsWon += paid;
         LastPaid = paid;
+        LastScore = score;
         return new RideResult(place, score, paid, newRecord);
     }
 

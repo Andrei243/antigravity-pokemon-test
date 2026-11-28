@@ -980,6 +980,13 @@ public class ScriptTests
           ride raceruns "blossom"
           ride racebest "blossom"
           ride race "blossom"
+          ride rope "joyful"
+          ride berries "mossdeep"
+          ride ropebest
+          ride ropeturns
+          ride roperuns
+          ride berrybest
+          ride berryruns
           studio shoot "emptySeat"
           studio open "gildedHour"
           studio stars "emptySeat"

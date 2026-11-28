@@ -5805,6 +5805,47 @@
     "cleared": "CLEARED!",
     "leaned": "LEANED!",
     "swung": "WIDE!",
+    "link": {
+      "start": "Play",
+      "unplayed": "NOT PLAYED YET",
+      "pays": "BERRIES FROM A SCORE OF {score}",
+      "berriesWon": "BERRIES",
+      "prize": {
+        "few": "A few berries",
+        "more": "A good share of berries",
+        "most": "A basketful of the best"
+      },
+      "rope": {
+        "name": "THE SKIPPING GAME",
+        "howTo": "Press the button to jump the rope as it comes round to your feet. You get one jump a turn, so don't jump too soon. The rope quickens, and one miss by anyone ends the run. When all four jump just in time together, the turn scores far more.",
+        "turns": "TURNS JUMPED: {n}",
+        "together": "ALL TOGETHER!",
+        "oops": "OOPS!",
+        "jumps": "TURNS CLEARED",
+        "inTime": "IN TIME",
+        "yourRun": "Turns jumped: {turns}   Best run all together: {row}   Score: {score}"
+      },
+      "berries": {
+        "name": "THE BERRY RACE",
+        "howTo": "Berries fall in three columns. Press left or right to raise a side head, and up or the button for the middle one, just as a berry lands. Golden berries are worth more. A rotten one leaves your Dodrio stunned, and a peck at nothing makes it pause.",
+        "own": "YOUR OWN DODRIO RUNS THIS RACE",
+        "lent": "THE COUNTER LENDS YOU A DODRIO",
+        "caught": "CAUGHT",
+        "rotten": "ROTTEN"
+      }
+    },
+    "room": {
+      "joyful": "JOYFUL GAME CORNER",
+      "mossdeep": "MOSSDEEP GAME CORNER"
+    },
+    "player": {
+      "dot": "DOT",
+      "finn": "FINN",
+      "bea": "BEA",
+      "practiser": "PIPPA",
+      "marlo": "MARLO",
+      "tess": "TESS"
+    },
     "course": {
       "hauoli": "Hau'oli Beach"
     },

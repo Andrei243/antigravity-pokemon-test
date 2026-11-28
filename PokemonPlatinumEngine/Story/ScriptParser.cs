@@ -673,6 +673,16 @@ public static class ScriptParser
                     if (Models.Rides.RaceTracks.Get(track) == null) throw r.Error($"'{track}' is no track of race-tracks.json");
                     return new Instruction { Op = Op.Ride, Line = line, Name = raceWord, Other = track };
                 }
+                // ...and of the link rooms' games (plan 42 · PS9): `ride rope "joyful"`, `ride berries "mossdeep"`, and their bests
+                if (r.PeekWord("rope") || r.PeekWord("berries"))
+                {
+                    string gameWord = r.OneOf("rope", "berries");
+                    string linkRoom = r.Text("a link room's id");
+                    if (Models.LinkRooms.LinkGames.Room(linkRoom) == null) throw r.Error($"'{linkRoom}' is no link room");
+                    return new Instruction { Op = Op.Ride, Line = line, Name = gameWord, Other = linkRoom };
+                }
+                if (r.PeekWord("ropebest") || r.PeekWord("ropeturns") || r.PeekWord("roperuns") || r.PeekWord("berrybest") || r.PeekWord("berryruns"))
+                    return new Instruction { Op = Op.Ride, Line = line, Name = r.OneOf("ropebest", "ropeturns", "roperuns", "berrybest", "berryruns") };
                 if (r.PeekWord("surf") || r.PeekWord("runs") || r.PeekWord("best"))
                 {
                     string rideWord = r.OneOf("surf", "runs", "best");

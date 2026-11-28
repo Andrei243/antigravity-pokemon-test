@@ -1,4 +1,5 @@
 using PokemonPlatinumEngine.Graphics;
+using PokemonPlatinumEngine.Models.LinkRooms;
 using PokemonPlatinumEngine.Models.Rides;
 
 namespace PokemonPlatinumEngine.Core;
@@ -13,9 +14,32 @@ public partial class GameEngine
     /// <summary>The first Pokémon of the team that would carry the player in a riding race (plan 42 · PS8): able and of a riding size.</summary>
     internal Models.Pokemon? RaceMountNow() => flow.Party.Members.FirstOrDefault(Models.Rides.RidingRace.CanCarry);
 
-    /// <summary>Opens a course of trick surfing, or a riding race told as <c>race:&lt;track&gt;</c>: nothing where the table has none.</summary>
+    /// <summary>The Pokémon of the team that would skip in a link room (plan 42 · PS9): the first that is no Egg and able.</summary>
+    internal Models.Pokemon? RopeJumperNow() => flow.Party.Members.FirstOrDefault(p => !p.IsEgg && !p.IsFainted);
+
+    // A link room's game: the team's first able Pokémon skips; the team's own Dodrio races, or the counter's
+    private void OpenLinkGame(LinkGame game, LinkRoom room)
+    {
+        var jumper = RopeJumperNow();
+        var dodrio = flow.Party.Members.FirstOrDefault(p => !p.IsEgg && !p.IsFainted && p.Species.Name == LinkGames.Racer);
+        var mine = game == LinkGame.Rope
+            ? jumper == null ? null : new Models.Athlete(jumper.Species.Name, Models.AthleteStats.Of(jumper))
+            : dodrio != null ? new Models.Athlete(LinkGames.Racer, Models.AthleteStats.Of(dodrio)) : LinkGames.CounterDodrio();
+        if (mine == null) return;
+        if (!IsHeadless)
+            foreach (var team in LinkGames.Teams(game, room, mine)) PokemonSprites.Request(team.Athletes[0].Species);
+        flow.RideScreen.OpenLink(game, room, mine, flow.Rides, Settings.TimingAssist, Dice.New(), game == LinkGame.Berries && dodrio != null);
+        flow.State = GameState.Ride;
+    }
+
+    /// <summary>Opens a course of trick surfing, a riding race told as <c>race:&lt;track&gt;</c>, or a link room's game: nothing where the table has none.</summary>
     internal void OpenRide(string courseId)
     {
+        if (LinkGames.TryRead(courseId, out var linkGame, out var linkRoom))
+        {
+            OpenLinkGame(linkGame, linkRoom);
+            return;
+        }
         if (courseId.StartsWith(RaceTracks.Prefix, System.StringComparison.Ordinal))
         {
             var track = RaceTracks.Get(courseId.Substring(RaceTracks.Prefix.Length));
