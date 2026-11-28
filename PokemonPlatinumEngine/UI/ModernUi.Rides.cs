@@ -34,6 +34,11 @@ internal static partial class ModernUi
     {
         Backdrop(sw, sh);
         float rise = (1f - UiMotion.EaseOut(screen.Appear)) * 60f;
+        if (screen.Link != null && screen.Phase != RidePhase.Points)
+        {
+            DrawLinkRoom(sw, sh, screen, rise);
+            return;
+        }
         bool race = screen.Track != null;
         switch (screen.Phase)
         {
@@ -56,6 +61,8 @@ internal static partial class ModernUi
     {
         if (team.IsPlayer) return PlayerIdentity.Name;
         string name = team.Name;
+        // The link rooms' players (plan 42 · PS9) are named under rides.player
+        if (Models.LinkRooms.LinkGames.Rooms.Any(r => r.Players.Any(p => p.Name == name))) return Text.Of($"rides.player.{name}");
         // The stable's riders (plan 42 · PS8) are named under rides.rider, the surf club's under rides.club
         if (RaceTracks.All.Any(t => t.Riders.Any(r => r.Name == name))) return Text.Of($"rides.rider.{name}");
         return Text.Of($"rides.club.{name}");
@@ -314,6 +321,11 @@ internal static partial class ModernUi
 
     private static void RidePoints(int sw, int sh, RideScreen screen, float rise)
     {
+        if (screen.Link != null)
+        {
+            LinkPrize(sw, sh, screen, rise);
+            return;
+        }
         ScreenTitle(Text.Of("rides.title"));
         Hints(sw - Margin, 44, Hint("shared.keys.z", "shared.hints.close"));
         var card = new Rectangle(sw / 2f - 450, sh / 2f - 210 + rise, 900, 420);

@@ -58,7 +58,7 @@ Counted again on 2026-11-22 from every plan's status list (the count of 2026-11-
 | 39 · Crafting | CR1–CR8 (CR8 optional, built) | — | to move to finished/ |
 | 40 · Gifts and completion | GE1–GE11 (GE10 optional, built) | — | to move to finished/ |
 | 41 · The whole journey | EG1–EG9 | — | to move to finished/ |
-| 42 · Pastimes | PS1–PS8 | PS9, PS10 (wanted since 2026-11-22) | PS10's café after 43 · LF9 |
+| 42 · Pastimes | PS1–PS9 | PS10 (wanted since 2026-11-22) | PS10's café after 43 · LF9 |
 | 43 · The player's life | LF1, LF3–LF7, LF9 (its shots, looks and tunes' approval owed) | LF2, LF8, LF10 (all wanted since 2026-11-22) | |
 | 44 · Side modes | SD1–SD9 | SD10 (wanted since 2026-11-22) | |
 | 46 · Carpathia | CP1, CP2, CP2b, CP3, CP9 (2026-11-28; the Romanian names and categories wait for the user's review), CP10, CP11, CP15; the story's outline and chapters (answered 2026-11-22); CP12's engine side | CP6's batches 7 and 9 and CP8's batch 14 (the 25 regional forms): CP4, CP5 and CP7 merged 2026-11-23 (209 of 249 species sculpted in C#; Blender's versions are plan 48's, the user's from the week of 2026-11-23), CP12's sculpts (two sessions), CP13, CP14, CP16, CP17, CP18–CP27 with CP25b | the region track after Paldea (item 9) |

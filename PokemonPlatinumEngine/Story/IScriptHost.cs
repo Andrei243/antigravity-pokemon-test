@@ -133,6 +133,14 @@ public interface IScriptHost
     string? RaceMount => null;
 
     /// <summary>
+    /// The species of the Pokémon of the team that would skip in a link room (plan 42 · PS9, <c>ride rope</c>): the first
+    /// that is no Egg and able; null where there is none or the host has no link rooms. The link rooms' screen is
+    /// <see cref="ScriptScreen.Ride"/> with the counter <c>link:&lt;game&gt;:&lt;room&gt;</c>; <see cref="Answer"/> is 0 backed out
+    /// of, 1 with no prize and 2 to 4 for the first to the third prize of berries, which the script hands over.
+    /// </summary>
+    string? RopeJumper => null;
+
+    /// <summary>
     /// The film studio's records (plan 42 · PS4, <c>studio</c>): each film's takes and best, the studio's rank; null for a
     /// host that has none, where nothing can be shot.
     /// </summary>

@@ -7,6 +7,8 @@ What changes from one release to the next, for players. Every session's close-ou
 - Crossing between a region of small, round-headed people (Sinnoh to Unova) and one of grown people (Kalos, Alola, Galar, Paldea), by ship or by Fly, now plays a short scene: you stand on a lit stage in your own clothes, turn white, and change into your grown body, or back again, with the region's name under you. A or B hurries it; it also ends by itself.
 - Click to walk: in Kalos, Alola and every region you move freely in, a click on the ground walks you there, round whatever is in the way, with a ring marking where you are going. Any key or the stick stops it.
 
+- The game corners on Two Island and in Mossdeep City now have two games to play, with three players beside you: a skipping game, where your Pokémon jumps a rope that gets quicker and quicker and the score soars when all four jump in time, and a berry race, where a Dodrio catches falling berries with its three heads (your own, or one lent at the counter) and has to leave the rotten ones. A good game wins berries, and the record boards on the walls now show your best.
+
 - In a battle between two players, a Pokémon that used Transform (or came in with Imposter), Mimic or Sketch now shows its new moves in the menu, and the PP shown keeps up. Before, the menu kept the old moves and the battle could get stuck.
 
 - The four winter masks are now seen on the Pokémon that wears one in battle: the bear's fur and round ears, the goat's red carved face with its horns and ribbons, the horse's long white face and black mane, and the stag's branched antlers hung with beads, fitted to every kind of body and moving with its head.

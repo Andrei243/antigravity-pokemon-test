@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 160 | 160 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1814 | 1751 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14296 | 13709 | 587 | 17 | 36 |
+| Scripts (`script:`) | 14318 | 13731 | 587 | 17 | 36 |
 | People of the world (`world:`) | 8102 | 8063 | 39 | 4 | 0 |
-| **All** | 24512 | 23820 | 692 | 22 | 36 |
+| **All** | 24534 | 23842 | 692 | 22 | 36 |
 
 ## Not voiced, by decision
 
@@ -22,11 +22,11 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | What | Lines |
 |---|---|
 | a Pokémon's cry | 260 |
-| a question's answers | 1246 |
-| a sign | 1789 |
+| a question's answers | 1253 |
+| a sign | 1785 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 330 |
-| the game's own voice (text) | 2448 |
+| the game's own voice (text) | 2458 |
 
 ## The cast
 
@@ -53,7 +53,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:attendant (any)` | 352 | 15 |
 | `look:scientist (any)` | 329 | 13 |
 | `look:nurse (any)` | 297 | 2 |
-| `look:gym_guide (any)` | 268 | 1 |
+| `look:gym_guide (any)` | 278 | 1 |
 | `looker` | 248 | 1 |
 | `class:ace_trainer (any)` | 210 | 0 |
 | `class:hiker (any)` | 202 | 0 |
@@ -61,11 +61,11 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `cynthia` | 179 | 1 |
 | `class:fisherman (any)` | 178 | 0 |
 | `look:old_man (any)` | 173 | 4 |
+| `look:man (any)` | 164 | 9 |
 | `class:youngster (any)` | 162 | 0 |
 | `mom` | 159 | 4 |
 | `rowan` | 156 | 6 |
 | `class:lass (any)` | 154 | 0 |
-| `look:man (any)` | 152 | 9 |
 | `class:picnicker (any)` | 140 | 0 |
 | `look:woman (any)` | 138 | 14 |
 | `class:black_belt (any)` | 132 | 0 |

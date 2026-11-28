@@ -1,21 +1,23 @@
 {
   // Mossdeep City's game corner (plan 21 · H12, part i; its basement since part n): in Emerald a room of the link games
-  // Pokémon Jump and Dodrio Berry Picking, played with friends' consoles downstairs. With no link to play over, the
-  // records on the wall are bare; a guide of ours in the hall shows the player down to the basement, where a girl of ours
-  // practises on her own (mossdeep_city_game_corner_1f.txt)
+  // Pokémon Jump and Dodrio Berry Picking, played with friends' consoles downstairs. With no link to play over, a guide
+  // of ours in the hall offers both with three players of ours (plan 42 · PS9) and shows the player down to the
+  // basement, where one of them practises; the records on the wall tell the bests (mossdeep_city_game_corner_1f.txt)
   "area": "mossdeep_city_game_corner_1f",
   "bgmTrack": "hoenn/rustboro",
   "people": {
-    "expert_m": { "name": "Old Man", "dialog": [ "Downstairs, trainers play games with their Pokémon together: jumping rope, picking berries...", "But it takes friends with their own games to play. Nobody has come by to play in a long while." ] },
-    "man_4": { "name": "Man", "dialog": [ "The record boards on the wall show the best scores at the games downstairs.", "They're all blank. Maybe one day someone will set a score worth writing up!" ] }
+    "expert_m": { "name": "Old Man", "dialog": [ "Downstairs, trainers play games with their Pokémon together: jumping rope, picking berries...", "It was meant for friends with games of their own. These days the guide finds you partners instead." ] },
+    "man_4": { "name": "Man", "dialog": [ "The record boards on the wall show the best scores at the games downstairs.", "Set a good one and it goes up for everyone to see!" ] }
   },
   // The guide of ours in the hall who shows the player down (mossdeep_city_game_corner_1f.txt)
   "npcs": [
     { "id": "game_corner_guide", "name": "Guide", "npcType": "gentleman", "x": 9, "y": 4, "facing": "Down", "script": "Attendant" }
   ],
+  "read": {
+    "MossdeepCity_GameCorner_1F_EventScript_DodrioBerryPickingRecords": "BerryBoard",
+    "MossdeepCity_GameCorner_1F_EventScript_PokemonJumpRecords": "JumpBoard"
+  },
   "signs": {
-    "MossdeepCity_GameCorner_1F_EventScript_DodrioBerryPickingRecords": "Dodrio Berry Picking: the best scores. Nothing has been written up yet.",
-    "MossdeepCity_GameCorner_1F_EventScript_PokemonJumpRecords": "Pokémon Jump: the best scores. Nothing has been written up yet.",
     "RS_MysteryEventsHouse_EventScript_Door": "The door appears to be locked."
   }
 }
