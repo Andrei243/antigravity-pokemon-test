@@ -125,6 +125,8 @@ Source: [CP18-first-town-plan.svg](CP18-first-town-plan.svg). It is 240 m by 180
 
 ## (d) Questions for the user
 
+**Answered 2026-11-28**: the user approved the map ("it looks good") and took every recommendation below, the names of (b) with the capital as Voioasa among them.
+
 Each has a recommendation; CP18 goes ahead on it unless the user says otherwise.
 
 1. **Is the first town the home village**, with Doina's lab in Ochișoara next? *Recommended*: yes.
