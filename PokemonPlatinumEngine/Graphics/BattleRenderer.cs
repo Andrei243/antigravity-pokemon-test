@@ -1327,6 +1327,8 @@ public sealed class BattleRenderer
         }
         // An alpha's eyes are held fierce while it stands in battle (plan 10 · F10; style guide, the eyes' order, 5)
         PokemonRenderer.Draw(context, model, pose, root, pass, fierce: v.Shown.IsAlpha);
+        // A winter mask on its face (plan 46 · CP14), under the same flash and in the same pass, on this frame's pose
+        if (v.Shown.WornMask is { } mask) WinterMaskModels.Draw(context, model, mask, root, pass);
         if (pass == CharacterPass.Color) context.Shaders.SetFlash(default, 0f);
     }
 
