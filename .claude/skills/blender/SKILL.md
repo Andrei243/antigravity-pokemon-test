@@ -1082,6 +1082,46 @@ Eighty-five more, twenty-four of them on skeletons the game generates by rule.
   line, `on_ell`, a ring tube, a ribbon that tapers and curls, a draped cloth, a fern or lobed leaf outline, a
   coiled-shell sweep, plates laid over a surface with rivets, crack paint, a decal mirrored with its outline.
 
+## What Carpathia's third wave taught (2026-11-28)
+
+The last eighty-five, sixteen of them on generated skeletons; eight were sent back.
+
+- **The game's cell is centred on the model's origin.** A group that stands to one side is cut though its span
+  passes: for a model that is not centred, hold twice the farthest reach from the origin (at the camera's angle)
+  to 0.9 of the square.
+- **A group of figures** (three dancers, three fairies): a tight ring centred on the origin, turned so the front
+  three-quarter camera sees every face and none stands behind another; each figure's hair and cloth its own, never
+  bridging to a neighbour; each on its own bone though off its joint (measure the clips' turns first).
+- **Nothing over the head that is not the head**: a ribbon of song or a wisp set above the crown sets the height
+  and shrinks the figure in its cell.
+- **The picture's largest part must be the build's largest**: a firebird whose wings were its smallest part read
+  as a dog on stilts. Wings raised in a V with long layered feathers, legs tucked, the body tilted.
+- **A hunched figure carries its height in the hump and the head**, on short thick legs; built tall on long legs it
+  is an ape.
+- **What reads as the wrong thing, more**: two rings side by side on a hood's back are a face; a pale ball in a
+  dark ring on a hump is a third eye; gowns as plain white columns are curtains; a crescent held in the jaws and
+  seen edge-on is a tusk (turn its face to the front camera).
+- **Eyes a level camera cannot see**: the game's camera stands about ten degrees up, so eyes on a floor below a
+  rim (a well's mouth) are hidden; raise them on a mound that slopes toward the camera. Eyes set just under a
+  flaring lip are cut by it.
+- **Decals and patches**: one cast from inside another fused part (a pane facing a second lantern) stretches into
+  a long bar, and one cast behind a hanging arm lands on the arm, with nothing printed; cast each from its outer
+  side or use paint there. A patch's background shows as a pale disc where it covers paint: keep patches off
+  painted bands or outline them tightly. `paint(on=["ball"])` also paints every part whose name starts with it.
+- **Fused and loose**: a fused strap over a fused trunk vanishes unless it stands past the outermost mass by more
+  than a voxel; a fused tube's end cap pokes up through a loose lip as a dome (end the tube short); a loose pane
+  on a rounded box sinks near its ends; a ring `lathe` needs its first profile point repeated to close; a ring
+  helper built about the origin puts a second lantern's rims in the first one's place.
+- **A large cloak or fleece** can be two builds: the face, hood and horns at a fine voxel with the eyes on them,
+  the cloak at a coarse one.
+- **Smaller traps**: a `polygon` outline for a crescent whose middle lies outside it floods the face (use a colour
+  function); `bpy.data.images.load` needs an absolute path; a helper that takes a centre and offsets is easy to
+  offset twice (a rim floating before the face).
+- **Asked of the kit again**: the board check with the true span in the `KIT:` line (now with the reach from the
+  origin), a ribbon or plume along a spline, a twisted cord, a spiral scroll, a conical tile roof, stone courses
+  round a drum, a flame tongue, a fold-flat feather wing, a decal that ignores the parts in front of it, glow on
+  paint.
+
 ## Not tried yet
 
 Record each here as verified or as failing, with what was run: moving or scaling a part by its bone's vertex group;
