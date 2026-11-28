@@ -1,0 +1,31 @@
+{
+  // Route 10 (plan 33 · wave 119; docs/mechanics/rulings.md, "Route 10"): three rows of the mass between Circhester's
+  // and Route 9's floor and Wyndon, a wall of it left standing on the south so the route is come to by the train alone.
+  // The train from Hammerlocke stops at the route's station in the south-east; the way runs west along the foot of the
+  // wall, turns north up the west side and east again to Wyndon's south gate, round a high snowfield in the middle
+  // that is never walked. Snow everywhere, rocks and drifts in it. Our own route at about half the original's
+  // distances; read after wyndon.json (its name sorts after)
+  "brushes": [
+    { "kind": "plateau", "name": "the mass between Circhester and Wyndon", "polygon": [[-160, -1632], [160, -1632], [160, -1536], [-160, -1536]], "height": 40, "falloff": 0 },
+    { "kind": "plateau", "name": "Route 10's way", "polygon": [[152, -1546], [-150, -1546], [-150, -1626], [-60, -1626], [-60, -1600], [-118, -1600], [-118, -1572], [152, -1572]], "height": 26, "falloff": 3 },
+    // The high snowfield inside the bend stands a little lower than the mass, so the route reads as a valley
+    { "kind": "plateau", "name": "the snowfield inside Route 10's bend", "polygon": [[-114, -1576], [156, -1576], [156, -1630], [-56, -1630], [-56, -1596], [-114, -1596]], "height": 34, "falloff": 4 },
+    // Wyndon's south gate, through the mass from the route's north end into the city
+    { "kind": "plateau", "name": "Wyndon's south gate onto Route 10", "polygon": [[-100, -1646], [-84, -1646], [-84, -1620], [-100, -1620]], "height": 26, "falloff": 1 },
+    // Drifts and rocks along the way, each a step off the path
+    { "kind": "dome", "name": "a drift by the station", "at": [96, -1564], "radius": 5, "rise": 1.6 },
+    { "kind": "dome", "name": "a drift on the long stretch", "at": [20, -1552], "radius": 6, "rise": 1.8 },
+    { "kind": "dome", "name": "a drift on the long stretch, west", "at": [-60, -1566], "radius": 5, "rise": 1.5 },
+    { "kind": "dome", "name": "a rock at the bend", "at": [-140, -1590], "radius": 4, "rise": 3 },
+    { "kind": "dome", "name": "a drift before the gate", "at": [-120, -1618], "radius": 4, "rise": 1.4 }
+  ],
+  "paint": [
+    // The station's platform is swept stone; the rocks at the bend are bare
+    { "cover": "Rock", "polygon": [[118, -1566], [152, -1566], [152, -1546], [118, -1546]] },
+    { "cover": "Rock", "at": [-140, -1590], "radius": 3, "minY": 27.2 },
+    // Snow on what lies level, the way and its drifts, the snowfield's top and the mass's; the walls between keep their rock
+    { "cover": "Snow", "polygon": [[-160, -1632], [160, -1632], [160, -1536], [-160, -1536]], "maxY": 28.4 },
+    { "cover": "Snow", "polygon": [[-160, -1632], [160, -1632], [160, -1536], [-160, -1536]], "minY": 33.6, "maxY": 34.4 },
+    { "cover": "Snow", "polygon": [[-160, -1632], [160, -1632], [160, -1536], [-160, -1536]], "minY": 39.6 }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  // The Giant's Mirror (plan 33 · wave 119): the Wild Area's northern half at its south-east, a floor of bare stone ringed
+  // by standing stones round a sheet of still water a hand deep, which the sky stands in like a looking glass; the
+  // giant of the Wild Area's tales is said to have looked into it. Come to from the Stony Wilderness. Its weather is the
+  // calendar's column of the same name. Our own place at about half the original's distances. Scripts:
+  // Data/scripts/wild_area_giants_mirror.txt
+  "markers": [
+    { "name": "giants_mirror", "at": [-74, 26.3, -1046], "yaw": 0 }
+  ],
+  "triggers": [
+    // Its Max Raid den (plan 33 · GL3), south of the standing stones
+    { "name": "den_mirror_1", "cylinder": { "at": [-74, -990], "radius": 1.5, "bottom": 22, "top": 56 }, "script": "DenMirror1" }
+  ],
+  "zones": [
+    {
+      "name": "giants_mirror",
+      "polygon": [[-96, -1064], [-52, -1064], [-52, -970], [-96, -970]],
+      "minY": 18, "maxY": 34,
+      "slots": [
+        { "species": "Ferroseed", "minLevel": 27, "maxLevel": 29, "weight": 20 },
+        { "species": "Machop", "minLevel": 26, "maxLevel": 28, "weight": 15 },
+        { "species": "Machoke", "minLevel": 28, "maxLevel": 30, "weight": 8 },
+        { "species": "Trubbish", "minLevel": 26, "maxLevel": 28, "weight": 12 },
+        { "species": "Natu", "minLevel": 26, "maxLevel": 28, "weight": 12 },
+        { "species": "Elgyem", "minLevel": 27, "maxLevel": 29, "weight": 10 },
+        { "species": "Skorupi", "minLevel": 27, "maxLevel": 29, "weight": 10 },
+        { "species": "Munna", "minLevel": 26, "maxLevel": 28, "weight": 10, "time": "Night" },
+        { "species": "Rufflet", "minLevel": 27, "maxLevel": 29, "weight": 8, "weather": ["Clear", "Cloudy"] },
+        { "species": "Vullaby", "minLevel": 27, "maxLevel": 29, "weight": 8, "weather": ["Clear", "Cloudy"] },
+        // The strong one, among the standing stones
+        { "species": "Ferrothorn", "minLevel": 40, "maxLevel": 42, "weight": 2 }
+      ],
+      "rustle": [
+        { "species": "Stufful", "minLevel": 26, "maxLevel": 28, "weight": 20 },
+        { "species": "Togedemaru", "minLevel": 27, "maxLevel": 29, "weight": 10, "weather": ["Thunderstorm"] }
+      ],
+      "density": 3, "cap": 5
+    }
+  ],
+  "people": [
+    {
+      "name": "giants_mirror_old_man", "at": [-60, 26.3, -1050], "yaw": 270, "look": "old_man", "displayName": "Old Man",
+      "lines": ["On a still day the Mirror holds the whole sky. My grandfather swore he once saw the giant looking back out of it."]
+    }
+  ]
+}

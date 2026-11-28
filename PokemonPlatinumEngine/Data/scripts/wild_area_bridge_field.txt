@@ -1,0 +1,9 @@
+# Bridge Field (plan 33 · wave 119), the Wild Area's northern half at its south-west, on the open world's engine: its
+# places are Data/world3d/galar/places/wild_area_bridge_field.json. Its Max Raid den (Data/world/galar/dens.json's
+# bridge_1). Our own lines.
+
+
+script DenBridge1
+  raid den "bridge_1"
+  call GalarDen
+  end

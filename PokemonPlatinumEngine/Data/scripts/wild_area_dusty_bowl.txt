@@ -1,0 +1,9 @@
+# The Dusty Bowl (plan 33 · GL5, its second session), the Wild Area's northern half at its west end, on the open world's
+# engine: its places are Data/world3d/galar/places/wild_area_dusty_bowl.json. Its Max Raid den since wave 119
+# (Data/world/galar/dens.json's dusty_1). Our own lines.
+
+
+script DenDusty1
+  raid den "dusty_1"
+  call GalarDen
+  end

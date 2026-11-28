@@ -1,0 +1,21 @@
+# Route 10 (plan 33 · wave 119), the snowfields between Circhester and Wyndon, on the open world's engine: its places are
+# Data/world3d/galar/places/galar_route_10.json. The train from Hammerlocke stops at the route's station, the line past it
+# snowed under, and the challenger walks on to Wyndon's south gate (docs/mechanics/rulings.md, "Route 10"). The lines
+# are our own.
+
+
+# The station's staff: the line ahead and the train back south
+script StationStaff
+  speaker "Station Staff"
+  if var VAR_GALAR_STORY >= 37 goto Back
+  say "End of the line, I'm afraid. The snow's buried the track between here and Wyndon, same as every year."
+  say "Follow the way west along the wall and round to the north. Wyndon's south gate is at the far end."
+label Back
+  say "Trains run south from here to Hammerlocke."
+  ask "Take the train to Hammerlocke?"
+  if no goto Later
+  warpto "Galar" hammerlocke_station
+  end
+label Later
+  say "Mind the drifts out there."
+  end

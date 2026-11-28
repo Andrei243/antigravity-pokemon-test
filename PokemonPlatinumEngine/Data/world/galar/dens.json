@@ -43,6 +43,20 @@
       { "species": "Dottler", "stars": 1, "weight": 25 }, { "species": "Klink", "stars": 1, "weight": 25 },
       { "species": "Pancham", "stars": 2, "weight": 20 }, { "species": "Klang", "stars": 3, "weight": 10 },
       { "species": "Pangoro", "stars": 4, "weight": 6 }, { "species": "Klinklang", "stars": 5, "weight": 4 } ] },
+    // The northern half's dens (plan 33 · wave 119): the Dusty Bowl's, Bridge Field's and the Giant's Mirror's, a band of
+    // stars above the south's as the badges they ask for allow
+    { "id": "dusty_1", "area": "wild_area_dusty_bowl", "rows": [
+      { "species": "Hippopotas", "stars": 2, "weight": 25 }, { "species": "Drilbur", "stars": 2, "weight": 25 },
+      { "species": "Gurdurr", "stars": 3, "weight": 20 }, { "species": "Hippowdon", "stars": 4, "weight": 12 },
+      { "species": "Excadrill", "stars": 4, "weight": 10 }, { "species": "Conkeldurr", "stars": 5, "weight": 8 } ] },
+    { "id": "bridge_1", "area": "wild_area_bridge_field", "rows": [
+      { "species": "Cherubi", "stars": 2, "weight": 25 }, { "species": "Combee", "stars": 2, "weight": 25 },
+      { "species": "Roselia", "stars": 3, "weight": 20 }, { "species": "Cherrim", "stars": 3, "weight": 12 },
+      { "species": "Vespiquen", "stars": 4, "weight": 10 }, { "species": "Roserade", "stars": 5, "weight": 8 } ] },
+    { "id": "mirror_1", "area": "wild_area_giants_mirror", "rows": [
+      { "species": "Ferroseed", "stars": 2, "weight": 25 }, { "species": "Elgyem", "stars": 2, "weight": 25 },
+      { "species": "Machoke", "stars": 3, "weight": 20 }, { "species": "Beheeyem", "stars": 4, "weight": 12 },
+      { "species": "Ferrothorn", "stars": 4, "weight": 10 }, { "species": "Machamp", "stars": 5, "weight": 8 } ] },
     // The Mega Max den (plan 33 · GL7, part b; plan 06 · R20c's question 14): by the Lake of Outrage, open once Galar's
     // Hall of Fame is set. Its boss holds its Mega Stone, Mega Evolves as the den's light makes its stone react and grows
     // into its Mega Dynamax form (CoreSetup.MegaMaxDen). Five stars, at the post-game's levels. Every form here has an

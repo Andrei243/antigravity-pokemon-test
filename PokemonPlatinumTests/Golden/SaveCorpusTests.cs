@@ -199,9 +199,14 @@ public class SaveCorpusTests
             string height = save.PlayerHeight is { } h ? $" at height {h:0.##}" : "";
             text.Append($"wakes on {spot.Map} {spot.X},{spot.Y} facing {spot.Facing}, {save.Travel}{height}" +
                 (save.Safari is { } safari ? $", a Safari Game with {safari.Balls} balls and {safari.Steps} steps left" : "") + "\n");
-            // A save made in an open map (plan 32 · OW1) keeps its place there beside the grid's; no open map is the game's
-            // yet, so it wakes on the grid's place above
-            if (save.OpenPlace is { } open) text.Append($"stood in the open map {open.ToPlace()}, which no region has: it wakes on its grid place\n");
+            // A save made in an open map (plan 32 · OW1) keeps its place there beside the grid's, and wakes there where the
+            // game has that map (on today's land: SaveData.OpenPlaceToday, Galar's Wyndon moved north for Route 10), and on
+            // its grid place above where it hasn't
+            if (save.OpenPlaceToday() is { } open)
+                text.Append($"stood in the open map {open.ToPlace()}" + (open.Z != save.OpenPlace!.Z ? $" (saved at z {save.OpenPlace.Z} mm, before the land moved)" : "") +
+                    (PokemonPlatinumEngine.OpenWorld.OpenRegions.IsOpenMap(open.Map)
+                        ? $", in {PokemonPlatinumEngine.OpenWorld.OpenRegions.Shared(open.Map)?.AreaAt(open.ToPlace().Pos)?.Key ?? "no area"}\n"
+                        : ", which no region has: it wakes on its grid place\n"));
             foreach (var (where, saved) in Owned(save))
             {
                 var p = saved.ToPokemon();

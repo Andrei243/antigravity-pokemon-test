@@ -8,7 +8,7 @@
   // reached by the train from Wedgehurst Station and smaller than the plan's scale (docs/mechanics/rulings.md, "The Wild
   // Area"): eight parts of one open stretch of downs and lakes, each with its weather of the day from calendar.json
   "region": "Galar",
-  "chunks": [-5, -51, 4, 1],
+  "chunks": [-5, -54, 4, 1],
   "baseHeight": 0.4,
   "cover": { "shore": 0.6 },
   "areas": [
@@ -53,14 +53,23 @@
     { "key": "wild_area_stony_wilderness", "name": "Stony Wilderness", "polygon": [[-100, -1056], [-40, -1056], [-40, -1154], [-100, -1154]], "music": "galar/wild_area" },
     { "key": "wild_area_giants_cap", "name": "Giant's Cap", "polygon": [[60, -1056], [100, -1056], [100, -1154], [60, -1154]], "music": "galar/wild_area" },
     { "key": "wild_area_lake_of_outrage", "name": "Lake of Outrage", "polygon": [[100, -1056], [160, -1056], [160, -1154], [100, -1154]], "music": "galar/wild_area" },
+    // Plan 33 · wave 119: the last two parts of the northern half, in the mass west of Route 5 and south of the Dusty
+    // Bowl and the Stony Wilderness (each with a column of calendar.json)
+    { "key": "wild_area_bridge_field", "name": "Bridge Field", "polygon": [[-160, -960], [-100, -960], [-100, -1056], [-160, -1056]], "music": "galar/wild_area" },
+    { "key": "wild_area_giants_mirror", "name": "Giant's Mirror", "polygon": [[-100, -960], [-40, -960], [-40, -1056], [-100, -1056]], "music": "galar/wild_area" },
     { "key": "galar_route_7", "name": "Route 7", "polygon": [[104, -1154], [160, -1154], [160, -1282], [104, -1282]], "music": "galar/route1" },
     { "key": "galar_route_8", "name": "Route 8", "polygon": [[104, -1282], [160, -1282], [160, -1408], [104, -1408]], "music": "galar/route1" },
     { "key": "circhester", "name": "Circhester", "polygon": [[40, -1408], [160, -1408], [160, -1536], [40, -1536]], "music": "galar/wedgehurst" },
     { "key": "galar_route_9", "name": "Route 9", "polygon": [[-100, -1408], [40, -1408], [40, -1536], [-100, -1536]], "music": "galar/route1" },
     { "key": "spikemuth", "name": "Spikemuth", "polygon": [[-160, -1408], [-100, -1408], [-100, -1536], [-160, -1536]], "music": "galar/wedgehurst", "light": "night" },
-    // Plan 33 · GL6: Wyndon, three rows north behind the mass, come to by train from Hammerlocke; under the Darkest Day's
-    // light while its flag is set (Spikemuth, above, is held in the night whatever the hour: style guide, "Open world")
-    { "key": "wyndon", "name": "Wyndon", "polygon": [[-160, -1536], [160, -1536], [160, -1632], [-160, -1632]], "music": "galar/wedgehurst", "light": "darkestDay", "lightWhile": "FLAG_GALAR_DARKEST_DAY" }
+    // Plan 33 · wave 119: Route 10, three rows north of Circhester behind the mass, snowing whatever the calendar says:
+    // the train from Hammerlocke stops at its station in the south-east, and the way winds west and north through the
+    // snowfields to Wyndon's south gate
+    { "key": "galar_route_10", "name": "Route 10", "polygon": [[-160, -1536], [160, -1536], [160, -1632], [-160, -1632]], "music": "galar/route1", "weather": "Snow" },
+    // Plan 33 · GL6: Wyndon, beyond Route 10 since wave 119 (it stood three rows nearer before: SaveData.GalarRoute10
+    // moves a save made there), under the Darkest Day's light while its flag is set (Spikemuth, above, is held in the
+    // night whatever the hour: style guide, "Open world")
+    { "key": "wyndon", "name": "Wyndon", "polygon": [[-160, -1632], [160, -1632], [160, -1728], [-160, -1728]], "music": "galar/wedgehurst", "light": "darkestDay", "lightWhile": "FLAG_GALAR_DARKEST_DAY" }
   ],
   "maps": [
     { "name": "Galar", "areas": ["postwick", "slumbering_weald", "galar_route_1", "wedgehurst", "galar_route_2",
@@ -69,6 +78,7 @@
       "motostoke", "galar_route_3", "galar_route_4", "turffield", "galar_route_5", "hulbury",
       "wild_area_hammerlocke_hills", "hammerlocke", "galar_route_6", "stow_on_side", "ballonlea",
       "wild_area_dusty_bowl", "wild_area_stony_wilderness", "wild_area_giants_cap", "wild_area_lake_of_outrage",
-      "galar_route_7", "galar_route_8", "circhester", "galar_route_9", "spikemuth", "wyndon"] }
+      "wild_area_bridge_field", "wild_area_giants_mirror",
+      "galar_route_7", "galar_route_8", "circhester", "galar_route_9", "spikemuth", "galar_route_10", "wyndon"] }
   ]
 }

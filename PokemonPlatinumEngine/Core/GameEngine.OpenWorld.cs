@@ -187,7 +187,8 @@ public partial class GameEngine
         openAreaKey = null;
         // A raid and a Let's Go are never saved (plan 34 · PD5)
         ForgetTheLetsGo();
-        if (save.OpenPlace is not { } saved) return;
+        // Where it stood on today's land (a save made in Wyndon before Route 10 moved the city north: SaveData.GalarRoute10)
+        if (save.OpenPlaceToday() is not { } saved) return;
         var place = saved.ToPlace();
         if (OpenMapNamed(place.Map) is { } map)
         {
