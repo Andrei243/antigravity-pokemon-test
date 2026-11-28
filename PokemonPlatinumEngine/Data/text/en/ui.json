@@ -6584,6 +6584,18 @@
       "help": "Keeps these choices and goes on to the title screen. This page won't be shown again."
     }
   },
+  "bike": {
+    "refused": {
+      "NotHere": "There's nowhere to ride the bike here.",
+      "OnTheGrid": "There's no room to ride here.",
+      "NoBike": "You have no bike to ride.",
+      "Scripted": "Not now.",
+      "Company": "Not with company.",
+      "NotOnTheGround": "Find your feet first.",
+      "Mounted": "Get down first."
+    },
+    "onTheWater": "The bike takes to the water!"
+  },
   "mount": {
     "refused": {
       "NotHere": "There's nothing to ride here.",

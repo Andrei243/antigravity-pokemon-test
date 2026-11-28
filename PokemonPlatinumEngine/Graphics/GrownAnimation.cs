@@ -41,6 +41,20 @@ internal static class GrownAnimation
     /// <summary>Where a grown sitter's seat is, in model units before the rig's scale.</summary>
     public static float SeatOf(Skeleton sk) => SeatShare * LegsOf(sk).HipY;
 
+    /// <summary>The middle of a Bicycle rider's crank (<see cref="Ride"/>'s), in model units from the feet before the rig's scale.</summary>
+    public static Vector3 BicycleCrankOf(Skeleton sk)
+    {
+        var legs = LegsOf(sk);
+        return new Vector3(0, legs.HipY - 0.12f * legs.Length - 0.62f * legs.Length, sk[HumanBones.ThighL].Joint.Z + 0.2f * legs.Length);
+    }
+
+    /// <summary>Where a Bicycle rider's saddle top is (under the hip joints, lowered as <see cref="Ride"/> lowers them), in model units from the feet.</summary>
+    public static Vector3 BicycleSeatOf(Skeleton sk)
+    {
+        var legs = LegsOf(sk);
+        return new Vector3(0, legs.HipY - 0.12f * legs.Length - 0.07f * legs.Size, sk[HumanBones.ThighL].Joint.Z - 0.03f * legs.Size);
+    }
+
     [ThreadStatic] private static SkeletonPose? gaitScratch, emoteScratch;
 
     /// <summary>Where each foot's ankle should be in model space, and how far each foot is pitched against the ground (positive lifts the heel).</summary>

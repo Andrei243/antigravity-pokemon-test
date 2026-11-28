@@ -6644,6 +6644,18 @@
       "help": "Păstrează aceste alegeri și trece la ecranul de titlu. Pagina aceasta nu va mai apărea."
     }
   },
+  "bike": {
+    "refused": {
+      "NotHere": "Aici nu ai pe unde merge cu bicicleta.",
+      "OnTheGrid": "Aici nu e loc de mers cu bicicleta.",
+      "NoBike": "Nu ai nicio bicicletă.",
+      "Scripted": "Nu acum.",
+      "Company": "Nu când ești însoțit.",
+      "NotOnTheGround": "Mai întâi pune picioarele pe pământ.",
+      "Mounted": "Mai întâi coboară."
+    },
+    "onTheWater": "Bicicleta pornește pe apă!"
+  },
   "mount": {
     "refused": {
       "NotHere": "Aici nu ai pe ce călări.",

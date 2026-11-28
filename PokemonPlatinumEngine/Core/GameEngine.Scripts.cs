@@ -613,6 +613,21 @@ public partial class GameEngine
             AudioManager.PlaySound("error");
             return;
         }
+        // In an open map the Bicycle is the Rotom Bike where the movement lists it (rulings, "The Rotom Bike"), and the
+        // grid player's Bicycle never rides the open world
+        if (item.FieldUse == "Bicycle" && flow.Open != null)
+        {
+            if (MovementHere.Offers(Data.RegionMode.RotomBike)) ToggleBike();
+            else ShowNotification(Text.Of("bike.refused.NotHere"));
+            return;
+        }
+        // In a grid place of a region whose bike is the Rotom Bike (its rooms, mines and the Tangle): no riding there
+        if (item.FieldUse == "Bicycle" && Here.Movement.Offers(Data.RegionMode.RotomBike))
+        {
+            ShowNotification(Text.Of("bike.refused.OnTheGrid"));
+            AudioManager.PlaySound("error");
+            return;
+        }
         if (item.FieldUse == "Bicycle")
         {
             var check = BicycleRules.Check(flow.Map, x, y, flow.Player.Mode, flow.Story.Has(BicycleRules.OnCyclingRoadFlag) || flow.Story.Has(BicycleRules.ForcedInGateFlag));

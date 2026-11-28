@@ -27,6 +27,9 @@ partial class Harness
         if (galar == null) { Console.WriteLine("!! no open map called Galar"); return; }
         // GL7, part c: the Mega Max den's raid, played through the game by the stick
         if (Environment.GetEnvironmentVariable("GALAR_FROM") == "den") { GalarDenRaid(galar); return; }
+        // The Rotom Bike (rulings, "The Rotom Bike"), and the places of GL1 to GL4 the mode owed
+        if (Environment.GetEnvironmentVariable("GALAR_FROM") == "bike") { GalarBike(galar); return; }
+        if (Environment.GetEnvironmentVariable("GALAR_FROM") == "south") { GalarSouth(galar); return; }
         foreach (var (shot, marker) in new[]
         {
             ("ga70_hammerlocke", "hammerlocke_south_gate"),

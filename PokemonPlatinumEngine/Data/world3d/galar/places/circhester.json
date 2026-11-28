@@ -30,7 +30,7 @@
   ],
   "solids": [
     { "name": "Circhester Stadium", "min": [84, 25.4, -1526], "max": [124, 38, -1494], "building": { "kind": "hall", "town": "galar", "sign": "CIRCHESTER STADIUM" } },
-    { "name": "Circhester's Pokémon Center", "min": [56, 25.4, -1440], "max": [70, 32, -1426], "building": { "kind": "pokemonCenter", "town": "galar" } },
+    { "name": "Circhester's Pokémon Center", "min": [56, 25.4, -1440], "max": [70, 32, -1426], "building": { "kind": "pokemonCenter", "town": "galar", "faces": "up" } },
     { "name": "the hotel on the high street", "min": [124, 25.4, -1474], "max": [148, 34, -1456], "building": { "kind": "hotel", "town": "galar", "sign": "HOTEL" } },
     { "name": "a house by the pass", "min": [140, 25.4, -1448], "max": [152, 33, -1434], "building": { "kind": "house", "town": "galar", "storeys": 2 } },
     { "name": "a house on the high street, west", "min": [44, 25.4, -1488], "max": [60, 33, -1472], "building": { "kind": "house", "town": "galar", "storeys": 3 } },

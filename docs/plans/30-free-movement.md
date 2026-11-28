@@ -575,3 +575,7 @@ Built where the plan moved it: **on plan 32's open world, as plan 34 · PD2 re-e
 - **The grown wave** had the elbow over the shoulder and the arm almost straight, the mitten edge-on: now the upper arm a little over the shoulder's line, the forearm upright, the hand turned palm to the front (`GrownAnimation`, the style guide's "The emotes"); `fw44_emotes` front and side.
 - **The scene** turns the new body 0.3 radians off the eye from the reveal on, under the white (`KitCrossingScreen.NewYaw`), so the grown figure isn't read flat from dead in front.
 - Not done: the Teen build's proportions are unchanged (the trouser looks of `fw40_dressed` read right); the Blender files' builds (`people_grown.py`, `assets/characters`) have no shorts' leg yet, so a game that reads them still draws painted shorts there; the hoodie's hem over the hips is a little ragged.
+
+## The `RotomBike` mode built (2026-11-28, plan 33's wave 118)
+
+Galar's mode has its engine on the open world (rulings, "The Rotom Bike"; plan 33, "The Rotom Bike and the owed shots"): the Bicycle item ridden by the Mount key or the bag (`OpenWorld/BikeRules.cs`, `OpenBody.Cycling`, `Core/GameEngine.Bike.cs`), faster than a run, over deep water only once Route 9's kit is fitted (the swim the bike's alone where the mode is listed: `OpenPlayer.SwimOnTheBikeOnly`), off at a fade or a script, saved. Its look is the style guide's "Open world", "The Rotom Bike". The table's "plan 23's `Float` grant" is plan 32's `MovementGrants.Swim`, given by the kit.

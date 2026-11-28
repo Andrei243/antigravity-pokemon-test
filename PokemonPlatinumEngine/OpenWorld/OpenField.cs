@@ -52,10 +52,19 @@ public sealed class OpenPlayer
     /// </summary>
     public MovementGrants RideGrants { get; set; }
 
+    /// <summary>
+    /// Whether the field's swim is the Rotom Bike's alone (plan 33, Galar; rulings, "The Rotom Bike"): set by the engine
+    /// every frame where the movement in force lists <c>RotomBike</c>. Then a body on foot steps with no swim, so it stops
+    /// at the water's edge (one already in the water swims out as ever), and the bike crosses. The field's own
+    /// <see cref="OpenField.Grants"/> keep the swim, which is what a way is found by.
+    /// </summary>
+    public bool SwimOnTheBikeOnly { get; set; }
+
     /// <summary>A tick of the field: the capsule stepped on the map's ground by the stick.</summary>
     public void Step(OpenMap map, OpenInput input, MovementGrants grants)
     {
         Before = Body.Pos;
+        if (SwimOnTheBikeOnly && !Body.Cycling) grants &= ~MovementGrants.Swim;
         Body.Step(map.Ground, input, Body.Mounted ? grants | RideGrants : grants);
     }
 }

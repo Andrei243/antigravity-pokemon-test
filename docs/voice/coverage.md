@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 160 | 160 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1815 | 1752 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14371 | 13782 | 589 | 17 | 36 |
+| Scripts (`script:`) | 14358 | 13769 | 589 | 17 | 36 |
 | People of the world (`world:`) | 8102 | 8063 | 39 | 4 | 0 |
-| **All** | 24588 | 23894 | 694 | 22 | 36 |
+| **All** | 24575 | 23881 | 694 | 22 | 36 |
 
 ## Not voiced, by decision
 
@@ -22,7 +22,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | What | Lines |
 |---|---|
 | a Pokémon's cry | 260 |
-| a question's answers | 1262 |
+| a question's answers | 1253 |
 | a sign | 1786 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 332 |
@@ -30,7 +30,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 
 ## The cast
 
-- Named characters: 1034 voices (426 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1033 voices (425 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 603 voices.
 - Archetypes in use: 247, with 746 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 429.
@@ -102,7 +102,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:girl (any)` | 75 | 0 |
 | `prof_kukui` | 73 | 1 |
 | `class:pokémon_ranger (any)` | 70 | 0 |
-| `hop` | 69 | 0 |
+| `hop` | 70 | 0 |
 | `prof_juniper` | 69 | 0 |
 | `stall_keeper` | 69 | 12 |
 | `class:backpacker (any)` | 68 | 0 |
@@ -127,10 +127,10 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `school_kid` | 54 | 0 |
 | `bill` | 53 | 0 |
 | `owner` | 53 | 5 |
-| `prof_laventon` | 53 | 2 |
 | `class:gentleman (any)` | 50 | 0 |
 | `class:young_couple (any)` | 50 | 0 |
 | `drayden` | 50 | 0 |
+| `prof_laventon` | 50 | 2 |
 | `clair` | 49 | 4 |
 | `depot_agent` | 49 | 3 |
 | `look:lockwork_agent_m (any)` | 49 | 0 |

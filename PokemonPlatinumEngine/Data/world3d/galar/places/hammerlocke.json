@@ -48,7 +48,7 @@
   "solids": [
     { "name": "Hammerlocke Stadium", "min": [40, 25.4, -1272], "max": [96, 40, -1240], "building": { "kind": "hall", "town": "galar", "sign": "HAMMERLOCKE STADIUM" } },
     { "name": "the vault", "min": [-30, 25.4, -1272], "max": [-8, 46, -1250], "building": { "kind": "tower", "town": "galar", "sign": "THE VAULT" } },
-    { "name": "Hammerlocke's Pokémon Center", "min": [20, 25.4, -1196], "max": [34, 32, -1182], "building": { "kind": "pokemonCenter", "town": "galar" } },
+    { "name": "Hammerlocke's Pokémon Center", "min": [20, 25.4, -1196], "max": [34, 32, -1182], "building": { "kind": "pokemonCenter", "town": "galar", "faces": "left" } },
     { "name": "a house by the west gate", "min": [-30, 25.4, -1200], "max": [-14, 33, -1186], "building": { "kind": "house", "town": "galar", "storeys": 3 } },
     { "name": "a house on the high street", "min": [46, 25.4, -1200], "max": [62, 33, -1186], "building": { "kind": "house", "town": "galar", "storeys": 3 } },
     { "name": "a shop on the high street", "min": [70, 25.4, -1212], "max": [90, 32, -1196], "building": { "kind": "shop", "town": "galar", "sign": "OUTFITTERS" } }

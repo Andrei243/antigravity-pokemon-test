@@ -26,6 +26,8 @@ Written by a translation session (plan 17 · N6); for the user's review. Each ro
 
 | File | Key | English | Romanian | Why unsure |
 |---|---|---|---|---|
+| `scripts/galar_route_5.json` | HopOnRoute5 7 | Oh! The League staff at the gate gave me a bike for you. Every challenger gets one. It's a lot quicker than running! | A, era să uit! Cei de la Ligă de la poartă mi-au dat o bicicletă pentru tine. Fiecare concurent primește una. E mult mai rapidă decât alergatul! | "A, era să uit" for "Oh!" is freer than the English; the Rotom Bike is "bicicletă", as the item is |
+| `ui.json` | bike.refused.*, bike.onTheWater | There's nowhere to ride the bike here. / The bike takes to the water! | Aici nu ai pe unde merge cu bicicleta. / Bicicleta pornește pe apă! | "pornește pe apă" for a bike that floats may read oddly |
 | `scripts/Hub_Keep.json` | Ghetsis 4 | Leave me. I am composing a very long complaint. | Lasă-mă. Compun o reclamație foarte lungă. | the joke is dry; register is formal on purpose |
 | `scripts/Hub_Keep.json` | Ismene 9 | They didn't disagree. | Nu au zis nu. | idiom |
 | `scripts/Hub_Arena.json` | Herald 20 | the Laurel Champion | Campionul Laurilor | a title of the game's own |
