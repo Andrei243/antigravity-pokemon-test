@@ -82,7 +82,7 @@ internal static partial class BuildingModels
         int eave = s.DeepEaves ? Eave * 2 : Eave;
 
         float half = depth / 2f;
-        var pitch = Pitch.For(half + eave, kit.VS, s.Steep ? SteepDeg : PitchDeg);
+        var pitch = Pitch.For(half + eave, kit.VS, s.PitchDegrees ?? (s.Steep ? SteepDeg : PitchDeg));
         float ridgeY = s.Roof == RoofShape.Gable ? h + pitch.Drop(half, kit.VS) : h - pitch.Drop(eave, kit.VS) + pitch.RiseRows;
         int gable = s.Roof == RoofShape.Gable ? (int)MathF.Ceiling(ridgeY - h) : 0;
 

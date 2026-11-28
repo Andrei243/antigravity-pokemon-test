@@ -328,12 +328,12 @@ internal static partial class BuildingArt
             // and needle spire, and the painted monastery's fresco under a steep shingle hip with its drum tower
             BuildingKind.Chapel when town == Architecture.Wooden => new BuildingStyle
             {
-                Wall = WallKind.DarkLog, Roof = RoofShape.Gable, Steep = true, DeepEaves = true, RoofColor = ShingleRoof, Window = WindowKind.Arched,
+                Wall = WallKind.DarkLog, Roof = RoofShape.Gable, Steep = true, PitchDegrees = 36f, DeepEaves = true, RoofColor = ShingleRoof, Storeys = 2, Window = WindowKind.Arched,
                 Accent = ShingleRoof, Gear = RoofGear.Needle
             },
             BuildingKind.Chapel when town == Architecture.Monastery => new BuildingStyle
             {
-                Wall = WallKind.Fresco, Roof = RoofShape.Hip, Steep = true, DeepEaves = true, RoofColor = ShingleRoof, Storeys = 2,
+                Wall = WallKind.Fresco, Roof = RoofShape.Hip, Steep = true, PitchDegrees = 30f, DeepEaves = true, RoofColor = ShingleRoof, Storeys = 2,
                 Window = WindowKind.None, Accent = Rgb(52, 92, 168), Gear = RoofGear.Drum
             },
             BuildingKind.Chapel => new BuildingStyle
