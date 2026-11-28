@@ -681,16 +681,19 @@ internal sealed class OpenRenderer
             var toEye = scene.Eye - (piece.Head + piece.Tail) * 0.5f;
             var side = Vector3.Cross(along, toEye);
             if (side.LengthSquared() < 1e-10f) continue;
-            side = Vector3.Normalize(side) * (piece.Width * 0.5f);
+            side = Vector3.Normalize(side);
+            // A tapering piece (a crystal's facet) is as wide at each end as it says
+            var head = side * (piece.Width * 0.5f);
+            var tail = side * (piece.WidthAtTail * 0.5f);
             var c = piece.Colour;
             // Additive: the alpha scales the colour, so a faint halo adds little
             float a = c.A / 255f;
             if (blend == BlendMode.Alpha) Rlgl.Color4ub(c.R, c.G, c.B, c.A);
             else Rlgl.Color4ub((byte)(c.R * a), (byte)(c.G * a), (byte)(c.B * a), 255);
-            Rlgl.Vertex3f(piece.Head.X - side.X, piece.Head.Y - side.Y, piece.Head.Z - side.Z);
-            Rlgl.Vertex3f(piece.Tail.X - side.X, piece.Tail.Y - side.Y, piece.Tail.Z - side.Z);
-            Rlgl.Vertex3f(piece.Tail.X + side.X, piece.Tail.Y + side.Y, piece.Tail.Z + side.Z);
-            Rlgl.Vertex3f(piece.Head.X + side.X, piece.Head.Y + side.Y, piece.Head.Z + side.Z);
+            Rlgl.Vertex3f(piece.Head.X - head.X, piece.Head.Y - head.Y, piece.Head.Z - head.Z);
+            Rlgl.Vertex3f(piece.Tail.X - tail.X, piece.Tail.Y - tail.Y, piece.Tail.Z - tail.Z);
+            Rlgl.Vertex3f(piece.Tail.X + tail.X, piece.Tail.Y + tail.Y, piece.Tail.Z + tail.Z);
+            Rlgl.Vertex3f(piece.Head.X + head.X, piece.Head.Y + head.Y, piece.Head.Z + head.Z);
         }
         Rlgl.End();
         Rlgl.DrawRenderBatchActive();

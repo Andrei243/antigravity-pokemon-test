@@ -6,8 +6,16 @@ using PokemonPlatinumEngine.Overworld;
 
 namespace PokemonPlatinumEngine.Graphics.OpenWorld;
 
-/// <summary>A piece of weather in the air: a streak or a flake from its head to its tail, its width and colour, in metres.</summary>
-internal readonly record struct WeatherPiece(Vector3 Head, Vector3 Tail, float Width, Color Colour);
+/// <summary>
+/// A piece of weather in the air: a streak or a flake from its head to its tail, its width and colour, in metres; a
+/// <paramref name="TailWidth"/> of nought or more makes it taper from its head's width to that at its tail (a Tera
+/// crystal's facets; the weather's pieces are of one width).
+/// </summary>
+internal readonly record struct WeatherPiece(Vector3 Head, Vector3 Tail, float Width, Color Colour, float TailWidth = -1f)
+{
+    /// <summary>How wide the piece is at its tail.</summary>
+    public float WidthAtTail => TailWidth >= 0f ? TailWidth : Width;
+}
 
 /// <summary>
 /// What falls or blows in the open world's air (plan 32 · OW8; style guide, "Open world", "Weather in the air"): pieces

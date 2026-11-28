@@ -102,6 +102,9 @@ internal sealed record BuildingStyle
     /// <summary>A pitched roof steeper than a house's.</summary>
     public bool Steep { get; init; }
 
+    /// <summary>A pitch of its own, in degrees, over <see cref="Steep"/>'s and a house's (w117: Carpathia's churches).</summary>
+    public float? PitchDegrees { get; init; }
+
     /// <summary>Eaves twice as deep as a house's.</summary>
     public bool DeepEaves { get; init; }
 

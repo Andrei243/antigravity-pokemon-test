@@ -812,13 +812,16 @@ internal static class GrownAnimation
         {
             case Emote.Wave:
             {
-                // The right hand above the shoulder, waving from the elbow
+                // The upper arm out a little over the shoulder's line, the forearm upright beside the head with the palm
+                // to the front, waving from the elbow (w117: the elbow over the shoulder and the arm almost straight read
+                // as bent the wrong way)
                 float wave = MathF.Sin(t * Tau * 2.2f);
                 pose.Rotation[HumanBones.UpperArmR] = Quaternion.Identity;
-                pose.Turn(HumanBones.UpperArmR, -0.25f, 0f, -1.0f);
+                pose.Turn(HumanBones.UpperArmR, -0.15f, 0f, -1.12f);
                 pose.Rotation[HumanBones.ForeArmR] = Quaternion.Identity;
-                pose.Turn(HumanBones.ForeArmR, -0.15f, 0f, -1.35f + 0.4f * wave);
-                pose.Turn(HumanBones.ClavicleR, 0f, 0f, -0.4f);
+                pose.Turn(HumanBones.ForeArmR, -0.1f, 0f, -1.62f + 0.32f * wave);
+                pose.Turn(HumanBones.HandR, 0f, -1.2f, 0f);
+                pose.Turn(HumanBones.ClavicleR, 0f, 0f, -0.15f);
                 pose.Turn(HumanBones.Head, 0f, -0.08f, 0.06f);
                 pose.Turn(HumanBones.Hair, 0f, 0f, -0.03f * wave);
                 break;

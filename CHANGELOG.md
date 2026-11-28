@@ -5,6 +5,9 @@ What changes from one release to the next, for players. Every session's close-ou
 ## [Unreleased]
 
 - Crossing between a region of small, round-headed people (Sinnoh to Unova) and one of grown people (Kalos, Alola, Galar, Paldea), by ship or by Fly, now plays a short scene: you stand on a lit stage in your own clothes, turn white, and change into your grown body, or back again, with the region's name under you. A or B hurries it; it also ends by itself.
+- Grown people's shorts are now cloth with a hem, not just colour painted on the leg, so they no longer look like bare legs; a grown wave raises the hand beside the head with the palm forward.
+- Tera crystals in Paldea, black ones too, are now faceted clusters of shards with a softer glow, where they were a stack of blocks.
+- A neighbour's door in a tree or a cave now shows its green pennant low beside the opening, where trees and roofs had hidden it.
 - Click to walk: in Kalos, Alola and every region you move freely in, a click on the ground walks you there, round whatever is in the way, with a ring marking where you are going. Any key or the stick stops it.
 
 - The game corners on Two Island and in Mossdeep City now have two games to play, with three players beside you: a skipping game, where your Pokémon jumps a rope that gets quicker and quicker and the score soars when all four jump in time, and a berry race, where a Dodrio catches falling berries with its three heads (your own, or one lent at the counter) and has to leave the rotten ones. A good game wins berries, and the record boards on the walls now show your best.
