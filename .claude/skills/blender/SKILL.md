@@ -1086,10 +1086,10 @@ Eighty-five more, twenty-four of them on skeletons the game generates by rule.
 
 The last eighty-five, sixteen of them on generated skeletons; eight were sent back.
 
-- **The game's cell is centred on the model's origin.** A group that stands to one side is cut though its span
-  passes: for a model that is not centred, hold twice the farthest reach from the origin (at the camera's angle)
-  to 0.9 of the square.
-- **A group of figures** (three dancers, three fairies): a tight ring centred on the origin, turned so the front
+- **The board check the agents copied from one another was wrong** (the second kit session, below, read the
+  game's code): the cell is centred on the middle of the model's bounding box, not on its origin, and both board
+  cameras see the same diagonal. Read the kit's `KIT: board` line and hold `across` to 0.9.
+- **A group of figures** (three dancers, three fairies): a tight ring, turned so the front
   three-quarter camera sees every face and none stands behind another; each figure's hair and cloth its own, never
   bridging to a neighbour; each on its own bone though off its joint (measure the clips' turns first).
 - **Nothing over the head that is not the head**: a ribbon of song or a wisp set above the crown sets the height
@@ -1137,8 +1137,8 @@ Twenty-five forms, each grown from its base species' script without editing it.
   `__main__` and holds the helpers (a horn, a fleece, a cord, a braid), the later forms import them through
   `sibling`. Correcting the first form later must not change a helper the others call: add a new function.
 - **A new part must not push the form past its base's cell**: cords, halos and horns the picture flings wide are
-  pulled in to the base's reach. A base that stands off its origin gives its form the same reach from the origin;
-  say so and leave the base alone.
+  pulled in to the base's reach. The kit's `KIT: board` line says how much
+  of the cell each fills; a base is left alone.
 - **What read as the wrong thing**: a halo standing on edge behind a head is a hoop (lay it nearly level over the
   crown, tipped toward the front camera); a sash that flares at its lower edge is a bowl (keep it flush top and
   bottom, at the widest part); a smock painted one colour is overalls (collar, cuffs and hem bands on a pale
@@ -1148,6 +1148,64 @@ Twenty-five forms, each grown from its base species' script without editing it.
   it; a mask by radius against a cup's rim leaves out the cup's narrowing lower half with nothing printed;
   importing an export brings a 42-vertex `Icosphere` that must be left out of any span check; a scratch folder's
   name may meet another task's on a file system that ignores case (`f4` and `F4`).
+
+## The board measure and the curve shapes (the second kit session, 2026-11-28)
+
+What the regions' scripts since the first kit session had each written again is in `sculptkit.py`. **A new script
+uses these and writes none of its own**; the scripts written before keep theirs, since a built model's bytes must
+not move (the session held it on every built model).
+
+**The board.** `Kit.export()` ends with one line, and that line is the measure:
+
+`KIT: board across 0.74 (0.90 at most) up 0.82 of the cell (width ... length ... height ..., its box's middle at x ... y ...)`
+
+- `across` and `up` are the model's farthest reach sideways and up or down on the game's board, as shares of the
+  half cell. Over 1 the board cuts the model and the line begins `KIT: !!`. **Hold `across` to 0.9**: the game
+  draws 0.02 to 0.03 more (the outline). `up` is the rest pose's: the idle pose draws a standing model 0.03
+  higher and a hovering one up to 0.13, and a sculptor can do little about it (a model as tall as it is wide is
+  0.76 up, more the deeper it is).
+- It is what the game does with a model file (`ImportedModels.FromAsset`, `PokemonStudio.Strip` as `dex` calls
+  it): the file is scaled to a height of 1 from its lowest point to its highest (so a model's size in the file
+  never matters, and a hovering model's gap under it is gone); **the middle of its bounding box**, not its
+  origin, is put on the cell's middle line; the cell is 1.3 times the larger of the height and 0.85 times the
+  larger of width and length; the board looks 10 degrees down, turned 0.55 radians in front and 2.6 behind.
+- **Both board cameras see the same diagonal of the footprint** (they stand nearly opposite one another): the
+  reach along `(cos 31.5, sin 31.5)` in the kit's x and y from the box's middle, both ways. A part flung out
+  along it widens the model on both boards; the same part along the other diagonal costs almost nothing. That
+  diagonal runs from the model's front-left (-X, -Y) to its back-right (+X, +Y).
+- So: **to make a model larger in its cell, shorten what reaches out along that diagonal** (a tail swept to +X
+  and back, an arm out at -X and forward), or turn it to the other diagonal; and since the box's middle is what
+  is centred, a long part on one side moves the whole model off the cell's middle.
+- `k.board()` may be asked between builds (it prints the same line and returns the numbers); `board(points)` is
+  the plain function, for any points. The older scripts' own `board()` helpers, the four-corner sum
+  (`0.853 x width + 0.522 x length`) and "twice the reach from the origin" are not the measure: each overstated
+  some models and understated others.
+
+| Shape | What it is for |
+|---|---|
+| `on_ell(c, r, d, lift=0.0)` | The point of an ellipsoid along a direction from its centre, and its normal there: where a part sits, where a decal is laid and along what. `lift` stands a loose piece off the surface |
+| `spread(n)` | `n` directions spread evenly over a sphere: with `on_ell`, where puffs of fleece, studs or tufts go |
+| `spline(pts, per=8, closed=False, n=None)` | Points along the smooth curve `tube` draws; `n` gives that many evenly by length |
+| `frames(P, closed=False, face=None)` | Tangents, sides and faces along a curve that do not twist; `face` turns each toward a direction |
+| `loop(pts, radius, seg=12)` | A closed round tube through points: a rim that follows a surface (give it points from `on_ell(..., lift=0.006)`), a collar, a hoop, a link |
+| `torus(c, d, R, r)` | A ring about an axis: a rolled lip, a tyre, a bangle |
+| `ribbon(pts, widths, thick=0.008, face=None, twist=None)` | A flat strip with hard edges along a curve, its width at each point (nought makes a point): a ribbon, a streamer, a strap, a plume. `face=(0.52, -0.85, 0.17)` shows it broad to both boards; `twist` curls it |
+| `cord(pts, radius, strands=2, turns=6)` | A twisted cord: a list with one shape a strand, each added under its own name and colour. Three strands read as a braid |
+| `scroll(c, normal, up, r0, r1, turns, radius)` | A flat spiral of tube: an iron curl, a crozier, a carved spiral. Leave `(r1 - r0) / turns` at least three tube radii, or the game fills it in |
+| `flame(base, d, length, width, thick=0.02, lean=0.3, face=...)` | A tongue of flame as a pointed plate turned to the front camera; with `glow=`. A smaller, paler one 0.004 nearer the camera is its heart |
+| `decal(..., mirror=True, mirror_outline=True)` | The copy at -X takes the outline mirrored too (an almond eye, a brow cut). Without it the copy's outline is the first one's turned round, as the older scripts count on |
+
+- Each closed shape asks its own winding and has its lines in `kitcheck.py`; a shape added to the kit gets its
+  lines there, and a number worked out by hand where it has one (the board's are).
+- **A change to the kit is proved on every built model**, as the first session's was: `proof1.sh` and
+  `proofall.sh` in the session's scratch build each installed model once from the source tree's script on the
+  harness's export and `cmp` it with `built/models`, eight Blenders at a time, about three hours for 1,592.
+  Freeze the kit first: any edit after the run begins voids it.
+- **The tool builds from its own copy**: `BlenderAnim sculpt` runs the scripts and the kit that its build copied
+  beside the executable (`bin/.../blender`). After a change to the kit, the tool is built before `sculpt` is
+  asked for anything.
+- **Heredocs with apostrophes fail in this machine's Git Bash**: kit code is written with the editing tools, never
+  appended through a shell.
 
 ## Not tried yet
 
