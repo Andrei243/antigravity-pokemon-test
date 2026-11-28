@@ -1569,6 +1569,16 @@ Plan 42 · PS7 (`Models/Rides/TrickSurf.cs`, `Data/surf-courses.json`; `docs/mec
 
 The Blossom Road's stable (`kalos_route_12.RaceStable`) says them.
 
+| Command | What it does |
+|---|---|
+| `ride rope "joyful"` | The skipping game of a link room (plan 42 · PS9; `joyful` or `mossdeep`, `Models/LinkRooms/LinkGames.cs`) on its screen, the script waiting: `RESULT` -1 where no Pokémon of the team is able (`IScriptHost.RopeJumper`; nothing opens), 0 backed out of at the briefing, 1 played with no prize, 2 to 4 for the first to the third prize of berries; `{number}` the score. The script hands the berries over itself with `give`. The screen is told the game as `link:rope:<room>`. |
+| `ride berries "mossdeep"` | The berry race, the same way (the counter lends a Dodrio, so `RESULT` is never -1). |
+| `ride roperuns` / `ride berryruns` | `RESULT` the times the game has been played, in either room. |
+| `ride ropebest` / `ride berrybest` | `RESULT` and `{number}` the game's best score. |
+| `ride ropeturns` | `RESULT` and `{number}` the most turns of the rope cleared in one run. |
+
+The two rooms' guides offer them (`two_island_joyful_game_corner.InfoMan`, `mossdeep_city_game_corner_1f.Attendant`), and their record boards read the bests (`JumpBoard`, `BerryBoard`).
+
 ### The film studio
 
 Plan 42 · PS4 (`Models/Studio/StudioFilms.cs`, `Data/studio-films/`; `docs/mechanics/rulings.md`, "The film studio"). Director Wren speaks it at the studio building on Pokéstar Studios' lot behind Virbank's gate (`pokestar_studios_3.txt`'s `StudioDesk`), the usher at the lot's theater (`pokestar_studios_4.txt`'s `Premiere`), and his first desk in Jubilife TV's lobby (`JubilifeTV1F.txt`) still shoots the first two films for a game that hasn't come to Unova.
