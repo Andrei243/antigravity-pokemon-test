@@ -91,6 +91,28 @@
       "text": [
         "Ai grijă de tine acolo. Poarta rămâne deschisă pentru Galaxy Team."
       ]
+    },
+    {
+      "en": [
+        "Out to the wilds, Survey Corps? Where to?",
+        "The Obsidian Fieldlands",
+        "The Crimson Mirelands",
+        "Not now"
+      ],
+      "text": [
+        "Mergi în sălbăticie, Survey Corps? Încotro?",
+        "Obsidian Fieldlands",
+        "Crimson Mirelands",
+        "Nu acum"
+      ]
+    },
+    {
+      "en": [
+        "The Mirelands, is it? Watch your footing in that mud."
+      ],
+      "text": [
+        "În Mirelands, deci? Ai grijă pe unde calci prin noroiul ăla."
+      ]
     }
   ],
   "Pastures": [
