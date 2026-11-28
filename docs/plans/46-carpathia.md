@@ -152,7 +152,7 @@ Open, each with its recommendation (the session named goes ahead on it unless th
 13. **Sound's matchups** (CP2). *Recommended:* the tables above. Arceus and Silvally get no Sound form. **Answered 2026-11-22**: the matchups as recommended, and Arceus and Silvally **do** get a Sound form (a Sound Plate and a Sound Memory), built in CP2b.
 14. **Existing sound moves** (CP2). *Recommended:* they keep their types; Sound-type moves are new. The alternative retypes a few (Boomburst, Hyper Voice), which moves the golden battles and the oracle. **Answered 2026-11-22**: the alternative, a few damaging sound moves retyped; built in CP2b (ten, under the modern rules).
 15. **One tale and one mask a battle** (CP11, CP13). *Recommended:* each side may tell one tale (and answer once) and mask one Pokémon. The alternative lets a mask be worn only by a Pokémon bound to the tale being told.
-16. **The map's sketch and the towns' names** (CP18). The user judges the sketch, the first town and the names before the rest is built.
+16. **The map's sketch and the towns' names** (CP18). The user judges the sketch, the first town and the names before the rest is built. *Proposed 2026-11-28*: [CP18-map-and-first-town.md](decisions/CP18-map-and-first-town.md) (the region's sketch, 21 places and their names, the home village Vatra Nucului's plan, nine questions), waiting for the user.
 17. **The professor, the rival and the villain team's name** (CP18). Proposed with the starters' file. *Answered 2026-11-12*: two professors, Doina Lupescu and Ilie Sorescu; the rival Radu or Ilinca by the look; Team Zenith under Aurelian Zenovie; the apprentices Mara and Costel ([the outline](decisions/CP-story-outline.md)). The Champion, the executives and the leaders are proposed in [the chapters](decisions/CP-story-chapters.md), with ten questions of their own, answered 2026-11-22 (decision 21, below).
 
 Answered on 2026-11-12 (the user, recorded in [the outline](decisions/CP-story-outline.md), "Answers", and [the chapters](decisions/CP-story-chapters.md)):
@@ -271,7 +271,7 @@ Three tracks. **Species and type** (CP1 to CP10) may start beside the waves now 
 - The style guide's rows, then the seven styles in the building kit, and the castle on a crag over a carve.
 
 ### CP18 · Carpathia's file and the first town (1 session; H, U)
-- The map's sketch, names, professor, rival and villain team agreed with the user; the region's file, the link from Paldea, `--region Carpathia`, the player's home town, the lab, the starters, the first route. The user judges the first town before the rest.
+- The map's sketch, names, professor, rival and villain team agreed with the user (the proposal for the user's judgement: [CP18-map-and-first-town.md](decisions/CP18-map-and-first-town.md), 2026-11-28); the region's file, the link from Paldea, `--region Carpathia`, the player's home town, the lab, the starters, the first route. The user judges the first town before the rest.
 - Story ([the chapters](decisions/CP-story-chapters.md), section 7): the prologue P1 to P7 (the *șezătoare*, the painted chest, the pony, Doina's lab with the Book of Tales, Ilie's observatory), the crossing's version, the region's phone; Doina's and Ilie's voices designed; the rival named at P2 by `namerival`, Radu or Ilinca typed in by the player's look (decision 21).
 
 ### CP19 to CP24 · The provinces (6 sessions; H)
@@ -317,7 +317,7 @@ Three tracks. **Species and type** (CP1 to CP10) may start beside the waves now 
 - [x] CP15 The cap to 300 (2026-11-12; see "CP15 as built", above)
 - [x] CP16 Seasons in the open world (2026-11-28: the open renderer's seasons, the baker's and the reader's season covers, the zones' rows by season, shown on a lab world of its own; see "CP16 as built", at the end)
 - [x] CP17 Carpathian architecture (2026-11-28: the style guide's rows, the seven towns in the kit, the castle on a crag over a carve, shown on a lab world of its own; see "CP17 as built", at the end)
-- [ ] CP18 Carpathia's file and the first town
+- [ ] CP18 Carpathia's file and the first town (the sketch, the names and the first town proposed 2026-11-28 in [CP18-map-and-first-town.md](decisions/CP18-map-and-first-town.md), waiting for the user's judgement: decision 16)
 - [ ] CP19 The coast and the delta
 - [ ] CP20 The plateau's towns
 - [ ] CP21 The ridge and its road

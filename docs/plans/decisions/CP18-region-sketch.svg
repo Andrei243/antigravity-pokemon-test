@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1040" width="1400" height="1040" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Plan 46 · CP18 proposal: a sketch of Carpathia, 3.5 km by 2.5 km, north up. 1 unit = 2.5 m.
+       Numbers in circles are the places of the table in CP18-map-and-first-town.md; letters in squares are the story's scenes. -->
+  <rect x="0" y="0" width="1400" height="1040" fill="#bfe0f2"/>
+  <text x="1340" y="470" font-size="22" fill="#2c6d99" font-style="italic" text-anchor="middle" transform="rotate(90 1340 470)">the sea</text>
+
+  <!-- the land -->
+  <path d="M190,760 C150,640 170,470 230,350 C290,220 380,120 520,60 C640,15 820,25 960,40 C1080,55 1200,90 1250,170
+           C1285,260 1265,400 1250,520 C1240,600 1250,650 1290,680 L1310,720 C1300,800 1290,880 1300,960
+           C1200,990 1000,975 820,960 C620,945 420,925 300,880 C240,850 205,810 190,760 Z" fill="#e9e3c8" stroke="#8a7f5a" stroke-width="2"/>
+
+  <!-- provinces (shaded): the plain, the plateau, the west mountains, the wooden north, the delta and coast, the east -->
+  <path d="M250,650 C330,610 500,600 640,620 C780,640 940,630 1080,640 L1150,700 L1150,900 C1000,930 700,920 450,890 C330,870 250,820 230,760 Z" fill="#f3ecb8" opacity="0.9"/>
+  <path d="M380,200 C470,170 640,160 760,190 C830,250 850,380 830,520 C740,545 560,545 430,530 C380,450 360,300 380,200 Z" fill="#d6e7b0"/>
+  <path d="M230,330 C270,290 330,280 370,300 L380,520 C340,545 280,540 240,520 C220,450 215,380 230,330 Z" fill="#cfd8c4"/>
+  <path d="M440,50 C540,30 700,30 800,60 L960,70 C980,110 960,160 900,170 L760,175 C640,160 520,165 430,180 C420,130 420,80 440,50 Z" fill="#c9dcae"/>
+  <path d="M1150,640 L1300,680 L1310,720 C1300,800 1290,880 1300,960 L1180,960 L1150,900 Z" fill="#cfe6df"/>
+  <path d="M960,170 C1060,150 1180,170 1235,230 C1255,330 1240,470 1240,580 L1090,600 C1020,560 980,420 960,170 Z" fill="#ece7cd"/>
+
+  <!-- the Carpathian arc and the west mountains -->
+  <path d="M780,40 C870,120 950,240 990,380 C1010,450 1000,520 980,560 C880,585 760,585 640,585 C520,585 400,600 300,660 C260,690 230,730 210,780"
+        fill="none" stroke="#9a8a74" stroke-width="56" stroke-linecap="round" opacity="0.75"/>
+  <path d="M780,40 C870,120 950,240 990,380 C1010,450 1000,520 980,560 C880,585 760,585 640,585 C520,585 400,600 300,660 C260,690 230,730 210,780"
+        fill="none" stroke="#f4f4f4" stroke-width="10" stroke-dasharray="4 26" opacity="0.8"/>
+  <ellipse cx="295" cy="410" rx="55" ry="100" fill="#a8977f" opacity="0.7"/>
+
+  <!-- rivers: the Great River along the south to the delta; the Red River through its gorge -->
+  <path d="M195,790 C260,830 380,890 520,905 C700,920 900,925 1060,905 C1110,895 1125,860 1130,800 C1135,750 1160,725 1210,720 C1250,716 1280,705 1310,700"
+        fill="none" stroke="#4f95c8" stroke-width="9"/>
+  <path d="M1130,760 C1180,760 1230,770 1300,770 M1150,735 C1200,700 1250,690 1305,690" fill="none" stroke="#4f95c8" stroke-width="4"/>
+  <path d="M560,400 C565,470 555,540 562,600 C568,680 560,800 555,903" fill="none" stroke="#4f95c8" stroke-width="5"/>
+  <circle cx="705" cy="600" r="8" fill="#4f95c8"/>
+
+  <!-- roads (routes): plain lines walked from the start; dashed red is shut until the ridge opens -->
+  <g fill="none" stroke="#6b4a2e" stroke-width="4" stroke-linecap="round">
+    <path d="M560,770 L560,470"/>                        <!-- R1, R2 -->
+    <path d="M565,470 C610,485 640,520 660,540 C672,552 690,565 700,575 L705,595"/>  <!-- R3, R4, R5 the hairpin road -->
+    <path d="M555,470 C500,420 460,360 430,330 C380,360 330,390 300,400"/>   <!-- R6 -->
+    <path d="M560,470 C560,350 560,220 560,110"/>        <!-- R7 -->
+    <path d="M560,110 C640,95 760,100 880,120"/>         <!-- R8 -->
+    <path d="M565,470 C650,480 740,500 790,520"/>        <!-- R9 -->
+    <path d="M790,520 C830,545 860,570 880,600 C885,650 880,720 900,780"/>  <!-- R10 -->
+    <path d="M560,770 C680,780 800,780 900,780"/>        <!-- R11 -->
+    <path d="M900,780 C950,700 1000,640 1040,600"/>      <!-- R12 -->
+    <path d="M900,780 C1000,800 1100,770 1220,730"/>     <!-- R13 -->
+    <path d="M1220,730 C1250,780 1265,830 1270,880"/>    <!-- R14 -->
+    <path d="M560,770 C460,790 330,800 235,800"/>        <!-- R15 -->
+  </g>
+  <path d="M705,600 L712,622 C716,650 720,690 730,730 L730,760 L700,770" fill="none" stroke="#c0392b" stroke-width="4" stroke-dasharray="8 6"/>
+  <path d="M300,400 C320,470 335,520 340,560" fill="none" stroke="#7a5c99" stroke-width="3" stroke-dasharray="3 5"/>
+
+  <!-- places: 1 to 21 (circles: towns black, sites grey, gyms ringed gold) -->
+  <g font-size="15" font-weight="bold" text-anchor="middle">
+    <g><circle cx="560" cy="770" r="14" fill="#222"/><text x="560" y="775" fill="#fff">1</text></g>
+    <g><circle cx="560" cy="470" r="14" fill="#222"/><text x="560" y="475" fill="#fff">2</text></g>
+    <g><circle cx="660" cy="540" r="12" fill="#777"/><text x="660" y="545" fill="#fff">3</text></g>
+    <g><circle cx="700" cy="575" r="16" fill="#222" stroke="#e0b020" stroke-width="4"/><text x="700" y="580" fill="#fff">4</text></g>
+    <g><circle cx="720" cy="612" r="11" fill="#777"/><text x="720" y="617" fill="#fff">5</text></g>
+    <g><circle cx="880" cy="600" r="16" fill="#777" stroke="#e0b020" stroke-width="4"/><text x="880" y="605" fill="#fff">6</text></g>
+    <g><circle cx="790" cy="520" r="16" fill="#222" stroke="#e0b020" stroke-width="4"/><text x="790" y="525" fill="#fff">7</text></g>
+    <g><circle cx="300" cy="400" r="16" fill="#222" stroke="#e0b020" stroke-width="4"/><text x="300" y="405" fill="#fff">8</text></g>
+    <g><circle cx="430" cy="330" r="12" fill="#777"/><text x="430" y="335" fill="#fff">9</text></g>
+    <g><circle cx="560" cy="110" r="16" fill="#222" stroke="#e0b020" stroke-width="4"/><text x="560" y="115" fill="#fff">10</text></g>
+    <g><circle cx="880" cy="120" r="12" fill="#777"/><text x="880" y="125" fill="#fff">11</text></g>
+    <g><circle cx="470" cy="85" r="12" fill="#777"/><text x="470" y="90" fill="#fff">12</text></g>
+    <g><circle cx="900" cy="780" r="18" fill="#222" stroke="#e0b020" stroke-width="4"/><text x="900" y="785" fill="#fff">13</text></g>
+    <g><circle cx="1220" cy="730" r="16" fill="#222" stroke="#e0b020" stroke-width="4"/><text x="1220" y="735" fill="#fff">14</text></g>
+    <g><circle cx="1262" cy="678" r="11" fill="#777"/><text x="1262" y="683" fill="#fff">15</text></g>
+    <g><circle cx="1270" cy="880" r="16" fill="#222" stroke="#e0b020" stroke-width="4"/><text x="1270" y="885" fill="#fff">16</text></g>
+    <g><circle cx="1040" cy="600" r="12" fill="#777"/><text x="1040" y="605" fill="#fff">17</text></g>
+    <g><circle cx="235" cy="800" r="12" fill="#777"/><text x="235" y="805" fill="#fff">18</text></g>
+    <g><circle cx="340" cy="560" r="12" fill="#7a5c99"/><text x="340" y="565" fill="#fff">19</text></g>
+    <g><circle cx="560" cy="620" r="11" fill="#777"/><text x="560" y="625" fill="#fff">20</text></g>
+    <g><circle cx="800" cy="570" r="11" fill="#777"/><text x="800" y="575" fill="#fff">21</text></g>
+  </g>
+
+  <!-- the story's scenes (squares) beside their places -->
+  <g font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">
+    <rect x="578" y="760" width="58" height="18" fill="#2f6f3e"/><text x="607" y="773">P1–P4</text>
+    <rect x="510" y="440" width="30" height="16" fill="#2f6f3e"/><text x="525" y="452">P5</text>
+    <rect x="610" y="545" width="30" height="16" fill="#2f6f3e"/><text x="625" y="557">P6</text>
+    <rect x="578" y="478" width="62" height="16" fill="#b5651d"/><text x="609" y="490">I-1 II-1</text>
+    <rect x="616" y="518" width="30" height="16" fill="#b5651d"/><text x="631" y="530">I-2</text>
+    <rect x="808" y="498" width="30" height="16" fill="#b5651d"/><text x="823" y="510">I-3</text>
+    <rect x="900" y="100" width="30" height="16" fill="#b5651d"/><text x="915" y="112">I-5</text>
+    <rect x="1232" y="896" width="30" height="16" fill="#b5651d"/><text x="1247" y="908">I-6</text>
+    <rect x="1282" y="660" width="36" height="16" fill="#b5651d"/><text x="1300" y="672">I-4b</text>
+    <rect x="896" y="610" width="30" height="16" fill="#8e2b2b"/><text x="911" y="622">II-2</text>
+    <rect x="446" y="314" width="30" height="16" fill="#8e2b2b"/><text x="461" y="326">II-3</text>
+    <rect x="922" y="790" width="30" height="16" fill="#8e2b2b"/><text x="937" y="802">II-4</text>
+    <rect x="740" y="584" width="42" height="16" fill="#3b2a6b"/><text x="761" y="596">III-0</text>
+    <rect x="736" y="620" width="60" height="16" fill="#3b2a6b"/><text x="766" y="632">III-1–10</text>
+    <rect x="922" y="756" width="22" height="16" fill="#555"/><text x="933" y="768">L</text>
+    <rect x="300" y="574" width="30" height="16" fill="#7a5c99"/><text x="315" y="586">A-3</text>
+  </g>
+
+  <!-- province names -->
+  <g font-size="20" font-style="italic" fill="#5a5238" text-anchor="middle" opacity="0.85">
+    <text x="690" y="300">THE PLATEAU</text>
+    <text x="300" y="300" font-size="15">THE WEST</text>
+    <text x="300" y="318" font-size="15">MOUNTAINS</text>
+    <text x="700" y="160">THE WOODEN NORTH</text>
+    <text x="1110" y="350">THE EASTERN HILLS</text>
+    <text x="720" y="860">THE PLAIN</text>
+    <text x="1225" y="800" font-size="15">DELTA</text>
+    <text x="1225" y="950" font-size="15">COAST</text>
+    <text x="640" y="606" font-size="14" fill="#4a3f30">THE RIDGE</text>
+  </g>
+
+  <!-- the crossing -->
+  <path d="M1300,880 L1370,880" stroke="#2c6d99" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2c6d99"/></marker></defs>
+  <text x="1335" y="868" font-size="12" fill="#2c6d99" text-anchor="middle">to Paldea</text>
+
+  <!-- title, key and scale -->
+  <rect x="20" y="16" width="340" height="62" fill="#fff" opacity="0.85" rx="6"/>
+  <text x="34" y="42" font-size="22" font-weight="bold" fill="#333">Carpathia · a sketch (CP18)</text>
+  <text x="34" y="64" font-size="13" fill="#555">3.5 km by 2.5 km, north up · a proposal, not built</text>
+
+  <g font-size="13" fill="#333">
+    <rect x="20" y="900" width="560" height="125" fill="#fff" opacity="0.9" rx="6"/>
+    <circle cx="42" cy="925" r="10" fill="#222"/><text x="60" y="930">town</text>
+    <circle cx="122" cy="925" r="10" fill="#777"/><text x="140" y="930">site, cave, landmark</text>
+    <circle cx="302" cy="925" r="10" fill="#222" stroke="#e0b020" stroke-width="3"/><text x="320" y="930">a gym's place</text>
+    <rect x="32" y="944" width="22" height="14" fill="#2f6f3e"/><text x="60" y="956">prologue</text>
+    <rect x="132" y="944" width="22" height="14" fill="#b5651d"/><text x="160" y="956">Act I</text>
+    <rect x="212" y="944" width="22" height="14" fill="#8e2b2b"/><text x="240" y="956">Act II</text>
+    <rect x="292" y="944" width="22" height="14" fill="#3b2a6b"/><text x="320" y="956">Act III, the ridge</text>
+    <rect x="452" y="944" width="22" height="14" fill="#7a5c99"/><text x="480" y="956">after</text>
+    <line x1="32" y1="980" x2="80" y2="980" stroke="#6b4a2e" stroke-width="4"/><text x="88" y="985">road (routes R1 to R15)</text>
+    <line x1="260" y1="980" x2="308" y2="980" stroke="#c0392b" stroke-width="4" stroke-dasharray="8 6"/><text x="316" y="985">shut until 7 badges</text>
+    <line x1="32" y1="1005" x2="232" y2="1005" stroke="#333" stroke-width="3"/>
+    <line x1="32" y1="999" x2="32" y2="1011" stroke="#333" stroke-width="2"/><line x1="232" y1="999" x2="232" y2="1011" stroke="#333" stroke-width="2"/>
+    <text x="244" y="1010">500 m</text>
+  </g>
+</svg>
