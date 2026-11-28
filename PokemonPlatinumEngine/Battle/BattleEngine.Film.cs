@@ -50,9 +50,12 @@ public partial class BattleEngine
         var reel = Reel!;
         if (reel.Advance(dt))
         {
-            // A cut begins on a battle at rest: whatever was in the air behind the card has landed
+            // A cut begins on a battle at rest: whatever was in the air behind the card has landed, unheard
+            bool hushed = AudioManager.Hushed;
+            AudioManager.Hushed = true;
             FlushPendingEffects();
             Anim.Update(10f, (side, slot) => SlotsOf(side).ElementAtOrDefault(slot)?.Pokemon);
+            AudioManager.Hushed = hushed;
         }
         if (IsBattleOver)
         {

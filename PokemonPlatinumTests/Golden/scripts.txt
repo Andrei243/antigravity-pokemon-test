@@ -6072,6 +6072,17 @@ way -
   > Lucas put it away in the Items pocket.
   * fanfare FanfareItem
   + FLAG_RECEIVED_JUBILIFE_CITY_CONDOMINIUMS_1F_QUICK_CLAW
+=== JubilifeTV1F.FilmDesk
+from Editor Sprocket at 4,17 of JubilifeTV1F
+way 0
+  Editor Sprocket> Sprocket's the name, and cutting film is the game. I take a battle off a Vs. Recorder and keep only the good parts.
+  Editor Sprocket> Shall we have a look at your recordings?
+  Editor Sprocket> Nothing on the shelf this time. The desk's here whenever you have a battle worth keeping.
+  ? Shall we have a look at your recordings? = Yes
+  * open FilmDesk
+way 1, from answer 1
+  Editor Sprocket> Another day, then. Good battles keep.
+  ? Shall we have a look at your recordings? = No
 === JubilifeTV1F.LotteryClerk
 from Lottery Clerk at 9,7 of JubilifeTV1F
 way 0

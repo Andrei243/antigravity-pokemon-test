@@ -1295,7 +1295,8 @@ public partial class BattleEngine
                 // just beaten, which the rules' copy had by then: it takes the rules' numbers, so its HP box and
                 // the panel say the same
                 grown.TakeStats(level.After);
-                AudioManager.PlayFanfare(MusicRole.FanfareLevelUp);
+                // (a jingle would break into a film's own song, plan 43 · LF10)
+                if (!SongIsTheFilms) AudioManager.PlayFanfare(MusicRole.FanfareLevelUp);
                 // The panel goes up with the level's line, which comes next and stays under it (plan 08 · P5); its
                 // numbers are the event's, since the rules' copy is a whole turn ahead of this one
                 HUD.LevelUp = new LevelUpPanel(grown, level.Level, level.Before, level.After);
