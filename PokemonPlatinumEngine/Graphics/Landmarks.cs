@@ -1283,8 +1283,10 @@ internal static partial class Landmarks
         if (kind.EndsWith(NeighbourEnding, StringComparison.Ordinal))
         {
             PaintBaseEntrance(c, kind[..^NeighbourEnding.Length]);
-            c.Rect(23, 2, 2, 14, Rgb(96, 70, 52));
-            for (int y = 0; y < 7; y++) c.HLine(25, 2 + y, 5 - Math.Abs(y - 3), Rgb(92, 176, 84));
+            // Low on the card's left edge, flying out over the dark mouth, so neither a tree's canopy over the card's top
+            // nor a roof beside it hides it (w117)
+            c.Rect(3, 20, 2, 14, Rgb(96, 70, 52));
+            for (int y = 0; y < 7; y++) c.HLine(5, 21 + y, 5 - Math.Abs(y - 3), Rgb(92, 176, 84));
             return;
         }
         var dark = Rgb(30, 24, 28);
