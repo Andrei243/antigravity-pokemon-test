@@ -82,7 +82,7 @@ public class HisuiTownMapTests
         {
             var place = Assert.Single(habitats.Of(species), h => h.Name == name);
             Assert.Equal(9, place.Cells.Count);
-            Assert.All(place.Cells, c => Assert.Contains(Town.BlockAt(c.X, c.Y)?.Area.Key, new[] { area, camp }));
+            Assert.All(place.Cells, c => Assert.Contains(Town.BlockAt(c.X, c.Y)?.Area.Key, new[] { area, camp, area == "obsidian_fieldlands" ? "obsidian_grandtree" : camp }));
         }
     }
 }

@@ -101,7 +101,7 @@ internal static partial class Landmarks
         {
             c.Rect(x, y, 4, 3, stone.Base);
             c.HLine(x, y, 4, stone.Light);
-            c.Set(x + 3, y + 2, stone.Dark);
+            c.HLine(x + 2, y + 2, 2, stone.Dark);
         }
         Pix.Outline(c);
         // The flame lights itself after dark (ArtSheet.PublicLight): marked last, so the outline doesn't overwrite it

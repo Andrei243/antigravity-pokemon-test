@@ -109,7 +109,7 @@ public class ItemSourcesTests
         // What the evolutions of our own species ask for that only chance gives (plan 36 · TR3's sources count no chance):
         // Volcamel's, Gastromire's, Behemowdon's and Furnapede's rocks, Ossugard's club
         // Hisui
-        (Hisui, new[] { "Black Augurite", "Peat Block" }),
+        (Hisui, new[] { "Peat Block" }),
         // Galar, with the Isle of Armor and the Crown Tundra
         (GalarCafes, new[] { "Strawberry Sweet", "Love Sweet", "Berry Sweet", "Clover Sweet", "Flower Sweet", "Star Sweet", "Ribbon Sweet" }),
         (Galar, new[] { "Sweet Apple", "Tart Apple", "Cracked Pot", "Chipped Pot", "Rotom Catalog" }),

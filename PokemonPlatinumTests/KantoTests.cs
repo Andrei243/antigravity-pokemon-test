@@ -227,7 +227,7 @@ public class KantoTests
         // Today's saves are made on today's maps and stay where they are
         var today = new SaveData { CurrentMapName = "Kanto", PlayerGridX = 72, PlayerGridY = 240, WorldVersion = SaveData.CurrentWorld };
         Assert.Equal(new MapSpot("Kanto", 72, 240), today.Place());
-        Assert.Equal(SaveData.ImportedKanto, SaveData.CurrentWorld);
+        Assert.Equal(SaveData.GalarRoute10, SaveData.CurrentWorld);
     }
 
     [Fact]

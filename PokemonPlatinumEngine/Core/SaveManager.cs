@@ -89,7 +89,7 @@ public class SaveData
     public const int CurrentWorld = GalarRoute10;
 
     /// <summary>The open map of Galar, and how far north Wyndon moved and from where (<see cref="GalarRoute10"/>), in millimetres.</summary>
-    private const string GalarOpenMap = "Galar";
+    private const string GalarOpenMap = RegionDatabase.Galar;
     private const int WyndonMoved = -96_000, WyndonFrom = -1_536_000;
 
     /// <summary>
