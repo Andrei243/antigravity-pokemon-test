@@ -105,7 +105,7 @@ public sealed partial class ScriptRunner
     /// <c>tell</c> tells the tale as far as the counters have come (RESULT its chapters past the opening); <c>swap</c> asks
     /// which of the week's three and which of the PC's decorations (RESULT 1 swapped, 2 not, 0 with nothing in the PC, 3
     /// swapped already this week; <c>{thing}</c>); <c>chat</c> chatters with the last phrase given (RESULT 0 with none);
-    /// <c>teach</c> teaches today's Roadside Sayings (RESULT how many, 0 with today's lesson given or every word taught).
+    /// <c>teach</c> teaches today's Roadside Sayings (RESULT how many, 0 with today's lesson given, -1 with every word taught).
     /// </summary>
     private void FolkCommand(Instruction i)
     {
@@ -191,7 +191,8 @@ public sealed partial class ScriptRunner
                 int taught = story.Var(TravellingFolk.TaughtVar);
                 int lesson = TravellingFolk.Lesson(taught, story.Var(TravellingFolk.TaughtDayVar), day);
                 lastNumber = lesson;
-                Result = lesson;
+                // -1 once every word is taught, which a script tells from a lesson given today already
+                Result = lesson == 0 && taught >= PhraseGroups.OwnWords(PhraseGroup.Roadside).Count ? -1 : lesson;
                 if (lesson == 0) break;
                 var words = PhraseGroups.OwnWords(PhraseGroup.Roadside).Skip(taught).Take(lesson)
                     .Select(w => PhraseGroups.Shown(PhraseGroups.Key(PhraseGroup.Roadside, w)));

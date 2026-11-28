@@ -1551,7 +1551,7 @@ Plan 43 · LF9 (`Models/Cafes.cs`, `Models/TravellingFolk.cs`, `Data/cafes.json`
 | `folk tell` | The tale of the player, a line to each chapter whose mark the counters, the Badges, the Halls of Fame and the medals have passed (`IScriptHost.TaleFacts`): `RESULT` the chapters past the opening. |
 | `folk swap` | Asks which of the week's three decorations of ours and then which of the decoration PC's own to give for it: `RESULT` 1 swapped (`{thing}` names what came), 2 not, 0 with nothing in the PC, 3 swapped already this week (`VAR_FOLK_SWAP_WEEK`). |
 | `folk chat` | Chatters with the last phrase the player gave, whatever it was for (`StoryState.LastPhrase`, `LAST`): `RESULT` 1, or 0 with none given. |
-| `folk teach` | Teaches the next six of the Roadside Sayings, the phrase picker's ninth group, once a day (`VAR_FOLK_WORDS_TAUGHT`, `VAR_FOLK_WORDS_DAY`): `RESULT` and `{number}` how many, 0 with today's lesson given or every word taught. |
+| `folk teach` | Teaches the next six of the Roadside Sayings, the phrase picker's ninth group, once a day (`VAR_FOLK_WORDS_TAUGHT`, `VAR_FOLK_WORDS_DAY`): `RESULT` and `{number}` how many, 0 with today's lesson given, -1 with every word taught. |
 
 ### The rides
 
