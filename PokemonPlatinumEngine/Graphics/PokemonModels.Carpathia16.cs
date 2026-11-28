@@ -307,13 +307,13 @@ internal static partial class PokemonModels
         {
             var b = Take(C13Furtunaur(), "Furtunaur-Tale");
             var d = Moved(b, V(0, 0.6f, 0.16f));
-            Swap(b, (Rgb(84, 92, 110), Rgb(58, 64, 84)), (Rgb(128, 138, 160), Rgb(84, 92, 118)));
+            Swap(b, (Rgb(84, 92, 110), Rgb(58, 64, 84)), (Rgb(128, 138, 160), Rgb(196, 200, 214)));
             var cloud = new[] { V(-0.12f, 0.7f, -0.08f), V(0f, 0.76f, -0.03f), V(0.12f, 0.7f, -0.08f), V(0.05f, 0.74f, -0.18f), V(-0.07f, 0.74f, -0.2f) };
             for (int i = 0; i < cloud.Length; i++) cloud[i] += d;
-            C13Cloud(b, Body, cloud, 0.085f, 0.1f, Rgb(168, 174, 194), Rgb(208, 212, 226));
-            Bolt(b, Body, cloud[1] + V(0, 0.04f, 0), 0.026f, V(0.05f, 0.1f, 0), V(-0.06f, 0.08f, 0.01f), V(0.04f, 0.1f, 0));
-            Bolt(b, Body, cloud[3] + V(0, 0.05f, 0), 0.022f, V(-0.04f, 0.08f, 0), V(0.05f, 0.07f, 0), V(-0.03f, 0.08f, 0));
-            Bolt(b, Body, cloud[0] + V(0, 0.04f, 0), 0.02f, V(-0.05f, 0.07f, 0), V(0.03f, 0.07f, 0));
+            C13Cloud(b, Body, cloud, 0.11f, 0.13f, Rgb(168, 174, 194), Rgb(208, 212, 226));
+            Bolt(b, Body, cloud[1] + V(0, 0.04f, 0), 0.034f, V(0.05f, 0.1f, 0), V(-0.06f, 0.08f, 0.01f), V(0.04f, 0.1f, 0));
+            Bolt(b, Body, cloud[3] + V(0, 0.05f, 0), 0.03f, V(-0.04f, 0.08f, 0), V(0.05f, 0.07f, 0), V(-0.03f, 0.08f, 0));
+            Bolt(b, Body, cloud[0] + V(0, 0.04f, 0), 0.028f, V(-0.05f, 0.07f, 0), V(0.03f, 0.07f, 0));
             return Lift(b);
         }
 
