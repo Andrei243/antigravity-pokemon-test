@@ -3186,6 +3186,7 @@
       "lanes": "CULOARE APRINSE",
       "target": "PE ȚINTĂ",
       "light": "Aprinde un culoar de trei ori ca să aduci un Pokémon pe țintă.",
+      "reward": "Lovește-l: +{points} de puncte",
       "hint": { "flippers": "Palete", "plunger": "Lansator" },
       "ask": {
         "title": "Pinball",
@@ -5648,6 +5649,8 @@
       "served": "SERVIȚI",
       "left": "PLECAȚI",
       "ready": "GATA",
+      "result": "TURĂ ÎNCHEIATĂ",
+      "done": "GATA",
       "sweep": "GOLEȘTE TAVA",
       "hint": { "lay": "Pune pe tavă", "sweep": "Golește tava sau pleacă" },
       "ask": {

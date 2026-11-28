@@ -31,21 +31,28 @@ partial class Harness
         var mine = new Party();
         mine.Add(new Pokemon(PokemonDatabase.Get("Monferno")!, 22));
         mine.Add(new Pokemon(PokemonDatabase.Get("Staravia")!, 21));
+        foreach (var (species, level) in new[] { ("Luxio", 21), ("Roselia", 20), ("Ponyta", 20), ("Buizel", 20) })
+            mine.Add(new Pokemon(PokemonDatabase.Get(species)!, level));
         var foe = new Trainer { Id = "harness_film", Name = "Tristan", TrainerClass = "Youngster", PrizeMoney = 64, Ai = AiFlags.Basic };
         foe.Party.Add(new Pokemon(PokemonDatabase.Get("Shinx")!, 17));
         foe.Party.Add(new Pokemon(PokemonDatabase.Get("Budew")!, 18));
+        foreach (var (species, level) in new[] { ("Starly", 15), ("Bidoof", 16), ("Zubat", 16), ("Geodude", 15) })
+            foe.Party.Add(new Pokemon(PokemonDatabase.Get(species)!, level));
         var fought = new BattleEngine(new BattleSetup
         {
             PlayerParty = mine, Inventory = new Inventory(), Pokedex = new Pokedex(), Trainers = { foe },
             Random = new BattleRandom(20261128), PlayerName = PlayerIdentity.Name
         });
-        for (int guard = 0; guard < 20000 && !fought.IsBattleOver; guard++)
+        for (int guard = 0; guard < 200000 && !fought.IsBattleOver; guard++)
         {
             fought.Update(1f / 30f);
-            if (fought.IsWaitingForConfirm) fought.ConfirmMessage();
+            if (fought.IsWaitingForConfirm || fought.HUD.MenuState == BattleMenuState.LearnMove) fought.ConfirmMessage();
             else if (fought.IsChoosingReplacement) fought.SelectSwitch(Enumerable.Range(0, mine.Count).First(i => !mine.Members[i].IsFainted));
-            else if (fought.HUD.MenuState == BattleMenuState.Main) fought.SelectMove(0);
+            // The first move that hurts, so a longer battle comes to its end
+            else if (fought.HUD.MenuState == BattleMenuState.Main)
+                fought.SelectMove(Math.Max(0, fought.PlayerPokemon.Moves.FindIndex(m => m.Data.Category != MoveCategory.Status && m.CurrentPP > 0)));
         }
+        Console.WriteLine($"films: the harness's battle is over: {fought.IsBattleOver}");
         if (fought.RecordFile(GameClock.Today) is not { } file)
         {
             Console.WriteLine("!! no recording of the harness's battle");
@@ -85,6 +92,15 @@ partial class Harness
         desk.SetCaption(new[] { "feelings:happy", "small:together" });
         Frames(20);
         Shot("lfa1_film_cuts");
+
+        // Six cuts at once, the most a film holds, and the three more taken back again (lfa1c)
+        var more = turns.Where(t => !desk.IsCut(t)).Take(6 - desk.CutCount).ToList();
+        foreach (int turn in more) { desk.PointAt(turns.IndexOf(turn) + 2); desk.Confirm(); desk.TakeRequest(); }
+        desk.PointAt(turns.IndexOf(turns[^1]) + 2);
+        Frames(20);
+        Console.WriteLine($"films: {desk.CutCount} cuts for the sixth shot");
+        Shot("lfa1c_film_six_cuts");
+        foreach (int turn in more) { desk.PointAt(turns.IndexOf(turn) + 2); desk.Confirm(); desk.TakeRequest(); }
 
         var film = desk.Build()!;
         Console.WriteLine($"films: \"{film.Title}\", {film.Cuts.Count} cuts of turns {string.Join(", ", film.Cuts.Select(c => c.Turn + 1))}, song {film.Song ?? "(the battle's own)"}");

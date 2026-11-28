@@ -125,7 +125,7 @@ internal static partial class ModernUi
             string mark = effect >= 2f ? "×" + effect.ToString("0") : effect <= 0f ? "×0" : effect < 1f ? "×½" : "×1";
             UiFonts.DrawCentered(mark, slot.X + slot.Width / 2f - UiFonts.Measure(mark, 32, UiWeight.Black) / 2f, slot.Y + 132, 32, Color.White, UiWeight.Black);
         }
-        Hints(sw - Margin, 1040, Hint("shared.keys.z", "cabinet.match.hint.pick"), Hint("shared.keys.esc", "cabinet.hint.quit"));
+        Hints(sw - Margin, CabinetHintTop, Hint("shared.keys.z", "cabinet.match.hint.pick"), Hint("shared.keys.esc", "cabinet.hint.quit"));
 
         // ---- the line
         var line = new Rectangle(MatchLeft - 24, 940, 1660, 70);
@@ -163,7 +163,7 @@ internal static partial class ModernUi
         ArcadeBack(sw, sh, screen.Age);
         float drop = (1f - UiMotion.EaseOut(appear)) * 60f;
         var puzzle = screen.Puzzle;
-        var line = new Rectangle(140, 962, 1640, 64);
+        var line = new Rectangle(140, 962, 1220, 64);
         if (puzzle == null)
         {
             var card = ArcadeMoved(new Rectangle(sw / 2f - 420, sh / 2f - 140, 840, 280), drop);
@@ -252,7 +252,7 @@ internal static partial class ModernUi
         UiFonts.Draw(puzzle.Mistakes.ToString(), panel.X + 32, panel.Y + 274, 40, puzzle.Mistakes > 0 ? Red : Ink, UiWeight.Black);
         Label(Text.Of("cabinet.picture.filled"), panel.X + 240, panel.Y + 246);
         UiFonts.Draw($"{puzzle.FilledCount}/{puzzle.PictureCount}", panel.X + 240, panel.Y + 274, 40, Ink, UiWeight.Black);
-        Hints(sw - Margin, 1040, Hint("shared.keys.z", "cabinet.picture.hint.fill"), Hint("shared.keys.c", "cabinet.picture.hint.cross"),
+        Hints(sw - Margin, CabinetHintTop, Hint("shared.keys.z", "cabinet.picture.hint.fill"), Hint("shared.keys.c", "cabinet.picture.hint.cross"),
             Hint("shared.keys.esc", "cabinet.hint.quit"));
 
         UiShapes.Fill(line, 22, new Color(14, 10, 34, 230));
@@ -262,6 +262,9 @@ internal static partial class ModernUi
             Prompt(sw, sh, Text.Of("cabinet.quitAsk.title"), Text.Of("cabinet.quitAsk.body"),
                 new[] { (Text.Of("cabinet.quitAsk.yes"), Red), (Text.Of("cabinet.quitAsk.no"), Blue) }, screen.Choice);
     }
+
+    /// <summary>Where the cabinets' key hints stand: their pills (52 tall) end inside the picture.</summary>
+    private const float CabinetHintTop = 1016;
 
     private static Rectangle ArcadeMoved(Rectangle r, float dy) => new(r.X, r.Y + dy, r.Width, r.Height);
 }

@@ -32,11 +32,56 @@ internal static partial class ModernUi
         _ => new Color(250, 232, 196, 255)
     };
 
+    /// <summary>The dark rim under a nearly white piece: its own shape a little larger.</summary>
+    private static void CafePieceRim(CafePiece piece, Vector2 at, float r, Color ink)
+    {
+        float w = MathF.Max(2f, r * 0.1f);
+        switch (piece)
+        {
+            case CafePiece.Cup:
+                UiShapes.Fill(new Rectangle(at.X - r * 0.7f - w, at.Y - r * 0.6f - w, r * 1.2f + w * 2, r * 1.3f + w * 2), r * 0.3f + w, ink);
+                break;
+            case CafePiece.Milk:
+                UiShapes.Fill(new Rectangle(at.X - r * 0.5f - w, at.Y - r * 0.5f - w, r + w * 2, r * 1.35f + w * 2), r * 0.2f + w, ink);
+                UiShapes.Triangle(at + new Vector2(-r * 0.5f - w, -r * 0.5f), at + new Vector2(0, -r - w * 1.5f), at + new Vector2(r * 0.5f + w, -r * 0.5f), ink);
+                break;
+            default:
+                UiShapes.Circle(at + new Vector2(0, r * 0.3f), r * 0.55f + w, ink);
+                UiShapes.Circle(at + new Vector2(0, -r * 0.2f), r * 0.4f + w, ink);
+                UiShapes.Circle(at + new Vector2(0, -r * 0.6f), r * 0.24f + w, ink);
+                break;
+        }
+    }
+
+    /// <summary>The shift's end: the orders served, the customers who left and the tips, on a card over the counter.</summary>
+    private static void DrawCafeShiftEnd(int sw, int sh, CafeOrders shift, float shown)
+    {
+        Dim(sw, sh, (int)(150 * shown));
+        var card = new Rectangle(sw / 2f - 450, sh / 2f - 220, 900, 440);
+        Panel(card, 36, border: 6, frame: CafeStampInk);
+        Middle(Text.Of("cafe.orders.result"), sw / 2f, card.Y + 70, 52, Ink, UiWeight.Black);
+        (string Label, string Value, Color Colour)[] columns =
+        {
+            (Text.Of("cafe.orders.served"), shift.Served.ToString(), Darker(Green, 0.1f)),
+            (Text.Of("cafe.orders.left"), shift.Left.ToString(), shift.Left > 0 ? Red : Ink),
+            (Text.Of("cafe.orders.tips"), "$" + shift.Tips.ToString("N0"), Ink)
+        };
+        for (int i = 0; i < columns.Length; i++)
+        {
+            float x = card.X + 160 + i * 290;
+            Middle(columns[i].Label, x, card.Y + 150, 28, Muted, UiWeight.ExtraBold);
+            Middle(columns[i].Value, x, card.Y + 222, 76, columns[i].Colour, UiWeight.Black);
+        }
+        Button(new Rectangle(card.X + 250, card.Y + 316, 400, 84), 42, Green, Text.Of("cafe.orders.done"), 32, true);
+    }
+
     /// <summary>A piece's own drawing, a shape of its own on top of its colour, centred on <paramref name="at"/> within <paramref name="r"/>.</summary>
     private static void DrawCafePiece(CafePiece piece, Vector2 at, float r)
     {
         var colour = PieceColour(piece);
         var ink = Darker(colour, 0.45f);
+        // The nearly white pieces stand on a dark rim of their own, or they are lost on cream
+        if (piece is CafePiece.Cup or CafePiece.Milk or CafePiece.Cream) CafePieceRim(piece, at, r, Darker(colour, 0.38f));
         switch (piece)
         {
             case CafePiece.Cup:
@@ -102,7 +147,8 @@ internal static partial class ModernUi
         float drop = (1f - UiMotion.EaseOut(appear)) * 60f;
         string cafeId = cafe.Id;
         ScreenTitle(Text.Of($"cafe.name.{cafeId}"));
-        Hints(sw - Margin, 1040, Hint("shared.keys.z", "cafe.orders.hint.lay"), Hint("shared.keys.x", "cafe.orders.hint.sweep"));
+        if (screen.Phase == CafeOrdersPhase.Result) Hints(sw - Margin, CabinetHintTop, Hint("shared.keys.z", "shared.hints.leave"));
+        else Hints(sw - Margin, CabinetHintTop, Hint("shared.keys.z", "cafe.orders.hint.lay"), Hint("shared.keys.x", "cafe.orders.hint.sweep"));
 
         // ---- the customer, the patience and the tips
         var who = new Rectangle(80, 140 + drop, 440, 320);
@@ -152,6 +198,8 @@ internal static partial class ModernUi
                 var item = shift.Order[i];
                 var card = new Rectangle(sw / 2f - (n * 360) / 2f + i * 360 + 10, 140 + drop, 340, 320);
                 Panel(card, 30, border: 6, frame: shift.IsMade(i) ? Green : CafeStampInk);
+                if (shift.IsMade(i))
+                    UiShapes.Fill(new Rectangle(card.X + 6, card.Y + 6, card.Width - 12, card.Height - 12), 25, Green with { A = 34 });
                 var middle = new Vector2(card.X + card.Width / 2f, card.Y + 100);
                 if (item.IsDish)
                 {
@@ -163,7 +211,14 @@ internal static partial class ModernUi
                 Middle(CafeOrdersScreen.ItemName(item), card.X + card.Width / 2f, card.Y + 200, 32, Ink, UiWeight.Black);
                 float step = 62, start = card.X + card.Width / 2f - (item.Pieces.Count - 1) * step / 2f;
                 for (int k = 0; k < item.Pieces.Count; k++) DrawCafePiece(item.Pieces[k], new Vector2(start + k * step, card.Y + 262), 24);
-                if (shift.IsMade(i)) Middle(Text.Of("cafe.orders.ready"), card.X + card.Width / 2f, card.Y + 298, 26, Green, UiWeight.Black);
+                if (shift.IsMade(i))
+                {
+                    Middle(Text.Of("cafe.orders.ready"), card.X + card.Width / 2f, card.Y + 300, 26, Darker(Green, 0.15f), UiWeight.Black);
+                    var tick = new Vector2(card.X + card.Width - 50, card.Y + 50);
+                    UiShapes.Circle(tick, 28, Green);
+                    UiShapes.Line(tick + new Vector2(-13, 1), tick + new Vector2(-4, 11), 7, Color.White);
+                    UiShapes.Line(tick + new Vector2(-4, 11), tick + new Vector2(14, -10), 7, Color.White);
+                }
             }
         }
 
@@ -201,6 +256,9 @@ internal static partial class ModernUi
             case CafeOrdersPhase.Intro:
                 Prompt(sw, sh, Text.Of("cafe.orders.ask.title"), Text.Of("cafe.orders.ask.body", ("customers", CafeOrders.Customers)),
                     new[] { (Text.Of("cafe.orders.ask.start"), Green), (Text.Of("cabinet.ask.leave"), Blue) }, screen.Choice);
+                break;
+            case CafeOrdersPhase.Result:
+                DrawCafeShiftEnd(sw, sh, shift, UiMotion.EaseOut(appear));
                 break;
             case CafeOrdersPhase.ConfirmQuit:
                 Prompt(sw, sh, Text.Of("cafe.orders.quitAsk.title"), Text.Of("cafe.orders.quitAsk.body"),

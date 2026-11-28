@@ -151,8 +151,8 @@ internal static partial class ModernUi
         {
             UiFonts.Draw(Text.Of("filmDesk.cutLine", ("n", number++), ("turn", offered.Turn + 1)), x, line, 30, Ink, UiWeight.Black);
             string caption = screen.CaptionOf(offered.Turn) is { } words ? PhraseGroups.Shown(words) : Text.Of("filmDesk.noCaption");
-            UiFonts.Draw(Fitted(caption, wide, 26), x, line + 40, 26, Muted, UiWeight.ExtraBold);
-            line += 90;
+            UiFonts.Draw(Fitted(caption, wide, 26), x, line + 36, 26, Muted, UiWeight.ExtraBold);
+            line += 76;
         }
         if (screen.TurnAt(screen.Cursor) is { } under)
         {
