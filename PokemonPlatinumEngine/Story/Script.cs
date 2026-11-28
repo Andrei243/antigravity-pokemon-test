@@ -245,6 +245,8 @@ public enum Op
     Folk,
     // The neighbours (plan 43 · LF8): their lines, their flag and the battle for it
     Neighbour,
+    // The film desk (plan 43 · LF10): opened and waited for
+    Film,
 }
 
 /// <summary>How two numbers are compared in a condition.</summary>

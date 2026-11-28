@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 160 | 160 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1814 | 1751 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14340 | 13751 | 589 | 17 | 36 |
+| People of the hand-made maps (`map:`) | 1815 | 1752 | 63 | 1 | 0 |
+| Scripts (`script:`) | 14323 | 13736 | 587 | 17 | 36 |
 | People of the world (`world:`) | 8102 | 8063 | 39 | 4 | 0 |
-| **All** | 24556 | 23862 | 694 | 22 | 36 |
+| **All** | 24540 | 23848 | 692 | 22 | 36 |
 
 ## Not voiced, by decision
 
@@ -30,7 +30,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 
 ## The cast
 
-- Named characters: 1032 voices (424 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1031 voices (423 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 603 voices.
 - Archetypes in use: 247, with 746 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 429.
@@ -43,8 +43,8 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 |---|---|---|
 | `look:gentleman (any)` | 1221 | 54 |
 | `look:clerk (any)` | 623 | 17 |
-| `rival` | 614 | 20 |
 | `look:grunt (any)` | 612 | 0 |
+| `rival` | 609 | 20 |
 | `look:lady (any)` | 574 | 10 |
 | `look:lass (any)` | 553 | 22 |
 | `look:youngster (any)` | 521 | 32 |
@@ -130,7 +130,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:gentleman (any)` | 50 | 0 |
 | `class:young_couple (any)` | 50 | 0 |
 | `drayden` | 50 | 0 |
-| `prof_laventon` | 50 | 2 |
 | `clair` | 49 | 4 |
 | `depot_agent` | 49 | 3 |
 | `look:lockwork_agent_m (any)` | 49 | 0 |
@@ -173,6 +172,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:twin (any)` | 40 | 0 |
 | `colress` | 39 | 1 |
 | `hau` | 39 | 2 |
+| `prof_laventon` | 39 | 0 |
 | `roughneck` | 38 | 0 |
 | `wally` | 38 | 0 |
 | `baoba` | 37 | 0 |

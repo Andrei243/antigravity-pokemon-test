@@ -45,6 +45,9 @@ public sealed partial class GameFlow
     /// <summary>The Book of Tales (plan 46 · CP11).</summary>
     public BookOfTalesScreen BookOfTalesScreen { get; } = new();
     public ReplayListScreen ReplayListScreen { get; } = new();
+    /// <summary>The film desk (plan 43 · LF10), and where a film watched goes back to: the Vs. Recorder's list or the desk.</summary>
+    public FilmDeskScreen FilmDeskScreen { get; } = new();
+    public GameState FilmReturn { get; set; } = GameState.ReplayList;
     public MigrateScreen MigrateScreen { get; } = new();
     /// <summary>The title's HOME (plan 12 · Q28, Q29).</summary>
     public HomeScreen HomeScreen { get; } = new();

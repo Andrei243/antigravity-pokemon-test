@@ -232,7 +232,11 @@ internal static partial class ModernUi
         float keysWidth = NameEntry.Columns * KeyWidth + (NameEntry.Columns - 1) * KeyGap;
         float x0 = board.X + (board.Width - keysWidth) / 2f;
 
-        const float slotW = 96, slotH = 116, slotGap = 14;
+        // A name longer than the board holds at that width (a film's title, plan 43 · LF10) has its slots narrowed
+        const float slotH = 116;
+        float room = board.Width - 60;
+        float slotGap = entry.MaxLength * 96f + (entry.MaxLength - 1) * 14f > room ? 8f : 14f;
+        float slotW = MathF.Min(96f, (room - (entry.MaxLength - 1) * slotGap) / entry.MaxLength);
         float slotsWidth = entry.MaxLength * slotW + (entry.MaxLength - 1) * slotGap;
         float sx = board.X + (board.Width - slotsWidth) / 2f, sy = board.Y + 64;
         bool blink = (int)(FrameClock.Now * 2.5) % 2 == 0;
@@ -244,11 +248,15 @@ internal static partial class ModernUi
             if (i < entry.Text.Length)
             {
                 string ch = entry.Text[i].ToString();
-                float cw = UiFonts.Measure(ch, 72, UiWeight.Black);
-                UiFonts.DrawCentered(ch, slot.X + (slot.Width - cw) / 2f, slot.Y + slot.Height / 2f, 72, Ink, UiWeight.Black);
+                float letter = MathF.Min(72f, slotW * 0.75f);
+                float cw = UiFonts.Measure(ch, letter, UiWeight.Black);
+                UiFonts.DrawCentered(ch, slot.X + (slot.Width - cw) / 2f, slot.Y + slot.Height / 2f, letter, Ink, UiWeight.Black);
             }
             else if (next && blink)
-                UiShapes.Fill(new Rectangle(slot.X + 26, slot.Y + slot.Height - 30, slot.Width - 52, 6), 3, Selection);
+            {
+                float inset = slotW >= 96f ? 26f : slotW * 0.27f;
+                UiShapes.Fill(new Rectangle(slot.X + inset, slot.Y + slot.Height - 30, slot.Width - 2 * inset, 6), 3, Selection);
+            }
         }
 
         Keyboard(new Vector2(x0, board.Y + 250), entry);

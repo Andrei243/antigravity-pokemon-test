@@ -32,6 +32,7 @@ partial class Harness
         if (part is "home") LifestyleHome();
         if (part is "spots") LifestyleSpots();
         if (part is "neighbours") LifestyleNeighbours();
+        if (part is "films") LifestyleFilms();
     }
 
     private void LifestyleCard()

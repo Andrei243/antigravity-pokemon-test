@@ -133,6 +133,24 @@
           "Fiecare duplă e o luptă, jucată după scenariu."
         ]
       }
+    },
+    "film_editor": {
+      "name": {
+        "en": [
+          "Editor Sprocket"
+        ],
+        "text": [
+          "Monteurul Sprocket"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A good battle is better still with the dull parts cut out."
+        ],
+        "text": [
+          "O luptă bună e și mai bună fără părțile plictisitoare."
+        ]
+      }
     }
   },
   "signs": {

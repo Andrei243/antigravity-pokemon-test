@@ -1030,6 +1030,9 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     /// <summary>The phrase a test gives unless it says otherwise: two of our own words.</summary>
     public static IReadOnlyList<string> DefaultPhrase => new[] { "feelings:happy", "small:together" };
 
+    /// <summary>The films a visit to the film desk keeps, as a test says (plan 43 · LF10).</summary>
+    public int FilmsKept { get; set; }
+
     public void Open(ScriptScreen screen, NPC? subject, string? counter = null)
     {
         Shown("open a screen");
@@ -1046,6 +1049,8 @@ public sealed partial class HeadlessScriptHost : IScriptHost
         Answer = 0;
         // The team's Pokémon a script asks to have chosen: the one the test says (none, 255, to back out)
         if (screen == ScriptScreen.ChoosePokemon) Answer = PokemonChoice;
+        // The film desk (plan 43 · LF10): as many films kept as the test says
+        if (screen == ScriptScreen.FilmDesk) Answer = FilmsKept;
         // A panel of the Ruins of Alph: put together, unless the test says it was left (plan 20 · J5)
         if (screen == ScriptScreen.AlphPuzzle) Answer = PuzzleSolved ? 1 : 0;
         // A map on a wall (plan 08 · P8): it opens where the region has one, unless the test says it has none

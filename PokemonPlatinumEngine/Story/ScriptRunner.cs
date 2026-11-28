@@ -406,6 +406,8 @@ public sealed partial class ScriptRunner
         // The cafés' menu and the swapper's offer are questions, the card a screen; the rest is paid, said or counted (plan 43 · LF9)
         Op.Cafe => i.Name is "menu" or "card" or "orders",
         Op.Folk => i.Name == "swap",
+        // The film desk is the player's to work (plan 43 · LF10)
+        Op.Film => true,
         // The battle for a neighbour's flag is the player's to fight; the rest is said or counted (plan 43 · LF8)
         Op.Neighbour => i.Name == "battle",
         // A drill is a screen the player plays; the rest is asked and changed without one (plan 36 · TR2)
@@ -1636,6 +1638,11 @@ public sealed partial class ScriptRunner
                 break;
             case Op.Folk:
                 FolkCommand(i);
+                break;
+            // The film desk (plan 43 · LF10): waited for, RESULT the films kept
+            case Op.Film:
+                host.Open(ScriptScreen.FilmDesk, Subject);
+                afterBusy = () => Result = host.Answer;
                 break;
             // The neighbours (plan 43 · LF8)
             case Op.Neighbour:

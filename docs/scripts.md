@@ -1566,6 +1566,14 @@ Plan 43 · LF8 (`Models/Neighbours.cs`, `Data/neighbours.json`, `Story/ScriptRun
 | `neighbour battle` | Their battle, a trainer's like any other, which may be lost at no cost: `RESULT` 1 won, 0 lost. The team is whole again before it. |
 | `neighbour take` | Their flag taken, once a day, and taken down from over their PC: `RESULT` the home's new rank (2 to 4) where this flag raised it, else 0; `{thing}` their name, `{price}` the pieces the home holds. |
 
+### The film desk
+
+Plan 43 · LF10 (`UI/FilmDeskScreen.cs`; rulings, "The film desk"). The desk cuts a film from a recording of the Vs. Recorder's folder and is waited for like any screen; it changes nothing of the game or the story.
+
+| Command | What it does |
+|---|---|
+| `film` | Opens the film desk over the field and waits until it is left: `RESULT` the films kept this visit (0 with none, and with a host that has no desk). |
+
 ### The rides
 
 Plan 42 · PS7 (`Models/Rides/TrickSurf.cs`, `Data/surf-courses.json`; `docs/mechanics/rulings.md`, "Trick surfing"). Words of `ride` (`Op.Ride`), told from the Ride Pager's `ride "Tauros"` and `ride off` (`Op.RidePokemon`) by the word after it; Hau'oli's surf hut (`hauoli_city.SurfHut`) says them. A course's id must be one of `surf-courses.json`'s.

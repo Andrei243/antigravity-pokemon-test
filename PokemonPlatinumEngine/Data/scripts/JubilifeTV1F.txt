@@ -146,3 +146,25 @@ label Wrap
 label Great
   say "Magnificent! That's the take the posters will be painted from!"
   end
+
+
+# The film desk (plan 43 · LF10; rulings, "The film desk"): an editor of ours cuts a film from a battle kept on the
+# Vs. Recorder. The turns with a moment in them are offered, up to six are cut, each with a caption of two words, and the
+# film gets a title and a song heard. It is watched from the Vs. Recorder's FILMS tab.
+script FilmDesk
+  face self player
+  speaker "Editor Sprocket"
+  say "Sprocket's the name, and cutting film is the game. I take a battle off a Vs. Recorder and keep only the good parts."
+  ask "Shall we have a look at your recordings?"
+  if no goto Later
+  film
+  speaker "Editor Sprocket"
+  if result == 0 goto Nothing
+  say "That's one for the shelf! Open your Vs. Recorder and look for its films to watch it again."
+  end
+label Nothing
+  say "Nothing on the shelf this time. The desk's here whenever you have a battle worth keeping."
+  end
+label Later
+  say "Another day, then. Good battles keep."
+  end

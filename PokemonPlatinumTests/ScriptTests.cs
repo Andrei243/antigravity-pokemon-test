@@ -323,6 +323,7 @@ public class ScriptTests
           neighbour taken
           neighbour battle
           neighbour take
+          film
           train open
           train drill
           train reset all

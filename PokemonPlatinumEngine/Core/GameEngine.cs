@@ -199,7 +199,9 @@ public enum GameState
     /// <summary>The body between kits: a crossing between a chibi region and a grown one shows the change (plan 30).</summary>
     KitCrossing,
     /// <summary>The café of orders, a script's <c>cafe orders</c> waiting on its shift (plan 42 · PS10).</summary>
-    CafeOrders
+    CafeOrders,
+    /// <summary>The film desk, a script's <c>film</c> waiting on it (plan 43 · LF10).</summary>
+    FilmDesk
 }
 
 public partial class GameEngine
@@ -1556,6 +1558,8 @@ public partial class GameEngine
                     AudioManager.Giant = flow.Battle.Result == BattleResult.None && flow.Battle.GiantStands;
                     // ...and its tale layer while a tale is told over the field (plan 46 · CP12)
                     AudioManager.Tale = flow.Battle.Result == BattleResult.None ? flow.Battle.TaleLayer : null;
+                    // A film with a song of its own keeps it as it is (plan 43 · LF10)
+                    if (flow.Battle.Reel?.Film.Song != null) QuietTheBattlesArrangements();
                     // A recording watched (plan 08 · P11) ends back on the Vs. Recorder's list, and leaves nothing behind
                     if (KeepThePremiere())
                     {
@@ -1867,6 +1871,9 @@ public partial class GameEngine
                 break;
             case GameState.CafeOrders:
                 UpdateCafeOrders(dt);
+                break;
+            case GameState.FilmDesk:
+                UpdateFilmDesk(dt);
                 break;
             case GameState.CafeCard:
                 UpdateCafeCard();
@@ -3776,6 +3783,9 @@ public partial class GameEngine
             case GameState.CafeCard:
                 ModernUi.DrawCafeCard(VirtualWidth, VirtualHeight, flow.CafeCardScreen);
                 break;
+            case GameState.FilmDesk:
+                ModernUi.DrawFilmDesk(VirtualWidth, VirtualHeight, flow.FilmDeskScreen);
+                break;
             case GameState.Studio:
                 ModernUi.DrawStudio(VirtualWidth, VirtualHeight, flow.StudioScreen, StudioFigureNow(), StudioPokemonNow());
                 break;
@@ -4025,6 +4035,7 @@ public partial class GameEngine
                 else if (scene == GameState.KitCrossing) flow.KitCrossingScreen.Draw(VirtualWidth, VirtualHeight);
                 else if (scene == GameState.BagMenu) flow.BagScreen.Draw(VirtualWidth, VirtualHeight, flow.Bag, flow.Party, EvolutionContextNow());
                 else if (scene == GameState.ReplayList) flow.ReplayListScreen.Draw(VirtualWidth, VirtualHeight);
+                else if (scene == GameState.FilmDesk) ModernUi.DrawFilmDesk(VirtualWidth, VirtualHeight, flow.FilmDeskScreen);
                 else if (scene == GameState.SuperContest) flow.SuperContestScreen.Draw(VirtualWidth, VirtualHeight);
                 else if (scene == GameState.Appeals) flow.AppealScreen.Draw(VirtualWidth, VirtualHeight);
                 else if (scene == GameState.HallOfFameCeremony) flow.Ceremony.Draw(VirtualWidth, VirtualHeight);

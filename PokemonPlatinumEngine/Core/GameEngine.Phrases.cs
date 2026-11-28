@@ -42,6 +42,13 @@ public partial class GameEngine
             CloseGreetingPicker();
             return;
         }
+        // A film's caption (plan 43 · LF10): kept in the film alone, never the story, whose last phrase the folk chat with
+        if (flow.PhrasesReturn == GameState.FilmDesk)
+        {
+            flow.PhrasesReturn = GameState.Overworld;
+            CloseCaptionPicker();
+            return;
+        }
         if (flow.PhraseScreen.Outcome is IReadOnlyList<string> phrase && PhraseGroups.IsWhole(phrase))
         {
             flow.Story.SetPhrase(flow.PhraseScreen.Name, phrase);

@@ -20,6 +20,14 @@ public sealed record ReplayEntry(string Path, string FileName, BattleRecordFile?
     public string Notice => BattleRecordFile.Notice(Refused);
 }
 
+/// <summary>One file of the film desk's folder: the film it holds, or why it can't be played.</summary>
+public sealed record FilmEntry(string Path, string FileName, Models.Film? Film, ReplayRefusal Refused)
+{
+    public bool Playable => Film != null && Refused == ReplayRefusal.None;
+
+    public string Notice => BattleRecordFile.Notice(Refused);
+}
+
 /// <summary>
 /// The Vs. Recorder's list (plan 08 · P11; style guide, "Menu screens", "Vs. Recorder"): the battles kept in
 /// <c>replays</c> beside the saves, newest first, the one under the cursor told on the right, and a file the game
@@ -45,6 +53,25 @@ public class ReplayListScreen
 
     /// <summary>The first row the list shows.</summary>
     public int FirstRow { get; private set; }
+
+    /// <summary>The films cut from them (plan 43 · LF10): with one there, the list has a FILMS tab beside the recordings'.</summary>
+    public IReadOnlyList<FilmEntry> Films { get; private set; } = Array.Empty<FilmEntry>();
+
+    /// <summary>Whether there is a film, and so a tab strip.</summary>
+    public bool HasFilms => Films.Count > 0;
+
+    /// <summary>The FILMS tab is the one shown.</summary>
+    public bool OnFilms { get; private set; }
+
+    public int FilmCursor { get; private set; }
+    public int FirstFilm { get; private set; }
+
+    public FilmEntry? SelectedFilm => OnFilms && FilmCursor >= 0 && FilmCursor < Films.Count ? Films[FilmCursor] : null;
+
+    /// <summary>The rows a panel under the tab strip holds.</summary>
+    public static int RowsUnderTabs => ModernUi.RowsIn(ModernUi.ContentBottom - ModernUi.ContentTop - ModernUi.FilmTabsRoom);
+
+    private FilmEntry? chosenFilm;
 
     /// <summary>The recording under the cursor; null with none.</summary>
     public ReplayEntry? Selected => Cursor >= 0 && Cursor < Entries.Count ? Entries[Cursor] : null;
@@ -75,9 +102,28 @@ public class ReplayListScreen
             .Select(e => e.Entry).ToList();
     }
 
-    public void Open(IReadOnlyList<ReplayEntry> entries)
+    /// <summary>Every film of a folder, newest first, as <see cref="Read"/> has recordings.</summary>
+    public static List<FilmEntry> ReadFilms(string folder)
+    {
+        if (!Directory.Exists(folder)) return new List<FilmEntry>();
+        return Directory.EnumerateFiles(folder, "*." + BattleRecordFile.Extension)
+            .Select(path =>
+            {
+                var reading = Models.Film.ReadFile(path);
+                return new FilmEntry(path, System.IO.Path.GetFileNameWithoutExtension(path), reading.Film, reading.Refused);
+            })
+            .OrderByDescending(e => e.FileName, StringComparer.Ordinal)
+            .ToList();
+    }
+
+    public void Open(IReadOnlyList<ReplayEntry> entries, IReadOnlyList<FilmEntry>? films = null)
     {
         Entries = entries;
+        Films = films ?? Array.Empty<FilmEntry>();
+        OnFilms = false;
+        FilmCursor = 0;
+        FirstFilm = 0;
+        chosenFilm = null;
         Cursor = 0;
         FirstRow = 0;
         chosen = null;
@@ -91,7 +137,25 @@ public class ReplayListScreen
     {
         IsActive = true;
         chosen = null;
+        chosenFilm = null;
         openAge = AppearTime;
+    }
+
+    /// <summary>Left or right: between the recordings and the films, where there is a film.</summary>
+    public void ChangeTab()
+    {
+        if (!HasFilms) return;
+        OnFilms = !OnFilms;
+        FirstRow = UiNav.Window(0, Cursor, Entries.Count, HasFilms ? RowsUnderTabs : VisibleRows);
+        AudioManager.PlaySound("cursor");
+    }
+
+    /// <summary>The film chosen to watch, handed over once.</summary>
+    public FilmEntry? TakeFilmChoice()
+    {
+        var film = chosenFilm;
+        chosenFilm = null;
+        return film;
     }
 
     public void Close() => IsActive = false;
@@ -99,11 +163,20 @@ public class ReplayListScreen
     /// <summary>The cursor up (−1) or down (+1), wrapping round.</summary>
     public void Move(int delta)
     {
+        if (OnFilms)
+        {
+            int film = UiNav.Wrap(FilmCursor, delta, Films.Count);
+            if (film == FilmCursor) return;
+            FilmCursor = film;
+            FirstFilm = UiNav.Window(FirstFilm, FilmCursor, Films.Count, RowsUnderTabs);
+            AudioManager.PlaySound("cursor");
+            return;
+        }
         if (Entries.Count == 0) return;
         int next = UiNav.Wrap(Cursor, delta, Entries.Count);
         if (next == Cursor) return;
         Cursor = next;
-        FirstRow = UiNav.Window(FirstRow, Cursor, Entries.Count, VisibleRows);
+        FirstRow = UiNav.Window(FirstRow, Cursor, Entries.Count, HasFilms ? RowsUnderTabs : VisibleRows);
         AudioManager.PlaySound("cursor");
     }
 
@@ -113,6 +186,18 @@ public class ReplayListScreen
     /// </summary>
     public void Confirm()
     {
+        if (OnFilms)
+        {
+            if (SelectedFilm is not { Playable: true } film)
+            {
+                AudioManager.PlaySound("error");
+                return;
+            }
+            chosenFilm = film;
+            IsActive = false;
+            AudioManager.PlaySound("select");
+            return;
+        }
         if (Selected is not { } entry) return;
         if (!entry.Playable)
         {
@@ -145,6 +230,7 @@ public class ReplayListScreen
         openAge += dt;
         if (InputManager.IsActionPressed(GameAction.Up)) Move(-1);
         else if (InputManager.IsActionPressed(GameAction.Down)) Move(1);
+        else if (InputManager.IsActionPressed(GameAction.Left) || InputManager.IsActionPressed(GameAction.Right)) ChangeTab();
         else if (InputManager.IsActionPressed(GameAction.Confirm)) Confirm();
         else if (InputManager.IsActionPressed(GameAction.Cancel)) Cancel();
     }

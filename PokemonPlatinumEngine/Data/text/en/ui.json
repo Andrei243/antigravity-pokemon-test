@@ -2631,7 +2631,8 @@
     "banner": "REPLAY",
     "fast": "×3",
     "hintFast": "Hold: ×3",
-    "broke": "The recording can't be played on from here."
+    "broke": "The recording can't be played on from here.",
+    "tab": { "battles": "BATTLES", "films": "FILMS" }
   },
   "records": {
     "title": "BATTLE RECORDS",
@@ -8159,6 +8160,52 @@
       "wilma_s": "No more flags today. Come by tomorrow, and bring an appetite.",
       "ambrose": "You've already got it for today. Rest your team and come back tomorrow.",
       "isra": "My flag is yours for today. Tomorrow I'll be stronger."
+    }
+  },
+  "filmDesk": {
+    "heading": "FILM DESK",
+    "hint": {
+      "cut": "Cut",
+      "choose": "Choose",
+      "change": "Change"
+    },
+    "empty": "There's no battle on the Vs. Recorder to cut a film from yet.",
+    "nothing": "This battle has no moment to cut.",
+    "full": "A film holds {most} cuts at most.",
+    "noCuts": "Choose at least one cut first.",
+    "kept": "The film is kept.",
+    "notKept": "The film couldn't be kept.",
+    "untitled": "Untitled",
+    "titleOfFilm": "THE FILM'S TITLE",
+    "titleBlurb": "{most} letters at most. Left empty, the film is untitled.",
+    "ownMusic": "The battle's own music",
+    "cuts": "{n} / {most} CUTS",
+    "cutLine": "Cut {n}: turn {turn}",
+    "noCaption": "No caption",
+    "cutTag": "CUT",
+    "oneCut": "1 CUT",
+    "cutCount": "{n} CUTS",
+    "banner": "FILM",
+    "row": {
+      "title": "TITLE",
+      "song": "SONG",
+      "turn": "Turn {turn}",
+      "preview": "PREVIEW",
+      "keep": "KEEP"
+    },
+    "moment": {
+      "knockOut": "a knockout",
+      "criticalHit": "a critical hit",
+      "superEffective": "super effective",
+      "power": "a great power",
+      "lastPokemon": "the last Pokémon",
+      "catch": "a catch",
+      "finish": "the finish"
+    },
+    "card": {
+      "end": "The End",
+      "later": "A little later...",
+      "against": "{player}'s battle with {foe}"
     }
   }
 }

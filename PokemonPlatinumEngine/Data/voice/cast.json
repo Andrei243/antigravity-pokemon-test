@@ -4663,6 +4663,10 @@
         "accent": "en-us"
       }
     },
+    "editor_sprocket": {
+      "note": "first spoken at JubilifeTV1F.txt(156)",
+      "provisional": true
+    },
     "edwin": {
       "note": "first spoken at phone.txt(238)",
       "brief": {
@@ -11744,6 +11748,7 @@
     "Dusty": "dusty",
     "Dyer": "dyer",
     "Dylan": "dylan",
+    "Editor Sprocket": "editor_sprocket",
     "Edwin": "edwin",
     "Elder": "elder",
     "Elder Li": "elder_li",

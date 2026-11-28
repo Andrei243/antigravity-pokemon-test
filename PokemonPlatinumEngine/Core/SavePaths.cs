@@ -115,6 +115,9 @@ public sealed class SavePaths
     /// <summary>The folder the Vs. Recorder keeps its battles in (plan 08 · P10, <see cref="Battle.Sim.BattleRecordFile"/>).</summary>
     public const string ReplaysName = "replays";
 
+    /// <summary>The folder the film desk keeps its films in (plan 43 · LF10, <see cref="Models.Film"/>).</summary>
+    public const string FilmsName = "films";
+
     /// <summary>The folder a player drops their own saves and Pokémon files in for the migration (plan 08 · P21): read, and never written.</summary>
     public const string MigrateName = "migrate";
 
@@ -180,6 +183,7 @@ public sealed class SavePaths
     public const string PhotosName = "photos";
     public string Photos => Path.Combine(Folder, PhotosName);
     public string Replays => Path.Combine(Folder, ReplaysName);
+    public string Films => Path.Combine(Folder, FilmsName);
     public string Migrate => Path.Combine(Folder, MigrateName);
     public string Splits => Path.Combine(Folder, SplitsName);
 
@@ -273,6 +277,7 @@ public sealed class SavePaths
         Row($"{CrashReport.FolderName}/", "a report for each time the game stopped unexpectedly");
         Row(CrashReport.SaveName, "the game as it stood the last time it did");
         Row($"{ReplaysName}/", "the battles kept on the Vs. Recorder");
+        Row($"{FilmsName}/", "the films cut from them at the film desk");
         Row(SplitsName, "the run timer's splits, while its option is on");
         Row($"{StreamName}/", "the streamer kit's files, while its option is on: the live feed, an overlay and a LiveSplit file");
         Row($"{TrainersName}/", "friends' trainer files for the battle room, read (and written when you export one)");
