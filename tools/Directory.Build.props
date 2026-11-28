@@ -1,0 +1,7 @@
+<Project>
+  <!-- The tools' download caches (the decompilations, PokeAPI, Gemini's answers) are git-ignored and never built;
+       left out of every tool project so Visual Studio doesn't list their thousands of files (the cries' WAVs among them) -->
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);.cache/**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>
