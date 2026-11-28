@@ -211,8 +211,17 @@ public sealed class OpenWildField
     /// </summary>
     public bool OursOpen { get; set; }
 
-    /// <summary>Whether a row is in its zone's draw now: met at the hour and the weather, and a row of ours only while they are open.</summary>
-    public bool InTheDraw(OpenSlot slot, FieldWeather weather) => (OursOpen || !slot.Ours) && MetAt(slot, Now, weather);
+    /// <summary>
+    /// The season the zones' tables are read in (plan 46 · CP16; the engine's, where the region has seasons), null where
+    /// it has none, which reads them as in spring.
+    /// </summary>
+    public Season? Season { get; set; }
+
+    /// <summary>Whether a row is in its zone's draw now: met at the hour, the weather and the season, and a row of ours only while they are open.</summary>
+    public bool InTheDraw(OpenSlot slot, FieldWeather weather) => (OursOpen || !slot.Ours) && MetAt(slot, Now, weather) && InSeason(slot, Season);
+
+    /// <summary>Whether a row is met in a season: one naming no season always; one naming some only in them, no season (a region without) being spring.</summary>
+    public static bool InSeason(OpenSlot slot, Season? season) => slot.Seasons == null || slot.Seasons.Contains(season ?? Core.Season.Spring);
 
     /// <summary>The favoured type and strength the powers in force give the spawner: the Type Power's, or none.</summary>
     public static (PokemonType Type, int Strength)? FavouredBy(Models.PowerState powers) =>

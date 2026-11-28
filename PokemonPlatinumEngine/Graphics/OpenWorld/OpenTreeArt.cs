@@ -197,8 +197,10 @@ internal static class OpenTreeArt
     /// <see cref="OpenFoliage.TreeScale"/> over that): a bending trunk, five or six boughs into the crown, and some 110
     /// cards of leaves through it.
     /// </summary>
-    public static MeshBuilder Broadleaf(int variant)
+    public static MeshBuilder Broadleaf(int variant, OpenSeasonLook? season = null)
     {
+        // (a season's crowns, plan 46 · CP16; none is the open world's own)
+        var look = season ?? OpenSeasonLook.Default;
         var b = new MeshBuilder();
         int s = 500 + variant * 37;
         var bark = Mix(Rgb(92, 76, 62), Rgb(110, 92, 70), Rand(s, 0, 1));
@@ -236,8 +238,8 @@ internal static class OpenTreeArt
 
         // The leaves: cards through the crown, more of them toward its outside, each facing more or less outward and
         // every second one crossed by another, all shaded as one rounded crown
-        var dark = Mix(Rgb(44, 96, 40), Rgb(54, 106, 44), Rand(s, 0, 12));
-        var light = Mix(Rgb(120, 182, 70), Rgb(142, 196, 78), Rand(s, 0, 13));
+        var dark = Mix(look.BroadDark.A, look.BroadDark.B, Rand(s, 0, 12));
+        var light = Mix(look.BroadLight.A, look.BroadLight.B, Rand(s, 0, 13));
         var core = crown - new Vector3(0, radii.Y * 0.35f, 0);
         const int cards = 112;
         for (int i = 0; i < cards; i++)
@@ -277,8 +279,9 @@ internal static class OpenTreeArt
     /// A pine of a variant, standing at the origin, about 5.6 units tall at size one: a straight trunk bare at its
     /// foot and whorls of boughs of needles up it, long and drooping low down, short and lifted toward its top.
     /// </summary>
-    public static MeshBuilder Pine(int variant)
+    public static MeshBuilder Pine(int variant, OpenSeasonLook? season = null)
     {
+        var look = season ?? OpenSeasonLook.Default;
         var b = new MeshBuilder();
         int s = 900 + variant * 41;
         var bark = Mix(Rgb(82, 62, 50), Rgb(96, 72, 54), Rand(s, 0, 1));
@@ -290,8 +293,8 @@ internal static class OpenTreeArt
             Tube(b, new Vector3(0, height * t0, 0), new Vector3(0, height * t1, 0), 0.13f * (1f - t0 * 0.9f) + (i == 0 ? 0.01f : 0f), 0.13f * (1f - t1 * 0.9f), 8, bark, t0 * 2.2f, t1 * 2.2f);
         }
 
-        var dark = Mix(Rgb(30, 76, 52), Rgb(36, 84, 54), Rand(s, 0, 3));
-        var light = Mix(Rgb(84, 142, 86), Rgb(98, 154, 90), Rand(s, 0, 4));
+        var dark = Mix(look.PineDark.A, look.PineDark.B, Rand(s, 0, 3));
+        var light = Mix(look.PineLight.A, look.PineLight.B, Rand(s, 0, 4));
         float low = 1.0f + Rand(s, 0, 5) * 0.4f, spread = 1.45f + Rand(s, 0, 6) * 0.3f;
         const int whorls = 12;
         for (int k = 0; k < whorls; k++)

@@ -89,6 +89,11 @@ public partial class GameEngine
         field.Wild.MoreStanding = OpenWildField.MoreStandingBy(flow.Powers);
         // and with the rows of our own species once the region's slots of ours are open (plan 03 · D15, plan 34 · PD9)
         field.Wild.OursOpen = Overworld.OursSlots.Open(Here, flow.Story);
+        // and in the season where the region has seasons (plan 46 · CP16): its rows by season, and its land's covers
+        // (the ground a battle is fought on) read as the season has them; null everywhere else
+        var seasonHere = SeasonOnOpen(field.Map);
+        field.Wild.Season = seasonHere;
+        if (field.Map.Land is { } seasonalLand) seasonalLand.Season = seasonHere;
         if (ScriptRunning)
         {
             // A script that begins takes the player off the mount (plan 30 · FM12)

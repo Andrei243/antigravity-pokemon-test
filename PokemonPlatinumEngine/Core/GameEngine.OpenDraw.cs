@@ -152,7 +152,7 @@ public partial class GameEngine
         return new OpenScene(open.Map, V(feet), yaw, pose, OpenPlayerLook,
             V(eye), V(target), GameClock.Hour, OpenWeatherHere(open), (float)openUnderRock.Share, FrameClock.Now,
             body.Stance == OpenStance.Swimming, (float)openCamera.RideLens(OrbitCamera.LensFor(world.Camera.Lens)), figures, OpenWalkersOf(open, figures),
-            mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share);
+            mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, SeasonOnOpen(open.Map));
     }
 
     // ------------------------------------------------------------------ the dens' beams (plan 33 · GL3)
@@ -323,6 +323,19 @@ public partial class GameEngine
             set => game.OpenViewOverride = value;
         }
 
+        /// <summary>
+        /// Whether an open map of no region of the data (the harness's labs) is drawn and met in the field's season (plan
+        /// 46 · CP16), or null for the region's own word; the season itself is the options' (<c>GameSettings.Season</c>).
+        /// </summary>
+        public bool? OpenSeasons
+        {
+            get => game.OpenSeasonsOverride;
+            set => game.OpenSeasonsOverride = value;
+        }
+
+        /// <summary>The season the open map the player stands in is drawn in, or null.</summary>
+        public Season? OpenSeasonHere => game.flow.Open is { } open ? game.SeasonOnOpen(open.Map) : null;
+
         /// <summary>The open map's weather where the player stands, as the renderer takes it.</summary>
         public FieldWeather OpenWeatherHere => game.flow.Open is { } open ? game.OpenWeatherHere(open) : FieldWeather.Clear;
 
@@ -354,7 +367,7 @@ public partial class GameEngine
             game.openCamera.Settle();
             renderer.Rings.Reset();
             renderer.Rings.Move(new OpenVec(scene.Feet.X, scene.Feet.Y, scene.Feet.Z));
-            renderer.Stream.Use(open.Map);
+            renderer.Stream.Use(open.Map, scene.Season);
             renderer.Stream.Settle(renderer.Rings, new OpenVec(scene.Feet.X, scene.Feet.Y, scene.Feet.Z));
             game.openViewSettled = false;
         }

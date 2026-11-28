@@ -151,6 +151,107 @@
         ],
         "additionalProperties": false
       }
+    },
+    "seasons": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "cover": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "highland": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "snow": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "shore": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "paint": {
+            "type": "array",
+            "items": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "cover": {
+                  "enum": [
+                    "Grass",
+                    "GrassLight",
+                    "GrassDeep",
+                    "Path",
+                    "Rock",
+                    "RockDark",
+                    "CaveFloor",
+                    "Highland",
+                    "Sand",
+                    "Snow",
+                    "Mud",
+                    "ClimbableRock",
+                    "Paving"
+                  ]
+                },
+                "polygon": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "$ref": "#/properties/areas/items/properties/polygon/items"
+                  }
+                },
+                "at": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "radius": {
+                  "type": "number"
+                },
+                "minY": {
+                  "type": "number"
+                },
+                "maxY": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "cover"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "required": [

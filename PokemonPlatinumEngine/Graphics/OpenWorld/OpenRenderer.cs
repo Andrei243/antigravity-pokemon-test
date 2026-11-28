@@ -9,7 +9,8 @@ namespace PokemonPlatinumEngine.Graphics.OpenWorld;
 
 /// <summary>
 /// What one frame of an open map shows: the map, the player, the camera, the hour, the weather and the cave's share, in
-/// metres; and (plan 32 · OW9) who and what stands there beside the player, and whom the grass parts round.
+/// metres; and (plan 32 · OW9) who and what stands there beside the player, and whom the grass parts round; and (plan
+/// 46 · CP16) the season it is drawn in, null where its region has none.
 /// </summary>
 internal sealed record OpenScene(
     OpenMap Map, Vector3 Feet, float Yaw, CharacterPose Pose, string? Look,
@@ -17,7 +18,7 @@ internal sealed record OpenScene(
     bool Swimming = false, float Lens = (float)OrbitCamera.LensDegrees,
     IReadOnlyList<OpenFigure>? Figures = null, IReadOnlyList<Vector3>? Walkers = null,
     OpenMountDraw? Mount = null, Matrix4x4? RiderRoot = null, IReadOnlyList<DenBeam>? Beams = null,
-    string? Mood = null, float MoodShare = 0f);
+    string? Mood = null, float MoodShare = 0f, Core.Season? Season = null);
 
 /// <summary>
 /// The mount as a frame draws it (plan 30 · FM13; style guide, "Open world", "The mount"): its ride form's model, its
@@ -112,12 +113,13 @@ internal sealed class OpenRenderer
     /// <summary>The step of the preset's target that is 1920 across: half of High's 4K, two thirds of Medium's, the whole of Low's.</summary>
     public static float StepFor(int targetWidth) => targetWidth <= SceneWidth ? 1f : SceneWidth / (float)targetWidth;
 
-    private void EnsureResources()
+    private void EnsureResources(Core.Season? season)
     {
         context.EnsureLoaded();
         shaders.Load();
         cascades.Ensure(context.Quality.ShadowMapSize);
-        foliage.Ensure(shaders);
+        // The trees and tufts in the season's look (plan 46 · CP16), made again and their impostors baked again only when it changes
+        foliage.Ensure(shaders, season);
         // The trees' impostors are baked once, before anything of a frame is set (the bake has its own light)
         foliage.BakeImpostors(context, shaders);
         if (resources) return;
@@ -135,7 +137,9 @@ internal sealed class OpenRenderer
     /// </summary>
     public void Render(OpenScene scene)
     {
-        EnsureResources();
+        EnsureResources(scene.Season);
+        // The covers' greens of the season (plan 46 · CP16), handed over only when it changes
+        shaders.SetCovers(scene.Season);
         // 1920×1080 on every preset; dynamic resolution steps under it, never over (plan 16 · T23)
         // (By the target's height in 16:9's width, so a wider canvas keeps its texels: the same number on 16:9)
         Step = StepFor((int)(context.Target.Texture.Height * 16L / 9)) * context.ResolutionStep;
@@ -144,7 +148,8 @@ internal sealed class OpenRenderer
         time = scene.Time;
         CaveShare = scene.CaveShare;
         // A place's own light (plan 33 · GL6: Spikemuth's night, the Darkest Day) over the hour's, before the weather
-        var rig = OpenLook.UnderRock(OpenLook.Weathered(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.CaveShare);
+        // and a season's light after the weather's, as the grid's (plan 46 · CP16; none is the rig itself)
+        var rig = OpenLook.UnderRock(ArtLook.Seasoned(OpenLook.Weathered(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.Season), scene.CaveShare);
         Rig = rig;
         float aspect = (float)context.PartWidth / context.PartHeight;
         var camera = new Camera3D(scene.Eye, scene.Target, Vector3.UnitY, Canvas2D.Layout.FovYFor(scene.Lens), CameraProjection.Perspective);
@@ -154,7 +159,8 @@ internal sealed class OpenRenderer
 
         // The chunks: what the camera sees first, then the rest within reach (another map begins the rings afresh)
         if (!ReferenceEquals(stream.Map, scene.Map)) rings.Reset();
-        stream.Use(scene.Map);
+        // (another season's covers read again, plan 46 · CP16)
+        stream.Use(scene.Map, scene.Season);
         rings.Move(feet);
         stream.Update(rings, feet, (x, z) => view.Sees(new Vector3(x * 32f, -400f, z * 32f), new Vector3(x * 32f + 32f, 800f, z * 32f + 32f)));
         PrepareHorizon(scene.Map);
