@@ -1295,6 +1295,18 @@
     "yourScore": "Pokémonul tău a obținut {score} puncte."
   },
 
+  "fieldCatch": {
+    "nothing": "Nu e niciun Pokémon sălbatic drept în față la care să arunci.",
+    "noBalls": "Nu ai nicio Poké Ball de aruncat.",
+    "nuzlocke": "Regulile aventurii tale: înfruntă-l în luptă ca să-l prinzi.",
+    "runMayNot": "Regulile aventurii tale nu te lasă să porți acest Pokémon.",
+    "fights": "{name} s-a eliberat și s-a întors să lupte!",
+    "fled": "{name} s-a eliberat și a fugit!",
+    "brokeFree": "{name} s-a eliberat! Acum stă cu ochii pe tine.",
+    "fellShort": "Mingea a căzut prea aproape. Ai ridicat-o din nou.",
+    "caught": "Prins! {name} a fost prins!",
+    "caughtToBox": "Prins! {name} a fost prins și trimis în cutii."
+  },
   "objectives": {
     "downstairs": "Coboară scările. Mama se întreabă unde ai rămas.",
     "rivalHome": "Treci pe la {rival}, alături. Se grăbește tare din cauza a ceva.",
@@ -1445,7 +1457,9 @@
     "hisuiWallflower": "Așteaptă-l pe profesor la Wallflower, pe Canala Avenue, în partea de vest a satului.",
     "hisuiHall": "Mergi la Galaxy Hall, pe Floaro Main Street. Comandantul Kamado te va primi.",
     "hisuiQuarters": "Odihnește-te în locuința ta, chiar la est de Galaxy Hall.",
-    "hisuiTrial": "Proba de intrare în Survey Corps te așteaptă dincolo de poarta din față, în Obsidian Fieldlands. Până aici merge Hisui deocamdată.",
+    "hisuiTrial": "Vorbește cu paznicii de la poarta din față: proba de intrare în Survey Corps te așteaptă în Obsidian Fieldlands.",
+    "hisuiCatch": "Prinde trei Pokémon din câmp, apoi întoarce-te la profesorul Laventon, în tabăra de bază.",
+    "hisuiExplore": "Ești membru al Survey Corps. Explorează Obsidian Fieldlands și completează Pokédex-ul profesorului. Până aici merge Hisui deocamdată.",
     "galarDownstairs": "Coboară. Mama are vești despre Hop.",
     "galarHop": "Hop te așteaptă în fața casei.",
     "galarStation": "Urcă pe Drumul 1 până la Gara din Wedgehurst și urează-i lui Leon bun venit acasă.",
@@ -2295,7 +2309,7 @@
       "stepsFoot": "PAȘI PE JOS", "stepsSurf": "PAȘI PE APĂ", "stepsCycle": "PAȘI CU BICICLETA", "stepsDive": "PAȘI SUB APĂ",
       "wildWon": "LUPTE SĂLBATICE CÂȘTIGATE", "wildLost": "LUPTE SĂLBATICE PIERDUTE", "wildRan": "FUGI DE POKÉMONI", "wildFled": "AU FUGIT DE TINE",
       "trainerWon": "ANTRENORI ÎNVINȘI", "trainerLost": "PIERDUT ÎN FAȚA ANTRENORILOR", "whiteouts": "LEȘINURI", "retries": "LUPTE REÎNCERCATE",
-      "encounters": "POKÉMONI SĂLBATICI ÎNTÂLNIȚI", "caught": "POKÉMONI PRINȘI", "newSpecies": "SPECII NOI PRINSE",
+      "encounters": "POKÉMONI SĂLBATICI ÎNTÂLNIȚI", "caught": "POKÉMONI PRINȘI", "newSpecies": "SPECII NOI PRINSE", "fieldCaught": "PRINȘI DIN CÂMP",
       "levelled": "NIVELURI CÂȘTIGATE ÎN LUPTĂ", "evolutions": "EVOLUȚII"
     },
     "medals": {
@@ -3905,7 +3919,7 @@
     "action": {
       "Up": "Sus", "Down": "Jos", "Left": "Stânga", "Right": "Dreapta", "Confirm": "Confirmă, vorbește, citește", "Cancel": "Înapoi", "Menu": "Meniu",
       "Run": "Fugă (ținut apăsat)", "Item": "Obiect înregistrat", "Poketch": "Scoate sau ascunde Pokétch-ul", "PoketchApp": "Următoarea aplicație Pokétch",
-      "PoketchTouch": "Atinge Pokétch-ul", "PageLeft": "Pagina înapoi", "PageRight": "Pagina înainte", "Fullscreen": "Ecran complet", "Mute": "Sunet pornit sau oprit", "Screenshot": "Fă o captură de ecran", "Report": "Scrie un raport de reluat", "Photo": "Modul foto", "Mount": "Urcă sau coboară", "LetsGo": "Hai, la luptă"
+      "PoketchTouch": "Atinge Pokétch-ul", "PageLeft": "Pagina înapoi", "PageRight": "Pagina înainte", "Fullscreen": "Ecran complet", "Mute": "Sunet pornit sau oprit", "Screenshot": "Fă o captură de ecran", "Report": "Scrie un raport de reluat", "Photo": "Modul foto", "Mount": "Urcă sau coboară", "LetsGo": "Hai, la luptă, sau aruncă o minge"
     },
     "page": {
       "title": "COMENZI",

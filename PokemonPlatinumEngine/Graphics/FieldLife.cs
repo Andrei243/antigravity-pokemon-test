@@ -998,6 +998,8 @@ internal static partial class LifeArt
         PaintMarks(c);
         // The DexNav's shiver marks (plan 10 · F12), in two cells of the marks' rows no block takes
         PaintShivers(c);
+        // A ball thrown from the field and its flash (plan 23 · Z18), in two blocks of the marks' rows no mark takes
+        PaintThrown(c);
         return c;
     }
 

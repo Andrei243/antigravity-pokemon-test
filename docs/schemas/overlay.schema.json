@@ -132,6 +132,18 @@
         "null"
       ]
     },
+    "wildVisible": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "fieldCatch": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
     "battleArena": {
       "enum": [
         "Grass",
@@ -579,6 +591,12 @@
         "land": {
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "fromStart": {
+          "type": [
+            "boolean",
             "null"
           ]
         }

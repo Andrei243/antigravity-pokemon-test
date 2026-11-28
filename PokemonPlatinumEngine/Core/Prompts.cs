@@ -33,7 +33,7 @@ public static class Prompts
         ("shared.keys.pageLeft", GameAction.PageLeft, KeyboardKey.Q)
     };
 
-    private static readonly Regex Placeholder = new(@"\{(key|KEY):(confirm|cancel|menu|item|run)\}", RegexOptions.Compiled);
+    private static readonly Regex Placeholder = new(@"\{(key|KEY):(confirm|cancel|menu|item|run|letsgo)\}", RegexOptions.Compiled);
 
     /// <summary>
     /// The name of the control a hint's key stands for when it is not the table's own string (plan 12 · Q4, Q5): on the
@@ -101,6 +101,7 @@ public static class Prompts
                 "cancel" => GameAction.Cancel,
                 "menu" => GameAction.Menu,
                 "item" => GameAction.Item,
+                "letsgo" => GameAction.LetsGo,
                 _ => GameAction.Run
             };
             string name = NameOf(action);

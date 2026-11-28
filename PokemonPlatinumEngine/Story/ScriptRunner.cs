@@ -2822,6 +2822,8 @@ public sealed partial class ScriptRunner
         "BIKE" => host.Bike,
         // How many species are caught (plan 19 · K3: Oak's aides, who hand out a reward for so many)
         "CAUGHT" => host.Caught,
+        // How many Pokémon were caught from the field with a thrown ball (plan 23 · Z18: Hisui's entry trial)
+        "FIELD_CAUGHT" => host.FieldCaught,
         // How many Pokédexes' diplomas are held (plan 40 · GE4: a designer counts them)
         "DIPLOMAS" => host.Pokedex?.Diplomas.Count ?? 0,
         // How many of the team lie fainted just now, and the National Pokédex numbers of the first two that are no Egg

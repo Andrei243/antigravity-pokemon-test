@@ -698,6 +698,14 @@
       "note": "first spoken at common.txt(3387)",
       "provisional": true
     },
+    "camp_keeper": {
+      "note": "first spoken at obsidian_base_camp.txt(94)",
+      "provisional": true
+    },
+    "camp_warden": {
+      "note": "first spoken at obsidian_base_camp.txt(80)",
+      "provisional": true
+    },
     "candice": {
       "brief": {
         "register": "girl",
@@ -11642,6 +11650,8 @@
     "Cameraman": "cameraman",
     "Camerawoman": "camerawoman",
     "Cameron": "cameron",
+    "Camp Keeper": "camp_keeper",
+    "Camp Warden": "camp_warden",
     "Candice": "candice",
     "Captain": "captain",
     "Captain Cyllene": "captain_cyllene",

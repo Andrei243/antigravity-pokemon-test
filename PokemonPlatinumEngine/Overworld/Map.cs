@@ -66,6 +66,12 @@ public sealed class MapArea
     /// <summary>Its wild Pokémon may call for help (plan 14 · B5): its overlay's <c>callsForHelp</c>.</summary>
     public bool CallsForHelp { get; init; }
 
+    /// <summary>A ball may be thrown here from the field at a wild Pokémon in sight (plan 23 · Z18, <see cref="Overworld.FieldCatch"/>): its overlay's <c>fieldCatch</c>.</summary>
+    public bool FieldCatch { get; init; }
+
+    /// <summary>Its alphas walk from the start, not only after the region's Hall of Fame (plan 23 · Z18: Hisui's; its overlay's <c>alphas.fromStart</c>).</summary>
+    public bool AlphasFromStart { get; init; }
+
     public Architecture? Architecture { get; set; }
     public BattleArena? Arena { get; set; }
 
@@ -1871,7 +1877,7 @@ public class Map
     /// once the region's Hall of Fame is entered, never beside a partner. Nothing is drawn anywhere else.
     /// </summary>
     private WildEncounterEntry? AlphaOr(WildEncounterEntry? met, int x, int y, bool water, EncounterMoment? moment) =>
-        met != null && !water && moment is { Partner: false, AlphasOpen: true } && AreaAt(x, y) is { AlphaLand.Count: > 0 } area && IsTallGrass(x, y)
+        met != null && !water && moment is { Partner: false } m && AreaAt(x, y) is { AlphaLand.Count: > 0 } area && (m.AlphasOpen || area.AlphasFromStart) && IsTallGrass(x, y)
             ? Overworld.Alphas.Roll(area.AlphaLand, rng) ?? met
             : met;
 

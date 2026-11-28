@@ -1929,6 +1929,10 @@ grass 22-26
 === nimbasa_city
 Nimbasa City
 trainers 2, 26: unova_subway_boss_emmet 26, unova_subway_boss_ingo 26
+=== obsidian_fieldlands
+Obsidian Fieldlands
+grass 3-5
+surf 3-7
 === olivine
 Olivine City
 surf 10-25

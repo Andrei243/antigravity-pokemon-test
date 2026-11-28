@@ -12,10 +12,15 @@
   "maps": [
     // Jubilife Village and Prelude Beach below it, three chunks by three: the overworld, where Fly and Teleport would land.
     // The open areas (the Obsidian Fieldlands first, plan 23 · Z18) are matrices of their own
-    { "name": "JubilifeVillage", "matrix": 0, "trees": "Pine" }
+    { "name": "JubilifeVillage", "matrix": 0, "trees": "Pine" },
+    // The Obsidian Fieldlands (plan 23 · Z18), matrix 1, reached by the front gate's guards: the Fieldlands Camp in its
+    // south, the open area all round it
+    { "name": "ObsidianFieldlands", "matrix": 1, "trees": "Pine" }
   ],
   "areas": [
     "jubilife_village",
-    "prelude_beach"
+    "prelude_beach",
+    "obsidian_fieldlands",
+    "obsidian_base_camp"
   ]
 }

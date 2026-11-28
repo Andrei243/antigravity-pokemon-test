@@ -17,6 +17,21 @@
     { "file": "jubilife_village.txt", "x": 16, "z": 8 },
     { "file": "prelude_beach.txt", "x": 28, "z": 64 }
   ],
+  // The Obsidian Fieldlands (plan 23 · Z18), the first of the open areas, a map of its own north of the front gate,
+  // three chunks by three: the base camp fenced round in the south, where the gate's guards put the player down, the
+  // meadows of tall grass, the river crossed by a bridge on the path north, the pond in the west and the rocks of the
+  // north-east. Its Pokémon stand in sight and a ball may be thrown at them (the overlay's wildVisible and fieldCatch);
+  // the camp is an area of its own where none stands
+  "maps": [
+    {
+      "matrix": 1, "area": "obsidian_fieldlands", "width": 3, "height": 3, "fill": "T", "cell": "1,0",
+      "pieces": [ { "file": "obsidian_fieldlands.txt", "x": 0, "z": 0 } ],
+      "areas": [
+        { "key": "obsidian_base_camp", "x": 36, "z": 76, "width": 24, "depth": 16 },
+        { "key": "obsidian_fieldlands", "x": 0, "z": 0, "width": 96, "depth": 96 }
+      ]
+    }
+  ],
   "areas": [
     { "key": "jubilife_village", "x": 0, "z": 0, "width": 96, "depth": 64 },
     { "key": "prelude_beach", "x": 0, "z": 64, "width": 96, "depth": 32 }

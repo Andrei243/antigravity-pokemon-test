@@ -775,6 +775,8 @@ public partial class GameEngine
         flow.Open = null;
         // with no raid or Let's Go of an earlier game under way (plan 34 · PD5)
         ForgetTheLetsGo();
+        // nor a ball of one in the air (plan 23 · Z18)
+        ForgetTheThrow();
         // As in Platinum, the adventure begins with an empty bag and no Pokémon: the first comes from the
         // professor's briefcase on Route 201 (plan 02 · S4). A region whose story isn't written yet (Kanto) still
         // starts as every game did before: a Pokémon, its first starter, and a few items (plan 18 · W1: by the record's HasStory).
@@ -2185,6 +2187,8 @@ public partial class GameEngine
         else flow.Along?.Update(fieldDt, flow.Player.Stride);
         // The lead out of its ball, with the options' FOLLOWER row on (plan 10 · F3)
         KeepTheLeadAlong(fieldDt);
+        // A ball thrown from the field has the field until it has been seen to its end (plan 23 · Z18)
+        if (KeepTheThrow(dt)) return;
         // Wild Pokémon in sight, with the options' WILD POKéMON row at VISIBLE (plan 10 · F5)
         if (KeepWildInSight(fieldDt)) return;
         KeepTheStroll(dt);
@@ -2306,6 +2310,9 @@ public partial class GameEngine
         if (InputManager.IsActionPressed(GameAction.Poketch)) flow.PoketchView.Toggle(flow.Poketch);
         if (InputManager.IsActionPressed(GameAction.PoketchApp)) flow.PoketchView.NextApp(flow.Poketch);
         if (InputManager.IsActionPressed(GameAction.PoketchTouch) && !flow.Player.IsMoving && flow.PoketchView.TakeInHand(flow.Poketch, PoketchNow())) return;
+
+        // The Let's Go key throws the ball in hand where a place lets a ball be thrown from the field (plan 23 · Z18)
+        if (InputManager.IsActionPressed(GameAction.LetsGo) && ThrowFromTheField()) return;
 
         // The key item kept on the item button (the original's Y button)
         if (InputManager.IsActionPressed(GameAction.Item) && !flow.Player.IsMoving)

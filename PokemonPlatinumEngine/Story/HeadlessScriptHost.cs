@@ -37,6 +37,7 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     public void PutInBox(Pokemon pokemon) => Box.Add(pokemon);
     public int SeenInSinnoh { get; set; }
     public int Caught { get; set; }
+    public int FieldCaught { get; set; }
 
     /// <summary>The player's Pokédex a test hands over, for the charms it has earned (plan 40 · GE5); none unless set, where nothing is due.</summary>
     public Pokedex? Pokedex { get; set; }

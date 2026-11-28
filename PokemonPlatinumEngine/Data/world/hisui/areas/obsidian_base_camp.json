@@ -1,0 +1,26 @@
+{
+  "key": "obsidian_base_camp",
+  "index": 3,
+  "name": "Fieldlands Camp",
+  "matrix": 1,
+  "kind": "Outdoors",
+  "sign": "Town",
+  "weather": "Clear",
+  "camera": "",
+  "battleBackground": "",
+  "dayMusic": "OBSIDIAN_FIELDLANDS",
+  "nightMusic": "OBSIDIAN_FIELDLANDS",
+  "bike": false,
+  "running": true,
+  "escapeRope": false,
+  "fly": false,
+  "warps": [],
+  "objects": [
+    { "id": "laventon", "looks": "laventon", "movement": "look_south", "x": 45, "z": 82, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "partner", "looks": "rival", "movement": "look_south", "x": 50, "z": 82, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "warden", "looks": "galaxy_member", "movement": "look_east", "x": 46, "z": 89, "facing": 3, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "keeper", "looks": "galaxy_member", "movement": "look_west", "x": 55, "z": 86, "facing": 2, "rangeX": 0, "rangeZ": 0, "script": "" }
+  ],
+  "signs": [],
+  "triggers": []
+}

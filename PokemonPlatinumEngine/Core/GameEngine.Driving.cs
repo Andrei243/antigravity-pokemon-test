@@ -427,6 +427,29 @@ public partial class GameEngine
         public bool KeepWildInSight(float dt) => game.KeepWildInSight(dt);
         /// <summary>One in sight met, as walking into it meets it (plan 10 · F5).</summary>
         public bool MeetSeen(FieldPokemon.Wild seen) => game.MeetSeen(seen);
+        /// <summary>A wild Pokémon a tool makes stands in sight at a tile of the player's map, facing a way (plan 23 · Z18).</summary>
+        public FieldPokemon.Wild StandWild(string species, int level, int x, int y, Direction facing, bool alpha = false)
+        {
+            var entry = new WildEncounterEntry { SpeciesName = species, MinLevel = level, MaxLevel = level, Weight = 1, Alpha = alpha };
+            var pokemon = new Pokemon(PokemonDatabase.Get(species)!, level, game.fieldRandom);
+            if (alpha) Alphas.Apply(pokemon, game.fieldRandom);
+            return game.wildInSight.Stand(game.flow.Map, x, y, facing, pokemon, entry, game.PutWild);
+        }
+        /// <summary>Whether a ball may be thrown from the field where the player stands (plan 23 · Z18).</summary>
+        public bool FieldCatchHere => game.FieldCatchHere;
+        /// <summary>The Let's Go key on the grid where a ball may be thrown, as the field reads it (plan 23 · Z18): true when the key was the throw's.</summary>
+        public bool ThrowFromTheField() => game.ThrowFromTheField();
+        /// <summary>The ball the next throw would take (plan 23 · Z18), or null with none.</summary>
+        public ItemData? BallInHand() => game.BallInHand();
+        /// <summary>The ball last thrown, which the next throw takes while any is left (plan 23 · Z18): a tool puts a ball in hand by naming it.</summary>
+        public string? LastFieldBallName { get => game.lastFieldBall; set => game.lastFieldBall = value; }
+        /// <summary>The throw playing now (plan 23 · Z18), or null.</summary>
+        public FieldThrowShow? FieldThrow => game.FieldThrowNow;
+        /// <summary>What the last throw came to, and the Pokémon it caught (plan 23 · Z18).</summary>
+        public FieldThrowResult? LastFieldThrow => game.LastFieldThrow;
+        public Pokemon? LastFieldCatch => game.LastFieldCatch;
+        /// <summary>A frame of the throw playing now (plan 23 · Z18), as the field runs it: true while it holds the field.</summary>
+        public bool KeepTheThrow(float dt) => game.KeepTheThrow(dt);
         /// <summary>A Pokémon of the team walks behind the player as a thing of the map, as <c>amity walk</c> has it (plan 06 · R16c).</summary>
         public void WalkWith(NPC body, Pokemon pokemon) => game.WalkWith(body, pokemon);
         /// <summary>The game written to its slot's save where the player stands, as the save screen writes it.</summary>

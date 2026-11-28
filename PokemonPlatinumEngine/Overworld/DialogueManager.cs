@@ -126,6 +126,8 @@ public class DialogueManager
     /// <summary>As <see cref="Prepare(string, string)"/> for a given player, which a test uses (the identity is the whole process's).</summary>
     public static RichLine Prepare(string raw, string speaker, string name, PlayerLook look)
     {
+        // A control a line names, as the ui table's lines do: {key:letsgo} (plan 23 · Z18: Hisui's throw)
+        raw = Core.Prompts.Fill(raw);
         string colour = look == PlayerLook.Boy ? "blue" : "red";
         string coloured = name.Length > 0 && raw.Contains("{player}") ? raw.Replace("{player}", "{" + colour + ":" + name + "}") : raw;
         var line = RichText.Parse(PlayerIdentity.Fill(coloured, name, look));

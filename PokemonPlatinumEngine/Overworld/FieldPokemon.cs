@@ -166,6 +166,22 @@ public sealed class FieldPokemon
         all.Add(new Wild { Body = body, Pokemon = pokemon, Entry = entry, Water = water, HomeX = x, HomeY = y, Wait = 1f + (float)rng.NextDouble() * 2f });
     }
 
+    /// <summary>
+    /// One made by a tool stands in sight at a tile, facing a way (plan 23 · Z18: the harness and the tests put a Pokémon
+    /// where a throw is to be seen); it belongs to the map as the field's own do. Draws nothing.
+    /// </summary>
+    public Wild Stand(Map map, int x, int y, Direction facing, Pokemon pokemon, WildEncounterEntry entry, Action<NPC, bool> put)
+    {
+        if (Map != map) Clear(put);
+        Map = map;
+        var body = new NPC { Key = $"wild_in_sight_{made++}", GridX = x, GridY = y, Facing = facing };
+        Follower.Dress(body, pokemon);
+        put(body, true);
+        var wild = new Wild { Body = body, Pokemon = pokemon, Entry = entry, Water = false, HomeX = x, HomeY = y, Wait = 1000f };
+        all.Add(wild);
+        return wild;
+    }
+
     /// <summary>The one dressed as <paramref name="body"/> is met: it leaves the field.</summary>
     public void Remove(Wild wild, Action<NPC, bool> put)
     {
