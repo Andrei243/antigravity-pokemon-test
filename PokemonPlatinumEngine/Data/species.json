@@ -389409,7 +389409,13 @@
       "Intimidate",
       "Guard Dog"
     ],
-    "hiddenAbility": "Justified"
+    "hiddenAbility": "Justified",
+    "forms": [
+      {
+        "name": "Mioritar-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10023,
@@ -389738,7 +389744,13 @@
       "Fluffy",
       "Healer"
     ],
-    "hiddenAbility": "Fur Coat"
+    "hiddenAbility": "Fur Coat",
+    "forms": [
+      {
+        "name": "Turcanica-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10025,
@@ -394375,7 +394387,13 @@
       "Intimidate",
       "Strong Jaw"
     ],
-    "hiddenAbility": "Moxie"
+    "hiddenAbility": "Moxie",
+    "forms": [
+      {
+        "name": "Lupodac-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10057,
@@ -395497,7 +395515,13 @@
       "Keen Eye",
       "Sniper"
     ],
-    "hiddenAbility": "Defiant"
+    "hiddenAbility": "Defiant",
+    "forms": [
+      {
+        "name": "Acviltor-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10065,
@@ -406187,7 +406211,13 @@
       "Infiltrator",
       "Punk Rock"
     ],
-    "hiddenAbility": "Frisk"
+    "hiddenAbility": "Frisk",
+    "forms": [
+      {
+        "name": "Liliacon-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10141,
@@ -411522,7 +411552,13 @@
       "Cursed Body",
       "Pressure"
     ],
-    "hiddenAbility": "Infiltrator"
+    "hiddenAbility": "Infiltrator",
+    "forms": [
+      {
+        "name": "Strigoion-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10176,
@@ -412161,7 +412197,13 @@
       "Flame Body",
       "Flash Fire"
     ],
-    "hiddenAbility": "Gale Wings"
+    "hiddenAbility": "Gale Wings",
+    "forms": [
+      {
+        "name": "Zburator-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10180,
@@ -412637,7 +412679,13 @@
       "Inner Focus",
       "Hydration"
     ],
-    "hiddenAbility": "Multiscale"
+    "hiddenAbility": "Multiscale",
+    "forms": [
+      {
+        "name": "Stimalaur-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10183,
@@ -414820,7 +414868,13 @@
       "Wind Rider",
       "Punk Rock"
     ],
-    "hiddenAbility": "Natural Cure"
+    "hiddenAbility": "Natural Cure",
+    "forms": [
+      {
+        "name": "Nailar-Tale",
+        "kind": "Tale"
+      }
+    ]
   },
   {
     "dexNumber": 10197,
@@ -420708,6 +420762,12 @@
     ],
     "abilities": [
       "Noonday"
+    ],
+    "forms": [
+      {
+        "name": "Solzmeu-Tale",
+        "kind": "Tale"
+      }
     ]
   },
   {
@@ -420852,6 +420912,12 @@
     ],
     "abilities": [
       "Eclipse"
+    ],
+    "forms": [
+      {
+        "name": "Lunacolac-Tale",
+        "kind": "Tale"
+      }
     ]
   },
   {
@@ -420986,6 +421052,12 @@
     ],
     "abilities": [
       "Three Heads"
+    ],
+    "forms": [
+      {
+        "name": "Furtunaur-Tale",
+        "kind": "Tale"
+      }
     ]
   },
   {
@@ -421118,6 +421190,12 @@
     ],
     "abilities": [
       "War Cry"
+    ],
+    "forms": [
+      {
+        "name": "Stindrac-Tale",
+        "kind": "Tale"
+      }
     ]
   },
   {
@@ -421394,6 +421472,12 @@
     ],
     "abilities": [
       "Natural Cure"
+    ],
+    "forms": [
+      {
+        "name": "Mumapadura-Tale",
+        "kind": "Tale"
+      }
     ]
   },
   {
@@ -421526,6 +421610,12 @@
     ],
     "abilities": [
       "Healer"
+    ],
+    "forms": [
+      {
+        "name": "Maiastra-Tale",
+        "kind": "Tale"
+      }
     ]
   },
   {
@@ -422122,6 +422212,12 @@
     ],
     "abilities": [
       "Flame Body"
+    ],
+    "forms": [
+      {
+        "name": "Nazdravan-Tale",
+        "kind": "Tale"
+      }
     ]
   }
 ]
