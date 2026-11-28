@@ -368,7 +368,7 @@ public sealed class FilmDeskScreen : IPointable
         var list = ModernUi.FilmDeskList();
         bool scrolls = RowCount > VisibleRows;
         for (int row = 0; row < VisibleRows && First + row < RowCount; row++)
-            if (Raylib_cs.Raylib.CheckCollisionPointRec(at, ModernUi.RowRect(list, row, scrolls: scrolls))) return First + row;
+            if (UiPointer.Inside(ModernUi.RowRect(list, row, scrolls: scrolls), at)) return First + row;
         return null;
     }
 

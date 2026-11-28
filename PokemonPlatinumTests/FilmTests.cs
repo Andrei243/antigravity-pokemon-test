@@ -217,7 +217,8 @@ public class FilmTests
         Assert.Equal(new[] { turns[0], turns[1] }, watched.Reel!.Shown);
         // The title card, the two cuts with nothing between, a card over the rest of the battle if there is any, the end
         Assert.Equal(FilmPhase.Cut, phases[1]);
-        Assert.NotEqual(FilmPhase.Between, phases.TakeWhile(p => p != FilmPhase.Cut).LastOrDefault());
+        // One stretch of cut: no card came up between the two
+        Assert.Single(phases, p => p == FilmPhase.Cut);
         Assert.Equal(file.Result, watched.Result);
 
         var left = BattleEngine.ForFilm(Cut(file, turns[0]));

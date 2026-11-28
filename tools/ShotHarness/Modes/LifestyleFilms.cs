@@ -95,6 +95,7 @@ partial class Harness
 
         // Watched from the Vs. Recorder's FILMS tab
         game.State = GameState.Overworld;
+        game.Bag.AddItem(ItemDatabase.Get(BattleRecordFile.RecorderItem)!);
         game.UseFieldItem(ItemDatabase.Get(BattleRecordFile.RecorderItem)!);
         Frames(30);
         game.ReplayList.ChangeTab();
