@@ -93,8 +93,11 @@ if __name__ == "__main__":
     for i, (C, R, d, s, bone) in enumerate([(BIG, RB, (-0.7, 0.55, 0.48), 0.045, "body"),
                                             (BIG, RB, (-0.68, 0.5, -0.55), 0.042, "body"),
                                             (BIG, RB, (-0.1, 0.4, -0.9), 0.04, "body"),
-                                            (SMALL, RS, (0.6, 0.35, 0.72), 0.042, "small"),
-                                            (SMALL, RS, (0.7, 0.55, -0.45), 0.038, "small"),
+                                            # the smaller ball's two puffs, the upper lifted over it (was (0.6, 0.35,
+                                            # 0.72)) and the lower brought under it (was (0.7, 0.55, -0.45)): out to
+                                            # +X and back they reached past the game's board cell
+                                            (SMALL, RS, (0.45, 0.3, 0.84), 0.042, "small"),
+                                            (SMALL, RS, (0.45, 0.32, -0.83), 0.038, "small"),
                                             (BIG, RB, (-0.2, 0.55, 0.81), 0.036, "body")]):
         kf.vent_puff(k, f"gas{i}", bone, C, R, d, s, seed=i)
     frown(k, BIG, RB, (0.0, -0.95, 0.3), (0.11, 0.055))

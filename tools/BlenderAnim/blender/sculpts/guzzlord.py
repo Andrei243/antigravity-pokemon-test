@@ -27,7 +27,8 @@ BODY_C, BODY_R = np.array([0.0, 0.03, 0.31]), np.array([0.29, 0.24, 0.27])
 MOUTH_C, MOUTH_R = np.array([0.0, -0.09, 0.325]), np.array([0.205, 0.165, 0.19])
 HEAD_C, HEAD_R = np.array([0.0, -0.035, 0.585]), np.array([0.092, 0.072, 0.07])
 EYE_X, EYE_Z = 0.042, 0.6
-JAW = np.array([0.32, -0.1, 0.6])          # the middle of the right arm's jaw (mirrored for the left)
+JAW = np.array([0.31, -0.08, 0.6])         # the middle of the right arm's jaw (mirrored for the left; (0.32, -0.1)
+                                           # before plan 48's cut fix drew it in a little to keep it in the board cell)
 
 
 def mouth_point(x, z, scale=1.0):
@@ -171,8 +172,9 @@ def legs(k):
 
 
 def tail(k):
-    a, b = np.array([0.1, 0.2, 0.2]), np.array([0.3, 0.27, 0.2])
-    k.add("tail", tube([a, (0.2, 0.25, 0.19), b], [0.04, 0.035, 0.035]), BLACK, "tail")
+    # (the end swung in and up from (0.3, 0.27, 0.2) so that the spiked ball keeps within the game's board cell: plan 48's cut fix)
+    a, b = np.array([0.1, 0.2, 0.2]), np.array([0.23, 0.28, 0.25])
+    k.add("tail", tube([a, (0.18, 0.25, 0.21), b], [0.04, 0.035, 0.035]), BLACK, "tail")
     k.add("tailball", ell(b + (0.03, 0.01, 0.01), (0.05, 0.05, 0.05)), BLACK, "tail")
     for i in range(8):
         th = 2 * math.pi * i / 8
@@ -221,14 +223,7 @@ def guzzlord(src, out_path):
                 k.decal(c, n, (0.026, 0.017), lambda u, v: look(-u, v), eps=0.002,
                         outline=lambda th: outline(math.pi - th), rings=20, segs=56)
     k.eye_states(lay)
-
-    V = np.array([v.co[:] for o in __import__("bpy").data.objects if o.type == "MESH" and o.name == k.name
-                  for v in o.data.vertices])
-    a = math.radians(31.5)
-    proj = V[:, 0] * math.cos(a) + V[:, 1] * math.sin(a)
-    h, w, l = V[:, 2].max(), np.ptp(V[:, 0]), np.ptp(V[:, 1])
-    print("KIT: board: shows %.3f in a square of %.3f" % (np.ptp(proj), 1.3 * max(h, 0.85 * max(w, l))))
-    k.export(out_path)
+    k.export(out_path)          # ends with the kit's own board line (a measure of another thing printed here before)
 
 
 if __name__ == "__main__":

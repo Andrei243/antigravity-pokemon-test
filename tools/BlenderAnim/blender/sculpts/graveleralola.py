@@ -82,18 +82,23 @@ def graveler_alola(src, dest):
                 rot=tuple((rs.rand(3) * 90 - 45).tolist()))
 
     # The upper arms out and down to great blunt claws, iron sand bristling along their tops
-    SH = np.array([0.2, -0.04, 0.48]); EL = np.array([0.36, -0.12, 0.46]); WR = np.array([0.46, -0.2, 0.35])
+    # (the elbow, wrist and hand swung back by ARM_BACK and the fingers hooked more down and in than they were, so
+    # that the front-left hand keeps within the game's board cell: plan 48's cut fix, from 1.00 of the half cell)
+    ARM_BACK = (0.05, 0.11, 0.13)
+    SH = np.array([0.2, -0.04, 0.48]); EL = np.array([0.36, -0.12 + ARM_BACK[0], 0.46])
+    WR = np.array([0.46, -0.2 + ARM_BACK[1], 0.35])
     k.add("arm", tube([SH, EL, WR], [0.058, 0.058, 0.05]), GREY, "arm{s}", mirror=True)
     for j, (t, r) in enumerate([(0.3, 0.058), (0.85, 0.056)]):
         p = SH + (EL - SH) * min(t * 2, 1) if t < 0.5 else EL + (WR - EL) * (t - 0.5) * 2
         boulder(f"armrock{j}", p + np.array([0.0, 0.012, -0.012]), (r, r * 0.9, r * 0.85), 50 + j, "arm{s}",
                 mirror=True, tone=0.96, rot=(15 * j, 30 * j, 10))
-    HC = np.array([0.5, -0.235, 0.28])
+    HC = np.array([0.5, -0.235 + ARM_BACK[2], 0.28])
     k.add("palm", ell(HC, (0.075, 0.068, 0.06), rot=(0, 20, 0), deform=boxy(3.2)), GREY, "arm{s}", mirror=True)
     # two thick blunt fingers hooking forward and down, and a thumb hooked in under them: a pincer
-    for j, (a, b, rr) in enumerate([((0.03, -0.045, -0.03), (0.035, -0.12, -0.1), 0.038),
-                                    ((-0.025, -0.05, -0.035), (-0.03, -0.125, -0.105), 0.038),
-                                    ((-0.055, -0.01, -0.04), (-0.06, -0.05, -0.12), 0.03)]):
+    # (their tips were at (0.035, -0.12, -0.1), (-0.03, -0.125, -0.105) and (-0.06, -0.05, -0.12) before the cut fix)
+    for j, (a, b, rr) in enumerate([((0.03, -0.045, -0.03), (0.005, -0.09, -0.12), 0.038),
+                                    ((-0.025, -0.05, -0.035), (-0.06, -0.095, -0.125), 0.038),
+                                    ((-0.055, -0.01, -0.04), (-0.085, -0.04, -0.13), 0.03)]):
         p0 = HC + np.array(a); p1 = HC + np.array(b)
         k.add(f"finger{j}", tube([HC + np.array(a) * 0.3, p0, p1], [rr, rr, rr * 0.8]), GREY, "arm{s}", mirror=True)
     # the iron sand: black rods standing up off the forearm's top, leaning back toward the shoulder

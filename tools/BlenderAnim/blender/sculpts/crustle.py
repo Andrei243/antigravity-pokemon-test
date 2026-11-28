@@ -27,7 +27,7 @@ FLECK = "#E8A050"
 # ---- the block: layers of rock, each its own hull on a bevelled footprint, leaning a little ------------------------
 SLAB_C = np.array([0.0, 0.065, 0.36])          # its middle
 SLAB_ROT = (4, -7, 0)                         # its lean: the front a little lower, tipped to one side
-HALF_X, HALF_Y, HALF_Z, BEVEL = 0.215, 0.228, 0.15, 0.05
+HALF_X, HALF_Y, HALF_Z, BEVEL = 0.215, 0.228, 0.15, 0.075   # bevel 0.05 until the cut fix
 LAYERS = [  # (bottom, top) as shares of the height, colour, how far it stands out
     (0.00, 0.13, "dark", 0.0), (0.12, 0.33, "brown", 0.0), (0.32, 0.39, "band", 0.004),
     (0.38, 0.45, "tan", 0.0), (0.44, 0.50, "orange", 0.005), (0.49, 0.66, "tan", 0.0),
@@ -105,7 +105,10 @@ def mouth(k):
 
 
 # ---- the claws: a red ball, a dark grey hand and two hooked prongs ------------------------------------------------
-CLAW_C, CLAW_R = np.array([0.175, -0.215, 0.105]), np.array([0.062, 0.058, 0.062])
+# The whole claw is drawn in toward the middle and back a little (CLAW_IN), so that the front-left one keeps within
+# the game's board cell (plan 48's cut fix: it reached 1.00 of the half cell, the block's back-right corner 0.94).
+CLAW_IN = np.array([-0.04, 0.03, 0.0])
+CLAW_C, CLAW_R = np.array([0.175, -0.215, 0.105]) + CLAW_IN, np.array([0.062, 0.058, 0.062])
 
 
 def hook(root, mid, tip, r):
@@ -114,12 +117,14 @@ def hook(root, mid, tip, r):
 
 
 def claws(k):
-    k.add("arm", tube([(0.09, -0.13, 0.135), (0.14, -0.18, 0.115)], [0.034, 0.036]), RED, "arm{s}", mirror=True)
+    k.add("arm", tube([(0.09, -0.13, 0.135), tuple(np.array((0.14, -0.18, 0.115)) + CLAW_IN)], [0.034, 0.036]), RED,
+          "arm{s}", mirror=True)
     k.add("claw", ell(CLAW_C, CLAW_R), RED, "arm{s}", mirror=True)
-    k.add("hand", ell((0.18, -0.262, 0.085), (0.052, 0.04, 0.05), rot=(-20, 0, 0)), GREY, "arm{s}", mirror=True)
+    k.add("hand", ell(np.array((0.18, -0.262, 0.085)) + CLAW_IN, (0.052, 0.04, 0.05), rot=(-20, 0, 0)), GREY, "arm{s}",
+          mirror=True)
     for name, (root, mid, tip, r) in (("prong", ((0.205, -0.285, 0.075), (0.22, -0.32, 0.04), (0.205, -0.335, 0.0), 0.03)),
                                       ("prongin", ((0.15, -0.285, 0.07), (0.145, -0.315, 0.04), (0.125, -0.322, 0.008), 0.022))):
-        a, b = hook(np.array(root), np.array(mid), np.array(tip), r)
+        a, b = hook(np.array(root) + CLAW_IN, np.array(mid) + CLAW_IN, np.array(tip) + CLAW_IN, r)
         k.add(name + "a", a, GREY, "arm{s}", fuse=False, mirror=True, surface="shell")
         k.add(name + "b", b, GREYDARK, "arm{s}", fuse=False, mirror=True, surface="shell")
 
