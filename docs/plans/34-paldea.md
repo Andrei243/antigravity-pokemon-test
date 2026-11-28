@@ -569,7 +569,8 @@ clock, the songs and voices by ear, the ride's milliseconds on the quiet Windows
 ## PD7 as built (2026-11-23)
 
 One session, in its own worktree beside the lead's full test run (so nothing was timed). The rulings' "Tera Raids and
-picnics" has every decision. Taken at recommendations: decision 4 (the sandwiches a second section of ecipes.json on
+picnics" has every decision. Taken at recommendations: decision 4 (the sandwiches a second section of 
+ecipes.json on
 the camp's one pot); the plan's "spawner on Dice and the day" read as the dens' day-drawn spawner (the day's number and
 the crystal's id, never the dice), so the crystal drawn on the map and its script always agree and a test replays it.
 
@@ -582,12 +583,16 @@ the crystal's id, never the dice), so the crystal drawn on the map and its scrip
   TheTeraClockRanOut) in place of the fourth fall; the boss acting once a turn. BattleRecordFile.RaidTera keeps it.
 - **The crystals** (Data/world/paldea/crystals.json, Models/Raids.cs): twelve sites in the South, East, West and North
   Provinces, Poco Path and Glaseado's foot, each a trigger crystal_<id> of its place with its own script
-  (aid crystal "<id>", call TeraCrystal; nine script files new, for places that had none); Raids.CrystalToday
+  (
+aid crystal "<id>", call TeraCrystal; nine script files new, for places that had none); Raids.CrystalToday
   (lit one day in two, stars by Paldea's badges, TeraMostStars, levels by stars, the Tera Type the row's or drawn),
-  seven students as raiders. common.TeraCrystal asks for a Tera Orb, fights, gives the shards (aid shards,
-  Raids.ShardsOf, the shard items TR5's keeper reads) and throws a ball that never fails (aid catch, the Tera Type
+  seven students as raiders. common.TeraCrystal asks for a Tera Orb, fights, gives the shards (
+aid shards,
+  Raids.ShardsOf, the shard items TR5's keeper reads) and throws a ball that never fails (
+aid catch, the Tera Type
   kept). The glow is DenBeams' crystal (DenBeam.Tera), the style guide's "Tera crystals" first.
-- **Picnics**: ecipes.json's sandwiches (seven, ours; half an hour each), RecipeTable.Sandwiches, Meals taking
+- **Picnics**: 
+ecipes.json's sandwiches (seven, ours; half an hour each), RecipeTable.Sandwiches, Meals taking
   its table, CampKitchen.Table, and in Paldea CampKitchenNow giving the picnic's table with no kit and HasCamp
   offering it; the screen titled PICNIC and THE PICNIC TABLE (campPot.picnicTitle, 	ableTitle, onTheTable, make).
   PowerKind.Egg and Sparkling at the enum's end (powers.json, PowerTable.TakesType); readers: the picnic basket,
@@ -610,7 +615,8 @@ the crystal's id, never the dice), so the crystal drawn on the map and its scrip
   the plain draws exactly, the Encounter Power's more and its wearing off, the basket's Eggs, the deli). Run beside them:
   GalarRaidTests, KitchenTests, TrainingPowersTests, OpenWorldWildTests, GalarWildAreaTests, ScriptTests,
   ContentTests, MealStandTests, the Tera, record, oracle and golden battle tests and RomanianTests, all passing;
-  goldens accepted: scripts.txt (common.TeraCrystal's block) and the two schemas (ecipes, powers), no battle
+  goldens accepted: scripts.txt (common.TeraCrystal's block) and the two schemas (
+ecipes, powers), no battle
   golden moved. ContentCheck finds nothing; the Paldea bake's --check is the same to the byte; Romanian for every new
   line (docs/localisation-review-ro.md), TextTool report rewritten.
 
@@ -773,3 +779,7 @@ One session, in its own worktree (`session/w113-pd9`). The rulings' "After Palde
 Snacksworth's legendaries (PD11); the new lines' voices.
 
 **Shot 2026-11-28** (`paldea` with `PALDEA_ONLY=postgame`, `Modes/PaldeaPostgame.cs`): `pd90_ace_desk`, `pd91_ace_court`, `pd92_ace_match` (Iono's rematch drawn for round one, at its menu), `pd93_black_crystal` and `pd93n_black_crystal`, all looked at. **Fixed**: a black crystal was drawn white. `DrawBeams` added every ribbon to the picture, and a near-black body adds next to nothing, so only its whitened core showed. Its body is now drawn first with alpha blending (`DenBeams.Pieces`' `solid` list), and its core is in its Tera Type's own colour, as the style guide says. Noted for the user: the crystal's four lengths read as steps rather than one point (PD7's crystals are built the same way); the black body takes no fog, so a far one may stand out darker than the land round it (not looked at from afar); the tournament desk is a receptionist with no desk by her.
+
+## Tera crystals, a shots pass (2026-11-28, wave 117)
+
+- A crystal (and a black one, the same code) was four stepped lengths of camera-facing ribbons, a stack of blocks. Now (style guide, "Tera crystals") it is a cluster: a main shard and two smaller ones leaning out, each a kite that tapers without a step (`WeatherPiece.TailWidth`, a ribbon of a width at each end, which only `OpenRenderer.DrawBeamRibbons` honours), the body laid with alpha (a lit facet beside the ridge, a shaded one down the far edge), the ridge and a glint added; the glow narrows as it climbs in five widths. `pd93`, `pd93n` before and after. Not shot: the ordinary crystal's `ft72b`/`ft72c` (the whole `paldea` mode); the glow's foot still ends flat at the crystal's point.
