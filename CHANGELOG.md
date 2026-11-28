@@ -4,6 +4,8 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- In a battle between two players, a Pokémon that used Transform (or came in with Imposter), Mimic or Sketch now shows its new moves in the menu, and the PP shown keeps up. Before, the menu kept the old moves and the battle could get stuck.
+
 - Sixteen Carpathian Pokémon now wake into a Tale Form of their own when their trainer tells the tale they belong to: Sanziana and Buburoza turn midsummer gold, Fierander glows white-hot and Hutulmare grows a mane of golden fire, Spiriduke's smoke catches fire, Buciumbill's horn rings in a ring of light, Babadochia and Capraneagra frost over, Zimbrunt, Ursabrun and Hategant are crowned with standing stones, Codrulynx is cloaked in moss, and more.
 
 - Cards of the people you beat: your first win over a Gym Leader, one of an Elite Four or a Champion of any region gives you their card, with their portrait, their team, their colours and a line of theirs. They are on a new last page of the Trainer Card, nine to a sheet by region, and any one opens large. On a save from before this, a person you had already beaten gives their card only if you beat them again (a rematch, or their team beyond the League); one the game never lets you battle again has no card in that save.

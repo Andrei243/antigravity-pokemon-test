@@ -179,7 +179,18 @@ public sealed class LinkServer
     private LinkAsk AskFor(BattleSide side)
     {
         var places = PlacesOf(side);
-        return new LinkAsk(asking, views[Index(side)]!.Request(Core!.Request!, places), places.Select(OptionsOf).ToList());
+        var view = views[Index(side)]!;
+        return new LinkAsk(asking, view.Request(Core!.Request!, places), places.Select(OptionsOf).ToList(), ListsOf(view));
+    }
+
+    /// <summary>The move list of each of a side's own Pokémon as the battle has it now, both teams of a battle of four.</summary>
+    private List<LinkMoveList> ListsOf(SideView view)
+    {
+        var teams = new[] { Core!.PlayerParty }.Concat(Core.Partner is { } with ? new[] { with.Party } : Array.Empty<Models.Party>())
+            .Concat(Core.Trainers.Select(t => t.Party));
+        return teams.SelectMany(t => t.Members).Where(view.IsOwn)
+            .Select(p => new LinkMoveList(p, p.Moves.Select(m => new LinkMove(m.Name, m.CurrentPP, m.PPUps)).ToList()))
+            .ToList();
     }
 
     /// <summary>What a place may answer, by the rules' own refusals.</summary>

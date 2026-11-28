@@ -1111,8 +1111,10 @@ public partial class BattleEngine
                 break;
             case Reshaped reshaped:
             {
-                // Transform: the screen's Pokémon takes the rules' shape as the line appears, ahead of the next sync
-                if (core.At(reshaped.Place).Pokemon is { } theirs && At(reshaped.Place).Pokemon is { } shown)
+                // Transform: the screen's Pokémon takes the rules' shape as the line appears, ahead of the next sync.
+                // A link screen's own core is a stage that is never fought: its Pokémon are the leads as they began,
+                // whose shape must not go to whoever stands there now
+                if (link == null && core.At(reshaped.Place).Pokemon is { } theirs && At(reshaped.Place).Pokemon is { } shown)
                 {
                     shown.Species = theirs.Species;
                     shown.Form = theirs.Form;
