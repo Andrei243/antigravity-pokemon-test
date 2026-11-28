@@ -1153,7 +1153,7 @@ Twenty-five forms, each grown from its base species' script without editing it.
 
 What the regions' scripts since the first kit session had each written again is in `sculptkit.py`. **A new script
 uses these and writes none of its own**; the scripts written before keep theirs, since a built model's bytes must
-not move (the session held it on every built model).
+not move (the session held it on every built Pokémon model).
 
 **The board.** `Kit.export()` ends with one line, and that line is the measure:
 
@@ -1173,9 +1173,10 @@ not move (the session held it on every built model).
   reach along `(cos 31.5, sin 31.5)` in the kit's x and y from the box's middle, both ways. A part flung out
   along it widens the model on both boards; the same part along the other diagonal costs almost nothing. That
   diagonal runs from the model's front-left (-X, -Y) to its back-right (+X, +Y).
-- So: **to make a model larger in its cell, shorten what reaches out along that diagonal** (a tail swept to +X
-  and back, an arm out at -X and forward), or turn it to the other diagonal; and since the box's middle is what
-  is centred, a long part on one side moves the whole model off the cell's middle.
+- So a part that both boards see broad (a tail swept to +X and back, as every brief asks) is also what widens
+  the model in its cell: that is the price of showing it. **To make a model larger in its cell, shorten such a
+  part first**; turned to the other diagonal it points at the cameras and is seen end-on. And since the box's
+  middle is what is centred, a long part on one side moves the whole model off the cell's middle.
 - `k.board()` may be asked between builds (it prints the same line and returns the numbers); `board(points)` is
   the plain function, for any points. The older scripts' own `board()` helpers, the four-corner sum
   (`0.853 x width + 0.522 x length`) and "twice the reach from the origin" are not the measure: each overstated
@@ -1199,7 +1200,7 @@ not move (the session held it on every built model).
   lines there, and a number worked out by hand where it has one (the board's are).
 - **A change to the kit is proved on every built model**, as the first session's was: `proof1.sh` and
   `proofall.sh` in the session's scratch build each installed model once from the source tree's script on the
-  harness's export and `cmp` it with `built/models`, eight Blenders at a time, about three hours for 1,592.
+  harness's export and `cmp` it with `built/models`, eight Blenders at a time, 49 minutes for 1,592 (the people's files were not built again).
   Freeze the kit first: any edit after the run begins voids it.
 - **The tool builds from its own copy**: `BlenderAnim sculpt` runs the scripts and the kit that its build copied
   beside the executable (`bin/.../blender`). After a change to the kit, the tool is built before `sculpt` is
