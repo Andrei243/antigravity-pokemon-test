@@ -2210,7 +2210,7 @@ Plan 44 · SD10 (`Models/LoopCatch.cs`, `UI/LoopScreen.cs`, `ModernUi.Loop.cs`).
 - **A loop counted**: a white ring from the body out to 220, fading over 0.4 s.
 - **The cards**: top left, a panel with the Pokémon's name in Black 34 and CALM with three pips (discs of 15, filled Green once earned); top right under the hints, a panel DISC with four pips in Gold, spent ones Rule.
 - **The brief**, before the disc is out: the ground dimmed (alpha 120), a panel 1100 by 470 at the middle with THE LOOP CATCH in Black 44, the species' portrait at 2× on its disc and its name, three lines of how to play in Bold 30 on 46 leading, and START / BACK in the hints.
-- **The end**: the same dimmed ground, a panel 900 by 260 with CALMED in Black 56 in Green, or IT SLIPPED AWAY in Muted, and a line under it in Bold 30; the hint to go on.
+- **The end**: the same dimmed ground, a panel 900 by 260 (at the bottom of the screen, its top 320 over the edge, when the Pokémon stands no lower than 660, and at 170 from the top when it stands lower, so the card never covers it) with CALMED in Black 56 in Green, or IT SLIPPED AWAY in Muted, and a line under it in Bold 30; the hint to go on.
 
 ### Menu screens (G10)
 

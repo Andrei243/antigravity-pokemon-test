@@ -190,7 +190,7 @@ Every session: the style guide first for what it draws and the rulings for what 
 - [x] SD7 The delve's rules (2026-11-12, as built below; what it owes is listed there)
 - [x] SD8 The delve on screen (2026-11-12, finished 2026-11-13, as built below)
 - [x] SD9 The hollow camp, its board and the hollows (2026-11-12, finished 2026-11-13, as built below)
-- [x] SD10 The loop catch (2026-11-28, built and tested, as built below; **the harness's `loop` mode has not been run**, so lp01 to lp06 are owed and nobody has seen the screen)
+- [x] SD10 The loop catch (2026-11-28, built and tested, as built below; the harness's `loop` mode run 2026-11-28 and lp01 to lp06 looked at: the screen is as the style guide says; the CALMED card covered the Pokémon, so it now takes whichever half of the field the Pokémon isn't in)
 
 **The user's answers of 2026-11-22** ([ANSWERS-2026-11-22.md](decisions/ANSWERS-2026-11-22.md), "Optional builds, now wanted"): **plans 42 to 44 are to be finished**. For this plan that is SD10 alone, which decision 8 left unbuilt; it comes after SD9, as the decision's alternative has it.
 
@@ -336,7 +336,7 @@ The rulings' "The loop catch" has every number; the style guide's "The loop catc
   doesn't reach; the charges; the assist; the line's length; the stick; the screen by buttons alone; the warden's tasks
   in turn, her errand once a day and her two ways out; a game with no window; every task won by a hand that has only the
   stick (seeds 1 to 40); two strikes at least in each of the autopilot's tries.
-- **Shots**: the `loop` mode (`tools/ShotHarness/Modes/LoopCatch.cs`, not part of `all`; it builds, **never run**):
+- **Shots**: the `loop` mode (`tools/ShotHarness/Modes/LoopCatch.cs`, not part of `all`; it builds, run and looked at on 2026-11-28 (the end card moved off the Pokémon)):
   lp01_station, lp02_brief, lp03_drawing, lp04_strike, lp05_first_loop, lp06_calmed.
 - **Owed**: those shots taken and looked at, so "done when" holds only in tests; the difficulty (intervals, reach,
   pace) tried by hand with a pad's stick and a mouse, since only the autopilot and the tests' stick hand (both know every
