@@ -36,12 +36,12 @@ internal static class DenBeams
     /// <summary>
     /// The ribbons of every beam within <see cref="Reach"/> of the eye: their light added to <paramref name="into"/>, which
     /// is drawn additively, and a black crystal's body to <paramref name="solid"/>, which is drawn over the picture first,
-    /// since dark light adds nothing.
+    /// since dark light adds nothing (to <paramref name="into"/> too where no list is handed for it).
     /// </summary>
-    public static void Pieces(IReadOnlyList<DenBeam> beams, Vector3 eye, double time, List<WeatherPiece> into, List<WeatherPiece> solid)
+    public static void Pieces(IReadOnlyList<DenBeam> beams, Vector3 eye, double time, List<WeatherPiece> into, List<WeatherPiece>? solid = null)
     {
         into.Clear();
-        solid.Clear();
+        solid?.Clear();
         if (beams.Count == 0) return;
         // A two-second breath: between 80 % and 100 % of its light
         float breath = 0.9f + 0.1f * MathF.Sin((float)(time % 3600.0) * MathF.Tau / Breath);
@@ -50,7 +50,7 @@ internal static class DenBeams
             if (Vector3.DistanceSquared(beam.Foot, eye) > Reach * Reach) continue;
             if (beam.Tera is { } tera)
             {
-                Crystal(beam, tera, breath, into, solid);
+                Crystal(beam, tera, breath, into, solid ?? into);
                 continue;
             }
             // A boss of more stars stands a little brighter in its column (four and five stars the brightest)
