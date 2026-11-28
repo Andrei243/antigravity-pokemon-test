@@ -824,19 +824,34 @@ internal static partial class ModernUi
         Hints(sw - Margin, 44, Hint("shared.keys.upDown", "shared.hints.choose"), Hint("shared.keys.z", "replays.watch"),
             Hint("shared.keys.esc", "shared.hints.back"));
         float rise = (1f - UiMotion.EaseOut(appear)) * 60f;
+        // The FILMS tab beside the recordings', once there is a film (plan 43 · LF10)
+        float top = ContentTop;
+        if (screen.HasFilms)
+        {
+            Tabs(new Rectangle(Margin, ContentTop, sw - Margin * 2, 76), new[]
+            {
+                (Text.Of("replays.tab.battles"), UiIcon.Disc, Blue), (Text.Of("replays.tab.films"), UiIcon.MapCard, Gold)
+            }, screen.OnFilms ? 1 : 0);
+            top += FilmTabsRoom;
+        }
+        if (screen.OnFilms)
+        {
+            DrawFilmList(sw, screen, top + rise);
+            return;
+        }
         var entries = screen.Entries;
         if (entries.Count == 0)
         {
-            var whole = new Rectangle(Margin, ContentTop + rise, sw - Margin * 2, ContentBottom - ContentTop);
+            var whole = new Rectangle(Margin, top + rise, sw - Margin * 2, ContentBottom - top);
             Panel(whole, 40);
             EmptyNote(whole, Text.Of("replays.empty"));
             return;
         }
 
         // ---- The list
-        var list = new Rectangle(Margin, ContentTop + rise, 1040, ContentBottom - ContentTop);
+        var list = new Rectangle(Margin, top + rise, 1040, ContentBottom - top);
         Panel(list, 40);
-        int visible = ReplayListScreen.VisibleRows;
+        int visible = screen.HasFilms ? ReplayListScreen.RowsUnderTabs : ReplayListScreen.VisibleRows;
         bool scrolls = entries.Count > visible;
         for (int row = 0; row < visible && screen.FirstRow + row < entries.Count; row++)
         {
@@ -860,7 +875,7 @@ internal static partial class ModernUi
         ScrollBar(list, screen.FirstRow, visible, entries.Count);
 
         // ---- The one under the cursor
-        var detail = new Rectangle(list.X + list.Width + Gutter, ContentTop + rise, sw - Margin * 2 - list.Width - Gutter, ContentBottom - ContentTop);
+        var detail = new Rectangle(list.X + list.Width + Gutter, top + rise, sw - Margin * 2 - list.Width - Gutter, ContentBottom - top);
         Panel(detail, 40);
         if (screen.Selected is not { } shown) return;
         float x = detail.X + 44, wide = detail.Width - 88, y = detail.Y + 48;

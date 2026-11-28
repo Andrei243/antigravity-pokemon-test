@@ -752,7 +752,7 @@ public partial class BattleEngine
                     CurrentSpeaker = line.Speaker;
                     waitingForMessageConfirm = true;
                     // A trainer's line starts its voice as it appears (plan 26 · V6); the battle's own lines are nobody's
-                    Voice.Start(line.Voice);
+                    if (Reel is not { CardUp: true }) Voice.Start(line.Voice);
                     HUD.MenuState = BattleMenuState.Message;
                     line.OnShow?.Invoke();
                     // Battle Style Shift's line is its question: Yes and No come up beside it as it is written, with
@@ -1334,7 +1334,7 @@ public partial class BattleEngine
             case Caught caught:
             {
                 var mine = mirror.Shown(caught.Pokemon);
-                AudioManager.PlayMusic(MusicRole.VictoryWild);
+                if (!SongIsTheFilms) AudioManager.PlayMusic(MusicRole.VictoryWild);
                 // A catch closes on the ball's own shots, whatever the manner (plan 45 · BC5)
                 if (Scene) Anim.NoteClosing(BattleClosing.Caught);
                 // The catching lesson's catch is the assistant's: neither the player's Pokédex nor their team hears of it
@@ -1385,7 +1385,7 @@ public partial class BattleEngine
                 }
                 break;
             case Won:
-                AudioManager.PlayMusic(victoryMusic ?? MusicDirector.VictoryRole(MusicDirector.BattleRole(Trainers.Select(t => t.TrainerClass))));
+                if (!SongIsTheFilms) AudioManager.PlayMusic(victoryMusic ?? MusicDirector.VictoryRole(MusicDirector.BattleRole(Trainers.Select(t => t.TrainerClass))));
                 // Whoever of the player's still stands cheers (plan 25 · Y5)
                 if (Scene)
                 {
@@ -1634,6 +1634,12 @@ public partial class BattleEngine
     /// <summary>Draws the HUD and menus over the battle field (see <see cref="Graphics.BattleRenderer"/>, which draws the move effects).</summary>
     public void Draw(int screenWidth, int screenHeight)
     {
+        // A film's card covers the battle that runs behind it (plan 43 · LF10)
+        if (Reel is { CardUp: true } card)
+        {
+            UI.ModernUi.FilmCard(screenWidth, screenHeight, card);
+            return;
+        }
         HUD.Draw(
             screenWidth,
             screenHeight,
@@ -1641,7 +1647,8 @@ public partial class BattleEngine
             currentMessage,
             Anim,
             PlayerInventory);
+        if (Reel is { } reel) UI.ModernUi.FilmOverlay(screenWidth, screenHeight, reel, WatchFast);
         // The tag that says it is a recording, and how to leave it (plan 08 · P11)
-        if (Watched is { } watched) UI.ModernUi.ReplayTag(screenWidth, watched, WatchFast);
+        else if (Watched is { } watched) UI.ModernUi.ReplayTag(screenWidth, watched, WatchFast);
     }
 }

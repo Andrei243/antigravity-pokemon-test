@@ -13611,3 +13611,15 @@ The Underground's diggers across the regions, all of ours; nothing of the games'
 - **Inside a neighbour's home the region is the spot's**, as in the player's own, and a save made inside wakes there with the same neighbour (the visit and its day are kept).
 - **In Sinnoh** the Underground keeps its own diggers, flags and ranks (decision 7): these neighbours' flags and ranks are the home's alone.
 
+
+## The film desk (plan 43 · LF10)
+
+Our own, after the film editors of later games: no game's desk, host or look is made again.
+
+- **A turn is what an answer works out.** What the rules work out for an answer of the record belongs to the turn they counted before it was given, so a replacement chosen after a faint is the faint's turn's. What is said before the first answer (the send-outs) is no turn's and is never a cut. The desk offers turns, not seconds: the rules have no clock.
+- **The moments** that make a turn worth offering: a knockout, a critical hit (told only by its line), a super effective hit, a Mega Evolution, Z-Move, Ultra Burst, Dynamax or Terastallization, a trainer's word as their last Pokémon comes out, a catch, and the finish. A turn with none is not offered.
+- **A film holds six cuts at most**, a title of sixteen letters (the keyboard's), one song the player has heard (jingles aside) or the battle's own, and for each cut a caption of two words from the phrase picker or none. A caption is kept by its keys in the film alone: the story and the folk's last phrase never hear of it.
+- **The whole record is played.** A film runs every turn of its recording, the cuts at the watch mode's pace and the rest unheard behind a card at many times the pace, so it ends where the recording ends. With a song chosen, the battle's own changes of music (the victory's, the low-HP, giant and tale arrangements) are left out.
+- **Nothing of the game moves**: the desk reads the Vs. Recorder's folder and writes only into `films/`; a film watched is a recording watched (no money, EXP, Pokédex or record).
+- **Where the desk stands**: Jubilife TV's lobby (decision 1), Editor Sprocket at (4, 17), beside the lobby's other desks; a name and person of ours.
+- **A film is shown to nobody else** until plan 07 sends one.

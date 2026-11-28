@@ -1411,6 +1411,10 @@ public partial class GameEngine
                     // The tour's report (plan 44 · SD6): the script waits until it is left
                     game.OpenTourReport();
                     break;
+                case ScriptScreen.FilmDesk:
+                    // The film desk (plan 43 · LF10): the script waits until it is left
+                    game.OpenFilmDesk();
+                    break;
                 case ScriptScreen.CafeCard:
                     // A café's card (plan 43 · LF9): the script waits until it is put away
                     game.OpenCafeCard(counter ?? "");

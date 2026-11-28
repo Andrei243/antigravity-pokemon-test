@@ -5889,7 +5889,8 @@
     "banner": "RELUARE",
     "fast": "×3",
     "hintFast": "Ține apăsat: ×3",
-    "broke": "Înregistrarea nu mai poate fi redată de aici."
+    "broke": "Înregistrarea nu mai poate fi redată de aici.",
+    "tab": { "battles": "LUPTE", "films": "FILME" }
   },
   "scriptLines": {
     "whichRemembered": "Ce mișcare să-și amintească {pokemon}?",
@@ -8439,6 +8440,52 @@
       "wilma_s": "Gata cu steagurile pe azi. Vino mâine și adu-ți pofta de mâncare.",
       "ambrose": "Pentru azi îl ai deja. Odihnește-ți echipa și revino mâine.",
       "isra": "Steagul meu e al tău pentru azi. Mâine voi fi mai puternic."
+    }
+  },
+  "filmDesk": {
+    "heading": "MASA DE MONTAJ",
+    "hint": {
+      "cut": "Montează",
+      "choose": "Alege",
+      "change": "Schimbă"
+    },
+    "empty": "Încă nu e nicio luptă pe Vs. Recorder din care să montezi un film.",
+    "nothing": "În lupta aceasta nu e niciun moment de montat.",
+    "full": "Un film are cel mult {most} secvențe.",
+    "noCuts": "Alege mai întâi cel puțin o secvență.",
+    "kept": "Filmul e păstrat.",
+    "notKept": "Filmul n-a putut fi păstrat.",
+    "untitled": "Fără titlu",
+    "titleOfFilm": "TITLUL FILMULUI",
+    "titleBlurb": "Cel mult {most} litere. Lăsat gol, filmul rămâne fără titlu.",
+    "ownMusic": "Muzica luptei",
+    "cuts": "{n} / {most} SECVENȚE",
+    "cutLine": "Secvența {n}: runda {turn}",
+    "noCaption": "Fără legendă",
+    "cutTag": "ALEASĂ",
+    "oneCut": "1 SECVENȚĂ",
+    "cutCount": "{n} SECVENȚE",
+    "banner": "FILM",
+    "row": {
+      "title": "TITLU",
+      "song": "MELODIE",
+      "turn": "Runda {turn}",
+      "preview": "PREVIZUALIZARE",
+      "keep": "PĂSTREAZĂ"
+    },
+    "moment": {
+      "knockOut": "knockout",
+      "criticalHit": "lovitură critică",
+      "superEffective": "super eficient",
+      "power": "o mare putere",
+      "lastPokemon": "ultimul Pokémon",
+      "catch": "o prindere",
+      "finish": "finalul"
+    },
+    "card": {
+      "end": "Sfârșit",
+      "later": "Ceva mai târziu...",
+      "against": "Lupta lui {player} cu {foe}"
     }
   }
 }

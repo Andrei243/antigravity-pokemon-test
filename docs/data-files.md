@@ -738,6 +738,10 @@ Plan 26 · V2. A pack is the spoken lines of one language, never in git (`/voice
 
 `dotnet run --project tools/VoiceTool -- manifest [folder]` writes `pack.json` from the files a folder holds (each stamped with its line's English now), `check [folder]` holds a pack to the game (every key a line's, every file there, decoding, within the voice bus's loudness window of −24 to −18 dB with its peak under −1 dB, starting and ending at nothing; stale takes listed apart) and `vowels [folder] --voice <id>` or `--all` writes a pack of stand-in takes of synthesised vowels, to try the voices in the game before anything is recorded.
 
+## Films
+
+A film cut at the film desk (plan 43 · LF10; `Models/Films.cs`) is a JSON file in `films/` beside the saves (`SavePaths.Films`), written by the game and never by hand, named by the day it was cut and its title as a recording is (`20261128-TristanFalls.json`, then `-2`), never over a file. It holds `fileVersion` (1), `title` (16 letters at most), `song` (a song's id, or none for the battle's own), `cuts` (one to six, each a `turn` as the rules count them from 0, each later than the one before, and a `caption` of two phrase keys or none), `made` (the day) and `battle`, **the whole recording** (below), so a film outlives the recording it was cut from. It is refused as its recording would be (other data, a later shape), and as damaged where its cuts don't hold or its recording is a film studio's take.
+
 ## Recorded battles
 
 A battle kept on the Vs. Recorder (plan 08 · P10; `Battle/Sim/BattleRecordFile.cs`) is a JSON file in `replays/` beside the saves (`SavePaths.Replays`), written by the game and never by hand, named by the day and the foe (`20261020-YoungsterTristan.json`, then `-2`, `-3` for more the same day). It holds everything the rules need to fight the battle again with no screen:

@@ -1290,6 +1290,10 @@ public static class ScriptParser
                 return new Instruction { Op = Op.Cafe, Line = line, Name = cafeWord, Other = r.Text("a café's id") };
             }
 
+            // The film desk (plan 43 · LF10): `film` opens it and waits; RESULT the films kept
+            case "film":
+                return new Instruction { Op = Op.Film, Line = line };
+
             // The travelling folk (plan 43 · LF9): `folk here "cabin"` (who sits in the café this week, RESULT 1 to 5 or 0),
             // and what each of the five does: `folk sing`, `folk tell`, `folk swap`, `folk chat`, `folk teach`
             case "folk":

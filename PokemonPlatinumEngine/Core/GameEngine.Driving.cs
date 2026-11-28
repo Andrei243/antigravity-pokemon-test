@@ -473,6 +473,10 @@ public partial class GameEngine
         public bool AskingToRecord => game.flow.RecordAsked;
         /// <summary>The Vs. Recorder's list of the battles it kept (plan 08 · P11).</summary>
         public ReplayListScreen ReplayList => game.flow.ReplayListScreen;
+        /// <summary>The film desk (plan 43 · LF10), the folder its films are kept in, and opening it.</summary>
+        public FilmDeskScreen FilmDesk => game.flow.FilmDeskScreen;
+        public string FilmsFolder { get => game.FilmsFolder; set => game.FilmsFolder = value; }
+        public void OpenFilmDesk() => game.OpenFilmDesk();
         /// <summary>The migration's screen (plan 08 · P21), the folder it reads and the clock it is done by.</summary>
         public MigrateScreen Migrate => game.flow.MigrateScreen;
         public string MigrateFolder { get => game.MigrateFolder; set => game.MigrateFolder = value; }

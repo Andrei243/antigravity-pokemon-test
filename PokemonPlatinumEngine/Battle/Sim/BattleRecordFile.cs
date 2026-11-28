@@ -411,11 +411,19 @@ public sealed class BattleRecordFile
         {
             return new RecordFileReading(null, ReplayRefusal.Damaged);
         }
-        if (file == null || file.Player.Count == 0 && file.Wild.Count == 0) return new RecordFileReading(null, ReplayRefusal.Damaged);
-        if (file.FileVersion > CurrentFileVersion || file.FileVersion < 1) return new RecordFileReading(null, ReplayRefusal.OtherFileVersion);
-        if (file.DataVersion != (dataVersion ?? GameDataFiles.Version)) return new RecordFileReading(null, ReplayRefusal.OtherDataVersion);
-        if (file.StudioFilm is { } film && StudioFilms.Get(film) == null) return new RecordFileReading(null, ReplayRefusal.NoSuchFilm);
-        return new RecordFileReading(file, ReplayRefusal.None);
+        if (file == null) return new RecordFileReading(null, ReplayRefusal.Damaged);
+        var refused = Refusal(file, dataVersion);
+        return new RecordFileReading(refused == ReplayRefusal.None ? file : null, refused);
+    }
+
+    /// <summary>Why a recording read from a file's text is not played, if it isn't (a film's own is held to the same, plan 43 · LF10).</summary>
+    public static ReplayRefusal Refusal(BattleRecordFile file, string? dataVersion = null)
+    {
+        if (file.Player == null || file.Wild == null || file.Player.Count == 0 && file.Wild.Count == 0) return ReplayRefusal.Damaged;
+        if (file.FileVersion > CurrentFileVersion || file.FileVersion < 1) return ReplayRefusal.OtherFileVersion;
+        if (file.DataVersion != (dataVersion ?? GameDataFiles.Version)) return ReplayRefusal.OtherDataVersion;
+        if (file.StudioFilm is { } film && StudioFilms.Get(film) == null) return ReplayRefusal.NoSuchFilm;
+        return ReplayRefusal.None;
     }
 
     /// <summary>Reads a file from the disk (<see cref="Read(string, string?)"/>); one that can't be opened is damaged.</summary>
