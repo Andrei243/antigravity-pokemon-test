@@ -56,8 +56,12 @@ public static partial class CatchCalculator
     /// <param name="rules">The battle's rules: the later games' balls and bonuses are theirs (plan 06 · R28a), and critical captures (plan 40 · GE5); left out, Platinum's.</param>
     /// <param name="mine">The player's Pokémon on the field, which a Level Ball and a Love Ball go by.</param>
     /// <param name="safariRate">For a Safari Ball in Hoenn's Safari Zone, the catch rate Emerald's catch factor gives in place of the species' (plan 21 · H11, part e).</param>
+    /// <param name="unaware">
+    /// A ball thrown from the field at a Pokémon that has its back to the thrower (plan 23 · Z18, <see cref="Overworld.FieldCatch"/>):
+    /// the species' rate counts <see cref="UnawareTimes"/> over, at most 255. Never in a battle, whose catch is as it was.
+    /// </param>
     public static CatchResult Throw(Pokemon wild, ItemData ball, Random rng, int turn, BattleConditions conditions, int safariStage = 6,
-        Ruleset? rules = null, Pokemon? mine = null, int? safariRate = null, bool heldDay = false)
+        Ruleset? rules = null, Pokemon? mine = null, int? safariRate = null, bool heldDay = false, bool unaware = false)
     {
         // A Master Ball holds whatever the rolls would have said (and an Origin Ball and a Park Ball: plan 06 · R28a)
         if (ball.EffectValue >= 9999 || (rules?.LaterBalls == true && AlwaysHolds(ball.Name))) return Held(critical: false);
@@ -74,6 +78,8 @@ public static partial class CatchCalculator
         }
         // The Catching Power in force as the battle began (plan 36 · TR7) raises the species' rate, at most to 255
         if (conditions.Powers?.Catch is > 0 and var power) speciesRate = Math.Min(255, Models.PowerSet.Raise(speciesRate, power));
+        // A throw from behind in the field (plan 23 · Z18): the species' rate twice over, at most 255
+        if (unaware) speciesRate = Math.Min(255, speciesRate * UnawareTimes);
         int rate = Formulas.CatchRate(speciesRate, tenths, wild.MaxHP, wild.CurrentHP, wild.Status);
 
         // A critical capture is decided before the shakes (plan 40 · GE5)
@@ -93,6 +99,9 @@ public static partial class CatchCalculator
         while (shakes < 4 && rng.Roll(RollKind.CatchShake, 65536) < holds) shakes++;
         return new CatchResult { IsCaught = shakes == 4, Shakes = shakes };
     }
+
+    /// <summary>How many times over a species' catch rate counts for a ball thrown from the field at a Pokémon's back (plan 23 · Z18; ours).</summary>
+    public const int UnawareTimes = 2;
 
     private static CatchResult Held(bool critical) => new() { IsCaught = true, Shakes = 4, Critical = critical };
 }

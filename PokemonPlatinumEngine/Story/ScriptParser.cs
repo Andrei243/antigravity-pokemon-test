@@ -27,6 +27,8 @@ public static class ScriptParser
         "LEAGUE_VICTORIES",
         "CYCLING", "BIKE", "RIDING", "RAMMING",
         "CAUGHT",
+        // How many Pokémon were caught from the field (plan 23 · Z18)
+        "FIELD_CAUGHT",
         // How many Pokédexes' diplomas the player holds (plan 40 · GE4)
         "DIPLOMAS",
         "FAINTED", "LEAD_SPECIES", "SECOND_SPECIES",

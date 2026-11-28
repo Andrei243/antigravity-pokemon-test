@@ -4,5 +4,49 @@
     ".T.",
     "..."
   ],
-  "areas": []
+  "areas": [
+    {
+      "key": "obsidian_fieldlands",
+      "name": "Obsidian Fieldlands",
+      "cells": "1,0",
+      "morning": [
+        "Bidoof",
+        "Starly",
+        "Shinx",
+        "Wurmple",
+        "Kricketot",
+        "Ponyta",
+        "Geodude",
+        "Pichu",
+        "Abra"
+      ],
+      "day": [
+        "Bidoof",
+        "Starly",
+        "Shinx",
+        "Wurmple",
+        "Kricketot",
+        "Ponyta",
+        "Geodude",
+        "Pichu",
+        "Abra"
+      ],
+      "night": [
+        "Bidoof",
+        "Starly",
+        "Shinx",
+        "Wurmple",
+        "Kricketot",
+        "Ponyta",
+        "Geodude",
+        "Pichu",
+        "Abra"
+      ],
+      "surf": [
+        "Psyduck",
+        "Buizel",
+        "Magikarp"
+      ]
+    }
+  ]
 }

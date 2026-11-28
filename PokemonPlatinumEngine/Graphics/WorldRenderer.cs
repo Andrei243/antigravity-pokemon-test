@@ -1711,6 +1711,8 @@ public sealed partial class WorldRenderer
             Life.Quads(lifeFlat, lifeUpright);
             // Planks pressed down and Shoal Cave's salt (plan 21 · part r)
             Life.MarkQuads(map, PeopleInSight(map), lifeFlat, lifeUpright);
+            // A ball thrown from the field (plan 23 · Z18)
+            Life.ThrowQuads(lifeUpright);
             sceneQuads.Clear();
             Life.SceneQuads(sceneQuads);
         }

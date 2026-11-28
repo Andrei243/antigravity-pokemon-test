@@ -26,7 +26,7 @@ public class HisuiTests
     private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
     private static Map MapNamed(string name) => BuiltMaps.Value.TryGetValue(name, out var map) ? map : Rooms.Value(name);
 
-    private static readonly string[] Areas = { "jubilife_village", "prelude_beach" };
+    private static readonly string[] Areas = { "jubilife_village", "prelude_beach", "obsidian_fieldlands", "obsidian_base_camp" };
 
     [Fact]
     public void HisuiIsASideRegionBuiltWithItsFileAStartAndMapsOfItsOwn()
@@ -140,7 +140,7 @@ public class HisuiTests
     {
         var walked = Walked.Value;
         foreach (string key in Areas)
-            Assert.True(walked.Any(p => p.Key == Overworld && p.Value.Any(t => Overworld.AreaAt(t.X, t.Y)?.Key == key)), $"{key} is never reached");
+            Assert.True(walked.Any(p => p.Value.Any(t => p.Key.AreaAt(t.X, t.Y)?.Key == key)), $"{key} is never reached");
         foreach (string room in Region.Maps.Where(m => m != "JubilifeVillage"))
             Assert.True(walked.Keys.Any(m => m.Name == room), $"{room} is never reached");
     }
@@ -243,7 +243,27 @@ public class HisuiTests
         Play("JubilifeVillage_Quarters", "OnEnter", MapNamed("JubilifeVillage_Quarters"));
         Assert.Equal(7, story.Var("VAR_HISUI_STORY"));
         Assert.Equal("hisuiTrial", Next());
-        Assert.Equal(999, Objectives.Find("hisuiTrial")!.Id);
+        // Plan 23 · Z18: the front gate's guards see the player through to the Fieldlands Camp, where the trial is set
+        var fieldlands = BuiltMaps.Value["ObsidianFieldlands"];
+        var gate = new HeadlessScriptHost(story, party, bag) { Map = Overworld, Region = RegionDatabase.Hisui, MapNamed = MapNamed };
+        Run(library, gate, "jubilife_village", "FrontGate");
+        Assert.Equal("ObsidianFieldlands", gate.Map.Name);
+        int balls = bag.GetQuantity(ItemDatabase.Get("Poké Ball")!);
+        Play("obsidian_base_camp", "OnEnter", fieldlands);
+        Assert.Equal(8, story.Var("VAR_HISUI_STORY"));
+        Assert.Equal(balls + 10, bag.GetQuantity(ItemDatabase.Get("Poké Ball")!));
+        Assert.Equal("hisuiCatch", Next());
+        // Two caught from the field are not yet the trial; three are
+        var camp = new HeadlessScriptHost(story, party, bag) { Map = fieldlands, Region = RegionDatabase.Hisui, FieldCaught = 2 };
+        Run(library, camp, "obsidian_base_camp", "Laventon");
+        Assert.Equal(8, story.Var("VAR_HISUI_STORY"));
+        camp.FieldCaught = 3;
+        Run(library, camp, "obsidian_base_camp", "Laventon");
+        Assert.Equal(9, story.Var("VAR_HISUI_STORY"));
+        Assert.True(story.Has("FLAG_HISUI_SURVEY_CORPS"));
+        Assert.Equal(5, bag.GetQuantity(ItemDatabase.Get("Feather Ball")!));
+        Assert.Equal("hisuiExplore", Next());
+        Assert.Equal(999, Objectives.Find("hisuiExplore")!.Id);
     }
 
     private static void Run(ScriptLibrary library, HeadlessScriptHost host, string file, string script)

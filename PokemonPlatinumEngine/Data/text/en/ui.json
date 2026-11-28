@@ -729,6 +729,18 @@
     }
   },
 
+  "fieldCatch": {
+    "nothing": "There's no wild Pokémon straight ahead to throw at.",
+    "noBalls": "You have no Poké Balls to throw.",
+    "nuzlocke": "Your run's rules: meet it in battle to catch it.",
+    "runMayNot": "Your run's rules don't let you carry that Pokémon.",
+    "fights": "{name} broke free and turned to fight!",
+    "fled": "{name} broke free and ran off!",
+    "brokeFree": "{name} broke free! It's watching you now.",
+    "fellShort": "The ball fell short. You picked it up again.",
+    "caught": "Gotcha! {name} was caught!",
+    "caughtToBox": "Gotcha! {name} was caught, and sent to the boxes."
+  },
   "objectives": {
     "downstairs": "Go downstairs. Mom is wondering where you have got to.",
     "rivalHome": "Look in on {rival} next door. He is in a great hurry about something.",
@@ -922,7 +934,9 @@
     "hisuiWallflower": "Wait for the professor at the Wallflower, on Canala Avenue down the west side of the village.",
     "hisuiHall": "Go to Galaxy Hall on Floaro Main Street. Commander Kamado will see you.",
     "hisuiQuarters": "Rest in your quarters, just east of Galaxy Hall.",
-    "hisuiTrial": "The Survey Corps' entry trial waits beyond the front gate, in the Obsidian Fieldlands. That is as far as Hisui goes for now.",
+    "hisuiTrial": "Speak to the guards at the front gate: the Survey Corps' entry trial waits in the Obsidian Fieldlands.",
+    "hisuiCatch": "Catch three Pokémon from the field, then go back to Professor Laventon at the base camp.",
+    "hisuiExplore": "You are a member of the Survey Corps. Explore the Obsidian Fieldlands and fill the professor's Pokédex. That is as far as Hisui goes for now.",
     "galarDownstairs": "Go downstairs. Mum has news about Hop.",
     "galarHop": "Hop is waiting in front of the house.",
     "galarStation": "Go up Route 1 to Wedgehurst Station and welcome Leon home.",
@@ -1810,7 +1824,7 @@
       "stepsFoot": "STEPS ON FOOT", "stepsSurf": "STEPS SURFING", "stepsCycle": "STEPS CYCLING", "stepsDive": "STEPS DIVING",
       "wildWon": "WILD BATTLES WON", "wildLost": "WILD BATTLES LOST", "wildRan": "RUN FROM", "wildFled": "FLED FROM YOU",
       "trainerWon": "TRAINERS BEATEN", "trainerLost": "LOST TO TRAINERS", "whiteouts": "BLACKOUTS", "retries": "BATTLES TRIED AGAIN",
-      "encounters": "WILD POKÉMON MET", "caught": "POKÉMON CAUGHT", "newSpecies": "NEW SPECIES CAUGHT",
+      "encounters": "WILD POKÉMON MET", "caught": "POKÉMON CAUGHT", "newSpecies": "NEW SPECIES CAUGHT", "fieldCaught": "CAUGHT FROM THE FIELD",
       "levelled": "LEVELS GAINED IN BATTLE", "evolutions": "EVOLUTIONS"
     },
     "medals": {
@@ -3805,7 +3819,7 @@
     "action": {
       "Up": "Up", "Down": "Down", "Left": "Left", "Right": "Right", "Confirm": "Confirm, talk, read", "Cancel": "Back", "Menu": "Menu",
       "Run": "Run (held)", "Item": "Registered item", "Poketch": "Pokétch out or away", "PoketchApp": "Next Pokétch app",
-      "PoketchTouch": "Touch the Pokétch", "PageLeft": "Page back", "PageRight": "Page on", "Fullscreen": "Full screen", "Mute": "Sound on or off", "Screenshot": "Take a screenshot", "Report": "Write a report to replay", "Photo": "Photo mode", "Mount": "Ride or get off", "LetsGo": "Let's Go"
+      "PoketchTouch": "Touch the Pokétch", "PageLeft": "Page back", "PageRight": "Page on", "Fullscreen": "Full screen", "Mute": "Sound on or off", "Screenshot": "Take a screenshot", "Report": "Write a report to replay", "Photo": "Photo mode", "Mount": "Ride or get off", "LetsGo": "Let's Go, or throw a ball"
     },
     "page": {
       "title": "CONTROLS",

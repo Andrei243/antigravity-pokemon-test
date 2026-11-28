@@ -988,6 +988,18 @@ public sealed class WorldOverlayFile
     /// </summary>
     public bool? CallsForHelp { get; set; }
 
+    /// <summary>
+    /// The place's wild Pokémon stand in sight whatever the options' WILD POKéMON row says (plan 23 · Z18: Hisui's open
+    /// areas, <see cref="Overworld.MapArea.WildVisible"/>), on any open ground of it but a way out, as a hideaway's do.
+    /// </summary>
+    public bool? WildVisible { get; set; }
+
+    /// <summary>
+    /// A ball may be thrown from the field at a wild Pokémon in sight here, with no battle (plan 23 · Z18,
+    /// <see cref="Overworld.FieldCatch"/>): the Let's Go key, facing it. Hisui's open areas; Lumiose's Wild Zones later.
+    /// </summary>
+    public bool? FieldCatch { get; set; }
+
     public BattleArena? BattleArena { get; set; }
 
     /// <summary>
@@ -1313,6 +1325,9 @@ public sealed class OverlayOurs
 public sealed class OverlayAlphas
 {
     public List<OursSlot>? Land { get; set; }
+
+    /// <summary>Met from the start, not only once the region's Hall of Fame is entered (plan 23 · Z18: Hisui's, whose alphas walk its fields from the first day).</summary>
+    public bool? FromStart { get; set; }
 
     /// <summary>How many the list may hold.</summary>
     public const int Most = 3;

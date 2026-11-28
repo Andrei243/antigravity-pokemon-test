@@ -1054,6 +1054,7 @@ public partial class GameEngine
         // the professor counts them all, and the National Pokédex opens on the Hall of Fame alone (plan 13 · V6, rulings: "The randomiser")
         public int SeenInSinnoh => Randomizer.SinnohSeen(game.flow.Run, game.flow.Pokedex, game.flow.Story);
         public int Caught => game.flow.Pokedex.CaughtCount;
+        public int FieldCaught => (int)game.flow.Statistics.Get(Statistics.FieldCatches);
         public Pokedex? Pokedex => game.flow.Pokedex;
         // The gift box and the trade board (plan 40 · GE7, GE8)
         public GiftBox? Gifts => game.flow.Gifts;
