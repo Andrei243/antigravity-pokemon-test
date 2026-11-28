@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Numerics;
 using PokemonPlatinumEngine.Models;
 using PokemonPlatinumEngine.Overworld;
@@ -35,8 +36,21 @@ internal static class SafariArt
         var best = SafariObjectKind.Plains;
         foreach (var kind in Enum.GetValues<SafariObjectKind>())
             if (t.PointsOf(kind) > t.PointsOf(best)) best = kind;
-        // A piece of one tile is too small for its name: its first letter tells it
-        return (KindColour(best), t.Width * t.Depth > 1 ? "" : t.Name[..1]);
+        // A piece of one tile is too small for its name: as few of its first letters as tell it from the other pieces of
+        // one tile (Pebbles and Puddle had one P between them)
+        return (KindColour(best), t.Width * t.Depth > 1 ? "" : MarkOf(t));
+    }
+
+    /// <summary>The shortest start of a one-tile piece's name that no other one-tile piece's name starts with.</summary>
+    public static string MarkOf(SafariObjectType t)
+    {
+        var others = SafariObjects.Catalogue.Where(o => o.Id != t.Id && o.Width * o.Depth == 1).Select(o => o.Name).ToList();
+        for (int n = 1; n < t.Name.Length; n++)
+        {
+            string start = t.Name[..n];
+            if (!others.Any(o => o.StartsWith(start, StringComparison.OrdinalIgnoreCase))) return start;
+        }
+        return t.Name;
     }
 
     /// <summary>Builds an object where it stands.</summary>
