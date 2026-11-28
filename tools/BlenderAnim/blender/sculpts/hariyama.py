@@ -75,20 +75,25 @@ def paint_head(k):
 
 def add_arms(k):
     """Grey shoulders and upper arms, orange forearms held forward, enormous open hands facing forward."""
+    # The hands sit 0.03 in and 0.03 back of where they were first built, the outer finger's tip 0.025 further in: the
+    # -X hand reached past the game's board cell (its front-left corner).
+    HAND = np.array((-0.03, 0.03, 0.0))
     for side, s in (("R", 1), ("L", -1)):
         q = np.array([s, 1, 1.0])
-        SH, EL, WR = np.array((0.215, -0.01, 0.49)) * q, np.array((0.29, -0.09, 0.43)) * q, np.array((0.315, -0.2, 0.43)) * q
+        SH, EL = np.array((0.215, -0.01, 0.49)) * q, np.array((0.29, -0.09, 0.43)) * q
+        WR = (np.array((0.315, -0.2, 0.43)) + HAND) * q
         k.add(f"shoulder{side}", ell(SH, (0.085, 0.085, 0.08)), GREY, f"arm{side}")
         k.add(f"upper{side}", tube([SH, EL], [0.07, 0.062]), GREY, f"arm{side}")
         k.add(f"fore{side}", tube([EL, WR], [0.062, 0.056]), ORANGE, f"arm{side}")
         # the palm: broad and flat, facing forward, tilted a little out
-        P = np.array((0.325, -0.24, 0.47)) * q
+        P = (np.array((0.325, -0.24, 0.47)) + HAND) * q
         k.add(f"palm{side}", ell(P, (0.092, 0.04, 0.086), rot=(0, 14 * s, 0)), ORANGE, f"arm{side}")
         # two thick fingers in a V, and a thumb out to the inner side
         for i, (a, b) in enumerate((((0.3, -0.24, 0.52), (0.27, -0.245, 0.625)),
-                                    ((0.36, -0.24, 0.515), (0.415, -0.245, 0.6)))):
-            k.add(f"finger{i}{side}", tube([np.array(a) * q, np.array(b) * q], [0.05, 0.043]), ORANGE, f"arm{side}")
-        k.add(f"thumb{side}", tube([np.array((0.27, -0.24, 0.45)) * q, np.array((0.21, -0.25, 0.48)) * q],
+                                    ((0.36, -0.24, 0.515), (0.39, -0.245, 0.6)))):
+            k.add(f"finger{i}{side}", tube([(np.array(a) + HAND) * q, (np.array(b) + HAND) * q], [0.05, 0.043]),
+                  ORANGE, f"arm{side}")
+        k.add(f"thumb{side}", tube([(np.array((0.27, -0.24, 0.45)) + HAND) * q, (np.array((0.21, -0.25, 0.48)) + HAND) * q],
                                    [0.043, 0.036]), ORANGE, f"arm{side}")
     # a crisp line at the elbow: orange beyond it, grey before
     d = unit(0.025, -0.11, 0.0)
