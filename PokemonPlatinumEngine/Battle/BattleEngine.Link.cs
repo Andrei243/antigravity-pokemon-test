@@ -176,6 +176,7 @@ public partial class BattleEngine
         SyncFromView();
         if (Result != BattleResult.None) return;
         linkAsk = link!.TakeAsk() ?? (linkAsk != null && link.Standing?.Number == linkAsk.Number ? linkAsk : null);
+        if (linkAsk != null) TakeTheLists(linkAsk);
         switch (linkAsk?.Request)
         {
             case ActionRequest:
@@ -196,6 +197,34 @@ public partial class BattleEngine
         }
     }
 
+    /// <summary>
+    /// The player's own Pokémon take the move lists the question brings (<see cref="LinkMoveList"/>): only now, with
+    /// everything before the question shown, so no list changes ahead of the line that tells of it.
+    /// </summary>
+    private static void TakeTheLists(LinkAsk ask)
+    {
+        foreach (var (pokemon, moves) in ask.Lists ?? System.Array.Empty<LinkMoveList>())
+        {
+            for (int i = 0; i < moves.Count; i++)
+            {
+                var (name, pp, ups) = moves[i];
+                if (i < pokemon.Moves.Count && pokemon.Moves[i].Name == name)
+                {
+                    // The same move stays the one it was: only what it has left changes
+                    pokemon.Moves[i].PPUps = ups;
+                    pokemon.Moves[i].CurrentPP = pp;
+                    continue;
+                }
+                var move = MoveDatabase.Create(name);
+                move.PPUps = ups;
+                move.CurrentPP = pp;
+                if (i < pokemon.Moves.Count) pokemon.Moves[i] = move;
+                else pokemon.Moves.Add(move);
+            }
+            if (pokemon.Moves.Count > moves.Count) pokemon.Moves.RemoveRange(moves.Count, pokemon.Moves.Count - moves.Count);
+        }
+    }
+
     // The server's refusals already said
     private int refusalsSeen;
 
@@ -203,6 +232,7 @@ public partial class BattleEngine
     private void LinkReopen(LinkAsk ask)
     {
         linkAsk = ask;
+        TakeTheLists(ask);
         if (ask.Request is ReplacementRequest replacement)
         {
             replacing = true;

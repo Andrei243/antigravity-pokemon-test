@@ -25,9 +25,6 @@ public class VersusMultiTests
     private static VersusMatch Match(LinkPlayer[] p, int picks, uint seed) =>
         VersusMatch.OfFour(p[0], p[1], p[2], p[3], GameEngine.VersusRoom(picks, picks, picks, picks), seed);
 
-    private static bool CanReshape(Pokemon p) =>
-        p.AbilityName == "Imposter" || p.Moves.Any(m => m.Data.Name is "Transform" or "Mimic" or "Sketch");
-
     private sealed class Seen
     {
         public int Curtains, PartnerTurns, Switches, Replacements;
@@ -103,6 +100,8 @@ public class VersusMultiTests
         // The question is turned to this screen: its places are on the player's side
         var places = client.Side == BattleSide.Enemy ? asked.Options.Select(o => BattleWire.Turned(o)).ToList() : asked.Options.ToList();
         var option = places.First(o => o.Place.Slot == slot);
+        // Every move the room offers is on the screen's list (a list a battle changed comes with the question)
+        Assert.All(option.Moves, i => Assert.InRange(i, 0, menu.Pokemon!.Moves.Count - 1));
 
         if (state == BattleMenuState.SwitchPokemon && face.IsChoosingReplacement)
         {
@@ -133,14 +132,9 @@ public class VersusMultiTests
     public void FourFinishBattlesThroughTheirScreensAndTheRecordsReplay()
     {
         var all = new List<Seen>();
-        int fought = 0;
-        for (uint seed = 1; fought < 40; seed++)
+        for (uint seed = 1; seed <= 40; seed++)
         {
             var players = Players(seed);
-            // Left out: teams that can take another's shape or moves. After a Transform a link screen keeps its own move
-            // list while the room offers the copied one (plan 28's screen, two players too; plan 13, V21's entry)
-            if (players.Any(p => p.Team.Select(t => t.ToPokemon(Ruleset.Modern)).Any(CanReshape))) continue;
-            fought++;
             string before = System.Text.Json.JsonSerializer.Serialize(players.SelectMany(p => p.Team).Select(t => t.Pokemon));
             var match = Match(players, seed % 2 == 0 ? 3 : 6, seed);
             var seen = PlayOut(match, seed);
