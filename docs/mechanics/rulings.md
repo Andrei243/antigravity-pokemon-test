@@ -13676,6 +13676,7 @@ Paldea's rule and Kalos's, applied to the two regions that still had none. Where
   shown, as every grid region's are.
 - **Hisui's six** are left: they are numbered in Hisui's block, and their gate would be Hisui's own Hall of Fame.
 - **No teams beyond** for Alola or Galar. The approved design T is the 26 teams of the five regions built then; Kalos's
-  five came from a later word of the user's that allowed two repeats for that batch alone, and Paldea has none. Alola's
-  League (four rematch teams of six and Kukui's six, 30) would need six repeats over its 24 species, and Galar has no
-  Elite Four. Both wait for the user.
+  five came from a later word of the user's that allowed two repeats for that batch alone, and Paldea has none. The
+  numbers, for when the user decides: Alola's Elite Four's four rematch teams are 24 places for its 24 species (no
+  repeat), and a team for Kukui as well makes 30, six repeats. Galar has no Elite Four; a team for Leon is six of its
+  43, and who else would have one is open.
