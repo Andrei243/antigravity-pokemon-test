@@ -978,8 +978,8 @@ public static class ScriptParser
                 string list = what == "prize" && r.PeekWord("mauville") ? r.OneOf("mauville")
                     : what == "prize" && r.PeekWord("goldenrod") ? r.OneOf("goldenrod")
                     : what == "prize" && r.PeekWord("lumiose") ? r.OneOf("lumiose") : "";
-                // An arcade cabinet (plan 42 · PS6): the match-three (0) or the picture-logic puzzle (1)
-                if (what == "cabinet") number = r.OneOf("match", "picture") == "match" ? 0 : 1;
+                // An arcade cabinet (plan 42 · PS6, PS10): the match-three (0), the picture-logic puzzle (1) or the pinball table (2)
+                if (what == "cabinet") number = Array.IndexOf(new[] { "match", "picture", "pinball" }, r.OneOf("match", "picture", "pinball"));
                 return new Instruction { Op = Op.GameCorner, Line = line, Name = what, Number = number, Other = list };
             }
             case "villa":
@@ -1282,11 +1282,11 @@ public static class ScriptParser
 
             // The loop catch (plan 44 · SD10): `loop go "<task>"`
             // The cafés (plan 43 · LF9): `cafe menu "cabin"` asks the drinks, `cafe order "cabin"` pays for the one chosen
-            // and stamps the card, `cafe sip "cabin"` says its line, `cafe gift "cabin"` hands the tenth's gift over and
-            // `cafe card "cabin"` shows the card
+            // and stamps the card, `cafe sip "cabin"` says its line, `cafe gift "cabin"` hands the tenth's gift over,
+            // `cafe card "cabin"` shows the card and `cafe orders "cabin"` works a shift behind the counter (plan 42 · PS10)
             case "cafe":
             {
-                string cafeWord = r.OneOf("menu", "order", "sip", "gift", "card");
+                string cafeWord = r.OneOf("menu", "order", "sip", "gift", "card", "orders");
                 return new Instruction { Op = Op.Cafe, Line = line, Name = cafeWord, Other = r.Text("a café's id") };
             }
 

@@ -2854,6 +2854,28 @@
         "mistake": "That cell isn't part of the picture. Mistakes: {mistakes}.",
         "solved": "It's {name}! You won {coins} coins."
       }
+    },
+    "pinball": {
+      "score": "SCORE",
+      "best": "BEST",
+      "balls": "BALLS LEFT",
+      "lanes": "LANES LIT",
+      "target": "ON THE TARGET",
+      "light": "Light a lane three times to bring a Pokémon to the target.",
+      "hint": { "flippers": "Flippers", "plunger": "Plunger" },
+      "ask": {
+        "title": "Pinball",
+        "body": "{balls} balls. Keep them up with the flippers. Light a lane three times and a Pokémon stands on the target for a bonus. Points pay in coins."
+      },
+      "line": {
+        "intro": "{balls} balls on the table.",
+        "plunger": "Pull the plunger to send the ball up.",
+        "launched": "There it goes!",
+        "shown": "{name} is on the target! Hit it!",
+        "bonus": "Bonus! {points} points!",
+        "drain": "Down the drain. Balls left: {balls}.",
+        "over": "Game over! {score} points: you won {coins} coins."
+      }
     }
   },
   "cardFlip": {
@@ -5544,6 +5566,39 @@
       "count": "{n} of {of} stamps",
       "toGo": "{n} more for the card's gift",
       "gifted": "The card's gift is yours. Thank you!"
+    },
+    "orders": {
+      "customer": "CUSTOMER {n} OF {of}",
+      "tips": "TIPS",
+      "served": "SERVED",
+      "left": "LEFT",
+      "ready": "READY",
+      "sweep": "CLEAR THE TRAY",
+      "hint": { "lay": "Put on the tray", "sweep": "Clear the tray, or leave" },
+      "ask": {
+        "title": "Behind the counter",
+        "body": "{customers} customers are coming. Join the pieces on the tray to make what each one orders before they run out of patience. The quicker you are, the bigger the tip.",
+        "start": "START"
+      },
+      "quitAsk": { "title": "Leave the counter?", "body": "A shift left before its end earns no tips.", "yes": "LEAVE", "no": "KEEP SERVING" },
+      "line": {
+        "intro": "{customers} customers are on their way.",
+        "arrived": "{name} is at the counter!",
+        "made": "That's one made. Now the other.",
+        "served": "Served! A ${tip} tip.",
+        "wrong": "That doesn't go on this order.",
+        "left": "Too slow! The customer left.",
+        "over": "Shift over! Served {served}, for ${tips} in tips."
+      },
+      "regular": { "0": "Madame Bellerose", "1": "Old Tobias", "2": "Miss Clementine", "3": "Professor Quill", "4": "Dockhand Perry", "5": "Sunny the Courier" },
+      "piece": {
+        "cup": "Cup", "milk": "Milk", "leaves": "Tea leaves", "beans": "Coffee beans", "cocoa": "Cocoa",
+        "berry": "Berry", "honey": "Honey", "ice": "Ice", "bread": "Pastry", "cream": "Cream"
+      },
+      "dish": {
+        "toast": "Honey Toast", "berry_tart": "Berry Tart", "cocoa_roll": "Cocoa Roll", "cream_scone": "Cream Scone",
+        "berry_cake": "Berry Shortcake", "honey_cake": "Honey Cake"
+      }
     },
     "name": {
       "cabin": "Café Cabin",

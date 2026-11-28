@@ -2176,6 +2176,24 @@ Plan 42 · PS6 (`Models/Cabinets/`, `Graphics/Silhouettes.cs`, `UI/MatchThreeScr
 - **The picture-logic grid**: 680 across from (460, 255) (cells 68, 45 or 34 for a grid of 10, 15 or 20) on a sheet of paper (250, 248, 242), each cell white, filled in the night fill or crossed with a red X; a line 3 thick every fifth cell. Each row's runs stand at its left, each column's stacked above it, white, grey (170, 160, 200) once the line is done. The cursor is a magenta frame. Solved, the species' front sprite fades in over the grid in its own colours over 0.8 s and its name is told; the panel names it "???" until then, with the grid's size, the mistakes (red once any) and the cells filled.
 - **A silhouette** is the species' model seen from its left side (its front to the left, its height up), every triangle laid into the grid with the longer side filling it; a picture fills at least 12% of its grid.
 
+#### The pinball table (plan 42 · PS10)
+
+`Models/Cabinets/Pinball.cs`, `UI/PinballScreen.cs`, `ModernUi.Pinball.cs`. A table of ours; nothing of Pinball Ruby's or the older pinball games' tables is drawn. The screen is the arcade's back (above).
+
+- **In the room**: a table of its own against the back wall, between the clerk's counter and the match-three cabinets (`PropType.PinballTable`): a sloping playfield of deep teal on four legs, a raised backbox behind it with a lit strip, two bumper dots of magenta and cyan seen from above, its rails gold.
+- **The table on screen** is its own 400 by 720 units drawn at 1.4 times, its top left at (590, 24) on a sheet of the night fill (14, 10, 34) framed in cyan. Walls and lane dividers are lines 8 thick in cyan; the plunger's lane wall the same. The ball is a silver disc of its own radius with a white glint. Flippers are capsules 14 thick, gold, with a round cap at the pivot. A bumper is a disc of magenta ringed white, flashing white for 10 frames after a hit. A lane is a round lamp under its two dividers, dark, lighter by a third for each time it was lit (three: gold). The spinner is a bar across its place that turns by its spin and settles. The centre target is a ring; with a species shown, the species' menu icon at twice its size stands in it over a gold ring that pulses.
+- **The panels**: at the left the score in Black 88, the balls left as silver discs and the three lamps' counts; at the right the target's species and its bonus, or "Light a lane three times" while none is shown. The cabinet's line stands on the night band under the left panel, and the hints say the two flippers and the plunger.
+
+#### The tray (the café of orders, plan 42 · PS10)
+
+`Models/CafeOrders.cs`, `UI/CafeOrdersScreen.cs`, `ModernUi.CafeOrders.cs`. The screen is the café card's: a warm back of the counter's wood, panels of cream.
+
+- **The customer** stands at the top left: the person's name or the Pokémon's, with its menu icon at twice its size where it is a Pokémon of the team, and a patience bar under it (green over half, gold over a quarter, red under).
+- **The order**: two cards (one while the customer orders only a drink), each a cup for a drink or a plate for a dish, drawn with the kit's shapes, its name under it and its pieces as small piece icons in a row (the recipe is always shown: the game is speed, not memory). A made item's card turns green with a tick.
+- **The tray** is a wooden bar across the middle holding the pieces joined so far.
+- **The shelf**: two rows of five tiles 200 by 130, each a piece drawn with the kit's shapes and its name, then CLEAR THE TRAY. The cursor is the gold ring of the other cabinets.
+- **The end**: a card with the orders served, the customers who left and the tips in money.
+
 ### The rides
 
 Plan 42 · PS7 (`Models/Rides/TrickSurf.cs`, `UI/RideScreen.cs`, `ModernUi.Rides.cs`; rulings, "Trick surfing"). Every piece is ours; nothing of Sun and Moon's surfing is drawn. One screen in the menus' look, titled TRICK SURFING (the course's name over a ride). **The surf's own colour is a sea teal (34, 170, 186)**: the briefing card's band, the clock's bar and the wave's lip. Whose a thing is goes by the Pokéathlon's team colours (the player's in the selection's colour, the club's three blue, green and gold), on the same chips.

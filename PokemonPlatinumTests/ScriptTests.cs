@@ -310,6 +310,7 @@ public class ScriptTests
           cafe sip "cabin"
           cafe gift "cabin"
           cafe card "cabin"
+          cafe orders "cabin"
           folk here "cabin"
           folk sing
           folk tell
@@ -417,6 +418,7 @@ public class ScriptTests
           gamecorner pay
           gamecorner cabinet match
           gamecorner cabinet picture
+          gamecorner cabinet pinball
           gamecorner prize lumiose
           villa catalogue
           villa choose "Table"

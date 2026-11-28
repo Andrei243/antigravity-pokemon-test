@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.Data;
+using PokemonPlatinumEngine.Models;
 using PokemonPlatinumEngine.Models.Cabinets;
 using PokemonPlatinumEngine.Overworld;
 using PokemonPlatinumEngine.UI;
@@ -15,7 +16,88 @@ partial class Harness
     // (pz07), and the clerk's prize counter (pz09). The cabinets are opened as their scripts open them
     // (`Driver.OpenCabinet`) and played with the screens' own steps; it prints each board, each swap's clears and what
     // the records kept.
+    // Plan 42 · PS10 adds the pinball table (pb*) and the café of orders (cc*) after the puzzles; CABINETS_PART=pinball,
+    // cafe or puzzles runs one part alone.
     public void CabinetsMode()
+    {
+        string? part = Environment.GetEnvironmentVariable("CABINETS_PART");
+        if (part is null or "puzzles") PuzzleCabinetShots();
+        if (part is null or "pinball") PinballShots();
+        if (part is null or "cafe") CafeOrderShots();
+    }
+
+    // The pinball table: in the room (pb00), a ball in play after the bumpers (pb01), a species on the target (pb02),
+    // the game's end (pb03). The table's seed is the game's own die, which the harness fixes.
+    private void PinballShots()
+    {
+        game.State = GameState.Overworld;
+        At("LumioseCity_Arcade", 5, 5, Direction.Up);
+        game.LocationSign.Hide();
+        Frames(20);
+        Shot("pb00_table_in_room");
+        foreach (var species in new[] { "Bidoof", "Starly", "Shinx" }) game.Pokedex.RegisterSeen(PokemonDatabase.Get(species)!.DexNumber);
+        game.OpenCabinet(GameEngine.PinballCabinet);
+        var pinball = game.Pinball;
+        Frames(20);
+        pinball.Confirm();
+        bool ball = false, shown = false;
+        for (int i = 0; i < 40000 && pinball.Phase == PinballPhase.Play; i++)
+        {
+            var events = pinball.Step(pinball.Table!.Autopilot());
+            if (!ball && (events & PinballEvent.Bumper) != 0) { Shot("pb01_ball_on_bumpers"); ball = true; }
+            if (!shown && (events & PinballEvent.SpeciesShown) != 0)
+            {
+                Frames(30);
+                Shot("pb02_species_on_target");
+                shown = true;
+            }
+        }
+        if (!shown) Console.WriteLine("  !! no species came to the target");
+        Frames(20);
+        Shot("pb03_game_over");
+        Console.WriteLine($"pinball: score {pinball.Score}, coins {pinball.Outcome}, bonuses {pinball.Table!.Bonuses}");
+        pinball.Confirm();
+        Frames(5);
+        game.State = GameState.Overworld;
+    }
+
+    // The café of orders at Café Lumière: the card (cc00), the first customer (cc01), a piece on the tray (cc02), a
+    // two-thing order with one made (cc03) and the shift's end (cc04).
+    private void CafeOrderShots()
+    {
+        game.State = GameState.Overworld;
+        At("LumioseCity_Cafe", 8, 5, Direction.Up);
+        game.LocationSign.Hide();
+        Frames(20);
+        game.OpenCafeOrders("lumiose");
+        var counter = game.CafeOrdersScreen;
+        Frames(20);
+        Shot("cc00_card");
+        counter.Confirm();
+        Frames(20);
+        Shot("cc01_first_order");
+        var shift = counter.Shift!;
+        bool tray = false, made = false;
+        for (int i = 0; i < 40000 && counter.Phase == CafeOrdersPhase.Shift; i++)
+        {
+            if (i % 24 == 0 && shift.NextPiece() is { } piece)
+            {
+                counter.PointAt((int)piece);
+                var laid = counter.Lay(piece);
+                if (!tray && laid == CafeLay.Added) { Frames(2); Shot("cc02_tray"); tray = true; }
+                if (!made && laid == CafeLay.Made) { Frames(2); Shot("cc03_one_made"); made = true; }
+            }
+            counter.Frame();
+        }
+        Frames(20);
+        Shot("cc04_shift_over");
+        Console.WriteLine($"cafe orders: served {shift.Served}, left {shift.Left}, tips {shift.Tips}");
+        counter.Confirm();
+        Frames(5);
+        game.State = GameState.Overworld;
+    }
+
+    private void PuzzleCabinetShots()
     {
         game.State = GameState.Overworld;
         game.LocationSign.Hide();

@@ -407,6 +407,8 @@ public sealed partial class HeadlessScriptHost : IScriptHost
 
     /// <summary>The cafés' cards (plan 43 · LF9), and what the storyteller tells from, as a test sets it.</summary>
     public Models.CafeCards? CafeCards { get; } = new();
+    /// <summary>What a shift of orders ends with here (plan 42 · PS10): its tips, or −1 for one left.</summary>
+    public int CafeShiftTips { get; set; } = 400;
     public Models.TaleFacts TaleFacts { get; set; } = Models.TaleFacts.None;
 
     public int? SlotsLeave { get; set; }
@@ -1051,6 +1053,8 @@ public sealed partial class HeadlessScriptHost : IScriptHost
         if (screen == ScriptScreen.GiftBox) Answer = GiftChoice;
         // The theatre (plan 42 · PS1, PS2): a dressing kept, a show ended in the place the test says, its fan set waiting
         if (screen == ScriptScreen.DressingRoom) Answer = DressingAnswer;
+        // A shift of orders (plan 42 · PS10): worked to the tips the test says, or left (-1)
+        if (screen == ScriptScreen.CafeOrders) Answer = CafeShiftTips;
         // A course of trick surfing (plan 42 · PS7): ridden to the place the test says, recorded and paid as the game does
         if (screen == ScriptScreen.Ride)
         {

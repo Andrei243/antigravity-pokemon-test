@@ -20,6 +20,7 @@ public sealed partial class GameFlow
 
     /// <summary>The café card shown over the field (plan 43 · LF9).</summary>
     public UI.CafeCardScreen CafeCardScreen { get; } = new();
+    public UI.CafeOrdersScreen CafeOrdersScreen { get; } = new();
 
     /// <summary>The card designer (plan 43 · LF1).</summary>
     public CardDesignScreen CardDesignScreen { get; } = new();

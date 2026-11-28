@@ -21,6 +21,7 @@ internal static class PastimeArt
 
     /// <summary>Whether a prop is built here: the kinds of plan 06 · R16b, and the Villa's wide bed and television.</summary>
     public static bool Builds(Prop p) => p.Type >= PropType.DisplayCase && p.Type <= PropType.PcDesk
+        || p.Type == PropType.PinballTable
         || (p.Type is PropType.Bed or PropType.Television && p.Width > 1);
 
     public static void Build(KitBuilder kit, Prop p, Map map)
@@ -30,6 +31,7 @@ internal static class PastimeArt
         {
             case PropType.DisplayCase: DisplayCase(kit, w, d, againstWall: p.Y <= map.RoomCorner().Back); break;
             case PropType.SlotMachine: SlotMachine(kit); break;
+            case PropType.PinballTable: PinballTable(kit); break;
             case PropType.Piano: Piano(kit, w, d); break;
             case PropType.Rack: Rack(kit, w); break;
             case PropType.AudioSystem: AudioSystem(kit, w); break;
@@ -159,6 +161,43 @@ internal static class PastimeArt
             c.Rect(2, 2, 2, 1, Rgb(252, 198, 196));
         });
         kit.Sprite(lamp, 16, 14, 34);
+    }
+
+    /// <summary>
+    /// The arcade's pinball table (plan 42 · PS10): a deep teal playfield seen from above on a body standing on four legs,
+    /// gold rails along its sides, two bumpers and a way of lamps painted on it, and a backbox standing at its far end.
+    /// </summary>
+    private static void PinballTable(KitBuilder kit)
+    {
+        foreach (var (x, z) in new[] { (5, 6), (23, 6), (5, 26), (23, 26) }) kit.Block("pinball.leg", Cabinet, x, x + 4, z, z + 3, 0, 12);
+        var top = kit.Face("pinball.top", 24, 26, c =>
+        {
+            Top(c, Tone.Of(Rgb(24, 112, 118)));
+            c.VLine(1, 1, 24, Gold.Base);
+            c.VLine(22, 1, 24, Gold.Base);
+            c.Rect(6, 6, 4, 4, Rgb(232, 84, 178));
+            c.Rect(14, 6, 4, 4, Rgb(70, 214, 230));
+            c.Rect(10, 12, 4, 4, Rgb(232, 84, 178));
+            c.Line(6, 20, 10, 23, Gold.Light);
+            c.Line(18, 20, 14, 23, Gold.Light);
+        });
+        var side = kit.Face("pinball.side", 26, 8, c => Pix.Raised(c, 0, 0, 26, 8, Cabinet));
+        var front = kit.Face("pinball.front", 24, 8, c =>
+        {
+            Pix.Raised(c, 0, 0, 24, 8, Cabinet);
+            c.Rect(8, 2, 8, 3, Gold.Dark);
+        });
+        kit.Box(4, 28, 4, 30, 12, 20, top, front, side, side);
+        var boxFront = kit.Face("pinball.back.front", 24, 18, c =>
+        {
+            Pix.Raised(c, 0, 0, 24, 18, Cabinet);
+            c.Rect(3, 3, 18, 9, Rgb(244, 232, 190));
+            c.Rect(6, 5, 12, 3, Rgb(226, 78, 84));
+            for (int x = 3; x < 21; x += 4) c.Rect(x, 14, 2, 2, Gold.Light);
+        });
+        var boxTop = kit.Face("pinball.back.top", 24, 5, c => Top(c, Cabinet));
+        var boxSide = kit.Face("pinball.back.side", 5, 18, c => Pix.Raised(c, 0, 0, 5, 18, Cabinet));
+        kit.Box(4, 28, 2, 7, 20, 38, boxTop, boxFront, boxSide, boxSide);
     }
 
     // ------------------------------------------------------------------ the Villa

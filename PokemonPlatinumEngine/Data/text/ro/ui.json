@@ -3162,6 +3162,28 @@
         "mistake": "Celula asta nu face parte din imagine. Greșeli: {mistakes}.",
         "solved": "E {name}! Ai câștigat {coins} fise."
       }
+    },
+    "pinball": {
+      "score": "SCOR",
+      "best": "CEL MAI BUN",
+      "balls": "BILE RĂMASE",
+      "lanes": "CULOARE APRINSE",
+      "target": "PE ȚINTĂ",
+      "light": "Aprinde un culoar de trei ori ca să aduci un Pokémon pe țintă.",
+      "hint": { "flippers": "Palete", "plunger": "Lansator" },
+      "ask": {
+        "title": "Pinball",
+        "body": "{balls} bile. Ține-le sus cu paletele. Aprinde un culoar de trei ori și un Pokémon apare pe țintă pentru un bonus. Punctele se plătesc în fise."
+      },
+      "line": {
+        "intro": "{balls} bile pe masă.",
+        "plunger": "Trage de lansator ca să trimiți bila sus.",
+        "launched": "Uite-o cum pleacă!",
+        "shown": "{name} e pe țintă! Lovește-l!",
+        "bonus": "Bonus! {points} de puncte!",
+        "drain": "A căzut. Bile rămase: {balls}.",
+        "over": "Joc terminat! {score} puncte: ai câștigat {coins} fise."
+      }
     }
   },
   "cardFlip": {
@@ -5603,6 +5625,39 @@
       "count": "{n} din {of} ștampile",
       "toGo": "Încă {n} pentru darul cardului",
       "gifted": "Darul cardului e al tău. Mulțumim!"
+    },
+    "orders": {
+      "customer": "CLIENTUL {n} DIN {of}",
+      "tips": "BACȘIȘ",
+      "served": "SERVIȚI",
+      "left": "PLECAȚI",
+      "ready": "GATA",
+      "sweep": "GOLEȘTE TAVA",
+      "hint": { "lay": "Pune pe tavă", "sweep": "Golește tava sau pleacă" },
+      "ask": {
+        "title": "În spatele tejghelei",
+        "body": "Vin {customers} clienți. Adună piesele pe tavă ca să faci ce cere fiecare înainte să-și piardă răbdarea. Cu cât ești mai rapid, cu atât bacșișul e mai mare.",
+        "start": "START"
+      },
+      "quitAsk": { "title": "Pleci de la tejghea?", "body": "O tură lăsată înainte de final nu aduce niciun bacșiș.", "yes": "PLEACĂ", "no": "SERVEȘTE MAI DEPARTE" },
+      "line": {
+        "intro": "{customers} clienți sunt pe drum.",
+        "arrived": "{name} e la tejghea!",
+        "made": "Unul e gata. Acum celălalt.",
+        "served": "Servit! Un bacșiș de ${tip}.",
+        "wrong": "Asta nu merge la comanda asta.",
+        "left": "Prea încet! Clientul a plecat.",
+        "over": "Tura s-a încheiat! Ai servit {served}, cu ${tips} bacșiș."
+      },
+      "regular": { "0": "Madam Bellerose", "1": "Bătrânul Tobias", "2": "Domnișoara Clementine", "3": "Profesorul Quill", "4": "Perry docherul", "5": "Sunny curierul" },
+      "piece": {
+        "cup": "Ceașcă", "milk": "Lapte", "leaves": "Frunze de ceai", "beans": "Boabe de cafea", "cocoa": "Cacao",
+        "berry": "Fructă", "honey": "Miere", "ice": "Gheață", "bread": "Aluat", "cream": "Frișcă"
+      },
+      "dish": {
+        "toast": "Pâine prăjită cu miere", "berry_tart": "Tartă cu fructe", "cocoa_roll": "Rulou cu cacao", "cream_scone": "Pateu cu frișcă",
+        "berry_cake": "Prăjitură cu fructe și frișcă", "honey_cake": "Prăjitură cu miere"
+      }
     },
     "name": {
       "cabin": "Cafeneaua Cabană",

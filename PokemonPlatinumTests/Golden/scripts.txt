@@ -2515,9 +2515,17 @@ way 0
   * pose player Sit
   * fade in
   * open CafeCard
-way 3, from answer 1
+way 3.0, from answer 1
   Barista> No? Well, the seats are always here if you want to rest your feet.
+  Barista> While you're here, could you lend a hand with the orders? The tips are all yours.
+  > Lucas made $400 in tips.
+  Barista> Thank you! Come and help again tomorrow.
   ? What can I get you? = No thanks
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = Yes
+  * open CafeOrders
+  + FLAG_DAILY_CAFE_ORDERS_CABIN
+way 3.1, from answer 2
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = No
 way 2, from answer 1
   Barista> Here you are! And that's another stamp on your café card.
   > The cocoa is thick and sweet with honey. Turtwig leans in for the smell.
@@ -7005,6 +7013,10 @@ from the sign at 11,3 of LumioseCity_Arcade
 from the sign at 12,3 of LumioseCity_Arcade
 way -
   > A picture-logic cabinet. It takes coins, and coins need a Coin Case: the clerk has them.
+=== LumioseCity_Arcade.PinballTable
+from the sign at 5,3 of LumioseCity_Arcade
+way -
+  > A pinball table. It takes coins, and coins need a Coin Case: the clerk has them.
 === LumioseCity_Arcade.Regular
 from Gentleman at 12,9 of LumioseCity_Arcade
 way -
@@ -7140,9 +7152,17 @@ way 0
   * pose player Sit
   * fade in
   * open CafeCard
-way 3, from answer 1
+way 3.0, from answer 1
   Barista> No? Well, the seats are always here if you want to rest your feet.
+  Barista> While you're here, could you lend a hand with the orders? The tips are all yours.
+  > Lucas made $400 in tips.
+  Barista> Thank you! Come and help again tomorrow.
   ? What can I get you? = No thanks
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = Yes
+  * open CafeOrders
+  + FLAG_DAILY_CAFE_ORDERS_LUMIOSE
+way 3.1, from answer 2
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = No
 way 2, from answer 1
   Barista> Here you are! And that's another stamp on your café card.
   > Rich enough to stand a spoon in. Turtwig gets chocolate on its nose.
@@ -14663,9 +14683,17 @@ way 0
   ? What can I get you? = Lemonade   $250
   * pose player Sit
   * open CafeCard
-way 3, from answer 1
+way 3.0, from answer 1
   Barista> No? Well, the seats are always here if you want to rest your feet.
+  Barista> While you're here, could you lend a hand with the orders? The tips are all yours.
+  > Lucas made $400 in tips.
+  Barista> Thank you! Come and help again tomorrow.
   ? What can I get you? = No thanks
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = Yes
+  * open CafeOrders
+  + FLAG_DAILY_CAFE_ORDERS_CELADON
+way 3.1, from answer 2
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = No
 way 2, from answer 1
   Barista> Here you are! And that's another stamp on your café card.
   > The coffee is dark and smooth. Turtwig settles down beside you.
@@ -25882,9 +25910,17 @@ way 0
   ? What can I get you? = City Espresso   $300
   * pose player Sit
   * open CafeCard
-way 3, from answer 1
+way 3.0, from answer 1
   Barista> No? Well, the seats are always here if you want to rest your feet.
+  Barista> While you're here, could you lend a hand with the orders? The tips are all yours.
+  > Lucas made $400 in tips.
+  Barista> Thank you! Come and help again tomorrow.
   ? What can I get you? = No thanks
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = Yes
+  * open CafeOrders
+  + FLAG_DAILY_CAFE_ORDERS_AVENUE
+way 3.1, from answer 2
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = No
 way 2, from answer 1
   Barista> Here you are! And that's another stamp on your café card.
   > Every berry of the season in one glass. Turtwig wants another.
@@ -27849,9 +27885,17 @@ way 0
   ? What can I get you? = Kettle Tea   $150
   * pose player Sit
   * open CafeCard
-way 3, from answer 1
+way 3.0, from answer 1
   Barista> No? Well, the seats are always here if you want to rest your feet.
+  Barista> While you're here, could you lend a hand with the orders? The tips are all yours.
+  > Lucas made $400 in tips.
+  Barista> Thank you! Come and help again tomorrow.
   ? What can I get you? = No thanks
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = Yes
+  * open CafeOrders
+  + FLAG_DAILY_CAFE_ORDERS_SKY_STAND
+way 3.1, from answer 2
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = No
 way 2, from answer 1
   Barista> Here you are! And that's another stamp on your café card.
   > Warm milk with a pinch of spice. Turtwig sighs happily.
@@ -31005,9 +31049,17 @@ way 0
   ? What can I get you? = Harbour Tea   $200
   * pose player Sit
   * open CafeCard
-way 3, from answer 1
+way 3.0, from answer 1
   Barista> No? Well, the seats are always here if you want to rest your feet.
+  Barista> While you're here, could you lend a hand with the orders? The tips are all yours.
+  > Lucas made $400 in tips.
+  Barista> Thank you! Come and help again tomorrow.
   ? What can I get you? = No thanks
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = Yes
+  * open CafeOrders
+  + FLAG_DAILY_CAFE_ORDERS_OLIVINE
+way 3.1, from answer 2
+  ? While you're here, could you lend a hand with the orders? The tips are all yours. = No
 way 2, from answer 1
   Barista> Here you are! And that's another stamp on your café card.
   > Sweet, then a little salty. Turtwig licks its lips.

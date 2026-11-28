@@ -24,7 +24,8 @@ public sealed partial class ScriptRunner
     /// <c>order</c> pays for the one chosen: RESULT 0 short of money, 1 paid (stamped already today), 2 paid and stamped with
     /// the lead's friendship raised, 3 the tenth stamp (its gift due); <c>{number}</c> the stamps. <c>sip</c> says the drink's
     /// line. <c>gift</c> hands the tenth's gift over (RESULT 1, 2 with no room in the decoration PC, 0 none due; <c>{thing}</c>).
-    /// <c>card</c> shows the card and waits.
+    /// <c>card</c> shows the card and waits. <c>orders</c> (plan 42 · PS10) puts the player behind the counter for a shift of
+    /// orders and pays its tips as it closes: RESULT 1 worked through (<c>{number}</c> the tips), 0 left or given up.
     /// </summary>
     private void CafeCommand(Instruction i)
     {
@@ -91,6 +92,23 @@ public sealed partial class ScriptRunner
             }
             case "card":
                 host.Open(ScriptScreen.CafeCard, Subject, cafe.Id);
+                break;
+            // The café of orders (plan 42 · PS10): a shift behind the counter, its tips paid as it closes
+            case "orders":
+                host.Open(ScriptScreen.CafeOrders, Subject, cafe.Id);
+                afterBusy = () =>
+                {
+                    int tips = Math.Min(host.Answer, CafeOrders.MostTips);
+                    if (tips < 0)
+                    {
+                        Result = 0;
+                        lastNumber = 0;
+                        return;
+                    }
+                    host.Money += tips;
+                    lastNumber = tips;
+                    Result = 1;
+                };
                 break;
         }
     }
