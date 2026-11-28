@@ -1,7 +1,7 @@
 // The neighbours (plan 43 · LF8): other people whose own homes stand at spots across the regions, by the day, all of
 // ours. A home of the player's own must be made before any neighbour is met. "people" are who they may be: a look of
 // characters.json and a room's layout (an index of "layouts", decorations set down by rule). Their lines are ui.json's
-// neighbours.greet.<id>, .beaten.<id> and .again.<id>. "kinds" are each kind of spot's lines of species, a stage to a
+// neighbourLines.greet.<id>, .beaten.<id> and .again.<id>. "kinds" are each kind of spot's lines of species, a stage to a
 // level of the region's own game ("Golbat@22" from level 22); "levels" is the level of a team by the region's Badges
 // (nought to eight) and once its Hall of Fame is entered ("champion"), in the region's own game's levels, which a region
 // crossed into maps (GameEngine.LevelHere). "ranks" are the home's four: the flags taken that reach one and the pieces

@@ -1559,7 +1559,7 @@ Plan 43 · LF8 (`Models/Neighbours.cs`, `Data/neighbours.json`, `Story/ScriptRun
 
 | Command | What it does |
 |---|---|
-| `neighbour greet`, `neighbour beaten`, `neighbour again` | Says their line under their name (`neighbours.greet.<id>` and its kin): at first, once beaten, and once their flag is won for the day. |
+| `neighbour greet`, `neighbour beaten`, `neighbour again` | Says their line under their name (`neighbourLines.greet.<id>` and its kin): at first, once beaten, and once their flag is won for the day. |
 | `neighbour taken` | `RESULT` 1 where their flag has been taken today (or the script's subject is no neighbour). |
 | `neighbour battle` | Their battle, a trainer's like any other, which may be lost at no cost: `RESULT` 1 won, 0 lost. The team is whole again before it. |
 | `neighbour take` | Their flag taken, once a day, and taken down from over their PC: `RESULT` the home's new rank (2 to 4) where this flag raised it, else 0; `{thing}` their name, `{price}` the pieces the home holds. |

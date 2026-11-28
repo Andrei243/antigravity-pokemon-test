@@ -25,8 +25,8 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a question's answers | 1246 |
 | a sign | 1789 |
 | a thing's words | 81 |
-| the game's own voice (speaker none) | 330 |
-| the game's own voice (text) | 2448 |
+| the game's own voice (speaker none) | 331 |
+| the game's own voice (text) | 2452 |
 
 ## The cast
 

@@ -13584,3 +13584,16 @@ GPU-free; the tasks are `Data/loop-catch.json`.
   set only when the Pokémon is calmed, so a try that fails may be had again that day).
 - **A game with no window** plays a try at once by the autopilot (`LoopAutopilot`: rings drawn round the Pokémon just
   outside its reach, the disc lifted at a wind-up).
+
+## Neighbours (plan 43 · LF8)
+
+The Underground's diggers across the regions, all of ours; nothing of the games'.
+
+- **Only a game with a home of its own meets them.** Before the player has made one, no spot holds a neighbour, so a game that touches none of this plays as it did.
+- **Up to three to a region a day**, at spots the home and any friend's mixed base aren't at, chosen by a stable hash of the day (`ApricornBox.DayOf`), the region and the player's trainer number: nothing is drawn from the game's chance, and a day is the same however often it is asked. A spot taken (the home moved) moves nobody else: the next spot in the day's order stands in. A neighbour's spot can't be made the home's, nor can the home's door be moved onto it, that day.
+- **Their battle is a trainer's battle like any other** (EXP and prize money as any trainer's, the run's rules and the difficulty laid on it, a region crossed into mapping their levels), but it may be lost: a loss wakes nobody anywhere and takes no money (a Nuzlocke still buries the fallen). Their team is of their spot's kind, two Pokémon to begin with, three from three Badges, four from six and for a Champion.
+- **A flag is won once a day from each**, and a neighbour whose flag is won won't battle again that day, so at most three battles a region a day come of it.
+- **The flags raise the home's rank**: sixteen pieces out at the first rank (Emerald's), twenty from three flags, twenty-four from ten, thirty from twenty-five. The rank's flag hangs over the home's PC once any flag has been won. The bedrooms keep their twelve. A friend's base mixed in keeps up to thirty pieces.
+- **Inside a neighbour's home the region is the spot's**, as in the player's own, and a save made inside wakes there with the same neighbour (the visit and its day are kept).
+- **In Sinnoh** the Underground keeps its own diggers, flags and ranks (decision 7): these neighbours' flags and ranks are the home's alone.
+

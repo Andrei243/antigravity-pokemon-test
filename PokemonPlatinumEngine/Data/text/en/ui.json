@@ -8004,7 +8004,7 @@
       "pond": "Pond"
     }
   },
-  "neighbours": {
+  "neighbourLines": {
     "greet": {
       "mabry": "I dug this place out with my own two hands. Mine's the only flag in it worth having.",
       "ottilie": "Oh, a visitor! Mind the cushions. Did you come to admire my flag or to take it?",

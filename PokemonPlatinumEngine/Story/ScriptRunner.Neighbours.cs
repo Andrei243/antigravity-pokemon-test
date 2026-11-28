@@ -26,7 +26,7 @@ public sealed partial class ScriptRunner
             {
                 if (neighbour == null) break;
                 string line = i.Name, who = neighbour.Person.Id;
-                host.Say(neighbour.Person.Name, new List<string> { Text.Of($"neighbours.{line}.{who}") });
+                host.Say(neighbour.Person.Name, new List<string> { Text.Of($"neighbourLines.{line}.{who}") });
                 break;
             }
             case "taken":

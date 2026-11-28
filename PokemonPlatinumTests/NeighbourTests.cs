@@ -41,7 +41,7 @@ public class NeighbourTests
             Assert.True(CharacterStyles.Default.Has(person.Look), $"{person.Id}: no look '{person.Look}'");
             Assert.InRange(person.Layout, 0, file.Layouts.Count - 1);
             foreach (var line in new[] { "greet", "beaten", "again" })
-                Assert.NotEqual($"neighbours.{line}.{person.Id}", Text.Of($"neighbours.{line}.{person.Id}"));
+                Assert.NotEqual($"neighbourLines.{line}.{person.Id}", Text.Of($"neighbourLines.{line}.{person.Id}"));
         }
         Assert.All(file.Layouts.SelectMany(l => l), name => Assert.True(DecorationDatabase.IdOf(name) > 0, $"no decoration '{name}'"));
         foreach (var kind in Enum.GetValues<SecretBaseKind>().Where(k => k != SecretBaseKind.None))
