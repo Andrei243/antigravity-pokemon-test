@@ -19,9 +19,9 @@ public static class OfflineMaster
         Render(song, sound, seconds, out _, night, lowHp, giant, volume);
 
     /// <summary>As <see cref="Render(Song, SynthSound, double, bool, bool, bool, float)"/>, with the player afterwards, to read how many voices it needed.</summary>
-    public static float[] Render(Song song, SynthSound sound, double seconds, out SongPlayer played, bool night = false, bool lowHp = false, bool giant = false, float volume = 0.8f)
+    public static float[] Render(Song song, SynthSound sound, double seconds, out SongPlayer played, bool night = false, bool lowHp = false, bool giant = false, float volume = 0.8f, string? tale = null)
     {
-        var player = new SongPlayer(sound) { Agitated = lowHp, Giant = giant };
+        var player = new SongPlayer(sound) { Agitated = lowHp, Giant = giant, Tale = tale };
         played = player;
         player.Start(song, night);
         int rate = player.Rate;

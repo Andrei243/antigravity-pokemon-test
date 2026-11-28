@@ -497,5 +497,40 @@ public static class InstrumentBank
             Decays = new[] { 0.16f, 0.06f, 0.025f }, Strike = 0.4f, PitchStart = 0.3f, PitchTime = 0.03f, Release = 0.06f,
             OctaveShift = -1, Gain = 0.76f
         });
+
+        // Plan 46 · CP12: Carpathia's folk instruments, for the tales' layers of the battle themes
+        Add(new Instrument
+        {
+            // A nai (pan flute): hollow and very breathy, a puff of air at each note's start, a slow singing vibrato
+            Name = "nai", Bright = new[] { 1f, 0.12f, 0.06f, 0.02f }, Mellow = new[] { 1f, 0.06f, 0.02f },
+            BrightDecay = 0.15f, Attack = 0.035f, Decay = 0.5f, Sustain = 0.85f, Release = 0.12f,
+            Vibrato = 0.18f, VibratoRate = 5f, VibratoDelay = 0.25f, Noise = 0.15f, PitchStart = -0.25f, PitchTime = 0.04f, Gain = 0.47f
+        });
+        Add(new Instrument
+        {
+            // A caval: the shepherd's long end-blown flute, low and husky, its breath and a buzz of overtones under the tone
+            Name = "caval", Bright = new[] { 1f, 0.38f, 0.22f, 0.12f, 0.06f }, Mellow = new[] { 1f, 0.2f, 0.08f },
+            BrightDecay = 0.25f, BrightSustain = 0.4f, Attack = 0.07f, Decay = 0.6f, Sustain = 0.85f, Release = 0.16f,
+            Vibrato = 0.12f, VibratoRate = 4.6f, VibratoDelay = 0.3f, Noise = 0.17f, PitchStart = -0.35f, PitchTime = 0.06f, Gain = 0.47f
+        });
+        Add(new Instrument
+        {
+            // A cimbalom (țambal): strings struck by hammers near their end, bright and metallic, ringing long
+            Name = "cimbalom", Kind = VoiceKind.Pluck, Ring = 2.4f, PluckBright = 0.85f, PluckPosition = 0.09f, PluckDamp = 0.22f,
+            Release = 0.2f, Gain = 5.0f
+        });
+        Add(new Instrument
+        {
+            // A cobza: a short-necked lute plucked with a quill, round and quick to die
+            Name = "cobza", Kind = VoiceKind.Pluck, Ring = 1.3f, PluckBright = 0.5f, PluckPosition = 0.18f, PluckDamp = 0.45f,
+            Release = 0.08f, Gain = 5.4f
+        });
+        Add(new Instrument
+        {
+            // A bucium: the long wooden horn of the hills, a natural horn's few harmonics, slow to speak and swelling
+            Name = "bucium", Bright = Falling(9, 1.4f), Mellow = Falling(6, 2f), BrightDecay = 0.35f, BrightSustain = 0.45f,
+            Attack = 0.09f, Decay = 0.7f, Sustain = 0.9f, Release = 0.16f, Vibrato = 0.04f, VibratoRate = 4.2f, VibratoDelay = 0.3f,
+            Noise = 0.02f, PitchStart = -0.8f, PitchTime = 0.08f, Gain = 0.48f
+        });
     }
 }
