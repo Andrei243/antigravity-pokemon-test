@@ -283,7 +283,7 @@ The baseline is Platinum's own code (`Pokemon_GetEvolutionTargetSpecies`, `Evolu
 | Finizen | Level 38 while playing with another player | Level 38 | No shared field; can be tightened once plan 07 exists |
 | Tandemaus | Level 25, gained inside a battle | Level 25 | Evolution is checked after battles anyway |
 | Pawmo, Bramblin, Rellor | 1000 steps walking beside the player (Let's Go), then a level | 1000 steps at the head of the party, then a level | The steps are counted at the head of the party whether or not it walks beside the player: with the options' FOLLOWER row on (plan 10 · F3) it does, literally |
-| Stantler, Primeape | A move used 20 times (in Legends: Arceus, in the agile style) | The move used 20 times in battle, then a level | No battle styles |
+| Stantler, Primeape | A move used 20 times (in Legends: Arceus, in the agile style) | The move used 20 times in battle, then a level, in whatever style | Battle styles are Hisui's alone (plan 23 · Z19, "Battle styles"), and a Stantler raised elsewhere must still evolve: in Hisui too every use counts, styled or not |
 | Bisharp | Knock out three Bisharp that hold a Leader's Crest | Be on the field when three Bisharp are knocked out, then a level | No leader Bisharp with their followers; the battle doesn't record who struck the last blow |
 | Gimmighoul | 999 Gimmighoul Coins, then a level | The same: 999 in the bag, used up | |
 | Meltan | 400 Meltan Candies in Pokémon GO | 400 Meltan Candies in the bag at a level-up, used up | The only method there has ever been |
@@ -13365,13 +13365,16 @@ out where the rules already bite. Ids 3101 to 3107 for both the moves and the ab
   once they are spent the crystal's light swallows the raiders (attle.teraRaidTimeUp) and the raid is lost with no
   white-out. The clock is told as the raid opens (attle.teraRaidClock); TeraTurnsLeft counts it. CannotFail never
   loses, as for a den.
-- **The catch never fails**: aid catch after a Tera Raid takes the boss with any ball of the bag and throws no die
-  (Raids.CatchChance(…, tera: true)), and the Pokémon keeps the crystal's Tera Type. Before it aid shards puts the
+- **The catch never fails**: 
+aid catch after a Tera Raid takes the boss with any ball of the bag and throws no die
+  (Raids.CatchChance(…, tera: true)), and the Pokémon keeps the crystal's Tera Type. Before it 
+aid shards puts the
   boss's Tera Shards of its type into the bag (Raids.ShardsOf: two at one star up to sixteen at seven, ours), which plan
   36 · TR5's Tera keeper reads as any shards.
 - **The crystals** are Data/world/paldea/crystals.json, the dens' shape (RaidDensFile, RaidRowFile.Tera for a row whose
   type is fixed): twelve sites on Paldea's open map, each a trigger crystal_<id> of its place calling its own script
-  (aid crystal "<id>", call TeraCrystal). What a crystal holds on a day is drawn as a den's is, by the day's number,
+  (
+aid crystal "<id>", call TeraCrystal). What a crystal holds on a day is drawn as a den's is, by the day's number,
   the crystal's id and VAR_PALDEA_VERSION, never the dice (Raids.CrystalToday; the plan's "spawner on Dice" read as
   the dens' day-drawn spawner, so the picture and the script always agree): lit one day in two, a row by weight among the
   stars Paldea's badges allow (TeraMostStars: two to two badges, three to five, four to seven, five with eight), its
@@ -13385,7 +13388,8 @@ out where the rules already bite. Ids 3101 to 3107 for both the moves and the ab
   a den's beam's width and fourteen metres high, breathing as a den's beam does.
 - **Kept by the Vs. Recorder's file**: RaidTera (the Tera Type's name; none for a den's raid); a Tera Raid replays.
 - **Picnics** (decision 4 at its recommendation): Paldea's camp is a picnic, offered there whatever the FOLLOWER and TEAM
-  CARE rows say, and its pot makes **sandwiches**: ecipes.json's sandwiches, a second section of the camp's one table
+  CARE rows say, and its pot makes **sandwiches**: 
+ecipes.json's sandwiches, a second section of the camp's one table
   shape (KitchenRecipes) cooked on the same Kitchen (the stirring is the pot's for now, the table's own look owed), with
   no crafting kit needed in Paldea (GameEngine.CampKitchenNow). Seven sandwiches, ours: a plain one, and one for each of
   the Type, Encounter, Egg, EXP, Catching and Sparkling Powers, each lasting half an hour of play (1,800 seconds, every
@@ -13702,3 +13706,58 @@ Paldea's rule and Kalos's, applied to the two regions that still had none. Where
 - **A Champion who crossed into Galar** already carries a Bicycle (Sinnoh's, or a later region's), and rides it as the Rotom Bike from Postwick on (plan 33: the Rotom Bike is the Bicycle item in Galar); Hop and the mechanic give one only to a bag with none.
 - **The bike is given** by Hop at the end of his battle on Route 5 (in Sword, a League staffer hands it over there), and Route 9's mechanic hands one over with the kit to a bag with none. A save past Route 5 (`VAR_GALAR_STORY` 20 or more) or with the kit and no bike is handed one as it loads, with no story version (`GameEngine.OweTheBike`, `FLAG_GALAR_GOT_BIKE`).
 - **Its look is our own** (style guide, "Open world", "The Rotom Bike"): a challenger's step-through bike of the League's teal and coral with no face or mark of the games' on it; the water kit's floats and turbine are on it once fitted. Nothing of the boost's gauge, the bike's upgrades or Rotom's voice is built.
+
+## Battle styles, the research rank and the Nobles (2026-11-28, plan 23 · Z19)
+
+Legends: Arceus's battle styles, its Survey Corps rank and its frenzied Nobles, on this game's turn order, tile grid and
+research (plan 15 · E1). Nothing of the original is read: every number below is ours, and the lines are our own.
+
+**Battle styles** (`Battle/Sim/BattleCore.Styles.cs`, `Data/Ruleset.cs`'s `BattleStyles`, the modern rules only):
+- **Where**: only a battle whose conditions say so (`BattleConditions.Styles`), which the game sets in Hisui alone
+  (`GameEngine.BattleConditionsHere`); a record and the Vs. Recorder's file keep it, and a replay is refused under the other.
+  Anywhere else, and under Platinum's rules, a style is refused ("Battle styles can't be used here!"). Link battles never offer them.
+- **Mastery**: a move learned by level is mastered once its Pokémon stands ten levels past the level it learns it at
+  (`Models/Mastery.cs`; a move learned at 1 or on evolving, at 11); a machine's, a tutor's or an Egg's move is never mastered
+  by level. Mastery is kept on the move (`Move.Mastered`, saved, copied with the Pokémon) and is never lost. The game asks it
+  of the team as each battle in Hisui begins. Legends: Arceus's Seeds of Mastery are not built.
+- **The strong style**: the move hits with 13 tenths of its power (the move's power share, `MoveUse.Boost`, which both damage
+  formulas read, so the oracle's numbers stand) and comes after the other moves of its priority, as a Lagging Tail's holder
+  does. **The agile style**: 7 tenths of its power, and it comes before the other moves of its priority, as a Quick Claw's
+  holder does. Priority still comes first. Legends: Arceus's way of moving the user's next turns is not built: the style
+  changes this turn's order alone.
+- **The cost**: each style takes a PP more than the move's own; a move with too few left can't be styled.
+- **What can't be styled**: Struggle, a move the Pokémon is held to, a move chosen with a Mega Evolution, a Z-Move, a
+  Dynamax, a Terastallization, a tale or a mask, and a Dynamaxed Pokémon's. A status move may be styled: only its order and its
+  PP change.
+- **On screen**: in a battle that offers the styles the move menu's item button is the STYLE button (none, STRONG, AGILE),
+  and no later mechanic is offered there; a mastered move's card has a gold diamond, and a move that can't be styled is greyed
+  while one is armed (style guide, "Battle panels", "The STYLE button"). The style's line ("X puts all its strength into it!",
+  "X moves in quick and light!") comes before "X used Y!", with its event (`StyleUsed`).
+- **The trainer AI** chooses no style: Hisui's trainers and wild Pokémon fight as everywhere else. Left for a later session.
+
+**The research rank** (`Models/HisuiRank.cs`): the Survey Corps' rank is read from the Pokédex's research and saved nowhere:
+its score is the research points (plan 15 · E1's rungs) of every species of the Hisui Pokédex together, and the ranks ask
+0, 12, 30, 60, 100, 150, 220, 300, 400 and 520 points (ranks 1 to 10). Six species of the Fieldlands met and caught make
+rank 2. Scripts read it as the built-in `HISUI_RANK`. Legends: Arceus's rank promotions at Galaxy Hall, its Merit Points and
+its money for research are not built; the professor tells of the rank where the story asks it.
+
+**The Nobles** (`Overworld/NobleFight.cs`, `Core/GameEngine.Noble.cs`): Kleavor, the Obsidian Fieldlands' Noble, stands in
+the Grandtree Arena (`obsidian_grandtree`, the Fieldlands' north-west clearing, an area with no wild Pokémon in sight).
+- **The way to it**: once the Mirelands are open, the professor at the Fieldlands Camp gives word of it when the rank is 2
+  (`FLAG_HISUI_KLEAVOR_WORD`, objective `hisuiKleavorWord`), and its warden (Warden Ilka, ours) then lets the player try
+  (`noble "Kleavor"`, objective `hisuiKleavor`).
+- **The fight** is the field's, on the grid, the player walking freely: the Noble watches and walks toward the player (1.6
+  tiles a second, to 4.5 tiles off) for 0.8 to 1.8 seconds, winds up for a second with its line laid on the ground toward the
+  player (seven tiles, kept within the clearing), charges along it in half a second, and recovers for 1.4 seconds. A player
+  within 0.8 of a tile of its line as it passes is struck and dazed for 1.2 seconds (no throw); three strikes drive them back.
+- **Balms**: thirty a fight, thrown with the Let's Go key at the Noble when the player faces it within eight tiles (a balm
+  thrown elsewhere is spent and lands nowhere); one that lands takes 6 off its frenzy of 100, unless it was charging as the
+  balm arrived; a throw takes 0.6 of a second. Four landed between two charges stun it for five seconds.
+- **A stun opens a battle**: while it reels the Let's Go key sends the team's first Pokémon at it, a staged wild battle at
+  level 18 that can't be run from (no ball, no EXP: "Staged battles"); a battle won takes 40 off its frenzy, a battle lost
+  puts the fight down. At no frenzy it is calmed: the place's `Calmed` gives the Black Augurite (the item Hisui's Kleavor
+  evolves by) and hides it for good (`FLAG_HISUI_KLEAVOR_CALMED`). Driven back or out of balms, the place's `DrivenBack`
+  sends the player to try again; going more than three tiles outside the clearing puts the fight down. Nothing of a fight is saved, and the game isn't
+  saved while one is on.
+- **Not built**: Legends: Arceus's balm crafting, dodge roll, the Noble's own HP bar in battle, and the other Nobles (Z20).
+

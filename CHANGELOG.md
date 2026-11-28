@@ -4,6 +4,8 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Hisui: a move your Pokémon has mastered (ten levels after it learned it) can be used in the strong style, hitting harder but later in the turn, or the agile style, weaker but sooner; each costs a PP more. Press the item button on the move menu to pick the style. Only Hisui's battles have styles.
+- Hisui: the Survey Corps now has a rank, raised by filling the Pokédex's research. At rank 2 Professor Laventon sends you to the Grandtree Arena in the Obsidian Fieldlands to calm the frenzied Noble Kleavor: throw balms at it, keep out of its charges, and when it reels send out a Pokémon to battle it. Calming it earns a Black Augurite.
 - Hisui: once you have joined the Survey Corps, Professor Laventon sends you on to the Crimson Mirelands, a red marsh of mud and long grass with Pokémon of its own and a second camp. The gate's guards take you to either place, and each camp's warden takes you back to the village or across to the other camp. The camps now have tents and a fire.
 - In Hisui's wild places the shoulder buttons change what is in your hand: any of your Poké Balls, or your first Pokémon, which you send at a wild one to battle it. A throw now aims at a Pokémon a little off to one side too, not only straight ahead.
 - Hisui has songs of its own, for the village, the Fieldlands, the Mirelands and the camps, and its Town Map shows the village, the Fieldlands and the Mirelands together. A Pokémon from Hisui is shown coming out of a Strange Ball everywhere else.
