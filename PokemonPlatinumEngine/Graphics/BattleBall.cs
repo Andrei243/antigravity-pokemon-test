@@ -78,13 +78,16 @@ internal static class BattleBall
         "LOVE BALL" => new(Rgb(244, 130, 170), White, Ink, Rgb(255, 240, 246), BallMark.Heart, BallKind.Love),
         "FRIEND BALL" => new(Rgb(96, 180, 80), White, Ink, Rgb(250, 232, 120), BallMark.Spots, BallKind.Friend),
         "MOON BALL" => new(Rgb(48, 56, 120), Rgb(224, 228, 244), Ink, Rgb(250, 232, 140), BallMark.Crescent, BallKind.Moon),
+        // A Pokémon of Hisui's seen outside Hisui (plan 23 · Z18, second part; Models/StrangeBall.cs): weathered wood and brass, no mark
+        "STRANGE BALL" => new(Rgb(176, 132, 84), Rgb(224, 208, 172), Rgb(92, 66, 44), Rgb(214, 176, 92), BallMark.None),
         _ => new(Rgb(226, 54, 54), White, Ink, Rgb(226, 54, 54), BallMark.None)
     };
 
     public const string DefaultBall = "Poké Ball";
 
     /// <summary>The ball a Pokémon is in (plan 25 · Y4): the one it was caught in, or a Poké Ball for one that was not caught, a trainer's, or a ball with no kind of its own.</summary>
-    public static string NameFor(Pokemon? pokemon) => string.IsNullOrEmpty(pokemon?.Ball) ? DefaultBall : pokemon!.Ball!;
+    public static string NameFor(Pokemon? pokemon) =>
+        PokemonPlatinumEngine.Models.StrangeBall.Shown(pokemon, string.IsNullOrEmpty(pokemon?.Ball) ? DefaultBall : pokemon!.Ball!, PokemonPlatinumEngine.Models.StrangeBall.Here);
 
     /// <summary>How the ball of this look opens (plan 25 · Y4; style guide, "Poké Ball (G8)").</summary>
     public static BallRelease ReleaseOf(BallLook look) => BallRelease.Of(look);

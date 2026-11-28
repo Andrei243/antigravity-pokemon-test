@@ -2147,6 +2147,10 @@ surf 195-196 (own 36-38)
 old rod 187-189 (own 10-15)
 good rod 192 (own 25)
 super rod 195 (own 35)
+=== crimson_mirelands
+Crimson Mirelands, Hisui
+grass 68-69 (own 12-15)
+surf 67-70 (own 10-16)
 === cyllage_city
 Cyllage City, Kalos
 surf 192-193 (own 25-27)

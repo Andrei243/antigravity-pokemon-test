@@ -1296,6 +1296,8 @@ public static class RegionDatabase
                 "JubilifeVillage_GalaxyHall", "JubilifeVillage_Quarters", "JubilifeVillage_Wallflower", "JubilifeVillage_GeneralStore",
                 // Plan 23 · Z18: the first open area, a matrix of its own
                 "ObsidianFieldlands",
+                // Plan 23 · Z18, second part: the Crimson Mirelands, a matrix of its own
+                "CrimsonMirelands",
             }
         },
         new()

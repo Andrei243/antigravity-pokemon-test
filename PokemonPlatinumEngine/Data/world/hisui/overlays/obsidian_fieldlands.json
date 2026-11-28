@@ -3,10 +3,10 @@
   // Village's front gate: meadows of tall grass, a river crossed by a bridge on the path north, a pond in the west and
   // the rocks of the north-east. Its wild Pokémon stand in sight on any open ground, as Legends: Arceus shows them
   // (wildVisible), and a ball may be thrown at one from the field with no battle (fieldCatch: Overworld/FieldCatch.cs);
-  // its alphas walk the tall grass from the first day (alphas.fromStart). Hisui has no songs of its own yet: Sinnoh's
-  // Route 201 stands in, the same land a long time before
+  // its alphas walk the tall grass from the first day (alphas.fromStart). Its song is Hisui's own
+  // (Data/music/hisui, plan 23 · Z18)
   "area": "obsidian_fieldlands",
-  "bgmTrack": "sinnoh/route201",
+  "bgmTrack": "hisui/obsidian_fieldlands",
   "trees": "Pine",
   "architecture": "Hisuian",
   "wildVisible": true,

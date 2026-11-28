@@ -730,7 +730,7 @@
   },
 
   "fieldCatch": {
-    "nothing": "There's no wild Pokémon straight ahead to throw at.",
+    "nothing": "There's no wild Pokémon ahead of you to throw at.",
     "noBalls": "You have no Poké Balls to throw.",
     "nuzlocke": "Your run's rules: meet it in battle to catch it.",
     "runMayNot": "Your run's rules don't let you carry that Pokémon.",
@@ -739,7 +739,11 @@
     "brokeFree": "{name} broke free! It's watching you now.",
     "fellShort": "The ball fell short. You picked it up again.",
     "caught": "Gotcha! {name} was caught!",
-    "caughtToBox": "Gotcha! {name} was caught, and sent to the boxes."
+    "caughtToBox": "Gotcha! {name} was caught, and sent to the boxes.",
+    "hand": "IN HAND",
+    "handBall": "{ball} ×{count}",
+    "handTurn": "{key:pageleft} / {key:pageright}: change",
+    "tooFar": "Too far for {name} to reach. Get closer!"
   },
   "objectives": {
     "downstairs": "Go downstairs. Mom is wondering where you have got to.",
@@ -936,7 +940,9 @@
     "hisuiQuarters": "Rest in your quarters, just east of Galaxy Hall.",
     "hisuiTrial": "Speak to the guards at the front gate: the Survey Corps' entry trial waits in the Obsidian Fieldlands.",
     "hisuiCatch": "Catch three Pokémon from the field, then go back to Professor Laventon at the base camp.",
-    "hisuiExplore": "You are a member of the Survey Corps. Explore the Obsidian Fieldlands and fill the professor's Pokédex. That is as far as Hisui goes for now.",
+    "hisuiMirelandsWord": "You are of the Survey Corps now. Speak to Professor Laventon at the Fieldlands Camp: he has word of another place.",
+    "hisuiMirelands": "Ask the guards at the front gate to see you through to the Mirelands Camp in the Crimson Mirelands.",
+    "hisuiExplore": "Explore the Fieldlands and the Mirelands and fill the professor's Pokédex. That is as far as Hisui goes for now.",
     "galarDownstairs": "Go downstairs. Mum has news about Hop.",
     "galarHop": "Hop is waiting in front of the house.",
     "galarStation": "Go up Route 1 to Wedgehurst Station and welcome Leon home.",

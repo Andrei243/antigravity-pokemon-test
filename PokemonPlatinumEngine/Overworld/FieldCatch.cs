@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 using PokemonPlatinumEngine.Battle;
 using PokemonPlatinumEngine.Battle.Sim;
@@ -55,6 +56,9 @@ public static class FieldCatch
     /// <summary>The furthest any ball carries: the Jet Ball's. Nothing further off is aimed at.</summary>
     public const int Furthest = 10;
 
+    /// <summary>How far, in tiles, a Pokémon of the team is sent at a wild one to battle it (plan 23 · Z18, second part; ours): a plain ball's reach.</summary>
+    public const int SendReach = PlainReach;
+
     /// <summary>Of a hundred, a Pokémon that broke free turns to fight below this, runs below <see cref="FleesUnder"/>, and stays otherwise.</summary>
     public const int FightsUnder = 35, FleesUnder = 70;
 
@@ -82,6 +86,47 @@ public static class FieldCatch
         "Heavy Ball" or "Leaden Ball" or "Gigaton Ball" => FieldBallFlight.Short,
         _ => FieldBallFlight.Plain
     };
+
+    /// <summary>
+    /// Whom a throw is aimed at (plan 23 · Z18, second part; ours): of the places given, those before the thrower within
+    /// <see cref="Furthest"/> tiles as the crow flies and within the cone before them (a tile sideways for every two ahead,
+    /// one sideways at one ahead), with every tile on the line between open (<paramref name="clear"/>, asked of each tile
+    /// the line crosses but the thrower's and the target's own). The nearest straight ahead wins, else the nearest off the
+    /// line, the lesser sideways step and then the west and north first breaking ties, so the same field always gives the same aim.
+    /// </summary>
+    /// <returns>The place's index in <paramref name="places"/> and its distance in whole tiles, rounded; null for none.</returns>
+    public static (int Index, int Distance)? Aim(Direction facing, int px, int py, IReadOnlyList<(int X, int Y)> places, Func<int, int, int, int, bool> clear)
+    {
+        var (dx, dy) = FieldMovement.Delta(facing);
+        (int Index, int Distance)? best = null;
+        (int Off, int Distance, int Side, int X, int Y) bestKey = default;
+        for (int i = 0; i < places.Count; i++)
+        {
+            var (x, y) = places[i];
+            int ox = x - px, oy = y - py;
+            int ahead = ox * dx + oy * dy, side = Math.Abs(ox * dy - oy * dx);
+            if (ahead < 1 || side * 2 > ahead + 1) continue;
+            int distance = (int)MathF.Round(MathF.Sqrt(ahead * ahead + side * side));
+            if (distance > Furthest || !LineIsClear(px, py, x, y, clear)) continue;
+            var key = (side == 0 ? 0 : 1, distance, side, x, y);
+            if (best == null || key.CompareTo(bestKey) < 0) { best = (i, distance); bestKey = key; }
+        }
+        return best;
+    }
+
+    /// <summary>Whether every tile the straight line from one tile's middle to another's crosses is open, but the two ends.</summary>
+    public static bool LineIsClear(int fx, int fy, int tx, int ty, Func<int, int, int, int, bool> clear)
+    {
+        int steps = Math.Max(Math.Abs(tx - fx), Math.Abs(ty - fy)) * 4;
+        for (int s = 1; s < steps; s++)
+        {
+            float u = s / (float)steps;
+            int x = (int)MathF.Floor(fx + 0.5f + (tx - fx) * u), y = (int)MathF.Floor(fy + 0.5f + (ty - fy) * u);
+            if ((x, y) == (fx, fy) || (x, y) == (tx, ty)) continue;
+            if (!clear(x, y, tx, ty)) return false;
+        }
+        return true;
+    }
 
     /// <summary>Whether a throw takes a Pokémon unaware: it faces the way the thrower faces, its back to them (<see cref="FieldPokemon.FromBehind"/>).</summary>
     public static bool Unaware(Direction thrower, Direction wild) => FieldPokemon.FromBehind(thrower, wild);

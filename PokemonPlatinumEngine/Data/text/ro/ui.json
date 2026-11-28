@@ -1296,7 +1296,7 @@
   },
 
   "fieldCatch": {
-    "nothing": "Nu e niciun Pokémon sălbatic drept în față la care să arunci.",
+    "nothing": "Nu e niciun Pokémon sălbatic în fața ta la care să arunci.",
     "noBalls": "Nu ai nicio Poké Ball de aruncat.",
     "nuzlocke": "Regulile aventurii tale: înfruntă-l în luptă ca să-l prinzi.",
     "runMayNot": "Regulile aventurii tale nu te lasă să porți acest Pokémon.",
@@ -1305,7 +1305,11 @@
     "brokeFree": "{name} s-a eliberat! Acum stă cu ochii pe tine.",
     "fellShort": "Mingea a căzut prea aproape. Ai ridicat-o din nou.",
     "caught": "Prins! {name} a fost prins!",
-    "caughtToBox": "Prins! {name} a fost prins și trimis în cutii."
+    "caughtToBox": "Prins! {name} a fost prins și trimis în cutii.",
+    "hand": "ÎN MÂNĂ",
+    "handBall": "{ball} ×{count}",
+    "handTurn": "{key:pageleft} / {key:pageright}: schimbă",
+    "tooFar": "Prea departe ca {name} să ajungă. Apropie-te!"
   },
   "objectives": {
     "downstairs": "Coboară scările. Mama se întreabă unde ai rămas.",
@@ -1459,7 +1463,9 @@
     "hisuiQuarters": "Odihnește-te în locuința ta, chiar la est de Galaxy Hall.",
     "hisuiTrial": "Vorbește cu paznicii de la poarta din față: proba de intrare în Survey Corps te așteaptă în Obsidian Fieldlands.",
     "hisuiCatch": "Prinde trei Pokémon din câmp, apoi întoarce-te la profesorul Laventon, în tabăra de bază.",
-    "hisuiExplore": "Ești membru al Survey Corps. Explorează Obsidian Fieldlands și completează Pokédex-ul profesorului. Până aici merge Hisui deocamdată.",
+    "hisuiMirelandsWord": "Acum ești în Survey Corps. Vorbește cu profesorul Laventon în Fieldlands Camp: are vești despre un alt loc.",
+    "hisuiMirelands": "Roagă paznicii de la poarta din față să te ducă la Mirelands Camp, în Crimson Mirelands.",
+    "hisuiExplore": "Explorează Fieldlands și Mirelands și completează Pokédex-ul profesorului. Până aici merge Hisui deocamdată.",
     "galarDownstairs": "Coboară. Mama are vești despre Hop.",
     "galarHop": "Hop te așteaptă în fața casei.",
     "galarStation": "Urcă pe Drumul 1 până la Gara din Wedgehurst și urează-i lui Leon bun venit acasă.",

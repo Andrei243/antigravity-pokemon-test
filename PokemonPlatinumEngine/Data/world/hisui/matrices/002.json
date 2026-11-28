@@ -1,0 +1,19 @@
+{
+  "id": 2,
+  "width": 3,
+  "height": 3,
+  "chunks": [
+    "18 19 20",
+    "21 22 23",
+    "24 25 26"
+  ],
+  "areas": [
+    " 1  1  1",
+    " 1  1  1",
+    " 1  1  1"
+  ],
+  "areaKeys": [
+    "crimson_base_camp",
+    "crimson_mirelands"
+  ]
+}

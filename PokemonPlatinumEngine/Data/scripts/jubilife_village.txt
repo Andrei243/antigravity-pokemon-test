@@ -52,12 +52,23 @@ label Trial
   if no end
   goto Through
 label Member
+  if flag FLAG_HISUI_MIRELANDS_OPEN goto Where
   ask "Out to the Obsidian Fieldlands again, Survey Corps?"
   if no end
 label Through
   say "Mind yourself out there. The gate stays open for the Galaxy Team."
   fade out
   warp "ObsidianFieldlands" 47 88 up
+  fade in
+  end
+# Plan 23 · Z18, second part: once the professor has told of the Crimson Mirelands, the guards see the player to either camp
+label Where
+  choose "Out to the wilds, Survey Corps? Where to?" "The Obsidian Fieldlands" "The Crimson Mirelands" "Not now"
+  if result == 2 end
+  if result == 0 goto Through
+  say "The Mirelands, is it? Watch your footing in that mud."
+  fade out
+  warp "CrimsonMirelands" 47 88 up
   fade in
   end
 

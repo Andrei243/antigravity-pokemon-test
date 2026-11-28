@@ -26,7 +26,7 @@ public class HisuiTests
     private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
     private static Map MapNamed(string name) => BuiltMaps.Value.TryGetValue(name, out var map) ? map : Rooms.Value(name);
 
-    private static readonly string[] Areas = { "jubilife_village", "prelude_beach", "obsidian_fieldlands", "obsidian_base_camp" };
+    private static readonly string[] Areas = { "jubilife_village", "prelude_beach", "obsidian_fieldlands", "obsidian_base_camp", "crimson_mirelands", "crimson_base_camp" };
 
     [Fact]
     public void HisuiIsASideRegionBuiltWithItsFileAStartAndMapsOfItsOwn()
@@ -262,8 +262,32 @@ public class HisuiTests
         Assert.Equal(9, story.Var("VAR_HISUI_STORY"));
         Assert.True(story.Has("FLAG_HISUI_SURVEY_CORPS"));
         Assert.Equal(5, bag.GetQuantity(ItemDatabase.Get("Feather Ball")!));
+        Assert.Equal("hisuiMirelandsWord", Next());
+        // Plan 23 · Z18, second part: the professor's word of the Crimson Mirelands opens them; the gate's guards then see
+        // the player to either camp, the Mirelands Camp's first arrival reaches it, and the two wardens go between the camps
+        Run(library, camp, "obsidian_base_camp", "Laventon");
+        Assert.True(story.Has("FLAG_HISUI_MIRELANDS_OPEN"));
+        Assert.Equal("hisuiMirelands", Next());
+        var mirelands = BuiltMaps.Value["CrimsonMirelands"];
+        var gate2 = new HeadlessScriptHost(story, party, bag) { Map = Overworld, Region = RegionDatabase.Hisui, MapNamed = MapNamed };
+        gate2.Answers.Enqueue(1);
+        Run(library, gate2, "jubilife_village", "FrontGate");
+        Assert.Equal("CrimsonMirelands", gate2.Map.Name);
+        Assert.Equal("crimson_base_camp", mirelands.AreaAt(gate2.PlayerTile.X, gate2.PlayerTile.Y)?.Key);
+        Play("crimson_base_camp", "OnEnter", mirelands);
+        Assert.True(story.Has("FLAG_HISUI_CAMP_CRIMSON"));
         Assert.Equal("hisuiExplore", Next());
         Assert.Equal(999, Objectives.Find("hisuiExplore")!.Id);
+        var warden = new HeadlessScriptHost(story, party, bag) { Map = mirelands, Region = RegionDatabase.Hisui, MapNamed = MapNamed };
+        warden.Answers.Enqueue(1);
+        Run(library, warden, "crimson_base_camp", "Warden");
+        Assert.Equal("ObsidianFieldlands", warden.Map.Name);
+        warden.Answers.Enqueue(1);
+        Run(library, warden, "obsidian_base_camp", "Warden");
+        Assert.Equal("CrimsonMirelands", warden.Map.Name);
+        warden.Answers.Enqueue(0);
+        Run(library, warden, "crimson_base_camp", "Warden");
+        Assert.Equal("JubilifeVillage", warden.Map.Name);
     }
 
     [Fact]

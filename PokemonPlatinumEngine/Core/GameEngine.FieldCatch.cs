@@ -48,18 +48,18 @@ public partial class GameEngine
             .FirstOrDefault(d => flow.Bag.GetQuantity(d) > 0 && FieldCatch.Throwable(d.Name));
     }
 
-    /// <summary>The first wild Pokémon in sight straight ahead of the player and how many tiles off, stopped by anything solid or anyone else; null for none within <see cref="FieldCatch.Furthest"/>.</summary>
+    /// <summary>
+    /// The wild Pokémon in sight the player aims at and how many tiles off (plan 23 · Z18; <see cref="FieldCatch.Aim"/>):
+    /// the nearest straight ahead first, else the nearest within the cone before the player, a sideways step of a tile for
+    /// every two ahead, with nothing solid and nobody else on the line to it; null for none within
+    /// <see cref="FieldCatch.Furthest"/>.
+    /// </summary>
     internal (FieldPokemon.Wild Wild, int Distance)? WildAhead()
     {
-        var (dx, dy) = FieldMovement.Delta(flow.Player.Facing);
-        for (int i = 1; i <= FieldCatch.Furthest; i++)
-        {
-            int x = flow.Player.GridX + dx * i, y = flow.Player.GridY + dy * i;
-            if (!flow.Map.InBounds(x, y)) return null;
-            if (flow.Map.GetNpcAt(x, y) is { } npc) return wildInSight.Of(npc) is { } seen ? (seen, i) : null;
-            if (flow.Map.IsSolid(x, y)) return null;
-        }
-        return null;
+        int px = flow.Player.GridX, py = flow.Player.GridY;
+        var aim = FieldCatch.Aim(flow.Player.Facing, px, py, wildInSight.All.Select(w => (w.Body.GridX, w.Body.GridY)).ToList(),
+            (x, y, tx, ty) => flow.Map.InBounds(x, y) && !flow.Map.IsSolid(x, y) && flow.Map.GetNpcAt(x, y) == null);
+        return aim is { } a ? (wildInSight.All[a.Index], a.Distance) : null;
     }
 
     /// <summary>Why a ball may not be thrown at this Pokémon now (the run's rules), or null.</summary>
@@ -84,6 +84,8 @@ public partial class GameEngine
             ShowNotification(Text.Of("fieldCatch.nothing"));
             return true;
         }
+        // A Pokémon of the team in hand is sent at the wild one, and the two battle (plan 23 · Z18, second part)
+        if (HoldsPokemon) return SendTheLead(ahead.Wild, ahead.Distance);
         if (BallInHand() is not { } ball)
         {
             ShowNotification(Text.Of("fieldCatch.noBalls"));
@@ -96,6 +98,73 @@ public partial class GameEngine
         }
         Throw(ahead.Wild, ahead.Distance, ball);
         return true;
+    }
+
+    // ------------------------------------------------------------------ the hand (plan 23 · Z18, second part)
+
+    // The hand holds the first of the team able to fight rather than a ball
+    private bool handHoldsPokemon;
+
+    /// <summary>The first of the team able to fight: the one a hand that holds a Pokémon sends out. Null with none.</summary>
+    internal Pokemon? LeadToSend() => flow.Party.Members.FirstOrDefault(p => !p.IsEgg && !p.IsFainted);
+
+    /// <summary>Whether the hand holds a Pokémon of the team now (one able to fight is there), not a ball.</summary>
+    internal bool HoldsPokemon => handHoldsPokemon && LeadToSend() != null;
+
+    /// <summary>
+    /// What the hand may hold where a ball may be thrown from the field, in the order the shoulders turn through it: each
+    /// ball the bag holds that may be thrown, in the order its pocket shows them, and then the first of the team able to
+    /// fight (null in the list).
+    /// </summary>
+    internal IReadOnlyList<string?> HandChoices()
+    {
+        var choices = flow.Bag.GetPocketItems(ItemPocket.PokeBalls).Select(s => s.Data)
+            .Where(d => flow.Bag.GetQuantity(d) > 0 && FieldCatch.Throwable(d.Name)).Select(d => (string?)d.Name).Distinct().ToList();
+        if (LeadToSend() != null) choices.Add(null);
+        return choices;
+    }
+
+    /// <summary>The shoulders turn the hand a step on (1) or back (-1) through <see cref="HandChoices"/>. False where there is nothing to turn to.</summary>
+    internal bool TurnTheHand(int step)
+    {
+        var choices = HandChoices();
+        if (choices.Count == 0) return false;
+        string? now = HoldsPokemon ? null : BallInHand()?.Name;
+        int at = 0;
+        for (int i = 0; i < choices.Count; i++) if (choices[i] == now) { at = i; break; }
+        string? next = choices[((at + step) % choices.Count + choices.Count) % choices.Count];
+        handHoldsPokemon = next == null;
+        if (next != null) lastFieldBall = next;
+        return true;
+    }
+
+    /// <summary>
+    /// The Pokémon in hand sent at a wild one in sight (plan 23 · Z18, second part; rulings, "Catching from the field"):
+    /// within a plain ball's reach the two battle, through the field's own wild battle (<see cref="MeetSeen"/>), which
+    /// gives a Pokémon taken from behind its surprise as walking into it does; further off it is told it is too far.
+    /// </summary>
+    private bool SendTheLead(FieldPokemon.Wild target, int distance)
+    {
+        var lead = LeadToSend()!;
+        if (distance > FieldCatch.SendReach)
+        {
+            ShowNotification(Text.Of("fieldCatch.tooFar", ("name", lead.DisplayName)));
+            return true;
+        }
+        flow.Pokedex.RegisterSeen(target.Pokemon);
+        AudioManager.PlaySound("ball_throw");
+        MeetSeen(target);
+        return true;
+    }
+
+    /// <summary>What the hand holds, drawn over the field where a ball may be thrown from it and nothing else has the field.</summary>
+    private void DrawFieldHand()
+    {
+        if (!FieldCatchHere || ScriptRunning || flow.StartMenu.IsActive || fieldThrow != null) return;
+        string hint = Text.Of("fieldCatch.handTurn");
+        if (HoldsPokemon) PokemonPlatinumEngine.UI.ModernUi.FieldHand(VirtualWidth, VirtualHeight, LeadToSend()!.DisplayName, hint, pokemon: true);
+        else if (BallInHand() is { } ball)
+            PokemonPlatinumEngine.UI.ModernUi.FieldHand(VirtualWidth, VirtualHeight, Text.Of("fieldCatch.handBall", ("ball", ball.DisplayName), ("count", flow.Bag.GetQuantity(ball))), hint, pokemon: false);
     }
 
     /// <summary>A ball thrown at one in sight: decided at once, then played (<see cref="KeepTheThrow"/>).</summary>
@@ -115,15 +184,17 @@ public partial class GameEngine
         target.Walk = null;
         target.Wait = 10f;
 
-        var (dx, dy) = FieldMovement.Delta(flow.Player.Facing);
         float px = flow.Player.GridX + 0.5f, pz = flow.Player.GridY + 0.5f;
-        // A ball short of its mark lands where its reach ends, on the line to it
-        float reach = result.End == FieldThrowEnd.FellShort ? FieldCatch.ReachOf(ball.Name) : distance;
-        float tx = px + dx * reach, tz = pz + dy * reach;
+        // The line to the Pokémon, straight ahead or off to one side (plan 23 · Z18, second part: FieldCatch.Aim)
+        float ox = target.Body.GridX - flow.Player.GridX, oz = target.Body.GridY - flow.Player.GridY;
+        float length = MathF.Max(1f, MathF.Sqrt(ox * ox + oz * oz));
+        // A ball short of its mark lands where its reach ends, on the line to it; one that reaches lands at the Pokémon
+        float reach = result.End == FieldThrowEnd.FellShort ? FieldCatch.ReachOf(ball.Name) : length;
+        float tx = px + ox / length * reach, tz = pz + oz / length * reach;
         // It lands a little before the Pokémon, toward the camera, so it is seen in front of it
         tz += 0.1f;
         // In tall grass it rests on the blades, or the grass in front of it would hide it (style guide, "Life")
-        int landX = flow.Player.GridX + dx * (int)reach, landY = flow.Player.GridY + dy * (int)reach;
+        int landX = (int)MathF.Floor(tx), landY = (int)MathF.Floor(tz);
         float lift = flow.Map.InBounds(landX, landY) && flow.Map.IsTallGrass(landX, landY) ? FieldThrowShow.GrassLift : 0f;
         fieldThrow = new FieldThrowShow(result, ball.Name, new Vector3(px, Relief.At(flow.Map, px, pz), pz), new Vector3(tx, Relief.At(flow.Map, tx, tz) + lift, tz));
         fieldThrowTarget = target;

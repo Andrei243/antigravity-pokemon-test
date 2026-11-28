@@ -413,6 +413,10 @@ public enum PropType
     HomeFlag,
     /// <summary>The Lumiose arcade's pinball table (plan 42 · PS10; style guide, "The pinball table"): a sloping teal playfield on four legs with its backbox behind it, read from the tile before it.</summary>
     PinballTable,
+    /// <summary>A tent of the Galaxy Team's base camps in Hisui's open areas (plan 23 · Z18; style guide, "Props", "Camp tent"): two tiles by two, a ridge tent of pale canvas seen from its door; it blocks its tiles.</summary>
+    CampTent,
+    /// <summary>A camp's fire (plan 23 · Z18; style guide, "Props", "Campfire"): a ring of stones round crossed logs and a flame in four frames that glows after dark; it blocks its tile.</summary>
+    Campfire,
 }
 
 /// <summary>A piece of furniture or decoration placed in a room, covering a rectangle of tiles.</summary>
@@ -435,7 +439,7 @@ public sealed class Prop
 
     /// <summary>Whether it blocks every tile it covers. A conveyor and its gantry stand over open ground: the world says which of their tiles block.</summary>
     // Lumiose City's tower (plan 23 · Z2) is appended past the decorations and blocks all the same: nothing walks through it
-    public bool IsSolid => Type < PropType.Rug && Type is not (PropType.Conveyor or PropType.Gantry) || Type is PropType.PrismTower or PropType.PosterWall;
+    public bool IsSolid => Type < PropType.Rug && Type is not (PropType.Conveyor or PropType.Gantry) || Type is PropType.PrismTower or PropType.PosterWall or PropType.CampTent or PropType.Campfire;
 
     /// <summary>Reception and shop counters: you can talk to whoever stands behind them.</summary>
     public bool IsCounter => Type is PropType.Counter or PropType.LabDesk;
