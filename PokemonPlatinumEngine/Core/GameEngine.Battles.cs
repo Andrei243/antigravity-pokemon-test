@@ -770,6 +770,8 @@ public partial class GameEngine
         var all = foes.Concat(flow.Party.Members).ToList();
         var species = all.Select(p => p.LookName).Concat(all.SelectMany(p => BattleShapesOf(p).Select(shape => PokemonLook.Of(shape, p.Gender == Gender.Female, p.IsShiny)))).Distinct().ToList();
         foreach (var name in species) flow.WantModel(name);
+        // The winter masks (plan 46 · CP14), made once on a worker where the rules have them
+        if (Ruleset.Current.Masks && !IsHeadless) WinterMaskModels.Request();
         return species;
     }
 

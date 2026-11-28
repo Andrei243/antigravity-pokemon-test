@@ -222,6 +222,9 @@ internal sealed class PokeModel
     public Material[] DecalMaterials = Array.Empty<Material>();
     public bool Uploaded;
 
+    /// <summary>Where a winter mask sits on it (plan 46 · CP14), worked out the first time one is drawn on it.</summary>
+    internal MaskFit? MaskFit;
+
     // Scratch for posing: one pose at a time, on the main thread
     internal SkeletonPose Pose = null!;
     internal Matrix4x4[] Skin = Array.Empty<Matrix4x4>();
