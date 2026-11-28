@@ -249,3 +249,9 @@ One session beside agents of other plans. The rulings' "After the Hall of Fame i
 - **The bot's catch (the done-when)**: `Autoplayer.CatchSpecies` names wild species it throws a ball at from the first menu instead of fighting them down (best ball it holds: Master, Ultra, Great, Poké; never in a trainer's or a staged battle, so the Weald's first, untouchable meeting is still fought through), and `Itineraries.GalarToTheLegend` / `GalarWholeAndTheLegend` add the Weald's `the_legend` trigger after the Hall of Fame. The test gives three Master Balls, as `Strengthen` gives the team, and holds Zacian (Zamazenta in a Shield game) at level 70 in the team or boxes.
 - **The den's raid shot**: no new driver member was needed. The harness's `galar` mode with `GALAR_FROM=den` (`Modes/GalarDen.cs`, outside the default run) sets the Hall of Fame and the den's Wishing Piece flag, puts the player on the lake's south shore and walks them into the trigger with `ActionFrame.Stick` fed each frame (the game's own open walk; on the stick, down the screen is south), reads the lines, answers yes and brings the raid to its menu (`ga96` to `ga99b`). Looked at: the beam, the call's question, and the raid's four platforms with Mega Garchomp Mega Dynamaxed in the rain. The player leads with a Grookey, as the mode's team has it.
 - **Owed**: Route 10 (needs a bake), the rest of the Wild Area, the gathering's Galar bay, the status line.
+
+## Species of our own in the wild (2026-11-28, plan 03 · D15)
+
+The 43 placeable species of Galar's batch are rows of weight 1 in 18 zones of the open map's places, met at their own
+levels once Galar's Hall of Fame is entered (`OpenSlot.Ours`, as plan 34 · PD9 did Paldea's; rulings, "Alola's and
+Galar's species of ours"). Only zone rows changed, so nothing was baked again. Not seen on screen.

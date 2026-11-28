@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Models;
+using PokemonPlatinumEngine.OpenWorld;
 using PokemonPlatinumEngine.Overworld;
 using PokemonPlatinumEngine.Story;
 
@@ -28,7 +29,20 @@ public class OursSlotsTests
         RegionDatabase.Hoenn,
         RegionDatabase.Unova,
         RegionDatabase.Kalos,
+        RegionDatabase.Alola,
+        // The open regions' rows stand in their maps' zones (plan 34 · PD9's Paldea, Galar's here)
+        RegionDatabase.Galar,
+        RegionDatabase.Paldea,
     };
+
+    /// <summary>
+    /// The rows of species of ours in the open maps' zones (plan 03 · D15 on an open map), by region folder and place;
+    /// only a zone's own table has them, never its rustling grass.
+    /// </summary>
+    private static readonly Lazy<List<(string Region, string Key, OpenZone Zone, OpenSlot Slot)>> OpenRows = new(() =>
+        RegionDatabase.All.Where(r => r.Field == FieldKind.Open)
+            .SelectMany(r => OpenRegions.Load(r, withLand: false).SelectMany(m => m.Zones.SelectMany(z =>
+                z.Slots.Concat(z.Rustle).Where(s => s.Ours).Select(s => (r.Folder, z.Place, z, s))))).ToList());
 
     private static MapArea AreaWithTables()
     {
@@ -160,6 +174,30 @@ public class OursSlotsTests
         Assert.Equal(HabitatWays.Morning, Assert.Single(habitats.Of("Raticate")).Ways);
     }
 
+    [Fact]
+    public void AnOpenMapsRowsOfOursAreInNoDrawUntilTheRegionsHallOfFame()
+    {
+        var field = new OpenWildField();
+        Assert.False(field.OursOpen);
+        Assert.NotEmpty(OpenRows.Value);
+        foreach (var row in OpenRows.Value)
+        {
+            field.OursOpen = false;
+            foreach (var weather in Enum.GetValues<FieldWeather>()) Assert.False(field.InTheDraw(row.Slot, weather), row.Slot.Species);
+            field.OursOpen = true;
+            Assert.True(field.InTheDraw(row.Slot, FieldWeather.Clear), row.Slot.Species);
+        }
+        foreach (string id in new[] { RegionDatabase.Galar, RegionDatabase.Paldea })
+        {
+            var region = RegionDatabase.Get(id)!;
+            Assert.Equal(id + "HallOfFame", OursSlots.GateFlag(region));
+            var story = new StoryState();
+            Assert.False(OursSlots.Open(region, story));
+            story.Set(region.StoryCompleteFlag);
+            Assert.True(OursSlots.Open(region, story));
+        }
+    }
+
     /// <summary>Every overlay's <c>ours</c> of the built regions, by region and area key.</summary>
     private static IEnumerable<(string Region, string Key, OverlayOurs Ours)> EveryOverlaysOurs()
     {
@@ -190,10 +228,23 @@ public class OursSlotsTests
                 Assert.True(species != null && OursSlots.Placeable(species), $"{region}/{key}: {slot.Species}");
                 Assert.True(string.Equals(OursSlots.RegionOf(species!), region, StringComparison.OrdinalIgnoreCase), $"{region}/{key}: {slot.Species} is of {OursSlots.RegionOf(species!)}'s batch");
             }
+        foreach (var (region, key, zone, slot) in OpenRows.Value)
+        {
+            var species = PokemonDatabase.Get(slot.Species);
+            Assert.True(species != null && OursSlots.Placeable(species), $"{region}/{key}: {slot.Species}");
+            Assert.True(string.Equals(OursSlots.RegionOf(species!), region, StringComparison.OrdinalIgnoreCase), $"{region}/{key}: {slot.Species} is of {OursSlots.RegionOf(species!)}'s batch");
+            // At its own levels, from its evolution's, one in a zone's draw, never in its rustling grass
+            Assert.InRange(slot.MinLevel, OursSlots.EvolutionLevel(species!), slot.MaxLevel);
+            Assert.InRange(slot.MaxLevel, slot.MinLevel, Ruleset.HighestLevel);
+            Assert.Equal(1, slot.Weight);
+            Assert.DoesNotContain(slot, zone.Rustle);
+        }
         foreach (string region in Placed)
         {
             var placed = all.Where(o => string.Equals(o.Region, region, StringComparison.OrdinalIgnoreCase))
-                .SelectMany(o => (o.Ours.Land ?? new()).Concat(o.Ours.Surf ?? new()).Concat(o.Ours.SuperRod ?? new())).Select(s => s.Species).ToHashSet();
+                .SelectMany(o => (o.Ours.Land ?? new()).Concat(o.Ours.Surf ?? new()).Concat(o.Ours.SuperRod ?? new())).Select(s => s.Species)
+                .Concat(OpenRows.Value.Where(o => string.Equals(o.Region, region, StringComparison.OrdinalIgnoreCase)).Select(o => o.Slot.Species))
+                .ToHashSet();
             var missing = PokemonDatabase.Ours().Where(OursSlots.Placeable).Where(s => OursSlots.RegionOf(s) == region && !placed.Contains(s.Name)).Select(s => s.Name).ToList();
             Assert.True(missing.Count == 0, $"{region}'s batch has no place for {string.Join(", ", missing)}");
         }

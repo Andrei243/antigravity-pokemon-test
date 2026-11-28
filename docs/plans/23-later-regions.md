@@ -131,6 +131,9 @@ Decisions: four directions (the skates are a new `TravelMode.Skating`: `Pace.Fas
   unbuilt, and a row written before its reader would be read by nothing. Kalos's part of each is one row once its
   session lands (plan 41's "Later regions add their rows"). (Since 2026-11-12 plan 41 · EG4, EG8 and EG9 have Kalos's
   rows: Diantha in `circuit.json`, the Borrowed Masterpiece as a provisional case, Lysandre in the gathering.)
+- **Alola's species of ours in the wild** (2026-11-28, plan 03 · D15, design B): the 24 placeable species of Alola's batch
+  in the overlays' `ours` of 11 late places, once Alola's Hall of Fame is entered (rulings, "Alola's and Galar's species of
+  ours"). No teams beyond for Alola's League: they wait for the user.
 - **Kalos's rows of the other plans' tables** (2026-11-12, a sweep of the tables "a new region adds its row" to; rulings,
   "Kalos's rows of the other plans' tables"). **Species of ours in the wild** (plan 03 · D15, design B, which waited for
   Kalos's maps): the 24 placeable species of Kalos's batch in the overlays' `ours` of its eleven latest grass places

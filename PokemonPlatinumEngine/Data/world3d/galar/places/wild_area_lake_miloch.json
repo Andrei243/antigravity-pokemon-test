@@ -18,7 +18,10 @@
         { "species": "Lotad", "minLevel": 12, "maxLevel": 15, "weight": 15, "weather": ["Rain"] },
         { "species": "Ralts", "minLevel": 12, "maxLevel": 15, "weight": 15, "weather": ["Fog"] },
         { "species": "Charjabug", "minLevel": 15, "maxLevel": 16, "weight": 15, "weather": ["Thunderstorm"] },
-        { "species": "Thievul", "minLevel": 15, "maxLevel": 16, "weight": 10, "time": "Night" }
+        { "species": "Thievul", "minLevel": 15, "maxLevel": 16, "weight": 10, "time": "Night" },
+        // Species of our own (plan 03 · D15): met once Galar's Hall of Fame is entered, at their own levels
+        { "species": "Slowmagus", "minLevel": 230, "maxLevel": 234, "weight": 1 },
+        { "species": "Snareflat", "minLevel": 229, "maxLevel": 233, "weight": 1 }
       ],
       "rustle": [
         { "species": "Wooper", "minLevel": 12, "maxLevel": 15, "weight": 20 },

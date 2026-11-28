@@ -3,6 +3,8 @@
   // west half lies behind rough ground only Mudsdale crosses and over cliffs from the sea, and an islet out at sea is shut
   // by a rock only Sharpedo rams (common.SeaRock). A fisherman hands over a Super Rod, once
   "area": "poni_coast",
+  // Species of our own past level 100 (plan 03 · D15), once Alola's Hall of Fame is entered, at their own levels
+  "ours": { "land": [ ["Shogunpod", 218, 222], ["Caldertoise", 220, 224] ], "surf": [ ["Venomreef", 220, 224] ], "superRod": [ ["Galleonghast", 221, 225] ] },
   "bgmTrack": "alola/poni",
   "trees": "Round",
   "architecture": "Islander",

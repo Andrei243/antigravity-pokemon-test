@@ -2,6 +2,8 @@
   // Poni Plains (plan 23, the wave after Ultra Space): drawn by hand, our words. Wide grass where Tauros and Miltank
   // graze, between Poni Grove in the south-west, Poni Gauntlet in the north-east and Poni Meadow in the south
   "area": "poni_plains",
+  // Species of our own past level 100 (plan 03 · D15), once Alola's Hall of Fame is entered, at their own levels
+  "ours": { "land": [ ["Huggrizzle", 216, 220], ["Rollocupine", 212, 216] ] },
   "bgmTrack": "alola/poni",
   "trees": "Round",
   "architecture": "Islander",
