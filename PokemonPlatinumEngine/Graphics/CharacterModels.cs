@@ -1229,8 +1229,12 @@ internal static partial class CharacterModels
             {
                 var at = H + new Vector3(0, R * 0.62f, -0.015f);
                 m.Cylinder(at, R * 1.08f, R * 0.6f, R * 0.5f, s.HatColor, HumanBones.Head, 0f, SurfaceMaterial.Cloth, Pitch(-0.12f));
-                // The peak comes out of the crown's front edge, over the bangs
-                m.Ellipsoid(H + new Vector3(0, R * 0.6f, R * 1.0f), new Vector3(R * 0.8f, 0.024f, R * 0.62f), s.HatBand, HumanBones.Head, 0f, SurfaceMaterial.Plastic, Pitch(0.2f));
+                // The peak comes out of the crown's front edge, over the bangs: a flat disc with a rounded edge joined into
+                // the crown's foot (style guide, "Hair is sculpted in locks"), where an ellipsoid's edge thinned to a plate
+                // that floated over the fringe on a bust
+                var peak = m.Cylinder(H + new Vector3(0, R * 0.56f, R * 0.88f), R * 0.8f, 0.02f, 0.02f, s.HatBand, HumanBones.Head, 0.025f,
+                    SurfaceMaterial.Plastic, Pitch(0.22f));
+                peak.Stretch = new Vector3(1f, 1f, 0.62f / 0.8f);
                 m.Sphere(at + new Vector3(0, R * 0.62f, -0.03f), 0.02f, Shade(s.HatColor, 0.88f), HumanBones.Head, 0.01f, SurfaceMaterial.Cloth);
                 break;
             }

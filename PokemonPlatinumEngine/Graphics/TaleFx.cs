@@ -77,7 +77,9 @@ internal static class TaleFx
                 fx.Sprite(FxShape.Orb, SkyAt, 12f, Fx.Fade(Rgb(34, 26, 60), k), FxBlend.Alpha, depth: true);
                 break;
             case "solomonar":
-                Clouds(Rgb(64, 72, 98), 0.7f * k, time, fx);
+                // Storm clouds larger and denser than Baba Dochia's, each on a dark glow, so they stand over the far trees
+                Clouds(Rgb(40, 46, 72), 0.6f * k, time, fx, size: 26f, shape: FxShape.Glow);
+                Clouds(Rgb(52, 60, 88), 0.95f * k, time, fx, size: 22f);
                 break;
             case "dochia":
                 Clouds(Rgb(214, 226, 242), 0.6f * k, time, fx);
@@ -102,12 +104,12 @@ internal static class TaleFx
     }
 
     /// <summary>Two banks of cloud low on the sky, turning slowly.</summary>
-    private static void Clouds(Color color, float alpha, float time, FxList fx)
+    private static void Clouds(Color color, float alpha, float time, FxList fx, float rise = 0f, float size = 14f, FxShape shape = FxShape.Smoke)
     {
         for (int i = 0; i < 2; i++)
         {
-            var p = SkyAt + new Vector3(-10f + i * 18f + 2f * MathF.Sin(time * 0.05f + i * 2.3f), 0.8f * i - 1f, -2f * i);
-            fx.Sprite(FxShape.Smoke, p, 14f, Fx.Fade(color, alpha), FxBlend.Alpha, time * 0.03f * (i == 0 ? 1f : -1f), depth: true);
+            var p = SkyAt + new Vector3(-10f + i * 18f + 2f * MathF.Sin(time * 0.05f + i * 2.3f), 0.8f * i - 1f + rise, -2f * i);
+            fx.Sprite(shape, p, size, Fx.Fade(color, alpha), FxBlend.Alpha, time * 0.03f * (i == 0 ? 1f : -1f), depth: true);
         }
     }
 
@@ -131,7 +133,14 @@ internal static class TaleFx
                 Drifting(fx, 14, FxShape.Wisp, Rgb(60, 40, 96), 0.6f, 0.6f, 0.04f, time, k, 0.7f, low: true);
                 break;
             case "solomonar":
-                Drifting(fx, 6, FxShape.Smoke, Rgb(90, 104, 140), 0.9f, 1.1f, 0.03f, time, k, 0.45f, low: true);
+                Drifting(fx, 6, FxShape.Smoke, Rgb(70, 82, 116), 1f, 1.4f, 0.03f, time, k, 0.65f, low: true);
+                // Glints of lightning flickering in the air
+                for (int i = 0; i < 6; i++)
+                {
+                    var p = InBox(R(i, 50), 0.45f + 0.45f * R(i, 51), R(i, 52));
+                    float flicker = 0.35f + 0.65f * MathF.Max(0f, MathF.Sin(time * (3.1f + R(i, 53)) + i * 2.7f));
+                    fx.Sprite(FxShape.Spark, p, 0.45f * MoteScale, Fx.Fade(Rgb(220, 232, 255), 0.95f * k * flicker), FxBlend.Alpha, i * 0.9f, depth: true);
+                }
                 break;
             case "dochia":
                 Falling(fx, 8, FxShape.Snowflake, Rgb(236, 244, 255), 0.2f, 0.28f, 0.08f, time, k, 0.95f);
@@ -162,11 +171,14 @@ internal static class TaleFx
                 Hanging(fx, 16, FxShape.Spark, Rgb(255, 226, 140), 0.24f, time, k, spin: true);
                 break;
             case "uriasi":
-                Drifting(fx, 14, FxShape.Dot, Rgb(150, 128, 100), 0.14f, 0.2f, 0.05f, time, k, 0.8f, low: true);
-                Drifting(fx, 4, FxShape.Rock, Rgb(120, 104, 84), 0.26f, 0.3f, 0.04f, time, k, 0.95f, low: true, salt: 6);
+                Drifting(fx, 3, FxShape.Glow, Rgb(214, 188, 140), 1.2f, 1.6f, 0.025f, time, k, 0.45f, low: true, salt: 3);
+                Drifting(fx, 10, FxShape.Dot, Rgb(214, 188, 140), 0.26f, 0.36f, 0.05f, time, k, 0.9f, low: true);
+                Drifting(fx, 6, FxShape.Rock, Rgb(96, 82, 66), 0.32f, 0.42f, 0.04f, time, k, 0.95f, low: true, salt: 6);
                 break;
             case "spiridus":
-                Rising(fx, 18, FxShape.Spark, Rgb(255, 150, 60), 0.14f, 0.22f, 0.2f, time, k, 0.9f, swirl: true);
+                // Each spark on a dark ember body, so it reads over the meadow at the menu's distance
+                Rising(fx, 12, FxShape.Dot, Rgb(150, 56, 20), 0.29f, 0.45f, 0.2f, time, k, 0.6f, swirl: true);
+                Rising(fx, 12, FxShape.Spark, Rgb(255, 176, 80), 0.22f, 0.34f, 0.2f, time, k, 0.95f, swirl: true);
                 break;
             case "sanziene":
                 Falling(fx, 14, FxShape.Petal, Rgb(255, 220, 70), 0.24f, 0.3f, 0.09f, time, k, 0.95f);

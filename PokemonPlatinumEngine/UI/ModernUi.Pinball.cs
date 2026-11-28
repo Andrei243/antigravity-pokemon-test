@@ -85,6 +85,7 @@ internal static partial class ModernUi
         Label(Text.Of("cabinet.pinball.balls"), left.X + 36, left.Y + 286);
         for (int i = 0; i < table.BallsLeft; i++)
             UiShapes.Circle(new Vector2(left.X + 56 + i * 44, left.Y + 340), 15, new Color(160, 170, 184, 255));
+        if (table.BallsLeft == 0) UiFonts.Draw(Text.Of("cabinet.pinball.none"), left.X + 36, left.Y + 316, 40, Ink, UiWeight.Black);
         Label(Text.Of("cabinet.pinball.lanes"), left.X + 36, left.Y + 386);
         for (int i = 0; i < Pinball.Lanes.Count; i++)
             UiFonts.Draw($"{table.LaneLit(i)} / {Pinball.LaneFull}", left.X + 36 + i * 132, left.Y + 414, 40, Ink, UiWeight.Black);
@@ -112,6 +113,8 @@ internal static partial class ModernUi
             Hints(sw - Margin, CabinetHintTop, Hint("shared.keys.arrows", "cabinet.pinball.hint.flippers"),
                 Hint("shared.keys.z", "cabinet.pinball.hint.plunger"), Hint("shared.keys.esc", "cabinet.hint.quit"));
 
+        if (screen.Phase == PinballPhase.Result) DrawPinballEnd(sw, sh, screen);
+
         switch (screen.Phase)
         {
             case PinballPhase.Intro:
@@ -123,6 +126,33 @@ internal static partial class ModernUi
                     new[] { (Text.Of("cabinet.quitAsk.yes"), Red), (Text.Of("cabinet.quitAsk.no"), Blue) }, screen.Choice);
                 break;
         }
+    }
+
+    /// <summary>The game's end (style guide, "The pinball table", "The end"): the score and the coins won on a card over the table.</summary>
+    private static void DrawPinballEnd(int sw, int sh, PinballScreen screen)
+    {
+        Dim(sw, sh, 150);
+        var card = new Rectangle(sw / 2f - 450, sh / 2f - 220, 900, 440);
+        Panel(card, 36, border: 6, frame: ArcadeCyan);
+        Middle(Text.Of("cabinet.pinball.over"), sw / 2f, card.Y + 70, 52, Ink, UiWeight.Black);
+        (string Label, string Value, Color Colour)[] columns =
+        {
+            (Text.Of("cabinet.pinball.score"), screen.Score.ToString("N0"), Ink),
+            (Text.Of("cabinet.pinball.won"), screen.Outcome.ToString("N0"), Darker(Gold, 0.2f))
+        };
+        for (int i = 0; i < columns.Length; i++)
+        {
+            float x = card.X + 240 + i * 420;
+            Middle(columns[i].Label, x, card.Y + 150, 28, Muted, UiWeight.ExtraBold);
+            Middle(columns[i].Value, x, card.Y + 222, 76, columns[i].Colour, UiWeight.Black);
+        }
+        if (screen.Score > screen.Best && screen.Score > 0)
+        {
+            var pill = new Rectangle(sw / 2f - 110, card.Y + 256, 220, 40);
+            UiShapes.Fill(pill, 20, Gold);
+            Middle(Text.Of("cabinet.pinball.newBest"), sw / 2f, pill.Y + 20, 24, Ink, UiWeight.Black);
+        }
+        Button(new Rectangle(card.X + 250, card.Y + 316, 400, 84), 42, Green, Text.Of("cabinet.pinball.done"), 32, true);
     }
 
     private static void DrawFlipper(Vector2 pivot, float angle, bool right, float dy)
