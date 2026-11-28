@@ -43,11 +43,14 @@ partial class Harness
         }
 
         // Stands the player where the person can be spoken to, facing them (across a counter too), come into the place
-        bool Visit(Cafe cafe, string script)
+        bool Visit(Cafe cafe, string script, bool fromTheSide = false)
         {
             if (Person(cafe, script) is not { } p) { Console.WriteLine($"!! no {script} at {cafe.Id}"); return false; }
             var (map, who) = p;
-            foreach (var (dx, dy, facing) in new[] { (0, 1, Direction.Up), (-1, 0, Direction.Right), (1, 0, Direction.Left), (0, 2, Direction.Up), (0, -1, Direction.Down), (-2, 0, Direction.Right), (2, 0, Direction.Left) })
+            // (from a side where whoever sits would be hidden behind the player standing south of them)
+            var from = new[] { (0, 1, Direction.Up), (-1, 0, Direction.Right), (1, 0, Direction.Left), (0, 2, Direction.Up), (0, -1, Direction.Down), (-2, 0, Direction.Right), (2, 0, Direction.Left) };
+            if (fromTheSide) from = from.OrderBy(t => t.Item1 == 0 ? 1 : 0).ToArray();
+            foreach (var (dx, dy, facing) in from)
             {
                 int x = who.GridX + dx, y = who.GridY + dy;
                 if (!map.IsWalkable(x, y)) continue;
@@ -186,7 +189,7 @@ partial class Harness
             Finish();
         }
 
-        if (Seat(Folk.Storyteller) is { } tellers && Visit(tellers, "FolkStoryteller"))
+        if (Seat(Folk.Storyteller) is { } tellers && Visit(tellers, "FolkStoryteller", fromTheSide: true))
         {
             int lines = 0;
             string last = "";

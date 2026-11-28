@@ -122,6 +122,11 @@ partial class Harness
         }
         // (two with the longest names the data has, then six-strong teams, then one of each of a few regions)
         Take(r => r.Class.StartsWith("Elite Four ") || r.Class.StartsWith("Leader "), 0);
+        // (first whoever has the longest first line in battle, among every card the data can make: the plate's rows)
+        var wordiest = every.OrderByDescending(r => TrainerLines.SetOf(r.Id)?.Lines.FirstOrDefault()?.Text.Length ?? 0)
+            .ThenBy(r => r.Id, StringComparer.Ordinal).First();
+        Console.WriteLine($"cards: the longest first line is {wordiest.Id}'s, {TrainerLines.SetOf(wordiest.Id)?.Lines.FirstOrDefault()?.Text.Length ?? 0} letters");
+        Take(x => x.Id == wordiest.Id, 1);
         foreach (var r in every.OrderByDescending(r => r.Name.Length).ThenBy(r => r.Id, StringComparer.Ordinal).Take(2)) Take(x => x.Id == r.Id, 1);
         foreach (var r in every.Where(r => r.Party.Count >= 6).OrderByDescending(r => r.Name.Length).ThenBy(r => r.Id, StringComparer.Ordinal).Take(3)) Take(x => x.Id == r.Id, 1);
         Take(r => r.Class is "Champion" or "Champion " || r.Class.Contains("Champion"), 2);
