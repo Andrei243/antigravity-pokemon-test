@@ -30898,6 +30898,33 @@ way -
   Prof. Juniper> Lucas! The new Champion, in my own lab! Come in, come in.
   Prof. Juniper> Keep filling in your Pokédex. Every page tells me a little more about where Pokémon came from.
   Prof. Juniper> My father has gone off to some cave on Route 20 again. He says something sleeps there. He always says that!
+=== obsidian_base_camp.Keeper
+from Camp Keeper at 55,86 of ObsidianFieldlands
+way -
+  Camp Keeper> Rest by the fire a while. The Fieldlands wear out anyone, Pokémon included.
+  Camp Keeper> There, good as new. Any Pokémon you can't carry, I'll send back to the pastures for you.
+  * fade out
+  * fade in
+  * open Pc
+=== obsidian_base_camp.Laventon
+from Prof. Laventon at 45,82 of ObsidianFieldlands
+way -
+  Prof. Laventon> The Fieldlands! Pokémon everywhere you look. Isn't it marvellous?
+=== obsidian_base_camp.Partner
+from {rival} at 50,82 of ObsidianFieldlands
+way -
+  Barry> Creep up on them from behind. They're much easier to catch when they don't see you coming!
+=== obsidian_base_camp.Warden
+from Camp Warden at 46,89 of ObsidianFieldlands
+way 0
+  Camp Warden> Heading back to Jubilife Village?
+  ? Heading back to Jubilife Village? = Yes
+  * fade out
+  * warp JubilifeVillage 47 11
+  * fade in
+way 1, from answer 1
+  Camp Warden> Keep your wits about you out there.
+  ? Heading back to Jubilife Village? = No
 === oldale_town.BlockedPath
 from the trigger at 120,252 of Hoenn
 way -

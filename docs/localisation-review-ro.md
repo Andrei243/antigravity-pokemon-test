@@ -88,4 +88,6 @@ Written by a translation session (plan 17 · N6); for the user's review. Each ro
 
 | `ui.json` neighbourLines.greet.*, beaten.*, again.* and classes.Neighbour; `scripts/common.json` (Neighbour, NeighbourPC, UseSecretPower) | the neighbours (plan 43 · LF8): twelve neighbours' greetings, their words once beaten and once their flag is won for the day | Neighbour / Oh, a visitor! Mind the cushions. / This is my secret hideout! | Vecin / O, un musafir! Ai grijă la perne. / Asta e ascunzătoarea mea secretă! | written fresh, for the user's review; "Vecin" for the class whoever it is, women included; names kept as in English |
 
+| `ui.json` fieldCatch.*, objectives.hisuiTrial / hisuiCatch / hisuiExplore, statistics fieldCaught, controls.action.LetsGo | catching from the field and Hisui's entry trial (plan 23 · Z18) | Gotcha! {name} was caught! / The ball fell short. / CAUGHT FROM THE FIELD / Let's Go, or throw a ball | Prins! {name} a fost prins! / Mingea a căzut prea aproape. / PRINȘI DIN CÂMP / Hai, la luptă, sau aruncă o minge | written fresh, for the user's review; "din câmp" for "from the field"; the scripts' new lines (obsidian_base_camp, the front gate) wait for `TextTool extract ro --update` and a translator |
+
 Place names and people's names (Looker, Quincy Rowan-Pike, Ione Calder, towns of the games) are kept in English, as the existing files do.

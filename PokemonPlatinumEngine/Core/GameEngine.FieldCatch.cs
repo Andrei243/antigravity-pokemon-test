@@ -45,7 +45,7 @@ public partial class GameEngine
         if (lastFieldBall != null && ItemDatabase.Get(lastFieldBall) is { } last && flow.Bag.GetQuantity(last) > 0) return last;
         return flow.Bag.GetPocketItems(ItemPocket.PokeBalls)
             .Select(s => s.Data)
-            .FirstOrDefault(d => flow.Bag.GetQuantity(d) > 0 && d.Name is not ("Safari Ball" or "Park Ball" or "Sport Ball"));
+            .FirstOrDefault(d => flow.Bag.GetQuantity(d) > 0 && FieldCatch.Throwable(d.Name));
     }
 
     /// <summary>The first wild Pokémon in sight straight ahead of the player and how many tiles off, stopped by anything solid or anyone else; null for none within <see cref="FieldCatch.Furthest"/>.</summary>
@@ -122,7 +122,10 @@ public partial class GameEngine
         float tx = px + dx * reach, tz = pz + dy * reach;
         // It lands a little before the Pokémon, toward the camera, so it is seen in front of it
         tz += 0.1f;
-        fieldThrow = new FieldThrowShow(result, ball.Name, new Vector3(px, Relief.At(flow.Map, px, pz), pz), new Vector3(tx, Relief.At(flow.Map, tx, tz), tz));
+        // In tall grass it rests on the blades, or the grass in front of it would hide it (style guide, "Life")
+        int landX = flow.Player.GridX + dx * (int)reach, landY = flow.Player.GridY + dy * (int)reach;
+        float lift = flow.Map.InBounds(landX, landY) && flow.Map.IsTallGrass(landX, landY) ? FieldThrowShow.GrassLift : 0f;
+        fieldThrow = new FieldThrowShow(result, ball.Name, new Vector3(px, Relief.At(flow.Map, px, pz), pz), new Vector3(tx, Relief.At(flow.Map, tx, tz) + lift, tz));
         fieldThrowTarget = target;
         fieldThrowCue = 0;
     }

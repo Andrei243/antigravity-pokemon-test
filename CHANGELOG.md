@@ -4,6 +4,8 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Hisui's Obsidian Fieldlands are open: once you have slept a night in your quarters, the front gate's guards see you through to the Fieldlands Camp, where Professor Laventon sets the Survey Corps' entry trial. Pokémon roam the meadows in plain sight, and you catch them without a battle: face one and press R (the right trigger on a pad) to throw the ball in your hand. A throw at a Pokémon's back is likelier to hold; one that breaks free may stay, run off or turn to fight. Feather Balls fly further, Heavy Balls only a few steps. Catch three and the trial is passed. Watch out for the big alphas in the tall grass.
+
 - Crossing between a region of small, round-headed people (Sinnoh to Unova) and one of grown people (Kalos, Alola, Galar, Paldea), by ship or by Fly, now plays a short scene: you stand on a lit stage in your own clothes, turn white, and change into your grown body, or back again, with the region's name under you. A or B hurries it; it also ends by itself.
 - Click to walk: in Kalos, Alola and every region you move freely in, a click on the ground walks you there, round whatever is in the way, with a ring marking where you are going. Any key or the stick stops it.
 

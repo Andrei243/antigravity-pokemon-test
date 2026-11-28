@@ -11,7 +11,10 @@
 script OnEnter
   if var VAR_HISUI_STORY != 7 end
   scene "The entry trial"
+  # Up the camp's path to where the professor and the young member wait
+  walk player up 3
   face laventon player
+  face partner player
   speaker "Prof. Laventon"
   say "There you are, {player}! Welcome to the Fieldlands Camp, the Survey Corps' home away from home."
   say "Now, your entry trial. It's simple enough to say: catch three Pokémon out there in the Fieldlands."

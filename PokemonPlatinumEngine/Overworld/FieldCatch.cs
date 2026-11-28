@@ -72,6 +72,9 @@ public static class FieldCatch
         _ => PlainReach
     };
 
+    /// <summary>Whether a ball may be thrown from the field: any but those only a place of their own throws (the Safari, Park and Sport Balls).</summary>
+    public static bool Throwable(string ball) => ball is not ("Safari Ball" or "Park Ball" or "Sport Ball");
+
     /// <summary>How a ball flies: the Feather family far and flat, the Heavy family lobbed high, the rest between.</summary>
     public static FieldBallFlight FlightOf(string ball) => ball switch
     {
@@ -133,6 +136,9 @@ public sealed class FieldThrowShow
 
     /// <summary>The height the ball leaves the thrower's hand at, in tiles.</summary>
     public const float HandHeight = 0.9f;
+
+    /// <summary>How high a ball that lands in tall grass rests over the ground, on the blades, in tiles.</summary>
+    public const float GrassLift = 0.45f;
 
     /// <summary>How far a wobble leans the ball from side to side, in tiles: two texels.</summary>
     public const float Lean = 2f / 32f;

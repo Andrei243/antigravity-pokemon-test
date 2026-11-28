@@ -35,8 +35,9 @@ internal sealed partial class FieldLife
         float flash = show.Flash(t);
         if (flash > 0f)
         {
-            float size = 1f + 0.6f * (1f - flash);
-            upright.Add(new LifeQuad(new Vector3(show.To.X, show.To.Y - 0.25f, show.To.Z + 0.05f), size, size, ThrowFlash, FlashTint with { A = Fade(flash) }));
+            // Over the Pokémon's middle and a little before it, so neither it nor the grass hides the light
+            float size = 1.4f + 0.8f * (1f - flash);
+            upright.Add(new LifeQuad(new Vector3(show.To.X, show.To.Y - 0.1f, show.To.Z + 0.3f), size, size, ThrowFlash, FlashTint with { A = Fade(flash) }));
         }
         float stars = show.Stars(t);
         if (stars > 0f)
