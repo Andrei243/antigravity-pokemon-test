@@ -131,7 +131,7 @@ partial class Harness
             for (int i = 0; i < 60 * 600 && game.State == GameState.Battle; i++)
             {
                 Frames(1);
-                if (!cut && reel.Phase == FilmPhase.Cut && reel.Caption.Length > 0) { Frames(40); Shot("lfa3_film_caption"); cut = true; }
+                if (!cut && reel.Phase == FilmPhase.Cut && reel.Caption.Length > 0) { Frames(14); Shot("lfa3_film_caption"); cut = true; }
                 if (!between && reel.Phase == FilmPhase.Between && reel.CardAge > 0.3f) { Shot("lfa3b_film_between"); between = true; }
                 if (!ending && reel.Phase == FilmPhase.End && reel.CardAge > 0.3f) { Shot("lfa3c_film_end"); ending = true; }
             }

@@ -250,11 +250,12 @@ internal static partial class ModernUi
     {
         if (reel.Caption is { Length: > 0 } caption)
         {
-            string shown = Fitted(caption, 900, 52);
-            float wide = UiFonts.Measure(shown, 52, UiWeight.Black) + 96;
-            var band = new Rectangle(sw / 2f - wide / 2f, 196, wide, 88);
+            // At the very top, where it hides neither Pokémon, and no wider than the room between the HP box and the tag
+            float size = MathF.Min(44f, 44f * 520f / MathF.Max(1f, UiFonts.Measure(caption, 44, UiWeight.Black)));
+            float wide = UiFonts.Measure(caption, size, UiWeight.Black) + 80;
+            var band = new Rectangle(sw / 2f - wide / 2f, 16, wide, 72);
             UiShapes.Fill(band, band.Height / 2f, FilmNight with { A = 215 });
-            Middle(shown, sw / 2f, band.Y + band.Height / 2f, 52, FilmCream, UiWeight.Black);
+            Middle(caption, sw / 2f, band.Y + band.Height / 2f, size, FilmCream, UiWeight.Black);
         }
         const float pill = 44;
         float right = sw - 56, top = 52;
