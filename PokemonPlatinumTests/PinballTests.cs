@@ -146,6 +146,19 @@ public class PinballTests
     }
 
     [Fact]
+    public void APullOfThePlungerIsKeptUntilAStepTakesIt()
+    {
+        var screen = new PinballScreen();
+        screen.Open(31, Seen, 0);
+        screen.Confirm();
+        // At 120 frames a second every other update runs no step of the table: the press comes on such a one
+        screen.Advance(1f / 120f, false, false, true);
+        Assert.True(screen.Table!.Waiting);
+        screen.Advance(1f / 120f, false, false, false);
+        Assert.False(screen.Table.Waiting);
+    }
+
+    [Fact]
     public void TheBestScoreGoesThroughASave()
     {
         var records = new CabinetRecords();

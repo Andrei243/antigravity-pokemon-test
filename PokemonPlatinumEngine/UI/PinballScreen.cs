@@ -24,6 +24,8 @@ public sealed class PinballScreen : IPointable
     private const int MostStepsPerUpdate = 4;
 
     private float owed;
+    /// <summary>A pull of the plunger not yet taken by a step: an update may run none (a fast frame limit, an uneven frame).</summary>
+    private bool plungerPulled;
 
     public bool IsActive { get; private set; }
     public PinballPhase Phase { get; private set; }
@@ -55,6 +57,7 @@ public sealed class PinballScreen : IPointable
         Choice = 0;
         Age = 0f;
         owed = 0f;
+        plungerPulled = false;
         Played = false;
         Phase = PinballPhase.Intro;
         Line = Text.Of("cabinet.pinball.line.intro", ("balls", Pinball.Balls));
@@ -150,6 +153,7 @@ public sealed class PinballScreen : IPointable
                 Close();
                 break;
             case PinballPhase.Play:
+                plungerPulled = false;
                 Phase = PinballPhase.ConfirmQuit;
                 Choice = 1;
                 AudioManager.PlaySound("select");
@@ -158,6 +162,23 @@ public sealed class PinballScreen : IPointable
                 Phase = PinballPhase.Play;
                 AudioManager.PlaySound("cancel");
                 break;
+        }
+    }
+
+    /// <summary>
+    /// A frame of <paramref name="dt"/> seconds in play: the table stepped as often as sixty a second comes to, with the
+    /// flippers held as they are. A pull of the plunger is kept until a step takes it.
+    /// </summary>
+    public void Advance(float dt, bool left, bool right, bool pulled)
+    {
+        if (!IsActive || Phase != PinballPhase.Play) return;
+        plungerPulled |= pulled;
+        owed = Math.Min(owed + dt * Pinball.Rate, MostStepsPerUpdate);
+        while (owed >= 1f && Phase == PinballPhase.Play)
+        {
+            owed -= 1f;
+            Step(new PinballInput(left, right, plungerPulled));
+            plungerPulled = false;
         }
     }
 
@@ -174,14 +195,7 @@ public sealed class PinballScreen : IPointable
             }
             bool left = InputManager.IsActionDown(GameAction.Left) || InputManager.IsActionDown(GameAction.PageLeft);
             bool right = InputManager.IsActionDown(GameAction.Right) || InputManager.IsActionDown(GameAction.PageRight);
-            bool launch = InputManager.IsActionPressed(GameAction.Confirm);
-            owed = Math.Min(owed + dt * Pinball.Rate, MostStepsPerUpdate);
-            while (owed >= 1f && Phase == PinballPhase.Play)
-            {
-                owed -= 1f;
-                Step(new PinballInput(left, right, launch));
-                launch = false;
-            }
+            Advance(dt, left, right, InputManager.IsActionPressed(GameAction.Confirm));
             return;
         }
         if (InputManager.IsActionPressed(GameAction.Cancel)) Cancel();
