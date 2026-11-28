@@ -3235,6 +3235,10 @@ grass 145-147 (own 22-26)
 === nimbasa_city
 Nimbasa City, Unova
 trainers 2, 172 (own 26): unova_subway_boss_emmet 172 (26) [Gurdurr → Conkeldurr], unova_subway_boss_ingo 172 (26) [Boldore → Gigalith]
+=== obsidian_fieldlands
+Obsidian Fieldlands, Hisui
+grass 63-64 (own 3-5)
+surf 63-65 (own 3-7)
 === olivine
 Olivine City, Johto
 surf 109-119 (own 10-25)

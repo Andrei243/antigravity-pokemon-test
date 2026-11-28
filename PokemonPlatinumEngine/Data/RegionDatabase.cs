@@ -1294,6 +1294,8 @@ public static class RegionDatabase
                 "JubilifeVillage",
                 // Plan 23 · Z17: Galaxy Hall, the player's quarters, the Wallflower and the general store, hand-made map files
                 "JubilifeVillage_GalaxyHall", "JubilifeVillage_Quarters", "JubilifeVillage_Wallflower", "JubilifeVillage_GeneralStore",
+                // Plan 23 · Z18: the first open area, a matrix of its own
+                "ObsidianFieldlands",
             }
         },
         new()
