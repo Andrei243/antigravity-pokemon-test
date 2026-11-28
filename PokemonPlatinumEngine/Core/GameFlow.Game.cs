@@ -244,6 +244,9 @@ public sealed partial class GameFlow
     /// <summary>Each region's bedroom at home as it was decorated, by the region (plan 43 · LF7; saved as <c>SaveData.Bedrooms</c>).</summary>
     public Dictionary<string, List<PlacedDecoration>> Bedrooms { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>The neighbours' flags taken and a visit to a neighbour's home under way (plan 43 · LF8; saved as <c>SaveData.HomeFlags</c>).</summary>
+    public HomeFlagsState HomeFlags { get; } = new();
+
     /// <summary>The Battle Frontier's records (saved).</summary>
     public FrontierRecords Frontier { get; set; } = new();
 

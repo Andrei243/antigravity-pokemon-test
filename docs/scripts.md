@@ -1553,6 +1553,17 @@ Plan 43 · LF9 (`Models/Cafes.cs`, `Models/TravellingFolk.cs`, `Data/cafes.json`
 | `folk chat` | Chatters with the last phrase the player gave, whatever it was for (`StoryState.LastPhrase`, `LAST`): `RESULT` 1, or 0 with none given. |
 | `folk teach` | Teaches the next six of the Roadside Sayings, the phrase picker's ninth group, once a day (`VAR_FOLK_WORDS_TAUGHT`, `VAR_FOLK_WORDS_DAY`): `RESULT` and `{number}` how many, 0 with today's lesson given, -1 with every word taught. |
 
+### The neighbours
+
+Plan 43 · LF8 (`Models/Neighbours.cs`, `Data/neighbours.json`, `Story/ScriptRunner.Neighbours.cs`), said of a neighbour in their home (`common.Neighbour`). Of anyone else nothing is said and nothing is won. A neighbour's spot faced is `openbase check` 5, and `openbase visit` goes in.
+
+| Command | What it does |
+|---|---|
+| `neighbour greet`, `neighbour beaten`, `neighbour again` | Says their line under their name (`neighbours.greet.<id>` and its kin): at first, once beaten, and once their flag is won for the day. |
+| `neighbour taken` | `RESULT` 1 where their flag has been taken today (or the script's subject is no neighbour). |
+| `neighbour battle` | Their battle, a trainer's like any other, which may be lost at no cost: `RESULT` 1 won, 0 lost. The team is whole again before it. |
+| `neighbour take` | Their flag taken, once a day, and taken down from over their PC: `RESULT` the home's new rank (2 to 4) where this flag raised it, else 0; `{thing}` their name, `{price}` the pieces the home holds. |
+
 ### The rides
 
 Plan 42 · PS7 (`Models/Rides/TrickSurf.cs`, `Data/surf-courses.json`; `docs/mechanics/rulings.md`, "Trick surfing"). Words of `ride` (`Op.Ride`), told from the Ride Pager's `ride "Tauros"` and `ride off` (`Op.RidePokemon`) by the word after it; Hau'oli's surf hut (`hauoli_city.SurfHut`) says them. A course's id must be one of `surf-courses.json`'s.

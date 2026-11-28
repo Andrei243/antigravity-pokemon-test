@@ -921,6 +921,17 @@ public interface IScriptHost
     /// <summary>Who of the friends' hall has been beaten, and when (plan 13 · V23); null for a host with no hall.</summary>
     FriendsHallState? FriendsHall => null;
 
+    // ------------------------------------------------------------------ the neighbours (plan 43 · LF8)
+
+    /// <summary>The neighbour a person is, in their home; null for anyone else, and for a host with no homes.</summary>
+    Models.Neighbour? NeighbourOf(NPC? person) => null;
+
+    /// <summary>The flags taken from the neighbours; null for a host with none.</summary>
+    Models.HomeFlagsState? HomeFlags => null;
+
+    /// <summary>A neighbour's flag has just been taken: it is gone from over their PC.</summary>
+    void NeighbourFlagTaken() { }
+
     /// <summary>A friend's trainer beaten (plan 13 · V23): a trainer's battle won, for the game's counters. Nothing by default.</summary>
     void FriendWon() { }
 

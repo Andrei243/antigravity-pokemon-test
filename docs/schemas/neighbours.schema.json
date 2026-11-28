@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The neighbours, their teams and layouts, and the home's ranks (Data/neighbours.json)",
+  "description": "Written by SchemaTests (plan 24 · X4) from the records the game reads the file into; don't edit by hand. The game reads the file strictly: a key no field has stops it.",
+  "type": [
+    "object",
+    "null"
+  ],
+  "properties": {
+    "people": {
+      "type": "array",
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "look": {
+            "type": "string"
+          },
+          "layout": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "look",
+          "layout"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "layouts": {
+      "type": "array",
+      "items": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "kinds": {
+      "type": "array",
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "None",
+              "RedCave",
+              "BrownCave",
+              "BlueCave",
+              "YellowCave",
+              "Tree",
+              "Shrub"
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/layouts/items"
+            }
+          }
+        },
+        "required": [
+          "kind",
+          "lines"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "levels": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "champion": {
+      "type": "integer"
+    },
+    "ranks": {
+      "type": "array",
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "flags": {
+            "type": "integer"
+          },
+          "pieces": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "flags",
+          "pieces"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "people",
+    "layouts",
+    "kinds",
+    "levels",
+    "champion",
+    "ranks"
+  ],
+  "additionalProperties": false
+}

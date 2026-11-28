@@ -174,6 +174,9 @@ public partial class GameEngine
         /// <summary>The player's base set by hand (a test of the way in at its spot, plan 43 · LF7).</summary>
         public void SecretBaseSet(Models.SecretBaseSave? home) => game.flow.SecretBase = home;
         public List<Models.StoredDecoration> Decorations => game.flow.Decorations;
+        /// <summary>Today's neighbours of a region and the flags taken from them (plan 43 · LF8).</summary>
+        public IReadOnlyList<Models.Neighbour> NeighboursIn(Data.Region region) => game.NeighboursIn(region);
+        public Models.HomeFlagsState HomeFlags => game.flow.HomeFlags;
         /// <summary>Each region's bedroom at home as it was decorated (plan 43 · LF7), and its decorating opened at its computer.</summary>
         public Dictionary<string, List<Models.PlacedDecoration>> Bedrooms => game.flow.Bedrooms;
         public bool OpenBedroomDecoration() => game.OpenBedroomDecoration();

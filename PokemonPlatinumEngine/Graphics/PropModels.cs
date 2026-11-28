@@ -103,6 +103,8 @@ internal static class PropModels
             // A winner's painting hung in the Lilycove Museum's gallery (plan 21 · H11, part f) is the contest's own
             case PropType.Painting when p.Model.StartsWith("contest:", StringComparison.Ordinal): HoennArt.ContestPainting(kit, p.Model); break;
             case PropType.Painting: kit.Card(3, 29, 32.5f, 40, 60, kit.Face("painting", 26, 20, PaintPainting)); break;
+            // A flag over a base's PC (plan 43 · LF8): a pole and a pennant, its colour the home's rank's or a neighbour's
+            case PropType.HomeFlag: kit.Card(4, 28, 32.5f, 42, 64, kit.Face($"homeflag.{p.Model}", 24, 22, c => PaintHomeFlag(c, p.Model))); break;
             case PropType.Clock: kit.Card(8, 24, 32.5f, 50, 66, kit.Face("clock", 16, 16, PaintClock)); break;
             // The rocks of the Oreburgh Gym's ledges (plan 02 · S5) are the boulders of the field
             case PropType.Boulder:
@@ -1649,6 +1651,36 @@ internal static class PropModels
         c.Rect(8, 5, 2, 2, Leaf);
         foreach (var (x, y, col) in new[] { (4, 1, Rgb(236, 90, 110)), (1, 2, Rgb(250, 210, 76)), (7, 2, Rgb(252, 252, 252)) })
             c.Rect(x, y, 3, 3, col);
+        Pix.Outline(c);
+    }
+
+    /// <summary>
+    /// A flag over a base's PC (plan 43 · LF8; style guide, "Secret bases", "The flag over the PC"), 24 by 22: a dark
+    /// pole along its left and a swallow-tailed pennant, white at the home's first rank, blue at its second, red at its
+    /// third and gold at its fourth, with a pale star; a neighbour's is green.
+    /// </summary>
+    public static void PaintHomeFlag(PixelCanvas c, string which)
+    {
+        var cloth = which switch
+        {
+            "rank1" => Tone.Of(226, 222, 212),
+            "rank2" => Tone.Of(78, 124, 196),
+            "rank3" => Tone.Of(198, 72, 66),
+            "rank4" => Tone.Of(226, 182, 66),
+            _ => Tone.Of(92, 156, 84)
+        };
+        c.Rect(1, 0, 2, 22, Rgb(96, 70, 52));
+        c.Rect(1, 0, 2, 2, Rgb(226, 190, 90));
+        // Row by row, the fly's end notched into a swallow's tail
+        for (int y = 3; y <= 14; y++)
+        {
+            int notch = Math.Max(0, 5 - (int)Math.Abs(y - 8.5f));
+            c.HLine(3, y, 19 - notch, y == 3 ? cloth.Light : y == 14 ? cloth.Dark : cloth.Base);
+        }
+        // A pale star in the hoist's half
+        var star = which == "rank1" ? Rgb(110, 118, 150) : Rgb(248, 244, 226);
+        c.Rect(9, 6, 2, 6, star);
+        c.Rect(7, 8, 6, 2, star);
         Pix.Outline(c);
     }
 

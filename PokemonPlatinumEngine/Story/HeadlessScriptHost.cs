@@ -1808,6 +1808,17 @@ public sealed partial class HeadlessScriptHost : IScriptHost
         Log.Add($"frontierbattle {string.Join(" and ", foes.Select(f => f.Id))}{(partner != null ? $" with {partner.Id}" : "")} {Outcome}");
     }
 
+    // ------------------------------------------------------------------ the neighbours (plan 43 · LF8)
+
+    /// <summary>The neighbours by the person who stands for them, as a test lays them out.</summary>
+    public Dictionary<NPC, Models.Neighbour> NeighbourPeople { get; } = new();
+
+    public Models.Neighbour? NeighbourOf(NPC? person) => person != null && NeighbourPeople.TryGetValue(person, out var n) ? n : null;
+
+    public Models.HomeFlagsState? HomeFlags { get; } = new();
+
+    public void NeighbourFlagTaken() => Log.Add("neighbour flag taken");
+
     // ------------------------------------------------------------------ the friends' hall (plan 13 · V23)
 
     /// <summary>The friends' trainers by the person who stands for them, as a test lays them out.</summary>

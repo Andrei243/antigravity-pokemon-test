@@ -409,6 +409,8 @@ public enum PropType
     SafariObject,
     /// <summary>A giant olive of Katy's olive roll (plan 34 · PD3's second session): a thing of the map (<see cref="NPC.GiantOliveType"/>), drawn as a card.</summary>
     GiantOlive,
+    /// <summary>A flag hung over a base's PC (plan 43 · LF8; style guide, "Secret bases", "The flag over the PC"): its <c>Model</c> <c>rank1</c> to <c>rank4</c> in the player's home, <c>neighbour</c> in a neighbour's; blocks nothing.</summary>
+    HomeFlag,
 }
 
 /// <summary>A piece of furniture or decoration placed in a room, covering a rectangle of tiles.</summary>

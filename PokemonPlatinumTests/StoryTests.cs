@@ -683,6 +683,8 @@ public class StoryTests
         started.UnionWith(new[] { FieldScripts.Dive, FieldScripts.Surface });
         // A secret base's spot faced and its PC (plan 21 · H10)
         started.UnionWith(new[] { FieldScripts.SecretBaseSpot, FieldScripts.SecretBasePc, FieldScripts.FriendsBasePc, FieldScripts.BedroomPc });
+        // A neighbour in their home and their PC (plan 43 · LF8)
+        started.UnionWith(new[] { FieldScripts.Neighbour, FieldScripts.NeighbourPc });
         // An Escape Rope from the bag, and a gate onto the Cycling Road refusing someone on foot
         started.UnionWith(new[] { FieldScripts.EscapeRope, FieldScripts.CyclistsOnly });
         // Waking up after a lost battle, in a Pokémon Center or at home

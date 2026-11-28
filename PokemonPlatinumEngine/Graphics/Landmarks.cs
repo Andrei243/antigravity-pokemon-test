@@ -1269,6 +1269,9 @@ internal static partial class Landmarks
         Pix.Outline(c);
     }
 
+    /// <summary>What a neighbour's way in is called after its kind, in a prop's <c>Model</c> (plan 43 · LF8).</summary>
+    public const string NeighbourEnding = "+neighbour";
+
     /// <summary>
     /// The way into the player's home at its spot (plan 43 · LF7; style guide, "Secret bases", "The way in at a spot"):
     /// a cave's dark mouth under an arch of its rock, a tree's dark hollow under a fringe of vines, a parting in a bush's
@@ -1276,6 +1279,14 @@ internal static partial class Landmarks
     /// </summary>
     public static void PaintBaseEntrance(PixelCanvas c, string kind)
     {
+        // A neighbour's way in (plan 43 · LF8) is the same, with a small green pennant on a pole at its right
+        if (kind.EndsWith(NeighbourEnding, StringComparison.Ordinal))
+        {
+            PaintBaseEntrance(c, kind[..^NeighbourEnding.Length]);
+            c.Rect(23, 2, 2, 14, Rgb(96, 70, 52));
+            for (int y = 0; y < 7; y++) c.HLine(25, 2 + y, 5 - Math.Abs(y - 3), Rgb(92, 176, 84));
+            return;
+        }
         var dark = Rgb(30, 24, 28);
         Tone rock = kind switch
         {

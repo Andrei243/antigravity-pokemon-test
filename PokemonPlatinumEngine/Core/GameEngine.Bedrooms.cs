@@ -21,9 +21,7 @@ public partial class GameEngine
     /// <summary>Every bedroom a game laid out is bare again (a new game, a game loaded: the maps outlast it).</summary>
     private void ClearTheBedrooms()
     {
-        if (entranceProp != null && entranceMap != null) { entranceMap.Props.Remove(entranceProp); world?.Forget(entranceMap, entranceProp.X - 1, entranceProp.Y - 1, 3, 3); }
-        entranceProp = null;
-        entranceMap = null;
+        TakeTheEntrancesAway();
         foreach (var room in new List<Map>(bedroomsLaid.Keys)) TakeBackTheBedroom(room);
         bedroomsLaid.Clear();
     }
@@ -63,34 +61,51 @@ public partial class GameEngine
         world?.Forget(room, 0, 0, room.Width, room.Height);
     }
 
-    // The way into the home drawn at its spot on the map it was laid on (plan 43 · LF7)
-    private Prop? entranceProp;
+    // The ways into homes drawn at their spots on the map they were laid on: the player's own (plan 43 · LF7) and the
+    // day's neighbours' (plan 43 · LF8)
+    private readonly List<Prop> entrances = new();
     private Map? entranceMap;
 
+    private void TakeTheEntrancesAway()
+    {
+        if (entranceMap != null)
+            foreach (var prop in entrances)
+            {
+                entranceMap.Props.Remove(prop);
+                world?.Forget(entranceMap, prop.X - 1, prop.Y - 1, 3, 3);
+            }
+        entrances.Clear();
+        entranceMap = null;
+    }
+
     /// <summary>
-    /// The way into the player's home at the spot its door stands at, on the map the player is on (plan 43 · LF7;
-    /// style guide, "Secret bases", "The way in at a spot"): a card of the spot's kind, laid as the map is come to and
-    /// taken off where the home is elsewhere or gone. Nothing changes of the tile, which stays the spot it was.
+    /// The way into the player's home at the spot its door stands at, and into each neighbour's home of today, on the map
+    /// the player is on (plan 43 · LF7, LF8; style guide, "Secret bases", "The way in at a spot"): a card of the spot's
+    /// kind, a neighbour's with a pennant beside it, laid as the map is come to and taken off where there is none.
+    /// Nothing changes of the tile, which stays the spot it was.
     /// </summary>
     internal void KeepTheBaseEntrance()
     {
-        Prop? want = null;
-        if (flow.SecretBase is { } home && home.Map == flow.Map.Name
-            && flow.Map.SecretBaseSpots.TryGetValue((home.X, home.Y), out int id) && SecretBaseLayouts.Of(id) is { } spot)
-            want = new Prop { Type = PropType.BaseEntrance, X = home.X, Y = home.Y, Width = 1, Depth = 1, Model = spot.Kind.ToString() };
-        if (entranceProp != null && entranceMap != null)
+        var want = new List<(int X, int Y, string Model)>();
+        void Want(int x, int y, string ending)
         {
-            if (want != null && entranceMap == flow.Map && entranceProp.X == want.X && entranceProp.Y == want.Y && entranceProp.Model == want.Model) return;
-            entranceMap.Props.Remove(entranceProp);
-            world?.Forget(entranceMap, entranceProp.X - 1, entranceProp.Y - 1, 3, 3);
-            entranceProp = null;
-            entranceMap = null;
+            if (flow.Map.SecretBaseSpots.TryGetValue((x, y), out int id) && SecretBaseLayouts.Of(id) is { } spot)
+                want.Add((x, y, spot.Kind + ending));
         }
-        if (want == null) return;
-        flow.Map.Props.Add(want);
-        entranceProp = want;
+        if (flow.SecretBase is { } home && home.Map == flow.Map.Name) Want(home.X, home.Y, "");
+        foreach (var n in NeighboursOn(flow.Map)) Want(n.Spot.X, n.Spot.Y, Graphics.Landmarks.NeighbourEnding);
+        if (entranceMap == flow.Map && entrances.Count == want.Count
+            && entrances.Select(p => (p.X, p.Y, p.Model)).SequenceEqual(want)) return;
+        TakeTheEntrancesAway();
+        if (want.Count == 0) return;
+        foreach (var (x, y, model) in want)
+        {
+            var prop = new Prop { Type = PropType.BaseEntrance, X = x, Y = y, Width = 1, Depth = 1, Model = model };
+            flow.Map.Props.Add(prop);
+            entrances.Add(prop);
+            world?.Forget(flow.Map, x - 1, y - 1, 3, 3);
+        }
         entranceMap = flow.Map;
-        world?.Forget(flow.Map, want.X - 1, want.Y - 1, 3, 3);
     }
 
     /// <summary>The bedroom's computer: the shared decorating over its floor. False where the player stands in no bedroom.</summary>
