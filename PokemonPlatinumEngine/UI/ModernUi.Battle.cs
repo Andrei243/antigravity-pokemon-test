@@ -800,6 +800,8 @@ internal static partial class ModernUi
             float pw = UiFonts.Measure(pp, 26, UiWeight.Black);
             UiFonts.DrawCentered(pp, r.X + r.Width - 30 - pw, r.Y + r.Height / 2f, 26, move.CurrentPP > 0 ? Ink : Red, UiWeight.Black);
             UiFonts.DrawCentered(Text.Of("summary.pp"), r.X + r.Width - 40 - pw - UiFonts.Measure(Text.Of("summary.pp"), 18, UiWeight.ExtraBold), r.Y + r.Height / 2f + 3, 18, Muted, UiWeight.ExtraBold);
+            // A mastered move's gold diamond in Hisui (plan 23 · Z19)
+            MasteredMark(battle, move, r, pw);
         }
 
         // How each move will do, hung on its card's top edge: one foe's at the right, two foes' as they stand (plan 12 · Q10)
@@ -821,6 +823,8 @@ internal static partial class ModernUi
 
         // The item button: a Mega Evolution, the Z-Power or an Ultra Burst armed for the move (plan 25 · Y14)
         LaterButton(battle);
+        // Or, in a battle that offers the battle styles, the STYLE button in its place (plan 23 · Z19)
+        StyleButton(battle);
         // And the TALE button above it (plan 46 · CP11)
         TaleButton(battle);
         // And the MASK button above those (plan 46 · CP13)

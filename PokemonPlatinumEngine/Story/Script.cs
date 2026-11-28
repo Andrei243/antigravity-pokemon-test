@@ -247,6 +247,8 @@ public enum Op
     Neighbour,
     // The film desk (plan 43 · LF10): opened and waited for
     Film,
+    // A frenzied Noble's fight in the field (plan 23 · Z19): begun, played by the engine, its end a script of the place's
+    Noble,
 }
 
 /// <summary>How two numbers are compared in a condition.</summary>

@@ -11471,6 +11471,10 @@
         "accent": "en-us"
       }
     },
+    "warden_ilka": {
+      "note": "first spoken at obsidian_grandtree.txt(20)",
+      "provisional": true
+    },
     "watt_trader": {
       "note": "first spoken at wild_area_meetup_spot.txt(39)",
       "provisional": true
@@ -12231,6 +12235,7 @@
     "Walter": "walter",
     "Wanda": "wanda",
     "Warden": "warden",
+    "Warden Ilka": "warden_ilka",
     "Watt Trader": "watt_trader",
     "Wattson": "wattson",
     "Wesley": "wesley",

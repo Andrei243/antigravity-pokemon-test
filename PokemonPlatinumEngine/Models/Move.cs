@@ -283,6 +283,12 @@ public class Move
     /// <summary>How many PP Ups it has taken, 0 to 3 (a PP Max gives all three; plan 06 · R11).</summary>
     public int PPUps { get; set; }
 
+    /// <summary>
+    /// The move is mastered (plan 23 · Z19, Hisui's: <see cref="Mastery"/>): it may be used in the strong or the agile
+    /// style where a battle offers them. Kept with the move through copies, evolutions and the save.
+    /// </summary>
+    public bool Mastered { get; set; }
+
     /// <summary>Its most PP, a fifth more for each PP Up (<c>MoveTable_CalcMaxPP</c>, rounded down).</summary>
     public int MaxPP => MaxPPWith(Data, PPUps);
 

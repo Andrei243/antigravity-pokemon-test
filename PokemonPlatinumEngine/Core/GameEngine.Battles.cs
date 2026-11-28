@@ -307,6 +307,8 @@ public partial class GameEngine
         TotemAura = totem,
         // A sky trainer's battle is fought in the air (plan 14 · B2)
         InTheAir = inTheAir,
+        // Hisui's battles offer the strong and the agile style (plan 23 · Z19)
+        Styles = Here.Id == RegionDatabase.Hisui,
         // A Pokémon hooked on a rod is fought on the water, wherever the player stands (FieldBattleDTO_SetWaterTerrain)
         // (in an open map, the cover under the player's capsule: plan 32 · OW7)
         Terrain = flow.Hooked ? Battle.Sim.BattleTerrain.Water : flow.Open is { } open ? OpenTerrainHere(open) : TerrainAt(flow.Map, flow.Player.GridX, flow.Player.GridY),
@@ -868,6 +870,8 @@ public partial class GameEngine
         OpenWildAfterBattle(flow.Battle);
         // Wild Pokémon felled or caught leave materials in the kit's pouch, if the kit is in the bag (plan 39 · CR1)
         if (flow.Battle != null) MaterialsAfterBattle(flow.Battle, isDefeat);
+        // A Noble battled while stunned hears how it went (plan 23 · Z19)
+        NobleAfterBattle(flow.Battle, isDefeat);
         // A first win over a Leader, one of an Elite Four or a Champion gives their card (plan 43 · LF2)
         if (flow.Battle != null) CardsAfterBattle(flow.Battle);
         // The care book hears how it went: the marks of where it was fought, and the mood (plan 35 · BN1)

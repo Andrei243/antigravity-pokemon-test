@@ -508,3 +508,6 @@ public sealed record TaleFormChanged(Place Place, string? Form, bool Woke) : Bat
 /// the line that says so.
 /// </summary>
 public sealed record MaskWorn(Place Place, string Mask) : BattleEvent;
+
+/// <summary>A move is used in Hisui's strong or agile style (plan 23 · Z19), on the line that says so.</summary>
+public sealed record StyleUsed(Place Place, MoveStyle Style) : BattleEvent;

@@ -1046,7 +1046,7 @@ public class SavedPokemonData
 
         foreach (var m in p.Moves)
         {
-            saved.Moves.Add(new SavedMoveData { MoveName = m.Name, CurrentPP = m.CurrentPP, PPUps = m.PPUps });
+            saved.Moves.Add(new SavedMoveData { MoveName = m.Name, CurrentPP = m.CurrentPP, PPUps = m.PPUps, Mastered = m.Mastered });
         }
         return saved;
     }
@@ -1133,6 +1133,7 @@ public class SavedPokemonData
             {
                 var move = MoveDatabase.Create(sm.MoveName);
                 move.PPUps = Math.Clamp(sm.PPUps, 0, 3);
+                move.Mastered = sm.Mastered;
                 // A move whose modern PP is fewer (a game brought over from Platinum's rules) keeps no more than its most
                 move.CurrentPP = Math.Clamp(sm.CurrentPP, 0, move.MaxPP);
                 p.Moves.Add(move);
@@ -1150,6 +1151,10 @@ public class SavedMoveData
     /// <summary>The PP Ups it has taken (plan 06 · R11); a save from before has none.</summary>
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
     public int PPUps { get; set; }
+
+    /// <summary>The move is mastered (plan 23 · Z19, Hisui's battle styles); a save from before has none.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Mastered { get; set; }
 }
 
 public class SavedItemData

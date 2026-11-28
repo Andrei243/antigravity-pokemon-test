@@ -453,6 +453,9 @@ public partial class GameEngine
         public string? LastFieldBallName { get => game.lastFieldBall; set => game.lastFieldBall = value; }
         /// <summary>The throw playing now (plan 23 · Z18), or null.</summary>
         public FieldThrowShow? FieldThrow => game.FieldThrowNow;
+
+        /// <summary>A frenzied Noble's fight under way (plan 23 · Z19), or null.</summary>
+        public NobleFight? Noble => game.NobleNow;
         /// <summary>What the last throw came to, and the Pokémon it caught (plan 23 · Z18).</summary>
         public FieldThrowResult? LastFieldThrow => game.LastFieldThrow;
         public Pokemon? LastFieldCatch => game.LastFieldCatch;

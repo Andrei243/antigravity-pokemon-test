@@ -26,6 +26,8 @@ internal static partial class ModernUi
     /// <summary>The mark the item button carries now and whether it is armed (GPU-free: the screen's own state).</summary>
     public static (LaterMark Mark, bool Armed) LaterButtonOf(BattleEngine battle)
     {
+        // In a battle that offers the battle styles the item button is the STYLE button (plan 23 · Z19)
+        if (battle.StylesOffered) return (LaterMark.None, false);
         // A Mega Dynamax armed with the Mega Evolution, its second step (plan 06 · R20c)
         if (battle.CanMegaEvolveNow) return battle.MegaDynamaxArmed ? (LaterMark.MegaDynamax, true) : (LaterMark.Mega, battle.MegaArmed);
         if (battle.CanZMoveNow) return (battle.CanUltraBurstNow ? LaterMark.UltraBurst : LaterMark.ZPower, battle.ZArmed);
@@ -41,6 +43,8 @@ internal static partial class ModernUi
     /// </summary>
     public static string? CardName(BattleEngine battle, Move move, int index)
     {
+        // With a battle style armed, a move that can't be used in it is greyed (plan 23 · Z19)
+        if (battle.StyleArmed != PokemonPlatinumEngine.Battle.Sim.MoveStyle.None && !battle.CanStyleMove(index)) return null;
         if (!battle.ZArmed) return battle.MaxMoveAt(index)?.DisplayName ?? move.DisplayName;
         var z = battle.ZMoveAt(index);
         if (z == null) return null;

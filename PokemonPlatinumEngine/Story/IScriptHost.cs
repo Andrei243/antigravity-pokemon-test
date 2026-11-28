@@ -101,6 +101,16 @@ public interface IScriptHost
     /// <summary>How many Pokémon the player has caught from the field with a thrown ball (plan 23 · Z18, <c>FIELD_CAUGHT</c>: Hisui's entry trial counts them).</summary>
     int FieldCaught => 0;
 
+    /// <summary>The Survey Corps' rank in Hisui, 1 to 10, read from the Pokédex's research (plan 23 · Z19, <c>HISUI_RANK</c>: <see cref="Models.HisuiRank"/>).</summary>
+    int HisuiRank => 1;
+
+    /// <summary>
+    /// Begins a frenzied Noble's fight with the Noble of <paramref name="species"/> standing in the place (plan 23 · Z19,
+    /// <c>noble "Kleavor"</c>): the engine plays it in the field once the script has ended, and its end runs the place's
+    /// <c>Calmed</c> or <c>DrivenBack</c>. False where no such Noble stands here; a host with no field notes it.
+    /// </summary>
+    bool Noble(string species) => false;
+
     /// <summary>
     /// The player's Pokédex, which the charms a designer hands over are read from (plan 40 · GE5, <c>charm due</c>,
     /// <see cref="Charms.Due"/>); null for a host that has none, where nothing is due.

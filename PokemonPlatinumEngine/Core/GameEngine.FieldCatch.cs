@@ -78,6 +78,8 @@ public partial class GameEngine
     /// </summary>
     private bool ThrowFromTheField()
     {
+        // While a Noble's fight is on the key is its balm's (plan 23 · Z19)
+        if (noble != null) return true;
         if (!FieldCatchHere || flow.Player.IsMoving || fieldThrow != null) return false;
         if (WildAhead() is not { } ahead)
         {
@@ -160,7 +162,7 @@ public partial class GameEngine
     /// <summary>What the hand holds, drawn over the field where a ball may be thrown from it and nothing else has the field.</summary>
     private void DrawFieldHand()
     {
-        if (!FieldCatchHere || ScriptRunning || flow.StartMenu.IsActive || fieldThrow != null) return;
+        if (!FieldCatchHere || ScriptRunning || flow.StartMenu.IsActive || fieldThrow != null || noble != null) return;
         string hint = Text.Of("fieldCatch.handTurn");
         if (HoldsPokemon) PokemonPlatinumEngine.UI.ModernUi.FieldHand(VirtualWidth, VirtualHeight, LeadToSend()!.DisplayName, hint, pokemon: true);
         else if (BallInHand() is { } ball)

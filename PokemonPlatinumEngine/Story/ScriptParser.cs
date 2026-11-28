@@ -29,6 +29,8 @@ public static class ScriptParser
         "CAUGHT",
         // How many Pokémon were caught from the field (plan 23 · Z18)
         "FIELD_CAUGHT",
+        // The Survey Corps' rank in Hisui (plan 23 · Z19)
+        "HISUI_RANK",
         // How many Pokédexes' diplomas the player holds (plan 40 · GE4)
         "DIPLOMAS",
         "FAINTED", "LEAD_SPECIES", "SECOND_SPECIES",
@@ -1295,6 +1297,11 @@ public static class ScriptParser
             // The film desk (plan 43 · LF10): `film` opens it and waits; RESULT the films kept
             case "film":
                 return new Instruction { Op = Op.Film, Line = line };
+
+            // A frenzied Noble's fight (plan 23 · Z19): `noble "Kleavor"` begins it with the Noble of that species standing
+            // in the place; the script ends there, and the fight's end runs the place's Calmed or DrivenBack
+            case "noble":
+                return new Instruction { Op = Op.Noble, Line = line, Name = r.Text("a Noble's species") };
 
             // The travelling folk (plan 43 · LF9): `folk here "cabin"` (who sits in the café this week, RESULT 1 to 5 or 0),
             // and what each of the five does: `folk sing`, `folk tell`, `folk swap`, `folk chat`, `folk teach`

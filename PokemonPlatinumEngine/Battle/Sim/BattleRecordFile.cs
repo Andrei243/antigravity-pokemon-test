@@ -252,6 +252,7 @@ public sealed class BattleRecordFile
                 CatchCeiling = conditions.CatchCeiling > 0 ? conditions.CatchCeiling : null,
                 Surprised = conditions.Surprised,
                 InTheAir = conditions.InTheAir,
+                Styles = conditions.Styles,
                 TotemAura = conditions.TotemAura,
                 // The only species a battle asks about having caught is the wild one's (the Repeat Ball)
                 Caught = setup.WildPokemon.Select(p => p.Species).Distinct().Where(conditions.HasCaught).Select(s => s.DexNumber).ToList(),
@@ -284,7 +285,7 @@ public sealed class BattleRecordFile
     /// <summary>The record the rules replay: the seed and the answers, with the two flags a record keeps.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public BattleRecord Record => new(Seed, Answers.Select(turn => (IReadOnlyList<BattleChoice>)turn.Select(c => c.ToChoice()).ToList()).ToList(),
-        Conditions.Inverse, OffersSwitch, Difficulty, RunLevelCap, CrossedExp: CrossedExp, NoLaterMechanics: NoLaterMechanics, FriendPartner: FriendPartner == true, InTheAir: Conditions.InTheAir, Reclaimer: Reclaimer);
+        Conditions.Inverse, OffersSwitch, Difficulty, RunLevelCap, CrossedExp: CrossedExp, NoLaterMechanics: NoLaterMechanics, FriendPartner: FriendPartner == true, InTheAir: Conditions.InTheAir, Reclaimer: Reclaimer, Styles: Conditions.Styles);
 
     /// <summary>Whom the battle was against: the first trainer's class and name, or the first wild Pokémon's species.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
@@ -333,6 +334,7 @@ public sealed class BattleRecordFile
                 CatchCeiling = Conditions.CatchCeiling ?? 0,
                 Surprised = Conditions.Surprised,
                 InTheAir = Conditions.InTheAir,
+                Styles = Conditions.Styles,
                 TotemAura = Conditions.TotemAura,
                 CaughtSpecies = Conditions.CaughtSpecies,
                 CatchingCharm = Conditions.CatchingCharm,
@@ -607,6 +609,10 @@ public sealed class RecordedConditions
     /// <summary>A sky battle (plan 14 · B2): who may take part and which moves may be used. A file without it was fought on the ground.</summary>
     public bool InTheAir { get; set; }
 
+    /// <summary>A battle of Hisui's (plan 23 · Z19): the battle styles were offered. A file without it offered none.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Styles { get; set; }
+
     /// <summary>A trial's totem battle (plan 23 · Z6): the aura the totem took. A file without it was no totem's.</summary>
     public TotemAura? TotemAura { get; set; }
 
@@ -649,6 +655,10 @@ public sealed class RecordedChoice
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public string? Mask { get; set; }
 
+    /// <summary>The style the move was used in (plan 23 · Z19); none in every other answer.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public MoveStyle Style { get; set; }
+
     /// <summary>A rotation battle's turn of the turntable with the move (plan 14 · B7); 0 in every other answer.</summary>
     public int Rotation { get; set; }
 
@@ -669,6 +679,7 @@ public sealed class RecordedChoice
         Terastallize = c.Terastallize,
         Tale = c.Tale,
         Mask = c.Mask,
+        Style = c.Style,
         Rotation = c.Rotation
     };
 
@@ -685,6 +696,7 @@ public sealed class RecordedChoice
         Terastallize = Terastallize,
         Tale = Tale,
         Mask = Mask,
+        Style = Style,
         Rotation = Rotation
     };
 }

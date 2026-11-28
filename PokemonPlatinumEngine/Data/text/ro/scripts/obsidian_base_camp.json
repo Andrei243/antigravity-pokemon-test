@@ -185,6 +185,38 @@
       "text": [
         "Paznicii de la poarta din față te vor duce acum la Mirelands Camp, iar paznicii celor două tabere te pot purta de la una la alta."
       ]
+    },
+    {
+      "en": [
+        "{player}! Your research has the whole of Galaxy Hall talking. The Commander has raised your rank!"
+      ],
+      "text": [
+        "{player}! Toată Galaxy Hall vorbește despre cercetarea ta. Comandantul ți-a ridicat rangul!"
+      ]
+    },
+    {
+      "en": [
+        "And so I have a harder errand for you. In the Grandtree Arena, north-west of here, lives a Noble: Kleavor, a Pokémon the clans hold sacred."
+      ],
+      "text": [
+        "Așa că am pentru tine o însărcinare mai grea. În Grandtree Arena, la nord-vest de aici, trăiește un Nobil: Kleavor, un Pokémon pe care clanurile îl țin drept sfânt."
+      ]
+    },
+    {
+      "en": [
+        "Since the light split the sky it has been in a terrible frenzy. Its warden asks for the Survey Corps' help, and I can think of no one better."
+      ],
+      "text": [
+        "De când lumina a despicat cerul, e cuprins de o furie cumplită. Paznica lui cere ajutorul Survey Corps, și nu știu pe nimeni mai potrivit."
+      ]
+    },
+    {
+      "en": [
+        "Every Pokémon you meet, catch and battle fills the Pokédex's research. Fill enough and the Commander will raise your rank!"
+      ],
+      "text": [
+        "Fiecare Pokémon pe care îl întâlnești, îl prinzi sau îl înfrunți completează cercetarea din Pokédex. Completează destul și Comandantul îți va ridica rangul!"
+      ]
     }
   ],
   "Partner": [

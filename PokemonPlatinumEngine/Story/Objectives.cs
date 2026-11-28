@@ -347,7 +347,10 @@ public static class Objectives
         // Camp reached through the front gate
         (909, "hisuiMirelandsWord", s => s.Has("FLAG_HISUI_MIRELANDS_OPEN"), true),
         (910, "hisuiMirelands", s => s.Has("FLAG_HISUI_CAMP_CRIMSON"), true),
-        // Styles, research and the Nobles are Z19's
+        // Plan 23 · Z19: the research rank raised to 2 and the professor's word of the Noble Kleavor, then Kleavor calmed in the
+        // Grandtree Arena
+        (911, "hisuiKleavorWord", s => s.Has("FLAG_HISUI_KLEAVOR_WORD"), true),
+        (912, "hisuiKleavor", s => s.Has("FLAG_HISUI_KLEAVOR_CALMED"), true),
         (999, "hisuiExplore", null, false));
 
     // Galar (plan 33 · GL1): the first chapter, Postwick to the train at Wedgehurst Station, by VAR_GALAR_STORY

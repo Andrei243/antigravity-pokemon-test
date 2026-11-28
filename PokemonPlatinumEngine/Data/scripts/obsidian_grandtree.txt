@@ -1,0 +1,58 @@
+# The Grandtree Arena in the Obsidian Fieldlands, Hisui (plan 23 · Z19). The lines are our own, on Legends: Arceus's beat
+# of the frenzied Noble as it is publicly described (docs/mechanics/rulings.md, "The Nobles"): no script of the original is
+# read. The professor gives word of the Noble at the Fieldlands Camp once the Survey Corps' rank is 2
+# (FLAG_HISUI_KLEAVOR_WORD, obsidian_base_camp.txt); the warden then lets the player try to calm it. The fight is the
+# field's own (Overworld/NobleFight.cs, begun by `noble`), and its end runs Calmed or DrivenBack here, which the engine
+# starts (NobleFight.CalmedScript, DrivenBackScript). FLAG_HISUI_KLEAVOR_CALMED hides Kleavor for good (its hiddenBy).
+#
+# The people: kleavor (until calmed) and warden, always.
+
+
+# The Noble itself, in its frenzy
+script Kleavor
+  cry own
+  say "Kleavor stamps and scrapes its great stone axes. Its eyes burn with a golden light!"
+  end
+
+
+# The warden: turns away whoever the Survey Corps hasn't sent, and lets the player try once the professor has given word
+script Warden
+  speaker "Warden Ilka"
+  if flag FLAG_HISUI_KLEAVOR_CALMED goto After
+  if not flag FLAG_HISUI_KLEAVOR_WORD goto Away
+  say "Lord Kleavor has been in a frenzy since the light split the sky. It cuts down anyone who comes near."
+  ask "The Survey Corps says you can calm it. Will you try?"
+  if no goto NotYet
+  say "Then take these balms, made from the berries it loves. Throw them at it with {key:letsgo}, and keep out of its way when it charges!"
+  say "Strike it with balms enough and it will reel. Then send out a Pokémon to battle it, and its frenzy will ebb all the faster."
+  noble "Kleavor"
+  end
+label NotYet
+  say "No shame in that. Come back when you're ready."
+  end
+label Away
+  say "Stand back! Lord Kleavor is in a frenzy. No one goes near it without the Survey Corps' word."
+  end
+label After
+  say "Lord Kleavor sleeps under the great tree now, calm as I've ever seen it. The Fieldlands owe you a great deal."
+  end
+
+
+# Calmed: the fight's end, started by the engine
+script Calmed
+  cry "Kleavor"
+  say "The golden light fades from Kleavor's eyes. It lowers its axes and lets out a long, slow breath."
+  speaker "Warden Ilka"
+  say "It's calm... Lord Kleavor is itself again! I never thought I'd see it with my own eyes."
+  say "It shed this shard when the frenzy left it. A black stone like that turns a Scyther into one of its kind, so the old stories say. Take it."
+  give "Black Augurite"
+  setflag FLAG_HISUI_KLEAVOR_CALMED
+  objective hisuiExplore
+  end
+
+
+# Driven back, or out of balms: the fight's end, started by the engine
+script DrivenBack
+  speaker "Warden Ilka"
+  say "You're hurt! Its frenzy is too much for now. Rest a while, and come back to me when you want to try again."
+  end

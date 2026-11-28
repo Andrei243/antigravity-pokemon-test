@@ -186,6 +186,8 @@ public sealed partial class BattleCore
         if (act.Choice.ZMove && !goesOn) BecomeZMove(use, target);
         // A Dynamaxed Pokémon's move becomes its Max Move (plan 06 · R22)
         else if (v.Dynamaxed && !goesOn) BecomeMaxMove(use, target);
+        // A move chosen in a style is used in it, now that it is paid for (plan 23 · Z19)
+        else if (act.Choice.Style != MoveStyle.None && !goesOn) UseInStyle(use, act);
         failedNow = false;
         exits.Clear();
         bool wentOn = Perform(use, goesOn);

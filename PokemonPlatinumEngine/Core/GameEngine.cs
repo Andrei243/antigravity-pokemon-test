@@ -779,6 +779,8 @@ public partial class GameEngine
         ForgetTheLetsGo();
         // nor a ball of one in the air (plan 23 · Z18)
         ForgetTheThrow();
+        // nor a Noble's fight (plan 23 · Z19)
+        ForgetTheNoble();
         // As in Platinum, the adventure begins with an empty bag and no Pokémon: the first comes from the
         // professor's briefcase on Route 201 (plan 02 · S4). A region whose story isn't written yet (Kanto) still
         // starts as every game did before: a Pokémon, its first starter, and a few items (plan 18 · W1: by the record's HasStory).
@@ -1260,7 +1262,7 @@ public partial class GameEngine
     /// (no script, fade, trainer walking up, rod, trap, puzzle or ride on a panel).
     /// </summary>
     private bool CanSaveNow => gameStarted && flow.State == GameState.Overworld && !flow.Runner.IsRunning && !flow.Arrived
-        && flow.TrainerApproach == null && flow.Fishing == null && flow.Trap == null && panelRide == null && !PuzzleHoldsField;
+        && flow.TrainerApproach == null && flow.Fishing == null && flow.Trap == null && panelRide == null && !PuzzleHoldsField && noble == null;
 
     /// <summary>Whether a warp panel has the player now, spinning before or after its carry (the playthrough bot waits it out).</summary>
     internal bool RidingAPanel => panelRide != null;
@@ -2199,6 +2201,8 @@ public partial class GameEngine
         KeepTheLeadAlong(fieldDt);
         // A ball thrown from the field has the field until it has been seen to its end (plan 23 · Z18)
         if (KeepTheThrow(dt)) return;
+        // A frenzied Noble's fight goes on round the player (plan 23 · Z19)
+        if (KeepTheNoble(fieldDt)) return;
         // Wild Pokémon in sight, with the options' WILD POKéMON row at VISIBLE (plan 10 · F5)
         if (KeepWildInSight(fieldDt)) return;
         KeepTheStroll(dt);
@@ -3713,6 +3717,8 @@ public partial class GameEngine
                 DrawBugContestCount();
                 // What is in hand where a ball may be thrown from the field (plan 23 · Z18, second part)
                 if (shown == GameState.Overworld) DrawFieldHand();
+                // A Noble's frenzy gauge (plan 23 · Z19)
+                if (shown == GameState.Overworld) DrawNobleGauge();
                 DrawParkCount();
                 DrawBattlePoints();
                 DrawCastlePoints();

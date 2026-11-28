@@ -37,6 +37,8 @@ public sealed partial class BattleCore
         if (hold == "PriorityDown") act.Lags = true;
         // Quick Draw and Mycelium Might (plan 06 · R27)
         AbilitiesInTheOrder(act);
+        // A battle style (plan 23 · Z19)
+        StyleInTheOrder(act);
     }
 
     /// <summary>

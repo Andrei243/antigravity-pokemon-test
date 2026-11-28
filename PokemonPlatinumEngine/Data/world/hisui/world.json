@@ -26,6 +26,8 @@
     "obsidian_fieldlands",
     "obsidian_base_camp",
     "crimson_mirelands",
-    "crimson_base_camp"
+    "crimson_base_camp",
+    // The Grandtree Arena (plan 23 · Z19), the Noble Kleavor's clearing in the Fieldlands
+    "obsidian_grandtree"
   ]
 }

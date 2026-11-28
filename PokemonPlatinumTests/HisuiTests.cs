@@ -26,7 +26,7 @@ public class HisuiTests
     private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
     private static Map MapNamed(string name) => BuiltMaps.Value.TryGetValue(name, out var map) ? map : Rooms.Value(name);
 
-    private static readonly string[] Areas = { "jubilife_village", "prelude_beach", "obsidian_fieldlands", "obsidian_base_camp", "crimson_mirelands", "crimson_base_camp" };
+    private static readonly string[] Areas = { "jubilife_village", "prelude_beach", "obsidian_fieldlands", "obsidian_base_camp", "crimson_mirelands", "crimson_base_camp", "obsidian_grandtree" };
 
     [Fact]
     public void HisuiIsASideRegionBuiltWithItsFileAStartAndMapsOfItsOwn()
@@ -288,6 +288,27 @@ public class HisuiTests
         warden.Answers.Enqueue(0);
         Run(library, warden, "crimson_base_camp", "Warden");
         Assert.Equal("JubilifeVillage", warden.Map.Name);
+        // Plan 23 · Z19: the professor's word of the Noble Kleavor waits for the Survey Corps' rank 2, read from the research
+        var professor = new HeadlessScriptHost(story, party, bag) { Map = fieldlands, Region = RegionDatabase.Hisui, HisuiRank = 1 };
+        Run(library, professor, "obsidian_base_camp", "Laventon");
+        Assert.False(story.Has("FLAG_HISUI_KLEAVOR_WORD"));
+        professor.HisuiRank = 2;
+        Run(library, professor, "obsidian_base_camp", "Laventon");
+        Assert.True(story.Has("FLAG_HISUI_KLEAVOR_WORD"));
+        Assert.Equal("hisuiKleavor", Next());
+        // Kleavor's warden lets the player try, the fight is begun, and its calmed end gives the Black Augurite and hides it
+        Assert.Equal("obsidian_grandtree", fieldlands.AreaAt(18, 6)?.Key);
+        Assert.Contains(fieldlands.NPCs, n => n.Species == "Kleavor");
+        var arena = new HeadlessScriptHost(story, party, bag) { Map = fieldlands, Region = RegionDatabase.Hisui };
+        arena.Answers.Enqueue(0);
+        Run(library, arena, "obsidian_grandtree", "Warden");
+        Assert.Equal(new[] { "Kleavor" }, arena.NobleFights);
+        Run(library, arena, "obsidian_grandtree", "DrivenBack");
+        Assert.False(story.Has("FLAG_HISUI_KLEAVOR_CALMED"));
+        Run(library, arena, "obsidian_grandtree", "Calmed");
+        Assert.True(story.Has("FLAG_HISUI_KLEAVOR_CALMED"));
+        Assert.Equal(1, bag.GetQuantity(ItemDatabase.Get("Black Augurite")!));
+        Assert.Equal("hisuiExplore", Next());
     }
 
     [Fact]

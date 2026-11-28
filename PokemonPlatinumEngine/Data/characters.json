@@ -481,6 +481,9 @@
     "akari": { "hairColor": "#2e2a36", "hair": "Ponytail", "hat": "Headband", "hatColor": "#d8343c", "hatBand": "#d8343c", "top": "#2a3460", "accent": "#d8343c", "bottom": "#2a2a36", "shoes": "#3a2a22", "eyes": "#3a3a5a", "skirt": true, "lashes": true, "blush": true },
     "rei": { "hairColor": "#2e2a36", "hat": "Cap", "hatColor": "#2a3460", "hatBand": "#d8343c", "top": "#2a3460", "accent": "#d8343c", "bottom": "#2a2a36", "shoes": "#3a2a22", "eyes": "#3a3a5a", "blush": true },
     "galaxy_member": { "hairColor": "#3a2e28", "hat": "Cap", "hatColor": "#2a3460", "hatBand": "#f2f2ee", "top": "#2a3460", "accent": "#d8343c", "bottom": "#2a2a36", "shoes": "#2a2420", "eyes": "#3a2a24", "build": "Adult" },
+    // Plan 23 · Z19: a Noble's warden of our own, who keeps the Grandtree Arena: a long moss-green coat, a wide hat of
+    // woven straw with a gold band, her hair in a long braid
+    "warden": { "hairColor": "#2e2420", "hair": "Braids", "hat": "WideHat", "hatColor": "#b89a5a", "hatBand": "#d8a83a", "top": "#4a6a3a", "accent": "#d8a83a", "bottom": "#3a3026", "shoes": "#2a2420", "eyes": "#2a2a24", "coat": true, "lashes": true, "build": "Adult", "height": 1.04 },
     // Plan 41 · EG1: the hub's own people. The harbourmaster in a navy greatcoat with brass and a peaked cap; the facility
     // guide in a teal jacket over a white shirt, a satchel of timetables
     "hub_harbourmaster": { "hairColor": "#8a8a90", "hair": "Swept", "hat": "Cap", "hatColor": "#283454", "hatBand": "#e0b84a", "top": "#283454", "accent": "#e0b84a", "bottom": "#283454", "shoes": "#2a2420", "eyes": "#3a3a4a", "coat": true, "beard": true, "build": "Adult", "height": 1.06 },

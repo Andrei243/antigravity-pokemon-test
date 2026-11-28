@@ -59,6 +59,7 @@ label Passed
   end
 label Member
   if not flag FLAG_HISUI_MIRELANDS_OPEN goto Mirelands
+  if not flag FLAG_HISUI_KLEAVOR_WORD goto Kleavor
   say "Every Pokémon you catch is a page of the Pokédex written. The Fieldlands have plenty more to show us!"
   end
 label Early
@@ -71,6 +72,21 @@ label Mirelands
   say "The guards at the front gate will see you through to the Mirelands Camp now, and the wardens of the two camps can take you from one to the other."
   setflag FLAG_HISUI_MIRELANDS_OPEN
   objective hisuiMirelands
+  end
+# Plan 23 · Z19: the word of the Noble Kleavor, once the Pokédex's research has raised the Survey Corps' rank to 2
+# (HISUI_RANK, Models/HisuiRank.cs); until then the professor sends the player out to research
+label Kleavor
+  if var HISUI_RANK < 2 goto Rank
+  scene "The Noble's frenzy"
+  say "{player}! Your research has the whole of Galaxy Hall talking. The Commander has raised your rank!"
+  say "And so I have a harder errand for you. In the Grandtree Arena, north-west of here, lives a Noble: Kleavor, a Pokémon the clans hold sacred."
+  say "Since the light split the sky it has been in a terrible frenzy. Its warden asks for the Survey Corps' help, and I can think of no one better."
+  setflag FLAG_HISUI_KLEAVOR_WORD
+  objective hisuiKleavor
+  endscene
+  end
+label Rank
+  say "Every Pokémon you meet, catch and battle fills the Pokédex's research. Fill enough and the Commander will raise your rank!"
   end
 
 
