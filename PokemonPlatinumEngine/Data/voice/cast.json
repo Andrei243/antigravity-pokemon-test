@@ -10967,6 +10967,10 @@
       "note": "first spoken at PoniGauntlet_BattleTree.txt(122)",
       "provisional": true
     },
+    "survey_corps_scout": {
+      "note": "first spoken at crimson_base_camp.txt(16)",
+      "provisional": true
+    },
     "tabitha": {
       "note": "first spoken at mossdeep_city_space_center_2f.txt(83)",
       "provisional": true
@@ -12169,6 +12173,7 @@
     "Sunny": "sunny",
     "Surf Captain": "surf_captain",
     "Surfer": "surfer",
+    "Survey Corps Scout": "survey_corps_scout",
     "Tabitha": "tabitha",
     "Tate": "tate",
     "Tate & Liza": "tate_liza",

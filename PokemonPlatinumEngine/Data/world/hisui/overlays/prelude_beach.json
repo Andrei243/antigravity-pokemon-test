@@ -5,7 +5,7 @@
   // player bringing them back, and the partner chosen of the three. The stone the player wakes beside is the way back to
   // their own time (read at 48,76: Stone). The professor and the three are hidden by flags of ours outside their scenes
   "area": "prelude_beach",
-  "bgmTrack": "sinnoh/sandgem",
+  "bgmTrack": "hisui/jubilife_village",
   "trees": "Pine",
   "architecture": "Hisuian",
   "triggers": [

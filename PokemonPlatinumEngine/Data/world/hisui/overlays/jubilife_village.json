@@ -5,10 +5,10 @@
   // the keeper's script opens them), the training grounds, the front gate north to the Obsidian Fieldlands (shut by its
   // guards until plan 23 · Z18's entry trial) and the south gate down to Prelude Beach. The first chapter's scene here
   // (jubilife_village.txt): Professor Laventon at the south gate as the player first comes up from the beach. The
-  // craftworks, the clothier and the photography studio are shut until a later session builds their rooms. Hisui has no
-  // songs of its own yet: Sinnoh's Jubilife City stands in, the same ground a long time before
+  // craftworks, the clothier and the photography studio are shut until a later session builds their rooms. Its song is
+  // Hisui's own (Data/music/hisui, plan 23 · Z18), as Prelude Beach's is
   "area": "jubilife_village",
-  "bgmTrack": "sinnoh/jubilife",
+  "bgmTrack": "hisui/jubilife_village",
   "trees": "Pine",
   "architecture": "Hisuian",
   "doors": [

@@ -441,6 +441,14 @@ public partial class GameEngine
         public bool ThrowFromTheField() => game.ThrowFromTheField();
         /// <summary>The ball the next throw would take (plan 23 · Z18), or null with none.</summary>
         public ItemData? BallInHand() => game.BallInHand();
+        /// <summary>The shoulders turning what is in hand a step (plan 23 · Z18, second part), as the field reads them.</summary>
+        public bool TurnTheHand(int step) => game.TurnTheHand(step);
+        /// <summary>Whether the hand holds the team's first Pokémon, to be sent at a wild one, rather than a ball (plan 23 · Z18, second part).</summary>
+        public bool HoldsPokemon => game.HoldsPokemon;
+        /// <summary>What the hand may hold, in turn: the balls by name, then null for the team's first Pokémon (plan 23 · Z18, second part).</summary>
+        public IReadOnlyList<string?> HandChoices() => game.HandChoices();
+        /// <summary>The wild Pokémon in sight the next throw is aimed at and how far off (plan 23 · Z18, second part), or null.</summary>
+        public (FieldPokemon.Wild Wild, int Distance)? WildAhead() => game.WildAhead();
         /// <summary>The ball last thrown, which the next throw takes while any is left (plan 23 · Z18): a tool puts a ball in hand by naming it.</summary>
         public string? LastFieldBallName { get => game.lastFieldBall; set => game.lastFieldBall = value; }
         /// <summary>The throw playing now (plan 23 · Z18), or null.</summary>

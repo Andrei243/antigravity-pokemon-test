@@ -21,6 +21,13 @@ public sealed class Layout
 
     public List<Piece> Pieces { get; set; } = new();
 
+    /// <summary>
+    /// Where the overworld's north-west chunk is shown on the region's map, <c>"x,y"</c>, where other maps lie north or west
+    /// of it on one grid (plan 23 · Z18: Hisui's Obsidian Fieldlands north of Jubilife Village, as the Town Map's
+    /// <c>islands</c> lays it); empty for 0,0.
+    /// </summary>
+    public string Island { get; set; } = "";
+
     /// <summary>Maps of their own beside the overworld (plan 23 · Z3: a cave), each drawn on a grid of its own and written as its own matrix.</summary>
     public List<MapDrawing> Maps { get; set; } = new();
 
@@ -110,6 +117,8 @@ public static class Drawing
         ['>'] = new('~', false, TileBehavior.CurrentEast),
         ['A'] = new('~', false, TileBehavior.CurrentNorth),
         ['V'] = new('~', false, TileBehavior.CurrentSouth),
+        // Plan 23 · Z18, Hisui's Crimson Mirelands: marsh mud, walked at a walk and fought over as the Great Marsh is
+        ['q'] = new('m', false, TileBehavior.Mud),
     };
 
     /// <summary>What fills a drawn chunk where no drawing reaches: the woods every place is cut out of.</summary>
@@ -144,12 +153,16 @@ public static class Drawing
             extra.Add(mx);
         }
         var islands = new Dictionary<int, (int X, int Y)>();
-        foreach (var m in layout.Maps.Where(m => m.Island.Length > 0))
-        {
-            var parts = m.Island.Split(',');
-            islands[m.Matrix] = (int.Parse(parts[0], System.Globalization.CultureInfo.InvariantCulture), int.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture));
-        }
+        // The overworld laid elsewhere than 0,0 (plan 23 · Z18: Hisui's village south of the Fieldlands), as matrix 0
+        if (layout.Island.Length > 0) islands[0] = ParseCell(layout.Island);
+        foreach (var m in layout.Maps.Where(m => m.Island.Length > 0)) islands[m.Matrix] = ParseCell(m.Island);
         return new DrawnWorld(matrix, chunks, extra, layout.Maps.Where(m => m.Cell.Length > 0).ToDictionary(m => m.Area, m => m.Cell), islands);
+    }
+
+    private static (int X, int Y) ParseCell(string text)
+    {
+        var parts = text.Split(',');
+        return (int.Parse(parts[0], System.Globalization.CultureInfo.InvariantCulture), int.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture));
     }
 
     private static (WorldMatrixFile Matrix, List<WorldChunkFile> Chunks) BuildMatrix(int matrixId, int layoutWidth, int layoutHeight, IReadOnlyList<(Piece Piece, string[] Rows)> drawings,
@@ -240,7 +253,8 @@ public static class Drawing
     public static WorldHabitatsFile Habitats(DrawnWorld world, IEnumerable<WorldAreaFile> areas)
     {
         // The overworld at 0,0 and each island at its own cell (plan 23, wave 91: Alola's islands on one grid)
-        var grids = new List<(WorldMatrixFile Matrix, int X, int Y)> { (world.Matrix, 0, 0) };
+        (int X, int Y) home = world.Islands != null && world.Islands.TryGetValue(0, out var laid) ? laid : (0, 0);
+        var grids = new List<(WorldMatrixFile Matrix, int X, int Y)> { (world.Matrix, home.X, home.Y) };
         if (world.Islands != null && world.Maps != null)
             foreach (var m in world.Maps)
                 if (world.Islands.TryGetValue(m.Id, out var at)) grids.Add((m, at.X, at.Y));

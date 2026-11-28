@@ -206,4 +206,136 @@ public class FieldCatchTests
             Ruleset.Use(RulesPreset.Platinum);
         }
     }
+
+    [Fact]
+    public void AThrowIsAimedStraightAheadFirstAndOtherwiseOffTheLineWithinTheCone()
+    {
+        static bool Open(int x, int y, int tx, int ty) => true;
+        // Facing north from 10,10: one straight ahead at five tiles wins over a nearer one off the line
+        var places = new List<(int, int)> { (11, 8), (10, 5) };
+        Assert.Equal((1, 5), FieldCatch.Aim(Direction.Up, 10, 10, places, Open));
+        // With none straight ahead the nearest off the line is aimed at, its distance as the crow flies
+        Assert.Equal((0, 2), FieldCatch.Aim(Direction.Up, 10, 10, new List<(int, int)> { (11, 8), (13, 4) }, Open));
+        // Too far to one side (a tile sideways for every two ahead), behind, or beyond the furthest reach: nobody
+        Assert.Null(FieldCatch.Aim(Direction.Up, 10, 10, new List<(int, int)> { (13, 8), (10, 12), (10, -1) }, Open));
+        // A tile between that is shut stops the line, and the next one is aimed at
+        bool Wall(int x, int y, int tx, int ty) => (x, y) != (10, 7);
+        Assert.Equal((1, 4), FieldCatch.Aim(Direction.Up, 10, 10, new List<(int, int)> { (10, 5), (12, 7) }, Wall));
+        // The same field always gives the same aim, west before east at the same distance
+        Assert.Equal((1, 2), FieldCatch.Aim(Direction.Up, 10, 10, new List<(int, int)> { (11, 8), (9, 8) }, Open));
+    }
+
+    [Fact]
+    public void AnOffTheLineThrowLandsOnTheLineToThePokemon()
+    {
+        var engine = new GameEngine(new GameSettings { Muted = true });
+        engine.InitializeHeadless();
+        engine.PeopleStayPut = true;
+        engine.NewGameRegion = RegionDatabase.Hisui;
+        engine.StartNewGame();
+        var game = engine.Drive;
+        try
+        {
+            var map = MapDatabase.Get("ObsidianFieldlands");
+            game.Place(map, 46, 60, Direction.Up);
+            game.Party.Add(new Pokemon(PokemonDatabase.Get("Rowlet")!, 5));
+            game.Bag.AddItem(ItemDatabase.Get("Poké Ball")!, 5);
+            var bidoof = game.StandWild("Bidoof", 3, 47, 57, Direction.Up);
+            var aim = game.WildAhead();
+            Assert.NotNull(aim);
+            Assert.Same(bidoof, aim!.Value.Wild);
+            Assert.Equal(3, aim.Value.Distance);
+            game.FieldRandom = new Random(1);
+            Assert.True(game.ThrowFromTheField());
+            var show = game.FieldThrow!;
+            // The ball comes down on the Pokémon's own tile, a tile east of the thrower's line
+            Assert.InRange(show.To.X, 47f, 48f);
+            Assert.InRange(show.To.Z, 57f, 58.2f);
+        }
+        finally
+        {
+            Ruleset.Use(RulesPreset.Platinum);
+        }
+    }
+
+    [Fact]
+    public void TheShouldersTurnTheHandThroughTheBallsToTheLeadWhichIsSentToBattle()
+    {
+        var engine = new GameEngine(new GameSettings { Muted = true });
+        engine.InitializeHeadless();
+        engine.PeopleStayPut = true;
+        engine.NewGameRegion = RegionDatabase.Hisui;
+        engine.StartNewGame();
+        var game = engine.Drive;
+        try
+        {
+            var map = MapDatabase.Get("ObsidianFieldlands");
+            game.Place(map, 46, 60, Direction.Up);
+            game.Party.Add(new Pokemon(PokemonDatabase.Get("Rowlet")!, 5));
+            game.Bag.AddItem(ItemDatabase.Get("Poké Ball")!, 3);
+            game.Bag.AddItem(ItemDatabase.Get("Feather Ball")!, 2);
+            var choices = game.HandChoices();
+            Assert.Equal(3, choices.Count);
+            Assert.Contains("Poké Ball", choices);
+            Assert.Contains("Feather Ball", choices);
+            Assert.Null(choices[^1]);
+            // A step on from the ball in hand, through the other ball, to the Pokémon and round again
+            string first = game.BallInHand()!.Name;
+            Assert.True(game.TurnTheHand(1));
+            Assert.NotEqual(first, game.BallInHand()!.Name);
+            Assert.True(game.TurnTheHand(1));
+            Assert.True(game.HoldsPokemon);
+            Assert.True(game.TurnTheHand(1));
+            Assert.False(game.HoldsPokemon);
+            Assert.Equal(first, game.BallInHand()!.Name);
+            Assert.True(game.TurnTheHand(-1));
+            Assert.True(game.HoldsPokemon);
+
+            // Too far for the lead: told so, and nothing happens
+            var far = game.StandWild("Bidoof", 3, 46, 53, Direction.Down);
+            Assert.True(game.ThrowFromTheField());
+            Assert.Null(game.Battle);
+            Assert.Null(game.FieldThrow);
+            game.WildInSight.Remove(far, (b, on) => { if (!on) map.NPCs.Remove(b); });
+            // Within reach the two battle, no ball spent
+            var near = game.StandWild("Starly", 3, 46, 57, Direction.Up);
+            Assert.True(game.ThrowFromTheField());
+            for (int f = 0; f < 600 && game.Battle == null; f++)
+            {
+                InputManager.Feed(ActionFrame.None);
+                engine.Update(1f / 60f);
+            }
+            Assert.NotNull(game.Battle);
+            Assert.Equal(near.Pokemon.Personality, game.Battle!.EnemyPokemon.Personality);
+            Assert.Equal(3, game.Bag.GetQuantity(ItemDatabase.Get("Poké Ball")!));
+        }
+        finally
+        {
+            InputManager.Feed(null);
+            Ruleset.Use(RulesPreset.Platinum);
+        }
+    }
+
+    [Fact]
+    public void APokemonOfHisuisIsShownInAStrangeBallOutsideHisuiAndItsOwnBallStays()
+    {
+        var mon = new Pokemon(PokemonDatabase.Get("Bidoof")!, 5) { Ball = "Feather Ball", Region = RegionDatabase.Hisui };
+        Assert.Equal("Feather Ball", StrangeBall.Shown(mon, mon.Ball!, RegionDatabase.Hisui));
+        Assert.Equal(StrangeBall.Name, StrangeBall.Shown(mon, mon.Ball!, RegionDatabase.Sinnoh));
+        // A tool or a test with no game shows every ball as its own
+        Assert.Equal("Feather Ball", StrangeBall.Shown(mon, mon.Ball!, null));
+        var sinnohs = new Pokemon(PokemonDatabase.Get("Bidoof")!, 5) { Ball = "Poké Ball", Region = RegionDatabase.Sinnoh };
+        Assert.Equal("Poké Ball", StrangeBall.Shown(sinnohs, sinnohs.Ball!, RegionDatabase.Sinnoh));
+        string? before = StrangeBall.Here;
+        try
+        {
+            StrangeBall.Here = RegionDatabase.Sinnoh;
+            Assert.Equal(StrangeBall.Name, PokemonPlatinumEngine.Graphics.BattleBall.NameFor(mon));
+            Assert.Equal("Feather Ball", mon.Ball);
+        }
+        finally
+        {
+            StrangeBall.Here = before;
+        }
+    }
 }

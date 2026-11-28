@@ -343,6 +343,10 @@ public static class Objectives
         // 9: three caught from the field and the trial passed)
         (907, "hisuiTrial", AtLeast("VAR_HISUI_STORY", 8), true),
         (908, "hisuiCatch", AtLeast("VAR_HISUI_STORY", 9), true),
+        // Plan 23 · Z18, second part: the professor's word of the Crimson Mirelands at the Fieldlands Camp, and the Mirelands
+        // Camp reached through the front gate
+        (909, "hisuiMirelandsWord", s => s.Has("FLAG_HISUI_MIRELANDS_OPEN"), true),
+        (910, "hisuiMirelands", s => s.Has("FLAG_HISUI_CAMP_CRIMSON"), true),
         // Styles, research and the Nobles are Z19's
         (999, "hisuiExplore", null, false));
 

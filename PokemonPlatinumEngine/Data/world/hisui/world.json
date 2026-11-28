@@ -15,12 +15,17 @@
     { "name": "JubilifeVillage", "matrix": 0, "trees": "Pine" },
     // The Obsidian Fieldlands (plan 23 · Z18), matrix 1, reached by the front gate's guards: the Fieldlands Camp in its
     // south, the open area all round it
-    { "name": "ObsidianFieldlands", "matrix": 1, "trees": "Pine" }
+    { "name": "ObsidianFieldlands", "matrix": 1, "trees": "Pine" },
+    // The Crimson Mirelands (plan 23 · Z18, second part), matrix 2, reached by the gate's guards and the camps' wardens:
+    // the Mirelands Camp in its south, the marsh all round it
+    { "name": "CrimsonMirelands", "matrix": 2, "trees": "Pine" }
   ],
   "areas": [
     "jubilife_village",
     "prelude_beach",
     "obsidian_fieldlands",
-    "obsidian_base_camp"
+    "obsidian_base_camp",
+    "crimson_mirelands",
+    "crimson_base_camp"
   ]
 }

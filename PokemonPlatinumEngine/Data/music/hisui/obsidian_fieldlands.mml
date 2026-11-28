@@ -1,0 +1,35 @@
+# The Obsidian Fieldlands, Hisui: open meadows under a wide sky, the first wilds of the Survey Corps. A bamboo flute's tune
+# on the five notes of A over pizzicato chords, a horn's long notes and a marching drum; at night a flute over a harp.
+# Original composition for this game (plan 23 · Z18).
+title Obsidian Fieldlands
+tempo 120
+meter 4/4
+reverb 0.28
+nighttempo 0.92
+
+track lead bambooflute night=flute vol=0.74 pan=0.05 rev=0.3
+  L o5 e4 a4 b4 >c+4 | <b2 a4 f+4 | a4. b8 a4 e4 | e2. r4 |
+  a4 b4 >c+4 e4 | d2 c+4 <a4 | b4. a8 g+4 e4 | a2. r4 |
+  f+4 a4 >c+4 <b4 | a2 f+4 a4 | >c+4. <b8 a4 >c+4 | <b2. r4 |
+  a4 f+8 a8 b4 >d4 | c+2 <a4 e4 | f+4 e8 f+8 g+4 b4 | a2. r4 |
+
+track horn horn night=clarinet vol=0.42 pan=-0.3 rev=0.35
+  L o4 c+1 | o4 d1 | o4 c+1 | o3 b1 |
+  o4 c+1 | o4 f+1 | o4 e1 | o4 e1 |
+  o4 f+1 | o4 f+1 | o4 e1 | o4 e1 |
+  o4 d1 | o4 c+1 | o3 b1 | o4 c+1 |
+
+track pizz pizzicato night=harp vol=0.45 pan=0.3 rev=0.25
+  L o4 r8 (c+ e a)8 r8 (c+ e a)8 r8 (c+ e a)8 r8 (c+ e a)8 | o4 r8 (d f+ a)8 r8 (d f+ a)8 r8 (d f+ a)8 r8 (d f+ a)8 | o4 r8 (c+ f+ a)8 r8 (c+ f+ a)8 r8 (c+ f+ a)8 r8 (c+ f+ a)8 | o4 r8 (e g+ b)8 r8 (e g+ b)8 r8 (e g+ b)8 r8 (e g+ b)8 |
+  o4 r8 (c+ e a)8 r8 (c+ e a)8 r8 (c+ e a)8 r8 (c+ e a)8 | o4 r8 (d f+ a)8 r8 (d f+ a)8 r8 (d f+ a)8 r8 (d f+ a)8 | o4 r8 (e g+ b)8 r8 (e g+ b)8 r8 (e g+ b)8 r8 (e g+ b)8 | o4 r8 (c+ e a)8 r8 (c+ e a)8 r8 (c+ e a)8 r8 (c+ e a)8 |
+  o4 r8 (c+ f+ a)8 r8 (c+ f+ a)8 r8 (c+ f+ a)8 r8 (c+ f+ a)8 | o4 r8 (d f+ a)8 r8 (d f+ a)8 r8 (d f+ a)8 r8 (d f+ a)8 | o4 r8 (c+ e a)8 r8 (c+ e a)8 r8 (c+ e a)8 r8 (c+ e a)8 | o4 r8 (e g+ b)8 r8 (e g+ b)8 r8 (e g+ b)8 r8 (e g+ b)8 |
+  o4 r8 (d f+ a)8 r8 (d f+ a)8 r8 (d f+ a)8 r8 (d f+ a)8 | o4 r8 (c+ e a)8 r8 (c+ e a)8 r8 (c+ e a)8 r8 (c+ e a)8 | o4 r8 (e g+ b)8 r8 (e g+ b)8 r8 (e g+ b)8 r8 (e g+ b)8 | o4 r8 (c+ e a)8 r8 (c+ e a)8 r8 (c+ e a)8 r8 (c+ e a)8 |
+
+track bass contrabass vol=0.6 rev=0.1
+  L o3 a4 >e4 <a4 >e4 | o3 d4 a4 d4 a4 | o3 f+4 >c+4 <f+4 >c+4 | o3 e4 b4 e4 b4 |
+  o3 a4 >e4 <a4 >e4 | o3 d4 a4 d4 a4 | o3 e4 b4 e4 b4 | o3 a4 >e4 <a4 >e4 |
+  o3 f+4 >c+4 <f+4 >c+4 | o3 d4 a4 d4 a4 | o3 a4 >e4 <a4 >e4 | o3 e4 b4 e4 b4 |
+  o3 d4 a4 d4 a4 | o3 a4 >e4 <a4 >e4 | o3 e4 b4 e4 b4 | o3 a4 >e4 <a4 >e4 |
+
+track drums kit vol=0.42 rev=0.15
+  L [ v96 b4 v56 h8 h8 v80 s4 v56 h8 h8 | ]16

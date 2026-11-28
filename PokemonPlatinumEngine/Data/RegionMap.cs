@@ -215,10 +215,14 @@ public sealed class RegionMap
         if (Bounds.Left > Bounds.Right || Bounds.Top > Bounds.Bottom || !InView(Bounds.Left, Bounds.Top) || !InView(Bounds.Right, Bounds.Bottom))
             throw new InvalidDataException($"The map of {region}: its cursor's bounds lie outside its view.");
         if (!InBounds(Start.X, Start.Y)) throw new InvalidDataException($"The map of {region}: its cursor starts outside its bounds.");
+        // The overworld at 0,0, unless the file lays it elsewhere among the others (plan 23 · Z18: Hisui's village south of
+        // the Obsidian Fieldlands)
         islands[Map] = (0, 0);
         foreach (var (name, text) in file.Islands)
         {
             var cell = ParseCells(text);
+            bool home = name.Equals(Map, StringComparison.Ordinal);
+            if (home && cell.Count == 1) islands.Remove(Map);
             if (cell.Count != 1 || cell[0].X < 0 || cell[0].Y < 0 || cell[0].X >= Columns || cell[0].Y >= Rows || !islands.TryAdd(name, cell[0]))
                 throw new InvalidDataException($"The map of {region}: the island '{name}' is laid at '{text}', which is no one cell of its grid, or twice.");
         }

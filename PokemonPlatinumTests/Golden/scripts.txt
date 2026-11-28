@@ -21062,6 +21062,34 @@ way 0
 way 1, from answer 1
   * wildbattle Volcanion 70 Lost
   + seen couriway_town.Volcanion at the foot of the falls
+=== crimson_base_camp.Keeper
+from Camp Keeper at 55,86 of CrimsonMirelands
+way -
+  Camp Keeper> Sit by the fire and dry off. Nobody leaves the Mirelands without mud to their knees.
+  Camp Keeper> There, rested and dry. Any Pokémon you can't carry, I'll send back to the pastures for you.
+  * fade out
+  * fade in
+  * open Pc
+=== crimson_base_camp.Scout
+from Survey Corps Scout at 50,80 of CrimsonMirelands
+way -
+  Survey Corps Scout> Some of the Pokémon out there are huge, with eyes that glow red. Alphas! Throw from behind, and from as far off as your ball will carry.
+=== crimson_base_camp.Warden
+from Camp Warden at 46,89 of CrimsonMirelands
+way 0
+  Camp Warden> Where to, Survey Corps?
+  ? Where to, Survey Corps? = Jubilife Village
+  * fade out
+  * warp JubilifeVillage 47 11
+  * fade in
+way 2, from answer 1
+  Camp Warden> The mud's deep in places. Keep to the paths if you can.
+  ? Where to, Survey Corps? = Stay here
+way 1, from answer 1
+  ? Where to, Survey Corps? = The Fieldlands Camp
+  * fade out
+  * warp ObsidianFieldlands 47 88
+  * fade in
 === cyllage_city.Neighbour
 from the trigger at 102,358 of Kalos
 way 0

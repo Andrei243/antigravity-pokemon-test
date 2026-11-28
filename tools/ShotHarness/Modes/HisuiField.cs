@@ -161,6 +161,95 @@ partial class Harness
         Console.WriteLine($"warden: now on {game.Map.Name} at {game.Player.GridX},{game.Player.GridY} in {game.Map.AreaAt(game.Player.GridX, game.Player.GridY)?.Key}");
         Shot("wh19_back_at_the_gate");
 
+        // ---- Plan 23 · Z18, second part (whm*: wh20 on are Z19's and Z20's): the professor's word of the Crimson Mirelands
+        At("ObsidianFieldlands", 45, 83, Direction.Up);
+        game.LocationSign.Hide();
+        Frames(10);
+        game.Interact();
+        ReadOn("whm00_laventon_mirelands", 0);
+        Console.WriteLine($"mirelands open: {story.Has("FLAG_HISUI_MIRELANDS_OPEN")}");
+
+        // The gate's guards ask where to; the Mirelands are the second answer
+        At("JubilifeVillage", 47, 11, Direction.Up);
+        game.LocationSign.Hide();
+        Frames(10);
+        game.Interact();
+        for (int i = 0; i < 400 && !engine.Choice.IsOpen; i++)
+        {
+            if (game.Dialogue.IsActive) { game.Dialogue.FinishLine(); Frames(2); }
+            Frames(1);
+        }
+        Frames(8);
+        engine.Choice.Move(1);
+        Frames(4);
+        Shot("whm01_gate_where_to");
+        engine.Choice.Confirm();
+        Frames(2);
+        ReadOn();
+        for (int i = 0; i < 240 && game.Map.Name != "CrimsonMirelands"; i++) Frames(1);
+        Frames(10);
+        Console.WriteLine($"gate: now on {game.Map.Name} at {game.Player.GridX},{game.Player.GridY}");
+        ReadOn("whm02_mirelands_camp_scout", 0);
+        Console.WriteLine($"mirelands camp reached: {story.Has("FLAG_HISUI_CAMP_CRIMSON")}");
+        game.LocationSign.Hide();
+        At("CrimsonMirelands", 48, 80, Direction.Down);
+        Frames(20);
+        Shot("whm03_mirelands_camp");
+        At("ObsidianFieldlands", 48, 80, Direction.Down);
+        game.LocationSign.Hide();
+        Frames(20);
+        Shot("whm03b_fieldlands_camp_dressed");
+
+        // The marsh with its Pokémon in sight: the path north of the camp, the mud flats and the lake
+        foreach (var (name, x, y, facing) in new[] { ("whm04_mirelands_in_sight", 47, 66, Direction.Up), ("whm05_mirelands_mud", 34, 22, Direction.Left), ("whm06_mirelands_lake", 62, 30, Direction.Right) })
+        {
+            ClearSight();
+            At("CrimsonMirelands", x, y, facing);
+            game.LocationSign.Hide();
+            Frames(240);
+            Console.WriteLine($"{name}: {game.WildInSight.All.Count} in sight: {string.Join(", ", game.WildInSight.All.Select(w => $"{w.Pokemon.Species.Name} {w.Pokemon.Level} at {w.Body.GridX},{w.Body.GridY}"))}");
+            Shot(name);
+        }
+
+        // ---- The hand: a Feather Ball, then the team's first Pokémon
+        ClearSight();
+        At("CrimsonMirelands", 47, 66, Direction.Up);
+        game.LocationSign.Hide();
+        game.LastFieldBallName = "Feather Ball";
+        Frames(10);
+        Console.WriteLine($"hand: {string.Join(", ", game.HandChoices().Select(c => c ?? "(the lead)"))}; in hand {game.BallInHand()?.Name}");
+        Shot("whm07_hand_feather_ball");
+
+        // ---- A throw off the straight line: a Croagunk a tile east of the line, three ahead
+        var croagunk = game.StandWild("Croagunk", 13, 48, 63, Direction.Up);
+        Frames(20);
+        var aim = game.WildAhead();
+        Console.WriteLine($"aim: {aim?.Wild.Pokemon.Species.Name ?? "-"} at {aim?.Distance}");
+        SeedFor(croagunk.Pokemon, "Feather Ball", aim?.Distance ?? 3, true, false, r => r.End == FieldThrowEnd.Caught && r.Shakes == 4);
+        ThrowAndWatch("whm08_throw_off_the_line", null, "whm09_throw_off_the_line_held");
+
+        // ---- The lead sent at a Hippopotas to battle it
+        ClearSight();
+        while (!game.HoldsPokemon && game.TurnTheHand(1)) { }
+        Frames(10);
+        Shot("whm10_hand_pokemon");
+        game.StandWild("Hippopotas", 13, 47, 63, Direction.Down);
+        Frames(10);
+        game.ThrowFromTheField();
+        for (int i = 0; i < 600 && game.State != GameState.Battle; i++) Frames(1);
+        Skip(3);
+        Console.WriteLine($"sent: state {game.State}, foe {game.Battle?.EnemyPokemon.Species.Name ?? "-"}");
+        Shot("whm11_sent_to_battle");
+        game.Battle = null;
+        game.State = GameState.Overworld;
+
+        // ---- Hisui's map, with the three on one grid
+        At("CrimsonMirelands", 47, 66, Direction.Up);
+        Frames(10);
+        game.OpenTownMap(TownMapMode.Item);
+        Frames(30);
+        Shot("whm12_town_map");
+
         void ThrowWith(string ball) => game.LastFieldBallName = ball;
     }
 }

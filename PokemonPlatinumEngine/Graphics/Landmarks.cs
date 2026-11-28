@@ -100,6 +100,13 @@ internal static partial class Landmarks
             case PropType.Crates:
                 kit.Sprite(kit.Face("crates", 44, 40, PaintCrates), w / 2f, d / 2f + 8);
                 return true;
+            // Hisui's base camps (plan 23 · Z18): a tent seen from its door, and the fire the camp keeper rests the team by
+            case PropType.CampTent:
+                kit.Sprite(kit.Face("hisui.tent", TentWidth, TentHeight, PaintCampTent), w / 2f, d - 12);
+                return true;
+            case PropType.Campfire:
+                kit.Sprite(kit.Frames("hisui.campfire", 28, 30, MovingFrames, 8f, PaintCampfire), w / 2f, d / 2f + 6);
+                return true;
             case PropType.CoalHeap:
             {
                 int width = Math.Clamp(w - 8, 40, 88);

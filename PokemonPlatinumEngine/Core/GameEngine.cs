@@ -1330,6 +1330,8 @@ public partial class GameEngine
 
     private void UpdateFrame(float dt)
     {
+        // Where the game stands, for the one place a Pokémon of Hisui's is shown in a Strange Ball (plan 23 · Z18, second part)
+        StrangeBall.Here = flow.Map != null ? Here.Id : null;
         // Full screen on F11 or Alt+Enter: the Fullscreen action (plan 12 · Q4), read even while the game waits behind another window
         if (!IsHeadless && !InputManager.CaptureRequested && InputManager.IsActionPressed(GameAction.Fullscreen)) ToggleFullscreen();
         KeepTheReportKey(); // F8: a report of the session (plan 16 · T20)
@@ -2311,6 +2313,14 @@ public partial class GameEngine
             // shows them: only the opening's are made at the start, and a sprite long unshown is let go (plan 03 · D13)
             foreach (var member in flow.Party.Members.Where(p => !p.IsEgg)) PokemonSprites.Request(member.LookName);
             return;
+        }
+
+        // Where a ball may be thrown from the field, the shoulders turn what is in hand: each ball, then the team's first
+        // Pokémon (plan 23 · Z18, second part). They are read before the Pokétch's side buttons, which share them on the pad
+        if (FieldCatchHere && !flow.Player.IsMoving && fieldThrow == null)
+        {
+            if (InputManager.IsActionPressed(GameAction.PageRight) && TurnTheHand(1)) return;
+            if (InputManager.IsActionPressed(GameAction.PageLeft) && TurnTheHand(-1)) return;
         }
 
         // The Pokétch comes out or goes away; its side button changes the app
@@ -3700,6 +3710,8 @@ public partial class GameEngine
                 // A raid on a Team Star base's gate: its count and its clock (plan 34 · PD5)
                 DrawStarRaidCorner();
                 DrawBugContestCount();
+                // What is in hand where a ball may be thrown from the field (plan 23 · Z18, second part)
+                if (shown == GameState.Overworld) DrawFieldHand();
                 DrawParkCount();
                 DrawBattlePoints();
                 DrawCastlePoints();

@@ -1,0 +1,25 @@
+{
+  "key": "crimson_base_camp",
+  "index": 5,
+  "name": "Mirelands Camp",
+  "matrix": 2,
+  "kind": "Outdoors",
+  "sign": "Town",
+  "weather": "Clear",
+  "camera": "",
+  "battleBackground": "",
+  "dayMusic": "CRIMSON_MIRELANDS",
+  "nightMusic": "CRIMSON_MIRELANDS",
+  "bike": false,
+  "running": true,
+  "escapeRope": false,
+  "fly": false,
+  "warps": [],
+  "objects": [
+    { "id": "warden", "looks": "galaxy_member", "movement": "look_east", "x": 46, "z": 89, "facing": 3, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "keeper", "looks": "galaxy_member", "movement": "look_west", "x": 55, "z": 86, "facing": 2, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "scout", "looks": "galaxy_member", "movement": "look_south", "x": 50, "z": 80, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" }
+  ],
+  "signs": [],
+  "triggers": []
+}
