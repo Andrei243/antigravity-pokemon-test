@@ -33,6 +33,8 @@ partial class Harness
             int line = 0;
             for (int i = 0; i < most && (engine.ScriptRunning || game.Dialogue.IsActive || game.State == GameState.Dialogue); i++)
             {
+                // A question is answered with its first answer, yes
+                if (engine.Choice.IsOpen) { Frames(6); engine.Choice.Confirm(); Frames(2); continue; }
                 if (game.Dialogue.IsActive)
                 {
                     game.Dialogue.FinishLine();
@@ -45,11 +47,18 @@ partial class Harness
             }
         }
 
-        // ---- The camp: arriving through the front gate sets the trial
-        At("ObsidianFieldlands", 47, 88, Direction.Up);
-        game.ArriveOnMap();
+        // ---- The front gate's guards see the player through, and arriving at the camp sets the trial
+        At("JubilifeVillage", 47, 11, Direction.Up);
+        game.LocationSign.Hide();
+        Frames(10);
+        game.Interact();
         Frames(4);
-        ReadOn("wh10_camp_trial", 2);
+        Shot("wh09_front_gate");
+        ReadOn();
+        for (int i = 0; i < 240 && game.Map.Name != "ObsidianFieldlands"; i++) Frames(1);
+        Console.WriteLine($"gate: now on {game.Map.Name} at {game.Player.GridX},{game.Player.GridY}");
+        Frames(10);
+        ReadOn("wh10_camp_trial", 4);
         Console.WriteLine($"camp: VAR_HISUI_STORY {story.Var("VAR_HISUI_STORY")}, trial waits for {story.Var("VAR_HISUI_TRIAL_TO")}, Poké Balls {game.Bag.GetQuantity(ItemDatabase.Get("Poké Ball")!)}");
         game.LocationSign.Hide();
         At("ObsidianFieldlands", 48, 80, Direction.Down);
@@ -140,6 +149,17 @@ partial class Harness
         game.Interact();
         ReadOn("wh18_trial_passed", 1);
         Console.WriteLine($"trial: VAR_HISUI_STORY {story.Var("VAR_HISUI_STORY")}, Survey Corps {story.Has("FLAG_HISUI_SURVEY_CORPS")}, Feather Balls {game.Bag.GetQuantity(ItemDatabase.Get("Feather Ball")!)}");
+
+        // ---- The camp's warden takes the player back to the gate
+        At("ObsidianFieldlands", 47, 89, Direction.Left);
+        Frames(10);
+        game.Interact();
+        Frames(4);
+        ReadOn();
+        for (int i = 0; i < 240 && game.Map.AreaAt(game.Player.GridX, game.Player.GridY)?.Key != "jubilife_village"; i++) Frames(1);
+        Frames(20);
+        Console.WriteLine($"warden: now on {game.Map.Name} at {game.Player.GridX},{game.Player.GridY} in {game.Map.AreaAt(game.Player.GridX, game.Player.GridY)?.Key}");
+        Shot("wh19_back_at_the_gate");
 
         void ThrowWith(string ball) => game.LastFieldBallName = ball;
     }

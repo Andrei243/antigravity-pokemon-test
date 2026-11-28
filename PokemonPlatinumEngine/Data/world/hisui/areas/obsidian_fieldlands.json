@@ -12,7 +12,7 @@
   "nightMusic": "OBSIDIAN_FIELDLANDS",
   "bike": false,
   "running": true,
-  "escapeRope": true,
+  "escapeRope": false,
   "fly": false,
   "warps": [],
   "objects": [],

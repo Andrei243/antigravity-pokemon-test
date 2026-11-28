@@ -1,0 +1,45 @@
+{
+  "people": {
+    "laventon": {
+      "name": {
+        "en": [
+          "Prof. Laventon"
+        ],
+        "text": [
+          "Prof. Laventon"
+        ]
+      }
+    },
+    "partner": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      }
+    },
+    "warden": {
+      "name": {
+        "en": [
+          "Camp Warden"
+        ],
+        "text": [
+          "Paznicul taberei"
+        ]
+      }
+    },
+    "keeper": {
+      "name": {
+        "en": [
+          "Camp Keeper"
+        ],
+        "text": [
+          "Îngrijitorul taberei"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

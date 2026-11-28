@@ -5,6 +5,14 @@
 # The people: laventon at the south gate (FLAG_HISUI_HIDE_LAVENTON_VILLAGE, cleared as he leaves the beach).
 
 
+# Coming to the village with the trial waiting: a game saved before plan 23 · Z18 kept the last objective of Z17's
+# chapter (999), which is now the Survey Corps' own; the trial's is put back, and no story version is needed
+script OnEnter
+  if var VAR_HISUI_STORY != 7 end
+  objective hisuiTrial
+  end
+
+
 # Up from Prelude Beach into the village for the first time: the professor goes to report, and sends the player to wait
 script Welcome
   scene "The professor at the south gate"

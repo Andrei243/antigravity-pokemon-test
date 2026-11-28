@@ -152,10 +152,57 @@ public class FieldCatchTests
             Assert.True(game.Pokedex.CaughtCount >= caughtBefore + 1);
             Assert.NotNull(caught.Id);
             Assert.True(game.Statistics.Get(Statistics.FieldCatches) >= 1);
+            // What a battle's catch writes besides (BattleEngine.Show's Caught): the level it was met at, the day, the
+            // research's count, the catch counted, and the stages reset
+            Assert.Equal(caught.Level, caught.MetLevel);
+            Assert.Equal(GameClock.Today.Date, caught.MetDate);
+            Assert.True(game.Statistics.Get(Statistics.Catches) >= 1);
+            Assert.True(BrightPokemon.CountOf(game.Pokedex, caught.Species) >= 1);
             Assert.DoesNotContain(map.NPCs, n => game.WildInSight.Of(n)?.Pokemon == caught);
         }
         finally
         {
+            Ruleset.Use(RulesPreset.Platinum);
+        }
+    }
+
+    [Fact]
+    public void AnAlphaThatBreaksFreeTurnsToFightAndIsMetInTheFieldsOwnWildBattle()
+    {
+        var engine = new GameEngine(new GameSettings { Muted = true });
+        engine.InitializeHeadless();
+        engine.PeopleStayPut = true;
+        engine.NewGameRegion = RegionDatabase.Hisui;
+        engine.StartNewGame();
+        var game = engine.Drive;
+        try
+        {
+            var map = MapDatabase.Get("ObsidianFieldlands");
+            game.Place(map, 46, 60, Direction.Up);
+            game.Party.Add(new Pokemon(PokemonDatabase.Get("Rowlet")!, 5));
+            game.Bag.AddItem(ItemDatabase.Get("Poké Ball")!, 5);
+            var alpha = game.StandWild("Geodude", 15, 46, 57, Direction.Down, alpha: true);
+            Assert.True(alpha.Pokemon.IsAlpha);
+            // A seed under which the ball breaks: an alpha that breaks free always fights
+            int seed = Enumerable.Range(0, 500).First(s => FieldCatch.Throw(alpha.Pokemon, ItemDatabase.Get("Poké Ball")!, 3, false, true, true,
+                new Random(s), new BattleConditions(), Ruleset.Current, game.Party.Members[0]).End == FieldThrowEnd.BrokeFree);
+            game.FieldRandom = new Random(seed);
+            Assert.True(game.ThrowFromTheField());
+            for (int f = 0; f < 600 && game.KeepTheThrow(1f / 60f); f++) { }
+            Assert.Equal(FieldEscape.Fights, game.LastFieldThrow!.Escape);
+            for (int f = 0; f < 600 && game.Battle == null; f++)
+            {
+                InputManager.Feed(ActionFrame.None);
+                engine.Update(1f / 60f);
+            }
+            Assert.NotNull(game.Battle);
+            Assert.Equal(alpha.Pokemon.Personality, game.Battle!.EnemyPokemon.Personality);
+            Assert.True(game.Battle.EnemyPokemon.IsAlpha);
+            Assert.Null(game.LastFieldCatch);
+        }
+        finally
+        {
+            InputManager.Feed(null);
             Ruleset.Use(RulesPreset.Platinum);
         }
     }

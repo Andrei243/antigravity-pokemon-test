@@ -4,6 +4,8 @@
 
 # The first night under the Galaxy Team's roof: a rest, and morning
 script OnEnter
+  # A game saved here before plan 23 · Z18, the trial waiting: its objective put back (jubilife_village.OnEnter says why)
+  if var VAR_HISUI_STORY == 7 goto Trial
   if var VAR_HISUI_STORY != 6 end
   scene "The first night"
   text "A futon, a chest and a lamp. Plain, but it's a roof over your head."
@@ -15,4 +17,7 @@ script OnEnter
   setvar VAR_HISUI_STORY 7
   objective hisuiTrial
   endscene
+  end
+label Trial
+  objective hisuiTrial
   end

@@ -266,6 +266,19 @@ public class HisuiTests
         Assert.Equal(999, Objectives.Find("hisuiExplore")!.Id);
     }
 
+    [Fact]
+    public void AGameSavedWithTheTrialWaitingIsToldOfTheTrialAgain()
+    {
+        // Z17's quarters stored objective 999 for the trial, which is now the Survey Corps' own (plan 23 · Z18)
+        var story = new StoryState();
+        story.SetVar("VAR_HISUI_STORY", 7);
+        story.SetVar("VAR_OBJECTIVE", 999);
+        Assert.Equal("hisuiExplore", Objectives.Current(story, RegionDatabase.Hisui)?.Name);
+        var host = new HeadlessScriptHost(story, new Party(), new Inventory()) { Map = Overworld, Region = RegionDatabase.Hisui };
+        Run(ScriptLibrary.Default, host, "jubilife_village", "OnEnter");
+        Assert.Equal("hisuiTrial", Objectives.Current(story, RegionDatabase.Hisui)?.Name);
+    }
+
     private static void Run(ScriptLibrary library, HeadlessScriptHost host, string file, string script)
     {
         var runner = new ScriptRunner(library, host);
