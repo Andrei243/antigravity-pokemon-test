@@ -1,0 +1,6 @@
+{
+  // The cavern carved under the castle (plan 46 · CP17)
+  "markers": [
+    { "name": "cavern_middle", "at": [66, 0, -18], "yaw": 90 }
+  ]
+}

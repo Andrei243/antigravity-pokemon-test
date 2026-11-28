@@ -1,0 +1,17 @@
+{
+  // Carpathia's architecture lab (plan 46 · CP17): a meadow 192 m by 128 m with a street of each of the region's seven
+  // ways of building, and in the east a crag with the castle on its top, a tunnel through its foot and a vaulted cavern
+  // under the castle. Nothing of it is taken from any game; it is the harness's `carpathia` mode's test bed until the
+  // region's own places (CP18 on) stand.
+  "region": "carpathia_lab",
+  "chunks": [-3, -2, 2, 1],
+  "baseHeight": 0,
+  "areas": [
+    { "key": "carpathia_lab_streets", "name": "Architecture Lab", "polygon": [[-96, -64], [96, -64], [96, 64], [-96, 64]] },
+    { "key": "carpathia_lab_crag", "name": "The Crag", "polygon": [[46, -38], [88, -38], [88, 2], [46, 2]], "minY": 11 },
+    { "key": "carpathia_lab_cavern", "name": "The Crag's Cavern", "polygon": [[40, -26], [94, -26], [94, -10], [40, -10]], "minY": -2, "maxY": 10 }
+  ],
+  "maps": [
+    { "name": "OpenCarpathiaLab", "areas": ["carpathia_lab_streets", "carpathia_lab_crag", "carpathia_lab_cavern"] }
+  ]
+}
