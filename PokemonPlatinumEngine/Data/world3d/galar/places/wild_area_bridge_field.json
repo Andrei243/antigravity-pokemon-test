@@ -1,0 +1,53 @@
+{
+  // Bridge Field (plan 33 · wave 119): the Wild Area's northern half at its south-west, rolling grass on both banks of a
+  // stream that runs south out of the Dusty Bowl's side into a pool, a bank of earth across it for the bridge. Come to
+  // from the Dusty Bowl and the Stony Wilderness. Its weather is the calendar's column of the same name. Our own field at
+  // about half the original's distances. Scripts: Data/scripts/wild_area_bridge_field.txt
+  "markers": [
+    { "name": "bridge_field", "at": [-111, 26.3, -1022], "yaw": 180 }
+  ],
+  "triggers": [
+    // Its Max Raid den (plan 33 · GL3), on the west bank above the long grass
+    { "name": "den_bridge_1", "cylinder": { "at": [-136, -1022], "radius": 1.5, "bottom": 22, "top": 56 }, "script": "DenBridge1" }
+  ],
+  "zones": [
+    {
+      "name": "bridge_field",
+      "polygon": [[-150, -1064], [-96, -1064], [-96, -970], [-150, -970]],
+      "minY": 18, "maxY": 34,
+      "slots": [
+        { "species": "Cherubi", "minLevel": 26, "maxLevel": 28, "weight": 15 },
+        { "species": "Combee", "minLevel": 26, "maxLevel": 28, "weight": 15 },
+        { "species": "Oddish", "minLevel": 26, "maxLevel": 28, "weight": 15, "weather": ["Clear", "Cloudy", "Rain"] },
+        { "species": "Gloom", "minLevel": 27, "maxLevel": 29, "weight": 8 },
+        { "species": "Budew", "minLevel": 26, "maxLevel": 28, "weight": 10 },
+        { "species": "Roselia", "minLevel": 27, "maxLevel": 29, "weight": 8 },
+        { "species": "Mudbray", "minLevel": 27, "maxLevel": 29, "weight": 12 },
+        { "species": "Stunky", "minLevel": 26, "maxLevel": 28, "weight": 10, "time": "Night" },
+        { "species": "Krabby", "minLevel": 26, "maxLevel": 28, "weight": 10, "weather": ["Rain", "Thunderstorm"] },
+        { "species": "Corphish", "minLevel": 26, "maxLevel": 28, "weight": 10, "weather": ["Rain", "Thunderstorm"] },
+        { "species": "Cherrim", "minLevel": 28, "maxLevel": 30, "weight": 4, "weather": ["Clear", "Drought"] },
+        { "species": "Vespiquen", "minLevel": 29, "maxLevel": 31, "weight": 3 },
+        // The strong one, by the pool
+        { "species": "Kingler", "minLevel": 40, "maxLevel": 42, "weight": 2 }
+      ],
+      "rustle": [
+        { "species": "Minccino", "minLevel": 26, "maxLevel": 28, "weight": 25 },
+        { "species": "Munchlax", "minLevel": 26, "maxLevel": 28, "weight": 10 },
+        { "species": "Cottonee", "minLevel": 26, "maxLevel": 28, "weight": 20, "weather": ["Clear", "Cloudy"] }
+      ],
+      "density": 3, "cap": 6
+    }
+  ],
+  "people": [
+    {
+      "name": "bridge_field_camper", "at": [-100, 26.3, -1030], "yaw": 270, "look": "man", "displayName": "Camper",
+      "lines": ["The bridge? It's the bank in the middle of the stream. The water never wore it away, so everyone walks over it."]
+    }
+  ],
+  "trees": [
+    { "at": [-146, -1048], "kind": "round", "size": 1.0 },
+    { "at": [-130, -978], "kind": "round", "size": 0.9 },
+    { "at": [-98, -1050], "kind": "round", "size": 1.1 }
+  ]
+}

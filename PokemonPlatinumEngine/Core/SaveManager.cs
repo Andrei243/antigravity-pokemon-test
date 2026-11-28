@@ -78,8 +78,32 @@ public class SaveData
     /// </summary>
     public const int ImportedKanto = 5;
 
+    /// <summary>
+    /// The <see cref="WorldVersion"/> from which Route 10 lies between Circhester and Wyndon on the open map of Galar
+    /// (plan 33 · wave 119), and Wyndon 96 m further north than it stood: a save made in an open place north of
+    /// Circhester's wall is moved north with the city (<see cref="OpenPlaceToday"/>).
+    /// </summary>
+    public const int GalarRoute10 = 6;
+
     /// <summary>The <see cref="WorldVersion"/> of saves made today.</summary>
-    public const int CurrentWorld = ImportedKanto;
+    public const int CurrentWorld = GalarRoute10;
+
+    /// <summary>The open map of Galar, and how far north Wyndon moved and from where (<see cref="GalarRoute10"/>), in millimetres.</summary>
+    private const string GalarOpenMap = "Galar";
+    private const int WyndonMoved = -96_000, WyndonFrom = -1_536_000;
+
+    /// <summary>
+    /// Where the save's player stands in an open map on today's land: <see cref="OpenPlace"/> itself, but for a save
+    /// made in Wyndon before Route 10 was laid between it and Circhester (<see cref="GalarRoute10"/>), which stands as far
+    /// north again as the city moved. Null for a save made on the grid. The save is not changed.
+    /// </summary>
+    public SavedOpenPlace? OpenPlaceToday()
+    {
+        if (OpenPlace is not { } place) return null;
+        if (WorldVersion >= GalarRoute10 || !string.Equals(place.Map, GalarOpenMap, StringComparison.OrdinalIgnoreCase) || place.Z > WyndonFrom)
+            return place;
+        return new SavedOpenPlace { Map = place.Map, X = place.X, Y = place.Y, Z = place.Z + WyndonMoved, Yaw = place.Yaw, Mounted = place.Mounted, Cycling = place.Cycling };
+    }
 
     public string PlayerName { get; set; } = "Lucas";
 

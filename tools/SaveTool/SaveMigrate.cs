@@ -38,6 +38,12 @@ public static class SaveMigrate
             changes.Add($"the player moves from {save.CurrentMapName} {save.PlayerGridX},{save.PlayerGridY} to {spot.Map} {spot.X},{spot.Y} facing {spot.Facing}");
             (save.CurrentMapName, save.PlayerGridX, save.PlayerGridY, save.PlayerFacing) = (spot.Map, spot.X, spot.Y, spot.Facing);
         }
+        // Where it stood in an open map, on today's land (Galar's Wyndon moved north for Route 10: SaveData.GalarRoute10)
+        if (save.OpenPlace is { } open && save.OpenPlaceToday() is { } today && today.Z != open.Z)
+        {
+            changes.Add($"the player moves in the open map {open.Map} from z {open.Z} mm to z {today.Z} mm, where the land moved");
+            save.OpenPlace = today;
+        }
         if (save.WorldVersion != SaveData.CurrentWorld)
         {
             changes.Add($"world version {save.WorldVersion} -> {SaveData.CurrentWorld}");

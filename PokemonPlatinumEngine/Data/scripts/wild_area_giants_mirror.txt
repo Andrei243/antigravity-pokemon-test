@@ -1,0 +1,9 @@
+# The Giant's Mirror (plan 33 · wave 119), the Wild Area's northern half at its south-east, on the open world's engine:
+# its places are Data/world3d/galar/places/wild_area_giants_mirror.json. Its Max Raid den (Data/world/galar/dens.json's
+# mirror_1). Our own lines.
+
+
+script DenMirror1
+  raid den "mirror_1"
+  call GalarDen
+  end

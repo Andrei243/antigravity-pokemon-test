@@ -13763,3 +13763,45 @@ the Grandtree Arena (`obsidian_grandtree`, the Fieldlands' north-west clearing, 
   in its frenzy where it stood. Speaking to the warden while a fight is on begins nothing new.
 - **Not built**: Legends: Arceus's balm crafting, dodge roll, the Noble's own HP bar in battle, and the other Nobles (Z20).
 
+
+## Route 10, the Wild Area's last parts and the camera's arm (2026-11-28, plan 33 · wave 119)
+
+- **Route 10 lies between Circhester and Wyndon, and Wyndon moved 96 m north to make room**: the region's chunks are
+  `[-5, -54, 4, 1]` (560 chunks, about 82 MB of bake, from 530), the route the three rows Wyndon stood in
+  (`terrain/wyndon_route10.json`, `places/galar_route_10.json`, area `galar_route_10`, snowing whatever the calendar says)
+  and Wyndon the three beyond (`terrain/wyndon.json`, `places/wyndon.json`, every place in them 96 m further north). A
+  wall of the mass is left between Circhester's floor and the route, as Sword's Route 10 joins a station north of
+  Hammerlocke's line to Wyndon (the train drops its challengers at the route's start; GL6's ruling above had it walked up
+  from Circhester, which it isn't): the route is come to by the train alone. Our own route: a way west along the wall's foot from the station in the south-east,
+  north up the west side and east to Wyndon's south gate, round a high snowfield that is never walked; snow on what lies
+  level, rock on the walls.
+- **The train**: Hammerlocke's station staff (`TrainToWyndon`) take an eight-badge challenger to Route 10's station
+  (`route10_station`) until `VAR_GALAR_STORY` is 37, the line past it snowed under; from Wyndon's arrival on they take
+  them through to Wyndon Station as before. Route 10's station staff send riders back to Hammerlocke. Wyndon's arrival
+  scene (`WyndonArrival`) now plays at the south gate (`wyndon_arrival`); the trigger by the station stays as
+  `wyndon_arrival_station`, for a game saved at Wyndon Station before Route 10 was walked. The playthrough bot follows the
+  route on foot with no leg of its own.
+- **Route 10's Pokémon** are the snow's, at 42 to 48, with Mamoswine and Rhyperior near the gate (52 to 54); two trainers
+  of ours (`galar_hiker_emrys`, `galar_beauty_nerys`).
+- **A save made in Wyndon before the move wakes where the city is now**: `SaveData.GalarRoute10` (`WorldVersion` 6) and
+  `SaveData.OpenPlaceToday`, which moves an older save's open place in Galar north of Circhester's wall (z of −1536 m or
+  less) by the 96 m, and nothing else; `TakeUpOpenPlace` asks it. The corpus has such a save
+  (`w5-s30-v3-in-wyndon-before-route-10.json`, written by hand) and today's of world 6 from the harness's `saves`.
+- **Bridge Field and the Giant's Mirror** are the Wild Area's last two parts, in the mass west of Route 5 and south of the
+  Dusty Bowl and the Stony Wilderness, open to them along their whole north side (`terrain/wild_area_north_west.json`,
+  `carve/wild_area_north.json`, two lakes and a river in `water.json`): Bridge Field's stream runs south into a pool,
+  deeper than a walker wades, with a bank of earth left across it for its bridge; the Giant's Mirror is a floor of stone
+  with a sheet of water a hand deep over its middle, ringed by seven standing stones. Each has a column of
+  `calendar.json` (Lake Axewell's a week later and the Giant's Seat's fifteen days later), its Pokémon (species the Galar
+  Pokédex owed, our own weights and levels at 26 to 31, the strong ones at 40 to 42) and a Max Raid den (`bridge_1`,
+  `mirror_1`); the Dusty Bowl has a den too (`dusty_1`), the northern half's first. Axew's Eye and the lakes' north and
+  south halves are not parts of their own.
+- **The Stone Arch is rock**: the Giant's Seat's thin turf was painted over every point of it, legs and lintel; a rock
+  paint over the arch from a hand above the turf, laid before the turf's, holds it.
+- **The white wedge under the Giant's Cap was the camera**, not the land: the orbit camera's one ray along its arm
+  grazed the cap's flank and stopped short of it, but the near plane's corner was inside the rock. Four more rays beside
+  the arm, parallel to it and as far out as the near plane's corners (`OrbitCamera.CornerReach`, `CornerRise`), hold
+  the arm in short of what any of them meets. Every open region's camera does this now.
+- **Runerigus is counted** by the species check: `SpeciesSources` keeps the forms it has by name and follows a form's own
+  evolution where that form is had and the place it asks for is (a Galarian Yamask that takes its hits by the Stone Arch,
+  `evolutionSites`), which counts Galarian Corsola's Cursola as well. Every region's check was run; Galar's alone moved.

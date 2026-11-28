@@ -6,13 +6,13 @@ using PokemonPlatinumEngine.OpenWorld;
 
 partial class Harness
 {
-    /// <summary>The Wild Area's parts (plan 33 · GL2, GL5): each shot from the middle of its area, its key in the shot's name.</summary>
+    /// <summary>The Wild Area's parts (plan 33 · GL2, GL5, wave 119): each shot from the middle of its area, its key in the shot's name.</summary>
     static readonly string[] WildAreaParts =
     {
         "wild_area_meetup_spot", "wild_area_rolling_fields", "wild_area_dappled_grove", "wild_area_watchtower_ruins",
         "wild_area_lake_axewell", "wild_area_giants_seat", "wild_area_lake_miloch", "wild_area_motostoke_riverbank",
         "wild_area_hammerlocke_hills", "wild_area_dusty_bowl", "wild_area_stony_wilderness", "wild_area_giants_cap",
-        "wild_area_lake_of_outrage"
+        "wild_area_lake_of_outrage", "wild_area_bridge_field", "wild_area_giants_mirror"
     };
 
     /// <summary>

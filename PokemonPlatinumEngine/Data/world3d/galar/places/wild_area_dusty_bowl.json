@@ -5,6 +5,10 @@
   "markers": [
     { "name": "dusty_bowl", "at": [-120, 23.3, -1106], "yaw": 270 }
   ],
+  "triggers": [
+    // Its Max Raid den (plan 33 · wave 119, the first of the northern half's own), on the hollow's north-west rim
+    { "name": "den_dusty_1", "cylinder": { "at": [-142, -1080], "radius": 1.5, "bottom": 22, "top": 56 }, "script": "DenDusty1" }
+  ],
   "zones": [
     {
       "name": "dusty_bowl",

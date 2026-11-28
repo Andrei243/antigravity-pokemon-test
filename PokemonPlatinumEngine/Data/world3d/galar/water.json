@@ -14,6 +14,13 @@
     // than a walker wades, so its far shore is come to on the water alone
     { "name": "the Lake of Outrage", "polygon": [[146, -1108], [140, -1092], [124, -1086], [108, -1092], [102, -1108], [108, -1124], [124, -1130], [140, -1124]], "level": 25.0 },
     { "name": "the Hero's Bath", "polygon": [[78, -1470], [96, -1470], [96, -1456], [78, -1456]], "level": 25.9 },
-    { "name": "Circhester Bay", "polygon": [[-72, -1532], [22, -1532], [22, -1412], [-72, -1412]], "level": 25.4 }
+    { "name": "Circhester Bay", "polygon": [[-72, -1532], [22, -1532], [22, -1412], [-72, -1412]], "level": 25.4 },
+    // Plan 33 · wave 119: Bridge Field's pool at the foot of its stream, and the Giant's Mirror's sheet of still water,
+    // a hand deep over its stone, each over what terrain/wild_area_north_west.json lays
+    { "name": "Bridge Field's pool", "polygon": [[-100, -984], [-104, -975], [-112, -971], [-121, -975], [-125, -984], [-121, -993], [-112, -997], [-104, -993]], "level": 25.4 },
+    { "name": "the Giant's Mirror", "polygon": [[-58, -1022], [-61, -1033], [-69, -1039], [-79, -1039], [-87, -1033], [-90, -1022], [-87, -1011], [-79, -1005], [-69, -1005], [-61, -1011]], "level": 25.7 }
+  ],
+  "rivers": [
+    { "name": "Bridge Field's stream", "points": [[-112, 25.4, -1062], [-114, 25.4, -1040], [-111, 25.4, -1022], [-110, 25.4, -1004], [-112, 25.4, -990]], "width": 8 }
   ]
 }

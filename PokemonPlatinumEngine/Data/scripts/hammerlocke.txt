@@ -42,14 +42,24 @@ script StadiumShut
   end
 
 
-# The station by the south gate (plan 33 · GL6): the train north to Wyndon, for challengers with all eight badges
+# The station by the south gate (plan 33 · GL6): the train north to Wyndon, for challengers with all eight badges. Until
+# the challenger has walked into Wyndon the line runs no further than Route 10's station, past which it is snowed under
+# (wave 119: the challengers walk the last stretch up Route 10, as Sword and Shield's do); from then on it runs through
 script TrainToWyndon
   speaker "Station Staff"
   if badges >= 8 goto Board
   say "Trains north run to Wyndon, for the Champion Cup. Only challengers with all eight badges may ride them this season."
   end
 label Board
+  if var VAR_GALAR_STORY >= 37 goto Through
   say "Eight badges! The Champion Cup is waiting for you in Wyndon."
+  say "Mind you, the snow's down past Route 10's station again. The train stops there, and challengers walk the rest of the way."
+  ask "Take the train north to Route 10?"
+  if no goto Later
+  warpto "Galar" route10_station
+  end
+label Through
+  say "The line's clear all the way to Wyndon now."
   ask "Take the train north to Wyndon?"
   if no goto Later
   warpto "Galar" wyndon_station
