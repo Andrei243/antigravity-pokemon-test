@@ -52,17 +52,16 @@ track giantchoir choir only=giant double=pad vol=0.2 pan=-0.25 rev=0.4
 track giantbrass brass only=giant double=bass beats=4 shift=12 vol=0.22 pan=0.25 rev=0.28
 track gianttimpani timpani only=giant double=bass beats=4 shift=12 vol=0.32 rev=0.2
 
-# The tales' layer (plan 46 · CP12): a cimbalom on the bass's roots under any tale, and a folk voice on the lead for each
-track taletambal cimbalom only=tale double=bass beats=4 shift=12 vol=0.2 pan=0.3 rev=0.25
-track talezmeu fiddle only=tale_zmeu double=lead shift=0 vol=0.2 pan=-0.2 rev=0.32
-track talevarcolac caval only=tale_varcolac double=lead shift=0 vol=0.24 pan=-0.2 rev=0.32
-track talesolomonar cimbalom only=tale_solomonar double=lead shift=0 vol=0.2 pan=-0.2 rev=0.32
-track taledochia tinwhistle only=tale_dochia double=lead shift=0 vol=0.16 pan=-0.2 rev=0.32
-track taleielele nai only=tale_ielele double=lead shift=0 vol=0.18 pan=-0.2 rev=0.32
-track talemiorita caval only=tale_miorita double=lead shift=0 vol=0.22 pan=-0.2 rev=0.32
-track talemumapadurii cobza only=tale_mumapadurii double=lead shift=0 vol=0.24 pan=-0.2 rev=0.32
-track talefatfrumos nai only=tale_fatfrumos double=lead shift=0 vol=0.2 pan=-0.2 rev=0.32
-track taleuriasi bucium only=tale_uriasi double=lead shift=0 vol=0.24 pan=-0.2 rev=0.32
-track talespiridus accordion only=tale_spiridus double=lead shift=0 vol=0.16 pan=-0.2 rev=0.32
-track talesanziene cimbalom only=tale_sanziene double=lead shift=0 vol=0.22 pan=-0.2 rev=0.32
-track taledraco bucium only=tale_draco double=lead shift=0 vol=0.22 pan=-0.2 rev=0.32
+# The tales' layer (plan 46 · CP12): a folk voice on the lead for each tale
+track talezmeu fiddle only=tale_zmeu double=lead shift=0 vol=0.14 pan=-0.2 rev=0.32
+track talevarcolac caval only=tale_varcolac double=lead shift=0 vol=0.16 pan=-0.2 rev=0.32
+track talesolomonar cimbalom only=tale_solomonar double=lead shift=0 vol=0.14 pan=-0.2 rev=0.32
+track taledochia tinwhistle only=tale_dochia double=lead shift=0 vol=0.12 pan=-0.2 rev=0.32
+track taleielele nai only=tale_ielele double=lead shift=0 vol=0.13 pan=-0.2 rev=0.32
+track talemiorita caval only=tale_miorita double=lead shift=0 vol=0.15 pan=-0.2 rev=0.32
+track talemumapadurii cobza only=tale_mumapadurii double=lead shift=0 vol=0.17 pan=-0.2 rev=0.32
+track talefatfrumos nai only=tale_fatfrumos double=lead shift=0 vol=0.14 pan=-0.2 rev=0.32
+track taleuriasi bucium only=tale_uriasi double=lead shift=0 vol=0.16 pan=-0.2 rev=0.32
+track talespiridus accordion only=tale_spiridus double=lead shift=0 vol=0.12 pan=-0.2 rev=0.32
+track talesanziene cimbalom only=tale_sanziene double=lead shift=0 vol=0.15 pan=-0.2 rev=0.32
+track taledraco bucium only=tale_draco double=lead shift=0 vol=0.15 pan=-0.2 rev=0.32
