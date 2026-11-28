@@ -13668,6 +13668,10 @@ Paldea's rule and Kalos's, applied to the two regions that still had none. Where
   and the Galar Mine are grid maps with no area for an overlay). A zone's level before the Hall of Fame doesn't matter,
   since the rows are in no draw until it. Nothing before it moves: a shut row is left out of the zone's total and pick
   alike (`OpenWildField.InTheDraw`).
+- **Eggs of ours as a way.** The species checks count an open zone's rows of ours, as they already did Paldea's, so an Egg
+  of one gives its line's first species: Galar's owed list is nine shorter by the report (thirteen names in
+  ), all of them had only after the Hall of Fame. A grid overlay's `ours` is not counted by those
+  checks, so Alola's moved nothing.
 - **Not shown on the Pokédex's area page for Galar**, which has no habitats file (as Paldea's rows aren't). Alola's are
   shown, as every grid region's are.
 - **Hisui's six** are left: they are numbered in Hisui's block, and their gate would be Hisui's own Hall of Fame.
