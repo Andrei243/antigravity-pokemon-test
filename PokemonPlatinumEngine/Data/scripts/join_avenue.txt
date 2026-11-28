@@ -400,7 +400,7 @@ label NoRoom
 # stamp on the café's card once a day, with a little of the lead's friendship, and the tenth stamp's gift once
 script Barista
   face self player
-  speaker "Barista"
+  speaker waitress "Barista"
   say "Hi there! Something to sip while you watch the avenue go by?"
   cafe menu "avenue"
   if result == 0 goto Bye

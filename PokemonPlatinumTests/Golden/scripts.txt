@@ -2502,6 +2502,40 @@ way 1, from answer 1
 from the sign at 5,4 of CaboPoco_PlayersHouse_2F
 way -
   * open Wardrobe
+=== CafeCabin.Barista
+from Barista at 9,4 of CafeCabin
+way 0
+  Barista> Welcome to the Café Cabin! Sit a while with your Pokémon, and I'll stamp your café card.
+  Barista> What can I get you?
+  Barista> Here you are! And that's another stamp on your café card.
+  > The latte is warm and creamy. Turtwig sips the froth off the top.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Moomoo Latte   $300
+  * fade out
+  * pose player Sit
+  * fade in
+  * open CafeCard
+way 3, from answer 1
+  Barista> No? Well, the seats are always here if you want to rest your feet.
+  ? What can I get you? = No thanks
+way 2, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > The cocoa is thick and sweet with honey. Turtwig leans in for the smell.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Honey Cocoa   $350
+  * fade out
+  * pose player Sit
+  * fade in
+  * open CafeCard
+way 1, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > The Oran Tea is bright and a little tart. Turtwig looks refreshed.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Oran Tea   $200
+  * fade out
+  * pose player Sit
+  * fade in
+  * open CafeCard
 === CafeCabin.Milk
 from Waitress at 8,4 of CafeCabin
 way 0
@@ -7093,6 +7127,40 @@ way -
   Dyer> Bonjour! Bring me a garment and the right berry, and I'll steep it in any colour you please.
   Dyer> Magnifique. Lumiose will notice, I promise.
   * open Wardrobe dye:lumiose
+=== LumioseCity_Cafe.Barista
+from Barista at 8,4 of LumioseCity_Cafe
+way 0
+  Barista> Bienvenue! Take a seat with your Pokémon, and I'll stamp your café card.
+  Barista> What can I get you?
+  Barista> Here you are! And that's another stamp on your café card.
+  > The cream swirls into the coffee. Turtwig rests its head on the table.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Café Crème   $350
+  * fade out
+  * pose player Sit
+  * fade in
+  * open CafeCard
+way 3, from answer 1
+  Barista> No? Well, the seats are always here if you want to rest your feet.
+  ? What can I get you? = No thanks
+way 2, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > Rich enough to stand a spoon in. Turtwig gets chocolate on its nose.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Hot Chocolate   $450
+  * fade out
+  * pose player Sit
+  * fade in
+  * open CafeCard
+way 1, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > It smells of a summer garden. Turtwig closes its eyes.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Rose Tisane   $300
+  * fade out
+  * pose player Sit
+  * fade in
+  * open CafeCard
 === LumioseCity_CafeKizahashi.Kizahashi
 from Owner at 5,4 of LumioseCity_CafeKizahashi
 way -
@@ -14584,6 +14652,34 @@ way -
   > Lucas put it away in the Items pocket.
   Receptionist> Use it on the Pokémon as you would a stone. Come back for another once yours is used up.
   * fanfare FanfareItem
+=== celadon_city_restaurant.Barista
+from Barista at 9,6 of CeladonCity_Restaurant
+way 0
+  Barista> Welcome! The kitchen's not quite ready, but the drinks counter is open. What'll it be?
+  Barista> What can I get you?
+  Barista> Here you are! And that's another stamp on your café card.
+  > The lemonade fizzes on the tongue. Turtwig watches the bubbles rise.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Lemonade   $250
+  * pose player Sit
+  * open CafeCard
+way 3, from answer 1
+  Barista> No? Well, the seats are always here if you want to rest your feet.
+  ? What can I get you? = No thanks
+way 2, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > The coffee is dark and smooth. Turtwig settles down beside you.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Rooftop Roast   $300
+  * pose player Sit
+  * open CafeCard
+way 1, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > A scoop of ice cream bobs in the pink soda. Turtwig gets the first spoonful.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Pecha Float   $400
+  * pose player Sit
+  * open CafeCard
 === celadon_city_restaurant.CoinCaseMan
 from Man at 1,2 of CeladonCity_Restaurant
 way -
@@ -17058,6 +17154,49 @@ way -
 from a trainer with lines of their own
 way -
   > Lucas used an Escape Rope.
+=== common.FolkChatterer
+from a trainer with lines of their own
+way -
+  Bettina Quillfeather> Bettina Quillfeather, darling! I hear everything, you know. Everything!
+  Bettina Quillfeather> But I've not heard a single word from you yet! Go on, say something to someone. Then I'll hear of it.
+=== common.FolkCollector
+from a trainer with lines of their own
+way -
+  Verbena Glossop> Verbena Glossop. I collect words, the old kind you only hear on the road.
+  Verbena Glossop> New words for your Roadside Sayings: hearth, crossroads, tinker, lantern, windfall, stranger.
+  Verbena Glossop> Use them well. A word is only worth something once it's said aloud.
+  = VAR_FOLK_WORDS_DAY 0 -> 9512
+  = VAR_FOLK_WORDS_TAUGHT 0 -> 6
+=== common.FolkSeat
+from a trainer with lines of their own
+way -
+=== common.FolkSinger
+from a trainer with lines of their own
+way 0
+  Marrow Finch> Marrow Finch, at your service! Songs are my trade, and every one's made to order.
+  Marrow Finch> Give me two words, and I'll make you a song out of them. How about it?
+  Marrow Finch> This one is called Morning Road. Here goes!
+  Marrow Finch> Up with the sun on the morning road, a happy heart and a together load...
+  Marrow Finch> Oh, the road runs long and the road runs wide, with happy and together by my side!
+  Marrow Finch> There! That one's yours now. Hum it on the road, and think of old Marrow.
+  ? Give me two words, and I'll make you a song out of them. How about it? = Yes
+  * open Phrase SONG feelings:happy small:together
+  * music common/folk_morning_road
+  * music area
+way 1, from answer 1
+  Marrow Finch> No words today? That's all right. A song keeps until you're ready for it.
+  ? Give me two words, and I'll make you a song out of them. How about it? = No
+=== common.FolkStoryteller
+from a trainer with lines of their own
+way -
+  Old Pell Dunmore> Sit down, sit down. Old Pell knows a tale or two, and there's one going round about you.
+  Old Pell Dunmore> Gather round! This is the tale of a young Trainer called Lucas, who set out with one Pokémon and a long road ahead.
+  Old Pell Dunmore> And that's as far as it goes, for now. Come back when there's more to tell!
+=== common.FolkSwapper
+from a trainer with lines of their own
+way -
+  Juniper Tack> Juniper Tack, swapper of bits and bobs! One of your decorations for one of mine?
+  Juniper Tack> Your decoration PC is empty! Come back when you've a thing or two to swap.
 === common.FollowerFound
 from the follower with something found
 way -
@@ -25725,6 +25864,34 @@ way -
 from the tile read at 23,63 of JoinAvenue
 way -
   > An empty shopfront.\nTo let: ask the manager!
+=== join_avenue.Barista
+from Barista at 6,43 of JoinAvenue
+way 0
+  Barista> Hi there! Something to sip while you watch the avenue go by?
+  Barista> What can I get you?
+  Barista> Here you are! And that's another stamp on your café card.
+  > Small and strong. Turtwig sniffs it and sneezes.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = City Espresso   $300
+  * pose player Sit
+  * open CafeCard
+way 3, from answer 1
+  Barista> No? Well, the seats are always here if you want to rest your feet.
+  ? What can I get you? = No thanks
+way 2, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > Every berry of the season in one glass. Turtwig wants another.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Berry Smoothie   $450
+  * pose player Sit
+  * open CafeCard
+way 1, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > The ice clinks against the glass. Turtwig enjoys the cool.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Iced Mint   $250
+  * pose player Sit
+  * open CafeCard
 === join_avenue.Cafe
 from Waitress at 6,42 of JoinAvenue
 way -
@@ -27664,6 +27831,34 @@ from the trigger at 1,5 of LilycoveCity_DepartmentStoreElevator
 from the trigger at 2,5 of LilycoveCity_DepartmentStoreElevator
 way -
   * warp LilycoveCity_DepartmentStore_1F 2 2
+=== lilycove_city_department_store_rooftop.Barista
+from Barista at 2,1 of LilycoveCity_DepartmentStoreRooftop
+way 0
+  Barista> Welcome to the Sky Stand! Tea from the tin kettle, with the best view in Lilycove.
+  Barista> What can I get you?
+  Barista> Here you are! And that's another stamp on your café card.
+  > Poured from the tin kettle, steaming. Turtwig blows on its share to cool it.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Kettle Tea   $150
+  * pose player Sit
+  * open CafeCard
+way 3, from answer 1
+  Barista> No? Well, the seats are always here if you want to rest your feet.
+  ? What can I get you? = No thanks
+way 2, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > Warm milk with a pinch of spice. Turtwig sighs happily.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Spiced Milk   $300
+  * pose player Sit
+  * open CafeCard
+way 1, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > Cool and fruity, with the whole cove below. Turtwig looks out over the water.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Sea Breeze   $250
+  * pose player Sit
+  * open CafeCard
 === lilycove_city_department_store_rooftop.SubstituteTutor
 from Woman at 15,5 of LilycoveCity_DepartmentStoreRooftop
 way 0
@@ -30775,6 +30970,34 @@ way -
   + FLAG_HIDE_OLIVINE_RIVAL
   = VAR_UNK_4078 0 -> 1
   + seen olivine.The red-haired boy at Olivine's Gym
+=== olivine_cafe.Barista
+from Barista at 9,7 of Olivine_Cafe
+way 0
+  Barista> Welcome aboard, as the sailors say! A warm drink before you head back out on the water?
+  Barista> What can I get you?
+  Barista> Here you are! And that's another stamp on your café card.
+  > The tea tastes faintly of the sea air. Turtwig curls up at your feet.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Harbour Tea   $200
+  * pose player Sit
+  * open CafeCard
+way 3, from answer 1
+  Barista> No? Well, the seats are always here if you want to rest your feet.
+  ? What can I get you? = No thanks
+way 2, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > Sweet, then a little salty. Turtwig licks its lips.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Salted Caramel   $400
+  * pose player Sit
+  * open CafeCard
+way 1, from answer 1
+  Barista> Here you are! And that's another stamp on your café card.
+  > A big mug, a sailor's helping. Turtwig helps you finish it.
+  Barista> Come back any day. Your card takes a stamp a day, and your Pokémon will like the company.
+  ? What can I get you? = Sailor's Cocoa   $300
+  * pose player Sit
+  * open CafeCard
 === olivine_cafe.MealStand
 from Waiter at 9,3 of Olivine_Cafe
 way 0

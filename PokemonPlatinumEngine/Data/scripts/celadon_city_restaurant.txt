@@ -52,7 +52,7 @@ label Bye
 # stamp on the café's card once a day, with a little of the lead's friendship, and the tenth stamp's gift once
 script Barista
   face self player
-  speaker "Barista"
+  speaker waitress "Barista"
   say "Welcome! The kitchen's not quite ready, but the drinks counter is open. What'll it be?"
   cafe menu "celadon"
   if result == 0 goto Bye

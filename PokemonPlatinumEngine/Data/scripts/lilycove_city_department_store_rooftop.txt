@@ -96,7 +96,7 @@ label Hm
 # stamp on the café's card once a day, with a little of the lead's friendship, and the tenth stamp's gift once
 script Barista
   face self player
-  speaker "Barista"
+  speaker waitress "Barista"
   say "Welcome to the Sky Stand! Tea from the tin kettle, with the best view in Lilycove."
   cafe menu "sky_stand"
   if result == 0 goto Bye

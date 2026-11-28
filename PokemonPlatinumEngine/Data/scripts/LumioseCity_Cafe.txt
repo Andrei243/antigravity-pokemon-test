@@ -13,7 +13,7 @@ script OnEnter
 # stamp on the café's card once a day, with a little of the lead's friendship, and the tenth stamp's gift once
 script Barista
   face self player
-  speaker "Barista"
+  speaker waitress "Barista"
   say "Bienvenue! Take a seat with your Pokémon, and I'll stamp your café card."
   cafe menu "lumiose"
   if result == 0 goto Bye

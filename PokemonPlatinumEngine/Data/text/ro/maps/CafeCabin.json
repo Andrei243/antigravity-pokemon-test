@@ -8,6 +8,66 @@
     ]
   },
   "people": {
+    "barista": {
+      "name": {
+        "en": [
+          "Barista"
+        ],
+        "text": [
+          "Barista"
+        ]
+      }
+    },
+    "folk_singer": {
+      "name": {
+        "en": [
+          "Marrow Finch"
+        ],
+        "text": [
+          "Marrow Finch"
+        ]
+      }
+    },
+    "folk_storyteller": {
+      "name": {
+        "en": [
+          "Old Pell Dunmore"
+        ],
+        "text": [
+          "Bătrânul Pell Dunmore"
+        ]
+      }
+    },
+    "folk_swapper": {
+      "name": {
+        "en": [
+          "Juniper Tack"
+        ],
+        "text": [
+          "Juniper Tack"
+        ]
+      }
+    },
+    "folk_chatterer": {
+      "name": {
+        "en": [
+          "Bettina Quillfeather"
+        ],
+        "text": [
+          "Bettina Quillfeather"
+        ]
+      }
+    },
+    "folk_collector": {
+      "name": {
+        "en": [
+          "Verbena Glossop"
+        ],
+        "text": [
+          "Verbena Glossop"
+        ]
+      }
+    },
     "rancher": {
       "name": {
         "en": [
