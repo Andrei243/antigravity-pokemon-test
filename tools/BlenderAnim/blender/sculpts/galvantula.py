@@ -21,9 +21,9 @@ MAUVE, MAUVE_D, NAVY, RING = "#C09CBA", "#A88AA6", "#34478C", "#5A86D0"
 AB, ABR = np.array([0.0, 0.1, 0.19]), np.array([0.13, 0.142, 0.096])         # the abdomen
 HD, HDR = np.array([0.0, -0.105, 0.158]), np.array([0.094, 0.076, 0.071])       # the head
 VOXEL = 0.004
-LEGS = [  # bone, hip, knee, foot (on +X), the foot's way
-    ("leg{s}", (0.06, -0.05, 0.16), (0.13, -0.165, 0.235), (0.15, -0.255, 0.07), (0.3, -0.8, -0.55)),
-    ("hind{s}", (0.07, 0.05, 0.16), (0.17, 0.11, 0.24), (0.225, 0.19, 0.07), (0.65, 0.5, -0.55)),
+LEGS = [  # bone, hip, knee, foot (on +X), the foot's way, the shin's middle (None: half way)
+    ("leg{s}", (0.06, -0.05, 0.16), (0.15, -0.205, 0.235), (0.12, -0.305, 0.07), (0.25, -0.85, -0.55), (0.17, -0.265, 0.135)),
+    ("hind{s}", (0.07, 0.05, 0.16), (0.16, 0.06, 0.24), (0.185, 0.07, 0.07), (0.72, 0.26, -0.55), None),
 ]
 
 
@@ -74,13 +74,13 @@ def galvantula(src, out):
     # ---- the dark blue fans at the abdomen's back corners: a few thick tapering points rising up and out
     for s in (1, -1):
         base = np.array([0.075 * s, 0.17, 0.235])
-        for j, (d, ln) in enumerate((((0.5, 0.35, 1.0), 0.1), ((0.85, 0.5, 0.75), 0.11), ((0.95, 0.75, 0.3), 0.085),
-                                     ((0.25, 0.6, 0.9), 0.08), ((0.7, 0.9, 0.55), 0.075))):
+        for j, (d, ln) in enumerate((((0.5, 0.35, 1.0), 0.1), ((0.85, 0.5, 0.75), 0.11), ((0.8, 0.6, 0.6), 0.085),
+                                     ((0.25, 0.6, 0.9), 0.08), ((0.55, 0.7, 0.85), 0.065))):
             jt.point(k, f"fan{j}{'R' if s > 0 else 'L'}", base + np.array([0.012 * j * s, 0.01 * j, -0.008 * j]),
                      (d[0] * s, d[1], d[2]), ln, 0.046, "body", NAVY, flat=0.32, surface="fur")
     # ---- four very thick legs, rising to a high knee and down to a club of fur
-    for bone, hip, knee, ft, d in LEGS:
-        k.add("leg" + bone[:3], tube([hip, knee, np.array(knee) + (np.array(ft) - np.array(knee)) * 0.5, ft], [0.024, 0.028, 0.038, 0.045]), YELLOW, bone, mirror=True)
+    for bone, hip, knee, ft, d, mid in LEGS:
+        k.add("leg" + bone[:3], tube([hip, knee, np.array(knee) + (np.array(ft) - np.array(knee)) * 0.5 if mid is None else mid, ft], [0.024, 0.028, 0.038, 0.045]), YELLOW, bone, mirror=True)
         k.add("club" + bone[:3], ell(ft, (0.05, 0.05, 0.038)), YELLOW, bone, mirror=True)
         for s in (1, -1):
             m = np.array([s, 1, 1.0])
@@ -116,6 +116,7 @@ def galvantula(src, out):
 
     def lay(state):
         p, n = jt.on_ell(HD, HDR, (0.62, -1, -0.12))
+        n = unit(*(n + np.array([-0.15, 0.0, 0.1])))   # cast a little nearer straight ahead: the front legs stand in the old cast's way
         k.decal(p, n, (0.021, 0.024), eye_look(state, eye_big, srgb(YELLOW), srgb(INK), line=0.16), up=(0, 0, 1),
                 eps=0.002, rings=20, segs=56, mirror=True)
     k.eye_states(lay)

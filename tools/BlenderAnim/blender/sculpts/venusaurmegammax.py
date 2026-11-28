@@ -99,8 +99,8 @@ def maxed(k):
     emblem(k, c, n, 0.034, "head")
     shard(k, "browshard", c + n * 0.006 + unit(0, 0.6, 1) * 0.04, unit(0, 0.35, 1), 0.07, 0.016, SHARD_A, None,
           "head")
-    # The clouds about the feet: within the Mega's own footprint (its ferns reach 0.68 a side)
-    ground_clouds(k, 0.0, 0.03, 0.665, 0.665, 16, 0.076)
+    # The clouds about the feet: within the Mega's own footprint (its ferns reach 0.61 a side)
+    ground_clouds(k, 0.0, 0.03, 0.62, 0.62, 16, 0.076)
     # A broken ring of crimson puffs floating at the petals' level, the front over the face left clear
     rng = np.random.default_rng(11)
     for i, deg in enumerate((62, 150, 210, 298)):

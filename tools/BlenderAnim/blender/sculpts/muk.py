@@ -26,8 +26,12 @@ MOUTHR = (0.122, 0.075, 0.098)
 FLOORC = np.array([0.0, -0.195, 0.3])
 FLOORR = (0.092, 0.05, 0.036)
 SHOULDER = (0.162, -0.067, 0.324)
-ARM = [SHOULDER, (0.235, -0.16, 0.27), (0.29, -0.26, 0.21), (0.31, -0.32, 0.175)]
-HAND = np.array([0.315, -0.355, 0.15])
+ARM = [SHOULDER, (0.2, -0.145, 0.295), (0.198, -0.23, 0.25), (0.185, -0.275, 0.222)]
+HAND = np.array([0.175, -0.302, 0.2])
+HAND_TURN = -12                                 # the fingers turned in toward the middle (degrees): the board
+ARM_DRIP = (0.205, -0.205, 0.23)                # the drip under each forearm
+# The puddle's lobes: eight, a hollow between two of them on the diagonal the game's board sees across
+PUDDLE_LOBES, PUDDLE_PHASE = 8, 0.314
 
 # The eye: a white almond, its top slanting down toward the middle, a black pupil toward the inner corner
 TOP = lambda u: 0.12 + 0.3 * u
@@ -52,7 +56,7 @@ if __name__ == "__main__":
     k = Kit(src, coat="scales")
 
     # The heap: a wide puddle, a long low mass of sagging lumps, the upper mass and the hood leaning forward
-    g.puddle(k, "puddle", (0, 0.04, 0.03), 0.37, 0.34, 0.045, "body", n=11, amp=0.08)
+    g.puddle(k, "puddle", (0, 0.04, 0.03), 0.37, 0.34, 0.045, "body", n=PUDDLE_LOBES, amp=0.08, phase=PUDDLE_PHASE)
     k.add("mound", ell((0, 0.05, 0.12), (0.29, 0.27, 0.12)), PURPLE, "body")
     k.add("torso", ell((0, 0.02, 0.255), (0.215, 0.2, 0.15)), PURPLE, "body")
     k.add("upper", ell((0, -0.03, 0.36), (0.18, 0.17, 0.11)), PURPLE, "body")
@@ -77,8 +81,8 @@ if __name__ == "__main__":
     for s in (1, -1):
         b = "armR" if s > 0 else "armL"
         g.arm(k, s, ARM, [0.07, 0.062, 0.056, 0.055], b)
-        g.hand(k, s, HAND, 0.06, b)
-        g.drip(k, f"armdrip{'R' if s > 0 else 'L'}", np.array([0.265, -0.21, 0.2]) * (s, 1, 1), 0.06, 0.02, b)
+        g.hand(k, s, HAND, 0.06, b, turn=HAND_TURN)
+        g.drip(k, f"armdrip{'R' if s > 0 else 'L'}", np.array(ARM_DRIP) * (s, 1, 1), 0.06, 0.02, b)
 
     # The mouth: the hood's whole front carved out, its pale floor a second cutter in its lower part
     k.add("mouth", ell(MOUTHC, MOUTHR, rot=(-10, 0, 0)), MOUTH, "body", carve=True)

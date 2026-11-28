@@ -127,6 +127,10 @@ def drill(base, tip, r0, bone, grooves=4, color=PALE, groove=GROOVE, name="horn"
 # --- the frame: the skeleton's joints and the masses on them -----------------------------------------------------
 HEAD = np.array([0.0, -0.1, 0.66])                      # the head bone
 ARM = np.array([0.22, -0.03, 0.6])
+# the hands drawn in and back by this much, and the tail's club brought nearer by TAIL_IN: the left hand, out front at
+# -X, set the game's board cell's edge, and the club's reach behind pushed the box's middle back
+HAND_IN = np.array([-0.07, 0.035, 0.0])
+TAIL_IN = 0.08
 
 # The trunk: a huge barrel, widest at the waist, the shoulders broad and high, the head sunk between them
 def barrel(V):
@@ -149,8 +153,9 @@ for s, side in ((1, "R"), (-1, "L")):
     claws("foot" + side, np.array((0.19, -0.17, 0.032)) * m, -1, f"leg{side}", spread=0.04, size=0.026)
 
 # The tail: thick, lying on the ground behind, ending in a dark lumpy club of rock
-k.add("tail", tube([(0, 0.15, 0.32), (0, 0.33, 0.19), (0, 0.47, 0.14)], [0.13, 0.09, 0.075]), HIDE, "tail")
-k.add("club", ell((0, 0.57, 0.135), (0.13, 0.13, 0.12), deform=lumpy(3, 3, 0.14)), CLUB, "tail")
+k.add("tail", tube([(0, 0.15, 0.32), (0, 0.33 - TAIL_IN * 0.4, 0.19), (0, 0.47 - TAIL_IN, 0.14)], [0.13, 0.09, 0.075]),
+      HIDE, "tail")
+k.add("club", ell((0, 0.57 - TAIL_IN, 0.135),(0.13, 0.13, 0.12), deform=lumpy(3, 3, 0.14)), CLUB, "tail")
 
 # The head: small for the body, sunk between the shoulders, a broad brow over a short snout
 k.add("cranium", ell((0, -0.12, 0.74), (0.13, 0.13, 0.105), deform=boxy(2.5)), HIDE, "head")
@@ -183,10 +188,11 @@ k.add("horn2", tube([(0, -0.15, 0.82), (0, -0.15, 0.88), (0, -0.14, 0.94)], [0.0
 # round the palm, a dark hole in its middle facing the front
 for s, side in ((1, "R"), (-1, "L")):
     m = np.array([s, 1, 1.0])
-    SH, EL, WR = np.array((0.25, -0.03, 0.6)), np.array((0.34, -0.08, 0.53)), np.array((0.37, -0.22, 0.5))
+    SH, EL = np.array((0.25, -0.03, 0.6)), np.array((0.34, -0.08, 0.53)) + HAND_IN * 0.3
+    WR = np.array((0.37, -0.22, 0.5)) + HAND_IN
     k.add(f"arm{side}", tube(np.array([SH, EL]) * m, [0.095, 0.09]), HIDE, f"arm{side}")
     k.add(f"forearm{side}", tube(np.array([EL, (EL + WR) / 2, WR]) * m, [0.095, 0.11, 0.115]), HIDE, f"arm{side}")
-    HC = np.array((0.375, -0.27, 0.5))
+    HC = np.array((0.375, -0.27, 0.5)) + HAND_IN
     k.add(f"hand{side}", ell(HC * m, (0.1, 0.06, 0.1), deform=boxy(2.4)), HIDE, f"arm{side}")
     for j, (dx, dz) in enumerate(((-0.06, 0.055), (0.06, 0.055), (0.0, -0.075))):
         b = HC + np.array((dx, -0.03, dz))
@@ -229,12 +235,12 @@ k.paint(lambda P: crown(P) * inside(np.abs(P[:, 1] + 0.06) - 0.006, 0.003), shad
 # on each knee and down the outside of each forearm
 for side, s in (("R", 1), ("L", -1)):
     armour(f"knee{side}", (0.18 * s, -0.15, 0.24), unit(0.3 * s, -1, 0.2), (0, 0, 1), 0.1, 0.09, 0.025, f"leg{side}")
-    armour(f"fore{side}", (0.44 * s, -0.15, 0.54), unit(1 * s, 0.05, 0.45), (0, -1, -0.2), 0.11, 0.17, 0.022,
+    armour(f"fore{side}", (np.array((0.44, -0.15, 0.54)) + HAND_IN * 0.8) * (s, 1, 1),unit(1 * s, 0.05, 0.45), (0, -1, -0.2), 0.11, 0.17, 0.022,
            f"arm{side}", sink=0.04)
 
 # the holes in the palms, dark patches on the hands' fronts
 for s in (1, -1):
-    k.decal((0.375 * s, -0.33, 0.5), (0, -1, 0), (0.032, 0.032), HOLE, eps=0.004, rings=10, segs=36)
+    k.decal((np.array((0.375, -0.33, 0.5)) + HAND_IN) * (s, 1, 1), (0, -1, 0), (0.032, 0.032), HOLE, eps=0.004, rings=10, segs=36)
 
 
 # --- the eyes: the line's, red with a dark pupil, under the lid sloping down to the snout (scowling) --------------

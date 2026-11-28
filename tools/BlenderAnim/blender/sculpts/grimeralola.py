@@ -58,8 +58,8 @@ if __name__ == "__main__":
     for s in (1, -1):
         b = "armR" if s > 0 else "armL"
         g.arm(k, s, ARM, [0.058, 0.05, 0.046], b)
-        g.hand(k, s, HAND, 0.05, b)
-        g.drip(k, f"armdrip{'R' if s > 0 else 'L'}", np.array([0.19, -0.15, 0.165]) * (s, 1, 1), 0.05, 0.017, b, colour=GREEN)
+        g.hand(k, s, HAND, 0.05, b, turn=g.ARM_TURN)
+        g.drip(k, f"armdrip{'R' if s > 0 else 'L'}", np.array(g.ARM_DRIP) * (s, 1, 1), 0.05, 0.017, b, colour=GREEN)
 
     # The mouth: a tall oval, dark, a broad blue tongue in its lower part; the yellow lip round it, a yellow drip
     k.add("mouth", ell(MOUTHC, MOUTHR, rot=(-14, 0, 0)), MOUTH, "body", carve=True)

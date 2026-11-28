@@ -26,7 +26,8 @@ MOUTHC = np.array([0.0, -0.215, 0.322])
 MOUTHR = (0.165, 0.08, 0.085)
 FLOORC = np.array([0.0, -0.195, 0.27])
 FLOORR = (0.12, 0.05, 0.034)
-SHOULDER, ARM, HAND = m.SHOULDER, m.ARM, m.HAND
+SHOULDER, ARM = m.SHOULDER, m.ARM
+HAND = m.HAND - (0, 0, 0.03)                    # the hands a little lower than Muk's, clear of the lower lip
 
 # The bands from the ground up: (the band's top edge, its colour); the hood is green above the last
 BANDS = [(0.052, YELLOW), (0.064, BLUE), (0.148, GREEN), (0.161, BLUE), (0.3, PINK), (0.314, BLUE),
@@ -86,7 +87,7 @@ if __name__ == "__main__":
     src, out = args()
     k = Kit(src, coat="scales")
 
-    g.puddle(k, "puddle", (0, 0.04, 0.03), 0.37, 0.34, 0.045, "body", n=11, amp=0.08)
+    g.puddle(k, "puddle", (0, 0.04, 0.03), 0.37, 0.34, 0.045, "body", n=m.PUDDLE_LOBES, amp=0.08, phase=m.PUDDLE_PHASE)
     k.add("mound", ell(*ELLS[0]), GREEN, "body")
     k.add("torso", ell(*ELLS[1]), GREEN, "body")
     k.add("upper", ell(*ELLS[2]), GREEN, "body")
@@ -112,12 +113,12 @@ if __name__ == "__main__":
         sd = "R" if s > 0 else "L"
         g.arm(k, s, ARM, [0.07, 0.062, 0.056, 0.055], b)
         k.add(f"palm{sd}", ell(HAND * (s, 1, 1), (0.068, 0.064, 0.044)), PINK, b)
-        for j, dx in enumerate((-0.04, 0.0, 0.04)):
-            d = unit(dx * 3 * s, -1, -0.15)
+        for j, dx in enumerate((-0.036, 0.0, 0.036)):
+            d = unit(dx * 2 * s, -1, -0.15)
             c = HAND * (s, 1, 1) + np.array([dx * s, -0.05, 0.005])
             k.add(f"finger{sd}{j}", tube([c - d * 0.02, c + d * 0.02], [0.026, 0.023], seg=14), PINK, b)
             crystal(k, f"claw{sd}{j}", c + d * 0.038, d, 0.025, b, seed=20 + j + (s > 0) * 5)
-        g.drip(k, f"armdrip{sd}", np.array([0.265, -0.21, 0.2]) * (s, 1, 1), 0.06, 0.02, b, colour=GREEN)
+        g.drip(k, f"armdrip{sd}", np.array(m.ARM_DRIP) * (s, 1, 1), 0.06, 0.02, b, colour=GREEN)
 
     k.add("mouth", ell(MOUTHC, MOUTHR, rot=(-10, 0, 0)), MOUTH, "body", carve=True)
     k.add("floor", ell(FLOORC, FLOORR), TONGUE, "body", carve=True)

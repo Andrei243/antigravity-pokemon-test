@@ -61,8 +61,11 @@ for i, (bone, y, dy) in enumerate((("leg{s}", -0.08, -0.05), ("hind{s}", 0.17, 0
                               [0.018, 0.01, 0.002], (0, 1, 0), 0.6), WHITE, bone, fuse=False, mirror=True)
 
 # ---- the arms: segments arching up and out from the shoulder, a dark cone on each, a round claw at the end
+# the arm's far half drawn in and back by PULL (in x, in y) at the claw: the left claw and its hooks, out front at -X, set
+# the game's board cell's edge
+PULL = np.array([-0.04, 0.05, 0.0])
 ARM = np.array([(0.1, 0.0, 0.36), (0.16, 0.0, 0.45), (0.23, -0.03, 0.49), (0.29, -0.08, 0.45),
-                (0.31, -0.13, 0.37), (0.31, -0.155, 0.335)])
+                (0.31, -0.13, 0.37), (0.31, -0.155, 0.335)]) + np.outer([0, 0.15, 0.45, 0.8, 1, 1], PULL)
 def along(C, t):
     n = len(C) - 1
     i = min(int(t * n), n - 1); f = t * n - i
@@ -95,7 +98,7 @@ for s, side in ((1, "R"), (-1, "L")):
         base = p + up * 0.035
         k.add(f"cone{i}{side}", tube([base, base + up * 0.045 - td * 0.008, base + up * 0.08 - td * 0.02],
                                       [0.03, 0.017, 0.002], seg=12), DARK, f"arm{side}", fuse=False)
-    BALL = np.array((0.31, -0.17, 0.31)) * m
+    BALL = (np.array((0.31, -0.17, 0.31)) + PULL) * m
     k.add(f"claw{side}", ell(BALL, (0.05, 0.05, 0.052), sub=3), PLUM, f"arm{side}", fuse=False)
     # the teal spot on the outer front of the claw: a thin disc standing proud
     sd = unit(0.75 * s, -0.66, 0.0)

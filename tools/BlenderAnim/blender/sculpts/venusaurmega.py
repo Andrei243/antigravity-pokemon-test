@@ -104,12 +104,14 @@ def vines(k):
 
 
 def ferns(k):
-    """The great leaves: two a side rising up and out from the trunk's foot, past the body's width."""
-    for name, a, lift, length, width in (("fernf", 66, 0.55, 0.63, 0.23), ("fernb", 116, 0.5, 0.61, 0.22)):
+    """The great leaves: two a side rising up and out from the trunk's foot, past the body's width (raised, straighter
+    and the hind pair shorter than first built, 0.55 and 0.5 of lift, 0.4 of droop, 0.61 long: their tips set the
+    board's cell)."""
+    for name, a, lift, length, width in (("fernf", 66, 0.8, 0.63, 0.23), ("fernb", 116, 0.75, 0.57, 0.22)):
         r = math.radians(a)
         d = (math.sin(r), -math.cos(r), lift)
         iv.fern(k, name, (0.07 * math.sin(r), 0.08 - 0.07 * math.cos(r), 0.62), d,
-                (-0.25 * math.sin(r), 0.25 * math.cos(r), 1), length, width, "flower", col=LEAF, rib=RIB, droop=0.4,
+                (-0.25 * math.sin(r), 0.25 * math.cos(r), 1), length, width, "flower", col=LEAF, rib=RIB, droop=0.25,
                 teeth=10, cut=0.5)
     iv.fern(k, "fernback", (0, 0.16, 0.62), (0, 1, 0.45), (0, -0.3, 1), 0.46, 0.16, "flower", col=LEAF2, rib=RIB,
             droop=0.5, teeth=9, cut=0.5, mirror=False)

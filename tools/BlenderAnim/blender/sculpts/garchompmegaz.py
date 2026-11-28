@@ -8,4 +8,4 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from sculptkit import sibling, args
 
 src, dst = args()
-sibling("garchompmega").garchomp_mega(src, dst, z=True)
+sibling("garchompmega").garchomp_mega(src, dst, z=True, fit=True)

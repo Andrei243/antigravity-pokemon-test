@@ -42,8 +42,14 @@ def crescent(centre, widths, side):
     return [tuple(p) for p in left] + [tuple(p) for p in right[::-1][1:-1]], C, N
 
 
-def garchomp_mega(src, out, z=False):
+def garchomp_mega(src, out, z=False, fit=False):
+    """fit: the board's measure (plan 48, after the second kit session): the tail drawn in toward the hips and the
+    scythes set a little further back, so that the front-left scythe is not cut at the cell's edge. Off, the frame as
+    it was (garchompmegammax.py builds on that and stays byte for byte as it was)."""
     k = Kit(src, coat="scales")
+    TAIL = 0.78 if fit else None             # the tail's length behind its root at y 0.1, as a share of what it was
+    def ty(y):
+        return 0.1 + (y - 0.1) * TAIL if fit else y
     if z:
         NAVY, DARK, RED, YELLOW = "#3A3566", "#25213F", "#E25A30", "#F6C23A"
     else:
@@ -168,12 +174,14 @@ def garchomp_mega(src, out, z=False):
         CL = np.array([(-0.02, -0.16), (0.0, 0.0), (0.025, 0.14), (0.085, 0.24), (0.16, 0.255), (0.22, 0.18),
                        (0.25, 0.05), (0.245, -0.12)])
         WD = np.array([0.004, 0.11, 0.14, 0.14, 0.12, 0.095, 0.06, 0.004])
+    if fit:
+        WR = (WR[0], WR[1] + (0.06 if z else 0.03), WR[2])    # the wrist, and the scythe on it, further back
     for s, side in ((1, "R"), (-1, "L")):
         m = np.array([s, 1, 1.0])
         k.add(f"arm{side}", tube(np.array([SH, EL]) * m, [0.058, 0.048]), NAVY, f"arm{side}")
         k.add(f"fore{side}", tube(np.array([EL, WR]) * m, [0.048, 0.045]), NAVY, f"arm{side}")
     W = np.array(WR)
-    EX, EZ = unit(1, 0.12, 0), unit(0, 0, 1)
+    EX, EZ = unit(1, 0.28 if fit else 0.12, 0), unit(0, 0, 1)
     # the plane of the scythe turned a little toward the front cameras, faces forward and back
     OUT, C, N = crescent(CL, WD, (0.5, 0.5))
     k.add("scythe", slab(OUT, W + np.array([0.0, -0.005, 0.0]), EX, EZ, 0.03), BLADE, "arm{s}", fuse=False,
@@ -197,17 +205,18 @@ def garchomp_mega(src, out, z=False):
               mirror=True, surface="shell")
 
     # The tail: thick at the hips, long and low, a broad shark's fin of two lobes, the upper hooked
-    k.add("tail", tube([(0, 0.1, 0.45), (0, 0.3, 0.33), (0, 0.52, 0.21), (0, 0.74, 0.16)],
+    k.add("tail", tube([(0, 0.1, 0.45), (0, ty(0.3), 0.33), (0, ty(0.52), 0.21), (0, ty(0.74), 0.16)],
                        [0.11, 0.085, 0.055, 0.028]), NAVY, "tail")
-    CF = [(0.66, 0.16), (0.8, 0.24), (0.9, 0.36), (0.98, 0.45), (0.88, 0.2), (0.95, 0.04), (0.72, 0.12)]
+    CF = [(ty(a), b) for a, b in
+          [(0.66, 0.16), (0.8, 0.24), (0.9, 0.36), (0.98, 0.45), (0.88, 0.2), (0.95, 0.04), (0.72, 0.12)]]
     k.add("tailfin", slab(CF, (0, 0, 0), (0, 1, 0), (0, 0, 1), 0.032), NAVY, "tail", fuse=False, surface="scales")
-    k.add("tailtop", slab([(0.36, 0.3), (0.5, 0.36), (0.46, 0.25)], (0, 0, 0), (0, 1, 0), (0, 0, 1), 0.03), NAVY,
-          "tail", fuse=False, surface="scales")
+    k.add("tailtop", slab([(ty(a), b) for a, b in [(0.36, 0.3), (0.5, 0.36), (0.46, 0.25)]], (0, 0, 0), (0, 1, 0),
+                          (0, 0, 1), 0.03), NAVY, "tail", fuse=False, surface="scales")
     if z:
-        k.paint(lambda P: inside(np.abs(P[:, 1] - 0.45) - 0.014, 0.003) * inside(np.abs(P[:, 0]) - 0.08, 0.004),
+        k.paint(lambda P: inside(np.abs(P[:, 1] - ty(0.45)) - 0.014, 0.003) * inside(np.abs(P[:, 0]) - 0.08, 0.004),
                 YELLOW, on=["tail"])
     else:
-        k.paint(lambda P: sum(inside(np.abs(P[:, 1] - y) - 0.008, 0.003) for y in (0.4, 0.47))
+        k.paint(lambda P: sum(inside(np.abs(P[:, 1] - ty(y)) - 0.008, 0.003) for y in (0.4, 0.47))
                 * inside(np.abs(P[:, 0]) - 0.06, 0.004), DARK, on=["tail"])
 
     if z:
@@ -269,4 +278,4 @@ def garchomp_mega(src, out, z=False):
 
 if __name__ == "__main__":
     src, dst = args()
-    garchomp_mega(src, dst)
+    garchomp_mega(src, dst, fit=True)

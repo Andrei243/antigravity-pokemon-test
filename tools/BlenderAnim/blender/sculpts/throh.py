@@ -144,14 +144,15 @@ def throh(src, out):
 
     # The sleeves: thick white tubes from the shoulders, forward and a little down; the model's left hand higher
     ARMS = (("R", 1, (0.15, 0.0, 0.44), (0.232, -0.06, 0.37), (0.235, -0.15, 0.33)),
-            ("L", -1, (0.15, 0.0, 0.44), (0.235, -0.07, 0.4), (0.24, -0.175, 0.41)))
+            ("L", -1, (0.15, 0.0, 0.44), (0.236, -0.05, 0.4), (0.226, -0.13, 0.41)))
     for side, s, sh, el, wr in ARMS:
         m = np.array([s, 1, 1.0])
         SH, EL, WR = np.array(sh) * m, np.array(el) * m, np.array(wr) * m
         k.add(f"sleeve{side}", tube([SH, EL, WR], [0.074, 0.068, 0.064]), GI, f"arm{side}", surface="cloth")
     # the hands: the right low, reaching forward, palm down; the left at the chest, palm forward, fingers up
     hand(k, "handR", "armR", (0.235, -0.195, 0.33), (0.0, -1, -0.12), (0, -0.15, -1), RED, size=1.1)
-    hand(k, "handL", "armL", (-0.23, -0.215, 0.415), (0.05, -0.6, 1), (0, -1, -0.3), RED, size=1.1)
+    # (the raised hand drawn in toward the chest, so that the board's diagonal keeps the model in its cell)
+    hand(k, "handL", "armL", (-0.22, -0.15, 0.415), (0.05, -0.5, 1), (0, -1, -0.3), RED, size=1.1)
 
     # The T on the face: a brow bar sloping to the middle, a bar down the nose (in every state: before the build)
     T = polygon([(-0.22, -0.92), (0.22, -0.92), (0.18, 0.0), (1.0, 0.22), (1.0, 0.52), (0.0, 0.32), (-1.0, 0.52),

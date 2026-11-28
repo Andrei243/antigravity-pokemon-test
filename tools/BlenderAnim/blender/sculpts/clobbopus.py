@@ -142,25 +142,33 @@ def quadrant(d):
     return ("legR" if d[1] < 0 else "hindR") if d[0] > 0 else ("legL" if d[1] < 0 else "hindL")
 
 
-def arms(k):
-    """Cream arms down and forward to great navy gloves held low before the body."""
-    sh = np.array([0.082, -0.02, 0.112])
-    wrist = np.array([0.122, -0.09, 0.072])
-    gc = np.array([0.13, -0.122, 0.058])
-    k.add("arm", tube([sh, (0.11, -0.055, 0.088), wrist], [0.03, 0.026, 0.024], seg=20, per=6), CREAM, "arm{s}",
-          mirror=True)
-    k.add("glove", ell(gc, (0.054, 0.052, 0.052), sub=4), NAVY, "arm{s}", mirror=True)
-    # the mauve cuff at the wrist, a loose band
-    d = gc - wrist; d /= np.linalg.norm(d)
-    k.add("cuff", ring_band(wrist + d * 0.004, d, 0.0255, 0.014, thick=0.006), MAUVE, "arm{s}", fuse=False,
-          mirror=True)
-    # the round orange pad on the glove's front, and an orange spot under the wrist
-    nd = unit(0.3, -0.9, 0.2)
-    p = gc + nd * 0.05
-    k.add("pad", oriented(p, (0.031, 0.031, 0.011), nd), ORANGE, "arm{s}", fuse=False, mirror=True)
-    nu = unit(0.25, -0.35, -0.9)
-    q = np.array([0.112, -0.068, 0.08]) + nu * 0.02
-    k.add("spot", oriented(q, (0.012, 0.012, 0.004), nu), ORANGE, "arm{s}", fuse=False, mirror=True)
+GUARD = {1: -0.04, -1: 0.05}     # each fist moved forward (-) or back (+) in y, by side (+X is R): a boxer's guard
+
+
+def arms(k, guard=GUARD):
+    """Cream arms down and forward to great navy gloves held low before the body, in a guard: the right (+X) fist a
+    little forward, the left drawn back (the game's board looks along the diagonal from the model's front-left, and
+    the left fist held level with the right set the cell's edge and was cut)."""
+    for s in (1, -1):
+        side, mv = ("R" if s > 0 else "L"), np.array([0.0, guard[s], 0.0])
+        X = np.array([s, 1.0, 1.0])
+        sh = np.array([0.082, -0.02, 0.112]) * X
+        wrist = np.array([0.122, -0.09, 0.072]) * X + mv
+        gc = np.array([0.13, -0.122, 0.058]) * X + mv
+        k.add("arm" + side, tube([sh, np.array((0.11, -0.055, 0.088)) * X + mv * 0.5, wrist], [0.03, 0.026, 0.024],
+                                 seg=20, per=6), CREAM, "arm" + side)
+        k.add("glove" + side, ell(gc, (0.054, 0.052, 0.052), sub=4), NAVY, "arm" + side)
+        # the mauve cuff at the wrist, a loose band
+        d = gc - wrist; d /= np.linalg.norm(d)
+        k.add("cuff" + side, ring_band(wrist + d * 0.004, d, 0.0255, 0.014, thick=0.006), MAUVE, "arm" + side,
+              fuse=False)
+        # the round orange pad on the glove's front, and an orange spot under the wrist
+        nd = unit(0.3 * s, -0.9, 0.2)
+        p = gc + nd * 0.05
+        k.add("pad" + side, oriented(p, (0.031, 0.031, 0.011), nd), ORANGE, "arm" + side, fuse=False)
+        nu = unit(0.25 * s, -0.35, -0.9)
+        q = np.array([0.112, -0.068, 0.08]) * X + mv + nu * 0.02
+        k.add("spot" + side, oriented(q, (0.012, 0.012, 0.004), nu), ORANGE, "arm" + side, fuse=False)
 
 
 def marks(k):
