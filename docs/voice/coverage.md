@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 160 | 160 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1815 | 1752 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14357 | 13768 | 589 | 17 | 36 |
+| Scripts (`script:`) | 14358 | 13769 | 589 | 17 | 36 |
 | People of the world (`world:`) | 8102 | 8063 | 39 | 4 | 0 |
-| **All** | 24574 | 23880 | 694 | 22 | 36 |
+| **All** | 24575 | 23881 | 694 | 22 | 36 |
 
 ## Not voiced, by decision
 
@@ -102,7 +102,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:girl (any)` | 75 | 0 |
 | `prof_kukui` | 73 | 1 |
 | `class:pokémon_ranger (any)` | 70 | 0 |
-| `hop` | 69 | 0 |
+| `hop` | 70 | 0 |
 | `prof_juniper` | 69 | 0 |
 | `stall_keeper` | 69 | 12 |
 | `class:backpacker (any)` | 68 | 0 |

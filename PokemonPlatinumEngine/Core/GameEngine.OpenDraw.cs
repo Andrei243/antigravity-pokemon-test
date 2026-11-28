@@ -188,7 +188,7 @@ public partial class GameEngine
         float lift = swimming ? (float)OpenBody.SwimDepth - RotomBikeArt.FloatDraught - (RotomBikeArt.WheelRadius - RotomBikeArt.FloatsUnderAxle) : 0f;
         var draw = RotomBikeArt.Place(model, feet, yaw, lift, openBikeRidden, seat + shift, flow.Story.Has(OpenGrants.BikeWaterFlag));
         var riderRoot = Matrix4x4.CreateTranslation(shift) * draw.Root;
-        openBikeTold = $"the bike: lift {lift:0.00} m, the rider's crank {crank.Y:0.000} m up and {crank.Z:0.000} m ahead moved by ({shift.Y:0.000}, {shift.Z:0.000}), the saddle {(seat + shift).Y:0.000} m up, the kit {(draw.Kit ? "on" : "off")}, ridden {openBikeRidden:0.0} m";
+        openBikeTold = $"the bike: lift {lift:0.00} m, the rider's crank {crank.Y:0.000} m up and {crank.Z:0.000} m ahead moved by ({shift.Y:0.000}, {shift.Z:0.000}), the saddle {(seat + shift).Y:0.000} m up, the kit on {draw.Kit}, ridden {openBikeRidden:0.0} m";
         return (draw, riderRoot);
     }
 
