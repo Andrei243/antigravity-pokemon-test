@@ -52,6 +52,7 @@ internal sealed class OpenRenderer
     private readonly OpenRings rings = new();
     private readonly List<WeatherPiece> pieces = new();
     private readonly List<WeatherPiece> beamPieces = new();
+    private readonly List<WeatherPiece> beamSolids = new();
     private readonly OpenFoliage foliage = new();
     private readonly OpenBuildingKit buildings = new();
     private readonly OpenFigureDraw figureDraw = new();
@@ -657,16 +658,24 @@ internal sealed class OpenRenderer
     /// </summary>
     private void DrawBeams(OpenScene scene)
     {
-        DenBeams.Pieces(scene.Beams ?? Array.Empty<DenBeam>(), scene.Eye, scene.Time, beamPieces);
-        BeamPieces = beamPieces.Count;
-        if (beamPieces.Count == 0) return;
+        DenBeams.Pieces(scene.Beams ?? Array.Empty<DenBeam>(), scene.Eye, scene.Time, beamPieces, beamSolids);
+        BeamPieces = beamPieces.Count + beamSolids.Count;
+        if (BeamPieces == 0) return;
+        // A black crystal's body first, over the picture; then every light, added to it
+        DrawBeamRibbons(scene, beamSolids, BlendMode.Alpha);
+        DrawBeamRibbons(scene, beamPieces, BlendMode.Additive);
+    }
+
+    private static void DrawBeamRibbons(OpenScene scene, List<WeatherPiece> pieces, BlendMode blend)
+    {
+        if (pieces.Count == 0) return;
         Rlgl.DrawRenderBatchActive();
-        Raylib.BeginBlendMode(BlendMode.Additive);
+        Raylib.BeginBlendMode(blend);
         Rlgl.DisableDepthMask();
         Rlgl.DisableBackfaceCulling();
         Rlgl.SetTexture(Rlgl.GetTextureIdDefault());
         Rlgl.Begin(DrawMode.Quads);
-        foreach (var piece in beamPieces)
+        foreach (var piece in pieces)
         {
             var along = piece.Head - piece.Tail;
             var toEye = scene.Eye - (piece.Head + piece.Tail) * 0.5f;
@@ -676,7 +685,8 @@ internal sealed class OpenRenderer
             var c = piece.Colour;
             // Additive: the alpha scales the colour, so a faint halo adds little
             float a = c.A / 255f;
-            Rlgl.Color4ub((byte)(c.R * a), (byte)(c.G * a), (byte)(c.B * a), 255);
+            if (blend == BlendMode.Alpha) Rlgl.Color4ub(c.R, c.G, c.B, c.A);
+            else Rlgl.Color4ub((byte)(c.R * a), (byte)(c.G * a), (byte)(c.B * a), 255);
             Rlgl.Vertex3f(piece.Head.X - side.X, piece.Head.Y - side.Y, piece.Head.Z - side.Z);
             Rlgl.Vertex3f(piece.Tail.X - side.X, piece.Tail.Y - side.Y, piece.Tail.Z - side.Z);
             Rlgl.Vertex3f(piece.Tail.X + side.X, piece.Tail.Y + side.Y, piece.Tail.Z + side.Z);

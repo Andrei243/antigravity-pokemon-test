@@ -33,10 +33,15 @@ internal static class DenBeams
     /// <summary>The three widths a beam is laid in (a share of <see cref="Width"/>) and how strong each is.</summary>
     private static readonly (float Share, float Strength)[] Layers = { (0.35f, 0.85f), (1f, 0.45f), (2.4f, 0.14f) };
 
-    /// <summary>The ribbons of every beam within <see cref="Reach"/> of the eye, added to <paramref name="into"/>.</summary>
-    public static void Pieces(IReadOnlyList<DenBeam> beams, Vector3 eye, double time, List<WeatherPiece> into)
+    /// <summary>
+    /// The ribbons of every beam within <see cref="Reach"/> of the eye: their light added to <paramref name="into"/>, which
+    /// is drawn additively, and a black crystal's body to <paramref name="solid"/>, which is drawn over the picture first,
+    /// since dark light adds nothing (to <paramref name="into"/> too where no list is handed for it).
+    /// </summary>
+    public static void Pieces(IReadOnlyList<DenBeam> beams, Vector3 eye, double time, List<WeatherPiece> into, List<WeatherPiece>? solid = null)
     {
         into.Clear();
+        solid?.Clear();
         if (beams.Count == 0) return;
         // A two-second breath: between 80 % and 100 % of its light
         float breath = 0.9f + 0.1f * MathF.Sin((float)(time % 3600.0) * MathF.Tau / Breath);
@@ -45,7 +50,7 @@ internal static class DenBeams
             if (Vector3.DistanceSquared(beam.Foot, eye) > Reach * Reach) continue;
             if (beam.Tera is { } tera)
             {
-                Crystal(beam, tera, breath, into);
+                Crystal(beam, tera, breath, into, solid ?? into);
                 continue;
             }
             // A boss of more stars stands a little brighter in its column (four and five stars the brightest)
@@ -80,7 +85,7 @@ internal static class DenBeams
     /// narrowing to a point at its top, and over it a glow of its type's colour, half as wide as a den's beam and under half
     /// as high, fading to nothing as it climbs and breathing as a den's does.
     /// </summary>
-    private static void Crystal(DenBeam beam, Models.TeraType tera, float breath, List<WeatherPiece> into)
+    private static void Crystal(DenBeam beam, Models.TeraType tera, float breath, List<WeatherPiece> into, List<WeatherPiece> solid)
     {
         var colour = CrystalColour(tera);
         var light = Mix(colour, new Color(255, 255, 255, 255), 0.55f);
@@ -94,10 +99,12 @@ internal static class DenBeams
         {
             float y0 = height * i / 4, y1 = height * (i + 1) / 4;
             float width = CrystalWidth * (1f - (i + 0.5f) / 4f * 0.85f);
-            into.Add(new WeatherPiece(beam.Foot + new Vector3(0, y1, 0), beam.Foot + new Vector3(0, y0, 0), width,
-                new Color(body.R, body.G, body.B, (byte)Math.Min(255, (int)(225 * breath * stars)))));
-            into.Add(new WeatherPiece(beam.Foot + new Vector3(0, y1, 0), beam.Foot + new Vector3(0, y0, 0), width * 0.45f,
-                new Color(light.R, light.G, light.B, (byte)Math.Min(255, (int)(235 * breath)))));
+            (black ? solid : into).Add(new WeatherPiece(beam.Foot + new Vector3(0, y1, 0), beam.Foot + new Vector3(0, y0, 0), width,
+                new Color(body.R, body.G, body.B, (byte)(black ? 240 : Math.Min(255, (int)(225 * breath * stars))))));
+            // A black crystal is lit from within in its type's own colour, narrow enough that the dark body shows round it
+            var inner = black ? colour : light;
+            into.Add(new WeatherPiece(beam.Foot + new Vector3(0, y1, 0), beam.Foot + new Vector3(0, y0, 0), width * (black ? 0.28f : 0.45f),
+                new Color(inner.R, inner.G, inner.B, (byte)Math.Min(255, (int)((black ? 170 : 235) * breath)))));
         }
         // The glow over it
         for (int i = 0; i < Lengths; i++)

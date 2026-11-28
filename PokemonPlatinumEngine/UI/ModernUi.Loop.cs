@@ -98,7 +98,8 @@ internal static partial class ModernUi
             case LoopPhase.Over:
             {
                 Dim(sw, sh, 120);
-                var r = new Rectangle(sw / 2f - 450, sh / 2f - 130, 900, 260);
+                // In whichever half of the field the Pokémon isn't, so the one it speaks of is seen
+                var r = new Rectangle(sw / 2f - 450, game.At.Y < 660 ? sh - 320 : 170, 900, 260);
                 Panel(r, 36);
                 string title = Text.Of(screen.Calmed ? "loopCatch.calmed" : "loopCatch.slipped");
                 UiFonts.Draw(title, sw / 2f - UiFonts.Measure(title, 56, UiWeight.Black) / 2f, r.Y + 56, 56, screen.Calmed ? Green : Muted, UiWeight.Black);
