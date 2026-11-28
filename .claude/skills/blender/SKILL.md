@@ -1208,6 +1208,36 @@ not move (the session held it on every built Pokémon model).
 - **Heredocs with apostrophes fail in this machine's Git Bash**: kit code is written with the editing tools, never
   appended through a shell.
 
+## Fitting a model to the board's cell (the thirty corrections, 2026-11-28)
+
+Thirty installed models stood over the cell's edge by the kit's measure; twelve agents brought each to 0.86 to
+0.90 `across`, all accepted at the first look. What worked, in the order to try it:
+
+- **Find the two ends first**: `P = k.points()`, the box's middle, and `r = dx * 0.853 + dy * 0.522` for every
+  point; the largest and the smallest `r` are the parts that count. It was nearly always a hand, claw or leg out
+  at the front-left (-X, -Y) or a tail, wing tip or fern at the back-right (+X, +Y).
+- **One long part moves the box's middle.** A long tail behind (Garchomp-Mega, Rhyperior) pushes the middle back,
+  and the part that is cut is then on the other side, at the front: shortening the tail a fifth freed the hands.
+- **Where the width or the length sets the cell, shortening the long part shrinks the cell with it** and gains
+  little or nothing. Swing the part toward the middle at its own length (Sandaconda's tail, 30 degrees), lift it
+  (Zapdos's rays turned 25 degrees up in the wing's plane, Venusaur-Mega's ferns, Revavroom's pipes), or pull it
+  in until the height sets the cell instead (Charizard-Mega-X's wings).
+- **A part that lies on the diagonal can be turned off it without being seen end-on**: Ferrothorn's vine 20
+  degrees to the side, a fish turned 12 degrees.
+- **Four legs at the corners of a square**: make the footprint a plus, front legs forward and hind legs out
+  sideways (Galvantula), or bring the leg tips under the body with the hips and knees left where they are
+  (Ariados).
+- **A round, low body is 0.905 across by itself**: give its outline hollows and put one on the diagonal (Muk's
+  puddle, eight lobes turned so a gap lies there), or make it a little taller.
+- **A mirrored pair that cannot both come in** (Clobbopus's gloves set the width): an uneven pose, one back and
+  one forward, where the design allows it.
+- **A script others import** is changed through a new parameter whose default is the old value, passed only by
+  the model being corrected; the dependents are then built again and must be the same bytes, or are looked at
+  and brought in too. A decal near a moved limb must be looked at again (Galvantula's eyes were cast onto its
+  new front legs and showed as bars: their cast direction was turned 10 degrees).
+- **Do not go under 0.84**: a model made small in its cell is worse. And do not shrink the face or the signature
+  part; every correction here cost reach, never the head.
+
 ## Not tried yet
 
 Record each here as verified or as failing, with what was run: moving or scaling a part by its bone's vertex group;

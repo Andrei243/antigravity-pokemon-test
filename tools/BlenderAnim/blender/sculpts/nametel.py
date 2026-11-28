@@ -83,12 +83,13 @@ def nametel(src, out):
     k.paint(lambda P: smoothstep(0.15, 0.04, P[:, 2]), SHADE)
     k.paint(lambda P: smoothstep(0.06, 0.0, P[:, 2]), DEEPSHADE)
     k.paint(lambda P: smoothstep(0.08, 0.2, P[:, 1]) * smoothstep(0.3, 0.12, P[:, 2]), SHADE)
-    # twig arms, out and down and a little forward
+    # twig arms, out and down and a little forward (less forward than first built: the left fork's end set the
+    # board's cell)
     for s, nm in ((1, "R"), (-1, "L")):
         m = np.array([s, 1, 1.0])
         root = np.array((0.15, -0.03, 0.18)) * m
-        tip = np.array((0.25, -0.1, 0.1)) * m
-        fork = np.array((0.255, -0.12, 0.155)) * m
+        tip = np.array((0.25, -0.035, 0.1)) * m
+        fork = np.array((0.255, -0.05, 0.155)) * m
         twig_arm(k, s, nm, root, tip, fork, 0.0095)
     # blush and the small smile, in every state
     for s in (1, -1):

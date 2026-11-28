@@ -27,18 +27,20 @@ k.add("point", tube([(0.04, -0.07, 0.245), (0.052, -0.045, 0.288), (0.06, -0.025
       WHITE, "head", mirror=True)
 
 # ---- the wings: long and narrow, up from the shoulder, swept back, the outer half falling toward a forked tip
-WING = [(0.06, 0.0, 0.165), (0.11, 0.03, 0.24), (0.16, 0.07, 0.3), (0.195, 0.14, 0.322), (0.222, 0.225, 0.326)]
+# The hand (the last two points and the fork) runs straight back and a little up from the wrist: swept back and out
+# toward +X it was what the game's board cut (plan 48, the board's measure)
+WING = [(0.06, 0.0, 0.165), (0.11, 0.03, 0.24), (0.16, 0.07, 0.3), (0.158, 0.135, 0.33), (0.15, 0.205, 0.345)]
 k.add("wing", blade(WING, [0.032, 0.046, 0.05, 0.047, 0.04], (-0.6, 0, 0.8), 0.36), WHITE, "wing{s}", mirror=True)
 tip = np.array(WING[-1]); d = unit(*(tip - np.array(WING[-2])))
 side = unit(*np.cross(d, (0, 0, 1)))          # toward the front edge of the right wing
-for j, (a, ln) in enumerate(((0.6, 0.085), (-0.55, 0.08))):
+for j, (a, ln) in enumerate(((0.35, 0.085), (-0.35, 0.08))):
     end = tip + d * ln + side * a * 0.055 + np.array([0, 0, -0.01])
     mid = tip + d * ln * 0.45 + side * a * 0.04
     k.add(f"wingfork{j}", blade([tip - d * 0.03, mid, end], [0.032, 0.024, 0.005], (0, 0, 1), 0.4), WHITE, "wing{s}",
           mirror=True)
 
 # One pale blue band across each wing, two thirds of the way out
-Q = np.array([0.19, 0.125, 0.318]); QD = unit(0.04, 0.08, 0.008)
+Q = np.array([0.158, 0.14, 0.332]); QD = unit(-0.002, 0.065, 0.03)
 def band(P):
     x = np.abs(P[:, 0])
     Pm = np.stack([x, P[:, 1], P[:, 2]], axis=1)

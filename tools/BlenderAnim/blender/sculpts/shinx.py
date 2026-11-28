@@ -62,7 +62,9 @@ k.paint(lambda P: inside(-behind(P), 0.0025) * BODY(P) * (P[:, 1] < 0.12), BLUE)
 # The thin black tail, curling up, a yellow star at its tip
 # It sweeps back and out to the right and holds its star low beside the body, as the 3D model does: raised straight
 # up its star stood behind the head and showed over it from the front
-k.add("tail", tube([(0, 0.27, 0.36), (0.07, 0.4, 0.38), (0.2, 0.5, 0.37), (0.36, 0.55, 0.37)],
+# Curled up beside the rump rather than reaching back and out: run back toward +X it was what the game's board cut
+# (plan 48, the board's measure), and the star now hangs at mid height, still on the +X side and under the ears
+k.add("tail", tube([(0, 0.27, 0.36), (0.05, 0.36, 0.4), (0.11, 0.4, 0.47), (0.17, 0.37, 0.55)],
                    [0.026, 0.023, 0.021, 0.02]), BLACK, "tail")
 def star(V):
     V = V.copy()
@@ -71,7 +73,7 @@ def star(V):
     s = (np.abs(np.cos(th)) ** p + np.abs(np.sin(th)) ** p) ** (-1 / p)
     V[:, 1] *= s; V[:, 2] *= s
     return V
-k.add("star", ell((0.46, 0.58, 0.37), (0.03, 0.1, 0.1), rot=(10, 0, -55), deform=star), YELLOW, "tail", fuse=False,
+k.add("star", ell((0.25, 0.42, 0.55), (0.03, 0.1, 0.1), rot=(10, 0, -55), deform=star), YELLOW, "tail", fuse=False,
       surface="shell")
 
 # The ears' stars, crisp

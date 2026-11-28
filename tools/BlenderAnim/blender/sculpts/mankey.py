@@ -23,11 +23,15 @@ MANKEY = dict(
     ear_base=(0.105, 0.0, 0.5), ear_tip=(0.17, 0.006, 0.605), ear_w=0.05, lining="#B88A68",
     eye_dir=(0.35, -0.935, -0.02), eye_half=(0.035, 0.029), iris=True,
     snout_z=-0.36, snout_r=(0.052, 0.04, 0.036),
-    shoulder=(0.13, 0.0, 0.38), elbow=(0.24, -0.05, 0.33), wrist=(0.255, -0.15, 0.315),
+    shoulder=(0.13, 0.0, 0.38), elbow=(0.228, -0.04, 0.33), wrist=(0.22, -0.108, 0.315),
     arm_r=(0.027, 0.023, 0.021), fist_r=(0.048, 0.052, 0.05), cuff=0.5, brown_arms=False,
     hip=(0.08, 0.0, 0.26), knee=(0.21, -0.05, 0.16), ankle=(0.19, -0.07, 0.06),
     leg_r=(0.04, 0.028, 0.022), brown_from=0.2, feet="long", shackles=False,
     tail=True, vein=False, lid=CREAM,
+    # The tail's curl, out to +X and back: its outer loop brought in toward the body by some 0.03 (and the fists
+    # above by 0.035 out and 0.04 forward), so that the game's board no longer cuts the model
+    tail_pts=[(0, 0.14, 0.3), (0.06, 0.24, 0.25), (0.16, 0.28, 0.25), (0.24, 0.26, 0.31), (0.275, 0.21, 0.4),
+              (0.255, 0.155, 0.45), (0.21, 0.16, 0.43)],
 )
 
 
@@ -229,8 +233,7 @@ def ape(k, P):
         k.paint(lambda P_: inside(np.sqrt((((P_ - C) / R) ** 2).sum(1)) - 1.06, 0.004)
                 * (np.sqrt((((P_ - Sn) / (sr * 1.6)) ** 2).sum(1)) > 1), CREAM)
     if P["tail"]:
-        TP = [(0, 0.14, 0.3), (0.06, 0.24, 0.25), (0.17, 0.3, 0.25), (0.27, 0.28, 0.31), (0.31, 0.22, 0.4),
-              (0.285, 0.16, 0.45), (0.235, 0.165, 0.43)]
+        TP = P["tail_pts"]
         k.add("tail", tube(TP[:4], [0.018, 0.016, 0.015, 0.014]), CREAM, "tail")
         k.add("tailtip", tube(TP[3:], [0.014, 0.014, 0.013, 0.013]), BROWN, "tail")
     face(k, P)

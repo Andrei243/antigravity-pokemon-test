@@ -73,7 +73,7 @@ def revavroom(src, out):
     for s, side in ((1, "R"), (-1, "L")):
         crystal(k, f"crystalup{side}", "body", (0.075 * s, 0.07, 0.26), (0.45 * s, 0.45, 0.8), 0.23, 0.05, 31 + s)
         crystal(k, f"crystalside{side}", "body", (0.14 * s, 0.0, 0.19), (0.85 * s, 0.15, 0.5), 0.16, 0.045, 33 + s)
-        crystal(k, f"crystalback{side}", "body", (0.1 * s, 0.17, 0.17), (0.5 * s, 0.75, 0.4), 0.15, 0.045, 35 + s)
+        crystal(k, f"crystalback{side}", "body", (0.1 * s, 0.17, 0.17), (0.45 * s, 0.6, 0.65), 0.15, 0.045, 35 + s)
     crystal(k, "crystalmid", "body", (0, 0.13, 0.26), (0, 0.55, 0.85), 0.25, 0.055, 37)
 
     # The steel: a block over the rocks and the face plate in front of it
@@ -84,7 +84,7 @@ def revavroom(src, out):
 
     # The fangs, two a side, sweeping out and down
     for s, side in ((1, "R"), (-1, "L")):
-        fang(k, f"fangbig{side}", "head", (0.068 * s, -0.17, 0.24), (1.0 * s, -0.5, -0.4), 0.15, 0.042)
+        fang(k, f"fangbig{side}", "head", (0.068 * s, -0.17, 0.24), (1.0 * s, -0.5, -0.65), 0.125, 0.042)
         fang(k, f"fanglow{side}", "head", (0.055 * s, -0.18, 0.165), (0.65 * s, -0.6, -0.6), 0.1, 0.032)
 
     # The drum on top: white, a black zigzag band round its middle, a black cap
@@ -99,10 +99,11 @@ def revavroom(src, out):
         return np.stack([db[0] + 0.0835 * np.cos(th), db[1] + 0.0835 * np.sin(th), z], axis=-1)
     k.add("zigzag", sculptkit.outward(sheet(zig, 7 * 10 + 1, 3, 0.004)), BLACK, "body", fuse=False, surface="metal")
 
-    # The exhausts: a long pipe from each side back and up, two short ones on each shoulder
+    # The exhausts: a long pipe from each side back and up, two short ones on each shoulder (the long pipes' ends
+    # lifted and brought in, and the big fangs a little shorter and lower, so the board's cell holds them)
     for s, side in ((1, "R"), (-1, "L")):
         V0.exhaust(k, f"pipe{side}", f"arm{side}",
-                   [(0.11 * s, 0.03, 0.29), (0.175 * s, 0.1, 0.315), (0.2 * s, 0.2, 0.33), (0.2 * s, 0.3, 0.35)],
+                   [(0.11 * s, 0.03, 0.29), (0.17 * s, 0.08, 0.325), (0.185 * s, 0.13, 0.37), (0.18 * s, 0.175, 0.425)],
                    [0.026, 0.024, 0.023, 0.024], 0.034, seed=5 + s, spots=5)
         for j, (x, y, dx) in enumerate(((0.1, -0.1, 0.45), (0.115, -0.05, 0.6))):
             base = np.array([x * s, y, 0.31])

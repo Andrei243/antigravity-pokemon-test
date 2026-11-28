@@ -94,7 +94,8 @@ def ivysaur(src, out):
     # Four fern leaves from under the bud: the front pair out and forward, faces to the front; the hind pair out and
     # back, faces behind; all raised in a V and drooping at their tips
     fern(k, "fernf", (0.05, 0.02, 0.47), (0.62, -0.42, 0.62), (0.2, -0.9, 0.2), 0.43, 0.13, "bud", teeth=8, cut=0.5, droop=0.55)
-    fern(k, "fernb", (0.05, 0.14, 0.47), (0.6, 0.58, 0.55), (0.2, 0.85, 0.3), 0.41, 0.12, "bud", teeth=8, cut=0.5, droop=0.55)
+    # (the hind pair a little shorter and higher than first built: the right one's tip set the board's cell)
+    fern(k, "fernb", (0.05, 0.14, 0.47), (0.5, 0.6, 0.7), (0.2, 0.85, 0.3), 0.39, 0.12, "bud", teeth=8, cut=0.5, droop=0.55)
 
     # The patches: a small one on the brow, two on the head's sides, the flanks and the legs
     b.patch(k, b.on_ell(H, HR, (0, -0.35, 0.95)), (0, -0.35, 0.95), (0.042, 0.028), SPOT, b.WIDE)

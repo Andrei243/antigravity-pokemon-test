@@ -78,7 +78,7 @@ def raticate_alola(src, out):
               surface="shell")
     k.add("gums", ell((0, -0.27, 0.43), (0.04, 0.03, 0.05)), "#3A2228", "head")
     # two thick whisker spikes out of each cheek, out and up
-    k.add("whiskA", spike((0.2, -0.24, 0.46), (1, -0.3, 0.55), 0.13, 0.046, 0.034), CREAM, "head", fuse=False,
+    k.add("whiskA", spike((0.2, -0.24, 0.46), (1, -0.3, 0.55), 0.105, 0.046, 0.034), CREAM, "head", fuse=False,
           mirror=True)
     k.add("whiskB", spike((0.21, -0.22, 0.41), (1, -0.15, 0.05), 0.09, 0.04, 0.03), CREAM, "head", fuse=False,
           mirror=True)
@@ -117,8 +117,9 @@ def raticate_alola(src, out):
     k.paint(belly, BELLY, on=["body"])
 
     # The long tail lying out behind and curving up to the right, tan with darker rings
-    TP = [(0, 0.2, 0.12), (0.03, 0.33, 0.06), (0.12, 0.47, 0.05), (0.24, 0.55, 0.1), (0.32, 0.57, 0.22),
-          (0.35, 0.55, 0.36)]
+    # (its end brought round and up, not out, so that the board's diagonal keeps the model in its cell)
+    TP = [(0, 0.2, 0.12), (0.03, 0.33, 0.06), (0.12, 0.44, 0.07), (0.2, 0.49, 0.15), (0.25, 0.49, 0.28),
+          (0.26, 0.45, 0.41)]
     TR = [0.038, 0.032, 0.027, 0.022, 0.018, 0.014]
     k.add("tail", tube(TP, TR, seg=16), TAIL, "tail")
     L = rc.spline(TP)

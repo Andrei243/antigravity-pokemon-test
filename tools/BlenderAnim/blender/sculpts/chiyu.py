@@ -92,7 +92,8 @@ def fins(k):
     T = BC + np.array([0, 0.085, 0.004])
     for s in (1, -1):
         sd = "R" if s > 0 else "L"
-        flame(k, "upper" + sd, T, (0.36 * s, 0.75, 0.58), 0.2, 0.04, "tail", bend=0.3 * s)
+        # the upper lobes' sway held in a little (0.36 and 0.3 before): the right one's tip was what the board cut
+        flame(k, "upper" + sd, T, (0.3 * s, 0.75, 0.58), 0.2, 0.04, "tail", bend=0.18 * s)
         flame(k, "lower" + sd, T + (0, 0, -0.01), (0.42 * s, 0.8, -0.42), 0.12, 0.032, "tail", bend=-0.3 * s)
         flame(k, "side" + sd, BC + (0.07 * s, -0.012, -0.03), (0.6 * s, 0.3, -0.72), 0.07, 0.02,
               "wing" + sd, bend=0.3 * s)

@@ -67,11 +67,12 @@ def flames(name, centre, up, side, n, length, r, bone, spread=1.0):
 # The arms: thick, down and forward to hands of flame by the ground
 for s, side in ((1, "R"), (-1, "L")):
     m = np.array([s, 1, 1.0])
-    k.add(f"arm{side}", tube(np.array([(0.22, -0.05, 0.42), (0.33, -0.09, 0.33), (0.365, -0.14, 0.22)]) * m,
+    k.add(f"arm{side}", tube(np.array([(0.22, -0.05, 0.42), (0.295, -0.09, 0.33), (0.315, -0.135, 0.22)]) * m,
                              [0.075, 0.07, 0.068]), PURPLE, f"arm{side}")
-    HC = np.array([0.37, -0.15, 0.15])
+    HC = np.array([0.32, -0.145, 0.15])
     k.add(f"hand{side}", ell(HC * m, (0.075, 0.075, 0.06)), PURPLE, f"arm{side}")
-    flames(f"handflame{side}", HC * m + (0, 0, -0.01), (0.3 * s, -0.25, 1.0), (1, 0, 0), 7, 0.2, 0.045, f"arm{side}")
+    flames(f"handflame{side}", HC * m + (0, 0, -0.01), (0.15 * s, -0.12, 1.0), (1, 0, 0), 7, 0.2, 0.045, f"arm{side}",
+           spread=0.45)
 # The legs: short and thick under the body, burning away at the feet
 for s, side in ((1, "R"), (-1, "L")):
     m = np.array([s, 1, 1.0])
@@ -91,7 +92,7 @@ def burn(P, centre, z0, z1, reach):
     flat = np.linalg.norm((P - centre)[:, :2], axis=1)
     return (1 - smoothstep(z0, z1, P[:, 2])) * (flat < reach)
 for s in (1, -1):
-    HC = np.array([0.37 * s, -0.15, 0.13]); FC = np.array([0.15 * s, -0.05, 0.03])
+    HC = np.array([0.32 * s, -0.145, 0.13]); FC = np.array([0.15 * s, -0.05, 0.03])
     k.paint(lambda P, c=HC: burn(P, c, 0.2, 0.3, 0.25), FLAME, on=["arm", "hand"])
     k.paint(lambda P, c=HC: burn(P, c, 0.09, 0.17, 0.25), TIPS, on=["arm", "hand"])
     k.paint(lambda P, c=FC: burn(P, c, 0.13, 0.21, 0.2), FLAME, on=["leg", "foot"])

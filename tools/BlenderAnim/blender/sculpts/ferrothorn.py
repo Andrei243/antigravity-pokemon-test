@@ -46,7 +46,7 @@ CHIPS = [(az, el) for el, n, off in ((22, 14, 0), (-14, 14, 12), (-60, 9, 20), (
          np.linspace(-180, 180, n, endpoint=False) + off]
 CHIPS = [(az, el) for az, el in CHIPS if not (abs(az) < 45 and el > 10)]
 VINES = [  # bone, azimuth, the pod's distance out and its height
-    ("vine0", -68, 0.2, 0.33),
+    ("vine0", -88, 0.19, 0.34),          # turned off the board's diagonal (it was -68, 0.2, 0.33: the cell cut it)
     ("vine1", 95, 0.205, 0.37),
     ("vine2", 188, 0.19, 0.35),
 ]

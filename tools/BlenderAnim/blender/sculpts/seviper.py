@@ -21,7 +21,10 @@ e = sibling("ekans")
 NAVY, YELLOW, PURPLE, RED, BLADE_RED = "#283652", "#F0C83C", "#A898D8", "#E0545E", "#E8687A"
 EYE_RED, PUPIL, INK = "#E2404E", "#1A1018", "#16121C"
 
-LINE = [(0.17, 0.385, 0.37), (0.15, 0.345, 0.27), (0.18, 0.28, 0.15), (0.205, 0.17, 0.078), (0.175, -0.03, 0.076),
+# The tail's first three points are swung 12 degrees round toward the middle about (0.205, 0.17) (they were
+# (0.17, 0.385), (0.15, 0.345) and (0.18, 0.28)), and the blade turned 20 degrees further back (below): reaching back
+# and out to +X the blade's tip set the game's board cell's diagonal and it cut the blade.
+LINE = [(0.126, 0.373, 0.37), (0.115, 0.33, 0.27), (0.158, 0.272, 0.15), (0.205, 0.17, 0.078), (0.175, -0.03, 0.076),
         (0.06, -0.21, 0.076), (-0.11, -0.195, 0.076), (-0.21, -0.05, 0.076), (-0.175, 0.105, 0.078),
         (-0.03, 0.193, 0.08), (0.1, 0.135, 0.15), (0.152, 0.01, 0.175), (0.1, -0.09, 0.185), (0.0, -0.128, 0.2),
         (-0.06, -0.1, 0.26), (-0.035, -0.075, 0.355), (0.0, -0.075, 0.435)]
@@ -84,7 +87,7 @@ def tail_blade(k, line):
     """The tail's blade: dark, its back edge red, a notch out of its front, turned out to the right of straight back."""
     c, t, r = line.at(0.0)
     base = c - t * 0.01
-    ex = unit(0.8, 0.6, 0.0)                       # back and well out to +X
+    ex = unit(0.547, 0.837, 0.0)                   # back and out to +X (57 degrees from +X; it was 37)
     ez = np.array([0, 0, 1.0])
     dark = [(-0.03, -0.02), (0.035, -0.02), (0.08, 0.07), (0.115, 0.16), (0.14, 0.24), (0.07, 0.19),
             (0.02, 0.14), (0.034, 0.105), (-0.02, 0.098), (-0.034, 0.05)]

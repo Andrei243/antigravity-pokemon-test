@@ -154,7 +154,7 @@ FAN_N = unit(0.66, -0.75, 0.0)                       # the fan's face (on +X): o
 TIPS = [np.array([0.36, 0.34, 0.95]), np.array([0.47, 0.38, 0.64]), np.array([0.41, 0.4, 0.29])]
 for i in range(3):
     root = np.array([0.05, -0.12 + 0.04 * i, 0.519 - 0.06 * i])
-    tip = TIPS[i]
+    tip = root + (TIPS[i] - root) * (1.0, 0.86, 0.86)[i]      # the lower two drawn in to fit the board's cell
     d = unit(*(tip - root))
     w = np.cross(FAN_N, d); w /= np.linalg.norm(w)   # across the ribbon, in the fan's plane
     ts = np.linspace(0, 1, 7)

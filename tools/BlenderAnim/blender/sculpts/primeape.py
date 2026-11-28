@@ -19,7 +19,7 @@ PRIMEAPE.update(
     ear_base=(0.13, 0.0, 0.575), ear_tip=(0.2, 0.006, 0.69), ear_w=0.058, lining="#E6B0AA",
     eye_dir=(0.36, -0.932, 0.0), eye_half=(0.036, 0.03), iris=False,
     snout_z=-0.34, snout_r=(0.062, 0.048, 0.042),
-    shoulder=(0.16, 0.0, 0.43), elbow=(0.295, -0.06, 0.38), wrist=(0.31, -0.18, 0.365),
+    shoulder=(0.16, 0.0, 0.43), elbow=(0.268, -0.05, 0.38), wrist=(0.265, -0.14, 0.365),
     arm_r=(0.042, 0.036, 0.034), fist_r=(0.068, 0.072, 0.07), cuff=0.0, brown_arms=True,
     hip=(0.09, 0.0, 0.28), knee=(0.225, -0.05, 0.19), ankle=(0.215, -0.06, 0.085),
     leg_r=(0.052, 0.042, 0.036), brown_from=0.0, feet="round", shackles=True,

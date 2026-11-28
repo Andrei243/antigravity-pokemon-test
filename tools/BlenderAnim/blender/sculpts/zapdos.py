@@ -32,7 +32,9 @@ def star(angles, lengths, widths, root=0.11, start=-70, end=100, inner=0.07):
 
 
 ELEV, SWEEP = 36, 24
-WANG = [-30, -3, 25, 53, 80]
+# the rays turned TURN degrees up in the wing's plane: the ray at 25 lay along the board's diagonal and set the cell's edge
+TURN = 25
+WANG = [w - TURN for w in (-30, -3, 25, 53, 80)]
 WLEN = [0.3, 0.41, 0.35, 0.28, 0.2]
 WWID = [13, 14, 13, 12, 11]
 
@@ -75,9 +77,10 @@ def zapdos(src, out):
     if n[1] < 0:
         n = -n                                  # n toward the back: the black lies behind the yellow
     root = np.array([0.08, 0.03, 0.55])
-    k.add("wing", slab(star(WANG, WLEN, WWID, root=0.13), root, ex, ez, 0.032), YELLOW, "wing{s}", fuse=False, mirror=True)
+    k.add("wing", slab(star(WANG, WLEN, WWID, root=0.13, start=-70 - TURN, end=100 - TURN), root, ex, ez, 0.032), YELLOW,
+          "wing{s}", fuse=False, mirror=True)
     k.add("wingblack", slab(star([w + 15 for w in WANG[:3]], [l * 0.8 for l in WLEN[:3]], [8] * 3, root=0.1,
-                                 start=-20, end=75), root + n * 0.022, ex, ez, 0.02), BLACK, "wing{s}", fuse=False,
+                                 start=-20 - TURN, end=75 - TURN), root + n * 0.022, ex, ez, 0.02), BLACK, "wing{s}", fuse=False,
           mirror=True)
     k.add("shoulder", ell(root + ex * 0.02, (0.045, 0.05, 0.045)), YELLOW, "wing{s}", mirror=True)
 

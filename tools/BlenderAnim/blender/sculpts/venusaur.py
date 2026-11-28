@@ -106,8 +106,9 @@ def venusaur(src, out):
         base = TOP + np.array([math.sin(a), -math.cos(a), 0]) * 0.05 - (0, 0, 0.02)
         petal(k, f"petal{i}", base, d, 0.42, 0.18, 0.36, 0.03, "flower", PETAL, spots, PSPOT)
 
-    # The skirt of fern leaves round the trunk's foot, and one lying forward over the brow
-    for name, a, length in (("fernf", 52, 0.44), ("ferns", 105, 0.46), ("fernb", 152, 0.42)):
+    # The skirt of fern leaves round the trunk's foot, and one lying forward over the brow (the side pair 0.44 long,
+    # not 0.46 as first built: the right one's tip set the board's cell)
+    for name, a, length in (("fernf", 52, 0.44), ("ferns", 105, 0.44), ("fernb", 152, 0.42)):
         r = math.radians(a)
         d = (math.sin(r), -math.cos(r), 0.22)
         iv.fern(k, name, (0.06 * math.sin(r), 0.08 - 0.06 * math.cos(r), 0.6), d, (0.1 * math.sin(r), -0.1 * math.cos(r), 1),

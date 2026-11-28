@@ -48,9 +48,11 @@ def point(k, name, root, d, length, radius, bone, colour=YELLOW, sides=4, flat=0
 
 
 def crown(k, c, r, bone, n=34, length=(0.024, 0.036), radius=0.021, seed=595, colour=YELLOW, lowest=-0.15,
-          face=(-0.5, 0.5)):
+          face=(-0.5, 0.5), low=1.0):
     """Broad points of fur spread over the top and sides of a ball (centre c, radii r), leaning out and a little
-    back, longest on the crown; the face (directions with y below face[0] and z below face[1]) left clear."""
+    back, longest on the crown; the face (directions with y below face[0] and z below face[1]) left clear. low < 1
+    shortens the lowest points to that share, eased back to their whole length half way up the ball (Joltik's, so
+    that its flanks keep inside the game's board cell; Galvantula keeps 1)."""
     rs = np.random.RandomState(seed)
     golden = math.pi * (3 - math.sqrt(5))
     for i in range(n):
@@ -63,6 +65,7 @@ def crown(k, c, r, bone, n=34, length=(0.024, 0.036), radius=0.021, seed=595, co
         p, nrm = on_ell(c, r, d)
         lean = unit(*(nrm + np.array([0, 0.25, 0.1]) + rs.normal(size=3) * 0.12))
         ln = length[0] + (length[1] - length[0]) * (0.4 + 0.6 * max(z, 0)) * (0.85 + 0.3 * rs.rand())
+        ln *= low + (1 - low) * min(1.0, max(0.0, (z - lowest) / (0.5 - lowest)))
         point(k, f"tuft{i}", p, lean, ln, radius * (0.85 + 0.3 * rs.rand()), bone, colour, flat=0.55, surface="fur")
 
 
@@ -74,8 +77,8 @@ def fringe(k, c, r, bone, xs, z, length, radius, colour=YELLOW):
               colour, surface="fur")
 
 
-def foot(k, name, at, d, bone, radius, cuff=YELLOW, claw=CLAW, n=6, scale=1.0):
-    """A foot's cuff: points of fur round a leg's end, splaying out and down, and two blue claws under it."""
+def foot(k, name, at, d, bone, radius, cuff=YELLOW, claw=CLAW, n=6, scale=1.0, splay=0.9):
+    """A foot's cuff: points of fur round a leg's end, splaying out and down, and two blue claws under it. splay is how far the points lean out from the leg's line (Joltik's are held closer, 0.45, to keep its feet in the board cell)."""
     at = np.array(at, float)
     d = unit(*d)
     a, b = axes(d)
@@ -83,7 +86,7 @@ def foot(k, name, at, d, bone, radius, cuff=YELLOW, claw=CLAW, n=6, scale=1.0):
         t = 2 * math.pi * i / n + 0.3
         out = math.cos(t) * a + math.sin(t) * b
         root = at + out * radius * 0.7
-        point(k, f"{name}cuff{i}", root, out * 0.9 + d * 0.6 + np.array([0, 0, -0.35]),
+        point(k, f"{name}cuff{i}", root, out * splay + d * 0.6 + np.array([0, 0, -0.35]),
               0.024 * scale, 0.008 * scale, bone, cuff, surface="fur")
     side = np.cross(d, (0, 0, 1.0)); side /= np.linalg.norm(side)
     for s in (1, -1):
@@ -111,8 +114,8 @@ def eye_small(u, v):
 
 # --- Joltik --------------------------------------------------------------------------------------------------------
 LEGS = [  # bone, hip (inside the ball), knee, foot, the foot's way (on +X)
-    ("leg{s}", (0.045, -0.018, 0.038), (0.068, -0.046, 0.04), (0.08, -0.058, 0.03), (0.45, -0.55, -0.7)),
-    ("hind{s}", (0.045, 0.024, 0.038), (0.068, 0.046, 0.04), (0.08, 0.055, 0.03), (0.45, 0.55, -0.7)),
+    ("leg{s}", (0.045, -0.018, 0.038), (0.058, -0.024, 0.04), (0.066, -0.027, 0.03), (0.55, -0.28, -0.72)),
+    ("hind{s}", (0.045, 0.024, 0.038), (0.058, 0.038, 0.04), (0.066, 0.043, 0.03), (0.55, 0.28, -0.72)),
 ]
 EYE_D, EYE_HALF = (0.41, -1, -0.28), (0.016, 0.0215)
 SMALL_D, SMALL_HALF = (0.2, -1, 0.14), (0.0058, 0.0095)
@@ -132,14 +135,14 @@ def joltik(src, out):
         k.add("leg" + bone[:3], tube([hip, knee, ft], [0.027, 0.025, 0.022]), YELLOW, bone, mirror=True)
         k.add("ankle" + bone[:3], ell(ft, (0.025, 0.025, 0.02)), YELLOW, bone, mirror=True)
     # the crown of points, the fringe over the lower face
-    crown(k, C, R, "body")
+    crown(k, C, R, "body", length=(0.024, 0.052), low=0.55)
     fringe(k, C, R, "head", (-0.36, -0.12, 0.12, 0.36), -0.82, 0.026, 0.013)
     # the feet's cuffs and claws (written for both sides: the claws' sideways lean must mirror)
     for bone, hip, knee, ft, d in LEGS:
         for s in (1, -1):
             m = np.array([s, 1, 1.0])
             foot(k, ("R" if s > 0 else "L") + bone[:3], np.array(ft) * m, np.array(d) * m, bone.format(s="R" if s > 0 else "L"),
-                 0.022, scale=1.15)
+                 0.022, scale=1.05, splay=0.45)
     # the two small eyes never blink: in every state
     for s in (1, -1):
         p, n = on_ell(C, R, (SMALL_D[0] * s, SMALL_D[1], SMALL_D[2]))

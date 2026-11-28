@@ -232,7 +232,7 @@ LAYOUT = {
     "curly": dict(curly=((0.0, 0.06, RAISED), 0, 1.2), stretchy=((-0.165, -0.06, 0.012), 6, 1.0),
                   droopy=((0.165, -0.04, 0.012), -6, 1.0)),
     "droopy": dict(droopy=((0.0, 0.0, RAISED), 0, 1.2), curly=((-0.165, 0.03, 0.012), 6, 1.0),
-                   stretchy=((0.16, 0.08, 0.012), -6, 1.0)),
+                   stretchy=((0.16, 0.08, 0.012), 6, 1.0)),       # its fluke turned in: at -6 the cell cut it
     "stretchy": dict(stretchy=((0.0, 0.02, RAISED), 0, 1.2), droopy=((-0.165, -0.07, 0.012), 6, 1.0),
                      curly=((0.16, 0.08, 0.012), -6, 1.0)),
 }

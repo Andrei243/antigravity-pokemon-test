@@ -50,6 +50,12 @@ def flame_along(k, name, base, d, length, w, outer, heart, bone, licks=((0.35, 0
           heart, bone, fuse=False, glow=heart)
 
 
+def pulled(p, a0=0.29, f=0.6):
+    """A point of Mega Charizard X's wing outline with the outer wing, past a = a0, pulled in to f of its reach."""
+    a, b = p
+    return (a0 + (a - a0) * f if a > a0 else a, b)
+
+
 class Look:
     """Mega Charizard X: what the frame asks of a form."""
     BODY, BELLY = "#3A3D49", "#7CC8F0"
@@ -64,10 +70,14 @@ class Look:
     WING_EX = unit(0.82, 0.48, 0.2)
     WING_EZ = unit(0.3, 0.22, 1.0)
     WING_SCALE = 1.38
-    WING = [(0.0, 0.03), (0.2, 0.3), (0.5, -0.07), (0.4, -0.05), (0.43, -0.22), (0.31, -0.08), (0.29, -0.27),
-            (0.2, -0.1), (0.15, -0.23), (0.08, -0.07), (0.03, -0.12), (0.0, -0.07)]
-    TOP, TIP = (0.2, 0.3), (0.5, -0.07)
-    STRUTS = [(0.43, -0.22), (0.29, -0.27), (0.15, -0.23)]
+    # The outer wing, past a = 0.29, is pulled in to 0.6 of its reach (and the tip raised a little) so that the +X
+    # wing's tip, swept out and back along the board's diagonal, keeps within the game's cell (plan 48, the board's
+    # cuts). Only X's own outline is pulled: wing_frame and wing_point stay as they were for the forms grown from it.
+    WING = [pulled(p) for p in [(0.0, 0.03), (0.2, 0.3), (0.5, -0.05), (0.4, -0.05), (0.43, -0.22), (0.31, -0.08),
+                                (0.29, -0.27), (0.2, -0.1), (0.15, -0.23), (0.08, -0.07), (0.03, -0.12), (0.0, -0.07)]]
+    TOP, TIP = (0.2, 0.3), pulled((0.5, -0.05))
+    LEAD = pulled((0.36, 0.12))
+    STRUTS = [pulled((0.43, -0.22)), (0.29, -0.27), (0.15, -0.23)]
     MEMBRANE_FRONT, MEMBRANE_BACK = "#2B7FD0", "#22609E"
 
     def wing_frame(self):
@@ -90,7 +100,7 @@ class Look:
         k.add("wingface", slab(inner, self.WING_ROOT + n * 0.0105, ex, ez, 0.006), self.MEMBRANE_FRONT, "wing{s}",
               fuse=False, mirror=True)
         wp = self.wing_point
-        lead = outward(tube([wp(0.0, 0.02), wp(0.1, 0.17), wp(*self.TOP), wp(0.36, 0.12), wp(*self.TIP)],
+        lead = outward(tube([wp(0.0, 0.02), wp(0.1, 0.17), wp(*self.TOP), wp(*self.LEAD), wp(*self.TIP)],
                             [0.04, 0.032, 0.026, 0.019, 0.012]))
         k.add("wingedge", lead, self.BODY, "wing{s}", fuse=False, mirror=True)
         # Black struts from the top to each point, on both faces

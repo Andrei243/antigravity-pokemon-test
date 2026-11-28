@@ -37,12 +37,12 @@ def drip(k, name, top, length, r, bone, colour=PURPLE):
                      [r * 0.8, r * 0.75, r * 1.15], seg=14), colour, bone)
 
 
-def hand(k, s, H, size, bone, fingers=4, spread=34):
+def hand(k, s, H, size, bone, fingers=4, spread=34, turn=18):
     """A soft hand of ooze at H with stubby fingers fanned forward and out (s the side)."""
     m = np.array([s, 1, 1.0])
     k.add(f"hand{'R' if s > 0 else 'L'}", ell(H * m, (size * 1.0, size * 0.95, size * 0.62)), PURPLE, bone)
     for j in range(fingers):
-        a = math.radians(-spread + 2 * spread * j / max(fingers - 1, 1) + 18)
+        a = math.radians(-spread + 2 * spread * j / max(fingers - 1, 1) + turn)
         d = np.array([math.sin(a), -math.cos(a), -0.12])
         d /= np.linalg.norm(d)
         b = H + d * size * 0.6
@@ -103,8 +103,10 @@ MOUTHR = (0.07, 0.055, 0.082)
 FLOORC = np.array([0.0, -0.112, 0.263])        # a second cutter in the mouth's lower part: its pale floor
 FLOORR = (0.052, 0.045, 0.031)
 SHOULDER = (0.12, -0.05, 0.24)
-ARM = [SHOULDER, (0.175, -0.12, 0.215), (0.215, -0.19, 0.175)]
-HAND = np.array([0.228, -0.235, 0.155])
+ARM = [SHOULDER, (0.162, -0.118, 0.212), (0.165, -0.185, 0.175)]
+HAND = np.array([0.143, -0.222, 0.155])
+ARM_TURN = 0                                    # the fingers fanned this far outward (degrees): the board
+ARM_DRIP = (0.165, -0.15, 0.17)                 # the drip under each forearm
 
 
 def mouth_box(P):
@@ -137,8 +139,8 @@ if __name__ == "__main__":
     for s in (1, -1):
         b = "armR" if s > 0 else "armL"
         arm(k, s, ARM, [0.058, 0.05, 0.046], b)
-        hand(k, s, HAND, 0.05, b)
-        drip(k, f"armdrip{'R' if s > 0 else 'L'}", np.array([0.19, -0.15, 0.165]) * (s, 1, 1), 0.05, 0.017, b)
+        hand(k, s, HAND, 0.05, b, turn=ARM_TURN)
+        drip(k, f"armdrip{'R' if s > 0 else 'L'}", np.array(ARM_DRIP) * (s, 1, 1), 0.05, 0.017, b)
 
     # The mouth: a tall oval carved in the front under the head, its top leaning forward, a pale floor within
     k.add("mouth", ell(MOUTHC, MOUTHR, rot=(-14, 0, 0)), MOUTH, "body", carve=True)
