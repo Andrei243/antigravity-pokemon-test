@@ -199,7 +199,7 @@
         "At the Master Rank, the tenth, Leon himself waits for whoever wins twice there."
       ],
       "text": [
-        "La Rangul de Maestru, al zecelea, Leon în persoană îl așteaptă pe cel care câștigă de două ori acolo."
+        "La Rangul Maestru, al zecelea, Leon în persoană îl așteaptă pe cel care câștigă de două ori acolo."
       ]
     },
     {
@@ -215,7 +215,7 @@
         "You need three Pokémon of different species, holding different items, to battle here. {banned} may not take part."
       ],
       "text": [
-        "Ca să lupți aici îți trebuie trei Pokémon de specii diferite, cu obiecte diferite. {banned} nu pot participa."
+        "Ca să lupți aici îți trebuie trei Pokémon de specii diferite, cu obiecte diferite. Nu pot participa: {banned}."
       ]
     },
     {
@@ -281,7 +281,7 @@
         "Master Rank! Then it's my turn. Three on three, Champion, and this time I'm not holding anything back!"
       ],
       "text": [
-        "Rangul de Maestru! Atunci e rândul meu. Trei contra trei, Campionule, iar de data asta nu mă mai abțin!"
+        "Rangul Maestru! Atunci e rândul meu. Trei contra trei, Campionule, iar de data asta nu mă mai abțin!"
       ]
     },
     {

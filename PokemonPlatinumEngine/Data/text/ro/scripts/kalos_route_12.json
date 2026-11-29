@@ -61,7 +61,7 @@
         "{player} received {number} Battle Point(s)!"
       ],
       "text": [
-        "{player} a primit {number} Punct(e) de Luptă!"
+        "{player} a primit {number} BP!"
       ]
     },
     {
@@ -77,7 +77,7 @@
         "{player} received {number} Battle Point(s)!"
       ],
       "text": [
-        "{player} a primit {number} Punct(e) de Luptă!"
+        "{player} a primit {number} BP!"
       ]
     },
     {
@@ -93,7 +93,7 @@
         "{player} received {number} Battle Point(s)!"
       ],
       "text": [
-        "{player} a primit {number} Punct(e) de Luptă!"
+        "{player} a primit {number} BP!"
       ]
     },
     {
