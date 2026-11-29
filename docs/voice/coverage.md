@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1834 | 1771 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14624 | 14027 | 597 | 17 | 36 |
+| People of the hand-made maps (`map:`) | 1846 | 1783 | 63 | 1 | 0 |
+| Scripts (`script:`) | 14675 | 14078 | 597 | 17 | 36 |
 | People of the world (`world:`) | 8110 | 8071 | 39 | 4 | 0 |
-| **All** | 24900 | 24198 | 702 | 22 | 36 |
+| **All** | 24963 | 24261 | 702 | 22 | 36 |
 
 ## Not voiced, by decision
 
@@ -26,13 +26,13 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a sign | 1810 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 333 |
-| the game's own voice (text) | 2494 |
+| the game's own voice (text) | 2501 |
 
 ## The cast
 
-- Named characters: 1050 voices (437 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
-- Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 608 voices.
-- Archetypes in use: 247, with 746 voices to cast (V5).
+- Named characters: 1058 voices (437 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 616 voices.
+- Archetypes in use: 248, with 749 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 444.
 
 ## Lines by voice
@@ -42,8 +42,8 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | Voice | Lines | Shown only |
 |---|---|---|
 | `look:gentleman (any)` | 1223 | 54 |
-| `rival` | 629 | 21 |
-| `look:clerk (any)` | 625 | 17 |
+| `rival` | 632 | 21 |
+| `look:clerk (any)` | 626 | 17 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 576 | 10 |
 | `look:lass (any)` | 555 | 22 |
