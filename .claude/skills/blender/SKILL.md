@@ -1194,6 +1194,7 @@ not move (the session held it on every built Pokémon model).
 | `cord(pts, radius, strands=2, turns=6)` | A twisted cord: a list with one shape a strand, each added under its own name and colour. Three strands read as a braid |
 | `scroll(c, normal, up, r0, r1, turns, radius)` | A flat spiral of tube: an iron curl, a crozier, a carved spiral. Leave `(r1 - r0) / turns` at least three tube radii, or the game fills it in |
 | `flame(base, d, length, width, thick=0.02, lean=0.3, face=...)` | A tongue of flame as a pointed plate turned to the front camera; with `glow=`. A smaller, paler one 0.004 nearer the camera is its heart |
+| `max_cloud(pts, size)`, `max_clouds(c, R, size, n=3, arc=270, turn=35)` | The wisps of crimson cloud a Gigantamax form carries: one along a path, or those that circle a part. Loose, `MAX_RED`, `glow=MAX_RED` |
 | `decal(..., mirror=True, mirror_outline=True)` | The copy at -X takes the outline mirrored too (an almond eye, a brow cut). Without it the copy's outline is the first one's turned round, as the older scripts count on |
 
 - Each closed shape asks its own winding and has its lines in `kitcheck.py`; a shape added to the kit gets its
@@ -1237,6 +1238,39 @@ Thirty installed models stood over the cell's edge by the kit's measure; twelve 
   new front legs and showed as bars: their cast direction was turned 10 degrees).
 - **Do not go under 0.84**: a model made small in its cell is worse. And do not shrink the face or the signature
   part; every correction here cost reach, never the head.
+
+## What the Gigantamax forms taught (2026-11-29)
+
+Thirty-four forms, eleven agents, one round of corrections for eighteen of the thirty-two designs. `S/prompts/gmax.txt` in the session's
+scratch is the task header; what to carry over:
+
+- **A form that is another body is built on its own export and bones**, with the base's script open as the example
+  for the face, the eyes' five states and the palette. `sibling` only where the body really is the base's. The
+  game's older sculptor is a list of parts and bones, and the pictures overrule it more often than not.
+- **The signature mass covers, it is not strapped on**: a shell that is the form (Blastoise) goes over the body
+  with the body hunched under it; built behind a standing base it reads as a backpack. A hood is an open bell
+  with the face inside it, not a ball with a face stuck on.
+- **A flier's or a croucher's legs**: the base's standing legs under a spread-winged form are stilts; tuck them
+  to an eighth of the height. A crouching form's belly is at 0.15 of the height with the elbows and knees out.
+- **Colours are read off the pictures' main tone, not the base's**: five forms came back too light, too dark or
+  one colour where the pictures have two (a dome's top against its hanging band, a hood, a body with highlights).
+- **A tall thin form** (a column, a tower) is thickened by a third and its head grown a quarter, or it is a pole
+  at the game's size. Where the height sets the cell, `across` under 0.84 is right: do not widen for it.
+- **A ball is as wide as it is tall**; flames lie along its upper surface leaning one way. Straight tongues all
+  round it are a drawn sun.
+- **The wisps** (`max_cloud`, `max_clouds`): size 0.04 to 0.05 of the height; in open air a puff clear of the
+  body; never at the sides of a face (earmuffs), round a neck (a collar from behind) or on a tip they hide; two
+  separate wisps read better than three in a ring; none outside the footprint (Centiskorch's past its tail made
+  the whole body a fifth smaller). Against a small head they are head-sized: put them above and behind it.
+- **A twin** (a form the games draw exactly as another) is a script of a few lines that calls the first one's
+  `(src, out)` build on its own export. Its built file is the same bytes as the first's and that is right.
+- **A rider** (the base, whole, standing small on the form's new mass) is the base's own function run through a
+  `Kit` subclass that scales and lifts parts, paint masks and decals (`cinderacegmax.ride`): the face and eyes
+  are then the base's to the digit.
+- **A carved hollow takes its cutter's one colour**; rings inside a mouth are one patch cast into it from the
+  front, and anything that patch could land on (a raised hand) is a loose piece.
+- **A decal near stacked coils or tufts** can be cast onto the wrong surface and show as bars only in another eye
+  state or from behind: look at the Shut sheet and the back view.
 
 ## Not tried yet
 
