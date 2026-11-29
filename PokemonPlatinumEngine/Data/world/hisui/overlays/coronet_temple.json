@@ -6,6 +6,8 @@
   // Pokémon stand inside its walls
   "area": "coronet_temple",
   "bgmTrack": "hisui/coronet_highlands",
+  // Fought on stone, as Spear Pillar is: the open stage would be a pine meadow
+  "battleArena": "Cave",
   "trees": "Pine",
   "architecture": "Hisuian",
   "people": {

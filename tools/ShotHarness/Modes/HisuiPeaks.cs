@@ -56,7 +56,7 @@ partial class Harness
         {
             At(map, x, y, facing);
             game.LocationSign.Hide();
-            Frames(40);
+            Frames(100);
             Shot(shot);
             var area = game.Map.AreaAt(x, y);
             Console.WriteLine($"  {shot}: {map} {x},{y} ({area?.Key}), walkable {game.Map.IsWalkable(x, y)}, behaviour {game.Map.BehaviourAt(x, y)}");
