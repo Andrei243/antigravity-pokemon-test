@@ -385,6 +385,16 @@ public static class VoiceCatalogue
                     foreach (string path in Directory.GetFiles(folder, "*.json"))
                         map.TryAdd(Path.GetFileNameWithoutExtension(path), Path.GetFileName(region));
                 }
+        // An open region's places (plan 32 · OW5: Data/world3d/<region>/places/<key>.json), whose areas have no world folder
+        string open = GameDataFiles.PathOf("world3d");
+        if (Directory.Exists(open))
+            foreach (string region in Directory.GetDirectories(open).OrderBy(p => p, StringComparer.Ordinal))
+            {
+                string folder = Path.Combine(region, "places");
+                if (!Directory.Exists(folder)) continue;
+                foreach (string path in Directory.GetFiles(folder, "*.json"))
+                    map.TryAdd(Path.GetFileNameWithoutExtension(path), Path.GetFileName(region));
+            }
         return map;
     }
 
