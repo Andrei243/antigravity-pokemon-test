@@ -85,6 +85,11 @@ partial class Harness
         game.LocationSign.Hide();
         Frames(30);
         Shot("wh19n_grandtree_inside");
+        // And from the clearing's north row, under the tree, for its crown
+        At("ObsidianFieldlands", 22, 5, Direction.Up);
+        game.LocationSign.Hide();
+        Frames(30);
+        Shot("wh19o_grandtree_crown");
         At("ObsidianFieldlands", 18, 13, Direction.Up);
         game.LocationSign.Hide();
         Frames(10);

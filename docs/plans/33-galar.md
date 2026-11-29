@@ -291,3 +291,4 @@ The faults wave 120's passes saw and left, shot again.
 - **Shots in water** were the harness's: a middle of an area, or a stand before a landmark, that lies under water now moves to the nearest dry walkable ground.
 - Still owed: GL1's shots (`ga00` to `ga5*`, `gas*`), GL2's rustle and GL3's raid shots (skipped this wave).
 
+- **The Mirror's band**: the lighter blue strip along its near shore is in the new shot too, along a curved shore now; its straight upper edge reads as where the water's mirrored picture begins (`gb06` shows such a band, with the far wall's gap in it). Seen and left; not checked from a second angle.
