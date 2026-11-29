@@ -128,7 +128,7 @@ public partial class GameEngine
         KeepTheMountsPowers(field);
         KeepTheBike(field);
         // What the story grants the walker (plan 33 · GL5: Galar's bike fitted for the water), derived every frame
-        field.Grants = OpenGrants.Of(flow.Story, Here.Id);
+        field.Grants = OpenGrants.Of(flow.Story, Data.RegionDatabase.RegionOfMap(field.Map.Name)?.Id); // (the open map's own region, as the bot asks it)
         var stick = InputManager.GetStick();
         bool run = InputManager.IsActionDown(GameAction.Run) != Settings.Autorun;
         var input = new OpenInput(stick.X, stick.Y, run);
