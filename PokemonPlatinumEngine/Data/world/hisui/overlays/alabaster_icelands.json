@@ -1,0 +1,14 @@
+{
+  // The Alabaster Icelands (plan 23 · Z20, second part): drawn by hand, our words. Hisui's fifth and last open area, the
+  // frozen north, reached by the front gate's guards once the professor has told of it: snowfields with their pines and
+  // rocks, a lake in the west on a frozen shore, and the Icepeak Arena in the north-east. Its wild Pokémon stand in sight on
+  // any open ground (wildVisible), a ball may be thrown at one from the field (fieldCatch), and its alphas walk from the
+  // first day
+  "area": "alabaster_icelands",
+  "bgmTrack": "hisui/alabaster_icelands",
+  "trees": "Pine",
+  "architecture": "Hisuian",
+  "wildVisible": true,
+  "fieldCatch": true,
+  "alphas": { "land": [ ["Piloswine", 54, 56], ["Glalie", 54, 56] ], "fromStart": true }
+}

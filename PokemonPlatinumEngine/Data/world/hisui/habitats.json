@@ -1,13 +1,66 @@
 {
   "map": [
-    "...      ",
-    "........~",
-    "........~",
-    ".T......~",
-    ".T.      ",
-    "...      "
+    "...      ...",
+    "........~...",
+    "........~...",
+    ".T......~.T.",
+    ".T.      ...",
+    "...      ..."
   ],
   "areas": [
+    {
+      "key": "alabaster_icelands",
+      "name": "Alabaster Icelands",
+      "cells": "9,0 10,0 11,0 9,1 10,1 11,1 9,2 10,2 11,2",
+      "morning": [
+        "Snorunt",
+        "Bergmite",
+        "Swinub",
+        "Snover",
+        "Sneasel",
+        "Zorua",
+        "Spheal",
+        "Rufflet",
+        "Piloswine",
+        "Glalie",
+        "Abomasnow",
+        "Eevee"
+      ],
+      "day": [
+        "Snorunt",
+        "Bergmite",
+        "Swinub",
+        "Snover",
+        "Sneasel",
+        "Zorua",
+        "Spheal",
+        "Rufflet",
+        "Piloswine",
+        "Glalie",
+        "Abomasnow",
+        "Eevee"
+      ],
+      "night": [
+        "Snorunt",
+        "Bergmite",
+        "Swinub",
+        "Snover",
+        "Sneasel",
+        "Zorua",
+        "Spheal",
+        "Rufflet",
+        "Piloswine",
+        "Glalie",
+        "Abomasnow",
+        "Eevee"
+      ],
+      "surf": [
+        "Basculin",
+        "Magikarp",
+        "Barboach",
+        "Sealeo"
+      ]
+    },
     {
       "key": "cobalt_coastlands",
       "name": "Cobalt Coastlands",
@@ -48,6 +101,54 @@
         "Remoraid",
         "Qwilfish",
         "Mantyke"
+      ]
+    },
+    {
+      "key": "coronet_highlands",
+      "name": "Coronet Highlands",
+      "cells": "9,3 10,3 11,3 9,4 10,4 11,4 9,5 10,5 11,5",
+      "morning": [
+        "Geodude",
+        "Voltorb",
+        "Nosepass",
+        "Bronzor",
+        "Clefairy",
+        "Gible",
+        "Rhyhorn",
+        "Sneasel",
+        "Graveler",
+        "Golbat"
+      ],
+      "day": [
+        "Geodude",
+        "Voltorb",
+        "Nosepass",
+        "Bronzor",
+        "Clefairy",
+        "Gible",
+        "Rhyhorn",
+        "Sneasel",
+        "Graveler",
+        "Golbat"
+      ],
+      "night": [
+        "Geodude",
+        "Voltorb",
+        "Nosepass",
+        "Bronzor",
+        "Clefairy",
+        "Gible",
+        "Rhyhorn",
+        "Sneasel",
+        "Graveler",
+        "Golbat"
+      ],
+      "surf": [
+        "Magikarp",
+        "Barboach",
+        "Golduck",
+        "Whiscash",
+        "Gyarados"
       ]
     },
     {

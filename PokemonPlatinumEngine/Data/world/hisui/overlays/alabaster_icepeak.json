@@ -1,0 +1,15 @@
+{
+  // The Icepeak Arena (plan 23 · Z20, second part): a ring of packed snow in the north-east of the Alabaster Icelands where
+  // the Noble Avalugg, gone into a frenzy, keeps its ground. The Icelands Camp's scout tells of it on the camp's first
+  // arrival (FLAG_HISUI_CAMP_ALABASTER), after which its warden lets the player try to calm it: the fight is the field's
+  // own (Overworld/NobleFight.cs), and its end runs this place's Calmed or DrivenBack (alabaster_icepeak.txt). No wild
+  // Pokémon stand in the ring
+  "area": "alabaster_icepeak",
+  "bgmTrack": "hisui/alabaster_icelands",
+  "trees": "Pine",
+  "architecture": "Hisuian",
+  "people": {
+    "avalugg": { "name": "Avalugg", "npcType": "Pokemon", "species": "Avalugg-Hisui", "script": "Avalugg", "still": true, "hiddenBy": "FLAG_HISUI_AVALUGG_CALMED", "scale": 1.5 },
+    "warden": { "name": "Warden Sigrun", "npcType": "warden", "script": "Warden", "still": true }
+  }
+}

@@ -47,7 +47,7 @@ script Calmed
   say "This stone was in the ashes where it paced. It brings a Growlithe to its full strength, they say. Take it."
   give "Fire Stone"
   setflag FLAG_HISUI_ARCANINE_CALMED
-  objective hisuiExplore
+  objective hisuiHighlandsWord
   end
 
 

@@ -97,6 +97,7 @@ label AfterKleavor
   goto Waiting
 label AfterLilligant
   if not flag FLAG_HISUI_COASTLANDS_OPEN goto Coastlands
+  if flag FLAG_HISUI_ARCANINE_CALMED goto AfterArcanine
   say "Three wild places of Hisui, and every one with more Pokémon than I can count. What a time to be a researcher!"
   end
 label Waiting
@@ -121,6 +122,46 @@ label Coastlands
   setflag FLAG_HISUI_COASTLANDS_OPEN
   objective hisuiCoastlands
   endscene
+  end
+
+# Plan 23 · Z20, second part: once Arcanine is calmed, the word of the Coronet Highlands (rank 5); once Electrode is
+# calmed there, of the Alabaster Icelands (rank 6); once Avalugg is calmed, the Temple of Sinnoh
+label AfterArcanine
+  if flag FLAG_HISUI_ELECTRODE_CALMED goto AfterElectrode
+  if flag FLAG_HISUI_HIGHLANDS_OPEN goto ElectrodeWaiting
+  if var HISUI_RANK < 5 goto Rank
+  scene "The Coronet Highlands"
+  say "{player}! Your rank has gone up again, and the Commander says the Survey Corps is ready for the mountains."
+  say "The Coronet Highlands: ridges and high meadows under the peaks, east of the coast. A fourth camp has been set up there."
+  say "The guards at the front gate will see you through to the Highlands Camp now. Do mind the cold!"
+  setflag FLAG_HISUI_HIGHLANDS_OPEN
+  objective hisuiHighlands
+  endscene
+  end
+label ElectrodeWaiting
+  say "Lord Electrode's warden waits by the Sacred Plaza, in the north-west of the Highlands. Good luck, {player}!"
+  end
+label AfterElectrode
+  if flag FLAG_HISUI_AVALUGG_CALMED goto AfterAvalugg
+  if flag FLAG_HISUI_ICELANDS_OPEN goto AvaluggWaiting
+  if var HISUI_RANK < 6 goto Rank
+  scene "The Alabaster Icelands"
+  say "{player}, the Commander has raised your rank once more, and he has one last place for the Survey Corps."
+  say "The Alabaster Icelands, far to the north: snow and ice as far as the eye can see. Our fifth camp is waiting there."
+  say "The last frenzied Noble lives in those snows, they say. The guards at the front gate will see you through."
+  setflag FLAG_HISUI_ICELANDS_OPEN
+  objective hisuiIcelands
+  endscene
+  end
+label AvaluggWaiting
+  say "Lord Avalugg's warden waits by the Icepeak Arena, in the north-east of the Icelands. Wrap up warm, {player}!"
+  end
+label AfterAvalugg
+  if flag FLAG_HISUI_TEMPLE_DONE goto AfterTemple
+  say "Every Noble calmed! Now only the rift remains. It is rooted at the Temple of Sinnoh, at the head of the Highlands' path."
+  end
+label AfterTemple
+  say "The sky is whole again, and still the Pokédex has empty pages. Shall we fill them, {player}?"
   end
 
 
@@ -150,6 +191,8 @@ label Stay
 # Plan 23 · Z18, second part: once the Mirelands Camp has been come to, the warden takes the player there too (the camps
 # reached, a row each: a later camp is a choice more)
 label Travel
+  if flag FLAG_HISUI_CAMP_ALABASTER goto Travel5
+  if flag FLAG_HISUI_CAMP_CORONET goto Travel4
   if flag FLAG_HISUI_CAMP_COBALT goto Travel3
   choose "Where to, Survey Corps?" "Jubilife Village" "The Mirelands Camp" "Stay here"
   if result == 2 goto Stay
@@ -176,6 +219,37 @@ label Travel3
 label ToVillage
   fade out
   warp "JubilifeVillage" 47 11 down
+  fade in
+  end
+
+# Plan 23 · Z20, second part: once the Highlands Camp, and then the Icelands Camp, have been come to, a row for each
+label Travel4
+  choose "Where to, Survey Corps?" "Jubilife Village" "The Mirelands Camp" "The Coastlands Camp" "The Highlands Camp" "Stay here"
+  if result == 4 goto Stay
+  if result == 3 goto ToHighlands
+  if result == 1 goto ToMirelands
+  if result == 0 goto ToVillage
+  goto ToCoastlands
+label Travel5
+  choose "Where to, Survey Corps?" "Jubilife Village" "The Mirelands Camp" "The Coastlands Camp" "The Highlands Camp" "The Icelands Camp" "Stay here"
+  if result == 5 goto Stay
+  if result == 4 goto ToIcelands
+  if result == 3 goto ToHighlands
+  if result == 1 goto ToMirelands
+  if result == 0 goto ToVillage
+label ToCoastlands
+  fade out
+  warp "CobaltCoastlands" 47 88 up
+  fade in
+  end
+label ToHighlands
+  fade out
+  warp "CoronetHighlands" 47 88 up
+  fade in
+  end
+label ToIcelands
+  fade out
+  warp "AlabasterIcelands" 47 88 up
   fade in
   end
 

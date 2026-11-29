@@ -5,7 +5,7 @@
   // fight is the field's own (Overworld/NobleFight.cs), and its end runs this place's Calmed or DrivenBack
   // (cobalt_firespit.txt). No wild Pokémon stand on the island
   "area": "cobalt_firespit",
-  "bgmTrack": "hisui/obsidian_fieldlands",
+  "bgmTrack": "hisui/cobalt_coastlands",
   "trees": "Pine",
   "architecture": "Hisuian",
   "people": {

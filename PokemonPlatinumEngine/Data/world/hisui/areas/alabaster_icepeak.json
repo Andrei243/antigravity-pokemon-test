@@ -1,0 +1,24 @@
+{
+  "key": "alabaster_icepeak",
+  "index": 17,
+  "name": "Icepeak Arena",
+  "matrix": 5,
+  "kind": "Outdoors",
+  "sign": "Route",
+  "weather": "Snow",
+  "camera": "",
+  "battleBackground": "",
+  "dayMusic": "ALABASTER_ICELANDS",
+  "nightMusic": "ALABASTER_ICELANDS",
+  "bike": false,
+  "running": true,
+  "escapeRope": false,
+  "fly": false,
+  "warps": [],
+  "objects": [
+    { "id": "avalugg", "looks": "avalugg", "movement": "look_south", "x": 78, "z": 5, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "warden", "looks": "warden", "movement": "look_south", "x": 78, "z": 9, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" }
+  ],
+  "signs": [],
+  "triggers": []
+}

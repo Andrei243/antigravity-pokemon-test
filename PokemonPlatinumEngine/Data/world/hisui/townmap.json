@@ -1,22 +1,25 @@
 // The map of Hisui (plan 23 · Z18, second part; docs/data-files.md, "The region map"): Jubilife Village and Prelude Beach,
 // the overworld, laid at 0,3 with the Obsidian Fieldlands north of the village's front gate at 0,0 and the Crimson
-// Mirelands east of both at 3,1, and the Cobalt Coastlands east of the Mirelands at 6,1 (plan 23 · Z20) (`islands`, each
+// Mirelands east of both at 3,1, the Cobalt Coastlands east of the Mirelands at 6,1 (plan 23 · Z20), and the Coronet Highlands at 9,3 with the Alabaster
+// Icelands north of them at 9,0 (plan 23 · Z20, second part) (`islands`, each
 // the cell of its north-west chunk, as Alola's islands are laid: the open areas are matrices of their own, reached through
 // the gate's guards and the camps' wardens). A block on every cell of an open place; every word is ours. Hisui has no Fly
 // (Legends: Arceus's own way between camps is the wardens'), and the Mirelands' and the Coastlands' words wait for the
 // first arrival at their camps.
 {
   "map": "JubilifeVillage",
-  "columns": 9,
+  "columns": 12,
   "rows": 6,
   "islands": {
     "JubilifeVillage": "0,3",
     "ObsidianFieldlands": "0,0",
     "CrimsonMirelands": "3,1",
-    "CobaltCoastlands": "6,1"
+    "CobaltCoastlands": "6,1",
+    "CoronetHighlands": "9,3",
+    "AlabasterIcelands": "9,0"
   },
-  "view": [ 0, 0, 9, 6 ],
-  "cursor": [ 0, 0, 8, 5 ],
+  "view": [ 0, 0, 12, 6 ],
+  "cursor": [ 0, 0, 11, 5 ],
   "start": [ 1, 3 ],
   "hidden": [],
   "areas": [
@@ -30,7 +33,14 @@
     { "key": "crimson_brava", "flag": "FLAG_HISUI_CAMP_CRIMSON", "about": "A clearing ringed with flowers in the north-west of the Mirelands, where the Noble Pokémon of the marsh dances." },
     { "key": "cobalt_coastlands", "flag": "FLAG_HISUI_CAMP_COBALT", "about": "A coast of meadows and long beaches east of the Mirelands, with the open sea beyond." },
     { "key": "cobalt_base_camp", "flag": "FLAG_HISUI_CAMP_COBALT", "about": "The Survey Corps' third camp, fenced in the south of the Coastlands." },
-    { "key": "cobalt_firespit", "flag": "FLAG_HISUI_CAMP_COBALT", "about": "An island of hot rock off the north-east shore, joined to the beach by a bridge, where the Noble Pokémon of the coast keeps its ground." }
+    { "key": "cobalt_firespit", "flag": "FLAG_HISUI_CAMP_COBALT", "about": "An island of hot rock off the north-east shore, joined to the beach by a bridge, where the Noble Pokémon of the coast keeps its ground." },
+    { "key": "coronet_highlands", "flag": "FLAG_HISUI_CAMP_CORONET", "about": "Ridges of rock and high meadows under the peaks east of the coast, with a mountain stream and snow in the north." },
+    { "key": "coronet_base_camp", "flag": "FLAG_HISUI_CAMP_CORONET", "about": "The Survey Corps' fourth camp, fenced in the south of the Highlands." },
+    { "key": "coronet_plaza", "flag": "FLAG_HISUI_CAMP_CORONET", "about": "A ring of old paving in the north-west of the Highlands, where the Noble Pokémon of the mountains rolls." },
+    { "key": "coronet_temple", "flag": "FLAG_HISUI_CAMP_CORONET", "about": "A ruin of old stone at the head of the Highlands' path, where the rift in the sky is rooted." },
+    { "key": "alabaster_icelands", "flag": "FLAG_HISUI_CAMP_ALABASTER", "about": "The frozen north: snowfields of pines and rocks, and a lake in the west that never quite freezes." },
+    { "key": "alabaster_base_camp", "flag": "FLAG_HISUI_CAMP_ALABASTER", "about": "The Survey Corps' fifth and last camp, fenced in the south of the Icelands." },
+    { "key": "alabaster_icepeak", "flag": "FLAG_HISUI_CAMP_ALABASTER", "about": "A ring of packed snow in the north-east of the Icelands, where the Noble Pokémon of the north keeps its ground." }
   ],
   "landmarks": [],
   "blocks": [
@@ -69,7 +79,25 @@
     { "x": 8, "y": 2, "kind": "Route", "name": "Cobalt Coastlands", "area": "cobalt_coastlands" },
     { "x": 6, "y": 3, "kind": "Route", "name": "Cobalt Coastlands", "area": "cobalt_coastlands" },
     { "x": 7, "y": 3, "kind": "Landmark", "name": "Coastlands Camp", "area": "cobalt_base_camp" },
-    { "x": 8, "y": 3, "kind": "Route", "name": "Cobalt Coastlands", "area": "cobalt_coastlands" }
+    { "x": 8, "y": 3, "kind": "Route", "name": "Cobalt Coastlands", "area": "cobalt_coastlands" },
+    { "x": 9, "y": 3, "kind": "Landmark", "name": "Sacred Plaza", "area": "coronet_plaza" },
+    { "x": 10, "y": 3, "kind": "Landmark", "name": "Temple of Sinnoh", "area": "coronet_temple" },
+    { "x": 11, "y": 3, "kind": "Route", "name": "Coronet Highlands", "area": "coronet_highlands" },
+    { "x": 9, "y": 4, "kind": "Route", "name": "Coronet Highlands", "area": "coronet_highlands" },
+    { "x": 10, "y": 4, "kind": "Route", "name": "Coronet Highlands", "area": "coronet_highlands" },
+    { "x": 11, "y": 4, "kind": "Route", "name": "Coronet Highlands", "area": "coronet_highlands" },
+    { "x": 9, "y": 5, "kind": "Route", "name": "Coronet Highlands", "area": "coronet_highlands" },
+    { "x": 10, "y": 5, "kind": "Landmark", "name": "Highlands Camp", "area": "coronet_base_camp" },
+    { "x": 11, "y": 5, "kind": "Route", "name": "Coronet Highlands", "area": "coronet_highlands" },
+    { "x": 9, "y": 0, "kind": "Route", "name": "Alabaster Icelands", "area": "alabaster_icelands" },
+    { "x": 10, "y": 0, "kind": "Route", "name": "Alabaster Icelands", "area": "alabaster_icelands" },
+    { "x": 11, "y": 0, "kind": "Landmark", "name": "Icepeak Arena", "area": "alabaster_icepeak" },
+    { "x": 9, "y": 1, "kind": "Route", "name": "Alabaster Icelands", "area": "alabaster_icelands" },
+    { "x": 10, "y": 1, "kind": "Route", "name": "Alabaster Icelands", "area": "alabaster_icelands" },
+    { "x": 11, "y": 1, "kind": "Route", "name": "Alabaster Icelands", "area": "alabaster_icelands" },
+    { "x": 9, "y": 2, "kind": "Route", "name": "Alabaster Icelands", "area": "alabaster_icelands" },
+    { "x": 10, "y": 2, "kind": "Landmark", "name": "Icelands Camp", "area": "alabaster_base_camp" },
+    { "x": 11, "y": 2, "kind": "Route", "name": "Alabaster Icelands", "area": "alabaster_icelands" }
   ],
   "fly": []
 }

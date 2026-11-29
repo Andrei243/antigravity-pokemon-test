@@ -8,6 +8,7 @@
 # Coming to the village with the trial waiting: a game saved before plan 23 · Z18 kept the last objective of Z17's
 # chapter (999), which is now the Survey Corps' own; the trial's is put back, and no story version is needed
 script OnEnter
+  if flag FLAG_HISUI_ARCANINE_CALMED goto AfterArcanine
   if flag FLAG_HISUI_KLEAVOR_CALMED goto AfterKleavor
   if var VAR_HISUI_STORY != 7 end
   objective hisuiTrial
@@ -17,6 +18,12 @@ script OnEnter
 label AfterKleavor
   if flag FLAG_HISUI_LILLIGANT_WORD end
   objective hisuiLilligantWord
+  end
+# Plan 23 · Z20, second part: a game saved with Arcanine calmed kept the Survey Corps' own objective (999); the word of the
+# Highlands is put back until it is had
+label AfterArcanine
+  if flag FLAG_HISUI_HIGHLANDS_OPEN end
+  objective hisuiHighlandsWord
   end
 
 
@@ -59,6 +66,8 @@ label Trial
   if no end
   goto Through
 label Member
+  if flag FLAG_HISUI_ICELANDS_OPEN goto Where5
+  if flag FLAG_HISUI_HIGHLANDS_OPEN goto Where4
   if flag FLAG_HISUI_COASTLANDS_OPEN goto Where3
   if flag FLAG_HISUI_MIRELANDS_OPEN goto Where
   ask "Out to the Obsidian Fieldlands again, Survey Corps?"
@@ -94,6 +103,38 @@ label ToMirelands
   say "The Mirelands, is it? Watch your footing in that mud."
   fade out
   warp "CrimsonMirelands" 47 88 up
+  fade in
+  end
+# Plan 23 · Z20, second part: once the professor has told of the Coronet Highlands, and then of the Alabaster Icelands, a row for each
+label Where4
+  choose "Out to the wilds, Survey Corps? Where to?" "The Obsidian Fieldlands" "The Crimson Mirelands" "The Cobalt Coastlands" "The Coronet Highlands" "Not now"
+  if result == 4 end
+  if result == 0 goto Through
+  if result == 1 goto ToMirelands
+  if result == 2 goto ToCoastlands
+  goto ToHighlands
+label Where5
+  choose "Out to the wilds, Survey Corps? Where to?" "The Obsidian Fieldlands" "The Crimson Mirelands" "The Cobalt Coastlands" "The Coronet Highlands" "The Alabaster Icelands" "Not now"
+  if result == 5 end
+  if result == 0 goto Through
+  if result == 1 goto ToMirelands
+  if result == 2 goto ToCoastlands
+  if result == 3 goto ToHighlands
+  say "The Icelands? Brr. Take every warm thing you own."
+  fade out
+  warp "AlabasterIcelands" 47 88 up
+  fade in
+  end
+label ToCoastlands
+  say "The Coastlands, is it? Bring something warm. The sea wind is cold."
+  fade out
+  warp "CobaltCoastlands" 47 88 up
+  fade in
+  end
+label ToHighlands
+  say "The Highlands, is it? Mind the falling rocks on the slopes."
+  fade out
+  warp "CoronetHighlands" 47 88 up
   fade in
   end
 

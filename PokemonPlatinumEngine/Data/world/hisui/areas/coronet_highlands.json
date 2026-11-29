@@ -1,0 +1,46 @@
+{
+  "key": "coronet_highlands",
+  "index": 11,
+  "name": "Coronet Highlands",
+  "matrix": 4,
+  "kind": "Outdoors",
+  "sign": "Route",
+  "weather": "Clear",
+  "camera": "",
+  "battleBackground": "",
+  "dayMusic": "CORONET_HIGHLANDS",
+  "nightMusic": "CORONET_HIGHLANDS",
+  "bike": false,
+  "running": true,
+  "escapeRope": false,
+  "fly": false,
+  "warps": [],
+  "objects": [
+    { "id": "guard", "looks": "galaxy_member", "movement": "look_south", "x": 47, "z": 15, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" }
+  ],
+  "signs": [],
+  "triggers": [],
+  "land": [
+    { "species": "Geodude", "level": 34 },
+    { "species": "Voltorb", "form": "Voltorb-Hisui", "level": 35 },
+    { "species": "Nosepass", "level": 35 },
+    { "species": "Bronzor", "level": 34 },
+    { "species": "Clefairy", "level": 35 },
+    { "species": "Gible", "level": 36 },
+    { "species": "Rhyhorn", "level": 36 },
+    { "species": "Sneasel", "form": "Sneasel-Hisui", "level": 36 },
+    { "species": "Graveler", "level": 37 },
+    { "species": "Voltorb", "form": "Voltorb-Hisui", "level": 37 },
+    { "species": "Golbat", "level": 38 },
+    { "species": "Gible", "level": 38 }
+  ],
+  "landRate": 25,
+  "water": [
+    { "species": "Magikarp", "level": 34, "maxLevel": 38 },
+    { "species": "Barboach", "level": 34, "maxLevel": 38 },
+    { "species": "Golduck", "level": 35, "maxLevel": 39 },
+    { "species": "Whiscash", "level": 36, "maxLevel": 40 },
+    { "species": "Gyarados", "level": 37, "maxLevel": 41 }
+  ],
+  "waterRate": 10
+}

@@ -1,0 +1,20 @@
+{
+  "id": 5,
+  "width": 3,
+  "height": 3,
+  "chunks": [
+    "45 46 47",
+    "48 49 50",
+    "51 52 53"
+  ],
+  "areas": [
+    " 2  2  2",
+    " 2  2  2",
+    " 2  2  2"
+  ],
+  "areaKeys": [
+    "alabaster_base_camp",
+    "alabaster_icepeak",
+    "alabaster_icelands"
+  ]
+}

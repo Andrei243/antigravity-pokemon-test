@@ -1,0 +1,38 @@
+# The Temple of Sinnoh at the head of the Coronet Highlands, Hisui (plan 23 · Z20, second part): the story's end. The
+# lines are our own, on Legends: Arceus's beat of the lord of the rift as it is publicly described
+# (docs/mechanics/rulings.md, "The Temple of Sinnoh and the end"): no script of the original is read. The temple's door is
+# kept by a guard (coronet_highlands.txt) until the Noble Avalugg is calmed. The lord of the rift is battled here; once it
+# is beaten or caught the rift closes (FLAG_HISUI_TEMPLE_DONE, which hides it and shows the professor) and Hisui's story
+# ends (HisuiHallOfFame, the region's flag, which opens its post-game: Enamorus in the Brava Arena). A battle lost ends the
+# script before either flag, so the lord waits to be tried again.
+#
+# The people: lord (until the rift closes) and laventon (once it has).
+
+
+# The lord of the rift: its battle, and the story's end
+script Lord
+  scene "The lord of the rift"
+  cry "Dialga"
+  say "A great Pokémon of steel and blue light stands where the rift touches the stone. The air around it shudders as if time were tearing."
+  say "It turns burning eyes on {player}, and its roar shakes the temple's walls!"
+  wildbattle "Dialga-Origin" 65 nofleeing
+  setflag FLAG_HISUI_TEMPLE_DONE
+  hide lord
+  say "The rift above the temple flickers, then folds in on itself like a closing eye. Blue sky spreads over the peaks."
+  show laventon
+  face player laventon
+  speaker "Prof. Laventon"
+  say "{player}! I came running the moment the sky changed. The rift... it's gone! Gone, after all these months!"
+  say "Five Nobles calmed, and now this. Hisui will tell stories of you for a hundred years, mark my words."
+  say "But the Pokédex isn't finished, not by a long way. There are Pokémon out there we've never even seen. Shall we go on?"
+  setflag HisuiHallOfFame
+  objective hisuiExplore
+  endscene
+  end
+
+
+# The professor, in the temple once the rift has closed
+script Laventon
+  speaker "Prof. Laventon"
+  say "The temple is so quiet now. I could spend a lifetime reading these old stones!"
+  end

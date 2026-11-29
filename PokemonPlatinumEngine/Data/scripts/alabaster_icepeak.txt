@@ -1,0 +1,60 @@
+# The Icepeak Arena in the Alabaster Icelands, Hisui (plan 23 · Z20, second part). The lines are our own, on Legends:
+# Arceus's beat of the frenzied Noble as it is publicly described (docs/mechanics/rulings.md, "The Nobles"): no script of
+# the original is read. The Icelands Camp's scout tells of the Noble on the camp's first arrival (FLAG_HISUI_CAMP_ALABASTER,
+# alabaster_base_camp.txt); the warden then lets the player try to calm it. The fight is the field's own
+# (Overworld/NobleFight.cs, begun by `noble`), its body standing as the Hisuian form, and its end runs Calmed or
+# DrivenBack here, which the engine starts. FLAG_HISUI_AVALUGG_CALMED hides Avalugg for good (its hiddenBy) and the
+# Temple of Sinnoh's guard with it.
+#
+# The people: avalugg (until calmed) and warden, always.
+
+
+# The Noble itself, in its frenzy
+script Avalugg
+  cry own
+  say "Avalugg stamps the snow flat, its body of ice groaning like a frozen lake. Its eyes glare with a golden light!"
+  end
+
+
+# The warden: lets the player try once the Icelands Camp has been reached
+script Warden
+  speaker "Warden Sigrun"
+  if flag FLAG_HISUI_AVALUGG_CALMED goto After
+  if not flag FLAG_HISUI_CAMP_ALABASTER goto Away
+  say "Lord Avalugg has trampled this ring since the light split the sky. The ice cracks for a mile when it charges."
+  ask "Four Nobles calmed, they tell me. Will you try with the last?"
+  if no goto NotYet
+  say "Then take these balms. Throw them at it with {key:letsgo}, and keep clear when it charges: it's slow to start, but nothing stops it."
+  say "When it reels, send out a Pokémon to battle it, and its frenzy will ebb all the faster."
+  noble "Avalugg-Hisui"
+  end
+label NotYet
+  say "Warm yourself first, then. Lord Avalugg isn't going anywhere."
+  end
+label Away
+  say "Keep back from the ring! Lord Avalugg is in a fury."
+  end
+label After
+  say "Lord Avalugg sleeps under the snow now, still as a hill. The north is at peace."
+  end
+
+
+# Calmed: the fight's end, started by the engine
+script Calmed
+  cry "Avalugg"
+  say "The golden light fades from Avalugg's eyes. It settles into the snow with a long, deep sigh."
+  speaker "Warden Sigrun"
+  say "It's calm... Lord Avalugg is itself again! Every Noble of Hisui at peace. I never thought I'd see the day."
+  say "This claw was frozen into the ice where it stamped. A Sneasel of the north that holds one by day grows strong, they say. Take it."
+  give "Razor Claw"
+  say "And go to the Temple of Sinnoh, at the top of the Highlands' path. The guard won't stand in your way any more."
+  setflag FLAG_HISUI_AVALUGG_CALMED
+  objective hisuiTemple
+  end
+
+
+# Driven back, or out of balms: the fight's end, started by the engine
+script DrivenBack
+  speaker "Warden Sigrun"
+  say "You're half buried in snow! Rest a while, and come back to me when you want to try again."
+  end

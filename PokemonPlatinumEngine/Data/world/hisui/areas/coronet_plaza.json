@@ -1,0 +1,24 @@
+{
+  "key": "coronet_plaza",
+  "index": 13,
+  "name": "Sacred Plaza",
+  "matrix": 4,
+  "kind": "Outdoors",
+  "sign": "Route",
+  "weather": "Clear",
+  "camera": "",
+  "battleBackground": "",
+  "dayMusic": "CORONET_HIGHLANDS",
+  "nightMusic": "CORONET_HIGHLANDS",
+  "bike": false,
+  "running": true,
+  "escapeRope": false,
+  "fly": false,
+  "warps": [],
+  "objects": [
+    { "id": "electrode", "looks": "electrode", "movement": "look_south", "x": 17, "z": 5, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "warden", "looks": "warden", "movement": "look_south", "x": 17, "z": 9, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" }
+  ],
+  "signs": [],
+  "triggers": []
+}

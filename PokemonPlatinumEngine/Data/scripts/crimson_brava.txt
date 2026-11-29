@@ -56,3 +56,15 @@ script DrivenBack
   speaker "Warden Mareth"
   say "That was too close! Catch your breath, and come back to me when you want to try again."
   end
+
+
+# Plan 23 · Z20, second part: once the rift has closed (HisuiHallOfFame), Enamorus comes to the flowers of the clearing, and
+# is met in battle once (FLAG_HISUI_ENAMORUS_MET, its hiddenBy). Our own: Legends: Arceus's way to it is not followed
+script Enamorus
+  cry "Enamorus"
+  say "A Pokémon wrapped in a warm spring wind drifts over the flowers. Wherever it passes, buds burst open."
+  say "It circles {player} once, curious, then lowers its head as if to test them!"
+  wildbattle "Enamorus" 70 nofleeing
+  setflag FLAG_HISUI_ENAMORUS_MET
+  hide enamorus
+  end

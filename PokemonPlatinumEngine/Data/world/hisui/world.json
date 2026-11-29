@@ -21,7 +21,11 @@
     { "name": "CrimsonMirelands", "matrix": 2, "trees": "Pine" },
     // The Cobalt Coastlands (plan 23 · Z20), matrix 3, reached by the gate's guards and the camps' wardens once the
     // professor has told of them: the Coastlands Camp in its south, the beach and the sea along its east side, Firespit Island
-    { "name": "CobaltCoastlands", "matrix": 3, "trees": "Pine" }
+    { "name": "CobaltCoastlands", "matrix": 3, "trees": "Pine" },
+    // The Coronet Highlands and the Alabaster Icelands (plan 23 · Z20, second part), matrices 4 and 5, reached the same way:
+    // the Highlands with their camp, the Sacred Plaza and the Temple of Sinnoh; the Icelands with their camp and the Icepeak Arena
+    { "name": "CoronetHighlands", "matrix": 4, "trees": "Pine" },
+    { "name": "AlabasterIcelands", "matrix": 5, "trees": "Pine" }
   ],
   "areas": [
     "jubilife_village",
@@ -36,6 +40,15 @@
     "crimson_brava",
     "cobalt_coastlands",
     "cobalt_base_camp",
-    "cobalt_firespit"
+    "cobalt_firespit",
+    // Plan 23 · Z20, second part: the Coronet Highlands with their camp, the Sacred Plaza and the Temple of Sinnoh, and the
+    // Alabaster Icelands with their camp and the Icepeak Arena
+    "coronet_highlands",
+    "coronet_base_camp",
+    "coronet_plaza",
+    "coronet_temple",
+    "alabaster_icelands",
+    "alabaster_base_camp",
+    "alabaster_icepeak"
   ]
 }

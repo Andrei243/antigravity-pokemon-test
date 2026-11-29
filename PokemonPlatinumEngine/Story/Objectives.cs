@@ -358,6 +358,16 @@ public static class Objectives
         (915, "hisuiCoastlandsWord", s => s.Has("FLAG_HISUI_COASTLANDS_OPEN"), true),
         (916, "hisuiCoastlands", s => s.Has("FLAG_HISUI_CAMP_COBALT"), true),
         (917, "hisuiArcanine", s => s.Has("FLAG_HISUI_ARCANINE_CALMED"), true),
+        // Plan 23 · Z20, second part: the rank raised to 5 and the word of the Coronet Highlands, the Highlands Camp reached,
+        // Electrode calmed in the Sacred Plaza; the rank raised to 6 and the word of the Alabaster Icelands, the Icelands Camp
+        // reached, Avalugg calmed in the Icepeak Arena; the lord of the rift met at the Temple of Sinnoh and the story ended
+        (918, "hisuiHighlandsWord", s => s.Has("FLAG_HISUI_HIGHLANDS_OPEN"), true),
+        (919, "hisuiHighlands", s => s.Has("FLAG_HISUI_CAMP_CORONET"), true),
+        (920, "hisuiElectrode", s => s.Has("FLAG_HISUI_ELECTRODE_CALMED"), true),
+        (921, "hisuiIcelandsWord", s => s.Has("FLAG_HISUI_ICELANDS_OPEN"), true),
+        (922, "hisuiIcelands", s => s.Has("FLAG_HISUI_CAMP_ALABASTER"), true),
+        (923, "hisuiAvalugg", s => s.Has("FLAG_HISUI_AVALUGG_CALMED"), true),
+        (924, "hisuiTemple", s => s.Has("HisuiHallOfFame"), true),
         (999, "hisuiExplore", null, false));
 
     // Galar (plan 33 · GL1): the first chapter, Postwick to the train at Wedgehurst Station, by VAR_GALAR_STORY

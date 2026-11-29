@@ -1140,6 +1140,22 @@ public class EvolutionTests
     }
 
     [Fact]
+    public void TestTheHisuianFormsOfTheWildGrowIntoTheirOwnLines()
+    {
+        // Plan 23 · Z20, second part: the Icelands' Sneasel holding the Avalugg warden's Razor Claw by day becomes Sneasler, and
+        // the Coastlands' Qwilfish that knows Barb Barrage (its own move at 28) becomes Overqwil; Johto's Sneasel holding it at night is Weavile
+        var day = new EvolutionContext { Region = RegionDatabase.Hisui };
+        var sneasel = Pokemon.InForm(PokemonDatabase.Get("Sneasel")!, "Sneasel-Hisui", 46);
+        sneasel.HeldItem = Item("Razor Claw");
+        Assert.Equal("Sneasler", Evolution.Find(sneasel, EvolutionTrigger.LevelUp, day)!.TargetSpecies);
+        var qwilfish = Pokemon.InForm(PokemonDatabase.Get("Qwilfish")!, "Qwilfish-Hisui", 30);
+        Assert.Contains(qwilfish.Moves, m => m.Data.Name == "Barb Barrage");
+        Assert.Equal("Overqwil", Evolution.Find(qwilfish, EvolutionTrigger.LevelUp, day)!.TargetSpecies);
+        // The Icelands' lake holds the white-striped Basculin that grows into Basculegion
+        Assert.Contains(PokemonDatabase.Get("Basculin")!.Evolutions!, e => e.TargetSpecies == "Basculegion" && e.FromForm == "Basculin-White-Striped");
+    }
+
+    [Fact]
     public void TestOwnTempoRockruffEvolvesAtDusk()
     {
         var dusk = new EvolutionContext { IsDusk = true };
