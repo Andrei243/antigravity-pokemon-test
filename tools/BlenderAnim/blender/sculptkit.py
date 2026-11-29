@@ -1217,6 +1217,8 @@ def variant(base, function, src, out, recolor=None, skip=(), own=None, args=(), 
     A form that is its base in other colours, with parts left out and parts of its own (a season's coat, a flower's
     colour, a memory disc, a cream and its sweet): builds the script `base`'s model by its own `function(src, out,
     *args, **kwargs)` through a kit that swaps colours. The base's script is not touched and builds as ever.
+    function=None: the base has no build function (it builds as it is read, or in the lines under its
+    `if __name__ == "__main__":`), and is run whole as it stands, on the src and out of this run's own command line.
     recolor: {old: new}, both as the base writes its colours ("#E8A0B4"): every part, glow, paint and patch of an old
     colour takes the new one, and a patch whose colour is worked out point by point has each point of an old colour
     swapped (an eye's iris, a band of a painted patch). skip: names of the base's parts to leave out (a name ending
@@ -1224,7 +1226,7 @@ def variant(base, function, src, out, recolor=None, skip=(), own=None, args=(), 
     adds the form's own parts, in the base's space and on its bones, just before the body is built. With no recolor,
     skip or own it builds the base itself, to the byte.
     """
-    module = sibling(base)
+    plain = Kit
     lin = lambda c: srgb(c) if isinstance(c, str) else np.array(c, float)
     table = [(lin(a), b) for a, b in (recolor or {}).items()]
 
@@ -1249,21 +1251,21 @@ def variant(base, function, src, out, recolor=None, skip=(), own=None, args=(), 
     def left_out(name):
         return any(name == s or (s.endswith("*") and name.startswith(s[:-1])) for s in skip)
 
-    class Variant(Kit):
+    class Variant(plain):
         def add(self, name, shape, color, bone, fuse=True, mirror=False, glow=None, surface=None, carve=False):
             if getattr(self, "raw", False):
-                return Kit.add(self, name, shape, color, bone, fuse=fuse, mirror=mirror, glow=glow, surface=surface, carve=carve)
+                return plain.add(self, name, shape, color, bone, fuse=fuse, mirror=mirror, glow=glow, surface=surface, carve=carve)
             if left_out(name):
                 return
-            Kit.add(self, name, shape, swap(color), bone, fuse=fuse, mirror=mirror, glow=swap(glow), surface=surface, carve=carve)
+            plain.add(self, name, shape, swap(color), bone, fuse=fuse, mirror=mirror, glow=swap(glow), surface=surface, carve=carve)
 
         def paint(self, mask, color, on=None):
-            Kit.paint(self, mask, color if getattr(self, "raw", False) else swap(color), on=on)
+            plain.paint(self, mask, color if getattr(self, "raw", False) else swap(color), on=on)
 
         def decal(self, center, normal, half, color, **kw):
             if not getattr(self, "raw", False):
                 color = (lambda u, v, f=color: swap_all(f(u, v))) if callable(color) else swap(color)
-            Kit.decal(self, center, normal, half, color, **kw)
+            plain.decal(self, center, normal, half, color, **kw)
 
         def build(self, *a, **kw):
             if kw.get("name") is None and len(a) < 5 and not getattr(self, "laid", False):
@@ -1272,7 +1274,17 @@ def variant(base, function, src, out, recolor=None, skip=(), own=None, args=(), 
                     self.raw = True
                     own(self)
                     self.raw = False
-            return Kit.build(self, *a, **kw)
+            return plain.build(self, *a, **kw)
 
-    module.Kit = Variant
-    return getattr(module, function)(src, out, *args, **kwargs)
+    if function is not None:
+        module = sibling(base)
+        module.Kit = Variant
+        return getattr(module, function)(src, out, *args, **kwargs)
+    # The base run whole as the script it is: it takes its Kit from this module as it is read
+    import os, runpy, sys
+    me = sys.modules[__name__]
+    me.Kit = Variant
+    try:
+        runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sculpts", base + ".py"), run_name="__main__")
+    finally:
+        me.Kit = plain
