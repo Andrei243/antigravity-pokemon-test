@@ -1,0 +1,186 @@
+{
+  "Zephyrine": [
+    {
+      "en": [
+        "Zéphyrine"
+      ],
+      "text": [
+        "Zéphyrine"
+      ]
+    },
+    {
+      "en": [
+        "Your room is up the stairs, whenever you need it. The city doesn't sleep, but you should."
+      ],
+      "text": [
+        "Camera ta e sus, pe scări, oricând ai nevoie de ea. Orașul nu doarme, dar tu ar trebui."
+      ]
+    }
+  ],
+  "Welcome": [
+    {
+      "en": [
+        "Zéphyrine"
+      ],
+      "text": [
+        "Zéphyrine"
+      ]
+    },
+    {
+      "en": [
+        "Ah, there you are! The night train always brings someone interesting. Welcome to Hotel Z!"
+      ],
+      "text": [
+        "Ah, iată-te! Trenul de noapte aduce mereu pe cineva interesant. Bun venit la Hotel Z!"
+      ]
+    },
+    {
+      "en": [
+        "I'm Zéphyrine. I keep this hotel, and I've seen this city change more times than I can count."
+      ],
+      "text": [
+        "Eu sunt Zéphyrine. Țin acest hotel și am văzut orașul acesta schimbându-se de mai multe ori decât pot număra."
+      ]
+    },
+    {
+      "en": [
+        "Lumiose is being rebuilt from its streets up. Wild Pokémon have moved into the gaps between the old and the new."
+      ],
+      "text": [
+        "Lumiose e reconstruit de la străzi în sus. Pokémonii sălbatici s-au mutat în golurile dintre vechi și nou."
+      ]
+    },
+    {
+      "en": [
+        "A Trainer can't walk these streets alone. Three little ones came in off the square this week. Choose one to keep you company."
+      ],
+      "text": [
+        "Un antrenor nu poate umbla singur pe străzile astea. Trei micuți au intrat din piață săptămâna asta. Alege unul să-ți țină companie."
+      ]
+    },
+    {
+      "en": [
+        "{player} chose {starter}!"
+      ],
+      "text": [
+        "{player} a ales {starter}!"
+      ]
+    },
+    {
+      "en": [
+        "Zéphyrine"
+      ],
+      "text": [
+        "Zéphyrine"
+      ]
+    },
+    {
+      "en": [
+        "Splendid! And now, someone has been waiting for you all morning."
+      ],
+      "text": [
+        "Splendid! Și acum, cineva te-a așteptat toată dimineața."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "You're the new guest! I'm {rival}. I arrived only yesterday, and I've already walked the whole city twice."
+      ],
+      "text": [
+        "Tu ești oaspetele cel nou! Eu sunt {rival}. Am sosit abia ieri și am străbătut deja tot orașul de două ori."
+      ]
+    },
+    {
+      "en": [
+        "The tower in the middle, the five districts round it, the fenced ground where the Wild Zones are going... I'll show you everything!"
+      ],
+      "text": [
+        "Turnul din mijloc, cele cinci cartiere din jurul lui, terenul îngrădit unde vor fi Wild Zones... Îți arăt tot!"
+      ]
+    },
+    {
+      "en": [
+        "Zéphyrine"
+      ],
+      "text": [
+        "Zéphyrine"
+      ]
+    },
+    {
+      "en": [
+        "Your room is up the stairs. The city is yours, {player}."
+      ],
+      "text": [
+        "Camera ta e sus, pe scări. Orașul e al tău, {player}."
+      ]
+    }
+  ],
+  "Partner": [
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "Have you walked round the whole ring yet? From here up to the tower, then out past the Wild Zones and back!"
+      ],
+      "text": [
+        "Ai făcut deja tot inelul? De aici până la turn, apoi pe lângă Wild Zones și înapoi!"
+      ]
+    }
+  ],
+  "Bellhop": [
+    {
+      "en": [
+        "Bellhop"
+      ],
+      "text": [
+        "Băiat de hotel"
+      ]
+    },
+    {
+      "en": [
+        "The night train runs back to the Lumiose you came from whenever you wish. Shall I see you to the platform?"
+      ],
+      "text": [
+        "Trenul de noapte te duce înapoi în Lumiose-ul din care ai venit, oricând dorești. Să te conduc la peron?"
+      ]
+    },
+    {
+      "en": [
+        "Take the night train back?"
+      ],
+      "text": [
+        "Te întorci cu trenul de noapte?"
+      ]
+    },
+    {
+      "en": [
+        "The bellhop carried {player}'s bag down to the square, where the night train was waiting..."
+      ],
+      "text": [
+        "Băiatul de hotel a dus bagajul lui {player} până în piață, unde aștepta trenul de noapte..."
+      ]
+    },
+    {
+      "en": [
+        "Welcome to Hotel Z! Your room is up the stairs, whenever you need a rest."
+      ],
+      "text": [
+        "Bun venit la Hotel Z! Camera ta e sus, pe scări, oricând ai nevoie de odihnă."
+      ]
+    }
+  ]
+}

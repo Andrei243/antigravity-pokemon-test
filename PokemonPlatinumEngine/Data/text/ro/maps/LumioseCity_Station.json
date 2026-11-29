@@ -98,6 +98,16 @@
         ]
       }
     },
+    "conductor": {
+      "name": {
+        "en": [
+          "Conductor"
+        ],
+        "text": [
+          "Conductor"
+        ]
+      }
+    },
     "traveller": {
       "name": {
         "en": [

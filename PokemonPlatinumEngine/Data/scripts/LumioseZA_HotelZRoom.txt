@@ -1,0 +1,13 @@
+# The player's room at Hotel Z (plan 23 · Z21). The lines are our own.
+
+
+# The bed: a rest, and the team restored
+script Bed
+  speaker none
+  ask "A deep bed with a brass Z on the headboard. Rest for a while?"
+  if no end
+  fade out 0.8
+  heal
+  text "{player} slept soundly. The team is rested and ready."
+  fade in
+  end

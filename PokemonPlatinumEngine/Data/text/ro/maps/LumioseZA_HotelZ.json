@@ -1,0 +1,43 @@
+{
+  "displayName": {
+    "en": [
+      "Hotel Z"
+    ],
+    "text": [
+      "Hotel Z"
+    ]
+  },
+  "people": {
+    "zephyrine": {
+      "name": {
+        "en": [
+          "Zéphyrine"
+        ],
+        "text": [
+          "Zéphyrine"
+        ]
+      }
+    },
+    "partner": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      }
+    },
+    "bellhop": {
+      "name": {
+        "en": [
+          "Bellhop"
+        ],
+        "text": [
+          "Băiat de hotel"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

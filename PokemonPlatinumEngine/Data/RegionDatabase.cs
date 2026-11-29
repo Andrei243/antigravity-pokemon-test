@@ -299,6 +299,9 @@ public static class RegionDatabase
     /// <summary>Sinnoh's past, a side region off the chain (plan 23 · Z17), reached through Celestic Town's ruins.</summary>
     public const string Hisui = "Hisui";
 
+    /// <summary>Lumiose City in another time, a side era off Kalos (plan 23 · Z21), reached from Lumiose Station after Kalos's Hall of Fame.</summary>
+    public const string Lumiose = "Lumiose";
+
     /// <summary>
     /// The hub (plan 41 · EG1), a small region of our own off the chain between the regions: opened by the second Hall of
     /// Fame (<see cref="HubOpen"/>), sailed to from every finished region's harbour and flown to once entered, with no
@@ -1336,6 +1339,21 @@ public static class RegionDatabase
         },
         new()
         {
+            Id = Lumiose, Name = "Lumiose", Generation = 9, Side = true, File = RegionFiles.Load(Lumiose),
+            // Lumiose City in another time (plan 23 · Z21; tools/MapDraw/lumiose, Z2's city copied and changed by hand). A
+            // new game begun there, and a Kalos Champion off the night train from Lumiose Station, comes in at Hotel Z's
+            // lobby, the era's home; a return lands there too
+            Start = new MapSpot("LumioseZA_HotelZ", 6, 9, Direction.Up),
+            Arrival = new MapSpot("LumioseZA_HotelZ", 6, 9, Direction.Up),
+            Maps = new[]
+            {
+                "LumioseZA",
+                // Plan 23 · Z21: Hotel Z's lobby and the player's room upstairs, and the city's Pokémon Center, hand-made map files
+                "LumioseZA_HotelZ", "LumioseZA_HotelZRoom", "LumioseZA_PokemonCenter",
+            }
+        },
+        new()
+        {
             Id = Hub, Name = "Wayhaven", Generation = 0, Side = true, File = RegionFiles.Load(Hub),
             // The hub drawn by hand (plan 41 · EG1; tools/MapDraw/hub). No new game begins here (--region refuses it): the
             // start is its first landing, on the quay before the harbour hall, and every return lands in the hall beside
@@ -1394,6 +1412,10 @@ public static class RegionDatabase
         // in Celestic Town's ruins once Sinnoh's Hall of Fame is entered (celestic_town_cave.txt's Painting, `travel to`),
         // and back by the stone on Prelude Beach (prelude_beach.txt's Stone). No attendant: the scene is the way
         new() { From = Sinnoh, To = Hisui, Kind = LinkKind.Side, Transport = Transport.Undecided, Vessel = "rift", DepartureMap = "CelesticTownCave" },
+        // The Lumiose era off Kalos (plan 23 · Z21, decision 10): the night train from a platform of Lumiose Station once
+        // Kalos's Hall of Fame is entered (LumioseCity_Station.txt's Conductor, `travel to`), and back by the same train from
+        // Hotel Z's lobby (LumioseZA_HotelZ.txt's Bellhop). No attendant: the scene is the way
+        new() { From = Kalos, To = Lumiose, Kind = LinkKind.Side, Transport = Transport.Undecided, Vessel = "train", DepartureMap = "LumioseCity_Station" },
         // The hub's own harbour (plan 41 · EG1): its attendant in the harbour hall sails to every region entered, asking no
         // Hall of Fame of the hub (LinksFrom); it names the hub at both ends. The way in is every finished region's own
         // harbour, on that harbour's vessel, once the hub is open

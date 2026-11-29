@@ -1,0 +1,44 @@
+{
+  "key": "za_bleu",
+  "index": 2,
+  "name": "Bleu District",
+  "matrix": 0,
+  "kind": "City",
+  "sign": "City",
+  "weather": "Clear",
+  "camera": "",
+  "battleBackground": "",
+  "dayMusic": "LUMIOSE_ERA",
+  "nightMusic": "LUMIOSE_ERA",
+  "bike": false,
+  "running": true,
+  "escapeRope": false,
+  "fly": false,
+  "warps": [
+    { "x": 60, "z": 125, "to": "za_building", "toWarp": 0 },
+    { "x": 69, "z": 125, "to": "za_building", "toWarp": 0 },
+    { "x": 90, "z": 125, "to": "za_building", "toWarp": 0 },
+    { "x": 146, "z": 125, "to": "za_building", "toWarp": 0 },
+    { "x": 155, "z": 125, "to": "za_building", "toWarp": 0 },
+    { "x": 69, "z": 135, "to": "za_building", "toWarp": 0 },
+    { "x": 78, "z": 135, "to": "za_building", "toWarp": 0 },
+    { "x": 100, "z": 135, "to": "za_building", "toWarp": 0 },
+    { "x": 116, "z": 135, "to": "za_building", "toWarp": 0 },
+    { "x": 79, "z": 145, "to": "za_building", "toWarp": 0 },
+    { "x": 88, "z": 145, "to": "za_building", "toWarp": 0 },
+    { "x": 128, "z": 145, "to": "za_building", "toWarp": 0 },
+    { "x": 88, "z": 155, "to": "LumioseZA_HotelZ", "toWarp": 0 },
+    { "x": 97, "z": 155, "to": "LumioseZA_PokemonCenter", "toWarp": 0 },
+    { "x": 118, "z": 155, "to": "za_building", "toWarp": 0 },
+    { "x": 127, "z": 155, "to": "za_building", "toWarp": 0 }
+  ],
+  "objects": [
+    { "id": "porter", "looks": "gentleman", "movement": "look_south", "x": 92, "z": 158, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "guide", "looks": "lady", "movement": "wander_around", "x": 122, "z": 150, "facing": 1, "rangeX": 2, "rangeZ": 1, "script": "" }
+  ],
+  "signs": [
+    { "x": 136, "z": 145, "type": 0, "script": "BleuSign" },
+    { "x": 103, "z": 158, "type": 0, "script": "CitySign" }
+  ],
+  "triggers": []
+}

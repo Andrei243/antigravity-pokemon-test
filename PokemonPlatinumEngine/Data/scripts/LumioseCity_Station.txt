@@ -171,3 +171,20 @@ script Tourist
 label Help
   say "Those three took my Pokémon and won't give it back! They say I have to pay their toll first..."
   end
+
+
+# The night train to the Lumiose of another time (plan 23 · Z21, the side link into the era; ours): its conductor waits
+# at the platform's west end once Kalos's Hall of Fame is entered (shown by KalosHallOfFame)
+script Conductor
+  speaker "Conductor"
+  if not flag KalosHallOfFame end
+  say "This platform's train runs only by night, Champion, and only for those who've seen all of Kalos."
+  say "It goes to Lumiose, though not quite the Lumiose outside. The city at the end of the line is being built anew."
+  ask "Board the night train?"
+  if no end
+  text "{player} boarded the night train. The lights of the city slid past the windows, then changed..."
+  if not flag FLAG_ZA_STORY_BEGUN call LumioseNewGame
+  fade out 1.0
+  travel to "LumioseZA_HotelZ" 6 9 up
+  fade in
+  end

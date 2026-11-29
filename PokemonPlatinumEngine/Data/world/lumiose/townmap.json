@@ -1,0 +1,48 @@
+// The map of the Lumiose era (plan 23 · Z21; docs/data-files.md, "The region map"): a cell for each chunk of the city's
+// overworld, seven by seven with a ring of woods, the city's five districts on the cells their middles fall in. Every word is ours. The era has
+// no Fly: the city is walked, and its one way out is the night train from Hotel Z.
+{
+  "map": "LumioseZA",
+  "columns": 7,
+  "rows": 7,
+  "view": [ 0, 0, 7, 7 ],
+  "cursor": [ 1, 1, 5, 5 ],
+  "start": [ 2, 4 ],
+  "hidden": [],
+  "areas": [
+    { "key": "za_centrico", "about": "The plaza round the tower of light in the middle of the city, its scaffolding lit by night." },
+    { "key": "za_jaune", "about": "The north of the city, from the ring round the plaza up to the old north square." },
+    { "key": "za_bleu", "about": "The south of the city round its square, where Hotel Z stands beside the Pokémon Center." },
+    { "key": "za_vert", "about": "The west of the city along its leafy boulevards, under trees older than its buildings." },
+    { "key": "za_rouge", "about": "The east of the city, where the parks are fenced off for the Wild Zones to come." }
+  ],
+  "landmarks": [],
+  "blocks": [
+    { "x": 1, "y": 1, "kind": "Town", "name": "Jaune District", "area": "za_jaune" },
+    { "x": 2, "y": 1, "kind": "Town", "name": "Jaune District", "area": "za_jaune" },
+    { "x": 3, "y": 1, "kind": "Town", "name": "Jaune District", "area": "za_jaune" },
+    { "x": 4, "y": 1, "kind": "Town", "name": "Jaune District", "area": "za_jaune" },
+    { "x": 5, "y": 1, "kind": "Town", "name": "Jaune District", "area": "za_jaune" },
+    { "x": 1, "y": 2, "kind": "Town", "name": "Jaune District", "area": "za_jaune" },
+    { "x": 2, "y": 2, "kind": "Town", "name": "Jaune District", "area": "za_jaune" },
+    { "x": 3, "y": 2, "kind": "Town", "name": "Jaune District", "area": "za_jaune" },
+    { "x": 4, "y": 2, "kind": "Town", "name": "Jaune District", "area": "za_jaune" },
+    { "x": 5, "y": 2, "kind": "Town", "name": "Jaune District", "area": "za_jaune" },
+    { "x": 1, "y": 3, "kind": "Town", "name": "Vert District", "area": "za_vert" },
+    { "x": 2, "y": 3, "kind": "Town", "name": "Vert District", "area": "za_vert" },
+    { "x": 3, "y": 3, "kind": "Landmark", "name": "Centrico Plaza", "area": "za_centrico" },
+    { "x": 4, "y": 3, "kind": "Town", "name": "Rouge District", "area": "za_rouge" },
+    { "x": 5, "y": 3, "kind": "Town", "name": "Rouge District", "area": "za_rouge" },
+    { "x": 1, "y": 4, "kind": "Town", "name": "Bleu District", "area": "za_bleu" },
+    { "x": 2, "y": 4, "kind": "Town", "name": "Bleu District", "area": "za_bleu" },
+    { "x": 3, "y": 4, "kind": "Town", "name": "Bleu District", "area": "za_bleu" },
+    { "x": 4, "y": 4, "kind": "Town", "name": "Bleu District", "area": "za_bleu" },
+    { "x": 5, "y": 4, "kind": "Town", "name": "Bleu District", "area": "za_bleu" },
+    { "x": 1, "y": 5, "kind": "Town", "name": "Bleu District", "area": "za_bleu" },
+    { "x": 2, "y": 5, "kind": "Town", "name": "Bleu District", "area": "za_bleu" },
+    { "x": 3, "y": 5, "kind": "Town", "name": "Bleu District", "area": "za_bleu" },
+    { "x": 4, "y": 5, "kind": "Town", "name": "Bleu District", "area": "za_bleu" },
+    { "x": 5, "y": 5, "kind": "Town", "name": "Bleu District", "area": "za_bleu" }
+  ],
+  "fly": []
+}

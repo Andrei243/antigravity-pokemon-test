@@ -1,0 +1,58 @@
+{
+  "people": {
+    "painter": {
+      "name": {
+        "en": [
+          "Painter"
+        ],
+        "text": [
+          "Pictoriță"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I paint the old boulevards before the builders reach them. Some streets I've painted three times over."
+        ],
+        "text": [
+          "Pictez bulevardele vechi înainte să ajungă constructorii la ele. Unele străzi le-am pictat de trei ori."
+        ]
+      }
+    },
+    "boy": {
+      "name": {
+        "en": [
+          "Boy"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A Pidgey nested in the lamp outside my window! The whole street comes out to see it in the mornings."
+        ],
+        "text": [
+          "Un Pidgey și-a făcut cuib în felinarul de sub fereastra mea! Toată strada iese dimineața să-l vadă."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "NorthSquareSign": {
+      "en": [
+        "North Square\nThe old square at the head of the north avenue."
+      ],
+      "text": [
+        "Piața de Nord\nPiața veche din capul bulevardului de nord."
+      ]
+    },
+    "JauneSign": {
+      "en": [
+        "Jaune District\nNorth of the tower. Mind the scaffolding."
+      ],
+      "text": [
+        "Cartierul Jaune\nLa nord de turn. Atenție la schele."
+      ]
+    }
+  }
+}

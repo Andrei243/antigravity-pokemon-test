@@ -1743,6 +1743,8 @@ carpathia_valureanu_b7 282 (57)
 carpathia_zenith_sabina_1 273 (31) [Zburel → Zburator]
 === region Hisui
 levels 2 → 62, 75 → 104
+=== region Lumiose
+levels 2 → 205, 70 → 222
 === Alfornada_GymTest
 Alfornada Gym, Paldea
 trainers 1, 253 (own 43): paldea_gym_trainer_bruno 253 (43) [Gothorita → Gothitelle, Medicham → Ascetrance]

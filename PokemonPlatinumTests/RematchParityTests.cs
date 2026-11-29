@@ -162,6 +162,7 @@ public class RematchParityTests
         [RegionDatabase.Galar] = "plan 33 · GL4 to GL7 (Galar's Gym Challenge, Champion Cup and after the Hall of Fame)",
         // A side region with no Gyms and no League (plan 23 · Z17): its Nobles and the Pearl and Diamond Clans' wardens
         // are fought in plan 23 · Z19 and Z20: Z19's Kleavor is calmed once, for good, and Z20 decides for the rest
+        [RegionDatabase.Lumiose] = "plan 23 · Z23 (the Z-A Royale's challengers by night, beaten for the night only)",
         [RegionDatabase.Hisui] = "plan 23 · Z20 (Hisui's other Nobles and wardens; Z19's Kleavor is calmed once)",
         // Plan 46 · CP18 built only the home village and the rival's first battle: the leaders, the League and their
         // rematches are CP19 to CP27's

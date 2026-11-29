@@ -1,0 +1,20 @@
+{
+  "Bed": [
+    {
+      "en": [
+        "A deep bed with a brass Z on the headboard. Rest for a while?"
+      ],
+      "text": [
+        "Un pat adânc cu un Z de alamă pe tăblie. Te odihnești puțin?"
+      ]
+    },
+    {
+      "en": [
+        "{player} slept soundly. The team is rested and ready."
+      ],
+      "text": [
+        "{player} a dormit dus. Echipa e odihnită și pregătită."
+      ]
+    }
+  ]
+}

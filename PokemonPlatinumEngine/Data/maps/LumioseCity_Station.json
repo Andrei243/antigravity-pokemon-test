@@ -217,6 +217,16 @@
       "shownBy": "FLAG_KALOS_LOOKER_GANG"
     },
     {
+      "id": "conductor",
+      "name": "Conductor",
+      "npcType": "night_conductor",
+      "x": 2,
+      "y": 3,
+      "facing": "Down",
+      "script": "Conductor",
+      "shownBy": "KalosHallOfFame"
+    },
+    {
       "id": "traveller",
       "name": "Traveller",
       "npcType": "Gentleman",

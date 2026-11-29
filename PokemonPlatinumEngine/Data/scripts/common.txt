@@ -3155,6 +3155,19 @@ script HisuiNewGame
   return
 
 
+# ------------------------------------------------------------------ The Lumiose era (plan 23 · Z21)
+
+# What every game starts with in the Lumiose era: the hero the player isn't, hidden in Hotel Z's lobby until Zéphyrine's
+# welcome brings them on. FLAG_ZA_STORY_BEGUN says it has run. Run with no screen after NewGame for every new game
+# (Story/StoryMigration.BeginNewGame runs each region's <Region>NewGame); a Champion of Kalos whose game began before
+# the era was written runs it from the night train's platform as they first board (LumioseCity_Station.txt). It may
+# only set flags and variables, and ends in return.
+script LumioseNewGame
+  setflag FLAG_ZA_HIDE_PARTNER_LOBBY
+  setflag FLAG_ZA_STORY_BEGUN
+  return
+
+
 # ------------------------------------------------------------------ Unova (plan 22 · U5)
 
 # What every game starts with in Unova, as Black 2's new game leaves its first chapter's people: Mom at home, Hugh and

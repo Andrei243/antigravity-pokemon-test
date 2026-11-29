@@ -1,0 +1,44 @@
+{
+  "key": "za_jaune",
+  "index": 1,
+  "name": "Jaune District",
+  "matrix": 0,
+  "kind": "City",
+  "sign": "City",
+  "weather": "Clear",
+  "camera": "",
+  "battleBackground": "",
+  "dayMusic": "LUMIOSE_ERA",
+  "nightMusic": "LUMIOSE_ERA",
+  "bike": false,
+  "running": true,
+  "escapeRope": false,
+  "fly": false,
+  "warps": [
+    { "x": 90, "z": 65, "to": "za_building", "toWarp": 0 },
+    { "x": 97, "z": 65, "to": "za_building", "toWarp": 0 },
+    { "x": 118, "z": 65, "to": "za_building", "toWarp": 0 },
+    { "x": 125, "z": 65, "to": "za_building", "toWarp": 0 },
+    { "x": 81, "z": 75, "to": "za_building", "toWarp": 0 },
+    { "x": 90, "z": 75, "to": "za_building", "toWarp": 0 },
+    { "x": 127, "z": 75, "to": "za_building", "toWarp": 0 },
+    { "x": 71, "z": 85, "to": "za_building", "toWarp": 0 },
+    { "x": 80, "z": 85, "to": "za_building", "toWarp": 0 },
+    { "x": 101, "z": 85, "to": "za_building", "toWarp": 0 },
+    { "x": 115, "z": 85, "to": "za_building", "toWarp": 0 },
+    { "x": 61, "z": 95, "to": "za_building", "toWarp": 0 },
+    { "x": 70, "z": 95, "to": "za_building", "toWarp": 0 },
+    { "x": 92, "z": 95, "to": "za_building", "toWarp": 0 },
+    { "x": 145, "z": 95, "to": "za_building", "toWarp": 0 },
+    { "x": 154, "z": 95, "to": "za_building", "toWarp": 0 }
+  ],
+  "objects": [
+    { "id": "painter", "looks": "lady", "movement": "look_north", "x": 86, "z": 81, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "boy", "looks": "youngster", "movement": "wander_around", "x": 108, "z": 72, "facing": 1, "rangeX": 2, "rangeZ": 1, "script": "" }
+  ],
+  "signs": [
+    { "x": 103, "z": 66, "type": 0, "script": "NorthSquareSign" },
+    { "x": 136, "z": 79, "type": 0, "script": "JauneSign" }
+  ],
+  "triggers": []
+}

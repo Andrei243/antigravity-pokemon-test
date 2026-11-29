@@ -9,11 +9,11 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | Kind | Lines | Spoken | Shown only | With variants | Written by hand |
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
-| The introduction (`intro:`) | 176 | 176 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1843 | 1780 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14659 | 14063 | 596 | 17 | 36 |
-| People of the world (`world:`) | 8102 | 8063 | 39 | 4 | 0 |
-| **All** | 24920 | 24219 | 701 | 22 | 36 |
+| The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
+| People of the hand-made maps (`map:`) | 1834 | 1771 | 63 | 1 | 0 |
+| Scripts (`script:`) | 14624 | 14027 | 597 | 17 | 36 |
+| People of the world (`world:`) | 8110 | 8071 | 39 | 4 | 0 |
+| **All** | 24900 | 24198 | 702 | 22 | 36 |
 
 ## Not voiced, by decision
 
@@ -23,16 +23,16 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 |---|---|
 | a Pokémon's cry | 260 |
 | a question's answers | 1339 |
-| a sign | 1801 |
+| a sign | 1810 |
 | a thing's words | 81 |
-| the game's own voice (speaker none) | 332 |
-| the game's own voice (text) | 2497 |
+| the game's own voice (speaker none) | 333 |
+| the game's own voice (text) | 2494 |
 
 ## The cast
 
-- Named characters: 1055 voices (434 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
-- Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 616 voices.
-- Archetypes in use: 248, with 749 voices to cast (V5).
+- Named characters: 1050 voices (437 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 608 voices.
+- Archetypes in use: 247, with 746 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 444.
 
 ## Lines by voice
@@ -41,13 +41,13 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 
 | Voice | Lines | Shown only |
 |---|---|---|
-| `look:gentleman (any)` | 1221 | 54 |
-| `rival` | 629 | 20 |
+| `look:gentleman (any)` | 1223 | 54 |
+| `rival` | 629 | 21 |
 | `look:clerk (any)` | 625 | 17 |
 | `look:grunt (any)` | 612 | 0 |
-| `look:lady (any)` | 574 | 10 |
-| `look:lass (any)` | 553 | 22 |
-| `look:youngster (any)` | 522 | 32 |
+| `look:lady (any)` | 576 | 10 |
+| `look:lass (any)` | 555 | 22 |
+| `look:youngster (any)` | 523 | 32 |
 | `@self` | 444 | 71 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
@@ -82,7 +82,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `bianca` | 103 | 3 |
 | `prof_oak` | 103 | 2 |
 | `class:cooltrainer (any)` | 102 | 0 |
-| `look:hiker (any)` | 100 | 0 |
+| `look:hiker (any)` | 101 | 0 |
 | `cyrus` | 99 | 7 |
 | `ace_trainer` | 96 | 0 |
 | `look:worker (any)` | 95 | 0 |
@@ -279,6 +279,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `skyla` | 23 | 1 |
 | `traveller` | 23 | 0 |
 | `valet` | 23 | 5 |
+| `zephyrine` | 23 | 0 |
 | `class:parasol_lady (any)` | 22 | 0 |
 | `class:poke_maniac (any)` | 22 | 0 |
 | `class:pokemaniac (any)` | 22 | 0 |
@@ -308,6 +309,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:pkmn_ranger (any)` | 20 | 0 |
 | `class:tuber (any)` | 20 | 0 |
 | `gladion` | 20 | 4 |
+| `look:guitarist (any)` | 20 | 0 |
 | `look:rich_boy (any)` | 20 | 0 |
 | `morty` | 20 | 0 |
 

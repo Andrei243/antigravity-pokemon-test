@@ -1,0 +1,78 @@
+# Hotel Z, the Lumiose era's home on the south square (plan 23 · Z21). docs/scripts.md describes the language; the
+# lines are our own, on Legends: Z-A's beats as they are publicly described (docs/mechanics/rulings.md, "The Lumiose
+# era"): no script of the original is read.
+#
+# VAR_ZA_STORY, the era's count: 0 a new game, or a Champion of Kalos just off the night train; 1 welcomed by
+# Zéphyrine, a partner of the three chosen and the era's young hero met; the districts, the Wild Zones and the Royale
+# are plan 23 · Z22 to Z24's.
+#
+# The people: zephyrine behind the desk, the partner (the hero the player isn't: Taunie beside the boy, Urbain beside
+# the girl, hidden by FLAG_ZA_HIDE_PARTNER_LOBBY until the welcome) and the bellhop, who sees a Champion of Kalos back
+# to the night train.
+
+
+# Into the lobby: the welcome, the first time
+script OnEnter
+  if var VAR_ZA_STORY != 0 end
+  call Welcome
+  end
+
+# The keeper of the hotel at her desk
+script Zephyrine
+  speaker "Zéphyrine"
+  if var VAR_ZA_STORY == 0 goto First
+  say "Your room is up the stairs, whenever you need it. The city doesn't sleep, but you should."
+  end
+label First
+  call Welcome
+  end
+
+# The welcome: a register signed, a partner of three chosen, and the era's young hero met (ours: Legends: Z-A's
+# opening, as it is publicly described, has the player come to the city and be taken in at the hotel)
+script Welcome
+  scene "Hotel Z"
+  face zephyrine player
+  speaker "Zéphyrine"
+  say "Ah, there you are! The night train always brings someone interesting. Welcome to Hotel Z!"
+  say "I'm Zéphyrine. I keep this hotel, and I've seen this city change more times than I can count."
+  say "Lumiose is being rebuilt from its streets up. Wild Pokémon have moved into the gaps between the old and the new."
+  say "A Trainer can't walk these streets alone. Three little ones came in off the square this week. Choose one to keep you company."
+  starter
+  text "{player} chose {starter}!"
+  speaker "Zéphyrine"
+  say "Splendid! And now, someone has been waiting for you all morning."
+  clearflag FLAG_ZA_HIDE_PARTNER_LOBBY
+  show partner
+  face partner player
+  speaker "{rival}"
+  say "You're the new guest! I'm {rival}. I arrived only yesterday, and I've already walked the whole city twice."
+  say "The tower in the middle, the five districts round it, the fenced ground where the Wild Zones are going... I'll show you everything!"
+  speaker "Zéphyrine"
+  say "Your room is up the stairs. The city is yours, {player}."
+  setvar VAR_ZA_STORY 1
+  objective zaExplore
+  endscene
+  end
+
+# The era's young hero, the player's partner, in the lobby
+script Partner
+  speaker "{rival}"
+  say "Have you walked round the whole ring yet? From here up to the tower, then out past the Wild Zones and back!"
+  end
+
+# The bellhop: the night train back to the Lumiose a Champion of Kalos came from (plan 23 · Z21, the side link's way
+# back; ours). A game begun here has no other time to go back to
+script Bellhop
+  speaker "Bellhop"
+  if var CROSSED_IN != 1 goto Plain
+  say "The night train runs back to the Lumiose you came from whenever you wish. Shall I see you to the platform?"
+  ask "Take the night train back?"
+  if no end
+  text "The bellhop carried {player}'s bag down to the square, where the night train was waiting..."
+  fade out 0.8
+  travel to "LumioseCity_Station" 2 4 up
+  fade in
+  end
+label Plain
+  say "Welcome to Hotel Z! Your room is up the stairs, whenever you need a rest."
+  end

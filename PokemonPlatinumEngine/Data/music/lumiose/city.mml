@@ -1,0 +1,23 @@
+# Lumiose City in another time (plan 23 · Z21): the city being rebuilt round its tower, its boulevards busy from
+# morning to midnight. An accordion's tune in C over an electric piano's held chords and a walking contrabass; at night
+# a vibraphone takes the tune over a soft pad. Original composition for this game.
+title Lumiose City (the era)
+tempo 112
+meter 4/4
+reverb 0.3
+nighttempo 0.9
+
+track lead accordion night=vibraphone vol=0.9 pan=0.05 rev=0.3
+  L o5 e4 g4 o6 c4 o5 b4 | o5 a2 e4 g4 | o5 f4. a8 g4 f4 | o5 d2. r4 |
+  o5 e4 g4 o6 c4 d4 | o6 e2 o5 b4 g4 | o5 a4 o6 c8 o5 b8 a4 f4 | o5 g2. r4 |
+  o5 a4 o6 c4 e4 c4 | o5 a4 f4 a4 o6 c4 | o5 d4 f4 g4 b4 | o6 c2. r4 |
+
+track keys epiano night=warmpad vol=0.46 pan=-0.25 rev=0.32
+  L o4 (c e g)1 | (c e a)1 | (c f a)1 | (d g b)1 |
+  (c e g)1 | (e g b)1 | (c f a)1 | (d g b)1 |
+  (c e a)1 | (c f a)1 | (d f a)2 (d g b)2 | (c e g)1 |
+
+track bass contrabass vol=0.66 rev=0.1
+  L o3 c2 g2 | a2 e2 | f2 c2 | g2 d2 |
+  c2 g2 | e2 b2 | f2 c2 | g2 d2 |
+  a2 e2 | f2 c2 | d2 g2 | c1 |

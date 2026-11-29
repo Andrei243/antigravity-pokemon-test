@@ -454,5 +454,47 @@
         "Cei trei mi-au luat Pokémonul și nu mi-l dau înapoi! Zic că trebuie să plătesc mai întâi taxa lor..."
       ]
     }
+  ],
+  "Conductor": [
+    {
+      "en": [
+        "Conductor"
+      ],
+      "text": [
+        "Conductor"
+      ]
+    },
+    {
+      "en": [
+        "This platform's train runs only by night, Champion, and only for those who've seen all of Kalos."
+      ],
+      "text": [
+        "Trenul de la peronul acesta merge doar noaptea, Campionule, și doar pentru cei care au văzut tot Kalosul."
+      ]
+    },
+    {
+      "en": [
+        "It goes to Lumiose, though not quite the Lumiose outside. The city at the end of the line is being built anew."
+      ],
+      "text": [
+        "Merge spre Lumiose, deși nu chiar spre Lumiose-ul de afară. Orașul de la capătul liniei e construit din nou."
+      ]
+    },
+    {
+      "en": [
+        "Board the night train?"
+      ],
+      "text": [
+        "Urci în trenul de noapte?"
+      ]
+    },
+    {
+      "en": [
+        "{player} boarded the night train. The lights of the city slid past the windows, then changed..."
+      ],
+      "text": [
+        "{player} a urcat în trenul de noapte. Luminile orașului alunecau pe lângă ferestre, apoi s-au schimbat..."
+      ]
+    }
   ]
 }

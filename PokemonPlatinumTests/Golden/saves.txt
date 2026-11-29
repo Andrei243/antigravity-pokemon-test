@@ -6,7 +6,7 @@ world 0, story 0, Platinum rules, Boy Lucas, rival Barry, $3000, badges 0
 wakes on Sinnoh 116,886 facing Down, OnFoot
   team #0: Turtwig Lv5 "Turtwig" Male Hardy, Overgrow, holds nothing, HP 21/21, Tackle 35/35, Withdraw 40/40, Absorb 25/25, id 00000000#0
 bag: Potion x5, Poké Ball x10, Revive x2
-upgrade from story 0: 528 changes
+upgrade from story 0: 530 changes
   + FLAG_ALOLA_HIDE_HALA_IKI
   + FLAG_ALOLA_HIDE_HAU_IKI
   + FLAG_ALOLA_HIDE_KUKUI_HOME
@@ -520,6 +520,8 @@ upgrade from story 0: 528 changes
   + FLAG_UNOVA_OPELUCID_BEGUN
   + FLAG_UNOVA_STORY_BEGUN
   + FLAG_UNOVA_VIRBANK_BEGUN
+  + FLAG_ZA_HIDE_PARTNER_LOBBY
+  + FLAG_ZA_STORY_BEGUN
   = VAR_FOLLOWER_RIVAL_STATE 0 -> 4
   = VAR_LITTLEROOT_HOUSES_STATE_MAY 0 -> 1
   = VAR_OREBURGH_GATE_1F_HIKER_STATE 0 -> 1
@@ -1784,7 +1786,7 @@ wakes on Sinnoh 180,777 facing Down, OnFoot
   team #1: Monferno Lv16 "Monferno" Male Hardy, Blaze, holds nothing, HP 49/49, Scratch 35/35, Leer 30/30, Ember 25/25, Mach Punch 30/30, id 00000000#1
 bag: Potion x3, Poké Ball x5
 bag after: Potion x3, Poké Ball x5, HM06 x1
-upgrade from story 0: 529 changes
+upgrade from story 0: 531 changes
   + FLAG_ALOLA_HIDE_HALA_IKI
   + FLAG_ALOLA_HIDE_HAU_IKI
   + FLAG_ALOLA_HIDE_KUKUI_HOME
@@ -2299,6 +2301,8 @@ upgrade from story 0: 529 changes
   + FLAG_UNOVA_OPELUCID_BEGUN
   + FLAG_UNOVA_STORY_BEGUN
   + FLAG_UNOVA_VIRBANK_BEGUN
+  + FLAG_ZA_HIDE_PARTNER_LOBBY
+  + FLAG_ZA_STORY_BEGUN
   = VAR_FOLLOWER_RIVAL_STATE 0 -> 4
   = VAR_LITTLEROOT_HOUSES_STATE_MAY 0 -> 1
   = VAR_OREBURGH_GATE_1F_HIKER_STATE 0 -> 2
