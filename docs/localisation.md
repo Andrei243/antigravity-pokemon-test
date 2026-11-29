@@ -19,7 +19,7 @@ Each cell of a kind of file is translated / lines; a language with no file for a
 
 | Language | `ui.json` | Names | Scripts | Overlays | Maps | Data | Stale | Unknown |
 |---|---|---|---|---|---|---|---|---|
-| Română (`ro`) | 7883 | yes | 22418 / 22529 | 18429 / 18431 | 5222 / 5273 | 700 / 747 | 0 | 0 |
+| Română (`ro`) | 7883 | yes | 22529 / 22529 | 18431 / 18431 | 5273 / 5273 | 747 / 747 | 0 | 0 |
 | Français (`fr`) | 0 | yes | 0 / 22529 | 0 / 18431 | 0 / 5273 | 0 / 747 | 0 | 0 |
 | Deutsch (`de`) | 0 | yes | 0 / 22529 | 0 / 18431 | 0 / 5273 | 0 / 747 | 0 | 0 |
 | Español (`es`) | 0 | yes | 0 / 22529 | 0 / 18431 | 0 / 5273 | 0 / 747 | 0 | 0 |

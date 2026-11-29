@@ -129,7 +129,7 @@
         "Receptionist"
       ],
       "text": [
-        ""
+        "Recepționera"
       ]
     },
     {
@@ -137,7 +137,7 @@
         "Welcome to the Battle Tower! You stand at Rank {number} of ten. Three wins take you up a rank."
       ],
       "text": [
-        ""
+        "Bine ai venit la Turnul de Luptă! Ești la Rangul {number} din zece. Trei victorii te urcă un rang."
       ]
     },
     {
@@ -148,10 +148,10 @@
         "EXIT"
       ],
       "text": [
-        "",
-        "",
-        "",
-        ""
+        "Ce dorești să faci?",
+        "LUPTĂ",
+        "INFO",
+        "IEȘIRE"
       ]
     },
     {
@@ -159,7 +159,7 @@
         "Please choose the three Pokémon who will battle for you."
       ],
       "text": [
-        ""
+        "Alege cei trei Pokémon care vor lupta pentru tine."
       ]
     },
     {
@@ -167,7 +167,7 @@
         "Very good! Your opponent is waiting. Good luck!"
       ],
       "text": [
-        ""
+        "Foarte bine! Adversarul te așteaptă. Mult noroc!"
       ]
     },
     {
@@ -175,7 +175,7 @@
         "Welcome back! Your run is waiting for you."
       ],
       "text": [
-        ""
+        "Bine ai revenit! Seria ta te așteaptă."
       ]
     },
     {
@@ -183,7 +183,7 @@
         "Three Pokémon battle for you, all of different species and holding different items, at Level 50 or under. Nothing from the Bag may be used."
       ],
       "text": [
-        ""
+        "Trei Pokémon luptă pentru tine, de specii diferite și cu obiecte diferite, de nivel cel mult 50. Nu poți folosi nimic din Geantă."
       ]
     },
     {
@@ -191,7 +191,7 @@
         "Three wins take you up a rank. A loss ends your run, and from Rank 5 on it costs you a win as well."
       ],
       "text": [
-        ""
+        "Trei victorii te urcă un rang. O înfrângere îți încheie seria, iar de la Rangul 5 te costă și o victorie."
       ]
     },
     {
@@ -199,7 +199,7 @@
         "At the Master Rank, the tenth, Leon himself waits for whoever wins twice there."
       ],
       "text": [
-        ""
+        "La Rangul de Maestru, al zecelea, Leon în persoană îl așteaptă pe cel care câștigă de două ori acolo."
       ]
     },
     {
@@ -207,7 +207,7 @@
         "Times you have beaten Leon here: {number}."
       ],
       "text": [
-        ""
+        "De câte ori l-ai învins pe Leon aici: {number}."
       ]
     },
     {
@@ -215,7 +215,7 @@
         "You need three Pokémon of different species, holding different items, to battle here. {banned} may not take part."
       ],
       "text": [
-        ""
+        "Ca să lupți aici îți trebuie trei Pokémon de specii diferite, cu obiecte diferite. {banned} nu pot participa."
       ]
     },
     {
@@ -223,7 +223,7 @@
         "Come back when you're ready to battle."
       ],
       "text": [
-        ""
+        "Revino când ești gata de luptă."
       ]
     },
     {
@@ -231,7 +231,7 @@
         "Two Pokémon of the same species can't battle together here. Please choose again."
       ],
       "text": [
-        ""
+        "Doi Pokémon din aceeași specie nu pot lupta împreună aici. Alege din nou."
       ]
     },
     {
@@ -239,7 +239,7 @@
         "Two Pokémon holding the same item can't battle together here. Please choose again."
       ],
       "text": [
-        ""
+        "Doi Pokémon cu același obiect nu pot lupta împreună aici. Alege din nou."
       ]
     },
     {
@@ -247,7 +247,7 @@
         "We hope to see you on the ladder soon!"
       ],
       "text": [
-        ""
+        "Sperăm să te revedem curând pe clasament!"
       ]
     }
   ],
@@ -257,7 +257,7 @@
         "Rank {number} of the Battle Tower."
       ],
       "text": [
-        ""
+        "Rangul {number} al Turnului de Luptă."
       ]
     },
     {
@@ -265,7 +265,7 @@
         "{foe} steps onto the court to battle!"
       ],
       "text": [
-        ""
+        "{foe} intră în arenă, gata de luptă!"
       ]
     },
     {
@@ -273,7 +273,7 @@
         "Leon"
       ],
       "text": [
-        ""
+        "Leon"
       ]
     },
     {
@@ -281,7 +281,7 @@
         "Master Rank! Then it's my turn. Three on three, Champion, and this time I'm not holding anything back!"
       ],
       "text": [
-        ""
+        "Rangul de Maestru! Atunci e rândul meu. Trei contra trei, Campionule, iar de data asta nu mă mai abțin!"
       ]
     },
     {
@@ -289,7 +289,7 @@
         "Receptionist"
       ],
       "text": [
-        ""
+        "Recepționera"
       ]
     },
     {
@@ -297,7 +297,7 @@
         "A win! Will you battle on?"
       ],
       "text": [
-        ""
+        "O victorie! Lupți mai departe?"
       ]
     },
     {
@@ -305,7 +305,7 @@
         "Rank up! {player} is now at Rank {number}!"
       ],
       "text": [
-        ""
+        "Rang nou! {player} e acum la Rangul {number}!"
       ]
     },
     {
@@ -313,7 +313,7 @@
         "Will you battle on?"
       ],
       "text": [
-        ""
+        "Lupți mai departe?"
       ]
     },
     {
@@ -321,7 +321,7 @@
         "Leon"
       ],
       "text": [
-        ""
+        "Leon"
       ]
     },
     {
@@ -329,7 +329,7 @@
         "Beaten at the top of my own tower! That's what a real Champion looks like. Come climb back up to me any time."
       ],
       "text": [
-        ""
+        "Învins în vârful propriului turn! Așa arată un Campion adevărat. Urcă iar până la mine oricând."
       ]
     },
     {
@@ -337,7 +337,7 @@
         "Receptionist"
       ],
       "text": [
-        ""
+        "Recepționera"
       ]
     },
     {
@@ -345,7 +345,7 @@
         "The run ends here."
       ],
       "text": [
-        ""
+        "Seria se încheie aici."
       ]
     },
     {
@@ -353,7 +353,7 @@
         "Receptionist"
       ],
       "text": [
-        ""
+        "Recepționera"
       ]
     },
     {
@@ -361,7 +361,7 @@
         "Welcome back! For your run you've earned {number} Battle Points."
       ],
       "text": [
-        ""
+        "Bine ai revenit! Pentru seria ta ai câștigat {number} Puncte de Luptă."
       ]
     },
     {
@@ -369,7 +369,7 @@
         "Welcome back! Please battle again soon."
       ],
       "text": [
-        ""
+        "Bine ai revenit! Mai vino să lupți curând."
       ]
     }
   ]

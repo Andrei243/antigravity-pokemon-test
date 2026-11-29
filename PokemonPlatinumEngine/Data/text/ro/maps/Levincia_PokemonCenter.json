@@ -4,7 +4,7 @@
       "Levincia Pokémon Center"
     ],
     "text": [
-      ""
+      "Centrul Pokémon din Levincia"
     ]
   },
   "people": {
@@ -14,7 +14,7 @@
           "Nurse Joy"
         ],
         "text": [
-          ""
+          "Asistenta Joy"
         ]
       }
     },
@@ -24,7 +24,7 @@
           "PC Terminal"
         ],
         "text": [
-          ""
+          "Terminal PC"
         ]
       }
     },
@@ -34,7 +34,7 @@
           "Clerk"
         ],
         "text": [
-          ""
+          "Vânzătoarea"
         ]
       },
       "dialog": {
@@ -42,7 +42,7 @@
           "Clerk: Welcome! In Paldea the shop counter is right here in the Pokémon Center."
         ],
         "text": [
-          ""
+          "Vânzător: Bun venit! În Paldea, tejgheaua magazinului e chiar aici, în Centrul Pokémon."
         ]
       }
     },
@@ -52,7 +52,7 @@
           "Student"
         ],
         "text": [
-          ""
+          "Eleva"
         ]
       },
       "dialog": {
@@ -60,7 +60,7 @@
           "Levincia never sleeps! The lights stay on all night, and the gym leader streams from the studio every evening."
         ],
         "text": [
-          ""
+          "Levincia nu doarme niciodată! Luminile rămân aprinse toată noaptea, iar liderul sălii transmite live din studio în fiecare seară."
         ]
       }
     }

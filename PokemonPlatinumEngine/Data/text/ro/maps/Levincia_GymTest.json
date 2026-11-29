@@ -4,7 +4,7 @@
       "Levincia Gym"
     ],
     "text": [
-      ""
+      "Sala din Levincia"
     ]
   },
   "people": {
@@ -14,7 +14,7 @@
           "Volt"
         ],
         "text": [
-          ""
+          "Volt"
         ]
       },
       "before": {
@@ -22,7 +22,7 @@
           "Gym Trainer Volt: You're live on the stream! Say hello, and then battle me!"
         ],
         "text": [
-          ""
+          "Antrenorul de sală Volt: Ești în direct pe stream! Salută, apoi luptă cu mine!"
         ]
       },
       "after": {
@@ -30,7 +30,7 @@
           "Gym Trainer Volt: The chat loved that. Go and find the rest of the hidden Wattrel!"
         ],
         "text": [
-          ""
+          "Antrenorul de sală Volt: Chatului i-a plăcut la nebunie. Du-te să găsești restul Wattrel-ilor ascunși!"
         ]
       }
     },
@@ -40,7 +40,7 @@
           "Iono"
         ],
         "text": [
-          ""
+          "Iono"
         ]
       }
     }

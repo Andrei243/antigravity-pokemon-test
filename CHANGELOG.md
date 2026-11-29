@@ -4,6 +4,8 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Romanian now covers every line the game's text files hold, among them the Pokémon Centers and gym lobbies of Cortondo, Artazon and Levincia, Galar's Battle Tower and the introductions in Kalos, Alola and Paldea.
+
 - The pinball table ends on a card with your score, the coins you won and a new best; the Uriași', Spiriduș' and Solomonar's tales show more clearly over the battlefield; caps' peaks sit on the cap; and the reserve's arranging plan tells Pebbles from Puddle.
 
 - Hisui: a move your Pokémon has mastered (ten levels after it learned it) can be used in the strong style, hitting harder but later in the turn, or the agile style, weaker but sooner; each costs a PP more. Press the item button on the move menu to pick the style. Only Hisui's battles have styles.
