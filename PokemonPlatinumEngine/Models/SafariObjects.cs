@@ -36,6 +36,9 @@ public sealed record SafariObjectType(int Id, string Key, int Width, int Depth, 
 {
     public string Name => Text.Of($"safariObjects.name.{Key}");
 
+    /// <summary>The word the object is lettered with on the Area Customizer's plan (<see cref="Data.LocalNames.HeadWord"/>).</summary>
+    public string Word => Data.LocalNames.HeadWord(Name, Text.Current == Text.English);
+
     public int PointsOf(SafariObjectKind kind) => kind switch
     {
         SafariObjectKind.Plains => Plains,
@@ -228,7 +231,7 @@ public sealed class SafariObjects
             if (TypeOf(o.Type) is not { } type) continue;
             int slot = Enumerable.Range(0, store.Count).First(i => store[i].Kind == o.Type && store[i].Out && !used.Contains(i));
             used.Add(slot);
-            pieces.Add(new RoomPiece { Kind = type.Id, Name = type.Name, X = o.X, Y = o.Y, Width = type.Width, Depth = type.Depth, Slot = slot });
+            pieces.Add(new RoomPiece { Kind = type.Id, Name = type.Name, Word = type.Word, X = o.X, Y = o.Y, Width = type.Width, Depth = type.Depth, Slot = slot });
         }
         // The cursor starts in the middle of the area, or the nearest tile of floor to it
         int cx = bounds.X + bounds.Width / 2, cy = bounds.Y + bounds.Height / 2;
@@ -262,7 +265,7 @@ public sealed class SafariObjects
     }
 
     /// <summary>A kind of object as the decorating knows it.</summary>
-    public static DecorationKind KindOf(int id) => TypeOf(id) is { } t ? new DecorationKind(t.Id, t.Name, t.Width, t.Depth) : new DecorationKind(id, "?", 1, 1);
+    public static DecorationKind KindOf(int id) => TypeOf(id) is { } t ? new DecorationKind(t.Id, t.Name, t.Width, t.Depth, t.Word) : new DecorationKind(id, "?", 1, 1);
 
     /// <summary>
     /// What an area holds once the Area Customizer is left: every piece standing, an object that stood before at the

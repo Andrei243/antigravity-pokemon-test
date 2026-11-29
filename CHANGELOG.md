@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- In Romanian, the ribbons and the decorations of secret bases and bedrooms now have Romanian names, in the decoration shops' lists and the Trick House's tents too, and the decorating plans letter each piece with the right word.
 - Playing in Romanian, the contest accessories, backdrops and themes, the Seals, the Underground's traps, Spheres, treasures and goods, and the roll of credits are no longer in English; nor are the boxes' default names when moving Pokémon between saves, or Professor Lupescu's name over her introduction.
 - Hisui's story has its end. At rank 5 Professor Laventon opens the Coronet Highlands, where the Noble Electrode rolls round the Sacred Plaza; at rank 6 the Alabaster Icelands, where the Noble Avalugg keeps the Icepeak Arena. With all five Nobles calmed the guard steps aside from the Temple of Sinnoh, and the lord of the rift waits inside. Afterwards Enamorus comes to the Brava Arena. The Coastlands, the Highlands and the Icelands each have a song of their own, every camp's warden takes you to every other camp, and Basculegion, Sneasler and Overqwil can now be had in Hisui.
 - Hisui's Grandtree Arena now has its great roped tree and two posts at its mouth, and a calmed Noble that would stand in front of you steps aside for the closing words. In Galar, Route 10's cliffs are bare rock down to the snow, and the water of Bridge Field's stream, the Giant's Mirror and the Hero's Bath ends along its own shore, not in straight cuts.

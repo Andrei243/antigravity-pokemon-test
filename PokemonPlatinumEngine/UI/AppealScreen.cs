@@ -466,7 +466,7 @@ public sealed class AppealScreen
         else if (Practice) awardLines.Enqueue(Text.Of("appeal.practiceWon", ("name", name)));
         else
         {
-            if (o.Ribbon != null) awardLines.Enqueue(Text.Of("appeal.ribbon", ("name", name), ("ribbon", RibbonDatabase.Name(o.Ribbon))));
+            if (o.Ribbon != null) awardLines.Enqueue(Text.Of("appeal.ribbon", ("name", name), ("ribbon", RibbonDatabase.ShownName(o.Ribbon))));
             else if (o.GaveLuxuryBall) awardLines.Enqueue(Text.Of("appeal.luxuryBall", ("name", name)));
             else awardLines.Enqueue(Text.Of("appeal.wonAgain", ("name", name)));
             if (o.PaintingOffered) awardLines.Enqueue(Text.Of("appeal.paintingComing", ("name", name)));

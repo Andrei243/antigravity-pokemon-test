@@ -275,9 +275,9 @@
       "text": [
         "Pe care îl vrei?",
         "COVORAȘ SURF  4,000",
-        "COVORAȘ THUNDER  4,000",
-        "COVORAȘ FIRE BLAST  4,000",
-        "COVORAȘ POWDER SNOW  4,000",
+        "COVORAȘ TUNET  4,000",
+        "COVORAȘ FOC NĂPRASNIC  4,000",
+        "COVORAȘ ZĂPADĂ PUDRĂ  4,000",
         "MAI MULTE",
         "NU, MERSI"
       ]
@@ -294,9 +294,9 @@
       ],
       "text": [
         "Pe care îl vrei?",
-        "COVORAȘ ATTRACT  4,000",
-        "COVORAȘ FISSURE  4,000",
-        "COVORAȘ SPIKES  4,000",
+        "COVORAȘ ATRACȚIE  4,000",
+        "COVORAȘ FISURĂ  4,000",
+        "COVORAȘ ȚEPI  4,000",
         "COVORAȘ SCLIPITOR  2,000",
         "MAI MULTE",
         "NU, MERSI"
@@ -333,7 +333,7 @@
         "Thank you very much! The {thing} has been sent to your decoration PC."
       ],
       "text": [
-        "Îți mulțumesc mult! {thing} a fost trimis la PC-ul tău de decorațiuni."
+        "Îți mulțumesc mult! Am trimis {thing} la PC-ul tău de decorațiuni."
       ]
     },
     {

@@ -67,6 +67,16 @@ public static class DecorationDatabase
 
     public static IReadOnlyList<DecorationRecord> All => Data.Decorations;
 
+    /// <summary>A decoration's name as it is shown; <see cref="DecorationRecord.Name"/> is the identifier the scripts, the rules and the art go by.</summary>
+    public static string ShownName(DecorationRecord d) => LocalNames.Decoration(d.Name);
+
+    /// <summary>The one word of a decoration's shown name its piece is lettered with on the decorating plan.</summary>
+    public static string PlanWord(DecorationRecord d)
+    {
+        string shown = ShownName(d);
+        return LocalNames.HeadWord(shown, shown == d.Name);
+    }
+
     public static DecorationRecord? Get(int id) => ById.GetValueOrDefault(id);
 
     /// <summary>A decoration by its name (<c>Red Brick</c>) or its constant (<c>DECOR_RED_BRICK</c>); null for neither.</summary>

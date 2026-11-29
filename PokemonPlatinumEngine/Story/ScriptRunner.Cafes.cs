@@ -170,13 +170,13 @@ public sealed partial class ScriptRunner
                 var mine = store.Where(s => !s.Out).Select(s => s.Kind).Distinct().Where(k => DecorationDatabase.Get(k) != null).OrderBy(k => k).ToList();
                 if (mine.Count == 0) { Result = 0; break; }
                 var offers = TravellingFolk.SwapOffers(week);
-                host.Ask(speakerShown, Text.Of("folk.swap.which"), offers.Append(Text.Of("scriptLines.noThanks")).ToList(), cancel: offers.Count);
+                host.Ask(speakerShown, Text.Of("folk.swap.which"), offers.Select(o => DecorationDatabase.ShownName(DecorationDatabase.Get(o)!)).Append(Text.Of("scriptLines.noThanks")).ToList(), cancel: offers.Count);
                 afterBusy = () =>
                 {
                     if (host.Answer < 0 || host.Answer >= offers.Count) { Result = 2; return; }
                     var offer = DecorationDatabase.Get(offers[host.Answer])!;
-                    host.Ask(speakerShown, Text.Of("folk.swap.yours", ("thing", offer.Name)),
-                        mine.Select(k => DecorationDatabase.Get(k)!.Name).Append(Text.Of("scriptLines.cancel")).ToList(), cancel: mine.Count);
+                    host.Ask(speakerShown, Text.Of("folk.swap.yours", ("thing", DecorationDatabase.ShownName(offer))),
+                        mine.Select(k => DecorationDatabase.ShownName(DecorationDatabase.Get(k)!)).Append(Text.Of("scriptLines.cancel")).ToList(), cancel: mine.Count);
                     afterBusy = () =>
                     {
                         if (host.Answer < 0 || host.Answer >= mine.Count) { Result = 2; return; }
@@ -189,7 +189,7 @@ public sealed partial class ScriptRunner
                             return;
                         }
                         story.SetVar(TravellingFolk.SwapWeekVar, week + 1);
-                        lastThing = offer.Name;
+                        lastThing = DecorationDatabase.ShownName(offer);
                         Result = 1;
                     };
                 };

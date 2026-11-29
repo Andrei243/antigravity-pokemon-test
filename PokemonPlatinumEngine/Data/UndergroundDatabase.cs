@@ -197,16 +197,11 @@ public static class UndergroundDatabase
     /// <summary>A good's name as it is shown (a statue's is the language's already); <see cref="GoodName"/> is the identifier.</summary>
     public static string GoodShown(int id) => IsStatue(id) ? StatueName(id) : Good(id) is { } good ? LocalNames.Good(good.Name) : "";
 
-    /// <summary>
-    /// The one word of a good's shown name the decorating screen letters its piece with: the English name's last
-    /// ("Plain <em>Table</em>"), the first where the language names the good itself ("<em>Masă</em> simplă").
-    /// </summary>
+    /// <summary>The one word of a good's shown name the decorating screen letters its piece with (<see cref="LocalNames.HeadWord"/>).</summary>
     public static string GoodWord(int id)
     {
         string shown = GoodShown(id);
-        if (IsStatue(id) || shown == GoodName(id)) return shown[(shown.LastIndexOf(' ') + 1)..];
-        int space = shown.IndexOf(' ');
-        return (space < 0 ? shown : shown[..space]).TrimEnd(':');
+        return LocalNames.HeadWord(shown, IsStatue(id) || shown == GoodName(id));
     }
 
     // ------------------------------------------------------------------ statues (plan 38 · EX6, part b)

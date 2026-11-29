@@ -77,7 +77,7 @@ public sealed partial class ScriptRunner
             }
             case "ribbon":
                 Result = host.AppealOutcome?.Ribbon != null ? 1 : 0;
-                if (host.AppealOutcome?.Ribbon is { } ribbon) lastRibbon = RibbonDatabase.Name(ribbon);
+                if (host.AppealOutcome?.Ribbon is { } ribbon) lastRibbon = RibbonDatabase.ShownName(ribbon);
                 break;
             case "prize":
                 Result = host.AppealOutcome is { GaveLuxuryBall: true } ? 1 : 0;
@@ -94,7 +94,7 @@ public sealed partial class ScriptRunner
                 host.Story.Set(HoennContestRules.PaintingFlag(outcome.Category));
                 if (HoennContestRules.GivesArtistRibbon(pokemon) && RibbonRules.Give(pokemon, HoennContestRules.ArtistRibbon))
                 {
-                    lastRibbon = RibbonDatabase.Name(HoennContestRules.ArtistRibbon);
+                    lastRibbon = RibbonDatabase.ShownName(HoennContestRules.ArtistRibbon);
                     Result = 1;
                 }
                 break;

@@ -723,7 +723,7 @@ public sealed class SuperContestScreen
         lines.Clear();
         if (Outcome is { Won: true } won)
         {
-            if (won.NewRibbon != null) lines.Enqueue(Text.Of("contest.received", ("name", won.Pokemon), ("ribbon", won.NewRibbon)));
+            if (won.NewRibbon != null) lines.Enqueue(Text.Of("contest.received", ("name", won.Pokemon), ("ribbon", LocalNames.Ribbon(won.NewRibbon))));
             else lines.Enqueue(Text.Of("contest.wearsAlready", ("name", won.Pokemon)));
         }
         else lines.Enqueue(Text.Of("contest.came", ("name", contest.Player.Pokemon.DisplayName), ("place", Rank(contest.Player.Placement))));

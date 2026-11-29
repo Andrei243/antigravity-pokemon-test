@@ -264,7 +264,7 @@ public static class SecretBases
     {
         var d = DecorationDatabase.Get(decoration);
         var (w, depth) = d?.Footprint ?? (1, 1);
-        return new DecorationKind(decoration, d?.Name ?? "", w, depth);
+        return new DecorationKind(decoration, d == null ? "" : DecorationDatabase.ShownName(d), w, depth, d == null ? null : DecorationDatabase.PlanWord(d));
     }
 
     /// <summary>
@@ -281,7 +281,7 @@ public static class SecretBases
         {
             if (placed.Slot < 0 || placed.Slot >= store.Count) continue;
             var kind = KindOf(store[placed.Slot].Kind);
-            pieces.Add(new RoomPiece { Kind = kind.Id, Name = kind.Name, X = placed.X, Y = placed.Y, Width = kind.Width, Depth = kind.Depth, Slot = placed.Slot });
+            pieces.Add(new RoomPiece { Kind = kind.Id, Name = kind.Name, Word = kind.Word, X = placed.X, Y = placed.Y, Width = kind.Width, Depth = kind.Depth, Slot = placed.Slot });
         }
         return new DecorationRoom
         {

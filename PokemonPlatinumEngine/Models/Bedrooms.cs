@@ -121,7 +121,7 @@ public static class Bedrooms
         {
             if (p.Slot < 0 || p.Slot >= store.Count) continue;
             var kind = SecretBases.KindOf(store[p.Slot].Kind);
-            pieces.Add(new RoomPiece { Kind = kind.Id, Name = kind.Name, X = p.X, Y = p.Y, Width = kind.Width, Depth = kind.Depth, Slot = p.Slot });
+            pieces.Add(new RoomPiece { Kind = kind.Id, Name = kind.Name, Word = kind.Word, X = p.X, Y = p.Y, Width = kind.Width, Depth = kind.Depth, Slot = p.Slot });
         }
         DecorationRoom? room = null;
         room = new DecorationRoom
