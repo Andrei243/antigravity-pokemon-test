@@ -308,7 +308,85 @@ public class HisuiTests
         Run(library, arena, "obsidian_grandtree", "Calmed");
         Assert.True(story.Has("FLAG_HISUI_KLEAVOR_CALMED"));
         Assert.Equal(1, bag.GetQuantity(ItemDatabase.Get("Black Augurite")!));
+        Assert.Equal("hisuiLilligantWord", Next());
+        // Plan 23 · Z20: the Mirelands Camp's scout hands over a Peat Block once
+        var scout = new HeadlessScriptHost(story, party, bag) { Map = mirelands, Region = RegionDatabase.Hisui };
+        Run(library, scout, "crimson_base_camp", "Scout");
+        Run(library, scout, "crimson_base_camp", "Scout");
+        Assert.Equal(1, bag.GetQuantity(ItemDatabase.Get("Peat Block")!));
+        // The professor's word of the Noble Lilligant waits for rank 3; its warden in the Brava Arena lets the player try,
+        // and its calmed end gives a Sun Stone and hides it
+        professor.HisuiRank = 2;
+        Run(library, professor, "obsidian_base_camp", "Laventon");
+        Assert.False(story.Has("FLAG_HISUI_LILLIGANT_WORD"));
+        professor.HisuiRank = 3;
+        Run(library, professor, "obsidian_base_camp", "Laventon");
+        Assert.True(story.Has("FLAG_HISUI_LILLIGANT_WORD"));
+        Assert.Equal("hisuiLilligant", Next());
+        Assert.Equal("crimson_brava", mirelands.AreaAt(17, 5)?.Key);
+        Assert.Contains(mirelands.NPCs, n => n.Species == "Lilligant-Hisui");
+        var brava = new HeadlessScriptHost(story, party, bag) { Map = mirelands, Region = RegionDatabase.Hisui };
+        brava.Answers.Enqueue(0);
+        Run(library, brava, "crimson_brava", "Warden");
+        Assert.Equal(new[] { "Lilligant-Hisui" }, brava.NobleFights);
+        Run(library, brava, "crimson_brava", "Calmed");
+        Assert.True(story.Has("FLAG_HISUI_LILLIGANT_CALMED"));
+        Assert.Equal(1, bag.GetQuantity(ItemDatabase.Get("Sun Stone")!));
+        Assert.Equal("hisuiCoastlandsWord", Next());
+        // The word of the Cobalt Coastlands waits for rank 4; the gate's guards then see the player there, the Coastlands
+        // Camp's first arrival reaches it, and every warden goes between the three camps
+        Run(library, professor, "obsidian_base_camp", "Laventon");
+        Assert.False(story.Has("FLAG_HISUI_COASTLANDS_OPEN"));
+        professor.HisuiRank = 4;
+        Run(library, professor, "obsidian_base_camp", "Laventon");
+        Assert.True(story.Has("FLAG_HISUI_COASTLANDS_OPEN"));
+        Assert.Equal("hisuiCoastlands", Next());
+        var coastlands = BuiltMaps.Value["CobaltCoastlands"];
+        var gate3 = new HeadlessScriptHost(story, party, bag) { Map = Overworld, Region = RegionDatabase.Hisui, MapNamed = MapNamed };
+        gate3.Answers.Enqueue(2);
+        Run(library, gate3, "jubilife_village", "FrontGate");
+        Assert.Equal("CobaltCoastlands", gate3.Map.Name);
+        Assert.Equal("cobalt_base_camp", coastlands.AreaAt(gate3.PlayerTile.X, gate3.PlayerTile.Y)?.Key);
+        Play("cobalt_base_camp", "OnEnter", coastlands);
+        Assert.True(story.Has("FLAG_HISUI_CAMP_COBALT"));
+        Assert.Equal("hisuiArcanine", Next());
+        var travel = new HeadlessScriptHost(story, party, bag) { Map = coastlands, Region = RegionDatabase.Hisui, MapNamed = MapNamed };
+        travel.Answers.Enqueue(1);
+        Run(library, travel, "cobalt_base_camp", "Warden");
+        Assert.Equal("ObsidianFieldlands", travel.Map.Name);
+        travel.Answers.Enqueue(2);
+        Run(library, travel, "obsidian_base_camp", "Warden");
+        Assert.Equal("CobaltCoastlands", travel.Map.Name);
+        travel.Answers.Enqueue(2);
+        Run(library, travel, "cobalt_base_camp", "Warden");
+        Assert.Equal("CrimsonMirelands", travel.Map.Name);
+        travel.Answers.Enqueue(2);
+        Run(library, travel, "crimson_base_camp", "Warden");
+        Assert.Equal("CobaltCoastlands", travel.Map.Name);
+        // Arcanine on Firespit Island: its warden lets the player try, and its calmed end gives a Fire Stone and hides it
+        Assert.Equal("cobalt_firespit", coastlands.AreaAt(85, 15)?.Key);
+        Assert.Contains(coastlands.NPCs, n => n.Species == "Arcanine-Hisui");
+        var firespit = new HeadlessScriptHost(story, party, bag) { Map = coastlands, Region = RegionDatabase.Hisui };
+        firespit.Answers.Enqueue(0);
+        Run(library, firespit, "cobalt_firespit", "Warden");
+        Assert.Equal(new[] { "Arcanine-Hisui" }, firespit.NobleFights);
+        Run(library, firespit, "cobalt_firespit", "Calmed");
+        Assert.True(story.Has("FLAG_HISUI_ARCANINE_CALMED"));
+        Assert.Equal(1, bag.GetQuantity(ItemDatabase.Get("Fire Stone")!));
         Assert.Equal("hisuiExplore", Next());
+    }
+
+    [Fact]
+    public void ANobleOfAHisuianFormIsBattledInItsFormAtItsOwnLevel()
+    {
+        // Plan 23 · Z20: the Nobles after Kleavor stand as Hisuian forms, and each has its own level
+        var lilligant = PokemonPlatinumEngine.Core.GameEngine.NobleFoe("Lilligant-Hisui", l => l)!;
+        Assert.Equal(("Lilligant", "Lilligant-Hisui", 30), (lilligant.Species.Name, lilligant.Form, lilligant.Level));
+        var arcanine = PokemonPlatinumEngine.Core.GameEngine.NobleFoe("Arcanine-Hisui", l => l)!;
+        Assert.Equal(("Arcanine", "Arcanine-Hisui", 36), (arcanine.Species.Name, arcanine.Form, arcanine.Level));
+        Assert.Equal(18, PokemonPlatinumEngine.Core.GameEngine.NobleFoe("Kleavor", l => l)!.Level);
+        // A Champion who crossed in meets it at the region's mapping, as any wild Pokémon is
+        Assert.Equal(60, PokemonPlatinumEngine.Core.GameEngine.NobleFoe("Arcanine-Hisui", l => l + 24)!.Level);
     }
 
     [Fact]

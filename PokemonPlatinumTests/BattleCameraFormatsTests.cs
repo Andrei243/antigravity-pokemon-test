@@ -196,7 +196,7 @@ public class BattleCameraFormatsTests
             Assert.Equal(wants && (m.Splits & CameraSplits.Leads) != 0, BattleCamera.SplitNow(anim, places, m) is { Royal: true });
             if (!wants) Assert.Null(BattleCamera.SplitNow(anim, places, m));
         }
-        Assert.Equal(new[] { "alola", "galar", "kalos", "paldea" }, CameraManners.All.Where(m => (m.Splits & CameraSplits.RoyalQuarters) != 0).Select(m => m.Name).OrderBy(n => n));
+        Assert.Equal(new[] { "alola", "carpathia", "galar", "kalos", "paldea" }, CameraManners.All.Where(m => (m.Splits & CameraSplits.RoyalQuarters) != 0).Select(m => m.Name).OrderBy(n => n));
 
         // A Royal with a camp gone is split in halves, as any battle is; a battle that is no Royal never in quarters
         anim[BattleSide.Enemy, 1].Present = false;

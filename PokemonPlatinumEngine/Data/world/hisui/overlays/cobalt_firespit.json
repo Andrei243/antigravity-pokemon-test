@@ -1,0 +1,15 @@
+{
+  // Firespit Island (plan 23 · Z20): a ring of rock off the north-east shore of the Cobalt Coastlands, joined to the beach
+  // by a bridge, where the Noble Arcanine, gone into a frenzy, keeps its ground. The Coastlands Camp's scout tells of it
+  // on the camp's first arrival (FLAG_HISUI_CAMP_COBALT), after which its warden lets the player try to calm it: the
+  // fight is the field's own (Overworld/NobleFight.cs), and its end runs this place's Calmed or DrivenBack
+  // (cobalt_firespit.txt). No wild Pokémon stand on the island
+  "area": "cobalt_firespit",
+  "bgmTrack": "hisui/obsidian_fieldlands",
+  "trees": "Pine",
+  "architecture": "Hisuian",
+  "people": {
+    "arcanine": { "name": "Arcanine", "npcType": "Pokemon", "species": "Arcanine-Hisui", "script": "Arcanine", "still": true, "hiddenBy": "FLAG_HISUI_ARCANINE_CALMED", "scale": 1.5 },
+    "warden": { "name": "Warden Tamsin", "npcType": "warden", "script": "Warden", "still": true }
+  }
+}

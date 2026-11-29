@@ -10806,6 +10806,29 @@ way 1, from answer 1
 from the sign at 5,4 of VanivilleTown_PlayersHouse_2F
 way -
   * open Wardrobe
+=== VatraNucului_Farmhouse.Shepherdess
+from Shepherd's Wife at 7,6 of VatraNucului_Farmhouse
+way -
+  Shepherd's Wife> Mind the dogs in the yard: they round up anything that stands still, sheep or children.
+=== VatraNucului_FloareasHouse.Floarea
+from Bunica Floarea at 7,5 of VatraNucului_FloareasHouse
+way -
+  Bunica Floarea> A tale is shorter for the one who sits, child. Sit, and I'll tell you another when the spindles are full.
+=== VatraNucului_PlayersHouse_1F.Mom
+from Mom at 7,8 of VatraNucului_PlayersHouse_1F
+way 0
+  Mom> Mom: Sit by the stove a minute and let your Pokémon rest.
+  Mom> Mom: ...There. Everyone looks bright-eyed again.
+  Mom> By the way, would you like a reminder of what to do next?
+  Mom> Let me see... Go downstairs. Mom has something to tell you about tonight.
+  ? By the way, would you like a reminder of what to do next? = Yes
+  * fanfare FanfareHeal
+way 1, from answer 1
+  ? By the way, would you like a reminder of what to do next? = No
+=== VatraNucului_PlayersHouse_2F.Wardrobe
+from the sign at 3,4 of VatraNucului_PlayersHouse_2F
+way -
+  * open Wardrobe
 === VeilstoneCityNortheastHouse.Porygon
 from Pokéfan at 5,5 of VeilstoneCityNortheastHouse
 way 0
@@ -16170,6 +16193,48 @@ from Woman at 34,19 of CliffEdgeGate
 way -
   Woman> Have you heard? They're building a Safari Zone just past this cliff. You can catch any Pokémon you find there!
   Woman> I can hardly wait. Hurry up and finish it, workmen!
+=== cobalt_base_camp.Keeper
+from Camp Keeper at 55,86 of CobaltCoastlands
+way -
+  Camp Keeper> Warm yourself by the fire. The sea wind bites, even on a sunny day.
+  Camp Keeper> There, all rested. Any Pokémon you can't carry, I'll send back to the pastures for you.
+  * fade out
+  * fade in
+  * open Pc
+=== cobalt_base_camp.Scout
+from Survey Corps Scout at 50,80 of CobaltCoastlands
+way -
+  Survey Corps Scout> Pokémon of the sea come right up on the sand here. Some of them won't come out of the water at all, mind.
+=== cobalt_base_camp.Warden
+from Camp Warden at 46,89 of CobaltCoastlands
+way 0
+  Camp Warden> Where to, Survey Corps?
+  ? Where to, Survey Corps? = Jubilife Village
+  * fade out
+  * warp JubilifeVillage 47 11
+  * fade in
+way 3, from answer 1
+  Camp Warden> The tide comes in fast here. Keep an eye on it.
+  ? Where to, Survey Corps? = Stay here
+way 2, from answer 1
+  ? Where to, Survey Corps? = The Mirelands Camp
+  * fade out
+  * warp CrimsonMirelands 47 88
+  * fade in
+way 1, from answer 1
+  ? Where to, Survey Corps? = The Fieldlands Camp
+  * fade out
+  * warp ObsidianFieldlands 47 88
+  * fade in
+=== cobalt_firespit.Arcanine
+from Arcanine at 85,15 of CobaltCoastlands
+way -
+  Arcanine> Arcanine paws at the hot rock, flames licking from its mane. Its eyes burn with a golden light!
+  * cry Arcanine-Hisui
+=== cobalt_firespit.Warden
+from Warden Tamsin at 77,16 of CobaltCoastlands
+way -
+  Warden Tamsin> Stand back from the island! Lord Arcanine is in a fury.
 === common.AlolaNewGame
 from a trainer with lines of their own
 way -
@@ -16511,6 +16576,13 @@ way 1, from answer 1
 === common.CampaignOver
 from a trainer with lines of their own
 way -
+=== common.CarpathiaNewGame
+from a trainer with lines of their own
+way -
+  + FLAG_CARPATHIA_HIDE_DOINA_WALNUT
+  + FLAG_CARPATHIA_HIDE_RIVAL_FARM
+  + FLAG_CARPATHIA_HIDE_RIVAL_WALNUT
+  + FLAG_CARPATHIA_STORY_BEGUN
 === common.ChapterEight
 from a trainer with lines of their own
 way -
@@ -21073,7 +21145,12 @@ way -
 === crimson_base_camp.Scout
 from Survey Corps Scout at 50,80 of CrimsonMirelands
 way -
-  Survey Corps Scout> Some of the Pokémon out there are huge, with eyes that glow red. Alphas! Throw from behind, and from as far off as your ball will carry.
+  Survey Corps Scout> Oh, before I forget: I cut this block of peat out of the bog this morning. It smells of earth and moonlight.
+  > Lucas received the Peat Block!
+  > Lucas put it away in the Items pocket.
+  Survey Corps Scout> The old folk say an Ursaring that's given one under the night sky turns into something tremendous. Worth a try!
+  * fanfare FanfareItem
+  + FLAG_HISUI_GOT_PEAT_BLOCK
 === crimson_base_camp.Warden
 from Camp Warden at 46,89 of CrimsonMirelands
 way 0
@@ -21090,6 +21167,15 @@ way 1, from answer 1
   * fade out
   * warp ObsidianFieldlands 47 88
   * fade in
+=== crimson_brava.Lilligant
+from Lilligant at 17,5 of CrimsonMirelands
+way -
+  Lilligant> Lilligant spins on the tips of its leaves, faster and faster. Its eyes burn with a golden light!
+  * cry Lilligant-Hisui
+=== crimson_brava.Warden
+from Warden Mareth at 17,9 of CrimsonMirelands
+way -
+  Warden Mareth> Keep back! Lady Lilligant dances in a frenzy, and nobody comes near without the Survey Corps' word.
 === cyllage_city.Neighbour
 from the trigger at 102,358 of Kalos
 way 0

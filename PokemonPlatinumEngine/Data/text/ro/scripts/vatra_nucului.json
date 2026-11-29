@@ -1,0 +1,238 @@
+{
+  "UnderTheWalnut": [
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "There you are! Grandfather won his first battle under this tree. Now it's my turn. Ready or not!"
+      ],
+      "text": [
+        "Aici erai! Bunicul și-a câștigat prima luptă sub nucul ăsta. Acum e rândul meu. Gata sau nu, încep!"
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "You beat me, on the very first try! Well, the best singer doesn't have to be the best Trainer on the first day."
+      ],
+      "text": [
+        "M-ai bătut, din prima! Mă rog, cine cântă cel mai bine nu trebuie să se și lupte cel mai bine din prima zi."
+      ]
+    },
+    {
+      "en": [
+        "I won! Did everyone see? Grandfather, did you see? ...He's asleep. Never mind. You were good too, honestly."
+      ],
+      "text": [
+        "Am câștigat! A văzut toată lumea? Bunicule, ai văzut? ...Doarme. Nu-i nimic. Și tu te-ai descurcat bine, zău."
+      ]
+    },
+    {
+      "en": [
+        "Professor Lupescu"
+      ],
+      "text": [
+        "Profesoara Lupescu"
+      ]
+    },
+    {
+      "en": [
+        "That was well fought, both of you. A tale is only half the thing: the other half is the one who carries it."
+      ],
+      "text": [
+        "Bine v-ați luptat, amândoi. Povestea e doar jumătate din lucru: cealaltă jumătate e cel care o poartă."
+      ]
+    },
+    {
+      "en": [
+        "Come up to my lab in Ochișoara tomorrow, {player}. It's north, through the Red Gorge and up onto the plateau."
+      ],
+      "text": [
+        "Vino mâine la laboratorul meu din Ochișoara, {player}. E la nord, prin Strunga Roșie și sus, pe podiș."
+      ]
+    },
+    {
+      "en": [
+        "I have a book there for you, and a tale to go in it. Now off to bed. The old people will tell until dawn."
+      ],
+      "text": [
+        "Te așteaptă acolo o carte și o poveste de pus în ea. Acum, la culcare. Bătrânii o să povestească până-n zori."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "Come up to the farm first thing in the morning! Father has something to lend you. It has four legs and opinions."
+      ],
+      "text": [
+        "Urcă la stână mâine dis-de-dimineață! Tata are ceva să-ți împrumute. Are patru picioare și păreri."
+      ]
+    },
+    {
+      "en": [
+        "The tales went on long into the night, until the spindles stopped and the last candle was blown out."
+      ],
+      "text": [
+        "Poveștile au ținut până târziu în noapte, până s-au oprit fusele și s-a stins ultima lumânare."
+      ]
+    },
+    {
+      "en": [
+        "The next morning..."
+      ],
+      "text": [
+        "A doua zi dimineață..."
+      ]
+    }
+  ],
+  "ThePony": [
+    {
+      "en": [
+        "Shepherd"
+      ],
+      "text": [
+        "Cioban"
+      ]
+    },
+    {
+      "en": [
+        "So you're the one who fought under the walnut tree! Good. Then you'll want this lad here: Fulger, our Hutulmare."
+      ],
+      "text": [
+        "Deci tu te-ai luptat aseară sub nuc! Bun. Atunci îți trebuie flăcăul ăsta: Fulger, Hutulmare-ul nostru."
+      ]
+    },
+    {
+      "en": [
+        "A Hucul pony is small, but he'll carry you over plains and passes, and he knows the way to the gorge better than I do."
+      ],
+      "text": [
+        "Un ponei huțul e mic, dar te duce peste câmpii și peste pasuri, și știe drumul spre strungă mai bine ca mine."
+      ]
+    },
+    {
+      "en": [
+        "Here's the saddle. Sit straight, hold on with your knees, and never argue with him at a gate. That's the lesson."
+      ],
+      "text": [
+        "Uite șaua. Stai drept, ține-te cu genunchii și nu te certa niciodată cu el la o poartă. Asta-i toată lecția."
+      ]
+    },
+    {
+      "en": [
+        "{player} was lent Fulger the Hutulmare and his saddle!"
+      ],
+      "text": [
+        "{player} a primit cu împrumut pe Fulger, Hutulmare-ul, și șaua lui!"
+      ]
+    },
+    {
+      "en": [
+        "In the fold, Ciobipup dart round the sheep, nipping at their heels until every one of them is in."
+      ],
+      "text": [
+        "În țarc, Ciobipup se învârt în jurul oilor și le ciupesc de călcâie până le adună pe toate înăuntru."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "Fulger likes you! He bit me twice when I was your age. I'm off to help with the flock in the narrows. See you on the road!"
+      ],
+      "text": [
+        "Fulger te place! Pe mine m-a mușcat de două ori când aveam vârsta ta. Eu mă duc să ajut la turma din strâmtoare. Ne vedem pe drum!"
+      ]
+    }
+  ],
+  "Shepherd": [
+    {
+      "en": [
+        "Shepherd"
+      ],
+      "text": [
+        "Cioban"
+      ]
+    },
+    {
+      "en": [
+        "Good evening! The whole village is at Bunica Floarea's tonight. Off you go, or you'll miss the tales."
+      ],
+      "text": [
+        "Bună seara! Tot satul e la Bunica Floarea în seara asta. Fugi, că pierzi poveștile."
+      ]
+    },
+    {
+      "en": [
+        "Fulger's waiting by the gate whenever you are. Mind you bring him back fed."
+      ],
+      "text": [
+        "Fulger te așteaptă la poartă oricând ești gata. Să mi-l aduci înapoi sătul, ai grijă."
+      ]
+    }
+  ],
+  "Ciobipup": [
+    {
+      "en": [
+        "Ciobipup gives a short, sharp bark and goes back to watching the sheep."
+      ],
+      "text": [
+        "Ciobipup scoate un lătrat scurt și ascuțit și se întoarce la păzit oile."
+      ]
+    }
+  ],
+  "Fulger": [
+    {
+      "en": [
+        "Fulger flicks an ear at {player} and goes back to the hay."
+      ],
+      "text": [
+        "Fulger mișcă din ureche spre {player} și se întoarce la fân."
+      ]
+    },
+    {
+      "en": [
+        "Fulger snorts and nudges {player}'s shoulder. He seems ready for the road."
+      ],
+      "text": [
+        "Fulger pufnește și împinge ușor cu botul umărul lui {player}. Pare gata de drum."
+      ]
+    }
+  ],
+  "Barzlet": [
+    {
+      "en": [
+        "Barzlet clatters its long beak and settles back on its nest of sticks."
+      ],
+      "text": [
+        "Barzlet clămpănește din ciocul lung și se așază la loc în cuibul de crengi."
+      ]
+    }
+  ]
+}

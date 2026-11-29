@@ -4,7 +4,7 @@
       "Cortondo Pokémon Center"
     ],
     "text": [
-      ""
+      "Centrul Pokémon din Cortondo"
     ]
   },
   "people": {
@@ -14,7 +14,7 @@
           "Nurse Joy"
         ],
         "text": [
-          ""
+          "Asistenta Joy"
         ]
       }
     },
@@ -24,7 +24,7 @@
           "PC Terminal"
         ],
         "text": [
-          ""
+          "Terminal PC"
         ]
       }
     },
@@ -34,7 +34,7 @@
           "Clerk"
         ],
         "text": [
-          ""
+          "Vânzătoarea"
         ]
       },
       "dialog": {
@@ -42,7 +42,7 @@
           "Clerk: Welcome! In Paldea the shop counter is right here in the Pokémon Center."
         ],
         "text": [
-          ""
+          "Vânzător: Bun venit! În Paldea, tejgheaua magazinului e chiar aici, în Centrul Pokémon."
         ]
       }
     },
@@ -52,7 +52,7 @@
           "Student"
         ],
         "text": [
-          ""
+          "Eleva"
         ]
       },
       "dialog": {
@@ -60,7 +60,7 @@
           "The gym here is Katy's. She bakes, and she battles with Bug types. Try not to get distracted by the bakery."
         ],
         "text": [
-          ""
+          "Sala de aici e a lui Katy. Coace prăjituri și luptă cu Pokémoni de tip Insectă. Să nu te fure brutăria."
         ]
       }
     }

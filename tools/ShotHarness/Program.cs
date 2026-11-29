@@ -229,6 +229,7 @@ if (mode == "alolaends") h.AlolaLooseEndsMode();
 // Plan 23 · Z18: Hisui's Obsidian Fieldlands and a ball thrown from the field (not part of all)
 if (mode == "hisuifield") h.HisuiFieldMode();
 if (mode == "hisuinoble") h.HisuiNobleMode();
+if (mode == "hisuicoast") h.HisuiCoastMode();
 if (mode == "alolarest") h.AlolaRestMode();
 // Plan 23, the wave after Ultra Space: Poni's last places, Blush Mountain, Route 11 and the rides
 if (mode == "alolaponi") h.AlolaPoniMode();
@@ -247,6 +248,8 @@ if (mode == "openproto") h.OpenPrototypeMode();
 if (mode == "open") h.OpenMode();
 // Plan 46 · CP17: Carpathia's seven ways of building and the castle on its crag, on a lab world of their own (not part of all)
 if (mode == "carpathia") h.CarpathiaMode();
+// Plan 46 · CP18: Carpathia's home village, Vatra Nucului, for the user's judgement (not part of all)
+if (mode == "vatra") h.VatraMode();
 if (mode == "openseasons") h.OpenSeasonsMode();
 if (mode == "beats") h.LegendBeatsMode();
 if (mode == "seasons") h.SeasonsMode();

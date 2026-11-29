@@ -24,8 +24,12 @@ internal sealed partial class FieldLife
 
     private static readonly Color NobleGold = Rgb(255, 208, 92), NobleRed = Rgb(232, 64, 44), BalmAmber = Rgb(255, 176, 64), NobleDust = Rgb(214, 196, 160);
 
-    /// <summary>The Noble's fight's quads now, lying on the ground and standing up, at the heights <paramref name="groundAt"/> gives (the tile's middle in world units).</summary>
-    public void NobleQuads(Func<float, float, float> groundAt, List<LifeQuad> flat, List<LifeQuad> upright)
+    /// <summary>
+    /// The Noble's fight's quads now, lying on the ground and standing up, at the heights <paramref name="groundAt"/> gives
+    /// (the tile's middle in world units). <paramref name="stretch"/> is the map's stretch of upright things
+    /// (<c>MapScene.VerticalScaleOf</c>), so the stars' height over its feet is measured as its sprite is.
+    /// </summary>
+    public void NobleQuads(Func<float, float, float> groundAt, List<LifeQuad> flat, List<LifeQuad> upright, float stretch = 1f)
     {
         if (Noble is not { } fight || fight.Phase == NoblePhase.Calmed) return;
         float nx = fight.At.X + 0.5f, nz = fight.At.Y + 0.5f;
@@ -69,7 +73,7 @@ internal sealed partial class FieldLife
             {
                 float a = turn + i * MathF.Tau / 3f;
                 float sx = nx + 0.55f * MathF.Cos(a), sz = nz + 0.2f * MathF.Sin(a);
-                upright.Add(new LifeQuad(new Vector3(sx, groundAt(nx, nz) + NobleStarsOver, sz), 0.45f, 0.45f, Star, NobleGold));
+                upright.Add(new LifeQuad(new Vector3(sx, groundAt(nx, nz) + NobleStarsOver * stretch, sz), 0.45f, 0.45f, Star, NobleGold));
             }
         }
 

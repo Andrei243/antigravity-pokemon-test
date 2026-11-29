@@ -690,7 +690,8 @@ public class StoryTests
         // Waking up after a lost battle, in a Pokémon Center or at home
         started.UnionWith(new[] { FieldScripts.BlackOutCenter, FieldScripts.BlackOutHome });
         // The end of a Noble's fight in its clearing, calmed or driven back (plan 23 · Z19)
-        started.UnionWith(new[] { "obsidian_grandtree." + PokemonPlatinumEngine.Core.GameEngine.NobleCalmedScript, "obsidian_grandtree." + PokemonPlatinumEngine.Core.GameEngine.NobleDrivenBackScript });
+        foreach (string clearing in new[] { "obsidian_grandtree", "crimson_brava", "cobalt_firespit" })
+            started.UnionWith(new[] { clearing + "." + PokemonPlatinumEngine.Core.GameEngine.NobleCalmedScript, clearing + "." + PokemonPlatinumEngine.Core.GameEngine.NobleDrivenBackScript });
         // The end of a Safari Game: its last step, or its last ball (plan 01 · M7)
         started.UnionWith(new[] { FieldScripts.SafariTimeUp, FieldScripts.SafariOutOfBalls });
         // The end of a Bug-Catching Contest and its second catch (plan 15 · E5)
@@ -1105,7 +1106,7 @@ public class StoryTests
         // Nowhere to sail from (the last region of the chain, which no link leaves; plan 18 · W4, part b sails from every
         // other): the attendant falls back on what they have to say
         var (attendant, _) = Play(FieldScripts.Attendant, new NPC { Name = "Sailor", IsTransportAttendant = true, DialogLines = { "The sea is calm today." } },
-            before: h => h.Region = RegionDatabase.Paldea);
+            before: h => h.Region = RegionDatabase.Carpathia);
         Assert.Equal(new[] { "open Travel" }, attendant.Log);
         Assert.Equal("The sea is calm today.", attendant.Transcript.Single().Text);
     }

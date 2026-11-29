@@ -1,0 +1,47 @@
+{
+  // What shapes Vatra Nucului and Route 1's first stretch (plan 46 · CP18) over the control grid: the village's level
+  // terrace, the hill the rival's family farms in its north-west corner, the Red River's bed in the east, and banks at the
+  // region's present edges, too steep to climb, which later sessions cut back as the region grows (CP19 the delta and the
+  // coast east along R11, CP20 the plateau north through the Red Gorge)
+  "brushes": [
+    // The terrace the village stands on, level at four metres, easing down to the river's low bank in the east
+    { "kind": "plateau", "name": "the village's terrace", "polygon": [[-476, 556], [-264, 556], [-264, 716], [-476, 716]], "height": 4, "falloff": 10 },
+    // The hill farm's yard in the north-west, with the farmhouse, the stable and the sheepfold on it
+    { "kind": "plateau", "name": "the hill farm's yard", "polygon": [[-462, 532], [-405, 532], [-405, 578], [-462, 578]], "height": 9.5, "falloff": 18 },
+    // The Red River's bed along the east, under the river of water.json
+    { "kind": "channel", "name": "the Red River's bed", "points": [[-236, 360], [-234, 520], [-235, 640], [-238, 744], [-240, 768]], "width": 34, "depth": 2.6 },
+    // The great river along the south, which the Red River joins below the village (the sketch's Râul Mare), under the
+    // river of water.json
+    { "kind": "channel", "name": "the great river's bed", "points": [[-530, 752], [-400, 756], [-300, 754], [-160, 750]], "width": 40, "depth": 3.2 },
+    // The region's present edges, wooded hills too steep to climb (over 40°, plan 32's decision 14): the west woods'
+    // rise, the hills where Route 1 narrows toward the gorge in the north and the west hills beside it, and the far bank's
+    // bluffs over the Red River; the great river is the south's
+    { "kind": "plateau", "name": "the west woods' rise", "polygon": [[-516, 356], [-482, 356], [-482, 748], [-516, 748]], "height": 11, "falloff": 7 },
+    // (the road runs on between them into the narrows, a valley that turns out of sight, where the flock fills the way)
+    { "kind": "plateau", "name": "the hills before the gorge, west", "polygon": [[-516, 356], [-366, 356], [-366, 386], [-516, 386]], "height": 14, "falloff": 8 },
+    { "kind": "plateau", "name": "the hills before the gorge, east", "polygon": [[-334, 356], [-180, 356], [-180, 386], [-334, 386]], "height": 14, "falloff": 8 },
+    { "kind": "plateau", "name": "the narrows' bend", "polygon": [[-370, 348], [-330, 348], [-330, 360], [-370, 360]], "height": 14, "falloff": 6 },
+    { "kind": "plateau", "name": "the hills west of Route 1", "polygon": [[-516, 356], [-388, 356], [-388, 470], [-516, 470]], "height": 12, "falloff": 8 },
+    { "kind": "plateau", "name": "the far bank's bluffs", "polygon": [[-210, 356], [-176, 356], [-176, 740], [-210, 740]], "height": 10, "falloff": 6 }
+  ],
+  "paint": [
+    // The square round the walnut tree, packed earth
+    { "cover": "Path", "at": [-350, 625], "radius": 16 },
+    // The maize field south-west of the square, where Route 1's Pokémon begin at the fence, and the sunflowers beside it
+    { "cover": "GrassDeep", "polygon": [[-460, 670], [-398, 670], [-398, 705], [-460, 705]] },
+    { "cover": "GrassLight", "polygon": [[-392, 677], [-338, 677], [-338, 705], [-392, 705]] },
+    // Route 1's long grass either side of the road north
+    { "cover": "GrassDeep", "polygon": [[-380, 410], [-360, 410], [-360, 500], [-380, 500]] },
+    { "cover": "GrassDeep", "polygon": [[-338, 420], [-300, 420], [-300, 510], [-338, 510]] },
+    // The river's low bank, mud and reeds' ground
+    { "cover": "Mud", "polygon": [[-262, 360], [-252, 360], [-252, 740], [-262, 740]], "maxY": 2 },
+    // The sheepfold's trodden ground
+    { "cover": "Path", "polygon": [[-457, 555], [-415, 555], [-415, 572], [-457, 572]] },
+    // The edges' hills grassed over, never bare rock: the west rise, the hills before the gorge and west of Route 1, and
+    // the far bank's bluffs
+    { "cover": "Grass", "polygon": [[-520, 352], [-474, 352], [-474, 760], [-520, 760]], "minY": 4.3 },
+    { "cover": "Grass", "polygon": [[-520, 340], [-172, 340], [-172, 396], [-520, 396]], "minY": 4.3 },
+    { "cover": "Grass", "polygon": [[-520, 352], [-378, 352], [-378, 480], [-520, 480]], "minY": 4.3 },
+    { "cover": "Grass", "polygon": [[-216, 352], [-172, 352], [-172, 745], [-216, 745]], "minY": 3.2 }
+  ]
+}

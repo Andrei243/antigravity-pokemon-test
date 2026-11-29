@@ -1,0 +1,13 @@
+{
+  // Vatra Nucului's ways (plan 46 · CP18): the road north from the square under the walnut tree, which is Route 1 toward
+  // the Red Gorge; the track up the hill to the rival's family's farm; the lane south to the fields; the road east from
+  // the square toward the river, which is R11 to the capital and the coast once CP19 and CP24 build it (it ends at the
+  // terrace's edge for now); and the footpath along the river's bank to the fisherman's hut
+  "roads": [
+    { "name": "the road north (Route 1)", "points": [[-350, 610], [-350, 560], [-351, 500], [-349, 440], [-350, 392], [-351, 366]], "width": 4, "shoulder": 2 },
+    { "name": "the track up to the hill farm", "points": [[-364, 615], [-392, 598], [-418, 580], [-436, 566], [-445, 554]], "width": 3, "shoulder": 2 },
+    { "name": "the lane south to the fields", "points": [[-354, 640], [-360, 660], [-366, 672]], "width": 3, "shoulder": 2 },
+    { "name": "the road east toward the river", "points": [[-334, 625], [-300, 625], [-270, 625]], "width": 4, "shoulder": 2 },
+    { "name": "the path along the river", "points": [[-278, 532], [-274, 600], [-270, 660], [-268, 712]], "width": 2.5, "shoulder": 1.5 }
+  ]
+}

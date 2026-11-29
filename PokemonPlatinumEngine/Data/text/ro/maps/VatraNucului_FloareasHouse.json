@@ -1,0 +1,162 @@
+{
+  "displayName": {
+    "en": [
+      "Bunica Floarea's House"
+    ],
+    "text": [
+      "Casa Bunicii Floarea"
+    ]
+  },
+  "people": {
+    "floarea": {
+      "name": {
+        "en": [
+          "Bunica Floarea"
+        ],
+        "text": [
+          "Bunica Floarea"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Bunica Floarea: Sit, child. A tale is shorter for the one who sits."
+        ],
+        "text": [
+          "Bunica Floarea: Stai jos, copile. Povestea e mai scurtă pentru cine stă jos."
+        ]
+      }
+    },
+    "doina_room": {
+      "name": {
+        "en": [
+          "Professor Lupescu"
+        ],
+        "text": [
+          "Profesoara Lupescu"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Professor Lupescu: Every tale in this room is one I have never heard told the same way twice."
+        ],
+        "text": [
+          "Profesoara Lupescu: Fiecare poveste din odaia asta e una pe care n-am auzit-o spusă la fel de două ori."
+        ]
+      }
+    },
+    "rival_room": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "{rival}: I can sing that verse higher. Just not tonight."
+        ],
+        "text": [
+          "{rival}: Pot s-o cânt și mai sus, strofa aia. Doar că nu în seara asta."
+        ]
+      }
+    },
+    "spinner_a": {
+      "name": {
+        "en": [
+          "Spinner"
+        ],
+        "text": [
+          "Torcătoare"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The spindle goes round, the tale goes round. Mind you never let either stop halfway."
+        ],
+        "text": [
+          "Fusul se învârte, povestea se învârte. Ai grijă să nu lași niciuna să se oprească la jumătate."
+        ]
+      }
+    },
+    "spinner_b": {
+      "name": {
+        "en": [
+          "Spinner"
+        ],
+        "text": [
+          "Torcătoare"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Bunica tells the Sânziene every year, and every year the fairies are a little kinder."
+        ],
+        "text": [
+          "Bunica spune povestea Sânzienelor în fiecare an, și în fiecare an zânele sunt un pic mai bune."
+        ]
+      }
+    },
+    "floarea_child": {
+      "name": {
+        "en": [
+          "Little Mihai"
+        ],
+        "text": [
+          "Micul Mihai"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I'm not sleepy. I'm only closing my eyes so the tale goes in better."
+        ],
+        "text": [
+          "Nu mi-e somn. Închid ochii doar ca să-mi intre povestea mai bine."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "7,3": {
+      "en": [
+        "A painted dowry chest, red and green, its lid in three panels. It is empty now."
+      ],
+      "text": [
+        "O ladă de zestre pictată, roșu cu verde, cu capacul în trei panouri. Acum e goală."
+      ]
+    },
+    "11,3": {
+      "en": [
+        "A loom with a half-woven rug on it, in red and black diamonds."
+      ],
+      "text": [
+        "Un război de țesut cu un covor pe jumătate țesut, cu romburi roșii și negre."
+      ]
+    },
+    "12,3": {
+      "en": [
+        "A loom with a half-woven rug on it, in red and black diamonds."
+      ],
+      "text": [
+        "Un război de țesut cu un covor pe jumătate țesut, cu romburi roșii și negre."
+      ]
+    },
+    "3,3": {
+      "en": [
+        "The tiled stove. Its tiles are painted with storks, every one a little different."
+      ],
+      "text": [
+        "Soba cu cahle. Cahlele sunt pictate cu berze, fiecare un pic altfel."
+      ]
+    },
+    "4,3": {
+      "en": [
+        "The tiled stove. Its tiles are painted with storks, every one a little different."
+      ],
+      "text": [
+        "Soba cu cahle. Cahlele sunt pictate cu berze, fiecare un pic altfel."
+      ]
+    }
+  }
+}

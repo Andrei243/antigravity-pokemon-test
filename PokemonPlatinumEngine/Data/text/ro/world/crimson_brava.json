@@ -1,0 +1,25 @@
+{
+  "people": {
+    "lilligant": {
+      "name": {
+        "en": [
+          "Lilligant"
+        ],
+        "text": [
+          "Lilligant"
+        ]
+      }
+    },
+    "warden": {
+      "name": {
+        "en": [
+          "Warden Mareth"
+        ],
+        "text": [
+          "Gardiana Mareth"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

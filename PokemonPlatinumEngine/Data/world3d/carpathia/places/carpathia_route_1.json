@@ -1,0 +1,62 @@
+{
+  // Route 1's first stretch (plan 46 · CP18), north out of Vatra Nucului along the Red River toward the Red Gorge (the
+  // sketch's R1 and 20): its long grass either side of the road with the first route's Pokémon of the species' briefs,
+  // and where the road narrows between the hills a shepherd and his flock coming down from the summer pastures, who turn
+  // the player back until the way to the gorge and Ochișoara is built (plan 46 · CP20). Scripts:
+  // Data/scripts/carpathia_route_1.txt
+  "markers": [
+    { "name": "route_1_south", "at": [-350, 4, 520], "yaw": 0 },
+    { "name": "route_1_middle", "at": [-350, 4, 460], "yaw": 180 },
+    { "name": "route_1_narrows", "at": [-350, 4, 412], "yaw": 180 }
+  ],
+  "triggers": [
+    // Where the road narrows: the flock fills it, and the player is walked back a few steps
+    { "name": "the_narrows", "box": { "min": [-382, 0, 388], "max": [-318, 16, 404] }, "script": "TheNarrows" }
+  ],
+  "zones": [
+    {
+      "name": "route_1_west",
+      "polygon": [[-380, 410], [-360, 410], [-360, 500], [-380, 500]],
+      "minY": 1, "maxY": 10,
+      "slots": [
+        { "species": "Chirpet", "minLevel": 2, "maxLevel": 4, "weight": 30 },
+        { "species": "Iepurel", "minLevel": 2, "maxLevel": 4, "weight": 25 },
+        { "species": "Pupazel", "minLevel": 3, "maxLevel": 5, "weight": 20, "time": "Day" },
+        { "species": "Trillet", "minLevel": 3, "maxLevel": 5, "weight": 15, "time": "Night" },
+        { "species": "Harciog", "minLevel": 2, "maxLevel": 4, "weight": 10 }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "route_1_east",
+      "polygon": [[-338, 420], [-300, 420], [-300, 510], [-338, 510]],
+      "minY": 1, "maxY": 10,
+      "slots": [
+        { "species": "Buburel", "minLevel": 3, "maxLevel": 5, "weight": 30 },
+        { "species": "Chirpet", "minLevel": 3, "maxLevel": 5, "weight": 25 },
+        { "species": "Cocosel", "minLevel": 3, "maxLevel": 5, "weight": 20, "time": "Day" },
+        { "species": "Pupazel", "minLevel": 3, "maxLevel": 5, "weight": 15 },
+        { "species": "Trillet", "minLevel": 3, "maxLevel": 5, "weight": 10, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "shepherd_narrows", "at": [-344, 4, 384], "yaw": 0, "look": "shepherd", "displayName": "Shepherd",
+      "lines": ["Hold on there! The whole flock's coming down from the summer pastures, and the narrows are full of sheep from here to the gorge."]
+    }
+  ],
+  "trees": [
+    { "at": [-392, 430], "kind": "round" },
+    { "at": [-318, 470], "kind": "round", "size": 1.1 },
+    { "at": [-372, 520], "kind": "round", "size": 0.9 }
+  ],
+  "groves": [
+    { "name": "the copse under the west hills", "polygon": [[-440, 470], [-392, 470], [-392, 528], [-440, 528]], "spacing": 6, "fill": 0.6, "pines": 0.3, "seed": 487 },
+    { "name": "the pines on the west hills", "polygon": [[-500, 384], [-392, 384], [-392, 466], [-500, 466]], "spacing": 6, "fill": 0.8, "pines": 0.7, "seed": 503 },
+    { "name": "the pines before the gorge, west", "polygon": [[-500, 362], [-370, 362], [-370, 386], [-500, 386]], "spacing": 6, "fill": 0.85, "pines": 0.8, "seed": 509 },
+    { "name": "the pines before the gorge, east", "polygon": [[-330, 362], [-262, 362], [-262, 386], [-330, 386]], "spacing": 6, "fill": 0.85, "pines": 0.8, "seed": 521 },
+    { "name": "the pines in the narrows' bend", "polygon": [[-372, 346], [-328, 346], [-328, 362], [-372, 362]], "spacing": 5, "fill": 0.9, "pines": 0.9, "seed": 523 }
+  ]
+}

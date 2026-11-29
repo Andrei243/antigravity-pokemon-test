@@ -49,6 +49,30 @@
       "text": [
         "Unii Pokémon de acolo sunt uriași, cu ochi care strălucesc roșu. Alfa! Aruncă din spate și de cât mai departe poate ajunge mingea ta."
       ]
+    },
+    {
+      "en": [
+        "Survey Corps Scout"
+      ],
+      "text": [
+        "Cercetașul din Survey Corps"
+      ]
+    },
+    {
+      "en": [
+        "Oh, before I forget: I cut this block of peat out of the bog this morning. It smells of earth and moonlight."
+      ],
+      "text": [
+        "A, cât nu uit: am tăiat bucata asta de turbă din mlaștină azi-dimineață. Miroase a pământ și a lumină de lună."
+      ]
+    },
+    {
+      "en": [
+        "The old folk say an Ursaring that's given one under the night sky turns into something tremendous. Worth a try!"
+      ],
+      "text": [
+        "Bătrânii spun că un Ursaring care primește una sub cerul nopții se preface în ceva uriaș. Merită încercat!"
+      ]
     }
   ],
   "Warden": [
@@ -80,6 +104,22 @@
       ],
       "text": [
         "Noroiul e adânc pe alocuri. Ține-te de poteci dacă poți."
+      ]
+    },
+    {
+      "en": [
+        "Where to, Survey Corps?",
+        "Jubilife Village",
+        "The Fieldlands Camp",
+        "The Coastlands Camp",
+        "Stay here"
+      ],
+      "text": [
+        "Încotro, Survey Corps?",
+        "Satul Jubilife",
+        "Fieldlands Camp",
+        "Coastlands Camp",
+        "Rămân aici"
       ]
     }
   ],

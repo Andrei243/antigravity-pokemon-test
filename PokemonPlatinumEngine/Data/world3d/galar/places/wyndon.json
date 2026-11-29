@@ -54,10 +54,10 @@
     { "name": "Wyndon Stadium", "min": [-34, 25.4, -1720], "max": [34, 46, -1690], "building": { "kind": "hall", "town": "galar", "sign": "WYNDON STADIUM" } },
     { "name": "Rose Tower", "min": [86, 25.4, -1718], "max": [106, 72, -1694], "building": { "kind": "tower", "town": "galar", "sign": "ROSE TOWER" } },
     { "name": "Wyndon's Pokémon Center", "min": [-86, 25.4, -1696], "max": [-72, 32, -1682], "building": { "kind": "pokemonCenter", "town": "galar" } },
-    { "name": "Wyndon Station", "min": [-146, 25.4, -1654], "max": [-112, 32, -1642], "building": { "kind": "terminal", "town": "galar", "sign": "WYNDON" } },
-    { "name": "the hotel on the avenue", "min": [40, 25.4, -1652], "max": [80, 38, -1642], "building": { "kind": "hotel", "town": "galar", "sign": "ROSE OF THE ROSE" } },
-    { "name": "a house on the avenue, west", "min": [-70, 25.4, -1652], "max": [-52, 34, -1642], "building": { "kind": "house", "town": "galar", "storeys": 3 } },
-    { "name": "a shop on the avenue", "min": [-20, 25.4, -1652], "max": [4, 32, -1642], "building": { "kind": "shop", "town": "galar", "sign": "BOUTIQUE" } },
+    { "name": "Wyndon Station", "min": [-146, 25.4, -1654], "max": [-112, 32, -1642], "building": { "kind": "terminal", "town": "galar", "sign": "WYNDON", "faces": "up" } },
+    { "name": "the hotel on the avenue", "min": [40, 25.4, -1652], "max": [80, 38, -1642], "building": { "kind": "hotel", "town": "galar", "sign": "ROSE OF THE ROSE", "faces": "up" } },
+    { "name": "a house on the avenue, west", "min": [-70, 25.4, -1652], "max": [-52, 34, -1642], "building": { "kind": "house", "town": "galar", "storeys": 3, "faces": "up" } },
+    { "name": "a shop on the avenue", "min": [-20, 25.4, -1652], "max": [4, 32, -1642], "building": { "kind": "shop", "town": "galar", "sign": "BOUTIQUE", "faces": "up" } },
     { "name": "a house by the tower", "min": [120, 25.4, -1708], "max": [140, 34, -1692], "building": { "kind": "house", "town": "galar", "storeys": 3 } }
   ],
   "people": [

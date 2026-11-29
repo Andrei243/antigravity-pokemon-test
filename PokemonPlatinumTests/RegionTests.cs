@@ -18,10 +18,11 @@ public class RegionTests
         // Plan 18 · W10: every new game begins in Sinnoh, and the chain goes on from Kanto in generation order
         Assert.Equal(RegionDatabase.Sinnoh, RegionDatabase.First.Id);
         Assert.Equal(RegionDatabase.Sinnoh, regions[0].Id);
-        Assert.Equal(new[] { 4, 1, 2, 3, 5, 6, 7, 8, 9 }, regions.Select(r => r.Generation));
+        // Carpathia, our own tenth (plan 46 · CP18), after Paldea
+        Assert.Equal(new[] { 4, 1, 2, 3, 5, 6, 7, 8, 9, 10 }, regions.Select(r => r.Generation));
         Assert.Equal(RegionDatabase.All.Count, RegionDatabase.All.Select(r => r.Id).Distinct().Count());
         Assert.Equal(
-            new[] { "Sinnoh", "Kanto", "Johto", "Hoenn", "Unova", "Kalos", "Alola", "Galar", "Paldea" },
+            new[] { "Sinnoh", "Kanto", "Johto", "Hoenn", "Unova", "Kalos", "Alola", "Galar", "Paldea", "Carpathia" },
             regions.Select(r => r.Id));
         Assert.Equal(new[] { "Hisui", "Hub" }, RegionDatabase.All.Skip(regions.Count).Select(r => r.Id));
         Assert.All(RegionDatabase.All.Skip(regions.Count), r => Assert.True(r.Side));
@@ -216,8 +217,10 @@ public class RegionTests
         Assert.Equal(TravelCheck.Ready, RegionDatabase.CheckTravel(RegionDatabase.LinkFrom(RegionDatabase.Alola)!, progress));
         progress.CompleteRegion(RegionDatabase.Galar);
         Assert.Equal(TravelCheck.Ready, RegionDatabase.CheckTravel(RegionDatabase.LinkFrom(RegionDatabase.Galar)!, progress));
-        // Paldea (plan 34 · PD1) is the last of the chain: no way goes on from it
-        Assert.Null(RegionDatabase.LinkFrom(RegionDatabase.Paldea));
+        progress.CompleteRegion(RegionDatabase.Paldea);
+        Assert.Equal(TravelCheck.Ready, RegionDatabase.CheckTravel(RegionDatabase.LinkFrom(RegionDatabase.Paldea)!, progress));
+        // Carpathia (plan 46 · CP18) is the last of the chain: no way goes on from it
+        Assert.Null(RegionDatabase.LinkFrom(RegionDatabase.Carpathia));
     }
 
     [Fact]

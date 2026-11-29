@@ -65,7 +65,9 @@ public class RegionRecordTests
         Assert.True(Of(RegionDatabase.Unova).HasSeasons);
         Assert.True(Of(RegionDatabase.Unova).HasStory);
         Assert.Equal(new[] { "Snivy", "Tepig", "Oshawott" }, Of(RegionDatabase.Unova).Starters);
-        foreach (var region in RegionDatabase.All.Where(r => r.Id != RegionDatabase.Unova))
+        // ...and Carpathia's (plan 46 · CP18), whose open map CP16 gave seasons
+        Assert.True(Of(RegionDatabase.Carpathia).HasSeasons);
+        foreach (var region in RegionDatabase.All.Where(r => r.Id is not (RegionDatabase.Unova or RegionDatabase.Carpathia)))
             Assert.False(region.HasSeasons, $"{region.Id} says it has seasons");
     }
 

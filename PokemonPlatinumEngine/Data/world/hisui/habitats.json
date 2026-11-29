@@ -1,13 +1,55 @@
 {
   "map": [
-    "...   ",
-    "......",
-    "......",
-    ".T....",
-    ".T.   ",
-    "...   "
+    "...      ",
+    "........~",
+    "........~",
+    ".T......~",
+    ".T.      ",
+    "...      "
   ],
   "areas": [
+    {
+      "key": "cobalt_coastlands",
+      "name": "Cobalt Coastlands",
+      "cells": "6,1 7,1 8,1 6,2 7,2 8,2 6,3 7,3 8,3",
+      "morning": [
+        "Shellos",
+        "Chatot",
+        "Machop",
+        "Growlithe",
+        "Magnemite",
+        "Spheal",
+        "Bronzor",
+        "Mime Jr."
+      ],
+      "day": [
+        "Shellos",
+        "Chatot",
+        "Machop",
+        "Growlithe",
+        "Magnemite",
+        "Spheal",
+        "Bronzor",
+        "Mime Jr."
+      ],
+      "night": [
+        "Shellos",
+        "Chatot",
+        "Machop",
+        "Growlithe",
+        "Magnemite",
+        "Spheal",
+        "Bronzor",
+        "Mime Jr."
+      ],
+      "surf": [
+        "Tentacool",
+        "Finneon",
+        "Remoraid",
+        "Qwilfish",
+        "Mantyke"
+      ]
+    },
     {
       "key": "crimson_mirelands",
       "name": "Crimson Mirelands",

@@ -177,6 +177,11 @@ partial class Harness
         ReadOn("wh22_kleavor_calmed", 1);
         Frames(20);
         Shot("wh22b_arena_after");
+        // Hisui's Town Map from the arena, the cursor on its block
+        game.OpenTownMap(TownMapMode.Item);
+        Frames(30);
+        Shot("wh23_town_map_grandtree");
+        game.State = GameState.Overworld;
         Console.WriteLine($"calmed: FLAG_HISUI_KLEAVOR_CALMED {story.Has("FLAG_HISUI_KLEAVOR_CALMED")}, Black Augurite {game.Bag.GetQuantity(ItemDatabase.Get("Black Augurite")!)}, objective {Objectives.Current(story, RegionDatabase.Hisui)?.Name}");
     }
 }

@@ -8,6 +8,24 @@
     ]
   },
   "people": {
+    "carpathia_sailor": {
+      "name": {
+        "en": [
+          "Sailor"
+        ],
+        "text": [
+          "Marinar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Bound for Carpathia? The ship sails from the coast tonight, east over the sea to a country of mountains and a great river. I'll see you aboard."
+        ],
+        "text": [
+          "Mergi în Carpatia? Vaporul pleacă diseară de pe coastă, spre est, peste mare, într-o țară de munți și cu un râu mare. Te duc eu la bord."
+        ]
+      }
+    },
     "nurse": {
       "name": {
         "en": [

@@ -1,0 +1,15 @@
+{
+  // The Brava Arena (plan 23 · Z20): a clearing ringed with flowers in the north-west of the Crimson Mirelands where the
+  // Noble Lilligant, gone into a frenzy, dances, and its warden turns away whoever the Survey Corps hasn't sent. Once the
+  // professor has given word (FLAG_HISUI_LILLIGANT_WORD) the warden lets the player try to calm it: the fight is the
+  // field's own (Overworld/NobleFight.cs), and its end runs this place's Calmed or DrivenBack (crimson_brava.txt). No
+  // wild Pokémon stand in the clearing
+  "area": "crimson_brava",
+  "bgmTrack": "hisui/crimson_mirelands",
+  "trees": "Pine",
+  "architecture": "Hisuian",
+  "people": {
+    "lilligant": { "name": "Lilligant", "npcType": "Pokemon", "species": "Lilligant-Hisui", "script": "Lilligant", "still": true, "hiddenBy": "FLAG_HISUI_LILLIGANT_CALMED", "scale": 1.5 },
+    "warden": { "name": "Warden Mareth", "npcType": "warden", "script": "Warden", "still": true }
+  }
+}

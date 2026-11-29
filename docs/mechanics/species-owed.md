@@ -46,11 +46,11 @@ The later generations, owed by their regions' plans until each plan's last sessi
 | plan 23: Kalos | 72 | 72 | 0 |
 | plan 23: Alola | 88 | 88 | 0 |
 | plan 33: Galar | 89 | 68 | 21 |
-| plan 23: Hisui | 7 | 2 | 5 |
+| plan 23: Hisui | 7 | 3 | 4 |
 | plan 34: Paldea | 120 | 91 | 29 |
 
 **plan 33: Galar**, not yet had: Flapple, Appletun, Polteageist, Obstagoon, Mr. Rime, Alcremie, Dracozolt, Arctozolt, Dracovish, Arctovish, Dreepy, Drakloak, Dragapult, Kubfu, Urshifu, Zarude, Regieleki, Regidrago, Glastrier, Spectrier, Calyrex.
 
-**plan 23: Hisui**, not yet had: Ursaluna, Basculegion, Sneasler, Overqwil, Enamorus.
+**plan 23: Hisui**, not yet had: Basculegion, Sneasler, Overqwil, Enamorus.
 
 **plan 34: Paldea**, not yet had: Clodsire, Scream Tail, Brute Bonnet, Slither Wing, Sandy Shocks, Iron Bundle, Iron Hands, Iron Jugulis, Iron Thorns, Gimmighoul, Gholdengo, Roaring Moon, Iron Valiant, Walking Wake, Iron Leaves, Dipplin, Sinistcha, Okidogi, Munkidori, Fezandipiti, Ogerpon, Archaludon, Hydrapple, Gouging Fire, Raging Bolt, Iron Boulder, Iron Crown, Terapagos, Pecharunt.

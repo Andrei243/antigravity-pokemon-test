@@ -40,25 +40,25 @@
   "spawns": [
     { "id": 1, "area": "tidemark_town", "x": 6, "y": 8, "room": "TidemarkTown_House" }
   ],
-  // Its place in the chain: after the last region with maps, Paldea (since plan 34 · PD1; Galar, and Alola before it); a ferry
-  // whose ferryman waits in Los Platos's Pokémon Center (laid onto the room by the game, so the pack copies none
-  // of Paldea's files)
+  // Its place in the chain: after the last region with maps, Carpathia (since plan 46 · CP18; Paldea, Galar and Alola before
+  // it); a ferry whose ferryman waits in Vatra Nucului's fisherman's hut on the Red River (laid onto the room by the
+  // game, so the pack copies none of Carpathia's files)
   "generation": 0,
   "start": { "map": "TidemarkTown_House", "x": 4, "y": 7, "facing": "Up" },
   "arrival": { "map": "Tidemark", "x": 14, "y": 23, "facing": "Up" },
   "maps": [ "Tidemark", "TidemarkTown_House" ],
-  "after": "Paldea",
+  "after": "Carpathia",
   "link": {
     "transport": "Boat",
     "vessel": "ferry",
-    "departureMap": "LosPlatos_PokemonCenter",
+    "departureMap": "VatraNucului_FishermansHut",
     "attendant": {
       "id": "tidemark_ferryman",
       "name": "Ferryman",
       "npcType": "sailor",
-      "x": 2,
-      "y": 7,
-      "facing": "Down",
+      "x": 1,
+      "y": 5,
+      "facing": "Right",
       "isTransportAttendant": true
     }
   }

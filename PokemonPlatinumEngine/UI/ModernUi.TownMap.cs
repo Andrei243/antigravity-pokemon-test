@@ -195,7 +195,9 @@ internal static partial class ModernUi
             float arm = cell * 0.3f;
             foreach (var (sx, sy) in new[] { (-1, -1), (1, -1), (-1, 1), (1, 1) })
             {
-                var corner = c + new Vector2(sx * half, sy * half);
+                // At the picture's edge a corner is held inside it, or the scissor would cut it away
+                var corner = Vector2.Clamp(c + new Vector2(sx * half, sy * half),
+                    new Vector2(picture.X + 4f, picture.Y + 4f), new Vector2(picture.X + picture.Width - 4f, picture.Y + picture.Height - 4f));
                 foreach (var (ink, thick) in new[] { (Color.White, 8f), (Selection, 4.5f) })
                 {
                     UiShapes.Line(corner, corner - new Vector2(sx * arm, 0), thick, ink);

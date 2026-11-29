@@ -4,7 +4,7 @@
       "Artazon Pokémon Center"
     ],
     "text": [
-      ""
+      "Centrul Pokémon din Artazon"
     ]
   },
   "people": {
@@ -14,7 +14,7 @@
           "Nurse Joy"
         ],
         "text": [
-          ""
+          "Asistenta Joy"
         ]
       }
     },
@@ -24,7 +24,7 @@
           "PC Terminal"
         ],
         "text": [
-          ""
+          "Terminal PC"
         ]
       }
     },
@@ -34,7 +34,7 @@
           "Clerk"
         ],
         "text": [
-          ""
+          "Vânzătoarea"
         ]
       },
       "dialog": {
@@ -42,7 +42,7 @@
           "Clerk: Welcome! In Paldea the shop counter is right here in the Pokémon Center."
         ],
         "text": [
-          ""
+          "Vânzător: Bun venit! În Paldea, tejgheaua magazinului e chiar aici, în Centrul Pokémon."
         ]
       }
     },
@@ -52,7 +52,7 @@
           "Student"
         ],
         "text": [
-          ""
+          "Eleva"
         ]
       },
       "dialog": {
@@ -60,7 +60,7 @@
           "Everything in Artazon is a sculpture or a flower bed. The gym leader made half of them himself."
         ],
         "text": [
-          ""
+          "În Artazon totul e sculptură sau strat de flori. Jumătate le-a făcut chiar liderul sălii."
         ]
       }
     }

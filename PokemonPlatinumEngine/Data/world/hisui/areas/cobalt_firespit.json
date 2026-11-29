@@ -1,0 +1,24 @@
+{
+  "key": "cobalt_firespit",
+  "index": 10,
+  "name": "Firespit Island",
+  "matrix": 3,
+  "kind": "Outdoors",
+  "sign": "Route",
+  "weather": "Clear",
+  "camera": "",
+  "battleBackground": "",
+  "dayMusic": "COBALT_COASTLANDS",
+  "nightMusic": "COBALT_COASTLANDS",
+  "bike": false,
+  "running": true,
+  "escapeRope": false,
+  "fly": false,
+  "warps": [],
+  "objects": [
+    { "id": "arcanine", "looks": "arcanine", "movement": "look_west", "x": 85, "z": 15, "facing": 2, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "warden", "looks": "warden", "movement": "look_east", "x": 77, "z": 16, "facing": 3, "rangeX": 0, "rangeZ": 0, "script": "" }
+  ],
+  "signs": [],
+  "triggers": []
+}

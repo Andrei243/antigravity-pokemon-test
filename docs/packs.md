@@ -98,15 +98,15 @@ keep in code said in the file itself:
   "start": { "map": "TidemarkTown_House", "x": 4, "y": 7, "facing": "Up" },
   "arrival": { "map": "Tidemark", "x": 14, "y": 23, "facing": "Up" },
   "maps": [ "Tidemark", "TidemarkTown_House" ],
-  "after": "Paldea",
+  "after": "Carpathia",
   "link": {
-    "transport": "Boat", "vessel": "ferry", "departureMap": "LosPlatos_PokemonCenter",
-    "attendant": { "id": "tidemark_ferryman", "name": "Ferryman", "npcType": "sailor", "x": 2, "y": 7, "facing": "Down", "isTransportAttendant": true }
+    "transport": "Boat", "vessel": "ferry", "departureMap": "VatraNucului_FishermansHut",
+    "attendant": { "id": "tidemark_ferryman", "name": "Ferryman", "npcType": "sailor", "x": 1, "y": 5, "facing": "Right", "isTransportAttendant": true }
   }
 }
 ```
 
-- `id` must be no region of the game's (Sinnoh to Paldea, built or not): a pack's file of a game region's name replaces
+- `id` must be no region of the game's (Sinnoh to Carpathia, built or not): a pack's file of a game region's name replaces
   that region's file instead, as any file does. A `world.json` is read from a pack only for a region the pack adds.
 - `after` names where the region joins the chain of regions: right after **the last region with maps** (the game's or
   an earlier pack's). The way from that region now leads to yours, and its way on to the next leaves from yours. A
@@ -162,9 +162,9 @@ and exits with 1 when there is something.
 lines, a script for the cyclist, Veteran Grant's team patched and a short tune of its own. The game never loads it
 unless it is copied into a `packs` folder; the tests check it passes `--validate-packs`.
 
-`samples/packs/tidemark-isle` adds a region of its own, Tidemark, after Paldea (after Galar until Paldea had maps, plan 34 · PD1, and after Alola until Galar had them, plan 33 · GL1): one town drawn by hand (its drawing is
+`samples/packs/tidemark-isle` adds a region of its own, Tidemark, after Carpathia (after Paldea until Carpathia had maps, plan 46 · CP18; after Galar until Paldea had them, plan 34 · PD1, and after Alola until Galar had them, plan 33 · GL1): one town drawn by hand (its drawing is
 `tools/MapDraw/tidemark`, written into the pack with `dotnet run --project tools/MapDraw -- tidemark --out
 samples/packs/tidemark-isle/world/tidemark`), one house, a fisherman who battles with a team of the region's own
-`trainers.json`, a Town Map, a tune, and a ferryman laid onto Los Platos's Pokémon Center who takes a Champion of Paldea across. The
-tests load it (its maps built, its ways held to the region, the ferryman in Paldea, a save made there), and it passes
+`trainers.json`, a Town Map, a tune, and a ferryman laid onto Vatra Nucului's fisherman's hut who takes a Champion of Carpathia across. The
+tests load it (its maps built, its ways held to the region, the ferryman in Carpathia, a save made there), and it passes
 `--validate-packs` and adds nothing to the content check.

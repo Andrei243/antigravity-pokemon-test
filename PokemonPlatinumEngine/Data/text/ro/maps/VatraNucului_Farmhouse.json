@@ -1,0 +1,48 @@
+{
+  "displayName": {
+    "en": [
+      "The Hill Farm"
+    ],
+    "text": [
+      "Stâna de pe deal"
+    ]
+  },
+  "people": {
+    "shepherdess": {
+      "name": {
+        "en": [
+          "Shepherd's Wife"
+        ],
+        "text": [
+          "Nevasta ciobanului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mind the dogs in the yard: they round up anything that stands still, sheep or children."
+        ],
+        "text": [
+          "Ai grijă la câinii din curte: adună tot ce stă pe loc, oi sau copii."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "6,3": {
+      "en": [
+        "A sack of wool, washed and waiting to be carded."
+      ],
+      "text": [
+        "Un sac de lână, spălată și așteptând să fie dărăcită."
+      ]
+    },
+    "9,3": {
+      "en": [
+        "A shelf of songbooks, every page of them sung through."
+      ],
+      "text": [
+        "Un raft de cântece scrise, fiecare pagină cântată până la capăt."
+      ]
+    }
+  }
+}

@@ -214,6 +214,19 @@
   "signboards": [],
   "npcs": [
     {
+      "id": "carpathia_sailor",
+      "name": "Sailor",
+      "npcType": "sailor",
+      "x": 8,
+      "y": 11,
+      "facing": "Down",
+      "dialog": [
+        "Bound for Carpathia? The ship sails from the coast tonight, east over the sea to a country of mountains and a great river. I'll see you aboard."
+      ],
+      "isTransportAttendant": true,
+      "shownBy": "PaldeaHallOfFame"
+    },
+    {
       "id": "nurse",
       "name": "Nurse Joy",
       "npcType": "Nurse",

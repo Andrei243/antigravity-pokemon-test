@@ -1713,6 +1713,12 @@ paldea_tulip_b4 251 (36) [Espathra → Mirastrich]
 paldea_tulip_b5 253 (42) [Farigiraf → Farigigiraf, Espathra → Mirastrich]
 paldea_tulip_b7 254 (48) [Farigiraf → Farigigiraf, Espathra → Mirastrich]
 paldea_tulip_rematch 260 (70) [Farigiraf → Farigigiraf, Espathra → Mirastrich]
+=== region Carpathia
+levels 2 → 262, 68 → 286, 70 → 296
+caps 267 269 272 274 276 278 280 282 286 (own 15 22 29 35 41 47 52 57 68)
+carpathia_rival_1a 263 (5) [Salamint → Fierander]
+carpathia_rival_1b 263 (5) [Pelicub → Buciumbill]
+carpathia_rival_1c 263 (5) [Lynkit → Codrulynx]
 === region Hisui
 levels 2 → 62, 75 → 104
 === Alfornada_GymTest
@@ -2130,6 +2136,10 @@ surf 116-129 (own 20-40)
 old rod 109 (own 10)
 good rod 116 (own 20)
 super rod 129 (own 40)
+=== cobalt_coastlands
+Cobalt Coastlands, Hisui
+grass 74-75 (own 22-25)
+surf 74-76 (own 22-27)
 === coumarine_bay
 Coumarine Bay, Kalos
 grass 193-194 (own 29-32)

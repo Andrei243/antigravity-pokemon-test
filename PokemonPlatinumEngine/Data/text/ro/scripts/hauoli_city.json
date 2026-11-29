@@ -243,7 +243,7 @@
         "Surf Captain"
       ],
       "text": [
-        ""
+        "Căpitanul surferilor"
       ]
     },
     {
@@ -251,7 +251,7 @@
         "Alola! This is the surf club's hut. Our Mantine ride the waves off this beach, and they love showing off in the air."
       ],
       "text": [
-        ""
+        "Alola! Asta e coliba clubului de surf. Mantine-ii noștri călăresc valurile de pe plaja asta și le place să se dea mari prin aer."
       ]
     },
     {
@@ -259,7 +259,7 @@
         "Carve down the wave for speed, jump off the crest, hold an arrow for a trick and press again just before you land."
       ],
       "text": [
-        ""
+        "Coboară pe val ca să prinzi viteză, sari de pe creastă, ține o săgeată pentru un truc și apasă din nou chiar înainte să aterizezi."
       ]
     },
     {
@@ -267,7 +267,7 @@
         "Back for more waves? Your best off this beach is {number} points."
       ],
       "text": [
-        ""
+        "Te-ai întors după valuri? Recordul tău de pe plaja asta e de {number} puncte."
       ]
     },
     {
@@ -275,7 +275,7 @@
         "Want to borrow a Mantine and ride the course against the club?"
       ],
       "text": [
-        ""
+        "Vrei să iei un Mantine și să faci traseul contra clubului?"
       ]
     },
     {
@@ -283,7 +283,7 @@
         "Nice riding! The club got the better of you this time, but there'll be waves again next time."
       ],
       "text": [
-        ""
+        "Bine călărit! De data asta clubul a fost mai bun, dar vor mai fi valuri."
       ]
     },
     {
@@ -291,7 +291,7 @@
         "First place! The club's never seen moves like that. Here's what the hut pays a winner."
       ],
       "text": [
-        ""
+        "Locul întâi! Clubul n-a mai văzut asemenea mișcări. Uite ce dă coliba unui câștigător."
       ]
     },
     {
@@ -299,7 +299,7 @@
         "{player} received {number} Battle Point(s)!"
       ],
       "text": [
-        ""
+        "{player} a primit {number} BP!"
       ]
     },
     {
@@ -307,7 +307,7 @@
         "No worries. The waves aren't going anywhere. Come back whenever you feel like riding!"
       ],
       "text": [
-        ""
+        "Nicio problemă. Valurile nu pleacă nicăieri. Revino când ai chef de călărit valurile!"
       ]
     }
   ]

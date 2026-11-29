@@ -1,0 +1,222 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "The room is warm and crowded. Spindles turn, the stove ticks, and every bench is full."
+      ],
+      "text": [
+        "Odaia e caldă și plină. Se învârt fusele, soba pocnește, și toate băncile sunt ocupate."
+      ]
+    },
+    {
+      "en": [
+        "Bunica Floarea"
+      ],
+      "text": [
+        "Bunica Floarea"
+      ]
+    },
+    {
+      "en": [
+        "Come in, come in, and shut the door on the cold. I was just beginning the tale of the Sânziene."
+      ],
+      "text": [
+        "Intră, intră, și închide ușa în fața frigului. Tocmai începeam povestea Sânzienelor."
+      ]
+    },
+    {
+      "en": [
+        "On midsummer night the fairies of the fields walk the meadows in white. Where they pass, every wound closes."
+      ],
+      "text": [
+        "În noaptea de Sânziene, zânele câmpului umblă în alb prin fânețe. Pe unde trec, se închide orice rană."
+      ]
+    },
+    {
+      "en": [
+        "But a field they find unmown on their night, they flatten flat, so mind you cut your hay in good time."
+      ],
+      "text": [
+        "Dar câmpul pe care-l găsesc necosit în noaptea lor îl culcă la pământ, așa că ai grijă să-ți cosești fânul la vreme."
+      ]
+    },
+    {
+      "en": [
+        "And you, child. The three Fates came on your third night, as they come to every child. I heard them myself."
+      ],
+      "text": [
+        "Și tu, copile. Cele trei Ursitoare au venit în a treia ta noapte, cum vin la fiecare copil. Le-am auzit cu urechile mele."
+      ]
+    },
+    {
+      "en": [
+        "They argued over your thread for an hour. In the end they spun you a long one. A long, knotted one. Mind the knots."
+      ],
+      "text": [
+        "S-au certat un ceas pe firul tău. Până la urmă ți-au tors unul lung. Lung și înnodat. Ai grijă la noduri."
+      ]
+    },
+    {
+      "en": [
+        "{rival} stands up on the bench and sings a verse of a shepherd's song. Loudly. Almost in tune."
+      ],
+      "text": [
+        "{rival} se urcă pe bancă și cântă o strofă dintr-un cântec ciobănesc. Tare. Aproape pe ton."
+      ]
+    },
+    {
+      "en": [
+        "The whole room laughs, kindly, and someone throws a walnut."
+      ],
+      "text": [
+        "Toată odaia râde, cu drag, și cineva aruncă o nucă."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "Laugh all you like! One day I'll be the best singer in the whole country, and the best Trainer too. You'll see!"
+      ],
+      "text": [
+        "Râdeți cât vreți! Într-o zi o să cânt mai bine decât oricine din țară, și o să mă lupt mai bine decât orice Antrenor. O să vedeți!"
+      ]
+    },
+    {
+      "en": [
+        "Professor Lupescu"
+      ],
+      "text": [
+        "Profesoara Lupescu"
+      ]
+    },
+    {
+      "en": [
+        "Bunica, may I? I've brought something for the village's young ones. {player}, come and look at this."
+      ],
+      "text": [
+        "Bunico, se poate? Am adus ceva pentru tinerii satului. {player}, vino să vezi."
+      ]
+    },
+    {
+      "en": [
+        "Bunica, may I? I promised our traveller a tale, but I think a Pokémon first. {player}, come and look at this."
+      ],
+      "text": [
+        "Bunico, se poate? I-am promis călătorului nostru o poveste, dar cred că mai întâi un Pokémon. {player}, vino să vezi."
+      ]
+    },
+    {
+      "en": [
+        "It's an old dowry chest from the plateau. Look at its lid: three panels, and a Pokémon painted on each."
+      ],
+      "text": [
+        "E o ladă de zestre veche, de pe podiș. Uită-te la capac: trei panouri, și pe fiecare e pictat un Pokémon."
+      ]
+    },
+    {
+      "en": [
+        "I'm told a tale told long enough gets a body. These three are the bodies. Choose the one that calls to you."
+      ],
+      "text": [
+        "Se zice că o poveste spusă destul de mult capătă trup. Aceștia trei sunt trupurile. Alege-l pe cel care te cheamă."
+      ]
+    },
+    {
+      "en": [
+        "{player} chose {starter}!"
+      ],
+      "text": [
+        "{player} l-a ales pe {starter}!"
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "Then I'll have Lynkit! A forest lynx soaks up a pelican's water like rain."
+      ],
+      "text": [
+        "Atunci îl iau eu pe Lynkit! Un râs de pădure soarbe apa pelicanului ca pe ploaie."
+      ]
+    },
+    {
+      "en": [
+        "Then I'll have Salamint! A salamander's fire goes through a forest lynx like dry leaves."
+      ],
+      "text": [
+        "Atunci o iau eu pe Salamint! Focul salamandrei trece prin râsul de pădure ca prin frunze uscate."
+      ]
+    },
+    {
+      "en": [
+        "Then I'll have Pelicub! A pelican puts out a salamander's fire with one splash."
+      ],
+      "text": [
+        "Atunci îl iau eu pe Pelicub! Pelicanul stinge focul salamandrei dintr-o stropitură."
+      ]
+    },
+    {
+      "en": [
+        "Come on, out under the walnut tree! Let's see whose tale is better. Everyone, come and watch!"
+      ],
+      "text": [
+        "Hai, afară, sub nuc! Să vedem a cui poveste e mai bună. Veniți toți să vedeți!"
+      ]
+    },
+    {
+      "en": [
+        "Professor Lupescu"
+      ],
+      "text": [
+        "Profesoara Lupescu"
+      ]
+    },
+    {
+      "en": [
+        "Well. That's settled, then. Go on, both of you. I'll be right behind you."
+      ],
+      "text": [
+        "Ei bine. Atunci s-a hotărât. Hai, amândoi. Vin și eu imediat după voi."
+      ]
+    }
+  ],
+  "Floarea": [
+    {
+      "en": [
+        "Bunica Floarea"
+      ],
+      "text": [
+        "Bunica Floarea"
+      ]
+    },
+    {
+      "en": [
+        "A tale is shorter for the one who sits, child. Sit, and I'll tell you another when the spindles are full."
+      ],
+      "text": [
+        "Povestea e mai scurtă pentru cine stă jos, copile. Stai, și-ți spun alta când se umplu fusele."
+      ]
+    },
+    {
+      "en": [
+        "Off to the plateau, are you? Then take a tale with you: the roads up there are long, and a tale makes them shorter."
+      ],
+      "text": [
+        "Pleci pe podiș, așadar? Atunci ia o poveste cu tine: drumurile de-acolo sunt lungi, și o poveste le scurtează."
+      ]
+    }
+  ]
+}

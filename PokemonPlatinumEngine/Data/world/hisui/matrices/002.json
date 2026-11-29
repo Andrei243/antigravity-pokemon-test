@@ -8,12 +8,13 @@
     "24 25 26"
   ],
   "areas": [
-    " 1  1  1",
-    " 1  1  1",
-    " 1  1  1"
+    " 2  2  2",
+    " 2  2  2",
+    " 2  2  2"
   ],
   "areaKeys": [
     "crimson_base_camp",
+    "crimson_brava",
     "crimson_mirelands"
   ]
 }

@@ -217,6 +217,70 @@
       "text": [
         "Fiecare Pokémon pe care îl întâlnești, îl prinzi sau îl înfrunți completează cercetarea din Pokédex. Completează destul și Comandantul îți va ridica rangul!"
       ]
+    },
+    {
+      "en": [
+        "Three wild places of Hisui, and every one with more Pokémon than I can count. What a time to be a researcher!"
+      ],
+      "text": [
+        "Trei locuri sălbatice din Hisui și fiecare cu mai mulți Pokémon decât pot număra. Ce vremuri pentru un cercetător!"
+      ]
+    },
+    {
+      "en": [
+        "Lady Lilligant's warden waits in the Brava Arena, in the north-west of the Mirelands. Good luck, {player}!"
+      ],
+      "text": [
+        "Gardiana Doamnei Lilligant așteaptă în Brava Arena, în nord-vestul Mirelands. Baftă, {player}!"
+      ]
+    },
+    {
+      "en": [
+        "{player}! The Commander has raised your rank again. And the clans have sent word."
+      ],
+      "text": [
+        "{player}! Comandantul ți-a ridicat iar rangul. Iar clanurile au trimis vorbă."
+      ]
+    },
+    {
+      "en": [
+        "Another Noble has gone into a frenzy: Lilligant, the Lady of the Crimson Mirelands. It dances in the Brava Arena, in the marsh's north-west."
+      ],
+      "text": [
+        "Încă un Nobil a intrat în frenezie: Lilligant, Doamna din Crimson Mirelands. Dansează în Brava Arena, în nord-vestul mlaștinii."
+      ]
+    },
+    {
+      "en": [
+        "You calmed Kleavor. If anyone can calm Lilligant, it's you!"
+      ],
+      "text": [
+        "L-ai liniștit pe Kleavor. Dacă o poate liniști cineva pe Lilligant, tu ești acela!"
+      ]
+    },
+    {
+      "en": [
+        "Splendid news, {player}! With two Nobles calmed and your rank raised, the Commander is sending the Survey Corps to the sea."
+      ],
+      "text": [
+        "Vești minunate, {player}! Cu doi Nobili liniștiți și rangul tău ridicat, Comandantul trimite Survey Corps la mare."
+      ]
+    },
+    {
+      "en": [
+        "The Cobalt Coastlands lie east of the Mirelands: beaches, cliffs and Pokémon of the sea! A third camp has been set up there."
+      ],
+      "text": [
+        "Cobalt Coastlands se află la est de Mirelands: plaje, faleze și Pokémon ai mării! Acolo s-a ridicat o a treia tabără."
+      ]
+    },
+    {
+      "en": [
+        "The guards at the front gate will see you through to the Coastlands Camp now."
+      ],
+      "text": [
+        "Paznicii de la poarta din față te vor duce acum până la Coastlands Camp."
+      ]
     }
   ],
   "Partner": [
@@ -281,6 +345,22 @@
         "Încotro, Survey Corps?",
         "Satul Jubilife",
         "Mirelands Camp",
+        "Rămân aici"
+      ]
+    },
+    {
+      "en": [
+        "Where to, Survey Corps?",
+        "Jubilife Village",
+        "The Mirelands Camp",
+        "The Coastlands Camp",
+        "Stay here"
+      ],
+      "text": [
+        "Încotro, Survey Corps?",
+        "Satul Jubilife",
+        "Mirelands Camp",
+        "Coastlands Camp",
         "Rămân aici"
       ]
     }

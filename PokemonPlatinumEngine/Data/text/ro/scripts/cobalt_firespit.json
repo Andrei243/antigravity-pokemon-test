@@ -1,0 +1,130 @@
+{
+  "Arcanine": [
+    {
+      "en": [
+        "Arcanine paws at the hot rock, flames licking from its mane. Its eyes burn with a golden light!"
+      ],
+      "text": [
+        "Arcanine scurmă în stânca fierbinte, cu flăcări jucându-i în coamă. Ochii îi ard cu o lumină aurie!"
+      ]
+    }
+  ],
+  "Warden": [
+    {
+      "en": [
+        "Warden Tamsin"
+      ],
+      "text": [
+        "Gardiana Tamsin"
+      ]
+    },
+    {
+      "en": [
+        "Lord Arcanine has paced this island in a fury since the light split the sky. No boat dares come near."
+      ],
+      "text": [
+        "Lordul Arcanine bântuie furios insula de când lumina a despicat cerul. Nicio barcă nu îndrăznește să se apropie."
+      ]
+    },
+    {
+      "en": [
+        "The scout at your camp says you calm Nobles. Will you try with ours?"
+      ],
+      "text": [
+        "Cercetașul din tabăra ta spune că liniștești Nobili. Încerci și cu al nostru?"
+      ]
+    },
+    {
+      "en": [
+        "Then take these balms. Throw them at it with {key:letsgo}, and run when it charges: it is faster than any Noble you've met."
+      ],
+      "text": [
+        "Atunci ia balsamurile astea. Aruncă-le spre el cu {key:letsgo} și fugi când atacă: e mai iute decât orice Nobil pe care l-ai întâlnit."
+      ]
+    },
+    {
+      "en": [
+        "When it reels, send out a Pokémon to battle it, and its frenzy will ebb all the faster."
+      ],
+      "text": [
+        "Când se clatină, trimite un Pokémon să-l înfrunte, iar frenezia îi va trece și mai repede."
+      ]
+    },
+    {
+      "en": [
+        "No one would blame you. Come back when you're ready."
+      ],
+      "text": [
+        "Nimeni nu te-ar învinui. Revino când ești gata."
+      ]
+    },
+    {
+      "en": [
+        "Stand back from the island! Lord Arcanine is in a fury."
+      ],
+      "text": [
+        "Stai departe de insulă! Lordul Arcanine e furios."
+      ]
+    },
+    {
+      "en": [
+        "Lord Arcanine sleeps on the warm rock now. The fishing boats are coming back."
+      ],
+      "text": [
+        "Lordul Arcanine doarme acum pe stânca caldă. Bărcile de pescuit se întorc."
+      ]
+    }
+  ],
+  "Calmed": [
+    {
+      "en": [
+        "The golden light fades from Arcanine's eyes. It sits, and its flames settle to a glow."
+      ],
+      "text": [
+        "Lumina aurie se stinge din ochii lui Arcanine. Se așază, iar flăcările i se domolesc într-o strălucire."
+      ]
+    },
+    {
+      "en": [
+        "Warden Tamsin"
+      ],
+      "text": [
+        "Gardiana Tamsin"
+      ]
+    },
+    {
+      "en": [
+        "It's calm... Lord Arcanine is itself again! I could weep."
+      ],
+      "text": [
+        "S-a liniștit... Lordul Arcanine e iar el însuși! Îmi vine să plâng."
+      ]
+    },
+    {
+      "en": [
+        "This stone was in the ashes where it paced. It brings a Growlithe to its full strength, they say. Take it."
+      ],
+      "text": [
+        "Piatra asta era în cenușa pe unde umbla. Se zice că aduce un Growlithe la toată puterea lui. Ia-o."
+      ]
+    }
+  ],
+  "DrivenBack": [
+    {
+      "en": [
+        "Warden Tamsin"
+      ],
+      "text": [
+        "Gardiana Tamsin"
+      ]
+    },
+    {
+      "en": [
+        "You're scorched! Rest a while, and come back to me when you want to try again."
+      ],
+      "text": [
+        "Ești pârlit! Odihnește-te puțin și revino la mine când vrei să încerci din nou."
+      ]
+    }
+  ]
+}

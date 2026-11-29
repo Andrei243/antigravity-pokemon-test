@@ -61,9 +61,10 @@ public class SeasonTests
     [Fact]
     public void OnlyUnovasMapsHaveSeasons()
     {
+        // (and Carpathia's, plan 46 · CP18, whose open map CP16 gave seasons)
         foreach (var region in RegionDatabase.All)
             foreach (var map in region.Maps.Take(5))
-                Assert.Equal(region.Id == RegionDatabase.Unova, RegionDatabase.RegionOfMap(map)?.HasSeasons == true);
+                Assert.Equal(region.Id is RegionDatabase.Unova or RegionDatabase.Carpathia, RegionDatabase.RegionOfMap(map)?.HasSeasons == true);
     }
 
     [Fact]

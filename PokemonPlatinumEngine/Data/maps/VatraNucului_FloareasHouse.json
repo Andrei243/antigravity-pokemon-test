@@ -1,0 +1,262 @@
+{
+  "name": "VatraNucului_FloareasHouse",
+  "displayName": "Bunica Floarea's House",
+  "bgmTrack": "carpathia/vatra_nucului",
+  "interior": "House",
+  "trees": "Round",
+  "width": 16,
+  "height": 13,
+  "ground": [
+    "################",
+    "################",
+    "################",
+    "#______________#",
+    "#______________#",
+    "#______________#",
+    "#______________#",
+    "#______________#",
+    "#______________#",
+    "#______________#",
+    "#______________#",
+    "#______________#",
+    "#######D########"
+  ],
+  "solid": [
+    "################",
+    "################",
+    "################",
+    "#..#####...##..#",
+    "#..............#",
+    "#..............#",
+    "#.##........##.#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#######.########"
+  ],
+  "props": [
+    {
+      "type": "Window",
+      "x": 6,
+      "y": 2,
+      "width": 3,
+      "depth": 1
+    },
+    {
+      "type": "Stove",
+      "x": 3,
+      "y": 3,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Bookshelf",
+      "x": 5,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Crates",
+      "x": 7,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Workbench",
+      "x": 11,
+      "y": 3,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Bench",
+      "x": 2,
+      "y": 6,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Bench",
+      "x": 12,
+      "y": 6,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 5,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 10,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 4,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 11,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 7,
+      "y": 8,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 11,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 14,
+      "y": 11,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Painting",
+      "x": 13,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Painting",
+      "x": 2,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 12,
+      "targetMap": "Carpathia",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [
+    {
+      "x": 7,
+      "y": 3,
+      "text": "A painted dowry chest, red and green, its lid in three panels. It is empty now."
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "text": "A loom with a half-woven rug on it, in red and black diamonds."
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "text": "A loom with a half-woven rug on it, in red and black diamonds."
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "text": "The tiled stove. Its tiles are painted with storks, every one a little different."
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "text": "The tiled stove. Its tiles are painted with storks, every one a little different."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "floarea",
+      "name": "Bunica Floarea",
+      "npcType": "bunica_floarea",
+      "x": 7,
+      "y": 5,
+      "facing": "Down",
+      "dialog": [
+        "Bunica Floarea: Sit, child. A tale is shorter for the one who sits."
+      ],
+      "script": "Floarea"
+    },
+    {
+      "id": "doina_room",
+      "name": "Professor Lupescu",
+      "npcType": "doina",
+      "x": 9,
+      "y": 5,
+      "facing": "Down",
+      "dialog": [
+        "Professor Lupescu: Every tale in this room is one I have never heard told the same way twice."
+      ],
+      "hiddenBy": "FLAG_CARPATHIA_HIDE_DOINA_FLOAREA"
+    },
+    {
+      "id": "rival_room",
+      "name": "{rival}",
+      "npcType": "Rival:ilinca:radu",
+      "x": 10,
+      "y": 8,
+      "facing": "Left",
+      "dialog": [
+        "{rival}: I can sing that verse higher. Just not tonight."
+      ],
+      "hiddenBy": "FLAG_CARPATHIA_HIDE_RIVAL_FLOAREA"
+    },
+    {
+      "id": "spinner_a",
+      "name": "Spinner",
+      "npcType": "old_woman",
+      "x": 5,
+      "y": 7,
+      "facing": "Down",
+      "dialog": [
+        "The spindle goes round, the tale goes round. Mind you never let either stop halfway."
+      ]
+    },
+    {
+      "id": "spinner_b",
+      "name": "Spinner",
+      "npcType": "middle_aged_woman",
+      "x": 4,
+      "y": 9,
+      "facing": "Right",
+      "dialog": [
+        "Bunica tells the Sânziene every year, and every year the fairies are a little kinder."
+      ]
+    },
+    {
+      "id": "floarea_child",
+      "name": "Little Mihai",
+      "npcType": "youngster",
+      "x": 11,
+      "y": 9,
+      "facing": "Left",
+      "dialog": [
+        "I'm not sleepy. I'm only closing my eyes so the tale goes in better."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

@@ -1,20 +1,22 @@
 // The map of Hisui (plan 23 · Z18, second part; docs/data-files.md, "The region map"): Jubilife Village and Prelude Beach,
 // the overworld, laid at 0,3 with the Obsidian Fieldlands north of the village's front gate at 0,0 and the Crimson
-// Mirelands east of both at 3,1 (`islands`, each the cell of its north-west chunk, as Alola's islands are laid: the
-// open areas are matrices of their own, reached through the gate's guards and the camps' wardens). A block on every cell
-// of an open place; every word is ours. Hisui has no Fly (Legends: Arceus's own way between camps is the wardens'), and
-// the Mirelands' words wait for the first arrival at their camp.
+// Mirelands east of both at 3,1, and the Cobalt Coastlands east of the Mirelands at 6,1 (plan 23 · Z20) (`islands`, each
+// the cell of its north-west chunk, as Alola's islands are laid: the open areas are matrices of their own, reached through
+// the gate's guards and the camps' wardens). A block on every cell of an open place; every word is ours. Hisui has no Fly
+// (Legends: Arceus's own way between camps is the wardens'), and the Mirelands' and the Coastlands' words wait for the
+// first arrival at their camps.
 {
   "map": "JubilifeVillage",
-  "columns": 6,
+  "columns": 9,
   "rows": 6,
   "islands": {
     "JubilifeVillage": "0,3",
     "ObsidianFieldlands": "0,0",
-    "CrimsonMirelands": "3,1"
+    "CrimsonMirelands": "3,1",
+    "CobaltCoastlands": "6,1"
   },
-  "view": [ 0, 0, 6, 6 ],
-  "cursor": [ 0, 0, 5, 5 ],
+  "view": [ 0, 0, 9, 6 ],
+  "cursor": [ 0, 0, 8, 5 ],
   "start": [ 1, 3 ],
   "hidden": [],
   "areas": [
@@ -24,7 +26,11 @@
     { "key": "obsidian_base_camp", "about": "The Survey Corps' camp in the south of the Fieldlands, its tents round a fire inside a fence." },
     { "key": "obsidian_grandtree", "about": "A clearing round a great tree in the north-west of the Fieldlands, where the Noble Pokémon of the meadows is honoured." },
     { "key": "crimson_mirelands", "flag": "FLAG_HISUI_CAMP_CRIMSON", "about": "A marsh of red mud and long grass east of the Fieldlands, with a lake in the north-east." },
-    { "key": "crimson_base_camp", "flag": "FLAG_HISUI_CAMP_CRIMSON", "about": "The Survey Corps' second camp, fenced in the south of the Mirelands." }
+    { "key": "crimson_base_camp", "flag": "FLAG_HISUI_CAMP_CRIMSON", "about": "The Survey Corps' second camp, fenced in the south of the Mirelands." },
+    { "key": "crimson_brava", "flag": "FLAG_HISUI_CAMP_CRIMSON", "about": "A clearing ringed with flowers in the north-west of the Mirelands, where the Noble Pokémon of the marsh dances." },
+    { "key": "cobalt_coastlands", "flag": "FLAG_HISUI_CAMP_COBALT", "about": "A coast of meadows and long beaches east of the Mirelands, with the open sea beyond." },
+    { "key": "cobalt_base_camp", "flag": "FLAG_HISUI_CAMP_COBALT", "about": "The Survey Corps' third camp, fenced in the south of the Coastlands." },
+    { "key": "cobalt_firespit", "flag": "FLAG_HISUI_CAMP_COBALT", "about": "An island of hot rock off the north-east shore, joined to the beach by a bridge, where the Noble Pokémon of the coast keeps its ground." }
   ],
   "landmarks": [],
   "blocks": [
@@ -46,7 +52,7 @@
     { "x": 0, "y": 5, "kind": "Route", "name": "Prelude Beach", "area": "prelude_beach" },
     { "x": 1, "y": 5, "kind": "Route", "name": "Prelude Beach", "area": "prelude_beach" },
     { "x": 2, "y": 5, "kind": "Route", "name": "Prelude Beach", "area": "prelude_beach" },
-    { "x": 3, "y": 1, "kind": "Route", "name": "Crimson Mirelands", "area": "crimson_mirelands" },
+    { "x": 3, "y": 1, "kind": "Landmark", "name": "Brava Arena", "area": "crimson_brava" },
     { "x": 4, "y": 1, "kind": "Route", "name": "Crimson Mirelands", "area": "crimson_mirelands" },
     { "x": 5, "y": 1, "kind": "Route", "name": "Crimson Mirelands", "area": "crimson_mirelands" },
     { "x": 3, "y": 2, "kind": "Route", "name": "Crimson Mirelands", "area": "crimson_mirelands" },
@@ -54,7 +60,16 @@
     { "x": 5, "y": 2, "kind": "Route", "name": "Crimson Mirelands", "area": "crimson_mirelands" },
     { "x": 3, "y": 3, "kind": "Route", "name": "Crimson Mirelands", "area": "crimson_mirelands" },
     { "x": 4, "y": 3, "kind": "Landmark", "name": "Mirelands Camp", "area": "crimson_base_camp" },
-    { "x": 5, "y": 3, "kind": "Route", "name": "Crimson Mirelands", "area": "crimson_mirelands" }
+    { "x": 5, "y": 3, "kind": "Route", "name": "Crimson Mirelands", "area": "crimson_mirelands" },
+    { "x": 6, "y": 1, "kind": "Route", "name": "Cobalt Coastlands", "area": "cobalt_coastlands" },
+    { "x": 7, "y": 1, "kind": "Route", "name": "Cobalt Coastlands", "area": "cobalt_coastlands" },
+    { "x": 8, "y": 1, "kind": "Landmark", "name": "Firespit Island", "area": "cobalt_firespit" },
+    { "x": 6, "y": 2, "kind": "Route", "name": "Cobalt Coastlands", "area": "cobalt_coastlands" },
+    { "x": 7, "y": 2, "kind": "Route", "name": "Cobalt Coastlands", "area": "cobalt_coastlands" },
+    { "x": 8, "y": 2, "kind": "Route", "name": "Cobalt Coastlands", "area": "cobalt_coastlands" },
+    { "x": 6, "y": 3, "kind": "Route", "name": "Cobalt Coastlands", "area": "cobalt_coastlands" },
+    { "x": 7, "y": 3, "kind": "Landmark", "name": "Coastlands Camp", "area": "cobalt_base_camp" },
+    { "x": 8, "y": 3, "kind": "Route", "name": "Cobalt Coastlands", "area": "cobalt_coastlands" }
   ],
   "fly": []
 }

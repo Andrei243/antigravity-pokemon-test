@@ -232,8 +232,14 @@ internal static class CameraManners
         Splits = Galar.Splits | CameraSplits.Terastal,
     };
 
+    /// <summary>
+    /// Carpathia's (plan 46 · CP18): Paldea's for now, the newest manner of the table; the region's own (a tale's telling, a
+    /// mask put on) comes with its battles, CP19 on.
+    /// </summary>
+    public static readonly CameraManner Carpathia = Paldea with { Name = "carpathia" };
+
     /// <summary>Every manner of the table, by its name.</summary>
-    public static IReadOnlyList<CameraManner> All { get; } = new[] { Classic, Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar, Hisui, Paldea };
+    public static IReadOnlyList<CameraManner> All { get; } = new[] { Classic, Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar, Hisui, Paldea, Carpathia };
 
     /// <summary>The manner of the name (case ignored); null for a name the table lacks.</summary>
     public static CameraManner? Find(string? name) =>

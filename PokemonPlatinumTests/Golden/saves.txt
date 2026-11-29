@@ -6,7 +6,7 @@ world 0, story 0, Platinum rules, Boy Lucas, rival Barry, $3000, badges 0
 wakes on Sinnoh 116,886 facing Down, OnFoot
   team #0: Turtwig Lv5 "Turtwig" Male Hardy, Overgrow, holds nothing, HP 21/21, Tackle 35/35, Withdraw 40/40, Absorb 25/25, id 00000000#0
 bag: Potion x5, Poké Ball x10, Revive x2
-upgrade from story 0: 524 changes
+upgrade from story 0: 528 changes
   + FLAG_ALOLA_HIDE_HALA_IKI
   + FLAG_ALOLA_HIDE_HAU_IKI
   + FLAG_ALOLA_HIDE_KUKUI_HOME
@@ -14,6 +14,10 @@ upgrade from story 0: 524 changes
   + FLAG_ALOLA_HIDE_KUKUI_LAB
   + FLAG_ALOLA_HIDE_LILLIE_TRAIL
   + FLAG_ALOLA_STORY_BEGUN
+  + FLAG_CARPATHIA_HIDE_DOINA_WALNUT
+  + FLAG_CARPATHIA_HIDE_RIVAL_FARM
+  + FLAG_CARPATHIA_HIDE_RIVAL_WALNUT
+  + FLAG_CARPATHIA_STORY_BEGUN
   + FLAG_GALAR_HIDE_HOP_GARDEN
   + FLAG_GALAR_HIDE_HOP_GARDEN2
   + FLAG_GALAR_HIDE_HOP_GATE
@@ -1780,7 +1784,7 @@ wakes on Sinnoh 180,777 facing Down, OnFoot
   team #1: Monferno Lv16 "Monferno" Male Hardy, Blaze, holds nothing, HP 49/49, Scratch 35/35, Leer 30/30, Ember 25/25, Mach Punch 30/30, id 00000000#1
 bag: Potion x3, Poké Ball x5
 bag after: Potion x3, Poké Ball x5, HM06 x1
-upgrade from story 0: 525 changes
+upgrade from story 0: 529 changes
   + FLAG_ALOLA_HIDE_HALA_IKI
   + FLAG_ALOLA_HIDE_HAU_IKI
   + FLAG_ALOLA_HIDE_KUKUI_HOME
@@ -1788,6 +1792,10 @@ upgrade from story 0: 525 changes
   + FLAG_ALOLA_HIDE_KUKUI_LAB
   + FLAG_ALOLA_HIDE_LILLIE_TRAIL
   + FLAG_ALOLA_STORY_BEGUN
+  + FLAG_CARPATHIA_HIDE_DOINA_WALNUT
+  + FLAG_CARPATHIA_HIDE_RIVAL_FARM
+  + FLAG_CARPATHIA_HIDE_RIVAL_WALNUT
+  + FLAG_CARPATHIA_STORY_BEGUN
   + FLAG_GALAR_HIDE_HOP_GARDEN
   + FLAG_GALAR_HIDE_HOP_GARDEN2
   + FLAG_GALAR_HIDE_HOP_GATE

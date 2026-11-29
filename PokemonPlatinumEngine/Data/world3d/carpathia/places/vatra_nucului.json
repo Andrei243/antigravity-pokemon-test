@@ -1,0 +1,151 @@
+{
+  // Vatra Nucului (plan 46 · CP18), the home village on the Red River's terrace in Carpathia's southern plain, as the plan
+  // the user approved draws it (docs/plans/decisions/CP18-first-town-plan.svg), 240 m by 180 m round the square under
+  // the walnut tree: the player's house north-west of the square, Bunica Floarea's with its porch north-east, the
+  // rival's family's hill farm up its track in the north-west corner, the neighbours' houses south of the square, the
+  // fisherman's hut over the river, the maize and the sunflowers to the south. Scripts: Data/scripts/vatra_nucului.txt,
+  // whose header has VAR_CARPATHIA_STORY's count
+  "markers": [
+    { "name": "players_door", "at": [-374, 4, 602], "yaw": 0 },
+    { "name": "floarea_door", "at": [-319, 4, 616], "yaw": 0 },
+    { "name": "farm_door", "at": [-445, 9.5, 557], "yaw": 0 },
+    { "name": "neighbour_door", "at": [-322, 4, 654], "yaw": 0 },
+    { "name": "hut_door", "at": [-288, 4, 660.5], "yaw": 0 },
+    { "name": "walnut", "at": [-350, 4, 634], "yaw": 180 },
+    { "name": "square_south", "at": [-350, 4, 652], "yaw": 180 },
+    { "name": "square_east", "at": [-326, 4, 626], "yaw": 270 },
+    { "name": "square_west", "at": [-372, 4, 624], "yaw": 90 },
+    { "name": "square_north", "at": [-350, 4, 604], "yaw": 0 },
+    { "name": "farm_yard", "at": [-428, 9.5, 572], "yaw": 180 },
+    { "name": "river_bank", "at": [-266, 4, 640], "yaw": 90 },
+    { "name": "fields", "at": [-370, 4, 666], "yaw": 0 },
+    { "name": "village_north", "at": [-350, 4, 548], "yaw": 0 }
+  ],
+  "doors": [
+    {
+      "name": "players_house_door",
+      "box": { "min": [-375, 3, 596], "max": [-373, 6.5, 597] },
+      "room": "VatraNucului_PlayersHouse_1F", "at": [6, 10], "facing": "up",
+      "out": "players_door"
+    },
+    {
+      "name": "floareas_house_door",
+      "box": { "min": [-320, 3, 610], "max": [-318, 6.5, 611] },
+      "room": "VatraNucului_FloareasHouse", "at": [7, 11], "facing": "up",
+      "out": "floarea_door"
+    },
+    {
+      "name": "farmhouse_door",
+      "box": { "min": [-446, 8.5, 551], "max": [-444, 12, 552] },
+      "room": "VatraNucului_Farmhouse", "at": [4, 8], "facing": "up",
+      "out": "farm_door"
+    },
+    {
+      "name": "neighbours_house_door",
+      "box": { "min": [-323, 3, 648], "max": [-321, 6.5, 649] },
+      "room": "VatraNucului_NeighboursHouse", "at": [4, 8], "facing": "up",
+      "out": "neighbour_door"
+    },
+    {
+      "name": "fishermans_hut_door",
+      "box": { "min": [-289, 3, 654.5], "max": [-287, 6.5, 655.5] },
+      "room": "VatraNucului_FishermansHut", "at": [3, 6], "facing": "up",
+      "out": "hut_door"
+    }
+  ],
+  "triggers": [
+    // P3: out under the walnut tree after the chest, the rival's battle at once
+    { "name": "under_the_walnut", "cylinder": { "at": [-350, 625], "radius": 11, "bottom": 2, "top": 9 }, "script": "UnderTheWalnut", "var": "VAR_CARPATHIA_STORY", "value": 2 },
+    // P4: the next morning in the hill farm's yard, the pony and its saddle
+    { "name": "the_farm_yard", "cylinder": { "at": [-430, 566], "radius": 9, "bottom": 6, "top": 15 }, "script": "ThePony", "var": "VAR_CARPATHIA_STORY", "value": 4 }
+  ],
+  "zones": [
+    {
+      "name": "vatra_nucului_maize",
+      "polygon": [[-460, 670], [-398, 670], [-398, 705], [-460, 705]],
+      "minY": 1, "maxY": 9,
+      "slots": [
+        { "species": "Harciog", "minLevel": 2, "maxLevel": 3, "weight": 30 },
+        { "species": "Iepurel", "minLevel": 2, "maxLevel": 3, "weight": 25 },
+        { "species": "Cocosel", "minLevel": 2, "maxLevel": 4, "weight": 20, "time": "Day" },
+        { "species": "Trillet", "minLevel": 2, "maxLevel": 4, "weight": 15, "time": "Night" },
+        { "species": "Buburel", "minLevel": 2, "maxLevel": 3, "weight": 10 }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "solids": [
+    { "name": "the player's house", "min": [-379, 3, 589], "max": [-370, 10, 596], "building": { "kind": "house", "town": "monastery", "storeys": 2 } },
+    { "name": "Bunica Floarea's house", "min": [-326, 3, 601], "max": [-313, 8, 610], "building": { "kind": "house", "town": "monastery" } },
+    { "name": "the hill farm's farmhouse", "min": [-451, 8.5, 542], "max": [-439, 14, 551], "building": { "kind": "house", "town": "wooden" } },
+    { "name": "the hill farm's stable", "min": [-429, 8.5, 543], "max": [-420, 13, 550], "building": { "kind": "house", "town": "wooden" } },
+    { "name": "a neighbour's house (shut)", "min": [-404, 3, 631], "max": [-396, 8, 637], "building": { "kind": "house", "town": "monastery" } },
+    { "name": "a neighbour's house (shut), the second", "min": [-391.5, 3, 648.5], "max": [-383.5, 8, 654.5], "building": { "kind": "house", "town": "monastery" } },
+    { "name": "Badea Ion's house", "min": [-326.5, 3, 642], "max": [-317.5, 8, 648], "building": { "kind": "house", "town": "monastery" } },
+    { "name": "the fisherman's hut", "min": [-291.5, 3, 648.5], "max": [-284.5, 7, 654.5], "building": { "kind": "house", "town": "delta" } }
+  ],
+  "people": [
+    // P3: the professor and the rival under the walnut tree after the chest (hidden until then, and once the battle is over)
+    {
+      "name": "doina_walnut", "at": [-357, 4, 631], "yaw": 90, "look": "doina", "displayName": "Professor Lupescu",
+      "lines": ["Go on, the whole village is watching. That's what a first battle is for."],
+      "hiddenBy": "FLAG_CARPATHIA_HIDE_DOINA_WALNUT"
+    },
+    {
+      "name": "rival_walnut", "at": [-344, 4, 631], "yaw": 270, "look": "Rival:ilinca:radu", "displayName": "{rival}",
+      "lines": ["Under the walnut tree, where my grandfather won his first battle. Ready?"],
+      "hiddenBy": "FLAG_CARPATHIA_HIDE_RIVAL_WALNUT"
+    },
+    // The hill farm: Fulger, the family's Hutulmare, by the stable; the rival's father in the yard, the rival from the evening of the battle until the pony is lent, and
+    // the shepherd's dogs at the sheepfold
+    {
+      "name": "shepherd", "at": [-424, 9.5, 563], "yaw": 270, "look": "shepherd", "displayName": "Shepherd",
+      "script": "Shepherd"
+    },
+    {
+      "name": "rival_farm", "at": [-434, 9.5, 559], "yaw": 180, "look": "Rival:ilinca:radu", "displayName": "{rival}",
+      "lines": ["Father's in the yard with the pony. Come and see!"],
+      "hiddenBy": "FLAG_CARPATHIA_HIDE_RIVAL_FARM"
+    },
+    { "name": "ciobipup_yard", "at": [-446, 9.5, 564], "yaw": 90, "species": "Ciobipup", "script": "Ciobipup", "moves": "wander", "radius": 4 },
+    { "name": "fulger", "at": [-424, 9.5, 553], "yaw": 180, "species": "Hutulmare", "displayName": "Fulger", "script": "Fulger" },
+    { "name": "ciobipup_fold", "at": [-420, 9.5, 568], "yaw": 270, "species": "Ciobipup", "script": "Ciobipup", "moves": "wander", "radius": 3 },
+    // The stork's pole by Bunica Floarea's house, where Barzlet comes back every spring
+    { "name": "barzlet_pole", "at": [-305, 4, 581], "yaw": 180, "species": "Barzlet", "script": "Barzlet" },
+    // The village's own
+    {
+      "name": "fisherman", "at": [-267, 4, 660], "yaw": 90, "look": "fisherman", "displayName": "Fisherman",
+      "lines": ["The Red River comes down out of the gorge in a hurry and slows for nobody. I'd teach you to fish it, but you'll want a rod first."]
+    },
+    {
+      "name": "old_woman_square", "at": [-338, 4, 636], "yaw": 270, "look": "old_woman", "displayName": "Old Woman",
+      "lines": ["The walnut tree's older than any of us. They say the first storks of the plain nested in it, before anyone thought of poles."],
+      "moves": "wander", "radius": 4
+    },
+    {
+      "name": "child_well", "at": [-364, 4, 640], "yaw": 90, "look": "lass", "displayName": "Little Ana",
+      "lines": ["I dropped a coin in the well and made a wish. I can't tell you what. It was about a pony."]
+    },
+    {
+      "name": "farmer_fields", "at": [-380, 4, 668], "yaw": 180, "look": "rancher", "displayName": "Farmer",
+      "lines": ["Keep out of the maize unless you've a Pokémon with you. Harciog dig their burrows between the rows, and they don't like visitors."]
+    }
+  ],
+  "trees": [
+    // The walnut tree in the square (the plan's J), walked round
+    { "at": [-350, 625], "kind": "round", "size": 1.5, "trunk": true },
+    { "at": [-392, 588], "kind": "round", "size": 1.1 },
+    { "at": [-300, 600], "kind": "round" },
+    { "at": [-410, 655], "kind": "round", "size": 0.9 },
+    { "at": [-302, 668], "kind": "round", "size": 1.15 },
+    { "at": [-470, 545], "kind": "pine" },
+    { "at": [-280, 690], "kind": "round" }
+  ],
+  "groves": [
+    { "name": "the orchard behind the player's house", "polygon": [[-410, 570], [-386, 570], [-386, 590], [-410, 590]], "spacing": 6, "fill": 0.7, "pines": 0, "seed": 461 },
+    { "name": "the woods along the west bank", "polygon": [[-500, 556], [-462, 556], [-462, 742], [-500, 742]], "spacing": 5, "fill": 0.85, "pines": 0.3, "seed": 467 },
+    { "name": "the oaks over the far bank", "polygon": [[-206, 380], [-180, 380], [-180, 736], [-206, 736]], "spacing": 6, "fill": 0.8, "pines": 0.2, "seed": 491 },
+    { "name": "the poplars along the great river", "polygon": [[-470, 722], [-250, 722], [-250, 730], [-470, 730]], "spacing": 9, "fill": 0.5, "pines": 0, "seed": 499 },
+    { "name": "the willows on the river bank", "polygon": [[-262, 676], [-252, 676], [-252, 716], [-262, 716]], "spacing": 5, "fill": 0.6, "pines": 0, "seed": 479 }
+  ]
+}
