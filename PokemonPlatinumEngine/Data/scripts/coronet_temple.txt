@@ -13,8 +13,11 @@
 script Lord
   scene "The lord of the rift"
   letterbox on 0.4
+  # Whoever came up from below steps back, or they would stand in front of the lord (the field's steep camera)
+  if var PLAYER_Y > 6 walk player down 2
+  face player lord
   camera pan 47 6 1.2
-  effect rift 47 5
+  effect rift 47 3
   wait 0.6
   effect ripple 47 6
   cry "Dialga"
@@ -28,6 +31,9 @@ script Lord
   hide lord
   say "The rift above the temple flickers, then folds in on itself like a closing eye. Blue sky spreads over the peaks."
   show laventon
+  # He comes up beside the player: from where he stands the text box would hide him
+  walk laventon up 2 right 2
+  face laventon player
   face player laventon
   speaker "Prof. Laventon"
   say "{player}! I came running the moment the sky changed. The rift... it's gone! Gone, after all these months!"

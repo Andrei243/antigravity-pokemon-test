@@ -21217,7 +21217,7 @@ way 0
   * scene coronet_temple.The lord of the rift
   * letterbox on
   * camera Pan 47 6
-  * effect Rift 47 5
+  * effect Rift 47 3
   * effect Ripple 47 6
   * cry Dialga
   * camera Shake
