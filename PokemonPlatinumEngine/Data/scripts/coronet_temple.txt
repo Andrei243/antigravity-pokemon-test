@@ -12,9 +12,17 @@
 # The lord of the rift: its battle, and the story's end
 script Lord
   scene "The lord of the rift"
+  letterbox on 0.4
+  camera pan 47 6 1.2
+  effect rift 47 5
+  wait 0.6
+  effect ripple 47 6
   cry "Dialga"
+  camera shake 0.6
   say "A great Pokémon of steel and blue light stands where the rift touches the stone. The air around it shudders as if time were tearing."
   say "It turns burning eyes on {player}, and its roar shakes the temple's walls!"
+  camera release 0.4
+  letterbox off 0.3
   wildbattle "Dialga-Origin" 65 nofleeing
   setflag FLAG_HISUI_TEMPLE_DONE
   hide lord

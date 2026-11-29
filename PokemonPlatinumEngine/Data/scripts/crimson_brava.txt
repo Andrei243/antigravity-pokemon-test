@@ -61,9 +61,17 @@ script DrivenBack
 # Plan 23 · Z20, second part: once the rift has closed (HisuiHallOfFame), Enamorus comes to the flowers of the clearing, and
 # is met in battle once (FLAG_HISUI_ENAMORUS_MET, its hiddenBy). Our own: Legends: Arceus's way to it is not followed
 script Enamorus
+  scene "The warm wind over the flowers"
+  letterbox on 0.4
+  camera pan 12 5 1.0
+  effect sparkles 12 5
+  wait 0.5
   cry "Enamorus"
   say "A Pokémon wrapped in a warm spring wind drifts over the flowers. Wherever it passes, buds burst open."
   say "It circles {player} once, curious, then lowers its head as if to test them!"
+  camera release 0.4
+  letterbox off 0.3
+  endscene
   wildbattle "Enamorus" 70 nofleeing
   setflag FLAG_HISUI_ENAMORUS_MET
   hide enamorus

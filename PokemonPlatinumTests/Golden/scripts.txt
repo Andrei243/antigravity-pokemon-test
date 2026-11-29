@@ -21215,7 +21215,14 @@ way 0
   Prof. Laventon> Five Nobles calmed, and now this. Hisui will tell stories of you for a hundred years, mark my words.
   Prof. Laventon> But the Pokédex isn't finished, not by a long way. There are Pokémon out there we've never even seen. Shall we go on?
   * scene coronet_temple.The lord of the rift
+  * letterbox on
+  * camera Pan 47 6
+  * effect Rift 47 5
+  * effect Ripple 47 6
   * cry Dialga
+  * camera Shake
+  * camera Release
+  * letterbox off
   * wildbattle Dialga 65 nofleeing Won
   * endscene
   + FLAG_HISUI_TEMPLE_DONE
@@ -21316,11 +21323,20 @@ from Enamorus at 12,5 of CrimsonMirelands
 way 0
   Enamorus> A Pokémon wrapped in a warm spring wind drifts over the flowers. Wherever it passes, buds burst open.
   Enamorus> It circles Lucas once, curious, then lowers its head as if to test them!
+  * scene crimson_brava.The warm wind over the flowers
+  * letterbox on
+  * camera Pan 12 5
+  * effect Sparkles 12 5
   * cry Enamorus
+  * camera Release
+  * letterbox off
+  * endscene
   * wildbattle Enamorus 70 nofleeing Won
   + FLAG_HISUI_ENAMORUS_MET
+  + seen crimson_brava.The warm wind over the flowers
 way 1, from answer 1
   * wildbattle Enamorus 70 nofleeing Lost
+  + seen crimson_brava.The warm wind over the flowers
 === crimson_brava.Lilligant
 from Lilligant at 17,5 of CrimsonMirelands
 way -
