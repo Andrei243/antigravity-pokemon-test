@@ -118,9 +118,17 @@ public sealed class GeminiEngine : IVoiceEngine, IDisposable
     }
 
     /// <summary>The text Gemini is handed: the delivery in brackets, then the line.</summary>
-    public string PromptOf(VoiceJob job)
+    public string PromptOf(VoiceJob job) => PromptOf(job, 0);
+
+    /// <summary>
+    /// The prompt asked again after an answer with no audio: at 1 a child's or a girl's or boy's voice is described as a
+    /// young adult's (Gemini blocks some plain lines asked of a "young girl": "come to me when you're ready"), at 2 the
+    /// manner's words go too and only who speaks is left (Gemini gives nothing for some short lines with many tags).
+    /// </summary>
+    public string PromptOf(VoiceJob job, int gentler)
     {
         var v = VoiceOf(job.Voice);
+        if (gentler > 0) v = new GeminiVoice { Voice = v.Voice, Tags = Gentler(v.Tags, gentler) };
         string direction = job.Direction switch
         {
             "calm" or "" => "",
@@ -138,15 +146,44 @@ public sealed class GeminiEngine : IVoiceEngine, IDisposable
         return tags.Length > 0 ? $"[{tags}] {job.Text}" : job.Text;
     }
 
+    public static string Gentler(string tags, int gentler)
+    {
+        var words = tags.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(t => t switch
+            {
+                "young girl" or "teenage girl" or "girl" or "child" => "young woman",
+                "young boy" or "teenage boy" or "boy" => "young man",
+                _ => t
+            }).ToList();
+        if (gentler >= 2) words = words.Take(1).ToList();
+        return string.Join(", ", words);
+    }
+
     /// <summary>Whether every model's requests for the day are used up: every take asked after that is given up unasked.</summary>
     public bool OutForTheDay => models.All(spent.Contains);
 
+    /// <summary>A take of the line: asked again, gentler, where Gemini answered with no audio (<see cref="PromptOf(VoiceJob, int)"/>).</summary>
     public (float[] Samples, int Rate)? Speak(VoiceJob job, int seed)
+    {
+        for (int gentler = 0; gentler <= 2; gentler++)
+        {
+            noAudio = false;
+            if (gentler > 0) Console.Error.WriteLine($"{job.Key}: asked again, gentler ({gentler}).");
+            var audio = SpeakOnce(job, seed + gentler * 7919, gentler);
+            if (audio != null || !noAudio) return audio;
+        }
+        return null;
+    }
+
+    /// <summary>Whether the last answer came back with no audio (a block or an empty answer), which a gentler prompt may get past.</summary>
+    private bool noAudio;
+
+    private (float[] Samples, int Rate)? SpeakOnce(VoiceJob job, int seed, int gentler)
     {
         var v = VoiceOf(job.Voice);
         var body = new
         {
-            contents = new[] { new { parts = new[] { new { text = PromptOf(job) } } } },
+            contents = new[] { new { parts = new[] { new { text = PromptOf(job, gentler) } } } },
             generationConfig = new
             {
                 responseModalities = new[] { "AUDIO" },
@@ -210,6 +247,7 @@ public sealed class GeminiEngine : IVoiceEngine, IDisposable
                 return null;
             }
             var audio = AudioOf(answer, job.Key);
+            noAudio = audio == null;
             if (audio != null) modelOf.TryAdd(job.Voice, model);
             return audio;
         }
