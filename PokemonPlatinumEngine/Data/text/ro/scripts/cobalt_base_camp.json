@@ -1,0 +1,114 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "Survey Corps Scout"
+      ],
+      "text": [
+        "Cercetașul din Survey Corps"
+      ]
+    },
+    {
+      "en": [
+        "Welcome to the Coastlands Camp! Smell that sea air. Better than mud, isn't it?"
+      ],
+      "text": [
+        "Bine ai venit în Coastlands Camp! Simte aerul mării. Mai bun decât noroiul, nu?"
+      ]
+    },
+    {
+      "en": [
+        "There's trouble, though. Up the beach to the north-east, on Firespit Island, the Noble Arcanine has gone into a frenzy."
+      ],
+      "text": [
+        "Avem însă necazuri. Mai sus pe plajă, spre nord-est, pe Firespit Island, Nobilul Arcanine a intrat în frenezie."
+      ]
+    },
+    {
+      "en": [
+        "Its warden waits on the island. If anyone can help it, it's the one who calmed Kleavor and Lilligant!"
+      ],
+      "text": [
+        "Gardiana lui așteaptă pe insulă. Dacă îl poate ajuta cineva, e cel care i-a liniștit pe Kleavor și Lilligant!"
+      ]
+    }
+  ],
+  "Scout": [
+    {
+      "en": [
+        "Survey Corps Scout"
+      ],
+      "text": [
+        "Cercetașul din Survey Corps"
+      ]
+    },
+    {
+      "en": [
+        "Pokémon of the sea come right up on the sand here. Some of them won't come out of the water at all, mind."
+      ],
+      "text": [
+        "Pokémon-ii mării vin până pe nisip aici. Unii nu ies deloc din apă, totuși."
+      ]
+    }
+  ],
+  "Warden": [
+    {
+      "en": [
+        "Camp Warden"
+      ],
+      "text": [
+        "Paznicul taberei"
+      ]
+    },
+    {
+      "en": [
+        "Where to, Survey Corps?",
+        "Jubilife Village",
+        "The Fieldlands Camp",
+        "The Mirelands Camp",
+        "Stay here"
+      ],
+      "text": [
+        "Încotro, Survey Corps?",
+        "Satul Jubilife",
+        "Fieldlands Camp",
+        "Mirelands Camp",
+        "Rămân aici"
+      ]
+    },
+    {
+      "en": [
+        "The tide comes in fast here. Keep an eye on it."
+      ],
+      "text": [
+        "Fluxul vine repede aici. Fii cu ochii pe el."
+      ]
+    }
+  ],
+  "Keeper": [
+    {
+      "en": [
+        "Camp Keeper"
+      ],
+      "text": [
+        "Îngrijitorul taberei"
+      ]
+    },
+    {
+      "en": [
+        "Warm yourself by the fire. The sea wind bites, even on a sunny day."
+      ],
+      "text": [
+        "Încălzește-te la foc. Vântul mării mușcă, chiar și într-o zi cu soare."
+      ]
+    },
+    {
+      "en": [
+        "There, all rested. Any Pokémon you can't carry, I'll send back to the pastures for you."
+      ],
+      "text": [
+        "Gata, v-ați odihnit. Orice Pokémon pe care nu-l poți duce, ți-l trimit eu înapoi la pășuni."
+      ]
+    }
+  ]
+}

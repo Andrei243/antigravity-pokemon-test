@@ -58,6 +58,8 @@ label Passed
   endscene
   end
 label Member
+  if flag FLAG_HISUI_LILLIGANT_CALMED goto AfterLilligant
+  if flag FLAG_HISUI_KLEAVOR_CALMED goto AfterKleavor
   if not flag FLAG_HISUI_MIRELANDS_OPEN goto Mirelands
   if not flag FLAG_HISUI_KLEAVOR_WORD goto Kleavor
   say "Every Pokémon you catch is a page of the Pokédex written. The Fieldlands have plenty more to show us!"
@@ -88,6 +90,38 @@ label Kleavor
 label Rank
   say "Every Pokémon you meet, catch and battle fills the Pokédex's research. Fill enough and the Commander will raise your rank!"
   end
+# Plan 23 · Z20: once Kleavor is calmed, the word of the Noble Lilligant in the Mirelands (rank 3), and once it is calmed
+# too, of the Cobalt Coastlands (rank 4); new lines are at the script's end so earlier translations keep their numbers
+label AfterKleavor
+  if not flag FLAG_HISUI_LILLIGANT_WORD goto Lilligant
+  goto Waiting
+label AfterLilligant
+  if not flag FLAG_HISUI_COASTLANDS_OPEN goto Coastlands
+  say "Three wild places of Hisui, and every one with more Pokémon than I can count. What a time to be a researcher!"
+  end
+label Waiting
+  say "Lady Lilligant's warden waits in the Brava Arena, in the north-west of the Mirelands. Good luck, {player}!"
+  end
+label Lilligant
+  if var HISUI_RANK < 3 goto Rank
+  scene "Another Noble's frenzy"
+  say "{player}! The Commander has raised your rank again. And the clans have sent word."
+  say "Another Noble has gone into a frenzy: Lilligant, the Lady of the Crimson Mirelands. It dances in the Brava Arena, in the marsh's north-west."
+  say "You calmed Kleavor. If anyone can calm Lilligant, it's you!"
+  setflag FLAG_HISUI_LILLIGANT_WORD
+  objective hisuiLilligant
+  endscene
+  end
+label Coastlands
+  if var HISUI_RANK < 4 goto Rank
+  scene "The Cobalt Coastlands"
+  say "Splendid news, {player}! With two Nobles calmed and your rank raised, the Commander is sending the Survey Corps to the sea."
+  say "The Cobalt Coastlands lie east of the Mirelands: beaches, cliffs and Pokémon of the sea! A third camp has been set up there."
+  say "The guards at the front gate will see you through to the Coastlands Camp now."
+  setflag FLAG_HISUI_COASTLANDS_OPEN
+  objective hisuiCoastlands
+  endscene
+  end
 
 
 script Partner
@@ -116,6 +150,7 @@ label Stay
 # Plan 23 · Z18, second part: once the Mirelands Camp has been come to, the warden takes the player there too (the camps
 # reached, a row each: a later camp is a choice more)
 label Travel
+  if flag FLAG_HISUI_CAMP_COBALT goto Travel3
   choose "Where to, Survey Corps?" "Jubilife Village" "The Mirelands Camp" "Stay here"
   if result == 2 goto Stay
   if result == 1 goto ToMirelands
@@ -126,6 +161,21 @@ label Travel
 label ToMirelands
   fade out
   warp "CrimsonMirelands" 47 88 up
+  fade in
+  end
+# Plan 23 · Z20: once the Coastlands Camp has been come to, a row for it too
+label Travel3
+  choose "Where to, Survey Corps?" "Jubilife Village" "The Mirelands Camp" "The Coastlands Camp" "Stay here"
+  if result == 3 goto Stay
+  if result == 1 goto ToMirelands
+  if result == 0 goto ToVillage
+  fade out
+  warp "CobaltCoastlands" 47 88 up
+  fade in
+  end
+label ToVillage
+  fade out
+  warp "JubilifeVillage" 47 11 down
   fade in
   end
 

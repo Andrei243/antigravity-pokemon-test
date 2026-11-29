@@ -2130,6 +2130,10 @@ surf 116-129 (own 20-40)
 old rod 109 (own 10)
 good rod 116 (own 20)
 super rod 129 (own 40)
+=== cobalt_coastlands
+Cobalt Coastlands, Hisui
+grass 74-75 (own 22-25)
+surf 74-76 (own 22-27)
 === coumarine_bay
 Coumarine Bay, Kalos
 grass 193-194 (own 29-32)

@@ -47,7 +47,7 @@ script Calmed
   say "It shed this shard when the frenzy left it. A black stone like that turns a Scyther into one of its kind, so the old stories say. Take it."
   give "Black Augurite"
   setflag FLAG_HISUI_KLEAVOR_CALMED
-  objective hisuiExplore
+  objective hisuiLilligantWord
   end
 
 

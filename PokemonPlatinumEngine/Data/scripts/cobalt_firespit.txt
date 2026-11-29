@@ -1,0 +1,58 @@
+# Firespit Island in the Cobalt Coastlands, Hisui (plan 23 · Z20). The lines are our own, on Legends: Arceus's beat of
+# the frenzied Noble as it is publicly described (docs/mechanics/rulings.md, "The Nobles"): no script of the original is
+# read. The Coastlands Camp's scout tells of the Noble on the camp's first arrival (FLAG_HISUI_CAMP_COBALT,
+# cobalt_base_camp.txt); the warden then lets the player try to calm it. The fight is the field's own
+# (Overworld/NobleFight.cs, begun by `noble`), its body standing as the Hisuian form, and its end runs Calmed or
+# DrivenBack here, which the engine starts. FLAG_HISUI_ARCANINE_CALMED hides Arcanine for good (its hiddenBy).
+#
+# The people: arcanine (until calmed) and warden, always.
+
+
+# The Noble itself, in its frenzy
+script Arcanine
+  cry own
+  say "Arcanine paws at the hot rock, flames licking from its mane. Its eyes burn with a golden light!"
+  end
+
+
+# The warden: lets the player try once the Coastlands Camp has been reached
+script Warden
+  speaker "Warden Tamsin"
+  if flag FLAG_HISUI_ARCANINE_CALMED goto After
+  if not flag FLAG_HISUI_CAMP_COBALT goto Away
+  say "Lord Arcanine has paced this island in a fury since the light split the sky. No boat dares come near."
+  ask "The scout at your camp says you calm Nobles. Will you try with ours?"
+  if no goto NotYet
+  say "Then take these balms. Throw them at it with {key:letsgo}, and run when it charges: it is faster than any Noble you've met."
+  say "When it reels, send out a Pokémon to battle it, and its frenzy will ebb all the faster."
+  noble "Arcanine-Hisui"
+  end
+label NotYet
+  say "No one would blame you. Come back when you're ready."
+  end
+label Away
+  say "Stand back from the island! Lord Arcanine is in a fury."
+  end
+label After
+  say "Lord Arcanine sleeps on the warm rock now. The fishing boats are coming back."
+  end
+
+
+# Calmed: the fight's end, started by the engine
+script Calmed
+  cry "Arcanine"
+  say "The golden light fades from Arcanine's eyes. It sits, and its flames settle to a glow."
+  speaker "Warden Tamsin"
+  say "It's calm... Lord Arcanine is itself again! I could weep."
+  say "This stone was in the ashes where it paced. It brings a Growlithe to its full strength, they say. Take it."
+  give "Fire Stone"
+  setflag FLAG_HISUI_ARCANINE_CALMED
+  objective hisuiExplore
+  end
+
+
+# Driven back, or out of balms: the fight's end, started by the engine
+script DrivenBack
+  speaker "Warden Tamsin"
+  say "You're scorched! Rest a while, and come back to me when you want to try again."
+  end

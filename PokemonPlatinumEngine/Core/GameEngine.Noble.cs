@@ -24,7 +24,18 @@ public partial class GameEngine
     public const string NobleCalmedScript = NobleFight.CalmedScript, NobleDrivenBackScript = NobleFight.DrivenBackScript;
 
     /// <summary>The level a Noble is battled at while it is stunned, in Hisui's own levels (ours: Kleavor's, the Fieldlands' Noble), mapped by <c>LevelHere</c>.</summary>
-    public const int NobleLevel = 18;
+    public const int NobleLevel = NobleFight.Level;
+
+    /// <summary>
+    /// The Pokémon a stunned Noble is battled as (plan 23 · Z20): its species, or the form its body stands as, at its own
+    /// level (<see cref="NobleFight.Levels"/>, or <see cref="NobleLevel"/>), mapped by <paramref name="levelHere"/>.
+    /// </summary>
+    internal static Pokemon? NobleFoe(string speciesOrForm, Func<int, int> levelHere)
+    {
+        int level = levelHere(NobleFight.Levels.TryGetValue(speciesOrForm, out int own) ? own : NobleLevel);
+        if (PokemonDatabase.Get(speciesOrForm) is { } species) return new Pokemon(species, level);
+        return PokemonDatabase.SpeciesOfForm(speciesOrForm) is { } of ? Pokemon.InForm(of, speciesOrForm, level) : null;
+    }
 
     private NobleFight? noble;
     private NPC? nobleBody;
@@ -129,14 +140,14 @@ public partial class GameEngine
     private bool BattleTheNoble()
     {
         if (noble is not { } fight) return false;
-        if (!flow.Party.HasUsablePokemon || PokemonDatabase.Get(fight.Species) is not { } species)
+        // At the region's own level, mapped as a wild Pokémon's is for a Champion who crossed in (plan 18 · W4); a Hisuian
+        // Noble (Lilligant, Arcanine, Electrode, Avalugg) in its form (plan 23 · Z20)
+        if (!flow.Party.HasUsablePokemon || NobleFoe(fight.Species, LevelHere) is not { } foe)
         {
             fight.AfterBattle(false);
             return false;
         }
         nobleBattle = true;
-        // At the region's own level, mapped as a wild Pokémon's is for a Champion who crossed in (plan 18 · W4)
-        var foe = new Pokemon(species, LevelHere(NobleLevel));
         AudioManager.PlaySound("ball_throw");
         MeetWildPokemon(foe, cannotFlee: true, terms: new BattleTerms(HideLevel: true));
         return true;

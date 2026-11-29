@@ -1,0 +1,24 @@
+{
+  "key": "crimson_brava",
+  "index": 7,
+  "name": "Brava Arena",
+  "matrix": 2,
+  "kind": "Outdoors",
+  "sign": "Route",
+  "weather": "Clear",
+  "camera": "",
+  "battleBackground": "",
+  "dayMusic": "CRIMSON_MIRELANDS",
+  "nightMusic": "CRIMSON_MIRELANDS",
+  "bike": false,
+  "running": true,
+  "escapeRope": false,
+  "fly": false,
+  "warps": [],
+  "objects": [
+    { "id": "lilligant", "looks": "lilligant", "movement": "look_south", "x": 17, "z": 5, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "warden", "looks": "warden", "movement": "look_south", "x": 14, "z": 7, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" }
+  ],
+  "signs": [],
+  "triggers": []
+}

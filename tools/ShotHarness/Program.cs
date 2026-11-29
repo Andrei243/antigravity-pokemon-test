@@ -229,6 +229,7 @@ if (mode == "alolaends") h.AlolaLooseEndsMode();
 // Plan 23 · Z18: Hisui's Obsidian Fieldlands and a ball thrown from the field (not part of all)
 if (mode == "hisuifield") h.HisuiFieldMode();
 if (mode == "hisuinoble") h.HisuiNobleMode();
+if (mode == "hisuicoast") h.HisuiCoastMode();
 if (mode == "alolarest") h.AlolaRestMode();
 // Plan 23, the wave after Ultra Space: Poni's last places, Blush Mountain, Route 11 and the rides
 if (mode == "alolaponi") h.AlolaPoniMode();

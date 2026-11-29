@@ -41,6 +41,7 @@ public class HisuiTownMapTests
         Assert.Equal((0, 3), map.Overworlds["JubilifeVillage"]);
         Assert.Equal((0, 0), map.Overworlds["ObsidianFieldlands"]);
         Assert.Equal((3, 1), map.Overworlds["CrimsonMirelands"]);
+        Assert.Equal((6, 1), map.Overworlds["CobaltCoastlands"]);
         var taken = new HashSet<(int, int)>();
         foreach (var (name, (ox, oy)) in map.Overworlds)
         {
@@ -64,6 +65,7 @@ public class HisuiTownMapTests
         // The camps are shown on their own cells; Hisui has no Fly
         Assert.Equal("Fieldlands Camp", map.BlockAt(map.CellOn("ObsidianFieldlands", 47, 88).X, map.CellOn("ObsidianFieldlands", 47, 88).Y)!.Name);
         Assert.Equal("Mirelands Camp", map.BlockAt(map.CellOn("CrimsonMirelands", 47, 88).X, map.CellOn("CrimsonMirelands", 47, 88).Y)!.Name);
+        Assert.Equal("Coastlands Camp", map.BlockAt(map.CellOn("CobaltCoastlands", 47, 88).X, map.CellOn("CobaltCoastlands", 47, 88).Y)!.Name);
         Assert.Equal((1, 3), map.CellOn("JubilifeVillage", 47, 11));
         Assert.Empty(map.FlySpots);
     }
@@ -78,11 +80,11 @@ public class HisuiTownMapTests
 
         Assert.True(habitats.Width <= Town.Columns && habitats.Height <= Town.Rows, $"{habitats.Width} by {habitats.Height}");
         // The Fieldlands' Bidoof and the Mirelands' Croagunk are lit on their own places' blocks
-        foreach (var (species, name, area, camp) in new[] { ("Bidoof", "Obsidian Fieldlands", "obsidian_fieldlands", "obsidian_base_camp"), ("Croagunk", "Crimson Mirelands", "crimson_mirelands", "crimson_base_camp") })
+        foreach (var (species, name, area, camp, arena) in new[] { ("Bidoof", "Obsidian Fieldlands", "obsidian_fieldlands", "obsidian_base_camp", "obsidian_grandtree"), ("Croagunk", "Crimson Mirelands", "crimson_mirelands", "crimson_base_camp", "crimson_brava"), ("Chatot", "Cobalt Coastlands", "cobalt_coastlands", "cobalt_base_camp", "cobalt_firespit") })
         {
             var place = Assert.Single(habitats.Of(species), h => h.Name == name);
             Assert.Equal(9, place.Cells.Count);
-            Assert.All(place.Cells, c => Assert.Contains(Town.BlockAt(c.X, c.Y)?.Area.Key, new[] { area, camp, area == "obsidian_fieldlands" ? "obsidian_grandtree" : camp }));
+            Assert.All(place.Cells, c => Assert.Contains(Town.BlockAt(c.X, c.Y)?.Area.Key, new[] { area, camp, arena }));
         }
     }
 }

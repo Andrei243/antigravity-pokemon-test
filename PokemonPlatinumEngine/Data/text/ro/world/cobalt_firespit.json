@@ -1,0 +1,25 @@
+{
+  "people": {
+    "arcanine": {
+      "name": {
+        "en": [
+          "Arcanine"
+        ],
+        "text": [
+          "Arcanine"
+        ]
+      }
+    },
+    "warden": {
+      "name": {
+        "en": [
+          "Warden Tamsin"
+        ],
+        "text": [
+          "Gardiana Tamsin"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

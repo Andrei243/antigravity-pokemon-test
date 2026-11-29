@@ -69,7 +69,6 @@ public class ItemSourcesTests
 
     private const string Lumiose = "plan 23 · Z22: Lumiose's era, its Wild Zones, Rogue Megas and shops (Legends: Z-A's Mega Stones)";
     private const string MegaDimension = "plan 23 · Z24 (optional): the Mega Dimension (Legends: Z-A's own)";
-    private const string Hisui = "plan 23 · Z20 (optional): Hisui, which owes Kleavor and Ursaluna (NationalSpeciesTests)";
     // (Galar's professor gives the Dynamax Band to a bag without one since plan 33 · GL1: the Wishing Stars at her lake)
     private const string GalarCafes = "plan 33 · GL4: the cafés whose battles give the Sweets (or GL5's, the study's finding)";
     private const string Galar = "plan 33 · GL7: Galar's last session, after its Hall of Fame";
@@ -108,8 +107,7 @@ public class ItemSourcesTests
         // (the gift box gives the Pikashunium Z with the Registry's Pikachu and the Fairy Gem on St Valentine's Day since plan 40 · GE7)
         // What the evolutions of our own species ask for that only chance gives (plan 36 · TR3's sources count no chance):
         // Volcamel's, Gastromire's, Behemowdon's and Furnapede's rocks, Ossugard's club
-        // Hisui
-        (Hisui, new[] { "Peat Block" }),
+        // (Hisui owes nothing since plan 23 · Z20: the Mirelands Camp's scout gives the Peat Block)
         // Galar, with the Isle of Armor and the Crown Tundra
         (GalarCafes, new[] { "Strawberry Sweet", "Love Sweet", "Berry Sweet", "Clover Sweet", "Flower Sweet", "Star Sweet", "Ribbon Sweet" }),
         (Galar, new[] { "Sweet Apple", "Tart Apple", "Cracked Pot", "Chipped Pot", "Rotom Catalog" }),

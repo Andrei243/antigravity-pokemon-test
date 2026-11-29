@@ -351,6 +351,13 @@ public static class Objectives
         // Grandtree Arena
         (911, "hisuiKleavorWord", s => s.Has("FLAG_HISUI_KLEAVOR_WORD"), true),
         (912, "hisuiKleavor", s => s.Has("FLAG_HISUI_KLEAVOR_CALMED"), true),
+        // Plan 23 · Z20: the rank raised to 3 and the word of the Noble Lilligant, Lilligant calmed in the Brava Arena, the rank
+        // raised to 4 and the word of the Cobalt Coastlands, the Coastlands Camp reached, Arcanine calmed on Firespit Island
+        (913, "hisuiLilligantWord", s => s.Has("FLAG_HISUI_LILLIGANT_WORD"), true),
+        (914, "hisuiLilligant", s => s.Has("FLAG_HISUI_LILLIGANT_CALMED"), true),
+        (915, "hisuiCoastlandsWord", s => s.Has("FLAG_HISUI_COASTLANDS_OPEN"), true),
+        (916, "hisuiCoastlands", s => s.Has("FLAG_HISUI_CAMP_COBALT"), true),
+        (917, "hisuiArcanine", s => s.Has("FLAG_HISUI_ARCANINE_CALMED"), true),
         (999, "hisuiExplore", null, false));
 
     // Galar (plan 33 · GL1): the first chapter, Postwick to the train at Wedgehurst Station, by VAR_GALAR_STORY

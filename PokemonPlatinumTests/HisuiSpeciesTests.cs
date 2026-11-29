@@ -28,7 +28,12 @@ public class HisuiSpeciesTests
         // The Crimson Mirelands' grass and water (plan 23 · Z18, second part), and what they grow into by level (Gallade,
         // Ursaluna and the rest that ask an item or a place stay owed)
         "Croagunk", "Toxicroak", "Hippopotas", "Hippowdon", "Stunky", "Skuntank", "Glameow", "Purugly", "Paras", "Parasect",
-        "Ralts", "Kirlia", "Gardevoir", "Teddiursa", "Ursaring", "Drifloon", "Drifblim", "Barboach", "Whiscash", "Shellos", "Gastrodon"
+        "Ralts", "Kirlia", "Gardevoir", "Teddiursa", "Ursaring", "Drifloon", "Drifblim", "Barboach", "Whiscash", "Shellos", "Gastrodon",
+        // Plan 23 · Z20: Ursaluna by the Mirelands scout's Peat Block, the Cobalt Coastlands' grass and water and what they grow
+        // into (Arcanine by the Fire Stone Firespit Island's warden gives)
+        "Ursaluna", "Chatot", "Machop", "Machoke", "Growlithe", "Arcanine", "Magnemite", "Magneton", "Spheal", "Sealeo", "Walrein",
+        "Bronzor", "Bronzong", "Mime Jr.", "Mr. Mime", "Tentacool", "Tentacruel", "Finneon", "Lumineon", "Remoraid", "Octillery",
+        "Qwilfish", "Mantyke", "Mantine"
     };
 
     /// <summary>What the Hisui Pokédex has that nothing in Hisui gives yet, and who owes it. A session that gives one adds it to <see cref="Given"/>.</summary>

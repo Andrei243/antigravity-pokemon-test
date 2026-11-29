@@ -52,6 +52,7 @@ label Trial
   if no end
   goto Through
 label Member
+  if flag FLAG_HISUI_COASTLANDS_OPEN goto Where3
   if flag FLAG_HISUI_MIRELANDS_OPEN goto Where
   ask "Out to the Obsidian Fieldlands again, Survey Corps?"
   if no end
@@ -66,6 +67,23 @@ label Where
   choose "Out to the wilds, Survey Corps? Where to?" "The Obsidian Fieldlands" "The Crimson Mirelands" "Not now"
   if result == 2 end
   if result == 0 goto Through
+  say "The Mirelands, is it? Watch your footing in that mud."
+  fade out
+  warp "CrimsonMirelands" 47 88 up
+  fade in
+  end
+# Plan 23 · Z20: once the professor has told of the Cobalt Coastlands, a row for them too
+label Where3
+  choose "Out to the wilds, Survey Corps? Where to?" "The Obsidian Fieldlands" "The Crimson Mirelands" "The Cobalt Coastlands" "Not now"
+  if result == 3 end
+  if result == 0 goto Through
+  if result == 1 goto ToMirelands
+  say "The Coastlands, is it? Bring something warm. The sea wind is cold."
+  fade out
+  warp "CobaltCoastlands" 47 88 up
+  fade in
+  end
+label ToMirelands
   say "The Mirelands, is it? Watch your footing in that mud."
   fade out
   warp "CrimsonMirelands" 47 88 up

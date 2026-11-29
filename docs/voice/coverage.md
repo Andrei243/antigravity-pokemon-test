@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 160 | 160 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1815 | 1752 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14396 | 13806 | 590 | 17 | 36 |
+| Scripts (`script:`) | 14443 | 13851 | 592 | 17 | 36 |
 | People of the world (`world:`) | 8102 | 8063 | 39 | 4 | 0 |
-| **All** | 24613 | 23918 | 695 | 22 | 36 |
+| **All** | 24660 | 23963 | 697 | 22 | 36 |
 
 ## Not voiced, by decision
 
@@ -22,7 +22,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | What | Lines |
 |---|---|
 | a Pokémon's cry | 260 |
-| a question's answers | 1262 |
+| a question's answers | 1278 |
 | a sign | 1786 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 332 |
@@ -30,10 +30,10 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 
 ## The cast
 
-- Named characters: 1035 voices (427 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1037 voices (429 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 603 voices.
 - Archetypes in use: 247, with 746 voices to cast (V5).
-- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 431.
+- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 435.
 
 ## Lines by voice
 
@@ -48,7 +48,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:lady (any)` | 574 | 10 |
 | `look:lass (any)` | 553 | 22 |
 | `look:youngster (any)` | 521 | 32 |
-| `@self` | 431 | 69 |
+| `@self` | 435 | 69 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
 | `look:scientist (any)` | 329 | 13 |
@@ -111,6 +111,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `lance` | 68 | 0 |
 | `class:scientist (any)` | 66 | 0 |
 | `class:worker (any)` | 66 | 0 |
+| `prof_laventon` | 65 | 2 |
 | `archie` | 62 | 3 |
 | `artist` | 62 | 1 |
 | `collector` | 62 | 0 |
@@ -120,7 +121,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `cheren` | 59 | 1 |
 | `prof_elm` | 59 | 1 |
 | `officer` | 57 | 5 |
-| `prof_laventon` | 57 | 2 |
 | `crasher_wake` | 55 | 0 |
 | `elder` | 55 | 0 |
 | `maxie` | 55 | 1 |
@@ -304,6 +304,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:double_team (any)` | 20 | 0 |
 | `class:pkmn_ranger (any)` | 20 | 0 |
 | `class:tuber (any)` | 20 | 0 |
+| `gate_guard` | 20 | 0 |
 | `gladion` | 20 | 4 |
 | `look:rich_boy (any)` | 20 | 0 |
 | `morty` | 20 | 0 |
