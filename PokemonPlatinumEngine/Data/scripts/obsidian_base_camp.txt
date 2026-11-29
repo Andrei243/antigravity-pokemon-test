@@ -58,6 +58,8 @@ label Passed
   endscene
   end
 label Member
+  if flag FLAG_HISUI_ELECTRODE_CALMED goto AfterElectrode
+  if flag FLAG_HISUI_ARCANINE_CALMED goto AfterArcanine
   if flag FLAG_HISUI_LILLIGANT_CALMED goto AfterLilligant
   if flag FLAG_HISUI_KLEAVOR_CALMED goto AfterKleavor
   if not flag FLAG_HISUI_MIRELANDS_OPEN goto Mirelands
@@ -97,7 +99,6 @@ label AfterKleavor
   goto Waiting
 label AfterLilligant
   if not flag FLAG_HISUI_COASTLANDS_OPEN goto Coastlands
-  if flag FLAG_HISUI_ARCANINE_CALMED goto AfterArcanine
   say "Three wild places of Hisui, and every one with more Pokémon than I can count. What a time to be a researcher!"
   end
 label Waiting
@@ -127,7 +128,6 @@ label Coastlands
 # Plan 23 · Z20, second part: once Arcanine is calmed, the word of the Coronet Highlands (rank 5); once Electrode is
 # calmed there, of the Alabaster Icelands (rank 6); once Avalugg is calmed, the Temple of Sinnoh
 label AfterArcanine
-  if flag FLAG_HISUI_ELECTRODE_CALMED goto AfterElectrode
   if flag FLAG_HISUI_HIGHLANDS_OPEN goto ElectrodeWaiting
   if var HISUI_RANK < 5 goto Rank
   scene "The Coronet Highlands"
