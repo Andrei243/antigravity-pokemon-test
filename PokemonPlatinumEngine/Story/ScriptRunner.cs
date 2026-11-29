@@ -1963,7 +1963,7 @@ public sealed partial class ScriptRunner
             }
             case "ribbon":
                 Result = host.ContestOutcome?.NewRibbon != null ? 1 : 0;
-                if (host.ContestOutcome?.NewRibbon is { } newRibbon) lastRibbon = newRibbon;
+                if (host.ContestOutcome?.NewRibbon is { } newRibbon) lastRibbon = LocalNames.Ribbon(newRibbon);
                 break;
             case "prize":
                 Result = host.ContestOutcome?.Prize != null ? 1 : 0;
@@ -2122,7 +2122,7 @@ public sealed partial class ScriptRunner
                     Result = 0;
                     break;
                 }
-                lastRibbon = RibbonDatabase.Name(ribbon);
+                lastRibbon = RibbonDatabase.ShownName(ribbon);
                 Result = i.Name == "has" ? (RibbonRules.Has(pokemon, ribbon) ? 1 : 0) : RibbonRules.Give(pokemon, ribbon) ? 1 : 0;
                 break;
             }
@@ -2132,7 +2132,7 @@ public sealed partial class ScriptRunner
             case "offer":
             {
                 var offer = pokemon != null ? RibbonRules.SyndicateOffer(pokemon) : null;
-                if (offer is var (ribbon, price)) lastRibbon = RibbonDatabase.Name(ribbon);
+                if (offer is var (ribbon, price)) lastRibbon = RibbonDatabase.ShownName(ribbon);
                 Result = offer?.Price ?? 0;
                 break;
             }
@@ -3058,7 +3058,7 @@ public sealed partial class ScriptRunner
             "record" => lastRecord,
             // The Super Contests (plan 06 · R17a): the accessory last given, the ribbon last won, and who was entered
             "accessory" => lastAccessory,
-            "ribbon" => lastRibbon.Length > 0 ? lastRibbon : host.ContestOutcome?.NewRibbon ?? "",
+            "ribbon" => lastRibbon.Length > 0 ? lastRibbon : host.ContestOutcome?.NewRibbon is { } wonRibbon ? LocalNames.Ribbon(wonRibbon) : "",
             // Ball Capsules, Seals and ribbons (plan 06 · R17b): the Seal last given and how many, the Unown or the ribbon's wearer
             "seal" => lastSeal,
             "seals" => lastSeals.ToString(),

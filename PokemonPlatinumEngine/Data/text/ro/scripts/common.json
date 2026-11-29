@@ -993,7 +993,7 @@
         "Welcome, {player}. For your {wearer}, may I suggest the Gorgeous Ribbon? It is a mere 10,000."
       ],
       "text": [
-        "Bine ai venit, {player}. Pentru {wearer}, îți propun Gorgeous Ribbon. Costă doar 10.000."
+        "Bine ai venit, {player}. Pentru {wearer}, îți propun Panglica Somptuoasă. Costă doar 10.000."
       ]
     },
     {
@@ -1001,7 +1001,7 @@
         "For a {wearer} of such taste, the Royal Ribbon. It is 100,000. Shall I?"
       ],
       "text": [
-        "Pentru un {wearer} cu atâta gust, Royal Ribbon. Costă 100.000. Îl iei?"
+        "Pentru un {wearer} cu atâta gust, Panglica Regală. Costă 100.000. O iei?"
       ]
     },
     {
@@ -1009,7 +1009,7 @@
         "The Gorgeous Royal Ribbon, {player}. There is nothing finer. It is 999,999. Shall I?"
       ],
       "text": [
-        "Gorgeous Royal Ribbon, {player}. Nu există nimic mai fin. Costă 999.999. Îl iei?"
+        "Panglica Regală Somptuoasă, {player}. Nu există nimic mai fin. Costă 999.999. O iei?"
       ]
     },
     {
@@ -1043,7 +1043,7 @@
         "That is the Gorgeous Royal Ribbon on your {wearer}. There is nothing more I could possibly sell it."
       ],
       "text": [
-        "{wearer} poartă deja Gorgeous Royal Ribbon. Nu mai am nimic ce i-aș putea vinde."
+        "{wearer} poartă deja Panglica Regală Somptuoasă. Nu mai am nimic ce i-aș putea vinde."
       ]
     }
   ],
@@ -3491,7 +3491,7 @@
         "You've met all seven of us! That calls for something special. Let me give your {wearer} a ribbon for today."
       ],
       "text": [
-        "Ne-ai cunoscut pe toți șapte! Asta merită ceva special. Lasă-mă să-i dau lui {wearer} o fundă pentru azi."
+        "Ne-ai cunoscut pe toți șapte! Asta merită ceva special. Lasă-mă să-i dau lui {wearer} o panglică pentru azi."
       ]
     },
     {
@@ -3517,7 +3517,7 @@
         "One ribbon a day is all we give. Come and see whoever's day it is tomorrow!"
       ],
       "text": [
-        "Dăm o singură fundă pe zi. Vino mâine la cine are ziua lui!"
+        "Dăm o singură panglică pe zi. Vino mâine la cine are ziua lui!"
       ]
     }
   ],

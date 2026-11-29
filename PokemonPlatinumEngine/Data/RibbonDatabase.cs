@@ -41,5 +41,9 @@ public static class RibbonDatabase
     /// <summary>A ribbon's place in the original's order; -1 for a name that is none.</summary>
     public static int Place(string id) => Places.GetValueOrDefault(id, -1);
 
+    /// <summary>A ribbon's English name, which the data and the rules go by; what is drawn or said is <see cref="ShownName"/>.</summary>
     public static string Name(string id) => Get(id)?.Name ?? id;
+
+    /// <summary>A ribbon's name as it is shown, in the language the options chose.</summary>
+    public static string ShownName(string id) => LocalNames.Ribbon(Name(id));
 }

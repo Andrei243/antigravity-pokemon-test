@@ -1,5 +1,7 @@
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.Data;
+using PokemonPlatinumEngine.Models;
+using PokemonPlatinumEngine.Models.SuperContests;
 using PokemonPlatinumEngine.Models.Underground;
 using PokemonPlatinumEngine.UI;
 using PokemonPlatinumEngine.UI.Kit;
@@ -28,6 +30,8 @@ public class RomanianLastNamesTests
             .Concat(Enum.GetValues<SphereKind>().Where(k => k != SphereKind.None).Select(UndergroundDatabase.SphereName)));
         // "-" is the original's dummy good, which nobody can have
         yield return ("goods", Enumerable.Range(1, UndergroundDatabase.GoodCount).Select(UndergroundDatabase.GoodName).Where(n => n != "-"));
+        // The Sinnoh and Hoenn contests share some of the ribbons' names
+        yield return ("ribbons", RibbonDatabase.All.Select(r => r.Name).Distinct());
     }
 
     [Fact]
@@ -83,6 +87,22 @@ public class RomanianLastNamesTests
             // The base's decorating screen is handed the shown name, and the word its piece is lettered with
             var kind = SecretBaseRules.Decorating(new UndergroundState { Base = new SavedBase() }).KindOf(table);
             Assert.Equal(("Masă simplă", "Masă"), (kind.Name, kind.Word));
+        }
+        finally { Text.Use(Text.English); }
+    }
+
+    [Fact]
+    public void ARibbonIsShownInRomanianAndKeptByItsConstant()
+    {
+        Assert.Equal("Effort Ribbon", RibbonDatabase.ShownName(RibbonRules.Effort));
+        try
+        {
+            Text.Use(Romanian);
+            Assert.Equal("Panglica Efortului", RibbonDatabase.ShownName(RibbonRules.Effort));
+            Assert.Equal("Effort Ribbon", RibbonDatabase.Name(RibbonRules.Effort));
+            Assert.Equal("Panglica Durității (Maestru)", LocalNames.Ribbon(ContestRules.RibbonName(ContestStat.Tough, ContestRank.Master)));
+            // The ribbons' page draws the name at 40 beside the icon, in a box 1104 wide less 208
+            Assert.All(RibbonDatabase.All, r => Assert.True(TextMetrics.Measure(RibbonDatabase.ShownName(r.Id), 40, UiWeight.Black) <= 896f, r.Id));
         }
         finally { Text.Use(Text.English); }
     }

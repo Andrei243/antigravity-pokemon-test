@@ -208,7 +208,7 @@ internal static partial class ModernUi
         {
             var chosen = ribbons[cursor];
             RibbonIcon(new Vector2(box.X + 86, box.Y + box.Height / 2f), 52, chosen);
-            UiFonts.Draw(chosen.Name, box.X + 172, box.Y + 26, 40, Ink, UiWeight.Black);
+            UiFonts.Draw(RibbonDatabase.ShownName(chosen.Id), box.X + 172, box.Y + 26, 40, Ink, UiWeight.Black);
             DrawWrapped(RibbonRules.Describe(chosen.Id), box.X + 172, box.Y + 80, box.Width - 172 - 36, 28, Muted, 36, UiWeight.ExtraBold);
         }
         else
