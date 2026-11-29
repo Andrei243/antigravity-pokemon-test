@@ -15,13 +15,13 @@
   "escapeRope": false,
   "fly": false,
   "warps": [
-    { "x": 48, "z": 73, "to": "za_building", "toWarp": 0 }
+    { "x": 80, "z": 105, "to": "za_building", "toWarp": 0 }
   ],
   "objects": [
-    { "id": "gardener", "looks": "gentleman", "movement": "look_east", "x": 30, "z": 76, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" }
+    { "id": "gardener", "looks": "gentleman", "movement": "look_east", "x": 66, "z": 114, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" }
   ],
   "signs": [
-    { "x": 25, "z": 80, "type": 0, "script": "VertSign" }
+    { "x": 57, "z": 112, "type": 0, "script": "VertSign" }
   ],
   "triggers": []
 }

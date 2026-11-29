@@ -10,7 +10,7 @@
   // The blocks are drawn into the tiles, each found at its door (WorldMapBuilder.BuildingsAtDoors), as Kalos's are
   "buildingsAtDoors": true,
   "maps": [
-    // The city, five chunks by five, with woods round its closed outer ring: the overworld
+    // The city, seven chunks by seven, with a chunk of woods round its closed outer ring: the overworld
     { "name": "LumioseZA", "matrix": 0, "trees": "Round" }
   ],
   // Centrico Plaza round the tower in the middle, and the four districts round it

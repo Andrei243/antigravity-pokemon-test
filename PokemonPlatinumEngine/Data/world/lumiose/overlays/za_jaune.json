@@ -6,6 +6,11 @@
   "trees": "Round",
   "architecture": "LumioseRebuilt",
   "locked": [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ],
+  // Z2's tower, fountains, lamps and benches, moved with the city
+  "props": [
+    { "type": "Fountain", "x": 106, "y": 60, "width": 3, "depth": 3 },
+    { "type": "Fountain", "x": 139, "y": 73, "width": 3, "depth": 3 }
+  ],
   "people": {
     "painter": { "name": "Painter", "npcType": "Lady", "dialog": ["I paint the old boulevards before the builders reach them. Some streets I've painted three times over."] },
     "boy": { "name": "Boy", "npcType": "Youngster", "dialog": ["A Pidgey nested in the lamp outside my window! The whole street comes out to see it in the mornings."] }

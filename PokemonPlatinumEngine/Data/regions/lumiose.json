@@ -51,7 +51,7 @@
   },
   // The place a white-out goes back to: the city's Pokémon Center by the south square, beside Hotel Z
   "spawns": [
-    { "id": 1, "area": "za_bleu", "x": 65, "y": 124, "room": "LumioseZA_PokemonCenter" }
+    { "id": 1, "area": "za_bleu", "x": 97, "y": 156, "room": "LumioseZA_PokemonCenter" }
   ],
   // Plan 18 · W4: the levels a team that crossed from Kalos meets the era's at (ours: a side era off Kalos climbs from
   // Diantha's 205 as Hisui does from Cynthia's, its own levels reaching about 70 at their end), until the user rules

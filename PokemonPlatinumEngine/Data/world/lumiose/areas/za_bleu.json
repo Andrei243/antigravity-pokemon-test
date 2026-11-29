@@ -15,30 +15,30 @@
   "escapeRope": false,
   "fly": false,
   "warps": [
-    { "x": 28, "z": 93, "to": "za_building", "toWarp": 0 },
-    { "x": 37, "z": 93, "to": "za_building", "toWarp": 0 },
-    { "x": 58, "z": 93, "to": "za_building", "toWarp": 0 },
-    { "x": 114, "z": 93, "to": "za_building", "toWarp": 0 },
-    { "x": 123, "z": 93, "to": "za_building", "toWarp": 0 },
-    { "x": 37, "z": 103, "to": "za_building", "toWarp": 0 },
-    { "x": 46, "z": 103, "to": "za_building", "toWarp": 0 },
-    { "x": 68, "z": 103, "to": "za_building", "toWarp": 0 },
-    { "x": 84, "z": 103, "to": "za_building", "toWarp": 0 },
-    { "x": 47, "z": 113, "to": "za_building", "toWarp": 0 },
-    { "x": 56, "z": 113, "to": "za_building", "toWarp": 0 },
-    { "x": 96, "z": 113, "to": "za_building", "toWarp": 0 },
-    { "x": 56, "z": 123, "to": "LumioseZA_HotelZ", "toWarp": 0 },
-    { "x": 65, "z": 123, "to": "LumioseZA_PokemonCenter", "toWarp": 0 },
-    { "x": 86, "z": 123, "to": "za_building", "toWarp": 0 },
-    { "x": 95, "z": 123, "to": "za_building", "toWarp": 0 }
+    { "x": 60, "z": 125, "to": "za_building", "toWarp": 0 },
+    { "x": 69, "z": 125, "to": "za_building", "toWarp": 0 },
+    { "x": 90, "z": 125, "to": "za_building", "toWarp": 0 },
+    { "x": 146, "z": 125, "to": "za_building", "toWarp": 0 },
+    { "x": 155, "z": 125, "to": "za_building", "toWarp": 0 },
+    { "x": 69, "z": 135, "to": "za_building", "toWarp": 0 },
+    { "x": 78, "z": 135, "to": "za_building", "toWarp": 0 },
+    { "x": 100, "z": 135, "to": "za_building", "toWarp": 0 },
+    { "x": 116, "z": 135, "to": "za_building", "toWarp": 0 },
+    { "x": 79, "z": 145, "to": "za_building", "toWarp": 0 },
+    { "x": 88, "z": 145, "to": "za_building", "toWarp": 0 },
+    { "x": 128, "z": 145, "to": "za_building", "toWarp": 0 },
+    { "x": 88, "z": 155, "to": "LumioseZA_HotelZ", "toWarp": 0 },
+    { "x": 97, "z": 155, "to": "LumioseZA_PokemonCenter", "toWarp": 0 },
+    { "x": 118, "z": 155, "to": "za_building", "toWarp": 0 },
+    { "x": 127, "z": 155, "to": "za_building", "toWarp": 0 }
   ],
   "objects": [
-    { "id": "porter", "looks": "gentleman", "movement": "look_south", "x": 60, "z": 126, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
-    { "id": "guide", "looks": "lady", "movement": "wander_around", "x": 90, "z": 118, "facing": 1, "rangeX": 2, "rangeZ": 1, "script": "" }
+    { "id": "porter", "looks": "gentleman", "movement": "look_south", "x": 92, "z": 158, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "guide", "looks": "lady", "movement": "wander_around", "x": 122, "z": 150, "facing": 1, "rangeX": 2, "rangeZ": 1, "script": "" }
   ],
   "signs": [
-    { "x": 104, "z": 113, "type": 0, "script": "BleuSign" },
-    { "x": 71, "z": 126, "type": 0, "script": "CitySign" }
+    { "x": 136, "z": 145, "type": 0, "script": "BleuSign" },
+    { "x": 103, "z": 158, "type": 0, "script": "CitySign" }
   ],
   "triggers": []
 }

@@ -145,8 +145,8 @@ public class LumioseTests
             Assert.Equal(spawn.Room, City.GetWarpAt(spawn.X, spawn.Y - 1)?.TargetMap);
         }
         // Hotel Z's door is on the south square, beside the Pokémon Center
-        Assert.Equal("za_bleu", City.AreaAt(56, 124)?.Key);
-        Assert.Equal("LumioseZA_HotelZ", City.GetWarpAt(56, 123)?.TargetMap);
+        Assert.Equal("za_bleu", City.AreaAt(88, 156)?.Key);
+        Assert.Equal("LumioseZA_HotelZ", City.GetWarpAt(88, 155)?.TargetMap);
     }
 
     [Fact]
@@ -159,12 +159,12 @@ public class LumioseTests
             Assert.True(walked.Keys.Any(m => m.Name == room), $"{room} is never reached");
         // Round the ring both ways: the outer boulevard's four sides are walked, north, south, west and east of the tower
         var city = walked.Single(p => p.Key.Name == "LumioseZA").Value;
-        Assert.Contains(city, t => t.Y < 30);
-        Assert.Contains(city, t => t.Y > 120);
-        Assert.Contains(city, t => t.X < 25);
-        Assert.Contains(city, t => t.X > 125);
+        Assert.Contains(city, t => t.Y < 62);
+        Assert.Contains(city, t => t.Y > 152);
+        Assert.Contains(city, t => t.X < 57);
+        Assert.Contains(city, t => t.X > 157);
         // and nothing outside the city's closed outer ring
-        Assert.DoesNotContain(city, t => t.X < 16 || t.X > 135 || t.Y < 20 || t.Y > 131);
+        Assert.DoesNotContain(city, t => t.X < 48 || t.X > 167 || t.Y < 52 || t.Y > 163);
     }
 
     [Fact]

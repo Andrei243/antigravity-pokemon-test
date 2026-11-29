@@ -6,6 +6,14 @@
   "trees": "Round",
   "architecture": "LumioseRebuilt",
   "locked": [ 0, 1 ],
+  // Z2's tower, fountains, lamps and benches, moved with the city
+  "props": [
+    { "type": "PrismTower", "x": 106, "y": 106, "width": 4, "depth": 4 },
+    { "type": "LampPost", "x": 100, "y": 100, "width": 1, "depth": 1 },
+    { "type": "LampPost", "x": 115, "y": 100, "width": 1, "depth": 1 },
+    { "type": "LampPost", "x": 100, "y": 115, "width": 1, "depth": 1 },
+    { "type": "LampPost", "x": 115, "y": 115, "width": 1, "depth": 1 }
+  ],
   "people": {
     "busker": { "name": "Guitarist", "npcType": "Guitarist", "dialog": ["Ever since the scaffolding went up round the tower, the whole plaza rings with hammers. I just play louder."] },
     "planner": { "name": "City Planner", "npcType": "Gentleman", "dialog": ["The redevelopment plan has room for everyone, people and Pokémon alike. Or so the brochure says."] }

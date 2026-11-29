@@ -6,6 +6,10 @@
   "trees": "Round",
   "architecture": "LumioseRebuilt",
   "locked": [ 0 ],
+  // Z2's tower, fountains, lamps and benches, moved with the city
+  "props": [
+    { "type": "Fountain", "x": 60, "y": 106, "width": 3, "depth": 3 }
+  ],
   "people": {
     "gardener": { "name": "Gardener", "npcType": "Gentleman", "dialog": ["The trees of the west boulevards are older than any building on them. The builders have orders to go round them."] }
   },

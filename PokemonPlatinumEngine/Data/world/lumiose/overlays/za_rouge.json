@@ -6,6 +6,10 @@
   "trees": "Round",
   "architecture": "LumioseRebuilt",
   "locked": [ 0 ],
+  // Z2's tower, fountains, lamps and benches, moved with the city
+  "props": [
+    { "type": "Fountain", "x": 152, "y": 106, "width": 3, "depth": 3 }
+  ],
   "people": {
     "watcher": { "name": "Lass", "npcType": "Lass", "dialog": ["At night the fences of the Wild Zones glow, and you can hear Pokémon calling behind them."] }
   },
