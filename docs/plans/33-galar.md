@@ -280,3 +280,15 @@ One session beside agents of other plans. The rulings' "Route 10, the Wild Area'
 - **Tests**: `GalarTests` (the areas, the walk by the train to Route 10 and Wyndon with the snowfield never come to, a save made in Wyndon before the move), `GalarWildAreaTests` (fifteen parts, their columns), `GalarSpeciesTests`, `SaveCorpusTests` (saves.txt tells an open place in a game region and the place moved), `PlaythroughGalarTests` (the whole game, Route 10 walked).
 - **Owed still**: the gathering's Galar bay; GL1's shots (`ga00` to `ga5*`, the eight rooms, the story's `gas*`), GL2's rustle shot and GL3's raid shots, and `profile`'s busiest Galar scene; the three badges won in the harness; Sword's switch puzzle and Kabu's points as grid puzzles; Sword's hotel scene in Circhester; the Cup's bracket drawn; Wyndon's, the Cup's, the Darkest Day's and Eternatus's songs wired (`galar/wyndon.mml` and `galar/darkest_day.mml` are written and unheard by the user; the Cup's and Eternatus's are unwritten); the voices of the new cast designed by ear; the status line; the bike's boost gauge, Rotom's upgrades and voice; Axew's Eye and the lakes' halves as parts of their own; the Galar Pokédex's species still owed (`GalarSpeciesTests.Owed`); Circhester's walls painted in snow.
 
+## Wave 121's shots pass (2026-11-29)
+
+The faults wave 120's passes saw and left, shot again.
+
+- **The Stone Arch** was only the harness's view: its marker faces along the lintel. `ga63_stone_arch` is now shot across it from the south, where it reads as an arch.
+- **Water edges**: the Giant's Mirror's dish has an uneven outline and its sheet is laid wider than the dish, so its edge is the dish's shore; the Hero's Bath's water likewise reaches its dish's shore (its polygon was the dish's own, so the water stopped short of the shore in a straight cut); Bridge Field's bank is bowed in over the stream, so the water ends in a curve.
+- **Route 10's snow** no longer stands up the walls as a band: a terrain paint may say `level`, holding it to what is walkable, and the route's low snow does. Galar rebaked (`--check` the same to the byte).
+- **The bay's edge** (`gb06`) is left as it is: a section across the east shore puts the waterline near x 18 and the walker's stop at x 16.5, about a metre and a half in. The 5.5 m of the earlier note was measured from water.json's polygon, which runs on under the shore. A walker without the grant wades to `OpenBody.SwimDepth` (1.1 m, to the chest) in any deep water of any open region; whether they should stop shallower is a rule of its own, for the user.
+- **Shots in water** were the harness's: a middle of an area, or a stand before a landmark, that lies under water now moves to the nearest dry walkable ground.
+- Still owed: GL1's shots (`ga00` to `ga5*`, `gas*`), GL2's rustle and GL3's raid shots (skipped this wave).
+
+- **The Mirror's band**: the lighter blue strip along its near shore is in the new shot too, along a curved shore now; its straight upper edge reads as where the water's mirrored picture begins (`gb06` shows such a band, with the far wall's gap in it). Seen and left; not checked from a second angle.

@@ -11,5 +11,13 @@
   "architecture": "Hisuian",
   "wildVisible": true,
   "fieldCatch": true,
-  "alphas": { "land": [ ["Ponyta", 14, 16], ["Geodude", 14, 16] ], "fromStart": true }
+  "alphas": { "land": [ ["Ponyta", 14, 16], ["Geodude", 14, 16] ], "fromStart": true },
+  // What marks the Grandtree Arena (obsidian_grandtree), on the Fieldlands' own tiles round it: the great tree it is
+  // named for, in the forest's edge north of Kleavor, and the two roped posts of its mouth either side of the warden
+  // (style guide, "Props", "The Grandtree" and "Arena post")
+  "props": [
+    { "type": "GrandTree", "x": 15, "y": 2, "width": 7, "depth": 2 },
+    { "type": "ArenaPost", "x": 15, "y": 11 },
+    { "type": "ArenaPost", "x": 21, "y": 11 }
+  ]
 }

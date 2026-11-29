@@ -242,7 +242,7 @@ public sealed class TerrainWorld
         // Under the land's own surface by more than a step: inside a carve (a tunnel, a cavern, a cutting)
         if (p.Y < Height(p.X, p.Z) - 0.8) return walkable ? Cover.CaveFloor : (n.Y < -0.2 ? Cover.RockDark : Cover.Rock);
         foreach (var paint in Paint)
-            if (paint.Holds(p)) return paint.Cover;
+            if (paint.Holds(p, walkable)) return paint.Cover;
         if (!walkable) return n.Y < 0.45 ? Cover.RockDark : Cover.Rock;
         foreach (var road in Roads)
             if (road.DistanceXZ(p.X, p.Z) < road.HalfWidth) return Cover.Path;

@@ -103,13 +103,14 @@ partial class Harness
         double dx = mx - tx, dz = mz - tz, len = Math.Sqrt(dx * dx + dz * dz);
         if (len < 0.001) { dx = 0; dz = 1; len = 1; }
         double x = tx + dx / len * back, z = tz + dz / len * back;
-        var at = OnLabGround(galar, x, z, 90, 0);
+        if (DryGroundNear(galar, x, z, 90, 0) is not { } at) { Console.WriteLine($"!! {shot}: no dry ground near ({x:0}, {z:0})"); return; }
+        (x, z) = (at.X / 1000.0, at.Z / 1000.0);
         double yaw = Math.Atan2(tx - x, tz - z) * 180 / Math.PI;
         PutInLab(galar, at, yaw, yaw);
         game.LocationSign.Hide();
         Frames(40);
         Shot(shot);
-        Console.WriteLine($"  {shot}: {back} m from ({tx}, {tz}) by {marker}, {galar.AreaAt(at)?.Key ?? "no area"}");
+        Console.WriteLine($"  {shot}: {back} m from ({tx}, {tz}) by {marker}, stood at {at} (water {galar.Ground.WaterAt(at.X / 1000.0, at.Z / 1000.0)}), {galar.AreaAt(at)?.Key ?? "no area"}");
     }
 
     void ShootAt(PokemonPlatinumEngine.OpenWorld.OpenMap galar, string shot, string marker)

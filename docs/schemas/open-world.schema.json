@@ -241,6 +241,9 @@
                 },
                 "maxY": {
                   "type": "number"
+                },
+                "level": {
+                  "type": "boolean"
                 }
               },
               "required": [

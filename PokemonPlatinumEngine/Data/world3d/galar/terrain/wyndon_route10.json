@@ -23,8 +23,9 @@
     // The station's platform is swept stone; the rocks at the bend are bare
     { "cover": "Rock", "polygon": [[118, -1566], [152, -1566], [152, -1546], [118, -1546]] },
     { "cover": "Rock", "at": [-140, -1590], "radius": 3, "minY": 27.2 },
-    // Snow on what lies level, the way and its drifts, the snowfield's top and the mass's; the walls between keep their rock
-    { "cover": "Snow", "polygon": [[-160, -1632], [160, -1632], [160, -1536], [-160, -1536]], "maxY": 28.4 },
+    // Snow on what lies level, the way and its drifts, the snowfield's top and the mass's; the walls between keep their
+    // rock to their feet (level: only what is walkable takes it, or it stands up every wall to 28.4 m as a flat band)
+    { "cover": "Snow", "polygon": [[-160, -1632], [160, -1632], [160, -1536], [-160, -1536]], "maxY": 28.4, "level": true },
     { "cover": "Snow", "polygon": [[-118, -1572], [160, -1572], [160, -1630], [-60, -1630], [-60, -1596], [-118, -1596]], "minY": 33.6, "maxY": 34.4 },
     { "cover": "Snow", "polygon": [[-160, -1632], [160, -1632], [160, -1536], [-160, -1536]], "minY": 39.6 }
   ]

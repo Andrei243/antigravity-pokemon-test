@@ -101,6 +101,12 @@ internal static partial class Landmarks
                 kit.Sprite(kit.Face("crates", 44, 40, PaintCrates), w / 2f, d / 2f + 8);
                 return true;
             // Hisui's base camps (plan 23 · Z18): a tent seen from its door, and the fire the camp keeper rests the team by
+            case PropType.GrandTree:
+                kit.Sprite(kit.Face("hisui.grandtree", GrandTreeWidth, GrandTreeHeight, PaintGrandTree), w / 2f, d - 4);
+                return true;
+            case PropType.ArenaPost:
+                kit.Sprite(kit.Face("hisui.arenapost", ArenaPostWidth, ArenaPostHeight, PaintArenaPost), w / 2f, d / 2f + 8);
+                return true;
             case PropType.CampTent:
                 kit.Sprite(kit.Face("hisui.tent", TentWidth, TentHeight, PaintCampTent), w / 2f, d - 12);
                 return true;

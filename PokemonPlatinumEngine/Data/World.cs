@@ -3322,6 +3322,11 @@ public static class WorldMapBuilder
         foreach (var prop in overlay?.Props ?? new())
         {
             var placed = map.AddProp(prop.Type, prop.X, prop.Y, prop.Width, prop.Depth);
+            // The Grandtree stands in a notch of its own in the forest's edge: no pine grows through its trunk
+            if (placed.Type == PropType.GrandTree)
+                for (int ty = placed.Y; ty < placed.Y + placed.Depth; ty++)
+                    for (int tx = placed.X; tx < placed.X + placed.Width; tx++)
+                        if (map.InBounds(tx, ty)) map.SetGroundTile(tx, ty, TileType.Grass, isSolid: true);
             // Whoever never leaves a thing the overlay lays down (the attendant inside a booth of the Battle Frontier,
             // plan 01 · M10, part b) keeps their tile, as someone inside a model of the world does: they are what is in
             // the way there
