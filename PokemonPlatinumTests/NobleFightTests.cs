@@ -131,6 +131,27 @@ public class NobleFightTests
     }
 
     [Fact]
+    public void TheStunnedNoblesStarsStandOverItsHeadAsItsSpriteIsStretched()
+    {
+        var fight = Kleavor(11);
+        var at = new Vector2(18, 10);
+        for (int i = 0; i < 30 * 600 && fight.Phase != NoblePhase.Stunned && fight.End == NobleEnd.None; i++)
+        {
+            at = NobleFight.Dodge(fight, at);
+            fight.Step(Frame, NobleFight.Autopilot(fight, at));
+        }
+        Assert.Equal(NoblePhase.Stunned, fight.Phase);
+        // Upright things in the field are stretched against the steep camera: the stars' height is stretched with the sprite's
+        var flat = new System.Collections.Generic.List<PokemonPlatinumEngine.Graphics.LifeQuad>();
+        var upright = new System.Collections.Generic.List<PokemonPlatinumEngine.Graphics.LifeQuad>();
+        var life = new PokemonPlatinumEngine.Graphics.FieldLife { Noble = fight };
+        life.NobleQuads((_, _) => 1f, flat, upright, 2f);
+        var stars = upright.FindAll(q => q.Cell == PokemonPlatinumEngine.Graphics.FieldLife.Star);
+        Assert.Equal(3, stars.Count);
+        Assert.All(stars, s => Assert.Equal(1f + PokemonPlatinumEngine.Graphics.FieldLife.NobleStarsOver * 2f, s.At.Y, 3));
+    }
+
+    [Fact]
     public void TheRankIsTheHisuiPokedexsResearchPointsAgainstItsThresholds()
     {
         Assert.Equal(1, HisuiRank.RankFor(0));

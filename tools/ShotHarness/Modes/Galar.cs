@@ -79,6 +79,9 @@ partial class Harness
             ("ga91_circhester_stadium_front", "heros_bath", 104, -1510, 50),
             ("ga92_spikemuth_stage", "spikemuth_gate", -134, -1421, 22),
             ("ga83h_route_10_station_front", "route10_station", 143, -1556, 26),
+            ("ga84b_wyndon_station_front", "wyndon_station", -129, -1654, 22),
+            // The avenue's south side, from the north side of the street
+            ("ga84c_wyndon_avenue_shops", "wyndon_stadium_door", -8, -1652, 22),
             ("ga93_wyndon_stadium_front", "wyndon_stadium_door", 0, -1705, 40),
             ("ga94_rose_tower_front", "rose_tower_back", 96, -1706, 58),
         })

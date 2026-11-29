@@ -138,7 +138,7 @@ internal static partial class BuildingModels
             if (bays[i] == BuildingArt.BayKind.Door)
             {
                 bool portal = s.Portal > 0 && s.Pitched && !porch && !s.SlidingDoor;
-                if (portal) Portal(kit, b, s, id, cx, zF);
+                if (portal) Portal(kit, b, s, id, cx, zF, allSides);
                 // (A great tree's door is cut into its trunk, which stands proud of the wall)
                 float doorZ = zF + (portal ? BuildingArt.PortalDepth : 0) + (tree ? TrunkProud : 0);
                 float stepHalf = s.SlidingDoor ? 28 : s.GlassDoor ? 21 : portal ? 23 : 14;
@@ -690,13 +690,15 @@ internal static partial class BuildingModels
     // ------------------------------------------------------------------ parts
 
     /// <summary>The entrance block: taller than the eave, standing proud of the wall, with the sign over the door.</summary>
-    private static void Portal(KitBuilder kit, BuildingInfo b, BuildingStyle s, string id, float cx, int zF)
+    private static void Portal(KitBuilder kit, BuildingInfo b, BuildingStyle s, string id, float cx, int zF, bool allSides = false)
     {
         int w = s.Portal, d = BuildingArt.PortalDepth + 4, h = BuildingArt.PortalHeightOf(s);
         var front = kit.Face(id + ".portal", w, h, c => BuildingArt.PaintPortal(c, b, s));
         var side = kit.Face(id + ".portal.side", d, h, c => BuildingArt.PaintPortalSide(c, s));
         var top = kit.Face(id + ".portal.top", w, d, c => BuildingArt.PaintPortalTop(c, s));
-        kit.Box(cx - w / 2f, cx + w / 2f, zF - 4, zF + BuildingArt.PortalDepth, 0, h, top, front, side, side);
+        // Seen from every side (the open world's), it has a back too: without one the sign showed from behind, mirrored
+        Art? back = allSides ? kit.Face(id + ".portal.back", w, h, c => BuildingArt.PaintPortalSide(c, s)) : null;
+        kit.Box(cx - w / 2f, cx + w / 2f, zF - 4, zF + BuildingArt.PortalDepth, 0, h, top, front, side, side, back);
     }
 
     /// <summary>A stone chimney, 12 texels square, rising from the south slope to above the ridge.</summary>

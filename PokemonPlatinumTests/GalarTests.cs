@@ -19,6 +19,23 @@ public class GalarTests
 
     // The open map read afresh for this class alone, and the rooms as fresh copies
     private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single());
+
+    /// <summary>A door that stands against a building is drawn in that building's front, never in a wall the kit leaves blank.</summary>
+    [Fact]
+    public void EveryDoorAgainstABuildingIsInItsFront()
+    {
+        var map = Open.Value;
+        var blind = new List<string>();
+        foreach (var door in map.Doors)
+        {
+            float x = (door.Shape.Min.X + door.Shape.Max.X) / 2f / OpenPos.PerMetre, z = (door.Shape.Min.Z + door.Shape.Max.Z) / 2f / OpenPos.PerMetre;
+            var against = map.Buildings.Where(b => x >= b.Box.Min.X / (float)OpenPos.PerMetre - 1.5f && x <= b.Box.Max.X / (float)OpenPos.PerMetre + 1.5f
+                && z >= b.Box.Min.Z / (float)OpenPos.PerMetre - 1.5f && z <= b.Box.Max.Z / (float)OpenPos.PerMetre + 1.5f).ToList();
+            if (against.Count > 0 && against.All(b => PokemonPlatinumEngine.Graphics.OpenWorld.OpenBuildingKit.PlanOf(b, new[] { door }).DoorBay < 0))
+                blind.Add($"{door.Name} ({string.Join(", ", against.Select(b => $"{b.Sign ?? b.Kind.ToString()} faces {b.Faces}"))})");
+        }
+        Assert.True(blind.Count == 0, "doors in blank walls: " + string.Join("; ", blind));
+    }
     private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
     // The walk of the region from its start, through the rooms' ways out into the open map and its doors back in
