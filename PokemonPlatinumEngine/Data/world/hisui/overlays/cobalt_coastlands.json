@@ -3,10 +3,9 @@
   // Mirelands, reached by the front gate's guards once the professor has told of it: meadows and tall grass in the west, a
   // tide pool, a long beach down the east side and the open sea beyond, and Firespit Island off the north-east shore. Its
   // wild Pokémon stand in sight on any open ground (wildVisible), a ball may be thrown at one from the field (fieldCatch),
-  // and its alphas walk from the first day (alphas.fromStart). Its song is the Fieldlands' until a song of its own is
-  // written (owed)
+  // and its alphas walk from the first day (alphas.fromStart). Its song is its own (plan 23 · Z20, second part)
   "area": "cobalt_coastlands",
-  "bgmTrack": "hisui/obsidian_fieldlands",
+  "bgmTrack": "hisui/cobalt_coastlands",
   "trees": "Pine",
   "architecture": "Hisuian",
   "wildVisible": true,

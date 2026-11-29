@@ -26,7 +26,7 @@ public class HisuiTests
     private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
     private static Map MapNamed(string name) => BuiltMaps.Value.TryGetValue(name, out var map) ? map : Rooms.Value(name);
 
-    private static readonly string[] Areas = { "jubilife_village", "prelude_beach", "obsidian_fieldlands", "obsidian_base_camp", "crimson_mirelands", "crimson_base_camp", "obsidian_grandtree" };
+    private static readonly string[] Areas = { "jubilife_village", "prelude_beach", "obsidian_fieldlands", "obsidian_base_camp", "crimson_mirelands", "crimson_base_camp", "obsidian_grandtree", "crimson_brava", "cobalt_coastlands", "cobalt_base_camp", "cobalt_firespit", "coronet_highlands", "coronet_base_camp", "coronet_plaza", "coronet_temple", "alabaster_icelands", "alabaster_base_camp", "alabaster_icepeak" };
 
     [Fact]
     public void HisuiIsASideRegionBuiltWithItsFileAStartAndMapsOfItsOwn()
@@ -373,7 +373,79 @@ public class HisuiTests
         Run(library, firespit, "cobalt_firespit", "Calmed");
         Assert.True(story.Has("FLAG_HISUI_ARCANINE_CALMED"));
         Assert.Equal(1, bag.GetQuantity(ItemDatabase.Get("Fire Stone")!));
+        Assert.Equal("hisuiHighlandsWord", Next());
+        // Plan 23 · Z20, second part: the word of the Coronet Highlands waits for rank 5; the gate sees the player there, the
+        // Highlands Camp's first arrival reaches it, and Electrode's warden lets the player try, calmed for a Leaf Stone
+        Run(library, professor, "obsidian_base_camp", "Laventon");
+        Assert.False(story.Has("FLAG_HISUI_HIGHLANDS_OPEN"));
+        professor.HisuiRank = 5;
+        Run(library, professor, "obsidian_base_camp", "Laventon");
+        Assert.True(story.Has("FLAG_HISUI_HIGHLANDS_OPEN"));
+        Assert.Equal("hisuiHighlands", Next());
+        var highlands = BuiltMaps.Value["CoronetHighlands"];
+        var gate4 = new HeadlessScriptHost(story, party, bag) { Map = Overworld, Region = RegionDatabase.Hisui, MapNamed = MapNamed };
+        gate4.Answers.Enqueue(3);
+        Run(library, gate4, "jubilife_village", "FrontGate");
+        Assert.Equal("CoronetHighlands", gate4.Map.Name);
+        Assert.Equal("coronet_base_camp", highlands.AreaAt(gate4.PlayerTile.X, gate4.PlayerTile.Y)?.Key);
+        Play("coronet_base_camp", "OnEnter", highlands);
+        Assert.True(story.Has("FLAG_HISUI_CAMP_CORONET"));
+        Assert.Equal("hisuiElectrode", Next());
+        Assert.Equal("coronet_plaza", highlands.AreaAt(17, 5)?.Key);
+        Assert.Contains(highlands.NPCs, n => n.Species == "Electrode-Hisui");
+        var plaza = new HeadlessScriptHost(story, party, bag) { Map = highlands, Region = RegionDatabase.Hisui };
+        plaza.Answers.Enqueue(0);
+        Run(library, plaza, "coronet_plaza", "Warden");
+        Assert.Equal(new[] { "Electrode-Hisui" }, plaza.NobleFights);
+        Run(library, plaza, "coronet_plaza", "Calmed");
+        Assert.True(story.Has("FLAG_HISUI_ELECTRODE_CALMED"));
+        Assert.Equal(1, bag.GetQuantity(ItemDatabase.Get("Leaf Stone")!));
+        Assert.Equal("hisuiIcelandsWord", Next());
+        // The Alabaster Icelands at rank 6, their camp, Avalugg calmed for a Razor Claw, and every warden between all five camps
+        professor.HisuiRank = 6;
+        Run(library, professor, "obsidian_base_camp", "Laventon");
+        Assert.True(story.Has("FLAG_HISUI_ICELANDS_OPEN"));
+        Assert.Equal("hisuiIcelands", Next());
+        var icelands = BuiltMaps.Value["AlabasterIcelands"];
+        var gate5 = new HeadlessScriptHost(story, party, bag) { Map = Overworld, Region = RegionDatabase.Hisui, MapNamed = MapNamed };
+        gate5.Answers.Enqueue(4);
+        Run(library, gate5, "jubilife_village", "FrontGate");
+        Assert.Equal("AlabasterIcelands", gate5.Map.Name);
+        Assert.Equal("alabaster_base_camp", icelands.AreaAt(gate5.PlayerTile.X, gate5.PlayerTile.Y)?.Key);
+        Play("alabaster_base_camp", "OnEnter", icelands);
+        Assert.True(story.Has("FLAG_HISUI_CAMP_ALABASTER"));
+        Assert.Equal("hisuiAvalugg", Next());
+        var camps = new HeadlessScriptHost(story, party, bag) { Map = icelands, Region = RegionDatabase.Hisui, MapNamed = MapNamed };
+        foreach (var (file, answer, to) in new[] { ("alabaster_base_camp", 4, "CoronetHighlands"), ("coronet_base_camp", 4, "AlabasterIcelands"),
+                     ("alabaster_base_camp", 1, "ObsidianFieldlands"), ("obsidian_base_camp", 4, "AlabasterIcelands"), ("alabaster_base_camp", 2, "CrimsonMirelands"),
+                     ("crimson_base_camp", 3, "CoronetHighlands"), ("coronet_base_camp", 3, "CobaltCoastlands"), ("cobalt_base_camp", 4, "AlabasterIcelands") })
+        {
+            camps.Answers.Enqueue(answer);
+            Run(library, camps, file, "Warden");
+            Assert.Equal(to, camps.Map.Name);
+        }
+        Assert.Equal("alabaster_icepeak", icelands.AreaAt(78, 5)?.Key);
+        Assert.Contains(icelands.NPCs, n => n.Species == "Avalugg-Hisui");
+        Assert.Contains(highlands.NPCs, n => n.Name == "Galaxy Guard");
+        var icepeak = new HeadlessScriptHost(story, party, bag) { Map = icelands, Region = RegionDatabase.Hisui };
+        icepeak.Answers.Enqueue(0);
+        Run(library, icepeak, "alabaster_icepeak", "Warden");
+        Assert.Equal(new[] { "Avalugg-Hisui" }, icepeak.NobleFights);
+        Run(library, icepeak, "alabaster_icepeak", "Calmed");
+        Assert.True(story.Has("FLAG_HISUI_AVALUGG_CALMED"));
+        Assert.Equal(1, bag.GetQuantity(ItemDatabase.Get("Razor Claw")!));
+        Assert.Equal("hisuiTemple", Next());
+        // The temple: the lord of the rift battled, the rift closed and Hisui's story ended
+        Assert.Equal("coronet_temple", highlands.AreaAt(47, 6)?.Key);
+        var temple = new HeadlessScriptHost(story, party, bag) { Map = highlands, Region = RegionDatabase.Hisui };
+        Run(library, temple, "coronet_temple", "Lord");
+        Assert.True(story.Has("FLAG_HISUI_TEMPLE_DONE"));
+        Assert.True(story.Has(Region.StoryCompleteFlag));
         Assert.Equal("hisuiExplore", Next());
+        // Afterwards Enamorus in the Brava Arena, met once
+        var enamorus = new HeadlessScriptHost(story, party, bag) { Map = mirelands, Region = RegionDatabase.Hisui };
+        Run(library, enamorus, "crimson_brava", "Enamorus");
+        Assert.True(story.Has("FLAG_HISUI_ENAMORUS_MET"));
     }
 
     [Fact]

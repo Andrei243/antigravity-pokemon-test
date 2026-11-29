@@ -1,0 +1,25 @@
+{
+  "key": "coronet_base_camp",
+  "index": 12,
+  "name": "Highlands Camp",
+  "matrix": 4,
+  "kind": "Outdoors",
+  "sign": "Town",
+  "weather": "Clear",
+  "camera": "",
+  "battleBackground": "",
+  "dayMusic": "CORONET_HIGHLANDS",
+  "nightMusic": "CORONET_HIGHLANDS",
+  "bike": false,
+  "running": true,
+  "escapeRope": false,
+  "fly": false,
+  "warps": [],
+  "objects": [
+    { "id": "warden", "looks": "galaxy_member", "movement": "look_east", "x": 46, "z": 89, "facing": 3, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "keeper", "looks": "galaxy_member", "movement": "look_west", "x": 55, "z": 86, "facing": 2, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "scout", "looks": "galaxy_member", "movement": "look_south", "x": 50, "z": 80, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" }
+  ],
+  "signs": [],
+  "triggers": []
+}

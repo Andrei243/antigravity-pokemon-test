@@ -1,0 +1,24 @@
+{
+  "key": "coronet_temple",
+  "index": 14,
+  "name": "Temple of Sinnoh",
+  "matrix": 4,
+  "kind": "Outdoors",
+  "sign": "Route",
+  "weather": "Clear",
+  "camera": "",
+  "battleBackground": "",
+  "dayMusic": "CORONET_HIGHLANDS",
+  "nightMusic": "CORONET_HIGHLANDS",
+  "bike": false,
+  "running": true,
+  "escapeRope": false,
+  "fly": false,
+  "warps": [],
+  "objects": [
+    { "id": "lord", "looks": "dialga", "movement": "look_south", "x": 47, "z": 6, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "laventon", "looks": "laventon", "movement": "look_north", "x": 44, "z": 11, "facing": 0, "rangeX": 0, "rangeZ": 0, "script": "" }
+  ],
+  "signs": [],
+  "triggers": []
+}

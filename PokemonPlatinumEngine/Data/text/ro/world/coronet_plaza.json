@@ -1,0 +1,25 @@
+{
+  "people": {
+    "electrode": {
+      "name": {
+        "en": [
+          "Electrode"
+        ],
+        "text": [
+          "Electrode"
+        ]
+      }
+    },
+    "warden": {
+      "name": {
+        "en": [
+          "Warden Corvin"
+        ],
+        "text": [
+          "Gardianul Corvin"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

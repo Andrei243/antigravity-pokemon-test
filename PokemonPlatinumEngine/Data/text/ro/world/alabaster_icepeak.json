@@ -1,0 +1,25 @@
+{
+  "people": {
+    "avalugg": {
+      "name": {
+        "en": [
+          "Avalugg"
+        ],
+        "text": [
+          "Avalugg"
+        ]
+      }
+    },
+    "warden": {
+      "name": {
+        "en": [
+          "Warden Sigrun"
+        ],
+        "text": [
+          "Gardiana Sigrun"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

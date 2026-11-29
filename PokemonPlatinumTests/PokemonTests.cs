@@ -252,7 +252,7 @@ public class PokemonTests
             // (and the delve's floor, laid from a run and left by its rules alone, plan 44 · SD8)
             && mapName != "DelveFloor"
             // (and Hisui's open areas, come to and left by the gate guards' and the camp warden's scripts, plan 23 · Z18)
-            && mapName != "ObsidianFieldlands" && mapName != "CrimsonMirelands" && mapName != "CobaltCoastlands"
+            && mapName != "ObsidianFieldlands" && mapName != "CrimsonMirelands" && mapName != "CobaltCoastlands" && mapName != "CoronetHighlands" && mapName != "AlabasterIcelands"
             // (and the Trainer Hill's floor, left by its stairs' scripts, plan 21, part l)
             && mapName != "TrainerHillFloor"
             // (and the Trainer Tower's floor, laid again on one map for every floor and left only by its stairs' and

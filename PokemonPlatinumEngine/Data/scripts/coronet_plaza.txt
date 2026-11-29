@@ -1,0 +1,58 @@
+# The Sacred Plaza in the Coronet Highlands, Hisui (plan 23 · Z20, second part). The lines are our own, on Legends:
+# Arceus's beat of the frenzied Noble as it is publicly described (docs/mechanics/rulings.md, "The Nobles"): no script of
+# the original is read. The Highlands Camp's scout tells of the Noble on the camp's first arrival (FLAG_HISUI_CAMP_CORONET,
+# coronet_base_camp.txt); the warden then lets the player try to calm it. The fight is the field's own
+# (Overworld/NobleFight.cs, begun by `noble`), its body standing as the Hisuian form, and its end runs Calmed or
+# DrivenBack here, which the engine starts. FLAG_HISUI_ELECTRODE_CALMED hides Electrode for good (its hiddenBy).
+#
+# The people: electrode (until calmed) and warden, always.
+
+
+# The Noble itself, in its frenzy
+script Electrode
+  cry own
+  say "Electrode spins on the paving, sparks crackling over its wooden shell. Its eyes blaze with a golden light!"
+  end
+
+
+# The warden: lets the player try once the Highlands Camp has been reached
+script Warden
+  speaker "Warden Corvin"
+  if flag FLAG_HISUI_ELECTRODE_CALMED goto After
+  if not flag FLAG_HISUI_CAMP_CORONET goto Away
+  say "Lord Electrode has rolled round this ring since the light split the sky. Anyone who comes near is blasted off their feet."
+  ask "Your scout says you've calmed three Nobles already. Will you try with ours?"
+  if no goto NotYet
+  say "Then take these balms. Throw them at it with {key:letsgo}, and get out of its way when it rolls: it turns faster than you'd think."
+  say "When it reels, send out a Pokémon to battle it, and its frenzy will ebb all the faster."
+  noble "Electrode-Hisui"
+  end
+label NotYet
+  say "There's no shame in waiting. Come back when you're ready."
+  end
+label Away
+  say "Stay out of the ring! Lord Electrode is in a fury."
+  end
+label After
+  say "Lord Electrode rests in the middle of the ring now, humming like a hive. The clans can come and go again."
+  end
+
+
+# Calmed: the fight's end, started by the engine
+script Calmed
+  cry "Electrode"
+  say "The golden light fades from Electrode's eyes. It rolls to a stop, and the sparks die away."
+  speaker "Warden Corvin"
+  say "It's calm... Lord Electrode is itself again! The whole mountain feels quieter."
+  say "This green stone was lying where it spun. The old folk say it makes a Voltorb of these parts grow up. Take it."
+  give "Leaf Stone"
+  setflag FLAG_HISUI_ELECTRODE_CALMED
+  objective hisuiIcelandsWord
+  end
+
+
+# Driven back, or out of balms: the fight's end, started by the engine
+script DrivenBack
+  speaker "Warden Corvin"
+  say "You took a nasty jolt! Rest a while, and come back to me when you want to try again."
+  end

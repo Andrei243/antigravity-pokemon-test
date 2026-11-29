@@ -1,0 +1,12 @@
+# The Coronet Highlands, Hisui (plan 23 · Z20, second part). The lines are our own: no script of the original is read.
+#
+# The people: guard, on the path below the Temple of Sinnoh's door until the Noble Avalugg is calmed (its hiddenBy,
+# FLAG_HISUI_AVALUGG_CALMED).
+
+
+# The temple's guard: no one goes in until every Noble has been calmed
+script TempleGuard
+  speaker "Galaxy Guard"
+  say "Beyond this door stands the Temple of Sinnoh, where the rift in the sky is rooted. Commander's orders: no one goes in."
+  say "Not while there's still a Noble in a frenzy out there, anyway. The last of them is up in the Alabaster Icelands, they say."
+  end

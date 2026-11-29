@@ -1,0 +1,138 @@
+{
+  "Avalugg": [
+    {
+      "en": [
+        "Avalugg stamps the snow flat, its body of ice groaning like a frozen lake. Its eyes glare with a golden light!"
+      ],
+      "text": [
+        "Avalugg bătătorește zăpada, cu trupul de gheață gemând ca un lac înghețat. Ochii îi strălucesc cu o lumină aurie!"
+      ]
+    }
+  ],
+  "Warden": [
+    {
+      "en": [
+        "Warden Sigrun"
+      ],
+      "text": [
+        "Gardiana Sigrun"
+      ]
+    },
+    {
+      "en": [
+        "Lord Avalugg has trampled this ring since the light split the sky. The ice cracks for a mile when it charges."
+      ],
+      "text": [
+        "Lordul Avalugg bătătorește cercul acesta de când lumina a despicat cerul. Gheața crapă pe o milă când se năpustește."
+      ]
+    },
+    {
+      "en": [
+        "Four Nobles calmed, they tell me. Will you try with the last?"
+      ],
+      "text": [
+        "Patru Nobili liniștiți, mi se spune. Încerci și cu ultimul?"
+      ]
+    },
+    {
+      "en": [
+        "Then take these balms. Throw them at it with {key:letsgo}, and keep clear when it charges: it's slow to start, but nothing stops it."
+      ],
+      "text": [
+        "Atunci ia balsamurile acestea. Aruncă-le spre el cu {key:letsgo} și ferește-te când se năpustește: pornește greu, dar nimic nu-l oprește."
+      ]
+    },
+    {
+      "en": [
+        "When it reels, send out a Pokémon to battle it, and its frenzy will ebb all the faster."
+      ],
+      "text": [
+        "Când se clatină, trimite un Pokémon să se lupte cu el, iar furia lui se va potoli și mai repede."
+      ]
+    },
+    {
+      "en": [
+        "Warm yourself first, then. Lord Avalugg isn't going anywhere."
+      ],
+      "text": [
+        "Atunci încălzește-te mai întâi. Lordul Avalugg nu pleacă nicăieri."
+      ]
+    },
+    {
+      "en": [
+        "Keep back from the ring! Lord Avalugg is in a fury."
+      ],
+      "text": [
+        "Stai departe de cerc! Lordul Avalugg e înfuriat."
+      ]
+    },
+    {
+      "en": [
+        "Lord Avalugg sleeps under the snow now, still as a hill. The north is at peace."
+      ],
+      "text": [
+        "Lordul Avalugg doarme acum sub zăpadă, nemișcat ca un deal. Nordul e în pace."
+      ]
+    }
+  ],
+  "Calmed": [
+    {
+      "en": [
+        "The golden light fades from Avalugg's eyes. It settles into the snow with a long, deep sigh."
+      ],
+      "text": [
+        "Lumina aurie se stinge din ochii lui Avalugg. Se lasă în zăpadă cu un oftat lung și adânc."
+      ]
+    },
+    {
+      "en": [
+        "Warden Sigrun"
+      ],
+      "text": [
+        "Gardiana Sigrun"
+      ]
+    },
+    {
+      "en": [
+        "It's calm... Lord Avalugg is itself again! Every Noble of Hisui at peace. I never thought I'd see the day."
+      ],
+      "text": [
+        "S-a liniștit... Lordul Avalugg și-a revenit! Toți Nobilii din Hisui în pace. N-am crezut că voi apuca ziua asta."
+      ]
+    },
+    {
+      "en": [
+        "This claw was frozen into the ice where it stamped. A Sneasel of the north that holds one by day grows strong, they say. Take it."
+      ],
+      "text": [
+        "Gheara aceasta era prinsă în gheață unde a călcat. Se spune că un Sneasel din nord care o ține ziua devine puternic. Ia-o."
+      ]
+    },
+    {
+      "en": [
+        "And go to the Temple of Sinnoh, at the top of the Highlands' path. The guard won't stand in your way any more."
+      ],
+      "text": [
+        "Și mergi la Temple of Sinnoh, în capătul drumului din Highlands. Paznicul nu-ți va mai sta în cale."
+      ]
+    }
+  ],
+  "DrivenBack": [
+    {
+      "en": [
+        "Warden Sigrun"
+      ],
+      "text": [
+        "Gardiana Sigrun"
+      ]
+    },
+    {
+      "en": [
+        "You're half buried in snow! Rest a while, and come back to me when you want to try again."
+      ],
+      "text": [
+        "Ești pe jumătate îngropat în zăpadă! Odihnește-te puțin și vino la mine când vrei să încerci din nou."
+      ]
+    }
+  ]
+}

@@ -33,6 +33,8 @@ script Scout
 # The camp's warden: back to the village, or across to another camp (the camps reached, a row each)
 script Warden
   speaker "Camp Warden"
+  if flag FLAG_HISUI_CAMP_ALABASTER goto Travel5
+  if flag FLAG_HISUI_CAMP_CORONET goto Travel4
   choose "Where to, Survey Corps?" "Jubilife Village" "The Fieldlands Camp" "The Mirelands Camp" "Stay here"
   if result == 3 goto Stay
   if result == 2 goto ToMirelands
@@ -53,6 +55,36 @@ label ToMirelands
   end
 label Stay
   say "The tide comes in fast here. Keep an eye on it."
+  end
+# Plan 23 · Z20, second part: once the Highlands Camp, and then the Icelands Camp, have been come to, a row for each
+label Travel4
+  choose "Where to, Survey Corps?" "Jubilife Village" "The Fieldlands Camp" "The Mirelands Camp" "The Highlands Camp" "Stay here"
+  if result == 4 goto Stay
+  if result == 3 goto ToHighlands
+  if result == 2 goto ToMirelands
+  if result == 1 goto ToFieldlands
+  goto ToVillage
+label Travel5
+  choose "Where to, Survey Corps?" "Jubilife Village" "The Fieldlands Camp" "The Mirelands Camp" "The Highlands Camp" "The Icelands Camp" "Stay here"
+  if result == 5 goto Stay
+  if result == 4 goto ToIcelands
+  if result == 3 goto ToHighlands
+  if result == 2 goto ToMirelands
+  if result == 1 goto ToFieldlands
+label ToVillage
+  fade out
+  warp "JubilifeVillage" 47 11 down
+  fade in
+  end
+label ToHighlands
+  fade out
+  warp "CoronetHighlands" 47 88 up
+  fade in
+  end
+label ToIcelands
+  fade out
+  warp "AlabasterIcelands" 47 88 up
+  fade in
   end
 
 

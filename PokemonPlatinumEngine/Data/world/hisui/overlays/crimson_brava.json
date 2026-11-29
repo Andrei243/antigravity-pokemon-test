@@ -10,6 +10,8 @@
   "architecture": "Hisuian",
   "people": {
     "lilligant": { "name": "Lilligant", "npcType": "Pokemon", "species": "Lilligant-Hisui", "script": "Lilligant", "still": true, "hiddenBy": "FLAG_HISUI_LILLIGANT_CALMED", "scale": 1.5 },
-    "warden": { "name": "Warden Mareth", "npcType": "warden", "script": "Warden", "still": true }
+    "warden": { "name": "Warden Mareth", "npcType": "warden", "script": "Warden", "still": true },
+    // Plan 23 · Z20, second part: once the rift has closed (HisuiHallOfFame), Enamorus comes to the flowers the frenzy left, until met
+    "enamorus": { "name": "Enamorus", "npcType": "Pokemon", "species": "Enamorus", "script": "Enamorus", "still": true, "shownBy": "HisuiHallOfFame", "hiddenBy": "FLAG_HISUI_ENAMORUS_MET" }
   }
 }

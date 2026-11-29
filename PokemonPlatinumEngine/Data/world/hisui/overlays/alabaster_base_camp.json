@@ -1,0 +1,24 @@
+{
+  // The Icelands Camp (plan 23 · Z20, second part): the Galaxy Team's fifth base camp, in the south of the Alabaster
+  // Icelands, fenced round as the other camps are, where the front gate's guards and the other camps' wardens put the
+  // player down and its own warden takes them back to the village or on to another camp (alabaster_base_camp.txt). The
+  // keeper rests the team by the fire and keeps the Pokémon it can't carry; a scout of the Survey Corps tells of the Icepeak
+  // Arena and its Noble. No wild Pokémon stand inside the fence
+  "area": "alabaster_base_camp",
+  "bgmTrack": "hisui/base_camp",
+  "trees": "Pine",
+  "architecture": "Hisuian",
+  "props": [
+    { "type": "CampTent", "x": 38, "y": 78, "width": 2, "depth": 2 },
+    { "type": "CampTent", "x": 55, "y": 78, "width": 2, "depth": 2 },
+    { "type": "CampTent", "x": 38, "y": 87, "width": 2, "depth": 2 },
+    { "type": "CampTent", "x": 41, "y": 87, "width": 2, "depth": 2 },
+    { "type": "Campfire", "x": 53, "y": 86, "width": 1, "depth": 1 },
+    { "type": "Crates", "x": 56, "y": 88, "width": 2, "depth": 1 }
+  ],
+  "people": {
+    "warden": { "name": "Camp Warden", "npcType": "galaxy_member", "script": "Warden", "still": true },
+    "keeper": { "name": "Camp Keeper", "npcType": "galaxy_member", "script": "Keeper", "still": true },
+    "scout": { "name": "Survey Corps Scout", "npcType": "galaxy_member", "script": "Scout", "still": true }
+  }
+}

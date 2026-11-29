@@ -63,6 +63,32 @@
         { "key": "cobalt_firespit", "x": 78, "z": 12, "width": 9, "depth": 7 },
         { "key": "cobalt_coastlands", "x": 0, "z": 0, "width": 96, "depth": 96 }
       ]
+    },
+    // The Coronet Highlands (plan 23 · Z20, second part), matrix 4, three chunks by three, reached by the gate's guards and
+    // the camps' wardens once the professor has told of them: the Highlands Camp fenced in the south as the other camps are,
+    // ridges of rock and stands of long grass, a stream down the east side to a pool, the peaks' snow in the north, the
+    // Sacred Plaza in the north-west where the Noble Electrode rolls, and the Temple of Sinnoh at the head of the path north
+    {
+      "matrix": 4, "area": "coronet_highlands", "width": 3, "height": 3, "fill": "T", "island": "9,3",
+      "pieces": [ { "file": "coronet_highlands.txt", "x": 0, "z": 0 } ],
+      "areas": [
+        { "key": "coronet_base_camp", "x": 36, "z": 76, "width": 24, "depth": 16 },
+        { "key": "coronet_plaza", "x": 6, "z": 4, "width": 23, "depth": 5 },
+        { "key": "coronet_temple", "x": 37, "z": 4, "width": 22, "depth": 10 },
+        { "key": "coronet_highlands", "x": 0, "z": 0, "width": 96, "depth": 96 }
+      ]
+    },
+    // The Alabaster Icelands (plan 23 · Z20, second part), matrix 5, three chunks by three, north of the Highlands on Hisui's
+    // map: the Icelands Camp fenced in the south, snowfields with their pines and rocks, a lake in the west on a frozen shore,
+    // and the Icepeak Arena in the north-east where the Noble Avalugg keeps its ground
+    {
+      "matrix": 5, "area": "alabaster_icelands", "width": 3, "height": 3, "fill": "T", "island": "9,0",
+      "pieces": [ { "file": "alabaster_icelands.txt", "x": 0, "z": 0 } ],
+      "areas": [
+        { "key": "alabaster_base_camp", "x": 36, "z": 76, "width": 24, "depth": 16 },
+        { "key": "alabaster_icepeak", "x": 67, "z": 4, "width": 23, "depth": 5 },
+        { "key": "alabaster_icelands", "x": 0, "z": 0, "width": 96, "depth": 96 }
+      ]
     }
   ],
   "areas": [

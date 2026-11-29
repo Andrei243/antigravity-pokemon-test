@@ -13779,6 +13779,28 @@ the Grandtree Arena (`obsidian_grandtree`, the Fieldlands' north-west clearing, 
   alphas Machoke and Gastrodon (34 to 36). Nobody surfs in Hisui: the sea's Pokémon stand in the water in sight and are
   caught from the shore.
 
+**The Coronet Highlands, the Alabaster Icelands, the Temple of Sinnoh and the end** (2026-11-29, plan 23 · Z20, second
+part; ours throughout, on Legends: Arceus's beats as publicly described):
+- **The order goes on**: once Arcanine is calmed the professor opens the Coronet Highlands at rank 5 (the Highlands Camp,
+  the Sacred Plaza in their north-west, Warden Corvin, Electrode at 46, calmed for a Leaf Stone: a Hisuian Voltorb's way into
+  its Hisuian Electrode); once Electrode is calmed he opens the Alabaster Icelands at rank 6 (the Icelands Camp, the Icepeak
+  Arena in their north-east, Warden Sigrun, Avalugg at 56, calmed for a Razor Claw: a Hisuian Sneasel's way into Sneasler by
+  day). Every camp's warden and the gate's guards take the player to every camp reached.
+- **The Temple of Sinnoh** is an area of the Highlands' map at the head of their path north, walled but for one door, which a
+  guard of the Galaxy Team keeps until Avalugg is calmed (his hiddenBy). Legends: Arceus's Spear Pillar battle against a
+  lord of the rift in its Origin Forme is ours as one staged wild battle, **Dialga in its Origin Forme at 65**, that may not be
+  fled from and may be caught: Palkia's version and the clans' choice between them are not built. Beaten or caught, the rift
+  closes (FLAG_HISUI_TEMPLE_DONE) and **Hisui's story ends with its region's flag, HisuiHallOfFame**, set by the scene, with
+  no Hall of Fame's machine or credits (a side region's end; its post-game, the outbreaks and the National Pokédex's rule,
+  follow the flag as any region's do). A battle lost ends the scene before either flag, so the lord waits to be tried again.
+- **Enamorus** comes to the Brava Arena once the story has ended and is met once, at 70 (Legends: Arceus's way to it, after
+  the forces of nature, is not followed). **Arceus is not built** (optional in the plan).
+- **The Highlands' and the Icelands' Pokémon** are ours: 34 to 38 in the Highlands (Voltorb and Sneasel in their Hisuian
+  forms, alphas Graveler and Gabite at 44 to 46) and 44 to 50 in the Icelands (Sneasel and Zorua in their Hisuian forms, the
+  white-striped Basculin in the lake, which grows into Basculegion, alphas Piloswine and Glalie at 54 to 56).
+- **A wild slot's form is counted as the form** by the species check (SpeciesSources), so a form's own evolution starts from
+  it: the Coastlands' Hisuian Qwilfish grows into Overqwil. With it every species Hisui first had is had in Hisui.
+
 
 ## Route 10, the Wild Area's last parts and the camera's arm (2026-11-28, plan 33 · wave 119)
 

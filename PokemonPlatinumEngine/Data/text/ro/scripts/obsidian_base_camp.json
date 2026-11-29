@@ -281,6 +281,86 @@
       "text": [
         "Paznicii de la poarta din față te vor duce acum până la Coastlands Camp."
       ]
+    },
+    {
+      "en": [
+        "{player}! Your rank has gone up again, and the Commander says the Survey Corps is ready for the mountains."
+      ],
+      "text": [
+        "{player}! Rangul tău a crescut din nou, iar Comandantul spune că Survey Corps e gata pentru munți."
+      ]
+    },
+    {
+      "en": [
+        "The Coronet Highlands: ridges and high meadows under the peaks, east of the coast. A fourth camp has been set up there."
+      ],
+      "text": [
+        "Coronet Highlands: creste și pajiști înalte sub piscuri, la est de coastă. Acolo s-a ridicat o a patra tabără."
+      ]
+    },
+    {
+      "en": [
+        "The guards at the front gate will see you through to the Highlands Camp now. Do mind the cold!"
+      ],
+      "text": [
+        "Paznicii de la poarta din față te vor duce acum la Highlands Camp. Ai grijă la frig!"
+      ]
+    },
+    {
+      "en": [
+        "Lord Electrode's warden waits by the Sacred Plaza, in the north-west of the Highlands. Good luck, {player}!"
+      ],
+      "text": [
+        "Gardianul Lordului Electrode așteaptă lângă Sacred Plaza, în nord-vestul Highlands. Mult noroc, {player}!"
+      ]
+    },
+    {
+      "en": [
+        "{player}, the Commander has raised your rank once more, and he has one last place for the Survey Corps."
+      ],
+      "text": [
+        "{player}, Comandantul ți-a ridicat rangul încă o dată și mai are un ultim loc pentru Survey Corps."
+      ]
+    },
+    {
+      "en": [
+        "The Alabaster Icelands, far to the north: snow and ice as far as the eye can see. Our fifth camp is waiting there."
+      ],
+      "text": [
+        "Alabaster Icelands, departe în nord: zăpadă și gheață cât vezi cu ochii. A cincea noastră tabără te așteaptă acolo."
+      ]
+    },
+    {
+      "en": [
+        "The last frenzied Noble lives in those snows, they say. The guards at the front gate will see you through."
+      ],
+      "text": [
+        "Se spune că ultimul Nobil înfuriat trăiește în zăpezile acelea. Paznicii de la poarta din față te vor duce acolo."
+      ]
+    },
+    {
+      "en": [
+        "Lord Avalugg's warden waits by the Icepeak Arena, in the north-east of the Icelands. Wrap up warm, {player}!"
+      ],
+      "text": [
+        "Gardiana Lordului Avalugg așteaptă lângă Icepeak Arena, în nord-estul Icelands. Îmbracă-te gros, {player}!"
+      ]
+    },
+    {
+      "en": [
+        "Every Noble calmed! Now only the rift remains. It is rooted at the Temple of Sinnoh, at the head of the Highlands' path."
+      ],
+      "text": [
+        "Toți Nobilii liniștiți! Acum a rămas doar ruptura. Își are rădăcina la Temple of Sinnoh, în capătul drumului din Highlands."
+      ]
+    },
+    {
+      "en": [
+        "The sky is whole again, and still the Pokédex has empty pages. Shall we fill them, {player}?"
+      ],
+      "text": [
+        "Cerul e întreg din nou, și totuși Pokédex-ul mai are pagini goale. Le umplem, {player}?"
+      ]
     }
   ],
   "Partner": [
@@ -361,6 +441,44 @@
         "Satul Jubilife",
         "Mirelands Camp",
         "Coastlands Camp",
+        "Rămân aici"
+      ]
+    },
+    {
+      "en": [
+        "Where to, Survey Corps?",
+        "Jubilife Village",
+        "The Mirelands Camp",
+        "The Coastlands Camp",
+        "The Highlands Camp",
+        "Stay here"
+      ],
+      "text": [
+        "Încotro, Survey Corps?",
+        "Satul Jubilife",
+        "Mirelands Camp",
+        "Coastlands Camp",
+        "Highlands Camp",
+        "Rămân aici"
+      ]
+    },
+    {
+      "en": [
+        "Where to, Survey Corps?",
+        "Jubilife Village",
+        "The Mirelands Camp",
+        "The Coastlands Camp",
+        "The Highlands Camp",
+        "The Icelands Camp",
+        "Stay here"
+      ],
+      "text": [
+        "Încotro, Survey Corps?",
+        "Satul Jubilife",
+        "Mirelands Camp",
+        "Coastlands Camp",
+        "Highlands Camp",
+        "Icelands Camp",
         "Rămân aici"
       ]
     }

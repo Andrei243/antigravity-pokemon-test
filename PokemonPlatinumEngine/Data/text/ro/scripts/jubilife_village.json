@@ -145,6 +145,68 @@
       "text": [
         "Mirelands, deci? Ai grijă pe unde calci în noroiul ăla."
       ]
+    },
+    {
+      "en": [
+        "Out to the wilds, Survey Corps? Where to?",
+        "The Obsidian Fieldlands",
+        "The Crimson Mirelands",
+        "The Cobalt Coastlands",
+        "The Coronet Highlands",
+        "Not now"
+      ],
+      "text": [
+        "Mergi în sălbăticie, Survey Corps? Încotro?",
+        "Obsidian Fieldlands",
+        "Crimson Mirelands",
+        "Cobalt Coastlands",
+        "Coronet Highlands",
+        "Nu acum"
+      ]
+    },
+    {
+      "en": [
+        "Out to the wilds, Survey Corps? Where to?",
+        "The Obsidian Fieldlands",
+        "The Crimson Mirelands",
+        "The Cobalt Coastlands",
+        "The Coronet Highlands",
+        "The Alabaster Icelands",
+        "Not now"
+      ],
+      "text": [
+        "Mergi în sălbăticie, Survey Corps? Încotro?",
+        "Obsidian Fieldlands",
+        "Crimson Mirelands",
+        "Cobalt Coastlands",
+        "Coronet Highlands",
+        "Alabaster Icelands",
+        "Nu acum"
+      ]
+    },
+    {
+      "en": [
+        "The Icelands? Brr. Take every warm thing you own."
+      ],
+      "text": [
+        "Icelands? Brr. Ia cu tine tot ce ai mai călduros."
+      ]
+    },
+    {
+      "en": [
+        "The Coastlands, is it? Bring something warm. The sea wind is cold."
+      ],
+      "text": [
+        "Coastlands, deci? Ia ceva călduros. Vântul mării e rece."
+      ]
+    },
+    {
+      "en": [
+        "The Highlands, is it? Mind the falling rocks on the slopes."
+      ],
+      "text": [
+        "Highlands, deci? Ferește-te de pietrele care cad pe pante."
+      ]
     }
   ],
   "Pastures": [

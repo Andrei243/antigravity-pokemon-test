@@ -42,6 +42,8 @@ public class HisuiTownMapTests
         Assert.Equal((0, 0), map.Overworlds["ObsidianFieldlands"]);
         Assert.Equal((3, 1), map.Overworlds["CrimsonMirelands"]);
         Assert.Equal((6, 1), map.Overworlds["CobaltCoastlands"]);
+        Assert.Equal((9, 3), map.Overworlds["CoronetHighlands"]);
+        Assert.Equal((9, 0), map.Overworlds["AlabasterIcelands"]);
         var taken = new HashSet<(int, int)>();
         foreach (var (name, (ox, oy)) in map.Overworlds)
         {
@@ -80,11 +82,11 @@ public class HisuiTownMapTests
 
         Assert.True(habitats.Width <= Town.Columns && habitats.Height <= Town.Rows, $"{habitats.Width} by {habitats.Height}");
         // The Fieldlands' Bidoof and the Mirelands' Croagunk are lit on their own places' blocks
-        foreach (var (species, name, area, camp, arena) in new[] { ("Bidoof", "Obsidian Fieldlands", "obsidian_fieldlands", "obsidian_base_camp", "obsidian_grandtree"), ("Croagunk", "Crimson Mirelands", "crimson_mirelands", "crimson_base_camp", "crimson_brava"), ("Chatot", "Cobalt Coastlands", "cobalt_coastlands", "cobalt_base_camp", "cobalt_firespit") })
+        foreach (var (species, name, area, camp, arena) in new[] { ("Bidoof", "Obsidian Fieldlands", "obsidian_fieldlands", "obsidian_base_camp", "obsidian_grandtree"), ("Croagunk", "Crimson Mirelands", "crimson_mirelands", "crimson_base_camp", "crimson_brava"), ("Chatot", "Cobalt Coastlands", "cobalt_coastlands", "cobalt_base_camp", "cobalt_firespit"), ("Gible", "Coronet Highlands", "coronet_highlands", "coronet_base_camp", "coronet_plaza"), ("Snorunt", "Alabaster Icelands", "alabaster_icelands", "alabaster_base_camp", "alabaster_icepeak") })
         {
             var place = Assert.Single(habitats.Of(species), h => h.Name == name);
             Assert.Equal(9, place.Cells.Count);
-            Assert.All(place.Cells, c => Assert.Contains(Town.BlockAt(c.X, c.Y)?.Area.Key, new[] { area, camp, arena }));
+            Assert.All(place.Cells, c => Assert.Contains(Town.BlockAt(c.X, c.Y)?.Area.Key, new[] { area, camp, arena, "coronet_temple" }));
         }
     }
 }

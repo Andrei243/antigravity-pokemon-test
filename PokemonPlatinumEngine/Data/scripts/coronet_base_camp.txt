@@ -1,0 +1,89 @@
+# The Highlands Camp in the Coronet Highlands, Hisui (plan 23 · Z20, second part). The lines are our own, on Legends:
+# Arceus's beats as they are publicly described (docs/mechanics/rulings.md, "The Nobles"): no script of the original is
+# read. The Highlands are opened by the professor's word at the Fieldlands Camp once the Noble Arcanine is calmed and the
+# Survey Corps' rank is 5 (FLAG_HISUI_HIGHLANDS_OPEN, obsidian_base_camp.txt) and come to through the front gate's guards;
+# the first arrival here sets FLAG_HISUI_CAMP_CORONET, the camp reached, after which every camp's warden takes the player here.
+#
+# The people: warden (to the village or another camp), keeper (a rest and the pastures) and scout, always.
+
+
+# The first time the player is put down here: the scout welcomes them and tells of the Sacred Plaza's Noble
+script OnEnter
+  if flag FLAG_HISUI_CAMP_CORONET end
+  scene "The Highlands Camp"
+  walk player up 3
+  face scout player
+  speaker "Survey Corps Scout"
+  say "Welcome to the Highlands Camp! Catch your breath. The air is thin up here."
+  say "Up in the north-west there's a ring of old paving the clans call the Sacred Plaza. The Noble Electrode rolls round it in a frenzy."
+  say "Its warden waits by the ring. And keep away from the path north: the Commander has a guard on the old temple up there."
+  setflag FLAG_HISUI_CAMP_CORONET
+  objective hisuiElectrode
+  endscene
+  end
+
+
+# The scout: the highlands' word
+script Scout
+  speaker "Survey Corps Scout"
+  say "The Pokémon up here are tough as the rock they live on. Bring your strongest, and plenty of balls."
+  end
+
+
+# The camp's warden: back to the village, or across to another camp (the camps reached, a row each)
+script Warden
+  speaker "Camp Warden"
+  if flag FLAG_HISUI_CAMP_ALABASTER goto Travel5
+  choose "Where to, Survey Corps?" "Jubilife Village" "The Fieldlands Camp" "The Mirelands Camp" "The Coastlands Camp" "Stay here"
+  if result == 4 goto Stay
+  if result == 3 goto ToCoastlands
+  if result == 2 goto ToMirelands
+  if result == 1 goto ToFieldlands
+  goto ToVillage
+label Travel5
+  choose "Where to, Survey Corps?" "Jubilife Village" "The Fieldlands Camp" "The Mirelands Camp" "The Coastlands Camp" "The Icelands Camp" "Stay here"
+  if result == 5 goto Stay
+  if result == 4 goto ToIcelands
+  if result == 3 goto ToCoastlands
+  if result == 2 goto ToMirelands
+  if result == 1 goto ToFieldlands
+label ToVillage
+  fade out
+  warp "JubilifeVillage" 47 11 down
+  fade in
+  end
+label ToFieldlands
+  fade out
+  warp "ObsidianFieldlands" 47 88 up
+  fade in
+  end
+label ToMirelands
+  fade out
+  warp "CrimsonMirelands" 47 88 up
+  fade in
+  end
+label ToCoastlands
+  fade out
+  warp "CobaltCoastlands" 47 88 up
+  fade in
+  end
+label ToIcelands
+  fade out
+  warp "AlabasterIcelands" 47 88 up
+  fade in
+  end
+label Stay
+  say "Watch for falling rocks on the slopes. The mountain shrugs now and then."
+  end
+
+
+# The camp keeper: a rest by the fire, and the pastures' word for the Pokémon the player can't carry
+script Keeper
+  speaker "Camp Keeper"
+  say "Sit close to the fire. The wind off the peaks finds every gap in a coat."
+  fade out 0.6
+  heal
+  fade in
+  say "There, warm and rested. Any Pokémon you can't carry, I'll send back to the pastures for you."
+  pc
+  end

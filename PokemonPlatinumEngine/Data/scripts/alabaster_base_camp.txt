@@ -1,0 +1,80 @@
+# The Icelands Camp in the Alabaster Icelands, Hisui (plan 23 · Z20, second part). The lines are our own, on Legends:
+# Arceus's beats as they are publicly described (docs/mechanics/rulings.md, "The Nobles"): no script of the original is
+# read. The Icelands are opened by the professor's word at the Fieldlands Camp once the Noble Electrode is calmed and the
+# Survey Corps' rank is 6 (FLAG_HISUI_ICELANDS_OPEN, obsidian_base_camp.txt) and come to through the front gate's guards;
+# the first arrival here sets FLAG_HISUI_CAMP_ALABASTER, the camp reached, after which every camp's warden takes the player here.
+#
+# The people: warden (to the village or another camp), keeper (a rest and the pastures) and scout, always.
+
+
+# The first time the player is put down here: the scout welcomes them and tells of the Icepeak Arena's Noble
+script OnEnter
+  if flag FLAG_HISUI_CAMP_ALABASTER end
+  scene "The Icelands Camp"
+  walk player up 3
+  face scout player
+  speaker "Survey Corps Scout"
+  say "Welcome to the Icelands Camp, the Survey Corps' last outpost! Stamp your feet, it helps."
+  say "In the north-east there's a ring of packed snow they call the Icepeak Arena. The Noble Avalugg has gone into a frenzy there."
+  say "It's the last of them, the clans say. Calm it, and the Commander will open the old temple in the Highlands."
+  setflag FLAG_HISUI_CAMP_ALABASTER
+  objective hisuiAvalugg
+  endscene
+  end
+
+
+# The scout: the north's word
+script Scout
+  speaker "Survey Corps Scout"
+  say "The lake in the west never quite freezes. Something with a white stripe swims in it, and it bites!"
+  end
+
+
+# The camp's warden: back to the village, or across to another camp (the camps reached, a row each)
+script Warden
+  speaker "Camp Warden"
+  choose "Where to, Survey Corps?" "Jubilife Village" "The Fieldlands Camp" "The Mirelands Camp" "The Coastlands Camp" "The Highlands Camp" "Stay here"
+  if result == 5 goto Stay
+  if result == 4 goto ToHighlands
+  if result == 3 goto ToCoastlands
+  if result == 2 goto ToMirelands
+  if result == 1 goto ToFieldlands
+  fade out
+  warp "JubilifeVillage" 47 11 down
+  fade in
+  end
+label ToFieldlands
+  fade out
+  warp "ObsidianFieldlands" 47 88 up
+  fade in
+  end
+label ToMirelands
+  fade out
+  warp "CrimsonMirelands" 47 88 up
+  fade in
+  end
+label ToCoastlands
+  fade out
+  warp "CobaltCoastlands" 47 88 up
+  fade in
+  end
+label ToHighlands
+  fade out
+  warp "CoronetHighlands" 47 88 up
+  fade in
+  end
+label Stay
+  say "Don't stray far after dark. The snow hides the way back."
+  end
+
+
+# The camp keeper: a rest by the fire, and the pastures' word for the Pokémon the player can't carry
+script Keeper
+  speaker "Camp Keeper"
+  say "In you come, closer to the fire. Your Pokémon look half frozen!"
+  fade out 0.6
+  heal
+  fade in
+  say "There, thawed and rested. Any Pokémon you can't carry, I'll send back to the pastures for you."
+  pc
+  end

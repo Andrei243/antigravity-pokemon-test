@@ -1,0 +1,18 @@
+{
+  // The Coronet Highlands (plan 23 · Z20, second part): drawn by hand, our words. Hisui's fourth open area, ridges and
+  // high meadows under the peaks, reached by the front gate's guards once the professor has told of them: stands of long
+  // grass, a mountain stream down the east side to a pool, the peaks' snow in the north, the Sacred Plaza in the north-west
+  // and the Temple of Sinnoh at the head of the path north. Its wild Pokémon stand in sight on any open ground
+  // (wildVisible), a ball may be thrown at one from the field (fieldCatch), and its alphas walk from the first day. A
+  // guard of the Galaxy Team keeps the temple's door until the last Noble is calmed
+  "area": "coronet_highlands",
+  "bgmTrack": "hisui/coronet_highlands",
+  "trees": "Pine",
+  "architecture": "Hisuian",
+  "wildVisible": true,
+  "fieldCatch": true,
+  "alphas": { "land": [ ["Graveler", 44, 46], ["Gabite", 44, 46] ], "fromStart": true },
+  "people": {
+    "guard": { "name": "Galaxy Guard", "npcType": "galaxy_member", "script": "TempleGuard", "still": true, "hiddenBy": "FLAG_HISUI_AVALUGG_CALMED" }
+  }
+}

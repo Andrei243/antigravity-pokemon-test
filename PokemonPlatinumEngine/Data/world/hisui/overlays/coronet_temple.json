@@ -1,0 +1,15 @@
+{
+  // The Temple of Sinnoh (plan 23 · Z20, second part): a ruin of old stone at the head of the Coronet Highlands' path,
+  // where the rift in Hisui's sky is rooted. Its door is kept by a guard of the Galaxy Team (coronet_highlands.txt) until
+  // the Noble Avalugg is calmed; inside, the lord of the rift waits, and the story's end is played here
+  // (coronet_temple.txt). The professor stands in the temple once the rift has closed (FLAG_HISUI_TEMPLE_DONE). No wild
+  // Pokémon stand inside its walls
+  "area": "coronet_temple",
+  "bgmTrack": "hisui/coronet_highlands",
+  "trees": "Pine",
+  "architecture": "Hisuian",
+  "people": {
+    "lord": { "name": "Dialga", "npcType": "Pokemon", "species": "Dialga-Origin", "script": "Lord", "still": true, "hiddenBy": "FLAG_HISUI_TEMPLE_DONE", "scale": 1.5 },
+    "laventon": { "name": "Prof. Laventon", "npcType": "laventon", "script": "Laventon", "still": true, "shownBy": "FLAG_HISUI_TEMPLE_DONE" }
+  }
+}

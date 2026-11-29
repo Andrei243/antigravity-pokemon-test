@@ -1,0 +1,15 @@
+{
+  // The Sacred Plaza (plan 23 · Z20, second part): a paved ring in the north-west of the Coronet Highlands where the Noble
+  // Electrode, gone into a frenzy, rolls, and its warden turns away whoever the Survey Corps hasn't sent. The Highlands
+  // Camp's scout tells of it on the camp's first arrival (FLAG_HISUI_CAMP_CORONET), after which the warden lets the player
+  // try to calm it: the fight is the field's own (Overworld/NobleFight.cs), and its end runs this place's Calmed or
+  // DrivenBack (coronet_plaza.txt). No wild Pokémon stand in the ring
+  "area": "coronet_plaza",
+  "bgmTrack": "hisui/coronet_highlands",
+  "trees": "Pine",
+  "architecture": "Hisuian",
+  "people": {
+    "electrode": { "name": "Electrode", "npcType": "Pokemon", "species": "Electrode-Hisui", "script": "Electrode", "still": true, "hiddenBy": "FLAG_HISUI_ELECTRODE_CALMED", "scale": 1.5 },
+    "warden": { "name": "Warden Corvin", "npcType": "warden", "script": "Warden", "still": true }
+  }
+}

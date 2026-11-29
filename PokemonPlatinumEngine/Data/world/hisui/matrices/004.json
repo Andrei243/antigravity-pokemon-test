@@ -1,0 +1,21 @@
+{
+  "id": 4,
+  "width": 3,
+  "height": 3,
+  "chunks": [
+    "36 37 38",
+    "39 40 41",
+    "42 43 44"
+  ],
+  "areas": [
+    " 3  3  3",
+    " 3  3  3",
+    " 3  3  3"
+  ],
+  "areaKeys": [
+    "coronet_base_camp",
+    "coronet_plaza",
+    "coronet_temple",
+    "coronet_highlands"
+  ]
+}

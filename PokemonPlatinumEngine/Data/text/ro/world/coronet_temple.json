@@ -1,0 +1,25 @@
+{
+  "people": {
+    "lord": {
+      "name": {
+        "en": [
+          "Dialga"
+        ],
+        "text": [
+          "Dialga"
+        ]
+      }
+    },
+    "laventon": {
+      "name": {
+        "en": [
+          "Prof. Laventon"
+        ],
+        "text": [
+          "Prof. Laventon"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

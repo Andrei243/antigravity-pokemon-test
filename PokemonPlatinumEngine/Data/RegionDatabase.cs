@@ -1324,6 +1324,9 @@ public static class RegionDatabase
                 "CrimsonMirelands",
                 // Plan 23 · Z20: the Cobalt Coastlands, a matrix of its own
                 "CobaltCoastlands",
+                // Plan 23 · Z20, second part: the Coronet Highlands and the Alabaster Icelands, matrices of their own
+                "CoronetHighlands",
+                "AlabasterIcelands",
             }
         },
         new()

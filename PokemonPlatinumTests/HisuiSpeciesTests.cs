@@ -33,7 +33,14 @@ public class HisuiSpeciesTests
         // into (Arcanine by the Fire Stone Firespit Island's warden gives)
         "Ursaluna", "Chatot", "Machop", "Machoke", "Growlithe", "Arcanine", "Magnemite", "Magneton", "Spheal", "Sealeo", "Walrein",
         "Bronzor", "Bronzong", "Mime Jr.", "Mr. Mime", "Tentacool", "Tentacruel", "Finneon", "Lumineon", "Remoraid", "Octillery",
-        "Qwilfish", "Mantyke", "Mantine"
+        "Qwilfish", "Mantyke", "Mantine",
+        // Plan 23 · Z20, second part: Overqwil from the Coastlands' Hisuian Qwilfish, the Coronet Highlands' and the Alabaster
+        // Icelands' Pokémon and what they grow into (Electrode by the Leaf Stone, Sneasler by the Razor Claw), Dialga at the
+        // temple and Enamorus in the Brava Arena afterwards
+        "Overqwil", "Dialga", "Enamorus", "Eevee", "Flareon", "Espeon", "Umbreon", "Sylveon", "Zubat", "Golbat", "Crobat", "Rhyhorn", "Rhydon",
+        "Basculin", "Basculegion", "Gible", "Gabite", "Garchomp", "Nosepass", "Voltorb", "Electrode", "Cleffa", "Clefairy", "Clefable", "Sneasel",
+        "Sneasler", "Weavile", "Snorunt", "Glalie", "Swinub", "Piloswine", "Mamoswine", "Bergmite", "Avalugg", "Snover", "Abomasnow", "Zorua",
+        "Zoroark", "Rufflet", "Braviary"
     };
 
     /// <summary>What the Hisui Pokédex has that nothing in Hisui gives yet, and who owes it. A session that gives one adds it to <see cref="Given"/>.</summary>

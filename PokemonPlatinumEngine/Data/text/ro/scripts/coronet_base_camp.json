@@ -1,0 +1,136 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "Survey Corps Scout"
+      ],
+      "text": [
+        "Cercetașul din Survey Corps"
+      ]
+    },
+    {
+      "en": [
+        "Welcome to the Highlands Camp! Catch your breath. The air is thin up here."
+      ],
+      "text": [
+        "Bine ai venit în Highlands Camp! Trage-ți sufletul. Aerul e rarefiat aici sus."
+      ]
+    },
+    {
+      "en": [
+        "Up in the north-west there's a ring of old paving the clans call the Sacred Plaza. The Noble Electrode rolls round it in a frenzy."
+      ],
+      "text": [
+        "Sus, în nord-vest, e un cerc de pavaj vechi pe care clanurile îl numesc Sacred Plaza. Nobilul Electrode se rostogolește înfuriat prin el."
+      ]
+    },
+    {
+      "en": [
+        "Its warden waits by the ring. And keep away from the path north: the Commander has a guard on the old temple up there."
+      ],
+      "text": [
+        "Gardianul lui așteaptă lângă cerc. Și ține-te departe de drumul spre nord: Comandantul a pus un paznic la templul vechi de acolo."
+      ]
+    }
+  ],
+  "Scout": [
+    {
+      "en": [
+        "Survey Corps Scout"
+      ],
+      "text": [
+        "Cercetașul din Survey Corps"
+      ]
+    },
+    {
+      "en": [
+        "The Pokémon up here are tough as the rock they live on. Bring your strongest, and plenty of balls."
+      ],
+      "text": [
+        "Pokémonii de aici sunt tari ca stânca pe care trăiesc. Adu-i pe cei mai puternici și o mulțime de mingi."
+      ]
+    }
+  ],
+  "Warden": [
+    {
+      "en": [
+        "Camp Warden"
+      ],
+      "text": [
+        "Paznicul taberei"
+      ]
+    },
+    {
+      "en": [
+        "Where to, Survey Corps?",
+        "Jubilife Village",
+        "The Fieldlands Camp",
+        "The Mirelands Camp",
+        "The Coastlands Camp",
+        "Stay here"
+      ],
+      "text": [
+        "Încotro, Survey Corps?",
+        "Satul Jubilife",
+        "Fieldlands Camp",
+        "Mirelands Camp",
+        "Coastlands Camp",
+        "Rămân aici"
+      ]
+    },
+    {
+      "en": [
+        "Where to, Survey Corps?",
+        "Jubilife Village",
+        "The Fieldlands Camp",
+        "The Mirelands Camp",
+        "The Coastlands Camp",
+        "The Icelands Camp",
+        "Stay here"
+      ],
+      "text": [
+        "Încotro, Survey Corps?",
+        "Satul Jubilife",
+        "Fieldlands Camp",
+        "Mirelands Camp",
+        "Coastlands Camp",
+        "Icelands Camp",
+        "Rămân aici"
+      ]
+    },
+    {
+      "en": [
+        "Watch for falling rocks on the slopes. The mountain shrugs now and then."
+      ],
+      "text": [
+        "Ai grijă la pietrele care cad pe pante. Muntele se mai scutură din când în când."
+      ]
+    }
+  ],
+  "Keeper": [
+    {
+      "en": [
+        "Camp Keeper"
+      ],
+      "text": [
+        "Îngrijitorul taberei"
+      ]
+    },
+    {
+      "en": [
+        "Sit close to the fire. The wind off the peaks finds every gap in a coat."
+      ],
+      "text": [
+        "Stai aproape de foc. Vântul de pe piscuri găsește orice gaură dintr-o haină."
+      ]
+    },
+    {
+      "en": [
+        "There, warm and rested. Any Pokémon you can't carry, I'll send back to the pastures for you."
+      ],
+      "text": [
+        "Gata, încălziți și odihniți. Pe Pokémonii pe care nu-i poți lua cu tine îi trimit eu înapoi la pășuni."
+      ]
+    }
+  ]
+}

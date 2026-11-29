@@ -1877,6 +1877,10 @@ Route 8, Alola
 grass 210-211 (own 17-19)
 surf 210-211 (own 18-20)
 trainers 2, 210 (own 17-18): alola_backpacker_kaipo 210 (18) [Trumbeak → Toucannon, Fletchinder → Talonflame], alola_fisherman_kanoa 210 (18) [Magikarp → Typhonarch]
+=== alabaster_icelands
+Alabaster Icelands, Hisui
+grass 86-89 (own 44-49)
+surf 86-90 (own 44-50)
 === alola_route_1
 Route 1, Alola
 grass 205-206 (own 2-4)
@@ -2140,6 +2144,10 @@ super rod 129 (own 40)
 Cobalt Coastlands, Hisui
 grass 74-75 (own 22-25)
 surf 74-76 (own 22-27)
+=== coronet_highlands
+Coronet Highlands, Hisui
+grass 80-83 (own 34-38)
+surf 80-84 (own 34-41)
 === coumarine_bay
 Coumarine Bay, Kalos
 grass 193-194 (own 29-32)

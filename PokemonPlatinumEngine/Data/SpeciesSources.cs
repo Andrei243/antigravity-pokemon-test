@@ -344,7 +344,9 @@ public sealed class SpeciesSources
             var overlay = world.Overlay(key);
             if (area != null)
             {
-                foreach (var e in area.Land ?? new()) f.Species(e.Species, $"{key}: grass", true);
+                // (a slot's form, where it is met in one, counted as the form, so that a form's own evolution starts from it: Hisui's
+                // Qwilfish into Overqwil, plan 23 · Z20)
+                foreach (var e in area.Land ?? new()) f.Species(e.Form ?? e.Species, $"{key}: grass", true);
                 // (HeartGold's morning slot is the entry's own species; its day and night ones are beside it, plan 20 · J2)
                 foreach (var e in area.Land ?? new()) f.Species(e.Day, $"{key}: grass by day", true);
                 foreach (var e in area.Land ?? new()) f.Species(e.Night, $"{key}: grass at night", true);
@@ -368,7 +370,7 @@ public sealed class SpeciesSources
                 foreach (string s in area.Night ?? new()) f.Species(s, $"{key}: grass at night", true);
                 foreach (string s in area.Swarm ?? new()) f.Species(s, $"{key}: a swarm", true);
                 foreach (string s in area.Radar ?? new()) f.Species(s, $"{key}: the Poké Radar", true);
-                foreach (var e in area.Water ?? new()) f.Species(e.Species, $"{key}: surfing", true);
+                foreach (var e in area.Water ?? new()) f.Species(e.Form ?? e.Species, $"{key}: surfing", true);
                 foreach (var e in area.OldRod ?? new()) f.Species(e.Species, $"{key}: the Old Rod", true);
                 foreach (var e in area.GoodRod ?? new()) f.Species(e.Species, $"{key}: the Good Rod", true);
                 foreach (var e in area.SuperRod ?? new()) f.Species(e.Species, $"{key}: the Super Rod", true);

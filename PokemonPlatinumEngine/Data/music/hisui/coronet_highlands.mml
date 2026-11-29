@@ -1,0 +1,35 @@
+# The Coronet Highlands, Hisui: ridges of rock and high meadows under the peaks, the wind and the old temple above. A bamboo
+# flute's tune in E minor over a horn's long notes, held strings, a bass that climbs and a timpani's slow step; at night a
+# flute over the strings. Original composition for this game (plan 23 · Z20, second part).
+title Coronet Highlands
+tempo 100
+meter 4/4
+reverb 0.36
+nighttempo 0.92
+
+track lead bambooflute night=flute vol=0.74 pan=0.05 rev=0.34
+  L o5 e4 g4 b4 g4 | o5 e2 g4 e4 | o5 d4 f+4 a4 f+4 | o5 e2. r4 |
+  o5 b4 a4 g4 b4 | o6 c2 o5 b4 g4 | o5 a4 f+4 d4 f+4 | o5 b2. r4 |
+  o5 g4 e4 g4 o6 c4 | o5 b2 g4 d4 | o5 a4 f+4 a4 o6 d4 | o5 b2. r4 |
+  o5 a4 o6 c4 o5 e4 a4 | o5 g2 e4 g4 | o5 f+4 d4 f+4 b4 | o5 e2. r4 |
+
+track horn horn night=clarinet vol=0.4 pan=-0.3 rev=0.38
+  L o4 b1 | o4 g1 | o4 a1 | o4 b1 |
+  o4 g1 | o4 e1 | o4 f+1 | o4 f+1 |
+  o4 e1 | o4 d1 | o4 f+1 | o4 g1 |
+  o4 e1 | o4 b1 | o4 b1 | o4 b1 |
+
+track pad strings vol=0.26 pan=0.25 rev=0.44
+  L o4 (e g b)1 | (c e g)1 | (d f+ a)1 | (e g b)1 |
+  (e g b)1 | (c e g)1 | (d f+ a)1 | (d f+ b)1 |
+  (c e g)1 | (d g b)1 | (d f+ a)1 | (e g b)1 |
+  (c e a)1 | (e g b)1 | (d f+ b)1 | (e g b)1 |
+
+track bass contrabass vol=0.58 rev=0.1
+  L o3 e2 b2 | c2 g2 | d2 a2 | e2 b2 |
+  e2 b2 | c2 g2 | d2 a2 | b2 f+2 |
+  c2 g2 | g2 d2 | d2 a2 | e2 b2 |
+  a2 e2 | e2 b2 | b2 f+2 | e1 |
+
+track timp timpani vol=0.34 pan=-0.05 rev=0.3
+  L [ v84 o3 e4 r2. | v72 o3 e4 r4 v60 e4 r4 | ]8

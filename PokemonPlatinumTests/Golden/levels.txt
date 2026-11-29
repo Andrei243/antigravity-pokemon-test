@@ -312,6 +312,10 @@ Route 8
 grass 17-19
 surf 18-20
 trainers 2, 17-18: alola_backpacker_kaipo 18, alola_fisherman_kanoa 18
+=== alabaster_icelands
+Alabaster Icelands
+grass 44-49
+surf 44-50
 === alola_route_1
 Route 1
 grass 2-4
@@ -593,6 +597,10 @@ super rod 40
 Cobalt Coastlands
 grass 22-25
 surf 22-27
+=== coronet_highlands
+Coronet Highlands
+grass 34-38
+surf 34-41
 === coumarine_bay
 Coumarine Bay
 grass 29-32
