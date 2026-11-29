@@ -1,0 +1,18 @@
+{
+  // What is built of the Lumiose era so far (plan 23 · Z21). Legends: Z-A has no decompilation and no dump is read, so the
+  // era's city is Z2's drawing of Lumiose City copied and changed by hand where the era changes it (decision 11): the
+  // drawings are tools/MapDraw/lumiose, and `dotnet run --project tools/MapDraw -- lumiose` writes the chunks, the matrix
+  // and the habitats here from them. The area files, the overlays and this index are written by hand. The rooms are
+  // hand-made map files (Data/maps), reached by the overlays' doors. The era's keys are its districts' names in lower
+  // case after za_, so they meet none of Kalos's (lumiose_city is Kalos's own). The era is a side region off Kalos (plan
+  // 23 · Z21, decision 10), reached by the night train from Lumiose Station after Kalos's Hall of Fame.
+  "region": "Lumiose",
+  // The blocks are drawn into the tiles, each found at its door (WorldMapBuilder.BuildingsAtDoors), as Kalos's are
+  "buildingsAtDoors": true,
+  "maps": [
+    // The city, five chunks by five, with woods round its closed outer ring: the overworld
+    { "name": "LumioseZA", "matrix": 0, "trees": "Round" }
+  ],
+  // Centrico Plaza round the tower in the middle, and the four districts round it
+  "areas": [ "za_centrico", "za_jaune", "za_bleu", "za_vert", "za_rouge" ]
+}

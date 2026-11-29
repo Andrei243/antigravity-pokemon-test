@@ -1,0 +1,29 @@
+{
+  "key": "za_centrico",
+  "index": 0,
+  "name": "Centrico Plaza",
+  "matrix": 0,
+  "kind": "City",
+  "sign": "City",
+  "weather": "Clear",
+  "camera": "",
+  "battleBackground": "",
+  "dayMusic": "LUMIOSE_ERA",
+  "nightMusic": "LUMIOSE_ERA",
+  "bike": false,
+  "running": true,
+  "escapeRope": false,
+  "fly": false,
+  "warps": [
+    { "x": 56, "z": 73, "to": "za_building", "toWarp": 0 },
+    { "x": 95, "z": 73, "to": "za_building", "toWarp": 0 }
+  ],
+  "objects": [
+    { "id": "busker", "looks": "guitarist", "movement": "look_south", "x": 70, "z": 86, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "planner", "looks": "gentleman", "movement": "look_around", "x": 82, "z": 70, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" }
+  ],
+  "signs": [
+    { "x": 72, "z": 79, "type": 0, "script": "PrismTowerSign" }
+  ],
+  "triggers": []
+}

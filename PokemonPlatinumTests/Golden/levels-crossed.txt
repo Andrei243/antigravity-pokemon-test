@@ -1721,6 +1721,8 @@ carpathia_rival_1b 263 (5) [Pelicub → Buciumbill]
 carpathia_rival_1c 263 (5) [Lynkit → Codrulynx]
 === region Hisui
 levels 2 → 62, 75 → 104
+=== region Lumiose
+levels 2 → 205, 70 → 222
 === Alfornada_GymTest
 Alfornada Gym, Paldea
 trainers 1, 253 (own 43): paldea_gym_trainer_bruno 253 (43) [Gothorita → Gothitelle, Medicham → Ascetrance]

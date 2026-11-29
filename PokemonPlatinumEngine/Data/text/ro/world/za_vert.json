@@ -1,0 +1,32 @@
+{
+  "people": {
+    "gardener": {
+      "name": {
+        "en": [
+          "Gardener"
+        ],
+        "text": [
+          "Grădinar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The trees of the west boulevards are older than any building on them. The builders have orders to go round them."
+        ],
+        "text": [
+          "Copacii de pe bulevardele din vest sunt mai bătrâni decât orice clădire de acolo. Constructorii au ordin să-i ocolească."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "VertSign": {
+      "en": [
+        "Vert District\nWest of the tower, under the old trees."
+      ],
+      "text": [
+        "Cartierul Vert\nLa vest de turn, sub copacii bătrâni."
+      ]
+    }
+  }
+}

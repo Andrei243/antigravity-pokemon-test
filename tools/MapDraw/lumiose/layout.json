@@ -1,0 +1,26 @@
+{
+  // The Lumiose era (plan 23 · Z21, decision 11): Lumiose City in another time, a side region off Kalos of its own to the
+  // engine. Its city is Z2's drawing of Lumiose (tools/MapDraw/kalos/lumiose_city.txt) copied and changed by hand where
+  // the era changes the city: the roads out of the city end at its outer wall (the era's city is closed round), the two
+  // parks of the east are fenced ground the Wild Zones will take (plan 23 · Z22) with long grass inside, and the house
+  // by the south square is Hotel Z. Our own drawing, never a picture of the original's. The overworld is five chunks by
+  // five, the city laid at 16,20 with woods round it.
+  // After changing a drawing run `dotnet run --project tools/MapDraw -- lumiose` (`--check` says whether the world files
+  // are what the drawings give).
+  "region": "Lumiose",
+  "width": 5,
+  "height": 5,
+  "pieces": [
+    { "file": "lumiose_city.txt", "x": 16, "z": 20 }
+  ],
+  // The districts, each a rectangle of the city (the first holding a tile wins): Centrico Plaza round the tower of light
+  // in the middle, then Jaune in the north, Bleu in the south, Vert in the west and Rouge in the east, named after the
+  // plazas of Z2's city
+  "areas": [
+    { "key": "za_centrico", "x": 52, "z": 66, "width": 48, "depth": 24 },
+    { "key": "za_jaune", "x": 0, "z": 0, "width": 160, "depth": 66 },
+    { "key": "za_bleu", "x": 0, "z": 90, "width": 160, "depth": 70 },
+    { "key": "za_vert", "x": 0, "z": 66, "width": 52, "depth": 24 },
+    { "key": "za_rouge", "x": 100, "z": 66, "width": 60, "depth": 24 }
+  ]
+}

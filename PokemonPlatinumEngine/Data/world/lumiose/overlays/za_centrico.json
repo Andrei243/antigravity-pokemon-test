@@ -1,0 +1,16 @@
+{
+  // Centrico Plaza (plan 23 · Z21): the Lumiose era's city, Z2's drawing copied and changed by hand; our words.
+  // Every door but those listed stays shut until a later session builds its room (plan 23 · Z22 to Z24)
+  "area": "za_centrico",
+  "bgmTrack": "lumiose/city",
+  "trees": "Round",
+  "architecture": "LumioseRebuilt",
+  "locked": [ 0, 1 ],
+  "people": {
+    "busker": { "name": "Guitarist", "npcType": "Guitarist", "dialog": ["Ever since the scaffolding went up round the tower, the whole plaza rings with hammers. I just play louder."] },
+    "planner": { "name": "City Planner", "npcType": "Gentleman", "dialog": ["The redevelopment plan has room for everyone, people and Pokémon alike. Or so the brochure says."] }
+  },
+  "signs": {
+    "PrismTowerSign": "Prism Tower\nUnder repair. The light of Lumiose will shine again."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  // Rouge District (plan 23 · Z21): the Lumiose era's city, Z2's drawing copied and changed by hand; our words.
+  // Every door but those listed stays shut until a later session builds its room (plan 23 · Z22 to Z24)
+  "area": "za_rouge",
+  "bgmTrack": "lumiose/city",
+  "trees": "Round",
+  "architecture": "LumioseRebuilt",
+  "locked": [ 0 ],
+  "people": {
+    "watcher": { "name": "Lass", "npcType": "Lass", "dialog": ["At night the fences of the Wild Zones glow, and you can hear Pokémon calling behind them."] }
+  },
+  "signs": {
+    "RougeSign": "Rouge District\nEast of the tower. Wild Zones opening soon."
+  }
+}

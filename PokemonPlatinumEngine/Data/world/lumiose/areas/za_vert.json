@@ -1,0 +1,27 @@
+{
+  "key": "za_vert",
+  "index": 3,
+  "name": "Vert District",
+  "matrix": 0,
+  "kind": "City",
+  "sign": "City",
+  "weather": "Clear",
+  "camera": "",
+  "battleBackground": "",
+  "dayMusic": "LUMIOSE_ERA",
+  "nightMusic": "LUMIOSE_ERA",
+  "bike": false,
+  "running": true,
+  "escapeRope": false,
+  "fly": false,
+  "warps": [
+    { "x": 48, "z": 73, "to": "za_building", "toWarp": 0 }
+  ],
+  "objects": [
+    { "id": "gardener", "looks": "gentleman", "movement": "look_east", "x": 30, "z": 76, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" }
+  ],
+  "signs": [
+    { "x": 25, "z": 80, "type": 0, "script": "VertSign" }
+  ],
+  "triggers": []
+}

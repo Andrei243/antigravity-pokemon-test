@@ -94,7 +94,7 @@ public static class Objectives
         // Nothing presses any more
         S(34, "free", null),
     }
-    .Concat(Kanto).Concat(Johto).Concat(Hoenn).Concat(Unova).Concat(Kalos).Concat(Alola).Concat(Galar).Concat(Paldea).Concat(Carpathia).Concat(Hisui).ToArray();
+    .Concat(Kanto).Concat(Johto).Concat(Hoenn).Concat(Unova).Concat(Kalos).Concat(Alola).Concat(Galar).Concat(Paldea).Concat(Carpathia).Concat(Hisui).Concat(Lumiose).ToArray();
 
     // The later regions (plan 12 · Q14, their part). Each has a block of a hundred numbers of its own, its derived
     // conditions read from what only its own chapters set (its badges, its own flags and counts, never a flag another
@@ -497,6 +497,12 @@ public static class Objectives
         (1007, "carpathiaObservatory", AtLeast("VAR_CARPATHIA_STORY", 8), true),
         (1008, "carpathiaMap", AtLeast("VAR_CARPATHIA_STORY", 9), true),
         (1099, "carpathiaFree", null, false));
+
+    // The Lumiose era (plan 23 · Z21): Hotel Z's welcome by VAR_ZA_STORY (LumioseZA_HotelZ.txt's header has its count).
+    // Its ids are the 1100s; the Wild Zones, the Royale and the story (Z22 to Z24) add theirs before zaExplore
+    private static Objective[] Lumiose => Region(RegionDatabase.Lumiose,
+        (1100, "zaWelcome", AtLeast("VAR_ZA_STORY", 1), true),
+        (1199, "zaExplore", null, false));
 
     private static readonly Dictionary<string, Objective> ByName = All.ToDictionary(o => o.Name, StringComparer.Ordinal);
 

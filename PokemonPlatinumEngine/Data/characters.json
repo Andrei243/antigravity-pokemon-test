@@ -842,7 +842,15 @@
     // grey hair, a sleek white suit with violet trim), each a little pale and blue, as a projection is
     "penny": { "skin": "#f0d4bc", "hairColor": "#c85a7a", "hair": "Bowl", "top": "#3a3446", "accent": "#e2a23a", "bottom": "#3a3446", "shoes": "#2a2430", "eyes": "#6a5a7a", "glasses": "#2a2a2a", "skirt": true, "lashes": true, "build": "Adult", "height": 0.94 },
     "sada": { "skin": "#d8c0b8", "hairColor": "#2a2226", "hair": "Long", "top": "#8a5a3a", "accent": "#c8343a", "bottom": "#4a3a2e", "shoes": "#3a2a22", "eyes": "#c8343a", "vest": "#d8c8a8", "lashes": true, "build": "Adult", "height": 1.1 },
-    "turo": { "skin": "#d8d4dc", "hairColor": "#9a9aa2", "hair": "Swept", "top": "#f2f2f6", "accent": "#7a4ad8", "bottom": "#f2f2f6", "shoes": "#2a2a34", "eyes": "#7a4ad8", "coat": true, "build": "Adult", "height": 1.12 }
+    "turo": { "skin": "#d8d4dc", "hairColor": "#9a9aa2", "hair": "Swept", "top": "#f2f2f6", "accent": "#7a4ad8", "bottom": "#f2f2f6", "shoes": "#2a2a34", "eyes": "#7a4ad8", "coat": true, "build": "Adult", "height": 1.12 },
+    // Plan 23 · Z21: the Lumiose era's first cast (our own designs): Zéphyrine, who keeps Hotel Z, silver hair in a bun, a
+    // long plum coat with gold buttons over black; Taunie and Urbain, the era's young heroes (the one the player isn't is
+    // the player's partner), she in a mint jacket and a white cap, he in a mustard hoodie with a green scarf; and the
+    // night train's conductor in Lumiose Station, in a midnight-blue uniform and a peaked cap
+    "zephyrine": { "hairColor": "#d8d8e0", "hair": "Bun", "top": "#5a2a4a", "accent": "#e0b84a", "bottom": "#22222a", "shoes": "#2a2024", "eyes": "#5a4a6a", "coat": true, "lashes": true, "build": "Adult", "height": 1.06 },
+    "taunie": { "hairColor": "#3a2a2a", "hair": "Ponytail", "hat": "Cap", "hatColor": "#f4f4f2", "hatBand": "#3aa88a", "top": "#6ac8a8", "accent": "#f4f4f2", "bottom": "#2a2e3a", "shoes": "#f4f4f2", "eyes": "#3a4a5a", "jacket": true, "lashes": true, "blush": true },
+    "urbain": { "hairColor": "#2a2226", "hair": "Short", "top": "#d8a83a", "accent": "#3a8a4a", "bottom": "#2a2e3a", "shoes": "#3a3a44", "eyes": "#3a3a4a", "scarf": true, "blush": true },
+    "night_conductor": { "hairColor": "#4a3a30", "hat": "Cap", "hatColor": "#1e2440", "hatBand": "#e0b84a", "top": "#1e2440", "accent": "#e0b84a", "bottom": "#1e2440", "shoes": "#1a1a20", "eyes": "#3a3a4a", "mustache": true, "build": "Adult", "height": 1.06 }
   },
   // Kalos's cast in the grown kit (plan 30 · FM10; style guide, "Grown characters", "Kalos's cast"): the grown twin of
   // every look a person of Kalos stands as, asked for first wherever a look is asked in the grown kit
@@ -1006,7 +1014,12 @@
     "swimmer_m": { "hairColor": "#2a2224", "top": "#eac09a", "accent": "#eac09a", "bottom": "#2a3460", "shoes": "#eac09a", "swimsuit": true, "build": "Grown" },
     "swimmer_f": { "hairColor": "#3a2a26", "hair": "Ponytail", "hatBand": "#f6f6f8", "top": "#d83a3a", "accent": "#d83a3a", "bottom": "#d83a3a", "shoes": "#f0c8a4", "swimsuit": true, "lashes": true, "build": "Grown" },
     "teacher": { "hairColor": "#5a3a2c", "hair": "Bun", "top": "#f0e8e0", "accent": "#4a7a5a", "bottom": "#4a5a52", "shoes": "#3a2a2c", "eyes": "#3a2a2c", "glasses": "#3a3036", "skirt": true, "lashes": true, "build": "Grown" },
-    "tree_ione": { "skin": "#d8a882", "hairColor": "#c8ccd4", "hair": "Bun", "top": "#3e6a3a", "accent": "#e2c254", "bottom": "#2a3a26", "shoes": "#2a2420", "eyes": "#4a3a2c", "coat": true, "skirt": true, "lashes": true, "curved": false, "build": "GrownElder" }
+    "tree_ione": { "skin": "#d8a882", "hairColor": "#c8ccd4", "hair": "Bun", "top": "#3e6a3a", "accent": "#e2c254", "bottom": "#2a3a26", "shoes": "#2a2420", "eyes": "#4a3a2c", "coat": true, "skirt": true, "lashes": true, "curved": false, "build": "GrownElder" },
+    // Plan 23 · Z21: the Lumiose era's cast in the grown kit (the era walks as Kalos does)
+    "zephyrine": { "hairColor": "#d8d8e0", "hair": "Bun", "top": "#5a2a4a", "accent": "#e0b84a", "bottom": "#22222a", "shoes": "#2a2024", "eyes": "#5a4a6a", "coat": true, "buttoned": true, "lashes": true, "build": "GrownElder" },
+    "taunie": { "hairColor": "#3a2a2a", "hair": "Ponytail", "hat": "Cap", "hatColor": "#f4f4f2", "hatBand": "#3aa88a", "top": "#6ac8a8", "accent": "#f4f4f2", "bottom": "#2a2e3a", "shoes": "#f4f4f2", "eyes": "#3a4a5a", "jacket": true, "lashes": true, "blush": true, "build": "Teen" },
+    "urbain": { "hairColor": "#2a2226", "hair": "Short", "top": "#d8a83a", "accent": "#3a8a4a", "bottom": "#2a2e3a", "shoes": "#3a3a44", "eyes": "#3a3a4a", "scarf": true, "blush": true, "build": "Teen" },
+    "night_conductor": { "hairColor": "#4a3a30", "hat": "Cap", "hatColor": "#1e2440", "hatBand": "#e0b84a", "top": "#1e2440", "accent": "#e0b84a", "bottom": "#1e2440", "shoes": "#1a1a20", "eyes": "#3a3a4a", "mustache": true, "build": "Grown" }
   },
   // Names that are another look
   "same": { "trainer": "player", "lucas": "player", "grunt_m": "grunt", "black_belt": "blackbelt", "scientist_m": "scientist" },

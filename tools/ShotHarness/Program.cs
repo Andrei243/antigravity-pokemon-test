@@ -221,6 +221,8 @@ if (mode == "galar") h.GalarMode();
 if (mode == "paldea") h.PaldeaMode();
 // A shots pass (2026-11-12): the last waves' places with few shots or none (not part of all)
 if (mode == "leftovers") h.LeftoversMode();
+// Plan 23 · Z21: the Lumiose era's city, Hotel Z and its rooms (not part of all)
+if (mode == "lumiose") h.LumioseEraMode();
 if (mode == "alola") h.AlolaMode();
 if (mode == "ulaula") h.UlaulaMode();
 // Plan 23 · Z6: the rest of Akala and a totem's battle

@@ -1,0 +1,29 @@
+{
+  "displayName": {
+    "en": [
+      "Hotel Z"
+    ],
+    "text": [
+      "Hotel Z"
+    ]
+  },
+  "people": {},
+  "signs": {
+    "1,4": {
+      "en": [
+        "Guidebooks to Lumiose, each older than the last. The streets in them hardly match the streets outside."
+      ],
+      "text": [
+        "Ghiduri ale orașului Lumiose, fiecare mai vechi decât celălalt. Străzile din ele abia mai seamănă cu cele de afară."
+      ]
+    },
+    "3,4": {
+      "en": [
+        "A tall wardrobe with a brass Z on its door. There's room in it for everything you brought, and more."
+      ],
+      "text": [
+        "Un dulap înalt cu un Z de alamă pe ușă. E loc în el pentru tot ce ai adus, și chiar mai mult."
+      ]
+    }
+  }
+}

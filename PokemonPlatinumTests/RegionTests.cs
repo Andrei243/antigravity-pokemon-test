@@ -24,7 +24,7 @@ public class RegionTests
         Assert.Equal(
             new[] { "Sinnoh", "Kanto", "Johto", "Hoenn", "Unova", "Kalos", "Alola", "Galar", "Paldea", "Carpathia" },
             regions.Select(r => r.Id));
-        Assert.Equal(new[] { "Hisui", "Hub" }, RegionDatabase.All.Skip(regions.Count).Select(r => r.Id));
+        Assert.Equal(new[] { "Hisui", "Lumiose", "Hub" }, RegionDatabase.All.Skip(regions.Count).Select(r => r.Id));
         Assert.All(RegionDatabase.All.Skip(regions.Count), r => Assert.True(r.Side));
     }
 

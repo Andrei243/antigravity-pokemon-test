@@ -1,0 +1,32 @@
+{
+  "people": {
+    "watcher": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "At night the fences of the Wild Zones glow, and you can hear Pokémon calling behind them."
+        ],
+        "text": [
+          "Noaptea, gardurile din Wild Zones strălucesc și auzi Pokémonii strigând în spatele lor."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "RougeSign": {
+      "en": [
+        "Rouge District\nEast of the tower. Wild Zones opening soon."
+      ],
+      "text": [
+        "Cartierul Rouge\nLa est de turn. Wild Zones se deschid în curând."
+      ]
+    }
+  }
+}

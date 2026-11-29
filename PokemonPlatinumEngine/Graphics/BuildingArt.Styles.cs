@@ -207,6 +207,12 @@ internal static partial class BuildingArt
                 Wall = WallKind.Stucco, Roof = RoofShape.Flat, RoofColor = FlatGrey, Storeys = 4, Window = WindowKind.Sash, Balconies = true,
                 Band = true, Home = true, Accent = roof ?? Rgb(46, 132, 178), Gear = RoofGear.Vents
             },
+            // The Lumiose era (plan 23 · Z21): Lumiose's blocks rebuilt, pale stone under steep verdigris hips with a band of
+            // new render and iron balconies
+            Architecture.LumioseRebuilt => Pitched(WallKind.PaleStone, Rgb(86, 140, 124), RoofShape.Hip) with
+            {
+                Storeys = 3, Window = WindowKind.Sash, Balconies = true, Steep = true, Band = true, Accent = roof ?? Rgb(52, 92, 84)
+            },
             _ => Pitched(WallKind.Planks, Teal) with { Chimney = true, Shutters = true, FlowerBoxes = true }
         };
     }

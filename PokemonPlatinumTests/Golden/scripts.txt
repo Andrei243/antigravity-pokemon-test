@@ -7525,6 +7525,9 @@ way 1.0, from answer 1
   + beaten kalos_schoolgirl_adele
 way 1.1, from answer 2
   * battle kalos_schoolgirl_adele Lost
+=== LumioseCity_Station.Conductor
+from Conductor at 2,3 of LumioseCity_Station
+way -
 === LumioseCity_Station.Dexio
 from Dexio at 10,6 of LumioseCity_Station
 way -
@@ -7659,6 +7662,43 @@ way -
   Gustavine> Use it on one of them from your bag. Our counter sells more, should you need another.
   * fanfare FanfareItem
   + FLAG_KALOS_TRADE_SOCIETY_CORD
+=== LumioseZA_HotelZ.Bellhop
+from Bellhop at 11,6 of LumioseZA_HotelZ
+way -
+  Bellhop> Welcome to Hotel Z! Your room is up the stairs, whenever you need a rest.
+=== LumioseZA_HotelZ.Partner
+from {rival} at 9,7 of LumioseZA_HotelZ
+way -
+  Barry> Have you walked round the whole ring yet? From here up to the tower, then out past the Wild Zones and back!
+=== LumioseZA_HotelZ.Zephyrine
+from Zéphyrine at 2,4 of LumioseZA_HotelZ
+way -
+  Zéphyrine> Ah, there you are! The night train always brings someone interesting. Welcome to Hotel Z!
+  Zéphyrine> I'm Zéphyrine. I keep this hotel, and I've seen this city change more times than I can count.
+  Zéphyrine> Lumiose is being rebuilt from its streets up. Wild Pokémon have moved into the gaps between the old and the new.
+  Zéphyrine> A Trainer can't walk these streets alone. Three little ones came in off the square this week. Choose one to keep you company.
+  > Lucas chose Chikorita!
+  Zéphyrine> Splendid! And now, someone has been waiting for you all morning.
+  Barry> You're the new guest! I'm Barry. I arrived only yesterday, and I've already walked the whole city twice.
+  Barry> The tower in the middle, the five districts round it, the fenced ground where the Wild Zones are going... I'll show you everything!
+  Zéphyrine> Your room is up the stairs. The city is yours, Lucas.
+  * scene LumioseZA_HotelZ.Hotel Z
+  * open Starter
+  * endscene
+  = VAR_OBJECTIVE 0 -> 1199
+  = VAR_ZA_STORY 0 -> 1
+  = starters none/none -> Chikorita/Cyndaquil
+  + seen LumioseZA_HotelZ.Hotel Z
+=== LumioseZA_HotelZRoom.Bed
+from the tile read at 9,8 of LumioseZA_HotelZRoom
+way 0
+  > A deep bed with a brass Z on the headboard. Rest for a while?
+  > Lucas slept soundly. The team is rested and ready.
+  ? A deep bed with a brass Z on the headboard. Rest for a while? = Yes
+  * fade out
+  * fade in
+way 1, from answer 1
+  ? A deep bed with a brass Z on the headboard. Rest for a while? = No
 === MahaloTrail_RuinsOfConflict.TapuKoko
 from Tapu Koko at 5,4 of MahaloTrail_RuinsOfConflict
 way -
@@ -18178,6 +18218,11 @@ way -
 === common.LegendariesCaughtBefore
 from a trainer with lines of their own
 way -
+=== common.LumioseNewGame
+from a trainer with lines of their own
+way -
+  + FLAG_ZA_HIDE_PARTNER_LOBBY
+  + FLAG_ZA_STORY_BEGUN
 === common.Neighbour
 from a trainer with lines of their own
 way -

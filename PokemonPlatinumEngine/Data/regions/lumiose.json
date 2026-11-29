@@ -1,0 +1,60 @@
+{
+  "id": "Lumiose",
+  "folder": "lumiose",
+  // The era's battles are filmed as Kalos's are (plan 45 · BC6), its city being Kalos's own in another time
+  "battleCamera": "kalos",
+  "models": "lumiose",
+  // Lumiose City in another time (plan 23 · Z21, decision 11): Z2's drawing of the city copied and changed by hand where
+  // the era changes it (tools/MapDraw/lumiose). Every map of the era is its own: no warp joins it to Kalos's Lumiose
+  "map": "LumioseZA",
+  // The city's own Pokédex of 232, PokeAPI's "lumiose-city"
+  "dex": "lumiose-city",
+  "nationalUnlock": "HallOfFame",
+  // A side era off Kalos (plan 23 · Z21, decision 10): reached by a Champion of Kalos on the night train from Lumiose
+  // Station, and left by the same train from Hotel Z. A new game begun here (--region Lumiose) comes in at Hotel Z's
+  // lobby with nothing, and Zéphyrine, who keeps the hotel, hands over the first Pokémon
+  "hasStory": true,
+  // The era walks as Kalos does (plan 30 · FM1): free over the grid at the stick's tilt, in the grown body kit
+  "movement": { "directions": "Free", "speed": "Analog" },
+  "kit": "Grown",
+  // The era's two young heroes (the one the player isn't is the player's partner): Taunie beside the boy, Urbain beside
+  // the girl
+  "rivals": { "boy": "Taunie", "girl": "Urbain" },
+  "heroes": { "boy": "PLAYER", "girl": "DAWN" },
+  "starters": [ "Chikorita", "Tepig", "Totodile" ],
+  // The era's challenge is the night league of its streets, the Z-A Royale (plan 23 · Z23): ranks, not badges
+  "challenge": "royale",
+  "badges": [],
+  "gates": {},
+  "professor": {
+    "name": "Zéphyrine",
+    "look": "ZEPHYRINE",
+    "species": "Flabébé",
+    "lines": {
+      "hello": "Ah, there you are! The night train always brings someone interesting.",
+      "welcome": "Welcome to Lumiose City, and welcome to Hotel Z!",
+      "myName": "I'm Zéphyrine. I keep this hotel, and I've watched this city change more times than I can count.",
+      "world": "Lumiose is being rebuilt from its streets up, and wild Pokémon have moved into the gaps between the old and the new.",
+      "oneOfThem": "This little one lives in the flower box by my desk. It came in off the street one spring and never left.",
+      "liveAlongside": "The city means to make room for people and Pokémon both. Not everyone agrees on how.",
+      "study": "So I keep my doors open to Trainers like you, who might help the two find their way.",
+      "enough": "But listen to me go on! Tell me about yourself.",
+      "boyOrGirl": "Are you a boy, or are you a girl?",
+      "askName": "And what name shall I write in the register?",
+      "nextDoor": "Another young guest arrived only yesterday, and has been asking about you ever since.",
+      "neverStill": "You'll find them out on the streets from morning to midnight.",
+      "fineName": "{name}! A fine name for the register.",
+      "ofCourse": "I've a feeling the two of you will be inseparable.",
+      "story": "{name}, your story in Lumiose begins here, in Hotel Z, on the south side of the city.",
+      "offYouGo": "Now then, the city is waiting!"
+    }
+  },
+  // The place a white-out goes back to: the city's Pokémon Center by the south square, beside Hotel Z
+  "spawns": [
+    { "id": 1, "area": "za_bleu", "x": 65, "y": 124, "room": "LumioseZA_PokemonCenter" }
+  ],
+  // Plan 18 · W4: the levels a team that crossed from Kalos meets the era's at (ours: a side era off Kalos climbs from
+  // Diantha's 205 as Hisui does from Cynthia's, its own levels reaching about 70 at their end), until the user rules
+  // otherwise; the Royale's ranks are no Badges, so no cap table until plan 23 · Z23
+  "levels": [[2, 205], [70, 222]]
+}

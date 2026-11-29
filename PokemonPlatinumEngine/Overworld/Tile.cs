@@ -398,7 +398,11 @@ public enum Architecture
     /// <summary>Whitewash over a blue dado under hips of reed thatch with deep eaves: the fishermen's houses of the delta.</summary>
     Delta,
     /// <summary>White stucco blocks of four storeys with balconies under flat roofs: the resort along the beach (after the Black Sea coast).</summary>
-    Coast
+    Coast,
+
+    // The Lumiose era (plan 23 · Z21): drawn from Z2's city, a row of the style guide's "Buildings" first
+    /// <summary>Pale stone of three storeys with a band of new render under steep verdigris hips: Lumiose rebuilt (the Lumiose era, plan 23 · Z21).</summary>
+    LumioseRebuilt
 }
 
 /// <summary>Visual theme for indoor maps; <see cref="None"/> means the map is outdoors.</summary>

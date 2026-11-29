@@ -1,0 +1,21 @@
+{
+  // Bleu District (plan 23 · Z21): the Lumiose era's city, Z2's drawing copied and changed by hand; our words.
+  // Every door but those listed stays shut until a later session builds its room (plan 23 · Z22 to Z24)
+  "area": "za_bleu",
+  "bgmTrack": "lumiose/city",
+  "trees": "Round",
+  "architecture": "LumioseRebuilt",
+  "doors": [
+    { "warp": 12, "map": "LumioseZA_HotelZ", "x": 6, "y": 10, "facing": "Up" },
+    { "warp": 13, "map": "LumioseZA_PokemonCenter", "x": 8, "y": 12, "facing": "Up" }
+  ],
+  "locked": [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15 ],
+  "people": {
+    "porter": { "name": "Porter", "npcType": "Gentleman", "dialog": ["Hotel Z, just there by the square. Mademoiselle Zéphyrine never turns a traveller away."] },
+    "guide": { "name": "Guide", "npcType": "Lady", "dialog": ["The fenced ground by the east boulevards? Wild Zones, they're calling them. Pokémon living right in the middle of the city!"] }
+  },
+  "signs": {
+    "BleuSign": "Bleu District\nSouth of the tower, by the square.",
+    "CitySign": "Lumiose City\nRebuilding for people and Pokémon alike. Hotel Z is on your left."
+  }
+}

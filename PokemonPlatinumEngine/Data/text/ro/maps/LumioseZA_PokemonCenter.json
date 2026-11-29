@@ -1,0 +1,87 @@
+{
+  "displayName": {
+    "en": [
+      "Pokémon Center"
+    ],
+    "text": [
+      "Centrul Pokémon"
+    ]
+  },
+  "people": {
+    "nurse": {
+      "name": {
+        "en": [
+          "Nurse Joy"
+        ],
+        "text": [
+          "Asistenta Joy"
+        ]
+      }
+    },
+    "12,3": {
+      "name": {
+        "en": [
+          "PC Terminal"
+        ],
+        "text": [
+          "Terminal PC"
+        ]
+      }
+    },
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Clerk: Welcome! The Poké Mart counter is open. What can I get you?"
+        ],
+        "text": [
+          "Vânzător: Bun venit! Ghișeul Poké Mart e deschis. Cu ce te pot servi?"
+        ]
+      }
+    },
+    "hiker": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumeț"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The builders say the new Lumiose will be finished in a year. They said the same last year, and the year before."
+        ],
+        "text": [
+          "Constructorii spun că noul Lumiose va fi gata într-un an. Au spus la fel și anul trecut, și anul dinainte."
+        ]
+      }
+    },
+    "lass": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Everyone who comes to the Royale stops here first. You can tell the newcomers: they stare at the tower all evening."
+        ],
+        "text": [
+          "Toți cei care vin la Royale trec întâi pe aici. Îi recunoști pe nou-veniți: se uită la turn toată seara."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

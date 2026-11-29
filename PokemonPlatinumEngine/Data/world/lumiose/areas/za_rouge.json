@@ -1,0 +1,27 @@
+{
+  "key": "za_rouge",
+  "index": 4,
+  "name": "Rouge District",
+  "matrix": 0,
+  "kind": "City",
+  "sign": "City",
+  "weather": "Clear",
+  "camera": "",
+  "battleBackground": "",
+  "dayMusic": "LUMIOSE_ERA",
+  "nightMusic": "LUMIOSE_ERA",
+  "bike": false,
+  "running": true,
+  "escapeRope": false,
+  "fly": false,
+  "warps": [
+    { "x": 103, "z": 73, "to": "za_building", "toWarp": 0 }
+  ],
+  "objects": [
+    { "id": "watcher", "looks": "lass", "movement": "look_west", "x": 112, "z": 76, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" }
+  ],
+  "signs": [
+    { "x": 117, "z": 80, "type": 0, "script": "RougeSign" }
+  ],
+  "triggers": []
+}

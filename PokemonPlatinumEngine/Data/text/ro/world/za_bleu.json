@@ -1,0 +1,58 @@
+{
+  "people": {
+    "porter": {
+      "name": {
+        "en": [
+          "Porter"
+        ],
+        "text": [
+          "Hamal"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Hotel Z, just there by the square. Mademoiselle Zéphyrine never turns a traveller away."
+        ],
+        "text": [
+          "Hotel Z, chiar acolo, lângă piață. Domnișoara Zéphyrine nu întoarce niciodată un călător din drum."
+        ]
+      }
+    },
+    "guide": {
+      "name": {
+        "en": [
+          "Guide"
+        ],
+        "text": [
+          "Ghid"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The fenced ground by the east boulevards? Wild Zones, they're calling them. Pokémon living right in the middle of the city!"
+        ],
+        "text": [
+          "Terenul îngrădit de lângă bulevardele din est? Wild Zones, așa le zic. Pokémoni care trăiesc chiar în mijlocul orașului!"
+        ]
+      }
+    }
+  },
+  "signs": {
+    "BleuSign": {
+      "en": [
+        "Bleu District\nSouth of the tower, by the square."
+      ],
+      "text": [
+        "Cartierul Bleu\nLa sud de turn, lângă piață."
+      ]
+    },
+    "CitySign": {
+      "en": [
+        "Lumiose City\nRebuilding for people and Pokémon alike. Hotel Z is on your left."
+      ],
+      "text": [
+        "Orașul Lumiose\nSe reconstruiește pentru oameni și Pokémoni deopotrivă. Hotel Z e pe stânga."
+      ]
+    }
+  }
+}

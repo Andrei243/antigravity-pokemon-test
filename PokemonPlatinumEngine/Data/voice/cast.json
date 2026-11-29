@@ -387,6 +387,10 @@
       "note": "first spoken at GalarMine.txt(8)",
       "provisional": true
     },
+    "bellhop": {
+      "note": "first spoken at LumioseZA_HotelZ.txt(66)",
+      "provisional": true
+    },
     "ben": {
       "note": "first spoken at goldenrod_radio_tower_4f.txt(52)",
       "provisional": true
@@ -4187,6 +4191,10 @@
     },
     "commuter": {
       "note": "first spoken at KiloudeCity_Station.txt(27)",
+      "provisional": true
+    },
+    "conductor": {
+      "note": "first spoken at LumioseCity_Station.txt(179)",
       "provisional": true
     },
     "confectioner": {
@@ -11674,6 +11682,10 @@
         "accent": "en-us"
       }
     },
+    "zephyrine": {
+      "note": "first spoken at LumioseZA_HotelZ.txt(22)",
+      "provisional": true
+    },
     "zinzolin": {
       "note": "first spoken at plasma_frigate.txt(50)",
       "provisional": true
@@ -11738,6 +11750,7 @@
     "Bea": "bea",
     "Beauty": "beauty",
     "Bede": "bede",
+    "Bellhop": "bellhop",
     "Ben": "ben",
     "Benga": "benga",
     "Beni": "beni",
@@ -11823,6 +11836,7 @@
     "Commander Mars": "mars",
     "Commander Saturn": "saturn",
     "Commuter": "commuter",
+    "Conductor": "conductor",
     "Confectioner": "confectioner",
     "Contest Lady": "contest_lady",
     "Cook": "cook",
@@ -12379,6 +12393,7 @@
     "Young Man": "young_man",
     "Youngster": "look:youngster",
     "Zac": "zac",
+    "Zéphyrine": "zephyrine",
     "Zinzolin": "zinzolin",
     "Zuki": "zuki"
   },
