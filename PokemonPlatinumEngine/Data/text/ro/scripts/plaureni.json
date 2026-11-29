@@ -1,0 +1,86 @@
+{
+  "Boatman": [
+    {
+      "en": [
+        "Boatman Nae"
+      ],
+      "text": [
+        "Barcagiul Nae"
+      ]
+    },
+    {
+      "en": [
+        "Nobody walks to Plaureni. The island's between two arms of the river, and the meadow's past the second."
+      ],
+      "text": [
+        "Nimeni nu ajunge pe jos la Plaureni. Insula e între două brațe ale râului, iar poiana e dincolo de al doilea."
+      ]
+    },
+    {
+      "en": [
+        "Want a boat? It's an old lotcă, flat-bottomed, but it floats. Bring it back when you leave the country."
+      ],
+      "text": [
+        "Vrei o barcă? E o lotcă veche, cu fundul lat, dar plutește. Adu-o înapoi când pleci din țară."
+      ]
+    },
+    {
+      "en": [
+        "{player} borrowed Boatman Nae's lotcă! Deep water in the delta can be crossed now."
+      ],
+      "text": [
+        "{player} a împrumutat lotca barcagiului Nae! Acum poți trece apele adânci ale deltei."
+      ]
+    },
+    {
+      "en": [
+        "Pole it along the reeds and mind the pelicans. They own the river, we only borrow it."
+      ],
+      "text": [
+        "Împinge-o cu prăjina pe lângă stuf și ai grijă la pelicani. Râul e al lor, noi doar îl împrumutăm."
+      ]
+    },
+    {
+      "en": [
+        "How's the lotcă? Keep it as long as you like. I've got three, and two of them leak."
+      ],
+      "text": [
+        "Cum merge lotca? Ține-o cât vrei. Am trei, și două dintre ele iau apă."
+      ]
+    },
+    {
+      "en": [
+        "Then it's a long swim. I don't recommend it. The pike are bigger than you'd think."
+      ],
+      "text": [
+        "Atunci ai de înotat mult. Nu te sfătuiesc. Știucile sunt mai mari decât crezi."
+      ]
+    }
+  ],
+  "BunicaVeta": [
+    {
+      "en": [
+        "Bunica Veta"
+      ],
+      "text": [
+        "Bunica Veta"
+      ]
+    },
+    {
+      "en": [
+        "The professor came all the way down from the plateau to write down my tale of the Ielele. My grandson still sends her feathers."
+      ],
+      "text": [
+        "Profesoara a coborât tocmai de pe platou ca să-mi scrie povestea Ielelor. Nepotul meu încă îi trimite pene."
+      ]
+    },
+    {
+      "en": [
+        "Don't go to the trampled meadow at night unless you're with someone who knows it. The fairies dance there, and they take what they like."
+      ],
+      "text": [
+        "Nu te duce noaptea în poiana călcată decât cu cineva care o cunoaște. Acolo joacă zânele, și iau ce le place."
+      ]
+    }
+  ]
+}

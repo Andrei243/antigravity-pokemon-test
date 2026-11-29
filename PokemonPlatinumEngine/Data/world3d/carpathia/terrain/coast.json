@@ -1,0 +1,43 @@
+{
+  // What shapes the coast and the delta (plan 46 · CP19) on the region's base height of four metres: the delta's low
+  // ground of reed islands, the two arms of the great river through it to the sea, the sea's floor east of the shore,
+  // and the province's walls, the eastern hills' wooded feet on the west and north and the bluffs on the south, too
+  // steep to climb (over 40°, plan 32's decision 14), so that nothing beyond what is built is reached. Our own land
+  "brushes": [
+    // The province's walls first, so that the delta's ground and the sea cut into them where they meet
+    { "kind": "plateau", "name": "the eastern hills' feet, west of the coast", "polygon": [[1190, 336], [1234, 336], [1234, 1012], [1190, 1012]], "height": 20, "falloff": 7 },
+    { "kind": "plateau", "name": "the eastern hills' feet, north of the delta", "polygon": [[1190, 336], [1500, 336], [1500, 372], [1190, 372]], "height": 20, "falloff": 7 },
+    { "kind": "plateau", "name": "the bluffs south of Pescărușa", "polygon": [[1190, 970], [1500, 970], [1500, 1012], [1190, 1012]], "height": 12, "falloff": 7 },
+    // The delta's low ground, a metre over its water, easing up to the coast's four metres south of the great arm
+    { "kind": "plateau", "name": "the delta's low ground", "polygon": [[1236, 378], [1500, 378], [1500, 596], [1236, 596]], "height": 1.2, "falloff": 22 },
+    // The two arms of the great river through the delta, under the rivers of water.json: the great arm (Brațul Mare)
+    // between Route 14's bank and Plaureni's island, and the fairies' arm (Brațul Ielelor) between the island and the
+    // meadow; each begins at the hills' foot, so nobody swims round it
+    { "kind": "channel", "name": "the great arm's bed", "points": [[1232, 578], [1300, 574], [1380, 580], [1440, 576], [1512, 578]], "width": 28, "depth": 3.4 },
+    { "kind": "channel", "name": "the fairies' arm's bed", "points": [[1232, 464], [1300, 460], [1370, 468], [1440, 464], [1512, 466]], "width": 26, "depth": 3.4 },
+    // The sea's floor east of the shore, a beach of sand easing down from the land
+    { "kind": "plateau", "name": "the sea's floor", "polygon": [[1500, 320], [1640, 320], [1640, 1020], [1500, 1020]], "height": -6, "falloff": 22 }
+  ],
+  "paint": [
+    // The beach along the shore, sand from the town's edge to the water
+    { "cover": "Sand", "polygon": [[1470, 380], [1540, 380], [1540, 968], [1470, 968]], "maxY": 3.6 },
+    // Pescărușa's quay and promenade, paving along the shore and under the casino
+    { "cover": "Paving", "polygon": [[1300, 926], [1478, 926], [1478, 944], [1300, 944]] },
+    { "cover": "Paving", "polygon": [[1460, 820], [1480, 820], [1480, 944], [1460, 944]] },
+    // The town's square before the gym, packed earth
+    { "cover": "Path", "at": [1352, 876], "radius": 14 },
+    // Route 14's long grass either side of the road along the coast
+    { "cover": "GrassDeep", "polygon": [[1270, 650], [1320, 650], [1320, 760], [1270, 760]] },
+    { "cover": "GrassDeep", "polygon": [[1400, 640], [1450, 640], [1450, 740], [1400, 740]] },
+    // The delta's reeds and mud: the island's reedbeds round the village, and the meadow's trampled reeds
+    { "cover": "Mud", "polygon": [[1236, 440], [1500, 440], [1500, 596], [1236, 596]], "maxY": 1.0 },
+    { "cover": "GrassDeep", "polygon": [[1250, 482], [1300, 482], [1300, 560], [1250, 560]], "minY": 0.9 },
+    { "cover": "GrassDeep", "polygon": [[1440, 482], [1470, 482], [1470, 560], [1440, 560]], "minY": 0.9 },
+    { "cover": "GrassLight", "polygon": [[1360, 390], [1440, 390], [1440, 446], [1360, 446]], "minY": 0.9 },
+    { "cover": "GrassDeep", "polygon": [[1250, 386], [1356, 386], [1356, 446], [1250, 446]], "minY": 0.9 },
+    // The walls grassed over, never bare rock
+    { "cover": "Grass", "polygon": [[1180, 320], [1244, 320], [1244, 1020], [1180, 1020]], "minY": 4.3 },
+    { "cover": "Grass", "polygon": [[1180, 320], [1510, 320], [1510, 382], [1180, 382]], "minY": 1.5 },
+    { "cover": "Grass", "polygon": [[1180, 962], [1510, 962], [1510, 1020], [1180, 1020]], "minY": 4.3 }
+  ]
+}

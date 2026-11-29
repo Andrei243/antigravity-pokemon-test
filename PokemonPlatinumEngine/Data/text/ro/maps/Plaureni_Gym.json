@@ -1,0 +1,85 @@
+{
+  "displayName": {
+    "en": [
+      "Plaureni Gym"
+    ],
+    "text": [
+      "Arena din Plaureni"
+    ]
+  },
+  "people": {
+    "carpathia_gym_trainer_tudor": {
+      "name": {
+        "en": [
+          "Tudor"
+        ],
+        "text": [
+          "Tudor"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Tudor: Pavel says a reed bends and doesn't break. My birds don't bend either!"
+        ],
+        "text": [
+          "Antrenorul de Arenă Tudor: Pavel zice că trestia se îndoaie și nu se frânge. Păsările mele nici nu se îndoaie!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Tudor: Bent. And broken, a little."
+        ],
+        "text": [
+          "Antrenorul de Arenă Tudor: Îndoit. Și puțin frânt."
+        ]
+      }
+    },
+    "carpathia_gym_trainer_lia": {
+      "name": {
+        "en": [
+          "Lia"
+        ],
+        "text": [
+          "Lia"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Lia: I can ring every bell on the reed towers before the gulls wake up. Can you beat that?"
+        ],
+        "text": [
+          "Antrenoarea de Arenă Lia: Pot suna toate clopotele de pe turnurile de stuf înainte să se trezească pescărușii. Poți mai bine?"
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Lia: You can. I'll ring a bell for you."
+        ],
+        "text": [
+          "Antrenoarea de Arenă Lia: Poți. O să sun un clopot pentru tine."
+        ]
+      }
+    },
+    "gym_guide": {
+      "name": {
+        "en": [
+          "Gym Guide"
+        ],
+        "text": [
+          "Ghidul Arenei"
+        ]
+      }
+    },
+    "stufaru": {
+      "name": {
+        "en": [
+          "Pavel"
+        ],
+        "text": [
+          "Pavel"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

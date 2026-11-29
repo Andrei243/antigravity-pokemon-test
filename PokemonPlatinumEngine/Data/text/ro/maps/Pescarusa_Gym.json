@@ -1,0 +1,85 @@
+{
+  "displayName": {
+    "en": [
+      "Pescărușa Gym"
+    ],
+    "text": [
+      "Arena din Pescărușa"
+    ]
+  },
+  "people": {
+    "carpathia_gym_trainer_marin": {
+      "name": {
+        "en": [
+          "Marin"
+        ],
+        "text": [
+          "Marin"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Marin: The tide's coming in, and so am I! Nicoleta's at the far end, if you can swim that far."
+        ],
+        "text": [
+          "Antrenorul de Arenă Marin: Vine fluxul, și vin și eu! Nicoleta e în capăt, dacă poți înota până acolo."
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Marin: Washed up. Go on, the leader's waiting by the tide charts."
+        ],
+        "text": [
+          "Antrenorul de Arenă Marin: M-a aruncat valul la mal. Du-te, liderul te așteaptă lângă hărțile mareelor."
+        ]
+      }
+    },
+    "carpathia_gym_trainer_irina": {
+      "name": {
+        "en": [
+          "Irina"
+        ],
+        "text": [
+          "Irina"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Irina: I trained in the harbour all winter. The water was cold. You will be too!"
+        ],
+        "text": [
+          "Antrenoarea de Arenă Irina: M-am antrenat în port toată iarna. Apa a fost rece. Și ție o să-ți fie!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Irina: Brr. I think I need a towel."
+        ],
+        "text": [
+          "Antrenoarea de Arenă Irina: Brr. Cred că am nevoie de un prosop."
+        ]
+      }
+    },
+    "gym_guide": {
+      "name": {
+        "en": [
+          "Gym Guide"
+        ],
+        "text": [
+          "Ghidul Arenei"
+        ]
+      }
+    },
+    "valureanu": {
+      "name": {
+        "en": [
+          "Nicoleta"
+        ],
+        "text": [
+          "Nicoleta"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

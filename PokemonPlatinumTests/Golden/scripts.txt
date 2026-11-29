@@ -8408,6 +8408,52 @@ way 0
 way 1, from answer 1
   * battle leader_wake Lost
   * scene over, unseen
+=== Pescarusa_Casino.Keeper
+from Keeper at 14,11 of Pescarusa_Casino
+way -
+  Keeper> Fifty years since the last card was dealt in here. I still set out a biscuit for the sprite every night. It's always gone.
+=== Pescarusa_Casino.SpiridusTale
+from Nicoleta at 8,4 of Pescarusa_Casino
+way -
+  Nicoleta> Every old house on the coast has a spiriduș, a sprite no bigger than a loaf, that lives behind the stove or under a table.
+  Nicoleta> Treat it kindly and it doubles whatever you give your house. A spoonful of flour feeds two. A coin buys twice.
+  Nicoleta> This one has lived under the card tables since before my grandmother. It was born from the gamblers' luck, they say.
+  Nicoleta> In a battle, tell its tale and the things you use work twice over. But leave it a biscuit, or it doubles your troubles too.
+  > Lucas learned the tale of the Spiriduș!
+  > It was written into the Book of Tales.
+  Nicoleta> Tell it when it matters. And come back to the coast when the tide tables say something odd. They usually do.
+  * scene Pescarusa_Casino.The Spiridus tale
+  * fanfare FanfareKeyItem
+  * endscene
+  + FLAG_TALE_SPIRIDUS
+  + seen Pescarusa_Casino.The Spiridus tale
+=== Pescarusa_Gym.GymGuide
+from Gym Guide at 5,13 of Pescarusa_Gym
+way -
+  Gym Guide> Nicoleta's Water types ride the tide in and out. Something with leaves or lightning won't mind getting wet.
+=== Pescarusa_Gym.Leader
+from Nicoleta at 7,3 of Pescarusa_Gym
+way 0
+  Nicoleta> High water was at ten past four this morning. I knew you'd come in on the next one. I'm Nicoleta, the leader here.
+  Nicoleta> Professor Sorescu taught me that the sea keeps time better than any clock. Let's see if you can keep up with it!
+  Nicoleta> Out with the tide, and you're still standing. That's the Water Badge, fairly won.
+  > Lucas received the Water Badge from Nicoleta!
+  Nicoleta> Every leader keeps a tale. Mine lives in the old casino on the promenade, in the card room. Come, I'll tell it there.
+  * scene Pescarusa_Gym.Nicoleta
+  * battle carpathia_valureanu_b0 Won
+  * fanfare FanfareBadge
+  * defeat carpathia_gym_trainer_marin
+  * defeat carpathia_gym_trainer_irina
+  * endscene
+  + FLAG_CARPATHIA_VALUREANU_AT_CASINO
+  + beaten carpathia_gym_trainer_irina
+  + beaten carpathia_gym_trainer_marin
+  + beaten carpathia_valureanu_b0
+  = badges Carpathia 0 -> 1
+  + seen Pescarusa_Gym.Nicoleta
+way 1, from answer 1
+  * battle carpathia_valureanu_b0 Lost
+  * scene over, unseen
 === PlaiulSoarelui_Observatory.Costel
 from Costel at 10,7 of PlaiulSoarelui_Observatory
 way -
@@ -8416,6 +8462,33 @@ way -
 from Professor Sorescu at 7,5 of PlaiulSoarelui_Observatory
 way -
   Professor Sorescu> Costel's waiting outside with his map. He's been folding and unfolding it since breakfast.
+=== Plaureni_Gym.GymGuide
+from Gym Guide at 5,13 of Plaureni_Gym
+way -
+  Gym Guide> Pavel's birds ride the delta's winds all day. Rock and ice knock them out of the sky, and so does lightning.
+=== Plaureni_Gym.Leader
+from Pavel at 7,3 of Plaureni_Gym
+way 0
+  Pavel> You came over the water. Good. Anyone who'll pole a lotcă through the reeds has the patience for my birds.
+  Pavel> I'm Pavel, the leader here. A reed bends in every wind and never breaks. Let's see if you do!
+  Pavel> Bent, not broken. That's the Flying Badge. My grandmother would say you've earned a tale with it.
+  > Lucas received the Flying Badge from Pavel!
+  Pavel> Mine belongs to the trampled meadow across the fairies' arm. Meet me there after dark, and I'll tell it where it happened.
+  * scene Plaureni_Gym.Pavel
+  * battle carpathia_stufaru_b0 Won
+  * fanfare FanfareBadge
+  * defeat carpathia_gym_trainer_tudor
+  * defeat carpathia_gym_trainer_lia
+  * endscene
+  + FLAG_CARPATHIA_STUFARU_AT_MEADOW
+  + beaten carpathia_gym_trainer_lia
+  + beaten carpathia_gym_trainer_tudor
+  + beaten carpathia_stufaru_b0
+  = badges Carpathia 0 -> 10
+  + seen Plaureni_Gym.Pavel
+way 1, from answer 1
+  * battle carpathia_stufaru_b0 Lost
+  * scene over, unseen
 === PlayerHouse.DoorWarning
 from the trigger at 6,10 of PlayerHouse
 way -

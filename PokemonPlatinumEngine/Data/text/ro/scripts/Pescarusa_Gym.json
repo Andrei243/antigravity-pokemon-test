@@ -1,0 +1,86 @@
+{
+  "GymGuide": [
+    {
+      "en": [
+        "Gym Guide"
+      ],
+      "text": [
+        "Ghidul Arenei"
+      ]
+    },
+    {
+      "en": [
+        "Nicoleta's Water types ride the tide in and out. Something with leaves or lightning won't mind getting wet."
+      ],
+      "text": [
+        "Pokémonii de tip Apă ai Nicoletei vin și pleacă odată cu mareea. Ceva cu frunze sau cu fulgere nu se teme să se ude."
+      ]
+    },
+    {
+      "en": [
+        "The Water Badge! She'll be in the old casino on the promenade. She likes to tell the sprite's tale where it lives."
+      ],
+      "text": [
+        "Insigna Apă! O găsești în vechiul cazinou de pe faleză. Îi place să spună povestea spiridușului acolo unde trăiește."
+      ]
+    }
+  ],
+  "Leader": [
+    {
+      "en": [
+        "Nicoleta"
+      ],
+      "text": [
+        "Nicoleta"
+      ]
+    },
+    {
+      "en": [
+        "High water was at ten past four this morning. I knew you'd come in on the next one. I'm Nicoleta, the leader here."
+      ],
+      "text": [
+        "Fluxul a fost azi la patru și zece dimineața. Știam că vii cu următorul. Sunt Nicoleta, liderul de aici."
+      ]
+    },
+    {
+      "en": [
+        "Professor Sorescu taught me that the sea keeps time better than any clock. Let's see if you can keep up with it!"
+      ],
+      "text": [
+        "Profesorul Sorescu m-a învățat că marea ține timpul mai bine decât orice ceas. Să vedem dacă poți ține pasul cu ea!"
+      ]
+    },
+    {
+      "en": [
+        "Out with the tide, and you're still standing. That's the Water Badge, fairly won."
+      ],
+      "text": [
+        "A venit refluxul, și tu tot în picioare ești. Iată Insigna Apă, câștigată cinstit."
+      ]
+    },
+    {
+      "en": [
+        "{player} received the Water Badge from Nicoleta!"
+      ],
+      "text": [
+        "{player} a primit Insigna Apă de la Nicoleta!"
+      ]
+    },
+    {
+      "en": [
+        "Every leader keeps a tale. Mine lives in the old casino on the promenade, in the card room. Come, I'll tell it there."
+      ],
+      "text": [
+        "Fiecare lider păstrează o poveste. A mea trăiește în vechiul cazinou de pe faleză, în sala de cărți. Vino, ți-o spun acolo."
+      ]
+    },
+    {
+      "en": [
+        "The tide tables say there's a storm in three weeks. Professor Sorescu says the sun says otherwise. We'll see."
+      ],
+      "text": [
+        "Tabelele mareelor zic că vine o furtună peste trei săptămâni. Profesorul Sorescu zice că soarele spune altceva. Vom vedea."
+      ]
+    }
+  ]
+}

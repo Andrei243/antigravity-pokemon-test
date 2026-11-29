@@ -1,0 +1,224 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "The card room is as bright as noon. Gold light pours down from the dome, though the sun set an hour ago."
+      ],
+      "text": [
+        "Sala de cărți e luminoasă ca la amiază. Din cupolă curge o lumină aurie, deși soarele a apus de o oră."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "{player}! You saw it too? The sun's been down an hour and the whole town's still gold. Look up!"
+      ],
+      "text": [
+        "{player}! Ai văzut și tu? Soarele a apus de o oră și tot orașul e încă auriu. Uită-te în sus!"
+      ]
+    },
+    {
+      "en": [
+        "Sabina"
+      ],
+      "text": [
+        "Sabina"
+      ]
+    },
+    {
+      "en": [
+        "Isn't it lovely? A hundred mirrors on the dome, and every one of them gives the sunset back. Nobody here has to sleep."
+      ],
+      "text": [
+        "Nu-i așa că e minunat? O sută de oglinzi pe cupolă, și fiecare dă apusul înapoi. Aici nimeni nu mai trebuie să doarmă."
+      ]
+    },
+    {
+      "en": [
+        "I am Sabina Oglindaru, of Team Zenith. We are giving the country a day without end. Tonight, Pescărușa is the first."
+      ],
+      "text": [
+        "Sunt Sabina Oglindaru, din Echipa Zenit. Dăruim țării o zi fără sfârșit. În noaptea asta, Pescărușa e primul."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "A day without end? Then when does anyone sing under the stars? {player}, I'm not letting her keep the night!"
+      ],
+      "text": [
+        "O zi fără sfârșit? Și atunci când mai cântă cineva sub stele? {player}, nu-i las noaptea!"
+      ]
+    },
+    {
+      "en": [
+        "Sabina"
+      ],
+      "text": [
+        "Sabina"
+      ]
+    },
+    {
+      "en": [
+        "Two of you? Then two of us. Stiller, the circuit can wait a minute."
+      ],
+      "text": [
+        "Doi? Atunci și noi doi. Stiller, circuitul poate să aștepte un minut."
+      ]
+    },
+    {
+      "en": [
+        "Sabina"
+      ],
+      "text": [
+        "Sabina"
+      ]
+    },
+    {
+      "en": [
+        "Well. The rehearsal went better for you than for me. It was only a rehearsal, you understand."
+      ],
+      "text": [
+        "Ei bine. Repetiția a mers mai bine pentru voi decât pentru mine. A fost doar o repetiție, să știți."
+      ]
+    },
+    {
+      "en": [
+        "When the real dawn comes, it won't end, and there will be no circuit to break. Stiller, the lights."
+      ],
+      "text": [
+        "Când vor veni zorile adevărate, nu se vor mai sfârși, și nu va mai fi niciun circuit de rupt. Stiller, luminile."
+      ]
+    },
+    {
+      "en": [
+        "The mirrors go dark all at once. Night falls on the port in a single breath, and the sea is suddenly loud."
+      ],
+      "text": [
+        "Oglinzile se sting toate deodată. Noaptea cade peste port într-o singură suflare, și marea se aude deodată tare."
+      ]
+    },
+    {
+      "en": [
+        "Sabina was gone, and the Stiller with her. Out on the water, a boat's engine fades away to the south."
+      ],
+      "text": [
+        "Sabina dispăruse, și Stillerul odată cu ea. Pe apă, motorul unei bărci se stinge spre sud."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "There it is. The night! I knew it was hiding somewhere. You were great, {player}. I'll beat you myself next time."
+      ],
+      "text": [
+        "Uite-o. Noaptea! Știam eu că se ascunde pe undeva. Ai fost grozav, {player}. Data viitoare te bat chiar eu."
+      ]
+    },
+    {
+      "en": [
+        "In a dark window of the card room, a small shape peers out at the stars, and is gone."
+      ],
+      "text": [
+        "Într-o fereastră întunecată a sălii de cărți, o mică siluetă privește la stele și dispare."
+      ]
+    }
+  ],
+  "Keeper": [
+    {
+      "en": [
+        "Keeper"
+      ],
+      "text": [
+        "Paznica"
+      ]
+    },
+    {
+      "en": [
+        "Fifty years since the last card was dealt in here. I still set out a biscuit for the sprite every night. It's always gone."
+      ],
+      "text": [
+        "De cincizeci de ani nu s-a mai împărțit nicio carte aici. Tot îi las spiridușului un biscuit în fiecare seară. Dimineața nu mai e."
+      ]
+    },
+    {
+      "en": [
+        "Mirrors on my dome! The cheek. The sprite was out on the sill all night after they went, looking at the stars."
+      ],
+      "text": [
+        "Oglinzi pe cupola mea! Ce obrăznicie. După ce au plecat, spiridușul a stat toată noaptea pe pervaz, uitându-se la stele."
+      ]
+    }
+  ],
+  "SpiridusTale": [
+    {
+      "en": [
+        "Nicoleta"
+      ],
+      "text": [
+        "Nicoleta"
+      ]
+    },
+    {
+      "en": [
+        "Every old house on the coast has a spiriduș, a sprite no bigger than a loaf, that lives behind the stove or under a table."
+      ],
+      "text": [
+        "Fiecare casă veche de pe coastă are un spiriduș, un duh nu mai mare decât o pâine, care trăiește după sobă sau sub masă."
+      ]
+    },
+    {
+      "en": [
+        "Treat it kindly and it doubles whatever you give your house. A spoonful of flour feeds two. A coin buys twice."
+      ],
+      "text": [
+        "Poartă-te frumos cu el și îți dublează tot ce aduci în casă. O lingură de făină hrănește doi. Un ban cumpără de două ori."
+      ]
+    },
+    {
+      "en": [
+        "This one has lived under the card tables since before my grandmother. It was born from the gamblers' luck, they say."
+      ],
+      "text": [
+        "Acesta trăiește sub mesele de cărți de dinainte de bunica mea. S-a născut din norocul jucătorilor, așa se spune."
+      ]
+    },
+    {
+      "en": [
+        "In a battle, tell its tale and the things you use work twice over. But leave it a biscuit, or it doubles your troubles too."
+      ],
+      "text": [
+        "Într-o luptă, spune-i povestea și obiectele pe care le folosești lucrează de două ori. Dar lasă-i un biscuit, că altfel îți dublează și necazurile."
+      ]
+    },
+    {
+      "en": [
+        "Tell it when it matters. And come back to the coast when the tide tables say something odd. They usually do."
+      ],
+      "text": [
+        "Spune-o când contează. Și întoarce-te pe coastă când tabelele mareelor spun ceva ciudat. De obicei spun."
+      ]
+    }
+  ]
+}

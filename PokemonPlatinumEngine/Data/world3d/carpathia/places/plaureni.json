@@ -1,0 +1,77 @@
+{
+  // Plaureni (plan 46 · CP19), the delta's reed village (the sketch's 14) in the Delta style of CP17: whitewashed
+  // houses under reed thatch on the island between the great arm and the fairies' arm, Pavel Stufaru's gym among them.
+  // The island is reached only by boat: the boatman at the landing on the great arm's south bank lends one (decided
+  // here: a story grant of swimming on Carpathia's waters, drawn as the player swimming until the boat has a figure of
+  // its own). Scripts: Data/scripts/plaureni.txt
+  "markers": [
+    { "name": "plaureni_landing", "at": [1332, 1.6, 600], "yaw": 0 },
+    { "name": "plaureni_jetty", "at": [1340, 1.2, 560], "yaw": 0 },
+    { "name": "plaureni_gym_door", "at": [1396, 1.2, 527], "yaw": 180 }
+  ],
+  "doors": [
+    {
+      "name": "plaureni_gym_door",
+      "box": { "min": [1395, 0.4, 520], "max": [1397, 3.9, 521] },
+      "room": "Plaureni_Gym", "at": [7, 14], "facing": "up",
+      "out": "plaureni_gym_door"
+    }
+  ],
+  "solids": [
+    { "name": "Plaureni Gym", "min": [1384, 0.4, 498], "max": [1408, 10, 520], "building": { "kind": "gym", "town": "delta" } },
+    { "name": "a reed-thatched house by the jetty", "min": [1326, 0.4, 530], "max": [1334, 5, 536], "building": { "kind": "house", "town": "delta" } },
+    { "name": "a reed-thatched house, west", "min": [1312, 0.4, 508], "max": [1320, 5, 514], "building": { "kind": "house", "town": "delta" } },
+    { "name": "a reed-thatched house, middle", "min": [1346, 0.4, 504], "max": [1354, 5, 510], "building": { "kind": "house", "town": "delta" } },
+    { "name": "a reed-thatched house, east", "min": [1420, 0.4, 530], "max": [1428, 5, 536], "building": { "kind": "house", "town": "delta" } }
+  ],
+  "zones": [
+    {
+      "name": "plaureni_reeds_west",
+      "polygon": [[1250, 482], [1300, 482], [1300, 560], [1250, 560]],
+      "minY": 0, "maxY": 3,
+      "slots": [
+        { "species": "Nufarel", "minLevel": 12, "maxLevel": 15, "weight": 30 },
+        { "species": "Castorel", "minLevel": 12, "maxLevel": 15, "weight": 25 },
+        { "species": "Porumbel", "minLevel": 12, "maxLevel": 15, "weight": 20 },
+        { "species": "Liliacel", "minLevel": 12, "maxLevel": 15, "weight": 20, "time": "Night" },
+        { "species": "Starcel", "minLevel": 13, "maxLevel": 15, "weight": 8 }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "plaureni_reeds_east",
+      "polygon": [[1440, 482], [1470, 482], [1470, 560], [1440, 560]],
+      "minY": 0, "maxY": 3,
+      "slots": [
+        { "species": "Castorel", "minLevel": 12, "maxLevel": 15, "weight": 30 },
+        { "species": "Stiucuta", "minLevel": 12, "maxLevel": 15, "weight": 25 },
+        { "species": "Acvilet", "minLevel": 12, "maxLevel": 15, "weight": 20, "time": "Day" },
+        { "species": "Nufarel", "minLevel": 12, "maxLevel": 15, "weight": 20 }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "boatman_delta", "at": [1338, 1.6, 598], "yaw": 0, "look": "fisherman", "displayName": "Boatman Nae",
+      "script": "Boatman"
+    },
+    {
+      "name": "bunica_veta", "at": [1336, 1.2, 540], "yaw": 180, "look": "old_woman", "displayName": "Bunica Veta",
+      "script": "BunicaVeta"
+    },
+    {
+      "name": "delta_fisher", "at": [1360, 1.2, 552], "yaw": 0, "look": "fisherman", "displayName": "Fisherman",
+      "lines": ["The pelicans come in off the sea at dusk and the whole island goes white. Pavel counts them from the gym's roof."]
+    },
+    {
+      "name": "delta_child", "at": [1372, 1.2, 524], "yaw": 90, "look": "youngster", "displayName": "Boy",
+      "lines": ["Don't go to the trampled meadow across the fairies' arm at night. Mum says the Ielele dance there and steal your voice."],
+      "moves": "wander", "radius": 3
+    }
+  ],
+  "trees": [
+    { "at": [1366, 540], "kind": "round", "size": 0.7 },
+    { "at": [1300, 528], "kind": "round", "size": 0.8 }
+  ]
+}

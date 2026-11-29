@@ -1293,8 +1293,9 @@ public static class RegionDatabase
             // riding them in to the village, and that quay is plan 46 · CP19's; until it stands the house is the stand-in
             Start = new MapSpot("VatraNucului_PlayersHouse_2F", 4, 6, Direction.Down),
             Arrival = new MapSpot("VatraNucului_PlayersHouse_1F", 6, 10, Direction.Up),
-            // Where a return to Carpathia lands (plan 18 · W8): inside the same door until CP19's harbour stands
-            Harbour = new MapSpot("VatraNucului_PlayersHouse_1F", 6, 10, Direction.Up),
+            // Where a return to Carpathia lands (plan 18 · W8): since plan 46 · CP19, Pescărușa's Pokémon Center on the
+            // coast, the port the ships put in at (Paldea's harbour is Los Platos's Pokémon Center the same way)
+            Harbour = new MapSpot("Pescarusa_PokemonCenter", 8, 12, Direction.Up),
             Maps = new[]
             {
                 // Plan 46 · CP18: Vatra Nucului's rooms, the player's house on its two floors, Bunica Floarea's house where
@@ -1304,6 +1305,8 @@ public static class RegionDatabase
                 "VatraNucului_Farmhouse", "VatraNucului_NeighboursHouse", "VatraNucului_FishermansHut",
                 // (CP18's second sitting) Ochișoara's lab, Pokémon Center and clockmaker's, and Plaiul Soarelui's observatory
                 "Ochisoara_DoinasLab", "Ochisoara_PokemonCenter", "Ochisoara_Clockmaker", "PlaiulSoarelui_Observatory",
+                // (CP19) Pescărușa's Pokémon Center, its gym and its old casino; Plaureni's gym
+                "Pescarusa_PokemonCenter", "Pescarusa_Gym", "Pescarusa_Casino", "Plaureni_Gym",
             }
         },
         // Side regions stand after the chain (plan 23 · Z17)

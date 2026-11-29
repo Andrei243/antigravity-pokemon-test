@@ -1108,6 +1108,9 @@ public class SceneSkipTests
         // CarpathiaTests.EveryOpenSceneOfTheProloguePlayedAndSkippedLeavesTheSame plays each both ways
         "vatra_nucului.The battle under the walnut tree", "vatra_nucului.The pony at the hill farm",
         "ochisoara.Mara's catching lesson", "plaiul_soarelui.The country opens",
+        // (CP19) the Ielele's tale, told by a person of the open map after dark, played both ways by
+        // CarpathiaTests.EveryOpenSceneOfTheProloguePlayedAndSkippedLeavesTheSame
+        "poiana_ielelor.The Ielele's tale",
         // Plan 34 · PD4: the Path of Legends' scenes of the open map, played both ways by
         // PaldeaLegendsTests.ThePathsScenesPlayedAndSkippedLeaveTheSame
         "poco_path.Arven at the lighthouse", "stony_cliff.The Stony Cliff Titan", "stony_cliff.The Titan's Herba Mystica",

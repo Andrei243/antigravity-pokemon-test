@@ -234,5 +234,55 @@
         "Barzlet clămpănește din ciocul lung și se așază la loc în cuibul de crengi."
       ]
     }
+  ],
+  "Ferry": [
+    {
+      "en": [
+        "Fisherman Toma"
+      ],
+      "text": [
+        "Pescarul Toma"
+      ]
+    },
+    {
+      "en": [
+        "The Red River comes down out of the gorge in a hurry and slows for nobody. Go and see the professor first."
+      ],
+      "text": [
+        "Râul Roșu coboară din strungă în grabă și nu încetinește pentru nimeni. Du-te întâi la profesoară."
+      ]
+    },
+    {
+      "en": [
+        "The great river runs all the way down to the sea, past the delta's reeds, to the port at Pescărușa."
+      ],
+      "text": [
+        "Râul Mare curge până la mare, pe lângă stufărișul deltei, până la portul din Pescărușa."
+      ]
+    },
+    {
+      "en": [
+        "My boat's going down with the morning's catch. Want to come along?"
+      ],
+      "text": [
+        "Barca mea coboară cu peștele de dimineață. Vii cu mine?"
+      ]
+    },
+    {
+      "en": [
+        "Sit in the middle and don't lean out. The river's wide, but it remembers everyone who fell in."
+      ],
+      "text": [
+        "Stai la mijloc și nu te apleca peste margine. Râul e lat, dar ține minte pe toți cei care au căzut în el."
+      ]
+    },
+    {
+      "en": [
+        "Suit yourself. The boat goes down every day, and so does the river."
+      ],
+      "text": [
+        "Cum vrei. Barca coboară în fiecare zi, și râul la fel."
+      ]
+    }
   ]
 }

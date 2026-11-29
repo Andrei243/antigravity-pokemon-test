@@ -794,6 +794,14 @@
     "ilie": { "skin": "#e0b494", "hairColor": "#a8a8b0", "hair": "Short", "hat": "Beanie", "hatColor": "#5a3a2a", "hatBand": "#5a3a2a", "top": "#e8e0d0", "accent": "#c8302a", "bottom": "#3a3430", "shoes": "#3a2a20", "eyes": "#4a3a2a", "coat": true, "beard": true, "bushyBrows": true, "build": "Adult", "height": 1.06 },
     "mara": { "skin": "#e8c4a4", "hairColor": "#6a3a24", "hair": "Ponytail", "top": "#f2ece0", "accent": "#2a6a5a", "bottom": "#3a4a5a", "shoes": "#4a3024", "eyes": "#4a3a2a", "bag": "#8a5a34", "lashes": true, "build": "Adult", "height": 0.98 },
     "costel": { "skin": "#e0b48e", "hairColor": "#3a2a20", "hair": "Swept", "top": "#e2d6b8", "accent": "#5a6a3a", "bottom": "#3a3430", "shoes": "#3a2a20", "eyes": "#4a3a2a", "glasses": "#2a2a30", "vest": "#d8c8a8", "build": "Adult", "height": 1.08 },
+    // Plan 46 · CP19, the coast and the delta: Nicoleta Vălureanu, the port's Water leader, in a sailor's navy and white
+    // with her hair in a wind-blown bob; Pavel Stufaru, the delta's Flying leader, a lean reed-cutter in a wide straw
+    // hat and a waistcoat the colour of reeds; Sabina Oglindaru, Team Zenith's executive of the false dawn, tall, in a
+    // white coat lined with mirror-silver and a gold visor; and a Stiller, Team Zenith's grunt, in grey with a gold band
+    "valureanu": { "skin": "#e8c4a4", "hairColor": "#2a2a34", "hair": "Swept", "top": "#f2f2f4", "accent": "#2a3a6a", "bottom": "#2a3a6a", "shoes": "#2a2a30", "eyes": "#3a4a5a", "lashes": true, "build": "Adult", "height": 1.0 },
+    "stufaru": { "skin": "#d0a07a", "hairColor": "#4a3020", "hair": "Short", "hat": "Cap", "hatColor": "#c8b070", "hatBand": "#6a5a30", "top": "#e8e0c8", "accent": "#7a8a4a", "bottom": "#4a4030", "shoes": "#3a2a20", "eyes": "#4a3a2a", "vest": "#9a9a5a", "build": "Adult", "height": 1.06 },
+    "sabina": { "skin": "#f0d4bc", "hairColor": "#e8d8a8", "hair": "Long", "hat": "Visor", "hatColor": "#d4a830", "hatBand": "#d4a830", "top": "#f4f4f8", "accent": "#c8ccd8", "bottom": "#e8e8f0", "shoes": "#d4a830", "eyes": "#5a4a3a", "coat": true, "lashes": true, "build": "Adult", "height": 1.1 },
+    "stiller": { "skin": "#e0b894", "hairColor": "#3a3030", "hair": "Short", "hat": "Cap", "hatColor": "#5a5a64", "hatBand": "#d4a830", "top": "#6a6a74", "accent": "#d4a830", "bottom": "#4a4a54", "shoes": "#2a2a30", "eyes": "#3a3a3a", "build": "Adult" },
     "carpathia_mom": { "skin": "#e0b894", "hairColor": "#5a3a26", "hair": "Bun", "top": "#f2ece0", "accent": "#2a5a8a", "bottom": "#4a4a6a", "shoes": "#3a302a", "eyes": "#4a3a2a", "apron": "#c8a04a", "skirt": true, "lashes": true, "build": "Adult", "height": 1.0 },
     // The South and East Provinces' three Gym Leaders (plan 34 · PD3), our own looks: Katy, Cortondo's baker, plump and
     // smiling, short ginger hair, a yellow apron over a brown dress; Brassius, Artazon's sculptor, tall, his green hair
@@ -1407,6 +1415,9 @@
     "Suspect": null,
     // Plan 42 · PS4: the film studio's foes, each drawn as the person the film casts
     "Actor": null,
-    "Actress": null
+    "Actress": null,
+    // Plan 46 · CP19: Team Zenith, Carpathia's villains: an executive drawn as the person, its grunts the Stillers
+    "Zenith Executive": null,
+    "Stiller": "stiller"
   }
 }

@@ -366,7 +366,7 @@ internal sealed partial class Autoplayer
                 // once a leg, since a way over the open ground is a search of the whole navigation mesh)
                 if (!exitChoice.TryGetValue((map.Name, it.Index), out var byDoor) || !ways.Contains(byDoor))
                 {
-                    var grants = OpenWorld.OpenGrants.Of(game.Story);
+                    var grants = OpenWorld.OpenGrants.Of(game.Story, Data.RegionDatabase.RegionOfMap(open.Name)?.Id);
                     byDoor = ways.OrderBy(w => open.DoorBackFrom(map.Name, w.SourceX, w.SourceY) is { } d && open.Marker(d.Out) is { } m
                             ? (Policy.Route(open, m.Pos, goalThere, grants) != null ? 0 : 1) : 2)
                         .ThenBy(w => open.DoorBackFrom(map.Name, w.SourceX, w.SourceY) is { } d && open.Marker(d.Out) is { } m
