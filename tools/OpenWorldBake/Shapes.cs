@@ -270,13 +270,14 @@ public sealed class River(string name, IReadOnlyList<P2> points, IReadOnlyList<d
 }
 
 /// <summary>A cover painted on the land's surface inside a polygon or a circle, between two heights.</summary>
-public sealed class Paint(Cover cover, IReadOnlyList<P2>? polygon, P2? centre, double radius, double minY, double maxY)
+public sealed class Paint(Cover cover, IReadOnlyList<P2>? polygon, P2? centre, double radius, double minY, double maxY, bool levelOnly = false)
 {
     public Cover Cover { get; } = cover;
 
-    public bool Holds(D3 p)
+    /// <summary>Whether the paint holds a point of the surface; <paramref name="level"/>, whether it is walkable there.</summary>
+    public bool Holds(D3 p, bool level)
     {
-        if (p.Y < minY || p.Y > maxY) return false;
+        if (p.Y < minY || p.Y > maxY || levelOnly && !level) return false;
         if (polygon != null) return Flat.Inside(polygon, p.X, p.Z);
         var c = centre!.Value;
         double dx = p.X - c.X, dz = p.Z - c.Z;

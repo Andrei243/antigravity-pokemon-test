@@ -13761,6 +13761,9 @@ the Grandtree Arena (`obsidian_grandtree`, the Fieldlands' north-west clearing, 
   sends the player to try again; going more than three tiles outside the clearing puts the fight down. Nothing of a fight is saved: the
   autosave and the close button's SAVE AND QUIT wait for it to end, and a game saved from the start menu meanwhile comes back with Kleavor
   in its frenzy where it stood. Speaking to the warden while a fight is on begins nothing new.
+- **The closing words** (wave 121): a calmed Noble on the player's tile or up to three tiles south of it, within a tile
+  to either side, would hide them from the field's camera, so it walks three tiles aside on its own row as the first lines
+  are read (`NobleFight.StepsAside`; the side it leans to first, kept within the clearing, never onto a blocked tile).
 - **Not built**: Legends: Arceus's balm crafting, dodge roll, the Noble's own HP bar in battle, and the other Nobles (Z20).
 
 **Z20's Nobles and the Cobalt Coastlands** (2026-11-29, plan 23 · Z20, first part; ours throughout):
