@@ -1,0 +1,7 @@
+# Gourgeist's Super Size: the family's function and its table are in gourgeistsmall.py.
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from sculptkit import sibling, args
+
+if __name__ == "__main__":
+    sibling("gourgeistsmall").gourgeistsize(*args(), "Super")

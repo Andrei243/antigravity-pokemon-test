@@ -1272,6 +1272,59 @@ scratch is the task header; what to carry over:
 - **A decal near stacked coils or tufts** can be cast onto the wrong surface and show as bars only in another eye
   state or from behind: look at the Shut sheet and the back view.
 
+## What the other forms taught (2026-11-29)
+
+Two hundred and thirty-six forms, thirty-one agents: 87 designs of their own (`S/prompts/oforms.txt`) and 149
+variants in eight families (`S/prompts/vforms.txt`). Seven needed a round of corrections. What to carry over:
+
+- **Sort the forms first**: a form is (a) its base with changes, (b) another body, or (c) its base in other
+  colours, another size or with one small part changed. Kind (c) is a family and goes to one agent with one
+  table; kinds (a) and (b) go three or four to an agent. `S/py/formsleft.js` lists what has no built model and
+  whether the game draws it as itself, as another form or as its species.
+- **A family is `variant()` and a table**: the first script holds the family's function `(src, out, which)` and
+  its rows (colours to swap, parts to skip, parts of its own); every other member is two lines through `sibling`.
+  A family of two axes (Alcremie's nine creams and seven sweets, three flowers of five colours) has a table an
+  axis. The base's body, face and five eye states are then the base's to the digit: the `KIT: eyes.*` lines of
+  a variant are its base's, and that is the proof to ask for.
+- **`recolor` goes by the colours the base writes**, so read the base first. A colour shared with something that
+  must stay (a body's white that is also the eye's white) cannot be swapped: skip the part and lay it again in
+  `own`, or lay a part over. Where one colour constant paints several parts that must part ways (Magearna's
+  Original Color), a kit subclass that recolours by part name does it; `paint_parts` is a kit wish.
+- **A pattern painted on the base** (Vivillon's wings) is skipped where its plates have names (`upper*`,
+  `lower*`) and laid again from a row: ground, frame, the largest marks. Fine marks are left out; at the game's
+  size a form of a family reads by its ground colour and its largest mark.
+- **A size is the base scaled whole** where the pictures show no change of proportion (Pumpkaboo's and
+  Gourgeist's four sizes): the game scales every model to its cell, so the four look alike on the board, and
+  that is right.
+- **A base that builds as it is read** (no function) is run whole with `function=None`; a `Kit` subclass must
+  not name an attribute `paints` (the kit keeps one).
+- **Something worn** (a cap, a cape, a costume) is loose pieces on the bone in `own`: a mark on it cannot be a
+  decal, since decals land on the fused body under it. A cap's peak stays above the eyes from the game's
+  camera; clothes are sized so the face stays whole.
+- **A fusion or a rider** is two installed sculpts in one file: the mount's own function run through a `Kit`
+  subclass that, at its first build, runs the second sculpt's function through a seat that scales, lifts and
+  recolours its parts onto the mount's bones (`calyrexice.riding`), with both pairs of eyes cast on the two
+  surfaces together. Necrozma's Dusk Mane and Dawn Wings are `variant()` of Solgaleo and Lunala with the
+  prisms laid on. The second body must be large enough to be the second read: Dawn Wings came back with the
+  black body a pole between two plain wings.
+- **A form with a turned head** (Cramorant gulping, beak up and head yawed) lays each eye alone with u flipped
+  on -X; `mirror=True` is for a head on x = 0.
+- **A long level body** (a ride mode, a fish on rice) is yawed onto the board's diagonal by a kit subclass
+  (`tatsugiridroopy.Turned`) where the bones allow, with the head laid unturned at the turned place so both
+  eyes face the camera. Where they do not allow it (Koraidon's and Miraidon's riding builds), `across` of 0.55
+  to 0.73 is what the body gives: say so and leave it.
+- **What a hand holds must not cross the face** from the front camera (Floette's stem did): hold it out at a side.
+- **A flat cell on a round ground** (Terapagos's shell plates) sinks at its middle and shows the ground as a pale
+  spot: raise each panel's middle point.
+- **Decals are cast from 0.35 out along their normal**: a part standing in front of an eye (a child before its
+  parents, a raised arm before a cheek) catches the patch. Move the part or re-aim the patch, then look at the
+  Shut sheet.
+- **A mode with no picture** (Koraidon's Limited and Swimming builds, Miraidon's Low-Power and Aquatic modes) is
+  built from its export, its skeleton and the game's older sculptor, and its report says so.
+- **What the engine does for a form with no sculpt**: `PokemonModels.FileFor` reads the file of what the form is
+  shown as (`ShownAs`: another form by `LooksLike`, else its species), so Scatterbug's patterns, Mothim's cloaks
+  and the like need no file of their own and must not get one.
+
 ## Not tried yet
 
 Record each here as verified or as failing, with what was run: moving or scaling a part by its bone's vertex group;

@@ -1210,3 +1210,81 @@ def max_clouds(c, R, size, n=3, sweep=80.0, axis=(0, 0, 1), turn=0.0, arc=360.0,
         pts = c + r[:, None] * (np.cos(a)[:, None] * u + np.sin(a)[:, None] * v) + (R * rise * (0.5 - f))[:, None] * w
         out.append(max_cloud(pts, size, tail=tail))
     return out
+
+
+def variant(base, function, src, out, recolor=None, skip=(), own=None, args=(), **kwargs):
+    """
+    A form that is its base in other colours, with parts left out and parts of its own (a season's coat, a flower's
+    colour, a memory disc, a cream and its sweet): builds the script `base`'s model by its own `function(src, out,
+    *args, **kwargs)` through a kit that swaps colours. The base's script is not touched and builds as ever.
+    function=None: the base has no build function (it builds as it is read, or in the lines under its
+    `if __name__ == "__main__":`), and is run whole as it stands, on the src and out of this run's own command line.
+    recolor: {old: new}, both as the base writes its colours ("#E8A0B4"): every part, glow, paint and patch of an old
+    colour takes the new one, and a patch whose colour is worked out point by point has each point of an old colour
+    swapped (an eye's iris, a band of a painted patch). skip: names of the base's parts to leave out (a name ending
+    in * leaves out every part whose name begins so; a mirrored part goes by the name it was added under). own(k):
+    adds the form's own parts, in the base's space and on its bones, just before the body is built. With no recolor,
+    skip or own it builds the base itself, to the byte.
+    """
+    plain = Kit
+    lin = lambda c: srgb(c) if isinstance(c, str) else np.array(c, float)
+    table = [(lin(a), b) for a, b in (recolor or {}).items()]
+
+    def swap(color):
+        if color is None:
+            return None
+        c = lin(color)
+        for a, b in table:
+            if np.abs(c - a).max() < 2e-3:
+                return b if isinstance(color, str) and isinstance(b, str) else lin(b)
+        return color
+
+    def swap_all(C):
+        C = np.array(C, float)
+        if C.ndim != 2 or not table:
+            return C
+        new = C.copy()
+        for a, b in table:
+            new[np.abs(C[:, :3] - a).max(axis=1) < 2e-3, :3] = lin(b)
+        return new
+
+    def left_out(name):
+        return any(name == s or (s.endswith("*") and name.startswith(s[:-1])) for s in skip)
+
+    class Variant(plain):
+        def add(self, name, shape, color, bone, fuse=True, mirror=False, glow=None, surface=None, carve=False):
+            if getattr(self, "raw", False):
+                return plain.add(self, name, shape, color, bone, fuse=fuse, mirror=mirror, glow=glow, surface=surface, carve=carve)
+            if left_out(name):
+                return
+            plain.add(self, name, shape, swap(color), bone, fuse=fuse, mirror=mirror, glow=swap(glow), surface=surface, carve=carve)
+
+        def paint(self, mask, color, on=None):
+            plain.paint(self, mask, color if getattr(self, "raw", False) else swap(color), on=on)
+
+        def decal(self, center, normal, half, color, **kw):
+            if not getattr(self, "raw", False):
+                color = (lambda u, v, f=color: swap_all(f(u, v))) if callable(color) else swap(color)
+            plain.decal(self, center, normal, half, color, **kw)
+
+        def build(self, *a, **kw):
+            if kw.get("name") is None and len(a) < 5 and not getattr(self, "laid", False):
+                self.laid = True
+                if own:
+                    self.raw = True
+                    own(self)
+                    self.raw = False
+            return plain.build(self, *a, **kw)
+
+    if function is not None:
+        module = sibling(base)
+        module.Kit = Variant
+        return getattr(module, function)(src, out, *args, **kwargs)
+    # The base run whole as the script it is: it takes its Kit from this module as it is read
+    import os, runpy, sys
+    me = sys.modules[__name__]
+    me.Kit = Variant
+    try:
+        runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sculpts", base + ".py"), run_name="__main__")
+    finally:
+        me.Kit = plain

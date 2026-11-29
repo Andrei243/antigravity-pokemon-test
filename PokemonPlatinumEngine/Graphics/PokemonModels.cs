@@ -1080,10 +1080,29 @@ internal static partial class PokemonModels
 
     /// <summary>
     /// The model file for a look: its own (<c>Pikachu+f.glb</c>), or for a female look with none of her own her
-    /// species' (a model file shows its own shapes, female or not, until one is made for her).
+    /// species' (a model file shows its own shapes, female or not, until one is made for her), or for a form with
+    /// no sculpt of its own the file of what it is shown as (<see cref="ShownAs"/>: a Scatterbug of any pattern is
+    /// drawn from Scatterbug's file, as it is drawn by Scatterbug's sculptor without one).
     /// </summary>
-    private static string? FileFor(string look) =>
-        ModelOverrides.Find(look) ?? (PokemonPlatinumEngine.Models.PokemonLook.IsFemale(look) ? ModelOverrides.Find(PokemonPlatinumEngine.Models.PokemonLook.Base(look)) : null);
+    internal static string? FileFor(string look) =>
+        ModelOverrides.Find(look)
+        ?? (PokemonPlatinumEngine.Models.PokemonLook.IsFemale(look) ? ModelOverrides.Find(PokemonPlatinumEngine.Models.PokemonLook.Base(look)) : null)
+        ?? (ShownAs(PokemonPlatinumEngine.Models.PokemonLook.Base(look)) is { } shown ? ModelOverrides.Find(shown) : null);
+
+    /// <summary>
+    /// The species or form whose sculpt a form with none of its own shows (plan 48): the form it looks just like
+    /// (<see cref="LooksLike"/>), or its species where that is hand-built. These are the last two arms of
+    /// <see cref="Create"/>, in their order, and nothing wider: null for whatever has a sculpt of its own and for
+    /// whatever is generated from its data. <c>BuiltModelTests</c> holds the two together.
+    /// </summary>
+    internal static string? ShownAs(string name) =>
+        HasModel(name) ? null
+        : LooksLike.TryGetValue(name, out var like) ? like
+        : PokemonDatabase.SpeciesOfForm(name) is { } owner && HasModel(owner.Name) ? owner.Name
+        : null;
+
+    /// <summary>The species a name's sculptor builds (its own, or what it is shown as): what a test holds <see cref="ShownAs"/> to.</summary>
+    internal static string SculptedAs(string name) => Create(name).Model.Species;
 
     /// <summary>
     /// The species and forms with a female look of their own (plan 09 · L6 to L8), beside <see cref="Species"/> and

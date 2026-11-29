@@ -32,6 +32,63 @@ public class BuiltModelTests
         Assert.Equal(new[] { "ImportedModels.cs", "Program.cs" }, callers);
     }
 
+    [Fact]
+    public void AFormShownAsAnotherIsWhatItsSculptorBuilds()
+    {
+        // ShownAs says whose file a form with no sculpt of its own is read from: it must be exactly whose sculpt the
+        // game would build for it without a file (the last two arms of PokemonModels.Create), for every form of the data
+        int shown = 0;
+        foreach (var species in PokemonPlatinumEngine.Data.PokemonDatabase.Everyone())
+            foreach (var form in species.Forms ?? new())
+            {
+                if (PokemonModels.ShownAs(form.Name) is not { } other) continue;
+                shown++;
+                Assert.False(PokemonModels.HasModel(form.Name), $"{form.Name} has a sculpt of its own");
+                Assert.Equal(PokemonModels.SculptedAs(other), PokemonModels.SculptedAs(form.Name));
+            }
+        // The patterns of Scatterbug and Spewpa alone are thirty-eight
+        Assert.True(shown >= 40, $"only {shown} forms are shown as another");
+        // What has a sculpt of its own, and what is generated from its data, is shown as itself
+        Assert.Null(PokemonModels.ShownAs("Giratina-Origin"));
+        Assert.Null(PokemonModels.ShownAs("Turtwig"));
+        Assert.Equal("Scatterbug", PokemonModels.ShownAs("Scatterbug-Polar"));
+        Assert.Equal("Flapple-Gmax", PokemonModels.ShownAs("Appletun-Gmax"));
+    }
+
+    [Fact]
+    public void AFormWithNoSculptOfItsOwnIsReadFromTheFileOfWhatItIsShownAs()
+    {
+        // A Scatterbug of any pattern is drawn from Scatterbug's file, and a file of its own comes first
+        string folder = System.IO.Directory.CreateTempSubdirectory("pokemon-built-").FullName;
+        var saved = ModelOverrides.Folders.ToList();
+        try
+        {
+            string scatterbug = System.IO.Path.Combine(folder, "Scatterbug.glb"), apple = System.IO.Path.Combine(folder, "Flapple-Gmax.glb");
+            System.IO.File.WriteAllBytes(scatterbug, new byte[] { 1 });
+            System.IO.File.WriteAllBytes(apple, new byte[] { 1 });
+            ModelOverrides.Folders.Clear();
+            ModelOverrides.Folders.Add(folder);
+            ModelOverrides.Refresh();
+            Assert.Equal("Scatterbug.glb", System.IO.Path.GetFileName(PokemonModels.FileFor("Scatterbug-Polar")));
+            Assert.Equal("Flapple-Gmax.glb", System.IO.Path.GetFileName(PokemonModels.FileFor("Appletun-Gmax")));
+            // A form with a sculpt of its own is never read from its species' file
+            Assert.Null(PokemonModels.FileFor("Giratina-Origin"));
+            Assert.Null(PokemonModels.FileFor("Vivillon-Polar"));
+
+            string own = System.IO.Path.Combine(folder, "Scatterbug-Polar.glb");
+            System.IO.File.WriteAllBytes(own, new byte[] { 1 });
+            ModelOverrides.Refresh();
+            Assert.Equal("Scatterbug-Polar.glb", System.IO.Path.GetFileName(PokemonModels.FileFor("Scatterbug-Polar")));
+        }
+        finally
+        {
+            ModelOverrides.Folders.Clear();
+            ModelOverrides.Folders.AddRange(saved);
+            ModelOverrides.Refresh();
+            System.IO.Directory.Delete(folder, recursive: true);
+        }
+    }
+
     [Theory]
     [InlineData("eyes.Open", "Open")]
     [InlineData("eyes.Shut", "Shut")]
