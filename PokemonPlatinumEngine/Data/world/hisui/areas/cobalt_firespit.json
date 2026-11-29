@@ -17,7 +17,7 @@
   "warps": [],
   "objects": [
     { "id": "arcanine", "looks": "arcanine", "movement": "look_west", "x": 85, "z": 15, "facing": 2, "rangeX": 0, "rangeZ": 0, "script": "" },
-    { "id": "warden", "looks": "warden", "movement": "look_west", "x": 79, "z": 17, "facing": 2, "rangeX": 0, "rangeZ": 0, "script": "" }
+    { "id": "warden", "looks": "warden", "movement": "look_east", "x": 77, "z": 16, "facing": 3, "rangeX": 0, "rangeZ": 0, "script": "" }
   ],
   "signs": [],
   "triggers": []

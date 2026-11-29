@@ -16209,7 +16209,7 @@ way -
   Arcanine> Arcanine paws at the hot rock, flames licking from its mane. Its eyes burn with a golden light!
   * cry Arcanine-Hisui
 === cobalt_firespit.Warden
-from Warden Tamsin at 79,17 of CobaltCoastlands
+from Warden Tamsin at 77,16 of CobaltCoastlands
 way -
   Warden Tamsin> Stand back from the island! Lord Arcanine is in a fury.
 === common.AlolaNewGame
@@ -21143,7 +21143,7 @@ way -
   Lilligant> Lilligant spins on the tips of its leaves, faster and faster. Its eyes burn with a golden light!
   * cry Lilligant-Hisui
 === crimson_brava.Warden
-from Warden Mareth at 14,7 of CrimsonMirelands
+from Warden Mareth at 17,9 of CrimsonMirelands
 way -
   Warden Mareth> Keep back! Lady Lilligant dances in a frenzy, and nobody comes near without the Survey Corps' word.
 === cyllage_city.Neighbour

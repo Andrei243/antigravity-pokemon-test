@@ -8,8 +8,15 @@
 # Coming to the village with the trial waiting: a game saved before plan 23 · Z18 kept the last objective of Z17's
 # chapter (999), which is now the Survey Corps' own; the trial's is put back, and no story version is needed
 script OnEnter
+  if flag FLAG_HISUI_KLEAVOR_CALMED goto AfterKleavor
   if var VAR_HISUI_STORY != 7 end
   objective hisuiTrial
+  end
+# Plan 23 · Z20: a game saved by Z19 with Kleavor calmed kept the Survey Corps' own objective (999); the word of the next
+# Noble is put back until Lilligant's word is had
+label AfterKleavor
+  if flag FLAG_HISUI_LILLIGANT_WORD end
+  objective hisuiLilligantWord
   end
 
 

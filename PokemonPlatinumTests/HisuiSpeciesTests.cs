@@ -40,7 +40,7 @@ public class HisuiSpeciesTests
     public static Dictionary<string, string> Owed =>
         SpeciesSources.DexOf(Region).Where(s => !Given.Contains(s)).ToDictionary(s => s, _ => OpenAreas);
 
-    /// <summary>The items and places Hisui's evolutions ask for that Hisui gives today: none (plan 23 · Z17).</summary>
+    /// <summary>The items and places Hisui's evolutions ask for that Hisui gives today and the check still counts as owed: none (what Hisui gives, the Peat Block, the Sun Stone and the Fire Stone among them, drops out of the needs by itself).</summary>
     private static readonly string[] NeedsGiven = { };
 
     /// <summary>

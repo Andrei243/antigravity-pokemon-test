@@ -70,7 +70,7 @@ partial class Harness
         Console.WriteLine($"word: FLAG_HISUI_LILLIGANT_WORD {story.Has("FLAG_HISUI_LILLIGANT_WORD")}, objective {Objectives.Current(story, RegionDatabase.Hisui)?.Name}");
 
         // ---- The Brava Arena and Lilligant's fight
-        At("CrimsonMirelands", 14, 8, Direction.Up);
+        At("CrimsonMirelands", 17, 10, Direction.Up);
         game.LocationSign.Hide();
         Frames(30);
         Shot("wh31_brava_arena");
@@ -119,7 +119,7 @@ partial class Harness
             Frames(40);
             Shot(name);
         }
-        At("CobaltCoastlands", 79, 18, Direction.Up);
+        At("CobaltCoastlands", 77, 17, Direction.Up);
         game.LocationSign.Hide();
         Frames(30);
         Shot("wh42_firespit_island");

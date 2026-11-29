@@ -47,7 +47,7 @@
         { "key": "crimson_base_camp", "x": 36, "z": 76, "width": 24, "depth": 16 },
         // The Brava Arena (plan 23 · Z20): a clearing ringed with flowers in the Mirelands' north-west where the frenzied
         // Noble Lilligant dances and its warden keeps watch, an area of its own with no wild Pokémon in sight
-        { "key": "crimson_brava", "x": 5, "z": 3, "width": 25, "depth": 6 },
+        { "key": "crimson_brava", "x": 6, "z": 4, "width": 23, "depth": 5 },
         { "key": "crimson_mirelands", "x": 0, "z": 0, "width": 96, "depth": 96 }
       ]
     },
@@ -60,7 +60,7 @@
       "pieces": [ { "file": "cobalt_coastlands.txt", "x": 0, "z": 0 } ],
       "areas": [
         { "key": "cobalt_base_camp", "x": 36, "z": 76, "width": 24, "depth": 16 },
-        { "key": "cobalt_firespit", "x": 76, "z": 10, "width": 13, "depth": 11 },
+        { "key": "cobalt_firespit", "x": 78, "z": 12, "width": 9, "depth": 7 },
         { "key": "cobalt_coastlands", "x": 0, "z": 0, "width": 96, "depth": 96 }
       ]
     }
