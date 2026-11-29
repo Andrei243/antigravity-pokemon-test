@@ -139,10 +139,19 @@ public static class SuperContestDatabase
 
     public static string AccessoryName(int id) => id >= 0 && id < Data.Accessories.Count ? Data.Accessories[id] : "";
 
+    /// <summary>An accessory's name as it is shown; <see cref="AccessoryName"/> is the identifier the save and the art go by.</summary>
+    public static string AccessoryShown(int id) => AccessoryName(id) is { Length: > 0 } name ? LocalNames.Accessory(name) : "";
+
+    /// <summary>A theme of the Visual Competition as it is shown.</summary>
+    public static string ThemeShown(int theme) => LocalNames.Theme(Data.Themes[theme].Name);
+
     public static IReadOnlyList<string> Backdrops => Data.Backdrops;
 
     /// <summary>A backdrop's number by its name, or -1.</summary>
     public static int Backdrop(string name) => Data.Backdrops.FindIndex(b => string.Equals(b, name, StringComparison.OrdinalIgnoreCase));
 
     public static string BackdropName(int id) => id >= 0 && id < Data.Backdrops.Count ? Data.Backdrops[id] : "";
+
+    /// <summary>A backdrop's name as it is shown; <see cref="BackdropName"/> is the identifier the save and the art go by.</summary>
+    public static string BackdropShown(int id) => BackdropName(id) is { Length: > 0 } name ? LocalNames.Backdrop(name) : "";
 }

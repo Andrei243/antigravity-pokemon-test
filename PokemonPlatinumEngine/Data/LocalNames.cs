@@ -33,7 +33,8 @@ public static class LocalNames
     private sealed class Names
     {
         public Dictionary<string, string> Species = new(), Categories = new(), Forms = new(), Moves = new(), Abilities = new(),
-            Items = new(), Types = new(), Natures = new(), Places = new(), MoveText = new(), AbilityText = new(), ItemText = new();
+            Items = new(), Types = new(), Natures = new(), Places = new(), MoveText = new(), AbilityText = new(), ItemText = new(),
+            Accessories = new(), Backdrops = new(), Themes = new(), Seals = new(), Traps = new(), Spheres = new(), Goods = new();
     }
 
     private static readonly ConcurrentDictionary<string, Names?> Loaded = new(StringComparer.OrdinalIgnoreCase);
@@ -59,6 +60,13 @@ public static class LocalNames
     /// <summary>The sections of a names file, in the order the importer writes them.</summary>
     public static readonly IReadOnlyList<string> Sections = new[] { "species", "categories", "forms", "moves", "abilities", "items", "types", "natures", "places" };
 
+    /// <summary>
+    /// The sections only a language's own files write (plan 17 · N6): the contests' accessories, backdrops and themes,
+    /// the Seals, and the Underground's traps, Spheres and goods. PokeAPI's names tables have none of them, so the
+    /// importer writes none. A treasure of the Underground that becomes a bag item is named by <c>items</c>.
+    /// </summary>
+    public static readonly IReadOnlyList<string> OwnOnlySections = new[] { "accessories", "backdrops", "themes", "seals", "traps", "spheres", "goods" };
+
     /// <summary>The descriptions blocks of a names file.</summary>
     public static readonly IReadOnlyList<string> DescriptionSections = new[] { "moves", "abilities", "items" };
 
@@ -66,6 +74,8 @@ public static class LocalNames
     {
         "species" => n.Species, "categories" => n.Categories, "forms" => n.Forms, "moves" => n.Moves, "abilities" => n.Abilities,
         "items" => n.Items, "types" => n.Types, "natures" => n.Natures, "places" => n.Places,
+        "accessories" => n.Accessories, "backdrops" => n.Backdrops, "themes" => n.Themes, "seals" => n.Seals,
+        "traps" => n.Traps, "spheres" => n.Spheres, "goods" => n.Goods,
         "descriptions.moves" => n.MoveText, "descriptions.abilities" => n.AbilityText, "descriptions.items" => n.ItemText,
         _ => throw new ArgumentException($"No section {section} in a names file")
     };
@@ -104,6 +114,13 @@ public static class LocalNames
     public static string Ability(string english) => Show(Current?.Abilities, english);
     public static string Item(string english) => Show(Current?.Items, english);
     public static string Place(string english) => Show(Current?.Places, english);
+    public static string Accessory(string english) => Show(Current?.Accessories, english);
+    public static string Backdrop(string english) => Show(Current?.Backdrops, english);
+    public static string Theme(string english) => Show(Current?.Themes, english);
+    public static string Seal(string english) => Show(Current?.Seals, english);
+    public static string Trap(string english) => Show(Current?.Traps, english);
+    public static string Sphere(string english) => Show(Current?.Spheres, english);
+    public static string Good(string english) => Show(Current?.Goods, english);
 
     /// <summary>
     /// A place's name as it is shown (plan 17 · N4), by the first of these a language has: the place's own file

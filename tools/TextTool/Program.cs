@@ -137,6 +137,16 @@ void ListLanguage(string tag, bool lines)
         key => TranslationFiles.Place(tag, key, TranslationFiles.WorldFolder) is { } t ? TextSources.Flatten(t) : null);
     Gaps(TranslationFiles.MapsFolder, TextSources.Maps().ToDictionary(f => f.Key, f => TextSources.Flatten(f.Value)),
         name => TranslationFiles.Place(tag, name, TranslationFiles.MapsFolder) is { } t ? TextSources.Flatten(t) : null);
+    // The data files' lines (data.json), keyed by the English: a gap here is a count short in docs/localisation.md's Data column
+    var table = Text.DataTable(tag);
+    var untranslatedData = TextSources.DataLines().Where(l => !table.TryGetValue(l, out var mine) || mine.Length == 0).ToList();
+    if (untranslatedData.Count > 0)
+    {
+        gaps++;
+        Console.WriteLine($"data.json: {untranslatedData.Count} untranslated");
+        if (lines)
+            foreach (string line in untranslatedData) Console.WriteLine($"    untranslated  {line}");
+    }
     foreach (string problem in TextSources.Problems(tag))
     {
         gaps++;

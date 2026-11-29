@@ -222,7 +222,10 @@ public static class Migration
             var slots = new ForeignPokemon?[PcBoxes.BoxSize];
             foreach (var placed in box.Pokemon)
                 if (placed.Slot is >= 0 and < PcBoxes.BoxSize) slots[placed.Slot] = Of(placed.Pokemon, save);
-            boxes.Add(new ForeignBox { Name = string.IsNullOrEmpty(box.Name) ? Text.Of("migrate.box", ("n", i + 1)) : box.Name, Slots = slots });
+            // A box nobody named is saved under the English default, and shown by the language's (PcBoxes.ShownName's rule)
+            string boxName = string.IsNullOrEmpty(box.Name) ? Text.Of("migrate.box", ("n", i + 1))
+                : box.Name == PcBoxes.DefaultName(i) ? Text.Of("boxes.defaultName", ("number", i + 1)) : box.Name;
+            boxes.Add(new ForeignBox { Name = boxName, Slots = slots });
         }
         return new ForeignSave { Kind = ForeignKind.OwnSave, TrainerName = save.PlayerName, TrainerId = unchecked((uint)save.TrainerId), Boxes = boxes };
     }

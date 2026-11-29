@@ -221,7 +221,7 @@ internal static partial class ModernUi
             if (bare)
             {
                 UndergroundIcon(new Vector2(row.X + 40, row.Y + 35), 26, UndergroundDatabase.IsSphere(id) ? UndergroundRow.SphereIcon(UndergroundDatabase.SphereOf(id)) : UndergroundRow.TreasureIcon(id));
-                string name = UndergroundDatabase.IsSphere(id) ? UndergroundDatabase.SphereName(UndergroundDatabase.SphereOf(id)) : UndergroundDatabase.IsStatue(id) ? UndergroundDatabase.StatueName(id) : UndergroundDatabase.TreasureName(id);
+                string name = UndergroundDatabase.IsStatue(id) ? UndergroundDatabase.StatueName(id) : UndergroundDatabase.TreasureShown(id);
                 UiFonts.DrawCentered(name, row.X + 82, row.Y + 35, 28, Ink, UiWeight.Black);
             }
             else
@@ -368,7 +368,7 @@ internal static partial class ModernUi
             UiShapes.Shadow(r, 12, 10, new Vector2(0, 4), new Color(20, 14, 20, 90));
             UiShapes.Shape(r, 12, Lighter(colour, 0.12f), Darker(colour, 0.1f), rim ?? Darker(colour, 0.36f), rim != null ? 5 : 3);
             // Its mark, or the last word of its name (the Plain Table's "Table"), as large as the piece has room for
-            string label = mark.Length > 0 ? mark : piece.Name[(piece.Name.LastIndexOf(' ') + 1)..];
+            string label = mark.Length > 0 ? mark : piece.Word ?? piece.Name[(piece.Name.LastIndexOf(' ') + 1)..];
             if (label.Length == 0) return;
             float wide = UiFonts.Measure(label, 22, UiWeight.Black);
             int size = (int)Math.Clamp(22f * (r.Width - 10) / Math.Max(1f, wide), 11f, 22f);

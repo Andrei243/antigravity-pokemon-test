@@ -20,7 +20,8 @@ public static class TextSources
     /// <summary>
     /// The lines of the data files that a language translates in its <c>data.json</c> (<see cref="Text.OfData"/>, keyed
     /// by the English line): every region's professor in the introduction, every trainer's lines in battle
-    /// (<c>trainer-lines.json</c>), the radio's lines and what the Town Map says of each place. Each line once.
+    /// (<c>trainer-lines.json</c>), the radio's lines, what the Town Map says of each place and the roll of credits
+    /// (<c>credits.json</c>). Each line once.
     /// </summary>
     public static SortedSet<string> DataLines()
     {
@@ -42,6 +43,19 @@ public static class TextSources
             if (RegionMap.Of(region.Id) is { } map)
                 foreach (var place in map.Areas.Concat(map.Landmarks))
                     if (place.About is { Length: > 0 } about) lines.Add(about);
+        // The roll after the Hall of Fame (credits.json): its headings, names, notes and last card. A name that is the
+        // player's alone is no line
+        foreach (var section in CreditsDatabase.Sections)
+        {
+            lines.Add(section.Heading);
+            foreach (var entry in section.Entries)
+            {
+                if (entry.Name != "{player}") lines.Add(entry.Name);
+                if (!string.IsNullOrEmpty(entry.Note)) lines.Add(entry.Note);
+            }
+        }
+        lines.Add(CreditsDatabase.End);
+        lines.Add(CreditsDatabase.Farewell);
         return lines;
     }
 
@@ -263,7 +277,7 @@ public static class TextSources
         report.AppendLine($"| Scripts (`scripts/<file>.json`) | {scripts.Count} | {Lines(scriptLines.Values)} |");
         report.AppendLine($"| Overlays (`world/<key>.json`) | {overlays.Count} | {Lines(overlayLines.Values)} |");
         report.AppendLine($"| Hand-made maps (`maps/<Name>.json`) | {maps.Count} | {Lines(mapLines.Values)} |");
-        report.AppendLine($"| Data files' lines (`data.json`: the professors, the trainers in battle, the radio, the Town Map's words about each place) | 1 | {dataLines.Count} |");
+        report.AppendLine($"| Data files' lines (`data.json`: the professors, the trainers in battle, the radio, the Town Map's words about each place, the credits' roll) | 1 | {dataLines.Count} |");
         report.AppendLine();
         report.AppendLine("## Languages");
         report.AppendLine();

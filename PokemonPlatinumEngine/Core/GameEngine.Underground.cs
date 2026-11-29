@@ -350,7 +350,7 @@ public partial class GameEngine
         trapTap = false;
         flow.Player.ShowBubble(EmoteBubble.Exclaim);
         AudioManager.PlaySound("exclaim");
-        ShowNotification(Text.Of("tunnels.trapSprung", ("trap", UndergroundDatabase.TrapName(which))));
+        ShowNotification(Text.Of("tunnels.trapSprung", ("trap", UndergroundDatabase.TrapShown(which))));
         if (flow.Trap.Done) flow.Trap = null;
     }
 
@@ -431,7 +431,7 @@ public partial class GameEngine
         if (floorTrap)
         {
             int taken = Tunnels.Disarm(x, z);
-            ShowNotification(taken > 0 ? Text.Of("tunnels.trapTaken", ("trap", UndergroundDatabase.TrapName(taken))) : Text.Of("tunnels.trapNoRoom"));
+            ShowNotification(taken > 0 ? Text.Of("tunnels.trapTaken", ("trap", UndergroundDatabase.TrapShown(taken))) : Text.Of("tunnels.trapNoRoom"));
             AudioManager.PlaySound(taken > 0 ? "select" : "error");
             return true;
         }
@@ -441,8 +441,8 @@ public partial class GameEngine
         {
             int grew = Math.Min(dug.Growth, UndergroundState.MaxSphereSize - dug.Size);
             ShowNotification(grew > 0
-                ? Text.Of("tunnels.dugUpGrown", ("sphere", UndergroundDatabase.SphereName(dug.Kind)), ("size", dug.Worth), ("grew", grew))
-                : Text.Of("tunnels.dugUp", ("sphere", UndergroundDatabase.SphereName(dug.Kind)), ("size", dug.Worth)));
+                ? Text.Of("tunnels.dugUpGrown", ("sphere", UndergroundDatabase.SphereShown(dug.Kind)), ("size", dug.Worth), ("grew", grew))
+                : Text.Of("tunnels.dugUp", ("sphere", UndergroundDatabase.SphereShown(dug.Kind)), ("size", dug.Worth)));
         }
         AudioManager.PlaySound(dug != null ? "select" : "error");
         return true;
@@ -595,7 +595,7 @@ public partial class GameEngine
                     flow.Story.Set(SphereBuriedFlag);
                     world.Life.Glint(flow.Map, x, z, new Color(130, 200, 255, 255));
                     AudioManager.PlaySound("select");
-                    ShowNotification(Text.Of("tunnels.sphereBuried", ("sphere", UndergroundDatabase.SphereName(sphere!.Kind)), ("size", sphere.Size)));
+                    ShowNotification(Text.Of("tunnels.sphereBuried", ("sphere", UndergroundDatabase.SphereShown(sphere!.Kind)), ("size", sphere.Size)));
                 }
                 else Refuse(result, "buried");
                 break;
@@ -607,7 +607,7 @@ public partial class GameEngine
                 if (result == BuryResult.Done)
                 {
                     AudioManager.PlaySound("select");
-                    ShowNotification(Text.Of("tunnels.trapSet", ("trap", UndergroundDatabase.TrapName(which))));
+                    ShowNotification(Text.Of("tunnels.trapSet", ("trap", UndergroundDatabase.TrapShown(which))));
                 }
                 else Refuse(result, "set");
                 break;

@@ -267,7 +267,7 @@ internal static partial class ModernUi
             bool selected = here && i == screen.SealCursor;
             Card(r, 24, selected);
             SealSticker(new Vector2(r.X + 62, r.Y + r.Height / 2f), 40, kinds[i], loose > 0 ? 1f : 0.4f);
-            string name = SealDatabase.Name(kinds[i]);
+            string name = SealDatabase.ShownName(kinds[i]);
             float size = 28, room = r.Width - 124 - 20, nw = UiFonts.Measure(name, size, UiWeight.Black);
             if (nw > room) size = MathF.Floor(size * room / nw);
             UiFonts.DrawCentered(name, r.X + 122, r.Y + r.Height / 2f - 16, size, loose > 0 ? Ink : Muted, UiWeight.Black);
@@ -329,7 +329,7 @@ internal static partial class ModernUi
             int seal = shop.Stock[row];
             var r = RowRect(list, row, 72);
             bool selected = row == shop.Cursor;
-            var ink = ListRow(r, selected, SealDatabase.Name(seal));
+            var ink = ListRow(r, selected, SealDatabase.ShownName(seal));
             SealSticker(new Vector2(r.X + 52, r.Y + r.Height / 2f), 30, seal);
             int price = SealDatabase.Price(seal);
             MoneyRight(r.X + r.Width - 32, r.Y + r.Height / 2f, price, 30, selected ? Color.White : price <= money ? ink : Red);
@@ -349,7 +349,7 @@ internal static partial class ModernUi
             UiShapes.Circle(disc, 96, Disc);
             SealSticker(disc, 64, chosen);
             float x = detail.X + 44 + 192 + 36;
-            UiFonts.DrawCentered(SealDatabase.Name(chosen), x, detail.Y + 112, 44, Ink, UiWeight.Black);
+            UiFonts.DrawCentered(SealDatabase.ShownName(chosen), x, detail.Y + 112, 44, Ink, UiWeight.Black);
             Tag(x, detail.Y + 152, Text.Of("sealShop.inCase", ("n", shop.Case.Anywhere(chosen))), Frame, 38);
             UiShapes.Fill(new Rectangle(detail.X + 44, detail.Y + 280, detail.Width - 88, 3), 1.5f, Rule);
             DrawWrapped(SealBlurb(chosen), detail.X + 44, detail.Y + 310, detail.Width - 88, 30, Ink, 42, UiWeight.ExtraBold);
@@ -391,7 +391,7 @@ internal static partial class ModernUi
         var c = new Vector2(r.X + 56 + 52, r.Y + 176);
         UiShapes.Circle(c, 52, Disc);
         SealSticker(c, 36, seal);
-        UiFonts.DrawCentered(SealDatabase.Name(seal), r.X + 56 + 128, r.Y + 160, 40, Ink, UiWeight.Black);
+        UiFonts.DrawCentered(SealDatabase.ShownName(seal), r.X + 56 + 128, r.Y + 160, 40, Ink, UiWeight.Black);
         float width = Money(r.X + 56 + 128, r.Y + 204, each, 26, Muted);
         UiFonts.DrawCentered(Text.Of("shop.each"), r.X + 56 + 128 + width + 10, r.Y + 204, 24, Muted, UiWeight.ExtraBold);
         Stepper(new Vector2(r.X + r.Width - 56 - 44 - 120 - 24, r.Y + 180), $"× {quantity}");

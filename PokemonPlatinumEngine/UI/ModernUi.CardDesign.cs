@@ -305,7 +305,7 @@ internal static partial class ModernUi
         return row switch
         {
             CardDesignRow.Background => CardLooks.BackdropOf(d.Background) is { } n
-                ? Text.Of("cardDesign.background.backdrop", ("name", Data.SuperContestDatabase.BackdropName(n)))
+                ? Text.Of("cardDesign.background.backdrop", ("name", Data.SuperContestDatabase.BackdropShown(n)))
                 : Text.Of($"cardDesign.background.{d.Background}"),
             CardDesignRow.Frame => Text.Of($"cardDesign.frame.{d.Frame}"),
             CardDesignRow.Pose => CardPoseWord(d),

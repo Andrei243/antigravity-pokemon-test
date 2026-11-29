@@ -99,8 +99,9 @@ public sealed partial class ScriptRunner
                 if (AmitySquare.Walker(host.Story, team) is not { } walker) break;
                 lastWalker = walker.DisplayName;
                 var found = AmitySquare.Find(host.Story, walker.Species.Name, host.FashionCase, host.Random, out string name);
-                amityThing = lastThing = name;
+                amityThing = name;
                 amityAccessory = found == AmityFind.Accessory;
+                lastThing = AmityThingShown();
                 amityCount = 1;
                 Result = (int)found;
                 break;
@@ -116,8 +117,9 @@ public sealed partial class ScriptRunner
             case "gift":
             {
                 int gift = System.Math.Clamp(host.Story.Var(AmitySquare.GiftVar), 0, AmitySquare.Gifts.Count - 1);
-                amityThing = lastThing = AmitySquare.Gifts[gift];
+                amityThing = AmitySquare.Gifts[gift];
                 amityAccessory = AmitySquare.GiftIsAccessory(gift);
+                lastThing = AmityThingShown();
                 amityCount = amityAccessory ? 1 : AmitySquare.GiftBerries;
                 Result = amityAccessory ? 1 : 0;
                 break;
@@ -125,15 +127,17 @@ public sealed partial class ScriptRunner
         }
     }
 
+    /// <summary>The thing found or offered as it is shown: an accessory's name, or a berry's or an item's display name.</summary>
+    private string AmityThingShown() => amityAccessory ? LocalNames.Accessory(amityThing) : ItemDatabase.Get(amityThing)?.DisplayName ?? amityThing;
+
     /// <summary>What was found or offered goes into the bag or the Fashion Case, with the fanfare and the lines <c>give</c> and <c>giveaccessory</c> say.</summary>
     private bool HandOverAmityThing()
     {
         if (amityThing.Length == 0) return false;
-        // (An accessory's name is the data's; a berry or an item is shown by its display name)
-        string received = Text.Of("found.received", ("n", amityCount), ("item", amityAccessory ? amityThing : ItemDatabase.Get(amityThing)?.DisplayName ?? amityThing));
+        string received = Text.Of("found.received", ("n", amityCount), ("item", AmityThingShown()));
         if (amityAccessory)
         {
-            lastAccessory = amityThing;
+            lastAccessory = AmityThingShown();
             if (!host.FashionCase.Add(SuperContestDatabase.Accessory(amityThing), amityCount)) return false;
             host.Fanfare(MusicRole.FanfareItem);
             host.Say(null, new List<string> { received, Text.Of("found.putInCase", ("n", amityCount)) });

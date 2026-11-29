@@ -41,9 +41,10 @@ public static class CreditsRoll
         foreach (var section in sections)
         {
             if (lines.Count > 0) y += SectionGap;
-            lines.Add(new CreditLine(CreditLineKind.Heading, section.Heading.ToUpperInvariant(), y));
+            lines.Add(new CreditLine(CreditLineKind.Heading, Core.Text.OfData(section.Heading).ToUpperInvariant(), y));
             y += HeadingPitch;
-            var entries = section.Entries.Select(e => (Name: e.Name.Replace("{player}", player), e.Note));
+            var entries = section.Entries.Select(e => (Name: Core.Text.OfData(e.Name).Replace("{player}", player),
+                Note: string.IsNullOrEmpty(e.Note) ? e.Note : Core.Text.OfData(e.Note)));
             if (section.Team) entries = entries.Concat(team.Select(m => (m.Name, (string?)m.Note)));
             foreach (var (name, note) in entries)
             {
