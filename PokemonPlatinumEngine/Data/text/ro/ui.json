@@ -2875,8 +2875,8 @@
     "lesson": "Ciupește peretele cu spărgătorul sau cu ciocanul. Ciocanul scoate mai mult dintr-o lovitură și dărâmă peretele mai repede!",
     "allDug": "Tot ce era în perete a ieșit!",
     "cameDown": "Peretele s-a prăbușit!",
-    "sphereFound": "A ieșit un {sphere} de mărimea {size}!",
-    "treasureFound": "{treasure} e al tău!",
+    "sphereFound": "A ieșit o {sphere} de mărimea {size}!",
+    "treasureFound": "Ai primit: {treasure}!",
     "statueFound": "{statue} e a ta! A intrat printre bunurile tale.",
     "noRoom": "Nu e loc pentru el în rucsac. A rămas în urmă."
   },
@@ -2966,9 +2966,9 @@
     "noMore": "Nu se mai poate scoate nimic aici.",
     "outAlready": "Acela e deja afară.",
     "cantPlace": "Nu poate fi pus acolo.",
-    "putOut": "{thing} a fost scos.",
-    "takenAway": "{thing} a fost luat.",
-    "putAway": "{thing} a fost strâns."
+    "putOut": "Ai scos: {thing}.",
+    "takenAway": "Ai luat: {thing}.",
+    "putAway": "Ai strâns: {thing}."
   },
   "records": {
     "title": "RECORDURI DE LUPTĂ",
@@ -4057,7 +4057,7 @@
   },
   "tunnels": {
     "kitNotHere": "Trusa de Explorator nu poate fi folosită aici.",
-    "trapSprung": "O capcană! E o {trap}!",
+    "trapSprung": "O capcană! {trap}!",
     "baseOf": "Baza secretă a lui {owner}",
     "yourBase": "Baza ta secretă",
     "flagInHands": "Nu cu un steag în mâini!",

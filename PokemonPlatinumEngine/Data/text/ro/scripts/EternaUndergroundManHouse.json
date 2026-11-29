@@ -109,7 +109,7 @@
         "{player} was handed a Move Trap, a Bubble Trap and a Leaf Trap!"
       ],
       "text": [
-        "{player} a primit un Move Trap, un Bubble Trap și un Leaf Trap!"
+        "{player} a primit o capcană de mișcare, una cu bule și una cu frunze!"
       ]
     },
     {
@@ -189,7 +189,7 @@
         "{player} was handed a Prism Sphere, a Red Sphere and a Blue Sphere!"
       ],
       "text": [
-        "{player} a primit o Prism Sphere, o Red Sphere și o Blue Sphere!"
+        "{player} a primit o Sferă Prismatică, una Roșie și una Albastră!"
       ]
     },
     {
@@ -269,7 +269,7 @@
         "{player} was handed a Digger Drill!"
       ],
       "text": [
-        "{player} a primit un Digger Drill!"
+        "{player} a primit un Burghiu de săpat!"
       ]
     },
     {
@@ -341,7 +341,7 @@
         "A Plain Table, a Wooden Chair, a Small Bookshelf and a Buneary Doll were sent to the PC in {player}'s base!"
       ],
       "text": [
-        "O Plain Table, un Wooden Chair, un Small Bookshelf și o Buneary Doll au fost trimise la PC-ul din baza lui {player}!"
+        "O Masă simplă, un Scaun de lemn, o Bibliotecă mică și o Păpușă Buneary au fost trimise la PC-ul din baza lui {player}!"
       ]
     },
     {
@@ -357,7 +357,7 @@
         "A Digger Drill is good for one base, mind. To move house you'll want another, and a hiker will swap you one for a Sphere."
       ],
       "text": [
-        "Un Digger Drill e bun pentru o singură bază. Ca să te muți îți trebuie altul, iar un drumeț ți-l dă la schimb pe o Sferă."
+        "Un Burghiu de săpat e bun pentru o singură bază. Ca să te muți îți trebuie altul, iar un drumeț ți-l dă la schimb pe o Sferă."
       ]
     },
     {
@@ -381,7 +381,7 @@
         "The Digger Drill I gave you is all it takes. Go below and make yourself a base!"
       ],
       "text": [
-        "Digger Drill-ul pe care ți l-am dat e tot ce-ți trebuie. Coboară și fă-ți o bază!"
+        "Burghiul de săpat pe care ți l-am dat e tot ce-ți trebuie. Coboară și fă-ți o bază!"
       ]
     },
     {
@@ -469,7 +469,7 @@
         "A Pretty Gem was sent to the PC in {player}'s base!"
       ],
       "text": [
-        "O Pretty Gem a fost trimisă la PC-ul din baza lui {player}!"
+        "O Nestemată drăguță a fost trimisă la PC-ul din baza lui {player}!"
       ]
     },
     {
@@ -565,7 +565,7 @@
         "A Shiny Gem was sent to the PC in {player}'s base!"
       ],
       "text": [
-        "O Shiny Gem a fost trimisă la PC-ul din baza lui {player}!"
+        "O Nestemată lucioasă a fost trimisă la PC-ul din baza lui {player}!"
       ]
     },
     {
@@ -589,7 +589,7 @@
         "A Mystic Gem was sent to the PC in {player}'s base!"
       ],
       "text": [
-        "O Mystic Gem a fost trimisă la PC-ul din baza lui {player}!"
+        "O Nestemată mistică a fost trimisă la PC-ul din baza lui {player}!"
       ]
     },
     {
@@ -613,7 +613,7 @@
         "A Glitter Gem was sent to the PC in {player}'s base!"
       ],
       "text": [
-        "O Glitter Gem a fost trimisă la PC-ul din baza lui {player}!"
+        "O Nestemată sclipitoare a fost trimisă la PC-ul din baza lui {player}!"
       ]
     },
     {

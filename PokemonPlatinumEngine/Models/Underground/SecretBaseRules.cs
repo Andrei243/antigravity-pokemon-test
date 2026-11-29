@@ -150,11 +150,11 @@ public static class SecretBaseRules
         var room = state.Base ?? new SavedBase();
         int flags = state.Records.FlagsCaptured, stay = BouldersThatStay(flags);
         int boulder = BoulderGood, pc = PcGood(flags);
-        var pieces = new List<RoomPiece> { new() { Kind = pc, X = PcX, Y = PcZ, Width = 2, Depth = 1, Name = UndergroundDatabase.GoodName(pc) } };
-        pieces.AddRange(room.Boulders.Select(b => new RoomPiece { Kind = boulder, X = b.X, Y = b.Z, Width = 2, Depth = 2, Name = UndergroundDatabase.GoodName(boulder) }));
+        var pieces = new List<RoomPiece> { new() { Kind = pc, X = PcX, Y = PcZ, Width = 2, Depth = 1, Name = UndergroundDatabase.GoodShown(pc), Word = UndergroundDatabase.GoodWord(pc) } };
+        pieces.AddRange(room.Boulders.Select(b => new RoomPiece { Kind = boulder, X = b.X, Y = b.Z, Width = 2, Depth = 2, Name = UndergroundDatabase.GoodShown(boulder), Word = UndergroundDatabase.GoodWord(boulder) }));
         pieces.AddRange(room.Goods.Select(g => new RoomPiece
         {
-            Kind = g.Good, X = g.X, Y = g.Z, Slot = g.Slot, Name = UndergroundDatabase.GoodName(g.Good),
+            Kind = g.Good, X = g.X, Y = g.Z, Slot = g.Slot, Name = UndergroundDatabase.GoodShown(g.Good), Word = UndergroundDatabase.GoodWord(g.Good),
             Width = UndergroundDatabase.Good(g.Good)?.Width ?? 1, Depth = UndergroundDatabase.Good(g.Good)?.Depth ?? 1
         }));
         int Boulders() => pieces.Count(p => p.Kind == boulder && p.IsFixture);
@@ -181,7 +181,7 @@ public static class SecretBaseRules
         return new DecoratingSession(decorated, store, kind =>
         {
             var record = UndergroundDatabase.Good(kind);
-            return new DecorationKind(kind, record?.Name ?? "", record?.Width ?? 1, record?.Depth ?? 1);
+            return new DecorationKind(kind, UndergroundDatabase.GoodShown(kind), record?.Width ?? 1, record?.Depth ?? 1, UndergroundDatabase.GoodWord(kind));
         });
     }
 

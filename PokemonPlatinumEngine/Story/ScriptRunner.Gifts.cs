@@ -92,7 +92,7 @@ public sealed partial class ScriptRunner
                 host.Fanfare(MusicRole.FanfareItem);
                 host.Say(null, new List<string>
                 {
-                    Text.Of("found.received", ("n", 1), ("item", Text.Of("giftBox.backdrop", ("name", SuperContestDatabase.BackdropName(backdrop))))),
+                    Text.Of("found.received", ("n", 1), ("item", Text.Of("giftBox.backdrop", ("name", SuperContestDatabase.BackdropShown(backdrop))))),
                     Text.Of("found.putInCase", ("n", 1))
                 });
                 break;

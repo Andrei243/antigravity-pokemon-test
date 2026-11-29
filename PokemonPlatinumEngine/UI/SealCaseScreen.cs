@@ -147,9 +147,9 @@ public sealed class SealCaseScreen
         CapsuleStep.Menu => Text.Of("capsules.prompt.menu"),
         CapsuleStep.Swap => Text.Of("capsules.prompt.swap"),
         CapsuleStep.Attach => Text.Of("capsules.prompt.attach"),
-        CapsuleStep.Seals => Kinds.Count == 0 ? Text.Of("capsules.prompt.caseEmpty") : KindUnderCursor is var kind && kind != 0 ? SealDatabase.Name(kind) : Text.Of("capsules.prompt.chooseSeal"),
+        CapsuleStep.Seals => Kinds.Count == 0 ? Text.Of("capsules.prompt.caseEmpty") : KindUnderCursor is var kind && kind != 0 ? SealDatabase.ShownName(kind) : Text.Of("capsules.prompt.chooseSeal"),
         CapsuleStep.Holding => Text.Of(Edit != null && Held < Edit.Seals.Count && !Edit.Seals[Held].OnTheBall ? "capsules.prompt.offTheBall" : "capsules.prompt.moveSeal"),
-        CapsuleStep.OnBall => Edit != null && Held < Edit.Seals.Count ? SealDatabase.Name(Edit.Seals[Held].Seal) : Text.Of("capsules.prompt.noneOnBall"),
+        CapsuleStep.OnBall => Edit != null && Held < Edit.Seals.Count ? SealDatabase.ShownName(Edit.Seals[Held].Seal) : Text.Of("capsules.prompt.noneOnBall"),
         CapsuleStep.Quit => Text.Of("capsules.prompt.quit"),
         _ => Text.Of("capsules.prompt.choose")
     };
@@ -633,7 +633,7 @@ public sealed class SealShopScreen
         if (cost > money || !sealCase.Give(seal, count)) return 0;
         Bought += count;
         AudioManager.PlaySound("select");
-        onNotification(Text.Of("shop.bought", ("n", count), ("item", SealDatabase.Name(seal))));
+        onNotification(Text.Of("shop.bought", ("n", count), ("item", SealDatabase.ShownName(seal))));
         return -cost;
     }
 

@@ -184,20 +184,20 @@ public sealed class UndergroundScreen
         {
             case UndergroundTab.Traps or UndergroundTab.YourTraps:
                 foreach (int trap in State.Traps)
-                    rows.Add(new UndergroundRow(UndergroundDatabase.TrapName(trap), Worth(trap), TrapBlurb(trap), "trap"));
+                    rows.Add(new UndergroundRow(UndergroundDatabase.TrapShown(trap), Worth(trap), TrapBlurb(trap), "trap"));
                 break;
             case UndergroundTab.Spheres:
                 foreach (var sphere in State.Spheres)
-                    rows.Add(new UndergroundRow(UndergroundDatabase.SphereName(sphere.Kind), sphere.Size.ToString(),
+                    rows.Add(new UndergroundRow(UndergroundDatabase.SphereShown(sphere.Kind), sphere.Size.ToString(),
                         Text.Of("belowGround.sphereNote"), UndergroundRow.SphereIcon(sphere.Kind)));
                 break;
             case UndergroundTab.Goods or UndergroundTab.YourGoods or UndergroundTab.Store:
                 foreach (int good in State.Goods)
-                    rows.Add(new UndergroundRow(UndergroundDatabase.GoodName(good), Worth(good), GoodBlurb(good), "good"));
+                    rows.Add(new UndergroundRow(UndergroundDatabase.GoodShown(good), Worth(good), GoodBlurb(good), "good"));
                 break;
             case UndergroundTab.Treasures or UndergroundTab.YourTreasures:
                 foreach (int treasure in State.Treasures)
-                    rows.Add(new UndergroundRow(UndergroundDatabase.TreasureName(treasure), Worth(treasure),
+                    rows.Add(new UndergroundRow(UndergroundDatabase.TreasureShown(treasure), Worth(treasure),
                         Text.Of("belowGround.treasureNote"), UndergroundRow.TreasureIcon(treasure)));
                 break;
             case UndergroundTab.Surface:
@@ -213,7 +213,7 @@ public sealed class UndergroundScreen
                 foreach (var offer in stock)
                 {
                     bool traps = UndergroundVendors.KindOf(Vendor) == "Traps";
-                    rows.Add(new UndergroundRow(traps ? UndergroundDatabase.TrapName(offer.Thing) : UndergroundDatabase.GoodName(offer.Thing),
+                    rows.Add(new UndergroundRow(traps ? UndergroundDatabase.TrapShown(offer.Thing) : UndergroundDatabase.GoodShown(offer.Thing),
                         SphereWord(offer.Kind, offer.Size), traps ? TrapBlurb(offer.Thing) : GoodBlurb(offer.Thing), traps ? "trap" : "good"));
                 }
                 break;
@@ -222,7 +222,7 @@ public sealed class UndergroundScreen
                 break;
             case UndergroundTab.Take:
                 for (int slot = 0; slot < State.PcGoods.Count; slot++)
-                    rows.Add(new UndergroundRow(UndergroundDatabase.GoodName(State.PcGoods[slot]), State.IsDisplayed(slot) ? Text.Of("belowGround.out") : "", GoodBlurb(State.PcGoods[slot]), "good"));
+                    rows.Add(new UndergroundRow(UndergroundDatabase.GoodShown(State.PcGoods[slot]), State.IsDisplayed(slot) ? Text.Of("belowGround.out") : "", GoodBlurb(State.PcGoods[slot]), "good"));
                 break;
             case UndergroundTab.Flags:
             {
@@ -403,7 +403,7 @@ public sealed class UndergroundScreen
                 if (worth == null || worth.Size < 1) Say(Text.Of("belowGround.hiker.noUse"), false);
                 else
                 {
-                    string sphere = UndergroundDatabase.SphereName(worth.Kind);
+                    string sphere = UndergroundDatabase.SphereShown(worth.Kind);
                     Ask(Text.Of("belowGround.hiker.trade", ("thing", row.Name), ("sphere", sphere), ("size", worth.Size)), () =>
                     {
                         var result = UndergroundVendors.Sell(State, Vendor, slot);
@@ -456,7 +456,7 @@ public sealed class UndergroundScreen
                 if (treasure?.Item != null && putInBag(treasure.Item))
                 {
                     State.Treasures.RemoveAt(slot);
-                    Say(Text.Of("belowGround.putInBag", ("thing", treasure.Name)));
+                    Say(Text.Of("belowGround.putInBag", ("thing", LocalNames.Item(treasure.Item))));
                 }
                 else Say(Text.Of("belowGround.noRoomInBag"), false);
                 break;

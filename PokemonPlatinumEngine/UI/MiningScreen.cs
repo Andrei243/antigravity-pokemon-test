@@ -170,7 +170,7 @@ public sealed class MiningScreen
         if (UndergroundDatabase.IsSphere(find.Id))
         {
             var kind = UndergroundDatabase.SphereOf(find.Id);
-            Line = Text.Of("digging.sphereFound", ("sphere", UndergroundDatabase.SphereName(kind)), ("size", find.SphereSize));
+            Line = Text.Of("digging.sphereFound", ("sphere", UndergroundDatabase.SphereShown(kind)), ("size", find.SphereSize));
             records.SpheresDug = UndergroundRecords.Add(records.SpheresDug, 1);
             kept = state.TryAddSphere(kind, find.SphereSize);
         }
@@ -183,7 +183,7 @@ public sealed class MiningScreen
         }
         else
         {
-            Line = Text.Of("digging.treasureFound", ("treasure", UndergroundDatabase.TreasureName(find.Id)));
+            Line = Text.Of("digging.treasureFound", ("treasure", UndergroundDatabase.TreasureShown(find.Id)));
             if (MiningGame.CountsAsFossil(find.Id)) records.FossilsDug = UndergroundRecords.Add(records.FossilsDug, 1);
             else records.TreasuresDug = UndergroundRecords.Add(records.TreasuresDug, 1);
             kept = state.TryAddTreasure(find.Id);

@@ -169,6 +169,14 @@ public static class UndergroundDatabase
 
     public static string TreasureName(int id) => Treasure(id)?.Name ?? "";
 
+    /// <summary>A kind of Sphere as it is shown; <see cref="SphereName"/> is the English.</summary>
+    public static string SphereShown(SphereKind kind) => kind == SphereKind.None ? "" : LocalNames.Sphere(SphereName(kind));
+
+    /// <summary>A thing of the wall as it is shown: a treasure that becomes a bag item as the bag names it, a Sphere by its own name.</summary>
+    public static string TreasureShown(int id) => Treasure(id) is not { } treasure ? ""
+        : IsSphere(id) ? LocalNames.Sphere(treasure.Name)
+        : LocalNames.Item(treasure.Item ?? treasure.Name);
+
     // ------------------------------------------------------------------ traps
 
     public static int TrapCount => Data.Traps.Count;
@@ -176,12 +184,30 @@ public static class UndergroundDatabase
     public static int TrapId(string? idOrName) => idOrName != null && TrapKeys.TryGetValue(idOrName, out int id) ? id : 0;
     public static string TrapName(int id) => Trap(id)?.Name ?? "";
 
+    /// <summary>A trap's name as it is shown; <see cref="TrapName"/> is the identifier.</summary>
+    public static string TrapShown(int id) => Trap(id) is { } trap ? LocalNames.Trap(trap.Name) : "";
+
     // ------------------------------------------------------------------ goods
 
     public static int GoodCount => Data.Goods.Count;
     public static GoodRecord? Good(int id) => id >= 1 && id <= Data.Goods.Count ? Data.Goods[id - 1] : StatueGood(id);
     public static int GoodId(string? idOrName) => idOrName != null && GoodKeys.TryGetValue(idOrName, out int id) ? id : 0;
     public static string GoodName(int id) => IsStatue(id) ? StatueName(id) : Good(id)?.Name ?? "";
+
+    /// <summary>A good's name as it is shown (a statue's is the language's already); <see cref="GoodName"/> is the identifier.</summary>
+    public static string GoodShown(int id) => IsStatue(id) ? StatueName(id) : Good(id) is { } good ? LocalNames.Good(good.Name) : "";
+
+    /// <summary>
+    /// The one word of a good's shown name the decorating screen letters its piece with: the English name's last
+    /// ("Plain <em>Table</em>"), the first where the language names the good itself ("<em>Masă</em> simplă").
+    /// </summary>
+    public static string GoodWord(int id)
+    {
+        string shown = GoodShown(id);
+        if (IsStatue(id) || shown == GoodName(id)) return shown[(shown.LastIndexOf(' ') + 1)..];
+        int space = shown.IndexOf(' ');
+        return (space < 0 ? shown : shown[..space]).TrimEnd(':');
+    }
 
     // ------------------------------------------------------------------ statues (plan 38 · EX6, part b)
 

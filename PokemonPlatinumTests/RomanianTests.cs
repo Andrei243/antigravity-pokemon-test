@@ -341,6 +341,9 @@ public class RomanianTests
         foreach (var region in RegionDatabase.All)
             if (RegionMap.Of(region.Id) is { } map)
                 lines.UnionWith(map.Areas.Concat(map.Landmarks).Select(p => p.About).Where(a => a.Length > 0));
+        // And the roll of credits (plan 17 · N6, the last names)
+        lines.UnionWith(CreditsDatabase.Sections.SelectMany(s => s.Entries.SelectMany(e => new[] { e.Name, e.Note }).Prepend(s.Heading))
+            .Append(CreditsDatabase.End).Append(CreditsDatabase.Farewell).OfType<string>());
         // Every line of the table is a line a region's file or trainer-lines.json has (a line rewritten in English leaves its entry behind)
         Assert.Empty(table.Keys.Where(k => !lines.Contains(k)).OrderBy(k => k));
         // Every line of Sinnoh's professor is in it, with the placeholders its English has and no character the faces lack

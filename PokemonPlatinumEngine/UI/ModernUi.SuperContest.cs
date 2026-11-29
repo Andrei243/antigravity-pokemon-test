@@ -294,7 +294,7 @@ internal static partial class ModernUi
             var band = new Rectangle(Margin + 160, top + height / 2f - 110, sw - Margin * 2 - 320, 220);
             Panel(band, 40, 0f, 6f, QualityColor(screen.Contest!.Category));
             Label(Text.Of("contest.theTheme"), band.X + 56, band.Y + 34);
-            string theme = SuperContestDatabase.Themes[screen.Contest.Theme].Name;
+            string theme = SuperContestDatabase.ThemeShown(screen.Contest.Theme);
             UiFonts.DrawCentered(theme, band.X + 56, band.Y + 118, 76, Ink, UiWeight.Black);
             string limit = Text.Of("contest.limit", ("n", screen.Limit), ("seconds", ContestRules.DressingSeconds));
             Tag(band.X + band.Width - 56 - UiFonts.Measure(limit, 24, UiWeight.Black) - 38, band.Y + 150, limit, Frame, 42);
@@ -312,7 +312,7 @@ internal static partial class ModernUi
         var stage = new Rectangle(Margin, top, 700, bottom - top);
         Panel(stage, 34);
         Label(Text.Of("contest.theme"), stage.X + 44, stage.Y + 30);
-        UiFonts.Draw(SuperContestDatabase.Themes[contest.Theme].Name, stage.X + 44, stage.Y + 54, 46, Ink, UiWeight.Black);
+        UiFonts.Draw(SuperContestDatabase.ThemeShown(contest.Theme), stage.X + 44, stage.Y + 54, 46, Ink, UiWeight.Black);
         var c = new Vector2(stage.X + stage.Width / 2f, stage.Y + 420);
         BallDisc(c, 250);
         Dressed(c, 3, contest.Player, screen.Worn);
@@ -349,7 +349,7 @@ internal static partial class ModernUi
         // What the cursor is on, and what it is worth is the judges' to say
         var foot = new Rectangle(box.X + 28, box.Y + box.Height - 120, box.Width - 56, 92);
         UiShapes.Fill(foot, 26, Disc);
-        string name = held.Count > 0 ? SuperContestDatabase.AccessoryName(held[screen.Cursor].Accessory) : screen.Line;
+        string name = held.Count > 0 ? SuperContestDatabase.AccessoryShown(held[screen.Cursor].Accessory) : screen.Line;
         UiFonts.DrawCentered(name, foot.X + 36, foot.Y + foot.Height / 2f, 36, Ink, UiWeight.Black);
     }
 
@@ -372,7 +372,7 @@ internal static partial class ModernUi
         Panel(card, 34);
         NameWithGender(who.Pokemon, card.X + 52, card.Y + 70, 56);
         UiFonts.DrawCentered(who.Trainer, card.X + 52, card.Y + 124, 30, Muted, UiWeight.ExtraBold);
-        string theme = SuperContestDatabase.Themes[contest.Theme].Name;
+        string theme = SuperContestDatabase.ThemeShown(contest.Theme);
         Tag(card.X + card.Width - 52 - UiFonts.Measure(theme, 24, UiWeight.Black) - 38, card.Y + 50, theme, Frame, 42);
         UiShapes.Fill(new Rectangle(card.X + 52, card.Y + 170, card.Width - 104, 3), 1.5f, Rule);
 

@@ -5,8 +5,11 @@ using PokemonPlatinumEngine.Core;
 
 namespace PokemonPlatinumEngine.Models;
 
-/// <summary>A kind of thing a room can be decorated with: its name and the tiles it takes, east and south from its corner.</summary>
-public sealed record DecorationKind(int Id, string Name, int Width, int Depth);
+/// <summary>
+/// A kind of thing a room can be decorated with: its name as it is shown, the tiles it takes, east and south from its
+/// corner, and the word its piece is lettered with where the plan has no mark for it (null: the name's last).
+/// </summary>
+public sealed record DecorationKind(int Id, string Name, int Width, int Depth, string? Word = null);
 
 /// <summary>What a tile of a room to decorate is, for its plan: floor, the wall a poster hangs on, or rock nothing goes on.</summary>
 public enum RoomTile { Floor, Wall, Rock }
@@ -32,6 +35,9 @@ public sealed class RoomPiece
     public int Depth { get; init; } = 1;
     public int Slot { get; init; } = -1;
     public string Name { get; init; } = "";
+
+    /// <summary>The word the piece is lettered with on the plan; null for its name's last.</summary>
+    public string? Word { get; init; }
 
     public bool IsFixture => Slot < 0;
     public bool Covers(int x, int y) => x >= X && x < X + Width && y >= Y && y < Y + Depth;
@@ -230,7 +236,7 @@ public sealed class DecoratingSession
                     break;
                 }
                 var kind = catalogue(entry.Kind);
-                Held = new RoomPiece { Kind = kind.Id, Name = kind.Name, Width = kind.Width, Depth = kind.Depth, Slot = StoreCursor };
+                Held = new RoomPiece { Kind = kind.Id, Name = kind.Name, Word = kind.Word, Width = kind.Width, Depth = kind.Depth, Slot = StoreCursor };
                 (X, Y) = Clamped(Room.Start, Held);
                 Step = DecoratingStep.Placing;
                 break;

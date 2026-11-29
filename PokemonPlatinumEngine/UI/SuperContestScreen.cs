@@ -327,7 +327,7 @@ public sealed class SuperContestScreen
         if (contest.HasVisual)
         {
             Enter(SuperContestPhase.Theme);
-            Line = Text.Of("contest.themeLine", ("theme", SuperContestDatabase.Themes[contest.Theme].Name), ("seconds", ContestRules.DressingSeconds), ("limit", Limit));
+            Line = Text.Of("contest.themeLine", ("theme", SuperContestDatabase.ThemeShown(contest.Theme)), ("seconds", ContestRules.DressingSeconds), ("limit", Limit));
         }
         else if (contest.HasDance) AnnounceDance();
         else AnnounceActing();

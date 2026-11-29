@@ -469,7 +469,7 @@ internal static partial class ModernUi
                 UiShapes.Circle(disc, 130, Disc);
                 UiShapes.Ring(disc, 130, 5, Rule);
                 AccessoryIcon(disc, 84, accessory);
-                string name = SuperContestDatabase.AccessoryName(accessory);
+                string name = SuperContestDatabase.AccessoryShown(accessory);
                 float size = 44, nw = UiFonts.Measure(name, size, UiWeight.Black);
                 if (nw > detail.Width - 88) size = MathF.Floor(size * (detail.Width - 88) / nw);
                 UiFonts.DrawCentered(name, detail.X + (detail.Width - UiFonts.Measure(name, size, UiWeight.Black)) / 2f, detail.Y + 410, size, Ink, UiWeight.Black);
@@ -487,7 +487,7 @@ internal static partial class ModernUi
                 int index = screen.First + row;
                 var r = RowRect(list, row, 26, scrolls);
                 bool selected = index == screen.Cursor;
-                ListRow(r, selected, SuperContestDatabase.BackdropName(backdrops[index]), nameX: 148);
+                ListRow(r, selected, SuperContestDatabase.BackdropShown(backdrops[index]), nameX: 148);
                 var swatch = new Rectangle(r.X + 20, r.Y + 8, 104, r.Height - 16);
                 BackdropArt(swatch, backdrops[index]);
                 UiShapes.Shape(swatch, 0, default, default, selected ? Color.White : Frame, 3);
@@ -502,7 +502,7 @@ internal static partial class ModernUi
                 var picture = new Rectangle(detail.X + 44, detail.Y + 96, detail.Width - 88, (detail.Width - 88) * 0.72f);
                 BackdropArt(picture, backdrops[screen.Cursor]);
                 UiShapes.Shape(picture, 0, default, default, Frame, 4);
-                string name = SuperContestDatabase.BackdropName(backdrops[screen.Cursor]);
+                string name = SuperContestDatabase.BackdropShown(backdrops[screen.Cursor]);
                 UiFonts.DrawCentered(name, detail.X + (detail.Width - UiFonts.Measure(name, 40, UiWeight.Black)) / 2f, picture.Y + picture.Height + 44, 40, Ink, UiWeight.Black);
             }
         }

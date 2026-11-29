@@ -47,7 +47,7 @@ internal static partial class ModernUi
         return row switch
         {
             StudioRow.Backdrop => CardLooks.BackdropOf(s.Backdrop) is { } n
-                ? Text.Of("cardDesign.background.backdrop", ("name", Data.SuperContestDatabase.BackdropName(n)))
+                ? Text.Of("cardDesign.background.backdrop", ("name", Data.SuperContestDatabase.BackdropShown(n)))
                 : Text.Of($"photoStudio.backdrop.{s.Backdrop}"),
             StudioRow.Pose => StudioPoseWord(s),
             StudioRow.Face => Text.Of($"cardDesign.face.{s.Mood}"),

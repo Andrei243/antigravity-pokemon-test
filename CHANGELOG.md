@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Playing in Romanian, the contest accessories, backdrops and themes, the Seals, the Underground's traps, Spheres, treasures and goods, and the roll of credits are no longer in English; nor are the boxes' default names when moving Pokémon between saves, or Professor Lupescu's name over her introduction.
 - In Wyndon the station and the buildings along the south of the avenue now face the street, as does Route 10's station, signs no longer show backwards from behind a building, and a white stripe along Route 10's cliffs is gone; in Hisui the stars of a stunned Noble wheel over its head, and the Town Map's cursor shows whole at the map's edges.
 - Romanian has caught up with the newest lines, among them the Pokémon Centers and gym lobbies of Cortondo, Artazon and Levincia, Galar's Battle Tower and the introductions in Kalos, Alola and Paldea.
 - Carpathia, a region of our own after Romania's mountains, plains and river, has its first town: Vatra Nucului, a village on the Red River's terrace. Begin a new game there (`--region Carpathia`) and the evening of tales at Bunica Floarea's house opens the story: Professor Lupescu's painted chest with Lynkit, Salamint and Pelicub, a battle with your rival under the walnut tree, and a pony lent at the hill farm the next morning. Route 1 runs north from the village as far as the narrows for now. A Champion of Paldea can sail there: ask the sailor in Los Platos's Pokémon Center.

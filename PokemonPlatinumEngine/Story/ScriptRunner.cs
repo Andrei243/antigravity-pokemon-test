@@ -1434,7 +1434,7 @@ public sealed partial class ScriptRunner
                 // Common_GiveAccessory: into the Fashion Case with the item fanfare and a line, when it fits
                 int accessory = SuperContestDatabase.Accessory(i.Name);
                 if (accessory < 0) throw Wrong(i, $"there is no accessory '{i.Name}'");
-                lastAccessory = SuperContestDatabase.AccessoryName(accessory);
+                lastAccessory = SuperContestDatabase.AccessoryShown(accessory);
                 if (!host.FashionCase.Add(accessory, i.Number))
                 {
                     Result = 0;
@@ -1967,7 +1967,7 @@ public sealed partial class ScriptRunner
                 break;
             case "prize":
                 Result = host.ContestOutcome?.Prize != null ? 1 : 0;
-                if (host.ContestOutcome?.Prize is { } won) lastAccessory = won;
+                if (host.ContestOutcome?.Prize is { } won) lastAccessory = LocalNames.Accessory(won);
                 break;
             case "photo":
                 // ContestPhotoHasData: the frame of the contest last named; with a photograph in it, it is shown
@@ -2004,16 +2004,16 @@ public sealed partial class ScriptRunner
             case "give" when i.Other == "sphere":
             {
                 var kind = Enum.Parse<Data.SphereKind>(i.Partner, ignoreCase: true);
-                lastThing = Data.UndergroundDatabase.SphereName(kind);
+                lastThing = Data.UndergroundDatabase.SphereShown(kind);
                 Result = state.TryAddSphere(kind, i.Number) ? 1 : 0;
                 break;
             }
             case "give" when i.Other == "trap":
-                lastThing = Data.UndergroundDatabase.TrapName(Data.UndergroundDatabase.TrapId(i.Partner));
+                lastThing = Data.UndergroundDatabase.TrapShown(Data.UndergroundDatabase.TrapId(i.Partner));
                 Result = state.TryAddTrap(Data.UndergroundDatabase.TrapId(i.Partner)) ? 1 : 0;
                 break;
             case "give":
-                lastThing = Data.UndergroundDatabase.GoodName(Data.UndergroundDatabase.GoodId(i.Partner));
+                lastThing = Data.UndergroundDatabase.GoodShown(Data.UndergroundDatabase.GoodId(i.Partner));
                 Result = state.TryAddPcGood(Data.UndergroundDatabase.GoodId(i.Partner)) ? 1 : 0;
                 break;
             case "room":
@@ -2047,7 +2047,7 @@ public sealed partial class ScriptRunner
             case "give":
             {
                 int seal = SealDatabase.Seal(i.Other);
-                lastSeal = SealDatabase.Name(seal);
+                lastSeal = SealDatabase.ShownName(seal);
                 lastSeals = i.Number;
                 Result = sealCase.Give(seal, i.Number) ? 1 : 0;
                 break;
@@ -2068,7 +2068,7 @@ public sealed partial class ScriptRunner
                 int seal = CapsuleRules.UnownSeal(unown);
                 int count = CapsuleRules.UnownSeals(sealCase, seal);
                 lastWearer = unown.DisplayName;
-                lastSeal = SealDatabase.Name(seal);
+                lastSeal = SealDatabase.ShownName(seal);
                 if (host.Story.Var(shown) == seal || count <= 0 || !sealCase.Give(seal, count))
                 {
                     Result = 2;
@@ -2725,7 +2725,7 @@ public sealed partial class ScriptRunner
                 if (fits.Count == 0) { Result = 0; break; }
                 int accessory = fits[host.Random(fits.Count)];
                 host.FashionCase.Add(accessory);
-                lastAccessory = SuperContestDatabase.AccessoryName(accessory);
+                lastAccessory = SuperContestDatabase.AccessoryShown(accessory);
                 Result = 1;
                 host.Fanfare(MusicRole.FanfareItem);
                 host.Say(null, new List<string> { Text.Of("found.received", ("n", 1), ("item", lastAccessory)), Text.Of("found.putInCase", ("n", 1)) });

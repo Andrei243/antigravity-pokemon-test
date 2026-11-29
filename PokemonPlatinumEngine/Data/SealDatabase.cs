@@ -68,6 +68,9 @@ public static class SealDatabase
 
     public static string Id(int seal) => Get(seal)?.Id ?? "";
     public static string Name(int seal) => Get(seal)?.Name ?? "";
+
+    /// <summary>A Seal's name as it is shown, in the language in force; <see cref="Name"/> is the identifier.</summary>
+    public static string ShownName(int seal) => Exists(seal) ? LocalNames.Seal(Name(seal)) : "";
     public static int Price(int seal) => Get(seal)?.Price ?? 0;
 
     /// <summary><c>CapsuleMenu_IsAlphabetSeal</c>.</summary>

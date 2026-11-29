@@ -304,12 +304,12 @@ internal static partial class ModernUi
 
         if (look.End > 0.01f)
         {
-            string end = Data.CreditsDatabase.End;
+            string end = Core.Text.OfData(Data.CreditsDatabase.End);
             const float size = 170f, spacing = 14f;
             float width = UiFonts.MeasureDisplay(end, size, spacing), x = (sw - width) / 2f, y = 360f - (1f - look.End) * 20f;
             UiFonts.DrawDisplay(end, x + 5, y + 8, size, spacing, new Color(10, 6, 24, (int)(200 * look.End)));
             UiFonts.DrawDisplayGradient(end, x, y, size, spacing, new Color(255, 255, 255, 255), new Color(150, 162, 196, 255), look.End);
-            Centred(Data.CreditsDatabase.Farewell, sw / 2f, y + size + 40, 44, CeremonyCream with { A = (byte)(255 * look.End) }, UiWeight.Black);
+            Centred(Core.Text.OfData(Data.CreditsDatabase.Farewell), sw / 2f, y + size + 40, 44, CeremonyCream with { A = (byte)(255 * look.End) }, UiWeight.Black);
             if (look.Arrow) AdvanceArrow(sw - 150, sh - 96);
         }
 
