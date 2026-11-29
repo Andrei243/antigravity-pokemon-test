@@ -1,0 +1,58 @@
+{
+  // Route 14 (plan 46 · CP19), the coast road from Plaureni's landing on the great arm down to Pescărușa: meadows of
+  // long grass behind the dunes, the beach on the east. The sketch's R14. Trainers are Data/world/carpathia/trainers.json's
+  "markers": [
+    { "name": "route_14_north", "at": [1334, 4, 630], "yaw": 180 },
+    { "name": "route_14_south", "at": [1355, 4, 790], "yaw": 0 }
+  ],
+  "zones": [
+    {
+      "name": "route_14_west_grass",
+      "polygon": [[1270, 650], [1320, 650], [1320, 760], [1270, 760]],
+      "minY": 2, "maxY": 7,
+      "slots": [
+        { "species": "Porumbel", "minLevel": 11, "maxLevel": 14, "weight": 30 },
+        { "species": "Iepurel", "minLevel": 11, "maxLevel": 14, "weight": 25 },
+        { "species": "Fluturapol", "minLevel": 11, "maxLevel": 14, "weight": 20, "time": "Day" },
+        { "species": "Liliacel", "minLevel": 11, "maxLevel": 14, "weight": 20, "time": "Night" },
+        { "species": "Acvilet", "minLevel": 12, "maxLevel": 14, "weight": 10 }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "route_14_dunes",
+      "polygon": [[1400, 640], [1450, 640], [1450, 740], [1400, 740]],
+      "minY": 2, "maxY": 7,
+      "slots": [
+        { "species": "Racut", "minLevel": 11, "maxLevel": 14, "weight": 30 },
+        { "species": "Porumbel", "minLevel": 11, "maxLevel": 14, "weight": 25 },
+        { "species": "Guvizel", "minLevel": 11, "maxLevel": 14, "weight": 20 },
+        { "species": "Rapanel", "minLevel": 12, "maxLevel": 14, "weight": 15 }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "fisherman_dunes", "at": [1390, 4, 700], "yaw": 270, "trainer": "carpathia_fisherman_vasile",
+      "lines": ["Shh! Something's biting. No, it's you. Well, if you're here, we may as well battle!", "Lost to a landlubber. The sea will laugh at me all week."],
+      "sight": { "length": 9, "angle": 50 }
+    },
+    {
+      "name": "bird_keeper_meadow", "at": [1326, 4, 712], "yaw": 90, "trainer": "carpathia_bird_keeper_ioana",
+      "lines": ["My birds follow the pelicans down to the delta every morning. Today they'll follow me into a battle!", "They flew off without me. Typical."],
+      "sight": { "length": 9, "angle": 50 }
+    },
+    {
+      "name": "hiker_route_14", "at": [1352, 4, 780], "yaw": 0, "look": "hiker", "displayName": "Hiker",
+      "lines": ["North of here the road ends at the great arm. Plaureni's on the island beyond. You'll want a boat for the rest of the delta."]
+    }
+  ],
+  "trees": [
+    { "at": [1290, 630], "kind": "round", "size": 0.8 },
+    { "at": [1380, 760], "kind": "round" }
+  ],
+  "groves": [
+    { "name": "the pines under the eastern hills' feet", "polygon": [[1242, 620], [1262, 620], [1262, 960], [1242, 960]], "spacing": 7, "fill": 0.6, "pines": 0.7, "seed": 1901 }
+  ]
+}

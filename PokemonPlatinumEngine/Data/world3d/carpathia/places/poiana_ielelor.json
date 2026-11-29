@@ -1,0 +1,33 @@
+{
+  // Poiana Ielelor (plan 46 · CP19), the trampled reed meadow across the fairies' arm (the sketch's 15), the Flying
+  // gym's tale site: a ring of flattened reeds where the Ielele dance on summer nights. Reached only by boat. After the
+  // Flying Badge, Pavel Stufaru waits here at night to tell the Ielele's tale. Scripts: Data/scripts/poiana_ielelor.txt
+  "markers": [
+    { "name": "ielele_meadow", "at": [1400, 1.2, 418], "yaw": 0 },
+    { "name": "ielele_shore", "at": [1400, 1.2, 444], "yaw": 0 }
+  ],
+  "zones": [
+    {
+      "name": "poiana_ielelor_reeds",
+      "polygon": [[1250, 386], [1356, 386], [1356, 446], [1250, 446]],
+      "minY": 0, "maxY": 3,
+      "slots": [
+        { "species": "Plaurel", "minLevel": 13, "maxLevel": 16, "weight": 30 },
+        { "species": "Vantulet", "minLevel": 13, "maxLevel": 16, "weight": 25, "time": "Day" },
+        { "species": "Trillet", "minLevel": 13, "maxLevel": 16, "weight": 30, "time": "Night" },
+        { "species": "Fluturapol", "minLevel": 13, "maxLevel": 16, "weight": 20 }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "stufaru_meadow", "at": [1404, 1.2, 422], "yaw": 180, "look": "stufaru", "displayName": "Pavel",
+      "script": "IeleleTale", "shownBy": "FLAG_CARPATHIA_STUFARU_AT_MEADOW"
+    }
+  ],
+  "groves": [
+    { "name": "the woods on the hills north of the meadow", "polygon": [[1240, 338], [1490, 338], [1490, 376], [1240, 376]], "spacing": 7, "fill": 0.7, "pines": 0.6, "seed": 1905 },
+    { "name": "the woods on the eastern hills west of the delta", "polygon": [[1196, 338], [1234, 338], [1234, 1006], [1196, 1006]], "spacing": 7, "fill": 0.7, "pines": 0.6, "seed": 1907 }
+  ]
+}

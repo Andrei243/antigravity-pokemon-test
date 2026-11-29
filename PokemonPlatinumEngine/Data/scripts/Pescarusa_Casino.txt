@@ -1,0 +1,85 @@
+# The old casino on Pescărușa's promenade (plan 46 · CP19): the card room under the dome, fifty years without a game,
+# where the house sprite lives. Nicoleta Vălureanu tells the Spiriduș' tale here after her badge (the chapters'
+# section 4), and at three badges the chapters' I-6 plays here, the night that comes late: Team Zenith's executive Sabina
+# Oglindaru has fitted the dome with mirrors that throw the sunset back over the town, and battles the player and the
+# rival beside one another with a Stiller; then she breaks the mirrors' circuit herself and goes by boat. The field's
+# light is held at the late evening for the scene and let fall to the night at its end (`lighting`; the chapters'
+# engine need 4, for the room: the hour held over the open map's port is owed). The lines are our own.
+
+
+# In at the door with three badges, before the false dawn has been seen
+script OnEnter
+  if flag FLAG_CARPATHIA_FALSE_DAWN_DONE end
+  if badges >= 3 goto Dawn
+  end
+label Dawn
+  scene "The night that comes late"
+  setflag FLAG_CARPATHIA_SABINA_AT_CASINO
+  lighting 19
+  text "The card room is as bright as noon. Gold light pours down from the dome, though the sun set an hour ago."
+  face rival_casino player
+  speaker "{rival}"
+  say "{player}! You saw it too? The sun's been down an hour and the whole town's still gold. Look up!"
+  face player sabina
+  speaker "Sabina"
+  say "Isn't it lovely? A hundred mirrors on the dome, and every one of them gives the sunset back. Nobody here has to sleep."
+  say "I am Sabina Oglindaru, of Team Zenith. We are giving the country a day without end. Tonight, Pescărușa is the first."
+  speaker "{rival}"
+  say "A day without end? Then when does anyone sing under the stars? {player}, I'm not letting her keep the night!"
+  speaker "Sabina"
+  say "Two of you? Then two of us. Stiller, the circuit can wait a minute."
+  if starter "Lynkit" goto WithA
+  if starter "Salamint" goto WithB
+  battle sabina as "carpathia_zenith_sabina_1" and stiller with "carpathia_rival_casino_c"
+  goto Fought
+label WithA
+  battle sabina as "carpathia_zenith_sabina_1" and stiller with "carpathia_rival_casino_a"
+  goto Fought
+label WithB
+  battle sabina as "carpathia_zenith_sabina_1" and stiller with "carpathia_rival_casino_b"
+label Fought
+  speaker "Sabina"
+  say "Well. The rehearsal went better for you than for me. It was only a rehearsal, you understand."
+  say "When the real dawn comes, it won't end, and there will be no circuit to break. Stiller, the lights."
+  effect burst 8 2 wait
+  lighting 23
+  text "The mirrors go dark all at once. Night falls on the port in a single breath, and the sea is suddenly loud."
+  hide sabina
+  hide stiller
+  text "Sabina was gone, and the Stiller with her. Out on the water, a boat's engine fades away to the south."
+  speaker "{rival}"
+  say "There it is. The night! I knew it was hiding somewhere. You were great, {player}. I'll beat you myself next time."
+  hide rival_casino
+  text "In a dark window of the card room, a small shape peers out at the stars, and is gone."
+  clearflag FLAG_CARPATHIA_SABINA_AT_CASINO
+  setflag FLAG_CARPATHIA_FALSE_DAWN_DONE
+  endscene
+  end
+
+
+# The keeper of the old casino, who dusts the tables nobody plays at
+script Keeper
+  speaker "Keeper"
+  if flag FLAG_CARPATHIA_FALSE_DAWN_DONE goto After
+  say "Fifty years since the last card was dealt in here. I still set out a biscuit for the sprite every night. It's always gone."
+  end
+label After
+  say "Mirrors on my dome! The cheek. The sprite was out on the sill all night after they went, looking at the stars."
+  end
+
+
+# Nicoleta in the card room after her badge: the Spiriduș' tale (the house sprite: items work twice)
+script SpiridusTale
+  face valureanu_casino player
+  speaker "Nicoleta"
+  scene "The Spiridus tale"
+  say "Every old house on the coast has a spiriduș, a sprite no bigger than a loaf, that lives behind the stove or under a table."
+  say "Treat it kindly and it doubles whatever you give your house. A spoonful of flour feeds two. A coin buys twice."
+  say "This one has lived under the card tables since before my grandmother. It was born from the gamblers' luck, they say."
+  say "In a battle, tell its tale and the things you use work twice over. But leave it a biscuit, or it doubles your troubles too."
+  tale learn "spiridus"
+  say "Tell it when it matters. And come back to the coast when the tide tables say something odd. They usually do."
+  clearflag FLAG_CARPATHIA_VALUREANU_AT_CASINO
+  hide valureanu_casino
+  endscene
+  end

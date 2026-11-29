@@ -201,6 +201,15 @@ trainers 2, 9-11: youngster_darius 9, youngster_jonathon 11
 === PastoriaGym
 Pastoria Gym
 trainers 6, 27-33: fisherman_erick 31, fisherman_walter 33, sailor_damian 31, sailor_samson 31, tuber_caitlyn 31, tuber_jacky 32
+=== Pescarusa_Casino
+The Old Casino
+trainers 1, 28: carpathia_stiller_casino 28
+=== Pescarusa_Gym
+Pescărușa Gym
+trainers 2, 13-14: carpathia_gym_trainer_irina 14, carpathia_gym_trainer_marin 13
+=== Plaureni_Gym
+Plaureni Gym
+trainers 2, 13-14: carpathia_gym_trainer_lia 14, carpathia_gym_trainer_tudor 13
 === PokemonMansion
 Pokémon Mansion
 trainers 3, 25-35: lady_celeste 35, maid_belinda 25, rich_boy_liam 35

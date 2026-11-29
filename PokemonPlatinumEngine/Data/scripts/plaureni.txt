@@ -1,0 +1,32 @@
+# Plaureni, the delta's reed village on its island (plan 46 · CP19), on the open world's engine: its places are
+# Data/world3d/carpathia/places/plaureni.json. The island and the meadow beyond it are reached only by boat: the boatman
+# at the landing lends one (FLAG_CARPATHIA_BOAT, which lets the player onto Carpathia's deep water; until the boat has a
+# figure of its own the player is drawn swimming). The gym is Plaureni_Gym.txt's. The lines are our own.
+
+
+# The boatman at the landing on the great arm's south bank
+script Boatman
+  speaker "Boatman Nae"
+  if flag FLAG_CARPATHIA_BOAT goto Lent
+  say "Nobody walks to Plaureni. The island's between two arms of the river, and the meadow's past the second."
+  ask "Want a boat? It's an old lotcă, flat-bottomed, but it floats. Bring it back when you leave the country."
+  if no goto Later
+  setflag FLAG_CARPATHIA_BOAT
+  fanfare keyitem
+  text "{player} borrowed Boatman Nae's lotcă! Deep water in the delta can be crossed now."
+  say "Pole it along the reeds and mind the pelicans. They own the river, we only borrow it."
+  end
+label Lent
+  say "How's the lotcă? Keep it as long as you like. I've got three, and two of them leak."
+  end
+label Later
+  say "Then it's a long swim. I don't recommend it. The pike are bigger than you'd think."
+  end
+
+
+# Pavel's grandmother, whose tale of the Ielele Professor Lupescu recorded
+script BunicaVeta
+  speaker "Bunica Veta"
+  say "The professor came all the way down from the plateau to write down my tale of the Ielele. My grandson still sends her feathers."
+  say "Don't go to the trampled meadow at night unless you're with someone who knows it. The fairies dance there, and they take what they like."
+  end

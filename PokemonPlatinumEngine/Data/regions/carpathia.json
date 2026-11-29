@@ -66,7 +66,9 @@
   // open map
   "spawns": [
     { "id": 1, "area": "vatra_nucului", "x": 0, "y": 0, "room": "VatraNucului_PlayersHouse_1F", "map": "Carpathia" },
-    { "id": 2, "area": "ochisoara", "x": 0, "y": 0, "room": "Ochisoara_PokemonCenter", "map": "Carpathia" }
+    { "id": 2, "area": "ochisoara", "x": 0, "y": 0, "room": "Ochisoara_PokemonCenter", "map": "Carpathia" },
+    // (plan 46 · CP19) Pescărușa's Pokémon Center on the coast
+    { "id": 3, "area": "pescarusa", "x": 0, "y": 0, "room": "Pescarusa_PokemonCenter", "map": "Carpathia" }
   ],
   // Plan 46's levels (decision 3, the levels section): Carpathia's own 1 to 70, its first route met at 262 for a team that
   // crossed from Paldea (whose Champion stands at 258), the Champion's ace at 68 met at 286 and the post-game's strongest

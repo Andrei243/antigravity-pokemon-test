@@ -1,0 +1,86 @@
+{
+  "GymGuide": [
+    {
+      "en": [
+        "Gym Guide"
+      ],
+      "text": [
+        "Ghidul Arenei"
+      ]
+    },
+    {
+      "en": [
+        "Pavel's birds ride the delta's winds all day. Rock and ice knock them out of the sky, and so does lightning."
+      ],
+      "text": [
+        "Păsările lui Pavel plutesc toată ziua pe vânturile deltei. Piatra și gheața le doboară din cer, și fulgerul la fel."
+      ]
+    },
+    {
+      "en": [
+        "The Flying Badge! Pavel's gone across the fairies' arm to the trampled meadow. He tells his tale there, after dark."
+      ],
+      "text": [
+        "Insigna Zbor! Pavel a trecut Brațul Ielelor, în poiana călcată. Acolo își spune povestea, după ce se întunecă."
+      ]
+    }
+  ],
+  "Leader": [
+    {
+      "en": [
+        "Pavel"
+      ],
+      "text": [
+        "Pavel"
+      ]
+    },
+    {
+      "en": [
+        "You came over the water. Good. Anyone who'll pole a lotcă through the reeds has the patience for my birds."
+      ],
+      "text": [
+        "Ai venit peste apă. Bine. Cine împinge o lotcă prin stuf are răbdare și pentru păsările mele."
+      ]
+    },
+    {
+      "en": [
+        "I'm Pavel, the leader here. A reed bends in every wind and never breaks. Let's see if you do!"
+      ],
+      "text": [
+        "Sunt Pavel, liderul de aici. Trestia se îndoaie în orice vânt și nu se frânge niciodată. Să vedem dacă tu te frângi!"
+      ]
+    },
+    {
+      "en": [
+        "Bent, not broken. That's the Flying Badge. My grandmother would say you've earned a tale with it."
+      ],
+      "text": [
+        "Îndoit, dar nu frânt. Iată Insigna Zbor. Bunica mea ar zice că ți-ai câștigat și o poveste odată cu ea."
+      ]
+    },
+    {
+      "en": [
+        "{player} received the Flying Badge from Pavel!"
+      ],
+      "text": [
+        "{player} a primit Insigna Zbor de la Pavel!"
+      ]
+    },
+    {
+      "en": [
+        "Mine belongs to the trampled meadow across the fairies' arm. Meet me there after dark, and I'll tell it where it happened."
+      ],
+      "text": [
+        "A mea ține de poiana călcată de dincolo de Brațul Ielelor. Vino acolo după ce se întunecă și ți-o spun unde s-a întâmplat."
+      ]
+    },
+    {
+      "en": [
+        "I send the professor a pelican feather every spring. She says she keeps them in the tale of the birds' wedding."
+      ],
+      "text": [
+        "Îi trimit profesoarei o pană de pelican în fiecare primăvară. Zice că le păstrează în povestea nunții păsărilor."
+      ]
+    }
+  ]
+}

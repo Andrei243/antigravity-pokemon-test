@@ -13905,3 +13905,30 @@ part; ours throughout, on Legends: Arceus's beats as publicly described):
   in its table's order (the Trainer Card's order only: the gyms are taken in any order).
 - **The village's song** is ours, `carpathia/vatra_nucului` (a caval over a cobza, the cimbalom and a bass; a nai and a
   harp at night), played by Route 1's stretch too until it has its own; it waits for the user's ear.
+
+## Carpathia's coast and delta (2026-11-29, plan 46 · CP19, its first sitting)
+
+- **How the coast is reached.** The chapters reach the coast by the plain's road (R11 to R13, past the capital), which is
+  CP24's. Until then Fisherman Toma by Vatra Nucului's river takes the player down the great river to Pescărușa's quay
+  once the country is open (`VAR_CARPATHIA_STORY` 9), and Fisherman Ion at the quay takes them back, each a `warpto`
+  behind a fade as Galar's trains are. The province is baked as land of its own, walled by the eastern hills' feet on the
+  west and north, by bluffs on the south and by the sea on the east, so nothing between it and the plain is reached.
+- **The boat is a grant of Carpathia's alone.** Boatman Nae at Plaureni's landing lends the boat (`FLAG_CARPATHIA_BOAT`),
+  which `OpenGrants.Of(story, region)` turns into swimming, as Galar's bike fitted for the water does; since this sitting
+  each grant holds only in its own region's open map (Galar's flag no longer lets the player swim in Carpathia, nor
+  Carpathia's in Galar). The island and the meadow are across deep water, so they are reached only with it. A swimmer
+  who heads out to sea is held some 30 m off the beach, where the bake ends (the body is caught and put back where it
+  last stood), as everywhere an open map's baked land ends in water.
+- **Where a Champion lands.** A Champion come over from Paldea still lands inside the house's door in the village (a
+  landing on the quay wants Doina's ride to the village written first); a return to Carpathia lands in Pescărușa's
+  Pokémon Center, the port the ships put in at (`Harbour`), which is also the region's third place to heal.
+- **The leaders by the badges held.** As the chapters' section 4 has it, Nicoleta Vălureanu's and Pavel Stufaru's teams
+  are scaled to the badges the challenger holds, the first three won at 15, 22 and 29 and the fourth to the eighth at 35
+  to 57 (`carpathia_valureanu_b0` to `_b7`, `carpathia_stufaru_b0` to `_b7`), as Paldea's are; an ace is met as its first
+  stage below the level it evolves at (Morunel, Starcel). Their gyms' trainers keep fixed levels, as Paldea's do. After
+  each badge the leader tells the gym's tale at its site: the Spiriduș' in the old casino's card room, the Ielele's at
+  Poiana Ielelor only after dark.
+- **I-6 in the casino.** At three badges the old casino's arrival plays the false dawn, with the field's light held at
+  the late evening for the scene (`lighting 19`) and let fall to the night at its end (`lighting 23`); the rival battles
+  beside the player with a team by the starter they took. It can't be reached in play until a third gym stands (CP20).
+  Team Zenith's classes play Team Galactic's music until they have their own.

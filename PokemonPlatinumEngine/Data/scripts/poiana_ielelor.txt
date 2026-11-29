@@ -1,0 +1,25 @@
+# Poiana Ielelor, the trampled reed meadow across the fairies' arm (plan 46 · CP19), on the open world's engine: its
+# places are Data/world3d/carpathia/places/poiana_ielelor.json. After the Flying Badge, Pavel Stufaru waits here and
+# tells the Ielele's tale after dark (the night dance: Sound moves strike twice). The rival's voice taken here is the
+# chapters' I-4b, which waits for I-4 (CP21). The lines are our own.
+
+
+script IeleleTale
+  face stufaru_meadow player
+  speaker "Pavel"
+  if time night goto Night
+  if time latenight goto Night
+  say "Not yet. The Ielele only dance after dark. Come back when the moon's up over the sea."
+  end
+label Night
+  scene "The Ielele's tale"
+  say "Here. See how the reeds lie flat in a ring, though no wind flattened them? This is where the Ielele dance."
+  say "Three of them, my grandmother said, pale as river mist, and they sing so sweetly that whoever listens forgets their own song."
+  say "Dance with them and you'll dance till dawn. Sing over them and they'll take your voice for their own."
+  say "In a battle, tell their tale and every song strikes twice, as the dance goes round and round. Just don't sing along."
+  tale learn "ielele"
+  say "That's my tale. Mind the boat on the way back. The reeds move about at night. Or the fairies move them."
+  clearflag FLAG_CARPATHIA_STUFARU_AT_MEADOW
+  hide stufaru_meadow
+  endscene
+  end

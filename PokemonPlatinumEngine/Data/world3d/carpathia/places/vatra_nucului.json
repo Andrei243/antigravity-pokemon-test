@@ -112,11 +112,9 @@
     { "name": "ciobipup_fold", "at": [-420, 9.5, 568], "yaw": 270, "species": "Ciobipup", "script": "Ciobipup", "moves": "wander", "radius": 3 },
     // The stork's pole by Bunica Floarea's house, where Barzlet comes back every spring
     { "name": "barzlet_pole", "at": [-305, 4, 581], "yaw": 180, "species": "Barzlet", "script": "Barzlet" },
-    // The village's own
-    {
-      "name": "fisherman", "at": [-267, 4, 660], "yaw": 90, "look": "fisherman", "displayName": "Fisherman",
-      "lines": ["The Red River comes down out of the gorge in a hurry and slows for nobody. I'd teach you to fish it, but you'll want a rod first."]
-    },
+    // The village's own; the fisherman by the river takes the player down the great river to Pescărușa once the
+    // country is open (plan 46 · CP19: the coast's way until CP24 builds the road across the plain)
+    { "name": "fisherman", "at": [-267, 4, 660], "yaw": 90, "look": "fisherman", "displayName": "Fisherman Toma", "script": "Ferry" },
     {
       "name": "old_woman_square", "at": [-338, 4, 636], "yaw": 270, "look": "old_woman", "displayName": "Old Woman",
       "lines": ["The walnut tree's older than any of us. They say the first storks of the plain nested in it, before anyone thought of poles."],

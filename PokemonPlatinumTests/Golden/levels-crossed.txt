@@ -1716,9 +1716,31 @@ paldea_tulip_rematch 260 (70) [Farigiraf → Farigigiraf, Espathra → Mirastric
 === region Carpathia
 levels 2 → 262, 68 → 286, 70 → 296
 caps 267 269 272 274 276 278 280 282 286 (own 15 22 29 35 41 47 52 57 68)
+carpathia_bird_keeper_ioana 266 (13) [Porumbel → Porumbor, Pupazel → Pupazoi]
+carpathia_fisherman_vasile 266 (13) [Racut → Racoroi]
 carpathia_rival_1a 263 (5) [Salamint → Fierander]
 carpathia_rival_1b 263 (5) [Pelicub → Buciumbill]
 carpathia_rival_1c 263 (5) [Lynkit → Codrulynx]
+carpathia_rival_casino_a 272 (30) [Nightrill → Privigale, Furnander → Fierander]
+carpathia_rival_casino_b 272 (30) [Nightrill → Privigale, Pelireed → Buciumbill]
+carpathia_rival_casino_c 272 (30) [Nightrill → Privigale, Firlynx → Codrulynx]
+carpathia_stufaru_b0 267 (15) [Porumbel → Porumbor, Starcel → Starcarno]
+carpathia_stufaru_b1 269 (22) [Porumbel → Porumbor, Vantulet → Vantoroi, Starcel → Starcarno]
+carpathia_stufaru_b2 272 (29) [Vantulet → Vantoroi, Liliacel → Liliacon, Starcel → Starcarno]
+carpathia_stufaru_b3 274 (35)
+carpathia_stufaru_b4 276 (41)
+carpathia_stufaru_b5 278 (47)
+carpathia_stufaru_b6 280 (52)
+carpathia_stufaru_b7 282 (57)
+carpathia_valureanu_b0 267 (15) [Racut → Racoroi, Morunel → Belugrand]
+carpathia_valureanu_b1 269 (22) [Racut → Racoroi, Delfinel → Delfinora, Morunel → Belugrand]
+carpathia_valureanu_b2 272 (29) [Racut → Racoroi, Calutmar → Calutregal, Delfinel → Delfinora, Morunel → Belugrand]
+carpathia_valureanu_b3 274 (35) [Delfinel → Delfinora, Morunel → Belugrand]
+carpathia_valureanu_b4 276 (41)
+carpathia_valureanu_b5 278 (47)
+carpathia_valureanu_b6 280 (52)
+carpathia_valureanu_b7 282 (57)
+carpathia_zenith_sabina_1 273 (31) [Zburel → Zburator]
 === region Hisui
 levels 2 → 62, 75 → 104
 === Alfornada_GymTest
@@ -1805,6 +1827,15 @@ trainers 1, 252 (own 40): paldea_gym_trainer_tas 252 (40) [Drifblim → Dirigeis
 === Motostoke_StadiumMission
 Motostoke Stadium, Galar
 trainers 2, 230-231 (own 24-25): galar_gym_trainer_ash 230 (24) [Vulpix → Kitsunox, Sizzlipede → Centiskorch], galar_gym_trainer_ember 231 (25) [Growlithe → Kirinine, Carkol → Coalossal]
+=== Pescarusa_Casino
+The Old Casino, Carpathia
+trainers 1, 271 (own 28): carpathia_stiller_casino 271 (28) [Felinarel → Felinaroi, Steluta → Stelar]
+=== Pescarusa_Gym
+Pescărușa Gym, Carpathia
+trainers 2, 266 (own 13-14): carpathia_gym_trainer_irina 266 (14) [Calutmar → Calutregal], carpathia_gym_trainer_marin 266 (13) [Racut → Racoroi]
+=== Plaureni_Gym
+Plaureni Gym, Carpathia
+trainers 2, 266 (own 13-14): carpathia_gym_trainer_lia 266 (14) [Acvilet → Acviltor], carpathia_gym_trainer_tudor 266 (13) [Porumbel → Porumbor, Vantulet → Vantoroi]
 === SantaluneCity_Gym
 Santalune Gym, Kalos
 trainers 2, 187 (own 7-8): kalos_bug_catcher_luc 187 (8) [Spewpa → Vivillon, Kakuna → Beedrill], kalos_lass_mireille 187 (8) [Ledyba → Coccinova, Surskit → Ocellwing]

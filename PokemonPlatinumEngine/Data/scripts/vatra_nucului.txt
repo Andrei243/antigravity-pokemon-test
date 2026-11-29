@@ -113,3 +113,22 @@ script Barzlet
   cry own
   text "Barzlet clatters its long beak and settles back on its nest of sticks."
   end
+
+
+# The fisherman by the river (plan 46 · CP19): once the country is open he takes the player down the great river to
+# Pescărușa on the coast, the coast's only way until the road across the plain is built (CP24)
+script Ferry
+  speaker "Fisherman Toma"
+  if var VAR_CARPATHIA_STORY >= 9 goto Open
+  say "The Red River comes down out of the gorge in a hurry and slows for nobody. Go and see the professor first."
+  end
+label Open
+  say "The great river runs all the way down to the sea, past the delta's reeds, to the port at Pescărușa."
+  ask "My boat's going down with the morning's catch. Want to come along?"
+  if no goto Later
+  say "Sit in the middle and don't lean out. The river's wide, but it remembers everyone who fell in."
+  warpto "Carpathia" pescarusa_quay
+  end
+label Later
+  say "Suit yourself. The boat goes down every day, and so does the river."
+  end

@@ -1,0 +1,77 @@
+{
+  // Pescărușa (plan 46 · CP19), the port on the coast (the sketch's 16) in the Coast style of CP17: white resort blocks
+  // of four storeys along the shore, the quay and its lighthouse at the north end, the promenade along the south under
+  // the old casino, the square before Nicoleta Vălureanu's gym, the Pokémon Center west of it. Until CP24 builds the
+  // road across the plain the fisherman's boat from Vatra Nucului puts in at the quay and takes the player home again.
+  // Scripts: Data/scripts/pescarusa.txt
+  "markers": [
+    { "name": "pescarusa_quay", "at": [1466, 4, 878], "yaw": 270 },
+    { "name": "pescarusa_square", "at": [1352, 4, 876], "yaw": 0 },
+    { "name": "pescarusa_center_door", "at": [1308, 4, 862], "yaw": 180 },
+    { "name": "pescarusa_gym_door", "at": [1352, 4, 866], "yaw": 180 },
+    { "name": "pescarusa_casino_door", "at": [1432, 4, 931], "yaw": 180 }
+  ],
+  "doors": [
+    {
+      "name": "pescarusa_center_door",
+      "box": { "min": [1307, 3, 856], "max": [1309, 6.5, 857] },
+      "room": "Pescarusa_PokemonCenter", "at": [8, 12], "facing": "up",
+      "out": "pescarusa_center_door"
+    },
+    {
+      "name": "pescarusa_gym_door",
+      "box": { "min": [1351, 3, 860], "max": [1353, 6.5, 861] },
+      "room": "Pescarusa_Gym", "at": [7, 14], "facing": "up",
+      "out": "pescarusa_gym_door"
+    },
+    {
+      "name": "pescarusa_casino_door",
+      "box": { "min": [1431, 3, 924], "max": [1433, 6.5, 925] },
+      "room": "Pescarusa_Casino", "at": [8, 12], "facing": "up",
+      "out": "pescarusa_casino_door"
+    }
+  ],
+  "solids": [
+    { "name": "Pescărușa's Pokémon Center", "min": [1300, 3, 840], "max": [1316, 11, 856], "building": { "kind": "pokemoncenter", "town": "coast" } },
+    { "name": "Pescărușa Gym", "min": [1338, 3, 836], "max": [1366, 14, 860], "building": { "kind": "gym", "town": "coast" } },
+    { "name": "the old casino", "min": [1414, 3, 898], "max": [1450, 15, 924], "building": { "kind": "hall", "town": "coast" } },
+    { "name": "the lighthouse at the quay's end", "min": [1466, 3, 806], "max": [1474, 26, 814], "building": { "kind": "lighthouse", "town": "coast" } },
+    { "name": "a block by the square, west", "min": [1380, 3, 836], "max": [1396, 17, 852], "building": { "kind": "house", "town": "coast", "storeys": 4 } },
+    { "name": "a block by the square, east", "min": [1404, 3, 836], "max": [1420, 17, 852], "building": { "kind": "house", "town": "coast", "storeys": 4 } },
+    { "name": "a block on the promenade, west", "min": [1300, 3, 896], "max": [1316, 17, 912], "building": { "kind": "house", "town": "coast", "storeys": 4 } },
+    { "name": "a block on the promenade", "min": [1326, 3, 896], "max": [1342, 17, 912], "building": { "kind": "house", "town": "coast", "storeys": 4 } }
+  ],
+  "people": [
+    {
+      "name": "boatman_quay", "at": [1468, 4, 884], "yaw": 270, "look": "fisherman", "displayName": "Fisherman Ion",
+      "script": "BoatHome"
+    },
+    {
+      "name": "casino_doorman", "at": [1440, 4, 930], "yaw": 180, "look": "gentleman", "displayName": "Doorman",
+      "lines": ["The old casino hasn't seen a card game in fifty years. The town keeps it for dances and for the view from the dome."]
+    },
+    {
+      "name": "fisherwoman_quay", "at": [1470, 4, 850], "yaw": 90, "look": "shepherdess", "displayName": "Fisherwoman",
+      "lines": ["The gulls tell you the weather before the radio does. If they sit on the casino's dome, stay ashore."],
+      "moves": "wander", "radius": 3
+    },
+    {
+      "name": "old_sailor_square", "at": [1366, 4, 882], "yaw": 270, "look": "sailor", "displayName": "Old Sailor",
+      "lines": ["Nicoleta charts the tides from the old professor's tables up on the pass. She's never once been wrong about a high water."]
+    },
+    {
+      "name": "girl_promenade", "at": [1380, 4, 934], "yaw": 0, "look": "lass", "displayName": "Girl",
+      "lines": ["At night something moves about in the casino's card room. Grandad says it's a house sprite and we should leave it a biscuit."],
+      "moves": "wander", "radius": 4
+    }
+  ],
+  "trees": [
+    { "at": [1330, 880], "kind": "round", "size": 0.9 },
+    { "at": [1376, 880], "kind": "round", "size": 0.9 },
+    { "at": [1290, 930], "kind": "round" },
+    { "at": [1400, 936], "kind": "round", "size": 0.8 }
+  ],
+  "groves": [
+    { "name": "the pines on the bluffs south of the town", "polygon": [[1240, 968], [1478, 968], [1478, 1006], [1240, 1006]], "spacing": 7, "fill": 0.7, "pines": 0.8, "seed": 1903 }
+  ]
+}

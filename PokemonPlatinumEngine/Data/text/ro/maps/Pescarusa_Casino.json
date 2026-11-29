@@ -1,0 +1,79 @@
+{
+  "displayName": {
+    "en": [
+      "The Old Casino"
+    ],
+    "text": [
+      "Vechiul Cazinou"
+    ]
+  },
+  "people": {
+    "casino_keeper": {
+      "name": {
+        "en": [
+          "Keeper"
+        ],
+        "text": [
+          "Paznica"
+        ]
+      }
+    },
+    "valureanu_casino": {
+      "name": {
+        "en": [
+          "Nicoleta"
+        ],
+        "text": [
+          "Nicoleta"
+        ]
+      }
+    },
+    "sabina": {
+      "name": {
+        "en": [
+          "Sabina"
+        ],
+        "text": [
+          "Sabina"
+        ]
+      }
+    },
+    "stiller": {
+      "name": {
+        "en": [
+          "Stiller"
+        ],
+        "text": [
+          "Stiller"
+        ]
+      },
+      "before": {
+        "en": [
+          "Stiller: Night is cancelled. Please make your way to the exit."
+        ],
+        "text": [
+          "Stiller: Noaptea s-a anulat. Vă rugăm să vă îndreptați spre ieșire."
+        ]
+      },
+      "after": {
+        "en": [
+          "Stiller: The dawn will come back. It always does now."
+        ],
+        "text": [
+          "Stiller: Zorile se vor întoarce. Acum se întorc mereu."
+        ]
+      }
+    },
+    "rival_casino": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

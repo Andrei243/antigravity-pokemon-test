@@ -52,5 +52,936 @@
         "personality": 1631098275
       }
     ]
+  },
+  {
+    "id": "carpathia_valureanu_b0",
+    "name": "Nicoleta",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1200,
+    "party": [
+      {
+        "species": "Racut",
+        "level": 13,
+        "ivScale": 12,
+        "personality": 112055164
+      },
+      {
+        "species": "Morunel",
+        "level": 15,
+        "ivScale": 12,
+        "personality": 128832783
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stufaru_b0",
+    "name": "Pavel",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1200,
+    "party": [
+      {
+        "species": "Porumbel",
+        "level": 13,
+        "ivScale": 12,
+        "personality": 1870597827
+      },
+      {
+        "species": "Starcel",
+        "level": 15,
+        "ivScale": 12,
+        "personality": 1853820208
+      }
+    ]
+  },
+  {
+    "id": "carpathia_valureanu_b1",
+    "name": "Nicoleta",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1760,
+    "party": [
+      {
+        "species": "Racut",
+        "level": 20,
+        "ivScale": 15,
+        "personality": 745838823
+      },
+      {
+        "species": "Delfinel",
+        "level": 21,
+        "ivScale": 15,
+        "personality": 729061204
+      },
+      {
+        "species": "Morunel",
+        "level": 22,
+        "ivScale": 15,
+        "personality": 779394061
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stufaru_b1",
+    "name": "Pavel",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1760,
+    "party": [
+      {
+        "species": "Porumbel",
+        "level": 20,
+        "ivScale": 15,
+        "personality": 1773697976
+      },
+      {
+        "species": "Vantulet",
+        "level": 21,
+        "ivScale": 15,
+        "personality": 1790475595
+      },
+      {
+        "species": "Starcel",
+        "level": 22,
+        "ivScale": 15,
+        "personality": 1807253214
+      }
+    ]
+  },
+  {
+    "id": "carpathia_valureanu_b2",
+    "name": "Nicoleta",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 2320,
+    "party": [
+      {
+        "species": "Racut",
+        "level": 27,
+        "ivScale": 18,
+        "personality": 3710132918
+      },
+      {
+        "species": "Calutmar",
+        "level": 28,
+        "ivScale": 18,
+        "personality": 3726910537
+      },
+      {
+        "species": "Delfinel",
+        "level": 28,
+        "ivScale": 18,
+        "personality": 3676577680
+      },
+      {
+        "species": "Morunel",
+        "level": 29,
+        "ivScale": 18,
+        "personality": 3693355299
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stufaru_b2",
+    "name": "Pavel",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 2320,
+    "party": [
+      {
+        "species": "Porumbor",
+        "level": 27,
+        "ivScale": 18,
+        "personality": 3567513973
+      },
+      {
+        "species": "Vantulet",
+        "level": 28,
+        "ivScale": 18,
+        "personality": 3550736354
+      },
+      {
+        "species": "Liliacel",
+        "level": 28,
+        "ivScale": 18,
+        "personality": 3533958735
+      },
+      {
+        "species": "Starcel",
+        "level": 29,
+        "ivScale": 18,
+        "personality": 3517181116
+      }
+    ]
+  },
+  {
+    "id": "carpathia_valureanu_b3",
+    "name": "Nicoleta",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 2800,
+    "party": [
+      {
+        "species": "Racoroi",
+        "level": 33,
+        "ivScale": 21,
+        "personality": 4063748985
+      },
+      {
+        "species": "Calutregal",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 4046971366
+      },
+      {
+        "species": "Delfinel",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 4030193747
+      },
+      {
+        "species": "Morunel",
+        "level": 35,
+        "ivScale": 21,
+        "personality": 4013416128
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stufaru_b3",
+    "name": "Pavel",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 2800,
+    "party": [
+      {
+        "species": "Porumbor",
+        "level": 33,
+        "ivScale": 21,
+        "personality": 3224240498
+      },
+      {
+        "species": "Vantoroi",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 3241018117
+      },
+      {
+        "species": "Huhurez",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 3190685260
+      },
+      {
+        "species": "Starcarno",
+        "level": 35,
+        "ivScale": 21,
+        "personality": 3207462879
+      }
+    ]
+  },
+  {
+    "id": "carpathia_valureanu_b4",
+    "name": "Nicoleta",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3280,
+    "party": [
+      {
+        "species": "Racoroi",
+        "level": 39,
+        "ivScale": 24,
+        "personality": 1259563792
+      },
+      {
+        "species": "Calutregal",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 1276341411
+      },
+      {
+        "species": "Delfinora",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 1293119030
+      },
+      {
+        "species": "Somnoros",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 1309896649
+      },
+      {
+        "species": "Belugrand",
+        "level": 41,
+        "ivScale": 24,
+        "personality": 1326674268
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stufaru_b4",
+    "name": "Pavel",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3280,
+    "party": [
+      {
+        "species": "Porumbor",
+        "level": 39,
+        "ivScale": 24,
+        "personality": 712746607
+      },
+      {
+        "species": "Vantoroi",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 695968988
+      },
+      {
+        "species": "Huhurez",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 746301845
+      },
+      {
+        "species": "Acviltor",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 729524226
+      },
+      {
+        "species": "Starcarno",
+        "level": 41,
+        "ivScale": 24,
+        "personality": 645636131
+      }
+    ]
+  },
+  {
+    "id": "carpathia_valureanu_b5",
+    "name": "Nicoleta",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3760,
+    "party": [
+      {
+        "species": "Racoroi",
+        "level": 45,
+        "ivScale": 27,
+        "personality": 1893347451
+      },
+      {
+        "species": "Calutregal",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 1876569832
+      },
+      {
+        "species": "Delfinora",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 1926902689
+      },
+      {
+        "species": "Somnoros",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 1910125070
+      },
+      {
+        "species": "Belugrand",
+        "level": 47,
+        "ivScale": 27,
+        "personality": 1960457927
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stufaru_b5",
+    "name": "Pavel",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3760,
+    "party": [
+      {
+        "species": "Porumbor",
+        "level": 45,
+        "ivScale": 27,
+        "personality": 626189348
+      },
+      {
+        "species": "Vantoroi",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 642966967
+      },
+      {
+        "species": "Huhurez",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 659744586
+      },
+      {
+        "species": "Acviltor",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 676522205
+      },
+      {
+        "species": "Hatzegon",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 559078872
+      },
+      {
+        "species": "Starcarno",
+        "level": 47,
+        "ivScale": 27,
+        "personality": 575856491
+      }
+    ]
+  },
+  {
+    "id": "carpathia_valureanu_b6",
+    "name": "Nicoleta",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 4160,
+    "party": [
+      {
+        "species": "Racoroi",
+        "level": 50,
+        "ivScale": 30,
+        "personality": 3246990122
+      },
+      {
+        "species": "Calutregal",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 3263767741
+      },
+      {
+        "species": "Delfinora",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 3213434884
+      },
+      {
+        "species": "Somnoros",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 3230212503
+      },
+      {
+        "species": "Stiucon",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 3179879646
+      },
+      {
+        "species": "Belugrand",
+        "level": 52,
+        "ivScale": 30,
+        "personality": 3196657265
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stufaru_b6",
+    "name": "Pavel",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 4160,
+    "party": [
+      {
+        "species": "Porumbor",
+        "level": 50,
+        "ivScale": 30,
+        "personality": 2430451105
+      },
+      {
+        "species": "Vantoroi",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 2413673486
+      },
+      {
+        "species": "Huhurez",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 2396895867
+      },
+      {
+        "species": "Acviltor",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 2380118248
+      },
+      {
+        "species": "Hatzegon",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 2497561581
+      },
+      {
+        "species": "Starcarno",
+        "level": 52,
+        "ivScale": 30,
+        "personality": 2480783962
+      }
+    ]
+  },
+  {
+    "id": "carpathia_valureanu_b7",
+    "name": "Nicoleta",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 4560,
+    "party": [
+      {
+        "species": "Racoroi",
+        "level": 55,
+        "ivScale": 31,
+        "personality": 3590263597
+      },
+      {
+        "species": "Calutregal",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 3573485978
+      },
+      {
+        "species": "Delfinora",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 3556708359
+      },
+      {
+        "species": "Somnoros",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 3539930740
+      },
+      {
+        "species": "Stiucon",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 3523153121
+      },
+      {
+        "species": "Belugrand",
+        "level": 57,
+        "ivScale": 31,
+        "personality": 3506375502
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stufaru_b7",
+    "name": "Pavel",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 4560,
+    "party": [
+      {
+        "species": "Porumbor",
+        "level": 55,
+        "ivScale": 31,
+        "personality": 4224267102
+      },
+      {
+        "species": "Vantoroi",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 4241044721
+      },
+      {
+        "species": "Huhurez",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 4190711864
+      },
+      {
+        "species": "Acviltor",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 4207489483
+      },
+      {
+        "species": "Hatzegon",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 4291377578
+      },
+      {
+        "species": "Starcarno",
+        "level": 57,
+        "ivScale": 31,
+        "personality": 13187901
+      }
+    ]
+  },
+  {
+    "id": "carpathia_gym_trainer_marin",
+    "name": "Marin",
+    "class": "Gym Trainer",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 360,
+    "party": [
+      {
+        "species": "Racut",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 1238508789
+      },
+      {
+        "species": "Guvizel",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 1221731170
+      }
+    ]
+  },
+  {
+    "id": "carpathia_gym_trainer_irina",
+    "name": "Irina",
+    "class": "Gym Trainer",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 360,
+    "party": [
+      {
+        "species": "Calutmar",
+        "level": 14,
+        "ivScale": 6,
+        "personality": 3560720737
+      }
+    ]
+  },
+  {
+    "id": "carpathia_gym_trainer_tudor",
+    "name": "Tudor",
+    "class": "Gym Trainer",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 360,
+    "party": [
+      {
+        "species": "Porumbel",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 2528755174
+      },
+      {
+        "species": "Vantulet",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 2545532793
+      }
+    ]
+  },
+  {
+    "id": "carpathia_gym_trainer_lia",
+    "name": "Lia",
+    "class": "Gym Trainer",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 360,
+    "party": [
+      {
+        "species": "Acvilet",
+        "level": 14,
+        "ivScale": 6,
+        "personality": 662862592
+      }
+    ]
+  },
+  {
+    "id": "carpathia_fisherman_vasile",
+    "name": "Vasile",
+    "class": "Fisherman",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 260,
+    "party": [
+      {
+        "species": "Racut",
+        "level": 12,
+        "ivScale": 3,
+        "personality": 3744628508
+      },
+      {
+        "species": "Guvizel",
+        "level": 13,
+        "ivScale": 3,
+        "personality": 3761406127
+      }
+    ]
+  },
+  {
+    "id": "carpathia_bird_keeper_ioana",
+    "name": "Ioana",
+    "class": "Bird Keeper",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 260,
+    "party": [
+      {
+        "species": "Porumbel",
+        "level": 12,
+        "ivScale": 3,
+        "personality": 3933698375
+      },
+      {
+        "species": "Pupazel",
+        "level": 13,
+        "ivScale": 3,
+        "personality": 3916920756
+      }
+    ]
+  },
+  {
+    "id": "carpathia_zenith_sabina_1",
+    "name": "Sabina",
+    "class": "Zenith Executive",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3000,
+    "party": [
+      {
+        "species": "Spiriduke",
+        "level": 30,
+        "ivScale": 20,
+        "personality": 1533319137
+      },
+      {
+        "species": "Calutregal",
+        "level": 30,
+        "ivScale": 20,
+        "personality": 1516541518
+      },
+      {
+        "species": "Zburel",
+        "level": 31,
+        "ivScale": 20,
+        "personality": 1499763899
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stiller_casino",
+    "name": "Stiller",
+    "class": "Stiller",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 900,
+    "party": [
+      {
+        "species": "Felinarel",
+        "level": 28,
+        "ivScale": 10,
+        "personality": 3775016327
+      },
+      {
+        "species": "Steluta",
+        "level": 28,
+        "ivScale": 10,
+        "personality": 3758238708
+      }
+    ]
+  },
+  {
+    "id": "carpathia_rival_casino_a",
+    "name": "Radu",
+    "class": "Rival",
+    "ai": [
+      "CheckHp",
+      "Basic"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "party": [
+      {
+        "species": "Nightrill",
+        "level": 28,
+        "ivScale": 15,
+        "personality": 3762830988
+      },
+      {
+        "species": "Mioritar",
+        "level": 29,
+        "ivScale": 15,
+        "personality": 3779608607
+      },
+      {
+        "species": "Furnander",
+        "level": 30,
+        "ivScale": 15,
+        "personality": 3796386226
+      }
+    ]
+  },
+  {
+    "id": "carpathia_rival_casino_b",
+    "name": "Radu",
+    "class": "Rival",
+    "ai": [
+      "CheckHp",
+      "Basic"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "party": [
+      {
+        "species": "Nightrill",
+        "level": 28,
+        "ivScale": 15,
+        "personality": 1251337097
+      },
+      {
+        "species": "Mioritar",
+        "level": 29,
+        "ivScale": 15,
+        "personality": 1234559478
+      },
+      {
+        "species": "Pelireed",
+        "level": 30,
+        "ivScale": 15,
+        "personality": 1217781859
+      }
+    ]
+  },
+  {
+    "id": "carpathia_rival_casino_c",
+    "name": "Radu",
+    "class": "Rival",
+    "ai": [
+      "CheckHp",
+      "Basic"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "party": [
+      {
+        "species": "Nightrill",
+        "level": 28,
+        "ivScale": 15,
+        "personality": 908063622
+      },
+      {
+        "species": "Mioritar",
+        "level": 29,
+        "ivScale": 15,
+        "personality": 924841241
+      },
+      {
+        "species": "Firlynx",
+        "level": 30,
+        "ivScale": 15,
+        "personality": 874508384
+      }
+    ]
   }
 ]

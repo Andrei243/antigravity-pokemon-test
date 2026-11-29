@@ -1,0 +1,66 @@
+# Plaureni Gym (plan 46 · CP19): Pavel Stufaru's, the Flying gym of the delta, whose grandmother's tale of the Ielele
+# Professor Lupescu recorded. His trial in the open world, a glide from reed-tower to reed-tower ringing each tower's
+# bell, waits for the glide (the chapters' I-3, CP20); his battle is here. His team is scaled to the badges held, as every
+# leader's of Carpathia (Data/world/carpathia/trainers.json: carpathia_stufaru_b0 to _b7). After the badge he waits at
+# Poiana Ielelor, across the fairies' arm, to tell the tale at night (poiana_ielelor.txt). The lines are our own.
+
+
+script GymGuide
+  speaker "Gym Guide"
+  if badge flying goto Won
+  say "Pavel's birds ride the delta's winds all day. Rock and ice knock them out of the sky, and so does lightning."
+  end
+label Won
+  say "The Flying Badge! Pavel's gone across the fairies' arm to the trampled meadow. He tells his tale there, after dark."
+  end
+
+
+script Leader
+  face stufaru player
+  speaker "Pavel"
+  if badge flying goto Won
+  scene "Pavel"
+  say "You came over the water. Good. Anyone who'll pole a lotcă through the reeds has the patience for my birds."
+  say "I'm Pavel, the leader here. A reed bends in every wind and never breaks. Let's see if you do!"
+  if badges >= 7 goto Held7
+  if badges >= 6 goto Held6
+  if badges >= 5 goto Held5
+  if badges >= 4 goto Held4
+  if badges >= 3 goto Held3
+  if badges >= 2 goto Held2
+  if badges >= 1 goto Held1
+  battle self as "carpathia_stufaru_b0"
+  goto Beaten
+label Held1
+  battle self as "carpathia_stufaru_b1"
+  goto Beaten
+label Held2
+  battle self as "carpathia_stufaru_b2"
+  goto Beaten
+label Held3
+  battle self as "carpathia_stufaru_b3"
+  goto Beaten
+label Held4
+  battle self as "carpathia_stufaru_b4"
+  goto Beaten
+label Held5
+  battle self as "carpathia_stufaru_b5"
+  goto Beaten
+label Held6
+  battle self as "carpathia_stufaru_b6"
+  goto Beaten
+label Held7
+  battle self as "carpathia_stufaru_b7"
+label Beaten
+  say "Bent, not broken. That's the Flying Badge. My grandmother would say you've earned a tale with it."
+  givebadge flying
+  text "{player} received the Flying Badge from Pavel!"
+  defeat "carpathia_gym_trainer_tudor"
+  defeat "carpathia_gym_trainer_lia"
+  say "Mine belongs to the trampled meadow across the fairies' arm. Meet me there after dark, and I'll tell it where it happened."
+  setflag FLAG_CARPATHIA_STUFARU_AT_MEADOW
+  endscene
+  end
+label Won
+  say "I send the professor a pelican feather every spring. She says she keeps them in the tale of the birds' wedding."
+  end

@@ -13,6 +13,12 @@
     { "name": "the track up to the hill farm", "points": [[-364, 615], [-392, 598], [-418, 580], [-436, 566], [-445, 554]], "width": 3, "shoulder": 2 },
     { "name": "the lane south to the fields", "points": [[-354, 640], [-360, 660], [-366, 672]], "width": 3, "shoulder": 2 },
     { "name": "the road east toward the river", "points": [[-334, 625], [-300, 625], [-270, 625]], "width": 4, "shoulder": 2 },
-    { "name": "the path along the river", "points": [[-278, 532], [-274, 600], [-270, 660], [-268, 712]], "width": 2.5, "shoulder": 1.5 }
+    { "name": "the path along the river", "points": [[-278, 532], [-274, 600], [-270, 660], [-268, 712]], "width": 2.5, "shoulder": 1.5 },
+    // The coast (plan 46 · CP19): the road from Plaureni's landing on the great arm's south bank down Route 14 to
+    // Pescărușa's square, and the town's streets to the Pokémon Center, the quay and the promenade under the casino
+    { "name": "the coast road (Route 14)", "points": [[1330, 596], [1336, 640], [1350, 700], [1358, 760], [1372, 800], [1374, 846], [1364, 866]], "width": 4, "shoulder": 2 },
+    { "name": "Pescărușa's street to the quay", "points": [[1366, 876], [1400, 876], [1440, 878], [1466, 880]], "width": 4, "shoulder": 1.5 },
+    { "name": "Pescărușa's street to the Pokémon Center", "points": [[1338, 874], [1320, 870], [1308, 862]], "width": 4, "shoulder": 1.5 },
+    { "name": "Pescărușa's street to the promenade", "points": [[1352, 888], [1352, 910], [1352, 930]], "width": 4, "shoulder": 1.5 }
   ]
 }

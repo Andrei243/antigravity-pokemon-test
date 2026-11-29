@@ -8,9 +8,15 @@
   // the hills; and (CP18's second sitting) north of the narrows Route 2 up the Red Gorge through the ridge to the
   // plateau, Ochișoara, the walled town of Doina's lab, about 350 m west and 125 m north of the middle, and Route 3's
   // hairpins east up to Plaiul Soarelui, Ilie's observatory on the first pass, about 100 m west and 50 m south of it.
+  // (CP19) And in the far east, some 1.6 km east of the village, the coast and the delta: Pescărușa, the port on the
+  // shore with its old casino, about 1,380 m east and 880 m south of the middle; Route 14 north of it to the delta;
+  // Plaureni, the delta's reed villages on their island between two arms of the great river; and Poiana Ielelor, the
+  // trampled reed meadow across the last arm. Until CP24 builds R11 to R13 across the plain, the coast is reached by
+  // the fisherman's boat down the great river from the village (decided here, for the user), so the province is baked
+  // as land of its own, walled on the west by the eastern hills' wooded feet and on the east by the sea.
   // x runs east, z south, y up, in metres; a chunk is 32 m
   "region": "Carpathia",
-  "chunks": [-16, -9, -1, 24],
+  "chunks": [-16, -9, 47, 30],
   // Only the land the areas hold is baked, with the ring of chunks round it (plan 34 · PD3's rule)
   "bakeRing": 1,
   "baseHeight": 4,
@@ -23,9 +29,13 @@
     { "key": "carpathia_route_2", "name": "Route 2", "polygon": [[-388, 370], [-200, 370], [-200, 296], [-316, 296], [-306, 240], [-296, 160], [-302, 110], [-318, 92], [-386, 92], [-380, 160], [-372, 240], [-388, 300]], "music": "carpathia/vatra_nucului" },
     { "key": "ochisoara", "name": "Ochișoara", "polygon": [[-470, -252], [-210, -252], [-210, 40], [-262, 92], [-386, 92], [-470, 40]], "music": "carpathia/ochisoara" },
     { "key": "carpathia_route_3", "name": "Route 3", "polygon": [[-210, -112], [-176, -104], [-84, 0], [-84, 14], [-140, 14], [-160, 56], [-210, 0]], "music": "carpathia/ochisoara" },
-    { "key": "plaiul_soarelui", "name": "Plaiul Soarelui", "polygon": [[-140, 14], [-60, 14], [-60, 92], [-140, 92]], "music": "carpathia/ochisoara" }
+    { "key": "plaiul_soarelui", "name": "Plaiul Soarelui", "polygon": [[-140, 14], [-60, 14], [-60, 92], [-140, 92]], "music": "carpathia/ochisoara" },
+    { "key": "pescarusa", "name": "Pescărușa", "polygon": [[1240, 800], [1490, 800], [1490, 966], [1240, 966]], "music": "carpathia/pescarusa" },
+    { "key": "carpathia_route_14", "name": "Route 14", "polygon": [[1240, 600], [1490, 600], [1490, 800], [1240, 800]], "music": "carpathia/pescarusa" },
+    { "key": "plaureni", "name": "Plaureni", "polygon": [[1240, 455], [1490, 455], [1490, 600], [1240, 600]], "music": "carpathia/pescarusa" },
+    { "key": "poiana_ielelor", "name": "Poiana Ielelor", "polygon": [[1240, 376], [1490, 376], [1490, 455], [1240, 455]], "music": "carpathia/pescarusa" }
   ],
   "maps": [
-    { "name": "Carpathia", "areas": ["vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui"] }
+    { "name": "Carpathia", "areas": ["vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor"] }
   ]
 }

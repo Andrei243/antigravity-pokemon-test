@@ -528,6 +528,23 @@
       "note": "first spoken at johto_cinnabar_island.txt(11)",
       "provisional": true
     },
+    "boatman_nae": {
+      "note": "first spoken at plaureni.txt(9)",
+      "brief": {
+        "register": "man",
+        "age": "elder",
+        "pitch": "low",
+        "pace": "slow",
+        "manner": "Boatman Nae of the delta's landing: weathered, wry, generous, a fisherman who has seen every flood"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "am_onyx:0.55,bm_george:0.45",
+        "speed": 0.92,
+        "pitch": 0.94,
+        "accent": "en-gb"
+      }
+    },
     "brandon": {
       "note": "first spoken at BattlePyramidFloor.txt(87)",
       "brief": {
@@ -659,6 +676,23 @@
         "blend": "bf_alice:0.6,af_nicole:0.4",
         "speed": 0.9,
         "pitch": 0.94,
+        "accent": "en-gb"
+      }
+    },
+    "bunica_veta": {
+      "note": "first spoken at plaureni.txt(29)",
+      "brief": {
+        "register": "woman",
+        "age": "elder",
+        "pitch": "middle",
+        "pace": "slow",
+        "manner": "Bunica Veta, Pavel's grandmother in Plaureni: a storyteller, gentle and a little ominous about the fairies"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "bf_isabella:0.5,af_heart:0.5",
+        "speed": 0.9,
+        "pitch": 0.95,
         "accent": "en-gb"
       }
     },
@@ -4954,6 +4988,40 @@
       "note": "first spoken at fight_area.txt(361)",
       "provisional": true
     },
+    "fisherman_ion": {
+      "note": "first spoken at pescarusa.txt(9)",
+      "brief": {
+        "register": "man",
+        "age": "adult",
+        "pitch": "middle",
+        "pace": "even",
+        "manner": "Fisherman Ion at Pescărușa's quay, Toma's cousin: cheerful, teasing, a boatman's patter"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "am_puck:0.5,bm_lewis:0.5",
+        "speed": 1.02,
+        "pitch": 1,
+        "accent": "en-gb"
+      }
+    },
+    "fisherman_toma": {
+      "note": "first spoken at vatra_nucului.txt(121)",
+      "brief": {
+        "register": "man",
+        "age": "adult",
+        "pitch": "low",
+        "pace": "slow",
+        "manner": "Fisherman Toma by Vatra Nucului's river: plain-spoken, fond of the river, a little superstitious"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "am_eric:0.6,bm_daniel:0.4",
+        "speed": 0.96,
+        "pitch": 0.96,
+        "accent": "en-gb"
+      }
+    },
     "fishing_guru": {
       "note": "first spoken at route_32_pokecenter_1f.txt(6)",
       "brief": {
@@ -5794,6 +5862,23 @@
         "speed": 1.1,
         "pitch": 1.18,
         "accent": "en-us"
+      }
+    },
+    "keeper": {
+      "note": "first spoken at Pescarusa_Casino.txt(62)",
+      "brief": {
+        "register": "woman",
+        "age": "elder",
+        "pitch": "middle",
+        "pace": "even",
+        "manner": "the old casino's keeper on the promenade: house-proud, indignant about the mirrors, fond of the sprite"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "bf_emma:0.5,af_river:0.5",
+        "speed": 0.95,
+        "pitch": 0.97,
+        "accent": "en-gb"
       }
     },
     "keira": {
@@ -9739,6 +9824,23 @@
       "note": "first spoken at Hulbury_StadiumPitch.txt(8)",
       "provisional": true
     },
+    "nicoleta": {
+      "note": "first spoken at Pescarusa_Casino.txt(74)",
+      "brief": {
+        "register": "woman",
+        "age": "adult",
+        "pitch": "middle",
+        "pace": "brisk",
+        "manner": "Nicoleta Vălureanu, the port's Water leader and Professor Sorescu's old student: cheerful, exact about tides and times, a sailor's ease"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "af_nova:0.55,bf_isabella:0.45",
+        "speed": 1.04,
+        "pitch": 1,
+        "accent": "en-gb"
+      }
+    },
     "nikola": {
       "note": "first spoken at nimbasa_city_gym.txt(42)",
       "provisional": true
@@ -9987,6 +10089,23 @@
     "pasture_keeper": {
       "note": "first spoken at jubilife_village.txt(48)",
       "provisional": true
+    },
+    "pavel": {
+      "note": "first spoken at Plaureni_Gym.txt(20)",
+      "brief": {
+        "register": "man",
+        "age": "adult",
+        "pitch": "low",
+        "pace": "slow",
+        "manner": "Pavel Stufaru, the delta's Flying leader, a reed-cutter: patient, quiet, dry humour, speaks like someone used to waiting for birds"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "bm_lewis:0.6,am_michael:0.4",
+        "speed": 0.94,
+        "pitch": 0.97,
+        "accent": "en-gb"
+      }
     },
     "paxton": {
       "note": "first spoken at three_island.txt(28)",
@@ -10635,6 +10754,23 @@
         "speed": 1.04,
         "pitch": 0.96,
         "accent": "en-us"
+      }
+    },
+    "sabina": {
+      "note": "first spoken at Pescarusa_Casino.txt(24)",
+      "brief": {
+        "register": "woman",
+        "age": "adult",
+        "pitch": "middle",
+        "pace": "even",
+        "manner": "Sabina Oglindaru, Team Zenith's executive of the false dawn: silky, admiring of her own mirrors, polite in a way that is a threat"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "af_aoede:0.55,bf_emma:0.45",
+        "speed": 0.96,
+        "pitch": 1.02,
+        "accent": "en-gb"
       }
     },
     "sabrina": {
@@ -11755,6 +11891,7 @@
     "Black Belt": "black_belt",
     "Blaine": "blaine",
     "Blue": "blue",
+    "Boatman Nae": "boatman_nae",
     "Boy": "look:boy",
     "Brandon": "brandon",
     "Brassius": "brassius",
@@ -11768,6 +11905,7 @@
     "Bug Catcher": "look:bug_catcher",
     "Bugsy": "bugsy",
     "Bunica Floarea": "bunica_floarea",
+    "Bunica Veta": "bunica_veta",
     "Burgh": "burgh",
     "Butler": "look:butler",
     "Byron": "byron",
@@ -11900,6 +12038,8 @@
     "Ferdinand": "ferdinand",
     "Ferren": "ferren",
     "Fisherman": "look:fisherman",
+    "Fisherman Ion": "fisherman_ion",
+    "Fisherman Toma": "fisherman_toma",
     "Fishing Guru": "fishing_guru",
     "Flannery": "flannery",
     "Fleming": "fleming",
@@ -12005,6 +12145,7 @@
     "Katelyn": "katelyn",
     "Katy": "katy",
     "Keahi": "keahi",
+    "Keeper": "keeper",
     "Keira": "keira",
     "Kenji": "kenji",
     "Kiawe": "kiawe",
@@ -12126,6 +12267,7 @@
     "Neighbour": "neighbour",
     "Nemona": "nemona",
     "Nessa": "nessa",
+    "Nicoleta": "nicoleta",
     "Nikola": "nikola",
     "Norma": "norma",
     "Norman": "norman",
@@ -12161,6 +12303,7 @@
     "Park Attendant": "park_attendant",
     "Parry": "parry",
     "Pasture Keeper": "pasture_keeper",
+    "Pavel": "pavel",
     "Paxton": "paxton",
     "Penny": "penny",
     "Petrel": "petrel",
@@ -12241,6 +12384,7 @@
     "Roxie": "roxie",
     "Rydel": "rydel",
     "Ryme": "ryme",
+    "Sabina": "sabina",
     "Sabrina": "sabrina",
     "Safari Guide": "safari_guide",
     "Sage": "sage",

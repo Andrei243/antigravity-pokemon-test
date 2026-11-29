@@ -1,0 +1,67 @@
+# Pescărușa Gym (plan 46 · CP19): Nicoleta Vălureanu's, the Water gym of the coast, Professor Sorescu's old student who
+# charts the tides from his tables. Her trial in the open world, a boat course round the harbour's buoys against the
+# clock, is owed (the chapters' section 4); her battle is here. The gyms are taken in any order (decision 8): her team
+# is scaled to the badges the challenger holds, the first three won at 15, 22 and 29 and the fourth to the eighth at 35
+# to 57 (Data/world/carpathia/trainers.json: carpathia_valureanu_b0 to _b7). After the badge she takes the player to
+# the tale's site, the old casino's card room (Pescarusa_Casino.txt). The lines are our own.
+
+
+script GymGuide
+  speaker "Gym Guide"
+  if badge water goto Won
+  say "Nicoleta's Water types ride the tide in and out. Something with leaves or lightning won't mind getting wet."
+  end
+label Won
+  say "The Water Badge! She'll be in the old casino on the promenade. She likes to tell the sprite's tale where it lives."
+  end
+
+
+script Leader
+  face valureanu player
+  speaker "Nicoleta"
+  if badge water goto Won
+  scene "Nicoleta"
+  say "High water was at ten past four this morning. I knew you'd come in on the next one. I'm Nicoleta, the leader here."
+  say "Professor Sorescu taught me that the sea keeps time better than any clock. Let's see if you can keep up with it!"
+  if badges >= 7 goto Held7
+  if badges >= 6 goto Held6
+  if badges >= 5 goto Held5
+  if badges >= 4 goto Held4
+  if badges >= 3 goto Held3
+  if badges >= 2 goto Held2
+  if badges >= 1 goto Held1
+  battle self as "carpathia_valureanu_b0"
+  goto Beaten
+label Held1
+  battle self as "carpathia_valureanu_b1"
+  goto Beaten
+label Held2
+  battle self as "carpathia_valureanu_b2"
+  goto Beaten
+label Held3
+  battle self as "carpathia_valureanu_b3"
+  goto Beaten
+label Held4
+  battle self as "carpathia_valureanu_b4"
+  goto Beaten
+label Held5
+  battle self as "carpathia_valureanu_b5"
+  goto Beaten
+label Held6
+  battle self as "carpathia_valureanu_b6"
+  goto Beaten
+label Held7
+  battle self as "carpathia_valureanu_b7"
+label Beaten
+  say "Out with the tide, and you're still standing. That's the Water Badge, fairly won."
+  givebadge water
+  text "{player} received the Water Badge from Nicoleta!"
+  defeat "carpathia_gym_trainer_marin"
+  defeat "carpathia_gym_trainer_irina"
+  say "Every leader keeps a tale. Mine lives in the old casino on the promenade, in the card room. Come, I'll tell it there."
+  setflag FLAG_CARPATHIA_VALUREANU_AT_CASINO
+  endscene
+  end
+label Won
+  say "The tide tables say there's a storm in three weeks. Professor Sorescu says the sun says otherwise. We'll see."
+  end
