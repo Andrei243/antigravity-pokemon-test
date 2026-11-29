@@ -6,7 +6,7 @@ import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from sculptkit import ell, tube, sheet, leaf, hull, slab, ring_band, lathe, volume, winding, outward, axes
-from sculptkit import board, on_ell, spread, spline, frames, loop, torus, ribbon, cord, scroll, flame
+from sculptkit import board, on_ell, spread, spline, frames, loop, torus, ribbon, cord, scroll, flame, max_cloud, max_clouds
 
 wrong = []
 
@@ -114,6 +114,18 @@ for hand in (1, -1):
     tell(f"scroll, hand {hand}", scroll((0, 0, 0.3), (0, -1, 0), (0, 0, 1), 0.0, 0.08, 2.0, (0.012, 0.008), hand=hand))
 for d, lean in (((0, 0, 1), 0.3), ((0.4, 0, 0.9), -0.3), ((0, -1, 0), 0.0), ((0.52, -0.85, 0.17), 0.2)):
     tell(f"flame along {d}, lean {lean}", flame((0, 0, 0.1), d, 0.2, 0.08, lean=lean))
+
+for size, tail in ((0.06, 0.45), (0.04, 0.8), (0.07, 0.3)):
+    tell(f"max_cloud, size {size} tail {tail}", max_cloud([(0, 0, 0.5), (0.2, 0.1, 0.55), (0.35, -0.05, 0.6), (0.5, 0.1, 0.5)], size, tail=tail))
+for k, s in enumerate(max_clouds((0, 0, 0.8), 0.25, 0.05)):
+    tell(f"max_clouds, wisp {k} of 3", s)
+for k, s in enumerate(max_clouds((0.1, 0.2, 0.4), 0.2, 0.05, n=2, axis=(0.3, -0.5, 0.8), turn=40, sweep=110)):
+    tell(f"max_clouds about a leaning axis, wisp {k} of 2", s)
+mc = max_cloud([(0, 0, 0.5), (0.3, 0, 0.5)], 0.06)
+near("max_cloud's largest puff is its size", float(np.abs(mc[0][:, 2] - 0.5).max()), 0.06, 0.002)
+near("max_cloud ends a tail's radius past its path", float(mc[0][:, 0].max()), 0.3 + 0.06 * 0.5, 0.002)
+ring = max_clouds((0, 0, 0.8), 0.25, 0.05)
+near("max_clouds stay R and a puff out", float(max(np.linalg.norm(s[0][:, :2], axis=1).max() for s in ring)), 0.25 * 1.07 + 0.05, 0.02)
 
 p, n = on_ell((0.1, 0.2, 0.3), (0.2, 0.1, 0.3), (1, 0, 0))
 near("on_ell along x, the point", float(p[0]), 0.3)
