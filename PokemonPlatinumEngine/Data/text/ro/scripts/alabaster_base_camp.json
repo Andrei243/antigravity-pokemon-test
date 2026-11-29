@@ -1,0 +1,118 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "Survey Corps Scout"
+      ],
+      "text": [
+        "Cercetașul din Survey Corps"
+      ]
+    },
+    {
+      "en": [
+        "Welcome to the Icelands Camp, the Survey Corps' last outpost! Stamp your feet, it helps."
+      ],
+      "text": [
+        "Bine ai venit în Icelands Camp, ultimul avanpost al Survey Corps! Bate din picioare, ajută."
+      ]
+    },
+    {
+      "en": [
+        "In the north-east there's a ring of packed snow they call the Icepeak Arena. The Noble Avalugg has gone into a frenzy there."
+      ],
+      "text": [
+        "În nord-est e un cerc de zăpadă bătătorită căruia i se spune Icepeak Arena. Nobilul Avalugg s-a înfuriat acolo."
+      ]
+    },
+    {
+      "en": [
+        "It's the last of them, the clans say. Calm it, and the Commander will open the old temple in the Highlands."
+      ],
+      "text": [
+        "E ultimul dintre ei, spun clanurile. Liniștește-l, iar Comandantul va deschide templul vechi din Highlands."
+      ]
+    }
+  ],
+  "Scout": [
+    {
+      "en": [
+        "Survey Corps Scout"
+      ],
+      "text": [
+        "Cercetașul din Survey Corps"
+      ]
+    },
+    {
+      "en": [
+        "The lake in the west never quite freezes. Something with a white stripe swims in it, and it bites!"
+      ],
+      "text": [
+        "Lacul din vest nu îngheață niciodată de tot. Ceva cu o dungă albă înoată în el, și mușcă!"
+      ]
+    }
+  ],
+  "Warden": [
+    {
+      "en": [
+        "Camp Warden"
+      ],
+      "text": [
+        "Paznicul taberei"
+      ]
+    },
+    {
+      "en": [
+        "Where to, Survey Corps?",
+        "Jubilife Village",
+        "The Fieldlands Camp",
+        "The Mirelands Camp",
+        "The Coastlands Camp",
+        "The Highlands Camp",
+        "Stay here"
+      ],
+      "text": [
+        "Încotro, Survey Corps?",
+        "Satul Jubilife",
+        "Fieldlands Camp",
+        "Mirelands Camp",
+        "Coastlands Camp",
+        "Highlands Camp",
+        "Rămân aici"
+      ]
+    },
+    {
+      "en": [
+        "Don't stray far after dark. The snow hides the way back."
+      ],
+      "text": [
+        "Nu te îndepărta prea mult după lăsarea întunericului. Zăpada ascunde drumul înapoi."
+      ]
+    }
+  ],
+  "Keeper": [
+    {
+      "en": [
+        "Camp Keeper"
+      ],
+      "text": [
+        "Îngrijitorul taberei"
+      ]
+    },
+    {
+      "en": [
+        "In you come, closer to the fire. Your Pokémon look half frozen!"
+      ],
+      "text": [
+        "Intră, vino mai aproape de foc. Pokémonii tăi par pe jumătate înghețați!"
+      ]
+    },
+    {
+      "en": [
+        "There, thawed and rested. Any Pokémon you can't carry, I'll send back to the pastures for you."
+      ],
+      "text": [
+        "Gata, dezghețați și odihniți. Pe Pokémonii pe care nu-i poți lua cu tine îi trimit eu înapoi la pășuni."
+      ]
+    }
+  ]
+}

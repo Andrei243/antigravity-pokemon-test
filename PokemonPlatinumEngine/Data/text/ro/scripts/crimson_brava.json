@@ -126,5 +126,23 @@
         "A fost cât pe ce! Trage-ți sufletul și revino la mine când vrei să încerci din nou."
       ]
     }
+  ],
+  "Enamorus": [
+    {
+      "en": [
+        "A Pokémon wrapped in a warm spring wind drifts over the flowers. Wherever it passes, buds burst open."
+      ],
+      "text": [
+        "Un Pokémon învăluit într-un vânt cald de primăvară plutește peste flori. Pe unde trece, mugurii se deschid."
+      ]
+    },
+    {
+      "en": [
+        "It circles {player} once, curious, then lowers its head as if to test them!"
+      ],
+      "text": [
+        "Se rotește o dată în jurul lui {player}, curios, apoi își pleacă fruntea, de parcă ar vrea să-l pună la încercare!"
+      ]
+    }
   ]
 }

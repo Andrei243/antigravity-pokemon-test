@@ -11986,6 +11986,58 @@ way -
 from Worker at 273,163 of Akala
 way -
   Worker> Diglett's Tunnel is shut while we shore it up. Go and see the captains first, eh?
+=== alabaster_base_camp.Keeper
+from Camp Keeper at 55,86 of AlabasterIcelands
+way -
+  Camp Keeper> In you come, closer to the fire. Your Pokémon look half frozen!
+  Camp Keeper> There, thawed and rested. Any Pokémon you can't carry, I'll send back to the pastures for you.
+  * fade out
+  * fade in
+  * open Pc
+=== alabaster_base_camp.Scout
+from Survey Corps Scout at 50,80 of AlabasterIcelands
+way -
+  Survey Corps Scout> The lake in the west never quite freezes. Something with a white stripe swims in it, and it bites!
+=== alabaster_base_camp.Warden
+from Camp Warden at 46,89 of AlabasterIcelands
+way 0
+  Camp Warden> Where to, Survey Corps?
+  ? Where to, Survey Corps? = Jubilife Village
+  * fade out
+  * warp JubilifeVillage 47 11
+  * fade in
+way 5, from answer 1
+  Camp Warden> Don't stray far after dark. The snow hides the way back.
+  ? Where to, Survey Corps? = Stay here
+way 4, from answer 1
+  ? Where to, Survey Corps? = The Highlands Camp
+  * fade out
+  * warp CoronetHighlands 47 88
+  * fade in
+way 3, from answer 1
+  ? Where to, Survey Corps? = The Coastlands Camp
+  * fade out
+  * warp CobaltCoastlands 47 88
+  * fade in
+way 2, from answer 1
+  ? Where to, Survey Corps? = The Mirelands Camp
+  * fade out
+  * warp CrimsonMirelands 47 88
+  * fade in
+way 1, from answer 1
+  ? Where to, Survey Corps? = The Fieldlands Camp
+  * fade out
+  * warp ObsidianFieldlands 47 88
+  * fade in
+=== alabaster_icepeak.Avalugg
+from Avalugg at 78,5 of AlabasterIcelands
+way -
+  Avalugg> Avalugg stamps the snow flat, its body of ice groaning like a frozen lake. Its eyes glare with a golden light!
+  * cry Avalugg-Hisui
+=== alabaster_icepeak.Warden
+from Warden Sigrun at 78,9 of AlabasterIcelands
+way -
+  Warden Sigrun> Keep back from the ring! Lord Avalugg is in a fury.
 === alola_route_1.Kukui
 from Prof. Kukui at 240,158 of Melemele
 way -
@@ -21081,6 +21133,82 @@ way -
 from a trainer with lines of their own
 way -
   > A green blob with a bright red heart pulses on the ground. As soon as it is touched, it sinks out of sight...
+=== coronet_base_camp.Keeper
+from Camp Keeper at 55,86 of CoronetHighlands
+way -
+  Camp Keeper> Sit close to the fire. The wind off the peaks finds every gap in a coat.
+  Camp Keeper> There, warm and rested. Any Pokémon you can't carry, I'll send back to the pastures for you.
+  * fade out
+  * fade in
+  * open Pc
+=== coronet_base_camp.Scout
+from Survey Corps Scout at 50,80 of CoronetHighlands
+way -
+  Survey Corps Scout> The Pokémon up here are tough as the rock they live on. Bring your strongest, and plenty of balls.
+=== coronet_base_camp.Warden
+from Camp Warden at 46,89 of CoronetHighlands
+way 0
+  Camp Warden> Where to, Survey Corps?
+  ? Where to, Survey Corps? = Jubilife Village
+  * fade out
+  * warp JubilifeVillage 47 11
+  * fade in
+way 4, from answer 1
+  Camp Warden> Watch for falling rocks on the slopes. The mountain shrugs now and then.
+  ? Where to, Survey Corps? = Stay here
+way 3, from answer 1
+  ? Where to, Survey Corps? = The Coastlands Camp
+  * fade out
+  * warp CobaltCoastlands 47 88
+  * fade in
+way 2, from answer 1
+  ? Where to, Survey Corps? = The Mirelands Camp
+  * fade out
+  * warp CrimsonMirelands 47 88
+  * fade in
+way 1, from answer 1
+  ? Where to, Survey Corps? = The Fieldlands Camp
+  * fade out
+  * warp ObsidianFieldlands 47 88
+  * fade in
+=== coronet_highlands.TempleGuard
+from Galaxy Guard at 47,15 of CoronetHighlands
+way -
+  Galaxy Guard> Beyond this door stands the Temple of Sinnoh, where the rift in the sky is rooted. Commander's orders: no one goes in.
+  Galaxy Guard> Not while there's still a Noble in a frenzy out there, anyway. The last of them is up in the Alabaster Icelands, they say.
+=== coronet_plaza.Electrode
+from Electrode at 17,5 of CoronetHighlands
+way -
+  Electrode> Electrode spins on the paving, sparks crackling over its wooden shell. Its eyes blaze with a golden light!
+  * cry Electrode-Hisui
+=== coronet_plaza.Warden
+from Warden Corvin at 17,9 of CoronetHighlands
+way -
+  Warden Corvin> Stay out of the ring! Lord Electrode is in a fury.
+=== coronet_temple.Laventon
+from Prof. Laventon at 44,11 of CoronetHighlands
+way -
+  Prof. Laventon> The temple is so quiet now. I could spend a lifetime reading these old stones!
+=== coronet_temple.Lord
+from Dialga at 47,6 of CoronetHighlands
+way 0
+  Dialga> A great Pokémon of steel and blue light stands where the rift touches the stone. The air around it shudders as if time were tearing.
+  Dialga> It turns burning eyes on Lucas, and its roar shakes the temple's walls!
+  Dialga> The rift above the temple flickers, then folds in on itself like a closing eye. Blue sky spreads over the peaks.
+  Prof. Laventon> Lucas! I came running the moment the sky changed. The rift... it's gone! Gone, after all these months!
+  Prof. Laventon> Five Nobles calmed, and now this. Hisui will tell stories of you for a hundred years, mark my words.
+  Prof. Laventon> But the Pokédex isn't finished, not by a long way. There are Pokémon out there we've never even seen. Shall we go on?
+  * scene coronet_temple.The lord of the rift
+  * cry Dialga
+  * wildbattle Dialga 65 nofleeing Won
+  * endscene
+  + FLAG_HISUI_TEMPLE_DONE
+  + HisuiHallOfFame
+  = VAR_OBJECTIVE 0 -> 999
+  + seen coronet_temple.The lord of the rift
+way 1, from answer 1
+  * wildbattle Dialga 65 nofleeing Lost
+  * scene over, unseen
 === coumarine_city.Sailor
 from Sailor at 248,507 of Kalos
 way -
@@ -21167,6 +21295,16 @@ way 1, from answer 1
   * fade out
   * warp ObsidianFieldlands 47 88
   * fade in
+=== crimson_brava.Enamorus
+from Enamorus at 12,5 of CrimsonMirelands
+way 0
+  Enamorus> A Pokémon wrapped in a warm spring wind drifts over the flowers. Wherever it passes, buds burst open.
+  Enamorus> It circles Lucas once, curious, then lowers its head as if to test them!
+  * cry Enamorus
+  * wildbattle Enamorus 70 nofleeing Won
+  + FLAG_HISUI_ENAMORUS_MET
+way 1, from answer 1
+  * wildbattle Enamorus 70 nofleeing Lost
 === crimson_brava.Lilligant
 from Lilligant at 17,5 of CrimsonMirelands
 way -

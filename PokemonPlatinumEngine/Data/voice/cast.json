@@ -5044,6 +5044,10 @@
         "accent": "en-us"
       }
     },
+    "galaxy_guard": {
+      "note": "first spoken at coronet_highlands.txt(9)",
+      "provisional": true
+    },
     "gamer": {
       "note": "first spoken at LumioseCity_Arcade.txt(88)",
       "provisional": true
@@ -11513,12 +11517,20 @@
         "accent": "en-us"
       }
     },
+    "warden_corvin": {
+      "note": "first spoken at coronet_plaza.txt(20)",
+      "provisional": true
+    },
     "warden_ilka": {
       "note": "first spoken at obsidian_grandtree.txt(20)",
       "provisional": true
     },
     "warden_mareth": {
       "note": "first spoken at crimson_brava.txt(20)",
+      "provisional": true
+    },
+    "warden_sigrun": {
+      "note": "first spoken at alabaster_icepeak.txt(21)",
       "provisional": true
     },
     "warden_tamsin": {
@@ -11851,6 +11863,7 @@
     "Gabby": "gabby",
     "Galactic Grunt": "look:grunt",
     "Galactic Grunts": "galactic_grunts",
+    "Galaxy Guard": "galaxy_guard",
     "Gamer": "gamer",
     "Garden Keeper": "garden_keeper",
     "Gardener": "gardener",
@@ -12289,8 +12302,10 @@
     "Walter": "walter",
     "Wanda": "wanda",
     "Warden": "warden",
+    "Warden Corvin": "warden_corvin",
     "Warden Ilka": "warden_ilka",
     "Warden Mareth": "warden_mareth",
+    "Warden Sigrun": "warden_sigrun",
     "Warden Tamsin": "warden_tamsin",
     "Watt Trader": "watt_trader",
     "Wattson": "wattson",

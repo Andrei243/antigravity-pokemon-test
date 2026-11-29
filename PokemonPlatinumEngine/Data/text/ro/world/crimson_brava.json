@@ -19,6 +19,16 @@
           "Gardiana Mareth"
         ]
       }
+    },
+    "enamorus": {
+      "name": {
+        "en": [
+          "Enamorus"
+        ],
+        "text": [
+          "Enamorus"
+        ]
+      }
     }
   },
   "signs": {}

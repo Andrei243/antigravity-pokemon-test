@@ -1,0 +1,35 @@
+{
+  "people": {
+    "warden": {
+      "name": {
+        "en": [
+          "Camp Warden"
+        ],
+        "text": [
+          "Paznicul taberei"
+        ]
+      }
+    },
+    "keeper": {
+      "name": {
+        "en": [
+          "Camp Keeper"
+        ],
+        "text": [
+          "Îngrijitorul taberei"
+        ]
+      }
+    },
+    "scout": {
+      "name": {
+        "en": [
+          "Survey Corps Scout"
+        ],
+        "text": [
+          "Cercetașul din Survey Corps"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

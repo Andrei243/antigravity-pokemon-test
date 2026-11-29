@@ -83,6 +83,44 @@
       "text": [
         "Fluxul vine repede aici. Fii cu ochii pe el."
       ]
+    },
+    {
+      "en": [
+        "Where to, Survey Corps?",
+        "Jubilife Village",
+        "The Fieldlands Camp",
+        "The Mirelands Camp",
+        "The Highlands Camp",
+        "Stay here"
+      ],
+      "text": [
+        "Încotro, Survey Corps?",
+        "Satul Jubilife",
+        "Fieldlands Camp",
+        "Mirelands Camp",
+        "Highlands Camp",
+        "Rămân aici"
+      ]
+    },
+    {
+      "en": [
+        "Where to, Survey Corps?",
+        "Jubilife Village",
+        "The Fieldlands Camp",
+        "The Mirelands Camp",
+        "The Highlands Camp",
+        "The Icelands Camp",
+        "Stay here"
+      ],
+      "text": [
+        "Încotro, Survey Corps?",
+        "Satul Jubilife",
+        "Fieldlands Camp",
+        "Mirelands Camp",
+        "Highlands Camp",
+        "Icelands Camp",
+        "Rămân aici"
+      ]
     }
   ],
   "Keeper": [

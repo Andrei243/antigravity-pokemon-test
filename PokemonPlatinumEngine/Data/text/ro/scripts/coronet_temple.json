@@ -1,0 +1,78 @@
+{
+  "Lord": [
+    {
+      "en": [
+        "A great Pokémon of steel and blue light stands where the rift touches the stone. The air around it shudders as if time were tearing."
+      ],
+      "text": [
+        "Un Pokémon uriaș de oțel și lumină albastră stă acolo unde ruptura atinge piatra. Aerul din jurul lui tremură, de parcă timpul s-ar sfâșia."
+      ]
+    },
+    {
+      "en": [
+        "It turns burning eyes on {player}, and its roar shakes the temple's walls!"
+      ],
+      "text": [
+        "Își întoarce ochii arzători spre {player}, iar răgetul lui zguduie zidurile templului!"
+      ]
+    },
+    {
+      "en": [
+        "The rift above the temple flickers, then folds in on itself like a closing eye. Blue sky spreads over the peaks."
+      ],
+      "text": [
+        "Ruptura de deasupra templului pâlpâie, apoi se strânge ca un ochi care se închide. Cerul albastru se întinde peste piscuri."
+      ]
+    },
+    {
+      "en": [
+        "Prof. Laventon"
+      ],
+      "text": [
+        "Prof. Laventon"
+      ]
+    },
+    {
+      "en": [
+        "{player}! I came running the moment the sky changed. The rift... it's gone! Gone, after all these months!"
+      ],
+      "text": [
+        "{player}! Am venit în fugă de cum s-a schimbat cerul. Ruptura... a dispărut! A dispărut, după atâtea luni!"
+      ]
+    },
+    {
+      "en": [
+        "Five Nobles calmed, and now this. Hisui will tell stories of you for a hundred years, mark my words."
+      ],
+      "text": [
+        "Cinci Nobili liniștiți, și acum asta. Hisui va spune povești despre tine o sută de ani, ține minte ce-ți spun."
+      ]
+    },
+    {
+      "en": [
+        "But the Pokédex isn't finished, not by a long way. There are Pokémon out there we've never even seen. Shall we go on?"
+      ],
+      "text": [
+        "Dar Pokédex-ul nu e gata, nici pe departe. Sunt Pokémoni acolo pe care nici nu i-am văzut. Mergem mai departe?"
+      ]
+    }
+  ],
+  "Laventon": [
+    {
+      "en": [
+        "Prof. Laventon"
+      ],
+      "text": [
+        "Prof. Laventon"
+      ]
+    },
+    {
+      "en": [
+        "The temple is so quiet now. I could spend a lifetime reading these old stones!"
+      ],
+      "text": [
+        "Templul e atât de liniștit acum. Aș putea petrece o viață citind pietrele acestea vechi!"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "Electrode": [
+    {
+      "en": [
+        "Electrode spins on the paving, sparks crackling over its wooden shell. Its eyes blaze with a golden light!"
+      ],
+      "text": [
+        "Electrode se învârte pe pavaj, cu scântei trosnind pe carapacea de lemn. Ochii îi ard cu o lumină aurie!"
+      ]
+    }
+  ],
+  "Warden": [
+    {
+      "en": [
+        "Warden Corvin"
+      ],
+      "text": [
+        "Gardianul Corvin"
+      ]
+    },
+    {
+      "en": [
+        "Lord Electrode has rolled round this ring since the light split the sky. Anyone who comes near is blasted off their feet."
+      ],
+      "text": [
+        "Lordul Electrode se rostogolește prin cercul acesta de când lumina a despicat cerul. Oricine se apropie e aruncat din picioare."
+      ]
+    },
+    {
+      "en": [
+        "Your scout says you've calmed three Nobles already. Will you try with ours?"
+      ],
+      "text": [
+        "Cercetașul vostru spune că ai liniștit deja trei Nobili. Încerci și cu al nostru?"
+      ]
+    },
+    {
+      "en": [
+        "Then take these balms. Throw them at it with {key:letsgo}, and get out of its way when it rolls: it turns faster than you'd think."
+      ],
+      "text": [
+        "Atunci ia balsamurile acestea. Aruncă-le spre el cu {key:letsgo} și ferește-te din calea lui când se rostogolește: se întoarce mai repede decât ai crede."
+      ]
+    },
+    {
+      "en": [
+        "When it reels, send out a Pokémon to battle it, and its frenzy will ebb all the faster."
+      ],
+      "text": [
+        "Când se clatină, trimite un Pokémon să se lupte cu el, iar furia lui se va potoli și mai repede."
+      ]
+    },
+    {
+      "en": [
+        "There's no shame in waiting. Come back when you're ready."
+      ],
+      "text": [
+        "Nu e nicio rușine să aștepți. Întoarce-te când ești pregătit."
+      ]
+    },
+    {
+      "en": [
+        "Stay out of the ring! Lord Electrode is in a fury."
+      ],
+      "text": [
+        "Nu intra în cerc! Lordul Electrode e înfuriat."
+      ]
+    },
+    {
+      "en": [
+        "Lord Electrode rests in the middle of the ring now, humming like a hive. The clans can come and go again."
+      ],
+      "text": [
+        "Lordul Electrode se odihnește acum în mijlocul cercului, bâzâind ca un stup. Clanurile pot veni și pleca din nou."
+      ]
+    }
+  ],
+  "Calmed": [
+    {
+      "en": [
+        "The golden light fades from Electrode's eyes. It rolls to a stop, and the sparks die away."
+      ],
+      "text": [
+        "Lumina aurie se stinge din ochii lui Electrode. Se rostogolește până se oprește, iar scânteile se sting."
+      ]
+    },
+    {
+      "en": [
+        "Warden Corvin"
+      ],
+      "text": [
+        "Gardianul Corvin"
+      ]
+    },
+    {
+      "en": [
+        "It's calm... Lord Electrode is itself again! The whole mountain feels quieter."
+      ],
+      "text": [
+        "S-a liniștit... Lordul Electrode și-a revenit! Tot muntele pare mai liniștit."
+      ]
+    },
+    {
+      "en": [
+        "This green stone was lying where it spun. The old folk say it makes a Voltorb of these parts grow up. Take it."
+      ],
+      "text": [
+        "Piatra aceasta verde zăcea unde s-a învârtit. Bătrânii spun că face un Voltorb de pe aici să crească. Ia-o."
+      ]
+    }
+  ],
+  "DrivenBack": [
+    {
+      "en": [
+        "Warden Corvin"
+      ],
+      "text": [
+        "Gardianul Corvin"
+      ]
+    },
+    {
+      "en": [
+        "You took a nasty jolt! Rest a while, and come back to me when you want to try again."
+      ],
+      "text": [
+        "Ai luat un șoc zdravăn! Odihnește-te puțin și vino la mine când vrei să încerci din nou."
+      ]
+    }
+  ]
+}
