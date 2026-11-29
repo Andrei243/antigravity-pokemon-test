@@ -589,6 +589,10 @@ surf 20-40
 old rod 10
 good rod 20
 super rod 40
+=== cobalt_coastlands
+Cobalt Coastlands
+grass 22-25
+surf 22-27
 === coumarine_bay
 Coumarine Bay
 grass 29-32

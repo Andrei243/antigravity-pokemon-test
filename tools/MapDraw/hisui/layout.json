@@ -45,7 +45,23 @@
       "pieces": [ { "file": "crimson_mirelands.txt", "x": 0, "z": 0 } ],
       "areas": [
         { "key": "crimson_base_camp", "x": 36, "z": 76, "width": 24, "depth": 16 },
+        // The Brava Arena (plan 23 · Z20): a clearing ringed with flowers in the Mirelands' north-west where the frenzied
+        // Noble Lilligant dances and its warden keeps watch, an area of its own with no wild Pokémon in sight
+        { "key": "crimson_brava", "x": 6, "z": 4, "width": 23, "depth": 5 },
         { "key": "crimson_mirelands", "x": 0, "z": 0, "width": 96, "depth": 96 }
+      ]
+    },
+    // The Cobalt Coastlands (plan 23 · Z20), matrix 3, three chunks by three, reached by the gate's guards once the
+    // professor has told of them: the Coastlands Camp fenced in the south as the other camps are, meadows and tall grass
+    // in the west, a beach down the east side and the open sea beyond it, a tide pool in the west, and Firespit Island
+    // off the north-east shore, joined to the beach by a bridge, where the Noble Arcanine keeps its ground
+    {
+      "matrix": 3, "area": "cobalt_coastlands", "width": 3, "height": 3, "fill": "T", "island": "6,1",
+      "pieces": [ { "file": "cobalt_coastlands.txt", "x": 0, "z": 0 } ],
+      "areas": [
+        { "key": "cobalt_base_camp", "x": 36, "z": 76, "width": 24, "depth": 16 },
+        { "key": "cobalt_firespit", "x": 78, "z": 12, "width": 9, "depth": 7 },
+        { "key": "cobalt_coastlands", "x": 0, "z": 0, "width": 96, "depth": 96 }
       ]
     }
   ],

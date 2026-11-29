@@ -1110,6 +1110,36 @@ public class EvolutionTests
     }
 
     [Fact]
+    public void TestTheSevenEvolutionsKeptToHisuiHappenThereAndTheirOwnWayElsewhere()
+    {
+        // Plan 23 · Z20: a Quilava becomes a Hisuian Typhlosion in Hisui and Johto's anywhere else; so with the other six
+        var hisui = new EvolutionContext { Region = RegionDatabase.Hisui };
+        var johto = new EvolutionContext { Region = RegionDatabase.Johto };
+        foreach (var (from, level, target) in new[]
+        {
+            ("Quilava", 36, "Typhlosion-Hisui"), ("Dewott", 36, "Samurott-Hisui"), ("Rufflet", 54, "Braviary-Hisui"),
+            ("Goomy", 40, "Sliggoo-Hisui"), ("Bergmite", 37, "Avalugg-Hisui"), ("Dartrix", 36, "Decidueye-Hisui")
+        })
+        {
+            Assert.Equal(target, Evolution.Find(Mon(from, level), EvolutionTrigger.LevelUp, hisui)!.TargetForm);
+            Assert.Null(Evolution.Find(Mon(from, level), EvolutionTrigger.LevelUp, johto)!.TargetForm);
+        }
+        var quilava = Mon("Quilava", 36);
+        Evolution.Evolve(quilava, Evolution.Find(quilava, EvolutionTrigger.LevelUp, hisui)!, hisui);
+        Assert.Equal(("Typhlosion", "Typhlosion-Hisui", (PokemonType?)PokemonType.Ghost), (quilava.Species.Name, quilava.Form, quilava.SecondaryType));
+        // A Sun Stone makes a Petilil a Hisuian Lilligant in Hisui alone
+        var sun = new EvolutionContext { Item = Item("Sun Stone"), Region = RegionDatabase.Hisui };
+        Assert.Equal("Lilligant-Hisui", Evolution.Find(Mon("Petilil", 20), EvolutionTrigger.UseItem, sun)!.TargetForm);
+        sun.Region = RegionDatabase.Johto;
+        Assert.Null(Evolution.Find(Mon("Petilil", 20), EvolutionTrigger.UseItem, sun)!.TargetForm);
+        // Every Hisuian form stands in its own sculpt
+        foreach (string form in new[] { "Typhlosion-Hisui", "Samurott-Hisui", "Decidueye-Hisui", "Lilligant-Hisui", "Braviary-Hisui",
+                     "Sliggoo-Hisui", "Goodra-Hisui", "Avalugg-Hisui", "Zorua-Hisui", "Zoroark-Hisui", "Growlithe-Hisui", "Arcanine-Hisui",
+                     "Voltorb-Hisui", "Electrode-Hisui", "Qwilfish-Hisui", "Sneasel-Hisui" })
+            Assert.Contains(form, PokemonPlatinumEngine.Graphics.PokemonModels.Forms);
+    }
+
+    [Fact]
     public void TestOwnTempoRockruffEvolvesAtDusk()
     {
         var dusk = new EvolutionContext { IsDusk = true };

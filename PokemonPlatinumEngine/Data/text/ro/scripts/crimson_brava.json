@@ -1,0 +1,130 @@
+{
+  "Lilligant": [
+    {
+      "en": [
+        "Lilligant spins on the tips of its leaves, faster and faster. Its eyes burn with a golden light!"
+      ],
+      "text": [
+        "Lilligant se rotește pe vârful frunzelor, tot mai repede. Ochii îi ard cu o lumină aurie!"
+      ]
+    }
+  ],
+  "Warden": [
+    {
+      "en": [
+        "Warden Mareth"
+      ],
+      "text": [
+        "Gardiana Mareth"
+      ]
+    },
+    {
+      "en": [
+        "Lady Lilligant has danced without rest since the light split the sky. Its kicks would fell a tree."
+      ],
+      "text": [
+        "Doamna Lilligant dansează fără odihnă de când lumina a despicat cerul. Loviturile ei ar dobora un copac."
+      ]
+    },
+    {
+      "en": [
+        "Laventon tells me you calmed Lord Kleavor. Will you try to calm our Lady too?"
+      ],
+      "text": [
+        "Laventon îmi spune că l-ai liniștit pe Lordul Kleavor. Încerci s-o liniștești și pe Doamna noastră?"
+      ]
+    },
+    {
+      "en": [
+        "Then take these balms, made from the flowers it loves. Throw them at it with {key:letsgo}, and leap clear when it lunges!"
+      ],
+      "text": [
+        "Atunci ia balsamurile astea, făcute din florile pe care le iubește. Aruncă-le spre ea cu {key:letsgo} și sari deoparte când se năpustește!"
+      ]
+    },
+    {
+      "en": [
+        "When it reels, send out a Pokémon to battle it, and its frenzy will ebb all the faster."
+      ],
+      "text": [
+        "Când se clatină, trimite un Pokémon să-l înfrunte, iar frenezia îi va trece și mai repede."
+      ]
+    },
+    {
+      "en": [
+        "Of course. Rest, and come back when you're ready."
+      ],
+      "text": [
+        "Desigur. Odihnește-te și revino când ești gata."
+      ]
+    },
+    {
+      "en": [
+        "Keep back! Lady Lilligant dances in a frenzy, and nobody comes near without the Survey Corps' word."
+      ],
+      "text": [
+        "Înapoi! Doamna Lilligant dansează în frenezie și nimeni nu se apropie fără cuvântul Survey Corps."
+      ]
+    },
+    {
+      "en": [
+        "Lady Lilligant dances gently now, the way it did when I was a child. Thank you."
+      ],
+      "text": [
+        "Doamna Lilligant dansează blând acum, ca pe vremea când eram copil. Mulțumesc."
+      ]
+    }
+  ],
+  "Calmed": [
+    {
+      "en": [
+        "The golden light fades from Lilligant's eyes. It slows, sways, and curtsies low."
+      ],
+      "text": [
+        "Lumina aurie se stinge din ochii lui Lilligant. Încetinește, se leagănă și face o reverență adâncă."
+      ]
+    },
+    {
+      "en": [
+        "Warden Mareth"
+      ],
+      "text": [
+        "Gardiana Mareth"
+      ]
+    },
+    {
+      "en": [
+        "It's calm... our Lady is herself again! The whole marsh can breathe."
+      ],
+      "text": [
+        "S-a liniștit... Doamna noastră e iar ea însăși! Toată mlaștina poate răsufla."
+      ]
+    },
+    {
+      "en": [
+        "It left this stone among its petals. A stone like this brings a Petilil into bloom, the Mirelands way. Take it."
+      ],
+      "text": [
+        "A lăsat piatra asta printre petalele sale. O astfel de piatră face un Petilil să înflorească, așa cum se face în Mirelands. Ia-o."
+      ]
+    }
+  ],
+  "DrivenBack": [
+    {
+      "en": [
+        "Warden Mareth"
+      ],
+      "text": [
+        "Gardiana Mareth"
+      ]
+    },
+    {
+      "en": [
+        "That was too close! Catch your breath, and come back to me when you want to try again."
+      ],
+      "text": [
+        "A fost cât pe ce! Trage-ți sufletul și revino la mine când vrei să încerci din nou."
+      ]
+    }
+  ]
+}

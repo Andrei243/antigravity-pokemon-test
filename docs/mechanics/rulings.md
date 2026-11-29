@@ -13763,6 +13763,22 @@ the Grandtree Arena (`obsidian_grandtree`, the Fieldlands' north-west clearing, 
   in its frenzy where it stood. Speaking to the warden while a fight is on begins nothing new.
 - **Not built**: Legends: Arceus's balm crafting, dodge roll, the Noble's own HP bar in battle, and the other Nobles (Z20).
 
+**Z20's Nobles and the Cobalt Coastlands** (2026-11-29, plan 23 · Z20, first part; ours throughout):
+- **The Nobles after Kleavor are Hisuian forms** and are fought as Kleavor is: `noble "Lilligant-Hisui"` names the form the
+  Noble's body stands as, and its stunned battle is that form (`GameEngine.NobleFoe`, `Pokemon.InForm`). Each Noble has its
+  own level, a step past its open area's wild Pokémon: Kleavor 18, Lilligant 30, Arcanine 36, and for the sessions to come
+  Electrode 46 and Avalugg 56 (`NobleFight.Levels`), mapped by the region's levels as any wild Pokémon is.
+- **The order**: once Kleavor is calmed the professor gives word of Lilligant at rank 3 (the Brava Arena, the Mirelands'
+  north-west, Warden Mareth); once Lilligant is calmed he opens the Cobalt Coastlands at rank 4. The Coastlands Camp's first
+  arrival tells of Arcanine on Firespit Island (Warden Tamsin), whom the warden lets the player try at once.
+- **What a calmed Noble leaves**: Kleavor the Black Augurite, Lilligant a Sun Stone (a Petilil's way into its Hisuian form, in
+  Hisui), Arcanine a Fire Stone. Legends: Arceus's own rewards are not followed.
+- **The Peat Block** (Ursaring into Ursaluna, used at night): the Mirelands Camp's scout gives one, once. Legends: Arceus's
+  digging for it is not built.
+- **The Coastlands' Pokémon** are ours, at 22 to 27 on land and in the sea, Growlithe and Qwilfish in their Hisuian forms,
+  alphas Machoke and Gastrodon (34 to 36). Nobody surfs in Hisui: the sea's Pokémon stand in the water in sight and are
+  caught from the shore.
+
 
 ## Route 10, the Wild Area's last parts and the camera's arm (2026-11-28, plan 33 · wave 119)
 

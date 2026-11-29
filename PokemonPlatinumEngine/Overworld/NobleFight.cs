@@ -34,6 +34,19 @@ public sealed class NobleFight
     /// <summary>The scripts of the Noble's place a fight's end runs: calmed, and driven back or out of balms.</summary>
     public const string CalmedScript = "Calmed", DrivenBackScript = "DrivenBack";
 
+    /// <summary>The level a Noble is battled at while stunned when <see cref="Levels"/> names it not: Kleavor's.</summary>
+    public const int Level = 18;
+
+    /// <summary>
+    /// Each Noble's level when it is battled stunned, by the species or form its body stands as (plan 23 · Z20; ours, a step
+    /// past each open area's wild Pokémon, as Kleavor's 18 is past the Fieldlands'), in Hisui's own levels.
+    /// </summary>
+    public static readonly System.Collections.Generic.IReadOnlyDictionary<string, int> Levels =
+        new System.Collections.Generic.Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Kleavor"] = Level, ["Lilligant-Hisui"] = 30, ["Arcanine-Hisui"] = 36, ["Electrode-Hisui"] = 46, ["Avalugg-Hisui"] = 56
+        };
+
     /// <summary>The frenzy gauge's full measure.</summary>
     public const int FullFrenzy = 100;
 

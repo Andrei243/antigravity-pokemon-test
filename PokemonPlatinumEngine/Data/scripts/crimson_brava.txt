@@ -1,0 +1,58 @@
+# The Brava Arena in the Crimson Mirelands, Hisui (plan 23 · Z20). The lines are our own, on Legends: Arceus's beat of
+# the frenzied Noble as it is publicly described (docs/mechanics/rulings.md, "The Nobles"): no script of the original is
+# read. The professor gives word of the Noble at the Fieldlands Camp once Kleavor is calmed and the Survey Corps' rank is
+# 3 (FLAG_HISUI_LILLIGANT_WORD, obsidian_base_camp.txt); the warden then lets the player try to calm it. The fight is the
+# field's own (Overworld/NobleFight.cs, begun by `noble`), its body standing as the Hisuian form, and its end runs Calmed
+# or DrivenBack here, which the engine starts. FLAG_HISUI_LILLIGANT_CALMED hides Lilligant for good (its hiddenBy).
+#
+# The people: lilligant (until calmed) and warden, always.
+
+
+# The Noble itself, in its frenzy
+script Lilligant
+  cry own
+  say "Lilligant spins on the tips of its leaves, faster and faster. Its eyes burn with a golden light!"
+  end
+
+
+# The warden: turns away whoever the Survey Corps hasn't sent, and lets the player try once the professor has given word
+script Warden
+  speaker "Warden Mareth"
+  if flag FLAG_HISUI_LILLIGANT_CALMED goto After
+  if not flag FLAG_HISUI_LILLIGANT_WORD goto Away
+  say "Lady Lilligant has danced without rest since the light split the sky. Its kicks would fell a tree."
+  ask "Laventon tells me you calmed Lord Kleavor. Will you try to calm our Lady too?"
+  if no goto NotYet
+  say "Then take these balms, made from the flowers it loves. Throw them at it with {key:letsgo}, and leap clear when it lunges!"
+  say "When it reels, send out a Pokémon to battle it, and its frenzy will ebb all the faster."
+  noble "Lilligant-Hisui"
+  end
+label NotYet
+  say "Of course. Rest, and come back when you're ready."
+  end
+label Away
+  say "Keep back! Lady Lilligant dances in a frenzy, and nobody comes near without the Survey Corps' word."
+  end
+label After
+  say "Lady Lilligant dances gently now, the way it did when I was a child. Thank you."
+  end
+
+
+# Calmed: the fight's end, started by the engine
+script Calmed
+  cry "Lilligant"
+  say "The golden light fades from Lilligant's eyes. It slows, sways, and curtsies low."
+  speaker "Warden Mareth"
+  say "It's calm... our Lady is herself again! The whole marsh can breathe."
+  say "It left this stone among its petals. A stone like this brings a Petilil into bloom, the Mirelands way. Take it."
+  give "Sun Stone"
+  setflag FLAG_HISUI_LILLIGANT_CALMED
+  objective hisuiCoastlandsWord
+  end
+
+
+# Driven back, or out of balms: the fight's end, started by the engine
+script DrivenBack
+  speaker "Warden Mareth"
+  say "That was too close! Catch your breath, and come back to me when you want to try again."
+  end

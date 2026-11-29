@@ -18,7 +18,10 @@
     { "name": "ObsidianFieldlands", "matrix": 1, "trees": "Pine" },
     // The Crimson Mirelands (plan 23 · Z18, second part), matrix 2, reached by the gate's guards and the camps' wardens:
     // the Mirelands Camp in its south, the marsh all round it
-    { "name": "CrimsonMirelands", "matrix": 2, "trees": "Pine" }
+    { "name": "CrimsonMirelands", "matrix": 2, "trees": "Pine" },
+    // The Cobalt Coastlands (plan 23 · Z20), matrix 3, reached by the gate's guards and the camps' wardens once the
+    // professor has told of them: the Coastlands Camp in its south, the beach and the sea along its east side, Firespit Island
+    { "name": "CobaltCoastlands", "matrix": 3, "trees": "Pine" }
   ],
   "areas": [
     "jubilife_village",
@@ -28,6 +31,11 @@
     "crimson_mirelands",
     "crimson_base_camp",
     // The Grandtree Arena (plan 23 · Z19), the Noble Kleavor's clearing in the Fieldlands
-    "obsidian_grandtree"
+    "obsidian_grandtree",
+    // Plan 23 · Z20: the Noble Lilligant's clearing in the Mirelands, and the Cobalt Coastlands with their camp and Firespit Island
+    "crimson_brava",
+    "cobalt_coastlands",
+    "cobalt_base_camp",
+    "cobalt_firespit"
   ]
 }

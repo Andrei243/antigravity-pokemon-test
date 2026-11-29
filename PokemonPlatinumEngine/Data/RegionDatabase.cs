@@ -1298,6 +1298,8 @@ public static class RegionDatabase
                 "ObsidianFieldlands",
                 // Plan 23 · Z18, second part: the Crimson Mirelands, a matrix of its own
                 "CrimsonMirelands",
+                // Plan 23 · Z20: the Cobalt Coastlands, a matrix of its own
+                "CobaltCoastlands",
             }
         },
         new()
