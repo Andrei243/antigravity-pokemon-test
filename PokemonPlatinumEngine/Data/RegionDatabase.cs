@@ -1376,10 +1376,10 @@ public static class RegionDatabase
         // From Galar by air (plan 33 · GL7): the airline's attendant in the airfield's lounge by Wyndon's station, shown by
         // GalarHallOfFame; the plane lands in Paldea since plan 34 · PD1 gave it maps
         new() { From = Galar, To = Paldea, Transport = Transport.Plane, Vessel = "plane", DepartureMap = "Wyndon_Airfield" },
-        // From Paldea by sea (plan 46 · CP18): the ship's attendant in Porto Marinada's Pokémon Center, the port town of
-        // Paldea's west, once Paldea's Hall of Fame is entered (the room's own person, shown by PaldeaHallOfFame); the
+        // From Paldea by sea (plan 46 · CP18): the ship's sailor in Los Platos's Pokémon Center, Paldea's harbour where a
+        // return lands, once Paldea's Hall of Fame is entered (the room's own person, shown by PaldeaHallOfFame); the
         // chapters land it on Pescărușa's quay, CP19's, so until that stands it lands inside the player's house
-        new() { From = Paldea, To = Carpathia, Transport = Transport.Boat, Vessel = "ship", DepartureMap = "PortoMarinada_PokemonCenter" },
+        new() { From = Paldea, To = Carpathia, Transport = Transport.Boat, Vessel = "ship", DepartureMap = "LosPlatos_PokemonCenter" },
         // The branches (plan 23 · Z17, decision 3): Hisui off Sinnoh, through the light at the heart of the ancient painting
         // in Celestic Town's ruins once Sinnoh's Hall of Fame is entered (celestic_town_cave.txt's Painting, `travel to`),
         // and back by the stone on Prelude Beach (prelude_beach.txt's Stone). No attendant: the scene is the way

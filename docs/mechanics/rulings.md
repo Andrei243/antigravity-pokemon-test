@@ -13846,13 +13846,14 @@ the Grandtree Arena (`obsidian_grandtree`, the Fieldlands' north-west clearing, 
   starter and no Pokédex, and no Poké Balls, so Route 1's Pokémon are fought, not caught, until P5 is built.
 - **The pony is a flag until CP21.** The chapters make the Hucul pony the region's first traversal grant (plan 34 ·
   PD2's `MovementGrants`), and plan 46 puts the pony's figure and gaits in CP21; the mount's rules today
-  (`MountRules`, `GameEngine.Mount.cs`) are Paldea's legendary's, its variable and its figure. So P4 lends the pony by
+  (`MountRules`, `GameEngine.Mount.cs`) are Paldea's legendary's, its variable and its figure. So P4 lends the pony,
+  Fulger, the rival's family's Hutulmare (the line the chapters make the mount), standing by the stable, by
   `FLAG_CARPATHIA_PONY_LENT` alone, and the region's file offers no mode; CP21 turns the flag into the mount.
 - **The rival is the hero the player isn't**, as Hoenn's: `rivals` `{ boy: Ilinca, girl: Radu }`, drawn from the look
   `Rival:ilinca:radu` in rooms and, since this sitting, in an open map too (`GameEngine.OpenLookOf` reads the rival's
   look through `PlayerIdentity.CharacterFor` and never keeps it from one game to the next).
-- **A Champion crossing from Paldea**: the ship (`Transport.Boat`) leaves from a sailor in Porto Marinada's Pokémon
-  Center, Paldea's port of the west, shown by `PaldeaHallOfFame`. The chapters land it on Pescărușa's quay with Doina
+- **A Champion crossing from Paldea**: the ship (`Transport.Boat`) leaves from a sailor in Los Platos's Pokémon
+  Center, Paldea's harbour (where a return to Paldea lands, so the harbour's tests hold it beside it), shown by `PaldeaHallOfFame`. The chapters land it on Pescărușa's quay with Doina
   bringing the Champion by pony to the village; that quay is CP19's, so until it stands **the landing and a return are
   inside the player's house's door** (`VatraNucului_PlayersHouse_1F` 6, 10), and Mom's evening line knows a Champion.
 - **The sample pack's Tidemark moves after Carpathia**, now the last region with maps: its ferryman stands in Vatra

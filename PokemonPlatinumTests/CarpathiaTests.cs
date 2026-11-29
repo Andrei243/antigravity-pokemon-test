@@ -59,8 +59,8 @@ public class CarpathiaTests
             Assert.NotNull(Rooms.Value(name));
             Assert.False(OpenRegions.IsOpenMap(name));
         }
-        // Carpathia stands right after Paldea in the chain, the last of it; the ship from Paldea leaves Porto Marinada's
-        // Pokémon Center once Paldea's Hall of Fame is entered, from its sailor
+        // Carpathia stands right after Paldea in the chain, the last of it; the ship from Paldea leaves Los Platos's
+        // Pokémon Center, Paldea's harbour, once Paldea's Hall of Fame is entered, from its sailor
         var ids = RegionDatabase.All.Where(r => !r.Side).Select(r => r.Id).ToList();
         Assert.Equal(ids.IndexOf(RegionDatabase.Paldea) + 1, ids.IndexOf(RegionDatabase.Carpathia));
         Assert.Null(RegionDatabase.LinkFrom(RegionDatabase.Carpathia));

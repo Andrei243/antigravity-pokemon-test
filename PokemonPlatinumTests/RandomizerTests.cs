@@ -153,7 +153,9 @@ public class RandomizerTests
         var pre = Pre();
         string RootOf(string s) { while (pre.TryGetValue(s, out var p)) s = p; return s; }
         foreach (int seed in new[] { 0, 7, Seed, 424242424 })
-            foreach (var region in RegionDatabase.All.Where(r => r.Starters.Count == 3))
+            // (Carpathia's three are of its own Pokédex, outside the randomiser's pool of the games' 1,025: plan 46 owes a
+            // Carpathian pool)
+            foreach (var region in RegionDatabase.All.Where(r => r.Starters.Count == 3 && r.Id != RegionDatabase.Carpathia))
             {
                 var three = Of(seed).Starters(region.Starters);
                 Assert.Equal(3, three.Distinct().Count());

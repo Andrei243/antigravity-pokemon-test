@@ -170,7 +170,7 @@ public class LevelThreeHundredTests
     public void TheRegionsBeforeCarpathiaKeepTheTopTheyHad()
     {
         // Every region's mapping ends at or under 260, so it holds there, as it did when 260 was the cap
-        foreach (var region in RegionDatabase.All)
+        foreach (var region in RegionDatabase.All.Where(r => r.Id != RegionDatabase.Carpathia))
             if (region.Levels is { } levels)
             {
                 Assert.True(levels.Points[^1].To <= Ruleset.FormerHighestLevel, region.Id);
@@ -178,6 +178,10 @@ public class LevelThreeHundredTests
                 Assert.True(levels.Map(500) <= Ruleset.FormerHighestLevel, region.Id);
                 Assert.Equal(Ruleset.FormerHighestLevel, LevelCaps.TopOf(region.Id));
             }
+        // Carpathia's own (plan 46 · CP18) climbs past it, to the cap of 300
+        var carpathia = RegionDatabase.Get(RegionDatabase.Carpathia)!.Levels!;
+        Assert.Equal(Ruleset.HighestLevel, carpathia.Top);
+        Assert.True(carpathia.Points[^1].To > Ruleset.FormerHighestLevel);
 
         // A mapping that climbs past 260 (Carpathia's, written in a later session) reaches 300 and no further
         var climbing = LevelMapping.From(new List<int[]> { new[] { 2, 262 }, new[] { 60, 286 }, new[] { 70, 296 } })!;

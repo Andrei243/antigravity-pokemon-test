@@ -4,7 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
-- Carpathia, a region of our own after Romania's mountains, plains and river, has its first town: Vatra Nucului, a village on the Red River's terrace. Begin a new game there (`--region Carpathia`) and the evening of tales at Bunica Floarea's house opens the story: Professor Lupescu's painted chest with Lynkit, Salamint and Pelicub, a battle with your rival under the walnut tree, and a pony lent at the hill farm the next morning. Route 1 runs north from the village as far as the narrows for now. A Champion of Paldea can sail there from Porto Marinada's Pokémon Center.
+- Carpathia, a region of our own after Romania's mountains, plains and river, has its first town: Vatra Nucului, a village on the Red River's terrace. Begin a new game there (`--region Carpathia`) and the evening of tales at Bunica Floarea's house opens the story: Professor Lupescu's painted chest with Lynkit, Salamint and Pelicub, a battle with your rival under the walnut tree, and a pony lent at the hill farm the next morning. Route 1 runs north from the village as far as the narrows for now. A Champion of Paldea can sail there: ask the sailor in Los Platos's Pokémon Center.
 
 - The pinball table ends on a card with your score, the coins you won and a new best; the Uriași', Spiriduș' and Solomonar's tales show more clearly over the battlefield; caps' peaks sit on the cap; and the reserve's arranging plan tells Pebbles from Puddle.
 

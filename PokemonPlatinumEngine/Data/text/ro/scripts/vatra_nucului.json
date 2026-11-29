@@ -116,18 +116,18 @@
     },
     {
       "en": [
-        "So you're the one who fought under the walnut tree! Good. Then you'll want this lad here: Fulger, our Hucul pony."
+        "So you're the one who fought under the walnut tree! Good. Then you'll want this lad here: Fulger, our Hutulmare."
       ],
       "text": [
-        "Deci tu te-ai luptat aseară sub nuc! Bun. Atunci îți trebuie flăcăul ăsta: Fulger, poneiul nostru huțul."
+        "Deci tu te-ai luptat aseară sub nuc! Bun. Atunci îți trebuie flăcăul ăsta: Fulger, Hutulmare-ul nostru."
       ]
     },
     {
       "en": [
-        "He's small, but he'll carry you over plains and passes, and he knows the way to the gorge better than I do."
+        "A Hucul pony is small, but he'll carry you over plains and passes, and he knows the way to the gorge better than I do."
       ],
       "text": [
-        "E mic, dar te duce peste câmpii și peste pasuri, și știe drumul spre strungă mai bine ca mine."
+        "Un ponei huțul e mic, dar te duce peste câmpii și peste pasuri, și știe drumul spre strungă mai bine ca mine."
       ]
     },
     {
@@ -140,10 +140,10 @@
     },
     {
       "en": [
-        "{player} was lent the Hucul pony Fulger and his saddle!"
+        "{player} was lent Fulger the Hutulmare and his saddle!"
       ],
       "text": [
-        "{player} a primit cu împrumut poneiul huțul Fulger și șaua lui!"
+        "{player} a primit cu împrumut pe Fulger, Hutulmare-ul, și șaua lui!"
       ]
     },
     {
@@ -164,10 +164,10 @@
     },
     {
       "en": [
-        "Fulger likes you! He bit me twice when I was your age. I'm going ahead to the gorge. See you on the road!"
+        "Fulger likes you! He bit me twice when I was your age. I'm off to help with the flock in the narrows. See you on the road!"
       ],
       "text": [
-        "Fulger te place! Pe mine m-a mușcat de două ori când aveam vârsta ta. Eu o iau înainte spre strungă. Ne vedem pe drum!"
+        "Fulger te place! Pe mine m-a mușcat de două ori când aveam vârsta ta. Eu mă duc să ajut la turma din strâmtoare. Ne vedem pe drum!"
       ]
     }
   ],
@@ -204,6 +204,24 @@
       ],
       "text": [
         "Ciobipup scoate un lătrat scurt și ascuțit și se întoarce la păzit oile."
+      ]
+    }
+  ],
+  "Fulger": [
+    {
+      "en": [
+        "Fulger flicks an ear at {player} and goes back to the hay."
+      ],
+      "text": [
+        "Fulger mișcă din ureche spre {player} și se întoarce la fân."
+      ]
+    },
+    {
+      "en": [
+        "Fulger snorts and nudges {player}'s shoulder. He seems ready for the road."
+      ],
+      "text": [
+        "Fulger pufnește și împinge ușor cu botul umărul lui {player}. Pare gata de drum."
       ]
     }
   ],

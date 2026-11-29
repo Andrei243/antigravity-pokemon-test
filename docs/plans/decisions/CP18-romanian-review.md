@@ -16,7 +16,8 @@ Names and words the English lines and the files use as they are, in every langua
 | Bunica Floarea | the elder's name, her house's name | grandmother Floarea (the chapters' working name) | Sure |
 | Badea Ion | the neighbour, his house's name | *badea*, the old country word for an elder man, with Ion | Check |
 | Sânziene | Bunica's tale, a spinner's line | the midsummer fairies | Sure |
-| Fulger | the rival's family's Hucul pony | *fulger*, lightning | Check |
+| Fulger | the rival's family's Hutulmare, a Hucul pony | *fulger*, lightning | Check |
+| Hutulmare-ul | the species' name with the Romanian article, in P4's lines | as Romanian writes an article after a foreign name | Check (or *Hutulmarele*) |
 | huțul | the pony's breed in Romanian (*Hucul* in English) | the Carpathian Hucul horse | Check the spelling (*huțul* or *huțan*) |
 | Little Mihai, Micul Mihai | a child at the șezătoare | a given name | Sure |
 | Radu, Ilinca | the rival (approved names) | given names | Sure |
@@ -77,12 +78,8 @@ with either, the line was put another way (Mom's *puiule*, the rival's "o să c�
 | The tales went on long into the night, until the spindles stopped and the last candle was blown out. | Poveștile au ținut până târziu în noapte, până s-au oprit fusele și s-a stins ultima lumânare. |
 | The next morning... | A doua zi dimineață... |
 | Shepherd | Cioban |
-| So you're the one who fought under the walnut tree! Good. Then you'll want this lad here: Fulger, our Hucul pony. | Deci tu te-ai luptat aseară sub nuc! Bun. Atunci îți trebuie flăcăul ăsta: Fulger, poneiul nostru huțul. |
-| He's small, but he'll carry you over plains and passes, and he knows the way to the gorge better than I do. | E mic, dar te duce peste câmpii și peste pasuri, și știe drumul spre strungă mai bine ca mine. |
 | Here's the saddle. Sit straight, hold on with your knees, and never argue with him at a gate. That's the lesson. | Uite șaua. Stai drept, ține-te cu genunchii și nu te certa niciodată cu el la o poartă. Asta-i toată lecția. |
-| {player} was lent the Hucul pony Fulger and his saddle! | {player} a primit cu împrumut poneiul huțul Fulger și șaua lui! |
 | In the fold, Ciobipup dart round the sheep, nipping at their heels until every one of them is in. | În țarc, Ciobipup se învârt în jurul oilor și le ciupesc de călcâie până le adună pe toate înăuntru. |
-| Fulger likes you! He bit me twice when I was your age. I'm going ahead to the gorge. See you on the road! | Fulger te place! Pe mine m-a mușcat de două ori când aveam vârsta ta. Eu o iau înainte spre strungă. Ne vedem pe drum! |
 | Good evening! The whole village is at Bunica Floarea's tonight. Off you go, or you'll miss the tales. | Bună seara! Tot satul e la Bunica Floarea în seara asta. Fugi, că pierzi poveștile. |
 | Fulger's waiting by the gate whenever you are. Mind you bring him back fed. | Fulger te așteaptă la poartă oricând ești gata. Să mi-l aduci înapoi sătul, ai grijă. |
 | Ciobipup gives a short, sharp bark and goes back to watching the sheep. | Ciobipup scoate un lătrat scurt și ascuțit și se întoarce la păzit oile. |
@@ -153,7 +150,13 @@ with either, the line was put another way (Mom's *puiule*, the rival's "o să c�
 | It's your wardrobe. A woven vest for the evening hangs on the door. | E dulapul tău. Pe ușă atârnă o vestă țesută, pentru seara asta. |
 | An icon painted on glass, of a saint and a bright-eyed Pokémon nobody can name. | O icoană pe sticlă, cu un sfânt și un Pokémon cu ochi vioi pe care nu-l știe nimeni pe nume. |
 | Sailor | Marinar |
-| The ship from the harbour here sails east to Carpathia, a country of mountains and a great river. Climb aboard when you're ready. | Vaporul din portul ăsta pleacă spre est, în Carpatia, o țară de munți și cu un râu mare. Urcă la bord când ești gata. |
+| So you're the one who fought under the walnut tree! Good. Then you'll want this lad here: Fulger, our Hutulmare. | Deci tu te-ai luptat aseară sub nuc! Bun. Atunci îți trebuie flăcăul ăsta: Fulger, Hutulmare-ul nostru. |
+| A Hucul pony is small, but he'll carry you over plains and passes, and he knows the way to the gorge better than I do. | Un ponei huțul e mic, dar te duce peste câmpii și peste pasuri, și știe drumul spre strungă mai bine ca mine. |
+| {player} was lent Fulger the Hutulmare and his saddle! | {player} a primit cu împrumut pe Fulger, Hutulmare-ul, și șaua lui! |
+| Fulger likes you! He bit me twice when I was your age. I'm off to help with the flock in the narrows. See you on the road! | Fulger te place! Pe mine m-a mușcat de două ori când aveam vârsta ta. Eu mă duc să ajut la turma din strâmtoare. Ne vedem pe drum! |
+| Fulger flicks an ear at {player} and goes back to the hay. | Fulger mișcă din ureche spre {player} și se întoarce la fân. |
+| Fulger snorts and nudges {player}'s shoulder. He seems ready for the road. | Fulger pufnește și împinge ușor cu botul umărul lui {player}. Pare gata de drum. |
+| Bound for Carpathia? The ship sails from the coast tonight, east over the sea to a country of mountains and a great river. I'll see you aboard. | Mergi în Carpatia? Vaporul pleacă diseară de pe coastă, spre est, peste mare, într-o țară de munți și cu un râu mare. Te duc eu la bord. |
 
 ## Not translated yet
 

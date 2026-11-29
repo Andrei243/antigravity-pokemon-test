@@ -61,15 +61,15 @@ script ThePony
   scene "The pony at the hill farm"
   faceto player shepherd
   speaker "Shepherd"
-  say "So you're the one who fought under the walnut tree! Good. Then you'll want this lad here: Fulger, our Hucul pony."
-  say "He's small, but he'll carry you over plains and passes, and he knows the way to the gorge better than I do."
+  say "So you're the one who fought under the walnut tree! Good. Then you'll want this lad here: Fulger, our Hutulmare."
+  say "A Hucul pony is small, but he'll carry you over plains and passes, and he knows the way to the gorge better than I do."
   say "Here's the saddle. Sit straight, hold on with your knees, and never argue with him at a gate. That's the lesson."
   setflag FLAG_CARPATHIA_PONY_LENT
-  text "{player} was lent the Hucul pony Fulger and his saddle!"
+  text "{player} was lent Fulger the Hutulmare and his saddle!"
   fanfare keyitem
   text "In the fold, Ciobipup dart round the sheep, nipping at their heels until every one of them is in."
   speaker "{rival}"
-  say "Fulger likes you! He bit me twice when I was your age. I'm going ahead to the gorge. See you on the road!"
+  say "Fulger likes you! He bit me twice when I was your age. I'm off to help with the flock in the narrows. See you on the road!"
   setflag FLAG_CARPATHIA_HIDE_RIVAL_FARM
   setvar VAR_CARPATHIA_STORY 5
   objective carpathiaGorge
@@ -92,6 +92,17 @@ label After
 script Ciobipup
   cry own
   text "Ciobipup gives a short, sharp bark and goes back to watching the sheep."
+  end
+
+
+# The rival's family's Hutulmare, the pony lent at P4, by the stable
+script Fulger
+  cry own
+  if var VAR_CARPATHIA_STORY >= 5 goto Lent
+  text "Fulger flicks an ear at {player} and goes back to the hay."
+  end
+label Lent
+  text "Fulger snorts and nudges {player}'s shoulder. He seems ready for the road."
   end
 
 

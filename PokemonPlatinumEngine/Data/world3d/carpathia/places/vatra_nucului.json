@@ -96,7 +96,7 @@
       "lines": ["Under the walnut tree, where my grandfather won his first battle. Ready?"],
       "hiddenBy": "FLAG_CARPATHIA_HIDE_RIVAL_WALNUT"
     },
-    // The hill farm: the rival's father in the yard, the rival from the evening of the battle until the pony is lent, and
+    // The hill farm: Fulger, the family's Hutulmare, by the stable; the rival's father in the yard, the rival from the evening of the battle until the pony is lent, and
     // the shepherd's dogs at the sheepfold
     {
       "name": "shepherd", "at": [-424, 9.5, 563], "yaw": 270, "look": "shepherd", "displayName": "Shepherd",
@@ -108,6 +108,7 @@
       "hiddenBy": "FLAG_CARPATHIA_HIDE_RIVAL_FARM"
     },
     { "name": "ciobipup_yard", "at": [-446, 9.5, 564], "yaw": 90, "species": "Ciobipup", "script": "Ciobipup", "moves": "wander", "radius": 4 },
+    { "name": "fulger", "at": [-424, 9.5, 553], "yaw": 180, "species": "Hutulmare", "displayName": "Fulger", "script": "Fulger" },
     { "name": "ciobipup_fold", "at": [-420, 9.5, 568], "yaw": 270, "species": "Ciobipup", "script": "Ciobipup", "moves": "wander", "radius": 3 },
     // The stork's pole by Bunica Floarea's house, where Barzlet comes back every spring
     { "name": "barzlet_pole", "at": [-305, 4, 581], "yaw": 180, "species": "Barzlet", "script": "Barzlet" },

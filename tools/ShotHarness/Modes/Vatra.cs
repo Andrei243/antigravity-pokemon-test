@@ -21,6 +21,7 @@ partial class Harness
         engine.NewGameRegion = RegionDatabase.Carpathia;
         engine.StartNewGame();
         game.State = GameState.Overworld;
+        game.Dialogue.Close();
         game.SaveSlot = 1;
         game.LocationSign.Hide();
         game.Party.Add(new Pokemon(PokemonDatabase.Get("Lynkit")!, 6));
@@ -64,6 +65,16 @@ partial class Harness
         })
             ShootRoom(shot, room);
 
+        // The square in autumn and in winter (the region has seasons; the harness holds spring elsewhere)
+        foreach (var (season, n) in new[] { (Season.Summer, 46), (Season.Autumn, 44), (Season.Winter, 45) })
+        {
+            engine.Settings.Season = season;
+            engine.ApplySettings(window: false);
+            ShootAt(carpathia, $"cv{n}_square_{season.ToString().ToLowerInvariant()}", "square_south");
+        }
+        engine.Settings.Season = Season.Spring;
+        engine.ApplySettings(window: false);
+
         // The square in the evening of the tales and after dark
         var hour = engine.Settings.TimeOfDay;
         foreach (var (time, word, n) in new[] { (TimeOfDay.Twilight, "evening", 40), (TimeOfDay.Night, "night", 42) })
@@ -84,6 +95,13 @@ partial class Harness
         })
         {
             if (!Wanted(shot)) continue;
+            // A new game for each, so the scene before is not left running
+            engine.StartNewGame();
+            game.State = GameState.Overworld;
+            game.Dialogue.Close();
+            game.LocationSign.Hide();
+            game.Party.Add(new Pokemon(PokemonDatabase.Get("Lynkit")!, 6));
+            Frames(10);
             game.Story.SetVar("VAR_CARPATHIA_STORY", story);
             foreach (string flag in show) game.Story.Unset(flag);
             ShootAt(carpathia, shot + "_before", marker);
@@ -93,6 +111,37 @@ partial class Harness
             Frames(30);
             Shot(shot);
             Console.WriteLine($"  {shot}: from {m.Name}, script running {game.ScriptRunning}, {game.ScriptNow ?? "none"}");
+        }
+
+        // As the girl, whose rival is Radu: the rival under the walnut tree (cv52)
+        if (Wanted("cv52_under_the_walnut_as_the_girl"))
+        {
+            engine.StartNewGame("Ana", PlayerLook.Girl);
+            game.State = GameState.Overworld;
+            game.Dialogue.Close();
+            game.LocationSign.Hide();
+            game.Party.Add(new Pokemon(PokemonDatabase.Get("Pelicub")!, 6));
+            game.Story.SetVar("VAR_CARPATHIA_STORY", 2);
+            game.Story.Unset("FLAG_CARPATHIA_HIDE_RIVAL_WALNUT");
+            game.Story.Unset("FLAG_CARPATHIA_HIDE_DOINA_WALNUT");
+            Frames(10);
+            ShootAt(carpathia, "cv52_under_the_walnut_as_the_girl", "walnut");
+            Console.WriteLine($"  cv52: the rival is {PlayerIdentity.RivalName}");
+        }
+
+        // The introduction in Carpathia: Professor Lupescu's hello, the world and Barzlet out of its ball (cv60 to cv63)
+        if (Wanted("cv6"))
+        {
+            var intro = game.Intro;
+            game.State = GameState.Intro;
+            intro.Open(region: RegionDatabase.Get(RegionDatabase.Carpathia));
+            void Until(IntroPhase phase) { for (int guard = 0; guard < 2000 && intro.Phase != phase; guard++) { if (intro.Talking && intro.LineComplete) intro.PressConfirm(); Frames(1); } }
+            void Line() { for (int guard = 0; guard < 600 && intro.Talking && !intro.LineComplete; guard++) Frames(1); Frames(2); }
+            Until(IntroPhase.Greeting); Frames(40); Line(); Shot("cv60_intro_hello");
+            Until(IntroPhase.World); Line(); Shot("cv61_intro_the_world");
+            Until(IntroPhase.Alongside); Frames(14); Line(); Frames(30); Shot("cv62_intro_barzlet");
+            Until(IntroPhase.ChooseLook); Frames(40); Shot("cv63_intro_boy_or_girl");
+            game.State = GameState.Overworld;
         }
     }
 }
