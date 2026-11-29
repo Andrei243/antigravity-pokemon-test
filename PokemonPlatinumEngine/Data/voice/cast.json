@@ -530,7 +530,20 @@
     },
     "boatman_nae": {
       "note": "first spoken at plaureni.txt(9)",
-      "provisional": true
+      "brief": {
+        "register": "man",
+        "age": "elder",
+        "pitch": "low",
+        "pace": "slow",
+        "manner": "Boatman Nae of the delta's landing: weathered, wry, generous, a fisherman who has seen every flood"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "am_onyx:0.55,bm_george:0.45",
+        "speed": 0.92,
+        "pitch": 0.94,
+        "accent": "en-gb"
+      }
     },
     "brandon": {
       "note": "first spoken at BattlePyramidFloor.txt(87)",
@@ -668,7 +681,20 @@
     },
     "bunica_veta": {
       "note": "first spoken at plaureni.txt(29)",
-      "provisional": true
+      "brief": {
+        "register": "woman",
+        "age": "elder",
+        "pitch": "middle",
+        "pace": "slow",
+        "manner": "Bunica Veta, Pavel's grandmother in Plaureni: a storyteller, gentle and a little ominous about the fairies"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "bf_isabella:0.5,af_heart:0.5",
+        "speed": 0.9,
+        "pitch": 0.95,
+        "accent": "en-gb"
+      }
     },
     "burgh": {
       "note": "first spoken at castelia_city_gym.txt(36)",
@@ -4964,11 +4990,37 @@
     },
     "fisherman_ion": {
       "note": "first spoken at pescarusa.txt(9)",
-      "provisional": true
+      "brief": {
+        "register": "man",
+        "age": "adult",
+        "pitch": "middle",
+        "pace": "even",
+        "manner": "Fisherman Ion at Pescărușa's quay, Toma's cousin: cheerful, teasing, a boatman's patter"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "am_puck:0.5,bm_lewis:0.5",
+        "speed": 1.02,
+        "pitch": 1,
+        "accent": "en-gb"
+      }
     },
     "fisherman_toma": {
       "note": "first spoken at vatra_nucului.txt(121)",
-      "provisional": true
+      "brief": {
+        "register": "man",
+        "age": "adult",
+        "pitch": "low",
+        "pace": "slow",
+        "manner": "Fisherman Toma by Vatra Nucului's river: plain-spoken, fond of the river, a little superstitious"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "am_eric:0.6,bm_daniel:0.4",
+        "speed": 0.96,
+        "pitch": 0.96,
+        "accent": "en-gb"
+      }
     },
     "fishing_guru": {
       "note": "first spoken at route_32_pokecenter_1f.txt(6)",
@@ -5814,7 +5866,20 @@
     },
     "keeper": {
       "note": "first spoken at Pescarusa_Casino.txt(62)",
-      "provisional": true
+      "brief": {
+        "register": "woman",
+        "age": "elder",
+        "pitch": "middle",
+        "pace": "even",
+        "manner": "the old casino's keeper on the promenade: house-proud, indignant about the mirrors, fond of the sprite"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "bf_emma:0.5,af_river:0.5",
+        "speed": 0.95,
+        "pitch": 0.97,
+        "accent": "en-gb"
+      }
     },
     "keira": {
       "note": "first spoken at ContestHallLobby.txt(19)",
@@ -10697,7 +10762,7 @@
         "register": "woman",
         "age": "adult",
         "pitch": "middle",
-        "pace": "measured",
+        "pace": "even",
         "manner": "Sabina Oglindaru, Team Zenith's executive of the false dawn: silky, admiring of her own mirrors, polite in a way that is a threat"
       },
       "design": {
