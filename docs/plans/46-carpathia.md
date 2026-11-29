@@ -319,7 +319,7 @@ Three tracks. **Species and type** (CP1 to CP10) may start beside the waves now 
 - [x] CP15 The cap to 300 (2026-11-12; see "CP15 as built", above)
 - [x] CP16 Seasons in the open world (2026-11-28: the open renderer's seasons, the baker's and the reader's season covers, the zones' rows by season, shown on a lab world of its own; see "CP16 as built", at the end)
 - [x] CP17 Carpathian architecture (2026-11-28: the style guide's rows, the seven towns in the kit, the castle on a crag over a carve, shown on a lab world of its own; see "CP17 as built", at the end)
-- [ ] CP18 Carpathia's file and the first town (the sketch, the names and the first town proposed 2026-11-28 in [CP18-map-and-first-town.md](decisions/CP18-map-and-first-town.md), approved by the user on 2026-11-28: decision 16; the first sitting built 2026-11-29, the region's file, the chain, the home village Vatra Nucului and the prologue's P1 to P4, for the user's judgement of the village; Ochișoara, the observatory and P5 to P7 left: see "CP18 as built, its first sitting", at the end)
+- [ ] CP18 Carpathia's file and the first town (the sketch, the names and the first town proposed 2026-11-28 in [CP18-map-and-first-town.md](decisions/CP18-map-and-first-town.md), approved by the user on 2026-11-28: decision 16; the first sitting built 2026-11-29, the region's file, the chain, the home village Vatra Nucului and the prologue's P1 to P4, for the user's judgement of the village, which the user approved on 2026-11-29; Ochișoara, the observatory and P5 to P7 left: see "CP18 as built, its first sitting", at the end)
 - [ ] CP19 The coast and the delta
 - [ ] CP20 The plateau's towns
 - [ ] CP21 The ridge and its road
