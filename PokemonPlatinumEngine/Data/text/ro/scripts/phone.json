@@ -3494,5 +3494,129 @@
         "Opt Insigne! Atunci a venit vremea. Hai să le dăm tuturor un meci despre care să vorbească ani de zile!"
       ]
     }
+  ],
+  "CarpathiaMom": [
+    {
+      "en": [
+        "Mom"
+      ],
+      "text": [
+        "Mama"
+      ]
+    },
+    {
+      "en": [
+        "Hello, love! Bunica Floarea asked after you. She says the walnut tree's never had so many visitors."
+      ],
+      "text": [
+        "Alo, puiule! Bunica Floarea a întrebat de tine. Zice că nucul n-a avut niciodată atâția musafiri."
+      ]
+    },
+    {
+      "en": [
+        "Eat something hot and come home when your feet hurt. The door's never locked."
+      ],
+      "text": [
+        "Mănâncă ceva cald și vino acasă când te dor picioarele. Ușa nu e niciodată încuiată."
+      ]
+    }
+  ],
+  "CarpathiaDoina": [
+    {
+      "en": [
+        "Professor Lupescu"
+      ],
+      "text": [
+        "Profesoara Lupescu"
+      ]
+    },
+    {
+      "en": [
+        "{player}! Heard any good tales? Write down who told it and where. The where matters more than you'd think."
+      ],
+      "text": [
+        "{player}! Ai auzit povești bune? Scrie cine ți le-a spus și unde. Locul contează mai mult decât crezi."
+      ]
+    },
+    {
+      "en": [
+        "A Badge already! Every leader in this country keeps a tale. Ask them for it. The worst they can say is no."
+      ],
+      "text": [
+        "Deja o Insignă! Fiecare lider din țara asta păstrează o poveste. Cere-i-o. Cel mult îți spune nu."
+      ]
+    }
+  ],
+  "CarpathiaMara": [
+    {
+      "en": [
+        "Mara"
+      ],
+      "text": [
+        "Mara"
+      ]
+    },
+    {
+      "en": [
+        "Hi! I'm sorting the professor's notebooks by village. Then by grandmother. It's taking a while."
+      ],
+      "text": [
+        "Bună! Sortez caietele profesoarei pe sate. Apoi pe bunici. Durează ceva."
+      ]
+    }
+  ],
+  "CarpathiaRival": [
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "I've been practising a new verse for the road. You'll hear it when we battle! Whether you want to or not."
+      ],
+      "text": [
+        "Exersez un vers nou pentru drum. Îl auzi când ne luptăm! Fie că vrei, fie că nu."
+      ]
+    }
+  ],
+  "CarpathiaIlie": [
+    {
+      "en": [
+        "Professor Sorescu"
+      ],
+      "text": [
+        "Profesorul Sorescu"
+      ]
+    },
+    {
+      "en": [
+        "Sorescu. The sun came up at six fourteen today. Not six fifteen. I thought you'd want to know. Goodbye."
+      ],
+      "text": [
+        "Sorescu. Azi soarele a răsărit la șase și paisprezece. Nu la șase și cincisprezece. Am zis că vrei să știi. La revedere."
+      ]
+    }
+  ],
+  "CarpathiaCostel": [
+    {
+      "en": [
+        "Costel"
+      ],
+      "text": [
+        "Costel"
+      ]
+    },
+    {
+      "en": [
+        "The professor asked me to ring and ask if you're eating properly. He'll deny it. Are you?"
+      ],
+      "text": [
+        "Profesorul mi-a zis să sun să întreb dacă mănânci cum trebuie. O să nege. Mănânci?"
+      ]
+    }
   ]
 }

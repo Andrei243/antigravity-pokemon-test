@@ -8,6 +8,9 @@
   // the open map described in Data/world3d/carpathia and baked by tools/OpenWorldBake, its rooms grid maps behind their
   // doors. It has no grid overworld, so it names no "map"
   "field": "open",
+  // The travel phone works here (plan 43 · LF6; the chapters' engine need 7): Doina gives it with the Pokédex in her lab
+  // (the prologue's P5), with her own, Mara's, Mom's and the rival's numbers; Costel's map adds Ilie's and his (P7)
+  "phone": true,
   // The Carpathian Pokédex of plan 46 · CP1: the region's 249 species, outside the National 1,025
   "dex": "carpathia",
   "nationalUnlock": "HallOfFame",
@@ -58,11 +61,12 @@
       "offYouGo": "Go on down. Bunica Floarea's șezătoare is tonight, and I've brought something in a painted chest!"
     }
   },
-  // The heal places of what is built: the player's house, where Mom heals the team and a white-out goes before any
-  // Pokémon Center (the village has none, as Cabo Poco has none). An open region's spawns name their rooms and their
+  // The heal places of what is built: the player's house, where Mom heals the team (the village has no Pokémon Center,
+  // as Cabo Poco has none), and Ochișoara's Pokémon Center (CP18's second sitting). An open region's spawns name their rooms and their
   // open map
   "spawns": [
-    { "id": 1, "area": "vatra_nucului", "x": 0, "y": 0, "room": "VatraNucului_PlayersHouse_1F", "map": "Carpathia" }
+    { "id": 1, "area": "vatra_nucului", "x": 0, "y": 0, "room": "VatraNucului_PlayersHouse_1F", "map": "Carpathia" },
+    { "id": 2, "area": "ochisoara", "x": 0, "y": 0, "room": "Ochisoara_PokemonCenter", "map": "Carpathia" }
   ],
   // Plan 46's levels (decision 3, the levels section): Carpathia's own 1 to 70, its first route met at 262 for a team that
   // crossed from Paldea (whose Champion stands at 258), the Champion's ace at 68 met at 286 and the post-game's strongest

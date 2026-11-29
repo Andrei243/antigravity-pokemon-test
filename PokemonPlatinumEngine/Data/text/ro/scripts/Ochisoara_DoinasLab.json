@@ -1,0 +1,192 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "Professor Lupescu"
+      ],
+      "text": [
+        "Profesoara Lupescu"
+      ]
+    },
+    {
+      "en": [
+        "{player}! You came up the gorge on your own feet, and the morning's not half gone. Come in, mind the books."
+      ],
+      "text": [
+        "{player}! Ai urcat strunga pe picioarele tale și dimineața nici n-a trecut de jumătate. Intră, ai grijă la cărți."
+      ]
+    },
+    {
+      "en": [
+        "This is my lab. Every shelf is a village, and every notebook a tale somebody's grandmother told me."
+      ],
+      "text": [
+        "Ăsta e laboratorul meu. Fiecare raft e un sat, și fiecare caiet o poveste spusă de bunica cuiva."
+      ]
+    },
+    {
+      "en": [
+        "First, this. A Pokédex. It writes down every Pokémon you meet, as I write down every tale I hear."
+      ],
+      "text": [
+        "Întâi, asta. Un Pokédex. Scrie fiecare Pokémon pe care-l întâlnești, cum scriu eu fiecare poveste pe care o aud."
+      ]
+    },
+    {
+      "en": [
+        "{player} received the Pokédex!"
+      ],
+      "text": [
+        "{player} a primit Pokédexul!"
+      ]
+    },
+    {
+      "en": [
+        "And this one is older. A Book of Tales. My teacher gave it to me, and her teacher to her. Now it's yours."
+      ],
+      "text": [
+        "Și asta e mai veche. O Carte a Poveștilor. Mi-a dat-o învățătoarea mea, și ei învățătoarea ei. Acum e a ta."
+      ]
+    },
+    {
+      "en": [
+        "Here, in our country, a Pokémon remembers the tales told about it. Tell the right one in a battle, and it listens."
+      ],
+      "text": [
+        "La noi, în țara asta, un Pokémon ține minte poveștile spuse despre el. Spune-o pe cea potrivită în luptă și te ascultă."
+      ]
+    },
+    {
+      "en": [
+        "The first tale in the book should be the one Bunica Floarea told you last night. The Sânziene's. Say it with me."
+      ],
+      "text": [
+        "Prima poveste din carte ar trebui să fie cea pe care ți-a spus-o Bunica Floarea aseară. A Sânzienelor. Spune-o cu mine."
+      ]
+    },
+    {
+      "en": [
+        "On midsummer night the fairies walk the fields, and every wound they pass closes. In battle, healing comes twice over."
+      ],
+      "text": [
+        "În noaptea de Sânziene zânele umblă pe câmpuri, și orice rană pe lângă care trec se închide. În luptă, vindecarea vine îndoit."
+      ]
+    },
+    {
+      "en": [
+        "Tell a tale once in a battle, when it matters. A tale told too often is only talk."
+      ],
+      "text": [
+        "Spune o poveste o singură dată în luptă, când contează. O poveste spusă prea des e doar vorbă."
+      ]
+    },
+    {
+      "en": [
+        "One more thing. A phone, so I can ring you when a tale turns up somewhere. Mara put our numbers in it already."
+      ],
+      "text": [
+        "Încă ceva. Un telefon, ca să te sun când apare o poveste pe undeva. Mara ți-a pus deja numerele noastre în el."
+      ]
+    },
+    {
+      "en": [
+        "{player} received the travel phone!"
+      ],
+      "text": [
+        "{player} a primit telefonul de călătorie!"
+      ]
+    },
+    {
+      "en": [
+        "You've a phone already? Then let me put my number in it, and Mara's. We ring when a tale turns up somewhere."
+      ],
+      "text": [
+        "Ai deja telefon? Atunci lasă-mă să-ți pun numărul meu în el, și pe al Marei. Sunăm când apare o poveste pe undeva."
+      ]
+    },
+    {
+      "en": [
+        "Mara! Our new Trainer wants to know how a Pokémon is caught. Show them in the forecourt, would you?"
+      ],
+      "text": [
+        "Mara! Noul nostru Antrenor vrea să știe cum se prinde un Pokémon. Arată-i în curte, te rog?"
+      ]
+    },
+    {
+      "en": [
+        "Mara"
+      ],
+      "text": [
+        "Mara"
+      ]
+    },
+    {
+      "en": [
+        "Me? Now? Right. Yes. I'll fetch my Pupazel. Meet me outside the door, {player}!"
+      ],
+      "text": [
+        "Eu? Acum? Bine. Da. Îmi aduc Pupazelul. Așteaptă-mă afară la ușă, {player}!"
+      ]
+    }
+  ],
+  "Doina": [
+    {
+      "en": [
+        "Professor Lupescu"
+      ],
+      "text": [
+        "Profesoara Lupescu"
+      ]
+    },
+    {
+      "en": [
+        "Mara's waiting for you in the forecourt. Go on, she's been practising that lesson for a week."
+      ],
+      "text": [
+        "Mara te așteaptă în curte. Du-te, exersează lecția aia de o săptămână."
+      ]
+    },
+    {
+      "en": [
+        "My old friend Professor Sorescu keeps the observatory up on the pass, Route 3, past the east gate. Go and see him."
+      ],
+      "text": [
+        "Vechiul meu prieten, profesorul Sorescu, ține observatorul de sus din trecătoare, pe Drumul 3, după poarta de răsărit. Du-te la el."
+      ]
+    },
+    {
+      "en": [
+        "He'll grumble. Don't let him fool you. He has been waiting for someone to show the sun to all winter."
+      ],
+      "text": [
+        "O să bombăne. Nu te lăsa păcălit. Așteaptă toată iarna pe cineva căruia să-i arate soarele."
+      ]
+    },
+    {
+      "en": [
+        "Eight places, eight leaders, and every one with a tale. Bring me what you hear, {player}. I'll write it all down."
+      ],
+      "text": [
+        "Opt locuri, opt lideri, și fiecare cu o poveste. Adu-mi ce auzi, {player}. Scriu tot."
+      ]
+    }
+  ],
+  "Mara": [
+    {
+      "en": [
+        "Mara"
+      ],
+      "text": [
+        "Mara"
+      ]
+    },
+    {
+      "en": [
+        "Did I do it right, the lesson? I practised on the professor's hat stand. It never ran away, though."
+      ],
+      "text": [
+        "Am făcut-o bine, lecția? Am exersat pe cuierul profesoarei. Doar că el n-a fugit niciodată."
+      ]
+    }
+  ]
+}

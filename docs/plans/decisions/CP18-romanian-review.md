@@ -163,3 +163,106 @@ with either, the line was put another way (Mom's *puiule*, the rival's "o să c�
 The open map's people (`Data/world3d/carpathia/places/*.json`: the professor and the rival under the walnut tree, the
 shepherd, the fisherman, the old woman, Little Ana, the farmer, the shepherd at the narrows) speak English in every
 language: no language's files hold an open place's people yet (TextTool's `extract` reads scripts, overlays and rooms).
+
+## The second sitting (2026-11-29): Ochișoara, the observatory and P5 to P7
+
+Lines under `text/ro/scripts/` (`ochisoara`, `Ochisoara_DoinasLab`, `plaiul_soarelui`, `PlaiulSoarelui_Observatory`, `carpathia_route_1`, the end of `phone`), `text/ro/maps/` (the four new rooms) and three objectives in `text/ro/ui.json`.
+
+| Word | Where | Meant | Sure? |
+|---|---|---|---|
+| Plaiul Soarelui | the observatory's pasture, the area's name | approved with the map | Sure of the words |
+| Carte a Poveștilor | the Book of Tales | | Check (the item's own Romanian name, if the data has one, should win) |
+| Trusa de Meșteșug | the Crafting Kit, in Ilie's line | | Check against the item's name in `ro/data.json` |
+| Masca de Urs | the Bear Mask | | Check against the item's name |
+| telefonul de călătorie | the travel phone | as Kalos's and Unova's lines say it | Check |
+| Drumul 3 | Route 3 | numbered routes (question 5) | Check |
+| poarta de răsărit | the east gate | *răsărit* for east, as older Romanian says it | Check (or *poarta de est*) |
+| Ceasornicar | the clockmaker | | Sure |
+
+| English | Romanian |
+|---|---|
+| Go out to the lab's forecourt, where Mara is waiting to show you how a Pokémon is caught. | Ieși în curtea laboratorului, unde Mara te așteaptă să-ți arate cum se prinde un Pokémon. |
+| Take Route 3 out of Ochișoara's east gate and up the hairpins to Professor Sorescu's observatory. | Ia-o pe Drumul 3, pe poarta de răsărit a Ochișoarei, în sus pe serpentine, până la observatorul profesorului Sorescu. |
+| Step outside the observatory, where Costel is waiting with a map. | Ieși din observator, unde Costel te așteaptă cu o hartă. |
+| Go and see the folk at the hill farm first. By the time you're back, the flock will be down and the road's yours. | Du-te întâi pe la cei de la stâna de pe deal. Până te întorci, turma a coborât și drumul e al tău. |
+| Shepherd | Cioban |
+| All down and counted! The road's yours. Up through the Red Gorge and you'll come out on the plateau at Ochișoara. | Toate jos și numărate! Drumul e al tău. Urcă prin Strunga Roșie și ieși pe platou, la Ochișoara. |
+| Mom | Mama |
+| Hello, love! Bunica Floarea asked after you. She says the walnut tree's never had so many visitors. | Alo, puiule! Bunica Floarea a întrebat de tine. Zice că nucul n-a avut niciodată atâția musafiri. |
+| Eat something hot and come home when your feet hurt. The door's never locked. | Mănâncă ceva cald și vino acasă când te dor picioarele. Ușa nu e niciodată încuiată. |
+| Professor Lupescu | Profesoara Lupescu |
+| {player}! Heard any good tales? Write down who told it and where. The where matters more than you'd think. | {player}! Ai auzit povești bune? Scrie cine ți le-a spus și unde. Locul contează mai mult decât crezi. |
+| A Badge already! Every leader in this country keeps a tale. Ask them for it. The worst they can say is no. | Deja o Insignă! Fiecare lider din țara asta păstrează o poveste. Cere-i-o. Cel mult îți spune nu. |
+| Mara | Mara |
+| Hi! I'm sorting the professor's notebooks by village. Then by grandmother. It's taking a while. | Bună! Sortez caietele profesoarei pe sate. Apoi pe bunici. Durează ceva. |
+| {rival} | {rival} |
+| I've been practising a new verse for the road. You'll hear it when we battle! Whether you want to or not. | Exersez un vers nou pentru drum. Îl auzi când ne luptăm! Fie că vrei, fie că nu. |
+| Professor Sorescu | Profesorul Sorescu |
+| Sorescu. The sun came up at six fourteen today. Not six fifteen. I thought you'd want to know. Goodbye. | Sorescu. Azi soarele a răsărit la șase și paisprezece. Nu la șase și cincisprezece. Am zis că vrei să știi. La revedere. |
+| Costel | Costel |
+| The professor asked me to ring and ask if you're eating properly. He'll deny it. Are you? | Profesorul mi-a zis să sun să întreb dacă mănânci cum trebuie. O să nege. Mănânci? |
+| {player}! You came up the gorge on your own feet, and the morning's not half gone. Come in, mind the books. | {player}! Ai urcat strunga pe picioarele tale și dimineața nici n-a trecut de jumătate. Intră, ai grijă la cărți. |
+| This is my lab. Every shelf is a village, and every notebook a tale somebody's grandmother told me. | Ăsta e laboratorul meu. Fiecare raft e un sat, și fiecare caiet o poveste spusă de bunica cuiva. |
+| First, this. A Pokédex. It writes down every Pokémon you meet, as I write down every tale I hear. | Întâi, asta. Un Pokédex. Scrie fiecare Pokémon pe care-l întâlnești, cum scriu eu fiecare poveste pe care o aud. |
+| {player} received the Pokédex! | {player} a primit Pokédexul! |
+| And this one is older. A Book of Tales. My teacher gave it to me, and her teacher to her. Now it's yours. | Și asta e mai veche. O Carte a Poveștilor. Mi-a dat-o învățătoarea mea, și ei învățătoarea ei. Acum e a ta. |
+| Here, in our country, a Pokémon remembers the tales told about it. Tell the right one in a battle, and it listens. | La noi, în țara asta, un Pokémon ține minte poveștile spuse despre el. Spune-o pe cea potrivită în luptă și te ascultă. |
+| The first tale in the book should be the one Bunica Floarea told you last night. The Sânziene's. Say it with me. | Prima poveste din carte ar trebui să fie cea pe care ți-a spus-o Bunica Floarea aseară. A Sânzienelor. Spune-o cu mine. |
+| On midsummer night the fairies walk the fields, and every wound they pass closes. In battle, healing comes twice over. | În noaptea de Sânziene zânele umblă pe câmpuri, și orice rană pe lângă care trec se închide. În luptă, vindecarea vine îndoit. |
+| Tell a tale once in a battle, when it matters. A tale told too often is only talk. | Spune o poveste o singură dată în luptă, când contează. O poveste spusă prea des e doar vorbă. |
+| One more thing. A phone, so I can ring you when a tale turns up somewhere. Mara put our numbers in it already. | Încă ceva. Un telefon, ca să te sun când apare o poveste pe undeva. Mara ți-a pus deja numerele noastre în el. |
+| {player} received the travel phone! | {player} a primit telefonul de călătorie! |
+| You've a phone already? Then let me put my number in it, and Mara's. We ring when a tale turns up somewhere. | Ai deja telefon? Atunci lasă-mă să-ți pun numărul meu în el, și pe al Marei. Sunăm când apare o poveste pe undeva. |
+| Mara! Our new Trainer wants to know how a Pokémon is caught. Show them in the forecourt, would you? | Mara! Noul nostru Antrenor vrea să știe cum se prinde un Pokémon. Arată-i în curte, te rog? |
+| Me? Now? Right. Yes. I'll fetch my Pupazel. Meet me outside the door, {player}! | Eu? Acum? Bine. Da. Îmi aduc Pupazelul. Așteaptă-mă afară la ușă, {player}! |
+| Mara's waiting for you in the forecourt. Go on, she's been practising that lesson for a week. | Mara te așteaptă în curte. Du-te, exersează lecția aia de o săptămână. |
+| My old friend Professor Sorescu keeps the observatory up on the pass, Route 3, past the east gate. Go and see him. | Vechiul meu prieten, profesorul Sorescu, ține observatorul de sus din trecătoare, pe Drumul 3, după poarta de răsărit. Du-te la el. |
+| He'll grumble. Don't let him fool you. He has been waiting for someone to show the sun to all winter. | O să bombăne. Nu te lăsa păcălit. Așteaptă toată iarna pe cineva căruia să-i arate soarele. |
+| Eight places, eight leaders, and every one with a tale. Bring me what you hear, {player}. I'll write it all down. | Opt locuri, opt lideri, și fiecare cu o poveste. Adu-mi ce auzi, {player}. Scriu tot. |
+| Did I do it right, the lesson? I practised on the professor's hat stand. It never ran away, though. | Am făcut-o bine, lecția? Am exersat pe cuierul profesoarei. Doar că el n-a fugit niciodată. |
+| Shut the door, you're letting the weather in. So. You're Doina's new one. She rang. She rings a great deal. | Închide ușa, lași vremea să intre. Deci. Tu ești noul Doinei. A sunat. Sună foarte des. |
+| Come here. Look through this. No, not like that, there's a filter on it, I'm not a monster. There. | Vino-ncoace. Uită-te prin asta. Nu, nu așa, are filtru, nu sunt un monstru. Așa. |
+| Through the dark glass the sun is a slow orange coin, and at its rim tiny flames curl and drop back. | Prin sticla întunecată soarele e o monedă portocalie și leneșă, iar pe margine flăcări mici se încolăcesc și cad înapoi. |
+| That's the clock the whole country keeps, whether it knows it or not. Seasons, harvests, the hour you wake up. | Ăsta e ceasul după care merge toată țara, că știe sau nu. Anotimpuri, recolte, ora la care te trezești. |
+| The sun does not stand still, and that is its only mercy. Remember I said that. I'll want the credit later. | Soarele nu stă pe loc, și asta e singura lui milă. Ține minte că am zis-o eu. O să vreau meritul mai târziu. |
+| I knew a man in the capital who loved the sun too much. Wanted it to stop and look at him. ...Never mind him. | Am cunoscut un om în capitală care iubea soarele prea mult. Voia să se oprească și să se uite la el. ...Lasă-l. |
+| Doina gives tales. I give something you can hold. A pattern for a mask, the bear's, the old winter dances' oldest. | Doina dă povești. Eu dau ceva ce poți ține în mână. Un tipar de mască, a ursului, cea mai veche din dansurile de iarnă. |
+| {player} learned the pattern for the Bear Mask! | {player} a învățat tiparul Măștii de Urs! |
+| You've no kit to make it with? Costel! Our spare kit, the one with the good needle. | N-ai trusă să o faci? Costel! Trusa noastră de rezervă, aia cu acul bun. |
+| Here! It's a bit full of fluff. That's on purpose, mostly. | Poftim! E cam plină de puf. Intenționat, în mare parte. |
+| {player} received the Crafting Kit! | {player} a primit Trusa de Meșteșug! |
+| And some felt and fur to start it with. Masks want patience more than fur, but fur helps. | Și niște pâslă și blană să începi. Măștile vor mai multă răbdare decât blană, dar blana ajută. |
+| {player} put the felt and fur into the kit. | {player} a pus pâsla și blana în trusă. |
+| Now go round the back and say good morning to the old horse. He eats embers from the stove, the old show-off. | Acum du-te în spate și spune bună dimineața calului bătrân. Mănâncă jar din sobă, fălosul. |
+| Won't eat anything else. I've tried hay. He looked at me as if I'd insulted his grandmother. | Altceva nu mănâncă. Am încercat cu fân. S-a uitat la mine de parcă i-aș fi jignit bunica. |
+| Costel's waiting outside with his map. He's been folding and unfolding it since breakfast. | Costel te așteaptă afară cu harta lui. O împăturește și o desface de la micul-dejun. |
+| Still here? The sun's moved a whole hand since you came in. Go and see the country before it moves again. | Tot aici? Soarele s-a mutat o palmă întreagă de când ai intrat. Du-te să vezi țara până nu se mută iar. |
+| I'm writing down where the sun set yesterday, to the minute. The professor checks. He always checks. | Scriu unde a apus soarele ieri, la minut. Profesorul verifică. Verifică mereu. |
+| Right! The professor's lesson, as she taught it to me. First you find a Pokémon. Look, a Barzlet on the wall. | Gata! Lecția profesoarei, cum m-a învățat pe mine. Întâi găsești un Pokémon. Uite, un Barzlet pe zid. |
+| Then you wear it down a little, so it's tired but not hurt badly. Then you throw. Watch. | Apoi îl obosești puțin, să fie obosit, dar nu rănit rău. Apoi arunci. Fii atent. |
+| Caught! It always looks easy when it works. Here, the professor said to give you these. Five, to start with. | Prins! Pare mereu ușor când iese. Uite, profesoara a zis să-ți dau astea. Cinci, pentru început. |
+| Professor Sorescu's observatory is up on the pass, Route 3, out of the east gate. The professor wants you to go. | Observatorul profesorului Sorescu e sus în trecătoare, pe Drumul 3, pe poarta de răsărit. Profesoara vrea să mergi. |
+| He's gruff. He's also funny, but don't laugh first. And if he shows you the sun, use the filter! | E morocănos. E și amuzant, dar nu râde tu primul. Și dacă-ți arată soarele, folosește filtrul! |
+| Barzlet stands on one leg on the lab's chimney and clatters its beak at the town below. | Barzletul stă într-un picior pe hornul laboratorului și clămpăne din cioc spre orașul de dedesubt. |
+| Wait, wait! The professor said to show you this. Here, hold that corner. The wind wants it more than we do. | Stai, stai! Profesorul a zis să-ți arăt asta. Uite, ține colțul ăsta. Vântul o vrea mai mult decât noi. |
+| Costel unfolds a map of the whole country, pinned at the corners with stones from the pasture. | Costel desface o hartă a întregii țări, prinsă la colțuri cu pietre de pe pășune. |
+| Eight places, and a leader in each of them. The coast, the delta, the high pass, the salt mine, the north... | Opt locuri, și câte un lider în fiecare. Coasta, delta, trecătoarea înaltă, salina, nordul... |
+| You can take them in any order you like. My professor says the sun doesn't mind which way you go round. | Le poți lua în ce ordine vrei. Profesorul meu zice că soarelui nu-i pasă pe unde o iei. |
+| And put my number in your phone. If the professor finds something in the sky, I'm the one who has to ring. | Și pune-mi numărul în telefon. Dacă profesorul găsește ceva pe cer, eu sunt cel care trebuie să sune. |
+| Off you go, then. The plains, the passes, the whole country's open. Come back and tell us what you find! | Hai, du-te. Câmpiile, trecătorile, toată țara e deschisă. Întoarce-te și spune-ne ce găsești! |
+| The old horse under the blanket chews on something that glows. Its mane smoulders like the coals of a stove. | Calul bătrân de sub pătură mestecă ceva ce strălucește. Coama îi mocnește ca jarul dintr-o sobă. |
+| The Clockmaker's House | Casa ceasornicarului |
+| Clockmaker | Ceasornicar |
+| Tick, tock. Every clock in Ochișoara passes through these hands sooner or later. The tower's is the only one I'm not allowed to touch. | Tic, tac. Orice ceas din Ochișoara îmi trece prin mâini mai devreme sau mai târziu. Doar pe cel din turn n-am voie să-l ating. |
+| Clocks on every wall, each a few minutes off the next. Not one of them agrees with the tower. | Ceasuri pe fiecare perete, fiecare cu câteva minute pe lângă celălalt. Niciunul nu e de acord cu turnul. |
+| Professor Lupescu's Lab | Laboratorul profesoarei Lupescu |
+| Researcher | Cercetător |
+| The professor writes every tale down the night she hears it. Some of those notebooks are older than me. | Profesoara scrie fiecare poveste chiar în noaptea în care o aude. Unele caiete sunt mai vechi decât mine. |
+| Ochișoara Pokémon Center | Centrul Pokémon din Ochișoara |
+| Nurse Joy | Asistenta Joy |
+| PC Terminal | Terminal PC |
+| Clerk | Vânzător |
+| Clerk: Welcome! On the plateau the shop counter is in the Pokémon Center too. | Vânzător: Bun venit! Pe platou, tejgheaua magazinului e tot în Centrul Pokémon. |
+| Traveller | Călător |
+| I walked up the Red Gorge this morning. The river's loud, but the path is kind. | Am urcat azi-dimineață prin Strunga Roșie. Râul e gălăgios, dar poteca e blândă. |
+| Plaiul Soarelui Observatory | Observatorul de pe Plaiul Soarelui |

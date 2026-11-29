@@ -1,0 +1,121 @@
+{
+  // Ochișoara (plan 46 · CP18, its second sitting), the walled town on the plateau (the sketch's 2), its painted houses
+  // with eyes in their roofs in the Plateau style of CP17: a ring of stone walls 150 m a side (carve/ochisoara.json)
+  // with the south gate under the clock tower, where Route 2 comes up out of the Red Gorge, and the east gate, where Route
+  // 3 sets off for Plaiul Soarelui; the market square in the middle, Professor Doina Lupescu's lab north of it, the
+  // Pokémon Center west, the clockmaker's east. Outside the south gate the pastures and the spring pond at the gorge's
+  // head. Scripts: Data/scripts/ochisoara.txt (VAR_CARPATHIA_STORY is vatra_nucului.txt's count)
+  "markers": [
+    { "name": "lab_door", "at": [-350, 32, -155], "yaw": 180 },
+    { "name": "ochisoara_center_door", "at": [-397, 32, -111], "yaw": 180 },
+    { "name": "clockmaker_door", "at": [-316, 32, -127], "yaw": 180 },
+    { "name": "ochisoara_square", "at": [-350, 32, -118], "yaw": 0 },
+    { "name": "ochisoara_south_gate", "at": [-350, 32, -40], "yaw": 0 },
+    { "name": "ochisoara_east_gate", "at": [-266, 32, -122], "yaw": 90 },
+    { "name": "lesson_grass", "at": [-350, 32, -150], "yaw": 0 },
+    { "name": "spring_pond", "at": [-330, 32, 60], "yaw": 90 }
+  ],
+  "doors": [
+    {
+      "name": "doinas_lab_door",
+      "box": { "min": [-351, 31, -162], "max": [-349, 34.5, -161] },
+      "room": "Ochisoara_DoinasLab", "at": [7, 10], "facing": "up",
+      "out": "lab_door"
+    },
+    {
+      "name": "ochisoara_center_door",
+      "box": { "min": [-398, 31, -118], "max": [-396, 34.5, -117] },
+      "room": "Ochisoara_PokemonCenter", "at": [8, 12], "facing": "up",
+      "out": "ochisoara_center_door"
+    },
+    {
+      "name": "clockmakers_door",
+      "box": { "min": [-317, 31, -134], "max": [-315, 34.5, -133] },
+      "room": "Ochisoara_Clockmaker", "at": [4, 8], "facing": "up",
+      "out": "clockmaker_door"
+    }
+  ],
+  "triggers": [
+    // P5's second half: out of the lab after the professor's scene, Mara's catching lesson in the forecourt
+    { "name": "the_catching_lesson", "cylinder": { "at": [-350, -152], "radius": 7, "bottom": 29, "top": 37 }, "script": "CatchingLesson", "var": "VAR_CARPATHIA_STORY", "value": 6 }
+  ],
+  "zones": [
+    {
+      "name": "ochisoara_pastures",
+      "polygon": [[-460, -40], [-380, -40], [-380, 30], [-460, 30]],
+      "minY": 28, "maxY": 36,
+      "slots": [
+        { "species": "Iepurel", "minLevel": 5, "maxLevel": 7, "weight": 30 },
+        { "species": "Cocosel", "minLevel": 5, "maxLevel": 7, "weight": 25, "time": "Day" },
+        { "species": "Trillet", "minLevel": 5, "maxLevel": 7, "weight": 25, "time": "Night" },
+        { "species": "Pupazel", "minLevel": 5, "maxLevel": 7, "weight": 25 },
+        { "species": "Buburel", "minLevel": 5, "maxLevel": 7, "weight": 20 }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "ochisoara_east_pastures",
+      "polygon": [[-320, -40], [-230, -40], [-230, 30], [-320, 30]],
+      "minY": 28, "maxY": 36,
+      "slots": [
+        { "species": "Harciog", "minLevel": 5, "maxLevel": 7, "weight": 30 },
+        { "species": "Chirpet", "minLevel": 5, "maxLevel": 7, "weight": 30 },
+        { "species": "Iepurel", "minLevel": 5, "maxLevel": 7, "weight": 25 },
+        { "species": "Barzlet", "minLevel": 5, "maxLevel": 7, "weight": 15, "time": "Day" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "solids": [
+    { "name": "Professor Lupescu's lab", "min": [-364, 31, -178], "max": [-336, 41, -162], "building": { "kind": "lab", "town": "plateau", "storeys": 2 } },
+    { "name": "Ochișoara's Pokémon Center", "min": [-405, 31, -132], "max": [-389, 39, -118], "building": { "kind": "pokemoncenter", "town": "plateau" } },
+    { "name": "the clockmaker's house", "min": [-322, 31, -144], "max": [-310, 40, -134], "building": { "kind": "house", "town": "plateau", "storeys": 2 } },
+    { "name": "the clock tower over the south gate", "min": [-367, 29, -57], "max": [-358, 52, -44], "building": { "kind": "tower", "town": "plateau" } },
+    { "name": "a house by the north wall, west", "min": [-410, 31, -184], "max": [-398, 40, -174], "building": { "kind": "house", "town": "plateau", "storeys": 2 } },
+    { "name": "a house by the north wall", "min": [-392, 31, -186], "max": [-382, 39, -176], "building": { "kind": "house", "town": "plateau" } },
+    { "name": "a house by the north wall, east", "min": [-318, 31, -186], "max": [-306, 40, -176], "building": { "kind": "house", "town": "plateau", "storeys": 2 } },
+    { "name": "a house in the north-east corner", "min": [-298, 31, -182], "max": [-286, 39, -172], "building": { "kind": "house", "town": "plateau" } },
+    { "name": "a house east of the square", "min": [-298, 31, -152], "max": [-286, 40, -142], "building": { "kind": "house", "town": "plateau", "storeys": 2 } },
+    { "name": "a house by the south wall, west", "min": [-412, 31, -97], "max": [-400, 40, -87], "building": { "kind": "house", "town": "plateau", "storeys": 2 } },
+    { "name": "a house by the south wall", "min": [-392, 31, -82], "max": [-380, 39, -72], "building": { "kind": "house", "town": "plateau" } },
+    { "name": "a house south-east of the square", "min": [-318, 31, -94], "max": [-306, 40, -84], "building": { "kind": "house", "town": "plateau", "storeys": 2 } },
+    { "name": "a house by the south wall, east", "min": [-298, 31, -80], "max": [-286, 39, -70], "building": { "kind": "house", "town": "plateau" } }
+  ],
+  "people": [
+    // P5's second half: Mara in the lab's forecourt, waiting to show the catching lesson once the professor's scene is
+    // over (shown only between the two)
+    {
+      "name": "mara_forecourt", "at": [-346, 32, -150], "yaw": 270, "look": "mara", "displayName": "Mara",
+      "lines": ["Over here! The professor says I'm to show you how it's done. Come into the light."],
+      "shownBy": "FLAG_CARPATHIA_MARA_FORECOURT"
+    },
+    {
+      "name": "guard_south_gate", "at": [-340, 32, -44], "yaw": 180, "look": "policeman", "displayName": "Gatekeeper",
+      "lines": ["Welcome to Ochișoara! Mind the roofs: the houses watch you back. The professor's lab is north of the square."]
+    },
+    {
+      "name": "market_woman", "at": [-360, 32, -108], "yaw": 90, "look": "shepherdess", "displayName": "Market Woman",
+      "lines": ["Cheese from the high pastures, honey from the gorge! The clock in the tower's been slow for a hundred years, and nobody minds."],
+      "moves": "wander", "radius": 3
+    },
+    {
+      "name": "old_man_square", "at": [-334, 32, -126], "yaw": 270, "look": "old_man", "displayName": "Old Man",
+      "lines": ["See the slits in the roofs? Eyes, the children call them. My grandmother said the town keeps watch over its tales that way."]
+    },
+    {
+      "name": "boy_east_gate", "at": [-282, 32, -116], "yaw": 90, "look": "youngster", "displayName": "Youngster",
+      "lines": ["Route 3 goes up the hairpins to the observatory on the pass. The professor up there shouts at the sun, they say."]
+    },
+    { "name": "barzlet_lab_roof", "at": [-372, 32, -158], "yaw": 180, "species": "Barzlet", "script": "Barzlet" }
+  ],
+  "trees": [
+    { "at": [-372, 60], "kind": "pine" },
+    { "at": [-338, -110], "kind": "round", "size": 1.2, "trunk": true },
+    { "at": [-410, -160], "kind": "round", "size": 0.9 },
+    { "at": [-296, -110], "kind": "round" }
+  ],
+  "groves": [
+    { "name": "the orchard by the west wall", "polygon": [[-420, -168], [-412, -168], [-412, -140], [-420, -140]], "spacing": 6, "fill": 0.7, "pines": 0, "seed": 601 },
+    { "name": "the pines under the plateau's west rim", "polygon": [[-466, -240], [-440, -240], [-440, 30], [-466, 30]], "spacing": 6, "fill": 0.6, "pines": 0.8, "seed": 607 }
+  ]
+}

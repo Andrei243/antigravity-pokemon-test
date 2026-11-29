@@ -788,6 +788,12 @@
     "ilinca": { "skin": "#e0b48e", "hairColor": "#3a2a20", "hair": "Braids", "top": "#f2ece0", "accent": "#c8302a", "bottom": "#2a2630", "shoes": "#4a3024", "eyes": "#4a3a2a", "apron": "#b8302a", "skirt": true, "lashes": true, "blush": true },
     "shepherd": { "skin": "#d8a882", "hairColor": "#3a2a20", "hat": "Beanie", "hatColor": "#2a2224", "hatBand": "#2a2224", "top": "#f2ece0", "accent": "#c8302a", "bottom": "#f2ece0", "shoes": "#4a3024", "vest": "#e2d2b0", "mustache": true, "build": "Adult", "height": 1.08 },
     "shepherdess": { "skin": "#d8a882", "hairColor": "#4a3024", "hair": "Bun", "hat": "Bandana", "hatColor": "#8a2a2a", "hatBand": "#2a2630", "top": "#f2ece0", "accent": "#2a5a8a", "bottom": "#2a2630", "shoes": "#3a2a20", "apron": "#2a5a8a", "skirt": true, "lashes": true, "build": "Adult" },
+    // Plan 46 · CP18, its second sitting: Professor Ilie Sorescu of the observatory on the first pass, gruff and funny,
+    // grey-bearded under a woollen cap, in a long brown coat; Doina's apprentice Mara, a quick young woman with a
+    // ponytail and a satchel of field notes; Ilie's apprentice Costel, lanky, spectacled, in a sheepskin vest
+    "ilie": { "skin": "#e0b494", "hairColor": "#a8a8b0", "hair": "Short", "hat": "Beanie", "hatColor": "#5a3a2a", "hatBand": "#5a3a2a", "top": "#e8e0d0", "accent": "#c8302a", "bottom": "#3a3430", "shoes": "#3a2a20", "eyes": "#4a3a2a", "coat": true, "beard": true, "bushyBrows": true, "build": "Adult", "height": 1.06 },
+    "mara": { "skin": "#e8c4a4", "hairColor": "#6a3a24", "hair": "Ponytail", "top": "#f2ece0", "accent": "#2a6a5a", "bottom": "#3a4a5a", "shoes": "#4a3024", "eyes": "#4a3a2a", "bag": "#8a5a34", "lashes": true, "build": "Adult", "height": 0.98 },
+    "costel": { "skin": "#e0b48e", "hairColor": "#3a2a20", "hair": "Swept", "top": "#e2d6b8", "accent": "#5a6a3a", "bottom": "#3a3430", "shoes": "#3a2a20", "eyes": "#4a3a2a", "glasses": "#2a2a30", "vest": "#d8c8a8", "build": "Adult", "height": 1.08 },
     "carpathia_mom": { "skin": "#e0b894", "hairColor": "#5a3a26", "hair": "Bun", "top": "#f2ece0", "accent": "#2a5a8a", "bottom": "#4a4a6a", "shoes": "#3a302a", "eyes": "#4a3a2a", "apron": "#c8a04a", "skirt": true, "lashes": true, "build": "Adult", "height": 1.0 },
     // The South and East Provinces' three Gym Leaders (plan 34 · PD3), our own looks: Katy, Cortondo's baker, plump and
     // smiling, short ginger hair, a yellow apron over a brown dress; Brassius, Artazon's sculptor, tall, his green hair

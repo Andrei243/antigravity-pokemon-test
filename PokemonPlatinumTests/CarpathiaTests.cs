@@ -28,7 +28,7 @@ public class CarpathiaTests
         return (grid, open);
     });
 
-    private static readonly string[] Areas = { "vatra_nucului", "carpathia_route_1" };
+    private static readonly string[] Areas = { "vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui" };
 
     [Fact]
     public void CarpathiaIsBuiltOnTheOpenWorldAfterPaldeaWithItsFileAStartAndRoomsOfItsOwn()
@@ -130,7 +130,8 @@ public class CarpathiaTests
         Assert.Equal("VatraNucului_PlayersHouse_1F", arrival.Map);
         Assert.Equal("Carpathia", downstairs.GetWarpAt(arrival.X, arrival.Y + 1)?.TargetMap);
         // A white-out goes home: the village has no Pokémon Center, as Cabo Poco has none
-        Assert.Equal(new[] { "VatraNucului_PlayersHouse_1F" }, Region.File!.Spawns.Select(s => s.Room));
+        Assert.Equal(new[] { "VatraNucului_PlayersHouse_1F", "Ochisoara_PokemonCenter" }, Region.File!.Spawns.Select(s => s.Room));
+        Assert.Contains(Rooms.Value("Ochisoara_PokemonCenter").NPCs, n => n.IsHealingNurse);
     }
 
     [Fact]
@@ -158,12 +159,17 @@ public class CarpathiaTests
         Assert.True(walk.Reaches(OpenPos.FromMetres(-430, 9.5, 566)));
         Assert.False(walk.Reaches(OpenPos.FromMetres(-500, 11, 640)));
         Assert.False(walk.Reaches(OpenPos.FromMetres(-430, 14, 370)));
-        Assert.False(walk.Reaches(OpenPos.FromMetres(-350, 14, 352)));
+        // (CP18's second sitting) the narrows lead on up the Red Gorge to Ochișoara and up Route 3 to the observatory; the
+        // ridge's walls either side of the gorge and round the plateau's basin are never climbed
+        Assert.True(walk.Reaches(OpenPos.FromMetres(-350, 32, -118)));
+        Assert.True(walk.Reaches(OpenPos.FromMetres(-110, 70, 62)));
+        Assert.False(walk.Reaches(OpenPos.FromMetres(-420, 64, 200)));
+        Assert.False(walk.Reaches(OpenPos.FromMetres(-260, 64, 200)));
         Assert.False(walk.Reaches(OpenPos.FromMetres(-192, 10, 625)));
     }
 
     [Fact]
-    public void TheProloguePlaysFromTheBedroomToThePonyLentHeadless()
+    public void TheProloguePlaysFromTheBedroomToTheCountryOpenHeadless()
     {
         var story = new StoryState();
         var party = new Party();
@@ -218,6 +224,28 @@ public class CarpathiaTests
         Assert.True(story.Has("FLAG_CARPATHIA_PONY_LENT"));
         Assert.True(story.Has("FLAG_CARPATHIA_HIDE_RIVAL_FARM"));
         Assert.Equal("carpathiaGorge", Next());
+        // (CP18's second sitting) P5: Doina's lab, the Pokédex, the Book of Tales, the Sânziene's tale and the phone; then
+        // Mara's catching lesson in the forecourt and five Poké Balls
+        Play("Ochisoara_DoinasLab", "OnEnter", "Ochisoara_DoinasLab");
+        Assert.Equal(6, story.Var("VAR_CARPATHIA_STORY"));
+        Assert.True(story.Has("FLAG_HAS_POKEDEX"));
+        Assert.True(story.Has(TaleTable.FlagOf("sanziene")));
+        Assert.True(story.Has(TravelPhone.Flag));
+        Assert.True(bag.GetQuantity(ItemDatabase.Get("Book of Tales")!) > 0);
+        Assert.True(TravelPhone.PastItsScene(story, RegionDatabase.Carpathia));
+        Assert.Equal("carpathiaLesson", Next());
+        Play("ochisoara", "CatchingLesson");
+        Assert.Equal(7, story.Var("VAR_CARPATHIA_STORY"));
+        Assert.Equal(5, bag.GetQuantity(ItemDatabase.Get("Poké Ball")!));
+        Assert.Equal("carpathiaObservatory", Next());
+        // P6: Ilie's observatory, the bear mask's pattern and the kit; P7: Costel's map at the door
+        Play("PlaiulSoarelui_Observatory", "OnEnter", "PlaiulSoarelui_Observatory");
+        Assert.Equal(8, story.Var("VAR_CARPATHIA_STORY"));
+        Assert.Equal("carpathiaMap", Next());
+        Play("plaiul_soarelui", "TheCountryOpens");
+        Assert.Equal(9, story.Var("VAR_CARPATHIA_STORY"));
+        Assert.All(PhoneBook.Of(RegionDatabase.Carpathia), c => Assert.True(story.Has(Pokegear.ContactFlag(c.Id)), c.Id));
+        Assert.Equal("carpathiaFree", Next());
     }
 
     [Fact]
@@ -236,7 +264,7 @@ public class CarpathiaTests
     [Fact]
     public void EveryOpenSceneOfTheProloguePlayedAndSkippedLeavesTheSame()
     {
-        foreach (var (file, script, story) in new[] { ("vatra_nucului", "UnderTheWalnut", 2), ("vatra_nucului", "ThePony", 4) })
+        foreach (var (file, script, story) in new[] { ("vatra_nucului", "UnderTheWalnut", 2), ("vatra_nucului", "ThePony", 4), ("ochisoara", "CatchingLesson", 6), ("plaiul_soarelui", "TheCountryOpens", 8) })
         {
             var ends = new List<string>();
             foreach (bool hurry in new[] { false, true })

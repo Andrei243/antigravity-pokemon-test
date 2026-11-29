@@ -1,0 +1,23 @@
+{
+  // What shapes the north of what is built (plan 46 · CP18, its second sitting) over terrain/north.json's control points:
+  // the Red River's bed from the spring pond at the gorge's head down the Red Gorge and across the meadow by its mouth to
+  // the village's river, and the ground of Ochișoara, Route 2, Route 3 and Plaiul Soarelui. Our own land
+  "brushes": [
+    // The Red River's upper course, under the river of water.json: out of the spring pond, down the gorge's east side
+    // and south across the meadow to the bed of terrain/shape.json's channel below the narrows' hills
+    { "kind": "channel", "name": "the Red River's bed in the gorge", "points": [[-306, 73], [-318, 84], [-332, 98], [-325, 120], [-320, 160], [-322, 200], [-326, 225], [-330, 250], [-334, 275], [-337, 300], [-322, 318], [-290, 330], [-258, 340], [-240, 352], [-237, 362]], "width": 16, "depth": 2 }
+  ],
+  "paint": [
+    // Ochișoara's market square under the clock tower, cobbles of packed earth
+    { "cover": "Path", "at": [-350, -120], "radius": 22 },
+    // The lab's forecourt
+    { "cover": "Path", "polygon": [[-364, -162], [-336, -162], [-336, -150], [-364, -150]] },
+    // The town's gardens within the walls, and the long grass of the pastures outside them where wild Pokémon live
+    { "cover": "GrassLight", "polygon": [[-420, -195], [-376, -195], [-376, -150], [-420, -150]] },
+    { "cover": "GrassDeep", "polygon": [[-460, -40], [-380, -40], [-380, 30], [-460, 30]], "maxY": 36 },
+    { "cover": "GrassDeep", "polygon": [[-320, -40], [-230, -40], [-230, 30], [-320, 30]], "maxY": 36 },
+    // Route 2's long grass on the gorge's floor, west of the road
+    { "cover": "GrassDeep", "polygon": [[-386, 170], [-362, 170], [-362, 250], [-386, 250]], "maxY": 24 },
+    { "cover": "GrassDeep", "polygon": [[-376, 110], [-352, 110], [-352, 150], [-376, 150]], "maxY": 32 }
+  ]
+}

@@ -18,10 +18,28 @@
     },
     {
       "en": [
-        "They'll be down by the river in a day or two. Come back then, and the road's yours."
+        "Go and see the folk at the hill farm first. By the time you're back, the flock will be down and the road's yours."
       ],
       "text": [
-        "Într-o zi-două coboară la râu. Vino atunci, și drumul e al tău."
+        "Du-te întâi pe la cei de la stâna de pe deal. Până te întorci, turma a coborât și drumul e al tău."
+      ]
+    }
+  ],
+  "ShepherdAside": [
+    {
+      "en": [
+        "Shepherd"
+      ],
+      "text": [
+        "Cioban"
+      ]
+    },
+    {
+      "en": [
+        "All down and counted! The road's yours. Up through the Red Gorge and you'll come out on the plateau at Ochișoara."
+      ],
+      "text": [
+        "Toate jos și numărate! Drumul e al tău. Urcă prin Strunga Roșie și ieși pe platou, la Ochișoara."
       ]
     }
   ]

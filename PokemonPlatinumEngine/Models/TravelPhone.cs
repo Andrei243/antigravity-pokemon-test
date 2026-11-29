@@ -68,6 +68,8 @@ public static class TravelPhone
     {
         RegionDatabase.Unova => story.HasEntered(region) && story.Has(StoryState.PokedexFlag),
         RegionDatabase.Kalos => story.HasEntered(region) && (story.Var(KalosStoryVar) >= KalosGivenAt || story.BadgeCount(region) > 0),
+        // Carpathia: Doina's lab in Ochișoara (plan 46 · CP18, the prologue's P5) gives it with the Pokédex
+        RegionDatabase.Carpathia => story.HasEntered(region) && (story.Var(CarpathiaStoryVar) >= CarpathiaGivenAt || story.BadgeCount(region) > 0),
         _ => WorksIn(region) && story.HasEntered(region),
     };
 
@@ -82,4 +84,8 @@ public static class TravelPhone
     /// <summary>Kalos's count and the value it holds once Mom has read the professor's letter (vaniville_town.txt).</summary>
     public const string KalosStoryVar = "VAR_KALOS_STORY";
     public const int KalosGivenAt = 4;
+
+    /// <summary>Carpathia's count and the value it holds once Doina has given the phone (Ochisoara_DoinasLab.txt).</summary>
+    public const string CarpathiaStoryVar = "VAR_CARPATHIA_STORY";
+    public const int CarpathiaGivenAt = 6;
 }

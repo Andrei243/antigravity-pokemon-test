@@ -1,0 +1,35 @@
+{
+  // Plaiul Soarelui (plan 46 · CP18, its second sitting), the high pasture on the first pass where Professor Ilie
+  // Sorescu keeps his observatory (the sketch's 3): the white dome on its pad at 70 m over the plateau, and east of it a
+  // stall where a lean bronze horse eats embers from the stove (Nazdravan, plan 46's chapters' section 9, which nobody
+  // names). Scripts: Data/scripts/plaiul_soarelui.txt
+  "markers": [
+    { "name": "observatory_door", "at": [-100, 70, 47], "yaw": 180 },
+    { "name": "observatory_pasture", "at": [-110, 70, 62], "yaw": 0 },
+    { "name": "the_stall", "at": [-84, 70, 36], "yaw": 90 }
+  ],
+  "doors": [
+    {
+      "name": "observatory_door",
+      "box": { "min": [-101, 69, 40], "max": [-99, 72.5, 41] },
+      "room": "PlaiulSoarelui_Observatory", "at": [7, 10], "facing": "up",
+      "out": "observatory_door"
+    }
+  ],
+  "triggers": [
+    // P7: out of the dome after Ilie's scene, Costel at the door with the map
+    { "name": "the_map_at_the_door", "cylinder": { "at": [-100, 49], "radius": 7, "bottom": 67, "top": 75 }, "script": "TheCountryOpens", "var": "VAR_CARPATHIA_STORY", "value": 8 }
+  ],
+  "solids": [
+    { "name": "Professor Sorescu's observatory", "min": [-110, 69, 20], "max": [-90, 82, 40], "building": { "kind": "lighthouse", "town": "monastery" } },
+    { "name": "the stall behind the observatory", "min": [-82, 69, 22], "max": [-74, 74, 30], "building": { "kind": "house", "town": "wooden" } }
+  ],
+  "people": [
+    {
+      "name": "costel_door", "at": [-94, 70, 50], "yaw": 270, "look": "costel", "displayName": "Costel",
+      "lines": ["The professor's inside. Mind the telescope, he's got it pointed at the sun and he'll make you look."],
+      "hiddenBy": "FLAG_CARPATHIA_HIDE_COSTEL_DOOR"
+    },
+    { "name": "old_horse", "at": [-78, 70, 33], "yaw": 180, "species": "Nazdravan", "script": "OldHorse" }
+  ]
+}

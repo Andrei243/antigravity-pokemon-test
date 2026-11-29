@@ -1,0 +1,13 @@
+{
+  // Ochișoara's walls (plan 46 · CP18, its second sitting): the old town's ring of stone round its painted houses, 150 m
+  // a side and five metres over the plateau, with the south gate under the clock tower, where Route 2 comes up from the
+  // Red Gorge, and the east gate, where Route 3 sets off for the hairpins. Rock joined to the land, our own
+  "additions": [
+    { "kind": "box", "name": "the south wall, west of the gate", "min": [-426, 29, -51], "max": [-357, 37, -49], "round": 0.4 },
+    { "kind": "box", "name": "the south wall, east of the gate", "min": [-343, 29, -51], "max": [-274, 37, -49], "round": 0.4 },
+    { "kind": "box", "name": "the north wall", "min": [-426, 29, -201], "max": [-274, 37, -199], "round": 0.4 },
+    { "kind": "box", "name": "the west wall", "min": [-426, 29, -201], "max": [-424, 37, -49], "round": 0.4 },
+    { "kind": "box", "name": "the east wall, north of the gate", "min": [-276, 29, -201], "max": [-274, 37, -131], "round": 0.4 },
+    { "kind": "box", "name": "the east wall, south of the gate", "min": [-276, 29, -113], "max": [-274, 37, -49], "round": 0.4 }
+  ]
+}

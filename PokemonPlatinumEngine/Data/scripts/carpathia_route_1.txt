@@ -2,11 +2,20 @@
 
 
 # Where the road narrows between the hills: the shepherd and the flock coming down from the summer pastures, who turn the
-# player back until the way on to the Red Gorge and Ochișoara is built (plan 46 · CP20)
+# player back until the pony is lent at the hill farm (the flock is down by then, and the way to the Red Gorge and
+# Ochișoara is open: CP18's second sitting)
 script TheNarrows
+  if flag FLAG_CARPATHIA_PONY_LENT end
   faceto player shepherd_narrows
   speaker "Shepherd"
   say "Whoa, whoa! You'll never get through the narrows now. There are two hundred sheep between here and the gorge."
-  say "They'll be down by the river in a day or two. Come back then, and the road's yours."
+  say "Go and see the folk at the hill farm first. By the time you're back, the flock will be down and the road's yours."
   walkto player route_1_narrows
+  end
+
+
+# The shepherd by the narrows once the flock is down, beside the road
+script ShepherdAside
+  speaker "Shepherd"
+  say "All down and counted! The road's yours. Up through the Red Gorge and you'll come out on the plateau at Ochișoara."
   end

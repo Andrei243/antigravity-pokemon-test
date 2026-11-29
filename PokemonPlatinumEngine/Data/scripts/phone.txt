@@ -1518,3 +1518,46 @@ script GalarLeon
 label Ready
   say "Eight Badges! Then it's time. Let's give everyone a match they'll talk about for years!"
   end
+
+# Carpathia's travel phone (plan 46 · CP18, its second sitting; the chapters' engine need 7): the numbers Doina's lab
+# and Costel's map put in it (Data/world/carpathia/phone.json). Our own lines
+# Mom, at home in Vatra Nucului
+script CarpathiaMom
+  speaker "Mom"
+  say "Hello, love! Bunica Floarea asked after you. She says the walnut tree's never had so many visitors."
+  say "Eat something hot and come home when your feet hurt. The door's never locked."
+  end
+
+# Professor Doina Lupescu, in her lab in Ochișoara
+script CarpathiaDoina
+  speaker "Professor Lupescu"
+  if badges >= 1 goto Badge
+  say "{player}! Heard any good tales? Write down who told it and where. The where matters more than you'd think."
+  end
+label Badge
+  say "A Badge already! Every leader in this country keeps a tale. Ask them for it. The worst they can say is no."
+  end
+
+# Mara, Doina's apprentice
+script CarpathiaMara
+  speaker "Mara"
+  say "Hi! I'm sorting the professor's notebooks by village. Then by grandmother. It's taking a while."
+  end
+
+# The rival, from the hill farm
+script CarpathiaRival
+  speaker "{rival}"
+  say "I've been practising a new verse for the road. You'll hear it when we battle! Whether you want to or not."
+  end
+
+# Professor Ilie Sorescu, at the observatory on the first pass
+script CarpathiaIlie
+  speaker "Professor Sorescu"
+  say "Sorescu. The sun came up at six fourteen today. Not six fifteen. I thought you'd want to know. Goodbye."
+  end
+
+# Costel, Ilie's apprentice
+script CarpathiaCostel
+  speaker "Costel"
+  say "The professor asked me to ring and ask if you're eating properly. He'll deny it. Are you?"
+  end

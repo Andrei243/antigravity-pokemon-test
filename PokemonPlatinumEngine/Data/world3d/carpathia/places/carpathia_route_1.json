@@ -2,7 +2,7 @@
   // Route 1's first stretch (plan 46 · CP18), north out of Vatra Nucului along the Red River toward the Red Gorge (the
   // sketch's R1 and 20): its long grass either side of the road with the first route's Pokémon of the species' briefs,
   // and where the road narrows between the hills a shepherd and his flock coming down from the summer pastures, who turn
-  // the player back until the way to the gorge and Ochișoara is built (plan 46 · CP20). Scripts:
+  // the player back until the pony is lent, and then stands aside (CP18's second sitting). Scripts:
   // Data/scripts/carpathia_route_1.txt
   "markers": [
     { "name": "route_1_south", "at": [-350, 4, 520], "yaw": 0 },
@@ -44,7 +44,12 @@
   "people": [
     {
       "name": "shepherd_narrows", "at": [-344, 4, 384], "yaw": 0, "look": "shepherd", "displayName": "Shepherd",
-      "lines": ["Hold on there! The whole flock's coming down from the summer pastures, and the narrows are full of sheep from here to the gorge."]
+      "lines": ["Hold on there! The whole flock's coming down from the summer pastures, and the narrows are full of sheep from here to the gorge."],
+      "hiddenBy": "FLAG_CARPATHIA_PONY_LENT"
+    },
+    {
+      "name": "shepherd_aside", "at": [-362, 4, 392], "yaw": 90, "look": "shepherd", "displayName": "Shepherd",
+      "script": "ShepherdAside", "shownBy": "FLAG_CARPATHIA_PONY_LENT"
     }
   ],
   "trees": [

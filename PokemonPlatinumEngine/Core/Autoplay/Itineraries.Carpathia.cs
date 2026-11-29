@@ -8,7 +8,7 @@ namespace PokemonPlatinumEngine.Core.Autoplay;
 /// <summary>
 /// Carpathia's prologue as plan 46 · CP18's first sitting builds it: from the bedroom in Vatra Nucului through the
 /// evening of tales at Bunica Floarea's, the battle under the walnut tree, the night and the morning, to the pony lent at
-/// the hill farm. The rooms' scenes by their arrivals and the open map's by their triggers, as
+/// the hill farm, and on (its second sitting) to Doina's lab in Ochișoara, Mara's lesson, Ilie's observatory and Costel's map. The rooms' scenes by their arrivals and the open map's by their triggers, as
 /// <c>CarpathiaTests.TheProloguePlaysFromTheBedroomToThePonyLentHeadless</c> plays the scripts one by one; each leg is
 /// done when <c>VAR_CARPATHIA_STORY</c> (vatra_nucului.txt's header has its count) says so.
 /// </summary>
@@ -18,7 +18,7 @@ public static partial class Itineraries
 
     private static Func<StoryState, bool> CarpathiaStory(int at) => story => story.Var("VAR_CARPATHIA_STORY") >= at;
 
-    /// <summary>Mom's evening word, the tales and the painted chest, the battle under the walnut tree, Mom's morning word and the pony.</summary>
+    /// <summary>Mom's evening word, the tales and the painted chest, the battle under the walnut tree, Mom's morning word, the pony, Doina's lab, the lesson, the observatory and the map.</summary>
     public static IReadOnlyList<Leg> CarpathiaPrologue { get; } = new[]
     {
         Leg.Enter("VatraNucului_PlayersHouse_1F") with { Until = CarpathiaStory(1) },
@@ -27,5 +27,11 @@ public static partial class Itineraries
         // (the night's warp puts the player in the bedroom; the morning is Mom's, downstairs)
         Leg.Enter("VatraNucului_PlayersHouse_1F") with { Until = CarpathiaStory(4) },
         Leg.OpenTrigger(CarpathiaMap, "the_farm_yard") with { Until = CarpathiaStory(5) },
+        // (CP18's second sitting) north through the narrows and up the Red Gorge to Doina's lab in Ochișoara, Mara's lesson
+        // in its forecourt, up Route 3's hairpins to Ilie's observatory, and Costel's map at its door
+        Leg.Enter("Ochisoara_DoinasLab") with { Until = CarpathiaStory(6) },
+        Leg.OpenTrigger(CarpathiaMap, "the_catching_lesson") with { Until = CarpathiaStory(7) },
+        Leg.Enter("PlaiulSoarelui_Observatory") with { Until = CarpathiaStory(8) },
+        Leg.OpenTrigger(CarpathiaMap, "the_map_at_the_door") with { Until = CarpathiaStory(9) },
     };
 }

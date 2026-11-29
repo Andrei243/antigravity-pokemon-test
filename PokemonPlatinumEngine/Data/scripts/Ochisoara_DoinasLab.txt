@@ -1,0 +1,73 @@
+# Professor Doina Lupescu's lab in Ochișoara (plan 46 · CP18, its second sitting): the chapters' P5, the Pokédex, the
+# Book of Tales and its first tale, the Sânziene's, the travel phone with the professor's and her apprentice Mara's
+# numbers; then Mara's catching lesson in the forecourt (ochisoara.txt). VAR_CARPATHIA_STORY is vatra_nucului.txt's
+# count. The lines are our own.
+
+
+# In at the door for the first time, the morning after the battle under the walnut tree
+script OnEnter
+  if var VAR_CARPATHIA_STORY != 5 end
+  scene "Doina's lab"
+  face player doina_lab
+  speaker "Professor Lupescu"
+  say "{player}! You came up the gorge on your own feet, and the morning's not half gone. Come in, mind the books."
+  say "This is my lab. Every shelf is a village, and every notebook a tale somebody's grandmother told me."
+  say "First, this. A Pokédex. It writes down every Pokémon you meet, as I write down every tale I hear."
+  setflag FLAG_HAS_POKEDEX
+  fanfare keyitem
+  text "{player} received the Pokédex!"
+  say "And this one is older. A Book of Tales. My teacher gave it to me, and her teacher to her. Now it's yours."
+  give "Book of Tales"
+  say "Here, in our country, a Pokémon remembers the tales told about it. Tell the right one in a battle, and it listens."
+  say "The first tale in the book should be the one Bunica Floarea told you last night. The Sânziene's. Say it with me."
+  tale learn "sanziene"
+  say "On midsummer night the fairies walk the fields, and every wound they pass closes. In battle, healing comes twice over."
+  say "Tell a tale once in a battle, when it matters. A tale told too often is only talk."
+  if flag FLAG_GOT_TRAVEL_PHONE goto HasPhone
+  say "One more thing. A phone, so I can ring you when a tale turns up somewhere. Mara put our numbers in it already."
+  setflag FLAG_GOT_TRAVEL_PHONE
+  fanfare keyitem
+  text "{player} received the travel phone!"
+  goto Numbers
+label HasPhone
+  say "You've a phone already? Then let me put my number in it, and Mara's. We ring when a tale turns up somewhere."
+label Numbers
+  addcontact carpathia_mom
+  addcontact carpathia_doina
+  addcontact carpathia_mara
+  addcontact carpathia_rival
+  face doina_lab mara_lab
+  say "Mara! Our new Trainer wants to know how a Pokémon is caught. Show them in the forecourt, would you?"
+  speaker "Mara"
+  say "Me? Now? Right. Yes. I'll fetch my Pupazel. Meet me outside the door, {player}!"
+  setflag FLAG_CARPATHIA_HIDE_MARA_LAB
+  setflag FLAG_CARPATHIA_MARA_FORECOURT
+  setvar VAR_CARPATHIA_STORY 6
+  objective carpathiaLesson
+  endscene
+  end
+
+
+# The professor, after the first scene
+script Doina
+  face doina_lab player
+  speaker "Professor Lupescu"
+  if var VAR_CARPATHIA_STORY >= 8 goto Country
+  if var VAR_CARPATHIA_STORY >= 7 goto Observatory
+  say "Mara's waiting for you in the forecourt. Go on, she's been practising that lesson for a week."
+  end
+label Observatory
+  say "My old friend Professor Sorescu keeps the observatory up on the pass, Route 3, past the east gate. Go and see him."
+  say "He'll grumble. Don't let him fool you. He has been waiting for someone to show the sun to all winter."
+  end
+label Country
+  say "Eight places, eight leaders, and every one with a tale. Bring me what you hear, {player}. I'll write it all down."
+  end
+
+
+# Mara, back in the lab after her lesson
+script Mara
+  face mara_lab player
+  speaker "Mara"
+  say "Did I do it right, the lesson? I practised on the professor's hat stand. It never ran away, though."
+  end

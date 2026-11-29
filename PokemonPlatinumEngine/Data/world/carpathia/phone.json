@@ -1,0 +1,8 @@
+[
+  { "id": "carpathia_mom", "look": "carpathia_mom", "type": 1, "class": "Mom", "area": "vatra_nucului" },
+  { "id": "carpathia_doina", "look": "doina", "type": 2, "class": "Pokémon Professor", "area": "ochisoara" },
+  { "id": "carpathia_mara", "look": "mara", "type": 11, "class": "Assistant", "area": "ochisoara" },
+  { "id": "carpathia_rival", "look": "Rival:ilinca:radu", "type": 11, "class": "Pokémon Trainer", "area": "vatra_nucului" },
+  { "id": "carpathia_ilie", "look": "ilie", "type": 2, "class": "Pokémon Professor", "area": "plaiul_soarelui" },
+  { "id": "carpathia_costel", "look": "costel", "type": 11, "class": "Assistant", "area": "plaiul_soarelui" }
+]

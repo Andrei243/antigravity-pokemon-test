@@ -4235,6 +4235,23 @@
       "note": "first spoken at KalosRoute7_BattleChateau.txt(183)",
       "provisional": true
     },
+    "costel": {
+      "note": "first spoken at PlaiulSoarelui_Observatory.txt(26)",
+      "brief": {
+        "register": "man",
+        "age": "young",
+        "pitch": "middle",
+        "pace": "quick",
+        "manner": "Costel, Professor Sorescu's apprentice: lanky and earnest, quick with a joke at his own expense"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "am_michael:0.6,bm_lewis:0.4",
+        "speed": 1.03,
+        "pitch": 1.01,
+        "accent": "en-gb"
+      }
+    },
     "cowgirl": {
       "note": "first spoken at PastoriaCityObservatoryGate1F.txt(40)",
       "brief": {
@@ -9177,6 +9194,23 @@
         "accent": "en-us"
       }
     },
+    "mara": {
+      "note": "first spoken at Ochisoara_DoinasLab.txt(41)",
+      "brief": {
+        "register": "woman",
+        "age": "young",
+        "pitch": "middle",
+        "pace": "quick",
+        "manner": "Mara, Professor Lupescu's apprentice: eager, a little flustered, kind"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "af_sarah:0.6,bf_emma:0.4",
+        "speed": 1.04,
+        "pitch": 1.03,
+        "accent": "en-gb"
+      }
+    },
     "maria": {
       "note": "first spoken at phone.txt(287)",
       "brief": {
@@ -10158,6 +10192,23 @@
     "professor_sada": {
       "note": "first spoken at AreaZero.txt(41)",
       "provisional": true
+    },
+    "professor_sorescu": {
+      "note": "first spoken at PlaiulSoarelui_Observatory.txt(12)",
+      "brief": {
+        "register": "man",
+        "age": "old",
+        "pitch": "low",
+        "pace": "even",
+        "manner": "Professor Ilie Sorescu of Carpathia, an astronomer on the mountain pass: gruff, dry and funny, fond of the sun and short with fools"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "bm_george:0.7,am_michael:0.3",
+        "speed": 0.94,
+        "pitch": 0.95,
+        "accent": "en-gb"
+      }
     },
     "professor_turo": {
       "note": "first spoken at AreaZero.txt(44)",
@@ -11765,6 +11816,7 @@
     "Cook": "cook",
     "Cooltrainer": "cooltrainer",
     "Corentin": "corentin",
+    "Costel": "costel",
     "Cowgirl": "cowgirl",
     "Cozmo's Wife": "cozmos_wife",
     "Craftswoman": "craftswoman",
@@ -12004,6 +12056,7 @@
     "Man": "look:man",
     "Man in Black": "man_in_black",
     "Manager": "manager",
+    "Mara": "mara",
     "Maria": "maria",
     "Maribel Orr": "maribel_orr",
     "Marius": "marius",
@@ -12130,6 +12183,7 @@
     "Professor Oak": "professor_oak",
     "Professor Rowan": "rowan",
     "Professor Sada": "professor_sada",
+    "Professor Sorescu": "professor_sorescu",
     "Professor Turo": "professor_turo",
     "Prospector": "prospector",
     "Proton": "proton",

@@ -1,7 +1,13 @@
 {
   // The Red River along the village's east side (plan 46 · CP18), on its way south out of the Red Gorge to the great river;
-  // and the great river along the south, which it joins below the village; their beds are terrain/shape.json's channels
+  // and the great river along the south, which it joins below the village; their beds are terrain/shape.json's channels;
+  // and (CP18's second sitting) the Red River's upper course from the spring pond at the Red Gorge's head down the gorge
+  // and across the meadow at its mouth, whose bed is terrain/plateau.json's channel
+  "lakes": [
+    { "name": "the spring pond at the gorge's head", "polygon": [[-284.0, 60.0], [-286.1, 68.0], [-292.0, 73.9], [-300.0, 76.0], [-308.0, 73.9], [-313.9, 68.0], [-316.0, 60.0], [-313.9, 52.0], [-308.0, 46.1], [-300.0, 44.0], [-292.0, 46.1], [-286.1, 52.0]], "level": 31 }
+  ],
   "rivers": [
+    { "name": "the Red River in the gorge", "points": [[-306, 30.9, 73], [-318, 30.5, 84], [-332, 29.0, 98], [-325, 26.4, 120], [-320, 21.4, 160], [-322, 16.3, 200], [-326, 13.2, 225], [-330, 9.9, 250], [-334, 6.7, 275], [-337, 3.0, 300], [-322, 2.5, 318], [-290, 2.0, 330], [-258, 1.6, 340], [-240, 1.1, 352], [-237, 0.6, 362]], "width": 14 },
     { "name": "the Red River", "points": [[-236, 0.6, 360], [-234, 0.6, 520], [-235, 0.6, 640], [-238, 0.6, 744], [-240, 0.6, 768]], "width": 34 },
     { "name": "the great river", "points": [[-530, 0.6, 752], [-400, 0.6, 756], [-300, 0.6, 754], [-160, 0.6, 750]], "width": 40 }
   ]

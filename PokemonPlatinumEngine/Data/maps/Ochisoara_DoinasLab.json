@@ -1,0 +1,167 @@
+{
+  "name": "Ochisoara_DoinasLab",
+  "displayName": "Professor Lupescu's Lab",
+  "bgmTrack": "carpathia/ochisoara",
+  "interior": "Lab",
+  "trees": "Round",
+  "width": 15,
+  "height": 12,
+  "ground": [
+    "###############",
+    "###############",
+    "###############",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#######D#######"
+  ],
+  "solid": [
+    "###############",
+    "###############",
+    "###############",
+    "##.##.....##.##",
+    "#.............#",
+    "#.............#",
+    "#.##.......##.#",
+    "#.##.......##.#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#######.#######"
+  ],
+  "props": [
+    {
+      "type": "Bookshelf",
+      "x": 1,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "LabMachine",
+      "x": 3,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "LabMachine",
+      "x": 4,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "LabMachine",
+      "x": 10,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "LabMachine",
+      "x": 11,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Bookshelf",
+      "x": 13,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Window",
+      "x": 6,
+      "y": 2,
+      "width": 3,
+      "depth": 1
+    },
+    {
+      "type": "LabDesk",
+      "x": 2,
+      "y": 6,
+      "width": 2,
+      "depth": 2
+    },
+    {
+      "type": "LabDesk",
+      "x": 11,
+      "y": 6,
+      "width": 2,
+      "depth": 2
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 13,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 7,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 11,
+      "targetMap": "Carpathia",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "doina_lab",
+      "name": "Professor Lupescu",
+      "npcType": "doina",
+      "x": 7,
+      "y": 5,
+      "facing": "Down",
+      "script": "Doina"
+    },
+    {
+      "id": "mara_lab",
+      "name": "Mara",
+      "npcType": "mara",
+      "x": 10,
+      "y": 8,
+      "facing": "Left",
+      "script": "Mara",
+      "hiddenBy": "FLAG_CARPATHIA_HIDE_MARA_LAB"
+    },
+    {
+      "id": "researcher_lab",
+      "name": "Researcher",
+      "npcType": "scientist",
+      "x": 3,
+      "y": 8,
+      "facing": "Right",
+      "dialog": [
+        "The professor writes every tale down the night she hears it. Some of those notebooks are older than me."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}
