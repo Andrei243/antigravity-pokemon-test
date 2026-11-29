@@ -1714,7 +1714,7 @@ public sealed partial class WorldRenderer
             // A ball thrown from the field (plan 23 · Z18)
             Life.ThrowQuads(lifeUpright);
             // A frenzied Noble's fight (plan 23 · Z19)
-            Life.NobleQuads((x, z) => Relief.At(map, x, z), lifeFlat, lifeUpright);
+            Life.NobleQuads((x, z) => Relief.At(map, x, z), lifeFlat, lifeUpright, MapScene.VerticalScaleOf(map));
             sceneQuads.Clear();
             Life.SceneQuads(sceneQuads);
         }

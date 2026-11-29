@@ -51,7 +51,7 @@
     }
   ],
   "solids": [
-    { "name": "Route 10's station", "min": [134, 25.4, -1564], "max": [152, 32, -1548], "building": { "kind": "terminal", "town": "galar", "sign": "ROUTE 10" } }
+    { "name": "Route 10's station", "min": [134, 25.4, -1564], "max": [152, 32, -1548], "building": { "kind": "terminal", "town": "galar", "sign": "ROUTE 10", "faces": "left" } }
   ],
   "people": [
     {
