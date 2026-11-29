@@ -1,0 +1,30 @@
+{
+  // Route 3 (plan 46 · CP18, its second sitting): out of Ochișoara's east gate and up the lower hairpins of the road
+  // over the mountains, on a grassy slope from the plateau (32 m) to Plaiul Soarelui's pasture (70 m); the road climbs
+  // on (CP21's) past the observatory to the high pass. Scripts: none of its own yet
+  "markers": [
+    { "name": "route_3_foot", "at": [-238, 32, -80], "yaw": 180 },
+    { "name": "route_3_middle", "at": [-198, 48, -12], "yaw": 90 }
+  ],
+  "zones": [
+    {
+      "name": "route_3_slope",
+      "polygon": [[-200, -84], [-176, -100], [-150, -70], [-174, -52]],
+      "minY": 32, "maxY": 52,
+      "slots": [
+        { "species": "Caprita", "minLevel": 6, "maxLevel": 8, "weight": 30 },
+        { "species": "Iepurel", "minLevel": 6, "maxLevel": 8, "weight": 25 },
+        { "species": "Pupazel", "minLevel": 6, "maxLevel": 8, "weight": 25, "time": "Day" },
+        { "species": "Trillet", "minLevel": 6, "maxLevel": 8, "weight": 25, "time": "Night" },
+        { "species": "Chirpet", "minLevel": 6, "maxLevel": 8, "weight": 20 }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "hiker_hairpins", "at": [-196, 47, -18], "yaw": 180, "look": "hiker", "displayName": "Hiker",
+      "lines": ["Take the hairpins slowly. The road goes on over the pass to the high town, but there's a dome on the first bend that's worth the climb."]
+    }
+  ]
+}

@@ -1,10 +1,15 @@
 {
   // Vatra Nucului's ways (plan 46 · CP18): the road north from the square under the walnut tree, which is Route 1 toward
-  // the Red Gorge; the track up the hill to the rival's family's farm; the lane south to the fields; the road east from
+  // the Red Gorge and (CP18's second sitting) Route 2 through it, up the gorge's west side to Ochișoara's south gate; the track up the hill to the rival's family's farm; the lane south to the fields; the road east from
   // the square toward the river, which is R11 to the capital and the coast once CP19 and CP24 build it (it ends at the
   // terrace's edge for now); and the footpath along the river's bank to the fisherman's hut
   "roads": [
-    { "name": "the road north (Route 1)", "points": [[-350, 610], [-350, 560], [-351, 500], [-349, 440], [-350, 392], [-351, 366]], "width": 4, "shoulder": 2 },
+    { "name": "the road north (Route 1, then Route 2 through the Red Gorge)", "points": [[-350, 610], [-350, 560], [-351, 500], [-349, 440], [-350, 392], [-351, 366], [-351, 340], [-357, 300], [-354, 250], [-345, 200], [-342, 160], [-347, 120], [-354, 92], [-353, 60], [-350, 20], [-350, -20], [-350, -50], [-350, -98]], "width": 4, "shoulder": 2 },
+    // Ochișoara's streets (plan 46 · CP18, its second sitting): from the market square north to Doina's lab, west to the
+    // Pokémon Center, and east past the clockmaker's to the east gate, where Route 3 sets off for the hairpins
+    { "name": "Ochișoara's street to the lab", "points": [[-350, -142], [-350, -152], [-350, -160]], "width": 4, "shoulder": 1.5 },
+    { "name": "Ochișoara's street to the Pokémon Center", "points": [[-372, -120], [-386, -116], [-397, -114]], "width": 4, "shoulder": 1.5 },
+    { "name": "Ochișoara's street to the east gate (Route 3)", "points": [[-328, -120], [-300, -121], [-275, -122], [-256, -116], [-242, -100], [-238, -80], [-235.3, -57.1], [-177.2, -71.7], [-169.5, -70.6], [-169.2, -62.8], [-198.6, -14.8], [-198.3, -7.0], [-190.6, -5.9], [-139.8, -30.1], [-132.0, -29.0], [-131.7, -21.2], [-161.2, 26.9], [-160.9, 34.7], [-153.1, 35.8], [-132.2, 27.7], [-120, 42], [-108, 48], [-100, 46]], "width": 4, "shoulder": 2 },
     { "name": "the track up to the hill farm", "points": [[-364, 615], [-392, 598], [-418, 580], [-436, 566], [-445, 554]], "width": 3, "shoulder": 2 },
     { "name": "the lane south to the fields", "points": [[-354, 640], [-360, 660], [-366, 672]], "width": 3, "shoulder": 2 },
     { "name": "the road east toward the river", "points": [[-334, 625], [-300, 625], [-270, 625]], "width": 4, "shoulder": 2 },

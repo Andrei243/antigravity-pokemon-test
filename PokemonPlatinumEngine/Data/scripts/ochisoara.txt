@@ -1,0 +1,31 @@
+# Ochișoara, the walled town on Carpathia's plateau (plan 46 · CP18, its second sitting), on the open world's engine:
+# its places are Data/world3d/carpathia/places/ochisoara.json. VAR_CARPATHIA_STORY is vatra_nucului.txt's count. The
+# lines are our own, on the beats of plan 46's chapters (the prologue's P5).
+
+
+# P5's second half: out of the lab, Mara's catching lesson in the forecourt, and five Poké Balls
+script CatchingLesson
+  scene "Mara's catching lesson"
+  faceto player mara_forecourt
+  speaker "Mara"
+  say "Right! The professor's lesson, as she taught it to me. First you find a Pokémon. Look, a Barzlet on the wall."
+  say "Then you wear it down a little, so it's tired but not hurt badly. Then you throw. Watch."
+  catchinglesson "Barzlet" 3 by "Mara" "Pupazel" 7
+  speaker "Mara"
+  say "Caught! It always looks easy when it works. Here, the professor said to give you these. Five, to start with."
+  give "Poké Ball" 5
+  say "Professor Sorescu's observatory is up on the pass, Route 3, out of the east gate. The professor wants you to go."
+  say "He's gruff. He's also funny, but don't laugh first. And if he shows you the sun, use the filter!"
+  clearflag FLAG_CARPATHIA_MARA_FORECOURT
+  clearflag FLAG_CARPATHIA_HIDE_MARA_LAB
+  setvar VAR_CARPATHIA_STORY 7
+  objective carpathiaObservatory
+  endscene
+  end
+
+
+# The stork on the lab's roof
+script Barzlet
+  cry own
+  text "Barzlet stands on one leg on the lab's chimney and clatters its beak at the town below."
+  end

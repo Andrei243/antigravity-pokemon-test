@@ -17,10 +17,10 @@
     // rise, the hills where Route 1 narrows toward the gorge in the north and the west hills beside it, and the far bank's
     // bluffs over the Red River; the great river is the south's
     { "kind": "plateau", "name": "the west woods' rise", "polygon": [[-516, 356], [-482, 356], [-482, 748], [-516, 748]], "height": 11, "falloff": 7 },
-    // (the road runs on between them into the narrows, a valley that turns out of sight, where the flock fills the way)
+    // (the road runs on between them through the narrows into the Red Gorge, terrain/north.json's; the Red River comes out
+    // of the gorge's meadow between the east hills and the far bank's bluffs)
     { "kind": "plateau", "name": "the hills before the gorge, west", "polygon": [[-516, 356], [-366, 356], [-366, 386], [-516, 386]], "height": 14, "falloff": 8 },
-    { "kind": "plateau", "name": "the hills before the gorge, east", "polygon": [[-334, 356], [-180, 356], [-180, 386], [-334, 386]], "height": 14, "falloff": 8 },
-    { "kind": "plateau", "name": "the narrows' bend", "polygon": [[-370, 348], [-330, 348], [-330, 360], [-370, 360]], "height": 14, "falloff": 6 },
+    { "kind": "plateau", "name": "the hills before the gorge, east", "polygon": [[-334, 356], [-268, 356], [-268, 386], [-334, 386]], "height": 14, "falloff": 8 },
     { "kind": "plateau", "name": "the hills west of Route 1", "polygon": [[-516, 356], [-388, 356], [-388, 470], [-516, 470]], "height": 12, "falloff": 8 },
     { "kind": "plateau", "name": "the far bank's bluffs", "polygon": [[-210, 356], [-176, 356], [-176, 740], [-210, 740]], "height": 10, "falloff": 6 }
   ],

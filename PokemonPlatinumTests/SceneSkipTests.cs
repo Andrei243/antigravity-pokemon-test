@@ -1107,6 +1107,7 @@ public class SceneSkipTests
         // Carpathia's prologue on its open map (plan 46 · CP18), started by the open places' triggers:
         // CarpathiaTests.EveryOpenSceneOfTheProloguePlayedAndSkippedLeavesTheSame plays each both ways
         "vatra_nucului.The battle under the walnut tree", "vatra_nucului.The pony at the hill farm",
+        "ochisoara.Mara's catching lesson", "plaiul_soarelui.The country opens",
         // Plan 34 · PD4: the Path of Legends' scenes of the open map, played both ways by
         // PaldeaLegendsTests.ThePathsScenesPlayedAndSkippedLeaveTheSame
         "poco_path.Arven at the lighthouse", "stony_cliff.The Stony Cliff Titan", "stony_cliff.The Titan's Herba Mystica",

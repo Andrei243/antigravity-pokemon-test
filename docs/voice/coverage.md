@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 176 | 176 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1827 | 1764 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14558 | 13962 | 596 | 17 | 36 |
+| People of the hand-made maps (`map:`) | 1831 | 1768 | 63 | 1 | 0 |
+| Scripts (`script:`) | 14534 | 13942 | 592 | 17 | 36 |
 | People of the world (`world:`) | 8102 | 8063 | 39 | 4 | 0 |
-| **All** | 24803 | 24102 | 701 | 22 | 36 |
+| **All** | 24783 | 24086 | 697 | 22 | 36 |
 
 ## Not voiced, by decision
 
@@ -22,16 +22,16 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | What | Lines |
 |---|---|
 | a Pokémon's cry | 260 |
-| a question's answers | 1339 |
-| a sign | 1800 |
+| a question's answers | 1278 |
+| a sign | 1801 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 332 |
-| the game's own voice (text) | 2481 |
+| the game's own voice (text) | 2490 |
 
 ## The cast
 
-- Named characters: 1044 voices (434 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
-- Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 605 voices.
+- Named characters: 1044 voices (431 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 608 voices.
 - Archetypes in use: 247, with 746 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 444.
 
@@ -42,8 +42,8 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | Voice | Lines | Shown only |
 |---|---|---|
 | `look:gentleman (any)` | 1221 | 54 |
-| `rival` | 625 | 20 |
-| `look:clerk (any)` | 623 | 17 |
+| `rival` | 626 | 20 |
+| `look:clerk (any)` | 624 | 17 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 574 | 10 |
 | `look:lass (any)` | 553 | 22 |
@@ -51,7 +51,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `@self` | 444 | 71 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
-| `look:scientist (any)` | 329 | 13 |
+| `look:scientist (any)` | 330 | 13 |
 | `look:nurse (any)` | 297 | 2 |
 | `look:gym_guide (any)` | 278 | 1 |
 | `looker` | 248 | 1 |
@@ -60,8 +60,8 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:sailor (any)` | 190 | 0 |
 | `cynthia` | 179 | 1 |
 | `class:fisherman (any)` | 178 | 0 |
-| `look:old_man (any)` | 174 | 4 |
-| `mom` | 169 | 4 |
+| `look:old_man (any)` | 175 | 4 |
+| `mom` | 171 | 4 |
 | `look:man (any)` | 164 | 9 |
 | `class:youngster (any)` | 162 | 0 |
 | `rowan` | 156 | 6 |
@@ -154,6 +154,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `mystery` | 43 | 4 |
 | `class:bird_keeper_gs (any)` | 42 | 0 |
 | `class:ruin_maniac (any)` | 42 | 0 |
+| `professor_lupescu` | 42 | 0 |
 | `waiter` | 42 | 0 |
 | `backers` | 41 | 0 |
 | `leon` | 41 | 1 |
@@ -178,7 +179,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `baoba` | 37 | 0 |
 | `byron` | 37 | 0 |
 | `class:ninja_boy (any)` | 36 | 0 |
-| `class:school_kid (any)` | 36 | 0 |
 | `director_clavell` | 36 | 0 |
 | `look:battle_girl (any)` | 36 | 2 |
 | `look:magma_grunt (any)` | 36 | 0 |
@@ -187,6 +187,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `president` | 36 | 0 |
 | `kurt` | 35 | 6 |
 | `move_deleter` | 35 | 5 |
+| `class:school_kid (any)` | 34 | 0 |
 | `class:super_nerd (any)` | 34 | 0 |
 | `clay` | 34 | 3 |
 | `look:artist (any)` | 34 | 0 |
@@ -252,7 +253,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:striker (any)` | 25 | 0 |
 | `park_attendant` | 25 | 1 |
 | `prof_magnolia` | 25 | 0 |
-| `professor_lupescu` | 25 | 0 |
 | `assistant_2` | 24 | 1 |
 | `class:ace_trainer_f (any)` | 24 | 0 |
 | `class:cyclist (any)` | 24 | 0 |
@@ -277,6 +277,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `mira` | 23 | 5 |
 | `quiz_lady` | 23 | 0 |
 | `skyla` | 23 | 1 |
+| `traveller` | 23 | 0 |
 | `valet` | 23 | 5 |
 | `class:parasol_lady (any)` | 22 | 0 |
 | `class:poke_maniac (any)` | 22 | 0 |
@@ -291,7 +292,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `shauna` | 22 | 1 |
 | `sonia` | 22 | 0 |
 | `tierno` | 22 | 0 |
-| `traveller` | 22 | 0 |
 | `veyra` | 22 | 0 |
 | `cooltrainer` | 21 | 6 |
 | `cowgirl` | 21 | 0 |

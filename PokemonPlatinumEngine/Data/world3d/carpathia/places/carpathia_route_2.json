@@ -1,0 +1,35 @@
+{
+  // Route 2 (plan 46 · CP18, its second sitting): through the narrows and up the Red Gorge (Strunga Roșie, the sketch's
+  // 20) from the plain to the plateau, the road on the gorge's west side and the Red River on its east, and the meadow
+  // by the gorge's mouth where the river turns south to the village. Scripts: Data/scripts/carpathia_route_2.txt
+  "markers": [
+    { "name": "gorge_mouth", "at": [-352, 4, 330], "yaw": 180 },
+    { "name": "gorge_middle", "at": [-346, 17, 200], "yaw": 180 },
+    { "name": "gorge_head", "at": [-352, 31, 96], "yaw": 180 }
+  ],
+  "zones": [
+    {
+      "name": "route_2_gorge",
+      "polygon": [[-386, 170], [-362, 170], [-362, 250], [-386, 250]],
+      "minY": 8, "maxY": 24,
+      "slots": [
+        { "species": "Chirpet", "minLevel": 4, "maxLevel": 6, "weight": 25 },
+        { "species": "Pupazel", "minLevel": 4, "maxLevel": 6, "weight": 25, "time": "Day" },
+        { "species": "Trillet", "minLevel": 4, "maxLevel": 6, "weight": 25, "time": "Night" },
+        { "species": "Harciog", "minLevel": 4, "maxLevel": 6, "weight": 25 },
+        { "species": "Buburel", "minLevel": 4, "maxLevel": 6, "weight": 25 }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "hiker_gorge", "at": [-360, 13, 225], "yaw": 90, "look": "hiker", "displayName": "Hiker",
+      "lines": ["The rock here is red all the way down. The old people say a dragon bled on it once. I say it's iron."]
+    }
+  ],
+  "trees": [
+    { "at": [-382, 290], "kind": "pine" },
+    { "at": [-300, 330], "kind": "round", "size": 0.9 }
+  ]
+}

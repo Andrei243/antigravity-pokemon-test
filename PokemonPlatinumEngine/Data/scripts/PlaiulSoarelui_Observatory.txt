@@ -1,0 +1,62 @@
+# Professor Ilie Sorescu's observatory on the first pass (plan 46 · CP18, its second sitting): the chapters' P6, the sun
+# through the telescope's filter, the bear mask's pattern and a handful of felt and fur for the crafting kit (Costel's
+# spare kit if the bag has none), and the old horse behind the dome, which nobody names. VAR_CARPATHIA_STORY is
+# vatra_nucului.txt's count. The lines are our own.
+
+
+# In at the door for the first time
+script OnEnter
+  if var VAR_CARPATHIA_STORY != 7 end
+  scene "Ilie's observatory"
+  face player ilie_observatory
+  speaker "Professor Sorescu"
+  say "Shut the door, you're letting the weather in. So. You're Doina's new one. She rang. She rings a great deal."
+  say "Come here. Look through this. No, not like that, there's a filter on it, I'm not a monster. There."
+  text "Through the dark glass the sun is a slow orange coin, and at its rim tiny flames curl and drop back."
+  say "That's the clock the whole country keeps, whether it knows it or not. Seasons, harvests, the hour you wake up."
+  say "The sun does not stand still, and that is its only mercy. Remember I said that. I'll want the credit later."
+  say "I knew a man in the capital who loved the sun too much. Wanted it to stop and look at him. ...Never mind him."
+  say "Doina gives tales. I give something you can hold. A pattern for a mask, the bear's, the old winter dances' oldest."
+  craft learn "mask_bear"
+  fanfare keyitem
+  text "{player} learned the pattern for the Bear Mask!"
+  craft has
+  if result == 1 goto HasKit
+  say "You've no kit to make it with? Costel! Our spare kit, the one with the good needle."
+  speaker "Costel"
+  say "Here! It's a bit full of fluff. That's on purpose, mostly."
+  craft give kit
+  fanfare keyitem
+  text "{player} received the Crafting Kit!"
+  speaker "Professor Sorescu"
+label HasKit
+  craft give "Soft Fluff" 6
+  craft give "Night Fur" 4
+  say "And some felt and fur to start it with. Masks want patience more than fur, but fur helps."
+  text "{player} put the felt and fur into the kit."
+  say "Now go round the back and say good morning to the old horse. He eats embers from the stove, the old show-off."
+  say "Won't eat anything else. I've tried hay. He looked at me as if I'd insulted his grandmother."
+  setvar VAR_CARPATHIA_STORY 8
+  objective carpathiaMap
+  endscene
+  end
+
+
+# The professor, after the first scene
+script Ilie
+  face ilie_observatory player
+  speaker "Professor Sorescu"
+  if var VAR_CARPATHIA_STORY >= 9 goto Out
+  say "Costel's waiting outside with his map. He's been folding and unfolding it since breakfast."
+  end
+label Out
+  say "Still here? The sun's moved a whole hand since you came in. Go and see the country before it moves again."
+  end
+
+
+# Costel, back inside after the map
+script Costel
+  face costel_observatory player
+  speaker "Costel"
+  say "I'm writing down where the sun set yesterday, to the minute. The professor checks. He always checks."
+  end

@@ -1,0 +1,69 @@
+{
+  "displayName": {
+    "en": [
+      "Ochișoara Pokémon Center"
+    ],
+    "text": [
+      "Centrul Pokémon din Ochișoara"
+    ]
+  },
+  "people": {
+    "nurse": {
+      "name": {
+        "en": [
+          "Nurse Joy"
+        ],
+        "text": [
+          "Asistenta Joy"
+        ]
+      }
+    },
+    "12,3": {
+      "name": {
+        "en": [
+          "PC Terminal"
+        ],
+        "text": [
+          "Terminal PC"
+        ]
+      }
+    },
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Clerk: Welcome! On the plateau the shop counter is in the Pokémon Center too."
+        ],
+        "text": [
+          "Vânzător: Bun venit! Pe platou, tejgheaua magazinului e tot în Centrul Pokémon."
+        ]
+      }
+    },
+    "student": {
+      "name": {
+        "en": [
+          "Traveller"
+        ],
+        "text": [
+          "Călător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I walked up the Red Gorge this morning. The river's loud, but the path is kind."
+        ],
+        "text": [
+          "Am urcat azi-dimineață prin Strunga Roșie. Râul e gălăgios, dar poteca e blândă."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

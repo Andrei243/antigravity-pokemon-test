@@ -1,0 +1,51 @@
+{
+  "displayName": {
+    "en": [
+      "Professor Lupescu's Lab"
+    ],
+    "text": [
+      "Laboratorul profesoarei Lupescu"
+    ]
+  },
+  "people": {
+    "doina_lab": {
+      "name": {
+        "en": [
+          "Professor Lupescu"
+        ],
+        "text": [
+          "Profesoara Lupescu"
+        ]
+      }
+    },
+    "mara_lab": {
+      "name": {
+        "en": [
+          "Mara"
+        ],
+        "text": [
+          "Mara"
+        ]
+      }
+    },
+    "researcher_lab": {
+      "name": {
+        "en": [
+          "Researcher"
+        ],
+        "text": [
+          "Cercetător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The professor writes every tale down the night she hears it. Some of those notebooks are older than me."
+        ],
+        "text": [
+          "Profesoara scrie fiecare poveste chiar în noaptea în care o aude. Unele caiete sunt mai vechi decât mine."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

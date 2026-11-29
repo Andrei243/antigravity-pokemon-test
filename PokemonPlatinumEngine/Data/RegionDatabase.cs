@@ -1302,6 +1302,8 @@ public static class RegionDatabase
                 // fisherman's hut on the bank
                 "VatraNucului_PlayersHouse_1F", "VatraNucului_PlayersHouse_2F", "VatraNucului_FloareasHouse",
                 "VatraNucului_Farmhouse", "VatraNucului_NeighboursHouse", "VatraNucului_FishermansHut",
+                // (CP18's second sitting) Ochișoara's lab, Pokémon Center and clockmaker's, and Plaiul Soarelui's observatory
+                "Ochisoara_DoinasLab", "Ochisoara_PokemonCenter", "Ochisoara_Clockmaker", "PlaiulSoarelui_Observatory",
             }
         },
         // Side regions stand after the chain (plan 23 · Z17)

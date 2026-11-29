@@ -5,8 +5,10 @@
 # VAR_CARPATHIA_STORY, the prologue's count, kept here for every place of it:
 #   0 a new game, in the bedroom                      3 the rival's battle under the walnut tree; home to sleep
 #   1 Mom: the sezatoare at Bunica Floarea's         4 the next morning: up to the hill farm
-#   2 the painted chest, a starter; out to the tree  5 the pony lent; north toward the Red Gorge (CP20 on)
-# The prologue's P5 to P7 (Doina's lab in Ochișoara, Ilie's observatory, the country open) wait for plan 46 · CP20's towns.
+#   2 the painted chest, a starter; out to the tree  5 the pony lent; north up the Red Gorge to Ochișoara
+#   6 Doina's lab: the Pokédex, the Book, the tale   7 Mara's catching lesson; up Route 3 to the observatory
+#   8 Ilie's observatory: the bear mask's pattern    9 Costel's map at the door: the country is open
+# P5 is Ochisoara_DoinasLab.txt's and ochisoara.txt's, P6 PlaiulSoarelui_Observatory.txt's, P7 plaiul_soarelui.txt's.
 
 
 # P3: out under the walnut tree after the chest, the rival's battle at once while the village watches

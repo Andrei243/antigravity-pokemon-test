@@ -250,6 +250,7 @@ if (mode == "open") h.OpenMode();
 if (mode == "carpathia") h.CarpathiaMode();
 // Plan 46 · CP18: Carpathia's home village, Vatra Nucului, for the user's judgement (not part of all)
 if (mode == "vatra") h.VatraMode();
+if (mode == "ochisoara") h.OchisoaraMode();
 if (mode == "openseasons") h.OpenSeasonsMode();
 if (mode == "beats") h.LegendBeatsMode();
 if (mode == "seasons") h.SeasonsMode();

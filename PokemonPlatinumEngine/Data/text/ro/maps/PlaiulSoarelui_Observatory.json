@@ -1,0 +1,33 @@
+{
+  "displayName": {
+    "en": [
+      "Plaiul Soarelui Observatory"
+    ],
+    "text": [
+      "Observatorul de pe Plaiul Soarelui"
+    ]
+  },
+  "people": {
+    "ilie_observatory": {
+      "name": {
+        "en": [
+          "Professor Sorescu"
+        ],
+        "text": [
+          "Profesorul Sorescu"
+        ]
+      }
+    },
+    "costel_observatory": {
+      "name": {
+        "en": [
+          "Costel"
+        ],
+        "text": [
+          "Costel"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

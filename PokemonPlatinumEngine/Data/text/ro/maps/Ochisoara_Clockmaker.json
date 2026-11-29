@@ -1,0 +1,40 @@
+{
+  "displayName": {
+    "en": [
+      "The Clockmaker's House"
+    ],
+    "text": [
+      "Casa ceasornicarului"
+    ]
+  },
+  "people": {
+    "clockmaker": {
+      "name": {
+        "en": [
+          "Clockmaker"
+        ],
+        "text": [
+          "Ceasornicar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Tick, tock. Every clock in Ochișoara passes through these hands sooner or later. The tower's is the only one I'm not allowed to touch."
+        ],
+        "text": [
+          "Tic, tac. Orice ceas din Ochișoara îmi trece prin mâini mai devreme sau mai târziu. Doar pe cel din turn n-am voie să-l ating."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "7,3": {
+      "en": [
+        "Clocks on every wall, each a few minutes off the next. Not one of them agrees with the tower."
+      ],
+      "text": [
+        "Ceasuri pe fiecare perete, fiecare cu câteva minute pe lângă celălalt. Niciunul nu e de acord cu turnul."
+      ]
+    }
+  }
+}

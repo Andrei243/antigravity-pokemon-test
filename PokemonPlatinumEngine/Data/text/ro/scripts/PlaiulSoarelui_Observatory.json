@@ -1,0 +1,192 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "Professor Sorescu"
+      ],
+      "text": [
+        "Profesorul Sorescu"
+      ]
+    },
+    {
+      "en": [
+        "Shut the door, you're letting the weather in. So. You're Doina's new one. She rang. She rings a great deal."
+      ],
+      "text": [
+        "Închide ușa, lași vremea să intre. Deci. Tu ești noul Doinei. A sunat. Sună foarte des."
+      ]
+    },
+    {
+      "en": [
+        "Come here. Look through this. No, not like that, there's a filter on it, I'm not a monster. There."
+      ],
+      "text": [
+        "Vino-ncoace. Uită-te prin asta. Nu, nu așa, are filtru, nu sunt un monstru. Așa."
+      ]
+    },
+    {
+      "en": [
+        "Through the dark glass the sun is a slow orange coin, and at its rim tiny flames curl and drop back."
+      ],
+      "text": [
+        "Prin sticla întunecată soarele e o monedă portocalie și leneșă, iar pe margine flăcări mici se încolăcesc și cad înapoi."
+      ]
+    },
+    {
+      "en": [
+        "That's the clock the whole country keeps, whether it knows it or not. Seasons, harvests, the hour you wake up."
+      ],
+      "text": [
+        "Ăsta e ceasul după care merge toată țara, că știe sau nu. Anotimpuri, recolte, ora la care te trezești."
+      ]
+    },
+    {
+      "en": [
+        "The sun does not stand still, and that is its only mercy. Remember I said that. I'll want the credit later."
+      ],
+      "text": [
+        "Soarele nu stă pe loc, și asta e singura lui milă. Ține minte că am zis-o eu. O să vreau meritul mai târziu."
+      ]
+    },
+    {
+      "en": [
+        "I knew a man in the capital who loved the sun too much. Wanted it to stop and look at him. ...Never mind him."
+      ],
+      "text": [
+        "Am cunoscut un om în capitală care iubea soarele prea mult. Voia să se oprească și să se uite la el. ...Lasă-l."
+      ]
+    },
+    {
+      "en": [
+        "Doina gives tales. I give something you can hold. A pattern for a mask, the bear's, the old winter dances' oldest."
+      ],
+      "text": [
+        "Doina dă povești. Eu dau ceva ce poți ține în mână. Un tipar de mască, a ursului, cea mai veche din dansurile de iarnă."
+      ]
+    },
+    {
+      "en": [
+        "{player} learned the pattern for the Bear Mask!"
+      ],
+      "text": [
+        "{player} a învățat tiparul Măștii de Urs!"
+      ]
+    },
+    {
+      "en": [
+        "You've no kit to make it with? Costel! Our spare kit, the one with the good needle."
+      ],
+      "text": [
+        "N-ai trusă să o faci? Costel! Trusa noastră de rezervă, aia cu acul bun."
+      ]
+    },
+    {
+      "en": [
+        "Costel"
+      ],
+      "text": [
+        "Costel"
+      ]
+    },
+    {
+      "en": [
+        "Here! It's a bit full of fluff. That's on purpose, mostly."
+      ],
+      "text": [
+        "Poftim! E cam plină de puf. Intenționat, în mare parte."
+      ]
+    },
+    {
+      "en": [
+        "{player} received the Crafting Kit!"
+      ],
+      "text": [
+        "{player} a primit Trusa de Meșteșug!"
+      ]
+    },
+    {
+      "en": [
+        "Professor Sorescu"
+      ],
+      "text": [
+        "Profesorul Sorescu"
+      ]
+    },
+    {
+      "en": [
+        "And some felt and fur to start it with. Masks want patience more than fur, but fur helps."
+      ],
+      "text": [
+        "Și niște pâslă și blană să începi. Măștile vor mai multă răbdare decât blană, dar blana ajută."
+      ]
+    },
+    {
+      "en": [
+        "{player} put the felt and fur into the kit."
+      ],
+      "text": [
+        "{player} a pus pâsla și blana în trusă."
+      ]
+    },
+    {
+      "en": [
+        "Now go round the back and say good morning to the old horse. He eats embers from the stove, the old show-off."
+      ],
+      "text": [
+        "Acum du-te în spate și spune bună dimineața calului bătrân. Mănâncă jar din sobă, fălosul."
+      ]
+    },
+    {
+      "en": [
+        "Won't eat anything else. I've tried hay. He looked at me as if I'd insulted his grandmother."
+      ],
+      "text": [
+        "Altceva nu mănâncă. Am încercat cu fân. S-a uitat la mine de parcă i-aș fi jignit bunica."
+      ]
+    }
+  ],
+  "Ilie": [
+    {
+      "en": [
+        "Professor Sorescu"
+      ],
+      "text": [
+        "Profesorul Sorescu"
+      ]
+    },
+    {
+      "en": [
+        "Costel's waiting outside with his map. He's been folding and unfolding it since breakfast."
+      ],
+      "text": [
+        "Costel te așteaptă afară cu harta lui. O împăturește și o desface de la micul-dejun."
+      ]
+    },
+    {
+      "en": [
+        "Still here? The sun's moved a whole hand since you came in. Go and see the country before it moves again."
+      ],
+      "text": [
+        "Tot aici? Soarele s-a mutat o palmă întreagă de când ai intrat. Du-te să vezi țara până nu se mută iar."
+      ]
+    }
+  ],
+  "Costel": [
+    {
+      "en": [
+        "Costel"
+      ],
+      "text": [
+        "Costel"
+      ]
+    },
+    {
+      "en": [
+        "I'm writing down where the sun set yesterday, to the minute. The professor checks. He always checks."
+      ],
+      "text": [
+        "Scriu unde a apus soarele ieri, la minut. Profesorul verifică. Verifică mereu."
+      ]
+    }
+  ]
+}

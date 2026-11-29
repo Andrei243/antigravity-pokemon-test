@@ -1,0 +1,34 @@
+# Plaiul Soarelui, the high pasture on the first pass with Professor Ilie Sorescu's observatory (plan 46 · CP18, its
+# second sitting), on the open world's engine: its places are Data/world3d/carpathia/places/plaiul_soarelui.json. The
+# dome's own scene is PlaiulSoarelui_Observatory.txt. VAR_CARPATHIA_STORY is vatra_nucului.txt's count. The lines are
+# our own, on the beats of plan 46's chapters (the prologue's P7).
+
+
+# P7: out of the dome, Costel unfolds the map of the country
+script TheCountryOpens
+  scene "The country opens"
+  faceto player costel_door
+  speaker "Costel"
+  say "Wait, wait! The professor said to show you this. Here, hold that corner. The wind wants it more than we do."
+  text "Costel unfolds a map of the whole country, pinned at the corners with stones from the pasture."
+  say "Eight places, and a leader in each of them. The coast, the delta, the high pass, the salt mine, the north..."
+  say "You can take them in any order you like. My professor says the sun doesn't mind which way you go round."
+  say "And put my number in your phone. If the professor finds something in the sky, I'm the one who has to ring."
+  addcontact carpathia_ilie
+  addcontact carpathia_costel
+  speaker "Costel"
+  say "Off you go, then. The plains, the passes, the whole country's open. Come back and tell us what you find!"
+  setflag FLAG_CARPATHIA_HIDE_COSTEL_DOOR
+  setflag FLAG_CARPATHIA_COSTEL_INSIDE
+  setvar VAR_CARPATHIA_STORY 9
+  objective carpathiaFree
+  endscene
+  end
+
+
+# The lean bronze horse in the stall behind the dome, under its ragged blanket, its mane smouldering like banked coals
+# (Nazdravan, plan 46's chapters' section 9: nobody names it)
+script OldHorse
+  cry own
+  text "The old horse under the blanket chews on something that glows. Its mane smoulders like the coals of a stove."
+  end
