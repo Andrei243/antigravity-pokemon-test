@@ -24,13 +24,26 @@ public static class Translated
             string key = tilde < 0 ? job.Key : job.Key[..tilde];
             string? spoken = LineOf(language, key, job.English) is { } line ? SpokenOf(line, tilde < 0 ? "" : job.Key[tilde..]) : null;
             if (spoken == null) { dropped++; continue; }
-            job.Text = spoken;
+            job.Text = WithoutSpeaker(spoken, job.English, job.Text);
             job.Respelled = null; // the lexicon's respellings are English sounds
             kept.Add(job);
         }
         jobs.Jobs = kept;
         jobs.Language = language;
         return (jobs, dropped);
+    }
+
+    /// <summary>
+    /// The translation without the speaker's name before it ("Înotător Miranda: …"), where the catalogue took the English's
+    /// off ("Swimmer Miranda: …" spoken as "…"): a trainer's lines of an overlay are written with their name first, and
+    /// the name said aloud is no part of the line (and Gemini refused some lines for it).
+    /// </summary>
+    public static string WithoutSpeaker(string translated, string english, string spokenEnglish)
+    {
+        if (spokenEnglish.Length == 0 || english == spokenEnglish || !english.EndsWith(spokenEnglish, StringComparison.Ordinal)
+            || !english[..^spokenEnglish.Length].TrimEnd().EndsWith(':')) return translated;
+        int colon = translated.IndexOf(": ", StringComparison.Ordinal);
+        return colon > 0 && colon <= 48 ? translated[(colon + 2)..].TrimStart() : translated;
     }
 
     /// <summary>The language's line for a key of the catalogue, or null where it has none that translates <paramref name="english"/>.</summary>
