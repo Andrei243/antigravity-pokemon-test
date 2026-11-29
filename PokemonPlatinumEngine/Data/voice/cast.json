@@ -645,6 +645,23 @@
       "note": "first spoken at azalea_gym.txt(12)",
       "provisional": true
     },
+    "bunica_floarea": {
+      "note": "first spoken at VatraNucului_FloareasHouse.txt(15)",
+      "brief": {
+        "register": "woman",
+        "age": "elder",
+        "pitch": "low",
+        "pace": "slow",
+        "manner": "Bunica Floarea, a village elder telling tales by the stove: unhurried, kindly, a little mischievous"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "bf_alice:0.6,af_nicole:0.4",
+        "speed": 0.9,
+        "pitch": 0.94,
+        "accent": "en-gb"
+      }
+    },
     "burgh": {
       "note": "first spoken at castelia_city_gym.txt(36)",
       "provisional": true
@@ -10117,6 +10134,23 @@
       "note": "first spoken at regions/Kalos.json",
       "provisional": true
     },
+    "professor_lupescu": {
+      "note": "first spoken at VatraNucului_FloareasHouse.txt(27)",
+      "brief": {
+        "register": "woman",
+        "age": "middle-aged",
+        "pitch": "middle",
+        "pace": "even",
+        "manner": "Professor Doina Lupescu of Carpathia, a collector of folk tales: warm, curious and quietly amused, a teacher who listens"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "bf_emma:0.6,af_sarah:0.4",
+        "speed": 0.97,
+        "pitch": 0.99,
+        "accent": "en-gb"
+      }
+    },
     "professor_oak": {
       "note": "first spoken at pallet_town_oaks_lab.txt(12)",
       "provisional": true
@@ -10749,6 +10783,14 @@
     },
     "shelly": {
       "note": "first spoken at route_119_weather_institute_2f.txt(21)",
+      "provisional": true
+    },
+    "shepherd": {
+      "note": "first spoken at carpathia_route_1.txt(8)",
+      "provisional": true
+    },
+    "shepherds_wife": {
+      "note": "first spoken at VatraNucului_Farmhouse.txt(7)",
       "provisional": true
     },
     "shielbert": {
@@ -11662,6 +11704,7 @@
     "Buena": "buena",
     "Bug Catcher": "look:bug_catcher",
     "Bugsy": "bugsy",
+    "Bunica Floarea": "bunica_floarea",
     "Burgh": "burgh",
     "Butler": "look:butler",
     "Byron": "byron",
@@ -12083,6 +12126,7 @@
     "Prof. Oak": "prof_oak",
     "Prof. Rowan": "rowan",
     "Prof. Sycamore": "prof_sycamore",
+    "Professor Lupescu": "professor_lupescu",
     "Professor Oak": "professor_oak",
     "Professor Rowan": "rowan",
     "Professor Sada": "professor_sada",
@@ -12153,6 +12197,8 @@
     "Shauna": "shauna",
     "Shauntal": "shauntal",
     "Shelly": "shelly",
+    "Shepherd": "shepherd",
+    "Shepherd's Wife": "shepherds_wife",
     "Shielbert": "shielbert",
     "Shop Boy": "shop_boy",
     "Shop Girl": "shop_girl",

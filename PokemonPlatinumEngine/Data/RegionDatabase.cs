@@ -278,7 +278,7 @@ public enum TravelCheck
 /// <summary>
 /// The regions in the order the journey takes them (plan 18 · W10, the user's answer of 2026-10-12): Sinnoh first,
 /// where every new game begins, then the others in generation order, Kanto, Johto, Hoenn, Unova and so on to Paldea,
-/// each reached from the one before by finishing its story. Nothing leads back from the last, and nothing is asked
+/// each reached from the one before by finishing its story (Carpathia, our own tenth, after Paldea since plan 46 · CP18). Nothing leads back from the last, and nothing is asked
 /// about where to begin.
 /// </summary>
 public static class RegionDatabase
@@ -292,6 +292,9 @@ public static class RegionDatabase
     public const string Alola = "Alola";
     public const string Galar = "Galar";
     public const string Paldea = "Paldea";
+
+    /// <summary>The tenth region, of our own (plan 46): Romania's Carpathians, plains and delta, after Paldea in the chain.</summary>
+    public const string Carpathia = "Carpathia";
 
     /// <summary>Sinnoh's past, a side region off the chain (plan 23 · Z17), reached through Celestic Town's ruins.</summary>
     public const string Hisui = "Hisui";
@@ -1280,6 +1283,27 @@ public static class RegionDatabase
                 "Mesagoza_AceCourt",
             }
         },
+        new()
+        {
+            Id = Carpathia, Name = "Carpathia", Generation = 10, File = RegionFiles.Load(Carpathia),
+            // Carpathia on the open world's engine (plan 46 · CP18; plan 32), as Galar and Paldea are: its outdoors are the
+            // open map "Carpathia" (Data/world3d/carpathia), and these its grid rooms behind their doors. A new game begun
+            // there wakes in the player's room in Vatra Nucului on the evening of the sezatoare. A Champion come across
+            // from Paldea lands inside the house's door: the chapters put the landing on Pescarusa's quay, with Doina
+            // riding them in to the village, and that quay is plan 46 · CP19's; until it stands the house is the stand-in
+            Start = new MapSpot("VatraNucului_PlayersHouse_2F", 4, 6, Direction.Down),
+            Arrival = new MapSpot("VatraNucului_PlayersHouse_1F", 6, 10, Direction.Up),
+            // Where a return to Carpathia lands (plan 18 · W8): inside the same door until CP19's harbour stands
+            Harbour = new MapSpot("VatraNucului_PlayersHouse_1F", 6, 10, Direction.Up),
+            Maps = new[]
+            {
+                // Plan 46 · CP18: Vatra Nucului's rooms, the player's house on its two floors, Bunica Floarea's house where
+                // the sezatoare is held, the rival's family's farmhouse on the hill, a neighbour's house and the
+                // fisherman's hut on the bank
+                "VatraNucului_PlayersHouse_1F", "VatraNucului_PlayersHouse_2F", "VatraNucului_FloareasHouse",
+                "VatraNucului_Farmhouse", "VatraNucului_NeighboursHouse", "VatraNucului_FishermansHut",
+            }
+        },
         // Side regions stand after the chain (plan 23 · Z17)
         new()
         {
@@ -1354,6 +1378,10 @@ public static class RegionDatabase
         // From Galar by air (plan 33 · GL7): the airline's attendant in the airfield's lounge by Wyndon's station, shown by
         // GalarHallOfFame; the plane lands in Paldea since plan 34 · PD1 gave it maps
         new() { From = Galar, To = Paldea, Transport = Transport.Plane, Vessel = "plane", DepartureMap = "Wyndon_Airfield" },
+        // From Paldea by sea (plan 46 · CP18): the ship's sailor in Los Platos's Pokémon Center, Paldea's harbour where a
+        // return lands, once Paldea's Hall of Fame is entered (the room's own person, shown by PaldeaHallOfFame); the
+        // chapters land it on Pescărușa's quay, CP19's, so until that stands it lands inside the player's house
+        new() { From = Paldea, To = Carpathia, Transport = Transport.Boat, Vessel = "ship", DepartureMap = "LosPlatos_PokemonCenter" },
         // The branches (plan 23 · Z17, decision 3): Hisui off Sinnoh, through the light at the heart of the ancient painting
         // in Celestic Town's ruins once Sinnoh's Hall of Fame is entered (celestic_town_cave.txt's Painting, `travel to`),
         // and back by the stone on Prelude Beach (prelude_beach.txt's Stone). No attendant: the scene is the way

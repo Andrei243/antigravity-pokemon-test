@@ -1,0 +1,40 @@
+{
+  "displayName": {
+    "en": [
+      "Fisherman's Hut"
+    ],
+    "text": [
+      "Coliba pescarului"
+    ]
+  },
+  "people": {
+    "fishermans_wife": {
+      "name": {
+        "en": [
+          "Fisherman's Wife"
+        ],
+        "text": [
+          "Nevasta pescarului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "He says the Red River runs red in spring from the gorge's clay. I say it's from his stories."
+        ],
+        "text": [
+          "El zice că Râul Roșu curge roșu primăvara de la lutul strungii. Eu zic că de la poveștile lui."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "3,3": {
+      "en": [
+        "Nets and floats, mended a hundred times. Some of the knots are older than the hut."
+      ],
+      "text": [
+        "Plase și plute, cârpite de-o sută de ori. Unele noduri sunt mai bătrâne decât coliba."
+      ]
+    }
+  }
+}

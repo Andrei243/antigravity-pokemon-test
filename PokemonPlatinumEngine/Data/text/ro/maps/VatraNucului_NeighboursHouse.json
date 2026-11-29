@@ -1,0 +1,40 @@
+{
+  "displayName": {
+    "en": [
+      "Badea Ion's House"
+    ],
+    "text": [
+      "Casa lui Badea Ion"
+    ]
+  },
+  "people": {
+    "badea_ion": {
+      "name": {
+        "en": [
+          "Badea Ion"
+        ],
+        "text": [
+          "Badea Ion"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "That walnut tree in the square was planted the year the river last flooded. It has seen more battles than I have."
+        ],
+        "text": [
+          "Nucul din piață a fost sădit în anul când s-a revărsat râul ultima oară. A văzut mai multe lupte decât mine."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "7,3": {
+      "en": [
+        "Jars of walnuts in honey, labelled by year. The oldest is older than you."
+      ],
+      "text": [
+        "Borcane cu nuci în miere, etichetate pe ani. Cel mai vechi e mai bătrân decât tine."
+      ]
+    }
+  }
+}

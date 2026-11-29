@@ -4317,6 +4317,17 @@ script GalarNewGame
   return
 
 
+# What a game starts with in Carpathia (plan 46 · CP18), run for every new game as each region's <Region>NewGame is: the
+# prologue's people hidden until their scenes (vatra_nucului.txt's header has the count). It may only set flags: it runs
+# with no screen. The professor and the rival are at Bunica Floarea's from the start, for the evening of the tales
+script CarpathiaNewGame
+  setflag FLAG_CARPATHIA_HIDE_DOINA_WALNUT
+  setflag FLAG_CARPATHIA_HIDE_RIVAL_WALNUT
+  setflag FLAG_CARPATHIA_HIDE_RIVAL_FARM
+  setflag FLAG_CARPATHIA_STORY_BEGUN
+  return
+
+
 # What a game starts with in Paldea (plan 34 · PD1), run for every new game as each region's <Region>NewGame is: the
 # first chapter's people hidden until their scenes (cabo_poco.txt's header has the count). It may only set flags: it
 # runs with no screen. The director at the player's house is there from the start, for the first morning

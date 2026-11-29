@@ -163,6 +163,9 @@ public class RematchParityTests
         // A side region with no Gyms and no League (plan 23 · Z17): its Nobles and the Pearl and Diamond Clans' wardens
         // are fought in plan 23 · Z19 and Z20: Z19's Kleavor is calmed once, for good, and Z20 decides for the rest
         [RegionDatabase.Hisui] = "plan 23 · Z20 (Hisui's other Nobles and wardens; Z19's Kleavor is calmed once)",
+        // Plan 46 · CP18 built only the home village and the rival's first battle: the leaders, the League and their
+        // rematches are CP19 to CP27's
+        [RegionDatabase.Carpathia] = "plan 46 · CP19 to CP27 (Carpathia's gyms, League and rematches)",
     };
 
     private static IEnumerable<TrainerRecord> Everyone() =>

@@ -248,6 +248,8 @@ if (mode == "openproto") h.OpenPrototypeMode();
 if (mode == "open") h.OpenMode();
 // Plan 46 · CP17: Carpathia's seven ways of building and the castle on its crag, on a lab world of their own (not part of all)
 if (mode == "carpathia") h.CarpathiaMode();
+// Plan 46 · CP18: Carpathia's home village, Vatra Nucului, for the user's judgement (not part of all)
+if (mode == "vatra") h.VatraMode();
 if (mode == "openseasons") h.OpenSeasonsMode();
 if (mode == "beats") h.LegendBeatsMode();
 if (mode == "seasons") h.SeasonsMode();

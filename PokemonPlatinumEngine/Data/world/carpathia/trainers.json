@@ -1,0 +1,56 @@
+[
+  {
+    "id": "carpathia_rival_1a",
+    "name": "Radu",
+    "class": "Rival",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 100,
+    "party": [
+      {
+        "species": "Salamint",
+        "level": 5,
+        "ivScale": 0,
+        "personality": 1209347123
+      }
+    ]
+  },
+  {
+    "id": "carpathia_rival_1b",
+    "name": "Radu",
+    "class": "Rival",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 100,
+    "party": [
+      {
+        "species": "Pelicub",
+        "level": 5,
+        "ivScale": 0,
+        "personality": 884210947
+      }
+    ]
+  },
+  {
+    "id": "carpathia_rival_1c",
+    "name": "Radu",
+    "class": "Rival",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 100,
+    "party": [
+      {
+        "species": "Lynkit",
+        "level": 5,
+        "ivScale": 0,
+        "personality": 1631098275
+      }
+    ]
+  }
+]

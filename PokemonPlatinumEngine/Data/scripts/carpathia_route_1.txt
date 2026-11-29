@@ -1,0 +1,12 @@
+# Route 1's first stretch, north out of Vatra Nucului (plan 46 · CP18). VAR_CARPATHIA_STORY is vatra_nucului.txt's count.
+
+
+# Where the road narrows between the hills: the shepherd and the flock coming down from the summer pastures, who turn the
+# player back until the way on to the Red Gorge and Ochișoara is built (plan 46 · CP20)
+script TheNarrows
+  faceto player shepherd_narrows
+  speaker "Shepherd"
+  say "Whoa, whoa! You'll never get through the narrows now. There are two hundred sheep between here and the gorge."
+  say "They'll be down by the river in a day or two. Come back then, and the road's yours."
+  walkto player route_1_narrows
+  end

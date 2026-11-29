@@ -1,0 +1,52 @@
+# The player's house in Vatra Nucului, downstairs (plan 46 · CP18). The lines are our own, on the chapters' P1 and the
+# morning before P4. VAR_CARPATHIA_STORY is vatra_nucului.txt's count. A Champion who crosses in from Paldea lands inside
+# the door with the story at 0 (the stand-in for Pescărușa's quay, plan 46 · CP19), and has the same evening.
+
+
+# Coming down on the evening of the sezatoare (or in through the door from Paldea), and down again the next morning
+script OnEnter
+  if var VAR_CARPATHIA_STORY == 0 goto Evening
+  if var VAR_CARPATHIA_STORY == 3 goto Morning
+  end
+label Evening
+  scene "The evening of the tales"
+  face mom player
+  speaker "Mom"
+  if var CROSSED_IN == 1 goto Champion
+  say "There you are! Put your good vest on. Tonight's the șezătoare at Bunica Floarea's, and the whole village is going."
+  goto Professor
+label Champion
+  say "You must be the traveller the professor brought up from the coast! Come in, come in, you're staying with us."
+  say "And just in time. Tonight's the șezătoare at Bunica Floarea's, and the whole village is going."
+label Professor
+  say "The professor from the plateau has come down to hear the old people's tales. She's brought something in a painted chest."
+  say "Bunica's house is the one across the square with the porch. Go on, I'll be along with the cakes."
+  setflag FLAG_HAS_RUNNING_SHOES
+  setvar VAR_CARPATHIA_STORY 1
+  objective carpathiaChest
+  endscene
+  end
+label Morning
+  scene "The morning after the tales"
+  face mom player
+  speaker "Mom"
+  say "Good morning, sleepyhead. The shepherd's child was at the door at sunrise asking for you. Twice."
+  say "Go on up to the hill farm, then. The track starts behind our house. And come back for a rest whenever you need one."
+  setvar VAR_CARPATHIA_STORY 4
+  objective carpathiaFarm
+  endscene
+  end
+
+
+# Mom: a rest whenever the team has one
+script Mom
+  if party > 0 goto Rest
+  speaker "Mom"
+  say "Bunica Floarea's house is across the square, the one with the porch. Don't keep the professor waiting!"
+  end
+label Rest
+  sayown
+  heal
+  fanfare heal
+  call NextHint
+  end

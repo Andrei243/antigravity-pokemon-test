@@ -1,0 +1,37 @@
+{
+  "displayName": {
+    "en": [
+      "{player}'s Home"
+    ],
+    "text": [
+      "Casa lui {player}"
+    ]
+  },
+  "people": {},
+  "signs": {
+    "1,4": {
+      "en": [
+        "Books of old tales, their spines worn white. One falls open at a drawing of a dragon over a sleeping village."
+      ],
+      "text": [
+        "Cărți cu povești vechi, cu cotoarele roase până la alb. Una se deschide singură la desenul unui balaur deasupra unui sat adormit."
+      ]
+    },
+    "3,4": {
+      "en": [
+        "It's your wardrobe. A woven vest for the evening hangs on the door."
+      ],
+      "text": [
+        "E dulapul tău. Pe ușă atârnă o vestă țesută, pentru seara asta."
+      ]
+    },
+    "2,3": {
+      "en": [
+        "An icon painted on glass, of a saint and a bright-eyed Pokémon nobody can name."
+      ],
+      "text": [
+        "O icoană pe sticlă, cu un sfânt și un Pokémon cu ochi vioi pe care nu-l știe nimeni pe nume."
+      ]
+    }
+  }
+}

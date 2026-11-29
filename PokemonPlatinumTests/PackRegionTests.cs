@@ -8,7 +8,7 @@ namespace PokemonPlatinumTests;
 
 /// <summary>
 /// Plan 16 · T14, the last part: a region a pack adds. The sample pack <c>samples/packs/tidemark-isle</c> adds
-/// Tidemark, a town and one room, after Paldea (after Galar until Paldea had maps, plan 34 · PD1; after Alola until Galar had them, plan 33 · GL1). Most of it is read by hand with the pack handed over (<c>over</c>,
+/// Tidemark, a town and one room, after Carpathia (after Paldea until Carpathia had maps, plan 46 · CP18; after Galar until Paldea had them, plan 34 · PD1; after Alola until Galar had them, plan 33 · GL1). Most of it is read by hand with the pack handed over (<c>over</c>,
 /// <see cref="RegionDatabase.With"/>); where the game reads through the packs in use (its maps, its trainers, its songs)
 /// the pack is put in use and put back, and the class runs alone.
 /// </summary>
@@ -69,14 +69,14 @@ public class PackRegionTests
         Assert.Equal(new[] { "Tidemark", "TidemarkTown_House" }, tidemark.Maps);
         Assert.Same(tidemark, chain.RegionOfMap("TidemarkTown_House"));
 
-        // Right after Paldea, the last region with maps and the last of the chain
+        // Right after Carpathia, the last region with maps and the last of the chain (since plan 46 · CP18)
         var ids = chain.Regions.Select(r => r.Id).ToList();
-        Assert.Equal(ids.IndexOf(RegionDatabase.Paldea) + 1, ids.IndexOf("Tidemark"));
-        // The way from Paldea goes to Tidemark by ferry, with its ferryman; Paldea had no way on, so none goes on from Tidemark
-        var into = chain.LinkFrom(RegionDatabase.Paldea)!;
+        Assert.Equal(ids.IndexOf(RegionDatabase.Carpathia) + 1, ids.IndexOf("Tidemark"));
+        // The way from Carpathia goes to Tidemark by ferry, with its ferryman; Carpathia had no way on, so none goes on from Tidemark
+        var into = chain.LinkFrom(RegionDatabase.Carpathia)!;
         Assert.Equal("Tidemark", into.To);
         Assert.Equal("ferry", into.VesselWord);
-        Assert.Equal("LosPlatos_PokemonCenter", into.DepartureMap);
+        Assert.Equal("VatraNucului_FishermansHut", into.DepartureMap);
         Assert.True(into.Attendant!.IsTransportAttendant);
         Assert.Null(chain.LinkFrom("Tidemark"));
         Assert.Equal(RegionDatabase.Links.Count + 1, chain.Links.Count);
@@ -92,17 +92,17 @@ public class PackRegionTests
         try
         {
             // No "after": its maps are its own, nothing sails there
-            string none = CopyOfTheSample(Path.Combine(root, "a"), t => t.Replace("\"after\": \"Paldea\",", ""));
+            string none = CopyOfTheSample(Path.Combine(root, "a"), t => t.Replace("\"after\": \"Carpathia\",", ""));
             var loose = RegionDatabase.With(new[] { new DataLayer(none, DataLayers.ReadManifest(none)) });
             Assert.Equal("Tidemark", loose.Regions[^1].Id);
             Assert.Null(loose.Links.FirstOrDefault(l => l.To == "Tidemark"));
-            Assert.Null(loose.LinkFrom(RegionDatabase.Paldea));
+            Assert.Null(loose.LinkFrom(RegionDatabase.Carpathia));
             Assert.Contains(loose.Problems, p => p.Contains("\"after\""));
 
             // After a region that isn't the last with maps
-            string early = CopyOfTheSample(Path.Combine(root, "b"), t => t.Replace("\"after\": \"Paldea\"", "\"after\": \"Sinnoh\""));
+            string early = CopyOfTheSample(Path.Combine(root, "b"), t => t.Replace("\"after\": \"Carpathia\"", "\"after\": \"Sinnoh\""));
             var wrong = RegionDatabase.With(new[] { new DataLayer(early, DataLayers.ReadManifest(early)) });
-            Assert.Contains(wrong.Problems, p => p.Contains("only after the last with maps") && p.Contains("Paldea"));
+            Assert.Contains(wrong.Problems, p => p.Contains("only after the last with maps") && p.Contains("Carpathia"));
             Assert.Equal(RegionDatabase.Kanto, wrong.LinkFrom(RegionDatabase.Sinnoh)!.To);
 
             // A region file of a game region's name is the game's file replaced, never a region of its own
@@ -150,7 +150,7 @@ public class PackRegionTests
     }
 
     [Fact]
-    public void InUseThePacksRegionIsBuiltItsWaysStayInItAndTheFerrymanWaitsInPaldea()
+    public void InUseThePacksRegionIsBuiltItsWaysStayInItAndTheFerrymanWaitsInCarpathia()
     {
         var layer = SampleLayer();
         try
@@ -191,12 +191,12 @@ public class PackRegionTests
             var wade = town.Everyone.Single(n => n.Name == "Wade");
             Assert.Equal("tidemark_fisherman_wade", wade.TrainerData!.Id);
 
-            // And the ferryman stands in Los Platos's Pokémon Center, where nobody else does
-            var station = maps("LosPlatos_PokemonCenter");
+            // And the ferryman stands in Vatra Nucului's fisherman's hut, where nobody else does
+            var station = maps("VatraNucului_FishermansHut");
             var ferryman = station.Everyone.Single(n => n.IsTransportAttendant);
-            Assert.Equal((2, 7), (ferryman.GridX, ferryman.GridY));
-            Assert.Equal(1, station.Everyone.Count(n => n.GridX == 2 && n.GridY == 7));
-            Assert.Equal(TravelCheck.StoryUnfinished, RegionDatabase.CheckTravel(RegionDatabase.LinkFrom(RegionDatabase.Paldea)!, new PokemonPlatinumEngine.Story.StoryState()));
+            Assert.Equal((1, 5), (ferryman.GridX, ferryman.GridY));
+            Assert.Equal(1, station.Everyone.Count(n => n.GridX == 1 && n.GridY == 5));
+            Assert.Equal(TravelCheck.StoryUnfinished, RegionDatabase.CheckTravel(RegionDatabase.LinkFrom(RegionDatabase.Carpathia)!, new PokemonPlatinumEngine.Story.StoryState()));
         }
         finally
         {
@@ -204,10 +204,10 @@ public class PackRegionTests
             MusicLibrary.Reload();
             MapDatabase.Initialize();
         }
-        // Without the pack the game is what it was: no Tidemark, nobody new in Paldea
+        // Without the pack the game is what it was: no Tidemark, nobody new in Carpathia
         Assert.Null(RegionDatabase.Get("Tidemark"));
         Assert.Null(MapDatabase.TryGet("Tidemark"));
-        Assert.DoesNotContain(MapDatabase.Get("LosPlatos_PokemonCenter").Everyone, n => n.IsTransportAttendant);
+        Assert.DoesNotContain(MapDatabase.Get("VatraNucului_FishermansHut").Everyone, n => n.IsTransportAttendant);
     }
 
     [Fact]
@@ -241,11 +241,11 @@ public class PackRegionTests
             Assert.Contains(findings, f => f.Contains("isTransportAttendant"));
             Assert.All(findings.Where(f => f.Contains("regions/")), f => Assert.StartsWith("regions/tidemark.json", f));
 
-            // A way to it that leaves from nowhere of Paldea's, and a region that joins after the wrong one
+            // A way to it that leaves from nowhere of Carpathia's, and a region that joins after the wrong one
             string again = CopyOfTheSample(Path.Combine(root, "again"), t => t
-                .Replace("\"departureMap\": \"LosPlatos_PokemonCenter\"", "\"departureMap\": \"Sinnoh\""));
-            Assert.Contains(PackCheck.Check(again), f => f.Contains("Sinnoh, which is no map of Paldea"));
-            string after = CopyOfTheSample(Path.Combine(root, "after"), t => t.Replace("\"after\": \"Paldea\"", "\"after\": \"Johto\""));
+                .Replace("\"departureMap\": \"VatraNucului_FishermansHut\"", "\"departureMap\": \"Sinnoh\""));
+            Assert.Contains(PackCheck.Check(again), f => f.Contains("Sinnoh, which is no map of Carpathia"));
+            string after = CopyOfTheSample(Path.Combine(root, "after"), t => t.Replace("\"after\": \"Carpathia\"", "\"after\": \"Johto\""));
             Assert.Contains(PackCheck.Check(after), f => f.StartsWith("regions/tidemark.json") && f.Contains("only after the last with maps"));
         }
         finally

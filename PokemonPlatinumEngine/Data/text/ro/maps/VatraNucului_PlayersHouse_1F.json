@@ -1,0 +1,50 @@
+{
+  "displayName": {
+    "en": [
+      "{player}'s Home"
+    ],
+    "text": [
+      "Casa lui {player}"
+    ]
+  },
+  "people": {
+    "mom": {
+      "name": {
+        "en": [
+          "Mom"
+        ],
+        "text": [
+          "Mama"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mom: Sit by the stove a minute and let your Pokémon rest.",
+          "Mom: ...There. Everyone looks bright-eyed again."
+        ],
+        "text": [
+          "Mama: Stai o clipă lângă sobă și lasă-ți Pokémonii să se odihnească.",
+          "Mama: ...Gata. Toți au iar ochii vioi."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "2,3": {
+      "en": [
+        "A tiled stove, still warm. A pot of sour soup simmers at the back of it."
+      ],
+      "text": [
+        "O sobă cu cahle, încă caldă. În spate fierbe încet o oală de ciorbă."
+      ]
+    },
+    "5,3": {
+      "en": [
+        "A painted dresser. Blue and red plates stand along its top shelf, too good to eat from."
+      ],
+      "text": [
+        "Un blidar pictat. Pe raftul de sus stau farfurii albastre și roșii, prea frumoase ca să mănânci din ele."
+      ]
+    }
+  }
+}

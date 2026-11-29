@@ -175,6 +175,34 @@ public class PlaythroughTests
     }
 
     [Fact]
+    public void ACarpathiaGamePlaysFromTheBedroomInVatraNuculuiToThePonyLent()
+    {
+        // Plan 46 · CP18, its first sitting: the bot steers a stick on the open map and walks the rooms, from Mom's evening
+        // word downstairs through the tales and the painted chest at Bunica Floarea's, the rival's battle under the walnut
+        // tree, the night told over the dark with the player put in the bedroom, Mom's morning word, and up the track to the
+        // hill farm's yard (a strong Pokémon on the team, so the rival's battle is the story's to be got through)
+        Headless.Play(engine =>
+        {
+            var game = engine.Drive;
+            Assert.Equal(MovementDirections.Free, engine.MovementHere.Directions);
+            game.Party.Add(new Pokemon(PokemonDatabase.Get("Codrulynx")!, 40));
+            game.Flow.EncounterAids.RepelSteps = 1_000_000;
+            output.WriteLine($"begun on {game.Map.Name} at {game.Player.GridX},{game.Player.GridY}");
+            var bot = new Autoplayer(engine, seed: 1) { Itinerary = new Itinerary(Itineraries.CarpathiaPrologue) };
+            Run(bot, 1800);
+            output.WriteLine($"ended on {game.Map.Name}, VAR_CARPATHIA_STORY {game.Story.Var("VAR_CARPATHIA_STORY")}");
+            var report = bot.Report;
+            Assert.True(report.Clean, report.ToMarkdown());
+            Assert.Empty(report.LegsGivenUp);
+            Assert.True(bot.Itinerary!.Finished, report.ToMarkdown());
+            Assert.Equal(5, game.Story.Var("VAR_CARPATHIA_STORY"));
+            Assert.True(game.Story.Has("FLAG_CARPATHIA_PONY_LENT"));
+            // The starter chosen from the chest is on the team beside the bot's own
+            Assert.Contains(game.Party.Members, p => RegionDatabase.Get(RegionDatabase.Carpathia)!.Starters.Contains(p.Species.Name));
+        }, Seed, RegionDatabase.Carpathia);
+    }
+
+    [Fact]
     public void APaldeaGamePlaysFromTheBedroomInCaboPocoToTheThirdBadge()
     {
         // Plan 34 · PD3's second session: on from the academy's door through the first three gyms in the academy's order,
