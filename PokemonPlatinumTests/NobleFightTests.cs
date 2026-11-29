@@ -152,6 +152,20 @@ public class NobleFightTests
     }
 
     [Fact]
+    public void ACalmedNobleThatWouldHideThePlayerStepsAside()
+    {
+        // North of the player, two tiles off to a side, or far below, it hides nobody
+        Assert.Null(NobleFight.StepsAside((18, 6), (18, 9), Clearing));
+        Assert.Null(NobleFight.StepsAside((20, 9), (18, 8), Clearing));
+        Assert.Null(NobleFight.StepsAside((18, 10), (18, 6), Clearing));
+        // Just south of them it goes the way it leans, on its own row, with the other side to fall back on
+        Assert.Equal(new[] { (15, 9), (21, 9) }, NobleFight.StepsAside((17, 9), (18, 8), Clearing));
+        // Straight below, the roomier side first; against the arena's edge only the side that clears them
+        Assert.Equal((21, 8), NobleFight.StepsAside((18, 8), (18, 7), Clearing)![0]);
+        Assert.Equal(new[] { (8, 8) }, NobleFight.StepsAside((5, 8), (5, 6), Clearing));
+    }
+
+    [Fact]
     public void TheRankIsTheHisuiPokedexsResearchPointsAgainstItsThresholds()
     {
         Assert.Equal(1, HisuiRank.RankFor(0));

@@ -171,6 +171,7 @@ public partial class GameEngine
     {
         string? area = nobleArea;
         var body = nobleBody;
+        if (end == NobleEnd.Calmed && body != null && noble is { } calmed) StepOutOfTheWay(body, calmed.Arena);
         noble = null;
         world.Life.Noble = null;
         if (body != null)
@@ -183,6 +184,27 @@ public partial class GameEngine
         nobleMap = null;
         if (area == null) return false;
         return StartScript(area + "." + (end == NobleEnd.Calmed ? NobleCalmedScript : NobleDrivenBackScript), body);
+    }
+
+    /// <summary>
+    /// A calmed Noble that would hide the player through the closing words walks aside first (rulings, "The Nobles"),
+    /// as the script's first lines are read; where it hides nobody, or no tile aside is open, it stands where it is.
+    /// </summary>
+    private void StepOutOfTheWay(NPC body, (float Left, float Top, float Right, float Bottom) arena)
+    {
+        var spots = NobleFight.StepsAside((body.GridX, body.GridY), (flow.Player.GridX, flow.Player.GridY), arena);
+        if (spots == null) return;
+        foreach (var (x, y) in spots)
+        {
+            if (flow.Map.IsSolid(x, y) || flow.Map.NPCs.Any(n => n != body && n.GridX == x && n.GridY == y)) continue;
+            body.StepOffsetX = body.StepOffsetY = 0f;
+            var way = x > body.GridX ? Direction.Right : Direction.Left;
+            var back = way == Direction.Right ? Direction.Left : Direction.Right;
+            var steps = Enumerable.Range(0, Math.Abs(x - body.GridX)).Select(_ => new ScriptStep(way))
+                .Append(new ScriptStep(back, ScriptStepKind.OnSpot));
+            flow.NpcWalks.Add(new NpcWalk(body, steps, fast: false));
+            return;
+        }
     }
 
     private void PutTheNobleHome(NPC body)

@@ -292,6 +292,31 @@ public sealed class NobleFight
         phaseTime = 0f;
     }
 
+    /// <summary>
+    /// Where a calmed Noble may step to for the closing words so that it doesn't hide the player: null where it hides
+    /// nobody. Standing on the player's tile or up to <see cref="HidesBelow"/> tiles south of them, within a tile to
+    /// either side, its tall sprite covers them from the field's steep camera; the answer is a tile on its own row
+    /// <see cref="AsideBy"/> tiles to one side of the player, the side it already leans to first (the roomier one where it
+    /// leans to neither), then the other, each kept within the arena and given only where it is clear of them.
+    /// </summary>
+    public static System.Collections.Generic.IReadOnlyList<(int X, int Y)>? StepsAside((int X, int Y) noble, (int X, int Y) player,
+        (float Left, float Top, float Right, float Bottom) arena)
+    {
+        int dx = noble.X - player.X, dy = noble.Y - player.Y;
+        if (dy < 0 || dy > HidesBelow || Math.Abs(dx) > 1) return null;
+        int side = dx != 0 ? Math.Sign(dx) : arena.Right - player.X >= player.X - arena.Left ? 1 : -1;
+        var spots = new System.Collections.Generic.List<(int X, int Y)>();
+        foreach (int way in new[] { side, -side })
+        {
+            int x = (int)Math.Clamp(player.X + way * AsideBy, arena.Left, arena.Right);
+            if (Math.Abs(x - player.X) > 1) spots.Add((x, noble.Y));
+        }
+        return spots;
+    }
+
+    /// <summary>How far south of the player a Noble's sprite still hides them, and how far aside it steps, in tiles.</summary>
+    public const int HidesBelow = 3, AsideBy = 3;
+
     /// <summary>How far a point lies from the charge's path, in tiles.</summary>
     public float DistanceToPath(Vector2 p)
     {

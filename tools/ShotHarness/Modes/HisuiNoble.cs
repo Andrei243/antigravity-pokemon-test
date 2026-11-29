@@ -80,6 +80,14 @@ partial class Harness
         game.LocationSign.Hide();
         Frames(30);
         Shot("wh19m_grandtree_arena");
+        // The clearing from inside its mouth: the Grandtree behind Kleavor
+        At("ObsidianFieldlands", 18, 10, Direction.Up);
+        game.LocationSign.Hide();
+        Frames(30);
+        Shot("wh19n_grandtree_inside");
+        At("ObsidianFieldlands", 18, 13, Direction.Up);
+        game.LocationSign.Hide();
+        Frames(10);
         game.Interact();
         Frames(4);
         ReadOn();

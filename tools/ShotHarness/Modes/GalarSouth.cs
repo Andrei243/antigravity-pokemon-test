@@ -31,6 +31,26 @@ partial class Harness
         ShootToward(galar, shot, marker, m.Pos.X / 1000.0 - fx * behind, m.Pos.Z / 1000.0 - fz * behind, back);
     }
 
+    /// <summary>
+    /// The highest walkable ground at x, z, or where water stands over it the nearest dry such ground within forty metres
+    /// (of the area <paramref name="area"/>, where one is given), so no shot begins with the player in a lake; null where
+    /// there is none.
+    /// </summary>
+    OpenPos? DryGroundNear(OpenMap galar, double x, double z, double top, double bottom, string? area = null)
+    {
+        for (int ring = 0; ring <= 20; ring++)
+            for (int k = 0; k < Math.Max(1, ring * 8); k++)
+            {
+                double angle = ring == 0 ? 0 : k * Math.PI * 2 / (ring * 8);
+                double px = x + Math.Sin(angle) * ring * 2, pz = z + Math.Cos(angle) * ring * 2;
+                if (galar.Ground.Footing(px, pz, top, bottom, walkableOnly: true) is not { } ground) continue;
+                if (galar.Ground.WaterAt(px, pz) is { } water && water > ground.Y) continue;
+                var at = OpenPos.FromMetres(px, ground.Y, pz);
+                if (area == null || galar.AreaAt(at)?.Key == area) return at;
+            }
+        return null;
+    }
+
     void GalarSouth(OpenMap galar)
     {
         engine.Settings.TimeOfDay = TimeOfDay.Day;
@@ -40,8 +60,7 @@ partial class Harness
         {
             if (galar.Areas.FirstOrDefault(a => a.Key == key) is not { } area || area.Polygon.Count == 0) return null;
             double x = area.Polygon.Average(p => p.X) / 1000.0, z = area.Polygon.Average(p => p.Z) / 1000.0;
-            var at = OnLabGround(galar, x, z, 200, -200);
-            return galar.AreaAt(at)?.Key == key ? at : null;
+            return DryGroundNear(galar, x, z, 200, -200, key);
         }
         void ShootArea(string shot, string key, double yaw)
         {
@@ -74,7 +93,8 @@ partial class Harness
         game.OpenWeather = FieldWeather.Clear;
 
         // The Stone Arch and the Wild Area's station, from in front of each
-        ShootFront(galar, "ga63_stone_arch", "stone_arch", 2, 22);
+        // (the Stone Arch's marker faces along its lintel: it is shot across, from the south, where it reads as an arch)
+        ShootToward(galar, "ga63_stone_arch", "stone_arch", -44, -528, 30);
         ShootAt(galar, "ga63b_wild_area_station", "wild_area_station");
 
         // Motostoke, Route 5 and Hulbury (GL4): a door's marker faces out of its door, so each building is shot from in
