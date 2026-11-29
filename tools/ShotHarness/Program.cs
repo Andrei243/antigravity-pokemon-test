@@ -230,6 +230,8 @@ if (mode == "alolaends") h.AlolaLooseEndsMode();
 if (mode == "hisuifield") h.HisuiFieldMode();
 if (mode == "hisuinoble") h.HisuiNobleMode();
 if (mode == "hisuicoast") h.HisuiCoastMode();
+// Plan 23 · Z20, second part: the Coronet Highlands, the Alabaster Icelands, the temple and the two staged lead-ins (not part of all)
+if (mode == "hisuipeaks") h.HisuiPeaksMode();
 if (mode == "alolarest") h.AlolaRestMode();
 // Plan 23, the wave after Ultra Space: Poni's last places, Blush Mountain, Route 11 and the rides
 if (mode == "alolaponi") h.AlolaPoniMode();

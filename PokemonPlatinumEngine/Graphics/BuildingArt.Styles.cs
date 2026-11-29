@@ -211,6 +211,9 @@ internal static partial class BuildingArt
         };
     }
 
+    /// <summary>The cream the plateau's clock tower is painted.</summary>
+    private static readonly Color PlateauTower = new(224, 204, 164, 255);
+
     /// <summary>The width of an entrance block that carries a name: room for the letters at double size.</summary>
     private static int PortalFor(string? text, int least = 52) => text == null ? least : Math.Max(least, Pix.TextWidth(text, 2) + 12);
 
@@ -238,6 +241,12 @@ internal static partial class BuildingArt
         {
             BuildingKind.PokemonCenter => shop with { RoofColor = snowy ? SnowRoof : Rgb(238, 104, 58), Sign = SignKind.Center, Accent = Rgb(226, 72, 62) },
             BuildingKind.PokeMart => shop with { RoofColor = snowy ? SnowRoof : Rgb(66, 122, 222), Sign = SignKind.Mart, Accent = Rgb(58, 108, 214) },
+            // The plateau's lab and its clock tower are in the town's own style (plan 46; style guide, "Kinds of building"):
+            // a painted house under the steep eyed gable with the lab's sign, and a cream tower with a clock and a steep cap
+            BuildingKind.Lab when town == Architecture.Plateau => House(Architecture.Plateau, null) with
+            {
+                Home = false, Sign = SignKind.Lab, Portal = 52, GlassDoor = true, Chimney = true, Accent = Rgb(36, 150, 172)
+            },
             BuildingKind.Lab => shop with { RoofColor = Rgb(48, 178, 198), Sign = SignKind.Lab, Accent = Rgb(36, 150, 172) },
             BuildingKind.School => new BuildingStyle
             {
@@ -378,6 +387,11 @@ internal static partial class BuildingArt
             {
                 Wall = WallKind.Render, Roof = RoofShape.Flat, RoofColor = CastleRoof, Window = WindowKind.Slit, Accent = CastleRoof, StageCount = 2
             },
+            BuildingKind.Tower when town == Architecture.Plateau => new BuildingStyle
+            {
+                Wall = WallKind.Painted, WallTint = PlateauTower, Roof = RoofShape.Flat, RoofColor = Rgb(176, 78, 52), Window = WindowKind.Arched,
+                Accent = Rgb(176, 78, 52), Band = true, Steep = true, StageCount = 2, Gear = RoofGear.Clock
+            },
             // Lavender Town's Pokémon Tower (plan 19 · K5): grey stone under a lilac cap, the town's own colour, its narrow
             // windows arched as a chapel's
             BuildingKind.Tower when string.IsNullOrEmpty(b.Model) => new BuildingStyle
@@ -387,6 +401,13 @@ internal static partial class BuildingArt
             },
             BuildingKind.Tower => new BuildingStyle { Wall = WallKind.Stone, Roof = RoofShape.Flat, RoofColor = Rgb(92, 104, 140), Window = WindowKind.Slit, Accent = Rgb(92, 104, 140) },
             BuildingKind.Lighthouse => new BuildingStyle { Wall = WallKind.Stucco, Roof = RoofShape.Flat, RoofColor = Red, Window = WindowKind.Slit, Accent = Rgb(214, 72, 62) },
+            // An observatory (style guide, "Kinds of building"): a low storey of pale stone with a slate band; its drum and
+            // white dome are BuildingModels.Dome's
+            BuildingKind.Observatory => new BuildingStyle
+            {
+                Wall = WallKind.PaleStone, Roof = RoofShape.Flat, RoofColor = FlatGrey, Window = WindowKind.Arched, Band = true,
+                Accent = Rgb(112, 126, 148)
+            },
             BuildingKind.Factory => new BuildingStyle
             {
                 Wall = WallKind.Metal, Roof = RoofShape.Flat, RoofColor = FlatGrey, Window = WindowKind.None, SlidingDoor = true,

@@ -43,6 +43,10 @@ partial class Harness
         ShootAt(carpathia, "co21_route_3_middle", "route_3_middle");
         ShootAt(carpathia, "co30_observatory_door", "observatory_door");
         ShootToward(carpathia, "co31_observatory", "observatory_pasture", -100, 30, 26);
+        // The three from further off, so their tops are in the picture (the lab's eyes, the clock, the dome)
+        ShootToward(carpathia, "co13b_lab_far", "ochisoara_square", -350, -170, 62);
+        ShootToward(carpathia, "co14b_clock_tower_far", "ochisoara_south_gate", -362, -50, 70);
+        ShootToward(carpathia, "co31b_observatory_far", "observatory_pasture", -100, 30, 56);
         ShootAt(carpathia, "co32_stall", "the_stall");
 
         foreach (var (shot, room) in new[]

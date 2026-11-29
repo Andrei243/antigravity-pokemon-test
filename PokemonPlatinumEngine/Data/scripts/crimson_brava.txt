@@ -63,6 +63,9 @@ script DrivenBack
 script Enamorus
   scene "The warm wind over the flowers"
   letterbox on 0.4
+  # Whoever came up from below steps back, or Enamorus is hidden behind their head
+  if var PLAYER_Y > 5 walk player down 2
+  face player enamorus
   camera pan 12 5 1.0
   effect sparkles 12 5
   wait 0.5

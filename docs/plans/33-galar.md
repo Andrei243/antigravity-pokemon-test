@@ -291,4 +291,5 @@ The faults wave 120's passes saw and left, shot again.
 - **Shots in water** were the harness's: a middle of an area, or a stand before a landmark, that lies under water now moves to the nearest dry walkable ground.
 - Still owed: GL1's shots (`ga00` to `ga5*`, `gas*`), GL2's rustle and GL3's raid shots (skipped this wave).
 
+- **The Mirror's band, its cause (wave 122)**: the water's planar mirror draws the land and not the sky (`OpenRenderer.RenderMirror` clears it to nothing), so where a ripple's reflected ray clears the cliff's top the water keeps its own blue, and everywhere else it takes the cliff's grey: the band's straight edge is the reflection of the wall's straight top. At Low, with no mirror, the sheet is one blue. Left as it is: drawing the sky into the mirror would change every open water, and would make that strip paler still.
 - **The Mirror's band**: the lighter blue strip along its near shore is in the new shot too, along a curved shore now; its straight upper edge reads as where the water's mirrored picture begins (`gb06` shows such a band, with the far wall's gap in it). Seen and left; not checked from a second angle.

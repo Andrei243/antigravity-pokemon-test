@@ -243,7 +243,7 @@ Lines under `text/ro/scripts/` (`ochisoara`, `Ochisoara_DoinasLab`, `plaiul_soar
 | Caught! It always looks easy when it works. Here, the professor said to give you these. Five, to start with. | Prins! Pare mereu ușor când iese. Uite, profesoara a zis să-ți dau astea. Cinci, pentru început. |
 | Professor Sorescu's observatory is up on the pass, Route 3, out of the east gate. The professor wants you to go. | Observatorul profesorului Sorescu e sus în trecătoare, pe Drumul 3, pe poarta de răsărit. Profesoara vrea să mergi. |
 | He's gruff. He's also funny, but don't laugh first. And if he shows you the sun, use the filter! | E morocănos. E și amuzant, dar nu râde tu primul. Și dacă-ți arată soarele, folosește filtrul! |
-| Barzlet stands on one leg on the lab's chimney and clatters its beak at the town below. | Barzletul stă într-un picior pe hornul laboratorului și clămpăne din cioc spre orașul de dedesubt. |
+| Barzlet stands on one leg beside the lab and clatters its beak at the town. | Barzletul stă într-un picior lângă laborator și clămpăne din cioc spre oraș. |
 | Wait, wait! The professor said to show you this. Here, hold that corner. The wind wants it more than we do. | Stai, stai! Profesorul a zis să-ți arăt asta. Uite, ține colțul ăsta. Vântul o vrea mai mult decât noi. |
 | Costel unfolds a map of the whole country, pinned at the corners with stones from the pasture. | Costel desface o hartă a întregii țări, prinsă la colțuri cu pietre de pe pășune. |
 | Eight places, and a leader in each of them. The coast, the delta, the high pass, the salt mine, the north... | Opt locuri, și câte un lider în fiecare. Coasta, delta, trecătoarea înaltă, salina, nordul... |

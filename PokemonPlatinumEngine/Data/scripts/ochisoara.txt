@@ -24,8 +24,8 @@ script CatchingLesson
   end
 
 
-# The stork on the lab's roof
+# The stork beside the lab
 script Barzlet
   cry own
-  text "Barzlet stands on one leg on the lab's chimney and clatters its beak at the town below."
+  text "Barzlet stands on one leg beside the lab and clatters its beak at the town."
   end

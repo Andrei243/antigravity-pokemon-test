@@ -31,7 +31,9 @@ internal enum RoofGear
     Pipes = 4096, GreatTree = 8192, Cooling = 16384,
     // Carpathia (plan 46 · CP17): the plateau's roofs' eyes (eyebrow dormers on both slopes), the wooden church's belfry and
     // needle spire over its west end, and the painted church's drum tower on its ridge
-    Eyes = 32768, Needle = 65536, Drum = 131072
+    Eyes = 32768, Needle = 65536, Drum = 131072,
+    // A clock face on a tower's last stage (the plateau's clock tower)
+    Clock = 262144
 }
 
 /// <summary>How one building is put together: its wall material, roof, windows, door, sign and extras.</summary>

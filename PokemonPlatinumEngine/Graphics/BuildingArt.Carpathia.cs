@@ -248,6 +248,39 @@ internal static partial class BuildingArt
         c.HLine(4, EyeRows - 2, w - 8, t.Deep);
     }
 
+    /// <summary>
+    /// A tower's clock dial (the plateau's clock tower): a cream face in a dark rim on nothing (cut out), twelve marks
+    /// round it and two hands at ten past ten; the face is lit after dark as a public light is.
+    /// </summary>
+    public static void PaintClock(PixelCanvas c)
+    {
+        int w = c.Width;
+        float mid = (w - 1) / 2f, r = w / 2f;
+        var rim = Rgb(86, 58, 44);
+        var ink = Rgb(44, 36, 40);
+        var face = Rgb(240, 232, 206);
+        for (int y = 0; y < w; y++)
+            for (int x = 0; x < w; x++)
+            {
+                float d = MathF.Sqrt((x - mid) * (x - mid) + (y - mid) * (y - mid));
+                if (d > r) continue;
+                c.SetRaw(x, y, d > r - 3f ? rim : new Color(face.R, face.G, face.B, ArtSheet.PublicLight));
+            }
+        for (int hour = 0; hour < 12; hour++)
+        {
+            float a = MathF.Tau * hour / 12f, at = r - 6f;
+            c.Rect((int)MathF.Round(mid + MathF.Sin(a) * at - 0.5f), (int)MathF.Round(mid - MathF.Cos(a) * at - 0.5f), 2, 2, ink);
+        }
+        void Hand(float hour, float length)
+        {
+            float a = MathF.Tau * hour / 12f;
+            for (float k = 0; k <= length; k += 0.5f)
+                c.Rect((int)MathF.Round(mid + MathF.Sin(a) * k - 0.5f), (int)MathF.Round(mid - MathF.Cos(a) * k - 0.5f), 2, 2, ink);
+        }
+        Hand(10f, r * 0.42f);
+        Hand(2f, r * 0.62f);
+    }
+
     /// <summary>The wooden church's open belfry (style guide, "The wooden church"): posts of dark log with the dark of the belfry between them, rails above and below.</summary>
     public static void PaintBelfry(PixelCanvas c)
     {
