@@ -1,0 +1,73 @@
+{
+  "id": "Carpathia",
+  "folder": "carpathia",
+  // Carpathia's songs play in the modern sound, as Galar's and Paldea's do; its folk voices (the caval, the cobza, the
+  // cimbalom, the nai and the bucium: plan 46 · CP12) are in the bank either way
+  "sound": "modern",
+  // Carpathia is built on the open world's engine (plan 46 · CP18; plan 32), as Galar and Paldea are: its outdoors are
+  // the open map described in Data/world3d/carpathia and baked by tools/OpenWorldBake, its rooms grid maps behind their
+  // doors. It has no grid overworld, so it names no "map"
+  "field": "open",
+  // The Carpathian Pokédex of plan 46 · CP1: the region's 249 species, outside the National 1,025
+  "dex": "carpathia",
+  "nationalUnlock": "HallOfFame",
+  // A new game begun here (--region Carpathia) wakes in the player's room in Vatra Nucului, the home village on the
+  // southern plain, on the evening of the village's șezătoare (plan 46 · CP18; the chapters' P1)
+  "hasStory": true,
+  // Carpathia's places change with the seasons (plan 46 · CP16, decision 13): the open map's look and its zones' rows
+  "hasSeasons": true,
+  // How the player moves here (plan 30 · FM1, its region table): free, at the stick's tilt, in the grown body kit (FM4).
+  // The Hucul pony the rival's family lends at P4 is the region's mount once plan 46 · CP21 gives it its figure; until
+  // then P4's grant is a flag of the story (FLAG_CARPATHIA_PONY_LENT) and no mode is offered
+  "movement": { "directions": "Free", "speed": "Analog" },
+  "kit": "Grown",
+  "battleCamera": "paldea",
+  // The rival is the hero the player isn't (plan 46 · decision 19, as Hoenn's): Radu, the shepherd's son from the hill
+  // farm, for a girl; his sister Ilinca for a boy. The name is asked with that one typed in (decision 21)
+  "rivals": { "boy": "Ilinca", "girl": "Radu" },
+  "heroes": { "boy": "PLAYER", "girl": "DAWN" },
+  // The three on the painted chest's lid (the chapters' P2): the lynx, the salamander and the pelican
+  "starters": [ "Lynkit", "Salamint", "Pelicub" ],
+  // Carpathia's eight gyms, in the order of the chapters' section 4: taken in any order (the story waits for
+  // how many are held, never for a gym by name), so this is only the Trainer Card's order
+  "badges": [ "Water", "Flying", "Rock", "Ice", "Grass", "Ghost", "Psychic", "Sound" ],
+  "gates": {},
+  // The introduction's speaker is Professor Doina Lupescu of the plateau, who has come down to the village to hear its
+  // old people's tales (the chapters' P1). The lines are our own
+  "professor": {
+    "name": "Professor Lupescu",
+    "look": "DOINA",
+    "species": "Barzlet",
+    "lines": {
+      "hello": "Oh! Forgive me, I was writing. Sit down, sit down. The spinners won't start without the whole village.",
+      "welcome": "Welcome to the world of Pokémon!",
+      "myName": "I'm Doina Lupescu. My lab is up on the plateau, in Ochișoara, and I collect tales: the old ones, the ones grandmothers tell.",
+      "world": "Carpathia is a country of mountains, plains, a great river and a delta full of reeds, and every hill of it has a tale about a Pokémon.",
+      "oneOfThem": "This is Barzlet. Storks come back to the same nest every spring, and so does this one, to my roof.",
+      "liveAlongside": "Here people and Pokémon have lived side by side for so long that nobody can say which tales came first.",
+      "study": "I think a tale told long enough gets a body. I study where that happens.",
+      "enough": "But you didn't come to hear me talk. Tell me about yourself.",
+      "boyOrGirl": "Are you a boy, or are you a girl?",
+      "askName": "And your name? I'll write it beside the tale you bring me.",
+      "nextDoor": "The shepherds' child from the hill farm has been singing all afternoon. Badly, but with feeling.",
+      "neverStill": "They've told everyone they'll be the best singer in the country, and the best Trainer too.",
+      "fineName": "{name}. A good name to hear a tale with.",
+      "ofCourse": "I suspect you two will be rivals by morning.",
+      "story": "{name}, your journey begins in Vatra Nucului, a village on the river's terrace in Carpathia's southern plain.",
+      "offYouGo": "Go on down. Bunica Floarea's șezătoare is tonight, and I've brought something in a painted chest!"
+    }
+  },
+  // The heal places of what is built: the player's house, where Mom heals the team and a white-out goes before any
+  // Pokémon Center (the village has none, as Cabo Poco has none). An open region's spawns name their rooms and their
+  // open map
+  "spawns": [
+    { "id": 1, "area": "vatra_nucului", "x": 0, "y": 0, "room": "VatraNucului_PlayersHouse_1F", "map": "Carpathia" }
+  ],
+  // Plan 46's levels (decision 3, the levels section): Carpathia's own 1 to 70, its first route met at 262 for a team that
+  // crossed from Paldea (whose Champion stands at 258), the Champion's ace at 68 met at 286 and the post-game's strongest
+  // at 70 met at 296, under the cap of 300
+  "levels": [[2, 262], [68, 286], [70, 296]],
+  // The level cap by badges held, in Carpathia's own levels: the chapters' 15, 22 and 29 for the first three gyms, then
+  // 35, 41, 47, 52 and 57 for the fourth to the eighth won whichever gym it is, then the Champion's ace
+  "caps": [15, 22, 29, 35, 41, 47, 52, 57, 68]
+}

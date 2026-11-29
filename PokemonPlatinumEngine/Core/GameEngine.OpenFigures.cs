@@ -121,11 +121,14 @@ public partial class GameEngine
     internal string OpenLookOf(OpenMap map, OpenPerson p)
     {
         if (openLooks.TryGetValue(p, out var known)) return known;
+        // A rival who is the hero the player isn't is written as a grid room's npcType is (plan 46 · CP18: Carpathia's
+        // Radu and Ilinca); a look that follows the player's is never kept from one game to the next
+        bool byTheLook = p.Look is { } written && PlayerIdentity.CharacterFor(written) != written;
         string look = p.Look is { Length: > 0 } own
-            ? CharacterStyles.Default.CharacterFor(own)
+            ? CharacterStyles.Default.CharacterFor(PlayerIdentity.CharacterFor(own))
             : NpcOf(map, p).TrainerData is { } trainer ? CharacterStyles.Default.InBattle(trainer) : CharacterStyles.Default.CharacterFor("");
         look = CharacterStyle.InKit(look, CharacterKit.Grown);
-        openLooks[p] = look;
+        if (!byTheLook) openLooks[p] = look;
         return look;
     }
 

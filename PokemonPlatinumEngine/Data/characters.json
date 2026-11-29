@@ -775,6 +775,20 @@
     "nemona": { "skin": "#c8946a", "hairColor": "#2a2224", "hair": "Ponytail", "top": "#f2f0ea", "accent": "#e2a23a", "bottom": "#3a3446", "shoes": "#5a3a2a", "eyes": "#4a8a5a", "vest": "#9a6a3e", "shorts": true, "lashes": true, "blush": true, "build": "Adult", "height": 1.0 },
     "clavell": { "skin": "#e0b894", "hairColor": "#8a8a8e", "hair": "Swept", "top": "#5a3e2a", "accent": "#f2ece0", "bottom": "#3a2e26", "shoes": "#2a2420", "eyes": "#3a3a3a", "glasses": "#2a2a2a", "coat": true, "beard": true, "build": "Adult", "height": 1.12 },
     "paldea_mom": { "skin": "#d8a882", "hairColor": "#4a2e22", "hair": "Bun", "top": "#e8c26a", "accent": "#f2ece0", "bottom": "#6a4a3a", "shoes": "#3a302a", "eyes": "#4a3a2a", "skirt": true, "lashes": true, "build": "Adult", "height": 1.02 },
+    // Carpathia's home village (plan 46 · CP18; our own designs, on the Adult build as Paldea's cast is, drawn in the
+    // grown kit there, after Romania's own village dress): Professor Doina Lupescu of the plateau, dark hair long, a
+    // forest-green field coat over a white embroidered blouse, a satchel of notebooks; Bunica Floarea, the village's
+    // elder, under a dark headscarf, a black vest over a white blouse, a long dark skirt with a red apron; the rival,
+    // Radu, the shepherd's son, a black lambswool cap and a cream sheepskin vest over a white shirt, and his sister
+    // Ilinca in braids, a white blouse stitched red, a red apron over a dark skirt; their father the shepherd and
+    // their mother; and the player's Mom in plain house clothes
+    "doina": { "skin": "#e8c4a4", "hairColor": "#3a2620", "hair": "Long", "top": "#2e5a3a", "accent": "#f2ece0", "bottom": "#3a3430", "shoes": "#4a3024", "eyes": "#4a3a2a", "coat": true, "bag": "#8a5a34", "lashes": true, "build": "Adult", "height": 1.04 },
+    "bunica_floarea": { "skin": "#e0b89a", "hairColor": "#c8ccd8", "hair": "Bun", "hat": "Bandana", "hatColor": "#2a2630", "hatBand": "#8a2a2a", "top": "#f2ece0", "accent": "#c8302a", "bottom": "#2a2630", "shoes": "#2a2420", "vest": "#2a2226", "apron": "#b8302a", "skirt": true, "lashes": true, "build": "Elder" },
+    "radu": { "skin": "#e0b48e", "hairColor": "#3a2a20", "hat": "Beanie", "hatColor": "#2a2224", "hatBand": "#2a2224", "top": "#f2ece0", "accent": "#c8302a", "bottom": "#4a3a2e", "shoes": "#4a3024", "eyes": "#4a3a2a", "vest": "#e2d2b0", "blush": true },
+    "ilinca": { "skin": "#e0b48e", "hairColor": "#3a2a20", "hair": "Braids", "top": "#f2ece0", "accent": "#c8302a", "bottom": "#2a2630", "shoes": "#4a3024", "eyes": "#4a3a2a", "apron": "#b8302a", "skirt": true, "lashes": true, "blush": true },
+    "shepherd": { "skin": "#d8a882", "hairColor": "#3a2a20", "hat": "Beanie", "hatColor": "#2a2224", "hatBand": "#2a2224", "top": "#f2ece0", "accent": "#c8302a", "bottom": "#f2ece0", "shoes": "#4a3024", "vest": "#e2d2b0", "mustache": true, "build": "Adult", "height": 1.08 },
+    "shepherdess": { "skin": "#d8a882", "hairColor": "#4a3024", "hair": "Bun", "hat": "Bandana", "hatColor": "#8a2a2a", "hatBand": "#2a2630", "top": "#f2ece0", "accent": "#2a5a8a", "bottom": "#2a2630", "shoes": "#3a2a20", "apron": "#2a5a8a", "skirt": true, "lashes": true, "build": "Adult" },
+    "carpathia_mom": { "skin": "#e0b894", "hairColor": "#5a3a26", "hair": "Bun", "top": "#f2ece0", "accent": "#2a5a8a", "bottom": "#4a4a6a", "shoes": "#3a302a", "eyes": "#4a3a2a", "apron": "#c8a04a", "skirt": true, "lashes": true, "build": "Adult", "height": 1.0 },
     // The South and East Provinces' three Gym Leaders (plan 34 · PD3), our own looks: Katy, Cortondo's baker, plump and
     // smiling, short ginger hair, a yellow apron over a brown dress; Brassius, Artazon's sculptor, tall, his green hair
     // swept up, a green and white artist's coat; Iono, Levincia's streamer, her pink hair in long bunches, an oversized
@@ -1207,7 +1221,7 @@
     "Belle & Pa": [ "lass", "middle_aged_man" ],
     "Double Team": [ "ace_trainer_f", "ace_trainer_m" ],
     "Young Couple": [ "ace_trainer_m", "ace_trainer_f" ],
-    "Rival": [ "rival", "blue", "may", "brendan", "wally", "silver", "hugh", "serena", "calem" ],
+    "Rival": [ "rival", "blue", "may", "brendan", "wally", "silver", "hugh", "serena", "calem", "radu", "ilinca" ],
     // Plan 20 · J14: the classes HeartGold has that Platinum and FireRed lack, on looks of the kit, and the Johto cast's
     "Team Rocket F": "rocket_f",
     "Rocket Boss": "giovanni",

@@ -1,0 +1,102 @@
+# Vatra Nucului, Carpathia's home village (plan 46 · CP18), on the open world's engine: its places are
+# Data/world3d/carpathia/places/vatra_nucului.json, and a scene here names markers, never tiles. The lines are our own, on
+# the beats of plan 46's chapters (docs/plans/decisions/CP-story-chapters.md, the prologue P1 to P4).
+#
+# VAR_CARPATHIA_STORY, the prologue's count, kept here for every place of it:
+#   0 a new game, in the bedroom                      3 the rival's battle under the walnut tree; home to sleep
+#   1 Mom: the sezatoare at Bunica Floarea's         4 the next morning: up to the hill farm
+#   2 the painted chest, a starter; out to the tree  5 the pony lent; north toward the Red Gorge (CP20 on)
+# The prologue's P5 to P7 (Doina's lab in Ochișoara, Ilie's observatory, the country open) wait for plan 46 · CP20's towns.
+
+
+# P3: out under the walnut tree after the chest, the rival's battle at once while the village watches
+script UnderTheWalnut
+  scene "The battle under the walnut tree"
+  faceto player rival_walnut
+  speaker "{rival}"
+  say "There you are! Grandfather won his first battle under this tree. Now it's my turn. Ready or not!"
+  if starter "Lynkit" goto AgainstLynkit
+  if starter "Salamint" goto AgainstSalamint
+  battle rival_walnut as "carpathia_rival_1c" canlose
+  goto Fought
+label AgainstLynkit
+  battle rival_walnut as "carpathia_rival_1a" canlose
+  goto Fought
+label AgainstSalamint
+  battle rival_walnut as "carpathia_rival_1b" canlose
+label Fought
+  heal
+  speaker "{rival}"
+  if lost goto RivalWon
+  say "You beat me, on the very first try! Well, the best singer doesn't have to be the best Trainer on the first day."
+  goto Doina
+label RivalWon
+  say "I won! Did everyone see? Grandfather, did you see? ...He's asleep. Never mind. You were good too, honestly."
+label Doina
+  faceto player doina_walnut
+  speaker "Professor Lupescu"
+  say "That was well fought, both of you. A tale is only half the thing: the other half is the one who carries it."
+  say "Come up to my lab in Ochișoara tomorrow, {player}. It's north, through the Red Gorge and up onto the plateau."
+  say "I have a book there for you, and a tale to go in it. Now off to bed. The old people will tell until dawn."
+  speaker "{rival}"
+  say "Come up to the farm first thing in the morning! Father has something to lend you. It has four legs and opinions."
+  setflag FLAG_CARPATHIA_HIDE_DOINA_WALNUT
+  setflag FLAG_CARPATHIA_HIDE_RIVAL_WALNUT
+  clearflag FLAG_CARPATHIA_HIDE_RIVAL_FARM
+  setvar VAR_CARPATHIA_STORY 3
+  objective carpathiaMorning
+  fade out
+  text "The tales went on long into the night, until the spindles stopped and the last candle was blown out."
+  warp "VatraNucului_PlayersHouse_2F" 4 6
+  text "The next morning..."
+  fade in
+  endscene
+  end
+
+
+# P4: the next morning in the hill farm's yard, the rival's father, the pony and its saddle; the shepherd's dogs round
+# up the sheep. The pony is the region's first way of getting about once plan 46 · CP21 gives it its figure: until then
+# its grant is FLAG_CARPATHIA_PONY_LENT alone
+script ThePony
+  scene "The pony at the hill farm"
+  faceto player shepherd
+  speaker "Shepherd"
+  say "So you're the one who fought under the walnut tree! Good. Then you'll want this lad here: Fulger, our Hucul pony."
+  say "He's small, but he'll carry you over plains and passes, and he knows the way to the gorge better than I do."
+  say "Here's the saddle. Sit straight, hold on with your knees, and never argue with him at a gate. That's the lesson."
+  setflag FLAG_CARPATHIA_PONY_LENT
+  text "{player} was lent the Hucul pony Fulger and his saddle!"
+  fanfare keyitem
+  text "In the fold, Ciobipup dart round the sheep, nipping at their heels until every one of them is in."
+  speaker "{rival}"
+  say "Fulger likes you! He bit me twice when I was your age. I'm going ahead to the gorge. See you on the road!"
+  setflag FLAG_CARPATHIA_HIDE_RIVAL_FARM
+  setvar VAR_CARPATHIA_STORY 5
+  objective carpathiaGorge
+  endscene
+  end
+
+
+# The rival's father, before the morning's lesson and after it
+script Shepherd
+  speaker "Shepherd"
+  if var VAR_CARPATHIA_STORY >= 5 goto After
+  say "Good evening! The whole village is at Bunica Floarea's tonight. Off you go, or you'll miss the tales."
+  end
+label After
+  say "Fulger's waiting by the gate whenever you are. Mind you bring him back fed."
+  end
+
+
+# The shepherd's dogs at the sheepfold
+script Ciobipup
+  cry own
+  text "Ciobipup gives a short, sharp bark and goes back to watching the sheep."
+  end
+
+
+# The stork on its pole by Bunica Floarea's house
+script Barzlet
+  cry own
+  text "Barzlet clatters its long beak and settles back on its nest of sticks."
+  end

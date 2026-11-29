@@ -8,6 +8,24 @@
     ]
   },
   "people": {
+    "carpathia_sailor": {
+      "name": {
+        "en": [
+          "Sailor"
+        ],
+        "text": [
+          "Marinar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The ship from the harbour here sails east to Carpathia, a country of mountains and a great river. Climb aboard when you're ready."
+        ],
+        "text": [
+          "Vaporul din portul ăsta pleacă spre est, în Carpatia, o țară de munți și cu un râu mare. Urcă la bord când ești gata."
+        ]
+      }
+    },
     "nurse": {
       "name": {
         "en": [

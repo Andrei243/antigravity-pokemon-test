@@ -1,0 +1,139 @@
+{
+  "name": "VatraNucului_PlayersHouse_2F",
+  "displayName": "{player}'s Home",
+  "bgmTrack": "carpathia/vatra_nucului",
+  "interior": "House",
+  "trees": "Round",
+  "width": 12,
+  "height": 12,
+  "ground": [
+    "############",
+    "############",
+    "############",
+    "############",
+    "#__________#",
+    "#__________#",
+    "#__________#",
+    "#__________#",
+    "#__________#",
+    "#__________#",
+    "#__________#",
+    "############"
+  ],
+  "solid": [
+    "############",
+    "############",
+    "############",
+    "############",
+    "######...###",
+    "#........###",
+    "#..........#",
+    "#..........#",
+    "#........#.#",
+    "##.......#.#",
+    "##.......#.#",
+    "############"
+  ],
+  "props": [
+    {
+      "type": "Window",
+      "x": 6,
+      "y": 3,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Bookshelf",
+      "x": 1,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 3,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 4,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 8,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "SideStairsDown",
+      "x": 9,
+      "y": 4,
+      "width": 2,
+      "depth": 2
+    },
+    {
+      "type": "Cushion",
+      "x": 1,
+      "y": 5,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Bed",
+      "x": 9,
+      "y": 8,
+      "width": 1,
+      "depth": 3
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Painting",
+      "x": 2,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 8,
+      "sourceY": 4,
+      "targetMap": "VatraNucului_PlayersHouse_1F",
+      "targetX": 11,
+      "targetY": 3,
+      "targetFacing": "Right"
+    }
+  ],
+  "signboards": [
+    {
+      "x": 1,
+      "y": 4,
+      "text": "Books of old tales, their spines worn white. One falls open at a drawing of a dragon over a sleeping village."
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "text": "It's your wardrobe. A woven vest for the evening hangs on the door.",
+      "script": "Wardrobe"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "text": "An icon painted on glass, of a saint and a bright-eyed Pokémon nobody can name."
+    }
+  ],
+  "npcs": [],
+  "wildEncounters": []
+}

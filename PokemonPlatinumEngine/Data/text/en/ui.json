@@ -1031,7 +1031,14 @@
     "paldeaGrusha": "At the top of Glaseado Mountain, Grusha waits. Ride his snowslope run through every gate and win the Ice Badge.",
     "paldeaLeague": "With all eight badges, go to the Pokémon League under Mesagoza's south wall. Pass Rika's interview, then face the Elite Four, Geeta and Nemona.",
     "paldeaAreaZero": "With the League, the Titans and Team Star behind you, meet your friends at the Zero Gate in the North Province. Go down into Area Zero, to the lab at the crater's bottom.",
-    "paldeaFree": "Term begins. The treasure hunt is yours: Paldea's gyms, its Titans and more wait beyond Mesagoza."
+    "paldeaFree": "Term begins. The treasure hunt is yours: Paldea's gyms, its Titans and more wait beyond Mesagoza.",
+    "carpathiaDownstairs": "Go downstairs. Mom has something to tell you about tonight.",
+    "carpathiaChest": "Cross the square to Bunica Floarea's house, the one with the porch, for the evening of tales.",
+    "carpathiaWalnut": "Go out to the walnut tree in the square, where {rival} is waiting to battle you.",
+    "carpathiaMorning": "It's morning. Go downstairs.",
+    "carpathiaFarm": "Go up the track behind your house to the hill farm, where the shepherd has something to lend you.",
+    "carpathiaGorge": "Take Route 1 north toward the Red Gorge and Professor Lupescu's lab in Ochișoara.",
+    "carpathiaFree": "Carpathia lies open: eight leaders, twelve tales and a storm on the ridge wait beyond the village."
   },
 
   "close": {
@@ -1721,7 +1728,7 @@
     "Bug": "Bug", "Cliff": "Cliff", "Rumble": "Rumble", "Plant": "Plant", "Voltage": "Voltage", "Fairy": "Fairy", "Psychic": "Psychic", "Iceberg": "Iceberg",
     "Melemele": "Melemele", "Akala": "Akala", "UlaUla": "Ula'ula", "Poni": "Poni",
     "Grass": "Grass", "Water": "Water", "Fire": "Fire", "Fighting": "Fighting", "Rock": "Rock", "Dark": "Dark", "Dragon": "Dragon", "Ghost": "Ghost", "Ice": "Ice",
-    "Electric": "Electric", "Normal": "Normal"
+    "Electric": "Electric", "Normal": "Normal", "Flying": "Flying", "Sound": "Sound"
   },
   "run": {
     "heading": "WAYS TO PLAY",

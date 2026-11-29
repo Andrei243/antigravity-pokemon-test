@@ -1,0 +1,73 @@
+# Bunica Floarea's house in Vatra Nucului (plan 46 · CP18), where the village's sezatoare is held: the chapters' P1 (the
+# elder's tale of the Sânziene and of the three Fates who came on the player's third night, the rival's bad verse) and P2
+# (Professor Lupescu's painted dowry chest with the three starters on its lid). VAR_CARPATHIA_STORY is
+# vatra_nucului.txt's count. The lines are our own.
+
+
+# Coming in on the evening of the sezatoare: the tale, the verse and the chest
+script OnEnter
+  if var VAR_CARPATHIA_STORY == 1 goto Evening
+  end
+label Evening
+  scene "The tales and the painted chest"
+  text "The room is warm and crowded. Spindles turn, the stove ticks, and every bench is full."
+  face player floarea
+  speaker "Bunica Floarea"
+  say "Come in, come in, and shut the door on the cold. I was just beginning the tale of the Sânziene."
+  say "On midsummer night the fairies of the fields walk the meadows in white. Where they pass, every wound closes."
+  say "But a field they find unmown on their night, they flatten flat, so mind you cut your hay in good time."
+  say "And you, child. The three Fates came on your third night, as they come to every child. I heard them myself."
+  say "They argued over your thread for an hour. In the end they spun you a long one. A long, knotted one. Mind the knots."
+  face player rival_room
+  text "{rival} stands up on the bench and sings a verse of a shepherd's song. Loudly. Almost in tune."
+  text "The whole room laughs, kindly, and someone throws a walnut."
+  speaker "{rival}"
+  say "Laugh all you like! One day I'll be the best singer in the whole country, and the best Trainer too. You'll see!"
+  face player doina_room
+  speaker "Professor Lupescu"
+  if var CROSSED_IN == 1 goto Champion
+  say "Bunica, may I? I've brought something for the village's young ones. {player}, come and look at this."
+  goto Chest
+label Champion
+  say "Bunica, may I? I promised our traveller a tale, but I think a Pokémon first. {player}, come and look at this."
+label Chest
+  say "It's an old dowry chest from the plateau. Look at its lid: three panels, and a Pokémon painted on each."
+  say "I'm told a tale told long enough gets a body. These three are the bodies. Choose the one that calls to you."
+  starter
+  text "{player} chose {starter}!"
+  if var CROSSED_IN == 1 namerival
+  speaker "{rival}"
+  if starter "Lynkit" goto TakesSalamint
+  if starter "Salamint" goto TakesPelicub
+  say "Then I'll have Lynkit! A forest lynx soaks up a pelican's water like rain."
+  goto Outside
+label TakesSalamint
+  say "Then I'll have Salamint! A salamander's fire goes through a forest lynx like dry leaves."
+  goto Outside
+label TakesPelicub
+  say "Then I'll have Pelicub! A pelican puts out a salamander's fire with one splash."
+label Outside
+  say "Come on, out under the walnut tree! Let's see whose tale is better. Everyone, come and watch!"
+  speaker "Professor Lupescu"
+  say "Well. That's settled, then. Go on, both of you. I'll be right behind you."
+  setflag FLAG_CARPATHIA_HIDE_DOINA_FLOAREA
+  setflag FLAG_CARPATHIA_HIDE_RIVAL_FLOAREA
+  clearflag FLAG_CARPATHIA_HIDE_DOINA_WALNUT
+  clearflag FLAG_CARPATHIA_HIDE_RIVAL_WALNUT
+  hide doina_room
+  hide rival_room
+  setvar VAR_CARPATHIA_STORY 2
+  objective carpathiaWalnut
+  endscene
+  end
+
+
+# Bunica Floarea, once the evening's tale is told
+script Floarea
+  speaker "Bunica Floarea"
+  if var VAR_CARPATHIA_STORY >= 3 goto Morning
+  say "A tale is shorter for the one who sits, child. Sit, and I'll tell you another when the spindles are full."
+  end
+label Morning
+  say "Off to the plateau, are you? Then take a tale with you: the roads up there are long, and a tale makes them shorter."
+  end

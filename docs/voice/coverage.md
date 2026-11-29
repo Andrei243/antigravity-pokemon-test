@@ -9,11 +9,11 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | Kind | Lines | Spoken | Shown only | With variants | Written by hand |
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
-| The introduction (`intro:`) | 160 | 160 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1815 | 1752 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14396 | 13806 | 590 | 17 | 36 |
+| The introduction (`intro:`) | 176 | 176 | 0 | 0 | 0 |
+| People of the hand-made maps (`map:`) | 1827 | 1764 | 63 | 1 | 0 |
+| Scripts (`script:`) | 14437 | 13847 | 590 | 17 | 36 |
 | People of the world (`world:`) | 8102 | 8063 | 39 | 4 | 0 |
-| **All** | 24613 | 23918 | 695 | 22 | 36 |
+| **All** | 24682 | 23987 | 695 | 22 | 36 |
 
 ## Not voiced, by decision
 
@@ -23,15 +23,15 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 |---|---|
 | a Pokémon's cry | 260 |
 | a question's answers | 1262 |
-| a sign | 1786 |
+| a sign | 1800 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 332 |
-| the game's own voice (text) | 2469 |
+| the game's own voice (text) | 2479 |
 
 ## The cast
 
-- Named characters: 1035 voices (427 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
-- Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 603 voices.
+- Named characters: 1039 voices (429 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 605 voices.
 - Archetypes in use: 247, with 746 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 431.
 
@@ -42,12 +42,12 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | Voice | Lines | Shown only |
 |---|---|---|
 | `look:gentleman (any)` | 1221 | 54 |
+| `rival` | 625 | 20 |
 | `look:clerk (any)` | 623 | 17 |
-| `rival` | 614 | 20 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 574 | 10 |
 | `look:lass (any)` | 553 | 22 |
-| `look:youngster (any)` | 521 | 32 |
+| `look:youngster (any)` | 522 | 32 |
 | `@self` | 431 | 69 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
@@ -57,13 +57,13 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `looker` | 248 | 1 |
 | `class:ace_trainer (any)` | 210 | 0 |
 | `class:hiker (any)` | 202 | 0 |
-| `look:sailor (any)` | 189 | 0 |
+| `look:sailor (any)` | 190 | 0 |
 | `cynthia` | 179 | 1 |
 | `class:fisherman (any)` | 178 | 0 |
-| `look:old_man (any)` | 173 | 4 |
+| `look:old_man (any)` | 174 | 4 |
+| `mom` | 169 | 4 |
 | `look:man (any)` | 164 | 9 |
 | `class:youngster (any)` | 162 | 0 |
-| `mom` | 159 | 4 |
 | `rowan` | 156 | 6 |
 | `class:lass (any)` | 154 | 0 |
 | `class:picnicker (any)` | 140 | 0 |
@@ -77,7 +77,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `assistant` | 122 | 3 |
 | `look:guard (any)` | 121 | 0 |
 | `black_belt` | 115 | 14 |
-| `look:old_woman (any)` | 112 | 5 |
+| `look:old_woman (any)` | 113 | 5 |
 | `class:swimmer_f (any)` | 108 | 0 |
 | `bianca` | 103 | 3 |
 | `prof_oak` | 103 | 2 |
@@ -230,6 +230,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:aroma_lady (any)` | 28 | 0 |
 | `class:triathlete (any)` | 28 | 0 |
 | `ione` | 28 | 7 |
+| `look:middle_aged_woman (any)` | 28 | 0 |
 | `blaine` | 27 | 0 |
 | `sailor_eldritch` | 27 | 0 |
 | `trick_master` | 27 | 0 |
@@ -239,7 +240,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:lady (any)` | 26 | 0 |
 | `class:preschooler (any)` | 26 | 0 |
 | `look:butler (any)` | 26 | 0 |
-| `look:middle_aged_woman (any)` | 26 | 0 |
 | `lottery_clerk` | 26 | 2 |
 | `n` | 26 | 0 |
 | `nemona` | 26 | 0 |
@@ -251,6 +251,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:striker (any)` | 25 | 0 |
 | `park_attendant` | 25 | 1 |
 | `prof_magnolia` | 25 | 0 |
+| `professor_lupescu` | 25 | 0 |
 | `assistant_2` | 24 | 1 |
 | `class:ace_trainer_f (any)` | 24 | 0 |
 | `class:cyclist (any)` | 24 | 0 |

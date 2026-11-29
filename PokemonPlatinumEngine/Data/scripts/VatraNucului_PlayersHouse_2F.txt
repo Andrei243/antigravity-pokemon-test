@@ -1,0 +1,8 @@
+# The player's room under the roof in Vatra Nucului (plan 46 · CP18), where a new game in Carpathia begins: the wardrobe
+# opens the player's own clothes, as the bedroom's in Twinleaf Town does.
+
+
+script Wardrobe
+  sayown
+  wardrobe
+  end

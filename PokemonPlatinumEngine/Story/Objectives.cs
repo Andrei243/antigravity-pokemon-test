@@ -94,7 +94,7 @@ public static class Objectives
         // Nothing presses any more
         S(34, "free", null),
     }
-    .Concat(Kanto).Concat(Johto).Concat(Hoenn).Concat(Unova).Concat(Kalos).Concat(Alola).Concat(Galar).Concat(Paldea).Concat(Hisui).ToArray();
+    .Concat(Kanto).Concat(Johto).Concat(Hoenn).Concat(Unova).Concat(Kalos).Concat(Alola).Concat(Galar).Concat(Paldea).Concat(Carpathia).Concat(Hisui).ToArray();
 
     // The later regions (plan 12 · Q14, their part). Each has a block of a hundred numbers of its own, its derived
     // conditions read from what only its own chapters set (its badges, its own flags and counts, never a flag another
@@ -465,6 +465,18 @@ public static class Objectives
         (854, "paldeaOrtega", F("FLAG_PALDEA_STAR_ORTEGA_BEATEN"), false),
         (855, "paldeaEri", F("FLAG_PALDEA_STAR_ERI_BEATEN"), false),
         (899, "paldeaFree", null, false));
+
+    // Carpathia (plan 46 · CP18): the prologue in Vatra Nucului, the evening of the tales to the pony lent, by
+    // VAR_CARPATHIA_STORY (vatra_nucului.txt's header has its count). Its ids are the 1000s; its later sessions (CP20 on: Doina's
+    // lab in Ochișoara, the observatory, the gyms) add theirs before carpathiaFree
+    private static Objective[] Carpathia => Region(RegionDatabase.Carpathia,
+        (1000, "carpathiaDownstairs", AtLeast("VAR_CARPATHIA_STORY", 1), true),
+        (1001, "carpathiaChest", AtLeast("VAR_CARPATHIA_STORY", 2), true),
+        (1002, "carpathiaWalnut", AtLeast("VAR_CARPATHIA_STORY", 3), true),
+        (1003, "carpathiaMorning", AtLeast("VAR_CARPATHIA_STORY", 4), true),
+        (1004, "carpathiaFarm", AtLeast("VAR_CARPATHIA_STORY", 5), true),
+        (1005, "carpathiaGorge", AtLeast("VAR_CARPATHIA_STORY", 6), true),
+        (1099, "carpathiaFree", null, false));
 
     private static readonly Dictionary<string, Objective> ByName = All.ToDictionary(o => o.Name, StringComparer.Ordinal);
 

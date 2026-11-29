@@ -1,0 +1,94 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "Mom"
+      ],
+      "text": [
+        "Mama"
+      ]
+    },
+    {
+      "en": [
+        "There you are! Put your good vest on. Tonight's the șezătoare at Bunica Floarea's, and the whole village is going."
+      ],
+      "text": [
+        "Aici erai! Pune-ți vesta cea bună. În seara asta e șezătoare la Bunica Floarea și se duce tot satul."
+      ]
+    },
+    {
+      "en": [
+        "You must be the traveller the professor brought up from the coast! Come in, come in, you're staying with us."
+      ],
+      "text": [
+        "Așadar, ai venit cu profesoara de pe coastă! Intră, intră, stai la noi."
+      ]
+    },
+    {
+      "en": [
+        "And just in time. Tonight's the șezătoare at Bunica Floarea's, and the whole village is going."
+      ],
+      "text": [
+        "Și ai venit tocmai la timp. În seara asta e șezătoare la Bunica Floarea și se duce tot satul."
+      ]
+    },
+    {
+      "en": [
+        "The professor from the plateau has come down to hear the old people's tales. She's brought something in a painted chest."
+      ],
+      "text": [
+        "Profesoara de pe podiș a coborât să asculte poveștile bătrânilor. A adus ceva într-o ladă pictată."
+      ]
+    },
+    {
+      "en": [
+        "Bunica's house is the one across the square with the porch. Go on, I'll be along with the cakes."
+      ],
+      "text": [
+        "Casa Bunicii e aia de peste piață, cu prispă. Du-te, vin și eu cu cozonacii."
+      ]
+    },
+    {
+      "en": [
+        "Mom"
+      ],
+      "text": [
+        "Mama"
+      ]
+    },
+    {
+      "en": [
+        "Good morning, sleepyhead. The shepherd's child was at the door at sunrise asking for you. Twice."
+      ],
+      "text": [
+        "Bună dimineața, puiule. Copilul ciobanului a fost la ușă în zori și a întrebat de tine. De două ori."
+      ]
+    },
+    {
+      "en": [
+        "Go on up to the hill farm, then. The track starts behind our house. And come back for a rest whenever you need one."
+      ],
+      "text": [
+        "Hai, urcă la stâna de pe deal. Drumeagul pornește din spatele casei noastre. Și vino să te odihnești oricând ai nevoie."
+      ]
+    }
+  ],
+  "Mom": [
+    {
+      "en": [
+        "Mom"
+      ],
+      "text": [
+        "Mama"
+      ]
+    },
+    {
+      "en": [
+        "Bunica Floarea's house is across the square, the one with the porch. Don't keep the professor waiting!"
+      ],
+      "text": [
+        "Casa Bunicii Floarea e peste piață, aia cu prispă. Nu o lăsa pe profesoară să aștepte!"
+      ]
+    }
+  ]
+}

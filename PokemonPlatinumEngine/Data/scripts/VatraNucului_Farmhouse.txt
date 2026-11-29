@@ -1,0 +1,13 @@
+# The hill farm's farmhouse in Vatra Nucului (plan 46 · CP18), the rival's family's. VAR_CARPATHIA_STORY is
+# vatra_nucului.txt's count.
+
+
+# The rival's mother, before the evening and after the pony is lent
+script Shepherdess
+  speaker "Shepherd's Wife"
+  if var VAR_CARPATHIA_STORY >= 5 goto After
+  sayown
+  end
+label After
+  say "Fulger chose you, and that pony never chooses anybody. Mind the dogs in the yard on your way out."
+  end

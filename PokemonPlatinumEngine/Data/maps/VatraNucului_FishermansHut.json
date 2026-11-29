@@ -1,0 +1,97 @@
+{
+  "name": "VatraNucului_FishermansHut",
+  "displayName": "Fisherman's Hut",
+  "bgmTrack": "carpathia/vatra_nucului",
+  "interior": "House",
+  "trees": "Round",
+  "width": 9,
+  "height": 8,
+  "ground": [
+    "#########",
+    "#########",
+    "#########",
+    "#_______#",
+    "#_______#",
+    "#_______#",
+    "#_______#",
+    "###D#####"
+  ],
+  "solid": [
+    "#########",
+    "#########",
+    "#########",
+    "#..##...#",
+    "#.......#",
+    "#.......#",
+    "#.......#",
+    "###.#####"
+  ],
+  "props": [
+    {
+      "type": "Window",
+      "x": 5,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Crates",
+      "x": 3,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Stove",
+      "x": 4,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Table",
+      "x": 6,
+      "y": 5,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 3,
+      "y": 6,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 3,
+      "sourceY": 7,
+      "targetMap": "Carpathia",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [
+    {
+      "x": 3,
+      "y": 3,
+      "text": "Nets and floats, mended a hundred times. Some of the knots are older than the hut."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "fishermans_wife",
+      "name": "Fisherman's Wife",
+      "npcType": "middle_aged_woman",
+      "x": 5,
+      "y": 4,
+      "facing": "Down",
+      "dialog": [
+        "He says the Red River runs red in spring from the gorge's clay. I say it's from his stories."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

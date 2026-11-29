@@ -13805,3 +13805,61 @@ the Grandtree Arena (`obsidian_grandtree`, the Fieldlands' north-west clearing, 
 - **Runerigus is counted** by the species check: `SpeciesSources` keeps the forms it has by name and follows a form's own
   evolution where that form is had and the place it asks for is (a Galarian Yamask that takes its hits by the Stone Arch,
   `evolutionSites`), which counts Galarian Corsola's Cursola as well. Every region's check was run; Galar's alone moved.
+
+## Carpathia's first town, on the open world (2026-11-29, plan 46 · CP18, its first sitting)
+
+- **What this sitting builds, and what it leaves.** The proposal the user approved on 2026-11-28 (plan 46 · decision 16,
+  `docs/plans/decisions/CP18-map-and-first-town.md`) puts the home village before the user's judgement and the plateau
+  town and the observatory after it ("their plans come once the village is agreed"), so this sitting builds the region's
+  file, its place in the chain after Paldea, `--region Carpathia`, Vatra Nucului with its rooms and the first stretch of
+  Route 1, and the prologue's P1 to P4. P5 to P7 (Doina's lab in Ochișoara, the Pokédex, the Book of Tales and the
+  Sânziene's tale, the catching lesson, Ilie's observatory and Nazdravan's stall, Costel's map), the region's phone, the
+  chest's own screen and Ilie's voice wait for CP18's later sitting or CP20 (plan 46, "CP18 as built").
+- **Where Carpathia's land stands.** One open map, `Carpathia`, hand-built on plan 32's engine as data
+  (`Data/world3d/carpathia`), baked by `dotnet run --project tools/OpenWorldBake -- carpathia` into `baked/` (154 chunks
+  with the ring, about 19 MB, held by `CarpathiaTests.TheBakeIsWhatTheDescriptionsGive`). **The sketch's middle is the
+  map's nought** (a unit of the sketch is 2.5 m, the sketch's (700, 520) the origin), so the village stands where the
+  sketch has it, about 350 m west and 625 m south, and every province of CP19 to CP27 can be laid where the sketch puts it
+  without moving anything built. Two areas: `vatra_nucului` and `carpathia_route_1` (Route 1's first stretch north to the
+  narrows). The region's present edges are wooded, grassed hills too steep to climb (over 40°: the west woods' rise, the hills
+  before the gorge with the narrows between them, the far bank's bluffs over the Red River) and, to the south, the great
+  river the Red River joins below the village (the sketch's Râul Mare, some 300 m nearer than the sketch has it).
+- **The village as the plan draws it**: the player's house and Bunica Floarea's and the neighbours' in the Monastery
+  village's houses (white stucco, blue shutters, shingle roofs: the proposal's question 2), the hill farm's house and
+  stable Wooden, the fisherman's hut Delta; the walnut tree in the square a tree walked round. **The plan's props H to M
+  are not drawn yet** (the stork's pole and nest, the roadside cross, the well's sweep, the jetty, the sheepfold's fence,
+  the maize and sunflowers as crops): the open world draws buildings, trees and blocks of stone only, so there is no jetty yet (a block of stone stood in
+  for it until the walk found a body could step off it onto the river's bed), the fields are long and short grass, Barzlet stands where its pole will be, and each is a prop kind
+  of its own for a later session (style guide first). The village has **no Pokémon Center or Mart**: Mom heals, and a
+  white-out goes home.
+- **The prologue** (our words on the chapters' beats): `VAR_CARPATHIA_STORY` 0 to 5 (`vatra_nucului.txt`'s header): Mom
+  sends the player to Bunica Floarea's for the evening of tales (and gives the Running Shoes, as every region's first
+  morning does); in her house the elder's tale of the Sânziene and of the three Fates, the rival's bad verse, and Doina's
+  painted chest (`starter`; `namerival` only for a Champion who crossed in, as Kalos's and Unova's ask, since the
+  introduction names the rival of a game begun here); the rival takes the starter strong against the player's
+  (`carpathia_rival_1a` to `1c` of `Data/world/carpathia/trainers.json`, level 5, the class `Rival`); the battle under the
+  walnut tree at once (`canlose`), Doina's word to come to her lab tomorrow, the night told over a black screen and the
+  player woken in the bedroom; Mom's morning word; and the pony at the hill farm (P4). Objectives 1000 to 1005 and
+  `carpathiaFree` 1099, English and Romanian. `common.CarpathiaNewGame` hides the walnut tree's and the farm's people
+  until their scenes.
+- **The Pokédex waits for P5**, as the chapters have it (Doina gives it in her lab): a game of this sitting has its
+  starter and no Pokédex, and no Poké Balls, so Route 1's Pokémon are fought, not caught, until P5 is built.
+- **The pony is a flag until CP21.** The chapters make the Hucul pony the region's first traversal grant (plan 34 ·
+  PD2's `MovementGrants`), and plan 46 puts the pony's figure and gaits in CP21; the mount's rules today
+  (`MountRules`, `GameEngine.Mount.cs`) are Paldea's legendary's, its variable and its figure. So P4 lends the pony by
+  `FLAG_CARPATHIA_PONY_LENT` alone, and the region's file offers no mode; CP21 turns the flag into the mount.
+- **The rival is the hero the player isn't**, as Hoenn's: `rivals` `{ boy: Ilinca, girl: Radu }`, drawn from the look
+  `Rival:ilinca:radu` in rooms and, since this sitting, in an open map too (`GameEngine.OpenLookOf` reads the rival's
+  look through `PlayerIdentity.CharacterFor` and never keeps it from one game to the next).
+- **A Champion crossing from Paldea**: the ship (`Transport.Boat`) leaves from a sailor in Porto Marinada's Pokémon
+  Center, Paldea's port of the west, shown by `PaldeaHallOfFame`. The chapters land it on Pescărușa's quay with Doina
+  bringing the Champion by pony to the village; that quay is CP19's, so until it stands **the landing and a return are
+  inside the player's house's door** (`VatraNucului_PlayersHouse_1F` 6, 10), and Mom's evening line knows a Champion.
+- **The sample pack's Tidemark moves after Carpathia**, now the last region with maps: its ferryman stands in Vatra
+  Nucului's fisherman's hut on the Red River (1, 5).
+- **Its levels and caps** (plan 46's levels section): `levels` `[[2, 262], [68, 286], [70, 296]]` (the first route a step
+  over Paldea's Champion at 258, the Champion's ace at 68 met at 286, the post-game's 70 at 296), and `caps` the
+  chapters' 15, 22, 29, 35, 41, 47, 52, 57 and the Champion's 68. Its badges are the eight types of the chapters' section 4
+  in its table's order (the Trainer Card's order only: the gyms are taken in any order).
+- **The village's song** is ours, `carpathia/vatra_nucului` (a caval over a cobza, the cimbalom and a bass; a nai and a
+  harp at night), played by Route 1's stretch too until it has its own; it waits for the user's ear.

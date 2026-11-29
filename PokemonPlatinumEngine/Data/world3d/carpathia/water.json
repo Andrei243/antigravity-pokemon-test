@@ -1,0 +1,8 @@
+{
+  // The Red River along the village's east side (plan 46 · CP18), on its way south out of the Red Gorge to the great river;
+  // and the great river along the south, which it joins below the village; their beds are terrain/shape.json's channels
+  "rivers": [
+    { "name": "the Red River", "points": [[-236, 0.6, 360], [-234, 0.6, 520], [-235, 0.6, 640], [-238, 0.6, 744], [-240, 0.6, 768]], "width": 34 },
+    { "name": "the great river", "points": [[-530, 0.6, 752], [-400, 0.6, 756], [-300, 0.6, 754], [-160, 0.6, 750]], "width": 40 }
+  ]
+}

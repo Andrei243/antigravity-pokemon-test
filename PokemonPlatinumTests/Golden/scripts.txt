@@ -10806,6 +10806,29 @@ way 1, from answer 1
 from the sign at 5,4 of VanivilleTown_PlayersHouse_2F
 way -
   * open Wardrobe
+=== VatraNucului_Farmhouse.Shepherdess
+from Shepherd's Wife at 7,6 of VatraNucului_Farmhouse
+way -
+  Shepherd's Wife> Mind the dogs in the yard: they round up anything that stands still, sheep or children.
+=== VatraNucului_FloareasHouse.Floarea
+from Bunica Floarea at 7,5 of VatraNucului_FloareasHouse
+way -
+  Bunica Floarea> A tale is shorter for the one who sits, child. Sit, and I'll tell you another when the spindles are full.
+=== VatraNucului_PlayersHouse_1F.Mom
+from Mom at 7,8 of VatraNucului_PlayersHouse_1F
+way 0
+  Mom> Mom: Sit by the stove a minute and let your Pokémon rest.
+  Mom> Mom: ...There. Everyone looks bright-eyed again.
+  Mom> By the way, would you like a reminder of what to do next?
+  Mom> Let me see... Go downstairs. Mom has something to tell you about tonight.
+  ? By the way, would you like a reminder of what to do next? = Yes
+  * fanfare FanfareHeal
+way 1, from answer 1
+  ? By the way, would you like a reminder of what to do next? = No
+=== VatraNucului_PlayersHouse_2F.Wardrobe
+from the sign at 3,4 of VatraNucului_PlayersHouse_2F
+way -
+  * open Wardrobe
 === VeilstoneCityNortheastHouse.Porygon
 from Pokéfan at 5,5 of VeilstoneCityNortheastHouse
 way 0
@@ -16511,6 +16534,13 @@ way 1, from answer 1
 === common.CampaignOver
 from a trainer with lines of their own
 way -
+=== common.CarpathiaNewGame
+from a trainer with lines of their own
+way -
+  + FLAG_CARPATHIA_HIDE_DOINA_WALNUT
+  + FLAG_CARPATHIA_HIDE_RIVAL_FARM
+  + FLAG_CARPATHIA_HIDE_RIVAL_WALNUT
+  + FLAG_CARPATHIA_STORY_BEGUN
 === common.ChapterEight
 from a trainer with lines of their own
 way -
