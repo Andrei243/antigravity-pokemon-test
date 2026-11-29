@@ -21,7 +21,7 @@
     { "name": "the_map_at_the_door", "cylinder": { "at": [-100, 49], "radius": 7, "bottom": 67, "top": 75 }, "script": "TheCountryOpens", "var": "VAR_CARPATHIA_STORY", "value": 8 }
   ],
   "solids": [
-    { "name": "Professor Sorescu's observatory", "min": [-110, 69, 20], "max": [-90, 82, 40], "building": { "kind": "lighthouse", "town": "monastery" } },
+    { "name": "Professor Sorescu's observatory", "min": [-110, 69, 20], "max": [-90, 82, 40], "building": { "kind": "observatory", "town": "monastery" } },
     { "name": "the stall behind the observatory", "min": [-82, 69, 22], "max": [-74, 74, 30], "building": { "kind": "house", "town": "wooden" } }
   ],
   "people": [

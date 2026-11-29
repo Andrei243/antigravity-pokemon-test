@@ -47,7 +47,9 @@ public enum BuildingKind
     /// <summary>Alola's Battle Tree on Poni Gauntlet: a hall grown into a great tree, its crown over the roof.</summary>
     BattleTree,
     /// <summary>Alola's geothermal power plant on Blush Mountain: panels, pipes, stacks and a cooling tower.</summary>
-    PowerPlant
+    PowerPlant,
+    /// <summary>An observatory (Carpathia's Plaiul Soarelui): a low ground storey under a drum and a white dome with its telescope's slit.</summary>
+    Observatory
 }
 
 /// <summary>A building found on an outdoor map: the rectangle of roof/wall tiles and what sits on its front row.</summary>

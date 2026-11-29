@@ -77,6 +77,7 @@ internal static partial class BuildingModels
         var whole = s;
         bool stages = b.Kind is BuildingKind.Tower or BuildingKind.Lighthouse && !b.Annex;
         if (stages) s = s with { Roof = RoofShape.Flat, Storeys = 1, Gear = RoofGear.None, Tiers = 0 };
+        bool dome = b.Kind == BuildingKind.Observatory && !b.Annex;
 
         int h = s.WallHeight, depth = zF - zB;
         int eave = s.DeepEaves ? Eave * 2 : Eave;
@@ -117,6 +118,7 @@ internal static partial class BuildingModels
             default: FlatRoof(kit, b, s, x0, x1, zB, zF, h); break;
         }
         if (stages) Stages(kit, b, whole, targets, id, x0, x1, zB, zF, h);
+        if (dome) Dome(kit, targets, x0, x1, zB, zF, h);
         else if (s.Tiers > 0) Tiers(kit, b, s, id, x0, x1, zB, zF, h);
         if (s.Gear.HasFlag(RoofGear.Turrets) && !b.Annex) Turrets(kit, s, targets, id, x0, x1, zF, h);
 
@@ -272,8 +274,11 @@ internal static partial class BuildingModels
         float width = MathF.Min(x1 - x0 - 16, great ? s.Shaft : 96), depthOf = MathF.Min(zF - zB - 4, great ? s.Shaft * 0.62f : 64);
         float stepIn = great ? MathF.Round(width / 7f) : 12, stepBack = great ? MathF.Round(depthOf / 7f) : 8;
         float cx = (x0 + x1) / 2f, cz = zB + (zF - zB) * 0.45f, y = h - 5;
+        // The stage a clock hangs on: the second from the ground, since a camera on the ground never sees a tall tower's top
+        float clockFoot = 0, clockFront = 0, clockWidth = 0;
         for (int i = 0; i < count; i++)
         {
+            if (i == Math.Min(1, count - 1)) (clockFoot, clockFront, clockWidth) = (y, cz + depthOf / 2, width);
             Stage(kit, s, $"{id}.stage{i}", cx - width / 2, cx + width / 2, cz - depthOf / 2, cz + depthOf / 2, y, y + rows,
                 lighthouse && i == 0 ? s.Accent : null);
             y += rows;
@@ -295,6 +300,15 @@ internal static partial class BuildingModels
             width = lw + 8; depthOf = ld + 8;
         }
 
+        // The plateau's clock, on the front of that stage
+        if (s.Gear.HasFlag(RoofGear.Clock))
+        {
+            int dial = Math.Min(ClockSize, Math.Min(rows - 2, (int)clockWidth - 4));
+            float foot = clockFoot + (rows - dial) / 2f;
+            var face = kit.Face($"{id}.clock.{dial}", dial, dial, BuildingArt.PaintClock);
+            kit.Box(cx - dial / 2f, cx + dial / 2f, clockFront, clockFront + 2, foot, foot + dial, south: face);
+        }
+
         // A skyscraper (Castelia's) ends flat: a roof slab a little wider than its last stage, in the roof's grey
         if (s.FlatTop)
         {
@@ -304,7 +318,63 @@ internal static partial class BuildingModels
 
         // The cap: four slopes to a point, in the roof's own tiles
         float capHeight = lighthouse ? capRows * 0.6f : great ? capRows * 1.5f : capRows;
+        if (s.Steep) capHeight *= 2f;
         Cap(kit, targets.RoofTiles(s.RoofColor), cx, cz, width + 6, depthOf + 6, y, capHeight);
+    }
+
+    /// <summary>How wide a tower's clock dial is, in texels.</summary>
+    public const int ClockSize = 36;
+
+    /// <summary>How many flats go round an observatory's drum and dome, and how many rings its dome rises in.</summary>
+    private const int DomeSides = 20, DomeRings = 6;
+
+    /// <summary>The widest an observatory's drum stands from its middle, in texels.</summary>
+    public const int DomeRadius = 112;
+
+    /// <summary>
+    /// An observatory's top (style guide, "Kinds of building"): a round drum over the middle of its flat roof, a slate
+    /// ring, and a white dome as wide as the drum, with the dark slit of its telescope up the south side to the top.
+    /// All of it is the snow sheet tinted a flat at a time.
+    /// </summary>
+    private static void Dome(KitBuilder kit, BuildingTargets targets, int x0, int x1, int zB, int zF, int h)
+    {
+        var tiles = targets.RoofTiles(BuildingArt.SnowRoof);
+        // No bigger than the field's camera can take in from the ground
+        float radius = MathF.Min(DomeRadius, MathF.Min((x1 - x0) / 2f - 20, (zF - zB) / 2f - 6));
+        if (radius < 24) return;
+        float cx = (x0 + x1) / 2f, cz = zB + (zF - zB) / 2f;
+        float drumTop = h - 4 + radius * 0.16f, ringTop = drumTop + 6, rise = radius * 0.86f;
+        var stone = new Color(214, 208, 196, 255);
+        var slate = new Color(112, 126, 148, 255);
+        var white = new Color(236, 240, 246, 255);
+        var slit = new Color(52, 60, 82, 255);
+
+        Vector3 At(float angle, float r, float y) => kit.At(cx + MathF.Sin(angle) * r, y, cz + MathF.Cos(angle) * r);
+
+        void Band(float r0, float y0, float r1, float y1, Color colour, Color south, float lift)
+        {
+            for (int i = 0; i < DomeSides; i++)
+            {
+                float a0 = MathF.Tau * (i - 0.5f) / DomeSides, a1 = MathF.Tau * (i + 0.5f) / DomeSides;
+                Vector3 n0 = Vector3.Normalize(new Vector3(MathF.Sin(a0), lift, MathF.Cos(a0)));
+                Vector3 n1 = Vector3.Normalize(new Vector3(MathF.Sin(a1), lift, MathF.Cos(a1)));
+                var col = i == 0 ? south : colour;
+                float u0 = i / 2f, u1 = (i + 1) / 2f, v0 = y0 / 64f, v1 = y1 / 64f;
+                tiles.Tri(At(a0, r0, y0), At(a1, r0, y0), At(a1, r1, y1), new(u0, v0), new(u1, v0), new(u1, v1), n0, n1, n1, col, col, col);
+                if (r1 > 0.5f)
+                    tiles.Tri(At(a0, r0, y0), At(a1, r1, y1), At(a0, r1, y1), new(u0, v0), new(u1, v1), new(u0, v1), n0, n1, n0, col, col, col);
+            }
+        }
+
+        Band(radius, h - 4, radius, drumTop, stone, stone, 0.05f);
+        Band(radius + 5, drumTop, radius + 5, ringTop, slate, slate, 0.2f);
+        for (int ring = 0; ring < DomeRings; ring++)
+        {
+            float t0 = MathF.PI / 2f * ring / DomeRings, t1 = MathF.PI / 2f * (ring + 1) / DomeRings;
+            // The slit: the flat that faces south, from the ring to the top
+            Band(radius * MathF.Cos(t0), ringTop + rise * MathF.Sin(t0), radius * MathF.Cos(t1), ringTop + rise * MathF.Sin(t1),
+                white, slit, MathF.Tan((t0 + t1) / 2f));
+        }
     }
 
     /// <summary>A pointed cap of roof tiles: four slopes from a rectangle to a point over its middle.</summary>
