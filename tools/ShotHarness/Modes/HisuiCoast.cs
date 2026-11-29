@@ -91,7 +91,7 @@ partial class Harness
         Frames(4);
         ReadOn("wh35_coastlands_word", 1);
         Console.WriteLine($"word: FLAG_HISUI_COASTLANDS_OPEN {story.Has("FLAG_HISUI_COASTLANDS_OPEN")}");
-        At("JubilifeVillage", 47, 12, Direction.Up);
+        At("JubilifeVillage", 47, 11, Direction.Up);
         game.LocationSign.Hide();
         Frames(10);
         game.Interact();
@@ -134,7 +134,7 @@ partial class Harness
 
         // ---- After dark
         engine.Settings.TimeOfDay = TimeOfDay.Night;
-        engine.ApplySettings();
+        engine.ApplySettings(window: false);
         At("CobaltCoastlands", 50, 30, Direction.Right);
         game.LocationSign.Hide();
         Frames(60);

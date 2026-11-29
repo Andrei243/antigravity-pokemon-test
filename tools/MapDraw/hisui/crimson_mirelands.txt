@@ -2,7 +2,7 @@ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
 TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
 TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
 TTT..TTTT*******************TT........p...TTTTTTTT............O..TTTTTTTT................TTTTTTT
-TTT..T**.........R.........**T.....p...........::............................................TTT
+TTT..T**...................**T.....p...........::............................................TTT
 TTT..*.......................*.................::..............p...........R...........O.....TTT
 TTT..*.....O............O....*...............O.::............................................TTT
 TTT..*.......................*.................::.......................................p....TTT
