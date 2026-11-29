@@ -27,14 +27,14 @@ public sealed partial class ScriptRunner
         switch (i.Name)
         {
             case "give":
-                lastThing = decoration!.Name;
+                lastThing = DecorationDatabase.ShownName(decoration!);
                 Result = SecretBases.Add(store, decoration.Id) ? 1 : 0;
                 break;
             case "room":
                 Result = SecretBases.HasRoom(store, decoration!.Id) ? 1 : 0;
                 break;
             case "buy":
-                lastThing = decoration!.Name;
+                lastThing = DecorationDatabase.ShownName(decoration!);
                 if (!SecretBases.HasRoom(store, decoration.Id)) Result = 2;
                 else if (host.Money < decoration.Price) Result = 0;
                 else
@@ -46,7 +46,7 @@ public sealed partial class ScriptRunner
                 break;
             case "trade":
                 // The Frontier island's Exchange Service Corner (Emerald's DecorClerk1 and 2): Battle Points for a decoration
-                lastThing = decoration!.Name;
+                lastThing = DecorationDatabase.ShownName(decoration!);
                 lastPrice = i.Number;
                 if (!SecretBases.HasRoom(store, decoration.Id)) Result = 2;
                 else if (!host.Frontier.SpendPoints(i.Number)) Result = 0;

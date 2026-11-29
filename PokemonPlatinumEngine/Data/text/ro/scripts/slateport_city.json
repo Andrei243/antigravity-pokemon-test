@@ -289,7 +289,7 @@
         "Thank you! The {thing} has been sent to your decoration PC."
       ],
       "text": [
-        "Mulțumesc! {thing} a fost trimis la PC-ul tău de decorațiuni."
+        "Mulțumesc! Am trimis {thing} la PC-ul tău de decorațiuni."
       ]
     },
     {
@@ -363,7 +363,7 @@
         "Thank you! The {thing} has been sent to your decoration PC."
       ],
       "text": [
-        "Mulțumesc! {thing} a fost trimis la PC-ul tău de decorațiuni."
+        "Mulțumesc! Am trimis {thing} la PC-ul tău de decorațiuni."
       ]
     },
     {

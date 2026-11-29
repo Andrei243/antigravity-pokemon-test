@@ -104,8 +104,8 @@
       ],
       "text": [
         "Care cort?",
-        "Red Tent",
-        "Blue Tent"
+        "Cort roșu",
+        "Cort albastru"
       ]
     },
     {
@@ -113,7 +113,7 @@
         "{player} sent the Red Tent to the decoration PC."
       ],
       "text": [
-        "{player} a trimis Red Tent la PC-ul de decorațiuni."
+        "{player} a trimis Cortul roșu la PC-ul de decorațiuni."
       ]
     },
     {
@@ -121,7 +121,7 @@
         "{player} sent the Blue Tent to the decoration PC."
       ],
       "text": [
-        "{player} a trimis Blue Tent la PC-ul de decorațiuni."
+        "{player} a trimis Cortul albastru la PC-ul de decorațiuni."
       ]
     },
     {

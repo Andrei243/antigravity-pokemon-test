@@ -28,10 +28,10 @@
       ],
       "text": [
         "Pe care îl dorești?",
-        "SMALL DESK  3,000",
-        "POKéMON DESK  3,000",
-        "HEAVY DESK  6,000",
-        "RAGGED DESK  6,000",
+        "BIROU MIC  3,000",
+        "BIROU POKÉMON  3,000",
+        "BIROU GREU  6,000",
+        "BIROU PONOSIT  6,000",
         "MAI MULTE",
         "NU, MULȚUMESC"
       ]
@@ -48,10 +48,10 @@
       ],
       "text": [
         "Pe care îl dorești?",
-        "COMFORT DESK  6,000",
-        "BRICK DESK  9,000",
-        "CAMP DESK  9,000",
-        "HARD DESK  9,000",
+        "BIROU COMOD  6,000",
+        "BIROU DE CĂRĂMIDĂ  9,000",
+        "BIROU DE TABĂRĂ  9,000",
+        "BIROU DUR  9,000",
         "ÎNAPOI LA ÎNCEPUT",
         "NU, MULȚUMESC"
       ]
@@ -94,10 +94,10 @@
       ],
       "text": [
         "Pe care îl dorești?",
-        "SMALL CHAIR  2,000",
-        "POKéMON CHAIR  2,000",
-        "HEAVY CHAIR  2,000",
-        "RAGGED CHAIR  2,000",
+        "SCAUN MIC  2,000",
+        "SCAUN POKÉMON  2,000",
+        "SCAUN GREU  2,000",
+        "SCAUN PONOSIT  2,000",
         "MAI MULTE",
         "NU, MULȚUMESC"
       ]
@@ -114,10 +114,10 @@
       ],
       "text": [
         "Pe care îl dorești?",
-        "COMFORT CHAIR  2,000",
-        "BRICK CHAIR  2,000",
-        "CAMP CHAIR  2,000",
-        "HARD CHAIR  2,000",
+        "SCAUN COMOD  2,000",
+        "SCAUN DE CĂRĂMIDĂ  2,000",
+        "SCAUN DE TABĂRĂ  2,000",
+        "SCAUN DUR  2,000",
         "ÎNAPOI LA ÎNCEPUT",
         "NU, MULȚUMESC"
       ]
@@ -137,7 +137,7 @@
         "Thank you very much! The {thing} has been sent to your decoration PC."
       ],
       "text": [
-        "Vă mulțumim mult! {thing} a fost trimis la PC-ul tău de decorațiuni."
+        "Vă mulțumim mult! Am trimis {thing} la PC-ul tău de decorațiuni."
       ]
     },
     {
