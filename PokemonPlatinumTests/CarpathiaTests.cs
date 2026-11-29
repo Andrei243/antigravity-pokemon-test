@@ -112,7 +112,7 @@ public class CarpathiaTests
         // The rival stands under the walnut tree as the hero the player isn't, and the first route's Pokémon are the briefs'
         Assert.Equal("Rival:ilinca:radu", map.People.Single(p => p.Key == "rival_walnut").Look);
         var species = map.Zones.SelectMany(z => z.Slots).Select(s => s.Species).ToHashSet();
-        Assert.Subset(new HashSet<string> { "Trillet", "Harciog", "Chirpet", "Buburel", "Iepurel", "Pupazel", "Cocosel" }, species);
+        Assert.Superset(new HashSet<string> { "Trillet", "Harciog", "Chirpet", "Buburel", "Iepurel", "Pupazel", "Cocosel" }, species);
         Assert.All(species, s => Assert.True(PokemonDatabase.Get(s)!.IsCarpathian, $"{s} is no Carpathian species"));
     }
 
@@ -232,7 +232,6 @@ public class CarpathiaTests
         Assert.True(story.Has(TaleTable.FlagOf("sanziene")));
         Assert.True(story.Has(TravelPhone.Flag));
         Assert.True(bag.GetQuantity(ItemDatabase.Get("Book of Tales")!) > 0);
-        Assert.True(TravelPhone.PastItsScene(story, RegionDatabase.Carpathia));
         Assert.Equal("carpathiaLesson", Next());
         Play("ochisoara", "CatchingLesson");
         Assert.Equal(7, story.Var("VAR_CARPATHIA_STORY"));

@@ -7964,6 +7964,14 @@ way 1.1, from answer 2
   * battle galar_shielbert_1 Lost
   * endscene
   + seen Motostoke_StadiumPitch.Shielbert at Motostoke Stadium
+=== Ochisoara_DoinasLab.Doina
+from Professor Lupescu at 7,5 of Ochisoara_DoinasLab
+way -
+  Professor Lupescu> Mara's waiting for you in the forecourt. Go on, she's been practising that lesson for a week.
+=== Ochisoara_DoinasLab.Mara
+from Mara at 10,8 of Ochisoara_DoinasLab
+way -
+  Mara> Did I do it right, the lesson? I practised on the professor's hat stand. It never ran away, though.
 === OldChateauBackMiddleWestRoom.TV
 from the sign at 11,3 of OldChateauBackMiddleWestRoom
 from the sign at 12,3 of OldChateauBackMiddleWestRoom
@@ -8400,6 +8408,14 @@ way 0
 way 1, from answer 1
   * battle leader_wake Lost
   * scene over, unseen
+=== PlaiulSoarelui_Observatory.Costel
+from Costel at 10,7 of PlaiulSoarelui_Observatory
+way -
+  Costel> I'm writing down where the sun set yesterday, to the minute. The professor checks. He always checks.
+=== PlaiulSoarelui_Observatory.Ilie
+from Professor Sorescu at 7,5 of PlaiulSoarelui_Observatory
+way -
+  Professor Sorescu> Costel's waiting outside with his map. He's been folding and unfolding it since breakfast.
 === PlayerHouse.DoorWarning
 from the trigger at 6,10 of PlayerHouse
 way -
