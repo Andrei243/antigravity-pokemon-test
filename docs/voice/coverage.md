@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 176 | 176 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1831 | 1768 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14534 | 13942 | 592 | 17 | 36 |
+| Scripts (`script:`) | 14608 | 14012 | 596 | 17 | 36 |
 | People of the world (`world:`) | 8102 | 8063 | 39 | 4 | 0 |
-| **All** | 24783 | 24086 | 697 | 22 | 36 |
+| **All** | 24857 | 24156 | 701 | 22 | 36 |
 
 ## Not voiced, by decision
 
@@ -22,7 +22,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | What | Lines |
 |---|---|
 | a Pokémon's cry | 260 |
-| a question's answers | 1278 |
+| a question's answers | 1339 |
 | a sign | 1801 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 332 |
@@ -30,7 +30,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 
 ## The cast
 
-- Named characters: 1044 voices (431 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1047 voices (434 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 608 voices.
 - Archetypes in use: 247, with 746 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 444.
