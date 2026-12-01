@@ -1,0 +1,11 @@
+# A film for a trailer: Twinleaf Town in the evening, the camera kit sweeping over it.
+#   dotnet run --project tools/ShotHarness -c Release -- <out dir> run tools/ShotHarness/films/twinleaf.scn
+# The frames and twinleaf_evening.mp4 (with ffmpeg on the PATH) go into <out dir>/twinleaf/
+newgame
+time twilight
+wait 1
+film start twinleaf_evening 30
+wait 0.5
+scene twinleaf.txt
+wait 0.5
+film stop

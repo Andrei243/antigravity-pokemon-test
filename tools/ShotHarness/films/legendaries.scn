@@ -1,0 +1,28 @@
+# The trailer's legendaries: Dialga and Palkia met on Spear Pillar with the legendary's way in (the camera widening
+# and rushing in, the white), each to its battle's menu.
+#   dotnet run --project tools/ShotHarness -c Release -- <out dir> run tools/ShotHarness/films/legendaries.scn
+newgame
+pokemon Garchomp 70
+lead 1
+flag FLAG_HIDE_SPEAR_PILLAR_GRUNTS on
+flag FLAG_HIDE_SPEAR_PILLAR_MARS_JUPITER on
+at SpearPillar 31 40 up
+wait 1
+film start dialga 30
+wait 1
+wild Dialga 70
+watch 12
+film stop
+newgame
+pokemon Garchomp 70
+lead 1
+flag FLAG_HIDE_SPEAR_PILLAR_GRUNTS on
+flag FLAG_HIDE_SPEAR_PILLAR_MARS_JUPITER on
+time twilight
+at SpearPillar 31 40 up
+wait 1
+film start palkia 30
+wait 1
+wild Palkia 70
+watch 12
+film stop

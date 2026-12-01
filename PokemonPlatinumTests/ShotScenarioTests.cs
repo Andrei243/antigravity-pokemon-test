@@ -44,6 +44,11 @@ public class ShotScenarioTests
             shot scn_look_close 100 200 300 150 4
             state
             expect map Sinnoh
+            film start clip 30 4k
+            scene clip.txt
+            watch 2
+            lead 0
+            film stop
             warp Sinnoh 116 886 down
             time night 2026-06-01
             weather rain
@@ -53,7 +58,7 @@ public class ShotScenarioTests
             flag FLAG_HAS_POKEDEX on
             var VAR_SPAWN_LOCATION 2
             """, File);
-        string[] verbs = { "newgame", "load", "at", "at3", "at3", "look", "look", "look", "step", "press", "talk", "answer", "read", "next", "wait", "wild", "trainer", "menu", "move", "shot", "shot", "state", "expect",
+        string[] verbs = { "newgame", "load", "at", "at3", "at3", "look", "look", "look", "step", "press", "talk", "answer", "read", "next", "wait", "wild", "trainer", "menu", "move", "shot", "shot", "state", "expect", "film", "scene", "watch", "lead", "film",
                            "warp", "time", "weather", "give", "pokemon", "heal", "flag", "var" };
         Assert.Equal(verbs, scenario.Steps.Select(s => s.Verb));
         Assert.Equal(2, scenario.Steps[0].Line);
@@ -95,7 +100,11 @@ public class ShotScenarioTests
             ("look 90 ten", "the pitch must be a number"),
             ("look home now", "'look home' takes nothing"),
             ("look cavern_east soon", "the look's seconds"),
-            ("look cavern_east 1 2", "its name and the seconds")
+            ("look cavern_east 1 2", "its name and the seconds"),
+            ("film start clip 25", "neither 4k nor a rate"),
+            ("film begin clip", "'film start <name>"),
+            ("film stop now", "'film stop' takes nothing"),
+            ("watch soon", "the watch must be a number")
         })
         {
             var e = Assert.Throws<ScenarioException>(() => ShotScenario.Parse("newgame\n" + line, File));

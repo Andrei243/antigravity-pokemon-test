@@ -1,0 +1,14 @@
+# The trailer's battle: Cynthia's Champion band, the send-outs and one exchange of blows.
+#   dotnet run --project tools/ShotHarness -c Release -- <out dir> run tools/ShotHarness/films/battle.scn
+newgame
+pokemon Lucario 62
+lead 1
+heal
+wait 1
+film start battle 30
+wait 0.5
+trainer champion_cynthia
+watch 20
+move 0
+watch 8
+film stop

@@ -1,0 +1,53 @@
+# The trailer's cut of the scene at Spear Pillar's altar (spear_pillar.txt): the two called out of their rifts and
+# Giratina coming as a shadow, with fewer words and the lens closer than the game's own scene.
+script Altar
+  face player up
+  letterbox on 0.6
+  camera pan 31 23 1.2
+  camera zoom 1.15 1.2
+  speaker "Cyrus"
+  say "Come. Lord of time, whom the myths call Dialga!"
+  effect rift 29 21 2
+  wait 0.8
+  sound "thunder_rumble"
+  camera shake 1.0
+  slowmo 0.4 1.0
+  effect burst 29 21
+  show dialga
+  cry "Dialga"
+  wait 1.2
+  say "And you. Lord of space, whom they call Palkia!"
+  effect rift 33 21 2
+  wait 0.8
+  sound "thunder_rumble"
+  camera shake 1.0
+  slowmo 0.4 1.0
+  effect burst 33 21
+  show palkia
+  cry "Palkia"
+  wait 1.5
+  sound "thunder"
+  camera shake 1.4
+  effect ripple 31 26 2
+  say "...What is this? A weight in the air. Something is angry. At me?"
+  fade out 0.6
+  sound "thunder_rumble"
+  cry "Giratina-Origin"
+  show giratina
+  hide dialga
+  hide palkia
+  fade in 0.5
+  camera pan 31 25 0.8 nowait
+  camera zoom 1.9 1.4 nowait
+  effect shadow 31 25 1.6 down
+  camera shake 1.2
+  wait 2.0
+  say "A Pokémon that comes as a shadow... So there was a third, set against the other two. Interesting."
+  fade out 0.5
+  sound "thunder"
+  cry "Giratina-Origin"
+  hide cyrus
+  hide giratina
+  wait 0.8
+  text "The shadow closed over Cyrus and sank into the floor."
+  wait 1.0

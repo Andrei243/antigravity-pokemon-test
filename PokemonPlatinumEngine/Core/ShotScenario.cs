@@ -80,6 +80,13 @@ public sealed class ShotScenario
             : a[0].IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ? $"'{a[0]}' can't be a file's name"
             : a.Skip(1).Select((w, i) => DevCommands.Int(w, new[] { "x", "y", "w", "h", "scale" }[i], i < 2 ? 0 : 1)).FirstOrDefault(p => p != null)),
         new("state", "state", 0, 0, _ => null),
+        // Every frame of a stretch written out, for a trailer (tools/ShotHarness/Modes/Film.cs)
+        new("film", "film start <name> [fps] [4k] | film stop", 1, 4, CheckFilm),
+        // A script file beside the scenario started over the field and watched; the game watched as a player watches it
+        new("scene", "scene <file> [place]", 1, 2, _ => null),
+        // A member of the team put at its head (0 is the first), so a film's battle opens with the Pokémon given last
+        new("lead", "lead <n>", 1, 1, a => DevCommands.Int(a[0], "the member (0 is the first)", 0, 5)),
+        new("watch", "watch [seconds]", 0, 1, a => a.Count == 0 || SecondsOf(a[0]) != null ? null : $"the watch must be a number of seconds from 0 to 600, not '{a[0]}'"),
         new("expect", "expect <field> <value>", 2, 2, _ => null),
         // A player's report played back to a moment, which the scenario goes on from (plan 16 · T20)
         new("replay", "replay <folder> [to <seconds>]", 1, 3, a => a.Count == 1 ? null
@@ -92,6 +99,17 @@ public sealed class ShotScenario
     /// <summary>A number in metres or degrees as a scenario writes it (a point, never a comma), or null.</summary>
     public static double? NumberOf(string word) =>
         double.TryParse(word, NumberStyles.Float, CultureInfo.InvariantCulture, out double n) && double.IsFinite(n) ? n : null;
+
+    // film's words: stop; or start, a name, and a rate of 60, 30, 20, 15 or 12 frames a second and 4k, either or both
+    private static string? CheckFilm(IReadOnlyList<string> a)
+    {
+        if (a[0] == "stop") return a.Count == 1 ? null : "'film stop' takes nothing after it";
+        if (a[0] != "start" || a.Count < 2) return "a film is 'film start <name> [fps] [4k]' or 'film stop'";
+        if (a[1].IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) return $"'{a[1]}' can't be a folder's name";
+        foreach (string w in a.Skip(2))
+            if (w != "4k" && w is not ("60" or "30" or "20" or "15" or "12")) return $"'{w}' is neither 4k nor a rate of 60, 30, 20, 15 or 12 frames a second";
+        return null;
+    }
 
     // at3's words: a map and a marker (a word that is no number), or a map, x, y, z in metres and a yaw in degrees
     private static string? CheckAt3(IReadOnlyList<string> a)

@@ -1,0 +1,14 @@
+# The trailer's ending: Spear Pillar, Cyrus calling Dialga and Palkia out of their rifts, and Giratina coming as a
+# shadow and taking him. The altar's part of spear_pillar.txt, played without the battles before it.
+#   dotnet run --project tools/ShotHarness -c Release -- <out dir> run tools/ShotHarness/films/spear_pillar.scn
+newgame
+flag FLAG_HIDE_SPEAR_PILLAR_CYRUS off
+flag FLAG_HIDE_SPEAR_PILLAR_GRUNTS on
+flag FLAG_HIDE_SPEAR_PILLAR_MARS_JUPITER on
+at SpearPillar 31 32 up
+wait 1.5
+film start spear_pillar 30
+wait 0.8
+scene spear_pillar.txt spear_pillar
+wait 0.5
+film stop

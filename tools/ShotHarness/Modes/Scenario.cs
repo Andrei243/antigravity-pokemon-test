@@ -132,7 +132,8 @@ partial class Harness
                 break;
             }
         }
-        // Nothing a scenario steered outlasts it
+        // Nothing a scenario steered outlasts it, a film left running included
+        if (film != null) EndFilm(Say);
         InputManager.Feed(null);
         game.Steering = null;
         Say(ok ? $"scenario {scenario.Name}: passed" : $"scenario {scenario.Name}: failed");
@@ -184,6 +185,20 @@ partial class Harness
             }
             case "replay":
                 return ReplayInto(scenario, a, folder, say);
+            case "film":
+                return FilmCommand(scenario, a, folder, say);
+            case "scene":
+                return SceneCommand(scenario, a, say);
+            case "lead":
+            {
+                int n = int.Parse(a[0]);
+                if (n >= game.Party.Members.Count) return $"the team has {game.Party.Members.Count} member(s)";
+                game.Party.Swap(0, n);
+                say($"  {game.Party.Members[0].DisplayName} leads");
+                return null;
+            }
+            case "watch":
+                return Watch(a.Count > 0 ? ShotScenario.SecondsOf(a[0])!.Value : 600, say);
             case "at":
             {
                 if (MapDatabase.TryGet(a[0]) == null) return $"no map is called '{a[0]}'";

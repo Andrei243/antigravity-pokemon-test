@@ -142,6 +142,7 @@ partial class Harness
             FrameClock.Fixed = ++tick / 60.0;
             engine.Update(1f / 60f);
             engine.Draw();
+            FilmFrame();
         }
     }
 
@@ -155,7 +156,9 @@ partial class Harness
             if (soakWatch != null) { SoakFrame(draw: i % 6 == 5 || i == n - 1); continue; }
             FrameClock.Fixed = ++tick / 60.0;
             engine.Update(1f / 60f);
-            if (i % 6 == 5 || i == n - 1) engine.Draw();
+            // (every frame while a film is being made: Modes/Film.cs)
+            if (Filming || i % 6 == 5 || i == n - 1) engine.Draw();
+            if (Filming) FilmFrame();
         }
     }
 

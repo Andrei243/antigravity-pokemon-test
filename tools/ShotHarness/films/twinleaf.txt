@@ -1,0 +1,10 @@
+script TwinleafOpening
+  letterbox on 0.6
+  camera path 110 880 121 880 116 886 3
+  camera zoom 1.6 1.5
+  emote player exclaim 0.8
+  wait 0.6
+  slowmo 0.4 1.5
+  walk player down 2
+  wait 0.4
+  camera release 0.8
