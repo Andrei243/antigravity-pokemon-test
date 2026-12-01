@@ -208,3 +208,7 @@ plan 43 and plan 47 touches `CharacterModels` at a time** (plan 47, "Needs and g
     *Default: yes, by a 17 · N6 session after WD7a, the floors' people's lines in Romanian as each floor is built.*
 11. **Anywhere else?** The hub (Wayhaven, plan 41), Slateport's market, Wyndon's door, a folk-wear stall in
     Carpathia's plateau-town market (CP20), or the Sevii Islands? *Default: none for now.*
+
+## 7. Answered 2026-12-01
+
+All eleven questions at their defaults but question 2: the 30 a floor stand and **about 15 more garments to every region are scattered through its land**, given by people or found as items (about 165 more rows, about 490 in all). See [ANSWERS-2026-12-01.md](ANSWERS-2026-12-01.md); the building session proposes where each goes and shows the user.

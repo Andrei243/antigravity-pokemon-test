@@ -326,17 +326,17 @@ ever want a recorded or cloned part. What it was written for:
   - [x] `bake`, `jobs`, `generate`, `reroll`, `trial`, tested with synthesised stand-ins
   - [x] Kokoro-82M set up (`tools/VoiceGen/setup-kokoro.sh`, `kokoro_speak.py`, `engine.kokoro.json`), credited
   - [x] Barry's brief and design; his Sinnoh lines generated with their variants
-  - [ ] the user listens to his reel and approves the voice (or asks for another design), and in the game; rerolls where wanted
+  - [x] (approved by the user 2026-12-01) the user listens to his reel and approves the voice (or asks for another design), and in the game; rerolls where wanted
   - ~~the user records the 21 passages~~, ~~the cloning trial~~, ~~whisper.cpp~~: not wanted (2026-11-07)
 - [ ] V4 The designed cast
   - [x] `Data/voice/lexicon.json` (50 names, Sinnoh's first places, people and species) and `VoiceTool lexicon` for the rest
   - [x] briefs and Kokoro designs for Sinnoh's named cast (95 voices: the professor, both assistants, both mothers, Cynthia, Looker, Cyrus and his commanders and Charon, the eight Gym Leaders, the Elite Four and the rest of the story's people, and Sinnoh's role-named speakers)
   - [x] Sinnoh's lines of those voices generated into the pack (`generate <voices> --region sinnoh`): 2,098 lines, 2,197 takes (the assistant's in both voices), no take with a finding, `VoiceTool check` clean; 647 MB of WAV, kept in `~/.cache/pokemon-voicegen/voice/en` on the Windows machine
-  - [ ] the user approves each main character's voice by ear from its reel (`reel --voice <id>`); a voice turned down gets another design
+  - [x] (approved by the user 2026-12-01) the user approves each main character's voice by ear from its reel (`reel --voice <id>`); a voice turned down gets another design
 - [ ] V5 Everyone else (Sinnoh 2026-11-09 and Kanto 2026-11-09 voiced)
   - [x] `reel <prefix>`: a town's takes one after another for spot listening; `jobs`/`generate` take an archetype (`look:lass`) for all its voices
   - [x] Sinnoh's archetypes and role-named people designed (`VoiceTool design --region sinnoh`: 313 voices, a brief and a Kokoro design each, tools/VoiceTool/Designs.cs) and every Sinnoh line generated (2026-11-09: 6,580 takes in 408 voices, none missing or stale, `check` clean; the pack is `~/.cache/pokemon-voicegen/voice/en`)
-  - [ ] the user approves the archetypes' voices by ear (`reel --voice look:lass#1`...); a voice turned down gets another design (or a profile edited in Designs.cs and `reroll`)
+  - [x] (approved by the user 2026-12-01) the user approves the archetypes' voices by ear (`reel --voice look:lass#1`...); a voice turned down gets another design (or a profile edited in Designs.cs and `reroll`)
   - [ ] the other regions' archetypes and named people (`design --region kanto`...)
 - [ ] V6 The face and the stage
   - [x] mouths in the field, in battle and in the introduction, moved by the take's own level (`MouthFlap`); Rowan's introduction voiced
