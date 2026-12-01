@@ -1,6 +1,6 @@
 # Plan 39 · Materials, crafting and cooking
 
-Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](studies/what-else-to-add-study.md).
+Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](../studies/what-else-to-add-study.md).
 
 **Goal**: things the player makes along the journey through every region. Wild Pokémon leave materials behind after a battle, and spots in the field give them once a day; a kit turns them into balls, medicine and field tools wherever the player stands; a TM maker on every Pokémon Center's PC makes again a TM the player has had, since a TM is used up in every game; two different berries growing side by side cross into one of fifteen rare berries, fourteen of which nothing else in the game gives; a pot at the camp cooks dishes of our own whose meal heals the team and gives one of plan 36's timed powers, and waiters in the restaurants the regions already have serve meals the same way. It opens with Sinnoh's Hall of Fame, in a workshop of ours behind one of Sunyshore City's unused doors, and goes with the team into every region after it. It takes plan 10 · F8's cooking over (decision 1), so that Galar's curry and Paldea's sandwiches (plans 33 and 34) cook on its pot.
 

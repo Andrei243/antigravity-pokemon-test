@@ -1,6 +1,6 @@
 # Plan 42 · Pastimes: the stage, the studio, cabinets and rides
 
-Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](studies/what-else-to-add-study.md).
+Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](../studies/what-else-to-add-study.md).
 
 **Goal**: small games inside the world that a long journey through every region can stop for, none of them a story beat. A stage show in Nimbasa's theatre, where the player dresses a Pokémon of the team in props of our own and performs to a song of ours against three rivals before a crowd (Black and White's musical as a mechanic: the show plan 22 left behind the stage's door); a film studio behind Virbank's gate, where scripted battles are shot as films with lines, choices and endings and shown again at a premiere (Black 2's Pokéstar Studios as a mechanic); a card-flip deduction game at the Game Corner tables HeartGold played it at, on HeartGold's rules with pieces of our own; sports days on Nimbasa's two fields, where Black 2's athletes battle by the day of the week; an arcade of two puzzle cabinets, a match-three on the team's species and a picture-logic puzzle of every species seen; and trick surfing off Alola's beaches for Battle Points. A riding race, the two link games whose record boards stand blank in Two Island's and Mossdeep's game corners (played alone), a pinball table and a café of orders are optional and last. Each is a GPU-free state that a test plays to its end from a seed and the player's presses, with a screen on the kit and a harness mode, and everything new in them is our own.
 
@@ -178,7 +178,7 @@ Every session builds its rules with their tests (`dotnet test --filter`), writes
 - [x] PS9 The link rooms' games, played alone (2026-11-28; its shots owed, below)
 - [x] PS10 A pinball table and a café of orders (2026-11-28; its shots looked at the same day, below)
 
-**The user's answers of 2026-11-22** ([ANSWERS-2026-11-22.md](decisions/ANSWERS-2026-11-22.md), "Optional builds, now wanted"): **plans 42 to 44 are to be finished**. For this plan that is PS9 and then PS10, which decision 5 left optional and last; the user had already un-deferred the optional sessions on 2026-11-14, when PS7 and PS8 were built. Decision 6's live contest show was never a session and is not asked for.
+**The user's answers of 2026-11-22** ([ANSWERS-2026-11-22.md](../decisions/ANSWERS-2026-11-22.md), "Optional builds, now wanted"): **plans 42 to 44 are to be finished**. For this plan that is PS9 and then PS10, which decision 5 left optional and last; the user had already un-deferred the optional sessions on 2026-11-14, when PS7 and PS8 were built. Decision 6's live contest show was never a session and is not asked for.
 
 ## As built (2026-11-12)
 

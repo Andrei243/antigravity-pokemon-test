@@ -1,6 +1,6 @@
 # Plan 44 · Modes beside the journey
 
-Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](studies/what-else-to-add-study.md).
+Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](../studies/what-else-to-add-study.md).
 
 **Goal**: three larger modes the spin-off games made, each ours and each reached from the game without the journey needing it. A side story in which a syndicate of ours locks Pokémon's hearts so that they obey without bond, and the player takes them back from its trainers and opens their hearts over time (Colosseum and XD as a mechanic). A photo tour that rides a rail through courses of our own, where wild Pokémon go about their day and a guide of ours judges the photographs into a report (Pokémon Snap as a mechanic). And a delve through hollows whose floors are made from a seed, where the team's own Pokémon go down without the player, a leader and a partner taking turns on the floor's grid (Mystery Dungeon as a mechanic, on plan 14 · B10's floor generator). Each is rules without a screen that a test plays to its end, a screen on the kit, a harness mode of its own and content we write. Of the spin-offs' other modes, a loop catch (Ranger) is kept as an optional session; kingdoms (Conquest), research by the night (Sleep), the card game and the real-time brawlers are left out, with the reasons under "Left out".
 
@@ -192,7 +192,7 @@ Every session: the style guide first for what it draws and the rulings for what 
 - [x] SD9 The hollow camp, its board and the hollows (2026-11-12, finished 2026-11-13, as built below)
 - [x] SD10 The loop catch (2026-11-28, built and tested, as built below; the harness's `loop` mode run 2026-11-28 and lp01 to lp06 looked at: the screen is as the style guide says; the CALMED card covered the Pokémon, so it now takes whichever half of the field the Pokémon isn't in (seen at the bottom of the screen; its place at the top and the IT SLIPPED AWAY card have not been seen))
 
-**The user's answers of 2026-11-22** ([ANSWERS-2026-11-22.md](decisions/ANSWERS-2026-11-22.md), "Optional builds, now wanted"): **plans 42 to 44 are to be finished**. For this plan that is SD10 alone, which decision 8 left unbuilt; it comes after SD9, as the decision's alternative has it.
+**The user's answers of 2026-11-22** ([ANSWERS-2026-11-22.md](../decisions/ANSWERS-2026-11-22.md), "Optional builds, now wanted"): **plans 42 to 44 are to be finished**. For this plan that is SD10 alone, which decision 8 left unbuilt; it comes after SD9, as the decision's alternative has it.
 
 ## SD1 to SD4 as built (2026-11-12)
 

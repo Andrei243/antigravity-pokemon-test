@@ -2,7 +2,7 @@
 
 Written 2026-11-09, before any session, at the user's request, from [the study](studies/romania-region-study.md) and the user's answers of the same day (decisions 1 to 12, below).
 
-**Goal**: a tenth region, **Carpathia**, that has no original game at all. It is drawn from Romania: the ring of the Carpathians round the Transylvanian plateau, the plains outside it, the Danube to its delta and the Black Sea. It is built on [plan 32](32-open-world-engine.md)'s open-world engine and comes after Paldea in the chain. It has:
+**Goal**: a tenth region, **Carpathia**, that has no original game at all. It is drawn from Romania: the ring of the Carpathians round the Transylvanian plateau, the plains outside it, the Danube to its delta and the Black Sea. It is built on [plan 32](finished/32-open-world-engine.md)'s open-world engine and comes after Paldea in the chain. It has:
 - **its own Pokédex of about 250 new species** (249 since 2026-11-12) with no forebear in any game, three starter lines, a trio of legendaries, the three Fates, eight mythicals woven into the story and 25 Carpathian forms of existing species;
 - **a nineteenth type, Sound**, because music is at the heart of Romania;
 - **a primary gimmick of our own, the Tales (*basme*)**: once a battle a trainer tells a tale learned in the world, which changes the field for both sides for five turns and wakes the Pokémon bound to it; the other trainer may answer with a tale of their own;

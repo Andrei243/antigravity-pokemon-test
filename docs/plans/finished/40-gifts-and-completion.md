@@ -1,6 +1,6 @@
 # Plan 40 · Gifts, events, trades and the completed Pokédex
 
-Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](studies/what-else-to-add-study.md).
+Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](../studies/what-else-to-add-study.md).
 
 **Goal**: the rewards that come from outside a battle, for a journey through every region with a carried team. A gift box that hands out gifts of our own by words, by dates and by milestones, through a courier in the Pokémon Centers (the later games' Mystery Gift as a mechanic, offline). Festivals of our own on the game's calendar. The regions' own in-game trades, which their plans left waiting, and a board of trades with made-up trainers that changes by the day, with blind trades beside it (Wonder Trade as a mechanic, offline). Every built region's Pokédex, and the whole National Pokédex, held by a test to ways of getting each species with nobody else, and what those tests owe placed. Diplomas for every Pokédex and a Pokédex of the species of our own. The later games' charms for a full Pokédex, with the critical captures the Catching Charm needs and the EXP a catch has given since Generation 6. Legendaries that come back after their region's Hall of Fame unless caught. And, optionally, records mixed between the player's own saves. Nothing here needs a server or reaches beyond the machine.
 

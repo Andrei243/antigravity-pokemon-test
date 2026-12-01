@@ -1,6 +1,6 @@
 # Plan 34 · Paldea, with the Teal Mask, the Indigo Disk and Mochi Mayhem
 
-Written 2026-11-04, before any session, at the user's request. It takes over the Paldea parts of [plan 23](23-later-regions.md) (its Paldea design and sessions Z13 to Z16, which are not reused), rebuilt on [plan 32](32-open-world-engine.md)'s open-world engine. It also moves [plan 30](30-free-movement.md)'s mount (FM12 to FM14) from the tile grid onto that engine.
+Written 2026-11-04, before any session, at the user's request. It takes over the Paldea parts of [plan 23](23-later-regions.md) (its Paldea design and sessions Z13 to Z16, which are not reused), rebuilt on [plan 32](finished/32-open-world-engine.md)'s open-world engine. It also moves [plan 30](30-free-movement.md)'s mount (FM12 to FM14) from the tile grid onto that engine.
 
 **Goal**: Paldea from Scarlet and Violet as one continuous open region, hand-built, taking inspiration from the original games:
 - Cabo Poco and the academy in Mesagoza;

@@ -1,6 +1,6 @@
 # Plan 38 · The field: outbreaks, hideaways and the sky
 
-Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](studies/what-else-to-add-study.md).
+Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](../studies/what-else-to-add-study.md).
 
 **Goal**: what the field offers in every region beyond its tables, for a journey that carries one team through every region and has a post-game in each. A place's grass is crowded by an outbreak of one species for a day, told on the Town Map beside a visitor of another region that a scan calls up for an hour; the wild Pokémon seen in the grass may be bright, a run of catches of one species pays, and hidden items glint; Johto's trees drop Pokémon to Headbutt and Route 119 hides Hoenn's Feebas; rifts open for an hour with Pokémon and finds of their own; hideaways open under Sinnoh's Underground, their Pokémon drawn by statues in the secret base; the team's flier soars over a region to places that rise for one day; and Johto's Safari Zone is arranged with HeartGold's objects, with a reserve of ours in Unova as an optional last. Two sessions finish Unova's own field first: its Town Map, which it has never had (EX10), and Black 2's shaking grass, dust clouds, rippling water and bridge shadows, which are imported and never met (EX11). Each is a GPU-free rule tested with a seed and a fixed clock, opened where it belongs (most by the region's Hall of Fame) and shot in a harness mode of its own; none of it moves a draw the game makes today.
 
@@ -189,7 +189,7 @@ Every session: its rule in a GPU-free class with its tests (a seed and a fixed c
 6. **Headbutt outside Johto.** *Recommended:* Johto's trees alone, HeartGold's own. The alternative gives every region trees of ours with tables of ours, a list per area in its overlay.
 7. **The hideaways.** *Recommended:* twelve, laid by rule from pieces of ours, Generations 1 to 4 by type, opened with the National Pokédex. The alternatives draw them by hand with the room editor, or give them every generation's species by type.
 8. **Who carries the player in the sky.** *Recommended:* the team's flier, the one whose Fly it is or the helper the field helpers lend. The alternative is a mount of ours, given once in each region after its Hall of Fame by a person of ours.
-9. **The reserve in Unova (EX9).** *Recommended:* left out unless asked for, since it is parity alone. The alternative builds it on EX8's objects after Unova's Hall of Fame. *Answered 2026-11-22* ([ANSWERS-2026-11-22.md](decisions/ANSWERS-2026-11-22.md), "Optional builds, now wanted"): **build it**, the alternative; EX8, which it builds on, is built.
+9. **The reserve in Unova (EX9).** *Recommended:* left out unless asked for, since it is parity alone. The alternative builds it on EX8's objects after Unova's Hall of Fame. *Answered 2026-11-22* ([ANSWERS-2026-11-22.md](../decisions/ANSWERS-2026-11-22.md), "Optional builds, now wanted"): **build it**, the alternative; EX8, which it builds on, is built.
 
 ## Status
 

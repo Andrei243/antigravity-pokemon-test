@@ -1,6 +1,6 @@
 # Plan 41 · The whole journey: a hub, the Champions' circuit and episodes of our own
 
-Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](studies/what-else-to-add-study.md).
+Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](../studies/what-else-to-add-study.md).
 
 **Goal**: what ties the regions together once a player has won several of them. A small region of our own lies between them, reached from every harbour and by Fly. In it stand: a covered plaza whose stalls the player sets out and ranks up, gathering services each region keeps to itself today and guests from every region finished; one hall where every region's Hall of Fame stands; the Champions' circuit, every finished region's League fought again in its own rooms at one raised level, ending in a final of all the Champions at the hub; a board of missions set in the regions, drawn by the week, some of them against the clock; an office where Looker takes a case in each region, played as clues and deductions; and, last, an epilogue in which the leaders of the villain teams the game already has gather in a fortress of ours. Beside the hub, the Gym Leaders of every finished region battle again where their region gives them no rematch today. The mechanics are the later games' (the Festival Plaza, Funfest Missions, the Looker Bureau, Detective Pikachu's cases, Team Rainbow Rocket); the places, people, stories, words, art and music are ours.
 

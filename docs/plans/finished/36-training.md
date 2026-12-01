@@ -1,6 +1,6 @@
 # Plan 36 · Training: effort, the tools and powers
 
-Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](studies/what-else-to-add-study.md).
+Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](../studies/what-else-to-add-study.md).
 
 **Goal**: making a team the way the later games let a player make one, in every region of the journey. A training hall of ours stands in each region, with small games that train a Pokémon's effort in the stat chosen (X and Y's Super Training as a mechanic) and a screen that shows effort at all, which nothing does today. The later games' training tools (mints, Bottle Caps for peak training, the Ability Capsule and Patch, Exp. Candies, Tera Shards and a keeper who changes a Tera Type) are sold, won and found in every region instead of nowhere. Hidden abilities are handed down by the Day Care as the modern rules hand them down, beside the sources the game has. And powers: timed boosts to EXP, effort, prize money, prices, catching, encounters and hatching (O-Powers and Roto Powers as a mechanic), learned in the halls, paid from a charge that fills as the player walks, with a free one each day. The rules of the tools are built (plan 06 · R28b); this plan gives them places, people and screens, and owns the powers system that plan 39's meals and others will grant through.
 

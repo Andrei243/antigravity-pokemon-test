@@ -1,6 +1,6 @@
 # Plan 33 · Galar, with the Isle of Armor and the Crown Tundra
 
-Written 2026-11-04, before any session, at the user's request. It takes over the Galar parts of [plan 23](23-later-regions.md) (its Galar design and sessions Z9 to Z12, which are not reused), rebuilt on [plan 32](32-open-world-engine.md)'s open-world engine in place of the tile grid.
+Written 2026-11-04, before any session, at the user's request. It takes over the Galar parts of [plan 23](23-later-regions.md) (its Galar design and sessions Z9 to Z12, which are not reused), rebuilt on [plan 32](finished/32-open-world-engine.md)'s open-world engine in place of the tile grid.
 
 **Goal**: Galar from Sword and Shield as a fully 3D region, hand-built, taking inspiration from the original games. That covers Postwick to Wyndon, the Wild Area with its Pokémon seen in the field and its weather by zone and day, the Max Raid dens, the gym challenge in stadiums, the Champion Cup, the Darkest Day and the post-game. The two expansions are the Isle of Armor and the Crown Tundra, last and optional until the user asks for them. The originals' scenes keep their beats, and the words, places and art are our own.
 
