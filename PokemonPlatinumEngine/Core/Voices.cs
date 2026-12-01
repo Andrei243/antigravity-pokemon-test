@@ -203,7 +203,7 @@ public sealed class VoiceTalk
         foreach (string token in SpokenText.PlaceholdersOf(english))
         {
             string name = token.Trim('{', '}');
-            if (name is not ("assistant" or "starter" or "rivalstarter")) continue;
+            if (name is not ("assistant" or "starter" or "rivalstarter" or "objective")) continue;
             if (valueOf(name) is { Length: > 0 } value) suffix += $"~{name}={value}";
         }
         return suffix;

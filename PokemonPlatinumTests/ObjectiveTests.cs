@@ -160,6 +160,21 @@ public class ObjectiveTests
     }
 
     [Fact]
+    public void TheReminderIsVoicedByTheObjectiveItTells()
+    {
+        // The line it is said on asks the take of the objective now (plan 26), which the catalogue has
+        var yes = Play("NextHint", 0);
+        var said = yes.Voices.Select(v => v.Voice.Key).Single(k => k.StartsWith("script:common.NextHint#1.0", StringComparison.Ordinal));
+        Assert.Equal("script:common.NextHint#1.0~objective=downstairs", said);
+        var line = VoiceCatalogue.Parse(File.ReadAllText(Path.Combine(Repository.Root, "PokemonPlatinumEngine", "Data", "voice", "lines.json")))
+            .Lines.Single(l => l.Key == "script:common.NextHint#1.0");
+        Assert.Contains(line.Variants!, v => v.Key == "~objective=downstairs" && v.Spoken == "Let me see... Go downstairs. Mom is wondering where you have got to.");
+        // An objective that names the rival where the name can't be dropped is shown only, and has no take
+        Assert.Null(Objectives.Spoken(Objectives.Find("route201")!));
+        Assert.DoesNotContain(line.Variants!, v => v.Key == "~objective=route201");
+    }
+
+    [Fact]
     public void RumoursFollowTheBadges()
     {
         string First(System.Action<StoryState> setup)

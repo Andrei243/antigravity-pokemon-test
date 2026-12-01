@@ -18,6 +18,10 @@ public static class Translated
     {
         var kept = new List<VoiceJob>();
         int dropped = 0;
+        // An objective in the nurse's reminder is said in the language's own words (Text's table of it)
+        Text.Use(language);
+        try
+        {
         foreach (var job in jobs.Jobs)
         {
             int tilde = job.Key.IndexOf('~');
@@ -28,6 +32,8 @@ public static class Translated
             job.Respelled = null; // the lexicon's respellings are English sounds
             kept.Add(job);
         }
+        }
+        finally { Text.Use(null); }
         jobs.Jobs = kept;
         jobs.Language = language;
         return (jobs, dropped);
@@ -89,7 +95,7 @@ public static class Translated
     {
         var values = variant.Split('~', StringSplitOptions.RemoveEmptyEntries)
             .Select(v => v.Split('=', 2)).Where(v => v.Length == 2).ToDictionary(v => v[0], v => (IReadOnlyList<string>)new[] { v[1] });
-        var made = SpokenText.Make(line, name => values.TryGetValue(name, out var list) ? list : null);
+        var made = SpokenText.Make(line, name => values.TryGetValue(name, out var list) ? list : null, VoiceCatalogue.SayObjective);
         if (made.Spoken == null) return null;
         if (variant.Length == 0) return made.Spoken;
         return made.Variants.FirstOrDefault(v => v.Key == variant).Spoken;

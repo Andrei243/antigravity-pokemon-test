@@ -104,6 +104,7 @@ public sealed partial class ScriptRunner
         "assistant" => PlayerIdentity.DefaultName(PlayerIdentity.Look == PlayerLook.Boy ? PlayerLook.Girl : PlayerLook.Boy),
         "starter" => Shown(host.Story.PlayerStarter),
         "rivalstarter" => Shown(host.Story.RivalStarter),
+        "objective" => Objectives.Current(host.Story, host.Region) is { } o && Objectives.Spoken(o) != null ? o.Name : null,
         _ => null
     });
 }

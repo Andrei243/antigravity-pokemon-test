@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Text;
 using PokemonPlatinumEngine.Audio;
 using PokemonPlatinumEngine.Data;
+using PokemonPlatinumEngine.Story;
 
 string? repo = FindRepository();
 if (repo == null)
@@ -112,7 +113,13 @@ VoiceFile CatalogueNow()
     var file = VoiceCatalogue.Parse(File.ReadAllText(linesFile));
     if (Option("--region") is { } region)
         // (a line of no region, the common scripts' and the phone's, belongs to every region)
+    {
         file.Lines.RemoveAll(l => VoiceCatalogue.RegionOf(l.Key) is { } of && !string.Equals(of, region, StringComparison.OrdinalIgnoreCase));
+        // The nurse's reminder of what to do next: only the region's own objectives
+        foreach (var l in file.Lines)
+            l.Variants?.RemoveAll(v => v.Key.StartsWith("~objective=", StringComparison.Ordinal)
+                && Objectives.Find(v.Key["~objective=".Length..]) is { } o && !string.Equals(o.Region, region, StringComparison.OrdinalIgnoreCase));
+    }
     return file;
 }
 
