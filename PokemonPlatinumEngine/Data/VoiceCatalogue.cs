@@ -120,6 +120,9 @@ public static class VoiceCatalogue
         {
             "assistant" => new[] { PlayerIdentity.DefaultName(PlayerLook.Boy), PlayerIdentity.DefaultName(PlayerLook.Girl) },
             "starter" or "rivalstarter" => StartersOf(region),
+            // The nurse's reminder of what to do next: a take for each objective that can be said (Objectives.Spoken)
+            "objective" => Objectives.All.Where(o => region == null || string.Equals(o.Region, region, StringComparison.OrdinalIgnoreCase))
+                .Where(o => Objectives.Spoken(o) != null).Select(o => o.Name).ToList(),
             _ => null
         };
 
@@ -256,7 +259,7 @@ public static class VoiceCatalogue
         if ((key.Contains(".before.", StringComparison.Ordinal) || key.Contains(".after.", StringComparison.Ordinal)) && TrainerTag.Match(english) is { Success: true } tag
             && RegionOf(key) is not (null or "sinnoh"))
             said = english[tag.Length..];
-        var made = SpokenText.Make(said, values);
+        var made = SpokenText.Make(said, values, SayObjective);
         var line = new VoiceLine
         {
             Key = key, Voice = voice, Speaker = speaker, En = english, Hash = HashOf(english),
@@ -265,6 +268,10 @@ public static class VoiceCatalogue
         if (made.Variants.Count > 0) line.Variants = made.Variants.Select(v => new VoiceVariant { Key = v.Key, Spoken = v.Spoken }).ToList();
         return line;
     }
+
+    /// <summary>An objective's name said as its line, in the language in force; any other value as itself.</summary>
+    public static string SayObjective(string name, string value) =>
+        name == "objective" && Objectives.Find(value) is { } o ? Objectives.Spoken(o) ?? value : value;
 
     /// <summary>The key of a trainer's line in battle: <c>battle:leader_roark.lowHp.0</c>, by trainer-lines.json's key (an id, or a stem with its <c>*</c>) and the moment.</summary>
     public static string BattleKey(string setKey, string moment) => $"battle:{setKey}.{moment}.0";

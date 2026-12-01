@@ -56,9 +56,10 @@ public static class SpokenText
 
     /// <summary>
     /// Makes the spoken text of a line. <paramref name="values"/> says which placeholders have few values and what they
-    /// are (by the placeholder's name, <c>starter</c>); a placeholder it returns null for is free.
+    /// are (by the placeholder's name, <c>starter</c>); a placeholder it returns null for is free. <paramref name="say"/>
+    /// gives what a value is said as where that is not the value itself (<c>{objective}</c>: an objective's name, said as its line).
     /// </summary>
-    public static Made Make(string english, Func<string, IReadOnlyList<string>?> values)
+    public static Made Make(string english, Func<string, IReadOnlyList<string>?> values, Func<string, string, string>? say = null)
     {
         var placeholders = PlaceholdersOf(english);
         string text = WithoutMarkup(english);
@@ -85,7 +86,7 @@ public static class SpokenText
         {
             var rows = new List<(string Key, string Spoken)> { ("", text) };
             foreach (var (name, token, list) in enumerated)
-                rows = rows.SelectMany(row => list.Select(value => (row.Key + $"~{name}={value}", row.Spoken.Replace(token, value)))).ToList();
+                rows = rows.SelectMany(row => list.Select(value => (row.Key + $"~{name}={value}", row.Spoken.Replace(token, say?.Invoke(name, value) ?? value)))).ToList();
             variants = rows;
         }
         return new Made(text, placeholders, variants);

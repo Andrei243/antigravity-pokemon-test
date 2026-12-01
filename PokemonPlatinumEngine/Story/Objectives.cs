@@ -537,6 +537,12 @@ public static class Objectives
     public static string Line(StoryState story, string region) =>
         Current(story, region) is { } o ? PlayerIdentity.Fill(Text.Of(o.Key)) : "";
 
+    /// <summary>
+    /// The objective's line as a voice says it (plan 26: the nurse's reminder), in the language in force: the rival's and
+    /// the player's names dropped where they go gracefully; null where one cannot, and the line is then shown only.
+    /// </summary>
+    public static string? Spoken(Objective o) => SpokenText.Make(Text.Of(o.Key), _ => null).Spoken;
+
     /// <summary>The same for a save, in the region it was made in.</summary>
     public static string Line(SaveData save)
     {
