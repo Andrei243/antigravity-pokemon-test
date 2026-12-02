@@ -538,10 +538,23 @@ public static class Objectives
         Current(story, region) is { } o ? PlayerIdentity.Fill(Text.Of(o.Key)) : "";
 
     /// <summary>
-    /// The objective's line as a voice says it (plan 26: the nurse's reminder), in the language in force: the rival's and
-    /// the player's names dropped where they go gracefully; null where one cannot, and the line is then shown only.
+    /// The objective's line as a voice says it (plan 26: the nurse's reminder), in the language in force: the rival's name,
+    /// which the player types, said as "your rival" (the user's ruling of 2026-12-02; the language's <c>voiceWords</c>,
+    /// a possessive first where the language has a form of its own for it), the player's dropped where it goes gracefully;
+    /// null where a name cannot be, and the line is then shown only.
     /// </summary>
-    public static string? Spoken(Objective o) => SpokenText.Make(Text.Of(o.Key), _ => null).Spoken;
+    public static string? Spoken(Objective o)
+    {
+        string line = Text.Of(o.Key);
+        if (line.Contains("{rival}", StringComparison.Ordinal))
+        {
+            line = line.Replace(Text.Of("voiceWords.rivalOfPattern"), Text.Of("voiceWords.rivalOf"), StringComparison.Ordinal)
+                .Replace("{rival}", Text.Of("voiceWords.rival"), StringComparison.Ordinal);
+            // A sentence that began with the name begins with its capital
+            line = System.Text.RegularExpressions.Regex.Replace(line, @"(^|[.!?]\s+)(\p{Ll})", m => m.Groups[1].Value + char.ToUpperInvariant(m.Groups[2].Value[0]));
+        }
+        return SpokenText.Make(line, _ => null).Spoken;
+    }
 
     /// <summary>The same for a save, in the region it was made in.</summary>
     public static string Line(SaveData save)

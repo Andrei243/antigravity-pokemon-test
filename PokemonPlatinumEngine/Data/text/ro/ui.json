@@ -8633,5 +8633,10 @@
       "later": "Ceva mai târziu...",
       "against": "Lupta lui {player} cu {foe}"
     }
+  },
+  "voiceWords": {
+    "rivalOfPattern": "lui {rival}",
+    "rivalOf": "rivalului tău",
+    "rival": "rivalul tău"
   }
 }
