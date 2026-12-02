@@ -240,14 +240,17 @@ public static class VoiceGeneration
     /// The jobs of a reroll (<c>VoiceTool reroll &lt;key&gt;</c>): a line's own job with the next round's seeds, the round
     /// after the one its kept take's seed came from (round 1 when none is kept).
     /// </summary>
-    public static VoiceJobFile Reroll(VoiceFile catalogue, string key, VoiceLibrary? pack, Func<string, string, (string Path, string Text)?>? samples = null, VoiceLexicon? lexicon = null)
+    public static VoiceJobFile Reroll(VoiceFile catalogue, string key, VoiceLibrary? pack, Func<string, string, (string Path, string Text)?>? samples = null, VoiceLexicon? lexicon = null,
+        string? voice = null, Func<string, IReadOnlyCollection<string>>? selfSpeakers = null)
     {
         string lineKey = key.Contains('~') ? key[..key.IndexOf('~')] : key;
         var line = catalogue.Lines.FirstOrDefault(l => l.Key == lineKey) ?? throw new ArgumentException($"no line is keyed {lineKey}");
-        int? kept = pack?.Entries.FirstOrDefault(e => e.Key == key)?.Seed;
+        // A line said by whoever is spoken to (@self) is made in each of their voices: voice names the one to roll again,
+        // and a take of it that was dropped is rolled past the first round all the same
+        int? kept = pack?.Entries.FirstOrDefault(e => e.Key == key && (voice == null || e.Voice == voice))?.Seed;
         int round = kept is { } seed && RoundOf(key, seed) is { } r ? r + 1 : 1;
-        var plan = Plan(new VoiceFile { Lines = { line } }, line.Voice, null, Which.All, samples: samples, lexicon: lexicon, round: round);
-        plan.Jobs.RemoveAll(j => j.Key != key);
+        var plan = Plan(new VoiceFile { Lines = { line } }, voice ?? line.Voice, null, Which.All, samples: samples, lexicon: lexicon, round: round, selfSpeakers: selfSpeakers);
+        plan.Jobs.RemoveAll(j => j.Key != key || (voice != null && j.Voice != voice));
         if (plan.Jobs.Count == 0) throw new ArgumentException($"{key} is no take of a spoken line");
         return plan;
     }

@@ -19,7 +19,7 @@ dotnet run --project tools/VoiceTool -- generate <voice>... [--region <id>] [--i
 dotnet run --project tools/VoiceTool -- reel --voice <id> [--count 12] [--region <id>]          # a voice's sample reel: its first lines with a take, spread over their directions, one after another: voice/reels/<voice>.wav and its keys
 dotnet run --project tools/VoiceTool -- reel <key prefix>                         # a place's current takes one after another, for spot listening (reel world:jubilife_city.): voice/reels/<prefix>.wav and its keys
 dotnet run --project tools/VoiceTool -- jobs <voice> [--which missing|stale|all] [--region <id>]  # a voice's lines an engine still has to speak, with directions (guessed where none is written), respellings and three seeds each: voice/jobs/<voice>.json
-dotnet run --project tools/VoiceTool -- reroll <key>                              # the next round's seeds for one line: voice/jobs/reroll.json
+dotnet run --project tools/VoiceTool -- reroll <key> [--voice <id>] [--out <file>] # the next round's seeds for one line (--voice: one voice of a line said by whoever is spoken to): voice/jobs/reroll.json
 dotnet run --project tools/VoiceTool -- trial <voice>...                          # the twenty lines of a trial, the same for every design: voice/trial/<names>.json and .md
 dotnet run --project tools/VoiceTool -- bake <folder> --voice <id> [--pack <folder>] [--engine <name>]   # takes made elsewhere (<key>.wav, the colon '+') baked into the pack: trimmed, levelled to the voice bus, limited under -1 dB, at the game's rate, stamped in pack.json
 dotnet run --project tools/VoiceTool -- lexicon [--top 60]                        # the names the lines say that Data/voice/lexicon.json has no respelling for, the most said first

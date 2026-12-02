@@ -270,8 +270,8 @@ int Reroll()
     var catalogue = CatalogueNow();
     string lineKey = words[1].Contains('~') ? words[1][..words[1].IndexOf('~')] : words[1];
     string voice = catalogue.Lines.FirstOrDefault(l => l.Key == lineKey)?.Voice ?? "";
-    var jobs = VoiceGeneration.Reroll(catalogue, words[1], PackNow(), SamplesFor(voice), VoiceLexicon.Default);
-    string output = Path.Combine(repo, "voice", "jobs", "reroll.json");
+    var jobs = VoiceGeneration.Reroll(catalogue, words[1], PackNow(), SamplesFor(voice), VoiceLexicon.Default, Option("--voice"), SelfSpeakers);
+    string output = Option("--out") is { } o ? Path.GetFullPath(o) : Path.Combine(repo, "voice", "jobs", "reroll.json");
     Directory.CreateDirectory(Path.GetDirectoryName(output)!);
     File.WriteAllText(output, GameDataFiles.Serialize(jobs));
     Console.WriteLine($"New seeds for {words[1]} ({string.Join(", ", jobs.Jobs[0].Seeds)}) in {output}; run generate --jobs {output}.");
