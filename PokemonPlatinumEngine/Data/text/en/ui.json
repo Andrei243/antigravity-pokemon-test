@@ -8284,5 +8284,10 @@
       "later": "A little later...",
       "against": "{player}'s battle with {foe}"
     }
+  },
+  "voiceWords": {
+    "rivalOfPattern": "{rival}'s",
+    "rivalOf": "your rival's",
+    "rival": "your rival"
   }
 }

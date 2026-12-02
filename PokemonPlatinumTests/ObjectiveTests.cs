@@ -169,9 +169,9 @@ public class ObjectiveTests
         var line = VoiceCatalogue.Parse(File.ReadAllText(Path.Combine(Repository.Root, "PokemonPlatinumEngine", "Data", "voice", "lines.json")))
             .Lines.Single(l => l.Key == "script:common.NextHint#1.0");
         Assert.Contains(line.Variants!, v => v.Key == "~objective=downstairs" && v.Spoken == "Let me see... Go downstairs. Mom is wondering where you have got to.");
-        // An objective that names the rival where the name can't be dropped is shown only, and has no take
-        Assert.Null(Objectives.Spoken(Objectives.Find("route201")!));
-        Assert.DoesNotContain(line.Variants!, v => v.Key == "~objective=route201");
+        // An objective that names the rival says "your rival"
+        Assert.Equal("Follow your rival up Route 201, where Professor Rowan is waiting by the tall grass.", Objectives.Spoken(Objectives.Find("route201")!));
+        Assert.Contains(line.Variants!, v => v.Key == "~objective=route201");
     }
 
     [Fact]
