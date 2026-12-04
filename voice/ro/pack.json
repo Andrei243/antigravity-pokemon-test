@@ -67791,6 +67791,15 @@
       "seed": 1186232736
     },
     {
+      "key": "script:victory_road_1f_room_2.PlayerTurnsBack#1.0",
+      "voice": "marley",
+      "file": "marley/script+victory_road_1f_room_2.PlayerTurnsBack#1.0.ogg",
+      "textHash": "3701d22a",
+      "fileHash": "c2b92204",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 2080081702
+    },
+    {
       "key": "script:common.FolkSinger#1.0",
       "voice": "marrow_finch",
       "file": "marrow_finch/script+common.FolkSinger#1.0.ogg",
