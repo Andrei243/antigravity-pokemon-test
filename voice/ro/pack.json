@@ -8364,6 +8364,24 @@
       "seed": 710698559
     },
     {
+      "key": "world:route_15.beauty_2.after.0",
+      "voice": "class:beauty#3",
+      "file": "class+beauty#3/world+route_15.beauty_2.after.0.ogg",
+      "textHash": "ae7e3dd6",
+      "fileHash": "71a55e47",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1059400001
+    },
+    {
+      "key": "world:route_15.beauty_2.before.0",
+      "voice": "class:beauty#3",
+      "file": "class+beauty#3/world+route_15.beauty_2.before.0.ogg",
+      "textHash": "e9d2591a",
+      "fileHash": "7359d64a",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1352844856
+    },
+    {
       "key": "world:route_213.beauty_cyndy.after.0",
       "voice": "class:beauty#3",
       "file": "class+beauty#3/world+route_213.beauty_cyndy.after.0.ogg",
@@ -8470,6 +8488,420 @@
       "fileHash": "3b845353",
       "engine": "Gemini gemini-3.8-flash-lite-tts",
       "seed": 786867738
+    },
+    {
+      "key": "world:route_14.biker_3.after.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_14.biker_3.after.0.ogg",
+      "textHash": "190e9070",
+      "fileHash": "d0225e16",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1230632490
+    },
+    {
+      "key": "world:route_14.biker_3.before.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_14.biker_3.before.0.ogg",
+      "textHash": "ffae71a0",
+      "fileHash": "26c80571",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1653482261
+    },
+    {
+      "key": "world:route_14.biker_4.after.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_14.biker_4.after.0.ogg",
+      "textHash": "6db2b6a1",
+      "fileHash": "d036eb4a",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1920708423
+    },
+    {
+      "key": "world:route_14.biker_4.before.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_14.biker_4.before.0.ogg",
+      "textHash": "61f52bff",
+      "fileHash": "f12079ce",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1576099874
+    },
+    {
+      "key": "world:route_15.biker.after.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_15.biker.after.0.ogg",
+      "textHash": "b4befba6",
+      "fileHash": "2e2c77c9",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 855974803
+    },
+    {
+      "key": "world:route_15.biker.before.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_15.biker.before.0.ogg",
+      "textHash": "8b2cd723",
+      "fileHash": "ca5efa75",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1280481966
+    },
+    {
+      "key": "world:route_15.biker_2.after.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_15.biker_2.after.0.ogg",
+      "textHash": "ef30f9eb",
+      "fileHash": "7011348f",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 276390278
+    },
+    {
+      "key": "world:route_15.biker_2.before.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_15.biker_2.before.0.ogg",
+      "textHash": "b0b24318",
+      "fileHash": "b21aecc1",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1490316481
+    },
+    {
+      "key": "world:route_16.biker_5.after.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_16.biker_5.after.0.ogg",
+      "textHash": "0e819bcc",
+      "fileHash": "536ef208",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 896551610
+    },
+    {
+      "key": "world:route_16.biker_5.before.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_16.biker_5.before.0.ogg",
+      "textHash": "fba0c092",
+      "fileHash": "9380a5ec",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 112596133
+    },
+    {
+      "key": "world:route_17.biker_5.after.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_17.biker_5.after.0.ogg",
+      "textHash": "9e2c15fc",
+      "fileHash": "65ab4856",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1964800133
+    },
+    {
+      "key": "world:route_17.biker_5.before.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_17.biker_5.before.0.ogg",
+      "textHash": "f2c8c0fe",
+      "fileHash": "58f311a6",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1266681484
+    },
+    {
+      "key": "world:route_17.biker_9.after.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_17.biker_9.after.0.ogg",
+      "textHash": "05655cfc",
+      "fileHash": "b279031b",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1678961345
+    },
+    {
+      "key": "world:route_17.biker_9.before.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_17.biker_9.before.0.ogg",
+      "textHash": "f280eb60",
+      "fileHash": "5c666f13",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1927963320
+    },
+    {
+      "key": "world:route_8.biker.after.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_8.biker.after.0.ogg",
+      "textHash": "42b85e6e",
+      "fileHash": "cf4d7b29",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 361131295
+    },
+    {
+      "key": "world:route_8.biker.before.0",
+      "voice": "class:biker#1",
+      "file": "class+biker#1/world+route_8.biker.before.0.ogg",
+      "textHash": "08f735f9",
+      "fileHash": "b249374f",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 2127637946
+    },
+    {
+      "key": "world:route_13.biker.after.0",
+      "voice": "class:biker#2",
+      "file": "class+biker#2/world+route_13.biker.after.0.ogg",
+      "textHash": "adfd3d08",
+      "fileHash": "5090c427",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 550008477
+    },
+    {
+      "key": "world:route_13.biker.before.0",
+      "voice": "class:biker#2",
+      "file": "class+biker#2/world+route_13.biker.before.0.ogg",
+      "textHash": "c8b6a9b8",
+      "fileHash": "f9600e1a",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1492464868
+    },
+    {
+      "key": "world:route_14.biker.after.0",
+      "voice": "class:biker#2",
+      "file": "class+biker#2/world+route_14.biker.after.0.ogg",
+      "textHash": "27b88d49",
+      "fileHash": "54b09257",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1867624456
+    },
+    {
+      "key": "world:route_14.biker.before.0",
+      "voice": "class:biker#2",
+      "file": "class+biker#2/world+route_14.biker.before.0.ogg",
+      "textHash": "a56e8f0e",
+      "fileHash": "2cec639c",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 636592279
+    },
+    {
+      "key": "world:route_14.biker_2.after.0",
+      "voice": "class:biker#2",
+      "file": "class+biker#2/world+route_14.biker_2.after.0.ogg",
+      "textHash": "2cad23ac",
+      "fileHash": "64963f6c",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 413683817
+    },
+    {
+      "key": "world:route_14.biker_2.before.0",
+      "voice": "class:biker#2",
+      "file": "class+biker#2/world+route_14.biker_2.before.0.ogg",
+      "textHash": "690335fa",
+      "fileHash": "ba80f0b9",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1348520960
+    },
+    {
+      "key": "world:route_16.biker.after.0",
+      "voice": "class:biker#2",
+      "file": "class+biker#2/world+route_16.biker.after.0.ogg",
+      "textHash": "fe0606c2",
+      "fileHash": "75937aef",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1921910846
+    },
+    {
+      "key": "world:route_16.biker.before.0",
+      "voice": "class:biker#2",
+      "file": "class+biker#2/world+route_16.biker.before.0.ogg",
+      "textHash": "99c519ec",
+      "fileHash": "cf6db83f",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1639813241
+    },
+    {
+      "key": "world:route_16.biker_4.after.0",
+      "voice": "class:biker#2",
+      "file": "class+biker#2/world+route_16.biker_4.after.0.ogg",
+      "textHash": "d4d28831",
+      "fileHash": "672020c1",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1098843385
+    },
+    {
+      "key": "world:route_16.biker_4.before.0",
+      "voice": "class:biker#2",
+      "file": "class+biker#2/world+route_16.biker_4.before.0.ogg",
+      "textHash": "67a2e54a",
+      "fileHash": "ec0e9066",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 2002791888
+    },
+    {
+      "key": "world:route_17.biker_10.after.0",
+      "voice": "class:biker#2",
+      "file": "class+biker#2/world+route_17.biker_10.after.0.ogg",
+      "textHash": "88baf766",
+      "fileHash": "5bb1f266",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1431231877
+    },
+    {
+      "key": "world:route_17.biker_10.before.0",
+      "voice": "class:biker#2",
+      "file": "class+biker#2/world+route_17.biker_10.before.0.ogg",
+      "textHash": "3001142f",
+      "fileHash": "cf4a2cf8",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 987039116
+    },
+    {
+      "key": "world:route_8.biker_2.after.0",
+      "voice": "class:biker#2",
+      "file": "class+biker#2/world+route_8.biker_2.after.0.ogg",
+      "textHash": "130dcf73",
+      "fileHash": "764c45c4",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 320521050
+    },
+    {
+      "key": "world:route_8.biker_2.before.0",
+      "voice": "class:biker#2",
+      "file": "class+biker#2/world+route_8.biker_2.before.0.ogg",
+      "textHash": "cc542cf8",
+      "fileHash": "bdb378a5",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1283015109
+    },
+    {
+      "key": "world:route_17.biker.after.0",
+      "voice": "class:biker#3",
+      "file": "class+biker#3/world+route_17.biker.after.0.ogg",
+      "textHash": "fd5bbc20",
+      "fileHash": "c0936864",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 825892161
+    },
+    {
+      "key": "world:route_17.biker.before.0",
+      "voice": "class:biker#3",
+      "file": "class+biker#3/world+route_17.biker.before.0.ogg",
+      "textHash": "cccba7b6",
+      "fileHash": "533c22c3",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1738465848
+    },
+    {
+      "key": "world:route_17.biker_4.after.0",
+      "voice": "class:biker#3",
+      "file": "class+biker#3/world+route_17.biker_4.after.0.ogg",
+      "textHash": "499748b5",
+      "fileHash": "a14d1ad2",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 258367430
+    },
+    {
+      "key": "world:route_17.biker_4.before.0",
+      "voice": "class:biker#3",
+      "file": "class+biker#3/world+route_17.biker_4.before.0.ogg",
+      "textHash": "3c8d5a54",
+      "fileHash": "55d27946",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1334508033
+    },
+    {
+      "key": "world:route_13.rocker_2.after.0",
+      "voice": "class:bird_keeper#1",
+      "file": "class+bird_keeper#1/world+route_13.rocker_2.after.0.ogg",
+      "textHash": "55fd4f82",
+      "fileHash": "c09310cb",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1638732809
+    },
+    {
+      "key": "world:route_13.rocker_2.before.0",
+      "voice": "class:bird_keeper#1",
+      "file": "class+bird_keeper#1/world+route_13.rocker_2.before.0.ogg",
+      "textHash": "655bd019",
+      "fileHash": "455babba",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 277011104
+    },
+    {
+      "key": "world:route_14.rocker.after.0",
+      "voice": "class:bird_keeper#1",
+      "file": "class+bird_keeper#1/world+route_14.rocker.after.0.ogg",
+      "textHash": "3cac2321",
+      "fileHash": "c969598a",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 752431539
+    },
+    {
+      "key": "world:route_14.rocker.before.0",
+      "voice": "class:bird_keeper#1",
+      "file": "class+bird_keeper#1/world+route_14.rocker.before.0.ogg",
+      "textHash": "4349bd56",
+      "fileHash": "1baf90a6",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1280180046
+    },
+    {
+      "key": "world:route_14.rocker_2.after.0",
+      "voice": "class:bird_keeper#1",
+      "file": "class+bird_keeper#1/world+route_14.rocker_2.after.0.ogg",
+      "textHash": "e70a93db",
+      "fileHash": "621dd605",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 707505254
+    },
+    {
+      "key": "world:route_14.rocker_2.before.0",
+      "voice": "class:bird_keeper#1",
+      "file": "class+bird_keeper#1/world+route_14.rocker_2.before.0.ogg",
+      "textHash": "10d210a5",
+      "fileHash": "559238d7",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1559221793
+    },
+    {
+      "key": "world:route_14.rocker_5.after.0",
+      "voice": "class:bird_keeper#1",
+      "file": "class+bird_keeper#1/world+route_14.rocker_5.after.0.ogg",
+      "textHash": "3a2393bc",
+      "fileHash": "84b0d947",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 187718923
+    },
+    {
+      "key": "world:route_14.rocker_5.before.0",
+      "voice": "class:bird_keeper#1",
+      "file": "class+bird_keeper#1/world+route_14.rocker_5.before.0.ogg",
+      "textHash": "6f0a2bbe",
+      "fileHash": "47a950c0",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 443564550
+    },
+    {
+      "key": "world:route_18.rocker_3.after.0",
+      "voice": "class:bird_keeper#1",
+      "file": "class+bird_keeper#1/world+route_18.rocker_3.after.0.ogg",
+      "textHash": "8db7af32",
+      "fileHash": "028d626f",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1890260977
+    },
+    {
+      "key": "world:route_18.rocker_3.before.0",
+      "voice": "class:bird_keeper#1",
+      "file": "class+bird_keeper#1/world+route_18.rocker_3.before.0.ogg",
+      "textHash": "3f9750b5",
+      "fileHash": "acf47ff8",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 2033670312
+    },
+    {
+      "key": "world:route_20.rocker.after.0",
+      "voice": "class:bird_keeper#1",
+      "file": "class+bird_keeper#1/world+route_20.rocker.after.0.ogg",
+      "textHash": "13a0251f",
+      "fileHash": "7bd69e0f",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 688778022
+    },
+    {
+      "key": "world:route_20.rocker.before.0",
+      "voice": "class:bird_keeper#1",
+      "file": "class+bird_keeper#1/world+route_20.rocker.before.0.ogg",
+      "textHash": "9f17526e",
+      "fileHash": "f7e276e0",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 202669537
     },
     {
       "key": "world:route_210_north.bird_keeper_brianna.after.0",
@@ -8904,6 +9336,42 @@
       "seed": 1701061915
     },
     {
+      "key": "world:one_island_kindle_road.black_belt.after.0",
+      "voice": "class:black_belt#2",
+      "file": "class+black_belt#2/world+one_island_kindle_road.black_belt.after.0.ogg",
+      "textHash": "b565f53e",
+      "fileHash": "693542fd",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1249721632
+    },
+    {
+      "key": "world:one_island_kindle_road.black_belt.before.0",
+      "voice": "class:black_belt#2",
+      "file": "class+black_belt#2/world+one_island_kindle_road.black_belt.before.0.ogg",
+      "textHash": "4a1d01cb",
+      "fileHash": "5cd485fe",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1749343023
+    },
+    {
+      "key": "world:one_island_kindle_road.black_belt_2.after.0",
+      "voice": "class:black_belt#2",
+      "file": "class+black_belt#2/world+one_island_kindle_road.black_belt_2.after.0.ogg",
+      "textHash": "f5475f51",
+      "fileHash": "3086e145",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1437963249
+    },
+    {
+      "key": "world:one_island_kindle_road.black_belt_2.before.0",
+      "voice": "class:black_belt#2",
+      "file": "class+black_belt#2/world+one_island_kindle_road.black_belt_2.before.0.ogg",
+      "textHash": "8e31933d",
+      "fileHash": "c7217812",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 146312360
+    },
+    {
       "key": "world:route_224.black_belt_carl.after.0",
       "voice": "class:black_belt#2",
       "file": "class+black_belt#2/world+route_224.black_belt_carl.after.0.ogg",
@@ -8920,6 +9388,42 @@
       "fileHash": "5127b066",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
       "seed": 273327477
+    },
+    {
+      "key": "world:saffron_city_dojo.black_belt_3.after.0",
+      "voice": "class:black_belt#2",
+      "file": "class+black_belt#2/world+saffron_city_dojo.black_belt_3.after.0.ogg",
+      "textHash": "0307690b",
+      "fileHash": "0bdd14ac",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1886472431
+    },
+    {
+      "key": "world:saffron_city_dojo.black_belt_3.before.0",
+      "voice": "class:black_belt#2",
+      "file": "class+black_belt#2/world+saffron_city_dojo.black_belt_3.before.0.ogg",
+      "textHash": "9453105e",
+      "fileHash": "cacaf3f3",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 186404682
+    },
+    {
+      "key": "world:saffron_city_dojo.black_belt_4.after.0",
+      "voice": "class:black_belt#2",
+      "file": "class+black_belt#2/world+saffron_city_dojo.black_belt_4.after.0.ogg",
+      "textHash": "3943bf84",
+      "fileHash": "7fa81414",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 82084114
+    },
+    {
+      "key": "world:saffron_city_dojo.black_belt_4.before.0",
+      "voice": "class:black_belt#2",
+      "file": "class+black_belt#2/world+saffron_city_dojo.black_belt_4.before.0.ogg",
+      "textHash": "5afcbe42",
+      "fileHash": "8d87a528",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 2114127933
     },
     {
       "key": "world:stark_mountain_room_2.black_belt_jarrett.after.0",
@@ -8958,6 +9462,24 @@
       "seed": 1841243072
     },
     {
+      "key": "world:viridian_city_gym.black_belt.after.0",
+      "voice": "class:black_belt#2",
+      "file": "class+black_belt#2/world+viridian_city_gym.black_belt.after.0.ogg",
+      "textHash": "87ba0232",
+      "fileHash": "55208b56",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 677953177
+    },
+    {
+      "key": "world:viridian_city_gym.black_belt.before.0",
+      "voice": "class:black_belt#2",
+      "file": "class+black_belt#2/world+viridian_city_gym.black_belt.before.0.ogg",
+      "textHash": "09054ba3",
+      "fileHash": "6ac60b4e",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 267874160
+    },
+    {
       "key": "map:CanalaveGym.black_belt_david.after.0",
       "voice": "class:black_belt#3",
       "file": "class+black_belt#3/map+CanalaveGym.black_belt_david.after.0.ogg",
@@ -8992,6 +9514,24 @@
       "fileHash": "58bd3491",
       "engine": "Gemini gemini-3.8-flash-lite-tts",
       "seed": 1449317424
+    },
+    {
+      "key": "world:kanto_victory_road_2f.black_belt.after.0",
+      "voice": "class:black_belt#3",
+      "file": "class+black_belt#3/world+kanto_victory_road_2f.black_belt.after.0.ogg",
+      "textHash": "c922f57f",
+      "fileHash": "c06327f7",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1316232245
+    },
+    {
+      "key": "world:kanto_victory_road_2f.black_belt.before.0",
+      "voice": "class:black_belt#3",
+      "file": "class+black_belt#3/world+kanto_victory_road_2f.black_belt.before.0.ogg",
+      "textHash": "0e76287f",
+      "fileHash": "b4754335",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1728519420
     },
     {
       "key": "world:route_208.black_belt_kyle.after.0",
@@ -9102,6 +9642,24 @@
       "seed": 782260672
     },
     {
+      "key": "world:saffron_city_dojo.black_belt.after.0",
+      "voice": "class:black_belt#3",
+      "file": "class+black_belt#3/world+saffron_city_dojo.black_belt.after.0.ogg",
+      "textHash": "1f2e7676",
+      "fileHash": "770d3848",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 859684461
+    },
+    {
+      "key": "world:saffron_city_dojo.black_belt.before.0",
+      "voice": "class:black_belt#3",
+      "file": "class+black_belt#3/world+saffron_city_dojo.black_belt.before.0.ogg",
+      "textHash": "073b38d9",
+      "fileHash": "527d8a40",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1593558772
+    },
+    {
       "key": "world:victory_road_1f_room_2.black_belt_eddie.after.0",
       "voice": "class:black_belt#3",
       "file": "class+black_belt#3/world+victory_road_1f_room_2.black_belt_eddie.after.0.ogg",
@@ -9138,6 +9696,24 @@
       "seed": 2115556745
     },
     {
+      "key": "world:viridian_city_gym.black_belt_2.after.0",
+      "voice": "class:black_belt#3",
+      "file": "class+black_belt#3/world+viridian_city_gym.black_belt_2.after.0.ogg",
+      "textHash": "1c7e385e",
+      "fileHash": "c07d031e",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 738045588
+    },
+    {
+      "key": "world:viridian_city_gym.black_belt_2.before.0",
+      "voice": "class:black_belt#3",
+      "file": "class+black_belt#3/world+viridian_city_gym.black_belt_2.before.0.ogg",
+      "textHash": "e272b578",
+      "fileHash": "fc21bc65",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1398667971
+    },
+    {
       "key": "world:eterna_forest.bug_catcher_jack.after.0",
       "voice": "class:bug_catcher#1",
       "file": "class+bug_catcher#1/world+eterna_forest.bug_catcher_jack.after.0.ogg",
@@ -9172,6 +9748,78 @@
       "fileHash": "4b787671",
       "engine": "Gemini gemini-3.8-flash-lite-tts",
       "seed": 1906743432
+    },
+    {
+      "key": "world:mt_moon_1f.bug_catcher.after.0",
+      "voice": "class:bug_catcher#1",
+      "file": "class+bug_catcher#1/world+mt_moon_1f.bug_catcher.after.0.ogg",
+      "textHash": "8e535aa5",
+      "fileHash": "f634d06b",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 2124808084
+    },
+    {
+      "key": "world:mt_moon_1f.bug_catcher.before.0",
+      "voice": "class:bug_catcher#1",
+      "file": "class+bug_catcher#1/world+mt_moon_1f.bug_catcher.before.0.ogg",
+      "textHash": "238c47a4",
+      "fileHash": "e17bf640",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1918205379
+    },
+    {
+      "key": "world:route_3.bug_catcher_2.after.0",
+      "voice": "class:bug_catcher#1",
+      "file": "class+bug_catcher#1/world+route_3.bug_catcher_2.after.0.ogg",
+      "textHash": "1659457e",
+      "fileHash": "043dc18f",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 664648059
+    },
+    {
+      "key": "world:route_3.bug_catcher_2.before.0",
+      "voice": "class:bug_catcher#1",
+      "file": "class+bug_catcher#1/world+route_3.bug_catcher_2.before.0.ogg",
+      "textHash": "75821c82",
+      "fileHash": "2e0ddfde",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1386408822
+    },
+    {
+      "key": "world:route_6.bug_catcher_2.after.0",
+      "voice": "class:bug_catcher#1",
+      "file": "class+bug_catcher#1/world+route_6.bug_catcher_2.after.0.ogg",
+      "textHash": "b86f0060",
+      "fileHash": "7a736512",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1918036312
+    },
+    {
+      "key": "world:route_6.bug_catcher_2.before.0",
+      "voice": "class:bug_catcher#1",
+      "file": "class+bug_catcher#1/world+route_6.bug_catcher_2.before.0.ogg",
+      "textHash": "1a04e094",
+      "fileHash": "713851e7",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1497015911
+    },
+    {
+      "key": "world:six_island_pattern_bush.bug_catcher_2.after.0",
+      "voice": "class:bug_catcher#1",
+      "file": "class+bug_catcher#1/world+six_island_pattern_bush.bug_catcher_2.after.0.ogg",
+      "textHash": "a5a780ba",
+      "fileHash": "fb25595d",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1757350620
+    },
+    {
+      "key": "world:six_island_pattern_bush.bug_catcher_2.before.0",
+      "voice": "class:bug_catcher#1",
+      "file": "class+bug_catcher#1/world+six_island_pattern_bush.bug_catcher_2.before.0.ogg",
+      "textHash": "1a6825d3",
+      "fileHash": "03f7bce6",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 196838603
     },
     {
       "key": "world:eterna_forest.bug_catcher_donald.after.0",
@@ -9336,6 +9984,114 @@
       "seed": 316739769
     },
     {
+      "key": "world:route_24.bug_catcher.after.0",
+      "voice": "class:bug_catcher#3",
+      "file": "class+bug_catcher#3/world+route_24.bug_catcher.after.0.ogg",
+      "textHash": "50417bb1",
+      "fileHash": "847b5987",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1427272003
+    },
+    {
+      "key": "world:route_24.bug_catcher.before.0",
+      "voice": "class:bug_catcher#3",
+      "file": "class+bug_catcher#3/world+route_24.bug_catcher.before.0.ogg",
+      "textHash": "bc101c80",
+      "fileHash": "9f843b75",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1175712606
+    },
+    {
+      "key": "world:route_3.bug_catcher_3.after.0",
+      "voice": "class:bug_catcher#3",
+      "file": "class+bug_catcher#3/world+route_3.bug_catcher_3.after.0.ogg",
+      "textHash": "3c8297e2",
+      "fileHash": "da6c0cf8",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 316628412
+    },
+    {
+      "key": "world:route_3.bug_catcher_3.before.0",
+      "voice": "class:bug_catcher#3",
+      "file": "class+bug_catcher#3/world+route_3.bug_catcher_3.before.0.ogg",
+      "textHash": "fa9c1c6e",
+      "fileHash": "4f01fc75",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 792759467
+    },
+    {
+      "key": "world:route_6.bug_catcher.after.0",
+      "voice": "class:bug_catcher#3",
+      "file": "class+bug_catcher#3/world+route_6.bug_catcher.after.0.ogg",
+      "textHash": "a7d7bbcf",
+      "fileHash": "8af679a8",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1045063877
+    },
+    {
+      "key": "world:route_6.bug_catcher.before.0",
+      "voice": "class:bug_catcher#3",
+      "file": "class+bug_catcher#3/world+route_6.bug_catcher.before.0.ogg",
+      "textHash": "0e738b98",
+      "fileHash": "4e3b5f95",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1356958412
+    },
+    {
+      "key": "world:viridian_forest.bug_catcher.after.0",
+      "voice": "class:bug_catcher#3",
+      "file": "class+bug_catcher#3/world+viridian_forest.bug_catcher.after.0.ogg",
+      "textHash": "9a710342",
+      "fileHash": "f2cb1b7c",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 155126953
+    },
+    {
+      "key": "world:viridian_forest.bug_catcher.before.0",
+      "voice": "class:bug_catcher#3",
+      "file": "class+bug_catcher#3/world+viridian_forest.bug_catcher.before.0.ogg",
+      "textHash": "03331865",
+      "fileHash": "08228449",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1182467392
+    },
+    {
+      "key": "world:viridian_forest.bug_catcher_3.after.0",
+      "voice": "class:bug_catcher#3",
+      "file": "class+bug_catcher#3/world+viridian_forest.bug_catcher_3.after.0.ogg",
+      "textHash": "4881855b",
+      "fileHash": "7ac72fad",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1381342947
+    },
+    {
+      "key": "world:viridian_forest.bug_catcher_3.before.0",
+      "voice": "class:bug_catcher#3",
+      "file": "class+bug_catcher#3/world+viridian_forest.bug_catcher_3.before.0.ogg",
+      "textHash": "fff5a17e",
+      "fileHash": "7e524125",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1837076478
+    },
+    {
+      "key": "world:viridian_forest.bug_catcher_5.after.0",
+      "voice": "class:bug_catcher#3",
+      "file": "class+bug_catcher#3/world+viridian_forest.bug_catcher_5.after.0.ogg",
+      "textHash": "f8e02e0a",
+      "fileHash": "7d15088a",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 563723037
+    },
+    {
+      "key": "world:viridian_forest.bug_catcher_5.before.0",
+      "voice": "class:bug_catcher#3",
+      "file": "class+bug_catcher#3/world+viridian_forest.bug_catcher_5.before.0.ogg",
+      "textHash": "77a1363f",
+      "fileHash": "3394da0c",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 576981604
+    },
+    {
       "key": "world:cinnabar_island_gym.ramon.after.0",
       "voice": "class:burglar#1",
       "file": "class+burglar#1/world+cinnabar_island_gym.ramon.after.0.ogg",
@@ -9435,6 +10191,24 @@
       "seed": 261038179
     },
     {
+      "key": "world:pokemon_mansion_2f.poke_maniac.after.0",
+      "voice": "class:burglar#3",
+      "file": "class+burglar#3/world+pokemon_mansion_2f.poke_maniac.after.0.ogg",
+      "textHash": "a8b70eab",
+      "fileHash": "22199cde",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1521647639
+    },
+    {
+      "key": "world:pokemon_mansion_2f.poke_maniac.before.0",
+      "voice": "class:burglar#3",
+      "file": "class+burglar#3/world+pokemon_mansion_2f.poke_maniac.before.0.ogg",
+      "textHash": "2884312a",
+      "fileHash": "cee8f127",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 308266738
+    },
+    {
       "key": "map:SevenStarsRestaurant.cameraman_darryl.after.0",
       "voice": "class:cameraman#2",
       "file": "class+cameraman#2/map+SevenStarsRestaurant.cameraman_darryl.after.0.ogg",
@@ -9498,6 +10272,78 @@
       "seed": 1250369239
     },
     {
+      "key": "world:one_island_kindle_road.camper.after.0",
+      "voice": "class:camper#1",
+      "file": "class+camper#1/world+one_island_kindle_road.camper.after.0.ogg",
+      "textHash": "5ed799eb",
+      "fileHash": "e8cea452",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 958035655
+    },
+    {
+      "key": "world:one_island_kindle_road.camper.before.0",
+      "voice": "class:camper#1",
+      "file": "class+camper#1/world+one_island_kindle_road.camper.before.0.ogg",
+      "textHash": "94ce4359",
+      "fileHash": "d25c202d",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 166031010
+    },
+    {
+      "key": "world:route_24.camper_2.after.0",
+      "voice": "class:camper#1",
+      "file": "class+camper#1/world+route_24.camper_2.after.0.ogg",
+      "textHash": "fd00032f",
+      "fileHash": "67e29ac1",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 293494527
+    },
+    {
+      "key": "world:route_24.camper_2.before.0",
+      "voice": "class:camper#1",
+      "file": "class+camper#1/world+route_24.camper_2.before.0.ogg",
+      "textHash": "eeaa7141",
+      "fileHash": "f3a71f2b",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 831405722
+    },
+    {
+      "key": "world:route_25.camper.after.0",
+      "voice": "class:camper#1",
+      "file": "class+camper#1/world+route_25.camper.after.0.ogg",
+      "textHash": "115c4904",
+      "fileHash": "c94ab08b",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 751275051
+    },
+    {
+      "key": "world:route_25.camper.before.0",
+      "voice": "class:camper#1",
+      "file": "class+camper#1/world+route_25.camper.before.0.ogg",
+      "textHash": "6d135d24",
+      "fileHash": "84a1764b",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 197042598
+    },
+    {
+      "key": "world:route_9.camper_2.after.0",
+      "voice": "class:camper#1",
+      "file": "class+camper#1/world+route_9.camper_2.after.0.ogg",
+      "textHash": "20d5be71",
+      "fileHash": "78e250bd",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 745655642
+    },
+    {
+      "key": "world:route_9.camper_2.before.0",
+      "voice": "class:camper#1",
+      "file": "class+camper#1/world+route_9.camper_2.before.0.ogg",
+      "textHash": "5e126565",
+      "fileHash": "00d5e7e2",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 813563845
+    },
+    {
       "key": "world:wayward_cave_1f.camper_diego.after.0",
       "voice": "class:camper#1",
       "file": "class+camper#1/world+wayward_cave_1f.camper_diego.after.0.ogg",
@@ -9552,6 +10398,42 @@
       "seed": 662028428
     },
     {
+      "key": "world:pewter_city_gym.camper.after.0",
+      "voice": "class:camper#2",
+      "file": "class+camper#2/world+pewter_city_gym.camper.after.0.ogg",
+      "textHash": "d1d5b543",
+      "fileHash": "89dacd3e",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 424694889
+    },
+    {
+      "key": "world:pewter_city_gym.camper.before.0",
+      "voice": "class:camper#2",
+      "file": "class+camper#2/world+pewter_city_gym.camper.before.0.ogg",
+      "textHash": "6f8e570e",
+      "fileHash": "8da8fc97",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1491015680
+    },
+    {
+      "key": "world:route_12.camper.after.0",
+      "voice": "class:camper#2",
+      "file": "class+camper#2/world+route_12.camper.after.0.ogg",
+      "textHash": "55e8f653",
+      "fileHash": "18a1f27f",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1841433381
+    },
+    {
+      "key": "world:route_12.camper.before.0",
+      "voice": "class:camper#2",
+      "file": "class+camper#2/world+route_12.camper.before.0.ogg",
+      "textHash": "06bac5fe",
+      "fileHash": "96361441",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 458804524
+    },
+    {
       "key": "world:route_205_south.camper_jacob.after.0",
       "voice": "class:camper#2",
       "file": "class+camper#2/world+route_205_south.camper_jacob.after.0.ogg",
@@ -9604,6 +10486,294 @@
       "fileHash": "50db4200",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 540751064
+    },
+    {
+      "key": "world:pokemon_tower_3f.channeler_3.after.0",
+      "voice": "class:channeler#1",
+      "file": "class+channeler#1/world+pokemon_tower_3f.channeler_3.after.0.ogg",
+      "textHash": "7e52dfc0",
+      "fileHash": "fd178cff",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 905185069
+    },
+    {
+      "key": "world:pokemon_tower_3f.channeler_3.before.0",
+      "voice": "class:channeler#1",
+      "file": "class+channeler#1/world+pokemon_tower_3f.channeler_3.before.0.ogg",
+      "textHash": "b89a38d7",
+      "fileHash": "556a4c85",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1172166580
+    },
+    {
+      "key": "world:pokemon_tower_5f.channeler.after.0",
+      "voice": "class:channeler#1",
+      "file": "class+channeler#1/world+pokemon_tower_5f.channeler.after.0.ogg",
+      "textHash": "284ec121",
+      "fileHash": "9f9db4ff",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 998859161
+    },
+    {
+      "key": "world:pokemon_tower_5f.channeler.before.0",
+      "voice": "class:channeler#1",
+      "file": "class+channeler#1/world+pokemon_tower_5f.channeler.before.0.ogg",
+      "textHash": "e1ae67e6",
+      "fileHash": "a4fe70de",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 743966832
+    },
+    {
+      "key": "world:saffron_city_gym.channeler.after.0",
+      "voice": "class:channeler#1",
+      "file": "class+channeler#1/world+saffron_city_gym.channeler.after.0.ogg",
+      "textHash": "83c9aad7",
+      "fileHash": "4198427e",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 6204053
+    },
+    {
+      "key": "world:saffron_city_gym.channeler.before.0",
+      "voice": "class:channeler#1",
+      "file": "class+channeler#1/world+saffron_city_gym.channeler.before.0.ogg",
+      "textHash": "040fb2fd",
+      "fileHash": "c2aa2f31",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 929161692
+    },
+    {
+      "key": "world:saffron_city_gym.channeler_2.after.0",
+      "voice": "class:channeler#1",
+      "file": "class+channeler#1/world+saffron_city_gym.channeler_2.after.0.ogg",
+      "textHash": "f681c779",
+      "fileHash": "5b6f81c2",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 473682344
+    },
+    {
+      "key": "world:saffron_city_gym.channeler_2.before.0",
+      "voice": "class:channeler#1",
+      "file": "class+channeler#1/world+saffron_city_gym.channeler_2.before.0.ogg",
+      "textHash": "c619c788",
+      "fileHash": "22c94e8f",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 821375415
+    },
+    {
+      "key": "world:pokemon_tower_3f.channeler.after.0",
+      "voice": "class:channeler#2",
+      "file": "class+channeler#2/world+pokemon_tower_3f.channeler.after.0.ogg",
+      "textHash": "ff108038",
+      "fileHash": "19bb2bdc",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2091688427
+    },
+    {
+      "key": "world:pokemon_tower_3f.channeler.before.0",
+      "voice": "class:channeler#2",
+      "file": "class+channeler#2/world+pokemon_tower_3f.channeler.before.0.ogg",
+      "textHash": "c6f2ae70",
+      "fileHash": "465b9a76",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2106832742
+    },
+    {
+      "key": "world:pokemon_tower_4f.channeler.after.0",
+      "voice": "class:channeler#2",
+      "file": "class+channeler#2/world+pokemon_tower_4f.channeler.after.0.ogg",
+      "textHash": "414debdc",
+      "fileHash": "2e7f58ee",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 294066776
+    },
+    {
+      "key": "world:pokemon_tower_4f.channeler.before.0",
+      "voice": "class:channeler#2",
+      "file": "class+channeler#2/world+pokemon_tower_4f.channeler.before.0.ogg",
+      "textHash": "a9222ac4",
+      "fileHash": "2984c897",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2019805543
+    },
+    {
+      "key": "world:pokemon_tower_4f.channeler_3.after.0",
+      "voice": "class:channeler#2",
+      "file": "class+channeler#2/world+pokemon_tower_4f.channeler_3.after.0.ogg",
+      "textHash": "142d9856",
+      "fileHash": "9a390d5b",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 428648954
+    },
+    {
+      "key": "world:pokemon_tower_4f.channeler_3.before.0",
+      "voice": "class:channeler#2",
+      "file": "class+channeler#2/world+pokemon_tower_4f.channeler_3.before.0.ogg",
+      "textHash": "b23ab38e",
+      "fileHash": "2b63b543",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1705194469
+    },
+    {
+      "key": "world:pokemon_tower_5f.channeler_2.after.0",
+      "voice": "class:channeler#2",
+      "file": "class+channeler#2/world+pokemon_tower_5f.channeler_2.after.0.ogg",
+      "textHash": "cd6c627f",
+      "fileHash": "172771d1",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1477347732
+    },
+    {
+      "key": "world:pokemon_tower_5f.channeler_2.before.0",
+      "voice": "class:channeler#2",
+      "file": "class+channeler#2/world+pokemon_tower_5f.channeler_2.before.0.ogg",
+      "textHash": "5e1126c1",
+      "fileHash": "1a11cc9e",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 837204931
+    },
+    {
+      "key": "world:pokemon_tower_6f.channeler_3.after.0",
+      "voice": "class:channeler#2",
+      "file": "class+channeler#2/world+pokemon_tower_6f.channeler_3.after.0.ogg",
+      "textHash": "41b8b13a",
+      "fileHash": "acb8b3c5",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1120113024
+    },
+    {
+      "key": "world:pokemon_tower_6f.channeler_3.before.0",
+      "voice": "class:channeler#2",
+      "file": "class+channeler#2/world+pokemon_tower_6f.channeler_3.before.0.ogg",
+      "textHash": "eef3588e",
+      "fileHash": "70d2fecd",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1204845071
+    },
+    {
+      "key": "world:saffron_city_gym.channeler_3.after.0",
+      "voice": "class:channeler#2",
+      "file": "class+channeler#2/world+saffron_city_gym.channeler_3.after.0.ogg",
+      "textHash": "b23ce067",
+      "fileHash": "d79420da",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1336993063
+    },
+    {
+      "key": "world:saffron_city_gym.channeler_3.before.0",
+      "voice": "class:channeler#2",
+      "file": "class+channeler#2/world+saffron_city_gym.channeler_3.before.0.ogg",
+      "textHash": "9b5803ec",
+      "fileHash": "8b496071",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1978144258
+    },
+    {
+      "key": "world:pokemon_tower_3f.channeler_2.after.0",
+      "voice": "class:channeler#3",
+      "file": "class+channeler#3/world+pokemon_tower_3f.channeler_2.after.0.ogg",
+      "textHash": "3972299e",
+      "fileHash": "0e765c68",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 710671054
+    },
+    {
+      "key": "world:pokemon_tower_3f.channeler_2.before.0",
+      "voice": "class:channeler#3",
+      "file": "class+channeler#3/world+pokemon_tower_3f.channeler_2.before.0.ogg",
+      "textHash": "3656e176",
+      "fileHash": "636c5974",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 8404041
+    },
+    {
+      "key": "world:pokemon_tower_4f.channeler_2.after.0",
+      "voice": "class:channeler#3",
+      "file": "class+channeler#3/world+pokemon_tower_4f.channeler_2.after.0.ogg",
+      "textHash": "0ed2bb22",
+      "fileHash": "0a2b7553",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 255590201
+    },
+    {
+      "key": "world:pokemon_tower_4f.channeler_2.before.0",
+      "voice": "class:channeler#3",
+      "file": "class+channeler#3/world+pokemon_tower_4f.channeler_2.before.0.ogg",
+      "textHash": "3c9be204",
+      "fileHash": "095c8a38",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2058919184
+    },
+    {
+      "key": "world:pokemon_tower_5f.channeler_3.after.0",
+      "voice": "class:channeler#3",
+      "file": "class+channeler#3/world+pokemon_tower_5f.channeler_3.after.0.ogg",
+      "textHash": "fed4f00e",
+      "fileHash": "78a69887",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 602200339
+    },
+    {
+      "key": "world:pokemon_tower_5f.channeler_3.before.0",
+      "voice": "class:channeler#3",
+      "file": "class+channeler#3/world+pokemon_tower_5f.channeler_3.before.0.ogg",
+      "textHash": "af76fe0e",
+      "fileHash": "f56f7d66",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2088588078
+    },
+    {
+      "key": "world:pokemon_tower_5f.channeler_4.after.0",
+      "voice": "class:channeler#3",
+      "file": "class+channeler#3/world+pokemon_tower_5f.channeler_4.after.0.ogg",
+      "textHash": "72e7f959",
+      "fileHash": "4628b36f",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 973603438
+    },
+    {
+      "key": "world:pokemon_tower_5f.channeler_4.before.0",
+      "voice": "class:channeler#3",
+      "file": "class+channeler#3/world+pokemon_tower_5f.channeler_4.before.0.ogg",
+      "textHash": "8283cf02",
+      "fileHash": "4670a717",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 583616105
+    },
+    {
+      "key": "world:pokemon_tower_6f.channeler.after.0",
+      "voice": "class:channeler#3",
+      "file": "class+channeler#3/world+pokemon_tower_6f.channeler.after.0.ogg",
+      "textHash": "b29b33af",
+      "fileHash": "c7345c72",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1392117526
+    },
+    {
+      "key": "world:pokemon_tower_6f.channeler.before.0",
+      "voice": "class:channeler#3",
+      "file": "class+channeler#3/world+pokemon_tower_6f.channeler.before.0.ogg",
+      "textHash": "6c81dbd9",
+      "fileHash": "39fbf5a7",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 451174033
+    },
+    {
+      "key": "world:pokemon_tower_6f.channeler_2.after.0",
+      "voice": "class:channeler#3",
+      "file": "class+channeler#3/world+pokemon_tower_6f.channeler_2.after.0.ogg",
+      "textHash": "0794cc18",
+      "fileHash": "5b0740d4",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 120704319
+    },
+    {
+      "key": "world:pokemon_tower_6f.channeler_2.before.0",
+      "voice": "class:channeler#3",
+      "file": "class+channeler#3/world+pokemon_tower_6f.channeler_2.before.0.ogg",
+      "textHash": "79635636",
+      "fileHash": "e974ead6",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1721777370
     },
     {
       "key": "world:route_212_south.collector_dean.after.0",
@@ -9813,6 +10983,42 @@
       "seed": 1620795466
     },
     {
+      "key": "world:seven_island_sevault_canyon.cooltrainer_f_2.after.0",
+      "voice": "class:cool_couple#3",
+      "file": "class+cool_couple#3/world+seven_island_sevault_canyon.cooltrainer_f_2.after.0.ogg",
+      "textHash": "e94dec00",
+      "fileHash": "394140d2",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1323003315
+    },
+    {
+      "key": "world:seven_island_sevault_canyon.cooltrainer_f_2.before.0",
+      "voice": "class:cool_couple#3",
+      "file": "class+cool_couple#3/world+seven_island_sevault_canyon.cooltrainer_f_2.before.0.ogg",
+      "textHash": "f3eba636",
+      "fileHash": "26726609",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1439855438
+    },
+    {
+      "key": "world:seven_island_sevault_canyon.cooltrainer_m_2.after.0",
+      "voice": "class:cool_couple#3",
+      "file": "class+cool_couple#3/world+seven_island_sevault_canyon.cooltrainer_m_2.after.0.ogg",
+      "textHash": "d71132bd",
+      "fileHash": "661662f4",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 267920606
+    },
+    {
+      "key": "world:seven_island_sevault_canyon.cooltrainer_m_2.before.0",
+      "voice": "class:cool_couple#3",
+      "file": "class+cool_couple#3/world+seven_island_sevault_canyon.cooltrainer_m_2.before.0.ogg",
+      "textHash": "fe400af9",
+      "fileHash": "d90949d6",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 478060697
+    },
+    {
       "key": "world:celadon_city_gym.cooltrainer_f.after.0",
       "voice": "class:cooltrainer#1",
       "file": "class+cooltrainer#1/world+celadon_city_gym.cooltrainer_f.after.0.ogg",
@@ -9984,6 +11190,42 @@
       "seed": 2140307552
     },
     {
+      "key": "world:one_island_kindle_road.crush_girl.after.0",
+      "voice": "class:crush_girl#1",
+      "file": "class+crush_girl#1/world+one_island_kindle_road.crush_girl.after.0.ogg",
+      "textHash": "5ace4447",
+      "fileHash": "982502a9",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 513132739
+    },
+    {
+      "key": "world:one_island_kindle_road.crush_girl.before.0",
+      "voice": "class:crush_girl#1",
+      "file": "class+crush_girl#1/world+one_island_kindle_road.crush_girl.before.0.ogg",
+      "textHash": "403a40c6",
+      "fileHash": "d1370995",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2144776670
+    },
+    {
+      "key": "world:seven_island_sevault_canyon.crush_girl.after.0",
+      "voice": "class:crush_girl#1",
+      "file": "class+crush_girl#1/world+seven_island_sevault_canyon.crush_girl.after.0.ogg",
+      "textHash": "23976dd6",
+      "fileHash": "ea392ac6",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 670177883
+    },
+    {
+      "key": "world:seven_island_sevault_canyon.crush_girl.before.0",
+      "voice": "class:crush_girl#1",
+      "file": "class+crush_girl#1/world+seven_island_sevault_canyon.crush_girl.before.0.ogg",
+      "textHash": "1ca05d33",
+      "fileHash": "ad3ec6a1",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1046296534
+    },
+    {
       "key": "world:mt_ember_exterior.crush_girl.after.0",
       "voice": "class:crush_girl#2",
       "file": "class+crush_girl#2/world+mt_ember_exterior.crush_girl.after.0.ogg",
@@ -10000,6 +11242,240 @@
       "fileHash": "1592d16d",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 1091443767
+    },
+    {
+      "key": "world:one_island_kindle_road.crush_girl_2.after.0",
+      "voice": "class:crush_girl#3",
+      "file": "class+crush_girl#3/world+one_island_kindle_road.crush_girl_2.after.0.ogg",
+      "textHash": "bfdf7d20",
+      "fileHash": "0916db65",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 911460214
+    },
+    {
+      "key": "world:one_island_kindle_road.crush_girl_2.before.0",
+      "voice": "class:crush_girl#3",
+      "file": "class+crush_girl#3/world+one_island_kindle_road.crush_girl_2.before.0.ogg",
+      "textHash": "474ac54c",
+      "fileHash": "f31ed4a6",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 537203313
+    },
+    {
+      "key": "world:one_island_kindle_road.black_belt_3.after.0",
+      "voice": "class:crush_kin#1",
+      "file": "class+crush_kin#1/world+one_island_kindle_road.black_belt_3.after.0.ogg",
+      "textHash": "fe967eac",
+      "fileHash": "a839cccc",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1125614194
+    },
+    {
+      "key": "world:one_island_kindle_road.black_belt_3.before.0",
+      "voice": "class:crush_kin#1",
+      "file": "class+crush_kin#1/world+one_island_kindle_road.black_belt_3.before.0.ogg",
+      "textHash": "145f8ef3",
+      "fileHash": "93191ed8",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 928449437
+    },
+    {
+      "key": "world:one_island_kindle_road.crush_girl_3.after.0",
+      "voice": "class:crush_kin#1",
+      "file": "class+crush_kin#1/world+one_island_kindle_road.crush_girl_3.after.0.ogg",
+      "textHash": "1c5612f5",
+      "fileHash": "1a40bf2d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 63962485
+    },
+    {
+      "key": "world:one_island_kindle_road.crush_girl_3.before.0",
+      "voice": "class:crush_kin#1",
+      "file": "class+crush_kin#1/world+one_island_kindle_road.crush_girl_3.before.0.ogg",
+      "textHash": "1c97da76",
+      "fileHash": "6579c3cb",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1234872636
+    },
+    {
+      "key": "world:route_15.crush_girl.after.0",
+      "voice": "class:crush_kin#2",
+      "file": "class+crush_kin#2/world+route_15.crush_girl.after.0.ogg",
+      "textHash": "060dd273",
+      "fileHash": "6357e1da",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 299775914
+    },
+    {
+      "key": "world:route_15.crush_girl.before.0",
+      "voice": "class:crush_kin#2",
+      "file": "class+crush_kin#2/world+route_15.crush_girl.before.0.ogg",
+      "textHash": "5ebb9ac1",
+      "fileHash": "9ac49d75",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 180436885
+    },
+    {
+      "key": "world:route_15.black_belt.after.0",
+      "voice": "class:crush_kin#3",
+      "file": "class+crush_kin#3/world+route_15.black_belt.after.0.ogg",
+      "textHash": "060dd273",
+      "fileHash": "1ac7e891",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 2146823117
+    },
+    {
+      "key": "world:route_15.black_belt.before.0",
+      "voice": "class:crush_kin#3",
+      "file": "class+crush_kin#3/world+route_15.black_belt.before.0.ogg",
+      "textHash": "5ebb9ac1",
+      "fileHash": "8bf2d5ef",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 2110413780
+    },
+    {
+      "key": "world:route_16.biker_2.after.0",
+      "voice": "class:cue_ball#1",
+      "file": "class+cue_ball#1/world+route_16.biker_2.after.0.ogg",
+      "textHash": "4f4e375c",
+      "fileHash": "176beefd",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 808257879
+    },
+    {
+      "key": "world:route_16.biker_2.before.0",
+      "voice": "class:cue_ball#1",
+      "file": "class+cue_ball#1/world+route_16.biker_2.before.0.ogg",
+      "textHash": "f47a3556",
+      "fileHash": "7112bd1a",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1721035826
+    },
+    {
+      "key": "world:route_17.biker_3.after.0",
+      "voice": "class:cue_ball#1",
+      "file": "class+cue_ball#1/world+route_17.biker_3.after.0.ogg",
+      "textHash": "9a5b5be0",
+      "fileHash": "a6c5cfb8",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 951468395
+    },
+    {
+      "key": "world:route_17.biker_3.before.0",
+      "voice": "class:cue_ball#1",
+      "file": "class+cue_ball#1/world+route_17.biker_3.before.0.ogg",
+      "textHash": "35e72170",
+      "fileHash": "30a184b1",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 12176870
+    },
+    {
+      "key": "world:route_17.biker_6.after.0",
+      "voice": "class:cue_ball#1",
+      "file": "class+cue_ball#1/world+route_17.biker_6.after.0.ogg",
+      "textHash": "73d2a14c",
+      "fileHash": "ce584019",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 659048232
+    },
+    {
+      "key": "world:route_17.biker_6.before.0",
+      "voice": "class:cue_ball#1",
+      "file": "class+cue_ball#1/world+route_17.biker_6.before.0.ogg",
+      "textHash": "ebf3f8dc",
+      "fileHash": "b71a49f3",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 361900599
+    },
+    {
+      "key": "world:route_17.biker_7.after.0",
+      "voice": "class:cue_ball#2",
+      "file": "class+cue_ball#2/world+route_17.biker_7.after.0.ogg",
+      "textHash": "257287d1",
+      "fileHash": "419839e8",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1522358951
+    },
+    {
+      "key": "world:route_17.biker_7.before.0",
+      "voice": "class:cue_ball#2",
+      "file": "class+cue_ball#2/world+route_17.biker_7.before.0.ogg",
+      "textHash": "dd245e06",
+      "fileHash": "2e2b1f13",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1518669442
+    },
+    {
+      "key": "world:route_16.biker_3.after.0",
+      "voice": "class:cue_ball#3",
+      "file": "class+cue_ball#3/world+route_16.biker_3.after.0.ogg",
+      "textHash": "e5ac94d1",
+      "fileHash": "aa6890ea",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1707042392
+    },
+    {
+      "key": "world:route_16.biker_3.before.0",
+      "voice": "class:cue_ball#3",
+      "file": "class+cue_ball#3/world+route_16.biker_3.before.0.ogg",
+      "textHash": "5f90389c",
+      "fileHash": "4de9bbe0",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 218328423
+    },
+    {
+      "key": "world:route_16.biker_6.after.0",
+      "voice": "class:cue_ball#3",
+      "file": "class+cue_ball#3/world+route_16.biker_6.after.0.ogg",
+      "textHash": "eb92abcc",
+      "fileHash": "7f941acb",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1051298715
+    },
+    {
+      "key": "world:route_16.biker_6.before.0",
+      "voice": "class:cue_ball#3",
+      "file": "class+cue_ball#3/world+route_16.biker_6.before.0.ogg",
+      "textHash": "d67298b8",
+      "fileHash": "d4698dc2",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 646365462
+    },
+    {
+      "key": "world:route_17.biker_2.after.0",
+      "voice": "class:cue_ball#3",
+      "file": "class+cue_ball#3/world+route_17.biker_2.after.0.ogg",
+      "textHash": "c111361a",
+      "fileHash": "7458e1f6",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 20135596
+    },
+    {
+      "key": "world:route_17.biker_2.before.0",
+      "voice": "class:cue_ball#3",
+      "file": "class+cue_ball#3/world+route_17.biker_2.before.0.ogg",
+      "textHash": "753ca79a",
+      "fileHash": "6c768c8d",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 2130239387
+    },
+    {
+      "key": "world:route_17.biker_8.after.0",
+      "voice": "class:cue_ball#3",
+      "file": "class+cue_ball#3/world+route_17.biker_8.after.0.ogg",
+      "textHash": "e9c03536",
+      "fileHash": "6086e903",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1030795074
+    },
+    {
+      "key": "world:route_17.biker_8.before.0",
+      "voice": "class:cue_ball#3",
+      "file": "class+cue_ball#3/world+route_17.biker_8.before.0.ogg",
+      "textHash": "48ebb0d0",
+      "fileHash": "198d30ae",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1645916909
     },
     {
       "key": "world:route_206.cyclist_john.after.0",
@@ -10416,6 +11892,60 @@
       "seed": 123249707
     },
     {
+      "key": "world:route_11.balding_man.after.0",
+      "voice": "class:engineer#1",
+      "file": "class+engineer#1/world+route_11.balding_man.after.0.ogg",
+      "textHash": "092ad596",
+      "fileHash": "2359c96f",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1815925258
+    },
+    {
+      "key": "world:route_11.balding_man.before.0",
+      "voice": "class:engineer#1",
+      "file": "class+engineer#1/world+route_11.balding_man.before.0.ogg",
+      "textHash": "bbf2f366",
+      "fileHash": "85619d0a",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1696128245
+    },
+    {
+      "key": "world:vermilion_city_gym.balding_man.after.0",
+      "voice": "class:engineer#1",
+      "file": "class+engineer#1/world+vermilion_city_gym.balding_man.after.0.ogg",
+      "textHash": "d1c40094",
+      "fileHash": "63851585",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 660917191
+    },
+    {
+      "key": "world:vermilion_city_gym.balding_man.before.0",
+      "voice": "class:engineer#1",
+      "file": "class+engineer#1/world+vermilion_city_gym.balding_man.before.0.ogg",
+      "textHash": "2653bb47",
+      "fileHash": "1c18ea18",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 686374306
+    },
+    {
+      "key": "world:route_11.balding_man_2.after.0",
+      "voice": "class:engineer#2",
+      "file": "class+engineer#2/world+route_11.balding_man_2.after.0.ogg",
+      "textHash": "e9ca4c0a",
+      "fileHash": "876a820a",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 130932891
+    },
+    {
+      "key": "world:route_11.balding_man_2.before.0",
+      "voice": "class:engineer#2",
+      "file": "class+engineer#2/world+route_11.balding_man_2.before.0.ogg",
+      "textHash": "d4c24533",
+      "fileHash": "e90b4e2a",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1253609494
+    },
+    {
       "key": "map:PastoriaGym.fisherman_erick.after.0",
       "voice": "class:fisherman#1",
       "file": "class+fisherman#1/map+PastoriaGym.fisherman_erick.after.0.ogg",
@@ -10432,6 +11962,42 @@
       "fileHash": "88557d51",
       "engine": "Gemini gemini-3.8-flash-lite-tts",
       "seed": 703926623
+    },
+    {
+      "key": "world:one_island_kindle_road.fisher.after.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+one_island_kindle_road.fisher.after.0.ogg",
+      "textHash": "f1ee76a5",
+      "fileHash": "d2451df3",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 849415096
+    },
+    {
+      "key": "world:one_island_kindle_road.fisher.before.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+one_island_kindle_road.fisher.before.0.ogg",
+      "textHash": "bfbf8088",
+      "fileHash": "611ae0e2",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 719069383
+    },
+    {
+      "key": "world:route_12.fisher_4.after.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+route_12.fisher_4.after.0.ogg",
+      "textHash": "2b58aaee",
+      "fileHash": "a0873280",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 399128285
+    },
+    {
+      "key": "world:route_12.fisher_4.before.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+route_12.fisher_4.before.0.ogg",
+      "textHash": "a947a009",
+      "fileHash": "4700a5fc",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 775492644
     },
     {
       "key": "world:route_205_north.fisherman_joseph.after.0",
@@ -10506,6 +12072,24 @@
       "seed": 8786108
     },
     {
+      "key": "world:route_21_north.fisher.after.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+route_21_north.fisher.after.0.ogg",
+      "textHash": "a2283f74",
+      "fileHash": "4219f100",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1131159988
+    },
+    {
+      "key": "world:route_21_north.fisher.before.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+route_21_north.fisher.before.0.ogg",
+      "textHash": "7e8018ad",
+      "fileHash": "3de8915f",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1444998115
+    },
+    {
       "key": "world:route_221.fisherman_cory.after.0",
       "voice": "class:fisherman#1",
       "file": "class+fisherman#1/world+route_221.fisherman_cory.after.0.ogg",
@@ -10522,6 +12106,51 @@
       "fileHash": "f45985d8",
       "engine": "Gemini gemini-3.8-flash-lite-tts",
       "seed": 1252951909
+    },
+    {
+      "key": "world:six_island_outcast_island.fisher.after.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+six_island_outcast_island.fisher.after.0.ogg",
+      "textHash": "4b4e8898",
+      "fileHash": "6e86daaa",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 640901435
+    },
+    {
+      "key": "world:six_island_outcast_island.fisher.before.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+six_island_outcast_island.fisher.before.0.ogg",
+      "textHash": "bd202774",
+      "fileHash": "40897651",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 999779382
+    },
+    {
+      "key": "world:ss_anne_2f_room_2.fisher.after.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+ss_anne_2f_room_2.fisher.after.0.ogg",
+      "textHash": "f366aa21",
+      "fileHash": "6b45bd9d",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1283883912
+    },
+    {
+      "key": "world:ss_anne_2f_room_2.fisher.before.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+ss_anne_2f_room_2.fisher.before.0.ogg",
+      "textHash": "c86f30c4",
+      "fileHash": "c688d344",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1612354327
+    },
+    {
+      "key": "world:route_12.fisher_3.before.0",
+      "voice": "class:fisherman#2",
+      "file": "class+fisherman#2/world+route_12.fisher_3.before.0.ogg",
+      "textHash": "ff2ab625",
+      "fileHash": "6a016e02",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1546968147
     },
     {
       "key": "world:route_205_north.fisherman_andrew.after.0",
@@ -10630,6 +12259,78 @@
       "fileHash": "8c274e2c",
       "engine": "Gemini gemini-3.8-flash-lite-tts",
       "seed": 1930179054
+    },
+    {
+      "key": "world:route_12.fisher.after.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+route_12.fisher.after.0.ogg",
+      "textHash": "41237ec7",
+      "fileHash": "b6780ddf",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 656399810
+    },
+    {
+      "key": "world:route_12.fisher.before.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+route_12.fisher.before.0.ogg",
+      "textHash": "23b75923",
+      "fileHash": "d7347b4a",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1088480877
+    },
+    {
+      "key": "world:route_12.fisher_2.after.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+route_12.fisher_2.after.0.ogg",
+      "textHash": "db13baec",
+      "fileHash": "d463ae99",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1932074915
+    },
+    {
+      "key": "world:route_12.fisher_2.before.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+route_12.fisher_2.before.0.ogg",
+      "textHash": "c358d292",
+      "fileHash": "8bb94c38",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1190333374
+    },
+    {
+      "key": "world:route_12.fisher_5.after.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+route_12.fisher_5.after.0.ogg",
+      "textHash": "c02e7a8c",
+      "fileHash": "8f53fd1e",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 10172990
+    },
+    {
+      "key": "world:route_12.fisher_5.before.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+route_12.fisher_5.before.0.ogg",
+      "textHash": "b977f5c6",
+      "fileHash": "06ca7d61",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 8603257
+    },
+    {
+      "key": "world:route_21_south.fisher_2.after.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+route_21_south.fisher_2.after.0.ogg",
+      "textHash": "689ff978",
+      "fileHash": "d0fc7bdc",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1995526911
+    },
+    {
+      "key": "world:route_21_south.fisher_2.before.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+route_21_south.fisher_2.before.0.ogg",
+      "textHash": "99604b0f",
+      "fileHash": "a84b6a42",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1703172762
     },
     {
       "key": "world:route_222.fisherman_alec.after.0",
@@ -11424,6 +13125,114 @@
       "seed": 1779123838
     },
     {
+      "key": "world:route_11.old_man_1_3.after.0",
+      "voice": "class:gamer#1",
+      "file": "class+gamer#1/world+route_11.old_man_1_3.after.0.ogg",
+      "textHash": "7bcaaed6",
+      "fileHash": "64e1f2f2",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1264513738
+    },
+    {
+      "key": "world:route_11.old_man_1_3.before.0",
+      "voice": "class:gamer#1",
+      "file": "class+gamer#1/world+route_11.old_man_1_3.before.0.ogg",
+      "textHash": "af214517",
+      "fileHash": "00225ac4",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 440365493
+    },
+    {
+      "key": "world:route_8.old_man_1.after.0",
+      "voice": "class:gamer#1",
+      "file": "class+gamer#1/world+route_8.old_man_1.after.0.ogg",
+      "textHash": "27ab34d5",
+      "fileHash": "2f870fe5",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1533759960
+    },
+    {
+      "key": "world:route_8.old_man_1.before.0",
+      "voice": "class:gamer#1",
+      "file": "class+gamer#1/world+route_8.old_man_1.before.0.ogg",
+      "textHash": "ca9157c0",
+      "fileHash": "72159b47",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1252468711
+    },
+    {
+      "key": "world:route_11.old_man_1_2.after.0",
+      "voice": "class:gamer#2",
+      "file": "class+gamer#2/world+route_11.old_man_1_2.after.0.ogg",
+      "textHash": "e15019ce",
+      "fileHash": "b668cc1d",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 2054167561
+    },
+    {
+      "key": "world:route_11.old_man_1_2.before.0",
+      "voice": "class:gamer#2",
+      "file": "class+gamer#2/world+route_11.old_man_1_2.before.0.ogg",
+      "textHash": "cc229560",
+      "fileHash": "07ef2f16",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 193491616
+    },
+    {
+      "key": "world:route_11.old_man_1_4.after.0",
+      "voice": "class:gamer#2",
+      "file": "class+gamer#2/world+route_11.old_man_1_4.after.0.ogg",
+      "textHash": "13e335c2",
+      "fileHash": "daaa6ae9",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 502979047
+    },
+    {
+      "key": "world:route_11.old_man_1_4.before.0",
+      "voice": "class:gamer#2",
+      "file": "class+gamer#2/world+route_11.old_man_1_4.before.0.ogg",
+      "textHash": "0bd5bc10",
+      "fileHash": "75842433",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 966075330
+    },
+    {
+      "key": "world:route_8.old_man_1_2.after.0",
+      "voice": "class:gamer#2",
+      "file": "class+gamer#2/world+route_8.old_man_1_2.after.0.ogg",
+      "textHash": "72995826",
+      "fileHash": "f9d30dc9",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 256492217
+    },
+    {
+      "key": "world:route_8.old_man_1_2.before.0",
+      "voice": "class:gamer#2",
+      "file": "class+gamer#2/world+route_8.old_man_1_2.before.0.ogg",
+      "textHash": "8ad259dc",
+      "fileHash": "2a1f5fee",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 274947984
+    },
+    {
+      "key": "world:route_11.old_man_1.after.0",
+      "voice": "class:gamer#3",
+      "file": "class+gamer#3/world+route_11.old_man_1.after.0.ogg",
+      "textHash": "f5852502",
+      "fileHash": "1edd6724",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1387344104
+    },
+    {
+      "key": "world:route_11.old_man_1.before.0",
+      "voice": "class:gamer#3",
+      "file": "class+gamer#3/world+route_11.old_man_1.before.0.ogg",
+      "textHash": "9b48b8d1",
+      "fileHash": "56ad8429",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 935838199
+    },
+    {
       "key": "map:SevenStarsRestaurant.gentleman_leonardo.after.0",
       "voice": "class:gentleman#1",
       "file": "class+gentleman#1/map+SevenStarsRestaurant.gentleman_leonardo.after.0.ogg",
@@ -11467,6 +13276,60 @@
       "fileHash": "9d432492",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 2058720348
+    },
+    {
+      "key": "world:seven_island_tanoby_ruins.gentleman.after.0",
+      "voice": "class:gentleman#2",
+      "file": "class+gentleman#2/world+seven_island_tanoby_ruins.gentleman.after.0.ogg",
+      "textHash": "81f73ddf",
+      "fileHash": "e01da17d",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1130337842
+    },
+    {
+      "key": "world:seven_island_tanoby_ruins.gentleman.before.0",
+      "voice": "class:gentleman#2",
+      "file": "class+gentleman#2/world+seven_island_tanoby_ruins.gentleman.before.0.ogg",
+      "textHash": "2d45f2ee",
+      "fileHash": "41a12cee",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1018149469
+    },
+    {
+      "key": "world:ss_anne_2f_room_2.gentleman.after.0",
+      "voice": "class:gentleman#2",
+      "file": "class+gentleman#2/world+ss_anne_2f_room_2.gentleman.after.0.ogg",
+      "textHash": "7b8fb78f",
+      "fileHash": "ccdc1e01",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1655745750
+    },
+    {
+      "key": "world:ss_anne_2f_room_2.gentleman.before.0",
+      "voice": "class:gentleman#2",
+      "file": "class+gentleman#2/world+ss_anne_2f_room_2.gentleman.before.0.ogg",
+      "textHash": "81e71b41",
+      "fileHash": "3420273a",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 497973585
+    },
+    {
+      "key": "world:vermilion_city_gym.gentleman.after.0",
+      "voice": "class:gentleman#2",
+      "file": "class+gentleman#2/world+vermilion_city_gym.gentleman.after.0.ogg",
+      "textHash": "38122265",
+      "fileHash": "397c810d",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 95269484
+    },
+    {
+      "key": "world:vermilion_city_gym.gentleman.before.0",
+      "voice": "class:gentleman#2",
+      "file": "class+gentleman#2/world+vermilion_city_gym.gentleman.before.0.ogg",
+      "textHash": "07db6fdd",
+      "fileHash": "6fc36d27",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1261350235
     },
     {
       "key": "world:route_212_north.gentleman_jeremy.after.0",
@@ -11541,6 +13404,96 @@
       "seed": 1479671566
     },
     {
+      "key": "world:mt_moon_1f.hiker.after.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+mt_moon_1f.hiker.after.0.ogg",
+      "textHash": "1cfbbcc1",
+      "fileHash": "4340b490",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1895829470
+    },
+    {
+      "key": "world:mt_moon_1f.hiker.before.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+mt_moon_1f.hiker.before.0.ogg",
+      "textHash": "da5777ce",
+      "fileHash": "97db5ccc",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1542820249
+    },
+    {
+      "key": "world:rock_tunnel_1f.hiker_2.after.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+rock_tunnel_1f.hiker_2.after.0.ogg",
+      "textHash": "5a51de12",
+      "fileHash": "445f13b6",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 773014802
+    },
+    {
+      "key": "world:rock_tunnel_1f.hiker_2.before.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+rock_tunnel_1f.hiker_2.before.0.ogg",
+      "textHash": "e0307503",
+      "fileHash": "667c7bf7",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1386320957
+    },
+    {
+      "key": "world:rock_tunnel_b1f.hiker.after.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+rock_tunnel_b1f.hiker.after.0.ogg",
+      "textHash": "138184c6",
+      "fileHash": "99efc985",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 284304909
+    },
+    {
+      "key": "world:rock_tunnel_b1f.hiker.before.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+rock_tunnel_b1f.hiker.before.0.ogg",
+      "textHash": "0184bb3f",
+      "fileHash": "429a03bc",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 18693140
+    },
+    {
+      "key": "world:rock_tunnel_b1f.hiker_2.after.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+rock_tunnel_b1f.hiker_2.after.0.ogg",
+      "textHash": "17adee04",
+      "fileHash": "e6beaa8e",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 982373264
+    },
+    {
+      "key": "world:rock_tunnel_b1f.hiker_2.before.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+rock_tunnel_b1f.hiker_2.before.0.ogg",
+      "textHash": "f76f05fc",
+      "fileHash": "63cc9b62",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1670325215
+    },
+    {
+      "key": "world:route_10.hiker_2.after.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+route_10.hiker_2.after.0.ogg",
+      "textHash": "4e4cdf16",
+      "fileHash": "3455713a",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1312882499
+    },
+    {
+      "key": "world:route_10.hiker_2.before.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+route_10.hiker_2.before.0.ogg",
+      "textHash": "a7030484",
+      "fileHash": "1ab2ba30",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 173899102
+    },
+    {
       "key": "world:route_207.hiker_justin.after.0",
       "voice": "class:hiker#1",
       "file": "class+hiker#1/world+route_207.hiker_justin.after.0.ogg",
@@ -11557,6 +13510,114 @@
       "fileHash": "e33840ea",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 1185711187
+    },
+    {
+      "key": "world:route_25.hiker_3.after.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+route_25.hiker_3.after.0.ogg",
+      "textHash": "f10c55ac",
+      "fileHash": "58b80e27",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1750982440
+    },
+    {
+      "key": "world:route_25.hiker_3.before.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+route_25.hiker_3.before.0.ogg",
+      "textHash": "db9acdab",
+      "fileHash": "01212b02",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 177238583
+    },
+    {
+      "key": "world:six_island_ruin_valley.hiker_4.after.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+six_island_ruin_valley.hiker_4.after.0.ogg",
+      "textHash": "40e17107",
+      "fileHash": "6cc137da",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1840865473
+    },
+    {
+      "key": "world:six_island_ruin_valley.hiker_4.before.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+six_island_ruin_valley.hiker_4.before.0.ogg",
+      "textHash": "4286a7a7",
+      "fileHash": "d5e9830d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 603333816
+    },
+    {
+      "key": "world:rock_tunnel_1f.hiker.after.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+rock_tunnel_1f.hiker.after.0.ogg",
+      "textHash": "cbf77e0b",
+      "fileHash": "0e84049a",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1995693927
+    },
+    {
+      "key": "world:rock_tunnel_1f.hiker.before.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+rock_tunnel_1f.hiker.before.0.ogg",
+      "textHash": "c2c22c69",
+      "fileHash": "f92fc6b1",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1234750530
+    },
+    {
+      "key": "world:rock_tunnel_1f.hiker_3.after.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+rock_tunnel_1f.hiker_3.after.0.ogg",
+      "textHash": "3415634d",
+      "fileHash": "ab647476",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 949954449
+    },
+    {
+      "key": "world:rock_tunnel_1f.hiker_3.before.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+rock_tunnel_1f.hiker_3.before.0.ogg",
+      "textHash": "89072d19",
+      "fileHash": "2e68b9a0",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1798543048
+    },
+    {
+      "key": "world:rock_tunnel_b1f.hiker_3.after.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+rock_tunnel_b1f.hiker_3.after.0.ogg",
+      "textHash": "b61e3200",
+      "fileHash": "305d411e",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 824816591
+    },
+    {
+      "key": "world:rock_tunnel_b1f.hiker_3.before.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+rock_tunnel_b1f.hiker_3.before.0.ogg",
+      "textHash": "c1e32079",
+      "fileHash": "67e5998b",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1519353770
+    },
+    {
+      "key": "world:route_10.hiker.after.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+route_10.hiker.after.0.ogg",
+      "textHash": "6dcc5818",
+      "fileHash": "3bb3b642",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 636282018
+    },
+    {
+      "key": "world:route_10.hiker.before.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+route_10.hiker.before.0.ogg",
+      "textHash": "7991e946",
+      "fileHash": "774530fc",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1651678797
     },
     {
       "key": "world:route_205_south.hiker_daniel.after.0",
@@ -11611,6 +13672,78 @@
       "fileHash": "ac03821b",
       "engine": "Gemini gemini-3.8-flash-lite-tts",
       "seed": 151884337
+    },
+    {
+      "key": "world:route_25.hiker.after.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+route_25.hiker.after.0.ogg",
+      "textHash": "416a1339",
+      "fileHash": "28062af3",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1879940686
+    },
+    {
+      "key": "world:route_25.hiker.before.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+route_25.hiker.before.0.ogg",
+      "textHash": "3241f801",
+      "fileHash": "93885b4e",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 925146825
+    },
+    {
+      "key": "world:route_25.hiker_2.after.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+route_25.hiker_2.after.0.ogg",
+      "textHash": "afb5532f",
+      "fileHash": "efa671c6",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 466809511
+    },
+    {
+      "key": "world:route_25.hiker_2.before.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+route_25.hiker_2.before.0.ogg",
+      "textHash": "645f4e98",
+      "fileHash": "8f32f39b",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1334007426
+    },
+    {
+      "key": "world:route_9.hiker_3.after.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+route_9.hiker_3.after.0.ogg",
+      "textHash": "03033212",
+      "fileHash": "61115969",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 259930804
+    },
+    {
+      "key": "world:route_9.hiker_3.before.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+route_9.hiker_3.before.0.ogg",
+      "textHash": "af28397d",
+      "fileHash": "e7dfb50f",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 379471587
+    },
+    {
+      "key": "world:six_island_water_path.hiker.after.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+six_island_water_path.hiker.after.0.ogg",
+      "textHash": "83a91cf8",
+      "fileHash": "477d661a",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 804173733
+    },
+    {
+      "key": "world:six_island_water_path.hiker.before.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+six_island_water_path.hiker.before.0.ogg",
+      "textHash": "dd7399b2",
+      "fileHash": "2ca91782",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1202477740
     },
     {
       "key": "world:wayward_cave_1f.hiker_reginald.after.0",
@@ -11991,6 +14124,24 @@
       "seed": 976193502
     },
     {
+      "key": "world:five_island_resort_gorgeous.woman_2_2.after.0",
+      "voice": "class:lady#1",
+      "file": "class+lady#1/world+five_island_resort_gorgeous.woman_2_2.after.0.ogg",
+      "textHash": "87e7b155",
+      "fileHash": "c1b117ae",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2045590758
+    },
+    {
+      "key": "world:five_island_resort_gorgeous.woman_2_2.before.0",
+      "voice": "class:lady#1",
+      "file": "class+lady#1/world+five_island_resort_gorgeous.woman_2_2.before.0.ogg",
+      "textHash": "4acf32f8",
+      "fileHash": "6dc55198",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1789284257
+    },
+    {
       "key": "world:route_212_north.lady_melissa.after.0",
       "voice": "class:lady#1",
       "file": "class+lady#1/world+route_212_north.lady_melissa.after.0.ogg",
@@ -12052,6 +14203,24 @@
       "fileHash": "75bceeff",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 2058720348
+    },
+    {
+      "key": "world:five_island_resort_gorgeous.woman_2.after.0",
+      "voice": "class:lady#3",
+      "file": "class+lady#3/world+five_island_resort_gorgeous.woman_2.after.0.ogg",
+      "textHash": "3a5f74b8",
+      "fileHash": "cd6b04e3",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1746349619
+    },
+    {
+      "key": "world:five_island_resort_gorgeous.woman_2.before.0",
+      "voice": "class:lady#3",
+      "file": "class+lady#3/world+five_island_resort_gorgeous.woman_2.before.0.ogg",
+      "textHash": "eacde612",
+      "fileHash": "5387b904",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 249724110
     },
     {
       "key": "map:EternaGym.lass_caroline.after.0",
@@ -13260,6 +15429,150 @@
       "seed": 1478052485
     },
     {
+      "key": "world:rock_tunnel_b1f.picnicker.after.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+rock_tunnel_b1f.picnicker.after.0.ogg",
+      "textHash": "5a803a3a",
+      "fileHash": "394859c0",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 870684358
+    },
+    {
+      "key": "world:rock_tunnel_b1f.picnicker.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+rock_tunnel_b1f.picnicker.before.0.ogg",
+      "textHash": "044ccec2",
+      "fileHash": "337cd4d9",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1137610497
+    },
+    {
+      "key": "world:route_10.picnicker_2.after.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_10.picnicker_2.after.0.ogg",
+      "textHash": "d1b02fd3",
+      "fileHash": "ef808935",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 762766352
+    },
+    {
+      "key": "world:route_10.picnicker_2.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_10.picnicker_2.before.0.ogg",
+      "textHash": "6d99d93b",
+      "fileHash": "976e8f58",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1215569247
+    },
+    {
+      "key": "world:route_13.picnicker.after.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_13.picnicker.after.0.ogg",
+      "textHash": "3b6ca26d",
+      "fileHash": "e72ef655",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1114375252
+    },
+    {
+      "key": "world:route_13.picnicker.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_13.picnicker.before.0.ogg",
+      "textHash": "9d4af396",
+      "fileHash": "f174175a",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2002653315
+    },
+    {
+      "key": "world:route_13.picnicker_3.after.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_13.picnicker_3.after.0.ogg",
+      "textHash": "a0f8cd0c",
+      "fileHash": "15b7c616",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 414476414
+    },
+    {
+      "key": "world:route_13.picnicker_3.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_13.picnicker_3.before.0.ogg",
+      "textHash": "921fe907",
+      "fileHash": "c84f571b",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1418128569
+    },
+    {
+      "key": "world:route_13.picnicker_4.after.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_13.picnicker_4.after.0.ogg",
+      "textHash": "53ff03c4",
+      "fileHash": "69a70339",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 808571619
+    },
+    {
+      "key": "world:route_13.picnicker_4.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_13.picnicker_4.before.0.ogg",
+      "textHash": "fda0fd26",
+      "fileHash": "11f05ec8",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 790981630
+    },
+    {
+      "key": "world:route_15.picnicker_4.after.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_15.picnicker_4.after.0.ogg",
+      "textHash": "f99347b1",
+      "fileHash": "d4e8779e",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 479200629
+    },
+    {
+      "key": "world:route_15.picnicker_4.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_15.picnicker_4.before.0.ogg",
+      "textHash": "0190249c",
+      "fileHash": "1e608e53",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1072120124
+    },
+    {
+      "key": "world:route_20.picnicker.after.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_20.picnicker.after.0.ogg",
+      "textHash": "e849347d",
+      "fileHash": "7ffa9fd8",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 965051990
+    },
+    {
+      "key": "world:route_20.picnicker.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_20.picnicker.before.0.ogg",
+      "textHash": "85778254",
+      "fileHash": "d0dcee8b",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1321262545
+    },
+    {
+      "key": "world:route_20.picnicker_2.after.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_20.picnicker_2.after.0.ogg",
+      "textHash": "62363e4d",
+      "fileHash": "5e187dd5",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2047123711
+    },
+    {
+      "key": "world:route_20.picnicker_2.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_20.picnicker_2.before.0.ogg",
+      "textHash": "68fe661a",
+      "fileHash": "53d08d53",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1021846682
+    },
+    {
       "key": "world:route_205_south.picnicker_karina.after.0",
       "voice": "class:picnicker#3",
       "file": "class+picnicker#3/world+route_205_south.picnicker_karina.after.0.ogg",
@@ -13278,6 +15591,15 @@
       "seed": 1183327239
     },
     {
+      "key": "world:route_9.picnicker.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_9.picnicker.before.0.ogg",
+      "textHash": "e44fc22e",
+      "fileHash": "00c9ae7d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1091506276
+    },
+    {
       "key": "world:five_island_water_labyrinth.woman_2.after.0",
       "voice": "class:pkmn_breeder#2",
       "file": "class+pkmn_breeder#2/world+five_island_water_labyrinth.woman_2.after.0.ogg",
@@ -13294,6 +15616,42 @@
       "fileHash": "b246fe9c",
       "engine": "Gemini gemini-3.8-flash-lite-tts",
       "seed": 1023570634
+    },
+    {
+      "key": "world:six_island_pattern_bush.woman_2.after.0",
+      "voice": "class:pkmn_breeder#3",
+      "file": "class+pkmn_breeder#3/world+six_island_pattern_bush.woman_2.after.0.ogg",
+      "textHash": "470de417",
+      "fileHash": "369bfc2e",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1554688115
+    },
+    {
+      "key": "world:six_island_pattern_bush.woman_2.before.0",
+      "voice": "class:pkmn_breeder#3",
+      "file": "class+pkmn_breeder#3/world+six_island_pattern_bush.woman_2.before.0.ogg",
+      "textHash": "e511bb9b",
+      "fileHash": "39aaad62",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1873624590
+    },
+    {
+      "key": "world:six_island_pattern_bush.woman_2_2.after.0",
+      "voice": "class:pkmn_breeder#3",
+      "file": "class+pkmn_breeder#3/world+six_island_pattern_bush.woman_2_2.after.0.ogg",
+      "textHash": "f00d7846",
+      "fileHash": "f21721c3",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 607217830
+    },
+    {
+      "key": "world:six_island_pattern_bush.woman_2_2.before.0",
+      "voice": "class:pkmn_breeder#3",
+      "file": "class+pkmn_breeder#3/world+six_island_pattern_bush.woman_2_2.before.0.ogg",
+      "textHash": "78906142",
+      "fileHash": "ed2afadf",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1693650529
     },
     {
       "key": "world:mt_ember_exterior.picnicker.after.0",
@@ -13359,6 +15717,60 @@
       "seed": 1816861108
     },
     {
+      "key": "world:rock_tunnel_b1f.poke_maniac_2.after.0",
+      "voice": "class:pokemaniac#1",
+      "file": "class+pokemaniac#1/world+rock_tunnel_b1f.poke_maniac_2.after.0.ogg",
+      "textHash": "a5839428",
+      "fileHash": "f0360b84",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1444367374
+    },
+    {
+      "key": "world:rock_tunnel_b1f.poke_maniac_2.before.0",
+      "voice": "class:pokemaniac#1",
+      "file": "class+pokemaniac#1/world+rock_tunnel_b1f.poke_maniac_2.before.0.ogg",
+      "textHash": "1ae5a9ce",
+      "fileHash": "6703725b",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1302372489
+    },
+    {
+      "key": "world:route_10.poke_maniac.after.0",
+      "voice": "class:pokemaniac#1",
+      "file": "class+pokemaniac#1/world+route_10.poke_maniac.after.0.ogg",
+      "textHash": "e8feeb1d",
+      "fileHash": "09a7c504",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1321078928
+    },
+    {
+      "key": "world:route_10.poke_maniac.before.0",
+      "voice": "class:pokemaniac#1",
+      "file": "class+pokemaniac#1/world+route_10.poke_maniac.before.0.ogg",
+      "textHash": "d63ac2d4",
+      "fileHash": "c715a602",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 729754335
+    },
+    {
+      "key": "world:route_10.poke_maniac_2.after.0",
+      "voice": "class:pokemaniac#1",
+      "file": "class+pokemaniac#1/world+route_10.poke_maniac_2.after.0.ogg",
+      "textHash": "29286004",
+      "fileHash": "a5ee4e19",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1838853409
+    },
+    {
+      "key": "world:route_10.poke_maniac_2.before.0",
+      "voice": "class:pokemaniac#1",
+      "file": "class+pokemaniac#1/world+route_10.poke_maniac_2.before.0.ogg",
+      "textHash": "8a4a7413",
+      "fileHash": "168c0726",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1175323032
+    },
+    {
       "key": "world:kanto_victory_road_2f.poke_maniac.after.0",
       "voice": "class:pokemaniac#2",
       "file": "class+pokemaniac#2/world+kanto_victory_road_2f.poke_maniac.after.0.ogg",
@@ -13393,6 +15805,60 @@
       "fileHash": "bac5e0fe",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 1460504308
+    },
+    {
+      "key": "world:rock_tunnel_1f.poke_maniac.after.0",
+      "voice": "class:pokemaniac#3",
+      "file": "class+pokemaniac#3/world+rock_tunnel_1f.poke_maniac.after.0.ogg",
+      "textHash": "9b8c517a",
+      "fileHash": "ab9e5ac7",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1835102001
+    },
+    {
+      "key": "world:rock_tunnel_1f.poke_maniac.before.0",
+      "voice": "class:pokemaniac#3",
+      "file": "class+pokemaniac#3/world+rock_tunnel_1f.poke_maniac.before.0.ogg",
+      "textHash": "36744de8",
+      "fileHash": "c3616fb0",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1767030248
+    },
+    {
+      "key": "world:rock_tunnel_b1f.poke_maniac.after.0",
+      "voice": "class:pokemaniac#3",
+      "file": "class+pokemaniac#3/world+rock_tunnel_b1f.poke_maniac.after.0.ogg",
+      "textHash": "f3325b74",
+      "fileHash": "f85d4188",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 340930731
+    },
+    {
+      "key": "world:rock_tunnel_b1f.poke_maniac.before.0",
+      "voice": "class:pokemaniac#3",
+      "file": "class+pokemaniac#3/world+rock_tunnel_b1f.poke_maniac.before.0.ogg",
+      "textHash": "2633ee98",
+      "fileHash": "89883977",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 184522534
+    },
+    {
+      "key": "world:six_island_ruin_valley.poke_maniac.after.0",
+      "voice": "class:pokemaniac#3",
+      "file": "class+pokemaniac#3/world+six_island_ruin_valley.poke_maniac.after.0.ogg",
+      "textHash": "95e0e251",
+      "fileHash": "37623abc",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 515100084
+    },
+    {
+      "key": "world:six_island_ruin_valley.poke_maniac.before.0",
+      "voice": "class:pokemaniac#3",
+      "file": "class+pokemaniac#3/world+six_island_ruin_valley.poke_maniac.before.0.ogg",
+      "textHash": "878c2533",
+      "fileHash": "82815fb5",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 133476323
     },
     {
       "key": "map:SunyshoreGymRoom2.poke_kid_meghan.after.0",
@@ -14322,6 +16788,24 @@
       "seed": 1418379239
     },
     {
+      "key": "world:route_12.rocker.after.0",
+      "voice": "class:rocker#2",
+      "file": "class+rocker#2/world+route_12.rocker.after.0.ogg",
+      "textHash": "205ed080",
+      "fileHash": "abf23c09",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1194243545
+    },
+    {
+      "key": "world:route_12.rocker.before.0",
+      "voice": "class:rocker#2",
+      "file": "class+rocker#2/world+route_12.rocker.before.0.ogg",
+      "textHash": "e7befe6a",
+      "fileHash": "faa4910f",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 514569392
+    },
+    {
       "key": "map:LostTower3F.roughneck_kirby.after.0",
       "voice": "class:roughneck#3",
       "file": "class+roughneck#3/map+LostTower3F.roughneck_kirby.after.0.ogg",
@@ -14554,6 +17038,42 @@
       "fileHash": "36b519d4",
       "engine": "Gemini gemini-2.5-pro-preview-tts",
       "seed": 172771644
+    },
+    {
+      "key": "world:ss_anne_b1f_room_4.sailor_2.after.0",
+      "voice": "class:sailor#1",
+      "file": "class+sailor#1/world+ss_anne_b1f_room_4.sailor_2.after.0.ogg",
+      "textHash": "ead02630",
+      "fileHash": "32d244d3",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 61317201
+    },
+    {
+      "key": "world:ss_anne_b1f_room_4.sailor_2.before.0",
+      "voice": "class:sailor#1",
+      "file": "class+sailor#1/world+ss_anne_b1f_room_4.sailor_2.before.0.ogg",
+      "textHash": "ae79831d",
+      "fileHash": "17fdd5d9",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1435978632
+    },
+    {
+      "key": "world:ss_anne_deck.sailor.after.0",
+      "voice": "class:sailor#1",
+      "file": "class+sailor#1/world+ss_anne_deck.sailor.after.0.ogg",
+      "textHash": "48f842e4",
+      "fileHash": "5b7fdc04",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 155798073
+    },
+    {
+      "key": "world:ss_anne_deck.sailor.before.0",
+      "voice": "class:sailor#1",
+      "file": "class+sailor#1/world+ss_anne_deck.sailor.before.0.ogg",
+      "textHash": "acdb6adc",
+      "fileHash": "0355a147",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 497397264
     },
     {
       "key": "world:route_218.sailor_skyler.after.0",
@@ -14808,6 +17328,24 @@
       "seed": 2058720348
     },
     {
+      "key": "world:pokemon_mansion_b1f.scientist.after.0",
+      "voice": "class:scientist#1",
+      "file": "class+scientist#1/world+pokemon_mansion_b1f.scientist.after.0.ogg",
+      "textHash": "6d5a3ed2",
+      "fileHash": "ccee253b",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 762107395
+    },
+    {
+      "key": "world:pokemon_mansion_b1f.scientist.before.0",
+      "voice": "class:scientist#1",
+      "file": "class+scientist#1/world+pokemon_mansion_b1f.scientist.before.0.ogg",
+      "textHash": "d6ad3bb5",
+      "fileHash": "3d0c44ed",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 2143157022
+    },
+    {
       "key": "world:route_212_south.scientist_shaun.after.0",
       "voice": "class:scientist#1",
       "file": "class+scientist#1/world+route_212_south.scientist_shaun.after.0.ogg",
@@ -14844,6 +17382,150 @@
       "seed": 303770371
     },
     {
+      "key": "world:silph_co_10f.scientist.after.0",
+      "voice": "class:scientist#1",
+      "file": "class+scientist#1/world+silph_co_10f.scientist.after.0.ogg",
+      "textHash": "5f95f51d",
+      "fileHash": "15da9f8b",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1993605257
+    },
+    {
+      "key": "world:silph_co_10f.scientist.before.0",
+      "voice": "class:scientist#1",
+      "file": "class+scientist#1/world+silph_co_10f.scientist.before.0.ogg",
+      "textHash": "23649ff9",
+      "fileHash": "4130f2b0",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1556686880
+    },
+    {
+      "key": "world:silph_co_2f.scientist_2.after.0",
+      "voice": "class:scientist#1",
+      "file": "class+scientist#1/world+silph_co_2f.scientist_2.after.0.ogg",
+      "textHash": "f7da002f",
+      "fileHash": "6a60bf0b",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 360592787
+    },
+    {
+      "key": "world:silph_co_2f.scientist_2.before.0",
+      "voice": "class:scientist#1",
+      "file": "class+scientist#1/world+silph_co_2f.scientist_2.before.0.ogg",
+      "textHash": "fd83c1c3",
+      "fileHash": "de7b2470",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1357508782
+    },
+    {
+      "key": "world:silph_co_5f.scientist.after.0",
+      "voice": "class:scientist#1",
+      "file": "class+scientist#1/world+silph_co_5f.scientist.after.0.ogg",
+      "textHash": "c0b3a46c",
+      "fileHash": "e0605442",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 553059709
+    },
+    {
+      "key": "world:silph_co_5f.scientist.before.0",
+      "voice": "class:scientist#1",
+      "file": "class+scientist#1/world+silph_co_5f.scientist.before.0.ogg",
+      "textHash": "206cde9f",
+      "fileHash": "a8f882b7",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1952552772
+    },
+    {
+      "key": "world:silph_co_9f.scientist.after.0",
+      "voice": "class:scientist#1",
+      "file": "class+scientist#1/world+silph_co_9f.scientist.after.0.ogg",
+      "textHash": "5218f89e",
+      "fileHash": "c75fccd4",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1888913241
+    },
+    {
+      "key": "world:silph_co_9f.scientist.before.0",
+      "voice": "class:scientist#1",
+      "file": "class+scientist#1/world+silph_co_9f.scientist.before.0.ogg",
+      "textHash": "0f317f2f",
+      "fileHash": "8455b929",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1293582640
+    },
+    {
+      "key": "world:pokemon_mansion_1f.scientist.after.0",
+      "voice": "class:scientist#2",
+      "file": "class+scientist#2/world+pokemon_mansion_1f.scientist.after.0.ogg",
+      "textHash": "33e83110",
+      "fileHash": "bd782050",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 108617595
+    },
+    {
+      "key": "world:pokemon_mansion_1f.scientist.before.0",
+      "voice": "class:scientist#2",
+      "file": "class+scientist#2/world+pokemon_mansion_1f.scientist.before.0.ogg",
+      "textHash": "1c289212",
+      "fileHash": "0a278ea3",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 644431222
+    },
+    {
+      "key": "world:pokemon_mansion_3f.scientist.after.0",
+      "voice": "class:scientist#2",
+      "file": "class+scientist#2/world+pokemon_mansion_3f.scientist.after.0.ogg",
+      "textHash": "7e7c1c29",
+      "fileHash": "f38c4e32",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1350598969
+    },
+    {
+      "key": "world:pokemon_mansion_3f.scientist.before.0",
+      "voice": "class:scientist#2",
+      "file": "class+scientist#2/world+pokemon_mansion_3f.scientist.before.0.ogg",
+      "textHash": "8e9741db",
+      "fileHash": "4572aba0",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 965821200
+    },
+    {
+      "key": "world:silph_co_3f.scientist.after.0",
+      "voice": "class:scientist#2",
+      "file": "class+scientist#2/world+silph_co_3f.scientist.after.0.ogg",
+      "textHash": "b1066ba8",
+      "fileHash": "21b73523",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 448870931
+    },
+    {
+      "key": "world:silph_co_3f.scientist.before.0",
+      "voice": "class:scientist#2",
+      "file": "class+scientist#2/world+silph_co_3f.scientist.before.0.ogg",
+      "textHash": "933d82eb",
+      "fileHash": "c60af1ed",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 426378798
+    },
+    {
+      "key": "world:silph_co_7f.scientist.after.0",
+      "voice": "class:scientist#2",
+      "file": "class+scientist#2/world+silph_co_7f.scientist.after.0.ogg",
+      "textHash": "8f4c7508",
+      "fileHash": "233862ae",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 319231743
+    },
+    {
+      "key": "world:silph_co_7f.scientist.before.0",
+      "voice": "class:scientist#2",
+      "file": "class+scientist#2/world+silph_co_7f.scientist.before.0.ogg",
+      "textHash": "3e52488a",
+      "fileHash": "a811d79f",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 466085530
+    },
+    {
       "key": "map:GalacticHQ1F.scientist_fredrick.after.0",
       "voice": "class:scientist#3",
       "file": "class+scientist#3/map+GalacticHQ1F.scientist_fredrick.after.0.ogg",
@@ -14878,6 +17560,114 @@
       "fileHash": "648149b7",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
       "seed": 802710431
+    },
+    {
+      "key": "world:route_21_north.tuber_m_water.after.0",
+      "voice": "class:sis_and_bro#1",
+      "file": "class+sis_and_bro#1/world+route_21_north.tuber_m_water.after.0.ogg",
+      "textHash": "4bdf9530",
+      "fileHash": "24b378f7",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 2064790961
+    },
+    {
+      "key": "world:route_21_north.tuber_m_water.before.0",
+      "voice": "class:sis_and_bro#1",
+      "file": "class+sis_and_bro#1/world+route_21_north.tuber_m_water.before.0.ogg",
+      "textHash": "5a74eefe",
+      "fileHash": "ba17f540",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1989884264
+    },
+    {
+      "key": "world:six_island_outcast_island.tuber_m_water.after.0",
+      "voice": "class:sis_and_bro#1",
+      "file": "class+sis_and_bro#1/world+six_island_outcast_island.tuber_m_water.after.0.ogg",
+      "textHash": "879cc5c1",
+      "fileHash": "82a6a135",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 976289624
+    },
+    {
+      "key": "world:six_island_outcast_island.tuber_m_water.before.0",
+      "voice": "class:sis_and_bro#1",
+      "file": "class+sis_and_bro#1/world+six_island_outcast_island.tuber_m_water.before.0.ogg",
+      "textHash": "2af71d35",
+      "fileHash": "d9d77e60",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 2077706343
+    },
+    {
+      "key": "world:route_19.swimmer_f_water_4.after.0",
+      "voice": "class:sis_and_bro#2",
+      "file": "class+sis_and_bro#2/world+route_19.swimmer_f_water_4.after.0.ogg",
+      "textHash": "4e70b209",
+      "fileHash": "358d39e8",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1864020236
+    },
+    {
+      "key": "world:route_19.swimmer_f_water_4.before.0",
+      "voice": "class:sis_and_bro#2",
+      "file": "class+sis_and_bro#2/world+route_19.swimmer_f_water_4.before.0.ogg",
+      "textHash": "be3b4388",
+      "fileHash": "44c43229",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1112075899
+    },
+    {
+      "key": "world:route_19.tuber_m_water.after.0",
+      "voice": "class:sis_and_bro#2",
+      "file": "class+sis_and_bro#2/world+route_19.tuber_m_water.after.0.ogg",
+      "textHash": "1bea73d1",
+      "fileHash": "b3203f25",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1859975778
+    },
+    {
+      "key": "world:route_19.tuber_m_water.before.0",
+      "voice": "class:sis_and_bro#2",
+      "file": "class+sis_and_bro#2/world+route_19.tuber_m_water.before.0.ogg",
+      "textHash": "491da78c",
+      "fileHash": "363b893b",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1856282381
+    },
+    {
+      "key": "world:six_island_outcast_island.swimmer_f_water_2.after.0",
+      "voice": "class:sis_and_bro#2",
+      "file": "class+sis_and_bro#2/world+six_island_outcast_island.swimmer_f_water_2.after.0.ogg",
+      "textHash": "82e87184",
+      "fileHash": "f5e26cb1",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 411839004
+    },
+    {
+      "key": "world:six_island_outcast_island.swimmer_f_water_2.before.0",
+      "voice": "class:sis_and_bro#2",
+      "file": "class+sis_and_bro#2/world+six_island_outcast_island.swimmer_f_water_2.before.0.ogg",
+      "textHash": "688698b6",
+      "fileHash": "1c17a47e",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1896216587
+    },
+    {
+      "key": "world:route_21_north.swimmer_f_water.after.0",
+      "voice": "class:sis_and_bro#3",
+      "file": "class+sis_and_bro#3/world+route_21_north.swimmer_f_water.after.0.ogg",
+      "textHash": "034af5db",
+      "fileHash": "3de5a2b3",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1818720844
+    },
+    {
+      "key": "world:route_21_north.swimmer_f_water.before.0",
+      "voice": "class:sis_and_bro#3",
+      "file": "class+sis_and_bro#3/world+route_21_north.swimmer_f_water.before.0.ogg",
+      "textHash": "86fd23ee",
+      "fileHash": "ce372414",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1696182971
     },
     {
       "key": "world:route_216.skier_andrea.after.0",
@@ -15717,6 +18507,87 @@
       "seed": 350111021
     },
     {
+      "key": "world:route_19.swimmer_f_water_3.after.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+route_19.swimmer_f_water_3.after.0.ogg",
+      "textHash": "c4236b37",
+      "fileHash": "d7ef7b2a",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 147358949
+    },
+    {
+      "key": "world:route_19.swimmer_f_water_3.before.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+route_19.swimmer_f_water_3.before.0.ogg",
+      "textHash": "2ccfcf64",
+      "fileHash": "4ba9d525",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 734738924
+    },
+    {
+      "key": "world:route_20.swimmer_f_water.after.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+route_20.swimmer_f_water.after.0.ogg",
+      "textHash": "387978a4",
+      "fileHash": "cce91f53",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 735502003
+    },
+    {
+      "key": "world:route_20.swimmer_f_water.before.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+route_20.swimmer_f_water.before.0.ogg",
+      "textHash": "244911f9",
+      "fileHash": "ca0ac741",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 900027982
+    },
+    {
+      "key": "world:route_20.swimmer_f_water_2.after.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+route_20.swimmer_f_water_2.after.0.ogg",
+      "textHash": "84dd2c27",
+      "fileHash": "3f939a39",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 2125046118
+    },
+    {
+      "key": "world:route_20.swimmer_f_water_2.before.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+route_20.swimmer_f_water_2.before.0.ogg",
+      "textHash": "58c12f91",
+      "fileHash": "a7754965",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1597539617
+    },
+    {
+      "key": "world:route_20.swimmer_f_water_4.after.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+route_20.swimmer_f_water_4.after.0.ogg",
+      "textHash": "5ad33448",
+      "fileHash": "4f8d7820",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 138291404
+    },
+    {
+      "key": "world:route_20.swimmer_f_water_4.before.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+route_20.swimmer_f_water_4.before.0.ogg",
+      "textHash": "36aceb7a",
+      "fileHash": "25ad4e28",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 940467771
+    },
+    {
+      "key": "world:six_island_water_path.swimmer_f_water.before.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+six_island_water_path.swimmer_f_water.before.0.ogg",
+      "textHash": "d1981fda",
+      "fileHash": "61b04c77",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1556416406
+    },
+    {
       "key": "world:one_island_kindle_road.swimmer_f_water.after.0",
       "voice": "class:swimmer_f#2",
       "file": "class+swimmer_f#2/world+one_island_kindle_road.swimmer_f_water.after.0.ogg",
@@ -15951,6 +18822,15 @@
       "seed": 699276865
     },
     {
+      "key": "world:route_20.swimmer_m_water_3.after.0",
+      "voice": "class:swimmer_m#1",
+      "file": "class+swimmer_m#1/world+route_20.swimmer_m_water_3.after.0.ogg",
+      "textHash": "ab5cb688",
+      "fileHash": "5c81089f",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1084765463
+    },
+    {
       "key": "world:route_20.swimmer_m_water_3.before.0",
       "voice": "class:swimmer_m#1",
       "file": "class+swimmer_m#1/world+route_20.swimmer_m_water_3.before.0.ogg",
@@ -16158,6 +19038,15 @@
       "seed": 106606081
     },
     {
+      "key": "world:route_19.swimmer_m_water_3.after.0",
+      "voice": "class:swimmer_m#3",
+      "file": "class+swimmer_m#3/world+route_19.swimmer_m_water_3.after.0.ogg",
+      "textHash": "2b251ec7",
+      "fileHash": "d27a81c2",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 75954800
+    },
+    {
       "key": "world:route_19.swimmer_m_water_3.before.0",
       "voice": "class:swimmer_m#3",
       "file": "class+swimmer_m#3/world+route_19.swimmer_m_water_3.before.0.ogg",
@@ -16165,6 +19054,24 @@
       "fileHash": "fd341906",
       "engine": "Gemini gemini-2.5-pro-preview-tts",
       "seed": 1767272767
+    },
+    {
+      "key": "world:route_19.swimmer_m_water_5.after.0",
+      "voice": "class:swimmer_m#3",
+      "file": "class+swimmer_m#3/world+route_19.swimmer_m_water_5.after.0.ogg",
+      "textHash": "c8e35347",
+      "fileHash": "61539b23",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 2002232146
+    },
+    {
+      "key": "world:route_19.swimmer_m_water_5.before.0",
+      "voice": "class:swimmer_m#3",
+      "file": "class+swimmer_m#3/world+route_19.swimmer_m_water_5.before.0.ogg",
+      "textHash": "6d041abb",
+      "fileHash": "e331beb7",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1155585917
     },
     {
       "key": "world:kanto_victory_road_2f.man.after.0",
@@ -17175,6 +20082,24 @@
       "seed": 1474670614
     },
     {
+      "key": "world:three_island_bond_bridge.tuber_f.after.0",
+      "voice": "class:tuber#2",
+      "file": "class+tuber#2/world+three_island_bond_bridge.tuber_f.after.0.ogg",
+      "textHash": "f4bd5cd0",
+      "fileHash": "08af3f6d",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1029018587
+    },
+    {
+      "key": "world:three_island_bond_bridge.tuber_f.before.0",
+      "voice": "class:tuber#2",
+      "file": "class+tuber#2/world+three_island_bond_bridge.tuber_f.before.0.ogg",
+      "textHash": "0f3fb801",
+      "fileHash": "223138b8",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1777695830
+    },
+    {
       "key": "map:PastoriaGym.tuber_caitlyn.after.0",
       "voice": "class:tuber#3",
       "file": "class+tuber#3/map+PastoriaGym.tuber_caitlyn.after.0.ogg",
@@ -17688,6 +20613,24 @@
       "seed": 1920390379
     },
     {
+      "key": "world:route_16.man.after.0",
+      "voice": "class:young_couple#1",
+      "file": "class+young_couple#1/world+route_16.man.after.0.ogg",
+      "textHash": "7e10c071",
+      "fileHash": "dca9c8ce",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1211129623
+    },
+    {
+      "key": "world:route_16.man.before.0",
+      "voice": "class:young_couple#1",
+      "file": "class+young_couple#1/world+route_16.man.before.0.ogg",
+      "textHash": "14b57393",
+      "fileHash": "500de49d",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1871041522
+    },
+    {
       "key": "map:LostTower4F.young_couple_trainer_nat.after.0",
       "voice": "class:young_couple#2",
       "file": "class+young_couple#2/map+LostTower4F.young_couple_trainer_nat.after.0.ogg",
@@ -17724,6 +20667,42 @@
       "seed": 562157684
     },
     {
+      "key": "world:route_12.beauty.after.0",
+      "voice": "class:young_couple#3",
+      "file": "class+young_couple#3/world+route_12.beauty.after.0.ogg",
+      "textHash": "3c98d184",
+      "fileHash": "cd2ba349",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 2098576759
+    },
+    {
+      "key": "world:route_12.beauty.before.0",
+      "voice": "class:young_couple#3",
+      "file": "class+young_couple#3/world+route_12.beauty.before.0.ogg",
+      "textHash": "bb5723b9",
+      "fileHash": "5eb9fbfd",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1492541010
+    },
+    {
+      "key": "world:route_12.man.after.0",
+      "voice": "class:young_couple#3",
+      "file": "class+young_couple#3/world+route_12.man.after.0.ogg",
+      "textHash": "3c98d184",
+      "fileHash": "f1586259",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1780909851
+    },
+    {
+      "key": "world:route_12.man.before.0",
+      "voice": "class:young_couple#3",
+      "file": "class+young_couple#3/world+route_12.man.before.0.ogg",
+      "textHash": "bb5723b9",
+      "fileHash": "65d948f8",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 474393494
+    },
+    {
       "key": "world:route_209.young_couple_trainer_sue.after.0",
       "voice": "class:young_couple#3",
       "file": "class+young_couple#3/world+route_209.young_couple_trainer_sue.after.0.ogg",
@@ -17740,6 +20719,24 @@
       "fileHash": "66655f89",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 850649803
+    },
+    {
+      "key": "world:seven_island_sevault_canyon_entrance.man.after.0",
+      "voice": "class:young_couple#3",
+      "file": "class+young_couple#3/world+seven_island_sevault_canyon_entrance.man.after.0.ogg",
+      "textHash": "d70795de",
+      "fileHash": "c7a85f37",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 920278510
+    },
+    {
+      "key": "world:seven_island_sevault_canyon_entrance.man.before.0",
+      "voice": "class:young_couple#3",
+      "file": "class+young_couple#3/world+seven_island_sevault_canyon_entrance.man.before.0.ogg",
+      "textHash": "cda3d8de",
+      "fileHash": "455b43f7",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 568506601
     },
     {
       "key": "map:HearthomeGymRoom1.youngster_donny.after.0",
@@ -17796,6 +20793,60 @@
       "seed": 654309016
     },
     {
+      "key": "world:mt_moon_1f.youngster.after.0",
+      "voice": "class:youngster#1",
+      "file": "class+youngster#1/world+mt_moon_1f.youngster.after.0.ogg",
+      "textHash": "9218cc9f",
+      "fileHash": "a8b8b6f0",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 240613201
+    },
+    {
+      "key": "world:mt_moon_1f.youngster.before.0",
+      "voice": "class:youngster#1",
+      "file": "class+youngster#1/world+mt_moon_1f.youngster.before.0.ogg",
+      "textHash": "d9f45b83",
+      "fileHash": "d569fc51",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 677822600
+    },
+    {
+      "key": "world:pokemon_mansion_1f.youngster.after.0",
+      "voice": "class:youngster#1",
+      "file": "class+youngster#1/world+pokemon_mansion_1f.youngster.after.0.ogg",
+      "textHash": "9cfb7e97",
+      "fileHash": "9443b10c",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1317041189
+    },
+    {
+      "key": "world:pokemon_mansion_1f.youngster.before.0",
+      "voice": "class:youngster#1",
+      "file": "class+youngster#1/world+pokemon_mansion_1f.youngster.before.0.ogg",
+      "textHash": "395dc583",
+      "fileHash": "c48516a7",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1729632300
+    },
+    {
+      "key": "world:route_11.youngster_4.after.0",
+      "voice": "class:youngster#1",
+      "file": "class+youngster#1/world+route_11.youngster_4.after.0.ogg",
+      "textHash": "30ce1720",
+      "fileHash": "320ec469",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 464152693
+    },
+    {
+      "key": "world:route_11.youngster_4.before.0",
+      "voice": "class:youngster#1",
+      "file": "class+youngster#1/world+route_11.youngster_4.before.0.ogg",
+      "textHash": "2057a7b1",
+      "fileHash": "369e1864",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1450252860
+    },
+    {
       "key": "world:route_207.youngster_austin.after.0",
       "voice": "class:youngster#1",
       "file": "class+youngster#1/world+route_207.youngster_austin.after.0.ogg",
@@ -17812,6 +20863,78 @@
       "fileHash": "023280df",
       "engine": "Gemini gemini-3.8-flash-lite-tts",
       "seed": 1302365477
+    },
+    {
+      "key": "world:route_25.youngster.after.0",
+      "voice": "class:youngster#1",
+      "file": "class+youngster#1/world+route_25.youngster.after.0.ogg",
+      "textHash": "27662be2",
+      "fileHash": "ab3a2fe2",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1286840193
+    },
+    {
+      "key": "world:route_25.youngster.before.0",
+      "voice": "class:youngster#1",
+      "file": "class+youngster#1/world+route_25.youngster.before.0.ogg",
+      "textHash": "7c0540d4",
+      "fileHash": "764ce75e",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1157036152
+    },
+    {
+      "key": "world:route_25.youngster_3.after.0",
+      "voice": "class:youngster#1",
+      "file": "class+youngster#1/world+route_25.youngster_3.after.0.ogg",
+      "textHash": "202615f5",
+      "fileHash": "2c10eb28",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 383530283
+    },
+    {
+      "key": "world:route_25.youngster_3.before.0",
+      "voice": "class:youngster#1",
+      "file": "class+youngster#1/world+route_25.youngster_3.before.0.ogg",
+      "textHash": "f27497e7",
+      "fileHash": "922b59bc",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 172272806
+    },
+    {
+      "key": "world:route_3.youngster_2.after.0",
+      "voice": "class:youngster#1",
+      "file": "class+youngster#1/world+route_3.youngster_2.after.0.ogg",
+      "textHash": "c5b1e409",
+      "fileHash": "b27439f4",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 130409782
+    },
+    {
+      "key": "world:route_3.youngster_2.before.0",
+      "voice": "class:youngster#1",
+      "file": "class+youngster#1/world+route_3.youngster_2.before.0.ogg",
+      "textHash": "f8ce9909",
+      "fileHash": "f7cd8431",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 990494513
+    },
+    {
+      "key": "world:six_island_pattern_bush.youngster.after.0",
+      "voice": "class:youngster#1",
+      "file": "class+youngster#1/world+six_island_pattern_bush.youngster.after.0.ogg",
+      "textHash": "d9843f20",
+      "fileHash": "564ff479",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 588779120
+    },
+    {
+      "key": "world:six_island_pattern_bush.youngster.before.0",
+      "voice": "class:youngster#1",
+      "file": "class+youngster#1/world+six_island_pattern_bush.youngster.before.0.ogg",
+      "textHash": "22a0ceb1",
+      "fileHash": "64fa9203",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 129559871
     },
     {
       "key": "world:five_island_resort_gorgeous.youngster.after.0",
@@ -17958,6 +21081,24 @@
       "seed": 483750747
     },
     {
+      "key": "world:route_11.youngster_2.after.0",
+      "voice": "class:youngster#3",
+      "file": "class+youngster#3/world+route_11.youngster_2.after.0.ogg",
+      "textHash": "f9b21e44",
+      "fileHash": "15241a19",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 242622043
+    },
+    {
+      "key": "world:route_11.youngster_2.before.0",
+      "voice": "class:youngster#3",
+      "file": "class+youngster#3/world+route_11.youngster_2.before.0.ogg",
+      "textHash": "e2eb884c",
+      "fileHash": "65d5c24b",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 539984854
+    },
+    {
       "key": "world:route_203.youngster_dallas.after.0",
       "voice": "class:youngster#3",
       "file": "class+youngster#3/world+route_203.youngster_dallas.after.0.ogg",
@@ -18010,6 +21151,60 @@
       "fileHash": "6f5be023",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
       "seed": 742312586
+    },
+    {
+      "key": "world:route_24.youngster.after.0",
+      "voice": "class:youngster#3",
+      "file": "class+youngster#3/world+route_24.youngster.after.0.ogg",
+      "textHash": "feffe41d",
+      "fileHash": "99469cd1",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1444697710
+    },
+    {
+      "key": "world:route_24.youngster.before.0",
+      "voice": "class:youngster#3",
+      "file": "class+youngster#3/world+route_24.youngster.before.0.ogg",
+      "textHash": "2b917cc0",
+      "fileHash": "581c1698",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1456046697
+    },
+    {
+      "key": "world:route_25.youngster_2.after.0",
+      "voice": "class:youngster#3",
+      "file": "class+youngster#3/world+route_25.youngster_2.after.0.ogg",
+      "textHash": "3f0698c8",
+      "fileHash": "f6b0b74b",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1422323564
+    },
+    {
+      "key": "world:route_25.youngster_2.before.0",
+      "voice": "class:youngster#3",
+      "file": "class+youngster#3/world+route_25.youngster_2.before.0.ogg",
+      "textHash": "7d035cd3",
+      "fileHash": "0fbe9dca",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1340716123
+    },
+    {
+      "key": "world:ss_anne_1f_room_2.youngster.after.0",
+      "voice": "class:youngster#3",
+      "file": "class+youngster#3/world+ss_anne_1f_room_2.youngster.after.0.ogg",
+      "textHash": "bad0257c",
+      "fileHash": "c05fbc6d",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 51012200
+    },
+    {
+      "key": "world:ss_anne_1f_room_2.youngster.before.0",
+      "voice": "class:youngster#3",
+      "file": "class+youngster#3/world+ss_anne_1f_room_2.youngster.before.0.ogg",
+      "textHash": "de709e83",
+      "fileHash": "aaff3559",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1412476535
     },
     {
       "key": "world:wayward_cave_1f.youngster_wayne.after.0",
@@ -25914,6 +29109,15 @@
       "seed": 1538830704
     },
     {
+      "key": "script:circhester.HerosBath#5.0",
+      "voice": "hop",
+      "file": "hop/script+circhester.HerosBath#5.0.ogg",
+      "textHash": "d43d4e98",
+      "fileHash": "6f3e0124",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 923717902
+    },
+    {
       "key": "script:circhester.HerosBath#6.0",
       "voice": "hop",
       "file": "hop/script+circhester.HerosBath#6.0.ogg",
@@ -28254,6 +31458,42 @@
       "seed": 1818331127
     },
     {
+      "key": "world:one_island_pokemon_center_1f.little_boy.dialog.0",
+      "voice": "little_boy",
+      "file": "little_boy/world+one_island_pokemon_center_1f.little_boy.dialog.0.ogg",
+      "textHash": "51185b80",
+      "fileHash": "3b384d7f",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 2112781371
+    },
+    {
+      "key": "world:three_island.little_boy.dialog.0",
+      "voice": "little_boy",
+      "file": "little_boy/world+three_island.little_boy.dialog.0.ogg",
+      "textHash": "2fde4f5d",
+      "fileHash": "dd747b15",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 696392795
+    },
+    {
+      "key": "world:three_island_house_4.little_boy.dialog.0",
+      "voice": "little_boy",
+      "file": "little_boy/world+three_island_house_4.little_boy.dialog.0.ogg",
+      "textHash": "bda013a1",
+      "fileHash": "d4d9a447",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1281422699
+    },
+    {
+      "key": "world:two_island.little_boy.dialog.0",
+      "voice": "little_boy",
+      "file": "little_boy/world+two_island.little_boy.dialog.0.ogg",
+      "textHash": "e46529d6",
+      "fileHash": "e379320e",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 414695213
+    },
+    {
       "key": "world:route_204_north.twin_liz.after.0",
       "voice": "liz",
       "file": "liz/world+route_204_north.twin_liz.after.0.ogg",
@@ -30153,6 +33393,15 @@
       "seed": 757693562
     },
     {
+      "key": "world:route_25.beauty.dialog.0",
+      "voice": "look:beauty#2",
+      "file": "look+beauty#2/world+route_25.beauty.dialog.0.ogg",
+      "textHash": "f21adf82",
+      "fileHash": "dabd754b",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 542008355
+    },
+    {
       "key": "script:three_island.Biker#1.0",
       "voice": "look:biker#1",
       "file": "look+biker#1/script+three_island.Biker#1.0.ogg",
@@ -31060,6 +34309,33 @@
       "fileHash": "9e90a30c",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
       "seed": 977488057
+    },
+    {
+      "key": "world:pokemon_tower_5f.channeler_5.dialog.0",
+      "voice": "look:channeler#1",
+      "file": "look+channeler#1/world+pokemon_tower_5f.channeler_5.dialog.0.ogg",
+      "textHash": "69fa74d5",
+      "fileHash": "42684ccb",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 136167655
+    },
+    {
+      "key": "world:pokemon_tower_1f.channeler.dialog.0",
+      "voice": "look:channeler#3",
+      "file": "look+channeler#3/world+pokemon_tower_1f.channeler.dialog.0.ogg",
+      "textHash": "b1d8bf25",
+      "fileHash": "b416dd06",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1168773567
+    },
+    {
+      "key": "world:pokemon_tower_2f.channeler.dialog.0",
+      "voice": "look:channeler#3",
+      "file": "look+channeler#3/world+pokemon_tower_2f.channeler.dialog.0.ogg",
+      "textHash": "f1eb0d7f",
+      "fileHash": "b1943a21",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1826448818
     },
     {
       "key": "map:FightAreaPokeMart.cashier_f.dialog.0",
@@ -35697,6 +38973,60 @@
       "seed": 1883661379
     },
     {
+      "key": "world:safari_zone_west_rest_house.man.dialog.0",
+      "voice": "look:gentleman#1",
+      "file": "look+gentleman#1/world+safari_zone_west_rest_house.man.dialog.0.ogg",
+      "textHash": "4d33139f",
+      "fileHash": "6c25bcfa",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1818636559
+    },
+    {
+      "key": "world:saffron_city.man.dialog.0",
+      "voice": "look:gentleman#1",
+      "file": "look+gentleman#1/world+saffron_city.man.dialog.0.ogg",
+      "textHash": "55b78cc6",
+      "fileHash": "f0b4e897",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1646755951
+    },
+    {
+      "key": "world:saffron_city_copycats_house_1f.balding_man.dialog.0",
+      "voice": "look:gentleman#1",
+      "file": "look+gentleman#1/world+saffron_city_copycats_house_1f.balding_man.dialog.0.ogg",
+      "textHash": "a11859d8",
+      "fileHash": "00eebf58",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 746312999
+    },
+    {
+      "key": "world:silph_co_5f.worker_m.dialog.0",
+      "voice": "look:gentleman#1",
+      "file": "look+gentleman#1/world+silph_co_5f.worker_m.dialog.0.ogg",
+      "textHash": "99381677",
+      "fileHash": "b83e75d7",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1392514611
+    },
+    {
+      "key": "world:silph_co_6f.worker_m_2.dialog.0",
+      "voice": "look:gentleman#1",
+      "file": "look+gentleman#1/world+silph_co_6f.worker_m_2.dialog.0.ogg",
+      "textHash": "1b399ee1",
+      "fileHash": "bf4dca9d",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 600961783
+    },
+    {
+      "key": "world:six_island_pokemon_center_1f.old_man_2.dialog.0",
+      "voice": "look:gentleman#1",
+      "file": "look+gentleman#1/world+six_island_pokemon_center_1f.old_man_2.dialog.0.ogg",
+      "textHash": "877937fa",
+      "fileHash": "bbdc7694",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 563456519
+    },
+    {
       "key": "world:snowpoint_city.sailor.dialog.0",
       "voice": "look:gentleman#1",
       "file": "look+gentleman#1/world+snowpoint_city.sailor.dialog.0.ogg",
@@ -35715,6 +39045,24 @@
       "seed": 1724028140
     },
     {
+      "key": "world:ss_anne_2f_room_3.gentleman.dialog.0",
+      "voice": "look:gentleman#1",
+      "file": "look+gentleman#1/world+ss_anne_2f_room_3.gentleman.dialog.0.ogg",
+      "textHash": "21e420b0",
+      "fileHash": "863d37b2",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 510854031
+    },
+    {
+      "key": "world:ss_anne_deck.balding_man.dialog.0",
+      "voice": "look:gentleman#1",
+      "file": "look+gentleman#1/world+ss_anne_deck.balding_man.dialog.0.ogg",
+      "textHash": "94a2881f",
+      "fileHash": "d7dc3916",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 785744347
+    },
+    {
       "key": "world:sunyshore_city.sailor_2.dialog.0",
       "voice": "look:gentleman#1",
       "file": "look+gentleman#1/world+sunyshore_city.sailor_2.dialog.0.ogg",
@@ -35731,6 +39079,24 @@
       "fileHash": "7a41395b",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
       "seed": 1581556268
+    },
+    {
+      "key": "world:viridian_city.viridian_old_man.dialog.0",
+      "voice": "look:gentleman#1",
+      "file": "look+gentleman#1/world+viridian_city.viridian_old_man.dialog.0.ogg",
+      "textHash": "919d3494",
+      "fileHash": "a45f9c5c",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1605998519
+    },
+    {
+      "key": "world:viridian_city.viridian_old_man.dialog.1",
+      "voice": "look:gentleman#1",
+      "file": "look+gentleman#1/world+viridian_city.viridian_old_man.dialog.1.ogg",
+      "textHash": "f01ca4ed",
+      "fileHash": "22f6b3b2",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1090451072
     },
     {
       "key": "map:BattleDome.announcer.dialog.0",
@@ -55254,6 +58620,15 @@
       "seed": 112951765
     },
     {
+      "key": "script:common.NextHint#1.0~objective=kantoSilph",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=kantoSilph.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "ec670348",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 120997977
+    },
+    {
       "key": "script:common.NextHint#1.0~objective=kantoStarter",
       "voice": "look:nurse#2",
       "file": "look+nurse#2/script+common.NextHint#1.0~objective=kantoStarter.ogg",
@@ -56541,6 +59916,15 @@
       "seed": 1232014577
     },
     {
+      "key": "world:six_island_mart.picnicker.dialog.0",
+      "voice": "look:picnicker#3",
+      "file": "look+picnicker#3/world+six_island_mart.picnicker.dialog.0.ogg",
+      "textHash": "ad8d989d",
+      "fileHash": "55a77d5a",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 332179311
+    },
+    {
       "key": "script:VistaLighthouse.SkyBattle#0.0",
       "voice": "look:pilot#1",
       "file": "look+pilot#1/script+VistaLighthouse.SkyBattle#0.0.ogg",
@@ -56638,6 +60022,15 @@
       "fileHash": "36a115f0",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 1803903615
+    },
+    {
+      "key": "world:two_island.poke_maniac.dialog.0",
+      "voice": "look:poke_maniac#2",
+      "file": "look+poke_maniac#2/world+two_island.poke_maniac.dialog.0.ogg",
+      "textHash": "bfefcd36",
+      "fileHash": "1227e8a0",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1948608071
     },
     {
       "key": "script:common.Rumour#0.0",
@@ -57826,6 +61219,51 @@
       "fileHash": "aa602d2c",
       "engine": "Gemini gemini-2.5-pro-preview-tts",
       "seed": 688123423
+    },
+    {
+      "key": "world:route_11_east_entrance_1f.policeman.dialog.0",
+      "voice": "look:policeman#1",
+      "file": "look+policeman#1/world+route_11_east_entrance_1f.policeman.dialog.0.ogg",
+      "textHash": "ed43e800",
+      "fileHash": "77d6c39b",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1257330051
+    },
+    {
+      "key": "world:route_11_east_entrance_1f.policeman_2.dialog.0",
+      "voice": "look:policeman#1",
+      "file": "look+policeman#1/world+route_11_east_entrance_1f.policeman_2.dialog.0.ogg",
+      "textHash": "d5a677ba",
+      "fileHash": "0aef9557",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1665469224
+    },
+    {
+      "key": "world:route_12_north_entrance_1f.policeman.dialog.0",
+      "voice": "look:policeman#1",
+      "file": "look+policeman#1/world+route_12_north_entrance_1f.policeman.dialog.0.ogg",
+      "textHash": "ebfaedee",
+      "fileHash": "7eb805f1",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1407402994
+    },
+    {
+      "key": "world:route_16_north_entrance_1f.policeman.dialog.0",
+      "voice": "look:policeman#1",
+      "file": "look+policeman#1/world+route_16_north_entrance_1f.policeman.dialog.0.ogg",
+      "textHash": "321f9150",
+      "fileHash": "423e4efe",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1342161542
+    },
+    {
+      "key": "world:route_18_east_entrance_1f.policeman.dialog.0",
+      "voice": "look:policeman#1",
+      "file": "look+policeman#1/world+route_18_east_entrance_1f.policeman.dialog.0.ogg",
+      "textHash": "5cb830e0",
+      "fileHash": "03b434a4",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1593126604
     },
     {
       "key": "script:route_22_north_entrance.Shown#0.0",
@@ -59302,6 +62740,24 @@
       "fileHash": "4ac0ed41",
       "engine": "Gemini gemini-3.8-flash-lite-tts",
       "seed": 810656812
+    },
+    {
+      "key": "world:saffron_city.rocket_m_5.dialog.0",
+      "voice": "look:rocket#2",
+      "file": "look+rocket#2/world+saffron_city.rocket_m_5.dialog.0.ogg",
+      "textHash": "aa354cde",
+      "fileHash": "3a2d4f4d",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 898868627
+    },
+    {
+      "key": "world:saffron_city.rocket_m_6.dialog.0",
+      "voice": "look:rocket#2",
+      "file": "look+rocket#2/world+saffron_city.rocket_m_6.dialog.0.ogg",
+      "textHash": "8feb2585",
+      "fileHash": "c3062256",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1773585472
     },
     {
       "key": "script:mt_ember_exterior.BothBeaten#0.0",
@@ -69940,6 +73396,42 @@
       "fileHash": "e6273e81",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 950994205
+    },
+    {
+      "key": "world:pallet_town.pallet_fat_man.dialog.0",
+      "voice": "neighbour",
+      "file": "neighbour/world+pallet_town.pallet_fat_man.dialog.0.ogg",
+      "textHash": "c3ef75db",
+      "fileHash": "a5a49acc",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1193216618
+    },
+    {
+      "key": "world:pallet_town.pallet_fat_man.dialog.1",
+      "voice": "neighbour",
+      "file": "neighbour/world+pallet_town.pallet_fat_man.dialog.1.ogg",
+      "textHash": "5b3a5aba",
+      "fileHash": "45c2e140",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1282989753
+    },
+    {
+      "key": "world:pallet_town.pallet_sign_lady.dialog.0",
+      "voice": "neighbour",
+      "file": "neighbour/world+pallet_town.pallet_sign_lady.dialog.0.ogg",
+      "textHash": "4d72e3be",
+      "fileHash": "030a861d",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1482381936
+    },
+    {
+      "key": "world:pallet_town.pallet_sign_lady.dialog.1",
+      "voice": "neighbour",
+      "file": "neighbour/world+pallet_town.pallet_sign_lady.dialog.1.ogg",
+      "textHash": "59a5f1e7",
+      "fileHash": "5ecbd687",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 237862951
     },
     {
       "key": "world:twinleaf_town.pokemon_breeder_f.dialog.0",
