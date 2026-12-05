@@ -112,6 +112,56 @@ public class OnlineProtocolTests
     }
 
     [Fact]
+    public void AFormOfABattleAloneAndAnItemNothingHoldsAreRefused()
+    {
+        // docs/bug-hunt-2026-12-05.md, 2.11: any form the species has and any item the data has went through. A Mega
+        // is taken in a battle and given back after it, so no save holds one; and nothing puts a key item, an HM or a
+        // mask in a hand
+        var mega = Tradeable.Make("Charizard", 50, 21);
+        mega.Form = "Charizard-Mega-X";
+        Assert.Contains(PokemonCheck.Faults(mega), f => f.Contains("only in a battle"));
+        var holder = Tradeable.Make("Bidoof", 20, 22);
+        foreach (string never in new[] { "Bicycle", "HM01", "Bear Mask" })
+        {
+            holder.HeldItem = never;
+            Assert.Contains(PokemonCheck.Faults(holder), f => f == $"{never} can't be held");
+        }
+
+        // A TM is another matter. The bag gives none to hold, but Pickup puts its find straight into the hand, and
+        // three of its rare finds are TMs: a Pokémon that picked one up is traded and battled with as it is
+        Assert.Contains("TM44", BattleCore.PickupRare);
+        Assert.All(BattleCore.PickupCommon.Concat(BattleCore.PickupRare).Append("Honey"), found =>
+        {
+            Assert.True(PokemonCheck.MayBeHeld(ItemDatabase.Get(found)!), $"Pickup finds {found}, which the check refuses");
+            holder.HeldItem = found;
+            Assert.DoesNotContain(PokemonCheck.Faults(holder), f => f.Contains("can't be held"));
+        });
+        // Nor is anything refused that the bag itself gives to hold, or that a wild Pokémon carries
+        Assert.All(ItemDatabase.GetAll().Where(PokemonPlatinumEngine.UI.BagScreen.CanGive), item =>
+            Assert.True(PokemonCheck.MayBeHeld(item), $"the bag gives {item.Name} to hold, which the check refuses"));
+        var carried = PokemonDatabase.Everyone().SelectMany(s => new[] { s.WildItems?.Common, s.WildItems?.Rare }).OfType<string>().Distinct().ToList();
+        Assert.NotEmpty(carried);
+        Assert.All(carried, name => Assert.True(PokemonCheck.MayBeHeld(ItemDatabase.Get(name)!), $"a wild Pokémon carries {name}, which the check refuses"));
+        // Nor what a Pokémon brought over from a GBA game held there: Pal Park turns away a key item and an HM
+        // (BoxMonGBAHasInvalidItem) and takes every TM in hand
+        var broughtOver = Enumerable.Range(1, 600).Where(id => !MigrationDatabase.IsInvalidGbaItem(id))
+            .Select(MigrationDatabase.ItemFromGba).OfType<string>().Distinct().ToList();
+        Assert.Contains("TM01", broughtOver);
+        Assert.All(broughtOver, name => Assert.True(ItemDatabase.Get(name) is not { } item || PokemonCheck.MayBeHeld(item),
+            $"Pal Park takes a Pokémon holding {name}, which the check refuses"));
+        // What is refused is exactly the key items, the HMs and the masks
+        Assert.All(ItemDatabase.GetAll(), item => Assert.Equal(
+            item.Pocket is ItemPocket.KeyItems or ItemPocket.Masks || MoveTeaching.IsHm(item), !PokemonCheck.MayBeHeld(item)));
+
+        // A form kept outside battle and a berry in hand are as they may be
+        var giratina = Tradeable.Make("Giratina", 50, 23);
+        var before = PokemonCheck.Faults(giratina);
+        giratina.Form = "Giratina-Origin";
+        giratina.HeldItem = "Oran Berry";
+        Assert.DoesNotContain(PokemonCheck.Faults(giratina).Except(before), f => f.Contains("only in a battle") || f.Contains("can't be held"));
+    }
+
+    [Fact]
     public void ABattleTeamNeedsNoIds()
     {
         var p = Tradeable.Make("Bidoof", 20, 11);

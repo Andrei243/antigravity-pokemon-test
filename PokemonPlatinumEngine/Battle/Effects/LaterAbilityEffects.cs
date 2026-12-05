@@ -326,13 +326,18 @@ internal sealed class InnardsOut : BattleEffect
     }
 }
 
-/// <summary>Toxic Debris: a physical hit scatters a layer of Toxic Spikes round the attacker's side.</summary>
+/// <summary>
+/// Toxic Debris: a physical hit scatters a layer of Toxic Spikes round the attacker's side, and round the foes' when it
+/// was the holder's own partner that hit it (Showdown's <c>source.isAlly(target) ? source.side.foe : source.side</c>).
+/// </summary>
 internal sealed class ToxicDebris : BattleEffect
 {
     public override void AfterHit(IBattleContext ctx, Battler self, Battler attacker, Move move, int damage, bool critical)
     {
-        if (move.Category != MoveCategory.Physical || attacker == self || attacker.Side == self.Side || ctx is not BattleCore core) return;
-        core.ScatterToxicSpikes(self, attacker.Side);
+        if (move.Category != MoveCategory.Physical || attacker == self || ctx is not BattleCore core) return;
+        bool partner = !core.AreFoes(attacker, self);
+        var across = self.Side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player;
+        core.ScatterToxicSpikes(self, partner ? across : attacker.Side);
     }
 }
 

@@ -719,6 +719,12 @@ public class BagScreen
 
         if (giving)
         {
+            // An Egg holds nothing: it is turned down and the choice stays open for another
+            if (target.IsEgg)
+            {
+                onNotification(Text.Of("party.eggCantBeChosen"));
+                return;
+            }
             GiveToHold(item, inventory, target, onNotification);
         }
         else if (NoRevives && Nuzlocke.Revives(item))

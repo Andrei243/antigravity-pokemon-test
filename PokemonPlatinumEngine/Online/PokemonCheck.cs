@@ -17,13 +17,24 @@ namespace PokemonPlatinumEngine.Online;
 /// EXP inside that level for its growth rate (not for an Egg); IVs of 0 to 31, effort of at most 252 a stat and 510
 /// in all; a gender the species can be, an ability it can have and a nature that is one; one to four moves, each of the
 /// data, none twice, each one the species (or a forebear) can know by <see cref="Legality"/> or by either rules'
-/// level-up list, PP Ups of 0 to 3 and PP no more than the move holds under either rules; a held item of the data; a
-/// friendship of 0 to 255; HP no more than its stats give. Stats are never sent: they are worked out again.
+/// level-up list, PP Ups of 0 to 3 and PP no more than the move holds under either rules; a held item of the data
+/// that a hand can come to hold (<see cref="MayBeHeld"/>); a friendship of 0 to 255; HP no more than its stats give.
+/// Stats are never sent: they are worked out again.
 /// </para>
 /// </summary>
 public static class PokemonCheck
 {
     public const int MostEffortPerStat = 252, MostEffort = 510, MostIv = 31, MostFriendship = 255;
+
+    /// <summary>
+    /// Whether an item can be in a Pokémon's hand at all: anything but a key item, an HM or a mask (a mask is worn,
+    /// never held). This is wider than what the bag gives to hold (<c>BagScreen.CanGive</c>, which hands over no
+    /// machine): Pickup puts its find straight into the hand and three of its rare finds are TMs
+    /// (<c>BattleCore.PickupRare</c>), and a Pokémon brought over from an older game keeps the TM it held there
+    /// (the original's <c>BoxMonGBAHasInvalidItem</c> turns away the GBA's key items and HMs, never a TM). A test holds that
+    /// everything the bag gives, Pickup finds, a wild Pokémon carries and Pal Park takes in hand passes.
+    /// </summary>
+    public static bool MayBeHeld(ItemData item) => item.Pocket is not (ItemPocket.KeyItems or ItemPocket.Masks) && !MoveTeaching.IsHm(item);
 
     /// <summary>
     /// What can't be of the Pokémon; empty when it can be. A trade needs its id (<paramref name="needsId"/>); a team
@@ -40,7 +51,14 @@ public static class PokemonCheck
             return faults;
         }
         if (saved.DexNumber != 0 && saved.DexNumber != species.DexNumber) faults.Add($"{saved.SpeciesName} is not number {saved.DexNumber}");
-        if (saved.Form != null && species.Form(saved.Form) == null) faults.Add($"{saved.SpeciesName} has no form {saved.Form}");
+        if (saved.Form != null)
+        {
+            var form = species.Form(saved.Form);
+            if (form == null) faults.Add($"{saved.SpeciesName} has no form {saved.Form}");
+            // A form taken in a battle is given back as the battle ends: no save holds a Pokémon in one
+            else if (form.Kind is FormKind.Battle or FormKind.Mega or FormKind.Primal or FormKind.Gigantamax or FormKind.MegaDynamax)
+                faults.Add($"{saved.Form} is a form taken only in a battle");
+        }
 
         if (saved.Level < 1 || saved.Level > Ruleset.HighestLevel) faults.Add($"level {saved.Level} is out of 1 to {Ruleset.HighestLevel}");
         else if (!saved.IsEgg)
@@ -58,7 +76,13 @@ public static class PokemonCheck
         if (!Enum.IsDefined(saved.Nature)) faults.Add("its nature is none");
         if (saved.MintNature is { } mint && !Enum.IsDefined(mint)) faults.Add("its mint's nature is none");
         if (saved.Friendship is { } f && (f < 0 || f > MostFriendship)) faults.Add($"friendship {f} is out of 0 to {MostFriendship}");
-        if (saved.HeldItem != null && ItemDatabase.Get(saved.HeldItem) == null) faults.Add($"no item is called {saved.HeldItem}");
+        if (saved.HeldItem != null)
+        {
+            var held = ItemDatabase.Get(saved.HeldItem);
+            if (held == null) faults.Add($"no item is called {saved.HeldItem}");
+            // No key item, HM or mask; a TM may be in a hand (Pickup's find, or one held in an older game)
+            else if (!MayBeHeld(held)) faults.Add($"{saved.HeldItem} can't be held");
+        }
 
         Pokemon made;
         try

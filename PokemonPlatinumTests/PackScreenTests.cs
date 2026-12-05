@@ -85,6 +85,23 @@ public class PackScreenTests
     }
 
     [Fact]
+    public void AChoiceMadeForAPackThatIsNotFoundNowIsKept()
+    {
+        // docs/bug-hunt-2026-12-05.md, 2.11: a pack turned off whose folder is away for a start (a drive not plugged in)
+        // was forgotten as the screen wrote the options, and loaded, turned on, the day it was back
+        var screen = new PacksScreen();
+        screen.Open(Found(), new[] { new PackChoice { Name = "gamma", Enabled = false }, new PackChoice { Name = "beta" }, new PackChoice { Name = "alpha" } }, Array.Empty<DataLayer>());
+        Assert.Equal(new[] { "beta", "alpha" }, screen.Rows.Select(r => r.Pack.Name));
+
+        var settings = new GameSettings();
+        screen.WriteTo(settings);
+
+        Assert.Equal(new[] { "beta", "alpha", "gamma" }, settings.Packs!.Select(c => c.Name));
+        Assert.False(settings.Packs!.Single(c => c.Name == "gamma").Enabled);
+        Assert.Equal(new[] { "alpha", "beta" }, screen.WillLoad);
+    }
+
+    [Fact]
     public void APackIsTurnedOnAndOffAndMovedInTheOrder()
     {
         var screen = new PacksScreen();

@@ -32,11 +32,24 @@ public static class SlotMoves
         save.Boxes == null ? Enumerable.Empty<(int, SavedBoxedPokemon)>()
             : save.Boxes.Boxes.SelectMany((box, i) => box.Pokemon.Select(p => (i, p)));
 
-    /// <summary>The ids of every Pokémon a save has, wherever it keeps them: the team, the boxes, the park, the Day Care.</summary>
+    /// <summary>
+    /// The ids of every Pokémon a save has, wherever it keeps them: the team, the boxes, the park, the Day Care, and
+    /// whoever is away from all of those and still the save's own (on a Poké Job, set aside for the Bug-Catching Contest
+    /// or caught in it, riding in the Stroll Counter or met on its way, fused into another).
+    /// </summary>
     public static HashSet<Guid> Held(SaveData save)
     {
         var ids = new HashSet<Guid>();
-        void Add(SavedPokemonData? p) { if (p?.Id is { } id) ids.Add(id); }
+        void Add(SavedPokemonData? p)
+        {
+            for (; p != null; p = p.FusedWith)
+                if (p.Id is { } id) ids.Add(id);
+        }
+        foreach (var job in save.Jobs ?? new()) Add(job.Pokemon);
+        foreach (var p in save.BugContest?.Team ?? new()) Add(p);
+        Add(save.BugContest?.Caught);
+        Add(save.Stroll?.Pokemon);
+        foreach (var p in save.Stroll?.Caught ?? new()) Add(p);
         foreach (var p in save.Party) Add(p);
         foreach (var (_, place) in Boxed(save)) Add(place.Pokemon);
         foreach (var p in save.Pastimes?.Waiting ?? new()) Add(p);

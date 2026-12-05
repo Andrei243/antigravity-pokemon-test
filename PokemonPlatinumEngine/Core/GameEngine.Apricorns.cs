@@ -34,10 +34,13 @@ public partial class GameEngine
         ShowApricornTrees(flow.Map, flow.Apricorns, day);
     }
 
-    /// <summary>Tells every Apricorn tree of a map whether it has its fruit on, on a day.</summary>
+    /// <summary>
+    /// Tells every Apricorn tree of a map whether it has its fruit on, on a day: those a flag keeps off the map for now
+    /// too (<see cref="Map.Everyone"/>), or one that comes back shows the fruit it had when it went.
+    /// </summary>
     internal static void ShowApricornTrees(Map map, ApricornBox box, int day)
     {
-        foreach (var npc in map.NPCs)
+        foreach (var npc in map.Everyone)
             if (npc.IsApricornTree)
                 npc.ApricornInFruit = box.InFruit(ApricornBox.TreeKey(npc.ScriptFile ?? "", npc.Key ?? ""), day);
     }

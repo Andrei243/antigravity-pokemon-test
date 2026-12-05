@@ -444,4 +444,71 @@ public class SlotMigrationTests : IDisposable
             SavePaths.Current = before;
         }
     }
+
+    // ------------------------------------------------------------------ the bug hunt of 2026-12-05, 1.9's leads
+
+    [Fact]
+    public void WhatASaveHoldsCountsThePokemonAwayFromItsTeamAndBoxes()
+    {
+        // A Pokémon away on a Poké Job, set aside for the Bug-Catching Contest (or caught in it), riding in the Stroll
+        // Counter (or met on its way) and one fused into another are the save's own all the same: an id held there must
+        // never arrive a second time (docs/bug-hunt-2026-12-05.md, 1.9)
+        static SavedPokemonData One() => SavedPokemonData.FromPokemon(Mon(1));
+        var (job, aside, caught, rider, met, fused) = (One(), One(), One(), One(), One(), One());
+        var carrier = One();
+        carrier.FusedWith = fused;
+        var save = SaveWith("Lucas", 0);
+        save.Party.Add(carrier);
+        save.Jobs = new() { new Job { Pokemon = job } };
+        save.BugContest = new BugContestSave { Team = { null, aside }, Caught = caught };
+        save.Stroll = new StrollSave { Pokemon = rider, Caught = { met } };
+
+        var held = SlotMoves.Held(save);
+
+        Assert.Contains(job.Id!.Value, held);
+        Assert.Contains(aside.Id!.Value, held);
+        Assert.Contains(caught.Id!.Value, held);
+        Assert.Contains(rider.Id!.Value, held);
+        Assert.Contains(met.Id!.Value, held);
+        Assert.Contains(fused.Id!.Value, held);
+        // and so the move of one of them into this save is refused
+        Assert.Equal(HomeRefusal.AlreadyThere, HomeMoves.WhyNotArrive(save, job));
+    }
+
+    [Fact]
+    public void ATeamTakesNoMoreThanSixWhateverARunsFileSays()
+    {
+        // A run's party limit is clamped as the game clamps it when it loads the save (RunRules.ClampLimit): a file
+        // that says nine has room for six
+        var save = SaveWith("Lucas", 0);
+        save.Boxes = null;
+        for (int i = 0; i < Party.MaxSize; i++) save.Party.Add(SavedPokemonData.FromPokemon(Mon(1 + i)));
+        save.Run = RunRules.Normal with { PartyLimit = 9 };
+
+        Assert.Equal(HomeRefusal.NoRoom, HomeMoves.WhyNotArrive(save, SavedPokemonData.FromPokemon(Mon(25))));
+    }
+
+    [Fact]
+    public void AFileThatCouldNotBeWrittenWholeIsTakenAwayAndNoOtherNameIsTried()
+    {
+        // A full disk: the file is made and the write fails. It was taken for "the name is taken", and the export went on
+        // through name after name, leaving a cut-off file under each (1.9)
+        string into = Path.Combine(folder, "out");
+        Directory.CreateDirectory(into);
+        int tries = 0;
+
+        Assert.Throws<IOException>(() => MigrationOut.WriteNew(into, "Bidoof-0000002A", ".pk4", file =>
+        {
+            tries++;
+            file.WriteByte(1);
+            throw new IOException("There is not enough space on the disk.");
+        }));
+
+        Assert.Equal(1, tries);
+        Assert.Empty(Directory.GetFiles(into));
+        // and a name that is taken is still passed over
+        File.WriteAllBytes(Path.Combine(into, "Bidoof-0000002A.pk4"), new byte[] { 9 });
+        Assert.Equal("Bidoof-0000002A-2.pk4", MigrationOut.WriteNew(into, "Bidoof-0000002A", ".pk4", file => file.WriteByte(1)));
+        Assert.Equal(new byte[] { 9 }, File.ReadAllBytes(Path.Combine(into, "Bidoof-0000002A.pk4")));
+    }
 }

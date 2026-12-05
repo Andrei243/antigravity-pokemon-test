@@ -164,7 +164,8 @@ public sealed partial class BattleCore
                 lastMoveShown = null;
                 yield break;
             }
-            int pp = 1 + use.Targets.Where(t => t.Side != user.Side).Sum(t => BattleEffects.Of(t).Sum(e => e.ExtraPpUsed));
+            // (a foe by place in a Battle Royal: a rival on the same side is one, 2.11 of the bug hunt)
+            int pp = 1 + use.Targets.Where(t => AreFoes(t, user)).Sum(t => BattleEffects.Of(t).Sum(e => e.ExtraPpUsed));
             move.CurrentPP = Math.Max(0, move.CurrentPP - pp);
             if (user.IsPlayerSide) Evolution.CountMoveUse(user.Pokemon!, move.Name);
         }
@@ -365,9 +366,9 @@ public sealed partial class BattleCore
     /// <summary>
     /// A move landed on a Pokémon from across the field: what Conversion 2 answers to (the original's
     /// <c>conversion2Move</c>, kept in <c>UpdateFlagsWhenHit</c> for a move that succeeded and wasn't aimed at
-    /// its user's own side).
+    /// its user's own side; in a Battle Royal, where sides are no camps, at anyone but the user).
     /// </summary>
-    private static void RememberHit(Battler target, Battler user, Move move)
+    private void RememberHit(Battler target, Battler user, Move move)
     {
         var v = target.Volatile;
         // What the trainer AI looks at when it thinks of switching (the original's moveHit and moveHitBattler)
@@ -376,7 +377,7 @@ public sealed partial class BattleCore
             v.LastHitMove = move.Data;
             v.LastHitMoveBy = user.Place;
         }
-        if (target == user || target.Side == user.Side) return;
+        if (target == user || !AreFoes(target, user)) return;
         v.Conversion2Move = move.Data;
         v.Conversion2Type = move.Type;
         v.Conversion2By = user.Place;
@@ -832,7 +833,7 @@ public sealed partial class BattleCore
         if (StoppedByAbility(use, target, hit)) return false;
 
         // Psychic Terrain keeps a move that goes first off a foe on the ground (plan 06 · R19b; Showdown's psychicterrain onTryHit)
-        if (Field.Has(FieldCondition.PsychicTerrain) && use.Data.Priority > 0 && target.Side != user.Side && DamageCalculator.OnTheTerrain(target))
+        if (Field.Has(FieldCondition.PsychicTerrain) && use.Data.Priority > 0 && AreFoes(target, user) && DamageCalculator.OnTheTerrain(target))
         {
             hit.Missed = true;
             hit.FailLine = Text.Of("battle.isProtectedByPsychicTerrain", ("target", target.Name));

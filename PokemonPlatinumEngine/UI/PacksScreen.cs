@@ -72,6 +72,9 @@ public sealed class PacksScreen
         rows.Clear();
         foreach (var layer in found.Where(l => l.Pack != null).OrderBy(Rank).ThenBy(l => l.Pack!.Name, StringComparer.Ordinal))
             rows.Add(new PackRow(layer, !chosen.Any(c => !c.Enabled && string.Equals(c.Name, layer.Pack!.Name, StringComparison.OrdinalIgnoreCase))));
+        // A choice made for a pack that isn't found this time (its folder away for a start) is kept as it was
+        absent = chosen.Where(c => !rows.Any(r => string.Equals(r.Pack.Name, c.Name, StringComparison.OrdinalIgnoreCase)))
+            .Select(c => new PackChoice { Name = c.Name, Enabled = c.Enabled }).ToList();
         InUse = inUse.Where(l => l.Pack != null).Select(l => l.Pack!.Name).ToList();
         Problems = problems?.ToList() ?? new List<string>();
         Folders = folders?.ToList() ?? new List<string>();
@@ -119,7 +122,10 @@ public sealed class PacksScreen
     }
 
     /// <summary>The order and the on and off as the options keep them.</summary>
-    public List<PackChoice> Choices => rows.Select(r => new PackChoice { Name = r.Pack.Name, Enabled = r.Enabled }).ToList();
+    public List<PackChoice> Choices => rows.Select(r => new PackChoice { Name = r.Pack.Name, Enabled = r.Enabled }).Concat(absent).ToList();
+
+    // The options' choices for packs this start didn't find: no row shows them, and the options keep them
+    private List<PackChoice> absent = new();
 
     /// <summary>Writes the choices into the options.</summary>
     public void WriteTo(GameSettings settings) => settings.Packs = Choices;

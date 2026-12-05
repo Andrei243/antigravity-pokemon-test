@@ -379,13 +379,15 @@ public sealed partial class BattleCore
     private int SideEffectOdds(Battler user) => BattleEffects.Of(user).Select(e => e.SideEffectChanceMultiplier).DefaultIfEmpty(1).Max() * RainbowOver(user);
 
     /// <summary>
-    /// Stone Axe and Ceaseless Edge: what they leave about the target's side once they hit, a Substitute included,
-    /// unless Sheer Force took it (onAfterHit, onAfterSubDamage): Stealth Rock, or a layer of Spikes to three.
+    /// Stone Axe and Ceaseless Edge: what they leave about their user's foes' side once they hit, a Substitute included,
+    /// unless Sheer Force took it (onAfterHit, onAfterSubDamage): Stealth Rock, or a layer of Spikes to three. The side is
+    /// the user's foes' whoever was hit (<c>source.side.foeSidesWithConditions()</c>): aimed at a partner, nothing is
+    /// laid round the user's own side. In a Battle Royal, where a rival may share the user's side, it is the target's.
     /// </summary>
     private void LeaveBehind(MoveUse use, MoveHit hit, SideCondition what)
     {
         if (!hit.Landed || !use.User.IsActive || Has(use.User, "Sheer Force")) return;
-        var theirs = hit.Target.Side;
+        var theirs = IsRoyal ? hit.Target.Side : Other(use.User.Side);
         var side = Field.Side(theirs);
         if (what == SideCondition.StealthRock)
         {

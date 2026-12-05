@@ -724,9 +724,11 @@ public static class FieldMovement
     public static FieldMoves MovesOf(Models.Party party)
     {
         var moves = FieldMoves.None;
-        // A Pokémon that has fainted can still carry its trainer, as in the original
+        // A Pokémon that has fainted can still carry its trainer, as in the original; an Egg carries nobody, whatever
+        // move its father handed down to it (ScrCmd_FindPartySlotWithMove passes an Egg by)
         foreach (var pokemon in party.Members)
         {
+            if (pokemon.IsEgg) continue;
             foreach (var move in pokemon.Moves)
             {
                 moves |= move.Name switch

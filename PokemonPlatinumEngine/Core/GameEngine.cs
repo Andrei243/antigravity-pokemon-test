@@ -1204,6 +1204,8 @@ public partial class GameEngine
         Log.Info(written ? $"The game was saved in slot {flow.SaveSlot} at {PlaceKey()} {flow.Player.GridX},{flow.Player.GridY}." : $"The game couldn't be saved in slot {flow.SaveSlot}.");
         // A save by hand makes this slot's autosave older than the game beside it: it goes (plan 12 · Q3)
         if (written) AutosaveFile.ClearFor(SavePaths.Current, flow.SaveSlot);
+        // and a trade's swap that waited for a save is in the slot now
+        if (written) tradeNotSaved = false;
         return written;
     }
 

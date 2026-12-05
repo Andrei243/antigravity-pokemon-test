@@ -127,4 +127,50 @@ public class DataArchiveTests : IDisposable
         string path = Path.Combine(Data, "maps", "Room.json");
         Assert.Equal(File.ReadAllText(path), again.TextOf(path));
     }
+
+    // The file's layout: the magic (4 bytes), the fingerprint (a length byte and sixteen digits), the checksum of all
+    // that follows (8 bytes), then the count of files
+    private const int CountAt = 4 + 1 + 16 + 8;
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(int.MaxValue)]
+    public void AnArchiveWhoseCountIsNonsenseIsMadeAgain(int count)
+    {
+        // The start of the file reads as an archive of these very files, and the count after it is damaged: the game
+        // threw as it started, where an archive that can't be read is as good as none (docs/bug-hunt-2026-12-05.md, 1.9)
+        Open();
+        string file = Assert.Single(Directory.GetFiles(Cache, "*.pak"));
+        byte[] all = File.ReadAllBytes(file);
+        BitConverter.GetBytes(count).CopyTo(all, CountAt);
+        File.WriteAllBytes(file, all);
+
+        var again = Open();
+
+        Assert.False(again.FromCache);
+        string path = Path.Combine(Data, "maps", "Room.json");
+        Assert.Equal(File.ReadAllText(path), again.TextOf(path));
+    }
+
+    [Fact]
+    public void AnArchiveWhosePackedBytesAreDamagedIsMadeAgain()
+    {
+        // The index is whole and the packed files after it are not: some unpack to a text cut short with no error at
+        // all, so the archive carries a checksum and one that fails it is made again from the loose files
+        Open();
+        string file = Assert.Single(Directory.GetFiles(Cache, "*.pak"));
+        byte[] all = File.ReadAllBytes(file);
+        // The four files' packed bytes are the file's end; 0xFF opens a block of a kind deflate doesn't have
+        for (int i = all.Length - 40; i < all.Length; i++) all[i] = 0xFF;
+        File.WriteAllBytes(file, all);
+
+        var read = Open();
+
+        Assert.False(read.FromCache);
+        foreach (string key in new[] { "maps/Room.json", "scripts/common.txt", "world/sinnoh/chunks/001.json", "world/sinnoh/overlays/twinleaf_town.json" })
+        {
+            string path = Path.Combine(Data, key.Replace('/', Path.DirectorySeparatorChar));
+            Assert.Equal(File.ReadAllText(path), read.TextOf(path));
+        }
+    }
 }

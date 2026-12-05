@@ -112,7 +112,8 @@ internal static class LaterItems
     /// </summary>
     public static void Intimidated(IBattleContext ctx, Battler holder, int attackBefore)
     {
-        if (!holder.IsActive || !Holds(holder, "AdrenalineOrb") || attackBefore <= -6) return;
+        // (nor behind a Substitute, where an Intimidate tries no change at all: onAfterBoost never runs)
+        if (!holder.IsActive || !Holds(holder, "AdrenalineOrb") || attackBefore <= -6 || holder.HasSubstitute) return;
         if (holder.Pokemon!.StatStages.GetValueOrDefault(StatType.Speed) >= 6) return;
         ctx.Announce(Text.Of("battle.usedItsItem", ("pokemon", holder.Name), ("item", ctx.ItemAtWork(holder))));
         ctx.ConsumeItem(holder);

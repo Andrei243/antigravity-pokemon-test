@@ -576,10 +576,13 @@ public class PokedexScreen
         if (HereEntries is not { Count: > 0 } here) return;
         var chosen = here[Math.Clamp(HereIndex, 0, here.Count - 1)];
         if (!chosen.Seen || PokemonDatabase.Get(chosen.Species) is not { } species) { AudioManager.PlaySound("error"); return; }
-        // Back to the whole Pokédex that has the species (this region's, else the National one), on the species
-        Results = null;
+        // Back to the whole Pokédex that has the species (this region's, else the National one), on the species. One
+        // that is in none the game has yet (a swarm's, before the National Pokédex) has no entry to open: it buzzes,
+        // where it used to open the entry of the list's first row
         var dex = pokedex.Dexes.FirstOrDefault(d => Pokedex.Entries(d).Any(e => e.Species == species));
-        if (dex != null) Mode = dex;
+        if (dex == null) { AudioManager.PlaySound("error"); return; }
+        Results = null;
+        Mode = dex;
         Rebuild();
         SelectedIndex = Math.Max(0, rows.FindIndex(r => r.Species == species));
         Follow();

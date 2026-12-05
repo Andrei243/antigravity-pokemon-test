@@ -2879,7 +2879,8 @@ public sealed partial class ScriptRunner
                 || StoryState.FindBadge(host.Region, needed) is var index and >= 0 && story.HasBadge(host.Region, index),
             Query.Item => Condition.Holds(ItemDatabase.Get(c.Name) is { } item ? host.Bag.GetQuantity(item) : 0, c.Compare, c.Number),
             Query.Party => Condition.Holds(host.Party.Count, c.Compare, c.Number),
-            Query.Knows => host.Party.Members.Any(p => p.Moves.Any(m => m.Name == c.Name)),
+            // (never an Egg: the original's ScrCmd_FindPartySlotWithMove passes one by)
+            Query.Knows => host.Party.Members.Any(p => !p.IsEgg && p.Moves.Any(m => m.Name == c.Name)),
             Query.Granted => FieldMoveRules.Of(c.Name) is { } grantedMove && host.Granted.Contains(grantedMove),
             // "has var VAR_X" asks after the species whose National Pokédex number the variable holds (plan 19 · K9, part c)
             Query.Has => SpeciesAskedAbout(c) is { } asked && host.Party.Members.Any(p => p.Species.Name == asked && (c.Place == null || p.MetLocation == c.Place)),

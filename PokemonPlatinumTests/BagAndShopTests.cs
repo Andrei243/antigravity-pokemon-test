@@ -195,6 +195,24 @@ public class BagAndShopTests
     }
 
     [Fact]
+    public void AnEggIsGivenNothingToHold()
+    {
+        // docs/bug-hunt-2026-12-05.md, 2.11: the bag's GIVE put an item in an Egg's hand, which no game does (an Egg's
+        // menu has no ITEM, and the bag's GIVE turns an Egg down)
+        var egg = Mon("Togepi", 1, "Growl");
+        egg.IsEgg = true;
+        var (bag, inventory, party, notes) = Bag(egg, ("Oran Berry", 1));
+        OpenItem(bag, inventory, party, notes, Item("Oran Berry"));
+        Choose(bag, BagAction.Give, inventory, party, notes);
+
+        bag.UseOnTarget(inventory, party, notes.Add, new EvolutionContext { Party = party, Bag = inventory });
+
+        Assert.Null(egg.HeldItem);
+        Assert.Equal(1, inventory.GetQuantity(Item("Oran Berry")));
+        Assert.Equal("An Egg can't be chosen.", notes[^1]);
+    }
+
+    [Fact]
     public void ATmIsUsedUpAndAPokemonWithFourMovesForgetsOneForIt()
     {
         var turtwig = Mon("Turtwig", 20, "Tackle", "Withdraw", "Absorb", "Bite");

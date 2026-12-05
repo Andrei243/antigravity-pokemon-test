@@ -13996,6 +13996,33 @@ answer where the original has one; the first is a design of the fix itself and t
 - **An online trade** is looked at twice: at the offer and again at the confirmation, where a Pokémon that changed
   hands or entered another trade meanwhile cancels the trade for both.
 
+What the second pass at the hunt's leads decided (2026-12-06), where a mend had to choose:
+
+- **An online trade is "already applied" only once its save is written**: a receipt that finds the received
+  Pokémon in the running game asks the keeper to see the save written first (`ITradeKeeper.EnsureSaved`) and is
+  acknowledged only then. A swap that could never be saved stays open on the server, as a swap never made does.
+- **The online check** refuses a form taken only in a battle (`FormKind.Battle`, `Mega`, `Primal`, `Gigantamax`,
+  `MegaDynamax`: no save holds one) and an item nothing puts in a hand (`PokemonCheck.MayBeHeld`: no key item, HM
+  or mask). A TM is let through, though the bag's GIVE hands none over (`BagScreen.CanGive`): Pickup puts its find
+  straight into the hand and three of its rare finds are TMs (TM44, TM01, TM26), and a Pokémon brought over from an
+  older game keeps the TM it held there (Pal Park turns away the GBA's key items and HMs, `BoxMonGBAHasInvalidItem`,
+  and takes all fifty of its TMs in hand). The check is wider than the bag's rule on purpose and must not be made
+  equal to it.
+- **An Egg knows no field move** (the original's `ScrCmd_FindPartySlotWithMove` passes one by) and holds no item
+  (every game's rule; the decompilation's line for the bag's GIVE was not followed); the bag's GIVE turns it down
+  in the party screen's words for an Egg, since no line of ours says "can't hold".
+- **Stone Axe, Ceaseless Edge and Toxic Debris** lay what they lay round the user's (the holder's) foes, by
+  Showdown; in a Battle Royal, whose two sides are no camps, the stones go round the target's side as before and a
+  rival's hit scatters the spikes round the rival's.
+- **An Intimidate tries nothing on a foe behind a Substitute** (Showdown's `-immune`): Mirror Armor, Guard Dog and
+  the Adrenaline Orb do not answer it there. The section 3 note that the Orb "goes off all the same" holds for an
+  ability that keeps the Intimidate off, not for a Substitute.
+- **A healing berry's share**, eaten from its holder's own hand, is of the holder's HP before any Dynamax, as a
+  flavour berry's is (one thrown at a Dynamaxed Pokémon still goes by the raised HP: left, with no test yet).
+- **The data archive** carries a checksum of everything after its header; one that fails it, or is of the first
+  kind (`PDA1`), is made again from the loose files.
+- **A species seen that is in no Pokédex the game has yet** has no entry to open from the HERE list: it buzzes.
+
 ### Section 3: Platinum's own numbers under the modern rules (the user's ruling of 2026-12-05)
 
 The hunt's third section listed six rules that still gave Platinum's answer under the modern rules, with no ruling

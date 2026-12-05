@@ -70,8 +70,22 @@ public partial class GameEngine
             var pokemon = received.ToPokemon();
             if (!game.ReceiveTradedPokemon(pokemon, mine))
                 throw new InvalidOperationException("The Pokémon received is held already.");
-            if (!game.WriteSave()) throw new IOException("The game couldn't be saved after the trade.");
+            // The swap is made in the running game; until a save is written the slot still holds the Pokémon given
+            game.tradeNotSaved = true;
+            EnsureSaved();
             Log.Info($"A trade at the Global Link counter: {mine.Species.Name} went and {pokemon.Species.Name} came; the game was saved.");
         }
+
+        public void EnsureSaved()
+        {
+            if (!game.tradeNotSaved) return;
+            if (!game.WriteSave()) throw new IOException("The game couldn't be saved after the trade.");
+        }
     }
+
+    /// <summary>
+    /// A trade's swap is in the running game and no save has been written since (its own write failed): the receipt is
+    /// not acknowledged until one is (<see cref="SaveKeeper.EnsureSaved"/>). Any save written clears it (<see cref="WriteSave"/>).
+    /// </summary>
+    private bool tradeNotSaved;
 }

@@ -211,6 +211,60 @@ public class OnlineTradeTests
         Assert.Equal(new[] { y.Id!.Value }, keepA.Held.Keys);
     }
 
+    /// <summary>A save whose disk is full for a while: a swap is made in memory, and the write after it fails.</summary>
+    private sealed class FullDiskKeeper : ITradeKeeper
+    {
+        private readonly FakeKeeper memory;
+        private bool unsaved;
+        public bool Full { get; set; }
+        public int Saves { get; private set; }
+        public FullDiskKeeper(params SavedPokemonData[] pokemon) => memory = new FakeKeeper(pokemon);
+
+        public bool Holds(Guid id) => memory.Holds(id);
+
+        public void Swap(Guid given, SavedPokemonData received)
+        {
+            memory.Swap(given, received);
+            unsaved = true;
+            EnsureSaved();
+        }
+
+        public void EnsureSaved()
+        {
+            if (!unsaved) return;
+            if (Full) throw new System.IO.IOException("The game couldn't be saved after the trade.");
+            unsaved = false;
+            Saves++;
+        }
+    }
+
+    [Fact]
+    public async Task ASwapThatCouldNotBeSavedIsNotAcknowledgedUntilItIs()
+    {
+        // docs/bug-hunt-2026-12-05.md, 1.9: the swap was made in the running game and its save couldn't be written. The
+        // receipt comes again (a reconnect), the game holds the received Pokémon in memory, and "already applied" was
+        // acknowledged: the server closed the trade on a save that still holds the Pokémon given away
+        await using var server = await OnlineTestServer.StartAsync();
+        var (a, b) = await server.RoomAsync(RoomKind.Trade);
+        var x = Tradeable.Make("Bidoof", 14, 171);
+        var y = Tradeable.Make("Shinx", 12, 172);
+        var keepA = new FullDiskKeeper(x) { Full = true };
+        var keepB = new FakeKeeper(y);
+        var (forA, forB) = await TradeAsync(a, b, x, y);
+        await b.Apply(forB, keepB);
+
+        await Assert.ThrowsAsync<System.IO.IOException>(() => a.Apply(forA, keepA));
+        await Assert.ThrowsAsync<System.IO.IOException>(() => a.Apply(forA, keepA));
+        Assert.False(server.Hub.Store.Trade(forA.Receipt)!.Done);
+
+        // The disk has room again: the same receipt writes the save, and only then is the server told
+        keepA.Full = false;
+        Assert.Equal(ReceiptOutcome.AlreadyApplied, await a.Apply(forA, keepA));
+        await a.NextAsync<TradeDone>(Wait);
+        Assert.Equal(1, keepA.Saves);
+        Assert.True(server.Hub.Store.Trade(forA.Receipt)!.Done);
+    }
+
     [Fact]
     public async Task AReceiptForAnotherSaveIsNeitherAppliedNorAcknowledged()
     {

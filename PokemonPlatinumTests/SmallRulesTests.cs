@@ -73,6 +73,53 @@ public class SmallRulesTests
         Assert.Equal("none", host.Transcript.Select(t => t.Text).Last());
     }
 
+    // ---------------------------------------------------------------- an Egg knows no field move (2.11's lead)
+
+    private static Pokemon EggWith(string move)
+    {
+        var egg = Egg("Bidoof");
+        egg.Moves.Clear();
+        egg.Moves.Add(new Move(MoveDatabase.Get(move)));
+        return egg;
+    }
+
+    [Fact]
+    public void AnEggOpensNoWayInTheField()
+    {
+        // ScrCmd_FindPartySlotWithMove passes an Egg by ("if (Pokemon_GetValue(mon, MON_DATA_IS_EGG, NULL) != FALSE)
+        // continue;"), and an Egg knows moves from the start: its species' first ones and what its parents hand down
+        // (in Platinum's daycare.c its father's HM moves too, so an Egg could carry Surf itself)
+        var party = new Party();
+        party.Add(EggWith("Surf"));
+        Assert.Equal(PokemonPlatinumEngine.Overworld.FieldMoves.None, PokemonPlatinumEngine.Overworld.FieldMovement.MovesOf(party));
+        Assert.Null(PokemonPlatinumEngine.Overworld.FieldMoveRules.Knower(party, PokemonPlatinumEngine.Overworld.FieldMove.Surf));
+
+        // The Pokémon behind it is the one that knows it
+        var bibarel = Mon("Bibarel", 30, "Surf");
+        party.Add(bibarel);
+        Assert.True(PokemonPlatinumEngine.Overworld.FieldMovement.MovesOf(party).HasFlag(PokemonPlatinumEngine.Overworld.FieldMoves.Surf));
+        Assert.Same(bibarel, PokemonPlatinumEngine.Overworld.FieldMoveRules.Knower(party, PokemonPlatinumEngine.Overworld.FieldMove.Surf));
+    }
+
+    [Fact]
+    public void AScriptsKnowsPassesAnEggBy()
+    {
+        var library = ScriptLibrary.FromSources(("test", """
+            script S
+              if knows "Cut" goto Able
+              say "nobody"
+              end
+            label Able
+              say "somebody"
+            """), ("common", ""));
+        var host = new HeadlessScriptHost();
+        host.Party.Add(EggWith("Cut"));
+        var runner = new ScriptRunner(library, host);
+        runner.Start(library.All.First(s => s.File == "test"), null, null);
+        runner.RunToEnd();
+        Assert.Equal("nobody", host.Transcript.Select(t => t.Text).Last());
+    }
+
     // ---------------------------------------------------------------- a raider's Quick Claw
 
     [Fact]

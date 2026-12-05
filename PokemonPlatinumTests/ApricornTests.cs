@@ -187,6 +187,24 @@ public class ApricornTests : IDisposable
     }
 
     [Fact]
+    public void ATreeOffTheMapForNowIsToldOfItsFruitToo()
+    {
+        // docs/bug-hunt-2026-12-05.md, 2.11: the trees are told when the Box, the day or the map changes, and only
+        // those on the map were. One a flag keeps off it came back, picked bare that day, with its fruit on
+        var map = Johto.Value.BuildMaps().First(m => m.Everyone.Any(n => n.IsApricornTree));
+        var box = new ApricornBox();
+        var tree = map.NPCs.First(n => n.IsApricornTree);
+        tree.HiddenBy = "FLAG_TEST_TREE_AWAY";
+        map.ApplyPresence(flag => flag == "FLAG_TEST_TREE_AWAY");
+        Assert.DoesNotContain(tree, map.NPCs);
+        box.Pick(ApricornBox.TreeKey(tree.ScriptFile!, tree.Key!), tree.ApricornColour!.Value, Day());
+
+        GameEngine.ShowApricornTrees(map, box, Day());
+
+        Assert.False(tree.ApricornInFruit);
+    }
+
+    [Fact]
     public void TheTreesLookIsAFruitingOneAndABareOne()
     {
         foreach (var colour in Enum.GetValues<Apricorn>())

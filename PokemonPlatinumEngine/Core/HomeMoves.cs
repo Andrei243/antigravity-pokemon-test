@@ -113,7 +113,8 @@ public static class HomeMoves
         save.Party.Any(p => p.Id != leaving && Able(p)) || (coming != null && Able(coming) && HasRoomOnTeam(save, leaving));
 
     private static bool HasRoomOnTeam(SaveData save, Guid? leaving) =>
-        save.Party.Count(p => leaving == null || p.Id != leaving) < (save.Run?.PartyLimit ?? Party.MaxSize);
+        // (the limit clamped as the game clamps it on loading the save: a file can say anything)
+        save.Party.Count(p => leaving == null || p.Id != leaving) < (save.Run is { } run ? RunRules.ClampLimit(run.PartyLimit) : Party.MaxSize);
 
     private static bool HasBoxRoom(SaveData save) =>
         save.Boxes != null && save.Boxes.Boxes.Any(b => b.Pokemon.Count < PcBoxes.BoxSize);

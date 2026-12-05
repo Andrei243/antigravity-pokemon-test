@@ -65,6 +65,24 @@ public class CompanionHereTests
     }
 
     [Fact]
+    public void ASeenSpeciesOfNoPokedexTheGameHasYetOnlyBuzzes()
+    {
+        // docs/bug-hunt-2026-12-05.md, 2.11: a swarm's Doduo lives on Route 201 and is in no Pokédex a game has before
+        // the National one. Seen, it opened the entry of the list's first row (Turtwig's) with a Doduo's cry
+        var dex = new Pokedex();
+        dex.RegisterSeen(PokemonDatabase.Get("Doduo")!.DexNumber);
+        Assert.DoesNotContain(dex.Dexes, d => Pokedex.Entries(d).Any(e => e.Species.Name == "Doduo"));
+        var screen = new PokedexScreen();
+        screen.Open(dex);
+        screen.SetHere(new[] { new DexNavEntry("Doduo", default, Seen: true, Caught: false, Level: 0) }, "Route 201");
+        screen.ToggleHere();
+
+        screen.Confirm();
+
+        Assert.Equal(PokedexFocus.Here, screen.Focus);
+    }
+
+    [Fact]
     public void ASeenSpeciesOpensItsEntryAndBackComesToTheList()
     {
         var (screen, here) = OnRoute201();

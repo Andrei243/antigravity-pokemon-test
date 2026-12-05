@@ -25,6 +25,13 @@ public interface ITradeKeeper
 {
     bool Holds(Guid id);
     void Swap(Guid given, SavedPokemonData received);
+
+    /// <summary>
+    /// Writes the save where a swap's own write failed, and throws while it still can't be written (as
+    /// <see cref="Swap"/> does): "already applied" is said of the save, not of the running game's memory. Nothing to do
+    /// for a keeper whose swap is its save.
+    /// </summary>
+    void EnsureSaved() { }
 }
 
 /// <summary>What became of a receipt handed to <see cref="OnlineClient.Apply"/>.</summary>
@@ -271,7 +278,13 @@ public sealed class OnlineClient : IAsyncDisposable
     {
         var received = receipt.Received.Id ?? Guid.Empty;
         ReceiptOutcome outcome;
-        if (keeper.Holds(received)) outcome = ReceiptOutcome.AlreadyApplied;
+        if (keeper.Holds(received))
+        {
+            // Held in the running game: that is the save only once the save was written. A swap whose write failed
+            // (a full disk) and whose receipt comes again after a reconnect is written now, or not acknowledged
+            keeper.EnsureSaved();
+            outcome = ReceiptOutcome.AlreadyApplied;
+        }
         else if (!keeper.Holds(receipt.Given)) return ReceiptOutcome.NotThisSave;
         else
         {

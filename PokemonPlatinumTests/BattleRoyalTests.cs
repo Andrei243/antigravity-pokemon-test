@@ -107,6 +107,52 @@ public class BattleRoyalTests
         Assert.Contains(Foe2, struck);
     }
 
+    // Three rules that asked the side where the Royal asks the place (docs/bug-hunt-2026-12-05.md, 2.11): two rivals
+    // on the other side's places are each other's foes. Ana's Bidoof strikes Bo's Pokémon, the rest look on
+    private static BattleCore AnaStrikesBo(string anasMove, Pokemon bos)
+    {
+        var others = new[] { Rival("Ana", Mon("Bidoof", 30, anasMove)), Rival("Bo", bos), Rival("Cy", Mon("Bidoof", 30, "Splash")) };
+        return Royal(new[] { Mon("Golem", 30, "Splash") }, others);
+    }
+
+    private static void TheTurn(BattleCore core) => DoubleTurn(core, (Mine, 0, null), (Foe, 0, Foe2), (Foe2, 0, null), (Foe3, 0, null));
+
+    [Fact]
+    public void PsychicTerrainKeepsAMoveThatGoesFirstOffARivalOfTheSameSide()
+    {
+        // psychicterrain's onTryHit passes "target.isAlly(source)" by, and in a free-for-all nobody is anybody's ally
+        var core = AnaStrikesBo("Quick Attack", Mon("Shinx", 30, "Splash"));
+        core.SetTerrain(FieldCondition.PsychicTerrain, null);
+        int before = core.At(Foe2).Pokemon!.CurrentHP;
+
+        TheTurn(core);
+
+        Assert.Equal(before, core.At(Foe2).Pokemon!.CurrentHP);
+    }
+
+    [Fact]
+    public void PressureCostsARivalOfTheSameSideItsExtraPp()
+    {
+        var core = AnaStrikesBo("Tackle", With(Mon("Absol", 30, "Splash"), ability: "Pressure"));
+        var tackle = core.At(Foe).Pokemon!.Moves[0];
+        int before = tackle.CurrentPP;
+
+        TheTurn(core);
+
+        Assert.Equal(before - 2, tackle.CurrentPP);
+    }
+
+    [Fact]
+    public void Conversion2RemembersTheMoveOfARivalOfTheSameSide()
+    {
+        var core = AnaStrikesBo("Tackle", Mon("Porygon2", 30, "Splash"));
+
+        TheTurn(core);
+
+        Assert.Equal("Tackle", core.At(Foe2).Volatile.Conversion2Move?.Name);
+        Assert.Equal(Foe, core.At(Foe2).Volatile.Conversion2By);
+    }
+
     [Fact]
     public void NobodySwitchesByChoice()
     {

@@ -94,8 +94,8 @@ public static partial class HeldItemEffects
         ["MaybeEndure"] = i => new FocusBand(i.HoldParam),
 
         // ---- Berries and herbs, eaten when their holder's HP or condition calls for them
-        ["HpRestore"] = i => new HealBerry(p => i.HoldParam),
-        ["HpPctRestore"] = i => new HealBerry(p => Formulas.Divide(p.MaxHP * i.HoldParam, 100)),
+        ["HpRestore"] = i => new HealBerry(hp => i.HoldParam),
+        ["HpPctRestore"] = i => new HealBerry(hp => Formulas.Divide(hp * i.HoldParam, 100)),
         ["HpRestoreSpicy"] = i => new FlavorBerry(Flavor.Spicy, i.HoldParam),
         ["HpRestoreDry"] = i => new FlavorBerry(Flavor.Dry, i.HoldParam),
         ["HpRestoreSweet"] = i => new FlavorBerry(Flavor.Sweet, i.HoldParam),
@@ -342,7 +342,7 @@ internal sealed class StickyBarb(int param) : BattleEffect
 }
 
 /// <summary>Eaten at half HP or less to restore HP (<c>HpRestore</c>: the parameter; <c>HpPctRestore</c>: that share of its HP in a hundred).</summary>
-internal sealed class HealBerry(Func<Pokemon, int> amount) : BattleEffect
+internal sealed class HealBerry(Func<int, int> amount) : BattleEffect
 {
     public override void OnConditionChanged(IBattleContext ctx, Battler self, Battler? cause)
     {
@@ -350,7 +350,9 @@ internal sealed class HealBerry(Func<Pokemon, int> amount) : BattleEffect
         if (p.IsFainted || p.CurrentHP > p.MaxHP / 2) return;
         var berry = p.HeldItem!;
         ctx.ConsumeItem(self);
-        ctx.RestoreHp(self, Math.Max(1, amount(p)), Text.Of("battle.restoredItsHealthUsing", ("target", self.Name), ("item", ctx.ItemAtWork(self, berry))));
+        // A share is of the HP before any Dynamax (Showdown's sitrusberry: heal(baseMaxhp / 4)), as a flavour berry's is
+        int own = self.Volatile.Dynamaxed ? self.Volatile.MaxHpBeforeDynamax : p.MaxHP;
+        ctx.RestoreHp(self, Math.Max(1, amount(own)), Text.Of("battle.restoredItsHealthUsing", ("target", self.Name), ("item", ctx.ItemAtWork(self, berry))));
     }
 }
 

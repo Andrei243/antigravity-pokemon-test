@@ -49,9 +49,12 @@ public sealed partial class BattleCore
                 if (announceFailure) Say(Text.Of("battle.preventsItsFromBeing", ("target", target.Name), ("ability", AbilityOf(target)), ("stat", BattleText.StatName(stat))));
                 return false;
             }
+            // An Intimidate asks nothing of a foe behind a Substitute (Showdown's intimidate: "-immune", and no change
+            // tried), so neither of the two abilities that answer one does there: the Substitute's own refusal, below, stands
+            bool intimidatedBehindADoll = target.HasSubstitute && stat == StatType.Attack && how == By.Ability && Has(source!, "Intimidate");
             // Mirror Armor turns it back on whoever tried (plan 06 · R27)
-            if (!breaks && MirrorsTheDrop(target, source!, stat, amount, announceFailure, how)) return false;
-            if (!breaks && GuardDogStands(target, source!, stat, how)) return false;
+            if (!breaks && !intimidatedBehindADoll && MirrorsTheDrop(target, source!, stat, amount, announceFailure, how)) return false;
+            if (!breaks && !intimidatedBehindADoll && GuardDogStands(target, source!, stat, how)) return false;
             // Flower Veil keeps it off a Grass type of its side (plan 06 · R27b)
             if (!breaks && FlowerVeiled(target, announceFailure)) return false;
             // A Clear Amulet keeps it off (plan 06 · R28a)

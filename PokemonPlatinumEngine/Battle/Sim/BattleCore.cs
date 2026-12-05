@@ -1575,14 +1575,17 @@ public sealed partial class BattleCore : IBattleContext
     }
 
     /// <summary>What Pickup finds, from the commonest up: the table slides up a row every ten levels (the original's <c>sCommonPickupItems</c>).</summary>
-    private static readonly string[] PickupCommon =
+    internal static readonly string[] PickupCommon =
     {
         "Potion", "Antidote", "Super Potion", "Great Ball", "Repel", "Escape Rope", "Full Heal", "Hyper Potion", "Ultra Ball",
         "Revive", "Rare Candy", "Dusk Stone", "Shiny Stone", "Dawn Stone", "Full Restore", "Max Revive", "PP Up", "Max Elixir"
     };
 
-    /// <summary>The two rare finds of each row (<c>sRarePickupItems</c>).</summary>
-    private static readonly string[] PickupRare =
+    /// <summary>
+    /// The two rare finds of each row (<c>sRarePickupItems</c>). Three are TMs, which no bag gives to hold: whatever
+    /// asks what a hand can hold (<c>PokemonCheck.MayBeHeld</c>) lets a TM through for them.
+    /// </summary>
+    internal static readonly string[] PickupRare =
     {
         "Hyper Potion", "Nugget", "King's Rock", "Full Restore", "Ether", "White Herb", "TM44", "Elixir", "TM01", "Leftovers", "TM26"
     };

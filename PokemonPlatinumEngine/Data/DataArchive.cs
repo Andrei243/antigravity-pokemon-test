@@ -31,7 +31,7 @@ public sealed class DataArchive
     /// <summary>The folders of the data the archive holds, whole.</summary>
     public static readonly string[] Folders = { "maps", "scripts", "world" };
 
-    private const uint Magic = 0x31414450; // "PDA1"
+    private const uint Magic = 0x32414450; // "PDA2": the first kind had no checksum, and is made again
     private const string Prefix = "data-", Suffix = ".pak";
 
     private static volatile DataArchive? inUse;
@@ -188,7 +188,12 @@ public sealed class DataArchive
             byte[] all = File.ReadAllBytes(file);
             using var reader = new BinaryReader(new MemoryStream(all, writable: false), Encoding.UTF8);
             if (reader.ReadUInt32() != Magic || reader.ReadString() != fingerprint) return null;
+            // Everything after the checksum is held to it: a count, an index or packed bytes that were damaged on the
+            // disk would otherwise throw here or, worse, hand the game a file's text cut short
+            ulong sum = reader.ReadUInt64();
+            if (ChecksumOf(all.AsSpan((int)reader.BaseStream.Position)) != sum) return null;
             int count = reader.ReadInt32();
+            if (count < 0 || count > all.Length) return null;
             var index = new (string Key, int Offset, int Length)[count];
             for (int i = 0; i < count; i++) index[i] = (reader.ReadString(), reader.ReadInt32(), reader.ReadInt32());
             int start = (int)reader.BaseStream.Position;
@@ -209,11 +214,10 @@ public sealed class DataArchive
 
     private static void Write(string file, string folder, string fingerprint, List<string> keys, Entry[] packed, bool prune)
     {
-        Graphics.CacheFolders.Write(file, stream =>
+        // The count, the index and the packed files are laid out first, so that the header can carry their checksum
+        using var body = new MemoryStream();
+        using (var writer = new BinaryWriter(body, Encoding.UTF8, leaveOpen: true))
         {
-            using var writer = new BinaryWriter(stream, Encoding.UTF8, leaveOpen: true);
-            writer.Write(Magic);
-            writer.Write(fingerprint);
             writer.Write(keys.Count);
             int offset = 0;
             for (int i = 0; i < keys.Count; i++)
@@ -224,6 +228,26 @@ public sealed class DataArchive
                 offset += packed[i].Length;
             }
             foreach (var entry in packed) writer.Write(entry.Buffer, entry.Offset, entry.Length);
+        }
+        var laid = new ReadOnlyMemory<byte>(body.GetBuffer(), 0, (int)body.Length);
+        Graphics.CacheFolders.Write(file, stream =>
+        {
+            using var writer = new BinaryWriter(stream, Encoding.UTF8, leaveOpen: true);
+            writer.Write(Magic);
+            writer.Write(fingerprint);
+            writer.Write(ChecksumOf(laid.Span));
+            writer.Write(laid.Span);
         }, () => Directory.GetFiles(folder, Prefix + "*" + Suffix), prune);
+    }
+
+    // FNV-1a of 64 bits over the bytes eight at a time (megabytes, on every start), the odd ones at the end one by one
+    private static ulong ChecksumOf(ReadOnlySpan<byte> bytes)
+    {
+        const ulong offset = 14695981039346656037UL, prime = 1099511628211UL;
+        ulong hash = offset;
+        var words = System.Runtime.InteropServices.MemoryMarshal.Cast<byte, ulong>(bytes);
+        foreach (ulong word in words) hash = (hash ^ word) * prime;
+        foreach (byte b in bytes[(words.Length * 8)..]) hash = (hash ^ b) * prime;
+        return hash ^ (ulong)bytes.Length;
     }
 }

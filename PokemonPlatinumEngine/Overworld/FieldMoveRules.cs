@@ -179,9 +179,9 @@ public static class FieldMoveRules
             if (Of(move.Name) is { } field) yield return field;
     }
 
-    /// <summary>The first Pokémon of the team that knows a move (the original's <c>FindPartySlotWithMove</c>), fainted or not.</summary>
+    /// <summary>The first Pokémon of the team that knows a move (the original's <c>FindPartySlotWithMove</c>), fainted or not; never an Egg, which that passes by.</summary>
     public static Pokemon? Knower(Party party, FieldMove move) =>
-        party.Members.FirstOrDefault(p => p.Moves.Any(m => m.Name == MoveName(move)));
+        party.Members.FirstOrDefault(p => !p.IsEgg && p.Moves.Any(m => m.Name == MoveName(move)));
 
     /// <summary>
     /// Whether a move can be used where the player stands, by the original's check for it (<c>FieldMoves_Check*</c>):

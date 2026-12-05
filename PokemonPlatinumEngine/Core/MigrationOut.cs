@@ -50,23 +50,51 @@ public static class MigrationOut
             Directory.CreateDirectory(folder);
             string stem = new(($"{pokemon.Form ?? pokemon.Species.Name}-{pokemon.Personality:X8}")
                 .Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '-' : c).ToArray());
-            for (int n = 1; n < 1000; n++)
-            {
-                string name = n == 1 ? stem + extension : $"{stem}-{n}{extension}";
-                try
-                {
-                    // CreateNew: a file that is there is never written over
-                    using var file = new FileStream(Path.Combine(folder, name), FileMode.CreateNew, FileAccess.Write, FileShare.None);
-                    file.Write(bytes);
-                    return name;
-                }
-                catch (IOException) when (File.Exists(Path.Combine(folder, name))) { }
-            }
-            return null;
+            return WriteNew(folder, stem, extension, file => file.Write(bytes));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or NotSupportedException)
         {
             return null;
         }
+    }
+
+    /// <summary>
+    /// Writes a new file of the stem into the folder under the first name that is free (<c>stem</c>, <c>stem-2</c>…) and
+    /// returns that name. A name that is taken is passed over; a file that was made and then couldn't be written whole
+    /// (a full disk) is taken away again and the error handed on, so one export never leaves a row of cut-off files.
+    /// </summary>
+    internal static string? WriteNew(string folder, string stem, string extension, Action<Stream> write)
+    {
+        for (int n = 1; n < 1000; n++)
+        {
+            string name = n == 1 ? stem + extension : $"{stem}-{n}{extension}";
+            string path = Path.Combine(folder, name);
+            FileStream file;
+            try
+            {
+                // CreateNew: a file that is there is never written over
+                file = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+            }
+            catch (IOException) when (File.Exists(path))
+            {
+                continue; // the name is taken: the next
+            }
+            // The file is this call's own from here: a write that fails is no taken name
+            try
+            {
+                using (file)
+                {
+                    write(file);
+                    file.Flush(flushToDisk: true);
+                }
+                return name;
+            }
+            catch
+            {
+                try { File.Delete(path); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+                throw;
+            }
+        }
+        return null;
     }
 }
