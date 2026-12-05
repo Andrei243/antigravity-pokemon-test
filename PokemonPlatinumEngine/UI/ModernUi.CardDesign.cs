@@ -234,7 +234,7 @@ internal static partial class ModernUi
         Field(Text.Of("card.timePlayed"), TitleScreen.FormatPlayTime(info.PlayTimeSeconds), x + 200, y, 34, 48);
         Field(Text.Of("card.caught"), dex ? info.Caught.ToString() : "—", x, y + 106, 34, 48);
         Field(Text.Of("card.seen"), dex ? info.Seen.ToString() : "—", x + 200, y + 106, 34, 48);
-        Field(Text.Of("card.score"), info.Score.ToString("N0", CultureInfo.InvariantCulture), x, y + 212, 34, 48);
+        Field(Text.Of("card.score"), Text.Grouped(info.Score), x, y + 212, 34, 48);
     }
 
     /// <summary>The signature as ink on its card, each written cell a square of <paramref name="r"/>'s cells.</summary>

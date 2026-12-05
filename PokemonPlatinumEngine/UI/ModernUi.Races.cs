@@ -64,7 +64,7 @@ internal static partial class ModernUi
         }
 
         string best = screen.Records.BestOf(RaceTracks.KeyOf(track)) > 0
-            ? Text.Of("rides.best", ("score", screen.Records.BestOf(RaceTracks.KeyOf(track)).ToString("N0"))) : Text.Of("rides.notRidden");
+            ? Text.Of("rides.best", ("score", Text.Grouped(screen.Records.BestOf(RaceTracks.KeyOf(track))))) : Text.Of("rides.notRidden");
         UiFonts.Draw(best, card.X + 48, card.Y + card.Height - 66, 30, Muted, UiWeight.ExtraBold);
         string pays = Text.Of("rides.racePays", ("most", track.Pay.DefaultIfEmpty(0).Max()));
         UiFonts.Draw(pays, card.X + card.Width - 48 - UiFonts.Measure(pays, 30, UiWeight.ExtraBold), card.Y + card.Height - 66, 30, Muted, UiWeight.ExtraBold);

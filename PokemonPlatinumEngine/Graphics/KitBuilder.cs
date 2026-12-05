@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 using Raylib_cs;
 
@@ -37,6 +38,15 @@ internal sealed class KitBuilder
 
     /// <summary>Where texel (0, 0, 0) is in the world: x and z in tiles.</summary>
     public Vector3 Origin { get; set; }
+
+    /// <summary>
+    /// Places a builder marked for whoever asks afterwards, in the kit's own space as its vertices are (the top of a
+    /// chimney, which the open world's smoke rises from: style guide, "Life in the air"). Nothing is drawn for one.
+    /// </summary>
+    public List<Vector3> Marks { get; } = new();
+
+    /// <summary>Marks a point given in texels from the origin (<see cref="Marks"/>).</summary>
+    public void Mark(float x, float y, float z) => Marks.Add(At(x, y, z));
 
     public KitBuilder(ArtSheet sheet, float vs)
     {

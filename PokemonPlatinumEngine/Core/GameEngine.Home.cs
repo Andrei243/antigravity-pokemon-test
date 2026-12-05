@@ -52,6 +52,9 @@ public partial class GameEngine
         };
         if (outcome != HomeRefusal.None) Log.Warn($"HOME: a {request.Kind} with slot {request.Slot} was not made: {outcome}.");
         titleSlots = SaveSlots.Read(paths);
+        // The title's own cards too, and what it offered of an autosave: a slot written here has lost its autosave
+        // (HomeMoves clears it), and the title's copy of it must not be continued from all the same
+        flow.TitleScreen.Renew(TitleCards());
         var (why, bank) = HomeMoves.ReadBank(paths);
         flow.HomeScreen.Finish(request, outcome, HomeSlots(), bank, why);
         return outcome;

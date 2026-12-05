@@ -1217,6 +1217,107 @@ public class MenuScreenTests
     }
 
     [Fact]
+    public void AnEggIsNotTheTeamsLastAbleToBattle()
+    {
+        // The original counts those that aren't eggs and have HP (BoxAppMan_OnLastAliveMon): an Egg is made with HP
+        var pc = new PcBoxes();
+        var turtwig = Mon("Turtwig", 5);
+        var egg = new Pokemon(PokemonDatabase.Get("Togepi")!, 1, Gender.Male, Nature.Hardy, false) { IsEgg = true };
+        var party = PartyOf(turtwig, egg);
+        Assert.True(egg.CurrentHP > 0);
+        Assert.Equal("That's your last Pokémon able to battle!", pc.WhyNotDeposit(party, 0));
+        Assert.Equal("That's your last Pokémon able to battle!", pc.WhyNotDeposit(party, 0, intoABox: false));
+        Assert.Equal(ReleaseOutcome.LastOne, pc.WhetherToRelease(turtwig, party));
+        Assert.Equal(ReleaseOutcome.LastOne, pc.Release(turtwig, party));
+        Assert.Contains(turtwig, party.Members);
+        // The Egg itself may go: the Turtwig stays able
+        Assert.Null(pc.WhyNotDeposit(party, 1));
+        // ... and with a second Pokémon able, either may
+        party.Add(Mon("Starly", 4));
+        Assert.Null(pc.WhyNotDeposit(party, 0));
+    }
+
+    [Fact]
+    public void ACarriedPokemonPutDownOnTheLastAbleOrOnOneABoxWontTakeChangesPlacesWithNobody()
+    {
+        // Put down on a member of the team, the Pokémon carried changes places with it, and the member is carried in
+        // its turn and may be set down in a box: so it is asked what MOVE and STORE ask of it
+        var turtwig = Mon("Turtwig", 5);
+        var egg = new Pokemon(PokemonDatabase.Get("Togepi")!, 1, Gender.Male, Nature.Hardy, false) { IsEgg = true };
+        var party = PartyOf(turtwig);
+        var pc = new PcBoxes();
+        pc.PutIn(0, 0, egg);
+        var notes = new List<string>();
+        var screen = new PCScreen();
+        screen.Open(pc);
+
+        // An Egg out of the box onto the only Pokémon able to battle: refused, the Egg still in hand
+        screen.Zone = StorageZone.Box;
+        screen.Cell = 0;
+        screen.Choose(PcAction.Move, party, pc, notes.Add);
+        Assert.Same(egg, screen.Held);
+        screen.Zone = StorageZone.Party;
+        screen.PartyIndex = 0;
+        screen.Confirm(party, pc, notes.Add);
+        Assert.Equal("That's your last Pokémon able to battle!", notes.Last());
+        Assert.Same(egg, screen.Held);
+        Assert.Equal(new[] { turtwig }, party.Members);
+        Assert.True(screen.Cancel(party, pc));
+        Assert.Same(egg, pc[0, 0]);
+
+        // A Pokémon out of the box may take its place: it comes onto the team whole, so someone able stays
+        var shinx = Mon("Shinx", 3);
+        shinx.CurrentHP = 0;
+        pc.PutIn(0, 1, shinx);
+        screen.Zone = StorageZone.Box;
+        screen.Cell = 1;
+        screen.Choose(PcAction.Move, party, pc, notes.Add);
+        screen.Zone = StorageZone.Party;
+        screen.PartyIndex = 0;
+        screen.Confirm(party, pc, notes.Add);
+        Assert.Equal(new[] { shinx }, party.Members);
+        Assert.Equal(shinx.MaxHP, shinx.CurrentHP);
+        Assert.Same(turtwig, screen.Held);
+        Assert.True(screen.Cancel(party, pc));
+
+        // One holding Mail, and one wearing a Ball Capsule, stay on the team as STORE keeps them there
+        var withMail = Mon("Starly", 4);
+        withMail.HeldItem = ItemDatabase.GetAll().First(i => i.Pocket == ItemPocket.Mail);
+        var withCapsule = Mon("Bidoof", 3);
+        withCapsule.CapsuleId = 1;
+        party = PartyOf(Mon("Piplup", 5), withMail, withCapsule);
+        var kricketot = Mon("Kricketot", 3);
+        pc.PutIn(1, 0, kricketot);
+        screen.Box = 1;
+        screen.Zone = StorageZone.Box;
+        screen.Cell = 0;
+        screen.Choose(PcAction.Move, party, pc, notes.Add);
+        Assert.Same(kricketot, screen.Held);
+        screen.Zone = StorageZone.Party;
+        screen.PartyIndex = 1;
+        screen.Confirm(party, pc, notes.Add);
+        Assert.Equal("Please remove the Mail first.", notes.Last());
+        screen.PartyIndex = 2;
+        screen.Confirm(party, pc, notes.Add);
+        Assert.Equal("Please take the Ball Capsule off first.", notes.Last());
+        Assert.Same(kricketot, screen.Held);
+        Assert.Equal(3, party.Count);
+
+        // The same through the team alone: an Egg picked up off the team and set down on the last able
+        var another = new Pokemon(PokemonDatabase.Get("Happiny")!, 1, Gender.Female, Nature.Hardy, false) { IsEgg = true };
+        party = PartyOf(turtwig, another);
+        Assert.True(screen.Cancel(party, pc));
+        screen.Zone = StorageZone.Party;
+        screen.PartyIndex = 1;
+        screen.Choose(PcAction.Move, party, pc, notes.Add);
+        Assert.Same(another, screen.Held);
+        screen.PartyIndex = 0;
+        screen.Confirm(party, pc, notes.Add);
+        Assert.Equal("That's your last Pokémon able to battle!", notes.Last());
+        Assert.Equal(new[] { turtwig }, party.Members);
+    }
+
+    [Fact]
     public void TheBoxesHaveNamesWallpapersAndMarks()
     {
         var pc = new PcBoxes();

@@ -713,6 +713,14 @@ public class SaveData
 
     /// <summary>The PC's boxes, each Pokémon in its place (plan 06 · R12); null in a save from before.</summary>
     public SavedBoxes? Boxes { get; set; }
+
+    /// <summary>
+    /// Pokémon given while the team and every box were full, kept until a box has a place (<c>GameFlow.HeldAside</c>;
+    /// rulings, "No room for a Pokémon"); left out while there are none, which is every save but that corner's, so no
+    /// version was raised.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public List<SavedPokemonData>? HeldAside { get; set; }
     public List<SavedItemData> Inventory { get; set; } = new();
 
     /// <summary>The order each bag pocket is kept in (plan 12 · Q13), by the pocket's name: "Name" or "Quantity"; empty (as taken) in a save from before, with no version raised.</summary>
@@ -903,6 +911,13 @@ public class SavedPokemonData
     public bool IsShiny { get; set; } = false;
     public int CurrentHP { get; set; } = 20;
     public int Status { get; set; } = 0;
+
+    /// <summary>
+    /// The turns a sleeper has left to sleep (the original keeps them with the condition, in its low three bits); left
+    /// out for one that isn't asleep, and in saves from before it was kept, whose sleepers wake at their first move.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public int SleepTurns { get; set; }
     public int IvHP { get; set; } = 15;
     public int IvAttack { get; set; } = 15;
     public int IvDefense { get; set; } = 15;
@@ -1019,6 +1034,7 @@ public class SavedPokemonData
             IsShiny = p.IsShiny,
             CurrentHP = p.CurrentHP,
             Status = (int)p.Status,
+            SleepTurns = p.Status == StatusCondition.Sleep ? Math.Max(0, p.SleepTurns) : 0,
             IvHP = p.IvHP,
             IvAttack = p.IvAttack,
             IvDefense = p.IvDefense,
@@ -1087,6 +1103,8 @@ public class SavedPokemonData
             Nickname = Nickname == SpeciesName || Nickname == sp.Name ? "" : Nickname,
             CurrentHP = Math.Min(CurrentHP, 999),
             Status = (StatusCondition)Status,
+            // (no sleep is longer than seven turns under any rules: a file that says more is cut to it)
+            SleepTurns = (StatusCondition)Status == StatusCondition.Sleep ? Math.Clamp(SleepTurns, 0, 7) : 0,
             IvHP = IvHP,
             IvAttack = IvAttack,
             IvDefense = IvDefense,

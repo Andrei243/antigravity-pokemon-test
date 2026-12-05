@@ -112,10 +112,10 @@ internal static partial class ModernUi
         Label(Text.Of("cardFlip.level"), p.X + 40, p.Y + 32);
         UiFonts.DrawDisplay(game.ShownLevel.ToString(), p.X + 40, p.Y + 58, 96, 0, Ink);
         Label(Text.Of("cardFlip.coins"), p.X + 300, p.Y + 32);
-        UiFonts.Draw(game.Coins.ToString("N0"), p.X + 300, p.Y + 62, 44, Ink, UiWeight.Black);
+        UiFonts.Draw(Text.Grouped(game.Coins), p.X + 300, p.Y + 62, 44, Ink, UiWeight.Black);
         Label(Text.Of("cardFlip.round"), p.X + 300, p.Y + 140);
         int stake = game.Outcome == CardFlipOutcome.Lost ? 0 : game.Payout;
-        UiFonts.Draw(stake.ToString("N0"), p.X + 300, p.Y + 170, 44, Darker(Gold, 0.2f), UiWeight.Black);
+        UiFonts.Draw(Text.Grouped(stake), p.X + 300, p.Y + 170, 44, Darker(Gold, 0.2f), UiWeight.Black);
         Label(Text.Of("cardFlip.memo"), p.X + 40, p.Y + 372);
         for (int m = 0; m < CardFlipGame.Marks; m++)
         {

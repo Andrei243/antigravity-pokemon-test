@@ -248,16 +248,26 @@ public sealed partial class BattleCore
 
     /// <summary>
     /// The later abilities' say in the accuracy roll (onModifyAccuracy, onSourceModifyAccuracy): Victory Star a tenth
-    /// more for its holder and its allies (4506/4096), and Wonder Skin holds a status move at the target to 50.
+    /// more for its holder and its allies (4506/4096). Wonder Skin has its say before the stages (<see cref="WonderSkinHolds"/>).
     /// </summary>
     private int LaterAccuracy(MoveUse use, Battler target, int rate)
     {
         var user = use.User;
         if (SlotsOf(user.Side).Any(b => b.IsActive && Has(b, "Victory Star"))) rate = rate * 4506 / 4096;
-        bool breaks = LaterItems.Breaks(BattleEffects.Of(user).Any(e => e.IgnoresTargetAbility), target);
-        if (!breaks && use.Move.Category == MoveCategory.Status && use.Move.Accuracy > 50 && Has(target, "Wonder Skin") && target != user)
-            rate = rate * 50 / use.Move.Accuracy;
         return rate;
+    }
+
+    /// <summary>
+    /// Wonder Skin (Showdown's <c>onModifyAccuracy</c>: a status move with an accuracy to roll has it set to 50, "return
+    /// 50"): the move's own accuracy is 50 against the holder, and the stages, the abilities and the items are then
+    /// worked out on that 50 as on any other accuracy. A breaker of abilities goes past it, never past an Ability Shield.
+    /// Until 2026-12-05 the finished rate was scaled by 50 over the move's accuracy instead, which rounds otherwise (a
+    /// Will-O-Wisp from a Wide Lens came to 54 where 50 by eleven tenths is 55) and left a move of 50 or less alone.
+    /// </summary>
+    private bool WonderSkinHolds(MoveUse use, Battler target)
+    {
+        if (use.Move.Category != MoveCategory.Status || target == use.User || !Has(target, "Wonder Skin")) return false;
+        return !LaterItems.Breaks(BattleEffects.Of(use.User).Any(e => e.IgnoresTargetAbility), target);
     }
 
     // ---------------------------------------------------------------- a stat lowered by another
@@ -288,6 +298,25 @@ public sealed partial class BattleCore
     {
         if (!Has(target, "Guard Dog") || stat != StatType.Attack || how != By.Ability || !Has(source, "Intimidate")) return false;
         ChangeStat(target, StatType.Attack, 1, target);
+        return true;
+    }
+
+    /// <summary>
+    /// Inner Focus, Oblivious, Own Tempo and Scrappy against an Intimidate, by the later rules
+    /// (<see cref="Ruleset.IntimidateKeptOff"/>, Generation 8 on; Showdown's <c>onTryBoost</c> of each: an Intimidate's
+    /// change has its Attack taken out, and the ability says so). A breaker of abilities goes past the first three and
+    /// not past Scrappy, which Showdown doesn't mark breakable. Not behind a Substitute, where Showdown's Intimidate
+    /// stops before any ability is asked: the Substitute's own refusal stands. An Adrenaline Orb goes off all the same
+    /// (Showdown's <c>adrenalineorb</c>: it "activates if Intimidate is blocked by an ability"), which Intimidate's own
+    /// code sees to once this has answered.
+    /// </summary>
+    private bool KeepsIntimidateOff(Battler target, Battler source, StatType stat, By how, bool breaks, bool announceFailure)
+    {
+        if (!Rules.IntimidateKeptOff || stat != StatType.Attack || how != By.Ability || !Has(source, "Intimidate") || target.HasSubstitute) return false;
+        string? ability = target.Ability?.Name;
+        bool breakable = ability == "Inner Focus" || ability == "Oblivious" || ability == "Own Tempo";
+        if (!(ability == "Scrappy" || (breakable && !breaks))) return false;
+        if (announceFailure) Say(Text.Of("battle.preventsItsFromBeing", ("target", target.Name), ("ability", AbilityOf(target)), ("stat", BattleText.StatName(stat))));
         return true;
     }
 

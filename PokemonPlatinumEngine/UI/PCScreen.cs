@@ -763,7 +763,13 @@ public partial class PCScreen
             }
             if (PartyIndex < party.Count)
             {
-                // Swapped with the member there, who is carried now
+                // Swapped with the member there, who is carried now and may be set down in a box: so it must be one
+                // the team can spare and a box would take, as MOVE and STORE ask of it
+                if (pc.WhyNotSwapOut(party, PartyIndex, held, HeldFrom.Zone == StorageZone.Box) is { } stays)
+                {
+                    onNotification(stays);
+                    return;
+                }
                 var there = party.Members[PartyIndex];
                 party.RemoveAt(PartyIndex);
                 party.Insert(PartyIndex, FromTheBox(held));

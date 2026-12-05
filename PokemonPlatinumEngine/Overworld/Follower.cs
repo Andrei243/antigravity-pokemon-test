@@ -204,6 +204,7 @@ public sealed class Follower
         Settle();
         playerHeading = null;
         Who = twin;
+        onADeck = false;
     }
 
     /// <summary>
@@ -233,6 +234,31 @@ public sealed class Follower
         }
         Who.WalkBlend += ((moved > 0.001f ? 1f : 0f) - Who.WalkBlend) * Math.Min(1f, dt * 12f);
     }
+
+    /// <summary>
+    /// They stand on what whoever they follow stands on (found 2026-12-05): on a tile with a bridge's deck over the
+    /// ground, the deck where the leader's height is nearer it and the ground under it otherwise, which is the map's
+    /// own choice for whoever comes onto such a tile (<see cref="Map.SurfaceAt"/>). Behind a player crossing a bridge
+    /// they walked on the ground under its deck, their head through its planks. A height the map gave them elsewhere
+    /// (<see cref="NPC.Level"/>) is left alone: only one given here is taken back as they come off the deck.
+    /// </summary>
+    public void KeepFooting(Map map, float leaderHeight)
+    {
+        if (!map.HasDecks) return;
+        if (map.DeckAt(Who.GridX, Who.GridY) is { } deck && map.SurfaceAt(Who.GridX, Who.GridY, leaderHeight).OnDeck)
+        {
+            Who.Level = deck;
+            onADeck = true;
+        }
+        else if (onADeck)
+        {
+            Who.Level = null;
+            onADeck = false;
+        }
+    }
+
+    // Whether the height they stand at was given by KeepFooting (a deck's)
+    private bool onADeck;
 
     /// <summary>Ends a step under way where it was going: a script takes them over.</summary>
     public void Settle()

@@ -143,7 +143,7 @@ internal static partial class ModernUi
         var side = new Rectangle(48 - (1f - ease) * 200f, 48, 420, 132);
         Panel(side, 26);
         Label(Text.Of("rouletteTable.coins"), side.X + 26, side.Y + 18);
-        UiFonts.Draw(w.Coins.ToString("N0"), side.X + 26, side.Y + 50, 48, Ink, UiWeight.Black);
+        UiFonts.Draw(Text.Grouped(w.Coins), side.X + 26, side.Y + 50, 48, Ink, UiWeight.Black);
         Label(Text.Of("rouletteTable.balls"), side.X + 250, side.Y + 18);
         for (int i = 0; i < RouletteRound.BallsPerRound; i++)
             RouletteBallAt(new Vector2(side.X + 262 + (i % 3) * 44, side.Y + 70 + (i / 3) * 40), 15, i < RouletteRound.BallsPerRound - w.BallsThisRound ? 1f : 0.25f);

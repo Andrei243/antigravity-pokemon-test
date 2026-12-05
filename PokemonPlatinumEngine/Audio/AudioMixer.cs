@@ -152,6 +152,8 @@ public sealed class AudioMixer
     private uint dither = 0x2545F491u;
     private Song? pending;
     private bool pendingNight;
+    // Stop was asked and nothing has been asked to play since: the song still sounding is on its way out for good
+    private bool stopping;
     private float musicGain = 1f;
     private float fadeTarget = 1f;
     private float fadeRate;
@@ -324,11 +326,16 @@ public sealed class AudioMixer
         {
             var current = pending ?? musicNow.Song;
             bool samePending = pending != null && pending.Id == song.Id && pendingNight == night;
-            if (!immediate && (samePending || (pending == null && current?.Id == song.Id && musicNow.Night == night && musicNow.Playing)))
+            // (a song that is fading out after Stop is no longer "the song playing": asked for again, it is to play,
+            // so it waits for the fade's end and starts afresh, as it would have had the stop been let finish. Taken
+            // for playing, it was left to fade out and nothing brought it back: a scene skipped runs its
+            // `music stop` and `music area` in one frame)
+            if (!immediate && (samePending || (pending == null && !stopping && current?.Id == song.Id && musicNow.Night == night && musicNow.Playing)))
                 return;
 
             pending = song;
             pendingNight = night;
+            stopping = false;
             if (immediate || musicNow.Song == null || musicGain <= 0.001f)
             {
                 StartPending();
@@ -347,6 +354,7 @@ public sealed class AudioMixer
         lock (gate)
         {
             pending = null;
+            stopping = true;
             fadeTarget = 0f;
             fadeRate = 1f / FadeOutTime;
         }
@@ -535,6 +543,7 @@ public sealed class AudioMixer
         if (other?.Song != null) other.Stop();
         player.Start(pending!, pendingNight);
         pending = null;
+        stopping = false;
         musicGain = fanfareActive ? 0f : 1f;
         fadeTarget = musicGain;
     }
@@ -666,7 +675,10 @@ public sealed class AudioMixer
                             fanfareActive = false;
                             if (pending != null) StartPending();
                             musicGain = 0f;
-                            fadeTarget = 1f;
+                            // The music comes back under the fanfare's tail, unless it was stopped meanwhile: a
+                            // stop asked while the fanfare played holds, and the song it held back is ended by the
+                            // fade's own check on the next stretch
+                            fadeTarget = stopping ? 0f : 1f;
                             fadeRate = 1f / ResumeTime;
                         }
                     }

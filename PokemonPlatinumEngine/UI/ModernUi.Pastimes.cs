@@ -190,15 +190,15 @@ internal static partial class ModernUi
             Label(label, purse.X + 30, purse.Y + y);
             UiFonts.Draw(value, purse.X + 30, purse.Y + y + 26, 56, ink, UiWeight.Black);
         }
-        Count(Text.Of("slots.coins"), m.Coins.ToString("N0"), 24, Ink);
-        Count(Text.Of("slots.win"), m.Payout.ToString("N0"), 144, m.Payout > 0 ? Selection : Muted);
+        Count(Text.Of("slots.coins"), Text.Grouped(m.Coins), 24, Ink);
+        Count(Text.Of("slots.win"), Text.Grouped(m.Payout), 144, m.Payout > 0 ? Selection : Muted);
         Count(Text.Of("slots.bet"), (m.WaitsForBet ? 0 : m.InBonus ? SlotMachine.BonusBet : SlotMachine.Bet).ToString(), 264, Ink);
         if (m.InBonus)
         {
             Count(Text.Of("slots.round"), m.Rounds.ToString(), 384, Ink);
             Label(Text.Of("slots.gamesLeft"), purse.X + 200, purse.Y + 384);
             UiFonts.Draw(m.GamesLeft.ToString(), purse.X + 200, purse.Y + 410, 56, Ink, UiWeight.Black);
-            Count(Text.Of("slots.bonusWon"), m.BonusCoins.ToString("N0"), 504, Gold);
+            Count(Text.Of("slots.bonusWon"), Text.Grouped(m.BonusCoins), 504, Gold);
         }
 
         // ---- the notice a machine stops with, and the keys
@@ -296,7 +296,7 @@ internal static partial class ModernUi
         var r = new Rectangle(32, 32, 440, 96);
         Panel(r, 24);
         Label(Text.Of("pastimes.coins"), r.X + 28, r.Y + 18);
-        UiFonts.Draw(coins.ToString("N0"), r.X + 28, r.Y + 44, 36, Ink, UiWeight.Black);
+        UiFonts.Draw(Text.Grouped(coins), r.X + 28, r.Y + 44, 36, Ink, UiWeight.Black);
         Label(Text.Of("pastimes.money"), r.X + 212, r.Y + 18);
         Money(r.X + 212, r.Y + 64, money, 36, Ink);
     }

@@ -75,6 +75,46 @@ public class SlotMigrationTests : IDisposable
     }
 
     [Theory]
+    [InlineData(1, false)]
+    [InlineData(2, false)]
+    [InlineData(3, true)]
+    public void AMoveTakesTheAutosaveOfEitherOfItsSlotsAndNoOthers(int autosaveOf, bool stays)
+    {
+        // An autosave is its slot's game from before the move (plan 12 · Q3): taken up after it, the six would be in
+        // both saves (the source's) or in neither (the receiving one's)
+        var source = SaveWith("Lucas", 8);
+        Write(1, source);
+        Write(2, SaveWith("Dawn", 0));
+        Write(3, SaveWith("Barry", 0));
+        Assert.True(AutosaveFile.Write(paths, autosaveOf, Read(autosaveOf)));
+        Assert.Equal(autosaveOf, AutosaveFile.SlotOf(paths));
+
+        Assert.Equal(MigrationBlock.None, SlotMoves.Move(paths, 1, 2, IdsOf(source, 6)));
+
+        Assert.Equal(stays, AutosaveFile.Exists(paths));
+    }
+
+    [Theory]
+    [InlineData(1, 1)]
+    [InlineData(1, 2)]
+    [InlineData(2, 1)]
+    [InlineData(2, 2)]
+    [InlineData(3, 1)]
+    public void AMoveFinishedByTheNextStartTakesTheAutosaveTooWhereverItStopped(int crashedAfter, int autosaveOf)
+    {
+        var source = SaveWith("Lucas", 8);
+        Write(1, source);
+        Write(2, SaveWith("Dawn", 0));
+        // (written after the saves, as a game left without a save by hand leaves it; the crash comes with the move)
+        Assert.True(AutosaveFile.Write(paths, autosaveOf, Read(autosaveOf)));
+
+        Assert.Equal(MigrationBlock.CouldNotSave, SlotMoves.Move(paths, 1, 2, IdsOf(source, 6), write => write == crashedAfter));
+        Assert.Equal(1, SlotMoves.Resolve(paths));
+
+        Assert.False(AutosaveFile.Exists(paths));
+    }
+
+    [Theory]
     [InlineData(1)]
     [InlineData(2)]
     [InlineData(3)]

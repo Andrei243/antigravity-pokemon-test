@@ -202,7 +202,7 @@ public static partial class DamageCalculator
             {
                 if (typed && result.IsSuperEffective && myHold == "PowerUpSe") final.Add(In(100 + myParam, 100));
                 else if (myHold == "HpDrainOnAtk") final.Add(In(100 + myParam, 100));
-                else if (myHold == "BoostRepeated") final.Add(4096 + 819 * Math.Min(5, Math.Max(0, attacker.Volatile.MetronomeCount - 1)));
+                else if (myHold == "BoostRepeated") final.Add(MetronomeSteps[Math.Clamp(attacker.Volatile.MetronomeCount, 0, MetronomeSteps.Length - 1)]);
             }
             if (typed && !selfHit) LaterFinal(final, attacker, defender, move, mine, theirs, result.TypeMultiplier);
             int finalMod = Formulas.Chain(final, 41, 131072);
@@ -213,5 +213,14 @@ public static partial class DamageCalculator
 
         /// <summary>A bonus the original writes as a fraction, in 4096ths, rounded down (a Life Orb's 130/100 is 5324).</summary>
         private static int In(int numerator, int denominator) => numerator * 4096 / denominator;
+
+        /// <summary>
+        /// A Metronome's bonus by the times its holder has used the move in a row before this one (Showdown's
+        /// <c>metronome</c> item, <c>dmgMod</c> by <c>numConsecutive</c>): nothing on the first use, a fifth more on each
+        /// after it and twice from the sixth on. The table's last step is 820, not 819. The count is the one Platinum
+        /// keeps (<c>Volatiles.MetronomeCount</c>, nought on a move's first use): read one behind until 2026-12-05, the
+        /// second use in a row had no bonus and the item never reached twice.
+        /// </summary>
+        private static readonly int[] MetronomeSteps = { 4096, 4915, 5734, 6553, 7372, 8192 };
     }
 }

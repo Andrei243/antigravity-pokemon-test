@@ -205,7 +205,7 @@ public sealed class PcBoxes
     }
 
     /// <summary>Whether a Pokémon of the team can still battle (the original counts those that aren't eggs and have HP).</summary>
-    private static bool CanBattle(Pokemon p) => p.CurrentHP > 0;
+    private static bool CanBattle(Pokemon p) => !p.IsEgg && p.CurrentHP > 0;
 
     /// <summary>Whether it holds Mail, which keeps it out of the boxes and from being released (the original's checks).</summary>
     public static bool HoldsMail(Pokemon p) => p.HeldItem?.Pocket == ItemPocket.Mail;
@@ -223,6 +223,22 @@ public sealed class PcBoxes
         // BoxText_DetachBallCapsule: a Pokémon goes into a box with a plain ball (plan 06 · R17b)
         if (pokemon.CapsuleId != 0) return Text.Of("boxes.removeCapsule");
         if (intoABox && IsFull) return Text.Of("boxes.full");
+        return null;
+    }
+
+    /// <summary>
+    /// Why a member of the team can't change places with a Pokémon carried, or null if it can. The member is carried
+    /// in its turn and may be set down in a box, so it must be one the team can spare with the newcomer in its place
+    /// (the last able to battle stays unless the newcomer can battle; one out of a box comes onto the team whole,
+    /// <see cref="AsWithdrawn"/>) and one a box would take: no Mail, no Ball Capsule, as <see cref="WhyNotDeposit"/>.
+    /// </summary>
+    public string? WhyNotSwapOut(Party party, int index, Pokemon incoming, bool fromABox)
+    {
+        var pokemon = party.Members[index];
+        bool incomingCanBattle = !incoming.IsEgg && (fromABox || incoming.CurrentHP > 0);
+        if (CanBattle(pokemon) && !incomingCanBattle && party.Members.Count(CanBattle) < 2) return Text.Of("boxes.lastAble");
+        if (HoldsMail(pokemon)) return Text.Of("boxes.removeMail");
+        if (pokemon.CapsuleId != 0) return Text.Of("boxes.removeCapsule");
         return null;
     }
 

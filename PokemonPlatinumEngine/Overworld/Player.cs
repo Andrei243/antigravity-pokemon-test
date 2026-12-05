@@ -556,6 +556,15 @@ public class Player
     }
 
     /// <summary>
+    /// Whether the player is in the water, on the back of the Pokémon that carries them: surfing, and not on the hop
+    /// off it. On the hop from the shore onto it, and on the hop off, they are in the air over whatever they leave or
+    /// land on, while the Pokémon waits in the water (<see cref="Mount"/> is its place on both). What is drawn asks
+    /// this to tell who is under a deck that lies on the water (style guide, "Relief", "Whoever goes under a bridge
+    /// goes under it"): a surfer is, and whoever hops off its planks onto the Pokémon's back isn't.
+    /// </summary>
+    public bool Afloat => Mode == TravelMode.Surfing && !mounting && !(IsMoving && stepKind == StepKind.Land);
+
+    /// <summary>
     /// The Pokémon that carries the player on the water, by the name its model goes by (<see cref="Models.Pokemon.ModelName"/>):
     /// the one whose Surf was used (plan 10 · F1). Null draws the swimmer every Pokémon shares.
     /// </summary>

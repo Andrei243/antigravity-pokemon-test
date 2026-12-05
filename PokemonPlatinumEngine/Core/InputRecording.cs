@@ -83,14 +83,30 @@ public sealed class InputRecording
             string Named(IReadOnlyList<string> list) => list.Count == 0 ? "none" : string.Join(", ", list);
             return $"The recording was made with the packs {Named(Packs)} and this game has {Named(packs)} in use: it would play otherwise, so it isn't played.";
         }
+        if (Saves.Keys.FirstOrDefault(name => !TitleFiles.Contains(name)) is { } stray)
+            return $"The recording brings a file the title never reads ({Shown(stray)}): it is no recording of this game's, so it isn't played.";
         return null;
     }
+
+    /// <summary>
+    /// The names a recording may bring its files under: the ones <see cref="SavesIn"/> reads and no other. A name is
+    /// taken as it is written, so nothing rooted and nothing that climbs out of the folder is among them (a recording
+    /// is a file someone else may have sent).
+    /// </summary>
+    public static IReadOnlySet<string> TitleFiles { get; } = TitleFilesInOrder.ToHashSet(StringComparer.Ordinal);
+
+    // (in the order a recording has always written them)
+    private static string[] TitleFilesInOrder => SavePaths.OwnFiles().Append(SaveManager.BackupOf(SavePaths.AutosaveName)).Distinct().ToArray();
+
+    /// <summary>A name out of a file, cut short and with nothing in it a terminal would act on.</summary>
+    private static string Shown(string name) =>
+        new string((name.Length > 60 ? name[..60] + "..." : name).Select(c => char.IsControl(c) ? '?' : c).ToArray());
 
     /// <summary>The files the title would read in a folder now, for a recording's header.</summary>
     public static Dictionary<string, byte[]> SavesIn(string folder)
     {
         var files = new Dictionary<string, byte[]>(StringComparer.Ordinal);
-        foreach (string name in SavePaths.OwnFiles().Append(SaveManager.BackupOf(SavePaths.AutosaveName)).Distinct())
+        foreach (string name in TitleFilesInOrder)
         {
             string path = Path.Combine(folder, name);
             try
@@ -102,9 +118,14 @@ public sealed class InputRecording
         return files;
     }
 
-    /// <summary>Lays the title's files down in a folder, as they were when the session began.</summary>
+    /// <summary>
+    /// Lays the title's files down in a folder, as they were when the session began. Nothing is written under a name
+    /// the title doesn't read (<see cref="TitleFiles"/>): such a recording throws before any file is laid.
+    /// </summary>
     public void LaySaves(string folder)
     {
+        if (Saves.Keys.FirstOrDefault(name => !TitleFiles.Contains(name)) is { } stray)
+            throw new InvalidDataException($"The recording brings a file the title never reads ({Shown(stray)}).");
         Directory.CreateDirectory(folder);
         foreach (var (name, bytes) in Saves) File.WriteAllBytes(Path.Combine(folder, name), bytes);
     }
@@ -184,17 +205,20 @@ public sealed class InputRecording
         string settings = r.ReadString();
         var offset = TimeSpan.FromTicks(r.ReadInt64());
         string? region = r.ReadString() is { Length: > 0 } named ? named : null;
-        int files = r.ReadInt32();
+        int files = Count(r, MostFiles, "files");
         for (int i = 0; i < files; i++)
         {
             string name = r.ReadString();
-            saves[name] = r.ReadBytes(r.ReadInt32());
+            int length = Count(r, MostFileBytes, "bytes in a file");
+            byte[] bytes = r.ReadBytes(length);
+            if (bytes.Length != length) throw new EndOfStreamException("The recording ends in the middle of one of its files.");
+            saves[name] = bytes;
         }
         var packs = new List<string>();
         bool firstRun = false;
         if (format >= 3)
         {
-            int count = r.ReadInt32();
+            int count = Count(r, MostPacks, "packs");
             for (int i = 0; i < count; i++) packs.Add(r.ReadString());
             firstRun = r.ReadBoolean();
         }
@@ -217,8 +241,9 @@ public sealed class InputRecording
             FirstRun = firstRun,
             RegionsTogether = together
         };
-        int frames = r.ReadInt32();
-        recording.Frames.Capacity = frames;
+        int frames = Count(r, MostFrames, "frames");
+        // (room made for what the file says only up to a point: the count is the file's word, not yet its frames)
+        recording.Frames.Capacity = Math.Min(frames, 1 << 20);
         for (int i = 0; i < frames; i++)
         {
             var frame = new InputFrame(r.ReadSingle(), r.ReadInt64(), new ActionFrame(r.ReadUInt32(), r.ReadUInt32()), (WindowEvents)r.ReadByte());
@@ -227,16 +252,28 @@ public sealed class InputRecording
             if (format >= 4) frame = frame with { Actions = frame.Actions with { MoveX = r.ReadSByte(), MoveY = r.ReadSByte() } };
             recording.Frames.Add(frame);
         }
-        int checkpoints = r.ReadInt32();
+        int checkpoints = Count(r, MostFrames, "rows of the hash");
         for (int i = 0; i < checkpoints; i++)
         {
             int frame = r.ReadInt32();
             double seconds = r.ReadDouble();
-            var hash = new uint[r.ReadInt32()];
+            var hash = new uint[Count(r, MostHashGroups, "groups in a row of the hash")];
             for (int k = 0; k < hash.Length; k++) hash[k] = r.ReadUInt32();
             recording.Checkpoints.Add(new MovieCheckpoint(frame, seconds, hash));
         }
         return recording;
+    }
+
+    // What a recording can hold at the very most: a count past these is a damaged file or no recording at all, and
+    // is told as one (the callers catch InvalidDataException) where a negative or a huge count would throw from
+    // deep inside the reader, or ask for gigabytes before the file's end is found.
+    private const int MostFiles = 64, MostFileBytes = 256 << 20, MostPacks = 4096, MostFrames = 200_000_000, MostHashGroups = 4096;
+
+    private static int Count(BinaryReader r, int most, string what)
+    {
+        int count = r.ReadInt32();
+        if (count < 0 || count > most) throw new InvalidDataException($"The recording is damaged: it says it holds {count} {what}.");
+        return count;
     }
 
     public void WriteTo(string path)

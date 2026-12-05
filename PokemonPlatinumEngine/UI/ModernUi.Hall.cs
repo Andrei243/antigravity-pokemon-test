@@ -48,7 +48,7 @@ internal static partial class ModernUi
         var foot = new Rectangle(Margin, 916 + rise, sw - Margin * 2, 116);
         Panel(foot, 34);
         UiFonts.DrawCentered(screen.Step == HallBoardStep.Pick ? screen.Prompt : Text.Of("hallBoard.prompt.choose"), foot.X + 48, foot.Y + foot.Height / 2f, 38, Ink, UiWeight.ExtraBold);
-        string streak = $"{challenge.Streak:N0}", battle = $"{challenge.Battle + 1} / {BattleHallChallenge.BattlesPerRound}";
+        string streak = $"{Text.Grouped(challenge.Streak)}", battle = $"{challenge.Battle + 1} / {BattleHallChallenge.BattlesPerRound}";
         float sx = foot.X + foot.Width - 48 - Math.Max(UiFonts.Measure(streak, 44, UiWeight.Black), UiFonts.Measure(Text.Of("records.streak"), 20, UiWeight.Black));
         Label(Text.Of("records.streak"), sx, foot.Y + 20);
         UiFonts.Draw(streak, sx, foot.Y + 46, 44, Ink, UiWeight.Black);

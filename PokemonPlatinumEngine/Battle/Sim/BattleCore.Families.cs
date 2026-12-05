@@ -93,7 +93,7 @@ public sealed partial class BattleCore
         ["IncreasePowerWithLessHp"] = new() { BasePower = (b, use, t) => FlailPower(use.User.Pokemon!) },
         ["IncreasePowerWithMoreHp"] = new() { BasePower = (b, use, t) => 1 + 120 * t.Pokemon!.CurrentHP / t.Pokemon.MaxHP },
         ["DecreasePowerWithLessUserHp"] = new() { BasePower = (b, use, t) => Math.Max(1, use.Data.Power * use.User.Pokemon!.CurrentHP / use.User.Pokemon.MaxHP) },
-        ["IncreasePowerWithWeight"] = new() { BasePower = (b, use, t) => WeightPower(WeightOf(t)) },
+        ["IncreasePowerWithWeight"] = new() { BasePower = (b, use, t) => WeightPower(WeightOf(t), b.Rules) },
         ["PowerBasedOnLowSpeed"] = new()
         {
             // Gyro Ball: 1 + 25 × the target's Speed over the user's, no more than 150
@@ -279,7 +279,6 @@ public sealed partial class BattleCore
         return pixels <= 1 ? 200 : pixels <= 5 ? 150 : pixels <= 12 ? 100 : pixels <= 21 ? 80 : pixels <= 42 ? 40 : 20;
     }
 
-    /// <summary>Low Kick and Grass Knot by the target's weight in tenths of a kilogram (<c>sWeightToPower</c>).</summary>
     /// <summary>Hidden Power's power: the second bit of each IV (<c>BtlCmd_CalcHiddenPowerParams</c>), or the rules' fixed one.</summary>
     internal static int HiddenPowerPower(Pokemon p, Ruleset rules)
     {
@@ -296,11 +295,19 @@ public sealed partial class BattleCore
         return PlatinumTypeOrder[id];
     }
 
-    internal static int WeightPower(Pokemon p) => WeightPower(p.Weight);
+    internal static int WeightPower(Pokemon p, Ruleset rules) => WeightPower(p.Weight, rules);
 
-    internal static int WeightPower(float kg)
+    /// <summary>
+    /// Low Kick and Grass Knot by the target's weight in tenths of a kilogram. Platinum's bands end at their mark
+    /// (<c>sWeightToPower</c>, read with <c>&gt;=</c> the weight: 20 up to 10.0 kg, 40 up to 25.0, 60 up to 50.0, 80 up
+    /// to 100.0, 100 up to 200.0, 120 past it); every other generation's begin there (<see cref="Ruleset.WeightBandsFromTheirMark"/>,
+    /// Showdown's <c>lowkick</c>: 40 from 10.0 kg, 60 from 25.0, 80 from 50.0, 100 from 100.0, 120 from 200.0).
+    /// </summary>
+    internal static int WeightPower(float kg, Ruleset rules)
     {
         int weight = (int)Math.Round(kg * 10f);
+        if (rules.WeightBandsFromTheirMark)
+            return weight >= 2000 ? 120 : weight >= 1000 ? 100 : weight >= 500 ? 80 : weight >= 250 ? 60 : weight >= 100 ? 40 : 20;
         return weight <= 100 ? 20 : weight <= 250 ? 40 : weight <= 500 ? 60 : weight <= 1000 ? 80 : weight <= 2000 ? 100 : 120;
     }
 

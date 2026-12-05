@@ -1557,8 +1557,16 @@ public sealed class AreaObject
     /// </summary>
     public int? Y { get; set; }
 
-    /// <summary>For a trainer: how they watch for the player; left out for everyone else.</summary>
+    /// <summary>
+    /// For a trainer: how they watch for the player; left out for everyone else. The original's trainer type by name:
+    /// <c>normal</c> looks the way they face, <see cref="ViewsAllDirections"/> every way at once, and the rest
+    /// (<c>face_sides</c>, <c>face_clockwise</c>, <c>spin_counterclockwise</c>...) are how they turn while they wait,
+    /// which the original's sight check reads as <c>normal</c> (<c>trainer_encounter.c</c>, <c>GetTrainerType</c>).
+    /// </summary>
     public string? Trainer { get; set; }
+
+    /// <summary>The <see cref="Trainer"/> of one who watches north, south, west and east at once (<c>TRAINER_TYPE_VIEW_ALL_DIRECTIONS</c>).</summary>
+    public const string ViewsAllDirections = "view_all_directions";
 
     /// <summary>For a trainer: how many tiles ahead they see the player.</summary>
     public int? Sight { get; set; }

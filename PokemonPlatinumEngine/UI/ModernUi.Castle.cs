@@ -47,7 +47,7 @@ internal static partial class ModernUi
         var foot = new Rectangle(Margin, ContentTop + cardH + gap + rise, 3 * cardW + 2 * gap, ContentBottom - ContentTop - cardH - gap);
         Panel(foot, 34);
         Label(Text.Of("castleScreen.castlePoints"), foot.X + 44, foot.Y + 36);
-        UiFonts.Draw(Text.Of("castleScreen.cp", ("points", screen.Points.ToString("N0"))), foot.X + 44, foot.Y + 66, 64, Ink, UiWeight.Black);
+        UiFonts.Draw(Text.Of("castleScreen.cp", ("points", Text.Grouped(screen.Points))), foot.X + 44, foot.Y + 66, 64, Ink, UiWeight.Black);
         float rx = foot.X + 420;
         foreach (var rank in screen.Own ? new[] { CastleRank.Healing, CastleRank.Rentals } : new[] { CastleRank.Summary })
         {
@@ -284,6 +284,6 @@ internal static partial class ModernUi
         var r = new Rectangle(32, 32, 300, 96);
         Panel(r, 24);
         Label(Text.Of("castleScreen.castlePoints"), r.X + 28, r.Y + 18);
-        UiFonts.Draw(Text.Of("castleScreen.cp", ("points", points.ToString("N0"))), r.X + 28, r.Y + 44, 36, Ink, UiWeight.Black);
+        UiFonts.Draw(Text.Of("castleScreen.cp", ("points", Text.Grouped(points))), r.X + 28, r.Y + 44, 36, Ink, UiWeight.Black);
     }
 }

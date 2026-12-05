@@ -272,6 +272,11 @@ public partial class GameEngine
             SpecialBalls = file.SpecialBalls,
             EmeraldSafari = file.EmeraldSafari,
             MoveHints = MoveHintsOn,
+            // The tales the battle began with (plan 46 · CP11), as both ways into a battle hand them over: left out,
+            // a battle in which one was told is refused as it is caught up, with its file already gone
+            Tales = file.Tales,
+            // And, for a wild Pokémon, how it was met, for the mark of a catch still to come (plan 10 · F9)
+            Encounter = rules.WildPokemon.Count > 0 ? new MarkMoment(GameClock.Now, FieldWeatherHere(), suspension.Hooked, Charms.Held(flow.Bag, Charms.Mark)) : null,
             TrainerLines = TrainerLinesOn,
             NoBattleItems = file.NoBattleItems,
             OffersSwitch = file.OffersSwitch,
@@ -294,7 +299,7 @@ public partial class GameEngine
         battleHooked = suspension.Hooked;
         retryAsked = false;
         var battle = new BattleEngine(setup);
-        if (!battle.CatchUp(file.Record.Answers))
+        if (!battle.CatchUp(file.Record.Answers, file.Record.Learned))
         {
             Log.Warn($"The battle suspended beside slot {slot} didn't play back as it was fought; the game goes on from where it began.");
             ForgetTheBattlesStart();

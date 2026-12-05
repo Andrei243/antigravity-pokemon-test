@@ -896,7 +896,7 @@ internal sealed partial class AiThinking
                 power = m < 5 ? 10 : m < 15 ? 30 : m < 35 ? 50 : m < 65 ? 70 : m < 85 ? 90 : m < 95 ? 110 : 150;
                 break;
             case "Sonic Boom": fixedDamage = 20; break;
-            case "Low Kick" or "Grass Knot": power = BattleCore.WeightPower(target.Pokemon); break;
+            case "Low Kick" or "Grass Knot": power = BattleCore.WeightPower(target.Pokemon, Battle.Rules); break;
         }
 
         var use = type is { } t && t != data.Type ? data.OfType(t) : data;

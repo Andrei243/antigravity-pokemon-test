@@ -64,7 +64,7 @@ internal static partial class ModernUi
         {
             (Text.Of("cafe.orders.served"), shift.Served.ToString(), Darker(Green, 0.1f)),
             (Text.Of("cafe.orders.left"), shift.Left.ToString(), shift.Left > 0 ? Red : Ink),
-            (Text.Of("cafe.orders.tips"), "$" + shift.Tips.ToString("N0"), Ink)
+            (Text.Of("cafe.orders.tips"), "$" + Text.Grouped(shift.Tips), Ink)
         };
         for (int i = 0; i < columns.Length; i++)
         {
@@ -183,7 +183,7 @@ internal static partial class ModernUi
         var till = new Rectangle(1400, 140 + drop, 440, 320);
         Panel(till, 30, border: 6, frame: CafeStampInk);
         Label(Text.Of("cafe.orders.tips"), till.X + 36, till.Y + 30);
-        UiFonts.DrawDisplay("$" + shift.Tips.ToString("N0"), till.X + 36, till.Y + 58, 72, 0, Ink);
+        UiFonts.DrawDisplay("$" + Text.Grouped(shift.Tips), till.X + 36, till.Y + 58, 72, 0, Ink);
         Label(Text.Of("cafe.orders.served"), till.X + 36, till.Y + 180);
         UiFonts.Draw(shift.Served.ToString(), till.X + 36, till.Y + 208, 48, Green, UiWeight.Black);
         Label(Text.Of("cafe.orders.left"), till.X + 220, till.Y + 180);

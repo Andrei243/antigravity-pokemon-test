@@ -90,7 +90,7 @@ public sealed class PinballScreen : IPointable
         if ((events & PinballEvent.Bonus) != 0)
         {
             AudioManager.PlaySound("hit_super");
-            Line = Text.Of("cabinet.pinball.line.bonus", ("points", Pinball.BonusScore.ToString("N0")));
+            Line = Text.Of("cabinet.pinball.line.bonus", ("points", Text.Grouped(Pinball.BonusScore)));
         }
         if ((events & PinballEvent.Drain) != 0)
         {
@@ -105,7 +105,7 @@ public sealed class PinballScreen : IPointable
     {
         Played = true;
         Phase = PinballPhase.Result;
-        Line = Text.Of("cabinet.pinball.line.over", ("score", Score.ToString("N0")), ("coins", Outcome));
+        Line = Text.Of("cabinet.pinball.line.over", ("score", Text.Grouped(Score)), ("coins", Outcome));
     }
 
     public void Move(int dx, int dy)

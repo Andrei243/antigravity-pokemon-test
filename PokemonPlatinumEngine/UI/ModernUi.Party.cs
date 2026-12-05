@@ -235,14 +235,14 @@ internal static partial class ModernUi
         else
         {
             Label(Text.Of("summary.expPoints"), x + 260, who.Y + 752);
-            UiFonts.Draw(p.CurrentExp.ToString("N0"), x + 260, who.Y + 776, 34, Ink, UiWeight.Black);
+            UiFonts.Draw(Text.Grouped(p.CurrentExp), x + 260, who.Y + 776, 34, Ink, UiWeight.Black);
 
             // A locked heart's gauge stands where the EXP bar does (plan 44 · SD2): its five bars and the EXP held
             if (p.Lock is { } locked)
             {
                 Label(Text.Of("summary.heartLock", ("bars", locked.BarsLeft)), x, who.Y + 820);
                 LockGauge(new Rectangle(x, who.Y + 846, who.Width - 88, 18), locked);
-                UiFonts.Draw(Text.Of("summary.expHeld", ("exp", locked.HeldExp.ToString("N0"))), x, who.Y + 874, 22, Muted, UiWeight.ExtraBold);
+                UiFonts.Draw(Text.Of("summary.expHeld", ("exp", Text.Grouped(locked.HeldExp))), x, who.Y + 874, 22, Muted, UiWeight.ExtraBold);
                 goto afterExp;
             }
             // At the game's level cap (plan 18 · W4: 100 in Platinum, 300 by the modern rules since plan 46 · CP15)
@@ -251,7 +251,7 @@ internal static partial class ModernUi
             bool held = !top && Models.LevelCaps.Holds(p, heldAt);
             float up = held ? 14 : 0;
             Label(top ? Text.Of("summary.topLevel") : Text.Of("summary.toLevel", ("level", p.Level + 1)), x, who.Y + 834 - up);
-            string toNext = top ? "" : Math.Max(0, p.ExpForNextLevel - p.CurrentExp).ToString("N0");
+            string toNext = top ? "" : Text.Grouped(Math.Max(0, p.ExpForNextLevel - p.CurrentExp));
             UiFonts.Draw(toNext, who.X + who.Width - 44 - UiFonts.Measure(toNext, 24, UiWeight.Black), who.Y + 830 - up, 24, Ink, UiWeight.Black);
             ExpBar(new Rectangle(x, who.Y + 864 - up, who.Width - 88, 12), top ? 1f : p.ExpProgressRatio);
             if (held) UiFonts.Draw(Text.Of("summary.heldAt", ("level", heldAt!.Value)), x, who.Y + 868, 22, Muted, UiWeight.ExtraBold);

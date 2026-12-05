@@ -36,7 +36,7 @@ public sealed partial class ScriptRunner
             case "menu":
             {
                 var drinks = cafe.Drinks;
-                var rows = drinks.Select(d => Text.Of("cafe.menu.row", ("drink", DrinkName(d.Id)), ("price", d.Price.ToString("N0"))))
+                var rows = drinks.Select(d => Text.Of("cafe.menu.row", ("drink", DrinkName(d.Id)), ("price", Text.Grouped(d.Price))))
                     .Append(Text.Of("scriptLines.noThanks")).ToList();
                 chosenDrink = null;
                 host.Ask(speakerShown, Text.Of("cafe.menu.question"), rows, cancel: drinks.Count);

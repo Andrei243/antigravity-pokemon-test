@@ -384,7 +384,9 @@ public sealed partial class BattleCore
         }
         // The Great Marsh and Pal Park have their own balls and nothing else
         if (Kind is BattleKind.Safari or BattleKind.PalPark)
-            return item.Name != "Safari Ball" ? Text.Of("battle.onlyTheBallsYou") : SpecialBalls <= 0 ? Text.Of("battle.youHaveNoBalls") : null;
+            return item.Name != "Safari Ball" ? Text.Of("battle.onlyTheBallsYou") : SpecialBalls <= 0 ? Text.Of("battle.youHaveNoBalls")
+                // (a Safari catch joins the team or a box like any other: none without a place for it)
+                : NoRoomForACatch ? NoRoomRefusal : null;
         if (item.Name == "Safari Ball") return Text.Of("battle.safariBallsAreFor");
         // The Bug-Catching Contest's Sport Balls and nothing else, and those only there (plan 15 · E5)
         if (Conditions.OnlyBall is { } only)
@@ -407,6 +409,8 @@ public sealed partial class BattleCore
             if (Conditions.CatchCeiling > 0 && EnemySlots.FirstOrDefault(f => f.IsActive)?.Pokemon is { } strong && strong.Level > Conditions.CatchCeiling)
                 return Text.Of("battle.tooStrongToCatch");
             if (EnemySlots.Count(f => f.IsActive) is > 1 and var standing) return NoAim(standing);
+            // With the team and every box full the catch would have nowhere to go (battle_bag.c's last check of a ball)
+            if (NoRoomForACatch) return NoRoomRefusal;
             return null;
         }
         if (!CanUseInBattle(item)) return Text.Of("battle.thereATimeAnd");

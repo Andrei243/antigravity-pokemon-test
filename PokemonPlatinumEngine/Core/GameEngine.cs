@@ -548,6 +548,8 @@ public partial class GameEngine
         flow.Bag.Clear();
         flow.Pokedex.Clear();
         flow.Boxes = new PcBoxes();
+        flow.HeldAside.Clear();
+        afterTheEvolutions = null;
         flow.Poketch.Clear();
         flow.PoketchView.Hide();
         flow.Safari.End();
@@ -919,6 +921,10 @@ public partial class GameEngine
 
         // Each stored Pokémon in its own place; a save from before the boxes had places lays its list out in them
         flow.Boxes = save.Boxes?.ToBoxes() ?? PcBoxes.FromList(save.BoxStorage.Select(p => p.ToPokemon()));
+        // ... and whoever was kept for want of a place (none in almost every save)
+        afterTheEvolutions = null;
+        flow.HeldAside.Clear();
+        flow.HeldAside.AddRange((save.HeldAside ?? new()).Select(p => p.ToPokemon()));
 
         flow.Bag.Clear();
         foreach (var itData in save.Inventory)
@@ -969,7 +975,7 @@ public partial class GameEngine
         MapDatabase.RestoreDefeatedTrainers(flow.Story.DefeatedTrainers);
         RefreshPresence(startOver: true);
 
-        flow.Money = save.Money;
+        flow.Money = Wallet.Held(save.Money);
         flow.PlayTime = save.PlayTimeSeconds;
         PlayerIdentity.Set(save.PlayerName, save.Look);
         // Each region's rival (plan 18 · W4, part b): an older save's one name is the region it began in's, and the
@@ -1151,6 +1157,7 @@ public partial class GameEngine
             LinkBattles = flow.LinkBattles.ToSave(),
             Party = flow.Party.Members.Select(SavedPokemonData.FromPokemon).ToList(),
             Boxes = SavedBoxes.From(flow.Boxes),
+            HeldAside = flow.HeldAside.Count > 0 ? flow.HeldAside.Select(SavedPokemonData.FromPokemon).ToList() : null,
             Teams = flow.Teams.Count > 0 ? flow.Teams.Select(t => t.Copy()).ToList() : null,
             Inventory = flow.Bag.AllItems.Select(i => new SavedItemData { ItemName = i.Name, Quantity = i.Quantity }).ToList(),
             BagOrder = flow.Bag.Orders.ToDictionary(o => o.Key.ToString(), o => o.Value.ToString()),
@@ -1252,17 +1259,23 @@ public partial class GameEngine
             return;
         }
         // (A battle that can be left and taken up again offers SUSPEND AND QUIT: plan 12 · Q25)
+        // Both are asked of the state the question comes up over, so before the state becomes the question's own:
+        // asked after it, "in the field" was never true, and SAVE AND QUIT was never offered at all
         bool canSuspend = CanSuspendNow;
+        bool canSave = CanSaveNow;
         flow.AskToClose();
-        closePrompt.Open(CanSaveNow, canSuspend);
+        closePrompt.Open(canSave, canSuspend);
     }
 
     /// <summary>
     /// Whether the game can be saved this moment, as the start menu's SAVE would: in the field with nothing under way
-    /// (no script, fade, trainer walking up, rod, trap, puzzle or ride on a panel).
+    /// (no script, fade, trainer walking up, rod, trap, puzzle or ride on a panel, and no ball thrown in the field
+    /// still in the air: the ball is spent as it leaves the hand and what it caught is kept only as the throw ends,
+    /// so a save between the two would hold neither).
     /// </summary>
     private bool CanSaveNow => gameStarted && flow.State == GameState.Overworld && !flow.Runner.IsRunning && !flow.Arrived
-        && flow.TrainerApproach == null && flow.Fishing == null && flow.Trap == null && panelRide == null && !PuzzleHoldsField && noble == null;
+        && flow.TrainerApproach == null && flow.Fishing == null && flow.Trap == null && panelRide == null && !PuzzleHoldsField && noble == null
+        && fieldThrow == null;
 
     /// <summary>Whether a warp panel has the player now, spinning before or after its carry (the playthrough bot waits it out).</summary>
     internal bool RidingAPanel => panelRide != null;
@@ -1371,6 +1384,7 @@ public partial class GameEngine
         TellWornOff();
         KeepTheTimer(dt);
         KeepTheStream(dt);
+        KeepTheHeldAside();
         KeepTheAutosave(dt);
         Accessibility.CaptionsShown.Advance(dt); // plan 12 · Q9
         flow.StartMenu.Animate(dt);
@@ -1601,10 +1615,11 @@ public partial class GameEngine
                         {
                             // Johto's Mom keeps a share when asked to (plan 43 · LF7; Models/MomSavings.cs), drawing nothing
                             int share = MomSavings.ShareOf(flow.Battle.PrizeMoney, Here.Id, flow.Story);
-                            flow.Money += flow.Battle.PrizeMoney - share;
+                            // (the wallet has a top, the original's 999,999: Models/Wallet.cs)
+                            flow.Money = Wallet.Add(flow.Money, flow.Battle.PrizeMoney - share);
                             MomSavings.Keep(flow.Story, share);
                         }
-                        if (flow.Battle.Result == BattleResult.PlayerVictory) flow.Money += flow.Battle.PayDayMoney;
+                        if (flow.Battle.Result == BattleResult.PlayerVictory) flow.Money = Wallet.Add(flow.Money, flow.Battle.PayDayMoney);
                         flow.Money = Math.Max(0, flow.Money - flow.Battle.MoneyLost);
                         AfterBattle(flow.Battle);
 
@@ -1789,7 +1804,13 @@ public partial class GameEngine
                     flow.ShopScreen.Update(flow.Bag, ref points, ShowNotification, dt);
                     flow.Athlon.Points = points;
                 }
-                else flow.ShopScreen.Update(flow.Bag, ref flow.Money, ShowNotification, dt);
+                else
+                {
+                    flow.ShopScreen.Update(flow.Bag, ref flow.Money, ShowNotification, dt);
+                    // What a sale brings stops at the wallet's top (the counter itself knows only a number, which
+                    // is points at another counter)
+                    flow.Money = Wallet.Held(flow.Money);
+                }
                 if (!flow.ShopScreen.IsActive)
                 {
                     // What the visit came to is a line of the Journal (shop_menu.c)
@@ -2199,6 +2220,8 @@ public partial class GameEngine
         else flow.Along?.Update(fieldDt, flow.Player.Stride);
         // The lead out of its ball, with the options' FOLLOWER row on (plan 10 · F3)
         KeepTheLeadAlong(fieldDt);
+        // ... and on a bridge they are on its deck when the player is, not on the ground under it
+        flow.Along?.KeepFooting(flow.Map, flow.Player.HeightOn(flow.Map));
         // A ball thrown from the field has the field until it has been seen to its end (plan 23 · Z18)
         if (KeepTheThrow(dt)) return;
         // A frenzied Noble's fight goes on round the player (plan 23 · Z19)
@@ -2764,8 +2787,16 @@ public partial class GameEngine
         }
         if (BeginNextEvolution()) return;
 
-        // The evolution's theme gives way to the field's again, wherever the scene goes back to
-        StartTransition(flow.EvolutionReturn, PlayFieldMusic);
+        // The evolution's theme gives way to the field's again, wherever the scene goes back to; and what the battle
+        // before it owed the field (EndBattle: its models, the Safari Game's, the show's or the contest's next step)
+        // is done as the field comes back, as it is after a battle with no evolution
+        var owed = afterTheEvolutions;
+        afterTheEvolutions = null;
+        StartTransition(flow.EvolutionReturn, () =>
+        {
+            PlayFieldMusic();
+            owed?.Invoke();
+        });
     }
 
     /// <summary>
@@ -2790,7 +2821,8 @@ public partial class GameEngine
         else
         {
             if (given != null) flow.Boxes.Remove(given);
-            if (!flow.Party.Add(received)) flow.Boxes.Store(received);
+            // (the other side has let it go by now: with no place on the team or in a box it is kept, never dropped)
+            TakeIn(received);
         }
 
         received.Friendship = received.Species.BaseFriendship;
@@ -2816,6 +2848,7 @@ public partial class GameEngine
         foreach (var p in flow.Boxes.All) yield return p;
         for (int i = 0; i < DayCare.Places; i++)
             if (flow.DayCare[i] is { } left) yield return left;
+        foreach (var p in flow.HeldAside) yield return p;
     }
 
     /// <summary>

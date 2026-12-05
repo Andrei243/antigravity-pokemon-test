@@ -88,9 +88,19 @@ public static class MaterialTable
     public static MaterialData? OfType(PokemonType type, bool rare) =>
         All.FirstOrDefault(m => m.Kind == MaterialKind.Pokemon && m.Type == type && m.Rare == rare);
 
-    /// <summary>A material by the name the player reads (any language's); null for no such.</summary>
+    /// <summary>
+    /// A material by its English name, by the name the player reads in the language chosen, or by its id; null for no
+    /// such. The English name is what a script writes (<c>craft give "Soft Fluff" 6</c>) and must be found whatever
+    /// language is in force: found by the shown name alone, the scripts read under another language (a developer's
+    /// reload in Romanian, a test that reads them first under the pseudo-language) were malformed.
+    /// </summary>
     public static MaterialData? ByName(string name) =>
-        All.FirstOrDefault(m => string.Equals(NameOf(m.Id), name, StringComparison.OrdinalIgnoreCase) || string.Equals(m.Id, name, StringComparison.OrdinalIgnoreCase));
+        All.FirstOrDefault(m => string.Equals(EnglishNameOf(m.Id), name, StringComparison.OrdinalIgnoreCase)
+            || string.Equals(NameOf(m.Id), name, StringComparison.OrdinalIgnoreCase)
+            || string.Equals(m.Id, name, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>The name a script writes a material by: English's, whatever language is chosen.</summary>
+    private static string? EnglishNameOf(string id) => Text.InEnglish($"crafting.material.name.{id}");
 
     /// <summary>The name a material is shown by, in the language chosen.</summary>
     public static string NameOf(string id) => Text.Of($"crafting.material.name.{id}");

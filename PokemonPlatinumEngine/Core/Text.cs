@@ -103,6 +103,16 @@ public static partial class Text
     /// <summary>Lets go of the data files' tables read, so the next line reads again (a test that swaps the reader).</summary>
     public static void ForgetDataTables() => dataTables.Clear();
 
+    /// <summary>
+    /// The English string of <paramref name="key"/> whatever language is chosen, with nothing put in and never in
+    /// brackets: the name a script writes a thing by (scripts keep their English, plan 17 · N4), which is not what is
+    /// shown. Null for a key English doesn't have, and for one with forms.
+    /// </summary>
+    public static string? InEnglish(string key)
+    {
+        lock (gate) return (english ??= Read(English)).TryGetValue(key, out var entry) ? entry.Plain : null;
+    }
+
     /// <summary>Whether English has <paramref name="key"/>.</summary>
     public static bool Has(string key)
     {
@@ -130,6 +140,14 @@ public static partial class Text
 
     /// <summary>A whole number as the language writes it.</summary>
     public static string Number(long n) => n.ToString(CultureInfo.InvariantCulture);
+
+    /// <summary>
+    /// A whole number with its thousands marked off, as a price, coins, points and a score are written: by the mark of
+    /// the game's language (<see cref="Core.Language.GroupMark"/>: 1,500 in English, 1.500 in Romanian), never by the
+    /// computer's regional format. Written with the machine's own, the game in English on a German Windows said
+    /// "1.500 coins", and the scripts' golden file read otherwise on every machine whose format isn't English.
+    /// </summary>
+    public static string Grouped(long n) => n.ToString("N0", CultureInfo.InvariantCulture).Replace(",", Language.GroupMark);
 
     /// <summary>A number with <paramref name="digits"/> places after the language's own decimal mark.</summary>
     public static string Decimal(double value, int digits) =>

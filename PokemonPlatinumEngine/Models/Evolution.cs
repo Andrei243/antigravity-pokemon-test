@@ -358,7 +358,17 @@ public static class Evolution
             CurrentExp = p.CurrentExp,
             Personality = p.Personality,
             Friendship = p.Friendship,
-            Ball = PokeBall
+            Ball = PokeBall,
+            // The original makes the shell a copy of the Pokémon (Pokemon_Copy in evolution.c) and then takes away
+            // only its item, markings, ribbons, nickname, condition, Mail and capsule: whose it first was, where and
+            // when it was met, its Pokérus and its contest condition are the Nincada's still. (A traded Nincada's
+            // shell made the player's own obeyed at any level and was "met" nowhere.)
+            OriginalTrainer = p.OriginalTrainer,
+            Region = p.Region,
+            MetLocation = p.MetLocation, MetLevel = p.MetLevel, MetDate = p.MetDate,
+            Language = p.Language,
+            Pokerus = p.Pokerus,
+            Cool = p.Cool, Beauty = p.Beauty, Cute = p.Cute, Smart = p.Smart, Tough = p.Tough, Sheen = p.Sheen
         };
         shell.Moves.Clear();
         foreach (var m in p.Moves) shell.Moves.Add(new Move(m.Data, m.CurrentPP, m.PPUps));

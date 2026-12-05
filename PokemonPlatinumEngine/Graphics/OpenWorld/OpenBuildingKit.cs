@@ -48,6 +48,10 @@ internal sealed class OpenBuildingKit
 
     public int Buildings { get; private set; }
     public int Blocks { get; private set; }
+
+    /// <summary>The tops of the map's chimneys, in metres: where its smoke rises from (style guide, "Life in the air").</summary>
+    public IReadOnlyList<Vector3> Chimneys => chimneys;
+    private readonly List<Vector3> chimneys = new();
     public int Triangles { get; private set; }
 
     /// <summary>
@@ -91,6 +95,7 @@ internal sealed class OpenBuildingKit
         var made = (next?.Solids.Count ?? 0, next?.Buildings.Count ?? 0);
         if (ReferenceEquals(next, map) && made == madeOf) return;
         Unload();
+        chimneys.Clear();
         map = next;
         madeOf = made;
         if (next == null) return;
@@ -152,6 +157,7 @@ internal sealed class OpenBuildingKit
                 * Matrix4x4.CreateTranslation(plan.FrontMiddle.X, baseY, plan.FrontMiddle.Y);
             solid.Append(kit.Solid, toWorld);
             solid.Append(kit.Flat, toWorld);
+            foreach (var mark in kit.Marks) chimneys.Add(Vector3.Transform(mark, toWorld));
             foreach (var (tex, pass, _, builder) in own.All) roofs.For(tex, pass).Append(builder, toWorld);
             foreach (var (tex, pass, _, builder) in lit.All) pools.For(tex, pass).Append(builder, toWorld);
             Buildings++;

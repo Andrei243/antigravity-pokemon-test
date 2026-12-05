@@ -189,6 +189,31 @@ script Greet
         Assert.True(unbracketed.Count == 0, $"{unbracketed.Count} lines slipped past the translation:\n  " + string.Join("\n  ", unbracketed.Distinct().Take(40)));
     }
 
+    /// <summary>
+    /// Scripts keep their English, so what a script names by its English name is found whatever language is in force.
+    /// A material was found by the name shown alone, and the scripts read for the first time under another language
+    /// were malformed at <c>craft give "Soft Fluff" 6</c>: this class run by itself, whose walk reads them under the
+    /// pseudo-language (in the whole suite another class has read them first), and a developer's reload in Romanian.
+    /// </summary>
+    [Fact]
+    public void AScriptsMaterialIsFoundByItsEnglishNameWhateverTheLanguage()
+    {
+        foreach (string tag in new[] { Text.English, Text.Pseudo, "ro" })
+        {
+            Text.Use(tag);
+            Assert.Equal("softFluff", PokemonPlatinumEngine.Models.MaterialTable.ByName("Soft Fluff")?.Id);
+            Assert.Equal("softFluff", PokemonPlatinumEngine.Models.MaterialTable.ByName("softFluff")?.Id);
+            Assert.Null(PokemonPlatinumEngine.Models.MaterialTable.ByName("No Such Fluff"));
+            // The whole of the game's scripts, read afresh under this language, name nothing that isn't there
+            Assert.NotEmpty(ScriptLibrary.Load().All);
+        }
+        // And a material is still found by the name its own language shows it by
+        Text.Use("ro");
+        string shown = PokemonPlatinumEngine.Models.MaterialTable.NameOf("softFluff");
+        Assert.NotEqual("Soft Fluff", shown);
+        Assert.Equal("softFluff", PokemonPlatinumEngine.Models.MaterialTable.ByName(shown)?.Id);
+    }
+
     // ------------------------------------------------------------------ people and signs
 
     private const string Talk = @"

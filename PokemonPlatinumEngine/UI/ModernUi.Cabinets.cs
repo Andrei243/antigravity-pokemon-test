@@ -112,7 +112,7 @@ internal static partial class ModernUi
         Label(Text.Of("cabinet.match.swaps"), panel.X + 40, panel.Y + 300);
         UiFonts.DrawDisplay(board.SwapsLeft.ToString(), panel.X + 40, panel.Y + 326, 88, 0, Ink);
         Label(Text.Of("cabinet.match.score"), panel.X + 300, panel.Y + 300);
-        UiFonts.Draw(board.Score.ToString("N0"), panel.X + 300, panel.Y + 334, 44, Darker(ArcadeMagenta, 0.2f), UiWeight.Black);
+        UiFonts.Draw(Text.Grouped(board.Score), panel.X + 300, panel.Y + 334, 44, Darker(ArcadeMagenta, 0.2f), UiWeight.Black);
         Label(Text.Of("cabinet.match.team"), panel.X + 40, panel.Y + 452);
         for (int k = 0; k < MatchThree.Pieces; k++)
         {

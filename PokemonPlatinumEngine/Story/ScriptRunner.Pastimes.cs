@@ -125,7 +125,7 @@ public sealed partial class ScriptRunner
                 var prizes = i.Other == "mauville" ? GameCornerPrizes.Mauville : i.Other == "goldenrod" ? GameCornerPrizes.Goldenrod
                     : i.Other == "lumiose" ? GameCornerPrizes.Lumiose : GameCornerPrizes.All;
                 // A TM is listed with the move it holds
-                var rows = prizes.Select(p => PrizeRow(p.Item, "scriptLines.priceCoins", "price", p.Coins.ToString("N0")))
+                var rows = prizes.Select(p => PrizeRow(p.Item, "scriptLines.priceCoins", "price", Text.Grouped(p.Coins)))
                     .Append(Text.Of("scriptLines.noThanks")).ToList();
                 host.Ask(speakerShown, Text.Of("scriptLines.whichPrize"), rows, cancel: prizes.Length);
                 afterBusy = () =>
@@ -159,7 +159,7 @@ public sealed partial class ScriptRunner
             case "pokemon":
             {
                 var mons = GameCornerPrizes.GoldenrodPokemon;
-                var rows = mons.Select(p => Text.Of("scriptLines.priceCoins", ("name", LocalNames.Species(p.Species)), ("price", p.Coins.ToString("N0"))))
+                var rows = mons.Select(p => Text.Of("scriptLines.priceCoins", ("name", LocalNames.Species(p.Species)), ("price", Text.Grouped(p.Coins))))
                     .Append(Text.Of("scriptLines.noThanks")).ToList();
                 host.Ask(speakerShown, Text.Of("scriptLines.whichPrize"), rows, cancel: mons.Length);
                 afterBusy = () =>
@@ -222,7 +222,7 @@ public sealed partial class ScriptRunner
                 var listed = VillaRules.Catalogue(story, host.VillaRecords);
                 var rows = listed.Select(p => VillaRules.Owns(story, p) ? Text.Of("scriptLines.soldOut", ("name", p.Name))
                         : p.Price == 0 ? Text.Of("scriptLines.free", ("name", p.Name))
-                        : Text.Of("scriptLines.priceDollars", ("name", p.Name), ("price", p.Price.ToString("N0"))))
+                        : Text.Of("scriptLines.priceDollars", ("name", p.Name), ("price", Text.Grouped(p.Price))))
                     .Append(Text.Of("scriptLines.cancel")).ToList();
                 host.Ask(speakerShown, Text.Of("scriptLines.whichPiece"), rows, cancel: listed.Count);
                 afterBusy = () => Result = host.Answer >= 0 && host.Answer < listed.Count ? Chosen(listed[host.Answer]) : 0;

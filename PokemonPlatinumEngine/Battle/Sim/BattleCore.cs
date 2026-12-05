@@ -62,6 +62,15 @@ public sealed class CoreSetup
     public int SpecialBalls { get; init; }
 
     /// <summary>
+    /// How many more Pokémon the player's team and boxes hold, where a catch joins them; null where nobody counts (a
+    /// battle given no PC, a battle watched, the lesson, Pal Park and the Bug-Catching Contest, whose catches go
+    /// elsewhere). With none left no ball is thrown, as the original's battle bag refuses one
+    /// (<c>BattleBag_Text_CantUseBallNoRoomLeft</c>): the catch had nowhere to go, and was dropped. It bounds only what
+    /// the player may choose, so a record made under it replays under none, and a recorded battle's file doesn't keep it.
+    /// </summary>
+    public int? RoomForCatches { get; init; }
+
+    /// <summary>
     /// Hoenn's Safari Zone (plan 21 · H11, part e): the Safari battle is Emerald's, with POKéBLOCK and GO NEAR in place of
     /// the Great Marsh's bait and mud, its catch and escape factors in place of the Marsh's stages.
     /// </summary>
@@ -333,6 +342,15 @@ public sealed partial class BattleCore : IBattleContext
     /// <summary>The Safari Balls or Park Balls left, in the Great Marsh and Pal Park.</summary>
     public int SpecialBalls { get; private set; }
 
+    /// <summary>The places the player's team and boxes had for a catch as the battle began (<see cref="CoreSetup.RoomForCatches"/>); null where nobody counts.</summary>
+    public int? RoomForCatches { get; }
+
+    /// <summary>Whether a ball must be refused for want of a place for what it catches: every place is taken, by those there already or by those reclaimed this battle.</summary>
+    internal bool NoRoomForACatch => RoomForCatches is { } room && reclaimed.Count >= room;
+
+    /// <summary>What a ball is refused with when the team and every box are full: a line of our own on the original's refusal.</summary>
+    public static string NoRoomRefusal => Text.Of("battle.noRoomForACatch");
+
     /// <summary>What the trainer AI knows of the battle (the moves, abilities and items it has seen, its trainers' items).</summary>
     public Ai.AiMemory AiMemory { get; } = new();
 
@@ -419,6 +437,7 @@ public sealed partial class BattleCore : IBattleContext
         NoBattleItems = setup.NoBattleItems;
         Field.Inverse = Conditions.Inverse;
         SpecialBalls = setup.SpecialBalls;
+        RoomForCatches = setup.RoomForCatches;
         EmeraldSafari = setup.EmeraldSafari && Kind == BattleKind.Safari;
         // Emerald's catch factor begins from the species' catch rate (TryDoEventsBeforeFirstTurn)
         if (EmeraldSafari && setup.WildPokemon.FirstOrDefault() is { } met) SafariCatchFactor = met.CatchRate * 100 / 1275;
@@ -449,8 +468,10 @@ public sealed partial class BattleCore : IBattleContext
         int slots = Format.PlacesOf(BattleSide.Player);
         // A horde of fewer than five is fought with as many places as it has Pokémon
         int foeSlots = IsHorde ? Math.Min(Format.PlacesOf(BattleSide.Enemy), WildPokemon.Count) : Format.PlacesOf(BattleSide.Enemy);
-        // Every place draws a number for the turn: the original's four, or a number for each a horde can have
-        speedRolls = new int[IsHorde || IsTriple || IsRoyal ? Place.MaxNumber : 4];
+        // Every place draws a number for the turn: the original's four, or a number for each a horde can have. A raid's
+        // side has four places too, numbered 0, 2, 4 and 6: a Quick Claw in the third or fourth raider's hands read
+        // past the four (it reached them only by changing hands, since the raiders hold nothing of their own)
+        speedRolls = new int[IsHorde || IsTriple || IsRoyal || IsRaid ? Place.MaxNumber : 4];
 
         PlayerSlots = Enumerable.Range(0, slots).Select(i => new Battler(BattleSide.Player, i)
         {
@@ -575,7 +596,37 @@ public sealed partial class BattleCore : IBattleContext
     /// given from outside. Null when its numbers aren't a <see cref="BattleRandom"/>'s: nothing else comes out
     /// the same everywhere.
     /// </summary>
-    public BattleRecord? Record => startedFrom is uint seed ? new BattleRecord(seed, answers.ToList(), Inverse, OffersSwitch, Difficulty, RunLevelCap ?? 0, Format, CrossedExp, LaterMechanicsBarred, FriendPartner, InTheAir, Reclaimer, Styles) : null;
+    public BattleRecord? Record => startedFrom is uint seed ? new BattleRecord(seed, answers.ToList(), Inverse, OffersSwitch, Difficulty, RunLevelCap ?? 0, Format, CrossedExp, LaterMechanicsBarred, FriendPartner, InTheAir, Reclaimer, Styles,
+        learned.Count > 0 ? learned.ToList() : null) : null;
+
+    // The moves taken in place of others while the battle was fought (LearnedMove), in the order they were taken
+    private readonly List<LearnedMove> learned = new();
+
+    /// <summary>
+    /// A wanted move takes the place of one the Pokémon knew (the screen's question answered, or a record's answer
+    /// played again): the rules' own Pokémon takes it, and the record keeps that it did. <paramref name="wanted"/> is
+    /// the place of the <see cref="MoveWanted"/> among the battle's, from nought. Nothing is said and nothing drawn:
+    /// the rules never ask this question, and a battle nobody answers it in (the golden ones) is what it was.
+    /// </summary>
+    public void Learn(int wanted, Pokemon pokemon, int slot, string move)
+    {
+        if (slot < 0 || slot >= pokemon.Moves.Count) return;
+        pokemon.ReplaceMove(slot, move);
+        learned.Add(new LearnedMove(wanted, slot));
+    }
+
+    /// <summary>The wanted moves the log holds from an event on, each with its place among the battle's.</summary>
+    private void LearnAsRecorded(BattleRecord record, ref int read, ref int wanted)
+    {
+        for (; read < log.Count; read++)
+        {
+            if (log[read] is not MoveWanted want) continue;
+            int at = wanted++;
+            if (record.Learned == null) continue;
+            foreach (var taken in record.Learned)
+                if (taken.Wanted == at) Learn(at, want.Pokemon, taken.Slot, want.Move);
+        }
+    }
 
     /// <summary>
     /// A friend chooses for the partner's place (plan 13 · V20): there is a partner, and nobody inside the rules thinks
@@ -602,8 +653,16 @@ public sealed partial class BattleCore : IBattleContext
         if (Styles != record.Styles) throw new ArgumentException("A replay offers the battle styles where the recorded battle did (plan 23 · Z19): Hisui's as Hisui's");
         if (Reclaimer != record.Reclaimer) throw new ArgumentException("A replay carries the Reclaimer where the recorded battle did (plan 44 · SD1): a reclaim's ball as thrown");
         if (record.Format is { } format && format != Format) throw new ArgumentException("A replay is fought in the record's own format (plan 14 · B3): a horde's as a horde");
+        // A move taken in place of another is taken where it was: once the log has told of the wanted move, before
+        // the answer after it (the screen asked its question while that stretch of the log was read)
+        int read = 0, wanted = 0;
         Start();
-        foreach (var answered in record.Answers) Submit(answered);
+        LearnAsRecorded(record, ref read, ref wanted);
+        foreach (var answered in record.Answers)
+        {
+            Submit(answered);
+            LearnAsRecorded(record, ref read, ref wanted);
+        }
     }
 
     /// <summary>Everything that has happened, from the first line on.</summary>

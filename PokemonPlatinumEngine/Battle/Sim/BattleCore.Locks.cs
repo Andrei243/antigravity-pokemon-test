@@ -40,6 +40,9 @@ public sealed partial class BattleCore
         if (!LocksInPlay || !Reclaimer || Frontier || Link || IsRoyal || !IsSingle) return Text.Of("battle.theTrainerBlockedThe");
         var target = EnemySlots.FirstOrDefault(b => b.IsActive);
         if (target?.Pokemon?.Lock == null) return Text.Of("battle.theTrainerBlockedThe");
+        // One reclaimed joins the team or a box once the battle is over: none without a place for it, counting those
+        // reclaimed already this battle
+        if (NoRoomForACatch) return NoRoomRefusal;
         return null;
     }
 

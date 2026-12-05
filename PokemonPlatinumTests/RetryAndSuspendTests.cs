@@ -223,6 +223,44 @@ public class RetryAndSuspendTests
         });
     }
 
+    [Fact]
+    public void ASuspendedBattleInWhichATaleWasToldIsTakenUpWithItsTales()
+    {
+        Play(folder =>
+        {
+            // The battle taken up is made from the suspension's file field by field: left without the tales it began
+            // with, the record's first answer (a move with a tale) was refused and the battle lost, its file deleted
+            var (engine, game) = Begun(retry: false, level: 30);
+            game.Bag.AddItem(ItemDatabase.Get(TaleTable.BookItem)!, 1);
+            foreach (var tale in TaleTable.Default.All) game.Story.Set(TaleTable.FlagOf(tale.Id));
+            Assert.True(game.Save());
+            int slot = game.SaveSlot;
+            game.StartWildBattle(new WildEncounterEntry { SpeciesName = "Bidoof", MinLevel = 24, MaxLevel = 24, Weight = 100 });
+            Until(engine, () => game.State == GameState.Battle, "the battle");
+            var battle = game.Battle!;
+            Until(engine, () => battle.HUD.MenuState == BattleMenuState.Main, "the battle's menu", press: true);
+            Assert.True(battle.ToggleTale(), "With the Book of Tales and a tale learned, one can be told.");
+            string told = battle.TaleArmed!;
+            Turn(engine, battle);
+            Assert.Contains(battle.Core.Log.OfType<Said>().SelectMany(s => s.Shows).OfType<TaleTold>(), t => t.Tale == told);
+            for (int menus = 0; menus < 2 && !battle.IsBattleOver; menus++) Turn(engine, battle);
+            Assert.True(battle.HUD.MenuState == BattleMenuState.Main, "The battle stands at a menu.");
+            game.RequestClose();
+            game.AnswerClose(CloseChoice.SuspendAndQuit);
+            Assert.True(BattleSuspension.Exists(SavePaths.Current, slot));
+            var leftAt = battle.Core.Log.OfType<Said>().Select(s => s.Text).ToList();
+
+            var later = Headless();
+            later.ContinueGame(slot);
+            Assert.False(BattleSuspension.Exists(SavePaths.Current, slot));
+            var taken = later.Drive.Battle;
+            Assert.NotNull(taken);
+            Until(later, () => later.Drive.State == GameState.Battle, "the battle taken up");
+            Assert.Equal(leftAt, taken!.Core.Log.OfType<Said>().Select(s => s.Text).ToList());
+            Assert.Contains(told, taken.Core.PlayerTales!);
+        });
+    }
+
     // ------------------------------------------------------------------ helpers
 
     private static string Json<T>(T value) => System.Text.Json.JsonSerializer.Serialize(value);

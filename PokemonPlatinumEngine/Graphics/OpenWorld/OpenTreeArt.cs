@@ -344,10 +344,11 @@ internal static class OpenTreeArt
     /// <summary>
     /// A tuft of grass at the origin (style guide, "Open world", "Grass"): eleven broad blades in a clump 0.5 m
     /// across and up to 0.3 m tall, leaning out, dark at the root and light at the tip, shaded as the ground under
-    /// them is (their normals straight up), their tips swaying and parting; with <paramref name="flowers"/>, three
-    /// stems with a blossom each over the blades, white, yellow or pink by the tuft's seed.
+    /// them is (their normals straight up), their tips swaying and parting; with a <paramref name="flower"/> (a kind
+    /// of <see cref="OpenGrass.FlowerKinds"/>, none under nought), four stems with a blossom each over the blades:
+    /// daisies, buttercups, pinks, bellflowers or poppies.
     /// </summary>
-    public static void Tuft(MeshBuilder b, int seed, Color root, Color tip, bool flowers)
+    public static void Tuft(MeshBuilder b, int seed, Color root, Color tip, int flower)
     {
         var up = Vector3.UnitY;
         const int blades = 11;
@@ -365,12 +366,11 @@ internal static class OpenTreeArt
             b.Tri(foot - side, mid + side * 0.7f, mid - side * 0.7f, default, default, default, up, up, up, root, middle, middle);
             b.Tri(mid - side * 0.7f, mid + side * 0.7f, top, default, default, default, up, up, up, middle, middle, MeshBuilder.Sway(tip, 1f));
         }
-        if (!flowers) return;
-        Color petal = (seed % 3) switch { 0 => Rgb(250, 250, 244), 1 => Rgb(250, 214, 92), _ => Rgb(240, 150, 190) };
-        var heart = Rgb(232, 170, 60);
-        for (int i = 0; i < 3; i++)
+        if (flower < 0) return;
+        var (petal, heart) = FlowerOf(flower);
+        for (int i = 0; i < 4; i++)
         {
-            float a = Rand(seed, i, 51) * MathF.Tau, r = 0.05f + Rand(seed, i, 52) * 0.12f, h = 0.26f + Rand(seed, i, 53) * 0.1f;
+            float a = Rand(seed, i, 51) * MathF.Tau, r = 0.05f + Rand(seed, i, 52) * 0.13f, h = 0.24f + Rand(seed, i, 53) * 0.16f;
             var foot = new Vector3(MathF.Cos(a) * r, 0, MathF.Sin(a) * r);
             var head = foot + new Vector3(0, h, 0);
             var stem = MeshBuilder.Sway(root, 0.5f);
@@ -383,11 +383,21 @@ internal static class OpenTreeArt
             {
                 float pa = p * MathF.Tau / 5f + a;
                 var o = new Vector3(MathF.Cos(pa), 0, MathF.Sin(pa));
-                var w = new Vector3(-o.Z, 0, o.X) * 0.017f;
-                var end = head + o * 0.042f - new Vector3(0, 0.008f, 0);
-                b.Tri(head, head + o * 0.022f + w, end, default, default, default, up, up, up, centre, swayed, swayed);
-                b.Tri(head, end, head + o * 0.022f - w, default, default, default, up, up, up, centre, swayed, swayed);
+                var w = new Vector3(-o.Z, 0, o.X) * 0.022f;
+                var end = head + o * 0.055f - new Vector3(0, 0.010f, 0);
+                b.Tri(head, head + o * 0.029f + w, end, default, default, default, up, up, up, centre, swayed, swayed);
+                b.Tri(head, end, head + o * 0.029f - w, default, default, default, up, up, up, centre, swayed, swayed);
             }
         }
     }
+
+    /// <summary>A kind of wild flower's petals and its heart (style guide, "Open world", "Grass").</summary>
+    public static (Color Petal, Color Heart) FlowerOf(int kind) => kind switch
+    {
+        0 => (Rgb(250, 250, 244), Rgb(232, 170, 60)),
+        1 => (Rgb(250, 214, 92), Rgb(232, 170, 60)),
+        2 => (Rgb(240, 150, 190), Rgb(232, 170, 60)),
+        3 => (Rgb(150, 134, 232), Rgb(236, 228, 250)),
+        _ => (Rgb(232, 82, 70), Rgb(56, 40, 46))
+    };
 }

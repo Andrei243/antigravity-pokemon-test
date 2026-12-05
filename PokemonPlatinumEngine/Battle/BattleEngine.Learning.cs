@@ -115,11 +115,49 @@ public partial class BattleEngine
     public Pokemon? Learner => learning?.Pokemon;
     public string? MoveToLearn => learning?.Move;
 
+    // How many wanted moves the log has shown, and the place among them of the one being asked about (LearnedMove)
+    private int wantedShown;
+    private int learningPlace;
+
     /// <summary>The log reached a move wanted: its question opens once the lines before it have been read.</summary>
-    private void WantMove(MoveWanted wanted)
+    private void WantMove(MoveWanted wanted, int place)
     {
         learning = (mirror.Shown(wanted.Pokemon), wanted.Move);
+        learningPlace = place;
         AskToLearn();
+    }
+
+    /// <summary>
+    /// What the battle being played again did with the wanted move at this place: null where the player is asked (a
+    /// battle fought now), the place of the move forgotten for it, or -1 where it was given up. The answers are a
+    /// watched recording's (plan 08 · P11) or a suspended battle's being caught up (plan 12 · Q25).
+    /// </summary>
+    private int? LearnedBefore(int place)
+    {
+        IEnumerable<LearnedMove>? record = Watching ? Watched!.Learned?.Select(l => new LearnedMove(l.Wanted, l.Slot)) : catchUp != null ? catchUpLearned : null;
+        if (!Watching && catchUp == null) return null;
+        foreach (var taken in record ?? Enumerable.Empty<LearnedMove>())
+            if (taken.Wanted == place) return taken.Slot;
+        return -1;
+    }
+
+    /// <summary>
+    /// A wanted move of a battle played again, taken or given up as it was: the screen's Pokémon and the rules' copy
+    /// take it together, as <see cref="ChooseLearn"/> has them, and a recording watched says the lines of it (a battle
+    /// caught up says nothing: it is played to where it was left in one frame).
+    /// </summary>
+    private void TakeAsRecorded(MoveWanted wanted, int place, int slot)
+    {
+        var p = mirror.Shown(wanted.Pokemon);
+        if (slot < 0 || slot >= p.Moves.Count) return;
+        string forgotten = p.Moves[slot].DisplayName;
+        p.ReplaceMove(slot, wanted.Move);
+        core.Learn(place, mirror.Copy(p), slot, wanted.Move);
+        if (!Watching) return;
+        Interlude(Text.Of("battle.oneTwoThreeAnd"));
+        Interlude(Text.Of("battle.hasForgotten", ("pokemon", p.DisplayName), ("forgotten", forgotten)));
+        Interlude(Text.Of("battle.andInItsPlace"));
+        Interlude(Text.Of("battle.learned", ("pokemon", p.DisplayName), ("move", LocalNames.Move(wanted.Move))));
     }
 
     private void AskToLearn()
@@ -205,9 +243,11 @@ public partial class BattleEngine
                 AudioManager.PlaySound("select");
                 string forgotten = p.Moves[answer].DisplayName;
                 // The game's Pokémon and the rules' copy learn it together (the original's Pokemon_SetMoveSlot,
-                // with the place's PP Ups gone)
+                // with the place's PP Ups gone), and the battle's record keeps that it did: the question is no choice
+                // of the rules', and a record that knew nothing of it played every later use of that place as the
+                // move forgotten (the Vs. Recorder's file, and a suspended battle taken up again)
                 p.ReplaceMove(answer, move);
-                mirror.Copy(p).ReplaceMove(answer, move);
+                core.Learn(learningPlace, mirror.Copy(p), answer, move);
                 Interlude(Text.Of("battle.oneTwoThreeAnd"));
                 Interlude(Text.Of("battle.hasForgotten", ("pokemon", p.DisplayName), ("forgotten", forgotten)));
                 Interlude(Text.Of("battle.andInItsPlace"));

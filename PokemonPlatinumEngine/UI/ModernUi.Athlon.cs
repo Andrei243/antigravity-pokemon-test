@@ -158,7 +158,7 @@ internal static partial class ModernUi
 
         var foot = new Rectangle(Margin, 940 + rise, sw - Margin * 2, 92);
         Panel(foot, 30);
-        UiFonts.DrawCentered(Text.Of("athlon.points", ("points", screen.Records.Points.ToString("N0"))), foot.X + 44, foot.Y + foot.Height / 2f, 36, Ink, UiWeight.ExtraBold);
+        UiFonts.DrawCentered(Text.Of("athlon.points", ("points", Text.Grouped(screen.Records.Points))), foot.X + 44, foot.Y + foot.Height / 2f, 36, Ink, UiWeight.ExtraBold);
     }
 
     private static System.Collections.Generic.IReadOnlyList<AthlonCourse> AthlonCoursesList => Models.AthlonCourses.All;
@@ -528,7 +528,7 @@ internal static partial class ModernUi
 
         var foot = new Rectangle(Margin, 940 + rise, sw - Margin * 2, 92);
         Panel(foot, 30);
-        UiFonts.DrawCentered(Text.Of("athlon.earned", ("points", run.Earned), ("all", screen.Records.Points.ToString("N0"))),
+        UiFonts.DrawCentered(Text.Of("athlon.earned", ("points", run.Earned), ("all", Text.Grouped(screen.Records.Points))),
             foot.X + 44, foot.Y + foot.Height / 2f, 36, Ink, UiWeight.ExtraBold);
         AthlonMedalOnFoot(foot, screen.Medal, screen.NewRecord);
         if (screen.NewRecord)

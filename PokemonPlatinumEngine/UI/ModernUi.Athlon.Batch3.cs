@@ -88,7 +88,7 @@ internal static partial class ModernUi
         var foot = new Rectangle(Margin, 940 + rise, sw - Margin * 2, 92);
         Panel(foot, 30);
         UiFonts.DrawCentered(Text.Of("athlon.recordsFoot", ("runs", screen.Records.Runs), ("wins", screen.Records.Wins),
-            ("points", screen.Records.Points.ToString("N0"))), foot.X + 44, foot.Y + foot.Height / 2f, 36, Ink, UiWeight.ExtraBold);
+            ("points", Text.Grouped(screen.Records.Points))), foot.X + 44, foot.Y + foot.Height / 2f, 36, Ink, UiWeight.ExtraBold);
     }
 
     // ------------------------------------------------------------------ the shop in points
@@ -104,7 +104,7 @@ internal static partial class ModernUi
     {
         if (!shopInPoints) return Money(x, centerY, amount, size, color);
         if (shopInPennants) return Pennants(x, centerY, amount, size, color);
-        string text = Text.Of("athlon.shop.amount", ("n", amount.ToString("N0")));
+        string text = Text.Of("athlon.shop.amount", ("n", Text.Grouped(amount)));
         UiFonts.DrawCentered(text, x, centerY, size, color, UiWeight.Black);
         return UiFonts.Measure(text, size, UiWeight.Black);
     }
@@ -118,11 +118,11 @@ internal static partial class ModernUi
         }
         if (shopInPennants)
         {
-            string count = amount.ToString("N0");
+            string count = Text.Grouped(amount);
             Pennants(rightX - size * 0.95f - UiFonts.Measure(count, size, UiWeight.Black), centerY, amount, size, color);
             return;
         }
-        string text = Text.Of("athlon.shop.amount", ("n", amount.ToString("N0")));
+        string text = Text.Of("athlon.shop.amount", ("n", Text.Grouped(amount)));
         UiFonts.DrawCentered(text, rightX - UiFonts.Measure(text, size, UiWeight.Black), centerY, size, color, UiWeight.Black);
     }
 

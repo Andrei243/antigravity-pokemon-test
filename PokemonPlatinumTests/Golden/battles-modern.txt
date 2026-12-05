@@ -57,10 +57,6 @@ log:
     + MoveShown Move=Thrash Type=Normal Category=Physical From=E0 To=P0 Missed=false Blocked=false Critical=false SuperEffective=false
     ! Struck P0 Hp=58 Hard=false
     ! HitSounded SuperEffective=false NotVeryEffective=false
-  say Gyarados restored its health using its Aguav Berry!
-    + ItemShown P0 Item=Aguav Berry
-    + MomentShown P0 Moment=HeldItem From=none
-    + HpChanged P0 Hp=79 Healed=true
   say Gyarados used Hurricane!
     + Lunged P0 Category=Special
     + MoveShown Move=Hurricane Type=Flying Category=Special From=P0 To=E0 Missed=false Blocked=false Critical=false SuperEffective=false
@@ -69,89 +65,6 @@ log:
   say Foe Marowak used Thrash!
     + Lunged E0 Category=Physical
     + MoveShown Move=Thrash Type=Normal Category=Physical From=E0 To=P0 Missed=false Blocked=false Critical=false SuperEffective=false
-    ! Struck P0 Hp=19 Hard=false
-    ! HitSounded SuperEffective=false NotVeryEffective=false
-  say Foe Marowak became confused due to fatigue!
-    + Confused E0
-    + VolatileChanged E0 Confused=true InLove=false
-  say Gyarados used Hyper Beam!
-    + Lunged P0 Category=Special
-    + MoveShown Move=Hyper Beam Type=Normal Category=Special From=P0 To=E0 Missed=false Blocked=false Critical=false SuperEffective=false
-    ! Struck E0 Hp=21 Hard=false
-    ! HitSounded SuperEffective=false NotVeryEffective=false
-  say Foe Marowak is confused!
-    + Confused E0
-    + MomentShown E0 Moment=Confused From=none
-  say It hurt itself in its confusion!
-    ! Struck E0 Hp=10 Hard=false
-    ! HitSounded SuperEffective=false NotVeryEffective=false
-  say Ace Trainer Tester withdrew Marowak!
-    + Recalled E0
-  Left E0 Ran=false
-  say Ace Trainer Tester sent out Coalossal!
-    + Seen Species=Coalossal Form=none Gender=Female
-    + Entered E0 Pokemon=foe#1 Coalossal FromBall=true
-  say Gyarados must recharge!
-  say Gyarados used Thrash!
-    + Lunged P0 Category=Physical
-    + MoveShown Move=Thrash Type=Normal Category=Physical From=P0 To=E0 Missed=false Blocked=false Critical=false SuperEffective=false
-    ! Struck E0 Hp=66 Hard=false
-    ! HitSounded SuperEffective=false NotVeryEffective=true
-  say It's not very effective...
-  say Foe Coalossal used Tackle!
-    + Lunged E0 Category=Physical
-    + MoveShown Move=Tackle Type=Normal Category=Physical From=E0 To=P0 Missed=false Blocked=false Critical=false SuperEffective=false
-    ! Struck P0 Hp=11 Hard=false
-    ! HitSounded SuperEffective=false NotVeryEffective=false
-  say Gyarados used Thrash!
-    + Lunged P0 Category=Physical
-    + MoveShown Move=Thrash Type=Normal Category=Physical From=P0 To=E0 Missed=false Blocked=false Critical=false SuperEffective=false
-    ! Struck E0 Hp=23 Hard=false
-    ! HitSounded SuperEffective=false NotVeryEffective=true
-  say It's not very effective...
-  say Foe Coalossal used Tackle!
-    + Lunged E0 Category=Physical
-    + MoveShown Move=Tackle Type=Normal Category=Physical From=E0 To=P0 Missed=false Blocked=false Critical=false SuperEffective=false
-    ! Struck P0 Hp=3 Hard=false
-    ! HitSounded SuperEffective=false NotVeryEffective=false
-  say Gyarados used Thrash!
-    + Lunged P0 Category=Physical
-    + MoveShown Move=Thrash Type=Normal Category=Physical From=P0 To=E0 Missed=false Blocked=false Critical=false SuperEffective=false
-    ! Struck E0 Hp=0 Hard=false
-    ! HitSounded SuperEffective=false NotVeryEffective=true
-  say It's not very effective...
-  say Foe Coalossal fainted!
-    + Fainted E0
-    + TrainerReacts E0 Cue=FirstDown
-  say Gyarados gained 852 EXP. Points!
-  ExpGained Pokemon=mine#2 Gyarados Amount=852
-  say Gyarados became confused due to fatigue!
-    + Confused P0
-    + VolatileChanged P0 Confused=true InLove=false
-  say Ace Trainer Tester sent out Claydol!
-    + Seen Species=Claydol Form=none Gender=Genderless
-    + Entered E0 Pokemon=foe#2 Claydol FromBall=true
-  say Gyarados is confused!
-    + Confused P0
-    + MomentShown P0 Moment=Confused From=none
-  say Gyarados used Hyper Beam!
-    + Lunged P0 Category=Special
-    + MoveShown Move=Hyper Beam Type=Normal Category=Special From=P0 To=E0 Missed=false Blocked=false Critical=false SuperEffective=false
-    ! Struck E0 Hp=0 Hard=false
-    ! HitSounded SuperEffective=false NotVeryEffective=false
-  say Foe Claydol fainted!
-    + Fainted E0
-  say Gyarados gained 50 EXP. Points!
-  ExpGained Pokemon=mine#2 Gyarados Amount=50
-  say Ace Trainer Tester sent out Marowak!
-    + Seen Species=Marowak Form=none Gender=Female
-    + Entered E0 Pokemon=foe#0 Marowak FromBall=true
-    + TrainerReacts E0 Cue=LastPokemon
-  say Gyarados must recharge!
-    + TrainerReacts E0 Cue=LowHp
-  say Foe Marowak used Double-Edge!
-    + Lunged E0 Category=Physical
-    + MoveShown Move=Double-Edge Type=Normal Category=Physical From=E0 To=P0 Missed=false Blocked=false Critical=false SuperEffective=false
     ! Struck P0 Hp=0 Hard=false
     ! HitSounded SuperEffective=false NotVeryEffective=false
   say Gyarados fainted!
@@ -160,7 +73,7 @@ log:
   say ...  ...  ...
   say Lucas whited out!
   Ended Result=PlayerDefeat
-result: PlayerDefeat after 11 turns
+result: PlayerDefeat after 4 turns
 === battle 102
 rules: Modern rules
 format: Double
@@ -6729,8 +6642,6 @@ log:
     ! Struck E1 Hp=0 Hard=false
     ! HitSounded SuperEffective=false NotVeryEffective=true
   say It's not very effective...
-  say Maractus is paralyzed! It may be unable to move!
-    + StatusChanged P0 Status=Paralyze
   say Foe Paras fainted!
     + Fainted E1
   say Maractus gained 198 EXP. Points!

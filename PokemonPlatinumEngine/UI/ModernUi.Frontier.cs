@@ -55,17 +55,17 @@ internal static partial class ModernUi
             var r = new Rectangle(panel.X + 32, top + 36 + i * rowH, panel.Width - 64, rowH - 16);
             Card(r, 28, false);
             UiFonts.DrawCentered(row.Label, r.X + 28, r.Y + r.Height / 2f, 40, Ink, UiWeight.ExtraBold);
-            UiFonts.DrawCentered(row.Record.ToString("N0"), recordX, r.Y + r.Height / 2f, 56, Ink, UiWeight.Black);
-            UiFonts.DrawCentered(row.Latest.ToString("N0"), latestX, r.Y + r.Height / 2f, 44, row.Running ? Ink : Muted, UiWeight.Black);
+            UiFonts.DrawCentered(Text.Grouped(row.Record), recordX, r.Y + r.Height / 2f, 56, Ink, UiWeight.Black);
+            UiFonts.DrawCentered(Text.Grouped(row.Latest), latestX, r.Y + r.Height / 2f, 44, row.Running ? Ink : Muted, UiWeight.Black);
             // What a facility counts beside its streaks (the Battle Factory's trades), small after each
             if (board.CountLabel != null && row.RecordCount is { } recordCount && row.LatestCount is { } latestCount)
             {
-                string kept = $"{recordCount:N0} {board.CountLabel}", last = $"{latestCount:N0} {board.CountLabel}";
-                UiFonts.DrawCentered(kept, recordX + UiFonts.Measure(row.Record.ToString("N0"), 56, UiWeight.Black) + 20, r.Y + r.Height / 2f + 8, 22, Muted, UiWeight.Black);
-                UiFonts.DrawCentered(last, latestX + UiFonts.Measure(row.Latest.ToString("N0"), 44, UiWeight.Black) + 20, r.Y + r.Height / 2f + 22, 20, Muted, UiWeight.Black);
+                string kept = $"{Text.Grouped(recordCount)} {board.CountLabel}", last = $"{Text.Grouped(latestCount)} {board.CountLabel}";
+                UiFonts.DrawCentered(kept, recordX + UiFonts.Measure(Text.Grouped(row.Record), 56, UiWeight.Black) + 20, r.Y + r.Height / 2f + 8, 22, Muted, UiWeight.Black);
+                UiFonts.DrawCentered(last, latestX + UiFonts.Measure(Text.Grouped(row.Latest), 44, UiWeight.Black) + 20, r.Y + r.Height / 2f + 22, 20, Muted, UiWeight.Black);
             }
             // A streak still running is taken up again by the next challenge
-            if (row.Running) Tag(latestX + UiFonts.Measure(row.Latest.ToString("N0"), 44, UiWeight.Black) + 24, r.Y + r.Height / 2f - (board.CountLabel != null ? 34 : 19), Text.Of("records.running"), Green, board.CountLabel != null ? 30 : 38);
+            if (row.Running) Tag(latestX + UiFonts.Measure(Text.Grouped(row.Latest), 44, UiWeight.Black) + 24, r.Y + r.Height / 2f - (board.CountLabel != null ? 34 : 19), Text.Of("records.running"), Green, board.CountLabel != null ? 30 : 38);
         }
 
         // The species with records of their own (the Battle Hall's), eight to the board: a name, and its longest
@@ -73,7 +73,7 @@ internal static partial class ModernUi
         if (board.Species.Count > 0)
         {
             float listTop = top + 36 + board.Rows.Count * rowH + 4;
-            Label(board.Species.Count > 8 ? Text.Of("records.byPokemonFirst", ("count", board.Species.Count.ToString("N0"))) : Text.Of("records.byPokemon"), x, listTop);
+            Label(board.Species.Count > 8 ? Text.Of("records.byPokemonFirst", ("count", Text.Grouped(board.Species.Count))) : Text.Of("records.byPokemon"), x, listTop);
             float cellW = (panel.Width - 64 - 3 * 16) / 4f, cellH = 84;
             for (int i = 0; i < Math.Min(8, board.Species.Count); i++)
             {
@@ -82,7 +82,7 @@ internal static partial class ModernUi
                 UiShapes.Fill(r, 22, Rule with { A = 70 });
                 UiFonts.DrawCentered(kept.Species, r.X + 22, r.Y + r.Height / 2f, 28, Ink, UiWeight.ExtraBold);
                 // Its two records, each under its own small caption at the cell's right
-                string alone = kept.Single.ToString("N0"), twice = kept.Double.ToString("N0");
+                string alone = Text.Grouped(kept.Single), twice = Text.Grouped(kept.Double);
                 float numbers = r.X + r.Width - 22, captions = numbers - 64 - UiFonts.Measure(Text.Of("records.double"), 18, UiWeight.Black);
                 UiFonts.DrawCentered(Text.Of("records.single"), captions, r.Y + 27, 18, Muted, UiWeight.Black);
                 UiFonts.DrawCentered(Text.Of("records.double"), captions, r.Y + 59, 18, Muted, UiWeight.Black);
@@ -95,9 +95,9 @@ internal static partial class ModernUi
         var foot = new Rectangle(panel.X + 32, panel.Y + panel.Height - 132, panel.Width - 64, 100);
         UiShapes.Fill(foot, 26, Rule with { A = 90 });
         Label(Text.Of("records.battlePoints"), foot.X + 28, foot.Y + 16);
-        UiFonts.Draw(Text.Of("records.bp", ("points", board.BattlePoints.ToString("N0"))), foot.X + 28, foot.Y + 42, 40, Ink, UiWeight.Black);
+        UiFonts.Draw(Text.Of("records.bp", ("points", Text.Grouped(board.BattlePoints))), foot.X + 28, foot.Y + 42, 40, Ink, UiWeight.Black);
         Label(Text.Of("records.wonHere"), foot.X + 420, foot.Y + 16);
-        UiFonts.Draw(board.Victories.ToString("N0"), foot.X + 420, foot.Y + 42, 40, Ink, UiWeight.Black);
+        UiFonts.Draw(Text.Grouped(board.Victories), foot.X + 420, foot.Y + 42, 40, Ink, UiWeight.Black);
     }
 
     /// <summary>The Battle Points held, standing over the field while an Exchange Service Corner or a battle room speaks of them (where the Coin Case's count stands in the Game Corner).</summary>
@@ -106,6 +106,6 @@ internal static partial class ModernUi
         var r = new Rectangle(32, 32, 300, 96);
         Panel(r, 24);
         Label(Text.Of("records.battlePoints"), r.X + 28, r.Y + 18);
-        UiFonts.Draw(Text.Of("records.bp", ("points", points.ToString("N0"))), r.X + 28, r.Y + 44, 36, Ink, UiWeight.Black);
+        UiFonts.Draw(Text.Of("records.bp", ("points", Text.Grouped(points))), r.X + 28, r.Y + 44, 36, Ink, UiWeight.Black);
     }
 }

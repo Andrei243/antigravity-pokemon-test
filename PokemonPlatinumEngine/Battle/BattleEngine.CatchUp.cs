@@ -15,6 +15,8 @@ public partial class BattleEngine
     /// <summary>The answers still to be played back while the battle catches up; null once it has, or for a battle that never did.</summary>
     private IReadOnlyList<IReadOnlyList<BattleChoice>>? catchUp;
     private int catchUpFed;
+    // The moves the suspended battle took in place of others (BattleRecord.Learned), taken again as it is caught up
+    private IReadOnlyList<LearnedMove>? catchUpLearned;
 
     /// <summary>The record's answers did not fit the battle made again (another data, a move learned outside the record): it can't be taken up.</summary>
     public bool CatchUpBroke { get; private set; }
@@ -25,9 +27,10 @@ public partial class BattleEngine
     /// them answers. An item the player used from the bag leaves it as it did when chosen. Returns false where the
     /// record broke off (<see cref="CatchUpBroke"/>).
     /// </summary>
-    public bool CatchUp(IReadOnlyList<IReadOnlyList<BattleChoice>> answers)
+    public bool CatchUp(IReadOnlyList<IReadOnlyList<BattleChoice>> answers, IReadOnlyList<LearnedMove>? learned = null)
     {
         catchUp = answers;
+        catchUpLearned = learned;
         catchUpFed = 0;
         bool wasHushed = AudioManager.Hushed;
         AudioManager.Hushed = true;

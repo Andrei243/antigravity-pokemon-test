@@ -79,10 +79,12 @@ public partial class GameEngine
                 return flow.Boxes.Free;
             case "store":
                 if (!flow.Pastimes.PalPark.Stocked) return 0;
+                // The counter asked for six places before the show (boxroom) and the boxes can't be reached during it
+                // (CanReachBoxes), so there is room; the six have left the park by now, so none is dropped either way
                 foreach (var pokemon in flow.Pastimes.PalPark.TakeSix("Pal Park", GameClock.Today))
                 {
                     flow.Pokedex.RegisterCaught(pokemon);
-                    flow.Boxes.Store(pokemon);
+                    TakeIn(pokemon, boxOnly: true);
                 }
                 return 1;
             default:
@@ -262,17 +264,21 @@ public partial class GameEngine
         return true;
     }
 
-    /// <summary>A battle in the park is over: a catch is the show's next, and the sixth ends it.</summary>
-    private void AfterParkBattle()
+    /// <summary>
+    /// A battle in the park is over (from <c>EndBattle</c>, as it ends): a catch is the show's next. The sixth ends the
+    /// show once the field is back, which is handed back; null where the show goes on.
+    /// </summary>
+    private Action? AfterParkBattle(BattleEngine fought)
     {
-        if (flow.Battle?.Kind != BattleKind.PalPark || flow.Pastimes.PalPark.Show is not { } show) return;
-        if (flow.Battle.Caught == null) return;
+        if (fought.Kind != BattleKind.PalPark || flow.Pastimes.PalPark.Show is not { } show) return null;
+        if (fought.Caught == null) return null;
         show.CaughtCurrent();
-        if (show.Caught >= CatchingShow.Size)
+        if (show.Caught < CatchingShow.Size) return null;
+        return () =>
         {
             flow.Pastimes.PalPark.Stop();
             StartScript(ParkCaughtAllScript);
-        }
+        };
     }
 
     private void DrawParkCount()

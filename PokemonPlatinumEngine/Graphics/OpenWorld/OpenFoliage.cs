@@ -125,7 +125,7 @@ internal sealed class OpenFoliage
             var b = new MeshBuilder();
             var (root, tip) = look.TuftOf(v % OpenGrass.Variants);
             // (no flowers in a season without them: the flowered tuft is the plain one)
-            OpenTreeArt.Tuft(b, 11 + v * 7, root, tip, flowers: v >= OpenGrass.Variants && look.Flowers);
+            OpenTreeArt.Tuft(b, 11 + v * 7, root, tip, flower: look.Flowers ? v / OpenGrass.Variants - 1 : -1);
             tufts[v] = b.Upload("opentree");
         }
     }

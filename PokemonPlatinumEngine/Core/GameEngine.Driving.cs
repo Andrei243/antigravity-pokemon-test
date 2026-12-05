@@ -404,6 +404,12 @@ public partial class GameEngine
         /// <summary>The season the field holds now, whatever region the player is in (plan 22 · U3).</summary>
         public Season FieldSeason => game.season;
         public void KeepPartnerAlong() => game.KeepPartnerAlong();
+        /// <summary>
+        /// What a warp does for the people's rigs (plan 11 · C1): the looks of the place come to are made ready and
+        /// every other look's rig is let go. A tool that puts the player down in place after place calls it as a door
+        /// would, or the rigs of everywhere it has been pile up as no game's do.
+        /// </summary>
+        public void LetGoOfThePlaceLeft() => game.KeepCharactersNear(trim: true);
         /// <summary>The trainer who travels with the player now (plan 02 · S6), or null with nobody along.</summary>
         public string? PartnerAlong => game.partner?.TrainerId;
         /// <summary>The Day Care's part of a step (plan 06 · R15): the couple walk it, and an Egg may be ready to hatch.</summary>

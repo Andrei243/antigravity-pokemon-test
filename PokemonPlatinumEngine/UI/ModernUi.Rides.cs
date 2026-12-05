@@ -115,7 +115,7 @@ internal static partial class ModernUi
             RideChip(new Rectangle(c.X - w / 2f, c.Y + 96, w, 48), riders[t], t);
         }
 
-        string best = screen.Records.BestOf(course.Id) is int b and > 0 ? Text.Of("rides.best", ("score", b.ToString("N0"))) : Text.Of("rides.notRidden");
+        string best = screen.Records.BestOf(course.Id) is int b and > 0 ? Text.Of("rides.best", ("score", Text.Grouped(b))) : Text.Of("rides.notRidden");
         UiFonts.Draw(best, card.X + 48, card.Y + card.Height - 66, 30, Muted, UiWeight.ExtraBold);
         string pays = Text.Of("rides.pays", ("most", course.Pay.Max(p => p.Points)));
         UiFonts.Draw(pays, card.X + card.Width - 48 - UiFonts.Measure(pays, 30, UiWeight.ExtraBold), card.Y + card.Height - 66, 30, Muted, UiWeight.ExtraBold);
@@ -204,7 +204,7 @@ internal static partial class ModernUi
         int popped = ride.Frames - me.LastTrickFrame;
         if (popped is >= 0 and < 24)
         {
-            string pop = Text.Of("rides.pop", ("trick", SurfTrickName(me.LastTrick)), ("points", me.LastTrickPoints.ToString("N0")));
+            string pop = Text.Of("rides.pop", ("trick", SurfTrickName(me.LastTrick)), ("points", Text.Grouped(me.LastTrickPoints)));
             float w = UiFonts.Measure(pop, 40, UiWeight.Black) + 48;
             float y = at.Y - 150 - popped * 3f;
             UiShapes.Fill(new Rectangle(at.X - w / 2f, y - 32, w, 64), 32, new Color(14, 22, 46, 200));
@@ -237,7 +237,7 @@ internal static partial class ModernUi
             if (t == 0) UiShapes.Fill(row, 20, Lighter(AthlonTeamColors[0], 0.82f));
             float w = Math.Min(190f, UiFonts.Measure(RideRiderName(ride.Teams[t]), 22, UiWeight.Black) + 36);
             RideChip(new Rectangle(row.X + 8, row.Y + 8, w, 40), ride.Teams[t], t);
-            string score = ride.Riders[t].Score.ToString("N0");
+            string score = Text.Grouped(ride.Riders[t].Score);
             UiFonts.DrawCentered(score, row.X + row.Width - 12 - UiFonts.Measure(score, 40, UiWeight.Black), row.Y + 30, 40, Ink, UiWeight.Black);
             if (ride.Riders[t].Combo >= 2)
                 UiFonts.Draw(Text.Of("rides.combo", ("n", ride.Riders[t].Combo)), row.X + 12, row.Y + 50, 22, Gold, UiWeight.Black);
@@ -302,13 +302,13 @@ internal static partial class ModernUi
             TextMiddle($"{place + 1}", row.X + 56, row.Y + row.Height / 2f, 64, place == 0 ? Gold : Muted, UiWeight.Black);
             RideChip(new Rectangle(row.X + 120, row.Y + 18, 300, 48), ride.Teams[t], t);
             AthleteIcon(SurfCourses.Mount, new Vector2(row.X + 170, row.Y + 104));
-            TextMiddle(r.Score.ToString("N0"), scoreX, row.Y + row.Height / 2f, 56, Ink, UiWeight.Black);
+            TextMiddle(Text.Grouped(r.Score), scoreX, row.Y + row.Height / 2f, 56, Ink, UiWeight.Black);
             TextMiddle(r.BestCombo.ToString(), comboX, row.Y + row.Height / 2f, 44, Ink, UiWeight.Black);
             TextMiddle(r.TricksLanded.ToString(), tricksX, row.Y + row.Height / 2f, 44, Ink, UiWeight.Black);
         }
         var foot = new Rectangle(Margin, 940 + rise, sw - Margin * 2, 92);
         Panel(foot, 30);
-        UiFonts.DrawCentered(Text.Of("rides.yourScore", ("score", screen.Result.Score.ToString("N0"))), foot.X + 44, foot.Y + foot.Height / 2f, 36, Ink, UiWeight.ExtraBold);
+        UiFonts.DrawCentered(Text.Of("rides.yourScore", ("score", Text.Grouped(screen.Result.Score))), foot.X + 44, foot.Y + foot.Height / 2f, 36, Ink, UiWeight.ExtraBold);
         if (screen.Result.NewRecord)
         {
             string tag = Text.Of("rides.newRecord");
@@ -335,6 +335,6 @@ internal static partial class ModernUi
         int paid = screen.Result.Paid;
         if (paid > 0) TextMiddle($"+{paid}", card.X + card.Width / 2f, card.Y + 210, 120, Gold, UiWeight.Black);
         else TextMiddle(Text.Of("rides.none"), card.X + card.Width / 2f, card.Y + 210, 56, Muted, UiWeight.Black);
-        TextMiddle(Text.Of("rides.held", ("points", screen.PointsHeld.ToString("N0"))), card.X + card.Width / 2f, card.Y + 340, 34, Ink, UiWeight.ExtraBold);
+        TextMiddle(Text.Of("rides.held", ("points", Text.Grouped(screen.PointsHeld))), card.X + card.Width / 2f, card.Y + 340, 34, Ink, UiWeight.ExtraBold);
     }
 }

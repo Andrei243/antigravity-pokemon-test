@@ -3148,6 +3148,8 @@ public static class WorldMapBuilder
             npc.LinesPlace = key;
             npc.LinesKey = o.Id;
             npc.ScriptFile = key;
+            // How a trainer watches is the area file's too: the original's ninja boys look every way at once
+            npc.WatchesAllWays = trainer != null && o.Trainer == AreaObject.ViewsAllDirections;
             // How they move about of their own accord, within the original's range round where they stand (plan 02 · S6)
             // (round where the overlay stands them, where it says: Faraway Island's Mew, plan 21 · H12, part g)
             if (!person.Still) npc.Movement = PersonMovement.Parse(o.Movement, o.RangeX, o.RangeZ, px, pz, npc.Facing);

@@ -121,8 +121,10 @@ public sealed partial class GameFlow
             Closing = false;
             Clock = 0f;
             atShut?.Invoke();
-            midpoint?.Invoke();
+            // (taken before it is called: a midpoint that starts another transition leaves that one's callback here)
+            var callback = midpoint;
             midpoint = null;
+            callback?.Invoke();
             return TransitionStep.Shut;
         }
         if (Clock < SceneTransition.InSeconds(Kind)) return TransitionStep.Opening;

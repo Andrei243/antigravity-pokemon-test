@@ -1325,6 +1325,31 @@ variants in eight families (`S/prompts/vforms.txt`). Seven needed a round of cor
   shown as (`ShownAs`: another form by `LooksLike`, else its species), so Scatterbug's patterns, Mothim's cloaks
   and the like need no file of their own and must not get one.
 
+## What the rework of the first models taught (2026-12-05)
+
+Nine of the oldest scripts (Turtwig, Chimchar, Monferno, Infernape, Piplup, Starly, Bidoof, Shinx, Kricketot) and `people_grown.py`
+were reworked by agents and all ten accepted. What made it work, and what it costs:
+
+- **A blind judge against the references takes taste out of it.** A sculptor to a species, then a second agent
+  shown the old and the new turntable as A and B (which is which by the species' place in the list, never told),
+  scoring each against `<n>_<Species>_art.png` and `_3d.png` before it opens a log. The gates it then reads from the
+  files: no `KIT: !!`, `across` at 0.90 or less, `eye_states` still called, two builds that `cmp` equal, the kit's
+  files untouched. One judge takes four or five species.
+- **Each sculptor works in a scratch copy of `tools/BlenderAnim/blender`** with its one script, on an export made
+  beforehand (`ShotHarness <dir> export <species...>`); the accepted script is copied into the repository only
+  after the verdict, so a run that dies leaves the tree clean. No sculptor runs dotnet, the harness or git.
+- **The oldest scripts gain the most**: they were written before the references' rule and before the kit's later
+  shapes. The usual faults were proportions (a head too small, legs too long), a signature part as a ball or a
+  stub, markings as soft paint where the design has a crisp patch, and flat feet with no toes.
+- **A signature part can get worse while the whole gets better** (Kricketot's antennae): tell the sculptor which
+  part that is, and have the judge name it apart.
+- **People**: the people's sculptor needs the game's boards, so give it a copy of the built harness of its own
+  (`cp -r tools/ShotHarness/bin/Release/net10.0 <scratch>/harness`) and `freewalk` with `SHOTS_FILTER=fw40`; its
+  judge checks that every build has exactly the node names it had (read from the .glb's JSON chunk).
+- **Cost**: an agent starts with the project's notes, a quarter of a million tokens, so the number of agents is
+  what costs. Three species and a judge took about a seventh of a week's allowance of the model; five and two
+  judges about a fifth. Size a wave from that before launching it.
+
 ## Not tried yet
 
 Record each here as verified or as failing, with what was run: moving or scaling a part by its bone's vertex group;

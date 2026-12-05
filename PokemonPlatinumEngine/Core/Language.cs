@@ -29,6 +29,17 @@ public sealed record Language
     public string Script { get; init; } = "Latin";
     public PluralRule Plural { get; init; } = PluralRule.English;
     public string Decimal { get; init; } = ".";
+
+    /// <summary>
+    /// The mark between a whole number's thousands (prices, coins, points, scores: <see cref="Text.Grouped"/>), where
+    /// the language's file names one; left out, it is the comma where the decimal mark is the point and the point
+    /// where the decimal mark is the comma (<see cref="GroupMark"/>). Only a mark the typeface draws.
+    /// </summary>
+    public string? Group { get; init; }
+
+    /// <summary>The mark between a whole number's thousands in this language.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string GroupMark => Group ?? (Decimal == "," ? "." : ",");
     /// <summary>Where a line may break: <c>spaces</c>, or between any two characters for a script without them (plan 17 · N5).</summary>
     public string Breaks { get; init; } = "spaces";
     /// <summary>The pseudo-language, which brackets every string for the tests and is never offered to a player.</summary>

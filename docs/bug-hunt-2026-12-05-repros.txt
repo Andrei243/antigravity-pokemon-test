@@ -1,0 +1,402 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Numerics;
+using PokemonPlatinumEngine.Audio;
+using PokemonPlatinumEngine.Battle;
+using PokemonPlatinumEngine.Battle.Sim;
+using PokemonPlatinumEngine.Core;
+using PokemonPlatinumEngine.Data;
+using PokemonPlatinumEngine.Graphics;
+using PokemonPlatinumEngine.Models;
+using PokemonPlatinumEngine.Story;
+using Raylib_cs;
+using static PokemonPlatinumTests.CoreScenario;
+using static PokemonPlatinumTests.Scenario;
+
+namespace PokemonPlatinumTests;
+
+/// <summary>With BUGHUNT_CULTURE set, the whole test process runs under that culture (a sweep for culture-bound code).</summary>
+internal static class BugHuntCulture
+{
+    [System.Runtime.CompilerServices.ModuleInitializer]
+    internal static void Init()
+    {
+        if (Environment.GetEnvironmentVariable("BUGHUNT_CULTURE") is not { Length: > 0 } tag) return;
+        var culture = new CultureInfo(tag);
+        CultureInfo.DefaultThreadCurrentCulture = culture;
+        CultureInfo.DefaultThreadCurrentUICulture = culture;
+        CultureInfo.CurrentCulture = culture;
+        CultureInfo.CurrentUICulture = culture;
+    }
+}
+
+/// <summary>
+/// Throwaway reproductions for the bug hunt of 2026-12-05. Each test asserts the RIGHT behaviour, so a failing test
+/// reproduces its bug. Not to be committed.
+/// </summary>
+public class BugHuntRepros
+{
+    private static Pokemon Egg(string species = "Togepi")
+    {
+        var egg = new Pokemon(PokemonDatabase.Get(species)!, 1, Gender.Male, Nature.Hardy, false);
+        egg.IsEgg = true;
+        return egg;
+    }
+
+    // ---------------------------------------------------------------- C8: the PC counts an Egg as able to battle
+    [Fact]
+    public void C8_TheLastAbleStaysOnTheTeamBesideAnEgg()
+    {
+        var pc = new PcBoxes();
+        var party = new Party();
+        var turtwig = Mon("Turtwig", 5, "Tackle");
+        var egg = Egg();
+        party.Add(turtwig);
+        party.Add(egg);
+        Assert.True(egg.CurrentHP > 0, "an Egg is made with HP");
+        Assert.True(egg.IsFainted, "an Egg counts as unable");
+        Assert.NotNull(pc.WhyNotDeposit(party, 0));
+        Assert.Equal(ReleaseOutcome.LastOne, pc.WhetherToRelease(turtwig, party));
+    }
+
+    // ---------------------------------------------------------------- C4: a catch with no room anywhere
+    [Fact]
+    public void C4_ACatchWithNoRoomInTheTeamOrTheBoxesIsNotLost()
+    {
+        var party = new Party();
+        for (int i = 0; i < 6; i++) party.Add(Mon("Machamp", 50, "Strength"));
+        var pc = new PcBoxes();
+        while (pc.Store(Mon("Bidoof", 2)) != null) { }
+        Assert.True(pc.IsFull);
+        var bag = new Inventory();
+        bag.AddItem(ItemDatabase.Get("Poké Ball")!, 5);
+        var battle = new BattleEngine(new BattleSetup
+        {
+            PlayerParty = party, Inventory = bag, Pokedex = new Pokedex(), PcStorage = pc,
+            WildPokemon = new List<Pokemon> { Mon("Starly", 3) },
+            Random = Steady().Force(RollKind.CatchShake, 0), Rules = Ruleset.Platinum
+        });
+        Settle(battle);
+        battle.UseBagItem("Poké Ball");
+        Settle(battle);
+        if (battle.Caught is { } caught)
+            Assert.True(party.Members.Contains(caught) || pc.All.Contains(caught),
+                $"{caught.Species.Name} was caught (\"{string.Join(" / ", battle.Core.Log.OfType<Said>().Select(s => s.Text).TakeLast(3))}\") and is in neither the team nor a box");
+    }
+
+    // ---------------------------------------------------------------- C13: LEAD_FRIENDSHIP with an Egg in front
+    [Fact]
+    public void C13_TheLeadsFriendshipPassesAnEggOver()
+    {
+        var library = ScriptLibrary.FromSources(("test", """
+            script S
+              if var LEAD_FRIENDSHIP >= 150 goto Good
+              say "bad"
+              end
+            label Good
+              say "good"
+            """), ("common", ""));
+        var host = new HeadlessScriptHost();
+        var egg = Egg();
+        egg.Friendship = 10; // its cycles
+        var fond = Mon("Turtwig", 20);
+        fond.Friendship = 255;
+        host.Party.Add(egg);
+        host.Party.Add(fond);
+        var runner = new ScriptRunner(library, host);
+        runner.Start(library.All.First(s => s.File == "test"), null, null);
+        runner.RunToEnd();
+        Assert.Equal("good", host.Transcript.Select(t => t.Text).Last());
+    }
+
+    // ---------------------------------------------------------------- C16: the Metronome item under the modern rules
+    [Fact]
+    public void C16_AMetronomesSecondUseInARowIsStrongerUnderTheModernRules()
+    {
+        var machamp = With(Mon("Machamp", 50, "Tackle"), item: "Metronome");
+        var blastoise = Mon("Blastoise", 50);
+        var core = Wild(machamp, blastoise, rules: Ruleset.Modern);
+        int before = blastoise.CurrentHP;
+        Turn(core);
+        int first = before - blastoise.CurrentHP;
+        Turn(core);
+        int second = before - first - blastoise.CurrentHP;
+        Turn(core);
+        int third = before - first - second - blastoise.CurrentHP;
+        // Showdown's metronome: [4096, 4915, 5734, ...] by consecutive uses, the first use 0
+        Assert.True(second > first, $"first {first}, second {second}, third {third}: the second use has no bonus");
+    }
+
+    // ---------------------------------------------------------------- C29 / C30: the mixer's music after a stop
+    private static float Peak(float[] samples) => samples.Length == 0 ? 0f : samples.Max(MathF.Abs);
+
+    [Fact]
+    public void C29_ASongAskedForAgainWhileItFadesOutAfterAStopGoesOnPlaying()
+    {
+        var mixer = new AudioMixer(Synthesizer.DsRate);
+        var song = MusicLibrary.Get("sinnoh/twinleaf")!;
+        mixer.Play(song, night: false, immediate: true);
+        Assert.True(Peak(MixRateTests.Render(mixer, 1.0)) > 0.001f, "the song sounds to begin with");
+        mixer.Stop();           // a script's `music stop`
+        mixer.Play(song, night: false);   // and `music area` in the same frame (a scene skipped)
+        MixRateTests.Render(mixer, 2.0);  // the fade-out's length and more
+        Assert.True(Peak(MixRateTests.Render(mixer, 2.0)) > 0.001f, "the music has gone silent for good");
+    }
+
+    [Fact]
+    public void C30_AStopDuringAFanfareLeavesSilenceAfterIt()
+    {
+        var mixer = new AudioMixer(Synthesizer.DsRate);
+        mixer.Play(MusicLibrary.Get("sinnoh/twinleaf")!, night: false, immediate: true);
+        MixRateTests.Render(mixer, 1.0);
+        mixer.PlayFanfare(MusicLibrary.Get("common/fanfare_heal")!);
+        MixRateTests.Render(mixer, 0.3);
+        mixer.Stop();           // `music stop` while the fanfare plays
+        MixRateTests.Render(mixer, 8.0);  // the fanfare over, and its tail
+        Assert.True(Peak(MixRateTests.Render(mixer, 2.0)) < 0.001f, "the stopped music came back after the fanfare");
+    }
+
+    // ---------------------------------------------------------------- C34: the mesh cache's key and the machine's culture
+    [Fact]
+    public void C34_TheMeshCachesKeyIsTheSameUnderEveryCulture()
+    {
+        var model = new SdfModel("culture test") { WeightBlend = 0.03f, ColorSharpness = 0.88f };
+        model.Sphere(new Vector3(0.25f, 0.5f, -0.125f), 0.4f, new Color(200, 100, 50, 255), 0);
+        string Under(string culture)
+        {
+            var was = CultureInfo.CurrentCulture;
+            CultureInfo.CurrentCulture = new CultureInfo(culture);
+            try { return SdfCache.Key(model, 0.02f) + " <- " + model.Describe(); }
+            finally { CultureInfo.CurrentCulture = was; }
+        }
+        Assert.Equal(Under("en-US"), Under("de-DE"));
+    }
+
+    // ---------------------------------------------------------------- C61: two looks of one name evict each other's mesh
+    [Fact]
+    public void C61_TwoLooksUnderOneNameKeepBothTheirMeshFiles()
+    {
+        // Only a player's game prunes (no POKEMON_CACHE): run this one with the variable unset
+        if (!CacheFolders.Prunes) return;
+        string folder = Path.Combine(Path.GetTempPath(), "bughunt-sdf-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        string was = SdfCache.Folder;
+        SdfCache.Folder = folder;
+        try
+        {
+            SdfModel Look(float size)
+            {
+                var m = new SdfModel("pokemon Bidoof") { WeightBlend = 0.03f, ColorSharpness = 0.88f };
+                m.Sphere(new Vector3(0, 0.5f, 0), size, new Color(176, 122, 68, 255), 0);
+                return m;
+            }
+            var male = Look(0.4f);
+            var female = Look(0.38f);
+            SdfCache.Get(male, 0.05f);
+            SdfCache.Get(female, 0.05f);
+            var files = Directory.GetFiles(folder, "*.mesh").Select(Path.GetFileName).ToList();
+            Assert.True(files.Count == 2, $"after meshing both looks the folder holds {string.Join(", ", files)}");
+        }
+        finally
+        {
+            SdfCache.Folder = was;
+            try { Directory.Delete(folder, true); } catch (IOException) { }
+        }
+    }
+
+    [Fact]
+    public void C61b_AFemaleLookIsBuiltUnderHerMalesName()
+    {
+        // The claim C61 rests on: the two builds share the SdfModel's name and differ in their text
+        var male = PokemonModels.Signature("Bidoof");
+        var female = PokemonModels.Signature("Bidoof+f");
+        Assert.NotEqual(male, female);
+    }
+
+    // ---------------------------------------------------------------- C1: a raider's Quick Claw
+    [Fact]
+    public void C1_AQuickClawOnTheThirdRaiderDoesNotBreakTheTurnsOrder()
+    {
+        var allies = Raids.Allies(Raids.Den("rolling_1")!, 7, 1, 40);
+        Assert.True(allies.Count >= 2);
+        allies[1].Party.Members[0].HeldItem = ItemDatabase.Get("Quick Claw"); // PlayerSlots[2], place number 4
+        var party = new Party();
+        party.Add(Mon("Rillaboom", 60, "Wood Hammer"));
+        var battle = new BattleEngine(new BattleSetup
+        {
+            PlayerParty = party, Inventory = new Inventory(), Pokedex = new Pokedex(),
+            WildPokemon = { Mon("Onix", 40, "Rock Slide") },
+            Random = new BattleRandom(33001), Rules = Ruleset.Modern, Format = BattleFormat.Raid,
+            Raid = new RaidTerms(3, allies), PlayerName = "Victor"
+        });
+        Assert.True(battle.Core.IsRaid);
+        for (int i = 0; i < 6000 && !battle.IsBattleOver; i++)
+        {
+            if (battle.HUD.MenuState == BattleMenuState.Message) battle.ConfirmMessage();
+            else battle.SelectMove(0);
+            battle.Update(1f / 60f);
+        }
+        Assert.True(battle.IsBattleOver);
+    }
+
+    // ---------------------------------------------------------------- C25: a traded Nincada's Shedinja
+    [Fact]
+    public void C25_AShedinjaKeepsItsNincadasTrainer()
+    {
+        var nincada = Mon("Nincada", 20);
+        nincada.OriginalTrainer = new TrainerMark("Mindy", 12345, PlayerLook.Girl);
+        var party = new Party();
+        party.Add(nincada);
+        var bag = new Inventory();
+        bag.AddItem(ItemDatabase.Get("Poké Ball")!, 2);
+        var context = new EvolutionContext { Party = party, Bag = bag };
+        var outcome = Evolution.Evolve(nincada, Evolution.Find(nincada, EvolutionTrigger.LevelUp, context)!, context);
+        Assert.NotNull(outcome.Shed);
+        Assert.Equal(nincada.OriginalTrainer, outcome.Shed!.OriginalTrainer);
+    }
+
+    // ---------------------------------------------------------------- C26: CopyStateFrom and PP Ups
+    [Fact]
+    public void C26_CopyStateFromTakesThePpUpsOfAMoveKeptInItsPlace()
+    {
+        var a = Mon("Bidoof", 5, "Tackle");
+        var b = a.Clone();
+        b.Moves[0].PPUps = 3;
+        a.CopyStateFrom(b);
+        Assert.Equal(3, a.Moves[0].PPUps);
+    }
+
+    // ---------------------------------------------------------------- C70: Speed Boost on the turn it came in
+    [Fact]
+    public void C70_SpeedBoostWaitsATurnAfterItsHolderComesIn()
+    {
+        var yanmega = With(Mon("Yanmega", 50), ability: "Speed Boost");
+        var core = Wild(Mon("Bulbasaur", 50), Mon("Blastoise", 50), bench: new[] { yanmega });
+        SwitchTo(core, 1);
+        Assert.Equal(0, yanmega.StatStages[StatType.Speed]);
+    }
+
+    // ---------------------------------------------------------------- C71: Inner Focus against Intimidate (modern)
+    [Fact]
+    public void C71_InnerFocusKeepsIntimidateOffUnderTheModernRules()
+    {
+        var dragonite = With(Mon("Dragonite", 50), ability: "Inner Focus");
+        var gyarados = With(Mon("Gyarados", 50), ability: "Intimidate");
+        Wild(dragonite, gyarados, rules: Ruleset.Modern);
+        Assert.Equal(0, dragonite.StatStages[StatType.Attack]);
+    }
+
+    // ---------------------------------------------------------------- C74: Synchronize and Toxic (Platinum)
+    [Fact]
+    public void C74_SynchronizeGivesPlainPoisonBackForToxicUnderPlatinumsRules()
+    {
+        // Blissey is Normal: neither Poison nor Steel, so it can be poisoned back
+        var alakazam = With(Mon("Alakazam", 50), ability: "Synchronize");
+        var blissey = Mon("Blissey", 50, "Toxic");
+        var core = Wild(alakazam, blissey);
+        Turn(core);
+        Assert.Equal(StatusCondition.Toxic, alakazam.Status);
+        Assert.Equal(StatusCondition.Poison, blissey.Status);
+    }
+
+    // ---------------------------------------------------------------- C69: a Figy Berry at half HP (modern)
+    [Fact]
+    public void C69_AFigyBerryWaitsForAQuarterOfItsHoldersHpUnderTheModernRules()
+    {
+        var snorlax = With(Mon("Snorlax", 50), item: "Figy Berry");
+        snorlax.CurrentHP = snorlax.MaxHP / 2 + 1;
+        var core = Wild(snorlax, Mon("Machamp", 5, "Tackle"), rules: Ruleset.Modern);
+        Turn(core);
+        Assert.True(snorlax.CurrentHP * 4 > snorlax.MaxHP, "the hit should leave it between a quarter and a half");
+        Assert.NotNull(snorlax.HeldItem);
+    }
+
+    // ---------------------------------------------------------------- C78: a replayed recording's file names
+    [Fact]
+    public void C78_ARecordingsFilesAreLaidOnlyInsideItsOwnFolder()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "bughunt-replay-" + Guid.NewGuid().ToString("N"));
+        string replayed = Path.Combine(root, "replayed");
+        Directory.CreateDirectory(root);
+        try
+        {
+            var crafted = new InputRecording
+            {
+                GameVersion = "t", DataVersion = GameDataFiles.Version,
+                Saves = { [Path.Combine("..", "escaped.json")] = new byte[] { 1, 2, 3 } }
+            };
+            using var stream = new MemoryStream();
+            crafted.Write(stream);
+            stream.Position = 0;
+            var read = InputRecording.Read(stream);
+            Assert.Null(read.Refusal());
+            try { read.LaySaves(replayed); } catch (Exception e) when (e is IOException or ArgumentException or InvalidDataException) { }
+            Assert.False(File.Exists(Path.Combine(root, "escaped.json")), "a file was written outside the replay's folder");
+        }
+        finally
+        {
+            try { Directory.Delete(root, true); } catch (IOException) { }
+        }
+    }
+
+    // ---------------------------------------------------------------- C83: a sleeper saved and loaded
+    [Fact]
+    public void C83_ASleepersTurnsLeftAreKeptByTheSave()
+    {
+        var p = Mon("Snorlax", 30, "Tackle");
+        p.Status = StatusCondition.Sleep;
+        p.SleepTurns = 4;
+        var back = SavedPokemonData.FromPokemon(p).ToPokemon();
+        Assert.Equal(StatusCondition.Sleep, back.Status);
+        Assert.Equal(4, back.SleepTurns);
+    }
+
+    // ---------------------------------------------------------------- fuzz: the battle corpus on seeds of its own
+    [Fact]
+    public void Fuzz_BattlesPastTheGoldenSeedsPlayToAnEndAndReplay()
+    {
+        int from = int.TryParse(Environment.GetEnvironmentVariable("BUGHUNT_FROM"), out int f) ? f : 201;
+        int count = int.TryParse(Environment.GetEnvironmentVariable("BUGHUNT_COUNT"), out int c) ? c : 3000;
+        var wrong = new List<string>();
+        for (int seed = from; seed < from + count; seed++)
+        {
+            try
+            {
+                var battle = new Golden.BattleCorpus(seed);
+                battle.Core.Start();
+                var log = battle.Core.Log;
+                if (battle.Core.Result == BattleResult.None || log.Count == 0 || log[^1].GetType().Name != "Ended")
+                    wrong.Add($"seed {seed}: no clean end (result {battle.Core.Result}, turn {battle.Core.Turn}, last event {(log.Count > 0 ? log[^1].GetType().Name : "none")}, waiting for {battle.Core.Request})");
+                else if (seed % 5 == 0)
+                {
+                    var again = new Golden.BattleCorpus(seed);
+                    again.Core.Replay(battle.Core.Record!);
+                    if (again.Block() != battle.Block()) wrong.Add($"seed {seed}: its record replays to another battle");
+                }
+                foreach (var p in battle.Core.PlayerParty.Members)
+                    if (p.CurrentHP < 0 || p.CurrentHP > p.MaxHP) wrong.Add($"seed {seed}: {p.Species.Name} ends with {p.CurrentHP}/{p.MaxHP} HP");
+            }
+            catch (Exception e)
+            {
+                string? frame = e.StackTrace?.Split('\n').FirstOrDefault(l => l.Contains("PokemonPlatinumEngine"))?.Trim();
+                wrong.Add($"seed {seed}: {e.GetType().Name}: {e.Message} {frame}");
+            }
+        }
+        Assert.True(wrong.Count == 0, $"{wrong.Count} of {count} battles:\n" + string.Join("\n", wrong.Take(60)));
+    }
+
+    // ---------------------------------------------------------------- the festival placement that failed in the baseline
+    [Fact]
+    public void Baseline_EveryFestivalThingStandsInsideItsMap()
+    {
+        var outside = new List<string>();
+        foreach (var map in MapDatabase.MapNames.Select(MapDatabase.Get).Distinct())
+            foreach (var n in map.Everyone.Where(n => n.ShownBy?.StartsWith("FLAG_FESTIVAL_", StringComparison.Ordinal) == true))
+                if (n.GridX < 0 || n.GridY < 0 || n.GridX >= map.Width || n.GridY >= map.Height)
+                    outside.Add($"{map.Name} ({map.Width}x{map.Height}): {n.Key} at {n.GridX},{n.GridY}, shown by {n.ShownBy}");
+        Assert.True(outside.Count == 0, string.Join("\n", outside));
+    }
+}

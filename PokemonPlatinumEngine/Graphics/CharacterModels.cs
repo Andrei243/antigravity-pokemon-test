@@ -285,12 +285,15 @@ internal static partial class CharacterModels
 
     /// <summary>
     /// Lets go of a character type's rig (an outfit tried on and not kept): its meshes leave the graphics card and
-    /// it is built again (from the mesh cache) if it is asked for later. Its baked sprites stay, keyed by the old rig.
+    /// it is built again (from the mesh cache) if it is asked for later. Its baked sprites go with it: they are keyed
+    /// by the rig itself, which nothing can find again once it has left the table, so they would stay on the graphics
+    /// card for the rest of the session (the look worn on the way into a wardrobe has every sprite of the field baked).
     /// </summary>
     public static unsafe void Forget(string npcType)
     {
         if (Building.TryRemove(npcType, out var building) && !building.IsCompleted) return;
         if (!Cache.Remove(npcType, out var rig) || !rig.Uploaded) return;
+        CharacterSprites.Forget(rig);
         rig.Body?.Unload();
         rig.Outline?.Unload();
         rig.ClothesBody?.Unload();

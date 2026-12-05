@@ -101,6 +101,14 @@ public class NPC
     public bool HasSpottedPlayer { get; set; } = false;
     public float ExclamationTimer { get; set; } = 0f;
 
+    /// <summary>
+    /// A trainer who watches every way at once and not only the way they face (the original's
+    /// <c>TRAINER_TYPE_VIEW_ALL_DIRECTIONS</c>: the ninja boys hidden in the grass), from the area file's
+    /// <c>trainer</c>: <see cref="TrainerApproach.CanSee"/> looks north, south, west and east for them, and they turn
+    /// to whoever they saw as they come up.
+    /// </summary>
+    public bool WatchesAllWays { get; set; }
+
     /// <summary>How they move about when nobody sends them anywhere (plan 02 · S6); null for someone who stands still.</summary>
     public PersonMovement? Movement { get; set; }
 

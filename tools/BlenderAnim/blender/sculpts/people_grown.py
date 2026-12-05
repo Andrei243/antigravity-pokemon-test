@@ -12,7 +12,14 @@ only = set(argv[2].split(",")) if len(argv) > 2 else None
 
 pp = People(build)
 f = pp.f
-H = V(f["HeadC"]); R = f["HeadR"]
+# The head is a little larger for the body than the frame's (a modern trainer's six and a half heads, not seven and a
+# half): grown from the chin up, so the neck, the shoulders and every joint are where the frame has them, and the eyes
+# stay on the frame's own eye line (the engine's face anchor), which is then a little under the larger head's middle
+H0 = V(f["HeadC"]); R0 = f["HeadR"]
+# (each so that the tallest hat, a beanie's bobble, stays under the frame's limit of the build's crown and 0.12)
+HS = {"Teen": 1.14, "Grown": 1.14, "GrownBroad": 1.13, "Child": 1.06, "GrownElder": 1.12}.get(f["Build"], 1.12)
+R = R0 * HS
+H = H0 + (0, R - R0, 0)
 SZ, G = f["Size"], f["Girth"]
 CURVED = f["Curved"]
 HIP, WAIST, CHESTM, CHESTJ, SHY, NECKF, CHIN, CROWN = f["HipY"], f["WaistY"], f["ChestMidY"], f["ChestJointY"], f["ShoulderY"], f["NeckFootY"], f["Chin"], f["Crown"]
@@ -23,7 +30,10 @@ HL, FL, FWD = f["HandLength"], f["FootLength"], f["Forward"]
 ARM = (WR - EL) / np.linalg.norm(WR - EL)
 PALM = WR + ARM * HL * 0.45
 MIR = np.array([-1.0, 1, 1])
-EYE_Y = H[1]; EYE_X = 0.30 * R
+CROWN = CHIN + 2 * R             # the larger head's own
+EYE_Y = H0[1]; EYE_X = 0.35 * R
+LF = EYE_Y - CHIN                # the lower face, from the eye line to the chin
+NOSE_Y, MY = EYE_Y - 0.41 * LF, EYE_Y - 0.65 * LF
 # The hair and the hats go by a ball over the skull: its middle and its radius (the chibi kit's head, at a grown head's size)
 HH = H + (0, 0.24 * R, -0.12 * R)
 RH = 0.9 * R
@@ -61,8 +71,15 @@ def torso_parts(grow=0.0, pre="", top=True, zone=P):
     pp.add(pre + "pelvis", E((0, HIP + 0.035 * SZ, 0), (PW + grow, 0.1 * SZ, PD + grow), sub=4), zone, "hips")
     pp.add(pre + "waist", E((0, WAIST, 0.002), (WW + grow, (CHESTM - HIP) * 0.5, WD + grow), sub=4), zone, "spine")
     pp.add(pre + "ribs", E((0, CHESTM, 0), (CW + grow, (SHY - WAIST) * 0.56, CD + grow), sub=4), zone, "chest")
+    # A swell from the waist into the rib cage: the two eggs met in a crease across the belly, deepest on a broad build
+    # (named with the waist, so what is painted on the waist is painted on it)
+    pp.add(pre + "waistfill", E((0, lerp(WAIST, CHESTM, 0.5), 0.001), (0.95 * lerp(WW, CW, 0.5) + grow, (CHESTM - WAIST) * 0.8, 0.95 * lerp(WD, CD, 0.5) + grow), sub=4),
+           zone, "spine")
     if top:
-        pp.add(pre + "trap", T([(0.03 * SZ, NECKF + 0.012 * SZ, -0.02 * SZ + FWD * 0.3), SH + (-0.04 * SZ, -0.012 * SZ, 0)], [0.04 * G * SZ + grow, 0.028 * G * SZ + grow * 0.7]),
+        # The shoulder's slope: from up the neck's side it falls some 22 degrees to the shoulder's own top, which is
+        # the deltoid's (arm_parts) a little under it, so the line from the neck to the arm goes down all the way
+        # (ending at the joint's height under a ball round the joint, the shoulder read as a pad)
+        pp.add(pre + "trap", T([(0.03 * SZ, NECKF + 0.012 * SZ, -0.02 * SZ + FWD * 0.3), SH + (-0.4 * AU0, -0.3 * AU0, 0)], [0.04 * G * SZ + grow, 0.68 * AU0 + grow * 0.7]),
                zone, "clavicle.{s}", mirror=True)
         if CURVED:
             pp.add(pre + "bust", E((CW * 0.46, CHESTM - 0.012 * SZ, CD * 0.62), (0.046 * SZ + grow * 0.8, 0.044 * SZ + grow * 0.8, 0.04 * SZ + grow * 0.8)), zone, "chest", mirror=True)
@@ -71,14 +88,24 @@ def torso_parts(grow=0.0, pre="", top=True, zone=P):
 AU0, AU1, AF0, AF1 = 0.044 * G * SZ, 0.031 * G * SZ, 0.033 * G * SZ, 0.025 * G * SZ
 TH0, TH1, SHN0, SHN1 = 0.074 * G * SZ, 0.047 * G * SZ, 0.05 * G * SZ, 0.031 * G * SZ
 CALF = lerp(KN, AN, 0.3) + (0, 0, -0.008 * SZ)
+ARM0 = lerp(SH, EL, 0.1)         # where the upper arm's tube begins, under the shoulder's round
+
+
+def slope_top(x, grow=0.0):
+    """The top of the shoulder's slope (torso_parts' trap, made bigger by `grow`) at x from the middle."""
+    x0, y0 = 0.03 * SZ, NECKF + 0.012 * SZ + 0.04 * G * SZ + grow
+    x1, y1 = SH[0] - 0.4 * AU0, SHY + 0.38 * AU0 + grow * 0.7
+    return lerp(y0, y1, min(max((x - x0) / (x1 - x0), 0.0), 1.0))
 
 
 def arm_parts(grow=0.0, pre="", to=1.0, zone=P):
-    pp.add(pre + "delt", E(SH + (-0.004 * SZ, -0.02 * SZ, 0), (AU0 * 1.04 + grow * 0.7, AU0 * 1.2 + grow * 0.5, AU0 * 1.04 + grow * 0.7)), zone, "upperArm.{s}", mirror=True)
+    # The shoulder's round is an egg hung under the joint, its top only a third of the arm's girth over it, and the
+    # arm's own tube begins a tenth of the way down: a ball of the arm's girth about the joint stood over the slope
+    pp.add(pre + "delt", E(SH + (0.002 * SZ, -0.75 * AU0, 0), (AU0 * 1.05 + grow * 0.7, AU0 * 1.1 + grow * 0.6, AU0 * 1.06 + grow * 0.7)), zone, "upperArm.{s}", mirror=True)
     if to <= 0.5:
-        pp.add(pre + "upper", T([SH, lerp(SH, EL, 0.62)], [AU0 + grow, lerp(AU0, AU1, 0.62) + grow * 1.2]), zone, "upperArm.{s}", mirror=True)
+        pp.add(pre + "upper", T([ARM0, lerp(SH, EL, 0.62)], [AU0 + grow * 0.7, lerp(AU0, AU1, 0.62) + grow * 1.2]), zone, "upperArm.{s}", mirror=True)
         return
-    pp.add(pre + "upper", T([SH, EL], [AU0 + grow, AU1 + grow]), zone, "upperArm.{s}", mirror=True)
+    pp.add(pre + "upper", T([ARM0, EL], [AU0 + grow * 0.7, AU1 + grow]), zone, "upperArm.{s}", mirror=True)
     pp.add(pre + "fore", T([EL, lerp(EL, WR, to)], [AF0 + grow, AF1 + grow]), zone, "foreArm.{s}", mirror=True)
 
 
@@ -97,16 +124,45 @@ def seat_part(grow=0.0, pre="", zone=P):
     pp.add(pre + "seat", E((0, HIP - 0.01 * SZ, 0), (PW * 0.9 * k + grow, 0.075 * SZ * k, PD * 0.92 * k + grow)), zone, "hips")
 
 
+def face_egg(Vb):
+    """
+    The face as one egg (the unit ball in Blender's axes: y to the back, z up): a squarer section, so the front is
+    flat enough for large eyes to lie on and the cheeks are full; below its middle the jaw narrows to a soft, wide chin
+    that comes forward under the mouth. One shape: a plate, a jaw and a chin joined left creases from the nose to the
+    mouth's corners and a narrow, pointed jaw.
+    """
+    x, y, z = Vb[:, 0], Vb[:, 1], Vb[:, 2]
+    rho = np.hypot(x, y)
+    s = np.where(rho > 1e-6, rho / np.maximum((np.abs(x) ** 2.6 + np.abs(y) ** 2.6) ** (1 / 2.6), 1e-9), 1.0)
+    x, y = x * s, y * s
+    t = np.clip(-z, 0, 1)
+    x = x * (1 - 0.36 * smoothstep(0.1, 1.0, t))      # 0.62 of the half height across at the mouth, 0.27 just over the chin
+    y = y - 0.3 * t * t                               # the chin 0.18 behind the face's front: with 0.42 the jaw jutted in profile
+    return np.stack([x, y, z], axis=1)
+
+
+SKULL = E(H + (0, 0.2 * R, -0.12 * R), (0.78 * R, 0.8 * R, 0.88 * R), sub=5)
+FACE = E(H + (0, -0.22 * R, 0.06 * R), (0.73 * R, 0.78 * R, 0.72 * R), deform=face_egg, sub=5)
+_HEADQ = np.vstack([np.stack([S_[0][:, 0], S_[0][:, 2], -S_[0][:, 1]], axis=1) for S_ in (SKULL, FACE)])     # in the game's axes
+
+
+def front_at(x, y, reach=0.07):
+    """How far forward the head's front is at a place on the face (the skull's and the face's own shapes)."""
+    near = np.hypot(_HEADQ[:, 0] - x, _HEADQ[:, 1] - y) < reach * R
+    return float(_HEADQ[near, 2].max())
+
+
 if want("body"):
-    # The head: a skull, the face's plate, the jaw to a chin, a nose, the ears; the neck on its own bone
-    pp.add("skull", E(H + (0, 0.2 * R, -0.12 * R), (0.76 * R, 0.8 * R, 0.88 * R), sub=4), P, "head")
-    pp.add("plate", E(H + (0, -0.3 * R, 0.1 * R), (0.66 * R, 0.62 * R, 0.68 * R), sub=4), P, "head")
-    pp.add("jaw", E(H + (0, -0.66 * R, 0.26 * R), (0.46 * R, 0.34 * R, 0.46 * R)), P, "head")
-    pp.add("chin", E(H + (0, -0.86 * R, 0.5 * R), (0.2 * R, 0.14 * R, 0.2 * R)), P, "head")
-    pp.add("bridge", T([H + (0, 0.02 * R, 0.74 * R), H + (0, -0.36 * R, 0.86 * R)], [0.07 * R, 0.085 * R], seg=8, per=2), P, "head")
-    pp.add("tip", E(H + (0, -0.4 * R, 0.9 * R), (0.1 * R, 0.085 * R, 0.1 * R)), P, "head")
-    pp.add("ear", E(H + (0.74 * R, -0.2 * R, -0.12 * R), (0.07 * R, 0.2 * R, 0.13 * R), pitch=-0.2), P, "head", mirror=True)
-    pp.add("neck", T([(0, NECKF - 0.03 * SZ, -0.022 * SZ + FWD * 0.3), H + (0, -0.55 * R, -0.2 * R)], [0.055 * G * SZ, 0.05 * G * SZ]), P, "neck")
+    # The head: a skull, the face's egg, a small nose, the ears; the neck on its own bone
+    pp.add("skull", SKULL, P, "head")
+    pp.add("face", FACE, P, "head")
+    # The nose is one small round bump under the eyes' line (a bridge down from between the eyes was shaded along
+    # its whole side by the toon light, a long dark nose on every face)
+    pp.add("tip", E((0, NOSE_Y, front_at(0, NOSE_Y) + 0.01 * R), (0.07 * R, 0.055 * R, 0.1 * R)), P, "head")
+    pp.add("ear", E(H + (0.79 * R, -0.24 * R, -0.1 * R), (0.065 * R, 0.17 * R, 0.11 * R), pitch=-0.2), P, "head", mirror=True)
+    # The neck keeps its foot (the collars, the scarf and the garments' necklines go by it) and is a little slimmer
+    # under the head, beside a jaw that is no longer a plate's width
+    pp.add("neck", T([(0, NECKF - 0.03 * SZ, -0.022 * SZ + FWD * 0.3), H0 + (0, -0.55 * R0, -0.2 * R0)], [0.055 * G * SZ, 0.045 * G * SZ]), P, "neck")
     piece("body.head", "skin", voxel=0.0055, wband=0.03)
 
     torso_parts()
@@ -117,7 +173,7 @@ if want("body"):
     piece("body.arms", "skin", voxel=0.008)
     # Mitten hands: a palm, the fingers one mass a little curled, a thumb forward
     pp.add("palm", T([WR, WR + ARM * HL * 0.45], [0.023 * G * SZ, 0.025 * SZ], seg=10, per=2), P, "hand.{s}", mirror=True)
-    pp.add("fingers", T([WR + ARM * HL * 0.45, WR + ARM * HL * 0.85 + (-0.014 * SZ, 0, 0.004)], [0.024 * SZ, 0.015 * SZ], seg=10, per=2), P, "hand.{s}", mirror=True)
+    pp.add("fingers", T([WR + ARM * HL * 0.45, WR + ARM * HL * 0.82 + (-0.026 * SZ, 0, 0.008 * SZ)], [0.024 * SZ, 0.015 * SZ], seg=10, per=2), P, "hand.{s}", mirror=True)
     pp.add("thumb", T([WR + ARM * HL * 0.25 + (0, 0, 0.016 * SZ), WR + ARM * HL * 0.55 + (-0.004, 0, 0.032 * SZ)], [0.012 * SZ, 0.009 * SZ], seg=8, per=2), P, "hand.{s}", mirror=True)
     piece("body.hands", "skin", voxel=0.006, wband=0.02)
     leg_parts()
@@ -130,7 +186,11 @@ if want("body"):
     piece("body.feet", "skin", voxel=0.007, wband=0.03)
 
 # ---------------------------------------------------------------------------------------------------------------- face
-EW, EH = 0.17 * R, 0.1 * R
+# Eyes that read at the game's sizes: upright, large and set well apart (an almond 0.17 by 0.1 of the head's half
+# height, 0.3 from the middle, was two small dots close together behind heavy rims). The young have the largest;
+# a grown face's are a little smaller, a woman's a little larger than a man's
+ES = {"Teen": 1.0, "Child": 1.0, "Grown": 0.88, "GrownBroad": 0.85, "GrownElder": 0.82}.get(f["Build"], 0.88) * (1.05 if CURVED else 1.0)
+EW, EH = 0.165 * R * ES, 0.195 * R * ES
 FZ = H[2] + 1.3 * R
 
 
@@ -154,66 +214,79 @@ def arc(x, y, w, h, thick, zone, steps=5, both=True, eps=0.0022):
 
 
 def eye_open(wide=False):
-    def colour(u, v):
-        c = np.tile(K, (len(u), 1))                                               # the lids' line
-        inner = (np.abs(u) ** 1.6 / 0.9 ** 1.6 + (np.abs(v + 0.1) / 0.7) ** 1.6) < 1
-        c[inner] = W
-        iris = (u / 0.5) ** 2 + ((v + 0.02) / 0.86) ** 2 < 1
-        c[inner & iris] = P
-        c[inner & iris & (v < -0.4)] = A
-        c[inner & ((u / 0.26) ** 2 + ((v + 0.02) / 0.46) ** 2 < 1)] = THIRD
-        c[inner & iris & (v > 0.34)] = THIRD
-        c[((u + 0.2) / 0.16) ** 2 + ((v - 0.3) / 0.24) ** 2 < 1] = W
-        return c
-    k = 1.14 if wide else 1.0
-    patch(EYE_X, EYE_Y, (EW * k, EH * (1.25 if wide else 1.0)), colour, turn=0.06, rings=8, segs=28, eps=0.002)
+    """
+    An eye a side, laid one by one (not mirrored), so the light is on the same side in both. The lash line is heavy
+    over the eye, thins down its sides and is gone under it; a tall iris, darker under the lid and lighter at its
+    foot, with the pupil in it; a large light up to the viewer's left and a small one down to the right.
+    """
+    k, kh, iris = (1.08, 1.12, 0.8) if wide else (1.0, 1.0, 1.0)
+    for side in (1, -1):
+        def colour(u, v, side=side):
+            uo = u * side                                                         # outward from the nose in both eyes
+            c = np.tile(K, (len(u), 1))                                           # the lash line
+            white = ((uo + 0.03) / 0.93) ** 2 + ((v + 0.15) / 0.85) ** 2 < 1
+            c[white] = W
+            ring = (uo / (0.68 * iris)) ** 2 + ((v + 0.12) / (0.8 * iris)) ** 2 < 1
+            c[white & ring] = P
+            c[white & ring & (v < -0.12 - 0.42 * iris)] = A
+            c[white & ring & (v > -0.12 + 0.44 * iris)] = THIRD
+            c[white & ((uo / (0.32 * iris)) ** 2 + ((v + 0.12) / (0.42 * iris)) ** 2 < 1)] = THIRD
+            c[white & (((u + 0.3) / 0.25) ** 2 + ((v - 0.3) / 0.21) ** 2 < 1)] = W
+            c[white & (((u - 0.2) / 0.1) ** 2 + ((v + 0.42) / 0.09) ** 2 < 1)] = W
+            return c
+        patch(side * EYE_X, EYE_Y, (EW * k, EH * kh), colour, turn=side * 0.05, both=False, rings=12, segs=40, eps=0.002)
 
 
 if want("face"):
     S = "body.head"
     eye_open(); piece("face.eyes.open", "eyes", surface=S)
     eye_open(True); piece("face.eyes.wide", "eyes", surface=S)
-    arc(EYE_X, EYE_Y - EH * 0.3, EW, EH * 0.3, 0.014 * R, K, steps=5)
+    SHUT_Y = EYE_Y - 0.1 * R
+    arc(EYE_X, SHUT_Y, EW * 0.95, 0.075 * R, 0.02 * R, K, steps=6)
     piece("face.eyes.shut", "eyes", surface=S)
-    for nm, k, dy in (("open", 1.0, 0.0), ("wide", 1.14, 0.0), ("shut", 1.0, -EH * 0.6)):
-        patch(EYE_X + EW * k * 1.02, EYE_Y + EH * 0.5 + dy, (0.07 * R, 0.014 * R), K, turn=0.55, rings=2, segs=10, eps=0.0026)
-        patch(EYE_X + EW * k * 0.7, EYE_Y + EH * 0.95 + dy, (0.05 * R, 0.012 * R), K, turn=0.75, rings=2, segs=10, eps=0.0026)
+    for nm, x1, y1, x2, y2 in (("open", EW * 0.98, EH * 0.42, EW * 0.74, EH * 0.9),
+                               ("wide", EW * 1.06, EH * 0.47, EW * 0.8, EH * 1.01),
+                               ("shut", EW * 0.98, SHUT_Y - EYE_Y + 0.025 * R, EW * 0.7, SHUT_Y - EYE_Y + 0.075 * R)):
+        patch(EYE_X + x1, EYE_Y + y1, (0.075 * R, 0.02 * R), K, turn=0.5, rings=2, segs=10, eps=0.0026)
+        patch(EYE_X + x2, EYE_Y + y2, (0.055 * R, 0.018 * R), K, turn=0.85, rings=2, segs=10, eps=0.0026)
         piece("face.lashes." + nm, "eyes", surface=S)
-    BY = EYE_Y + 0.24 * R
+    BY = EYE_Y + EH + 0.115 * R
     brows = {"Neutral": (0.0, 0.08), "Happy": (0.02 * R, 0.12), "Surprised": (0.07 * R, 0.1), "Sad": (0.0, -0.34), "Angry": (-0.03 * R, 0.3)}
     for nm, (lift, turn) in brows.items():
-        patch(EYE_X + 0.01 * R, BY + lift, (EW * 1.05, 0.03 * R), P, turn=turn, rings=2, segs=12, eps=0.0022)
+        patch(EYE_X + 0.01 * R, BY + lift, (EW * 1.1, 0.034 * R), P, turn=turn, rings=2, segs=12, eps=0.0022)
         piece("face.brows." + nm, "brows", surface=S)
-    MY = EYE_Y - 0.66 * R
     LIP, DARK_MOUTH, TONGUE = "#A04852", "#5A2630", "#E88A8E"
-    arc(0, MY, 0.14 * R, -0.012 * R, 0.017 * R, LIP, steps=3, both=False)
+    arc(0, MY, 0.13 * R, -0.022 * R, 0.02 * R, LIP, steps=3, both=False)
     piece("face.mouth.Neutral", "", colours="true", surface=S)
-    arc(0, MY + 0.03 * R, 0.19 * R, -0.07 * R, 0.019 * R, LIP, steps=5, both=False)
+    arc(0, MY + 0.035 * R, 0.2 * R, -0.085 * R, 0.022 * R, LIP, steps=5, both=False)
     piece("face.mouth.Happy", "", colours="true", surface=S)
-    patch(0, MY - 0.01 * R, (0.07 * R, 0.085 * R), DARK_MOUTH, both=False, rings=4, segs=16, eps=0.002)
+    patch(0, MY - 0.01 * R, (0.065 * R, 0.085 * R), DARK_MOUTH, both=False, rings=4, segs=16, eps=0.002)
     piece("face.mouth.Surprised", "", colours="true", surface=S)
-    arc(0, MY - 0.04 * R, 0.14 * R, 0.045 * R, 0.017 * R, LIP, steps=4, both=False)
+    arc(0, MY - 0.045 * R, 0.14 * R, 0.05 * R, 0.02 * R, LIP, steps=4, both=False)
     piece("face.mouth.Sad", "", colours="true", surface=S)
-    arc(0, MY - 0.03 * R, 0.12 * R, 0.02 * R, 0.019 * R, LIP, steps=3, both=False)
+    arc(0, MY - 0.03 * R, 0.12 * R, 0.022 * R, 0.022 * R, LIP, steps=3, both=False)
     piece("face.mouth.Angry", "", colours="true", surface=S)
-    patch(0, MY - 0.01 * R, (0.12 * R, 0.09 * R), DARK_MOUTH, both=False, rings=5, segs=18, eps=0.002)
+    patch(0, MY - 0.01 * R, (0.115 * R, 0.09 * R), DARK_MOUTH, both=False, rings=5, segs=18, eps=0.002)
     patch(0, MY - 0.05 * R, (0.07 * R, 0.035 * R), TONGUE, both=False, rings=3, segs=12, eps=0.003)
     piece("face.mouth.open", "", colours="true", surface=S)
-    patch(EYE_X + 0.2 * R, EYE_Y - 0.34 * R, (0.16 * R, 0.09 * R), P, rings=4, segs=18, eps=0.0015)
+    patch(EYE_X + 0.07 * R, EYE_Y - EH - 0.11 * R, (0.15 * R, 0.08 * R), P, rings=4, segs=18, eps=0.0015)
     piece("face.Blush", "blush", surface=S)
 
-    pp.add("stache", E((0.1 * R, EYE_Y - 0.54 * R, H[2] + 0.84 * R), (0.15 * R, 0.055 * R, 0.07 * R), roll=-0.3), P, "head", fuse=False, mirror=True)
+    # What grows or sits on a face is set on the face's own front where it stands (front_at), not at a depth by rote
+    MOY = lerp(NOSE_Y, MY, 0.55)
+    pp.add("stache", E((0.1 * R, MOY, front_at(0.1 * R, MOY) + 0.02 * R), (0.15 * R, 0.055 * R, 0.07 * R), roll=-0.3), P, "head", fuse=False, mirror=True)
     piece("face.Mustache", "hair")
-    pp.add("beard", E(H + (0, -0.84 * R, 0.36 * R), (0.44 * R, 0.24 * R, 0.4 * R)), P, "head")
-    pp.add("burn", T([H + (0.7 * R, -0.2 * R, 0.02 * R), H + (0.42 * R, -0.74 * R, 0.3 * R)], [0.09 * R, 0.14 * R]), P, "head", mirror=True)
+    pp.add("beard", E((0, CHIN + 0.15 * R, H[2] + 0.31 * R), (0.39 * R, 0.27 * R, 0.4 * R)), P, "head")
+    pp.add("burn", T([H + (0.72 * R, -0.22 * R, 0.0), H + (0.57 * R, -0.56 * R, 0.16 * R), (0.33 * R, CHIN + 0.2 * R, H[2] + 0.32 * R)], [0.08 * R, 0.11 * R, 0.14 * R]), P, "head", mirror=True)
     piece("face.Beard", "hair", voxel=0.0055, wband=0.03,
           cut=lambda Q: ((np.abs(Q[:, 0]) < 0.24 * R) & (Q[:, 1] > MY - 0.12 * R) & (Q[:, 2] > H[2] + 0.3 * R)).astype(float))
-    pp.add("brow", E((EYE_X, EYE_Y + 0.25 * R, H[2] + 0.74 * R), (0.2 * R, 0.055 * R, 0.08 * R), roll=0.12), P, "head", fuse=False, mirror=True)
+    pp.add("brow", E((EYE_X, BY, front_at(EYE_X, BY) + 0.015 * R), (0.22 * R, 0.06 * R, 0.07 * R), roll=0.12), P, "head", fuse=False, mirror=True)
     piece("face.BushyBrows", "hair")
-    GZ = H[2] + 0.86 * R
-    pp.add("rim", torus((EYE_X + 0.02 * R, EYE_Y - 0.02 * R, GZ), 0.2 * R, 0.022 * R, pitch=math.pi / 2, seg=18, ring=6), P, "head", fuse=False, mirror=True)
-    pp.add("bridge", T([(-EYE_X + 0.22 * R, EYE_Y, GZ), (EYE_X - 0.22 * R, EYE_Y, GZ)], [0.02 * R, 0.02 * R], seg=6, per=1), P, "head", fuse=False)
-    pp.add("arm", T([(EYE_X + 0.22 * R, EYE_Y, GZ), (0.78 * R, EYE_Y + 0.02 * R, H[2] - 0.05 * R)], [0.02 * R, 0.02 * R], seg=6, per=2), P, "head", fuse=False, mirror=True)
+    GR = min(1.2 * EH, EYE_X - 0.07 * R)                                          # a rim round the whole eye
+    GZ = front_at(0, EYE_Y) + 0.07 * R
+    pp.add("rim", torus((EYE_X, EYE_Y - 0.01 * R, GZ), GR, 0.022 * R, pitch=math.pi / 2, seg=18, ring=6), P, "head", fuse=False, mirror=True)
+    pp.add("bridge", T([(-EYE_X + GR, EYE_Y, GZ), (EYE_X - GR, EYE_Y, GZ)], [0.02 * R, 0.02 * R], seg=6, per=1), P, "head", fuse=False)
+    pp.add("arm", T([(EYE_X + GR, EYE_Y, GZ), (0.83 * R, EYE_Y + 0.02 * R, H[2] - 0.05 * R)], [0.02 * R, 0.02 * R], seg=6, per=2), P, "head", fuse=False, mirror=True)
     piece("face.Glasses", "glasses")
 
 # ---------------------------------------------------------------------------------------------------------------- hair
@@ -558,6 +631,7 @@ if want("top.Swimsuit"):
     g = 0.005
     pp.add("gwaist", E((0, WAIST, 0.002), (WW + g, (CHESTM - HIP) * 0.5, WD + g), sub=4), P, "spine")
     pp.add("gribs", E((0, CHESTM - 0.03 * SZ, 0), (CW + g * 0.6, (SHY - WAIST) * 0.4, CD + g), sub=4), P, "chest")
+    pp.add("gwaistfill", E((0, lerp(WAIST, CHESTM, 0.5), 0.001), (0.95 * lerp(WW, CW, 0.5) + g, (CHESTM - WAIST) * 0.8, 0.95 * lerp(WD, CD, 0.5) + g), sub=4), P, "spine")
     if CURVED:
         pp.add("gbust", E((CW * 0.46, CHESTM - 0.012 * SZ, CD * 0.62), (0.046 * SZ + g, 0.044 * SZ + g, 0.04 * SZ + g)), P, "chest", mirror=True)
     piece("top.Swimsuit", "top", "")
@@ -611,7 +685,7 @@ if want("bag"):
     by = lerp(WAIST, SHY, 0.45)
     pp.add("bag", Box((0, by, -CD - 0.06 * SZ), (CW * 0.72, (SHY - WAIST) * 0.4, 0.05 * SZ), n=4), P, "bag", fuse=False)
     pp.add("flap", Box((0, by + (SHY - WAIST) * 0.16, -CD - 0.085 * SZ), (CW * 0.66, (SHY - WAIST) * 0.2, 0.036 * SZ), n=4), A, "bag", fuse=False)
-    pp.add("strap", T([(CW * 0.62, SHY - 0.02 * SZ, -CD * 0.9), (CW * 0.66, SHY + 0.03 * SZ, 0.0), (CW * 0.7, CHESTM, CD + OFF + 0.012 * SZ), (CW * 0.66, WAIST + 0.02, WD + OFF + 0.006 * SZ),
+    pp.add("strap", T([(CW * 0.62, SHY - 0.02 * SZ, -CD * 0.9), (CW * 0.66, slope_top(CW * 0.66, OFF + 0.004 * SZ) + 0.004 * SZ, 0.0), (CW * 0.7, CHESTM, CD + OFF + 0.012 * SZ), (CW * 0.66, WAIST + 0.02, WD + OFF + 0.006 * SZ),
                        (CW * 0.6, by - (SHY - WAIST) * 0.3, -CD - 0.03 * SZ)], [0.012 * SZ] * 5, seg=8, per=3), P, "chest", fuse=False, mirror=True)
     piece("bag.Bag", "bag")
 if want("extra"):
@@ -630,7 +704,7 @@ if want("extra"):
     piece("extra.Buttons", "accent")
     zc = CD + OFF + 0.006 * SZ
     pp.add("bib", Box((0, lerp(WAIST, CHESTM, 0.55), max(zc, WD + OFF + 0.006)), (CW * 0.6, (CHESTM - WAIST) * 0.75, 0.012 * SZ), n=5), P, "chest", fuse=False)
-    pp.add("strap", T([(CW * 0.5, CHESTM + 0.02 * SZ, zc), (CW * 0.6, SHY + 0.035 * SZ, 0.0), (CW * 0.45, CHESTM, -zc - 0.004), (CW * 0.4, WAIST, -WD - OFF - 0.004)],
+    pp.add("strap", T([(CW * 0.5, CHESTM + 0.02 * SZ, zc), (CW * 0.6, slope_top(CW * 0.6, OFF) + 0.006 * SZ, 0.0), (CW * 0.45, CHESTM, -zc - 0.004), (CW * 0.4, WAIST, -WD - OFF - 0.004)],
                       [0.012 * SZ] * 4, seg=8, per=3), P, "chest", fuse=False, mirror=True)
     pp.add("stud", E((CW * 0.46, CHESTM + 0.0 * SZ, zc + 0.012 * SZ), (0.011 * SZ, 0.011 * SZ, 0.006 * SZ), sub=2), A, "chest", fuse=False, mirror=True)
     piece("extra.Overalls", "bottom")
@@ -676,7 +750,7 @@ if want("held"):
     add("neck", T([gb + along * 0.24 * SZ, gb + along * 0.58 * SZ], [0.018 * SZ, 0.016 * SZ], seg=8, per=1), A, "spine")
     add("hole", E(gb + along * 0.08 * SZ + (0, 0, 0.034 * SZ), (0.035 * SZ, 0.035 * SZ, 0.01 * SZ), sub=2), K, "spine")
     piece("held.Guitar", "guitar")
-    at = V((-SH[0] - 0.01, SHY + 0.1 * SZ, 0.03))
+    at = V((-SH[0] - 0.01 - 0.9 * (R - R0), SHY + 0.1 * SZ, 0.03))             # clear of the larger head's hair
     add("box", Box(at, (0.06, 0.07, 0.15)), P, "chest")
     add("grip", T([at + (0, 0.08, -0.06), at + (0, 0.08, 0.06)], [0.011, 0.011], seg=8, per=1), P, "chest")
     add("lens", lathe(at + (0, 0.005, 0.14), [(0.042, 0), (0.042, 0.045), (0.032, 0.05)], pitch=math.pi / 2, seg=14), A, "chest")

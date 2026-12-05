@@ -19,7 +19,7 @@ public static class MomSavings
     public const string Var = "VAR_JOHTO_MOM_SAVINGS";
 
     /// <summary>The most she holds: the wallet's own most.</summary>
-    public const int Most = 999_999;
+    public const int Most = Wallet.Most;
 
     /// <summary>Her share of a prize: a quarter, rounded down, in Johto while she is asked to save; nought anywhere else.</summary>
     public static int ShareOf(int prize, string region, StoryState story) =>

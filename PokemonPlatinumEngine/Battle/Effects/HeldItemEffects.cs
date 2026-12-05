@@ -192,6 +192,23 @@ public static partial class HeldItemEffects
 
     /// <summary>What a pinch berry's parameter comes to for its holder: Gluttony halves it, so the berry is eaten at half HP instead of a quarter.</summary>
     public static int PinchParam(Battler holder, int param) => holder.Ability?.Effect is { EatsBerriesEarly: true } ? Math.Max(1, param / 2) : Math.Max(1, param);
+
+    /// <summary>
+    /// The share of its HP a flavour berry's holder must be down to before it eats it, as a divisor: half in Platinum
+    /// whoever holds it; by the later rules a quarter, and half with Gluttony (<see cref="Ruleset.FlavorBerriesInAPinch"/>).
+    /// </summary>
+    public static int FlavorBerryPinch(Ruleset rules, Battler holder) => rules.FlavorBerriesInAPinch ? PinchParam(holder, 4) : 2;
+
+    /// <summary>
+    /// What a flavour berry gives back: in Platinum its eater's HP over the item's own parameter (an eighth); by the
+    /// later rules a third of its HP before any Dynamax (Showdown's <c>heal(baseMaxhp / 3)</c>), whatever the item says.
+    /// </summary>
+    public static int FlavorBerryHeal(Ruleset rules, Battler eater, int param)
+    {
+        if (!rules.FlavorBerriesInAPinch) return Formulas.Divide(eater.Pokemon!.MaxHP, Math.Max(1, param));
+        int own = eater.Volatile.Dynamaxed ? eater.Volatile.MaxHpBeforeDynamax : eater.Pokemon!.MaxHP;
+        return Formulas.Divide(own, 3);
+    }
 }
 
 /// <summary>The five flavours of a berry, as a nature likes or dislikes them, in the original's order (<c>constants/flavor.h</c>): a Poffin's flavour raises the quality of the contest condition in its own place (plan 06 · R14c).</summary>
@@ -338,18 +355,20 @@ internal sealed class HealBerry(Func<Pokemon, int> amount) : BattleEffect
 }
 
 /// <summary>
-/// Figy, Wiki, Mago, Aguav and Iapapa (<c>HpRestoreSpicy</c>…): at half HP or less its holder's HP over the parameter
-/// (an eighth) back, and a Pokémon whose nature dislikes the flavour is confused by it (<c>subscript_held_item_dislike_flavor</c>).
+/// Figy, Wiki, Mago, Aguav and Iapapa (<c>HpRestoreSpicy</c>…): in Platinum at half HP or less its holder's HP over the
+/// parameter (an eighth) back; by the later rules at a quarter or less (half with Gluttony) a third of it
+/// (<see cref="HeldItemEffects.FlavorBerryPinch"/>, <see cref="HeldItemEffects.FlavorBerryHeal"/>). Either way a Pokémon
+/// whose nature dislikes the flavour is confused by it (<c>subscript_held_item_dislike_flavor</c>).
 /// </summary>
 internal sealed class FlavorBerry(Flavor flavor, int param) : BattleEffect
 {
     public override void OnConditionChanged(IBattleContext ctx, Battler self, Battler? cause)
     {
         var p = self.Pokemon!;
-        if (p.IsFainted || p.CurrentHP > p.MaxHP / 2) return;
+        if (p.IsFainted || p.CurrentHP > p.MaxHP / HeldItemEffects.FlavorBerryPinch(ctx.Rules, self)) return;
         var berry = p.HeldItem!;
         ctx.ConsumeItem(self);
-        ctx.RestoreHp(self, Formulas.Divide(p.MaxHP, Math.Max(1, param)), Text.Of("battle.restoredItsHealthUsing", ("target", self.Name), ("item", ctx.ItemAtWork(self, berry))));
+        ctx.RestoreHp(self, HeldItemEffects.FlavorBerryHeal(ctx.Rules, self, param), Text.Of("battle.restoredItsHealthUsing", ("target", self.Name), ("item", ctx.ItemAtWork(self, berry))));
         if (HeldItemEffects.DislikedBy(p.Nature) == flavor)
         {
             ctx.Announce(Text.Of("battle.forTheWasToo", ("pokemon", self.Name), ("item", ctx.ItemOf(self, berry)), ("flavour", Text.Of($"battle.flavour.{flavor}"))));

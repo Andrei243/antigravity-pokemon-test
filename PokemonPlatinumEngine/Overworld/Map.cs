@@ -791,6 +791,9 @@ public class Map
         slopesZ[i] = slopeZ;
     }
 
+    /// <summary>Whether the map has any deck at all: most have none, and whoever asks about decks every frame asks this first.</summary>
+    public bool HasDecks => decks != null;
+
     /// <summary>The height of a bridge's deck over a tile, or null where there is none. The ground runs on underneath.</summary>
     public float? DeckAt(int x, int y)
     {

@@ -16,7 +16,7 @@ namespace PokemonPlatinumEngine.Graphics;
 /// <paramref name="Feet"/> is then where their chibi sprite sits.
 /// </summary>
 internal readonly record struct FieldFigure(CharacterRig Rig, Vector3 Feet, float Yaw, CharacterPose Pose,
-    (float X0, float X1, float Top)? Over, object? Who, bool Sprite, FieldSeating? Seating = null, Vector3 Drawn = default);
+    DeckCut? Over, object? Who, bool Sprite, FieldSeating? Seating = null, Vector3 Drawn = default);
 
 /// <summary>Where a sitter of the field would stand, the way they face, the seat under them and whether they stand at a height of their own (plan 30 · FM6).</summary>
 internal readonly record struct FieldSeating(Vector3 Stood, Data.Direction Facing, Overworld.PropType? Seat, bool Raised);
@@ -414,7 +414,8 @@ internal sealed class FieldRigs
         {
             if (live.Contains(i)) continue;
             var f = figures[i];
-            if (f.Over != null && pass == CharacterPass.Color) shaders.SetDeckOver(f.Over);
+            // (in the shadow pass too: what the boards hide of a card casts no shadow on them)
+            if (f.Over != null) shaders.SetDeckOver(f.Over);
             // (a sitter beyond the live twelve is a seated impostor where the grown body sits)
             if (grown[i] is { } rig && HasImpostor(f.Pose.Stance) && impostors.TryGetValue(ImpostorKey(rig.Type, f.Pose.Stance), out var views))
             {
@@ -436,7 +437,7 @@ internal sealed class FieldRigs
                 CharacterSprites.DrawBillboard(context, f.Rig, f.Pose, f.Yaw, f.Feet, vs, pass);
                 if (pass == CharacterPass.Color) { Sprites++; Triangles += 2; }
             }
-            if (f.Over != null && pass == CharacterPass.Color) shaders.SetDeckOver(null);
+            if (f.Over != null) shaders.SetDeckOver(null);
         }
     }
 

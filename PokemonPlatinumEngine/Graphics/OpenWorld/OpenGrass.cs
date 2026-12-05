@@ -26,10 +26,17 @@ internal static class OpenGrass
     /// <summary>The tufts' looks: the grass's, the light grass's, the deep grass's and the highland's, by the cover under them.</summary>
     public const int Variants = 4;
 
-    /// <summary>The tufts' meshes: each cover's tuft, and after them each cover's tuft with wild flowers in it (a look of <see cref="Variants"/> or more).</summary>
-    public const int Looks = 2 * Variants;
+    /// <summary>The kinds of wild flower, a drift of each its own: daisies, buttercups, pinks, bellflowers, poppies (<see cref="OpenTreeArt.Tuft"/>).</summary>
+    public const int FlowerKinds = 5;
 
-    /// <summary>Flowers grow in drifts: the land is cut into squares of this many metres, about one in three has them, and there about one tuft in five flowers.</summary>
+    /// <summary>
+    /// The tufts' meshes: each cover's tuft, and after them each cover's tuft with wild flowers of each kind in it (a
+    /// look of <see cref="Variants"/> or more: its cover is the look by <see cref="Variants"/>'s remainder, its
+    /// kind the look over <see cref="Variants"/>, less one).
+    /// </summary>
+    public const int Looks = (1 + FlowerKinds) * Variants;
+
+    /// <summary>Flowers grow in drifts: the land is cut into squares of this many metres, nearly one in two has them (116 in 256), all of one kind, and there one tuft in three flowers.</summary>
     public const float FlowerPatch = 7f;
 
     /// <summary>The look a tuft on a cover takes, or −1 where none grows.</summary>
@@ -76,7 +83,8 @@ internal static class OpenGrass
                 float scale = 0.8f + 0.45f * ((h >> (16 + k % 8)) & 0xFF) / 255f;
                 // Wild flowers, in drifts (by the square of the world the tuft stands in, so a drift crosses chunks)
                 uint patch = SplitMix.Mix(0x3c6ef372u, (uint)(int)MathF.Floor(at.X / FlowerPatch), (uint)(int)MathF.Floor(at.Z / FlowerPatch));
-                if ((patch & 0xFF) < 84 && ((g >> 3) & 0xFF) < 52) variant += Variants;
+                // (the kind is the drift's own; where a tuft stands, how it is turned and its size are as they always were)
+                if ((patch & 0xFF) < 116 && ((g >> 3) & 0xFF) < 86) variant += Variants * (1 + (int)((patch >> 8) % FlowerKinds));
                 tufts.Add(new OpenTuft(at, variant, yaw, scale));
             }
         }

@@ -125,16 +125,21 @@ public static class Migration
         {
             if (!Learnable.TryGetValue(made.Species.Name, out may!)) Learnable[made.Species.Name] = may = Legality.Learnable(made.Species);
         }
-        foreach (var move in made.Learnset) may.Add(move.MoveName);
+        // The form it is in learns moves of its own by level: asked beside its species' set, never added to it. The
+        // set is kept for every later check of the species, in whatever form, and is read by others meanwhile: added
+        // to, whether a move passed hung on which Pokémon had been checked before.
+        var own = made.Learnset.Select(move => move.MoveName).ToHashSet();
         foreach (var move in made.Moves)
-            if (!may.Contains(move.Name)) return Text.Of("migrate.impossible.move", ("move", LocalNames.Move(move.Name)));
+            if (!may.Contains(move.Name) && !own.Contains(move.Name)) return Text.Of("migrate.impossible.move", ("move", LocalNames.Move(move.Name)));
         return null;
     }
 
     /// <summary>
     /// The legality check (plan 07 · O5's, written here): the species is in the data; EXP no higher than a level 100 has;
     /// effort in bounds (255 a stat, 510 in all); an item this game has; and moves its data can teach it. Returns what is
-    /// wrong in a few words, or null. Nature, gender and ability follow from the personality, so they can't be wrong.
+    /// wrong in a few words, or null. Nature and gender follow from the personality, so they can't be wrong, and so does
+    /// a GBA Pokémon's ability; a DS file names its ability by number, which must be one its species can have in the
+    /// form it is in (the online check asks the same of a traded Pokémon, <c>PokemonCheck</c>).
     /// </summary>
     public static string? Impossible(ForeignPokemon pokemon)
     {
@@ -147,7 +152,11 @@ public static class Migration
         PokemonPlatinumEngine.Core.SavedPokemonData saved;
         try { saved = pokemon.ToSaved(); }
         catch (InvalidOperationException) { return Text.Of("migrate.impossible.species"); }
-        return UnlearnableMove(saved.ToPokemon());
+        var made = saved.ToPokemon();
+        if (pokemon.Console == ForeignConsole.Ds && saved.Ability is { } ability
+            && !made.Abilities.Any(a => string.Equals(a, ability, StringComparison.OrdinalIgnoreCase)))
+            return Text.Of("migrate.impossible.ability", ("ability", LocalNames.Ability(ability)));
+        return UnlearnableMove(made);
     }
 
     /// <summary>

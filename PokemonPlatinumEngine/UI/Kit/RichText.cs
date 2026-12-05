@@ -103,7 +103,7 @@ public static class RichText
                 else if (code.Name == "money")
                 {
                     int start = plain.Length;
-                    plain.Append('P').Append(code.Number.ToString("N0", CultureInfo.InvariantCulture));
+                    plain.Append('P').Append(Core.Text.Grouped(code.Number));
                     spans.Add(new RunSpan(start, plain.Length, RunColour.Money));
                 }
                 else if (code.Name == "pause") events.Add(new TextEvent(plain.Length, TextEventKind.Pause, code.Amount));

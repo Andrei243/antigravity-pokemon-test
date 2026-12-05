@@ -25,6 +25,8 @@ internal static class PixelGround
     private static readonly Color Path = new(222, 204, 160, 255);
     private static readonly Color PathLight = new(236, 222, 186, 255);
     private static readonly Color PathShade = new(214, 186, 132, 255);
+    // Trodden patches of a path, one step darker than it (style guide, "Ground")
+    private static readonly Color PathWorn = new(216, 196, 150, 255);
     private static readonly Color PathRim = new(166, 140, 104, 255);
     private static readonly Color Stone = new(168, 160, 150, 255);
     private static readonly Color StoneLight = new(208, 202, 192, 255);
@@ -215,6 +217,10 @@ internal static class PixelGround
 
         // The noise of the lawn and of each kind of ground, each keeping the cell it is in from texel to texel
         var lawn = new FbmRun(11);
+        // The lawn's deeper patches and a path's worn ones, each a noise of its own (style guide, "Ground")
+        var lawnDeep = new FbmRun(91);
+        var worn = new FbmRun(93);
+        var grassDeep = PixelCanvas.Mix(palette.Grass, palette.Forest, 0.3f);
         var patches = new FbmRun[Kinds.Length];
         for (int k = 0; k < Kinds.Length; k++) patches[k] = new FbmRun(Kinds[k].Salt);
 
@@ -226,7 +232,8 @@ internal static class PixelGround
 
                 // Lawn: flat base with clean-edged lighter patches (in the Distortion World, its stone; in a cave, its
                 // floor, which shows where the rounded corners of the rock and of a way out leave a gap between them)
-                var col = nothing ? Kinds[^1].Base : cave ? CaveFloorBase : icy ? IceBase : dusty ? Sand : lawn.At(gx / 3.5f, gy / 3.5f) > 0.6f ? palette.GrassLight : palette.Grass;
+                var col = nothing ? Kinds[^1].Base : cave ? CaveFloorBase : icy ? IceBase : dusty ? Sand
+                    : lawn.At(gx / 3.5f, gy / 3.5f) > 0.6f ? palette.GrassLight : lawnDeep.At(gx / 4.5f, gy / 4.5f) > 0.64f ? grassDeep : palette.Grass;
                 if (forest != null && forest[i] >= 0.5f) col = palette.Forest;
                 if (tall != null && tall[i] >= 0.5f) col = palette.TallGround;
 
@@ -248,7 +255,7 @@ internal static class PixelGround
                 if (path != null && path[i] >= 0.5f)
                 {
                     // Rounded path with a one-texel rim, a light inner line on the lit (north/west) side and flat shade patches
-                    col = Path;
+                    col = worn.At(gx / 2.6f, gy / 2.6f) > 0.62f ? PathWorn : Path;
                     bool inner = !Inside(path, x - 2, y) || !Inside(path, x, y - 2);
                     if (Edge(path, x, y)) col = PathRim;
                     else if (inner) col = PathLight;
@@ -275,7 +282,7 @@ internal static class PixelGround
                 if (IsPath(tx, ty)) Pebbles(c, path!, w, ox, oy, sx, sy);
                 else if (t == TileType.FlowerGrass) Flowers(c, palette, ox, oy, sx, sy);
                 else if (t is TileType.Grass or TileType.Tree or TileType.TreeTrunk or TileType.LedgeDown or TileType.LedgeLeft or TileType.LedgeRight
-                    && !IsBuilding(tx, ty)) Tufts(c, palette, path, water, w, ox, oy, sx, sy);
+                    && !IsBuilding(tx, ty)) Tufts(c, palette, path, water, w, ox, oy, sx, sy, flowers: t == TileType.Grass);
                 else
                 {
                     for (int k = 0; k < Kinds.Length; k++)
@@ -697,8 +704,24 @@ internal static class PixelGround
     // ------------------------------------------------------------------ placed details
 
     /// <summary>Two or three little "v" tufts per tile on a jittered grid, dark with a light tip.</summary>
-    private static void Tufts(PixelCanvas c, SeasonPalette season, float[]? path, float[]? water, int w, int ox, int oy, int tx, int ty)
+    private static void Tufts(PixelCanvas c, SeasonPalette season, float[]? path, float[]? water, int w, int ox, int oy, int tx, int ty, bool flowers = false)
     {
+        // A wild flower on one plain lawn tile in five, under the tufts (style guide, "Ground"): one blossom as a
+        // flower bed's; none where snow lies, on a path or by water
+        if (flowers && !season.Snow && season.Flowers.Length >= 3 && SoftCanvas.Rand(tx, ty, 91) < 0.2f)
+        {
+            int fx = ox + 5 + (int)(SoftCanvas.Rand(tx, ty, 92) * (T - 12)), fy = oy + 6 + (int)(SoftCanvas.Rand(tx, ty, 93) * (T - 12));
+            bool Clear(int px, int py) => !(path != null && path[py * w + px] > 0.3f) && !(water != null && water[py * w + px] > 0.1f);
+            if (Clear(fx - 2, fy - 1) && Clear(fx + 2, fy + 2))
+            {
+                float kind = SoftCanvas.Rand(tx, ty, 94);
+                var (petal, shade) = season.Flowers[kind < 0.6f ? 0 : kind < 0.8f ? 2 : 1];
+                var leaf = new Color(60, 146, 76, 255);
+                c.SetRaw(fx - 2, fy + 2, leaf); c.SetRaw(fx + 2, fy + 2, leaf);
+                c.SetRaw(fx, fy - 1, petal); c.SetRaw(fx - 1, fy, petal); c.SetRaw(fx + 1, fy, petal); c.SetRaw(fx, fy + 1, shade);
+                c.SetRaw(fx, fy, new Color(250, 196, 64, 255));
+            }
+        }
         // The season's darkest and lightest shades of a tuft (the field's own Tuft and TuftTip with none)
         Color Tuft = season.Tufts[0], TuftTip = season.Tufts[3];
         int count = 2 + (SoftCanvas.Rand(tx, ty, 21) < 0.4f ? 1 : 0);

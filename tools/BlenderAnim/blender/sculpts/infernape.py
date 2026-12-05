@@ -23,22 +23,38 @@ def plate(c, n, r, t):
     b = np.cross(n, a)
     return V @ np.stack([a, b, n], axis=1).T + np.array(c, float), F
 
-# The body: a broad chest of white fur, ragged where it meets the orange waist and back
-k.add("chest", ell((0, 0.0, 0.69), (0.17, 0.13, 0.2)), ORANGE, "body")
-k.add("hips", ell((0, 0.01, 0.5), (0.135, 0.11, 0.1)), ORANGE, "body")
-def skirt(V):
+def join(*shapes):
+    """Several shapes as one piece (a crown's tongues of one colour are one piece)."""
+    Vs, Fs, n = [], [], 0
+    for V, F in shapes:
+        Vs.append(np.asarray(V, float))
+        Fs += [[int(i) + n for i in f] for f in F]
+        n += len(V)
+    return np.vstack(Vs), Fs
+
+def other(shape):
+    """A shape's copy on the model's left."""
+    V, F = shape
+    return np.asarray(V, float) * np.array([-1, 1, 1.0]), [[int(i) for i in f][::-1] for f in F]
+
+# The body: broad shoulders narrowing to the waist, white fur over chest and belly, a ragged skirt of white fur
+# standing out all round the waist over orange hips
+def vee(V):
     V = V.copy()
-    ph = np.arctan2(V[:, 0], -V[:, 1])
-    low = np.clip(-V[:, 2], 0, 1)
-    s = 1 + 0.35 * low * (0.5 + 0.5 * tri(ph * 11 / (2 * math.pi)))
+    s = 1 - 0.3 * np.clip(-V[:, 2], 0, 1)
     V[:, 0] *= s; V[:, 1] *= s
-    V[:, 2] -= 0.8 * low * (0.5 + 0.5 * tri(ph * 11 / (2 * math.pi)))
     return V
-k.add("fringe", ell((0, -0.015, 0.565), (0.165, 0.125, 0.04), deform=skirt), WHITE, "body")
+k.add("chest", ell((0, 0.0, 0.70), (0.168, 0.125, 0.195), deform=vee), ORANGE, "body")
+k.add("shoulder", ell((0.18, 0.0, 0.80), (0.066, 0.06, 0.058)), ORANGE, "arm{s}", mirror=True)
+k.add("hips", ell((0, 0.01, 0.5), (0.135, 0.11, 0.1)), ORANGE, "body")
+k.add("waist", ell((0, -0.003, 0.59), (0.138, 0.108, 0.036)), WHITE, "body")
+for i in range(10):
+    a = 2 * math.pi * (i + 0.5) / 10                        # one point at the front's middle, one at the back's
+    ca, sa = math.cos(a), math.sin(a)
+    k.add(f"fringe{i}", leaf((0.085 * ca, 0.066 * sa - 0.003, 0.605), (0.6 * ca, 0.6 * sa, -1),
+                             0.17 if i % 2 else 0.135, 0.046, 0.034), WHITE, "body")
 def chest(P):
-    edge = 0.585 + 0.025 * tri(P[:, 0] * 14)
-    front = smoothstep(0.06, 0.0, P[:, 1])
-    return inside(edge - P[:, 2], 0.004) * front
+    return inside(0.57 - P[:, 2], 0.004) * inside(P[:, 1] - 0.03, 0.003)
 k.paint(chest, WHITE, on=["chest"])
 k.add("neck", ell((0, -0.01, 0.86), (0.08, 0.07, 0.06)), ORANGE, "head")
 
@@ -46,9 +62,8 @@ k.add("neck", ell((0, -0.01, 0.86), (0.08, 0.07, 0.06)), ORANGE, "head")
 # white fur swept back from the cheeks in points
 k.add("head", ell(H, (0.18, 0.16, 0.15)), ORANGE, "head")
 k.add("muzzle", ell((0, -0.165, 0.962), (0.075, 0.07, 0.052)), ORANGE, "head")
-for base, d, length, width, thick in [((0.11, -0.09, 0.95), (1, 0.45, -0.3), 0.2, 0.05, 0.036),
-                                      ((0.125, -0.08, 1.0), (1, 0.5, 0.05), 0.2, 0.048, 0.034),
-                                      ((0.13, -0.05, 1.045), (1, 0.7, 0.35), 0.15, 0.04, 0.03)]:
+for base, d, length, width, thick in [((0.10, -0.075, 0.945), (0.75, 0.5, -0.6), 0.17, 0.05, 0.036),
+                                      ((0.12, -0.06, 0.995), (0.85, 0.62, -0.12), 0.16, 0.046, 0.034)]:
     k.add("tuft", leaf(base, d, length, width, thick), WHITE, "head", mirror=True)
 # the head's sides white where the tufts grow from, so the cheek fur runs into them
 k.paint(lambda P: inside(0.105 - np.abs(P[:, 0]), 0.004) * inside(P[:, 2] - 1.075, 0.004)
@@ -65,31 +80,36 @@ k.add("ear", ell((0.205, 0.015, 1.09), (0.066, 0.022, 0.075), rot=(0, 25, 22), d
 k.decal((0.212, -0.008, 1.095), unit(0.37, -1, 0), (0.03, 0.045), BLUE, up=(0.42, 0, 1), eps=0.003, rings=10,
         segs=36, mirror=True, outline=lambda th: 1.0 - 0.25 * max(0.0, math.sin(th)))
 
-# The crown of fire, sweeping back from the head
-def flame(V):
+# The crown of fire: a yellow heart standing on the brow, orange tongues round it, and a red plume streaming back
+# from the top of the head in waves, its tips flicked up. One piece a colour, each giving its own light.
+def lick(V):
+    """A tongue of flame: round below, drawn to a point above, the point flicked toward -y (up, once laid back)."""
     V = V.copy()
     t = np.clip(V[:, 2], 0, 1)
-    V[:, 0] *= 1 - 0.85 * t ** 1.3; V[:, 1] *= 1 - 0.85 * t ** 1.3
-    V[:, 1] += 0.18 * np.sin(4 * t) * t          # a flick along its length
+    V[:, 0] *= 1 - 0.88 * t ** 1.3; V[:, 1] *= 1 - 0.88 * t ** 1.3
+    V[:, 1] -= 0.5 * t ** 2
     return V
-for i, (c, r, rot, col, glow) in enumerate([
-        ((0, 0.05, 1.19), (0.12, 0.1, 0.1), (-60, 0, 0), "#E8442A", "#FF4A22"),
-        ((0, 0.29, 1.21), (0.075, 0.065, 0.34), (-82, 0, 0), "#E8442A", "#FF4A22"),
-        ((0.075, 0.25, 1.18), (0.05, 0.045, 0.26), (-82, 0, -20), "#EF5A2B", "#FF6A2A"),
-        ((-0.075, 0.25, 1.18), (0.05, 0.045, 0.26), (-82, 0, 20), "#EF5A2B", "#FF6A2A"),
-        ((0, 0.2, 1.25), (0.05, 0.045, 0.22), (-74, 0, 0), "#E8442A", "#FF4A22"),
-        ((0, 0.1, 1.21), (0.055, 0.045, 0.14), (-72, 0, 0), "#FFB234", "#FFC040"),
-        ((0, -0.02, 1.18), (0.08, 0.06, 0.07), (-30, 0, 0), "#FFC23A", "#FFD050"),
-        ((0.1, 0.02, 1.15), (0.05, 0.04, 0.07), (-40, 0, -30), "#FF8A2A", "#FF8A30"),
-        ((-0.1, 0.02, 1.15), (0.05, 0.04, 0.07), (-40, 0, 30), "#FF8A2A", "#FF8A30")]):
-    k.add(f"fire{i}", ell(c, r, rot=rot, deform=flame), col, "flame", fuse=False, glow=glow)
+low_tongue = tube([(0.06, 0.07, 1.13), (0.095, 0.19, 1.12), (0.11, 0.30, 1.09), (0.125, 0.39, 1.10),
+                   (0.135, 0.445, 1.15)], [0.055, 0.06, 0.045, 0.025, 0.003])
+side_tongue = tube([(0.055, -0.03, 1.14), (0.10, 0.04, 1.19), (0.14, 0.13, 1.205), (0.168, 0.21, 1.25)],
+                   [0.058, 0.058, 0.038, 0.003])
+side_lick = ell((0.062, -0.06, 1.15), (0.035, 0.032, 0.06), rot=(-25, 0, -28), deform=lick)
+k.add("crownred", join(
+    tube([(0, -0.02, 1.13), (0, 0.09, 1.195), (0, 0.22, 1.205), (0, 0.35, 1.19), (0, 0.46, 1.22), (0, 0.525, 1.275)],
+         [0.085, 0.095, 0.08, 0.055, 0.028, 0.003]),
+    tube([(0, 0.05, 1.21), (0, 0.15, 1.255), (0, 0.26, 1.27), (0, 0.35, 1.308)], [0.06, 0.052, 0.03, 0.003]),
+    low_tongue, other(low_tongue)), "#E8442A", "flame", fuse=False, glow="#FF4A22")
+k.add("crownmid", join(ell((0, -0.015, 1.185), (0.085, 0.07, 0.105), rot=(-28, 0, 0), deform=lick),
+                       side_tongue, other(side_tongue)), "#F8862A", "flame", fuse=False, glow="#FF8A30")
+k.add("crownheart", join(ell((0, -0.08, 1.16), (0.058, 0.05, 0.095), rot=(-20, 0, 0), deform=lick),
+                         side_lick, other(side_lick)), "#FFD43F", "flame", fuse=False, glow="#FFE070")
 
 # Arms: golden shoulders, orange arms, golden bracers with a pale flame of fur, blue hands
 # The guards: flat golden plates, each with its swirl (centre, facing, radius, half thickness, bone)
-GUARDS = [((0.262, -0.016, 0.818), (0.85, -0.35, 0.45), 0.074, 0.024, "arm{s}"),     # shoulder
-          ((0.366, -0.05, 0.445), (1, -0.55, 0.05), 0.042, 0.018, "arm{s}"),        # wrist's outer face
-          ((0.163, -0.07, 0.3), (0.15, -1, 0.1), 0.05, 0.02, "leg{s}"),            # knee
-          ((0.088, -0.108, 0.755), (0.4, -1, 0.25), 0.036, 0.014, "body")]          # chest
+GUARDS = [((0.268, -0.016, 0.815), (0.85, -0.35, 0.45), 0.09, 0.03, "arm{s}"),       # shoulder
+          ((0.37, -0.046, 0.43), (1, -0.55, 0.05), 0.052, 0.02, "arm{s}"),          # the back of the hand
+          ((0.163, -0.072, 0.3), (0.15, -1, 0.1), 0.06, 0.023, "leg{s}"),          # knee
+          ((0.088, -0.103, 0.755), (0.4, -1, 0.25), 0.048, 0.017, "body")]          # chest
 for i, (c, n, r, t, bone) in enumerate(GUARDS):
     k.add(f"guard{i}", plate(c, n, r, t), GOLD, bone, mirror=True, surface="metal")
 k.add("arm", tube([(0.22, 0, 0.78), (0.285, 0, 0.62), (0.325, -0.02, 0.45)], [0.05, 0.044, 0.042]), ORANGE, "arm{s}",
@@ -109,12 +129,24 @@ k.add("leg", tube([(0.12, 0.02, 0.48), (0.16, -0.02, 0.3), (0.165, 0.0, 0.1)], [
       mirror=True)
 k.paint(lambda P: inside(P[:, 2] - (0.235 + 0.02 * tri(np.arctan2(P[:, 0] - 0.16 * np.sign(P[:, 0]), -P[:, 1]) * 1.6)),
                          0.004), WHITE, on=["leg"])
-def toes(V):
+def bell(V):
+    """A shin of long fur: a small dome above, flaring below to a ragged hem cut flat."""
+    V = V.copy()
+    rho = np.sqrt(V[:, 0] ** 2 + V[:, 1] ** 2)
     ph = np.arctan2(V[:, 0], -V[:, 1])
-    s = 1 + 0.16 * np.cos(4 * ph) * np.clip(-V[:, 1], 0, 1)
-    V = V.copy(); V[:, 0] *= s; V[:, 1] *= s
+    low = V[:, 2] < 0
+    h = np.clip(-V[:, 2] / 0.866, 0, 1)                      # nought at the middle, one at the hem
+    point = 0.5 + 0.5 * tri(ph * 7 / (2 * math.pi))          # one at a point of the hem, nought between two
+    rag = 1 + 0.26 * h ** 2 * point
+    R = np.where(low, np.where(rho > 0.5, (0.68 + 0.32 * h) * rag, (rho / 0.5) * rag), 0.68 * rho)
+    s = R / np.maximum(rho, 1e-6)
+    V[:, 0] *= s; V[:, 1] *= s
+    V[:, 2] = np.where(low, -h * (1 - 0.3 * h * (1 - point)), V[:, 2])     # the hem rises between its points
     return V
-k.add("foot", ell((0.17, -0.06, 0.04), (0.07, 0.12, 0.04), deform=toes), BLUE, "leg{s}", mirror=True)
+k.add("shin", ell((0.166, 0.0, 0.15), (0.086, 0.09, 0.105), deform=bell), WHITE, "leg{s}", mirror=True)
+k.add("foot", ell((0.168, -0.05, 0.0395), (0.066, 0.1, 0.04)), BLUE, "leg{s}", mirror=True)
+for i, x in enumerate([0.12, 0.168, 0.216]):
+    k.add(f"toe{i}", ell((x, -0.155 + 0.014 * abs(i - 1), 0.0275), (0.025, 0.052, 0.028)), BLUE, "leg{s}", mirror=True)
 
 # The long tail, curling up behind
 k.add("tail", tube([(0, 0.1, 0.48), (0, 0.26, 0.43), (0, 0.4, 0.5), (0.02, 0.48, 0.68), (0.03, 0.46, 0.86),
@@ -153,8 +185,7 @@ def face(u, v):
     c[(v > top - 0.03) & (au < w)] = CGd
     band = (v >= low) & (v <= top)
     c[band] = CR
-    c[band & ((v - low < 0.04) | (top - v < 0.04))] = CRD
-    c[band & (au > 0.74) & (v - low > (top - low) * 0.55 * (1 - (au - 0.74) / 0.2))] = CB
+    c[band & ((v - low < 0.03) | (top - v < 0.03))] = CRD
     return c
 k.decal((0, -0.17, FC), (0, -1, 0), (FS, FS), face, eps=0.003, rings=64, segs=220)
 
@@ -170,17 +201,17 @@ k.decal((0, -0.222, 0.94), unit(0, -1, -0.35), (0.04, 0.02), smirk, eps=0.005, r
 
 # The eyes: small slanted almonds tucked under the mask, which cuts their tops straight; a yellow white, a blue iris
 # cut by the lid, a dark pupil. In each eye's own frame u runs outward and v up.
-HE = 0.035                                  # an eye's half size
+HE = 0.042                                  # an eye's half size
 SL = 0.42                                    # the slope of its top, down toward the nose
 def eye_top(u):
     return 0.25 + SL * u
 def eye_bottom(u):
-    return eye_top(u) - 0.78 * (1 - u * u) ** 0.8
+    return eye_top(u) - 0.95 * (1 - u * u) ** 0.8
 ALMOND = [(u, eye_top(u)) for u in np.linspace(1, -1, 9)] + [(u, eye_bottom(u)) for u in np.linspace(-0.92, 0.92, 13)]
 de = unit(0.38, -0.92, 0.06)
-E = np.array([0.064, -0.176, 1.042])
+E = np.array([0.068, -0.176, 1.022 + 0.45 * 0.068 - 0.25 * HE])      # its top lies along the mask's lower edge
 DARK, LID = srgb("#1E1410"), srgb("#5A1610")
-SCLERA, IRIS, IRISRIM, LOWER = srgb("#F6E7A2"), srgb("#3C7DD4"), srgb("#1F3E86"), srgb("#C9864A")
+SCLERA, IRIS, IRISRIM, LOWER = srgb("#F8DA5E"), srgb("#3C7DD4"), srgb("#1F3E86"), srgb("#C9864A")
 RI = 0.42                                    # the iris's radius in the eye's units
 UC = -0.12
 VC = eye_top(UC) - (RI - 0.07) * math.sqrt(1 + SL * SL)

@@ -79,9 +79,9 @@ internal static partial class ModernUi
         var left = new Rectangle(80, 150 + drop, 440, 500);
         Panel(left, 30, border: 6, frame: ArcadeCyan);
         Label(Text.Of("cabinet.pinball.score"), left.X + 36, left.Y + 30);
-        UiFonts.DrawDisplay(table.Score.ToString("N0"), left.X + 36, left.Y + 58, 88, 0, Ink);
+        UiFonts.DrawDisplay(Text.Grouped(table.Score), left.X + 36, left.Y + 58, 88, 0, Ink);
         Label(Text.Of("cabinet.pinball.best"), left.X + 36, left.Y + 180);
-        UiFonts.Draw(Math.Max(screen.Best, table.Score).ToString("N0"), left.X + 36, left.Y + 208, 40, Darker(ArcadeMagenta, 0.2f), UiWeight.Black);
+        UiFonts.Draw(Text.Grouped(Math.Max(screen.Best, table.Score)), left.X + 36, left.Y + 208, 40, Darker(ArcadeMagenta, 0.2f), UiWeight.Black);
         Label(Text.Of("cabinet.pinball.balls"), left.X + 36, left.Y + 286);
         for (int i = 0; i < table.BallsLeft; i++)
             UiShapes.Circle(new Vector2(left.X + 56 + i * 44, left.Y + 340), 15, new Color(160, 170, 184, 255));
@@ -99,7 +99,7 @@ internal static partial class ModernUi
             Raylib.DrawTexturePro(sprite, new Rectangle(0, 0, sprite.Width, sprite.Height),
                 new Rectangle(right.X + 140, right.Y + 54, 220, 220), Vector2.Zero, 0f, Color.White);
             UiFonts.Draw(LocalNames.Species(species), right.X + 36, right.Y + 268, 40, Ink, UiWeight.Black);
-            UiFonts.Draw(Text.Of("cabinet.pinball.reward", ("points", Pinball.BonusScore.ToString("N0"))), right.X + 36, right.Y + 316,
+            UiFonts.Draw(Text.Of("cabinet.pinball.reward", ("points", Text.Grouped(Pinball.BonusScore))), right.X + 36, right.Y + 316,
                 26, Darker(ArcadeMagenta, 0.2f), UiWeight.ExtraBold);
         }
         else DrawWrapped(Text.Of("cabinet.pinball.light"), right.X + 36, right.Y + 100, right.Width - 72, 34, Ink, 44, UiWeight.Bold);
@@ -137,8 +137,8 @@ internal static partial class ModernUi
         Middle(Text.Of("cabinet.pinball.over"), sw / 2f, card.Y + 70, 52, Ink, UiWeight.Black);
         (string Label, string Value, Color Colour)[] columns =
         {
-            (Text.Of("cabinet.pinball.score"), screen.Score.ToString("N0"), Ink),
-            (Text.Of("cabinet.pinball.won"), screen.Outcome.ToString("N0"), Darker(Gold, 0.2f))
+            (Text.Of("cabinet.pinball.score"), Text.Grouped(screen.Score), Ink),
+            (Text.Of("cabinet.pinball.won"), Text.Grouped(screen.Outcome), Darker(Gold, 0.2f))
         };
         for (int i = 0; i < columns.Length; i++)
         {

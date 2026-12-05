@@ -1305,6 +1305,7 @@
   "fieldCatch": {
     "nothing": "Nu e niciun Pokémon sălbatic în fața ta la care să arunci.",
     "noBalls": "Nu ai nicio Poké Ball de aruncat.",
+    "noRoom": "Echipa și toate cutiile PC-ului sunt pline.",
     "nuzlocke": "Regulile aventurii tale: înfruntă-l în luptă ca să-l prinzi.",
     "runMayNot": "Regulile aventurii tale nu te lasă să porți acest Pokémon.",
     "fights": "{name} s-a eliberat și s-a întors să lupte!",
@@ -4028,6 +4029,11 @@
   "engine": {
     "saved": "Joc salvat.",
     "notSaved": "Jocul nu a putut fi salvat.",
+    "heldAside": {
+      "kept": "Nicio cutie nu are loc: {name} e păstrat pentru tine până când una are.",
+      "boxed": "{name}, păstrat din lipsă de loc, e acum într-o cutie a PC-ului.",
+      "boxedMany": "{n} Pokémon păstrați din lipsă de loc sunt acum în cutiile PC-ului."
+    },
     "sound": { "off": "Sunet oprit", "on": "Sunet pornit" },
     "registerOne": "Pe acest buton poate sta un obiect cheie: înregistrează unul din rucsac.",
     "gear": { "top": "Viteza mare.", "low": "Viteza mică." },
@@ -4319,6 +4325,7 @@
     "thereIsNoItem": "Nu există niciun obiect numit {item}.",
     "onlyTheBallsYou": "Aici pot fi folosite doar ball-urile primite.",
     "youHaveNoBalls": "Nu mai ai niciun ball!",
+    "noRoomForACatch": "Nu mai e loc nici în echipă, nici în cutiile PC-ului!",
     "safariBallsAreFor": "Safari Balls sunt pentru Great Marsh.",
     "raidBegins": "Energia vizuinii se dezlănțuie! {pokemon} a crescut cât un uriaș!",
     "raidShieldUp": "{pokemon} s-a învelit într-o barieră de energie Dynamax!",
@@ -5986,6 +5993,7 @@
       "effort": "Efortul lui e mai mare decât poate avea orice Pokémon.",
       "ivs": "IV-urile lui sunt în afara limitelor.",
       "item": "Ține ceva ce acest joc nu are.",
+      "ability": "Are {ability}, pe care specia lui nu o poate avea.",
       "move": "Știe {move}, pe care nu o poate învăța."
     },
     "block": {

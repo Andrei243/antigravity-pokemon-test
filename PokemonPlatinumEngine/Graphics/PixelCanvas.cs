@@ -19,7 +19,9 @@ public sealed class PixelCanvas
     public float OffsetY { get; set; }
 
     private readonly Color[] pixels;
-    private readonly int[] partIds;
+    // The part each opaque texel was drawn in, made when a second part begins: until then every texel is of part 0,
+    // and a canvas that never calls Part (every ground, mask, sheet and face) carries no second array of its size
+    private int[]? partIds;
     private int currentPart;
 
     // Light comes from the upper left, slightly toward the viewer
@@ -30,7 +32,6 @@ public sealed class PixelCanvas
         Width = width;
         Height = height;
         pixels = new Color[width * height];
-        partIds = new int[width * height];
     }
 
     // ---------------------------------------------------------------- color helpers
@@ -91,7 +92,7 @@ public sealed class PixelCanvas
         {
             return;
         }
-        partIds[i] = currentPart;
+        if (partIds != null) partIds[i] = currentPart;
     }
 
     /// <summary>Writes a pixel as-is, alpha included (no blending); for smooth, filtered textures.</summary>
@@ -106,7 +107,11 @@ public sealed class PixelCanvas
     }
 
     /// <summary>Starts a new outlined part: the outline pass draws a seam where it overlaps earlier parts.</summary>
-    public void Part() => currentPart++;
+    public void Part()
+    {
+        currentPart++;
+        partIds ??= new int[Width * Height];
+    }
 
     // ---------------------------------------------------------------- transform
 
@@ -265,7 +270,8 @@ public sealed class PixelCanvas
     public void OutlinePass(bool innerSeams = true)
     {
         var src = (Color[])pixels.Clone();
-        var parts = (int[])partIds.Clone();
+        // (With one part there is no seam to draw: nothing lies over anything)
+        var parts = (int[]?)partIds?.Clone();
 
         for (int y = 0; y < Height; y++)
         {
@@ -282,7 +288,7 @@ public sealed class PixelCanvas
                     else if (y < Height - 1 && src[i + Width].A > 0) n = src[i + Width];
                     if (n.HasValue) pixels[i] = Outline(n.Value);
                 }
-                else if (innerSeams)
+                else if (innerSeams && parts != null)
                 {
                     // Seam: this pixel belongs to an earlier part that a later part sits on top of
                     int p = parts[i];
@@ -318,7 +324,7 @@ public sealed class PixelCanvas
             {
                 int a = y * Width + x, b = y * Width + (Width - 1 - x);
                 (pixels[a], pixels[b]) = (pixels[b], pixels[a]);
-                (partIds[a], partIds[b]) = (partIds[b], partIds[a]);
+                if (partIds != null) (partIds[a], partIds[b]) = (partIds[b], partIds[a]);
             }
     }
 

@@ -381,7 +381,7 @@ internal static partial class ModernUi
         Field(Text.Of("card.timePlayed"), TitleScreen.FormatPlayTime(info.PlayTimeSeconds), x + 440, y);
         Field(Text.Of("card.caught"), dex ? info.Caught.ToString() : "—", x, y + 124);
         Field(Text.Of("card.seen"), dex ? info.Seen.ToString() : "—", x + 440, y + 124);
-        Field(Text.Of("card.score"), info.Score.ToString("N0", CultureInfo.InvariantCulture), x, y + 248);
+        Field(Text.Of("card.score"), Text.Grouped(info.Score), x, y + 248);
         // What to do next (plan 12 · Q14), in the free corner between the score and the portrait's plate
         if (info.NextObjective.Length > 0)
             NextLine(new Rectangle(x + 440, y + 252, card.Width - 948, 4 * NextLineHeight + 30), info.NextObjective);
@@ -504,7 +504,7 @@ internal static partial class ModernUi
         foreach (string key in Statistics.KeysOf((StatGroup)group))
         {
             float cx = x + (n % 3) * columnW, cy = top + 120 + (n / 3) * 140;
-            Field(Text.Of($"card.stats.{key}"), counts.Get(key).ToString("N0", CultureInfo.InvariantCulture), cx, cy, 48, 40);
+            Field(Text.Of($"card.stats.{key}"), Text.Grouped(counts.Get(key)), cx, cy, 48, 40);
             n++;
         }
     }
@@ -524,7 +524,7 @@ internal static partial class ModernUi
     {
         string form = medal.Goal == 1 && Text.Has($"medals.first.{medal.Source}") ? "first" : "name";
         string source = medal.Source;
-        return Text.Of($"medals.{form}.{source}", ("count", medal.Goal.ToString("N0", CultureInfo.InvariantCulture)));
+        return Text.Of($"medals.{form}.{source}", ("count", Text.Grouped(medal.Goal)));
     }
 
     /// <summary>A category's name, as the card's tab and the notice say it.</summary>
@@ -569,8 +569,8 @@ internal static partial class ModernUi
             float textX = cx + 52, barRight = cx + columnW - 24;
             UiFonts.DrawCentered(MedalName(medal), textX, cy - 10, 24, won ? Ink : Muted, UiWeight.Black);
             string state = won ? Text.Of("card.medals.won")
-                : Text.Of("card.medals.progress", ("count", medal.Progress(facts).ToString("N0", CultureInfo.InvariantCulture)),
-                    ("goal", medal.Goal.ToString("N0", CultureInfo.InvariantCulture)));
+                : Text.Of("card.medals.progress", ("count", Text.Grouped(medal.Progress(facts))),
+                    ("goal", Text.Grouped(medal.Goal)));
             float sw = UiFonts.Measure(state, 18, UiWeight.ExtraBold);
             float barW = Math.Max(40, barRight - textX - sw - 16);
             Bar(new Rectangle(textX, cy + 12, barW, 10), won ? 1f : medal.Progress(facts) / (float)medal.Goal, Gold);

@@ -326,16 +326,23 @@ public static partial class Cries
         get { lock (Gate) return made.Count; }
     }
 
-    /// <summary>Makes the cries a scene is about to need on a worker, so none is made on the frame that plays it.</summary>
+    /// <summary>
+    /// Makes the cries a scene is about to need on a worker, so none is made on the frame that plays it: each Pokémon's
+    /// own and its faint's, and the cry in a pinch too (a Pokémon sent out hurt or with a condition cries so,
+    /// <see cref="SendOutMode"/>, and a cry takes some milliseconds to make), where all of them fit in what is kept.
+    /// </summary>
     public static void Request(IEnumerable<Pokemon> pokemon)
     {
         var list = pokemon.ToList();
+        bool pinchToo = list.Count * 3 <= Kept;
         Task.Run(() =>
         {
             foreach (var p in list)
             {
                 Get(p);
-                if (p.IsFainted == false) Get(p, CryMode.Faint);
+                if (p.IsFainted) continue;
+                Get(p, CryMode.Faint);
+                if (pinchToo) Get(p, CryMode.Pinch);
             }
         });
     }

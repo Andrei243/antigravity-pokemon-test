@@ -50,7 +50,11 @@ public partial class GameEngine
     {
         if (OpenMapNamed(map.Name) != map) AddOpenMap(map);
         flow.Open = new OpenField(map, pos, yaw);
-        flow.State = GameState.Overworld;
+        // In the middle of a transition (a room's way out, a script's warpto) the state is the transition's, which
+        // opens on the field by itself: taken for the field's here, the transition was over as the flow knew it, the
+        // picture cut from black to the field in one frame and nothing of the way in was played (every door of
+        // Galar, Paldea and Carpathia)
+        if (flow.State != GameState.Transition) flow.State = GameState.Overworld;
         // What the player is put down in is no crossing (plan 32 · OW5)
         openCrossings.Settle(map, pos);
         openWalk = null;

@@ -211,6 +211,41 @@ public class HeartLockTests
         Assert.Equal(first.Result, replay.Result);
     }
 
+    [Fact]
+    public void ASecondReclaimIsRefusedWhereTheTeamAndTheBoxesHaveOnePlaceLeft()
+    {
+        // One reclaimed joins the team or a box once the battle is over: each needs a place, those reclaimed already
+        // this battle counted (found 2026-12-05: with none left it was dropped)
+        var party = new Party();
+        party.Add(Of(Gender.Male, "Luxray", 40, "Spark"));
+        var trainer = new Trainer { Id = "lockwork_agent", Name = "Ivo", TrainerClass = "Ace Trainer", PrizeMoney = 600 };
+        trainer.Party.Add(Locked("Gible", 20, "lock_test"));
+        trainer.Party.Add(Locked("Shinx", 15, "lock_test_2", "Tackle"));
+        var core = new BattleCore(new CoreSetup
+        {
+            PlayerParty = party, Trainers = new List<Trainer> { trainer }, Random = Catches(), Rules = Ruleset.Modern,
+            PlayerController = null, EnemyController = null, PlayerName = "Lucas", Reclaimer = true, RoomForCatches = 1
+        });
+        core.Start();
+        Assert.Null(core.WhyNot(Ball));
+        core.Submit(Ball, BattleChoice.Fight(Foe, 0));
+        Assert.Single(core.Reclaimed);
+        if (core.Request is ReplacementRequest replace) core.Submit(BattleChoice.Switch(replace.Place, 0));
+        Assert.NotNull(core.At(Foe).Pokemon?.Lock);
+        Assert.Equal(BattleCore.NoRoomRefusal, core.WhyNot(Ball));
+
+        // With no place at all the first is refused too, and with nobody counting neither is
+        var other = new Trainer { Id = "lockwork_agent", Name = "Ivo", TrainerClass = "Ace Trainer", PrizeMoney = 600 };
+        other.Party.Add(Locked("Gible", 20, "lock_test"));
+        var none = new BattleCore(new CoreSetup
+        {
+            PlayerParty = party, Trainers = new List<Trainer> { other },
+            Random = Catches(), Rules = Ruleset.Modern, PlayerController = null, EnemyController = null, PlayerName = "Lucas", Reclaimer = true, RoomForCatches = 0
+        });
+        none.Start();
+        Assert.Equal(BattleCore.NoRoomRefusal, none.WhyNot(Ball));
+    }
+
     private static BattleCore Unstarted(Pokemon[] mine, Pokemon[] theirs, BattleRandom rolls)
     {
         var party = new Party();

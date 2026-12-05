@@ -114,7 +114,7 @@ internal static partial class ModernUi
         var foot = new Rectangle(Margin, 936 + rise, sw - Margin * 2, 96);
         Panel(foot, 32);
         UiFonts.DrawCentered(screen.Prompt, foot.X + 48, foot.Y + foot.Height / 2f, 34, Ink, UiWeight.ExtraBold);
-        string streak = $"{dome.StreakBefore:N0}";
+        string streak = $"{Text.Grouped(dome.StreakBefore)}";
         float sx = foot.X + foot.Width - 48 - Math.Max(UiFonts.Measure(streak, 40, UiWeight.Black), UiFonts.Measure(Text.Of("records.streak"), 20, UiWeight.Black));
         Label(Text.Of("records.streak"), sx, foot.Y + 14);
         UiFonts.Draw(streak, sx, foot.Y + 38, 40, Ink, UiWeight.Black);

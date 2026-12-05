@@ -456,6 +456,25 @@ public sealed class TitleScreen
         if (Phase is TitlePhase.ChooseDelete or TitlePhase.ConfirmDelete) Enter(TitlePhase.Menu);
     }
 
+    /// <summary>
+    /// The slots as their files are now, after something on the title wrote them (a move of Pokémon between saves, a
+    /// trade or the Home box): each card shows its save as it was written, and an autosave that went with the write
+    /// (it was that slot's game from before it) is offered no longer. The entry under the cursor stays the one it was.
+    /// </summary>
+    public void Renew(IEnumerable<TitleSlot> taken)
+    {
+        var kept = SelectedIndex < entries.Count ? entries[SelectedIndex] : TitleChoice.None;
+        int keptAt = SelectedIndex;
+        cards.Clear();
+        cards.AddRange(taken.Where(c => SavePaths.IsSlot(c.Number)).DistinctBy(c => c.Number).OrderBy(c => c.Number));
+        Lay();
+        // A card is told from the others by where it stands, a row by what it is
+        int at = kept is TitleChoice.Continue or TitleChoice.Unreadable ? -1 : entries.IndexOf(kept);
+        SelectedIndex = at >= 0 ? at : Math.Max(0, Math.Min(keptAt, entries.Count - 1));
+        // A question about a card's autosave that is gone has nothing left to ask
+        if (Phase == TitlePhase.ChooseAutosave && (SelectedIndex >= cards.Count || cards[SelectedIndex].Autosave == null)) Enter(TitlePhase.Menu);
+    }
+
     /// <summary>Something to tell now, over the menu: it is read and put away like any notice, and the menu is back.</summary>
     public void Tell(TitleNotice notice)
     {

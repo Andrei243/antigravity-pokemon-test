@@ -131,12 +131,15 @@ internal static class Reflections
     /// "Rendering rules that have caused bugs": x divided by the depth of the ground under each vertex). The scenery's
     /// vertex shader takes that depth as <c>w + (y · pitchSin + uprightBase) · upright</c>; seen from the mirrored
     /// camera a point at height y is where the field's camera sees one at 2·plane − y, so the mirror pass gives the
-    /// pitch's sine turned round and a base of twice the plane's height times it.
+    /// pitch's sine turned round and a base of twice the plane's height times it. Where the field's straightening is
+    /// anchored at a height of its own (<paramref name="ground"/>, the ground the camera follows:
+    /// <see cref="FieldShaders.SetUpright"/>), the reflection's is too: the depth under the reflected point is
+    /// <c>w + (2·plane − y − ground) · sin</c>.
     /// </summary>
-    public static (float PitchSin, float Base) Straightening(float pitchDeg, float plane)
+    public static (float PitchSin, float Base) Straightening(float pitchDeg, float plane, float ground = 0f)
     {
         float sin = MathF.Sin(pitchDeg * MathF.PI / 180f);
-        return (-sin, 2f * plane * sin);
+        return (-sin, (2f * plane - ground) * sin);
     }
 
     /// <summary>The ground whose standing things the mirror draws: the view, stretched north by <see cref="Tallest"/>.</summary>

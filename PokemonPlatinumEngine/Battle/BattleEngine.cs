@@ -372,6 +372,11 @@ public partial class BattleEngine
             CannotFlee = setup.CannotFlee,
             FirstBattle = setup.FirstBattle,
             SpecialBalls = setup.SpecialBalls,
+            // The places left for a catch, counted only where a catch joins the team or the boxes and a PC was given
+            // (a battle a tool or a test makes with none counts nothing, as before)
+            RoomForCatches = watched == null && setup.PcStorage is { } pc && setup.Conditions?.OnlyBall == null
+                && setup.Kind is BattleKind.Normal or BattleKind.Roamer or BattleKind.Safari
+                    ? Math.Max(0, setup.PlayerParty.Limit - setup.PlayerParty.Count) + pc.Free : null,
             EmeraldSafari = setup.EmeraldSafari,
             Frontier = setup.Frontier,
             NoRewards = setup.NoRewards,
@@ -1287,9 +1292,15 @@ public partial class BattleEngine
                 if (At(calmed.Place).Pokemon is { } calm && calm.Lock is { } its) calm.Lock = its.Lower(Models.HeartLock.Fall.Calm);
                 break;
             case MoveWanted wanted:
-                // Nobody is asked anything while a recording is watched (plan 08 · P11)
-                if (!Watching) WantMove(wanted);
+            {
+                // Each wanted move has its place among the battle's, which is how a record names the one a move was
+                // forgotten for (LearnedMove). Nobody is asked anything while a recording is watched (plan 08 · P11) or a
+                // suspended battle caught up (plan 12 · Q25): the move is taken there as the record says it was
+                int place = wantedShown++;
+                if (LearnedBefore(place) is { } before) TakeAsRecorded(wanted, place, before);
+                else if (!Watching && catchUp == null) WantMove(wanted, place);
                 break;
+            }
             case LevelRose level:
             {
                 var grown = mirror.Shown(level.Pokemon);

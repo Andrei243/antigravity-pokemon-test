@@ -666,11 +666,15 @@ internal static partial class PokemonModels
         }
         else
         {
+            // Every number is written the same way whatever the computer's regional format (as SdfCache.Key's are): the
+            // text is what it always was where the decimal mark is a point, and no longer another where it is a comma
+            var plain = System.Globalization.CultureInfo.InvariantCulture;
             var b = Create(s);
             var sb = new System.Text.StringBuilder(b.Sdf.Describe());
-            sb.Append('|').Append(b.Model.Plan).Append('|').Append(b.Model.Fill.ToString("R")).Append('|').Append(b.Model.Hovers);
+            sb.Append('|').Append(b.Model.Plan).Append('|').Append(b.Model.Fill.ToString("R", plain)).Append('|').Append(b.Model.Hovers);
             foreach (var d in b.Model.Decals)
-                sb.Append('|').Append(d.Bone).Append(d.Center).Append(d.Normal).Append(d.Half).Append(d.Roll).Append(d.IsEye).Append(d.Size)
+                sb.Append('|').Append(d.Bone).Append(d.Center.ToString("G", plain)).Append(d.Normal.ToString("G", plain)).Append(d.Half.ToString("G", plain))
+                    .Append(d.Roll.ToString(plain)).Append(d.IsEye).Append(d.Size.ToString(plain))
                     .Append(d.Iris?.R).Append(d.Iris?.G).Append(d.Iris?.B).Append(d.Sclera).Append(d.Closed ? "closed" : "").Append(d.White is { } w ? $"white{w.R},{w.G},{w.B}" : "").Append(d.Glare ? "glare" : "").Append(d.Pupil?.R).Append(d.Shape).Append(d.Color.R).Append(d.Color.G).Append(d.Color.B);
             text = (female ? "female|" : "") + "sculpt|" + sb;
         }

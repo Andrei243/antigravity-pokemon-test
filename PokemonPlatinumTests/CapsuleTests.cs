@@ -863,22 +863,29 @@ public class CapsuleTests
         Run("RibbonSyndicateCashier", "common", host);
         Assert.False(RibbonRules.Has(lead, RibbonRules.Gorgeous));
         Assert.Equal(9_999, host.Money);
+        // (a wallet holds 999,999 and no more, the headless game's as the game's: the bug hunt of 2026-12-05)
         host.Money = 1_200_000;
+        Assert.Equal(999_999, host.Money);
         host.Answers.Enqueue(1);
         Run("RibbonSyndicateCashier", "common", host);
         Assert.False(RibbonRules.Has(lead, RibbonRules.Gorgeous));
         host.Answers.Enqueue(0);
         Run("RibbonSyndicateCashier", "common", host);
         Assert.True(RibbonRules.Has(lead, RibbonRules.Gorgeous));
-        Assert.Equal(1_190_000, host.Money);
+        Assert.Equal(989_999, host.Money);
         Assert.Equal((RibbonRules.Royal, 100_000), RibbonRules.SyndicateOffer(lead));
         host.Answers.Enqueue(0);
         Run("RibbonSyndicateCashier", "common", host);
-        Assert.Equal((true, 1_090_000), (RibbonRules.Has(lead, RibbonRules.Royal), host.Money));
+        Assert.Equal((true, 889_999), (RibbonRules.Has(lead, RibbonRules.Royal), host.Money));
+        // The third costs all a wallet holds: with anything less it stays on its cushion
         Assert.Equal((RibbonRules.GorgeousRoyal, 999_999), RibbonRules.SyndicateOffer(lead));
         host.Answers.Enqueue(0);
         Run("RibbonSyndicateCashier", "common", host);
-        Assert.Equal((true, 90_001), (RibbonRules.Has(lead, RibbonRules.GorgeousRoyal), host.Money));
+        Assert.Equal((false, 889_999), (RibbonRules.Has(lead, RibbonRules.GorgeousRoyal), host.Money));
+        host.Money = 999_999;
+        host.Answers.Enqueue(0);
+        Run("RibbonSyndicateCashier", "common", host);
+        Assert.Equal((true, 0), (RibbonRules.Has(lead, RibbonRules.GorgeousRoyal), host.Money));
         Assert.Null(RibbonRules.SyndicateOffer(lead));
         int asked = host.Asked.Count;
         Run("RibbonSyndicateCashier", "common", host);

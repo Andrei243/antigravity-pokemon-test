@@ -775,6 +775,62 @@ public class TextTests
         Assert.Equal("1.5", Text.Decimal(1.5, 1));
     }
 
+    /// <summary>
+    /// A whole number's thousands are parted by the game's language, never by the computer's regional format (found
+    /// 2026-12-05): "N0" under the machine's own culture gave 1.500 or 1 500 in an English game on a computer set to
+    /// German or French, in prices, coins, points and scores, and in lines the content check had measured with a comma.
+    /// </summary>
+    [Fact]
+    public void AWholeNumbersThousandsFollowTheGamesLanguageWhateverTheComputers()
+    {
+        var was = System.Globalization.CultureInfo.CurrentCulture;
+        try
+        {
+            foreach (var culture in new[] { "en-US", "de-DE", "fr-FR", "ro-RO", "hi-IN" })
+            {
+                System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo(culture);
+                Assert.Equal("1,500", Text.Grouped(1500));
+                Assert.Equal("999", Text.Grouped(999));
+                Assert.Equal("1,234,567", Text.Grouped(1234567));
+                Assert.Equal("-12,000", Text.Grouped(-12000));
+                Assert.Equal("row P1,500!", PokemonPlatinumEngine.UI.Kit.RichText.Plain("row {money 1500}!"));
+                Text.Use("ro");
+                Assert.Equal("1.500", Text.Grouped(1500));
+                Assert.Equal("1.234.567", Text.Grouped(1234567));
+                Assert.Equal("row P1.500!", PokemonPlatinumEngine.UI.Kit.RichText.Plain("row {money 1500}!"));
+                Text.Use(Text.English);
+            }
+        }
+        finally
+        {
+            Text.Use(Text.English);
+            System.Globalization.CultureInfo.CurrentCulture = was;
+        }
+        // A language may name a mark of its own; without one it is the mark its decimal one isn't
+        Assert.Equal(" ", new Language { Tag = "fr", Decimal = ",", Group = " " }.GroupMark);
+        Assert.Equal(".", new Language { Tag = "de", Decimal = "," }.GroupMark);
+        Assert.Equal(",", new Language { Tag = "ja" }.GroupMark);
+    }
+
+    /// <summary>The rule above, held: nothing of the engine groups a number by the machine's culture but the helper itself.</summary>
+    [Fact]
+    public void NothingGroupsANumberByTheComputersFormat()
+    {
+        var found = new List<string>();
+        foreach (var file in Directory.EnumerateFiles(Engine, "*.cs", SearchOption.AllDirectories))
+        {
+            string relative = Path.GetRelativePath(Engine, file).Replace('\\', '/');
+            if (relative.StartsWith("obj/", StringComparison.Ordinal) || relative.StartsWith("bin/", StringComparison.Ordinal) || relative == "Core/Text.cs") continue;
+            int n = 0;
+            foreach (var line in File.ReadLines(file))
+            {
+                n++;
+                if (line.Contains("\"N0\"", StringComparison.Ordinal) || line.Contains(":N0}", StringComparison.Ordinal)) found.Add($"{relative}:{n}");
+            }
+        }
+        Assert.True(found.Count == 0, "grouped by the machine's culture and not by Text.Grouped: " + string.Join(", ", found));
+    }
+
     [Fact]
     public void OnlyLanguagesThePlayerCanReadAreOffered()
     {

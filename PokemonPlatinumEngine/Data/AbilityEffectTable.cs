@@ -82,7 +82,7 @@ public static partial class AbilityEffectTable
         Add("Static", new ContactStatus(30, StatusCondition.Paralyze));
         Add("Flame Body", new ContactStatus(30, StatusCondition.Burn));
         Add("Poison Point", new ContactStatus(30, StatusCondition.Poison));
-        Add("Effect Spore", new ContactStatus(30, StatusCondition.Poison, StatusCondition.Paralyze, StatusCondition.Sleep));
+        Add("Effect Spore", new EffectSpore());
         Add("Rough Skin", new RoughSkin());
         Add("Color Change", new ColorChange());
         Add("Aftermath", new Aftermath());

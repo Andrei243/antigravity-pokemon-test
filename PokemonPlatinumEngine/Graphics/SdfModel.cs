@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Numerics;
 using System.Text;
 using Raylib_cs;
@@ -208,14 +209,14 @@ internal sealed class SdfPrimitive
     internal void Describe(StringBuilder sb)
     {
         sb.Append((int)Shape).Append(',').Append((int)Op).Append(',');
-        foreach (var v in new[] { A, B, Size }) sb.Append(v.X.ToString("R")).Append(',').Append(v.Y.ToString("R")).Append(',').Append(v.Z.ToString("R")).Append(',');
+        foreach (var v in new[] { A, B, Size }) sb.Append(v.X.ToString("R", CultureInfo.InvariantCulture)).Append(',').Append(v.Y.ToString("R", CultureInfo.InvariantCulture)).Append(',').Append(v.Z.ToString("R", CultureInfo.InvariantCulture)).Append(',');
         if (Stretch != Vector3.One)
-            sb.Append('s').Append(Stretch.X.ToString("R")).Append(',').Append(Stretch.Y.ToString("R")).Append(',').Append(Stretch.Z.ToString("R")).Append(',');
-        sb.Append(Rounding.ToString("R")).Append(',').Append(Rotation.X.ToString("R")).Append(',').Append(Rotation.Y.ToString("R")).Append(',')
-            .Append(Rotation.Z.ToString("R")).Append(',').Append(Rotation.W.ToString("R")).Append(',').Append(Blend.ToString("R")).Append(',')
+            sb.Append('s').Append(Stretch.X.ToString("R", CultureInfo.InvariantCulture)).Append(',').Append(Stretch.Y.ToString("R", CultureInfo.InvariantCulture)).Append(',').Append(Stretch.Z.ToString("R", CultureInfo.InvariantCulture)).Append(',');
+        sb.Append(Rounding.ToString("R", CultureInfo.InvariantCulture)).Append(',').Append(Rotation.X.ToString("R", CultureInfo.InvariantCulture)).Append(',').Append(Rotation.Y.ToString("R", CultureInfo.InvariantCulture)).Append(',')
+            .Append(Rotation.Z.ToString("R", CultureInfo.InvariantCulture)).Append(',').Append(Rotation.W.ToString("R", CultureInfo.InvariantCulture)).Append(',').Append(Blend.ToString("R", CultureInfo.InvariantCulture)).Append(',')
             .Append(Color.R).Append(',').Append(Color.G).Append(',').Append(Color.B).Append(',').Append((int)Material).Append(',')
             .Append(PaintsMaterial ? 1 : 0).Append(',').Append(PaintBones).Append(',').Append(Bone);
-        if (WeightReach > 0f) sb.Append(",w").Append(WeightReach.ToString("R"));
+        if (WeightReach > 0f) sb.Append(",w").Append(WeightReach.ToString("R", CultureInfo.InvariantCulture));
         sb.Append(';');
     }
 }
@@ -491,7 +492,7 @@ internal sealed class SdfModel
     public string Describe()
     {
         var sb = new StringBuilder();
-        sb.Append(Name).Append('|').Append(BoneCount).Append('|').Append(WeightBlend.ToString("R")).Append('|').Append(ColorSharpness.ToString("R")).Append('|');
+        sb.Append(Name).Append('|').Append(BoneCount).Append('|').Append(WeightBlend.ToString("R", CultureInfo.InvariantCulture)).Append('|').Append(ColorSharpness.ToString("R", CultureInfo.InvariantCulture)).Append('|');
         foreach (var s in shapes) s.Describe(sb);
         return sb.ToString();
     }

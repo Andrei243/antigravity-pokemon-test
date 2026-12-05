@@ -227,14 +227,31 @@ float pavingFootprint = 0.0;
 vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out float rough)
 {
     vec3 base = coverBase[slot], patch = coverPatch[slot], dark = coverDark[slot], light = coverLight[slot];
-    vec3 c = mix(base, patch, smoothstep(0.40, 0.62, mid.r * 0.7 + fine.g * 0.3));
+    float patchy = smoothstep(0.40, 0.62, mid.r * 0.7 + fine.g * 0.3);
+    vec3 c = mix(base, patch, patchy);
     if (slot <= 3)
     {
+        if (slot == 2)
+        {
+            // Deep grass thins out in drifts some metres across, toward the plain grass's colours: an area of it laid
+            // by a rule's straight edge reads as a meadow's own patches once its tufts are too far off to be drawn
+            float thin = smoothstep(0.40, 0.62, macro.g * 0.7 + mid.r * 0.3) * 0.85;
+            c = mix(c, mix(coverBase[0], coverPatch[0], patchy), thin);
+            dark = mix(dark, coverDark[0], thin); light = mix(light, coverLight[0], thin);
+        }
         // Grass: clumps with shade between them and lit tips, and sweeps of drier grass over tens of metres
         c = mix(c, dark, smoothstep(0.30, 0.70, fine.b) * 0.34);
         c = mix(c, light, smoothstep(0.70, 0.95, fine.a) * 0.24);
         c = mix(c, c * vec3(1.12, 1.03, 0.78), smoothstep(0.50, 0.85, macro.g) * 0.45);
-        c *= 0.90 + 0.20 * macro.r;
+        // Lusher patches some metres across, and a wider drift of tone than the other covers'
+        c = mix(c, c * vec3(0.80, 0.93, 0.86), smoothstep(0.52, 0.74, mid.g) * 0.55);
+        // Beyond the tufts' reach of the player (whose place the lamp's is) the level ground wears their shade itself,
+        // in clumps the distance smooths. Worked out here, where only grass pays for it: a town's paving is most of
+        // its picture
+        float tuftsGone = smoothstep(16.0, 24.0, length(p.xz - lamp.xz)) * (1.0 - smoothstep(0.10, 0.22, steep));
+        float clump = smoothstep(0.43, 0.57, mid.r * 0.8 + fine.g * 0.2);
+        c = mix(c, dark * vec3(0.86, 0.94, 0.90), (0.08 + 0.36 * clump) * tuftsGone);
+        c *= 0.86 + 0.28 * macro.r;
         rough = 0.45;
     }
     else if (slot == 6)
@@ -333,7 +350,7 @@ void main()
     else if (c.z == c.y && b.y > -1.0) { b.y += b.z; b.z = -9.0; }
     b += vec3(Push(c.x, fine, mid), Push(c.y, fine, mid), Push(c.z, fine, mid));
     float most = max(b.x, max(b.y, b.z));
-    vec3 share = max(b - most + 0.16, 0.0);
+    vec3 share = max(b - most + 0.42, 0.0);
     share /= (share.x + share.y + share.z);
 
     vec3 albedo = vec3(0.0);

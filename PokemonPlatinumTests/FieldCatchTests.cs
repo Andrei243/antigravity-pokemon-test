@@ -167,6 +167,99 @@ public class FieldCatchTests
     }
 
     [Fact]
+    public void NoBallIsThrownInTheFieldWithNoPlaceLeftForTheCatch()
+    {
+        var engine = new GameEngine(new GameSettings { Muted = true });
+        engine.InitializeHeadless();
+        engine.PeopleStayPut = true;
+        engine.NewGameRegion = RegionDatabase.Hisui;
+        engine.StartNewGame();
+        var game = engine.Drive;
+        try
+        {
+            var map = MapDatabase.Get("ObsidianFieldlands");
+            game.Place(map, 46, 60, Direction.Up);
+            while (!game.Party.IsFull) game.Party.Add(new Pokemon(PokemonDatabase.Get("Rowlet")!, 5));
+            while (game.Boxes.Store(new Pokemon(PokemonDatabase.Get("Bidoof")!, 2)) != null) { }
+            var ball = ItemDatabase.Get("Poké Ball")!;
+            game.Bag.AddItem(ball, 30);
+            int balls = game.Bag.GetQuantity(ball);
+            game.FieldRandom = new Random(3);
+            game.StandWild("Bidoof", 3, 46, 57, Direction.Up);
+
+            // The key is the throw's, and no ball flies: none is spent, and nothing is caught into nowhere
+            Assert.True(game.ThrowFromTheField());
+            Assert.Null(game.FieldThrow);
+            Assert.Equal(balls, game.Bag.GetQuantity(ball));
+
+            // With a place in a box the ball flies
+            Assert.True(game.Boxes.Remove(game.Boxes.All.First()));
+            Assert.True(game.ThrowFromTheField());
+            Assert.NotNull(game.FieldThrow);
+            Assert.Equal(balls - 1, game.Bag.GetQuantity(ball));
+        }
+        finally
+        {
+            Ruleset.Use(RulesPreset.Platinum);
+        }
+    }
+
+    [Fact]
+    public void TheGameIsNotSavedWhileABallThrownInTheFieldIsInTheAir()
+    {
+        // The ball is spent as it leaves the hand and what it caught is kept only as the throw ends: the close
+        // button's SAVE AND QUIT between the two would save the ball gone and no Pokémon
+        var engine = new GameEngine(new GameSettings { Muted = true });
+        engine.InitializeHeadless();
+        engine.PeopleStayPut = true;
+        engine.NewGameRegion = RegionDatabase.Hisui;
+        engine.StartNewGame();
+        var game = engine.Drive;
+        // What the close button's question would offer this moment
+        bool CanSave()
+        {
+            game.RequestClose();
+            bool can = game.ClosePrompt.CanSave;
+            game.AnswerClose(PokemonPlatinumEngine.UI.CloseChoice.KeepPlaying);
+            return can;
+        }
+        try
+        {
+            var map = MapDatabase.Get("ObsidianFieldlands");
+            game.Place(map, 46, 60, Direction.Up);
+            game.Party.Add(new Pokemon(PokemonDatabase.Get("Rowlet")!, 5));
+            game.Bag.AddItem(ItemDatabase.Get("Poké Ball")!, 30);
+            game.State = GameState.Overworld;
+            // The place is come to through the game's own loop: a frame or two, before anything wild is near
+            for (int f = 0; f < 10 && !CanSave(); f++)
+            {
+                InputManager.Feed(ActionFrame.None);
+                engine.Update(1f / 60f);
+            }
+            Assert.True(CanSave(), $"with nothing under way the field can be saved (the game is in {game.State}, script {game.ScriptNow})");
+
+            game.FieldRandom = new Random(3);
+            var (x, y) = (game.Player.GridX, game.Player.GridY);
+            game.Place(map, x, y, Direction.Up);
+            var bidoof = game.StandWild("Bidoof", 3, x, y - 3, Direction.Up);
+            bidoof.Pokemon.CurrentHP = 1;
+            Assert.True(game.ThrowFromTheField());
+            Assert.NotNull(game.FieldThrow);
+            Assert.False(CanSave(), "SAVE AND QUIT was offered with the ball in the air");
+
+            for (int f = 0; f < 600 && game.KeepTheThrow(1f / 60f); f++) { }
+            Assert.Null(game.FieldThrow);
+            // (one that broke free and turned to fight has begun a battle, which is another reason not to save)
+            if (game.State == GameState.Overworld) Assert.True(CanSave(), "the throw is over and the field can't be saved");
+        }
+        finally
+        {
+            InputManager.Feed(null);
+            Ruleset.Use(RulesPreset.Platinum);
+        }
+    }
+
+    [Fact]
     public void AnAlphaThatBreaksFreeTurnsToFightAndIsMetInTheFieldsOwnWildBattle()
     {
         var engine = new GameEngine(new GameSettings { Muted = true });

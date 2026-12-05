@@ -183,7 +183,7 @@ internal static partial class ModernUi
         var side = new Rectangle(sw - 444 + (1f - ease) * 200f, 150, 396, 700);
         Panel(side, 30);
         Label(Text.Of("reelMachine.coins"), side.X + 30, side.Y + 24);
-        UiFonts.Draw(m.Coins.ToString("N0"), side.X + 30, side.Y + 56, 56, Ink, UiWeight.Black);
+        UiFonts.Draw(Text.Grouped(m.Coins), side.X + 30, side.Y + 56, 56, Ink, UiWeight.Black);
         Label(Text.Of("reelMachine.bet"), side.X + 30, side.Y + 150);
         for (int i = 0; i < ReelMachine.MaxBet; i++)
             UiShapes.Circle(new Vector2(side.X + 60 + i * 64, side.Y + 210), 22, i < m.Bet ? Gold : new Color(200, 204, 214, 255));

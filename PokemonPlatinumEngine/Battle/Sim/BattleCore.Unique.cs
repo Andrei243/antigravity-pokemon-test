@@ -566,7 +566,8 @@ public sealed partial class BattleCore
             case "HpRestore": Heal(param); break;
             case "HpPctRestore": Heal(Formulas.Divide(p.MaxHP * param, 100)); break;
             case "HpRestoreSpicy" or "HpRestoreDry" or "HpRestoreSweet" or "HpRestoreBitter" or "HpRestoreSour":
-                Heal(Formulas.Divide(p.MaxHP, Math.Max(1, param)));
+                // (a third of its HP by the later rules: HeldItemEffects.FlavorBerryHeal)
+                Heal(HeldItemEffects.FlavorBerryHeal(Rules, eater, param));
                 // A flavour its nature dislikes confuses it (subscript_held_item_dislike_flavor)
                 if (HeldItemEffects.FlavorOf(effect) is { } flavor && HeldItemEffects.DislikedBy(p.Nature) == flavor)
                 {

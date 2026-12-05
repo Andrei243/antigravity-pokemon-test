@@ -36,6 +36,12 @@ public sealed partial class GameFlow
     /// <summary>The PC's boxes; a new game or a loaded save gives them afresh.</summary>
     public PcBoxes Boxes { get; set; } = new();
 
+    /// <summary>
+    /// Pokémon the game gave while the team and every box were full, kept until a box has a place (rulings, "No room
+    /// for a Pokémon"): empty in all but that corner. They are the player's (ids, the save), and nothing else reads them.
+    /// </summary>
+    public List<Pokemon> HeldAside { get; } = new();
+
     /// <summary>The player's money, by reference: the shops' screens change it where it is kept.</summary>
     public ref int Money => ref money;
     private int money = 3000;

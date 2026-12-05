@@ -380,7 +380,7 @@ internal static class CharacterSprites
         float y = feet.Y + 0.012f;
         byte near = tint.Near, far = (byte)(near * Math.Clamp(1f - shown / length, 0f, 1f));
 
-        float X(float x, float z) => straight is { } cam && feet.Y != 0f ? WorldRenderer.Straighten(cam, pitchDeg, x, y, z) : x;
+        float X(float x, float z) => straight is { } cam && feet.Y != WorldRenderer.StraightGround ? WorldRenderer.Straighten(cam, pitchDeg, x, y, z) : x;
         Rlgl.CheckRenderBatchLimit(4);
         Rlgl.SetTexture(texture.Id);
         Rlgl.Begin(DrawMode.Quads);

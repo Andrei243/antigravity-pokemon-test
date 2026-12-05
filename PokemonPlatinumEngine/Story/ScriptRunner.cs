@@ -2815,8 +2815,9 @@ public sealed partial class ScriptRunner
         "BADGE_COUNT" => host.Story.BadgeCount(host.Region),
         "GREETINGS" => host.Story.Greetings,
         "SEEN" => host.SeenInSinnoh,
-        // The friendship of the first of the team (the original's GetFirstNonEggInParty and GetPartyMonFriendship)
-        "LEAD_FRIENDSHIP" => host.Party.Count > 0 ? host.Party.Members[0].Friendship : 0,
+        // The friendship of the first of the team that is no Egg (the original's GetFirstNonEggInParty and
+        // GetPartyMonFriendship): an Egg keeps the cycles left to its hatching in that field, which are no friendship
+        "LEAD_FRIENDSHIP" => RibbonRules.FirstNonEgg(host.Party) is var first and >= 0 ? host.Party.Members[first].Friendship : 0,
         // The turns of the battles this script has fought, as the original counts them (a battle's last turn is not
         // one), and the Pokémon caught in the Safari Game under way or just over (plan 01 · M11, part b)
         "TURNS" => turns,
@@ -3068,13 +3069,13 @@ public sealed partial class ScriptRunner
             // The move a Pokémon gave up for the one a tutor taught it (plan 01 · M11, part d)
             "forgotten" => lastForgotten,
             // Fossils, the Game Corner, the Villa and Pal Park (plan 06 · R16b): the coins in the case, a price, a number
-            "coins" => host.Pastimes.Coins.Coins.ToString("N0"),
-            "price" => lastPrice.ToString("N0"),
-            "number" => lastNumber.ToString("N0"),
+            "coins" => Text.Grouped(host.Pastimes.Coins.Coins),
+            "price" => Text.Grouped(lastPrice),
+            "number" => Text.Grouped(lastNumber),
             "digger" => host.DiggerName,
             // The Battle Frontier and the Battle Tower (plan 06 · R18a): the Battle Points held, who is about to be met, the
             // banned species seen, what a partner of the Battle Salon tells of, and who battles beside the player
-            "points" => host.Frontier.BattlePoints.ToString("N0"),
+            "points" => Text.Grouped(host.Frontier.BattlePoints),
             "foe" => lastFoe,
             "banned" => lastBanned.Length > 0 ? lastBanned : "certain rare Pokémon",
             "ally" when argument is "0" or "1" => allies[argument[0] - '0'],
@@ -3088,7 +3089,7 @@ public sealed partial class ScriptRunner
             "entrant" => lastEntrant,
             "type" => lastType,
             "rank" => lastRank.ToString(),
-            "cp" => host.Castle is { } castle ? castle.Points(host.Frontier).ToString("N0") : "0",
+            "cp" => host.Castle is { } castle ? Text.Grouped(castle.Points(host.Frontier)) : "0",
             // The Battle Arcade (plan 06 · R18d): the event the game board stopped on
             "event" => lastEvent,
             "struck" => lastStruck,
@@ -3109,7 +3110,7 @@ public sealed partial class ScriptRunner
             // Hoenn's Safari Zone's feeders (plan 21 · H11, part d): the Pokéblock lying on the one before the player
             "feeder" => lastFeeder,
             // Pennant Hall (plan 41 · EG3): the pennants held
-            "pennants" => (host.Plaza?.Coins ?? 0).ToString("N0"),
+            "pennants" => Text.Grouped((host.Plaza?.Coins ?? 0)),
             // The Seaside Cycling Road (plan 21 · H12, part k): the last run's and the best's time and collisions
             "cycling" when argument == "TIME" => Models.CyclingRoad.Time(host.Story.Var(Models.CyclingRoad.LastFrames)),
             "cycling" when argument == "COLLISIONS" => Models.CyclingRoad.Collisions(host.Story.Var(Models.CyclingRoad.LastCollisions)),

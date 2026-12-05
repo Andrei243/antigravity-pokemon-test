@@ -110,7 +110,7 @@ partial class Harness
             + $"; under rock {(game.OpenUnderRock.Under ? "yes" : "no")}, the cave's share {renderer.CaveShare:0.00}");
         Console.WriteLine($"    drawn: chunks on the card {string.Join("/", renderer.ChunksAt)} at the three levels, {renderer.ChunksDrawn} in view ({renderer.TerrainTriangles} triangles), "
             + $"water {renderer.WaterTriangles} triangles{(renderer.Mirrored ? $", mirrored about {renderer.MirrorPlane:0.000} m" : ", no mirror")}, "
-            + $"shadow casters {string.Join("/", renderer.ShadowTriangles)} triangles, {renderer.WeatherPieces} pieces of weather, the player {(renderer.PlayerDrawn ? "drawn" : "!! not drawn")}; "
+            + $"shadow casters {string.Join("/", renderer.ShadowTriangles)} triangles, {renderer.WeatherPieces} pieces of weather, {renderer.LifePieces} of the air's life ({renderer.Chimneys} chimneys), the player {(renderer.PlayerDrawn ? "drawn" : "!! not drawn")}; "
             + $"the scene at {renderer.Step:0.000} of the target ({game.RenderContext.PartWidth}×{game.RenderContext.PartHeight})");
     }
 

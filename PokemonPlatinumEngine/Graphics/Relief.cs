@@ -4,6 +4,32 @@ using PokemonPlatinumEngine.Overworld;
 namespace PokemonPlatinumEngine.Graphics;
 
 /// <summary>
+/// The cut a bridge's deck makes through the card of whoever is under it (<see cref="Relief.DeckOver"/>):
+/// the deck's tiles from <c>X0</c> to <c>X1</c> and from <c>Z0</c> to <c>Z1</c> (a rectangle that is deck throughout),
+/// the height a little inside its boards above which nothing of them is drawn over those tiles (<c>Top</c>), and the
+/// drawn height their card's foot stands at.
+/// </summary>
+internal readonly record struct DeckCut(float X0, float X1, float Z0, float Z1, float Top, float Feet)
+{
+    /// <summary>
+    /// Whether the deck hides a point of the card in a pass (style guide, "Relief", "Whoever goes under a bridge goes
+    /// under it"), as the programs' <c>UnderDeck</c> decides it for each fragment: everything above the boards over the
+    /// deck's own tiles; and beside them, what the pass's <paramref name="line"/> brings down onto the boards from above
+    /// (<see cref="FieldShaders.DeckSight"/>, the camera's sight line; <see cref="FieldShaders.DeckSun"/>, the sun's),
+    /// where the figure itself, its card's height by the line's share, stands lower than the boards. No GPU: the rule
+    /// stated once more for the tests to hold.
+    /// </summary>
+    public bool Hides(System.Numerics.Vector3 point, System.Numerics.Vector3 line)
+    {
+        if (point.Y <= Top) return false;
+        if (point.X >= X0 && point.X <= X1 && point.Z >= Z0 && point.Z <= Z1) return true;
+        if (line.Z <= 0f) return false;
+        float x = point.X - (point.Y - Top) * line.X, z = point.Z - (point.Y - Top) * line.Y;
+        return x >= X0 && x <= X1 && z >= Z0 && z <= Z1 && (point.Y - Feet) * line.Z < Top - Feet;
+    }
+}
+
+/// <summary>
 /// The heights the field draws its ground at (style guide, "Relief"), worked out from the heights the map is
 /// walked at: the lowlands at zero, water level with its banks, small steps turned into slopes, and everything
 /// else left as the step it is, for a face to fill. No GPU calls: the scene builders, the renderer and the tests
@@ -82,32 +108,60 @@ internal static class Relief
     /// <summary>The drawn height of a bridge's deck over a tile, or null where there is none.</summary>
     public static float? Deck(Map map, int tx, int ty) => map.DeckAt(tx, ty) is { } deck ? deck - map.GroundLevel : null;
 
-    /// <summary>How far a person's feet must be under a deck for the deck to be over them, not under them: half a tile.</summary>
+    /// <summary>How far over someone's feet a deck must stand, as both are drawn, for them to be under it and not on it: half a tile.</summary>
     public const float UnderDeck = 0.5f;
 
+    /// <summary>How many rows north of their own a card's top can come down over, seen along the camera's sight line: two.</summary>
+    public const int RowsNorth = 2;
+
     /// <summary>
-    /// The deck over someone whose feet stand at <paramref name="feet"/> (a drawn height) at a point (style guide,
-    /// "Relief", "Whoever walks under a bridge goes under it"): the run of deck tiles along their row that their card
-    /// overlaps, from <c>X0</c> to <c>X1</c> in tiles, and the height a little inside the deck's boards
-    /// (<see cref="Boards"/> under its drawn top) above which nothing of them is drawn over those tiles. Null where no deck stands over them (beside it, on it, or nowhere near one).
+    /// The deck over someone at a point (style guide, "Relief", "Whoever goes under a bridge goes under it"), or null
+    /// where none is (beside one and clear of it, on one, or nowhere near one). What they stand on is drawn at
+    /// <paramref name="feet"/>. A deck is over them where it stands <see cref="UnderDeck"/> or more over that; and,
+    /// for someone in the water (<paramref name="afloat"/>: a surfer, a swimmer, the Pokémon ridden), where it lies on
+    /// the water they are in: water is drawn level with its banks, so a surfer under a boardwalk level with them is
+    /// drawn as high as its planks, and only being in the water tells them from someone standing on it. It is looked
+    /// for on their own row over any tile their card reaches, and on the two rows north of it over ground or water
+    /// drawn at their own level (the way under it is theirs, so their head goes under its near edge before their feet do).
     /// </summary>
     /// <param name="halfWidth">Half the width of the card drawn at the point, in tiles.</param>
-    public static (float X0, float X1, float Top)? DeckOver(Map map, float x, float z, float feet, float halfWidth = 0.75f)
+    public static DeckCut? DeckOver(Map map, float x, float z, float feet, bool afloat = false, float halfWidth = 0.75f)
     {
-        if (!map.HasRelief) return null;
-        int ty = (int)MathF.Floor(z);
+        if (!map.HasRelief || !map.HasDecks) return null;
+        int row = (int)MathF.Floor(z), under = (int)MathF.Floor(x);
         int from = (int)MathF.Floor(x - halfWidth), to = (int)MathF.Floor(x + halfWidth);
-        // The tile under the feet first, then the others the card reaches
-        int under = (int)MathF.Floor(x);
-        foreach (int tx in new[] { under }.Concat(Enumerable.Range(from, to - from + 1).Where(t => t != under)))
+        for (int ty = row; ty >= row - RowsNorth; ty--)
         {
-            if (Deck(map, tx, ty) is not { } top || top - feet < UnderDeck) continue;
-            int x0 = tx, x1 = tx;
-            while (Deck(map, x0 - 1, ty) is { } west && MathF.Abs(west - top) < 0.01f) x0--;
-            while (Deck(map, x1 + 1, ty) is { } east && MathF.Abs(east - top) < 0.01f) x1++;
-            return (x0, x1 + 1, top - Boards);
+            // The tile in their own column first, then the others the card reaches
+            if (Cut(map, under, ty, row, feet, afloat) is { } ahead) return ahead;
+            for (int tx = from; tx <= to; tx++)
+                if (tx != under && Cut(map, tx, ty, row, feet, afloat) is { } beside) return beside;
         }
         return null;
+    }
+
+    private static DeckCut? Cut(Map map, int tx, int ty, int row, float feet, bool afloat)
+    {
+        if (Deck(map, tx, ty) is not { } top) return null;
+        if (top - feet < UnderDeck && !(afloat && map.IsDeepWater(tx, ty))) return null;
+        // A deck north of their row is over them only where the ground or the water runs on under it at their own level
+        if (ty != row && MathF.Abs(At(map, tx + 0.5f, ty + 0.5f) - feet) >= UnderDeck) return null;
+        // The deck's tiles: its run along the row, and the rows north and south over which that whole run goes on. A
+        // rectangle that is deck throughout, so nothing is ever cut where no deck is (a deck that is no rectangle
+        // cuts by the part of it they are under)
+        bool Same(int ax, int az) => Deck(map, ax, az) is { } other && MathF.Abs(other - top) < 0.01f;
+        int x0 = tx, x1 = tx, z0 = ty, z1 = ty;
+        while (Same(x0 - 1, ty)) x0--;
+        while (Same(x1 + 1, ty)) x1++;
+        bool Whole(int az)
+        {
+            for (int ax = x0; ax <= x1; ax++)
+                if (!Same(ax, az)) return false;
+            return true;
+        }
+        while (Whole(z0 - 1)) z0--;
+        while (Whole(z1 + 1)) z1++;
+        return new DeckCut(x0, x1 + 1, z0, z1 + 1, top - Boards, feet);
     }
 
     /// <summary>How far under a deck's top whoever walks beneath it is cut off: inside the boards, so no sliver shows over them.</summary>

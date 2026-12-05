@@ -778,6 +778,8 @@ internal static partial class BuildingModels
         var side = kit.Face($"chimney.{height}", 12, height, c => BuildingArt.PaintChimney(c, top: false));
         var top = kit.Face("chimney.top", 12, 12, c => BuildingArt.PaintChimney(c, top: true));
         kit.Box(x, x + 12, z, z + 12, wallTop, wallTop + height, top, side, side, side, allSides ? side : null);
+        // Its top's middle, for whoever lets smoke rise from it (the open world's)
+        kit.Mark(x + 6, wallTop + height, z + 6);
     }
 
     /// <summary>

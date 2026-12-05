@@ -56,6 +56,9 @@ public sealed partial class BattleCore
             if (!breaks && FlowerVeiled(target, announceFailure)) return false;
             // A Clear Amulet keeps it off (plan 06 · R28a)
             if (ClearAmuletKeeps(target, announceFailure)) return false;
+            // By the later rules Inner Focus, Oblivious, Own Tempo and Scrappy keep an Intimidate off (after the amulet,
+            // whose onTryBoost Showdown runs first)
+            if (KeepsIntimidateOff(target, source!, stat, how, breaks, announceFailure)) return false;
         }
         // A berry eaten with Ripen raises twice as much (plan 06 · R27b)
         if (source == target && amount > 0) amount = Ripened(target, amount);

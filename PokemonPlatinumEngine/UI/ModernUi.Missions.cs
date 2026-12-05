@@ -32,7 +32,7 @@ internal static partial class ModernUi
     public static float Pennants(float x, float centerY, int amount, float size, Color ink)
     {
         Pennant(x, centerY - size * 0.5f, size);
-        string text = amount.ToString("N0");
+        string text = Text.Grouped(amount);
         UiFonts.DrawCentered(text, x + size * 0.95f, centerY, size, ink, UiWeight.Black);
         return size * 0.95f + UiFonts.Measure(text, size, UiWeight.Black);
     }

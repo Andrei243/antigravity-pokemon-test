@@ -1,5 +1,6 @@
 using System;
 using System.Buffers.Binary;
+using System.Collections.Concurrent;
 using System.IO;
 using System.IO.Compression;
 using System.Numerics;
@@ -43,6 +44,23 @@ internal static class SdfCache
     /// </summary>
     public static IReadOnlyList<string> ShippedFolders { get; set; } = Array.Empty<string>();
 
+    /// <summary>
+    /// Whether a write lets go of the older files of its model: <see cref="CacheFolders.Prunes"/> (never in a folder
+    /// several trees share), unless a test says otherwise.
+    /// </summary>
+    internal static bool Prunes { get; set; } = CacheFolders.Prunes;
+
+    // The files this run has read or written, by name. A write lets go of the older files of its model's name, and two
+    // files of one name can both be in use: a female look is sculpted under her species' name with other shapes, so
+    // under another key, and a model with a lot of surface is meshed at two cell sizes (PokemonModels.Finish). Taken
+    // for one another's older versions, each write deleted the other's file and every build of either meshed again.
+    private static readonly ConcurrentDictionary<string, bool> used = new(StringComparer.OrdinalIgnoreCase);
+
+    private static int meshed;
+
+    /// <summary>How many models this run has had to mesh, having found no file of theirs: what a test or a tool counts.</summary>
+    internal static int MeshedCount => Volatile.Read(ref meshed);
+
     public static SdfMesh Get(SdfModel model, float cell, float iso = 0f)
     {
         string key = Key(model, cell, iso);
@@ -54,9 +72,10 @@ internal static class SdfCache
             try
             {
                 var kept = Read(path, out bool packed);
+                used[file] = true;
                 // A mesh kept as it was first written is packed as it is read, unless another tree shares the folder
                 // (one at an older commit couldn't read it, and would mesh the model again)
-                if (!packed && CacheFolders.Prunes)
+                if (!packed && Prunes)
                     CacheFolders.Write(path, stream => Write(stream, kept), () => Array.Empty<string>(), prune: false);
                 return kept;
             }
@@ -76,17 +95,29 @@ internal static class SdfCache
             }
 
         var mesh = SdfMesher.Mesh(model, cell, iso);
-        // Older versions of the same model are of no more use, unless another tree shares the folder
+        Interlocked.Increment(ref meshed);
+        // Older versions of the same model are of no more use, unless another tree shares the folder: the files of its
+        // name that this run has had no use for (one it has read or written is another look of the name, or the same
+        // look at another cell size, and stays)
         if (Enabled)
+        {
+            used[file] = true;
             CacheFolders.Write(path, stream => Write(stream, mesh),
-                () => Array.FindAll(Directory.GetFiles(Folder, $"{name}-*.mesh"), old => iso != 0f || !old.Contains("-shell-")),
-                CacheFolders.Prunes);
+                () => Array.FindAll(Directory.GetFiles(Folder, $"{name}-*.mesh"),
+                    old => (iso != 0f || !old.Contains("-shell-")) && !used.ContainsKey(Path.GetFileName(old))),
+                Prunes);
+        }
         return mesh;
     }
 
+    /// <summary>
+    /// A model's key at a cell size: a hash of everything that shapes its mesh. Its numbers are written the same way
+    /// whatever the computer's regional format: a key made with a comma for the decimal mark found none of the meshes
+    /// a release ships (keyed where they were built), and the first start meshed every one of them again.
+    /// </summary>
     public static string Key(SdfModel model, float cell, float iso = 0f)
     {
-        var text = $"{Version}|{cell:R}|{iso:R}|{model.Describe()}";
+        var text = FormattableString.Invariant($"{Version}|{cell:R}|{iso:R}|") + model.Describe();
         var hash = SHA256.HashData(Encoding.UTF8.GetBytes(text));
         return Convert.ToHexString(hash, 0, 8).ToLowerInvariant();
     }

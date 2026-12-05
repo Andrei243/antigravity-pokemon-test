@@ -245,6 +245,54 @@ public sealed class Ruleset
     public bool LaterMoveReach { get; private init; }
 
     /// <summary>
+    /// Whether Synchronize hands bad poison back as bad poison (Generation 5 on; Pokémon Showdown's <c>synchronize</c>,
+    /// which passes the status it was given). In Platinum a badly poisoned holder gives plain poison back
+    /// (<c>BattleSystem_SynchronizeStatus</c> runs <c>subscript_poison</c> for any poison; Showdown's generation 4
+    /// mod says the same: tox becomes psn). The holder itself stays badly poisoned either way.
+    /// </summary>
+    public bool SynchronizeKeepsBadPoison { get; private init; }
+
+    // ---- Platinum's own numbers where every later game has another (the bug hunt of 2026-12-05, section 3; the
+    // user's ruling of that day; each read from Pokémon Showdown at the importer's pinned commit)
+
+    /// <summary>
+    /// Low Kick's and Grass Knot's bands of weight begin at 10, 25, 50, 100 and 200 kg (Showdown's <c>lowkick</c>:
+    /// 40 from 10.0 kg, 60 from 25.0, 80 from 50.0, 100 from 100.0, 120 from 200.0). Platinum's end there
+    /// (<c>sWeightToPower</c>, read with <c>&gt;=</c> the weight in <c>battle_script.c</c> and in the trainer AI
+    /// alike: 20 up to 10.0 kg, 40 up to 25.0 and so on), so a target of exactly 100 kg is hit with 80 in Platinum
+    /// and with 100 everywhere else.
+    /// </summary>
+    public bool WeightBandsFromTheirMark { get; private init; }
+
+    /// <summary>
+    /// A Figy, Wiki, Mago, Aguav or Iapapa Berry is eaten at a quarter of its holder's HP (half with Gluttony) and
+    /// gives back a third of its HP before any Dynamax (Generation 8 on; Showdown's <c>figyberry</c>:
+    /// <c>hp &lt;= maxhp / 4</c>, <c>heal(baseMaxhp / 3)</c>). In Platinum it is eaten at half for the item's own
+    /// parameter, an eighth (<c>HpRestoreSpicy</c> and its four fellows). The flavour a nature dislikes confuses
+    /// either way.
+    /// </summary>
+    public bool FlavorBerriesInAPinch { get; private init; }
+
+    /// <summary>
+    /// Inner Focus, Oblivious, Own Tempo and Scrappy keep an Intimidate off their holder's Attack (Generation 8 on;
+    /// Showdown's <c>onTryBoost</c> of each, which takes the Attack out of an Intimidate's change). In Platinum none
+    /// of the four has a say in it.
+    /// </summary>
+    public bool IntimidateKeptOff { get; private init; }
+
+    /// <summary>
+    /// Effect Spore draws once out of a hundred: sleep on 0 to 10, paralysis on 11 to 20, poison on 21 to 29
+    /// (Generation 5 on), and does nothing to whoever powder can't reach: a Grass type, a holder of Overcoat or of
+    /// Safety Goggles (Generation 6 on; Showdown's <c>effectspore</c>: <c>runStatusImmunity('powder')</c>, then
+    /// <c>random(100)</c> against 11, 21 and 30). Platinum draws for its three times in ten and then for one of the
+    /// three alike.
+    /// </summary>
+    public bool EffectSporeOutOfAHundred { get; private init; }
+
+    /// <summary>How many times in a hundred Shed Skin cures its holder at a turn's end: 30 in Platinum, 33 from Generation 5 (Showdown's <c>shedskin</c>: <c>randomChance(33, 100)</c>).</summary>
+    public int ShedSkinChance { get; private init; } = 30;
+
+    /// <summary>
     /// The damage formula of Generation 5 on (plan 06 · R19c; Pokémon Showdown's <c>getDamage</c> and <c>modifyDamage</c>):
     /// the bonuses to the power, the stats and the damage chained in 4096ths and rounded half down, the weather and a
     /// spread hit after the + 2, a burn after the roll, the same-type bonus and the type chart, and the screens, a Life
@@ -468,6 +516,12 @@ public sealed class Ruleset
         ModernBreeding = true,
         SnowInPlaceOfHail = true,
         LaterMoveReach = true,
+        SynchronizeKeepsBadPoison = true,
+        WeightBandsFromTheirMark = true,
+        FlavorBerriesInAPinch = true,
+        IntimidateKeptOff = true,
+        EffectSporeOutOfAHundred = true,
+        ShedSkinChance = 33,
         ModernDamageFormula = true,
         MegaEvolution = true,
         ZMoves = true,

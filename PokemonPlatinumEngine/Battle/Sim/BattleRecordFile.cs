@@ -166,6 +166,13 @@ public sealed class BattleRecordFile
     /// <summary>Every answer given from outside, a list to each time the rules asked (<see cref="BattleRecord.Answers"/>).</summary>
     public List<List<RecordedChoice>> Answers { get; set; } = new();
 
+    /// <summary>
+    /// The moves taken in place of others while it was fought (<see cref="BattleRecord.Learned"/>): left out of a battle
+    /// in which none was, and of a file from before they were kept, whose replaced moves play back as never replaced.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public List<RecordedLearning>? Learned { get; set; }
+
     /// <summary>How it ended, and after how many turns: what a list of recorded battles shows (plan 08 · P11).</summary>
     public BattleResult Result { get; set; }
     public int Turns { get; set; }
@@ -276,6 +283,7 @@ public sealed class BattleRecordFile
         var file = (BattleRecordFile)MemberwiseClone();
         file.Seed = record.Seed;
         file.Answers = record.Answers.Select(turn => turn.Select(RecordedChoice.Of).ToList()).ToList();
+        file.Learned = record.Learned?.Select(l => new RecordedLearning { Wanted = l.Wanted, Slot = l.Slot }).ToList();
         file.Result = core.Result;
         file.Turns = core.Turn;
         file.Day = day.Date;
@@ -285,7 +293,8 @@ public sealed class BattleRecordFile
     /// <summary>The record the rules replay: the seed and the answers, with the two flags a record keeps.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public BattleRecord Record => new(Seed, Answers.Select(turn => (IReadOnlyList<BattleChoice>)turn.Select(c => c.ToChoice()).ToList()).ToList(),
-        Conditions.Inverse, OffersSwitch, Difficulty, RunLevelCap, CrossedExp: CrossedExp, NoLaterMechanics: NoLaterMechanics, FriendPartner: FriendPartner == true, InTheAir: Conditions.InTheAir, Reclaimer: Reclaimer, Styles: Conditions.Styles);
+        Conditions.Inverse, OffersSwitch, Difficulty, RunLevelCap, CrossedExp: CrossedExp, NoLaterMechanics: NoLaterMechanics, FriendPartner: FriendPartner == true, InTheAir: Conditions.InTheAir, Reclaimer: Reclaimer, Styles: Conditions.Styles,
+        Learned: Learned?.Select(l => new LearnedMove(l.Wanted, l.Slot)).ToList());
 
     /// <summary>Whom the battle was against: the first trainer's class and name, or the first wild Pokémon's species.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
@@ -631,6 +640,13 @@ public sealed class RecordedConditions
 }
 
 /// <summary>An answer of a recorded battle (<see cref="BattleChoice"/>, as plain data).</summary>
+/// <summary>A move taken in place of another, as a recorded battle's file keeps it (<see cref="LearnedMove"/>).</summary>
+public sealed class RecordedLearning
+{
+    public int Wanted { get; set; }
+    public int Slot { get; set; }
+}
+
 public sealed class RecordedChoice
 {
     public BattleSide Side { get; set; }

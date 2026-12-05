@@ -32,6 +32,9 @@ public sealed class TrainerApproach
     {
         Trainer = trainer;
         this.turnPlayer = turnPlayer;
+        // One who watches every way turns to whoever they saw before they come up (the original hands the approach
+        // the direction the look succeeded in)
+        if (trainer.WatchesAllWays && Toward(trainer, player.GridX, player.GridY) is { } seenAt) trainer.Facing = seenAt;
         (dx, dy) = Step(trainer.Facing);
         stepsLeft = Math.Abs(player.GridX - trainer.GridX) + Math.Abs(player.GridY - trainer.GridY) - 1;
 
@@ -57,21 +60,63 @@ public sealed class TrainerApproach
     /// on another of a Gym's floors doesn't see them (the Canalave Gym's, one over another), nor past what the puzzle
     /// closes on their own.
     /// </summary>
+    /// <remarks>
+    /// The original asks the trainer's own collision of every tile on the way (<c>trainer_encounter.c</c>,
+    /// <c>IsPathInterrupted</c>), so what stops a look is what would stop that trainer: land for a swimmer, as water
+    /// for someone on foot. A trainer in the water therefore sees along it, to a player on the water: asked whether
+    /// each tile could be walked, a swimmer saw the tile beside them and nothing beyond (thirty-three of Sinnoh's
+    /// have a sight of up to six). And one who watches every way (<see cref="NPC.WatchesAllWays"/>) is asked north,
+    /// south, west and east, in the original's order.
+    /// </remarks>
     public static bool CanSee(Map map, NPC npc, int x, int y, float? height = null)
     {
-        var (sx, sy) = Step(npc.Facing);
         int range = npc.TrainerData?.SightRange ?? 0;
         float level = npc.Level ?? map.HeightAt(npc.GridX, npc.GridY);
         if (height is { } h && map.Puzzle?.Apart(level, h) == true) return false;
+        if (!npc.WatchesAllWays) return SeesAlong(map, npc, npc.Facing, range, level, x, y);
+        foreach (var way in EveryWay)
+            if (SeesAlong(map, npc, way, range, level, x, y)) return true;
+        return false;
+    }
+
+    // The original's order of directions: north, south, west, east
+    private static readonly Direction[] EveryWay = { Direction.Up, Direction.Down, Direction.Left, Direction.Right };
+
+    private static bool SeesAlong(Map map, NPC npc, Direction way, int range, float level, int x, int y)
+    {
+        var (sx, sy) = Step(way);
+        bool swims = Swims(map, npc);
         for (int d = 1; d <= range; d++)
         {
             int tx = npc.GridX + sx * d, ty = npc.GridY + sy * d;
             if (map.Puzzle?.BlocksSight(tx, ty, level) == true) return false;
+            if (swims)
+            {
+                // Along the water and no further: every tile to the player's, and the player's own, is open water
+                if (!OpenWater(map, tx, ty)) return false;
+                if (tx == x && ty == y) return true;
+                if (map.NPCs.At(tx, ty) != null) return false;
+                continue;
+            }
             if (tx == x && ty == y) return true;
             if (!map.IsWalkable(tx, ty)) return false;
         }
         return false;
     }
+
+    /// <summary>Whether a trainer waits in the water: on a tile that is surfed, with no deck to stand on over it.</summary>
+    public static bool Swims(Map map, NPC npc) => npc.Level == null && OpenWater(map, npc.GridX, npc.GridY);
+
+    private static bool OpenWater(Map map, int x, int y) =>
+        map.InBounds(x, y) && !map.IsSolid(x, y) && TileBehaviors.IsSurfable(map.BehaviourAt(x, y)) && map.DeckAt(x, y) == null;
+
+    /// <summary>The way from someone to a tile on their own row or column; null for a tile on neither, or their own.</summary>
+    private static Direction? Toward(NPC from, int x, int y) =>
+        x == from.GridX && y < from.GridY ? Direction.Up
+        : x == from.GridX && y > from.GridY ? Direction.Down
+        : y == from.GridY && x < from.GridX ? Direction.Left
+        : y == from.GridY && x > from.GridX ? Direction.Right
+        : null;
 
     public void Update(float dt, Player player)
     {

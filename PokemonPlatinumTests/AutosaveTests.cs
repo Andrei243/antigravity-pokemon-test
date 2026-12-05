@@ -317,6 +317,108 @@ public class AutosaveTests
     }
 
     [Fact]
+    public void TheCloseButtonOffersSaveAndQuitInTheFieldAndNowhereElse()
+    {
+        InAFolder(folder =>
+        {
+            // The question is asked of the state it comes up over: read once the state was the question's own, "in
+            // the field" was never true and SAVE AND QUIT never offered (found 2026-12-05)
+            var engine = NewGame(autosave: false);
+            var game = engine.Drive;
+            game.RequestClose();
+            Assert.Equal(GameState.WindowClosing, game.State);
+            Assert.True(game.ClosePrompt.CanSave);
+            Assert.Contains(CloseChoice.SaveAndQuit, game.ClosePrompt.Answers);
+            game.AnswerClose(CloseChoice.KeepPlaying);
+            Assert.Equal(GameState.Overworld, game.State);
+
+            // Not in a battle, where the game can't be saved
+            game.StartWildBattle(new WildEncounterEntry { SpeciesName = "Bidoof", MinLevel = 3, MaxLevel = 3, Weight = 100 });
+            Until(engine, () => game.State == GameState.Battle, "the battle");
+            game.RequestClose();
+            Assert.DoesNotContain(CloseChoice.SaveAndQuit, game.ClosePrompt.Answers);
+            game.AnswerClose(CloseChoice.KeepPlaying);
+            game.State = GameState.Overworld;
+
+            // Answered SAVE AND QUIT in the field, the slot's save is written and the game ends
+            Assert.False(File.Exists(SavePaths.Current.Slot(game.SaveSlot)));
+            game.RequestClose();
+            game.AnswerClose(CloseChoice.SaveAndQuit);
+            Assert.True(engine.QuitRequested);
+            Assert.Equal(SaveLoad.Ok, SaveSlots.Read(SavePaths.Current, game.SaveSlot).Outcome);
+        });
+    }
+
+    [Fact]
+    public void HomeOnTheTitleTakesTheSlotsAutosaveAndTheTitlesOfferOfItAway()
+    {
+        InAFolder(folder =>
+        {
+            // A game saved by hand with two Pokémon, then played on and autosaved, and the process gone
+            var engine = NewGame();
+            var game = engine.Drive;
+            game.Party.Add(new Pokemon(PokemonDatabase.Get("Starly")!, 12));
+            Assert.True(game.Save());
+            int slot = game.SaveSlot;
+            for (int f = 0; f < 300; f++) Run(engine, ActionFrame.None);
+            engine.AutosaveSoon(AutosaveMoment.Heal);
+            for (int f = 0; f < 10; f++) Run(engine, ActionFrame.None);
+
+            // The next start offers the autosave beside the save
+            var again = Headless(autosave: false);
+            var title = again.Drive.Title;
+            Assert.NotNull(Assert.Single(title.Cards).Autosave);
+            var starly = SaveSlots.Read(SavePaths.Current, slot).Save!.Party.Single(p => p.SpeciesName == "Starly");
+            Assert.NotNull(starly.Id);
+
+            // HOME on the title: the Starly goes into the Home box, out of the slot's save
+            Assert.Equal(HomeRefusal.None, again.CarryOutHome(new HomeRequest(HomeRequestKind.Deposit, slot, starly.Id!.Value)));
+
+            // The autosave was the slot's game with the Starly still in it: its file is gone, and so is the title's
+            // offer of it, on the card and in what a Continue answered "the autosave" would take up
+            Assert.False(AutosaveFile.Exists(SavePaths.Current));
+            Assert.Null(Assert.Single(title.Cards).Autosave);
+            Assert.DoesNotContain(Assert.Single(title.Cards).Save!.Party, p => p.SpeciesName == "Starly");
+            again.ContinueGame(slot, fromAutosave: true);
+            Until(again, () => again.Drive.State == GameState.Overworld, "the continued game");
+            Assert.DoesNotContain(again.Drive.Party.Members, p => p.Species.Name == "Starly");
+        });
+    }
+
+    [Fact]
+    public void TheTitlesCardsRenewedKeepTheCursorAndDropAQuestionAboutAnAutosaveThatIsGone()
+    {
+        var saved = new SaveData { PlayerName = "Lucas", PlayTimeSeconds = 100 };
+        var later = new SaveData { PlayerName = "Lucas", PlayTimeSeconds = 200 };
+        var title = TitleScreen.WithSlots(new[] { new TitleSlot(1, saved, later), new TitleSlot(2, new SaveData { PlayerName = "Dawn" }) });
+        title.PressConfirm();
+        title.PressConfirm();
+        Assert.Equal(TitlePhase.Menu, title.Phase);
+        title.PressConfirm();
+        Assert.Equal(TitlePhase.ChooseAutosave, title.Phase);
+
+        // The slot's file was written by something on the title and its autosave went with it
+        var written = new SaveData { PlayerName = "Lucas", PlayTimeSeconds = 100 };
+        title.Renew(new[] { new TitleSlot(1, written), new TitleSlot(2, new SaveData { PlayerName = "Dawn" }) });
+        Assert.Equal(TitlePhase.Menu, title.Phase);
+        Assert.Equal(0, title.SelectedIndex);
+        Assert.Same(written, title.Cards[0].Save);
+        Assert.Null(title.Cards[0].Autosave);
+        // Continue now takes the save up with no question
+        title.PressConfirm();
+        Assert.Equal(TitlePhase.Leaving, title.Phase);
+        Assert.False(title.UseAutosave);
+
+        // A row keeps the cursor by what it is: on HOME before, on HOME after
+        var other = TitleScreen.WithSlots(new[] { new TitleSlot(1, saved, later) });
+        other.PressConfirm();
+        other.PressConfirm();
+        while (other.Entries[other.SelectedIndex] != TitleChoice.Home) other.Move(1);
+        other.Renew(new[] { new TitleSlot(1, written) });
+        Assert.Equal(TitleChoice.Home, other.Entries[other.SelectedIndex]);
+    }
+
+    [Fact]
     public void AnAutosaveOfAnotherGameOrOneThatCantBeReadIsNoOffer()
     {
         InAFolder(folder =>

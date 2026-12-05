@@ -53,6 +53,9 @@ internal sealed class OpenRenderer
     private readonly OpenRings rings = new();
     private readonly List<WeatherPiece> pieces = new();
     private readonly List<WeatherPiece> beamPieces = new();
+    private readonly List<WeatherPiece> lifeLit = new();
+    private readonly List<WeatherPiece> lifeDots = new();
+    private readonly List<WeatherPiece> lifeGlow = new();
     private readonly List<WeatherPiece> beamSolids = new();
     private readonly OpenFoliage foliage = new();
     private readonly OpenBuildingKit buildings = new();
@@ -89,6 +92,12 @@ internal sealed class OpenRenderer
     public int WaterTriangles { get; private set; }
     public int[] ShadowTriangles { get; } = new int[OpenCascades.Count];
     public int WeatherPieces { get; private set; }
+
+    /// <summary>How many pieces of the air's life the last frame drew (style guide, "Life in the air").</summary>
+    public int LifePieces { get; private set; }
+
+    /// <summary>How many chimneys the map's buildings have: where its smoke rises from.</summary>
+    public int Chimneys => buildings.Chimneys.Count;
 
     /// <summary>How many ribbons the last frame drew of the dens' beams (plan 33 · GL3), for a tool to print.</summary>
     public int BeamPieces { get; private set; }
@@ -257,6 +266,7 @@ internal sealed class OpenRenderer
         buildings.DrawLights(rig);
         figureDraw.DrawBubbles(camera, Paper(rig), scene.Time);
         DrawBeams(scene);
+        DrawLife(scene, rig);
         DrawWeather(scene, rig);
         // The rules as layers over everything (plan 32 · OW10), only where a tool has turned some on
         DrawLayers(scene, camera);
@@ -382,12 +392,14 @@ internal sealed class OpenRenderer
             var right = Vector3.Normalize(Vector3.Cross(forward, camera.Up));
             var up = Vector3.Cross(right, forward);
             float back = (float)(clipFar - clipNear) - radius;
+            run.Clear();
             foreach (var chunk in stream.Ready)
             {
                 if (!InLightBox(chunk.Min, chunk.Max, camera.Target, right, up, forward, radius, back)) continue;
-                Raylib.DrawMesh(chunk.Surface, depth, Matrix4x4.Identity);
+                run.Add(chunk.Surface);
                 ShadowTriangles[i] += chunk.SurfaceTriangles;
             }
+            MeshRuns.Draw(run, depth);
             // The buildings and the near trees cast into every map (plan 32 · OW9), the people and Pokémon into the first two, as the player
             ShadowTriangles[i] += buildings.DrawDepth();
             var lightCentre = camera.Target;
@@ -477,8 +489,10 @@ internal sealed class OpenRenderer
         shaders.SetMirrorClip(true, plane - 0.02f);
         // Seen from under the plane, what faces it is the side its reflection shows
         Rlgl.EnableBackfaceCulling();
+        run.Clear();
         foreach (var chunk in stream.Ready)
-            if (view.Sees(chunk.Min, chunk.Max) && chunk.Max.Y > plane) Raylib.DrawMesh(chunk.Surface, terrain, Matrix4x4.Identity);
+            if (view.Sees(chunk.Min, chunk.Max) && chunk.Max.Y > plane) run.Add(chunk.Surface);
+        MeshRuns.Draw(run, terrain);
         // What stands over the water is mirrored too (plan 32 · OW9): the buildings, the near trees and the live figures
         buildings.Draw();
         foliage.Draw();
@@ -501,6 +515,10 @@ internal sealed class OpenRenderer
 
     // ------------------------------------------------------------------ the land, the plain and the water
 
+    // The land's pieces of a pass, gathered in their order and drawn as one run (MeshRuns): they share a material and
+    // stand where they were made, and a region's land in view is hundreds of them
+    private readonly List<Mesh> run = new();
+
     private void DrawLand(OpenView view, OpenScene scene)
     {
         Array.Clear(ChunksAt);
@@ -508,25 +526,29 @@ internal sealed class OpenRenderer
         ChunksDrawn = 0;
         TerrainTriangles = 0;
         Rlgl.EnableBackfaceCulling();
+        run.Clear();
         foreach (var chunk in stream.Ready)
         {
             if (chunk.Level < ChunksAt.Length) ChunksAt[chunk.Level]++;
             if (!view.Sees(chunk.Min, chunk.Max)) continue;
-            Raylib.DrawMesh(chunk.Surface, terrain, Matrix4x4.Identity);
+            run.Add(chunk.Surface);
             FrameProfiler.Count(chunk.SurfaceTriangles);
             TerrainTriangles += chunk.SurfaceTriangles;
             ChunksDrawn++;
         }
-        if (horizonLoaded) { Raylib.DrawMesh(horizon, terrain, Matrix4x4.Identity); FrameProfiler.Count(horizon.TriangleCount); }
+        if (horizonLoaded) { run.Add(horizon); FrameProfiler.Count(horizon.TriangleCount); }
+        MeshRuns.Draw(run, terrain);
         if (!DrawSkirts) return;
         // The skirts hang under the borders: drawn from either side, cast nothing
         Rlgl.DisableBackfaceCulling();
+        run.Clear();
         foreach (var chunk in stream.Ready)
             if (chunk.Skirts is { } skirts && view.Sees(chunk.Min - new Vector3(0, 1, 0), chunk.Max))
             {
-                Raylib.DrawMesh(skirts, terrain, Matrix4x4.Identity);
+                run.Add(skirts);
                 FrameProfiler.Count(skirts.TriangleCount);
             }
+        MeshRuns.Draw(run, terrain);
         Rlgl.EnableBackfaceCulling();
     }
 
@@ -535,19 +557,21 @@ internal sealed class OpenRenderer
         WaterTriangles = 0;
         var mirror = Mirrored ? context.Mirror.Texture : atlas;
         Raylib.SetMaterialTexture(ref water, MaterialMapIndex.Metalness, mirror);
+        run.Clear();
         foreach (var chunk in stream.Ready)
         {
             if (chunk.Water is not { } mesh || !view.Sees(chunk.Min, chunk.Max)) continue;
-            Raylib.DrawMesh(mesh, water, Matrix4x4.Identity);
+            run.Add(mesh);
             FrameProfiler.Count(chunk.WaterTriangles);
             WaterTriangles += chunk.WaterTriangles;
         }
         if (horizonSeaLoaded)
         {
-            Raylib.DrawMesh(horizonSea, water, Matrix4x4.Identity);
+            run.Add(horizonSea);
             FrameProfiler.Count(HorizonSeaTriangles);
             WaterTriangles += HorizonSeaTriangles;
         }
+        MeshRuns.Draw(run, water);
     }
 
     private void UnloadHorizonSea()
@@ -633,6 +657,119 @@ internal sealed class OpenRenderer
         return height;
     }
 
+    // The water's surface over a metre's column of the map, kept as the shelter's heights are (the air's life asks it
+    // of the same few spots every frame)
+    private readonly Dictionary<(int, int), float?> waterOver = new();
+    private OpenMap? waterMap;
+
+    private float? WaterOver(OpenMap map, float x, float z)
+    {
+        if (!ReferenceEquals(waterMap, map)) { waterOver.Clear(); grassAt.Clear(); waterMap = map; }
+        var key = ((int)MathF.Floor(x), (int)MathF.Floor(z));
+        if (waterOver.TryGetValue(key, out float? level)) return level;
+        level = map.Ground.WaterAt(key.Item1 + 0.5, key.Item2 + 0.5) is { } w ? (float)w : null;
+        waterOver[key] = level;
+        return level;
+    }
+
+    private readonly Dictionary<(int, int), bool> grassAt = new();
+
+    // Whether the first ground the sky meets over a metre's column is grass (not a road, paving, sand, rock or a roof)
+    private bool GrassAt(OpenMap map, float x, float z)
+    {
+        if (!ReferenceEquals(waterMap, map)) { waterOver.Clear(); grassAt.Clear(); waterMap = map; }
+        var key = ((int)MathF.Floor(x), (int)MathF.Floor(z));
+        if (grassAt.TryGetValue(key, out bool grass)) return grass;
+        float top = ShelterAt(map, x, z);
+        grass = top > float.MinValue / 2f
+            && map.Ground.CoverUnder(key.Item1 + 0.5, key.Item2 + 0.5, top + 0.6, top - 1.0) is OpenCover.Grass or OpenCover.GrassLight or OpenCover.GrassDeep or OpenCover.Highland;
+        grassAt[key] = grass;
+        return grass;
+    }
+
+    /// <summary>
+    /// What lives in the air (style guide, "Open world", "Life in the air"; <see cref="OpenLife"/>): butterflies,
+    /// birds and seeds lit by the scene as the weather's pieces are, the fireflies' light added to it. In the scene's
+    /// pass alone (never the mirror's), over the first ground the sky meets.
+    /// </summary>
+    private void DrawLife(OpenScene scene, LightRig rig)
+    {
+        var look = scene.Target - scene.Eye;
+        var air = new OpenAir(scene.Eye, scene.Time, scene.Hour, scene.Weather, scene.CaveShare,
+            OpenSeasonLook.For(scene.Season).Flowers, scene.Season == Core.Season.Winter,
+            look.LengthSquared() > 1e-6f ? Vector3.Normalize(look) : default);
+        OpenLife.Pieces(air, (x, z) => ShelterAt(scene.Map, x, z), (x, z) => WaterOver(scene.Map, x, z), lifeLit, lifeDots, lifeGlow, buildings.Chimneys,
+            (x, z) => GrassAt(scene.Map, x, z));
+        LifePieces = lifeLit.Count + lifeDots.Count + lifeGlow.Count;
+        if (LifePieces == 0) return;
+        var lightLevel = rig.Light.SkyAmbient * 0.8f + rig.Light.SunColor * MathF.Max(0f, rig.Light.SunDirection.Y) * 0.9f;
+        float lit = Math.Clamp((lightLevel.X + lightLevel.Y + lightLevel.Z) / 3f * 1.35f, 0.25f, 1.1f);
+        DrawBeamRibbons(scene, lifeLit, BlendMode.Alpha, lit);
+        DrawDots(scene, lifeDots, BlendMode.Alpha, lit);
+        DrawDots(scene, lifeGlow, BlendMode.Additive, 1f);
+    }
+
+    /// <summary>
+    /// Round dots, each whole at its middle and fading to nothing at its rim: a piece's middle is the dot's, its width
+    /// the dot's size across. Added to the picture they are lights (a firefly and its halo); blended over it they are
+    /// soft things lit by the scene (a seed on the wind). A fan of triangles facing the camera with the colour at its
+    /// hub and nothing at its rim, so no texture is asked for: six triangles for a dot under 0.3 m across, eight for a
+    /// larger one (each corner is a call of its own, and a town's air is hundreds of dots).
+    /// </summary>
+    private static void DrawDots(OpenScene scene, List<WeatherPiece> pieces, BlendMode blend, float lit)
+    {
+        if (pieces.Count == 0) return;
+        bool added = blend == BlendMode.Additive;
+        Rlgl.DrawRenderBatchActive();
+        Raylib.BeginBlendMode(blend);
+        Rlgl.DisableDepthMask();
+        Rlgl.DisableBackfaceCulling();
+        Rlgl.SetTexture(Rlgl.GetTextureIdDefault());
+        Rlgl.Begin(DrawMode.Triangles);
+        foreach (var piece in pieces)
+        {
+            var middle = (piece.Head + piece.Tail) * 0.5f;
+            var toEye = scene.Eye - middle;
+            if (toEye.LengthSquared() < 1e-8f) continue;
+            toEye = Vector3.Normalize(toEye);
+            var right = Vector3.Cross(Vector3.UnitY, toEye);
+            right = right.LengthSquared() < 1e-8f ? Vector3.UnitX : Vector3.Normalize(right);
+            var up = Vector3.Cross(toEye, right);
+            float radius = piece.Width * 0.5f, a = piece.Colour.A / 255f;
+            // Added, the alpha scales the colour and the rim is black; blended, the colour is the scene's light on it and the rim clear
+            float scale = added ? a : lit;
+            byte r = (byte)Math.Min(255f, piece.Colour.R * scale), g = (byte)Math.Min(255f, piece.Colour.G * scale), b = (byte)Math.Min(255f, piece.Colour.B * scale);
+            byte hub = added ? (byte)255 : piece.Colour.A;
+            var ring = piece.Width < 0.3f ? SmallDot : LargeDot;
+            var p0 = middle + (right * ring[0].X + up * ring[0].Y) * radius;
+            for (int s = 1; s < ring.Length; s++)
+            {
+                var p1 = middle + (right * ring[s].X + up * ring[s].Y) * radius;
+                Rlgl.Color4ub(r, g, b, hub);
+                Rlgl.Vertex3f(middle.X, middle.Y, middle.Z);
+                if (added) Rlgl.Color4ub(0, 0, 0, 255); else Rlgl.Color4ub(r, g, b, 0);
+                Rlgl.Vertex3f(p0.X, p0.Y, p0.Z);
+                Rlgl.Vertex3f(p1.X, p1.Y, p1.Z);
+                p0 = p1;
+            }
+        }
+        Rlgl.End();
+        Rlgl.DrawRenderBatchActive();
+        Rlgl.EnableDepthMask();
+        Rlgl.EnableBackfaceCulling();
+        Raylib.EndBlendMode();
+    }
+
+    // A dot's rim: the corners of its fan round the unit circle, the first again at the end
+    private static readonly Vector2[] SmallDot = RingOf(6), LargeDot = RingOf(8);
+
+    private static Vector2[] RingOf(int spokes)
+    {
+        var ring = new Vector2[spokes + 1];
+        for (int s = 0; s <= spokes; s++) ring[s] = new Vector2(MathF.Cos(s * MathF.Tau / spokes), MathF.Sin(s * MathF.Tau / spokes));
+        return ring;
+    }
+
     private void DrawWeather(OpenScene scene, LightRig rig)
     {
         // Nothing falls under what roofs it over (a tunnel seen from its mouth) or inside rock: only over the first ground
@@ -687,7 +824,7 @@ internal sealed class OpenRenderer
         DrawBeamRibbons(scene, beamPieces, BlendMode.Additive);
     }
 
-    private static void DrawBeamRibbons(OpenScene scene, List<WeatherPiece> pieces, BlendMode blend)
+    private static void DrawBeamRibbons(OpenScene scene, List<WeatherPiece> pieces, BlendMode blend, float lit = 1f)
     {
         if (pieces.Count == 0) return;
         Rlgl.DrawRenderBatchActive();
@@ -709,7 +846,8 @@ internal sealed class OpenRenderer
             var c = piece.Colour;
             // Additive: the alpha scales the colour, so a faint halo adds little
             float a = c.A / 255f;
-            if (blend == BlendMode.Alpha) Rlgl.Color4ub(c.R, c.G, c.B, c.A);
+            // (what the scene lights, by its light as it stands: the air's life; a beam's body at its own colour)
+            if (blend == BlendMode.Alpha) Rlgl.Color4ub((byte)Math.Min(255f, c.R * lit), (byte)Math.Min(255f, c.G * lit), (byte)Math.Min(255f, c.B * lit), c.A);
             else Rlgl.Color4ub((byte)(c.R * a), (byte)(c.G * a), (byte)(c.B * a), 255);
             Rlgl.Vertex3f(piece.Head.X - head.X, piece.Head.Y - head.Y, piece.Head.Z - head.Z);
             Rlgl.Vertex3f(piece.Tail.X - tail.X, piece.Tail.Y - tail.Y, piece.Tail.Z - tail.Z);

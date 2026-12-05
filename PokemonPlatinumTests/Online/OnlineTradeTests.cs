@@ -145,6 +145,47 @@ public class OnlineTradeTests
     }
 
     [Fact]
+    public async Task OnePokemonOfferedInTwoRoomsAtOnceIsTradedInOneOfThem()
+    {
+        // One player on two connections (the same token), in a room with each of two others: the same Pokémon is
+        // offered in both before either trade is written, so the look at whose it is as it is offered passes twice.
+        // The second trade to be confirmed is refused: by then the log has given the Pokémon away (found 2026-12-05)
+        await using var server = await OnlineTestServer.StartAsync();
+        string token = OnlineClient.NewToken();
+        await using var first = await server.ConnectAsync("Lucas", token);
+        await using var second = await server.ConnectAsync("Lucas", token);
+        await using var b = await server.ConnectAsync("Dawn");
+        await using var c = await server.ConnectAsync("Barry");
+        Assert.Equal(first.FriendCode, second.FriendCode);
+        await b.JoinAsync((await first.MakeCodeAsync(RoomKind.Trade, Wait)).Code, Wait);
+        await c.JoinAsync((await second.MakeCodeAsync(RoomKind.Trade, Wait)).Code, Wait);
+
+        var x = Tradeable.Make("Bidoof", 14, 161);
+        var y = Tradeable.Make("Shinx", 12, 162);
+        var z = Tradeable.Make("Starly", 9, 163);
+        await first.OfferAsync(x, Wait);
+        await second.OfferAsync(x, Wait);
+        await b.OfferAsync(y, Wait);
+        await c.OfferAsync(z, Wait);
+
+        await first.SendAsync(new TradeConfirm());
+        await b.SendAsync(new TradeConfirm());
+        var receipt = await b.NextAsync<TradeReceipt>(Wait);
+        Assert.Equal(x.Id, receipt.Received.Id);
+
+        await second.SendAsync(new TradeConfirm());
+        await c.SendAsync(new TradeConfirm());
+        Assert.Equal(RefusalCode.Duplicate, (await c.NextAsync<Refused>(Wait)).Code);
+        await c.NextAsync<TradeCancelled>(Wait);
+        Assert.Equal(RefusalCode.Duplicate, (await second.NextAsync<Refused>(Wait)).Code);
+
+        // The log gives the Bidoof to one partner, and the other's Starly never left
+        Assert.Equal(b.FriendCode, server.Hub.Store.OwnerOf(x.Id!.Value));
+        Assert.Null(server.Hub.Store.OwnerOf(z.Id!.Value));
+        Assert.Single(server.Hub.Store.OpenTrades());
+    }
+
+    [Fact]
     public async Task AGameThatCrashedBeforeItsAcknowledgementFinishesTheTradeOnItsNextConnection()
     {
         await using var server = await OnlineTestServer.StartAsync();

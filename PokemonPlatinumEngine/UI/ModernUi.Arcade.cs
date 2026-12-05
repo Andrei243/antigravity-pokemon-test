@@ -90,7 +90,7 @@ internal static partial class ModernUi
         var said = stopped ? Darker(ArcadeColour(ArcadeBoard.CategoryOf(board.Effect)), 0.25f) : Ink;
         UiFonts.DrawCentered(prompt, foot.X + 48, foot.Y + foot.Height / 2f + 4, 38, said, UiWeight.ExtraBold);
 
-        string streak = $"{challenge.Streak:N0}", battle = $"{challenge.Battle + 1} / {BattleArcadeChallenge.BattlesPerRound}";
+        string streak = $"{Text.Grouped(challenge.Streak)}", battle = $"{challenge.Battle + 1} / {BattleArcadeChallenge.BattlesPerRound}";
         float sx = foot.X + foot.Width - 48 - Math.Max(UiFonts.Measure(streak, 44, UiWeight.Black), UiFonts.Measure(Text.Of("records.streak"), 20, UiWeight.Black));
         Label(Text.Of("records.streak"), sx, foot.Y + 24);
         UiFonts.Draw(streak, sx, foot.Y + 50, 44, Ink, UiWeight.Black);

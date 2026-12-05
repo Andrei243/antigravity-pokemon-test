@@ -51,6 +51,36 @@ internal sealed class ContactStatus(int chancePercent, params StatusCondition[] 
     }
 }
 
+/// <summary>
+/// Effect Spore. In Platinum it is a <see cref="ContactStatus"/> like Static: three times in ten, and then poison,
+/// paralysis or sleep alike, two draws that are left exactly as they were. By the later rules
+/// (<see cref="Ruleset.EffectSporeOutOfAHundred"/>; Showdown's <c>effectspore</c>) it does nothing to whoever powder
+/// can't reach (a Grass type, a holder of Overcoat, a wearer of Safety Goggles: <c>runStatusImmunity('powder')</c>),
+/// and one draw of a hundred gives sleep on 0 to 10, paralysis on 11 to 20 and poison on 21 to 29.
+/// </summary>
+internal sealed class EffectSpore : BattleEffect
+{
+    private static readonly ContactStatus Platinums = new(30, StatusCondition.Poison, StatusCondition.Paralyze, StatusCondition.Sleep);
+
+    public override void AfterHit(IBattleContext ctx, Battler self, Battler attacker, Move move, int damage, bool critical)
+    {
+        if (!ctx.Rules.EffectSporeOutOfAHundred)
+        {
+            Platinums.AfterHit(ctx, self, attacker, move, damage, critical);
+            return;
+        }
+        if (!move.Data.MakesContact || !attacker.IsActive || attacker.Pokemon!.Status != StatusCondition.None) return;
+        if (PowderCantReach(ctx, attacker)) return;
+        int roll = ctx.Random.Roll(RollKind.AbilityChance, 100);
+        if (roll >= 30) return;
+        ctx.TryInflictStatus(attacker, roll < 11 ? StatusCondition.Sleep : roll < 21 ? StatusCondition.Paralyze : StatusCondition.Poison, self);
+    }
+
+    /// <summary>Whoever powder can't reach: a Grass type where the rules say so (Generation 6 on), Overcoat in force, Safety Goggles in force.</summary>
+    private static bool PowderCantReach(IBattleContext ctx, Battler b) =>
+        (ctx.Rules.GrassTypesIgnorePowder && b.HasType(PokemonType.Grass)) || b.Ability?.Name == "Overcoat" || BattleEffects.HoldEffectOf(b) == "SafetyGoggles";
+}
+
 /// <summary>Its stats can't be lowered by other Pokémon (all of them, or one).</summary>
 internal sealed class StatGuard(StatType? only = null) : BattleEffect
 {
@@ -413,6 +443,11 @@ internal sealed class SpeedBoost : BattleEffect
 {
     public override void AtEndOfTurn(IBattleContext ctx, Battler self)
     {
+        // Not at the end of the turn its holder was switched in on (BattleSystem_TriggerTurnEndAbility asks
+        // fakeOutTurnNumber != totalTurns + 1; Showdown's speedboost asks pokemon.activeTurns). Whoever led, or came
+        // in for a fallen Pokémon once the turn was over, rises at the end of its first whole turn. Until 2026-12-05 a
+        // Pokémon switched in was a stage faster before it had stood a turn
+        if (self.Volatile.FirstTurn == ctx.Turn + 1) return;
         if (self.Pokemon!.StatStages.GetValueOrDefault(StatType.Speed) < 6) ctx.ChangeStat(self, StatType.Speed, 1, self);
     }
 }
@@ -421,7 +456,8 @@ internal sealed class ShedSkin : BattleEffect
 {
     public override void AtEndOfTurn(IBattleContext ctx, Battler self)
     {
-        if (self.Pokemon!.Status != StatusCondition.None && ctx.Random.Roll(RollKind.AbilityChance, 100) < 30)
+        // 30 times in a hundred in Platinum, 33 from Generation 5 (Ruleset.ShedSkinChance)
+        if (self.Pokemon!.Status != StatusCondition.None && ctx.Random.Roll(RollKind.AbilityChance, 100) < ctx.Rules.ShedSkinChance)
             ctx.CureStatus(self, Text.Of("battle.curedIts", ("pokemon", self.Name), ("item", ctx.AbilityOf(self)), ("condition", BattleText.StatusName(self.Pokemon.Status))));
     }
 }
@@ -443,7 +479,10 @@ internal sealed class Synchronize : BattleEffect
         if (status is StatusCondition.Burn or StatusCondition.Paralyze or StatusCondition.Poison or StatusCondition.Toxic)
         {
             ctx.Announce(Text.Of("battle.sharesItsCondition", ("pokemon", self.Name), ("ability", ctx.AbilityOf(self))));
-            ctx.TryInflictStatus(cause, status == StatusCondition.Toxic ? StatusCondition.Toxic : status, self, announceFailure: true);
+            // Platinum gives plain poison back for bad poison (BattleSystem_SynchronizeStatus: subscript_poison for
+            // MON_CONDITION_ANY_POISON); from Generation 5 the bad poison itself comes back (Ruleset)
+            if (status == StatusCondition.Toxic && !ctx.Rules.SynchronizeKeepsBadPoison) status = StatusCondition.Poison;
+            ctx.TryInflictStatus(cause, status, self, announceFailure: true);
         }
     }
 }

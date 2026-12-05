@@ -123,7 +123,9 @@ public sealed partial class HeadlessScriptHost : IScriptHost
         Pokedex?.RegisterCaught(received);
         Log.Add($"traded {given.Species.Name} for {received.Species.Name}");
     }
-    public int Money { get; set; } = 3000;
+    /// <summary>The money, which stops at the wallet's top as the game's does (<see cref="Wallet.Most"/>).</summary>
+    public int Money { get => money; set => money = Math.Min(Wallet.Most, value); }
+    private int money = 3000;
     public string PlayerName { get; set; } = PlayerIdentity.DefaultName(PlayerLook.Boy);
     public PlayerLook PlayerLook { get; set; }
     public string RivalName { get; set; } = PlayerIdentity.DefaultRivalName;

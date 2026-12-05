@@ -98,6 +98,13 @@ public partial class GameEngine
             ShowNotification(why);
             return true;
         }
+        // With no place for a catch on the team or in the boxes no ball is thrown, and none spent (GameEngine.Room.cs)
+        if (RoomLeft <= 0)
+        {
+            AudioManager.PlaySound("error");
+            ShowNotification(Text.Of("fieldCatch.noRoom"));
+            return true;
+        }
         Throw(ahead.Wild, ahead.Distance, ball);
         return true;
     }
@@ -271,9 +278,9 @@ public partial class GameEngine
         CatchCalculator.AfterTheCatch(caught, ball);
         caught.Met(PlaceName(), GameClock.Today);
         EncounterMarks.Give(caught, new MarkMoment(GameClock.Now, FieldWeatherHere(), false, Charms.Held(flow.Bag, Charms.Mark)));
-        bool toBox = flow.Party.IsFull;
-        if (toBox) flow.Boxes.Store(caught);
-        else flow.Party.Add(caught);
+        // (no ball is thrown with no room for the catch; one caught all the same is held aside, never dropped)
+        var kept = TakeIn(caught);
+        bool toBox = kept == Kept.InABox;
         GiveIds();
         flow.Statistics.Count(Statistics.Encounters);
         flow.Statistics.CountBattle(BattleResult.EnemyCaught, trainer: false, newSpecies);
@@ -283,7 +290,7 @@ public partial class GameEngine
         flow.CatchStreak.Caught(caught.Species.Name);
         AutosaveSoon(AutosaveMoment.Catch);
         LastFieldCatch = caught;
-        ShowNotification(Text.Of(toBox ? "fieldCatch.caughtToBox" : "fieldCatch.caught", ("name", caught.DisplayName)));
+        if (kept != Kept.Aside) ShowNotification(Text.Of(toBox ? "fieldCatch.caughtToBox" : "fieldCatch.caught", ("name", caught.DisplayName)));
     }
 
     /// <summary>A throw is forgotten (a new game, a warp): nothing stays in the air, and the Pokémon aimed at is seen again.</summary>

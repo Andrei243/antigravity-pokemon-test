@@ -161,7 +161,18 @@ public sealed record BattleChoice(Place Who, ChoiceKind Kind)
 /// doesn't say (one written before, or a Vs. Recorder file's, whose setup names the format itself) isn't held to one.
 /// </summary>
 public sealed record BattleRecord(uint Seed, IReadOnlyList<IReadOnlyList<BattleChoice>> Answers, bool Inverse = false, bool OffersSwitch = false, Difficulty Difficulty = Difficulty.Normal, int RunLevelCap = 0,
-    BattleFormat? Format = null, bool CrossedExp = false, bool NoLaterMechanics = false, bool FriendPartner = false, bool InTheAir = false, bool Reclaimer = false, bool Styles = false);
+    BattleFormat? Format = null, bool CrossedExp = false, bool NoLaterMechanics = false, bool FriendPartner = false, bool InTheAir = false, bool Reclaimer = false, bool Styles = false,
+    IReadOnlyList<LearnedMove>? Learned = null);
+
+/// <summary>
+/// A move a Pokémon took in place of one it knew, in the middle of a battle: the answer to "which move should be
+/// forgotten?", which is no <see cref="BattleChoice"/> (the rules ask nothing: the question is the screen's, on a
+/// <see cref="MoveWanted"/> event) and yet changes every later use of that place. A record keeps each by the place of
+/// its <see cref="MoveWanted"/> among the battle's, counted from nought in the log's order, and the place of the move
+/// forgotten; a wanted move that was given up has no entry. Played again, the move is taken where it was taken: after
+/// the answer whose log told of the wanted move, before the next (<see cref="BattleCore.Replay"/>).
+/// </summary>
+public readonly record struct LearnedMove(int Wanted, int Slot);
 
 /// <summary>What the core is waiting for before it can go on.</summary>
 public abstract record BattleRequest;

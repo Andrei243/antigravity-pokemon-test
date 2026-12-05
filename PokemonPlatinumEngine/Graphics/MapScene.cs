@@ -238,7 +238,60 @@ internal sealed class MapScene
 
         /// <summary>Uploads in all: a texture or a mesh each.</summary>
         public int Steps => Own.Sum(o => 1 + o.Meshes.Count) + Shared.Count;
+
+        // What each upload step still to run holds in main memory (its image, its packed mesh, a moving face's frames),
+        // in the steps' order; a step that has run leaves null in its place. Null until <see cref="Uploads"/> makes the steps.
+        internal List<Action?>? Unsent;
+
+        /// <summary>
+        /// Lets go of whatever of the bake never reached the graphics card: a chunk dropped while its uploads were
+        /// still to come (its place's ground changed, the season turned, the map was left behind) would otherwise keep
+        /// its images and packed meshes in main memory for good, since only the upload steps free them. What was
+        /// uploaded is the scene's, freed by <see cref="MapScene.Unload"/>. Safe to call twice.
+        /// </summary>
+        public void Discard()
+        {
+            if (Unsent != null)
+            {
+                foreach (var free in Unsent) free?.Invoke();
+                Unsent.Clear();
+            }
+            else
+            {
+                foreach (var (image, _, meshes) in Own)
+                {
+                    Raylib.UnloadImage(image);
+                    foreach (var (mesh, _) in meshes) FreePacked(mesh);
+                }
+                foreach (var (_, _, mesh, _) in Shared) FreePacked(mesh);
+                foreach (var (_, _, frames, _) in Moving)
+                    foreach (var frame in frames) Raylib.UnloadImage(frame);
+            }
+            Own.Clear();
+            Shared.Clear();
+            Moving.Clear();
+            Settle();
+        }
+
+        private bool settled;
+
+        /// <summary>Nothing of this bake is in main memory any more: wholly uploaded, or discarded. Counted once.</summary>
+        internal void Settle()
+        {
+            if (settled) return;
+            settled = true;
+            Interlocked.Decrement(ref inMainMemory);
+        }
     }
+
+    // How many prepared scenes are baked and not yet wholly uploaded or discarded: what a tool watches for a leak
+    private static int inMainMemory;
+
+    /// <summary>
+    /// The scenes baked whose art and meshes are still in main memory (uploading, waiting to, or forgotten): a chunk
+    /// thrown away without <see cref="Prepared.Discard"/> stays counted for good, which is how a tool finds one.
+    /// </summary>
+    internal static int PreparedInMainMemory => Volatile.Read(ref inMainMemory);
 
     /// <summary>The buildings a scene of a map (or of one chunk of it) draws: those whose north-west corner is in it.</summary>
     public static IEnumerable<BuildingInfo> BuildingsIn(Map map, TileWindow? chunk)
@@ -339,6 +392,7 @@ internal sealed class MapScene
         }
         foreach (var (tex, pass, chunked, builder) in batches.All)
             if (builder.VertexCount > 0) prepared.Shared.Add((tex, pass, builder.Pack(), chunked ? builder.Bounds() : null));
+        Interlocked.Increment(ref inMainMemory);
         return prepared;
     }
 
@@ -351,12 +405,28 @@ internal sealed class MapScene
         var scene = prepared.Scene;
         scene.meshes = new SceneMeshes();
         var steps = new Queue<Action>();
+        // Beside each step, what it still holds in main memory, for a scene dropped before its last step has run
+        // (Prepared.Discard); the step that has run has nothing left to free, and the last one settles the bake
+        var unsent = prepared.Unsent = new List<Action?>();
+        int left = 0;
+        void Step(Action upload, Action free)
+        {
+            int at = unsent.Count;
+            unsent.Add(free);
+            left++;
+            steps.Enqueue(() =>
+            {
+                upload();
+                unsent[at] = null;
+                if (--left == 0) prepared.Settle();
+            });
+        }
 
         foreach (var (image, clamp, meshes) in prepared.Own)
         {
             // The steps that upload the meshes use the texture the step before them makes
             Texture2D texture = default;
-            steps.Enqueue(() =>
+            Step(() =>
             {
                 texture = Gpu.TextureFromImage(image, "chunk");
                 Raylib.UnloadImage(image);
@@ -367,14 +437,32 @@ internal sealed class MapScene
                 Raylib.SetTextureWrap(texture, TextureWrap.Clamp);
                 foreach (var (key, region, frames, rate) in prepared.Moving)
                     scene.moving.Add(new MovingArt(texture, new Rectangle(region.X, region.Y, region.Width, region.Height), frames, new FaceFrames(key, frames.Length, rate)));
+            }, () =>
+            {
+                Raylib.UnloadImage(image);
+                // The moving faces' frames are the scene's only once this step has handed them over
+                if (!clamp) return;
+                foreach (var (_, _, frames, _) in prepared.Moving)
+                    foreach (var frame in frames) Raylib.UnloadImage(frame);
             });
             foreach (var (packed, pass) in meshes)
-                steps.Enqueue(() => scene.meshes.Add(OnGpu(packed), texture, pass, null, shaders));
+                Step(() => scene.meshes.Add(OnGpu(packed), texture, pass, null, shaders), () => FreePacked(packed));
         }
 
         foreach (var (tex, pass, packed, bounds) in prepared.Shared)
-            steps.Enqueue(() => scene.meshes.Add(OnGpu(packed), tex, pass, bounds, shaders));
+            Step(() => scene.meshes.Add(OnGpu(packed), tex, pass, bounds, shaders), () => FreePacked(packed));
+        // A scene of nothing at all has no step to settle it
+        if (left == 0) prepared.Settle();
         return steps;
+    }
+
+    /// <summary>Frees a packed mesh that will never be uploaded (the main memory <see cref="MeshBuilder.Pack"/> gave it).</summary>
+    private static unsafe void FreePacked(Mesh mesh)
+    {
+        Raylib.MemFree(mesh.Vertices);
+        Raylib.MemFree(mesh.TexCoords);
+        Raylib.MemFree(mesh.Normals);
+        Raylib.MemFree(mesh.Colors);
     }
 
     /// <summary>
@@ -552,6 +640,7 @@ internal sealed class MapScene
         var rock = batches.For(Map.CaveLook == CaveLook.Rock ? SceneTextures.RockFace : SceneTextures.CaveFace(Map.CaveLook));
         var beams = batches.For(SceneTextures.White);
         var beam = new Color(104, 74, 54, 255);
+        var legs = new List<DeckLeg>();
         // In the Distortion World an island's edge over the void is its underside, ending in points of rock
         var under = Map.IsVoid ? batches.For(SceneTextures.IslandUnderside) : null;
         bool Over(int x, int y) => under != null && TypeAt(x, y) == TileType.Void;
@@ -608,15 +697,63 @@ internal sealed class MapScene
                 // A bridge's deck has a beam along each side that is open
                 if (Relief.Deck(Map, tx, ty) is { } deck)
                 {
-                    const float depth = 0.22f;
+                    const float depth = BeamDepth;
                     void Beam(Vector3 a, Vector3 c, Vector3 normal) =>
                         beams.Quad(a with { Y = deck - depth }, c with { Y = deck - depth }, c with { Y = deck }, a with { Y = deck }, default, default, default, default, beam, normal);
                     if (Relief.Deck(Map, tx, ty + 1) == null) Beam(new(tx, 0, ty + 1), new(tx + 1, 0, ty + 1), South);
                     if (Relief.Deck(Map, tx + 1, ty) == null) Beam(new(tx + 1, 0, ty + 1), new(tx + 1, 0, ty), Vector3.UnitX);
                     if (Relief.Deck(Map, tx - 1, ty) == null) Beam(new(tx, 0, ty), new(tx, 0, ty + 1), -Vector3.UnitX);
+
+                    // A bridge of planks stands on legs (style guide, "Relief", "A bridge stands on legs")
+                    legs.Clear();
+                    LegsOf(Map, tx, ty, legs);
+                    foreach (var leg in legs)
+                        beams.Quad(new(leg.X0, leg.Foot, leg.Z), new(leg.X1, leg.Foot, leg.Z), new(leg.X1, leg.Top, leg.Z), new(leg.X0, leg.Top, leg.Z), default, default, default, default, beam, South);
                 }
             }
     }
+
+    /// <summary>A leg under a bridge's deck: a post seen from the south, from <c>X0</c> to <c>X1</c> on the line <c>Z</c>, from what it stands on up to the beam.</summary>
+    internal readonly record struct DeckLeg(float X0, float X1, float Z, float Foot, float Top);
+
+    /// <summary>How deep the beam along a deck's open side is, in tiles.</summary>
+    internal const float BeamDepth = 0.22f;
+
+    /// <summary>
+    /// The legs a tile of a bridge's deck stands on (style guide, "Relief", "A bridge stands on legs"), added to
+    /// <paramref name="into"/>: none unless the deck is of planks, in the open, a tile or more over what is under it.
+    /// Beside an open west or east edge, just outside the planks, on every second line between rows; under an open
+    /// south edge, flush with the beam, on every line between columns. The lines are the map's own, so every chunk
+    /// stands the same legs, and a leg stands only where the ground on both sides of its line lies a tile or more
+    /// under the deck (none against the bank a bridge ends on). No GPU.
+    /// </summary>
+    internal static void LegsOf(Map map, int tx, int ty, List<DeckLeg> into)
+    {
+        if (map.IsIndoors || map.IsCave || map.IsVoid || map.GetGroundTile(tx, ty) != TileType.Planks) return;
+        if (Relief.Deck(map, tx, ty) is not { } deck) return;
+        const float w = LegTexels / 32f;
+        bool Planks(int x, int y) => Relief.Deck(map, x, y) is { } other && MathF.Abs(other - deck) < 0.01f;
+        // What a leg at a line stands on: the higher of the ground on its two sides
+        float? Foot(float ax, float az, float bx, float bz)
+        {
+            float a = Relief.At(map, ax, az), b = Relief.At(map, bx, bz);
+            return deck - MathF.Min(a, b) >= LegLeast && deck - MathF.Max(a, b) >= LegLeast ? MathF.Max(a, b) : null;
+        }
+        float top = deck - BeamDepth;
+        if (ty % 2 == 0 && Planks(tx, ty - 1))
+        {
+            if (Relief.Deck(map, tx - 1, ty) == null && Relief.Deck(map, tx - 1, ty - 1) == null
+                && Foot(tx - w / 2f, ty - 0.5f, tx - w / 2f, ty + 0.5f) is { } west) into.Add(new DeckLeg(tx - w, tx, ty, west, top));
+            if (Relief.Deck(map, tx + 1, ty) == null && Relief.Deck(map, tx + 1, ty - 1) == null
+                && Foot(tx + 1 + w / 2f, ty - 0.5f, tx + 1 + w / 2f, ty + 0.5f) is { } east) into.Add(new DeckLeg(tx + 1, tx + 1 + w, ty, east, top));
+        }
+        if (Relief.Deck(map, tx, ty + 1) == null && Planks(tx - 1, ty) && Relief.Deck(map, tx - 1, ty + 1) == null
+            && Foot(tx - 0.5f, ty + 1 + w / 2f, tx + 0.5f, ty + 1 + w / 2f) is { } south) into.Add(new DeckLeg(tx - 3f / 32f, tx + 2f / 32f, ty + 1, south, top));
+    }
+
+    /// <summary>How wide a bridge's leg is, in texels, and how far over what is under it a deck must stand to have any: a tile.</summary>
+    internal const int LegTexels = 5;
+    internal const float LegLeast = 1f;
 
     /// <summary>The lowest drawn ground of a room, or null where it has no void to stand over.</summary>
     private float? Darkest()

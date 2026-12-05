@@ -56,6 +56,12 @@ public partial class GameEngine
         foreach (var carried in NewGamePlus.ToBox(old))
             if (flow.Boxes.Store(carried.ToPokemon()) == null)
                 Log.Warn($"New Game+ found no room in the boxes for {carried.SpeciesName}; it was offered only with room.");
+        // Whoever the finished game kept for want of a place comes along: into a box, or kept still
+        foreach (var held in old.HeldAside ?? new())
+        {
+            var pokemon = held.ToPokemon();
+            if (flow.Boxes.Store(pokemon) == null) flow.HeldAside.Add(pokemon);
+        }
 
         flow.Money = NewGamePlus.Money(old);
         flow.RunState.Clears = NewGamePlus.Clears(old);

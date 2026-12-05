@@ -423,7 +423,7 @@ public class ReliefTests
     [Fact]
     public void WhoeverWalksUnderABridgeIsCutOffAtItsDeckAndNobodyOnItOrBesideItIs()
     {
-        // Route 205's footbridge (206 to 208, 614 to 622) over the grass the way west to the river runs along: the user
+        // Route 205's footbridge (206 to 208, 616 to 620) over the grass the way west to the river runs along: the user
         // saw the player's head poke up through its planks (style guide, "Relief")
         MapDatabase.Initialize();
         var sinnoh = MapDatabase.Get("Sinnoh");
@@ -432,11 +432,13 @@ public class ReliefTests
         // ...lower than a person is tall, which is the whole trouble
         Assert.True(deck - grass <= 2f, $"the deck stands {deck - grass} over the grass");
 
-        // Under it: cut off inside its boards over the deck's three columns
+        // Under it: cut off inside its boards over the deck's three columns and five rows
         var over = Relief.DeckOver(sinnoh, 207.5f, 618.5f, grass);
         Assert.NotNull(over);
         Assert.Equal((206f, 209f), (over!.Value.X0, over.Value.X1));
+        Assert.Equal((616f, 621f), (over.Value.Z0, over.Value.Z1));
         Assert.Equal(deck - Relief.Boards, over.Value.Top, 3);
+        Assert.Equal(grass, over.Value.Feet);
         // Stepping in from the west, half a tile short of it: the part of the card over the deck is already under it
         Assert.Equal(206f, Relief.DeckOver(sinnoh, 205.5f, 618.5f, grass)!.Value.X0);
         // On the deck nothing is cut off, nor two tiles beside it

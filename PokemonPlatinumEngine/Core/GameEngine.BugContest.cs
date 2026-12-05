@@ -54,20 +54,17 @@ public partial class GameEngine
     }
 
     /// <summary>
-    /// A battle of the contest is over (from <c>EndBattle</c>, once the field is back): the Sport Balls it didn't
-    /// throw are the contest's, a catch is kept or asked about, and the last ball ends the contest.
+    /// A battle of the contest is over (from <c>EndBattle</c>, as it ends): the Sport Balls it didn't throw are the
+    /// contest's and its catch is the contest's to keep. What follows once the field is back is handed back: the
+    /// question of which to keep where one was held already, or the contest's end with the last ball; null for neither.
     /// </summary>
-    private void AfterContestBattle()
+    private Action? AfterContestBattle(Battle.BattleEngine fought)
     {
         var contest = flow.BugContest;
-        if (!contest.Active || flow.Battle?.OnlyBall == null) return;
-        contest.Balls = flow.Battle.SpecialBalls;
-        if (flow.Battle.Caught is { } caught && contest.Catch(caught))
-        {
-            StartScript(BugContestSwapScript);
-            return;
-        }
-        if (contest.Balls <= 0) StartScript(BugContestOutOfBallsScript);
+        if (!contest.Active || fought.OnlyBall == null) return null;
+        contest.Balls = fought.SpecialBalls;
+        if (fought.Caught is { } caught && contest.Catch(caught)) return () => StartScript(BugContestSwapScript);
+        return contest.Balls <= 0 ? () => StartScript(BugContestOutOfBallsScript) : null;
     }
 
     /// <summary>A battle lost in the park: the contest is given up and the team put back before the player wakes up.</summary>

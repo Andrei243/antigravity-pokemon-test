@@ -258,14 +258,14 @@ internal static partial class ModernUi
             float y = centerY + size * (0.1f + i * 0.17f);
             UiShapes.Line(new Vector2(x - size * 0.1f, y), new Vector2(x + size * 0.3f, y), bar, color);
         }
-        string text = amount.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
+        string text = Text.Grouped(amount);
         UiFonts.DrawCentered(text, x + markW + size * 0.14f, centerY, size, color, UiWeight.Black);
         return MoneyWidth(amount, size);
     }
 
     public static float MoneyWidth(int amount, float size) =>
         UiFonts.Measure("P", size, UiWeight.Black) + size * 0.14f
-        + UiFonts.Measure(amount.ToString("N0", System.Globalization.CultureInfo.InvariantCulture), size, UiWeight.Black);
+        + UiFonts.Measure(Text.Grouped(amount), size, UiWeight.Black);
 
     /// <summary>Money ending at <paramref name="rightX"/>.</summary>
     public static void MoneyRight(float rightX, float centerY, int amount, float size, Color color) =>

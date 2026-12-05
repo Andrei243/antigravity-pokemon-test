@@ -110,6 +110,9 @@ public partial class GameEngine
                 Log.Info($"{ids.Count} Pokémon of slot {fromSlot} were moved into slot {request.Target.Slot}.");
             }
             else Log.Warn($"Pokémon of slot {fromSlot} were to be moved into slot {request.Target.Slot}: {moved}.");
+            // Whatever was written, the cards show it, and an autosave the move took away is offered no longer
+            // (a move stopped half way has written a slot too)
+            flow.TitleScreen.Renew(TitleCards());
             flow.MigrateScreen.Finish(moved);
             return moved;
         }
@@ -126,6 +129,10 @@ public partial class GameEngine
             if (block == MigrationBlock.None)
             {
                 request.Target.Save.Pastimes = fresh.Pastimes;
+                // The slot's autosave is its game from before the six came (plan 12 · Q3): taken up after this, it
+                // would have neither them nor the ledger's word that they came, and they could be brought again
+                AutosaveFile.ClearFor(paths, request.Target.Slot);
+                flow.TitleScreen.Renew(TitleCards());
                 Log.Info($"{request.Six.Count} Pokémon of {request.Source.Name} were brought into slot {request.Target.Slot}.");
             }
         }

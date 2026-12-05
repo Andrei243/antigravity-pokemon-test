@@ -50,7 +50,8 @@ public partial class GameEngine
         flow.Pokedex.RegisterCaught(p);
         // The Nuzlocke's gifts clause: a reclaim is the place's catch (plan 13 · V4)
         Nuzlocke.Gift(flow.Run, flow.RunState, Nuzlocke.PlaceKeyOf(flow.Map, flow.Player.GridX, flow.Player.GridY));
-        if (!flow.Party.Add(p)) flow.Boxes.Store(p);
+        // (the battle's rules refused the ball with no place left for it; held aside all the same should one be wanting)
+        TakeIn(p);
         GiveIds();
     }
 

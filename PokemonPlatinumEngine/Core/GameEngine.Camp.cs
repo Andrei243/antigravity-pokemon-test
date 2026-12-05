@@ -72,11 +72,13 @@ public partial class GameEngine
         if (Here.Id != RegionDatabase.Paldea) return;
         var eggs = PicnicBasket.Find(flow.Party, flow.CampScreen.Age, flow.Powers.Strength(PowerKind.Egg),
             SplitMix.Hash((int)(flow.PlayTime * 30), 0xB45EE7u), PlayerIdentity.Number, Ruleset.Current, ShinyCharm.Held(flow.Bag));
+        // No Egg leaves the basket that has nowhere to go: as many as the team and the boxes have places for
+        if (eggs.Count > RoomLeft) eggs = eggs.Take(RoomLeft).ToList();
         if (eggs.Count == 0) return;
         foreach (var egg in eggs)
         {
             egg.Met(PlaceName(), GameClock.Today);
-            if (!flow.Party.Add(egg)) flow.Boxes.Store(egg);
+            TakeIn(egg);
         }
         ShowNotification(Text.Of("picnic.eggs", ("n", eggs.Count)));
     }

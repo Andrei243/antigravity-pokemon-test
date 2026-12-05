@@ -180,7 +180,7 @@ public sealed class CafeOrdersScreen : IPointable
                 break;
             case CafeLay.Served:
                 AudioManager.PlaySound("coin_land");
-                Line = Text.Of("cafe.orders.line.served", ("tip", shift.LastTip.ToString("N0")));
+                Line = Text.Of("cafe.orders.line.served", ("tip", Text.Grouped(shift.LastTip)));
                 if (shift.Over) ToResult();
                 break;
         }
@@ -209,7 +209,7 @@ public sealed class CafeOrdersScreen : IPointable
         var shift = Shift!;
         Played = true;
         Phase = CafeOrdersPhase.Result;
-        Line = Text.Of("cafe.orders.line.over", ("served", shift.Served), ("tips", shift.Tips.ToString("N0")));
+        Line = Text.Of("cafe.orders.line.over", ("served", shift.Served), ("tips", Text.Grouped(shift.Tips)));
     }
 
     /// <summary>The B button: the tray cleared, or with it empty the question whether to leave; NO or LEAVE at a question; the end put away.</summary>

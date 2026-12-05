@@ -100,7 +100,7 @@ internal static partial class ModernUi
         }
 
         int record = screen.Records.BestOf(LinkGames.KeyOf(game));
-        string best = record > 0 ? Text.Of("rides.best", ("score", record.ToString("N0"))) : Text.Of("rides.link.unplayed");
+        string best = record > 0 ? Text.Of("rides.best", ("score", Text.Grouped(record))) : Text.Of("rides.link.unplayed");
         UiFonts.Draw(best, card.X + 48, card.Y + card.Height - 66, 30, Muted, UiWeight.ExtraBold);
         string pays = Text.Of("rides.link.pays", ("score", LinkGames.BandsOf(game)[0]));
         UiFonts.Draw(pays, card.X + card.Width - 48 - UiFonts.Measure(pays, 30, UiWeight.ExtraBold), card.Y + card.Height - 66, 30, Muted, UiWeight.ExtraBold);
@@ -189,7 +189,7 @@ internal static partial class ModernUi
         if (!behind) Rope(left, right, sag);
 
         LinkBar(sw, game, LinkGame.Rope);
-        UiFonts.Draw(game.Score.ToString("N0"), Margin + 12, 150, 56, Ink, UiWeight.Black);
+        UiFonts.Draw(Text.Grouped(game.Score), Margin + 12, 150, 56, Ink, UiWeight.Black);
         UiFonts.Draw(Text.Of("rides.link.rope.turns", ("n", game.Turns)), Margin + 12, 214, 26, Muted, UiWeight.Black);
         if (!game.Broken && game.Frames - game.LastTogetherFrame is >= 0 and < 20 && game.TogetherTurns > 0)
             LinkWord(Text.Of("rides.link.rope.together"), (RopeSpot(1) + RopeSpot(2)) / 2f, 300, Selection);
@@ -278,7 +278,7 @@ internal static partial class ModernUi
 
             float cw = Math.Max(170f, UiFonts.Measure(RideRiderName(race.Teams[t]), 24, UiWeight.Black) + 36);
             RideChip(new Rectangle(middle - cw / 2f, 262 - 90, cw, 42), race.Teams[t], t);
-            TextMiddle(pecker.Score.ToString("N0"), middle, 272, 40, Ink, UiWeight.Black);
+            TextMiddle(Text.Grouped(pecker.Score), middle, 272, 40, Ink, UiWeight.Black);
         }
         LinkBar(sw, race, LinkGame.Berries);
     }
@@ -320,12 +320,12 @@ internal static partial class ModernUi
                 var jumper = rope.Jumpers[t];
                 TextMiddle(jumper.Cleared.ToString(), a, row.Y + row.Height / 2f, 52, jumper.Missed ? Red : Ink, UiWeight.Black);
                 TextMiddle(jumper.Sweet.ToString(), b, row.Y + row.Height / 2f, 44, Ink, UiWeight.Black);
-                TextMiddle(rope.Score.ToString("N0"), c, row.Y + row.Height / 2f, 44, Ink, UiWeight.Black);
+                TextMiddle(Text.Grouped(rope.Score), c, row.Y + row.Height / 2f, 44, Ink, UiWeight.Black);
             }
             else
             {
                 var pecker = screen.Berries!.Peckers[t];
-                TextMiddle(pecker.Score.ToString("N0"), a, row.Y + row.Height / 2f, 56, Ink, UiWeight.Black);
+                TextMiddle(Text.Grouped(pecker.Score), a, row.Y + row.Height / 2f, 56, Ink, UiWeight.Black);
                 TextMiddle((pecker.Ripe + pecker.Golden).ToString(), b, row.Y + row.Height / 2f, 44, Ink, UiWeight.Black);
                 TextMiddle(pecker.Rotten.ToString(), c, row.Y + row.Height / 2f, 44, Ink, UiWeight.Black);
             }
@@ -333,8 +333,8 @@ internal static partial class ModernUi
         var foot = new Rectangle(Margin, 940 + rise, sw - Margin * 2, 92);
         Panel(foot, 30);
         string line = screen.Rope is { } run
-            ? Text.Of("rides.link.rope.yourRun", ("turns", run.Turns), ("row", run.BestStreak), ("score", screen.Result.Score.ToString("N0")))
-            : Text.Of("rides.yourScore", ("score", screen.Result.Score.ToString("N0")));
+            ? Text.Of("rides.link.rope.yourRun", ("turns", run.Turns), ("row", run.BestStreak), ("score", Text.Grouped(screen.Result.Score)))
+            : Text.Of("rides.yourScore", ("score", Text.Grouped(screen.Result.Score)));
         UiFonts.DrawCentered(line, foot.X + 44, foot.Y + foot.Height / 2f, 36, Ink, UiWeight.ExtraBold);
         if (screen.Result.NewRecord)
         {

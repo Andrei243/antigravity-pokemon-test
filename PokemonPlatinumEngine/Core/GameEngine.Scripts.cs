@@ -1063,7 +1063,7 @@ public partial class GameEngine
         public SafariGame Safari => game.flow.Safari;
         public BugContest BugContest => game.flow.BugContest;
         public AthlonRecords Athlon => game.flow.Athlon;
-        public void PutInBox(Pokemon pokemon) => game.flow.Boxes.Store(pokemon);
+        public void PutInBox(Pokemon pokemon) => game.TakeIn(pokemon, boxOnly: true);
         public int LevelHere(int level) => game.LevelHere(level);
         // A run that randomises species can't see every species of Sinnoh's Pokédex (the ones met are other species), so once its Hall of Fame is entered
         // the professor counts them all, and the National Pokédex opens on the Hall of Fame alone (plan 13 · V6, rulings: "The randomiser")
@@ -1099,7 +1099,7 @@ public partial class GameEngine
         public int Money
         {
             get => game.flow.Money;
-            set => game.flow.Money = Math.Max(0, value);
+            set => game.flow.Money = Wallet.Held(value);
         }
 
         public string PlayerName => PlayerIdentity.Name;
@@ -1670,13 +1670,13 @@ public partial class GameEngine
             // A run that keeps one type on the team has a gift of another go to the PC, from which it can't be withdrawn (plan 13 · V5)
             if (!game.flow.Run.MayCarry(pokemon, game.flow.Story.PlayerStarter))
             {
-                game.flow.Boxes.Store(pokemon);
-                game.ShowNotification(Text.Of("run.monotype.sentToPc", ("name", pokemon.DisplayName)));
+                // (with every box full it is held aside, and told so in place of this: GameEngine.Room.cs)
+                if (game.TakeIn(pokemon, boxOnly: true) == Kept.InABox)
+                    game.ShowNotification(Text.Of("run.monotype.sentToPc", ("name", pokemon.DisplayName)));
                 return false;
             }
-            if (game.flow.Party.Add(pokemon)) return true;
-            game.flow.Boxes.Store(pokemon);
-            return false;
+            // Onto the team, into a box, or held aside where neither has a place: a gift is never dropped
+            return game.TakeIn(pokemon) == Kept.OnTheTeam;
         }
 
         public void Warp(string map, int x, int y, Direction? facing)

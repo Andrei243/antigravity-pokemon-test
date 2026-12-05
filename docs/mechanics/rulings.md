@@ -43,6 +43,12 @@ In the `Ruleset` today, because the engine already runs these rules:
 | Disable lasts | 4 to 7 turns | 5 |
 | A Tailwind lasts | 3 turns | 4 |
 | An uproar lasts | 3 to 6 turns | 3 |
+| Synchronize hands a bad poisoning back | as plain poison | as bad poison |
+| Low Kick and Grass Knot against exactly 10, 25, 50, 100 or 200 kg | the lighter band's power: 20, 40, 60, 80, 100 (`sWeightToPower`, whose bands end at their mark) | the heavier band's: 40, 60, 80, 100, 120 (`Ruleset.WeightBandsFromTheirMark`) |
+| A Figy, Wiki, Mago, Aguav or Iapapa Berry | eaten at half HP, an eighth of its HP back | eaten at a quarter (half with Gluttony), a third of its HP before any Dynamax back (`Ruleset.FlavorBerriesInAPinch`) |
+| An Intimidate against Inner Focus, Oblivious, Own Tempo or Scrappy | lowers the Attack | is kept off, and the ability says so (`Ruleset.IntimidateKeptOff`) |
+| Effect Spore, touched | 3 times in 10, then poison, paralysis or sleep alike, whoever touched | one draw of a hundred: sleep 11, paralysis 10, poison 9; nothing to a Grass type, Overcoat or Safety Goggles (`Ruleset.EffectSporeOutOfAHundred`) |
+| Shed Skin cures at a turn's end | 30 times in 100 | 33 (`Ruleset.ShedSkinChance`) |
 | A binding move (Wrap, Fire Spin) hurts for | 2 to 5 turns, 5 with a Grip Claw, a sixteenth of HP each | 4 or 5 turns, 7 with a Grip Claw, an eighth each |
 | Protect, Detect or Endure again at once | half as likely each time, down to an eighth | a third as likely each time, down to 1 in 729 |
 | Minimize raises evasion by | one stage | two |
@@ -13945,3 +13951,88 @@ Plan 23's decisions 10 and 11 recommend Legends: Z-A's Lumiose as a side era off
 - **The welcome** (`VAR_ZA_STORY` 0 to 1, `LumioseZA_HotelZ.txt`): the first time anyone comes into the lobby, a new game or a Champion off the train, Zéphyrine signs the register and offers one of three little Pokémon that came in off the square (`starter`), and the hero the player isn't comes on (`FLAG_ZA_HIDE_PARTNER_LOBBY`, set by `common.LumioseNewGame` with `FLAG_ZA_STORY_BEGUN`). A Champion's team gains the partner too: the era's story (Z23, Z24) is played with a Pokémon of the era's own. The room upstairs has a bed that heals. Objectives 1100 `zaWelcome` and 1199 `zaExplore`.
 - **Songs.** `lumiose/city` (an accordion over an electric piano and a contrabass; a vibraphone over a pad at night) and `lumiose/hotel_z` (a celesta over strings; a harp at night) are ours, in the DS sound; the Pokémon Center plays the common one. They wait for the user's ear.
 - **What holds it**: `LumioseTests` (the record and the branch, the world files the drawings give, the districts and their keys, the fenced ground shut, the start and the arrival, the walk from Hotel Z to every district and room and round the ring, the train in and back, the welcome headless), `RegionTests` (the side regions after the chain), `RoomPlanTests` (the era's rooms drawn to their own scale).
+
+## The bug hunt's fixes (2026-12-05)
+
+What the fixes to `docs/bug-hunt-2026-12-05.md`'s findings decided, where a fix had to choose. Each is the original's
+answer where the original has one; the first is a design of the fix itself and the user's to overturn.
+
+- **No room for a Pokémon** (finding 1.1). With the team and every box full:
+  - **A ball is refused before it is spent**, in a battle and for a throw in the field, with "There's no room left
+    on your team or in your PC Boxes!" (the original refuses the ball the same way, `battle_bag.c`). The count is
+    the places free as the battle is made, less what the battle has already caught or reclaimed
+    (`CoreSetup.RoomForCatches`, null where a catch goes elsewhere or nobody counts: Pal Park's show, the
+    Bug-Catching Contest, a battle a tool or a test makes with no PC).
+  - **What the game itself gives is held aside**, not refused: a script's gift, a revived Fossil, a raid's catch, a
+    trade's Pokémon, a heart unlocked, Pal Park's six. The original asks at each giver ("you have no room") and ends
+    the talk, to be come back to; twenty of this game's sixty-five gift scripts set a flag, hide someone or take an
+    item before they give, so ending the script there would have lost the gift for good or cost a rewrite of each.
+    A Pokémon held aside (`GameFlow.HeldAside`, `SaveData.HeldAside`) is the player's own (it has its id, and a move
+    between slots counts it), is on no screen, and goes into a box by itself, never onto the team, the first moment
+    the field is free and a box has a place, with a line to say so. The save has no such list while it is empty.
+    **This is our own, and the alternative is the original's**: every giver asking for room first.
+  - **A picnic** lays no more Eggs than there is room for, and **the start menu's BOXES are shut during a Catching
+    Show**, whose six were counted for at the counter.
+- **Who a trainer sees** (2.1, 2.2; `trainer_encounter.c`). A trainer's line of sight asks each tile what stops the
+  trainer themself: one who swims looks along open water and is stopped by land, a rock or anyone in between; one
+  on foot as before. The eleven who watch all four ways (`view_all_directions`) are asked north, south, west and
+  east in that order, and turn to the player as they walk up. The other watching types of the area files (`face_sides`,
+  the spinners) count as the plain one, as nothing moves their heads yet.
+- **Speed Boost** gives nothing at the end of the turn its holder was switched in on, under both rule sets
+  (`BattleSystem_TriggerTurnEndAbility`; Showdown's `activeTurns`). Whoever led, or came in for a fallen Pokémon
+  once the turn was over, rises at the end of its first whole turn.
+- **The Metronome item** under the modern rules reads Showdown's table by Platinum's count as it stands: nothing on
+  the first use, 4915/4096 on the second in a row, twice from the sixth. After a miss the count is still taken back
+  a step (Platinum's `BattleSystem_VerifyMetronomeCount`) under both rule sets; Showdown starts it again.
+- **A move taken in a battle** is part of the battle's record (2.7): a record is its seed, its answers and now the
+  moves forgotten for new ones, each by the place of its wanted move among the battle's. The rules ask nothing new
+  and write no new event; a file with none says nothing of it.
+- **Numbers** on screen are grouped by the game's language (`Text.Grouped`): a language's own `group` in
+  `languages.json`, or the mark its decimal one isn't. Romanian's prices changed from 1,500 to 1.500 with it.
+- **Money** stops at 999,999 wherever it is added (`Wallet`), the original's top; a save holding more is brought
+  down to it as it loads.
+- **The close button** (1.10) offers SAVE AND QUIT in the field with nothing under way, as plan 12 · Q1 meant it to;
+  it never had. Not while a ball thrown in the field is in the air.
+- **An online trade** is looked at twice: at the offer and again at the confirmation, where a Pokémon that changed
+  hands or entered another trade meanwhile cancels the trade for both.
+
+### Section 3: Platinum's own numbers under the modern rules (the user's ruling of 2026-12-05)
+
+The hunt's third section listed six rules that still gave Platinum's answer under the modern rules, with no ruling
+either way. The user's answer was to fix them: each now gives the later games' answer under the modern rules and
+Platinum's under Platinum's, behind the `Ruleset` (the table above has the five that differ). The modern side is
+Pokémon Showdown's at the importer's pinned commit (`data/moves.ts`, `data/items.ts`, `data/abilities.ts`);
+Platinum's is the decompilation's and did not move (`battles-platinum.txt` held).
+
+- **Low Kick and Grass Knot.** Platinum reads `sWeightToPower` with `>=` the weight, in `battle_script.c` and in the
+  trainer AI alike, so its bands end at 10.0, 25.0, 50.0, 100.0 and 200.0 kg; Showdown's `lowkick` asks
+  `weight >= 100` and so on, so there they begin at those marks. Only a target of exactly such a weight is hit
+  otherwise (a Venusaur's 100.0 kg: 80 in Platinum, 100 after). The trainer AI's own estimate goes by the battle's
+  rules, as its Hidden Power does.
+- **The five flavour berries.** By the later rules a quarter of the holder's HP as it stands (half with Gluttony),
+  and a third of its HP before any Dynamax (`hp <= maxhp / 4`, `heal(baseMaxhp / 3)`), eaten in its own turn or out
+  of it (Pluck, Bug Bite, a thrown berry: `EatBerry`) alike. The flavour a nature dislikes confuses under both. Not taken over:
+  Showdown's `onTryEatItem`, which leaves the berry uneaten under a Heal Block; no berry here asks that yet.
+- **Intimidate.** By the later rules Inner Focus, Oblivious, Own Tempo and Scrappy keep it off their holder's Attack
+  and say "X's Y prevents its Attack from being lowered!", the line Clear Body's kin already say. A breaker of
+  abilities goes past the first three and not past Scrappy (Showdown marks it not breakable). Behind a Substitute
+  the Substitute's own refusal stands, as Showdown's Intimidate stops there before any ability is asked. An
+  Adrenaline Orb goes off all the same (Showdown's own comment: it "activates if Intimidate is blocked by an
+  ability"). The check stands after the Clear Amulet's, whose `onTryBoost` Showdown runs first.
+- **Effect Spore.** By the later rules one draw of a hundred, 0 to 10 sleep, 11 to 20 paralysis, 21 to 29 poison,
+  and nothing at all to whoever powder can't reach (`runStatusImmunity('powder')`: a Grass type, Overcoat, Safety
+  Goggles). Platinum's two draws (three times in ten, then one of the three) are kept as they were, kinds and order.
+- **Shed Skin.** 33 times in a hundred by the later rules (`randomChance(33, 100)`), 30 in Platinum.
+- **Wonder Skin** has no Platinum rule and needed no entry: a status move's accuracy against its holder is set to 50
+  before the stages, the abilities and the items have their say (`return 50`), where the finished rate used to be
+  scaled by 50 over the move's accuracy, which rounds otherwise (a Will-O-Wisp from a Wide Lens came to 54 for 55).
+
+Two battles of `battles-modern.txt` moved with it and no other golden file: battle 101 (a Gyarados at 58 of 170 HP
+keeps its Aguav Berry, which it ate at half) and battle 141 (a Maractus, a Grass type, is no longer paralysed by a
+Paras's Effect Spore).
+
+Seen on the way and left as they are, each a lead for a later look and none of the six: Guard Dog and Mirror Armor
+answer an Intimidate from behind a Substitute, and an Adrenaline Orb goes off there, where Showdown's Intimidate
+asks nothing of a Pokémon behind one; no held berry asks after a Heal Block before it heals (Showdown's berries do,
+in `onTryEatItem`; Platinum's don't); and a Sitrus Berry's quarter is of a Dynamaxed holder's raised HP where
+Showdown's is of its own (`baseMaxhp / 4`).

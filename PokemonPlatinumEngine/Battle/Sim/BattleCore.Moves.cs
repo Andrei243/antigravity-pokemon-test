@@ -897,7 +897,9 @@ public sealed partial class BattleCore
         if (userEffects.Any(e => e.IgnoresOthersStatStages) || DamageCalculator.IgnoresDefenseStages(move.Data) || Has(user, "Mind's Eye")) evasion = 0;
         // A target that has been identified can't hide behind raised evasion
         if ((target.Volatile.Identified || target.Volatile.MiracleEye) && evasion > 0) evasion = 0;
-        int rate = Formulas.HitRate(use.Effect.AccuracyUnder(weather, move.Accuracy), accuracy, evasion);
+        // Wonder Skin sets a status move's accuracy to 50 before anything else has its say (BattleCore.Abilities.cs)
+        int own = WonderSkinHolds(use, target) ? 50 : use.Effect.AccuracyUnder(weather, move.Accuracy);
+        int rate = Formulas.HitRate(own, accuracy, evasion);
 
         var userAbility = user.Ability?.Effect;
         var targetAbility = breaks ? null : target.Ability?.Effect;

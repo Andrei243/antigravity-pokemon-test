@@ -55,7 +55,7 @@ public sealed partial class WorldRenderer
 
         float pitchDeg = MapScene.PitchOf(map);
         bool straighten = !map.IsIndoors;
-        Vector3 Corner(float x, float y, float z) => new(straighten && y != 0f ? Straighten(camera, pitchDeg, x, y, z) : x, y, z);
+        Vector3 Corner(float x, float y, float z) => new(straighten && y != StraightGround ? Straighten(camera, pitchDeg, x, y, z) : x, y, z);
 
         Rlgl.DrawRenderBatchActive();
         Rlgl.DisableDepthTest();

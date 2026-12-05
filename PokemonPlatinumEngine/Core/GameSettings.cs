@@ -574,7 +574,7 @@ public sealed class GameSettings
         {
             if (File.Exists(path))
             {
-                var read = JsonSerializer.Deserialize<GameSettings>(File.ReadAllText(path), Json) ?? new GameSettings();
+                var read = (JsonSerializer.Deserialize<GameSettings>(File.ReadAllText(path), Json) ?? new GameSettings()).Mended();
                 read.ReadFrom = path;
                 return read;
             }
@@ -585,6 +585,23 @@ public sealed class GameSettings
         }
         return new GameSettings { FirstRun = !File.Exists(path), ReadFrom = path };
     }
+
+    /// <summary>
+    /// These options with whatever a file left as <c>null</c> put right: a list or a table written as <c>null</c>
+    /// (a file edited by hand) is read as null, where everything that asks it counts on one that is there.
+    /// </summary>
+    private GameSettings Mended()
+    {
+        Bindings ??= new();
+        ScenesSeen ??= new();
+        Packs ??= new();
+        ScenesSeen.RemoveAll(key => key == null);
+        Packs.RemoveAll(pack => pack == null);
+        return this;
+    }
+
+    /// <summary>The file the options are written to before they take the options' place: <c>settings.json.tmp</c>.</summary>
+    public static string TempOf(string path) => path + ".tmp";
 
     // What a switch of the command line set for this run alone, by the setting's name: the value it had before, which
     // is what the file keeps, and the value the run was given
@@ -634,12 +651,25 @@ public sealed class GameSettings
     /// <summary>Writes the options where they were read from; options nobody read from a file go beside the saves.</summary>
     public void Save() => Save(ReadFrom ?? SavePaths.Current.SettingsFile);
 
+    /// <summary>
+    /// Writes the options as a save is written (<see cref="SaveManager.SaveGame"/>): to a temporary file beside them,
+    /// flushed to the disk, and then moved over the options, so that a crash or the power going at any moment leaves
+    /// the options as they were or as they are now, never the first half of them. They are written every time a
+    /// scene is first seen, and a file cut short reads as no options at all: every choice, binding and scene seen gone.
+    /// </summary>
     public void Save(string path)
     {
         try
         {
             if (Path.GetDirectoryName(Path.GetFullPath(path)) is { Length: > 0 } folder) Directory.CreateDirectory(folder);
-            File.WriteAllText(path, ToFile());
+            string temp = TempOf(path);
+            byte[] utf8 = new System.Text.UTF8Encoding(encoderShouldEmitUTF8Identifier: false).GetBytes(ToFile());
+            using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
+            {
+                stream.Write(utf8);
+                stream.Flush(flushToDisk: true);
+            }
+            File.Move(temp, path, overwrite: true);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
@@ -661,5 +691,5 @@ public sealed class GameSettings
     public string InForce() => JsonSerializer.Serialize(this, Json);
 
     /// <summary>Options read back from <see cref="InForce"/>, read from no file (so they are saved beside the saves).</summary>
-    public static GameSettings FromJson(string json) => JsonSerializer.Deserialize<GameSettings>(json, Json) ?? new GameSettings();
+    public static GameSettings FromJson(string json) => (JsonSerializer.Deserialize<GameSettings>(json, Json) ?? new GameSettings()).Mended();
 }

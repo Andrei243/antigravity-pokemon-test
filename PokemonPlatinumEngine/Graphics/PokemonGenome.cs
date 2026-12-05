@@ -120,7 +120,7 @@ internal sealed class PokeGenome
         var sb = new StringBuilder();
         sb.Append(Kind).Append(',').Append(Plan).Append(',').Append(Stance).Append(',').Append(Special).Append(',').Append(Hovers).Append(',').Append(Stage).Append(',');
         foreach (float f in new[] { Fill, HeadScale, LegScale, BodyLength, Girth, NeckLength, EyeScale })
-            sb.Append(f.ToString("F3")).Append(',');
+            sb.Append(f.ToString("F3", System.Globalization.CultureInfo.InvariantCulture)).Append(',');
         foreach (var c in new[] { Main, Second, Belly, Dark, Eye }) sb.Append(c.R).Append('.').Append(c.G).Append('.').Append(c.B).Append(',');
         sb.Append(IrisEye).Append(ScleraEye).Append(Coat).Append(',').Append(Ears).Append(Tail).Append(TailTip).Append(Tails).Append(',')
             .Append(Top).Append(Back).Append(Mouth).Append(Pattern).Append(Wings).Append(Hands).Append(',')

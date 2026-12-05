@@ -106,6 +106,62 @@ public class PalParkMigrationTests
         Assert.Equal(MigrationRefusal.Impossible, Migration.WhyNot(tooMuchExp[1]!, new PalParkLedger()).Refusal);
     }
 
+    /// <summary>The number of a species' first ability, as a DS file of its Pokémon names it.</summary>
+    private static int OwnAbility(int dex) => AbilityDatabase.IdOf(PokemonDatabase.GetByDex(dex)!.Abilities[0]);
+
+    [Fact]
+    public void ADsFilesAbilityMustBeOneItsSpeciesCanHave()
+    {
+        // A GBA Pokémon's ability follows from its personality; a DS file names its own by number, and a number is
+        // whatever was written there. The online check asks the same of a traded Pokémon (PokemonCheck)
+        var ledger = new PalParkLedger();
+        ForeignPokemon Of(int ability, int species = 25, int form = 0) =>
+            Read(BuildDs(new DsSpec(Species: species, Exp: 2000, Moves: new[] { 0, 0, 0, 0 }, Ability: ability, Form: form))).All.Single();
+
+        Assert.True(Migration.WhyNot(Of(AbilityDatabase.IdOf("Static")), ledger).Allowed);
+        var wrong = Migration.WhyNot(Of(AbilityDatabase.IdOf("Wonder Guard")), ledger);
+        Assert.Equal(MigrationRefusal.Impossible, wrong.Refusal);
+        Assert.Contains("Wonder Guard", wrong.Detail);
+        // Either of two is its own, and a form has the abilities of the form
+        var bidoof = PokemonDatabase.Get("Bidoof")!;
+        Assert.Equal(2, bidoof.Abilities.Count);
+        foreach (string own in bidoof.Abilities)
+            Assert.True(Migration.WhyNot(Of(AbilityDatabase.IdOf(own), bidoof.DexNumber), ledger).Allowed, own);
+        Assert.True(Migration.WhyNot(Of(AbilityDatabase.IdOf("Levitate"), 479, form: 2), ledger).Allowed);
+        // A number no ability has reads as the species' first, as it always did
+        Assert.True(Migration.WhyNot(Of(0), ledger).Allowed);
+    }
+
+    [Fact]
+    public void WhetherAMovePassesDoesNotHangOnWhichPokemonWereCheckedBefore()
+    {
+        // The set of what a species may learn is kept for every later check of it: a form's own moves by level were
+        // once added to that set, and from then on its plain species passed them too
+        static string? Verdict(Pokemon p) => Migration.ImpossibleSaved(SavedPokemonData.FromPokemon(p));
+        foreach (var species in PokemonDatabase.GetAll().Where(s => s.Forms != null))
+            foreach (var form in species.Forms!.Where(f => f.Learnset != null))
+            {
+                var inForm = Pokemon.InForm(species, form.Name, 50, new Random(1));
+                var plain = new Pokemon(species, 50, inForm.Gender, Nature.Hardy, false) { Id = Guid.NewGuid() };
+                // A move the form learns by level that its species can't have by any way
+                string? only = inForm.Learnset.Select(m => m.MoveName)
+                    .Except(Legality.Learnable(species)).Except(plain.Learnset.Select(m => m.MoveName)).FirstOrDefault();
+                if (only == null || MoveDatabase.Get(only) is not { } move) continue;
+                inForm.Id = Guid.NewGuid();
+                foreach (var p in new[] { inForm, plain })
+                {
+                    p.Moves.Clear();
+                    p.Moves.Add(new Move(move));
+                }
+                Assert.NotNull(Verdict(plain));
+                Assert.Null(Verdict(inForm));
+                // ... and the species itself still can't, however many of the form were let through
+                Assert.NotNull(Verdict(plain));
+                return;
+            }
+        Assert.Fail("no form of the data learns by level a move its species can't have: the test has nothing to check");
+    }
+
     // ------------------------------------------------------------------ the source as a whole
 
     [Fact]
@@ -243,7 +299,7 @@ public class PalParkMigrationTests
     public void APlatinumSaveAndAFolderOfPokemonFilesAreSourcesToo()
     {
         var mons = new Dictionary<(int, int), byte[]>();
-        for (int i = 0; i < 6; i++) mons[(0, i)] = BuildDs(new DsSpec(Personality: 0x00AB0000u + (uint)i * 0x2000, Species: 10 + i, Exp: 2000, Moves: new[] { 0, 0, 0, 0 }));
+        for (int i = 0; i < 6; i++) mons[(0, i)] = BuildDs(new DsSpec(Personality: 0x00AB0000u + (uint)i * 0x2000, Species: 10 + i, Exp: 2000, Moves: new[] { 0, 0, 0, 0 }, Ability: OwnAbility(10 + i)));
         var normal = PlatinumBody("DAWN", 0x0042_0042, mons, out var boxes);
         var platinum = Read(PlatinumFile(normal, boxes, 5, 4));
         var park = Park();
@@ -253,7 +309,7 @@ public class PalParkMigrationTests
         Assert.Equal(0x0042_0042u, park.Ledger.Sources[0].TrainerId);
 
         // Loose files count as one source, thirty to a box
-        var files = Enumerable.Range(0, 7).Select(i => Read(BuildDs(new DsSpec(Personality: 0x00CD0000u + (uint)i * 0x2000, Species: 20 + i, Exp: 2000, Moves: new[] { 0, 0, 0, 0 })))).ToList();
+        var files = Enumerable.Range(0, 7).Select(i => Read(BuildDs(new DsSpec(Personality: 0x00CD0000u + (uint)i * 0x2000, Species: 20 + i, Exp: 2000, Moves: new[] { 0, 0, 0, 0 }, Ability: OwnAbility(20 + i))))).ToList();
         var combined = Migration.Combine(files);
         Assert.Equal(ForeignKind.Files, combined.Kind);
         Assert.Equal(7, combined.Count);

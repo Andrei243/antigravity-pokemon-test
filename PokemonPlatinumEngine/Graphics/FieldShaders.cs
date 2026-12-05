@@ -264,13 +264,12 @@ in vec4 fragColor;
 in vec3 fragWorld;
 uniform vec3 inkColor;
 uniform float inkAmount;
-uniform vec4 deckOver;
 out vec4 finalColor;
-" + MirrorFunctions + @"
+" + MirrorFunctions + DeckFunctions + @"
 void main()
 {
     MirrorClip(fragWorld);
-    if (deckOver.w > 0.5 && fragWorld.y > deckOver.z && fragWorld.x >= deckOver.x && fragWorld.x <= deckOver.y) discard;
+    if (UnderDeck(fragWorld)) discard;
     finalColor = vec4(mix(fragColor.rgb, inkColor, inkAmount), 1.0);
 }";
 
@@ -444,15 +443,12 @@ uniform sampler2D texture0;
 uniform vec4 colDiffuse;
 uniform vec3 sunColor;
 uniform vec3 skyAmbient;
-// A bridge's deck over whoever is drawn (Relief.DeckOver): x0, x1 in tiles, the deck's height, and 1 while it holds.
-// Nothing of them is drawn over the deck's tiles above its height, so the boards hide whoever walks under them
-uniform vec4 deckOver;
 out vec4 finalColor;
-" + FogFunctions + CloudFunctions + MirrorFunctions + @"
+" + FogFunctions + CloudFunctions + MirrorFunctions + DeckFunctions + @"
 void main()
 {
     MirrorClip(fragWorld);
-    if (deckOver.w > 0.5 && fragWorld.y > deckOver.z && fragWorld.x >= deckOver.x && fragWorld.x <= deckOver.y) discard;
+    if (UnderDeck(fragWorld)) discard;
     vec4 texel = texture(texture0, fragTexCoord);
     if (texel.a < 0.5) discard;
     // colDiffuse's alpha is how much of the card's own colour is kept against its grey (1 for everyone)
@@ -476,15 +472,44 @@ void main()
     finalColor = vec4(texel.rgb * fragColor.rgb * colDiffuse.rgb, texel.a * colDiffuse.a);
 }";
 
-    // Shadow pass: only depth matters, but cut-out texels must not cast shadows
+    // Shadow pass: only depth matters, but cut-out texels must not cast shadows, and what a bridge's deck hides of
+    // whoever is under it casts none on its boards (the same program lays the scenery's depth down, with no deck set)
     private const string DepthFragment = @"#version 330
 in vec2 fragTexCoord;
+in vec3 fragWorld;
 uniform sampler2D texture0;
 out vec4 finalColor;
+" + DeckFunctions + @"
 void main()
 {
+    if (UnderDeck(fragWorld)) discard;
     if (texture(texture0, fragTexCoord).a < 0.5) discard;
     finalColor = vec4(1.0);
+}";
+
+    // A bridge's deck over whoever is drawn (Relief.DeckOver; style guide, "Relief", "Whoever goes under a bridge goes
+    // under it"): nothing of them is drawn above its boards over its own tiles; and beside those tiles nothing that a
+    // line through it brings down onto the boards from above. In the scene's pass the line is the camera's sight line:
+    // a head goes under the deck's near edge before the feet do, as a card turned to the camera would (the field's
+    // cards stand upright and stretched instead, and so stand taller than the deck they are about to go under). In the
+    // shadow pass it is the sun's: what stands that tall only by the stretch casts no shadow on the boards. Nought, as
+    // an unset uniform is, cuts nothing
+    private const string DeckFunctions = @"
+// x0 and x1 of the deck's tiles, the height its boards hide from, and 1 while a deck is over what is drawn
+uniform vec4 deckOver;
+// z0 and z1 of its tiles, and the height the card's foot stands at
+uniform vec4 deckSpan;
+// How far east and south a point a tile over the boards is carried by the pass's line on its way down to them, and how
+// much of a card's height is the figure's own along that line (nought: only the deck's own tiles are asked)
+uniform vec4 deckLine;
+bool UnderDeck(vec3 p)
+{
+    if (deckOver.w < 0.5 || p.y <= deckOver.z) return false;
+    if (p.x >= deckOver.x && p.x <= deckOver.y && p.z >= deckSpan.x && p.z <= deckSpan.y) return true;
+    if (deckLine.z <= 0.0) return false;
+    vec2 q = p.xz - (p.y - deckOver.z) * deckLine.xy;
+    return q.x >= deckOver.x && q.x <= deckOver.y && q.y >= deckSpan.x && q.y <= deckSpan.y
+        && (p.y - deckSpan.z) * deckLine.z < deckOver.z - deckSpan.z;
 }";
 
     // Characters and Pokémon: two-tone cel shading with a soft terminator, plus a rim light so they stand out.
@@ -509,14 +534,12 @@ uniform vec3 groundAmbient;
 uniform float shadowStrength;
 uniform float rimStrength;
 uniform vec4 flash;
-// A bridge's deck over a grown region's live rig (plan 30, the gate's owed), as the sprite program's: nought elsewhere
-uniform vec4 deckOver;
 out vec4 finalColor;
-" + ShadowFunctions + FogFunctions + CloudFunctions + MirrorFunctions + @"
+" + ShadowFunctions + FogFunctions + CloudFunctions + MirrorFunctions + DeckFunctions + @"
 void main()
 {
     MirrorClip(fragWorld);
-    if (deckOver.w > 0.5 && fragWorld.y > deckOver.z && fragWorld.x >= deckOver.x && fragWorld.x <= deckOver.y) discard;
+    if (UnderDeck(fragWorld)) discard;
     vec4 texel = texture(texture0, fragTexCoord);
     if (texel.a < 0.5) discard;
     vec3 albedo = texel.rgb * colDiffuse.rgb * fragColor.rgb;
@@ -1127,15 +1150,28 @@ void main()
     /// How far upright things are straightened on screen (0 = true perspective, 1 = no lean at all) under a
     /// camera pitched by <paramref name="pitchDeg"/>. Only the field outdoors uses it; the shadow pass never does.
     /// </summary>
-    public void SetUpright(float amount, float pitchDeg)
+    /// <param name="ground">
+    /// The drawn height the straightening is anchored at (style guide, "Relief", "The picture is straightened about the
+    /// ground the camera follows"): a vertex is drawn above the point at this height beneath it, so the ground the
+    /// player stands on keeps its true width on the picture however high it lies. Nought on the lowlands, where it
+    /// changes nothing to the bit. Anchored at nought everywhere, as it was until 2026-12-05, a hillside nine tiles up
+    /// was drawn a sixth narrower than it is deep, and the League's terraces more than a quarter.
+    /// </param>
+    public void SetUpright(float amount, float pitchDeg, float ground = 0f)
     {
+        float sin = MathF.Sin(pitchDeg * MathF.PI / 180f);
+        uprightGround = ground;
         foreach (var shader in new[] { World, Prepass, Character, Water, SoftWater, Sprite, Light })
         {
             Set(shader, "upright", amount);
-            Set(shader, "pitchSin", MathF.Sin(pitchDeg * MathF.PI / 180f));
-            Set(shader, "uprightBase", 0f);
+            Set(shader, "pitchSin", sin);
+            Set(shader, "uprightBase", CardBase(ground, sin));
         }
     }
+
+    // The height the field's straightening is anchored at this frame (SetUpright): what the mirror pass, the water's
+    // reading of the mirror and the live rigs straighten about too, so every program agrees
+    private float uprightGround;
 
     /// <summary>
     /// Straightens only the people's and the Pokémon's cards (plan 20 · J15, part s; style guide, "Rooms"): a room keeps
@@ -1190,7 +1226,7 @@ void main()
     /// </summary>
     public void BeginMirrorPass(float amount, float pitchDeg, float plane)
     {
-        var (sin, b) = Reflections.Straightening(pitchDeg, plane);
+        var (sin, b) = Reflections.Straightening(pitchDeg, plane, uprightGround);
         foreach (var shader in MirroredPrograms)
         {
             Set(shader, "upright", amount);
@@ -1204,18 +1240,65 @@ void main()
     /// The deck over the next person drawn with the sprite program (<see cref="Relief.DeckOver"/>; style guide,
     /// "Relief"), or null for none: nothing of them is drawn above it over its tiles.
     /// </summary>
-    public void SetDeckOver((float X0, float X1, float Top)? deck) =>
-        Set(Sprite, "deckOver", deck is { } d ? new Vector4(d.X0, d.X1, d.Top, 1f) : Vector4.Zero);
+    public void SetDeckOver(DeckCut? deck)
+    {
+        var (over, span) = DeckUniforms(deck);
+        // The cards' own program, and the shadow pass's: what the boards hide casts no shadow on them
+        foreach (var shader in new[] { Sprite, Depth })
+        {
+            Set(shader, "deckOver", over);
+            Set(shader, "deckSpan", span);
+        }
+    }
+
+    /// <summary>
+    /// The line a deck's cut goes by in the passes that follow (style guide, "Relief"): how far east and south a point a
+    /// tile over a deck's boards is carried on its way down to them, and how much of a card's height is the figure's own
+    /// along that line. <see cref="DeckSight"/> for the scene's pass, <see cref="DeckSun"/> for the shadow pass, nothing
+    /// for the mirror, where only what stands over the deck's own tiles is hidden.
+    /// </summary>
+    public void SetDeckLine(Vector3 line)
+    {
+        foreach (var shader in new[] { Sprite, Depth, CharacterSkinned, OutlineSkinned }) Set(shader, "deckLine", new Vector4(line, 0f));
+    }
+
+    /// <summary>
+    /// The scene's line under a camera pitched by <paramref name="pitchDeg"/> that looks north: a point is seen where
+    /// the point 1 / tan(pitch) further north and a tile lower is, and a card turned to the camera would stand cos²
+    /// of the pitch as tall as the field's upright, stretched one does.
+    /// </summary>
+    public static Vector3 DeckSight(float pitchDeg)
+    {
+        float pitch = pitchDeg * MathF.PI / 180f, cos = MathF.Cos(pitch);
+        return new Vector3(0f, 1f / MathF.Tan(pitch), cos * cos);
+    }
+
+    /// <summary>
+    /// The shadow pass's line: a shadow falls away from the sun, as far as the sun is low, and a figure is the cosine of
+    /// the camera's pitch as tall as its stretched card (<see cref="MapScene.VerticalScaleOf"/>).
+    /// </summary>
+    public static Vector3 DeckSun(Vector3 sunDirection, float pitchDeg)
+    {
+        float low = MathF.Max(0.05f, sunDirection.Y);
+        return new Vector3(sunDirection.X / low, sunDirection.Z / low, MathF.Cos(pitchDeg * MathF.PI / 180f));
+    }
+
+    private static (Vector4 Over, Vector4 Span) DeckUniforms(DeckCut? deck) => deck is { } d
+        ? (new Vector4(d.X0, d.X1, d.Top, 1f), new Vector4(d.Z0, d.Z1, d.Feet, 0f))
+        : (Vector4.Zero, Vector4.Zero);
 
     /// <summary>
     /// The deck over the next live rig of a grown region's field (plan 30, the gate's owed), on the skinned programs (the
     /// body's and the outline's), or null for none; <see cref="ClearSkinnedStraightening"/> puts it back to nought too.
     /// </summary>
-    public void SetLiveDeckOver((float X0, float X1, float Top)? deck)
+    public void SetLiveDeckOver(DeckCut? deck)
     {
-        var value = deck is { } d ? new Vector4(d.X0, d.X1, d.Top, 1f) : Vector4.Zero;
-        Set(CharacterSkinned, "deckOver", value);
-        Set(OutlineSkinned, "deckOver", value);
+        var (over, span) = DeckUniforms(deck);
+        foreach (var shader in new[] { CharacterSkinned, OutlineSkinned })
+        {
+            Set(shader, "deckOver", over);
+            Set(shader, "deckSpan", span);
+        }
     }
 
     /// <summary>Ends the mirror pass: nothing is cut off any more. Call <see cref="SetUpright"/> for the scene after it.</summary>
@@ -1233,7 +1316,8 @@ void main()
     /// </summary>
     public void SetSkinnedStraightening(float amount, float pitchDeg, float? mirrorPlane)
     {
-        var (sin, b) = mirrorPlane is { } plane ? Reflections.Straightening(pitchDeg, plane) : (MathF.Sin(pitchDeg * MathF.PI / 180f), 0f);
+        float pitchSin = MathF.Sin(pitchDeg * MathF.PI / 180f);
+        var (sin, b) = mirrorPlane is { } plane ? Reflections.Straightening(pitchDeg, plane, uprightGround) : (pitchSin, CardBase(uprightGround, pitchSin));
         foreach (var shader in new[] { CharacterSkinned, OutlineSkinned })
         {
             Set(shader, "upright", amount);
@@ -1253,6 +1337,7 @@ void main()
             Set(shader, "uprightBase", 0f);
             Set(shader, "mirrorClip", Vector2.Zero);
             Set(shader, "deckOver", Vector4.Zero);
+            Set(shader, "deckSpan", Vector4.Zero);
         }
     }
 
@@ -1263,7 +1348,7 @@ void main()
     /// </summary>
     public void SetWaterMirror(bool on, Matrix4x4 mirrorViewProjection, float plane, float pitchDeg)
     {
-        var (sin, b) = Reflections.Straightening(pitchDeg, plane);
+        var (sin, b) = Reflections.Straightening(pitchDeg, plane, uprightGround);
         Set(Water, "mirror", new Vector4(on ? 1f : 0f, plane, sin, b));
         if (on) SetMatrix(Water, "mirrorVP", mirrorViewProjection);
     }

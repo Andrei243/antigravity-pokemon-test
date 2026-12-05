@@ -107,6 +107,76 @@ public class RecordingTests
     }
 
     [Fact]
+    public void ARecordingsFilesAreLaidOnlyUnderTheNamesTheTitleReads()
+    {
+        // A report is a file someone else may send (--replay): a name that is rooted, or climbs out of the folder
+        // with "..", is no file of the title's, and nothing of such a recording is written anywhere
+        string root = Path.Combine(Path.GetTempPath(), "recording-names-" + Guid.NewGuid().ToString("N"));
+        string replayed = Path.Combine(root, "replayed");
+        Directory.CreateDirectory(root);
+        try
+        {
+            foreach (string name in new[] { Path.Combine("..", "escaped.json"), Path.Combine(root, "rooted.json"), "notes.txt", "sub/save1.json" })
+            {
+                var crafted = new InputRecording
+                {
+                    GameVersion = "t", DataVersion = GameDataFiles.Version,
+                    Saves = { ["save1.json"] = new byte[] { 9 }, [name] = new byte[] { 1, 2, 3 } }
+                };
+                using var stream = new MemoryStream();
+                crafted.Write(stream);
+                stream.Position = 0;
+                var read = InputRecording.Read(stream);
+                Assert.Contains("never reads", read.Refusal());
+                Assert.Throws<RecordingRefusedException>(() => new MoviePlayer(read));
+                Assert.Throws<InvalidDataException>(() => read.LaySaves(replayed));
+                // Not even the good file beside the stray one was laid
+                Assert.False(Directory.Exists(replayed) && Directory.EnumerateFileSystemEntries(replayed).Any(), $"something was laid for {name}");
+                Assert.False(File.Exists(Path.Combine(root, "escaped.json")), "a file was written outside the replay's folder");
+                Assert.False(File.Exists(Path.Combine(root, "rooted.json")), "a rooted name was written");
+            }
+            // Every name the title reads is laid, as before
+            var whole = new InputRecording { GameVersion = "t", DataVersion = GameDataFiles.Version };
+            foreach (string name in InputRecording.TitleFiles) whole.Saves[name] = new byte[] { 7 };
+            Assert.Null(whole.Refusal());
+            whole.LaySaves(replayed);
+            Assert.Equal(InputRecording.TitleFiles.Order(), Directory.GetFiles(replayed).Select(Path.GetFileName).Order());
+            Assert.Contains("save1.json", InputRecording.TitleFiles);
+            Assert.Contains("autosave.bak", InputRecording.TitleFiles);
+        }
+        finally
+        {
+            try { Directory.Delete(root, true); } catch (IOException) { }
+        }
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(int.MaxValue)]
+    public void ARecordingWhoseCountsAreImpossibleIsToldAsDamaged(int count)
+    {
+        // The header as Write lays it, with the number of the title's files replaced: read on trust, a negative count
+        // threw from inside the reader and a huge one asked for gigabytes, neither of which --replay catches
+        using var stream = new MemoryStream();
+        using (var zip = new System.IO.Compression.GZipStream(stream, System.IO.Compression.CompressionLevel.Fastest, leaveOpen: true))
+        using (var w = new BinaryWriter(zip, System.Text.Encoding.UTF8))
+        {
+            w.Write("PPMOVIE");
+            w.Write(InputRecording.FormatVersion);
+            w.Write("t");
+            w.Write(GameDataFiles.Version);
+            w.Write(1);
+            w.Write("{}");
+            w.Write(0L);
+            w.Write("");
+            w.Write(count);
+        }
+        stream.Position = 0;
+        var damaged = Assert.Throws<InvalidDataException>(() => InputRecording.Read(stream));
+        Assert.Contains("damaged", damaged.Message);
+    }
+
+    [Fact]
     public void ARecordingOfOtherDataIsRefusedWithItsReason()
     {
         var other = new InputRecording { DataVersion = "0123456789abcdef" };

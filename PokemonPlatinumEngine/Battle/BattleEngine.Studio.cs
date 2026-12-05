@@ -131,7 +131,7 @@ public partial class BattleEngine
         if (studio.Premiere)
         {
             interlude.Enqueue(new Line(Text.Of(take.Stars >= 4 ? "studio.premiere.cheers" : take.Stars >= 2 ? "studio.premiere.claps" : "studio.premiere.murmurs"), null));
-            interlude.Enqueue(new Line(Text.Of("studio.premiere.boxOffice", ("tickets", StudioFilms.BoxOffice(studio.Film, take.Stars).ToString("N0", System.Globalization.CultureInfo.InvariantCulture))), null));
+            interlude.Enqueue(new Line(Text.Of("studio.premiere.boxOffice", ("tickets", Text.Grouped(StudioFilms.BoxOffice(studio.Film, take.Stars)))), null));
         }
         HUD.MenuState = BattleMenuState.Message;
         Pump();

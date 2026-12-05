@@ -888,13 +888,29 @@ public partial class GameEngine
         // Party_HealAllMembers when the partner flag is set)
         if (!isDefeat && partner != null && flow.Battle != null) flow.Party.HealAll();
 
+        // What the places with balls of their own keep of a battle (the Safari Game's balls, the Catching Show's and
+        // the Bug-Catching Contest's catch) is kept as the battle ends; what it leads to (a question, the game's end)
+        // waits for the field. An evolution played first once cut all of it off: a contest's catch was in neither the
+        // contest nor the team, and its Sport Balls were given back (found 2026-12-05)
+        afterTheEvolutions = null;
+        Action? owed = isDefeat ? null : KeepWhatTheBattleLeft();
+
         // Pokémon that gained a level evolve now that the battle is over, before the field comes back, and so do
         // those waiting for the battle's end (Sirfetch'd's critical hits)
         if (!isDefeat && flow.Battle != null)
         {
             var evolutions = FindEvolutions(flow.Battle.LeveledUp, EvolutionTrigger.LevelUp, cancellable: true);
             evolutions.AddRange(FindEvolutions(flow.Party.Members.Where(p => evolutions.All(r => r.Pokemon != p)), EvolutionTrigger.BattleEnd, cancellable: true));
-            if (PlayEvolutions(evolutions, GameState.Overworld)) return;
+            if (PlayEvolutions(evolutions, GameState.Overworld))
+            {
+                // The field comes back from the evolution's scene, not from here: what is owed is done there (FinishEvolution)
+                afterTheEvolutions = () =>
+                {
+                    PokemonModels.Trim(flow.Party.Members.Select(p => p.LookName));
+                    owed?.Invoke();
+                };
+                return;
+            }
         }
 
         StartTransition(GameState.Overworld, () =>
@@ -917,17 +933,41 @@ public partial class GameEngine
                 }
             }
             PlayFieldMusic();
-            // The Safari Game keeps the balls the battle didn't throw, and ends with the last of them
-            if (flow.Safari.Active && flow.Battle?.Kind == BattleKind.Safari)
-            {
-                flow.Safari.Balls = flow.Battle.SpecialBalls;
-                if (flow.Safari.OutOfBalls) StartScript(FieldScripts.SafariOutOfBalls);
-            }
-            // A catch in Pal Park is the Catching Show's next (plan 06 · R16b)
-            AfterParkBattle();
-            // A battle of the Bug-Catching Contest: its balls, its catch, its last ball (plan 15 · E5)
-            AfterContestBattle();
+            owed?.Invoke();
         });
+    }
+
+    // What a battle's end owes the field once an evolution's scene has brought it back: the foes' models let go, and
+    // the next step of the Safari Game, the Catching Show or the Bug-Catching Contest (EndBattle, FinishEvolution)
+    private Action? afterTheEvolutions;
+
+    /// <summary>
+    /// What a battle leaves the places that hand out balls of their own, kept as the battle ends: the Safari Game the
+    /// balls not thrown, the Catching Show its catch, the Bug-Catching Contest its balls and its catch. Gives back what
+    /// follows from it once the field is on screen again (the Safari Game's end with its last ball, the show's with its
+    /// sixth catch, the contest's question of which to keep or its end with its last ball), or null where nothing does.
+    /// </summary>
+    private Action? KeepWhatTheBattleLeft()
+    {
+        if (flow.Battle is not { } fought) return null;
+        Action? safari = null;
+        // The Safari Game keeps the balls the battle didn't throw, and ends with the last of them
+        if (flow.Safari.Active && fought.Kind == BattleKind.Safari)
+        {
+            flow.Safari.Balls = fought.SpecialBalls;
+            safari = () => { if (flow.Safari.OutOfBalls) StartScript(FieldScripts.SafariOutOfBalls); };
+        }
+        // A catch in Pal Park is the Catching Show's next (plan 06 · R16b)
+        var park = AfterParkBattle(fought);
+        // A battle of the Bug-Catching Contest: its balls, its catch, its last ball (plan 15 · E5)
+        var contest = AfterContestBattle(fought);
+        if (safari == null && park == null && contest == null) return null;
+        return () =>
+        {
+            safari?.Invoke();
+            park?.Invoke();
+            contest?.Invoke();
+        };
     }
 
     /// <summary>

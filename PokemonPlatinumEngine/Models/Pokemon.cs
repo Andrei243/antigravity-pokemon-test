@@ -1522,6 +1522,8 @@ public class Pokemon
         {
             if (i < Moves.Count && Moves[i].Data == other.Moves[i].Data)
             {
+                // (the PP Ups before the PP: they are what the PP may rise to)
+                Moves[i].PPUps = other.Moves[i].PPUps;
                 Moves[i].CurrentPP = other.Moves[i].CurrentPP;
                 Moves[i].Mastered = other.Moves[i].Mastered;
             }

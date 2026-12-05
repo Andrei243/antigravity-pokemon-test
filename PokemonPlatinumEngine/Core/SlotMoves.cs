@@ -43,6 +43,8 @@ public static class SlotMoves
         foreach (var p in save.BoxStorage) Add(p);
         if (save.DayCare != null)
             foreach (var place in save.DayCare.Places) Add(place?.Pokemon);
+        // (and whoever is kept for want of a place in the boxes: the save's own all the same)
+        foreach (var p in save.HeldAside ?? new()) Add(p);
         return ids;
     }
 
@@ -123,12 +125,16 @@ public static class SlotMoves
         t.Pastimes.Waiting = receipt.Pokemon.ToList();
         (t.Receipts ??= new()).Add(receipt);
         if (!SaveSlots.Write(paths, to, t)) return MigrationBlock.CouldNotSave;
+        // An autosave of either slot is that slot's game as it was before the move (plan 12 · Q3): taken up after it,
+        // the six would be in both saves, or in neither. It goes with the write, as a save by hand takes it away
+        AutosaveFile.ClearFor(paths, to);
         if (stopAfter?.Invoke(1) == true) return MigrationBlock.CouldNotSave;
 
         // 2: the source lets them go, with the receipt
         TakeOut(s, ids);
         (s.Receipts ??= new()).Add(receipt);
         if (!SaveSlots.Write(paths, from, s)) return MigrationBlock.CouldNotSave;
+        AutosaveFile.ClearFor(paths, from);
         if (stopAfter?.Invoke(2) == true) return MigrationBlock.CouldNotSave;
 
         // 3 and 4: the receipt closed in the receiving save and then in the source
@@ -182,6 +188,11 @@ public static class SlotMoves
         }
         // Either save damaged: leave the receipt open until it can be read
         if (to.Save == null) return false;
+
+        // The move goes forward from here, and an autosave of either slot is from before it (nothing was played since):
+        // it goes, as it does with Move's own writes, wherever between them the last run stopped
+        AutosaveFile.ClearFor(paths, receipt.From);
+        AutosaveFile.ClearFor(paths, receipt.To);
 
         // The source lets go of them, with the receipt (the second write)
         if (from.Save != null)

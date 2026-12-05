@@ -298,8 +298,18 @@ public sealed class Hub
         var fromA = room.Offers[0]!;
         var fromB = room.Offers[1]!;
         room.ResetTrade();
-        if (fromA.Id == fromB.Id)
+        // Whose each is, looked at a second time as the trade is written. An offer is checked when it is made, and a
+        // player on two connections (Greet takes several) could offer one Pokémon in two rooms and confirm both: the
+        // log would give it to both partners. By now the first of the two trades has given it away, or holds it open
+        bool Lost(Member from, SavedPokemonData offered)
         {
+            var id = offered.Id!.Value;
+            var owner = store.OwnerOf(id);
+            return owner != null && owner != from.FriendCode || store.InOpenTrade(id);
+        }
+        if (fromA.Id == fromB.Id || Lost(a, fromA) || Lost(b, fromB))
+        {
+            if (fromA.Id != fromB.Id) log.LogWarning("A trade between {A} and {B} was confirmed with a Pokémon the log gives to someone else by now", a.FriendCode, b.FriendCode);
             a.Send(new Refused(RefusalCode.Duplicate));
             b.Send(new Refused(RefusalCode.Duplicate));
             a.Send(new TradeCancelled());
