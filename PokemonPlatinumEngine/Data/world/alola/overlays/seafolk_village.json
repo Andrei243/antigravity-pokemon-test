@@ -93,7 +93,7 @@
         "The sea folk have lived on these stilts since before there were trials. The sea gives, and the sea takes, and we say thank you both times."
       ]
     },
-    "girl": {
+    "girl": { "script": "WardrobeGiftSeafolkShorts",
       "name": "Girl",
       "npcType": "Lass",
       "dialog": [

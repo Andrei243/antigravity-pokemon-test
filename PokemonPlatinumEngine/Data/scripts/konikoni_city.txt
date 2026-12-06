@@ -51,3 +51,15 @@ label After
   speaker kahuna_olivia "Olivia"
   say "Two stamps down, two to go! The other kahunas won't go easy on you either."
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftJewelSkirt
+  if flag FLAG_WD_GIFT_JEWEL_SKIRT goto OwnJewelSkirt
+  say "This skirt was the colour of a stone in Olivia's shop. It never suited me. You have it."
+  wardrobe give "jewel_skirt"
+  setflag FLAG_WD_GIFT_JEWEL_SKIRT
+  say "A stone shines when it's polished. So does a skirt when it's worn."
+  end
+label OwnJewelSkirt
+  sayown
+  end

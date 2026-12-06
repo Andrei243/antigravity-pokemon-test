@@ -170,3 +170,15 @@ script HughAndPlasma
 script PhotoSpot
   photo spot "unova_nimbasa_lights"
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftRunwayBow
+  if flag FLAG_WD_GIFT_RUNWAY_BOW goto OwnRunwayBow
+  say "I bought this bow to wear on the runway one day. You'd suit it better!"
+  wardrobe give "runway_bow"
+  setflag FLAG_WD_GIFT_RUNWAY_BOW
+  say "Walk tall in it. That's what Elesa would say."
+  end
+label OwnRunwayBow
+  sayown
+  end

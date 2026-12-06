@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "alabaster_base_camp.frost_pack", "name": "Parcel", "npcType": "ItemBall", "x": 47, "y": 83, "facing": "Down", "script": "WardrobeFindFrostPack", "hiddenBy": "FLAG_WD_FOUND_FROST_PACK" }
+  ],
   // The Icelands Camp (plan 23 · Z20, second part): the Galaxy Team's fifth base camp, in the south of the Alabaster
   // Icelands, fenced round as the other camps are, where the front gate's guards and the other camps' wardens put the
   // player down and its own warden takes them back to the village or on to another camp (alabaster_base_camp.txt). The

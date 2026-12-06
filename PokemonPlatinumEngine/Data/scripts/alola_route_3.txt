@@ -53,3 +53,9 @@ script ScanCyndaquil
   wildbattle "Cyndaquil" 12
   setflag FLAG_DAILY_ALOLA_SCAN_CYNDAQUIL_MET
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindCliffsideTee
+  setflag FLAG_WD_FOUND_CLIFFSIDE_TEE
+  wardrobe find "cliffside_tee"
+  end

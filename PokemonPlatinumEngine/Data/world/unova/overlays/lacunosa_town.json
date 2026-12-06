@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "lacunosa_town.curfew_shirt", "name": "Parcel", "npcType": "ItemBall", "x": 655, "y": 179, "facing": "Down", "script": "WardrobeFindCurfewShirt", "hiddenBy": "FLAG_WD_FOUND_CURFEW_SHIRT" }
+  ],
   // Lacunosa Town (plan 22 · U7, part b): the town of early nights at the foot of the great hole, Black 2's, our words. Its people keep
   // indoors after dark, so the streets are empty at night (FLAG_UNOVA_LACUNOSA_NIGHT, set and cleared by the town's own arrival).
   // As the player first comes in from Route 13 (668 to 671, 183, or from the north, 667, 171 to 172; VAR_UNOVA_LACUNOSA 0)

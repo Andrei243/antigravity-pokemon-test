@@ -37,7 +37,7 @@
       "npcType": "Lass",
       "dialog": [ "There's a huge Pokémon asleep on the road south! It's been snoring there for three days!" ]
     },
-    "woman": {
+    "woman": { "script": "WardrobeGiftOldTownShirt",
       "name": "Woman",
       "npcType": "Lady",
       "still": true,

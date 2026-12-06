@@ -29,7 +29,7 @@
       "name": "Boy",
       "dialog": [ "Climb to the lookout at the top of town. On a clear day you can see halfway across Unova from there." ]
     },
-    "5": {
+    "5": { "script": "WardrobeGiftLookoutBeret",
       "name": "Artist",
       "dialog": [ "I come up here every morning to paint the hills. The light is never the same twice." ]
     },

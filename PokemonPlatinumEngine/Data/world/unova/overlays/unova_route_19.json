@@ -6,6 +6,7 @@
   "baseSpots": [ { "x": 63, "z": 689, "kind": "Tree", "room": 2 } ],
   // A gathering spot of plan 39 · CR2, shown once the crafting kit is in the bag
   "npcs": [
+    { "id": "unova_route_19.sprout_cap", "name": "Parcel", "npcType": "ItemBall", "x": 72, "y": 689, "facing": "Down", "script": "WardrobeFindSproutCap", "hiddenBy": "FLAG_WD_FOUND_SPROUT_CAP" },
     {"id": "unova_route_19.gather", "name": "Herb bush", "npcType": "GatherPlant", "x": 76, "y": 691, "facing": "Down", "shownBy": "FLAG_GOT_CRAFTING_KIT"}
   ],
   "bgmTrack": "unova/route19",

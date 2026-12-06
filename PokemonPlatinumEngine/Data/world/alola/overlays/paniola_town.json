@@ -18,7 +18,7 @@
   "people": {
     "zygarde_cell_1": { "name": "Zygarde Cell", "npcType": "ZygardeCell", "script": "ZygardeCell", "still": true },
     "hau": { "name": "Hau", "npcType": "hau", "script": "Hau", "still": true, "hiddenBy": "FLAG_ALOLA_HAU_PANIOLA_DONE", "shownBy": "FLAG_ALOLA_SAILED_TO_AKALA" },
-    "cowgirl": {
+    "cowgirl": { "script": "WardrobeGiftPaniolaHat",
       "name": "Cowgirl",
       "npcType": "cowgirl",
       "dialog": [ "Yee-haw! Er, I mean, alola! The ranch is just north. Mind the Tauros, they don't stop for anybody." ]

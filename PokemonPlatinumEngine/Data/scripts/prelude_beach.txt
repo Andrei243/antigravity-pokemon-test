@@ -149,3 +149,9 @@ script Stone
 label Plain
   text "A smooth grey stone, warm to the touch. The air above it shimmers faintly."
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindShoreSandals
+  setflag FLAG_WD_FOUND_SHORE_SANDALS
+  wardrobe find "shore_sandals"
+  end

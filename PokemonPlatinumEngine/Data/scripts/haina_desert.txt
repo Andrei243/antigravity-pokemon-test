@@ -18,3 +18,9 @@ script Hapu
   setflag FLAG_ALOLA_HAPU_RUINS_DONE
   setvar VAR_ALOLA_HAPU 2
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindHainaBackpack
+  setflag FLAG_WD_FOUND_HAINA_BACKPACK
+  wardrobe find "haina_backpack"
+  end

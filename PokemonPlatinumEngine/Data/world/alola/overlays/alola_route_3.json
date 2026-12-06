@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "alola_route_3.cliffside_tee", "name": "Parcel", "npcType": "ItemBall", "x": 318, "y": 66, "facing": "Down", "script": "WardrobeFindCliffsideTee", "hiddenBy": "FLAG_WD_FOUND_CLIFFSIDE_TEE" }
+  ],
   // Route 3 (plan 23 · Z5, second part): drawn by hand, our words. Up from Route 2 to a road along the island's northern
   // cliffs, over a gorge by a wooden bridge and above Kala'e Bay to Melemele Meadow in the north-east. Hau waits on the
   // road east of the bridge once the girl's little Pokémon is found in the meadow, and battles on the way back

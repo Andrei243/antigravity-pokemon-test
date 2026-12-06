@@ -26,3 +26,15 @@ script Sundial
   objective kalosLooker
   endscene
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftSundialSkirt
+  if flag FLAG_WD_GIFT_SUNDIAL_SKIRT goto OwnSundialSkirt
+  say "I wore this skirt to watch the sundial glow. It never glowed. You try!"
+  wardrobe give "sundial_skirt"
+  setflag FLAG_WD_GIFT_SUNDIAL_SKIRT
+  say "If it hums at you, tell me straight away."
+  end
+label OwnSundialSkirt
+  sayown
+  end

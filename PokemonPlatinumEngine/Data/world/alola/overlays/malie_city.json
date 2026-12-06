@@ -81,7 +81,7 @@
       "hiddenBy": "FLAG_ALOLA_MALIE_HAU_DONE",
       "shownBy": "FLAG_ALOLA_AT_MALIE"
     },
-    "tourist": {
+    "tourist": { "script": "WardrobeGiftGardenSandals",
       "name": "Tourist",
       "npcType": "Lady",
       "dialog": [

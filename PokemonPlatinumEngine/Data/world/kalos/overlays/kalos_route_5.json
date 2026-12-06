@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "kalos_route_5.skater_sneakers", "name": "Parcel", "npcType": "ItemBall", "x": 264, "y": 369, "facing": "Down", "script": "WardrobeFindSkaterSneakers", "hiddenBy": "FLAG_WD_FOUND_SKATER_SNEAKERS" }
+  ],
   // Route 5, the Skaters' Lane (plan 23 · Z2, second part): drawn by hand, our words. West from Lumiose City's Vert
   // gate to Camphrier Town: a lane between meadows of tall grass, a paved square in its middle where Kalos's skaters
   // practise their turns, and the friends waiting near its west end (kalos_route_5.txt). Its song is Route 2's

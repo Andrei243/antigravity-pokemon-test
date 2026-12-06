@@ -45,7 +45,7 @@
     "4": { "name": "Rood", "npcType": "rood", "script": "Rood", "still": true, "hiddenBy": "FLAG_UNOVA_HIDE_ROOD_DOOR" },
     "5": { "name": "{rival}", "npcType": "hugh", "still": true, "hiddenBy": "FLAG_UNOVA_HIDE_HUGH_DRIFTVEIL", "dialog": [ "Hold it right there!" ] },
     "6": { "name": "Clay", "npcType": "clay", "script": "ClayOutside", "still": true, "hiddenBy": "FLAG_UNOVA_HIDE_CLAY_DRIFTVEIL" },
-    "9": {
+    "9": { "script": "WardrobeGiftDocksideCap",
       "name": "Backers",
       "npcType": "backers_f",
       "dialog": [ "Welcome to Driftveil! Ships from all over the world tie up at our docks." ]

@@ -98,3 +98,9 @@ script Keeper
   say "There, all rested. Any Pokémon you can't carry, I'll send back to the pastures for you."
   pc
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindSaltKerchief
+  setflag FLAG_WD_FOUND_SALT_KERCHIEF
+  wardrobe find "salt_kerchief"
+  end

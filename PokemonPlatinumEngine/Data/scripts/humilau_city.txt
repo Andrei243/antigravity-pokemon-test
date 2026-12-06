@@ -112,3 +112,15 @@ label Leaves
   fade in
   endscene
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftShallowsSkirt
+  if flag FLAG_WD_GIFT_SHALLOWS_SKIRT goto OwnShallowsSkirt
+  say "I brought two summer skirts and I only ever wear one. Have the other!"
+  wardrobe give "shallows_skirt"
+  setflag FLAG_WD_GIFT_SHALLOWS_SKIRT
+  say "Light and cool. You'll want nothing else in Humilau."
+  end
+label OwnShallowsSkirt
+  sayown
+  end

@@ -43,3 +43,9 @@ label Fought
   setvar VAR_UNOVA_UNDELLA 1
   endscene
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindBaySneakers
+  setflag FLAG_WD_FOUND_BAY_SNEAKERS
+  wardrobe find "bay_sneakers"
+  end

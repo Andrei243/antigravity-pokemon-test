@@ -75,7 +75,7 @@
       "npcType": "twin",
       "dialog": [ "The roller coaster went whoosh, whoosh! Just like Quick Attack!" ]
     },
-    "18": {
+    "18": { "script": "WardrobeGiftRunwayBow",
       "name": "Pokéfan",
       "npcType": "pokefan_f",
       "dialog": [ "Nimbasa's Gym Leader, Elesa, is a fashion model! I'd love to see her walk the runway!" ]

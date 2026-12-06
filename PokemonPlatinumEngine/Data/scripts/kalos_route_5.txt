@@ -53,3 +53,9 @@ script Trevor
   speaker trevor "Trevor"
   say "Um. Four new kinds. I wrote them all down."
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindSkaterSneakers
+  setflag FLAG_WD_FOUND_SKATER_SNEAKERS
+  wardrobe find "skater_sneakers"
+  end

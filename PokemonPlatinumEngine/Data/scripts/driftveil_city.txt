@@ -183,3 +183,15 @@ script ClayOutside
 script PhotoSpot
   photo spot "unova_driftveil_market"
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftDocksideCap
+  if flag FLAG_WD_GIFT_DOCKSIDE_CAP goto OwnDocksideCap
+  say "A sailor left this cap on the quay. You look like you could use a cap."
+  wardrobe give "dockside_cap"
+  setflag FLAG_WD_GIFT_DOCKSIDE_CAP
+  say "Keep the peak low when the wind blows off the docks."
+  end
+label OwnDocksideCap
+  sayown
+  end

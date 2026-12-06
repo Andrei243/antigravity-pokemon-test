@@ -39,7 +39,7 @@
       "still": true,
       "dialog": [ "The Gym up there is a wall of rock inside! Its Leader climbs it every morning before breakfast." ]
     },
-    "swimmer": {
+    "swimmer": { "script": "WardrobeGiftShorelineShorts",
       "name": "Swimmer",
       "npcType": "Lass",
       "dialog": [ "The sea here is cold, but the beach is the best in Kalos. Ask anyone from Cyllage!" ]

@@ -1,0 +1,7 @@
+# kalos_route_15 (plan 47 · WD7b): the clothes given or found here
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindAbandonedBackpack
+  setflag FLAG_WD_FOUND_ABANDONED_BACKPACK
+  wardrobe find "abandoned_backpack"
+  end

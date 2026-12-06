@@ -115,3 +115,15 @@ script RunwayTreasure
   setflag FLAG_UNOVA_HIDE_RUNWAY_KIDS
   endscene
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftFlightTrousers
+  if flag FLAG_WD_GIFT_FLIGHT_TROUSERS goto OwnFlightTrousers
+  say "Rangers and pilots both need strong knees. These trousers have plenty. Here."
+  wardrobe give "flight_trousers"
+  setflag FLAG_WD_GIFT_FLIGHT_TROUSERS
+  say "They've climbed in and out of more cargo planes than I can count."
+  end
+label OwnFlightTrousers
+  sayown
+  end

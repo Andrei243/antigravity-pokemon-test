@@ -23,7 +23,7 @@
       "npcType": "backpacker_m",
       "dialog": [ "First stop, the tourist bureau. Second stop, the volcano. Third stop, the beach. Fourth stop, a nap." ]
     },
-    "woman": {
+    "woman": { "script": "WardrobeGiftBureauVisor",
       "name": "Woman",
       "npcType": "Lady",
       "dialog": [ "The trial captains of Akala are Lana, Kiawe and Mallow. The nearest is Lana's, up past Paniola." ]

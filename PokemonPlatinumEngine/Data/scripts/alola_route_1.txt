@@ -56,3 +56,9 @@ script Kukui
   speaker "Prof. Kukui"
   say "Iki Town is just north of here. The kahuna's waiting!"
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindGullCap
+  setflag FLAG_WD_FOUND_GULL_CAP
+  wardrobe find "gull_cap"
+  end
