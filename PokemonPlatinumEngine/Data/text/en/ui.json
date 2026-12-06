@@ -4223,7 +4223,7 @@
     "titanCantBeCaught": "The Titan knocked the Ball away! A Titan can't be caught!",
     "defeatedTheTitan": "{player} defeated the Titan {pokemon}!",
     "rogueMega": "Wild energy surges! {pokemon} Mega Evolved by itself into Mega {species}!",
-    "rogueAura": "The Rogue Mega {pokemon} burns with a crimson aura!",
+    "rogueAura": "{pokemon} burns with a rogue's crimson aura!",
     "rogueCantBeCaught": "The crimson aura threw the Ball back! It can't be caught!",
     "rogueNoRunning": "The Rogue Mega won't let you get away!",
     "defeatedTheRogue": "{player} calmed the Rogue Mega {pokemon}!",
