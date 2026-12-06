@@ -16,7 +16,12 @@
   // The districts, each a rectangle of the city (the first holding a tile wins): Centrico Plaza round the tower of light
   // in the middle, then Jaune in the north, Bleu in the south, Vert in the west and Rouge in the east, named after the
   // plazas of Z2's city
+  // The Wild Zones (plan 23 · Z22) come first, so their fenced ground is theirs and not the district's round them
   "areas": [
+    { "key": "za_wild_zone_1", "x": 132, "z": 128, "width": 26, "depth": 6 },
+    { "key": "za_wild_zone_2", "x": 133, "z": 82, "width": 23, "depth": 4 },
+    { "key": "za_wild_zone_3", "x": 77, "z": 110, "width": 15, "depth": 6 },
+    { "key": "za_wild_zone_4", "x": 124, "z": 110, "width": 15, "depth": 6 },
     { "key": "za_centrico", "x": 84, "z": 98, "width": 48, "depth": 24 },
     { "key": "za_jaune", "x": 32, "z": 32, "width": 160, "depth": 66 },
     { "key": "za_bleu", "x": 32, "z": 122, "width": 160, "depth": 70 },

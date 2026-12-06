@@ -223,6 +223,8 @@ if (mode == "paldea") h.PaldeaMode();
 if (mode == "leftovers") h.LeftoversMode();
 // Plan 23 · Z21: the Lumiose era's city, Hotel Z and its rooms (not part of all)
 if (mode == "lumiose") h.LumioseEraMode();
+// Plan 23 · Z22: the Lumiose era's first four Wild Zones and its Rogue Mega Absol (not part of all)
+if (mode == "wildzones") h.LumioseZonesMode();
 if (mode == "alola") h.AlolaMode();
 if (mode == "ulaula") h.UlaulaMode();
 // Plan 23 · Z6: the rest of Akala and a totem's battle

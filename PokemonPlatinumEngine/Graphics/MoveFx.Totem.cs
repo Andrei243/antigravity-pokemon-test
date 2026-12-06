@@ -19,6 +19,10 @@ internal static partial class MoveFx
 
     private static readonly Color TotemGold = Rgb(255, 196, 64), TotemEmber = Rgb(236, 112, 40), TotemHalo = Rgb(255, 226, 150);
 
+    // A Rogue Mega's aura (plan 23 · Z22; style guide, "Stage", "A rogue's aura"): the same wisps in crimson and a
+    // violet heart, Lumiose's wild energy, so a rogue is never taken for a totem
+    private static readonly Color RogueCrimson = Rgb(220, 36, 64), RogueViolet = Rgb(132, 40, 168), RogueHalo = Rgb(255, 150, 176);
+
     /// <summary>Every totem on the field in its aura, as far as it can be seen.</summary>
     public static void Totems(BattleAnimator anim, FxPlaces places, FxList fx)
     {
@@ -31,15 +35,16 @@ internal static partial class MoveFx
                 float shown = anim.LastingShown(side, slot);
                 if (shown <= 0f) continue;
                 float k = shown * Math.Clamp(v.TotemAge / TotemRise, 0f, 1f);
-                TotemAura(places.Feet(side, slot), places.Height(side, slot), places.HalfWidth(side, slot), anim.Time, slot * 41 + s * 113 + 5, k, fx);
+                TotemAura(places.Feet(side, slot), places.Height(side, slot), places.HalfWidth(side, slot), anim.Time, slot * 41 + s * 113 + 5, k, fx, anim.RogueAura);
             }
     }
 
     /// <summary>One totem's aura at strength <paramref name="k"/> (0..1): see the file's header. At most <see cref="TotemCap"/> quads.</summary>
-    public static void TotemAura(Vector3 feet, float h, float w, float time, int seed, float k, FxList fx)
+    public static void TotemAura(Vector3 feet, float h, float w, float time, int seed, float k, FxList fx, bool rogue = false)
     {
         if (k <= 0.004f) return;
-        fx.Flat(FxShape.Glow, feet + Vector3.UnitY * h * 0.02f, Vector3.UnitY, w + h * 0.25f, Fx.Fade(TotemEmber, k * 0.5f));
+        Color gold = rogue ? RogueCrimson : TotemGold, ember = rogue ? RogueViolet : TotemEmber, halo = rogue ? RogueHalo : TotemHalo;
+        fx.Flat(FxShape.Glow, feet + Vector3.UnitY * h * 0.02f, Vector3.UnitY, w + h * 0.25f, Fx.Fade(ember, k * 0.5f));
         for (int i = 0; i < 6; i++)
         {
             float u = Loop(time / TotemWispTime + i / 6f + Fx.Rand(seed, i, 611) * 0.1f);
@@ -48,11 +53,11 @@ internal static partial class MoveFx
             var p = feet + new Vector3(side * w * (1.05f - 0.35f * u), h * (0.08f + 0.85f * u), h * 0.05f * Fx.Signed(seed, i, 612));
             float a = k * MathF.Sin(u * MathF.PI);
             float size = h * (0.17f - 0.05f * u);
-            fx.Sprite(FxShape.Wisp, p, size, Fx.Fade(i % 3 == 0 ? TotemEmber : TotemGold, a), FxBlend.Alpha, side * 0.3f);
-            fx.Sprite(FxShape.Glow, p, size * 1.5f, Fx.Fade(TotemHalo, a * 0.45f));
+            fx.Sprite(FxShape.Wisp, p, size, Fx.Fade(i % 3 == 0 ? ember : gold, a), FxBlend.Alpha, side * 0.3f);
+            fx.Sprite(FxShape.Glow, p, size * 1.5f, Fx.Fade(halo, a * 0.45f));
         }
         // A glint over the head for a fifth of a second once in each round
         float t = Loop(time / 2.2f + Fx.Rand(seed, 0, 613));
-        if (t < 0.09f) fx.Sprite(FxShape.Spark, feet + Vector3.UnitY * h * 1.06f, h * 0.08f, Fx.Fade(TotemHalo, k * MathF.Sin(t / 0.09f * MathF.PI)));
+        if (t < 0.09f) fx.Sprite(FxShape.Spark, feet + Vector3.UnitY * h * 1.06f, h * 0.08f, Fx.Fade(halo, k * MathF.Sin(t / 0.09f * MathF.PI)));
     }
 }

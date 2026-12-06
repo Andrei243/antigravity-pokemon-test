@@ -412,7 +412,8 @@ public sealed partial class BattleCore : IBattleContext
         partnerController = setup.PartnerController;
         Kind = setup.Kind;
         PlayerTrainer = setup.PlayerTrainer;
-        CannotFlee = setup.CannotFlee;
+        // A Rogue Mega can't be run from, whatever the setup says (plan 23 · Z22)
+        CannotFlee = setup.CannotFlee || setup.Kind == BattleKind.Rogue;
         FirstBattle = setup.FirstBattle;
         Frontier = setup.Frontier;
         Link = setup.Link;
@@ -906,6 +907,8 @@ public sealed partial class BattleCore : IBattleContext
         }
 
         AnnounceFormat();
+        // A Rogue Mega takes its Mega form, then its aura (plan 23 · Z22)
+        RogueMegaEvolves();
         // A trial's totem is wrapped in its aura (plan 23 · Z6)
         RaiseTheTotemsAura();
         // A raid's boss Dynamaxes for the whole battle (plan 33 · GL3)
@@ -1358,7 +1361,7 @@ public sealed partial class BattleCore : IBattleContext
         }
         if (CannotFlee)
         {
-            Say(Text.Of("battle.thereNoGettingAway"));
+            Say(Text.Of(IsRogue ? "battle.rogueNoRunning" : "battle.thereNoGettingAway"));
             return;
         }
         // The Great Marsh and Pal Park can always be left
@@ -1539,6 +1542,7 @@ public sealed partial class BattleCore : IBattleContext
         else
         {
             Say(IsHorde ? Text.Of("battle.defeatedTheHorde", ("player", playerName))
+                : RogueFell ? Text.Of("battle.defeatedTheRogue", ("player", playerName), ("pokemon", rogue!.DisplayName))
                 : TotemFell ? Text.Of(Totem!.Titan ? "battle.defeatedTheTitan" : "battle.defeatedTheTotem",("player", playerName), ("pokemon", totem!.DisplayName))
                 : Text.Of("battle.defeatedTheWild", ("player", playerName), ("pokemon", JoinNames(EnemySlots.Where(b => b.Pokemon != null).Select(b => b.Pokemon!.DisplayName)))));
         }

@@ -1356,6 +1356,15 @@ public partial class GameEngine
             game.MeetWildPokemon(wild, BattleKind.Normal, cannotFlee: true, sos: !aura.Titan, totem: aura);
         }
 
+        /// <summary>A Rogue Mega Evolution (plan 23 · Z22): alone, under its aura, its Mega form's model asked for behind the fade.</summary>
+        public void RogueBattle(Pokemon wild, Battle.Sim.TotemAura aura)
+        {
+            game.flow.ScriptOutcome = BattleOutcome.None;
+            game.flow.BattleMayBeLost = false;
+            wild.Relevel(game.LevelHere(wild.Level));
+            game.MeetWildPokemon(wild, BattleKind.Rogue, cannotFlee: true, sos: false, totem: aura);
+        }
+
         /// <summary>A Max Raid den's battle (plan 33 · GL3): the boss at the region's levels, the three raiders beside the player, nothing to catch in the battle.</summary>
         public void RaidBattle(Pokemon boss, Battle.Sim.RaidTerms raid)
         {

@@ -137,7 +137,7 @@ public sealed partial class BattleCore
                 if (Link) return Text.Of("battle.noThereNoRunning");
                 // In the Battle Frontier RUN gives the match up, whatever holds the Pokémon
                 if (Frontier && IsTrainerBattle) return null;
-                if (CannotFlee && b.IsPlayerSide) return Text.Of("battle.thereNoRunningFrom");
+                if (CannotFlee && b.IsPlayerSide) return Text.Of(IsRogue ? "battle.rogueNoRunning" : "battle.thereNoRunningFrom");
                 if (Kind is BattleKind.Safari or BattleKind.PalPark) return null;
                 // A run that may not run from a wild Pokémon (plan 13 · V5)
                 if (Restrictions is { NoRunning: true } && b.IsPlayerSide && !IsTrainerBattle) return Text.Of("battle.runNoRunning");

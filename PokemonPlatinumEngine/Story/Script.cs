@@ -429,6 +429,9 @@ public sealed class Instruction
     /// <summary>For <c>wildbattle … totem defense</c>: the Pokémon met is a trial's totem, with this aura (plan 23 · Z6).</summary>
     public Battle.Sim.TotemAura? Totem { get; init; }
 
+    /// <summary>For <c>wildbattle … rogue</c>: the Pokémon met is a Rogue Mega Evolution (plan 23 · Z22), its aura in <see cref="Totem"/>.</summary>
+    public bool Rogue { get; init; }
+
     /// <summary>A count, a level, an amount, a value; and a tile where the line names one.</summary>
     public int Number { get; init; }
     public int X { get; init; }

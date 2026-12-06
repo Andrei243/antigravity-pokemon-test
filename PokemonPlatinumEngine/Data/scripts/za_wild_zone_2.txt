@@ -1,0 +1,17 @@
+# Wild Zone 2, the fenced park north of the east ring (plan 23 · Z22; docs/mechanics/rulings.md, "The Wild Zones").
+# Our own words. It opens once the Rogue Mega Absol of Wild Zone 1 is calmed (FLAG_ZA_WILD_ZONE_2_OPEN, set there);
+# walking into it opens Wild Zone 3.
+
+
+# Into the zone: the next one opens
+script OnEnter
+  if flag FLAG_ZA_WILD_ZONE_3_OPEN end
+  setflag FLAG_ZA_WILD_ZONE_3_OPEN
+  text "A notice crackled over the city's speakers: Wild Zone 3, the plaza west of the tower, is open!"
+  end
+
+# The keeper in the gate, until the zone opens
+script Keeper
+  speaker "Zone Keeper"
+  say "Wild Zone 2 stays shut while that Absol runs wild in Zone 1. Calm it, and I'll open the gate."
+  end

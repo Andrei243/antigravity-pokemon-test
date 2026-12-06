@@ -1,0 +1,16 @@
+# Wild Zone 3, the fenced plaza west of the tower (plan 23 · Z22; docs/mechanics/rulings.md, "The Wild Zones"). Our
+# own words. It opens once Wild Zone 2 has been walked into (FLAG_ZA_WILD_ZONE_3_OPEN); walking into it opens Wild Zone 4.
+
+
+# Into the zone: the next one opens
+script OnEnter
+  if flag FLAG_ZA_WILD_ZONE_4_OPEN end
+  setflag FLAG_ZA_WILD_ZONE_4_OPEN
+  text "A notice crackled over the city's speakers: Wild Zone 4, the plaza east of the tower, is open!"
+  end
+
+# The keeper in the gate, until the zone opens
+script Keeper
+  speaker "Zone Keeper"
+  say "Wild Zone 3 opens after Zone 2. One zone at a time; the city can only fence so much ground in a week."
+  end

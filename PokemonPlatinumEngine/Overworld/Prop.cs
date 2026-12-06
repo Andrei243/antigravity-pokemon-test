@@ -421,6 +421,8 @@ public enum PropType
     GrandTree,
     /// <summary>A post at the mouth of a Noble's arena (style guide, "Props", "Arena post"): a roped wooden post with a pennant; it blocks its tile.</summary>
     ArenaPost,
+    /// <summary>A post at a Wild Zone's gate in the Lumiose era (plan 23 · Z22; style guide, "Props", "Wild Zone post"): dark steel with a lamp of green glass; it blocks its tile.</summary>
+    ZonePost,
 }
 
 /// <summary>A piece of furniture or decoration placed in a room, covering a rectangle of tiles.</summary>
@@ -443,7 +445,7 @@ public sealed class Prop
 
     /// <summary>Whether it blocks every tile it covers. A conveyor and its gantry stand over open ground: the world says which of their tiles block.</summary>
     // Lumiose City's tower (plan 23 · Z2) is appended past the decorations and blocks all the same: nothing walks through it
-    public bool IsSolid => Type < PropType.Rug && Type is not (PropType.Conveyor or PropType.Gantry) || Type is PropType.PrismTower or PropType.PosterWall or PropType.CampTent or PropType.Campfire or PropType.GrandTree or PropType.ArenaPost;
+    public bool IsSolid => Type < PropType.Rug && Type is not (PropType.Conveyor or PropType.Gantry) || Type is PropType.PrismTower or PropType.PosterWall or PropType.CampTent or PropType.Campfire or PropType.GrandTree or PropType.ArenaPost or PropType.ZonePost;
 
     /// <summary>Reception and shop counters: you can talk to whoever stands behind them.</summary>
     public bool IsCounter => Type is PropType.Counter or PropType.LabDesk;

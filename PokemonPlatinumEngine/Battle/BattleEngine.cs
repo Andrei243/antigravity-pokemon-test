@@ -348,6 +348,8 @@ public partial class BattleEngine
         victoryMusic = setup.VictoryMusic;
         StartStudio(setup);
         if (setup.PlayerLook != null) Anim.PlayerTrainer = setup.PlayerLook;
+        // A Rogue Mega's aura is crimson (plan 23 · Z22)
+        Anim.RogueAura = setup.Kind == BattleKind.Rogue;
         // The ground fought on, for the looks that go by it (plan 25 · Y6: Secret Power, Camouflage); never the rules'
         terrain = setup.Conditions?.Terrain ?? BattleTerrain.Plain;
         // Whoever battles beside the player stands on the platform beside them, in their class's look or their own

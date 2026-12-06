@@ -4974,7 +4974,12 @@
     "defeatedTheTotem": "{player} a învins totemul {pokemon}! Aliații lui s-au împrăștiat!",
     "titanAura": "Titanul {pokemon} se ridică, uriaș și furios!",
     "titanCantBeCaught": "Titanul a respins Ball-ul! Un Titan nu poate fi prins!",
-    "defeatedTheTitan": "{player} a învins Titanul {pokemon}!"
+    "defeatedTheTitan": "{player} a învins Titanul {pokemon}!",
+    "rogueMega": "O energie sălbatică izbucnește în jurul lui {pokemon}! A făcut singur Megaevoluția în Mega {species}!",
+    "rogueAura": "Mega {pokemon} scăpat de sub control arde într-o aură purpurie!",
+    "rogueCantBeCaught": "Aura purpurie a aruncat Ball-ul înapoi! Un Mega scăpat de sub control nu poate fi prins!",
+    "rogueNoRunning": "Mega scăpat de sub control nu te lasă să fugi!",
+    "defeatedTheRogue": "{player} l-a liniștit pe Mega {pokemon} scăpat de sub control!"
   },
 
   "battleInfo": {

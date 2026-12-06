@@ -426,6 +426,13 @@ public interface IScriptHost
     void TotemBattle(Pokemon wild, Battle.Sim.TotemAura aura) => WildBattle(wild, BattleKind.Normal, cannotFlee: true);
 
     /// <summary>
+    /// A Rogue Mega Evolution (plan 23 · Z22): the wild Pokémon, holding its Mega Stone, Mega Evolves as the battle opens
+    /// and is fought alone under its <paramref name="aura"/>; it can be neither caught nor run from. A host that has no
+    /// such battle fights it as a totem's.
+    /// </summary>
+    void RogueBattle(Pokemon wild, Battle.Sim.TotemAura aura) => TotemBattle(wild, aura);
+
+    /// <summary>
     /// A Max Raid den's battle (plan 33 · GL3, the script's <c>raid fight</c>): the den's boss with its stars and three
     /// raiders beside the player. A host with no raids fights it as a wild battle.
     /// </summary>

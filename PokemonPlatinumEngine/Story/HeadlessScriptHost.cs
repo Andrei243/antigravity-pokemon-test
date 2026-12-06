@@ -1003,6 +1003,18 @@ public sealed partial class HeadlessScriptHost : IScriptHost
         if (Outcome == BattleOutcome.Lost) Party.HealAll();
     }
 
+    /// <summary>A Rogue Mega Evolution (plan 23 · Z22): fought alone, never caught or run from, its stone and aura written down.</summary>
+    public void RogueBattle(Pokemon wild, Battle.Sim.TotemAura aura)
+    {
+        Shown("start a battle");
+        NeverInAHurry("a battle");
+        Waits();
+        Outcome = Fight?.Invoke(null) ?? BattleOutcome.Won;
+        if (Outcome is BattleOutcome.Caught or BattleOutcome.Fled) Outcome = BattleOutcome.Won;
+        Log.Add($"roguebattle {wild.Species.Name} {wild.Level} holding {wild.HeldItem?.Name ?? "nothing"} {string.Join(",", aura.Stats)}+{aura.Stages} {Outcome}");
+        if (Outcome == BattleOutcome.Lost) Party.HealAll();
+    }
+
     /// <summary>A Max Raid den's battle (plan 33 · GL3): fought as a wild battle, the boss never caught in it, its stars and raiders written down.</summary>
     public void RaidBattle(Pokemon boss, Battle.Sim.RaidTerms raid)
     {

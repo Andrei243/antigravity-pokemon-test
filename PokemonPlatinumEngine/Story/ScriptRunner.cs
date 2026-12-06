@@ -916,7 +916,8 @@ public sealed partial class ScriptRunner
                 var kind = i.Op == Op.CatchingLesson ? BattleKind.CatchingLesson : BattleKind.Normal;
                 // A static encounter of a randomised run is the species it goes to (a form, a lesson and what a script asks the team for stay): plan 13 · V6
                 bool swapped = false;
-                if (i.Op == Op.WildBattle && string.Equals(species.Name, i.Name, StringComparison.OrdinalIgnoreCase) && Randomizer.For(host.Rules) is { MapsSpecies: true } random)
+                // (a rogue stays itself: its battle is its stone's, docs/mechanics/rulings.md, "Rogue Mega Evolutions")
+                if (i.Op == Op.WildBattle && !i.Rogue && string.Equals(species.Name, i.Name, StringComparison.OrdinalIgnoreCase) && Randomizer.For(host.Rules) is { MapsSpecies: true } random)
                 {
                     var to = PokemonDatabase.Get(random.Given(species.Name)) ?? species;
                     swapped = to != species;
@@ -932,8 +933,14 @@ public sealed partial class ScriptRunner
                 var catcher = i.Op == Op.CatchingLesson && i.Other.Length > 0
                     ? new LessonCatcher(i.Other, new Pokemon(PokemonDatabase.Get(i.Partner) ?? throw Wrong(i, $"there is no species '{i.Partner}'"), i.X))
                     : null;
+                // A Rogue Mega Evolution (plan 23 · Z22): its own stone in hand unless the line names one
+                if (i.Op == Op.WildBattle && i.Rogue && i.Totem is { } rogueAura)
+                {
+                    if (i.Other.Length == 0) wild.HeldItem = Battle.Sim.BattleCore.RogueStoneOf(species) ?? throw Wrong(i, $"{species.Name} has no Mega Evolution to go rogue with");
+                    host.RogueBattle(wild, rogueAura);
+                }
                 // A trial's totem, with its aura (plan 23 · Z6)
-                if (i.Op == Op.WildBattle && i.Totem is { } totem) host.TotemBattle(wild, totem);
+                else if (i.Op == Op.WildBattle && i.Totem is { } totem) host.TotemBattle(wild, totem);
                 // A staged foe's terms and a loss the story goes on from (docs/mechanics/rulings.md, "Staged battles")
                 else host.WildBattle(wild, kind, cannotFlee: i.Option, catcher, i.Staged, i.CanLose);
                 bool wildMayLose = i.CanLose;

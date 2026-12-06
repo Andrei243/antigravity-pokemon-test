@@ -739,6 +739,12 @@ public sealed partial class BattleAnimator
 
     /// <summary>The player's look, kept once they have stepped off their platform, so they can come back to call a Dynamax (plan 25 · YD1).</summary>
     public string? PlayerTrainerLook { get; private set; } = PlayerIdentity.Character;
+
+    /// <summary>
+    /// The battle is a Rogue Mega's (plan 23 · Z22; style guide, "Stage", "A rogue's aura"): its aura burns crimson where a
+    /// totem's is gold. Set once from the battle's kind as the battle is made, never from the rules.
+    /// </summary>
+    public bool RogueAura { get; internal set; }
     public string? EnemyTrainer { get => enemyTrainer; internal set { enemyTrainer = value; if (value != null) EnemyTrainerLook = value; } }
     private string? enemyTrainer;
 

@@ -107,6 +107,10 @@ internal static partial class Landmarks
             case PropType.ArenaPost:
                 kit.Sprite(kit.Face("hisui.arenapost", ArenaPostWidth, ArenaPostHeight, PaintArenaPost), w / 2f, d / 2f + 8);
                 return true;
+            // A Wild Zone's gate post (plan 23 · Z22)
+            case PropType.ZonePost:
+                kit.Sprite(kit.Face("lumiose.zonepost", ZonePostWidth, ZonePostHeight, PaintZonePost), w / 2f, d / 2f + 8);
+                return true;
             case PropType.CampTent:
                 kit.Sprite(kit.Face("hisui.tent", TentWidth, TentHeight, PaintCampTent), w / 2f, d - 12);
                 return true;
