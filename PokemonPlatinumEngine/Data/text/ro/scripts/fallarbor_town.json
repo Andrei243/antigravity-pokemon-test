@@ -42,5 +42,23 @@
         "Rii, riii!"
       ]
     }
+  ],
+  "WardrobeGiftAshfallBeanie": [
+    {
+      "en": [
+        "The ash gets in your hair without a proper cap. Please, take my spare."
+      ],
+      "text": [
+        "Cenușa îți intră în păr fără o șapcă bună. Te rog, ia-o pe a mea de rezervă."
+      ]
+    },
+    {
+      "en": [
+        "Shake it out before you go indoors."
+      ],
+      "text": [
+        "Scutur-o înainte să intri în casă."
+      ]
+    }
   ]
 }

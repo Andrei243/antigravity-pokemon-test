@@ -270,5 +270,23 @@
         "Mi-aș dori una dintre bicicletele alea roșii și lucioase din magazin. Dar ai văzut prețul? Un milion!"
       ]
     }
+  ],
+  "WardrobeGiftPsychicHeadband": [
+    {
+      "en": [
+        "I wore this while reading my encyclopaedia. I've finished it, so it's yours."
+      ],
+      "text": [
+        "L-am purtat cât am citit enciclopedia mea. Am terminat-o, așa că e al tău."
+      ]
+    },
+    {
+      "en": [
+        "Think hard in it. That is the whole trick."
+      ],
+      "text": [
+        "Gândește-te bine în el. Asta e tot secretul."
+      ]
+    }
   ]
 }

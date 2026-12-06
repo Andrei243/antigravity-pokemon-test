@@ -450,5 +450,23 @@
         "Revino când ți se face foame!"
       ]
     }
+  ],
+  "WardrobeGiftSeasideTee": [
+    {
+      "en": [
+        "I came for one thing and bought three of this tee. One of them is yours."
+      ],
+      "text": [
+        "Am venit pentru un lucru și am cumpărat trei tricouri din astea. Unul e al tău."
+      ]
+    },
+    {
+      "en": [
+        "There! Two to go."
+      ],
+      "text": [
+        "Gata! Încă două rămase."
+      ]
+    }
   ]
 }

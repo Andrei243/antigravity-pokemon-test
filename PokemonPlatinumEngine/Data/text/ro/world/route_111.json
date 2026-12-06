@@ -659,6 +659,16 @@
           "Stâncă"
         ]
       }
+    },
+    "route_111.sandstorm_hat": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Pachet"
+        ]
+      }
     }
   },
   "signs": {

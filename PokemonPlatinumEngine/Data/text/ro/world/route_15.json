@@ -311,6 +311,16 @@
           "Frații Crush Ron și Mya: Atunci, mai mult antrenament mâine."
         ]
       }
+    },
+    "route_15.ranch_hat": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Pachet"
+        ]
+      }
     }
   },
   "signs": {

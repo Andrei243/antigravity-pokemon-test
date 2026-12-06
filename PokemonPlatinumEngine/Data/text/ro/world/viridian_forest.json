@@ -167,6 +167,16 @@
           "Vânător de insecte Charlie: Ieșirea e chiar la nord de aici. Baftă în Pewter!"
         ]
       }
+    },
+    "viridian_forest.cargo_shorts": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Pachet"
+        ]
+      }
     }
   },
   "signs": {

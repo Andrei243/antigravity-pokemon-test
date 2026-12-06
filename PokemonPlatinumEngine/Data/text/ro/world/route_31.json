@@ -91,6 +91,16 @@
           "Buștean căzut"
         ]
       }
+    },
+    "route_31.herbalist_backpack": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Pachet"
+        ]
+      }
     }
   },
   "signs": {

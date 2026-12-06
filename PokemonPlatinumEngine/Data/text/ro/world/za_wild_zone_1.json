@@ -1,0 +1,25 @@
+{
+  "people": {
+    "keeper": {
+      "name": {
+        "en": [
+          "Zone Keeper"
+        ],
+        "text": [
+          "Paznic de Zonă"
+        ]
+      }
+    },
+    "rogue_absol": {
+      "name": {
+        "en": [
+          "Absol"
+        ],
+        "text": [
+          "Absol"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

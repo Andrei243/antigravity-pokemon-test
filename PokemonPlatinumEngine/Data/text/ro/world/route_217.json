@@ -281,6 +281,16 @@
           "Troian de zăpadă"
         ]
       }
+    },
+    "route_217.snow_skirt": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Pachet"
+        ]
+      }
     }
   },
   "signs": {

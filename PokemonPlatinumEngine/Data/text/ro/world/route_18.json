@@ -77,6 +77,16 @@
           "Crescător de păsări Wilton: Ar trebui să mă uit mai atent."
         ]
       }
+    },
+    "route_18.road_sneakers": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Pachet"
+        ]
+      }
     }
   },
   "signs": {

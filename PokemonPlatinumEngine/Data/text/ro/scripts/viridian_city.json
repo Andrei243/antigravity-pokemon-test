@@ -104,5 +104,23 @@
         "Un Pokémon adormit sau paralizat e și mai ușor de prins. Acum du-te și încearcă și tu!"
       ]
     }
+  ],
+  "WardrobeGiftSluggerTee": [
+    {
+      "en": [
+        "This tee shrank. Or I grew. Either way, it ought to be yours."
+      ],
+      "text": [
+        "Tricoul ăsta s-a micșorat. Sau eu am crescut. Oricum, ar trebui să fie al tău."
+      ]
+    },
+    {
+      "en": [
+        "Look at that, a perfect fit. Don't rub it in."
+      ],
+      "text": [
+        "Uite, o potrivire perfectă. Nu mă freca la ochi."
+      ]
+    }
   ]
 }

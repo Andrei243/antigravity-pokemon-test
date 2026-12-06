@@ -108,5 +108,23 @@
         "Nu-i așa că fosilele alea erau uimitoare? Gândește-te, Pokémoni care au trăit acum atâta vreme!"
       ]
     }
+  ],
+  "WardrobeGiftCatchersHat": [
+    {
+      "en": [
+        "A real bug catcher has a straw hat. I've got two, so you can be a real one too!"
+      ],
+      "text": [
+        "Un adevărat prinzător de gâze are o pălărie de paie. Eu am două, deci poți fi și tu unul adevărat!"
+      ]
+    },
+    {
+      "en": [
+        "Now go and catch something with lots of legs!"
+      ],
+      "text": [
+        "Acum du-te și prinde ceva cu multe picioare!"
+      ]
+    }
   ]
 }

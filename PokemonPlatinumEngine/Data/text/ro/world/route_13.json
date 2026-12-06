@@ -259,6 +259,16 @@
           "Motociclist Jared: S-a risipit ca fumul."
         ]
       }
+    },
+    "route_13.safari_backpack": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Pachet"
+        ]
+      }
     }
   },
   "signs": {

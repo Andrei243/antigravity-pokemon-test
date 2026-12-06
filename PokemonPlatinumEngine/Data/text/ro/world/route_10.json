@@ -155,6 +155,16 @@
           "Excursionistă Heidi: Minunați, și învinși."
         ]
       }
+    },
+    "route_10.tower_shirt": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Pachet"
+        ]
+      }
     }
   },
   "signs": {

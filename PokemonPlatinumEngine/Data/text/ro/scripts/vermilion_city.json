@@ -496,5 +496,23 @@
         "Acolo jos e biroul administratorului. Hai, treci. Te vei întoarce mai repede decât ai intrat."
       ]
     }
+  ],
+  "WardrobeGiftFishersCap": [
+    {
+      "en": [
+        "This cap has been to sea more times than most captains. It's yours."
+      ],
+      "text": [
+        "Șapca asta a fost pe mare de mai multe ori decât majoritatea căpitanilor. E a ta."
+      ]
+    },
+    {
+      "en": [
+        "Wear it low and the glare won't bother you."
+      ],
+      "text": [
+        "Poartă-o pe ochi și strălucirea nu te va deranja."
+      ]
+    }
   ]
 }

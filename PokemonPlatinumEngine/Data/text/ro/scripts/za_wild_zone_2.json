@@ -1,0 +1,30 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "A notice crackled over the city's speakers: Wild Zone 3, the plaza west of the tower, is open!"
+      ],
+      "text": [
+        "Un anunț a răsunat din difuzoarele orașului: Zona Sălbatică 3, piața de la vest de turn, e deschisă!"
+      ]
+    }
+  ],
+  "Keeper": [
+    {
+      "en": [
+        "Zone Keeper"
+      ],
+      "text": [
+        "Paznic de Zonă"
+      ]
+    },
+    {
+      "en": [
+        "Wild Zone 2 stays shut while that Absol runs wild in Zone 1. Calm it, and I'll open the gate."
+      ],
+      "text": [
+        "Zona Sălbatică 2 rămâne închisă cât timp Absolul acela scapă în Zona 1. Calmează-l și îți deschid poarta."
+      ]
+    }
+  ]
+}

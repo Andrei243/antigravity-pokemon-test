@@ -3,20 +3,34 @@
     {
       "en": [
         "Which floor?",
+        "6F",
         "5F",
         "4F",
         "3F",
+        "LOWER FLOORS",
+        "Stay here"
+      ],
+      "text": [
+        "Ce etaj?",
+        "Et. 6",
+        "Et. 5",
+        "Et. 4",
+        "Et. 3",
+        "ETAJELE DE JOS",
+        "Rămân aici"
+      ]
+    },
+    {
+      "en": [
+        "The second floor or the ground floor?",
         "2F",
         "1F",
         "Stay here"
       ],
       "text": [
-        "Ce etaj?",
-        "ETAJUL 5",
-        "ETAJUL 4",
-        "ETAJUL 3",
-        "ETAJUL 2",
-        "PARTER",
+        "Etajul doi sau parterul?",
+        "Et. 2",
+        "Parter",
         "Rămân aici"
       ]
     }

@@ -1,0 +1,78 @@
+{
+  "displayName": {
+    "en": [
+      "Veilstone Dept. Store"
+    ],
+    "text": [
+      "Mag. Univ. Veilstone"
+    ]
+  },
+  "people": {
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzător"
+        ]
+      }
+    },
+    "dyer": {
+      "name": {
+        "en": [
+          "Dyer"
+        ],
+        "text": [
+          "Vopsitor"
+        ]
+      }
+    },
+    "shopper": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Cumpărător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A beanie from Snowpoint, a shirt from Floaroma... It's all of Sinnoh on one floor!"
+        ],
+        "text": [
+          "O căciulă din Snowpoint, o cămașă din Floaroma... Toată Sinnoh pe un singur etaj!"
+        ]
+      }
+    },
+    "shopper_2": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Cumpărător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I'm trying on every cap they have. Nobody has stopped me yet."
+        ],
+        "text": [
+          "Probez toate șepcile pe care le au. Nu m-a oprit nimeni încă."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "13,2": {
+      "en": [
+        "B1F: Food and Produce. 1F: Trainers' Zone. 2F: Battle Collection. 3F: TM Corner. 4F: Poké Dolls and Goods. 5F: Sinnoh Wear. Roof: Plaza."
+      ],
+      "text": [
+        "Subsol: Alimente și Produse. Parter: Zona Antrenorilor. Et. 2: Colecția de Luptă. Et. 3: Colțul MT. Et. 4: Păpuși Pokémon și Accesorii. Et. 5: Sinnoh Wear. Acoperiș: Platou."
+      ]
+    }
+  }
+}

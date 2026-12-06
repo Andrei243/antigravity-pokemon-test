@@ -174,10 +174,10 @@
   "signs": {
     "LilycoveCity_DepartmentStore_1F_EventScript_FloorNamesSign": {
       "en": [
-        "Floor guide: 1F Lottery Corner, 2F Trainer's Zone, 3F Battle Collection, 4F TM Corner, 5F Pokédolls, and the Rooftop Plaza."
+        "Floor guide: 1F Lottery Corner, 2F Trainer's Zone, 3F Battle Collection, 4F TM Corner, 5F Pokédolls, 6F Clothes, and the Roof."
       ],
       "text": [
-        "Ghidul etajelor: Et. 1 Colțul Loteriei, Et. 2 Zona Antrenorului, Et. 3 Colecția de Luptă, Et. 4 Colțul TM, Et. 5 Poképăpuși și Terasa de pe acoperiș."
+        "Ghid de etaje: Parter Colțul Loteriei, Et. 2 Zona Antrenorilor, Et. 3 Colecția de Luptă, Et. 4 Colțul MT, Et. 5 Poképăpuși, Et. 6 Haine și Acoperișul."
       ]
     }
   }

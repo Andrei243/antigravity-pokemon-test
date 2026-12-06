@@ -1,0 +1,70 @@
+{
+  "Clerk": [
+    {
+      "en": [
+        "Clerk"
+      ],
+      "text": [
+        "Vânzător"
+      ]
+    },
+    {
+      "en": [
+        "Welcome to Johto Wear! Old styles and new, all under one roof."
+      ],
+      "text": [
+        "Bun venit la Johto Wear! Stiluri vechi și noi, toate sub același acoperiș."
+      ]
+    },
+    {
+      "en": [
+        "Clerk"
+      ],
+      "text": [
+        "Vânzător"
+      ]
+    },
+    {
+      "en": [
+        "Please come again soon!"
+      ],
+      "text": [
+        "Vă rugăm să reveniți curând!"
+      ]
+    }
+  ],
+  "Dyer": [
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitor"
+      ]
+    },
+    {
+      "en": [
+        "Goldenrod has every colour you can think of. Which shall it be?"
+      ],
+      "text": [
+        "Goldenrod are toate culorile la care te poți gândi. Pe care o alegi?"
+      ]
+    },
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitor"
+      ]
+    },
+    {
+      "en": [
+        "Give it a little while to dry, and the colour will stay."
+      ],
+      "text": [
+        "Lasă-o puțin să se usuce și culoarea va rămâne."
+      ]
+    }
+  ]
+}
