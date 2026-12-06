@@ -14097,6 +14097,7 @@ user's answers of 2026-12-01.
   first (a Navy Beret bought in Lumiose is under Sinnoh), the given and the found under one heading, "FOUND". A
   boutique's list is as it was.
 - Garment names and descriptions are English only; the new rooms' and people's lines wait for their translation.
+
 ## Carpathia's plateau towns (2026-12-06, plan 46 · CP20, its first sitting)
 
 - **How the plateau is reached.** Route 9 leaves Ochișoara eastward up a valley cut through the mountains (the
