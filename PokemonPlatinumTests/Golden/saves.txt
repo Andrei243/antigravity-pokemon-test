@@ -18273,6 +18273,14 @@ wakes on Sinnoh 116,886 facing Down, OnFoot at height 1
   team #0: Turtwig Lv5 "Turtwig" Male Serious, Overgrow, holds nothing, HP 20/20, Tackle 35/35, Withdraw 40/40, id a0c41538#0
 bag: Poké Ball x10, Potion x5, Revive x2
 upgrade: nothing
+=== w6-s30-v3-carpathia-free-stored.json
+save 3, ids issued 1
+world 6, story 30, Modern rules, Boy Lucas, rival Barry, $3000, badges 0
+wakes on Sinnoh 116,886 facing Down, OnFoot at height 1
+  team #0: Turtwig Lv5 "Turtwig" Male Serious, Overgrow, holds nothing, HP 20/20, Tackle 35/35, Withdraw 40/40, id a0c41538#0
+bag: Poké Ball x10, Potion x5, Revive x2
+upgrade from story 30: 1 changes
+  = VAR_OBJECTIVE 1099 -> 1010
 === w6-s30-v3-in-an-open-map.json
 save 3, ids issued 1
 world 6, story 30, Modern rules, Boy Lucas, rival Barry, $3000, badges 0
@@ -18323,5 +18331,71 @@ save 3, ids issued 1
 world 6, story 30, Modern rules, Girl Dawn, rival Barry, $3000, badges 0
 wakes on Sinnoh 116,886 facing Down, OnFoot at height 1
   team #0: Turtwig Lv5 "Turtwig" Male Timid, Overgrow, holds nothing, HP 21/21, Tackle 35/35, Withdraw 40/40, id bebdca73#0
+bag: Poké Ball x10, Potion x5, Revive x2
+upgrade: nothing
+=== w6-s31-v3-badges-in-two-regions.json
+save 3, ids issued 1
+world 6, story 31, Modern rules, Girl Dawn, rival Barry, $3000, badges 111, Kanto 1
+wakes on Sinnoh 116,886 facing Down, OnFoot at height 1
+  team #0: Turtwig Lv5 "Turtwig" Female Hasty, Overgrow, holds nothing, HP 21/21, Tackle 35/35, Withdraw 40/40, id bebdca73#0
+bag: Poké Ball x10, Potion x5, Revive x2
+upgrade: nothing
+=== w6-s31-v3-between-tiles.json
+save 3, ids issued 1
+world 6, story 31, Modern rules, Boy Lucas, rival Barry, $3000, badges 0
+wakes on Sinnoh 116,886 facing Down, OnFoot at height 1
+  team #0: Turtwig Lv5 "Turtwig" Male Rash, Overgrow, holds nothing, HP 20/20, Tackle 35/35, Withdraw 40/40, id a0c41538#0
+bag: Poké Ball x10, Potion x5, Revive x2
+upgrade: nothing
+=== w6-s31-v3-in-an-open-map.json
+save 3, ids issued 1
+world 6, story 31, Modern rules, Boy Lucas, rival Barry, $3000, badges 0
+wakes on Sinnoh 116,886 facing Down, OnFoot at height 1
+stood in the open map OpenTestField (12345 mm, 2500 mm, -6789 mm) yaw 16484, which no region has: it wakes on its grid place
+  team #0: Turtwig Lv5 "Turtwig" Male Rash, Overgrow, holds nothing, HP 20/20, Tackle 35/35, Withdraw 40/40, id a0c41538#0
+bag: Poké Ball x10, Potion x5, Revive x2
+upgrade: nothing
+=== w6-s31-v3-new-game-in-the-bedroom.json
+save 3, ids issued 0
+world 6, story 31, Modern rules, Boy Lucas, rival Barry, $3000, badges 0
+wakes on PlayerHouse2F 4,6 facing Up, OnFoot at height 0
+bag: nothing
+upgrade: nothing
+=== w6-s31-v3-on-a-bridge.json
+save 3, ids issued 2
+world 6, story 31, Modern rules, Boy Lucas, rival Barry, $3000, badges 0
+wakes on Sinnoh 206,616 facing Left, OnFoot at height 7
+  team #0: Turtwig Lv5 "Turtwig" Male Rash, Overgrow, holds nothing, HP 20/20, Tackle 35/35, Withdraw 40/40, id a0c41538#0
+  team #1: Bibarel Lv30 "Bibarel" Female Impish, Unaware, holds nothing, HP 87/87, Headbutt 15/15, Hyper Fang 15/15, Yawn 10/10, Surf 15/15, id a0c41538#1
+bag: Poké Ball x10, Potion x5, Revive x2
+upgrade: nothing
+=== w6-s31-v3-past-the-opening.json
+save 3, ids issued 1
+world 6, story 31, Modern rules, Boy Lucas, rival Barry, $3000, badges 0
+wakes on Sinnoh 116,886 facing Down, OnFoot at height 1
+  team #0: Turtwig Lv5 "Turtwig" Male Rash, Overgrow, holds nothing, HP 20/20, Tackle 35/35, Withdraw 40/40, id a0c41538#0
+bag: Poké Ball x10, Potion x5, Revive x2
+upgrade: nothing
+=== w6-s31-v3-safari-game.json
+save 3, ids issued 2
+world 6, story 31, Modern rules, Boy Lucas, rival Barry, $3000, badges 0
+wakes on GreatMarsh 47,48 facing Up, OnFoot at height 1, a Safari Game with 27 balls and 475 steps left
+  team #0: Turtwig Lv5 "Turtwig" Male Rash, Overgrow, holds nothing, HP 20/20, Tackle 35/35, Withdraw 40/40, id a0c41538#0
+  team #1: Bibarel Lv30 "Bibarel" Female Impish, Unaware, holds nothing, HP 87/87, Headbutt 15/15, Hyper Fang 15/15, Yawn 10/10, Surf 15/15, id a0c41538#1
+bag: Poké Ball x10, Potion x5, Revive x2
+upgrade: nothing
+=== w6-s31-v3-surfing.json
+save 3, ids issued 2
+world 6, story 31, Modern rules, Boy Lucas, rival Barry, $3000, badges 0
+wakes on Sinnoh 111,892 facing Right, Surfing at height 0.5
+  team #0: Turtwig Lv5 "Turtwig" Male Rash, Overgrow, holds nothing, HP 20/20, Tackle 35/35, Withdraw 40/40, id a0c41538#0
+  team #1: Bibarel Lv30 "Bibarel" Female Impish, Unaware, holds nothing, HP 87/87, Headbutt 15/15, Hyper Fang 15/15, Yawn 10/10, Surf 15/15, id a0c41538#1
+bag: Poké Ball x10, Potion x5, Revive x2
+upgrade: nothing
+=== w6-s31-v3-the-girl.json
+save 3, ids issued 1
+world 6, story 31, Modern rules, Girl Dawn, rival Barry, $3000, badges 0
+wakes on Sinnoh 116,886 facing Down, OnFoot at height 1
+  team #0: Turtwig Lv5 "Turtwig" Female Hasty, Overgrow, holds nothing, HP 21/21, Tackle 35/35, Withdraw 40/40, id bebdca73#0
 bag: Poké Ball x10, Potion x5, Revive x2
 upgrade: nothing

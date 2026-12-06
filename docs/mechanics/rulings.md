@@ -14119,6 +14119,15 @@ user's answers of 2026-12-01.
   Ruxandra's one question. She gives only her first name and her three lines of the night's three brothers.
 - **The objectives** count Carpathia's badges, since the leaders are taken in any order: a first badge, the market, a
   second, the stone faces, a third. The observatory's scene stores the first in place of `carpathiaFree`; a save that
-  already stored `carpathiaFree` keeps that line until its stored objective is overtaken (it never is: the plateau's
-  objectives' ids are lower), which is owed a step of its own.
+  already stored `carpathiaFree` (1099) is set at the first badge (1010) as it loads (story version 31, CP20's
+  second sitting, `StoryMigration.CarpathiasGymsAhead`), and the objectives derived from its badges take it on.
+- **The plateau's land** (CP20's second sitting). The mountains are no longer one level brush with straight walls: peaks,
+  a crest, spurs and gullies laid on the 94 m mass, and the valley's and the basin's floors given irregular outlines with
+  long falloffs, so their walls are wooded and grassed slopes (painted `GrassDeep` from just over the floor to 88 m, rock
+  above and where the slope is bare) that are still too steep to climb, and no wall runs straight to throw a straight
+  shadow over the floor. The ramp climbs a gully of its own east of the terrace. The terrace's cliff is limestone laid in
+  staggered blocks with buttresses and fallen boulders, and the stone faces are carved heads (plinth, neck, head, cap,
+  brow, nose, cheeks, chin), seven of them, the great one at the edge looking down on the village. Chipeana's square is
+  flagged in its middle with a wayside cross and shade trees. Route 9's long grass is painted either side of its road,
+  which had been painted over.
 - **The endless noon** (II-1, four badges) is not built: a fourth gym is not there to win.

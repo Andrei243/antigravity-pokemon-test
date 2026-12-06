@@ -126,6 +126,18 @@ public static class StoryMigration
         // the Hall of Fame asks before bringing a legendary back: a save from before has those caught flags set from its
         // Pokédex by common.LegendariesCaughtBefore (if caught "Mewtwo"), so nothing it caught is met twice
         if (savedVersion < 30) LegendariesCaughtBefore(story, scripts, owned, pokedex);
+        // Version 31: Carpathia's gyms put objectives between the map and the province set free (plan 46 · CP20): a save
+        // that stored carpathiaFree on leaving Plaiul Soarelui is set at the first badge, which the script stores now, so
+        // the objectives derived from its badges and the chapter's scenes take it on from there
+        if (savedVersion < 31) CarpathiasGymsAhead(story);
+    }
+
+    /// <summary>The objective a save stored as Carpathia's free roam before CP20 put the gyms ahead of it, set at the first badge.</summary>
+    public const int CarpathiaFreeBefore = 1099, CarpathiaFirstBadge = 1010;
+
+    private static void CarpathiasGymsAhead(StoryState story)
+    {
+        if (story.Var(Objectives.Variable) == CarpathiaFreeBefore) story.SetVar(Objectives.Variable, CarpathiaFirstBadge);
     }
 
     /// <summary>
