@@ -1,0 +1,19 @@
+{
+  // Wild Zone 8 (plan 23 · Z22, second part; docs/mechanics/rulings.md, "The Wild Zones"): fenced ground of the Bleu District, opened once Wild Zone 7 has been walked into. Drawn into the era's city
+  // (tools/MapDraw/lumiose), its tables ours. Its wild Pokémon stand in sight on any open ground (wildVisible), a ball may be thrown at one
+  // from the field (fieldCatch), and its alphas walk from the start. Its gate's keeper stands in the way until the zone's flag is set; a post of ours either side of the gate
+  "area": "za_wild_zone_8",
+  "bgmTrack": "lumiose/city",
+  "trees": "Round",
+  "architecture": "LumioseRebuilt",
+  "wildVisible": true,
+  "fieldCatch": true,
+  "alphas": { "land": [["Ralts", 37, 38], ["Houndour", 37, 38]], "fromStart": true },
+  "props": [
+    {"type": "ZonePost", "x": 102, "y": 145},
+    {"type": "ZonePost", "x": 104, "y": 145}
+  ],
+  "npcs": [
+    {"id": "keeper", "name": "Zone Keeper", "npcType": "Policeman", "x": 103, "y": 145, "facing": "Down", "script": "Keeper", "hiddenBy": "FLAG_ZA_WILD_ZONE_8_OPEN"}
+  ]
+}

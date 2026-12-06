@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1860 | 1797 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14789 | 14193 | 596 | 18 | 36 |
+| Scripts (`script:`) | 14805 | 14209 | 596 | 18 | 36 |
 | People of the world (`world:`) | 8110 | 8071 | 39 | 4 | 0 |
-| **All** | 25091 | 24390 | 701 | 23 | 36 |
+| **All** | 25107 | 24406 | 701 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -26,7 +26,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a sign | 1814 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 334 |
-| the game's own voice (text) | 2515 |
+| the game's own voice (text) | 2535 |
 
 ## The cast
 
@@ -304,6 +304,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `juan` | 21 | 0 |
 | `look:announcer (any)` | 21 | 12 |
 | `manager` | 21 | 0 |
+| `zone_keeper` | 21 | 0 |
 | `bugsy` | 20 | 0 |
 | `camp_warden` | 20 | 0 |
 | `chuck` | 20 | 0 |

@@ -1,0 +1,19 @@
+{
+  // Wild Zone 14 (plan 23 · Z22, second part; docs/mechanics/rulings.md, "The Wild Zones"): fenced ground of the Jaune District, opened once Wild Zone 13 has been walked into. Drawn into the era's city
+  // (tools/MapDraw/lumiose), its tables ours. Its wild Pokémon stand in sight on any open ground (wildVisible), a ball may be thrown at one
+  // from the field (fieldCatch), and its alphas walk from the start. Its gate's keeper stands in the way until the zone's flag is set; a post of ours either side of the gate
+  "area": "za_wild_zone_14",
+  "bgmTrack": "lumiose/city",
+  "trees": "Round",
+  "architecture": "LumioseRebuilt",
+  "wildVisible": true,
+  "fieldCatch": true,
+  "alphas": { "land": [["Snorunt", 55, 56], ["Snover", 55, 56]], "fromStart": true },
+  "props": [
+    {"type": "ZonePost", "x": 91, "y": 78},
+    {"type": "ZonePost", "x": 93, "y": 78}
+  ],
+  "npcs": [
+    {"id": "keeper", "name": "Zone Keeper", "npcType": "Policeman", "x": 92, "y": 78, "facing": "Up", "script": "Keeper", "hiddenBy": "FLAG_ZA_WILD_ZONE_14_OPEN"}
+  ]
+}

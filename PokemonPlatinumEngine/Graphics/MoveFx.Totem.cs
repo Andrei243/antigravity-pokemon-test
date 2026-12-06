@@ -45,14 +45,17 @@ internal static partial class MoveFx
         if (k <= 0.004f) return;
         Color gold = rogue ? RogueCrimson : TotemGold, ember = rogue ? RogueViolet : TotemEmber, halo = rogue ? RogueHalo : TotemHalo;
         fx.Flat(FxShape.Glow, feet + Vector3.UnitY * h * 0.02f, Vector3.UnitY, w + h * 0.25f, Fx.Fade(ember, k * 0.5f));
-        for (int i = 0; i < 6; i++)
+        // A rogue's wisps are fewer and larger (wave 124's look at the shots: six small ones were lost at the overview)
+        int wisps = rogue ? 4 : 6;
+        float grow = rogue ? 1.7f : 1f;
+        for (int i = 0; i < wisps; i++)
         {
-            float u = Loop(time / TotemWispTime + i / 6f + Fx.Rand(seed, i, 611) * 0.1f);
+            float u = Loop(time / TotemWispTime + i / (float)wisps +Fx.Rand(seed, i, 611) * 0.1f);
             float side = i % 2 == 0 ? -1f : 1f;
             // Up the edge of the body, leaning in as it rises, fading in and out on its way
             var p = feet + new Vector3(side * w * (1.05f - 0.35f * u), h * (0.08f + 0.85f * u), h * 0.05f * Fx.Signed(seed, i, 612));
             float a = k * MathF.Sin(u * MathF.PI);
-            float size = h * (0.17f - 0.05f * u);
+            float size = h * (0.17f - 0.05f * u) * grow;
             fx.Sprite(FxShape.Wisp, p, size, Fx.Fade(i % 3 == 0 ? ember : gold, a), FxBlend.Alpha, side * 0.3f);
             fx.Sprite(FxShape.Glow, p, size * 1.5f, Fx.Fade(halo, a * 0.45f));
         }

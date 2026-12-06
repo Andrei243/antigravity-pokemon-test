@@ -1,0 +1,9 @@
+# Wild Zone 20, fenced ground of the Bleu District (plan 23 · Z22, second part; docs/mechanics/rulings.md, "The Wild
+# Zones"). Our own words. It opens once Wild Zone 19 has been walked into (FLAG_ZA_WILD_ZONE_20_OPEN), the last of the twenty.
+
+
+# The keeper in the gate, until the zone opens
+script Keeper
+  speaker "Zone Keeper"
+  say "Wild Zone 20 opens after Zone 19. One fence at a time, please."
+  end

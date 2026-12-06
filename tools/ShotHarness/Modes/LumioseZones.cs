@@ -53,6 +53,22 @@ partial class Harness
         engine.Settings.TimeOfDay = TimeOfDay.Day;
         engine.ApplySettings(window: false);
 
+        // The second part's sixteen (plan 23 · Z22, second part), each open and looked at from the middle of its grass
+        // (wz30_zone5_open to wz3f_zone20_open)
+        for (int n = 5; n <= 20; n++) story.Set($"FLAG_ZA_WILD_ZONE_{n}_OPEN");
+        for (int n = 5; n <= 20; n++)
+        {
+            var city = MapDatabase.Get("LumioseZA");
+            var grass = new List<(int X, int Y)>();
+            for (int y = 0; y < city.Height; y++)
+                for (int x = 0; x < city.Width; x++)
+                    if (city.AreaAt(x, y)?.Key == $"za_wild_zone_{n}" && city.BehaviourAt(x, y) == TileBehavior.TallGrass && city.IsWalkable(x, y))
+                        grass.Add((x, y));
+            if (grass.Count == 0) { Console.WriteLine($"  !! zone {n} has no grass"); continue; }
+            var (gx, gy) = grass[grass.Count / 2];
+            Look($"wz3{n - 5:x}_zone{n}_open", gx, gy, Direction.Down, 300);
+        }
+
         // The rogue: spoken to from the west, its question answered yes, its battle won with it left a single HP
         story.Unset("FLAG_ZA_WILD_ZONE_2_OPEN");
         var absol = game.Map.Everyone.FirstOrDefault(n => n.Script == "RogueAbsol");
@@ -60,6 +76,16 @@ partial class Harness
         At("LumioseZA", absol.GridX - 1, absol.GridY, Direction.Right);
         Frames(30);
         game.Interact();
+        // Its fight in the field first (plan 23 · Z22, second part: Z19's NobleFight): the question answered, the lines read,
+        // then balms thrown and its charges stepped off (wz19_rogue_field_charge), its stun battled (wz19b_rogue_field_battle)
+        for (int i = 0; i < 3000 && game.Noble == null; i++)
+        {
+            if (engine.Choice.IsOpen) { Frames(10); engine.Choice.Confirm(); Frames(4); }
+            else if (Box().IsActive && Box().IsCurrentLineComplete && !Box().IsQuestion) { Box().Advance(); Frames(2); }
+            else Frames(1);
+        }
+        Console.WriteLine($"rogue's field fight: {(game.Noble is { } rf ? $"{rf.Species} at {rf.At}, clearing {rf.Arena}" : "!! none began")}");
+        CalmTheNoble(new System.Numerics.Vector2(absol.GridX - 1, absol.GridY), "wz19_rogue_field_charge", "wz19b_rogue_field_battle");
         bool shotEntry = false;
         for (int i = 0; i < 9000; i++)
         {
@@ -113,5 +139,35 @@ partial class Harness
         Console.WriteLine($"after the rogue: calmed {story.Has("FLAG_ZA_ROGUE_ABSOL_CALMED")}, zone 2 open {story.Has("FLAG_ZA_WILD_ZONE_2_OPEN")}, "
             + $"Absolite x{(stone == null ? 0 : game.Bag.GetQuantity(stone))}");
         if (!shotEntry) Console.WriteLine("  !! never happened: the rogue's battle");
+    }
+
+    /// <summary>
+    /// `profile`'s Wild Zone scene (plan 23 · Z22, second part): the Lumiose era's first Wild Zone, the largest with the
+    /// fifth, from the middle of its grass with its Pokémon in sight (wildVisible, whatever the options' row says), after ten
+    /// seconds for them to come out. Only when SHOTS_ONLY names it (lumiose_zone), or SHOTS_LOOK=1 asks for its picture, so
+    /// the mode's other scenes and their dice are as they were; the player is put back where they stood afterwards.
+    /// </summary>
+    void LumioseZoneProfile()
+    {
+        const string label = "lumiose_zone";
+        var only = (Environment.GetEnvironmentVariable("SHOTS_ONLY") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries);
+        bool look = Environment.GetEnvironmentVariable("SHOTS_LOOK") == "1";
+        if (!only.Any(word => label.Contains(word, StringComparison.OrdinalIgnoreCase)) && !look) return;
+        var city = MapDatabase.Get("LumioseZA");
+        if (city.Name != "LumioseZA") { Console.WriteLine("!! no Lumiose era to time"); return; }
+        var grass = new List<(int X, int Y)>();
+        for (int y = 0; y < city.Height; y++)
+            for (int x = 0; x < city.Width; x++)
+                if (city.AreaAt(x, y)?.Key == "za_wild_zone_1" && city.BehaviourAt(x, y) == TileBehavior.TallGrass && city.IsWalkable(x, y))
+                    grass.Add((x, y));
+        if (grass.Count == 0) { Console.WriteLine("!! Wild Zone 1 has no grass"); return; }
+        var (stood, sx, sy, facing) = (game.Map, game.Player.GridX, game.Player.GridY, game.Player.Facing);
+        var (gx, gy) = grass[grass.Count / 2];
+        At("LumioseZA", gx, gy, Direction.Down);
+        Frames(600);
+        game.LocationSign.Hide();
+        Console.WriteLine($"lumiose_zone: {game.WildInSight.All.Count} wild in sight at ({gx}, {gy})");
+        Profile("lumiose_zone: Wild Zone 1 with its Pokémon in sight, by day");
+        game.Place(stood, sx, sy, facing);
     }
 }
