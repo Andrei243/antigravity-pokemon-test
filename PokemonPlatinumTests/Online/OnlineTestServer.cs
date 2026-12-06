@@ -14,6 +14,16 @@ using PokemonPlatinumEngine.Online;
 
 namespace PokemonPlatinumTests.Online;
 
+/// <summary>
+/// The classes that start the server (<see cref="OnlineTestServer"/>) run after everything that runs side by side, one
+/// test at a time. Each waits for the server and for a connection by the computer's own clock
+/// (<see cref="OnlineTestServer.Wait"/>), and in a whole run, beside the suite's other classes, a start and a connect
+/// that take half a second by themselves have taken more than twenty: the whole run of 2026-12-06 lost two tests of
+/// <see cref="GlobalLinkTests"/> to that, and the one before it one. A new class that starts the server joins it.
+/// </summary>
+[CollectionDefinition("Online server", DisableParallelization = true)]
+public class OnlineServerCollection { }
+
 /// <summary>A clock a test moves by hand.</summary>
 internal sealed class ManualClock : TimeProvider
 {

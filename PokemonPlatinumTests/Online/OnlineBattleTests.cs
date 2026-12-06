@@ -16,6 +16,7 @@ namespace PokemonPlatinumTests.Online;
 /// a seeded chooser, as <see cref="LinkBench"/> plays them over the loopback. A whole battle with its record against the
 /// two friend codes, a player who drops and comes back, a turn's timer, and a player who never comes back.
 /// </summary>
+[Collection("Online server")]
 public class OnlineBattleTests
 {
     private static readonly TimeSpan Wait = OnlineTestServer.Wait;

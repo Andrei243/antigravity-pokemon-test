@@ -46,11 +46,15 @@ None of these makes a fix wrong; each is a gap or a rough edge the reviewer name
 
 ## 5. Not verified
 
-- **The whole test suite has not been run since the tree of the report's section 3.** That run was 28,973 of 28,974
-  (the one failure a network test that timed out beside other work and passes by itself). The open world's
-  graphics, the ten reworked models and the second pass over the leads were each held only by the tests of the
-  classes they touch (218 tests round the second pass's fixes passed just before it was committed). The last
-  filters the second pass ran, in its own words: On the final tree (dotnet test PokemonPlatinumTests --no-build, filters by FullyQualifiedName~): (1) Battle|Golden|SlotMigrationTests|DataArchiveTests|OnlineTradeTests|OnlineProtocolTests|GlobalLinkTests|HomeTests|NoRoomTests|SmallRulesTests|BagAndShopTests|LaterRulesTests|CompanionHereTests|PackScreenTests|ApricornTests|PokedexTests|FieldMove|ArchitectureTests|TextTests|OracleTests|OracleGen4Tests|CoverageTests|MigrationTests|TrainerSightTests|Breeding: Passed 2798, Failed 0 (10 m 57 s). (2) After a last comment-only edit to a test and a rebuild: ScriptTests|SmallRulesTests|FieldMove|ScriptTranslationTests: Passed 253, Failed 0. Earlier per-batch runs: 132/132 (1.9's classes), 489/489 (the battle batch with ~Golden), 135/135 (the third batch with ArchitectureTests and TextTests). Every new test was first seen failing for its own reason (7, 12 and 4 failures in the three batches) before its fix. dotnet build PokemonPlatinum.sln (tools, harness and server included) succeeded once all engine changes were in; dotnet build PokemonPlatinumTests succeeded last. The whole suite was not run.
+- **The new grouping of the link tests has not been through a whole run.** The whole suite was run on the merged
+  tree (`986e18be8`) on 2026-12-06: 29,018 tests, 29,016 passed in 1 h 16 m, so the graphics of the open world,
+  the ten reworked models and the second pass over the leads are in a whole run that passed but for two tests.
+  Those two were tests of `Online.GlobalLinkTests` that could not reach their localhost server within their wait
+  about three minutes into the run, as one or two of that class did at the same point in three of the four whole
+  runs before it, all but the one made with the machine to itself (section 6 of the report has the stamps); by
+  themselves they pass. The five classes that start that server now run after everything that runs side by side,
+  one test at a time (the collection `Online server`), and passed so beside 274 other tests. That takes them out
+  of the part of the run where they failed; only the next whole run can say whether it ends the timeouts.
 - **Only Infernape's battle clips were looked at in the game.** The other eight reworked species were judged on
   Blender's turntable and shot on the Pokédex board from the front and from behind; how each moves in a battle was
   seen by its sculptor on clip sheets at most.

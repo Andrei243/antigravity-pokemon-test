@@ -15,6 +15,7 @@ namespace PokemonPlatinumTests.Online;
 /// install token and address, link-code rooms bound to their two players, the guess limit, a code's expiry, the
 /// forwarded headers and the hashed addresses, and a graceful shutdown.
 /// </summary>
+[Collection("Online server")]
 public class OnlineServerTests
 {
     private static readonly TimeSpan Wait = OnlineTestServer.Wait;
