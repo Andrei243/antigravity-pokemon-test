@@ -193,6 +193,16 @@
           "Doamna Aromelor Shayla: Până și înfrângerea miroase dulce aici."
         ]
       }
+    },
+    "route_112.cinder_trousers": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Pachet"
+        ]
+      }
     }
   },
   "signs": {

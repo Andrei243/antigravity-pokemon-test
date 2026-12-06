@@ -260,5 +260,23 @@
         "{forgotten} nu e o mișcare la care să se poată renunța așa."
       ]
     }
+  ],
+  "WardrobeGiftDiverShorts": [
+    {
+      "en": [
+        "I dived in these for twenty summers. The sea ought to see them again."
+      ],
+      "text": [
+        "M-am scufundat în ei douăzeci de veri. Marea trebuie să-i vadă din nou."
+      ]
+    },
+    {
+      "en": [
+        "Everything that lives needs the sea. So do good shorts."
+      ],
+      "text": [
+        "Tot ce trăiește are nevoie de mare. La fel și pantalonii scurți buni."
+      ]
+    }
   ]
 }

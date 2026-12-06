@@ -155,6 +155,16 @@
           "Pescar Marvin: Mă întorc la pescuit o vreme."
         ]
       }
+    },
+    "route_43.mahogany_shorts": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Pachet"
+        ]
+      }
     }
   },
   "signs": {

@@ -337,6 +337,16 @@
           "Motociclist Jaren: Legea pe drum? Nu azi."
         ]
       }
+    },
+    "route_8.office_backpack": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Pachet"
+        ]
+      }
     }
   },
   "signs": {

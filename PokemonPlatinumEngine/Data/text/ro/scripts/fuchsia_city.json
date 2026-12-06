@@ -156,5 +156,23 @@
         "{forgotten} nu e o mișcare la care să se poată renunța așa."
       ]
     }
+  ],
+  "WardrobeGiftWardenShirt": [
+    {
+      "en": [
+        "I looked after the pens here for years. I have no use for the old uniform shirt."
+      ],
+      "text": [
+        "Am îngrijit țarcurile de aici ani de zile. Nu mai am ce face cu vechea cămașă de uniformă."
+      ]
+    },
+    {
+      "en": [
+        "The Pokémon will take you for a keeper. Walk gently."
+      ],
+      "text": [
+        "Pokémonii te vor lua drept paznic. Mergi blând."
+      ]
+    }
   ]
 }

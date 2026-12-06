@@ -11,20 +11,34 @@
     {
       "en": [
         "Welcome to the Lilycove Department Store. Which floor would you like?",
+        "6F",
         "5F",
         "4F",
         "3F",
+        "LOWER FLOORS",
+        "Exit"
+      ],
+      "text": [
+        "Bun venit la Magazinul Universal Lilycove. Ce etaj doriți?",
+        "Et. 6",
+        "Et. 5",
+        "Et. 4",
+        "Et. 3",
+        "ETAJELE DE JOS",
+        "Ieșire"
+      ]
+    },
+    {
+      "en": [
+        "The second floor or the ground floor?",
         "2F",
         "1F",
         "Exit"
       ],
       "text": [
-        "Bine ai venit la Lilycove Department Store. La ce etaj dorești să mergi?",
-        "5F",
-        "4F",
-        "3F",
-        "2F",
-        "1F",
+        "Etajul doi sau parterul?",
+        "Et. 2",
+        "Parter",
         "Ieșire"
       ]
     },
@@ -41,7 +55,7 @@
         "We're on that floor now. Please enjoy your shopping!"
       ],
       "text": [
-        "Suntem acum la etajul ăsta. Cumpărături plăcute!"
+        "Suntem deja la acest etaj. Cumpărături plăcute!"
       ]
     },
     {
@@ -49,7 +63,7 @@
         "Please take your time."
       ],
       "text": [
-        "Nu te grăbi."
+        "Nu vă grăbiți."
       ]
     }
   ]

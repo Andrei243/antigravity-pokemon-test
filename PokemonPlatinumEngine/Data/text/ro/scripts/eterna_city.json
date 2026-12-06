@@ -604,5 +604,23 @@
         "O, stai! Te rog, nu pleca fără Oul ăsta de Pokémon. Chiar aș vrea să-l ai tu."
       ]
     }
+  ],
+  "WardrobeGiftEternaHeadband": [
+    {
+      "en": [
+        "I always carry a spare headband through the forest. You have this one."
+      ],
+      "text": [
+        "Port mereu o bentiță de rezervă prin pădure. Ai asta."
+      ]
+    },
+    {
+      "en": [
+        "Keep the leaves out of your eyes out there."
+      ],
+      "text": [
+        "Ferește-ți ochii de frunze acolo."
+      ]
+    }
   ]
 }

@@ -120,5 +120,41 @@
         "...Nu e sâmbătă. ...Revino sâmbătă."
       ]
     }
+  ],
+  "WardrobeGiftDojoTrousers": [
+    {
+      "en": [
+        "I trained in these until I outgrew them. Train well in them."
+      ],
+      "text": [
+        "Am făcut antrenamente în ei până am crescut din ei. Antrenează-te bine în ei."
+      ]
+    },
+    {
+      "en": [
+        "Loose enough to kick in. Don't kick me."
+      ],
+      "text": [
+        "Sunt destul de largi ca să dai cu piciorul. Nu da în mine."
+      ]
+    }
+  ],
+  "WardrobeGiftFrostRunners": [
+    {
+      "en": [
+        "You came over the Ice Path in those shoes? Here, these grip far better."
+      ],
+      "text": [
+        "Ai venit pe Calea Gheții în pantofii ăia? Ține, ăștia se prind mult mai bine."
+      ]
+    },
+    {
+      "en": [
+        "Now you can't slip. Well, you can, but less."
+      ],
+      "text": [
+        "Acum nu mai aluneci. Ei bine, aluneci, dar mai puțin."
+      ]
+    }
   ]
 }

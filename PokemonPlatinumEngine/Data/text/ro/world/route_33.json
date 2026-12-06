@@ -45,6 +45,16 @@
           "Copacii de acolo fac niște fructe rotunde, Apricorne. Kurt din Orășelul Azalea știe totul despre ele."
         ]
       }
+    },
+    "route_33.azalea_skirt": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Pachet"
+        ]
+      }
     }
   },
   "signs": {

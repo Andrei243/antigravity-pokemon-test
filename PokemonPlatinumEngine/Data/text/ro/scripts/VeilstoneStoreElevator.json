@@ -11,34 +11,36 @@
     {
       "en": [
         "To which floor may I take you?",
+        "ROOFTOP",
         "5F",
         "4F",
         "3F",
-        "2F",
-        "1F OR B1F",
+        "LOWER FLOORS",
         "NEVER MIND"
       ],
       "text": [
-        "La ce etaj te duc?",
-        "ETAJUL 5",
-        "ETAJUL 4",
-        "ETAJUL 3",
-        "ETAJUL 2",
-        "PARTER SAU SUBSOL",
+        "La ce etaj să vă duc?",
+        "ACOPERIȘ",
+        "Et. 5",
+        "Et. 4",
+        "Et. 3",
+        "ETAJELE DE JOS",
         "LASĂ"
       ]
     },
     {
       "en": [
-        "The ground floor, or the basement?",
+        "The second floor, the ground floor or the basement?",
+        "2F",
         "1F",
         "B1F",
         "NEVER MIND"
       ],
       "text": [
-        "Parterul sau subsolul?",
-        "PARTER",
-        "SUBSOL",
+        "Etajul doi, parterul sau subsolul?",
+        "Et. 2",
+        "Parter",
+        "Subsol",
         "LASĂ"
       ]
     },
@@ -60,10 +62,18 @@
     },
     {
       "en": [
-        "Fifth floor: the Rooftop Plaza, for a breath of air between purchases."
+        "Rooftop: the Rooftop Plaza, for a breath of air between purchases."
       ],
       "text": [
-        "Etajul cinci: Terasa, pentru o gură de aer între cumpărături."
+        "Acoperișul: Platoul de pe acoperiș, pentru o gură de aer între cumpărături."
+      ]
+    },
+    {
+      "en": [
+        "Fifth floor: Sinnoh Wear, clothes from every corner of the region."
+      ],
+      "text": [
+        "Etajul cinci: Sinnoh Wear, haine din fiecare colț al regiunii."
       ]
     },
     {
@@ -119,7 +129,7 @@
         "I look forward to serving you again."
       ],
       "text": [
-        "Aștept să te servesc din nou."
+        "Aștept cu nerăbdare să vă servesc din nou."
       ]
     }
   ]

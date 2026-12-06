@@ -267,6 +267,16 @@
           "Scoici"
         ]
       }
+    },
+    "route_32.violet_beret": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Pachet"
+        ]
+      }
     }
   },
   "signs": {

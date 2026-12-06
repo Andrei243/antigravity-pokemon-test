@@ -11,36 +11,38 @@
     {
       "en": [
         "Welcome. Which floor would you like?",
+        "7F",
         "6F",
         "5F",
         "4F",
-        "3F",
         "LOWER FLOORS",
         "Stay here"
       ],
       "text": [
-        "Bine ai venit. La ce etaj dorești să mergi?",
-        "ETAJUL 6",
-        "ETAJUL 5",
-        "ETAJUL 4",
-        "ETAJUL 3",
+        "Bun venit. Ce etaj doriți?",
+        "Et. 7",
+        "Et. 6",
+        "Et. 5",
+        "Et. 4",
         "ETAJELE DE JOS",
         "Rămân aici"
       ]
     },
     {
       "en": [
-        "The second floor, the ground floor or the basement?",
+        "Which of the lower floors?",
+        "3F",
         "2F",
         "1F",
         "B1F",
         "Stay here"
       ],
       "text": [
-        "Etajul doi, parterul sau subsolul?",
-        "ETAJUL 2",
-        "PARTER",
-        "SUBSOL",
+        "Care dintre etajele de jos?",
+        "Et. 3",
+        "Et. 2",
+        "Parter",
+        "Subsol",
         "Rămân aici"
       ]
     },

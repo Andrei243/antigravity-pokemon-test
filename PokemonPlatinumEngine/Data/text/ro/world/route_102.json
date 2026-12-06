@@ -151,6 +151,16 @@
           "Buștean căzut"
         ]
       }
+    },
+    "route_102.angler_sun_hat": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Pachet"
+        ]
+      }
     }
   },
   "signs": {

@@ -261,6 +261,16 @@
           "Scuipător de foc Walt: Stins de tot."
         ]
       }
+    },
+    "route_35.contest_straw_hat": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Pachet"
+        ]
+      }
     }
   },
   "signs": {

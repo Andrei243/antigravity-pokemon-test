@@ -34,5 +34,23 @@
         "Pokémonul s-a speriat și a fugit!"
       ]
     }
+  ],
+  "WardrobeGiftCanopyShirt": [
+    {
+      "en": [
+        "My wife sewed this for me when we built our house up here. It no longer buttons."
+      ],
+      "text": [
+        "Soția mea mi-a cusut-o când ne-am făcut casa aici sus. Nu se mai încheie pe mine."
+      ]
+    },
+    {
+      "en": [
+        "Green suits the treetops, and it suits you."
+      ],
+      "text": [
+        "Verdele se potrivește cu vârfurile copacilor, și ție la fel."
+      ]
+    }
   ]
 }
