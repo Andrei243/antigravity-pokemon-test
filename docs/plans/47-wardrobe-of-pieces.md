@@ -251,8 +251,8 @@ before the answer.
     → 2F 10, 3; back to 4, 4).
   - `JubilifeVillage_Clothier` (`clothier`): Jubilife Village's warp 5 out of `locked` and given its `doors` row;
     the craftworks (4) and the photography studio (6) stay shut.
-- **70 floor rows** of today's shapes (Mall Nine 19, Couture 19, Island Wear 18, the clothier 14: each floor sells every slot, a bag too). **Owed to WD4, 34
-  rows** of the proposal's 102: Mall Nine 12 (its hoodies, buttoned coats and boots), Couture 11 (its long skirts and
+- **70 floor rows** of today's shapes (Mall Nine 19, Couture 19, Island Wear 18, the clothier 14), 68 of them from the proposal and two bags of our own beyond it (Castelia Satchel at Mall Nine, Bundle Wrap at the clothier), added so each floor sells every slot as `WardrobeTests` asks. **Owed to WD4, 34
+  rows** of the proposal's 102 (68 built + 34 owed): Mall Nine 12 (its hoodies, buttoned coats and boots), Couture 11 (its long skirts and
   short tailored coats), Island Wear 6 (its totes and waist bags), the clothier 5 (its robes).
 - **Headings**: `homes` gains `unova` (`mall_nine`) and `hisui` (`clothier`); `kalos` and `alola` gain the new floors.
   `ui.json`'s `outfits.group` gains `unova` and `hisui`.
