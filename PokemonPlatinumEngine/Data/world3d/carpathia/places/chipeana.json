@@ -1,0 +1,80 @@
+{
+  // Chipeana (plan 46 · CP20), the village under the plateau of stone faces (the sketch's 7), in the Plateau style of
+  // CP17: its painted houses round a square at the foot of Route 9, Octavian Chipescu's Psychic gym south of the square,
+  // the Pokémon Center west of it, and the meadow east of the village where the shepherds graze; the ramp up to Platoul
+  // Chipurilor leaves the square eastward and climbs in a cutting to the terrace, whose sheer north edge stands over the
+  // village's south lanes. Scripts: none of its own yet (the gym and its rooms are Chipeana_Gym.txt's)
+  "markers": [
+    { "name": "chipeana_square", "at": [210, 34, -40], "yaw": 0 },
+    { "name": "chipeana_center_door", "at": [168, 34, -34], "yaw": 180 },
+    { "name": "chipeana_gym_door", "at": [210, 34, -60], "yaw": 180 },
+    { "name": "chipeana_south_lane", "at": [206, 34, 40], "yaw": 180 },
+    { "name": "chipeana_ramp_foot", "at": [330, 34, 34], "yaw": 90 }
+  ],
+  "doors": [
+    {
+      "name": "chipeana_center_door",
+      "box": { "min": [167, 33, -40], "max": [169, 36.5, -39] },
+      "room": "Chipeana_PokemonCenter", "at": [8, 12], "facing": "up",
+      "out": "chipeana_center_door"
+    },
+    {
+      "name": "chipeana_gym_door",
+      "box": { "min": [209, 33, -66], "max": [211, 36.5, -65] },
+      "room": "Chipeana_Gym", "at": [7, 14], "facing": "up",
+      "out": "chipeana_gym_door"
+    }
+  ],
+  "zones": [
+    {
+      "name": "chipeana_meadow",
+      "polygon": [[270, -120], [340, -120], [340, -40], [270, -40]],
+      "minY": 30, "maxY": 40,
+      "slots": [
+        { "species": "Cerbel", "minLevel": 15, "maxLevel": 18, "weight": 30 },
+        { "species": "Covoras", "minLevel": 15, "maxLevel": 18, "weight": 25 },
+        { "species": "Filuta", "minLevel": 15, "maxLevel": 18, "weight": 20 },
+        { "species": "Iepurel", "minLevel": 15, "maxLevel": 18, "weight": 20, "time": "Day" },
+        { "species": "Trillet", "minLevel": 15, "maxLevel": 18, "weight": 20, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "solids": [
+    { "name": "Chipeana's Pokémon Center", "min": [160, 33, -56], "max": [176, 41, -40], "building": { "kind": "pokemoncenter", "town": "plateau" } },
+    { "name": "Chipeana Gym", "min": [196, 33, -90], "max": [224, 44, -66], "building": { "kind": "gym", "town": "plateau" } },
+    { "name": "a house east of the square", "min": [236, 33, -6], "max": [248, 42, 6], "building": { "kind": "house", "town": "plateau", "storeys": 2 } },
+    { "name": "a house south-west of the square", "min": [176, 33, -12], "max": [188, 41, -2], "building": { "kind": "house", "town": "plateau" } },
+    { "name": "a house by the gym", "min": [240, 33, -70], "max": [252, 41, -58], "building": { "kind": "house", "town": "plateau" } },
+    { "name": "a house at the valley's mouth", "min": [140, 33, -94], "max": [152, 42, -82], "building": { "kind": "house", "town": "plateau", "storeys": 2 } }
+  ],
+  "people": [
+    {
+      "name": "stonecarver_square", "at": [222, 34, -34], "yaw": 270, "look": "old_man", "displayName": "Stonecarver",
+      "lines": ["I carve little faces for the travellers. Never the big ones. The big ones were carved by nobody, or by the wind, or by themselves."]
+    },
+    {
+      "name": "girl_square", "at": [198, 34, -28], "yaw": 90, "look": "lass", "displayName": "Girl",
+      "lines": ["The faces on the plateau watch the sun go down every night. Granny says the day they don't, something has gone wrong."],
+      "moves": "wander", "radius": 3
+    },
+    {
+      "name": "shepherdess_meadow", "at": [300, 34, -30], "yaw": 180, "look": "shepherdess", "displayName": "Shepherdess",
+      "lines": ["The ramp past the meadow climbs up to the stone faces. Mind the edge at the top: it drops straight down to our roofs."]
+    },
+    {
+      "name": "old_woman_lane", "at": [214, 34, 30], "yaw": 180, "look": "old_woman", "displayName": "Old Woman",
+      "lines": ["Look up. That's the great face, right over the cliff. It was a zmeu once, they say, that wanted the sun for itself."]
+    }
+  ],
+  "trees": [
+    { "at": [190, -46], "kind": "round", "size": 1.1, "trunk": true },
+    { "at": [230, -22], "kind": "round", "size": 0.9 },
+    { "at": [156, -20], "kind": "round" },
+    { "at": [260, 30], "kind": "round", "size": 0.9 }
+  ],
+  "groves": [
+    { "name": "the pines on the basin's north wall", "polygon": [[60, -198], [396, -198], [396, -176], [60, -176]], "spacing": 7, "fill": 0.6, "pines": 0.9, "seed": 2005 },
+    { "name": "the orchard west of the village", "polygon": [[80, -40], [130, -40], [130, 40], [80, 40]], "spacing": 6, "fill": 0.6, "pines": 0, "seed": 2007 }
+  ]
+}

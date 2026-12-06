@@ -1111,6 +1111,9 @@ public class SceneSkipTests
         // (CP19) the Ielele's tale, told by a person of the open map after dark, played both ways by
         // CarpathiaTests.EveryOpenSceneOfTheProloguePlayedAndSkippedLeavesTheSame
         "poiana_ielelor.The Ielele's tale",
+        // (CP20) the clocks bought at Ochișoara's market, the zburător's way and the Zmeu's tale at the stone faces, played
+        // both ways by CarpathiaTests.ThePlateausScenesPlayedAndSkippedLeaveTheSame
+        "ochisoara.The clocks bought at the market", "platoul_chipurilor.The zburator's way", "platoul_chipurilor.The Zmeu's tale",
         // Plan 34 · PD4: the Path of Legends' scenes of the open map, played both ways by
         // PaldeaLegendsTests.ThePathsScenesPlayedAndSkippedLeaveTheSame
         "poco_path.Arven at the lighthouse", "stony_cliff.The Stony Cliff Titan", "stony_cliff.The Titan's Herba Mystica",

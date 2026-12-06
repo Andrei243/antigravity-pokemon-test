@@ -1318,6 +1318,8 @@ public static class RegionDatabase
                 "Ochisoara_DoinasLab", "Ochisoara_PokemonCenter", "Ochisoara_Clockmaker", "PlaiulSoarelui_Observatory",
                 // (CP19) Pescărușa's Pokémon Center, its gym and its old casino; Plaureni's gym
                 "Pescarusa_PokemonCenter", "Pescarusa_Gym", "Pescarusa_Casino", "Plaureni_Gym",
+                // (CP20) Chipeana's Pokémon Center and its gym
+                "Chipeana_PokemonCenter", "Chipeana_Gym",
             }
         },
         // Side regions stand after the chain (plan 23 · Z17)

@@ -19,6 +19,13 @@
     { "name": "the coast road (Route 14)", "points": [[1330, 596], [1336, 640], [1350, 700], [1358, 760], [1372, 800], [1374, 846], [1364, 866]], "width": 4, "shoulder": 2 },
     { "name": "Pescărușa's street to the quay", "points": [[1366, 876], [1400, 876], [1440, 878], [1466, 880]], "width": 4, "shoulder": 1.5 },
     { "name": "Pescărușa's street to the Pokémon Center", "points": [[1338, 874], [1320, 870], [1308, 862]], "width": 4, "shoulder": 1.5 },
-    { "name": "Pescărușa's street to the promenade", "points": [[1352, 888], [1352, 910], [1352, 930]], "width": 4, "shoulder": 1.5 }
+    { "name": "Pescărușa's street to the promenade", "points": [[1352, 888], [1352, 910], [1352, 930]], "width": 4, "shoulder": 1.5 },
+    // The plateau's towns (plan 46 · CP20): Route 9 from the street outside Ochișoara's east gate up into its valley and
+    // east through the mountains to Chipeana's square; the village's lanes to its Pokémon Center and its houses; and the
+    // ramp from the square east and up in a cutting through the mountains' foot to the top of Platoul Chipurilor
+    { "name": "Route 9 to Chipeana", "points": [[-256, -116], [-240, -132], [-218, -150], [-150, -151], [-60, -150], [0, -150], [60, -146], [110, -110], [150, -70], [194, -44]], "width": 4, "shoulder": 2 },
+    { "name": "Chipeana's lane to the Pokémon Center", "points": [[198, -40], [180, -36], [168, -34]], "width": 3, "shoulder": 1.5 },
+    { "name": "Chipeana's lane south", "points": [[210, -26], [206, 0], [200, 20]], "width": 3, "shoulder": 1.5 },
+    { "name": "the ramp up to Platoul Chipurilor", "points": [[226, -38], [280, -10], [330, 34, 34], [372, 34, 42], [380, 46, 92], [380, 60, 150], [372, 64, 186], [350, 64, 192]], "width": 5, "shoulder": 3 }
   ]
 }

@@ -21,7 +21,7 @@ script TheCountryOpens
   setflag FLAG_CARPATHIA_HIDE_COSTEL_DOOR
   setflag FLAG_CARPATHIA_COSTEL_INSIDE
   setvar VAR_CARPATHIA_STORY 9
-  objective carpathiaFree
+  objective carpathiaFirstBadge
   endscene
   end
 

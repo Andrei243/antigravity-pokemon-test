@@ -802,6 +802,11 @@
     "stufaru": { "skin": "#d0a07a", "hairColor": "#4a3020", "hair": "Short", "hat": "Cap", "hatColor": "#c8b070", "hatBand": "#6a5a30", "top": "#e8e0c8", "accent": "#7a8a4a", "bottom": "#4a4030", "shoes": "#3a2a20", "eyes": "#4a3a2a", "vest": "#9a9a5a", "build": "Adult", "height": 1.06 },
     "sabina": { "skin": "#f0d4bc", "hairColor": "#e8d8a8", "hair": "Long", "hat": "Visor", "hatColor": "#d4a830", "hatBand": "#d4a830", "top": "#f4f4f8", "accent": "#c8ccd8", "bottom": "#e8e8f0", "shoes": "#d4a830", "eyes": "#5a4a3a", "coat": true, "lashes": true, "build": "Adult", "height": 1.1 },
     "stiller": { "skin": "#e0b894", "hairColor": "#3a3030", "hair": "Short", "hat": "Cap", "hatColor": "#5a5a64", "hatBand": "#d4a830", "top": "#6a6a74", "accent": "#d4a830", "bottom": "#4a4a54", "shoes": "#2a2a30", "eyes": "#3a3a3a", "build": "Adult" },
+    // Plan 46 · CP20: Octavian Chipescu, the plateau's Psychic leader, a schoolmaster in grey with spectacles and a beard,
+    // a violet scarf; and Ruxandra, the walker with the long braid and the bucium on her back, in a dark felt coat over
+    // an embroidered white blouse, a red cord in her braid
+    "chipescu": { "skin": "#e4bc9c", "hairColor": "#9a9698", "hair": "Swept", "top": "#5a5a66", "accent": "#7a4a9a", "bottom": "#3a3a46", "shoes": "#2a2420", "eyes": "#4a4a5a", "glasses": "#2a2a30", "beard": true, "vest": "#e8e0cc", "build": "Adult", "height": 1.08 },
+    "ruxandra": { "skin": "#e8c4a4", "hairColor": "#2a2020", "hair": "Braids", "top": "#3a3036", "accent": "#c8302a", "bottom": "#2e2a30", "shoes": "#2a2020", "eyes": "#3a4a3a", "vest": "#ece2c8", "coat": true, "bag": "#8a6a3a", "lashes": true, "build": "Adult", "height": 1.1 },
     "carpathia_mom": { "skin": "#e0b894", "hairColor": "#5a3a26", "hair": "Bun", "top": "#f2ece0", "accent": "#2a5a8a", "bottom": "#4a4a6a", "shoes": "#3a302a", "eyes": "#4a3a2a", "apron": "#c8a04a", "skirt": true, "lashes": true, "build": "Adult", "height": 1.0 },
     // The South and East Provinces' three Gym Leaders (plan 34 · PD3), our own looks: Katy, Cortondo's baker, plump and
     // smiling, short ginger hair, a yellow apron over a brown dress; Brassius, Artazon's sculptor, tall, his green hair

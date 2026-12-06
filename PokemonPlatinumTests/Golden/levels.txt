@@ -24,6 +24,9 @@ trainers 7, 34-40: ace_trainer_breanna 38, ace_trainer_cesar 40, black_belt_davi
 === Cascarrafa_GymTest
 Cascarrafa Gym
 trainers 1, 28: paldea_gym_trainer_marisa 28
+=== Chipeana_Gym
+Chipeana Gym
+trainers 2, 13-14: carpathia_gym_trainer_ileana 14, carpathia_gym_trainer_sorin 13
 === Circhester_StadiumMission
 Circhester Stadium
 trainers 2, 38-40: galar_gym_trainer_carys 39, galar_gym_trainer_tomos 40

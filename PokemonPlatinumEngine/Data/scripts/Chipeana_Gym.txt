@@ -1,0 +1,67 @@
+# Chipeana Gym (plan 46 · CP20): Octavian Chipescu's, the Psychic gym under the plateau of stone faces, a schoolmaster who
+# reads the faces' weathering like a book and keeps the village's clocks wound for nothing. His trial in the open world,
+# a riddle walk among the faces, is owed (the chapters' section 4); his battle is here. The gyms are taken in any order
+# (decision 8): his team is scaled to the badges the challenger holds, the first three won at 15, 22 and 29 and the
+# fourth to the eighth at 35 to 57 (Data/world/carpathia/trainers.json: carpathia_chipescu_b0 to _b7). After the badge
+# he goes up to the great face, the tale's site, to tell the Zmeu's tale (platoul_chipurilor.txt). The lines are our own.
+
+
+script GymGuide
+  speaker "Gym Guide"
+  if badge psychic goto Won
+  say "Octavian's Psychic types see your move before you make it. Bugs and ghosts and dark things don't care what he sees."
+  end
+label Won
+  say "The Psychic Badge! He's gone up the ramp to the great face on the plateau. He tells his tale nowhere else."
+  end
+
+
+script Leader
+  face chipescu player
+  speaker "Octavian"
+  if badge psychic goto Won
+  scene "Octavian"
+  say "Good morning. I teach Chipeana's children to read, and I argue with Ilie Sorescu about the sky. He's wrong, mostly."
+  say "The faces have been looking down at this village for longer than there have been clocks. Let's see what they see in you!"
+  if badges >= 7 goto Held7
+  if badges >= 6 goto Held6
+  if badges >= 5 goto Held5
+  if badges >= 4 goto Held4
+  if badges >= 3 goto Held3
+  if badges >= 2 goto Held2
+  if badges >= 1 goto Held1
+  battle self as "carpathia_chipescu_b0"
+  goto Beaten
+label Held1
+  battle self as "carpathia_chipescu_b1"
+  goto Beaten
+label Held2
+  battle self as "carpathia_chipescu_b2"
+  goto Beaten
+label Held3
+  battle self as "carpathia_chipescu_b3"
+  goto Beaten
+label Held4
+  battle self as "carpathia_chipescu_b4"
+  goto Beaten
+label Held5
+  battle self as "carpathia_chipescu_b5"
+  goto Beaten
+label Held6
+  battle self as "carpathia_chipescu_b6"
+  goto Beaten
+label Held7
+  battle self as "carpathia_chipescu_b7"
+label Beaten
+  say "Well read. You saw the end of the lesson before I did. That's the Psychic Badge, fairly won."
+  givebadge psychic
+  text "{player} received the Psychic Badge from Octavian!"
+  defeat "carpathia_gym_trainer_sorin"
+  defeat "carpathia_gym_trainer_ileana"
+  say "Every leader keeps a tale. Mine is told under the great face on the plateau. Take the ramp from the square. I'll be there."
+  setflag FLAG_CARPATHIA_CHIPESCU_AT_FACES
+  endscene
+  end
+label Won
+  say "The faces weather a finger's width a lifetime. I measure them every spring. This year, for the first time, they didn't."
+  end

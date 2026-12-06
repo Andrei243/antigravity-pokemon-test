@@ -1,0 +1,69 @@
+{
+  "displayName": {
+    "en": [
+      "Chipeana Pokémon Center"
+    ],
+    "text": [
+      "Centrul Pokémon din Chipeana"
+    ]
+  },
+  "people": {
+    "nurse": {
+      "name": {
+        "en": [
+          "Nurse Joy"
+        ],
+        "text": [
+          "Asistenta Joy"
+        ]
+      }
+    },
+    "12,3": {
+      "name": {
+        "en": [
+          "PC Terminal"
+        ],
+        "text": [
+          "Terminal PC"
+        ]
+      }
+    },
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Clerk: Welcome! Up here on the plateau the shop counter is in the Pokémon Center too."
+        ],
+        "text": [
+          "Vânzător: Bun venit! Aici, sus pe platou, tejgheaua magazinului e tot în Centrul Pokémon."
+        ]
+      }
+    },
+    "shepherd_center": {
+      "name": {
+        "en": [
+          "Shepherd"
+        ],
+        "text": [
+          "Cioban"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I brought the flock down from the plateau for the winter. The faces up there watched us go. They always do."
+        ],
+        "text": [
+          "Am coborât turma de pe platou pentru iarnă. Chipurile de acolo s-au uitat după noi. Mereu se uită."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

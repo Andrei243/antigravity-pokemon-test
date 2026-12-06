@@ -14,6 +14,8 @@
   // trampled reed meadow across the last arm. Until CP24 builds R11 to R13 across the plain, the coast is reached by
   // the fisherman's boat down the great river from the village (decided here, for the user), so the province is baked
   // as land of its own, walled on the west by the eastern hills' wooded feet and on the east by the sea.
+  // (CP20) And east of Ochișoara the plateau's towns: Route 9 through the mountains to Chipeana, the village in its basin
+  // about 210 m east and 40 m north of the middle, and Platoul Chipurilor, the terrace of the stone faces over it.
   // x runs east, z south, y up, in metres; a chunk is 32 m
   "region": "Carpathia",
   "chunks": [-16, -9, 47, 30],
@@ -33,9 +35,14 @@
     { "key": "pescarusa", "name": "Pescărușa", "polygon": [[1240, 800], [1490, 800], [1490, 966], [1240, 966]], "music": "carpathia/pescarusa" },
     { "key": "carpathia_route_14", "name": "Route 14", "polygon": [[1240, 600], [1490, 600], [1490, 800], [1240, 800]], "music": "carpathia/pescarusa" },
     { "key": "plaureni", "name": "Plaureni", "polygon": [[1240, 455], [1490, 455], [1490, 600], [1240, 600]], "music": "carpathia/pescarusa" },
-    { "key": "poiana_ielelor", "name": "Poiana Ielelor", "polygon": [[1240, 376], [1490, 376], [1490, 455], [1240, 455]], "music": "carpathia/pescarusa" }
+    { "key": "poiana_ielelor", "name": "Poiana Ielelor", "polygon": [[1240, 376], [1490, 376], [1490, 455], [1240, 455]], "music": "carpathia/pescarusa" },
+    // (plan 46 · CP20) The plateau's towns east of Ochișoara: Route 9's valley through the mountains, Chipeana in its
+    // basin and Platoul Chipurilor, the terrace of the stone faces over it; they share Ochișoara's song for now
+    { "key": "carpathia_route_9", "name": "Route 9", "polygon": [[-210, -200], [50, -200], [50, -120], [-176, -120], [-210, -130]], "music": "carpathia/ochisoara" },
+    { "key": "chipeana", "name": "Chipeana", "polygon": [[50, -200], [400, -200], [400, 96], [50, 96]], "music": "carpathia/ochisoara" },
+    { "key": "platoul_chipurilor", "name": "Platoul Chipurilor", "polygon": [[140, 96], [400, 96], [400, 230], [140, 230]], "music": "carpathia/ochisoara" }
   ],
   "maps": [
-    { "name": "Carpathia", "areas": ["vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor"] }
+    { "name": "Carpathia", "areas": ["vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor"] }
   ]
 }

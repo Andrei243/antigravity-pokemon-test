@@ -1,0 +1,51 @@
+{
+  // Platoul Chipurilor (plan 46 · CP20), the terrace of the stone faces over Chipeana (the sketch's 21): weathered heads
+  // of rock on their necks across a high turf the shepherds graze, the great face at the edge of the sheer cliff over the
+  // village (carve/chipeana.json). The tale site of Chipeana's gym, where Octavian Chipescu tells the Zmeu's tale after
+  // his badge, and the chapters' I-3, where Ruxandra shows the zburător's way off the heights at two badges. Its way up
+  // is the ramp from Chipeana's square; its way down, once the glide is learned, is the cliff. Scripts:
+  // Data/scripts/platoul_chipurilor.txt
+  "markers": [
+    { "name": "plateau_top", "at": [350, 64, 190], "yaw": 270 },
+    { "name": "great_face", "at": [250, 64, 124], "yaw": 0 },
+    { "name": "plateau_edge", "at": [280, 64, 100], "yaw": 0 }
+  ],
+  "triggers": [
+    // I-3: before the great face at two badges, Ruxandra and the zburător's way
+    { "name": "the_zburators_way", "cylinder": { "at": [250, 126], "radius": 9, "bottom": 60, "top": 70 }, "script": "ZburatorsWay", "var": "VAR_CARPATHIA_ZBURATOR", "value": 0 }
+  ],
+  "zones": [
+    {
+      "name": "platoul_long_grass",
+      "polygon": [[170, 180], [340, 180], [340, 216], [170, 216]],
+      "minY": 60, "maxY": 70,
+      "slots": [
+        { "species": "Babut", "minLevel": 16, "maxLevel": 19, "weight": 30 },
+        { "species": "Caprita", "minLevel": 16, "maxLevel": 19, "weight": 25 },
+        { "species": "Coloanel", "minLevel": 16, "maxLevel": 19, "weight": 15 },
+        { "species": "Acvilet", "minLevel": 16, "maxLevel": 19, "weight": 20, "time": "Day" },
+        { "species": "Zburel", "minLevel": 16, "maxLevel": 19, "weight": 20, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "ruxandra_faces", "at": [258, 64, 116], "yaw": 180, "look": "ruxandra", "displayName": "Ruxandra",
+      "script": "Ruxandra", "shownBy": "FLAG_CARPATHIA_RUXANDRA_AT_FACES"
+    },
+    {
+      "name": "chipescu_faces", "at": [242, 64, 120], "yaw": 180, "look": "chipescu", "displayName": "Octavian",
+      "script": "ZmeuTale", "shownBy": "FLAG_CARPATHIA_CHIPESCU_AT_FACES"
+    },
+    {
+      "name": "shepherd_plateau", "at": [300, 64, 170], "yaw": 270, "look": "shepherd", "displayName": "Shepherd",
+      "lines": ["My grandfather counted the faces every spring. Some years there was one more. He never said which."],
+      "moves": "wander", "radius": 4
+    }
+  ],
+  "trees": [
+    { "at": [176, 210], "kind": "pine", "size": 0.9 },
+    { "at": [340, 116], "kind": "pine" }
+  ]
+}

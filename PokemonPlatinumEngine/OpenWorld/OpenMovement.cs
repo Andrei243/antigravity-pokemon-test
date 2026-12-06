@@ -304,8 +304,9 @@ public sealed class OpenBody
         Pushes = 0;
         Sliding = Refused = StoppedAtWater = HardLanding = Splashed = Caught = false;
         Landed = null;
-        // A walker reads the swim alone: the mount's powers are the mount's (plan 30 · FM12)
-        if (!Mounted) grants &= MovementGrants.Swim;
+        // A walker reads the swim alone, and the glide (plan 46 · CP20: Carpathia's zburător's way, which only
+        // OpenGrants gives a walker): the mount's other powers are the mount's (plan 30 · FM12)
+        if (!Mounted) grants &= MovementGrants.Swim | MovementGrants.Glide;
 
         double x = mx / 1e6, y = my / 1e6, z = mz / 1e6;
 
@@ -357,6 +358,13 @@ public sealed class OpenBody
                 Yaw = OpenTriangles.YawOf(-clingX, -clingZ);
                 return;
             }
+        }
+        else if (input.Jump && (grants & MovementGrants.Glide) != 0)
+        {
+            // On foot with the glide granted (plan 46 · CP20): the button in a fall opens the glide and in a glide lets
+            // it go; on the ground it does nothing, since a walker has no jump
+            if (Stance == OpenStance.Falling) Stance = OpenStance.Gliding;
+            else if (Stance == OpenStance.Gliding) LetGo();
         }
 
         if (Stance == OpenStance.Standing && (steepX != 0 || steepZ != 0))

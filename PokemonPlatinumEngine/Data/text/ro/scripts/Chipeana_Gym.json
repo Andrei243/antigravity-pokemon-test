@@ -1,0 +1,86 @@
+{
+  "GymGuide": [
+    {
+      "en": [
+        "Gym Guide"
+      ],
+      "text": [
+        "Ghidul Arenei"
+      ]
+    },
+    {
+      "en": [
+        "Octavian's Psychic types see your move before you make it. Bugs and ghosts and dark things don't care what he sees."
+      ],
+      "text": [
+        "Pokémonii de tip Psihic ai lui Octavian îți văd mutarea înainte s-o faci. Gângăniilor, fantomelor și celor întunecați nu le pasă ce vede el."
+      ]
+    },
+    {
+      "en": [
+        "The Psychic Badge! He's gone up the ramp to the great face on the plateau. He tells his tale nowhere else."
+      ],
+      "text": [
+        "Insigna Psihic! A urcat pe rampă la chipul cel mare de pe platou. Povestea lui n-o spune nicăieri altundeva."
+      ]
+    }
+  ],
+  "Leader": [
+    {
+      "en": [
+        "Octavian"
+      ],
+      "text": [
+        "Octavian"
+      ]
+    },
+    {
+      "en": [
+        "Good morning. I teach Chipeana's children to read, and I argue with Ilie Sorescu about the sky. He's wrong, mostly."
+      ],
+      "text": [
+        "Bună dimineața. Îi învăț pe copiii Chipeanei să citească și mă cert cu Ilie Sorescu despre cer. El greșește, de cele mai multe ori."
+      ]
+    },
+    {
+      "en": [
+        "The faces have been looking down at this village for longer than there have been clocks. Let's see what they see in you!"
+      ],
+      "text": [
+        "Chipurile se uită de sus la satul ăsta de mai demult decât există ceasuri. Să vedem ce văd ele în tine!"
+      ]
+    },
+    {
+      "en": [
+        "Well read. You saw the end of the lesson before I did. That's the Psychic Badge, fairly won."
+      ],
+      "text": [
+        "Bine citit. Ai văzut sfârșitul lecției înaintea mea. Iată Insigna Psihic, câștigată cinstit."
+      ]
+    },
+    {
+      "en": [
+        "{player} received the Psychic Badge from Octavian!"
+      ],
+      "text": [
+        "{player} a primit Insigna Psihic de la Octavian!"
+      ]
+    },
+    {
+      "en": [
+        "Every leader keeps a tale. Mine is told under the great face on the plateau. Take the ramp from the square. I'll be there."
+      ],
+      "text": [
+        "Fiecare lider păstrează o poveste. A mea se spune sub chipul cel mare de pe platou. Urcă pe rampă din piață. Te aștept acolo."
+      ]
+    },
+    {
+      "en": [
+        "The faces weather a finger's width a lifetime. I measure them every spring. This year, for the first time, they didn't."
+      ],
+      "text": [
+        "Chipurile se macină cu un deget într-o viață de om. Le măsor în fiecare primăvară. Anul ăsta, pentru prima oară, nu s-au măcinat deloc."
+      ]
+    }
+  ]
+}

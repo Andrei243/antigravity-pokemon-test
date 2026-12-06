@@ -106,6 +106,7 @@ public static class Objectives
     private static Func<StoryState, bool> RegionBadge(string region, string name) => s => s.HasBadge(region, name);
 
     private static Func<StoryState, bool> AtLeast(string variable, int value) => s => s.Var(variable) >= value;
+    private static Func<StoryState, bool> CarpathiaBadges(int count) => s => s.BadgeCount(RegionDatabase.Carpathia) >= count;
 
     /// <summary>
     /// A region's list: (number, name, done, opening). An opening objective is also done once any objective after it
@@ -496,6 +497,14 @@ public static class Objectives
         (1006, "carpathiaLesson", AtLeast("VAR_CARPATHIA_STORY", 7), true),
         (1007, "carpathiaObservatory", AtLeast("VAR_CARPATHIA_STORY", 8), true),
         (1008, "carpathiaMap", AtLeast("VAR_CARPATHIA_STORY", 9), true),
+        // Plan 46 · CP20: the gyms by how many of Carpathia's badges are held, since the leaders may be beaten in any order,
+        // and between them the chapters' I-1 (the clocks bought at Ochișoara's market, VAR_CARPATHIA_MARKET) and I-3 (the
+        // zburător's way at the stone faces, VAR_CARPATHIA_ZBURATOR)
+        (1010, "carpathiaFirstBadge", CarpathiaBadges(1), false),
+        (1011, "carpathiaMarket", AtLeast("VAR_CARPATHIA_MARKET", 1), false),
+        (1012, "carpathiaSecondBadge", CarpathiaBadges(2), false),
+        (1013, "carpathiaStoneFaces", AtLeast("VAR_CARPATHIA_ZBURATOR", 1), false),
+        (1014, "carpathiaThirdBadge", CarpathiaBadges(3), false),
         (1099, "carpathiaFree", null, false));
 
     // The Lumiose era (plan 23 · Z21): Hotel Z's welcome by VAR_ZA_STORY (LumioseZA_HotelZ.txt's header has its count).

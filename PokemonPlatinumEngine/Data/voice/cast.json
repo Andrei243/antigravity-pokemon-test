@@ -9891,6 +9891,23 @@
       "note": "first spoken at KalosRoute7_BattleChateau.txt(145)",
       "provisional": true
     },
+    "octavian": {
+      "note": "first spoken at Chipeana_Gym.txt",
+      "brief": {
+        "register": "man",
+        "age": "elder",
+        "pitch": "low",
+        "pace": "slow",
+        "manner": "Octavian Chipescu, Chipeana's Psychic leader and a teller of tales by the stone faces: grave, kindly, fond of a pause before the point"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "bm_george:0.65,am_adam:0.35",
+        "speed": 0.92,
+        "pitch": 0.96,
+        "accent": "en-gb"
+      }
+    },
     "odette": {
       "note": "first spoken at LumioseCity_BistroDeux.txt(19)",
       "provisional": true
@@ -10742,6 +10759,23 @@
     "roxie": {
       "note": "first spoken at virbank_city.txt(39)",
       "provisional": true
+    },
+    "ruxandra": {
+      "note": "first spoken at ochisoara.txt(62)",
+      "brief": {
+        "register": "woman",
+        "age": "young",
+        "pitch": "middle",
+        "pace": "quick",
+        "manner": "Ruxandra, a traveller who knows the old tales of the zburator: direct, curious, a little wry, warm once she trusts you"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "bf_isabella:0.6,af_bella:0.4",
+        "speed": 1.03,
+        "pitch": 1.01,
+        "accent": "en-gb"
+      }
     },
     "rydel": {
       "note": "first spoken at mauville_city_bike_shop.txt(12)",
@@ -12295,6 +12329,7 @@
     "Nursery Aide": "nursery_aide",
     "Nursery Keeper": "nursery_keeper",
     "Octave": "octave",
+    "Octavian": "octavian",
     "Odette": "odette",
     "Odile": "odile",
     "Office Worker": "office_worker",
@@ -12400,6 +12435,7 @@
     "Round Clerk": "round_clerk",
     "Roxanne": "roxanne",
     "Roxie": "roxie",
+    "Ruxandra": "ruxandra",
     "Rydel": "rydel",
     "Ryme": "ryme",
     "Sabina": "sabina",
@@ -12454,6 +12490,7 @@
     "Station Attendant": "station_attendant",
     "Station Staff": "station_staff",
     "Steven": "steven",
+    "Stiller": "class:stiller",
     "Storyteller": "storyteller",
     "Studio Hand": "studio_hand",
     "Stylist": "stylist",

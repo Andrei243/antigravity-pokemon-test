@@ -1,0 +1,145 @@
+{
+  "name": "Chipeana_Gym",
+  "displayName": "Chipeana Gym",
+  "bgmTrack": "common/gym",
+  "interior": "Gym",
+  "trees": "Round",
+  "battleArena": "Gym",
+  "arenaType": "Psychic",
+  "width": 15,
+  "height": 16,
+  "ground": [
+    "###############",
+    "###############",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#######D#######"
+  ],
+  "solid": [
+    "###############",
+    "###############",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#######.#######"
+  ],
+  "props": [
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 13,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 14,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 13,
+      "y": 14,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 15,
+      "targetMap": "Carpathia",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "carpathia_gym_trainer_sorin",
+      "name": "Sorin",
+      "npcType": "psychic",
+      "x": 3,
+      "y": 9,
+      "facing": "Right",
+      "trainer": {
+        "id": "carpathia_gym_trainer_sorin",
+        "name": "Sorin",
+        "trainerClass": "Gym Trainer",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Gym Trainer Sorin: I already know how this ends. I'm just not allowed to tell you. Battle!",
+        "dialogueAfter": "Gym Trainer Sorin: I knew how it ended. I just hoped I was wrong.",
+        "sightRange": 4
+      }
+    },
+    {
+      "id": "carpathia_gym_trainer_ileana",
+      "name": "Ileana",
+      "npcType": "psychic_f",
+      "x": 11,
+      "y": 6,
+      "facing": "Left",
+      "trainer": {
+        "id": "carpathia_gym_trainer_ileana",
+        "name": "Ileana",
+        "trainerClass": "Gym Trainer",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Gym Trainer Ileana: Octavian taught me to read the faces. Yours says you're nervous!",
+        "dialogueAfter": "Gym Trainer Ileana: I read that wrong. Go on, he's at the far end, by the window.",
+        "sightRange": 4
+      }
+    },
+    {
+      "id": "gym_guide",
+      "name": "Gym Guide",
+      "npcType": "gentleman",
+      "x": 5,
+      "y": 13,
+      "facing": "Right",
+      "script": "GymGuide"
+    },
+    {
+      "id": "chipescu",
+      "name": "Octavian",
+      "npcType": "chipescu",
+      "x": 7,
+      "y": 3,
+      "facing": "Down",
+      "script": "Leader"
+    }
+  ],
+  "wildEncounters": []
+}

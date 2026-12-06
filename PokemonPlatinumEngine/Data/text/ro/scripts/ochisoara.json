@@ -66,5 +66,215 @@
         "Barzletul stă într-un picior lângă laborator și clămpăne din cioc spre oraș."
       ]
     }
+  ],
+  "ClocksBought": [
+    {
+      "en": [
+        "A crowd has gathered in the square. Two men with a gold sunburst on their coats are carrying the market's clocks to a cart."
+      ],
+      "text": [
+        "S-a strâns lume în piață. Doi bărbați cu un soare de aur pe haine cară ceasurile din piață într-o căruță."
+      ]
+    },
+    {
+      "en": [
+        "Stiller"
+      ],
+      "text": [
+        "Stiller"
+      ]
+    },
+    {
+      "en": [
+        "Every clock in the market, at twice the price! Cuckoo clocks, mantel clocks, pocket watches. We'll take them all."
+      ],
+      "text": [
+        "Toate ceasurile din piață, la preț dublu! Ceasuri cu cuc, ceasuri de cămin, ceasuri de buzunar. Le luăm pe toate."
+      ]
+    },
+    {
+      "en": [
+        "Have a brochure, young one. Team Zenith brings you a Day Without End. Where we're going, nobody will need the time."
+      ],
+      "text": [
+        "Ia o broșură, tinere. Echipa Zenit îți aduce o Zi fără Sfârșit. Acolo unde mergem noi, nimeni n-o să mai aibă nevoie de oră."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "{player}! That's my grandfather's clock on their cart! He's had it fixed four times and it still runs slow!"
+      ],
+      "text": [
+        "{player}! Ăla de pe căruța lor e ceasul bunicului meu! L-a dus la reparat de patru ori și tot rămâne în urmă!"
+      ]
+    },
+    {
+      "en": [
+        "You there, put it back! I'll battle you for it. {player}, the other one's yours!"
+      ],
+      "text": [
+        "Hei, tu, pune-l la loc! Mă lupt cu tine pentru el. {player}, celălalt e al tău!"
+      ]
+    },
+    {
+      "en": [
+        "{rival} squares off with the first Stiller by the well."
+      ],
+      "text": [
+        "{rival} îl înfruntă pe primul Stiller lângă fântână."
+      ]
+    },
+    {
+      "en": [
+        "Stiller"
+      ],
+      "text": [
+        "Stiller"
+      ]
+    },
+    {
+      "en": [
+        "A child who still counts the hours. How quaint. Come, let's see how long your Pokémon keep running."
+      ],
+      "text": [
+        "Un copil care încă numără orele. Ce pitoresc. Haide, să vedem cât mai merg Pokémonii tăi."
+      ]
+    },
+    {
+      "en": [
+        "Stiller"
+      ],
+      "text": [
+        "Stiller"
+      ]
+    },
+    {
+      "en": [
+        "Stopped, like a watch with no hands. No matter. A day without end doesn't need to win every battle."
+      ],
+      "text": [
+        "Oprit, ca un ceas fără limbi. Nu contează. O zi fără sfârșit n-are nevoie să câștige fiecare luptă."
+      ]
+    },
+    {
+      "en": [
+        "Woman"
+      ],
+      "text": [
+        "Femeie"
+      ]
+    },
+    {
+      "en": [
+        "Who sold you the hands?"
+      ],
+      "text": [
+        "Cine v-a vândut limbile?"
+      ]
+    },
+    {
+      "en": [
+        "Stiller"
+      ],
+      "text": [
+        "Stiller"
+      ]
+    },
+    {
+      "en": [
+        "...Nobody sold us anything. Come, the cart's full. We're done here."
+      ],
+      "text": [
+        "...Nimeni nu ne-a vândut nimic. Hai, căruța e plină. Am terminat aici."
+      ]
+    },
+    {
+      "en": [
+        "The Stillers hurried off down the street, leaving the cart and the clocks standing in the square."
+      ],
+      "text": [
+        "Stillerii au plecat în grabă pe stradă și au lăsat căruța și ceasurile în mijlocul pieței."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "They ran! And they left Grandfather's clock. Hey, thank you, whoever you are. You scared them off with one question."
+      ],
+      "text": [
+        "Au fugit! Și au lăsat ceasul bunicului. Hei, mulțumesc, oricine ai fi. I-ai speriat cu o singură întrebare."
+      ]
+    },
+    {
+      "en": [
+        "Ruxandra"
+      ],
+      "text": [
+        "Ruxandra"
+      ]
+    },
+    {
+      "en": [
+        "Ruxandra. Just Ruxandra. Those sunbursts will be back, and the clocks are only the beginning of what they'll buy."
+      ],
+      "text": [
+        "Ruxandra. Doar Ruxandra. Sorii ăia de aur o să se întoarcă, iar ceasurile sunt abia începutul a ce vor cumpăra."
+      ]
+    },
+    {
+      "en": [
+        "The night has three brothers. The last of them always comes. My family's name is his."
+      ],
+      "text": [
+        "Noaptea are trei frați. Ultimul dintre ei vine întotdeauna. Numele familiei mele e numele lui."
+      ]
+    },
+    {
+      "en": [
+        "If you want the rest of it, find me at the stone faces above Chipeana, east through the mountains on Route 9."
+      ],
+      "text": [
+        "Dacă vrei restul, caută-mă la chipurile de piatră de deasupra Chipeanei, spre est prin munți, pe Drumul 9."
+      ]
+    },
+    {
+      "en": [
+        "Ruxandra walked away east, a wooden horn on her back. She never once looked round."
+      ],
+      "text": [
+        "Ruxandra a plecat spre răsărit, cu un bucium de lemn în spate. Nu s-a uitat înapoi nici măcar o dată."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "Three brothers? The night? I've heard every tale in the village and never that one. I'm going to find out. See you!"
+      ],
+      "text": [
+        "Trei frați? Noaptea? Am auzit toate poveștile din sat și pe asta niciodată. Mă duc să aflu. Ne vedem!"
+      ]
+    }
   ]
 }
