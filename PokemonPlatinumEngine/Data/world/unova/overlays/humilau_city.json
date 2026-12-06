@@ -23,7 +23,7 @@
     "9": { "name": "Woman", "npcType": "middle_aged_woman", "dialog": [ "You're here for the Gym? Good luck finding Marlon. He goes wherever the waves take him." ] },
     "10": { "name": "Swimmer", "npcType": "swimmer_f", "dialog": [ "Floating in the waves like this, I feel like a mermaid. They say there was a Gym Leader like that in Kanto once." ] },
     "11": { "name": "Swimmer", "npcType": "swimmer_f", "dialog": [ "Do you know the Seaside Cave? Surf down Route 21 and you'll find it. Go all the way through and you come out by Undella Town." ] },
-    "12": { "name": "Lady", "npcType": "lady", "dialog": [ "This dress is so light and comfortable. Humilau makes you want to wear nothing but summer clothes." ] },
+    "12": { "script": "WardrobeGiftShallowsSkirt", "name": "Lady", "npcType": "lady", "dialog": [ "This dress is so light and comfortable. Humilau makes you want to wear nothing but summer clothes." ] },
     "13": { "name": "Black Belt", "npcType": "black_belt", "dialog": [ "Nobody controls the sea, or nature. People and Pokémon have to learn to live alongside it." ] },
     "14": { "name": "Artist", "npcType": "artist", "dialog": [ "Aaah. Another beautiful day. How long have I been on holiday now? All this sunshine is turning my brain to sand." ] }
   },

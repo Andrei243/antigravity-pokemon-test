@@ -2,6 +2,14 @@
   // Shopping Mall Nine (plan 22 · U8, part a): Route 9's mall in Black 2's three floors, our words and our stock: its five counters sell medicine, balls, vitamins, battle items and TMs (marts.json's mall_*); the back room is reached by the escalator at the north-east
   "area": "shopping_mall",
   "bgmTrack": "unova/shopping_mall",
+  // Unova Style (plan 47 · WD7b): a flight of stairs of ours in the upper level's north-east room, up to the
+  // third floor, a room of ours (Data/maps/ShoppingMallNine_3F.json) that sells the region's clothes
+  "exits": [
+    { "x": 25, "z": 3, "map": "ShoppingMallNine_3F", "toX": 12, "toY": 3, "facing": "Left" }
+  ],
+  "props": [
+    { "type": "SideStairsUp", "x": 23, "y": 3, "width": 2, "depth": 1 }
+  ],
   "people": {
     "0": {
       "name": "Clerk",

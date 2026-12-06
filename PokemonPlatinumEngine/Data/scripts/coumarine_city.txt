@@ -23,3 +23,15 @@ script Sailor
   say "See the two little islands out in the bay? No boat calls there. You'd have to swim with a Pokémon."
   say "There's grass on both, and Pokémon nobody sees on the mainland. Or so the fishermen say."
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftGardenersHat
+  if flag FLAG_WD_GIFT_GARDENERS_HAT goto OwnGardenersHat
+  say "I've a new hat for the blue beds. You can have my old one, if you'll keep out of them."
+  wardrobe give "gardeners_hat"
+  setflag FLAG_WD_GIFT_GARDENERS_HAT
+  say "Shade for you, sun for the flowers. That's fair."
+  end
+label OwnGardenersHat
+  sayown
+  end

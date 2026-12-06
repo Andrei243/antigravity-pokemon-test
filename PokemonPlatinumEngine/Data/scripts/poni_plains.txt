@@ -9,3 +9,9 @@ script ScanConkeldurr
   wildbattle "Conkeldurr" 57
   setflag FLAG_DAILY_ALOLA_SCAN_CONKELDURR_MET
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindPoniTee
+  setflag FLAG_WD_FOUND_PONI_TEE
+  wardrobe find "poni_tee"
+  end

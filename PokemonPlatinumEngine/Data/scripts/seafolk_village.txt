@@ -66,3 +66,15 @@ label Aether
   warp "AetherParadise" 48 90 up
   fade in
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftSeafolkShorts
+  if flag FLAG_WD_GIFT_SEAFOLK_SHORTS goto OwnSeafolkShorts
+  say "We jump off the boats in these! I've grown out of them. Do you want them?"
+  wardrobe give "seafolk_shorts"
+  setflag FLAG_WD_GIFT_SEAFOLK_SHORTS
+  say "Last one into the sea is a Slowpoke!"
+  end
+label OwnSeafolkShorts
+  sayown
+  end

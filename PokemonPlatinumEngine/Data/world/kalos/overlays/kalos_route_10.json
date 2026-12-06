@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "kalos_route_10.menhir_trousers", "name": "Parcel", "npcType": "ItemBall", "x": 117, "y": 265, "facing": "Down", "script": "WardrobeFindMenhirTrousers", "hiddenBy": "FLAG_WD_FOUND_MENHIR_TROUSERS" }
+  ],
   // Route 10, the Menhir Trail (plan 23 · Z3, first part): drawn by hand, our words. North out of Cyllage City along a
   // straight path between two lines of standing stones, through meadows and tall grass, to Geosenge Town. It plays
   // Route 2's song until plan 31 writes it its own

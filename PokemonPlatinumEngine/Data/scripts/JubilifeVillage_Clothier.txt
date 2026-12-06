@@ -1,0 +1,22 @@
+# Jubilife Village's clothier (plan 47 · WD7b): a room of ours behind the village's fifth door, in no original. Its
+# clothier sells clothes.json's "clothier" stock, its dyer dyes; the lines are our own.
+
+
+# The clothier: the village's garments, tried on and bought on the wardrobe screen
+script Clerk
+  speaker "Clothier"
+  say "Welcome! Everything here was cut and sewn in the village, from wool our own Wooloo gave us."
+  wardrobe "clothier"
+  speaker "Clothier"
+  say "Wear it well. The wilds are hard on cloth, so mind the brambles."
+  end
+
+
+# The dyer (plan 43 · LF3's counter): a garment owned, a dye, the fee and the dye's berry
+script Dyer
+  speaker "Dyer"
+  say "Bring me a garment and a berry, and I'll steep it in a colour of the land."
+  wardrobe dye "clothier"
+  speaker "Dyer"
+  say "Let it dry by the hearth tonight, and the colour will hold."
+  end

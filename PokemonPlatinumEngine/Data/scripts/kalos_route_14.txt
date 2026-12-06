@@ -45,3 +45,9 @@ script Rival
   speaker "{rival}"
   say "Watch your step. Half this trail is puddle."
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindSwampShoes
+  setflag FLAG_WD_FOUND_SWAMP_SHOES
+  wardrobe find "swamp_shoes"
+  end

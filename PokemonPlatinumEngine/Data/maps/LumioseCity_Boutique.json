@@ -22,7 +22,7 @@
     "###########",
     "###########",
     "###########",
-    "#.....#####",
+    "###...#####",
     "#.........#",
     "#..##.....#",
     "#..##.....#",
@@ -31,6 +31,13 @@
     "####.######"
   ],
   "props": [
+    {
+      "type": "SideStairsUp",
+      "x": 1,
+      "y": 3,
+      "width": 2,
+      "depth": 1
+    },
     {
       "type": "Window",
       "x": 4,
@@ -89,6 +96,14 @@
     }
   ],
   "warps": [
+    {
+      "sourceX": 3,
+      "sourceY": 3,
+      "targetMap": "LumioseCity_Boutique_2F",
+      "targetX": 6,
+      "targetY": 3,
+      "targetFacing": "Left"
+    },
     {
       "sourceX": 4,
       "sourceY": 9,

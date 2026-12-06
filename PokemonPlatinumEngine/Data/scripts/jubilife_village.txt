@@ -149,3 +149,93 @@ script Pastures
 label Empty
   say "These are the pastures, where the Galaxy Team keeps its Pokémon. Come back once you have some to leave with me."
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftFarmKerchief
+  if flag FLAG_WD_GIFT_FARM_KERCHIEF goto OwnFarmKerchief
+  say "Here, a kerchief. Keeps the sun off while you dig. I've plenty."
+  wardrobe give "farm_kerchief"
+  setflag FLAG_WD_GIFT_FARM_KERCHIEF
+  say "You'll want it when the wind brings the soil up."
+  end
+label OwnFarmKerchief
+  sayown
+  end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftCorpsHeadband
+  if flag FLAG_WD_GIFT_CORPS_HEADBAND goto OwnCorpsHeadband
+  say "Hup! Every runner needs a headband! This one's spare. Take it!"
+  wardrobe give "corps_headband"
+  setflag FLAG_WD_GIFT_CORPS_HEADBAND
+  say "Hup! Hup! Now run with me!"
+  end
+label OwnCorpsHeadband
+  sayown
+  end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftPatchedShorts
+  if flag FLAG_WD_GIFT_PATCHED_SHORTS goto OwnPatchedShorts
+  say "My mum patched these shorts so much they don't fit anybody. Maybe you!"
+  wardrobe give "patched_shorts"
+  setflag FLAG_WD_GIFT_PATCHED_SHORTS
+  say "If they tear, just patch them again. That's what we do."
+  end
+label OwnPatchedShorts
+  sayown
+  end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftVoyageShirt
+  if flag FLAG_WD_GIFT_VOYAGE_SHIRT goto OwnVoyageShirt
+  say "I wore this shirt all the way across the sea. It ought to go on another journey."
+  wardrobe give "voyage_shirt"
+  setflag FLAG_WD_GIFT_VOYAGE_SHIRT
+  say "It's seen more of the world than most of us."
+  end
+label OwnVoyageShirt
+  sayown
+  end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftLoomSkirt
+  if flag FLAG_WD_GIFT_LOOM_SKIRT goto OwnLoomSkirt
+  say "I wove this skirt for a girl who left with the Survey Corps. It ought to be worn. Would you?"
+  wardrobe give "loom_skirt"
+  setflag FLAG_WD_GIFT_LOOM_SKIRT
+  say "Mind the hem in the long grass."
+  end
+label OwnLoomSkirt
+  sayown
+  end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftWoadShirt
+  if flag FLAG_WD_GIFT_WOAD_SHIRT goto OwnWoadShirt
+  say "My first shirt dyed with woad! It came out even. Well, mostly. You have it."
+  wardrobe give "woad_shirt"
+  setflag FLAG_WD_GIFT_WOAD_SHIRT
+  say "Wash it in cold water, or the blue runs off into the river."
+  end
+label OwnWoadShirt
+  sayown
+  end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftCobblerSandals
+  if flag FLAG_WD_GIFT_COBBLER_SANDALS goto OwnCobblerSandals
+  say "You walk far, I can see it in your step. Here, I made these sandals for walkers like you."
+  wardrobe give "cobbler_sandals"
+  setflag FLAG_WD_GIFT_COBBLER_SANDALS
+  say "Come back when the soles wear through and I'll mend them."
+  end
+label OwnCobblerSandals
+  sayown
+  end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindThatchHat
+  setflag FLAG_WD_FOUND_THATCH_HAT
+  wardrobe find "thatch_hat"
+  end

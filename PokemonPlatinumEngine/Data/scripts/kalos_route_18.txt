@@ -19,3 +19,9 @@ script Worker
 label Shut
   say "The valley stays shut until the ground settles. Something deep under Kalos is stirring."
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindTerminusBackpack
+  setflag FLAG_WD_FOUND_TERMINUS_BACKPACK
+  wardrobe find "terminus_backpack"
+  end

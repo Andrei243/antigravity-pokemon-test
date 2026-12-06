@@ -105,3 +105,9 @@ script RoodAboutCobalion
   speaker "Rood"
   say "If Cobalion wishes to find you, it will. Be patient and keep your Pokémon close."
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindSparkTee
+  setflag FLAG_WD_FOUND_SPARK_TEE
+  wardrobe find "spark_tee"
+  end

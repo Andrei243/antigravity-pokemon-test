@@ -1,0 +1,22 @@
+# The Royal Avenue Megamart's second floor, Island Wear (plan 47 · WD7b): a floor of ours, in no original. Its clerk
+# sells clothes.json's "megamart_wear" stock, its dyer dyes; the lines are our own.
+
+
+# The clerk: the floor's stock, tried on and bought on the wardrobe screen
+script Clerk
+  speaker "Clerk"
+  say "Alola! Welcome to Island Wear. Everything up here was made for the islands' sun and sea."
+  wardrobe "megamart_wear"
+  speaker "Clerk"
+  say "Mahalo! Enjoy the sunshine, and don't forget your hat."
+  end
+
+
+# The dyer (plan 43 · LF3's counter): a garment owned, a dye, the fee and the dye's berry
+script Dyer
+  speaker "Dyer"
+  say "Bring me a garment and a berry, and I'll give it the colour of an island sunset."
+  wardrobe dye "megamart_wear"
+  speaker "Dyer"
+  say "There you go. Hang it in the breeze for a bit and it's set."
+  end

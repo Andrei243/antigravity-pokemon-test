@@ -45,3 +45,15 @@ script Hau
   speaker "Hau"
   say "Hey, {player}! Over here!"
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftPaniolaHat
+  if flag FLAG_WD_GIFT_PANIOLA_HAT goto OwnPaniolaHat
+  say "Every cowhand needs a hat! I've an old one that's too big for me. Yee-haw!"
+  wardrobe give "paniola_hat"
+  setflag FLAG_WD_GIFT_PANIOLA_HAT
+  say "Hold onto it when the Tauros run. It flies off easy."
+  end
+label OwnPaniolaHat
+  sayown
+  end

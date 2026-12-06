@@ -37,3 +37,9 @@ label Leaves
   setvar VAR_UNOVA_ROUTE_5 1
   endscene
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindFreightBackpack
+  setflag FLAG_WD_FOUND_FREIGHT_BACKPACK
+  wardrobe find "freight_backpack"
+  end

@@ -83,3 +83,15 @@ label Map
 script PhotoSpot
   photo spot "unova_floccesy_bell"
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftBellTee
+  if flag FLAG_WD_GIFT_BELL_TEE goto OwnBellTee
+  say "I printed far too many of these for the bell's birthday. Take one, please!"
+  wardrobe give "bell_tee"
+  setflag FLAG_WD_GIFT_BELL_TEE
+  say "The bell is two hundred years old this spring. The tee is a little younger."
+  end
+label OwnBellTee
+  sayown
+  end

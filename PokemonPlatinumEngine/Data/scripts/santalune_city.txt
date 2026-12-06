@@ -96,3 +96,15 @@ script NotYet
 script PhotoSpot
   photo spot "kalos_santalune_fountain"
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftEaselBeret
+  if flag FLAG_WD_GIFT_EASEL_BERET goto OwnEaselBeret
+  say "A painter needs a beret, but nobody needs two. Would you take my old one?"
+  wardrobe give "easel_beret"
+  setflag FLAG_WD_GIFT_EASEL_BERET
+  say "If you ever paint the fountain, send me a picture."
+  end
+label OwnEaselBeret
+  sayown
+  end

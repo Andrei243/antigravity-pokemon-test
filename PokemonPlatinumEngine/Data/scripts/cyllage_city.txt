@@ -53,3 +53,15 @@ script Rival
 script PhotoSpot
   photo spot "kalos_cyllage_cliffs"
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftShorelineShorts
+  if flag FLAG_WD_GIFT_SHORELINE_SHORTS goto OwnShorelineShorts
+  say "These shorts dry in a minute in the sea wind. I have three pairs. Take one!"
+  wardrobe give "shoreline_shorts"
+  setflag FLAG_WD_GIFT_SHORELINE_SHORTS
+  say "The beach is the best in Kalos. Did I mention that?"
+  end
+label OwnShorelineShorts
+  sayown
+  end

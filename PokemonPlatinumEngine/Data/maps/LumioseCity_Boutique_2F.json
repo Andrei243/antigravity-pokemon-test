@@ -1,0 +1,156 @@
+{
+  "name": "LumioseCity_Boutique_2F",
+  "displayName": "Boutique",
+  "bgmTrack": "kalos/lumiose",
+  "interior": "House",
+  "trees": "Round",
+  "width": 11,
+  "height": 9,
+  "ground": [
+    "###########",
+    "###########",
+    "###########",
+    "#_________#",
+    "#_________#",
+    "#_________#",
+    "#_________#",
+    "#_________#",
+    "###########"
+  ],
+  "solid": [
+    "###########",
+    "###########",
+    "###########",
+    "######..###",
+    "#.........#",
+    "#.........#",
+    "#...##....#",
+    "##.......##",
+    "###########"
+  ],
+  "props": [
+    {
+      "type": "Wardrobe",
+      "x": 1,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 2,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 3,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 4,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 5,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "SideStairsDown",
+      "x": 8,
+      "y": 3,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Table",
+      "x": 4,
+      "y": 6,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 9,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 3,
+      "targetMap": "LumioseCity_Boutique",
+      "targetX": 4,
+      "targetY": 3,
+      "targetFacing": "Right"
+    }
+  ],
+  "signboards": [
+    {
+      "x": 6,
+      "y": 2,
+      "text": "2F: Couture. Lumiose's own, made to measure."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "clerk",
+      "name": "Clerk",
+      "npcType": "Lady",
+      "x": 2,
+      "y": 4,
+      "facing": "Down",
+      "script": "Clerk"
+    },
+    {
+      "id": "dyer",
+      "name": "Dyer",
+      "npcType": "Lady",
+      "x": 9,
+      "y": 5,
+      "facing": "Left",
+      "script": "Dyer"
+    },
+    {
+      "id": "shopper",
+      "name": "Shopper",
+      "npcType": "Lass",
+      "x": 6,
+      "y": 7,
+      "facing": "Up",
+      "dialog": [
+        "Downstairs is for every day. Up here is for the day you want the whole boulevard to turn and look."
+      ]
+    },
+    {
+      "id": "shopper_2",
+      "name": "Gentleman",
+      "npcType": "Gentleman",
+      "x": 2,
+      "y": 6,
+      "facing": "Right",
+      "dialog": [
+        "I came in for a tie and I've been here an hour. The cut of this coat... magnifique."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

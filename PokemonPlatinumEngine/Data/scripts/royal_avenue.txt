@@ -68,3 +68,15 @@ script Hau
   speaker "Hau"
   say "Royal Avenue's got everything! Shops, a dome, and a malasada stand somewhere. I just have to find it."
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftRingsideTee
+  if flag FLAG_WD_GIFT_RINGSIDE_TEE goto OwnRingsideTee
+  say "I won this tee for cheering loudest at the Battle Royal! I've won three. Take one!"
+  wardrobe give "ringside_tee"
+  setflag FLAG_WD_GIFT_RINGSIDE_TEE
+  say "Cheer for me next time I'm in the stands."
+  end
+label OwnRingsideTee
+  sayown
+  end

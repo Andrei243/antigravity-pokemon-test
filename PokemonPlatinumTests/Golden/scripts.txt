@@ -6187,6 +6187,18 @@ way 1, from answer 1
   Director Wren> Magnificent! That's the take the posters will be painted from!
   ? Which film shall we shoot? = THE GILDED HOUR
   * studio gildedHour clean 5
+=== JubilifeVillage_Clothier.Clerk
+from Clothier at 2,4 of JubilifeVillage_Clothier
+way -
+  Clothier> Welcome! Everything here was cut and sewn in the village, from wool our own Wooloo gave us.
+  Clothier> Wear it well. The wilds are hard on cloth, so mind the brambles.
+  * open Wardrobe clothier
+=== JubilifeVillage_Clothier.Dyer
+from Dyer at 8,4 of JubilifeVillage_Clothier
+way -
+  Dyer> Bring me a garment and a berry, and I'll steep it in a colour of the land.
+  Dyer> Let it dry by the hearth tonight, and the colour will hold.
+  * open Wardrobe dye:clothier
 === JubilifeVillage_GalaxyHall.Cyllene
 from Captain Cyllene at 11,7 of JubilifeVillage_GalaxyHall
 way -
@@ -7213,6 +7225,18 @@ way -
   Dyer> Bonjour! Bring me a garment and the right berry, and I'll steep it in any colour you please.
   Dyer> Magnifique. Lumiose will notice, I promise.
   * open Wardrobe dye:lumiose
+=== LumioseCity_Boutique_2F.Clerk
+from Clerk at 2,4 of LumioseCity_Boutique_2F
+way -
+  Clerk> Bienvenue to Couture. Each piece up here is cut in Lumiose, a handful of each and no more.
+  Clerk> Merci. Wear it on the boulevard, and let the city look.
+  * open Wardrobe lumiose_couture
+=== LumioseCity_Boutique_2F.Dyer
+from Dyer at 9,5 of LumioseCity_Boutique_2F
+way -
+  Dyer> A fine garment deserves a fine colour. Bring me one and the berry, and I'll see to it.
+  Dyer> Voilà. A shade no one else in the city will be wearing.
+  * open Wardrobe dye:lumiose_couture
 === LumioseCity_Cafe.Barista
 from Barista at 8,4 of LumioseCity_Cafe
 way 0
@@ -9913,6 +9937,18 @@ from Clerk at 7,3 of RoyalAvenue_Megamart
 way -
   Clerk> Welcome to the Megamart! We stock what the Pokémon Centers' counters don't.
   * open Shop royal_megamart
+=== RoyalAvenue_Megamart_2F.Clerk
+from Clerk at 3,4 of RoyalAvenue_Megamart_2F
+way -
+  Clerk> Alola! Welcome to Island Wear. Everything up here was made for the islands' sun and sea.
+  Clerk> Mahalo! Enjoy the sunshine, and don't forget your hat.
+  * open Wardrobe megamart_wear
+=== RoyalAvenue_Megamart_2F.Dyer
+from Dyer at 12,5 of RoyalAvenue_Megamart_2F
+way -
+  Dyer> Bring me a garment and a berry, and I'll give it the colour of an island sunset.
+  Dyer> There you go. Hang it in the breeze for a bit and it's set.
+  * open Wardrobe dye:megamart_wear
 === RoyalAvenue_Shop.Clerk
 from Clerk at 7,3 of RoyalAvenue_Shop
 way -
@@ -10126,6 +10162,18 @@ way -
 from Korrina at 9,7 of ShalourCity_TowerOfMastery
 way -
   Korrina> Grandpa talks to that statue more than to me. I think it listens better!
+=== ShoppingMallNine_3F.Clerk
+from Clerk at 3,4 of ShoppingMallNine_3F
+way -
+  Clerk> Welcome to Unova Style! From Castelia's avenues to Humilau's shore, the whole region's fashions, on one floor.
+  Clerk> Thank you! Come back whenever the season turns. Unova never wears the same thing twice.
+  * open Wardrobe mall_nine
+=== ShoppingMallNine_3F.Dyer
+from Dyer at 15,5 of ShoppingMallNine_3F
+way -
+  Dyer> Bring me a garment and a berry, and I'll give it a colour that's all yours.
+  Dyer> Done! Let it dry a little and the colour will stay put.
+  * open Wardrobe dye:mall_nine
 === SkullManor.GuzmaInside
 from Guzma at 7,5 of SkullManor
 way 0
@@ -12101,6 +12149,14 @@ way 0
   + FLAG_DAILY_ALOLA_SCAN_VENIPEDE_MET
 way 1, from answer 1
   * wildbattle Venipede 14 Lost
+=== akala_route_4.WardrobeFindPastureTrousers
+from Parcel at 152,269 of Akala
+way -
+  > Lucas found the Pasture Trousers!
+  > It can be put on from the wardrobe at home.
+  * garment pasture_trousers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_PASTURE_TROUSERS
 === akala_route_5.Gladion
 from the trigger at 148,145 of Akala
 way 0
@@ -12241,6 +12297,14 @@ way 1, from answer 1
   * fade out
   * warp ObsidianFieldlands 47 88
   * fade in
+=== alabaster_base_camp.WardrobeFindFrostPack
+from Parcel at 47,83 of AlabasterIcelands
+way -
+  > Lucas found the Frost Pack!
+  > It can be put on from the wardrobe at home.
+  * garment frost_pack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_FROST_PACK
 === alabaster_icepeak.Avalugg
 from Avalugg at 78,5 of AlabasterIcelands
 way -
@@ -12254,6 +12318,14 @@ way -
 from Prof. Kukui at 240,158 of Melemele
 way -
   Prof. Kukui> Iki Town is just north of here. The kahuna's waiting!
+=== alola_route_1.WardrobeFindGullCap
+from Parcel at 249,164 of Melemele
+way -
+  > Lucas found the Gull Cap!
+  > It can be put on from the wardrobe at home.
+  * garment gull_cap
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_GULL_CAP
 === alola_route_2.Hau
 from Hau at 291,140 of Melemele
 way -
@@ -12310,6 +12382,24 @@ way 0
   + FLAG_DAILY_ALOLA_SCAN_CYNDAQUIL_MET
 way 1, from answer 1
   * wildbattle Cyndaquil 12 Lost
+=== alola_route_3.WardrobeFindCliffsideTee
+from Parcel at 318,66 of Melemele
+way -
+  > Lucas found the Cliffside Tee!
+  > It can be put on from the wardrobe at home.
+  * garment cliffside_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_CLIFFSIDE_TEE
+=== ambrette_town.WardrobeGiftAquariumTee
+from Lady at 120,488 of Kalos
+way -
+  Lady> My nephew left this tee behind after his visit to the aquarium. Would you like it?
+  > Lucas received the Aquarium Tee!
+  > It can be put on from the wardrobe at home.
+  Lady> He'll never notice. He has one in every colour.
+  * garment aquarium_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_AQUARIUM_TEE
 === amity_square.EastGate
 from the trigger at 51,46 of AmitySquare
 way 0
@@ -12609,6 +12699,16 @@ way -
   = VAR_KALOS_POSTGAME 0 -> 3
   = VAR_OBJECTIVE 0 -> 534
   + seen anistar_city.The professor by the sundial
+=== anistar_city.WardrobeGiftSundialSkirt
+from Girl at 624,210 of Kalos
+way -
+  Girl> I wore this skirt to watch the sundial glow. It never glowed. You try!
+  > Lucas received the Sundial Skirt!
+  > It can be put on from the wardrobe at home.
+  Girl> If it hums at you, tell me straight away.
+  * garment sundial_skirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_SUNDIAL_SKIRT
 === anville_town.Collector
 from Collector at 33,39 of AnvilleTown
 way 0
@@ -12992,6 +13092,16 @@ way -
 from {rival}'s Sister at 45,740 of Unova
 way -
   Barry's Sister> Be good friends with your Pokémon, OK?
+=== aspertia_city.WardrobeGiftLookoutBeret
+from Artist at 55,749 of Unova
+way -
+  Artist> I paint up here in this beret every morning. I have a spare, if you'd like it.
+  > Lucas received the Lookout Beret!
+  > It can be put on from the wardrobe at home.
+  Artist> Wear it up at the lookout. Everything looks better from under a beret.
+  * garment lookout_beret
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_LOOKOUT_BERET
 === aspertia_city_2.ChampionHome
 from the trigger at 10,8 of AspertiaCity_PlayersHouse
 way -
@@ -14428,6 +14538,16 @@ way -
   = VAR_KALOS_STORY 0 -> 14
   = VAR_OBJECTIVE 0 -> 514
   + seen camphrier_town.The castle's keeper
+=== camphrier_town.WardrobeGiftOldTownShirt
+from Woman at 210,350 of Kalos
+way -
+  Woman> My husband's old shirt. He says it's for gardening. It's far too nice for that.
+  > Lucas received the Old Town Shirt!
+  > It can be put on from the wardrobe at home.
+  Woman> Wear it round the castle and the keeper will think you're a local.
+  * garment old_town_shirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_OLD_TOWN_SHIRT
 === canalave_city.AceTrainer
 from Trainer at 33,730 of Sinnoh
 way -
@@ -16590,6 +16710,14 @@ way 1, from answer 1
   * fade out
   * warp ObsidianFieldlands 47 88
   * fade in
+=== cobalt_base_camp.WardrobeFindSaltKerchief
+from Parcel at 47,83 of CobaltCoastlands
+way -
+  > Lucas found the Sea-Salt Kerchief!
+  > It can be put on from the wardrobe at home.
+  * garment salt_kerchief
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_SALT_KERCHIEF
 === cobalt_firespit.Arcanine
 from Arcanine at 85,15 of CobaltCoastlands
 way -
@@ -21488,6 +21616,14 @@ way 1, from answer 1
   * fade out
   * warp ObsidianFieldlands 47 88
   * fade in
+=== coronet_base_camp.WardrobeFindHighlandShirt
+from Parcel at 47,83 of CoronetHighlands
+way -
+  > Lucas found the Highland Shirt!
+  > It can be put on from the wardrobe at home.
+  * garment highland_shirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_HIGHLAND_SHIRT
 === coronet_highlands.TempleGuard
 from Galaxy Guard at 47,15 of CoronetHighlands
 way -
@@ -21502,6 +21638,14 @@ way -
 from Warden Corvin at 17,9 of CoronetHighlands
 way -
   Warden Corvin> Stay out of the ring! Lord Electrode is in a fury.
+=== coronet_plaza.WardrobeFindPilgrimShirt
+from Parcel at 19,7 of CoronetHighlands
+way -
+  > Lucas found the Pilgrim Shirt!
+  > It can be put on from the wardrobe at home.
+  * garment pilgrim_shirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_PILGRIM_SHIRT
 === coronet_temple.Laventon
 from Prof. Laventon at 44,11 of CoronetHighlands
 way -
@@ -21552,6 +21696,16 @@ way -
   * endscene
   + FLAG_KALOS_RECEIVED_HM02
   + seen coumarine_city.The professor on the quay
+=== coumarine_city.WardrobeGiftGardenersHat
+from Gardener at 250,490 of Kalos
+way -
+  Gardener> I've a new hat for the blue beds. You can have my old one, if you'll keep out of them.
+  > Lucas received the Gardener's Hat!
+  > It can be put on from the wardrobe at home.
+  Gardener> Shade for you, sun for the flowers. That's fair.
+  * garment gardeners_hat
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_GARDENERS_HAT
 === couriway_town.SuperRod
 from Fisherman at 640,364 of Kalos
 way -
@@ -21619,6 +21773,14 @@ way 1, from answer 1
   * fade out
   * warp ObsidianFieldlands 47 88
   * fade in
+=== crimson_base_camp.WardrobeFindMireTrousers
+from Parcel at 47,83 of CrimsonMirelands
+way -
+  > Lucas found the Mire Trousers!
+  > It can be put on from the wardrobe at home.
+  * garment mire_trousers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_MIRE_TROUSERS
 === crimson_brava.Enamorus
 from Enamorus at 12,5 of CrimsonMirelands
 way 0
@@ -21680,6 +21842,24 @@ way -
 from {rival} at 104,354 of Kalos
 way -
   Barry> The Gym is up the steps, right at the top.
+=== cyllage_city.WardrobeGiftShorelineShorts
+from Swimmer at 82,340 of Kalos
+way -
+  Swimmer> These shorts dry in a minute in the sea wind. I have three pairs. Take one!
+  > Lucas received the Shoreline Shorts!
+  > It can be put on from the wardrobe at home.
+  Swimmer> The beach is the best in Kalos. Did I mention that?
+  * garment shoreline_shorts
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_SHORELINE_SHORTS
+=== dendemille_town.WardrobeFindMillerBeanie
+from Parcel at 500,207 of Kalos
+way -
+  > Lucas found the Miller's Beanie!
+  > It can be put on from the wardrobe at home.
+  * garment miller_beanie
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_MILLER_BEANIE
 === desert_resort_2.SoftSand
 from Archaeologist at 75,48 of DesertResort
 way -
@@ -22395,6 +22575,16 @@ way 1, from answer 1
   ? Will you battle me? = No
   * endscene
   + seen driftveil_city.Rood at the church door
+=== driftveil_city.WardrobeGiftDocksideCap
+from Backers at 241,429 of Unova
+way -
+  Backers> A sailor left this cap on the quay. You look like you could use a cap.
+  > Lucas received the Dockside Cap!
+  > It can be put on from the wardrobe at home.
+  Backers> Keep the peak low when the wind blows off the docks.
+  * garment dockside_cap
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_DOCKSIDE_CAP
 === driftveil_city_3.Drives
 from Scientist at 12,6 of DriftveilCity_House2
 way -
@@ -23718,6 +23908,16 @@ way -
 from the tile read at 113,672 of Unova
 way -
   * photo spot unova_floccesy_bell
+=== floccesy_town.WardrobeGiftBellTee
+from Artist at 112,661 of Unova
+way -
+  Artist> I printed far too many of these for the bell's birthday. Take one, please!
+  > Lucas received the Bell Tower Tee!
+  > It can be put on from the wardrobe at home.
+  Artist> The bell is two hundred years old this spring. The tee is a little younger.
+  * garment bell_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_BELL_TEE
 === floccesy_town_2.Alder
 from Alder at 6,3 of FloccesyTown_AldersHouse
 way -
@@ -25453,6 +25653,14 @@ way -
   Hapu> Maybe someone will. I'm going home to find out. Come to Poni when you've finished here, Lucas.
   + FLAG_ALOLA_HAPU_RUINS_DONE
   = VAR_ALOLA_HAPU 0 -> 2
+=== haina_desert.WardrobeFindHainaBackpack
+from Parcel at 341,238 of Ulaula
+way -
+  > Lucas found the Haina Backpack!
+  > It can be put on from the wardrobe at home.
+  * garment haina_backpack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_HAINA_BACKPACK
 === hall_of_origin.Arceus
 from Arceus at 31,27 of HallOfOrigin
 from the trigger at 30,35 of HallOfOrigin
@@ -25502,6 +25710,14 @@ way -
 from Lillie at 263,257 of Akala
 way -
   Lillie> The sea here is so blue. I could watch it all day.
+=== hano_beach.WardrobeFindBeachSlides
+from Parcel at 266,265 of Akala
+way -
+  > Lucas found the Beach Slides!
+  > It can be put on from the wardrobe at home.
+  * garment beach_slides
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_BEACH_SLIDES
 === hano_beach.Wicke
 from Wicke at 270,258 of Akala
 way -
@@ -25651,6 +25867,16 @@ way 0
 way 1, from answer 1
   Surf Captain> No worries. The waves aren't going anywhere. Come back whenever you feel like riding!
   ? Want to borrow a Mantine and ride the course against the club? = No
+=== hauoli_city.WardrobeGiftMalasadaTee
+from Tourist at 292,170 of Melemele
+way -
+  Tourist> The malasada shop gave me this tee for my tenth visit. It's my eleventh now. Have it!
+  > Lucas received the Malasada Tee!
+  > It can be put on from the wardrobe at home.
+  Tourist> Wear it in and they might give you a free malasada. No promises.
+  * garment malasada_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_MALASADA_TEE
 === heahea_city.AetherFerry
 from Sailor at 126,339 of Akala
 way -
@@ -25666,6 +25892,16 @@ way 0
   * fade in
 way 1, from answer 1
   ? This ferry sails for Hau'oli City on Melemele Island. All aboard? = No
+=== heahea_city.WardrobeGiftBureauVisor
+from Woman at 156,322 of Akala
+way -
+  Woman> The tourist bureau hands these visors out. I took two. Here's the other one!
+  > Lucas received the Bureau Visor!
+  > It can be put on from the wardrobe at home.
+  Woman> The sun on Akala is strong. Keep it on all day.
+  * garment bureau_visor
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_BUREAU_VISOR
 === hearthome_city.Buneary
 from the trigger at 461,725 of Sinnoh
 way -
@@ -25847,6 +26083,16 @@ way 1, from answer 1
   + FLAG_UNOVA_HIDE_MARLON_BEACH
   = VAR_UNOVA_HUMILAU 0 -> 4
   + seen humilau_city.Hugh and Marlon outside the Gym
+=== humilau_city.WardrobeGiftShallowsSkirt
+from Lady at 785,129 of Unova
+way -
+  Lady> I brought two summer skirts and I only ever wear one. Have the other!
+  > Lucas received the Shallows Skirt!
+  > It can be put on from the wardrobe at home.
+  Lady> Light and cool. You'll want nothing else in Humilau.
+  * garment shallows_skirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_SHALLOWS_SKIRT
 === humilau_city_3.Trade
 from Roughneck at 7,6 of HumilauCity_House2
 way 0
@@ -26008,6 +26254,16 @@ way 0
 way 1, from answer 1
   * wildbattle Regice 65 Lost
   + seen iceberg_chamber.Regice wakes
+=== icirrus_city.WardrobeGiftWadingShoes
+from Parasol Lady at 181,170 of Unova
+way -
+  Parasol Lady> I keep spare shoes for the marsh. You'll need them more than my parasol.
+  > Lucas received the Wading Shoes!
+  > It can be put on from the wardrobe at home.
+  Parasol Lady> Wade in. They dry by the time you reach the Pokémon Center.
+  * garment wading_shoes
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_WADING_SHOES
 === iki_town.Festival
 from the trigger at 248,137 of Melemele
 way 0
@@ -26140,6 +26396,16 @@ way 1, from answer 1
 from Prof. Kukui at 250,128 of Melemele
 way -
   Prof. Kukui> The kahuna might be back soon. Have a look around the village while you wait.
+=== iki_town.WardrobeGiftFestivalHeadband
+from Vendor at 266,124 of Melemele
+way -
+  Vendor> Festival headbands! This one's the last of the batch. For you, nothing at all.
+  > Lucas received the Festival Headband!
+  > It can be put on from the wardrobe at home.
+  Vendor> Wear it to the festival and dance with everyone.
+  * garment festival_headband
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_FESTIVAL_HEADBAND
 === ilex_forest.Apprentice
 from Apprentice at 15,64 of IlexForest
 way -
@@ -27009,6 +27275,84 @@ from Pasture Keeper at 28,46 of JubilifeVillage
 way -
   Pasture Keeper> These are the pastures. Leave any Pokémon you can't carry with me, and I'll see that they eat well and sleep warm.
   * open Pc
+=== jubilife_village.WardrobeFindThatchHat
+from Parcel at 58,37 of JubilifeVillage
+way -
+  > Lucas found the Thatch Hat!
+  > It can be put on from the wardrobe at home.
+  * garment thatch_hat
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_THATCH_HAT
+=== jubilife_village.WardrobeGiftCobblerSandals
+from Cobbler at 44,35 of JubilifeVillage
+way -
+  Cobbler> You walk far, I can see it in your step. Here, I made these sandals for walkers like you.
+  > Lucas received the Cobbler's Sandals!
+  > It can be put on from the wardrobe at home.
+  Cobbler> Come back when the soles wear through and I'll mend them.
+  * garment cobbler_sandals
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_COBBLER_SANDALS
+=== jubilife_village.WardrobeGiftCorpsHeadband
+from Galaxy Team Member at 66,32 of JubilifeVillage
+way -
+  Galaxy Team Member> Hup! Every runner needs a headband! This one's spare. Take it!
+  > Lucas received the Corps Headband!
+  > It can be put on from the wardrobe at home.
+  Galaxy Team Member> Hup! Hup! Now run with me!
+  * garment corps_headband
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_CORPS_HEADBAND
+=== jubilife_village.WardrobeGiftFarmKerchief
+from Farmer at 28,14 of JubilifeVillage
+way -
+  Farmer> Here, a kerchief. Keeps the sun off while you dig. I've plenty.
+  > Lucas received the Farmer's Kerchief!
+  > It can be put on from the wardrobe at home.
+  Farmer> You'll want it when the wind brings the soil up.
+  * garment farm_kerchief
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_FARM_KERCHIEF
+=== jubilife_village.WardrobeGiftLoomSkirt
+from Weaver at 51,36 of JubilifeVillage
+way -
+  Weaver> I wove this skirt for a girl who left with the Survey Corps. It ought to be worn. Would you?
+  > Lucas received the Loom Skirt!
+  > It can be put on from the wardrobe at home.
+  Weaver> Mind the hem in the long grass.
+  * garment loom_skirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_LOOM_SKIRT
+=== jubilife_village.WardrobeGiftPatchedShorts
+from Boy at 52,28 of JubilifeVillage
+way -
+  Boy> My mum patched these shorts so much they don't fit anybody. Maybe you!
+  > Lucas received the Patched Shorts!
+  > It can be put on from the wardrobe at home.
+  Boy> If they tear, just patch them again. That's what we do.
+  * garment patched_shorts
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_PATCHED_SHORTS
+=== jubilife_village.WardrobeGiftVoyageShirt
+from Old Woman at 41,32 of JubilifeVillage
+way -
+  Old Woman> I wore this shirt all the way across the sea. It ought to go on another journey.
+  > Lucas received the Voyage Shirt!
+  > It can be put on from the wardrobe at home.
+  Old Woman> It's seen more of the world than most of us.
+  * garment voyage_shirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_VOYAGE_SHIRT
+=== jubilife_village.WardrobeGiftWoadShirt
+from Dyer at 54,41 of JubilifeVillage
+way -
+  Dyer> My first shirt dyed with woad! It came out even. Well, mostly. You have it.
+  > Lucas received the Woad Shirt!
+  > It can be put on from the wardrobe at home.
+  Dyer> Wash it in cold water, or the blue runs off into the river.
+  * garment woad_shirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_WOAD_SHIRT
 === jubilife_village.Welcome
 from the trigger at 46,60 of JubilifeVillage
 way -
@@ -27030,6 +27374,14 @@ way 0
   + FLAG_DAILY_ALOLA_SCAN_HORSEA_MET
 way 1, from answer 1
   * wildbattle Horsea 18 Lost
+=== kalos_route_10.WardrobeFindMenhirTrousers
+from Parcel at 117,265 of Kalos
+way -
+  > Lucas found the Menhir Trousers!
+  > It can be put on from the wardrobe at home.
+  * garment menhir_trousers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_MENHIR_TROUSERS
 === kalos_route_12.RaceStable
 from Stable Master at 220,481 of Kalos
 way 0
@@ -27069,6 +27421,22 @@ way 1, from answer 1
 from {rival} at 360,272 of Kalos
 way -
   Barry> Watch your step. Half this trail is puddle.
+=== kalos_route_14.WardrobeFindSwampShoes
+from Parcel at 360,265 of Kalos
+way -
+  > Lucas found the Swamp Shoes!
+  > It can be put on from the wardrobe at home.
+  * garment swamp_shoes
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_SWAMP_SHOES
+=== kalos_route_15.WardrobeFindAbandonedBackpack
+from Parcel at 429,210 of Kalos
+way -
+  > Lucas found the Hotel Backpack!
+  > It can be put on from the wardrobe at home.
+  * garment abandoned_backpack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_ABANDONED_BACKPACK
 === kalos_route_17.Mamoswine
 from Mamoswine at 532,204 of Kalos
 from Mamoswine at 546,204 of Kalos
@@ -27088,6 +27456,14 @@ way 1, from answer 1
 from the trigger at 632,239 of Kalos
 way -
   Worker> Sorry, the valley's shut. The ground keeps shaking and rocks keep falling. Nobody knows why.
+=== kalos_route_18.WardrobeFindTerminusBackpack
+from Parcel at 634,284 of Kalos
+way -
+  > Lucas found the Quarry Backpack!
+  > It can be put on from the wardrobe at home.
+  * garment terminus_backpack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_TERMINUS_BACKPACK
 === kalos_route_18.Worker
 from Worker at 636,239 of Kalos
 way -
@@ -27199,6 +27575,14 @@ way -
 from Trevor at 268,528 of Kalos
 way -
   Trevor> Um. Hello again.
+=== kalos_route_4.WardrobeFindFlowerbedBow
+from Parcel at 365,460 of Kalos
+way -
+  > Lucas found the Flowerbed Bow!
+  > It can be put on from the wardrobe at home.
+  * garment flowerbed_bow
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_FLOWERBED_BOW
 === kalos_route_5.Friends
 from the trigger at 278,358 of Kalos
 way 0
@@ -27234,6 +27618,14 @@ way -
 from Trevor at 276,357 of Kalos
 way -
   Trevor> Um. Four new kinds. I wrote them all down.
+=== kalos_route_5.WardrobeFindSkaterSneakers
+from Parcel at 264,369 of Kalos
+way -
+  > Lucas found the Skater Sneakers!
+  > It can be put on from the wardrobe at home.
+  * garment skater_sneakers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_SKATER_SNEAKERS
 === kalos_route_6.Butler
 from Butler at 201,268 of Kalos
 way -
@@ -27242,6 +27634,14 @@ way -
 from Snorlax at 202,392 of Kalos
 way -
   > A huge Pokémon lies asleep across the lane, snoring like distant thunder.
+=== kalos_route_7.WardrobeFindRiversideTee
+from Parcel at 162,398 of Kalos
+way -
+  > Lucas found the Riverside Tee!
+  > It can be put on from the wardrobe at home.
+  * garment riverside_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_RIVERSIDE_TEE
 === kanto_victory_road_1f.Barrier
 from Rock barrier at 12,14 of VictoryRoad_1F
 from Rock barrier at 12,15 of VictoryRoad_1F
@@ -27387,6 +27787,16 @@ way -
   = VAR_ALOLA_AKALA 0 -> 5
   = VAR_OBJECTIVE 0 -> 623
   + seen konikoni_city.Olivia at Konikoni's gate
+=== konikoni_city.WardrobeGiftJewelSkirt
+from Old Woman at 340,250 of Akala
+way -
+  Old Woman> This skirt was the colour of a stone in Olivia's shop. It never suited me. You have it.
+  > Lucas received the Jewel Skirt!
+  > It can be put on from the wardrobe at home.
+  Old Woman> A stone shines when it's polished. So does a skirt when it's worn.
+  * garment jewel_skirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_JEWEL_SKIRT
 === lacunosa_town.Hugh
 from {rival} at 649,185 of Unova
 way -
@@ -27465,6 +27875,14 @@ way 0
 way 1, from answer 1
   Storyteller> Oh, fine, fine. Come back when you have time.
   ? Do you want to hear that old tale of Lacunosa Town again? It always takes me a little time to tell. = No
+=== lacunosa_town.WardrobeFindCurfewShirt
+from Parcel at 655,179 of Unova
+way -
+  > Lucas found the Curfew Shirt!
+  > It can be put on from the wardrobe at home.
+  * garment curfew_shirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_CURFEW_SHIRT
 === lacunosa_town_3.TheOldTale
 from Storyteller at 6,3 of LacunosaTown_House2
 way 0
@@ -29212,6 +29630,16 @@ way 0
   + beaten kalos_suspect_vesper
 way 1, from answer 1
   * battle kalos_suspect_vesper Lost
+=== lumiose_city.WardrobeGiftSouvenirCap
+from Tourist at 352,412 of Kalos
+way -
+  Tourist> I bought two of these caps by mistake. Shopping in Lumiose does that. Here!
+  > Lucas received the Souvenir Cap!
+  > It can be put on from the wardrobe at home.
+  Tourist> Now we match. Tourists should stick together.
+  * garment souvenir_cap
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_SOUVENIR_CAP
 === lush_jungle.Ingredient1
 from the tile read at 197,100 of Akala
 way -
@@ -29434,6 +29862,16 @@ way -
 from Prof. Kukui at 59,340 of Ulaula
 way -
   Prof. Kukui> Route 10 leads to the observatory on Mount Hokulani. The air's thin, so mind your lungs!
+=== malie_city.WardrobeGiftGardenSandals
+from Tourist at 80,340 of Ulaula
+way -
+  Tourist> I bought these sandals for the tea house, but they pinch. You might like them.
+  > Lucas received the Garden Sandals!
+  > It can be put on from the wardrobe at home.
+  Tourist> They clack on the garden's stones. Very relaxing.
+  * garment garden_sandals
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_GARDEN_SANDALS
 === malie_garden.Gardener
 from Gardener at 104,341 of Ulaula
 way -
@@ -30023,6 +30461,16 @@ way -
 from Skyla at 89,297 of Unova
 way -
   Skyla> Are you coming to my Gym? Or to the Celestial Tower? Either is fine by me!
+=== mistralton_city.WardrobeGiftFlightTrousers
+from Ranger at 113,305 of Unova
+way -
+  Ranger> Rangers and pilots both need strong knees. These trousers have plenty. Here.
+  > Lucas received the Flight Trousers!
+  > It can be put on from the wardrobe at home.
+  Ranger> They've climbed in and out of more cargo planes than I can count.
+  * garment flight_trousers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_FLIGHT_TROUSERS
 === mistralton_city_2.GreenhouseBoy
 from Boy at 6,6 of MistraltonCity_Greenhouse
 way -
@@ -31410,6 +31858,16 @@ way 1, from answer 1
 from the tile read at 412,448 of Unova
 way -
   * photo spot unova_nimbasa_lights
+=== nimbasa_city.WardrobeGiftRunwayBow
+from Pokéfan at 433,468 of Unova
+way -
+  Pokéfan> I bought this bow to wear on the runway one day. You'd suit it better!
+  > Lucas received the Runway Bow!
+  > It can be put on from the wardrobe at home.
+  Pokéfan> Walk tall in it. That's what Elesa would say.
+  * garment runway_bow
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_RUNWAY_BOW
 === nimbasa_city_10.Athlete1
 from Smasher at 8,21 of NimbasaCity_TennisCourt
 way 0
@@ -31710,6 +32168,14 @@ way 0
 way 1, from answer 1
   Camp Warden> Keep your wits about you out there.
   ? Heading back to Jubilife Village? = No
+=== obsidian_base_camp.WardrobeFindSurveyPack
+from Parcel at 47,84 of ObsidianFieldlands
+way -
+  > Lucas found the Survey Pack!
+  > It can be put on from the wardrobe at home.
+  * garment survey_pack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_SURVEY_PACK
 === obsidian_grandtree.Kleavor
 from Kleavor at 18,6 of ObsidianFieldlands
 way -
@@ -32673,6 +33139,16 @@ way 1, from answer 1
   = VAR_ALOLA_STORY 0 -> 15
   = VAR_OBJECTIVE 0 -> 615
   + seen paniola_town.Hau in Paniola
+=== paniola_town.WardrobeGiftPaniolaHat
+from Cowgirl at 140,220 of Akala
+way -
+  Cowgirl> Every cowhand needs a hat! I've an old one that's too big for me. Yee-haw!
+  > Lucas received the Paniola Hat!
+  > It can be put on from the wardrobe at home.
+  Cowgirl> Hold onto it when the Tauros run. It flies off easy.
+  * garment paniola_hat
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_PANIOLA_HAT
 === pastoria_city.BlockGreatMarsh
 from the trigger at 610,810 of Sinnoh
 way -
@@ -33992,6 +34468,14 @@ way 0
   + FLAG_DAILY_ALOLA_SCAN_CONKELDURR_MET
 way 1, from answer 1
   * wildbattle Conkeldurr 57 Lost
+=== poni_plains.WardrobeFindPoniTee
+from Parcel at 247,163 of Poni
+way -
+  > Lucas found the Poni Tee!
+  > It can be put on from the wardrobe at home.
+  * garment poni_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_PONI_TEE
 === poni_wilds.Dulse
 from Dulse at 100,186 of Poni
 way -
@@ -34113,6 +34597,14 @@ way -
 from the tile read at 48,76 of JubilifeVillage
 way -
   > A smooth grey stone, warm to the touch. The air above it shimmers faintly.
+=== prelude_beach.WardrobeFindShoreSandals
+from Parcel at 46,75 of JubilifeVillage
+way -
+  > Lucas found the Shore Sandals!
+  > It can be put on from the wardrobe at home.
+  * garment shore_sandals
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_SHORE_SANDALS
 === pwt.CaseUnovaIsidore
 from Isidore Calloway at 200,467 of Unova
 way 0
@@ -37786,6 +38278,16 @@ way -
 === royal_avenue.RoyalScene
 from the trigger at 238,216 of Akala
 way -
+=== royal_avenue.WardrobeGiftRingsideTee
+from Woman at 252,216 of Akala
+way -
+  Woman> I won this tee for cheering loudest at the Battle Royal! I've won three. Take one!
+  > Lucas received the Ringside Tee!
+  > It can be put on from the wardrobe at home.
+  Woman> Cheer for me next time I'm in the stands.
+  * garment ringside_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_RINGSIDE_TEE
 === ruins_of_alph.CaseJohtoCamper
 from Camper at 436,280 of Johto
 way -
@@ -38840,6 +39342,16 @@ way -
 from Trevor at 345,522 of Kalos
 way -
   Trevor> Every Pokémon here is in my Pokédex now. Well. Almost every one.
+=== santalune_city.WardrobeGiftEaselBeret
+from Painter at 336,521 of Kalos
+way -
+  Painter> A painter needs a beret, but nobody needs two. Would you take my old one?
+  > Lucas received the Painter's Beret!
+  > It can be put on from the wardrobe at home.
+  Painter> If you ever paint the fountain, send me a picture.
+  * garment easel_beret
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_EASEL_BERET
 === santalune_forest.Meet
 from the trigger at 254,600 of Kalos
 way -
@@ -39088,6 +39600,16 @@ way -
   > Lucas registered Machamp in the Ride Pager! Machamp can shove boulders aside.
   * cry Machamp
   + FLAG_ALOLA_RIDE_MACHAMP
+=== seafolk_village.WardrobeGiftSeafolkShorts
+from Girl at 40,270 of Poni
+way -
+  Girl> We jump off the boats in these! I've grown out of them. Do you want them?
+  > Lucas received the Seafolk Shorts!
+  > It can be put on from the wardrobe at home.
+  Girl> Last one into the sea is a Slowpoke!
+  * garment seafolk_shorts
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_SEAFOLK_SHORTS
 === sealed_chamber_inner_room.BackWall
 from the tile read at 10,4 of SealedChamber_InnerRoom
 from the tile read at 11,4 of SealedChamber_InnerRoom
@@ -41938,6 +42460,14 @@ way 0
   + FLAG_DAILY_ALOLA_SCAN_STARAVIA_MET
 way 1, from answer 1
   * wildbattle Staravia 27 Lost
+=== ulaula_route_10.WardrobeFindStargazerBackpack
+from Parcel at 54,290 of Ulaula
+way -
+  > Lucas found the Stargazer Backpack!
+  > It can be put on from the wardrobe at home.
+  * garment stargazer_backpack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_STARGAZER_BACKPACK
 === ulaula_route_11.ScanVigoroth
 from Vigoroth at 141,288 of Ulaula
 way 0
@@ -42920,6 +43450,14 @@ way 0
 way 1, from answer 1
   * battle unova_rival_12 Lost
   * scene over, unseen
+=== undella_town.WardrobeFindBaySneakers
+from Parcel at 734,309 of Unova
+way -
+  > Lucas found the Bay Sneakers!
+  > It can be put on from the wardrobe at home.
+  * garment bay_sneakers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_BAY_SNEAKERS
 === undella_town_3.Cynthia
 from Cynthia at 6,5 of UndellaTown_House2
 way 0.0
@@ -43251,6 +43789,14 @@ way -
   Treasure Hunter> I don't find as much as I used to, though...
   * fanfare FanfareItem
   + FLAG_DAILY_UNOVA_TREASURE_HUNTER
+=== unova_route_13.WardrobeFindChasmBackpack
+from Parcel at 701,245 of Unova
+way -
+  > Lucas found the Chasm Backpack!
+  > It can be put on from the wardrobe at home.
+  * garment chasm_backpack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_CHASM_BACKPACK
 === unova_route_13_2.WingullsFind
 from Lady at 10,6 of Route13_House1
 way -
@@ -43313,6 +43859,14 @@ way -
   + FLAG_UNOVA_HIDE_MOM_ASPERTIA
   = VAR_UNOVA_ROUTE_19 0 -> 1
   + seen unova_route_19.Bianca's lesson
+=== unova_route_19.WardrobeFindSproutCap
+from Parcel at 72,689 of Unova
+way -
+  > Lucas found the Sprout Cap!
+  > It can be put on from the wardrobe at home.
+  * garment sprout_cap
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_SPROUT_CAP
 === unova_route_20.Cheren
 from Cheren at 173,648 of Unova
 way -
@@ -43580,6 +44134,14 @@ way 1, from answer 1
   + FLAG_UNOVA_HIDE_BIANCA_ROUTE_5
   = VAR_UNOVA_ROUTE_5 0 -> 1
   + seen unova_route_5.Bianca on Route 5
+=== unova_route_5.WardrobeFindFreightBackpack
+from Parcel at 354,436 of Unova
+way -
+  > Lucas found the Freight Backpack!
+  > It can be put on from the wardrobe at home.
+  * garment freight_backpack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_FREIGHT_BACKPACK
 === unova_route_6.CherenCalls
 from the trigger at 138,371 of Unova
 way -
@@ -43622,6 +44184,14 @@ way -
 from Rood at 103,372 of Unova
 way -
   Rood> If Cobalion wishes to find you, it will. Be patient and keep your Pokémon close.
+=== unova_route_6.WardrobeFindSparkTee
+from Parcel at 141,382 of Unova
+way -
+  > Lucas found the Spark Tee!
+  > It can be put on from the wardrobe at home.
+  * garment spark_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_SPARK_TEE
 === unova_route_6_2.CherenInTheLab
 from {rival} at 6,5 of Route6_SeasonLab
 way -
@@ -43645,6 +44215,14 @@ from Forecaster at 1,1 of Route6_SeasonLab
 way -
   Forecaster> Welcome! Show me a Pokémon that can change the weather, and I'll give you a Pokémon weather forecast.
   Forecaster> Oh dear. None of your Pokémon knows a move that changes the weather. Bring me one that does, and you'll get your forecast!
+=== unova_route_7.WardrobeFindDriftTrousers
+from Parcel at 116,259 of Unova
+way -
+  > Lucas found the Drift Trousers!
+  > It can be put on from the wardrobe at home.
+  * garment drift_trousers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_DRIFT_TROUSERS
 === unova_route_7_2.GigalithTrade
 from Hiker at 4,5 of Route7_House1
 way 0
@@ -44919,6 +45497,16 @@ way -
   + FLAG_UNOVA_HIDE_ROXIE_AND_CAPTAIN
   = VAR_UNOVA_VIRBANK 0 -> 8
   + seen virbank_city.The captain sails again
+=== virbank_city.WardrobeGiftBackstageTee
+from Man at 237,648 of Unova
+way -
+  Man> The band gave me this at the club. It's a size too small for me and my Watchog.
+  > Lucas received the Backstage Tee!
+  > It can be put on from the wardrobe at home.
+  Man> Wear it to the next show and they'll let you stand at the front.
+  * garment backstage_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_BACKSTAGE_TEE
 === virbank_city_2.AudinoFan
 from Girl at 6,5 of VirbankCity_House1
 way -

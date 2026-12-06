@@ -1,0 +1,23 @@
+# Shopping Mall Nine's third floor, Unova Style (plan 47 · WD7b): a floor of ours, in no original, up the stairs in
+# the north-east room of the mall's upper level. Its clerk sells clothes.json's "mall_nine" stock, its dyer dyes;
+# the lines are our own.
+
+
+# The clerk: the floor's stock, tried on and bought on the wardrobe screen
+script Clerk
+  speaker "Clerk"
+  say "Welcome to Unova Style! From Castelia's avenues to Humilau's shore, the whole region's fashions, on one floor."
+  wardrobe "mall_nine"
+  speaker "Clerk"
+  say "Thank you! Come back whenever the season turns. Unova never wears the same thing twice."
+  end
+
+
+# The dyer (plan 43 · LF3's counter): a garment owned, a dye, the fee and the dye's berry
+script Dyer
+  speaker "Dyer"
+  say "Bring me a garment and a berry, and I'll give it a colour that's all yours."
+  wardrobe dye "mall_nine"
+  speaker "Dyer"
+  say "Done! Let it dry a little and the colour will stay put."
+  end

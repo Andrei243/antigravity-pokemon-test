@@ -5,7 +5,7 @@
   // the keeper's script opens them), the training grounds, the front gate north to the Obsidian Fieldlands (shut by its
   // guards until plan 23 · Z18's entry trial) and the south gate down to Prelude Beach. The first chapter's scene here
   // (jubilife_village.txt): Professor Laventon at the south gate as the player first comes up from the beach. The
-  // craftworks, the clothier and the photography studio are shut until a later session builds their rooms. Its song is
+  // craftworks and the photography studio are shut until a later session builds their rooms; the clothier is open since plan 47 · WD7b. Its song is
   // Hisui's own (Data/music/hisui, plan 23 · Z18), as Prelude Beach's is
   "area": "jubilife_village",
   "bgmTrack": "hisui/jubilife_village",
@@ -15,9 +15,10 @@
     { "warp": 0, "map": "JubilifeVillage_GalaxyHall", "x": 8, "y": 11, "facing": "Up" },
     { "warp": 1, "map": "JubilifeVillage_Quarters", "x": 4, "y": 7, "facing": "Up" },
     { "warp": 2, "map": "JubilifeVillage_Wallflower", "x": 5, "y": 8, "facing": "Up" },
-    { "warp": 3, "map": "JubilifeVillage_GeneralStore", "x": 5, "y": 7, "facing": "Up" }
+    { "warp": 3, "map": "JubilifeVillage_GeneralStore", "x": 5, "y": 7, "facing": "Up" },
+    { "warp": 5, "map": "JubilifeVillage_Clothier", "x": 5, "y": 7, "facing": "Up" }
   ],
-  "locked": [ 4, 5, 6 ],
+  "locked": [ 4, 6 ],
   "triggers": [
     { "script": "Welcome", "x": 46, "z": 60, "width": 4, "depth": 1, "variable": "VAR_HISUI_STORY", "value": 3 }
   ],
@@ -25,7 +26,7 @@
     "laventon": { "name": "Prof. Laventon", "npcType": "laventon", "script": "Laventon", "still": true, "hiddenBy": "FLAG_HISUI_HIDE_LAVENTON_VILLAGE" },
     "gate_guard_west": { "name": "Gate Guard", "npcType": "galaxy_member", "script": "FrontGate", "still": true },
     "gate_guard_east": { "name": "Gate Guard", "npcType": "galaxy_member", "script": "FrontGate", "still": true },
-    "farmer": {
+    "farmer": { "script": "WardrobeGiftFarmKerchief",
       "name": "Farmer",
       "npcType": "rancher",
       "dialog": [ "The soil here gives potatoes and not much else. Still, a village that grows its own food doesn't go hungry in winter." ]
@@ -33,18 +34,18 @@
     "keeper": { "name": "Pasture Keeper", "npcType": "old_man", "script": "Pastures", "still": true },
     "pasture_bidoof": { "name": "Bidoof", "npcType": "Pokemon", "species": "Bidoof", "script": "Pokemon", "dialog": [ "Bidoof: Bidoo! It chews happily on a stalk of grass." ] },
     "pasture_ponyta": { "name": "Ponyta", "npcType": "Pokemon", "species": "Ponyta", "script": "Pokemon", "dialog": [ "Ponyta: Neigh! Its mane of flame flickers in the breeze." ] },
-    "trainee": {
+    "trainee": { "script": "WardrobeGiftCorpsHeadband",
       "name": "Galaxy Team Member",
       "npcType": "galaxy_member",
       "still": true,
       "dialog": [ "Hup! Hup! The Survey Corps walks the wilds every day. If your legs give out, the wilds won't wait for you." ]
     },
-    "child": {
+    "child": { "script": "WardrobeGiftPatchedShorts",
       "name": "Boy",
       "npcType": "youngster",
       "dialog": [ "My grandma says nobody lived here when the Galaxy Team came. Now look at it! There's even a shop!" ]
     },
-    "villager": {
+    "villager": { "script": "WardrobeGiftVoyageShirt",
       "name": "Old Woman",
       "npcType": "old_woman",
       "dialog": [ "Most of us crossed the sea to get here. Some folk still lock their doors when a Pokémon walks past." ]
@@ -57,6 +58,10 @@
   // The great days of the year (plan 40 · GE9's note of part D, the user's word: every region): a decorated pine at
   // Christmas, a basket of eggs at Easter, a banner at New Year and, quietly, a heart on St Valentine's Day
   "npcs": [
+    { "id": "jubilife_village.thatch_hat", "name": "Parcel", "npcType": "ItemBall", "x": 58, "y": 37, "facing": "Down", "script": "WardrobeFindThatchHat", "hiddenBy": "FLAG_WD_FOUND_THATCH_HAT" },
+    { "id": "jubilife_village.cobbler", "name": "Cobbler", "npcType": "old_man", "x": 44, "y": 35, "facing": "Down", "script": "WardrobeGiftCobblerSandals", "dialog": [ "A pair of sandals takes me three days. The Survey Corps wears out a pair in two." ] },
+    { "id": "jubilife_village.dyer", "name": "Dyer", "npcType": "youngster", "x": 54, "y": 41, "facing": "Down", "script": "WardrobeGiftWoadShirt", "dialog": [ "Woad leaves make the bluest blue. My hands are blue for good now, mind." ] },
+    { "id": "jubilife_village.weaver", "name": "Weaver", "npcType": "lady", "x": 51, "y": 36, "facing": "Down", "script": "WardrobeGiftLoomSkirt", "dialog": [ "The loom's been busy all winter. There's more cloth in this village than people to wear it." ] },
     {"id": "jubilife_village.Festival_christmas", "name": "Decorated pine", "npcType": "FestivalHolidayTree", "x": 43, "y": 21, "facing": "Down", "shownBy": "FLAG_FESTIVAL_CHRISTMAS"},
     {"id": "jubilife_village.Festival_easter", "name": "Basket of eggs", "npcType": "FestivalEggBasket", "x": 51, "y": 21, "facing": "Down", "shownBy": "FLAG_FESTIVAL_EASTER"},
     {"id": "jubilife_village.Festival_new_year", "name": "New Year's banner", "npcType": "FestivalNewYearBanner", "x": 43, "y": 26, "facing": "Down", "shownBy": "FLAG_FESTIVAL_NEW_YEAR"},

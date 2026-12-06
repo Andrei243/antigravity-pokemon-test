@@ -141,3 +141,15 @@ label Won
 label Later
   say "No worries. The waves aren't going anywhere. Come back whenever you feel like riding!"
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftMalasadaTee
+  if flag FLAG_WD_GIFT_MALASADA_TEE goto OwnMalasadaTee
+  say "The malasada shop gave me this tee for my tenth visit. It's my eleventh now. Have it!"
+  wardrobe give "malasada_tee"
+  setflag FLAG_WD_GIFT_MALASADA_TEE
+  say "Wear it in and they might give you a free malasada. No promises."
+  end
+label OwnMalasadaTee
+  sayown
+  end

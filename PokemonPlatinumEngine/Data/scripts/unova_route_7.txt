@@ -7,3 +7,9 @@
 script OnEnter
   call UnovaCatchUp
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindDriftTrousers
+  setflag FLAG_WD_FOUND_DRIFT_TROUSERS
+  wardrobe find "drift_trousers"
+  end

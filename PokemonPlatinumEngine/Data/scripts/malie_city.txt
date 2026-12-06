@@ -87,3 +87,15 @@ label PoniLate
   warp "Poni" 49 300 up
   fade in
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftGardenSandals
+  if flag FLAG_WD_GIFT_GARDEN_SANDALS goto OwnGardenSandals
+  say "I bought these sandals for the tea house, but they pinch. You might like them."
+  wardrobe give "garden_sandals"
+  setflag FLAG_WD_GIFT_GARDEN_SANDALS
+  say "They clack on the garden's stones. Very relaxing."
+  end
+label OwnGardenSandals
+  sayown
+  end

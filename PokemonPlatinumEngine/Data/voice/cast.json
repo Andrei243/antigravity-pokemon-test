@@ -4156,6 +4156,10 @@
         "accent": "en-us"
       }
     },
+    "clothier": {
+      "note": "first spoken at JubilifeVillage_Clothier.txt(7)",
+      "provisional": true
+    },
     "clothilde": {
       "note": "first spoken at LumioseCity_LysandreLabs.txt(42)",
       "provisional": true
@@ -12001,6 +12005,7 @@
     "Clemont": "clemont",
     "Clerk": "look:clerk",
     "Clifton": "clifton",
+    "Clothier": "clothier",
     "Clothilde": "clothilde",
     "Club Clerk": "club_clerk",
     "Clyde": "clyde",

@@ -25,3 +25,15 @@ script Castellan
   objective kalosPalace
   endscene
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftOldTownShirt
+  if flag FLAG_WD_GIFT_OLD_TOWN_SHIRT goto OwnOldTownShirt
+  say "My husband's old shirt. He says it's for gardening. It's far too nice for that."
+  wardrobe give "old_town_shirt"
+  setflag FLAG_WD_GIFT_OLD_TOWN_SHIRT
+  say "Wear it round the castle and the keeper will think you're a local."
+  end
+label OwnOldTownShirt
+  sayown
+  end

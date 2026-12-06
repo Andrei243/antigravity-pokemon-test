@@ -1029,7 +1029,7 @@ public static class RegionDatabase
                 "LacunosaTown_House3", "LacunosaTown_House4", "LacunosaTown_PokemonCenter",
                 // Plan 22 · U8, part a: the gate houses either side of the Village Bridge and Opelucid City, the bridge, Route 11's hut,
                 // Opelucid City's five houses of two floors, Pokémon Center and Gym, and Route 9's mall
-                "VillageBridgeGate_West", "VillageBridgeGate_East", "OpelucidGate_East", "OpelucidGate_West", "VillageBridge", "Route11_Hut", "OpelucidCity_DraydensHouse_1F", "OpelucidCity_DraydensHouse_2F", "OpelucidCity_TripleHouse_1F", "OpelucidCity_TripleHouse_2F", "OpelucidCity_MusicalHouse_1F", "OpelucidCity_MusicalHouse_2F", "OpelucidCity_TradeHouse_1F", "OpelucidCity_TradeHouse_2F", "OpelucidCity_OldHouse_1F", "OpelucidCity_OldHouse_2F", "OpelucidCity_PokemonCenter", "OpelucidCity_Gym", "ShoppingMallNine_1F", "ShoppingMallNine_2F",
+                "VillageBridgeGate_West", "VillageBridgeGate_East", "OpelucidGate_East", "OpelucidGate_West", "VillageBridge", "Route11_Hut", "OpelucidCity_DraydensHouse_1F", "OpelucidCity_DraydensHouse_2F", "OpelucidCity_TripleHouse_1F", "OpelucidCity_TripleHouse_2F", "OpelucidCity_MusicalHouse_1F", "OpelucidCity_MusicalHouse_2F", "OpelucidCity_TradeHouse_1F", "OpelucidCity_TradeHouse_2F", "OpelucidCity_OldHouse_1F", "OpelucidCity_OldHouse_2F", "OpelucidCity_PokemonCenter", "OpelucidCity_Gym", "ShoppingMallNine_1F", "ShoppingMallNine_2F", "ShoppingMallNine_3F",
                 // Plan 22 · U8, part b: the Marine Tube (a map of ours, Data/maps/MarineTube.json) between its gates, Humilau City's
                 // rooms and Gym, the Seaside Cave and five rooms of the Plasma Frigate
                 "MarineTubeGate_Undella", "MarineTube", "MarineTubeGate_Humilau", "HumilauCity_House1", "HumilauCity_House2", "HumilauCity_House3", "HumilauCity_House4", "HumilauCity_House5", "HumilauCity_PokemonCenter", "HumilauCity_Gym", "SeasideCave_1F", "SeasideCave_B1F", "PlasmaFrigate_Hold", "PlasmaFrigate_Stern", "PlasmaFrigate_Bridge", "PlasmaFrigate_Cabins", "PlasmaFrigate_Cabin",
@@ -1082,7 +1082,7 @@ public static class RegionDatabase
                 "LumioseCity_SouthHouse",
                 // Plan 23 · Z2, second part: Lumiose's boutique, stone shop and two more houses, and the rooms of Camphrier
                 // Town and Cyllage City
-                "LumioseCity_Boutique", "LumioseCity_StoneEmporium", "LumioseCity_SouthwestHouse", "LumioseCity_SoutheastHouse",
+                "LumioseCity_Boutique", "LumioseCity_Boutique_2F", "LumioseCity_StoneEmporium", "LumioseCity_SouthwestHouse", "LumioseCity_SoutheastHouse",
                 "CamphrierTown_PokemonCenter_1F", "CamphrierTown_Castle", "CamphrierTown_NorthwestHouse",
                 "CamphrierTown_SouthwestHouse", "CamphrierTown_SoutheastHouse",
                 "CyllageCity_PokemonCenter_1F", "CyllageCity_Gym", "CyllageCity_NorthHouse", "CyllageCity_WestHouse",
@@ -1185,7 +1185,7 @@ public static class RegionDatabase
                 "SeawardCave",
                 "HauoliCity_CityHall", "HauoliCity_PoliceStation", "HauoliCity_ApparelShop", "AlolaRoute2_Motel",
                 "MahaloTrail_RuinsOfConflict", "HeaheaCity_TouristBureau", "HeaheaCity_Hotel", "HeaheaCity_ResearchLab",
-                "KonikoniCity_Restaurant", "PaniolaRanch_Nursery", "PaniolaTown_KiawesHouse", "RoyalAvenue_Megamart",
+                "KonikoniCity_Restaurant", "PaniolaRanch_Nursery", "PaniolaTown_KiawesHouse", "RoyalAvenue_Megamart", "RoyalAvenue_Megamart_2F",
                 "RoyalAvenue_Shop", "AkalaRoute8_Motel", "AkalaRoute8_FossilCenter", "AkalaRoute9_PoliceStation",
                 "UlaulaRoute15_AetherHouse", "UlaulaRoute17_PoliceStation", "HainaDesert_RuinsOfAbundance",
                 // Plan 23, Melemele's last door: Hau'oli City's Trainers' School
@@ -1335,7 +1335,7 @@ public static class RegionDatabase
             {
                 "JubilifeVillage",
                 // Plan 23 · Z17: Galaxy Hall, the player's quarters, the Wallflower and the general store, hand-made map files
-                "JubilifeVillage_GalaxyHall", "JubilifeVillage_Quarters", "JubilifeVillage_Wallflower", "JubilifeVillage_GeneralStore",
+                "JubilifeVillage_GalaxyHall", "JubilifeVillage_Quarters", "JubilifeVillage_Wallflower", "JubilifeVillage_GeneralStore", "JubilifeVillage_Clothier",
                 // Plan 23 · Z18: the first open area, a matrix of its own
                 "ObsidianFieldlands",
                 // Plan 23 · Z18, second part: the Crimson Mirelands, a matrix of its own

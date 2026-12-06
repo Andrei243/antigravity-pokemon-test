@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "poni_plains.poni_tee", "name": "Parcel", "npcType": "ItemBall", "x": 247, "y": 163, "facing": "Down", "script": "WardrobeFindPoniTee", "hiddenBy": "FLAG_WD_FOUND_PONI_TEE" }
+  ],
   // Poni Plains (plan 23, the wave after Ultra Space): drawn by hand, our words. Wide grass where Tauros and Miltank
   // graze, between Poni Grove in the south-west, Poni Gauntlet in the north-east and Poni Meadow in the south
   "area": "poni_plains",

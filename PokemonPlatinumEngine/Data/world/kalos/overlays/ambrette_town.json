@@ -33,7 +33,7 @@
       "npcType": "Youngster",
       "dialog": [ "I saw a Pokémon in the tide pools that looked just like a rock. Then it blinked at me!" ]
     },
-    "woman": {
+    "woman": { "script": "WardrobeGiftAquariumTee",
       "name": "Lady",
       "npcType": "Lady",
       "still": true,

@@ -1,0 +1,145 @@
+{
+  "name": "JubilifeVillage_Clothier",
+  "displayName": "Clothier",
+  "bgmTrack": "sinnoh/jubilife",
+  "interior": "PokeMart",
+  "trees": "Pine",
+  "width": 11,
+  "height": 9,
+  "ground": [
+    "###########",
+    "###########",
+    "###########",
+    "#_________#",
+    "#_________#",
+    "#_________#",
+    "#_________#",
+    "#_________#",
+    "#####D#####"
+  ],
+  "solid": [
+    "###########",
+    "###########",
+    "###########",
+    "####...####",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "##.......##",
+    "#####.#####"
+  ],
+  "props": [
+    {
+      "type": "Wardrobe",
+      "x": 1,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 2,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 3,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 7,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 8,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 9,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 5,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 9,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 5,
+      "sourceY": 8,
+      "targetMap": "JubilifeVillage",
+      "targetX": 59,
+      "targetY": 49,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [
+    {
+      "x": 5,
+      "y": 2,
+      "text": "Clothier: garments cut and sewn in the village, and dyed to order."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "clerk",
+      "name": "Clothier",
+      "npcType": "clerk",
+      "x": 2,
+      "y": 4,
+      "facing": "Down",
+      "script": "Clerk"
+    },
+    {
+      "id": "dyer",
+      "name": "Dyer",
+      "npcType": "lady",
+      "x": 8,
+      "y": 4,
+      "facing": "Down",
+      "script": "Dyer"
+    },
+    {
+      "id": "shopper",
+      "name": "Galaxy Member",
+      "npcType": "galaxy_member",
+      "x": 7,
+      "y": 6,
+      "facing": "Left",
+      "dialog": [
+        "The team's uniform keeps the rain off, but a scarf of my own keeps my spirits up."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

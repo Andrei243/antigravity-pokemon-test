@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "crimson_base_camp.mire_trousers", "name": "Parcel", "npcType": "ItemBall", "x": 47, "y": 83, "facing": "Down", "script": "WardrobeFindMireTrousers", "hiddenBy": "FLAG_WD_FOUND_MIRE_TROUSERS" }
+  ],
   // The Mirelands Camp (plan 23 · Z18, second part): the Galaxy Team's base camp in the south of the Crimson Mirelands,
   // fenced round as the Fieldlands Camp is, where the front gate's guards and the other camp's warden put the player down
   // and its own warden takes them back to the village or on to the Fieldlands Camp (crimson_base_camp.txt). The keeper

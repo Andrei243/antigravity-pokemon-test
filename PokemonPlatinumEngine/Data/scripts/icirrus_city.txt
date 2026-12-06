@@ -1,0 +1,13 @@
+# icirrus_city (plan 47 · WD7b): the clothes given or found here
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftWadingShoes
+  if flag FLAG_WD_GIFT_WADING_SHOES goto OwnWadingShoes
+  say "I keep spare shoes for the marsh. You'll need them more than my parasol."
+  wardrobe give "wading_shoes"
+  setflag FLAG_WD_GIFT_WADING_SHOES
+  say "Wade in. They dry by the time you reach the Pokémon Center."
+  end
+label OwnWadingShoes
+  sayown
+  end

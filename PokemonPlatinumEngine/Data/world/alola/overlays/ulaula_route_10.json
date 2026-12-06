@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "ulaula_route_10.stargazer_backpack", "name": "Parcel", "npcType": "ItemBall", "x": 54, "y": 290, "facing": "Down", "script": "WardrobeFindStargazerBackpack", "hiddenBy": "FLAG_WD_FOUND_STARGAZER_BACKPACK" }
+  ],
   // Route 10 (plan 23 · Z7): drawn by hand, our words. North from Malie City over grass and flowers to the foot of Mount Hokulani.
   "area": "ulaula_route_10",
   "bgmTrack": "alola/ulaula_road",

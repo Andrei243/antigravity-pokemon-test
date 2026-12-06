@@ -58,6 +58,7 @@
     }
   },
   "npcs": [
+    { "id": "unova_route_5.freight_backpack", "name": "Parcel", "npcType": "ItemBall", "x": 354, "y": 436, "facing": "Down", "script": "WardrobeFindFreightBackpack", "hiddenBy": "FLAG_WD_FOUND_FREIGHT_BACKPACK" },
     { "id": "bianca", "name": "Bianca", "npcType": "bianca", "x": 375, "y": 438, "facing": "Left", "hiddenBy": "FLAG_UNOVA_HIDE_BIANCA_ROUTE_5" }
   ],
   "signs": {

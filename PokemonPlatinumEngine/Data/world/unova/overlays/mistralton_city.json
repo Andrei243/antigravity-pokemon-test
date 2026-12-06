@@ -72,7 +72,7 @@
         "Ducklett: Kwa!"
       ]
     },
-    "9": {
+    "9": { "script": "WardrobeGiftFlightTrousers",
       "name": "Ranger",
       "npcType": "ranger_f",
       "dialog": [

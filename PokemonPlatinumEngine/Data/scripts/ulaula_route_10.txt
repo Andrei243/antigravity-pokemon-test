@@ -9,3 +9,9 @@ script ScanStaravia
   wildbattle "Staravia" 27
   setflag FLAG_DAILY_ALOLA_SCAN_STARAVIA_MET
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindStargazerBackpack
+  setflag FLAG_WD_FOUND_STARGAZER_BACKPACK
+  wardrobe find "stargazer_backpack"
+  end

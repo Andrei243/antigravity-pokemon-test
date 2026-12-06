@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "akala_route_4.pasture_trousers", "name": "Parcel", "npcType": "ItemBall", "x": 152, "y": 269, "facing": "Down", "script": "WardrobeFindPastureTrousers", "hiddenBy": "FLAG_WD_FOUND_PASTURE_TROUSERS" }
+  ],
   // Route 4, Akala Island (plan 23 · Z5, second part): drawn by hand, our words. The road north from Heahea City to
   // Paniola Town through three patches of tall grass, a berry tree and four trainers
   "area": "akala_route_4",

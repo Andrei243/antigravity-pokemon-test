@@ -1,0 +1,165 @@
+{
+  "name": "RoyalAvenue_Megamart_2F",
+  "displayName": "Royal Avenue",
+  "bgmTrack": "alola/hauoli",
+  "interior": "PokeMart",
+  "trees": "Round",
+  "width": 15,
+  "height": 10,
+  "ground": [
+    "###############",
+    "###############",
+    "###############",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "###############"
+  ],
+  "solid": [
+    "###############",
+    "###############",
+    "###############",
+    "#######.....###",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.###.....#####",
+    "###############"
+  ],
+  "props": [
+    {
+      "type": "Wardrobe",
+      "x": 1,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 2,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 3,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 4,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 5,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 6,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "SideStairsDown",
+      "x": 12,
+      "y": 3,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "StoreShelf",
+      "x": 2,
+      "y": 8,
+      "width": 3,
+      "depth": 1
+    },
+    {
+      "type": "StoreShelf",
+      "x": 10,
+      "y": 8,
+      "width": 3,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 13,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 11,
+      "sourceY": 3,
+      "targetMap": "RoyalAvenue_Megamart",
+      "targetX": 4,
+      "targetY": 4,
+      "targetFacing": "Right"
+    }
+  ],
+  "signboards": [
+    {
+      "x": 8,
+      "y": 2,
+      "text": "2F: Island Wear. Shirts, sandals and hats for every island's sun."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "clerk",
+      "name": "Clerk",
+      "npcType": "Clerk",
+      "x": 3,
+      "y": 4,
+      "facing": "Down",
+      "script": "Clerk"
+    },
+    {
+      "id": "dyer",
+      "name": "Dyer",
+      "npcType": "Lady",
+      "x": 12,
+      "y": 5,
+      "facing": "Left",
+      "script": "Dyer"
+    },
+    {
+      "id": "shopper",
+      "name": "Shopper",
+      "npcType": "middle_aged_woman",
+      "x": 7,
+      "y": 7,
+      "facing": "Up",
+      "dialog": [
+        "A shirt for each island! Melemele's flowers, Akala's fire, Ula'ula's snow, Poni's sea. I'll take all four."
+      ]
+    },
+    {
+      "id": "shopper_2",
+      "name": "Shopper",
+      "npcType": "Lass",
+      "x": 6,
+      "y": 8,
+      "facing": "Up",
+      "dialog": [
+        "Sandals first, then a hat. The sun here doesn't forgive anybody who shops the other way round."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

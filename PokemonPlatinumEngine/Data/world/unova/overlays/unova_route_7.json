@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "unova_route_7.drift_trousers", "name": "Parcel", "npcType": "ItemBall", "x": 116, "y": 259, "facing": "Down", "script": "WardrobeFindDriftTrousers", "hiddenBy": "FLAG_WD_FOUND_DRIFT_TROUSERS" }
+  ],
   // Route 7 (plan 22 · U7, part a): the windswept road north-east of Mistralton City to the Celestial Tower, Black 2's, our words,
   // with two houses and a windmill on its high ground. Black 2's call on the Xtransceiver (the trigger at 136, 243) is left out
   "area": "unova_route_7",
