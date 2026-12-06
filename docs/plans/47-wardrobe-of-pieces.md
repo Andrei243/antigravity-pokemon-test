@@ -147,6 +147,7 @@ before the answer.
   stale; the voices of the new lines (Kanto's are listed in `VoiceKantoTests.OwedTakes`) and of the lifts' changed
   lines; Celadon's woman who gives the Dance Skirt still says afterwards that the store has five floors.
 - **Shots owed** (no GPU in this session):
+- **Shots taken, wave 124** (`decisions/WAVE-124-SHOTS.md`): the four clothing floors, the lift question and the home wardrobe look right; still owed: a counter open on the wardrobe, the wardrobe with several regions, the new hats' turntables, a scattered garment's ball.
   - `interiors <dir> store`: `VeilstoneStoreWear`, `CeladonCity_DepartmentStore_6F`, `Goldenrod_DeptStore_7F`,
     `LilycoveCity_DepartmentStore_6F` (added to the mode's store list), and the Veilstone floors re-signed.
   - `interiors <dir> workd`: `in_w26_lift_floors` (the new question), `in_w28_lift_arrived`.
