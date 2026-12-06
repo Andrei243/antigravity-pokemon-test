@@ -13,6 +13,7 @@ namespace PokemonPlatinumTests.Online;
 /// attempts to make one Pokémon two, and the server killed between every step of a trade and started again on the same
 /// file: whatever happens, each Pokémon ends in exactly one save.
 /// </summary>
+[Collection("Online server")]
 public class OnlineTradeTests
 {
     private static readonly TimeSpan Wait = OnlineTestServer.Wait;

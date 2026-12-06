@@ -17,6 +17,7 @@ namespace PokemonPlatinumTests.Online;
 /// against the server started in-process on localhost; the battle's end is told and counted for both. Nothing here
 /// reaches beyond 127.0.0.1.
 /// </summary>
+[Collection("Online server")]
 public class GlobalLinkBattleTests
 {
     private static readonly TimeSpan Wait = OnlineTestServer.Wait;

@@ -18,6 +18,7 @@ namespace PokemonPlatinumTests.Online;
 /// in-process on localhost. The session is moved on a frame at a time as the game moves it, and its lines are the keys
 /// the screen draws. Nothing here reaches beyond 127.0.0.1.
 /// </summary>
+[Collection("Online server")]
 public class GlobalLinkTests
 {
     private static readonly TimeSpan Wait = OnlineTestServer.Wait;
