@@ -486,6 +486,8 @@ partial class Harness
             MesagozaProfile();
             // A grown region's crowd of thirty as live rigs and impostors (plan 30 · FM3), when SHOTS_ONLY names it
             FreeWalkCrowdProfile();
+            // The Lumiose era's busiest Wild Zone with its Pokémon in sight (plan 23 · Z22, second part), when SHOTS_ONLY names it
+            LumioseZoneProfile();
         }
         openScene?.Unload();
         openScene = null;

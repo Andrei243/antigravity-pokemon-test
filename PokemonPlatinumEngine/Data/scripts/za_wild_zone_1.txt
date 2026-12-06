@@ -2,8 +2,11 @@
 # words, on Legends: Z-A's beats as they are publicly described: no script of the original is read.
 #
 # The zone opens with the welcome at Hotel Z (FLAG_ZA_WILD_ZONE_1_OPEN, set there; its keeper, who stands in the gate
-# until then, sets it too for a game welcomed before the zones were built). Inside, a Rogue Mega Absol: beaten, it
-# leaves its Absolite, and Wild Zone 2 opens (FLAG_ZA_ROGUE_ABSOL_CALMED, FLAG_ZA_WILD_ZONE_2_OPEN).
+# until then, sets it too for a game welcomed before the zones were built). Inside, a Rogue Mega Absol. Its fight is the
+# field's first (plan 23 · Z22, second part: Z19's NobleFight, begun by `noble`, balms thrown and its charges dodged in
+# its zone); once it is calmed there, the engine starts Calmed, where it Mega Evolves for the battle that ends it. Beaten,
+# it leaves its Absolite, and Wild Zone 2 opens (FLAG_ZA_ROGUE_ABSOL_CALMED, FLAG_ZA_WILD_ZONE_2_OPEN); driven back,
+# DrivenBack, and it may be tried again.
 
 
 # The keeper in the gate
@@ -26,6 +29,18 @@ script RogueAbsol
   ask "Calm the Absol?"
   if no goto Leave
   endscene
+  text "Throw balms at it with {key:letsgo}, and keep out of its way when it charges!"
+  text "Strike it with balms enough and it will reel. Then send out a Pokémon to battle it, and its fury will ebb all the faster."
+  noble "Absol"
+  end
+label Leave
+  endscene
+  end
+
+# Calmed in the field: the fight's end, started by the engine. The Absol Mega Evolves for the battle that settles it
+script Calmed
+  cry "Absol"
+  text "The Absol staggers... then the stone round its neck flares crimson! It's Mega Evolving!"
   wildbattle "Absol" 22 rogue
   setflag FLAG_ZA_ROGUE_ABSOL_CALMED
   hide self
@@ -35,6 +50,8 @@ script RogueAbsol
   setflag FLAG_ZA_WILD_ZONE_2_OPEN
   text "Word went round the city: Wild Zone 2, north of the east ring, is open!"
   end
-label Leave
-  endscene
+
+# Driven back, or out of balms: the fight's end, started by the engine
+script DrivenBack
+  text "The Absol's fury was too much! It's prowling the long grass again. Rest a while before you try once more."
   end

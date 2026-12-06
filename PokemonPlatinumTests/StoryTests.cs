@@ -689,8 +689,8 @@ public class StoryTests
         started.UnionWith(new[] { FieldScripts.EscapeRope, FieldScripts.CyclistsOnly });
         // Waking up after a lost battle, in a Pokémon Center or at home
         started.UnionWith(new[] { FieldScripts.BlackOutCenter, FieldScripts.BlackOutHome });
-        // The end of a Noble's fight in its clearing, calmed or driven back (plan 23 · Z19)
-        foreach (string clearing in new[] { "obsidian_grandtree", "crimson_brava", "cobalt_firespit", "coronet_plaza", "alabaster_icepeak" })
+        // The end of a Noble's fight in its clearing, calmed or driven back (plan 23 · Z19), and a rogue's in its Wild Zone (Z22)
+        foreach (string clearing in new[] { "obsidian_grandtree", "crimson_brava", "cobalt_firespit", "coronet_plaza", "alabaster_icepeak", "za_wild_zone_1" })
             started.UnionWith(new[] { clearing + "." + PokemonPlatinumEngine.Core.GameEngine.NobleCalmedScript, clearing + "." + PokemonPlatinumEngine.Core.GameEngine.NobleDrivenBackScript });
         // The end of a Safari Game: its last step, or its last ball (plan 01 · M7)
         started.UnionWith(new[] { FieldScripts.SafariTimeUp, FieldScripts.SafariOutOfBalls });

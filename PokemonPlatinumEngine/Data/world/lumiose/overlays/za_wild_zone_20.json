@@ -1,0 +1,19 @@
+{
+  // Wild Zone 20 (plan 23 · Z22, second part; docs/mechanics/rulings.md, "The Wild Zones"): fenced ground of the Bleu District, opened once Wild Zone 19 has been walked into. Drawn into the era's city
+  // (tools/MapDraw/lumiose), its tables ours. Its wild Pokémon stand in sight on any open ground (wildVisible), a ball may be thrown at one
+  // from the field (fieldCatch), and its alphas walk from the start. Its gate's keeper stands in the way until the zone's flag is set; a post of ours either side of the gate
+  "area": "za_wild_zone_20",
+  "bgmTrack": "lumiose/city",
+  "trees": "Round",
+  "architecture": "LumioseRebuilt",
+  "wildVisible": true,
+  "fieldCatch": true,
+  "alphas": { "land": [["Aggron", 73, 74], ["Sliggoo", 73, 74]], "fromStart": true },
+  "props": [
+    {"type": "ZonePost", "x": 126, "y": 128},
+    {"type": "ZonePost", "x": 128, "y": 128}
+  ],
+  "npcs": [
+    {"id": "keeper", "name": "Zone Keeper", "npcType": "Policeman", "x": 127, "y": 128, "facing": "Up", "script": "Keeper", "hiddenBy": "FLAG_ZA_WILD_ZONE_20_OPEN"}
+  ]
+}

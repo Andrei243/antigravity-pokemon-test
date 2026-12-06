@@ -1,0 +1,19 @@
+{
+  // Wild Zone 9 (plan 23 · Z22, second part; docs/mechanics/rulings.md, "The Wild Zones"): fenced ground of the Jaune District, opened once Wild Zone 8 has been walked into. Drawn into the era's city
+  // (tools/MapDraw/lumiose), its tables ours. Its wild Pokémon stand in sight on any open ground (wildVisible), a ball may be thrown at one
+  // from the field (fieldCatch), and its alphas walk from the start. Its gate's keeper stands in the way until the zone's flag is set; a post of ours either side of the gate
+  "area": "za_wild_zone_9",
+  "bgmTrack": "lumiose/city",
+  "trees": "Round",
+  "architecture": "LumioseRebuilt",
+  "wildVisible": true,
+  "fieldCatch": true,
+  "alphas": { "land": [["Eevee", 40, 41], ["Buneary", 40, 41]], "fromStart": true },
+  "props": [
+    {"type": "ZonePost", "x": 99, "y": 68},
+    {"type": "ZonePost", "x": 101, "y": 68}
+  ],
+  "npcs": [
+    {"id": "keeper", "name": "Zone Keeper", "npcType": "Policeman", "x": 100, "y": 68, "facing": "Up", "script": "Keeper", "hiddenBy": "FLAG_ZA_WILD_ZONE_9_OPEN"}
+  ]
+}

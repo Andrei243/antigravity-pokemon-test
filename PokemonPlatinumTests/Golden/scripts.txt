@@ -45889,34 +45889,68 @@ way -
   Zone Keeper> Wild Zone 1 isn't open yet. Find somewhere to stay in the city first; Hotel Z on the south square takes everyone.
 === za_wild_zone_1.RogueAbsol
 from Absol at 151,130 of LumioseZA
-way 0.0
+way 0
   > The Absol's horn crackles with a wild light! The stone round its neck is burning!
   Absol> Calm the Absol?
-  > The crimson light went out of the Absol. It shook itself and bounded off over the fence.
-  > Something was left glittering in the grass...
-  > Lucas received the Absolite!
-  > Lucas put it away in the Items pocket.
-  > Word went round the city: Wild Zone 2, north of the east ring, is open!
+  > Throw balms at it with {key:letsgo}, and keep out of its way when it charges!
+  > Strike it with balms enough and it will reel. Then send out a Pokémon to battle it, and its fury will ebb all the faster.
   ? Calm the Absol? = Yes
   * scene za_wild_zone_1.Rogue Mega Absol
   * cry Absol
   * endscene
-  * roguebattle Absol 22 holding Absolite Attack,Defense,SpAttack,SpDefense,Speed+1 Won
-  * fanfare FanfareItem
-  + FLAG_ZA_ROGUE_ABSOL_CALMED
-  + FLAG_ZA_WILD_ZONE_2_OPEN
-  + seen za_wild_zone_1.Rogue Mega Absol
-way 0.1, from answer 2
-  * roguebattle Absol 22 holding Absolite Attack,Defense,SpAttack,SpDefense,Speed+1 Lost
   + seen za_wild_zone_1.Rogue Mega Absol
 way 1, from answer 1
   ? Calm the Absol? = No
   * endscene
   + seen za_wild_zone_1.Rogue Mega Absol
+=== za_wild_zone_10.Keeper
+from Zone Keeper at 112,145 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 10 opens after Zone 9. Stand back from the fence; they are bolder than they look.
+=== za_wild_zone_11.Keeper
+from Zone Keeper at 70,105 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 11 opens after Zone 10. Come back when the speakers say so.
+=== za_wild_zone_12.Keeper
+from Zone Keeper at 143,105 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 12 opens after Zone 11. One fence at a time, please.
+=== za_wild_zone_13.Keeper
+from Zone Keeper at 115,120 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 13 opens after Zone 12. The city is still counting the Pokémon inside.
+=== za_wild_zone_14.Keeper
+from Zone Keeper at 92,78 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 14 opens after Zone 13. Stand back from the fence; they are bolder than they look.
+=== za_wild_zone_15.Keeper
+from Zone Keeper at 82,88 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 15 opens after Zone 14. Come back when the speakers say so.
+=== za_wild_zone_16.Keeper
+from Zone Keeper at 128,85 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 16 opens after Zone 15. One fence at a time, please.
+=== za_wild_zone_17.Keeper
+from Zone Keeper at 72,110 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 17 opens after Zone 16. The city is still counting the Pokémon inside.
+=== za_wild_zone_18.Keeper
+from Zone Keeper at 101,121 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 18 opens after Zone 17. Stand back from the fence; they are bolder than they look.
+=== za_wild_zone_19.Keeper
+from Zone Keeper at 153,102 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 19 opens after Zone 18. Come back when the speakers say so.
 === za_wild_zone_2.Keeper
 from Zone Keeper at 144,82 of LumioseZA
 way -
   Zone Keeper> Wild Zone 2 stays shut while that Absol runs wild in Zone 1. Calm it, and I'll open the gate.
+=== za_wild_zone_20.Keeper
+from Zone Keeper at 127,128 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 20 opens after Zone 19. One fence at a time, please.
 === za_wild_zone_3.Keeper
 from Zone Keeper at 84,115 of LumioseZA
 way -
@@ -45925,3 +45959,23 @@ way -
 from Zone Keeper at 131,115 of LumioseZA
 way -
   Zone Keeper> Wild Zone 4 opens after Zone 3. They say the Pokémon in here have been watching the tower all night.
+=== za_wild_zone_5.Keeper
+from Zone Keeper at 131,125 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 5 opens after Zone 4. The city is still counting the Pokémon inside.
+=== za_wild_zone_6.Keeper
+from Zone Keeper at 133,88 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 6 opens after Zone 5. Stand back from the fence; they are bolder than they look.
+=== za_wild_zone_7.Keeper
+from Zone Keeper at 116,95 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 7 opens after Zone 6. Come back when the speakers say so.
+=== za_wild_zone_8.Keeper
+from Zone Keeper at 103,145 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 8 opens after Zone 7. One fence at a time, please.
+=== za_wild_zone_9.Keeper
+from Zone Keeper at 100,68 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 9 opens after Zone 8. The city is still counting the Pokémon inside.

@@ -42,6 +42,236 @@
       ]
     },
     {
+      "key": "za_wild_zone_10",
+      "name": "Wild Zone 10",
+      "cells": "",
+      "morning": [
+        "Shuppet",
+        "Vanillite",
+        "Numel",
+        "Hippopotas"
+      ],
+      "day": [
+        "Shuppet",
+        "Vanillite",
+        "Numel",
+        "Hippopotas"
+      ],
+      "night": [
+        "Shuppet",
+        "Vanillite",
+        "Numel",
+        "Hippopotas"
+      ]
+    },
+    {
+      "key": "za_wild_zone_11",
+      "name": "Wild Zone 11",
+      "cells": "",
+      "morning": [
+        "Drilbur",
+        "Sandile",
+        "Machop",
+        "Mawile"
+      ],
+      "day": [
+        "Drilbur",
+        "Sandile",
+        "Machop",
+        "Mawile"
+      ],
+      "night": [
+        "Drilbur",
+        "Sandile",
+        "Machop",
+        "Mawile"
+      ]
+    },
+    {
+      "key": "za_wild_zone_12",
+      "name": "Wild Zone 12",
+      "cells": "",
+      "morning": [
+        "Sableye",
+        "Riolu",
+        "Slowpoke",
+        "Carvanha"
+      ],
+      "day": [
+        "Sableye",
+        "Riolu",
+        "Slowpoke",
+        "Carvanha"
+      ],
+      "night": [
+        "Sableye",
+        "Riolu",
+        "Slowpoke",
+        "Carvanha"
+      ]
+    },
+    {
+      "key": "za_wild_zone_13",
+      "name": "Wild Zone 13",
+      "cells": "",
+      "morning": [
+        "Tynamo",
+        "Stunfisk",
+        "Furfrou",
+        "Inkay"
+      ],
+      "day": [
+        "Tynamo",
+        "Stunfisk",
+        "Furfrou",
+        "Inkay"
+      ],
+      "night": [
+        "Tynamo",
+        "Stunfisk",
+        "Furfrou",
+        "Inkay"
+      ]
+    },
+    {
+      "key": "za_wild_zone_14",
+      "name": "Wild Zone 14",
+      "cells": "",
+      "morning": [
+        "Goomy",
+        "Delibird",
+        "Snorunt",
+        "Snover"
+      ],
+      "day": [
+        "Goomy",
+        "Delibird",
+        "Snorunt",
+        "Snover"
+      ],
+      "night": [
+        "Goomy",
+        "Delibird",
+        "Snorunt",
+        "Snover"
+      ]
+    },
+    {
+      "key": "za_wild_zone_15",
+      "name": "Wild Zone 15",
+      "cells": "",
+      "morning": [
+        "Bergmite",
+        "Scyther",
+        "Pinsir",
+        "Heracross"
+      ],
+      "day": [
+        "Bergmite",
+        "Scyther",
+        "Pinsir",
+        "Heracross"
+      ],
+      "night": [
+        "Bergmite",
+        "Scyther",
+        "Pinsir",
+        "Heracross"
+      ]
+    },
+    {
+      "key": "za_wild_zone_16",
+      "name": "Wild Zone 16",
+      "cells": "",
+      "morning": [
+        "Emolga",
+        "Phantump",
+        "Scraggy",
+        "Noibat"
+      ],
+      "day": [
+        "Emolga",
+        "Phantump",
+        "Scraggy",
+        "Noibat"
+      ],
+      "night": [
+        "Emolga",
+        "Phantump",
+        "Scraggy",
+        "Noibat"
+      ]
+    },
+    {
+      "key": "za_wild_zone_17",
+      "name": "Wild Zone 17",
+      "cells": "",
+      "morning": [
+        "Lampent",
+        "Steelix",
+        "Lairon",
+        "Gourgeist"
+      ],
+      "day": [
+        "Lampent",
+        "Steelix",
+        "Lairon",
+        "Gourgeist"
+      ],
+      "night": [
+        "Lampent",
+        "Steelix",
+        "Lairon",
+        "Gourgeist"
+      ]
+    },
+    {
+      "key": "za_wild_zone_18",
+      "name": "Wild Zone 18",
+      "cells": "",
+      "morning": [
+        "Gabite",
+        "Dragonair",
+        "Shelgon",
+        "Metang"
+      ],
+      "day": [
+        "Gabite",
+        "Dragonair",
+        "Shelgon",
+        "Metang"
+      ],
+      "night": [
+        "Gabite",
+        "Dragonair",
+        "Shelgon",
+        "Metang"
+      ]
+    },
+    {
+      "key": "za_wild_zone_19",
+      "name": "Wild Zone 19",
+      "cells": "",
+      "morning": [
+        "Skarmory",
+        "Kangaskhan",
+        "Drampa",
+        "Falinks"
+      ],
+      "day": [
+        "Skarmory",
+        "Kangaskhan",
+        "Drampa",
+        "Falinks"
+      ],
+      "night": [
+        "Skarmory",
+        "Kangaskhan",
+        "Drampa",
+        "Falinks"
+      ]
+    },
+    {
       "key": "za_wild_zone_2",
       "name": "Wild Zone 2",
       "cells": "",
@@ -71,6 +301,29 @@
         "Venipede",
         "Spinarak",
         "Ekans"
+      ]
+    },
+    {
+      "key": "za_wild_zone_20",
+      "name": "Wild Zone 20",
+      "cells": "",
+      "morning": [
+        "Pupitar",
+        "Noivern",
+        "Aggron",
+        "Sliggoo"
+      ],
+      "day": [
+        "Pupitar",
+        "Noivern",
+        "Aggron",
+        "Sliggoo"
+      ],
+      "night": [
+        "Pupitar",
+        "Noivern",
+        "Aggron",
+        "Sliggoo"
       ]
     },
     {
@@ -132,6 +385,121 @@
         "Clauncher",
         "Hawlucha",
         "Larvitar"
+      ]
+    },
+    {
+      "key": "za_wild_zone_5",
+      "name": "Wild Zone 5",
+      "cells": "",
+      "morning": [
+        "Pidgeotto",
+        "Patrat",
+        "Budew",
+        "Trubbish"
+      ],
+      "day": [
+        "Pidgeotto",
+        "Patrat",
+        "Budew",
+        "Trubbish"
+      ],
+      "night": [
+        "Pidgeotto",
+        "Patrat",
+        "Budew",
+        "Trubbish"
+      ]
+    },
+    {
+      "key": "za_wild_zone_6",
+      "name": "Wild Zone 6",
+      "cells": "",
+      "morning": [
+        "Pikachu",
+        "Clefairy",
+        "Abra",
+        "Gastly"
+      ],
+      "day": [
+        "Pikachu",
+        "Clefairy",
+        "Abra",
+        "Gastly"
+      ],
+      "night": [
+        "Pikachu",
+        "Clefairy",
+        "Abra",
+        "Gastly"
+      ]
+    },
+    {
+      "key": "za_wild_zone_7",
+      "name": "Wild Zone 7",
+      "cells": "",
+      "morning": [
+        "Bellsprout",
+        "Pansage",
+        "Pansear",
+        "Panpour"
+      ],
+      "day": [
+        "Bellsprout",
+        "Pansage",
+        "Pansear",
+        "Panpour"
+      ],
+      "night": [
+        "Bellsprout",
+        "Pansage",
+        "Pansear",
+        "Panpour"
+      ]
+    },
+    {
+      "key": "za_wild_zone_8",
+      "name": "Wild Zone 8",
+      "cells": "",
+      "morning": [
+        "Meditite",
+        "Electrike",
+        "Ralts",
+        "Houndour"
+      ],
+      "day": [
+        "Meditite",
+        "Electrike",
+        "Ralts",
+        "Houndour"
+      ],
+      "night": [
+        "Meditite",
+        "Electrike",
+        "Ralts",
+        "Houndour"
+      ]
+    },
+    {
+      "key": "za_wild_zone_9",
+      "name": "Wild Zone 9",
+      "cells": "",
+      "morning": [
+        "Swablu",
+        "Audino",
+        "Eevee",
+        "Buneary"
+      ],
+      "day": [
+        "Swablu",
+        "Audino",
+        "Eevee",
+        "Buneary"
+      ],
+      "night": [
+        "Swablu",
+        "Audino",
+        "Eevee",
+        "Buneary"
       ]
     }
   ]

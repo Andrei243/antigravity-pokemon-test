@@ -44,7 +44,9 @@ public sealed class NobleFight
     public static readonly System.Collections.Generic.IReadOnlyDictionary<string, int> Levels =
         new System.Collections.Generic.Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
         {
-            ["Kleavor"] = Level, ["Lilligant-Hisui"] = 30, ["Arcanine-Hisui"] = 36, ["Electrode-Hisui"] = 46, ["Avalugg-Hisui"] = 56
+            ["Kleavor"] = Level, ["Lilligant-Hisui"] = 30, ["Arcanine-Hisui"] = 36, ["Electrode-Hisui"] = 46, ["Avalugg-Hisui"] = 56,
+            // The Lumiose era's Rogue Mega Absol, fought in the field first (plan 23 · Z22, second part): its rogue battle's own level
+            ["Absol"] = 22
         };
 
     /// <summary>The frenzy gauge's full measure.</summary>
