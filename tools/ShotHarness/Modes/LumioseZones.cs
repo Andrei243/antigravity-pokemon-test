@@ -40,7 +40,7 @@ partial class Harness
 
         Look("wz10_zone1_gate", 145, 126, Direction.Down);
         Look("wz11_zone1_inside", 140, 131, Direction.Right, 600);
-        Look("wz12_zone2_keeper", 144, 87, Direction.Up);
+        Look("wz12_zone2_keeper", 144, 80, Direction.Down);
         story.Set("FLAG_ZA_WILD_ZONE_2_OPEN");
         story.Set("FLAG_ZA_WILD_ZONE_3_OPEN");
         story.Set("FLAG_ZA_WILD_ZONE_4_OPEN");
@@ -68,9 +68,19 @@ partial class Harness
                 var fight = game.Battle;
                 if (!shotEntry)
                 {
-                    Skip(2.2);
+                    // Read on, a line a second as a player reads, to the aura's line: the Mega Evolution has played by then
+                    string aura = Text.Of("battle.rogueAura", ("pokemon", ""));
+                    string tail = aura.Substring(aura.IndexOf(' ') + 1);
+                    for (int r = 0; r < 20 && !fight.IsBattleOver && !(fight.IsWaitingForConfirm && fight.CurrentMessage.Contains(tail)); r++)
+                    {
+                        if (fight.HUD.MenuState != BattleMenuState.Message) break;
+                        Skip(1.0);
+                        Confirm(fight);
+                    }
+                    Skip(0.8);
                     Shot("wz20_rogue_mega_entry");
-                    Console.WriteLine($"the rogue enters as {fight.EnemyPokemon?.Form ?? fight.EnemyPokemon?.Species.Name}, holding {fight.EnemyPokemon?.HeldItem?.Name ?? "nothing"}");
+                    var foe = fight.EnemyPokemon;
+                    Console.WriteLine($"wz20 at \"{fight.CurrentMessage}\"; the rogue is {(string.IsNullOrEmpty(foe?.Form) ? foe?.Species.Name : foe!.Form)}, holding {foe?.HeldItem?.Name ?? "nothing"}");
                     ToMainMenu(fight);
                     Frames(20);
                     Shot("wz20b_rogue_mega_menu");
