@@ -1,0 +1,10 @@
+# Wild Zone 4, the fenced plaza east of the tower (plan 23 · Z22; docs/mechanics/rulings.md, "The Wild Zones"). Our
+# own words. It opens once Wild Zone 3 has been walked into (FLAG_ZA_WILD_ZONE_4_OPEN). The other sixteen zones are a
+# later session's.
+
+
+# The keeper in the gate, until the zone opens
+script Keeper
+  speaker "Zone Keeper"
+  say "Wild Zone 4 opens after Zone 3. They say the Pokémon in here have been watching the tower all night."
+  end

@@ -14,7 +14,11 @@
     { "key": "za_jaune", "about": "The north of the city, from the ring round the plaza up to the old north square." },
     { "key": "za_bleu", "about": "The south of the city round its square, where Hotel Z stands beside the Pokémon Center." },
     { "key": "za_vert", "about": "The west of the city along its leafy boulevards, under trees older than its buildings." },
-    { "key": "za_rouge", "about": "The east of the city, where the parks are fenced off for the Wild Zones to come." }
+    { "key": "za_rouge", "about": "The east of the city, where two of its parks are fenced off as Wild Zones." },
+    { "key": "za_wild_zone_1", "about": "The fenced park of the south-east, the first Wild Zone, its long grass full of Pokémon." },
+    { "key": "za_wild_zone_2", "about": "The fenced park north of the east ring, the second Wild Zone." },
+    { "key": "za_wild_zone_3", "about": "The fenced plaza west of the tower, the third Wild Zone." },
+    { "key": "za_wild_zone_4", "about": "The fenced plaza east of the tower, the fourth Wild Zone." }
   ],
   "landmarks": [],
   "blocks": [

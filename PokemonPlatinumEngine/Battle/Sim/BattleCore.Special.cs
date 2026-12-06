@@ -2,6 +2,7 @@ using PokemonPlatinumEngine.Core;
 using System;
 using System.Linq;
 using PokemonPlatinumEngine.Models;
+using PokemonPlatinumEngine.Data;
 
 namespace PokemonPlatinumEngine.Battle.Sim;
 
@@ -197,5 +198,44 @@ public sealed partial class BattleCore
         Say(Text.Of("battle.youveThrownYourLast"));
         Say(Text.Of(EmeraldSafari ? "battle.safariZoneOver" : "battle.thatTheEndOf"));
         End(BattleResult.PlayerRan);
+    }
+
+    // A Rogue Mega Evolution of the Lumiose era (plan 23 · Z22; docs/mechanics/rulings.md, "Rogue Mega Evolutions"): a
+    // wild Pokémon holding its own Mega Stone takes its Mega form as the battle opens (before any ability acts on entry,
+    // so the Mega's is the one that does), then its aura is raised as a Titan's is (BattleCore.Totem.cs), fought alone.
+    // Nobody may throw a ball at it or run from it. Under rules with no Mega Evolution, or a run with no later
+    // mechanics, it stays as it is, as a Primal Reversion would.
+
+    /// <summary>Whether this is a Rogue Mega's battle.</summary>
+    public bool IsRogue => Kind == BattleKind.Rogue;
+
+    /// <summary>What a ball thrown at a Rogue Mega meets: a line of our own.</summary>
+    public static string RogueRefusal => Text.Of("battle.rogueCantBeCaught");
+
+    /// <summary>The rogue as the rules have it, once it has Mega Evolved; null in any other battle.</summary>
+    private Pokemon? rogue;
+
+    /// <summary>
+    /// The Mega Stone a rogue of a species holds when its script names none: the first stone of the species' own (no
+    /// form's), in the items' order; null for a species with no Mega Evolution. A species with two (Charizard, Mewtwo)
+    /// is given the one its script names with <c>holding</c>.
+    /// </summary>
+    public static ItemData? RogueStoneOf(PokemonSpecies species) =>
+        ItemDatabase.GetAll().Where(i => i.MegaStone is { } s && s.Species == species.Name && s.HeldByForm == null && species.Form(s.Form) != null)
+            .OrderBy(i => i.Id).FirstOrDefault();
+
+    /// <summary>Whether the rogue has fallen, which wins the battle.</summary>
+    private bool RogueFell => rogue is { IsFainted: true };
+
+    /// <summary>The rogue's Mega Evolution as the battle opens: the stone it holds decides the form, and no Key Stone is asked.</summary>
+    private void RogueMegaEvolves()
+    {
+        if (!IsRogue || IsTrainerBattle) return;
+        var first = EnemySlots.FirstOrDefault(b => b.IsActive);
+        if (first?.Pokemon == null) return;
+        rogue = first.Pokemon;
+        if (!Rules.MegaEvolution || LaterMechanicsBarred || first.Volatile.Transformed || MegaFormOf(first.Pokemon) is not { } form) return;
+        TakeForm(first, form);
+        Say(Text.Of("battle.rogueMega", ("pokemon", first.Name), ("species", MegaName(first.Pokemon, form)))).With(new MegaEvolved(first.Place, form, Primal: false));
     }
 }

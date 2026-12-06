@@ -14,5 +14,5 @@
     { "name": "LumioseZA", "matrix": 0, "trees": "Round" }
   ],
   // Centrico Plaza round the tower in the middle, and the four districts round it
-  "areas": [ "za_centrico", "za_jaune", "za_bleu", "za_vert", "za_rouge" ]
+  "areas": [ "za_centrico", "za_jaune", "za_bleu", "za_vert", "za_rouge", "za_wild_zone_1", "za_wild_zone_2", "za_wild_zone_3", "za_wild_zone_4" ]
 }

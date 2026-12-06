@@ -401,6 +401,8 @@ public sealed partial class BattleCore
         {
             // A trainer's Pokémon may be caught only if it is locked and the player carries the Reclaimer (plan 44 · SD1)
             if (IsTrainerBattle) return WhyNotReclaim();
+            // Nor a Rogue Mega (plan 23 · Z22)
+            if (IsRogue) return RogueRefusal;
             // A trial's totem and its allies can't be caught (plan 23 · Z6)
             if (Totem != null) return Totem.Titan ? TitanRefusal : TotemRefusal;
             // Nor a staged battle's foe (BattleCore.Staged.cs)

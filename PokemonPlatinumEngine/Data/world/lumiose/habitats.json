@@ -8,5 +8,131 @@
     "  ...  ",
     "       "
   ],
-  "areas": []
+  "areas": [
+    {
+      "key": "za_wild_zone_1",
+      "name": "Wild Zone 1",
+      "cells": "",
+      "morning": [
+        "Fletchling",
+        "Scatterbug",
+        "Bunnelby",
+        "Pidgey",
+        "Weedle",
+        "Flabébé",
+        "Pichu"
+      ],
+      "day": [
+        "Fletchling",
+        "Scatterbug",
+        "Bunnelby",
+        "Pidgey",
+        "Weedle",
+        "Flabébé",
+        "Pichu"
+      ],
+      "night": [
+        "Fletchling",
+        "Scatterbug",
+        "Bunnelby",
+        "Pidgey",
+        "Weedle",
+        "Flabébé",
+        "Pichu"
+      ]
+    },
+    {
+      "key": "za_wild_zone_2",
+      "name": "Wild Zone 2",
+      "cells": "",
+      "morning": [
+        "Skiddo",
+        "Litleo",
+        "Pancham",
+        "Espurr",
+        "Venipede",
+        "Spinarak",
+        "Ekans"
+      ],
+      "day": [
+        "Skiddo",
+        "Litleo",
+        "Pancham",
+        "Espurr",
+        "Venipede",
+        "Spinarak",
+        "Ekans"
+      ],
+      "night": [
+        "Skiddo",
+        "Litleo",
+        "Pancham",
+        "Espurr",
+        "Venipede",
+        "Spinarak",
+        "Ekans"
+      ]
+    },
+    {
+      "key": "za_wild_zone_3",
+      "name": "Wild Zone 3",
+      "cells": "",
+      "morning": [
+        "Swirlix",
+        "Spritzee",
+        "Honedge",
+        "Klefki",
+        "Mareep",
+        "Snubbull"
+      ],
+      "day": [
+        "Swirlix",
+        "Spritzee",
+        "Honedge",
+        "Klefki",
+        "Mareep",
+        "Snubbull"
+      ],
+      "night": [
+        "Swirlix",
+        "Spritzee",
+        "Honedge",
+        "Klefki",
+        "Mareep",
+        "Snubbull"
+      ]
+    },
+    {
+      "key": "za_wild_zone_4",
+      "name": "Wild Zone 4",
+      "cells": "",
+      "morning": [
+        "Dedenne",
+        "Helioptile",
+        "Binacle",
+        "Skrelp",
+        "Clauncher",
+        "Hawlucha",
+        "Larvitar"
+      ],
+      "day": [
+        "Dedenne",
+        "Helioptile",
+        "Binacle",
+        "Skrelp",
+        "Clauncher",
+        "Hawlucha",
+        "Larvitar"
+      ],
+      "night": [
+        "Dedenne",
+        "Helioptile",
+        "Binacle",
+        "Skrelp",
+        "Clauncher",
+        "Hawlucha",
+        "Larvitar"
+      ]
+    }
+  ]
 }

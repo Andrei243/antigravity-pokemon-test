@@ -374,15 +374,33 @@ public static class ScriptParser
                 // and `holding "Soul Dew"` (plan 21 · H12, part a: Emerald's seteventmon of the eon Pokémon on Southern Island)
                 // and `totem defense [2] [ally "Alomomola"]` (plan 23 · Z6: a trial's totem, with its aura's stats, their
                 // stages and the species its first call brings; a totem can't be run from)
-                bool noFleeing = false, shiny = false, mayLose = false, mayRun = false;
+                bool noFleeing = false, shiny = false, mayLose = false, mayRun = false, rogue = false;
                 string held = "";
                 Battle.Sim.TotemAura? totem = null;
                 var staged = new Battle.BattleTerms();
                 while (r.More)
                 {
                     // `titan defense [2]` (plan 34 · PD4): a Titan of the Path of Legends, a totem's aura fought alone
-                    string option = r.OneOf("nofleeing", "shiny", "holding", "totem", "titan", "ally", "canlose", "hidelevel", "untouchable", "passive", "endafter", "mayrun");
+                    // `rogue [defense [2]]` (plan 23 · Z22): a Rogue Mega Evolution, its own stone held, Mega Evolved as the
+                    // battle opens under a Titan's aura (every stat by one unless the line names others)
+                    string option = r.OneOf("nofleeing", "shiny", "holding", "totem", "titan", "rogue", "ally", "canlose", "hidelevel", "untouchable", "passive", "endafter", "mayrun");
                     if (option == "shiny") shiny = true;
+                    else if (option == "rogue")
+                    {
+                        if (totem != null) throw r.Error("a battle has one totem, Titan or rogue");
+                        var stats = new List<StatType>();
+                        while (Battle.Sim.TotemAura.StatWords.FirstOrDefault(r.PeekWord) is { } statWord)
+                        {
+                            r.OneOf(statWord);
+                            stats.AddRange(Battle.Sim.TotemAura.StatsOf(statWord));
+                        }
+                        if (stats.Count == 0) stats.AddRange(Battle.Sim.TotemAura.StatsOf("all"));
+                        int stages = r.PeekNumber ? r.Int("its stages") : 1;
+                        if (stages is < 1 or > 6) throw r.Error("an aura raises a stat by one to six stages");
+                        totem = new Battle.Sim.TotemAura(stats, stages, Titan: true);
+                        rogue = true;
+                        noFleeing = true;
+                    }
                     // A staged battle's terms, and a loss the story goes on from (docs/mechanics/rulings.md, "Staged battles")
                     else if (option is "hidelevel" or "untouchable" or "passive" or "endafter") staged = StagedTerm(r, option, staged);
                     else if (option == "canlose") mayLose = true;
@@ -406,6 +424,7 @@ public static class ScriptParser
                     else if (option == "ally")
                     {
                         if (totem == null) throw r.Error("only a totem names its ally: `totem <stats>` comes first");
+                        if (rogue) throw r.Error("a rogue is fought alone and calls nobody");
                         if (totem.Titan) throw r.Error("a Titan is fought alone and calls nobody");
                         totem = totem with { Ally = r.Text("a species' name") };
                     }
@@ -413,10 +432,11 @@ public static class ScriptParser
                 }
                 if (level > 100 && !staged.HideLevel) throw r.Error("a Pokémon's level is from 1 to 100 (above it only with hidelevel, a staged foe's)");
                 if (totem != null && (staged.Staged || mayLose)) throw r.Error("a totem's battle is no staged battle and is never lost to go on");
+                if (rogue && shiny) throw r.Error("a rogue is no shiny Pokémon");
                 // A staged foe can't be run from unless the line lets it be (`mayrun`)
                 if (mayRun && (!staged.Staged || noFleeing)) throw r.Error("only a staged battle says mayrun, and never with nofleeing");
                 if (staged.Staged && !mayRun) noFleeing = true;
-                return new Instruction { Op = Op.WildBattle, Line = line, Name = species, Number = level, Option = noFleeing, Shiny = shiny, Other = held, Totem = totem,
+                return new Instruction { Op = Op.WildBattle, Line = line, Name = species, Number = level, Option = noFleeing, Shiny = shiny, Other = held, Totem = totem, Rogue = rogue,
                     Staged = staged.Staged ? staged : null, CanLose = mayLose };
             }
 

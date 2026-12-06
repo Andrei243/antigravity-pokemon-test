@@ -4376,3 +4376,15 @@ super rod 40
 === whirl_islands_b3f
 Whirl Islands
 grass 23-25
+=== za_wild_zone_1
+Wild Zone 1
+grass 3-6
+=== za_wild_zone_2
+Wild Zone 2
+grass 8-11
+=== za_wild_zone_3
+Wild Zone 3
+grass 13-16
+=== za_wild_zone_4
+Wild Zone 4
+grass 18-21

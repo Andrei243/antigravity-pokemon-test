@@ -19,7 +19,14 @@ public enum BattleKind
     /// <summary>The Great Marsh: Safari Balls, bait and mud, no Pokémon of the player's, a Pokémon that may run any turn.</summary>
     Safari,
     /// <summary>Pal Park's catching show: Park Balls that can't fail, no Pokémon of the player's.</summary>
-    PalPark
+    PalPark,
+    /// <summary>
+    /// A Rogue Mega Evolution of the Lumiose era (plan 23 · Z22; <c>docs/mechanics/rulings.md</c>, "Rogue Mega
+    /// Evolutions"): one wild Pokémon holding its Mega Stone, which Mega Evolves as the battle opens and is wrapped in a
+    /// totem's aura (<see cref="Sim.TotemAura"/>), fought alone; it can be neither caught nor run from, and its stone is
+    /// the script's to give once it is beaten (<see cref="Sim.BattleCore"/>, <c>BattleCore.Special.cs</c>).
+    /// </summary>
+    Rogue
 }
 
 public enum BattleFormat

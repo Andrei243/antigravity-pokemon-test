@@ -69,7 +69,7 @@ public sealed partial class BattleCore
         var first = EnemySlots.FirstOrDefault(b => b.IsActive);
         if (first?.Pokemon == null) return;
         totem = first.Pokemon;
-        Say(Text.Of(aura.Titan ? "battle.titanAura" : "battle.totemAura", ("pokemon", first.Name))).With(new TotemAuraRaised(first.Place));
+        Say(Text.Of(IsRogue ? "battle.rogueAura" : aura.Titan ? "battle.titanAura" : "battle.totemAura", ("pokemon", first.Name))).With(new TotemAuraRaised(first.Place));
         foreach (var stat in aura.Stats.Distinct()) ChangeStat(first, stat, aura.Stages, null, false, By.Other);
     }
 

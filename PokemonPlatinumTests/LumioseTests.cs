@@ -120,14 +120,20 @@ public class LumioseTests
     [Fact]
     public void TheWildZonesFencedGroundIsLongGrassShutInByFences()
     {
-        // The two parks of the east are fenced off with long grass inside (plan 23 · Z21, decision 11); plan 23 · Z22 opens them
+        // The Wild Zones are fenced off with long grass inside (plan 23 · Z21, decision 11), their keepers in the gates until
+        // the story opens each (plan 23 · Z22, ZaWildZoneTests): with the keepers standing as walls (the walk of the whole
+        // game takes anyone a script ever hides as gone), no walk reaches their grass
+        var maps = LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name);
+        var city = maps["LumioseZA"];
+        foreach (var keeper in city.NPCs.Where(n => n.Script == "Keeper").ToList()) city.SetSolid(keeper.GridX, keeper.GridY, true);
+        var walked = WorldWalk.From(name => maps.TryGetValue(name, out var m) ? m : Rooms.Value(name), Region.Start!).Single(p => p.Key.Name == "LumioseZA").Value;
         int grass = 0;
-        for (int y = 0; y < City.Height; y++)
-            for (int x = 0; x < City.Width; x++)
-                if (City.BehaviourAt(x, y) == TileBehavior.TallGrass)
+        for (int y = 0; y < city.Height; y++)
+            for (int x = 0; x < city.Width; x++)
+                if (city.BehaviourAt(x, y) == TileBehavior.TallGrass)
                 {
                     grass++;
-                    Assert.False(Walked.Value[City].Contains((x, y)), $"the Wild Zone's grass at {x},{y} is open before Z22");
+                    Assert.False(walked.Contains((x, y)), $"the Wild Zone's grass at {x},{y} is open but by a keeper's tile");
                 }
         Assert.True(grass > 100);
     }

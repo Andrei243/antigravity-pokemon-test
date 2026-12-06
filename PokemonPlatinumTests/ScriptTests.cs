@@ -139,6 +139,7 @@ public class ScriptTests
           wildbattle "Giratina" 47 nofleeing
           wildbattle "Gyarados" 30 shiny
           wildbattle "Latios" 50 holding "Soul Dew"
+          wildbattle "Absol" 30 rogue
           wildbattle "Zacian" 70 hidelevel untouchable passive endafter 3
           wildbattle "Zacian" 260 hidelevel mayrun canlose
           battle self hidelevel untouchable passive endafter 2 canlose

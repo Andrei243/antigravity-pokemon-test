@@ -11826,6 +11826,10 @@
       "note": "first spoken at plasma_frigate.txt(50)",
       "provisional": true
     },
+    "zone_keeper": {
+      "note": "first spoken at za_wild_zone_1.txt(11)",
+      "provisional": true
+    },
     "zuki": {
       "note": "first spoken at ecruteak_dance_theater.txt(81)",
       "provisional": true
@@ -12539,6 +12543,7 @@
     "Zac": "zac",
     "Zéphyrine": "zephyrine",
     "Zinzolin": "zinzolin",
+    "Zone Keeper": "zone_keeper",
     "Zuki": "zuki"
   },
   "looks": {

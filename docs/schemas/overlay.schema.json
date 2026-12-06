@@ -1128,7 +1128,8 @@
               "CampTent",
               "Campfire",
               "GrandTree",
-              "ArenaPost"
+              "ArenaPost",
+              "ZonePost"
             ]
           },
           "x": {

@@ -49,6 +49,7 @@ script Welcome
   say "The tower in the middle, the five districts round it, the fenced ground where the Wild Zones are going... I'll show you everything!"
   speaker "Zéphyrine"
   say "Your room is up the stairs. The city is yours, {player}."
+  setflag FLAG_ZA_WILD_ZONE_1_OPEN
   setvar VAR_ZA_STORY 1
   objective zaExplore
   endscene

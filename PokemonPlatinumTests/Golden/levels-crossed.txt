@@ -5116,3 +5116,15 @@ super rod 129 (own 40)
 === whirl_islands_b3f
 Whirl Islands, Johto
 grass 118-119 (own 23-25)
+=== za_wild_zone_1
+Wild Zone 1, Lumiose
+grass 205-206 (own 3-6)
+=== za_wild_zone_2
+Wild Zone 2, Lumiose
+grass 207 (own 8-11)
+=== za_wild_zone_3
+Wild Zone 3, Lumiose
+grass 208-209 (own 13-16)
+=== za_wild_zone_4
+Wild Zone 4, Lumiose
+grass 209-210 (own 18-21)

@@ -7685,6 +7685,7 @@ way -
   * scene LumioseZA_HotelZ.Hotel Z
   * open Starter
   * endscene
+  + FLAG_ZA_WILD_ZONE_1_OPEN
   = VAR_OBJECTIVE 0 -> 1199
   = VAR_ZA_STORY 0 -> 1
   = starters none/none -> Chikorita/Cyndaquil
@@ -44639,3 +44640,45 @@ way 0
 way 1, from answer 1
   * wildbattle Lugia 45 nofleeing Lost
   + seen whirl_islands_b3f_lugia_cave.Lugia in the Whirl Islands
+=== za_wild_zone_1.Keeper
+from Zone Keeper at 145,128 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 1 isn't open yet. Find somewhere to stay in the city first; Hotel Z on the south square takes everyone.
+=== za_wild_zone_1.RogueAbsol
+from Absol at 151,130 of LumioseZA
+way 0.0
+  > The Absol's horn crackles with a wild light! The stone round its neck is burning!
+  Absol> Calm the Absol?
+  > The crimson light went out of the Absol. It shook itself and bounded off over the fence.
+  > Something was left glittering in the grass...
+  > Lucas received the Absolite!
+  > Lucas put it away in the Items pocket.
+  > Word went round the city: Wild Zone 2, north of the east ring, is open!
+  ? Calm the Absol? = Yes
+  * scene za_wild_zone_1.Rogue Mega Absol
+  * cry Absol
+  * endscene
+  * roguebattle Absol 22 holding Absolite Attack,Defense,SpAttack,SpDefense,Speed+1 Won
+  * fanfare FanfareItem
+  + FLAG_ZA_ROGUE_ABSOL_CALMED
+  + FLAG_ZA_WILD_ZONE_2_OPEN
+  + seen za_wild_zone_1.Rogue Mega Absol
+way 0.1, from answer 2
+  * roguebattle Absol 22 holding Absolite Attack,Defense,SpAttack,SpDefense,Speed+1 Lost
+  + seen za_wild_zone_1.Rogue Mega Absol
+way 1, from answer 1
+  ? Calm the Absol? = No
+  * endscene
+  + seen za_wild_zone_1.Rogue Mega Absol
+=== za_wild_zone_2.Keeper
+from Zone Keeper at 144,82 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 2 stays shut while that Absol runs wild in Zone 1. Calm it, and I'll open the gate.
+=== za_wild_zone_3.Keeper
+from Zone Keeper at 84,115 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 3 opens after Zone 2. One zone at a time; the city can only fence so much ground in a week.
+=== za_wild_zone_4.Keeper
+from Zone Keeper at 131,115 of LumioseZA
+way -
+  Zone Keeper> Wild Zone 4 opens after Zone 3. They say the Pokémon in here have been watching the tower all night.

@@ -1,0 +1,40 @@
+# Wild Zone 1, the fenced park of the south-east (plan 23 · Z22; docs/mechanics/rulings.md, "The Wild Zones"). Our own
+# words, on Legends: Z-A's beats as they are publicly described: no script of the original is read.
+#
+# The zone opens with the welcome at Hotel Z (FLAG_ZA_WILD_ZONE_1_OPEN, set there; its keeper, who stands in the gate
+# until then, sets it too for a game welcomed before the zones were built). Inside, a Rogue Mega Absol: beaten, it
+# leaves its Absolite, and Wild Zone 2 opens (FLAG_ZA_ROGUE_ABSOL_CALMED, FLAG_ZA_WILD_ZONE_2_OPEN).
+
+
+# The keeper in the gate
+script Keeper
+  speaker "Zone Keeper"
+  if var VAR_ZA_STORY == 0 goto Shut
+  say "Ah, a guest of Hotel Z! Wild Zone 1 is open to you. Mind the long grass, and mind the Absol."
+  setflag FLAG_ZA_WILD_ZONE_1_OPEN
+  hide self
+  end
+label Shut
+  say "Wild Zone 1 isn't open yet. Find somewhere to stay in the city first; Hotel Z on the south square takes everyone."
+  end
+
+# The Rogue Mega Absol in the zone's middle (plan 23 · Z22): its own stone in hand, it Mega Evolves as the battle opens
+script RogueAbsol
+  scene "Rogue Mega Absol"
+  cry "Absol"
+  text "The Absol's horn crackles with a wild light! The stone round its neck is burning!"
+  ask "Calm the Absol?"
+  if no goto Leave
+  endscene
+  wildbattle "Absol" 22 rogue
+  setflag FLAG_ZA_ROGUE_ABSOL_CALMED
+  hide self
+  text "The crimson light went out of the Absol. It shook itself and bounded off over the fence."
+  text "Something was left glittering in the grass..."
+  give "Absolite"
+  setflag FLAG_ZA_WILD_ZONE_2_OPEN
+  text "Word went round the city: Wild Zone 2, north of the east ring, is open!"
+  end
+label Leave
+  endscene
+  end
