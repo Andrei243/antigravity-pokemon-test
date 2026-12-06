@@ -22,6 +22,15 @@ public class ClothingFloorTests
 
     private static readonly string[] Regions = { "sinnoh", "kanto", "johto", "hoenn" };
 
+    // Maps of this class's own, so a script that turns a lift's attendant, or another test's doings, show nowhere else
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Lazy<Dictionary<string, Map>>> Worlds = new();
+
+    private static Dictionary<string, Map> BuiltOf(string region) => Worlds.GetOrAdd(region, id => new Lazy<Dictionary<string, Map>>(() =>
+        World.LoadAll().Single(w => w.Index.Region.Equals(id, StringComparison.OrdinalIgnoreCase)).BuildMaps().ToDictionary(m => m.Name))).Value;
+
+    /// <summary>A hand-made room, read afresh from its file.</summary>
+    private static Map Room(string name) => GameDataFiles.Load<MapFile>(Path.Combine(MapDatabase.Folder, name + ".json")).ToMap();
+
     private static IEnumerable<Garment> Scattered => ClothingDatabase.All.Where(g => g.Found != null);
 
     /// <summary>Every <c>wardrobe give</c> and <c>wardrobe find</c> of the scripts: how, the garment and the script.</summary>
@@ -172,30 +181,30 @@ public class ClothingFloorTests
         }
     }
 
-    [Fact]
-    public void EveryGarmentIsComeToOnTheMapsOfItsLand()
+    [Theory]
+    [InlineData("sinnoh")]
+    [InlineData("kanto")]
+    [InlineData("johto")]
+    [InlineData("hoenn")]
+    public void EveryGarmentIsComeToOnTheMapsOfItsLand(string region)
     {
-        MapDatabase.Initialize();
-        var handed = Handed();
-        foreach (string region in Regions)
+        var built = BuiltOf(region);
+        var info = RegionDatabase.All.Single(r => r.Id.Equals(region, StringComparison.OrdinalIgnoreCase));
+        var start = info.Start!;
+        var starts = info.Id == RegionDatabase.Sinnoh ? WorldWalk.StoryArrivals.Prepend(start).ToArray()
+            : info.Id == RegionDatabase.Kanto ? WorldWalk.FallenTo.Prepend(start).ToArray() : new[] { start };
+        var walked = WorldWalk.From(name => built.TryGetValue(name, out var m) ? m : MapDatabase.Get(name), starts);
+        foreach (var (how, garment, script) in Handed().Where(h => ClothingDatabase.Get(h.Garment)!.Found == region))
         {
-            var start = RegionDatabase.Get(region)!.Start!;
-            var starts = region == RegionDatabase.Sinnoh ? WorldWalk.StoryArrivals.Prepend(start).ToArray()
-                : region == RegionDatabase.Kanto ? WorldWalk.FallenTo.Prepend(start).ToArray() : new[] { start };
-            var walked = WorldWalk.From(MapDatabase.Get, starts);
-            var maps = RegionDatabase.Get(region)!.Maps.Concat(walked.Keys.Select(m => m.Name)).Distinct().Select(MapDatabase.Get).Distinct().ToList();
-            foreach (var (how, garment, script) in handed.Where(h => ClothingDatabase.Get(h.Garment)!.Found == region))
+            var found = built.Values.SelectMany(m => m.Everyone.Where(n => n.Script == script.Name && n.ScriptFile == script.File).Select(n => (Map: m, Who: n))).ToList();
+            var (map, who) = Assert.Single(found);
+            Assert.Equal(how == "find", who.IsItemBall);
+            Assert.True(walked.TryGetValue(map, out var tiles), $"{garment}: {map.Name} is never come to");
+            Assert.Contains(tiles!, tile => Math.Abs(tile.X - who.GridX) + Math.Abs(tile.Y - who.GridY) is 1 or 2);
+            if (how == "find")
             {
-                var found = maps.SelectMany(m => m.Everyone.Where(n => n.Script == script.Name && n.ScriptFile == script.File).Select(n => (Map: m, Who: n))).ToList();
-                var (map, who) = Assert.Single(found);
-                Assert.Equal(how == "find", who.IsItemBall);
-                Assert.True(walked.TryGetValue(map, out var tiles), $"{garment}: {map.Name} is never come to");
-                Assert.Contains(tiles!, t => Math.Abs(t.X - who.GridX) + Math.Abs(t.Y - who.GridY) is 1 or 2);
-                if (how == "find")
-                {
-                    Assert.Equal($"FLAG_WD_FOUND_{garment.ToUpperInvariant()}", who.HiddenBy);
-                    Assert.Equal(script.File, map.AreaAt(who.GridX, who.GridY)?.Key);
-                }
+                Assert.Equal($"FLAG_WD_FOUND_{garment.ToUpperInvariant()}", who.HiddenBy);
+                Assert.Equal(script.File, map.AreaAt(who.GridX, who.GridY)?.Key);
             }
         }
     }
@@ -221,8 +230,7 @@ public class ClothingFloorTests
     [InlineData("LilycoveCity_DepartmentStore_6F", "lilycove")]
     public void AFloorsClerkSellsAndItsDyerDyes(string room, string floor)
     {
-        MapDatabase.Initialize();
-        var map = MapDatabase.Get(room);
+        var map = Room(room);
         Assert.Equal(room, map.Name);
         foreach (var person in map.Everyone)
         {
@@ -253,13 +261,12 @@ public class ClothingFloorTests
     public void ALiftRidesToTheFloorAsked(string place, string name, string answers, string floor, string map)
     {
         // The attendant of the lift is somebody on the car's map, whom the script turns about
-        MapDatabase.Initialize();
         var host = new HeadlessScriptHost
         {
             Map = place switch
             {
-                "VeilstoneStoreElevator" => MapDatabase.Get("VeilstoneStoreElevator"),
-                "goldenrod_department_store_elevator" => MapDatabase.Get("Goldenrod_DeptStore_Elevator"),
+                "VeilstoneStoreElevator" => Room("VeilstoneStoreElevator"),
+                "goldenrod_department_store_elevator" => BuiltOf("johto")["Goldenrod_DeptStore_Elevator"],
                 _ => null
             }
         };
@@ -288,10 +295,9 @@ public class ClothingFloorTests
     [Fact]
     public void TheVeilstoneFloorStandsBetweenTheFourthFloorAndTheRoof()
     {
-        MapDatabase.Initialize();
-        Assert.Equal("VeilstoneStoreWear", MapDatabase.Get("VeilstoneStore4F").GetWarpAt(12, 8)!.TargetMap);
-        Assert.Equal("VeilstoneStoreWear", MapDatabase.Get("VeilstoneStore5F").GetWarpAt(7, 8)!.TargetMap);
-        var floor = MapDatabase.Get("VeilstoneStoreWear");
+        Assert.Equal("VeilstoneStoreWear", Room("VeilstoneStore4F").GetWarpAt(12, 8)!.TargetMap);
+        Assert.Equal("VeilstoneStoreWear", Room("VeilstoneStore5F").GetWarpAt(7, 8)!.TargetMap);
+        var floor = Room("VeilstoneStoreWear");
         Assert.Equal("VeilstoneStore4F", floor.GetWarpAt(7, 8)!.TargetMap);
         Assert.Equal("VeilstoneStore5F", floor.GetWarpAt(12, 8)!.TargetMap);
         var host = Run(ScriptLibrary.Default.In("VeilstoneStoreWear", "OnEnter")!).Host;

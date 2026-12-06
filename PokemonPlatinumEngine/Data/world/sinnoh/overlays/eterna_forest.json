@@ -1,7 +1,7 @@
 {
   // A garment lying in its ball (plan 47 · WD7a)
   "npcs": [
-    { "id": "eterna_forest.chateau_shirt", "name": "Parcel", "npcType": "ItemBall", "x": 56, "y": 82, "facing": "Down", "script": "WardrobeFindChateauShirt", "hiddenBy": "FLAG_WD_FOUND_CHATEAU_SHIRT" }
+    { "id": "eterna_forest.chateau_shirt", "name": "Parcel", "npcType": "ItemBall", "x": 77, "y": 74, "facing": "Down", "script": "WardrobeFindChateauShirt", "hiddenBy": "FLAG_WD_FOUND_CHATEAU_SHIRT" }
   ],
   "area": "eterna_forest",
   // The mossy rock stands in the forest: Eevee become Leafeon here, as the original's table of places says (plan

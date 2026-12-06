@@ -30,7 +30,7 @@
     "#...#....##......#...#",
     "#...#....##......#...#",
     "#...#....##......#...#",
-    "#......######........#",
+    "#####..######....#####",
     "#.......####.........#",
     "#......######........#",
     "#.##..............##.#",
@@ -41,7 +41,9 @@
   "behaviours": [
     { "x": 4, "y": 4, "width": 1, "depth": 3, "behaviour": "Counter" },
     { "x": 17, "y": 4, "width": 1, "depth": 3, "behaviour": "Counter" },
-    { "x": 15, "y": 2, "width": 1, "depth": 1, "behaviour": "Door" }
+    { "x": 15, "y": 2, "width": 1, "depth": 1, "behaviour": "Door" },
+    { "x": 1, "y": 7, "width": 4, "depth": 1, "behaviour": "Counter" },
+    { "x": 17, "y": 7, "width": 4, "depth": 1, "behaviour": "Counter" }
   ],
   "props": [
     {
@@ -168,6 +170,20 @@
       "x": 20,
       "y": 12,
       "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 1,
+      "y": 7,
+      "width": 4,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 17,
+      "y": 7,
+      "width": 4,
       "depth": 1
     }
   ],

@@ -22848,7 +22848,7 @@ way -
   Cheryl> Oh, you're going back out? Then I'll wait for you here.
   * partner off
 === eterna_forest.WardrobeFindChateauShirt
-from Parcel at 56,82 of EternaForest
+from Parcel at 77,74 of EternaForest
 way -
   > Lucas found the Antique Shirt!
   > It can be put on from the wardrobe at home.
@@ -24339,7 +24339,7 @@ way 1, from answer 1
   + FLAG_MR_FUEGO_ASKED_FOR_TRADE
   + FLAG_RECEIVED_FUEGO_IRONWORKS_BUILDING_STAR_PIECE
 === fuego_ironworks_outside.WardrobeFindIronTrousers
-from Parcel at 176,595 of Sinnoh
+from Parcel at 179,588 of Sinnoh
 way -
   > Lucas found the Iron Trousers!
   > It can be put on from the wardrobe at home.
@@ -32867,7 +32867,7 @@ way -
   * fanfare FanfareItem
   + FLAG_RECEIVED_MIRACLE_SEED
 === petalburg_woods.WardrobeFindCanopySkirt
-from Parcel at 42,27 of PetalburgWoods
+from Parcel at 42,13 of PetalburgWoods
 way -
   > Lucas found the Canopy Skirt!
   > It can be put on from the wardrobe at home.
@@ -34475,7 +34475,7 @@ from the tile read at 0,2 of RocketHideout_Elevator
 way -
   > The lift's panel won't respond. It needs a key to work.
 === route_10.WardrobeFindTowerShirt
-from Parcel at 396,58 of Kanto
+from Parcel at 398,77 of Kanto
 way -
   > Lucas found the Dusk Shirt!
   > It can be put on from the wardrobe at home.
@@ -35895,7 +35895,7 @@ way 1, from answer 1
   * battle hoenn_may_route_119_mudkip Lost
   * scene over, unseen
 === route_119.WardrobeFindRangerBackpack
-from Parcel at 288,43 of Hoenn
+from Parcel at 291,42 of Hoenn
 way -
   > Lucas found the Outback Backpack!
   > It can be put on from the wardrobe at home.
@@ -36322,7 +36322,7 @@ way 1, from answer 1
   Fisherman> No? Then I've nothing to say to you. Hmph.
   ? I'm the youngest of the fishing brothers! Do you like to fish, too? = No
 === route_13.WardrobeFindSafariBackpack
-from Parcel at 387,277 of Kanto
+from Parcel at 368,276 of Kanto
 way -
   > Lucas found the Safari Backpack!
   > It can be put on from the wardrobe at home.
@@ -36722,7 +36722,7 @@ way -
   + FLAG_TALKED_TO_ROUTE_205_SOUTH_LITTLE_GIRL
   = VAR_VALLEY_WINDWORKS_STATE 0 -> 1
 === route_206.WardrobeFindCyclingSneakers
-from Parcel at 313,638 of Sinnoh
+from Parcel at 302,700 of Sinnoh
 way -
   > Lucas found the Pedal Sneakers!
   > It can be put on from the wardrobe at home.
@@ -36783,7 +36783,7 @@ way -
   * fanfare FanfareItem
   + FLAG_RECEIVED_ROUTE_208_ODD_KEYSTONE
 === route_208.WardrobeFindBerryBackpack
-from Parcel at 432,727 of Sinnoh
+from Parcel at 435,724 of Sinnoh
 way -
   > Lucas found the Berry Backpack!
   > It can be put on from the wardrobe at home.
@@ -37400,7 +37400,7 @@ way 0
 way 1, from answer 1
   * battle johto_bug_catcher_wade Lost
 === route_31.WardrobeFindHerbalistBackpack
-from Parcel at 562,284 of Johto
+from Parcel at 553,285 of Johto
 way -
   > Lucas found the Herbalist's Backpack!
   > It can be put on from the wardrobe at home.
@@ -37477,7 +37477,7 @@ way 0
 way 1, from answer 1
   * battle johto_youngster_ian Lost
 === route_35.WardrobeFindContestStrawHat
-from Parcel at 372,267 of Johto
+from Parcel at 375,292 of Johto
 way -
   > Lucas found the Contest Straw Hat!
   > It can be put on from the wardrobe at home.
@@ -37527,7 +37527,7 @@ from Sunny at 404,200 of Johto
 way -
   Sunny> It's not Sunday yet. I only get to come out on Sundays!
 === route_37.WardrobeFindTuningSneakers
-from Parcel at 391,201 of Johto
+from Parcel at 389,216 of Johto
 way -
   > Lucas found the Tuning Sneakers!
   > It can be put on from the wardrobe at home.
@@ -37584,7 +37584,7 @@ way 1, from answer 1
   Black Belt> Come back if you change your mind. My punches aren't going anywhere.
   ? A punch is all in the hips! Shall I teach one of your Pokémon Mega Punch? = No
 === route_4.WardrobeFindMoonstoneTrousers
-from Parcel at 239,62 of Kanto
+from Parcel at 258,61 of Kanto
 way -
   > Lucas found the Moonlit Trousers!
   > It can be put on from the wardrobe at home.
@@ -43868,7 +43868,7 @@ way -
   * emote Grunt Exclaim
   + FLAG_TALKED_TO_VALOR_LAKEFRONT_GRUNT_M
 === valor_lakefront.WardrobeFindLakeTee
-from Parcel at 699,799 of Sinnoh
+from Parcel at 721,770 of Sinnoh
 way -
   > Lucas found the Lake Tee!
   > It can be put on from the wardrobe at home.

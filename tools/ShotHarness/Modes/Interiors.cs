@@ -94,6 +94,8 @@ partial class Harness
             {
                 "VeilstoneStoreB1F", "VeilstoneStore1F", "VeilstoneStore2F", "VeilstoneStore3F", "VeilstoneStore4F", "VeilstoneStore5F",
                 "VeilstoneStoreElevator",
+                // Plan 47 · WD7a: the clothing floors of the four grid stores
+                "VeilstoneStoreWear", "CeladonCity_DepartmentStore_6F", "Goldenrod_DeptStore_7F", "LilycoveCity_DepartmentStore_6F",
             }),
             ("centers", new[]
             {
