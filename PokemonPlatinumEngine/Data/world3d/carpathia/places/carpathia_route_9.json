@@ -1,0 +1,57 @@
+{
+  // Route 9 (plan 46 · CP20, the sketch's R9): out of Ochișoara's east gate and up into the valley that cuts east through
+  // the mountains to Chipeana's basin, a grassy floor a metre over the plateau between walls too steep to climb, with
+  // the shepherds' long grass along the stream bed. Scripts: none of its own yet
+  "markers": [
+    { "name": "route_9_west", "at": [-218, 33, -150], "yaw": 90 },
+    { "name": "route_9_middle", "at": [-60, 33, -150], "yaw": 90 },
+    { "name": "route_9_east", "at": [40, 33.7, -148], "yaw": 90 }
+  ],
+  "zones": [
+    {
+      "name": "route_9_valley_west",
+      "polygon": [[-150, -164], [-40, -164], [-40, -140], [-150, -140]],
+      "minY": 30, "maxY": 37,
+      "slots": [
+        { "species": "Caprita", "minLevel": 14, "maxLevel": 17, "weight": 30 },
+        { "species": "Iepurel", "minLevel": 14, "maxLevel": 17, "weight": 25 },
+        { "species": "Babut", "minLevel": 14, "maxLevel": 17, "weight": 20 },
+        { "species": "Pupazel", "minLevel": 14, "maxLevel": 17, "weight": 20, "time": "Day" },
+        { "species": "Liliacel", "minLevel": 14, "maxLevel": 17, "weight": 20, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "route_9_valley_east",
+      "polygon": [[-10, -164], [50, -164], [50, -140], [-10, -140]],
+      "minY": 30, "maxY": 37,
+      "slots": [
+        { "species": "Acvilet", "minLevel": 15, "maxLevel": 18, "weight": 25, "time": "Day" },
+        { "species": "Cerbel", "minLevel": 15, "maxLevel": 18, "weight": 30 },
+        { "species": "Caprita", "minLevel": 15, "maxLevel": 18, "weight": 25 },
+        { "species": "Liliacel", "minLevel": 15, "maxLevel": 18, "weight": 25, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "hiker_valley", "at": [-110, 33, -146], "yaw": 270, "trainer": "carpathia_hiker_dorin",
+      "lines": ["These walls were cut by a river older than the mountains, the old folk say. Let's see if you're as stubborn!", "Worn down like a riverbed. Chipeana's at the valley's end, under the faces."],
+      "sight": { "length": 9, "angle": 50 }
+    },
+    {
+      "name": "psychic_valley", "at": [10, 33, -156], "yaw": 270, "trainer": "carpathia_psychic_ana",
+      "lines": ["The stone faces up on the plateau talk to me in my sleep. Today they said you'd come. Battle!", "They didn't say I'd lose. Faces can be rude like that."],
+      "sight": { "length": 9, "angle": 50 }
+    },
+    {
+      "name": "shepherd_valley", "at": [-180, 33, -146], "yaw": 90, "look": "shepherd", "displayName": "Shepherd",
+      "lines": ["Route 9 runs through the mountains to Chipeana. The village sits under a cliff full of stone faces. Mind you don't stare back."]
+    }
+  ],
+  "groves": [
+    { "name": "the pines on the valley's north wall", "polygon": [[-200, -198], [40, -198], [40, -178], [-200, -178]], "spacing": 7, "fill": 0.6, "pines": 0.9, "seed": 2001 },
+    { "name": "the pines on the valley's south wall", "polygon": [[-160, -124], [40, -124], [40, -114], [-160, -114]], "spacing": 7, "fill": 0.5, "pines": 0.9, "seed": 2003 }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  // Platoul Chipurilor's rock (plan 46 · CP20): the terrace's north edge stood up as a sheer wall over Chipeana, so that
+  // whoever walks off its top falls (and, with the zburător's way, glides) rather than sliding down a slope, and the
+  // stone faces on its top, weathered heads on their necks of rock that the shepherds say were giants once; the great
+  // face stands at the cliff's edge over the village. Rock joined to the land, our own
+  "additions": [
+    { "kind": "box", "name": "the terrace's sheer north edge", "min": [150, 30, 96], "max": [360, 64, 108], "round": 0.6 },
+    // The great stone face at the cliff's edge
+    { "kind": "pillar", "name": "the great face's neck", "at": [250, 114], "radius": 3.6, "bottom": 62, "top": 71 },
+    { "kind": "ellipsoid", "name": "the great face's head", "centre": [250, 74.5, 114], "radii": [4.2, 5.2, 3.8] },
+    // The lesser faces across the terrace
+    { "kind": "pillar", "name": "a face's neck, west", "at": [186, 146], "radius": 2.2, "bottom": 62, "top": 67.5 },
+    { "kind": "ellipsoid", "name": "a face's head, west", "centre": [186, 69.5, 146], "radii": [2.6, 3.2, 2.4] },
+    { "kind": "pillar", "name": "a face's neck, middle", "at": [262, 160], "radius": 2.0, "bottom": 62, "top": 67 },
+    { "kind": "ellipsoid", "name": "a face's head, middle", "centre": [262, 69, 160], "radii": [2.4, 3.0, 2.2] },
+    { "kind": "pillar", "name": "a face's neck, east", "at": [322, 134], "radius": 2.4, "bottom": 62, "top": 68 },
+    { "kind": "ellipsoid", "name": "a face's head, east", "centre": [322, 70.2, 134], "radii": [2.8, 3.4, 2.6] },
+    { "kind": "pillar", "name": "a face's neck, south", "at": [214, 196], "radius": 2.0, "bottom": 62, "top": 66.5 },
+    { "kind": "ellipsoid", "name": "a face's head, south", "centre": [214, 68.4, 196], "radii": [2.3, 2.8, 2.1] }
+  ]
+}

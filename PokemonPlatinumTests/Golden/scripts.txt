@@ -3025,6 +3025,33 @@ way -
   Black Belt> Hands or numbers: which sort of watch do you like best?
   Black Belt> Myself, I tell the time by an hourglass.
   * fanfare FanfareKeyItem
+=== Chipeana_Gym.GymGuide
+from Gym Guide at 5,13 of Chipeana_Gym
+way -
+  Gym Guide> Octavian's Psychic types see your move before you make it. Bugs and ghosts and dark things don't care what he sees.
+=== Chipeana_Gym.Leader
+from Octavian at 7,3 of Chipeana_Gym
+way 0
+  Octavian> Good morning. I teach Chipeana's children to read, and I argue with Ilie Sorescu about the sky. He's wrong, mostly.
+  Octavian> The faces have been looking down at this village for longer than there have been clocks. Let's see what they see in you!
+  Octavian> Well read. You saw the end of the lesson before I did. That's the Psychic Badge, fairly won.
+  > Lucas received the Psychic Badge from Octavian!
+  Octavian> Every leader keeps a tale. Mine is told under the great face on the plateau. Take the ramp from the square. I'll be there.
+  * scene Chipeana_Gym.Octavian
+  * battle carpathia_chipescu_b0 Won
+  * fanfare FanfareBadge
+  * defeat carpathia_gym_trainer_sorin
+  * defeat carpathia_gym_trainer_ileana
+  * endscene
+  + FLAG_CARPATHIA_CHIPESCU_AT_FACES
+  + beaten carpathia_chipescu_b0
+  + beaten carpathia_gym_trainer_ileana
+  + beaten carpathia_gym_trainer_sorin
+  = badges Carpathia 0 -> 1000000
+  + seen Chipeana_Gym.Octavian
+way 1, from answer 1
+  * battle carpathia_chipescu_b0 Lost
+  * scene over, unseen
 === Circhester_Stadium.GymGuide
 from Gym Guide at 2,7 of Circhester_Stadium
 way -

@@ -37,7 +37,10 @@
   ],
   "triggers": [
     // P5's second half: out of the lab after the professor's scene, Mara's catching lesson in the forecourt
-    { "name": "the_catching_lesson", "cylinder": { "at": [-350, -152], "radius": 7, "bottom": 29, "top": 37 }, "script": "CatchingLesson", "var": "VAR_CARPATHIA_STORY", "value": 6 }
+    { "name": "the_catching_lesson", "cylinder": { "at": [-350, -152], "radius": 7, "bottom": 29, "top": 37 }, "script": "CatchingLesson", "var": "VAR_CARPATHIA_STORY", "value": 6 },
+    // (plan 46 · CP20) The chapters' I-1: under the clock tower's square once the first badge is won, the Stillers buying
+    // up the market's clocks, and Ruxandra (the script asks for the badge; the count keeps it to once)
+    { "name": "the_clocks_bought", "cylinder": { "at": [-350, -118], "radius": 14, "bottom": 29, "top": 37 }, "script": "ClocksBought", "var": "VAR_CARPATHIA_MARKET", "value": 0 }
   ],
   "zones": [
     {
@@ -106,7 +109,25 @@
       "name": "boy_east_gate", "at": [-282, 32, -116], "yaw": 90, "look": "youngster", "displayName": "Youngster",
       "lines": ["Route 3 goes up the hairpins to the observatory on the pass. The professor up there shouts at the sun, they say."]
     },
-    { "name": "barzlet_lab_roof", "at": [-372, 32, -158], "yaw": 180, "species": "Barzlet", "script": "Barzlet" }
+    { "name": "barzlet_lab_roof", "at": [-372, 32, -158], "yaw": 180, "species": "Barzlet", "script": "Barzlet" },
+    // (plan 46 · CP20) I-1 in the market square: two Stillers buying the clocks, the rival, and Ruxandra with her horn,
+    // shown only while the scene plays
+    {
+      "name": "stiller_market", "at": [-358, 32, -110], "yaw": 90, "look": "stiller", "displayName": "Stiller",
+      "lines": ["Every clock, at double the price."], "shownBy": "FLAG_CARPATHIA_MARKET_SCENE"
+    },
+    {
+      "name": "stiller_market_2", "at": [-342, 32, -110], "yaw": 270, "look": "stiller", "displayName": "Stiller",
+      "lines": ["A day without end. Take a brochure."], "shownBy": "FLAG_CARPATHIA_MARKET_SCENE"
+    },
+    {
+      "name": "rival_market", "at": [-342, 32, -126], "yaw": 0, "look": "Rival:ilinca:radu", "displayName": "{rival}",
+      "lines": ["That man has my grandfather's clock!"], "shownBy": "FLAG_CARPATHIA_MARKET_SCENE"
+    },
+    {
+      "name": "ruxandra_market", "at": [-362, 32, -128], "yaw": 45, "look": "ruxandra", "displayName": "Ruxandra",
+      "lines": ["The stone faces, east of here."], "shownBy": "FLAG_CARPATHIA_MARKET_SCENE"
+    }
   ],
   "trees": [
     { "at": [-372, 60], "kind": "pine" },

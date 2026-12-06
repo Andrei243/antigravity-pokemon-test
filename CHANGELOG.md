@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Carpathia grows east of Ochișoara: Route 9 through the mountains to Chipeana, a painted village under a cliff of stone faces, with its Pokémon Center and Octavian Chipescu's Psychic gym, and the plateau of stone faces above it, where he tells the Zmeu's tale. With a first badge, strangers are buying up every clock in Ochișoara's market, and a woman with a horn on her back sends them off with one question; with two, she waits by the great stone face to show you the zburător's way: walk off a height and press the A button as you fall to glide.
 - Monferno and Infernape have new models: Monferno's blue brow, grin, white ruff and toed feet, Infernape's full crown of flame, white waist fur and flared shins.
 - Chimchar, Piplup, Shinx and Kricketot have new models too: Chimchar's big head, bright eyes and three-tongued flame, Piplup's crown, ruff and pointed tail, Shinx's thick tuft, big ears and black ruff, Kricketot's open collar.
 - The people of the open regions look more natural: rounded shoulders, larger heads, and large eyes that show their expressions from afar.

@@ -1,0 +1,62 @@
+# Platoul Chipurilor, the terrace of the stone faces over Chipeana (plan 46 · CP20), on the open world's engine: its
+# places are Data/world3d/carpathia/places/platoul_chipurilor.json. Two scenes are told before the great face at the
+# cliff's edge: the chapters' I-3, where Ruxandra shows the zburător's way off the heights at two badges (her flag,
+# FLAG_CARPATHIA_RUXANDRA_AT_FACES, set by the market's scene in ochisoara.txt; VAR_CARPATHIA_ZBURATOR: 0 not yet, 1
+# shown), and Octavian Chipescu's Zmeu's tale after his badge (FLAG_CARPATHIA_CHIPESCU_AT_FACES, set in
+# Chipeana_Gym.txt). The glide itself is FLAG_CARPATHIA_GLIDE, which OpenWorld/OpenGrants.cs reads. The lines are our own.
+
+
+# I-3: in before the great face with two badges and Ruxandra waiting
+script ZburatorsWay
+  if badges >= 2 goto Ready
+  end
+label Ready
+  if flag FLAG_CARPATHIA_RUXANDRA_AT_FACES goto Begin
+  end
+label Begin
+  scene "The zburator's way"
+  faceto player ruxandra_faces
+  speaker "Ruxandra"
+  say "You came. Good. Look down: the whole village is under the edge, and nobody up here has ever taken the stairs."
+  say "The old fliers had a way off the heights. The zburător's way, my grandmother called it. You trust the wind, and step."
+  say "You don't fall, if you don't want to. You open your arms and you glide. I'll show you once. Watch the wind, not me."
+  hide ruxandra_faces
+  text "Ruxandra stepped off the cliff's edge, and her coat caught the wind like a wing. She sailed down over Chipeana's roofs."
+  clearflag FLAG_CARPATHIA_RUXANDRA_AT_FACES
+  setflag FLAG_CARPATHIA_GLIDE
+  fanfare keyitem
+  text "{player} learned the zburător's way! Walk off a height, and press {key:confirm} as you fall to glide."
+  text "From far below, a horn sounds once over the village, and then nothing more. She is on her way to the coast."
+  setvar VAR_CARPATHIA_ZBURATOR 1
+  objective carpathiaThirdBadge
+  endscene
+  end
+
+
+# Ruxandra before the great face, if she is spoken to before two badges are won
+script Ruxandra
+  face ruxandra_faces player
+  speaker "Ruxandra"
+  if badges >= 2 goto Ready
+  say "The faces are patient. So am I. Win another badge, and come and stand where I'm standing. I'll show you something."
+  end
+label Ready
+  say "Come and stand here, in front of the great face. Then I'll show you."
+  end
+
+
+# Octavian before the great face after his badge: the Zmeu's tale (the sun cannot set: Fire stronger, no night forms)
+script ZmeuTale
+  face chipescu_faces player
+  speaker "Octavian"
+  scene "The Zmeu's tale"
+  say "This one is the oldest face on the plateau. The shepherds say it saw the Zmeu steal the sun, and has looked up ever since."
+  say "The Zmeu was a dragon of a man, scaled and proud. He climbed to the sky's edge, put the sun in his sack, and carried it home."
+  say "But a sun in a sack doesn't set. Noon stood over his castle for a year, and the grass burned, and nobody slept."
+  say "In a battle, tell his tale and the sun won't go down: fire burns hotter, and nothing that waits for the night can come."
+  tale learn "zmeu"
+  say "Ilie Sorescu says it's only a tale about a drought. Ilie doesn't come up here at noon. Come back and argue with me sometime."
+  clearflag FLAG_CARPATHIA_CHIPESCU_AT_FACES
+  hide chipescu_faces
+  endscene
+  end

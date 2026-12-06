@@ -1,0 +1,136 @@
+{
+  "ZburatorsWay": [
+    {
+      "en": [
+        "Ruxandra"
+      ],
+      "text": [
+        "Ruxandra"
+      ]
+    },
+    {
+      "en": [
+        "You came. Good. Look down: the whole village is under the edge, and nobody up here has ever taken the stairs."
+      ],
+      "text": [
+        "Ai venit. Bine. Uită-te în jos: tot satul e sub buză, și nimeni de aici n-a luat vreodată scările."
+      ]
+    },
+    {
+      "en": [
+        "The old fliers had a way off the heights. The zburător's way, my grandmother called it. You trust the wind, and step."
+      ],
+      "text": [
+        "Zburătorii de demult aveau un fel de a coborî de pe înălțimi. Calea zburătorului, îi zicea bunica. Te încrezi în vânt și faci un pas."
+      ]
+    },
+    {
+      "en": [
+        "You don't fall, if you don't want to. You open your arms and you glide. I'll show you once. Watch the wind, not me."
+      ],
+      "text": [
+        "Nu cazi, dacă nu vrei. Îți deschizi brațele și plutești. Îți arăt o dată. Uită-te la vânt, nu la mine."
+      ]
+    },
+    {
+      "en": [
+        "Ruxandra stepped off the cliff's edge, and her coat caught the wind like a wing. She sailed down over Chipeana's roofs."
+      ],
+      "text": [
+        "Ruxandra a pășit peste marginea stâncii, iar haina i s-a umplut de vânt ca o aripă. A coborât în zbor peste acoperișurile Chipeanei."
+      ]
+    },
+    {
+      "en": [
+        "{player} learned the zburător's way! Walk off a height, and press {key:confirm} as you fall to glide."
+      ],
+      "text": [
+        "{player} a învățat calea zburătorului! Pășește de pe o înălțime și apasă {key:confirm} în cădere ca să plutești."
+      ]
+    },
+    {
+      "en": [
+        "From far below, a horn sounds once over the village, and then nothing more. She is on her way to the coast."
+      ],
+      "text": [
+        "De departe, de jos, un bucium sună o dată peste sat, apoi nimic. E pe drum spre coastă."
+      ]
+    }
+  ],
+  "Ruxandra": [
+    {
+      "en": [
+        "Ruxandra"
+      ],
+      "text": [
+        "Ruxandra"
+      ]
+    },
+    {
+      "en": [
+        "The faces are patient. So am I. Win another badge, and come and stand where I'm standing. I'll show you something."
+      ],
+      "text": [
+        "Chipurile au răbdare. Și eu am. Mai câștigă o insignă și vino să stai unde stau eu. O să-ți arăt ceva."
+      ]
+    },
+    {
+      "en": [
+        "Come and stand here, in front of the great face. Then I'll show you."
+      ],
+      "text": [
+        "Vino și stai aici, în fața chipului celui mare. Apoi îți arăt."
+      ]
+    }
+  ],
+  "ZmeuTale": [
+    {
+      "en": [
+        "Octavian"
+      ],
+      "text": [
+        "Octavian"
+      ]
+    },
+    {
+      "en": [
+        "This one is the oldest face on the plateau. The shepherds say it saw the Zmeu steal the sun, and has looked up ever since."
+      ],
+      "text": [
+        "Acesta e cel mai vechi chip de pe platou. Ciobanii zic că l-a văzut pe Zmeu furând soarele și de atunci se tot uită în sus."
+      ]
+    },
+    {
+      "en": [
+        "The Zmeu was a dragon of a man, scaled and proud. He climbed to the sky's edge, put the sun in his sack, and carried it home."
+      ],
+      "text": [
+        "Zmeul era un om-balaur, solzos și mândru. S-a urcat până la marginea cerului, a pus soarele în sac și l-a dus acasă."
+      ]
+    },
+    {
+      "en": [
+        "But a sun in a sack doesn't set. Noon stood over his castle for a year, and the grass burned, and nobody slept."
+      ],
+      "text": [
+        "Dar un soare în sac nu apune. Amiaza a stat un an deasupra castelului său, iarba a ars și nimeni n-a dormit."
+      ]
+    },
+    {
+      "en": [
+        "In a battle, tell his tale and the sun won't go down: fire burns hotter, and nothing that waits for the night can come."
+      ],
+      "text": [
+        "Într-o luptă, spune-i povestea și soarele nu va apune: focul arde mai tare și nimic din ce așteaptă noaptea nu poate veni."
+      ]
+    },
+    {
+      "en": [
+        "Ilie Sorescu says it's only a tale about a drought. Ilie doesn't come up here at noon. Come back and argue with me sometime."
+      ],
+      "text": [
+        "Ilie Sorescu zice că e doar o poveste despre o secetă. Ilie nu urcă aici la amiază. Mai vino pe la mine să ne certăm."
+      ]
+    }
+  ]
+}

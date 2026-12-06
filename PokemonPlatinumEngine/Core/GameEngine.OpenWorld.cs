@@ -137,7 +137,8 @@ public partial class GameEngine
         bool run = InputManager.IsActionDown(GameAction.Run) != Settings.Autorun;
         var input = new OpenInput(stick.X, stick.Y, run);
         // The press is the frame's first tick's alone
-        bool jump = pressed && OpenMounted;
+        // (on foot only where the walker glides, plan 46 · CP20: the button in the air)
+        bool jump = pressed && (OpenMounted || (field.Grants & OpenWorld.MovementGrants.Glide) != 0);
         field.Run(dt, _ =>
         {
             var tick = jump ? input with { Jump = true } : input;

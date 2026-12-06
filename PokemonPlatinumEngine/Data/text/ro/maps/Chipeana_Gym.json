@@ -1,0 +1,85 @@
+{
+  "displayName": {
+    "en": [
+      "Chipeana Gym"
+    ],
+    "text": [
+      "Arena din Chipeana"
+    ]
+  },
+  "people": {
+    "carpathia_gym_trainer_sorin": {
+      "name": {
+        "en": [
+          "Sorin"
+        ],
+        "text": [
+          "Sorin"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Sorin: I already know how this ends. I'm just not allowed to tell you. Battle!"
+        ],
+        "text": [
+          "Antrenorul de Arenă Sorin: Știu deja cum se termină. Doar că n-am voie să-ți spun. La luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Sorin: I knew how it ended. I just hoped I was wrong."
+        ],
+        "text": [
+          "Antrenorul de Arenă Sorin: Știam cum se termină. Doar speram să mă înșel."
+        ]
+      }
+    },
+    "carpathia_gym_trainer_ileana": {
+      "name": {
+        "en": [
+          "Ileana"
+        ],
+        "text": [
+          "Ileana"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Ileana: Octavian taught me to read the faces. Yours says you're nervous!"
+        ],
+        "text": [
+          "Antrenoarea de Arenă Ileana: Octavian m-a învățat să citesc chipurile. Al tău zice că ești emoționat!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Ileana: I read that wrong. Go on, he's at the far end, by the window."
+        ],
+        "text": [
+          "Antrenoarea de Arenă Ileana: Am citit greșit. Hai, mergi, e în capăt, lângă fereastră."
+        ]
+      }
+    },
+    "gym_guide": {
+      "name": {
+        "en": [
+          "Gym Guide"
+        ],
+        "text": [
+          "Ghidul Arenei"
+        ]
+      }
+    },
+    "chipescu": {
+      "name": {
+        "en": [
+          "Octavian"
+        ],
+        "text": [
+          "Octavian"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

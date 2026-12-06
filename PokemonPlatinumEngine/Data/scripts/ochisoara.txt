@@ -29,3 +29,58 @@ script Barzlet
   cry own
   text "Barzlet stands on one leg beside the lab and clatters its beak at the town."
   end
+
+
+# (plan 46 · CP20) The chapters' I-1: once the first badge is won, under the clock tower's square, a Stiller with a gold sunburst on his coat
+# coat buying up every clock in the market at double the price, with Team Zenith's brochure for a day without end. The
+# rival takes on the first; the player battles the second; and a tall woman with a horn on her back asks who sold them
+# the hands. She gives her name and nothing else, and the start of her tale. VAR_CARPATHIA_MARKET counts it: 0 not yet,
+# 1 seen. Her name as the Champion is CP26's
+script ClocksBought
+  if badges >= 1 goto Begin
+  end
+label Begin
+  scene "The clocks bought at the market"
+  setflag FLAG_CARPATHIA_MARKET_SCENE
+  text "A crowd has gathered in the square. Two men with a gold sunburst on their coats are carrying the market's clocks to a cart."
+  faceto player stiller_market
+  speaker "Stiller"
+  say "Every clock in the market, at twice the price! Cuckoo clocks, mantel clocks, pocket watches. We'll take them all."
+  say "Have a brochure, young one. Team Zenith brings you a Day Without End. Where we're going, nobody will need the time."
+  faceto player rival_market
+  speaker "{rival}"
+  say "{player}! That's my grandfather's clock on their cart! He's had it fixed four times and it still runs slow!"
+  say "You there, put it back! I'll battle you for it. {player}, the other one's yours!"
+  text "{rival} squares off with the first Stiller by the well."
+  faceto player stiller_market_2
+  speaker "Stiller"
+  say "A child who still counts the hours. How quaint. Come, let's see how long your Pokémon keep running."
+  battle stiller_market_2 as "carpathia_stiller_market"
+  speaker "Stiller"
+  say "Stopped, like a watch with no hands. No matter. A day without end doesn't need to win every battle."
+  faceto player ruxandra_market
+  speaker ruxandra "Woman"
+  say "Who sold you the hands?"
+  speaker "Stiller"
+  say "...Nobody sold us anything. Come, the cart's full. We're done here."
+  hide stiller_market
+  hide stiller_market_2
+  text "The Stillers hurried off down the street, leaving the cart and the clocks standing in the square."
+  speaker "{rival}"
+  say "They ran! And they left Grandfather's clock. Hey, thank you, whoever you are. You scared them off with one question."
+  faceto player ruxandra_market
+  speaker "Ruxandra"
+  say "Ruxandra. Just Ruxandra. Those sunbursts will be back, and the clocks are only the beginning of what they'll buy."
+  say "The night has three brothers. The last of them always comes. My family's name is his."
+  say "If you want the rest of it, find me at the stone faces above Chipeana, east through the mountains on Route 9."
+  hide ruxandra_market
+  text "Ruxandra walked away east, a wooden horn on her back. She never once looked round."
+  speaker "{rival}"
+  say "Three brothers? The night? I've heard every tale in the village and never that one. I'm going to find out. See you!"
+  hide rival_market
+  clearflag FLAG_CARPATHIA_MARKET_SCENE
+  setflag FLAG_CARPATHIA_RUXANDRA_AT_FACES
+  setvar VAR_CARPATHIA_MARKET 1
+  objective carpathiaSecondBadge
+  endscene
+  end

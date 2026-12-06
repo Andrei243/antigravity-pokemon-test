@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1846 | 1783 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14675 | 14079 | 596 | 18 | 36 |
+| People of the hand-made maps (`map:`) | 1852 | 1789 | 63 | 1 | 0 |
+| Scripts (`script:`) | 14705 | 14109 | 596 | 18 | 36 |
 | People of the world (`world:`) | 8110 | 8071 | 39 | 4 | 0 |
-| **All** | 24963 | 24262 | 701 | 23 | 36 |
+| **All** | 24999 | 24298 | 701 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -26,12 +26,12 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a sign | 1810 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 333 |
-| the game's own voice (text) | 2501 |
+| the game's own voice (text) | 2509 |
 
 ## The cast
 
-- Named characters: 1058 voices (437 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
-- Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 616 voices.
+- Named characters: 1060 voices (437 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
 - Archetypes in use: 248, with 749 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 444.
 
@@ -42,8 +42,8 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | Voice | Lines | Shown only |
 |---|---|---|
 | `look:gentleman (any)` | 1223 | 54 |
-| `rival` | 632 | 21 |
-| `look:clerk (any)` | 626 | 17 |
+| `rival` | 636 | 21 |
+| `look:clerk (any)` | 627 | 17 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 576 | 10 |
 | `look:lass (any)` | 555 | 22 |
@@ -53,7 +53,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:attendant (any)` | 352 | 15 |
 | `look:scientist (any)` | 330 | 13 |
 | `look:nurse (any)` | 297 | 2 |
-| `look:gym_guide (any)` | 282 | 1 |
+| `look:gym_guide (any)` | 284 | 1 |
 | `looker` | 248 | 1 |
 | `class:ace_trainer (any)` | 210 | 0 |
 | `class:hiker (any)` | 202 | 0 |
@@ -128,6 +128,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `school_kid` | 54 | 0 |
 | `bill` | 53 | 0 |
 | `owner` | 53 | 5 |
+| `class:gym_trainer (any)` | 52 | 0 |
 | `class:gentleman (any)` | 50 | 0 |
 | `class:young_couple (any)` | 50 | 0 |
 | `drayden` | 50 | 0 |
@@ -136,7 +137,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:lockwork_agent_m (any)` | 49 | 0 |
 | `volkner` | 49 | 1 |
 | `wallace` | 49 | 2 |
-| `class:gym_trainer (any)` | 48 | 0 |
 | `scott` | 48 | 0 |
 | `look:pokefan_m (any)` | 47 | 0 |
 | `maid` | 47 | 4 |

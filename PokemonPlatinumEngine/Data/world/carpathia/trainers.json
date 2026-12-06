@@ -983,5 +983,447 @@
         "personality": 874508384
       }
     ]
+  },
+  {
+    "id": "carpathia_chipescu_b0",
+    "name": "Octavian",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1200,
+    "party": [
+      {
+        "species": "Filuta",
+        "level": 13,
+        "ivScale": 12,
+        "personality": 2717842441
+      },
+      {
+        "species": "Babut",
+        "level": 15,
+        "ivScale": 12,
+        "personality": 1914952240
+      }
+    ]
+  },
+  {
+    "id": "carpathia_chipescu_b1",
+    "name": "Octavian",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1760,
+    "party": [
+      {
+        "species": "Filuta",
+        "level": 20,
+        "ivScale": 15,
+        "personality": 4154373811
+      },
+      {
+        "species": "Covoras",
+        "level": 21,
+        "ivScale": 15,
+        "personality": 2335130726
+      },
+      {
+        "species": "Babut",
+        "level": 22,
+        "ivScale": 15,
+        "personality": 2337147597
+      }
+    ]
+  },
+  {
+    "id": "carpathia_chipescu_b2",
+    "name": "Octavian",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 2320,
+    "party": [
+      {
+        "species": "Filuta",
+        "level": 27,
+        "ivScale": 18,
+        "personality": 2418134166
+      },
+      {
+        "species": "Covoras",
+        "level": 28,
+        "ivScale": 18,
+        "personality": 246496745
+      },
+      {
+        "species": "Ceasulet",
+        "level": 28,
+        "ivScale": 18,
+        "personality": 622203568
+      },
+      {
+        "species": "Babelith",
+        "level": 29,
+        "ivScale": 18,
+        "personality": 1999961204
+      }
+    ]
+  },
+  {
+    "id": "carpathia_chipescu_b3",
+    "name": "Octavian",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 2800,
+    "party": [
+      {
+        "species": "Filuta",
+        "level": 33,
+        "ivScale": 21,
+        "personality": 1836516713
+      },
+      {
+        "species": "Covoras",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 1507706800
+      },
+      {
+        "species": "Ceasulet",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 1065727708
+      },
+      {
+        "species": "Cerbel",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 975236014
+      },
+      {
+        "species": "Babelith",
+        "level": 35,
+        "ivScale": 21,
+        "personality": 4119113576
+      }
+    ]
+  },
+  {
+    "id": "carpathia_chipescu_b4",
+    "name": "Octavian",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3280,
+    "party": [
+      {
+        "species": "Carturel",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 3830124955
+      },
+      {
+        "species": "Covoron",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 1824813176
+      },
+      {
+        "species": "Orologiu",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 1100482561
+      },
+      {
+        "species": "Cerbanor",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 1319035971
+      },
+      {
+        "species": "Babelith",
+        "level": 41,
+        "ivScale": 24,
+        "personality": 3419827879
+      }
+    ]
+  },
+  {
+    "id": "carpathia_chipescu_b5",
+    "name": "Octavian",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3760,
+    "party": [
+      {
+        "species": "Carturel",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 2941438452
+      },
+      {
+        "species": "Covoron",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 312204735
+      },
+      {
+        "species": "Orologiu",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 3360890744
+      },
+      {
+        "species": "Cerbanor",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 875840358
+      },
+      {
+        "species": "Babelossus",
+        "level": 47,
+        "ivScale": 27,
+        "personality": 599512095
+      }
+    ]
+  },
+  {
+    "id": "carpathia_chipescu_b6",
+    "name": "Octavian",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 4160,
+    "party": [
+      {
+        "species": "Carturel",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 3259349147
+      },
+      {
+        "species": "Covoron",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 3831419793
+      },
+      {
+        "species": "Orologiu",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 1935111670
+      },
+      {
+        "species": "Cerbanor",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 2728140377
+      },
+      {
+        "species": "Coloanfinit",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 1786818602
+      },
+      {
+        "species": "Babelossus",
+        "level": 52,
+        "ivScale": 30,
+        "personality": 3343680929
+      }
+    ]
+  },
+  {
+    "id": "carpathia_chipescu_b7",
+    "name": "Octavian",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 4560,
+    "party": [
+      {
+        "species": "Carturel",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 4280407705
+      },
+      {
+        "species": "Covoron",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 926918168
+      },
+      {
+        "species": "Orologiu",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 1430812643
+      },
+      {
+        "species": "Cerbanor",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 3440886312
+      },
+      {
+        "species": "Coloanfinit",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 3530559617
+      },
+      {
+        "species": "Babelossus",
+        "level": 57,
+        "ivScale": 31,
+        "personality": 51891990
+      }
+    ]
+  },
+  {
+    "id": "carpathia_gym_trainer_sorin",
+    "name": "Sorin",
+    "class": "Gym Trainer",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 360,
+    "party": [
+      {
+        "species": "Filuta",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 3232161383
+      },
+      {
+        "species": "Covoras",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 1304050166
+      }
+    ]
+  },
+  {
+    "id": "carpathia_gym_trainer_ileana",
+    "name": "Ileana",
+    "class": "Gym Trainer",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 360,
+    "party": [
+      {
+        "species": "Ceasulet",
+        "level": 14,
+        "ivScale": 6,
+        "personality": 874597861
+      }
+    ]
+  },
+  {
+    "id": "carpathia_hiker_dorin",
+    "name": "Dorin",
+    "class": "Hiker",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 340,
+    "party": [
+      {
+        "species": "Caprita",
+        "level": 16,
+        "ivScale": 3,
+        "personality": 3479271866
+      },
+      {
+        "species": "Babut",
+        "level": 17,
+        "ivScale": 3,
+        "personality": 1104594871
+      }
+    ]
+  },
+  {
+    "id": "carpathia_psychic_ana",
+    "name": "Ana",
+    "class": "Psychic",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 340,
+    "party": [
+      {
+        "species": "Covoras",
+        "level": 16,
+        "ivScale": 3,
+        "personality": 4156213865
+      },
+      {
+        "species": "Filuta",
+        "level": 17,
+        "ivScale": 3,
+        "personality": 1792559181
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stiller_market",
+    "name": "Stiller",
+    "class": "Stiller",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 600,
+    "party": [
+      {
+        "species": "Harciog",
+        "level": 14,
+        "ivScale": 6,
+        "personality": 51210678
+      },
+      {
+        "species": "Liliacel",
+        "level": 15,
+        "ivScale": 6,
+        "personality": 1726117009
+      }
+    ]
   }
 ]

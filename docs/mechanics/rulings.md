@@ -14063,3 +14063,28 @@ answer an Intimidate from behind a Substitute, and an Adrenaline Orb goes off th
 asks nothing of a Pokémon behind one; no held berry asks after a Heal Block before it heals (Showdown's berries do,
 in `onTryEatItem`; Platinum's don't); and a Sitrus Berry's quarter is of a Dynamaxed holder's raised HP where
 Showdown's is of its own (`baseMaxhp / 4`).
+
+## Carpathia's plateau towns (2026-12-06, plan 46 · CP20, its first sitting)
+
+- **How the plateau is reached.** Route 9 leaves Ochișoara eastward up a valley cut through the mountains (the
+  mountains are a terrain brush at 94 m that the walk never climbs, `terrain/plateau_east.json`) into Chipeana's basin
+  at about 34 m. Platoul Chipurilor, the terrace of stone faces, stands at 64 m south of the village; its north edge is
+  a sheer wall of rock (`carve/chipeana.json`), so it is never climbed from the village, and its one way up is the ramp
+  road from the square, graded by the road's own heights. Its way down, once the glide is had, is the edge.
+- **The glide on foot** (the chapters' I-3). `FLAG_CARPATHIA_GLIDE`, set by Ruxandra's scene at the great face at two
+  badges, is turned by `OpenGrants.Of` into `MovementGrants.Glide` in Carpathia alone. A walker is now handed the swim
+  and the glide of the grants (the mount's other powers stay the rider's), and on foot the glide is as the mount's: the
+  confirm button (the mount's jump) while falling spreads the arms (`OpenStance.Gliding`), a second press lets go; the button does nothing on
+  the ground, so a walker never jumps. The confirm button is talk first and the glide's only when a walker has it.
+- **Octavian Chipescu's gym** (Psychic) is a room entered by a door, as CP19's, his team scaled to the badges held
+  (`carpathia_chipescu_b0` to `_b7`: 15, 22, 29, then 35 to 57; his ace Babuț, Babelith from the third team and
+  Babelossus from the sixth), `givebadge psychic`; his tale, the Zmeu's, at the great face after the badge. His
+  open-world trial (the riddle walk among the faces) is owed.
+- **The clocks bought at the market** (I-1) play on a trigger under Ochișoara's clock tower once one badge is held
+  (`VAR_CARPATHIA_MARKET`): two Stillers, the rival against the first (told), the player against the second, and
+  Ruxandra's one question. She gives only her first name and her three lines of the night's three brothers.
+- **The objectives** count Carpathia's badges, since the leaders are taken in any order: a first badge, the market, a
+  second, the stone faces, a third. The observatory's scene stores the first in place of `carpathiaFree`; a save that
+  already stored `carpathiaFree` keeps that line until its stored objective is overtaken (it never is: the plateau's
+  objectives' ids are lower), which is owed a step of its own.
+- **The endless noon** (II-1, four badges) is not built: a fourth gym is not there to win.

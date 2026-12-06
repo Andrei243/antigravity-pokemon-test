@@ -1,0 +1,31 @@
+{
+  // The plateau's towns (plan 46 · CP20) east of Ochișoara, over the region's base height where no grid reaches: the
+  // mountains east of terrain/north.json's control points carried on at their 94 m, Route 9's valley cut through them
+  // from Ochișoara's basin (32 m) east to Chipeana's, the village's basin at 34 m under the mountains' walls, and south
+  // of it Platoul Chipurilor, the terrace of the stone faces at 64 m, whose north edge stands sheer over the village
+  // (carve/chipeana.json makes it a wall of rock to glide off) and whose way up is the ramp of roads.json. Every wall
+  // is too steep to climb (over 40°, plan 32's decision 14), so the province is reached by Route 9 alone. Our own land
+  "brushes": [
+    // The mountains carried on east of the control grid at its east edge's 94 m; their south and east feet fall to the
+    // plain the later sessions build (CP24's R11, CP21's high pass), too steep to climb for now
+    { "kind": "plateau", "name": "the mountains east of the grid", "polygon": [[-12, -268], [448, -268], [448, 250], [-12, 250]], "height": 94, "falloff": 8 },
+    // Route 9's valley, a floor a metre over Ochișoara's basin, from the basin east through the mountains to Chipeana
+    { "kind": "plateau", "name": "Route 9's valley", "polygon": [[-228, -170], [72, -170], [72, -132], [-228, -132]], "height": 33, "falloff": 14 },
+    // Chipeana's basin under the mountains' walls
+    { "kind": "plateau", "name": "Chipeana's basin", "polygon": [[60, -160], [360, -160], [360, 96], [60, 96]], "height": 34, "falloff": 16 },
+    // Platoul Chipurilor, the terrace of the stone faces, thirty metres over the village
+    { "kind": "plateau", "name": "Platoul Chipurilor", "polygon": [[150, 104], [360, 104], [360, 222], [150, 222]], "height": 64, "falloff": 10 }
+  ],
+  "paint": [
+    // Chipeana's square before the gym and its lanes, packed earth
+    { "cover": "Path", "at": [210, -40], "radius": 18 },
+    // The long grass of Route 9's valley floor and of the meadow east of the village, where wild Pokémon live
+    { "cover": "GrassDeep", "polygon": [[-150, -164], [-40, -164], [-40, -140], [-150, -140]], "maxY": 36 },
+    { "cover": "GrassDeep", "polygon": [[-10, -164], [50, -164], [50, -140], [-10, -140]], "maxY": 36 },
+    { "cover": "GrassDeep", "polygon": [[270, -120], [340, -120], [340, -40], [270, -40]], "maxY": 37 },
+    // The terrace's thin turf among the stones, and its long grass in the south where the shepherds don't graze
+    // (the first paint that holds a vertex wins, so the long grass goes before the turf round it)
+    { "cover": "GrassDeep", "polygon": [[170, 180], [340, 180], [340, 216], [170, 216]], "minY": 60, "maxY": 70 },
+    { "cover": "Highland", "polygon": [[150, 104], [360, 104], [360, 222], [150, 222]], "minY": 60, "maxY": 70 }
+  ]
+}
