@@ -103,9 +103,9 @@ Written on 2026-11-07 from every open plan's status list and its "Needs and give
 
 **Beside every wave** (not counted in its six): **the shots pass** (Sonnet high, GPU): the previous wave's owed shots taken in a worktree of the merged tree, looked at, and their faults fixed or listed (16 · T11's owed `diff` of `all` is folded into the first pass that has time); and **17 · N6** (Sonnet): Romanian for every line the previous wave wrote, then `TextTool report` and the voice catalogue's `--add-missing`.
 
-### Running now (started 2026-11-29)
+### Merged 2026-12-06 (wave 123)
 
-46 · CP18, Carpathia's file and the first town (lane 7 and lane 1, H); 23 · Z20, Hisui's forms and the story's end (lanes 1 and 2, H); and 17 · N6 with this paperwork pass (docs and Romanian). Merge in "How a wave runs"'s order, then the full suite once.
+46 · CP20's first sitting (Carpathia's plateau towns; not ticked: II-1 needs a fourth gym, and the mountains and stone faces want reshaping), 23 · Z22's first part (Rogue Mega battles and 4 of the 20 Wild Zones; not ticked) and 47 · WD7a (the clothing floors of Veilstone, Celadon, Goldenrod and Lilycove; 45 floor rows wait for WD4). Owed to a shots pass: WD7a's, listed in plan 47. Owed to 17 · N6: this wave's lines. 46 · CP18 to CP19 and 23 · Z20 to Z21's first part were merged before it; the tables below are older than they are.
 
 The tables of 2026-11-22 that stood here are built and came out on 2026-11-29: 34 · PD7 to PD9, 46 · CP6, CP8, CP13, CP14, CP16 and CP17 with CP12a to CP12c, 38 · EX9, 43 · LF2, LF8, LF9 and LF10, 42 · PS9 and PS10, 44 · SD10, 13 · V21, 23 · Z18 (but its second camp) and Z19, 30 · FM11 and the crossing's scene, and 33's owed Route 10, Rotom Bike and Wild Area (wave 119). 03 · D12's close-out was looked at and its line stays unticked (below, "Loose pieces").
 

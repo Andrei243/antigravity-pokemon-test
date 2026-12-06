@@ -46,6 +46,7 @@ None of these makes a fix wrong; each is a gap or a rough edge the reviewer name
 
 ## 5. Not verified
 
+- *Settled 2026-12-06: the whole suite passed on commit 986e18be8, the second pass included (29,018 tests, none failed).*
 - **The whole test suite has not been run since the tree of the report's section 3.** That run was 28,973 of 28,974
   (the one failure a network test that timed out beside other work and passes by itself). The open world's
   graphics, the ten reworked models and the second pass over the leads were each held only by the tests of the
