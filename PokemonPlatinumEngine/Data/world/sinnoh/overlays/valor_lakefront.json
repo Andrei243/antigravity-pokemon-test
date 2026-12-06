@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "valor_lakefront.lake_tee", "name": "Parcel", "npcType": "ItemBall", "x": 721, "y": 770, "facing": "Down", "script": "WardrobeFindLakeTee", "hiddenBy": "FLAG_WD_FOUND_LAKE_TEE" }
+  ],
   "area": "valor_lakefront",
   "bgmTrack": "sinnoh/valor",
   "trees": "Round",

@@ -58,6 +58,7 @@
       ]
     },
     "fat_man": {
+      "script": "WardrobeGiftSluggerTee",
       "name": "Man",
       "dialog": [
         "I'm resting my feet. These roads are longer than they look on the map.",

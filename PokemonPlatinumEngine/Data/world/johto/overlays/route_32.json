@@ -6,7 +6,8 @@
   "area": "route_32",
   // A gathering spot of plan 39 · CR2, shown once the crafting kit is in the bag
   "npcs": [
-    {"id": "route_32.gather", "name": "Shells", "npcType": "GatherShore", "x": 454, "y": 366, "facing": "Down", "shownBy": "FLAG_GOT_CRAFTING_KIT"}
+    {"id": "route_32.gather", "name": "Shells", "npcType": "GatherShore", "x": 454, "y": 366, "facing": "Down", "shownBy": "FLAG_GOT_CRAFTING_KIT"},
+    { "id": "route_32.violet_beret", "name": "Parcel", "npcType": "ItemBall", "x": 469, "y": 291, "facing": "Down", "script": "WardrobeFindVioletBeret", "hiddenBy": "FLAG_WD_FOUND_VIOLET_BERET" }
   ],
   "ours": { "surf": [ ["Mirelord", 106, 110] ], "superRod": [ ["Fugumace", 106, 110] ] },
   "bgmTrack": "johto/route30",

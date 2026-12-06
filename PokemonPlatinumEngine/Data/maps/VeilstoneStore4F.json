@@ -227,7 +227,7 @@
     {
       "sourceX": 12,
       "sourceY": 8,
-      "targetMap": "VeilstoneStore5F",
+      "targetMap": "VeilstoneStoreWear",
       "targetX": 6,
       "targetY": 8,
       "targetFacing": "Left"
@@ -245,7 +245,7 @@
     {
       "x": 13,
       "y": 2,
-      "text": "B1F: Food and Produce. 1F: Trainers' Zone. 2F: Battle Collection. 3F: TM Corner. 4F: Poké Dolls and Goods. 5F: Rooftop Plaza."
+      "text": "B1F: Food and Produce. 1F: Trainers' Zone. 2F: Battle Collection. 3F: TM Corner. 4F: Poké Dolls and Goods. 5F: Sinnoh Wear. Roof: Plaza."
     }
   ],
   "npcs": [

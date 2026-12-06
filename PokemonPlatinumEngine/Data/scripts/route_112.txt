@@ -17,3 +17,10 @@ script MagmaGrunts
   face route112_grunt_1 down
   face route112_grunt_2 down
   end
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindCinderTrousers
+  setflag FLAG_WD_FOUND_CINDER_TROUSERS
+  wardrobe find "cinder_trousers"
+  end

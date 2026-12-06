@@ -126,6 +126,117 @@ stores, the drawn stores and the mall, the open regions), grows **WD4** to two s
 each with a default. **Waiting on the user**: the list, the counts and the eleven questions; nothing of WD7 is built
 before the answer.
 
+## WD7a as built: the grid stores (2026-12-06)
+
+- **Four floors**: `VeilstoneStoreWear` (between the fourth floor and the roof, by stairs and lift),
+  `CeladonCity_DepartmentStore_6F`, `Goldenrod_DeptStore_7F` and `LilycoveCity_DepartmentStore_6F` (by their lifts).
+  Each: a clerk (`wardrobe "veilstone"`, `"celadon"`, `"goldenrod"`, `"lilycove"`), a dyer, two shoppers, a directory
+  sign. Floor names are the proposal's placeholders.
+- **81 floor rows** of today's shapes (Veilstone 20, Celadon 20, Goldenrod 19, Lilycove 22). **Owed to WD4, 45 rows**:
+  Veilstone 16 (3 hoodies with hoods, 3 parkas, 3 tall boots, 3 shoulder bags; 2 buttoned contest coats and 2 vests),
+  Celadon 10 (8 of decision 5's shapes, the waist bag among them, and 2 jackets), Goldenrod 11 (6 of decision 5's; 3
+  robes and 2 vests), Lilycove 8 (6 of decision 5's, the long skirt among them; 2 vests).
+- **60 scattered garments** (`found` in `clothes.json`), 30 given and 30 found, 15 a region: **the placements below
+  wait for the user's confirmation**.
+- **New in the language**: `wardrobe give "<id>"` and `wardrobe find "<id>"`; a field ball may hold a script in place
+  of an item. No save field and no version.
+- **The home wardrobe is sorted** (the proposal's question 8, which its table puts in WD7a): headings by region and
+  "FOUND", the shoulder buttons between them.
+- **The sort**: the answers sheet calls it WD8; the proposal's table and question 8 put it in WD7a, where it is built.
+- **Owed**: Romanian names and descriptions (17 · N6) and the new lines' Romanian; the signs' and lifts' Romanian is
+  stale; the voices of the new lines (Kanto's are listed in `VoiceKantoTests.OwedTakes`) and of the lifts' changed
+  lines; Celadon's woman who gives the Dance Skirt still says afterwards that the store has five floors.
+- **Shots owed** (no GPU in this session):
+  - `interiors <dir> store`: `VeilstoneStoreWear`, `CeladonCity_DepartmentStore_6F`, `Goldenrod_DeptStore_7F`,
+    `LilycoveCity_DepartmentStore_6F` (added to the mode's store list), and the Veilstone floors re-signed.
+  - `interiors <dir> workd`: `in_w26_lift_floors` (the new question), `in_w28_lift_arrived`.
+  - `boutique`: the home wardrobe's shots, now with headings where more than the free garments are owned.
+  - New, with no mode yet: each floor's counter open on the wardrobe screen; the home wardrobe with clothes of several
+    regions; turntables of the new hat kinds on both players (Beanie, Visor, Headband, Bandana, WideHat, Fedora,
+    Cowboy, Bow), chibi and grown; a ball of a scattered garment in the field (deep snow on Route 217 above all).
+
+### The placements, for the user to confirm
+
+**Sinnoh**
+
+| Garment | Where |
+|---|---|
+| Meadow Bow | given by Lass (`lass_west`) at 170, 645 of `floaroma_town` |
+| Old Fedora | given by Man (`pokemon_breeder_m_1`) at 491, 694 of `hearthome_city` |
+| Miner's Beanie | given by Guitarist (`guitarist`) at 279, 749 of `oreburgh_city` |
+| Leaf Headband | given by Trainer (`ace_trainer_f`) at 308, 552 of `eterna_city` |
+| Honey Tee | given by Rancher (`rancher_1`) at 569, 659 of `solaceon_town` |
+| Mud-Proof Shorts | given by Collector (`collector_1`) at 613, 836 of `pastoria_city` |
+| Solar Sneakers | given by Pokémon Breeder (`pokemon_breeder_f`) at 848, 785 of `sunyshore_city` |
+| Explorer's Backpack | given by Trainer (`ace_trainer_f`) at 454, 516 of `celestic_town` |
+| Canal Shirt | a ball at 59, 732 of `canalave_city`, on paving |
+| Antique Shirt | a ball at 77, 74 of `eterna_forest`, on grass |
+| Snow Skirt | a ball at 304, 309 of `route_217`, on deep snow |
+| Iron Trousers | a ball at 179, 588 of `fuego_ironworks_outside`, on path |
+| Pedal Sneakers | a ball at 302, 700 of `route_206`, on path |
+| Lake Tee | a ball at 721, 770 of `valor_lakefront`, on grass |
+| Berry Backpack | a ball at 435, 724 of `route_208`, on grass |
+
+**Kanto**
+
+| Garment | Where |
+|---|---|
+| Bug Catcher's Hat | given by Boy (`bug_catcher`) at 81, 87 of `pewter_city` |
+| Fisher's Cap | given by Sailor (`sailor`) at 295, 230 of `vermilion_city` |
+| Warden's Shirt | given by Old Man (`old_man_1`) at 228, 320 of `fuchsia_city` |
+| Slugger Tee | given by Man (`fat_man`) at 56, 206 of `viridian_city` |
+| Dance Skirt | given by Woman (`woman_2`) at 198, 142 of `celadon_city` |
+| Ember Runners | given by Old Man (`old_man_1`) at 71, 391 of `cinnabar_island` |
+| Focus Headband | given by Man (`balding_man`) at 273, 63 of `cerulean_city` |
+| Ranch Hat | a ball at 307, 323 of `route_15`, on path |
+| Dusk Shirt | a ball at 398, 77 of `route_10`, on grass |
+| Seafoam Tee | a ball at 215, 341 of `route_19`, on sand |
+| Trail Shorts | a ball at 8, 31 of `viridian_forest`, on path |
+| Moonlit Trousers | a ball at 258, 61 of `route_4`, on path |
+| Downhill Sneakers | a ball at 144, 314 of `route_18`, on grass |
+| Safari Backpack | a ball at 368, 276 of `route_13`, on flower grass |
+| Intern Backpack | a ball at 334, 137 of `route_8`, on path |
+
+**Johto**
+
+| Garment | Where |
+|---|---|
+| Sprout Headband | given by Old Woman (`t22_gsoldwoman1`) at 479, 263 of `violet` |
+| Apricorn Shirt | given by Woman (`t23_gswoman1`) at 411, 468 of `azalea` |
+| Dancer's Bow | given by Boy (`t27_gsboy1`) at 381, 162 of `ecruteak` |
+| Beacon Stripes | given by Sailor (`t26_seaman_2`) at 304, 266 of `olivine` |
+| Whirl Tee | given by Girl (`t24_gsgirl1`) at 173, 371 of `cianwood` |
+| Training Trousers | given by Man (`t30_gsfighter`) at 675, 181 of `blackthorn` |
+| Frost Runners | given by Woman (`t30_gswoman3_2`) at 696, 157 of `blackthorn` |
+| Harbour Backpack | given by Sailor (`t26_seaman_2_2`) at 276, 261 of `olivine` |
+| Contest Straw Hat | a ball at 375, 292 of `route_35`, on path |
+| Violet Beret | a ball at 469, 291 of `route_32`, on grass |
+| Ilex Shirt | a ball at 21, 37 of `ilex_forest`, on cave floor |
+| Mahogany Shorts | a ball at 529, 97 of `route_43`, on grass |
+| Azalea Skirt | a ball at 467, 469 of `route_33`, on grass |
+| Tuning Sneakers | a ball at 389, 216 of `route_37`, on path |
+| Herbalist's Backpack | a ball at 553, 285 of `route_31`, on grass |
+
+**Hoenn**
+
+| Garment | Where |
+|---|---|
+| Stage Bow | given by Old Woman (`expert_f`) at 514, 107 of `lilycove_city` |
+| Soot-Proof Beanie | given by Gentleman (`gentleman`) at 91, 15 of `fallarbor_town` |
+| Seaside Tee | given by Man (`slateport_fat_man`) at 221, 271 of `slateport_city` |
+| Pedal Tee | given by Boy (`rich_boy`) at 224, 150 of `mauville_city` |
+| Canopy Shirt | given by Old Man (`old_man`) at 328, 10 of `fortree_city` |
+| Diver Shorts | given by Old Man (`expert_m`) at 690, 134 of `mossdeep_city` |
+| Tide Runners | given by Fisherman (`fisherman`) at 491, 274 of `pacifidlog_town` |
+| Dust Rider Hat | a ball at 234, 24 of `route_111`, on rock |
+| Angler's Sun Hat | a ball at 93, 253 of `route_102`, on grass |
+| Encore Shirt | a ball at 142, 151 of `route_117`, on grass |
+| Cinder Trousers | a ball at 163, 73 of `route_112`, on grass |
+| Canopy Skirt | a ball at 42, 13 of `petalburg_woods`, on grass |
+| Rush Sneakers | a ball at 215, 162 of `route_110`, on grass |
+| Puzzling Backpack | a ball at 23, 227 of `route_104`, on path |
+| Outback Backpack | a ball at 291, 42 of `route_119`, on grass |
+
 ## Status
 
 - [~] Decisions 3 and 4 answered 2026-12-01 at their defaults (the plain look unchanged until WD3's gate; the chibi player first). Decisions 1 and 2 answered and the face decided (2026-11-13: route b, everyone, a modelled face); 5 answered 2026-11-22 (all six new garments, no new slots, a lot more clothing); 3 and 4 open
@@ -135,6 +246,6 @@ before the answer.
 - [ ] WD4 · New shapes
 - [ ] WD5 · The grown player
 - [ ] WD6 · Optional
-- [ ] WD7 · The clothing floors (**answered 2026-12-01**: the eleven questions at their defaults, and about 15 more garments to every region scattered in its land as gifts and finds, [ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md); proposal written 2026-11-22, [WD-clothing-floors.md](decisions/WD-clothing-floors.md); **waiting on the user** for the list, the counts and its eleven questions)
+- [~] WD7 · The clothing floors: **WD7a built** (the grid stores, 2026-12-06; its 60 placements wait for the user), WD7b and WD7c open (**answered 2026-12-01**: the eleven questions at their defaults, and about 15 more garments to every region scattered in its land as gifts and finds, [ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md); proposal written 2026-11-22, [WD-clothing-floors.md](decisions/WD-clothing-floors.md); its questions answered)
 
 Built before the plan, as drafts (2026-11-12, uncommitted when this was written): `tools/BlenderAnim/blender/sculptkit.py` (a model built a piece at a time, zones, `cut`, decals on another piece), `sculpts/hero.py` (the 18 pieces and the file's format in its header) and `sculpts/hero_outfits.py` (the board).

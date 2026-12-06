@@ -7,3 +7,16 @@
 script OnEnter
   call HoennMirageIsland
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftTideRunners
+  if flag FLAG_WD_GIFT_TIDE_RUNNERS goto OwnTideRunners
+  say "Fished these up, would you believe? Dried them out and they're as good as new."
+  wardrobe give "tide_runners"
+  setflag FLAG_WD_GIFT_TIDE_RUNNERS
+  say "Don't ask me what else I've caught."
+  end
+label OwnTideRunners
+  sayown
+  end

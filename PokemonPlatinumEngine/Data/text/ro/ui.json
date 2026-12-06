@@ -2854,7 +2854,12 @@
     "answer": { "buy": "CUMPĂR", "no": "NU" },
     "wardrobe": "GARDEROBĂ",
     "boutique": "BUTIC",
-    "bought": "Ai cumpărat {garment} și te-ai îmbrăcat cu el!"
+    "bought": "Ai cumpărat {garment} și te-ai îmbrăcat cu el!",
+    "receivedOne": "{player} a primit {garment}!",
+    "foundOne": "{player} a găsit {garment}!",
+    "hint": { "region": "Regiune" },
+    "keptAtHome": "Poate fi purtat din dulapul de acasă.",
+    "group": { "sinnoh": "SINNOH", "kanto": "KANTO", "johto": "JOHTO", "hoenn": "HOENN", "kalos": "KALOS", "alola": "ALOLA", "found": "GĂSITE" }
   },
   "hatching": {
     "eggWatch": "PAZA OULUI",

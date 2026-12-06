@@ -38,6 +38,7 @@
       ]
     },
     "lass_west": {
+      "script": "WardrobeGiftMeadowBow",
       "name": "Lass",
       "dialog": [
         "With flowers on every side I can't stay in a bad mood, however hard I try."

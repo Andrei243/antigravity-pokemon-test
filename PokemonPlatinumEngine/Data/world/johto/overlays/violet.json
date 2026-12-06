@@ -30,6 +30,7 @@
       "dialog": [ "The Gym's Leader is out today, so the door's shut. He'll be back once the tower's monks are done with him." ]
     },
     "t22_gsoldwoman1": {
+      "script": "WardrobeGiftSproutHeadband",
       "name": "Old Woman",
       "dialog": [
         "Sprout Tower has stood in its pond for longer than anyone can remember.",

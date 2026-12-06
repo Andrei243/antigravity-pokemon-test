@@ -198,6 +198,11 @@ public sealed class VoiceKantoTests : IDisposable
         "script:two_island_joyful_game_corner.InfoMan#12.",
         "script:two_island_joyful_game_corner.InfoMan#13.",
         "script:two_island_joyful_game_corner.InfoMan#14.",
+        // Plan 47 · WD7a: Celadon's clothing floor (its clerk, dyer and shoppers) and the six people of Kanto who give a garment
+        "script:CeladonCity_DepartmentStore_6F.", "map:CeladonCity_DepartmentStore_6F.",
+        "script:celadon_city.WardrobeGift", "script:cerulean_city.WardrobeGift", "script:cinnabar_island.WardrobeGift",
+        "script:fuchsia_city.WardrobeGift", "script:pewter_city.WardrobeGift", "script:vermilion_city.WardrobeGift",
+        "script:viridian_city.WardrobeGift",
     };
 
     [Fact]

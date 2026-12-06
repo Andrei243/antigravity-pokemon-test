@@ -35,3 +35,16 @@ script Kecleon
   setflag own
   setflag FLAG_KECLEON_FLED_FORTREE
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftCanopyShirt
+  if flag FLAG_WD_GIFT_CANOPY_SHIRT goto OwnCanopyShirt
+  say "My wife sewed this for me when we built our house up here. It no longer buttons."
+  wardrobe give "canopy_shirt"
+  setflag FLAG_WD_GIFT_CANOPY_SHIRT
+  say "Green suits the treetops, and it suits you."
+  end
+label OwnCanopyShirt
+  sayown
+  end

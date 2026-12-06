@@ -74,6 +74,7 @@
     "bug_catcher_2": { "name": "Bug Catcher", "script": "BugCatcherBike" },
     "pokemon_breeder_f_1": { "name": "Woman", "script": "WomanBuilding" },
     "ace_trainer_f": {
+      "script": "WardrobeGiftEternaHeadband",
       "name": "Trainer",
       "dialog": [
         "Eterna's meant to be ancient, you know.",

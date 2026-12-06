@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "route_4.moonstone_trousers", "name": "Parcel", "npcType": "ItemBall", "x": 258, "y": 61, "facing": "Down", "script": "WardrobeFindMoonstoneTrousers", "hiddenBy": "FLAG_WD_FOUND_MOONSTONE_TROUSERS" }
+  ],
   // Route 4 (plan 19 · K4): from Route 3 past the Pokémon Center to Mt. Moon's mouth, and on the far side of the
   // mountain the ledges down to Cerulean City. Its two Black Belts teach Mega Punch and Mega Kick, once each
   // (route_4.txt, plan 19 · K5)

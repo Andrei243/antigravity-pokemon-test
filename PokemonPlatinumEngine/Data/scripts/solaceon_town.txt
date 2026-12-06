@@ -56,3 +56,16 @@ label TooFew
 label Gave
   say "You have a history of your own, and so does every Pokémon." "Where the two cross, a new story begins."
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftHoneyTee
+  if flag FLAG_WD_GIFT_HONEY_TEE goto OwnHoneyTee
+  say "We had more shirts printed than we have ranch hands. Have one!"
+  wardrobe give "honey_tee"
+  setflag FLAG_WD_GIFT_HONEY_TEE
+  say "Mind the bees if you wear it near a honey tree."
+  end
+label OwnHoneyTee
+  sayown
+  end

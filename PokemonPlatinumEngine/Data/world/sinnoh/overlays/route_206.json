@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "route_206.cycling_sneakers", "name": "Parcel", "npcType": "ItemBall", "x": 302, "y": 700, "facing": "Down", "script": "WardrobeFindCyclingSneakers", "hiddenBy": "FLAG_WD_FOUND_CYCLING_SNEAKERS" }
+  ],
   "area": "route_206",
   "bgmTrack": "sinnoh/route206",
   "trees": "Pine",

@@ -2979,6 +2979,18 @@ way 1, from answer 1
   Stall keeper> That's the avenue's best! Your team is fed and raring to go.
   ? What will it be? = Spiced Flatbread, 1,500
   = VAR_TEMP_1 0 -> 1
+=== CeladonCity_DepartmentStore_6F.Clerk
+from Clerk at 3,5 of CeladonCity_DepartmentStore_6F
+way -
+  Clerk> Welcome to Kanto Classics! Caps, visors and tees in the colours of our towns.
+  Clerk> Thank you, and enjoy your day in Celadon!
+  * open Wardrobe celadon
+=== CeladonCity_DepartmentStore_6F.Dyer
+from Dyer at 11,5 of CeladonCity_DepartmentStore_6F
+way -
+  Dyer> A garment, a berry and a little money. I'll dye it any colour you please.
+  Dyer> Give it a little while to dry, and the colour will stay.
+  * open Wardrobe dye:celadon
 === CelesticPokemonCenter.Pokefan
 from Pokéfan at 3,8 of CelesticPokemonCenter
 way -
@@ -5059,6 +5071,18 @@ way 0
 way 1, from answer 1
   Receptionist> Very well. The board changes every day, so do look in again!
   ? There's also the trade board, where Trainers far and wide post the trades they'd like. Would you care to see it? = No
+=== Goldenrod_DeptStore_7F.Clerk
+from Clerk at 3,5 of Goldenrod_DeptStore_7F
+way -
+  Clerk> Welcome to Johto Wear! Old styles and new, all under one roof.
+  Clerk> Please come again soon!
+  * open Wardrobe goldenrod
+=== Goldenrod_DeptStore_7F.Dyer
+from Dyer at 11,5 of Goldenrod_DeptStore_7F
+way -
+  Dyer> Goldenrod has every colour you can think of. Which shall it be?
+  Dyer> Give it a little while to dry, and the colour will stay.
+  * open Wardrobe dye:goldenrod
 === GrandLakeRoute213EastHouse.Traveller
 from Guest at 8,5 of GrandLakeRoute213EastHouse
 way -
@@ -6857,6 +6881,18 @@ way -
 from Iono at 6,3 of Levincia_GymTest
 way -
   Iono> A challenger who isn't a student yet? The chat says enrol at the academy first! Then come back, okay?
+=== LilycoveCity_DepartmentStore_6F.Clerk
+from Clerk at 3,5 of LilycoveCity_DepartmentStore_6F
+way -
+  Clerk> Welcome to Hoenn Wear! Everything for sea and sun.
+  Clerk> Enjoy the sunshine!
+  * open Wardrobe lilycove
+=== LilycoveCity_DepartmentStore_6F.Dyer
+from Dyer at 11,5 of LilycoveCity_DepartmentStore_6F
+way -
+  Dyer> The sea gives me ideas for colours. Shall I try one on your clothes?
+  Dyer> Give it a little while to dry, and the colour will stay.
+  * open Wardrobe dye:lilycove
 === LockworkCellHoenn.Admin
 from Rafe Ottoline at 6,4 of LockworkCellHoenn
 way 0
@@ -11558,8 +11594,8 @@ way 0
   Attendant> Hello, and thank you for shopping with us today.
   Attendant> To which floor may I take you?
   Attendant> Certainly. Going up!
-  Attendant> Fifth floor: the Rooftop Plaza, for a breath of air between purchases.
-  ? To which floor may I take you? = 5F
+  Attendant> Rooftop: the Rooftop Plaza, for a breath of air between purchases.
+  ? To which floor may I take you? = ROOFTOP
   * anim elevator up 4
   * warp VeilstoneStore5F 15 3
   = VAR_MAP_LOCAL_0x00 0 -> 6
@@ -11567,45 +11603,64 @@ way 5, from answer 1
   Attendant> I look forward to serving you again.
   ? To which floor may I take you? = NEVER MIND
 way 4.0, from answer 1
-  Attendant> The ground floor, or the basement?
-  Attendant> Certainly. Going up!
-  Attendant> Ground floor: medicine and everything else an adventure calls for.
-  ? To which floor may I take you? = 1F OR B1F
-  ? The ground floor, or the basement? = 1F
-  * anim elevator up 4
-  * warp VeilstoneStore1F 15 3
-  = VAR_MAP_LOCAL_0x00 0 -> 2
-way 4.2, from answer 2
-  Attendant> I look forward to serving you again.
-  ? The ground floor, or the basement? = NEVER MIND
-way 4.1, from answer 2
-  Attendant> Certainly. Going up!
-  Attendant> Basement floor: food and produce, with a good many treats you will find nowhere else.
-  ? The ground floor, or the basement? = B1F
-  * anim elevator up 4
-  * warp VeilstoneStoreB1F 14 3
-  = VAR_MAP_LOCAL_0x00 0 -> 1
-way 3, from answer 1
+  Attendant> The second floor, the ground floor or the basement?
   Attendant> Certainly. Going up!
   Attendant> Second floor: all that a Pokémon battle could ask for.
-  ? To which floor may I take you? = 2F
+  ? To which floor may I take you? = LOWER FLOORS
+  ? The second floor, the ground floor or the basement? = 2F
   * anim elevator up 4
   * warp VeilstoneStore2F 15 3
   = VAR_MAP_LOCAL_0x00 0 -> 3
-way 2, from answer 1
+way 4.3, from answer 2
+  Attendant> I look forward to serving you again.
+  ? The second floor, the ground floor or the basement? = NEVER MIND
+way 4.2, from answer 2
+  Attendant> Certainly. Going up!
+  Attendant> Basement floor: food and produce, with a good many treats you will find nowhere else.
+  ? The second floor, the ground floor or the basement? = B1F
+  * anim elevator up 4
+  * warp VeilstoneStoreB1F 14 3
+  = VAR_MAP_LOCAL_0x00 0 -> 1
+way 4.1, from answer 2
+  Attendant> Certainly. Going up!
+  Attendant> Ground floor: medicine and everything else an adventure calls for.
+  ? The second floor, the ground floor or the basement? = 1F
+  * anim elevator up 4
+  * warp VeilstoneStore1F 15 3
+  = VAR_MAP_LOCAL_0x00 0 -> 2
+way 3, from answer 1
   Attendant> Certainly. Going up!
   Attendant> Third floor: Technical Machines, to make your Pokémon the stronger.
   ? To which floor may I take you? = 3F
   * anim elevator up 4
   * warp VeilstoneStore3F 15 3
   = VAR_MAP_LOCAL_0x00 0 -> 4
-way 1, from answer 1
+way 2, from answer 1
   Attendant> Certainly. Going up!
   Attendant> Fourth floor: furnishings to covet and Pokémon Dolls.
   ? To which floor may I take you? = 4F
   * anim elevator up 4
   * warp VeilstoneStore4F 15 3
   = VAR_MAP_LOCAL_0x00 0 -> 5
+way 1, from answer 1
+  Attendant> Certainly. Going up!
+  Attendant> Fifth floor: Sinnoh Wear, clothes from every corner of the region.
+  ? To which floor may I take you? = 5F
+  * anim elevator up 4
+  * warp VeilstoneStoreWear 15 3
+  = VAR_MAP_LOCAL_0x00 0 -> 7
+=== VeilstoneStoreWear.Clerk
+from Clerk at 3,5 of VeilstoneStoreWear
+way -
+  Clerk> Welcome to Sinnoh Wear! Snowpoint knits, Pastoria visors, colours from every corner of the region.
+  Clerk> Thank you for visiting. Dress warmly out there!
+  * open Wardrobe veilstone
+=== VeilstoneStoreWear.Dyer
+from Dyer at 18,5 of VeilstoneStoreWear
+way -
+  Dyer> Bring me a garment and a berry, and I'll give it a colour all your own.
+  Dyer> Give it a little while to dry, and the colour will stay.
+  * open Wardrobe dye:veilstone
 === VistaLighthouse.Binoculars
 from the sign at 6,3 of VistaLighthouse
 way -
@@ -13128,6 +13183,16 @@ from Slowpoke at 431,461 of Johto
 way -
   > The Slowpoke gave a long, slow yawn...
   * cry Slowpoke
+=== azalea.WardrobeGiftApricornShirt
+from Woman at 411,468 of Johto
+way -
+  Woman> I dye shirts with Apricorn skins. This one came out too good to keep in a drawer.
+  > Lucas received the Apricorn Shirt!
+  > It can be put on from the wardrobe at home.
+  Woman> Wash it by hand and the colour will stay for years.
+  * garment apricorn_shirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_APRICORN_SHIRT
 === azalea_charcoal_kiln.Apprentice
 from Apprentice at 5,5 of Azalea_CharcoalKiln
 way -
@@ -14043,6 +14108,26 @@ way -
 from Santos at 674,163 of Johto
 way -
   Santos> ...It's not Saturday. ...Come back on Saturday.
+=== blackthorn.WardrobeGiftDojoTrousers
+from Man at 675,181 of Johto
+way -
+  Man> I trained in these until I outgrew them. Train well in them.
+  > Lucas received the Training Trousers!
+  > It can be put on from the wardrobe at home.
+  Man> Loose enough to kick in. Don't kick me.
+  * garment dojo_trousers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_DOJO_TROUSERS
+=== blackthorn.WardrobeGiftFrostRunners
+from Woman at 696,157 of Johto
+way -
+  Woman> You came over the Ice Path in those shoes? Here, these grip far better.
+  > Lucas received the Frost Runners!
+  > It can be put on from the wardrobe at home.
+  Woman> Now you can't slip. Well, you can, but less.
+  * garment frost_runners
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_FROST_RUNNERS
 === blackthorn_east_house.Trade
 from Girl at 5,5 of Blackthorn_EastHouse
 way 0
@@ -14395,6 +14480,14 @@ from Prof. Rowan at 38,720 of Sinnoh
 way -
   Prof. Rowan> What is taking place at the lakes? Something is very wrong, and I mean to find out what.
   Prof. Rowan> Lake Valor lies east of Pastoria City, Lucas. Go, and be careful.
+=== canalave_city.WardrobeFindCanalaveStripes
+from Parcel at 59,732 of Sinnoh
+way -
+  > Lucas found the Canal Shirt!
+  > It can be put on from the wardrobe at home.
+  * garment canalave_stripes
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_CANALAVE_STRIPES
 === castelia_city_10.Captain
 from Captain at 11,10 of CasteliaCity_PrimePier
 way 0
@@ -14715,6 +14808,16 @@ way -
 from Jasmine at 1201,251 of Johto
 way -
   Jasmine> Oh... hello. Erika is showing me Celadon City. It's so big... much bigger than Olivine.
+=== celadon_city.WardrobeGiftDanceSkirt
+from Woman at 198,142 of Kanto
+way -
+  Woman> I took up dancing once and gave it up the same week. Would you like the skirt?
+  > Lucas received the Dance Skirt!
+  > It can be put on from the wardrobe at home.
+  Woman> Give it a twirl for me some time.
+  * garment dance_skirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_DANCE_SKIRT
 === celadon_city_condominiums_1f.TeaWoman
 from Old Woman at 2,9 of CeladonCity_Condominiums_1F
 way -
@@ -14745,37 +14848,49 @@ from the tile read at 0,2 of CeladonCity_DepartmentStore_Elevator
 from the tile read at 4,1 of CeladonCity_DepartmentStore_Elevator
 way 0
   > Which floor?
-  ? Which floor? = 5F
+  ? Which floor? = 6F
   * anim elevator up 4
-  * warp CeladonCity_DepartmentStore_5F 6 2
-  = VAR_ELEVATOR_FLOOR 0 -> 5
-  = VAR_TEMP_1 0 -> 5
+  * warp CeladonCity_DepartmentStore_6F 7 3
+  = VAR_ELEVATOR_FLOOR 0 -> 6
+  = VAR_TEMP_1 0 -> 6
 way 5, from answer 1
   ? Which floor? = Stay here
   = VAR_ELEVATOR_FLOOR 0 -> 1
-way 4, from answer 1
-  ? Which floor? = 1F
-  * warp CeladonCity_DepartmentStore_1F 6 2
-  = VAR_ELEVATOR_FLOOR 0 -> 1
-  = VAR_TEMP_1 0 -> 1
-way 3, from answer 1
-  ? Which floor? = 2F
+way 4.0, from answer 1
+  > The second floor or the ground floor?
+  ? Which floor? = LOWER FLOORS
+  ? The second floor or the ground floor? = 2F
   * anim elevator up 4
   * warp CeladonCity_DepartmentStore_2F 6 2
   = VAR_ELEVATOR_FLOOR 0 -> 2
   = VAR_TEMP_1 0 -> 2
-way 2, from answer 1
+way 4.2, from answer 2
+  ? The second floor or the ground floor? = Stay here
+  = VAR_ELEVATOR_FLOOR 0 -> 1
+  = VAR_TEMP_1 0 -> 6
+way 4.1, from answer 2
+  ? The second floor or the ground floor? = 1F
+  * warp CeladonCity_DepartmentStore_1F 6 2
+  = VAR_ELEVATOR_FLOOR 0 -> 1
+  = VAR_TEMP_1 0 -> 1
+way 3, from answer 1
   ? Which floor? = 3F
   * anim elevator up 4
   * warp CeladonCity_DepartmentStore_3F 6 2
   = VAR_ELEVATOR_FLOOR 0 -> 3
   = VAR_TEMP_1 0 -> 3
-way 1, from answer 1
+way 2, from answer 1
   ? Which floor? = 4F
   * anim elevator up 4
   * warp CeladonCity_DepartmentStore_4F 6 2
   = VAR_ELEVATOR_FLOOR 0 -> 4
   = VAR_TEMP_1 0 -> 4
+way 1, from answer 1
+  ? Which floor? = 5F
+  * anim elevator up 4
+  * warp CeladonCity_DepartmentStore_5F 6 2
+  = VAR_ELEVATOR_FLOOR 0 -> 5
+  = VAR_TEMP_1 0 -> 5
 === celadon_city_game_corner.CoinsClerk
 from Clerk at 6,2 of CeladonCity_GameCorner
 way -
@@ -15254,6 +15369,16 @@ way -
   Cynthia> By the way, did you enjoy the ruins? If they caught your interest, there's a library in Canalave City.
   Cynthia> It's full of old books, and you can read up on Sinnoh's history there. It might even help with your Pokédex.
   Cynthia> The quickest way to Canalave City is west from Jubilife City.
+=== celestic_town.WardrobeGiftExplorerBackpack
+from Trainer at 454,516 of Sinnoh
+way -
+  Trainer> I've retired from climbing ruins. My old pack deserves another adventure.
+  > Lucas received the Explorer's Backpack!
+  > It can be put on from the wardrobe at home.
+  Trainer> There's still a little sand at the bottom. Good luck sand.
+  * garment explorer_backpack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_EXPLORER_BACKPACK
 === celestic_town_cave.Cyrus
 from Cyrus at 9,3 of CelesticTownCave
 way 0.0
@@ -15536,6 +15661,16 @@ way 1, from answer 1
 from Slowbro at 296,69 of Kanto
 way -
   Slowbro> Slowbro is having a little nap...
+=== cerulean_city.WardrobeGiftPsychicHeadband
+from Man at 273,63 of Kanto
+way -
+  Man> I wore this while reading my encyclopaedia. I've finished it, so it's yours.
+  > Lucas received the Focus Headband!
+  > It can be put on from the wardrobe at home.
+  Man> Think hard in it. That is the whole trick.
+  * garment psychic_headband
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_PSYCHIC_HEADBAND
 === cerulean_city.Woman
 from Woman at 276,70 of Kanto
 way -
@@ -15854,6 +15989,16 @@ way 1, from answer 1
   + FLAG_HIDE_CIANWOOD_SUICUNE
   = VAR_UNK_4076 0 -> 1
   = VAR_UNK_4092 0 -> 1
+=== cianwood.WardrobeGiftWhirlTee
+from Girl at 173,371 of Johto
+way -
+  Girl> My mum makes these for the boat people. She says travellers count too.
+  > Lucas received the Whirl Tee!
+  > It can be put on from the wardrobe at home.
+  Girl> The bands go round like the whirlpools out there.
+  * garment whirl_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_WHIRL_TEE
 === cianwood_camerons_house.Father
 from Man at 4,4 of Cianwood_PhotoStudio
 way -
@@ -15888,6 +16033,16 @@ way -
 from the trigger at 80,385 of Kanto
 way -
   > The door is locked. There's a keyhole, but no key in sight.
+=== cinnabar_island.WardrobeGiftLavaRunners
+from Old Man at 71,391 of Kanto
+way -
+  Old Man> My grandson left these running shoes by the door. He has outgrown them.
+  > Lucas received the Ember Runners!
+  > It can be put on from the wardrobe at home.
+  Old Man> The ground is warm here. In those, you won't notice.
+  * garment lava_runners
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_LAVA_RUNNERS
 === cinnabar_island_gym.Blaine
 from Blaine at 5,4 of CinnabarIsland_Gym
 way 0
@@ -22321,6 +22476,16 @@ way -
   = VAR_UNK_4079 0 -> 4
   = VAR_UNK_410C 0 -> 4
   + seen ecruteak.The red-haired boy in Ecruteak
+=== ecruteak.WardrobeGiftDancersBow
+from Boy at 381,162 of Johto
+way -
+  Boy> A dancer dropped this bow and told me to give it to someone who walks gracefully. Close enough!
+  > Lucas received the Dancer's Bow!
+  > It can be put on from the wardrobe at home.
+  Boy> The theatre would approve, I think.
+  * garment dancers_bow
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_DANCERS_BOW
 === ecruteak_bell_tower_barrier_station.Sage
 from Sage at 15,7 of Ecruteak_BellTowerGate
 way -
@@ -22609,6 +22774,16 @@ way -
 from the tile read at 327,525 of Sinnoh
 way -
   > Eterna City's statue of an ancient Pokémon. Something was fixed to its base once. Only the marks of the screws are left.
+=== eterna_city.WardrobeGiftEternaHeadband
+from Trainer at 308,552 of Sinnoh
+way -
+  Trainer> I always carry a spare headband through the forest. You have this one.
+  > Lucas received the Leaf Headband!
+  > It can be put on from the wardrobe at home.
+  Trainer> Keep the leaves out of your eyes out there.
+  * garment eterna_headband
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_ETERNA_HEADBAND
 === eterna_city.WomanBuilding
 from Woman at 312,552 of Sinnoh
 way -
@@ -22673,6 +22848,14 @@ from the trigger at 28,86 of EternaForest
 way -
   Cheryl> Oh, you're going back out? Then I'll wait for you here.
   * partner off
+=== eterna_forest.WardrobeFindChateauShirt
+from Parcel at 77,74 of EternaForest
+way -
+  > Lucas found the Antique Shirt!
+  > It can be put on from the wardrobe at home.
+  * garment chateau_shirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_CHATEAU_SHIRT
 === ever_grande_city_champions_room.Birch
 from Prof. Birch at 6,12 of EverGrandeCity_ChampionsRoom
 way -
@@ -22847,6 +23030,16 @@ way -
 from Old Man at 91,9 of Hoenn
 way -
   Old Man> Some shady characters in red were hanging around Professor Cozmo's house. He went off with them, you know.
+=== fallarbor_town.WardrobeGiftAshfallBeanie
+from Gentleman at 91,15 of Hoenn
+way -
+  Gentleman> The ash gets in your hair without a proper cap. Please, take my spare.
+  > Lucas received the Soot-Proof Beanie!
+  > It can be put on from the wardrobe at home.
+  Gentleman> Shake it out before you go indoors.
+  * garment ashfall_beanie
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_ASHFALL_BEANIE
 === fallarbor_town_battle_tent_lobby.Attendant
 from Attendant at 6,5 of FallarborTown_BattleTentLobby
 way 0
@@ -23323,6 +23516,16 @@ way 1, from answer 1
 from the tile read at 182,662 of Sinnoh
 way -
   * photo spot sinnoh_floaroma_flowers
+=== floaroma_town.WardrobeGiftMeadowBow
+from Lass at 170,645 of Sinnoh
+way -
+  Lass> You look like someone who stops to smell the flowers. I tied this bow myself!
+  > Lucas received the Meadow Bow!
+  > It can be put on from the wardrobe at home.
+  Lass> There. Now you match the flower beds.
+  * garment meadow_bow
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_MEADOW_BOW
 === floccesy_ranch_2.ACry
 from the trigger at 41,14 of FloccesyRanch
 from the trigger at 43,12 of FloccesyRanch
@@ -23528,6 +23731,16 @@ way 1, from answer 1
 from Kecleon at 345,8 of Hoenn
 way -
   > Something unseeable is in the way.
+=== fortree_city.WardrobeGiftCanopyShirt
+from Old Man at 328,10 of Hoenn
+way -
+  Old Man> My wife sewed this for me when we built our house up here. It no longer buttons.
+  > Lucas received the Canopy Shirt!
+  > It can be put on from the wardrobe at home.
+  Old Man> Green suits the treetops, and it suits you.
+  * garment canopy_shirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_CANOPY_SHIRT
 === fortree_city.Woman
 from Woman at 352,10 of Hoenn
 way -
@@ -23826,6 +24039,16 @@ from the tile read at 227,310 of Kanto
 way -
   > Voltorb\nIt looks just like a Poké Ball. Anyone who reaches for it gets a nasty surprise!
   * seen Voltorb
+=== fuchsia_city.WardrobeGiftWardenShirt
+from Old Man at 228,320 of Kanto
+way -
+  Old Man> I looked after the pens here for years. I have no use for the old uniform shirt.
+  > Lucas received the Warden's Shirt!
+  > It can be put on from the wardrobe at home.
+  Old Man> The Pokémon will take you for a keeper. Walk gently.
+  * garment warden_shirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_WARDEN_SHIRT
 === fuchsia_city_gym.GymGuy
 from Guide at 11,19 of FuchsiaCity_Gym
 way -
@@ -24116,6 +24339,14 @@ way 1, from answer 1
   ? What do you say? I'll trade you a Shard of every colour for a Star Piece. = No
   + FLAG_MR_FUEGO_ASKED_FOR_TRADE
   + FLAG_RECEIVED_FUEGO_IRONWORKS_BUILDING_STAR_PIECE
+=== fuego_ironworks_outside.WardrobeFindIronTrousers
+from Parcel at 179,588 of Sinnoh
+way -
+  > Lucas found the Iron Trousers!
+  > It can be put on from the wardrobe at home.
+  * garment iron_trousers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_IRON_TROUSERS
 === fullmoon_island.Ferry
 from Sailor Eldritch at 40,277 of Sinnoh
 way 0
@@ -24612,51 +24843,51 @@ way 0
   Attendant> Welcome. Which floor would you like?
   Attendant> Going up!
   Attendant> Here we are. Please come again!
-  ? Welcome. Which floor would you like? = 6F
+  ? Welcome. Which floor would you like? = 7F
   * anim elevator up 4
-  * warp Goldenrod_DeptStore_6F 19 3
-  = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 6
-  = VAR_TEMP_1 0 -> 6
+  * warp Goldenrod_DeptStore_7F 7 3
+  = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 8
+  = VAR_TEMP_1 0 -> 8
 way 5, from answer 1
   ? Welcome. Which floor would you like? = Stay here
   = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 1
 way 4.0, from answer 1
-  Attendant> The second floor, the ground floor or the basement?
+  Attendant> Which of the lower floors?
   Attendant> Going up!
   Attendant> Here we are. Please come again!
   ? Welcome. Which floor would you like? = LOWER FLOORS
-  ? The second floor, the ground floor or the basement? = 2F
-  * anim elevator up 4
-  * warp Goldenrod_DeptStore_2F 19 3
-  = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 2
-  = VAR_TEMP_1 0 -> 2
-way 4.3, from answer 2
-  ? The second floor, the ground floor or the basement? = Stay here
-  = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 1
-  = VAR_TEMP_1 0 -> 6
-way 4.2, from answer 2
-  Attendant> Going down!
-  Attendant> Here we are. Please come again!
-  ? The second floor, the ground floor or the basement? = B1F
-  * anim elevator down 4
-  * warp Goldenrod_DeptStore_Basement 18 7
-  = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 7
-  = VAR_TEMP_1 0 -> 7
-way 4.1, from answer 2
-  Attendant> Here we are. Please come again!
-  ? The second floor, the ground floor or the basement? = 1F
-  * warp Goldenrod_DeptStore_1F 19 3
-  = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 1
-  = VAR_TEMP_1 0 -> 1
-way 3, from answer 1
-  Attendant> Going up!
-  Attendant> Here we are. Please come again!
-  ? Welcome. Which floor would you like? = 3F
+  ? Which of the lower floors? = 3F
   * anim elevator up 4
   * warp Goldenrod_DeptStore_3F 19 3
   = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 3
   = VAR_TEMP_1 0 -> 3
-way 2, from answer 1
+way 4.4, from answer 2
+  ? Which of the lower floors? = Stay here
+  = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 1
+  = VAR_TEMP_1 0 -> 8
+way 4.3, from answer 2
+  Attendant> Going down!
+  Attendant> Here we are. Please come again!
+  ? Which of the lower floors? = B1F
+  * anim elevator down 4
+  * warp Goldenrod_DeptStore_Basement 18 7
+  = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 7
+  = VAR_TEMP_1 0 -> 7
+way 4.2, from answer 2
+  Attendant> Here we are. Please come again!
+  ? Which of the lower floors? = 1F
+  * warp Goldenrod_DeptStore_1F 19 3
+  = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 1
+  = VAR_TEMP_1 0 -> 1
+way 4.1, from answer 2
+  Attendant> Going up!
+  Attendant> Here we are. Please come again!
+  ? Which of the lower floors? = 2F
+  * anim elevator up 4
+  * warp Goldenrod_DeptStore_2F 19 3
+  = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 2
+  = VAR_TEMP_1 0 -> 2
+way 3, from answer 1
   Attendant> Going up!
   Attendant> Here we are. Please come again!
   ? Welcome. Which floor would you like? = 4F
@@ -24664,7 +24895,7 @@ way 2, from answer 1
   * warp Goldenrod_DeptStore_4F 19 3
   = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 4
   = VAR_TEMP_1 0 -> 4
-way 1, from answer 1
+way 2, from answer 1
   Attendant> Going up!
   Attendant> Here we are. Please come again!
   ? Welcome. Which floor would you like? = 5F
@@ -24672,6 +24903,14 @@ way 1, from answer 1
   * warp Goldenrod_DeptStore_5F 19 3
   = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 5
   = VAR_TEMP_1 0 -> 5
+way 1, from answer 1
+  Attendant> Going up!
+  Attendant> Here we are. Please come again!
+  ? Welcome. Which floor would you like? = 6F
+  * anim elevator up 4
+  * warp Goldenrod_DeptStore_6F 19 3
+  = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 6
+  = VAR_TEMP_1 0 -> 6
 === goldenrod_flower_shop.Florist
 from Florist at 3,5 of Goldenrod_FlowerShop
 way -
@@ -25432,6 +25671,16 @@ from Gym Guide at 499,698 of Sinnoh
 way -
   Gym Guide> Hey there, champ in the making! Here to take on Fantina? Bad timing, I'm afraid. She's out.
   Gym Guide> When she's not in her Gym, you'll usually find her at the Contest Hall, watching the Pokémon on stage. Try there!
+=== hearthome_city.WardrobeGiftHearthomeFedora
+from Man at 491,694 of Sinnoh
+way -
+  Man> I've worn this old hat to every contest in town. It wants a younger head now.
+  > Lucas received the Old Fedora!
+  > It can be put on from the wardrobe at home.
+  Man> It suits you. Tip it to a stranger for me.
+  * garment hearthome_fedora
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_HEARTHOME_FEDORA
 === hidden_grotto.Item
 from Item at 15,12 of HiddenGrotto
 way -
@@ -25921,6 +26170,14 @@ way -
 === ilex_forest.Shrine
 from the sign at 16,55 of IlexForest
 way -
+=== ilex_forest.WardrobeFindIlexShirt
+from Parcel at 21,37 of IlexForest
+way -
+  > Lucas found the Ilex Shirt!
+  > It can be put on from the wardrobe at home.
+  * garment ilex_shirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_ILEX_SHIRT
 === indigo_plateau_pokemon_center_1f.DoorGuard
 from Guard at 5,3 of IndigoPlateau_PokemonCenter_1F
 way -
@@ -27606,6 +27863,16 @@ way -
   Team Aqua Grunt> Watch my Wailmer leap! They're the pride of Team Aqua. Nobody gets past them out to sea.
   Team Aqua Grunt> Hey, what are you staring at? Clear off, you're putting them off their training!
   + FLAG_MET_WAILMER_TRAINER
+=== lilycove_city.WardrobeGiftRibbonBow
+from Old Woman at 514,107 of Hoenn
+way -
+  Old Woman> I wore this bow the day he proposed. It should go somewhere cheerful now.
+  > Lucas received the Stage Bow!
+  > It can be put on from the wardrobe at home.
+  Old Woman> My, how bright it looks on you.
+  * garment ribbon_bow
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_RIBBON_BOW
 === lilycove_city.Woman
 from Woman at 515,97 of Hoenn
 way -
@@ -28252,37 +28519,50 @@ from Lift Attendant at 0,5 of LilycoveCity_DepartmentStoreElevator
 way 0
   Lift Attendant> Welcome to the Lilycove Department Store. Which floor would you like?
   Lift Attendant> Here we are. Please enjoy your shopping!
-  ? Welcome to the Lilycove Department Store. Which floor would you like? = 5F
+  ? Welcome to the Lilycove Department Store. Which floor would you like? = 6F
   * anim elevator up 4
-  = VAR_DEPT_STORE_FLOOR 0 -> 5
-  = VAR_TEMP_1 0 -> 5
+  = VAR_DEPT_STORE_FLOOR 0 -> 6
+  = VAR_TEMP_1 0 -> 6
 way 5, from answer 1
   Lift Attendant> Please take your time.
   ? Welcome to the Lilycove Department Store. Which floor would you like? = Exit
   = VAR_DEPT_STORE_FLOOR 0 -> 1
-way 4, from answer 1
-  Lift Attendant> We're on that floor now. Please enjoy your shopping!
-  ? Welcome to the Lilycove Department Store. Which floor would you like? = 1F
-  = VAR_DEPT_STORE_FLOOR 0 -> 1
-  = VAR_TEMP_1 0 -> 1
-way 3, from answer 1
+way 4.0, from answer 1
+  Lift Attendant> The second floor or the ground floor?
   Lift Attendant> Here we are. Please enjoy your shopping!
-  ? Welcome to the Lilycove Department Store. Which floor would you like? = 2F
+  ? Welcome to the Lilycove Department Store. Which floor would you like? = LOWER FLOORS
+  ? The second floor or the ground floor? = 2F
   * anim elevator up 4
   = VAR_DEPT_STORE_FLOOR 0 -> 2
   = VAR_TEMP_1 0 -> 2
-way 2, from answer 1
+way 4.2, from answer 2
+  Lift Attendant> Please take your time.
+  ? The second floor or the ground floor? = Exit
+  = VAR_DEPT_STORE_FLOOR 0 -> 1
+  = VAR_TEMP_1 0 -> 6
+way 4.1, from answer 2
+  Lift Attendant> We're on that floor now. Please enjoy your shopping!
+  ? The second floor or the ground floor? = 1F
+  = VAR_DEPT_STORE_FLOOR 0 -> 1
+  = VAR_TEMP_1 0 -> 1
+way 3, from answer 1
   Lift Attendant> Here we are. Please enjoy your shopping!
   ? Welcome to the Lilycove Department Store. Which floor would you like? = 3F
   * anim elevator up 4
   = VAR_DEPT_STORE_FLOOR 0 -> 3
   = VAR_TEMP_1 0 -> 3
-way 1, from answer 1
+way 2, from answer 1
   Lift Attendant> Here we are. Please enjoy your shopping!
   ? Welcome to the Lilycove Department Store. Which floor would you like? = 4F
   * anim elevator up 4
   = VAR_DEPT_STORE_FLOOR 0 -> 4
   = VAR_TEMP_1 0 -> 4
+way 1, from answer 1
+  Lift Attendant> Here we are. Please enjoy your shopping!
+  ? Welcome to the Lilycove Department Store. Which floor would you like? = 5F
+  * anim elevator up 4
+  = VAR_DEPT_STORE_FLOOR 0 -> 5
+  = VAR_TEMP_1 0 -> 5
 === lilycove_city_department_store_elevator.Out
 from the trigger at 1,5 of LilycoveCity_DepartmentStoreElevator
 from the trigger at 2,5 of LilycoveCity_DepartmentStoreElevator
@@ -29214,6 +29494,16 @@ way 1, from answer 1
 from Wally's Uncle at 209,146 of Hoenn
 way -
   Wally's Uncle> Wally's been so full of energy since he caught his Ralts. It's wonderful, but I do worry about him.
+=== mauville_city.WardrobeGiftPedalTee
+from Boy at 224,150 of Hoenn
+way -
+  Boy> I got this for riding my bike, but red isn't my colour. You can have it.
+  > Lucas received the Pedal Tee!
+  > It can be put on from the wardrobe at home.
+  Boy> Pedal fast. It looks better in a breeze.
+  * garment pedal_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_PEDAL_TEE
 === mauville_city.Wattson
 from Wattson at 229,149 of Hoenn
 way -
@@ -29859,6 +30149,16 @@ from the trigger at 673,127 of Hoenn
 way -
   + FLAG_VISITED_MOSSDEEP_CITY
   = VAR_TEMP_1 0 -> 1
+=== mossdeep_city.WardrobeGiftDiverShorts
+from Old Man at 690,134 of Hoenn
+way -
+  Old Man> I dived in these for twenty summers. The sea ought to see them again.
+  > Lucas received the Diver Shorts!
+  > It can be put on from the wardrobe at home.
+  Old Man> Everything that lives needs the sea. So do good shorts.
+  * garment diver_shorts
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_DIVER_SHORTS
 === mossdeep_city_game_corner_1f.Attendant
 from Guide at 9,4 of MossdeepCity_GameCorner_1F
 way 0
@@ -31488,6 +31788,26 @@ way -
   + FLAG_HIDE_OLIVINE_RIVAL
   = VAR_UNK_4078 0 -> 1
   + seen olivine.The red-haired boy at Olivine's Gym
+=== olivine.WardrobeGiftBeaconStripes
+from Sailor at 304,266 of Johto
+way -
+  Sailor> Every lighthouse keeper's friend gets a striped shirt. Consider yourself a friend.
+  > Lucas received the Beacon Stripes!
+  > It can be put on from the wardrobe at home.
+  Sailor> Now the ships can see you coming.
+  * garment beacon_stripes
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_BEACON_STRIPES
+=== olivine.WardrobeGiftLighthouseBackpack
+from Sailor at 276,261 of Johto
+way -
+  Sailor> Won this canvas pack at cards in the café. I already carry all I own.
+  > Lucas received the Harbour Backpack!
+  > It can be put on from the wardrobe at home.
+  Sailor> Smells of salt. They all do round here.
+  * garment lighthouse_backpack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_LIGHTHOUSE_BACKPACK
 === olivine_cafe.Barista
 from Barista at 9,7 of Olivine_Cafe
 way 0
@@ -31973,6 +32293,16 @@ way -
   * endscene
   = VAR_OREBURGH_CITY_STATE 0 -> 1
   + seen oreburgh_city.To the Gym
+=== oreburgh_city.WardrobeGiftMinersBeanie
+from Guitarist at 279,749 of Sinnoh
+way -
+  Guitarist> My uncle left the mine and gave me his work cap. I can't get my hair under it!
+  > Lucas received the Miner's Beanie!
+  > It can be put on from the wardrobe at home.
+  Guitarist> Take care of it. It has been a long way underground.
+  * garment miners_beanie
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_MINERS_BEANIE
 === oreburgh_city.Worker2
 from Worker at 312,793 of Sinnoh
 way -
@@ -32059,6 +32389,16 @@ from Scientist at 10,7 of P2Laboratory
 way -
   Scientist> Team Plasma rebuilt an ancient Pokémon here. They called it a weapon. I call it a crime.
   Scientist> It still sleeps in its pod at the back. I don't dare go near it.
+=== pacifidlog_town.WardrobeGiftTideRunners
+from Fisherman at 491,274 of Hoenn
+way -
+  Fisherman> Fished these up, would you believe? Dried them out and they're as good as new.
+  > Lucas received the Tide Runners!
+  > It can be put on from the wardrobe at home.
+  Fisherman> Don't ask me what else I've caught.
+  * garment tide_runners
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_TIDE_RUNNERS
 === pacifidlog_town_house_2.FanClubYoungerBrother
 from Gentleman at 3,5 of PacifidlogTown_House2
 way -
@@ -32372,6 +32712,16 @@ way 1, from answer 1
 from Crasher Wake at 589,827 of Sinnoh
 way -
   Crasher Wake> Wahahaha! Pastoria's waters are calm today. Just how I like them!
+=== pastoria_city.WardrobeGiftMudproofShorts
+from Collector at 613,836 of Sinnoh
+way -
+  Collector> These shorts came back from the Great Marsh without a spot. I don't trust them. Take them!
+  > Lucas received the Mud-Proof Shorts!
+  > It can be put on from the wardrobe at home.
+  Collector> The mud slides right off. Uncanny, isn't it?
+  * garment mudproof_shorts
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_MUDPROOF_SHORTS
 === petalburg_city.GymBoy
 from Boy at 52,247 of Hoenn
 way -
@@ -32517,6 +32867,14 @@ way -
   > Lucas put it away in the Items pocket.
   * fanfare FanfareItem
   + FLAG_RECEIVED_MIRACLE_SEED
+=== petalburg_woods.WardrobeFindCanopySkirt
+from Parcel at 42,13 of PetalburgWoods
+way -
+  > Lucas found the Canopy Skirt!
+  > It can be put on from the wardrobe at home.
+  * garment canopy_skirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_CANOPY_SKIRT
 === pewter.Eon
 from Latias at 1039,83 of Johto
 from Latios at 1039,83 of Johto
@@ -32606,6 +32964,16 @@ way -
   + FLAG_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY
   = VAR_MAP_SCENE_PEWTER_CITY 0 -> 2
   + seen pewter_city.The Running Shoes
+=== pewter_city.WardrobeGiftCatchersHat
+from Boy at 81,87 of Kanto
+way -
+  Boy> A real bug catcher has a straw hat. I've got two, so you can be a real one too!
+  > Lucas received the Bug Catcher's Hat!
+  > It can be put on from the wardrobe at home.
+  Boy> Now go and catch something with lots of legs!
+  * garment catchers_hat
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_CATCHERS_HAT
 === pewter_city_gym.Brock
 from Brock at 6,5 of PewterCity_Gym
 way 0
@@ -34107,6 +34475,14 @@ way -
 from the tile read at 0,2 of RocketHideout_Elevator
 way -
   > The lift's panel won't respond. It needs a key to work.
+=== route_10.WardrobeFindTowerShirt
+from Parcel at 398,77 of Kanto
+way -
+  > Lucas found the Dusk Shirt!
+  > It can be put on from the wardrobe at home.
+  * garment tower_shirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_TOWER_SHIRT
 === route_101.BirchInTrouble
 from the trigger at 130,281 of Hoenn
 from the trigger at 131,281 of Hoenn
@@ -34145,6 +34521,14 @@ from the trigger at 126,279 of Hoenn
 way -
   ???> W-wait! Don't leave me! Get a Poké Ball from my bag, quick!
   * walk player back right
+=== route_102.WardrobeFindAnglerSunHat
+from Parcel at 93,253 of Hoenn
+way -
+  > Lucas found the Angler's Sun Hat!
+  > It can be put on from the wardrobe at home.
+  * garment angler_sun_hat
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_ANGLER_SUN_HAT
 === route_103.AlteringCaveHiker
 from Hiker at 164,227 of Hoenn
 way -
@@ -34175,6 +34559,14 @@ way 0
 way 1, from answer 1
   * battle hoenn_may_route_103_mudkip Lost
   * scene over, unseen
+=== route_104.WardrobeFindTrickBackpack
+from Parcel at 23,227 of Hoenn
+way -
+  > Lucas found the Puzzling Backpack!
+  > It can be put on from the wardrobe at home.
+  * garment trick_backpack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_TRICK_BACKPACK
 === route_104_mr_brineys_house.Briney
 from Mr. Briney at 5,3 of Route104_MrBrineysHouse
 way -
@@ -34438,6 +34830,14 @@ way 0
 way 1, from answer 1
   * battle hoenn_may_route_110_mudkip Lost
   * scene over, unseen
+=== route_110.WardrobeFindMachSneakers
+from Parcel at 215,162 of Hoenn
+way -
+  > Lucas found the Rush Sneakers!
+  > It can be put on from the wardrobe at home.
+  * garment mach_sneakers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_MACH_SNEAKERS
 === route_110_seaside_cycling_road_north_entrance.BikeCheck
 from the trigger at 7,4 of Route110_SeasideCyclingRoadNorthEntrance
 way -
@@ -35047,6 +35447,14 @@ way 1, from answer 1
   ? Battle the Winstrate family? = No
   * endscene
   + seen route_111.The Winstrates
+=== route_111.WardrobeFindSandstormHat
+from Parcel at 234,24 of Hoenn
+way -
+  > Lucas found the Dust Rider Hat!
+  > It can be put on from the wardrobe at home.
+  * garment sandstorm_hat
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_SANDSTORM_HAT
 === route_111_old_ladys_rest_stop.OldLady
 from Old Lady at 6,3 of Route111_OldLadysRestStop
 way 0.0
@@ -35093,6 +35501,14 @@ way -
   Team Magma Grunt> Sounds like it. Only first, he needs a meteorite to do it.
   Team Magma Grunt> Oh, so that's why the rest of the crew went off to Fallarbor!
   Team Magma Grunt> You got it. And till they come back, nobody gets past us. Got that?
+=== route_112.WardrobeFindCinderTrousers
+from Parcel at 163,73 of Hoenn
+way -
+  > Lucas found the Cinder Trousers!
+  > It can be put on from the wardrobe at home.
+  * garment cinder_trousers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_CINDER_TROUSERS
 === route_112_cable_car_station.Attendant
 from Attendant at 6,6 of Route112_CableCarStation
 way -
@@ -35269,6 +35685,14 @@ way 0.1, from answer 2
   + beaten hoenn_maria_1
 way 1, from answer 1
   * battle hoenn_maria_1 Lost
+=== route_117.WardrobeFindEncoreShirt
+from Parcel at 142,151 of Hoenn
+way -
+  > Lucas found the Encore Shirt!
+  > It can be put on from the wardrobe at home.
+  * garment encore_shirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_ENCORE_SHIRT
 === route_118.Dalton
 from Dalton at 257,151 of Hoenn
 way 0.0
@@ -35471,6 +35895,14 @@ way 0
 way 1, from answer 1
   * battle hoenn_may_route_119_mudkip Lost
   * scene over, unseen
+=== route_119.WardrobeFindRangerBackpack
+from Parcel at 291,42 of Hoenn
+way -
+  > Lucas found the Outback Backpack!
+  > It can be put on from the wardrobe at home.
+  * garment ranger_backpack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_RANGER_BACKPACK
 === route_119_weather_institute_1f.Bed
 from the tile read at 0,2 of Route119_WeatherInstitute_1F
 from the tile read at 0,3 of Route119_WeatherInstitute_1F
@@ -35890,6 +36322,22 @@ way 0
 way 1, from answer 1
   Fisherman> No? Then I've nothing to say to you. Hmph.
   ? I'm the youngest of the fishing brothers! Do you like to fish, too? = No
+=== route_13.WardrobeFindSafariBackpack
+from Parcel at 368,276 of Kanto
+way -
+  > Lucas found the Safari Backpack!
+  > It can be put on from the wardrobe at home.
+  * garment safari_backpack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_SAFARI_BACKPACK
+=== route_15.WardrobeFindRanchHat
+from Parcel at 307,323 of Kanto
+way -
+  > Lucas found the Ranch Hat!
+  > It can be put on from the wardrobe at home.
+  * garment ranch_hat
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_RANCH_HAT
 === route_15_west_entrance_2f.Aide
 from Aide at 5,5 of Route15_WestEntrance_2F
 way -
@@ -35940,6 +36388,14 @@ from the trigger at 1,13 of Route16_NorthEntrance_1F
 from the trigger at 2,12 of Route16_NorthEntrance_1F
 way -
   = VAR_MAP_SCENE_ROUTE16 0 -> 1
+=== route_18.WardrobeFindRoadSneakers
+from Parcel at 144,314 of Kanto
+way -
+  > Lucas found the Downhill Sneakers!
+  > It can be put on from the wardrobe at home.
+  * garment road_sneakers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_ROAD_SNEAKERS
 === route_18_east_entrance_1f.NeedBike
 from the trigger at 6,4 of Route18_EastEntrance_1F
 from the trigger at 6,5 of Route18_EastEntrance_1F
@@ -35977,6 +36433,14 @@ way -
 === route_18_gatehouse.OffTheRoad
 from the trigger at 6,6 of Route18_CyclingGate
 way -
+=== route_19.WardrobeFindSeafoamTee
+from Parcel at 215,341 of Kanto
+way -
+  > Lucas found the Seafoam Tee!
+  > It can be put on from the wardrobe at home.
+  * garment seafoam_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_SEAFOAM_TEE
 === route_201.Briefcase
 from Professor's Briefcase at 112,854 of Sinnoh
 way 0.0
@@ -36258,6 +36722,14 @@ way -
   + FLAG_HIDE_FLOAROMA_TOWN_GRUNTS
   + FLAG_TALKED_TO_ROUTE_205_SOUTH_LITTLE_GIRL
   = VAR_VALLEY_WINDWORKS_STATE 0 -> 1
+=== route_206.WardrobeFindCyclingSneakers
+from Parcel at 302,700 of Sinnoh
+way -
+  > Lucas found the Pedal Sneakers!
+  > It can be put on from the wardrobe at home.
+  * garment cycling_sneakers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_CYCLING_SNEAKERS
 === route_207.Assistant
 from the trigger at 340,712 of Sinnoh
 way 0
@@ -36311,6 +36783,14 @@ way -
   Black Belt> There's a little tower of stones on Route 209 with one missing. If you ask me, that stone belongs there.
   * fanfare FanfareItem
   + FLAG_RECEIVED_ROUTE_208_ODD_KEYSTONE
+=== route_208.WardrobeFindBerryBackpack
+from Parcel at 435,724 of Sinnoh
+way -
+  > Lucas found the Berry Backpack!
+  > It can be put on from the wardrobe at home.
+  * garment berry_backpack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_BERRY_BACKPACK
 === route_209.Fisherman
 from Fisherman at 532,727 of Sinnoh
 way 0.0
@@ -36408,6 +36888,14 @@ way -
   + FLAG_HIDE_VEILSTONE_CITY_GYM_MAYLENE
   = VAR_ROUTE_217_STATE 0 -> 1
   + seen route_217.Maylene on Route 217
+=== route_217.WardrobeFindSnowSkirt
+from Parcel at 304,309 of Sinnoh
+way -
+  > Lucas found the Snow Skirt!
+  > It can be put on from the wardrobe at home.
+  * garment snow_skirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_SNOW_SKIRT
 === route_218.ClefairyNorth
 from Clefairy at 72,755 of Sinnoh
 way -
@@ -36912,6 +37400,14 @@ way 0
   + beaten johto_bug_catcher_wade
 way 1, from answer 1
   * battle johto_bug_catcher_wade Lost
+=== route_31.WardrobeFindHerbalistBackpack
+from Parcel at 553,285 of Johto
+way -
+  > Lucas found the Herbalist's Backpack!
+  > It can be put on from the wardrobe at home.
+  * garment herbalist_backpack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_HERBALIST_BACKPACK
 === route_32.BadgeCheck
 from the trigger at 475,305 of Johto
 way -
@@ -36942,6 +37438,14 @@ from Man at 477,305 of Johto
 way -
   Man> Hold on there! Have you been to the Gym in Violet City yet?
   Man> The road south gets rough. Trainers without a Badge to their name tend to come back in tears. Go and earn one first!
+=== route_32.WardrobeFindVioletBeret
+from Parcel at 469,291 of Johto
+way -
+  > Lucas found the Violet Beret!
+  > It can be put on from the wardrobe at home.
+  * garment violet_beret
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_VIOLET_BERET
 === route_32_pokecenter_1f.Fisherman
 from Fishing Guru at 4,15 of Route32_PokemonCenter_1F
 way 0
@@ -36957,6 +37461,14 @@ way 0
 way 1, from answer 1
   Fishing Guru> Oh. Well, the fish will still be here if you change your mind.
   ? Would you like a rod of your own? = No
+=== route_33.WardrobeFindAzaleaSkirt
+from Parcel at 467,469 of Johto
+way -
+  > Lucas found the Azalea Skirt!
+  > It can be put on from the wardrobe at home.
+  * garment azalea_skirt
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_AZALEA_SKIRT
 === route_34.Ian
 from Ian at 376,418 of Johto
 way 0
@@ -36965,6 +37477,14 @@ way 0
   + beaten johto_youngster_ian
 way 1, from answer 1
   * battle johto_youngster_ian Lost
+=== route_35.WardrobeFindContestStrawHat
+from Parcel at 375,292 of Johto
+way -
+  > Lucas found the Contest Straw Hat!
+  > It can be put on from the wardrobe at home.
+  * garment contest_straw_hat
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_CONTEST_STRAW_HAT
 === route_35_national_park_pokeathalon_gatehouse.Officer
 from Officer at 21,4 of Route35_NationalParkGate
 way -
@@ -37007,6 +37527,14 @@ way -
 from Sunny at 404,200 of Johto
 way -
   Sunny> It's not Sunday yet. I only get to come out on Sundays!
+=== route_37.WardrobeFindTuningSneakers
+from Parcel at 389,216 of Johto
+way -
+  > Lucas found the Tuning Sneakers!
+  > It can be put on from the wardrobe at home.
+  * garment tuning_sneakers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_TUNING_SNEAKERS
 === route_39.MeetLtSurge
 from Lt. Surge at 263,188 of Johto
 way -
@@ -37056,6 +37584,14 @@ way 0
 way 1, from answer 1
   Black Belt> Come back if you change your mind. My punches aren't going anywhere.
   ? A punch is all in the hips! Shall I teach one of your Pokémon Mega Punch? = No
+=== route_4.WardrobeFindMoonstoneTrousers
+from Parcel at 258,61 of Kanto
+way -
+  > Lucas found the Moonlit Trousers!
+  > It can be put on from the wardrobe at home.
+  * garment moonstone_trousers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_MOONSTONE_TROUSERS
 === route_40.Baoba
 from Baoba at 250,271 of Johto
 way -
@@ -37078,6 +37614,14 @@ from Guide at 5,3 of Route40_FrontierGate
 way -
   Guide> The road beyond leads to the Battle Frontier. Only Trainers who have entered the Hall of Fame may go.
   Guide> Come back once you've beaten the Pokémon League, and I'll take you there myself.
+=== route_43.WardrobeFindMahoganyShorts
+from Parcel at 529,97 of Johto
+way -
+  > Lucas found the Mahogany Shorts!
+  > It can be put on from the wardrobe at home.
+  * garment mahogany_shorts
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_MAHOGANY_SHORTS
 === route_43_gatehouse.Guard
 from Guard at 1,8 of Route43_Gate
 way -
@@ -37186,6 +37730,14 @@ way -
 from Guard at 6,2 of Route7_EastEntrance
 way -
   Guard> Hi there. Saffron City's closed to travellers for now. Sorry about that.
+=== route_8.WardrobeFindOfficeBackpack
+from Parcel at 334,137 of Kanto
+way -
+  > Lucas found the Intern Backpack!
+  > It can be put on from the wardrobe at home.
+  * garment office_backpack
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_OFFICE_BACKPACK
 === route_8_west_entrance.Guard
 from the trigger at 6,4 of Route8_WestEntrance
 from the trigger at 6,5 of Route8_WestEntrance
@@ -39175,6 +39727,16 @@ way 1, from answer 1
 from the tile read at 219,291 of Hoenn
 way -
   * photo spot hoenn_slateport_market
+=== slateport_city.WardrobeGiftSeasideTee
+from Man at 221,271 of Hoenn
+way -
+  Man> I came for one thing and bought three of this tee. One of them is yours.
+  > Lucas received the Seaside Tee!
+  > It can be put on from the wardrobe at home.
+  Man> There! Two to go.
+  * garment seaside_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_SEASIDE_TEE
 === slateport_city_battle_tent_lobby.Attendant
 from Attendant at 6,5 of SlateportCity_BattleTentLobby
 way 0
@@ -39434,6 +39996,16 @@ from Ruin Maniac at 558,659 of Sinnoh
 way -
   Ruin Maniac> A travelling trainer, are you? Then how many kinds of Pokémon have you come across so far?
   Ruin Maniac> Any trainer worth the name should have met fifty at least. If you haven't, go further and look harder!
+=== solaceon_town.WardrobeGiftHoneyTee
+from Rancher at 569,659 of Sinnoh
+way -
+  Rancher> We had more shirts printed than we have ranch hands. Have one!
+  > Lucas received the Honey Tee!
+  > It can be put on from the wardrobe at home.
+  Rancher> Mind the bees if you wear it near a honey tree.
+  * garment honey_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_HONEY_TEE
 === sootopolis_city.Archie
 from Archie at 31,33 of SootopolisCity
 way -
@@ -40370,6 +40942,16 @@ from the tile read at 880,740 of Sinnoh
 way -
   Sign> SUNYSHORE TRAINING HALL
   Sign> Drills for every Pokémon, free of charge. Train hard, train often!
+=== sunyshore_city.WardrobeGiftSunyshoreSneakers
+from Pokémon Breeder at 848,785 of Sinnoh
+way -
+  Pokémon Breeder> I bought two pairs by mistake. Yellow is a good colour on a traveller.
+  > Lucas received the Solar Sneakers!
+  > It can be put on from the wardrobe at home.
+  Pokémon Breeder> Run along the walkways and show them off!
+  * garment sunyshore_sneakers
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_SUNYSHORE_SNEAKERS
 === sunyshore_city.WorkshopSign
 from the tile read at 871,762 of Sinnoh
 way -
@@ -43286,6 +43868,14 @@ way -
   Galactic Grunt> You just don't quit, do you? I'm completely worn out... but I'm still not... battling... you...
   * emote Grunt Exclaim
   + FLAG_TALKED_TO_VALOR_LAKEFRONT_GRUNT_M
+=== valor_lakefront.WardrobeFindLakeTee
+from Parcel at 721,770 of Sinnoh
+way -
+  > Lucas found the Lake Tee!
+  > It can be put on from the wardrobe at home.
+  * garment lake_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_LAKE_TEE
 === vaniville_town.PhotoSpot
 from the tile read at 255,718 of Kalos
 way -
@@ -43747,6 +44337,16 @@ way -
 from the tile read at 287,228 of Kanto
 way -
   * photo spot kanto_vermilion_harbour
+=== vermilion_city.WardrobeGiftFishersCap
+from Sailor at 295,230 of Kanto
+way -
+  Sailor> This cap has been to sea more times than most captains. It's yours.
+  > Lucas received the Fisher's Cap!
+  > It can be put on from the wardrobe at home.
+  Sailor> Wear it low and the glare won't bother you.
+  * garment fishers_cap
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_FISHERS_CAP
 === vermilion_city_gym.Can1
 from the tile read at 1,10 of VermilionCity_Gym
 way -
@@ -44103,6 +44703,16 @@ way -
 from the tile read at 479,258 of Johto
 way -
   * photo spot johto_violet_tower
+=== violet.WardrobeGiftSproutHeadband
+from Old Woman at 479,263 of Johto
+way -
+  Old Woman> I stitched this for a pupil of the tower who never came to fetch it. You take it.
+  > Lucas received the Sprout Headband!
+  > It can be put on from the wardrobe at home.
+  Old Woman> Bend as the Sprout Tower bends, and you won't break.
+  * garment sprout_headband
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_SPROUT_HEADBAND
 === violet_bellsprout_onyx_trade_house.Trade
 from Boy at 2,5 of Violet_TradeHouse
 way 0
@@ -44431,6 +45041,16 @@ way -
   * endscene
   = VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN 0 -> 2
   + seen viridian_city.The old man's lesson
+=== viridian_city.WardrobeGiftSluggerTee
+from Man at 56,206 of Kanto
+way -
+  Man> This tee shrank. Or I grew. Either way, it ought to be yours.
+  > Lucas received the Slugger Tee!
+  > It can be put on from the wardrobe at home.
+  Man> Look at that, a perfect fit. Don't rub it in.
+  * garment slugger_tee
+  * fanfare FanfareKeyItem
+  + FLAG_WD_GIFT_SLUGGER_TEE
 === viridian_city_gym.Giovanni
 from Giovanni at 2,2 of ViridianCity_Gym
 way 0
@@ -44492,6 +45112,14 @@ way -
 from Clerk at 2,3 of ViridianCity_Mart
 way -
   Clerk> Professor Oak's waiting on that parcel. Off you go, quick as you can!
+=== viridian_forest.WardrobeFindCargoShorts
+from Parcel at 8,31 of ViridianForest
+way -
+  > Lucas found the Trail Shorts!
+  > It can be put on from the wardrobe at home.
+  * garment cargo_shorts
+  * fanfare FanfareKeyItem
+  + FLAG_WD_FOUND_CARGO_SHORTS
 === viridian_gym.Blue
 from Blue at 5,4 of Viridian_Gym
 way 0

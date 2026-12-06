@@ -141,3 +141,29 @@ script LockworkDoor
 script PhotoSpot
   photo spot "johto_olivine_harbour"
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftBeaconStripes
+  if flag FLAG_WD_GIFT_BEACON_STRIPES goto OwnBeaconStripes
+  say "Every lighthouse keeper's friend gets a striped shirt. Consider yourself a friend."
+  wardrobe give "beacon_stripes"
+  setflag FLAG_WD_GIFT_BEACON_STRIPES
+  say "Now the ships can see you coming."
+  end
+label OwnBeaconStripes
+  sayown
+  end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftLighthouseBackpack
+  if flag FLAG_WD_GIFT_LIGHTHOUSE_BACKPACK goto OwnLighthouseBackpack
+  say "Won this canvas pack at cards in the café. I already carry all I own."
+  wardrobe give "lighthouse_backpack"
+  setflag FLAG_WD_GIFT_LIGHTHOUSE_BACKPACK
+  say "Smells of salt. They all do round here."
+  end
+label OwnLighthouseBackpack
+  sayown
+  end

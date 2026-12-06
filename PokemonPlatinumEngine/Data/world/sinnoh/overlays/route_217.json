@@ -2,7 +2,8 @@
   "area": "route_217",
   // A gathering spot of plan 39 · CR2, shown once the crafting kit is in the bag
   "npcs": [
-    {"id": "route_217.gather", "name": "Snow drift", "npcType": "GatherSnow", "x": 304, "y": 327, "facing": "Down", "shownBy": "FLAG_GOT_CRAFTING_KIT"}
+    {"id": "route_217.gather", "name": "Snow drift", "npcType": "GatherSnow", "x": 304, "y": 327, "facing": "Down", "shownBy": "FLAG_GOT_CRAFTING_KIT"},
+    { "id": "route_217.snow_skirt", "name": "Parcel", "npcType": "ItemBall", "x": 304, "y": 309, "facing": "Down", "script": "WardrobeFindSnowSkirt", "hiddenBy": "FLAG_WD_FOUND_SNOW_SKIRT" }
   ],
   "bgmTrack": "sinnoh/route216",
   "trees": "Pine",

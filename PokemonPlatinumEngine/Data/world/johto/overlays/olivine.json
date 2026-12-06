@@ -16,6 +16,7 @@
     "t26_gsmiddleman1": { "name": "Cameron", "script": "Cameron", "still": true, "hiddenBy": "", "shownBy": "FLAG_JOHTO_MET_CAMERONS_FATHER" },
     "t26_gsrivel": { "name": "{rival}", "npcType": "Silver", "still": true, "dialog": [ "..." ] },
     "t26_seaman_2": {
+      "script": "WardrobeGiftBeaconStripes",
       "name": "Sailor",
       "dialog": [
         "The lighthouse keeps every ship off the rocks. Its light comes from a Pokémon, you know."
@@ -28,6 +29,7 @@
       ]
     },
     "t26_seaman_2_2": {
+      "script": "WardrobeGiftLighthouseBackpack",
       "name": "Sailor",
       "dialog": [
         "Sailors come to Olivine from all over. Try the café: it's where we all eat."

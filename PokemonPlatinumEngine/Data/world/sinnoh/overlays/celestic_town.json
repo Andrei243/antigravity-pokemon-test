@@ -34,6 +34,7 @@
       ]
     },
     "ace_trainer_f": {
+      "script": "WardrobeGiftExplorerBackpack",
       "name": "Trainer",
       "dialog": [
         "I climbed all the way up the mountain to see the old ruins here.",

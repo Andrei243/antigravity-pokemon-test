@@ -95,3 +95,15 @@ script BillHome
   endscene
   end
 
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftLavaRunners
+  if flag FLAG_WD_GIFT_LAVA_RUNNERS goto OwnLavaRunners
+  say "My grandson left these running shoes by the door. He has outgrown them."
+  wardrobe give "lava_runners"
+  setflag FLAG_WD_GIFT_LAVA_RUNNERS
+  say "The ground is warm here. In those, you won't notice."
+  end
+label OwnLavaRunners
+  sayown
+  end

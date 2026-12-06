@@ -70,3 +70,16 @@ label Seen
 script PhotoSpot
   photo spot "kanto_pewter_stones"
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftCatchersHat
+  if flag FLAG_WD_GIFT_CATCHERS_HAT goto OwnCatchersHat
+  say "A real bug catcher has a straw hat. I've got two, so you can be a real one too!"
+  wardrobe give "catchers_hat"
+  setflag FLAG_WD_GIFT_CATCHERS_HAT
+  say "Now go and catch something with lots of legs!"
+  end
+label OwnCatchersHat
+  sayown
+  end

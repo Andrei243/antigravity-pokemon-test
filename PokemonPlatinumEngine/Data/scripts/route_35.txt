@@ -15,3 +15,10 @@ label Night
   clearflag FLAG_UNK_1CE
   setflag FLAG_UNK_1CD
   end
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindContestStrawHat
+  setflag FLAG_WD_FOUND_CONTEST_STRAW_HAT
+  wardrobe find "contest_straw_hat"
+  end

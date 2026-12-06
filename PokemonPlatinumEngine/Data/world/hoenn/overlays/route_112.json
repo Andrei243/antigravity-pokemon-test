@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "route_112.cinder_trousers", "name": "Parcel", "npcType": "ItemBall", "x": 163, "y": 73, "facing": "Down", "script": "WardrobeFindCinderTrousers", "hiddenBy": "FLAG_WD_FOUND_CINDER_TROUSERS" }
+  ],
   // Route 112 (plan 21 · H4, part a): the foot of Mt. Chimney between Route 111 and Lavaridge Town, with the cable car's
   // station and the two ways into Fiery Path. Two of Team Magma's grunts stand before the station until the scene at
   // Meteor Falls sends them off (FLAG_HIDE_ROUTE_112_TEAM_MAGMA; route_112.txt), and the cable car then rides up the

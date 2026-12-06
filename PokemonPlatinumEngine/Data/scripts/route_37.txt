@@ -36,3 +36,10 @@ label All
   if not weekday sunday goto NotToday
   call WeekSiblingRibbon
   end
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindTuningSneakers
+  setflag FLAG_WD_FOUND_TUNING_SNEAKERS
+  wardrobe find "tuning_sneakers"
+  end

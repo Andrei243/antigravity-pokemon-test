@@ -24,7 +24,7 @@
   ],
   "people": {
     "sailor": { "name": "Sailor", "script": "Sailor" },
-    "expert_m": { "name": "Old Man", "dialog": [ "Everything that lives needs the sea, even what makes its home on land. And the sea always reaches the shore." ] },
+    "expert_m": { "script": "WardrobeGiftDiverShorts", "name": "Old Man", "dialog": [ "Everything that lives needs the sea, even what makes its home on land. And the sea always reaches the shore." ] },
     "pokefan_f": { "name": "Woman", "script": "PokefanF" },
     "ninja_boy": { "name": "Boy", "dialog": [ "You can see wild Wailmer from the beach here! It's called... um... Wai-Wai-Wailmer watching!" ] },
     "girl_1": { "name": "Girl", "dialog": [ "Wouldn't it be lovely if the whole world were covered in flowers, just like this island?" ] },

@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "viridian_forest.cargo_shorts", "name": "Parcel", "npcType": "ItemBall", "x": 8, "y": 31, "facing": "Down", "script": "WardrobeFindCargoShorts", "hiddenBy": "FLAG_WD_FOUND_CARGO_SHORTS" }
+  ],
   // Viridian Forest (plan 19 · K2), a maze of trees between Route 2's two gates. Its five Bug Catchers are FireRed's
   // own, their teams read from Kanto's trainers.json (plan 18's decision 8) by the trainer each object's script names
   "area": "viridian_forest",

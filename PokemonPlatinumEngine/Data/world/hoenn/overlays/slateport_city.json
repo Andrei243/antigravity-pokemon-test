@@ -14,7 +14,7 @@
   // The harbour's way in from the open water, by the submarine's berth, is a surfer's: shut until then
   "locked": [ 9 ],
   "people": {
-    "slateport_fat_man": { "name": "Man", "dialog": [ "Slateport's market has everything! I came for one thing and left with ten." ] },
+    "slateport_fat_man": { "script": "WardrobeGiftSeasideTee", "name": "Man", "dialog": [ "Slateport's market has everything! I came for one thing and left with ten." ] },
     "slateport_man_1": { "name": "Man", "dialog": [ "Captain Stern builds a submarine in his shipyard. One day he'll explore the sea floor!" ] },
     "slateport_rich_boy": { "name": "Boy", "dialog": [ "The Battle Tent here lends you Pokémon to battle with. You never know what you'll get!" ] },
     "woman_4": { "name": "Woman", "dialog": [ "The Oceanic Museum shows off everything about the sea. Well worth the entrance fee." ] },

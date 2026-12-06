@@ -10,3 +10,10 @@ script OnEnter
   bicycle on
   setflag FLAG_ON_CYCLING_ROAD
   end
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindRoadSneakers
+  setflag FLAG_WD_FOUND_ROAD_SNEAKERS
+  wardrobe find "road_sneakers"
+  end

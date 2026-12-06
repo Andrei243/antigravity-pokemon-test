@@ -164,3 +164,16 @@ label Errand
 label Tomorrow
   say "That's today's errand done. Come by tomorrow."
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftMeadowBow
+  if flag FLAG_WD_GIFT_MEADOW_BOW goto OwnMeadowBow
+  say "You look like someone who stops to smell the flowers. I tied this bow myself!"
+  wardrobe give "meadow_bow"
+  setflag FLAG_WD_GIFT_MEADOW_BOW
+  say "There. Now you match the flower beds."
+  end
+label OwnMeadowBow
+  sayown
+  end

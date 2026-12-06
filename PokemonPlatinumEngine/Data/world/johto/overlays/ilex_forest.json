@@ -16,7 +16,8 @@
   ],
   "signScripts": { "D36R0101_012+1": "Shrine" },
   "npcs": [
-    { "id": "ilex_forest_celebi", "name": "Celebi", "npcType": "Pokemon", "species": "Celebi", "x": 16, "y": 56, "facing": "Down", "level": 0.4, "shownBy": "FLAG_JOHTO_SHOW_ILEX_CELEBI", "script": "Celebi" }
+    { "id": "ilex_forest_celebi", "name": "Celebi", "npcType": "Pokemon", "species": "Celebi", "x": 16, "y": 56, "facing": "Down", "level": 0.4, "shownBy": "FLAG_JOHTO_SHOW_ILEX_CELEBI", "script": "Celebi" },
+    { "id": "ilex_forest.ilex_shirt", "name": "Parcel", "npcType": "ItemBall", "x": 21, "y": 37, "facing": "Down", "script": "WardrobeFindIlexShirt", "hiddenBy": "FLAG_WD_FOUND_ILEX_SHIRT" }
   ],
   "triggers": [
     { "trigger": 8, "script": "ApprenticeStops" }

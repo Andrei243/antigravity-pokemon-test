@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1846 | 1783 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14681 | 14085 | 596 | 18 | 36 |
+| People of the hand-made maps (`map:`) | 1854 | 1791 | 63 | 1 | 0 |
+| Scripts (`script:`) | 14753 | 14157 | 596 | 18 | 36 |
 | People of the world (`world:`) | 8110 | 8071 | 39 | 4 | 0 |
-| **All** | 24969 | 24268 | 701 | 23 | 36 |
+| **All** | 25049 | 24348 | 701 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -22,18 +22,18 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | What | Lines |
 |---|---|
 | a Pokémon's cry | 260 |
-| a question's answers | 1339 |
-| a sign | 1810 |
+| a question's answers | 1344 |
+| a sign | 1814 |
 | a thing's words | 81 |
-| the game's own voice (speaker none) | 333 |
-| the game's own voice (text) | 2507 |
+| the game's own voice (speaker none) | 334 |
+| the game's own voice (text) | 2501 |
 
 ## The cast
 
-- Named characters: 1059 voices (438 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1058 voices (437 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 616 voices.
 - Archetypes in use: 248, with 749 voices to cast (V5).
-- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 445.
+- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 444.
 
 ## Lines by voice
 
@@ -41,14 +41,14 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 
 | Voice | Lines | Shown only |
 |---|---|---|
-| `look:gentleman (any)` | 1223 | 54 |
+| `look:gentleman (any)` | 1238 | 54 |
+| `look:clerk (any)` | 635 | 17 |
 | `rival` | 632 | 21 |
-| `look:clerk (any)` | 626 | 17 |
 | `look:grunt (any)` | 612 | 0 |
-| `look:lady (any)` | 576 | 10 |
-| `look:lass (any)` | 555 | 22 |
-| `look:youngster (any)` | 523 | 32 |
-| `@self` | 445 | 70 |
+| `look:lady (any)` | 586 | 10 |
+| `look:lass (any)` | 563 | 22 |
+| `look:youngster (any)` | 526 | 32 |
+| `@self` | 444 | 70 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
 | `look:scientist (any)` | 330 | 13 |
@@ -57,10 +57,10 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `looker` | 248 | 1 |
 | `class:ace_trainer (any)` | 210 | 0 |
 | `class:hiker (any)` | 202 | 0 |
-| `look:sailor (any)` | 191 | 0 |
+| `look:sailor (any)` | 197 | 0 |
 | `cynthia` | 179 | 1 |
 | `class:fisherman (any)` | 178 | 0 |
-| `look:old_man (any)` | 175 | 4 |
+| `look:old_man (any)` | 177 | 4 |
 | `mom` | 171 | 4 |
 | `look:man (any)` | 164 | 9 |
 | `class:youngster (any)` | 162 | 0 |
@@ -73,7 +73,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:psychic (any)` | 130 | 0 |
 | `look:boy (any)` | 128 | 4 |
 | `class:swimmer_m (any)` | 126 | 0 |
-| `look:fisherman (any)` | 124 | 4 |
+| `look:fisherman (any)` | 126 | 4 |
 | `assistant` | 122 | 3 |
 | `look:guard (any)` | 121 | 0 |
 | `black_belt` | 115 | 14 |
@@ -112,9 +112,9 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `lance` | 68 | 0 |
 | `class:scientist (any)` | 66 | 0 |
 | `class:worker (any)` | 66 | 0 |
+| `collector` | 64 | 0 |
 | `archie` | 62 | 3 |
 | `artist` | 62 | 1 |
-| `collector` | 62 | 0 |
 | `underground_man` | 62 | 0 |
 | `class:battle_girl (any)` | 60 | 0 |
 | `class:beauty (any)` | 60 | 0 |
@@ -191,6 +191,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:super_nerd (any)` | 34 | 0 |
 | `clay` | 34 | 3 |
 | `look:artist (any)` | 34 | 0 |
+| `look:expert_m (any)` | 34 | 0 |
 | `mr_briney` | 34 | 1 |
 | `psychic` | 34 | 1 |
 | `saturn` | 34 | 0 |
@@ -201,7 +202,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:ace_trainer_m (any)` | 32 | 0 |
 | `class:channeler (any)` | 32 | 0 |
 | `giovanni` | 32 | 2 |
-| `look:expert_m (any)` | 32 | 0 |
 | `zinzolin` | 32 | 0 |
 | `kimono_girl` | 31 | 0 |
 | `look:linebacker (any)` | 31 | 0 |
@@ -264,6 +264,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `curator` | 24 | 0 |
 | `korrina` | 24 | 0 |
 | `look:camper (any)` | 24 | 0 |
+| `look:pokemon_breeder_f (any)` | 24 | 0 |
 | `lysandre` | 24 | 1 |
 | `veteran` | 24 | 0 |
 | `wattson` | 24 | 0 |
@@ -272,8 +273,10 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `eusine` | 23 | 0 |
 | `fishing_guru` | 23 | 3 |
 | `hapu` | 23 | 2 |
+| `look:bug_catcher (any)` | 23 | 0 |
 | `look:little_girl (any)` | 23 | 4 |
 | `look:plasma_grunt (any)` | 23 | 0 |
+| `look:pokemon_breeder_m (any)` | 23 | 0 |
 | `mira` | 23 | 5 |
 | `quiz_lady` | 23 | 0 |
 | `skyla` | 23 | 1 |
@@ -285,8 +288,10 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:pokemaniac (any)` | 22 | 0 |
 | `class:sis_and_bro (any)` | 22 | 0 |
 | `fan` | 22 | 0 |
+| `look:ace_trainer_f (any)` | 22 | 1 |
+| `look:guitarist (any)` | 22 | 0 |
 | `look:ninja_boy (any)` | 22 | 0 |
-| `look:pokemon_breeder_f (any)` | 22 | 0 |
+| `look:rich_boy (any)` | 22 | 0 |
 | `nursery_aide` | 22 | 0 |
 | `rika` | 22 | 0 |
 | `schoolboy` | 22 | 0 |
@@ -298,8 +303,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `cowgirl` | 21 | 0 |
 | `juan` | 21 | 0 |
 | `look:announcer (any)` | 21 | 12 |
-| `look:bug_catcher (any)` | 21 | 0 |
-| `look:pokemon_breeder_m (any)` | 21 | 0 |
 | `manager` | 21 | 0 |
 | `bugsy` | 20 | 0 |
 | `camp_warden` | 20 | 0 |
@@ -309,8 +312,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:pkmn_ranger (any)` | 20 | 0 |
 | `class:tuber (any)` | 20 | 0 |
 | `gladion` | 20 | 4 |
-| `look:guitarist (any)` | 20 | 0 |
-| `look:rich_boy (any)` | 20 | 0 |
 | `morty` | 20 | 0 |
 
 ## Casting problems

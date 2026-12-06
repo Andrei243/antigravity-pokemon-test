@@ -11,7 +11,7 @@
     "fat_man": { "name": "Erik", "dialog": [ "Sara and I were supposed to meet here hours ago. Where could she have got to?" ] },
     "youngster": { "name": "Youngster", "dialog": [ "See that Poké Ball in the pen? I tried to pick it up, and it was a Voltorb! It nearly blew up in my hand!" ] },
     "little_boy": { "name": "Boy", "dialog": [ "Have you played the Safari Game yet? You can catch Pokémon there you won't find anywhere else!" ] },
-    "old_man_1": { "name": "Old Man", "dialog": [ "These pens are the Safari Zone's little zoo. The real thing is behind that building to the north." ] },
+    "old_man_1": { "script": "WardrobeGiftWardenShirt", "name": "Old Man", "dialog": [ "These pens are the Safari Zone's little zoo. The real thing is behind that building to the north." ] },
     "lass": { "name": "Girl", "dialog": [ "My father is the Gym Leader here. He's a master of poison, and of hiding things in plain sight." ] },
     "bug_catcher": { "name": "Boy", "script": "SubstituteTutor" },
     "slowpoke": { "name": "Slowpoke", "npcType": "Pokemon", "species": "Slowpoke", "still": true, "dialog": [ "Slowpoke is staring into space. It doesn't seem to have noticed you." ] },

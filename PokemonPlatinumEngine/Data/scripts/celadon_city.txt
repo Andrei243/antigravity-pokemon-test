@@ -1,0 +1,14 @@
+# celadon_city: our own scripts. docs/scripts.md describes the language.
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftDanceSkirt
+  if flag FLAG_WD_GIFT_DANCE_SKIRT goto OwnDanceSkirt
+  say "I took up dancing once and gave it up the same week. Would you like the skirt?"
+  wardrobe give "dance_skirt"
+  setflag FLAG_WD_GIFT_DANCE_SKIRT
+  say "Give it a twirl for me some time."
+  end
+label OwnDanceSkirt
+  sayown
+  end

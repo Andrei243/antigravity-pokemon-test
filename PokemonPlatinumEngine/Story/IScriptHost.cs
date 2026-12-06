@@ -624,6 +624,9 @@ public interface IScriptHost
     /// <summary>Plays a song; null goes back to the theme of the place, and an empty name is silence.</summary>
     void Music(string? song);
     void Fanfare(MusicRole role);
+
+    /// <summary>Puts a garment of <c>clothes.json</c> in the player's wardrobe (plan 47 · WD7a).</summary>
+    void GiveGarment(string id);
     void Sound(string name);
 
     /// <summary>A Pokémon met in the field cries: a species, or one of its forms by name.</summary>

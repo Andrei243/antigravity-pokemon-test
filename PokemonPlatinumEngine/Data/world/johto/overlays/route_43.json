@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "route_43.mahogany_shorts", "name": "Parcel", "npcType": "ItemBall", "x": 529, "y": 97, "facing": "Down", "script": "WardrobeFindMahoganyShorts", "hiddenBy": "FLAG_WD_FOUND_MAHOGANY_SHORTS" }
+  ],
   // Route 43 (plan 20 · J10): the road north from Mahogany Town to the Lake of Rage, its six trainers by their own
   // records. Its Apricorn tree is plan 20 · J6's
   "area": "route_43",

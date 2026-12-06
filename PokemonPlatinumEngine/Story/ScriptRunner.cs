@@ -339,7 +339,7 @@ public sealed partial class ScriptRunner
         Op.SetFlag or Op.ClearFlag or Op.SetVar or Op.AddVar or Op.ClearGreetings or Op.Objective or Op.Request or Op.Tip => false,
         // What is given and taken: the fanfare and the lines are dropped, the bag and the team are as ever
         Op.Give or Op.Find or Op.AddItem or Op.Take or Op.GivePokemon or Op.GiveBadge or Op.GiveMoney or Op.TakeMoney or Op.Heal => false,
-        Op.GiveAccessory or Op.GiveEgg or Op.Seen or Op.NationalDex => false,
+        Op.GiveAccessory or Op.GiveEgg or Op.Seen or Op.NationalDex or Op.Garment => false,
         // A trade is made as given; the trade board's screen is the player's to work (plan 40 · GE8)
         Op.Trade => i.Name == "board" && i.Other == "open",
         // A battle is fought
@@ -1153,6 +1153,19 @@ public sealed partial class ScriptRunner
             case Op.Wardrobe:
                 host.Open(ScriptScreen.Wardrobe, Subject, i.Name.Length > 0 ? i.Name : null);
                 break;
+            case Op.Garment:
+            {
+                // A garment given or found (plan 47 · WD7a): the wardrobe's, to be put on at home
+                var garment = ClothingDatabase.Get(i.Other) ?? throw Wrong(i, $"there is no garment '{i.Other}'");
+                host.GiveGarment(garment.Id);
+                host.Fanfare(MusicRole.FanfareKeyItem);
+                host.Say(null, new List<string>
+                {
+                    Text.Of(i.Name == "find" ? "outfits.foundOne" : "outfits.receivedOne", ("garment", garment.Name)),
+                    Text.Of("outfits.keptAtHome")
+                });
+                break;
+            }
             case Op.Pc:
                 host.Open(i.Name == "halloffame" ? ScriptScreen.HallOfFame : ScriptScreen.Pc, Subject);
                 break;

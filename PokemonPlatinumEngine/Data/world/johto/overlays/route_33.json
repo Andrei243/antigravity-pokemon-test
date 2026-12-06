@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "route_33.azalea_skirt", "name": "Parcel", "npcType": "ItemBall", "x": 467, "y": 469, "facing": "Down", "script": "WardrobeFindAzaleaSkirt", "hiddenBy": "FLAG_WD_FOUND_AZALEA_SKIRT" }
+  ],
   // Route 33 (plan 20 · J5): the short way down from Union Cave to Azalea Town, where it nearly always rains. Its
   // Apricorn trees are plan 20 · J6's
   "area": "route_33",

@@ -37,7 +37,11 @@ internal static partial class ModernUi
         Backdrop(sw, sh);
         ScreenTitle(screen.Name);
         bool forSale = screen.Selected is { } g && !screen.Owns(g.Id);
-        Hints(sw - Margin, 44, Hint("shared.keys.leftRight", "shared.hints.slot"), Hint("shared.keys.z", forSale ? "shared.hints.buy" : "shared.hints.wear"), Hint("shared.keys.esc", "shared.hints.done"));
+        var wear = Hint("shared.keys.z", forSale ? "shared.hints.buy" : "shared.hints.wear");
+        if (screen.HasGroups)
+            Hints(sw - Margin, 44, Hint("shared.keys.leftRight", "shared.hints.slot"), Hint("jukebox.keys.shoulders", "outfits.hint.region"), wear, Hint("shared.keys.esc", "shared.hints.done"));
+        else
+            Hints(sw - Margin, 44, Hint("shared.keys.leftRight", "shared.hints.slot"), wear, Hint("shared.keys.esc", "shared.hints.done"));
         Tabs(new Rectangle(Margin, ContentTop, sw - Margin * 2, 76), SlotTabs, screen.Tab);
 
         float slide = (1f - UiMotion.EaseOut(appear)) * 60f;
@@ -68,13 +72,20 @@ internal static partial class ModernUi
         var list = new Rectangle(Margin + figureW + Gutter - slide, top, listW, ContentBottom - top);
         Panel(list, 34);
         var rows = screen.Rows;
-        bool scrolls = rows.Count > WardrobeScreen.VisibleRows;
-        for (int row = 0; row < WardrobeScreen.VisibleRows && screen.FirstRow + row < rows.Count; row++)
+        var lines = screen.Lines;
+        bool scrolls = lines.Count > WardrobeScreen.VisibleRows;
+        for (int row = 0; row < WardrobeScreen.VisibleRows && screen.FirstRow + row < lines.Count; row++)
         {
-            int index = screen.FirstRow + row;
+            var line = lines[screen.FirstRow + row];
+            var r = RowRect(list, row, 26, scrolls);
+            if (line.Row < 0)
+            {
+                GroupHeading(r, Text.Of($"outfits.group.{line.Heading}"));
+                continue;
+            }
+            int index = line.Row;
             string? id = rows[index];
             var garment = ClothingDatabase.Get(id);
-            var r = RowRect(list, row, 26, scrolls);
             bool selected = index == screen.SelectedIndex;
             var ink = ListRow(r, selected, GarmentName(screen.Slot, id));
             Swatch(new Vector2(r.X + 52, r.Y + r.Height / 2f), garment, selected);
@@ -83,7 +94,7 @@ internal static partial class ModernUi
             else if (screen.Owns(id)) RowValue(r, Text.Of("outfits.owned"), selected ? Color.White : Muted, 26);
             else MoneyRight(r.X + r.Width - 32, r.Y + r.Height / 2f, garment!.Price, 30, selected ? Color.White : garment.Price <= money ? ink : Red);
         }
-        ScrollBar(list, screen.FirstRow, WardrobeScreen.VisibleRows, rows.Count, 26);
+        ScrollBar(list, screen.FirstRow, WardrobeScreen.VisibleRows, lines.Count, 26);
 
         // ---- The money, and the garment under the cursor
         float rx = list.X + listW + Gutter + slide * 2, rw = sw - Margin - rx;
@@ -97,6 +108,15 @@ internal static partial class ModernUi
         GarmentCard(card, screen, money);
 
         if (askingVisible && screen.Selected is { } buying) BuyPrompt(sw, sh, buying, screen.AskIndex, asking);
+    }
+
+    /// <summary>A heading of the home wardrobe, in a row's place: where the clothes under it are from, and a rule after it.</summary>
+    private static void GroupHeading(Rectangle r, string name)
+    {
+        const float size = 26;
+        float y = r.Y + r.Height / 2f, x = r.X + 24, w = UiFonts.Measure(name, size, UiWeight.Black);
+        UiFonts.DrawCentered(name, x, y, size, Muted, UiWeight.Black);
+        UiShapes.Fill(new Rectangle(x + w + 20, y - 1.5f, r.Width - w - 68, 3), 1.5f, Rule);
     }
 
     /// <summary>A garment's colours on the row's disc: its main colour with its second as a band; a cross for none at all.</summary>

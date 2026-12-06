@@ -146,3 +146,10 @@ script SecretPowerMan
 label Refused
   say "Oh, you don't want it? Tell me if you change your mind, okay?"
   end
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindSandstormHat
+  setflag FLAG_WD_FOUND_SANDSTORM_HAT
+  wardrobe find "sandstorm_hat"
+  end

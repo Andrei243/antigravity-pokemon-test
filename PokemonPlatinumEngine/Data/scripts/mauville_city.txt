@@ -185,3 +185,16 @@ script Lopunnite
 label Own
   sayown
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftPedalTee
+  if flag FLAG_WD_GIFT_PEDAL_TEE goto OwnPedalTee
+  say "I got this for riding my bike, but red isn't my colour. You can have it."
+  wardrobe give "pedal_tee"
+  setflag FLAG_WD_GIFT_PEDAL_TEE
+  say "Pedal fast. It looks better in a breeze."
+  end
+label OwnPedalTee
+  sayown
+  end

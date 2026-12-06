@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "route_18.road_sneakers", "name": "Parcel", "npcType": "ItemBall", "x": 144, "y": 314, "facing": "Down", "script": "WardrobeFindRoadSneakers", "hiddenBy": "FLAG_WD_FOUND_ROAD_SNEAKERS" }
+  ],
   // Route 18 (plan 19 · K6, part a): FireRed's map, our words. The foot of the Cycling Road, turning east along the
   // shore to its gate and Fuchsia City; its bird keepers
   "area": "route_18",

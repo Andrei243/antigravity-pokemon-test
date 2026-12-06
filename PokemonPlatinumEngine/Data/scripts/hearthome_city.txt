@@ -112,3 +112,16 @@ script GymGuide
   say "Hey there, champ in the making! Here to take on Fantina? Bad timing, I'm afraid. She's out."
   say "When she's not in her Gym, you'll usually find her at the Contest Hall, watching the Pokémon on stage. Try there!"
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftHearthomeFedora
+  if flag FLAG_WD_GIFT_HEARTHOME_FEDORA goto OwnHearthomeFedora
+  say "I've worn this old hat to every contest in town. It wants a younger head now."
+  wardrobe give "hearthome_fedora"
+  setflag FLAG_WD_GIFT_HEARTHOME_FEDORA
+  say "It suits you. Tip it to a stranger for me."
+  end
+label OwnHearthomeFedora
+  sayown
+  end

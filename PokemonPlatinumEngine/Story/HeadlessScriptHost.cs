@@ -23,6 +23,15 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     public StoryState Story { get; }
     public Party Party { get; }
     public Inventory Bag { get; }
+
+    /// <summary>The clothes given and found (plan 47 · WD7a).</summary>
+    public Wardrobe Wardrobe { get; } = new();
+
+    public void GiveGarment(string id)
+    {
+        Wardrobe.Give(id);
+        Log.Add($"garment {id}");
+    }
     public Poketch Poketch { get; } = new();
     public SafariGame Safari { get; } = new();
     public BugContest BugContest { get; } = new();

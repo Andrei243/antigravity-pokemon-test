@@ -25,7 +25,7 @@
     "man_2": { "name": "Man", "script": "Altarianite", "dialog": [ "I deal in paintings. The museum here has a collection I'd give anything to get my hands on." ] },
     "woman_2": { "name": "Woman", "script": "Woman" },
     "expert_m": { "name": "Old Man", "dialog": [ "The sea doesn't age, you know. Sixty years I've looked at it, and it's as young as the day I first saw it." ] },
-    "expert_f": { "name": "Old Woman", "dialog": [ "My husband asked me to marry him right here, sixty years ago. We still come to watch the waves together." ] },
+    "expert_f": { "script": "WardrobeGiftRibbonBow", "name": "Old Woman", "dialog": [ "My husband asked me to marry him right here, sixty years ago. We still come to watch the waves together." ] },
     "expert_m_2": { "name": "Old Man", "script": "OldManCove" },
     "aqua_member_m": { "name": "Team Aqua Grunt", "script": "WailmerGrunt" },
     "aqua_member_m_2": { "name": "Team Aqua Grunt", "dialog": [ "Once the whole world is the sea's, there'll be beaches everywhere. Won't that be great?" ] },

@@ -87,3 +87,16 @@ label Knows
 label Hm
   say "{forgotten} isn't a move that can be given up like that."
   goto Later
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftWardenShirt
+  if flag FLAG_WD_GIFT_WARDEN_SHIRT goto OwnWardenShirt
+  say "I looked after the pens here for years. I have no use for the old uniform shirt."
+  wardrobe give "warden_shirt"
+  setflag FLAG_WD_GIFT_WARDEN_SHIRT
+  say "The Pokémon will take you for a keeper. Walk gently."
+  end
+label OwnWardenShirt
+  sayown
+  end

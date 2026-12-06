@@ -1,0 +1,266 @@
+{
+  "name": "VeilstoneStoreWear",
+  "displayName": "Veilstone Dept. Store",
+  "bgmTrack": "common/pokemart",
+  "interior": "PokeMart",
+  "trees": "Round",
+  "width": 22,
+  "height": 14,
+  "ground": [
+    "######################",
+    "######################",
+    "######################",
+    "#____________________#",
+    "#________##__________#",
+    "#________##__________#",
+    "#________##__________#",
+    "#______######________#",
+    "#____________________#",
+    "#______######________#",
+    "#____________________#",
+    "#____________________#",
+    "#____________________#",
+    "######################"
+  ],
+  "solid": [
+    "######################",
+    "######################",
+    "###############.######",
+    "####.#...........#####",
+    "#...#....##......#...#",
+    "#...#....##......#...#",
+    "#...#....##......#...#",
+    "#####..######....#####",
+    "#.......####.........#",
+    "#......######........#",
+    "#.##..............##.#",
+    "#....................#",
+    "##..................##",
+    "######################"
+  ],
+  "behaviours": [
+    { "x": 4, "y": 4, "width": 1, "depth": 3, "behaviour": "Counter" },
+    { "x": 17, "y": 4, "width": 1, "depth": 3, "behaviour": "Counter" },
+    { "x": 15, "y": 2, "width": 1, "depth": 1, "behaviour": "Door" },
+    { "x": 1, "y": 7, "width": 4, "depth": 1, "behaviour": "Counter" },
+    { "x": 17, "y": 7, "width": 4, "depth": 1, "behaviour": "Counter" }
+  ],
+  "props": [
+    {
+      "type": "Wardrobe",
+      "x": 1,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 2,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 3,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 5,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 17,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 18,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 19,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 20,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 4,
+      "y": 4,
+      "width": 1,
+      "depth": 3
+    },
+    {
+      "type": "Counter",
+      "x": 17,
+      "y": 4,
+      "width": 1,
+      "depth": 3
+    },
+    {
+      "type": "Rug",
+      "x": 6,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "SideStairsDown",
+      "x": 8,
+      "y": 8,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "SideStairsUp",
+      "x": 10,
+      "y": 8,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 13,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Table",
+      "x": 2,
+      "y": 10,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Table",
+      "x": 18,
+      "y": 10,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 12,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 20,
+      "y": 12,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 1,
+      "y": 7,
+      "width": 4,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 17,
+      "y": 7,
+      "width": 4,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 8,
+      "targetMap": "VeilstoneStore4F",
+      "targetX": 13,
+      "targetY": 8,
+      "targetFacing": "Right"
+    },
+    {
+      "sourceX": 12,
+      "sourceY": 8,
+      "targetMap": "VeilstoneStore5F",
+      "targetX": 6,
+      "targetY": 8,
+      "targetFacing": "Left"
+    },
+    {
+      "sourceX": 15,
+      "sourceY": 2,
+      "targetMap": "VeilstoneStoreElevator",
+      "targetX": 3,
+      "targetY": 6,
+      "targetFacing": "Up"
+    }
+  ],
+  "signboards": [
+    {
+      "x": 13,
+      "y": 2,
+      "text": "B1F: Food and Produce. 1F: Trainers' Zone. 2F: Battle Collection. 3F: TM Corner. 4F: Poké Dolls and Goods. 5F: Sinnoh Wear. Roof: Plaza."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "clerk",
+      "name": "Clerk",
+      "npcType": "Clerk",
+      "x": 3,
+      "y": 5,
+      "facing": "Right",
+      "script": "Clerk"
+    },
+    {
+      "id": "dyer",
+      "name": "Dyer",
+      "npcType": "Lady",
+      "x": 18,
+      "y": 5,
+      "facing": "Left",
+      "script": "Dyer"
+    },
+    {
+      "id": "shopper",
+      "name": "Shopper",
+      "npcType": "Lass",
+      "x": 6,
+      "y": 11,
+      "facing": "Up",
+      "dialog": [
+        "A beanie from Snowpoint, a shirt from Floaroma... It's all of Sinnoh on one floor!"
+      ]
+    },
+    {
+      "id": "shopper_2",
+      "name": "Shopper",
+      "npcType": "Youngster",
+      "x": 15,
+      "y": 10,
+      "facing": "Left",
+      "dialog": [
+        "I'm trying on every cap they have. Nobody has stopped me yet."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

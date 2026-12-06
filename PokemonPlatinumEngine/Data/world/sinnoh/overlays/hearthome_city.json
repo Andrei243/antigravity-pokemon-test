@@ -74,6 +74,7 @@
       ]
     },
     "pokemon_breeder_m_1": {
+      "script": "WardrobeGiftHearthomeFedora",
       "name": "Man",
       "dialog": [
         "People here say hello to strangers, and they mean it.",

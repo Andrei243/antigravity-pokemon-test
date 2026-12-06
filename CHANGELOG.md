@@ -6,6 +6,9 @@ What changes from one release to the next, for players. Every session's close-ou
 
 - In the Lumiose era the first four Wild Zones are open: fenced parks and plazas of long grass whose Pokémon are always out in plain sight, to be thrown a ball at or battled. Each has a keeper at its gate who steps aside once it opens, and green-lit posts either side of the way in. The first opens with your welcome at Hotel Z, and each of the others after the one before.
 - A Rogue Mega Absol runs wild in Wild Zone 1. It Mega Evolves as the battle begins, wrapped in a crimson aura that raises its stats, and it can't be caught or run from; calm it and it leaves its Absolite behind, and Wild Zone 2 opens.
+- Four big stores have a floor of clothes: a new fifth floor in Veilstone's Department Store, under the rooftop, a sixth floor in Celadon's (Kanto) and in Lilycove's, and a seventh in Goldenrod's, each reached by the lift (Veilstone's by the stairs too). Hats, tops, bottoms, shoes and bags in each region's colours, among them knit caps, visors, bandanas, fedoras and wide hats; a dyer works on every floor.
+- Sixty more garments are scattered through Sinnoh, Kanto, Johto and Hoenn: ordinary people give some of them away, and others lie in the field to be found. None of them is sold anywhere.
+- The wardrobe at home now lists your clothes under where they come from, and the shoulder buttons go from one region to the next.
 
 - Monferno and Infernape have new models: Monferno's blue brow, grin, white ruff and toed feet, Infernape's full crown of flame, white waist fur and flared shins.
 - Chimchar, Piplup, Shinx and Kricketot have new models too: Chimchar's big head, bright eyes and three-tongued flame, Piplup's crown, ruff and pointed tail, Shinx's thick tuft, big ears and black ruff, Kricketot's open collar.

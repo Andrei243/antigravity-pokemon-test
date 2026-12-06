@@ -8,7 +8,7 @@
   "people": {
     "girl_1": { "name": "Girl", "dialog": [ "My Azurill is so precious to me. I take it with me everywhere, even to the shops!" ] },
     "expert_m": { "name": "Old Man", "script": "OldMan" },
-    "gentleman": { "name": "Gentleman", "dialog": [ "Have you been to Lavaridge yet? Flannery, the Gym Leader there, is said to be fiery in every way." ] },
+    "gentleman": { "script": "WardrobeGiftAshfallBeanie", "name": "Gentleman", "dialog": [ "Have you been to Lavaridge yet? Flannery, the Gym Leader there, is said to be fiery in every way." ] },
     "azurill": { "name": "Azurill", "npcType": "Pokemon", "species": "Azurill", "script": "Azurill" }
   },
   "signs": {

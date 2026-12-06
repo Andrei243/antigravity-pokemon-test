@@ -14074,3 +14074,26 @@ answer an Intimidate from behind a Substitute, and an Adrenaline Orb goes off th
 asks nothing of a Pokémon behind one; no held berry asks after a Heal Block before it heals (Showdown's berries do,
 in `onTryEatItem`; Platinum's don't); and a Sitrus Berry's quarter is of a Dynamaxed holder's raised HP where
 Showdown's is of its own (`baseMaxhp / 4`).
+
+## The grid stores' clothing floors (plan 47 · WD7a)
+
+Our own; no game of the series has these floors. The list is `docs/plans/decisions/WD-clothing-floors.md`, with the
+user's answers of 2026-12-01.
+
+- **Four floors**: Veilstone's, between its fourth floor and the rooftop ("5F: Sinnoh Wear"; the roof is "Roof" on the
+  signs and keeps its file's name), Celadon's sixth (FireRed's store alone, not HeartGold's), Goldenrod's seventh and
+  Lilycove's sixth. The three imported stores' floors are rooms of ours reached by the lift alone; no imported chunk is
+  touched. Each opens with its store, with no flag, and has a clerk, a dyer and two shoppers.
+- **The lifts**: a question takes six answers, so each asks the lowest floors in a second. A stop's number never
+  changed its meaning: Veilstone's new floor is 7 (between 5, the fourth floor, and 6, the roof), Goldenrod's 8 (7 is
+  its basement), Celadon's and Lilycove's 6.
+- **Today's shapes only**: the floors sell recolours and the kits' hats. The rows of WD4's shapes and of the tops
+  `clothes.json` cannot yet name (jacket, buttoned coat, vest, robe) are owed: 16 in Veilstone, 10 in Celadon, 11 in
+  Goldenrod, 8 in Lilycove.
+- **Scattered garments**: fifteen to each of the four regions, thirty given by a person of the area (their own lines
+  afterwards) and thirty lying in a ball, each once; none is on any counter. A found one is a ball with a script and no
+  item, so nothing new is saved: its flag is a story flag and the garment is in `SaveData.Wardrobe`.
+- **The home wardrobe's headings** come from the data, not the save: a garment sold in two regions stands under the
+  first (a Navy Beret bought in Lumiose is under Sinnoh), the given and the found under one heading, "FOUND". A
+  boutique's list is as it was.
+- Garment names and descriptions are English only; the new rooms' and people's lines wait for their translation.

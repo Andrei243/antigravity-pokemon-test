@@ -73,6 +73,7 @@
       ]
     },
     "pokemon_breeder_f": {
+      "script": "WardrobeGiftSunyshoreSneakers",
       "name": "Pokémon Breeder",
       "dialog": [
         "Sunyshore is one of the busiest ports in Sinnoh.",

@@ -28,7 +28,7 @@
     "old_man_1": { "name": "Old Man", "script": "OldMan" },
     "old_man_2": { "name": "Old Man", "dialog": [ "I'm putting up a building on this plot. My Machop is flattening the ground for me." ] },
     "machop": { "name": "Machop", "script": "Machop" },
-    "sailor": { "name": "Sailor", "dialog": [ "The S.S. Anne only drops anchor here once a year. People come from all over to see her." ] },
+    "sailor": { "script": "WardrobeGiftFishersCap", "name": "Sailor", "dialog": [ "The S.S. Anne only drops anchor here once a year. People come from all over to see her." ] },
     "vermilion_ferry_sailor": { "name": "Sailor", "script": "FerrySailor", "still": true },
     "scientist": { "name": "Aide", "script": "OaksAide" }
   },

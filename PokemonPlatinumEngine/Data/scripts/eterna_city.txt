@@ -394,3 +394,16 @@ script CynthiaWaits
   say "Oh, wait! Please don't go without this Pokémon Egg. I'd really like you to have it."
   walk player left 1
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftEternaHeadband
+  if flag FLAG_WD_GIFT_ETERNA_HEADBAND goto OwnEternaHeadband
+  say "I always carry a spare headband through the forest. You have this one."
+  wardrobe give "eterna_headband"
+  setflag FLAG_WD_GIFT_ETERNA_HEADBAND
+  say "Keep the leaves out of your eyes out there."
+  end
+label OwnEternaHeadband
+  sayown
+  end

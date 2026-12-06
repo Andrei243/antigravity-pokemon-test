@@ -57,6 +57,7 @@
       ]
     },
     "collector_1": {
+      "script": "WardrobeGiftMudproofShorts",
       "name": "Collector",
       "dialog": [
         "The Great Marsh is different from one day to the next.",

@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "route_13.safari_backpack", "name": "Parcel", "npcType": "ItemBall", "x": 368, "y": 276, "facing": "Down", "script": "WardrobeFindSafariBackpack", "hiddenBy": "FLAG_WD_FOUND_SAFARI_BACKPACK" }
+  ],
   // Route 13 (plan 19 · K6, part a): FireRed's map, our words. The coastal road of fences and tall grass west from
   // Route 12's foot toward Fuchsia City, with its trainers and a tree that falls to Cut
   "area": "route_13",

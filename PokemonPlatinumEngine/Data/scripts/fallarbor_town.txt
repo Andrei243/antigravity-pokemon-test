@@ -23,3 +23,16 @@ script Azurill
   cry "Azurill"
   say "Rii, riii!"
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftAshfallBeanie
+  if flag FLAG_WD_GIFT_ASHFALL_BEANIE goto OwnAshfallBeanie
+  say "The ash gets in your hair without a proper cap. Please, take my spare."
+  wardrobe give "ashfall_beanie"
+  setflag FLAG_WD_GIFT_ASHFALL_BEANIE
+  say "Shake it out before you go indoors."
+  end
+label OwnAshfallBeanie
+  sayown
+  end

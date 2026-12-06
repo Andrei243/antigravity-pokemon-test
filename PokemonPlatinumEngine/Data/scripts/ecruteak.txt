@@ -37,3 +37,16 @@ script RivalBumps
 script PhotoSpot
   photo spot "johto_ecruteak_lanes"
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftDancersBow
+  if flag FLAG_WD_GIFT_DANCERS_BOW goto OwnDancersBow
+  say "A dancer dropped this bow and told me to give it to someone who walks gracefully. Close enough!"
+  wardrobe give "dancers_bow"
+  setflag FLAG_WD_GIFT_DANCERS_BOW
+  say "The theatre would approve, I think."
+  end
+label OwnDancersBow
+  sayown
+  end

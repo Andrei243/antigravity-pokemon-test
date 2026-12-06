@@ -74,29 +74,31 @@ public partial class FinalInteriorTests
     [Fact]
     public void TheStoresFloorsAreJoinedByEscalatorsBesideTheirFlights()
     {
+        // The clothing floor (plan 47 · WD7a) stands between the fourth floor and the roof
+        var stairs = Store.Take(5).Append("VeilstoneStoreWear").Append(Store[5]).ToArray();
         // B1F, 1F ... 5F: an escalator up on every floor but the roof and one down on every floor but the basement,
         // each a warp with its flight beside it (on the side the original's model stands) and its mat on the other
-        for (int i = 0; i < Store.Length; i++)
+        for (int i = 0; i < stairs.Length; i++)
         {
-            var floor = Room(Store[i]);
+            var floor = Room(stairs[i]);
             Assert.Equal(InteriorStyle.PokeMart, floor.Interior);
-            var up = floor.Warps.SingleOrDefault(w => i + 1 < Store.Length && w.TargetMap == Store[i + 1]);
-            var down = floor.Warps.SingleOrDefault(w => i > 0 && w.TargetMap == Store[i - 1]);
-            Assert.Equal(i + 1 < Store.Length, up != null);
+            var up = floor.Warps.SingleOrDefault(w => i + 1 < stairs.Length && w.TargetMap == stairs[i + 1]);
+            var down = floor.Warps.SingleOrDefault(w => i > 0 && w.TargetMap == stairs[i - 1]);
+            Assert.Equal(i + 1 < stairs.Length, up != null);
             Assert.Equal(i > 0, down != null);
             if (up != null)
             {
                 Assert.Contains(floor.Props, p => p.Type == PropType.SideStairsUp && p.Y == up.SourceY && p.X + p.Width == up.SourceX);
-                Assert.True(floor.IsWalkable(up.SourceX + 1, up.SourceY), $"{Store[i]}: nobody can step onto its way up");
+                Assert.True(floor.IsWalkable(up.SourceX + 1, up.SourceY), $"{stairs[i]}: nobody can step onto its way up");
                 // One comes off it upstairs beside the way back down, walking away from it
-                var back = Room(up.TargetMap).Warps.Single(w => w.TargetMap == Store[i]);
+                var back = Room(up.TargetMap).Warps.Single(w => w.TargetMap == stairs[i]);
                 Assert.Equal((back.SourceX - 1, back.SourceY, Direction.Left), (up.TargetX, up.TargetY, up.TargetFacing));
             }
             if (down != null)
             {
                 Assert.Contains(floor.Props, p => p.Type == PropType.SideStairsDown && p.Y == down.SourceY && p.X == down.SourceX + 1);
-                Assert.True(floor.IsWalkable(down.SourceX - 1, down.SourceY), $"{Store[i]}: nobody can step onto its way down");
-                var back = Room(down.TargetMap).Warps.Single(w => w.TargetMap == Store[i]);
+                Assert.True(floor.IsWalkable(down.SourceX - 1, down.SourceY), $"{stairs[i]}: nobody can step onto its way down");
+                var back = Room(down.TargetMap).Warps.Single(w => w.TargetMap == stairs[i]);
                 Assert.Equal((back.SourceX + 1, back.SourceY, Direction.Right), (down.TargetX, down.TargetY, down.TargetFacing));
             }
         }
@@ -107,26 +109,28 @@ public partial class FinalInteriorTests
     {
         var car = Room("VeilstoneStoreElevator");
         var ways = car.WarpsAt(3, 7).ToList();
-        Assert.Equal(Store.Order(), ways.Select(w => w.TargetMap).Order());
+        Assert.Equal(Store.Append("VeilstoneStoreWear").Order(), ways.Select(w => w.TargetMap).Order());
         Assert.All(ways, w => Assert.StartsWith("FLAG_VEILSTONE_STORE_LIFT_AT_", w.From));
         Assert.Contains(car.Props, p => p.Type == PropType.LiftIndicator);
-        string[] flags = { "B1F", "1F", "2F", "3F", "4F", "5F" };
-        for (int i = 0; i < Store.Length; i++)
+        // The clothing floor (plan 47 · WD7a) is the car's seventh stop, whatever stands between which
+        string[] flags = { "B1F", "1F", "2F", "3F", "4F", "5F", "WEAR" };
+        string[] floors = Store.Append("VeilstoneStoreWear").ToArray();
+        for (int i = 0; i < floors.Length; i++)
         {
             // Every floor's lift doors are a warp in its back wall on a tile of the behaviour Door, into the car
-            var floor = Room(Store[i]);
+            var floor = Room(floors[i]);
             var doors = floor.Warps.Single(w => w.TargetMap == "VeilstoneStoreElevator");
             Assert.Equal(TileBehavior.Door, floor.BehaviourAt(doors.SourceX, doors.SourceY));
             Assert.Equal((3, 6, Direction.Up), (doors.TargetX, doors.TargetY, doors.TargetFacing));
             // Coming to a floor says where the car stands, and the car's door leads back out below that floor's doors
             var host = new HeadlessScriptHost();
-            host.Story.Set("FLAG_VEILSTONE_STORE_LIFT_AT_" + flags[(i + 3) % 6]);
-            Run("OnEnter", Store[i], host);
+            host.Story.Set("FLAG_VEILSTONE_STORE_LIFT_AT_" + flags[(i + 3) % flags.Length]);
+            Run("OnEnter", floors[i], host);
             Assert.Equal(i + 1, host.Story.Var("VAR_VEILSTONE_STORE_LIFT_FLOOR"));
             Assert.Equal(new[] { "FLAG_VEILSTONE_STORE_LIFT_AT_" + flags[i] }, flags.Select(f => "FLAG_VEILSTONE_STORE_LIFT_AT_" + f).Where(host.Story.Has));
             car.ApplyDoors(host.Story.Has);
             var open = car.GetWarpAt(3, 7)!;
-            Assert.Equal((Store[i], doors.SourceX, doors.SourceY + 1, Direction.Down), (open.TargetMap, open.TargetX, open.TargetY, open.TargetFacing));
+            Assert.Equal((floors[i], doors.SourceX, doors.SourceY + 1, Direction.Down), (open.TargetMap, open.TargetX, open.TargetY, open.TargetFacing));
             Assert.True(floor.IsWalkable(open.TargetX, open.TargetY));
         }
 
@@ -141,14 +145,19 @@ public partial class FinalInteriorTests
         var roof = Ride(2, 0);
         Assert.Contains("Going up", Said(roof));
         Assert.Contains(roof.Log, l => l.Contains("VeilstoneStore5F"));
-        var basement = Ride(2, 4, 1);
+        var basement = Ride(2, 4, 2);
         Assert.Contains("Going down", Said(basement));
         Assert.Contains(basement.Log, l => l.Contains("VeilstoneStoreB1F"));
-        var same = Ride(4, 2);
+        var same = Ride(4, 3);
         Assert.Contains("already", Said(same));
         Assert.DoesNotContain(same.Log, l => l.Contains("VeilstoneStore"));
         var never = Ride(4, 5);
         Assert.DoesNotContain(never.Log, l => l.Contains("VeilstoneStore"));
+        // The clothing floor is between the fourth floor and the roof, both ways
+        Assert.Contains("Going up", Said(Ride(5, 1)));
+        Assert.Contains("Going down", Said(Ride(6, 1)));
+        Assert.Contains("Going up", Said(Ride(7, 0)));
+        Assert.Contains("Going down", Said(Ride(7, 2)));
     }
 
     [Fact]

@@ -221,3 +221,16 @@ script TrainingHallSign
   speaker "Sign"
   say "SUNYSHORE TRAINING HALL" "Drills for every Pokémon, free of charge. Train hard, train often!"
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftSunyshoreSneakers
+  if flag FLAG_WD_GIFT_SUNYSHORE_SNEAKERS goto OwnSunyshoreSneakers
+  say "I bought two pairs by mistake. Yellow is a good colour on a traveller."
+  wardrobe give "sunyshore_sneakers"
+  setflag FLAG_WD_GIFT_SUNYSHORE_SNEAKERS
+  say "Run along the walkways and show them off!"
+  end
+label OwnSunyshoreSneakers
+  sayown
+  end

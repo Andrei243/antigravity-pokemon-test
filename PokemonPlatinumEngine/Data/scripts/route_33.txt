@@ -1,0 +1,8 @@
+# route_33: our own scripts. docs/scripts.md describes the language.
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindAzaleaSkirt
+  setflag FLAG_WD_FOUND_AZALEA_SKIRT
+  wardrobe find "azalea_skirt"
+  end
