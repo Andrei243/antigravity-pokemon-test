@@ -28,6 +28,7 @@
     "buneary_2": { "name": "Buneary" },
     "pachirisu": { "name": "Pachirisu" },
     "rancher_1": {
+      "script": "WardrobeGiftHoneyTee",
       "name": "Rancher",
       "dialog": [
         "Take a deep breath. Go on!",

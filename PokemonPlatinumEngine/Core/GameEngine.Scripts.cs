@@ -1850,6 +1850,7 @@ public partial class GameEngine
         }
 
         public void Fanfare(MusicRole role) => AudioManager.PlayFanfare(role);
+        public void GiveGarment(string id) => game.flow.Wardrobe.Give(id);
 
         public void Sound(string name) => AudioManager.PlaySound(name);
 

@@ -14,3 +14,10 @@ script BlackBelt
 label Given
   say "There's a little tower of stones on Route 209 with one missing. If you ask me, that stone belongs there."
   end
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindBerryBackpack
+  setflag FLAG_WD_FOUND_BERRY_BACKPACK
+  wardrobe find "berry_backpack"
+  end

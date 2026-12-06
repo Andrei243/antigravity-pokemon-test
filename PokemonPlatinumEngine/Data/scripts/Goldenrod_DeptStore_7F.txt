@@ -1,0 +1,22 @@
+# Goldenrod's Department Store, the seventh floor, Johto Wear, reached by the lift (plan 47 · WD7a): a floor of clothes of ours, in no original. Its clerk sells the floor's stock of clothes.json, its
+# dyer dyes; the lines are our own.
+
+
+# The clothes clerk: the floor's stock, tried on and bought on the wardrobe screen
+script Clerk
+  speaker "Clerk"
+  say "Welcome to Johto Wear! Old styles and new, all under one roof."
+  wardrobe "goldenrod"
+  speaker "Clerk"
+  say "Please come again soon!"
+  end
+
+
+# The dyer (plan 43 · LF3's counter): a garment owned, a dye, the fee and the dye's berry
+script Dyer
+  speaker "Dyer"
+  say "Goldenrod has every colour you can think of. Which shall it be?"
+  wardrobe dye "goldenrod"
+  speaker "Dyer"
+  say "Give it a little while to dry, and the colour will stay."
+  end

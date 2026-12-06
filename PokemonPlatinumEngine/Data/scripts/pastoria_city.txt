@@ -306,3 +306,16 @@ label Gone
   setflag FLAG_TALKED_TO_PASTORIA_CITY_GRUNT_M
   endscene
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftMudproofShorts
+  if flag FLAG_WD_GIFT_MUDPROOF_SHORTS goto OwnMudproofShorts
+  say "These shorts came back from the Great Marsh without a spot. I don't trust them. Take them!"
+  wardrobe give "mudproof_shorts"
+  setflag FLAG_WD_GIFT_MUDPROOF_SHORTS
+  say "The mud slides right off. Uncanny, isn't it?"
+  end
+label OwnMudproofShorts
+  sayown
+  end

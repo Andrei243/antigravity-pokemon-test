@@ -1,0 +1,301 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using PokemonPlatinumEngine.Core;
+using PokemonPlatinumEngine.Data;
+using PokemonPlatinumEngine.Overworld;
+using PokemonPlatinumEngine.Story;
+using PokemonPlatinumEngine.UI;
+using Wardrobe = PokemonPlatinumEngine.Models.Wardrobe;
+
+namespace PokemonPlatinumTests;
+
+/// <summary>
+/// The clothing floors of the grid stores and the garments scattered through their lands (plan 47 · WD7a): what each
+/// floor sells, who gives what, what lies where, the lifts that reach the floors and the home wardrobe's headings.
+/// </summary>
+public class ClothingFloorTests
+{
+    /// <summary>The floors' rooms, laid out like the stores' own, their back wall three rows deep.</summary>
+    public static readonly string[] Rooms = { "VeilstoneStoreWear", "CeladonCity_DepartmentStore_6F", "Goldenrod_DeptStore_7F", "LilycoveCity_DepartmentStore_6F" };
+
+    private static readonly string[] Regions = { "sinnoh", "kanto", "johto", "hoenn" };
+
+    private static IEnumerable<Garment> Scattered => ClothingDatabase.All.Where(g => g.Found != null);
+
+    /// <summary>Every <c>wardrobe give</c> and <c>wardrobe find</c> of the scripts: how, the garment and the script.</summary>
+    private static List<(string How, string Garment, Script Script)> Handed() =>
+        ScriptLibrary.Default.All.SelectMany(s => s.Code.Where(i => i.Op == Op.Garment).Select(i => (i.Name, i.Other, s))).ToList();
+
+    private static (HeadlessScriptHost Host, ScriptRunner Runner) Run(Script script, NPC? subject = null, HeadlessScriptHost? host = null)
+    {
+        host ??= new HeadlessScriptHost();
+        var runner = new ScriptRunner(ScriptLibrary.Default, host);
+        runner.Start(script, subject);
+        runner.RunToEnd();
+        return (host, runner);
+    }
+
+    // ------------------------------------------------------------------ the data
+
+    [Theory]
+    [InlineData("veilstone", 20)]
+    [InlineData("celadon", 20)]
+    [InlineData("goldenrod", 19)]
+    [InlineData("lilycove", 22)]
+    public void AFloorSellsItsOwnRowsOfTodaysShapes(string floor, int rows)
+    {
+        var stock = ClothingDatabase.Stock(floor);
+        Assert.Equal(rows, stock.Count);
+        Assert.All(stock, g => Assert.Null(g.Found));
+        // The shapes of WD4 and the kit's tops that clothes.json can't yet name are owed: nothing here asks for them
+        Assert.All(stock, g => Assert.False(g.Coat || g.Scarf, g.Id));
+        // Sold on this floor alone
+        foreach (var (other, ids) in ClothingDatabase.Boutiques)
+            if (other != floor) Assert.Empty(ids.Intersect(stock.Select(g => g.Id)));
+    }
+
+    [Fact]
+    public void EachLandHasFifteenGarmentsThatNoCounterSells()
+    {
+        Assert.Equal(Regions, Scattered.Select(g => g.Found!).Distinct());
+        Assert.All(Regions, region => Assert.Equal(15, Scattered.Count(g => g.Found == region)));
+        var sold = ClothingDatabase.Boutiques.Values.SelectMany(ids => ids).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        Assert.All(Scattered, g =>
+        {
+            Assert.DoesNotContain(g.Id, sold);
+            // A free garment is everyone's from the start, which one to be found is not
+            Assert.False(g.IsFree, g.Id);
+        });
+        Assert.Equal(ClothingDatabase.All.Count, ClothingDatabase.All.Select(g => g.Name).Distinct().Count());
+    }
+
+    [Fact]
+    public void EveryScatteredGarmentIsGivenOrFoundOnceAndAboutHalfOfEach()
+    {
+        var handed = Handed();
+        Assert.Equal(Scattered.Select(g => g.Id).OrderBy(id => id), handed.Select(h => h.Garment).OrderBy(id => id));
+        Assert.Equal(30, handed.Count(h => h.How == "give"));
+        Assert.Equal(30, handed.Count(h => h.How == "find"));
+        foreach (string region in Regions)
+            Assert.InRange(handed.Count(h => h.How == "give" && ClothingDatabase.Get(h.Garment)!.Found == region), 7, 8);
+    }
+
+    [Fact]
+    public void EveryGarmentWithAPriceStandsUnderAHeading()
+    {
+        Assert.All(ClothingDatabase.All.Where(g => !g.IsFree), g => Assert.NotNull(ClothingDatabase.HomeOf(g.Id)));
+        Assert.All(ClothingDatabase.Boutiques.Keys, key => Assert.Single(ClothingDatabase.Homes, h => h.Boutiques.Contains(key)));
+        foreach (string home in ClothingDatabase.Homes.Select(h => h.Id).Append(ClothingDatabase.FoundHome))
+            Assert.NotEqual($"outfits.group.{home}", Text.Of($"outfits.group.{home}"));
+        // A garment sold in two regions is under the first; a dyed one stands with its plain one
+        Assert.Equal("sinnoh", ClothingDatabase.HomeOf("navy_beret"));
+        Assert.Equal("kalos", ClothingDatabase.HomeOf("cream_beret"));
+        Assert.Equal("hoenn", ClothingDatabase.HomeOf("straw_hat~mint"));
+        Assert.Equal(ClothingDatabase.FoundHome, ClothingDatabase.HomeOf("lake_tee~mint"));
+        Assert.Null(ClothingDatabase.HomeOf("no_hat"));
+    }
+
+    // ------------------------------------------------------------------ the home wardrobe
+
+    [Fact]
+    public void AtHomeTheClothesStandUnderWhereTheyAreFromAndTheShouldersGoBetween()
+    {
+        var wardrobe = new Wardrobe();
+        foreach (string id in new[] { "meadow_bow", "straw_hat", "red_cap", "cream_beret", "sun_hat", "navy_beret" }) wardrobe.Give(id);
+        var screen = new WardrobeScreen();
+        screen.Open(wardrobe);
+
+        // The look's own and the free hat, then Sinnoh (in the file's order), Kanto, Hoenn, Kalos and the found
+        Assert.Equal(new[] { null, "no_hat", "navy_beret", "red_cap", "sun_hat", "straw_hat", "cream_beret", "meadow_bow" }, screen.Rows);
+        Assert.Equal(new[] { "sinnoh", "kanto", "hoenn", "kalos", "found" }, screen.Lines.Where(l => l.Row < 0).Select(l => l.Heading));
+        Assert.Equal(screen.Rows.Count + 5, screen.Lines.Count);
+        Assert.True(screen.HasGroups);
+
+        foreach (int row in new[] { 2, 4, 5, 6, 7, 0 })
+        {
+            screen.JumpGroup(1);
+            Assert.Equal(row, screen.SelectedIndex);
+            // The row under the cursor is on show, with its heading
+            int line = screen.Lines.ToList().FindIndex(l => l.Row == row);
+            Assert.InRange(line, screen.FirstRow, screen.FirstRow + WardrobeScreen.VisibleRows - 1);
+            if (line > 0 && screen.Lines[line - 1].Row < 0) Assert.True(screen.FirstRow <= line - 1, $"row {row}'s heading is off the list");
+        }
+        screen.JumpGroup(-1);
+        Assert.Equal(7, screen.SelectedIndex);
+
+        // Up and down go from garment to garment, over the headings
+        screen.Move(-1);
+        Assert.Equal("cream_beret", screen.Selected!.Id);
+    }
+
+    [Fact]
+    public void ABoutiqueHasNoHeadings()
+    {
+        var screen = new WardrobeScreen();
+        screen.Open(new Wardrobe(), ClothingDatabase.Stock("lilycove"), "Lilycove");
+        Assert.False(screen.HasGroups);
+        Assert.Equal(screen.Rows.Count, screen.Lines.Count);
+        screen.JumpGroup(1);
+        Assert.Equal(0, screen.SelectedIndex);
+    }
+
+    // ------------------------------------------------------------------ the gifts and the finds
+
+    [Fact]
+    public void AGiftIsGivenOnceAndTheirOwnLinesFollow()
+    {
+        var script = Handed().Single(h => h.Garment == "meadow_bow").Script;
+        var lass = new NPC { Name = "Lass", Script = script.Name, DialogLines = new() { "With flowers on every side." } };
+        var (host, _) = Run(script, lass);
+        Assert.True(host.Wardrobe.Owns("meadow_bow"));
+        Assert.Contains("garment meadow_bow", host.Log);
+        Assert.True(host.Story.Has("FLAG_WD_GIFT_MEADOW_BOW"));
+        Assert.Empty(host.Problems);
+
+        host.Log.Clear();
+        Run(script, lass, host);
+        Assert.DoesNotContain("garment meadow_bow", host.Log);
+    }
+
+    [Fact]
+    public void EveryGiftAndFindRunsAndKeepsItsGarment()
+    {
+        foreach (var (how, garment, script) in Handed())
+        {
+            var who = new NPC { Name = "who", DialogLines = new() { "A line." }, HiddenBy = how == "find" ? $"FLAG_WD_FOUND_{garment.ToUpperInvariant()}" : null };
+            var (host, _) = Run(script, who);
+            Assert.True(host.Wardrobe.Owns(garment), script.FullName);
+            Assert.True(host.Story.Has($"FLAG_WD_{(how == "find" ? "FOUND" : "GIFT")}_{garment.ToUpperInvariant()}"), script.FullName);
+            Assert.Empty(host.Problems);
+        }
+    }
+
+    [Fact]
+    public void EveryGarmentIsComeToOnTheMapsOfItsLand()
+    {
+        MapDatabase.Initialize();
+        var handed = Handed();
+        foreach (string region in Regions)
+        {
+            var start = RegionDatabase.Get(region)!.Start!;
+            var starts = region == RegionDatabase.Sinnoh ? WorldWalk.StoryArrivals.Prepend(start).ToArray()
+                : region == RegionDatabase.Kanto ? WorldWalk.FallenTo.Prepend(start).ToArray() : new[] { start };
+            var walked = WorldWalk.From(MapDatabase.Get, starts);
+            var maps = RegionDatabase.Get(region)!.Maps.Concat(walked.Keys.Select(m => m.Name)).Distinct().Select(MapDatabase.Get).Distinct().ToList();
+            foreach (var (how, garment, script) in handed.Where(h => ClothingDatabase.Get(h.Garment)!.Found == region))
+            {
+                var found = maps.SelectMany(m => m.Everyone.Where(n => n.Script == script.Name && n.ScriptFile == script.File).Select(n => (Map: m, Who: n))).ToList();
+                var (map, who) = Assert.Single(found);
+                Assert.Equal(how == "find", who.IsItemBall);
+                Assert.True(walked.TryGetValue(map, out var tiles), $"{garment}: {map.Name} is never come to");
+                Assert.Contains(tiles!, t => Math.Abs(t.X - who.GridX) + Math.Abs(t.Y - who.GridY) is 1 or 2);
+                if (how == "find")
+                {
+                    Assert.Equal($"FLAG_WD_FOUND_{garment.ToUpperInvariant()}", who.HiddenBy);
+                    Assert.Equal(script.File, map.AreaAt(who.GridX, who.GridY)?.Key);
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void ABallHoldsAnItemOrAScriptOfItsOwn()
+    {
+        var record = new MapFile.NpcRecord { Id = "parcel", Name = "Parcel", NpcType = NPC.ItemBallType, X = 1, Y = 1, Script = "WardrobeFind", HiddenBy = "FLAG_X" };
+        Assert.Null(MapFile.BuildNpc(record, "test").Item);
+        record.Script = null;
+        Assert.Throws<InvalidDataException>(() => MapFile.BuildNpc(record, "test"));
+        record.Script = "WardrobeFind";
+        record.HiddenBy = null;
+        Assert.Throws<InvalidDataException>(() => MapFile.BuildNpc(record, "test"));
+    }
+
+    // ------------------------------------------------------------------ the floors
+
+    [Theory]
+    [InlineData("VeilstoneStoreWear", "veilstone")]
+    [InlineData("CeladonCity_DepartmentStore_6F", "celadon")]
+    [InlineData("Goldenrod_DeptStore_7F", "goldenrod")]
+    [InlineData("LilycoveCity_DepartmentStore_6F", "lilycove")]
+    public void AFloorsClerkSellsAndItsDyerDyes(string room, string floor)
+    {
+        MapDatabase.Initialize();
+        var map = MapDatabase.Get(room);
+        Assert.Equal(room, map.Name);
+        foreach (var person in map.Everyone)
+        {
+            Assert.False(map.IsSolid(person.GridX, person.GridY), $"{room}: {person.Name} stands in something");
+            Assert.True(person.Script != null || person.DialogLines.Count > 0, $"{room}: {person.Name} has nothing to say");
+        }
+        Assert.Contains($"open Wardrobe {floor}", Run(ScriptLibrary.Default.In(room, "Clerk")!).Host.Log);
+        Assert.Contains($"open Wardrobe dye:{floor}", Run(ScriptLibrary.Default.In(room, "Dyer")!).Host.Log);
+
+        // From where the lift puts the player down, both counters are spoken to across and the way back stands open
+        var door = map.Warps.Single(w => w.TargetMap.Contains("Elevator"));
+        var walked = WorldWalk.From(name => name == room ? map : MapDatabase.Get(name), new MapSpot(room, door.SourceX, door.SourceY + 1, Direction.Down))[map];
+        Assert.Contains((door.SourceX, door.SourceY + 1), walked);
+        foreach (var who in map.Everyone.Where(n => n.Script is "Clerk" or "Dyer"))
+            Assert.Contains(walked, t => Math.Abs(t.X - who.GridX) == 2 && t.Y == who.GridY);
+    }
+
+    [Theory]
+    [InlineData("VeilstoneStoreElevator", "Attendant", "0", "ROOFTOP", "VeilstoneStore5F")]
+    [InlineData("VeilstoneStoreElevator", "Attendant", "1", "5F", "VeilstoneStoreWear")]
+    [InlineData("VeilstoneStoreElevator", "Attendant", "4,0", "2F", "VeilstoneStore2F")]
+    [InlineData("VeilstoneStoreElevator", "Attendant", "4,2", "B1F", "VeilstoneStoreB1F")]
+    [InlineData("celadon_city_department_store_elevator", "Panel", "0", "6F", "CeladonCity_DepartmentStore_6F")]
+    [InlineData("celadon_city_department_store_elevator", "Panel", "4,0", "2F", "CeladonCity_DepartmentStore_2F")]
+    [InlineData("goldenrod_department_store_elevator", "Attendant", "0", "7F", "Goldenrod_DeptStore_7F")]
+    [InlineData("goldenrod_department_store_elevator", "Attendant", "4,0", "3F", "Goldenrod_DeptStore_3F")]
+    [InlineData("goldenrod_department_store_elevator", "Attendant", "4,3", "B1F", "Goldenrod_DeptStore_Basement")]
+    public void ALiftRidesToTheFloorAsked(string place, string name, string answers, string floor, string map)
+    {
+        // The attendant of the lift is somebody on the car's map, whom the script turns about
+        MapDatabase.Initialize();
+        var host = new HeadlessScriptHost
+        {
+            Map = place switch
+            {
+                "VeilstoneStoreElevator" => MapDatabase.Get("VeilstoneStoreElevator"),
+                "goldenrod_department_store_elevator" => MapDatabase.Get("Goldenrod_DeptStore_Elevator"),
+                _ => null
+            }
+        };
+        foreach (string answer in answers.Split(',')) host.Answers.Enqueue(int.Parse(answer));
+        Run(ScriptLibrary.Default.In(place, name)!, host: host);
+        Assert.True(host.Log.Any(l => l.StartsWith($"warp {map} ", StringComparison.Ordinal)), $"{floor}: {string.Join("; ", host.Log)}");
+        Assert.Empty(host.Problems);
+    }
+
+    /// <summary>The Lilycove lift moves the car and its doorway lets the player out at the floor it stands at.</summary>
+    [Theory]
+    [InlineData("0", 6, "LilycoveCity_DepartmentStore_6F")]
+    [InlineData("4,0", 2, "LilycoveCity_DepartmentStore_2F")]
+    [InlineData("4,1", 1, "LilycoveCity_DepartmentStore_1F")]
+    public void LilycovesLiftMovesTheCar(string answers, int floor, string map)
+    {
+        var host = new HeadlessScriptHost();
+        foreach (string answer in answers.Split(',')) host.Answers.Enqueue(int.Parse(answer));
+        const string place = "lilycove_city_department_store_elevator";
+        Run(ScriptLibrary.Default.In(place, "Attendant")!, new NPC { Name = "Lift Attendant" }, host);
+        Assert.Equal(floor, host.Story.Var("VAR_DEPT_STORE_FLOOR"));
+        Run(ScriptLibrary.Default.In(place, "Out")!, host: host);
+        Assert.True(host.Log.Any(l => l.StartsWith($"warp {map} ", StringComparison.Ordinal)), string.Join("; ", host.Log));
+    }
+
+    [Fact]
+    public void TheVeilstoneFloorStandsBetweenTheFourthFloorAndTheRoof()
+    {
+        MapDatabase.Initialize();
+        Assert.Equal("VeilstoneStoreWear", MapDatabase.Get("VeilstoneStore4F").GetWarpAt(12, 8)!.TargetMap);
+        Assert.Equal("VeilstoneStoreWear", MapDatabase.Get("VeilstoneStore5F").GetWarpAt(7, 8)!.TargetMap);
+        var floor = MapDatabase.Get("VeilstoneStoreWear");
+        Assert.Equal("VeilstoneStore4F", floor.GetWarpAt(7, 8)!.TargetMap);
+        Assert.Equal("VeilstoneStore5F", floor.GetWarpAt(12, 8)!.TargetMap);
+        var host = Run(ScriptLibrary.Default.In("VeilstoneStoreWear", "OnEnter")!).Host;
+        Assert.Equal(7, host.Story.Var("VAR_VEILSTONE_STORE_LIFT_FLOOR"));
+        Assert.True(host.Story.Has("FLAG_VEILSTONE_STORE_LIFT_AT_WEAR"));
+    }
+}

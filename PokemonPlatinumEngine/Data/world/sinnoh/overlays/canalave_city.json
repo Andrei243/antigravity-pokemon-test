@@ -104,6 +104,7 @@
       "facing": "Left",
       "isTransportAttendant": true,
       "shownBy": "SinnohHallOfFame"
-    }
+    },
+    { "id": "canalave_city.canalave_stripes", "name": "Parcel", "npcType": "ItemBall", "x": 59, "y": 732, "facing": "Down", "script": "WardrobeFindCanalaveStripes", "hiddenBy": "FLAG_WD_FOUND_CANALAVE_STRIPES" }
   ]
 }

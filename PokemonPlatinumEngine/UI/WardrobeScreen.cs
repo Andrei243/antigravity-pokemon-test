@@ -11,11 +11,19 @@ using Raylib_cs;
 namespace PokemonPlatinumEngine.UI;
 
 /// <summary>
+/// A line of the wardrobe's list: a garment's row (its number in <see cref="WardrobeScreen.Rows"/>), or a heading over
+/// the rows from there on (<see cref="Row"/> -1, <see cref="Heading"/> its id).
+/// </summary>
+public readonly record struct WardrobeLine(int Row, string? Heading);
+
+/// <summary>
 /// The wardrobe (plan 11 · C10, first part): the player's clothes slot by slot (hat, top, bottoms, shoes, bag), with
 /// the player's figure beside them wearing whatever the cursor is on. At home it holds the clothes owned, put on for
 /// nothing; at a boutique (<c>wardrobe "jubilife"</c>) it holds the boutique's stock too, and a garment not owned is
 /// bought with a yes before it is put on, then is the player's for good. The first row of every slot is the look's
-/// own garment. Its logic takes no input (<see cref="MoveTab"/>, <see cref="Move"/>, <see cref="Confirm"/>,
+/// own garment. At home the clothes stand under a heading for where they come from (plan 47 · WD7a), the regions in
+/// <c>clothes.json</c>'s order and the given and found ones last, and the shoulders go from one to the next. Its logic
+/// takes no input (<see cref="MoveTab"/>, <see cref="Move"/>, <see cref="JumpGroup"/>, <see cref="Confirm"/>,
 /// <see cref="Cancel"/>), so tests and the harness drive it; <see cref="Render"/> draws the figure offscreen.
 /// </summary>
 public class WardrobeScreen
@@ -30,6 +38,7 @@ public class WardrobeScreen
 
     private readonly List<Garment> stock = new();
     private readonly List<string?> rows = new();
+    private readonly List<WardrobeLine> lines = new();
     private readonly UiReveal asking = new(0.18f, 0.1f);
     private readonly HeldKey upDown = new();
     private readonly CursorTick tick = new();
@@ -53,7 +62,18 @@ public class WardrobeScreen
     public ClothingSlot Slot => Outfit.Slots[Tab];
 
     public int SelectedIndex { get; private set; }
+
+    /// <summary>The first line of <see cref="Lines"/> on show: the first row where there are no headings.</summary>
     public int FirstRow { get; private set; }
+
+    /// <summary>The list as it is drawn: the rows, with the headings among them at home.</summary>
+    public IReadOnlyList<WardrobeLine> Lines => lines;
+
+    /// <summary>The heading a row stands under: null at a boutique, and for the look's own and the free ones.</summary>
+    public string? GroupOf(int row) => IsBoutique || row < 0 || row >= rows.Count ? null : ClothingDatabase.HomeOf(rows[row]);
+
+    /// <summary>True where there is more than one stretch of the list to go between.</summary>
+    public bool HasGroups => lines.Any(l => l.Row < 0);
 
     /// <summary>The open slot's rows: null (the look's own) first, then the garments in the file's order.</summary>
     public IReadOnlyList<string?> Rows => rows;
@@ -111,15 +131,58 @@ public class WardrobeScreen
     {
         rows.Clear();
         rows.Add(null);
-        foreach (var g in ClothingDatabase.All.Where(g => g.Slot == Slot && (g.IsFree || wardrobe.Owns(g.Id) || stock.Contains(g))))
+        var listed = ClothingDatabase.All.Where(g => g.Slot == Slot && (g.IsFree || wardrobe.Owns(g.Id) || stock.Contains(g)));
+        // At home by where they are from; the sort is stable, so within a heading the file's order stays
+        if (!IsBoutique) listed = listed.OrderBy(g => HomeOrder(g.Id));
+        foreach (var g in listed)
         {
             rows.Add(g.Id);
             // A garment dyed at the dye house (plan 43 · LF3) follows its plain one
             rows.AddRange(wardrobe.Owned.Where(o => ClothingDatabase.DyeIn(o) != null && string.Equals(ClothingDatabase.PlainOf(o), g.Id, StringComparison.OrdinalIgnoreCase)));
         }
+        lines.Clear();
+        string? under = null;
+        for (int row = 0; row < rows.Count; row++)
+        {
+            if (GroupOf(row) is { } group && group != under) lines.Add(new WardrobeLine(-1, under = group));
+            lines.Add(new WardrobeLine(row, null));
+        }
         int at = rows.FindIndex(r => string.Equals(r, keepOn, StringComparison.OrdinalIgnoreCase));
         SelectedIndex = Math.Max(0, at);
-        FirstRow = UiNav.Window(0, SelectedIndex, rows.Count, VisibleRows);
+        FirstRow = 0;
+        Scroll();
+    }
+
+    /// <summary>A garment's place among the headings: the free ones before them all, then the regions, then the found.</summary>
+    private static int HomeOrder(string garment)
+    {
+        if (ClothingDatabase.HomeOf(garment) is not { } home) return 0;
+        for (int i = 0; i < ClothingDatabase.Homes.Count; i++)
+            if (ClothingDatabase.Homes[i].Id == home) return i + 1;
+        return ClothingDatabase.Homes.Count + 1;
+    }
+
+    /// <summary>Brings the row under the cursor on show, with its heading when it is the first under one.</summary>
+    private void Scroll()
+    {
+        int at = lines.FindIndex(l => l.Row == SelectedIndex);
+        if (at < 0) return;
+        if (at > 0 && lines[at - 1].Row < 0) FirstRow = UiNav.Window(FirstRow, at - 1, lines.Count, VisibleRows);
+        FirstRow = UiNav.Window(FirstRow, at, lines.Count, VisibleRows);
+    }
+
+    /// <summary>
+    /// The shoulders at home: to the first row of the next stretch of the list (+1) or the one before (−1), round. The
+    /// stretches are the look's own with the free ones, then each heading's.
+    /// </summary>
+    public void JumpGroup(int d)
+    {
+        if (d == 0 || Asking || !HasGroups) return;
+        var starts = Enumerable.Range(0, rows.Count).Where(row => row == 0 || GroupOf(row) != GroupOf(row - 1)).ToList();
+        int stretch = starts.FindLastIndex(start => start <= SelectedIndex);
+        SelectedIndex = starts[UiNav.Wrap(stretch, Math.Sign(d), starts.Count)];
+        Scroll();
+        AudioManager.PlaySound("cursor");
     }
 
     /// <summary>Left and right: the slot before or after, wrapping; the cursor goes to what is worn there.</summary>
@@ -148,7 +211,7 @@ public class WardrobeScreen
         int row = held ? Math.Clamp(SelectedIndex + dy, 0, rows.Count - 1) : UiNav.Wrap(SelectedIndex, dy, rows.Count);
         if (held && row == SelectedIndex) return;
         SelectedIndex = row;
-        FirstRow = UiNav.Window(FirstRow, SelectedIndex, rows.Count, VisibleRows);
+        Scroll();
         if (tick.Sounds(held)) AudioManager.PlaySound("cursor");
     }
 
@@ -248,6 +311,7 @@ public class WardrobeScreen
         {
             MoveTab(dx);
             for (int i = 0; i < Math.Abs(dy); i++) Move(Math.Sign(dy), upDown.Repeating);
+            JumpGroup(InputManager.Axis(GameAction.PageLeft, GameAction.PageRight));
         }
 
         if (InputManager.IsActionPressed(GameAction.Cancel)) Cancel();
@@ -297,7 +361,7 @@ public class WardrobeScreen
     public void Draw(int screenWidth, int screenHeight, int playerMoney)
     {
         if (!IsActive) return;
-        FirstRow = UiNav.Window(FirstRow, SelectedIndex, rows.Count, VisibleRows);
+        Scroll();
         ModernUi.DrawWardrobe(screenWidth, screenHeight, this, playerMoney, figureLoaded && shown != null ? figure.Texture : null,
             Math.Clamp(openAge / AppearTime, 0f, 1f), asking.Shown, asking.Visible, time);
     }

@@ -492,7 +492,9 @@ public sealed class MapFile
         if (npc.IsItemBall || npc.Item != null)
         {
             if (!npc.IsItemBall) throw new InvalidDataException($"Map {mapName}: {n.Name} holds an item and is no item ball (npcType \"{NPC.ItemBallType}\").");
-            if (npc.Item == null || ItemDatabase.Get(npc.Item) == null) throw new InvalidDataException($"Map {mapName}: the item ball at {n.X},{n.Y} holds '{npc.Item}', which is no item.");
+            // A ball with a script of its own holds no item (plan 47 · WD7a: a garment, which the script gives)
+            if (npc.Item != null || string.IsNullOrEmpty(npc.Script))
+                if (npc.Item == null || ItemDatabase.Get(npc.Item) == null) throw new InvalidDataException($"Map {mapName}: the item ball at {n.X},{n.Y} holds '{npc.Item}', which is no item.");
             if (string.IsNullOrEmpty(npc.HiddenBy)) throw new InvalidDataException($"Map {mapName}: the {npc.Item} at {n.X},{n.Y} has no hiddenBy flag, so it would come back.");
         }
 

@@ -29,6 +29,7 @@
       ]
     },
     "t24_gsgirl1": {
+      "script": "WardrobeGiftWhirlTee",
       "name": "Girl",
       "dialog": [
         "I've lived on this island all my life. Olivine's the furthest I've ever been!"

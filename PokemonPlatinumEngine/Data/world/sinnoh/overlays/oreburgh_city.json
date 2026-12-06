@@ -32,6 +32,7 @@
     "rival": { "name": "{rival}", "script": "Rival" },
     "youngster": { "name": "Boy", "script": "Youngster" },
     "guitarist": {
+      "script": "WardrobeGiftMinersBeanie",
       "name": "Guitarist",
       "dialog": [
         "A Fossil is a letter from long, long ago, posted in rock.",

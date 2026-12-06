@@ -1,0 +1,22 @@
+# Celadon's Department Store, the sixth floor, Kanto Classics, reached by the lift (plan 47 · WD7a): a floor of clothes of ours, in no original. Its clerk sells the floor's stock of clothes.json, its
+# dyer dyes; the lines are our own.
+
+
+# The clothes clerk: the floor's stock, tried on and bought on the wardrobe screen
+script Clerk
+  speaker "Clerk"
+  say "Welcome to Kanto Classics! Caps, visors and tees in the colours of our towns."
+  wardrobe "celadon"
+  speaker "Clerk"
+  say "Thank you, and enjoy your day in Celadon!"
+  end
+
+
+# The dyer (plan 43 · LF3's counter): a garment owned, a dye, the fee and the dye's berry
+script Dyer
+  speaker "Dyer"
+  say "A garment, a berry and a little money. I'll dye it any colour you please."
+  wardrobe dye "celadon"
+  speaker "Dyer"
+  say "Give it a little while to dry, and the colour will stay."
+  end

@@ -232,6 +232,8 @@ public class ScriptTests
           wardrobe "jubilife"
           wardrobe salon
           wardrobe dye "jubilife"
+          wardrobe give "meadow_bow"
+          wardrobe find "lake_tee"
           pc
           travel
           honeytree status
@@ -2163,6 +2165,7 @@ public class ScriptTests
         public bool SmashEncounter() => false;
         public void Music(string? song) { }
         public void Fanfare(MusicRole role) { }
+        public void GiveGarment(string id) { }
         public void Sound(string name) { }
         public void Cry(string species) { }
         public bool NationalDex => inner.NationalDex;

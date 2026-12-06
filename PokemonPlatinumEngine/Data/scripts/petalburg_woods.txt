@@ -55,3 +55,10 @@ script Girl
 label Explain
   say "A Pokémon that holds a Miracle Seed puts more power into its Grass moves. Isn't that something?"
   end
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindCanopySkirt
+  setflag FLAG_WD_FOUND_CANOPY_SKIRT
+  wardrobe find "canopy_skirt"
+  end

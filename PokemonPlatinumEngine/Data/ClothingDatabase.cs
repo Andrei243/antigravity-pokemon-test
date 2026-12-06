@@ -43,6 +43,12 @@ public sealed class Garment
     public bool Skirt { get; set; }
     public bool Shorts { get; set; }
 
+    /// <summary>
+    /// For a garment scattered through a land (plan 47 · WD7a): the region it is given or found in. No counter sells
+    /// one, and the home wardrobe heads them "found". Null for everything else.
+    /// </summary>
+    public string? Found { get; set; }
+
     public bool IsFree => Price <= 0;
 
     /// <summary>True for "no hat" and "no bag": the slot left empty.</summary>
@@ -76,12 +82,25 @@ public sealed class OutfitSet
     public bool Suits(PlayerLook look) => For == null || For == look;
 }
 
+/// <summary>
+/// A heading of the home wardrobe (plan 47 · WD7a): a region and the boutiques whose garments stand under it. The
+/// order of <c>homes</c> in <c>clothes.json</c> is the headings' order, and a garment sold in several is under the first.
+/// </summary>
+public sealed class ClothingHome
+{
+    public string Id { get; set; } = string.Empty;
+    public List<string> Boutiques { get; set; } = new();
+}
+
 /// <summary>What <c>clothes.json</c> holds: every garment, what each boutique sells by its key, and the introduction's sets.</summary>
 public sealed class ClothingData
 {
     public List<Garment> Garments { get; set; } = new();
     public Dictionary<string, List<string>> Boutiques { get; set; } = new();
     public List<OutfitSet> Sets { get; set; } = new();
+
+    /// <summary>The home wardrobe's headings (plan 47 · WD7a).</summary>
+    public List<ClothingHome> Homes { get; set; } = new();
 
     /// <summary>The salon's cuts (<c>HairCut</c> by name), colours, eyes and tones (plan 43 · LF3).</summary>
     public List<string> Hair { get; set; } = new();
@@ -152,7 +171,7 @@ public static class ClothingDatabase
         return new Garment
         {
             Id = plain.Id + DyeMark + dye.Id, Name = Text.Of("salon.dyedName", ("garment", plain.Name), ("dye", Text.Of($"salon.dye.{dye.Id}"))),
-            Slot = plain.Slot, Price = plain.Price, Description = plain.Description,
+            Slot = plain.Slot, Price = plain.Price, Description = plain.Description, Found = plain.Found,
             Color = dye.Color, Accent = dye.Accent, Hat = plain.Hat, Coat = plain.Coat, ShortSleeves = plain.ShortSleeves,
             Stripes = plain.Stripes, Scarf = plain.Scarf, Skirt = plain.Skirt, Shorts = plain.Shorts
         };
@@ -185,6 +204,25 @@ public static class ClothingDatabase
     /// <summary>What a boutique sells, in the file's order; an unknown key sells nothing.</summary>
     public static List<Garment> Stock(string? boutique) =>
         boutique != null && Data.Boutiques.TryGetValue(boutique, out var ids) ? ids.Select(Get).OfType<Garment>().ToList() : new();
+
+    /// <summary>The home wardrobe's headings, in their order (plan 47 · WD7a); <see cref="FoundHome"/> comes after them.</summary>
+    public static IReadOnlyList<ClothingHome> Homes => Data.Homes;
+
+    /// <summary>The heading of the garments given or found, in no counter's stock.</summary>
+    public const string FoundHome = "found";
+
+    /// <summary>
+    /// The heading a garment stands under at home (plan 47 · WD7a): <see cref="FoundHome"/> for one given or found, else
+    /// the first region whose boutiques sell it; null for the free ones and for one nothing sells. Read from the data
+    /// alone, never from a save: where it was bought is not remembered. A dyed garment stands with its plain one.
+    /// </summary>
+    public static string? HomeOf(string? garment)
+    {
+        if (garment == null || Get(PlainOf(garment)) is not { IsFree: false } g) return null;
+        if (g.Found != null) return FoundHome;
+        return Data.Homes.FirstOrDefault(h => h.Boutiques.Any(b =>
+            Data.Boutiques.TryGetValue(b, out var ids) && ids.Contains(g.Id, StringComparer.OrdinalIgnoreCase)))?.Id;
+    }
 
     /// <summary>The free garments: everyone's from the start.</summary>
     public static IEnumerable<Garment> Free => Data.Garments.Where(g => g.IsFree);

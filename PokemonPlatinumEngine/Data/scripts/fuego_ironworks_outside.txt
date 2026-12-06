@@ -1,0 +1,8 @@
+# fuego_ironworks_outside: our own scripts. docs/scripts.md describes the language.
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindIronTrousers
+  setflag FLAG_WD_FOUND_IRON_TROUSERS
+  wardrobe find "iron_trousers"
+  end

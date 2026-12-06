@@ -288,3 +288,10 @@ label Knows
 label Hm
   say "{forgotten} isn't a move that can be given up like that."
   goto Later
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindIlexShirt
+  setflag FLAG_WD_FOUND_ILEX_SHIRT
+  wardrobe find "ilex_shirt"
+  end

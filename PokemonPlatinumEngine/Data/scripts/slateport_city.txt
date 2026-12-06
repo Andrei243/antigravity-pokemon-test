@@ -255,3 +255,16 @@ label Bye
 script PhotoSpot
   photo spot "hoenn_slateport_market"
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftSeasideTee
+  if flag FLAG_WD_GIFT_SEASIDE_TEE goto OwnSeasideTee
+  say "I came for one thing and bought three of this tee. One of them is yours."
+  wardrobe give "seaside_tee"
+  setflag FLAG_WD_GIFT_SEASIDE_TEE
+  say "There! Two to go."
+  end
+label OwnSeasideTee
+  sayown
+  end

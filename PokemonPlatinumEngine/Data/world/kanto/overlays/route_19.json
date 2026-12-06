@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "route_19.seafoam_tee", "name": "Parcel", "npcType": "ItemBall", "x": 215, "y": 341, "facing": "Down", "script": "WardrobeFindSeafoamTee", "hiddenBy": "FLAG_WD_FOUND_SEAFOAM_TEE" }
+  ],
   // Route 19 (plan 19 · K6, part b): FireRed's map, our words. A strip of beach below Fuchsia City and the sea
   // beyond it, out to Route 20; its swimmers battle by their own records (Kanto's trainers.json), and Lia and Luc,
   // a sister and her little brother, battle together as one

@@ -33,6 +33,7 @@
       ]
     },
     "t27_gsboy1": {
+      "script": "WardrobeGiftDancersBow",
       "name": "Boy",
       "dialog": [
         "The Kimono Girls dance at the theater every day. They're the best dancers in Johto!"

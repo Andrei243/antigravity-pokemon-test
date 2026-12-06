@@ -480,6 +480,8 @@ public static class RegionDatabase
                 // Plan 01 · M11, part d: Veilstone's Department Store and its lift
                 "VeilstoneStore1F", "VeilstoneStore2F", "VeilstoneStore3F", "VeilstoneStore4F", "VeilstoneStore5F", "VeilstoneStoreB1F",
                 "VeilstoneStoreElevator",
+                // Plan 47 · WD7a: the clothing floor between the fourth floor and the roof (a room of ours)
+                "VeilstoneStoreWear",
                 // Plan 01 · M11, part d: the Global Terminal's three floors
                 "GlobalTerminal1F", "GlobalTerminal2F", "GlobalTerminal3F",
                 // Plan 01 · M11, part d: the viewing gallery over Pal Park's lobby
@@ -539,6 +541,8 @@ public static class RegionDatabase
                 "Kanto",
                 // Plan 44 · SD3: Lockwork's cell at Vermilion City's harbour, a room of ours
                 "LockworkCellKanto",
+                // Plan 47 · WD7a: the department store's clothing floor (a room of ours, reached by its lift)
+                "CeladonCity_DepartmentStore_6F",
                 // Plan 19 · K1: Pallet Town's rooms and Viridian City's, each a matrix of the import built from its layout
                 "PalletTown_PlayersHouse_1F", "PalletTown_PlayersHouse_2F", "PalletTown_RivalsHouse", "PalletTown_ProfessorOaksLab",
                 "ViridianCity_House", "ViridianCity_Gym", "ViridianCity_School", "ViridianCity_Mart",
@@ -659,6 +663,8 @@ public static class RegionDatabase
                 "Johto",
                 // Plan 44 · SD3: Lockwork's cell at Olivine's port, a room of ours
                 "LockworkCellJohto",
+                // Plan 47 · WD7a: the department store's clothing floor (a room of ours, reached by its lift)
+                "Goldenrod_DeptStore_7F",
                 // Plan 20 · J2: New Bark Town's rooms, Route 29's gate house, Cherrygrove City's rooms and Routes 30 and 31's
                 "NewBark_PlayersHouse_1F", "NewBark_PlayersHouse_2F", "NewBark_RivalsHouse_1F", "NewBark_RivalsHouse_2F",
                 "NewBark_ElmsLab", "NewBark_ElmsHouse", "NewBark_SouthwestHouse", "Route29_Route46Gate",
@@ -802,6 +808,8 @@ public static class RegionDatabase
                 "Hoenn",
                 // Plan 44 · SD4: Lockwork's cell at Lilycove City's harbour, a room of ours
                 "LockworkCellHoenn",
+                // Plan 47 · WD7a: the department store's clothing floor (a room of ours, reached by its lift)
+                "LilycoveCity_DepartmentStore_6F",
                 // Plan 21 · H1: Littleroot Town's rooms, Oldale Town's and Petalburg City's, each a matrix of the import
                 // built from its layout
                 "LittlerootTown_BrendansHouse_1F", "LittlerootTown_BrendansHouse_2F", "LittlerootTown_MaysHouse_1F",

@@ -89,3 +89,16 @@ script Tutorial
 script PhotoSpot
   photo spot "kanto_viridian_square"
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftSluggerTee
+  if flag FLAG_WD_GIFT_SLUGGER_TEE goto OwnSluggerTee
+  say "This tee shrank. Or I grew. Either way, it ought to be yours."
+  wardrobe give "slugger_tee"
+  setflag FLAG_WD_GIFT_SLUGGER_TEE
+  say "Look at that, a perfect fit. Don't rub it in."
+  end
+label OwnSluggerTee
+  sayown
+  end

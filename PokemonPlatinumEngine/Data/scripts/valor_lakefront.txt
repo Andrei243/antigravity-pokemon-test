@@ -166,3 +166,10 @@ label Found
   setflag FLAG_HIDE_VALOR_LAKEFRONT_BEAUTY
   clearflag FLAG_HIDE_GRAND_LAKE_VALOR_LAKEFRONT_EAST_HOUSE_BEAUTY
   end
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindLakeTee
+  setflag FLAG_WD_FOUND_LAKE_TEE
+  wardrobe find "lake_tee"
+  end

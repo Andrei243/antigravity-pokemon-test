@@ -133,10 +133,17 @@ public class WardrobeTests
         typeof(CharacterStyle).GetFields(BindingFlags.Public | BindingFlags.Instance)
             .Where(f => !Equals(f.GetValue(a), f.GetValue(b))).Select(f => f.Name).ToList();
 
-    /// <summary>Outfits that between them wear every garment, on both looks: each must still make a sound body.</summary>
+    /// <summary>
+    /// One garment of every shape: colourways share their shape's mesh (plan 47 · WD7a), so a body is sculpted for each
+    /// shape rather than for each row.
+    /// </summary>
+    private static IEnumerable<Garment> EveryShape => ClothingDatabase.All
+        .GroupBy(g => (g.Slot, g.IsNothing, g.Hat, g.Coat, g.ShortSleeves, g.Stripes, g.Scarf, g.Skirt, g.Shorts)).Select(shape => shape.First());
+
+    /// <summary>Outfits that between them wear every shape of garment, on both looks: each must still make a sound body.</summary>
     public static IEnumerable<object[]> OutfitsOfEveryGarment()
     {
-        var bySlot = Outfit.Slots.ToDictionary(s => s, s => ClothingDatabase.All.Where(g => g.Slot == s).Select(g => g.Id).ToList());
+        var bySlot = Outfit.Slots.ToDictionary(s => s, s => EveryShape.Where(g => g.Slot == s).Select(g => g.Id).ToList());
         int count = bySlot.Values.Max(l => l.Count);
         for (int i = 0; i < count; i++)
         {
@@ -170,7 +177,7 @@ public class WardrobeTests
     public void AHatBoughtShowsOverTheHair()
     {
         foreach (var look in new[] { "PLAYER", "DAWN" })
-            foreach (var hat in ClothingDatabase.All.Where(g => g.Slot == ClothingSlot.Hat && !g.IsNothing))
+            foreach (var hat in EveryShape.Where(g => g.Slot == ClothingSlot.Hat && !g.IsNothing))
             {
                 var rig = CharacterModels.Build(Outfit.Dress(look, Outfit.Own.With(ClothingSlot.Hat, hat.Id)));
                 var mesh = rig.Mesh;

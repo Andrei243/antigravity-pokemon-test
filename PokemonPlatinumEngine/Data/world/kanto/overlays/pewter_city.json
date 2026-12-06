@@ -32,6 +32,7 @@
       "dialog": [ "Brock's the only trainer in this town worth worrying about. The rest of us just watch!" ]
     },
     "bug_catcher": {
+      "script": "WardrobeGiftCatchersHat",
       "name": "Boy",
       "dialog": [
         "I'm spraying Repel round the flowers to keep wild Pokémon out of the garden.",

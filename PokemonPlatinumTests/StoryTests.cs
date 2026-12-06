@@ -845,7 +845,8 @@ public class StoryTests
         foreach (var (map, ball) in balls)
         {
             string where = $"the {ball.Item} at {ball.GridX},{ball.GridY} of {map.Name}";
-            Assert.True(ItemDatabase.Get(ball.Item!) != null, $"{where} is no item");
+            // (a ball with a script of its own may hold no item: plan 47 · WD7a's garments, which the script gives)
+            Assert.True(ball.Item == null && ball.Script != null || ItemDatabase.Get(ball.Item!) != null, $"{where} is no item");
             Assert.True(ball.ItemCount >= 1);
             Assert.False(string.IsNullOrEmpty(ball.HiddenBy), $"{where} has no flag to keep it gone");
             // A ball whose place's script decides what is in it (Turnback Cave's last room) runs that script

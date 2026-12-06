@@ -143,3 +143,10 @@ label Gone
   setflag FLAG_HIDE_ETERNA_FOREST_GARDENIA
   endscene
   end
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindChateauShirt
+  setflag FLAG_WD_FOUND_CHATEAU_SHIRT
+  wardrobe find "chateau_shirt"
+  end

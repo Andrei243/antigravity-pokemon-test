@@ -83,3 +83,29 @@ label All
   if not weekday saturday goto NotToday
   call WeekSiblingRibbon
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftDojoTrousers
+  if flag FLAG_WD_GIFT_DOJO_TROUSERS goto OwnDojoTrousers
+  say "I trained in these until I outgrew them. Train well in them."
+  wardrobe give "dojo_trousers"
+  setflag FLAG_WD_GIFT_DOJO_TROUSERS
+  say "Loose enough to kick in. Don't kick me."
+  end
+label OwnDojoTrousers
+  sayown
+  end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftFrostRunners
+  if flag FLAG_WD_GIFT_FROST_RUNNERS goto OwnFrostRunners
+  say "You came over the Ice Path in those shoes? Here, these grip far better."
+  wardrobe give "frost_runners"
+  setflag FLAG_WD_GIFT_FROST_RUNNERS
+  say "Now you can't slip. Well, you can, but less."
+  end
+label OwnFrostRunners
+  sayown
+  end

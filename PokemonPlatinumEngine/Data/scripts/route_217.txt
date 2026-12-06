@@ -41,3 +41,10 @@ label Watch
   setflag FLAG_HIDE_VEILSTONE_CITY_GYM_MAYLENE
   endscene
   end
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindSnowSkirt
+  setflag FLAG_WD_FOUND_SNOW_SKIRT
+  wardrobe find "snow_skirt"
+  end

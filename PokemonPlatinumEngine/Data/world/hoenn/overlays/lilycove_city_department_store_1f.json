@@ -13,7 +13,7 @@
     "azumarill": { "name": "Azumarill", "dialog": ["Azumarill: Rurii!"] }
   },
   "signs": {
-    "LilycoveCity_DepartmentStore_1F_EventScript_FloorNamesSign": "Floor guide: 1F Lottery Corner, 2F Trainer's Zone, 3F Battle Collection, 4F TM Corner, 5F Pokédolls, and the Rooftop Plaza."
+    "LilycoveCity_DepartmentStore_1F_EventScript_FloorNamesSign": "Floor guide: 1F Lottery Corner, 2F Trainer's Zone, 3F Battle Collection, 4F TM Corner, 5F Pokédolls, 6F Clothes, and the Roof."
   },
   // Hoenn's training hall (plan 36 · TR4): the training club's people in the east corner of the store's ground floor:
   // the head coach's drills, the tutor's moves and the clerk's shelves (the club's Battle Points counter is the Battle

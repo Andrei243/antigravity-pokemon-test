@@ -30,3 +30,10 @@ label Rematch
   trainerline before
   battle self rematch
   end
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindHerbalistBackpack
+  setflag FLAG_WD_FOUND_HERBALIST_BACKPACK
+  wardrobe find "herbalist_backpack"
+  end

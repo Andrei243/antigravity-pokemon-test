@@ -96,3 +96,16 @@ script Suicune
   music area
   endscene
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftWhirlTee
+  if flag FLAG_WD_GIFT_WHIRL_TEE goto OwnWhirlTee
+  say "My mum makes these for the boat people. She says travellers count too."
+  wardrobe give "whirl_tee"
+  setflag FLAG_WD_GIFT_WHIRL_TEE
+  say "The bands go round like the whirlpools out there."
+  end
+label OwnWhirlTee
+  sayown
+  end

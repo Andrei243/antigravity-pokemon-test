@@ -122,17 +122,17 @@ public class HoennPartKTests
         // Out at once: back onto the floor it was got into from
         game.Run("Out");
         Assert.Equal(("LilycoveCity_DepartmentStore_3F", 2, 2), (game.Map.Name, game.Tile.X, game.Tile.Y));
-        // Up to the fifth (the first answer), and out there
+        // Up to the fifth (the second answer, under the clothing floor of plan 47 · WD7a), and out there
         game.Arrive("LilycoveCity_DepartmentStoreElevator", 1, 5);
-        var ride = game.Talk("teala", 0);
+        var ride = game.Talk("teala", 1);
         Assert.Equal(5, game.Story.Var("VAR_DEPT_STORE_FLOOR"));
         Assert.Contains(ride.Log, l => l.Contains("elevator", StringComparison.OrdinalIgnoreCase));
         game.Tile = (1, 5);
         game.Run("Out");
         Assert.Equal("LilycoveCity_DepartmentStore_5F", game.Map.Name);
-        // Down to the ground floor (the fifth answer); the floor it stands at is said and not ridden to
+        // Down to the ground floor (the second of the lower floors); the floor it stands at is said and not ridden to
         game.Arrive("LilycoveCity_DepartmentStoreElevator", 1, 5);
-        game.Talk("teala", 4);
+        game.Talk("teala", 4, 1);
         Assert.Equal(1, game.Story.Var("VAR_DEPT_STORE_FLOOR"));
         game.Tile = (1, 5);
         game.Run("Out");

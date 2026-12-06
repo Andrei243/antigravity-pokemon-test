@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "route_10.tower_shirt", "name": "Parcel", "npcType": "ItemBall", "x": 396, "y": 58, "facing": "Down", "script": "WardrobeFindTowerShirt", "hiddenBy": "FLAG_WD_FOUND_TOWER_SHIRT" }
+  ],
   // Route 10 (plan 19 · K5, part a): down the cliffs east of Route 9 to Rock Tunnel and its Pokémon Center, and south
   // of the tunnel to Lavender Town. The Power Plant's two doors, on the river, open since plan 19 · K6, part b
   "area": "route_10",

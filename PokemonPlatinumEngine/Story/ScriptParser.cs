@@ -747,6 +747,13 @@ public static class ScriptParser
                     r.Next();
                     return new Instruction { Op = Op.Wardrobe, Line = line, Name = Instruction.DyeCounter + r.Text("a boutique's key") };
                 }
+                // A garment given by someone or found (plan 47 · WD7a): into the wardrobe, and said
+                foreach (string how in new[] { "give", "find" })
+                    if (r.PeekIs(how))
+                    {
+                        r.Next();
+                        return new Instruction { Op = Op.Garment, Line = line, Name = how, Other = r.Text("a garment's id") };
+                    }
                 return new Instruction { Op = Op.Wardrobe, Line = line, Name = r.More ? r.Text("a boutique's key") : "" };
             case "shop":
                 return new Instruction { Op = Op.Shop, Line = line, Name = r.More ? r.Text("a counter's key") : "" };

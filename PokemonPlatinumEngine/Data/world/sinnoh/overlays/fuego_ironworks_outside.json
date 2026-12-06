@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "fuego_ironworks_outside.iron_trousers", "name": "Parcel", "npcType": "ItemBall", "x": 176, "y": 595, "facing": "Down", "script": "WardrobeFindIronTrousers", "hiddenBy": "FLAG_WD_FOUND_IRON_TROUSERS" }
+  ],
   "area": "fuego_ironworks_outside",
   "bgmTrack": "sinnoh/route205",
   "trees": "Pine",

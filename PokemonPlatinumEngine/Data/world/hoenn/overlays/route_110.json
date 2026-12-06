@@ -8,7 +8,8 @@
   "area": "route_110",
   // A gathering spot of plan 39 · CR2, shown once the crafting kit is in the bag
   "npcs": [
-    {"id": "route_110.gather", "name": "Herb bush", "npcType": "GatherPlant", "x": 204, "y": 180, "facing": "Down", "shownBy": "FLAG_GOT_CRAFTING_KIT"}
+    {"id": "route_110.gather", "name": "Herb bush", "npcType": "GatherPlant", "x": 204, "y": 180, "facing": "Down", "shownBy": "FLAG_GOT_CRAFTING_KIT"},
+    { "id": "route_110.mach_sneakers", "name": "Parcel", "npcType": "ItemBall", "x": 215, "y": 162, "facing": "Down", "script": "WardrobeFindMachSneakers", "hiddenBy": "FLAG_WD_FOUND_MACH_SNEAKERS" }
   ],
   "ours": { "land": [ ["Anodion", 142, 146], ["Cathodion", 142, 146] ] },
   "bgmTrack": "hoenn/route110",

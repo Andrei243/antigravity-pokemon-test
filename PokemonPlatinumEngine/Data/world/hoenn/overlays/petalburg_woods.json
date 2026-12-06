@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "petalburg_woods.canopy_skirt", "name": "Parcel", "npcType": "ItemBall", "x": 42, "y": 27, "facing": "Down", "script": "WardrobeFindCanopySkirt", "hiddenBy": "FLAG_WD_FOUND_CANOPY_SKIRT" }
+  ],
   // Petalburg Woods (plan 21 · H2, part b), the dark wood between Route 104's halves. The Devon researcher looking for
   // Shroomish and the Team Aqua grunt who corners him are petalburg_woods.txt's (the two triggers on the path north)
   "area": "petalburg_woods",

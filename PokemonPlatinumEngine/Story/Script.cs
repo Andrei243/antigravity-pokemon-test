@@ -249,6 +249,8 @@ public enum Op
     Film,
     // A frenzied Noble's fight in the field (plan 23 · Z19): begun, played by the engine, its end a script of the place's
     Noble,
+    // A garment given or found (plan 47 · WD7a): "wardrobe give" and "wardrobe find", into the wardrobe with no screen
+    Garment,
 }
 
 /// <summary>How two numbers are compared in a condition.</summary>

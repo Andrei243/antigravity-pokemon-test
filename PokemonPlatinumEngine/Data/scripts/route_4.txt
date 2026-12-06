@@ -82,3 +82,10 @@ label Knows
 label Hm
   say "{forgotten} isn't a move that can be given up like that."
   goto Later
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindMoonstoneTrousers
+  setflag FLAG_WD_FOUND_MOONSTONE_TROUSERS
+  wardrobe find "moonstone_trousers"
+  end

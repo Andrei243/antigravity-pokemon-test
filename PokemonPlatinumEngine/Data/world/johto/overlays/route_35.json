@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "route_35.contest_straw_hat", "name": "Parcel", "npcType": "ItemBall", "x": 372, "y": 267, "facing": "Down", "script": "WardrobeFindContestStrawHat", "hiddenBy": "FLAG_WD_FOUND_CONTEST_STRAW_HAT" }
+  ],
   // Route 35 (plan 20 · J5, part b): north from Goldenrod City to the National Park's gate. Officer Dirk battles only after
   // dark, as in HeartGold; by day his double stands on his tile and only talks (plan 20 · J7, scripts/route_35.txt). Its Apricorn tree is plan 20 · J6's and Cameron a later
   // chapter's

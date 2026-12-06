@@ -169,3 +169,16 @@ script EtchingDialga
 script EtchingPalkia
   text "A great carving of something like a Pokémon covers the stone..." "Worn words are cut beneath it..." "\"Space reaches out and never ends... and our spirits are as wide as space...\""
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftExplorerBackpack
+  if flag FLAG_WD_GIFT_EXPLORER_BACKPACK goto OwnExplorerBackpack
+  say "I've retired from climbing ruins. My old pack deserves another adventure."
+  wardrobe give "explorer_backpack"
+  setflag FLAG_WD_GIFT_EXPLORER_BACKPACK
+  say "There's still a little sand at the bottom. Good luck sand."
+  end
+label OwnExplorerBackpack
+  sayown
+  end

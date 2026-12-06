@@ -1,0 +1,28 @@
+# Veilstone's Department Store, the fifth floor, Sinnoh Wear, between the fourth floor and the rooftop (plan 47 · WD7a): a floor of clothes of ours, in no original. Its clerk sells the floor's stock of clothes.json, its
+# dyer dyes; the lines are our own.
+
+# The lift stands here: 7, kept apart from the order as Goldenrod's basement is, so no save's number changed its meaning
+script OnEnter
+  setvar VAR_VEILSTONE_STORE_LIFT_FLOOR 7
+  call VeilstoneStoreElevator.Stands
+  end
+
+
+# The clothes clerk: the floor's stock, tried on and bought on the wardrobe screen
+script Clerk
+  speaker "Clerk"
+  say "Welcome to Sinnoh Wear! Snowpoint knits, Pastoria visors, colours from every corner of the region."
+  wardrobe "veilstone"
+  speaker "Clerk"
+  say "Thank you for visiting. Dress warmly out there!"
+  end
+
+
+# The dyer (plan 43 · LF3's counter): a garment owned, a dye, the fee and the dye's berry
+script Dyer
+  speaker "Dyer"
+  say "Bring me a garment and a berry, and I'll give it a colour all your own."
+  wardrobe dye "veilstone"
+  speaker "Dyer"
+  say "Give it a little while to dry, and the colour will stay."
+  end

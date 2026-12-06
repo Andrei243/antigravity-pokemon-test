@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "route_15.ranch_hat", "name": "Parcel", "npcType": "ItemBall", "x": 307, "y": 323, "facing": "Down", "script": "WardrobeFindRanchHat", "hiddenBy": "FLAG_WD_FOUND_RANCH_HAT" }
+  ],
   // Route 15 (plan 19 · K6, part a): FireRed's map, our words. The road east from Fuchsia City through the grass,
   // its gate house with Oak's aide upstairs, its trainers and the Crush Kin
   "area": "route_15",

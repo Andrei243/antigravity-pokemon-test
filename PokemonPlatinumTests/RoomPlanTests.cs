@@ -1203,6 +1203,7 @@ public class RoomPlanTests
             FrontierAnnex,
             TrainerHillTests.Rooms,
             TrainerTowerTests.Rooms,
+            ClothingFloorTests.Rooms,
         }.SelectMany(names => names).ToHashSet();
         foreach (string path in Directory.GetFiles(GameDataFiles.PathOf(MapDatabase.Folder), "*.json"))
         {

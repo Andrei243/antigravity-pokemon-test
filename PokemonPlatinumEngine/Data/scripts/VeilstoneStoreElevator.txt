@@ -3,11 +3,13 @@
 #
 # The lift's doors in each floor's back wall lead into the car, and the car's own door leads back out onto the floor
 # it stands at: six ways on one tile, each there from a flag of our own (FLAG_VEILSTONE_STORE_LIFT_AT_B1F and _1F to
-# _5F; the original's warp is to wherever the player came from). Every floor's arrival script says which floor the
-# car stands at (VAR_VEILSTONE_STORE_LIFT_FLOOR, a variable of ours: 1 the basement, 2 the ground floor ... 6 the
-# roof) and calls Stands, which sets that floor's flag alone. The attendant asks for a floor, says which way the lift
-# goes and what the floor sells, and lets the rider out there. A question takes six answers, so the two lowest floors
-# share one.
+# _5F, and _WEAR; the original's warp is to wherever the player came from). Every floor's arrival script says which
+# floor the car stands at (VAR_VEILSTONE_STORE_LIFT_FLOOR, a variable of ours: 1 the basement, 2 the ground floor ...
+# 5 the fourth floor, 6 the roof) and calls Stands, which sets that floor's flag alone. The floor of our clothes (plan 47
+# · WD7a), between the fourth floor and the roof, is kept as 7, since it is no number between the others and no save's
+# number may change its meaning; the roof's flag keeps its name, _5F. The attendant asks for a floor, says which way
+# the lift goes and what the floor sells, and lets the rider out there. A question takes six answers, so the three
+# lowest floors are asked in a second one.
 
 
 # What every floor's arrival calls: the car stands here
@@ -18,6 +20,8 @@ script Stands
   clearflag FLAG_VEILSTONE_STORE_LIFT_AT_3F
   clearflag FLAG_VEILSTONE_STORE_LIFT_AT_4F
   clearflag FLAG_VEILSTONE_STORE_LIFT_AT_5F
+  clearflag FLAG_VEILSTONE_STORE_LIFT_AT_WEAR
+  if var VAR_VEILSTONE_STORE_LIFT_FLOOR == 7 setflag FLAG_VEILSTONE_STORE_LIFT_AT_WEAR
   if var VAR_VEILSTONE_STORE_LIFT_FLOOR == 1 setflag FLAG_VEILSTONE_STORE_LIFT_AT_B1F
   if var VAR_VEILSTONE_STORE_LIFT_FLOOR == 2 setflag FLAG_VEILSTONE_STORE_LIFT_AT_1F
   if var VAR_VEILSTONE_STORE_LIFT_FLOOR == 3 setflag FLAG_VEILSTONE_STORE_LIFT_AT_2F
@@ -30,26 +34,37 @@ script Stands
 # VeilstoneStoreElevator_Receptionist
 script Attendant
   say "Hello, and thank you for shopping with us today."
-  choose "To which floor may I take you?" "5F" "4F" "3F" "2F" "1F OR B1F" "NEVER MIND"
+  choose "To which floor may I take you?" "ROOFTOP" "5F" "4F" "3F" "LOWER FLOORS" "NEVER MIND"
   if result == 0 setvar VAR_MAP_LOCAL_0x00 6
-  if result == 1 setvar VAR_MAP_LOCAL_0x00 5
-  if result == 2 setvar VAR_MAP_LOCAL_0x00 4
-  if result == 3 setvar VAR_MAP_LOCAL_0x00 3
+  if result == 1 setvar VAR_MAP_LOCAL_0x00 7
+  if result == 2 setvar VAR_MAP_LOCAL_0x00 5
+  if result == 3 setvar VAR_MAP_LOCAL_0x00 4
   if result == 5 goto Bye
   if result != 4 goto Ride
-  choose "The ground floor, or the basement?" "1F" "B1F" "NEVER MIND"
-  if result == 0 setvar VAR_MAP_LOCAL_0x00 2
-  if result == 1 setvar VAR_MAP_LOCAL_0x00 1
-  if result == 2 goto Bye
+  choose "The second floor, the ground floor or the basement?" "2F" "1F" "B1F" "NEVER MIND"
+  if result == 0 setvar VAR_MAP_LOCAL_0x00 3
+  if result == 1 setvar VAR_MAP_LOCAL_0x00 2
+  if result == 2 setvar VAR_MAP_LOCAL_0x00 1
+  if result == 3 goto Bye
 label Ride
   if var VAR_MAP_LOCAL_0x00 == VAR_VEILSTONE_STORE_LIFT_FLOOR goto Same
   # VeilstoneStoreElevator_ElevatorAnimation: she turns to the door, and the ride is the lift's own set piece (plan
   # 09 · L12; PlayElevatorAnimation with its four rounds of the car's lights)
+  # The clothing floor (7) is above everything but the roof (6)
+  if var VAR_MAP_LOCAL_0x00 == 7 goto ToWear
+  if var VAR_VEILSTONE_STORE_LIFT_FLOOR == 7 goto FromWear
   if var VAR_MAP_LOCAL_0x00 > VAR_VEILSTONE_STORE_LIFT_FLOOR goto GoingUp
+label GoingDown
   say "Certainly. Going down!"
   face receptionist down
   anim elevator down 4
   goto Arrived
+label ToWear
+  if var VAR_VEILSTONE_STORE_LIFT_FLOOR == 6 goto GoingDown
+  goto GoingUp
+label FromWear
+  if var VAR_MAP_LOCAL_0x00 == 6 goto GoingUp
+  goto GoingDown
 label GoingUp
   say "Certainly. Going up!"
   face receptionist down
@@ -62,8 +77,13 @@ label Arrived
   if var VAR_MAP_LOCAL_0x00 == 3 goto Second
   if var VAR_MAP_LOCAL_0x00 == 4 goto Third
   if var VAR_MAP_LOCAL_0x00 == 5 goto Fourth
-  say "Fifth floor: the Rooftop Plaza, for a breath of air between purchases."
+  if var VAR_MAP_LOCAL_0x00 == 7 goto Wear
+  say "Rooftop: the Rooftop Plaza, for a breath of air between purchases."
   warp "VeilstoneStore5F" 15 3 down
+  end
+label Wear
+  say "Fifth floor: Sinnoh Wear, clothes from every corner of the region."
+  warp "VeilstoneStoreWear" 15 3 down
   end
 label Basement
   say "Basement floor: food and produce, with a good many treats you will find nowhere else."

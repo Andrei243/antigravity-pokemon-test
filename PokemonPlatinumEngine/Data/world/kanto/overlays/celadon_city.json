@@ -28,6 +28,7 @@
       "dialog": [ "I came to the Gym to get some flowers. Erika grows the prettiest ones in town!" ]
     },
     "woman_2": {
+      "script": "WardrobeGiftDanceSkirt",
       "name": "Woman",
       "dialog": [ "The department store has five floors. You could shop all day and still not see it all." ]
     },

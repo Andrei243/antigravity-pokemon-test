@@ -167,3 +167,16 @@ label Knows
 label Hm
   say "{forgotten} isn't a move that can be given up like that."
   goto Later
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftDiverShorts
+  if flag FLAG_WD_GIFT_DIVER_SHORTS goto OwnDiverShorts
+  say "I dived in these for twenty summers. The sea ought to see them again."
+  wardrobe give "diver_shorts"
+  setflag FLAG_WD_GIFT_DIVER_SHORTS
+  say "Everything that lives needs the sea. So do good shorts."
+  end
+label OwnDiverShorts
+  sayown
+  end

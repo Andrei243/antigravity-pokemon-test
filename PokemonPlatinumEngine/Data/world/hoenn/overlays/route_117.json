@@ -1,4 +1,8 @@
 {
+  // A garment lying in its ball (plan 47 · WD7a)
+  "npcs": [
+    { "id": "route_117.encore_shirt", "name": "Parcel", "npcType": "ItemBall", "x": 142, "y": 151, "facing": "Down", "script": "WardrobeFindEncoreShirt", "hiddenBy": "FLAG_WD_FOUND_ENCORE_SHIRT" }
+  ],
   // Route 117 (plan 21 · H3, part b): the flowered road between Mauville City and Verdanturf Town, with Hoenn's Pokémon
   // Day Care, whose couple raise Pokémon as Sinnoh's do (common.DayCareMan, and the Day-Care Lady inside), and its
   // trainers, four of whom swap numbers for the PokéNav once beaten (route_117.txt)

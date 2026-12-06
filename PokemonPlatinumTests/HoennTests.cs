@@ -62,8 +62,8 @@ public class HoennTests
             Assert.NotNull(Hoenn.Area(key));
             Assert.NotNull(Hoenn.Overlay(key));
         }
-        // (but the Trainer Hill's rooms of ours, which are map files, plan 21, part l, and Lockwork's cell, plan 44 · SD4)
-        foreach (string map in hoenn.Maps.Except(TrainerHillTests.Rooms).Except(new[] { "LockworkCellHoenn", "HoennPasture" })) Assert.Contains(Hoenn.Index.Maps, e => e.Name == map);
+        // (but the Trainer Hill's rooms of ours, which are map files, plan 21, part l, Lockwork's cell, plan 44 · SD4, and the clothing floor, plan 47 · WD7a)
+        foreach (string map in hoenn.Maps.Except(TrainerHillTests.Rooms).Except(new[] { "LockworkCellHoenn", "HoennPasture", "LilycoveCity_DepartmentStore_6F" })) Assert.Contains(Hoenn.Index.Maps, e => e.Name == map);
     }
 
     [Fact]

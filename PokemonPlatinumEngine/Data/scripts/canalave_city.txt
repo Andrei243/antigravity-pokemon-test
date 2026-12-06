@@ -308,3 +308,10 @@ label Waiting
 label TakeIt
   say "That feather... Is that the Lunar Wing? Then take it to my son! Please, as quick as you can!"
   end
+
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindCanalaveStripes
+  setflag FLAG_WD_FOUND_CANALAVE_STRIPES
+  wardrobe find "canalave_stripes"
+  end

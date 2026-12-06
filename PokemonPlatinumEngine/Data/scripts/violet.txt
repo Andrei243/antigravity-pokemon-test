@@ -15,3 +15,16 @@ label Won
 script PhotoSpot
   photo spot "johto_violet_tower"
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftSproutHeadband
+  if flag FLAG_WD_GIFT_SPROUT_HEADBAND goto OwnSproutHeadband
+  say "I stitched this for a pupil of the tower who never came to fetch it. You take it."
+  wardrobe give "sprout_headband"
+  setflag FLAG_WD_GIFT_SPROUT_HEADBAND
+  say "Bend as the Sprout Tower bends, and you won't break."
+  end
+label OwnSproutHeadband
+  sayown
+  end

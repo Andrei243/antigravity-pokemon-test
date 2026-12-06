@@ -1164,7 +1164,7 @@ public partial class JohtoStoryTests
         game.Party.Add(new Pokemon(PokemonDatabase.Get("Machamp")!, 50));
         game.Arrive("Goldenrod_DeptStore_Elevator", 2, 3);
         game.Answers.Enqueue(4);
-        game.Answers.Enqueue(2);
+        game.Answers.Enqueue(3);
         var down = game.Talk("t25r1007_gswoman6");
         Assert.Contains(down.Log, l => l.StartsWith("anim elevator down"));
         Assert.Equal("Goldenrod_DeptStore_Basement", game.Map.Name);
@@ -1172,7 +1172,8 @@ public partial class JohtoStoryTests
         // Its shutter keeps the way down to the warehouse until the Director's Card Key
         Assert.NotNull(game.Present("d37r0103_babyboy1_9"));
         game.Arrive("Goldenrod_DeptStore_Elevator", 2, 3);
-        game.Answers.Enqueue(0);
+        // "6F", under the clothing floor (plan 47 · WD7a)
+        game.Answers.Enqueue(1);
         var up = game.Talk("t25r1007_gswoman6");
         Assert.Contains(up.Log, l => l.StartsWith("anim elevator up"));
         Assert.Equal("Goldenrod_DeptStore_6F", game.Map.Name);

@@ -2369,7 +2369,12 @@
     "answer": { "buy": "BUY", "no": "NO" },
     "wardrobe": "WARDROBE",
     "boutique": "BOUTIQUE",
-    "bought": "You bought the {garment} and put it on!"
+    "bought": "You bought the {garment} and put it on!",
+    "receivedOne": "{player} received the {garment}!",
+    "foundOne": "{player} found the {garment}!",
+    "hint": { "region": "Region" },
+    "keptAtHome": "It can be put on from the wardrobe at home.",
+    "group": { "sinnoh": "SINNOH", "kanto": "KANTO", "johto": "JOHTO", "hoenn": "HOENN", "kalos": "KALOS", "alola": "ALOLA", "found": "FOUND" }
   },
   "hatching": {
     "eggWatch": "THE EGG WATCH",

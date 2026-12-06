@@ -9,7 +9,7 @@
   "architecture": "Raft",
   "people": {
     "girl_1": { "name": "Girl", "dialog": [ "The sea round Pacifidlog is full of Corsola. My grandma says the whole town grew up on their reef." ] },
-    "fisherman": { "name": "Fisherman", "dialog": [ "The currents out west are fierce. Surfing against them, you'll go nowhere at all!" ] },
+    "fisherman": { "script": "WardrobeGiftTideRunners", "name": "Fisherman", "dialog": [ "The currents out west are fierce. Surfing against them, you'll go nowhere at all!" ] },
     "ninja_boy": { "name": "Boy", "dialog": [ "There's a tall tower on an island east of here. People say something sleeps at the very top." ] }
   },
   "signs": {

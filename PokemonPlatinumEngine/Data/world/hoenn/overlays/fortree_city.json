@@ -11,7 +11,7 @@
     "girl_1": { "name": "Girl", "dialog": [ "The trees here drink up the rain and grow taller every year. That's why we build our houses up in them!" ] },
     "woman_5": { "name": "Woman", "script": "Woman" },
     "boy_1": { "name": "Boy", "dialog": [ "When I leave my window open, Bug Pokémon fly right into my room. I don't mind. They're good company." ] },
-    "old_man": { "name": "Old Man", "dialog": [ "Living among the trees keeps everyone hale and hearty. The fresh air does wonders, young one!" ] },
+    "old_man": { "script": "WardrobeGiftCanopyShirt", "name": "Old Man", "dialog": [ "Living among the trees keeps everyone hale and hearty. The fresh air does wonders, young one!" ] },
     "gameboy_kid": { "name": "Boy", "dialog": [ "Some Pokémon only evolve when they're traded. I wish I had someone to trade with!" ] },
     "kecleon": { "name": "Kecleon", "npcType": "Unseen", "script": "Kecleon" }
   },

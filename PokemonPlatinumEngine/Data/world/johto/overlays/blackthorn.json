@@ -16,6 +16,7 @@
     "t30_gsoldman1": { "name": "Old Man", "script": "DenGuard", "still": true },
     "t30_gsoldman1_2": { "name": "Old Man", "script": "DenGuardAside", "still": true },
     "t30_gsfighter": {
+      "script": "WardrobeGiftDojoTrousers",
       "name": "Man",
       "dialog": [
         "Blackthorn's people have trained dragons since long before anyone wrote it down."
@@ -34,6 +35,7 @@
       ]
     },
     "t30_gswoman3_2": {
+      "script": "WardrobeGiftFrostRunners",
       "name": "Woman",
       "still": true,
       "dialog": [

@@ -123,3 +123,9 @@ label Rematch
   battle self rematch
   end
 
+
+# A garment found (plan 47 · WD7a), in its ball: gone for good once picked up
+script WardrobeFindEncoreShirt
+  setflag FLAG_WD_FOUND_ENCORE_SHIRT
+  wardrobe find "encore_shirt"
+  end

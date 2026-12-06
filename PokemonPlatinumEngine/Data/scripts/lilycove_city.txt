@@ -296,3 +296,16 @@ script LockworkDoor
 script PhotoSpot
   photo spot "hoenn_lilycove_seafront"
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftRibbonBow
+  if flag FLAG_WD_GIFT_RIBBON_BOW goto OwnRibbonBow
+  say "I wore this bow the day he proposed. It should go somewhere cheerful now."
+  wardrobe give "ribbon_bow"
+  setflag FLAG_WD_GIFT_RIBBON_BOW
+  say "My, how bright it looks on you."
+  end
+label OwnRibbonBow
+  sayown
+  end

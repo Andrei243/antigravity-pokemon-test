@@ -53,6 +53,7 @@
       "script": "OldMan"
     },
     "t23_gswoman1": {
+      "script": "WardrobeGiftApricornShirt",
       "name": "Woman",
       "dialog": [ "The Azalea Gym is for Bug-type Pokémon. Its Leader is young, but he knows bugs better than anyone." ]
     },

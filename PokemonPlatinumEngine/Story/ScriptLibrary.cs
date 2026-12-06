@@ -424,6 +424,9 @@ public sealed class ScriptLibrary
                         && !ClothingDatabase.Boutiques.ContainsKey(i.Name.StartsWith(Instruction.DyeCounter, StringComparison.Ordinal) ? i.Name[Instruction.DyeCounter.Length..] : i.Name):
                         Wrong(i, $"there is no boutique '{i.Name}'");
                         break;
+                    case Op.Garment when ClothingDatabase.Get(i.Other) is not { IsFree: false }:
+                        Wrong(i, $"there is no garment '{i.Other}' to give");
+                        break;
                     case Op.Warp when mapExists != null && !mapExists(i.Name):
                         Wrong(i, $"there is no map '{i.Name}'");
                         break;

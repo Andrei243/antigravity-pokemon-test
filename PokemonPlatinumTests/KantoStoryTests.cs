@@ -1231,7 +1231,8 @@ public class KantoStoryTests
     {
         var game = PastPewter();
         game.Arrive("CeladonCity_DepartmentStore_Elevator", 2, 3);
-        game.Answers.Enqueue(0);
+        // "5F", under the clothing floor (plan 47 · WD7a)
+        game.Answers.Enqueue(1);
         game.Tile = (0, 3);
         var ride = game.Play(Scripts.Find("Panel", "celadon_city_department_store_elevator")!);
         Assert.Contains("warp CeladonCity_DepartmentStore_5F 6 2", ride.Log);

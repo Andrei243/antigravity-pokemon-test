@@ -96,6 +96,15 @@
       "targetY": 3,
       "targetFacing": "Down",
       "from": "FLAG_VEILSTONE_STORE_LIFT_AT_5F"
+    },
+    {
+      "sourceX": 3,
+      "sourceY": 7,
+      "targetMap": "VeilstoneStoreWear",
+      "targetX": 15,
+      "targetY": 3,
+      "targetFacing": "Down",
+      "from": "FLAG_VEILSTONE_STORE_LIFT_AT_WEAR"
     }
   ],
   "signboards": [],

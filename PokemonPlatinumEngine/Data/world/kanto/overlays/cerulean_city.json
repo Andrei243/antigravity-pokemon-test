@@ -23,7 +23,7 @@
     "cerulean_lass": { "name": "Girl", "script": "Lass", "still": true },
     "cerulean_woman": { "name": "Woman", "script": "Woman" },
     "little_boy": { "name": "Boy", "script": "LittleBoy" },
-    "balding_man": { "name": "Man", "dialog": [ "Ever read a Pokémon encyclopaedia? I can't put mine down. Every page is a new surprise!" ] },
+    "balding_man": { "script": "WardrobeGiftPsychicHeadband", "name": "Man", "dialog": [ "Ever read a Pokémon encyclopaedia? I can't put mine down. Every page is a new surprise!" ] },
     "youngster": { "name": "Youngster", "dialog": [ "A trainer's life is tough, isn't it? But every battle makes you a little stronger." ] },
     "cerulean_cave_guard": { "name": "Guard", "dialog": [ "This is Cerulean Cave. The Pokémon in there are terribly strong, so nobody gets in. Sorry!" ] }
   },

@@ -10,7 +10,8 @@
   "area": "route_111",
   // A gathering spot of plan 39 · CR2, shown once the crafting kit is in the bag
   "npcs": [
-    {"id": "route_111.gather", "name": "Rock", "npcType": "GatherRock", "x": 223, "y": 65, "facing": "Down", "shownBy": "FLAG_GOT_CRAFTING_KIT"}
+    {"id": "route_111.gather", "name": "Rock", "npcType": "GatherRock", "x": 223, "y": 65, "facing": "Down", "shownBy": "FLAG_GOT_CRAFTING_KIT"},
+    { "id": "route_111.sandstorm_hat", "name": "Parcel", "npcType": "ItemBall", "x": 234, "y": 24, "facing": "Down", "script": "WardrobeFindSandstormHat", "hiddenBy": "FLAG_WD_FOUND_SANDSTORM_HAT" }
   ],
   "ours": { "land": [ ["Saguarox", 148, 152] ] },
   "bgmTrack": "hoenn/route110",

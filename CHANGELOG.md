@@ -4,6 +4,10 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Four big stores have a floor of clothes: a new fifth floor in Veilstone's Department Store, under the rooftop, a sixth floor in Celadon's (Kanto) and in Lilycove's, and a seventh in Goldenrod's, each reached by the lift (Veilstone's by the stairs too). Hats, tops, bottoms, shoes and bags in each region's colours, among them knit caps, visors, bandanas, fedoras and wide hats; a dyer works on every floor.
+- Sixty more garments are scattered through Sinnoh, Kanto, Johto and Hoenn: ordinary people give some of them away, and others lie in the field to be found. None of them is sold anywhere.
+- The wardrobe at home now lists your clothes under where they come from, and the shoulder buttons go from one region to the next.
+
 - Monferno and Infernape have new models: Monferno's blue brow, grin, white ruff and toed feet, Infernape's full crown of flame, white waist fur and flared shins.
 - Chimchar, Piplup, Shinx and Kricketot have new models too: Chimchar's big head, bright eyes and three-tongued flame, Piplup's crown, ruff and pointed tail, Shinx's thick tuft, big ears and black ruff, Kricketot's open collar.
 - The people of the open regions look more natural: rounded shoulders, larger heads, and large eyes that show their expressions from afar.

@@ -109,3 +109,16 @@ script Charcoal
 label Back
   say "You ran Team Rocket out of the well? Then the kiln will be busy again. Thanks!"
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftApricornShirt
+  if flag FLAG_WD_GIFT_APRICORN_SHIRT goto OwnApricornShirt
+  say "I dye shirts with Apricorn skins. This one came out too good to keep in a drawer."
+  wardrobe give "apricorn_shirt"
+  setflag FLAG_WD_GIFT_APRICORN_SHIRT
+  say "Wash it by hand and the colour will stay for years."
+  end
+label OwnApricornShirt
+  sayown
+  end

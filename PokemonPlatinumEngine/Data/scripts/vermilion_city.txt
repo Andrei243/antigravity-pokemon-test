@@ -254,3 +254,16 @@ script LockworkDoor
 script PhotoSpot
   photo spot "kanto_vermilion_harbour"
   end
+
+
+# A gift of clothes (plan 47 · WD7a), once; their own lines afterwards
+script WardrobeGiftFishersCap
+  if flag FLAG_WD_GIFT_FISHERS_CAP goto OwnFishersCap
+  say "This cap has been to sea more times than most captains. It's yours."
+  wardrobe give "fishers_cap"
+  setflag FLAG_WD_GIFT_FISHERS_CAP
+  say "Wear it low and the glare won't bother you."
+  end
+label OwnFishersCap
+  sayown
+  end
