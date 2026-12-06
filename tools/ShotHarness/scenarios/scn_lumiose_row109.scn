@@ -2,13 +2,13 @@
 newgame
 at LumioseZA 62 109 up
 wait 2
-shot row109_62_up
+shot scn_row109_62_up
 at LumioseZA 54 109 up
 wait 2
-shot row109_54_up
+shot scn_row109_54_up
 at LumioseZA 65 109 up
 wait 2
-shot row109_65_up
+shot scn_row109_65_up
 at LumioseZA 62 77 up
 wait 2
-shot row77_62_up
+shot scn_row77_62_up

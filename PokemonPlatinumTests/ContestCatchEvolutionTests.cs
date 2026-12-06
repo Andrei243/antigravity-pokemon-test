@@ -63,7 +63,12 @@ public class ContestCatchEvolutionTests
             {
                 if (game.State == GameState.Evolution) evolved = true;
                 if (game.State == GameState.Battle && !battle.IsBattleOver && battle.HUD.MenuState == BattleMenuState.Main && !battle.IsWaitingForConfirm)
+                {
+                    // The lead is kept on its feet, so the catch doesn't hang on how the maps' people moved the dice
+                    lead.CurrentHP = lead.MaxHP;
+                    lead.Status = StatusCondition.None;
                     battle.SelectMainMenuOption(1);
+                }
                 Run(engine, press: f % 8 == 0);
             }
             Assert.Equal(GameState.Overworld, game.State);
