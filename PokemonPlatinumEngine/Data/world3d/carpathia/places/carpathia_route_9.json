@@ -51,7 +51,7 @@
     }
   ],
   "groves": [
-    { "name": "the pines on the valley's north wall", "polygon": [[-200, -198], [40, -198], [40, -178], [-200, -178]], "spacing": 7, "fill": 0.6, "pines": 0.9, "seed": 2001 },
+    { "name": "the pines on the valley's north wall", "polygon": [[-200, -200], [40, -200], [40, -176], [-200, -176]], "spacing": 7, "fill": 0.6, "pines": 0.9, "seed": 2001 },
     { "name": "the pines on the valley's south wall", "polygon": [[-160, -124], [40, -124], [40, -114], [-160, -114]], "spacing": 7, "fill": 0.5, "pines": 0.9, "seed": 2003 }
   ]
 }

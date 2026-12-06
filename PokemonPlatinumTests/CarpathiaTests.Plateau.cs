@@ -207,4 +207,23 @@ public partial class CarpathiaTests
             Assert.True(ends[0] == ends[1], $"{file}.{script} skipped leaves otherwise than played:\n{ends[0]}\n{ends[1]}");
         }
     }
+
+    [Fact]
+    public void ASaveThatStoredTheProvinceFreeIsSetAtTheFirstBadge()
+    {
+        // Before CP20 leaving Plaiul Soarelui stored carpathiaFree, which outran every objective the gyms put ahead of it
+        var story = new StoryState();
+        story.SetVar(Objectives.Variable, StoryMigration.CarpathiaFreeBefore);
+        StoryMigration.Upgrade(story, 30, Array.Empty<Pokemon>(), ScriptLibrary.Default, new Inventory());
+        Assert.Equal(StoryMigration.CarpathiaFirstBadge, story.Var(Objectives.Variable));
+        // Another region's stored objective, and a save already of version 31, are left as they were
+        var other = new StoryState();
+        other.SetVar(Objectives.Variable, 899);
+        StoryMigration.Upgrade(other, 30, Array.Empty<Pokemon>(), ScriptLibrary.Default, new Inventory());
+        Assert.Equal(899, other.Var(Objectives.Variable));
+        var later = new StoryState();
+        later.SetVar(Objectives.Variable, StoryMigration.CarpathiaFreeBefore);
+        StoryMigration.Upgrade(later, 31, Array.Empty<Pokemon>(), ScriptLibrary.Default, new Inventory());
+        Assert.Equal(StoryMigration.CarpathiaFreeBefore, later.Var(Objectives.Variable));
+    }
 }
