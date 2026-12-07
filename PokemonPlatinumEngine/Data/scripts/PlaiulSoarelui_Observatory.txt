@@ -50,7 +50,8 @@ script Ilie
   say "Costel's waiting outside with his map. He's been folding and unfolding it since breakfast."
   end
 label Out
-  if flag FLAG_TALE_FATFRUMOS goto Told
+  tale has "fatfrumos"
+  if var RESULT == 1 goto Told
   if badges >= 1 goto Badge
   say "Still here? The sun's moved a whole hand since you came in. Go and see the country before it moves again."
   end

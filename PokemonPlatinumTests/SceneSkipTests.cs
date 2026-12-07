@@ -1114,6 +1114,9 @@ public class SceneSkipTests
         // (CP20) the clocks bought at Ochișoara's market, the zburător's way and the Zmeu's tale at the stone faces, played
         // both ways by CarpathiaTests.ThePlateausScenesPlayedAndSkippedLeaveTheSame
         "ochisoara.The clocks bought at the market", "platoul_chipurilor.The zburator's way", "platoul_chipurilor.The Zmeu's tale",
+        // (CP21) the rival on the pony road, Fat-Frumos' tale at the stall and Baba Dochia's at her rock, played both ways
+        // by CarpathiaTests.TheRidgesScenesPlayedAndSkippedLeaveTheSame
+        "carpathia_route_4.The rival on the pony road", "plaiul_soarelui.Fat-Frumos' tale", "carpathia_route_5.Baba Dochia's tale",
         // Plan 34 · PD4: the Path of Legends' scenes of the open map, played both ways by
         // PaldeaLegendsTests.ThePathsScenesPlayedAndSkippedLeaveTheSame
         "poco_path.Arven at the lighthouse", "stony_cliff.The Stony Cliff Titan", "stony_cliff.The Titan's Herba Mystica",

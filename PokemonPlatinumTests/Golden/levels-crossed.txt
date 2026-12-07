@@ -1727,13 +1727,27 @@ carpathia_chipescu_b6 280 (52)
 carpathia_chipescu_b7 282 (57)
 carpathia_fisherman_vasile 266 (13) [Racut → Racoroi]
 carpathia_hiker_dorin 267 (17) [Caprita → Capraneagra, Babut → Babelossus]
+carpathia_hiker_mihai 269 (20) [Babut → Babelossus, Cremenel → Cremenor]
 carpathia_psychic_ana 267 (17) [Covoras → Covoron, Filuta → Carturel]
+carpathia_ranger_dan 269 (22) [Acvilet → Acviltor]
 carpathia_rival_1a 263 (5) [Salamint → Fierander]
 carpathia_rival_1b 263 (5) [Pelicub → Buciumbill]
 carpathia_rival_1c 263 (5) [Lynkit → Codrulynx]
 carpathia_rival_casino_a 272 (30) [Nightrill → Privigale, Furnander → Fierander]
 carpathia_rival_casino_b 272 (30) [Nightrill → Privigale, Pelireed → Buciumbill]
 carpathia_rival_casino_c 272 (30) [Nightrill → Privigale, Firlynx → Codrulynx]
+carpathia_rival_road_a 270 (25) [Nightrill → Privigale, Ciobipup → Mioritar, Furnander → Fierander]
+carpathia_rival_road_b 270 (25) [Nightrill → Privigale, Ciobipup → Mioritar, Pelireed → Buciumbill]
+carpathia_rival_road_c 270 (25) [Nightrill → Privigale, Ciobipup → Mioritar, Firlynx → Codrulynx]
+carpathia_shepherd_gheorghe 268 (19) [Ciobipup → Mioritar, Caprita → Capraneagra]
+carpathia_stancu_b0 267 (15) [Babut → Babelossus, Caprita → Capraneagra]
+carpathia_stancu_b1 269 (22) [Babut → Babelossus, Cremenel → Cremenor, Caprita → Capraneagra]
+carpathia_stancu_b2 272 (29) [Babelith → Babelossus, Cremenel → Cremenor, Viperin → Cornviper, Caprita → Capraneagra]
+carpathia_stancu_b3 274 (35) [Babelith → Babelossus]
+carpathia_stancu_b4 276 (41) [Babelith → Babelossus]
+carpathia_stancu_b5 278 (47)
+carpathia_stancu_b6 280 (52)
+carpathia_stancu_b7 282 (57)
 carpathia_stiller_market 267 (15) [Harciog → Harciogre, Liliacel → Liliacon]
 carpathia_stufaru_b0 267 (15) [Porumbel → Porumbor, Starcel → Starcarno]
 carpathia_stufaru_b1 269 (22) [Porumbel → Porumbor, Vantulet → Vantoroi, Starcel → Starcarno]
@@ -1780,6 +1794,9 @@ trainers 2, 266 (own 13-14): carpathia_gym_trainer_ileana 266 (14) [Ceasulet →
 === Circhester_StadiumMission
 Circhester Stadium, Galar
 trainers 2, 234-235 (own 38-40): galar_gym_trainer_carys 235 (39) [Rolycoly → Coalossal, Carkol → Coalossal], galar_gym_trainer_tomos 235 (40) [Boldore → Gigalith, Stonjourner → Henjourner]
+=== ColtulVantului_Gym
+Colțul Vântului Gym, Carpathia
+trainers 2, 266 (own 13): carpathia_gym_trainer_petru 266 (13) [Caprita → Capraneagra, Babut → Babelossus], carpathia_gym_trainer_sanda 266 (13) [Cremenel → Cremenor, Viperin → Cornviper]
 === Cortondo_GymTest
 Cortondo Gym, Paldea
 trainers 1, 245 (own 13): paldea_gym_trainer_olive 245 (13) [Nymble → Lokix, Tarountula → Fortarach]

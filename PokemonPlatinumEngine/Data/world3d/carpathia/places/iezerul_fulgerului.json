@@ -11,7 +11,7 @@
   ],
   "triggers": [
     // The crest shut by the storm: the bore past its mouth turns the player back
-    { "name": "the_storm_on_the_crest", "box": { "min": [57, 112, 252], "max": [68, 121, 258] }, "script": "StormOnTheCrest" }
+    { "name": "the_storm_on_the_crest", "box": { "min": [58, 112.5, 252], "max": [67, 117.5, 258] }, "script": "StormOnTheCrest" }
   ],
   "zones": [
     {
