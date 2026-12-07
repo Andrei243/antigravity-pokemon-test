@@ -11558,6 +11558,10 @@
       "note": "first spoken at phone.txt(199)",
       "provisional": true
     },
+    "vasile": {
+      "note": "first spoken at ColtulVantului_Gym.txt(22)",
+      "provisional": true
+    },
     "verbena_glossop": {
       "note": "first spoken at common.txt(5383)",
       "provisional": true
@@ -12536,6 +12540,7 @@
     "Valerie": "valerie",
     "Valet": "valet",
     "Vance": "vance",
+    "Vasile": "vasile",
     "Verbena Glossop": "verbena_glossop",
     "Vesper": "vesper",
     "Veteran": "veteran",

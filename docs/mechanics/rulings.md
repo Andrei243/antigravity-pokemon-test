@@ -14137,3 +14137,31 @@ user's answers of 2026-12-01.
   flagged in its middle with a wayside cross and shade trees. Route 9's long grass is painted either side of its road,
   which had been painted over.
 - **The endless noon** (II-1, four badges) is not built: a fourth gym is not there to win.
+
+## Carpathia's ridge and its road (2026-12-07, plan 46 · CP21, its first sitting)
+
+- **The pony.** The Hucul pony the rival's family lends at the chapters' P4 is Carpathia's mount (`MountRules.Hutulmare`):
+  the region offers the Mount key, and the pony is had in Carpathia alone while `FLAG_CARPATHIA_PONY_LENT` is set
+  (`MountRules.MountIn`; Paldea's `VAR_MOUNT` is never read there, and the pony is had nowhere else, so a Champion of
+  Paldea rides the pony in Carpathia and Koraidon or Miraidon elsewhere). Its one power is the dash: it neither swims,
+  jumps high, climbs nor glides; the glide (CP20) is the player's own, on foot. It is drawn as the Hutulmare species'
+  model at 1.5 m a unit.
+- **How the ridge is reached.** Route 4 leaves the pasture south-east of Plaiul Soarelui at 70 m and climbs, as the pony
+  road, through a lower meadow (72 m) and an upper one (83 m) to Colțul Vântului, the town on the high pass (96 m);
+  Route 5 goes on through a hollow (104 m) to Iezerul Fulgerului under the crest (113 m). The whole stands in a 140 m
+  mass with peaks and the crest over it (`terrain/ridge.json`), and every wall is a long irregular slope over 40° banded
+  with layered stone along its contours (`carve/ridge.json`, the bands kept off the roads): none is climbed and none is
+  a straight edge.
+- **Vasile Stâncu's gym** (Rock) is a room entered by a door, as the other leaders' are, his team scaled to the badges
+  held (`carpathia_stancu_b0` to `_b7`: 15, 22, 29, then 35 to 57; his ace Caprița, Capraneagra from the fourth team),
+  `givebadge rock`; his tale, Baba Dochia's, at her rock in Route 5's hollow after the badge. His open-world trial (the
+  shepherd's round-up) is owed.
+- **Făt-Frumos' tale** (the chapters' I-2) is Ilie's: with one badge he leaves the observatory for the old horse's stall
+  behind its dome (`FLAG_CARPATHIA_ILIE_AT_STALL`) and tells it there. The chapters have Costel give it "after the
+  ridge"; nothing marks that yet, so the badge does.
+- **The rival on the pony road** (I-4) plays on a trigger where the road climbs out of the lower meadow once two badges
+  are held, his team by the player's starter (`carpathia_rival_road_a` to `_c`, 23 to 25). He tells the Sânziene's tale
+  in it: a trainer's `tales` in a world's `trainers.json` now reach the battle (`TrainerRecord.Tales`, as a placed
+  trainer's own). It sets `FLAG_CARPATHIA_RIVAL_ROAD_2`, which I-4b at the Ielele's meadow waits for.
+- **The crest is shut by the storm** at any number of badges: a trigger in the tunnel's bore under Creasta Furtunii
+  turns the player back to the shore with the ranger's word, until the chapters' III-2 opens it.
