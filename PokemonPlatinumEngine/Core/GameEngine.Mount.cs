@@ -19,7 +19,7 @@ public partial class GameEngine
     internal MountRefusal WhyNotMountNow() => MountRules.WhyNot(new MountAsk(
         MovementHere.Offers(RegionMode.Mount),
         flow.Open != null,
-        flow.Story.Var(MountRules.MountVariable),
+        MountHere(),
         ScriptRunning,
         partner != null,
         flow.Open?.Player.Body.Stance ?? OpenStance.Standing));
@@ -45,7 +45,7 @@ public partial class GameEngine
     private void GetOnTheMount(OpenField field)
     {
         field.Player.Body.Mount();
-        field.Player.RideGrants = MountRules.Grants(flow.Story);
+        field.Player.RideGrants = MountRules.Grants(flow.Story, MountHere());
         // A Pokémon following the player goes back into its ball (plan 30, "Followers")
         field.Follower = null;
     }
@@ -60,7 +60,7 @@ public partial class GameEngine
 
     /// <summary>The mount's frame: the powers the story has granted handed to the body, before its ticks.</summary>
     private void KeepTheMountsPowers(OpenField field) =>
-        field.Player.RideGrants = field.Player.Body.Mounted ? MountRules.Grants(flow.Story) : MovementGrants.None;
+        field.Player.RideGrants = field.Player.Body.Mounted ? MountRules.Grants(flow.Story, MountHere()) : MovementGrants.None;
 
     /// <summary>A fade's midpoint over an open field takes the player off the mount first (plan 30 · FM12: battles, doors, warps, crossings).</summary>
     private Action? OffTheMountBehind(Action? onMidpoint)
@@ -85,7 +85,11 @@ public partial class GameEngine
 
     /// <summary>Whether a save taken up in an open map may wake mounted: the movement in force lists the mount and one is had.</summary>
     private bool MayWakeMounted() =>
-        MovementHere.Offers(RegionMode.Mount) && MountRules.SpeciesOf(flow.Story.Var(MountRules.MountVariable)) != null;
+        MovementHere.Offers(RegionMode.Mount) && MountRules.SpeciesOf(MountHere()) != null;
+
+    /// <summary>The mount had where the player is (plan 46 · CP21): the pony in Carpathia once lent, the story's variable elsewhere.</summary>
+    internal int MountHere() =>
+        MountRules.MountIn(flow.Story, flow.Open is { } open ? RegionDatabase.RegionOfMap(open.Map.Name)?.Id : Here.Id);
 
     internal sealed partial class Driver
     {

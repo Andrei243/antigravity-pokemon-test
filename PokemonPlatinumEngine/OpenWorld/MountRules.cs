@@ -43,6 +43,30 @@ public static class MountRules
 
     public const int Koraidon = 1, Miraidon = 2;
 
+    /// <summary>
+    /// Carpathia's mount (plan 46 · CP21; rulings, "Carpathia's pony"): the Hucul pony (Hutulmare) the rival's family lends
+    /// at the chapters' P4, had while <see cref="CarpathiaPonyFlag"/> is set and only in Carpathia, never through
+    /// <see cref="MountVariable"/>: a Champion of Paldea who crossed rides the pony there, and Koraidon or Miraidon elsewhere.
+    /// </summary>
+    public const int Hutulmare = 3;
+
+    /// <summary>The story's flag that lends the pony (the chapters' P4, set in Vatra Nucului).</summary>
+    public const string CarpathiaPonyFlag = "FLAG_CARPATHIA_PONY_LENT";
+
+    /// <summary>
+    /// The mount had in a region: in Carpathia the pony once it is lent, and nothing else (Paldea's variable is not read
+    /// there); anywhere else the story's <see cref="MountVariable"/>. A null region is anywhere but Carpathia.
+    /// </summary>
+    public static int MountIn(StoryState story, string? region) =>
+        region == "Carpathia" ? (story.Has(CarpathiaPonyFlag) ? Hutulmare : 0) : story.Var(MountVariable);
+
+    /// <summary>
+    /// A mount's powers: the pony's are its dash alone (it neither swims, jumps high, glides nor climbs: the walker's glide
+    /// is the player's own, off its back), Paldea's two the story's flags (<see cref="Grants(StoryState)"/>).
+    /// </summary>
+    public static MovementGrants Grants(StoryState story, int mount) =>
+        mount == Hutulmare ? MovementGrants.Dash : Grants(story);
+
     /// <summary>The powers and the flags that grant them, in the order the Titans give them (plan 34 · PD4).</summary>
     public static readonly IReadOnlyList<(MovementGrants Power, string Flag)> Powers = new[]
     {
@@ -67,6 +91,7 @@ public static class MountRules
     {
         Koraidon => "Koraidon",
         Miraidon => "Miraidon",
+        Hutulmare => "Hutulmare",
         _ => null
     };
 
@@ -78,6 +103,8 @@ public static class MountRules
     /// </summary>
     public static string? FormFor(int mount, OpenStance stance, bool ridden) => (mount, stance) switch
     {
+        // (the pony has one shape whatever it does, ridden or not)
+        (Hutulmare, _) => "Hutulmare",
         (Koraidon or Miraidon, _) when !ridden => mount == Koraidon ? "Koraidon-Limited-Build" : "Miraidon-Low-Power-Mode",
         (Koraidon, OpenStance.Swimming) => "Koraidon-Swimming-Build",
         (Koraidon, OpenStance.Gliding) => "Koraidon-Gliding-Build",

@@ -1,0 +1,38 @@
+{
+  // The ridge and its road (plan 46 · CP21): south-east of Plaiul Soarelui the land rises from the pasture's 70 m in two
+  // meadows (Route 4, the pony road) to Colțul Vântului, the town on the high pass at 96 m, then by Route 5's hollow to
+  // Iezerul Fulgerului, the glacial lake under Creasta Furtunii at 113 m, where the tunnel under the crest opens (shut by
+  // the storm). The ridge's mass stands at 140 m round all of it, peaks and the crest over that, and every wall of it is
+  // a long irregular slope too steep to climb (over 40°, plan 32's decision 14) with bands of rock along its contours
+  // (carve/ridge.json), never a straight edge. The floors overlap one another so that each meadow eases into the next.
+  // Its brushes come after plateau_east.json's (the files are read in name order) and keep off Route 3, the pad, Chipeana's
+  // basin and Platoul Chipurilor's skirt. Written by the generator of CP21's first sitting; our own land
+  "brushes": [
+    {"kind":"plateau","name":"the ridge's mass between the pass and the crest","polygon":[[-50,22],[-20,18],[12,24],[28,40],[24,70],[32,96],[60,108],[96,128],[108,160],[106,200],[114,240],[108,290],[70,302],[20,298],[-30,304],[-70,284],[-74,200],[-72,120],[-56,104],[-50,60]],"height":140,"falloff":14},
+    {"kind":"dome","name":"Vârful Vântului, over the town","at":[-38,150],"radius":40,"rise":28},
+    {"kind":"dome","name":"a peak east of the town","at":[70,150],"radius":36,"rise":26},
+    {"kind":"dome","name":"a peak between the meadows and Chipeana","at":[36,74],"radius":28,"rise":18},
+    {"kind":"dome","name":"a peak west of the lake","at":[-20,230],"radius":42,"rise":30},
+    {"kind":"dome","name":"a peak east of the lake","at":[100,220],"radius":30,"rise":24},
+    {"kind":"ridge","name":"Creasta Furtunii, the crest","points":[[-44,280],[0,272],[40,270],[72,274],[106,266]],"width":44,"rise":36},
+    {"kind":"dome","name":"the crest over the tunnel","at":[62,284],"radius":26,"rise":18},
+    {"kind":"plateau","name":"Route 4's lower meadow, by the pasture","polygon":[[-64,28],[-42,24],[-24,46],[-24,84],[-46,96],[-64,92]],"height":72,"falloff":16},
+    {"kind":"plateau","name":"Route 4's upper meadow","polygon":[[-26,44],[-6,40],[4,60],[4,112],[-14,116],[-26,84]],"height":83,"falloff":22},
+    {"kind":"plateau","name":"Colțul Vântului, the town on the high pass","polygon":[[-16,112],[8,106],[38,114],[46,146],[34,170],[-4,174],[-22,152]],"height":96,"falloff":30},
+    {"kind":"plateau","name":"Route 5's hollow","polygon":[[2,166],[36,166],[46,196],[26,210],[4,200]],"height":104,"falloff":24},
+    {"kind":"plateau","name":"Iezerul Fulgerului, the glacial lake's floor","polygon":[[18,202],[56,198],[80,208],[84,232],[72,248],[42,252],[20,238]],"height":113,"falloff":22},
+    {"kind":"crater","name":"the lake's bed","at":[52,226],"radius":15,"depth":4.5,"rim":0}
+  ],
+  "paint": [
+    // Colțul Vântului's square, flagged, and the packed earth of its lanes round it
+    { "cover": "Paving", "at": [10, 140], "radius": 9, "maxY": 97 },
+    { "cover": "Path", "at": [10, 140], "radius": 18, "maxY": 97.5 },
+    // Route 4's two meadows, the long grass where the wild Pokémon live (on their level ground alone)
+    { "cover": "GrassDeep", "polygon": [[-62, 34], [-28, 34], [-28, 92], [-62, 92]], "minY": 70, "maxY": 76, "level": true },
+    { "cover": "GrassDeep", "polygon": [[-22, 48], [2, 48], [2, 104], [-22, 104]], "minY": 80, "maxY": 86, "level": true },
+    // The lake's shore, stones and wet ground where the snow water comes down
+    { "cover": "Mud", "at": [52, 226], "radius": 14.5, "maxY": 113.2 },
+    // Snow on the crest and the peaks, over 150 m, where nobody walks
+    { "cover": "Snow", "polygon": [[-50,22],[-20,18],[12,24],[28,40],[24,70],[32,96],[60,108],[96,128],[108,160],[106,200],[114,240],[108,290],[70,302],[20,298],[-30,304],[-70,284],[-74,200],[-72,120],[-56,104],[-50,60]], "minY": 150 }
+  ]
+}

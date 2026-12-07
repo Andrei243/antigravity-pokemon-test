@@ -21,9 +21,9 @@
   // open world): the open map's look and its zones' rows
   "hasSeasons": true,
   // How the player moves here (plan 30 · FM1, its region table): free, at the stick's tilt, in the grown body kit (FM4).
-  // The Hucul pony the rival's family lends at P4 is the region's mount once plan 46 · CP21 gives it its figure; until
-  // then P4's grant is a flag of the story (FLAG_CARPATHIA_PONY_LENT) and no mode is offered
-  "movement": { "directions": "Free", "speed": "Analog" },
+  // The Hucul pony the rival's family lends at P4 (FLAG_CARPATHIA_PONY_LENT) is the region's mount since plan 46 · CP21:
+  // the Mount key puts the player on its back in the open world, where it runs faster than a walker (its dash alone)
+  "movement": { "directions": "Free", "speed": "Analog", "modes": [ "Mount" ] },
   "kit": "Grown",
   "battleCamera": "carpathia",
   // The rival is the hero the player isn't (plan 46 · decision 19, as Hoenn's): Radu, the shepherd's son from the hill

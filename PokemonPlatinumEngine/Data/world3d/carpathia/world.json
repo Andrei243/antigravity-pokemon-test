@@ -16,6 +16,9 @@
   // as land of its own, walled on the west by the eastern hills' wooded feet and on the east by the sea.
   // (CP20) And east of Ochișoara the plateau's towns: Route 9 through the mountains to Chipeana, the village in its basin
   // about 210 m east and 40 m north of the middle, and Platoul Chipurilor, the terrace of the stone faces over it.
+  // (CP21) And south-east of Plaiul Soarelui the ridge: Route 4, the pony road, up two meadows to Colțul Vântului, the
+  // town on the high pass about 10 m east and 140 m south of the middle; Route 5 up its hollow to Iezerul Fulgerului, the
+  // glacial lake under Creasta Furtunii, and the tunnel under the crest that the storm shuts.
   // x runs east, z south, y up, in metres; a chunk is 32 m
   "region": "Carpathia",
   "chunks": [-16, -9, 47, 30],
@@ -40,9 +43,15 @@
     // basin and Platoul Chipurilor, the terrace of the stone faces over it; they share Ochișoara's song for now
     { "key": "carpathia_route_9", "name": "Route 9", "polygon": [[-210, -200], [50, -200], [50, -120], [-176, -120], [-210, -130]], "music": "carpathia/ochisoara" },
     { "key": "chipeana", "name": "Chipeana", "polygon": [[50, -200], [400, -200], [400, 96], [50, 96]], "music": "carpathia/ochisoara" },
-    { "key": "platoul_chipurilor", "name": "Platoul Chipurilor", "polygon": [[140, 96], [400, 96], [400, 230], [140, 230]], "music": "carpathia/ochisoara" }
+    { "key": "platoul_chipurilor", "name": "Platoul Chipurilor", "polygon": [[140, 96], [400, 96], [400, 230], [140, 230]], "music": "carpathia/ochisoara" },
+    // (plan 46 · CP21) The ridge south-east of the observatory: the pony road up two meadows, the town on the high pass,
+    // the hollow up to the glacial lake and the tunnel under the crest; they share Ochișoara's song for now
+    { "key": "carpathia_route_4", "name": "Route 4", "polygon": [[-60, 20], [10, 18], [26, 40], [22, 104], [-16, 108], [-52, 104], [-60, 96]], "music": "carpathia/ochisoara" },
+    { "key": "coltul_vantului", "name": "Colțul Vântului", "polygon": [[-16, 108], [22, 104], [52, 112], [58, 150], [48, 164], [-8, 164], [-34, 154], [-34, 116]], "music": "carpathia/ochisoara" },
+    { "key": "carpathia_route_5", "name": "Route 5", "polygon": [[-8, 164], [48, 164], [56, 196], [14, 198], [-6, 190]], "music": "carpathia/ochisoara" },
+    { "key": "iezerul_fulgerului", "name": "Iezerul Fulgerului", "polygon": [[-6, 190], [14, 198], [56, 196], [96, 204], [100, 250], [78, 296], [44, 296], [10, 250]], "music": "carpathia/ochisoara" }
   ],
   "maps": [
-    { "name": "Carpathia", "areas": ["vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor"] }
+    { "name": "Carpathia", "areas": ["vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor", "carpathia_route_4", "coltul_vantului", "carpathia_route_5", "iezerul_fulgerului"] }
   ]
 }
