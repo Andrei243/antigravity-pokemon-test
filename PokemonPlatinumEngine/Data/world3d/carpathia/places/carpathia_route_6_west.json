@@ -1,0 +1,29 @@
+{
+  // Route 6, its second leg (plan 46 · CP22): from Ocna Adâncă west over the plateau between the hills to Brumari.
+  // Our own
+  "markers": [
+    { "name": "route6_west", "at": [-810, 64, -182], "yaw": 270 }
+  ],
+  "zones": [
+    {
+      "name": "route6_west",
+      "polygon": [[-770, -130], [-770, -210], [-800, -226], [-860, -230], [-860, -140], [-820, -128]],
+      "minY": 50, "maxY": 100,
+      "slots": [
+        { "species": "Caprita", "minLevel": 25, "maxLevel": 28, "weight": 25 },
+        { "species": "Bradlet", "minLevel": 25, "maxLevel": 27, "weight": 25 },
+        { "species": "Dochita", "minLevel": 25, "maxLevel": 27, "weight": 15 },
+        { "species": "Zaganul", "minLevel": 26, "maxLevel": 28, "weight": 15, "time": "Day" },
+        { "species": "Liliacel", "minLevel": 25, "maxLevel": 28, "weight": 20, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "ranger_route6", "at": [-820, 64, -172], "yaw": 90, "trainer": "carpathia_ranger_ioan",
+      "lines": ["I keep the path to Brumari open in winter. In summer I keep it open from challengers!", "That's the path open, then. Mind the doline past the village."],
+      "sight": { "length": 9, "angle": 50 }
+    }
+  ]
+}

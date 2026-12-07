@@ -254,7 +254,7 @@ public sealed record Sea(string Name, double Level, IReadOnlyList<P2>? Polygon) 
 }
 
 /// <summary>A lake: its level inside its polygon.</summary>
-public sealed record Lake(string Name, IReadOnlyList<P2> Polygon, double Level) : IWater
+public sealed record Lake(string Name, IReadOnlyList<P2> Polygon, double Level, bool Cave = false) : IWater
 {
     public double? LevelAt(double x, double z) => Flat.Inside(Polygon, x, z) ? Level : null;
 }
@@ -270,9 +270,12 @@ public sealed class River(string name, IReadOnlyList<P2> points, IReadOnlyList<d
 }
 
 /// <summary>A cover painted on the land's surface inside a polygon or a circle, between two heights.</summary>
-public sealed class Paint(Cover cover, IReadOnlyList<P2>? polygon, P2? centre, double radius, double minY, double maxY, bool levelOnly = false)
+public sealed class Paint(Cover cover, IReadOnlyList<P2>? polygon, P2? centre, double radius, double minY, double maxY, bool levelOnly = false, bool underground = false)
 {
     public Cover Cover { get; } = cover;
+
+    /// <summary>Whether it also paints what is carved under the land.</summary>
+    public bool Underground { get; } = underground;
 
     /// <summary>Whether the paint holds a point of the surface; <paramref name="level"/>, whether it is walkable there.</summary>
     public bool Holds(D3 p, bool level)

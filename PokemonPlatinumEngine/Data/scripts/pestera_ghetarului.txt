@@ -1,0 +1,20 @@
+# Peștera Ghețarului, the ice cave under Vârful Ghețarului (plan 46 · CP22). After her badge Viorica Ghețaru comes
+# down to the column of rock in the hall that Brumari calls the giant's bone to tell the Uriași's tale (the chapters'
+# section 4). The lines are our own.
+
+
+script UriasiTale
+  face ghetaru_bone player
+  speaker "Viorica"
+  scene "The Uriasi tale"
+  say "Put your hand on it. Cold, isn't it? Brumari says this is a giant's bone, and the ice round it is his last winter."
+  say "Before people, the Uriași walked these mountains. They were so big they stepped over rivers and sat on the hills."
+  say "They were so heavy the ground gave under them, and the heaviest of them all sank down to his knees and stayed there."
+  say "The mountains are where they lay down. The heavier the giant, the harder he fell, and the deeper he lies."
+  say "Tell their tale in a battle, and every blow lands as hard as the one who throws it is heavy. The heaviest hit hardest."
+  tale learn "uriasi"
+  say "Ilie measures my ice every year and writes the numbers in a book. I still send him the numbers. He still argues with them."
+  clearflag FLAG_CARPATHIA_GHETARU_AT_BONE
+  hide ghetaru_bone
+  endscene
+  end

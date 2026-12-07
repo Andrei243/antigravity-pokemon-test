@@ -244,6 +244,9 @@
                 },
                 "level": {
                   "type": "boolean"
+                },
+                "underground": {
+                  "type": "boolean"
                 }
               },
               "required": [

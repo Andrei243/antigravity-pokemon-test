@@ -239,8 +239,14 @@ public sealed class TerrainWorld
     public Cover CoverAt(D3 p, D3 n)
     {
         bool walkable = n.Y >= WalkableY;
-        // Under the land's own surface by more than a step: inside a carve (a tunnel, a cavern, a cutting)
-        if (p.Y < Height(p.X, p.Z) - 0.8) return walkable ? Cover.CaveFloor : (n.Y < -0.2 ? Cover.RockDark : Cover.Rock);
+        // Under the land's own surface by more than a step: inside a carve (a tunnel, a cavern, a cutting), painted only
+        // by a paint that says so
+        if (p.Y < Height(p.X, p.Z) - 0.8)
+        {
+            foreach (var paint in Paint)
+                if (paint.Underground && paint.Holds(p, walkable)) return paint.Cover;
+            return walkable ? Cover.CaveFloor : (n.Y < -0.2 ? Cover.RockDark : Cover.Rock);
+        }
         foreach (var paint in Paint)
             if (paint.Holds(p, walkable)) return paint.Cover;
         if (!walkable) return n.Y < 0.45 ? Cover.RockDark : Cover.Rock;

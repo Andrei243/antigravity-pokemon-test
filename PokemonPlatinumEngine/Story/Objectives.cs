@@ -509,6 +509,12 @@ public static class Objectives
         // the pony road, with two)
         (1015, "carpathiaFatFrumos", s => s.Has("FLAG_TALE_FATFRUMOS"), false),
         (1016, "carpathiaPonyRoad", s => s.Has("FLAG_CARPATHIA_RIVAL_ROAD_2"), false),
+        // Plan 46 · CP22: the fourth badge (Viorica Ghețaru's at Brumari is one), the Uriași's tale at the giant's bone in
+        // the ice cave, a fifth badge, and the chapters' II-3 (Zamfira at the salt lake under Ocna Adâncă)
+        (1017, "carpathiaFourthBadge", CarpathiaBadges(4), false),
+        (1018, "carpathiaUriasi", s => s.Has("FLAG_TALE_URIASI"), false),
+        (1019, "carpathiaFifthBadge", CarpathiaBadges(5), false),
+        (1020, "carpathiaSaltMine", s => s.Has("FLAG_CARPATHIA_ZAMFIRA_BEATEN"), false),
         (1099, "carpathiaFree", null, false));
 
     // The Lumiose era (plan 23 · Z21): Hotel Z's welcome by VAR_ZA_STORY (LumioseZA_HotelZ.txt's header has its count).

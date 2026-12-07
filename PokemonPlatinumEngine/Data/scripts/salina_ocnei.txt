@@ -1,0 +1,54 @@
+# Salina Ocnei, the salt mine under Dealul Sării (plan 46 · CP22). The Stillers have shut it and forge braided chains
+# in the foundry past the salt lake; their man at the gallery turns everyone back until five of Carpathia's badges are
+# held (the chapters' II-3 comes at five). Executive Zamfira Lănțoiu battles the player on the lake's landing, has the
+# chains carried out by the mine's old lift and goes with them, and drops her ledger. The Stillers' Key that opens the
+# foundry's door is the chapters' II-2 (CP25), and the boat on the lake a set piece still owed: until then the
+# foundry's chamber stands open and the boat is only told of. The lines are our own.
+
+
+# A step past the Stillers' man in the gallery: turned back without five badges
+script ShutGallery
+  if flag FLAG_CARPATHIA_ZAMFIRA_BEATEN end
+  if badges >= 5 end
+  faceto player stiller_gallery
+  speaker "Stiller"
+  say "Mine's shut. Repairs. Very loud, very important repairs. Off you go, back up to the village."
+  walkto player mine_turned_back
+  end
+
+
+# The Stillers' man at the gallery
+script GalleryGuard
+  face stiller_gallery player
+  speaker "Stiller"
+  if badges >= 5 goto Many
+  say "Nobody comes down. Executive's orders. You can tell the village it's repairs. That's what I tell the village."
+  end
+label Many
+  say "Five badges? The executive said someone with five badges might come. She said to let them through, and to count them."
+  end
+
+
+# The lake's landing: Zamfira and the chains (the chapters' II-3)
+script Zamfira
+  if flag FLAG_CARPATHIA_ZAMFIRA_BEATEN end
+  if badges < 5 end
+  scene "Zamfira at the salt lake"
+  faceto player zamfira
+  face zamfira player
+  speaker "Zamfira"
+  say "Five badges, and you came down three hundred steps of salt to see me. I'm Zamfira Lănțoiu. I keep the Stillers' accounts."
+  say "Every link we forge down here is counted. Iron from the east, brass from the coast, salt to keep it bright."
+  say "The professor would call it a chain. I call it a sum that comes out right. Let me show you how I add things up!"
+  battle zamfira as "carpathia_zenith_zamfira_1"
+  speaker "Zamfira"
+  say "That's a figure I didn't carry. Never mind. The chains are finished, and a ledger balances in the end."
+  text "Stillers come out of the foundry two by two, a coil of braided chain on every back, and go up the mine's old lift."
+  say "The lift stops halfway, you know. It always has. We'll carry them the rest of the way ourselves. Good day."
+  hide zamfira
+  setflag FLAG_CARPATHIA_ZAMFIRA_BEATEN
+  text "Something lies on the landing where she stood: a ledger, its cover white with salt."
+  text "A column of numbers, every one of them ticked. A drawing of three heads on one neck. And under it, in a neat hand:"
+  text "'Two tales to hold it: the sun's and the moon's.'"
+  endscene
+  end

@@ -1,0 +1,35 @@
+{
+  // Route 6, its first leg (plan 46 · CP22): from the street outside Ochișoara's south gate west along the wall, up the
+  // valley cut through the basin's rim to the plateau at 64 m, and on north-west to Ocna Adâncă's square. Our own
+  "markers": [
+    { "name": "route6_valley", "at": [-528, 45.4, -44], "yaw": 270 },
+    { "name": "route6_rim", "at": [-606, 61.5, -78], "yaw": 300 }
+  ],
+  "zones": [
+    {
+      "name": "route6_valley",
+      "polygon": [[-470, -60], [-470, 0], [-520, 10], [-600, -20], [-650, -60], [-660, -110], [-626, -130], [-600, -110], [-560, -90], [-520, -72]],
+      "minY": 28, "maxY": 90,
+      "slots": [
+        { "species": "Caprita", "minLevel": 24, "maxLevel": 27, "weight": 25 },
+        { "species": "Nametel", "minLevel": 24, "maxLevel": 26, "weight": 20 },
+        { "species": "Minisaur", "minLevel": 24, "maxLevel": 26, "weight": 10 },
+        { "species": "Zaganul", "minLevel": 25, "maxLevel": 27, "weight": 20, "time": "Day" },
+        { "species": "Liliacel", "minLevel": 24, "maxLevel": 27, "weight": 25, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "hiker_route6", "at": [-560, 52.1, -52], "yaw": 90, "trainer": "carpathia_hiker_toma",
+      "lines": ["The valley's steep, but the rim's steeper. You don't climb it, you argue with it. Battle!", "Fine, you win the argument. Ocna's over the top."],
+      "sight": { "length": 9, "angle": 50 }
+    },
+    {
+      "name": "breeder_route6", "at": [-632, 64, -104], "yaw": 180, "trainer": "carpathia_breeder_maria",
+      "lines": ["My little ones were born in the snow on the west side. They're tougher than they look!", "Tougher than they look, and softer than you. I'll get them a blanket."],
+      "sight": { "length": 9, "angle": 50 }
+    }
+  ]
+}

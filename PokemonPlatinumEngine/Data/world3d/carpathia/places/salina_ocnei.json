@@ -1,0 +1,62 @@
+{
+  // Salina Ocnei (plan 46 · CP22), the salt mine under Dealul Sării (carve/west.json): the gallery driven level into the
+  // hill from Ocna Adâncă's lane, the great hall at 64 m with its bays, the salt lake in its shallow pit two metres under
+  // the hall's floor (water.json's lake in a cave) and the way west past the lake to the foundry's chamber. The Stillers
+  // shut it: their man at the gallery turns everyone back until five of Carpathia's badges are held, and Executive
+  // Zamfira Lănțoiu waits on the lake's east shore, where the boat is tied, for the chapters' II-3. Scripts:
+  // Data/scripts/salina_ocnei.txt
+  "markers": [
+    { "name": "mine_gallery", "at": [-699, 64, -200], "yaw": 0 },
+    { "name": "mine_turned_back", "at": [-697, 64, -190], "yaw": 180 },
+    { "name": "mine_hall", "at": [-700, 64, -258], "yaw": 0 },
+    { "name": "salt_lake_landing", "at": [-684, 64, -284], "yaw": 270 },
+    { "name": "salt_lake_west_shore", "at": [-738, 64, -296], "yaw": 90 },
+    { "name": "foundry", "at": [-768, 64, -316], "yaw": 270 }
+  ],
+  "triggers": [
+    // The gallery shut by the Stillers: a step past their man turns the player back without five badges
+    { "name": "the_shut_gallery", "box": { "min": [-705, 63, -208], "max": [-693, 69, -203] }, "script": "ShutGallery" },
+    // The lake's landing: Zamfira and the chains (the chapters' II-3)
+    { "name": "the_salt_lake_landing", "cylinder": { "at": [-684, -284], "radius": 8, "bottom": 62, "top": 70 }, "script": "Zamfira" }
+  ],
+  "zones": [
+    {
+      "name": "salina_halls",
+      "polygon": [[-744, -308], [-660, -308], [-652, -246], [-690, -246], [-704, -240], [-744, -270]],
+      "minY": 60, "maxY": 80,
+      "slots": [
+        { "species": "Sarel", "minLevel": 36, "maxLevel": 39, "weight": 30 },
+        { "species": "Sableye-Carpathia", "minLevel": 37, "maxLevel": 40, "weight": 15 },
+        { "species": "Speleurs", "minLevel": 37, "maxLevel": 39, "weight": 20 },
+        { "species": "Valvisor", "minLevel": 36, "maxLevel": 38, "weight": 15 },
+        { "species": "Liliacon", "minLevel": 37, "maxLevel": 39, "weight": 20 }
+      ],
+      "density": 3, "cap": 5
+    }
+  ],
+  "people": [
+    {
+      "name": "stiller_gallery", "at": [-702, 64, -205], "yaw": 180, "look": "stiller", "displayName": "Stiller",
+      "script": "GalleryGuard", "hiddenBy": "FLAG_CARPATHIA_ZAMFIRA_BEATEN"
+    },
+    {
+      "name": "stiller_hall", "at": [-690, 64, -262], "yaw": 270, "trainer": "carpathia_stiller_mine_1",
+      "lines": ["The executive said nobody comes down here. You're nobody, so I suppose it's all right. No, wait. Battle!", "The executive won't like this. Neither do I."],
+      "sight": { "length": 9, "angle": 50 }, "hiddenBy": "FLAG_CARPATHIA_ZAMFIRA_BEATEN"
+    },
+    {
+      "name": "stiller_bay", "at": [-730, 64, -290], "yaw": 90, "trainer": "carpathia_stiller_mine_2",
+      "lines": ["Every link of the chain gets counted twice. Every intruder too. One!", "Counted, and beaten. Write that down somewhere."],
+      "sight": { "length": 9, "angle": 50 }, "hiddenBy": "FLAG_CARPATHIA_ZAMFIRA_BEATEN"
+    },
+    {
+      "name": "zamfira", "at": [-688, 64, -284], "yaw": 270, "look": "zamfira", "displayName": "Zamfira", "script": "Zamfira",
+      "hiddenBy": "FLAG_CARPATHIA_ZAMFIRA_BEATEN"
+    },
+    {
+      "name": "old_salt_cutter", "at": [-704, 64, -266], "yaw": 0, "look": "old_man", "displayName": "Old Salt Cutter",
+      "shownBy": "FLAG_CARPATHIA_ZAMFIRA_BEATEN",
+      "lines": ["They're gone, and the mine's ours again. I've come down to see the lake. It's the same as when I was a boy: still as a held breath."]
+    }
+  ]
+}

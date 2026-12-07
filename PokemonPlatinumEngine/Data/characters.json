@@ -810,6 +810,12 @@
     // Plan 46 · CP21: Vasile Stâncu, the high pass's Rock leader, a broad shepherd of the crags with a grey moustache, a
     // black lambskin cap, a white shirt under a sheepskin vest and a brown wool coat
     "stancu": { "skin": "#d8a882", "hairColor": "#8a8682", "hat": "Beanie", "hatColor": "#2a2224", "hatBand": "#2a2224", "top": "#f2ece0", "accent": "#8a5a2a", "bottom": "#4a3a2e", "shoes": "#3a2a20", "eyes": "#4a3a2a", "vest": "#e2d2b0", "coat": true, "mustache": true, "bushyBrows": true, "build": "Adult", "height": 1.12 },
+    // Plan 46 · CP22: Viorica Ghețaru, the west mountains' Ice leader, who keeps the ice cave by Brumari: long white-blond
+    // hair under a blue knitted cap, a pale coat over a blue jumper; and Zamfira Lănțoiu, the Stillers' executive in the
+    // salt mine, broad-shouldered, cropped grey hair, a dark coat with brass at its collar (her smith's gauntlets and the
+    // coil of chain over her shoulder are owed to the kit)
+    "ghetaru": { "skin": "#f0d8c8", "hairColor": "#e8e2d0", "hair": "Long", "hat": "Beanie", "hatColor": "#5a8ac8", "hatBand": "#e8f0f8", "top": "#e8f0f8", "accent": "#5a8ac8", "bottom": "#3a4a6a", "shoes": "#2a3040", "eyes": "#4a6a8a", "coat": true, "lashes": true, "build": "Adult", "height": 1.05 },
+    "zamfira": { "skin": "#d8b090", "hairColor": "#9a9a9e", "hair": "Short", "top": "#4a4a54", "accent": "#c8a040", "bottom": "#3a3a42", "shoes": "#2a2a30", "eyes": "#3a3a3a", "coat": true, "lashes": true, "bushyBrows": true, "build": "Adult", "height": 1.14 },
     "carpathia_mom": { "skin": "#e0b894", "hairColor": "#5a3a26", "hair": "Bun", "top": "#f2ece0", "accent": "#2a5a8a", "bottom": "#4a4a6a", "shoes": "#3a302a", "eyes": "#4a3a2a", "apron": "#c8a04a", "skirt": true, "lashes": true, "build": "Adult", "height": 1.0 },
     // The South and East Provinces' three Gym Leaders (plan 34 · PD3), our own looks: Katy, Cortondo's baker, plump and
     // smiling, short ginger hair, a yellow apron over a brown dress; Brassius, Artazon's sculptor, tall, his green hair

@@ -195,6 +195,8 @@ public sealed class PaintFile
     public double MaxY { get; set; } = 10000;
     /// <summary>Only on what is walkable there (no steeper than 40°): snow that lies on a floor and its drifts and leaves the walls' feet their rock.</summary>
     public bool Level { get; set; }
+    /// <summary>Also on the floors and walls of what is carved under the land (plan 46 · CP22: the ice cave's snow), which no other paint reaches.</summary>
+    public bool Underground { get; set; }
 }
 
 /// <summary><c>carve/*.json</c>: what is cut out of the land (air) and what is added to it (rock).</summary>
@@ -269,6 +271,8 @@ public sealed class LakeFile
     [DataRequired] public string Name { get; set; } = "";
     [DataRequired] public double[][] Polygon { get; set; } = Array.Empty<double[]>();
     [DataRequired] public double Level { get; set; }
+    /// <summary>Under the land, in a cave (plan 46 · CP22's salt lake): its surface lies wherever a carve's air is just under it, not over the land's own top.</summary>
+    public bool Cave { get; set; }
 }
 
 /// <summary>A river along points in the air, [x, y, z], y its surface there, as wide as it says.</summary>
@@ -511,7 +515,7 @@ public sealed class RegionDescription
         };
         // A season's own paint first: the first paint that holds a vertex wins
         foreach (var p in s?.Paint ?? new())
-            land.Paint.Add(new Paint(p.Cover, p.Polygon is { } poly ? Ground(poly) : null, p.At is { } at ? Ground(at) : null, p.Radius, p.MinY, p.MaxY, p.Level));
+            land.Paint.Add(new Paint(p.Cover, p.Polygon is { } poly ? Ground(poly) : null, p.At is { } at ? Ground(at) : null, p.Radius, p.MinY, p.MaxY, p.Level, p.Underground));
         foreach (var (_, t) in Terrain)
         {
             if (t.Grid is { } g)
@@ -530,7 +534,7 @@ public sealed class RegionDescription
                     _ => throw new InvalidDataException($"a brush of kind {brush.GetType().Name}")
                 });
             foreach (var p in t.Paint)
-                land.Paint.Add(new Paint(p.Cover, p.Polygon is { } poly ? Ground(poly) : null, p.At is { } at ? Ground(at) : null, p.Radius, p.MinY, p.MaxY, p.Level));
+                land.Paint.Add(new Paint(p.Cover, p.Polygon is { } poly ? Ground(poly) : null, p.At is { } at ? Ground(at) : null, p.Radius, p.MinY, p.MaxY, p.Level, p.Underground));
         }
         // The roads are graded at the land's height under them, brushes and all, before any road is laid
         if (Roads is { } roads)
@@ -545,7 +549,7 @@ public sealed class RegionDescription
         if (Water is { } water)
         {
             if (water.Sea is { } sea) land.Water.Add(new Sea("sea", sea.Level, sea.Polygon is { } poly ? Ground(poly) : null));
-            foreach (var lake in water.Lakes) land.Water.Add(new Lake(lake.Name, Ground(lake.Polygon), lake.Level));
+            foreach (var lake in water.Lakes) land.Water.Add(new Lake(lake.Name, Ground(lake.Polygon), lake.Level, lake.Cave));
             foreach (var river in water.Rivers) land.Water.Add(new River(river.Name, Ground(river.Points), river.Points.Select(p => p[1]).ToList(), river.Width));
         }
         return land;
