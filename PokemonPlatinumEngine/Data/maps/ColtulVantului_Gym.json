@@ -1,0 +1,145 @@
+{
+  "name": "ColtulVantului_Gym",
+  "displayName": "Colțul Vântului Gym",
+  "bgmTrack": "common/gym",
+  "interior": "Gym",
+  "trees": "Round",
+  "battleArena": "Gym",
+  "arenaType": "Rock",
+  "width": 15,
+  "height": 16,
+  "ground": [
+    "###############",
+    "###############",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#######D#######"
+  ],
+  "solid": [
+    "###############",
+    "###############",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#######.#######"
+  ],
+  "props": [
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 13,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 14,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 13,
+      "y": 14,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 15,
+      "targetMap": "Carpathia",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "carpathia_gym_trainer_petru",
+      "name": "Petru",
+      "npcType": "shepherd",
+      "x": 3,
+      "y": 9,
+      "facing": "Right",
+      "trainer": {
+        "id": "carpathia_gym_trainer_petru",
+        "name": "Petru",
+        "trainerClass": "Gym Trainer",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Gym Trainer Petru: Vasile says a flock goes up a mountain one stone at a time. So do challengers. Battle!",
+        "dialogueAfter": "Gym Trainer Petru: That was a whole bend at once. Go on up.",
+        "sightRange": 4
+      }
+    },
+    {
+      "id": "carpathia_gym_trainer_sanda",
+      "name": "Sanda",
+      "npcType": "shepherdess",
+      "x": 11,
+      "y": 6,
+      "facing": "Left",
+      "trainer": {
+        "id": "carpathia_gym_trainer_sanda",
+        "name": "Sanda",
+        "trainerClass": "Gym Trainer",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Gym Trainer Sanda: I drove my first flock up the three bends when I was nine. You don't look harder than sheep!",
+        "dialogueAfter": "Gym Trainer Sanda: Harder than sheep. Vasile's at the far end, by the stones.",
+        "sightRange": 4
+      }
+    },
+    {
+      "id": "gym_guide",
+      "name": "Gym Guide",
+      "npcType": "gentleman",
+      "x": 5,
+      "y": 13,
+      "facing": "Right",
+      "script": "GymGuide"
+    },
+    {
+      "id": "stancu",
+      "name": "Vasile",
+      "npcType": "stancu",
+      "x": 7,
+      "y": 3,
+      "facing": "Down",
+      "script": "Leader"
+    }
+  ],
+  "wildEncounters": []
+}

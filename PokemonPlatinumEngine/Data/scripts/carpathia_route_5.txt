@@ -1,0 +1,20 @@
+# Route 5, from Colțul Vântului up through the hollow to Iezerul Fulgerului (plan 46 · CP21). After his badge Vasile
+# Stâncu goes up to Baba Dochia's rock in the hollow, where she shed her last coat, to tell her tale (the chapters'
+# section 4). The lines are our own.
+
+
+script DochiaTale
+  face stancu_rock player
+  speaker "Vasile"
+  scene "Baba Dochia's tale"
+  say "This is her rock. Look at the layers in it, coat on coat. The shepherds say each one is a sheepskin she left behind."
+  say "Baba Dochia drove her flock up the mountain in March, sure the spring had come, wearing nine coats against the cold."
+  say "The sun came out, and she shed a coat, and another, and another, until she wore the last one, and the cold came back."
+  say "She froze here with her sheep, and became the stones. The cold always comes back once before the spring."
+  say "Tell her tale in a battle and every Pokémon that comes in sheds a layer: its Defense falls each time it's switched in."
+  tale learn "dochia"
+  say "Ilie says the tale is about the March frost. I say it's about the wind. We'll argue about it tomorrow morning, I expect."
+  clearflag FLAG_CARPATHIA_STANCU_AT_ROCK
+  hide stancu_rock
+  endscene
+  end

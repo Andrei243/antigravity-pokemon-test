@@ -1,0 +1,68 @@
+# Colțul Vântului Gym (plan 46 · CP21): Vasile Stâncu's, the Rock gym on the high pass, a shepherd of the crags and the
+# observatory's neighbour, who argues the weather with Ilie Sorescu every morning. His trial in the open world, a
+# shepherd's round-up driving a flock up three bends of the road past the carts, is owed (the chapters' section 4); his
+# battle is here. The gyms are taken in any order (decision 8): his team is scaled to the badges the challenger holds,
+# the first three won at 15, 22 and 29 and the fourth to the eighth at 35 to 57 (Data/world/carpathia/trainers.json:
+# carpathia_stancu_b0 to _b7). After the badge he goes up Route 5 to Baba Dochia's rock to tell her tale
+# (carpathia_route_5.txt). The lines are our own.
+
+
+script GymGuide
+  speaker "Gym Guide"
+  if badge rock goto Won
+  say "Vasile's Rock types stand like the crags. Water wears them down, and grass splits them. Fighting moves too, mind."
+  end
+label Won
+  say "The Rock Badge! He's gone up Route 5 to the old woman's rock in the hollow. He tells his tale nowhere else."
+  end
+
+
+script Leader
+  face stancu player
+  speaker "Vasile"
+  if badge rock goto Won
+  scene "Vasile"
+  say "Shut the door, the wind's in a mood. I'm Vasile Stâncu. I keep sheep, I keep this gym, and I keep telling Ilie he's wrong."
+  say "Up here a stone has to stand through every storm. Let's see if your Pokémon can stand through mine!"
+  if badges >= 7 goto Held7
+  if badges >= 6 goto Held6
+  if badges >= 5 goto Held5
+  if badges >= 4 goto Held4
+  if badges >= 3 goto Held3
+  if badges >= 2 goto Held2
+  if badges >= 1 goto Held1
+  battle self as "carpathia_stancu_b0"
+  goto Beaten
+label Held1
+  battle self as "carpathia_stancu_b1"
+  goto Beaten
+label Held2
+  battle self as "carpathia_stancu_b2"
+  goto Beaten
+label Held3
+  battle self as "carpathia_stancu_b3"
+  goto Beaten
+label Held4
+  battle self as "carpathia_stancu_b4"
+  goto Beaten
+label Held5
+  battle self as "carpathia_stancu_b5"
+  goto Beaten
+label Held6
+  battle self as "carpathia_stancu_b6"
+  goto Beaten
+label Held7
+  battle self as "carpathia_stancu_b7"
+label Beaten
+  say "Well. You came through it like spring through a pass. That's the Rock Badge, and you've earned it."
+  givebadge rock
+  text "{player} received the Rock Badge from Vasile!"
+  defeat "carpathia_gym_trainer_petru"
+  defeat "carpathia_gym_trainer_sanda"
+  say "Every leader keeps a tale. Mine is told at Baba Dochia's rock, up Route 5 in the hollow. I'll be there."
+  setflag FLAG_CARPATHIA_STANCU_AT_ROCK
+  endscene
+  end
+label Won
+  say "Ilie says the storm on the crest is a front that won't move. I've kept sheep under that crest forty years. It's no front."
+  end

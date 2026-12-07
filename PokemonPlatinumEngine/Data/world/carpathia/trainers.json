@@ -1425,5 +1425,555 @@
         "personality": 1726117009
       }
     ]
+  },
+  {
+    "id": "carpathia_rival_road_a",
+    "name": "Radu",
+    "class": "Rival",
+    "ai": [
+      "CheckHp",
+      "Basic"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "tales": [
+      "sanziene"
+    ],
+    "party": [
+      {
+        "species": "Nightrill",
+        "level": 23,
+        "ivScale": 12,
+        "personality": 1265810192
+      },
+      {
+        "species": "Ciobipup",
+        "level": 23,
+        "ivScale": 12,
+        "personality": 1282587811
+      },
+      {
+        "species": "Furnander",
+        "level": 25,
+        "ivScale": 12,
+        "personality": 1299365430
+      }
+    ]
+  },
+  {
+    "id": "carpathia_rival_road_b",
+    "name": "Radu",
+    "class": "Rival",
+    "ai": [
+      "CheckHp",
+      "Basic"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "tales": [
+      "sanziene"
+    ],
+    "party": [
+      {
+        "species": "Nightrill",
+        "level": 23,
+        "ivScale": 12,
+        "personality": 3976369845
+      },
+      {
+        "species": "Ciobipup",
+        "level": 23,
+        "ivScale": 12,
+        "personality": 3959592226
+      },
+      {
+        "species": "Pelireed",
+        "level": 25,
+        "ivScale": 12,
+        "personality": 3942814607
+      }
+    ]
+  },
+  {
+    "id": "carpathia_rival_road_c",
+    "name": "Radu",
+    "class": "Rival",
+    "ai": [
+      "CheckHp",
+      "Basic"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "tales": [
+      "sanziene"
+    ],
+    "party": [
+      {
+        "species": "Nightrill",
+        "level": 23,
+        "ivScale": 12,
+        "personality": 108337710
+      },
+      {
+        "species": "Ciobipup",
+        "level": 23,
+        "ivScale": 12,
+        "personality": 125115329
+      },
+      {
+        "species": "Firlynx",
+        "level": 25,
+        "ivScale": 12,
+        "personality": 74782472
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stancu_b0",
+    "name": "Vasile",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1200,
+    "party": [
+      {
+        "species": "Babut",
+        "level": 13,
+        "ivScale": 12,
+        "personality": 1603138518
+      },
+      {
+        "species": "Caprita",
+        "level": 15,
+        "ivScale": 12,
+        "personality": 1619916137
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stancu_b1",
+    "name": "Vasile",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1760,
+    "party": [
+      {
+        "species": "Babut",
+        "level": 20,
+        "ivScale": 15,
+        "personality": 1713087165
+      },
+      {
+        "species": "Cremenel",
+        "level": 21,
+        "ivScale": 15,
+        "personality": 1696309546
+      },
+      {
+        "species": "Caprita",
+        "level": 22,
+        "ivScale": 15,
+        "personality": 1679531927
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stancu_b2",
+    "name": "Vasile",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 2320,
+    "party": [
+      {
+        "species": "Babelith",
+        "level": 27,
+        "ivScale": 18,
+        "personality": 1170747928
+      },
+      {
+        "species": "Cremenel",
+        "level": 28,
+        "ivScale": 18,
+        "personality": 1187525547
+      },
+      {
+        "species": "Viperin",
+        "level": 28,
+        "ivScale": 18,
+        "personality": 1204303166
+      },
+      {
+        "species": "Caprita",
+        "level": 29,
+        "ivScale": 18,
+        "personality": 1221080785
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stancu_b3",
+    "name": "Vasile",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 2800,
+    "party": [
+      {
+        "species": "Babelith",
+        "level": 33,
+        "ivScale": 21,
+        "personality": 3161069831
+      },
+      {
+        "species": "Cremenor",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 3144292212
+      },
+      {
+        "species": "Cornviper",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 3194625069
+      },
+      {
+        "species": "Zaganul",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 3177847450
+      },
+      {
+        "species": "Capraneagra",
+        "level": 35,
+        "ivScale": 21,
+        "personality": 3093959355
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stancu_b4",
+    "name": "Vasile",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3280,
+    "party": [
+      {
+        "species": "Babelith",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 3290090810
+      },
+      {
+        "species": "Cremenor",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 3306868429
+      },
+      {
+        "species": "Cornviper",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 3256535572
+      },
+      {
+        "species": "Zaganul",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 3273313191
+      },
+      {
+        "species": "Capraneagra",
+        "level": 41,
+        "ivScale": 24,
+        "personality": 3222980334
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stancu_b5",
+    "name": "Vasile",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3760,
+    "party": [
+      {
+        "species": "Coltarina",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 2863155649
+      },
+      {
+        "species": "Cremenor",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 2846378030
+      },
+      {
+        "species": "Cornviper",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 2829600411
+      },
+      {
+        "species": "Zaganul",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 2812822792
+      },
+      {
+        "species": "Capraneagra",
+        "level": 47,
+        "ivScale": 27,
+        "personality": 2930266125
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stancu_b6",
+    "name": "Vasile",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 4160,
+    "party": [
+      {
+        "species": "Coltarina",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 175944204
+      },
+      {
+        "species": "Cremenor",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 192721823
+      },
+      {
+        "species": "Cornviper",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 209499442
+      },
+      {
+        "species": "Zaganul",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 226277061
+      },
+      {
+        "species": "Hategant",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 108833728
+      },
+      {
+        "species": "Capraneagra",
+        "level": 52,
+        "ivScale": 30,
+        "personality": 125611347
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stancu_b7",
+    "name": "Vasile",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 4560,
+    "party": [
+      {
+        "species": "Coltarina",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 16171019
+      },
+      {
+        "species": "Cremenor",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 4294360696
+      },
+      {
+        "species": "Cornviper",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 49726257
+      },
+      {
+        "species": "Zaganul",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 32948638
+      },
+      {
+        "species": "Hategant",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 83281495
+      },
+      {
+        "species": "Capraneagra",
+        "level": 57,
+        "ivScale": 31,
+        "personality": 66503876
+      }
+    ]
+  },
+  {
+    "id": "carpathia_gym_trainer_petru",
+    "name": "Petru",
+    "class": "Gym Trainer",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 360,
+    "party": [
+      {
+        "species": "Caprita",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 2560147655
+      },
+      {
+        "species": "Babut",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 2543370036
+      }
+    ]
+  },
+  {
+    "id": "carpathia_gym_trainer_sanda",
+    "name": "Sanda",
+    "class": "Gym Trainer",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 360,
+    "party": [
+      {
+        "species": "Cremenel",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 3863667414
+      },
+      {
+        "species": "Viperin",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 3880445033
+      }
+    ]
+  },
+  {
+    "id": "carpathia_shepherd_gheorghe",
+    "name": "Gheorghe",
+    "class": "Pokémon Breeder",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 380,
+    "party": [
+      {
+        "species": "Ciobipup",
+        "level": 18,
+        "ivScale": 3,
+        "personality": 251181734
+      },
+      {
+        "species": "Caprita",
+        "level": 19,
+        "ivScale": 3,
+        "personality": 267959353
+      }
+    ]
+  },
+  {
+    "id": "carpathia_hiker_mihai",
+    "name": "Mihai",
+    "class": "Hiker",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 400,
+    "party": [
+      {
+        "species": "Babut",
+        "level": 19,
+        "ivScale": 3,
+        "personality": 3755655489
+      },
+      {
+        "species": "Cremenel",
+        "level": 20,
+        "ivScale": 3,
+        "personality": 3738877870
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ranger_dan",
+    "name": "Dan",
+    "class": "Pokémon Ranger",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 440,
+    "party": [
+      {
+        "species": "Acvilet",
+        "level": 21,
+        "ivScale": 3,
+        "personality": 1785752842
+      },
+      {
+        "species": "Zaganul",
+        "level": 22,
+        "ivScale": 3,
+        "personality": 1802530461
+      }
+    ]
   }
 ]

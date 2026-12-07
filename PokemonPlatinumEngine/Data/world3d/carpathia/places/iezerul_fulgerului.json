@@ -1,0 +1,42 @@
+{
+  // Iezerul Fulgerului (plan 46 · CP21), the glacial lake on its shelf at 113 m under the crest, and the tunnel's mouth
+  // in the crest's wall south of it (carve/ridge.json bores it). A storm sits over the crest: the ranger at the mouth
+  // turns everyone back until the act's end, when the crest opens with seven badges (the chapters' III-2). Scripts:
+  // Data/scripts/iezerul_fulgerului.txt
+  "markers": [
+    { "name": "lake_shore", "at": [32, 113, 220], "yaw": 90 },
+    { "name": "lake_south_shore", "at": [52, 113, 242], "yaw": 0 },
+    { "name": "tunnel_mouth", "at": [62, 113.2, 248], "yaw": 180 },
+    { "name": "turned_back", "at": [56, 113, 240], "yaw": 0 }
+  ],
+  "triggers": [
+    // The crest shut by the storm: the bore past its mouth turns the player back
+    { "name": "the_storm_on_the_crest", "box": { "min": [57, 112, 252], "max": [68, 121, 258] }, "script": "StormOnTheCrest" }
+  ],
+  "zones": [
+    {
+      "name": "iezerul_shore",
+      "polygon": [[22, 204], [54, 200], [78, 210], [82, 232], [70, 246], [42, 250], [22, 236]],
+      "minY": 108, "maxY": 118,
+      "slots": [
+        { "species": "Caprita", "minLevel": 21, "maxLevel": 24, "weight": 20 },
+        { "species": "Floricolt", "minLevel": 21, "maxLevel": 24, "weight": 20 },
+        { "species": "Tritonel", "minLevel": 21, "maxLevel": 24, "weight": 25 },
+        { "species": "Zaganul", "minLevel": 22, "maxLevel": 24, "weight": 15, "time": "Day" },
+        { "species": "Liliacel", "minLevel": 21, "maxLevel": 24, "weight": 20, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "ranger_mouth", "at": [58, 113, 246], "yaw": 0, "look": "ranger_m", "displayName": "Ranger",
+      "script": "Ranger"
+    },
+    {
+      "name": "ranger_shore", "at": [70, 113, 214], "yaw": 270, "trainer": "carpathia_ranger_dan",
+      "lines": ["I keep the lake's paths clear of the stones the storm throws down. And of challengers!", "The lake's yours. Stay off the crest while it's black up there."],
+      "sight": { "length": 9, "angle": 50 }
+    }
+  ]
+}

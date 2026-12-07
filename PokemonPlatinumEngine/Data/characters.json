@@ -807,6 +807,9 @@
     // an embroidered white blouse, a red cord in her braid
     "chipescu": { "skin": "#e4bc9c", "hairColor": "#9a9698", "hair": "Swept", "top": "#5a5a66", "accent": "#7a4a9a", "bottom": "#3a3a46", "shoes": "#2a2420", "eyes": "#4a4a5a", "glasses": "#2a2a30", "beard": true, "vest": "#e8e0cc", "build": "Adult", "height": 1.08 },
     "ruxandra": { "skin": "#e8c4a4", "hairColor": "#2a2020", "hair": "Braids", "top": "#3a3036", "accent": "#c8302a", "bottom": "#2e2a30", "shoes": "#2a2020", "eyes": "#3a4a3a", "vest": "#ece2c8", "coat": true, "bag": "#8a6a3a", "lashes": true, "build": "Adult", "height": 1.1 },
+    // Plan 46 · CP21: Vasile Stâncu, the high pass's Rock leader, a broad shepherd of the crags with a grey moustache, a
+    // black lambskin cap, a white shirt under a sheepskin vest and a brown wool coat
+    "stancu": { "skin": "#d8a882", "hairColor": "#8a8682", "hat": "Beanie", "hatColor": "#2a2224", "hatBand": "#2a2224", "top": "#f2ece0", "accent": "#8a5a2a", "bottom": "#4a3a2e", "shoes": "#3a2a20", "eyes": "#4a3a2a", "vest": "#e2d2b0", "coat": true, "mustache": true, "bushyBrows": true, "build": "Adult", "height": 1.12 },
     "carpathia_mom": { "skin": "#e0b894", "hairColor": "#5a3a26", "hair": "Bun", "top": "#f2ece0", "accent": "#2a5a8a", "bottom": "#4a4a6a", "shoes": "#3a302a", "eyes": "#4a3a2a", "apron": "#c8a04a", "skirt": true, "lashes": true, "build": "Adult", "height": 1.0 },
     // The South and East Provinces' three Gym Leaders (plan 34 · PD3), our own looks: Katy, Cortondo's baker, plump and
     // smiling, short ginger hair, a yellow apron over a brown dress; Brassius, Artazon's sculptor, tall, his green hair

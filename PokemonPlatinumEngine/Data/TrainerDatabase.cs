@@ -30,6 +30,10 @@ public sealed class TrainerRecord
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool DoubleBattle { get; set; }
 
+    /// <summary>The tales the trainer may tell (plan 46 · CP21: Carpathia's rival on the pony road), by <c>Data/tales.json</c>'s ids; none of the games' trainers has any.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? Tales { get; set; }
+
     /// <summary>A format of the later games (plan 14 · B6: <c>"triple"</c>); left out for Platinum's single or double, as every one of Platinum's is.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Format { get; set; }
@@ -339,6 +343,7 @@ public static class TrainerDatabase
         trainer.Ai = AiFlagNames.Parse(record.Ai);
         trainer.Items = record.Items.ToList();
         trainer.KeyStone = record.KeyStone;
+        if (record.Tales is { Count: > 0 } tales) trainer.Tales = tales.ToList();
         trainer.ZRing = record.ZRing;
         trainer.DynamaxBand = record.DynamaxBand;
         trainer.MegaMaxBand = record.MegaMaxBand;
