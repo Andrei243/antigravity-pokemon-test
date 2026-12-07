@@ -89,13 +89,13 @@
     { "cover": "Rock", "at": [400, 130], "radius": 7, "minY": 70 },
     { "cover": "Rock", "at": [230, 246], "radius": 8, "minY": 70 },
     // The mountains' slopes under their turf and woods up to where the rock takes over; never Ochișoara's or Route 3's
-    // ground, the cliff under the terrace, nor the ramp's road
+    // ground, the cliff under the terrace, the ramp's road, nor the ridge (CP21), whose walls are its own layered rock
     { "cover": "GrassDeep", "polygon": [[-140, -268], [470, -268], [470, -128], [-140, -128]], "minY": 34.5, "maxY": 88 },
     { "cover": "GrassDeep", "polygon": [[-100, -128], [470, -128], [470, -80], [-100, -80]], "minY": 34.5, "maxY": 88 },
-    { "cover": "GrassDeep", "polygon": [[-12, -80], [470, -80], [470, 30], [-12, 30]], "minY": 34.5, "maxY": 88 },
-    { "cover": "GrassDeep", "polygon": [[-12, 30], [362, 30], [362, 84], [-12, 84]], "minY": 34.5, "maxY": 88 },
+    { "cover": "GrassDeep", "polygon": [[-12, -80], [470, -80], [470, 30], [42, 30], [26, 22], [-12, 6]], "minY": 34.5, "maxY": 88 },
+    { "cover": "GrassDeep", "polygon": [[42, 30], [362, 30], [362, 84], [44, 84], [38, 70], [42, 40]], "minY": 34.5, "maxY": 88 },
     { "cover": "GrassDeep", "polygon": [[396, 30], [470, 30], [470, 260], [396, 260]], "minY": 34.5, "maxY": 88 },
-    { "cover": "GrassDeep", "polygon": [[-12, 84], [144, 84], [144, 260], [-12, 260]], "minY": 34.5, "maxY": 88 },
+    { "cover": "GrassDeep", "polygon": [[44, 84], [144, 84], [144, 260], [128, 260], [128, 240], [120, 200], [122, 160], [110, 128], [74, 108], [46, 96]], "minY": 34.5, "maxY": 88 },
     { "cover": "GrassDeep", "polygon": [[144, 112], [362, 112], [362, 260], [144, 260]], "minY": 34.5, "maxY": 88 }
   ]
 }

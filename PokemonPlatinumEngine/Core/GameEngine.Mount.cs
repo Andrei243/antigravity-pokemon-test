@@ -88,8 +88,15 @@ public partial class GameEngine
         MovementHere.Offers(RegionMode.Mount) && MountRules.SpeciesOf(MountHere()) != null;
 
     /// <summary>The mount had where the player is (plan 46 · CP21): the pony in Carpathia once lent, the story's variable elsewhere.</summary>
-    internal int MountHere() =>
-        MountRules.MountIn(flow.Story, flow.Open is { } open ? RegionDatabase.RegionOfMap(open.Map.Name)?.Id : Here.Id);
+    internal int MountHere() => MountRules.MountIn(flow.Story, FieldRegion.Id);
+
+    /// <summary>
+    /// The region of the field the player stands in: an open map's own region (no region's list of grid maps names an
+    /// open map), and otherwise <see cref="Here"/>. The grid map the player came from is no answer on an open map
+    /// (plan 46 · CP21: the pony was never had on Carpathia's open map, nor the mount offered to a game placed there).
+    /// </summary>
+    internal Region FieldRegion =>
+        flow.Open is { } open && OpenRegions.MapNames.TryGetValue(open.Map.Name, out var id) && RegionDatabase.Get(id) is { } region ? region : Here;
 
     internal sealed partial class Driver
     {

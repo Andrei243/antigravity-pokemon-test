@@ -11,7 +11,7 @@
   ],
   "triggers": [
     // I-4: where the road climbs out of the lower meadow, at two badges, the rival and his pony
-    { "name": "the_rival_on_the_road", "box": { "min": [-34, 76, 30], "max": [-26, 92, 96] }, "script": "RivalOnTheRoad" }
+    { "name": "the_rival_on_the_road", "box": { "min": [-34, 76, 44], "max": [-26, 92, 96] }, "script": "RivalOnTheRoad" }
   ],
   "zones": [
     {
