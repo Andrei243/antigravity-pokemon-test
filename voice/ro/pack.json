@@ -22809,6 +22809,24 @@
       "seed": 809456490
     },
     {
+      "key": "script:pastoria_city.WardrobeGiftMudproofShorts#0.0",
+      "voice": "collector",
+      "file": "collector/script+pastoria_city.WardrobeGiftMudproofShorts#0.0.ogg",
+      "textHash": "68556129",
+      "fileHash": "f47c2c2e",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1616534482
+    },
+    {
+      "key": "script:pastoria_city.WardrobeGiftMudproofShorts#1.0",
+      "voice": "collector",
+      "file": "collector/script+pastoria_city.WardrobeGiftMudproofShorts#1.0.ogg",
+      "textHash": "6a517e84",
+      "fileHash": "b478a0e1",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 823926357
+    },
+    {
       "key": "script:valor_lakefront.BlockSunyshore#1.0",
       "voice": "collector",
       "file": "collector/script+valor_lakefront.BlockSunyshore#1.0.ogg",
@@ -27388,6 +27406,24 @@
       "fileHash": "cfe5ed79",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 1174959571
+    },
+    {
+      "key": "script:VeilstoneStoreWear.Dyer#1.0",
+      "voice": "dyer",
+      "file": "dyer/script+VeilstoneStoreWear.Dyer#1.0.ogg",
+      "textHash": "01dfb0ae",
+      "fileHash": "c1f075ad",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 888799406
+    },
+    {
+      "key": "script:VeilstoneStoreWear.Dyer#3.0",
+      "voice": "dyer",
+      "file": "dyer/script+VeilstoneStoreWear.Dyer#3.0.ogg",
+      "textHash": "a11fa590",
+      "fileHash": "c64a0b80",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 924757300
     },
     {
       "key": "world:route_212_north.policeman_dylan.after.0",
@@ -32817,6 +32853,24 @@
       "seed": 1252271359
     },
     {
+      "key": "script:eterna_city.WardrobeGiftEternaHeadband#0.0",
+      "voice": "look:ace_trainer_f#1",
+      "file": "look+ace_trainer_f#1/script+eterna_city.WardrobeGiftEternaHeadband#0.0.ogg",
+      "textHash": "8915d519",
+      "fileHash": "a4638627",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1847385287
+    },
+    {
+      "key": "script:eterna_city.WardrobeGiftEternaHeadband#1.0",
+      "voice": "look:ace_trainer_f#1",
+      "file": "look+ace_trainer_f#1/script+eterna_city.WardrobeGiftEternaHeadband#1.0.ogg",
+      "textHash": "e1f45653",
+      "fileHash": "52fdcc42",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1541541692
+    },
+    {
       "key": "world:canalave_city.ace_trainer_f.dialog.0",
       "voice": "look:ace_trainer_f#1",
       "file": "look+ace_trainer_f#1/world+canalave_city.ace_trainer_f.dialog.0.ogg",
@@ -32869,6 +32923,24 @@
       "fileHash": "c0c3c73f",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 847657739
+    },
+    {
+      "key": "script:celestic_town.WardrobeGiftExplorerBackpack#0.0",
+      "voice": "look:ace_trainer_f#3",
+      "file": "look+ace_trainer_f#3/script+celestic_town.WardrobeGiftExplorerBackpack#0.0.ogg",
+      "textHash": "c95e658f",
+      "fileHash": "08700c70",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 833734146
+    },
+    {
+      "key": "script:celestic_town.WardrobeGiftExplorerBackpack#1.0",
+      "voice": "look:ace_trainer_f#3",
+      "file": "look+ace_trainer_f#3/script+celestic_town.WardrobeGiftExplorerBackpack#1.0.ogg",
+      "textHash": "bca1b15b",
+      "fileHash": "207d47e8",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 479562437
     },
     {
       "key": "world:celestic_town.ace_trainer_f.dialog.0",
@@ -35355,6 +35427,24 @@
       "seed": 938502818
     },
     {
+      "key": "script:pewter_city.WardrobeGiftCatchersHat#0.0",
+      "voice": "look:bug_catcher#2",
+      "file": "look+bug_catcher#2/script+pewter_city.WardrobeGiftCatchersHat#0.0.ogg",
+      "textHash": "69efac0e",
+      "fileHash": "7940626d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 56884437
+    },
+    {
+      "key": "script:pewter_city.WardrobeGiftCatchersHat#1.0",
+      "voice": "look:bug_catcher#2",
+      "file": "look+bug_catcher#2/script+pewter_city.WardrobeGiftCatchersHat#1.0.ogg",
+      "textHash": "9a43d39a",
+      "fileHash": "e9a5d2c0",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 849492562
+    },
+    {
       "key": "world:five_island.bug_catcher.dialog.0",
       "voice": "look:bug_catcher#2",
       "file": "look+bug_catcher#2/world+five_island.bug_catcher.dialog.0.ogg",
@@ -36444,6 +36534,24 @@
       "seed": 1028639130
     },
     {
+      "key": "script:VeilstoneStoreWear.Clerk#1.0",
+      "voice": "look:clerk#2",
+      "file": "look+clerk#2/script+VeilstoneStoreWear.Clerk#1.0.ogg",
+      "textHash": "f48574d7",
+      "fileHash": "588da8f6",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1419062685
+    },
+    {
+      "key": "script:VeilstoneStoreWear.Clerk#3.0",
+      "voice": "look:clerk#2",
+      "file": "look+clerk#2/script+VeilstoneStoreWear.Clerk#3.0.ogg",
+      "textHash": "6e923a5a",
+      "fileHash": "a9e4fe34",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1285037995
+    },
+    {
       "key": "script:battle_frontier.ExchangeMachines#0.0",
       "voice": "look:clerk#2",
       "file": "look+clerk#2/script+battle_frontier.ExchangeMachines#0.0.ogg",
@@ -37110,6 +37218,24 @@
       "seed": 1027741060
     },
     {
+      "key": "script:CeladonCity_DepartmentStore_6F.Clerk#1.0",
+      "voice": "look:clerk#3",
+      "file": "look+clerk#3/script+CeladonCity_DepartmentStore_6F.Clerk#1.0.ogg",
+      "textHash": "b24d0819",
+      "fileHash": "f8dfb3a2",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1874838848
+    },
+    {
+      "key": "script:CeladonCity_DepartmentStore_6F.Clerk#3.0",
+      "voice": "look:clerk#3",
+      "file": "look+clerk#3/script+CeladonCity_DepartmentStore_6F.Clerk#3.0.ogg",
+      "textHash": "ab4a22fd",
+      "fileHash": "a88b99ab",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1035659002
+    },
+    {
       "key": "script:GlobalTerminal1F.Gts#0.0",
       "voice": "look:clerk#3",
       "file": "look+clerk#3/script+GlobalTerminal1F.Gts#0.0.ogg",
@@ -37437,8 +37563,8 @@
       "key": "script:VeilstoneStoreElevator.Attendant#10.0",
       "voice": "look:clerk#3",
       "file": "look+clerk#3/script+VeilstoneStoreElevator.Attendant#10.0.ogg",
-      "textHash": "41cdeb1e",
-      "fileHash": "f8aa69ab",
+      "textHash": "62c00dd2",
+      "fileHash": "f6753a14",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 660172298
     },
@@ -37446,8 +37572,8 @@
       "key": "script:VeilstoneStoreElevator.Attendant#11.0",
       "voice": "look:clerk#3",
       "file": "look+clerk#3/script+VeilstoneStoreElevator.Attendant#11.0.ogg",
-      "textHash": "947613a6",
-      "fileHash": "8763b8b3",
+      "textHash": "41cdeb1e",
+      "fileHash": "10264d18",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 1566126509
     },
@@ -37455,17 +37581,26 @@
       "key": "script:VeilstoneStoreElevator.Attendant#12.0",
       "voice": "look:clerk#3",
       "file": "look+clerk#3/script+VeilstoneStoreElevator.Attendant#12.0.ogg",
-      "textHash": "41e92a9e",
-      "fileHash": "a05a248e",
+      "textHash": "947613a6",
+      "fileHash": "8796d88e",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 1833336272
+    },
+    {
+      "key": "script:VeilstoneStoreElevator.Attendant#13.0",
+      "voice": "look:clerk#3",
+      "file": "look+clerk#3/script+VeilstoneStoreElevator.Attendant#13.0.ogg",
+      "textHash": "41e92a9e",
+      "fileHash": "ba5c4c7a",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 447452539
     },
     {
       "key": "script:VeilstoneStoreElevator.Attendant#2.0",
       "voice": "look:clerk#3",
       "file": "look+clerk#3/script+VeilstoneStoreElevator.Attendant#2.0.ogg",
-      "textHash": "3c0be34d",
-      "fileHash": "7091aee5",
+      "textHash": "0718caae",
+      "fileHash": "20afbf7f",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 1381213853
     },
@@ -37491,8 +37626,8 @@
       "key": "script:VeilstoneStoreElevator.Attendant#5.0",
       "voice": "look:clerk#3",
       "file": "look+clerk#3/script+VeilstoneStoreElevator.Attendant#5.0.ogg",
-      "textHash": "d007fee9",
-      "fileHash": "1bf905c8",
+      "textHash": "f3e9c88b",
+      "fileHash": "a3f1dc8b",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 323260940
     },
@@ -37500,8 +37635,8 @@
       "key": "script:VeilstoneStoreElevator.Attendant#6.0",
       "voice": "look:clerk#3",
       "file": "look+clerk#3/script+VeilstoneStoreElevator.Attendant#6.0.ogg",
-      "textHash": "6be928ec",
-      "fileHash": "893b7add",
+      "textHash": "7b56f164",
+      "fileHash": "0ec7b8d2",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 537787017
     },
@@ -37509,8 +37644,8 @@
       "key": "script:VeilstoneStoreElevator.Attendant#7.0",
       "voice": "look:clerk#3",
       "file": "look+clerk#3/script+VeilstoneStoreElevator.Attendant#7.0.ogg",
-      "textHash": "efc281f8",
-      "fileHash": "611424a2",
+      "textHash": "6be928ec",
+      "fileHash": "96cf0628",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 1706539238
     },
@@ -37518,8 +37653,8 @@
       "key": "script:VeilstoneStoreElevator.Attendant#8.0",
       "voice": "look:clerk#3",
       "file": "look+clerk#3/script+VeilstoneStoreElevator.Attendant#8.0.ogg",
-      "textHash": "eeea3fcf",
-      "fileHash": "7f80b0b6",
+      "textHash": "efc281f8",
+      "fileHash": "eb6dcffa",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 226247763
     },
@@ -37527,8 +37662,8 @@
       "key": "script:VeilstoneStoreElevator.Attendant#9.0",
       "voice": "look:clerk#3",
       "file": "look+clerk#3/script+VeilstoneStoreElevator.Attendant#9.0.ogg",
-      "textHash": "62c00dd2",
-      "fileHash": "529f79e7",
+      "textHash": "eeea3fcf",
+      "fileHash": "d30c224e",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 59720680
     },
@@ -40017,6 +40152,42 @@
       "seed": 1652922214
     },
     {
+      "key": "script:cerulean_city.WardrobeGiftPsychicHeadband#0.0",
+      "voice": "look:gentleman#1",
+      "file": "look+gentleman#1/script+cerulean_city.WardrobeGiftPsychicHeadband#0.0.ogg",
+      "textHash": "00d3cd06",
+      "fileHash": "46c85116",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 561745719
+    },
+    {
+      "key": "script:cerulean_city.WardrobeGiftPsychicHeadband#1.0",
+      "voice": "look:gentleman#1",
+      "file": "look+gentleman#1/script+cerulean_city.WardrobeGiftPsychicHeadband#1.0.ogg",
+      "textHash": "948eee08",
+      "fileHash": "8c9202b2",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 814798188
+    },
+    {
+      "key": "script:fuchsia_city.WardrobeGiftWardenShirt#0.0",
+      "voice": "look:gentleman#1",
+      "file": "look+gentleman#1/script+fuchsia_city.WardrobeGiftWardenShirt#0.0.ogg",
+      "textHash": "3d4ed8fc",
+      "fileHash": "21ef0f0d",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 2055151418
+    },
+    {
+      "key": "script:fuchsia_city.WardrobeGiftWardenShirt#1.0",
+      "voice": "look:gentleman#1",
+      "file": "look+gentleman#1/script+fuchsia_city.WardrobeGiftWardenShirt#1.0.ogg",
+      "textHash": "57a588b8",
+      "fileHash": "e45072de",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1780427933
+    },
+    {
       "key": "world:battle_frontier.gentleman.dialog.0",
       "voice": "look:gentleman#1",
       "file": "look+gentleman#1/world+battle_frontier.gentleman.dialog.0.ogg",
@@ -40438,6 +40609,15 @@
       "fileHash": "90aab1c2",
       "engine": "Gemini gemini-2.5-pro-preview-tts",
       "seed": 326434734
+    },
+    {
+      "key": "map:CeladonCity_DepartmentStore_6F.shopper_2.dialog.0",
+      "voice": "look:gentleman#2",
+      "file": "look+gentleman#2/map+CeladonCity_DepartmentStore_6F.shopper_2.dialog.0.ogg",
+      "textHash": "540c1551",
+      "fileHash": "73b7c845",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 385699174
     },
     {
       "key": "map:ForeignBuilding.ruin_maniac.dialog.0",
@@ -45030,6 +45210,24 @@
       "seed": 613790916
     },
     {
+      "key": "script:cinnabar_island.WardrobeGiftLavaRunners#0.0",
+      "voice": "look:gentleman#4",
+      "file": "look+gentleman#4/script+cinnabar_island.WardrobeGiftLavaRunners#0.0.ogg",
+      "textHash": "421fd462",
+      "fileHash": "fc17bc93",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 863339993
+    },
+    {
+      "key": "script:cinnabar_island.WardrobeGiftLavaRunners#1.0",
+      "voice": "look:gentleman#4",
+      "file": "look+gentleman#4/script+cinnabar_island.WardrobeGiftLavaRunners#1.0.ogg",
+      "textHash": "7c707c1e",
+      "fileHash": "f0267aaf",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 839026998
+    },
+    {
       "key": "script:five_island_water_labyrinth.EggGentleman#1.0",
       "voice": "look:gentleman#4",
       "file": "look+gentleman#4/script+five_island_water_labyrinth.EggGentleman#1.0.ogg",
@@ -45091,6 +45289,24 @@
       "fileHash": "71d15463",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 1856413291
+    },
+    {
+      "key": "script:viridian_city.WardrobeGiftSluggerTee#0.0",
+      "voice": "look:gentleman#4",
+      "file": "look+gentleman#4/script+viridian_city.WardrobeGiftSluggerTee#0.0.ogg",
+      "textHash": "7079a347",
+      "fileHash": "df65cdb8",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 265025277
+    },
+    {
+      "key": "script:viridian_city.WardrobeGiftSluggerTee#1.0",
+      "voice": "look:gentleman#4",
+      "file": "look+gentleman#4/script+viridian_city.WardrobeGiftSluggerTee#1.0.ogg",
+      "textHash": "e6daa9bc",
+      "fileHash": "9a96750c",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 210545178
     },
     {
       "key": "world:celadon_city.old_man_1.dialog.0",
@@ -50250,6 +50466,24 @@
       "seed": 1436487671
     },
     {
+      "key": "script:oreburgh_city.WardrobeGiftMinersBeanie#0.0",
+      "voice": "look:guitarist#1",
+      "file": "look+guitarist#1/script+oreburgh_city.WardrobeGiftMinersBeanie#0.0.ogg",
+      "textHash": "6f94e696",
+      "fileHash": "74a816c5",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1853468692
+    },
+    {
+      "key": "script:oreburgh_city.WardrobeGiftMinersBeanie#1.0",
+      "voice": "look:guitarist#1",
+      "file": "look+guitarist#1/script+oreburgh_city.WardrobeGiftMinersBeanie#1.0.ogg",
+      "textHash": "de18c3a9",
+      "fileHash": "8c6a119e",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 930121439
+    },
+    {
       "key": "script:route_218.Guitarist#1.0",
       "voice": "look:guitarist#1",
       "file": "look+guitarist#1/script+route_218.Guitarist#1.0.ogg",
@@ -52050,6 +52284,24 @@
       "seed": 1172206089
     },
     {
+      "key": "script:CeladonCity_DepartmentStore_6F.Dyer#1.0",
+      "voice": "look:lady#1",
+      "file": "look+lady#1/script+CeladonCity_DepartmentStore_6F.Dyer#1.0.ogg",
+      "textHash": "8232a9f7",
+      "fileHash": "5c2e0aa9",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 2106423585
+    },
+    {
+      "key": "script:CeladonCity_DepartmentStore_6F.Dyer#3.0",
+      "voice": "look:lady#1",
+      "file": "look+lady#1/script+CeladonCity_DepartmentStore_6F.Dyer#3.0.ogg",
+      "textHash": "a11fa590",
+      "fileHash": "f57a4a47",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 723372399
+    },
+    {
       "key": "script:EternaCondominiums2F.Recycle#0.0",
       "voice": "look:lady#1",
       "file": "look+lady#1/script+EternaCondominiums2F.Recycle#0.0.ogg",
@@ -52408,6 +52660,24 @@
       "fileHash": "0b5617a9",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
       "seed": 616291242
+    },
+    {
+      "key": "script:celadon_city.WardrobeGiftDanceSkirt#0.0",
+      "voice": "look:lady#1",
+      "file": "look+lady#1/script+celadon_city.WardrobeGiftDanceSkirt#0.0.ogg",
+      "textHash": "d3e6153a",
+      "fileHash": "d5540638",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 213312184
+    },
+    {
+      "key": "script:celadon_city.WardrobeGiftDanceSkirt#1.0",
+      "voice": "look:lady#1",
+      "file": "look+lady#1/script+celadon_city.WardrobeGiftDanceSkirt#1.0.ogg",
+      "textHash": "5e1a6e18",
+      "fileHash": "d64b8a6d",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 2129755619
     },
     {
       "key": "script:viridian_city.Granddaughter#0.0",
@@ -54237,6 +54507,15 @@
       "seed": 1195731370
     },
     {
+      "key": "map:CeladonCity_DepartmentStore_6F.shopper.dialog.0",
+      "voice": "look:lass#1",
+      "file": "look+lass#1/map+CeladonCity_DepartmentStore_6F.shopper.dialog.0.ogg",
+      "textHash": "7fa996b2",
+      "fileHash": "8cce3fac",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 939467209
+    },
+    {
       "key": "map:ContestHallLobby.school_kid_f.dialog.0",
       "voice": "look:lass#1",
       "file": "look+lass#1/map+ContestHallLobby.school_kid_f.dialog.0.ogg",
@@ -54876,6 +55155,24 @@
       "seed": 754030216
     },
     {
+      "key": "script:floaroma_town.WardrobeGiftMeadowBow#0.0",
+      "voice": "look:lass#1",
+      "file": "look+lass#1/script+floaroma_town.WardrobeGiftMeadowBow#0.0.ogg",
+      "textHash": "14bedf54",
+      "fileHash": "273305e0",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 783754019
+    },
+    {
+      "key": "script:floaroma_town.WardrobeGiftMeadowBow#1.0",
+      "voice": "look:lass#1",
+      "file": "look+lass#1/script+floaroma_town.WardrobeGiftMeadowBow#1.0.ogg",
+      "textHash": "512e5799",
+      "fileHash": "a94f9e03",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1014794232
+    },
+    {
       "key": "script:viridian_city.OldMan#0.0",
       "voice": "look:lass#1",
       "file": "look+lass#1/script+viridian_city.OldMan#0.0.ogg",
@@ -55261,6 +55558,15 @@
       "fileHash": "eb60338f",
       "engine": "Gemini gemini-2.5-pro-preview-tts",
       "seed": 772737314
+    },
+    {
+      "key": "map:VeilstoneStoreWear.shopper.dialog.0",
+      "voice": "look:lass#2",
+      "file": "look+lass#2/map+VeilstoneStoreWear.shopper.dialog.0.ogg",
+      "textHash": "e2a3e1dd",
+      "fileHash": "40115314",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1404408562
     },
     {
       "key": "script:BattleArcade.GoIn#0.0",
@@ -62256,6 +62562,24 @@
       "seed": 840822001
     },
     {
+      "key": "script:sunyshore_city.WardrobeGiftSunyshoreSneakers#0.0",
+      "voice": "look:pokemon_breeder_f#1",
+      "file": "look+pokemon_breeder_f#1/script+sunyshore_city.WardrobeGiftSunyshoreSneakers#0.0.ogg",
+      "textHash": "fe8904cc",
+      "fileHash": "c1435c90",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 1820468566
+    },
+    {
+      "key": "script:sunyshore_city.WardrobeGiftSunyshoreSneakers#1.0",
+      "voice": "look:pokemon_breeder_f#1",
+      "file": "look+pokemon_breeder_f#1/script+sunyshore_city.WardrobeGiftSunyshoreSneakers#1.0.ogg",
+      "textHash": "eabfdf4f",
+      "fileHash": "eb97329b",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 278402937
+    },
+    {
       "key": "world:eterna_forest_outside.pokemon_breeder_f.dialog.0",
       "voice": "look:pokemon_breeder_f#1",
       "file": "look+pokemon_breeder_f#1/world+eterna_forest_outside.pokemon_breeder_f.dialog.0.ogg",
@@ -62481,6 +62805,24 @@
       "seed": 264027194
     },
     {
+      "key": "script:hearthome_city.WardrobeGiftHearthomeFedora#0.0",
+      "voice": "look:pokemon_breeder_m#2",
+      "file": "look+pokemon_breeder_m#2/script+hearthome_city.WardrobeGiftHearthomeFedora#0.0.ogg",
+      "textHash": "2289eb11",
+      "fileHash": "c87f2830",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 2055242577
+    },
+    {
+      "key": "script:hearthome_city.WardrobeGiftHearthomeFedora#1.0",
+      "voice": "look:pokemon_breeder_m#2",
+      "file": "look+pokemon_breeder_m#2/script+hearthome_city.WardrobeGiftHearthomeFedora#1.0.ogg",
+      "textHash": "4fdf4b22",
+      "fileHash": "c6f82893",
+      "engine": "Gemini gemini-3.8-flash-lite-tts",
+      "seed": 2058359182
+    },
+    {
       "key": "world:fight_area.pokemon_breeder_m.dialog.0",
       "voice": "look:pokemon_breeder_m#2",
       "file": "look+pokemon_breeder_m#2/world+fight_area.pokemon_breeder_m.dialog.0.ogg",
@@ -62596,6 +62938,24 @@
       "fileHash": "921bcb9e",
       "engine": "Gemini gemini-3.8-flash-lite-tts",
       "seed": 548360561
+    },
+    {
+      "key": "script:solaceon_town.WardrobeGiftHoneyTee#0.0",
+      "voice": "look:rancher#1",
+      "file": "look+rancher#1/script+solaceon_town.WardrobeGiftHoneyTee#0.0.ogg",
+      "textHash": "9108fac0",
+      "fileHash": "d2e3dfd3",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1561927624
+    },
+    {
+      "key": "script:solaceon_town.WardrobeGiftHoneyTee#1.0",
+      "voice": "look:rancher#1",
+      "file": "look+rancher#1/script+solaceon_town.WardrobeGiftHoneyTee#1.0.ogg",
+      "textHash": "5b661ad7",
+      "fileHash": "1bd28d83",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1122419891
     },
     {
       "key": "world:solaceon_town.rancher_1.dialog.0",
@@ -64981,6 +65341,24 @@
       "fileHash": "d8ba0ed3",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
       "seed": 1383626944
+    },
+    {
+      "key": "script:vermilion_city.WardrobeGiftFishersCap#0.0",
+      "voice": "look:sailor#2",
+      "file": "look+sailor#2/script+vermilion_city.WardrobeGiftFishersCap#0.0.ogg",
+      "textHash": "7e372a60",
+      "fileHash": "a2d4d595",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 365080749
+    },
+    {
+      "key": "script:vermilion_city.WardrobeGiftFishersCap#1.0",
+      "voice": "look:sailor#2",
+      "file": "look+sailor#2/script+vermilion_city.WardrobeGiftFishersCap#1.0.ogg",
+      "textHash": "4ec0bde4",
+      "fileHash": "8b3c0a15",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1606610186
     },
     {
       "key": "world:celadon_city_department_store_5f.sailor.dialog.0",
@@ -67555,6 +67933,15 @@
       "fileHash": "9e68b75e",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 2041190634
+    },
+    {
+      "key": "map:VeilstoneStoreWear.shopper_2.dialog.0",
+      "voice": "look:youngster#1",
+      "file": "look+youngster#1/map+VeilstoneStoreWear.shopper_2.dialog.0.ogg",
+      "textHash": "a63bdec9",
+      "fileHash": "8ac1dd8f",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 936332345
     },
     {
       "key": "script:BattleArcade.BugCatcher#0.0",
