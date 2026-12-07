@@ -1,0 +1,27 @@
+# Iezerul Fulgerului, the glacial lake under the crest (plan 46 · CP21). A storm has sat on the crest all through the
+# first act: the ranger at the tunnel's mouth turns everyone back. The chapters open the crest at the act's end, with
+# seven badges, the plateau's and the castle's among them (III-2), which is not built yet: until then the storm holds.
+# The lines are our own.
+
+
+# Into the tunnel's bore: the storm's noise and the ranger's call turn the player back to the shore
+script StormOnTheCrest
+  text "Thunder rolls down the tunnel from the far end, and stones rattle out of the dark onto the road."
+  faceto player ranger_mouth
+  speaker "Ranger"
+  say "Hey! Back out of there! The storm's been throwing rocks down the far side for a week. Nobody goes through today."
+  walkto player turned_back
+  end
+
+
+# The ranger at the tunnel's mouth
+script Ranger
+  face ranger_mouth player
+  speaker "Ranger"
+  if badges >= 7 goto Many
+  say "That's no ordinary storm up there. It sits on the crest and doesn't move, day or night. It's too high for anyone."
+  say "I've kept this road for twenty years. Lightning goes up, not down, under that cloud. Stay on this side of it."
+  end
+label Many
+  say "Seven badges, and still the storm's too high. Whatever is up there isn't waiting on badges. I'm sorry."
+  end

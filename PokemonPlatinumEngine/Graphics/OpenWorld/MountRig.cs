@@ -42,7 +42,7 @@ internal readonly record struct MountFrame(
 internal sealed class MountRig
 {
     /// <summary>Metres a model unit, one for every form of a species, so a change of form never jumps in size: the riding forms' backs about 1.15 m off the ground.</summary>
-    public static float MetresPerUnit(int mount) => mount == MountRules.Miraidon ? 2.4f : 2.3f;
+    public static float MetresPerUnit(int mount) => mount switch { MountRules.Miraidon => 2.4f, MountRules.Hutulmare => 1.5f, _ => 2.3f };
 
     /// <summary>A change of form: its length, the flash at its middle, and how much the body is squashed there.</summary>
     public const float ChangeSeconds = 0.3f, ChangeFlash = 0.7f, ChangeSquash = 0.12f;
@@ -252,6 +252,8 @@ internal static class MountLooks
         ["Miraidon-Drive-Mode"] = -0.03f,
         ["Miraidon-Aquatic-Mode"] = -0.03f,
         ["Miraidon-Glide-Mode"] = -0.03f,
+        // (plan 46 · CP21) Carpathia's pony, sat just behind its withers
+        ["Hutulmare"] = -0.04f,
     };
 
     /// <summary>A form whose back has something over it that is the body's own (Miraidon's sail on its mast) is sat under it: nothing over this height (model units) is the seat.</summary>

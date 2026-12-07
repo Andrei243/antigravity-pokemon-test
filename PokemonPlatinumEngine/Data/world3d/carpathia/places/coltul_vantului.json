@@ -1,0 +1,51 @@
+{
+  // Colțul Vântului (plan 46 · CP21), the high pass's town at 96 m on its shelf of the ridge: a handful of log houses in
+  // the wooden way round a paved square where the pony road comes up, the Pokémon Center west of the square and Vasile
+  // Stâncu's Rock gym east of it; south of the square the ground rises into Route 5's hollow. Scripts: none of its
+  // own; the gym's are ColtulVantului_Gym.txt
+  "markers": [
+    { "name": "coltul_square", "at": [10, 96, 136], "yaw": 180 },
+    { "name": "coltul_center_door", "at": [-12, 96, 144], "yaw": 180 },
+    { "name": "coltul_gym_door", "at": [34, 96, 136], "yaw": 180 },
+    { "name": "coltul_south_edge", "at": [12, 98, 150], "yaw": 180 }
+  ],
+  "doors": [
+    {
+      "name": "coltul_center_door",
+      "box": { "min": [-13, 95, 140], "max": [-11, 98.5, 141] },
+      "room": "ColtulVantului_PokemonCenter", "at": [8, 12], "facing": "up",
+      "out": "coltul_center_door"
+    },
+    {
+      "name": "coltul_gym_door",
+      "box": { "min": [33, 95, 132], "max": [35, 98.5, 133] },
+      "room": "ColtulVantului_Gym", "at": [7, 14], "facing": "up",
+      "out": "coltul_gym_door"
+    }
+  ],
+  "solids": [
+    { "name": "Colțul Vântului's Pokémon Center", "min": [-18, 95, 126], "max": [-6, 103, 140], "building": { "kind": "pokemoncenter", "town": "wooden" } },
+    { "name": "Colțul Vântului Gym", "min": [28, 95, 114], "max": [42, 106, 132], "building": { "kind": "gym", "town": "wooden" } },
+    { "name": "a log house west of the road", "min": [-14, 95, 113], "max": [-4, 102, 122], "building": { "kind": "house", "town": "wooden" } },
+    { "name": "a log house east of the road", "min": [14, 95, 110], "max": [24, 102, 119], "building": { "kind": "house", "town": "wooden" } }
+  ],
+  "people": [
+    {
+      "name": "old_shepherd_square", "at": [16, 96, 128], "yaw": 270, "look": "old_man", "displayName": "Old Shepherd",
+      "lines": ["Vasile and the professor on the next hill argue about the weather every morning. Vasile is right about the wind. The professor is right about everything else."]
+    },
+    {
+      "name": "girl_coltul", "at": [2, 96, 132], "yaw": 90, "look": "lass", "displayName": "Girl",
+      "lines": ["Up the road past the lake there's a tunnel through the crest. Nobody's gone through it since the storm sat down on top of it."],
+      "moves": "wander", "radius": 3
+    },
+    {
+      "name": "stableman_square", "at": [20, 96, 140], "yaw": 180, "look": "shepherd", "displayName": "Stableman",
+      "lines": ["A Hucul pony! You don't see one carry a rider up the bends every day. They're born on these roads."]
+    }
+  ],
+  "trees": [
+    { "at": [-2, 130], "kind": "pine", "size": 0.9, "trunk": true },
+    { "at": [24, 128], "kind": "pine", "size": 1.0, "trunk": true }
+  ]
+}

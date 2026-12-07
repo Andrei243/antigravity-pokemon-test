@@ -30,6 +30,9 @@ trainers 2, 13-14: carpathia_gym_trainer_ileana 14, carpathia_gym_trainer_sorin 
 === Circhester_StadiumMission
 Circhester Stadium
 trainers 2, 38-40: galar_gym_trainer_carys 39, galar_gym_trainer_tomos 40
+=== ColtulVantului_Gym
+Colțul Vântului Gym
+trainers 2, 13: carpathia_gym_trainer_petru 13, carpathia_gym_trainer_sanda 13
 === Cortondo_GymTest
 Cortondo Gym
 trainers 1, 13: paldea_gym_trainer_olive 13

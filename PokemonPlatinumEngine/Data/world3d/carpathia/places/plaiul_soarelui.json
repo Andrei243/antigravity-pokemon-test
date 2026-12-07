@@ -30,6 +30,11 @@
       "lines": ["The professor's inside. Mind the telescope, he's got it pointed at the sun and he'll make you look."],
       "hiddenBy": "FLAG_CARPATHIA_HIDE_COSTEL_DOOR"
     },
-    { "name": "old_horse", "at": [-78, 70, 33], "yaw": 180, "species": "Nazdravan", "script": "OldHorse" }
+    { "name": "old_horse", "at": [-78, 70, 33], "yaw": 180, "species": "Nazdravan", "script": "OldHorse" },
+    // (plan 46 · CP21) I-2: Ilie by the stall at the horse's supper, with a badge, to tell Făt-Frumos' tale
+    {
+      "name": "ilie_stall", "at": [-82, 70, 34], "yaw": 90, "look": "ilie", "displayName": "Professor Sorescu",
+      "script": "FatFrumosTale", "shownBy": "FLAG_CARPATHIA_ILIE_AT_STALL"
+    }
   ]
 }

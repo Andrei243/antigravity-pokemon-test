@@ -3143,6 +3143,33 @@ way 0
 way 1, from answer 1
   * battle galar_melony_1 Lost
   * scene over, unseen
+=== ColtulVantului_Gym.GymGuide
+from Gym Guide at 5,13 of ColtulVantului_Gym
+way -
+  Gym Guide> Vasile's Rock types stand like the crags. Water wears them down, and grass splits them. Fighting moves too, mind.
+=== ColtulVantului_Gym.Leader
+from Vasile at 7,3 of ColtulVantului_Gym
+way 0
+  Vasile> Shut the door, the wind's in a mood. I'm Vasile Stâncu. I keep sheep, I keep this gym, and I keep telling Ilie he's wrong.
+  Vasile> Up here a stone has to stand through every storm. Let's see if your Pokémon can stand through mine!
+  Vasile> Well. You came through it like spring through a pass. That's the Rock Badge, and you've earned it.
+  > Lucas received the Rock Badge from Vasile!
+  Vasile> Every leader keeps a tale. Mine is told at Baba Dochia's rock, up Route 5 in the hollow. I'll be there.
+  * scene ColtulVantului_Gym.Vasile
+  * battle carpathia_stancu_b0 Won
+  * fanfare FanfareBadge
+  * defeat carpathia_gym_trainer_petru
+  * defeat carpathia_gym_trainer_sanda
+  * endscene
+  + FLAG_CARPATHIA_STANCU_AT_ROCK
+  + beaten carpathia_gym_trainer_petru
+  + beaten carpathia_gym_trainer_sanda
+  + beaten carpathia_stancu_b0
+  = badges Carpathia 0 -> 100
+  + seen ColtulVantului_Gym.Vasile
+way 1, from answer 1
+  * battle carpathia_stancu_b0 Lost
+  * scene over, unseen
 === ContestHallLobby.Fantina
 from Fantina at 22,9 of ContestHallLobby
 way -

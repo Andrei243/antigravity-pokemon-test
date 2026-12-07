@@ -505,6 +505,10 @@ public static class Objectives
         (1012, "carpathiaSecondBadge", CarpathiaBadges(2), false),
         (1013, "carpathiaStoneFaces", AtLeast("VAR_CARPATHIA_ZBURATOR", 1), false),
         (1014, "carpathiaThirdBadge", CarpathiaBadges(3), false),
+        // Plan 46 · CP21: the chapters' I-2 (Făt-Frumos' tale at the observatory's stall, with a badge) and I-4 (the rival on
+        // the pony road, with two)
+        (1015, "carpathiaFatFrumos", s => s.Has("FLAG_TALE_FATFRUMOS"), false),
+        (1016, "carpathiaPonyRoad", s => s.Has("FLAG_CARPATHIA_RIVAL_ROAD_2"), false),
         (1099, "carpathiaFree", null, false));
 
     // The Lumiose era (plan 23 · Z21): Hotel Z's welcome by VAR_ZA_STORY (LumioseZA_HotelZ.txt's header has its count).

@@ -50,7 +50,20 @@ script Ilie
   say "Costel's waiting outside with his map. He's been folding and unfolding it since breakfast."
   end
 label Out
+  tale has "fatfrumos"
+  if var RESULT == 1 goto Told
+  if badges >= 1 goto Badge
   say "Still here? The sun's moved a whole hand since you came in. Go and see the country before it moves again."
+  end
+# I-2 (plan 46 · CP21): with a badge, he goes out to the old horse's stall to tell Făt-Frumos' tale (plaiul_soarelui.txt)
+label Badge
+  say "A badge already? Then the country's started listening to you. It's the old fellow's supper time, behind the dome."
+  say "Come round to the stall. There's a tale that goes with him, and he likes to hear it told while he eats."
+  setflag FLAG_CARPATHIA_ILIE_AT_STALL
+  hide ilie_observatory
+  end
+label Told
+  say "Vasile Stâncu says the wind will change by Thursday. Vasile says that every week. One week he'll be right."
   end
 
 

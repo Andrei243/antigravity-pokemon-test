@@ -258,7 +258,7 @@ public partial class GameEngine
     private (OpenMountDraw? Mount, Matrix4x4? RiderRoot) OpenMountNow(OpenField open, Vector3 feet, float yaw, ref CharacterPose pose)
     {
         var body = open.Player.Body;
-        int which = flow.Story.Var(MountRules.MountVariable);
+        int which = MountHere();
         var cling = body.Cling;
         float dt = openViewSettled ? openFrameSeconds : 0f;
         var frame = openMount.Step(dt, new MountInput(body.Mounted, which, body.Stance, feet, yaw, ((float)cling.X, (float)cling.Z), FrameClock.Now));

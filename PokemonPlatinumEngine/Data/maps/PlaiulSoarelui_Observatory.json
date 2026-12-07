@@ -118,7 +118,8 @@
       "x": 7,
       "y": 5,
       "facing": "Down",
-      "script": "Ilie"
+      "script": "Ilie",
+      "hiddenBy": "FLAG_CARPATHIA_ILIE_AT_STALL"
     },
     {
       "id": "costel_observatory",

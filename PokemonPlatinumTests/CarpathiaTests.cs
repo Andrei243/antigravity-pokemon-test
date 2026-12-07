@@ -28,7 +28,7 @@ public partial class CarpathiaTests
         return (grid, open);
     });
 
-    private static readonly string[] Areas = { "vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor" };
+    private static readonly string[] Areas = { "vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor", "carpathia_route_4", "coltul_vantului", "carpathia_route_5", "iezerul_fulgerului" };
 
     [Fact]
     public void CarpathiaIsBuiltOnTheOpenWorldAfterPaldeaWithItsFileAStartAndRoomsOfItsOwn()
@@ -130,7 +130,7 @@ public partial class CarpathiaTests
         Assert.Equal("VatraNucului_PlayersHouse_1F", arrival.Map);
         Assert.Equal("Carpathia", downstairs.GetWarpAt(arrival.X, arrival.Y + 1)?.TargetMap);
         // A white-out goes home: the village has no Pokémon Center, as Cabo Poco has none
-        Assert.Equal(new[] { "VatraNucului_PlayersHouse_1F", "Ochisoara_PokemonCenter", "Pescarusa_PokemonCenter", "Chipeana_PokemonCenter" }, Region.File!.Spawns.Select(s => s.Room));
+        Assert.Equal(new[] { "VatraNucului_PlayersHouse_1F", "Ochisoara_PokemonCenter", "Pescarusa_PokemonCenter", "Chipeana_PokemonCenter", "ColtulVantului_PokemonCenter" }, Region.File!.Spawns.Select(s => s.Room));
         Assert.Contains(Rooms.Value("Ochisoara_PokemonCenter").NPCs, n => n.IsHealingNurse);
     }
 

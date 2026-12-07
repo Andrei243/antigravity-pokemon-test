@@ -1,0 +1,40 @@
+{
+  // Route 5 (plan 46 · CP21), from Colțul Vântului's square up through the hollow at 104 m to the shelf of Iezerul
+  // Fulgerului at 113 m, between banked walls of the ridge's layered rock. Baba Dochia's rock stands in the hollow: Vasile
+  // Stâncu tells her tale there after his badge. Scripts: Data/scripts/carpathia_route_5.txt
+  "markers": [
+    { "name": "route_5_foot", "at": [14, 99.1, 152], "yaw": 180 },
+    { "name": "route_5_hollow", "at": [22, 104.7, 178], "yaw": 180 },
+    { "name": "dochias_rock", "at": [12, 105.2, 186], "yaw": 90 },
+    { "name": "route_5_top", "at": [32, 113, 206], "yaw": 180 }
+  ],
+  "zones": [
+    {
+      "name": "route_5_hollow",
+      "polygon": [[6, 168], [34, 168], [40, 194], [26, 202], [8, 196]],
+      "minY": 100, "maxY": 110,
+      "slots": [
+        { "species": "Caprita", "minLevel": 20, "maxLevel": 23, "weight": 25 },
+        { "species": "Cremenel", "minLevel": 20, "maxLevel": 23, "weight": 25 },
+        { "species": "Floricolt", "minLevel": 20, "maxLevel": 23, "weight": 15 },
+        { "species": "Acvilet", "minLevel": 20, "maxLevel": 23, "weight": 20, "time": "Day" },
+        { "species": "Liliacel", "minLevel": 20, "maxLevel": 23, "weight": 20, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "hiker_hollow", "at": [28, 104, 172], "yaw": 270, "trainer": "carpathia_hiker_mihai",
+      "lines": ["Every layer in these walls is a thousand years. I've counted them. Now count to three!", "Three, and down. I'll go back to counting layers."],
+      "sight": { "length": 9, "angle": 50 }
+    },
+    {
+      "name": "stancu_rock", "at": [14, 104.7, 184], "yaw": 270, "look": "stancu", "displayName": "Vasile",
+      "script": "DochiaTale", "shownBy": "FLAG_CARPATHIA_STANCU_AT_ROCK"
+    }
+  ],
+  "trees": [
+    { "at": [36, 176], "kind": "pine", "size": 0.8 }
+  ]
+}

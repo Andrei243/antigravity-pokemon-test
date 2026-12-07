@@ -32,3 +32,30 @@ script OldHorse
   cry own
   text "The old horse under the blanket chews on something that glows. Its mane smoulders like the coals of a stove."
   end
+
+
+# I-2 (plan 46 · CP21): with a badge, Ilie in the old horse's stall while it eats its embers, and Făt-Frumos' tale. He
+# comes out to the stall from the dome (PlaiulSoarelui_Observatory.txt) and goes back in once it is told. The chapters
+# have Costel give the tale here instead once Ilie has gone up to the crest at the act's end: that waits for the act's
+# end (CP21's second sitting), which nothing sets yet
+script FatFrumosTale
+  face ilie_stall player
+  speaker "Professor Sorescu"
+  scene "Fat-Frumos' tale"
+  say "There you are. Watch him eat. Embers, every evening, out of the stove's belly. He'd have you believe he's the one in the story."
+  say "Făt-Frumos was a prince who was promised, before he was born, youth without age and life without death."
+  say "He rode a starved old horse that ate live coals, and on the coals it grew young and swift, and carried him past every danger."
+  say "In the land of youth he never aged a day. Only when he turned for home did the years catch up with him, all at once."
+  say "Tell his tale in a battle and nothing can wear your side down: no stat of yours can fall while the tale holds."
+  tale learn "fatfrumos"
+  if starter "Salamint" goto Smith
+  goto After
+label Smith
+  say "And your Salamint's line, the fire salamander. In the old telling the hero's sword was forged in such a fire. Mind it."
+label After
+  say "I tell it as a tale about the sun, myself. Everything gets old but the sun. Ask Vasile on the pass; he'll say it's about the wind."
+  text "The old horse lifts its head from the embers, and for a moment its eyes are as bright as a colt's."
+  clearflag FLAG_CARPATHIA_ILIE_AT_STALL
+  hide ilie_stall
+  endscene
+  end

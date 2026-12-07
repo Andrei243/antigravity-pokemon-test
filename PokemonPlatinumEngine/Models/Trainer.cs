@@ -162,7 +162,7 @@ public class Trainer
     /// <summary>The trainer has a Tera Orb and may Terastallize one Pokémon a battle (plan 06 · R23), under rules that have it. None of Platinum's trainers has one; Paldea's chapter gives its trainers theirs.</summary>
     public bool TeraOrb { get; set; }
 
-    /// <summary>The tales the trainer may tell, with a Book of Tales of their own (plan 46 · CP11), under rules that have them; none of anyone's yet: Carpathia's chapters give its trainers theirs.</summary>
+    /// <summary>The tales the trainer may tell, with a Book of Tales of their own (plan 46 · CP11), under rules that have them: a record's `tales` (TrainerDatabase.Fill; plan 46 · CP21, the rival on the pony road).</summary>
     public List<string>? Tales { get; set; }
 
     /// <summary>The winter masks the trainer holds (plan 46 · CP13; <see cref="Data.WinterMasks"/>'s ids), one of which they may put on a Pokémon once a battle under rules that have them; none of anyone's yet: Carpathia's chapters give its trainers theirs.</summary>

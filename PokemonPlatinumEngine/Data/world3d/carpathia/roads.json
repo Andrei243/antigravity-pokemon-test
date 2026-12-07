@@ -26,6 +26,13 @@
     { "name": "Route 9 to Chipeana", "points": [[-256, -116], [-240, -132], [-218, -150], [-150, -151], [-60, -150], [0, -150], [60, -146], [110, -110], [150, -70], [194, -44]], "width": 4, "shoulder": 2 },
     { "name": "Chipeana's lane to the Pokémon Center", "points": [[198, -40], [180, -36], [168, -36], [168, -39.5]], "width": 3, "shoulder": 1.5 },
     { "name": "Chipeana's lane south", "points": [[210, -26], [206, 0], [200, 20]], "width": 3, "shoulder": 1.5 },
-    { "name": "the ramp up to Platoul Chipurilor", "points": [[226, -38], [280, -10], [330, 34, 34], [372, 34, 42], [380, 46, 92], [380, 60, 150], [372, 64, 186], [350, 64, 192]], "width": 5, "shoulder": 8 }
+    { "name": "the ramp up to Platoul Chipurilor", "points": [[226, -38], [280, -10], [330, 34, 34], [372, 34, 42], [380, 46, 92], [380, 60, 150], [372, 64, 186], [350, 64, 192]], "width": 5, "shoulder": 8 },
+    // The ridge (plan 46 · CP21): Route 4, the pony road, on from the observatory east across the pasture and up the two
+    // meadows to Colțul Vântului's square; the town's lanes to its Pokémon Center and its gym; and Route 5 up the hollow
+    // to the glacial lake's west shore and round it to the tunnel's mouth under the crest
+    { "name": "Route 4, the pony road", "points": [[-94, 52], [-72, 58], [-54, 58], [-40, 62], [-26, 74], [-12, 88], [-2, 102], [6, 118], [10, 132]], "width": 4, "shoulder": 2 },
+    { "name": "Colțul Vântului's lane to the Pokémon Center", "points": [[4, 140], [-6, 142], [-12, 144]], "width": 3, "shoulder": 1.5 },
+    { "name": "Colțul Vântului's lane to the gym", "points": [[18, 140], [28, 138], [34, 136]], "width": 3, "shoulder": 1.5 },
+    { "name": "Route 5 to the lake and the tunnel", "points": [[12, 148], [18, 160], [22, 176], [26, 192], [32, 204], [36, 216], [38, 232], [48, 244], [60, 248]], "width": 4, "shoulder": 2 }
   ]
 }

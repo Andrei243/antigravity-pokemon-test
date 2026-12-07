@@ -1,0 +1,64 @@
+{
+  // Route 4 (plan 46 · CP21), the pony road: east off Plaiul Soarelui's pad and up the ridge in two meadows, the lower
+  // at 72 m and the upper at 83 m, each closed in by banked walls of layered rock (terrain/ridge.json, carve/ridge.json),
+  // the road climbing between them to Colțul Vântului at 96 m. The chapters' I-4, the rival's second battle, plays where
+  // the road leaves the lower meadow, once two badges are held. Scripts: Data/scripts/carpathia_route_4.txt
+  "markers": [
+    { "name": "route_4_foot", "at": [-56, 72, 58], "yaw": 90 },
+    { "name": "route_4_lower_meadow", "at": [-44, 73.1, 70], "yaw": 90 },
+    { "name": "route_4_upper_meadow", "at": [-10, 83, 60], "yaw": 0 },
+    { "name": "route_4_top", "at": [4, 96, 114], "yaw": 180 }
+  ],
+  "triggers": [
+    // I-4: where the road climbs out of the lower meadow, at two badges, the rival and his pony
+    { "name": "the_rival_on_the_road", "box": { "min": [-34, 76, 30], "max": [-26, 92, 96] }, "script": "RivalOnTheRoad" }
+  ],
+  "zones": [
+    {
+      "name": "route_4_lower_meadow",
+      "polygon": [[-62, 30], [-44, 28], [-30, 46], [-30, 82], [-46, 92], [-62, 88]],
+      "minY": 68, "maxY": 78,
+      "slots": [
+        { "species": "Caprita", "minLevel": 18, "maxLevel": 21, "weight": 25 },
+        { "species": "Hutulet", "minLevel": 18, "maxLevel": 21, "weight": 20 },
+        { "species": "Ciobipup", "minLevel": 18, "maxLevel": 21, "weight": 20 },
+        { "species": "Acvilet", "minLevel": 18, "maxLevel": 21, "weight": 20, "time": "Day" },
+        { "species": "Liliacel", "minLevel": 18, "maxLevel": 21, "weight": 20, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "route_4_upper_meadow",
+      "polygon": [[-22, 46], [-6, 44], [2, 60], [2, 104], [-12, 108], [-22, 84]],
+      "minY": 79, "maxY": 89,
+      "slots": [
+        { "species": "Cremenel", "minLevel": 19, "maxLevel": 22, "weight": 25 },
+        { "species": "Viperin", "minLevel": 19, "maxLevel": 22, "weight": 20 },
+        { "species": "Babut", "minLevel": 19, "maxLevel": 22, "weight": 20 },
+        { "species": "Zaganul", "minLevel": 20, "maxLevel": 22, "weight": 10, "time": "Day" },
+        { "species": "Liliacel", "minLevel": 19, "maxLevel": 22, "weight": 15, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "rival_road", "at": [-20, 83, 72], "yaw": 270, "look": "Rival:ilinca:radu", "displayName": "{rival}",
+      "script": "RivalOnTheRoad", "shownBy": "FLAG_CARPATHIA_RIVAL_ON_ROAD"
+    },
+    {
+      "name": "breeder_meadow", "at": [-46, 72.3, 44], "yaw": 90, "trainer": "carpathia_shepherd_gheorghe",
+      "lines": ["My dogs keep the flock, and the flock keeps the meadow. Let's see who keeps you!", "Ha! Good. The road's steep from here: let the pony do the climbing."],
+      "sight": { "length": 9, "angle": 50 }
+    },
+    {
+      "name": "drover_road", "at": [-8, 83, 70], "yaw": 180, "look": "shepherd", "displayName": "Drover",
+      "lines": ["Ponies and carts have gone up this road to the pass since before the pass had a name. The rock walls haven't moved for any of them."],
+      "moves": "wander", "radius": 3
+    }
+  ],
+  "groves": [
+    { "name": "the pines on the lower meadow's south wall", "polygon": [[-70, 18], [-46, 16], [-30, 30], [-50, 26]], "spacing": 7, "fill": 0.6, "pines": 0.95, "seed": 2101 },
+    { "name": "the pines on the upper meadow's east bank", "polygon": [[6, 48], [18, 52], [18, 96], [8, 100]], "spacing": 7, "fill": 0.5, "pines": 0.95, "seed": 2103 }
+  ]
+}

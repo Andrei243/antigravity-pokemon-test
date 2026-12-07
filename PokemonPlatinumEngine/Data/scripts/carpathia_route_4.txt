@@ -1,0 +1,38 @@
+# Route 4, the pony road up the ridge (plan 46 · CP21). The chapters' I-4: the rival's second battle, where the road
+# climbs out of the lower meadow once two badges are held. He has learned the Sânziene's tale from Doina's Book and
+# tells it in the battle (his teams' `tales`, Data/world/carpathia/trainers.json). FLAG_CARPATHIA_RIVAL_ROAD_2 says it
+# has been fought, which the chapters' I-4b waits for (poiana_ielelor.txt). The lines are our own.
+
+
+script RivalOnTheRoad
+  if flag FLAG_CARPATHIA_RIVAL_ROAD_2 end
+  if badges >= 2 goto Ride
+  end
+label Ride
+  scene "The rival on the pony road"
+  setflag FLAG_CARPATHIA_RIVAL_ON_ROAD
+  text "Hooves on the road above. A pony comes down the bend at a canter and pulls up in a spray of gravel."
+  faceto player rival_road
+  speaker "{rival}"
+  say "{player}! I knew it was you. Nobody else rides a Hutulmare as if it might bolt. Two badges? Me too!"
+  say "And guess what Doina's Book let me read: the Sânziene's tale. Midsummer night, the fairies in the fields, healing that won't stop."
+  say "I've been dying to tell it in a real battle. You're real enough. Ready?"
+  if starter "Lynkit" goto WithA
+  if starter "Salamint" goto WithB
+  battle rival_road as "carpathia_rival_road_c"
+  goto Fought
+label WithA
+  battle rival_road as "carpathia_rival_road_a"
+  goto Fought
+label WithB
+  battle rival_road as "carpathia_rival_road_b"
+label Fought
+  speaker "{rival}"
+  say "The tale helped. Not enough! Next time I'll know a better one. There's a meadow in the delta where they say the Ielele dance."
+  say "I'm riding back down to Doina. If you go up to the pass, mind the weather. The whole crest's been black for a week."
+  hide rival_road
+  clearflag FLAG_CARPATHIA_RIVAL_ON_ROAD
+  setflag FLAG_CARPATHIA_RIVAL_ROAD_2
+  text "The pony takes the bend at a gallop, and the sound of its hooves goes down the ridge to the plateau."
+  endscene
+  end

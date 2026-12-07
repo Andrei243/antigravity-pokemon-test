@@ -1320,6 +1320,8 @@ public static class RegionDatabase
                 "Pescarusa_PokemonCenter", "Pescarusa_Gym", "Pescarusa_Casino", "Plaureni_Gym",
                 // (CP20) Chipeana's Pokémon Center and its gym
                 "Chipeana_PokemonCenter", "Chipeana_Gym",
+                // (CP21) Colțul Vântului's Pokémon Center and its gym
+                "ColtulVantului_PokemonCenter", "ColtulVantului_Gym",
             }
         },
         // Side regions stand after the chain (plan 23 · Z17)
