@@ -30,9 +30,9 @@
     // The ridge (plan 46 · CP21): Route 4, the pony road, on from the observatory east across the pasture and up the two
     // meadows to Colțul Vântului's square; the town's lanes to its Pokémon Center and its gym; and Route 5 up the hollow
     // to the glacial lake's west shore and round it to the tunnel's mouth under the crest
-    { "name": "Route 4, the pony road", "points": [[-94, 52], [-72, 58], [-54, 58], [-40, 62], [-26, 74], [-12, 88], [-2, 102], [6, 118], [10, 132]], "width": 4, "shoulder": 2 },
+    { "name": "Route 4, the pony road", "points": [[-94, 52], [-72, 58], [-54, 58], [-40, 62], [-26, 74], [-12, 88], [-2, 102], [6, 118], [10, 132]], "width": 4, "shoulder": 5 },
     { "name": "Colțul Vântului's lane to the Pokémon Center", "points": [[4, 140], [-6, 142], [-12, 144]], "width": 3, "shoulder": 1.5 },
     { "name": "Colțul Vântului's lane to the gym", "points": [[18, 140], [28, 138], [34, 136]], "width": 3, "shoulder": 1.5 },
-    { "name": "Route 5 to the lake and the tunnel", "points": [[12, 148], [18, 160], [22, 176], [26, 192], [32, 204], [36, 216], [38, 232], [48, 244], [60, 248]], "width": 4, "shoulder": 2 }
+    { "name": "Route 5 to the lake and the tunnel", "points": [[12, 148], [18, 160], [22, 176], [26, 192], [32, 204], [36, 216], [38, 232], [48, 244], [60, 248]], "width": 4, "shoulder": 5 }
   ]
 }

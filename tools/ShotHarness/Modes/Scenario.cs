@@ -254,6 +254,23 @@ partial class Harness
             {
                 var way = DevCommands.DirectionOf(a[0])!.Value;
                 int tiles = int.Parse(a[1]);
+                if (game.OpenPlayer is { } body)
+                {
+                    // In an open map a step is a metre, walked by the stick held full tilt that way (plan 46 · CP21)
+                    var (sx, sy) = way switch { Direction.Up => (0, -127), Direction.Down => (0, 127), Direction.Left => (-127, 0), _ => (127, 0) };
+                    var start = body.Pos;
+                    long Gone() { var p = game.OpenPlayer!.Pos; long dx = p.X - start.X, dz = p.Z - start.Z; return (long)Math.Sqrt(dx * dx + dz * dz); }
+                    for (int guard = 0; guard < tiles * 60 + 60 && game.State == GameState.Overworld && !game.ScriptRunning && Gone() < tiles * 1000L; guard++)
+                    {
+                        InputManager.Feed(ActionFrame.Stick((sbyte)sx, (sbyte)sy));
+                        Frames(1);
+                    }
+                    InputManager.Feed(null);
+                    Frames(1);
+                    var now = game.OpenPlayer!.Pos;
+                    say($"  {Gone() / 1000.0:0.0} of {tiles} m, now at {now.X / 1000.0:0.0}, {now.Y / 1000.0:0.0}, {now.Z / 1000.0:0.0} ({game.OpenPlayer.Body.Stance})");
+                    return null;
+                }
                 var walker = game.Player;
                 int fromX = walker.GridX, fromY = walker.GridY;
                 game.Steering = (way, a.Count > 2);

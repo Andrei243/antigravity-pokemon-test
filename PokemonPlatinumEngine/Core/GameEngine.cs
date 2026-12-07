@@ -351,7 +351,7 @@ public partial class GameEngine
     /// place's laid over it (<see cref="Map.Movement"/>), then the options' MOVEMENT row (FOUR WAYS makes it the grid's).
     /// Every region before Kalos says nothing, so it is the grid's four ways there whatever the row says.
     /// </summary>
-    public RegionMovement MovementHere => (RegionMovementOverride ?? Here.Movement).Under(flow.Map?.Movement).AsChosen(Settings.Movement);
+    public RegionMovement MovementHere => (RegionMovementOverride ?? FieldRegion.Movement).Under(flow.Map?.Movement).AsChosen(Settings.Movement);
 
     /// <summary>
     /// A test region's word on movement in place of the region's own (plan 30 · FM7 to FM9): what a test or a tool lays

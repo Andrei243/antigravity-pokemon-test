@@ -6,7 +6,7 @@
   "markers": [
     { "name": "lake_shore", "at": [32, 113, 220], "yaw": 90 },
     { "name": "lake_south_shore", "at": [52, 113, 242], "yaw": 0 },
-    { "name": "tunnel_mouth", "at": [62, 113.2, 248], "yaw": 180 },
+    { "name": "tunnel_mouth", "at": [62, 113.2, 248], "yaw": 0 },
     { "name": "turned_back", "at": [56, 113, 240], "yaw": 0 }
   ],
   "triggers": [
