@@ -51,6 +51,16 @@
           "Fata Maëlle: Acum am pierdut din nou șirul."
         ]
       }
+    },
+    "kalos_route_10.menhir_trousers": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

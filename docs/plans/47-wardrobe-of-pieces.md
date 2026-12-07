@@ -147,6 +147,7 @@ before the answer.
   stale; the voices of the new lines (Kanto's are listed in `VoiceKantoTests.OwedTakes`) and of the lifts' changed
   lines; Celadon's woman who gives the Dance Skirt still says afterwards that the store has five floors.
 - **Shots owed** (no GPU in this session):
+- **Shots taken, wave 124** (`decisions/WAVE-124-SHOTS.md`): the four clothing floors, the lift question and the home wardrobe look right; still owed: a counter open on the wardrobe, the wardrobe with several regions, the new hats' turntables, a scattered garment's ball.
   - `interiors <dir> store`: `VeilstoneStoreWear`, `CeladonCity_DepartmentStore_6F`, `Goldenrod_DeptStore_7F`,
     `LilycoveCity_DepartmentStore_6F` (added to the mode's store list), and the Veilstone floors re-signed.
   - `interiors <dir> workd`: `in_w26_lift_floors` (the new question), `in_w28_lift_arrived`.
@@ -237,6 +238,124 @@ before the answer.
 | Puzzling Backpack | a ball at 23, 227 of `route_104`, on path |
 | Outback Backpack | a ball at 291, 42 of `route_119`, on grass |
 
+## WD7b as built: the drawn stores and the mall (2026-12-06)
+
+- **Four floors**, each with a clerk (`wardrobe "<key>"`), a dyer (`wardrobe dye "<key>"`), two shoppers (one at
+  the clothier), garment rows (`Wardrobe` props) and a directory sign, open from the start (no flag):
+  - `ShoppingMallNine_3F`, **"3F · Unova Style"** (`mall_nine`): a room of ours up a flight of stairs of ours in the
+    mall's upper level, its north-east room (`overlays/shopping_mall.json`: an `exits` tile at 25, 3 and a
+    `SideStairsUp` prop at 23, 3; back down to 25, 4). The proposal said "a second escalator": the mall's escalators
+    are Black 2's own art, so a flight of the store kit's stairs stands in.
+  - `LumioseCity_Boutique_2F`, **"Couture"** (`lumiose_couture`): up stairs at the boutique's west wall (1, 3 → 2F
+    6, 3; back to 4, 3).
+  - `RoyalAvenue_Megamart_2F`, **"2F · Island Wear"** (`megamart_wear`): up stairs at the Megamart's west wall (1, 4
+    → 2F 10, 3; back to 4, 4).
+  - `JubilifeVillage_Clothier` (`clothier`): Jubilife Village's warp 5 out of `locked` and given its `doors` row;
+    the craftworks (4) and the photography studio (6) stay shut.
+- **70 floor rows** of today's shapes (Mall Nine 19, Couture 19, Island Wear 18, the clothier 14), 68 of them from the proposal and two bags of our own beyond it (Castelia Satchel at Mall Nine, Bundle Wrap at the clothier), added so each floor sells every slot as `WardrobeTests` asks. **Owed to WD4, 34
+  rows** of the proposal's 102 (68 built + 34 owed): Mall Nine 12 (its hoodies, buttoned coats and boots), Couture 11 (its long skirts and
+  short tailored coats), Island Wear 6 (its totes and waist bags), the clothier 5 (its robes).
+- **Headings**: `homes` gains `unova` (`mall_nine`) and `hisui` (`clothier`); `kalos` and `alola` gain the new floors.
+  `ui.json`'s `outfits.group` gains `unova` and `hisui`.
+- **60 scattered garments** (`found` unova, kalos, alola, hisui), 30 given and 30 found, 15 a region, all of today's
+  shapes (none waits for WD4): **the placements below wait for the user's confirmation**. Hisui's three givers in the
+  village (a weaver, a dyer, a cobbler) are people of ours added to its overlay; every other giver was there already.
+  Unova's Route 20 has no ball (its chunks swap with the autumn).
+- **No new language, save field or version**: the same `wardrobe give` and `wardrobe find` as WD7a, flags
+  `FLAG_WD_GIFT_<ID>` and `FLAG_WD_FOUND_<ID>`.
+- **Owed**: the Romanian of the 130 new rows' names and descriptions (17 · N6), of the new lines, signs and people,
+  and of `outfits.group.unova` and `outfits.group.hisui` (`UNOVA`, `HISUI`); the voices of the new lines (the
+  catalogue's report lists them).
+- **Shots owed** (no GPU in this session; `ContentCheck --plan` pictures were looked at instead):
+  - `kalos`: `LumioseCity_Boutique` with its stairs, `LumioseCity_Boutique_2F`; `alolarest`: `RoyalAvenue_Megamart`
+    with its stairs (`wr31_megamart`), `RoyalAvenue_Megamart_2F`; `unova`: `ShoppingMallNine_1F`'s upper level with
+    the stairs (`u170_mall_upper`), `ShoppingMallNine_3F`; Hisui: `JubilifeVillage_Clothier` and the village's open
+    door.
+  - New, with no mode yet: each floor's counter open on the wardrobe screen; the home wardrobe with the Unova and
+    Hisui headings; a ball of a scattered garment in each of the four lands.
+
+### The placements, for the user to confirm
+
+**Unova**
+
+| Garment | Where |
+|---|---|
+| Lookout Beret | given by Artist (`5`) of `aspertia_city` |
+| Bell Tower Tee | given by Artist (`4`) of `floccesy_town` |
+| Backstage Tee | given by Man (`5`) of `virbank_city` |
+| Runway Bow | given by Pokéfan (`18`) of `nimbasa_city` |
+| Dockside Cap | given by Backers (`9`) of `driftveil_city` |
+| Flight Trousers | given by Ranger (`9`) of `mistralton_city` |
+| Shallows Skirt | given by Lady (`12`) of `humilau_city` |
+| Wading Shoes | given by Parasol Lady (`1`) of `icirrus_city` |
+| Sprout Cap | a ball at 72, 689 of `unova_route_19` |
+| Freight Backpack | a ball at 354, 436 of `unova_route_5` |
+| Spark Tee | a ball at 141, 382 of `unova_route_6` |
+| Drift Trousers | a ball at 116, 259 of `unova_route_7` |
+| Curfew Shirt | a ball at 655, 179 of `lacunosa_town` |
+| Bay Sneakers | a ball at 734, 309 of `undella_town` |
+| Chasm Backpack | a ball at 701, 245 of `unova_route_13` |
+
+**Kalos**
+
+| Garment | Where |
+|---|---|
+| Painter's Beret | given by Painter (`painter`) of `santalune_city` |
+| Aquarium Tee | given by Lady (`woman`) of `ambrette_town` |
+| Shoreline Shorts | given by Swimmer (`swimmer`) of `cyllage_city` |
+| Old Town Shirt | given by Woman (`woman`) of `camphrier_town` |
+| Souvenir Cap | given by Tourist (`tourist`) of `lumiose_city` |
+| Gardener's Hat | given by Gardener (`gardener`) of `coumarine_city` |
+| Sundial Skirt | given by Girl (`girl`) of `anistar_city` |
+| Flowerbed Bow | a ball at 365, 460 of `kalos_route_4` |
+| Skater Sneakers | a ball at 264, 369 of `kalos_route_5` |
+| Riverside Tee | a ball at 162, 398 of `kalos_route_7` |
+| Menhir Trousers | a ball at 117, 265 of `kalos_route_10` |
+| Swamp Shoes | a ball at 360, 265 of `kalos_route_14` |
+| Hotel Backpack | a ball at 429, 210 of `kalos_route_15` |
+| Quarry Backpack | a ball at 634, 284 of `kalos_route_18` |
+| Miller's Beanie | a ball at 500, 207 of `dendemille_town` |
+
+**Alola**
+
+| Garment | Where |
+|---|---|
+| Malasada Tee | given by Tourist (`tourist`) of `hauoli_city` |
+| Festival Headband | given by Vendor (`vendor`) of `iki_town` |
+| Paniola Hat | given by Cowgirl (`cowgirl`) of `paniola_town` |
+| Ringside Tee | given by Woman (`woman`) of `royal_avenue` |
+| Jewel Skirt | given by Old Woman (`old_woman`) of `konikoni_city` |
+| Bureau Visor | given by Woman (`woman`) of `heahea_city` |
+| Garden Sandals | given by Tourist (`tourist`) of `malie_city` |
+| Seafolk Shorts | given by Girl (`girl`) of `seafolk_village` |
+| Gull Cap | a ball at 249, 164 of `alola_route_1` |
+| Cliffside Tee | a ball at 318, 66 of `alola_route_3` |
+| Pasture Trousers | a ball at 152, 269 of `akala_route_4` |
+| Beach Slides | a ball at 266, 265 of `hano_beach` |
+| Stargazer Backpack | a ball at 54, 290 of `ulaula_route_10` |
+| Haina Backpack | a ball at 341, 238 of `haina_desert` |
+| Poni Tee | a ball at 247, 163 of `poni_plains` |
+
+**Hisui**
+
+| Garment | Where |
+|---|---|
+| Farmer's Kerchief | given by Farmer (`farmer`) of `jubilife_village` |
+| Corps Headband | given by Galaxy Team Member (`trainee`) of `jubilife_village` |
+| Patched Shorts | given by Boy (`child`) of `jubilife_village` |
+| Voyage Shirt | given by Old Woman (`villager`) of `jubilife_village` |
+| Loom Skirt | given by the weaver (ours), 51, 36 of `jubilife_village` |
+| Woad Shirt | given by the dyer (ours), 54, 41 of `jubilife_village` |
+| Cobbler's Sandals | given by the cobbler (ours), 44, 35 of `jubilife_village` |
+| Thatch Hat | a ball at 58, 37 of `jubilife_village` |
+| Shore Sandals | a ball at 46, 75 of `prelude_beach` |
+| Survey Pack | a ball at 47, 84 of `obsidian_base_camp` |
+| Mire Trousers | a ball at 47, 83 of `crimson_base_camp` |
+| Sea-Salt Kerchief | a ball at 47, 83 of `cobalt_base_camp` |
+| Highland Shirt | a ball at 47, 83 of `coronet_base_camp` |
+| Frost Pack | a ball at 47, 83 of `alabaster_base_camp` |
+| Pilgrim Shirt | a ball at 19, 7 of `coronet_plaza` |
+
 ## Status
 
 - [~] Decisions 3 and 4 answered 2026-12-01 at their defaults (the plain look unchanged until WD3's gate; the chibi player first). Decisions 1 and 2 answered and the face decided (2026-11-13: route b, everyone, a modelled face); 5 answered 2026-11-22 (all six new garments, no new slots, a lot more clothing); 3 and 4 open
@@ -246,6 +365,6 @@ before the answer.
 - [ ] WD4 · New shapes
 - [ ] WD5 · The grown player
 - [ ] WD6 · Optional
-- [~] WD7 · The clothing floors: **WD7a built** (the grid stores, 2026-12-06; its 60 placements wait for the user), WD7b and WD7c open (**answered 2026-12-01**: the eleven questions at their defaults, and about 15 more garments to every region scattered in its land as gifts and finds, [ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md); proposal written 2026-11-22, [WD-clothing-floors.md](decisions/WD-clothing-floors.md); its questions answered)
+- [~] WD7 · The clothing floors: **WD7a built** (the grid stores, 2026-12-06; its 60 placements wait for the user), **WD7b built** (the drawn stores and the mall, 2026-12-06; its 60 placements wait for the user), WD7c open (**answered 2026-12-01**: the eleven questions at their defaults, and about 15 more garments to every region scattered in its land as gifts and finds, [ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md); proposal written 2026-11-22, [WD-clothing-floors.md](decisions/WD-clothing-floors.md); its questions answered)
 
 Built before the plan, as drafts (2026-11-12, uncommitted when this was written): `tools/BlenderAnim/blender/sculptkit.py` (a model built a piece at a time, zones, `cut`, decals on another piece), `sculpts/hero.py` (the 18 pieces and the file's format in its header) and `sculpts/hero_outfits.py` (the board).

@@ -7,7 +7,7 @@
   "bgmTrack": "unova/icirrus",
   "people": {
     "0": { "name": "Lass", "dialog": [ "In spring the whole town turns to marsh. In winter you can skate from one end to the other!" ] },
-    "1": { "name": "Parasol Lady", "dialog": [ "I carry my parasol in every season here. Rain, snow, the odd hailstone... you never know." ] },
+    "1": { "script": "WardrobeGiftWadingShoes", "name": "Parasol Lady", "dialog": [ "I carry my parasol in every season here. Rain, snow, the odd hailstone... you never know." ] },
     "2": { "name": "Backers", "dialog": [ "The Gym's been quiet since its Leader went off to act in films. We still cheer for it, though." ] },
     "3": { "name": "Black Belt", "dialog": [ "I train in the shallows. Wading through the marsh builds the legs like nothing else!" ] },
     "4": { "name": "Old Man", "npcType": "old_man", "dialog": [ "Up north stands the Dragonspiral Tower, the oldest thing in Unova. Nobody knows who built it." ] },

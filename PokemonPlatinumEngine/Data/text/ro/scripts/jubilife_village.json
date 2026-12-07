@@ -234,5 +234,131 @@
         "Acestea sunt pășunile, unde Galaxy Team își ține Pokémonii. Revino când ai și tu câțiva să-mi lași."
       ]
     }
+  ],
+  "WardrobeGiftFarmKerchief": [
+    {
+      "en": [
+        "Here, a kerchief. Keeps the sun off while you dig. I've plenty."
+      ],
+      "text": [
+        "Poftim, o basma. Te ferește de soare când sapi. Am destule."
+      ]
+    },
+    {
+      "en": [
+        "You'll want it when the wind brings the soil up."
+      ],
+      "text": [
+        "O să-ți trebuiască atunci când vântul ridică pământul."
+      ]
+    }
+  ],
+  "WardrobeGiftCorpsHeadband": [
+    {
+      "en": [
+        "Hup! Every runner needs a headband! This one's spare. Take it!"
+      ],
+      "text": [
+        "Hop! Orice alergător are nevoie de o bentiță! Asta e de rezervă. Ia-o!"
+      ]
+    },
+    {
+      "en": [
+        "Hup! Hup! Now run with me!"
+      ],
+      "text": [
+        "Hop! Hop! Acum aleargă cu mine!"
+      ]
+    }
+  ],
+  "WardrobeGiftPatchedShorts": [
+    {
+      "en": [
+        "My mum patched these shorts so much they don't fit anybody. Maybe you!"
+      ],
+      "text": [
+        "Mama a petecit pantalonii ăștia scurți atât de mult încât nu se mai potrivesc nimănui. Poate ție!"
+      ]
+    },
+    {
+      "en": [
+        "If they tear, just patch them again. That's what we do."
+      ],
+      "text": [
+        "Dacă se rup, petecește-i din nou. Așa facem noi."
+      ]
+    }
+  ],
+  "WardrobeGiftVoyageShirt": [
+    {
+      "en": [
+        "I wore this shirt all the way across the sea. It ought to go on another journey."
+      ],
+      "text": [
+        "Am purtat cămașa asta tot drumul peste mare. Ar trebui să mai plece într-o călătorie."
+      ]
+    },
+    {
+      "en": [
+        "It's seen more of the world than most of us."
+      ],
+      "text": [
+        "A văzut mai mult din lume decât cei mai mulți dintre noi."
+      ]
+    }
+  ],
+  "WardrobeGiftLoomSkirt": [
+    {
+      "en": [
+        "I wove this skirt for a girl who left with the Survey Corps. It ought to be worn. Would you?"
+      ],
+      "text": [
+        "Am țesut fusta asta pentru o fată care a plecat cu Corpul de Cercetare. Ar trebui purtată. O iei tu?"
+      ]
+    },
+    {
+      "en": [
+        "Mind the hem in the long grass."
+      ],
+      "text": [
+        "Ai grijă la tiv prin iarba înaltă."
+      ]
+    }
+  ],
+  "WardrobeGiftWoadShirt": [
+    {
+      "en": [
+        "My first shirt dyed with woad! It came out even. Well, mostly. You have it."
+      ],
+      "text": [
+        "Prima mea cămașă vopsită cu drob! A ieșit uniformă. Ei bine, aproape. Ia-o tu."
+      ]
+    },
+    {
+      "en": [
+        "Wash it in cold water, or the blue runs off into the river."
+      ],
+      "text": [
+        "Spal-o în apă rece, altfel albastrul se duce în râu."
+      ]
+    }
+  ],
+  "WardrobeGiftCobblerSandals": [
+    {
+      "en": [
+        "You walk far, I can see it in your step. Here, I made these sandals for walkers like you."
+      ],
+      "text": [
+        "Mergi departe, se vede după pasul tău. Poftim, am făcut sandalele astea pentru drumeți ca tine."
+      ]
+    },
+    {
+      "en": [
+        "Come back when the soles wear through and I'll mend them."
+      ],
+      "text": [
+        "Întoarce-te când se tocesc tălpile și ți le repar."
+      ]
+    }
   ]
 }

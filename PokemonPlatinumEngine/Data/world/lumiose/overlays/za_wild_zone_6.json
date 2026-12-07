@@ -1,0 +1,19 @@
+{
+  // Wild Zone 6 (plan 23 · Z22, second part; docs/mechanics/rulings.md, "The Wild Zones"): fenced ground of the Jaune District, opened once Wild Zone 5 has been walked into. Drawn into the era's city
+  // (tools/MapDraw/lumiose), its tables ours. Its wild Pokémon stand in sight on any open ground (wildVisible), a ball may be thrown at one
+  // from the field (fieldCatch), and its alphas walk from the start. Its gate's keeper stands in the way until the zone's flag is set; a post of ours either side of the gate
+  "area": "za_wild_zone_6",
+  "bgmTrack": "lumiose/city",
+  "trees": "Round",
+  "architecture": "LumioseRebuilt",
+  "wildVisible": true,
+  "fieldCatch": true,
+  "alphas": { "land": [["Abra", 31, 32], ["Gastly", 31, 32]], "fromStart": true },
+  "props": [
+    {"type": "ZonePost", "x": 132, "y": 88},
+    {"type": "ZonePost", "x": 134, "y": 88}
+  ],
+  "npcs": [
+    {"id": "keeper", "name": "Zone Keeper", "npcType": "Policeman", "x": 133, "y": 88, "facing": "Up", "script": "Keeper", "hiddenBy": "FLAG_ZA_WILD_ZONE_6_OPEN"}
+  ]
+}

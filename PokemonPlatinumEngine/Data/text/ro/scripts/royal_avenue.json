@@ -132,5 +132,23 @@
         "Royal Avenue are de toate! Magazine, un dom și undeva o tarabă cu malasada. Trebuie doar s-o găsesc."
       ]
     }
+  ],
+  "WardrobeGiftRingsideTee": [
+    {
+      "en": [
+        "I won this tee for cheering loudest at the Battle Royal! I've won three. Take one!"
+      ],
+      "text": [
+        "Am câștigat tricoul ăsta pentru că am strigat cel mai tare la Battle Royal! Am câștigat trei. Ia unul!"
+      ]
+    },
+    {
+      "en": [
+        "Cheer for me next time I'm in the stands."
+      ],
+      "text": [
+        "Strigă pentru mine data viitoare când stau în tribune."
+      ]
+    }
   ]
 }

@@ -141,6 +141,16 @@
           "Apasă butonul de alergare de pe patine și vei zbura pe alee. Doar nu încerca pe iarbă!"
         ]
       }
+    },
+    "kalos_route_5.skater_sneakers": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

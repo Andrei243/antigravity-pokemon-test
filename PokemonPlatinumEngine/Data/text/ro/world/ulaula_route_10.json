@@ -133,6 +133,16 @@
           "Antrenor As Kai: Poți. Mult noroc acolo sus."
         ]
       }
+    },
+    "ulaula_route_10.stargazer_backpack": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

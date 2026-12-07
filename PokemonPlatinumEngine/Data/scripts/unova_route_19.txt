@@ -72,3 +72,9 @@ script Bianca
   speaker "Bianca"
   say "Weaken it first, then throw the ball! You can do it!"
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindSproutCap
+  setflag FLAG_WD_FOUND_SPROUT_CAP
+  wardrobe find "sprout_cap"
+  end

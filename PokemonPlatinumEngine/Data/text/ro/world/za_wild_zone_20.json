@@ -1,0 +1,15 @@
+{
+  "people": {
+    "keeper": {
+      "name": {
+        "en": [
+          "Zone Keeper"
+        ],
+        "text": [
+          "Paznic de Zonă"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

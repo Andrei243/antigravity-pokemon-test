@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "cobalt_base_camp.salt_kerchief", "name": "Parcel", "npcType": "ItemBall", "x": 47, "y": 83, "facing": "Down", "script": "WardrobeFindSaltKerchief", "hiddenBy": "FLAG_WD_FOUND_SALT_KERCHIEF" }
+  ],
   // The Coastlands Camp (plan 23 · Z20): the Galaxy Team's third base camp, in the south of the Cobalt Coastlands, fenced
   // round as the other camps are, where the front gate's guards and the other camps' wardens put the player down and its
   // own warden takes them back to the village or on to another camp (cobalt_base_camp.txt). The keeper rests the team by

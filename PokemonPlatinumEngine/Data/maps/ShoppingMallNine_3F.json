@@ -1,0 +1,197 @@
+{
+  "name": "ShoppingMallNine_3F",
+  "displayName": "Shopping Mall Nine",
+  "bgmTrack": "unova/shopping_mall",
+  "interior": "PokeMart",
+  "trees": "Round",
+  "width": 18,
+  "height": 12,
+  "ground": [
+    "##################",
+    "##################",
+    "##################",
+    "#________________#",
+    "#________________#",
+    "#________________#",
+    "#________________#",
+    "#________________#",
+    "#________________#",
+    "#________________#",
+    "#________________#",
+    "##################"
+  ],
+  "solid": [
+    "##################",
+    "##################",
+    "##################",
+    "########......####",
+    "#................#",
+    "#................#",
+    "#...##.....##....#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "##....###.......##",
+    "##################"
+  ],
+  "props": [
+    {
+      "type": "Wardrobe",
+      "x": 1,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 2,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 3,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 4,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 5,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Wardrobe",
+      "x": 6,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 7,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "SideStairsDown",
+      "x": 14,
+      "y": 3,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 16,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Table",
+      "x": 4,
+      "y": 6,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Table",
+      "x": 11,
+      "y": 6,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "StoreShelf",
+      "x": 6,
+      "y": 10,
+      "width": 3,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 16,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 13,
+      "sourceY": 3,
+      "targetMap": "ShoppingMallNine_1F",
+      "targetX": 25,
+      "targetY": 4,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [
+    {
+      "x": 9,
+      "y": 2,
+      "text": "3F: Unova Style. Castelia's streets, Nimbasa's lights and Humilau's sea, to wear."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "clerk",
+      "name": "Clerk",
+      "npcType": "Clerk",
+      "x": 3,
+      "y": 4,
+      "facing": "Down",
+      "script": "Clerk"
+    },
+    {
+      "id": "dyer",
+      "name": "Dyer",
+      "npcType": "Lady",
+      "x": 15,
+      "y": 5,
+      "facing": "Left",
+      "script": "Dyer"
+    },
+    {
+      "id": "shopper",
+      "name": "Shopper",
+      "npcType": "Lass",
+      "x": 9,
+      "y": 8,
+      "facing": "Up",
+      "dialog": [
+        "The school kid downstairs said the third floor was for things he can't afford. He's right, but I'm looking anyway!"
+      ]
+    },
+    {
+      "id": "shopper_2",
+      "name": "Shopper",
+      "npcType": "Youngster",
+      "x": 14,
+      "y": 8,
+      "facing": "Left",
+      "dialog": [
+        "A jacket that looks like the Skyarrow Bridge! I'd wear it to the Pokémon World Tournament."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

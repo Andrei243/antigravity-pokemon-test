@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "hano_beach.beach_slides", "name": "Parcel", "npcType": "ItemBall", "x": 266, "y": 265, "facing": "Down", "script": "WardrobeFindBeachSlides", "hiddenBy": "FLAG_WD_FOUND_BEACH_SLIDES" }
+  ],
   // Hano Beach and the Hano Grand Resort, Akala Island (plan 23 · Z6): drawn by hand, our words. The resort's lobby
   // north of a long beach, south of Royal Avenue. Lillie, Hau and Wicke wait before the resort once Olivia's grand
   // trial is passed (FLAG_ALOLA_OLIVIA_DONE), and the scene at the beach's north end is hano_beach.txt's

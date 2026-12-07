@@ -21,7 +21,7 @@
     { "type": "Bench", "x": 256, "y": 491, "width": 2, "depth": 1 }
   ],
   "people": {
-    "gardener": {
+    "gardener": { "script": "WardrobeGiftGardenersHat",
       "name": "Gardener",
       "npcType": "Lady",
       "dialog": [ "Every bed in this garden has a keeper. Mine is the one with the blue ones, and no, you may not pick any." ]

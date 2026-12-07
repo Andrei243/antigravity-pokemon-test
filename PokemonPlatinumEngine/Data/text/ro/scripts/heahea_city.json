@@ -58,5 +58,23 @@
         "Feribotul s-a desprins de debarcaderul din Heahea..."
       ]
     }
+  ],
+  "WardrobeGiftBureauVisor": [
+    {
+      "en": [
+        "The tourist bureau hands these visors out. I took two. Here's the other one!"
+      ],
+      "text": [
+        "Biroul de turism împarte cozoroacele astea. Am luat două. Poftim-l pe celălalt!"
+      ]
+    },
+    {
+      "en": [
+        "The sun on Akala is strong. Keep it on all day."
+      ],
+      "text": [
+        "Soarele din Akala e puternic. Ține-l pe cap toată ziua."
+      ]
+    }
   ]
 }

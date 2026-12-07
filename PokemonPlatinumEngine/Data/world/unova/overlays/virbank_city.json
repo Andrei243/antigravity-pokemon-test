@@ -32,7 +32,7 @@
       "name": "Artist",
       "dialog": [ "The PCs at the Pokémon Center can keep a team ready for you to switch to. Handy, if you like to plan ahead!" ]
     },
-    "5": {
+    "5": { "script": "WardrobeGiftBackstageTee",
       "name": "Man",
       "npcType": "guitarist",
       "dialog": [ "My Watchog has been with me since the day I was born. Its sharp eyes have got us out of trouble more than once!" ]

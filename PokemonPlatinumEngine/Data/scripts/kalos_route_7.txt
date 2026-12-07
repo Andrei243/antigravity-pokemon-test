@@ -30,3 +30,9 @@ label Flute
 label Done
   endscene
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindRiversideTee
+  setflag FLAG_WD_FOUND_RIVERSIDE_TEE
+  wardrobe find "riverside_tee"
+  end

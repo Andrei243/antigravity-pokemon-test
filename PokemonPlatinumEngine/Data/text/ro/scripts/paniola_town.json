@@ -66,5 +66,23 @@
         "Hei, {player}! Aici!"
       ]
     }
+  ],
+  "WardrobeGiftPaniolaHat": [
+    {
+      "en": [
+        "Every cowhand needs a hat! I've an old one that's too big for me. Yee-haw!"
+      ],
+      "text": [
+        "Orice văcar are nevoie de o pălărie! Am una veche, prea mare pentru mine. Iuhuu!"
+      ]
+    },
+    {
+      "en": [
+        "Hold onto it when the Tauros run. It flies off easy."
+      ],
+      "text": [
+        "Ține-o bine când aleargă Tauros-ii. Zboară ușor."
+      ]
+    }
   ]
 }

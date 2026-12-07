@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "coronet_plaza.pilgrim_shirt", "name": "Parcel", "npcType": "ItemBall", "x": 19, "y": 7, "facing": "Down", "script": "WardrobeFindPilgrimShirt", "hiddenBy": "FLAG_WD_FOUND_PILGRIM_SHIRT" }
+  ],
   // The Sacred Plaza (plan 23 · Z20, second part): a paved ring in the north-west of the Coronet Highlands where the Noble
   // Electrode, gone into a frenzy, rolls, and its warden turns away whoever the Survey Corps hasn't sent. The Highlands
   // Camp's scout tells of it on the camp's first arrival (FLAG_HISUI_CAMP_CORONET), after which the warden lets the player

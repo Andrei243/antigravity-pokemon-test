@@ -91,6 +91,16 @@
           "Valurile din afara orașului sunt blânde dimineața. Perfecte ca să privești Wingull cum se scufundă."
         ]
       }
+    },
+    "alola_route_1.gull_cap": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

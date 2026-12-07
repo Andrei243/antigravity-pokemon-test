@@ -4,7 +4,7 @@
       "Celadon Dept. Store"
     ],
     "text": [
-      "Magazinul Universal Celadon"
+      "Mag. Univ. Celadon"
     ]
   },
   "people": {
@@ -14,7 +14,7 @@
           "Clerk"
         ],
         "text": [
-          "Vânzătoarea"
+          "Vânzător"
         ]
       }
     },
@@ -24,7 +24,7 @@
           "Dyer"
         ],
         "text": [
-          "Vopsitorul"
+          "Vopsitor"
         ]
       }
     },
@@ -34,7 +34,7 @@
           "Shopper"
         ],
         "text": [
-          "Clienta"
+          "Cumpărător"
         ]
       },
       "dialog": {
@@ -42,7 +42,7 @@
           "My mother wore a visor just like these. Now they are back in fashion!"
         ],
         "text": [
-          "Mama purta un cozoroc exact ca ăștia. Acum au revenit la modă!"
+          "Mama mea purta un cozoroc la fel ca ăsta. Acum sunt iar la modă!"
         ]
       }
     },
@@ -52,7 +52,7 @@
           "Shopper"
         ],
         "text": [
-          "Clientul"
+          "Cumpărător"
         ]
       },
       "dialog": {
@@ -60,7 +60,7 @@
           "A wide hat and a good day in the sun. What more could anyone ask?"
         ],
         "text": [
-          "O pălărie cu boruri largi și o zi bună la soare. Ce-ți mai trebuie?"
+          "O pălărie largă și o zi bună la soare. Ce mai poate cere cineva?"
         ]
       }
     }
@@ -71,7 +71,7 @@
         "6F: Kanto Classics"
       ],
       "text": [
-        "Et. 6: Clasice din Kanto"
+        "Et. 6: Clasicii din Kanto"
       ]
     }
   }

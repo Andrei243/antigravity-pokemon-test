@@ -1,0 +1,13 @@
+# ambrette_town (plan 47 · WD7b): the clothes given or found here
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftAquariumTee
+  if flag FLAG_WD_GIFT_AQUARIUM_TEE goto OwnAquariumTee
+  say "My nephew left this tee behind after his visit to the aquarium. Would you like it?"
+  wardrobe give "aquarium_tee"
+  setflag FLAG_WD_GIFT_AQUARIUM_TEE
+  say "He'll never notice. He has one in every colour."
+  end
+label OwnAquariumTee
+  sayown
+  end

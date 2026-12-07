@@ -13963,6 +13963,12 @@ Everything here is ours, as Z21's is: no line, map, table or number of Legends: 
 - **The stone is given once.** The script gives it after the battle and hides the rogue by `FLAG_ZA_ROGUE_ABSOL_CALMED`; losing the battle ends the script as any battle does, and the Absol is there to be met again.
 - **Owed**: Z19's `NobleFight` field phase before a rogue's battle is not built here (the Absol is battled when spoken to); the other Rogue Megas are Z24's; `profile`'s line in the busiest zone (Wild Zone 1, with its Pokémon about) is owed to a quiet machine, since this session timed nothing.
 
+### The second part (2026-12-06, wave 124)
+
+- **All twenty zones are built.** The sixteen new ones are pockets of the city's lawns, gardens and small squares fenced off where no door, person or through road would be cut, so most are smaller than the first four: from 18 to 96 tiles of grass. Each opens as the one before is first walked into, zone 4 opening 5 and so on to 20, which opens nothing. Their tables are ours (four species of the city's own Pokédex each, levels from 22 to 70, three a zone), as the first four's are.
+- **A rogue is first fought in the field**, as a Noble of Hisui is (Z19's `NobleFight`): balms thrown with the Let's Go key, its charges dodged, its stun battled at the rogue's own level (22 for the Absol), the fight put down if the player leaves its zone. Only once it is calmed there does it Mega Evolve for the rogue battle, which still settles it and still gives the stone. Driven back, it is met again from the start. Legends: Z-A's own rogue fights are real-time battles of moves; the balms are our stand-in, Hisui's being the one field fight the game has.
+- **A Mega's name in its HP box** is its species' (Absol, not Mega Absol), for a rogue as for every Mega; the line as it Mega Evolves names the Mega.
+
 ## The bug hunt's fixes (2026-12-05)
 
 What the fixes to `docs/bug-hunt-2026-12-05.md`'s findings decided, where a fix had to choose. Each is the original's
@@ -14119,6 +14125,15 @@ user's answers of 2026-12-01.
   Ruxandra's one question. She gives only her first name and her three lines of the night's three brothers.
 - **The objectives** count Carpathia's badges, since the leaders are taken in any order: a first badge, the market, a
   second, the stone faces, a third. The observatory's scene stores the first in place of `carpathiaFree`; a save that
-  already stored `carpathiaFree` keeps that line until its stored objective is overtaken (it never is: the plateau's
-  objectives' ids are lower), which is owed a step of its own.
+  already stored `carpathiaFree` (1099) is set at the first badge (1010) as it loads (story version 31, CP20's
+  second sitting, `StoryMigration.CarpathiasGymsAhead`), and the objectives derived from its badges take it on.
+- **The plateau's land** (CP20's second sitting). The mountains are no longer one level brush with straight walls: peaks,
+  a crest, spurs and gullies laid on the 94 m mass, and the valley's and the basin's floors given irregular outlines with
+  long falloffs, so their walls are wooded and grassed slopes (painted `GrassDeep` from just over the floor to 88 m, rock
+  above and where the slope is bare) that are still too steep to climb, and no wall runs straight to throw a straight
+  shadow over the floor. The ramp climbs a gully of its own east of the terrace. The terrace's cliff is limestone laid in
+  staggered blocks with buttresses and fallen boulders, and the stone faces are carved heads (plinth, neck, head, cap,
+  brow, nose, cheeks, chin), seven of them, the great one at the edge looking down on the village. Chipeana's square is
+  flagged in its middle with a wayside cross and shade trees. Route 9's long grass is painted either side of its road,
+  which had been painted over.
 - **The endless noon** (II-1, four badges) is not built: a fourth gym is not there to win.

@@ -37,7 +37,7 @@
     "shauna": { "name": "Shauna", "npcType": "shauna", "script": "Shauna", "still": true, "hiddenBy": "FLAG_KALOS_HIDE_SHAUNA_SANTALUNE" },
     "tierno": { "name": "Tierno", "npcType": "tierno", "script": "Tierno", "still": true, "hiddenBy": "FLAG_KALOS_HIDE_FRIENDS_SANTALUNE" },
     "trevor": { "name": "Trevor", "npcType": "trevor", "script": "Trevor", "still": true, "hiddenBy": "FLAG_KALOS_HIDE_FRIENDS_SANTALUNE" },
-    "painter": {
+    "painter": { "script": "WardrobeGiftEaselBeret",
       "name": "Painter",
       "npcType": "Lady",
       "still": true,

@@ -19,11 +19,11 @@
         "NEVER MIND"
       ],
       "text": [
-        "La ce etaj te duc?",
-        "TERASA",
-        "ETAJUL 5",
-        "ETAJUL 4",
-        "ETAJUL 3",
+        "La ce etaj să vă duc?",
+        "ACOPERIȘ",
+        "Et. 5",
+        "Et. 4",
+        "Et. 3",
         "ETAJELE DE JOS",
         "LASĂ"
       ]
@@ -38,9 +38,9 @@
       ],
       "text": [
         "Etajul doi, parterul sau subsolul?",
-        "ETAJUL 2",
-        "PARTER",
-        "SUBSOL",
+        "Et. 2",
+        "Parter",
+        "Subsol",
         "LASĂ"
       ]
     },
@@ -65,7 +65,7 @@
         "Rooftop: the Rooftop Plaza, for a breath of air between purchases."
       ],
       "text": [
-        "Terasa: pentru o gură de aer între cumpărături."
+        "Acoperișul: Platoul de pe acoperiș, pentru o gură de aer între cumpărături."
       ]
     },
     {
@@ -73,7 +73,7 @@
         "Fifth floor: Sinnoh Wear, clothes from every corner of the region."
       ],
       "text": [
-        "Etajul cinci: Haine din Sinnoh, din fiecare colț al regiunii."
+        "Etajul cinci: Sinnoh Wear, haine din fiecare colț al regiunii."
       ]
     },
     {
@@ -129,7 +129,7 @@
         "I look forward to serving you again."
       ],
       "text": [
-        "Aștept să te servesc din nou."
+        "Aștept cu nerăbdare să vă servesc din nou."
       ]
     }
   ]

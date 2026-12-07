@@ -33,3 +33,15 @@ label Sail
   warp "AetherParadise" 48 90 up
   fade in
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftBureauVisor
+  if flag FLAG_WD_GIFT_BUREAU_VISOR goto OwnBureauVisor
+  say "The tourist bureau hands these visors out. I took two. Here's the other one!"
+  wardrobe give "bureau_visor"
+  setflag FLAG_WD_GIFT_BUREAU_VISOR
+  say "The sun on Akala is strong. Keep it on all day."
+  end
+label OwnBureauVisor
+  sayown
+  end

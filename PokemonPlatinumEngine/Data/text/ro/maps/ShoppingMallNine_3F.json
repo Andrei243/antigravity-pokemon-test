@@ -1,0 +1,78 @@
+{
+  "displayName": {
+    "en": [
+      "Shopping Mall Nine"
+    ],
+    "text": [
+      "Shopping Mall Nine"
+    ]
+  },
+  "people": {
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzător"
+        ]
+      }
+    },
+    "dyer": {
+      "name": {
+        "en": [
+          "Dyer"
+        ],
+        "text": [
+          "Vopsitor"
+        ]
+      }
+    },
+    "shopper": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Cumpărător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The school kid downstairs said the third floor was for things he can't afford. He's right, but I'm looking anyway!"
+        ],
+        "text": [
+          "Școlarul de la parter a zis că etajul trei e pentru lucruri pe care nu și le permite. Are dreptate, dar mă uit oricum!"
+        ]
+      }
+    },
+    "shopper_2": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Cumpărător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A jacket that looks like the Skyarrow Bridge! I'd wear it to the Pokémon World Tournament."
+        ],
+        "text": [
+          "O jachetă care seamănă cu Podul Skyarrow! Aș purta-o la Turneul Mondial Pokémon."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "9,2": {
+      "en": [
+        "3F: Unova Style. Castelia's streets, Nimbasa's lights and Humilau's sea, to wear."
+      ],
+      "text": [
+        "Et. 3: Unova Style. Străzile din Castelia, luminile din Nimbasa și marea din Humilau, de purtat."
+      ]
+    }
+  }
+}

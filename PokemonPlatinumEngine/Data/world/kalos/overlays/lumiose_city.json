@@ -120,7 +120,7 @@
       "still": true,
       "dialog": [ "Vert Plaza in the morning light... Every painter in Kalos comes to Lumiose at least once." ]
     },
-    "tourist": {
+    "tourist": { "script": "WardrobeGiftSouvenirCap",
       "name": "Tourist",
       "npcType": "Lady",
       "dialog": [ "I came all this way to see the tower, and now I can't stop looking at the shop windows instead!" ]

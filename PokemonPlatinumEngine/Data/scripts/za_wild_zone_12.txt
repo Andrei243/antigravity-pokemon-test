@@ -1,0 +1,17 @@
+# Wild Zone 12, fenced ground of the Rouge District (plan 23 · Z22, second part; docs/mechanics/rulings.md, "The Wild
+# Zones"). Our own words. It opens once Wild Zone 11 has been walked into (FLAG_ZA_WILD_ZONE_12_OPEN); walking into it
+# opens Wild Zone 13.
+
+
+# Into the zone: the next one opens
+script OnEnter
+  if flag FLAG_ZA_WILD_ZONE_13_OPEN end
+  setflag FLAG_ZA_WILD_ZONE_13_OPEN
+  text "A notice crackled over the city's speakers: Wild Zone 13, in the Bleu District, is open!"
+  end
+
+# The keeper in the gate, until the zone opens
+script Keeper
+  speaker "Zone Keeper"
+  say "Wild Zone 12 opens after Zone 11. One fence at a time, please."
+  end

@@ -4,7 +4,7 @@
       "Goldenrod Dept. Store"
     ],
     "text": [
-      "Magazinul Universal Goldenrod"
+      "Mag. Univ. Goldenrod"
     ]
   },
   "people": {
@@ -14,7 +14,7 @@
           "Clerk"
         ],
         "text": [
-          "Vânzătoarea"
+          "Vânzător"
         ]
       }
     },
@@ -24,7 +24,7 @@
           "Dyer"
         ],
         "text": [
-          "Vopsitorul"
+          "Vopsitor"
         ]
       }
     },
@@ -34,7 +34,7 @@
           "Shopper"
         ],
         "text": [
-          "Clientul"
+          "Cumpărător"
         ]
       },
       "dialog": {
@@ -42,7 +42,7 @@
           "Everyone at the Radio Tower has a fedora. I want one too."
         ],
         "text": [
-          "Toată lumea de la Turnul Radio are o pălărie fedora. Vreau și eu una."
+          "Toți de la Turnul Radio au câte o pălărie fedora. Vreau și eu una."
         ]
       }
     },
@@ -52,7 +52,7 @@
           "Shopper"
         ],
         "text": [
-          "Clienta"
+          "Cumpărător"
         ]
       },
       "dialog": {
@@ -60,7 +60,7 @@
           "Ecruteak taught me that old styles never really leave us."
         ],
         "text": [
-          "Ecruteak m-a învățat că stilurile vechi nu ne părăsesc niciodată de tot."
+          "Ecruteak m-a învățat că stilurile vechi nu ne părăsesc niciodată."
         ]
       }
     }
@@ -71,7 +71,7 @@
         "7F: Johto Wear"
       ],
       "text": [
-        "Et. 7: Haine din Johto"
+        "Et. 7: Johto Wear"
       ]
     }
   }

@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "kalos_route_18.terminus_backpack", "name": "Parcel", "npcType": "ItemBall", "x": 634, "y": 284, "facing": "Down", "script": "WardrobeFindTerminusBackpack", "hiddenBy": "FLAG_WD_FOUND_TERMINUS_BACKPACK" }
+  ],
   // Route 18, the narrow valley (plan 23 · Z4): drawn by hand, our words. South from Anistar City down a dry valley
   // between cliffs to Couriway Town. A worker keeps it shut until Team Flare is stopped (VAR_KALOS_ROUTE_18,
   // kalos_route_18.txt). It plays Route 2's song until plan 31 writes it its own

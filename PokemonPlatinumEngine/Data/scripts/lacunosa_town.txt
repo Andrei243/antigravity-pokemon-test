@@ -147,3 +147,9 @@ script TheOldTale
 label NotNow
   say "Oh, fine, fine. Come back when you have time."
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindCurfewShirt
+  setflag FLAG_WD_FOUND_CURFEW_SHIRT
+  wardrobe find "curfew_shirt"
+  end

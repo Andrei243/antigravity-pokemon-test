@@ -56,3 +56,9 @@ script DrivenBack
   speaker "Warden Corvin"
   say "You took a nasty jolt! Rest a while, and come back to me when you want to try again."
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindPilgrimShirt
+  setflag FLAG_WD_FOUND_PILGRIM_SHIRT
+  wardrobe find "pilgrim_shirt"
+  end

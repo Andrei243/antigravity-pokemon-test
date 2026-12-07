@@ -189,3 +189,15 @@ script GrandTrial
   objective alolaSail
   endscene
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftFestivalHeadband
+  if flag FLAG_WD_GIFT_FESTIVAL_HEADBAND goto OwnFestivalHeadband
+  say "Festival headbands! This one's the last of the batch. For you, nothing at all."
+  wardrobe give "festival_headband"
+  setflag FLAG_WD_GIFT_FESTIVAL_HEADBAND
+  say "Wear it to the festival and dance with everyone."
+  end
+label OwnFestivalHeadband
+  sayown
+  end

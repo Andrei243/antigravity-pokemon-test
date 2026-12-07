@@ -373,3 +373,15 @@ script CherenOutside
 script PhotoSpot
   photo spot "unova_aspertia_steps"
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftLookoutBeret
+  if flag FLAG_WD_GIFT_LOOKOUT_BERET goto OwnLookoutBeret
+  say "I paint up here in this beret every morning. I have a spare, if you'd like it."
+  wardrobe give "lookout_beret"
+  setflag FLAG_WD_GIFT_LOOKOUT_BERET
+  say "Wear it up at the lookout. Everything looks better from under a beret."
+  end
+label OwnLookoutBeret
+  sayown
+  end

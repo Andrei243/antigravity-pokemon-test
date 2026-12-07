@@ -1,0 +1,7 @@
+# kalos_route_10 (plan 47 · WD7b): the clothes given or found here
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindMenhirTrousers
+  setflag FLAG_WD_FOUND_MENHIR_TROUSERS
+  wardrobe find "menhir_trousers"
+  end

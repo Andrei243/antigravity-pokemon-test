@@ -1004,5 +1004,23 @@
         "Un Antrenor care știe de ce se luptă crește mai repede. Gândește-te ce vrei de la călătoria ta."
       ]
     }
+  ],
+  "WardrobeGiftLookoutBeret": [
+    {
+      "en": [
+        "I paint up here in this beret every morning. I have a spare, if you'd like it."
+      ],
+      "text": [
+        "Pictez aici sus în bereta asta în fiecare dimineață. Am una de rezervă, dacă o vrei."
+      ]
+    },
+    {
+      "en": [
+        "Wear it up at the lookout. Everything looks better from under a beret."
+      ],
+      "text": [
+        "Poart-o la belvedere. Totul arată mai bine de sub o beretă."
+      ]
+    }
   ]
 }

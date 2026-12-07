@@ -1,0 +1,7 @@
+# kalos_route_4 (plan 47 · WD7b): the clothes given or found here
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindFlowerbedBow
+  setflag FLAG_WD_FOUND_FLOWERBED_BOW
+  wardrobe find "flowerbed_bow"
+  end

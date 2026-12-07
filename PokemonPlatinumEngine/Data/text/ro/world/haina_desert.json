@@ -81,6 +81,16 @@
           "Hapu"
         ]
       }
+    },
+    "haina_desert.haina_backpack": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

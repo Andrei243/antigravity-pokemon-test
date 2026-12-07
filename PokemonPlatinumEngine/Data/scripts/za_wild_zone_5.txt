@@ -1,0 +1,17 @@
+# Wild Zone 5, fenced ground of the Bleu District (plan 23 · Z22, second part; docs/mechanics/rulings.md, "The Wild
+# Zones"). Our own words. It opens once Wild Zone 4 has been walked into (FLAG_ZA_WILD_ZONE_5_OPEN); walking into it
+# opens Wild Zone 6.
+
+
+# Into the zone: the next one opens
+script OnEnter
+  if flag FLAG_ZA_WILD_ZONE_6_OPEN end
+  setflag FLAG_ZA_WILD_ZONE_6_OPEN
+  text "A notice crackled over the city's speakers: Wild Zone 6, in the Jaune District, is open!"
+  end
+
+# The keeper in the gate, until the zone opens
+script Keeper
+  speaker "Zone Keeper"
+  say "Wild Zone 5 opens after Zone 4. The city is still counting the Pokémon inside."
+  end

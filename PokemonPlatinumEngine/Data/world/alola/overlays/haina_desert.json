@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "haina_desert.haina_backpack", "name": "Parcel", "npcType": "ItemBall", "x": 341, "y": 238, "facing": "Down", "script": "WardrobeFindHainaBackpack", "hiddenBy": "FLAG_WD_FOUND_HAINA_BACKPACK" }
+  ],
   // Haina Desert, Ula'ula Island (plan 23, the wave after the loose ends): drawn by hand, our words. A desert of sand and
   // walls of rock east of Route 13, under a sandstorm that never stops, with the Ruins of Abundance, Tapu Bulu's shrine,
   // at its head. Hapu waits before the ruins once Nanu's grand trial is passed, until the player has heard her out

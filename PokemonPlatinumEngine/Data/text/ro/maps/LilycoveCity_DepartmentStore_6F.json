@@ -4,7 +4,7 @@
       "Lilycove Dept. Store"
     ],
     "text": [
-      "Magazinul Universal Lilycove"
+      "Mag. Univ. Lilycove"
     ]
   },
   "people": {
@@ -14,7 +14,7 @@
           "Clerk"
         ],
         "text": [
-          "Vânzătoarea"
+          "Vânzător"
         ]
       }
     },
@@ -24,7 +24,7 @@
           "Dyer"
         ],
         "text": [
-          "Vopsitorul"
+          "Vopsitor"
         ]
       }
     },
@@ -34,7 +34,7 @@
           "Shopper"
         ],
         "text": [
-          "Clientul"
+          "Cumpărător"
         ]
       },
       "dialog": {
@@ -42,7 +42,7 @@
           "I buy a new bandana every time I come back from the sea."
         ],
         "text": [
-          "Îmi cumpăr o bandană nouă de fiecare dată când mă întorc de pe mare."
+          "Cumpăr o bandană nouă de fiecare dată când mă întorc de pe mare."
         ]
       }
     },
@@ -52,7 +52,7 @@
           "Shopper"
         ],
         "text": [
-          "Clientul"
+          "Cumpărător"
         ]
       },
       "dialog": {
@@ -71,7 +71,7 @@
         "6F: Hoenn Wear"
       ],
       "text": [
-        "Et. 6: Haine din Hoenn"
+        "Et. 6: Hoenn Wear"
       ]
     }
   }

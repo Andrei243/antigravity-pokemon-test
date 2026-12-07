@@ -1,31 +1,101 @@
 {
   // The plateau's towns (plan 46 · CP20) east of Ochișoara, over the region's base height where no grid reaches: the
-  // mountains east of terrain/north.json's control points carried on at their 94 m, Route 9's valley cut through them
-  // from Ochișoara's basin (32 m) east to Chipeana's, the village's basin at 34 m under the mountains' walls, and south
-  // of it Platoul Chipurilor, the terrace of the stone faces at 64 m, whose north edge stands sheer over the village
-  // (carve/chipeana.json makes it a wall of rock to glide off) and whose way up is the ramp of roads.json. Every wall
-  // is too steep to climb (over 40°, plan 32's decision 14), so the province is reached by Route 9 alone. Our own land
+  // mountains east of terrain/north.json's control points carried on at their 94 m and raised into peaks, spurs and a
+  // crest, Route 9's valley cut through them from Ochișoara's basin (32 m) east to Chipeana's, the village's basin at
+  // 34 m under the mountains' wooded slopes, and south of it Platoul Chipurilor, the terrace of the stone faces at 64 m,
+  // whose north edge stands as a limestone cliff over the village (carve/chipeana.json lays its rock, to glide off) and
+  // whose way up is the ramp of roads.json up a gully east of it. Every wall is too steep to climb (over 40°, plan 32's
+  // decision 14), so the province is reached by Route 9 alone; the walls are long, irregular slopes (CP20's second
+  // sitting), never a straight edge, since a straight wall throws a straight shadow across the floor. Our own land
   "brushes": [
     // The mountains carried on east of the control grid at its east edge's 94 m; their south and east feet fall to the
     // plain the later sessions build (CP24's R11, CP21's high pass), too steep to climb for now
     { "kind": "plateau", "name": "the mountains east of the grid", "polygon": [[-12, -268], [448, -268], [448, 250], [-12, 250]], "height": 94, "falloff": 8 },
-    // Route 9's valley, a floor a metre over Ochișoara's basin, from the basin east through the mountains to Chipeana
-    { "kind": "plateau", "name": "Route 9's valley", "polygon": [[-228, -170], [72, -170], [72, -132], [-228, -132]], "height": 33, "falloff": 14 },
-    // Chipeana's basin under the mountains' walls
-    { "kind": "plateau", "name": "Chipeana's basin", "polygon": [[60, -160], [360, -160], [360, 96], [60, 96]], "height": 34, "falloff": 16 },
+    // The crest north of the valley and the village, layered peaks along it
+    { "kind": "ridge", "name": "the crest north of Chipeana", "points": [[-130, -218], [-30, -226], [80, -236], [190, -230], [300, -238], [410, -218]], "width": 80, "rise": 14 },
+    { "kind": "dome", "name": "Vârful Ciobanului, over the valley", "at": [-80, -240], "radius": 55, "rise": 26 },
+    { "kind": "dome", "name": "a peak over the valley's east end", "at": [60, -252], "radius": 60, "rise": 34 },
+    { "kind": "dome", "name": "Vârful Chipeanei, over the village", "at": [205, -250], "radius": 70, "rise": 46 },
+    { "kind": "dome", "name": "a peak north-east of the village", "at": [340, -236], "radius": 60, "rise": 30 },
+    { "kind": "dome", "name": "the mountains east of the village", "at": [436, -140], "radius": 60, "rise": 32 },
+    { "kind": "dome", "name": "the mountains east of the meadow", "at": [440, 0], "radius": 55, "rise": 26 },
+    { "kind": "dome", "name": "the mountains south-east of the terrace", "at": [424, 190], "radius": 55, "rise": 30 },
+    { "kind": "dome", "name": "the mountains west of the village", "at": [6, 16], "radius": 50, "rise": 24 },
+    { "kind": "dome", "name": "the mountains south of the valley", "at": [-4, -74], "radius": 42, "rise": 20 },
+    { "kind": "dome", "name": "the mountains west of the terrace", "at": [84, 178], "radius": 55, "rise": 34 },
+    // Spurs running down toward the floors, so a wall comes and goes rather than running straight
+    { "kind": "ridge", "name": "a spur down to the valley", "points": [[-90, -214], [-96, -192]], "width": 34, "rise": 12 },
+    { "kind": "ridge", "name": "a spur down to the village, north", "points": [[160, -214], [168, -190]], "width": 36, "rise": 12 },
+    { "kind": "ridge", "name": "a spur down to the village, east", "points": [[420, -60], [396, -60]], "width": 34, "rise": 10 },
+    { "kind": "ridge", "name": "a spur down to the village, west", "points": [[0, -30], [30, -24]], "width": 30, "rise": 10 },
+    // Gullies down the slopes, where the snow water runs in spring
+    { "kind": "channel", "name": "a gully over the valley", "points": [[-30, -214], [-36, -186]], "width": 22, "depth": 16 },
+    { "kind": "channel", "name": "a gully over the valley's east end", "points": [[30, -112], [24, -126]], "width": 20, "depth": 14 },
+    { "kind": "channel", "name": "a gully north of the village", "points": [[110, -214], [104, -184]], "width": 22, "depth": 16 },
+    { "kind": "channel", "name": "a gully north of the gym", "points": [[262, -220], [254, -186]], "width": 24, "depth": 18 },
+    { "kind": "channel", "name": "a gully east of the village", "points": [[420, -104], [392, -100]], "width": 20, "depth": 14 },
+    // The gully the ramp climbs, east of the terrace, worn down to the terrace's height
+    { "kind": "channel", "name": "the ramp's gully", "points": [[386, 10], [386, 100], [382, 200]], "width": 44, "depth": 32 },
+    // Platoul Chipurilor's skirt: the terrace's west, south and east sides fall to it from the mountains in long slopes
+    { "kind": "plateau", "name": "Platoul Chipurilor's skirt", "polygon": [[148, 104], [200, 102], [260, 106], [320, 103], [360, 106], [366, 140], [362, 190], [366, 224], [320, 230], [250, 226], [180, 232], [146, 222], [150, 180], [144, 140]], "height": 64, "falloff": 32 },
+    // Route 9's valley, a floor a metre over Ochișoara's basin: its west end as before (Ochișoara and Route 3 keep
+    // their ground), its middle and east between irregular walls
+    { "kind": "plateau", "name": "Route 9's valley, west", "polygon": [[-228, -170], [-150, -170], [-150, -132], [-228, -132]], "height": 33, "falloff": 14 },
+    { "kind": "plateau", "name": "Route 9's valley, middle", "polygon": [[-156, -172], [-128, -176], [-100, -171], [-70, -178], [-40, -172], [-40, -128], [-70, -124], [-100, -130], [-128, -127], [-156, -131]], "height": 33, "falloff": 22 },
+    { "kind": "plateau", "name": "Route 9's valley, east", "polygon": [[-46, -172], [-20, -178], [10, -170], [40, -180], [66, -172], [84, -164], [84, -128], [56, -126], [30, -132], [0, -126], [-26, -130], [-46, -126]], "height": 33, "falloff": 40 },
+    // Chipeana's basin, hugging the village between the mountains' slopes
+    { "kind": "plateau", "name": "Chipeana's basin", "polygon": [[52, -150], [90, -168], [140, -160], [190, -172], [240, -162], [290, -170], [345, -160], [370, -128], [364, -80], [372, -30], [366, 20], [376, 60], [368, 96], [150, 96], [120, 100], [84, 90], [56, 60], [48, 10], [56, -40], [46, -90], [60, -128]], "height": 34, "falloff": 45 },
     // Platoul Chipurilor, the terrace of the stone faces, thirty metres over the village
-    { "kind": "plateau", "name": "Platoul Chipurilor", "polygon": [[150, 104], [360, 104], [360, 222], [150, 222]], "height": 64, "falloff": 10 }
+    { "kind": "plateau", "name": "Platoul Chipurilor", "polygon": [[148, 104], [200, 102], [260, 106], [320, 103], [360, 106], [366, 140], [362, 190], [366, 224], [320, 230], [250, 226], [180, 232], [146, 222], [150, 180], [144, 140]], "height": 64, "falloff": 10 }
   ],
   "paint": [
-    // Chipeana's square before the gym and its lanes, packed earth
-    { "cover": "Path", "at": [210, -40], "radius": 18 },
-    // The long grass of Route 9's valley floor and of the meadow east of the village, where wild Pokémon live
-    { "cover": "GrassDeep", "polygon": [[-150, -164], [-40, -164], [-40, -140], [-150, -140]], "maxY": 36 },
-    { "cover": "GrassDeep", "polygon": [[-10, -164], [50, -164], [50, -140], [-10, -140]], "maxY": 36 },
+    // The stone faces' bare rock about their plinths (the first paint that holds a vertex wins)
+    { "cover": "Rock", "at": [250, 106], "radius": 7.5, "minY": 64.4 },
+    { "cover": "Rock", "at": [186, 146], "radius": 5.4, "minY": 64.4 },
+    { "cover": "Rock", "at": [262, 162], "radius": 5.2, "minY": 64.4 },
+    { "cover": "Rock", "at": [322, 136], "radius": 5.7, "minY": 64.4 },
+    { "cover": "Rock", "at": [214, 196], "radius": 5.0, "minY": 64.4 },
+    { "cover": "Rock", "at": [300, 206], "radius": 4.5, "minY": 64.4 },
+    { "cover": "Rock", "at": [170, 186], "radius": 4.7, "minY": 64.4 },
+    // The carved stones on the square, and the boulders fallen from the cliff
+    { "cover": "Rock", "at": [228, -29], "radius": 2.6, "minY": 34.3 },
+    // Chipeana's square before the gym, laid with flags, and the packed earth of its lanes round it
+    { "cover": "Paving", "at": [210, -40], "radius": 10, "maxY": 35 },
+    { "cover": "Path", "at": [210, -40], "radius": 17 },
+    // The villagers' gardens by their houses
+    { "cover": "GrassLight", "at": [242, 13], "radius": 5, "maxY": 35 },
+    { "cover": "GrassLight", "at": [182, 5], "radius": 5, "maxY": 35 },
+    { "cover": "GrassLight", "at": [258, -64], "radius": 5, "maxY": 35 },
+    { "cover": "GrassLight", "at": [146, -74], "radius": 5, "maxY": 35 },
+    // The long grass of Route 9's valley floor (either side of the road, which keeps its own ground) and of the meadow
+    // east of the village, where wild Pokémon live
+    { "cover": "GrassDeep", "polygon": [[-150, -164], [-40, -164], [-40, -154], [-150, -154]], "maxY": 36 },
+    { "cover": "GrassDeep", "polygon": [[-150, -146], [-40, -146], [-40, -140], [-150, -140]], "maxY": 36 },
+    { "cover": "GrassDeep", "polygon": [[-10, -164], [50, -164], [50, -153], [-10, -153]], "maxY": 36 },
+    { "cover": "GrassDeep", "polygon": [[-10, -141], [50, -141], [50, -138], [-10, -138]], "maxY": 36 },
     { "cover": "GrassDeep", "polygon": [[270, -120], [340, -120], [340, -40], [270, -40]], "maxY": 37 },
-    // The terrace's thin turf among the stones, and its long grass in the south where the shepherds don't graze
-    // (the first paint that holds a vertex wins, so the long grass goes before the turf round it)
-    { "cover": "GrassDeep", "polygon": [[170, 180], [340, 180], [340, 216], [170, 216]], "minY": 60, "maxY": 70 },
-    { "cover": "Highland", "polygon": [[150, 104], [360, 104], [360, 222], [150, 222]], "minY": 60, "maxY": 70 }
+    // The terrace's thin turf among the stones, and its long grass in the south where the shepherds don't graze, on
+    // its level ground alone (the cliff and the slopes keep their rock and grass); the ramp's end keeps its road
+    { "cover": "GrassDeep", "polygon": [[170, 180], [340, 180], [340, 216], [170, 216]], "minY": 60, "maxY": 70, "level": true },
+    { "cover": "Highland", "polygon": [[144, 88], [366, 88], [366, 176], [340, 182], [340, 200], [366, 204], [366, 236], [144, 236]], "minY": 60, "maxY": 64.6, "level": true },
+    // Limestone showing through the slopes' turf
+    { "cover": "Rock", "at": [120, -180], "radius": 7, "minY": 46 },
+    { "cover": "Rock", "at": [300, -178], "radius": 8, "minY": 46 },
+    { "cover": "Rock", "at": [382, -86], "radius": 6, "minY": 46 },
+    { "cover": "Rock", "at": [-80, -184], "radius": 6, "minY": 46 },
+    { "cover": "Rock", "at": [14, -186], "radius": 7, "minY": 46 },
+    { "cover": "Rock", "at": [40, 40], "radius": 7, "minY": 46 },
+    { "cover": "Rock", "at": [110, 150], "radius": 8, "minY": 70 },
+    { "cover": "Rock", "at": [400, 130], "radius": 7, "minY": 70 },
+    { "cover": "Rock", "at": [230, 246], "radius": 8, "minY": 70 },
+    // The mountains' slopes under their turf and woods up to where the rock takes over; never Ochișoara's or Route 3's
+    // ground, the cliff under the terrace, nor the ramp's road
+    { "cover": "GrassDeep", "polygon": [[-140, -268], [470, -268], [470, -128], [-140, -128]], "minY": 34.5, "maxY": 88 },
+    { "cover": "GrassDeep", "polygon": [[-100, -128], [470, -128], [470, -80], [-100, -80]], "minY": 34.5, "maxY": 88 },
+    { "cover": "GrassDeep", "polygon": [[-12, -80], [470, -80], [470, 30], [-12, 30]], "minY": 34.5, "maxY": 88 },
+    { "cover": "GrassDeep", "polygon": [[-12, 30], [362, 30], [362, 84], [-12, 84]], "minY": 34.5, "maxY": 88 },
+    { "cover": "GrassDeep", "polygon": [[396, 30], [470, 30], [470, 260], [396, 260]], "minY": 34.5, "maxY": 88 },
+    { "cover": "GrassDeep", "polygon": [[-12, 84], [144, 84], [144, 260], [-12, 260]], "minY": 34.5, "maxY": 88 },
+    { "cover": "GrassDeep", "polygon": [[144, 112], [362, 112], [362, 260], [144, 260]], "minY": 34.5, "maxY": 88 }
   ]
 }

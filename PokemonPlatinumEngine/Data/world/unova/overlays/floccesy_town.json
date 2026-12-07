@@ -30,7 +30,7 @@
       "name": "Pokéfan",
       "dialog": [ "The ranch north of here raises all kinds of Pokémon. I could watch them all day." ]
     },
-    "4": {
+    "4": { "script": "WardrobeGiftBellTee",
       "name": "Artist",
       "dialog": [ "Floccesy's flowers are at their best in spring. In winter it's all white, and just as pretty." ]
     },

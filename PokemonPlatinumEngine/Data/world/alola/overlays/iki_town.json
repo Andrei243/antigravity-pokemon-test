@@ -36,7 +36,7 @@
       "npcType": "Youngster",
       "dialog": [ "Up the trail there's an old rope bridge over the gorge. My mum won't let me cross it!" ]
     },
-    "vendor": {
+    "vendor": { "script": "WardrobeGiftFestivalHeadband",
       "name": "Vendor",
       "npcType": "Clerk",
       "still": true,

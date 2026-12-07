@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "kalos_route_7.riverside_tee", "name": "Parcel", "npcType": "ItemBall", "x": 162, "y": 398, "facing": "Down", "script": "WardrobeFindRiversideTee", "hiddenBy": "FLAG_WD_FOUND_RIVERSIDE_TEE" }
+  ],
   // Route 7, the Riverbank Walk (plan 23 · Z2, second part): drawn by hand, our words. South out of Camphrier Town by a
   // lane between rocks, where a great sleeping Pokémon blocks the way until the palace's flute wakes it
   // (kalos_route_7.txt), then west along the river past meadows and flower beds to the coast and Route 8. The

@@ -85,6 +85,7 @@
     }
   },
   "npcs": [
+    { "id": "undella_town.bay_sneakers", "name": "Parcel", "npcType": "ItemBall", "x": 734, "y": 309, "facing": "Down", "script": "WardrobeFindBaySneakers", "hiddenBy": "FLAG_WD_FOUND_BAY_SNEAKERS" },
     {
       "id": "hugh_undella",
       "name": "Hugh",

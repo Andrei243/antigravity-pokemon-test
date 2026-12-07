@@ -38,7 +38,7 @@
     "zygarde_cell_1": { "name": "Zygarde Cell", "npcType": "ZygardeCell", "script": "ZygardeCell", "still": true },
     "zygarde_cell_2": { "name": "Zygarde Cell", "npcType": "ZygardeCell", "script": "ZygardeCell", "still": true },
     "scan_klink": { "name": "Klink", "npcType": "Pokemon", "species": "Klink", "script": "ScanKlink", "still": true, "shownBy": "FLAG_DAILY_ALOLA_SCAN_KLINK", "hiddenBy": "FLAG_DAILY_ALOLA_SCAN_KLINK_MET" },
-    "tourist": {
+    "tourist": { "script": "WardrobeGiftMalasadaTee",
       "name": "Tourist",
       "npcType": "Lady",
       "dialog": [ "I came for a week and I've stayed a month. The sea here is the bluest I've ever seen!" ]

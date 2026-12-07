@@ -5,7 +5,7 @@
         "Zone Keeper"
       ],
       "text": [
-        "Paznicul zonei"
+        "Paznic de Zonă"
       ]
     },
     {
@@ -13,7 +13,7 @@
         "Ah, a guest of Hotel Z! Wild Zone 1 is open to you. Mind the long grass, and mind the Absol."
       ],
       "text": [
-        "A, un oaspete de la Hotel Z! Zona Sălbatică 1 îți e deschisă. Ai grijă la iarba înaltă, și ai grijă la Absol."
+        "A, un oaspete al Hotelului Z! Zona Sălbatică 1 ți-e deschisă. Ai grijă la iarba înaltă și la Absol."
       ]
     },
     {
@@ -21,7 +21,7 @@
         "Wild Zone 1 isn't open yet. Find somewhere to stay in the city first; Hotel Z on the south square takes everyone."
       ],
       "text": [
-        "Zona Sălbatică 1 nu e încă deschisă. Mai întâi găsește-ți un loc de stat în oraș; Hotel Z din piața de sud primește pe toată lumea."
+        "Zona Sălbatică 1 nu e deschisă încă. Găsește mai întâi un loc de cazare în oraș; Hotelul Z din piața de sud primește pe oricine."
       ]
     }
   ],
@@ -31,7 +31,7 @@
         "The Absol's horn crackles with a wild light! The stone round its neck is burning!"
       ],
       "text": [
-        "Cornul lui Absol trosnește cu o lumină sălbatică! Piatra de la gâtul lui arde!"
+        "Cornul lui Absol scânteiază cu o lumină sălbatică! Piatra de la gâtul lui arde!"
       ]
     },
     {
@@ -39,7 +39,33 @@
         "Calm the Absol?"
       ],
       "text": [
-        "Îl liniștești pe Absol?"
+        "Calmezi Absol?"
+      ]
+    },
+    {
+      "en": [
+        "Throw balms at it with {key:letsgo}, and keep out of its way when it charges!"
+      ],
+      "text": [
+        "Aruncă balsamuri în el cu {key:letsgo} și ferește-te din calea lui când atacă!"
+      ]
+    },
+    {
+      "en": [
+        "Strike it with balms enough and it will reel. Then send out a Pokémon to battle it, and its fury will ebb all the faster."
+      ],
+      "text": [
+        "Lovește-l cu destule balsamuri și se va clătina. Apoi trimite un Pokémon să se lupte cu el, iar furia lui se va stinge și mai repede."
+      ]
+    }
+  ],
+  "Calmed": [
+    {
+      "en": [
+        "The Absol staggers... then the stone round its neck flares crimson! It's Mega Evolving!"
+      ],
+      "text": [
+        "Absol se clatină... apoi piatra de la gâtul lui se aprinde stacojiu! Face Mega Evoluție!"
       ]
     },
     {
@@ -47,7 +73,7 @@
         "The crimson light went out of the Absol. It shook itself and bounded off over the fence."
       ],
       "text": [
-        "Lumina purpurie s-a stins din Absol. S-a scuturat și a sărit peste gard."
+        "Lumina stacojie s-a stins din Absol. S-a scuturat și a sărit peste gard."
       ]
     },
     {
@@ -55,7 +81,7 @@
         "Something was left glittering in the grass..."
       ],
       "text": [
-        "A rămas ceva sclipind în iarbă..."
+        "Ceva a rămas sclipind în iarbă..."
       ]
     },
     {
@@ -63,7 +89,17 @@
         "Word went round the city: Wild Zone 2, north of the east ring, is open!"
       ],
       "text": [
-        "Vestea s-a dus prin tot orașul: Zona Sălbatică 2, la nord de inelul de est, e deschisă!"
+        "S-a dus vestea prin oraș: Zona Sălbatică 2, la nord de inelul de est, e deschisă!"
+      ]
+    }
+  ],
+  "DrivenBack": [
+    {
+      "en": [
+        "The Absol's fury was too much! It's prowling the long grass again. Rest a while before you try once more."
+      ],
+      "text": [
+        "Furia lui Absol a fost prea mare! Dă din nou târcoale prin iarba înaltă. Odihnește-te puțin înainte să încerci din nou."
       ]
     }
   ]

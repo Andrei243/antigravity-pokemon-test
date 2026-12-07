@@ -78,3 +78,9 @@ script Keeper
   say "There, thawed and rested. Any Pokémon you can't carry, I'll send back to the pastures for you."
   pc
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindFrostPack
+  setflag FLAG_WD_FOUND_FROST_PACK
+  wardrobe find "frost_pack"
+  end

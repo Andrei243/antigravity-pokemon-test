@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "kalos_route_14.swamp_shoes", "name": "Parcel", "npcType": "ItemBall", "x": 360, "y": 265, "facing": "Down", "script": "WardrobeFindSwampShoes", "hiddenBy": "FLAG_WD_FOUND_SWAMP_SHOES" }
+  ],
   // Route 14, the marshy trail (plan 23 · Z4): drawn by hand, our words. North out of Lumiose City's north gate, a
   // raised trail between pools and tall grass to Laverre City. The neighbour waits half way for a battle
   // (kalos_route_14.txt). It plays Santalune Forest's song until plan 31 writes it its own

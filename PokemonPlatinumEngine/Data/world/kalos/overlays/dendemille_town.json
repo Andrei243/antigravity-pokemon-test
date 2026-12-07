@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "dendemille_town.miller_beanie", "name": "Parcel", "npcType": "ItemBall", "x": 500, "y": 207, "facing": "Down", "script": "WardrobeFindMillerBeanie", "hiddenBy": "FLAG_WD_FOUND_MILLER_BEANIE" }
+  ],
   // Dendemille Town (plan 23 · Z4): drawn by hand, our words. A small town of millers at the edge of the cold, its north
   // half under early snow, a Pokémon Center (with the Mart's counter inside) and a house on its road between Route 15 in
   // the west and Route 17 in the east. It plays Vaniville's song until plan 31 writes it its own

@@ -1204,6 +1204,7 @@ public class RoomPlanTests
             TrainerHillTests.Rooms,
             TrainerTowerTests.Rooms,
             ClothingFloorTests.Rooms,
+            ClothingFloorTests.LaterRooms,
         }.SelectMany(names => names).ToHashSet();
         foreach (string path in Directory.GetFiles(GameDataFiles.PathOf(MapDatabase.Folder), "*.json"))
         {

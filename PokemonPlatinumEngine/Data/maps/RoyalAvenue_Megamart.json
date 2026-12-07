@@ -25,7 +25,7 @@
     "###############",
     "###############",
     "###.........###",
-    "#....#####....#",
+    "###..#####....#",
     "#.............#",
     "#.###.....###.#",
     "#.............#",
@@ -35,6 +35,13 @@
     "#######.#######"
   ],
   "props": [
+    {
+      "type": "SideStairsUp",
+      "x": 1,
+      "y": 4,
+      "width": 2,
+      "depth": 1
+    },
     {
       "type": "StoreShelf",
       "x": 1,
@@ -86,6 +93,14 @@
     }
   ],
   "warps": [
+    {
+      "sourceX": 3,
+      "sourceY": 4,
+      "targetMap": "RoyalAvenue_Megamart_2F",
+      "targetX": 10,
+      "targetY": 3,
+      "targetFacing": "Left"
+    },
     {
       "sourceX": 7,
       "sourceY": 11,

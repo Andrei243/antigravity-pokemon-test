@@ -29,6 +29,16 @@
           "Cercetașul din Survey Corps"
         ]
       }
+    },
+    "cobalt_base_camp.salt_kerchief": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {}

@@ -1,0 +1,19 @@
+{
+  // Wild Zone 17 (plan 23 · Z22, second part; docs/mechanics/rulings.md, "The Wild Zones"): fenced ground of the Vert District, opened once Wild Zone 16 has been walked into. Drawn into the era's city
+  // (tools/MapDraw/lumiose), its tables ours. Its wild Pokémon stand in sight on any open ground (wildVisible), a ball may be thrown at one
+  // from the field (fieldCatch), and its alphas walk from the start. Its gate's keeper stands in the way until the zone's flag is set; a post of ours either side of the gate
+  "area": "za_wild_zone_17",
+  "bgmTrack": "lumiose/city",
+  "trees": "Round",
+  "architecture": "LumioseRebuilt",
+  "wildVisible": true,
+  "fieldCatch": true,
+  "alphas": { "land": [["Lairon", 64, 65], ["Gourgeist", 64, 65]], "fromStart": true },
+  "props": [
+    {"type": "ZonePost", "x": 71, "y": 110},
+    {"type": "ZonePost", "x": 73, "y": 110}
+  ],
+  "npcs": [
+    {"id": "keeper", "name": "Zone Keeper", "npcType": "Policeman", "x": 72, "y": 110, "facing": "Up", "script": "Keeper", "hiddenBy": "FLAG_ZA_WILD_ZONE_17_OPEN"}
+  ]
+}

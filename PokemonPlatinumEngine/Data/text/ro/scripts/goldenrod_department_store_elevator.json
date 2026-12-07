@@ -19,11 +19,11 @@
         "Stay here"
       ],
       "text": [
-        "Bine ai venit. La ce etaj dorești să mergi?",
-        "ETAJUL 7",
-        "ETAJUL 6",
-        "ETAJUL 5",
-        "ETAJUL 4",
+        "Bun venit. Ce etaj doriți?",
+        "Et. 7",
+        "Et. 6",
+        "Et. 5",
+        "Et. 4",
         "ETAJELE DE JOS",
         "Rămân aici"
       ]
@@ -39,10 +39,10 @@
       ],
       "text": [
         "Care dintre etajele de jos?",
-        "ETAJUL 3",
-        "ETAJUL 2",
-        "PARTER",
-        "SUBSOL",
+        "Et. 3",
+        "Et. 2",
+        "Parter",
+        "Subsol",
         "Rămân aici"
       ]
     },

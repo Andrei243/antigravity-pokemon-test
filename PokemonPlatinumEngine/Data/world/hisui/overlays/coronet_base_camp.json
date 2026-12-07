@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "coronet_base_camp.highland_shirt", "name": "Parcel", "npcType": "ItemBall", "x": 47, "y": 83, "facing": "Down", "script": "WardrobeFindHighlandShirt", "hiddenBy": "FLAG_WD_FOUND_HIGHLAND_SHIRT" }
+  ],
   // The Highlands Camp (plan 23 · Z20, second part): the Galaxy Team's fourth base camp, in the south of the Coronet
   // Highlands, fenced round as the other camps are, where the front gate's guards and the other camps' wardens put the
   // player down and its own warden takes them back to the village or on to another camp (coronet_base_camp.txt). The

@@ -254,3 +254,15 @@ label Thanks
 script PhotoSpot
   photo spot "kalos_lumiose_boulevard"
   end
+
+# A gift of clothes (plan 47 · WD7b), once; their own lines afterwards
+script WardrobeGiftSouvenirCap
+  if flag FLAG_WD_GIFT_SOUVENIR_CAP goto OwnSouvenirCap
+  say "I bought two of these caps by mistake. Shopping in Lumiose does that. Here!"
+  wardrobe give "souvenir_cap"
+  setflag FLAG_WD_GIFT_SOUVENIR_CAP
+  say "Now we match. Tourists should stick together."
+  end
+label OwnSouvenirCap
+  sayown
+  end

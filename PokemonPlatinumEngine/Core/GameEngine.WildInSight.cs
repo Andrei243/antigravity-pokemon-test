@@ -34,7 +34,8 @@ public partial class GameEngine
     private bool KeepWildInSight(float dt)
     {
         flow.Player.WildInSight = WildSeenHere;
-        if (!WildSeenHere)
+        // Nothing comes out or is met while a Noble's or a rogue's fight has the field (a Wild Zone's grass is its clearing)
+        if (!WildSeenHere || noble != null)
         {
             if (wildInSight.All.Count > 0) wildInSight.Clear(PutWild);
             return false;

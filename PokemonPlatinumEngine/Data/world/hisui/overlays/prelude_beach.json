@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "prelude_beach.shore_sandals", "name": "Parcel", "npcType": "ItemBall", "x": 46, "y": 75, "facing": "Down", "script": "WardrobeFindShoreSandals", "hiddenBy": "FLAG_WD_FOUND_SHORE_SANDALS" }
+  ],
   // Prelude Beach (plan 23 · Z17): drawn by hand, our words. A cove of sand under the village's south gate, where a
   // Champion of Sinnoh falls out of a rift in the sky and wakes beside a smooth stone. The first chapter's scenes
   // (prelude_beach.txt): Professor Laventon finding the player, his three Pokémon running off along the sand and the

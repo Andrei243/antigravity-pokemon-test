@@ -1,0 +1,70 @@
+{
+  "Clerk": [
+    {
+      "en": [
+        "Clerk"
+      ],
+      "text": [
+        "Vânzător"
+      ]
+    },
+    {
+      "en": [
+        "Bienvenue to Couture. Each piece up here is cut in Lumiose, a handful of each and no more."
+      ],
+      "text": [
+        "Bienvenue la Couture. Fiecare piesă de aici e croită în Lumiose, doar o mână din fiecare și nu mai mult."
+      ]
+    },
+    {
+      "en": [
+        "Clerk"
+      ],
+      "text": [
+        "Vânzător"
+      ]
+    },
+    {
+      "en": [
+        "Merci. Wear it on the boulevard, and let the city look."
+      ],
+      "text": [
+        "Merci. Poartă-o pe bulevard și lasă orașul să se uite."
+      ]
+    }
+  ],
+  "Dyer": [
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitor"
+      ]
+    },
+    {
+      "en": [
+        "A fine garment deserves a fine colour. Bring me one and the berry, and I'll see to it."
+      ],
+      "text": [
+        "O haină fină merită o culoare fină. Adu-mi una și boaba, și mă ocup eu."
+      ]
+    },
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitor"
+      ]
+    },
+    {
+      "en": [
+        "Voilà. A shade no one else in the city will be wearing."
+      ],
+      "text": [
+        "Voilà. O nuanță pe care nimeni altcineva din oraș n-o va purta."
+      ]
+    }
+  ]
+}

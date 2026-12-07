@@ -53,7 +53,7 @@ partial class Harness
             ("wz01_hotel_z_door", 88, 157, Direction.Up),
             ("wz02_south_square", 103, 160, Direction.Up),
             ("wz03_centrico_plaza", 107, 112, Direction.Up),
-            ("wz04_north_square", 103, 68, Direction.Up),
+            ("wz04_north_square", 103, 67, Direction.Up),
             ("wz05_vert_boulevard", 68, 109, Direction.Left),
             ("wz06_wild_zone_north", 144, 81, Direction.Down),
             ("wz07_wild_zone_south", 144, 127, Direction.Down),

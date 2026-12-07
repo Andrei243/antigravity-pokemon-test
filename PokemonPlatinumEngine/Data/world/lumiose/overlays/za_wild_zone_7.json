@@ -1,0 +1,19 @@
+{
+  // Wild Zone 7 (plan 23 · Z22, second part; docs/mechanics/rulings.md, "The Wild Zones"): fenced ground of the Jaune District, opened once Wild Zone 6 has been walked into. Drawn into the era's city
+  // (tools/MapDraw/lumiose), its tables ours. Its wild Pokémon stand in sight on any open ground (wildVisible), a ball may be thrown at one
+  // from the field (fieldCatch), and its alphas walk from the start. Its gate's keeper stands in the way until the zone's flag is set; a post of ours either side of the gate
+  "area": "za_wild_zone_7",
+  "bgmTrack": "lumiose/city",
+  "trees": "Round",
+  "architecture": "LumioseRebuilt",
+  "wildVisible": true,
+  "fieldCatch": true,
+  "alphas": { "land": [["Pansear", 34, 35], ["Panpour", 34, 35]], "fromStart": true },
+  "props": [
+    {"type": "ZonePost", "x": 115, "y": 95},
+    {"type": "ZonePost", "x": 117, "y": 95}
+  ],
+  "npcs": [
+    {"id": "keeper", "name": "Zone Keeper", "npcType": "Policeman", "x": 116, "y": 95, "facing": "Down", "script": "Keeper", "hiddenBy": "FLAG_ZA_WILD_ZONE_7_OPEN"}
+  ]
+}

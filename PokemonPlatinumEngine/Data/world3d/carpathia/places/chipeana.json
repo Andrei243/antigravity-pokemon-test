@@ -71,10 +71,16 @@
     { "at": [190, -46], "kind": "round", "size": 1.1, "trunk": true },
     { "at": [230, -22], "kind": "round", "size": 0.9 },
     { "at": [156, -20], "kind": "round" },
-    { "at": [260, 30], "kind": "round", "size": 0.9 }
+    { "at": [260, 30], "kind": "round", "size": 0.9 },
+    // The square's shade trees (CP20's second sitting)
+    { "at": [194, -58], "kind": "round", "size": 1.2, "trunk": true },
+    { "at": [235, -55], "kind": "round", "size": 1.0, "trunk": true },
+    { "at": [200, -21], "kind": "round", "size": 0.8 },
+    { "at": [222, -18], "kind": "round", "size": 0.8 }
   ],
   "groves": [
-    { "name": "the pines on the basin's north wall", "polygon": [[60, -198], [396, -198], [396, -176], [60, -176]], "spacing": 7, "fill": 0.6, "pines": 0.9, "seed": 2005 },
+    { "name": "the pines on the basin's north wall", "polygon": [[60, -200], [396, -200], [396, -168], [60, -168]], "spacing": 7, "fill": 0.6, "pines": 0.9, "seed": 2005 },
+    { "name": "the beeches and pines on the basin's east wall", "polygon": [[372, -150], [398, -150], [398, 20], [374, 20]], "spacing": 7, "fill": 0.55, "pines": 0.4, "seed": 2009 },
     { "name": "the orchard west of the village", "polygon": [[80, -40], [130, -40], [130, 40], [80, 40]], "spacing": 6, "fill": 0.6, "pines": 0, "seed": 2007 }
   ]
 }

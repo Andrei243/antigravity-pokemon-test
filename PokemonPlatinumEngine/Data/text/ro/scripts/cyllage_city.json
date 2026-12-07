@@ -82,5 +82,23 @@
         "Gym-ul e sus pe trepte, chiar în vârf."
       ]
     }
+  ],
+  "WardrobeGiftShorelineShorts": [
+    {
+      "en": [
+        "These shorts dry in a minute in the sea wind. I have three pairs. Take one!"
+      ],
+      "text": [
+        "Pantalonii scurți ăștia se usucă într-un minut în vântul mării. Am trei perechi. Ia una!"
+      ]
+    },
+    {
+      "en": [
+        "The beach is the best in Kalos. Did I mention that?"
+      ],
+      "text": [
+        "Plaja e cea mai frumoasă din Kalos. Ți-am spus asta?"
+      ]
+    }
   ]
 }

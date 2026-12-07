@@ -534,5 +534,23 @@
         "Tabloul stă acum pe peretele lui toată noaptea. Tura mea n-a fost niciodată atât de plictisitoare. Sau atât de liniștită."
       ]
     }
+  ],
+  "WardrobeGiftSouvenirCap": [
+    {
+      "en": [
+        "I bought two of these caps by mistake. Shopping in Lumiose does that. Here!"
+      ],
+      "text": [
+        "Am cumpărat două șepci din astea din greșeală. Așa se întâmplă la cumpărături în Lumiose. Poftim!"
+      ]
+    },
+    {
+      "en": [
+        "Now we match. Tourists should stick together."
+      ],
+      "text": [
+        "Acum suntem asortați. Turiștii trebuie să se țină împreună."
+      ]
+    }
   ]
 }

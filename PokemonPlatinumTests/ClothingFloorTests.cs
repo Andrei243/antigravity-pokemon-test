@@ -13,14 +13,19 @@ namespace PokemonPlatinumTests;
 
 /// <summary>
 /// The clothing floors of the grid stores and the garments scattered through their lands (plan 47 · WD7a): what each
-/// floor sells, who gives what, what lies where, the lifts that reach the floors and the home wardrobe's headings.
+/// floor sells, who gives what, what lies where, the lifts that reach the floors and the home wardrobe's headings; and
+/// the drawn stores of the later lands (plan 47 · WD7b): Shopping Mall Nine's third floor, Lumiose's Couture upstairs,
+/// the Megamart's Island Wear and Jubilife Village's clothier, with fifteen garments scattered through each of those lands.
 /// </summary>
 public class ClothingFloorTests
 {
     /// <summary>The floors' rooms, laid out like the stores' own, their back wall three rows deep.</summary>
     public static readonly string[] Rooms = { "VeilstoneStoreWear", "CeladonCity_DepartmentStore_6F", "Goldenrod_DeptStore_7F", "LilycoveCity_DepartmentStore_6F" };
 
-    private static readonly string[] Regions = { "sinnoh", "kanto", "johto", "hoenn" };
+    private static readonly string[] Regions = { "sinnoh", "kanto", "johto", "hoenn", "unova", "kalos", "alola", "hisui" };
+
+    /// <summary>The drawn stores' floors of WD7b: the room, its stock and the way the player comes up or in.</summary>
+    public static readonly string[] LaterRooms = { "ShoppingMallNine_3F", "LumioseCity_Boutique_2F", "RoyalAvenue_Megamart_2F", "JubilifeVillage_Clothier" };
 
     // Maps of this class's own, so a script that turns a lift's attendant, or another test's doings, show nowhere else
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Lazy<Dictionary<string, Map>>> Worlds = new();
@@ -53,6 +58,10 @@ public class ClothingFloorTests
     [InlineData("celadon", 20)]
     [InlineData("goldenrod", 19)]
     [InlineData("lilycove", 22)]
+    [InlineData("mall_nine", 19)]
+    [InlineData("lumiose_couture", 19)]
+    [InlineData("megamart_wear", 18)]
+    [InlineData("clothier", 14)]
     public void AFloorSellsItsOwnRowsOfTodaysShapes(string floor, int rows)
     {
         var stock = ClothingDatabase.Stock(floor);
@@ -85,8 +94,8 @@ public class ClothingFloorTests
     {
         var handed = Handed();
         Assert.Equal(Scattered.Select(g => g.Id).OrderBy(id => id), handed.Select(h => h.Garment).OrderBy(id => id));
-        Assert.Equal(30, handed.Count(h => h.How == "give"));
-        Assert.Equal(30, handed.Count(h => h.How == "find"));
+        Assert.Equal(60, handed.Count(h => h.How == "give"));
+        Assert.Equal(60, handed.Count(h => h.How == "find"));
         foreach (string region in Regions)
             Assert.InRange(handed.Count(h => h.How == "give" && ClothingDatabase.Get(h.Garment)!.Found == region), 7, 8);
     }
@@ -186,6 +195,10 @@ public class ClothingFloorTests
     [InlineData("kanto")]
     [InlineData("johto")]
     [InlineData("hoenn")]
+    [InlineData("unova")]
+    [InlineData("kalos")]
+    [InlineData("alola")]
+    [InlineData("hisui")]
     public void EveryGarmentIsComeToOnTheMapsOfItsLand(string region)
     {
         var built = BuiltOf(region);
@@ -303,5 +316,92 @@ public class ClothingFloorTests
         var host = Run(ScriptLibrary.Default.In("VeilstoneStoreWear", "OnEnter")!).Host;
         Assert.Equal(7, host.Story.Var("VAR_VEILSTONE_STORE_LIFT_FLOOR"));
         Assert.True(host.Story.Has("FLAG_VEILSTONE_STORE_LIFT_AT_WEAR"));
+    }
+
+    // ------------------------------------------------------------------ the later lands' floors (WD7b)
+
+    [Theory]
+    [InlineData("ShoppingMallNine_3F", "mall_nine")]
+    [InlineData("LumioseCity_Boutique_2F", "lumiose_couture")]
+    [InlineData("RoyalAvenue_Megamart_2F", "megamart_wear")]
+    [InlineData("JubilifeVillage_Clothier", "clothier")]
+    public void ALaterFloorsClerkSellsAndItsDyerDyes(string room, string floor)
+    {
+        var map = Room(room);
+        Assert.Equal(room, map.Name);
+        foreach (var person in map.Everyone)
+        {
+            Assert.False(map.IsSolid(person.GridX, person.GridY), $"{room}: {person.Name} stands in something");
+            Assert.True(person.Script != null || person.DialogLines.Count > 0, $"{room}: {person.Name} has nothing to say");
+        }
+        Assert.Contains($"open Wardrobe {floor}", Run(ScriptLibrary.Default.In(room, "Clerk")!).Host.Log);
+        Assert.Contains($"open Wardrobe dye:{floor}", Run(ScriptLibrary.Default.In(room, "Dyer")!).Host.Log);
+        Assert.Contains(map.Signboards.Values, text => !string.IsNullOrEmpty(text));
+
+        // From the tile the way in puts the player on, the clerk, the dyer and the sign are come to and the way back is open
+        var way = Assert.Single(map.Warps);
+        var arrival = ArrivalIn(room);
+        var walked = WorldWalk.From(name => name == room ? map : MapDatabase.Get(name), new MapSpot(room, arrival.X, arrival.Y, Direction.Down))[map];
+        Assert.Contains((way.SourceX, way.SourceY), walked);
+        foreach (var who in map.Everyone.Where(n => n.Script is "Clerk" or "Dyer"))
+            Assert.Contains(walked, t => Math.Abs(t.X - who.GridX) + Math.Abs(t.Y - who.GridY) == 1);
+        foreach (var sign in map.Signboards.Keys)
+            Assert.Contains((sign.X, sign.Y + 1), walked);
+    }
+
+    /// <summary>Where the way into a later floor puts the player: its stairs' or its door's far side.</summary>
+    private static (int X, int Y) ArrivalIn(string room) => room switch
+    {
+        "ShoppingMallNine_3F" => (12, 3),
+        "LumioseCity_Boutique_2F" => (6, 3),
+        "RoyalAvenue_Megamart_2F" => (10, 3),
+        _ => (5, 7),
+    };
+
+    [Fact]
+    public void TheBoutiquesAndTheMegamartGoUpstairsAndBackDown()
+    {
+        foreach (var (below, x, y, above, ax, ay) in new[] { ("LumioseCity_Boutique", 3, 3, "LumioseCity_Boutique_2F", 7, 3), ("RoyalAvenue_Megamart", 3, 4, "RoyalAvenue_Megamart_2F", 11, 3) })
+        {
+            var up = Room(below).GetWarpAt(x, y)!;
+            Assert.Equal(above, up.TargetMap);
+            Assert.Equal(ArrivalIn(above), (up.TargetX, up.TargetY));
+            var down = Room(above).GetWarpAt(ax, ay)!;
+            Assert.Equal(below, down.TargetMap);
+            // Back down beside the stairs, on open floor, facing away from them
+            Assert.Equal(Direction.Right, down.TargetFacing);
+            Assert.False(Room(below).IsSolid(down.TargetX, down.TargetY), below);
+            Assert.Equal((x + 1, y), (down.TargetX, down.TargetY));
+            // A flight of stairs on each floor, beside its way
+            Assert.Contains(Room(below).Props, p => p.Type == PropType.SideStairsUp && p.X + p.Width == x && p.Y == y);
+            Assert.Contains(Room(above).Props, p => p.Type == PropType.SideStairsDown && p.X == ax + 1 && p.Y == ay);
+        }
+    }
+
+    [Fact]
+    public void TheMallsThirdFloorIsUpTheStairsInTheUpperLevelsNorthEastRoom()
+    {
+        var first = BuiltOf("unova")["ShoppingMallNine_1F"];
+        var up = first.GetWarpAt(25, 3)!;
+        Assert.Equal("ShoppingMallNine_3F", up.TargetMap);
+        Assert.Contains(first.Props, p => p.Type == PropType.SideStairsUp && p.X + p.Width == 25 && p.Y == 3);
+        var down = Room("ShoppingMallNine_3F").GetWarpAt(13, 3)!;
+        Assert.Equal(("ShoppingMallNine_1F", 25, 4), (down.TargetMap, down.TargetX, down.TargetY));
+        Assert.False(first.IsSolid(25, 4));
+        // The floor is come to from the mall's own door
+        var walked = WorldWalk.From(name => BuiltOf("unova").TryGetValue(name, out var m) ? m : MapDatabase.Get(name), new MapSpot("ShoppingMallNine_1F", 15, 27, Direction.Up));
+        Assert.Contains(walked, w => w.Key.Name == "ShoppingMallNine_3F");
+    }
+
+    [Fact]
+    public void JubilifeVillagesClothierIsOpen()
+    {
+        var village = BuiltOf("hisui")["JubilifeVillage"];
+        var door = village.GetWarpAt(59, 48)!;
+        Assert.Equal("JubilifeVillage_Clothier", door.TargetMap);
+        Assert.Equal((5, 7), (door.TargetX, door.TargetY));
+        var back = Room("JubilifeVillage_Clothier").GetWarpAt(5, 8)!;
+        Assert.Equal(("JubilifeVillage", 59, 49), (back.TargetMap, back.TargetX, back.TargetY));
+        Assert.False(village.IsSolid(59, 49));
     }
 }

@@ -1,11 +1,21 @@
 {
+  "OnEnter": [
+    {
+      "en": [
+        "A notice crackled over the city's speakers: Wild Zone 5, in the Bleu District, is open!"
+      ],
+      "text": [
+        "Un anunț a trosnit în difuzoarele orașului: Zona Sălbatică 5, din districtul Bleu, e deschisă!"
+      ]
+    }
+  ],
   "Keeper": [
     {
       "en": [
         "Zone Keeper"
       ],
       "text": [
-        "Paznicul zonei"
+        "Paznic de Zonă"
       ]
     },
     {
@@ -13,7 +23,7 @@
         "Wild Zone 4 opens after Zone 3. They say the Pokémon in here have been watching the tower all night."
       ],
       "text": [
-        "Zona Sălbatică 4 se deschide după Zona 3. Se zice că Pokémonii de aici au stat toată noaptea cu ochii pe turn."
+        "Zona Sălbatică 4 se deschide după Zona 3. Se spune că Pokémonii de aici au privit turnul toată noaptea."
       ]
     }
   ]

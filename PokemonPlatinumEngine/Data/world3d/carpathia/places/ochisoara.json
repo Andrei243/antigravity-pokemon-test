@@ -10,6 +10,8 @@
     { "name": "ochisoara_center_door", "at": [-397, 32, -111], "yaw": 180 },
     { "name": "clockmaker_door", "at": [-316, 32, -127], "yaw": 180 },
     { "name": "ochisoara_square", "at": [-350, 32, -118], "yaw": 0 },
+    // The market seen whole from its south side, its stalls and the clocks' buyers before the lab (wave 124)
+    { "name": "market_square", "at": [-350, 33, -98], "yaw": 0 },
     { "name": "ochisoara_south_gate", "at": [-350, 32, -40], "yaw": 0 },
     { "name": "ochisoara_east_gate", "at": [-266, 32, -122], "yaw": 90 },
     { "name": "lesson_grass", "at": [-350, 32, -150], "yaw": 0 },

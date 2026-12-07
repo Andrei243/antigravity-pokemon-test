@@ -9,3 +9,9 @@ script ScanVenipede
   wildbattle "Venipede" 14
   setflag FLAG_DAILY_ALOLA_SCAN_VENIPEDE_MET
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindPastureTrousers
+  setflag FLAG_WD_FOUND_PASTURE_TROUSERS
+  wardrobe find "pasture_trousers"
+  end

@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1860 | 1797 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14789 | 14193 | 596 | 18 | 36 |
-| People of the world (`world:`) | 8110 | 8071 | 39 | 4 | 0 |
-| **All** | 25091 | 24390 | 701 | 23 | 36 |
+| People of the hand-made maps (`map:`) | 1867 | 1804 | 63 | 1 | 0 |
+| Scripts (`script:`) | 14881 | 14285 | 596 | 18 | 36 |
+| People of the world (`world:`) | 8113 | 8074 | 39 | 4 | 0 |
+| **All** | 25193 | 24492 | 701 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -23,14 +23,14 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 |---|---|
 | a Pokémon's cry | 260 |
 | a question's answers | 1344 |
-| a sign | 1814 |
+| a sign | 1818 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 334 |
-| the game's own voice (text) | 2515 |
+| the game's own voice (text) | 2535 |
 
 ## The cast
 
-- Named characters: 1061 voices (438 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1062 voices (439 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
 - Archetypes in use: 248, with 749 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 445.
@@ -41,13 +41,13 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 
 | Voice | Lines | Shown only |
 |---|---|---|
-| `look:gentleman (any)` | 1238 | 54 |
-| `look:clerk (any)` | 636 | 17 |
+| `look:gentleman (any)` | 1239 | 54 |
+| `look:clerk (any)` | 644 | 17 |
 | `rival` | 636 | 21 |
 | `look:grunt (any)` | 612 | 0 |
-| `look:lady (any)` | 586 | 10 |
-| `look:lass (any)` | 563 | 22 |
-| `look:youngster (any)` | 526 | 32 |
+| `look:lady (any)` | 599 | 10 |
+| `look:lass (any)` | 572 | 22 |
+| `look:youngster (any)` | 529 | 32 |
 | `@self` | 445 | 70 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
@@ -58,9 +58,9 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:ace_trainer (any)` | 210 | 0 |
 | `class:hiker (any)` | 202 | 0 |
 | `look:sailor (any)` | 197 | 0 |
+| `look:old_man (any)` | 180 | 4 |
 | `cynthia` | 179 | 1 |
 | `class:fisherman (any)` | 178 | 0 |
-| `look:old_man (any)` | 177 | 4 |
 | `mom` | 171 | 4 |
 | `look:man (any)` | 164 | 9 |
 | `class:youngster (any)` | 162 | 0 |
@@ -76,8 +76,8 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:fisherman (any)` | 126 | 4 |
 | `assistant` | 122 | 3 |
 | `look:guard (any)` | 121 | 0 |
+| `look:old_woman (any)` | 117 | 5 |
 | `black_belt` | 115 | 14 |
-| `look:old_woman (any)` | 113 | 5 |
 | `class:swimmer_f (any)` | 108 | 0 |
 | `bianca` | 103 | 3 |
 | `prof_oak` | 103 | 2 |
@@ -110,11 +110,11 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:biker (any)` | 68 | 0 |
 | `class:sailor (any)` | 68 | 0 |
 | `lance` | 68 | 0 |
+| `artist` | 66 | 1 |
 | `class:scientist (any)` | 66 | 0 |
 | `class:worker (any)` | 66 | 0 |
 | `collector` | 64 | 0 |
 | `archie` | 62 | 3 |
-| `artist` | 62 | 1 |
 | `underground_man` | 62 | 0 |
 | `class:battle_girl (any)` | 60 | 0 |
 | `class:beauty (any)` | 60 | 0 |
@@ -150,14 +150,15 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:team_magma (any)` | 44 | 0 |
 | `gardenia` | 44 | 0 |
 | `riley` | 44 | 1 |
+| `backers` | 43 | 0 |
 | `flint` | 43 | 1 |
 | `look:clown (any)` | 43 | 0 |
 | `mystery` | 43 | 4 |
 | `class:bird_keeper_gs (any)` | 42 | 0 |
 | `class:ruin_maniac (any)` | 42 | 0 |
+| `look:pokefan_f (any)` | 42 | 0 |
 | `professor_lupescu` | 42 | 0 |
 | `waiter` | 42 | 0 |
-| `backers` | 41 | 0 |
 | `leon` | 41 | 1 |
 | `look:ranger_f (any)` | 41 | 0 |
 | `policeman` | 41 | 0 |
@@ -170,7 +171,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `jupiter` | 40 | 0 |
 | `look:host (any)` | 40 | 16 |
 | `look:lockwork_agent_f (any)` | 40 | 0 |
-| `look:pokefan_f (any)` | 40 | 0 |
 | `look:twin (any)` | 40 | 0 |
 | `colress` | 39 | 1 |
 | `hau` | 39 | 2 |
@@ -205,6 +205,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `zinzolin` | 32 | 0 |
 | `kimono_girl` | 31 | 0 |
 | `look:linebacker (any)` | 31 | 0 |
+| `look:middle_aged_woman (any)` | 31 | 0 |
 | `lt_surge` | 31 | 0 |
 | `marley` | 31 | 1 |
 | `brock` | 30 | 0 |
@@ -231,7 +232,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:aroma_lady (any)` | 28 | 0 |
 | `class:triathlete (any)` | 28 | 0 |
 | `ione` | 28 | 7 |
-| `look:middle_aged_woman (any)` | 28 | 0 |
 | `blaine` | 27 | 0 |
 | `sailor_eldritch` | 27 | 0 |
 | `trick_master` | 27 | 0 |
@@ -264,11 +264,13 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `curator` | 24 | 0 |
 | `korrina` | 24 | 0 |
 | `look:camper (any)` | 24 | 0 |
+| `look:guitarist (any)` | 24 | 0 |
 | `look:pokemon_breeder_f (any)` | 24 | 0 |
 | `lysandre` | 24 | 1 |
 | `veteran` | 24 | 0 |
 | `wattson` | 24 | 0 |
 | `whitney` | 24 | 0 |
+| `cowgirl` | 23 | 0 |
 | `cup_clerk` | 23 | 0 |
 | `eusine` | 23 | 0 |
 | `fishing_guru` | 23 | 3 |
@@ -289,7 +291,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:sis_and_bro (any)` | 22 | 0 |
 | `fan` | 22 | 0 |
 | `look:ace_trainer_f (any)` | 22 | 1 |
-| `look:guitarist (any)` | 22 | 0 |
 | `look:ninja_boy (any)` | 22 | 0 |
 | `look:rich_boy (any)` | 22 | 0 |
 | `nursery_aide` | 22 | 0 |
@@ -298,12 +299,14 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `shauna` | 22 | 1 |
 | `sonia` | 22 | 0 |
 | `tierno` | 22 | 0 |
+| `tourist` | 22 | 0 |
 | `veyra` | 22 | 0 |
 | `cooltrainer` | 21 | 6 |
-| `cowgirl` | 21 | 0 |
+| `dyer` | 21 | 0 |
 | `juan` | 21 | 0 |
 | `look:announcer (any)` | 21 | 12 |
 | `manager` | 21 | 0 |
+| `zone_keeper` | 21 | 0 |
 | `bugsy` | 20 | 0 |
 | `camp_warden` | 20 | 0 |
 | `chuck` | 20 | 0 |

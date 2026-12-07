@@ -1,4 +1,7 @@
 {
+  "npcs": [
+    { "id": "obsidian_base_camp.survey_pack", "name": "Parcel", "npcType": "ItemBall", "x": 47, "y": 84, "facing": "Down", "script": "WardrobeFindSurveyPack", "hiddenBy": "FLAG_WD_FOUND_SURVEY_PACK" }
+  ],
   // The Fieldlands Camp (plan 23 · Z18): the Galaxy Team's base camp in the south of the Obsidian Fieldlands, fenced round
   // and open to the north, where the front gate's guards put the player down and its warden takes them back to the
   // village. Professor Laventon sets the entry trial here (obsidian_base_camp.txt) and the camp keeper rests the team and

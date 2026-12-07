@@ -41,3 +41,9 @@ script Wicke
   speaker "Wicke"
   say "Aether Paradise is lovely this time of year. Well, it's lovely every time of year."
   end
+
+# A garment found (plan 47 · WD7b), once
+script WardrobeFindBeachSlides
+  setflag FLAG_WD_FOUND_BEACH_SLIDES
+  wardrobe find "beach_slides"
+  end

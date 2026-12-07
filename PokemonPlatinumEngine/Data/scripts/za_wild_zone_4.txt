@@ -1,7 +1,13 @@
 # Wild Zone 4, the fenced plaza east of the tower (plan 23 · Z22; docs/mechanics/rulings.md, "The Wild Zones"). Our
-# own words. It opens once Wild Zone 3 has been walked into (FLAG_ZA_WILD_ZONE_4_OPEN). The other sixteen zones are a
-# later session's.
+# own words. It opens once Wild Zone 3 has been walked into (FLAG_ZA_WILD_ZONE_4_OPEN); walking into it opens Wild Zone 5.
 
+
+# Into the zone: the next one opens
+script OnEnter
+  if flag FLAG_ZA_WILD_ZONE_5_OPEN end
+  setflag FLAG_ZA_WILD_ZONE_5_OPEN
+  text "A notice crackled over the city's speakers: Wild Zone 5, in the Bleu District, is open!"
+  end
 
 # The keeper in the gate, until the zone opens
 script Keeper

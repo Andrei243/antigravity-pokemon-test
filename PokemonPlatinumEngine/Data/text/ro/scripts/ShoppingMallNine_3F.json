@@ -1,0 +1,70 @@
+{
+  "Clerk": [
+    {
+      "en": [
+        "Clerk"
+      ],
+      "text": [
+        "Vânzător"
+      ]
+    },
+    {
+      "en": [
+        "Welcome to Unova Style! From Castelia's avenues to Humilau's shore, the whole region's fashions, on one floor."
+      ],
+      "text": [
+        "Bun venit la Unova Style! De pe bulevardele Castelia până pe țărmul Humilau, moda întregii regiuni, pe un singur etaj."
+      ]
+    },
+    {
+      "en": [
+        "Clerk"
+      ],
+      "text": [
+        "Vânzător"
+      ]
+    },
+    {
+      "en": [
+        "Thank you! Come back whenever the season turns. Unova never wears the same thing twice."
+      ],
+      "text": [
+        "Mulțumesc! Revino de câte ori se schimbă anotimpul. Unova nu poartă niciodată același lucru de două ori."
+      ]
+    }
+  ],
+  "Dyer": [
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitor"
+      ]
+    },
+    {
+      "en": [
+        "Bring me a garment and a berry, and I'll give it a colour that's all yours."
+      ],
+      "text": [
+        "Adu-mi o haină și o boabă, și îi dau o culoare numai a ta."
+      ]
+    },
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitor"
+      ]
+    },
+    {
+      "en": [
+        "Done! Let it dry a little and the colour will stay put."
+      ],
+      "text": [
+        "Gata! Las-o să se usuce puțin și culoarea va rămâne."
+      ]
+    }
+  ]
+}
