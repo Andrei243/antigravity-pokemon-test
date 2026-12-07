@@ -64,5 +64,23 @@
         "Ah, și înainte să uit. Cineva ți-a lăsat un bilet la laboratorul meu. Zicea doar: biroul de la sud de Rouge Plaza. L."
       ]
     }
+  ],
+  "WardrobeGiftSundialSkirt": [
+    {
+      "en": [
+        "I wore this skirt to watch the sundial glow. It never glowed. You try!"
+      ],
+      "text": [
+        "Am purtat fusta asta ca să văd cum strălucește cadranul solar. N-a strălucit niciodată. Încearcă tu!"
+      ]
+    },
+    {
+      "en": [
+        "If it hums at you, tell me straight away."
+      ],
+      "text": [
+        "Dacă îți bâzâie ceva, spune-mi pe loc."
+      ]
+    }
   ]
 }

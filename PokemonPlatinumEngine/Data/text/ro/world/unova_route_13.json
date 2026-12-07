@@ -306,6 +306,16 @@
         ]
       }
     },
+    "unova_route_13.chasm_backpack": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
+    },
     "unova_route_13.gather": {
       "name": {
         "en": [

@@ -83,6 +83,16 @@
           "Ai grijă la Pyukumuku de pe nisip. Calcă pe unul și vei afla."
         ]
       }
+    },
+    "hano_beach.beach_slides": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {}

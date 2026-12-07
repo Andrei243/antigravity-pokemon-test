@@ -172,5 +172,23 @@
         "Feribotul s-a desprins de Seafolk Village..."
       ]
     }
+  ],
+  "WardrobeGiftSeafolkShorts": [
+    {
+      "en": [
+        "We jump off the boats in these! I've grown out of them. Do you want them?"
+      ],
+      "text": [
+        "Sărim din bărci cu ei! Mi-au rămas mici. Îi vrei?"
+      ]
+    },
+    {
+      "en": [
+        "Last one into the sea is a Slowpoke!"
+      ],
+      "text": [
+        "Ultimul care intră în mare e un Slowpoke!"
+      ]
+    }
   ]
 }

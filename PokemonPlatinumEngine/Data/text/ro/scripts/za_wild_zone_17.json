@@ -1,0 +1,30 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "A notice crackled over the city's speakers: Wild Zone 18, in the Bleu District, is open!"
+      ],
+      "text": [
+        "Un anunț a trosnit în difuzoarele orașului: Zona Sălbatică 18, din districtul Bleu, e deschisă!"
+      ]
+    }
+  ],
+  "Keeper": [
+    {
+      "en": [
+        "Zone Keeper"
+      ],
+      "text": [
+        "Paznic de Zonă"
+      ]
+    },
+    {
+      "en": [
+        "Wild Zone 17 opens after Zone 16. The city is still counting the Pokémon inside."
+      ],
+      "text": [
+        "Zona Sălbatică 17 se deschide după Zona 16. Orașul încă numără Pokémonii dinăuntru."
+      ]
+    }
+  ]
+}

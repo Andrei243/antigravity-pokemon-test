@@ -44,6 +44,32 @@
     },
     {
       "en": [
+        "Throw balms at it with {key:letsgo}, and keep out of its way when it charges!"
+      ],
+      "text": [
+        "Aruncă balsamuri în el cu {key:letsgo} și ferește-te din calea lui când atacă!"
+      ]
+    },
+    {
+      "en": [
+        "Strike it with balms enough and it will reel. Then send out a Pokémon to battle it, and its fury will ebb all the faster."
+      ],
+      "text": [
+        "Lovește-l cu destule balsamuri și se va clătina. Apoi trimite un Pokémon să se lupte cu el, iar furia lui se va stinge și mai repede."
+      ]
+    }
+  ],
+  "Calmed": [
+    {
+      "en": [
+        "The Absol staggers... then the stone round its neck flares crimson! It's Mega Evolving!"
+      ],
+      "text": [
+        "Absol se clatină... apoi piatra de la gâtul lui se aprinde stacojiu! Face Mega Evoluție!"
+      ]
+    },
+    {
+      "en": [
         "The crimson light went out of the Absol. It shook itself and bounded off over the fence."
       ],
       "text": [
@@ -63,7 +89,17 @@
         "Word went round the city: Wild Zone 2, north of the east ring, is open!"
       ],
       "text": [
-        "S-a dus vestea prin oraș: Zona Sălbatică 2, la nord de inelul estic, e deschisă!"
+        "S-a dus vestea prin oraș: Zona Sălbatică 2, la nord de inelul de est, e deschisă!"
+      ]
+    }
+  ],
+  "DrivenBack": [
+    {
+      "en": [
+        "The Absol's fury was too much! It's prowling the long grass again. Rest a while before you try once more."
+      ],
+      "text": [
+        "Furia lui Absol a fost prea mare! Dă din nou târcoale prin iarba înaltă. Odihnește-te puțin înainte să încerci din nou."
       ]
     }
   ]

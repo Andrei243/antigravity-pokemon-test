@@ -310,5 +310,23 @@
         "Nicio problemă. Valurile nu pleacă nicăieri. Revino când ai chef de călărit valurile!"
       ]
     }
+  ],
+  "WardrobeGiftMalasadaTee": [
+    {
+      "en": [
+        "The malasada shop gave me this tee for my tenth visit. It's my eleventh now. Have it!"
+      ],
+      "text": [
+        "Cofetăria de malasade mi-a dat tricoul ăsta la a zecea vizită. Acum e a unsprezecea. Ia-l!"
+      ]
+    },
+    {
+      "en": [
+        "Wear it in and they might give you a free malasada. No promises."
+      ],
+      "text": [
+        "Intră cu el pe tine și poate îți dau o malasadă gratis. Nu promit nimic."
+      ]
+    }
   ]
 }

@@ -48,5 +48,23 @@
         "Urcă pe Ruta 6 și întreabă la poarta palatului. Spune-le că te trimite Aubert."
       ]
     }
+  ],
+  "WardrobeGiftOldTownShirt": [
+    {
+      "en": [
+        "My husband's old shirt. He says it's for gardening. It's far too nice for that."
+      ],
+      "text": [
+        "Cămașa veche a soțului meu. Zice că e pentru grădinărit. E mult prea frumoasă pentru asta."
+      ]
+    },
+    {
+      "en": [
+        "Wear it round the castle and the keeper will think you're a local."
+      ],
+      "text": [
+        "Poart-o prin jurul castelului și paznicul va crede că ești de-al locului."
+      ]
+    }
   ]
 }

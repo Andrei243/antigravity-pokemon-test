@@ -103,6 +103,16 @@
           "Drumeț Ambroise: Brr. Mai bine mă încălzesc."
         ]
       }
+    },
+    "kalos_route_15.abandoned_backpack": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

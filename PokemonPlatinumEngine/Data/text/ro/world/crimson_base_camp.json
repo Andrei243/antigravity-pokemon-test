@@ -29,6 +29,16 @@
           "Cercetașul din Survey Corps"
         ]
       }
+    },
+    "crimson_base_camp.mire_trousers": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {}

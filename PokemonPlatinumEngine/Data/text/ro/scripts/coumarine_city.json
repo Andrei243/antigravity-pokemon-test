@@ -50,5 +50,23 @@
         "Pe amândouă e iarbă, și Pokémon pe care nimeni nu-i vede pe uscat. Sau așa zic pescarii."
       ]
     }
+  ],
+  "WardrobeGiftGardenersHat": [
+    {
+      "en": [
+        "I've a new hat for the blue beds. You can have my old one, if you'll keep out of them."
+      ],
+      "text": [
+        "Am o pălărie nouă pentru straturile albastre. O poți lua pe cea veche, dacă te ții departe de ele."
+      ]
+    },
+    {
+      "en": [
+        "Shade for you, sun for the flowers. That's fair."
+      ],
+      "text": [
+        "Umbră pentru tine, soare pentru flori. E corect."
+      ]
+    }
   ]
 }

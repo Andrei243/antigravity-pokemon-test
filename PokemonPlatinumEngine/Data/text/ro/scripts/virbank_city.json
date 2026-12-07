@@ -570,5 +570,23 @@
         "Tata e înapoi la cârmă. Acum mă pot întoarce la trupa mea!"
       ]
     }
+  ],
+  "WardrobeGiftBackstageTee": [
+    {
+      "en": [
+        "The band gave me this at the club. It's a size too small for me and my Watchog."
+      ],
+      "text": [
+        "Trupa mi-a dat asta la club. E cu o mărime prea mică pentru mine și pentru Watchog-ul meu."
+      ]
+    },
+    {
+      "en": [
+        "Wear it to the next show and they'll let you stand at the front."
+      ],
+      "text": [
+        "Poart-o la următorul concert și te lasă să stai în față."
+      ]
+    }
   ]
 }

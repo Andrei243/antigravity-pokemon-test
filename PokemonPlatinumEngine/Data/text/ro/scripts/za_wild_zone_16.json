@@ -1,0 +1,30 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "A notice crackled over the city's speakers: Wild Zone 17, in the Vert District, is open!"
+      ],
+      "text": [
+        "Un anunț a trosnit în difuzoarele orașului: Zona Sălbatică 17, din districtul Vert, e deschisă!"
+      ]
+    }
+  ],
+  "Keeper": [
+    {
+      "en": [
+        "Zone Keeper"
+      ],
+      "text": [
+        "Paznic de Zonă"
+      ]
+    },
+    {
+      "en": [
+        "Wild Zone 16 opens after Zone 15. One fence at a time, please."
+      ],
+      "text": [
+        "Zona Sălbatică 16 se deschide după Zona 15. Un gard pe rând, te rog."
+      ]
+    }
+  ]
+}

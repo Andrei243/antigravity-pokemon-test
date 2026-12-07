@@ -492,5 +492,23 @@
         "Pokémon World Tournament e la sud de oraș. Nu mă face să aștept!"
       ]
     }
+  ],
+  "WardrobeGiftDocksideCap": [
+    {
+      "en": [
+        "A sailor left this cap on the quay. You look like you could use a cap."
+      ],
+      "text": [
+        "Un marinar și-a uitat șapca pe chei. Parcă ți-ar prinde bine o șapcă."
+      ]
+    },
+    {
+      "en": [
+        "Keep the peak low when the wind blows off the docks."
+      ],
+      "text": [
+        "Ține cozorocul lăsat când bate vântul dinspre docuri."
+      ]
+    }
   ]
 }

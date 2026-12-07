@@ -1,0 +1,78 @@
+{
+  "displayName": {
+    "en": [
+      "Boutique"
+    ],
+    "text": [
+      "Butic"
+    ]
+  },
+  "people": {
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzător"
+        ]
+      }
+    },
+    "dyer": {
+      "name": {
+        "en": [
+          "Dyer"
+        ],
+        "text": [
+          "Vopsitor"
+        ]
+      }
+    },
+    "shopper": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Cumpărător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Downstairs is for every day. Up here is for the day you want the whole boulevard to turn and look."
+        ],
+        "text": [
+          "Jos e pentru fiecare zi. Aici sus e pentru ziua în care vrei ca tot bulevardul să se întoarcă să se uite."
+        ]
+      }
+    },
+    "shopper_2": {
+      "name": {
+        "en": [
+          "Gentleman"
+        ],
+        "text": [
+          "Gentleman"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I came in for a tie and I've been here an hour. The cut of this coat... magnifique."
+        ],
+        "text": [
+          "Am intrat după o cravată și stau aici de o oră. Croiala paltonului ăstuia... magnifique."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "6,2": {
+      "en": [
+        "2F: Couture. Lumiose's own, made to measure."
+      ],
+      "text": [
+        "Et. 2: Couture. Creații Lumiose, făcute pe măsură."
+      ]
+    }
+  }
+}

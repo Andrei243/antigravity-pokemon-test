@@ -1,4 +1,14 @@
 {
+  "OnEnter": [
+    {
+      "en": [
+        "A notice crackled over the city's speakers: Wild Zone 5, in the Bleu District, is open!"
+      ],
+      "text": [
+        "Un anunț a trosnit în difuzoarele orașului: Zona Sălbatică 5, din districtul Bleu, e deschisă!"
+      ]
+    }
+  ],
   "Keeper": [
     {
       "en": [

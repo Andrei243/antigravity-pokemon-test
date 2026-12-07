@@ -310,5 +310,23 @@
         "Pa! Pa-pa!"
       ]
     }
+  ],
+  "WardrobeGiftFlightTrousers": [
+    {
+      "en": [
+        "Rangers and pilots both need strong knees. These trousers have plenty. Here."
+      ],
+      "text": [
+        "Și rangerii, și piloții au nevoie de genunchi puternici. Pantalonii ăștia au din belșug. Poftim."
+      ]
+    },
+    {
+      "en": [
+        "They've climbed in and out of more cargo planes than I can count."
+      ],
+      "text": [
+        "Au urcat și coborât din mai multe avioane de marfă decât pot număra."
+      ]
+    }
   ]
 }

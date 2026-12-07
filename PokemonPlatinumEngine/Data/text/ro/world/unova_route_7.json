@@ -277,6 +277,16 @@
           "Pasarelele din față sunt înălțate. Stai nemișcat pe una și vântul te va mătura de acolo!"
         ]
       }
+    },
+    "unova_route_7.drift_trousers": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

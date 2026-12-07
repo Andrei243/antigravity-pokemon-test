@@ -233,6 +233,16 @@
           "{rival}"
         ]
       }
+    },
+    "lacunosa_town.curfew_shirt": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

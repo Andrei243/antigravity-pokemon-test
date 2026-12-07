@@ -148,6 +148,70 @@
         ]
       }
     },
+    "jubilife_village.thatch_hat": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
+    },
+    "jubilife_village.cobbler": {
+      "name": {
+        "en": [
+          "Cobbler"
+        ],
+        "text": [
+          "Cizmar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A pair of sandals takes me three days. The Survey Corps wears out a pair in two."
+        ],
+        "text": [
+          "O pereche de sandale îmi ia trei zile. Corpul de Cercetare tocește o pereche în două."
+        ]
+      }
+    },
+    "jubilife_village.dyer": {
+      "name": {
+        "en": [
+          "Dyer"
+        ],
+        "text": [
+          "Vopsitor"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Woad leaves make the bluest blue. My hands are blue for good now, mind."
+        ],
+        "text": [
+          "Frunzele de drob dau cel mai albastru albastru. Acum mâinile mi-au rămas albastre pe veci, să știi."
+        ]
+      }
+    },
+    "jubilife_village.weaver": {
+      "name": {
+        "en": [
+          "Weaver"
+        ],
+        "text": [
+          "Țesător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The loom's been busy all winter. There's more cloth in this village than people to wear it."
+        ],
+        "text": [
+          "Războiul de țesut a lucrat toată iarna. În satul ăsta e mai multă țesătură decât oameni care s-o poarte."
+        ]
+      }
+    },
     "jubilife_village.Festival_christmas": {
       "name": {
         "en": [
