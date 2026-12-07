@@ -39,6 +39,16 @@
           "Îngrijitorul taberei"
         ]
       }
+    },
+    "obsidian_base_camp.survey_pack": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {}

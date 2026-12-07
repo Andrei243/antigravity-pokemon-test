@@ -1,0 +1,70 @@
+{
+  "Clerk": [
+    {
+      "en": [
+        "Clothier"
+      ],
+      "text": [
+        "Croitor"
+      ]
+    },
+    {
+      "en": [
+        "Welcome! Everything here was cut and sewn in the village, from wool our own Wooloo gave us."
+      ],
+      "text": [
+        "Bun venit! Tot ce vezi aici a fost croit și cusut în sat, din lâna dată de Wooloo-ii noștri."
+      ]
+    },
+    {
+      "en": [
+        "Clothier"
+      ],
+      "text": [
+        "Croitor"
+      ]
+    },
+    {
+      "en": [
+        "Wear it well. The wilds are hard on cloth, so mind the brambles."
+      ],
+      "text": [
+        "Poartă-l cu drag. Sălbăticia e aspră cu țesăturile, așa că ai grijă la mărăcini."
+      ]
+    }
+  ],
+  "Dyer": [
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitor"
+      ]
+    },
+    {
+      "en": [
+        "Bring me a garment and a berry, and I'll steep it in a colour of the land."
+      ],
+      "text": [
+        "Adu-mi o haină și o boabă, și o înmoi într-o culoare a pământului."
+      ]
+    },
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitor"
+      ]
+    },
+    {
+      "en": [
+        "Let it dry by the hearth tonight, and the colour will hold."
+      ],
+      "text": [
+        "Las-o să se usuce la vatră în seara asta și culoarea va ține."
+      ]
+    }
+  ]
+}

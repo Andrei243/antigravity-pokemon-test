@@ -468,5 +468,23 @@
         "Kukui te așteaptă la portul din Hau'oli cu barca lui. Urmează insula Akala, iar kahuna ei nu te va menaja!"
       ]
     }
+  ],
+  "WardrobeGiftFestivalHeadband": [
+    {
+      "en": [
+        "Festival headbands! This one's the last of the batch. For you, nothing at all."
+      ],
+      "text": [
+        "Benzi de cap de festival! Asta e ultima din lot. Pentru tine, gratis."
+      ]
+    },
+    {
+      "en": [
+        "Wear it to the festival and dance with everyone."
+      ],
+      "text": [
+        "Poart-o la festival și dansează cu toată lumea."
+      ]
+    }
   ]
 }

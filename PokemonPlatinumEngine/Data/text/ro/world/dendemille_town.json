@@ -35,6 +35,16 @@
           "Un Antrenor a trecut prin oraș călare pe un Mamoswine săptămâna trecută! Pe ăștia nu-i oprește nimic, nici măcar zăpada adâncă."
         ]
       }
+    },
+    "dendemille_town.miller_beanie": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

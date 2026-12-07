@@ -133,6 +133,16 @@
           "Puști Ikaika: Poate mai aștept un an."
         ]
       }
+    },
+    "akala_route_4.pasture_trousers": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

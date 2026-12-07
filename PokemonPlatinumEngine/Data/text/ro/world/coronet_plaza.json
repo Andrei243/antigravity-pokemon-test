@@ -19,6 +19,16 @@
           "Gardianul Corvin"
         ]
       }
+    },
+    "coronet_plaza.pilgrim_shirt": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {}

@@ -222,5 +222,23 @@
         "Mai întâi trebuie să aflăm unde sunt. Hai să ne despărțim! Tu verifici Ruta 22, la vest de oraș. Eu mă uit de-a lungul țărmului. Clar?"
       ]
     }
+  ],
+  "WardrobeGiftShallowsSkirt": [
+    {
+      "en": [
+        "I brought two summer skirts and I only ever wear one. Have the other!"
+      ],
+      "text": [
+        "Am adus două fuste de vară și o port doar pe una. Ia-o pe cealaltă!"
+      ]
+    },
+    {
+      "en": [
+        "Light and cool. You'll want nothing else in Humilau."
+      ],
+      "text": [
+        "Ușoară și răcoroasă. Nu vei vrea altceva în Humilau."
+      ]
+    }
   ]
 }

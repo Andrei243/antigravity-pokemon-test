@@ -29,6 +29,16 @@
           "Cercetașul din Survey Corps"
         ]
       }
+    },
+    "coronet_base_camp.highland_shirt": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {}

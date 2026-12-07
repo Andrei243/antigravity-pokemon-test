@@ -290,6 +290,16 @@
         ]
       }
     },
+    "unova_route_5.freight_backpack": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
+    },
     "bianca": {
       "name": {
         "en": [

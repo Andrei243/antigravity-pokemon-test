@@ -61,6 +61,16 @@
           "Centură Neagră Léon: Fără suflare..."
         ]
       }
+    },
+    "kalos_route_18.terminus_backpack": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

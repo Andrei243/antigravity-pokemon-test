@@ -144,5 +144,23 @@
         "Du mai întâi harta prietenului tău. Ruta 20 e la est de aici."
       ]
     }
+  ],
+  "WardrobeGiftBellTee": [
+    {
+      "en": [
+        "I printed far too many of these for the bell's birthday. Take one, please!"
+      ],
+      "text": [
+        "Am tipărit mult prea multe pentru aniversarea clopotului. Ia unul, te rog!"
+      ]
+    },
+    {
+      "en": [
+        "The bell is two hundred years old this spring. The tee is a little younger."
+      ],
+      "text": [
+        "Clopotul împlinește două sute de ani în primăvara asta. Tricoul e ceva mai tânăr."
+      ]
+    }
   ]
 }

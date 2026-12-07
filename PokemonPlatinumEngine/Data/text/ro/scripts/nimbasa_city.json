@@ -464,5 +464,23 @@
         "Ascultă. Umple Pokédexul ăla, devino tot mai puternic și continuă să mă sprijini. Contez pe tine!"
       ]
     }
+  ],
+  "WardrobeGiftRunwayBow": [
+    {
+      "en": [
+        "I bought this bow to wear on the runway one day. You'd suit it better!"
+      ],
+      "text": [
+        "Am cumpărat fundița asta ca să o port într-o zi pe podium. Ție ți-ar sta mai bine!"
+      ]
+    },
+    {
+      "en": [
+        "Walk tall in it. That's what Elesa would say."
+      ],
+      "text": [
+        "Umblă mândru cu ea. Așa ar spune Elesa."
+      ]
+    }
   ]
 }

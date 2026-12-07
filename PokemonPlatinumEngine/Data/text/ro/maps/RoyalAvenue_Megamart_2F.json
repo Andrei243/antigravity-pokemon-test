@@ -1,0 +1,78 @@
+{
+  "displayName": {
+    "en": [
+      "Royal Avenue"
+    ],
+    "text": [
+      "Royal Avenue"
+    ]
+  },
+  "people": {
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzător"
+        ]
+      }
+    },
+    "dyer": {
+      "name": {
+        "en": [
+          "Dyer"
+        ],
+        "text": [
+          "Vopsitor"
+        ]
+      }
+    },
+    "shopper": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Cumpărător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A shirt for each island! Melemele's flowers, Akala's fire, Ula'ula's snow, Poni's sea. I'll take all four."
+        ],
+        "text": [
+          "Câte o cămașă pentru fiecare insulă! Florile din Melemele, focul din Akala, zăpada din Ula'ula, marea din Poni. Le iau pe toate patru."
+        ]
+      }
+    },
+    "shopper_2": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Cumpărător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Sandals first, then a hat. The sun here doesn't forgive anybody who shops the other way round."
+        ],
+        "text": [
+          "Mai întâi sandalele, apoi pălăria. Soarele de aici nu iartă pe nimeni care cumpără invers."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "8,2": {
+      "en": [
+        "2F: Island Wear. Shirts, sandals and hats for every island's sun."
+      ],
+      "text": [
+        "Et. 2: Island Wear. Cămăși, sandale și pălării pentru soarele fiecărei insule."
+      ]
+    }
+  }
+}

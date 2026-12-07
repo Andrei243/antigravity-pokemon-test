@@ -184,5 +184,23 @@
         "Feribotul s-a desprins de debarcaderul din Malie City și a pornit peste mare spre insula Poni..."
       ]
     }
+  ],
+  "WardrobeGiftGardenSandals": [
+    {
+      "en": [
+        "I bought these sandals for the tea house, but they pinch. You might like them."
+      ],
+      "text": [
+        "Am cumpărat sandalele astea pentru ceainărie, dar mă strâng. Poate îți plac ție."
+      ]
+    },
+    {
+      "en": [
+        "They clack on the garden's stones. Very relaxing."
+      ],
+      "text": [
+        "Plescăie pe pietrele grădinii. Foarte relaxant."
+      ]
+    }
   ]
 }

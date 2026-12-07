@@ -61,6 +61,16 @@
           "{rival}"
         ]
       }
+    },
+    "kalos_route_14.swamp_shoes": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

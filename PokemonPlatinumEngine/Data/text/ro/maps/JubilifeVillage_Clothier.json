@@ -1,0 +1,60 @@
+{
+  "displayName": {
+    "en": [
+      "Clothier"
+    ],
+    "text": [
+      "Croitor"
+    ]
+  },
+  "people": {
+    "clerk": {
+      "name": {
+        "en": [
+          "Clothier"
+        ],
+        "text": [
+          "Croitor"
+        ]
+      }
+    },
+    "dyer": {
+      "name": {
+        "en": [
+          "Dyer"
+        ],
+        "text": [
+          "Vopsitor"
+        ]
+      }
+    },
+    "shopper": {
+      "name": {
+        "en": [
+          "Galaxy Member"
+        ],
+        "text": [
+          "Membru Galaxy"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The team's uniform keeps the rain off, but a scarf of my own keeps my spirits up."
+        ],
+        "text": [
+          "Uniforma echipei mă ferește de ploaie, dar o eșarfă a mea îmi ține moralul sus."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "5,2": {
+      "en": [
+        "Clothier: garments cut and sewn in the village, and dyed to order."
+      ],
+      "text": [
+        "Croitorie: haine croite și cusute în sat, vopsite la comandă."
+      ]
+    }
+  }
+}

@@ -130,5 +130,23 @@
         "Două ștampile gata, încă două! Nici ceilalți kahuna nu te vor menaja."
       ]
     }
+  ],
+  "WardrobeGiftJewelSkirt": [
+    {
+      "en": [
+        "This skirt was the colour of a stone in Olivia's shop. It never suited me. You have it."
+      ],
+      "text": [
+        "Fusta asta avea culoarea unei pietre din magazinul Oliviei. Nu mi-a stat niciodată bine. Ia-o tu."
+      ]
+    },
+    {
+      "en": [
+        "A stone shines when it's polished. So does a skirt when it's worn."
+      ],
+      "text": [
+        "O piatră strălucește când e șlefuită. La fel și o fustă când e purtată."
+      ]
+    }
   ]
 }
