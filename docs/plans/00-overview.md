@@ -104,6 +104,10 @@ Written on 2026-11-07 from every open plan's status list and its "Needs and give
 
 **Beside every wave** (not counted in its six): **the shots pass** (Sonnet high, GPU): the previous wave's owed shots taken in a worktree of the merged tree, looked at, and their faults fixed or listed (16 · T11's owed `diff` of `all` is folded into the first pass that has time); and **17 · N6** (Sonnet): Romanian for every line the previous wave wrote, then `TextTool report` and the voice catalogue's `--add-missing`.
 
+### Merged 2026-12-07 (wave 124)
+
+Run one step at a time (the user's word of 2026-12-07), each merged into `main` and E: synced as it finished: 47 · WD7b (the drawn clothing stores of Unova, Kalos, Alola and Hisui, 70 floor rows, 60 scattered garments to confirm; 34 rows wait for WD4), 23 · Z22's second part (all 20 Wild Zones, the rogue's field phase, `profile`'s `lumiose_zone`; not ticked: the user's timing and look), 46 · CP20's second sitting (the plateau's land reshaped, story version 31 for saves with the old objective 1099; not ticked: II-1 needs a fourth gym), a shots pass for waves 122 and 123 ([WAVE-124-SHOTS.md](decisions/WAVE-124-SHOTS.md)) and 17 · N6 twice (every line to wave 124's end in Romanian). Owed: garment names in Romanian (they have no home: a code change), WD7b's shots (listed in plan 47), the user's timing of the busiest Wild Zone, the plateau's stone faces as real models, and Romanian for wave 125's lines. Full suite on the merged tree: 6 failures of 29,649, all test lists or Romanian, fixed the same day.
+
 ### Merged 2026-12-06 (wave 123)
 
 46 · CP20's first sitting (Carpathia's plateau towns; not ticked: II-1 needs a fourth gym, and the mountains and stone faces want reshaping), 23 · Z22's first part (Rogue Mega battles and 4 of the 20 Wild Zones; not ticked) and 47 · WD7a (the clothing floors of Veilstone, Celadon, Goldenrod and Lilycove; 45 floor rows wait for WD4). Owed to a shots pass: WD7a's, listed in plan 47. Owed to 17 · N6: this wave's lines. 46 · CP18 to CP19 and 23 · Z20 to Z21's first part were merged before it; the tables below are older than they are.
