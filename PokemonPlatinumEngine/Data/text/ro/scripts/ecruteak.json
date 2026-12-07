@@ -40,5 +40,23 @@
         "Îl găsesc și îl fac al meu. Și ai face bine să nu-mi stai în cale, {player}."
       ]
     }
+  ],
+  "WardrobeGiftDancersBow": [
+    {
+      "en": [
+        "A dancer dropped this bow and told me to give it to someone who walks gracefully. Close enough!"
+      ],
+      "text": [
+        "O dansatoare a scăpat fundița asta și mi-a zis s-o dau cuiva care merge cu grație. Destul de aproape!"
+      ]
+    },
+    {
+      "en": [
+        "The theatre would approve, I think."
+      ],
+      "text": [
+        "Cred că teatrul ar fi de acord."
+      ]
+    }
   ]
 }

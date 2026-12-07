@@ -102,10 +102,10 @@
   "signs": {
     "CeladonCity_DepartmentStore_1F_EventScript_LayoutSign": {
       "en": [
-        "2F: Trainer's Market. 3F: TV Games.\n4F: Gifts. 5F: Drugstore. Roof: Square."
+        "2F: Trainer's Market. 3F: TV Games.\n4F: Gifts. 5F: Drugstore. 6F: Fashion. Roof."
       ],
       "text": [
-        "Et. 2: Piața Antrenorului. Et. 3: Jocuri.\nEt. 4: Cadouri. Et. 5: Farmacie. Terasă."
+        "Et. 2: Piața Antrenorului. Et. 3: Jocuri.\nEt. 4: Cadouri. Et. 5: Farmacie. Et. 6: Modă. Terasă."
       ]
     },
     "CeladonCity_DepartmentStore_1F_EventScript_FloorSign": {

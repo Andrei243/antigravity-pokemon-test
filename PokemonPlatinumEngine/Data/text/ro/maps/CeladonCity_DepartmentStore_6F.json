@@ -1,0 +1,78 @@
+{
+  "displayName": {
+    "en": [
+      "Celadon Dept. Store"
+    ],
+    "text": [
+      "Magazinul Universal Celadon"
+    ]
+  },
+  "people": {
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzătoarea"
+        ]
+      }
+    },
+    "dyer": {
+      "name": {
+        "en": [
+          "Dyer"
+        ],
+        "text": [
+          "Vopsitorul"
+        ]
+      }
+    },
+    "shopper": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Clienta"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "My mother wore a visor just like these. Now they are back in fashion!"
+        ],
+        "text": [
+          "Mama purta un cozoroc exact ca ăștia. Acum au revenit la modă!"
+        ]
+      }
+    },
+    "shopper_2": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Clientul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A wide hat and a good day in the sun. What more could anyone ask?"
+        ],
+        "text": [
+          "O pălărie cu boruri largi și o zi bună la soare. Ce-ți mai trebuie?"
+        ]
+      }
+    }
+  },
+  "signs": {
+    "8,2": {
+      "en": [
+        "6F: Kanto Classics"
+      ],
+      "text": [
+        "Et. 6: Clasice din Kanto"
+      ]
+    }
+  }
+}

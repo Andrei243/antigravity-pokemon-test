@@ -1,0 +1,30 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "A notice crackled over the city's speakers: Wild Zone 4, the plaza east of the tower, is open!"
+      ],
+      "text": [
+        "Un anunț a hârâit în difuzoarele orașului: Zona Sălbatică 4, piața de la est de turn, e deschisă!"
+      ]
+    }
+  ],
+  "Keeper": [
+    {
+      "en": [
+        "Zone Keeper"
+      ],
+      "text": [
+        "Paznicul zonei"
+      ]
+    },
+    {
+      "en": [
+        "Wild Zone 3 opens after Zone 2. One zone at a time; the city can only fence so much ground in a week."
+      ],
+      "text": [
+        "Zona Sălbatică 3 se deschide după Zona 2. Câte o zonă pe rând; orașul nu poate îngrădi decât atâta teren pe săptămână."
+      ]
+    }
+  ]
+}

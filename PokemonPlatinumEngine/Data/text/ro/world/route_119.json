@@ -571,6 +571,16 @@
           "Chitarist Fabian: Am pierdut ritmul."
         ]
       }
+    },
+    "route_119.ranger_backpack": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

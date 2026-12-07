@@ -366,5 +366,23 @@
         "Exerciții pentru orice Pokémon, gratuit. Antrenează-te mult, antrenează-te des!"
       ]
     }
+  ],
+  "WardrobeGiftSunyshoreSneakers": [
+    {
+      "en": [
+        "I bought two pairs by mistake. Yellow is a good colour on a traveller."
+      ],
+      "text": [
+        "Am cumpărat din greșeală două perechi. Galbenul e o culoare bună pentru un călător."
+      ]
+    },
+    {
+      "en": [
+        "Run along the walkways and show them off!"
+      ],
+      "text": [
+        "Fugi pe pasarele și arată-i-le tuturor!"
+      ]
+    }
   ]
 }

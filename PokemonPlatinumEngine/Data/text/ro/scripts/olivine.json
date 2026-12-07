@@ -228,5 +228,41 @@
         "Acolo jos e biroul administratorului. Hai, treci. Te vei întoarce mai repede decât ai intrat."
       ]
     }
+  ],
+  "WardrobeGiftBeaconStripes": [
+    {
+      "en": [
+        "Every lighthouse keeper's friend gets a striped shirt. Consider yourself a friend."
+      ],
+      "text": [
+        "Fiecare prieten al paznicului de far primește o cămașă în dungi. Consideră-te prieten."
+      ]
+    },
+    {
+      "en": [
+        "Now the ships can see you coming."
+      ],
+      "text": [
+        "Acum corăbiile te văd de departe."
+      ]
+    }
+  ],
+  "WardrobeGiftLighthouseBackpack": [
+    {
+      "en": [
+        "Won this canvas pack at cards in the café. I already carry all I own."
+      ],
+      "text": [
+        "Am câștigat rucsacul ăsta de pânză la cărți, în cafenea. Deja duc cu mine tot ce am."
+      ]
+    },
+    {
+      "en": [
+        "Smells of salt. They all do round here."
+      ],
+      "text": [
+        "Miroase a sare. Toate miros, pe-aici."
+      ]
+    }
   ]
 }

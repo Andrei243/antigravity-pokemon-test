@@ -468,5 +468,23 @@
         "Acolo jos e biroul administratorului. Hai, treci. Te vei întoarce mai repede decât ai intrat."
       ]
     }
+  ],
+  "WardrobeGiftRibbonBow": [
+    {
+      "en": [
+        "I wore this bow the day he proposed. It should go somewhere cheerful now."
+      ],
+      "text": [
+        "Am purtat fundița asta în ziua în care m-a cerut de soție. Acum ar trebui să ajungă undeva vesel."
+      ]
+    },
+    {
+      "en": [
+        "My, how bright it looks on you."
+      ],
+      "text": [
+        "Vai, ce bine arată pe tine."
+      ]
+    }
   ]
 }

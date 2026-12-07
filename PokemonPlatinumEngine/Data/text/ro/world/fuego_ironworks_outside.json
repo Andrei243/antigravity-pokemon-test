@@ -1,5 +1,16 @@
 {
-  "people": {},
+  "people": {
+    "fuego_ironworks_outside.iron_trousers": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
+    }
+  },
   "signs": {
     "signboard": {
       "en": [

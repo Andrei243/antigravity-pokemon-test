@@ -195,6 +195,16 @@
           "Căpitanul"
         ]
       }
+    },
+    "canalave_city.canalave_stripes": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

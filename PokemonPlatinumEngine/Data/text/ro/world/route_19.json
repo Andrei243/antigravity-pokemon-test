@@ -311,6 +311,16 @@
           "Soră și frate Luc: Soră, am pierdut..."
         ]
       }
+    },
+    "route_19.seafoam_tee": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

@@ -16,5 +16,23 @@
         "L-ai învins pe Falkner? Atunci Insigna Zefir e a ta. Orașul Violet o să vorbească despre asta săptămâni întregi!"
       ]
     }
+  ],
+  "WardrobeGiftSproutHeadband": [
+    {
+      "en": [
+        "I stitched this for a pupil of the tower who never came to fetch it. You take it."
+      ],
+      "text": [
+        "Am cusut-o pentru un elev al turnului care n-a mai venit s-o ia. Ia-o tu."
+      ]
+    },
+    {
+      "en": [
+        "Bend as the Sprout Tower bends, and you won't break."
+      ],
+      "text": [
+        "Îndoaie-te cum se îndoaie Sprout Tower, și n-o să te frângi."
+      ]
+    }
   ]
 }

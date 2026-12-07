@@ -308,5 +308,23 @@
         "„Spațiul se întinde și nu se sfârșește niciodată... iar sufletele noastre sunt largi cât spațiul...”"
       ]
     }
+  ],
+  "WardrobeGiftExplorerBackpack": [
+    {
+      "en": [
+        "I've retired from climbing ruins. My old pack deserves another adventure."
+      ],
+      "text": [
+        "M-am retras din cățăratul prin ruine. Rucsacul meu vechi merită o nouă aventură."
+      ]
+    },
+    {
+      "en": [
+        "There's still a little sand at the bottom. Good luck sand."
+      ],
+      "text": [
+        "Mai e puțin nisip pe fund. Nisip norocos."
+      ]
+    }
   ]
 }

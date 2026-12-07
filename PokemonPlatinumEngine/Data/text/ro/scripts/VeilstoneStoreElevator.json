@@ -11,32 +11,34 @@
     {
       "en": [
         "To which floor may I take you?",
+        "ROOFTOP",
         "5F",
         "4F",
         "3F",
-        "2F",
-        "1F OR B1F",
+        "LOWER FLOORS",
         "NEVER MIND"
       ],
       "text": [
         "La ce etaj te duc?",
+        "TERASA",
         "ETAJUL 5",
         "ETAJUL 4",
         "ETAJUL 3",
-        "ETAJUL 2",
-        "PARTER SAU SUBSOL",
+        "ETAJELE DE JOS",
         "LASĂ"
       ]
     },
     {
       "en": [
-        "The ground floor, or the basement?",
+        "The second floor, the ground floor or the basement?",
+        "2F",
         "1F",
         "B1F",
         "NEVER MIND"
       ],
       "text": [
-        "Parterul sau subsolul?",
+        "Etajul doi, parterul sau subsolul?",
+        "ETAJUL 2",
         "PARTER",
         "SUBSOL",
         "LASĂ"
@@ -60,10 +62,18 @@
     },
     {
       "en": [
-        "Fifth floor: the Rooftop Plaza, for a breath of air between purchases."
+        "Rooftop: the Rooftop Plaza, for a breath of air between purchases."
       ],
       "text": [
-        "Etajul cinci: Terasa, pentru o gură de aer între cumpărături."
+        "Terasa: pentru o gură de aer între cumpărături."
+      ]
+    },
+    {
+      "en": [
+        "Fifth floor: Sinnoh Wear, clothes from every corner of the region."
+      ],
+      "text": [
+        "Etajul cinci: Haine din Sinnoh, din fiecare colț al regiunii."
       ]
     },
     {

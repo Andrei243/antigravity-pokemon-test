@@ -379,6 +379,16 @@
           "Scoici"
         ]
       }
+    },
+    "route_104.trick_backpack": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

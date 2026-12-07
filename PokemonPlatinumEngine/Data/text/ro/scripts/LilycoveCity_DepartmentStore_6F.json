@@ -1,0 +1,70 @@
+{
+  "Clerk": [
+    {
+      "en": [
+        "Clerk"
+      ],
+      "text": [
+        "Vânzătoarea"
+      ]
+    },
+    {
+      "en": [
+        "Welcome to Hoenn Wear! Everything for sea and sun."
+      ],
+      "text": [
+        "Bine ai venit la Haine din Hoenn! Tot ce-ți trebuie pentru mare și soare."
+      ]
+    },
+    {
+      "en": [
+        "Clerk"
+      ],
+      "text": [
+        "Vânzătoarea"
+      ]
+    },
+    {
+      "en": [
+        "Enjoy the sunshine!"
+      ],
+      "text": [
+        "Bucură-te de soare!"
+      ]
+    }
+  ],
+  "Dyer": [
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitorul"
+      ]
+    },
+    {
+      "en": [
+        "The sea gives me ideas for colours. Shall I try one on your clothes?"
+      ],
+      "text": [
+        "Marea îmi dă idei de culori. Să încerc una pe hainele tale?"
+      ]
+    },
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitorul"
+      ]
+    },
+    {
+      "en": [
+        "Give it a little while to dry, and the colour will stay."
+      ],
+      "text": [
+        "Las-o puțin să se usuce, și culoarea o să rămână."
+      ]
+    }
+  ]
+}

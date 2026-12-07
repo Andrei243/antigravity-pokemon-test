@@ -105,6 +105,16 @@
           "Celebi"
         ]
       }
+    },
+    "ilex_forest.ilex_shirt": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

@@ -118,5 +118,23 @@
         "Eu mă duc acasă, la căsuța mea. Mi-or fi dus dorul PC-urile! Ne vedem!"
       ]
     }
+  ],
+  "WardrobeGiftLavaRunners": [
+    {
+      "en": [
+        "My grandson left these running shoes by the door. He has outgrown them."
+      ],
+      "text": [
+        "Nepotul meu și-a lăsat pantofii ăștia de alergat lângă ușă. I-a crescut."
+      ]
+    },
+    {
+      "en": [
+        "The ground is warm here. In those, you won't notice."
+      ],
+      "text": [
+        "Pământul e cald pe-aici. Cu ăștia n-o să simți."
+      ]
+    }
   ]
 }

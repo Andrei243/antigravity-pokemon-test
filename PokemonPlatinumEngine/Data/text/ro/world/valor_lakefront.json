@@ -125,6 +125,16 @@
           "Un Pokétch care să adulmece lucrurile pierdute mi-ar prinde tare bine acum..."
         ]
       }
+    },
+    "valor_lakefront.lake_tee": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

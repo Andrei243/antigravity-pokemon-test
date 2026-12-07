@@ -645,6 +645,16 @@
           "Tufă de ierburi"
         ]
       }
+    },
+    "route_110.mach_sneakers": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

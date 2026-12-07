@@ -133,6 +133,16 @@
           "Vânător de insecte James: Tot mă adoră. Cred."
         ]
       }
+    },
+    "petalburg_woods.canopy_skirt": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

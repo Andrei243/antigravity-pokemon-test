@@ -264,5 +264,23 @@
         "Treaba de azi e făcută. Treci mâine."
       ]
     }
+  ],
+  "WardrobeGiftMeadowBow": [
+    {
+      "en": [
+        "You look like someone who stops to smell the flowers. I tied this bow myself!"
+      ],
+      "text": [
+        "Arăți ca cineva care se oprește să miroasă florile. Fundița asta am legat-o chiar eu!"
+      ]
+    },
+    {
+      "en": [
+        "There. Now you match the flower beds."
+      ],
+      "text": [
+        "Gata. Acum te asortezi cu straturile de flori."
+      ]
+    }
   ]
 }

@@ -201,6 +201,16 @@
           "Stâncă"
         ]
       }
+    },
+    "route_208.berry_backpack": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

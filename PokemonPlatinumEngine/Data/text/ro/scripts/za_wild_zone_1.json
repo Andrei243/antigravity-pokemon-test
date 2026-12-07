@@ -1,0 +1,70 @@
+{
+  "Keeper": [
+    {
+      "en": [
+        "Zone Keeper"
+      ],
+      "text": [
+        "Paznicul zonei"
+      ]
+    },
+    {
+      "en": [
+        "Ah, a guest of Hotel Z! Wild Zone 1 is open to you. Mind the long grass, and mind the Absol."
+      ],
+      "text": [
+        "A, un oaspete de la Hotel Z! Zona Sălbatică 1 îți e deschisă. Ai grijă la iarba înaltă, și ai grijă la Absol."
+      ]
+    },
+    {
+      "en": [
+        "Wild Zone 1 isn't open yet. Find somewhere to stay in the city first; Hotel Z on the south square takes everyone."
+      ],
+      "text": [
+        "Zona Sălbatică 1 nu e încă deschisă. Mai întâi găsește-ți un loc de stat în oraș; Hotel Z din piața de sud primește pe toată lumea."
+      ]
+    }
+  ],
+  "RogueAbsol": [
+    {
+      "en": [
+        "The Absol's horn crackles with a wild light! The stone round its neck is burning!"
+      ],
+      "text": [
+        "Cornul lui Absol trosnește cu o lumină sălbatică! Piatra de la gâtul lui arde!"
+      ]
+    },
+    {
+      "en": [
+        "Calm the Absol?"
+      ],
+      "text": [
+        "Îl liniștești pe Absol?"
+      ]
+    },
+    {
+      "en": [
+        "The crimson light went out of the Absol. It shook itself and bounded off over the fence."
+      ],
+      "text": [
+        "Lumina purpurie s-a stins din Absol. S-a scuturat și a sărit peste gard."
+      ]
+    },
+    {
+      "en": [
+        "Something was left glittering in the grass..."
+      ],
+      "text": [
+        "A rămas ceva sclipind în iarbă..."
+      ]
+    },
+    {
+      "en": [
+        "Word went round the city: Wild Zone 2, north of the east ring, is open!"
+      ],
+      "text": [
+        "Vestea s-a dus prin tot orașul: Zona Sălbatică 2, la nord de inelul de est, e deschisă!"
+      ]
+    }
+  ]
+}

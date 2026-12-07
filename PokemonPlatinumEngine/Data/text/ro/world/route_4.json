@@ -81,6 +81,16 @@
           "Domnișoară Crissy: Atâta antrenament, și tot m-ai învins. Nu e corect!"
         ]
       }
+    },
+    "route_4.moonstone_trousers": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

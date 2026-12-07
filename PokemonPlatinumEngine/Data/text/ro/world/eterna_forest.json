@@ -247,6 +247,16 @@
           "Vânător de insecte Donald: Luptă cu un Burmy într-o peșteră sau printre clădiri și își face o mantie nouă. Le vreau pe toate trei!"
         ]
       }
+    },
+    "eterna_forest.chateau_shirt": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

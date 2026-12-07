@@ -11,18 +11,32 @@
     {
       "en": [
         "Welcome to the Lilycove Department Store. Which floor would you like?",
+        "6F",
         "5F",
         "4F",
         "3F",
+        "LOWER FLOORS",
+        "Exit"
+      ],
+      "text": [
+        "Bine ai venit la Magazinul Universal Lilycove. La ce etaj dorești să mergi?",
+        "6F",
+        "5F",
+        "4F",
+        "3F",
+        "ETAJELE DE JOS",
+        "Ieșire"
+      ]
+    },
+    {
+      "en": [
+        "The second floor or the ground floor?",
         "2F",
         "1F",
         "Exit"
       ],
       "text": [
-        "Bine ai venit la Lilycove Department Store. La ce etaj dorești să mergi?",
-        "5F",
-        "4F",
-        "3F",
+        "Etajul doi sau parterul?",
         "2F",
         "1F",
         "Ieșire"

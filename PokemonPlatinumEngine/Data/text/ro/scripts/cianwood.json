@@ -116,5 +116,23 @@
         "Voi continua să caut. Suicune nu e departe. Data viitoare, eu voi fi cel pe care îl așteaptă!"
       ]
     }
+  ],
+  "WardrobeGiftWhirlTee": [
+    {
+      "en": [
+        "My mum makes these for the boat people. She says travellers count too."
+      ],
+      "text": [
+        "Mama le face pentru oamenii de pe bărci. Zice că și călătorii se pun."
+      ]
+    },
+    {
+      "en": [
+        "The bands go round like the whirlpools out there."
+      ],
+      "text": [
+        "Dungile se învârt ca vârtejurile de acolo."
+      ]
+    }
   ]
 }

@@ -1,0 +1,70 @@
+{
+  "Clerk": [
+    {
+      "en": [
+        "Clerk"
+      ],
+      "text": [
+        "Vânzătoarea"
+      ]
+    },
+    {
+      "en": [
+        "Welcome to Kanto Classics! Caps, visors and tees in the colours of our towns."
+      ],
+      "text": [
+        "Bine ai venit la Clasice din Kanto! Șepci, cozoroace și tricouri în culorile orașelor noastre."
+      ]
+    },
+    {
+      "en": [
+        "Clerk"
+      ],
+      "text": [
+        "Vânzătoarea"
+      ]
+    },
+    {
+      "en": [
+        "Thank you, and enjoy your day in Celadon!"
+      ],
+      "text": [
+        "Mulțumim și o zi frumoasă în Celadon!"
+      ]
+    }
+  ],
+  "Dyer": [
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitorul"
+      ]
+    },
+    {
+      "en": [
+        "A garment, a berry and a little money. I'll dye it any colour you please."
+      ],
+      "text": [
+        "O haină, o boabă și ceva bani. Ți-o vopsesc în ce culoare vrei."
+      ]
+    },
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitorul"
+      ]
+    },
+    {
+      "en": [
+        "Give it a little while to dry, and the colour will stay."
+      ],
+      "text": [
+        "Las-o puțin să se usuce, și culoarea o să rămână."
+      ]
+    }
+  ]
+}

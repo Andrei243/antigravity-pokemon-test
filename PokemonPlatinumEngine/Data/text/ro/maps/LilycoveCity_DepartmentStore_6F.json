@@ -1,0 +1,78 @@
+{
+  "displayName": {
+    "en": [
+      "Lilycove Dept. Store"
+    ],
+    "text": [
+      "Magazinul Universal Lilycove"
+    ]
+  },
+  "people": {
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzătoarea"
+        ]
+      }
+    },
+    "dyer": {
+      "name": {
+        "en": [
+          "Dyer"
+        ],
+        "text": [
+          "Vopsitorul"
+        ]
+      }
+    },
+    "shopper": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Clientul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I buy a new bandana every time I come back from the sea."
+        ],
+        "text": [
+          "Îmi cumpăr o bandană nouă de fiecare dată când mă întorc de pe mare."
+        ]
+      }
+    },
+    "shopper_2": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Clientul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Sailor stripes! I wore them for thirty years on the water."
+        ],
+        "text": [
+          "Dungi de marinar! Le-am purtat treizeci de ani pe apă."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "8,2": {
+      "en": [
+        "6F: Hoenn Wear"
+      ],
+      "text": [
+        "Et. 6: Haine din Hoenn"
+      ]
+    }
+  }
+}

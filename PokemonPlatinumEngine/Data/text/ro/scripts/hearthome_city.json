@@ -108,5 +108,23 @@
         "Când nu e în Arena ei, o găsești de obicei la Sala Concursurilor, uitându-se la Pokémonii de pe scenă. Încearcă acolo!"
       ]
     }
+  ],
+  "WardrobeGiftHearthomeFedora": [
+    {
+      "en": [
+        "I've worn this old hat to every contest in town. It wants a younger head now."
+      ],
+      "text": [
+        "Am purtat pălăria asta veche la fiecare concurs din oraș. Acum vrea un cap mai tânăr."
+      ]
+    },
+    {
+      "en": [
+        "It suits you. Tip it to a stranger for me."
+      ],
+      "text": [
+        "Îți vine bine. Salută cu ea un străin din partea mea."
+      ]
+    }
   ]
 }

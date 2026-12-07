@@ -516,5 +516,23 @@
         "Și de data asta stai pe loc. Vorbesc serios!"
       ]
     }
+  ],
+  "WardrobeGiftMudproofShorts": [
+    {
+      "en": [
+        "These shorts came back from the Great Marsh without a spot. I don't trust them. Take them!"
+      ],
+      "text": [
+        "Șortul ăsta s-a întors din Great Marsh fără nicio pată. Nu am încredere în el. Ia-l!"
+      ]
+    },
+    {
+      "en": [
+        "The mud slides right off. Uncanny, isn't it?"
+      ],
+      "text": [
+        "Noroiul alunecă de pe el. Ciudat, nu?"
+      ]
+    }
   ]
 }

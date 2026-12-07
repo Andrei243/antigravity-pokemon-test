@@ -84,5 +84,23 @@
         "Acolo unde se întâlnesc cele două începe o poveste nouă."
       ]
     }
+  ],
+  "WardrobeGiftHoneyTee": [
+    {
+      "en": [
+        "We had more shirts printed than we have ranch hands. Have one!"
+      ],
+      "text": [
+        "Am tipărit mai multe cămăși decât avem oameni la fermă. Ia una!"
+      ]
+    },
+    {
+      "en": [
+        "Mind the bees if you wear it near a honey tree."
+      ],
+      "text": [
+        "Ai grijă la albine dacă o porți lângă un copac cu miere."
+      ]
+    }
   ]
 }

@@ -1,0 +1,78 @@
+{
+  "displayName": {
+    "en": [
+      "Goldenrod Dept. Store"
+    ],
+    "text": [
+      "Magazinul Universal Goldenrod"
+    ]
+  },
+  "people": {
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzătoarea"
+        ]
+      }
+    },
+    "dyer": {
+      "name": {
+        "en": [
+          "Dyer"
+        ],
+        "text": [
+          "Vopsitorul"
+        ]
+      }
+    },
+    "shopper": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Clientul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Everyone at the Radio Tower has a fedora. I want one too."
+        ],
+        "text": [
+          "Toată lumea de la Turnul Radio are o pălărie fedora. Vreau și eu una."
+        ]
+      }
+    },
+    "shopper_2": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Clienta"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Ecruteak taught me that old styles never really leave us."
+        ],
+        "text": [
+          "Ecruteak m-a învățat că stilurile vechi nu ne părăsesc niciodată de tot."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "8,2": {
+      "en": [
+        "7F: Johto Wear"
+      ],
+      "text": [
+        "Et. 7: Haine din Johto"
+      ]
+    }
+  }
+}

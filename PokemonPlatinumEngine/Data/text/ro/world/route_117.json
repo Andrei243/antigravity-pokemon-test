@@ -395,6 +395,16 @@
           "Triatlonist Melina: Trebuie să mă încălzesc mai mult."
         ]
       }
+    },
+    "route_117.encore_shirt": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
     }
   },
   "signs": {

@@ -324,5 +324,23 @@
         "Călătorul i-a spus Lopunnit. Un Lopunny care îl poartă se poate Mega Evolua. Aș zice că asta îl face al tău!"
       ]
     }
+  ],
+  "WardrobeGiftPedalTee": [
+    {
+      "en": [
+        "I got this for riding my bike, but red isn't my colour. You can have it."
+      ],
+      "text": [
+        "L-am luat ca să merg cu bicicleta, dar roșul nu e culoarea mea. Poți să-l iei tu."
+      ]
+    },
+    {
+      "en": [
+        "Pedal fast. It looks better in a breeze."
+      ],
+      "text": [
+        "Pedalează repede. Arată mai bine în vânt."
+      ]
+    }
   ]
 }
