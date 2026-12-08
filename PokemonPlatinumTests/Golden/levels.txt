@@ -15,6 +15,9 @@ trainers 1, 15: paldea_gym_trainer_hedge 15
 === Ballonlea_StadiumMission
 Ballonlea Stadium
 trainers 2, 33: galar_gym_trainer_luned 33, galar_gym_trainer_posy 33
+=== Brumari_Gym
+Brumari Gym
+trainers 2, 13: carpathia_gym_trainer_ilinca 13, carpathia_gym_trainer_toma 13
 === CafeCabin
 Café Cabin
 trainers 3, 25: collector_edwin 25, collector_fernando 25, waitress_kati 25
