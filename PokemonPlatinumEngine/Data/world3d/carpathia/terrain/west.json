@@ -34,9 +34,7 @@
     // The ice cave's brow: the doline's north wall raised steeply over the cave's mouth, so the passage goes in under a
     // face of rock and not under a skin of it
     { "kind": "ridge", "name": "the ice cave's brow", "points": [[-976, -275], [-944, -275]], "width": 12, "rise": 10 }
-  ],
-  "paint": [
-    // The ice cave's floor lies under snow and ice (its walls keep their rock)
-    { "cover": "Snow", "polygon": [[-1000, -380], [-920, -380], [-920, -318], [-1000, -318]], "maxY": 42, "level": true, "underground": true }
   ]
+  // The ice cave's floor keeps the cave floor's cover: snow painted there (a paint with "underground") turned white
+  // under the cave's lamp and ended in a straight edge at the passage; its ice is owed (plan 46, "CP22 as built")
 }

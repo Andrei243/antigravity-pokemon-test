@@ -14183,7 +14183,7 @@ user's answers of 2026-12-01.
   carves' floors cover-painted as cave floor, so two flags of the baker's descriptions were added, both off unless
   named (every other region bakes as before): a lake that says `"cave": true` holds water only where its level is open
   air under the ground (the salt lake, 62.6 m, in its pit under the hall), and a paint that says `"underground": true`
-  also paints a carve's floor (the ice cave's snow, under 42 m).
+  also paints a carve's floor (tried on the ice cave's floor and taken off again: snow under the cave's lamp turned white; no place uses it yet).
 - **The gyms and the story.** Viorica Ghețaru's Ice gym is a room of Brumari's, entered by its door as CP19's to CP21's,
   her teams scaled to the badges held as the other leaders' (`carpathia_ghetaru_b0` to `_b7`, 15, 22, 29, then 35 to
   57, Stalaghet her ace); after her badge she goes down to the giant's bone and tells the Uriași's tale there
