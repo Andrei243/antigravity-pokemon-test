@@ -2483,6 +2483,33 @@ way 0
 way 1, from answer 1
   * wildbattle Zeraora 60 Lost
   + seen BlushMountain_PowerPlant.Zeraora in the power plant
+=== Brumari_Gym.GymGuide
+from Gym Guide at 5,13 of Brumari_Gym
+way -
+  Gym Guide> Viorica's Ice types are as hard as the cave's old ice. Fire melts them, and Fighting and Rock and Steel crack them.
+=== Brumari_Gym.Leader
+from Viorica at 7,3 of Brumari_Gym
+way 0
+  Viorica> Come in out of the cold. Well, into a different cold. I'm Viorica Ghețaru. I keep this gym, and I keep the ice cave.
+  Viorica> The ice down there grows a finger a year and never gives any back. Let's see how long your Pokémon hold out!
+  Viorica> You went through my team like a sledge through fresh snow. That's the Ice Badge. Take it before it melts. It won't.
+  > Lucas received the Ice Badge from Viorica!
+  Viorica> Every leader keeps a tale. Mine is told in the ice cave, at the giant's bone in the hall. Come down the doline.
+  * scene Brumari_Gym.Viorica
+  * battle carpathia_ghetaru_b0 Won
+  * fanfare FanfareBadge
+  * defeat carpathia_gym_trainer_ilinca
+  * defeat carpathia_gym_trainer_toma
+  * endscene
+  + FLAG_CARPATHIA_GHETARU_AT_BONE
+  + beaten carpathia_ghetaru_b0
+  + beaten carpathia_gym_trainer_ilinca
+  + beaten carpathia_gym_trainer_toma
+  = badges Carpathia 0 -> 1000
+  + seen Brumari_Gym.Viorica
+way 1, from answer 1
+  * battle carpathia_ghetaru_b0 Lost
+  * scene over, unseen
 === CaboPoco_NemonasHouse.Housekeeper
 from Housekeeper at 7,6 of CaboPoco_NemonasHouse
 way -

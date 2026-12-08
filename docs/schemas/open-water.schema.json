@@ -56,6 +56,9 @@
           },
           "level": {
             "type": "number"
+          },
+          "cave": {
+            "type": "boolean"
           }
         },
         "required": [

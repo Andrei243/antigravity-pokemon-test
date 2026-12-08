@@ -8,7 +8,10 @@
   "lakes": [
     { "name": "the spring pond at the gorge's head", "polygon": [[-284.0, 60.0], [-286.1, 68.0], [-292.0, 73.9], [-300.0, 76.0], [-308.0, 73.9], [-313.9, 68.0], [-316.0, 60.0], [-313.9, 52.0], [-308.0, 46.1], [-300.0, 44.0], [-292.0, 46.1], [-286.1, 52.0]], "level": 31 },
     // (plan 46 · CP21) Iezerul Fulgerului, the glacial lake under the crest, in its bed of terrain/ridge.json's
-    { "name": "Iezerul Fulgerului", "polygon": [[64.0, 226.0], [62.4, 232.0], [58.0, 236.4], [52.0, 238.0], [46.0, 236.4], [41.6, 232.0], [40.0, 226.0], [41.6, 220.0], [46.0, 215.6], [52.0, 214.0], [58.0, 215.6], [62.4, 220.0]], "level": 112.4 }
+    { "name": "Iezerul Fulgerului", "polygon": [[64.0, 226.0], [62.4, 232.0], [58.0, 236.4], [52.0, 238.0], [46.0, 236.4], [41.6, 232.0], [40.0, 226.0], [41.6, 220.0], [46.0, 215.6], [52.0, 214.0], [58.0, 215.6], [62.4, 220.0]], "level": 112.4 },
+    // (plan 46 · CP22) The salt lake in Salina Ocnei's great hall, under Dealul Sării: in its shallow pit of
+    // carve/west.json, two metres under the hall's floor; a lake in a cave lies only where the carve's air is under it
+    { "name": "the salt lake", "polygon": [[-726, -294], [-690, -294], [-690, -270], [-726, -270]], "level": 62.6, "cave": true }
   ],
   "rivers": [
     { "name": "the Red River in the gorge", "points": [[-306, 30.9, 73], [-318, 30.5, 84], [-332, 29.0, 98], [-325, 26.4, 120], [-320, 21.4, 160], [-322, 16.3, 200], [-326, 13.2, 225], [-330, 9.9, 250], [-334, 6.7, 275], [-337, 3.0, 300], [-322, 2.5, 318], [-290, 2.0, 330], [-258, 1.6, 340], [-240, 1.1, 352], [-237, 0.6, 362]], "width": 14 },

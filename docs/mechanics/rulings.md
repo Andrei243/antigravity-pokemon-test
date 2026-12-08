@@ -14165,3 +14165,31 @@ user's answers of 2026-12-01.
   trainer's own). It sets `FLAG_CARPATHIA_RIVAL_ROAD_2`, which I-4b at the Ielele's meadow waits for.
 - **The crest is shut by the storm** at any number of badges: a trigger in the tunnel's bore under Creasta Furtunii
   turns the player back to the shore with the ranger's word, until the chapters' III-2 opens it.
+
+## Carpathia's caves (2026-12-07, plan 46 · CP22, its first sitting)
+
+- **Where the west mountains stand.** The province is built on the plateau carried on west of Ochișoara's basin rim at
+  the rim's own 64 m (`terrain/west.json`), so rim and province meet without a seam; Route 6 climbs out of the basin by
+  a valley cut through the rim and crosses to **Ocna Adâncă** at about (-690, -150) and on to **Brumari** at about
+  (-880, -184), a little east and south of the sketch's spots, so the region's chunks grow west and north only as far
+  as they must (`chunks` [-35, -14, 47, 30]). Mountains ring the province (a north, a west and a south wall, Vârful
+  Brumei over Brumari and Vârful Ghețarului over the ice cave); none of them is climbed.
+- **Caves on the open map.** Both caves are carves under brushes, every floor level (the climbs are the roads outside):
+  **Salina Ocnei** under Dealul Sării (a gallery driven level from the village's mine lane to a great hall at 64 m with
+  two bays, the salt lake's shallow pit and the way west to the foundry's chamber), and **Peștera Ghețarului** in the
+  north wall of the doline south-west of Brumari (a passage from the bowl's 34 m floor to a hall of four vaults round a
+  column of rock left standing, the giant's bone). Every ceiling is under 30 m, so the cave's air is the game's own.
+- **A lake in a cave, and a cover under the ground.** The baker's water was one level per two-metre column and its
+  carves' floors cover-painted as cave floor, so two flags of the baker's descriptions were added, both off unless
+  named (every other region bakes as before): a lake that says `"cave": true` holds water only where its level is open
+  air under the ground (the salt lake, 62.6 m, in its pit under the hall), and a paint that says `"underground": true`
+  also paints a carve's floor (tried on the ice cave's floor and taken off again: snow under the cave's lamp turned white; no place uses it yet).
+- **The gyms and the story.** Viorica Ghețaru's Ice gym is a room of Brumari's, entered by its door as CP19's to CP21's,
+  her teams scaled to the badges held as the other leaders' (`carpathia_ghetaru_b0` to `_b7`, 15, 22, 29, then 35 to
+  57, Stalaghet her ace); after her badge she goes down to the giant's bone and tells the Uriași's tale there
+  (`tale learn "uriasi"`). Ocna Adâncă has no gym (the sketch's). **II-3**: the Stillers' man in the mine's gallery
+  turns the player back until five of Carpathia's badges are held; with five, Zamfira Lănțoiu battles on the lake's
+  east landing (`carpathia_zenith_zamfira_1`, 42 and 43), has the chains carried out by the mine's old lift (told, not
+  shown) and leaves her ledger, whose last line points at the two professors' tales. Her people go with her
+  (`FLAG_CARPATHIA_ZAMFIRA_BEATEN`), and an old salt cutter comes down to see the lake. The foundry's chamber stands
+  open until the Stillers' Key (II-2, CP25) gives it a door, and the boat on the lake is only told of.

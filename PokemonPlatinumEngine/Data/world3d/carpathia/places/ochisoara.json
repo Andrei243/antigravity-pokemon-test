@@ -139,6 +139,8 @@
   ],
   "groves": [
     { "name": "the orchard by the west wall", "polygon": [[-420, -168], [-412, -168], [-412, -140], [-420, -140]], "spacing": 6, "fill": 0.7, "pines": 0, "seed": 601 },
-    { "name": "the pines under the plateau's west rim", "polygon": [[-466, -240], [-440, -240], [-440, 30], [-466, 30]], "spacing": 6, "fill": 0.6, "pines": 0.8, "seed": 607 }
+    { "name": "the pines under the plateau's west rim", "polygon": [[-466, -240], [-440, -240], [-440, -42], [-466, -42]], "spacing": 6, "fill": 0.6, "pines": 0.8, "seed": 607 },
+    // (CP22) Route 6 goes west between the two stands to its valley through the rim
+    { "name": "the pines under the rim south of Route 6", "polygon": [[-466, -16], [-440, -16], [-440, 30], [-466, 30]], "spacing": 6, "fill": 0.6, "pines": 0.8, "seed": 611 }
   ]
 }

@@ -162,6 +162,12 @@ public static class RegionBake
             {
                 double wx = x * 32.0 + (i + 0.5) * side, wz = z * 32.0 + (k + 0.5) * side;
                 if (land.WaterAt(wx, wz) is not { } level) continue;
+                // A lake in a cave lies where the carve's air is just under its surface
+                if (land.Water.OfType<Lake>().Any(l => l.Cave && l.LevelAt(wx, wz) == level))
+                {
+                    if (land.Field(new D3(wx, level - 0.2, wz)) > 0) water[k * cells + i] = Mm.Of(level);
+                    continue;
+                }
                 double lowest = land.Height(wx, wz);
                 foreach (var (dx, dz) in new[] { (-0.5, -0.5), (0.5, -0.5), (-0.5, 0.5), (0.5, 0.5) })
                     lowest = Math.Min(lowest, land.Height(wx + dx * side, wz + dz * side));

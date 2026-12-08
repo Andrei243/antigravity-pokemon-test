@@ -1975,5 +1975,565 @@
         "personality": 1802530461
       }
     ]
+  },
+  {
+    "id": "carpathia_ghetaru_b0",
+    "name": "Viorica",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1200,
+    "party": [
+      {
+        "species": "Nametel",
+        "level": 13,
+        "ivScale": 12,
+        "personality": 665125471
+      },
+      {
+        "species": "Ghetel",
+        "level": 15,
+        "ivScale": 12,
+        "personality": 477439148
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ghetaru_b1",
+    "name": "Viorica",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1760,
+    "party": [
+      {
+        "species": "Nametel",
+        "level": 20,
+        "ivScale": 15,
+        "personality": 3625268597
+      },
+      {
+        "species": "Dochita",
+        "level": 21,
+        "ivScale": 15,
+        "personality": 2228197642
+      },
+      {
+        "species": "Ghetel",
+        "level": 22,
+        "ivScale": 15,
+        "personality": 3032573307
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ghetaru_b2",
+    "name": "Viorica",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 2320,
+    "party": [
+      {
+        "species": "Nametel",
+        "level": 27,
+        "ivScale": 18,
+        "personality": 2607144856
+      },
+      {
+        "species": "Dochita",
+        "level": 28,
+        "ivScale": 18,
+        "personality": 3155211249
+      },
+      {
+        "species": "Grindinel",
+        "level": 28,
+        "ivScale": 18,
+        "personality": 2270575574
+      },
+      {
+        "species": "Ghetel",
+        "level": 29,
+        "ivScale": 18,
+        "personality": 2205605463
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ghetaru_b3",
+    "name": "Viorica",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 2800,
+    "party": [
+      {
+        "species": "Nametel",
+        "level": 33,
+        "ivScale": 21,
+        "personality": 1067801924
+      },
+      {
+        "species": "Dochita",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 3798703661
+      },
+      {
+        "species": "Grindinel",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 4124196706
+      },
+      {
+        "species": "Bradonor",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 2711685363
+      },
+      {
+        "species": "Ghetel",
+        "level": 35,
+        "ivScale": 21,
+        "personality": 2168261040
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ghetaru_b4",
+    "name": "Viorica",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3280,
+    "party": [
+      {
+        "species": "Nameton",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 3457216553
+      },
+      {
+        "species": "Babadochia",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 253292462
+      },
+      {
+        "species": "Grindinel",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 2503557455
+      },
+      {
+        "species": "Bradonor",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 2371948764
+      },
+      {
+        "species": "Stalaghet",
+        "level": 41,
+        "ivScale": 24,
+        "personality": 2879350245
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ghetaru_b5",
+    "name": "Viorica",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3760,
+    "party": [
+      {
+        "species": "Nameton",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 2550683834
+      },
+      {
+        "species": "Babadochia",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 544383851
+      },
+      {
+        "species": "Grindinel",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 1314676424
+      },
+      {
+        "species": "Bradonor",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 2565176161
+      },
+      {
+        "species": "Stalaghet",
+        "level": 47,
+        "ivScale": 27,
+        "personality": 324224646
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ghetaru_b6",
+    "name": "Viorica",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 4160,
+    "party": [
+      {
+        "species": "Nameton",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 731253575
+      },
+      {
+        "species": "Babadochia",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 104636276
+      },
+      {
+        "species": "Grindinel",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 3894242461
+      },
+      {
+        "species": "Bradonor",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 2852996370
+      },
+      {
+        "species": "Zimbrunt",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 1889408227
+      },
+      {
+        "species": "Stalaghet",
+        "level": 52,
+        "ivScale": 30,
+        "personality": 3896393440
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ghetaru_b7",
+    "name": "Viorica",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 4560,
+    "party": [
+      {
+        "species": "Nameton",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 1525233049
+      },
+      {
+        "species": "Babadochia",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 284598366
+      },
+      {
+        "species": "Grindinel",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 1150491711
+      },
+      {
+        "species": "Bradonor",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 3707267340
+      },
+      {
+        "species": "Zimbrunt",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 286167637
+      },
+      {
+        "species": "Stalaghet",
+        "level": 57,
+        "ivScale": 31,
+        "personality": 1988650090
+      }
+    ]
+  },
+  {
+    "id": "carpathia_gym_trainer_ilinca",
+    "name": "Ilinca",
+    "class": "Gym Trainer",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 360,
+    "party": [
+      {
+        "species": "Nametel",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 2594651483
+      },
+      {
+        "species": "Ghetel",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 1565067768
+      }
+    ]
+  },
+  {
+    "id": "carpathia_gym_trainer_toma",
+    "name": "Toma",
+    "class": "Gym Trainer",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 360,
+    "party": [
+      {
+        "species": "Dochita",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 2800942801
+      },
+      {
+        "species": "Grindinel",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 1170234678
+      }
+    ]
+  },
+  {
+    "id": "carpathia_hiker_toma",
+    "name": "Toma",
+    "class": "Hiker",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 520,
+    "party": [
+      {
+        "species": "Caprita",
+        "level": 25,
+        "ivScale": 4,
+        "personality": 487740471
+      },
+      {
+        "species": "Speleurs",
+        "level": 26,
+        "ivScale": 4,
+        "personality": 268488100
+      }
+    ]
+  },
+  {
+    "id": "carpathia_breeder_maria",
+    "name": "Maria",
+    "class": "Pokémon Breeder",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 520,
+    "party": [
+      {
+        "species": "Nametel",
+        "level": 25,
+        "ivScale": 4,
+        "personality": 3218585357
+      },
+      {
+        "species": "Dochita",
+        "level": 26,
+        "ivScale": 4,
+        "personality": 1236080322
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ranger_ioan",
+    "name": "Ioan",
+    "class": "Pokémon Ranger",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 540,
+    "party": [
+      {
+        "species": "Zaganul",
+        "level": 26,
+        "ivScale": 4,
+        "personality": 4155374803
+      },
+      {
+        "species": "Liliacel",
+        "level": 27,
+        "ivScale": 4,
+        "personality": 2521767952
+      }
+    ]
+  },
+  {
+    "id": "carpathia_hiker_gelu",
+    "name": "Gelu",
+    "class": "Hiker",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 600,
+    "party": [
+      {
+        "species": "Speleurs",
+        "level": 29,
+        "ivScale": 5,
+        "personality": 4157978377
+      },
+      {
+        "species": "Ghetel",
+        "level": 30,
+        "ivScale": 5,
+        "personality": 2109332750
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stiller_mine_1",
+    "name": "Stiller",
+    "class": "Stiller",
+    "ai": [
+      "CheckHp",
+      "Basic"
+    ],
+    "items": [],
+    "prizeMoney": 1560,
+    "party": [
+      {
+        "species": "Liliacon",
+        "level": 38,
+        "ivScale": 10,
+        "personality": 2958136111
+      },
+      {
+        "species": "Somnoros",
+        "level": 39,
+        "ivScale": 10,
+        "personality": 3001953596
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stiller_mine_2",
+    "name": "Stiller",
+    "class": "Stiller",
+    "ai": [
+      "CheckHp",
+      "Basic"
+    ],
+    "items": [],
+    "prizeMoney": 1520,
+    "party": [
+      {
+        "species": "Lupodac",
+        "level": 38,
+        "ivScale": 10,
+        "personality": 4187601605
+      },
+      {
+        "species": "Strigoias",
+        "level": 38,
+        "ivScale": 10,
+        "personality": 2528820250
+      }
+    ]
+  },
+  {
+    "id": "carpathia_zenith_zamfira_1",
+    "name": "Zamfira",
+    "class": "Zenith Executive",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 4300,
+    "party": [
+      {
+        "species": "Lupodac",
+        "level": 42,
+        "ivScale": 24,
+        "personality": 686699339
+      },
+      {
+        "species": "Somnoros",
+        "level": 42,
+        "ivScale": 24,
+        "personality": 3087982888
+      },
+      {
+        "species": "Capraneagra",
+        "level": 42,
+        "ivScale": 24,
+        "personality": 870334017
+      },
+      {
+        "species": "Strigoion",
+        "level": 43,
+        "ivScale": 24,
+        "personality": 280526822
+      }
+    ]
   }
 ]

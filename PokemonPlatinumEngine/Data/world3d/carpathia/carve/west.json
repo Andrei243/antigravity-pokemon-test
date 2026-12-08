@@ -1,0 +1,27 @@
+{
+  // The west mountains' caves (plan 46 · CP22), every floor level (the climbs are the roads' outside, in the open):
+  // Salina Ocnei, the salt mine under Dealul Sării north of Ocna Adâncă, its gallery driven level into the hill's south
+  // foot from the village at the plateau's 64 m to the great hall, where the salt lake lies in a shallow pit (the lake
+  // is water.json's, a lake that says it is in a cave), with the foundry's chamber beyond its west shore; and Peștera
+  // Ghețarului, the ice cave at the foot of the doline south-west of Brumari, its mouth in the doline's north wall at
+  // the bowl's 34 m floor at the end of a sunken lane from the bowl's middle, its hall four vaults round the column of rock they leave standing in their middle, which the
+  // village calls the giant's bone. Every ceiling is under 30 m over its floor, so the cave's air is the game's own.
+  // Our own
+  "carves": [
+    // Salina Ocnei
+    { "kind": "capsules", "name": "the salt mine's gallery", "points": [[-698, 67, -186], [-698, 67, -192], [-700, 67, -214], [-701, 67, -236], [-701, 67, -262]], "radius": 4.4, "floor": 64 },
+    { "kind": "ellipsoid", "name": "the salt mine's great hall", "centre": [-702, 74, -276], "radii": [40, 14, 28], "floor": 64 },
+    { "kind": "ellipsoid", "name": "the great hall's east bay", "centre": [-672, 72, -262], "radii": [20, 10, 15], "floor": 64 },
+    { "kind": "ellipsoid", "name": "the great hall's west bay", "centre": [-728, 71, -294], "radii": [22, 10, 17], "floor": 64 },
+    { "kind": "ellipsoid", "name": "the salt lake's pit", "centre": [-708, 64, -282], "radii": [17, 4.5, 11] },
+    { "kind": "capsules", "name": "the way to the foundry", "points": [[-734, 68, -298], [-750, 68, -308], [-764, 68, -314]], "radius": 4.2, "floor": 64 },
+    { "kind": "ellipsoid", "name": "the foundry's chamber", "centre": [-770, 71, -316], "radii": [16, 8, 13], "floor": 64 },
+
+    // Peștera Ghețarului
+    { "kind": "capsules", "name": "the ice cave's mouth and passage", "points": [[-960, 37, -262], [-960, 37, -300], [-960, 37, -334]], "radius": 4.2, "floor": 34 },
+    { "kind": "ellipsoid", "name": "the ice hall's south-west vault", "centre": [-976, 37, -338], "radii": [18, 10, 16], "floor": 34 },
+    { "kind": "ellipsoid", "name": "the ice hall's south-east vault", "centre": [-944, 37, -338], "radii": [18, 10, 16], "floor": 34 },
+    { "kind": "ellipsoid", "name": "the ice hall's north-west vault", "centre": [-976, 37, -366], "radii": [18, 10, 16], "floor": 34 },
+    { "kind": "ellipsoid", "name": "the ice hall's north-east vault", "centre": [-944, 37, -366], "radii": [18, 10, 16], "floor": 34 }
+  ]
+}

@@ -1,0 +1,68 @@
+# Brumari Gym (plan 46 · CP22): Viorica Ghețaru's, the Ice gym in the mountain village by the doline, who keeps the
+# ice cave and sledges its halls every winter morning, and sends Ilie Sorescu the numbers of its ice every year. Her
+# trial in the open world, a sledge run through the cave's frozen halls to the giant's bone, is owed (the chapters'
+# section 4); her battle is here. The gyms are taken in any order (decision 8): her team is scaled to the badges the
+# challenger holds, the first three won at 15, 22 and 29 and the fourth to the eighth at 35 to 57
+# (Data/world/carpathia/trainers.json: carpathia_ghetaru_b0 to _b7), Stalaghet her ace. After the badge she goes down to
+# the ice cave's column to tell the Uriași's tale (pestera_ghetarului.txt). The lines are our own.
+
+
+script GymGuide
+  speaker "Gym Guide"
+  if badge ice goto Won
+  say "Viorica's Ice types are as hard as the cave's old ice. Fire melts them, and Fighting and Rock and Steel crack them."
+  end
+label Won
+  say "The Ice Badge! She's gone down to the ice cave, to the giant's bone in the hall. She tells her tale nowhere else."
+  end
+
+
+script Leader
+  face ghetaru player
+  speaker "Viorica"
+  if badge ice goto Won
+  scene "Viorica"
+  say "Come in out of the cold. Well, into a different cold. I'm Viorica Ghețaru. I keep this gym, and I keep the ice cave."
+  say "The ice down there grows a finger a year and never gives any back. Let's see how long your Pokémon hold out!"
+  if badges >= 7 goto Held7
+  if badges >= 6 goto Held6
+  if badges >= 5 goto Held5
+  if badges >= 4 goto Held4
+  if badges >= 3 goto Held3
+  if badges >= 2 goto Held2
+  if badges >= 1 goto Held1
+  battle self as "carpathia_ghetaru_b0"
+  goto Beaten
+label Held1
+  battle self as "carpathia_ghetaru_b1"
+  goto Beaten
+label Held2
+  battle self as "carpathia_ghetaru_b2"
+  goto Beaten
+label Held3
+  battle self as "carpathia_ghetaru_b3"
+  goto Beaten
+label Held4
+  battle self as "carpathia_ghetaru_b4"
+  goto Beaten
+label Held5
+  battle self as "carpathia_ghetaru_b5"
+  goto Beaten
+label Held6
+  battle self as "carpathia_ghetaru_b6"
+  goto Beaten
+label Held7
+  battle self as "carpathia_ghetaru_b7"
+label Beaten
+  say "You went through my team like a sledge through fresh snow. That's the Ice Badge. Take it before it melts. It won't."
+  givebadge ice
+  text "{player} received the Ice Badge from Viorica!"
+  defeat "carpathia_gym_trainer_ilinca"
+  defeat "carpathia_gym_trainer_toma"
+  say "Every leader keeps a tale. Mine is told in the ice cave, at the giant's bone in the hall. Come down the doline."
+  setflag FLAG_CARPATHIA_GHETARU_AT_BONE
+  endscene
+  end
+label Won
+  say "Ilie says my ice grows by the weather. The weather says nothing. The ice says a finger a year, and I believe the ice."
+  end

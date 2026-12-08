@@ -33,6 +33,17 @@
     { "name": "Route 4, the pony road", "points": [[-94, 52], [-72, 58], [-54, 58], [-40, 62], [-26, 74], [-12, 88], [-2, 102], [6, 118], [10, 132]], "width": 4, "shoulder": 5 },
     { "name": "Colțul Vântului's lane to the Pokémon Center", "points": [[4, 140], [-6, 142], [-12, 144]], "width": 3, "shoulder": 1.5 },
     { "name": "Colțul Vântului's lane to the gym", "points": [[18, 140], [28, 138], [34, 136]], "width": 3, "shoulder": 1.5 },
-    { "name": "Route 5 to the lake and the tunnel", "points": [[12, 148], [18, 160], [22, 176], [26, 192], [32, 204], [36, 216], [38, 232], [48, 244], [60, 248]], "width": 4, "shoulder": 5 }
+    { "name": "Route 5 to the lake and the tunnel", "points": [[12, 148], [18, 160], [22, 176], [26, 192], [32, 204], [36, 216], [38, 232], [48, 244], [60, 248]], "width": 4, "shoulder": 5 },
+    // The west mountains (plan 46 · CP22): Route 6 from the street outside Ochișoara's south gate west along the wall,
+    // up its valley through the basin's rim to the plateau and on to Ocna Adâncă's square under the salt hill; the
+    // village's lanes to the mine's gallery and to its Pokémon Center; Route 6 on west to Brumari's square; Brumari's
+    // lanes to its Pokémon Center and its gym; and the path down the doline's side to the ice cave's lane
+    { "name": "Route 6 to Ocna Adâncă", "points": [[-350, 32, -40], [-400, 32, -32], [-440, 32, -28], [-462, 32.5, -28], [-484, 36, -32], [-512, 42, -40], [-544, 49, -50], [-576, 56, -62], [-606, 61.5, -78], [-630, 64, -98], [-650, 64, -122], [-672, 64, -144], [-690, 64, -152]], "width": 4, "shoulder": 7 },
+    { "name": "Ocna Adâncă's lane to the salt mine", "points": [[-692, 64, -158], [-696, 64, -172], [-698, 64, -180], [-698, 64, -188]], "width": 9, "shoulder": 3 },
+    { "name": "Ocna Adâncă's lane to the Pokémon Center", "points": [[-684, -152], [-668, -155], [-661, -158]], "width": 3, "shoulder": 1.5 },
+    { "name": "Route 6 to Brumari", "points": [[-698, -150], [-730, -156], [-770, -170], [-810, -182], [-850, -186], [-878, -184]], "width": 4, "shoulder": 3 },
+    { "name": "Brumari's lane to the Pokémon Center", "points": [[-879, -186], [-879, -192], [-879, -196]], "width": 3, "shoulder": 1.5 },
+    { "name": "Brumari's lane to the gym", "points": [[-882, -184], [-896, -184], [-907, -184]], "width": 3, "shoulder": 1.5 },
+    { "name": "the path down into the doline", "points": [[-890, 64, -190], [-893, 64, -214], [-910, 63, -230], [-926, 57, -240], [-938, 45, -250], [-950, 37, -258], [-958, 34.4, -260]], "width": 3, "shoulder": 3 }
   ]
 }

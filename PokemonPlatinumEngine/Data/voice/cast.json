@@ -11607,6 +11607,10 @@
       "note": "first spoken at SantaluneCity_Gym.txt(10)",
       "provisional": true
     },
+    "viorica": {
+      "note": "first spoken at Brumari_Gym.txt(22)",
+      "provisional": true
+    },
     "visitor": {
       "note": "first spoken at BattlePikeRoom.txt(86)",
       "brief": {
@@ -11859,6 +11863,10 @@
         "pitch": 1.128,
         "accent": "en-us"
       }
+    },
+    "zamfira": {
+      "note": "first spoken at salina_ocnei.txt(39)",
+      "provisional": true
     },
     "zephyrine": {
       "note": "first spoken at LumioseZA_HotelZ.txt(22)",
@@ -12549,6 +12557,7 @@
     "Victor": "victor",
     "Victoria": "victoria",
     "Viola": "viola",
+    "Viorica": "viorica",
     "Visitor": "visitor",
     "Vivi": "vivi",
     "Volkner": "volkner",
@@ -12588,6 +12597,7 @@
     "Young Man": "young_man",
     "Youngster": "look:youngster",
     "Zac": "zac",
+    "Zamfira": "zamfira",
     "Zéphyrine": "zephyrine",
     "Zinzolin": "zinzolin",
     "Zone Keeper": "zone_keeper",

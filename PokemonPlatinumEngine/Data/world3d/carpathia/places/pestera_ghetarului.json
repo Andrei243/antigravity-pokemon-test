@@ -1,0 +1,39 @@
+{
+  // Peștera Ghețarului (plan 46 · CP22), the ice cave under Vârful Ghețarului (carve/west.json): the sunken lane from the
+  // doline's floor into its mouth, the passage north and the hall of four vaults round the column of rock they leave
+  // standing, which Brumari calls the giant's bone, its floors at 34 m (their ice is owed). After her badge Viorica
+  // Ghețaru comes down to the bone to tell the Uriași's tale (the chapters' section 4). Scripts:
+  // Data/scripts/pestera_ghetarului.txt
+  "markers": [
+    { "name": "ice_cave_mouth", "at": [-960, 34, -284], "yaw": 0 },
+    { "name": "ice_hall", "at": [-960, 34, -334], "yaw": 0 },
+    { "name": "giants_bone", "at": [-960, 34, -341], "yaw": 0 },
+    { "name": "ice_hall_north", "at": [-944, 34, -372], "yaw": 270 }
+  ],
+  "zones": [
+    {
+      "name": "ice_cave_halls",
+      "polygon": [[-996, -384], [-924, -384], [-924, -290], [-996, -290]],
+      "minY": 30, "maxY": 44,
+      "slots": [
+        { "species": "Ghetel", "minLevel": 27, "maxLevel": 31, "weight": 30 },
+        { "species": "Nametel", "minLevel": 27, "maxLevel": 30, "weight": 20 },
+        { "species": "Grindinel", "minLevel": 28, "maxLevel": 31, "weight": 15 },
+        { "species": "Speleurs", "minLevel": 28, "maxLevel": 30, "weight": 20 },
+        { "species": "Liliacon", "minLevel": 29, "maxLevel": 31, "weight": 15 }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "hiker_ice_cave", "at": [-944, 34, -344], "yaw": 270, "trainer": "carpathia_hiker_gelu",
+      "lines": ["Cold enough to freeze your words in the air! Here, catch a few of mine. Battle!", "My Pokémon's thawed out of that one faster than I have."],
+      "sight": { "length": 8, "angle": 50 }
+    },
+    {
+      "name": "ghetaru_bone", "at": [-960, 34, -340], "yaw": 180, "look": "ghetaru", "displayName": "Viorica",
+      "script": "UriasiTale", "shownBy": "FLAG_CARPATHIA_GHETARU_AT_BONE"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  // Ocna Adâncă (plan 46 · CP22), the salt-mining village on the plateau at 64 m under Dealul Sării: a handful of houses
+  // round the square where Route 6 comes over from Ochișoara, the Pokémon Center east of it, and north of it the lane up
+  // to the salt mine's gallery in the hill's south foot (the mine itself is salina_ocnei's). No gym (the sketch's).
+  // Scripts: none of its own
+  "markers": [
+    { "name": "ocna_square", "at": [-690, 64, -150], "yaw": 0 },
+    { "name": "ocna_center_door", "at": [-661, 64, -160], "yaw": 180 },
+    { "name": "ocna_mine_lane", "at": [-697, 64, -182], "yaw": 0 }
+  ],
+  "doors": [
+    {
+      "name": "ocna_center_door",
+      "box": { "min": [-662, 63, -164], "max": [-660, 66.5, -163] },
+      "room": "OcnaAdanca_PokemonCenter", "at": [8, 12], "facing": "up",
+      "out": "ocna_center_door"
+    }
+  ],
+  "solids": [
+    { "name": "Ocna Adâncă's Pokémon Center", "min": [-668, 63, -176], "max": [-654, 71, -164], "building": { "kind": "pokemoncenter", "town": "wooden" } },
+    { "name": "a miner's house west of the lane", "min": [-716, 63, -170], "max": [-706, 70, -160], "building": { "kind": "house", "town": "wooden" } },
+    { "name": "a miner's house west of the square", "min": [-722, 63, -146], "max": [-712, 70, -136], "building": { "kind": "house", "town": "wooden" } },
+    { "name": "a house east of the road", "min": [-650, 63, -150], "max": [-640, 70, -140], "building": { "kind": "house", "town": "wooden" } }
+  ],
+  "people": [
+    {
+      "name": "old_miner_square", "at": [-684, 64, -142], "yaw": 270, "look": "old_man", "displayName": "Old Miner",
+      "lines": ["Forty years I cut salt under that hill. The halls go down and down, and at the bottom there's a lake so still you can see the ceiling in it."]
+    },
+    {
+      "name": "woman_ocna", "at": [-700, 64, -160], "yaw": 90, "look": "woman", "displayName": "Woman",
+      "lines": ["Men in grey coats came last month and shut the mine. They hammer down there all night. We hear it through the floors."],
+      "moves": "wander", "radius": 3
+    }
+  ],
+  "trees": [
+    { "at": [-676, -132], "kind": "round", "size": 0.9, "trunk": true },
+    { "at": [-728, -160], "kind": "pine", "size": 1.0, "trunk": true }
+  ]
+}

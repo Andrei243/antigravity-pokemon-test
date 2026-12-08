@@ -1,0 +1,67 @@
+{
+  // Brumari (plan 46 · CP22), the mountain village on the plateau at 64 m in the west, its log houses round the square
+  // where Route 6 comes in from Ocna Adâncă: the Pokémon Center south of the square, Viorica Ghețaru's Ice gym west of
+  // it, and the path down the doline's side behind them to the lane into the ice cave (pestera_ghetarului's). Her
+  // trial, a sledge run through the cave's frozen halls, is owed (plan 46, "CP22 as built"); her battle is in the gym.
+  // Scripts: none of its own; the gym's are Brumari_Gym.txt
+  "markers": [
+    { "name": "brumari_square", "at": [-880, 64, -184], "yaw": 180 },
+    { "name": "brumari_center_door", "at": [-879, 64, -196], "yaw": 180 },
+    { "name": "brumari_gym_door", "at": [-907, 64, -184], "yaw": 180 },
+    { "name": "doline_rim", "at": [-893, 64, -214], "yaw": 0 },
+    { "name": "doline_floor", "at": [-960, 34.4, -262], "yaw": 0 }
+  ],
+  "doors": [
+    {
+      "name": "brumari_center_door",
+      "box": { "min": [-880, 63, -200], "max": [-878, 66.5, -199] },
+      "room": "Brumari_PokemonCenter", "at": [8, 12], "facing": "up",
+      "out": "brumari_center_door"
+    },
+    {
+      "name": "brumari_gym_door",
+      "box": { "min": [-908, 63, -188], "max": [-906, 66.5, -187] },
+      "room": "Brumari_Gym", "at": [7, 14], "facing": "up",
+      "out": "brumari_gym_door"
+    }
+  ],
+  "solids": [
+    { "name": "Brumari's Pokémon Center", "min": [-886, 63, -212], "max": [-872, 71, -200], "building": { "kind": "pokemoncenter", "town": "wooden" } },
+    { "name": "Brumari Gym", "min": [-914, 63, -206], "max": [-900, 74, -188], "building": { "kind": "gym", "town": "wooden" } },
+    { "name": "a log house east of the square", "min": [-866, 63, -176], "max": [-856, 70, -167], "building": { "kind": "house", "town": "wooden" } },
+    { "name": "a log house south of the square", "min": [-896, 63, -170], "max": [-886, 70, -162], "building": { "kind": "house", "town": "wooden" } }
+  ],
+  "zones": [
+    {
+      "name": "doline_slopes",
+      "polygon": [[-1012, -300], [-1012, -224], [-960, -204], [-916, -230], [-910, -290], [-960, -306]],
+      "minY": 30, "maxY": 70,
+      "slots": [
+        { "species": "Nametel", "minLevel": 26, "maxLevel": 29, "weight": 25 },
+        { "species": "Dochita", "minLevel": 26, "maxLevel": 29, "weight": 20 },
+        { "species": "Bradlet", "minLevel": 26, "maxLevel": 28, "weight": 25 },
+        { "species": "Caprita", "minLevel": 26, "maxLevel": 29, "weight": 20 },
+        { "species": "Liliacel", "minLevel": 26, "maxLevel": 28, "weight": 10, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "old_woman_brumari", "at": [-872, 64, -180], "yaw": 270, "look": "old_woman", "displayName": "Old Woman",
+      "lines": ["The ice down in the doline never melts. My grandmother said the giants of old lie under it, and the pillars in there are their bones."]
+    },
+    {
+      "name": "boy_brumari", "at": [-888, 64, -178], "yaw": 90, "look": "youngster", "displayName": "Boy",
+      "lines": ["Viorica sledges right through the ice cave, hall to hall, and never touches a wall. I tried once. I touched every wall."],
+      "moves": "wander", "radius": 3
+    }
+  ],
+  "trees": [
+    { "at": [-862, -194], "kind": "pine", "size": 1.0, "trunk": true },
+    { "at": [-918, -176], "kind": "pine", "size": 0.9, "trunk": true }
+  ],
+  "groves": [
+    { "name": "the pines round the doline's rim", "polygon": [[-1024, -236], [-996, -236], [-996, -196], [-1024, -196]], "spacing": 6, "fill": 0.6, "pines": 1, "seed": 701 }
+  ]
+}

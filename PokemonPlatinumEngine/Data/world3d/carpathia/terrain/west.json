@@ -1,0 +1,40 @@
+{
+  // The west mountains (plan 46 · CP22): the province west of Ochișoara's basin, over the region's base height where no
+  // grid reaches. The plateau goes on west of the basin's rim at the rim's own 64 m, so the rim and the new land meet
+  // without a seam; Route 6 climbs out of the basin in a valley cut through the rim, crosses to Ocna Adâncă under the
+  // salt hill, and goes on west to Brumari, the mountain village beside the doline with the ice cave at its foot.
+  // Placed a little east and south of the sketch's spots (decision recorded in plan 46, "CP22 as built"), so the
+  // province hangs off the plateau's west side and the region's chunks grow west and north. Our own land
+  "brushes": [
+    // The plateau carried on west of the rim, and north of it along the basin's west edge where the control grid ends
+    { "kind": "plateau", "name": "the west mountains' plateau", "polygon": [[-1120, -448], [-470, -448], [-470, -320], [-512, -320], [-512, 64], [-1120, 64]], "height": 64, "falloff": 6 },
+
+    // The valley Route 6 climbs out of the basin by, cut through the rim (the road itself is graded in it)
+    { "kind": "channel", "name": "Route 6's valley through the rim", "points": [[-500, -34], [-530, -42], [-560, -54], [-590, -68]], "width": 50, "depth": 13 },
+
+    // The salt hill over Ocna Adâncă: the mine's halls are carved under its top (carve/west.json)
+    { "kind": "dome", "name": "Dealul Sării, the salt hill", "at": [-700, -272], "radius": 110, "rise": 62 },
+    { "kind": "dome", "name": "the salt hill's western shoulder", "at": [-790, -300], "radius": 60, "rise": 26 },
+    { "kind": "ridge", "name": "a spur of the salt hill down to the village", "points": [[-640, -250], [-628, -214]], "width": 40, "rise": 10 },
+
+    // The mountains round the province, rising off the plateau: the north wall, the west wall and the hills between
+    { "kind": "ridge", "name": "the north wall", "points": [[-1100, -420], [-1000, -436], [-900, -428], [-820, -436], [-720, -430], [-620, -436], [-520, -420], [-480, -400]], "width": 90, "rise": 46 },
+    { "kind": "ridge", "name": "the west wall", "points": [[-1100, -420], [-1104, -320], [-1096, -220], [-1104, -120], [-1100, -20], [-1090, 50]], "width": 90, "rise": 50 },
+    { "kind": "ridge", "name": "the south wall", "points": [[-1090, 50], [-980, 40], [-880, 50], [-780, 36], [-680, 44], [-600, 40]], "width": 80, "rise": 38 },
+    { "kind": "dome", "name": "Vârful Brumei, over Brumari", "at": [-860, -110], "radius": 70, "rise": 34 },
+    { "kind": "dome", "name": "a hill between the villages", "at": [-790, -90], "radius": 46, "rise": 20 },
+    { "kind": "dome", "name": "a hill south of the salt village", "at": [-660, -60], "radius": 50, "rise": 22 },
+    { "kind": "dome", "name": "a hill over the valley's head", "at": [-560, -150], "radius": 55, "rise": 24 },
+    { "kind": "dome", "name": "Vârful Ghețarului, over the ice cave", "at": [-960, -352], "radius": 72, "rise": 42 },
+    { "kind": "dome", "name": "a hill west of the doline", "at": [-1040, -250], "radius": 50, "rise": 22 },
+
+    // The doline south of Vârful Ghețarului: a bowl 30 m deep, walkable all round (no steeper than about 38°), with the
+    // ice cave's mouth in its north wall
+    { "kind": "crater", "name": "the doline", "at": [-960, -258], "radius": 60, "depth": 30, "rim": 3 },
+    // The ice cave's brow: the doline's north wall raised steeply over the cave's mouth, so the passage goes in under a
+    // face of rock and not under a skin of it
+    { "kind": "ridge", "name": "the ice cave's brow", "points": [[-976, -275], [-944, -275]], "width": 12, "rise": 10 }
+  ]
+  // The ice cave's floor keeps the cave floor's cover: snow painted there (a paint with "underground") turned white
+  // under the cave's lamp and ended in a straight edge at the passage; its ice is owed (plan 46, "CP22 as built")
+}

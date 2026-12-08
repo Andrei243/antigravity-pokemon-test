@@ -19,9 +19,14 @@
   // (CP21) And south-east of Plaiul Soarelui the ridge: Route 4, the pony road, up two meadows to Colțul Vântului, the
   // town on the high pass about 10 m east and 140 m south of the middle; Route 5 up its hollow to Iezerul Fulgerului, the
   // glacial lake under Creasta Furtunii, and the tunnel under the crest that the storm shuts.
+  // (CP22) And west of Ochișoara's basin the west mountains: Route 6 up its valley through the rim to Ocna Adâncă, the
+  // salt-mining village about 700 m west and 150 m north of the middle under Dealul Sării, with Salina Ocnei, the salt
+  // mine and its lake, under the hill; and on west to Brumari, the mountain village about 880 m west and 190 m north of
+  // it, beside the doline with Peștera Ghețarului, the ice cave, at its foot. Both stand a little east and south of the
+  // sketch's spots, so the province hangs off the plateau's west side
   // x runs east, z south, y up, in metres; a chunk is 32 m
   "region": "Carpathia",
-  "chunks": [-16, -9, 47, 30],
+  "chunks": [-35, -14, 47, 30],
   // Only the land the areas hold is baked, with the ring of chunks round it (plan 34 · PD3's rule)
   "bakeRing": 1,
   "baseHeight": 4,
@@ -49,9 +54,18 @@
     { "key": "carpathia_route_4", "name": "Route 4", "polygon": [[-60, 20], [10, 18], [26, 40], [22, 104], [-16, 108], [-52, 104], [-60, 96]], "music": "carpathia/ochisoara" },
     { "key": "coltul_vantului", "name": "Colțul Vântului", "polygon": [[-16, 108], [22, 104], [52, 112], [58, 150], [48, 164], [-8, 164], [-34, 154], [-34, 116]], "music": "carpathia/ochisoara" },
     { "key": "carpathia_route_5", "name": "Route 5", "polygon": [[-8, 164], [48, 164], [56, 196], [14, 198], [-6, 190]], "music": "carpathia/ochisoara" },
-    { "key": "iezerul_fulgerului", "name": "Iezerul Fulgerului", "polygon": [[-6, 190], [14, 198], [56, 196], [96, 204], [100, 250], [78, 296], [44, 296], [10, 250]], "music": "carpathia/ochisoara" }
+    { "key": "iezerul_fulgerului", "name": "Iezerul Fulgerului", "polygon": [[-6, 190], [14, 198], [56, 196], [96, 204], [100, 250], [78, 296], [44, 296], [10, 250]], "music": "carpathia/ochisoara" },
+    // (plan 46 · CP22) The west mountains: Route 6 in two legs, the salt village with its hill and the mine under it (the
+    // mine below 82 m, the hill's top above it Ocna Adâncă's), and the mountain village with its doline and the ice cave
+    // under Vârful Ghețarului (below 44 m); they share Ochișoara's song for now
+    { "key": "carpathia_route_6", "name": "Route 6", "polygon": [[-470, -60], [-470, 0], [-520, 10], [-600, -20], [-650, -60], [-660, -110], [-626, -130], [-600, -110], [-560, -90], [-520, -72]], "music": "carpathia/ochisoara" },
+    { "key": "ocna_adanca", "name": "Ocna Adâncă", "polygon": [[-660, -110], [-626, -130], [-620, -220], [-640, -340], [-800, -340], [-800, -226], [-770, -210], [-770, -130], [-720, -116]], "music": "carpathia/ochisoara" },
+    { "key": "salina_ocnei", "name": "Salina Ocnei", "polygon": [[-790, -340], [-640, -340], [-640, -206], [-790, -206]], "minY": 50, "maxY": 82, "music": "carpathia/ochisoara" },
+    { "key": "carpathia_route_6_west", "name": "Route 6", "polygon": [[-770, -130], [-770, -210], [-800, -226], [-860, -230], [-860, -140], [-820, -128]], "music": "carpathia/ochisoara" },
+    { "key": "brumari", "name": "Brumari", "polygon": [[-860, -140], [-860, -230], [-900, -230], [-900, -330], [-1030, -330], [-1030, -140]], "music": "carpathia/ochisoara" },
+    { "key": "pestera_ghetarului", "name": "Peștera Ghețarului", "polygon": [[-1000, -392], [-920, -392], [-920, -282], [-1000, -282]], "minY": 28, "maxY": 44, "music": "carpathia/ochisoara" }
   ],
   "maps": [
-    { "name": "Carpathia", "areas": ["vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor", "carpathia_route_4", "coltul_vantului", "carpathia_route_5", "iezerul_fulgerului"] }
+    { "name": "Carpathia", "areas": ["vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor", "carpathia_route_4", "coltul_vantului", "carpathia_route_5", "iezerul_fulgerului", "carpathia_route_6", "ocna_adanca", "salina_ocnei", "carpathia_route_6_west", "brumari", "pestera_ghetarului"] }
   ]
 }
