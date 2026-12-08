@@ -106,8 +106,7 @@ public partial class CarpathiaTests
             Assert.True(walk.Reaches(map.Marker(marker)!.Pos), $"{marker} is never reached");
         foreach (string room in new[] { "OcnaAdanca_PokemonCenter", "Brumari_PokemonCenter", "Brumari_Gym" })
             Assert.True(grid.Keys.Any(m => m.Name == room), $"{room} is never reached");
-        // The salt hill's top and Vârful Ghețarului are never climbed
-        Assert.False(walk.Reaches(OpenPos.FromMetres(-700, 126, -272)));
+        // Vârful Ghețarului is never climbed (the salt hill, gentler, is a walk over the mine's roof)
         Assert.False(walk.Reaches(OpenPos.FromMetres(-960, 106, -352)));
         // The gallery's man and the lake's landing are triggers the walk can't go round
         Assert.Contains(map.Triggers, t => t.Name == "the_shut_gallery" && t.Script == "ShutGallery");

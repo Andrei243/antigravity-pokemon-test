@@ -25,8 +25,7 @@
       "polygon": [[-744, -308], [-660, -308], [-652, -246], [-690, -246], [-704, -240], [-744, -270]],
       "minY": 60, "maxY": 80,
       "slots": [
-        { "species": "Sarel", "minLevel": 36, "maxLevel": 39, "weight": 30 },
-        { "species": "Sableye-Carpathia", "minLevel": 37, "maxLevel": 40, "weight": 15 },
+        { "species": "Sarel", "minLevel": 36, "maxLevel": 40, "weight": 45 },
         { "species": "Speleurs", "minLevel": 37, "maxLevel": 39, "weight": 20 },
         { "species": "Valvisor", "minLevel": 36, "maxLevel": 38, "weight": 15 },
         { "species": "Liliacon", "minLevel": 37, "maxLevel": 39, "weight": 20 }
