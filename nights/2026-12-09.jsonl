@@ -1,0 +1,24 @@
+{"what":"SaveManager.Read and Write of w6-s31-v3-safari-game.json","ms":3.456}
+{"what":"PixelGround.Bake of one chunk","ms":149.895}
+{"what":"MapDatabase.Initialize","ms":3122.104}
+{"what":"ScriptLibrary.Load","ms":247.044}
+{"what":"World.LoadAll and WorldMapBuilder.Build of Sinnoh","ms":434.44}
+{"what":"species.json (PokemonDatabase)","ms":43.151}
+{"what":"moves.json (MoveDatabase)","ms":2.512}
+{"what":"abilities.json (AbilityDatabase)","ms":0.234}
+{"what":"items.json (ItemDatabase)","ms":2.511}
+{"what":"trainers.json (TrainerDatabase\u0027s first read)","ms":3.036}
+{"what":"SdfMesher.Mesh of Turtwig (PokemonModels.Build)","ms":323.868}
+{"what":"SdfMesher.Mesh of a rig (CharacterModels.Build)","ms":845.738}
+{"what":"Mml.Parse of 560 songs","ms":105.597}
+{"what":"OpenWorldBake: the lab\u0027s descriptions read and made a land","ms":0.669}
+{"what":"OpenWorldBake: the hill\u0027s chunk at level 0 (RegionBake.Finest)","ms":246.005}
+{"what":"OpenWorldBake: the hill\u0027s chunk at three levels (RegionBake.Chunk)","ms":569.521}
+{"what":"start-up: moves","ms":0.073}
+{"what":"start-up: species","ms":0.052}
+{"what":"start-up: items","ms":0.014}
+{"what":"start-up: maps","ms":2621.326}
+{"what":"start-up: scripts","ms":116.058}
+{"what":"start-up: migrate folder","ms":1.131}
+{"what":"start-up: the save","ms":28.705}
+{"what":"headless start-up, in all","ms":3111.535}
