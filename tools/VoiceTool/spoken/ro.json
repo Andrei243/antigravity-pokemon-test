@@ -1,0 +1,138 @@
+{
+  "script:BattleTowerBattleRoom.OnEnter#6.0": {
+    "en": "So you are {player}! I've heard a great deal about you from that boy of mine, {rival}.",
+    "spoken": "Deci tu ești! Am auzit o mulțime despre tine de la băiatul meu."
+  },
+  "script:CanalaveGym.Byron#9.0": {
+    "en": "Your friend {rival} came through here too, and left in a hurry for the library.",
+    "spoken": "Prietenul tău a trecut și el pe aici și a plecat în grabă spre bibliotecă."
+  },
+  "script:PlayerHouse.DoorWarning#1.0": {
+    "en": "Going out after {rival}? Remember, wild Pokémon live in the tall grass.",
+    "spoken": "Pleci după prietenul tău? Ține minte, în iarba înaltă trăiesc Pokémoni sălbatici."
+  },
+  "script:PlayerHouse.Mom#1.0": {
+    "en": "{rival} is always in such a rush. You'd better not keep him waiting!",
+    "spoken": "Băiatul ăsta se grăbește mereu. Mai bine nu-l lași să aștepte!"
+  },
+  "script:PlayerHouse.Mom#11.0": {
+    "en": "Hello? Is {rival} here? ...Oh, he's gone already? That boy!",
+    "spoken": "Alo? E pe aici? ...A, a plecat deja? Ce băiat!"
+  },
+  "script:PlayerHouse.Mom#14.0": {
+    "en": "Then {player} can take it to him! You will, won't you?",
+    "spoken": "Atunci i-l poți duce tu! Așa-i că i-l duci?"
+  },
+  "script:PlayerHouse.OnEnter#1.0": {
+    "en": "{player}! There you are, sleepyhead. {rival} was round here a little while ago, looking for you.",
+    "spoken": "Aici erai! Ce-ai mai dormit! Prietenul tău a trecut pe aici mai adineauri și te căuta."
+  },
+  "script:PlayerHouse.OnEnter#6.0": {
+    "en": "Oh, you're up! {rival} was just here looking for you.",
+    "spoken": "A, te-ai trezit! Prietenul tău tocmai a fost pe aici și te căuta."
+  },
+  "script:RivalHouse.RivalMom#1.0": {
+    "en": "Oh, {player}! {rival} came tearing in a moment ago. He's up in his room.",
+    "spoken": "A, bună! Fiul meu a dat buzna adineauri. E sus, în camera lui."
+  },
+  "script:RivalHouse.RivalMom#3.0": {
+    "en": "{rival} rocketed out of the door. He's probably halfway along Route 201 by now. That boy never slows down!",
+    "spoken": "A țâșnit pe ușă ca o rachetă. Probabil e deja la jumătatea Rutei 201. Băiatul ăsta nu încetinește niciodată!"
+  },
+  "script:RivalHouse.RivalMom#5.0": {
+    "en": "Off on an adventure of your own? If you see {rival} out there, keep an eye on him for me.",
+    "spoken": "Pleci și tu într-o aventură? Dacă-l vezi pe fiul meu pe acolo, ai grijă de el în locul meu."
+  },
+  "script:RowanLab.OakVisits#11.0": {
+    "en": "Hmph! If anyone can do it, {player} will. I would stake my moustache on it.",
+    "spoken": "Hm! Dacă poate cineva, atunci poate. Îmi pun mustața gaj."
+  },
+  "script:RowanLab.OakVisits#4.0": {
+    "en": "Let me introduce {player}, who has been helping me with the Pokédex. Every Pokémon of Sinnoh is in it. Every one!",
+    "spoken": "Să-ți fac cunoștință cu ajutorul meu la Pokédex. Are în el toți Pokémonii din Sinnoh. Pe toți!"
+  },
+  "script:RowanLab.OakVisits#6.0": {
+    "en": "Is that so? Then you are just the person I hoped to meet. Allow me, {player}: I should like to upgrade that Pokédex of yours.",
+    "spoken": "Așa e? Atunci exact pe tine speram să te întâlnesc. Aș vrea să-ți îmbunătățesc Pokédexul."
+  },
+  "script:RowanLab.OnEnter#18.0": {
+    "en": "Tell me, {player}: how did it feel, walking along Route 201 with a Pokémon at your side?",
+    "spoken": "Spune-mi: cum a fost să mergi pe Ruta 201 cu un Pokémon alături?"
+  },
+  "script:SandgemTownCounterpartHouse1F.LittleSister#0.1": {
+    "en": "... Oh! You're {player}? You're doing that Pokédex thing for the professor!",
+    "spoken": "... A! Tu ești cel cu chestia aia cu Pokédexul pentru profesor!"
+  },
+  "script:TwinleafTownNortheastHouse.Guitarist#0.0": {
+    "en": "Off to find {rival} again, are you? You two are thick as thieves!",
+    "spoken": "Iar pleci după prietenul tău, da? Voi doi sunteți nedespărțiți!"
+  },
+  "script:canalave_city.OnEnter#12.0": {
+    "en": "{rival} is as hasty as ever. But this time he is right to hurry.",
+    "spoken": "E grăbit ca întotdeauna. Dar de data asta are dreptate să se grăbească."
+  },
+  "script:eterna_city.CynthiaCut#2.0": {
+    "en": "Forgive me for asking, but what's your name? ...{player}. I'll be sure to remember it.",
+    "spoken": "Iartă-mă că te întreb, dar cum te cheamă? ...O să țin minte."
+  },
+  "script:fight_area.Battle#19.0": {
+    "en": "Well, well! If it isn't {rival}! And you must be {player}. I've heard a great deal about you.",
+    "spoken": "Ia te uită! Dacă nu e rivalul! Iar tu trebuie să fii Campionul. Am auzit multe despre tine."
+  },
+  "script:jubilife_city.FirstArrival#15.0": {
+    "en": "That building over there is the Trainers' School. {rival} ran in there a while ago, saying he'd learn everything in one go.",
+    "spoken": "Clădirea aceea de acolo e Școala de Antrenori. Prietenul tău a dat fuga înăuntru mai adineauri, zicând că învață tot dintr-odată."
+  },
+  "script:lake_verity.Mars#9.0": {
+    "en": "Then what is happening at Lake Acuity? {rival} went there alone. {player}, I must ask you to go after him.",
+    "spoken": "Atunci ce se întâmplă la Lacul Acuity? Băiatul s-a dus singur acolo. Trebuie să te rog să mergi după el."
+  },
+  "script:lake_verity.Rowan#3.0": {
+    "en": "Team Galactic has taken the Pokémon of two lakes already. And {rival} went to Lake Acuity alone...",
+    "spoken": "Echipa Galactic a luat deja Pokémonii a două lacuri. Iar băiatul s-a dus singur la Lacul Acuity..."
+  },
+  "script:one_island_pokemon_center_1f.OnEnter#5.0": {
+    "en": "This is {player}. A real up-and-coming trainer, beat every Gym Leader in Kanto. Came along to keep me company.",
+    "spoken": "Ăsta e un Antrenor în plină ascensiune, a învins toți Liderii de Arenă din Kanto. A venit să-mi țină companie."
+  },
+  "script:pallet_town_professor_oaks_lab.OnEnter#9.0": {
+    "en": "Patience, {rival}. You'll have one too, once {player} has chosen.",
+    "spoken": "Răbdare, băiete. Primești și tu unul după ce alege prietenul tău."
+  },
+  "script:pallet_town_professor_oaks_lab.ProfOak#30.0": {
+    "en": "Leave it to me, Gramps! I'll fill the whole thing before {player} has even started.",
+    "spoken": "Lasă pe mine, bunicule! Îl umplu pe tot înainte ca rivalul meu să apuce să înceapă."
+  },
+  "script:resort_area.Maylene#0.0": {
+    "en": "Um. {player}. I ran all the way here and then I didn't know if I should knock. Can I come in?",
+    "spoken": "Ăă. Am alergat tot drumul până aici și apoi n-am știut dacă să bat la ușă. Pot să intru?"
+  },
+  "script:resort_area.ProfRowan#0.0": {
+    "en": "Hm. {player}. I hear you keep a house here. Might an old man rest his feet in it?",
+    "spoken": "Hm. Am auzit că ai o casă aici. Și-ar putea odihni un bătrân picioarele în ea?"
+  },
+  "script:route_227.WakeAndRival#1.0": {
+    "en": "Wahaha! Well, if it isn't {player}! The new Champion, come all the way out here!",
+    "spoken": "Uahaha! Ia te uită, dacă nu e noul Campion, venit tocmai până aici!"
+  },
+  "script:sandgem_town.MeetAssistant#1.0": {
+    "en": "Oh! You're {player}, right? Professor Rowan is waiting for you in his lab. Come on, it's right here!",
+    "spoken": "Oh! Tu trebuie să fii cel pe care-l așteaptă Profesorul Rowan. E în laborator. Hai, e chiar aici!"
+  },
+  "script:stark_mountain_outside.Parting#14.0": {
+    "en": "And {player}! You're something else as a Trainer. Come by my place some time, won't you? It's in the Survival Area. See you there!",
+    "spoken": "Și tu! Ca Antrenor, ești ceva de speriat. Treci pe la mine cândva, da? Stau în Zona de Supraviețuire. Ne vedem acolo!"
+  },
+  "script:twinleaf_town.Guitarist#1.0": {
+    "en": "{rival} was out here looking for you. He's back at his house now.",
+    "spoken": "Prietenul tău a fost aici și te căuta. Acum s-a întors acasă."
+  },
+  "script:twinleaf_town.GuitaristStops#1.0": {
+    "en": "Whoa, hold on! {rival} was out here a minute ago, looking all over for you.",
+    "spoken": "Stai, stai puțin! Prietenul tău a fost aici adineauri și te căuta peste tot."
+  },
+  "script:veilstone_city.Looker#1.0": {
+    "en": "{player}!",
+    "spoken": "Hei, tu!"
+  }
+}

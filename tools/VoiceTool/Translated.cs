@@ -8,13 +8,17 @@ using PokemonPlatinumEngine.Data;
 /// share, and made spoken as the English is (<see cref="SpokenText.Make"/>: a typed name dropped, the markup taken out).
 /// A line the language has no current translation of is left out, so a pack never holds English said in the language's
 /// voice. The take is still stamped with the English it stands for, so it goes stale with the English as an English take does.
+/// A line of the data files (a trainer's line in battle, the professor's introduction) is the language's <c>data.json</c>'s,
+/// keyed by the English line (<see cref="Text.OfData"/>). A line that names the player or the rival can't be said as written:
+/// its spoken words are the language's own file of them (<c>tools/VoiceTool/spoken/&lt;tag&gt;.json</c>: a key to the English it
+/// was written for and the words said), as the catalogue's <c>manual</c> spoken English is; one whose English has changed is left out.
 /// </summary>
 public static class Translated
 {
     /// <summary>
     /// The jobs whose lines the language has, each with its text in the language; the rest are dropped and counted.
     /// </summary>
-    public static (VoiceJobFile Jobs, int Dropped) Apply(VoiceJobFile jobs, string language)
+    public static (VoiceJobFile Jobs, int Dropped) Apply(VoiceJobFile jobs, string language, IReadOnlyDictionary<string, OwnSpoken>? own = null)
     {
         var kept = new List<VoiceJob>();
         int dropped = 0;
@@ -26,6 +30,13 @@ public static class Translated
         {
             int tilde = job.Key.IndexOf('~');
             string key = tilde < 0 ? job.Key : job.Key[..tilde];
+            if (own != null && own.TryGetValue(job.Key, out var mine) && mine.En == job.English && mine.Spoken.Length > 0)
+            {
+                job.Text = mine.Spoken;
+                job.Respelled = null;
+                kept.Add(job);
+                continue;
+            }
             string? spoken = LineOf(language, key, job.English) is { } line ? SpokenOf(line, tilde < 0 ? "" : job.Key[tilde..]) : null;
             if (spoken == null) { dropped++; continue; }
             job.Text = WithoutSpeaker(spoken, job.English, job.Text);
@@ -84,7 +95,20 @@ public static class Translated
             var entry = which switch { "before" => p.Before, "after" => p.After, "dialog" => p.Dialog, _ => null };
             return Pick(entry, k, english);
         }
-        return null;
+        // a line of the data files: a trainer's in battle, the introduction's
+        return Text.DataTable(language).TryGetValue(english, out var own) && own.Length > 0 ? own : null;
+    }
+
+    /// <summary>The words said for a key in the language's own file of them, and the English they were written for.</summary>
+    public sealed record OwnSpoken(string En, string Spoken);
+
+    /// <summary>The language's file of spoken words (<c>tools/VoiceTool/spoken/&lt;tag&gt;.json</c>), or none.</summary>
+    public static IReadOnlyDictionary<string, OwnSpoken>? OwnOf(string repo, string language)
+    {
+        string path = Path.Combine(repo, "tools", "VoiceTool", "spoken", language + ".json");
+        if (!File.Exists(path)) return null;
+        return System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, OwnSpoken>>(File.ReadAllText(path),
+            new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase });
     }
 
     private static string? Pick(LineEntry? entry, int k, string english) =>

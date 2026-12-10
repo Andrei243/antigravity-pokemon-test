@@ -163,7 +163,7 @@ int Jobs()
     var jobs = VoiceGeneration.Plan(CatalogueNow(), words[1], PackNow(), which, LanguageOf(), SamplesFor(words[1]), VoiceLexicon.Default, selfSpeakers: SelfSpeakers);
     if (LanguageOf() != "en")
     {
-        var (translated, dropped) = Translated.Apply(jobs, LanguageOf());
+        var (translated, dropped) = Translated.Apply(jobs, LanguageOf(), Translated.OwnOf(repo, LanguageOf()));
         jobs = translated;
         if (dropped > 0) Console.WriteLine($"{dropped} lines have no current {LanguageOf()} translation and are left out.");
     }
@@ -194,7 +194,7 @@ int Generate()
     if (LanguageOf() != "en")
         for (int f = 0; f < files.Count; f++)
         {
-            var (translated, dropped) = Translated.Apply(files[f], LanguageOf());
+            var (translated, dropped) = Translated.Apply(files[f], LanguageOf(), Translated.OwnOf(repo, LanguageOf()));
             files[f] = translated;
             if (dropped > 0) Console.WriteLine($"{translated.Voice}: {dropped} lines have no current {LanguageOf()} translation and are left out.");
         }
