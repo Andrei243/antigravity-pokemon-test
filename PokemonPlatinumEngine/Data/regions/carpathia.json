@@ -77,7 +77,9 @@
     { "id": 6, "area": "ocna_adanca", "x": 0, "y": 0, "room": "OcnaAdanca_PokemonCenter", "map": "Carpathia" },
     { "id": 7, "area": "brumari", "x": 0, "y": 0, "room": "Brumari_PokemonCenter", "map": "Carpathia" },
     // (plan 46 · CP23) Șindrilești's Pokémon Center in the wooden north
-    { "id": 8, "area": "sindrilesti", "x": 0, "y": 0, "room": "Sindrilesti_PokemonCenter", "map": "Carpathia" }
+    { "id": 8, "area": "sindrilesti", "x": 0, "y": 0, "room": "Sindrilesti_PokemonCenter", "map": "Carpathia" },
+    // (plan 46 · CP24) Voioasa's Pokémon Center on the capital's boulevard
+    { "id": 9, "area": "voioasa", "x": 0, "y": 0, "room": "Voioasa_PokemonCenter", "map": "Carpathia" }
   ],
   // Plan 46's levels (decision 3, the levels section): Carpathia's own 1 to 70, its first route met at 262 for a team that
   // crossed from Paldea (whose Champion stands at 258), the Champion's ace at 68 met at 286 and the post-game's strongest

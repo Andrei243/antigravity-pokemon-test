@@ -1,0 +1,69 @@
+{
+  // Route 11 (plan 46 · CP24), east out of Vatra Nucului: the village's road east down the bank to the ford over the Red
+  // River, waded, then through the cutting in the far bank's bluffs and on over the plain between low hills to Voioasa
+  // (terrain/voioasa.json). Until the pony is lent at the hill farm a road mender stands in the cutting and turns the
+  // player back, as the shepherd does at the narrows (the country opens at the chapters' P4). Placed nearer the village
+  // than the sketch's R11 (plan 46, "CP24 as built"). Scripts: Data/scripts/carpathia_route_11.txt
+  "markers": [
+    { "name": "route_11_ford", "at": [-236, 0.2, 625], "yaw": 90 },
+    { "name": "route_11_cutting", "at": [-190, 4, 625], "yaw": 90 },
+    { "name": "route_11_turned_back", "at": [-214, 4, 625], "yaw": 270 },
+    { "name": "route_11_plain", "at": [-60, 4, 620], "yaw": 90 }
+  ],
+  "triggers": [
+    // In the cutting: the road mender turns the player back until the pony is lent
+    { "name": "the_cutting", "box": { "min": [-200, 0, 614], "max": [-194, 16, 636] }, "script": "TheCutting" }
+  ],
+  "zones": [
+    {
+      "name": "route_11_north",
+      "polygon": [[-150, 570], [20, 570], [20, 606], [-150, 606]],
+      "minY": 1, "maxY": 14,
+      "slots": [
+        { "species": "Iepurel", "minLevel": 11, "maxLevel": 14, "weight": 25 },
+        { "species": "Chirpet", "minLevel": 11, "maxLevel": 14, "weight": 25 },
+        { "species": "Fluieras", "minLevel": 12, "maxLevel": 15, "weight": 20 },
+        { "species": "Ciocbit", "minLevel": 12, "maxLevel": 15, "weight": 15, "time": "Day" },
+        { "species": "Trillet", "minLevel": 12, "maxLevel": 15, "weight": 15, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "route_11_south",
+      "polygon": [[-150, 640], [20, 640], [20, 704], [-150, 704]],
+      "minY": 1, "maxY": 14,
+      "slots": [
+        { "species": "Porumbel", "minLevel": 11, "maxLevel": 14, "weight": 25 },
+        { "species": "Harciog", "minLevel": 11, "maxLevel": 14, "weight": 25 },
+        { "species": "Cobzel", "minLevel": 12, "maxLevel": 15, "weight": 15 },
+        { "species": "Iepurel", "minLevel": 11, "maxLevel": 14, "weight": 20 },
+        { "species": "Doinel", "minLevel": 12, "maxLevel": 15, "weight": 15, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "road_mender", "at": [-186, 4, 628], "yaw": 270, "look": "worker", "displayName": "Road Mender",
+      "script": "RoadMender", "hiddenBy": "FLAG_CARPATHIA_PONY_LENT"
+    },
+    {
+      "name": "picnicker_route_11", "at": [-90, 4, 604], "yaw": 180, "look": "picnicker", "displayName": "Picnicker",
+      "trainer": "carpathia_picnicker_viorica", "sight": { "length": 9, "angle": 50 },
+      "lines": ["Halfway to the capital and my sandwiches are gone already. Battle me while I think about it!", "The city's two hours' walk from the ford. Less if you don't stop for sandwiches."]
+    },
+    {
+      "name": "bird_keeper_route_11", "at": [-10, 4, 646], "yaw": 0, "look": "bird_keeper", "displayName": "Bird Keeper",
+      "trainer": "carpathia_bird_keeper_radu", "sight": { "length": 9, "angle": 50 },
+      "lines": ["My birds can hear the opera from here when the wind's right. Can yours?", "The pigeons in the capital are the fattest in the country. They eat in front of the opera."]
+    },
+    {
+      "name": "carter_route_11", "at": [-130, 4, 628], "yaw": 90, "look": "hiker", "displayName": "Carter",
+      "lines": ["I bring walnuts from the village to the capital every week. They sell them roasted on the boulevard for three times what I get."]
+    }
+  ],
+  "groves": [
+    { "name": "the beeches on the hills north of Route 11", "polygon": [[-160, 528], [30, 528], [30, 560], [-160, 560]], "spacing": 7, "fill": 0.55, "pines": 0.15, "seed": 2411 },
+    { "name": "the beeches on the hills south of Route 11", "polygon": [[-130, 712], [40, 712], [40, 746], [-130, 746]], "spacing": 7, "fill": 0.55, "pines": 0.15, "seed": 2413 }
+  ]
+}

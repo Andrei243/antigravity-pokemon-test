@@ -1,0 +1,79 @@
+# Voioasa Gym (plan 46 · CP24): Lavinia Cântărescu's, the Sound gym on the stage of the capital's opera, the first
+# soprano who sang Doina's collected tunes there before she ever battled anyone, and the rival's idol. Her test, leading
+# a chorus of Pokémon in time through a song (a rhythm task with plan 12 · Q24's timing assist), is owed (the chapters'
+# section 4); her battle is here. The gyms are taken in any order (decision 8): her team is scaled to the badges the
+# challenger holds, the first three won at 15, 22 and 29 and the fourth to the eighth at 35 to 57
+# (Data/world/carpathia/trainers.json: carpathia_cantarescu_b0 to _b7), Tambalon her ace from the fifth. After the badge
+# the chorus goes home and she sings the Miorița's tale on the empty stage, as the chapters' table has it. The lines are
+# our own.
+
+
+script GymGuide
+  speaker "Gym Guide"
+  if badge sound goto Won
+  say "Lavinia's Sound types hit straight through a Substitute and wake whatever's asleep. Steel and Rock don't ring as much, they say."
+  end
+label Won
+  say "The Sound Badge! She sang you the shepherd's ballad, didn't she? I could hear it from the foyer."
+  end
+
+
+script Leader
+  face cantarescu player
+  speaker cantarescu "Lavinia"
+  if badge sound goto Won
+  scene "Lavinia"
+  say "You walked onto my stage in the middle of the second act. Nobody does that. I rather like it."
+  say "I'm Lavinia Cântărescu. I sing here, and I battle here, and I don't really see the difference."
+  say "A battle is a duet. One of us keeps time and the other loses it. Shall we find out which?"
+  if badges >= 7 goto Held7
+  if badges >= 6 goto Held6
+  if badges >= 5 goto Held5
+  if badges >= 4 goto Held4
+  if badges >= 3 goto Held3
+  if badges >= 2 goto Held2
+  if badges >= 1 goto Held1
+  battle self as "carpathia_cantarescu_b0"
+  goto Beaten
+label Held1
+  battle self as "carpathia_cantarescu_b1"
+  goto Beaten
+label Held2
+  battle self as "carpathia_cantarescu_b2"
+  goto Beaten
+label Held3
+  battle self as "carpathia_cantarescu_b3"
+  goto Beaten
+label Held4
+  battle self as "carpathia_cantarescu_b4"
+  goto Beaten
+label Held5
+  battle self as "carpathia_cantarescu_b5"
+  goto Beaten
+label Held6
+  battle self as "carpathia_cantarescu_b6"
+  goto Beaten
+label Held7
+  battle self as "carpathia_cantarescu_b7"
+label Beaten
+  say "Bravo. Truly. You never once came in late."
+  givebadge sound
+  text "{player} received the Sound Badge from Lavinia!"
+  defeat "carpathia_gym_trainer_aurelia"
+  defeat "carpathia_gym_trainer_matei"
+  endscene
+  scene "The Mioritas tale"
+  say "Everyone, that's all for tonight. Go home. Leave the lights on the stage."
+  text "The chorus files out into the wings. The hall goes quiet, and Lavinia stands alone in the middle of the empty stage."
+  say "Doina brought me this one years ago. She'd written it down from an old shepherd in the mountains. I've sung it ever since."
+  say "Three shepherds drove their flocks over the mountain, and two of them meant to kill the third when the sun went down."
+  say "His little ewe lamb, Miorița, heard them and told him. And he didn't run. He asked to be buried by the fold, with his flutes."
+  say "So the wind plays them, and his sheep gather round, and the stars come to the wedding he never had."
+  say "Sing it in a battle and when one of yours falls, the others take up what it had left. Nobody goes down for nothing."
+  tale learn "miorita"
+  say "Your friend {rival} came to the opera last spring and sat in the front row every night for a week. Tell them I noticed."
+  endscene
+  end
+label Won
+  say "Come to a performance some evening. Sit at the back. The sound is better there, whatever the tickets say."
+  end

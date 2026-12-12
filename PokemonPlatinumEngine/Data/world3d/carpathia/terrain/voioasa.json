@@ -17,14 +17,16 @@
     { "kind": "plateau", "name": "the hills' steep backs north of Route 11", "polygon": [[-176, 494], [62, 494], [62, 530], [-176, 530]], "height": 22, "falloff": 8 },
     { "kind": "plateau", "name": "the hills' steep backs north of the capital", "polygon": [[40, 464], [432, 464], [432, 504], [40, 504]], "height": 26, "falloff": 9 },
     { "kind": "plateau", "name": "the hills' steep backs east of the capital", "polygon": [[398, 464], [436, 464], [436, 846], [398, 846]], "height": 26, "falloff": 9 },
-    { "kind": "plateau", "name": "the hills' steep backs south of Route 11", "polygon": [[-176, 744], [48, 744], [48, 780], [-176, 780]], "height": 20, "falloff": 8 },
+    // (the great river's end stays where it was, between the bluffs and these hills; the hills close round south of it)
+    { "kind": "plateau", "name": "the hills' steep backs south of Route 11", "polygon": [[-146, 744], [48, 744], [48, 780], [-146, 780]], "height": 20, "falloff": 8 },
+    { "kind": "plateau", "name": "the hills' steep backs south of the great river's end", "polygon": [[-200, 776], [-146, 776], [-146, 804], [-200, 804]], "height": 20, "falloff": 8 },
     { "kind": "plateau", "name": "the hills' steep backs south of the capital", "polygon": [[30, 778], [48, 778], [48, 806], [436, 806], [436, 846], [30, 846]], "height": 22, "falloff": 9 },
 
     // The hills in front of the walls, gentle and walkable, layered so the city stands in a ring of green
     { "kind": "ridge", "name": "the hills north of Route 11", "points": [[-170, 548], [-110, 542], [-40, 550], [30, 540]], "width": 44, "rise": 8 },
     { "kind": "ridge", "name": "Dealul Mitropoliei, north of the capital", "points": [[40, 524], [120, 516], [220, 520], [330, 514], [392, 520]], "width": 48, "rise": 11 },
     { "kind": "ridge", "name": "the hills east of the capital", "points": [[386, 516], [380, 600], [386, 690], [380, 790]], "width": 40, "rise": 10 },
-    { "kind": "ridge", "name": "the hills south of Route 11", "points": [[-170, 726], [-100, 722], [-30, 730], [40, 722]], "width": 40, "rise": 7 },
+    { "kind": "ridge", "name": "the hills south of Route 11", "points": [[-136, 728], [-100, 722], [-30, 730], [40, 722]], "width": 40, "rise": 7 },
     { "kind": "ridge", "name": "the hills south of the capital", "points": [[36, 786], [120, 790], [220, 784], [320, 792], [392, 786]], "width": 40, "rise": 8 },
     // Over the walls' tops, so no top is flat
     { "kind": "dome", "name": "a hilltop north of Route 11", "at": [-100, 508], "radius": 40, "rise": 7 },

@@ -178,8 +178,9 @@ public partial class GameEngine
         if (body.Cycling && mount == null) (bike, riderRoot) = OpenBikeNow(open, drawn, yaw, ref pose, riderRoot);
         // A script's zoom (`camera zoom`) is the grid's rig's, which runs beside the orbit camera: its lens, not its arm;
         // riding widens it by the mount's share (nothing of it on foot)
+        // (a script's `lighting` holds the open map's light as the grid's, plan 46 · CP24: the capital's false dawn and its midnight)
         return new OpenScene(open.Map, V(feet), yaw, pose, OpenPlayerLook,
-            V(eye), V(target), GameClock.Hour, OpenWeatherHere(open), (float)openUnderRock.Share, FrameClock.Now,
+            V(eye), V(target), world.HeldHour ?? GameClock.Hour, OpenWeatherHere(open), (float)openUnderRock.Share, FrameClock.Now,
             body.Stance == OpenStance.Swimming, (float)openCamera.RideLens(OrbitCamera.LensFor(world.Camera.Lens)), figures, OpenWalkersOf(open, figures),
             mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, SeasonOnOpen(open.Map), bike);
     }

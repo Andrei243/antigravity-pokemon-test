@@ -70,9 +70,13 @@
     { "key": "sindrilesti", "name": "Șindrilești", "polygon": [[-410, -505], [-275, -505], [-275, -650], [-410, -650]], "music": "carpathia/ochisoara" },
     { "key": "codrul_batran", "name": "Codrul Bătrân", "polygon": [[-610, -505], [-410, -505], [-410, -720], [-610, -720]], "music": "carpathia/ochisoara" },
     { "key": "carpathia_route_8", "name": "Route 8", "polygon": [[-275, -500], [-90, -500], [-90, -660], [-275, -660]], "music": "carpathia/ochisoara" },
-    { "key": "zugrava", "name": "Zugrava", "polygon": [[-90, -520], [30, -520], [30, -660], [-90, -660]], "music": "carpathia/ochisoara" }
+    { "key": "zugrava", "name": "Zugrava", "polygon": [[-90, -520], [30, -520], [30, -660], [-90, -660]], "music": "carpathia/ochisoara" },
+    // (plan 46 · CP24) Route 11 east out of the village across the Red River by the ford and over the plain, and the capital,
+    // Voioasa, about 200 m east and 640 m south of the middle; they share Ochișoara's song for now
+    { "key": "carpathia_route_11", "name": "Route 11", "polygon": [[-200, 530], [40, 530], [40, 744], [-200, 744]], "music": "carpathia/ochisoara" },
+    { "key": "voioasa", "name": "Voioasa", "polygon": [[40, 504], [398, 504], [398, 806], [40, 806]], "music": "carpathia/ochisoara" }
   ],
   "maps": [
-    { "name": "Carpathia", "areas": ["vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor", "carpathia_route_4", "coltul_vantului", "carpathia_route_5", "iezerul_fulgerului", "carpathia_route_6", "ocna_adanca", "salina_ocnei", "carpathia_route_6_west", "brumari", "pestera_ghetarului", "carpathia_route_7", "sindrilesti", "codrul_batran", "carpathia_route_8", "zugrava"] }
+    { "name": "Carpathia", "areas": ["vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor", "carpathia_route_4", "coltul_vantului", "carpathia_route_5", "iezerul_fulgerului", "carpathia_route_6", "ocna_adanca", "salina_ocnei", "carpathia_route_6_west", "brumari", "pestera_ghetarului", "carpathia_route_7", "sindrilesti", "codrul_batran", "carpathia_route_8", "zugrava", "carpathia_route_11", "voioasa"] }
   ]
 }

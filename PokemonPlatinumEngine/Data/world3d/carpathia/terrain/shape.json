@@ -37,6 +37,9 @@
     { "cover": "Mud", "polygon": [[-262, 360], [-252, 360], [-252, 740], [-262, 740]], "maxY": 2 },
     // The sheepfold's trodden ground
     { "cover": "Path", "polygon": [[-457, 555], [-415, 555], [-415, 572], [-457, 572]] },
+    // (plan 46 · CP24) Route 11's road through the cutting in the far bank's bluffs (terrain/voioasa.json's), before the
+    // bluffs' grass below, which would hold it
+    { "cover": "Path", "polygon": [[-218, 622], [-166, 622], [-166, 628], [-218, 628]], "minY": 3 },
     // The edges' hills grassed over, never bare rock: the west rise, the hills before the gorge and west of Route 1, and
     // the far bank's bluffs
     { "cover": "Grass", "polygon": [[-520, 352], [-474, 352], [-474, 760], [-520, 760]], "minY": 4.3 },

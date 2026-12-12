@@ -1,0 +1,53 @@
+# Voioasa, the capital (plan 46 · CP24). The chapters' II-4, the second sun: at six badges, on the boulevard by the arch,
+# a second sun rises inside the arch at dusk, Sabina Oglindaru's false dawn, the city's lights caught in mirrors on the
+# arch; the city's people stand staring. Sabina's second battle, alone; her mirrors go dark; she says the real dawn will
+# be on the ridge and will not end, and that she never wanted the winter gone, only the dark. She is not seen again. As
+# the mirrors go dark the player alone sees for a moment a huge black shape with a crescent between its horns standing
+# under the arch, eyes shut (the chapters' Miezilă, never named here), and real midnight comes down on the capital all at
+# once. The light is held with `lighting` (dusk, then midnight) until the player next goes through a door; the mirrors'
+# own light on the arch and the shape's crescent are owed as effects of the open map (plan 46, "CP24 as built").
+# FLAG_CARPATHIA_SECOND_SUN_DONE says it has been played. The lines are our own.
+
+
+script SecondSun
+  if flag FLAG_CARPATHIA_SECOND_SUN_DONE end
+  if badges >= 6 goto Dusk
+  end
+label Dusk
+  scene "The second sun"
+  setflag FLAG_CARPATHIA_SABINA_AT_ARCH
+  show sabina
+  show watcher_arch_north
+  show watcher_arch_south
+  lighting 19
+  camera look voioasa_arch 1.2
+  text "The sun went down behind the hills a while ago. And yet, inside the arch, a second sun is rising."
+  text "All along the boulevard, people have stopped where they stood. Gold light spills out of the arch and over the paving, and nobody's shadow points the right way."
+  faceto player sabina
+  speaker "Sabina"
+  say "You again. Do you like it? Every lamp in the capital, caught in a hundred mirrors and given back. A sunrise, at dusk."
+  say "The port was a rehearsal. This is the dress rehearsal. And you've walked onto my stage."
+  say "No partner tonight? Then it's just the two of us. Good. I'd rather not be interrupted."
+  battle sabina as "carpathia_zenith_sabina_2"
+  speaker "Sabina"
+  say "Well. Bravo, as they say at the opera across the square."
+  say "Keep your dusk, then. The real dawn won't be here. It will be on the ridge, under the storm, and it will not end. There will be no mirrors to break."
+  say "You think I hate the winter? I never minded the cold. It was only ever the dark."
+  camera release 0.6
+  text "The mirrors go dark all at once."
+  hide sabina
+  clearflag FLAG_CARPATHIA_SABINA_AT_ARCH
+  hide watcher_arch_north
+  hide watcher_arch_south
+  setflag FLAG_CARPATHIA_MIEZILA_GLIMPSED
+  show miezila_glimpse
+  lighting 0
+  text "For a moment, under the arch, something stands where the false sun was: a huge black shape with a pale crescent between its horns, its eyes shut, as if it were asleep on its feet."
+  wait 1
+  hide miezila_glimpse
+  clearflag FLAG_CARPATHIA_MIEZILA_GLIMPSED
+  text "Then it is gone, and real midnight comes down on the capital all at once. Lamps go on in the windows. Somewhere a clock strikes twelve."
+  text "Sabina is nowhere to be seen."
+  setflag FLAG_CARPATHIA_SECOND_SUN_DONE
+  endscene
+  end

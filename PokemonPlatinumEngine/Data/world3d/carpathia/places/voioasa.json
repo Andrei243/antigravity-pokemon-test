@@ -1,0 +1,155 @@
+{
+  // Voioasa (plan 46 · CP24), the capital, on the plain's own four metres east of Route 11 (terrain/voioasa.json): a
+  // paved boulevard ten metres wide from the west end, where Route 11 comes in, east to the hills; on it the arch, four
+  // stone blocks over a round planted island, and the opera's square, four planted beds where the avenue to the palace
+  // crosses it; the opera south of the square under its patina dome, which is Lavinia Cântărescu's Sound gym; the palace,
+  // too big for its square, north of it behind its forecourt's lawns; the Pokémon Center at the west end; blocks of
+  // four storeys either side of the boulevard; the park south of the blocks with its lake. The chapters' II-4 plays at
+  // the arch at six badges (voioasa.txt). The opera's choir task, the palace's inside (the League's, CP26) and the
+  // east road on to Pescărușa (R12, R13) are owed (plan 46, "CP24 as built"). Scripts: Data/scripts/voioasa.txt
+  "markers": [
+    { "name": "voioasa_west", "at": [52, 4, 640], "yaw": 90 },
+    { "name": "voioasa_arch", "at": [110, 4, 640], "yaw": 90 },
+    // II-4: the player east of the arch looking into it, Sabina under it, Miezilă's shape over the arch's island
+    { "name": "second_sun_watch", "at": [128, 4, 640], "yaw": 270 },
+    { "name": "sabina_under_arch", "at": [116, 4, 640], "yaw": 90 },
+    { "name": "sabina_leaves", "at": [60, 4, 640], "yaw": 270 },
+    { "name": "voioasa_square", "at": [196, 4, 640], "yaw": 0 },
+    { "name": "voioasa_center_door", "at": [66, 4, 622], "yaw": 180 },
+    { "name": "voioasa_opera_door", "at": [196, 4, 664], "yaw": 0 },
+    { "name": "voioasa_palace", "at": [196, 4, 580], "yaw": 0 },
+    { "name": "voioasa_park", "at": [250, 4, 698], "yaw": 180 }
+  ],
+  "doors": [
+    {
+      "name": "voioasa_center_door",
+      "box": { "min": [65, 3, 618], "max": [67, 6.5, 619] },
+      "room": "Voioasa_PokemonCenter", "at": [8, 12], "facing": "up",
+      "out": "voioasa_center_door"
+    },
+    {
+      "name": "voioasa_opera_door",
+      "box": { "min": [195, 3, 667], "max": [197, 6.5, 668] },
+      "room": "Voioasa_Gym", "at": [7, 14], "facing": "up",
+      "out": "voioasa_opera_door"
+    }
+  ],
+  "triggers": [
+    // II-4: on the boulevard by the arch at six badges, the second sun (the script asks for the badges; the flag keeps it
+    // to once)
+    { "name": "the_second_sun", "cylinder": { "at": [128, 640], "radius": 8, "bottom": 2, "top": 12 }, "script": "SecondSun" }
+  ],
+  "zones": [
+    {
+      "name": "voioasa_park_west",
+      "polygon": [[150, 692], [222, 692], [222, 770], [150, 770]],
+      "minY": 1, "maxY": 14,
+      "slots": [
+        { "species": "Porumbel", "minLevel": 13, "maxLevel": 16, "weight": 30 },
+        { "species": "Pisicut", "minLevel": 13, "maxLevel": 16, "weight": 20 },
+        { "species": "Cobzel", "minLevel": 14, "maxLevel": 16, "weight": 15, "time": "Day" },
+        { "species": "Felinarel", "minLevel": 14, "maxLevel": 17, "weight": 15, "time": "Night" },
+        { "species": "Ceasulet", "minLevel": 14, "maxLevel": 16, "weight": 10 },
+        { "species": "Clopotel", "minLevel": 14, "maxLevel": 16, "weight": 10 }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "voioasa_park_east",
+      "polygon": [[280, 692], [360, 692], [360, 770], [280, 770]],
+      "minY": 1, "maxY": 14,
+      "slots": [
+        { "species": "Porumbel", "minLevel": 13, "maxLevel": 16, "weight": 30 },
+        { "species": "Tramvaiel", "minLevel": 14, "maxLevel": 16, "weight": 15 },
+        { "species": "Fluieras", "minLevel": 13, "maxLevel": 16, "weight": 20 },
+        { "species": "Doinel", "minLevel": 14, "maxLevel": 16, "weight": 15, "time": "Night" },
+        { "species": "Pisicut", "minLevel": 13, "maxLevel": 16, "weight": 20 }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "solids": [
+    // The opera, its front on the square (Lavinia's gym), and the palace north of the square, too big for it
+    { "name": "Voioasa's opera", "min": [176, 3, 668], "max": [216, 22, 694], "building": { "kind": "hall", "town": "capital", "storeys": 3, "faces": "up" } },
+    { "name": "the palace", "min": [164, 3, 546], "max": [228, 22, 574], "building": { "kind": "mansion", "town": "capital", "storeys": 3 } },
+    { "name": "Voioasa's Pokémon Center", "min": [58, 3, 604], "max": [74, 12, 618], "building": { "kind": "pokemoncenter", "town": "capital" } },
+    { "name": "the hotel at the boulevard's west end", "min": [82, 3, 600], "max": [100, 19, 620], "building": { "kind": "hotel", "town": "capital", "storeys": 4 } },
+    { "name": "the museum at the boulevard's west end", "min": [82, 3, 660], "max": [102, 17, 680], "building": { "kind": "museum", "town": "capital", "faces": "up" } },
+    // The blocks either side of the boulevard, four storeys of ornate stucco
+    { "name": "a block north of the boulevard, by the arch", "min": [128, 3, 600], "max": [152, 19, 620], "building": { "kind": "house", "town": "capital", "storeys": 4 } },
+    { "name": "a block north of the boulevard, east of the square", "min": [236, 3, 600], "max": [260, 19, 620], "building": { "kind": "house", "town": "capital", "storeys": 4 } },
+    { "name": "a block north of the boulevard, further east", "min": [270, 3, 600], "max": [294, 19, 620], "building": { "kind": "house", "town": "capital", "storeys": 4 } },
+    { "name": "a block north of the boulevard, at its east end", "min": [304, 3, 600], "max": [330, 19, 620], "building": { "kind": "house", "town": "capital", "storeys": 4 } },
+    { "name": "a block south of the boulevard, by the arch", "min": [128, 3, 660], "max": [152, 19, 680], "building": { "kind": "house", "town": "capital", "storeys": 4, "faces": "up" } },
+    { "name": "a block south of the boulevard, east of the opera", "min": [228, 3, 660], "max": [252, 19, 680], "building": { "kind": "house", "town": "capital", "storeys": 4, "faces": "up" } },
+    { "name": "a block south of the boulevard, past the park's lane", "min": [280, 3, 660], "max": [304, 19, 680], "building": { "kind": "house", "town": "capital", "storeys": 4, "faces": "up" } },
+    { "name": "a block south of the boulevard, at its east end", "min": [312, 3, 660], "max": [336, 19, 680], "building": { "kind": "house", "town": "capital", "storeys": 4, "faces": "up" } },
+    // The arch: two piers on the island either side of the boulevard, the lintel high over the way through and the attic
+    // over it, plain cut stone
+    { "name": "the arch's north pier", "min": [106, 3, 626], "max": [114, 13, 633] },
+    { "name": "the arch's south pier", "min": [106, 3, 647], "max": [114, 13, 654] },
+    { "name": "the arch's lintel", "min": [106, 13, 626], "max": [114, 16, 654] },
+    { "name": "the arch's attic", "min": [105, 16, 625], "max": [115, 18.5, 655] }
+  ],
+  "people": [
+    {
+      "name": "lady_arch", "at": [124, 4, 628], "yaw": 270, "look": "lady", "displayName": "Lady",
+      "lines": ["The arch was built for a victory parade. The prince had it finished in a year, and then nobody could remember which victory it was for."]
+    },
+    {
+      "name": "gentleman_boulevard", "at": [230, 4, 626], "yaw": 180, "look": "gentleman", "displayName": "Gentleman",
+      "lines": ["Every evening at six the whole boulevard walks from the arch to the opera and back again. It's called taking the air. Nobody takes anything."],
+      "moves": "wander", "radius": 6
+    },
+    {
+      "name": "busker_square", "at": [186, 4, 632], "yaw": 90, "look": "musician", "displayName": "Busker",
+      "lines": ["I play the cobza on the square for coins and for Lavinia. She walked past once and hummed along. Once! I've played here every day since."]
+    },
+    {
+      "name": "artist_square", "at": [214, 4, 648], "yaw": 270, "look": "artist", "displayName": "Painter",
+      "lines": ["I'm painting the opera's dome. Every afternoon the patina goes a different green and I have to start again."]
+    },
+    {
+      "name": "palace_guard", "at": [204, 4, 578], "yaw": 180, "look": "policeman", "displayName": "Palace Guard",
+      "lines": ["The palace is shut. They're getting it ready for the League, and the League wants it quiet. Come back when you've eight badges and a reason."]
+    },
+    {
+      "name": "idol_fan_opera", "at": [182, 4, 662], "yaw": 0, "look": "idol", "displayName": "Fan",
+      "lines": ["Lavinia Cântărescu is the best singer in the country. She sang the old shepherd's ballads at the opera before she ever battled anyone. Her Gym's on the stage!"]
+    },
+    // II-4: Sabina under the arch, and the two who stand staring at the false dawn, shown while the scene plays
+    {
+      "name": "sabina", "at": [116, 4, 640], "yaw": 90, "look": "sabina", "displayName": "Sabina",
+      "lines": ["Look at the light. Isn't it lovely?"], "shownBy": "FLAG_CARPATHIA_SABINA_AT_ARCH"
+    },
+    {
+      "name": "watcher_arch_north", "at": [132, 4, 632], "yaw": 270, "look": "gentleman", "displayName": "Gentleman",
+      "lines": ["The sun's coming up in the arch. At dusk. That's not right, is it?"], "shownBy": "FLAG_CARPATHIA_SABINA_AT_ARCH"
+    },
+    {
+      "name": "watcher_arch_south", "at": [133, 4, 648], "yaw": 270, "look": "lady", "displayName": "Lady",
+      "lines": ["It's beautiful. Why does it frighten me?"], "shownBy": "FLAG_CARPATHIA_SABINA_AT_ARCH"
+    },
+    // Miezilă's shape under the arch as the mirrors go dark, for a moment
+    {
+      "name": "miezila_glimpse", "at": [102, 4, 640], "yaw": 90, "species": "Miezila", "displayName": "???",
+      "lines": ["..."], "shownBy": "FLAG_CARPATHIA_MIEZILA_GLIMPSED"
+    }
+  ],
+  "trees": [
+    // The limes on the boulevard's verges
+    { "at": [56, 632.5], "kind": "round", "size": 0.8, "trunk": true },
+    { "at": [80, 632.5], "kind": "round", "size": 0.8, "trunk": true },
+    { "at": [56, 647.5], "kind": "round", "size": 0.8, "trunk": true },
+    { "at": [80, 647.5], "kind": "round", "size": 0.8, "trunk": true },
+    { "at": [244, 632.5], "kind": "round", "size": 0.8, "trunk": true },
+    { "at": [300, 632.5], "kind": "round", "size": 0.8, "trunk": true },
+    { "at": [244, 647.5], "kind": "round", "size": 0.8, "trunk": true },
+    { "at": [300, 647.5], "kind": "round", "size": 0.8, "trunk": true }
+  ],
+  "groves": [
+    { "name": "the park's trees west of the lake", "polygon": [[150, 694], [220, 694], [220, 776], [150, 776]], "spacing": 9, "fill": 0.5, "pines": 0, "seed": 2401 },
+    { "name": "the park's trees east of the lake", "polygon": [[282, 694], [362, 694], [362, 776], [282, 776]], "spacing": 9, "fill": 0.5, "pines": 0, "seed": 2403 },
+    { "name": "the woods on Dealul Mitropoliei behind the palace", "polygon": [[48, 506], [392, 506], [392, 540], [48, 540]], "spacing": 7, "fill": 0.6, "pines": 0.3, "seed": 2405 }
+  ]
+}

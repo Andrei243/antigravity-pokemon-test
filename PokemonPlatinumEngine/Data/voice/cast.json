@@ -781,6 +781,10 @@
         "accent": "en-us"
       }
     },
+    "cantarescu": {
+      "note": "first spoken at Voioasa_Gym.txt(23): Lavinia Cântărescu, the Sound leader and the opera's first soprano",
+      "provisional": true
+    },
     "captain": {
       "note": "first spoken at ss_anne_captains_office.txt(9)",
       "brief": {
@@ -10656,6 +10660,10 @@
       "note": "first spoken at aspertia_city.txt(51)",
       "provisional": true
     },
+    "road_mender": {
+      "note": "first spoken at carpathia_route_11.txt(10)",
+      "provisional": true
+    },
     "roark": {
       "brief": {
         "register": "man",
@@ -12457,6 +12465,7 @@
     "Ricky": "ricky",
     "Rika": "rika",
     "Riley": "riley",
+    "Road Mender": "road_mender",
     "Roark": "roark",
     "Robert": "robert",
     "Ron": "ron",
