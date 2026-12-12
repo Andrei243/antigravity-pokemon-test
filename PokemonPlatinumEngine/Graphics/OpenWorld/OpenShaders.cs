@@ -693,7 +693,10 @@ void main()
     vec3 gsx = dFdx(fragWorld), gsy = dFdy(fragWorld);
     vec3 gr1 = cross(gsy, n), gr2 = cross(n, gsx);
     float gdet = dot(gsx, gr1);
-    n = normalize(abs(gdet) * n - sign(gdet) * (dFdx(gh) * gr1 + dFdy(gh) * gr2) * 0.035);
+    // (a facet seen edge on has next to no area across the picture, and the sum can come to nothing: its normal is kept
+    // then, or the pixel is black, as dashes down a round shaft's silhouette)
+    vec3 gn = abs(gdet) * n - sign(gdet) * (dFdx(gh) * gr1 + dFdy(gh) * gr2) * 0.035;
+    n = dot(gn, gn) > 1e-20 ? normalize(gn) : n;
 #endif
     float ndl = dot(n, sunDir);
     float shadow = ndl > 0.0 ? CascadeShadow(fragWorld, n) : 0.0;

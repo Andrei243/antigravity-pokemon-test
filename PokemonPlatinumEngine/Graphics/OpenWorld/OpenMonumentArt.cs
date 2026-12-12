@@ -159,7 +159,7 @@ internal static class OpenMonumentArt
                 var p1 = new Vector3(cx + MathF.Sin(a1) * r, y, cz + MathF.Cos(a1) * r);
                 var t0 = tc + new Vector2(MathF.Sin(a0), MathF.Cos(a0)) * new Vector2(a.Width / 2f, a.Height / 2f);
                 var t1 = tc + new Vector2(MathF.Sin(a1), MathF.Cos(a1)) * new Vector2(a.Width / 2f, a.Height / 2f);
-                Mesh.Tri(c, p1, p0, tc, t1, t0, Vector3.UnitY, Vector3.UnitY, Vector3.UnitY, tint, tint, tint);
+                Mesh.Tri(c, p0, p1, tc, t0, t1, Vector3.UnitY, Vector3.UnitY, Vector3.UnitY, tint, tint, tint);
             }
         }
 
@@ -187,8 +187,8 @@ internal static class OpenMonumentArt
             float len = MathF.Sqrt(wM * wM / 4f + rise * rise);
             var nl = Vector3.Normalize(new Vector3(-rise, wM / 2f, 0));
             var nr = Vector3.Normalize(new Vector3(rise, wM / 2f, 0));
-            Q(new(x0 - 0.3f, y - 0.05f, z + 0.35f), new(x0 - 0.3f, y - 0.05f, zBack), new(mid, y + rise + 0.25f, zBack), new(mid, y + rise + 0.25f, z + 0.35f), roof, White, nl);
-            Q(new(x1 + 0.3f, y - 0.05f, zBack), new(x1 + 0.3f, y - 0.05f, z + 0.35f), new(mid, y + rise + 0.25f, z + 0.35f), new(mid, y + rise + 0.25f, zBack), roof, White, nr);
+            Q(new(x0 - 0.3f, y - 0.05f, zBack), new(x0 - 0.3f, y - 0.05f, z + 0.35f), new(mid, y + rise + 0.25f, z + 0.35f), new(mid, y + rise + 0.25f, zBack), roof, White, nl);
+            Q(new(x1 + 0.3f, y - 0.05f, z + 0.35f), new(x1 + 0.3f, y - 0.05f, zBack), new(mid, y + rise + 0.25f, zBack), new(mid, y + rise + 0.25f, z + 0.35f), roof, White, nr);
             // The raking cornices' fronts: two thin stone bands along the slopes
             var band = CorniceArt(len, 0.5f);
             var dir = Vector3.Normalize(new Vector3(wM / 2f, rise, 0));
@@ -270,11 +270,11 @@ internal static class OpenMonumentArt
             // The top of the mass (under the cornice, seen from the attic's edge)
             Box(-hw, hw, corniceY - 0.01f, corniceY, -hd, hd, null, null, Flat(w, d), White);
             // Engaged columns either side of the opening, front and back
-            foreach (float z in new[] { hd + 0.25f, -hd - 0.25f })
+            foreach (float z in new[] { hd + 0.72f, -hd - 0.72f })
                 foreach (float x in new[] { -open - 1.2f, -hw + 1.2f, open + 1.2f, hw - 1.2f })
                     Column(x, z, 1.2f, corniceY - 0.2f, 0.5f);
             // The entablature and cornice, the attic and its cap
-            Cornice(-hw - 0.5f, hw + 0.5f, corniceY, attic, -hd - 0.7f, hd + 0.7f);
+            Cornice(-hw - 0.5f, hw + 0.5f, corniceY, attic, -hd - 1.4f, hd + 1.4f);
             var atticFace = AtticArt(w - 1.2f, atticTop - attic - 0.5f);
             var atticEnd = Ashlar(d - 0.8f, atticTop - attic - 0.5f);
             Box(-hw + 0.6f, hw - 0.6f, attic, atticTop - 0.5f, -hd + 0.4f, hd - 0.4f, atticFace, atticEnd, null, White);
@@ -387,10 +387,10 @@ internal static class OpenMonumentArt
             var centreSide = Ashlar(centreOut + 1f, centreH);
             Box(-centreW, centreW, 0, centreH, bodyFront - 1f, hd, centreFace, centreSide, null, White, back: null);
             Cornice(-centreW - 0.3f, centreW + 0.3f, centreH, centreH + 0.8f, bodyFront - 1f, hd + 0.3f);
-            float colZ = hd + 0.35f;
+            float colZ = hd + 0.62f;   // (clear of the wall: a shaft that cuts it shows its crossing as dashes)
             foreach (float x in new[] { -centreW + 0.8f, -centreW + 1.9f, -2.2f, -1.1f, 1.1f, 2.2f, centreW - 1.9f, centreW - 0.8f })
                 Column(x, colZ, 4.6f, 4.6f + 5.4f + 0.6f, 0.4f);
-            Cornice(-centreW - 0.2f, centreW + 0.2f, 10.6f, 11.4f, hd - 0.1f, colZ + 0.75f);
+            Cornice(-centreW - 0.2f, centreW + 0.2f, 10.6f, 11.4f, hd - 0.1f, colZ + 0.7f);
             Pediment(-centreW - 0.3f, centreW + 0.3f, centreH + 0.8f, 3.6f, hd + 0.3f, bodyFront - 1f);
             Hip(-centreW, centreW, bodyFront - 6f, bodyFront - 1f, centreH + 0.8f, 3.2f);
         }
@@ -961,13 +961,15 @@ internal static class OpenMonumentArt
 
         private Art CurtainArt() => kit.Face("mon.curtain", 32, 32, c =>
         {
-            // Falling water as streaks, the gaps between them clear
+            // Falling water as streaks over a sheet of paler blue (never clear: the dark inside of the bowl showed through)
+            c.Rect(0, 0, 32, 32, new Color(118, 166, 196, 255));
             for (int x = 0; x < 32; x++)
             {
                 if (x % 3 == 2) continue;
                 for (int y = (x * 7) % 5; y < 32; y++)
-                    c.SetRaw(x, y, x % 3 == 0 ? new Color(214, 232, 240, 255) : new Color(150, 192, 214, 255));
+                    c.SetRaw(x, y, x % 3 == 0 ? new Color(222, 238, 246, 255) : new Color(160, 200, 222, 255));
             }
+            for (int x = 0; x < 32; x++) c.SetRaw(x, 31, new Color(236, 246, 250, 255));
         });
 
         private Art BronzeArt() => kit.Face("mon.bronze", 16, 16, c =>
@@ -1033,9 +1035,9 @@ internal static class OpenMonumentArt
 
         private Art RosetteArt() => kit.Face("mon.rosette", 128, 128, c =>
         {
-            var granite = new Color(150, 146, 140, 255);
-            var dark = new Color(112, 106, 104, 255);
-            var light = new Color(196, 188, 172, 255);
+            var granite = new Color(170, 164, 156, 255);
+            var dark = new Color(132, 124, 118, 255);
+            var light = new Color(214, 206, 188, 255);
             for (int y = 0; y < 128; y++)
                 for (int x = 0; x < 128; x++)
                 {
