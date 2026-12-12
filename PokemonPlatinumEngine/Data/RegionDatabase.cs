@@ -1328,6 +1328,10 @@ public static class RegionDatabase
             "Sindrilesti_PokemonCenter", "Sindrilesti_Gym",
             // (CP24) Voioasa's Pokémon Center and its gym in the opera
             "Voioasa_PokemonCenter", "Voioasa_Gym",
+            // (CP25) Cetatea Corbului's Pokémon Center, the Ghost gym in the castle's chapel and Team Zenith's keep on its
+            // three floors and roof
+            "CetateaCorbului_PokemonCenter", "CetateaCorbului_Gym", "CetateaCorbului_Keep1F", "CetateaCorbului_Keep2F",
+            "CetateaCorbului_Keep3F", "CetateaCorbului_KeepRoof",
             }
         },
         // Side regions stand after the chain (plan 23 · Z17)

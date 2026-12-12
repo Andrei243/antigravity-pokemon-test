@@ -11,13 +11,17 @@
     { "name": "mine_hall", "at": [-700, 64, -258], "yaw": 0 },
     { "name": "salt_lake_landing", "at": [-684, 64, -284], "yaw": 270 },
     { "name": "salt_lake_west_shore", "at": [-738, 64, -296], "yaw": 90 },
-    { "name": "foundry", "at": [-768, 64, -316], "yaw": 270 }
+    { "name": "foundry", "at": [-768, 64, -316], "yaw": 270 },
+    // (CP25) Where the foundry's iron door turns back whoever has no Stillers' Key
+    { "name": "foundry_turned_back", "at": [-740, 64, -298], "yaw": 90 }
   ],
   "triggers": [
     // The gallery shut by the Stillers: a step past their man turns the player back without five badges
     { "name": "the_shut_gallery", "box": { "min": [-705, 63, -208], "max": [-693, 69, -203] }, "script": "ShutGallery" },
     // The lake's landing: Zamfira and the chains (the chapters' II-3)
-    { "name": "the_salt_lake_landing", "cylinder": { "at": [-684, -284], "radius": 8, "bottom": 62, "top": 70 }, "script": "Zamfira" }
+    { "name": "the_salt_lake_landing", "cylinder": { "at": [-684, -284], "radius": 8, "bottom": 62, "top": 70 }, "script": "Zamfira" },
+    // (CP25) The foundry's iron door on the way past the lake: shut without the Stillers' Key from the castle's keep
+    { "name": "the_foundry_door", "box": { "min": [-754, 63, -314], "max": [-747, 70, -302] }, "script": "FoundryDoor" }
   ],
   "zones": [
     {

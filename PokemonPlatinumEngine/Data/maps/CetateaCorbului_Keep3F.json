@@ -1,0 +1,111 @@
+{
+  "name": "CetateaCorbului_Keep3F",
+  "displayName": "The Raven's Keep",
+  "bgmTrack": "carpathia/pescarusa",
+  "interior": "Lab",
+  "trees": "Round",
+  "width": 13,
+  "height": 12,
+  "ground": [
+    "#############",
+    "#############",
+    "#############",
+    "#############",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#############"
+  ],
+  "solid": [
+    "#############",
+    "#############",
+    "#############",
+    "#############",
+    "#........##.#",
+    "#........##.#",
+    "####........#",
+    "####........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#############"
+  ],
+  "props": [
+    {
+      "type": "SideStairsDown",
+      "x": 9,
+      "y": 4,
+      "width": 2,
+      "depth": 2
+    },
+    {
+      "type": "SideStairsUp",
+      "x": 2,
+      "y": 6,
+      "width": 2,
+      "depth": 2
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 8,
+      "sourceY": 4,
+      "targetMap": "CetateaCorbului_Keep2F",
+      "targetX": 5,
+      "targetY": 6,
+      "targetFacing": "Right"
+    },
+    {
+      "sourceX": 4,
+      "sourceY": 6,
+      "targetMap": "CetateaCorbului_KeepRoof",
+      "targetX": 7,
+      "targetY": 4,
+      "targetFacing": "Left"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "stiller_keep_3",
+      "name": "Stiller",
+      "npcType": "stiller",
+      "x": 6,
+      "y": 7,
+      "facing": "Down",
+      "trainer": {
+        "id": "carpathia_stiller_keep_3",
+        "name": "Stiller",
+        "trainerClass": "Stiller",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Stiller: The executive is up on the roof with the machine. Nobody goes up. Especially not you.",
+        "dialogueAfter": "Stiller: Fine. Go up. Tell him I said nobody goes up.",
+        "sightRange": 4
+      }
+    },
+    {
+      "id": "stiller_keep_4",
+      "name": "Stiller",
+      "npcType": "stiller",
+      "x": 10,
+      "y": 10,
+      "facing": "Left",
+      "trainer": {
+        "id": "carpathia_stiller_keep_4",
+        "name": "Stiller",
+        "trainerClass": "Stiller",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Stiller: Noon for ever, and warm winters. What's so wrong with that?",
+        "dialogueAfter": "Stiller: Maybe the winters were the point. I'll think about it.",
+        "sightRange": 4
+      }
+    }
+  ],
+  "wildEncounters": []
+}

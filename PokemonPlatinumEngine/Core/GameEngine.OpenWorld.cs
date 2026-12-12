@@ -158,7 +158,7 @@ public partial class GameEngine
             var tick = jump ? input with { Jump = true } : input;
             jump = false;
             return tick;
-        }, f => RaidTick(f) || CrossTheVolumes(f) || LookForOpenTrainers(f) || starRaid == null && MeetOpenWild(f));
+        }, f => RaidTick(f) || CrossTheVolumes(f) || LookForOpenTrainers(f) || starRaid == null && MeetOpenWild(f) || CarpathiaCallsOutdoors());
         // The bike takes a walker over the water at its edge, and off again on the far shore
         TakeTheBikeOverTheWater(field);
         // The area the player stands in now (plan 34 · PD3's second session): its song and its first arrival

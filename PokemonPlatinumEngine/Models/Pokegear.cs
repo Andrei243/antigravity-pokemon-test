@@ -642,3 +642,26 @@ public static class StoryCalls
         return script;
     }
 }
+
+/// <summary>
+/// Carpathia's two calls (plan 46 · CP25; the chapters' I-7): with three of Carpathia's badges, on the next step outdoors
+/// after two of the first act's beats (the market, Făt-Frumos' tale, the stone faces, the pony road, the blank wall, the
+/// casino's false dawn), Doina rings with a hunch about the tales and a minute later Ilie with one about the sun, on the
+/// travel phone. One script plays both (<see cref="Script"/>, in <c>phone.txt</c>), and sets <see cref="Flag"/> itself so
+/// it rings once. (The chapters close it for good once the ridge is done: the ridge is plan 46 · CP25b's, and its flag joins
+/// here then.)
+/// </summary>
+public static class CarpathiaCalls
+{
+    public const string Script = "CarpathiaHunches", Flag = "FLAG_CARPATHIA_PROFESSORS_CALLED";
+
+    /// <summary>How many of the first act's six beats the story has played.</summary>
+    public static int BeatsPlayed(StoryState story) =>
+        (story.Var("VAR_CARPATHIA_MARKET") >= 1 ? 1 : 0) + (story.Has("FLAG_TALE_FATFRUMOS") ? 1 : 0)
+        + (story.Var("VAR_CARPATHIA_ZBURATOR") >= 1 ? 1 : 0) + (story.Has("FLAG_CARPATHIA_RIVAL_ROAD_2") ? 1 : 0)
+        + (story.Has("FLAG_CARPATHIA_TEODOR_BEATEN") ? 1 : 0) + (story.Has("FLAG_CARPATHIA_FALSE_DAWN_DONE") ? 1 : 0);
+
+    /// <summary>Whether the two calls are due now.</summary>
+    public static bool Due(StoryState story) =>
+        !story.Has(Flag) && story.BadgeCount(RegionDatabase.Carpathia) >= 3 && BeatsPlayed(story) >= 2;
+}

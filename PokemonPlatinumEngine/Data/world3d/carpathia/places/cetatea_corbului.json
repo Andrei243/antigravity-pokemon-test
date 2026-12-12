@@ -1,0 +1,67 @@
+{
+  // Cetatea Corbului (plan 46 · CP25), the castle on the crag at the west end of Platoul Chipurilor (terrain/zcastle.json):
+  // the hamlet on its shelf with its Pokémon Center, and on the crag the castle, two buildings on one rock as the chapters'
+  // II-2 has it: the lower halls and chapel, Ecaterina Umbrescu's Ghost gym, open from the start, and the keep above
+  // them, Team Zenith's, shut "for restoration" until four badges, when the Stillers hold its gate. Its way in is the
+  // terrace, so the ramp from Chipeana's square. Scripts: Data/scripts/cetatea_corbului.txt
+  "markers": [
+    { "name": "cetatea_east", "at": [154, 64, 196], "yaw": 270 },
+    { "name": "cetatea_square", "at": [138, 64, 190], "yaw": 0 },
+    { "name": "cetatea_center_door", "at": [128, 64, 211], "yaw": 180 },
+    { "name": "castle_gate", "at": [128, 69.6, 168], "yaw": 0 },
+    { "name": "cetatea_gym_door", "at": [126, 72, 156], "yaw": 180 },
+    { "name": "cetatea_keep_door", "at": [134.5, 72, 144], "yaw": 180 },
+    { "name": "keep_turned_back", "at": [131, 72, 156], "yaw": 180 }
+  ],
+  "solids": [
+    { "name": "Cetatea Corbului's Pokémon Center", "min": [122, 64, 194], "max": [134, 72, 207], "building": { "kind": "pokemoncenter", "town": "plateau" } },
+    { "name": "the castle's halls and chapel (the Ghost gym)", "min": [118, 72, 138], "max": [131, 82, 152], "building": { "kind": "hall", "town": "castle" } },
+    { "name": "the keep", "min": [132, 72, 133], "max": [137, 92, 140], "building": { "kind": "tower", "town": "castle" } },
+    { "name": "a house under the crag, east", "min": [140, 64, 198], "max": [148, 71, 206], "building": { "kind": "house", "town": "castle", "storeys": 2 } },
+    { "name": "a house under the crag, south", "min": [136, 64, 210], "max": [144, 71, 216], "building": { "kind": "house", "town": "castle" } }
+  ],
+  "doors": [
+    {
+      "name": "cetatea_center_door",
+      "box": { "min": [127, 64, 207], "max": [129, 67.5, 208] },
+      "room": "CetateaCorbului_PokemonCenter", "at": [8, 12], "facing": "up",
+      "out": "cetatea_center_door"
+    },
+    {
+      "name": "cetatea_gym_door",
+      "box": { "min": [125, 72, 152], "max": [127, 75.5, 153] },
+      "room": "CetateaCorbului_Gym", "at": [7, 14], "facing": "up",
+      "out": "cetatea_gym_door"
+    },
+    {
+      "name": "cetatea_keep_door",
+      "box": { "min": [133.5, 72, 140], "max": [135.5, 75.5, 141] },
+      "room": "CetateaCorbului_Keep1F", "at": [6, 10], "facing": "up",
+      "out": "cetatea_keep_door"
+    }
+  ],
+  "triggers": [
+    // Before four badges a Stiller keeps the keep's door "for restoration" and the player is walked back to the courtyard
+    { "name": "the_keeps_door", "box": { "min": [132.5, 71, 141], "max": [136.5, 76, 145] }, "script": "KeepDoor" }
+  ],
+  "people": [
+    {
+      "name": "stiller_keep_door", "at": [138.5, 72, 143], "yaw": 270, "look": "stiller", "displayName": "Stiller",
+      "script": "KeepGuard", "hiddenBy": "FLAG_CARPATHIA_KEEP_GATE_WON"
+    },
+    {
+      "name": "raven_woman", "at": [138, 64, 192], "yaw": 270, "look": "old_woman", "displayName": "Old Woman",
+      "lines": ["The ravens left the crag the week the Stillers came. Ravens know a stopped clock when they see one."]
+    },
+    {
+      "name": "castle_guide", "at": [122, 70.6, 166], "yaw": 180, "look": "gentleman", "displayName": "Guide",
+      "lines": ["The halls below are the chapel and Ecaterina's gym. The keep above was shut for restoration. Odd: nobody restores anything at night, and its lights burn all night."],
+      "moves": "wander", "radius": 2
+    }
+  ],
+  "trees": [
+    { "at": [116, 204], "kind": "pine", "size": 0.9 },
+    { "at": [148, 214], "kind": "pine" },
+    { "at": [146, 182], "kind": "pine", "size": 0.8 }
+  ]
+}

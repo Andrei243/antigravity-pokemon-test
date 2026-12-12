@@ -1,0 +1,111 @@
+{
+  "name": "CetateaCorbului_Keep2F",
+  "displayName": "The Raven's Keep",
+  "bgmTrack": "carpathia/pescarusa",
+  "interior": "Lab",
+  "trees": "Round",
+  "width": 13,
+  "height": 12,
+  "ground": [
+    "#############",
+    "#############",
+    "#############",
+    "#############",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#############"
+  ],
+  "solid": [
+    "#############",
+    "#############",
+    "#############",
+    "#############",
+    "#........##.#",
+    "#........##.#",
+    "####........#",
+    "####........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#############"
+  ],
+  "props": [
+    {
+      "type": "SideStairsDown",
+      "x": 9,
+      "y": 4,
+      "width": 2,
+      "depth": 2
+    },
+    {
+      "type": "SideStairsUp",
+      "x": 2,
+      "y": 6,
+      "width": 2,
+      "depth": 2
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 8,
+      "sourceY": 4,
+      "targetMap": "CetateaCorbului_Keep1F",
+      "targetX": 11,
+      "targetY": 3,
+      "targetFacing": "Right"
+    },
+    {
+      "sourceX": 4,
+      "sourceY": 6,
+      "targetMap": "CetateaCorbului_Keep3F",
+      "targetX": 7,
+      "targetY": 4,
+      "targetFacing": "Left"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "stiller_keep_1",
+      "name": "Stiller",
+      "npcType": "stiller",
+      "x": 6,
+      "y": 8,
+      "facing": "Down",
+      "trainer": {
+        "id": "carpathia_stiller_keep_1",
+        "name": "Stiller",
+        "trainerClass": "Stiller",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Stiller: Every clock in the keep has had its hands taken off. Yours next.",
+        "dialogueAfter": "Stiller: My watch says it's still the moment before I lost.",
+        "sightRange": 4
+      }
+    },
+    {
+      "id": "stiller_keep_2",
+      "name": "Stiller",
+      "npcType": "stiller",
+      "x": 10,
+      "y": 9,
+      "facing": "Left",
+      "trainer": {
+        "id": "carpathia_stiller_keep_2",
+        "name": "Stiller",
+        "trainerClass": "Stiller",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Stiller: The second floor is the quiet floor. Battle quietly.",
+        "dialogueAfter": "Stiller: That was not quiet.",
+        "sightRange": 4
+      }
+    }
+  ],
+  "wildEncounters": []
+}

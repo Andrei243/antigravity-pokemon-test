@@ -1,0 +1,133 @@
+{
+  "name": "CetateaCorbului_Keep1F",
+  "displayName": "The Raven's Keep",
+  "bgmTrack": "carpathia/pescarusa",
+  "interior": "Lab",
+  "trees": "Round",
+  "width": 13,
+  "height": 12,
+  "ground": [
+    "#############",
+    "#############",
+    "#############",
+    "#_____##____#",
+    "#_____##____#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "######D######"
+  ],
+  "solid": [
+    "#############",
+    "#############",
+    "#############",
+    "###..#####..#",
+    "#.....####..#",
+    "####..##....#",
+    "#...........#",
+    "#...........#",
+    "#..##.......#",
+    "##.##......##",
+    "##.........##",
+    "######.######"
+  ],
+  "props": [
+    {
+      "type": "SideStairsUp",
+      "x": 8,
+      "y": 3,
+      "width": 2,
+      "depth": 2
+    },
+    {
+      "type": "Clock",
+      "x": 3,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 6,
+      "sourceY": 11,
+      "targetMap": "Carpathia",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    },
+    {
+      "sourceX": 10,
+      "sourceY": 3,
+      "targetMap": "CetateaCorbului_Keep2F",
+      "targetX": 7,
+      "targetY": 4,
+      "targetFacing": "Left"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "ruxandra_keep",
+      "name": "Ruxandra",
+      "npcType": "ruxandra",
+      "x": 5,
+      "y": 9,
+      "facing": "Up",
+      "script": "Ruxandra",
+      "shownBy": "FLAG_CARPATHIA_RUXANDRA_AT_KEEP"
+    },
+    {
+      "id": "rival_keep",
+      "name": "{rival}",
+      "npcType": "Rival:ilinca:radu",
+      "x": 8,
+      "y": 9,
+      "facing": "Up",
+      "script": "Rival",
+      "shownBy": "FLAG_CARPATHIA_RIVAL_AT_KEEP"
+    },
+    {
+      "id": "stiller_gate_1",
+      "name": "Stiller",
+      "npcType": "stiller",
+      "x": 5,
+      "y": 6,
+      "facing": "Down",
+      "hiddenBy": "FLAG_CARPATHIA_KEEP_GATE_WON",
+      "trainer": {
+        "id": "carpathia_stiller_gate_1",
+        "name": "Stiller",
+        "trainerClass": "Stiller",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Stiller: The keep is closed for restoration. Permanently, if you ask me.",
+        "dialogueAfter": "Stiller: Restoration's over, I suppose.",
+        "sightRange": 0
+      }
+    },
+    {
+      "id": "stiller_gate_2",
+      "name": "Stiller",
+      "npcType": "stiller",
+      "x": 8,
+      "y": 6,
+      "facing": "Down",
+      "hiddenBy": "FLAG_CARPATHIA_KEEP_GATE_WON",
+      "trainer": {
+        "id": "carpathia_stiller_gate_2",
+        "name": "Stiller",
+        "trainerClass": "Stiller",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Stiller: Two of you? The brochure didn't say anything about two of you.",
+        "dialogueAfter": "Stiller: I'll write a complaint about the brochure.",
+        "sightRange": 0
+      }
+    }
+  ],
+  "wildEncounters": []
+}

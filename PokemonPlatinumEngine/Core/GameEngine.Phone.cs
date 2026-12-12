@@ -80,6 +80,19 @@ public partial class GameEngine
         return true;
     }
 
+    /// <summary>
+    /// Carpathia's two calls (plan 46 · CP25; <see cref="CarpathiaCalls"/>), asked on every tick of the open field once
+    /// nothing else has the field: rung when due, where the travel phone works, the field quiet and no script running.
+    /// </summary>
+    private bool CarpathiaCallsOutdoors()
+    {
+        if (!HasTravelPhone || ScriptRunning || flow.State != GameState.Overworld || Here.Id != RegionDatabase.Carpathia) return false;
+        if (!CarpathiaCalls.Due(flow.Story)) return false;
+        flow.Story.SetVar(Pokegear.CallVar, Pokegear.CallTalk);
+        AudioManager.PlaySound("phone_ring");
+        return StartScript(CarpathiaCalls.Script, file: PhoneScripts);
+    }
+
     // The caller's face on a call of the travel phone (plan 43 · LF6)
     private readonly CallPortrait callFace = new();
 

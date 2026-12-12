@@ -27,6 +27,18 @@ trainers 7, 34-40: ace_trainer_breanna 38, ace_trainer_cesar 40, black_belt_davi
 === Cascarrafa_GymTest
 Cascarrafa Gym
 trainers 1, 28: paldea_gym_trainer_marisa 28
+=== CetateaCorbului_Gym
+Cetatea Corbului Gym
+trainers 2, 13: carpathia_gym_trainer_iacob 13, carpathia_gym_trainer_veta 13
+=== CetateaCorbului_Keep1F
+The Raven's Keep
+trainers 2, 34-35: carpathia_stiller_gate_1 35, carpathia_stiller_gate_2 35
+=== CetateaCorbului_Keep2F
+The Raven's Keep
+trainers 2, 34-35: carpathia_stiller_keep_1 35, carpathia_stiller_keep_2 35
+=== CetateaCorbului_Keep3F
+The Raven's Keep
+trainers 2, 35-36: carpathia_stiller_keep_3 36, carpathia_stiller_keep_4 36
 === Chipeana_Gym
 Chipeana Gym
 trainers 2, 13-14: carpathia_gym_trainer_ileana 14, carpathia_gym_trainer_sorin 13

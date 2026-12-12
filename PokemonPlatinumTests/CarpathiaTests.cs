@@ -28,7 +28,10 @@ public partial class CarpathiaTests
         return (grid, open);
     });
 
-    private static readonly string[] Areas = { "vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor", "carpathia_route_4", "coltul_vantului", "carpathia_route_5", "iezerul_fulgerului", "carpathia_route_6", "ocna_adanca", "salina_ocnei", "carpathia_route_6_west", "brumari", "pestera_ghetarului", "carpathia_route_7", "sindrilesti", "codrul_batran", "carpathia_route_8", "zugrava", "carpathia_route_11", "voioasa" };
+    // The keep's upper floors, come to by its stair from the hall below (plan 46 · CP25)
+    private static readonly string[] Upstairs = { "CetateaCorbului_Keep2F", "CetateaCorbului_Keep3F", "CetateaCorbului_KeepRoof" };
+
+    private static readonly string[] Areas = { "vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor", "carpathia_route_4", "coltul_vantului", "carpathia_route_5", "iezerul_fulgerului", "carpathia_route_6", "ocna_adanca", "salina_ocnei", "carpathia_route_6_west", "brumari", "pestera_ghetarului", "carpathia_route_7", "sindrilesti", "codrul_batran", "carpathia_route_8", "zugrava", "carpathia_route_11", "voioasa", "cetatea_corbului" };
 
     [Fact]
     public void CarpathiaIsBuiltOnTheOpenWorldAfterPaldeaWithItsFileAStartAndRoomsOfItsOwn()
@@ -101,7 +104,7 @@ public partial class CarpathiaTests
         Assert.NotNull(map.Land);
         Assert.NotNull(map.Land!.Nav);
         // A door to each room (but upstairs, come to from downstairs), and each room's way out leads back through it
-        Assert.Equal(Region.Maps.Where(m => m != "VatraNucului_PlayersHouse_2F").OrderBy(m => m), map.Doors.Select(d => d.Room).Distinct().OrderBy(m => m));
+        Assert.Equal(Region.Maps.Where(m => m != "VatraNucului_PlayersHouse_2F" && !Upstairs.Contains(m)).OrderBy(m => m), map.Doors.Select(d => d.Room).Distinct().OrderBy(m => m));
         foreach (var door in map.Doors)
         {
             Assert.NotNull(map.Marker(door.Out));
@@ -130,7 +133,7 @@ public partial class CarpathiaTests
         Assert.Equal("VatraNucului_PlayersHouse_1F", arrival.Map);
         Assert.Equal("Carpathia", downstairs.GetWarpAt(arrival.X, arrival.Y + 1)?.TargetMap);
         // A white-out goes home: the village has no Pokémon Center, as Cabo Poco has none
-        Assert.Equal(new[] { "VatraNucului_PlayersHouse_1F", "Ochisoara_PokemonCenter", "Pescarusa_PokemonCenter", "Chipeana_PokemonCenter", "ColtulVantului_PokemonCenter", "OcnaAdanca_PokemonCenter", "Brumari_PokemonCenter", "Sindrilesti_PokemonCenter", "Voioasa_PokemonCenter" }, Region.File!.Spawns.Select(s => s.Room));
+        Assert.Equal(new[] { "VatraNucului_PlayersHouse_1F", "Ochisoara_PokemonCenter", "Pescarusa_PokemonCenter", "Chipeana_PokemonCenter", "ColtulVantului_PokemonCenter", "OcnaAdanca_PokemonCenter", "Brumari_PokemonCenter", "Sindrilesti_PokemonCenter", "Voioasa_PokemonCenter", "CetateaCorbului_PokemonCenter" }, Region.File!.Spawns.Select(s => s.Room));
         Assert.Contains(Rooms.Value("Ochisoara_PokemonCenter").NPCs, n => n.IsHealingNurse);
     }
 

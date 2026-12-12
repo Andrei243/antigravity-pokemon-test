@@ -3064,6 +3064,61 @@ way -
   Black Belt> Hands or numbers: which sort of watch do you like best?
   Black Belt> Myself, I tell the time by an hourglass.
   * fanfare FanfareKeyItem
+=== CetateaCorbului_Gym.GymGuide
+from Gym Guide at 5,13 of CetateaCorbului_Gym
+way -
+  Gym Guide> Ecaterina's Ghost types slip past a Normal type's punches and go right through a Fighting type's. Something Dark makes them nervous.
+=== CetateaCorbului_Gym.Leader
+from Ecaterina at 7,3 of CetateaCorbului_Gym
+way 0
+  Ecaterina> Shh. Listen. Every hall in this castle has a draught, and every draught has a voice. Tonight they're all talking about you.
+  Ecaterina> I'm Ecaterina Umbrescu. I keep the chapel, and the candles, and whatever comes to warm its hands at them.
+  Ecaterina> Professor Lupescu taught me to write down what the old ones say. She never said anything about battling them. Let's see how it goes.
+  Ecaterina> The candles are all leaning toward you. That only happens when they've made up their minds.
+  > Lucas received the Ghost Badge from Ecaterina!
+  > Ecaterina pinches out the candles one by one until only the chapel's high window is bright. The moon is coming up over the crag.
+  Ecaterina> There's a land, the old women say, where there's no sun at all, only a dark sky and the dogs of the dark that live under it.
+  Ecaterina> The king of that land sends his vârcolaci up to eat the moon. They bite, and the moon goes red and thin, and everyone below bangs on pots.
+  Ecaterina> But the moon is too hot to hold, or too cold. They always let go. It always comes back whole. That's the part the old women like best.
+  Ecaterina> Tell it in a battle and the light goes out of the field. The dark ones fight harder for it, and nobody can quite see where to strike.
+  > Lucas learned the tale of the Vârcolac!
+  > It was written into the Book of Tales.
+  Ecaterina> I see the lights in the keep upstairs at all hours. Zenith says it's restoration. Nobody restores a castle at three in the morning.
+  * scene CetateaCorbului_Gym.Ecaterina
+  * battle carpathia_umbrescu_b0 Won
+  * fanfare FanfareBadge
+  * defeat carpathia_gym_trainer_veta
+  * defeat carpathia_gym_trainer_iacob
+  * endscene
+  * scene CetateaCorbului_Gym.The Varcolacs tale
+  * fanfare FanfareKeyItem
+  * endscene
+  + FLAG_TALE_VARCOLAC
+  + beaten carpathia_gym_trainer_iacob
+  + beaten carpathia_gym_trainer_veta
+  + beaten carpathia_umbrescu_b0
+  = badges Carpathia 0 -> 100000
+  + seen CetateaCorbului_Gym.Ecaterina
+  + seen CetateaCorbului_Gym.The Varcolacs tale
+way 1, from answer 1
+  * battle carpathia_umbrescu_b0 Lost
+  * scene over, unseen
+=== CetateaCorbului_Keep1F.Rival
+from {rival} at 8,9 of CetateaCorbului_Keep1F
+way -
+  Barry> Go on! I've got three more verses and they haven't heard any of them yet.
+=== CetateaCorbului_Keep1F.Ruxandra
+from Ruxandra at 5,9 of CetateaCorbului_Keep1F
+way -
+  Ruxandra> Up the stair. I'll be here. If anything comes down after you, it'll have to get past me and the horn.
+=== CetateaCorbului_KeepRoof.Grigore
+from Grigore at 6,7 of CetateaCorbului_KeepRoof
+way -
+  Grigore> Mind the rings.
+=== CetateaCorbului_KeepRoof.Murgila
+from Murgilă at 6,5 of CetateaCorbului_KeepRoof
+way -
+  > The horse watches you through the rings. It doesn't seem afraid. It seems to be waiting.
 === Chipeana_Gym.GymGuide
 from Gym Guide at 5,13 of Chipeana_Gym
 way -
