@@ -1773,6 +1773,7 @@ carpathia_rival_casino_c 272 (30) [Nightrill → Privigale, Firlynx → Codrulyn
 carpathia_rival_road_a 270 (25) [Nightrill → Privigale, Ciobipup → Mioritar, Furnander → Fierander]
 carpathia_rival_road_b 270 (25) [Nightrill → Privigale, Ciobipup → Mioritar, Pelireed → Buciumbill]
 carpathia_rival_road_c 270 (25) [Nightrill → Privigale, Ciobipup → Mioritar, Firlynx → Codrulynx]
+carpathia_ruxandra_gate 275 (37)
 carpathia_shepherd_gheorghe 268 (19) [Ciobipup → Mioritar, Caprita → Capraneagra]
 carpathia_stancu_b0 267 (15) [Babut → Babelossus, Caprita → Capraneagra]
 carpathia_stancu_b1 269 (22) [Babut → Babelossus, Cremenel → Cremenor, Caprita → Capraneagra]
@@ -1793,6 +1794,14 @@ carpathia_stufaru_b4 276 (41)
 carpathia_stufaru_b5 278 (47)
 carpathia_stufaru_b6 280 (52)
 carpathia_stufaru_b7 282 (57)
+carpathia_umbrescu_b0 267 (15) [Doinel → Doinatoare, Strigoias → Strigoion]
+carpathia_umbrescu_b1 269 (22) [Valvisor → Valvoara, Doinel → Doinatoare, Strigoias → Strigoion]
+carpathia_umbrescu_b2 272 (29) [Valvisor → Valvoara, Doinel → Doinatoare, Strigoias → Strigoion]
+carpathia_umbrescu_b3 274 (35) [Doinel → Doinatoare]
+carpathia_umbrescu_b4 276 (41)
+carpathia_umbrescu_b5 278 (47)
+carpathia_umbrescu_b6 280 (52)
+carpathia_umbrescu_b7 282 (57)
 carpathia_valureanu_b0 267 (15) [Racut → Racoroi, Morunel → Belugrand]
 carpathia_valureanu_b1 269 (22) [Racut → Racoroi, Delfinel → Delfinora, Morunel → Belugrand]
 carpathia_valureanu_b2 272 (29) [Racut → Racoroi, Calutmar → Calutregal, Delfinel → Delfinora, Morunel → Belugrand]
@@ -1802,10 +1811,13 @@ carpathia_valureanu_b5 278 (47)
 carpathia_valureanu_b6 280 (52)
 carpathia_valureanu_b7 282 (57)
 carpathia_woodcutter_vlad 270 (23) [Mistretel → Mistretor, Ghindel → Stejaron]
+carpathia_zenith_grigore_1 275 (37) [Coloanel → Coloanfinit]
 carpathia_zenith_sabina_1 273 (31) [Zburel → Zburator]
 carpathia_zenith_sabina_2 278 (45)
 carpathia_zenith_teodor_1 270 (24) [Frescuta → Frescanta, Doinel → Doinatoare]
+carpathia_zenith_teodor_2 279 (50)
 carpathia_zenith_zamfira_1 277 (43)
+carpathia_zenith_zamfira_2 281 (54)
 === region Hisui
 levels 2 → 62, 75 → 104
 === region Lumiose
@@ -1831,6 +1843,18 @@ trainers 2, 266 (own 13): carpathia_gym_trainer_ilinca 266 (13) [Nametel → Nam
 === Cascarrafa_GymTest
 Cascarrafa Gym, Paldea
 trainers 1, 249 (own 28): paldea_gym_trainer_marisa 249 (28) [Pelipper → Pelicaptain, Clauncher → Salvoclaw]
+=== CetateaCorbului_Gym
+Cetatea Corbului Gym, Carpathia
+trainers 2, 266 (own 13): carpathia_gym_trainer_iacob 266 (13) [Strigoias → Strigoion], carpathia_gym_trainer_veta 266 (13) [Doinel → Doinatoare, Valvisor → Valvoara]
+=== CetateaCorbului_Keep1F
+The Raven's Keep, Carpathia
+trainers 2, 274 (own 34-35): carpathia_stiller_gate_1 274 (35) [Zburel → Zburator, Tramvaiel → Tramvaior], carpathia_stiller_gate_2 274 (35)
+=== CetateaCorbului_Keep2F
+The Raven's Keep, Carpathia
+trainers 2, 274 (own 34-35): carpathia_stiller_keep_1 274 (35), carpathia_stiller_keep_2 274 (35) [Tramvaiel → Tramvaior]
+=== CetateaCorbului_Keep3F
+The Raven's Keep, Carpathia
+trainers 2, 274 (own 35-36): carpathia_stiller_keep_3 274 (36) [Zburel → Zburator], carpathia_stiller_keep_4 274 (36) [Tramvaiel → Tramvaior]
 === Chipeana_Gym
 Chipeana Gym, Carpathia
 trainers 2, 266 (own 13-14): carpathia_gym_trainer_ileana 266 (14) [Ceasulet → Orologiu], carpathia_gym_trainer_sorin 266 (13) [Filuta → Carturel, Covoras → Covoron]
