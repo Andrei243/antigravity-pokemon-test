@@ -4,8 +4,6 @@
   "bgmTrack": "carpathia/pescarusa",
   "interior": "Lab",
   "trees": "Round",
-  "signboards": [],
-  "wildEncounters": [],
   "width": 13,
   "height": 12,
   "ground": [
@@ -70,6 +68,7 @@
       "targetFacing": "Left"
     }
   ],
+  "signboards": [],
   "npcs": [
     {
       "id": "stiller_keep_3",
@@ -107,5 +106,6 @@
         "sightRange": 4
       }
     }
-  ]
+  ],
+  "wildEncounters": []
 }

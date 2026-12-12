@@ -4,8 +4,6 @@
   "bgmTrack": "carpathia/pescarusa",
   "interior": "Lab",
   "trees": "Round",
-  "signboards": [],
-  "wildEncounters": [],
   "width": 13,
   "height": 12,
   "ground": [
@@ -90,6 +88,7 @@
       "targetFacing": "Right"
     }
   ],
+  "signboards": [],
   "npcs": [
     {
       "id": "grigore",
@@ -105,12 +104,12 @@
       "id": "murgila",
       "name": "Murgilă",
       "npcType": "Pokemon",
-      "species": "Murgila",
       "x": 6,
       "y": 5,
       "facing": "Down",
       "script": "Murgila",
-      "hiddenBy": "FLAG_CARPATHIA_STRONGHOLD_DONE"
+      "hiddenBy": "FLAG_CARPATHIA_STRONGHOLD_DONE",
+      "species": "Murgila"
     },
     {
       "id": "ruxandra_roof",
@@ -121,5 +120,6 @@
       "facing": "Up",
       "shownBy": "FLAG_CARPATHIA_RUXANDRA_ON_ROOF"
     }
-  ]
+  ],
+  "wildEncounters": []
 }

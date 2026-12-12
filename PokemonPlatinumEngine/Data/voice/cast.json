@@ -11519,6 +11519,10 @@
         "accent": "en-us"
       }
     },
+    "umbrescu": {
+      "note": "first spoken at CetateaCorbului_Gym.txt(23): Ecaterina Umbrescu, the Ghost leader of the castle on the crag",
+      "provisional": true
+    },
     "underground_man": {
       "note": "first spoken at EternaUndergroundManHouse.txt(13)",
       "brief": {

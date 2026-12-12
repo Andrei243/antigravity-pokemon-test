@@ -4,8 +4,6 @@
   "bgmTrack": "carpathia/pescarusa",
   "interior": "Lab",
   "trees": "Round",
-  "signboards": [],
-  "wildEncounters": [],
   "width": 13,
   "height": 12,
   "ground": [
@@ -70,6 +68,7 @@
       "targetFacing": "Left"
     }
   ],
+  "signboards": [],
   "npcs": [
     {
       "id": "ruxandra_keep",
@@ -78,8 +77,8 @@
       "x": 5,
       "y": 9,
       "facing": "Up",
-      "shownBy": "FLAG_CARPATHIA_RUXANDRA_AT_KEEP",
-      "script": "Ruxandra"
+      "script": "Ruxandra",
+      "shownBy": "FLAG_CARPATHIA_RUXANDRA_AT_KEEP"
     },
     {
       "id": "rival_keep",
@@ -88,8 +87,8 @@
       "x": 8,
       "y": 9,
       "facing": "Up",
-      "shownBy": "FLAG_CARPATHIA_RIVAL_AT_KEEP",
-      "script": "Rival"
+      "script": "Rival",
+      "shownBy": "FLAG_CARPATHIA_RIVAL_AT_KEEP"
     },
     {
       "id": "stiller_gate_1",
@@ -98,6 +97,7 @@
       "x": 5,
       "y": 6,
       "facing": "Down",
+      "hiddenBy": "FLAG_CARPATHIA_KEEP_GATE_WON",
       "trainer": {
         "id": "carpathia_stiller_gate_1",
         "name": "Stiller",
@@ -107,8 +107,7 @@
         "dialogueBefore": "Stiller: The keep is closed for restoration. Permanently, if you ask me.",
         "dialogueAfter": "Stiller: Restoration's over, I suppose.",
         "sightRange": 0
-      },
-      "hiddenBy": "FLAG_CARPATHIA_KEEP_GATE_WON"
+      }
     },
     {
       "id": "stiller_gate_2",
@@ -117,6 +116,7 @@
       "x": 8,
       "y": 6,
       "facing": "Down",
+      "hiddenBy": "FLAG_CARPATHIA_KEEP_GATE_WON",
       "trainer": {
         "id": "carpathia_stiller_gate_2",
         "name": "Stiller",
@@ -126,9 +126,8 @@
         "dialogueBefore": "Stiller: Two of you? The brochure didn't say anything about two of you.",
         "dialogueAfter": "Stiller: I'll write a complaint about the brochure.",
         "sightRange": 0
-      },
-      "hiddenBy": "FLAG_CARPATHIA_KEEP_GATE_WON"
+      }
     }
   ],
-  "behaviours": []
+  "wildEncounters": []
 }

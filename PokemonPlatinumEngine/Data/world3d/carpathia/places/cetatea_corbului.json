@@ -8,7 +8,7 @@
     { "name": "cetatea_east", "at": [154, 64, 196], "yaw": 270 },
     { "name": "cetatea_square", "at": [132, 64, 196], "yaw": 0 },
     { "name": "cetatea_center_door", "at": [128, 64, 211], "yaw": 180 },
-    { "name": "castle_gate", "at": [128, 68, 168], "yaw": 0 },
+    { "name": "castle_gate", "at": [128, 69.6, 168], "yaw": 0 },
     { "name": "cetatea_gym_door", "at": [126, 72, 156], "yaw": 180 },
     { "name": "cetatea_keep_door", "at": [134.5, 72, 144], "yaw": 180 },
     { "name": "keep_turned_back", "at": [131, 72, 156], "yaw": 180 }
@@ -54,7 +54,7 @@
       "lines": ["The ravens left the crag the week the Stillers came. Ravens know a stopped clock when they see one."]
     },
     {
-      "name": "castle_guide", "at": [122, 68, 166], "yaw": 180, "look": "gentleman", "displayName": "Guide",
+      "name": "castle_guide", "at": [122, 70.6, 166], "yaw": 180, "look": "gentleman", "displayName": "Guide",
       "lines": ["The halls below are the chapel and Ecaterina's gym. The keep above was shut for restoration. Odd: nobody restores anything at night, and its lights burn all night."],
       "moves": "wander", "radius": 2
     }

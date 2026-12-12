@@ -16,7 +16,7 @@ label Gate
   setflag FLAG_CARPATHIA_RUXANDRA_AT_KEEP
   show ruxandra_keep
   text "The keep's hall is cold and full of ticking. Every clock on its walls has had its hands taken off."
-  faceto player ruxandra_keep
+  face player ruxandra_keep
   speaker "Ruxandra"
   say "There you are. I thought you'd come. I've been listening to them up there all morning, winding something enormous."
   say "You shouldn't go up alone. Nobody should. Let me walk you as far as the stair."

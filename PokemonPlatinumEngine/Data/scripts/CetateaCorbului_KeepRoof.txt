@@ -17,7 +17,7 @@ script OnEnter
   lighting 12
   text "The roof is open to the sky, and the sky is noon. A great brass orrery fills it, rings inside rings, every one of them hung with mirrors turned to the sun."
   text "Inside the rings, as in a cage, stands a dark bay horse with a patient face. Its back glows like embers in a grate."
-  faceto player grigore
+  face player grigore
   face grigore player
   speaker "Grigore"
   say "Careful! Careful where you put your feet. Every ring is set to the second. I made them myself, you know, every tooth."
@@ -46,7 +46,7 @@ script OnEnter
   text "Beside the note lies a link of chain, broken. Nobody is sitting at the desk."
   setflag FLAG_CARPATHIA_RUXANDRA_ON_ROOF
   show ruxandra_roof
-  faceto player ruxandra_roof
+  face player ruxandra_roof
   text "Ruxandra comes up the stair. She reads the note twice, turns the broken link over in her fingers, and says nothing at all."
   setflag FLAG_CARPATHIA_STILLERS_KEY
   text "Under the note is a heavy iron key with a gold sunburst on its bow. {player} took the Stillers' Key!"
