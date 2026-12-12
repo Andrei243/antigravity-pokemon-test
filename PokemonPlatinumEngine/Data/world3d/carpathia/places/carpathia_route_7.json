@@ -1,0 +1,68 @@
+{
+  // Route 7 (plan 46 · CP23), the road north out of Ochișoara: through the town's new north gate, up the valley cut
+  // through the basin's rim (terrain/wooden.json) and down across the wooden north's upland at 50 m to Șindrilești,
+  // between the hill west of the road and Dealul Stânii east of it, their meadows of long grass either side.
+  // Scripts: none of its own
+  "markers": [
+    { "name": "ochisoara_north_gate", "at": [-373, 32, -206], "yaw": 0 },
+    { "name": "route_7_rim", "at": [-369, 50, -330], "yaw": 0 },
+    { "name": "route_7_meadow", "at": [-354, 50, -410], "yaw": 0 },
+    { "name": "route_7_north", "at": [-349, 50, -486], "yaw": 0 }
+  ],
+  "zones": [
+    {
+      "name": "route_7_west_meadow",
+      "polygon": [[-406, -384], [-380, -380], [-368, -396], [-370, -430], [-386, -480], [-404, -484], [-412, -440]],
+      "minY": 46, "maxY": 62,
+      "slots": [
+        { "species": "Veverel", "minLevel": 19, "maxLevel": 22, "weight": 25 },
+        { "species": "Capriorel", "minLevel": 19, "maxLevel": 22, "weight": 20 },
+        { "species": "Albinut", "minLevel": 19, "maxLevel": 22, "weight": 20, "time": "Day" },
+        { "species": "Noptila", "minLevel": 19, "maxLevel": 22, "weight": 20, "time": "Night" },
+        { "species": "Porumbel", "minLevel": 19, "maxLevel": 21, "weight": 15 }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "route_7_east_meadow",
+      "polygon": [[-340, -372], [-306, -374], [-300, -410], [-310, -462], [-336, -466], [-342, -420]],
+      "minY": 46, "maxY": 66,
+      "slots": [
+        { "species": "Mistretel", "minLevel": 20, "maxLevel": 22, "weight": 20 },
+        { "species": "Soarel", "minLevel": 19, "maxLevel": 22, "weight": 20, "time": "Day" },
+        { "species": "Huhurez", "minLevel": 20, "maxLevel": 22, "weight": 15, "time": "Night" },
+        { "species": "Urslet", "minLevel": 20, "maxLevel": 22, "weight": 15 },
+        { "species": "Melcut", "minLevel": 19, "maxLevel": 22, "weight": 20 },
+        { "species": "Licurici", "minLevel": 19, "maxLevel": 21, "weight": 10, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "bug_catcher_route_7", "at": [-363, 50, -402], "yaw": 90, "look": "bug_catcher", "displayName": "Bug Catcher",
+      "trainer": "carpathia_bug_catcher_luca", "sight": { "length": 9, "angle": 50 },
+      "lines": ["The meadows up here buzz all summer! Let me show you what I found in the long grass.", "Back into the grass with you, little ones. There's always more of you up here."]
+    },
+    {
+      "name": "picnicker_route_7", "at": [-343, 50, -452], "yaw": 270, "look": "picnicker", "displayName": "Picnicker",
+      "trainer": "carpathia_picnicker_irina", "sight": { "length": 9, "angle": 50 },
+      "lines": ["I walked up from Ochișoara for the view of the wooden roofs. A battle with it would be even better!", "From here you can see the spire in Șindrilești. It's the tallest thing in the north that isn't a tree."]
+    },
+    {
+      "name": "shepherd_route_7", "at": [-366, 50, -338], "yaw": 180, "look": "old_man", "displayName": "Shepherd",
+      "lines": ["My grandfather cut this road through the rim with a spade and a mule. Up north the villages build everything of wood, even the churches. Wait till you see the spire."]
+    }
+  ],
+  "trees": [
+    { "at": [-388, -340], "kind": "pine", "size": 1.1, "trunk": true },
+    { "at": [-332, -352], "kind": "round", "size": 1.0, "trunk": true },
+    { "at": [-372, -468], "kind": "round", "size": 1.2, "trunk": true }
+  ],
+  "groves": [
+    { "name": "the pines on the hill west of Route 7", "polygon": [[-466, -390], [-430, -384], [-420, -420], [-438, -456], [-466, -450]], "spacing": 7, "fill": 0.6, "pines": 0.9, "seed": 801 },
+    { "name": "the beeches on Dealul Stânii", "polygon": [[-292, -400], [-260, -398], [-246, -440], [-268, -476], [-294, -466]], "spacing": 7, "fill": 0.55, "pines": 0.2, "seed": 803 },
+    { "name": "the pines along the rim's north side", "polygon": [[-460, -330], [-400, -334], [-400, -352], [-460, -352]], "spacing": 6, "fill": 0.5, "pines": 1, "seed": 805 },
+    { "name": "the pines along the rim's north side, east", "polygon": [[-344, -334], [-290, -332], [-290, -356], [-344, -356]], "spacing": 6, "fill": 0.5, "pines": 1, "seed": 807 }
+  ]
+}

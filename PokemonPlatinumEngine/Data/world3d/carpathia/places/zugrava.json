@@ -1,0 +1,63 @@
+{
+  // Zugrava (plan 46 · CP23), the painted monastery on its knoll at 56 m at the end of Route 8 (terrain/wooden.json):
+  // the church painted all over with the tales scene by scene under its steep shingle hip, the nuns' cells either side
+  // of the flagged courtyard, the orchard behind. The chapters' I-5 plays in the courtyard at two badges: a scene of the
+  // wall gone blank overnight, and Executive Teodor Uitescu lifting a second into a glass-fronted cabinet. The wall's
+  // scene that changes by flag, the sparkles as the paint settles back, the roots and the Fresco item are owed (plan
+  // 46, "CP23 as built"). Scripts: Data/scripts/zugrava.txt
+  "markers": [
+    { "name": "zugrava_gate", "at": [-60, 56, -582], "yaw": 90 },
+    { "name": "zugrava_courtyard", "at": [-41, 56, -580], "yaw": 0 },
+    { "name": "painted_wall", "at": [-41, 56, -589], "yaw": 0 },
+    { "name": "teodor_leaves", "at": [-62, 56, -584], "yaw": 270 }
+  ],
+  "triggers": [
+    // I-5: into the courtyard at two badges, Teodor at the wall (the script asks for the badges; the flag keeps it to once)
+    { "name": "the_blank_wall", "cylinder": { "at": [-44, -583], "radius": 9, "bottom": 53, "top": 62 }, "script": "BlankWall" }
+  ],
+  "zones": [
+    {
+      "name": "zugrava_orchard",
+      "polygon": [[-84, -616], [-40, -630], [0, -620], [10, -650], [-40, -662], [-90, -650]],
+      "minY": 48, "maxY": 70,
+      "slots": [
+        { "species": "Frescuta", "minLevel": 22, "maxLevel": 25, "weight": 20 },
+        { "species": "Porumbel", "minLevel": 21, "maxLevel": 24, "weight": 25 },
+        { "species": "Clopotel", "minLevel": 22, "maxLevel": 24, "weight": 10 },
+        { "species": "Doinel", "minLevel": 22, "maxLevel": 25, "weight": 15, "time": "Night" },
+        { "species": "Soarel", "minLevel": 21, "maxLevel": 24, "weight": 15, "time": "Day" },
+        { "species": "Ghiocel", "minLevel": 21, "maxLevel": 24, "weight": 15 }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "solids": [
+    { "name": "Zugrava's painted church", "min": [-51, 55, -606], "max": [-31, 70, -592], "building": { "kind": "chapel", "town": "monastery", "storeys": 2 } },
+    { "name": "the nuns' cells, west", "min": [-76, 55, -600], "max": [-66, 62, -590], "building": { "kind": "house", "town": "monastery" } },
+    { "name": "the nuns' cells, east", "min": [-16, 55, -600], "max": [-6, 62, -590], "building": { "kind": "house", "town": "monastery" } }
+  ],
+  "people": [
+    {
+      "name": "nun_zugrava", "at": [-30, 56, -582], "yaw": 270, "look": "nun", "displayName": "Sister Paraschiva",
+      "lines": ["Every scene on our church is a tale, painted five hundred years ago in a blue nobody can make any more. Last night one of them went blank. Just plaster. As if it had never been painted."]
+    },
+    {
+      "name": "painter_zugrava", "at": [-54, 56, -588], "yaw": 90, "look": "expert_m", "displayName": "Brother Ilarion",
+      "lines": ["I mend the paint on the walls, with my Smeargle to hold the brushes. We came out at dawn and the scene of the ploughman was gone. Strangers came in the night with a cabinet on a cart, the bell-ringer says."]
+    },
+    // I-5: Teodor at the wall, shown while the scene plays (zugrava.txt)
+    {
+      "name": "teodor", "at": [-41, 56, -589], "yaw": 0, "look": "teodor", "displayName": "Teodor",
+      "lines": ["Mind the cabinet. It's very old glass."], "shownBy": "FLAG_CARPATHIA_TEODOR_AT_WALL"
+    }
+  ],
+  "trees": [
+    { "at": [-66, -576], "kind": "round", "size": 1.0, "trunk": true },
+    { "at": [-16, -576], "kind": "round", "size": 1.0, "trunk": true },
+    { "at": [-41, -614], "kind": "pine", "size": 1.2, "trunk": true }
+  ],
+  "groves": [
+    { "name": "the monastery's orchard", "polygon": [[-80, -620], [-44, -628], [-4, -620], [-4, -640], [-44, -648], [-80, -640]], "spacing": 7, "fill": 0.6, "pines": 0, "seed": 841 },
+    { "name": "the firs on the hill north of the monastery", "polygon": [[-96, -660], [-30, -656], [-20, -690], [-90, -694]], "spacing": 6, "fill": 0.6, "pines": 0.9, "seed": 843 }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  // Route 8 (plan 46 · CP23), the cart track east from Șindrilești over the saddle between two hills to Zugrava, the
+  // painted monastery on its knoll (terrain/wooden.json): hay meadows of long grass either side and hayricks' worth of
+  // wild Pokémon in them. Scripts: none of its own
+  "markers": [
+    { "name": "route_8_west", "at": [-268, 50, -572], "yaw": 90 },
+    { "name": "route_8_saddle", "at": [-180, 50, -578], "yaw": 90 },
+    { "name": "route_8_east", "at": [-118, 50.1, -583], "yaw": 90 }
+  ],
+  "zones": [
+    {
+      "name": "route_8_hay_meadows",
+      "polygon": [[-256, -600], [-206, -592], [-150, -598], [-104, -612], [-100, -628], [-160, -622], [-246, -620]],
+      "minY": 46, "maxY": 62,
+      "slots": [
+        { "species": "Veverel", "minLevel": 21, "maxLevel": 24, "weight": 20 },
+        { "species": "Fluieras", "minLevel": 21, "maxLevel": 24, "weight": 15 },
+        { "species": "Floricolt", "minLevel": 21, "maxLevel": 23, "weight": 15, "time": "Day" },
+        { "species": "Licurici", "minLevel": 21, "maxLevel": 24, "weight": 15, "time": "Night" },
+        { "species": "Iepurel", "minLevel": 21, "maxLevel": 24, "weight": 20 },
+        { "species": "Porumbel", "minLevel": 21, "maxLevel": 23, "weight": 15 }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "route_8_north_meadow",
+      "polygon": [[-170, -544], [-136, -546], [-126, -566], [-150, -572], [-174, -566]],
+      "minY": 46, "maxY": 62,
+      "slots": [
+        { "species": "Soarel", "minLevel": 21, "maxLevel": 24, "weight": 25, "time": "Day" },
+        { "species": "Huhurez", "minLevel": 22, "maxLevel": 24, "weight": 20, "time": "Night" },
+        { "species": "Mistretel", "minLevel": 21, "maxLevel": 24, "weight": 25 },
+        { "species": "Noptila", "minLevel": 21, "maxLevel": 23, "weight": 15, "time": "Night" },
+        { "species": "Albinut", "minLevel": 21, "maxLevel": 23, "weight": 15, "time": "Day" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    {
+      "name": "woodcutter_route_8", "at": [-240, 50, -572], "yaw": 180, "look": "hiker", "displayName": "Woodcutter",
+      "trainer": "carpathia_woodcutter_vlad", "sight": { "length": 9, "angle": 50 },
+      "lines": ["I cut shingles for every roof between here and the monastery. Let's see how you split!", "Oak for the beams, fir for the shingles, and never a tree from the old forest. That's the rule."]
+    },
+    {
+      "name": "aroma_lady_route_8", "at": [-160, 50, -587], "yaw": 0, "look": "aroma_lady", "displayName": "Aroma Lady",
+      "trainer": "carpathia_aroma_lady_elena", "sight": { "length": 9, "angle": 50 },
+      "lines": ["The hay smells of summer up here, and so do my Pokémon. Breathe in!", "The nuns at Zugrava dry flowers for their paints. Blue from cornflowers, they say, though I've never seen a cornflower that blue."]
+    },
+    {
+      "name": "farmer_route_8", "at": [-206, 50, -584], "yaw": 0, "look": "shepherdess", "displayName": "Farmer",
+      "lines": ["The monastery's on the knoll ahead. The nuns were in a state this morning: a whole painting gone off their wall in the night, they said. Paint doesn't just walk off."]
+    }
+  ],
+  "trees": [
+    { "at": [-226, -566], "kind": "round", "size": 1.1, "trunk": true },
+    { "at": [-130, -594], "kind": "round", "size": 1.0, "trunk": true }
+  ],
+  "groves": [
+    { "name": "the beeches on the hill north of the saddle", "polygon": [[-228, -506], [-180, -500], [-170, -532], [-204, -548], [-232, -534]], "spacing": 7, "fill": 0.6, "pines": 0.3, "seed": 831 },
+    { "name": "the pines on the hill south of the saddle", "polygon": [[-204, -636], [-160, -630], [-146, -656], [-180, -660], [-208, -654]], "spacing": 7, "fill": 0.6, "pines": 0.8, "seed": 833 }
+  ]
+}

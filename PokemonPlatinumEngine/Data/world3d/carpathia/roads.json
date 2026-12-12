@@ -44,6 +44,16 @@
     { "name": "Route 6 to Brumari", "points": [[-698, -150], [-730, -156], [-770, -170], [-810, -182], [-850, -186], [-878, -184]], "width": 4, "shoulder": 3 },
     { "name": "Brumari's lane to the Pokémon Center", "points": [[-879, -186], [-879, -192], [-879, -196]], "width": 3, "shoulder": 1.5 },
     { "name": "Brumari's lane to the gym", "points": [[-882, -184], [-896, -184], [-907, -184]], "width": 3, "shoulder": 1.5 },
-    { "name": "the path down into the doline", "points": [[-890, 64, -190], [-893, 64, -214], [-910, 63, -230], [-926, 57, -240], [-938, 45, -250], [-950, 37, -258], [-958, 34.4, -260]], "width": 3, "shoulder": 3 }
+    { "name": "the path down into the doline", "points": [[-890, 64, -190], [-893, 64, -214], [-910, 63, -230], [-926, 57, -240], [-938, 45, -250], [-950, 37, -258], [-958, 34.4, -260]], "width": 3, "shoulder": 3 },
+    // The wooden north (plan 46 · CP23): Route 7 from Ochișoara's square to its north gate, up its valley through the
+    // rim and down over the upland to Șindrilești's square; the village's lanes to its Pokémon Center, its gym and its
+    // church; Route 8 east over the saddle to Zugrava's courtyard; and the footpath west into the old forest, which no
+    // road enters, ending in the clearing before the carved gate
+    { "name": "Route 7", "points": [[-357, 32, -124], [-366, 32, -134], [-373, 32, -148], [-373, 32, -172], [-373, 32, -200], [-373, 32.5, -214], [-374, 35, -232], [-374, 39.5, -250], [-373, 46, -268], [-372, 48.5, -288], [-371, 50, -308], [-369, 50, -330], [-364, -352], [-357, -380], [-353, -410], [-352, -440], [-350, -470], [-348, -500], [-346, -530], [-345, -556]], "width": 4, "shoulder": 9 },
+    { "name": "Șindrilești's lane to the Pokémon Center", "points": [[-354, -563], [-368, -562], [-381, -563]], "width": 3, "shoulder": 1.5 },
+    { "name": "Șindrilești's lane to the gym", "points": [[-336, -563], [-325, -562], [-314, -563]], "width": 3, "shoulder": 1.5 },
+    { "name": "Șindrilești's lane to the church", "points": [[-345, -572], [-345, -580], [-345, -587]], "width": 3, "shoulder": 1.5 },
+    { "name": "Route 8", "points": [[-338, -558], [-326, -552], [-308, -552], [-290, -560], [-270, -572], [-240, -578], [-210, -576], [-180, -578], [-150, -580], [-120, -583], [-96, -585], [-76, -584], [-56, -582]], "width": 4, "shoulder": 3 },
+    { "name": "the footpath into the old forest", "points": [[-356, -554], [-370, -552], [-386, -553], [-404, -562], [-428, -578], [-452, -590], [-480, -600], [-510, -608]], "width": 2, "shoulder": 1.5 }
   ]
 }

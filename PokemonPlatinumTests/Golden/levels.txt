@@ -234,6 +234,9 @@ trainers 18, 24-31: aroma_lady_alison 28, artist_ismael 28, beauty_gabriella 26,
 === ShalourCity_Gym
 Shalour Gym
 trainers 2, 26-27: kalos_battle_girl_ines 27, kalos_black_belt_lucien 26
+=== Sindrilesti_Gym
+Șindrilești Gym
+trainers 2, 13: carpathia_gym_trainer_grigore 13, carpathia_gym_trainer_mihaela 13
 === SnowbelleCity_Gym
 Snowbelle Gym
 trainers 2, 52-53: kalos_skier_agathe 53, kalos_skier_basile 53

@@ -1,0 +1,70 @@
+{
+  // Șindrilești (plan 46 · CP23), the wooden village of the north on its low terrace at 52 m (terrain/wooden.json): log
+  // houses under shingle round a square of trodden boards where Route 7 comes in from the south, the wooden church with
+  // its needle spire north of the square and the old cemetery beside it, the Pokémon Center west of the square and
+  // Toma Lemnaru's Grass gym east of it. Route 8 leaves east for Zugrava, and a footpath west into Codrul Bătrân.
+  // His trial, the căluș dance, is owed (plan 46, "CP23 as built"); his battle is in the gym.
+  // Scripts: none of its own; the gym's are Sindrilesti_Gym.txt
+  "markers": [
+    { "name": "sindrilesti_square", "at": [-345, 52, -562], "yaw": 0 },
+    { "name": "sindrilesti_center_door", "at": [-381, 52, -561], "yaw": 180 },
+    { "name": "sindrilesti_gym_door", "at": [-314, 52, -561], "yaw": 180 },
+    { "name": "sindrilesti_church", "at": [-345, 52, -580], "yaw": 0 },
+    { "name": "sindrilesti_south", "at": [-345, 52, -528], "yaw": 0 }
+  ],
+  "doors": [
+    {
+      "name": "sindrilesti_center_door",
+      "box": { "min": [-382, 51, -566], "max": [-380, 54.5, -565] },
+      "room": "Sindrilesti_PokemonCenter", "at": [8, 12], "facing": "up",
+      "out": "sindrilesti_center_door"
+    },
+    {
+      "name": "sindrilesti_gym_door",
+      "box": { "min": [-315, 51, -566], "max": [-313, 54.5, -565] },
+      "room": "Sindrilesti_Gym", "at": [7, 14], "facing": "up",
+      "out": "sindrilesti_gym_door"
+    }
+  ],
+  "solids": [
+    { "name": "Șindrilești's Pokémon Center", "min": [-388, 51, -578], "max": [-374, 59, -566], "building": { "kind": "pokemoncenter", "town": "wooden" } },
+    { "name": "Șindrilești Gym", "min": [-322, 51, -582], "max": [-306, 62, -566], "building": { "kind": "gym", "town": "wooden" } },
+    { "name": "the wooden church", "min": [-355, 51, -606], "max": [-335, 64, -588], "building": { "kind": "chapel", "town": "wooden", "storeys": 2 } },
+    { "name": "a log house south-west of the square", "min": [-378, 51, -546], "max": [-368, 58, -537], "building": { "kind": "house", "town": "wooden" } },
+    { "name": "a log house south-east of the square", "min": [-330, 51, -546], "max": [-320, 58, -537], "building": { "kind": "house", "town": "wooden" } },
+    { "name": "a log house by the cemetery", "min": [-392, 51, -602], "max": [-382, 58, -593], "building": { "kind": "house", "town": "wooden" } },
+    { "name": "a log house north-east of the gym", "min": [-308, 51, -606], "max": [-298, 58, -597], "building": { "kind": "house", "town": "wooden", "storeys": 2 } },
+    { "name": "a log house behind the church", "min": [-374, 51, -612], "max": [-364, 58, -604], "building": { "kind": "house", "town": "wooden" } }
+  ],
+  "people": [
+    {
+      "name": "carver_sindrilesti", "at": [-356, 52, -556], "yaw": 90, "look": "hiker", "displayName": "Carver",
+      "lines": ["Every gate in this village is carved with a rope, a tree and a sun. The rope never ends, the tree never dies, the sun never sets. Well. The sun is supposed to set."]
+    },
+    {
+      "name": "old_woman_sindrilesti", "at": [-334, 52, -576], "yaw": 270, "look": "old_woman", "displayName": "Old Woman",
+      "lines": ["The crosses in our cemetery are painted with the lives of the people under them, and a joke or two. We laugh at the dead here. They like it."],
+      "moves": "wander", "radius": 3
+    },
+    {
+      "name": "boy_sindrilesti", "at": [-352, 52, -540], "yaw": 0, "look": "youngster", "displayName": "Boy",
+      "lines": ["Toma, the gym leader, makes the church's shingles by hand. He says a roof is a tale you tell the rain."]
+    },
+    {
+      "name": "lass_sindrilesti", "at": [-366, 52, -582], "yaw": 90, "look": "lass", "displayName": "Girl",
+      "lines": ["Don't go into Codrul Bătrân after dark. My nan says a woman made of roots walks there, and she only lets you out if you're polite to the trees."]
+    }
+  ],
+  "trees": [
+    { "at": [-360, -592], "kind": "round", "size": 1.1, "trunk": true },
+    { "at": [-326, -592], "kind": "round", "size": 1.0, "trunk": true },
+    { "at": [-392, -560], "kind": "pine", "size": 1.1, "trunk": true },
+    { "at": [-300, -548], "kind": "round", "size": 0.9, "trunk": true },
+    { "at": [-382, -532], "kind": "round", "size": 0.9 }
+  ],
+  "groves": [
+    { "name": "the orchard behind the south houses", "polygon": [[-394, -532], [-382, -528], [-382, -516], [-394, -518]], "spacing": 6, "fill": 0.7, "pines": 0, "seed": 811 },
+    { "name": "the pines round the terrace's north edge", "polygon": [[-410, -612], [-388, -616], [-380, -640], [-410, -646]], "spacing": 6, "fill": 0.6, "pines": 1, "seed": 813 },
+    { "name": "the pines north of the gym", "polygon": [[-300, -616], [-282, -606], [-276, -636], [-300, -642]], "spacing": 6, "fill": 0.6, "pines": 0.9, "seed": 815 }
+  ]
+}

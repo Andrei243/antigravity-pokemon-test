@@ -5,7 +5,10 @@
   "additions": [
     { "kind": "box", "name": "the south wall, west of the gate", "min": [-426, 29, -51], "max": [-357, 37, -49], "round": 0.4 },
     { "kind": "box", "name": "the south wall, east of the gate", "min": [-343, 29, -51], "max": [-274, 37, -49], "round": 0.4 },
-    { "kind": "box", "name": "the north wall", "min": [-426, 29, -201], "max": [-274, 37, -199], "round": 0.4 },
+    // (plan 46 · CP23) The north gate, between the lab and the houses by the north wall, where Route 7 sets off for the
+    // wooden north
+    { "kind": "box", "name": "the north wall, west of the gate", "min": [-426, 29, -201], "max": [-380, 37, -199], "round": 0.4 },
+    { "kind": "box", "name": "the north wall, east of the gate", "min": [-366, 29, -201], "max": [-274, 37, -199], "round": 0.4 },
     { "kind": "box", "name": "the west wall", "min": [-426, 29, -201], "max": [-424, 37, -49], "round": 0.4 },
     { "kind": "box", "name": "the east wall, north of the gate", "min": [-276, 29, -201], "max": [-274, 37, -131], "round": 0.4 },
     { "kind": "box", "name": "the east wall, south of the gate", "min": [-276, 29, -113], "max": [-274, 37, -49], "round": 0.4 }

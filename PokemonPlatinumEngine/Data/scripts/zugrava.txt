@@ -1,0 +1,43 @@
+# Zugrava, the painted monastery (plan 46 · CP23). The chapters' I-5, the blank wall: at two badges, in the courtyard,
+# one scene of the church's painted wall has gone blank overnight and Executive Teodor Uitescu is lifting a second
+# into a glass-fronted cabinet for the Stillers (the chapters' Team Zenith), so that nobody can tell the tales against the endless day. A battle; he leaves with
+# the cabinet, but the second scene, half lifted, settles back on the wall: what held it (thin roots out of the wall's
+# foot, the chapters' Mumapadura, never named here) is owed as an effect, with the wall's look by flag
+# (FLAG_CARPATHIA_WALL_LIFTED) and the monastery's Fresco item (plan 46, "CP23 as built").
+# FLAG_CARPATHIA_TEODOR_BEATEN says it has been fought. The lines are our own.
+
+
+script BlankWall
+  if flag FLAG_CARPATHIA_TEODOR_BEATEN end
+  if badges >= 2 goto Lifting
+  end
+label Lifting
+  scene "Teodor's blank wall"
+  setflag FLAG_CARPATHIA_TEODOR_AT_WALL
+  show teodor
+  text "A man in a long coat stands at the church's wall with a glass-fronted cabinet open beside him. Under his gloved hands the paint is coming away from the plaster in one thin sheet."
+  faceto player teodor
+  speaker "Teodor"
+  say "Careful, please. Don't jostle me. This is the delicate part: a whole scene, five hundred years old, and it comes off like the skin of warm milk."
+  faceto teodor player
+  say "Teodor Uitescu, of the Stillers. I collect stories. Well. We collect them, so that nobody else has to carry them around."
+  say "A tale is a dangerous thing. Tell it in a battle and the sun goes down, or the rain comes, or a dead hero gets up. The endless day can't have that."
+  say "One scene is already in the cabinet. This is the second. Would you mind terribly stepping back?"
+  speaker "Brother Ilarion"
+  say "Don't you dare! Child, that's the scene of the old forest. Stop him!"
+  speaker "Teodor"
+  say "Ah. Well. I did ask nicely."
+  battle teodor as "carpathia_zenith_teodor_1"
+  speaker "Teodor"
+  say "Scratched. My poor Valvoara. Very well, one scene will have to do for today."
+  text "Teodor shuts the cabinet on the first scene and turns back to the wall for the second. It is no longer lifting. The half-peeled paint has settled flat against the plaster again, as if something under the wall had pulled it back."
+  say "That's... not how paint behaves. I'll make a note."
+  walkto teodor teodor_leaves fast
+  hide teodor
+  clearflag FLAG_CARPATHIA_TEODOR_AT_WALL
+  setflag FLAG_CARPATHIA_TEODOR_BEATEN
+  speaker "Sister Paraschiva"
+  say "The scene of the old forest is still there. Look, the colours have even come back a little. One is gone, but one is saved. Thank you."
+  say "Toma in Șindrilești knows the forest's tale better than any of us. If you've the wood badge, he'll tell it to you at the carved gate."
+  endscene
+  end

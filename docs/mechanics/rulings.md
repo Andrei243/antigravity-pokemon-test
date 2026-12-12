@@ -14193,3 +14193,25 @@ user's answers of 2026-12-01.
   shown) and leaves her ledger, whose last line points at the two professors' tales. Her people go with her
   (`FLAG_CARPATHIA_ZAMFIRA_BEATEN`), and an old salt cutter comes down to see the lake. The foundry's chamber stands
   open until the Stillers' Key (II-2, CP25) gives it a door, and the boat on the lake is only told of.
+
+## Carpathia's wooden north (2026-12-12, plan 46 · CP23, its first sitting)
+
+- **Where the wooden north stands.** North of Ochișoara's basin, nearer than CP18's sketch: the upland is a plateau at
+  50 m (`terrain/wooden.json`, the last terrain file, so its plateau and brushes are laid over everything before it),
+  L-shaped so its west arm begins north of the west mountains' north wall and never touches the salt mine's hill; the
+  west wall's ridge was shortened to end at x −560 where the upland takes over. The region's chunks grow north to
+  z −800 (`chunks` [-35, -25, 47, 30]), and the upland and its ranges run to the edge so the land never falls away
+  inside the bake.
+- **Ochișoara's north gate.** The town's north wall (`carve/ochisoara.json`) is split either side of x −373, west of
+  the lab, and Route 7 climbs from it through a valley cut in the basin's rim, with fill heaped against the rim's inner
+  face so the road's grade stays walkable (32 to 50 m in about 100 m).
+- **The towns on pads.** Șindrilești stands on a terrace at 52 m and Zugrava on a knoll at 56 m (plateaus of many
+  vertices with a short falloff), so every door, marker and person stands on a known height.
+- **The Grass gym and the tale.** Șindrilești's gym is Toma Lemnaru's, eight teams by the badges held as every
+  Carpathian gym's are; his badge sets `FLAG_CARPATHIA_LEMNARU_AT_GATE`, which shows him at the old forest's carved
+  gate, where he tells Muma Pădurii's tale once and goes. His lines name the voice id `lemnaru`, since Brumari's gym
+  has a trainer called Toma whose lines would otherwise take the Leader's voice.
+- **I-5.** At two of Carpathia's badges, whichever two, a step into Zugrava's courtyard plays the blank wall: Teodor
+  (a Stiller executive) at the wall, the battle, the one scene taken and the second settled back. Its features the open
+  map can't play yet (the wall's look by flag, the sparkles at a marker, the roots) and the Fresco item are owed; the
+  scene says what happens in its lines meanwhile.

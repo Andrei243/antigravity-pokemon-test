@@ -1324,6 +1324,8 @@ public static class RegionDatabase
                 "ColtulVantului_PokemonCenter", "ColtulVantului_Gym",
                 // (CP22) Ocna Adâncă's Pokémon Center, and Brumari's with its gym
                 "OcnaAdanca_PokemonCenter", "Brumari_PokemonCenter", "Brumari_Gym",
+            // (CP23) Șindrilești's Pokémon Center and its gym
+            "Sindrilesti_PokemonCenter", "Sindrilesti_Gym",
             }
         },
         // Side regions stand after the chain (plan 23 · Z17)
