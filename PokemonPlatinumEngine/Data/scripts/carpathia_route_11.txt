@@ -1,0 +1,21 @@
+# Route 11, east out of Vatra Nucului over the ford and the plain to Voioasa (plan 46 · CP24). VAR_CARPATHIA_STORY is
+# vatra_nucului.txt's count; the road opens with the rest of the country, when the pony is lent at the hill farm.
+
+
+# In the cutting through the far bank's bluffs: the road mender and his barrow, who turn the player back until the pony
+# is lent (the country opens at the chapters' P4, as the narrows on Route 1 do)
+script TheCutting
+  if flag FLAG_CARPATHIA_PONY_LENT end
+  faceto player road_mender
+  speaker "Road Mender"
+  say "Hold on there! The cutting's half full of stones from the last rain, and I've only the one barrow."
+  say "Come back in a day or two. By then I'll have it cleared, and the road's yours all the way to the capital."
+  walkto player route_11_turned_back
+  end
+
+
+# The road mender, spoken to
+script RoadMender
+  speaker "Road Mender"
+  say "One barrow, one shovel, one road. I'll have it clear before you know it. Mind the ford on your way back, the stones are slippery."
+  end

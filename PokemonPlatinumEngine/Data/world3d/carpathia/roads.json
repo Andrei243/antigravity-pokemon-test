@@ -54,6 +54,18 @@
     { "name": "Șindrilești's lane to the gym", "points": [[-336, -563], [-325, -562], [-314, -563]], "width": 3, "shoulder": 1.5 },
     { "name": "Șindrilești's lane to the church", "points": [[-345, -572], [-345, -580], [-345, -587]], "width": 3, "shoulder": 1.5 },
     { "name": "Route 8", "points": [[-338, -558], [-326, -552], [-308, -552], [-290, -560], [-270, -572], [-240, -578], [-210, -576], [-180, -578], [-150, -580], [-120, -583], [-96, -585], [-76, -584], [-56, -582]], "width": 4, "shoulder": 3 },
-    { "name": "the footpath into the old forest", "points": [[-356, -554], [-370, -552], [-386, -553], [-404, -562], [-428, -578], [-452, -590], [-480, -600], [-510, -608]], "width": 2, "shoulder": 1.5 }
+    { "name": "the footpath into the old forest", "points": [[-356, -554], [-370, -552], [-386, -553], [-404, -562], [-428, -578], [-452, -590], [-480, -600], [-510, -608]], "width": 2, "shoulder": 1.5 },
+    // (plan 46 · CP24) Route 11 on from the village's road east, down the bank to the ford over the Red River, through the
+    // cutting in the far bank's bluffs and on over the plain to the capital's west end, where it becomes the boulevard
+    { "name": "Route 11", "points": [[-270, 625], [-256, 625], [-236, 625], [-214, 625], [-192, 625], [-168, 625], [-140, 621], [-100, 616], [-60, 620], [-20, 629], [16, 637], [44, 640]], "width": 4, "shoulder": 3 },
+    // Voioasa's ways: the boulevard east and west through the arch and the opera's square, the avenue north from the square
+    // to the palace and south to the opera's door, the lanes to the Pokémon Center's door and to the park, and the path
+    // round the park's lake
+    { "name": "Voioasa's boulevard", "points": [[44, 640], [80, 640], [110, 640], [150, 640], [196, 640], [240, 640], [290, 640], [344, 640]], "width": 10, "shoulder": 1, "surface": "Paving" },
+    { "name": "Voioasa's avenue to the palace", "points": [[196, 635], [196, 610], [196, 590], [196, 576]], "width": 8, "shoulder": 1, "surface": "Paving" },
+    { "name": "Voioasa's avenue to the opera", "points": [[196, 645], [196, 656], [196, 666]], "width": 8, "shoulder": 1, "surface": "Paving" },
+    { "name": "Voioasa's lane to the Pokémon Center", "points": [[66, 635], [66, 628], [66, 621]], "width": 4, "shoulder": 1, "surface": "Paving" },
+    { "name": "Voioasa's lane to the park", "points": [[266, 645], [266, 666], [266, 684], [264, 696], [258, 701]], "width": 4, "shoulder": 1.5, "surface": "Paving" },
+    { "name": "the path round the park's lake", "points": [[258, 701], [270.8, 712], [274, 724], [270.8, 736], [262, 744.8], [250, 748], [238, 744.8], [229.2, 736], [226, 724], [229.2, 712], [238, 703.2], [250, 700], [258, 701]], "width": 3, "shoulder": 1 }
   ]
 }

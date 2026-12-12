@@ -519,6 +519,9 @@ public static class Objectives
         (1021, "carpathiaSixthBadge", CarpathiaBadges(6), false),
         (1022, "carpathiaMumaPadurii", s => s.Has("FLAG_TALE_MUMAPADURII"), false),
         (1023, "carpathiaBlankWall", s => s.Has("FLAG_CARPATHIA_TEODOR_BEATEN"), false),
+        // (plan 46 · CP24) The capital: II-4, the second sun at the arch (six badges), and Lavinia's tale on the opera's stage
+        (1024, "carpathiaSecondSun", s => s.Has("FLAG_CARPATHIA_SECOND_SUN_DONE"), false),
+        (1025, "carpathiaMiorita", s => s.Has("FLAG_TALE_MIORITA"), false),
         (1099, "carpathiaFree", null, false));
 
     // The Lumiose era (plan 23 · Z21): Hotel Z's welcome by VAR_ZA_STORY (LumioseZA_HotelZ.txt's header has its count).

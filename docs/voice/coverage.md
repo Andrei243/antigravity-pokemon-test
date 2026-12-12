@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1887 | 1824 | 63 | 1 | 0 |
-| Scripts (`script:`) | 14957 | 14361 | 596 | 18 | 36 |
+| People of the hand-made maps (`map:`) | 1893 | 1830 | 63 | 1 | 0 |
+| Scripts (`script:`) | 14980 | 14383 | 597 | 18 | 36 |
 | People of the world (`world:`) | 8113 | 8074 | 39 | 4 | 0 |
-| **All** | 25289 | 24588 | 701 | 23 | 36 |
+| **All** | 25318 | 24616 | 702 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -26,11 +26,11 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a sign | 1818 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 334 |
-| the game's own voice (text) | 2548 |
+| the game's own voice (text) | 2556 |
 
 ## The cast
 
-- Named characters: 1069 voices (446 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1071 voices (448 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
 - Archetypes in use: 249, with 752 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 445.
@@ -42,7 +42,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | Voice | Lines | Shown only |
 |---|---|---|
 | `look:gentleman (any)` | 1239 | 54 |
-| `look:clerk (any)` | 648 | 17 |
+| `look:clerk (any)` | 649 | 17 |
 | `rival` | 641 | 21 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 599 | 10 |
@@ -53,7 +53,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:attendant (any)` | 352 | 15 |
 | `look:scientist (any)` | 330 | 13 |
 | `look:nurse (any)` | 297 | 2 |
-| `look:gym_guide (any)` | 290 | 1 |
+| `look:gym_guide (any)` | 292 | 1 |
 | `looker` | 248 | 1 |
 | `class:ace_trainer (any)` | 210 | 0 |
 | `class:hiker (any)` | 202 | 0 |
@@ -108,12 +108,12 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `stall_keeper` | 69 | 12 |
 | `class:backpacker (any)` | 68 | 0 |
 | `class:biker (any)` | 68 | 0 |
+| `class:gym_trainer (any)` | 68 | 0 |
 | `class:sailor (any)` | 68 | 0 |
 | `lance` | 68 | 0 |
 | `artist` | 66 | 1 |
 | `class:scientist (any)` | 66 | 0 |
 | `class:worker (any)` | 66 | 0 |
-| `class:gym_trainer (any)` | 64 | 0 |
 | `collector` | 64 | 0 |
 | `archie` | 62 | 3 |
 | `underground_man` | 62 | 0 |
@@ -316,6 +316,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:pkmn_ranger (any)` | 20 | 0 |
 | `class:tuber (any)` | 20 | 0 |
 | `gladion` | 20 | 4 |
+| `look:school_kid_f (any)` | 20 | 0 |
 | `morty` | 20 | 0 |
 
 ## Casting problems

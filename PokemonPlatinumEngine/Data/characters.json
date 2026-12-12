@@ -823,6 +823,9 @@
     "lemnaru": { "skin": "#d8a882", "hairColor": "#5a3a24", "hat": "Fedora", "hatColor": "#2a2224", "hatBand": "#2a2224", "top": "#f2ece0", "accent": "#a83a2a", "bottom": "#e8e0d0", "shoes": "#3a2a20", "eyes": "#4a3a2a", "vest": "#2a2426", "beard": true, "bushyBrows": true, "build": "Adult", "height": 1.12 },
     "teodor": { "skin": "#ecd0b8", "hairColor": "#7a6a5a", "hair": "Swept", "top": "#f2f2ee", "accent": "#6a6a74", "bottom": "#5a5a64", "shoes": "#2a2a30", "eyes": "#4a4a3a", "coat": true, "glasses": "#8a7a5a", "build": "Adult", "height": 1.1 },
     "nun": { "skin": "#ecd0b8", "hairColor": "#1e1a1e", "hair": "Long", "hat": "Bandana", "hatColor": "#1e1a1e", "hatBand": "#1e1a1e", "top": "#1e1a1e", "accent": "#f2f0ea", "bottom": "#1e1a1e", "shoes": "#1a181a", "eyes": "#4a3a2a", "robe": true, "lashes": true, "build": "Adult", "height": 1.0 },
+    // Plan 46 · CP24: Lavinia Cântărescu, the capital's Sound leader and the opera's first soprano, tall, her black hair
+    // up in a bun, a long gown of deep red under a white shawl, gold at her ears (the shawl's fringe is owed to the kit)
+    "cantarescu": { "skin": "#ecd0b8", "hairColor": "#1e1a1e", "hair": "Bun", "top": "#9a1e2a", "accent": "#f2ece0", "bottom": "#9a1e2a", "shoes": "#2a1a1e", "eyes": "#3a2a2a", "skirt": true, "lashes": true, "build": "Adult", "height": 1.08 },
     "carpathia_mom": { "skin": "#e0b894", "hairColor": "#5a3a26", "hair": "Bun", "top": "#f2ece0", "accent": "#2a5a8a", "bottom": "#4a4a6a", "shoes": "#3a302a", "eyes": "#4a3a2a", "apron": "#c8a04a", "skirt": true, "lashes": true, "build": "Adult", "height": 1.0 },
     // The South and East Provinces' three Gym Leaders (plan 34 · PD3), our own looks: Katy, Cortondo's baker, plump and
     // smiling, short ginger hair, a yellow apron over a brown dress; Brassius, Artazon's sculptor, tall, his green hair

@@ -14215,3 +14215,21 @@ user's answers of 2026-12-01.
   (a Stiller executive) at the wall, the battle, the one scene taken and the second settled back. Its features the open
   map can't play yet (the wall's look by flag, the sparkles at a marker, the roots) and the Fresco item are owed; the
   scene says what happens in its lines meanwhile.
+
+## Carpathia's capital (2026-12-12, plan 46 · CP24, its first sitting)
+
+- **Where the capital stands.** About 200 m east and 640 m south of the middle (x 44 to 344 along z 640), nearer the
+  village than the sketch's x 500: Route 11 is Vatra Nucului's road east carried on over a ford in the Red River (a bed
+  under its water, so it is waded) and through a cutting in the far bank's bluffs, some 300 m to the capital's west end.
+  Steep wooded hills wall the capital north, east and south (`terrain/voioasa.json`, read after `shape.json` and before
+  `west.json`), so the land never falls to the region's base beside it; R12 and R13 on to the coast are owed.
+- **The arch** is four plain solids of cut stone (two piers, a lintel nine metres up, an attic): the way under the
+  lintel is walked, since a body's clearance is measured only to its height.
+- **The opera** is a `Hall` of the `Capital` town with the Cupola roof gear (a drum and a patina dome over a flat
+  roof), and is Lavinia Cântărescu's Sound gym; her teams follow every Carpathian leader's scaling (15, 22, 29, then 35
+  to 57), Tambalon her ace from the fifth. Her badge leads straight into the Miorița's tale on the empty stage.
+- **II-4.** At six of Carpathia's badges, whichever six, a step onto the boulevard east of the arch plays the second
+  sun: Sabina alone, her second battle, the mirrors dark, a moment's glimpse of Miezilă (a figure of its species shown
+  and hidden by flag, never named), and midnight. The light is held with `lighting`, which an open map honours since
+  this sitting (`world.HeldHour`, as on the grid); it lasts until the next door. The mirrors' light and the crescent as
+  effects at a marker are owed.

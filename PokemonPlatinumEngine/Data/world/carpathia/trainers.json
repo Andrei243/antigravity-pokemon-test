@@ -3075,5 +3075,473 @@
         "personality": 3412425391
       }
     ]
+  },
+  {
+    "id": "carpathia_cantarescu_b0",
+    "name": "Lavinia",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1200,
+    "party": [
+      {
+        "species": "Cobzel",
+        "level": 13,
+        "ivScale": 12,
+        "personality": 1113111210
+      },
+      {
+        "species": "Tambalet",
+        "level": 15,
+        "ivScale": 12,
+        "personality": 1196236180
+      }
+    ]
+  },
+  {
+    "id": "carpathia_cantarescu_b1",
+    "name": "Lavinia",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1760,
+    "party": [
+      {
+        "species": "Fluieras",
+        "level": 20,
+        "ivScale": 15,
+        "personality": 3352995623
+      },
+      {
+        "species": "Cobzel",
+        "level": 21,
+        "ivScale": 15,
+        "personality": 2591590150
+      },
+      {
+        "species": "Tambalet",
+        "level": 22,
+        "ivScale": 15,
+        "personality": 2571299230
+      }
+    ]
+  },
+  {
+    "id": "carpathia_cantarescu_b2",
+    "name": "Lavinia",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 2320,
+    "party": [
+      {
+        "species": "Clopotel",
+        "level": 27,
+        "ivScale": 18,
+        "personality": 1332974745
+      },
+      {
+        "species": "Fluieras",
+        "level": 28,
+        "ivScale": 18,
+        "personality": 1415154401
+      },
+      {
+        "species": "Cobzel",
+        "level": 28,
+        "ivScale": 18,
+        "personality": 734427834
+      },
+      {
+        "species": "Tambalet",
+        "level": 29,
+        "ivScale": 18,
+        "personality": 4034059780
+      }
+    ]
+  },
+  {
+    "id": "carpathia_cantarescu_b3",
+    "name": "Lavinia",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 2800,
+    "party": [
+      {
+        "species": "Clopotel",
+        "level": 33,
+        "ivScale": 21,
+        "personality": 91048952
+      },
+      {
+        "species": "Cobzar",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 503964990
+      },
+      {
+        "species": "Fluieras",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 709886815
+      },
+      {
+        "species": "Tobel",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 4187521738
+      },
+      {
+        "species": "Tambalet",
+        "level": 35,
+        "ivScale": 21,
+        "personality": 1666236154
+      }
+    ]
+  },
+  {
+    "id": "carpathia_cantarescu_b4",
+    "name": "Lavinia",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3280,
+    "party": [
+      {
+        "species": "Clopotitan",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 1845286800
+      },
+      {
+        "species": "Cobzar",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 4241291869
+      },
+      {
+        "species": "Fluieras",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 2104314864
+      },
+      {
+        "species": "Doinatoare",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 2207808612
+      },
+      {
+        "species": "Tambalon",
+        "level": 41,
+        "ivScale": 24,
+        "personality": 4051747625
+      }
+    ]
+  },
+  {
+    "id": "carpathia_cantarescu_b5",
+    "name": "Lavinia",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3760,
+    "party": [
+      {
+        "species": "Clopotitan",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 2101492885
+      },
+      {
+        "species": "Cobzar",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 2420685972
+      },
+      {
+        "species": "Fluieras",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 1614236345
+      },
+      {
+        "species": "Doinatoare",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 198371433
+      },
+      {
+        "species": "Calusar",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 3952759811
+      },
+      {
+        "species": "Tambalon",
+        "level": 47,
+        "ivScale": 27,
+        "personality": 2105109933
+      }
+    ]
+  },
+  {
+    "id": "carpathia_cantarescu_b6",
+    "name": "Lavinia",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 4160,
+    "party": [
+      {
+        "species": "Clopotitan",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 3611116754
+      },
+      {
+        "species": "Cobzar",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 966497651
+      },
+      {
+        "species": "Horuta",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 1566010282
+      },
+      {
+        "species": "Doinatoare",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 4214713682
+      },
+      {
+        "species": "Calusar",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 2587119158
+      },
+      {
+        "species": "Tambalon",
+        "level": 52,
+        "ivScale": 30,
+        "personality": 1547647150
+      }
+    ]
+  },
+  {
+    "id": "carpathia_cantarescu_b7",
+    "name": "Lavinia",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 4560,
+    "party": [
+      {
+        "species": "Clopotitan",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 2579815631
+      },
+      {
+        "species": "Cobzar",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 3896127226
+      },
+      {
+        "species": "Privigale",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 1717577963
+      },
+      {
+        "species": "Doinatoare",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 4224345943
+      },
+      {
+        "species": "Calusar",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 2424190157
+      },
+      {
+        "species": "Tambalon",
+        "level": 57,
+        "ivScale": 31,
+        "personality": 963286851
+      }
+    ]
+  },
+  {
+    "id": "carpathia_gym_trainer_aurelia",
+    "name": "Aurelia",
+    "class": "Gym Trainer",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 360,
+    "party": [
+      {
+        "species": "Cobzel",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 792462997
+      },
+      {
+        "species": "Fluieras",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 2623853460
+      }
+    ]
+  },
+  {
+    "id": "carpathia_gym_trainer_matei",
+    "name": "Matei",
+    "class": "Gym Trainer",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 360,
+    "party": [
+      {
+        "species": "Ciocbit",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 2020562928
+      },
+      {
+        "species": "Tambalet",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 2165586410
+      }
+    ]
+  },
+  {
+    "id": "carpathia_zenith_sabina_2",
+    "name": "Sabina",
+    "class": "Zenith Executive",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3600,
+    "party": [
+      {
+        "species": "Spiriduke",
+        "level": 43,
+        "ivScale": 24,
+        "personality": 1017981259
+      },
+      {
+        "species": "Calutregal",
+        "level": 43,
+        "ivScale": 24,
+        "personality": 2201936928
+      },
+      {
+        "species": "Martisoara",
+        "level": 44,
+        "ivScale": 24,
+        "personality": 3565116718
+      },
+      {
+        "species": "Zburator",
+        "level": 45,
+        "ivScale": 24,
+        "personality": 2422356425
+      }
+    ]
+  },
+  {
+    "id": "carpathia_picnicker_viorica",
+    "name": "Viorica",
+    "class": "Picnicker",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 220,
+    "party": [
+      {
+        "species": "Iepurel",
+        "level": 10,
+        "ivScale": 4,
+        "personality": 628063399
+      },
+      {
+        "species": "Fluieras",
+        "level": 11,
+        "ivScale": 4,
+        "personality": 4282202779
+      }
+    ]
+  },
+  {
+    "id": "carpathia_bird_keeper_radu",
+    "name": "Radu",
+    "class": "Bird Keeper",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 220,
+    "party": [
+      {
+        "species": "Chirpet",
+        "level": 10,
+        "ivScale": 4,
+        "personality": 647789781
+      },
+      {
+        "species": "Ciocbit",
+        "level": 11,
+        "ivScale": 4,
+        "personality": 2858277006
+      }
+    ]
   }
 ]

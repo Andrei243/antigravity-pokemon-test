@@ -273,6 +273,9 @@ trainers 2, 11-13: galactic_grunt_valley_windworks_2 13, galactic_grunt_valley_w
 === VeilstoneGym
 Veilstone Gym
 trainers 4, 23-28: black_belt_colby 27, black_belt_darren 25, black_belt_jeffery 28, black_belt_rafael 26
+=== Voioasa_Gym
+Voioasa Gym
+trainers 2, 13: carpathia_gym_trainer_aurelia 13, carpathia_gym_trainer_matei 13
 === abandoned_ship_corridors_1f
 Abandoned Ship
 trainers 1, 26: hoenn_charlie 26

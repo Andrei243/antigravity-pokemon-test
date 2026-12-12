@@ -1,0 +1,145 @@
+{
+  "name": "Voioasa_Gym",
+  "displayName": "Voioasa Gym",
+  "bgmTrack": "common/gym",
+  "interior": "Gym",
+  "trees": "Round",
+  "battleArena": "Gym",
+  "arenaType": "Sound",
+  "width": 15,
+  "height": 16,
+  "ground": [
+    "###############",
+    "###############",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#######D#######"
+  ],
+  "solid": [
+    "###############",
+    "###############",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#######.#######"
+  ],
+  "props": [
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 13,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 14,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 13,
+      "y": 14,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 15,
+      "targetMap": "Carpathia",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "carpathia_gym_trainer_aurelia",
+      "name": "Aurelia",
+      "npcType": "beauty",
+      "x": 3,
+      "y": 9,
+      "facing": "Right",
+      "trainer": {
+        "id": "carpathia_gym_trainer_aurelia",
+        "name": "Aurelia",
+        "trainerClass": "Gym Trainer",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Gym Trainer Aurelia: I sing second soprano in Lavinia's chorus. You're late for rehearsal, but you're just in time for me!",
+        "dialogueAfter": "Gym Trainer Aurelia: Flat. I went flat. Go on, she's on the stage.",
+        "sightRange": 4
+      }
+    },
+    {
+      "id": "carpathia_gym_trainer_matei",
+      "name": "Matei",
+      "npcType": "musician",
+      "x": 11,
+      "y": 6,
+      "facing": "Left",
+      "trainer": {
+        "id": "carpathia_gym_trainer_matei",
+        "name": "Matei",
+        "trainerClass": "Gym Trainer",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Gym Trainer Matei: I play the drum in the pit. Nobody looks at the drummer until he stops. Battle!",
+        "dialogueAfter": "Gym Trainer Matei: And that's the rest. A whole bar of it.",
+        "sightRange": 4
+      }
+    },
+    {
+      "id": "gym_guide",
+      "name": "Gym Guide",
+      "npcType": "gentleman",
+      "x": 5,
+      "y": 13,
+      "facing": "Right",
+      "script": "GymGuide"
+    },
+    {
+      "id": "cantarescu",
+      "name": "Lavinia",
+      "npcType": "cantarescu",
+      "x": 7,
+      "y": 3,
+      "facing": "Down",
+      "script": "Leader"
+    }
+  ],
+  "wildEncounters": []
+}

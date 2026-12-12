@@ -33,7 +33,9 @@ internal enum RoofGear
     // needle spire over its west end, and the painted church's drum tower on its ridge
     Eyes = 32768, Needle = 65536, Drum = 131072,
     // A clock face on a tower's last stage (the plateau's clock tower)
-    Clock = 262144
+    Clock = 262144,
+    // The capital's domed hall (plan 46 · CP24): the observatory's drum and dome in cream stone and zinc patina, no slit
+    Cupola = 524288
 }
 
 /// <summary>How one building is put together: its wall material, roof, windows, door, sign and extras.</summary>

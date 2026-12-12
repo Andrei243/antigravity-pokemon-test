@@ -1326,6 +1326,8 @@ public static class RegionDatabase
                 "OcnaAdanca_PokemonCenter", "Brumari_PokemonCenter", "Brumari_Gym",
             // (CP23) Șindrilești's Pokémon Center and its gym
             "Sindrilesti_PokemonCenter", "Sindrilesti_Gym",
+            // (CP24) Voioasa's Pokémon Center and its gym in the opera
+            "Voioasa_PokemonCenter", "Voioasa_Gym",
             }
         },
         // Side regions stand after the chain (plan 23 · Z17)
