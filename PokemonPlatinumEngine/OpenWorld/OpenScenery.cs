@@ -91,6 +91,33 @@ public sealed record OpenGrove(string Name, IReadOnlyList<(int X, int Z)> Polygo
 /// </summary>
 public sealed record OpenBuilding(OpenBox Box, BuildingKind Kind, Architecture Town, int Storeys, Direction Faces, string? Sign = null);
 
+/// <summary>The kinds of monument (plan 46 · CP24; style guide, "Open world", "Monuments"): new ones at the end.</summary>
+public enum OpenMonumentKind
+{
+    TriumphalArch,
+    Opera,
+    Palace,
+    Fountain,
+    Lamp,
+    Bench,
+    FlowerBed,
+    Rosette,
+    Kiosk
+}
+
+/// <summary>
+/// A monument of an open map (plan 46 · CP24; style guide, "Open world", "Monuments"): a piece of our own built over its
+/// box, its front the way it faces (<see cref="Direction.Down"/> is south). Drawing only: a solid wholly inside its box
+/// is its collision and is not drawn as a block. GPU-free.
+/// </summary>
+public sealed record OpenMonument(string Name, OpenMonumentKind Kind, OpenBox Box, Direction Faces)
+{
+    /// <summary>Whether a solid lies wholly inside the monument's box (and so is the monument's, not drawn by itself).</summary>
+    public bool Holds(OpenBox solid) =>
+        solid.Min.X >= Box.Min.X && solid.Min.Y >= Box.Min.Y && solid.Min.Z >= Box.Min.Z
+        && solid.Max.X <= Box.Max.X && solid.Max.Y <= Box.Max.Y && solid.Max.Z <= Box.Max.Z;
+}
+
 /// <summary>
 /// Solid trunks (plan 32, after OW10; style guide, "Open world", "Trees"): a tree whose place gives it a trunk is a
 /// pillar of the collision, a square post of four walls and no top (so nothing stands on it and no tree's foot is found
@@ -156,4 +183,11 @@ public sealed partial class OpenMap
     }
 
     public void Add(OpenBuilding building) => buildings.Add(building);
+
+    private readonly List<OpenMonument> monuments = new();
+
+    /// <summary>The map's monuments (plan 46 · CP24), in the order laid.</summary>
+    public IReadOnlyList<OpenMonument> Monuments => monuments;
+
+    public void Add(OpenMonument monument) => monuments.Add(monument);
 }

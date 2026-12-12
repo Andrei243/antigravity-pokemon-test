@@ -44,6 +44,13 @@ public sealed class OpenPlaceFile
     public List<OpenGroveFile> Groves { get; set; } = new();
 
     /// <summary>
+    /// Monuments (plan 46 · CP24, the capital's looks; style guide, "Open world", "Monuments"): drawn-only pieces of our
+    /// own over a box (an arch, a domed hall, a fountain, a lamp); a solid wholly inside one's box is its collision and
+    /// is not drawn as a block.
+    /// </summary>
+    public List<OpenMonumentFile> Monuments { get; set; } = new();
+
+    /// <summary>
     /// The places some Pokémon evolve at in this area (plan 33 · GL2: <c>Stone Arch</c>, the Runerigus line's), as a
     /// grid overlay's <c>evolutionSites</c>: a level-up anywhere in the area counts as at them.
     /// </summary>
@@ -77,6 +84,20 @@ public sealed class OpenGroveFile
 
     /// <summary>Whether its trees' trunks are solid (<see cref="OpenTrunks"/>): a forest walked round; scenery unless it says.</summary>
     public bool Trunks { get; set; }
+}
+
+/// <summary>
+/// A monument of an open map (plan 46 · CP24; style guide, "Open world", "Monuments"): its name, its kind, the box it is
+/// built over ([x, y, z] metres, its foot on the box's bottom) and the way its front faces. Drawing only.
+/// </summary>
+public sealed class OpenMonumentFile
+{
+    [DataRequired] public string Name { get; set; } = "";
+    [DataRequired] public OpenMonumentKind Kind { get; set; }
+    [DataRequired] public double[] Min { get; set; } = Array.Empty<double>();
+    [DataRequired] public double[] Max { get; set; } = Array.Empty<double>();
+    /// <summary>The way its front faces (<c>down</c>, south, unless told): an arch's front is one of its two faces across the way through.</summary>
+    public Direction Faces { get; set; } = Direction.Down;
 }
 
 /// <summary>
@@ -318,6 +339,8 @@ public static class OpenPlaceFiles
         // Scenery (plan 32 · OW9): the trees standing one by one, then the groves'
         foreach (var t in place.Trees) map.Add(TreeOf(t));
         foreach (var g in place.Groves) map.Add(GroveOf(g));
+        foreach (var m in place.Monuments)
+            map.Add(new OpenMonument(m.Name, m.Kind, OpenBox.Metres(m.Name, m.Min[0], m.Min[1], m.Min[2], m.Max[0], m.Max[1], m.Max[2]), m.Faces));
         if (place.EvolutionSites.Count > 0) map.AddSites(key, place.EvolutionSites);
     }
 
@@ -487,6 +510,14 @@ public static class OpenPlaceFiles
             var t = place.Trees[i];
             if (t.At.Length is not (2 or 3)) Fail(file, $"$.trees[{i}].at", "a tree's foot is [x, z], or [x, y, z] near a height");
             if (!(t.Size > 0) || t.Size * 1000 > OpenTree.Largest) Fail(file, $"$.trees[{i}].size", $"is more than nought and {OpenTree.Largest / 1000} at most");
+        }
+        for (int i = 0; i < place.Monuments.Count; i++)
+        {
+            var m = place.Monuments[i];
+            Point(m.Min, 3, file, $"$.monuments[{i}].min");
+            Point(m.Max, 3, file, $"$.monuments[{i}].max");
+            if (m.Min.Zip(m.Max).Any(p => p.Second <= p.First)) Fail(file, $"$.monuments[{i}]", "max is more than min on every axis");
+            if (!Enum.IsDefined(m.Kind)) Fail(file, $"$.monuments[{i}].kind", "is a kind of monument");
         }
         for (int i = 0; i < place.Groves.Count; i++)
         {

@@ -18,7 +18,7 @@
     { "name": "voioasa_center_door", "at": [66, 4, 622], "yaw": 180 },
     { "name": "voioasa_opera_door", "at": [196, 4, 664], "yaw": 0 },
     { "name": "voioasa_palace", "at": [196, 4, 580], "yaw": 0 },
-    { "name": "voioasa_park", "at": [250, 4, 698], "yaw": 180 }
+    { "name": "voioasa_park", "at": [250, 4, 698], "yaw": 0 }
   ],
   "doors": [
     {
@@ -70,8 +70,9 @@
   ],
   "solids": [
     // The opera, its front on the square (Lavinia's gym), and the palace north of the square, too big for it
-    { "name": "Voioasa's opera", "min": [176, 3, 668], "max": [216, 22, 694], "building": { "kind": "hall", "town": "capital", "storeys": 3, "faces": "up" } },
-    { "name": "the palace", "min": [164, 3, 546], "max": [228, 22, 574], "building": { "kind": "mansion", "town": "capital", "storeys": 3 } },
+    // (both drawn by the monuments of the same names, plan 46 · CP24)
+    { "name": "Voioasa's opera", "min": [176, 3, 668], "max": [216, 22, 694] },
+    { "name": "the palace", "min": [164, 3, 546], "max": [228, 22, 574] },
     { "name": "Voioasa's Pokémon Center", "min": [58, 3, 604], "max": [74, 12, 618], "building": { "kind": "pokemoncenter", "town": "capital" } },
     { "name": "the hotel at the boulevard's west end", "min": [82, 3, 600], "max": [100, 19, 620], "building": { "kind": "hotel", "town": "capital", "storeys": 4 } },
     { "name": "the museum at the boulevard's west end", "min": [82, 3, 660], "max": [102, 17, 680], "building": { "kind": "museum", "town": "capital", "faces": "up" } },
@@ -85,11 +86,34 @@
     { "name": "a block south of the boulevard, past the park's lane", "min": [280, 3, 660], "max": [304, 19, 680], "building": { "kind": "house", "town": "capital", "storeys": 4, "faces": "up" } },
     { "name": "a block south of the boulevard, at its east end", "min": [312, 3, 660], "max": [336, 19, 680], "building": { "kind": "house", "town": "capital", "storeys": 4, "faces": "up" } },
     // The arch: two piers on the island either side of the boulevard, the lintel high over the way through and the attic
-    // over it, plain cut stone
-    { "name": "the arch's north pier", "min": [106, 3, 626], "max": [114, 13, 633] },
-    { "name": "the arch's south pier", "min": [106, 3, 647], "max": [114, 13, 654] },
-    { "name": "the arch's lintel", "min": [106, 13, 626], "max": [114, 16, 654] },
-    { "name": "the arch's attic", "min": [105, 16, 625], "max": [115, 18.5, 655] }
+    // over it; the monument of the same name draws them (plan 46 · CP24)
+    // The square's pieces (plan 46 · CP24): the fountain south of the crossing, four planted beds in kerbs, lamps round
+    // the square and by the opera's steps, benches facing the fountain; each drawn by its monument
+    { "name": "the square's fountain", "min": [192.6, 3, 650.1], "max": [199.4, 10, 656.9] },
+    { "name": "the square's north-west bed", "min": [178, 3, 622], "max": [184, 4.9, 628] },
+    { "name": "the square's north-east bed", "min": [208, 3, 622], "max": [214, 4.9, 628] },
+    { "name": "the square's south-west bed", "min": [178, 3, 652], "max": [184, 4.9, 658] },
+    { "name": "the square's south-east bed", "min": [208, 3, 652], "max": [214, 4.9, 658] },
+    { "name": "a lamp at the square's north-west", "min": [170.8, 3, 631.8], "max": [171.2, 7.6, 632.2] },
+    { "name": "a lamp at the square's north-east", "min": [220.8, 3, 631.8], "max": [221.2, 7.6, 632.2] },
+    { "name": "a lamp at the square's south-west", "min": [170.8, 3, 647.8], "max": [171.2, 7.6, 648.2] },
+    { "name": "a lamp at the square's south-east", "min": [220.8, 3, 647.8], "max": [221.2, 7.6, 648.2] },
+    { "name": "a lamp by the palace's forecourt, west", "min": [187.8, 3, 607.8], "max": [188.2, 7.6, 608.2] },
+    { "name": "a lamp by the palace's forecourt, east", "min": [203.8, 3, 607.8], "max": [204.2, 7.6, 608.2] },
+    { "name": "a lamp by the opera's steps, west", "min": [186.8, 3, 663.8], "max": [187.2, 7.6, 664.2] },
+    { "name": "a lamp by the opera's steps, east", "min": [204.8, 3, 663.8], "max": [205.2, 7.6, 664.2] },
+    { "name": "a bench west of the fountain", "min": [187.2, 3, 652.4], "max": [187.8, 4.8, 654.6] },
+    { "name": "a bench east of the fountain", "min": [204.2, 3, 652.4], "max": [204.8, 4.8, 654.6] },
+    // The park's bandstand by the lake, its benches and lamps (plan 46 · CP24)
+    { "name": "the park's bandstand", "min": [225.5, 3, 703.5], "max": [232.5, 9, 710.5] },
+    { "name": "a bench by the lake, west", "min": [242.8, 3, 705.7], "max": [245.2, 4.8, 706.3] },
+    { "name": "a bench by the lake, east", "min": [254.8, 3, 705.7], "max": [257.2, 4.8, 706.3] },
+    { "name": "a lamp by the lake, west", "min": [237.8, 3, 701.8], "max": [238.2, 7.6, 702.2] },
+    { "name": "a lamp by the lake, east", "min": [261.8, 3, 701.8], "max": [262.2, 7.6, 702.2] },
+    { "name": "the arch's north pier", "min": [105, 3, 625], "max": [115, 17, 633] },
+    { "name": "the arch's south pier", "min": [105, 3, 647], "max": [115, 17, 655] },
+    { "name": "the arch's lintel", "min": [105, 17, 625], "max": [115, 21, 655] },
+    { "name": "the arch's attic", "min": [105, 21, 625], "max": [115, 24.5, 655] }
   ],
   "people": [
     {
@@ -117,6 +141,24 @@
       "name": "idol_fan_opera", "at": [182, 4, 662], "yaw": 0, "look": "idol", "displayName": "Fan",
       "lines": ["Lavinia Cântărescu is the best singer in the country. She sang the old shepherd's ballads at the opera before she ever battled anyone. Her Gym's on the stage!"]
     },
+    // The square's afternoon (plan 46 · CP24): a man feeding the pigeons, a girl on her walk, a boy at the fountain, and
+    // the pigeons and a cat
+    {
+      "name": "old_man_pigeons", "at": [189.5, 4, 657], "yaw": 45, "look": "old_man", "displayName": "Old Man",
+      "lines": ["I bring the pigeons a crust every afternoon. They know my hat. My wife says they only love me for the bread, and she's right."]
+    },
+    {
+      "name": "lass_square", "at": [205, 4, 630], "yaw": 270, "look": "lass", "displayName": "Lass",
+      "lines": ["My grandmother says the fountain's singer turns her head to follow you if you walk round it slowly. I've tried twelve times. Nothing yet."],
+      "moves": "wander", "radius": 4
+    },
+    {
+      "name": "youngster_fountain", "at": [201.5, 4, 659.5], "yaw": 300, "look": "youngster", "displayName": "Youngster",
+      "lines": ["If you throw a coin in and it lands in the top bowl, you get a wish. I've lost all my pocket money finding that out."]
+    },
+    { "name": "porumbel_square", "at": [193, 4, 644.5], "yaw": 120, "species": "Porumbel", "script": "Pokemon", "lines": ["The Porumbel coos and pecks at the flags of the rosette."], "moves": "wander", "radius": 3 },
+    { "name": "porumbel_fountain", "at": [190, 4, 660], "yaw": 200, "species": "Porumbel", "script": "Pokemon", "lines": ["The Porumbel puffs itself up and waits for the old man's crust."], "moves": "wander", "radius": 2 },
+    { "name": "pisicut_bench", "at": [206.5, 4, 655.5], "yaw": 250, "species": "Pisicut", "script": "Pokemon", "lines": ["The Pisicut blinks at you slowly from beside the bench. It doesn't get up."] },
     // II-4: Sabina under the arch, and the two who stand staring at the false dawn, shown while the scene plays
     {
       "name": "sabina", "at": [116, 4, 640], "yaw": 90, "look": "sabina", "displayName": "Sabina",
@@ -145,11 +187,44 @@
     { "at": [244, 632.5], "kind": "round", "size": 0.8, "trunk": true },
     { "at": [300, 632.5], "kind": "round", "size": 0.8, "trunk": true },
     { "at": [244, 647.5], "kind": "round", "size": 0.8, "trunk": true },
-    { "at": [300, 647.5], "kind": "round", "size": 0.8, "trunk": true }
+    { "at": [300, 647.5], "kind": "round", "size": 0.8, "trunk": true },
+    // Limes at the square's four corners (plan 46 · CP24)
+    { "at": [167, 623], "kind": "round", "size": 0.75, "trunk": true },
+    { "at": [225, 623], "kind": "round", "size": 0.75, "trunk": true },
+    { "at": [167, 657], "kind": "round", "size": 0.75, "trunk": true },
+    { "at": [225, 657], "kind": "round", "size": 0.75, "trunk": true }
   ],
   "groves": [
     { "name": "the park's trees west of the lake", "polygon": [[150, 694], [220, 694], [220, 776], [150, 776]], "spacing": 9, "fill": 0.5, "pines": 0, "seed": 2401 },
     { "name": "the park's trees east of the lake", "polygon": [[282, 694], [362, 694], [362, 776], [282, 776]], "spacing": 9, "fill": 0.5, "pines": 0, "seed": 2403 },
     { "name": "the woods on Dealul Mitropoliei behind the palace", "polygon": [[48, 506], [392, 506], [392, 540], [48, 540]], "spacing": 7, "fill": 0.6, "pines": 0.3, "seed": 2405 }
+  ],
+  // Monuments (plan 46 · CP24, the capital's looks; style guide, "Open world", "Monuments"): drawn only, each over the
+  // solids that are its collision
+  "monuments": [
+    { "name": "the triumphal arch", "kind": "triumphalArch", "min": [105, 3, 625], "max": [115, 24.5, 655], "faces": "right" },
+    { "name": "the opera", "kind": "opera", "min": [176, 3, 668], "max": [216, 22, 694], "faces": "up" },
+    { "name": "the palace", "kind": "palace", "min": [164, 3, 546], "max": [228, 22, 574] },
+    { "name": "the square's rosette", "kind": "rosette", "min": [189, 3, 633], "max": [203, 5, 647] },
+    { "name": "the square's fountain", "kind": "fountain", "min": [191.5, 3, 649], "max": [200.5, 10, 658] },
+    { "name": "the square's north-west bed", "kind": "flowerBed", "min": [177.4, 3, 621.4], "max": [184.6, 5, 628.6] },
+    { "name": "the square's north-east bed", "kind": "flowerBed", "min": [207.4, 3, 621.4], "max": [214.6, 5, 628.6] },
+    { "name": "the square's south-west bed", "kind": "flowerBed", "min": [177.4, 3, 651.4], "max": [184.6, 5, 658.6] },
+    { "name": "the square's south-east bed", "kind": "flowerBed", "min": [207.4, 3, 651.4], "max": [214.6, 5, 658.6] },
+    { "name": "a lamp at the square's north-west", "kind": "lamp", "min": [170.6, 3, 631.6], "max": [171.4, 7.6, 632.4] },
+    { "name": "a lamp at the square's north-east", "kind": "lamp", "min": [220.6, 3, 631.6], "max": [221.4, 7.6, 632.4], "faces": "up" },
+    { "name": "a lamp at the square's south-west", "kind": "lamp", "min": [170.6, 3, 647.6], "max": [171.4, 7.6, 648.4] },
+    { "name": "a lamp at the square's south-east", "kind": "lamp", "min": [220.6, 3, 647.6], "max": [221.4, 7.6, 648.4], "faces": "up" },
+    { "name": "a lamp by the palace's forecourt, west", "kind": "lamp", "min": [187.6, 3, 607.6], "max": [188.4, 7.6, 608.4], "faces": "right" },
+    { "name": "a lamp by the palace's forecourt, east", "kind": "lamp", "min": [203.6, 3, 607.6], "max": [204.4, 7.6, 608.4], "faces": "left" },
+    { "name": "a lamp by the opera's steps, west", "kind": "lamp", "min": [186.6, 3, 663.6], "max": [187.4, 7.6, 664.4], "faces": "right" },
+    { "name": "a lamp by the opera's steps, east", "kind": "lamp", "min": [204.6, 3, 663.6], "max": [205.4, 7.6, 664.4], "faces": "left" },
+    { "name": "a bench west of the fountain", "kind": "bench", "min": [187, 3, 652.3], "max": [188, 4.8, 654.7], "faces": "right" },
+    { "name": "a bench east of the fountain", "kind": "bench", "min": [204, 3, 652.3], "max": [205, 4.8, 654.7], "faces": "left" },
+    { "name": "the park's bandstand", "kind": "kiosk", "min": [225, 3, 703], "max": [233, 9, 711] },
+    { "name": "a bench by the lake, west", "kind": "bench", "min": [242.7, 3, 705.5], "max": [245.3, 4.8, 706.5] },
+    { "name": "a bench by the lake, east", "kind": "bench", "min": [254.7, 3, 705.5], "max": [257.3, 4.8, 706.5] },
+    { "name": "a lamp by the lake, west", "kind": "lamp", "min": [237.6, 3, 701.6], "max": [238.4, 7.6, 702.4] },
+    { "name": "a lamp by the lake, east", "kind": "lamp", "min": [261.6, 3, 701.6], "max": [262.4, 7.6, 702.4], "faces": "up" }
   ]
 }

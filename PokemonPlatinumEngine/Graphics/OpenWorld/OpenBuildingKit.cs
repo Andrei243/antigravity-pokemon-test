@@ -41,13 +41,16 @@ internal sealed class OpenBuildingKit
     private Texture2D sheet;
     private bool sheetLoaded;
     private OpenMap? map;
-    private (int Solids, int Buildings) madeOf;
+    private (int Solids, int Buildings, int Monuments) madeOf;
 
     /// <summary>The noise sheet (<see cref="OpenGroundArt"/>) the built surfaces' grain is read from: set before <see cref="Use"/>.</summary>
     public Texture2D Grain { get; set; }
 
     public int Buildings { get; private set; }
     public int Blocks { get; private set; }
+
+    /// <summary>How many monuments were built (plan 46 · CP24).</summary>
+    public int Monuments { get; private set; }
 
     /// <summary>The tops of the map's chimneys, in metres: where its smoke rises from (style guide, "Life in the air").</summary>
     public IReadOnlyList<Vector3> Chimneys => chimneys;
@@ -92,7 +95,7 @@ internal sealed class OpenBuildingKit
     public void Use(OpenMap? next, RenderContext context, OpenShaders shaders)
     {
         // Made again when the map is another or has had solids laid on it since (a tool's)
-        var made = (next?.Solids.Count ?? 0, next?.Buildings.Count ?? 0);
+        var made = (next?.Solids.Count ?? 0, next?.Buildings.Count ?? 0, next?.Monuments.Count ?? 0);
         if (ReferenceEquals(next, map) && made == madeOf) return;
         Unload();
         chimneys.Clear();
@@ -105,7 +108,7 @@ internal sealed class OpenBuildingKit
         var roofs = new MeshBatches();
         var pools = new MeshBatches();
         var buildingBoxes = new HashSet<OpenBox>();
-        Buildings = Blocks = 0;
+        Buildings = Blocks = Monuments = 0;
 
         foreach (var b in next.Buildings)
         {
@@ -167,6 +170,8 @@ internal sealed class OpenBuildingKit
         foreach (var box in next.Solids)
         {
             if (buildingBoxes.Contains(box)) continue;
+            // (a solid inside a monument's box is the monument's collision: the monument is drawn in its place)
+            if (HeldByAMonument(next, box)) continue;
             var kit = new KitBuilder(art, 1f);
             float w = (box.Max.X - box.Min.X) / (float)OpenPos.PerMetre, d = (box.Max.Z - box.Min.Z) / (float)OpenPos.PerMetre;
             float h = (box.Max.Y - box.Min.Y) / (float)OpenPos.PerMetre;
@@ -176,6 +181,17 @@ internal sealed class OpenBuildingKit
                 * Matrix4x4.CreateTranslation(box.Min.X / (float)OpenPos.PerMetre, box.Min.Y / (float)OpenPos.PerMetre, box.Min.Z / (float)OpenPos.PerMetre);
             solid.Append(kit.Solid, toWorld);
             Blocks++;
+        }
+
+        // The monuments (plan 46 · CP24): pieces of our own over their boxes, stood on the ground at their middle
+        foreach (var m in next.Monuments)
+        {
+            var kit = new KitBuilder(art, 1f);
+            float mx = (m.Box.Min.X + m.Box.Max.X) / 2f / OpenPos.PerMetre, mz = (m.Box.Min.Z + m.Box.Max.Z) / 2f / OpenPos.PerMetre;
+            float foot = ground.Footing(mx, mz, m.Box.Max.Y / (double)OpenPos.PerMetre, m.Box.Min.Y / (double)OpenPos.PerMetre - 4) is { } f
+                ? (float)f.Y : m.Box.Min.Y / (float)OpenPos.PerMetre;
+            OpenMonumentArt.Build(m, kit, solid, foot);
+            Monuments++;
         }
 
         if (solid.VertexCount == 0 && !HasAny(roofs)) return;
@@ -199,6 +215,12 @@ internal sealed class OpenBuildingKit
             foreach (var (tex, pass, _, builder) in pools.All)
                 if (builder.VertexCount > 0) lights.Add(builder.Upload("openbuilding"), tex, pass, null, fs);
         }
+    }
+
+    private static bool HeldByAMonument(OpenMap map, OpenBox box)
+    {
+        foreach (var m in map.Monuments) if (m.Holds(box)) return true;
+        return false;
     }
 
     private static bool HasAny(MeshBatches batches)
