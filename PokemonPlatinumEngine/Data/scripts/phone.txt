@@ -1561,3 +1561,21 @@ script CarpathiaCostel
   speaker "Costel"
   say "The professor asked me to ring and ask if you're eating properly. He'll deny it. Are you?"
   end
+
+
+# (plan 46 · CP25) The chapters' I-7, two calls: with three badges and two of the first act's beats played, on the next step
+# outdoors Doina rings with a hunch about the tales, and a minute later Ilie with one about the sun; neither mentions the
+# other (CarpathiaCalls). The script sets its own flag, so it rings once
+script CarpathiaHunches
+  setflag FLAG_CARPATHIA_PROFESSORS_CALLED
+  speaker "Professor Lupescu"
+  say "{player}, it's Doina. I won't keep you. I've been reading the old notebooks all night, and I have a feeling about these Stillers."
+  say "They aren't stealing pictures off a wall for the paint. Someone wants the tales gone, so that nobody can tell them back. Be careful."
+  wait 1.5
+  sound "phone_ring"
+  text "The phone rings again."
+  speaker "Professor Sorescu"
+  say "Sorescu. Listen. Every clock the Stillers buy, they take the hands off. Every one. I've been counting."
+  say "A clock without hands can't say it's evening. I don't like where that leads. That's all. Goodbye."
+  end
+
