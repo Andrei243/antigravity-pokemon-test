@@ -758,6 +758,60 @@
         "additionalProperties": false
       }
     },
+    "monuments": {
+      "type": "array",
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "TriumphalArch",
+              "Opera",
+              "Palace",
+              "Fountain",
+              "Lamp",
+              "Bench",
+              "FlowerBed",
+              "Rosette",
+              "Kiosk"
+            ]
+          },
+          "min": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "max": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "faces": {
+            "enum": [
+              "Down",
+              "Up",
+              "Left",
+              "Right"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "min",
+          "max"
+        ],
+        "additionalProperties": false
+      }
+    },
     "evolutionSites": {
       "type": "array",
       "items": {

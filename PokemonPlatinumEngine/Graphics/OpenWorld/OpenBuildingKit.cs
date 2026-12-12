@@ -35,19 +35,22 @@ internal sealed class OpenBuildingKit
     /// <summary>The town a block of stone's art is painted in, and the stone it is.</summary>
     private static Tone BlockStone => BuildingArt.StepStone;
 
-    private sealed record Part(Mesh Mesh, Material Main, Material Depth);
+    private sealed record Part(Mesh Mesh, Material Main, Material Depth, bool Culled = false);
     private readonly List<Part> parts = new();
     private SceneMeshes? lights;
     private Texture2D sheet;
     private bool sheetLoaded;
     private OpenMap? map;
-    private (int Solids, int Buildings) madeOf;
+    private (int Solids, int Buildings, int Monuments) madeOf;
 
     /// <summary>The noise sheet (<see cref="OpenGroundArt"/>) the built surfaces' grain is read from: set before <see cref="Use"/>.</summary>
     public Texture2D Grain { get; set; }
 
     public int Buildings { get; private set; }
     public int Blocks { get; private set; }
+
+    /// <summary>How many monuments were built (plan 46 · CP24).</summary>
+    public int Monuments { get; private set; }
 
     /// <summary>The tops of the map's chimneys, in metres: where its smoke rises from (style guide, "Life in the air").</summary>
     public IReadOnlyList<Vector3> Chimneys => chimneys;
@@ -92,7 +95,7 @@ internal sealed class OpenBuildingKit
     public void Use(OpenMap? next, RenderContext context, OpenShaders shaders)
     {
         // Made again when the map is another or has had solids laid on it since (a tool's)
-        var made = (next?.Solids.Count ?? 0, next?.Buildings.Count ?? 0);
+        var made = (next?.Solids.Count ?? 0, next?.Buildings.Count ?? 0, next?.Monuments.Count ?? 0);
         if (ReferenceEquals(next, map) && made == madeOf) return;
         Unload();
         chimneys.Clear();
@@ -105,7 +108,7 @@ internal sealed class OpenBuildingKit
         var roofs = new MeshBatches();
         var pools = new MeshBatches();
         var buildingBoxes = new HashSet<OpenBox>();
-        Buildings = Blocks = 0;
+        Buildings = Blocks = Monuments = 0;
 
         foreach (var b in next.Buildings)
         {
@@ -167,6 +170,8 @@ internal sealed class OpenBuildingKit
         foreach (var box in next.Solids)
         {
             if (buildingBoxes.Contains(box)) continue;
+            // (a solid inside a monument's box is the monument's collision: the monument is drawn in its place)
+            if (HeldByAMonument(next, box)) continue;
             var kit = new KitBuilder(art, 1f);
             float w = (box.Max.X - box.Min.X) / (float)OpenPos.PerMetre, d = (box.Max.Z - box.Min.Z) / (float)OpenPos.PerMetre;
             float h = (box.Max.Y - box.Min.Y) / (float)OpenPos.PerMetre;
@@ -178,12 +183,28 @@ internal sealed class OpenBuildingKit
             Blocks++;
         }
 
-        if (solid.VertexCount == 0 && !HasAny(roofs)) return;
+        // The monuments (plan 46 · CP24): pieces of our own over their boxes, stood on the ground at their middle (asked no
+        // higher than a metre and a half over the box's bottom, or the top of its own solid is the ground found)
+        // (into a mesh of their own, drawn with its back faces culled: round shafts and drums seen edge on show their far
+        // side's slivers through the near side's silhouette otherwise, as dark dashes)
+        var monuments = new MeshBuilder();
+        foreach (var m in next.Monuments)
+        {
+            var kit = new KitBuilder(art, 1f);
+            float mx = (m.Box.Min.X + m.Box.Max.X) / 2f / OpenPos.PerMetre, mz = (m.Box.Min.Z + m.Box.Max.Z) / 2f / OpenPos.PerMetre;
+            float foot = ground.Footing(mx, mz, m.Box.Min.Y / (double)OpenPos.PerMetre + 1.5, m.Box.Min.Y / (double)OpenPos.PerMetre - 4) is { } f
+                ? (float)f.Y : m.Box.Min.Y / (float)OpenPos.PerMetre;
+            OpenMonumentArt.Build(m, kit, monuments, foot);
+            Monuments++;
+        }
+
+        if (solid.VertexCount == 0 && monuments.VertexCount == 0 && !HasAny(roofs)) return;
         var fs = context.Shaders;
         Triangles = 0;
-        if (solid.VertexCount > 0)
+        if (solid.VertexCount > 0 || monuments.VertexCount > 0)
         {
             solid.ScaleUVs(1f / ArtSheet.Width, 1f / art.Height);
+            monuments.ScaleUVs(1f / ArtSheet.Width, 1f / art.Height);
             var canvas = art.ToCanvas();
             sheet = canvas.ToTexture(1, "openbuilding");
             Raylib.SetTextureWrap(sheet, TextureWrap.Clamp);
@@ -191,6 +212,7 @@ internal sealed class OpenBuildingKit
             Raylib.SetTextureFilter(sheet, TextureFilter.Bilinear);
             sheetLoaded = true;
             Add(solid, sheet, shaders, fs);
+            Add(monuments, sheet, shaders, fs, culled: true);
         }
         foreach (var (tex, _, _, builder) in roofs.All) Add(builder, tex, shaders, fs);
         if (HasAny(pools))
@@ -201,20 +223,26 @@ internal sealed class OpenBuildingKit
         }
     }
 
+    private static bool HeldByAMonument(OpenMap map, OpenBox box)
+    {
+        foreach (var m in map.Monuments) if (m.Holds(box)) return true;
+        return false;
+    }
+
     private static bool HasAny(MeshBatches batches)
     {
         foreach (var (_, _, _, b) in batches.All) if (b.VertexCount > 0) return true;
         return false;
     }
 
-    private void Add(MeshBuilder builder, Texture2D texture, OpenShaders shaders, FieldShaders fs)
+    private void Add(MeshBuilder builder, Texture2D texture, OpenShaders shaders, FieldShaders fs, bool culled = false)
     {
         if (builder.VertexCount == 0) return;
         var mesh = builder.Upload("openbuilding");
         var main = RenderContext.MaterialFor(shaders.Scenery, texture);
         // (the noise sheet its grain is read from, as the program's second texture)
         Raylib.SetMaterialTexture(ref main, MaterialMapIndex.Metalness, Grain);
-        parts.Add(new Part(mesh, main, RenderContext.MaterialFor(fs.Depth, texture)));
+        parts.Add(new Part(mesh, main, RenderContext.MaterialFor(fs.Depth, texture), culled));
         Triangles += mesh.TriangleCount;
     }
 
@@ -257,10 +285,17 @@ internal sealed class OpenBuildingKit
         Rlgl.DisableBackfaceCulling();
         foreach (var part in parts)
         {
+            if (part.Culled) continue;
             Raylib.DrawMesh(part.Mesh, part.Main, Matrix4x4.Identity);
             FrameProfiler.Count(part.Mesh.TriangleCount);
         }
         Rlgl.EnableBackfaceCulling();
+        foreach (var part in parts)
+        {
+            if (!part.Culled) continue;
+            Raylib.DrawMesh(part.Mesh, part.Main, Matrix4x4.Identity);
+            FrameProfiler.Count(part.Mesh.TriangleCount);
+        }
     }
 
     /// <summary>The light the buildings' lamps and windows throw on the ground after dark, added on top.</summary>
