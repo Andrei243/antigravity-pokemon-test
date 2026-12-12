@@ -484,6 +484,34 @@ public class StoryTests
     }
 
     [Fact]
+    public void AWalkSentOverIceKeepsEveryStepItWasGiven()
+    {
+        // docs/bug-hunt-2026-12-05.md, 2.11: each tile of a slide was taken for a step of the walk, so a step onto two
+        // tiles of ice slid off them and the two steps after it were gone
+        var map = new Map(10, 10);
+        map.SetGroundTile(6, 5, TileType.Ice);
+        map.SetGroundTile(7, 5, TileType.Ice);
+        Assert.Equal(TileBehavior.Ice, map.BehaviourAt(6, 5));
+        var player = new Player(5, 5);
+        var walk = new PlayerWalk(new[] { Direction.Right, Direction.Down, Direction.Down }, fast: false);
+        for (int frame = 0; frame < 900 && !walk.IsDone; frame++) walk.Update(1f / 60f, player, map);
+
+        Assert.True(walk.IsDone);
+        Assert.False(walk.Blocked);
+        Assert.Equal((8, 7, Direction.Down), (player.GridX, player.GridY, player.Facing));
+
+        // A slide stopped by a wall while still on the ice ends its step there too, and the walk goes on from the ice
+        map.SetSolid(8, 5, true);
+        player = new Player(5, 5);
+        walk = new PlayerWalk(new[] { Direction.Right, Direction.Down }, fast: false);
+        for (int frame = 0; frame < 900 && !walk.IsDone; frame++) walk.Update(1f / 60f, player, map);
+
+        Assert.True(walk.IsDone);
+        Assert.False(walk.Blocked);
+        Assert.Equal((7, 6, Direction.Down), (player.GridX, player.GridY, player.Facing));
+    }
+
+    [Fact]
     public void SomeoneWalkedOnTheSpotStaysOnTheirTileAndOneSteppedBackKeepsTheirFacing()
     {
         // Two steps on the spot to the left (plan 11 · C11, the original's WalkOnSpot): turned, the legs walking, the

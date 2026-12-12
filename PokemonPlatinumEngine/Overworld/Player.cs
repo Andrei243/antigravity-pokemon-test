@@ -295,6 +295,20 @@ public class Player
     public (int X, int Y) Offset => IsMoving ? (0, 0) : (offX, offY);
 
     /// <summary>
+    /// The tiles the body overlaps, as a box (plan 30 · FM7): the counted tile alone on the grid, and with it the tile or
+    /// tiles a body moving freely leans into, whose radius reaches past the counted tile's edge until the next is
+    /// counted. A body that only touches an edge overlaps nothing beyond it.
+    /// </summary>
+    public (int X0, int Y0, int X1, int Y1) BodyTiles
+    {
+        get
+        {
+            int x = SubX, y = SubY, r = FreeMovement.Radius - 1;
+            return (FreeMovement.TileOf(x - r), FreeMovement.TileOf(y - r), FreeMovement.TileOf(x + r), FreeMovement.TileOf(y + r));
+        }
+    }
+
+    /// <summary>
     /// Puts the body's centre off its tile's centre by an offset in 256ths (a save made in a free region, a test): the
     /// tile stays the counted one. An offset that would count another tile is cut to the most this one keeps.
     /// </summary>

@@ -2370,7 +2370,8 @@ public partial class GameEngine
         runWasDown = runDown;
 
         // People move about of their own accord, kept out of the player's way
-        if (!PeopleStayPut) flow.Wandering.Update(dt, flow.Map, (flow.Player.GridX, flow.Player.GridY), flow.Player.Heading, peopleRandom ??= Dice.New());
+        if (!PeopleStayPut) flow.Wandering.Update(dt, flow.Map, (flow.Player.GridX, flow.Player.GridY), flow.Player.Heading, peopleRandom ??= Dice.New(),
+            body: flow.Player.BodyTiles);
 
         // Overworld Player Movement
         flow.Player.Moves = FieldMovement.MovesOf(flow.Party) | FieldHelp.Moves(GrantedMoves);

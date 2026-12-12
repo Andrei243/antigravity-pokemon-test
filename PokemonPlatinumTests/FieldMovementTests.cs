@@ -429,6 +429,18 @@ public class FieldMovementTests
         AssertMoves(StepKind.Climb, 2, 7, down);
         Assert.Equal(0f, down.Height);
 
+        // Never onto someone in the water at its end, up or down, as a whirlpool and a rock face aren't
+        // (docs/bug-hunt-2026-12-05.md, 2.11: the climb ended inside a swimmer at the head of the fall)
+        var swimmer = new NPC { Name = "Swimmer", GridX = 2, GridY = 3, Level = 3f };
+        map.NPCs.Add(swimmer);
+        AssertBlocked(Obstacle.Waterfall, Step(map, 2, 7, North, TravelMode.Surfing, FieldMoves.Waterfall, climbing: true));
+        map.NPCs.Remove(swimmer);
+        var below = new NPC { Name = "Swimmer", GridX = 2, GridY = 7 };
+        map.NPCs.Add(below);
+        AssertBlocked(Obstacle.Waterfall, Step(map, 2, 3, South, TravelMode.Surfing, FieldMoves.Waterfall, height: 3f));
+        map.NPCs.Remove(below);
+        AssertMoves(StepKind.Climb, 2, 7, Step(map, 2, 3, South, TravelMode.Surfing, FieldMoves.Waterfall, height: 3f));
+
         // Never sideways
         map.SetGroundTile(1, 5, TileType.Water);
         AssertBlocked(Obstacle.Waterfall, Step(map, 1, 5, East, TravelMode.Surfing, FieldMoves.Waterfall, climbing: true));

@@ -1404,6 +1404,25 @@ public class MenuScreenTests
     }
 
     [Fact]
+    public void AnEggThatKnowsAMoveTheFieldNeedsIsNoOtherKnower()
+    {
+        // docs/bug-hunt-2026-12-05.md, 2.11: an Egg counted among the others that know Surf, so the last Pokémon that
+        // could use it went. The original's BoxPokemon_HasMove answers FALSE for an Egg whatever its moves
+        var pc = new PcBoxes();
+        var swimmer = Mon("Bibarel", 20);
+        swimmer.Moves.Clear();
+        swimmer.Moves.Add(MoveDatabase.Create("Surf"));
+        var egg = Mon("Buizel", 1);
+        egg.Moves.Clear();
+        egg.Moves.Add(MoveDatabase.Create("Surf"));
+        egg.IsEgg = true;
+        pc.Store(egg);
+        var party = PartyOf(Mon("Turtwig", 5), swimmer);
+        Assert.Equal(ReleaseOutcome.CameBack, pc.Release(swimmer, party));
+        Assert.Contains(swimmer, party.Members);
+    }
+
+    [Fact]
     public void TheBoxesAreSavedPlaceByPlace()
     {
         var pc = new PcBoxes { CurrentBox = 3, UnlockedWallpapers = 5 };

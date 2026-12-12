@@ -230,6 +230,12 @@ public static class Mml
         return (track, source == null ? null : new Doubling(source, shift, beats));
     }
 
+    /// <summary>The most times one <c>[ … ]n</c> may repeat.</summary>
+    public const int MostRepeats = 256;
+
+    /// <summary>The most characters a track's repeats may write out.</summary>
+    public const int MostWrittenOut = 2_000_000;
+
     /// <summary>Writes out <c>[ … ]n</c> repeats, innermost first.</summary>
     private static string Expand(string body, string id, string track)
     {
@@ -245,8 +251,15 @@ public static class Mml
             if (open < 0) throw new FormatException($"{id}/{track}: ']' without '['");
             int i = close + 1;
             while (i < body.Length && char.IsDigit(body[i])) i++;
-            int count = i > close + 1 ? int.Parse(body[(close + 1)..i]) : 2;
+            int count = 2;
+            // A count has a top, and so has what the repeats write out: with none, a song of repeats in repeats (a pack's
+            // too) wrote out more than memory holds, and an OutOfMemoryException is the one fault the music library lets
+            // through (docs/bug-hunt-2026-12-05.md, 4.6). The game's own songs repeat 64 times at most
+            if (i > close + 1 && (!int.TryParse(body[(close + 1)..i], out count) || count > MostRepeats))
+                throw new FormatException($"{id}/{track}: a repeat of {body[(close + 1)..i]} times (at most {MostRepeats})");
             string inner = body[(open + 1)..close];
+            if ((long)(inner.Length + 2) * count + body.Length > MostWrittenOut)
+                throw new FormatException($"{id}/{track}: its repeats write out more than {MostWrittenOut} characters");
             var sb = new StringBuilder();
             for (int k = 0; k < count; k++) sb.Append(' ').Append(inner).Append(' ');
             body = body[..open] + sb + body[i..];

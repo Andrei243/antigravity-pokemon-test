@@ -215,8 +215,24 @@ public class FieldMoveTests
         map.AddObstacle(PropType.StrengthBoulder, 2, 1);
         Assert.False(FieldMovement.CanPush(map, boulder, Direction.Left));
         Assert.True(FieldMovement.CanPush(map, boulder, Direction.Down));
+        // Nor onto whoever travels with the player: they make way for the player, never for a boulder
+        // (docs/bug-hunt-2026-12-05.md, 2.11: the step's rule passes the follower over, and the push took it)
+        var partner = new NPC { Name = "Partner", GridX = 3, GridY = 2 };
+        map.NPCs.Add(partner);
+        map.Follower = partner;
+        Assert.False(FieldMovement.CanPush(map, boulder, Direction.Down));
+        map.Follower = null;
+        map.NPCs.Remove(partner);
+        Assert.True(FieldMovement.CanPush(map, boulder, Direction.Down));
 
-        // Coming back to the place puts it where it stood
+        // Coming back to the place puts it where it stood, but not onto the player: the step into another area that
+        // sends the boulders home can end on a boulder's own tile, a step past the border (docs/bug-hunt-2026-12-05.md,
+        // 2.11), and the boulder stays where it was pushed until the next time
+        map.ResetObstacles((3, 2));
+        Assert.Equal((3, 1), (boulder.GridX, boulder.GridY));
+        map.ResetObstacles((3, 3));
+        Assert.Equal((3, 2), (boulder.GridX, boulder.GridY));
+        boulder.GridY = 1;
         map.ResetObstacles();
         Assert.Equal((3, 2), (boulder.GridX, boulder.GridY));
         Assert.Equal(16f / 30f, FieldMovement.BoulderPushSeconds);

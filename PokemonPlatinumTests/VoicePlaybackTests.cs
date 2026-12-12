@@ -405,6 +405,24 @@ public sealed class VoicePlaybackTests : IDisposable
     }
 
     [Fact]
+    public void ALineCutWhileTheOneBeforeStillFadesLetsBothFade()
+    {
+        // docs/bug-hunt-2026-12-05.md, 4.6: a second cut within the first's 30 ms took the first line's fade away at once
+        var mixer = new AudioMixer(Synthesizer.DsRate);
+        mixer.PlayVoice(Tone(200, 0.3f, 2f));
+        Render(mixer, 1000);
+        mixer.PlayVoice(new SoundSample("silence", new float[Synthesizer.DsRate]));
+        var first = Render(mixer, 200);
+        mixer.PlayVoice(new SoundSample("silence again", new float[Synthesizer.DsRate]));
+        var after = first.Concat(Render(mixer, 2048)).ToArray();
+        float largestStep = 0f;
+        for (int i = 2; i < after.Length; i += 2) largestStep = MathF.Max(largestStep, MathF.Abs(after[i] - after[i - 2]));
+        Assert.True(largestStep < 0.02f, $"a step of {largestStep}");
+        int fade = (int)(AudioMixer.VoiceCutTime * Synthesizer.DsRate) + 64;
+        Assert.True(after.Skip(fade * 2).All(x => MathF.Abs(x) < 0.002f));
+    }
+
+    [Fact]
     public void AMixerWithNoVoiceRendersWhatItAlwaysDid()
     {
         var with = new AudioMixer(Synthesizer.DsRate);

@@ -75,6 +75,9 @@ public sealed class Compressor
         {
             float l = stereo[i * 2], r = stereo[i * 2 + 1];
             float x = MathF.Max(l * l, r * r);
+            // A sample that is no number is not heard: one NaN or infinity taken into the level stayed in it for good,
+            // and every block after it came out NaN (docs/bug-hunt-2026-12-05.md, 4.6)
+            if (!float.IsFinite(x)) x = 0f;
             p += (x > p ? attack : release) * (x - p);
         }
         power = p;

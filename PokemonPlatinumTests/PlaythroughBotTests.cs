@@ -351,6 +351,30 @@ public class PlaythroughBotTests
         });
     }
 
+    [Fact]
+    public void TheBotBacksOutOfAStartMenuLeftOpenInAnOpenMap()
+    {
+        // The start menu opens in an open map since its Paldea session, and the field fuzzer opens it there; settling the
+        // field between two of the fuzzer's places, the bot stood before it pressing nothing, a softlock of a minute
+        PokemonPlatinumTests.Headless.Play(engine =>
+        {
+            var map = OpenLabGame.Lay(engine);
+            var game = engine.Drive;
+            game.PlaceOpen(map, "house_step");
+            for (int f = 0; f < 3; f++) { InputManager.Feed(ActionFrame.None); engine.Update(1f / 60f); }
+            InputManager.Feed(ActionFrame.Press(GameAction.Menu));
+            engine.Update(1f / 60f);
+            InputManager.Feed(null);
+            Assert.True(game.StartMenu.IsActive);
+
+            var bot = new Autoplayer(engine);
+            Assert.True(bot.Settle(5));
+            bot.Release();
+            Assert.False(game.StartMenu.IsActive);
+            Assert.True(engine.InOpenField);
+        });
+    }
+
     private static (int X, int Y) OpenTileNearTheMiddle(Map map)
     {
         int cx = map.Width / 2, cy = map.Height / 2;

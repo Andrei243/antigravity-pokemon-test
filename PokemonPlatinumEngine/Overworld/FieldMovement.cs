@@ -327,6 +327,9 @@ public static class FieldMovement
             if (dir == Direction.Up && !walker.Climbing) return No(Obstacle.Waterfall);
             var (tx, ty) = PastRun(map, nx, ny, dx, dy, b => b is TileBehavior.Waterfall or TileBehavior.WaterfallLip);
             if (!map.InBounds(tx, ty) || map.IsSolid(tx, ty) || !map.IsDeepWater(tx, ty)) return No(Obstacle.Waterfall);
+            // ...nor onto someone in the water at its end, as a whirlpool's run and a rock face's aren't
+            // (docs/bug-hunt-2026-12-05.md, 2.11)
+            if (map.NpcIn(tx, ty, map.HeightAt(tx, ty)) is { } standing && standing != map.Follower) return No(Obstacle.Waterfall);
             return new FieldStep(StepKind.Climb, tx, ty, map.HeightAt(tx, ty), Pace.Fast, TravelMode.Surfing, Obstacle.None);
         }
 
@@ -688,8 +691,11 @@ public static class FieldMovement
         if (map.BoulderPits.ContainsKey((boulder.GridX + dx, boulder.GridY + dy)))
             return map.NPCs.At(boulder.GridX + dx, boulder.GridY + dy, boulder, static (n, pushed) => n != pushed) == null;
         var step = Step(map, boulder.GridX, boulder.GridY, dir, new Walker(TravelMode.OnFoot, map.HeightAt(boulder.GridX, boulder.GridY)));
+        // The step's rule lets the player walk into whoever travels with them, who makes way; a boulder they can't
+        // make way for (docs/bug-hunt-2026-12-05.md, 2.11)
         return step.Kind == StepKind.Walk && step.X == boulder.GridX + dx && step.Y == boulder.GridY + dy
-            && map.GetWarpAt(step.X, step.Y) == null;
+            && map.GetWarpAt(step.X, step.Y) == null
+            && (map.Follower is not { } follower || (follower.GridX, follower.GridY) != (step.X, step.Y));
     }
 
     /// <summary>

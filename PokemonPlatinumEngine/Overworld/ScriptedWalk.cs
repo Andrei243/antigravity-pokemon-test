@@ -235,18 +235,22 @@ public sealed class PlayerWalk
                     begun = true;
                 }
                 player.Advance(dt, map, null, fast, null, null, arrived);
-                if (!player.IsMoving) Next();
+                if (!player.IsMoving && !player.IsSliding) Next();
                 return;
         }
 
-        bool wasMoving = player.IsMoving;
+        bool wasGoing = player.IsMoving || player.IsSliding;
         player.Advance(dt, map, step.Way, fast, null, null, arrived);
+        bool going = player.IsMoving || player.IsSliding;
 
-        if (wasMoving && !player.IsMoving)
+        // A step that ends on ice or a moving floor is over once the floor lets go, at the slide's last tile or against
+        // whatever stopped it: each tile of the slide took a step of the walk, and the steps after it were lost
+        // (docs/bug-hunt-2026-12-05.md, 2.11)
+        if (wasGoing && !going)
         {
             Next();
         }
-        else if (!wasMoving && !player.IsMoving && player.Facing == step.Way)
+        else if (!wasGoing && !going && player.Facing == step.Way)
         {
             stuck += dt;
             if (stuck < GiveUpAfter) return;

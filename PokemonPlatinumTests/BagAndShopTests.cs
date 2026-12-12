@@ -205,11 +205,15 @@ public class BagAndShopTests
         OpenItem(bag, inventory, party, notes, Item("Oran Berry"));
         Choose(bag, BagAction.Give, inventory, party, notes);
 
-        bag.UseOnTarget(inventory, party, notes.Add, new EvolutionContext { Party = party, Bag = inventory });
+        var heard = AudioManager.Listen();
+        try { bag.UseOnTarget(inventory, party, notes.Add, new EvolutionContext { Party = party, Bag = inventory }); }
+        finally { AudioManager.StopListening(); }
 
         Assert.Null(egg.HeldItem);
         Assert.Equal(1, inventory.GetQuantity(Item("Oran Berry")));
         Assert.Equal("An Egg can't be chosen.", notes[^1]);
+        // Turned down as the bag turns everything down, with the error's sound (the review of the fix found it silent)
+        Assert.Equal(new[] { "error" }, heard);
     }
 
     [Fact]
