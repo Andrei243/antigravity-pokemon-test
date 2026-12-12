@@ -6,7 +6,7 @@
 
 script MumaPaduriiTale
   faceto lemnaru_gate player
-  speaker "Toma"
+  speaker lemnaru "Toma"
   scene "Muma Padurii's tale"
   say "Nobody in the village carved this gate. I've looked at every joint. It's older than the church, and it isn't rotting."
   say "My grandmother said it's the forest mother's door. Muma Pădurii. She's as old as the first tree and twice as patient."

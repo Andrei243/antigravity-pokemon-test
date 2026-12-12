@@ -1120,6 +1120,9 @@ public class SceneSkipTests
         // (CP22) Zamfira at the salt lake and the Uriași's tale at the giant's bone, played both ways by
         // CarpathiaTests.TheCavesScenesPlayedAndSkippedLeaveTheSame
         "salina_ocnei.Zamfira at the salt lake", "pestera_ghetarului.The Uriasi tale",
+        // (CP23) Teodor at the painted wall and Muma Pădurii's tale at the carved gate, played both ways by
+        // CarpathiaTests.TheNorthsScenesPlayedAndSkippedLeaveTheSame
+        "zugrava.Teodor's blank wall", "codrul_batran.Muma Padurii's tale",
         // Plan 34 · PD4: the Path of Legends' scenes of the open map, played both ways by
         // PaldeaLegendsTests.ThePathsScenesPlayedAndSkippedLeaveTheSame
         "poco_path.Arven at the lighthouse", "stony_cliff.The Stony Cliff Titan", "stony_cliff.The Titan's Herba Mystica",

@@ -19,7 +19,7 @@ label Won
 
 script Leader
   face lemnaru player
-  speaker "Toma"
+  speaker lemnaru "Toma"
   if badge grass goto Won
   scene "Toma"
   say "Mind the floor, I laid it myself. I'm Toma Lemnaru. I carve gates, mostly. Doors, spoons, the odd church."

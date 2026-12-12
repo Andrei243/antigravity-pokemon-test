@@ -1,6 +1,6 @@
 # Zugrava, the painted monastery (plan 46 · CP23). The chapters' I-5, the blank wall: at two badges, in the courtyard,
 # one scene of the church's painted wall has gone blank overnight and Executive Teodor Uitescu is lifting a second
-# into a glass-fronted cabinet, so that nobody can tell the tales against the endless day. A battle; he leaves with
+# into a glass-fronted cabinet for the Stillers (the chapters' Team Zenith), so that nobody can tell the tales against the endless day. A battle; he leaves with
 # the cabinet, but the second scene, half lifted, settles back on the wall: what held it (thin roots out of the wall's
 # foot, the chapters' Mumapadura, never named here) is owed as an effect, with the wall's look by flag
 # (FLAG_CARPATHIA_WALL_LIFTED) and the monastery's Fresco item (plan 46, "CP23 as built").
@@ -20,7 +20,7 @@ label Lifting
   speaker "Teodor"
   say "Careful, please. Don't jostle me. This is the delicate part: a whole scene, five hundred years old, and it comes off like the skin of warm milk."
   faceto teodor player
-  say "Teodor Uitescu, of Team Zenith. I collect stories. Well. We collect them, so that nobody else has to carry them around."
+  say "Teodor Uitescu, of the Stillers. I collect stories. Well. We collect them, so that nobody else has to carry them around."
   say "A tale is a dangerous thing. Tell it in a battle and the sun goes down, or the rain comes, or a dead hero gets up. The endless day can't have that."
   say "One scene is already in the cabinet. This is the second. Would you mind terribly stepping back?"
   speaker "Brother Ilarion"

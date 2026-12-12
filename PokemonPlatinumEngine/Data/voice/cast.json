@@ -621,6 +621,10 @@
         "accent": "en-us"
       }
     },
+    "brother_ilarion": {
+      "note": "first spoken at zugrava.txt(26)",
+      "provisional": true
+    },
     "bruno": {
       "note": "first spoken at pokemon_league_bruno_room.txt(9)",
       "brief": {
@@ -6072,6 +6076,10 @@
       "note": "first spoken at wild_area_motostoke_riverbank.txt(9)",
       "provisional": true
     },
+    "lemnaru": {
+      "note": "first spoken at Sindrilesti_Gym.txt(22): Toma Lemnaru, the Grass leader (a Toma of Brumari's gym is another man)",
+      "provisional": true
+    },
     "leon": {
       "note": "first spoken at galar_route_2.txt(63)",
       "provisional": true
@@ -11109,6 +11117,10 @@
       "note": "first spoken at LumioseCity_SycamoreLab.txt(61)",
       "provisional": true
     },
+    "sister_paraschiva": {
+      "note": "first spoken at zugrava.txt(39)",
+      "provisional": true
+    },
     "skitty": {
       "note": "first spoken at fallarbor_town_mart.txt(5)",
       "provisional": true
@@ -11319,6 +11331,10 @@
         "pitch": 0.94,
         "accent": "en-us"
       }
+    },
+    "teodor": {
+      "note": "first spoken at zugrava.txt(20)",
+      "provisional": true
     },
     "thalia": {
       "note": "first spoken at abandoned_ship_rooms_1f.txt(12)",
@@ -11965,6 +11981,7 @@
     "Brawly": "brawly",
     "Breeder": "breeder",
     "Brock": "brock",
+    "Brother Ilarion": "brother_ilarion",
     "Bruno": "bruno",
     "Brutus": "brutus",
     "Buck": "buck",
@@ -12491,6 +12508,7 @@
     "Sightseer": "sightseer",
     "Sign": "sign",
     "Sina": "sina",
+    "Sister Paraschiva": "sister_paraschiva",
     "Skitty": "skitty",
     "Skull Grunt": "skull_grunt",
     "Skyla": "skyla",
@@ -12524,6 +12542,7 @@
     "Team Star Grunt": "team_star_grunt",
     "Team Yell Grunt": "team_yell_grunt",
     "Temple Guard": "temple_guard",
+    "Teodor": "teodor",
     "Thalia": "thalia",
     "Thorton": "thorton",
     "Tierno": "tierno",
