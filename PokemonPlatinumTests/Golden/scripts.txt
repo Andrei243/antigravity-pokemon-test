@@ -11849,6 +11849,47 @@ way -
   + FLAG_HIDE_VISTA_LIGHTHOUSE_VOLKNER
   + FLAG_VOLKNER_RETURNED_TO_GYM
   + seen VistaLighthouse.Volkner at the lighthouse
+=== Voioasa_Gym.GymGuide
+from Gym Guide at 5,13 of Voioasa_Gym
+way -
+  Gym Guide> Lavinia's Sound types hit straight through a Substitute and wake whatever's asleep. Steel and Rock don't ring as much, they say.
+=== Voioasa_Gym.Leader
+from Lavinia at 7,3 of Voioasa_Gym
+way 0
+  Lavinia> You walked onto my stage in the middle of the second act. Nobody does that. I rather like it.
+  Lavinia> I'm Lavinia Cântărescu. I sing here, and I battle here, and I don't really see the difference.
+  Lavinia> A battle is a duet. One of us keeps time and the other loses it. Shall we find out which?
+  Lavinia> Bravo. Truly. You never once came in late.
+  > Lucas received the Sound Badge from Lavinia!
+  Lavinia> Everyone, that's all for tonight. Go home. Leave the lights on the stage.
+  > The chorus files out into the wings. The hall goes quiet, and Lavinia stands alone in the middle of the empty stage.
+  Lavinia> Doina brought me this one years ago. She'd written it down from an old shepherd in the mountains. I've sung it ever since.
+  Lavinia> Three shepherds drove their flocks over the mountain, and two of them meant to kill the third when the sun went down.
+  Lavinia> His little ewe lamb, Miorița, heard them and told him. And he didn't run. He asked to be buried by the fold, with his flutes.
+  Lavinia> So the wind plays them, and his sheep gather round, and the stars come to the wedding he never had.
+  Lavinia> Sing it in a battle and when one of yours falls, the others take up what it had left. Nobody goes down for nothing.
+  > Lucas learned the tale of the Miorița!
+  > It was written into the Book of Tales.
+  Lavinia> Your friend Barry came to the opera last spring and sat in the front row every night for a week. Tell them I noticed.
+  * scene Voioasa_Gym.Lavinia
+  * battle carpathia_cantarescu_b0 Won
+  * fanfare FanfareBadge
+  * defeat carpathia_gym_trainer_aurelia
+  * defeat carpathia_gym_trainer_matei
+  * endscene
+  * scene Voioasa_Gym.The Mioritas tale
+  * fanfare FanfareKeyItem
+  * endscene
+  + FLAG_TALE_MIORITA
+  + beaten carpathia_cantarescu_b0
+  + beaten carpathia_gym_trainer_aurelia
+  + beaten carpathia_gym_trainer_matei
+  = badges Carpathia 0 -> 10000000
+  + seen Voioasa_Gym.Lavinia
+  + seen Voioasa_Gym.The Mioritas tale
+way 1, from answer 1
+  * battle carpathia_cantarescu_b0 Lost
+  * scene over, unseen
 === Wedgehurst_ResearchLab.Researcher
 from Researcher at 7,4 of Wedgehurst_ResearchLab
 way -

@@ -85,7 +85,6 @@ public partial class CarpathiaTests
         foreach (var (file, script, set) in new (string, string, Action<StoryState>)[]
         {
             ("voioasa", "SecondSun", s => { foreach (string b in new[] { "Water", "Flying", "Rock", "Ice", "Grass", "Ghost" }) s.GiveBadge(RegionDatabase.Carpathia, b); }),
-            ("Voioasa_Gym", "Leader", _ => { }),
         })
         {
             var ends = new List<string>();

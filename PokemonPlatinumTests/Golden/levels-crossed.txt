@@ -1718,8 +1718,17 @@ levels 2 → 262, 68 → 286, 70 → 296
 caps 267 269 272 274 276 278 280 282 286 (own 15 22 29 35 41 47 52 57 68)
 carpathia_aroma_lady_elena 270 (23) [Soarel → Floarsol, Floricolt → Coltarina]
 carpathia_bird_keeper_ioana 266 (13) [Porumbel → Porumbor, Pupazel → Pupazoi]
+carpathia_bird_keeper_radu 265 (11) [Chirpet → Fiddlecrick, Ciocbit → Ciocanor]
 carpathia_breeder_maria 271 (26) [Nametel → Nameton, Dochita → Babadochia]
 carpathia_bug_catcher_luca 269 (21) [Albinut → Stupara, Melcut → Melcobor, Radascuta → Radaskon]
+carpathia_cantarescu_b0 267 (15) [Cobzel → Cobzar, Tambalet → Tambalon]
+carpathia_cantarescu_b1 269 (22) [Cobzel → Cobzar, Tambalet → Tambalon]
+carpathia_cantarescu_b2 272 (29) [Clopotel → Clopotitan, Cobzel → Cobzar, Tambalet → Tambalon]
+carpathia_cantarescu_b3 274 (35) [Clopotel → Clopotitan, Tobel → Tobosar, Tambalet → Tambalon]
+carpathia_cantarescu_b4 276 (41)
+carpathia_cantarescu_b5 278 (47)
+carpathia_cantarescu_b6 280 (52)
+carpathia_cantarescu_b7 282 (57)
 carpathia_chipescu_b0 267 (15) [Filuta → Carturel, Babut → Babelossus]
 carpathia_chipescu_b1 269 (22) [Filuta → Carturel, Covoras → Covoron, Babut → Babelossus]
 carpathia_chipescu_b2 272 (29) [Filuta → Carturel, Covoras → Covoron, Ceasulet → Orologiu, Babelith → Babelossus]
@@ -1750,6 +1759,7 @@ carpathia_lemnaru_b5 278 (47)
 carpathia_lemnaru_b6 280 (52)
 carpathia_lemnaru_b7 282 (57)
 carpathia_picnicker_irina 269 (22) [Veverel → Veverar, Capriorel → Caprioara]
+carpathia_picnicker_viorica 265 (11) [Iepurel → Iepuroi]
 carpathia_psychic_ana 267 (17) [Covoras → Covoron, Filuta → Carturel]
 carpathia_ranger_dan 269 (22) [Acvilet → Acviltor]
 carpathia_ranger_ioan 271 (27) [Liliacel → Liliacon]
@@ -1793,6 +1803,7 @@ carpathia_valureanu_b6 280 (52)
 carpathia_valureanu_b7 282 (57)
 carpathia_woodcutter_vlad 270 (23) [Mistretel → Mistretor, Ghindel → Stejaron]
 carpathia_zenith_sabina_1 273 (31) [Zburel → Zburator]
+carpathia_zenith_sabina_2 278 (45)
 carpathia_zenith_teodor_1 270 (24) [Frescuta → Frescanta, Doinel → Doinatoare]
 carpathia_zenith_zamfira_1 277 (43)
 === region Hisui
@@ -1919,6 +1930,9 @@ trainers 2, 233 (own 32): galar_gym_trainer_cerys 233 (32) [Machoke → Machamp,
 === Turffield_StadiumMission
 Turffield Stadium, Galar
 trainers 2, 228 (own 16-17): galar_gym_trainer_cole 228 (17) [Bounsweet → Tsareena, Phantump → Sylvanshade], galar_gym_trainer_wren 228 (16) [Gossifleur → Thistlewisp, Budew → Roserade]
+=== Voioasa_Gym
+Voioasa Gym, Carpathia
+trainers 2, 266 (own 13): carpathia_gym_trainer_aurelia 266 (13) [Cobzel → Cobzar], carpathia_gym_trainer_matei 266 (13) [Ciocbit → Ciocanor, Tambalet → Tambalon]
 === abandoned_ship_corridors_1f
 Abandoned Ship, Hoenn
 trainers 1, 147 (own 26): hoenn_charlie 147 (26) [Marill → Azumarill]
