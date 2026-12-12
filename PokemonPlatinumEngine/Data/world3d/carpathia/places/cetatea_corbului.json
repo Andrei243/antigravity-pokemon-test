@@ -6,7 +6,7 @@
   // terrace, so the ramp from Chipeana's square. Scripts: Data/scripts/cetatea_corbului.txt
   "markers": [
     { "name": "cetatea_east", "at": [154, 64, 196], "yaw": 270 },
-    { "name": "cetatea_square", "at": [132, 64, 196], "yaw": 0 },
+    { "name": "cetatea_square", "at": [138, 64, 190], "yaw": 0 },
     { "name": "cetatea_center_door", "at": [128, 64, 211], "yaw": 180 },
     { "name": "castle_gate", "at": [128, 69.6, 168], "yaw": 0 },
     { "name": "cetatea_gym_door", "at": [126, 72, 156], "yaw": 180 },

@@ -122,8 +122,8 @@ public partial class CarpathiaTests
 
         var host = CoastHost(story, null);
         Play(host, "phone", CarpathiaCalls.Script);
-        Assert.Contains(host.Transcript, line => line.Contains("Doina"));
-        Assert.Contains(host.Transcript, line => line.Contains("hands"));
+        Assert.Contains(host.Transcript, line => (line.Speaker ?? "").Contains("Doina") || line.Text.Contains("Doina"));
+        Assert.Contains(host.Transcript, line => line.Text.Contains("hands"));
         Assert.False(CarpathiaCalls.Due(story));
     }
 
