@@ -221,6 +221,8 @@ public static class Program
         var live = new LiveInput();
         // The mouse is read in the game's own window alone, and drawn as the game's own arrow (plan 12 · Q6)
         InputManager.ReadsTheMouse = true;
+        // An open map (Paldea) is walked by the camera and the camera turned by the mouse, in the game's own window alone
+        engine.CameraRelativeControls = true;
         Raylib.HideCursor();
         try
         {
