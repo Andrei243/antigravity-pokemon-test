@@ -49,6 +49,9 @@ public class CarpathianArchitectureTests
         yield return new object[] { BuildingKind.Tower, Architecture.Castle };
         yield return new object[] { BuildingKind.Chapel, Architecture.Wooden };
         yield return new object[] { BuildingKind.Chapel, Architecture.Monastery };
+        // (CP24) The capital's domed hall and its palace
+        yield return new object[] { BuildingKind.Hall, Architecture.Capital };
+        yield return new object[] { BuildingKind.Mansion, Architecture.Capital };
     }
 
     [Theory]
@@ -91,6 +94,13 @@ public class CarpathianArchitectureTests
         Assert.True(BuildingArt.StyleOf(Sample(BuildingKind.Chapel, Architecture.Monastery), Architecture.Monastery).Gear.HasFlag(RoofGear.Drum));
         Assert.True(BuildingArt.StyleOf(Sample(BuildingKind.Hall, Architecture.Castle), Architecture.Castle).Gear.HasFlag(RoofGear.Turrets));
         Assert.Equal(WallKind.Render, BuildingArt.StyleOf(Sample(BuildingKind.Tower, Architecture.Castle), Architecture.Castle).Wall);
+        // (CP24) The capital's domed hall has its cupola of patina over a flat roof, and its palace is ornate stucco
+        var hall = BuildingArt.StyleOf(Sample(BuildingKind.Hall, Architecture.Capital), Architecture.Capital);
+        Assert.True(hall.Gear.HasFlag(RoofGear.Cupola));
+        Assert.Equal(RoofShape.Flat, hall.Roof);
+        var (_, _, cupolaRoofs) = Build(Sample(BuildingKind.Hall, Architecture.Capital, 12, 10));
+        Assert.Contains(BuildingArt.SnowRoof, cupolaRoofs.Keys);
+        Assert.Equal(WallKind.Ornate, BuildingArt.StyleOf(Sample(BuildingKind.Mansion, Architecture.Capital), Architecture.Capital).Wall);
 
         // The plateau's houses are painted a pastel by where they stand, the same front and side, and not all alike
         var tints = Enumerable.Range(0, 10).Select(i => BuildingArt.StyleOf(Sample(BuildingKind.House, Architecture.Plateau, x: i * 9, y: i * 3), Architecture.Plateau).WallTint).ToList();

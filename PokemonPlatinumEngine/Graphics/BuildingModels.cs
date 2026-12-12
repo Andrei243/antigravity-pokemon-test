@@ -78,6 +78,7 @@ internal static partial class BuildingModels
         bool stages = b.Kind is BuildingKind.Tower or BuildingKind.Lighthouse && !b.Annex;
         if (stages) s = s with { Roof = RoofShape.Flat, Storeys = 1, Gear = RoofGear.None, Tiers = 0 };
         bool dome = b.Kind == BuildingKind.Observatory && !b.Annex;
+        bool cupola = !dome && s.Gear.HasFlag(RoofGear.Cupola) && !b.Annex;
 
         int h = s.WallHeight, depth = zF - zB;
         int eave = s.DeepEaves ? Eave * 2 : Eave;
@@ -119,6 +120,7 @@ internal static partial class BuildingModels
         }
         if (stages) Stages(kit, b, whole, targets, id, x0, x1, zB, zF, h);
         if (dome) Dome(kit, targets, x0, x1, zB, zF, h);
+        else if (cupola) Dome(kit, targets, x0, x1, zB, zF, h, patina: true);
         else if (s.Tiers > 0) Tiers(kit, b, s, id, x0, x1, zB, zF, h);
         if (s.Gear.HasFlag(RoofGear.Turrets) && !b.Annex) Turrets(kit, s, targets, id, x0, x1, zF, h);
 
@@ -336,7 +338,7 @@ internal static partial class BuildingModels
     /// ring, and a white dome as wide as the drum, with the dark slit of its telescope up the south side to the top.
     /// All of it is the snow sheet tinted a flat at a time.
     /// </summary>
-    private static void Dome(KitBuilder kit, BuildingTargets targets, int x0, int x1, int zB, int zF, int h)
+    private static void Dome(KitBuilder kit, BuildingTargets targets, int x0, int x1, int zB, int zF, int h, bool patina = false)
     {
         var tiles = targets.RoofTiles(BuildingArt.SnowRoof);
         // No bigger than the field's camera can take in from the ground
@@ -344,10 +346,12 @@ internal static partial class BuildingModels
         if (radius < 24) return;
         float cx = (x0 + x1) / 2f, cz = zB + (zF - zB) / 2f;
         float drumTop = h - 4 + radius * 0.16f, ringTop = drumTop + 6, rise = radius * 0.86f;
-        var stone = new Color(214, 208, 196, 255);
-        var slate = new Color(112, 126, 148, 255);
-        var white = new Color(236, 240, 246, 255);
-        var slit = new Color(52, 60, 82, 255);
+        // The capital's cupola (RoofGear.Cupola, plan 46 · CP24): cream stone, a ring of the patina's shade and a dome of
+        // zinc patina, no slit
+        var stone = patina ? new Color(226, 216, 192, 255) : new Color(214, 208, 196, 255);
+        var slate = patina ? new Color(70, 90, 88, 255) : new Color(112, 126, 148, 255);
+        var white = patina ? new Color(104, 130, 124, 255) : new Color(236, 240, 246, 255);
+        var slit = patina ? white : new Color(52, 60, 82, 255);
 
         Vector3 At(float angle, float r, float y) => kit.At(cx + MathF.Sin(angle) * r, y, cz + MathF.Cos(angle) * r);
 

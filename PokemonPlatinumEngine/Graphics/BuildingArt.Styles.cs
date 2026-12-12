@@ -338,6 +338,13 @@ internal static partial class BuildingArt
                 Wall = WallKind.Render, Roof = RoofShape.Hip, Steep = true, RoofColor = CastleRoof, Storeys = 4, Window = WindowKind.Slit,
                 Accent = CastleRoof, Gear = RoofGear.Turrets
             },
+            // Carpathia's capital (plan 46 · CP24): its domed hall (Voioasa's opera), ornate stucco three storeys high under a
+            // flat roof with the cupola over its middle, arched windows and the patina's band
+            BuildingKind.Hall when town == Architecture.Capital => new BuildingStyle
+            {
+                Wall = WallKind.Ornate, Roof = RoofShape.Flat, RoofColor = FlatGrey, Storeys = 3, Window = WindowKind.Arched, GlassDoor = true,
+                Band = true, Portal = 84, Accent = Rgb(70, 90, 88), Gear = RoofGear.Cupola
+            },
             BuildingKind.Hall => shop with { RoofColor = HallColor(b.Sign), Accent = PixelCanvas.Shadow(HallColor(b.Sign), 0.1f), Portal = 84 },
             // Carpathia's churches (plan 46 · CP17): the wooden north's of logs under a steep shingle gable with its belfry
             // and needle spire, and the painted monastery's fresco under a steep shingle hip with its drum tower
@@ -424,6 +431,12 @@ internal static partial class BuildingArt
             {
                 Wall = snowy ? WallKind.Log : WallKind.Metal, Roof = RoofShape.Gable, RoofColor = snowy ? SnowRoof : MetalRoof,
                 Window = WindowKind.None, SlidingDoor = true, Loft = snowy, Accent = Rgb(88, 104, 132)
+            },
+            // The capital's palace (plan 46 · CP24): ornate stucco three storeys high under the patina's hip, arched windows
+            BuildingKind.Mansion when town == Architecture.Capital => new BuildingStyle
+            {
+                Wall = WallKind.Ornate, Roof = RoofShape.Hip, RoofColor = Rgb(104, 130, 124), Storeys = 3, Window = WindowKind.Arched,
+                GlassDoor = true, Portal = 84, Accent = Rgb(70, 90, 88)
             },
             BuildingKind.Mansion => new BuildingStyle
             {

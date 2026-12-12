@@ -1,0 +1,66 @@
+{
+  // The capital and the road to it (plan 46 · CP24): Route 11 east out of Vatra Nucului across the Red River by a ford
+  // and through the far bank's bluffs by a cutting, then on over the plain between low hills to Voioasa, the capital,
+  // on the plain's own four metres: its boulevard, the arch, the opera's square, the palace north of it and the park
+  // with its lake to the south. Placed nearer the village than the sketch's capital (about 200 m east and 640 m south
+  // of the middle; decision recorded in plan 46, "CP24 as built"), so that R12 and R13 on to the coast are the rest of
+  // the plain. Read after terrain/shape.json, so the cutting and the ford cut its bluffs and the Red River's bed. The
+  // province's walls are steep bands of hill (over 40°, plan 32's decision 14) with gentler hills laid in front of them
+  // and over their tops, so that nothing beyond what is built is reached and no edge reads as a wall. Our own land
+  "brushes": [
+    // The cutting through the far bank's bluffs where Route 11 leaves the river, and the ford across the Red River below
+    // the village's east road, the bed raised to 0.2 m under the river's 0.6, so the water is waded
+    { "kind": "plateau", "name": "Route 11's cutting through the bluffs", "polygon": [[-214, 615], [-168, 615], [-168, 635], [-214, 635]], "height": 4, "falloff": 5 },
+    { "kind": "plateau", "name": "the ford across the Red River", "polygon": [[-256, 618], [-214, 618], [-214, 632], [-256, 632]], "height": 0.2, "falloff": 5 },
+
+    // The walls first, so the hills in front of them and over their tops are laid on them
+    { "kind": "plateau", "name": "the hills' steep backs north of Route 11", "polygon": [[-176, 494], [62, 494], [62, 530], [-176, 530]], "height": 22, "falloff": 8 },
+    { "kind": "plateau", "name": "the hills' steep backs north of the capital", "polygon": [[40, 464], [432, 464], [432, 504], [40, 504]], "height": 26, "falloff": 9 },
+    { "kind": "plateau", "name": "the hills' steep backs east of the capital", "polygon": [[398, 464], [436, 464], [436, 846], [398, 846]], "height": 26, "falloff": 9 },
+    { "kind": "plateau", "name": "the hills' steep backs south of Route 11", "polygon": [[-176, 744], [48, 744], [48, 780], [-176, 780]], "height": 20, "falloff": 8 },
+    { "kind": "plateau", "name": "the hills' steep backs south of the capital", "polygon": [[30, 778], [48, 778], [48, 806], [436, 806], [436, 846], [30, 846]], "height": 22, "falloff": 9 },
+
+    // The hills in front of the walls, gentle and walkable, layered so the city stands in a ring of green
+    { "kind": "ridge", "name": "the hills north of Route 11", "points": [[-170, 548], [-110, 542], [-40, 550], [30, 540]], "width": 44, "rise": 8 },
+    { "kind": "ridge", "name": "Dealul Mitropoliei, north of the capital", "points": [[40, 524], [120, 516], [220, 520], [330, 514], [392, 520]], "width": 48, "rise": 11 },
+    { "kind": "ridge", "name": "the hills east of the capital", "points": [[386, 516], [380, 600], [386, 690], [380, 790]], "width": 40, "rise": 10 },
+    { "kind": "ridge", "name": "the hills south of Route 11", "points": [[-170, 726], [-100, 722], [-30, 730], [40, 722]], "width": 40, "rise": 7 },
+    { "kind": "ridge", "name": "the hills south of the capital", "points": [[36, 786], [120, 790], [220, 784], [320, 792], [392, 786]], "width": 40, "rise": 8 },
+    // Over the walls' tops, so no top is flat
+    { "kind": "dome", "name": "a hilltop north of Route 11", "at": [-100, 508], "radius": 40, "rise": 7 },
+    { "kind": "dome", "name": "a hilltop north of Route 11, east", "at": [0, 512], "radius": 36, "rise": 6 },
+    { "kind": "dome", "name": "a hilltop north of the capital", "at": [140, 482], "radius": 46, "rise": 8 },
+    { "kind": "dome", "name": "a hilltop north of the capital, east", "at": [300, 480], "radius": 50, "rise": 9 },
+    { "kind": "dome", "name": "a hilltop east of the capital", "at": [418, 620], "radius": 44, "rise": 8 },
+    { "kind": "dome", "name": "a hilltop south of Route 11", "at": [-60, 762], "radius": 38, "rise": 6 },
+    { "kind": "dome", "name": "a hilltop south of the capital", "at": [200, 826], "radius": 48, "rise": 8 },
+    // Low swells over Route 11's plain, none on the road
+    { "kind": "dome", "name": "a swell north of Route 11", "at": [-110, 588], "radius": 30, "rise": 3 },
+    { "kind": "dome", "name": "a swell south of Route 11", "at": [-40, 680], "radius": 32, "rise": 3 },
+    { "kind": "dome", "name": "a swell by the capital's west end", "at": [20, 590], "radius": 22, "rise": 2 },
+
+    // The park's lake south of the opera's square, in a bed of its own
+    { "kind": "plateau", "name": "the park lake's bed", "polygon": [[268.0, 724.0], [265.6, 733.0], [259.0, 739.6], [250.0, 742.0], [241.0, 739.6], [234.4, 733.0], [232.0, 724.0], [234.4, 715.0], [241.0, 708.4], [250.0, 706.0], [259.0, 708.4], [265.6, 715.0]], "height": 1.8, "falloff": 6 }
+  ],
+  "paint": [
+    // The arch's round island, planted, in two halves either side of the boulevard that runs through the arch
+    { "cover": "GrassLight", "polygon": [[97, 634], [99, 628], [104, 624], [116, 624], [121, 628], [123, 634]] },
+    { "cover": "GrassLight", "polygon": [[97, 646], [123, 646], [121, 652], [116, 656], [104, 656], [99, 652]] },
+    // The opera's square: four planted beds round the statue's plinth
+    { "cover": "GrassLight", "at": [181, 625], "radius": 5 },
+    { "cover": "GrassLight", "at": [211, 625], "radius": 5 },
+    { "cover": "GrassLight", "at": [181, 655], "radius": 5 },
+    { "cover": "GrassLight", "at": [211, 655], "radius": 5 },
+    // The boulevard's verges, where the limes stand: the west stretch and the east one past the square
+    { "cover": "GrassLight", "polygon": [[48, 631], [92, 631], [92, 634], [48, 634]] },
+    { "cover": "GrassLight", "polygon": [[48, 646], [92, 646], [92, 649], [48, 649]] },
+    { "cover": "GrassLight", "polygon": [[224, 631], [340, 631], [340, 634], [224, 634]] },
+    { "cover": "GrassLight", "polygon": [[224, 646], [340, 646], [340, 649], [224, 649]] },
+    // The palace's forecourt: two lawns either side of the avenue's end
+    { "cover": "GrassLight", "polygon": [[166, 578], [188, 578], [188, 590], [166, 590]] },
+    { "cover": "GrassLight", "polygon": [[204, 578], [226, 578], [226, 590], [204, 590]] },
+    // The city's paving: the boulevard's pavements and the squares between the blocks, and the palace's forecourt
+    { "cover": "Paving", "polygon": [[44, 596], [344, 596], [344, 684], [44, 684]] },
+    { "cover": "Paving", "polygon": [[160, 574], [232, 574], [232, 596], [160, 596]] }
+  ]
+}
