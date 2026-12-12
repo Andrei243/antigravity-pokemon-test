@@ -1,0 +1,145 @@
+{
+  "name": "Sindrilesti_Gym",
+  "displayName": "Șindrilești Gym",
+  "bgmTrack": "common/gym",
+  "interior": "Gym",
+  "trees": "Round",
+  "battleArena": "Gym",
+  "arenaType": "Grass",
+  "width": 15,
+  "height": 16,
+  "ground": [
+    "###############",
+    "###############",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#######D#######"
+  ],
+  "solid": [
+    "###############",
+    "###############",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#######.#######"
+  ],
+  "props": [
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 13,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 14,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 13,
+      "y": 14,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 15,
+      "targetMap": "Carpathia",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "carpathia_gym_trainer_mihaela",
+      "name": "Mihaela",
+      "npcType": "lass",
+      "x": 3,
+      "y": 9,
+      "facing": "Right",
+      "trainer": {
+        "id": "carpathia_gym_trainer_mihaela",
+        "name": "Mihaela",
+        "trainerClass": "Gym Trainer",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Gym Trainer Mihaela: Toma says a good trainer is like good oak. It takes forty years. I've done two. Battle!",
+        "dialogueAfter": "Gym Trainer Mihaela: Thirty-eight to go. Go on, he's at the back.",
+        "sightRange": 4
+      }
+    },
+    {
+      "id": "carpathia_gym_trainer_grigore",
+      "name": "Grigore",
+      "npcType": "worker",
+      "x": 11,
+      "y": 6,
+      "facing": "Left",
+      "trainer": {
+        "id": "carpathia_gym_trainer_grigore",
+        "name": "Grigore",
+        "trainerClass": "Gym Trainer",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Gym Trainer Grigore: I cut the shingles for the church roof. Twenty thousand of them, one by one. Let's see your shingles!",
+        "dialogueAfter": "Gym Trainer Grigore: Split clean down the grain. The leader's at the far end.",
+        "sightRange": 4
+      }
+    },
+    {
+      "id": "gym_guide",
+      "name": "Gym Guide",
+      "npcType": "gentleman",
+      "x": 5,
+      "y": 13,
+      "facing": "Right",
+      "script": "GymGuide"
+    },
+    {
+      "id": "lemnaru",
+      "name": "Toma",
+      "npcType": "lemnaru",
+      "x": 7,
+      "y": 3,
+      "facing": "Down",
+      "script": "Leader"
+    }
+  ],
+  "wildEncounters": []
+}

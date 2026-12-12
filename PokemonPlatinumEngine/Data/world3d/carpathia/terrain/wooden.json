@@ -1,0 +1,98 @@
+{
+  // The wooden north (plan 46 · CP23): the province north of Ochișoara's basin, over the region's base height where no
+  // grid reaches. Route 7 leaves the town by its north gate, climbs out of the basin in a valley cut through the rim and
+  // goes down the rim's far side onto a rolling upland at 50 m, closed in by mountains on three sides; Șindrilești, the
+  // wooden village, on a low terrace in its middle, Codrul Bătrân, the old forest, west of the village with no road
+  // into it, and Route 8 east over a saddle between two hills to Zugrava, the painted monastery on its knoll. Placed
+  // nearer Ochișoara than the sketch's 10 to 12 (decision recorded in plan 46, "CP23 as built"). Our own land
+  "brushes": [
+    // The valley Route 7 climbs out of the basin by, cut through the rim (the road itself is graded in it), and a
+    // shoulder of earth heaped against the rim's inner face so the road climbs a slope and not a wall. Both before the
+    // upland's plateau, which sets its own level north of the rim
+    { "kind": "channel", "name": "Route 7's valley through the rim", "points": [[-374, -256], [-373, -270], [-371, -290]], "width": 56, "depth": 16 },
+    { "kind": "ridge", "name": "the heap against the rim's inner face", "points": [[-375, -226], [-374, -250]], "width": 44, "rise": 5 },
+    { "kind": "ridge", "name": "the heap's upper shoulder", "points": [[-375, -240], [-374, -256]], "width": 48, "rise": 7 },
+
+    // The upland itself, north of the rim; it keeps clear of the west mountains' plateau (terrain/west.json) and of
+    // Salina Ocnei under it, starting only north of their north wall west of -470
+    { "kind": "plateau", "name": "the wooden north's upland", "polygon": [[-470, -324], [140, -324], [140, -800], [-1120, -800], [-1120, -466], [-470, -466]], "height": 50, "falloff": 40 },
+
+    // The mountains round the upland: where the plateau's east meets the ridge at 94 m, a shoulder of mountain so the
+    // edge is a slope and not a drop; the north range; the west range behind the old forest; the east range behind the
+    // monastery
+    { "kind": "ridge", "name": "the north shoulder of the eastern mountains", "points": [[-236, -332], [-150, -336], [-60, -328], [20, -334], [62, -330]], "width": 100, "rise": 40 },
+    { "kind": "ridge", "name": "the north range", "points": [[-640, -722], [-540, -734], [-430, -724], [-320, -736], [-200, -728], [-90, -738], [20, -726], [70, -730]], "width": 100, "rise": 34 },
+    { "kind": "ridge", "name": "a spur of the north range over the forest", "points": [[-560, -728], [-548, -690]], "width": 44, "rise": 14 },
+    { "kind": "ridge", "name": "the west range behind the old forest", "points": [[-636, -480], [-646, -560], [-636, -640], [-646, -722]], "width": 80, "rise": 30 },
+    { "kind": "ridge", "name": "the east range behind the monastery", "points": [[64, -360], [54, -450], [64, -540], [56, -630], [66, -726]], "width": 84, "rise": 32 },
+    { "kind": "ridge", "name": "a spur of the east range", "points": [[50, -476], [20, -462]], "width": 40, "rise": 12 },
+
+    // Hills beyond the west range, over the far upland the region ends in
+    { "kind": "dome", "name": "a far hill north-west", "at": [-760, -560], "radius": 90, "rise": 34 },
+    { "kind": "dome", "name": "a far hill west", "at": [-900, -520], "radius": 110, "rise": 44 },
+    { "kind": "dome", "name": "a far hill over the north-west", "at": [-860, -690], "radius": 120, "rise": 52 },
+    { "kind": "dome", "name": "a far hill by the west wall", "at": [-1060, -600], "radius": 100, "rise": 40 },
+    { "kind": "dome", "name": "a far hill east", "at": [110, -580], "radius": 70, "rise": 26 },
+
+    // The upland's rolling hills, none on a road
+    { "kind": "dome", "name": "a hill west of Route 7", "at": [-436, -418], "radius": 60, "rise": 10 },
+    { "kind": "dome", "name": "Dealul Stânii, east of Route 7", "at": [-276, -432], "radius": 72, "rise": 15 },
+    { "kind": "dome", "name": "a low hill by the rim", "at": [-440, -350], "radius": 34, "rise": 6 },
+    { "kind": "dome", "name": "a hill north of the saddle", "at": [-200, -514], "radius": 52, "rise": 13 },
+    { "kind": "dome", "name": "a hill south of the saddle", "at": [-176, -646], "radius": 52, "rise": 11 },
+    { "kind": "dome", "name": "the old forest's hill", "at": [-566, -560], "radius": 52, "rise": 15 },
+    { "kind": "dome", "name": "a knoll in the old forest", "at": [-470, -690], "radius": 48, "rise": 12 },
+    { "kind": "dome", "name": "a hill north of the village", "at": [-340, -668], "radius": 46, "rise": 9 },
+    { "kind": "dome", "name": "a hill north of the monastery", "at": [-60, -672], "radius": 46, "rise": 10 },
+    { "kind": "dome", "name": "a hill east of the saddle", "at": [-110, -470], "radius": 40, "rise": 8 },
+
+    // The old forest's pond, in a hollow among the trees (water.json)
+    { "kind": "crater", "name": "the forest pond's hollow", "at": [-470, -545], "radius": 16, "depth": 3, "rim": 0 },
+
+    // Șindrilești's terrace and Zugrava's knoll, laid last so their ground is level at a known height
+    { "kind": "plateau", "name": "Șindrilești's terrace", "polygon": [[-297, -565], [-299.6, -581.8], [-307.1, -596.8], [-319.0, -608.6], [-334.0, -615.6], [-345, -617], [-356.0, -615.6], [-371.0, -608.6], [-382.9, -596.8], [-390.4, -581.8], [-393, -565], [-390.4, -548.2], [-382.9, -533.2], [-371.0, -521.4], [-356.0, -514.4], [-345, -513], [-334.0, -514.4], [-319.0, -521.4], [-307.1, -533.2], [-299.6, -548.2]], "height": 52, "falloff": 18 },
+    { "kind": "plateau", "name": "Zugrava's knoll", "polygon": [[-2, -590], [-4.3, -603.0], [-11.1, -614.4], [-21.3, -622.9], [-34, -627.6], [-40, -628], [-46, -627.6], [-58.7, -622.9], [-68.9, -614.4], [-75.7, -603.0], [-78, -590], [-75.7, -577.0], [-68.9, -565.6], [-58.7, -557.1], [-46, -552.4], [-40, -552], [-34, -552.4], [-21.3, -557.1], [-11.1, -565.6], [-4.3, -577.0]], "height": 56, "falloff": 24 }
+  ],
+  "paint": [
+    // Șindrilești's square of trodden boards and flags before the church, and the packed earth round it
+    { "cover": "Paving", "at": [-345, -565], "radius": 9, "maxY": 53 },
+    { "cover": "Path", "at": [-345, -565], "radius": 15, "maxY": 53 },
+    // The church's yard and the old cemetery beside it, under thin turf
+    { "cover": "GrassLight", "at": [-324, -601], "radius": 9, "maxY": 53 },
+    { "cover": "GrassLight", "at": [-346, -607], "radius": 6, "maxY": 53 },
+    // The villagers' gardens behind their houses
+    { "cover": "GrassLight", "at": [-370, -534], "radius": 6, "maxY": 53 },
+    { "cover": "GrassLight", "at": [-320, -531], "radius": 6, "maxY": 53 },
+    { "cover": "GrassLight", "at": [-382, -604], "radius": 5, "maxY": 53 },
+    { "cover": "GrassLight", "at": [-300, -600], "radius": 5, "maxY": 53 },
+    // Zugrava's courtyard before the painted church, flagged, and its orchard
+    { "cover": "Paving", "at": [-41, -582], "radius": 12, "maxY": 57 },
+    { "cover": "Path", "at": [-41, -582], "radius": 19, "maxY": 57 },
+    { "cover": "GrassLight", "at": [-64, -612], "radius": 8, "maxY": 57 },
+    { "cover": "GrassLight", "at": [-16, -614], "radius": 7, "maxY": 57 },
+    // The old forest's clearing before the carved gate, and the forest's floor of moss and deep grass round it
+    { "cover": "Path", "at": [-515, -609], "radius": 6 },
+    { "cover": "GrassLight", "at": [-515, -609], "radius": 10 },
+    { "cover": "GrassDeep", "at": [-520, -575], "radius": 22, "maxY": 62 },
+    { "cover": "GrassDeep", "at": [-552, -626], "radius": 24, "maxY": 62 },
+    { "cover": "GrassDeep", "at": [-488, -650], "radius": 22, "maxY": 62 },
+    { "cover": "GrassDeep", "at": [-470, -600], "radius": 14, "maxY": 62 },
+    // The long grass of Route 7's meadows either side of the road, and of Route 8's saddle, where wild Pokémon live
+    { "cover": "GrassDeep", "at": [-388, -404], "radius": 16, "maxY": 58 },
+    { "cover": "GrassDeep", "at": [-326, -446], "radius": 17, "maxY": 58 },
+    { "cover": "GrassDeep", "at": [-392, -468], "radius": 13, "maxY": 58 },
+    { "cover": "GrassDeep", "at": [-320, -384], "radius": 12, "maxY": 58 },
+    { "cover": "GrassDeep", "at": [-232, -598], "radius": 15, "maxY": 58 },
+    { "cover": "GrassDeep", "at": [-152, -556], "radius": 14, "maxY": 58 },
+    { "cover": "GrassDeep", "at": [-118, -608], "radius": 12, "maxY": 58 },
+    // Rock showing through the mountains' turf
+    { "cover": "Rock", "at": [-300, -342], "radius": 7, "minY": 66 },
+    { "cover": "Rock", "at": [-120, -334], "radius": 8, "minY": 66 },
+    { "cover": "Rock", "at": [-20, -340], "radius": 7, "minY": 66 },
+    { "cover": "Rock", "at": [-480, -728], "radius": 8, "minY": 66 },
+    { "cover": "Rock", "at": [-260, -732], "radius": 9, "minY": 66 },
+    { "cover": "Rock", "at": [-100, -736], "radius": 7, "minY": 66 },
+    { "cover": "Rock", "at": [58, -520], "radius": 7, "minY": 66 },
+    { "cover": "Rock", "at": [-642, -600], "radius": 7, "minY": 66 }
+  ]
+}

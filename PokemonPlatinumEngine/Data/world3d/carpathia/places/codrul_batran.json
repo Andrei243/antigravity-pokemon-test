@@ -1,0 +1,58 @@
+{
+  // Codrul Bătrân (plan 46 · CP23), the old forest west of Șindrilești: no road goes in, only the villagers' footpath to
+  // the clearing before the carved gate, among old beeches and firs on rolling ground with a pond in a hollow
+  // (terrain/wooden.json, water.json). Once the Grass badge is won Toma Lemnaru waits at the gate and tells Muma
+  // Pădurii's tale. The gate is a roofed shrine of boards standing in for the carved gate, whose own model is owed (plan
+  // 46, "CP23 as built"). Scripts: Data/scripts/codrul_batran.txt
+  "markers": [
+    { "name": "old_forest_path", "at": [-430, 50, -579], "yaw": 270 },
+    { "name": "carved_gate", "at": [-515, 50, -604], "yaw": 180 },
+    { "name": "old_forest_pond", "at": [-454, 50, -545], "yaw": 270 }
+  ],
+  "zones": [
+    {
+      "name": "old_forest_floor",
+      "polygon": [[-600, -560], [-560, -520], [-500, -540], [-470, -620], [-500, -690], [-560, -700], [-600, -660]],
+      "minY": 46, "maxY": 72,
+      "slots": [
+        { "species": "Ghindel", "minLevel": 21, "maxLevel": 24, "weight": 20 },
+        { "species": "Hribling", "minLevel": 21, "maxLevel": 24, "weight": 20 },
+        { "species": "Panusel", "minLevel": 21, "maxLevel": 24, "weight": 15, "time": "Night" },
+        { "species": "Cerbel", "minLevel": 22, "maxLevel": 24, "weight": 10, "time": "Day" },
+        { "species": "Lupling", "minLevel": 22, "maxLevel": 24, "weight": 15 },
+        { "species": "Paianjenel", "minLevel": 21, "maxLevel": 24, "weight": 15 },
+        { "species": "Palariuta", "minLevel": 21, "maxLevel": 23, "weight": 10 },
+        { "species": "Vulpita", "minLevel": 22, "maxLevel": 24, "weight": 10, "time": "Night" }
+      ],
+      "density": 4, "cap": 5
+    }
+  ],
+  "solids": [
+    { "name": "the carved gate in the old forest", "min": [-519, 49, -613], "max": [-511, 55, -609], "building": { "kind": "shrine", "town": "wooden" } }
+  ],
+  "people": [
+    // After the Grass badge (Sindrilesti_Gym.txt sets the flag), Toma at the gate with the tale
+    {
+      "name": "lemnaru_gate", "at": [-515, 50, -604], "yaw": 180, "look": "lemnaru", "displayName": "Toma",
+      "script": "MumaPaduriiTale", "shownBy": "FLAG_CARPATHIA_LEMNARU_AT_GATE"
+    },
+    {
+      "name": "ranger_old_forest", "at": [-482, 50, -598], "yaw": 90, "look": "ranger_f", "displayName": "Pokémon Ranger",
+      "trainer": "carpathia_ranger_sorina", "sight": { "length": 10, "angle": 50 },
+      "lines": ["Keep to the path! The old forest doesn't like strangers who wander. But it doesn't mind a battle.", "The trees here are older than the villages. Some say older than the tales."]
+    },
+    {
+      "name": "mushroom_picker_old_forest", "at": [-450, 50, -585], "yaw": 270, "look": "old_woman", "displayName": "Mushroom Picker",
+      "lines": ["I pick here every autumn, and every autumn I leave the biggest mushroom for the forest's mother. You don't take the last of anything in Codrul Bătrân."]
+    }
+  ],
+  "trees": [
+    { "at": [-508, -616], "kind": "round", "size": 1.3, "trunk": true },
+    { "at": [-524, -616], "kind": "pine", "size": 1.3, "trunk": true }
+  ],
+  "groves": [
+    { "name": "the old beeches north of the path", "polygon": [[-600, -566], [-560, -526], [-490, -540], [-460, -566], [-500, -590], [-540, -596], [-600, -596]], "spacing": 6, "fill": 0.85, "pines": 0.3, "size": [1.1, 1.5], "seed": 821, "trunks": true },
+    { "name": "the old firs south of the gate", "polygon": [[-600, -622], [-530, -622], [-500, -620], [-470, -630], [-480, -700], [-560, -704], [-600, -676]], "spacing": 6, "fill": 0.85, "pines": 0.8, "size": [1.1, 1.5], "seed": 823, "trunks": true },
+    { "name": "the forest's eastern edge", "polygon": [[-460, -606], [-420, -596], [-412, -640], [-430, -700], [-466, -690]], "spacing": 6, "fill": 0.7, "pines": 0.6, "seed": 825 }
+  ]
+}

@@ -515,6 +515,10 @@ public static class Objectives
         (1018, "carpathiaUriasi", s => s.Has("FLAG_TALE_URIASI"), false),
         (1019, "carpathiaFifthBadge", CarpathiaBadges(5), false),
         (1020, "carpathiaSaltMine", s => s.Has("FLAG_CARPATHIA_ZAMFIRA_BEATEN"), false),
+        // (plan 46 · CP23) The wooden north: Toma's Grass gym in Șindrilești, his tale at the carved gate, and I-5 at Zugrava
+        (1021, "carpathiaSixthBadge", CarpathiaBadges(6), false),
+        (1022, "carpathiaMumaPadurii", s => s.Has("FLAG_TALE_MUMAPADURII"), false),
+        (1023, "carpathiaBlankWall", s => s.Has("FLAG_CARPATHIA_TEODOR_BEATEN"), false),
         (1099, "carpathiaFree", null, false));
 
     // The Lumiose era (plan 23 · Z21): Hotel Z's welcome by VAR_ZA_STORY (LumioseZA_HotelZ.txt's header has its count).

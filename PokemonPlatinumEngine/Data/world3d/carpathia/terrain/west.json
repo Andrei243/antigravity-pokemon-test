@@ -18,7 +18,8 @@
     { "kind": "ridge", "name": "a spur of the salt hill down to the village", "points": [[-640, -250], [-628, -214]], "width": 40, "rise": 10 },
 
     // The mountains round the province, rising off the plateau: the north wall, the west wall and the hills between
-    { "kind": "ridge", "name": "the north wall", "points": [[-1100, -420], [-1000, -436], [-900, -428], [-820, -436], [-720, -430], [-620, -436], [-520, -420], [-480, -400]], "width": 90, "rise": 46 },
+    { "kind": "ridge", "name": "the north wall", "points": [[-1100, -420], [-1000, -436], [-900, -428], [-820, -436], [-720, -430], [-620, -436], [-560, -432]], "width": 90, "rise": 46 },
+    // (CP23) The north wall ends west of Route 7, where the wooden north's upland (terrain/wooden.json) takes over
     { "kind": "ridge", "name": "the west wall", "points": [[-1100, -420], [-1104, -320], [-1096, -220], [-1104, -120], [-1100, -20], [-1090, 50]], "width": 90, "rise": 50 },
     { "kind": "ridge", "name": "the south wall", "points": [[-1090, 50], [-980, 40], [-880, 50], [-780, 36], [-680, 44], [-600, 40]], "width": 80, "rise": 38 },
     { "kind": "dome", "name": "Vârful Brumei, over Brumari", "at": [-860, -110], "radius": 70, "rise": 34 },

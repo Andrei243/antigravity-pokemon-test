@@ -1,0 +1,68 @@
+# Șindrilești Gym (plan 46 · CP23): Toma Lemnaru's, the Grass gym in the wooden village under the old forest, a
+# woodcarver who carved half the village's gates and Doina Lupescu's lab door. His trial in the open world, a căluș
+# dance with the village's dancers (a rhythm task on the stick, with plan 12 · Q24's timing assist), is owed (the
+# chapters' section 4); his battle is here. The gyms are taken in any order (decision 8): his team is scaled to the
+# badges the challenger holds, the first three won at 15, 22 and 29 and the fourth to the eighth at 35 to 57
+# (Data/world/carpathia/trainers.json: carpathia_lemnaru_b0 to _b7), Poartaur his ace from the fourth. After the badge
+# he walks out to the old forest's carved gate to tell Muma Pădurii's tale (codrul_batran.txt). The lines are our own.
+
+
+script GymGuide
+  speaker "Gym Guide"
+  if badge grass goto Won
+  say "Toma's Grass types grow back as fast as you cut them. Fire burns them, and Flying, Ice, Poison and Bug wear them down."
+  end
+label Won
+  say "The Grass Badge! He's gone out to the old forest, to the carved gate. He tells his tale nowhere else."
+  end
+
+
+script Leader
+  face lemnaru player
+  speaker "Toma"
+  if badge grass goto Won
+  scene "Toma"
+  say "Mind the floor, I laid it myself. I'm Toma Lemnaru. I carve gates, mostly. Doors, spoons, the odd church."
+  say "Wood remembers how it grew. Every ring is a year it held on. Let's see how many rings your team has!"
+  if badges >= 7 goto Held7
+  if badges >= 6 goto Held6
+  if badges >= 5 goto Held5
+  if badges >= 4 goto Held4
+  if badges >= 3 goto Held3
+  if badges >= 2 goto Held2
+  if badges >= 1 goto Held1
+  battle self as "carpathia_lemnaru_b0"
+  goto Beaten
+label Held1
+  battle self as "carpathia_lemnaru_b1"
+  goto Beaten
+label Held2
+  battle self as "carpathia_lemnaru_b2"
+  goto Beaten
+label Held3
+  battle self as "carpathia_lemnaru_b3"
+  goto Beaten
+label Held4
+  battle self as "carpathia_lemnaru_b4"
+  goto Beaten
+label Held5
+  battle self as "carpathia_lemnaru_b5"
+  goto Beaten
+label Held6
+  battle self as "carpathia_lemnaru_b6"
+  goto Beaten
+label Held7
+  battle self as "carpathia_lemnaru_b7"
+label Beaten
+  say "Clean through the grain. I couldn't have cut it better myself. That's the Grass Badge, carved from a pear tree."
+  givebadge grass
+  text "{player} received the Grass Badge from Toma!"
+  defeat "carpathia_gym_trainer_mihaela"
+  defeat "carpathia_gym_trainer_grigore"
+  say "Every leader keeps a tale. Mine is told at the carved gate in the old forest, west of the village. Come and find me."
+  setflag FLAG_CARPATHIA_LEMNARU_AT_GATE
+  endscene
+  end
+label Won
+  say "I carved Doina's door when we were both young and she was already shouting at the sky. Tell her the hinge still holds."
+  end

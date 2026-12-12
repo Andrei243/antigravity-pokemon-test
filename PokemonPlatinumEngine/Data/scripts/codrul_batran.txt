@@ -1,0 +1,21 @@
+# Codrul Bătrân, the old forest west of Șindrilești (plan 46 · CP23), with no road into it: a carved wooden gate
+# stands in its middle with nothing behind it but more forest. After his badge Toma Lemnaru comes out to the gate to
+# tell Muma Pădurii's tale (the chapters' section 4). The forest mother herself is never named here: she is the
+# chapters' Mumapadura, met at the gate later (I-5's roots, III-9). The lines are our own.
+
+
+script MumaPaduriiTale
+  faceto lemnaru_gate player
+  speaker "Toma"
+  scene "Muma Padurii's tale"
+  say "Nobody in the village carved this gate. I've looked at every joint. It's older than the church, and it isn't rotting."
+  say "My grandmother said it's the forest mother's door. Muma Pădurii. She's as old as the first tree and twice as patient."
+  say "When someone cuts too much, she doesn't fight. She closes. The paths grow over, and whoever came in can't find the way out."
+  say "Her own trees she heals in the night. By morning the stumps have put out leaves again, and the axes are rusty."
+  say "Tell her tale in a battle, and the grass mends what grows on it, and whoever stands against you can't slip away."
+  tale learn "mumapadurii"
+  say "I leave a spoon on the step every spring. Something takes it. I've never seen what. I've stopped trying to."
+  clearflag FLAG_CARPATHIA_LEMNARU_AT_GATE
+  hide lemnaru_gate
+  endscene
+  end
