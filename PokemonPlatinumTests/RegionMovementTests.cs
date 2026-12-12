@@ -56,7 +56,8 @@ public class RegionMovementTests
                 Assert.True(region.Generation >= 6, $"{region.Id} says something of movement before generation 6");
 
         foreach (var mode in Enum.GetValues<RegionMode>())
-            Assert.True(RegionDatabase.All.Count(r => r.Movement.Offers(mode)) <= 1, $"{mode} is listed by more than one region");
+            // (the mount is two regions': Paldea's, and Carpathia's pony, plan 46 · CP21)
+            Assert.True(RegionDatabase.All.Count(r => r.Movement.Offers(mode)) <= (mode == RegionMode.Mount ? 2 : 1), $"{mode} is listed by too many regions");
 
         // A region whose people skate lists the skates among its modes, and only such a region does
         foreach (var region in RegionDatabase.All)

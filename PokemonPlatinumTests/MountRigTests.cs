@@ -71,7 +71,8 @@ public class MountRigTests
                 Assert.Equal(limited, MountRules.FormFor(mount, stance, ridden: false));
         }
         // Each a seat line of its own
-        Assert.Equal(EightForms.OrderBy(f => f), MountLooks.SeatLines.Keys.OrderBy(f => f));
+        // (and Carpathia's pony, plan 46 · CP21)
+        Assert.Equal(EightForms.Append("Hutulmare").OrderBy(f => f), MountLooks.SeatLines.Keys.OrderBy(f => f));
     }
 
     [Fact]

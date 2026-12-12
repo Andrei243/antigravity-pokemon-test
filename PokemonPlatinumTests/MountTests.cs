@@ -309,7 +309,7 @@ public class MountTests
         Assert.Equal(MountRefusal.NotHere, MountRules.WhyNot(yes with { ModeHere = false, InOpenField = false, Mount = 0 }));
         Assert.Equal(MountRefusal.OnTheGrid, MountRules.WhyNot(yes with { InOpenField = false, Mount = 0 }));
         Assert.Equal(MountRefusal.NoMount, MountRules.WhyNot(yes with { Mount = 0, ScriptRunning = true }));
-        Assert.Equal(MountRefusal.NoMount, MountRules.WhyNot(yes with { Mount = 3 }));
+        Assert.Equal(MountRefusal.NoMount, MountRules.WhyNot(yes with { Mount = 4 }));
         Assert.Equal(MountRefusal.Scripted, MountRules.WhyNot(yes with { ScriptRunning = true, WithCompany = true }));
         Assert.Equal(MountRefusal.Company, MountRules.WhyNot(yes with { WithCompany = true, Stance = OpenStance.Falling }));
         foreach (var stance in new[] { OpenStance.Falling, OpenStance.Swimming, OpenStance.Gliding, OpenStance.Climbing })

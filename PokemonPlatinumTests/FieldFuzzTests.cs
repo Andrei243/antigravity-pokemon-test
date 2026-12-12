@@ -154,8 +154,9 @@ public class FieldFuzzTests
             Assert.Empty(report.OutOfRange);
             Assert.Empty(report.ScriptsGoneWrong);
             Assert.Null(unsettled);
-            // It went places: over a good stretch of the meadow, not stood at the spots
-            Assert.True(feet.Count > 3 * spots.Count, $"{feet.Count} squares");
+            // It went places: over a good stretch of the meadow, not stood at the spots. Two squares a spot and more: about a
+            // fifth of the frames go to the start menu and its screens, which the Menu press opens in an open map
+            Assert.True(feet.Count > 2 * spots.Count, $"{feet.Count} squares");
         });
     }
 
