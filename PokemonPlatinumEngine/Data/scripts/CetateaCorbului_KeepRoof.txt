@@ -19,13 +19,13 @@ script OnEnter
   text "Inside the rings, as in a cage, stands a dark bay horse with a patient face. Its back glows like embers in a grate."
   face player grigore
   face grigore player
-  speaker "Grigore"
+  speaker grigore_pendulescu "Grigore"
   say "Careful! Careful where you put your feet. Every ring is set to the second. I made them myself, you know, every tooth."
   say "Grigore Pendulescu, clockmaker, executive of Team Zenith. That fellow in the middle is the evening. Or he was, before I caught him."
   say "No evening, no night, no winter. Just noon over the plateau, for ever, and nobody cold. Is that so terrible?"
   say "You'll want to break it, I suppose. Everyone always wants to break a good clock. Over my apron, young one."
   battle grigore as "carpathia_zenith_grigore_1"
-  speaker "Grigore"
+  speaker grigore_pendulescu "Grigore"
   say "Well wound, well wound. All right, I'll stop it. I'll just ease the escapement and..."
   text "Grigore pulls a lever. Then another. The rings only spin faster, and the mirrors begin to shriek against each other."
   say "It won't stop. Why won't it stop? I built it to stop! Somebody built it not to stop..."
@@ -38,7 +38,7 @@ script OnEnter
   lighting 19
   text "The sun races down the sky. Shadows run out from every stone face on the plateau, and somewhere below, all the dogs begin to bark."
   seen "Murgila"
-  speaker "Grigore"
+  speaker grigore_pendulescu "Grigore"
   say "Gone. Six months of work. Well. He told us it had to be done before the winter, and the winter isn't here yet."
   hide grigore
   text "Grigore takes off his apron, folds it neatly over the wreck, and goes down the stair."
@@ -64,7 +64,7 @@ script OnEnter
 # Grigore beside the machine, should he be spoken to before the scene ends
 script Grigore
   face grigore player
-  speaker "Grigore"
+  speaker grigore_pendulescu "Grigore"
   say "Mind the rings."
   end
 
