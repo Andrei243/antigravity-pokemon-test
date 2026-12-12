@@ -111,6 +111,34 @@ public sealed class OrbitCamera
         sinceTurned = 0;
     }
 
+    /// <summary>
+    /// Whether the camera eases round behind a walking player by itself. Off while the mouse and a camera-relative stick
+    /// steer (the player walks by the camera then, so easing it toward the player's way would spin it).
+    /// </summary>
+    public bool FollowsPlayer { get; set; } = true;
+
+    /// <summary>The steepest and shallowest the mouse tips the camera down, in radians.</summary>
+    public const double MouseHighestPitch = 75 * Math.PI / 180, MouseLowestPitch = 3 * Math.PI / 180;
+
+    /// <summary>Turned by the mouse: <paramref name="yaw"/> radians to the right (negative to the left) and <paramref name="pitch"/> radians down.</summary>
+    public void Look(double yaw, double pitch)
+    {
+        if (yaw == 0 && pitch == 0) return;
+        Yaw = Wrap(Yaw - yaw);
+        Pitch = Math.Clamp(Pitch + pitch, MouseLowestPitch, MouseHighestPitch);
+        sinceTurned = 0;
+    }
+
+    /// <summary>
+    /// The way a stick tilt (east, south: its y down the screen) goes along the ground when the camera faces
+    /// <see cref="Yaw"/>: up goes the way the camera looks, right goes to its right.
+    /// </summary>
+    public (double X, double Z) Steer(double stickX, double stickY)
+    {
+        double s = Math.Sin(Yaw), c = Math.Cos(Yaw);
+        return (-c * stickX - s * stickY, s * stickX - c * stickY);
+    }
+
     /// <summary>How far the arm is let out where nothing holds it, in metres: <see cref="Back"/>, unless a tool posed it otherwise.</summary>
     public double Length { get; private set; } = Back;
 
@@ -179,7 +207,7 @@ public sealed class OrbitCamera
             if (lookSpeed < 0 && lookShare <= 0) { lookPoint = null; lookSpeed = 0; }
             return;
         }
-        if (speed < Walking || sinceTurned < FollowAfter) return;
+        if (!FollowsPlayer || speed < Walking || sinceTurned < FollowAfter) return;
         double diff = Angle(OpenYaw.Radians(playerYaw) - Yaw);
         if (Math.Abs(diff) > Math.PI - TowardTheCamera) return;
         Yaw = Wrap(Yaw + diff * (1 - Math.Pow(0.5, seconds / FollowHalfLife)));
