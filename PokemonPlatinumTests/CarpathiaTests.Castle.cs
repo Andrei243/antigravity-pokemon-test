@@ -171,5 +171,5 @@ public partial class CarpathiaTests
     // The castle's markers the walk must reach: the road up from the plateau, the hamlet's square and its doors, the
     // castle's gate and the doors of the gym and the keep
     private static readonly string[] CastleMarkers =
-        { "route_10_terrace", "route_10_bend", "cetatea_square", "cetatea_center_door", "castle_gate", "cetatea_gym_door", "cetatea_keep_door" };
+        { "cetatea_east", "cetatea_square", "cetatea_center_door", "castle_gate", "cetatea_gym_door", "cetatea_keep_door" };
 }
