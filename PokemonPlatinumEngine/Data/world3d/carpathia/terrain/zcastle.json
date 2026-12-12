@@ -8,11 +8,5 @@
   "brushes": [
     { "kind": "plateau", "name": "Cetatea Corbului's shelf", "polygon": [[112, 124], [146, 120], [150, 218], [116, 216]], "height": 64, "falloff": 8 },
     { "kind": "plateau", "name": "the raven's crag", "polygon": [[116, 130], [140, 130], [140, 160], [116, 160]], "height": 72, "falloff": 20 }
-  ],
-  "paint": [
-    // The crag's bare rock on its slopes, the castle's courtyard of flags on its top, and the hamlet's packed earth
-    { "cover": "Paving", "polygon": [[118, 132], [138, 132], [138, 160], [118, 160]], "minY": 71.6 },
-    { "cover": "Rock", "at": [128, 146], "radius": 30, "minY": 65.5, "maxY": 71.6 },
-    { "cover": "Path", "at": [132, 200], "radius": 12, "maxY": 64.6 }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  // Cetatea Corbului's covers (plan 46 · CP25): its heights are terrain/zcastle.json's, read last; its paints are here,
+  // read before terrain/plateau_east.json, whose deep grass over the mountains west of the terrace would otherwise hold
+  // these vertices first (the first paint that holds a vertex wins)
+  "paint": [
+    // The crag's bare rock on its slopes, the castle's courtyard of flags on its top, and the hamlet's packed earth
+    { "cover": "Paving", "polygon": [[118, 132], [138, 132], [138, 160], [118, 160]], "minY": 71.6 },
+    { "cover": "Rock", "at": [128, 146], "radius": 30, "minY": 65.5, "maxY": 71.6 },
+    { "cover": "Path", "at": [132, 200], "radius": 12, "maxY": 64.6 }
+  ]
+}
