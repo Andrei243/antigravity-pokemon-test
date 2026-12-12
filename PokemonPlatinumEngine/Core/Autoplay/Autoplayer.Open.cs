@@ -48,6 +48,9 @@ internal sealed partial class Autoplayer
         ArrivedOpen(field);
         // A scene, or a trainer walking up: lines read on, nothing steered
         if (engine.ScriptRunning || game.OpenApproach != null) return Pulse(GameAction.Confirm);
+        // The start menu, which an open map has opened since its Paldea session, is backed out of as on the grid: left
+        // open, the bot stood before it for good and a fuzzer's run settled nowhere
+        if (game.StartMenu.IsActive) return Pulse(GameAction.Cancel);
         if (Itinerary is { Finished: false } itinerary) return FollowOpen(itinerary, dt);
         if (OpenWay is not { Finished: false } way)
         {

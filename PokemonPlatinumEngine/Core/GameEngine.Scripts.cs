@@ -194,7 +194,7 @@ public partial class GameEngine
         // Those who move about of their own accord start again from where they first stood, as the original lays
         // its objects out afresh (plan 02 · S6)
         flow.Wandering.Clear();
-        Wandering.SendHome(flow.Map);
+        Wandering.SendHome(flow.Map, (flow.Player.GridX, flow.Player.GridY));
         KeepPartnerAlong();
         // A Gym's puzzle is laid out afresh, as the original's room scripts do as the player comes in (plan 01 · M9)
         ArrivePuzzle();
@@ -301,7 +301,7 @@ public partial class GameEngine
         flow.EncounterAids.ChangePlace();
         foreach (var (boulder, _, _, _, _) in slides) boulder.StepOffsetX = boulder.StepOffsetY = 0f;
         slides.Clear();
-        flow.Map.ResetObstacles();
+        flow.Map.ResetObstacles((flow.Player.GridX, flow.Player.GridY));
         // The Battle Points a script was speaking of stay behind with the room (plan 06 · R18a)
         showBattlePoints = false;
         // And so do a scene's effects, held or not (plan 09 · L11)
@@ -735,8 +735,9 @@ public partial class GameEngine
     private void KeepFieldMovesInForce()
     {
         // On the water after a save is loaded, nobody has said whose Surf it was: the first of the team who knows it
+        // (never an Egg, which knows nothing the field can use)
         if (flow.Player.Mount != null && flow.Player.Carrier == null)
-            flow.Player.Carrier = flow.Party.Members.FirstOrDefault(p => p.Moves.Any(m => m.Name == "Surf"))?.LookName;
+            flow.Player.Carrier = flow.Party.Members.FirstOrDefault(p => !p.IsEgg && p.Moves.Any(m => m.Name == "Surf"))?.LookName;
         flow.Player.PushesBoulders = flow.Story.Has(FieldMoveRules.StrengthFlag);
         flow.Player.HasRunningShoes = flow.Story.Has(StoryState.RunningShoesFlag);
         flow.Map.Lit = flow.Story.Has(FieldMoveRules.FlashFlag);

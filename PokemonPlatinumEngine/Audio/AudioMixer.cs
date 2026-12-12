@@ -118,8 +118,19 @@ public sealed class AudioMixer
     private readonly float[] busVolume = { 1f, 1f, 1f, 1f, 1f, 1f };
 
     // Plan 26 · V2: the one voice speaking now, and the one being cut (a new line cuts the one before it with a fade)
-    private SoundSample? voice, voiceFading;
-    private int voicePosition, voiceFadingPosition, voiceFadeLeft;
+    private SoundSample? voice;
+    private int voicePosition;
+    // The voices cut and still fading: a line cut while the one before it is still fading fades beside it (one slot
+    // dropped the older fade at once, a click, docs/bug-hunt-2026-12-05.md, 4.6)
+    private readonly List<VoiceFade> voiceFades = new();
+    private sealed class VoiceFade
+    {
+        public required SoundSample Sample;
+        public int Position, Left;
+    }
+
+    /// <summary>The most voices fading at once; a cut past it lets the oldest go, by then nearly silent.</summary>
+    private const int MostVoiceFades = 4;
     private float voiceDuck = 1f, voiceEnvelope;
 
     /// <summary>How far the music and the ambience dip under a voice (plan 26 · V2): gentler than a cry's dip.</summary>
@@ -470,9 +481,8 @@ public sealed class AudioMixer
     private void CutVoice()
     {
         if (voice == null) return;
-        voiceFading = voice;
-        voiceFadingPosition = voicePosition;
-        voiceFadeLeft = (int)(VoiceCutTime * Synthesizer.DsRate);
+        if (voiceFades.Count >= MostVoiceFades) voiceFades.RemoveAt(0);
+        voiceFades.Add(new VoiceFade { Sample = voice, Position = voicePosition, Left = (int)(VoiceCutTime * Synthesizer.DsRate) });
         voice = null;
     }
 
@@ -500,17 +510,20 @@ public sealed class AudioMixer
         int n = o.Length / 2;
         float bus = busVolume[(int)AudioBus.Voice];
         float centre = VoiceMakeUp * bus;
-        if (voiceFading != null)
+        if (voiceFades.Count > 0)
         {
-            var data = voiceFading.Samples;
             int total = (int)(VoiceCutTime * Synthesizer.DsRate);
-            for (int i = 0; i < n && voiceFadeLeft > 0 && voiceFadingPosition < data.Length; i++, voiceFadeLeft--)
+            foreach (var fade in voiceFades)
             {
-                float x = VoiceLimit(data[voiceFadingPosition++] * centre) * voiceFadeLeft / total;
-                o[i * 2] += x;
-                o[i * 2 + 1] += x;
+                var data = fade.Sample.Samples;
+                for (int i = 0; i < n && fade.Left > 0 && fade.Position < data.Length; i++, fade.Left--)
+                {
+                    float x = VoiceLimit(data[fade.Position++] * centre) * fade.Left / total;
+                    o[i * 2] += x;
+                    o[i * 2 + 1] += x;
+                }
             }
-            if (voiceFadeLeft <= 0 || voiceFadingPosition >= data.Length) voiceFading = null;
+            voiceFades.RemoveAll(f => f.Left <= 0 || f.Position >= f.Sample.Samples.Length);
         }
         if (voice != null)
         {

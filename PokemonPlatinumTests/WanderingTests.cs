@@ -135,6 +135,51 @@ public class WanderingTests
     }
 
     [Fact]
+    public void NobodyIsSentHomeOntoThePlayerOrOntoSomeoneStandingThere()
+    {
+        // docs/bug-hunt-2026-12-05.md, 2.11: whoever had wandered off was put back on their first tile whoever stood
+        // on it, the player come in by a door or someone a script had put there
+        var (map, npc) = Field("wander_around", 2, 2);
+        npc.GridX = 11;
+        Wandering.SendHome(map, player: (10, 10));
+        Assert.Equal((11, 10), (npc.GridX, npc.GridY));
+        var placed = new NPC { Name = "Placed", GridX = 10, GridY = 10 };
+        map.NPCs.Add(placed);
+        Wandering.SendHome(map, player: (0, 0));
+        Assert.Equal((11, 10), (npc.GridX, npc.GridY));
+        map.NPCs.Remove(placed);
+        Wandering.SendHome(map, player: (0, 0));
+        Assert.Equal((10, 10), (npc.GridX, npc.GridY));
+    }
+
+    [Fact]
+    public void NobodyStepsIntoATileABodyMovingFreelyLeansInto()
+    {
+        // docs/bug-hunt-2026-12-05.md, 2.11: the wanderers were told only the player's counted tile, and a body moving
+        // freely reaches a radius into the next one before that is counted
+        var player = new Player(8, 10);
+        player.SetOffset(FreeMovement.Half + 20, 0);
+        var body = player.BodyTiles;
+        Assert.Equal((8, 10, 9, 10), body);
+        Assert.Equal((8, 10, 8, 10), new Player(8, 10).BodyTiles);
+        var touching = new Player(8, 10);
+        touching.SetOffset(FreeMovement.Half - FreeMovement.Radius, 0);
+        Assert.Equal((8, 10, 8, 10), touching.BodyTiles);
+
+        var (map, npc) = Field("wander_west_and_east", 1, 0);
+        var wandering = new Wandering();
+        var rng = new Random(7);
+        bool steppedEast = false;
+        for (int frame = 0; frame < 120 * 60; frame++)
+        {
+            wandering.Update(1f / 60f, map, (8, 10), (8, 10), rng, body: body);
+            Assert.NotEqual((9, 10), (npc.GridX, npc.GridY));
+            steppedEast |= npc.GridX == 11;
+        }
+        Assert.True(steppedEast, "the wanderer still wanders the other way");
+    }
+
+    [Fact]
     public void TheWorldsPeopleMoveAsTheirAreaFilesSay()
     {
         // Floaroma Town's schoolboy wanders a tile each way; its lass at the flower shop looks west and stays

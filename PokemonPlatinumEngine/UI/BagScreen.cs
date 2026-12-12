@@ -722,6 +722,7 @@ public class BagScreen
             // An Egg holds nothing: it is turned down and the choice stays open for another
             if (target.IsEgg)
             {
+                AudioManager.PlaySound("error");
                 onNotification(Text.Of("party.eggCantBeChosen"));
                 return;
             }

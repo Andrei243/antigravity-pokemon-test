@@ -78,6 +78,37 @@ public class OnlineProtocolTests
     }
 
     [Fact]
+    public void AVersionThatIsNoWholeNumberIsRefusedAsAMessageOfAnotherVersion()
+    {
+        // docs/bug-hunt-2026-12-05.md, 2.11: a "v" of 1.5 or past an int's range threw a FormatException out of the
+        // reader, which neither end catches, where any other version is refused cleanly
+        var text = OnlineProtocol.Write(new LeaveRoom());
+        foreach (string v in new[] { "1.5", "1e3", "99999999999", "-0.5" })
+        {
+            var refused = Assert.Throws<OnlineProtocolException>(() => OnlineProtocol.Read(text.Replace("\"v\":1", $"\"v\":{v}")));
+            Assert.Equal(RefusalCode.Outdated, refused.Code);
+        }
+    }
+
+    [Fact]
+    public void AMessageWithNothingWhereItMustHaveSomethingIsABadMessage()
+    {
+        // docs/bug-hunt-2026-12-05.md, 2.11: a welcome whose list of trades waiting was null (or held a null) went
+        // through, and the link's session then fell over it; a trade offered with no Pokémon reached the server's check
+        var welcome = OnlineProtocol.Write(new Welcome("1234-5678-9012", OnlineProtocol.Version, "abcd", Array.Empty<TradeReceipt>(), null));
+        Assert.Contains("\"pending\":[]", welcome);
+        foreach (string broken in new[] { welcome.Replace("\"pending\":[]", "\"pending\":null"), welcome.Replace(",\"pending\":[]", ""),
+                     welcome.Replace("\"pending\":[]", "\"pending\":[null]") })
+            Assert.Equal(RefusalCode.BadMessage, Assert.Throws<OnlineProtocolException>(() => OnlineProtocol.Read(broken)).Code);
+        var offer = OnlineProtocol.Write(new TradeOffer(Tradeable.Make("Bidoof", 12, 7)));
+        Assert.Equal(RefusalCode.BadMessage, Assert.Throws<OnlineProtocolException>(() =>
+            OnlineProtocol.Read(offer[..offer.IndexOf("\"pokemon\":", StringComparison.Ordinal)] + "\"pokemon\":null}}")).Code);
+        // What may be left out is still left out: a welcome with no room and a refusal with no details
+        Assert.Null(((Welcome)OnlineProtocol.Read(welcome)).Room);
+        Assert.Null(((Refused)OnlineProtocol.Read(OnlineProtocol.Write(new Refused(RefusalCode.Illegal)))).Details);
+    }
+
+    [Fact]
     public void APokemonTheDataAllowsPassesTheCheck()
     {
         foreach (var (species, level, seed) in new[] { ("Bidoof", 12, 1u), ("Garchomp", 60, 2u), ("Pikachu", 30, 3u), ("Magikarp", 5, 4u), ("Arceus", 100, 5u) })
@@ -152,6 +183,14 @@ public class OnlineProtocolTests
         // What is refused is exactly the key items, the HMs and the masks
         Assert.All(ItemDatabase.GetAll(), item => Assert.Equal(
             item.Pocket is ItemPocket.KeyItems or ItemPocket.Masks || MoveTeaching.IsHm(item), !PokemonCheck.MayBeHeld(item)));
+
+        // A Tale Form is taken while a tale is told and given back as the tale or the battle ends (BattleCore.Tales.cs):
+        // no save holds one either
+        var bound = Tradeable.Make("Mumapadura", 50, 24);
+        var plain = PokemonCheck.Faults(bound);
+        bound.Form = "Mumapadura-Tale";
+        Assert.Equal(FormKind.Tale, PokemonDatabase.Get("Mumapadura")!.Form(bound.Form)!.Kind);
+        Assert.Contains(PokemonCheck.Faults(bound).Except(plain), f => f.Contains("only in a battle"));
 
         // A form kept outside battle and a berry in hand are as they may be
         var giratina = Tradeable.Make("Giratina", 50, 23);

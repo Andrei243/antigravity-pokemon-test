@@ -33,6 +33,8 @@ public sealed class LogBook : IDisposable
 
     private StreamWriter? writer;
     private long size, rollAt;
+    // A roll that couldn't put the file aside is tried again only once the file has passed this size
+    private long tryRollFrom;
     private string? lastBody;
     private int repeats;
     // Whether the buffer holds what the disk doesn't yet
@@ -71,7 +73,14 @@ public sealed class LogBook : IDisposable
             {
                 string full = System.IO.Path.GetFullPath(path);
                 if (System.IO.Path.GetDirectoryName(full) is { Length: > 0 } folder) Directory.CreateDirectory(folder);
-                if (File.Exists(full) && new FileInfo(full).Length >= this.rollAt) File.Move(full, RolledName(full), overwrite: true);
+                tryRollFrom = 0;
+                // A file at its limit whose older one can't be replaced (another program holds it) is written on, and put
+                // aside at its next roll: the log must never be lost for a run over it
+                if (File.Exists(full) && new FileInfo(full).Length >= this.rollAt)
+                {
+                    try { File.Move(full, RolledName(full), overwrite: true); }
+                    catch (Exception e) when (Unwritable(e)) { }
+                }
                 OpenFile(full);
                 Path = full;
                 return true;
@@ -151,7 +160,7 @@ public sealed class LogBook : IDisposable
         try
         {
             long bytes = Utf8.GetByteCount(line) + 1;
-            if (size > 0 && size + bytes > rollAt) Roll();
+            if (size > 0 && size + bytes > rollAt && size >= tryRollFrom) Roll();
             writer!.WriteLine(line);
             size += bytes;
             behind = true;
@@ -170,7 +179,17 @@ public sealed class LogBook : IDisposable
         string full = Path!;
         writer!.Dispose();
         writer = null;
-        File.Move(full, RolledName(full), overwrite: true);
+        try { File.Move(full, RolledName(full), overwrite: true); }
+        catch (Exception e) when (Unwritable(e))
+        {
+            // The file put aside can't be replaced (another program holds it, which Windows refuses): the log goes on
+            // in the file it was writing and tries again once that has grown an eighth more. Letting the move's fault
+            // through left the log writing nothing for the rest of the session (docs/bug-hunt-2026-12-05.md, 4.6)
+            OpenFile(full);
+            tryRollFrom = size + Math.Max(1, rollAt / 8);
+            return;
+        }
+        tryRollFrom = 0;
         OpenFile(full);
         string note = $"(this log goes on from {System.IO.Path.GetFileName(RolledName(full))})";
         writer!.WriteLine(note);

@@ -91,8 +91,12 @@ public class OpenPeopleGameTests
             if (game.State == GameState.Battle && !battle.IsBattleOver && battle.HUD.MenuState == BattleMenuState.Main)
             {
                 var lead = battle.PlayerPokemon;
-                foreach (var p in game.Party.Members) { p.CurrentHP = p.MaxHP; }
-                battle.SelectMove(lead.Moves.FindIndex(m => m.Data.Category != MoveCategory.Status));
+                // Whole again, PP too: the Starly of the two's battle knows Endeavor first, which fails at full HP, and
+                // once its five PP were spent the menu said "no PP left" for the rest of the four minutes, a battle the
+                // dice had let Turtwig end sooner until other sessions' draws moved them
+                foreach (var p in game.Party.Members) { p.CurrentHP = p.MaxHP; foreach (var m in p.Moves) m.CurrentPP = m.MaxPP; }
+                int hit = lead.Moves.FindIndex(m => m.Data.Category != MoveCategory.Status && m.Data.Power > 0);
+                battle.SelectMove(hit >= 0 ? hit : lead.Moves.FindIndex(m => m.Data.Category != MoveCategory.Status));
             }
             Run(engine, 1, f % 8 == 0 ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None);
         }

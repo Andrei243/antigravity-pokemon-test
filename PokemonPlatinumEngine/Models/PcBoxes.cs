@@ -269,9 +269,11 @@ public sealed class PcBoxes
     {
         if (HoldsMail(pokemon)) return ReleaseOutcome.HoldsMail;
         if (party.Members.Contains(pokemon) && CanBattle(pokemon) && party.Members.Count(CanBattle) < 2) return ReleaseOutcome.LastOne;
-        var others = party.Members.Concat(All).Where(p => p != pokemon).ToList();
+        // An Egg knows no move here, released or among the others (the box application's BoxPokemon_HasMove answers
+        // FALSE for one whatever its moves)
+        var others = party.Members.Concat(All).Where(p => p != pokemon && !p.IsEgg).ToList();
         foreach (string move in MovesTheFieldNeeds)
-            if (pokemon.Moves.Any(m => m.Name == move) && !others.Any(o => o.Moves.Any(m => m.Name == move)))
+            if (!pokemon.IsEgg && pokemon.Moves.Any(m => m.Name == move) && !others.Any(o => o.Moves.Any(m => m.Name == move)))
                 return ReleaseOutcome.CameBack;
         return ReleaseOutcome.Released;
     }

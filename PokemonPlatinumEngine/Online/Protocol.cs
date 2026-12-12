@@ -181,8 +181,16 @@ public static class OnlineRules
     public const int CodeDigits = 8;
     public const int FriendCodeDigits = 12;
 
-    /// <summary>The largest message either end takes, in bytes.</summary>
+    /// <summary>The largest message the server takes from a game, in bytes.</summary>
     public const int MostBytes = 64 * 1024;
+
+    /// <summary>
+    /// The largest message the game takes from the server, in bytes: more than the server takes, since a welcome carries
+    /// every trade still waiting for the player, each with a whole Pokémon, and nothing caps how many wait. Held to
+    /// <see cref="MostBytes"/>, a player with forty or so waiting could never connect again to take them; with no limit,
+    /// one endless message would fill the game's memory (docs/bug-hunt-2026-12-05.md, 2.11).
+    /// </summary>
+    public const int MostBytesFromServer = 4 * 1024 * 1024;
 
     /// <summary>The path of the WebSocket on the server.</summary>
     public const string Path = "/link";
@@ -213,7 +221,10 @@ public static class OnlineProtocol
         try
         {
             using var doc = JsonDocument.Parse(text);
-            if (!doc.RootElement.TryGetProperty("v", out var v) || v.ValueKind != JsonValueKind.Number || v.GetInt32() != Version)
+            // A version that is no whole number (1.5, or past an int's range) is another version too: GetInt32 threw
+            // for it, out past every catch below (docs/bug-hunt-2026-12-05.md, 2.11)
+            if (doc.RootElement.ValueKind != JsonValueKind.Object || !doc.RootElement.TryGetProperty("v", out var v)
+                || v.ValueKind != JsonValueKind.Number || !v.TryGetInt32(out int version) || version != Version)
                 throw new OnlineProtocolException(RefusalCode.Outdated, "another version of the protocol");
             envelope = doc.RootElement.Deserialize<Envelope>(Json);
         }
@@ -229,7 +240,34 @@ public static class OnlineProtocol
         {
             throw new OnlineProtocolException(RefusalCode.BadMessage, e.Message);
         }
-        return envelope?.Msg ?? throw new OnlineProtocolException(RefusalCode.BadMessage, "no message");
+        var message = envelope?.Msg ?? throw new OnlineProtocolException(RefusalCode.BadMessage, "no message");
+        if (Missing(message) is { } field) throw new OnlineProtocolException(RefusalCode.BadMessage, $"no {field}");
+        return message;
+    }
+
+    // What of each kind of message may not be left out: every field its record says can't be null, and the things a
+    // list of them holds. The reader leaves a field out as null whatever the record says, and a welcome whose list of
+    // trades waiting was null went through to fall over in the link's session (docs/bug-hunt-2026-12-05.md, 2.11)
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<Type, (System.Reflection.PropertyInfo Field, bool List)[]> Needed = new();
+
+    private static string? Missing(OnlineMessage message)
+    {
+        var needed = Needed.GetOrAdd(message.GetType(), static type =>
+        {
+            var nullability = new System.Reflection.NullabilityInfoContext();
+            return type.GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)
+                .Where(p => p.DeclaringType != typeof(OnlineMessage) && !p.PropertyType.IsValueType && p.GetIndexParameters().Length == 0
+                    && nullability.Create(p).ReadState == System.Reflection.NullabilityState.NotNull)
+                .Select(p => (p, p.PropertyType != typeof(string) && typeof(System.Collections.IEnumerable).IsAssignableFrom(p.PropertyType)))
+                .ToArray();
+        });
+        foreach (var (field, list) in needed)
+        {
+            object? value = field.GetValue(message);
+            if (value == null) return field.Name;
+            if (list) foreach (object? item in (System.Collections.IEnumerable)value) if (item == null) return field.Name;
+        }
+        return null;
     }
 }
 

@@ -117,7 +117,10 @@ public sealed class Wandering
     /// on and the one their step ends on, which nobody steps onto; <paramref name="still"/> are people who mustn't
     /// move now (a trainer who has seen the player, someone a script walks).
     /// </summary>
-    public void Update(float dt, Map map, (int X, int Y) player, (int X, int Y) heading, Random rng, Func<NPC, bool>? still = null)
+    /// <param name="body">The tiles the player's body overlaps, where it moves freely (plan 30 · FM7): its counted tile
+    /// alone says nothing of a body leaning a radius into the next one, and nobody steps into it there either.</param>
+    public void Update(float dt, Map map, (int X, int Y) player, (int X, int Y) heading, Random rng, Func<NPC, bool>? still = null,
+        (int X0, int Y0, int X1, int Y1)? body = null)
     {
         // The step the player has just taken, for whoever mirrors it (Faraway Island's Mew): a tile's difference, and
         // nothing when the player has come to the map, warped or been put somewhere by a script
@@ -158,7 +161,7 @@ public sealed class Wandering
                     var back = FieldMovement.Opposite(way0);
                     npc.Facing = back;
                     var (mx, my) = FieldMovement.Delta(back);
-                    if (map.IsTallGrass(npc.GridX + mx, npc.GridY + my) && CanStep(map, npc, movement, back, player, heading)) Take(npc, back);
+                    if (map.IsTallGrass(npc.GridX + mx, npc.GridY + my) && CanStep(map, npc, movement, back, player, heading, body)) Take(npc, back);
                 }
                 continue;
             }
@@ -202,10 +205,10 @@ public sealed class Wandering
                 case PersonMoves.Wander:
                     var way = movement.Ways[rng.Next(movement.Ways.Length)];
                     npc.Facing = way;
-                    if (CanStep(map, npc, movement, way, player, heading)) Take(npc, way);
+                    if (CanStep(map, npc, movement, way, player, heading, body)) Take(npc, way);
                     break;
                 case PersonMoves.Loop:
-                    Loop(map, npc, movement, player, heading);
+                    Loop(map, npc, movement, player, heading, body);
                     break;
             }
         }
@@ -216,7 +219,7 @@ public sealed class Wandering
     /// the box, back along the third to where they began on its axis, and along the fourth home, where it starts
     /// again. A step out of the box ends the leg; anything else in the way has them mark time.
     /// </summary>
-    private void Loop(Map map, NPC npc, PersonMovement movement, (int X, int Y) player, (int X, int Y) heading)
+    private void Loop(Map map, NPC npc, PersonMovement movement, (int X, int Y) player, (int X, int Y) heading, (int X0, int Y0, int X1, int Y1)? body)
     {
         int leg = legs.GetValueOrDefault(npc);
         if (leg == 2 && OnHomeAxis(npc, movement, movement.Ways[2])) leg = 3;
@@ -232,7 +235,7 @@ public sealed class Wandering
         legs[npc] = leg;
         npc.Facing = way;
         // Anything in the way: mark time for the length of a step before trying again
-        if (CanStep(map, npc, movement, way, player, heading)) Take(npc, way);
+        if (CanStep(map, npc, movement, way, player, heading, body)) Take(npc, way);
         else waits[npc] = StepFrames * Frame;
     }
 
@@ -246,13 +249,16 @@ public sealed class Wandering
     /// Whether a step a way can be taken (<c>sub_02063EBC</c>): it stays in the box, onto ground someone on foot
     /// could walk to from where they stand, with nobody on it, and not where the player is or is going.
     /// </summary>
-    public static bool CanStep(Map map, NPC npc, PersonMovement movement, Direction way, (int X, int Y) player, (int X, int Y) heading)
+    public static bool CanStep(Map map, NPC npc, PersonMovement movement, Direction way, (int X, int Y) player, (int X, int Y) heading,
+        (int X0, int Y0, int X1, int Y1)? body = null)
     {
         if (npc.Level != null) return false;
         var (dx, dy) = FieldMovement.Delta(way);
         int nx = npc.GridX + dx, ny = npc.GridY + dy;
         if (!movement.InRange(nx, ny)) return false;
         if ((nx, ny) == player || (nx, ny) == heading) return false;
+        // ...nor into a tile a body moving freely leans into (docs/bug-hunt-2026-12-05.md, 2.11)
+        if (body is { } b && nx >= b.X0 && nx <= b.X1 && ny >= b.Y0 && ny <= b.Y1) return false;
         if (map.GetWarpAt(nx, ny) != null || map.NpcIn(nx, ny, map.HeightAt(nx, ny)) != null) return false;
         var step = FieldMovement.Step(map, npc.GridX, npc.GridY, way, new Walker(Height: map.HeightAt(npc.GridX, npc.GridY)));
         return step.Kind == StepKind.Walk && step.X == nx && step.Y == ny;
@@ -298,11 +304,24 @@ public sealed class Wandering
     /// Everyone who moves of their own accord back where they first stood, facing as they did: the map is come to
     /// again, as the original lays its objects out afresh from its events.
     /// </summary>
-    public static void SendHome(Map map)
+    /// <param name="player">Where the player stands: someone whose first tile the player has come to, or someone who
+    /// moves of nobody's accord has been put on (a script's <c>place</c>), stays where they are rather than be sent onto
+    /// them (docs/bug-hunt-2026-12-05.md, 2.11).</param>
+    public static void SendHome(Map map, (int X, int Y)? player = null)
     {
+        var taken = new HashSet<(int, int)>();
+        if (player is { } at) taken.Add(at);
+        foreach (var npc in map.NPCs)
+            if (npc.Movement == null) taken.Add((npc.GridX, npc.GridY));
         foreach (var npc in map.Everyone)
         {
             if (npc.Movement is not { } movement) continue;
+            if ((npc.GridX, npc.GridY) != (movement.HomeX, movement.HomeY) && taken.Contains((movement.HomeX, movement.HomeY)))
+            {
+                npc.StepOffsetX = npc.StepOffsetY = 0f;
+                npc.WalkBlend = 0f;
+                continue;
+            }
             npc.GridX = movement.HomeX;
             npc.GridY = movement.HomeY;
             npc.StepOffsetX = npc.StepOffsetY = 0f;

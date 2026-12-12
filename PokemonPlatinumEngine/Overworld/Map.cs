@@ -1096,10 +1096,16 @@ public class Map
     /// Puts every boulder (and block of ice) that was pushed back where it stood, as the original's objects are when their map is
     /// loaded again: the game does it when the player comes to another place.
     /// </summary>
-    public void ResetObstacles()
+    /// <param name="player">Where the player stands: a boulder whose own tile they have stepped onto stays where it was
+    /// pushed, as does one whose tile someone else stands on. The step into another area that sends the boulders home
+    /// can end on such a tile, a step past the area's border, and the boulder came down on the player
+    /// (docs/bug-hunt-2026-12-05.md, 2.11).</param>
+    public void ResetObstacles((int X, int Y)? player = null)
     {
         foreach (var (thing, (x, y)) in obstacleHomes)
         {
+            if ((thing.GridX, thing.GridY) != (x, y)
+                && ((x, y) == player || NPCs.At(x, y) is { } there && there != thing && !obstacleHomes.ContainsKey(there))) continue;
             (thing.GridX, thing.GridY) = (x, y);
             thing.StepOffsetX = thing.StepOffsetY = 0f;
         }

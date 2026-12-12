@@ -130,6 +130,36 @@ public class DiagnosticsTests
     }
 
     [Fact]
+    public void ALogThatCannotBePutAsideGoesOnWritingAndTriesAgainLater()
+    {
+        // docs/bug-hunt-2026-12-05.md, 4.6: the roll let go of the file before it moved it, so a move that failed (the
+        // file put aside held open by another program, which Windows refuses to replace) left the log writing nothing
+        // for the rest of the session
+        if (!OperatingSystem.IsWindows()) return;
+        using var folder = new Folder();
+        string path = folder.File("log.txt"), aside = LogBook.RolledName(path);
+        File.WriteAllText(aside, "an older log\n");
+        const int limit = 35 * 19;
+        using (var book = Book())
+        {
+            Assert.True(book.Open(path, limit));
+            using (new FileStream(aside, FileMode.Open, FileAccess.Read, FileShare.None))
+            {
+                for (int i = 0; i < 40; i++) book.Write(Log.InfoLevel, $"line number {i:000}");
+                book.Flush();
+                Assert.True(book.IsOpen, "the log is still written");
+                Assert.Contains("line number 039", ReadShared(path));
+            }
+            // Once the file put aside is free again, the log is put aside at its next limit
+            for (int i = 40; i < 80; i++) book.Write(Log.InfoLevel, $"line number {i:000}");
+            book.Flush();
+            Assert.Contains("line number 079", ReadShared(path));
+            Assert.DoesNotContain("an older log", File.ReadAllText(aside));
+        }
+        Assert.True(new FileInfo(path).Length <= limit, "the file in use was begun again once it could be put aside");
+    }
+
+    [Fact]
     public void AFileAlreadyAtItsLimitIsPutAsideAsTheNextRunOpensIt()
     {
         using var folder = new Folder();

@@ -55,8 +55,9 @@ public static class PokemonCheck
         {
             var form = species.Form(saved.Form);
             if (form == null) faults.Add($"{saved.SpeciesName} has no form {saved.Form}");
-            // A form taken in a battle is given back as the battle ends: no save holds a Pokémon in one
-            else if (form.Kind is FormKind.Battle or FormKind.Mega or FormKind.Primal or FormKind.Gigantamax or FormKind.MegaDynamax)
+            // A form taken in a battle is given back as the battle ends: no save holds a Pokémon in one. A Tale Form
+            // too (plan 46 · CP11), given back as its tale or the battle ends (BattleCore.Tales.cs)
+            else if (form.Kind is FormKind.Battle or FormKind.Mega or FormKind.Primal or FormKind.Gigantamax or FormKind.MegaDynamax or FormKind.Tale)
                 faults.Add($"{saved.Form} is a form taken only in a battle");
         }
 

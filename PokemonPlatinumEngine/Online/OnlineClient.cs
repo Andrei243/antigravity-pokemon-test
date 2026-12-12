@@ -149,6 +149,14 @@ public sealed class OnlineClient : IAsyncDisposable
                     break;
                 }
                 whole.Write(buffer, 0, result.Count);
+                // A message past the largest the game takes ends the connection, as the server's reader does: kept on
+                // with no limit, one endless message would fill the game's memory (docs/bug-hunt-2026-12-05.md, 2.11)
+                if (whole.Length > OnlineRules.MostBytesFromServer)
+                {
+                    try { await socket.CloseOutputAsync(WebSocketCloseStatus.MessageTooBig, "too big", CancellationToken.None); }
+                    catch (Exception e) when (e is WebSocketException or ObjectDisposedException or InvalidOperationException) { }
+                    break;
+                }
                 if (!result.EndOfMessage) continue;
                 var text = Encoding.UTF8.GetString(whole.ToArray());
                 whole.SetLength(0);

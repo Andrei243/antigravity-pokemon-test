@@ -435,6 +435,27 @@ public class ModernMixTests
     }
 
     [Fact]
+    public void TheCompressorComesBackFromABlockThatWasNoNumber()
+    {
+        // docs/bug-hunt-2026-12-05.md, 4.6: one NaN fed in stayed in the compressor's level, and from then its gain was
+        // NaN too and every block after it came out silent (NaN) for the rest of the song
+        var c = new Compressor(48000);
+        var block = new float[128];
+        block[10] = float.NaN;
+        c.Process(block);
+        for (int i = 0; i < block.Length; i++) block[i] = 0.05f * MathF.Sin(i * 0.05f);
+        for (int k = 0; k < 20; k++) c.Process(block.AsSpan());
+        Assert.All(block, s => Assert.True(float.IsFinite(s), "a block after the NaN is no sound"));
+        Assert.True(float.IsFinite(c.ReductionDb) && float.IsFinite(c.MostDb) && float.IsFinite(c.MeanDb));
+        // An infinity is taken the same way
+        block[3] = float.PositiveInfinity;
+        c.Process(block);
+        for (int i = 0; i < block.Length; i++) block[i] = 0.05f * MathF.Sin(i * 0.05f);
+        c.Process(block);
+        Assert.All(block, s => Assert.True(float.IsFinite(s)));
+    }
+
+    [Fact]
     public void AModernSongRendersTheSameEveryTime()
     {
         string Once()

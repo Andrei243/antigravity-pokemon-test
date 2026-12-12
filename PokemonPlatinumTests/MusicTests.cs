@@ -291,6 +291,38 @@ public class MusicTests
     }
 
     [Fact]
+    public void ARepeatCountHasATop()
+    {
+        // docs/bug-hunt-2026-12-05.md, 4.6: a count had no top, so a song (a pack's too) of repeats in repeats wrote out
+        // more notes than memory holds, and the reader's OutOfMemoryException is the one the music library lets through;
+        // a count past an int's range threw an OverflowException where every other fault is a FormatException
+        var tooMany = Assert.Throws<FormatException>(() => Mml.Parse("test", """
+            track a flute
+              [[c16]999]999
+            """));
+        Assert.Contains("repeat", tooMany.Message);
+        Assert.Throws<FormatException>(() => Mml.Parse("test", """
+            track a flute
+              [c16]99999999999
+            """));
+        Assert.Throws<FormatException>(() => Mml.Parse("test", """
+            track a flute
+              [c1]1000 |
+            """));
+        // Counts under the top, in one another, are held by how much they write out
+        var tooLong = Assert.Throws<FormatException>(() => Mml.Parse("test", """
+            track a flute
+              [[[[c16]200]200]200]200
+            """));
+        Assert.Contains("write out", tooLong.Message);
+        // The game's own counts (64 at most) are far under it
+        Assert.Equal(64, Mml.Parse("test", """
+            track a flute
+              [c4]64 |
+            """).Tracks[0].Notes.Count);
+    }
+
+    [Fact]
     public void TestMmlLoopPointAndDrums()
     {
         var song = Mml.Parse("test", """
