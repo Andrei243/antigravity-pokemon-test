@@ -2328,20 +2328,7 @@ public partial class GameEngine
 
         if (InputManager.IsActionPressed(GameAction.Menu))
         {
-            flow.StartMenu.HasPokedex = flow.Story.Has(StoryState.PokedexFlag);
-            flow.StartMenu.HasPokemon = flow.Party.Count > 0;
-            flow.StartMenu.HasBoxes = BoxLinkOn;
-            flow.StartMenu.HasCamp = HasCamp;
-            flow.StartMenu.HasPokegear = HasPokegear;
-            flow.StartMenu.HasPokeNav = HasPokeNav;
-            flow.StartMenu.HasPhone = HasTravelPhone;
-            flow.StartMenu.HasRequests = HasRequests;
-            flow.StartMenu.Objective = NextObjectiveLine;
-            flow.StartMenu.Counts = AreaCountsLine() ?? "";
-            flow.StartMenu.Open();
-            // The team's menu sprites are asked for as the menu opens, so that they are there by the time a screen
-            // shows them: only the opening's are made at the start, and a sprite long unshown is let go (plan 03 · D13)
-            foreach (var member in flow.Party.Members.Where(p => !p.IsEgg)) PokemonSprites.Request(member.LookName);
+            OpenTheStartMenu();
             return;
         }
 
@@ -3246,6 +3233,25 @@ public partial class GameEngine
         PointOutThePinnedRequest();
     }
 
+    /// <summary>The start menu opened over the field (the grid's and an open map's alike).</summary>
+    private void OpenTheStartMenu()
+    {
+        flow.StartMenu.HasPokedex = flow.Story.Has(StoryState.PokedexFlag);
+        flow.StartMenu.HasPokemon = flow.Party.Count > 0;
+        flow.StartMenu.HasBoxes = BoxLinkOn;
+        flow.StartMenu.HasCamp = HasCamp;
+        flow.StartMenu.HasPokegear = HasPokegear;
+        flow.StartMenu.HasPokeNav = HasPokeNav;
+        flow.StartMenu.HasPhone = HasTravelPhone;
+        flow.StartMenu.HasRequests = HasRequests;
+        flow.StartMenu.Objective = NextObjectiveLine;
+        flow.StartMenu.Counts = AreaCountsLine() ?? "";
+        flow.StartMenu.Open();
+        // The team's menu sprites are asked for as the menu opens, so that they are there by the time a screen
+        // shows them: only the opening's are made at the start, and a sprite long unshown is let go (plan 03 · D13)
+        foreach (var member in flow.Party.Members.Where(p => !p.IsEgg)) PokemonSprites.Request(member.LookName);
+    }
+
     private void HandleStartMenuChoice(StartMenuChoice choice)
     {
         switch (choice)
@@ -3258,7 +3264,9 @@ public partial class GameEngine
                 flow.PokedexScreen.FormsKnown = flow.Story.Has(StoryState.FormDetectionFlag);
                 flow.PokedexScreen.Random = Randomizer.For(flow.Run);
         flow.PokedexScreen.Open(flow.Pokedex, (IsHeadless ? null : world.Portrait(InTheKitHere(PlayerIdentity.Character))), Here);
-                flow.PokedexScreen.SetHere(DexNavHereList(), flow.Map.ShownNameAt(flow.Player.GridX, flow.Player.GridY));
+                flow.PokedexScreen.SetHere(DexNavHereList(), flow.Open is { } openHere
+                    ? openHere.Map.AreaAt(openHere.Player.Pos)?.Name ?? ""
+                    : flow.Map.ShownNameAt(flow.Player.GridX, flow.Player.GridY));
                 break;
             case StartMenuChoice.Pokemon:
                 flow.State = GameState.PartyMenu;

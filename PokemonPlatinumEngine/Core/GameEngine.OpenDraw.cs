@@ -95,6 +95,30 @@ public partial class GameEngine
         openScriptWasRunning = ScriptRunning;
     }
 
+    /// <summary>
+    /// Whether an open map is steered by the camera (the stick goes the way the camera looks) and the camera by the mouse
+    /// (dragged with the left button held): set by <c>Program.Main</c> for the game's own window; a tool's or a test's
+    /// engine keeps the world's own directions (up is north), which the bot and the scenarios steer by.
+    /// </summary>
+    public bool CameraRelativeControls { get; set; }
+
+    private Vector2? openMouseWas;
+
+    /// <summary>The mouse turns the open camera while the left button is held over the picture: right and down by how far it moved.</summary>
+    private void DragTheOpenCamera()
+    {
+        if (!CameraRelativeControls) return;
+        var pointer = InputManager.Pointer;
+        if (!pointer.Held || !pointer.Inside) { openMouseWas = null; return; }
+        if (openMouseWas is { } was)
+        {
+            var moved = pointer.At - was;
+            const double PerUnit = 0.0035; // radians a layout unit (1,920 across the picture)
+            openCamera.Look(moved.X * PerUnit, moved.Y * PerUnit);
+        }
+        openMouseWas = pointer.At;
+    }
+
     /// <summary>Where the player's feet are drawn: between the field's last two ticks, by how far the next has come.</summary>
     private static OpenVec DrawnFeet(OpenField open)
     {
