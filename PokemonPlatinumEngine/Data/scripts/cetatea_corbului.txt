@@ -1,0 +1,26 @@
+# Cetatea Corbului, the castle on the crag (plan 46 · CP25). The castle is two buildings on one rock: the lower halls and
+# chapel, Ecaterina Umbrescu's Ghost gym (CetateaCorbului_Gym.txt), open from the start; and the keep above them, Team
+# Zenith's, shut "for restoration" until four badges. Then the chapters' II-2: the Stillers hold the keep's gate, and
+# Ruxandra waits inside it (CetateaCorbului_Keep1F.txt), the rival comes up the stair, and Grigore keeps the Stilling
+# machine on the roof (CetateaCorbului_KeepRoof.txt), where Murgilă is caged.
+
+# Before four badges a Stiller keeps the keep's door, and the player is walked back to the courtyard
+script KeepDoor
+  if badges >= 4 end
+  faceto player stiller_keep_door
+  speaker "Stiller"
+  say "Keep's shut. Restoration. Very old stones, very delicate work. Come back when you're somebody, kid."
+  walkto player keep_turned_back
+  end
+
+
+# The Stillers' man at the keep's door
+script KeepGuard
+  face stiller_keep_door player
+  speaker "Stiller"
+  if badges >= 4 goto Inside
+  say "The keep's being restored. By us. At night. Nothing to see. Move along."
+  end
+label Inside
+  say "Four badges, huh? The others are inside at the gate. They'll stop you. Probably."
+  end

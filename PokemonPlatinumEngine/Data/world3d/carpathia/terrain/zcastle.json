@@ -1,0 +1,18 @@
+{
+  // Cetatea Corbului (plan 46 · CP25): a shelf cut into the mountains west of Platoul Chipurilor, level with the terrace
+  // at 64 m and open to it on the east, with the hamlet on it, and the crag at its north end where the castle stands: the
+  // Ghost gym's halls and chapel, and Team Zenith's keep above them. The crag rises eight metres over the shelf on slopes
+  // a walker climbs (about 22° on the whole, 31° at the steepest), and its west side runs up into the mountains' wall.
+  // Named to be read last (the files are read in the order of their names), so the shelf cuts the ridge's mass and the
+  // mountains west of the terrace, which terrain/plateau_east.json and terrain/ridge.json raise
+  "brushes": [
+    { "kind": "plateau", "name": "Cetatea Corbului's shelf", "polygon": [[112, 124], [146, 120], [150, 218], [116, 216]], "height": 64, "falloff": 8 },
+    { "kind": "plateau", "name": "the raven's crag", "polygon": [[116, 130], [140, 130], [140, 160], [116, 160]], "height": 72, "falloff": 20 }
+  ],
+  "paint": [
+    // The crag's bare rock on its slopes, the castle's courtyard of flags on its top, and the hamlet's packed earth
+    { "cover": "Paving", "polygon": [[118, 132], [138, 132], [138, 160], [118, 160]], "minY": 71.6 },
+    { "cover": "Rock", "at": [128, 146], "radius": 30, "minY": 65.5, "maxY": 71.6 },
+    { "cover": "Path", "at": [132, 200], "radius": 12, "maxY": 64.6 }
+  ]
+}
