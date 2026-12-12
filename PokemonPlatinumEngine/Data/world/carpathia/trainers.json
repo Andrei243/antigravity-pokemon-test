@@ -3543,5 +3543,698 @@
         "personality": 2858277006
       }
     ]
+  },
+  {
+    "id": "carpathia_umbrescu_b0",
+    "name": "Ecaterina",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1200,
+    "party": [
+      {
+        "species": "Doinel",
+        "level": 13,
+        "ivScale": 12,
+        "personality": 2727925830
+      },
+      {
+        "species": "Strigoias",
+        "level": 15,
+        "ivScale": 12,
+        "personality": 2138682448
+      }
+    ]
+  },
+  {
+    "id": "carpathia_umbrescu_b1",
+    "name": "Ecaterina",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1760,
+    "party": [
+      {
+        "species": "Valvisor",
+        "level": 20,
+        "ivScale": 15,
+        "personality": 449876004
+      },
+      {
+        "species": "Doinel",
+        "level": 21,
+        "ivScale": 15,
+        "personality": 979207150
+      },
+      {
+        "species": "Strigoias",
+        "level": 22,
+        "ivScale": 15,
+        "personality": 1004944495
+      }
+    ]
+  },
+  {
+    "id": "carpathia_umbrescu_b2",
+    "name": "Ecaterina",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 2320,
+    "party": [
+      {
+        "species": "Sperietoare",
+        "level": 27,
+        "ivScale": 18,
+        "personality": 2368332115
+      },
+      {
+        "species": "Valvisor",
+        "level": 28,
+        "ivScale": 18,
+        "personality": 441020994
+      },
+      {
+        "species": "Doinel",
+        "level": 28,
+        "ivScale": 18,
+        "personality": 1214474583
+      },
+      {
+        "species": "Strigoias",
+        "level": 29,
+        "ivScale": 18,
+        "personality": 4046151735
+      }
+    ]
+  },
+  {
+    "id": "carpathia_umbrescu_b3",
+    "name": "Ecaterina",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 2800,
+    "party": [
+      {
+        "species": "Sperietoare",
+        "level": 33,
+        "ivScale": 21,
+        "personality": 886192827
+      },
+      {
+        "species": "Panusa",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 3791198820
+      },
+      {
+        "species": "Valvoara",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 1754257923
+      },
+      {
+        "species": "Doinel",
+        "level": 34,
+        "ivScale": 21,
+        "personality": 3500552959
+      },
+      {
+        "species": "Mascaron",
+        "level": 35,
+        "ivScale": 21,
+        "personality": 2059063706
+      }
+    ]
+  },
+  {
+    "id": "carpathia_umbrescu_b4",
+    "name": "Ecaterina",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3280,
+    "party": [
+      {
+        "species": "Panusa",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 1948397963
+      },
+      {
+        "species": "Valvoara",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 2233360950
+      },
+      {
+        "species": "Strigoion",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 3538471020
+      },
+      {
+        "species": "Doinatoare",
+        "level": 40,
+        "ivScale": 24,
+        "personality": 408259687
+      },
+      {
+        "species": "Pricolici",
+        "level": 41,
+        "ivScale": 24,
+        "personality": 3938463375
+      }
+    ]
+  },
+  {
+    "id": "carpathia_umbrescu_b5",
+    "name": "Ecaterina",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3760,
+    "party": [
+      {
+        "species": "Mascaron",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 2464854115
+      },
+      {
+        "species": "Strigoion",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 2524397651
+      },
+      {
+        "species": "Doinatoare",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 4066205063
+      },
+      {
+        "species": "Pricolici",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 2838651561
+      },
+      {
+        "species": "Carturel",
+        "level": 46,
+        "ivScale": 27,
+        "personality": 300126864
+      },
+      {
+        "species": "Cetatoare",
+        "level": 47,
+        "ivScale": 27,
+        "personality": 2669634905
+      }
+    ]
+  },
+  {
+    "id": "carpathia_umbrescu_b6",
+    "name": "Ecaterina",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 4160,
+    "party": [
+      {
+        "species": "Sperietoare",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 123044912
+      },
+      {
+        "species": "Mascaron",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 2457031173
+      },
+      {
+        "species": "Strigoion",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 2998172967
+      },
+      {
+        "species": "Pricolici",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 351800935
+      },
+      {
+        "species": "Carturel",
+        "level": 51,
+        "ivScale": 30,
+        "personality": 1719484512
+      },
+      {
+        "species": "Cetatoare",
+        "level": 52,
+        "ivScale": 30,
+        "personality": 584386967
+      }
+    ]
+  },
+  {
+    "id": "carpathia_umbrescu_b7",
+    "name": "Ecaterina",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 4560,
+    "party": [
+      {
+        "species": "Panusa",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 2668989064
+      },
+      {
+        "species": "Mascaron",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 165027434
+      },
+      {
+        "species": "Strigoion",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 1864541346
+      },
+      {
+        "species": "Pricolici",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 3379484642
+      },
+      {
+        "species": "Carturel",
+        "level": 56,
+        "ivScale": 31,
+        "personality": 4258794511
+      },
+      {
+        "species": "Cetatoare",
+        "level": 57,
+        "ivScale": 31,
+        "personality": 4282634258
+      }
+    ]
+  },
+  {
+    "id": "carpathia_gym_trainer_veta",
+    "name": "Veta",
+    "class": "Gym Trainer",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 360,
+    "party": [
+      {
+        "species": "Doinel",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 1027122710
+      },
+      {
+        "species": "Valvisor",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 4218712594
+      }
+    ]
+  },
+  {
+    "id": "carpathia_gym_trainer_iacob",
+    "name": "Iacob",
+    "class": "Gym Trainer",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 360,
+    "party": [
+      {
+        "species": "Strigoias",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 431828092
+      },
+      {
+        "species": "Sperietoare",
+        "level": 13,
+        "ivScale": 6,
+        "personality": 2492406911
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stiller_gate_1",
+    "name": "Stiller",
+    "class": "Stiller",
+    "ai": [
+      "CheckHp",
+      "Basic"
+    ],
+    "items": [],
+    "prizeMoney": 1400,
+    "party": [
+      {
+        "species": "Zburel",
+        "level": 34,
+        "ivScale": 10,
+        "personality": 3881139577
+      },
+      {
+        "species": "Tramvaiel",
+        "level": 35,
+        "ivScale": 10,
+        "personality": 1491894783
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stiller_gate_2",
+    "name": "Stiller",
+    "class": "Stiller",
+    "ai": [
+      "CheckHp",
+      "Basic"
+    ],
+    "items": [],
+    "prizeMoney": 1400,
+    "party": [
+      {
+        "species": "Liliacon",
+        "level": 34,
+        "ivScale": 10,
+        "personality": 3364266522
+      },
+      {
+        "species": "Harciogre",
+        "level": 35,
+        "ivScale": 10,
+        "personality": 3676801743
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ruxandra_gate",
+    "name": "Ruxandra",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "party": [
+      {
+        "species": "Sanziana",
+        "level": 36,
+        "ivScale": 24,
+        "personality": 3471184602
+      },
+      {
+        "species": "Acviltor",
+        "level": 37,
+        "ivScale": 24,
+        "personality": 322241759
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stiller_keep_1",
+    "name": "Stiller",
+    "class": "Stiller",
+    "ai": [
+      "CheckHp",
+      "Basic"
+    ],
+    "items": [],
+    "prizeMoney": 1400,
+    "party": [
+      {
+        "species": "Tantaroi",
+        "level": 34,
+        "ivScale": 10,
+        "personality": 1929081690
+      },
+      {
+        "species": "Cornviper",
+        "level": 35,
+        "ivScale": 10,
+        "personality": 3522366034
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stiller_keep_2",
+    "name": "Stiller",
+    "class": "Stiller",
+    "ai": [
+      "CheckHp",
+      "Basic"
+    ],
+    "items": [],
+    "prizeMoney": 1400,
+    "party": [
+      {
+        "species": "Namolcan",
+        "level": 35,
+        "ivScale": 10,
+        "personality": 3660690182
+      },
+      {
+        "species": "Tramvaiel",
+        "level": 35,
+        "ivScale": 10,
+        "personality": 3044883775
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stiller_keep_3",
+    "name": "Stiller",
+    "class": "Stiller",
+    "ai": [
+      "CheckHp",
+      "Basic"
+    ],
+    "items": [],
+    "prizeMoney": 1440,
+    "party": [
+      {
+        "species": "Zburel",
+        "level": 35,
+        "ivScale": 10,
+        "personality": 1121152520
+      },
+      {
+        "species": "Liliacon",
+        "level": 36,
+        "ivScale": 10,
+        "personality": 2055597203
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stiller_keep_4",
+    "name": "Stiller",
+    "class": "Stiller",
+    "ai": [
+      "CheckHp",
+      "Basic"
+    ],
+    "items": [],
+    "prizeMoney": 1440,
+    "party": [
+      {
+        "species": "Harciogre",
+        "level": 35,
+        "ivScale": 10,
+        "personality": 1553905034
+      },
+      {
+        "species": "Tantaroi",
+        "level": 35,
+        "ivScale": 10,
+        "personality": 2640262364
+      },
+      {
+        "species": "Tramvaiel",
+        "level": 36,
+        "ivScale": 10,
+        "personality": 2358358872
+      }
+    ]
+  },
+  {
+    "id": "carpathia_zenith_grigore_1",
+    "name": "Grigore",
+    "class": "Zenith Executive",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 3700,
+    "tales": [
+      "fatfrumos"
+    ],
+    "party": [
+      {
+        "species": "Coloanel",
+        "level": 36,
+        "ivScale": 22,
+        "personality": 255148300
+      },
+      {
+        "species": "Ciocanor",
+        "level": 36,
+        "ivScale": 22,
+        "personality": 989989785
+      },
+      {
+        "species": "Tramvaior",
+        "level": 36,
+        "ivScale": 22,
+        "personality": 4120353493
+      },
+      {
+        "species": "Radaskon",
+        "level": 37,
+        "ivScale": 22,
+        "personality": 4287584752
+      }
+    ]
+  },
+  {
+    "id": "carpathia_zenith_teodor_2",
+    "name": "Teodor",
+    "class": "Zenith Executive",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 5000,
+    "tales": [
+      "spiridus"
+    ],
+    "party": [
+      {
+        "species": "Valvoara",
+        "level": 49,
+        "ivScale": 26,
+        "personality": 1480726622
+      },
+      {
+        "species": "Doinatoare",
+        "level": 49,
+        "ivScale": 26,
+        "personality": 3933021101
+      },
+      {
+        "species": "Frescanta",
+        "level": 49,
+        "ivScale": 26,
+        "personality": 2399361144
+      },
+      {
+        "species": "Carturel",
+        "level": 50,
+        "ivScale": 26,
+        "personality": 3195601314
+      }
+    ]
+  },
+  {
+    "id": "carpathia_zenith_zamfira_2",
+    "name": "Zamfira",
+    "class": "Zenith Executive",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 5400,
+    "tales": [
+      "dochia"
+    ],
+    "party": [
+      {
+        "species": "Somnoros",
+        "level": 53,
+        "ivScale": 28,
+        "personality": 4072008821
+      },
+      {
+        "species": "Capraneagra",
+        "level": 53,
+        "ivScale": 28,
+        "personality": 607777382
+      },
+      {
+        "species": "Pricolici",
+        "level": 53,
+        "ivScale": 28,
+        "personality": 3313704801
+      },
+      {
+        "species": "Lupodac",
+        "level": 53,
+        "ivScale": 28,
+        "personality": 4023433537
+      },
+      {
+        "species": "Strigoion",
+        "level": 54,
+        "ivScale": 28,
+        "personality": 4255906178
+      }
+    ]
   }
 ]

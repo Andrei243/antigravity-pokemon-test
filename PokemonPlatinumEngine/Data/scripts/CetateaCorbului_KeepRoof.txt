@@ -1,0 +1,75 @@
+# The Raven's Keep, its roof (plan 46 · CP25): the chapters' II-2, its last beats. Under the open sky stands the Stilling
+# machine, a brass orrery of rings and mirrors that holds the sun by holding Murgilă, the eldest of the night's three
+# brothers, inside its rings. Executive Grigore Pendulescu, the team's clockmaker, battles beside it; beaten, he can't stop
+# it, and the player's lead breaks its last ring. Murgilă steps out, looks once at the player and goes down off the wall to
+# the west, and the evening follows him over the plateau. Zenovie is not there: on his desk a note, "It must be done before
+# the winter.", and a chain's broken link. Ruxandra comes up, reads it and says nothing. The player takes the Stillers'
+# Key from the desk, which opens the salt mine's foundry (FLAG_CARPATHIA_STILLERS_KEY). The orrery is drawn as two
+# machines and two clocks for now, and the evening over the plateau is told and lit (`lighting`) in the room: its own model,
+# the camera over the plateau and the hour released on the open map are owed (plan 46, "CP25 as built"). The lines are our
+# own.
+
+
+# Up the last stair: the machine, Murgilă in its rings and Grigore
+script OnEnter
+  if flag FLAG_CARPATHIA_STRONGHOLD_DONE end
+  scene "The Stilling machine"
+  lighting 12
+  text "The roof is open to the sky, and the sky is noon. A great brass orrery fills it, rings inside rings, every one of them hung with mirrors turned to the sun."
+  text "Inside the rings, as in a cage, stands a dark bay horse with a patient face. Its back glows like embers in a grate."
+  faceto player grigore
+  face grigore player
+  speaker "Grigore"
+  say "Careful! Careful where you put your feet. Every ring is set to the second. I made them myself, you know, every tooth."
+  say "Grigore Pendulescu, clockmaker, executive of Team Zenith. That fellow in the middle is the evening. Or he was, before I caught him."
+  say "No evening, no night, no winter. Just noon over the plateau, for ever, and nobody cold. Is that so terrible?"
+  say "You'll want to break it, I suppose. Everyone always wants to break a good clock. Over my apron, young one."
+  battle grigore as "carpathia_zenith_grigore_1"
+  speaker "Grigore"
+  say "Well wound, well wound. All right, I'll stop it. I'll just ease the escapement and..."
+  text "Grigore pulls a lever. Then another. The rings only spin faster, and the mirrors begin to shriek against each other."
+  say "It won't stop. Why won't it stop? I built it to stop! Somebody built it not to stop..."
+  text "Your Pokémon runs at the orrery before anyone can call it back, and strikes the last ring where it holds the rest."
+  effect burst 6 4 wait
+  text "The ring cracks, and all the others come apart with it, like a watch spring let go."
+  text "The horse steps out of the broken rings. It looks at you once, for a long moment, as if it is counting you."
+  hide murgila
+  text "Then it goes over the keep's west wall and down, and the evening comes after it across the plateau like a cloth pulled behind it."
+  lighting 19
+  text "The sun races down the sky. Shadows run out from every stone face on the plateau, and somewhere below, all the dogs begin to bark."
+  seen "Murgila"
+  speaker "Grigore"
+  say "Gone. Six months of work. Well. He told us it had to be done before the winter, and the winter isn't here yet."
+  hide grigore
+  text "Grigore takes off his apron, folds it neatly over the wreck, and goes down the stair."
+  text "There is a desk at the edge of the roof, under a canvas. On it, a note in a careful hand: “It must be done before the winter.”"
+  text "Beside the note lies a link of chain, broken. Nobody is sitting at the desk."
+  setflag FLAG_CARPATHIA_RUXANDRA_ON_ROOF
+  show ruxandra_roof
+  faceto player ruxandra_roof
+  text "Ruxandra comes up the stair. She reads the note twice, turns the broken link over in her fingers, and says nothing at all."
+  setflag FLAG_CARPATHIA_STILLERS_KEY
+  text "Under the note is a heavy iron key with a gold sunburst on its bow. {player} took the Stillers' Key!"
+  text "A tag on the key says: SALINA OCNEI, FOUNDRY."
+  hide ruxandra_roof
+  clearflag FLAG_CARPATHIA_RUXANDRA_ON_ROOF
+  clearflag FLAG_CARPATHIA_RUXANDRA_AT_KEEP
+  clearflag FLAG_CARPATHIA_RIVAL_AT_KEEP
+  setflag FLAG_CARPATHIA_STRONGHOLD_DONE
+  text "When you look up from the key, Ruxandra has gone down, and the stair below is quiet."
+  endscene
+  end
+
+
+# Grigore beside the machine, should he be spoken to before the scene ends
+script Grigore
+  face grigore player
+  speaker "Grigore"
+  say "Mind the rings."
+  end
+
+
+# Murgilă in the orrery's rings
+script Murgila
+  text "The horse watches you through the rings. It doesn't seem afraid. It seems to be waiting."
+  end

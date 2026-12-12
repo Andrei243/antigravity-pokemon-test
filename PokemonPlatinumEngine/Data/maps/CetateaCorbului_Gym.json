@@ -1,0 +1,187 @@
+{
+  "name": "CetateaCorbului_Gym",
+  "displayName": "Cetatea Corbului Gym",
+  "bgmTrack": "common/gym",
+  "interior": "Gym",
+  "trees": "Round",
+  "battleArena": "Gym",
+  "arenaType": "Ghost",
+  "width": 15,
+  "height": 16,
+  "ground": [
+    "###############",
+    "###############",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#######D#######"
+  ],
+  "solid": [
+    "###############",
+    "###############",
+    "#....#...#....#",
+    "#.............#",
+    "#.............#",
+    "#..#.......#..#",
+    "#.............#",
+    "##...........##",
+    "#.............#",
+    "#.............#",
+    "#..#.......#..#",
+    "#.............#",
+    "##...........##",
+    "#.............#",
+    "#.............#",
+    "#######.#######"
+  ],
+  "props": [
+    {
+      "type": "Column",
+      "x": 3,
+      "y": 5,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Column",
+      "x": 11,
+      "y": 5,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Column",
+      "x": 3,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Column",
+      "x": 11,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Headstone",
+      "x": 1,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Headstone",
+      "x": 13,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Tomb",
+      "x": 1,
+      "y": 12,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Tomb",
+      "x": 13,
+      "y": 12,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Statue",
+      "x": 5,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Statue",
+      "x": 9,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 15,
+      "targetMap": "Carpathia",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "carpathia_gym_trainer_veta",
+      "name": "Veta",
+      "npcType": "nun",
+      "x": 3,
+      "y": 8,
+      "facing": "Right",
+      "trainer": {
+        "id": "carpathia_gym_trainer_veta",
+        "name": "Veta",
+        "trainerClass": "Gym Trainer",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Gym Trainer Veta: Mind the candles. They go out when someone new walks in, and they don't like to.",
+        "dialogueAfter": "Gym Trainer Veta: There, they're lit again. They've decided you can stay.",
+        "sightRange": 4
+      }
+    },
+    {
+      "id": "carpathia_gym_trainer_iacob",
+      "name": "Iacob",
+      "npcType": "gentleman",
+      "x": 11,
+      "y": 7,
+      "facing": "Left",
+      "trainer": {
+        "id": "carpathia_gym_trainer_iacob",
+        "name": "Iacob",
+        "trainerClass": "Gym Trainer",
+        "party": [],
+        "prizeMoney": 300,
+        "dialogueBefore": "Gym Trainer Iacob: I keep the chapel's keys. All of them, except the one to the keep. Nobody gives me that one.",
+        "dialogueAfter": "Gym Trainer Iacob: Go on, then. She's by the altar, with her back to you. She always knows anyway.",
+        "sightRange": 4
+      }
+    },
+    {
+      "id": "gym_guide",
+      "name": "Gym Guide",
+      "npcType": "gentleman",
+      "x": 5,
+      "y": 13,
+      "facing": "Right",
+      "script": "GymGuide"
+    },
+    {
+      "id": "umbrescu",
+      "name": "Ecaterina",
+      "npcType": "umbrescu",
+      "x": 7,
+      "y": 3,
+      "facing": "Down",
+      "script": "Leader"
+    }
+  ],
+  "wildEncounters": []
+}

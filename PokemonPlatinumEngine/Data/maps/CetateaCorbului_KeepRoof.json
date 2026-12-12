@@ -1,0 +1,125 @@
+{
+  "name": "CetateaCorbului_KeepRoof",
+  "displayName": "The Raven's Keep, the roof",
+  "bgmTrack": "carpathia/pescarusa",
+  "interior": "Lab",
+  "trees": "Round",
+  "signboards": [],
+  "wildEncounters": [],
+  "width": 13,
+  "height": 12,
+  "ground": [
+    "#############",
+    "#############",
+    "#############",
+    "#############",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#############"
+  ],
+  "solid": [
+    "#############",
+    "#############",
+    "#############",
+    "#############",
+    "#...##.####.#",
+    "#........##.#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#.#.........#",
+    "#...........#",
+    "#############"
+  ],
+  "props": [
+    {
+      "type": "SideStairsDown",
+      "x": 9,
+      "y": 4,
+      "width": 2,
+      "depth": 2
+    },
+    {
+      "type": "LabMachine",
+      "x": 4,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "LabMachine",
+      "x": 8,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Clock",
+      "x": 5,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Clock",
+      "x": 7,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "LabDesk",
+      "x": 2,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 8,
+      "sourceY": 4,
+      "targetMap": "CetateaCorbului_Keep3F",
+      "targetX": 5,
+      "targetY": 6,
+      "targetFacing": "Right"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "grigore",
+      "name": "Grigore",
+      "npcType": "grigore",
+      "x": 6,
+      "y": 7,
+      "facing": "Down",
+      "script": "Grigore",
+      "hiddenBy": "FLAG_CARPATHIA_STRONGHOLD_DONE"
+    },
+    {
+      "id": "murgila",
+      "name": "Murgilă",
+      "npcType": "Pokemon",
+      "species": "Murgila",
+      "x": 6,
+      "y": 5,
+      "facing": "Down",
+      "script": "Murgila",
+      "hiddenBy": "FLAG_CARPATHIA_STRONGHOLD_DONE"
+    },
+    {
+      "id": "ruxandra_roof",
+      "name": "Ruxandra",
+      "npcType": "ruxandra",
+      "x": 3,
+      "y": 9,
+      "facing": "Up",
+      "shownBy": "FLAG_CARPATHIA_RUXANDRA_ON_ROOF"
+    }
+  ]
+}

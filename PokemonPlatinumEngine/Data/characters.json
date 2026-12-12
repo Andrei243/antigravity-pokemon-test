@@ -826,6 +826,8 @@
     // Plan 46 · CP24: Lavinia Cântărescu, the capital's Sound leader and the opera's first soprano, tall, her black hair
     // up in a bun, a long gown of deep red under a white shawl, gold at her ears (the shawl's fringe is owed to the kit)
     "cantarescu": { "skin": "#ecd0b8", "hairColor": "#1e1a1e", "hair": "Bun", "top": "#9a1e2a", "accent": "#f2ece0", "bottom": "#9a1e2a", "shoes": "#2a1a1e", "eyes": "#3a2a2a", "skirt": true, "lashes": true, "build": "Adult", "height": 1.08 },
+    "umbrescu": { "skin": "#e4c8b4", "hairColor": "#2a2230", "hair": "Long", "top": "#2e2a3e", "accent": "#c8b8e0", "bottom": "#26222e", "shoes": "#1a161e", "eyes": "#4a3a5a", "coat": true, "scarf": true, "lashes": true, "build": "Adult", "height": 1.06 },
+    "grigore": { "skin": "#e0b894", "hairColor": "#8a8a8e", "hair": "Short", "top": "#f2f2ee", "accent": "#d4a830", "bottom": "#6a4a30", "shoes": "#3a2a20", "eyes": "#3a3a3a", "mustache": true, "glasses": "#d4a830", "vest": "#7a5232", "build": "Adult", "height": 0.98 },
     "carpathia_mom": { "skin": "#e0b894", "hairColor": "#5a3a26", "hair": "Bun", "top": "#f2ece0", "accent": "#2a5a8a", "bottom": "#4a4a6a", "shoes": "#3a302a", "eyes": "#4a3a2a", "apron": "#c8a04a", "skirt": true, "lashes": true, "build": "Adult", "height": 1.0 },
     // The South and East Provinces' three Gym Leaders (plan 34 · PD3), our own looks: Katy, Cortondo's baker, plump and
     // smiling, short ginger hair, a yellow apron over a brown dress; Brassius, Artazon's sculptor, tall, his green hair

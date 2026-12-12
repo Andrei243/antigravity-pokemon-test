@@ -1,0 +1,77 @@
+# Cetatea Corbului Gym (plan 46 · CP25): Ecaterina Umbrescu's, the Ghost gym in the castle's lower halls and chapel on
+# the crag, open from the start (the keep above is Team Zenith's). She was Doina's student and keeps the old ones' candles;
+# her trial, a candle walk through the halls at night, is owed (the chapters' section 4); her battle is here. The gyms are
+# taken in any order (decision 8): her team is scaled to the badges the challenger holds, the first three won at 15, 22
+# and 29 and the fourth to the eighth at 35 to 57 (Data/world/carpathia/trainers.json: carpathia_umbrescu_b0 to _b7),
+# Cetatoare her ace from the sixth. After the badge she tells the Vârcolac's tale by the chapel's window as the moon
+# rises (the chapters' table puts it on the chapel's roof; the roof's scene is owed with the open map's moon). The lines
+# are our own.
+
+
+script GymGuide
+  speaker "Gym Guide"
+  if badge ghost goto Won
+  say "Ecaterina's Ghost types slip past a Normal type's punches and go right through a Fighting type's. Something Dark makes them nervous."
+  end
+label Won
+  say "The Ghost Badge! Did she tell you about the wolf that eats the moon? Then you'll be looking up at night for weeks."
+  end
+
+
+script Leader
+  face umbrescu player
+  speaker umbrescu "Ecaterina"
+  if badge ghost goto Won
+  scene "Ecaterina"
+  say "Shh. Listen. Every hall in this castle has a draught, and every draught has a voice. Tonight they're all talking about you."
+  say "I'm Ecaterina Umbrescu. I keep the chapel, and the candles, and whatever comes to warm its hands at them."
+  say "Professor Lupescu taught me to write down what the old ones say. She never said anything about battling them. Let's see how it goes."
+  if badges >= 7 goto Held7
+  if badges >= 6 goto Held6
+  if badges >= 5 goto Held5
+  if badges >= 4 goto Held4
+  if badges >= 3 goto Held3
+  if badges >= 2 goto Held2
+  if badges >= 1 goto Held1
+  battle self as "carpathia_umbrescu_b0"
+  goto Beaten
+label Held1
+  battle self as "carpathia_umbrescu_b1"
+  goto Beaten
+label Held2
+  battle self as "carpathia_umbrescu_b2"
+  goto Beaten
+label Held3
+  battle self as "carpathia_umbrescu_b3"
+  goto Beaten
+label Held4
+  battle self as "carpathia_umbrescu_b4"
+  goto Beaten
+label Held5
+  battle self as "carpathia_umbrescu_b5"
+  goto Beaten
+label Held6
+  battle self as "carpathia_umbrescu_b6"
+  goto Beaten
+label Held7
+  battle self as "carpathia_umbrescu_b7"
+label Beaten
+  say "The candles are all leaning toward you. That only happens when they've made up their minds."
+  givebadge ghost
+  text "{player} received the Ghost Badge from Ecaterina!"
+  defeat "carpathia_gym_trainer_veta"
+  defeat "carpathia_gym_trainer_iacob"
+  endscene
+  scene "The Varcolacs tale"
+  text "Ecaterina pinches out the candles one by one until only the chapel's high window is bright. The moon is coming up over the crag."
+  say "There's a land, the old women say, where there's no sun at all, only a dark sky and the dogs of the dark that live under it."
+  say "The king of that land sends his vârcolaci up to eat the moon. They bite, and the moon goes red and thin, and everyone below bangs on pots."
+  say "But the moon is too hot to hold, or too cold. They always let go. It always comes back whole. That's the part the old women like best."
+  say "Tell it in a battle and the light goes out of the field. The dark ones fight harder for it, and nobody can quite see where to strike."
+  tale learn "varcolac"
+  say "I see the lights in the keep upstairs at all hours. Zenith says it's restoration. Nobody restores a castle at three in the morning."
+  endscene
+  end
+label Won
+  say "Come back after dark sometime. The chapel's better with the candles lit, and the old ones are better company than they look."
+  end

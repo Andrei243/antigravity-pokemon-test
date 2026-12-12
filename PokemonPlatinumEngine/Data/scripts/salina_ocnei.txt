@@ -2,8 +2,8 @@
 # in the foundry past the salt lake; their man at the gallery turns everyone back until five of Carpathia's badges are
 # held (the chapters' II-3 comes at five). Executive Zamfira Lănțoiu battles the player on the lake's landing, has the
 # chains carried out by the mine's old lift and goes with them, and drops her ledger. The Stillers' Key that opens the
-# foundry's door is the chapters' II-2 (CP25), and the boat on the lake a set piece still owed: until then the
-# foundry's chamber stands open and the boat is only told of. The lines are our own.
+# foundry's door opens to the Stillers' Key from the castle's keep, the chapters' II-2 (CP25: FoundryDoor), and the boat
+# on the lake is a set piece still owed: until then it is only told of. The lines are our own.
 
 
 # A step past the Stillers' man in the gallery: turned back without five badges
@@ -51,4 +51,17 @@ script Zamfira
   text "A column of numbers, every one of them ticked. A drawing of three heads on one neck. And under it, in a neat hand:"
   text "'Two tales to hold it: the sun's and the moon's.'"
   endscene
+  end
+
+
+# (CP25) The foundry's iron door on the way past the lake: the Stillers' Key from the castle's keep opens it
+script FoundryDoor
+  if flag FLAG_CARPATHIA_STILLERS_KEY goto Key
+  text "An iron door shuts the passage, a gold sunburst bolted to its middle. It's locked, and it doesn't so much as rattle."
+  walkto player foundry_turned_back
+  end
+label Key
+  if flag FLAG_CARPATHIA_FOUNDRY_OPEN end
+  setflag FLAG_CARPATHIA_FOUNDRY_OPEN
+  text "The Stillers' Key turns in the iron door's lock with a long, unwilling groan, and the door swings back on the foundry."
   end
