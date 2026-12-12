@@ -10228,6 +10228,33 @@ way -
   Dyer> Bring me a garment and a berry, and I'll give it a colour that's all yours.
   Dyer> Done! Let it dry a little and the colour will stay put.
   * open Wardrobe dye:mall_nine
+=== Sindrilesti_Gym.GymGuide
+from Gym Guide at 5,13 of Sindrilesti_Gym
+way -
+  Gym Guide> Toma's Grass types grow back as fast as you cut them. Fire burns them, and Flying, Ice, Poison and Bug wear them down.
+=== Sindrilesti_Gym.Leader
+from Toma at 7,3 of Sindrilesti_Gym
+way 0
+  Toma> Mind the floor, I laid it myself. I'm Toma Lemnaru. I carve gates, mostly. Doors, spoons, the odd church.
+  Toma> Wood remembers how it grew. Every ring is a year it held on. Let's see how many rings your team has!
+  Toma> Clean through the grain. I couldn't have cut it better myself. That's the Grass Badge, carved from a pear tree.
+  > Lucas received the Grass Badge from Toma!
+  Toma> Every leader keeps a tale. Mine is told at the carved gate in the old forest, west of the village. Come and find me.
+  * scene Sindrilesti_Gym.Toma
+  * battle carpathia_lemnaru_b0 Won
+  * fanfare FanfareBadge
+  * defeat carpathia_gym_trainer_mihaela
+  * defeat carpathia_gym_trainer_grigore
+  * endscene
+  + FLAG_CARPATHIA_LEMNARU_AT_GATE
+  + beaten carpathia_gym_trainer_grigore
+  + beaten carpathia_gym_trainer_mihaela
+  + beaten carpathia_lemnaru_b0
+  = badges Carpathia 0 -> 10000
+  + seen Sindrilesti_Gym.Toma
+way 1, from answer 1
+  * battle carpathia_lemnaru_b0 Lost
+  * scene over, unseen
 === SkullManor.GuzmaInside
 from Guzma at 7,5 of SkullManor
 way 0
