@@ -503,7 +503,7 @@ internal sealed class Hospitality : BattleEffect
     public override void OnEntry(IBattleContext ctx, Battler self)
     {
         foreach (var ally in ctx.Everyone.Where(b => b != self && b.Side == self.Side).ToList())
-            if (ally.Pokemon!.CurrentHP < ally.Pokemon.MaxHP)
+            if (ally.Pokemon!.CurrentHP < ally.Pokemon.MaxHP && !ctx.HealBlocked(ally))
                 ctx.RestoreHp(ally, Formulas.Divide(ally.Pokemon.MaxHP, 4), Text.Of("battle.hospitality", ("pokemon", ally.Name)));
     }
 }

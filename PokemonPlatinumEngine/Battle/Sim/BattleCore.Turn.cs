@@ -463,7 +463,8 @@ public sealed partial class BattleCore
     private void PoisonHeal(Battler b)
     {
         var p = b.Pokemon!;
-        if (p.CurrentHP < p.MaxHP) RestoreHp(b, Formulas.Divide(p.MaxHP, 8), Text.Of("battle.restoredHpUsingIts", ("pokemon", b.Name), ("ability", AbilityOf(b))));
+        // (a Heal Block of the later rules turns the heal down, and the poison still does nothing: Ruleset.HealBlockStopsEveryHeal)
+        if (p.CurrentHP < p.MaxHP && !HealBlocked(b)) RestoreHp(b, Formulas.Divide(p.MaxHP, 8), Text.Of("battle.restoredHpUsingIts", ("pokemon", b.Name), ("ability", AbilityOf(b))));
     }
 
     /// <summary><c>BattleSystem_SetupNextTurn</c>: a sleeper is in the middle of nothing.</summary>

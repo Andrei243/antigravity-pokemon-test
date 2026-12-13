@@ -323,6 +323,91 @@ public class BattleLeadsTests
         Assert.Equal(40, starly.CurrentHP);
     }
 
+    // An ability's heal under a Heal Block. Platinum's asks nothing of an ability (no subscript of Water Absorb's, the
+    // weather's or Poison Heal's reads BATTLEMON_HEAL_BLOCK_TURNS); the later games' turns down every this.heal()
+    // (data/abilities.ts: Water Absorb, Volt Absorb, Dry Skin, Earth Eater, Rain Dish, Ice Body, Poison Heal,
+    // Hospitality), while Regenerator's pokemon.heal() goes round it
+
+    [Theory]
+    [InlineData("Vaporeon", "Water Absorb", "Water Gun", false)]
+    [InlineData("Vaporeon", "Water Absorb", "Water Gun", true)]
+    [InlineData("Jolteon", "Volt Absorb", "Thunder Shock", false)]
+    [InlineData("Jolteon", "Volt Absorb", "Thunder Shock", true)]
+    [InlineData("Toxicroak", "Dry Skin", "Water Gun", false)]
+    [InlineData("Toxicroak", "Dry Skin", "Water Gun", true)]
+    [InlineData("Orthworm", "Earth Eater", "Mud-Slap", false)]
+    [InlineData("Orthworm", "Earth Eater", "Mud-Slap", true)]
+    public void UnderTheModernRulesAHealBlockLeavesAnAbsorbedMoveHarmlessAndHealingNothing(string species, string ability, string move, bool modern)
+    {
+        // waterabsorb: onTryHit returns null whatever this.heal() answers, so the move is still taken in
+        var holder = With(Mon(species, 50, "Growl"), ability: ability);
+        holder.CurrentHP = 60;
+        var core = Wild(holder, Mon("Bidoof", 50, move), rules: modern ? Modern : Ruleset.Platinum);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        Turn(core);
+        Assert.Equal(modern ? 60 : 60 + holder.MaxHP / 4, holder.CurrentHP);
+    }
+
+    [Theory]
+    [InlineData("Ludicolo", "Rain Dish", BattleWeather.Rain, 16, false)]
+    [InlineData("Ludicolo", "Rain Dish", BattleWeather.Rain, 16, true)]
+    [InlineData("Spheal", "Ice Body", BattleWeather.Hail, 16, false)]
+    [InlineData("Spheal", "Ice Body", BattleWeather.Hail, 16, true)]
+    [InlineData("Toxicroak", "Dry Skin", BattleWeather.Rain, 8, false)]
+    [InlineData("Toxicroak", "Dry Skin", BattleWeather.Rain, 8, true)]
+    public void UnderTheModernRulesAHealBlockKeepsTheWeathersAbilitiesFromHealing(string species, string ability, BattleWeather sky, int share, bool modern)
+    {
+        var holder = With(Mon(species, 50, "Growl"), ability: ability);
+        holder.CurrentHP = 100;
+        var core = Wild(holder, Mon("Bidoof", 50, "Growl"), rules: modern ? Modern : Ruleset.Platinum, sky: sky);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        Turn(core);
+        Assert.Equal(modern ? 100 : 100 + holder.MaxHP / share, holder.CurrentHP);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void UnderTheModernRulesAHealBlockedPoisonHealNeitherHurtsNorHeals(bool modern)
+    {
+        // poisonheal: onDamage heals and returns false, so the poison's damage is gone whether the heal is or not
+        var gliscor = With(Mon("Gliscor", 50, "Growl"), ability: "Poison Heal");
+        gliscor.CurrentHP = 100;
+        gliscor.Status = StatusCondition.Poison;
+        var core = Wild(gliscor, Mon("Bidoof", 50, "Growl"), rules: modern ? Modern : Ruleset.Platinum);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        Turn(core);
+        Assert.Equal(modern ? 100 : 100 + gliscor.MaxHP / 8, gliscor.CurrentHP);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void UnderTheModernRulesHospitalityDoesNotHealAHealBlockedAlly(bool modern)
+    {
+        // hospitality: this.heal(ally.baseMaxhp / 4, ally, pokemon), which the ally's own Heal Block turns down
+        var snorlax = Mon("Snorlax", 50, "Growl");
+        snorlax.CurrentHP = 100;
+        var core = Doubles(new[] { snorlax, Mon("Bidoof", 50, "Growl"), With(Mon("Sinistcha", 50, "Growl"), ability: "Hospitality") },
+            new[] { Mon("Bidoof", 50, "Growl"), Mon("Bidoof", 50, "Growl") }, rules: modern ? Modern : Ruleset.Platinum);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        core.Submit(BattleChoice.Fight(Mine, 0), BattleChoice.Switch(Mine2, 2), BattleChoice.Fight(Foe, 0), BattleChoice.Fight(Foe2, 0));
+        Assert.Equal("Sinistcha", core.At(Mine2).Pokemon!.Species.Name);
+        Assert.Equal(modern ? 100 : 100 + snorlax.MaxHP / 4, snorlax.CurrentHP);
+    }
+
+    [Fact]
+    public void UnderTheModernRulesRegeneratorStillHealsAHealBlockedPokemonAsItLeaves()
+    {
+        // regenerator: pokemon.heal(), not this.heal(), so no onTryHeal is asked
+        var slowbro = With(Mon("Slowbro", 50, "Growl"), ability: "Regenerator");
+        slowbro.CurrentHP = 100;
+        var core = Wild(slowbro, Mon("Bidoof", 50, "Growl"), rules: Modern, bench: Mon("Snorlax", 50, "Growl"));
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        SwitchTo(core, 1);
+        Assert.Equal(100 + slowbro.MaxHP / 3, slowbro.CurrentHP);
+    }
+
     // ---------------------------------------------------------------- what a record knows of species caught
 
     [Fact]

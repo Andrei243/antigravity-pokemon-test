@@ -12,7 +12,9 @@ now. A fourth pass on 2026-12-13 mended seven more (a shape shown on its own lin
 a giant, the log's writes off a frame's path, the PACKS order, the fuzz test's last check and the photo tour's
 blink), and read Platinum's Heal Block, which needs no mend; they too are gone from here. A fifth pass the same day
 mended five more (a Repeat Ball at an SOS ally replayed, the field sprites let go, Heal Block and held items under
-the modern rules, the bag's own line for an Egg and the data archive's count test); gone from here as well.
+the modern rules, the bag's own line for an Egg and the data archive's count test); gone from here as well. A sixth
+pass the same day mended two more (abilities' heals under a modern Heal Block, and the `amity` mode's two runs that
+differed), gone from here too.
 
 ## 1. Wants your ruling or your acceptance
 
@@ -25,7 +27,6 @@ Each of these was read and is true; what the game should do is yours to say.
 ## 2. Real, read, and more than the pass had time for
 
 - 1.9: BuildSave drops SaveData.Receipts. Loses six Pokemon only if a move is cut between its 2nd and 3rd write AND the receiving save is damaged in both copies. Carrying receipts through the running game risks putting the six back twice unless CONTINUE is shown never to apply a save read before Resolve or a title-side move; that needs the title's reading order followed end to end.
-- section 3's end, what the held items' mend of 2026-12-13 left: under the modern rules an ability's heal (Rain Dish, Ice Body, Dry Skin, Water Absorb, Volt Absorb and their kin, Poison Heal, Hospitality) still heals a Pokemon under a Heal Block, which Showdown's `onTryHeal` turns down; only Cheek Pouch asks. The same `IBattleContext.ItemHealBlocked` question (or one beside it for abilities) at each, with a test each; it may move modern golden battles. Platinum's Heal Block stops none of them and is right as it is.
 - section 5 (all four: GivePokemon, fly/teleport/escape, defeat, a trade in HeadlessScriptHost). Only `defeat` was read (it is as the lead says; the headless host has only the one map a test hands it). The mend moves rules out of the game's host into something both hosts call and rewrites scripts.txt: a session of its own.
 
 
@@ -35,14 +36,13 @@ Leads of the report that nobody has checked a second time yet.
 
 - 8.5: the five of Unova (Dreamyard ball 3, Route 22 ball 14, Route 11 person 4, Lacunosa person 4, Virbank person 3). Black 2's source is not among the importer's caches on this machine.
 
-- New, found 2026-12-13 while checking the field sprites: two runs of the same build of the harness's `amity` shots (`SHOTS_FILTER=am6`) are not the same picture. Every one of the forty differs in about 0.1% of its pixels, all in the water's glints and the flecks of the trees and grass, never in a person or a Pokemon, though the harness promises the same pictures every run. Something those draw is timed by more than the harness's counted clock. Not traced.
-
 ## 4. Small points the review of the fixes raised
 
 None of these makes a fix wrong; each is a gap or a rough edge the reviewer named and nobody closed.
 
 - **1.9 lead: the engine's own half of the trade fix has no test, and its memory is the process's** (PokemonPlatinumEngine/Core/GameEngine.GlobalLink.cs:59-90; PokemonPlatinumEngine/Core/GameEngine.cs:1207-1208): Only OnlineClient.Apply's rule is tested, with a fake keeper; GameEngine's SaveKeeper.EnsureSaved, tradeNotSaved and its clearing in WriteSave are unexercised (the report says so). The flag is not saved and not cleared on loading a game, which is harmless today since a running game has no way back to the title and a fresh process starts from a save that holds the given Pokemon. WriteSave also refuses for a run that has ended, in which case the receipt is never acknowledged, which matches the ruling ('stays open on the server'). *Suggested:* Optional: a headless test that makes the slot unwritable, applies a receipt twice and then lets the write through.
 - **2.11 lead: Toxic Debris in a Battle Royal now lays spikes on the side its holder shares** (PokemonPlatinumEngine/Battle/Effects/LaterAbilityEffects.cs:335-341): Before, a rival of the same side hitting the holder scattered nothing. Now AreFoes is true for any other place, so the spikes go round attacker.Side, which in a Royal's two-side layout is also the holder's own side and the third rival's. It follows Showdown's free-for-all rule as far as shared sides allow and is recorded in rulings.md, and Stone Axe already behaves this way; noted because it is a change of behaviour with no test of its own. *Suggested:* None needed unless the user would rather a rival's hit scatter nothing, as before.
+- **Sixth pass, abilities under a Heal Block: G-Max Finale heals a blocked ally** (PokemonPlatinumEngine/Battle/Sim/BattleCore.Dynamax.cs:606-608): found while every heal of the battle code was listed. Its heal of each of the user's side asks nobody's Heal Block, where Showdown's `this.heal(pokemon.maxhp / 6, pokemon, source, move)` is turned down by the ally's own `onTryHeal`. The other heals of another (Heal Pulse, Floral Healing, Life Dew, Jungle Healing) already ask. *Suggested:* the target's `HealBlockTurns` asked there, with a test of a Dynamaxed Alcremie and a blocked partner.
 
 ## 5. Not verified
 

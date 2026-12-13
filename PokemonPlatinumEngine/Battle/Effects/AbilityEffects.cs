@@ -27,7 +27,8 @@ internal sealed class AbsorbType(PokemonType type) : BattleEffect
     {
         if (move.Type != type || attacker == self) return false;
         var p = self.Pokemon!;
-        if (p.CurrentHP >= p.MaxHP) ctx.Announce(Text.Of("battle.madeUseless", ("pokemon", self.Name), ("ability", ctx.AbilityOf(self)), ("move", move.DisplayName)));
+        // (under a Heal Block of the later rules the move is still taken in, and heals nothing: Ruleset.HealBlockStopsEveryHeal)
+        if (p.CurrentHP >= p.MaxHP || ctx.HealBlocked(self)) ctx.Announce(Text.Of("battle.madeUseless", ("pokemon", self.Name), ("ability", ctx.AbilityOf(self)), ("move", move.DisplayName)));
         else ctx.RestoreHp(self, p.MaxHP / 4, Text.Of("battle.restoredItsHp", ("pokemon", self.Name), ("ability", ctx.AbilityOf(self))));
         return true;
     }
@@ -648,7 +649,7 @@ internal sealed class WeatherHealer(BattleWeather weather) : BattleEffect
     public override void UnderTheWeather(IBattleContext ctx, Battler self, BattleWeather over)
     {
         var p = self.Pokemon!;
-        if (over != weather || p.CurrentHP >= p.MaxHP) return;
+        if (over != weather || p.CurrentHP >= p.MaxHP || ctx.HealBlocked(self)) return;
         ctx.RestoreHp(self, Formulas.Divide(p.MaxHP, 16), Text.Of("battle.restoredALittleHp", ("pokemon", self.Name), ("ability", ctx.AbilityOf(self))));
     }
 }
@@ -664,8 +665,11 @@ internal sealed class DrySkin : BattleEffect
     public override void UnderTheWeather(IBattleContext ctx, Battler self, BattleWeather over)
     {
         var p = self.Pokemon!;
-        if (over == BattleWeather.Rain && p.CurrentHP < p.MaxHP)
-            ctx.RestoreHp(self, Formulas.Divide(p.MaxHP, 8), Text.Of("battle.tookInTheRain", ("pokemon", self.Name), ("ability", ctx.AbilityOf(self))));
+        if (over == BattleWeather.Rain)
+        {
+            if (p.CurrentHP < p.MaxHP && !ctx.HealBlocked(self))
+                ctx.RestoreHp(self, Formulas.Divide(p.MaxHP, 8), Text.Of("battle.tookInTheRain", ("pokemon", self.Name), ("ability", ctx.AbilityOf(self))));
+        }
         else if (over == BattleWeather.Sun)
             ctx.LoseHp(self, Formulas.Divide(p.MaxHP, 8), Text.Of("battle.suffersInTheSun", ("pokemon", self.Name), ("ability", ctx.AbilityOf(self))));
     }

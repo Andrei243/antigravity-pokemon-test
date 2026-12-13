@@ -278,9 +278,13 @@ public sealed class Ruleset
     /// <c>onTryHeal</c> turns down every heal but a Z-Power's, and a healing berry's <c>onTryEatItem</c>, which asks
     /// <c>TryHeal</c> first and so leaves the berry uneaten): Leftovers, Black Sludge, a Shell Bell and an Enigma Berry
     /// give nothing, a Sitrus, Oran or flavour berry stays held, and a berry eaten out of turn (Pluck, Bug Bite, Fling)
-    /// is gone and heals nothing. In Platinum no item's heal asks after a Heal Block.
+    /// is gone and heals nothing. So does an ability's (every <c>this.heal()</c> of <c>data/abilities.ts</c>): Water
+    /// Absorb, Volt Absorb, Dry Skin and Earth Eater still take the move in and heal nothing, Rain Dish, Ice Body and
+    /// Dry Skin's rain give nothing, Poison Heal neither hurts nor heals, and Hospitality passes a blocked ally by;
+    /// Regenerator, whose <c>pokemon.heal()</c> asks nothing, still heals. In Platinum no item's or ability's heal asks
+    /// after a Heal Block: only the moves, the drains, Leech Seed, Present and a Wish do.
     /// </summary>
-    public bool HealBlockStopsItems { get; private init; }
+    public bool HealBlockStopsEveryHeal { get; private init; }
 
     /// <summary>
     /// Inner Focus, Oblivious, Own Tempo and Scrappy keep an Intimidate off their holder's Attack (Generation 8 on;
@@ -528,7 +532,7 @@ public sealed class Ruleset
         SynchronizeKeepsBadPoison = true,
         WeightBandsFromTheirMark = true,
         FlavorBerriesInAPinch = true,
-        HealBlockStopsItems = true,
+        HealBlockStopsEveryHeal = true,
         IntimidateKeptOff = true,
         EffectSporeOutOfAHundred = true,
         ShedSkinChance = 33,
