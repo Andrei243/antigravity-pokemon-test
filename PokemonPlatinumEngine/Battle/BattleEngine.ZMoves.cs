@@ -51,6 +51,10 @@ public partial class BattleEngine
         return true;
     }
 
+    /// <summary>Whether the move in this position, chosen now, would go as a Z-Move: as <see cref="WithZArmed"/> will make it (a Heal Block lets a Z-Move through).</summary>
+    private bool ZArmedFor(Battler mine, int move) =>
+        ZArmed && CanZMoveNow && move >= 0 && !choices.Values.Any(c => c.ZMove) && core.CanUseZMove(mine, move);
+
     /// <summary>A move chosen with the Z-Power armed: its Z-Move where it has one, an Ultra Burst where one can be had.</summary>
     private BattleChoice WithZArmed(BattleChoice choice)
     {

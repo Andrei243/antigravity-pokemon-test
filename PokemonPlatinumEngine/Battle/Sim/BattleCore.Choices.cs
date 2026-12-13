@@ -38,7 +38,7 @@ public sealed partial class BattleCore
     /// Why a move can't be picked, in the original's order of reasons: disabled, the same move twice under a
     /// Torment, a taunt, sealed, Gravity, kept from healing, an Encore, a Choice item, no PP. Null when it can.
     /// </summary>
-    public string? WhyNotMove(Battler b, Move move, bool ignorePp = false)
+    public string? WhyNotMove(Battler b, Move move, bool ignorePp = false, bool asZMove = false)
     {
         var mine = At(b.Place);
         var v = mine.Volatile;
@@ -59,7 +59,7 @@ public sealed partial class BattleCore
         // A sky battle refuses the moves that need the ground (plan 14 · B2)
         if (NotInTheAir(mine, move) is { } grounded) return grounded;
         if (Field.Gravity && FailsUnderGravity(data)) return Text.Of("battle.cantUseBecauseOf", ("pokemon", mine.Name), ("move", move.DisplayName));
-        if (v.HealBlockTurns > 0 && IsHealingMove(data)) return Text.Of("battle.cantUseWhileIt", ("pokemon", mine.Name), ("move", move.DisplayName));
+        if (v.HealBlockTurns > 0 && !asZMove && HealBlockStops(data)) return Text.Of("battle.cantUseWhileIt", ("pokemon", mine.Name), ("move", move.DisplayName));
         if (v.Encored != null && v.Encored != data && mine.Pokemon!.Moves.Any(m => m.Data == v.Encored))
             return Text.Of("battle.canOnlyUseAfter", ("pokemon", mine.Name), ("move", v.Encored.DisplayName));
         if (mine.ChoiceLock != null && mine.ChoiceLock != move && mine.Pokemon!.Moves.Contains(mine.ChoiceLock) && BattleEffects.Of(mine).Any(e => e.LocksMoveChoice))
@@ -101,7 +101,7 @@ public sealed partial class BattleCore
                 if (choice.Move < 0 || choice.Move >= moves.Count)
                     return UsableMoves(b).Count == 0 ? null : Text.Of("battle.stillHasMovesIt", ("pokemon", b.Name));
                 // A move chosen to Dynamax with is held to what keeps a Max Move back (plan 06 · R22)
-                var noMove = choice.Dynamax ? WhyNotMaxMove(b, moves[choice.Move]) : WhyNotMove(b, moves[choice.Move]);
+                var noMove = choice.Dynamax ? WhyNotMaxMove(b, moves[choice.Move]) : WhyNotMove(b, moves[choice.Move], asZMove: choice.ZMove);
                 // And in a triple battle a move aimed at one Pokémon is aimed within its user's reach (plan 14 · B6)
                 if (noMove == null && IsTriple && choice.Target is { } aimed && moves[choice.Move].Data.Target == MoveTarget.Selected
                     && !GetsTo(b, At(aimed), moves[choice.Move].Data))

@@ -604,7 +604,8 @@ public sealed partial class BattleCore
                 }
                 break;
             case "G-Max Finale":
-                foreach (var b in AlliesAndSelf(user).Where(b => b.Pokemon!.CurrentHP < b.Pokemon.MaxHP))
+                // (each of the side's own Heal Block turns its share down: healblock's onTryHeal, 2026-12-13)
+                foreach (var b in AlliesAndSelf(user).Where(b => b.Pokemon!.CurrentHP < b.Pokemon.MaxHP && b.Volatile.HealBlockTurns == 0))
                     RestoreHp(b, Math.Max(1, b.Pokemon!.MaxHP / 6), Text.Of("battle.regainedHealth", ("user", b.Name)));
                 break;
             case "G-Max Sweetness":

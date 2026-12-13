@@ -595,11 +595,11 @@ public sealed partial class BattleCore
         CureStatus(t, Text.Of("battle.burnWasHealed", ("target", t.Name)));
     }
 
-    /// <summary>Floral Healing: half the target's HP, rounded up, or two thirds on Grassy Terrain; not to one whose HP is full.</summary>
+    /// <summary>Floral Healing: half the target's HP, rounded up, or two thirds on Grassy Terrain; not to one whose HP is full, nor to one under a Heal Block (its onTryHeal).</summary>
     private bool FloralHealing(Battler t)
     {
         var p = t.Pokemon!;
-        if (t.HasSubstitute || p.CurrentHP >= p.MaxHP) return Fails();
+        if (t.HasSubstitute || p.CurrentHP >= p.MaxHP || t.Volatile.HealBlockTurns > 0) return Fails();
         int amount = Field.Has(FieldCondition.GrassyTerrain) ? Formulas.Modify(p.MaxHP, 2732) : (p.MaxHP + 1) / 2;
         RestoreHp(t, amount, Text.Of("battle.regainedHealth", ("user", t.Name)));
         return true;
@@ -696,7 +696,7 @@ public sealed partial class BattleCore
         LoseHp(use.User, (use.User.Pokemon!.MaxHP + 1) / 2, Text.Of("battle.hurtByItsOwnBlast", ("user", use.User.Name)));
     }
 
-    /// <summary>Pollen Puff on an ally heals it by half its HP, rounded down, and hurts it not at all (onTryHit, onHit).</summary>
+    /// <summary>Pollen Puff on an ally heals it by half its HP, rounded down, and hurts it not at all (onTryHit, onHit); not an ally under a Heal Block (healblock's onTryHeal).</summary>
     private bool PollenPuff(MoveUse use)
     {
         var user = use.User;
@@ -705,6 +705,11 @@ public sealed partial class BattleCore
         use.Line.With(Shown(user, t, use.Move, null));
         var p = t.Pokemon!;
         if (user.Volatile.HealBlockTurns > 0 || p.CurrentHP >= p.MaxHP) return Fails();
+        if (t.Volatile.HealBlockTurns > 0)
+        {
+            Say(Text.Of("battle.wasPreventedFromHealing", ("target", t.Name)));
+            return false;
+        }
         RestoreHp(t, p.MaxHP / 2, Text.Of("battle.regainedHealth", ("user", t.Name)));
         return false;
     }

@@ -509,7 +509,7 @@ public partial class BattleEngine
         // The rules say what can't be picked, and why: no PP, a Choice item, a Taunt, an Encore, a Disable…
         var mine = InCore(user);
         int way = RotationArmed;
-        if ((link != null ? LinkWhyNotMove(user, index) : way == 0 ? core.WhyNotMove(mine, mine.Pokemon!.Moves[index]) : core.WhyNot(BattleChoice.Fight(user.Place, index) with { Rotation = way })) is { } refusal)
+        if ((link != null ? LinkWhyNotMove(user, index) : way == 0 ? core.WhyNotMove(mine, mine.Pokemon!.Moves[index], asZMove: ZArmedFor(mine, index)) : core.WhyNot(BattleChoice.Fight(user.Place, index) with { Rotation = way })) is { } refusal)
         {
             Refuse(refusal, BattleMenuState.Moves);
             return;

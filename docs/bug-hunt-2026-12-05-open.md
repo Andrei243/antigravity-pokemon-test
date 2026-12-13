@@ -14,7 +14,12 @@ blink), and read Platinum's Heal Block, which needs no mend; they too are gone f
 mended five more (a Repeat Ball at an SOS ally replayed, the field sprites let go, Heal Block and held items under
 the modern rules, the bag's own line for an Egg and the data archive's count test); gone from here as well. A sixth
 pass the same day mended two more (abilities' heals under a modern Heal Block, and the `amity` mode's two runs that
-differed), gone from here too.
+differed), gone from here too. A seventh pass the same day finished the modern Heal Block with its moves: every move
+the later games flag as a heal is kept back (drains included), never as a Z-Move or a Max Move, and G-Max Finale,
+Floral Healing and Pollen Puff on an ally ask the healed one's own block (section 4's G-Max Finale point with it).
+One thing it read and left: under a modern Heal Block, Sleep Talk never picks a healing move (it chooses among the
+moves the Pokémon may use), where Showdown's may pick one and then be refused; the Pokémon loses its turn either way
+unless another move can be picked, so it is noted here (`BattleCore.Unique.cs`, Sleep Talk's list) and not mended.
 
 ## 1. Wants your ruling or your acceptance
 
@@ -42,7 +47,6 @@ None of these makes a fix wrong; each is a gap or a rough edge the reviewer name
 
 - **1.9 lead: the engine's own half of the trade fix has no test, and its memory is the process's** (PokemonPlatinumEngine/Core/GameEngine.GlobalLink.cs:59-90; PokemonPlatinumEngine/Core/GameEngine.cs:1207-1208): Only OnlineClient.Apply's rule is tested, with a fake keeper; GameEngine's SaveKeeper.EnsureSaved, tradeNotSaved and its clearing in WriteSave are unexercised (the report says so). The flag is not saved and not cleared on loading a game, which is harmless today since a running game has no way back to the title and a fresh process starts from a save that holds the given Pokemon. WriteSave also refuses for a run that has ended, in which case the receipt is never acknowledged, which matches the ruling ('stays open on the server'). *Suggested:* Optional: a headless test that makes the slot unwritable, applies a receipt twice and then lets the write through.
 - **2.11 lead: Toxic Debris in a Battle Royal now lays spikes on the side its holder shares** (PokemonPlatinumEngine/Battle/Effects/LaterAbilityEffects.cs:335-341): Before, a rival of the same side hitting the holder scattered nothing. Now AreFoes is true for any other place, so the spikes go round attacker.Side, which in a Royal's two-side layout is also the holder's own side and the third rival's. It follows Showdown's free-for-all rule as far as shared sides allow and is recorded in rulings.md, and Stone Axe already behaves this way; noted because it is a change of behaviour with no test of its own. *Suggested:* None needed unless the user would rather a rival's hit scatter nothing, as before.
-- **Sixth pass, abilities under a Heal Block: G-Max Finale heals a blocked ally** (PokemonPlatinumEngine/Battle/Sim/BattleCore.Dynamax.cs:606-608): found while every heal of the battle code was listed. Its heal of each of the user's side asks nobody's Heal Block, where Showdown's `this.heal(pokemon.maxhp / 6, pokemon, source, move)` is turned down by the ally's own `onTryHeal`. The other heals of another (Heal Pulse, Floral Healing, Life Dew, Jungle Healing) already ask. *Suggested:* the target's `HealBlockTurns` asked there, with a test of a Dynamaxed Alcremie and a blocked partner.
 
 ## 5. Not verified
 

@@ -139,7 +139,7 @@ public sealed partial class BattleCore
         user.MovedThisTurn = true;
         PaysForTheRush(user);
         ItemLetItMoveFirst(act);
-        if (!CanMove(user, move) || (!goesOn && Disobeys(user, ref move, ref target)) || (!goesOn && Unruly(user, ref move, ref target)))
+        if (!CanMove(user, move, asZMove: act.Choice.ZMove && !goesOn) || (!goesOn && Disobeys(user, ref move, ref target)) || (!goesOn && Unruly(user, ref move, ref target)))
         {
             // Stomping Tantrum counts a move lost this way as a move that failed (plan 06 · R25)
             failedOnTurn[user.Pokemon!] = Turn;
@@ -390,7 +390,7 @@ public sealed partial class BattleCore
     /// sleep, a freeze, recharging, a flinch, Disable, Taunt, Imprison, Gravity, Heal Block, confusion, paralysis,
     /// love.
     /// </summary>
-    private bool CanMove(Battler user, Move move)
+    private bool CanMove(Battler user, Move move, bool asZMove = false)
     {
         var p = user.Pokemon!;
         var v = user.Volatile;
@@ -505,7 +505,8 @@ public sealed partial class BattleCore
             return Lost(user);
         }
 
-        if (v.HealBlockTurns > 0 && IsHealingMove(move.Data))
+        // (a move used as a Z-Move or a Max Move is let through: plan 06 · R21, R22)
+        if (v.HealBlockTurns > 0 && !asZMove && !v.Dynamaxed && HealBlockStops(move.Data))
         {
             Say(Text.Of("battle.cantUseWhileIt", ("pokemon", user.Name), ("move", move.DisplayName)));
             return false;
@@ -662,6 +663,15 @@ public sealed partial class BattleCore
     private static bool FailsUnderGravity(MoveData move) => move.Effect is "Fly" or "Bounce" or "CrashOnMiss" or "DoNothing" or "GiveGroundImmunity" or "SkyDrop" or "Telekinesis" or "FlyingPress";
 
     /// <summary>The moves Heal Block stops (the original's list: Recover and its like, Rest, the sun's three, Swallow, Roost, Wish and the two wishes that end their user).</summary>
+    /// <summary>
+    /// The moves a Heal Block keeps back: the original's list under Platinum's rules (<see cref="IsHealingMove"/>, which
+    /// the drains are not on: they hit and heal nothing), every move the later games flag as a heal under the modern
+    /// ones (data/moves.ts' <c>heal</c> flag, <see cref="LaterAbilities.Healing"/>: the drains, Dream Eater, Shore Up,
+    /// Strength Sap, Purify and the rest), as healblock's <c>onDisableMove</c> and <c>onBeforeMove</c> do. Never a
+    /// Z-Move's or a Max Move's (<c>!move.isZ &amp;&amp; !move.isMax</c>): whoever asks says which it is.
+    /// </summary>
+    private bool HealBlockStops(MoveData move) => Rules.HealBlockStopsEveryHeal ? LaterAbilities.Healing.Contains(move.Name) : IsHealingMove(move);
+
     private static bool IsHealingMove(MoveData move) =>
         (move.Category == MoveCategory.Status && move.HealPercent > 0 && move.Effect is null or "HealHalfMoreInSun" or "HealHalfRemoveFlyingType") ||
         move.Effect is "Rest" or "Swallow" or "HealIn3Turns" or "FaintAndFullHealNextMon" or "FaintFullRestoreNextMon";
