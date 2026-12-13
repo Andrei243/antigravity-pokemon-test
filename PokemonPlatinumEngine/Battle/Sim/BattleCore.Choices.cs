@@ -38,7 +38,7 @@ public sealed partial class BattleCore
     /// Why a move can't be picked, in the original's order of reasons: disabled, the same move twice under a
     /// Torment, a taunt, sealed, Gravity, kept from healing, an Encore, a Choice item, no PP. Null when it can.
     /// </summary>
-    public string? WhyNotMove(Battler b, Move move, bool ignorePp = false, bool asZMove = false)
+    public string? WhyNotMove(Battler b, Move move, bool ignorePp = false, bool asZMove = false, bool heedHealBlock = true)
     {
         var mine = At(b.Place);
         var v = mine.Volatile;
@@ -59,7 +59,7 @@ public sealed partial class BattleCore
         // A sky battle refuses the moves that need the ground (plan 14 · B2)
         if (NotInTheAir(mine, move) is { } grounded) return grounded;
         if (Field.Gravity && FailsUnderGravity(data)) return Text.Of("battle.cantUseBecauseOf", ("pokemon", mine.Name), ("move", move.DisplayName));
-        if (v.HealBlockTurns > 0 && !asZMove && HealBlockStops(data)) return Text.Of("battle.cantUseWhileIt", ("pokemon", mine.Name), ("move", move.DisplayName));
+        if (heedHealBlock && v.HealBlockTurns > 0 && !asZMove && HealBlockStops(data)) return Text.Of("battle.cantUseWhileIt", ("pokemon", mine.Name), ("move", move.DisplayName));
         if (v.Encored != null && v.Encored != data && mine.Pokemon!.Moves.Any(m => m.Data == v.Encored))
             return Text.Of("battle.canOnlyUseAfter", ("pokemon", mine.Name), ("move", v.Encored.DisplayName));
         if (mine.ChoiceLock != null && mine.ChoiceLock != move && mine.Pokemon!.Moves.Contains(mine.ChoiceLock) && BattleEffects.Of(mine).Any(e => e.LocksMoveChoice))

@@ -504,6 +504,8 @@ public partial class GameEngine
         public string SaveFile => SavePaths.Current.Slot(game.flow.SaveSlot);
         /// <summary>The slot the game is saved in deleted, its backup with it: a tool that saved takes its save away again.</summary>
         public bool DeleteSave() => SaveSlots.Delete(SavePaths.Current, game.flow.SaveSlot);
+        /// <summary>This game's slot as a Global Link trade sees it (plan 07 · O5): the keeper a receipt is applied through.</summary>
+        public Online.ITradeKeeper TradeKeeper => new SaveKeeper(game);
         /// <summary>The folder the Vs. Recorder writes into (plan 08 · P10): beside the saves unless a tool names another.</summary>
         public string ReplaysFolder { get => game.ReplaysFolder; set => game.ReplaysFolder = value; }
         /// <summary>The file the last battle recorded went into, or null.</summary>

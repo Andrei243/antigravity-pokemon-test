@@ -143,9 +143,14 @@ public sealed partial class BattleCore
         Field.Terrain is { } terrain && Field.Has(terrain) ? TerrainGrounds[terrain]
         : Terrains.TryGetValue(Conditions.Terrain, out var ground) ? ground : Terrains[BattleTerrain.Special];
 
-    /// <summary>Whether Metronome, Assist or Copycat may call a move (<c>Move_CanBeMetronomed</c>): not one of the list, nor one Gravity or Heal Block would stop.</summary>
+    /// <summary>
+    /// Whether Metronome, Assist or Copycat may call a move (<c>Move_CanBeMetronomed</c>): not one of the list, nor one
+    /// Gravity or Heal Block would stop. A modern Heal Block lets the move be drawn and stops it as it starts
+    /// (<see cref="CalledIntoAHealBlock"/>), so only Platinum's passes it over.
+    /// </summary>
     private bool CanBeCalled(Battler user, MoveData data) =>
-        !NotCalled.Contains(data.Name) && !(Field.Gravity && FailsUnderGravity(data)) && !(user.Volatile.HealBlockTurns > 0 && HealBlockStops(data));
+        !NotCalled.Contains(data.Name) && !(Field.Gravity && FailsUnderGravity(data))
+        && !(user.Volatile.HealBlockTurns > 0 && !Rules.HealBlockStopsEveryHeal && HealBlockStops(data));
 
     // ---------------------------------------------------------------- calling and copying moves
 
@@ -195,7 +200,7 @@ public sealed partial class BattleCore
         }
         var usable = user.Pokemon.Moves
             .Where(m => !Invokers.Contains(m.Name) && m.Name is not ("Focus Punch" or "Uproar" or "Chatter") && !MultiTurn.Contains(m.Data.Effect ?? "")
-                        && WhyNotMove(user, m, ignorePp: true) == null)
+                        && WhyNotMove(user, m, ignorePp: true, heedHealBlock: !Rules.HealBlockStopsEveryHeal) == null)
             .ToList();
         if (usable.Count == 0)
         {

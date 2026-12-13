@@ -17,9 +17,9 @@ pass the same day mended two more (abilities' heals under a modern Heal Block, a
 differed), gone from here too. A seventh pass the same day finished the modern Heal Block with its moves: every move
 the later games flag as a heal is kept back (drains included), never as a Z-Move or a Max Move, and G-Max Finale,
 Floral Healing and Pollen Puff on an ally ask the healed one's own block (section 4's G-Max Finale point with it).
-One thing it read and left: under a modern Heal Block, Sleep Talk never picks a healing move (it chooses among the
-moves the Pokémon may use), where Showdown's may pick one and then be refused; the Pokémon loses its turn either way
-unless another move can be picked, so it is noted here (`BattleCore.Unique.cs`, Sleep Talk's list) and not mended.
+An eighth pass the same day mended what the seventh had read and left: under a modern Heal Block a healing move
+called by Sleep Talk, Metronome, Assist or Copycat is drawn and stopped as it starts, as Showdown's is; and it gave
+section 4's two points their tests, so that section is empty.
 
 ## 1. Wants your ruling or your acceptance
 
@@ -43,10 +43,8 @@ Leads of the report that nobody has checked a second time yet.
 
 ## 4. Small points the review of the fixes raised
 
-None of these makes a fix wrong; each is a gap or a rough edge the reviewer named and nobody closed.
-
-- **1.9 lead: the engine's own half of the trade fix has no test, and its memory is the process's** (PokemonPlatinumEngine/Core/GameEngine.GlobalLink.cs:59-90; PokemonPlatinumEngine/Core/GameEngine.cs:1207-1208): Only OnlineClient.Apply's rule is tested, with a fake keeper; GameEngine's SaveKeeper.EnsureSaved, tradeNotSaved and its clearing in WriteSave are unexercised (the report says so). The flag is not saved and not cleared on loading a game, which is harmless today since a running game has no way back to the title and a fresh process starts from a save that holds the given Pokemon. WriteSave also refuses for a run that has ended, in which case the receipt is never acknowledged, which matches the ruling ('stays open on the server'). *Suggested:* Optional: a headless test that makes the slot unwritable, applies a receipt twice and then lets the write through.
-- **2.11 lead: Toxic Debris in a Battle Royal now lays spikes on the side its holder shares** (PokemonPlatinumEngine/Battle/Effects/LaterAbilityEffects.cs:335-341): Before, a rival of the same side hitting the holder scattered nothing. Now AreFoes is true for any other place, so the spikes go round attacker.Side, which in a Royal's two-side layout is also the holder's own side and the third rival's. It follows Showdown's free-for-all rule as far as shared sides allow and is recorded in rulings.md, and Stone Axe already behaves this way; noted because it is a change of behaviour with no test of its own. *Suggested:* None needed unless the user would rather a rival's hit scatter nothing, as before.
+*Closed 2026-12-13, the eighth pass: the engine's half of the 1.9 trade fix and Toxic Debris in a Battle Royal each
+have a test now (the report's Mended lines name them).*
 
 ## 5. Not verified
 

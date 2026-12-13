@@ -324,6 +324,7 @@ public sealed partial class BattleCore
     private void CallMove(MoveUse outer, MoveData data, Battler? target, int damageTenths = 10)
     {
         var user = outer.User;
+        if (CalledIntoAHealBlock(user, data)) return;
         var inner = new MoveUse { User = user, Move = new Move(data), Effect = EffectOf(data), MoveBefore = outer.MoveBefore, Called = true, DamageTenths = damageTenths };
         inner.Targets = ResolveTargets(user, inner.Move, target);
         if (Perform(inner)) outer.Leaves = inner.Leaves;
@@ -355,9 +356,25 @@ public sealed partial class BattleCore
         return false;
     }
 
+    /// <summary>
+    /// Under the modern rules a move that another calls (Sleep Talk, Assist, Copycat, Metronome, Me First, Mirror Move,
+    /// a snatch, a bounce) and a Heal Block keeps back is stopped as it starts, with the block's line: healblock's
+    /// <c>onModifyMove</c>, which catches what its <c>onBeforeMove</c> never sees, since a called move is used without a
+    /// BeforeMove (data/moves.ts). Under Platinum's rules Metronome, Assist, Copycat and Sleep Talk never draw one
+    /// (<see cref="CanBeCalled"/>, Sleep Talk's list), and the rest are left as they were.
+    /// </summary>
+    private bool CalledIntoAHealBlock(Battler user, MoveData data)
+    {
+        // (no leave for a Dynamaxed user: what it is handed here is the move itself, never a Max Move, as a bounced Strength Sap is)
+        if (!Rules.HealBlockStopsEveryHeal || user.Volatile.HealBlockTurns == 0 || !HealBlockStops(data)) return false;
+        Say(Text.Of("battle.cantUseWhileIt", ("pokemon", user.Name), ("move", data.DisplayName)));
+        return true;
+    }
+
     /// <summary>Runs a move as another Pokémon's, aimed where it is told, under a line already said in place of "X used Y!".</summary>
     private void UseAs(Battler asUser, MoveData data, Battler target, Said line)
     {
+        if (CalledIntoAHealBlock(asUser, data)) return;
         var inner = new MoveUse { User = asUser, Move = new Move(data), Effect = EffectOf(data), MoveBefore = asUser.Volatile.LastMove, Called = true, Line = line };
         inner.Targets = ResolveTargets(asUser, inner.Move, target);
         Perform(inner);

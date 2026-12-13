@@ -399,6 +399,68 @@ public class HeadlessGameTests
         engine.Close();
     }
 
+    [Fact]
+    public void ATradeWhoseSaveFailedIsSavedBeforeItsReceiptIsAcknowledgedAndOnlyOnce()
+    {
+        // The bug hunt's 1.9 lead, the engine's half: a swap whose own write fails throws, so the receipt is not
+        // acknowledged; while the slot can't be written EnsureSaved throws too; once it can, it writes the swap; and
+        // once a save holds the swap it writes nothing more (WriteSave clears tradeNotSaved)
+        string folder = Path.Combine(Path.GetTempPath(), "headless-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        var paths = SavePaths.Current;
+        try
+        {
+            SavePaths.Current = SavePaths.In(folder);
+            Dice.Seed(12);
+            var engine = Headless();
+            var game = engine.Drive;
+            engine.NewGameRegion = "Sinnoh";
+            engine.StartNewGame();
+            StoryMigration.PastTheOpening(game.Story, ScriptLibrary.Default);
+            var given = new Pokemon(PokemonDatabase.Get("Turtwig")!, 20);
+            game.Party.Add(given);
+            game.GiveIds();
+            Assert.True(game.Save());
+            var keeper = game.TradeKeeper;
+            Assert.True(keeper.Holds(given.Id));
+
+            // The slot can't be written: a folder stands where the save's temporary file goes
+            string blocker = SaveManager.TempOf(game.SaveFile);
+            Directory.CreateDirectory(blocker);
+            var received = SavedPokemonData.FromPokemon(new Pokemon(PokemonDatabase.Get("Bidoof")!, 12));
+            Assert.Throws<InvalidOperationException>(() => keeper.Swap(Guid.NewGuid(), received));
+            Assert.ThrowsAny<IOException>(() => keeper.Swap(given.Id, received));
+            Assert.Contains(game.Party.Members, p => p.Species.Name == "Bidoof");
+            Assert.Equal("Turtwig", SpeciesSaved());
+            Assert.ThrowsAny<IOException>(() => keeper.EnsureSaved());
+            Assert.Equal("Turtwig", SpeciesSaved());
+
+            // It can be written again: the swap goes into the slot
+            Directory.Delete(blocker);
+            keeper.EnsureSaved();
+            Assert.Equal("Bidoof", SpeciesSaved());
+
+            // and is never written again for that trade
+            File.Delete(game.SaveFile);
+            keeper.EnsureSaved();
+            Assert.False(File.Exists(game.SaveFile));
+
+            string SpeciesSaved()
+            {
+                var (outcome, save) = SaveManager.Load(game.SaveFile);
+                Assert.Equal(SaveLoad.Ok, outcome);
+                return save!.Party.Last().SpeciesName;
+            }
+        }
+        finally
+        {
+            Dice.Seed(null);
+            Ruleset.Use(RulesPreset.Platinum);
+            SavePaths.Current = paths;
+            try { Directory.Delete(folder, recursive: true); } catch (IOException) { }
+        }
+    }
+
     private static GameEngine Headless()
     {
         var engine = new GameEngine(new GameSettings { Muted = true });
