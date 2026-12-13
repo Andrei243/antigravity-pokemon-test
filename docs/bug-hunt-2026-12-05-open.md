@@ -26,13 +26,6 @@ Each of these was read and is true; what the game should do is yours to say.
 - section 3's end, remainder: a Sitrus Berry thrown at a Dynamaxed Pokemon (BattleCore.Unique.cs:567) still reckons by the raised HP; needs a Fling-at-a-giant test first.
 - section 5 (all four: GivePokemon, fly/teleport/escape, defeat, a trade in HeadlessScriptHost). Only `defeat` was read (it is as the lead says; the headless host has only the one map a test hands it). The mend moves rules out of the game's host into something both hosts call and rewrites scripts.txt: a session of its own.
 
-- section 6, the third pass's run: **the open world's fuzz test still fails its last check.**
-  `FieldFuzzTests.TheFieldFuzzerWalksTheOpenTestWorldAndFindsNothingWrong` no longer finds a softlock (the bot now
-  backs out of an open map's start menu), but the fuzzer covers 17 squares of 4 m where the test asks for more than
-  18. Likely the start menu and its screens, which its Menu press reaches since `4cc51852e`, eat part of each
-  place's ten seconds; to be measured (frames in the field against frames in a menu) before the test or the fuzzer
-  is changed.
-
 ## 3. Not reached, or could not be read
 
 Leads of the report that nobody has checked a second time yet.
