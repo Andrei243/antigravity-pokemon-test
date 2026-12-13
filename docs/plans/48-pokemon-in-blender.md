@@ -30,7 +30,7 @@ Before any batch, the reader of model files learns what a hand-built sculpt has,
 
 - **Eye states**: a file carries its eyes as pieces named for the state (`eyes.Open`, `eyes.Shut`, `eyes.Squeeze`, `eyes.Fierce`, `eyes.Smile`); the reader draws the one the pose asks for. A file with only open eyes behaves as today.
 - **Surface materials**: a material's name says which of the game's it is (`fur`, `scales`, `shell`, `leaf`, `skin`, `cloth`, `plastic`, beside today's glow by emission and metal by metallic), so highlight bands and shade tints come back.
-- **Female looks**: a file `<Species>+f.glb`, or pieces of one file shown for a female, built by the same script with a flag.
+- **Female looks**: a file `<Species>+f.glb`, built by a script of her own (`<species>f.py`) that runs her male's script through the kit's `variant()` and changes only what differs. (As first written: "or pieces of one file shown for a female, built by the same script with a flag". Changed on 2026-12-13: a flag would mean editing 95 accepted scripts with nothing to hold the male's file to the bytes it has, while `variant()` with nothing asked builds its base to the byte.)
 - **Shiny**: kept as the recolour it is; a test compares a file's shiny against the species' own palette for the starters, and the kit learns to name its colours by role if the rule alone gives the wrong picture.
 - **Footprints, outline, size and `fill`**: checked for a file and fixed where they differ.
 
