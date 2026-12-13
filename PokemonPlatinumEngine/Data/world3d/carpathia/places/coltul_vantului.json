@@ -48,7 +48,7 @@
       "lines": ["A Hucul pony! You don't see one carry a rider up the bends every day. They're born on these roads."]
     },
     {
-      "name": "rival_foot", "at": [14, 98, 151], "yaw": 0, "look": "Rival:ilinca:radu", "displayName": "{rival}",
+      "name": "rival_foot", "at": [14, 99.1, 151], "yaw": 0, "look": "Rival:ilinca:radu", "displayName": "{rival}",
       "script": "RivalAtTheFoot", "shownBy": "FLAG_CARPATHIA_RIVAL_AT_THE_FOOT"
     }
   ],
