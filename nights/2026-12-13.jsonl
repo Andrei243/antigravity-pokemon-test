@@ -1,0 +1,25 @@
+{"what":"SaveManager.Read and Write of w6-s31-v3-safari-game.json","ms":1.605}
+{"what":"PixelGround.Bake of one chunk","ms":100.234}
+{"what":"MapDatabase.Initialize","ms":2830.923}
+{"what":"ScriptLibrary.Load","ms":195.281}
+{"what":"World.LoadAll and WorldMapBuilder.Build of Sinnoh","ms":350.569}
+{"what":"species.json (PokemonDatabase)","ms":32.395}
+{"what":"moves.json (MoveDatabase)","ms":1.544}
+{"what":"abilities.json (AbilityDatabase)","ms":0.15}
+{"what":"items.json (ItemDatabase)","ms":1.72}
+{"what":"trainers.json (TrainerDatabase\u0027s first read)","ms":1.533}
+{"what":"SdfMesher.Mesh of Turtwig (PokemonModels.Build)","ms":261.549}
+{"what":"SdfMesher.Mesh of a rig (CharacterModels.Build)","ms":621.767}
+{"what":"Mml.Parse of 560 songs","ms":68.501}
+{"what":"OpenWorldBake: the lab\u0027s descriptions read and made a land","ms":1.321}
+{"what":"OpenWorldBake: the hill\u0027s chunk at level 0 (RegionBake.Finest)","ms":133.379}
+{"what":"OpenWorldBake: the hill\u0027s chunk at three levels (RegionBake.Chunk)","ms":334.347}
+{"what":"OpenWorldBake: the lab\u0027s navigation mesh (NavBake.Build of 16 chunks)","ms":842.203}
+{"what":"start-up: moves","ms":0.134}
+{"what":"start-up: species","ms":0.037}
+{"what":"start-up: items","ms":0.006}
+{"what":"start-up: maps","ms":1738.413}
+{"what":"start-up: scripts","ms":148.941}
+{"what":"start-up: migrate folder","ms":0.783}
+{"what":"start-up: the save","ms":18.798}
+{"what":"headless start-up, in all","ms":2017.306}
