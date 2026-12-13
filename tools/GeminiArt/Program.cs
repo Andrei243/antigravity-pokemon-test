@@ -269,6 +269,10 @@ static class Cli
             }
 
             int code = (int)resp.StatusCode;
+            // The content filter's refusal is one picture's (and not the same every time: a picture refused once was
+            // drawn the time before), so the run goes on to the next; any other 400 is a request this tool built wrong
+            if (code == 400 && text.Contains("prohibited_content", StringComparison.Ordinal))
+                return new(null, $"HTTP {code}: {Trim(text)}", false);
             if (code is 400 or 401 or 403 or 404)
                 return new(null, $"HTTP {code}: {Trim(text)}", Fatal: true);
             if (attempt == 4) return new(null, $"HTTP {code}: {Trim(text)}", false);
