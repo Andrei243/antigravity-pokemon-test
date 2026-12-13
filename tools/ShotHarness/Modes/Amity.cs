@@ -54,6 +54,10 @@ partial class Harness
             $"hidden {story.Has(AmitySquare.HideFlag)}, walking {game.Along?.Pokemon?.DisplayName ?? "nobody"}" +
             (game.Along is { } a ? $" at {a.Who.GridX},{a.Who.GridY}" : "") + $", player at {game.Player.GridX},{game.Player.GridY}";
         Pokemon Of(string species, int level = 30) => new(PokemonDatabase.Get(species)!, level);
+        // A walk waits for its Pokémon's model as long as the model takes to build (GameEngine.AwaitingStroll), which is
+        // the computer's time, not the harness's: built here first, every such wait is the same frame or two, or the
+        // clock, and with it the water's glints and the leaves, stands somewhere else in every later shot of each run
+        void Ready() { foreach (var member in team.Members) PokemonModels.Get(member.LookName); }
         // Puts the player down in the square with whoever walks along behind them
         void Put(int x, int y, Direction facing)
         {
@@ -119,6 +123,7 @@ partial class Harness
         Walk(Direction.Up);
         Until(() => engine.Choice.IsOpen, "the receptionist's question"); Frames(20);
         Shot("am10_asks_about_one");
+        Ready();
         engine.Choice.Confirm(); Frames(4);
         Whole(); Frames(10); Shot("am11_let_out");
         Console.WriteLine($"let out: {Tell()}; the team's first at {team.Members[0].CurrentHP}/{team.Members[0].MaxHP} HP");
@@ -265,6 +270,7 @@ partial class Harness
         engine.Choice.Back(); Frames(4);
         Until(() => engine.Choice.IsOpen, "her second question"); Frames(20);
         Shot("am52_asks_about_another");
+        Ready();
         engine.Choice.Confirm(); Frames(4);
         Whole(); Frames(10);
         ReadOn();
@@ -290,6 +296,7 @@ partial class Harness
         foreach (string species in AmitySquare.Permitted.Concat(AmitySquare.WithNationalDex))
         {
             team.Members[1] = Of(species);
+            Ready();
             game.WalkWith(body, team.Members[1]);
             Put(15, 42, Direction.Right);
             Until(() => !engine.ScriptRunning, "the model", 600);

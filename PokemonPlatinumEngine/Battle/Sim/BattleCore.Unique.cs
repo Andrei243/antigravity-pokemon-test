@@ -545,7 +545,7 @@ public sealed partial class BattleCore
         void Heal(int amount)
         {
             // (a berry eaten out of turn is gone all the same under a Heal Block that stops items, and heals nothing)
-            if (p.CurrentHP < p.MaxHP && !ItemHealBlocked(eater)) RestoreHp(eater, Math.Max(1, amount), Text.Of("battle.restoredItsHealthUsing", ("target", eater.Name), ("item", berry.DisplayName)));
+            if (p.CurrentHP < p.MaxHP && !HealBlocked(eater)) RestoreHp(eater, Math.Max(1, amount), Text.Of("battle.restoredItsHealthUsing", ("target", eater.Name), ("item", berry.DisplayName)));
         }
         void Cure(params StatusCondition[] cures)
         {

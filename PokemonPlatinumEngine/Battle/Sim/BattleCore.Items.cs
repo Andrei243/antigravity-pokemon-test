@@ -213,8 +213,8 @@ public sealed partial class BattleCore
                 }
                 break;
             case "HpRestoreSe":
-                // (left uneaten by a Heal Block under the later rules: Ruleset.HealBlockStopsItems)
-                if (t.IsActive && hit.Damage.IsSuperEffective && !ItemHealBlocked(t))
+                // (left uneaten by a Heal Block under the later rules: Ruleset.HealBlockStopsEveryHeal)
+                if (t.IsActive && hit.Damage.IsSuperEffective && !HealBlocked(t))
                 {
                     // A giant's quarter is of its HP before Dynamax, as a Sitrus Berry's is (enigmaberry:
                     // heal(target.baseMaxhp / 4); docs/bug-hunt-2026-12-05.md, section 3's end)
