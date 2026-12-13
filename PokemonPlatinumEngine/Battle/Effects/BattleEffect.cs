@@ -81,6 +81,9 @@ public interface IBattleContext
     /// <summary>The rules the battle is fought by.</summary>
     Ruleset Rules { get; }
 
+    /// <summary>Whether a held item's heal is turned down for this Pokémon: a Heal Block, under rules where it stops items (<see cref="Ruleset.HealBlockStopsItems"/>).</summary>
+    bool ItemHealBlocked(Battler battler);
+
     /// <summary>
     /// Changes the weather and says <paramref name="line"/>. <paramref name="turns"/> of 0 is weather with no end
     /// of its own. Returns false, saying nothing, when that weather is already there to stay.

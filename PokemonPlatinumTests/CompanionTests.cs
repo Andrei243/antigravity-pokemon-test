@@ -156,6 +156,42 @@ public class CompanionTests
         Assert.Equal("left_idle_1.png", FieldSprites.OverrideName(3, 1));
     }
 
+    [Fact]
+    public void FieldSpritesLongUnaskedForAreLetGo()
+    {
+        // docs/bug-hunt-2026-12-05.md, 4.6: every species seen in the field kept its cards on the graphics card for the
+        // session. Past Kept names the longest unasked for go, never one drawn within FreshFrames.
+        var freed = new List<CharacterSprites.Card>();
+        var was = FieldSprites.Free;
+        FieldSprites.Free = freed.Add;
+        string Name(int i) => "LedgerTestMon" + i;
+        int count = FieldSprites.Kept + 10;
+        try
+        {
+            var card = new CharacterSprites.Card(default, default, default, 1f, 1f);
+            for (int i = 0; i < count; i++) FieldSprites.Hold(Name(i), 0, new FieldSprites.Strip(new[] { card, card }, 32, 10), walk: false);
+            FieldSprites.Hold(Name(1), 2, new FieldSprites.Strip(new[] { card }, 32, 10), walk: true);
+            for (int frame = 0; frame <= FieldSprites.FreshFrames + 1; frame++)
+            {
+                // The first is drawn every frame
+                Assert.NotNull(FieldSprites.Get(Name(0), 0));
+                FieldSprites.Service();
+            }
+
+            Assert.NotNull(FieldSprites.Get(Name(0), 0));
+            // The ten longest unasked for, in the ledger's order of names, are gone with every card of theirs
+            Assert.Null(FieldSprites.Get(Name(1), 0));
+            Assert.Null(FieldSprites.GetWalk(Name(1), 2));
+            Assert.Equal(10 * 2 + 1, freed.Count);
+            Assert.Equal(FieldSprites.Kept, FieldSprites.Held);
+        }
+        finally
+        {
+            for (int i = 0; i < count; i++) FieldSprites.Forget(Name(i));
+            FieldSprites.Free = was;
+        }
+    }
+
     // ------------------------------------------------------------------ F3 · who follows, and where
 
     private static readonly LeadFollower.Place Open = new(TravelMode.OnFoot, false, false, false, false);

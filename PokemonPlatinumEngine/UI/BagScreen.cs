@@ -723,7 +723,7 @@ public class BagScreen
             if (target.IsEgg)
             {
                 AudioManager.PlaySound("error");
-                onNotification(Text.Of("party.eggCantBeChosen"));
+                onNotification(Text.Of("bag.eggCantHold"));
                 return;
             }
             GiveToHold(item, inventory, target, onNotification);

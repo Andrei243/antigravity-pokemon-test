@@ -138,11 +138,14 @@ public class DataArchiveTests : IDisposable
     public void AnArchiveWhoseCountIsNonsenseIsMadeAgain(int count)
     {
         // The start of the file reads as an archive of these very files, and the count after it is damaged: the game
-        // threw as it started, where an archive that can't be read is as good as none (docs/bug-hunt-2026-12-05.md, 1.9)
+        // threw as it started, where an archive that can't be read is as good as none (docs/bug-hunt-2026-12-05.md, 1.9).
+        // The checksum before the count is sealed again over the damage, so it is the count's own guard that is held
+        // here and not the checksum (the open list's 1.9 lead: the test had passed by the checksum alone)
         Open();
         string file = Assert.Single(Directory.GetFiles(Cache, "*.pak"));
         byte[] all = File.ReadAllBytes(file);
         BitConverter.GetBytes(count).CopyTo(all, CountAt);
+        BitConverter.GetBytes(DataArchive.ChecksumOf(all.AsSpan(CountAt))).CopyTo(all, CountAt - 8);
         File.WriteAllBytes(file, all);
 
         var again = Open();

@@ -240,7 +240,7 @@ internal sealed class Leftovers : BattleEffect
     public override void AtEndOfTurn(IBattleContext ctx, Battler self)
     {
         var p = self.Pokemon!;
-        if (p.CurrentHP < p.MaxHP) ctx.RestoreHp(self, Formulas.Divide(p.MaxHP, 16), Text.Of("battle.restoredALittleHpUsing", ("pokemon", self.Name), ("item", ctx.ItemAtWork(self))));
+        if (p.CurrentHP < p.MaxHP && !ctx.ItemHealBlocked(self)) ctx.RestoreHp(self, Formulas.Divide(p.MaxHP, 16), Text.Of("battle.restoredALittleHpUsing", ("pokemon", self.Name), ("item", ctx.ItemAtWork(self))));
     }
 }
 
@@ -252,7 +252,7 @@ internal sealed class BlackSludge : BattleEffect
         var p = self.Pokemon!;
         if (self.HasType(PokemonType.Poison))
         {
-            if (p.CurrentHP < p.MaxHP) ctx.RestoreHp(self, Formulas.Divide(p.MaxHP, 16), Text.Of("battle.restoredALittleHpUsing", ("pokemon", self.Name), ("item", ctx.ItemAtWork(self))));
+            if (p.CurrentHP < p.MaxHP && !ctx.ItemHealBlocked(self)) ctx.RestoreHp(self, Formulas.Divide(p.MaxHP, 16), Text.Of("battle.restoredALittleHpUsing", ("pokemon", self.Name), ("item", ctx.ItemAtWork(self))));
         }
         else ctx.LoseHp(self, Formulas.Divide(p.MaxHP, 8), Text.Of("battle.isHurtByIts2", ("pokemon", self.Name), ("ability", ctx.ItemAtWork(self))));
     }
@@ -264,7 +264,7 @@ internal sealed class ShellBell(int param) : BattleEffect
     public override void AfterAttacking(IBattleContext ctx, Battler self, Move move, IReadOnlyList<(Battler Target, int Damage)> hits)
     {
         int total = hits.Sum(h => h.Damage);
-        if (total > 0 && self.IsActive && self.Pokemon!.CurrentHP < self.Pokemon.MaxHP)
+        if (total > 0 && self.IsActive && self.Pokemon!.CurrentHP < self.Pokemon.MaxHP && !ctx.ItemHealBlocked(self))
             ctx.RestoreHp(self, Formulas.Divide(total, param), Text.Of("battle.restoredALittleHpUsing", ("pokemon", self.Name), ("item", ctx.ItemAtWork(self))));
     }
 }
@@ -347,7 +347,8 @@ internal sealed class HealBerry(Func<int, int> amount) : BattleEffect
     public override void OnConditionChanged(IBattleContext ctx, Battler self, Battler? cause)
     {
         var p = self.Pokemon!;
-        if (p.IsFainted || p.CurrentHP > p.MaxHP / 2) return;
+        // (and a Heal Block under the later rules leaves it uneaten: Ruleset.HealBlockStopsItems)
+        if (p.IsFainted || p.CurrentHP > p.MaxHP / 2 || ctx.ItemHealBlocked(self)) return;
         var berry = p.HeldItem!;
         ctx.ConsumeItem(self);
         // A share is of the HP before any Dynamax (Showdown's sitrusberry: heal(baseMaxhp / 4)), as a flavour berry's is
@@ -367,7 +368,7 @@ internal sealed class FlavorBerry(Flavor flavor, int param) : BattleEffect
     public override void OnConditionChanged(IBattleContext ctx, Battler self, Battler? cause)
     {
         var p = self.Pokemon!;
-        if (p.IsFainted || p.CurrentHP > p.MaxHP / HeldItemEffects.FlavorBerryPinch(ctx.Rules, self)) return;
+        if (p.IsFainted || p.CurrentHP > p.MaxHP / HeldItemEffects.FlavorBerryPinch(ctx.Rules, self) || ctx.ItemHealBlocked(self)) return;
         var berry = p.HeldItem!;
         ctx.ConsumeItem(self);
         ctx.RestoreHp(self, HeldItemEffects.FlavorBerryHeal(ctx.Rules, self, param), Text.Of("battle.restoredItsHealthUsing", ("target", self.Name), ("item", ctx.ItemAtWork(self, berry))));

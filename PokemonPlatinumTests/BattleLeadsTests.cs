@@ -200,4 +200,162 @@ public class BattleLeadsTests
         Assert.True(heal.Healed);
         Assert.Equal(hit + 55, heal.Hp);
     }
+
+    // ---------------------------------------------------------------- Heal Block and held items
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void UnderTheModernRulesAHealBlockKeepsLeftoversFromHealing(bool modern)
+    {
+        // docs/bug-hunt-2026-12-05.md, section 3's end: Platinum's Heal Block asks nothing of a held item (no subscript
+        // of an item's heal reads it), the later games' stops every heal but a Z-Power's (healblock: onTryHeal false)
+        var snorlax = With(Mon("Snorlax", 50, "Growl"), item: "Leftovers");
+        snorlax.CurrentHP = 100;
+        var core = Wild(snorlax, Mon("Bidoof", 50, "Growl"), rules: modern ? Modern : Ruleset.Platinum);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        Turn(core);
+        Assert.Equal(modern ? 100 : 100 + snorlax.MaxHP / 16, snorlax.CurrentHP);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void UnderTheModernRulesAHealBlockLeavesASitrusBerryUneaten(bool modern)
+    {
+        // sitrusberry: onTryEatItem asks TryHeal, which a Heal Block answers false, so the berry stays where it is
+        var snorlax = With(Mon("Snorlax", 50, "Growl"), item: "Sitrus Berry");
+        snorlax.CurrentHP = snorlax.MaxHP / 2 + 10;
+        int hit = snorlax.CurrentHP - 20;
+        var core = Wild(snorlax, Mon("Bidoof", 50, "Sonic Boom"), rules: modern ? Modern : Ruleset.Platinum);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        Turn(core);
+        if (modern)
+        {
+            Assert.Equal("Sitrus Berry", snorlax.HeldItem?.Name);
+            Assert.Equal(hit, snorlax.CurrentHP);
+        }
+        else
+        {
+            Assert.Null(snorlax.HeldItem);
+            Assert.True(snorlax.CurrentHP > hit);
+        }
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void UnderTheModernRulesAHealBlockKeepsBlackSludgeFromHealingAPoisonType(bool modern)
+    {
+        // blacksludge: heal(maxhp / 16) for a Poison type, which onTryHeal turns down under a Heal Block
+        var muk = With(Mon("Muk", 50, "Growl"), item: "Black Sludge");
+        muk.CurrentHP = 100;
+        var core = Wild(muk, Mon("Bidoof", 50, "Growl"), rules: modern ? Modern : Ruleset.Platinum);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        Turn(core);
+        Assert.Equal(modern ? 100 : 100 + muk.MaxHP / 16, muk.CurrentHP);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void UnderTheModernRulesAHealBlockKeepsAShellBellFromHealing(bool modern)
+    {
+        // shellbell: heal(damage / 8) after the hit, turned down the same way
+        var snorlax = With(Mon("Snorlax", 50, "Sonic Boom"), item: "Shell Bell");
+        snorlax.CurrentHP = 100;
+        var core = Wild(snorlax, Mon("Snorlax", 50, "Growl"), rules: modern ? Modern : Ruleset.Platinum);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        Turn(core);
+        Assert.Equal(modern ? 100 : 100 + 20 / 8, snorlax.CurrentHP);
+    }
+
+    [Fact]
+    public void UnderTheModernRulesAHealBlockLeavesAFlavourBerryUneatenAndConfusesNobody()
+    {
+        // figyberry: onTryEatItem asks TryHeal first; uneaten, it neither heals nor confuses whoever dislikes it
+        var snorlax = With(Mon("Snorlax", 50, "Growl"), item: "Figy Berry");
+        snorlax.CurrentHP = snorlax.MaxHP / 4 + 10;
+        int hit = snorlax.CurrentHP - 20;
+        var core = Wild(snorlax, Mon("Bidoof", 50, "Sonic Boom"), rules: Modern);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        Turn(core);
+        Assert.Equal("Figy Berry", snorlax.HeldItem?.Name);
+        Assert.Equal(hit, snorlax.CurrentHP);
+        Assert.False(core.At(Mine).IsConfused);
+    }
+
+    [Fact]
+    public void UnderTheModernRulesAHealBlockLeavesAnEnigmaBerryUneaten()
+    {
+        // enigmaberry: onHit asks TryHeal before it is eaten
+        var snorlax = With(Mon("Snorlax", 50, "Growl"), item: "Enigma Berry");
+        var core = Wild(snorlax, Mon("Machop", 50, "Rock Smash"), rules: Modern);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        Turn(core);
+        Assert.True(snorlax.CurrentHP < snorlax.MaxHP);
+        Assert.Equal("Enigma Berry", snorlax.HeldItem?.Name);
+    }
+
+    [Fact]
+    public void ASitrusBerryKeptByAHealBlockIsEatenAsTheBlockWearsOff()
+    {
+        // The turn's end counts the Heal Block down before its berries look at the holder's HP (BattleCore.Turn.cs)
+        var snorlax = With(Mon("Snorlax", 50, "Growl"), item: "Sitrus Berry");
+        snorlax.CurrentHP = snorlax.MaxHP / 2 - 10;
+        var core = Wild(snorlax, Mon("Bidoof", 50, "Growl"), rules: Modern);
+        core.At(Mine).Volatile.HealBlockTurns = 1;
+        Turn(core);
+        Assert.Null(snorlax.HeldItem);
+        Assert.Equal(snorlax.MaxHP / 2 - 10 + snorlax.MaxHP / 4, snorlax.CurrentHP);
+    }
+
+    [Fact]
+    public void UnderTheModernRulesABerryPluckedByAHealBlockedPokemonIsGoneAndHealsNothing()
+    {
+        // pluck: the berry is taken and its Eat run on the user, whose heal a Heal Block turns down
+        var starly = Mon("Starly", 50, "Pluck");
+        starly.CurrentHP = 40;
+        var core = Wild(starly, With(Mon("Snorlax", 50, "Growl"), item: "Sitrus Berry"), rules: Modern);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        Turn(core);
+        Assert.Null(core.At(Foe).Pokemon!.HeldItem);
+        Assert.Equal(40, starly.CurrentHP);
+    }
+
+    // ---------------------------------------------------------------- what a record knows of species caught
+
+    [Fact]
+    public void AnSosBattlesRecordKnowsWhetherEveryAllyItCanBringWasCaught()
+    {
+        // docs/bug-hunt-2026-12-05.md, 2.11: a Repeat Ball reads whether the target's species was caught, and a record
+        // (or a battle put down and taken up again) knew that only of the species that opened the battle. A Cubone's
+        // call may bring a Marowak (its line) or a Kangaskhan (sos-allies.json's pair), and a totem's first call the
+        // ally its aura names: a record must know of each, or the same throw at an ally replays as another catch rate.
+        var caught = new HashSet<string> { "Marowak", "Kangaskhan", "Pikachu" };
+        CoreSetup Setup(Pokemon wild, TotemAura? aura = null, BattleFormat format = BattleFormat.Sos)
+        {
+            var party = new Party();
+            party.Add(Mon("Bidoof", 50));
+            return new CoreSetup
+            {
+                PlayerParty = party, WildPokemon = new List<Pokemon> { wild }, Format = format, Random = Calm(), Rules = Modern,
+                PlayerController = null, EnemyController = null, PlayerName = "Lucas",
+                Conditions = new BattleConditions { HasCaught = s => caught.Contains(s.Name), TotemAura = aura }
+            };
+        }
+
+        var again = BattleRecordFile.Opening(Setup(Mon("Cubone", 30))).ToSetup().Conditions;
+        Assert.True(again.HasCaught(PokemonDatabase.Get("Marowak")!));
+        Assert.True(again.HasCaught(PokemonDatabase.Get("Kangaskhan")!));
+        Assert.False(again.HasCaught(PokemonDatabase.Get("Cubone")!));
+        Assert.False(again.HasCaught(PokemonDatabase.Get("Pikachu")!));
+
+        var totem = BattleRecordFile.Opening(Setup(Mon("Gumshoos", 30), new TotemAura(new[] { StatType.Defense }, Ally: "Pikachu"))).ToSetup().Conditions;
+        Assert.True(totem.HasCaught(PokemonDatabase.Get("Pikachu")!));
+
+        // A battle of one wild Pokémon that no call can join keeps only that one's, as before
+        var single = Setup(Mon("Cubone", 30), format: BattleFormat.Single);
+        Assert.Empty(BattleRecordFile.Opening(single).Conditions.Caught);
+    }
 }
