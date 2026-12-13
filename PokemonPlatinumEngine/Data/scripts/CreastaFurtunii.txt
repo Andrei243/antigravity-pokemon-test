@@ -156,6 +156,9 @@ script TheRoamersLeave
   hide lunacolac_crest
   clearflag FLAG_CARPATHIA_BEASTS_ON_CREST
   setflag FLAG_CARPATHIA_ROAMERS_OUT
+  # (from here they roam Carpathia's open map, at level 70, one by day and one by night: OpenRoamers)
+  roamer start "Solzmeu"
+  roamer start "Lunacolac"
   text "The golden one goes off the crest's east edge in a gust of heat. The dark one runs down the western screes."
   # III-9: what is left
   text "Furtunaur's chained book has fallen open on the rock. Its pages turn in the wind, and stop."

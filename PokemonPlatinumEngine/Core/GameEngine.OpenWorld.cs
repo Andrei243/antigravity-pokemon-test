@@ -165,6 +165,8 @@ public partial class GameEngine
         ComeToTheOpenArea(field);
         // A Let's Go's show played out is let go (plan 34 · PD5)
         if (letsGoShow is { } show && show.Over(field.Wild.Tick)) letsGoShow = null;
+        // Carpathia's roamers stand at their places of the day while their hours last (plan 46 · CP25b)
+        KeepTheOpenRoamers(field);
         // A wild Pokémon that noticed the player in those ticks cries out (plan 32, after OW10)
         HearTheNoticed(field);
     }

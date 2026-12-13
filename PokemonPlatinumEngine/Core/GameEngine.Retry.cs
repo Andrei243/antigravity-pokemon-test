@@ -50,6 +50,8 @@ public partial class GameEngine
         // In Hisui the team's moves are mastered by their levels before the battle offers its styles (plan 23 · Z19)
         if (setup.Conditions?.Styles == true)
             foreach (var p in setup.PlayerParty.Members) Mastery.Learn(p);
+        // The professors' Pokémon's words through their throats, those not said yet (plan 46 · CP25b)
+        setup.BeastWords ??= BeastWordsFor(setup);
         battleSetup = setup;
         battleSnapshot = BuildSave();
         battleHooked = flow.Hooked;

@@ -1065,11 +1065,14 @@ public class StarkMountainAndTheLegendaryPokemonTests
         Assert.Equal(new[] { ("Raikou", 50), ("Entei", 50), ("Suicune", 50) }, Roamers.Slots.Skip(10).Take(3));
         // and X and Y's bird, one of three by the first Pokémon chosen, which roams Kalos (plan 23 · Z4b); a roamer set loose in
         // a region crossed into is met at that region's levels (the script hands the slot's level through LevelHere)
-        Assert.Equal(new[] { ("Articuno", 70), ("Zapdos", 70), ("Moltres", 70) }, Roamers.Slots.Skip(13));
+        Assert.Equal(new[] { ("Articuno", 70), ("Zapdos", 70), ("Moltres", 70) }, Roamers.Slots.Skip(13).Take(3));
+        // and Carpathia's two, the professors become beasts, which roam its open map (plan 46 · CP25b)
+        Assert.Equal(new[] { ("Solzmeu", 70), ("Lunacolac", 70) }, Roamers.Slots.Skip(16));
         // Each is set loose by a scene of its own: Mesprit's cavern (plan 02 · S13), Cresselia's wood, Professor Oak's
-        // three birds in Eterna City (plan 02 · S15, part a). Darkrai's belongs to one of the original's events
+        // three birds in Eterna City (plan 02 · S15, part a), and Carpathia's two by the ridge's last scene (plan 46 · CP25b).
+        // Darkrai's belongs to one of the original's events
         var loosed = Scripts.All.SelectMany(s => s.Everything()).Where(i => i.Op == Op.Roamer).Select(i => i.Name).Distinct().Order().ToList();
-        Assert.Equal(new[] { "Articuno", "Cresselia", "Entei", "Latias", "Latios", "Mesprit", "Moltres", "Raikou", "Suicune", "Zapdos" }, loosed);
+        Assert.Equal(new[] { "Articuno", "Cresselia", "Entei", "Latias", "Latios", "Lunacolac", "Mesprit", "Moltres", "Raikou", "Solzmeu", "Suicune", "Zapdos" }, loosed);
     }
 
     // ------------------------------------------------------------------ the Pokédex, the things and the walk

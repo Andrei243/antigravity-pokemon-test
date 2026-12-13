@@ -220,7 +220,8 @@ public partial class GameEngine
         if (beside != null) CharacterModels.Preload(new[] { CharacterStyles.Default.InBattle(beside.TrainerClass, beside.Look is { } look ? PlayerIdentity.CharacterFor(look) : null) });
         var wilds = horde != null ? horde.ToList() : second != null ? new List<Pokemon> { wildPkmn, second } : new List<Pokemon> { wildPkmn };
         // What wild Pokémon hold, and the Poké Radar's chain, which only a Pokémon of the field's own lets go on (plan 06 · R13)
-        GiveWildItems(wilds, kind);
+        // (none for a roamer met in a wary battle, plan 46 · CP25b: the save's own Pokémon, as the grid's roamers hold nothing)
+        if (terms is not { Wary: true }) GiveWildItems(wilds, kind);
         if (!flow.FieldEncounter) EndRadarChain();
         // A raid's three raiders' Pokémon are made ready behind the fade too (plan 33 · GL3)
         var shown = PrepareModels(wilds.Concat(beside?.Party.Members ?? Enumerable.Empty<Pokemon>())
@@ -872,6 +873,9 @@ public partial class GameEngine
         if (flow.Battle != null) EncountersAfterBattle(flow.Battle, isDefeat);
         // A wild Pokémon met in an open map is gone from it, and its zone waits (plan 32 · OW7)
         OpenWildAfterBattle(flow.Battle);
+        // ...and a roamer of the open map that ran from it is gone for the day (plan 46 · CP25b)
+        OpenRoamerAfterBattle();
+        BeastWordsAfterBattle(flow.Battle);
         // Wild Pokémon felled or caught leave materials in the kit's pouch, if the kit is in the bag (plan 39 · CR1)
         if (flow.Battle != null) MaterialsAfterBattle(flow.Battle, isDefeat);
         // A Noble battled while stunned hears how it went (plan 23 · Z19)

@@ -178,6 +178,12 @@ public sealed record BattleTerms(bool Inverse = false, bool NoBattleItems = fals
     public bool Wary => WatchTurns > 0 || FleeAfterTurns > 0;
 }
 
+/// <summary>
+/// A word through a monster's throat (plan 46 · CP25b): the species that says it, whether it comes as the foe's HP falls
+/// into the red (V3) or as the player sends it out (V4), and the line, in the language in force. No speaker is named.
+/// </summary>
+public sealed record BeastWord(string Species, bool InTheRed, string Line);
+
 /// <summary>Everything a battle starts from.</summary>
 public sealed class BattleSetup
 {
@@ -277,6 +283,13 @@ public sealed class BattleSetup
     /// <see cref="Data.TrainerLines"/>): presentation only, never read by the rules.
     /// </summary>
     public bool TrainerLines { get; init; }
+
+    /// <summary>
+    /// What a Pokémon of the professors' says through its throat in this battle, each once (plan 46 · CP25b, the
+    /// chapters' V3 and V4): presentation only, never read by the rules, so no battle's log moves. Set by the game as the
+    /// battle is made, from the story's flags.
+    /// </summary>
+    public IReadOnlyList<BeastWord>? BeastWords { get; set; }
 
     /// <summary>
     /// A battle of the Battle Frontier (plan 06 · R18a; the original's <c>BATTLE_TYPE_FRONTIER</c>): nothing from the

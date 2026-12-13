@@ -670,7 +670,8 @@ public class StoryTests
     public void EveryScriptFileBelongsToAPlace()
     {
         // (but the Pokégear's calls, which the game starts by its name, plan 20 · J3)
-        foreach (string file in Scripts.Files.Where(f => f != ScriptLibrary.Common && f != PokemonPlatinumEngine.Core.GameEngine.PhoneScripts && f != PokemonPlatinumEngine.Story.ScriptRunner.GiftScripts))
+        foreach (string file in Scripts.Files.Where(f => f != ScriptLibrary.Common && f != PokemonPlatinumEngine.Core.GameEngine.PhoneScripts && f != PokemonPlatinumEngine.Story.ScriptRunner.GiftScripts
+                     && f != PokemonPlatinumEngine.Core.GameEngine.RoamerScripts))
             // (or an area of an open map, plan 33 · GL1)
             Assert.True(Walk.MapOfFile(file) != null || PokemonPlatinumEngine.OpenWorld.OpenRegions.MapOfArea(file) != null,
                 $"scripts/{file}.txt is named for no open area and no map");
@@ -703,6 +704,8 @@ public class StoryTests
         // The legendaries an older save caught, marked by story version 30 (plan 40 · GE6)
         started.Add("common.LegendariesCaughtBefore");
         started.UnionWith(Scripts.All.Where(s => s.File == PokemonPlatinumEngine.Core.GameEngine.PhoneScripts).Select(s => s.FullName));
+        // Carpathia's roamers' first sights, which the game starts as each notices the player (plan 46 · CP25b)
+        started.UnionWith(PokemonPlatinumEngine.Core.GameEngine.RoamerSeenScripts.Select(name => PokemonPlatinumEngine.Core.GameEngine.RoamerScripts + "." + name));
         // The gift box's gifts, which a Gift Runner's gift give calls by the gift's data (plan 40 · GE7)
         started.UnionWith(Scripts.All.Where(s => s.File == ScriptRunner.GiftScripts).Select(s => s.FullName));
         // The field moves': what an obstacle, the water, a waterfall and a rock face run, and what the party menu runs

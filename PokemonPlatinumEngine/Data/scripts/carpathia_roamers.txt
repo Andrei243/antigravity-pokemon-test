@@ -1,0 +1,19 @@
+# Carpathia's roamers on the open map (plan 46 · CP25b, its second sitting; the chapters' section 6). The game starts
+# these itself (GameEngine.RoamerSeenScripts), the first time each roamer notices the player, with its flag
+# (FLAG_CARPATHIA_<SPECIES>_SEEN_ROAMING) already set: the chapters' V2, a word through a monster's throat, once.
+# The word is written in lower case, slowly, with no speaker's name, and never explained. The beast voices that would
+# say it (beast_ilie, beast_doina) are not made: until the user has heard them, the word is text alone.
+
+script SolzmeuSeen
+  cry "Solzmeu"
+  text "Far off, the golden beast lifts its head and turns it toward {player}."
+  text "{speed 0.4}...mercy...{pause 0.6}"
+  text "Then it is running, gold in the grass, and gone over the rise."
+  end
+
+script LunacolacSeen
+  cry "Lunacolac"
+  text "Far off, the dark one stops among the shadows and turns its head toward {player}."
+  text "{speed 0.4}...a body...{pause 0.6}"
+  text "Then it is running, low and silent, and the dark takes it."
+  end
