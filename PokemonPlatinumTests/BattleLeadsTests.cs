@@ -66,6 +66,48 @@ public class BattleLeadsTests
         Assert.Equal(0, core.Field.Side(BattleSide.Player).ToxicSpikes);
     }
 
+    [Fact]
+    public void ToxicDebrisStruckByARivalOfItsOwnSideInARoyalScattersThemRoundThatSide()
+    {
+        // In a Battle Royal the three others share one side and are each other's foes (BattleCore.AreFoes), so a rival's
+        // hit scatters the spikes round the attacker's side as a foe's does: Showdown's free-for-all rule, as far as a
+        // shared side allows (rulings.md, "The Battle Royal"). Before the second pass it scattered nothing.
+        var party = new Party();
+        party.Add(Idling(Mon("Snorlax", 50)));
+        Trainer Rival(string name, Pokemon p)
+        {
+            var t = new Trainer { Id = "royal_" + name, Name = name, TrainerClass = "Ace Trainer", PrizeMoney = 100 };
+            t.Party.Add(p);
+            return t;
+        }
+        var core = new BattleCore(new CoreSetup
+        {
+            PlayerParty = party, Format = BattleFormat.Royal, Random = Calm(), Rules = Modern, PlayerName = "Lucas",
+            EnemyController = new Aimed(Foe, Foe2),
+            Trainers = new List<Trainer>
+            {
+                Rival("ana", Mon("Machop", 50, "Tackle")),
+                Rival("bo", Idling(With(Mon("Glimmora", 50), ability: "Toxic Debris"))),
+                Rival("cy", Idling(Mon("Snorlax", 50)))
+            }
+        });
+        core.Start();
+        core.Submit(BattleChoice.Fight(Mine, core.At(Mine).Pokemon!.Moves.Count - 1));
+
+        Assert.True(core.AreFoes(core.At(Foe), core.At(Foe2)));
+        Assert.Equal(1, core.Field.Side(BattleSide.Enemy).ToxicSpikes);
+        Assert.Equal(0, core.Field.Side(BattleSide.Player).ToxicSpikes);
+    }
+
+    /// <summary>The others of a Royal as a test wants them: one aims its first move at another, the rest sit the turn out.</summary>
+    private sealed class Aimed(Place from, Place at) : IBattleController
+    {
+        public BattleChoice ChooseAction(BattleCore battle, Battler mine) =>
+            mine.Place == from ? BattleChoice.Fight(mine.Place, 0, at) : BattleChoice.Fight(mine.Place, mine.Pokemon!.Moves.Count - 1);
+
+        public int ChooseReplacement(BattleCore battle, Battler place) => -1;
+    }
+
     // ---------------------------------------------------------------- an Intimidate and a Substitute
 
     [Theory]
@@ -579,6 +621,105 @@ public class BattleLeadsTests
         core.At(Mine2).Volatile.HealBlockTurns = 5;
         DoubleTurn(core, (Mine, 0, Mine2), (Mine2, 0, null), (Foe, 0, null), (Foe2, 0, null));
         Assert.Equal(100, ally.CurrentHP);
+    }
+
+    // A move one move calls (Sleep Talk, Assist, Copycat) under a Heal Block. Platinum's calling moves never draw a move
+    // the block keeps back (Move_CanBeMetronomed, BtlCmd_TrySleepTalk's check of the usable moves), so with nothing
+    // else to draw they fail. Showdown draws it all the same and stops it as it starts: healblock's onModifyMove, the
+    // one its own onBeforeMove can't reach, since a called move is used without a BeforeMove (data/moves.ts).
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void UnderTheModernRulesSleepTalkDrawsAHealBlockedRestAndIsStopped(bool modern)
+    {
+        var snorlax = Mon("Snorlax", 50, "Sleep Talk", "Rest");
+        snorlax.Status = StatusCondition.Sleep;
+        snorlax.SleepTurns = 5;
+        snorlax.CurrentHP = 100;
+        var core = Wild(snorlax, Idling(Mon("Blastoise", 50)), rules: modern ? Modern : Ruleset.Platinum);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        var said = Turn(core);
+        if (modern) InOrder(said, "Snorlax used Sleep Talk!", "Snorlax can't use Rest while it is kept from healing!");
+        else InOrder(said, "Snorlax used Sleep Talk!", "But it failed!");
+        Assert.DoesNotContain("Snorlax used Rest!", said);
+        Assert.Equal(100, snorlax.CurrentHP);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void UnderTheModernRulesAssistDrawsAHealBlockedMoveAndIsStopped(bool modern)
+    {
+        var machamp = Mon("Machamp", 50, "Assist");
+        machamp.CurrentHP = 100;
+        var core = Wild(machamp, Idling(Mon("Blastoise", 50)), rules: modern ? Modern : Ruleset.Platinum, bench: Mon("Chansey", 50, "Soft-Boiled"));
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        var said = Turn(core);
+        if (modern) InOrder(said, "Machamp used Assist!", "Machamp can't use Soft-Boiled while it is kept from healing!");
+        else InOrder(said, "Machamp used Assist!", "But it failed!");
+        Assert.Equal(100, machamp.CurrentHP);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void UnderTheModernRulesCopycatCopiesAHealBlockedRecoverAndIsStopped(bool modern)
+    {
+        // The faster Alakazam recovers first; the slow, blocked Snorlax copies it
+        var snorlax = Mon("Snorlax", 50, "Copycat");
+        snorlax.CurrentHP = 100;
+        var alakazam = Mon("Alakazam", 50, "Recover");
+        alakazam.CurrentHP = 50;
+        var core = Wild(snorlax, alakazam, rules: modern ? Modern : Ruleset.Platinum);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        var said = Turn(core);
+        if (modern) InOrder(said, "Foe Alakazam used Recover!", "Snorlax used Copycat!", "Snorlax can't use Recover while it is kept from healing!");
+        else InOrder(said, "Foe Alakazam used Recover!", "Snorlax used Copycat!", "But it failed!");
+        Assert.Equal(100, snorlax.CurrentHP);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void UnderTheModernRulesASnatchedRecoverIsStoppedByTheSnatchersHealBlock(bool modern)
+    {
+        // Snatch goes first and takes the foe's Recover; the snatcher's block stops it as it starts (UseAs)
+        var snorlax = Mon("Snorlax", 50, "Snatch");
+        snorlax.CurrentHP = 100;
+        var alakazam = Mon("Alakazam", 50, "Recover");
+        alakazam.CurrentHP = 50;
+        var core = Wild(snorlax, alakazam, rules: modern ? Modern : Ruleset.Platinum);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        var said = Turn(core);
+        InOrder(said, "Snorlax used Snatch!", "Snorlax snatched Foe Alakazam's move!");
+        if (modern)
+        {
+            InOrder(said, "Snorlax snatched Foe Alakazam's move!", "Snorlax can't use Recover while it is kept from healing!");
+            Assert.Equal(100, snorlax.CurrentHP);
+        }
+        Assert.Equal(50, alakazam.CurrentHP);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void UnderTheModernRulesMeFirstOnADrainIsStoppedByItsUsersHealBlock(bool modern)
+    {
+        // The faster Alakazam copies the slow Snorlax's Giga Drain; under the modern rules its block stops the copy (CallMove)
+        var alakazam = Mon("Alakazam", 50, "Me First");
+        alakazam.CurrentHP = 50;
+        var snorlax = Mon("Snorlax", 50, "Giga Drain");
+        var core = Wild(alakazam, snorlax, rules: modern ? Modern : Ruleset.Platinum);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        int before = snorlax.CurrentHP;
+        var said = Turn(core);
+        if (modern)
+        {
+            InOrder(said, "Alakazam used Me First!", "Alakazam can't use Giga Drain while it is kept from healing!", "Foe Snorlax used Giga Drain!");
+            Assert.Equal(before, snorlax.CurrentHP);
+        }
+        else Assert.True(snorlax.CurrentHP < before);
     }
 
     // ---------------------------------------------------------------- what a record knows of species caught

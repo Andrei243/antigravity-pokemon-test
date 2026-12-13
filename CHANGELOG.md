@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Under Heal Block, a healing move called by Sleep Talk, Metronome, Assist or Copycat is now stopped as it starts, as in the later games, instead of never being picked.
 - Heal Block now keeps back every healing move of the later games, not just Platinum's fourteen: draining moves like Giga Drain, Dream Eater, Shore Up, Strength Sap, Purify and Heal Pulse can't be chosen while it lasts. A healing move used as a Z-Move or a Max Move still goes through. G-Max Finale, Floral Healing and Pollen Puff on a partner no longer heal a Pokémon under Heal Block.
 - Heal Block now also stops abilities that heal: Water Absorb, Volt Absorb, Dry Skin and Earth Eater still soak up the move but restore nothing, Rain Dish, Ice Body and Dry Skin in the rain give nothing, Poison Heal neither hurts nor heals, and Hospitality skips a blocked partner. Regenerator still heals as its Pokémon is switched out.
 - More battle and field details put right: under Heal Block, Leftovers, Black Sludge, a Shell Bell and healing berries no longer heal (a Sitrus Berry stays held until the block wears off; a berry plucked or flung is still eaten but heals nothing); a recorded or suspended SOS battle now knows which of the allies a call brings you had caught before, so a Repeat Ball thrown at one works in the replay as it did in the battle; Pokémon seen in the field no longer pile up in memory over a long walk; and the bag now says "An Egg can't hold an item." when you try to give one something.
