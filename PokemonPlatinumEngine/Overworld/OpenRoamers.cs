@@ -46,6 +46,9 @@ public static class OpenRoamers
     /// <summary>How far from the player one is put down at its place (the open field's own reach, inside its despawn).</summary>
     public const int ShowWithin = 64_000;
 
+    /// <summary>Nor while the player is nearer than this, in millimetres: one who arrives at its place doesn't land on it.</summary>
+    public const int NotWithin = 20_000;
+
     /// <summary>
     /// How many legs one runs from a player who comes near (each the field's flight from them, some 12 m) before it
     /// stands at bay and lets itself be touched: sensing the player at thirty metres, it would otherwise never be reached.

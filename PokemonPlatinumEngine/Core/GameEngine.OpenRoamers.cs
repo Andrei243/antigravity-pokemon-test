@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PokemonPlatinumEngine.Battle;
 using PokemonPlatinumEngine.Data;
@@ -35,7 +36,7 @@ public partial class GameEngine
     /// </summary>
     private void KeepTheOpenRoamers(OpenField field)
     {
-        if (RegionDatabase.RegionOfMap(field.Map.Name)?.Id != RegionDatabase.Carpathia) return;
+        if (!string.Equals(field.Map.Region, RegionDatabase.Carpathia, StringComparison.OrdinalIgnoreCase)) return;
         int hour = (int)GameClock.Hour;
         for (int slot = 0; slot < Roamers.Slots.Length; slot++)
         {
@@ -49,7 +50,10 @@ public partial class GameEngine
                 continue;
             }
             if (standing != null || ScriptRunning) continue;
-            if (marker.Pos.GroundDistanceSquared(field.Player.Pos) > (long)OpenRoamers.ShowWithin * OpenRoamers.ShowWithin) continue;
+            // Put down only while the player is between twenty and sixty-four metres off: never on top of someone who has
+            // just arrived at its place (Pescărușa's quay is where the fisherman's boat lands)
+            long far = marker.Pos.GroundDistanceSquared(field.Player.Pos);
+            if (far > (long)OpenRoamers.ShowWithin * OpenRoamers.ShowWithin || far < (long)OpenRoamers.NotWithin * OpenRoamers.NotWithin) continue;
             var roamer = flow.Encounters.Roamers[slot];
             var zone = RoamerZone(field.Map, slot, place, marker.Pos);
             field.Wild.Put(field.Map, zone, zone.Slots[0], roamer.Level, marker.Pos, marker.Yaw, RoamerSenses, slot);
