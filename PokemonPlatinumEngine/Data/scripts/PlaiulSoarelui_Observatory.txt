@@ -6,6 +6,7 @@
 
 # In at the door for the first time
 script OnEnter
+  if var VAR_CARPATHIA_RIDGE >= 5 goto Ridge
   if var VAR_CARPATHIA_STORY != 7 end
   scene "Ilie's observatory"
   face player ilie_observatory
@@ -41,6 +42,29 @@ label HasKit
   endscene
   end
 
+# The chapters' III-10 (plan 46 · CP25b): after the ridge Costel keeps the observatory. The first visit with the
+# spectacles he takes them and sets them on the telescope's eyepiece; the old horse's stall out the back stands empty
+label Ridge
+  hide ilie_observatory
+  setflag FLAG_CARPATHIA_COSTEL_INSIDE
+  show costel_observatory
+  if not flag FLAG_CARPATHIA_HAS_SPECTACLES end
+  scene "Costel and the spectacles"
+  face player costel_observatory
+  speaker "Costel"
+  say "Come in, shut the door, the weather. ...Sorry. That was his. I keep saying his things. I've set out two cups."
+  text "{player} handed Costel Professor Sorescu's spectacles."
+  clearflag FLAG_CARPATHIA_HAS_SPECTACLES
+  setflag FLAG_CARPATHIA_SPECTACLES_ON_EYEPIECE
+  say "On the eyepiece. There. So the telescope knows whose it is. He'll be back when the tales say so."
+  say "The old horse is gone from his stall, by the way. The ember pail's cold and kicked over, and there are hoofprints burnt into the boards."
+  say "None of them lead away. I've looked. I looked twice."
+  if not flag FLAG_CARPATHIA_SCARF_ON_DOOR goto Kept
+  setvar VAR_CARPATHIA_RIDGE 7
+  objective carpathiaFree
+label Kept
+  endscene
+  end
 
 # The professor, after the first scene
 script Ilie

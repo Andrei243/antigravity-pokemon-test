@@ -18,7 +18,8 @@ public sealed partial class BattleCore
     private void Flee(Battler runner)
     {
         var v = runner.Volatile;
-        if (v.BindTurns > 0 || v.TrappedBy != null)
+        // (and Muma Pădurii's forest, the teller's foes held: plan 46 · CP25b, a roamer's flight; no tale in Platinum's battles)
+        if (v.BindTurns > 0 || v.TrappedBy != null || TaleHolds(runner, forRunning: true) != null)
         {
             Say(Text.Of("battle.triedToGetAway", ("pokemon", runner.Name)));
             return;

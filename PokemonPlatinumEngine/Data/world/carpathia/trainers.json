@@ -985,6 +985,147 @@
     ]
   },
   {
+    "id": "carpathia_rival_ridge_a",
+    "name": "Radu",
+    "class": "Rival",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "tales": [
+      "miorita"
+    ],
+    "party": [
+      {
+        "species": "Privigale",
+        "level": 52,
+        "ivScale": 20,
+        "personality": 2616959756
+      },
+      {
+        "species": "Mioritar",
+        "level": 52,
+        "ivScale": 20,
+        "personality": 2633737375
+      },
+      {
+        "species": "Acviltor",
+        "level": 53,
+        "ivScale": 20,
+        "personality": 2650514994
+      },
+      {
+        "species": "Cremenor",
+        "level": 53,
+        "ivScale": 20,
+        "personality": 2667292613
+      },
+      {
+        "species": "Fierander",
+        "level": 56,
+        "ivScale": 20,
+        "personality": 2684070232
+      }
+    ]
+  },
+  {
+    "id": "carpathia_rival_ridge_b",
+    "name": "Radu",
+    "class": "Rival",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "tales": [
+      "miorita"
+    ],
+    "party": [
+      {
+        "species": "Privigale",
+        "level": 52,
+        "ivScale": 20,
+        "personality": 2616959756
+      },
+      {
+        "species": "Mioritar",
+        "level": 52,
+        "ivScale": 20,
+        "personality": 2633737375
+      },
+      {
+        "species": "Acviltor",
+        "level": 53,
+        "ivScale": 20,
+        "personality": 2650514994
+      },
+      {
+        "species": "Cremenor",
+        "level": 53,
+        "ivScale": 20,
+        "personality": 2667292613
+      },
+      {
+        "species": "Buciumbill",
+        "level": 56,
+        "ivScale": 20,
+        "personality": 2684070232
+      }
+    ]
+  },
+  {
+    "id": "carpathia_rival_ridge_c",
+    "name": "Radu",
+    "class": "Rival",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "tales": [
+      "miorita"
+    ],
+    "party": [
+      {
+        "species": "Privigale",
+        "level": 52,
+        "ivScale": 20,
+        "personality": 2616959756
+      },
+      {
+        "species": "Mioritar",
+        "level": 52,
+        "ivScale": 20,
+        "personality": 2633737375
+      },
+      {
+        "species": "Acviltor",
+        "level": 53,
+        "ivScale": 20,
+        "personality": 2650514994
+      },
+      {
+        "species": "Cremenor",
+        "level": 53,
+        "ivScale": 20,
+        "personality": 2667292613
+      },
+      {
+        "species": "Codrulynx",
+        "level": 56,
+        "ivScale": 20,
+        "personality": 2684070232
+      }
+    ]
+  },
+  {
     "id": "carpathia_chipescu_b0",
     "name": "Octavian",
     "class": "Leader",

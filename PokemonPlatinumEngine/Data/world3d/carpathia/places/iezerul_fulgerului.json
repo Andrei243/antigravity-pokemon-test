@@ -1,17 +1,28 @@
 {
   // Iezerul Fulgerului (plan 46 · CP21), the glacial lake on its shelf at 113 m under the crest, and the tunnel's mouth
   // in the crest's wall south of it (carve/ridge.json bores it). A storm sits over the crest: the ranger at the mouth
-  // turns everyone back until the act's end, when the crest opens with seven badges (the chapters' III-2). Scripts:
+  // turns everyone back until the ridge's act (plan 46 · CP25b): Zamfira in the bore (III-2), then the crest beyond it. Scripts:
   // Data/scripts/iezerul_fulgerului.txt
   "markers": [
     { "name": "lake_shore", "at": [32, 113, 220], "yaw": 90 },
     { "name": "lake_south_shore", "at": [52, 113, 242], "yaw": 0 },
     { "name": "tunnel_mouth", "at": [62, 113.2, 248], "yaw": 0 },
-    { "name": "turned_back", "at": [56, 113, 240], "yaw": 0 }
+    { "name": "turned_back", "at": [56, 113, 240], "yaw": 0 },
+    // (plan 46 · CP25b) where the crest's way back out of the bore puts the player, facing the lake
+    { "name": "crest_door", "at": [63, 113.2, 268], "yaw": 0 }
   ],
   "triggers": [
     // The crest shut by the storm: the bore past its mouth turns the player back
     { "name": "the_storm_on_the_crest", "box": { "min": [58, 112.5, 252], "max": [67, 117.5, 258] }, "script": "StormOnTheCrest" }
+  ],
+  "doors": [
+    // (plan 46 · CP25b) the bore's far end: out onto the crest (Data/maps/CreastaFurtunii.json), once the ridge is open
+    {
+      "name": "crest_door",
+      "box": { "min": [60, 112.5, 278], "max": [68, 118, 286] },
+      "room": "CreastaFurtunii", "at": [7, 12], "facing": "up",
+      "out": "crest_door"
+    }
   ],
   "zones": [
     {
@@ -37,6 +48,44 @@
       "name": "ranger_shore", "at": [70, 113, 214], "yaw": 270, "trainer": "carpathia_ranger_dan",
       "lines": ["I keep the lake's paths clear of the stones the storm throws down. And of challengers!", "The lake's yours. Stay off the crest while it's black up there."],
       "sight": { "length": 9, "angle": 50 }
+    },
+    // (plan 46 · CP25b) the chapters' III-2: Zamfira and two Stillers inside the bore's mouth, Ruxandra and the rival
+    // holding the road afterwards, and III-9b's dawn: Zorilă on the far shore, the two of them beside the player
+    {
+      "name": "zamfira_tunnel", "at": [62, 113.2, 256], "yaw": 0, "look": "zamfira", "displayName": "Zamfira",
+      "script": "StormOnTheCrest", "shownBy": "FLAG_CARPATHIA_ZAMFIRA_AT_TUNNEL"
+    },
+    {
+      "name": "stiller_tunnel_1", "at": [59.5, 113.2, 257], "yaw": 0, "look": "stiller", "displayName": "Stiller",
+      "lines": ["The executive does the talking."], "shownBy": "FLAG_CARPATHIA_ZAMFIRA_AT_TUNNEL"
+    },
+    {
+      "name": "stiller_tunnel_2", "at": [64.5, 113.2, 257], "yaw": 0, "look": "stiller", "displayName": "Stiller",
+      "lines": ["Don't look at the sky. I've stopped looking at the sky."], "shownBy": "FLAG_CARPATHIA_ZAMFIRA_AT_TUNNEL"
+    },
+    {
+      "name": "ruxandra_tunnel", "at": [55, 113, 245], "yaw": 90, "look": "ruxandra", "displayName": "Ruxandra",
+      "lines": ["Go. It is your Book they need up there, not my horn. I'll keep the road."], "shownBy": "FLAG_CARPATHIA_RIDGE_HOLDERS"
+    },
+    {
+      "name": "rival_tunnel", "at": [68, 113, 244], "yaw": 270, "look": "Rival:ilinca:radu", "displayName": "{rival}",
+      "lines": ["I'm staying with her. Someone should be here to remember it. ...Go on, {player}."], "shownBy": "FLAG_CARPATHIA_RIDGE_HOLDERS"
+    },
+    {
+      "name": "zorila_dawn", "at": [38, 113, 214], "yaw": 90, "species": "Zorila", "displayName": "Zorilă",
+      "lines": ["It looks at you only for a moment, and then past you, at Ruxandra."],
+      "shownBy": "FLAG_CARPATHIA_ZORILA_AT_DAWN"
+    },
+    {
+      "name": "ruxandra_dawn", "at": [50, 113, 240], "yaw": 270, "look": "ruxandra", "displayName": "Ruxandra",
+      "lines": ["..."],
+      "shownBy": "FLAG_CARPATHIA_RIDGE_DAWN"
+    },
+    {
+      "name": "rival_dawn", "at": [54, 113, 243], "yaw": 270, "look": "Rival:ilinca:radu", "displayName": "{rival}",
+      "lines": ["Shh. Look at the lake."],
+      "shownBy": "FLAG_CARPATHIA_RIDGE_DAWN"
     }
   ]
 }
+

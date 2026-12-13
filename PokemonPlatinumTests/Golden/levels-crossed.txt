@@ -1770,6 +1770,9 @@ carpathia_rival_1c 263 (5) [Lynkit → Codrulynx]
 carpathia_rival_casino_a 272 (30) [Nightrill → Privigale, Furnander → Fierander]
 carpathia_rival_casino_b 272 (30) [Nightrill → Privigale, Pelireed → Buciumbill]
 carpathia_rival_casino_c 272 (30) [Nightrill → Privigale, Firlynx → Codrulynx]
+carpathia_rival_ridge_a 282 (56)
+carpathia_rival_ridge_b 282 (56)
+carpathia_rival_ridge_c 282 (56)
 carpathia_rival_road_a 270 (25) [Nightrill → Privigale, Ciobipup → Mioritar, Furnander → Fierander]
 carpathia_rival_road_b 270 (25) [Nightrill → Privigale, Ciobipup → Mioritar, Pelireed → Buciumbill]
 carpathia_rival_road_c 270 (25) [Nightrill → Privigale, Ciobipup → Mioritar, Firlynx → Codrulynx]

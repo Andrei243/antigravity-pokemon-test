@@ -1332,6 +1332,8 @@ public static class RegionDatabase
             // three floors and roof
             "CetateaCorbului_PokemonCenter", "CetateaCorbului_Gym", "CetateaCorbului_Keep1F", "CetateaCorbului_Keep2F",
             "CetateaCorbului_Keep3F", "CetateaCorbului_KeepRoof",
+            // (CP25b) the crest of the ridge, beyond the tunnel's bore
+            "CreastaFurtunii",
             }
         },
         // Side regions stand after the chain (plan 23 · Z17)

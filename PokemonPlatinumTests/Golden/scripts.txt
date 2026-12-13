@@ -4089,6 +4089,13 @@ from Ramos at 6,4 of CoumarineCity_Gym
 way -
   Ramos> Hoo, a visitor! I'm Ramos. I'm tending my seedlings just now, sprout.
   Ramos> Come back once you've seen the tower up in Shalour. Then we'll have ourselves a proper battle.
+=== CreastaFurtunii.Furtunaur
+from Furtunaur at 7,4 of CreastaFurtunii
+way -
+=== CreastaFurtunii.FurtunaurLies
+from Furtunaur at 7,5 of CreastaFurtunii
+way -
+  > Furtunaur lies on the crest with its three heads on the rock. Its breath is a warm wind. It watches the sky.
 === CyllageCity_BikeShop.Owner
 from Shop Owner at 7,6 of CyllageCity_BikeShop
 way -

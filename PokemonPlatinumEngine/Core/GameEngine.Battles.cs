@@ -282,6 +282,8 @@ public partial class GameEngine
                 Untouchable = terms?.Untouchable ?? false,
                 Passive = terms?.Passive ?? false,
                 EndAfterTurns = terms?.EndAfterTurns ?? 0,
+                WatchTurns = terms?.WatchTurns ?? 0,
+                FleeAfterTurns = terms?.FleeAfterTurns ?? 0,
                 Scene = Settings.BattleScene
             });
             // A Pokémon hooked on a rod is fought on the water's stage, as a surfer's is (the original's water
@@ -723,6 +725,8 @@ public partial class GameEngine
                 Untouchable = terms?.Untouchable ?? false,
                 Passive = terms?.Passive ?? false,
                 EndAfterTurns = terms?.EndAfterTurns ?? 0,
+                WatchTurns = terms?.WatchTurns ?? 0,
+                FleeAfterTurns = terms?.FleeAfterTurns ?? 0,
                 Scene = Settings.BattleScene
             });
             // (in an open map, the stage of the ground under the player: plan 32 · OW7)

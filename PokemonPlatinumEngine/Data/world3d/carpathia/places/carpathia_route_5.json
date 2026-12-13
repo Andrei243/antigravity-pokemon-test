@@ -8,6 +8,10 @@
     { "name": "dochias_rock", "at": [12, 105.2, 186], "yaw": 90 },
     { "name": "route_5_top", "at": [32, 113, 206], "yaw": 180 }
   ],
+  "triggers": [
+    // (plan 46 · CP25b) the chapters' III-1: Teodor on the parapet of the bend above the hollow
+    { "name": "teodor_on_the_bend", "box": { "min": [12, 102, 176], "max": [34, 112, 180] }, "script": "TeodorOnTheBend" }
+  ],
   "zones": [
     {
       "name": "route_5_hollow",
@@ -32,6 +36,10 @@
     {
       "name": "stancu_rock", "at": [14, 104.7, 184], "yaw": 270, "look": "stancu", "displayName": "Vasile",
       "script": "DochiaTale", "shownBy": "FLAG_CARPATHIA_STANCU_AT_ROCK"
+    },
+    {
+      "name": "teodor_bend", "at": [18, 104.7, 181], "yaw": 180, "look": "teodor", "displayName": "Teodor",
+      "script": "TeodorOnTheBend", "shownBy": "FLAG_CARPATHIA_TEODOR_ON_BEND"
     }
   ],
   "trees": [

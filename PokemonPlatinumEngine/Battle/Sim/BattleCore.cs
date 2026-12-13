@@ -229,6 +229,12 @@ public sealed class CoreSetup
     /// </summary>
     public int EndAfterTurns { get; init; }
 
+    /// <summary>A wary meeting (plan 46 · CP25b): the other side only watches for this many turns (<see cref="BattleCore.WatchTurns"/>). 0 for none; a record keeps it.</summary>
+    public int WatchTurns { get; init; }
+
+    /// <summary>A wary meeting's flight: the other side runs at the end of this turn (<see cref="BattleCore.FleeAfterTurns"/>). 0 for never; a record keeps it.</summary>
+    public int FleeAfterTurns { get; init; }
+
     /// <summary>
     /// A battle between two players (plan 28 · I4): both sides answered from outside, either of whom may give the match
     /// up at any question (<see cref="ChoiceKind.Forfeit"/>) and neither of whom may run. Made by
@@ -467,6 +473,9 @@ public sealed partial class BattleCore : IBattleContext
         Untouchable = setup.Untouchable;
         Passive = setup.Passive;
         EndAfterTurns = Math.Max(0, setup.EndAfterTurns);
+        // A wary meeting's watching and its flight (plan 46 · CP25b): no staged terms, so the battle gives and takes as any
+        WatchTurns = Math.Max(0, setup.WatchTurns);
+        FleeAfterTurns = Math.Max(0, setup.FleeAfterTurns);
         if (Staged) NoRewards = true;
         int slots = Format.PlacesOf(BattleSide.Player);
         // A horde of fewer than five is fought with as many places as it has Pokémon
@@ -834,6 +843,8 @@ public sealed partial class BattleCore : IBattleContext
             foreach (var request in PlayTurn(choices)) yield return request;
             // A staged battle that ends by itself once its turns are played (BattleCore.Staged.cs)
             EndIfTheTurnsAreOver();
+            // A wary meeting that runs once its turns are played (BattleCore.Staged.cs)
+            FleeIfItsTime();
         }
     }
 

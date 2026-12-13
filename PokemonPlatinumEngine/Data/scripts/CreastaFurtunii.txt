@@ -1,0 +1,171 @@
+# Creasta Furtunii, the storm's crest over Iezerul Fulgerului (plan 46 · CP25b): the chapters' III-3 to III-9, out of
+# the far end of the lake's tunnel. A room of ours under the open sky, laid out by hand: Furtunaur bound in the middle,
+# the Stillers' brass frame west of it, their glass cabinet east, a lantern left burning at the edge. The lines are our
+# own.
+#
+# VAR_CARPATHIA_RIDGE, the act's count:
+#   0  the ridge not begun (seven badges, the stronghold done and Zamfira beaten in the salt mine open it)
+#   1  the rival met at the foot of the ridge in Colțul Vântului (coltul_vantului.txt)
+#   2  Teodor met on Route 5's bend (carpathia_route_5.txt)
+#   3  Zamfira beaten at the tunnel, Ruxandra and the rival holding the road (iezerul_fulgerului.txt)
+#   4  the crest's scene played: the lost fight, the professors, the binding (here); Furtunaur waits to be caught
+#   5  Furtunaur caught, or beaten under a run that bars catching; the roamers gone, the Solomonar's tale learned
+#   6  the dawn at the lake (iezerul_fulgerului.txt)
+#   7  both labs visited (Ochisoara_DoinasLab.txt, PlaiulSoarelui_Observatory.txt)
+
+
+script OnEnter
+  if var VAR_CARPATHIA_RIDGE == 3 goto Crest
+  end
+
+# III-3 to III-6: the crest, the lost fight, the professors' arrival and the binding
+label Crest
+  scene "The storm on the crest"
+  letterbox on
+  text "The tunnel opens onto the crest. Hail rattles on the rock, and the whole sky is dark at sunset."
+  cry "Furtunaur"
+  seen "Furtunaur"
+  text "In the middle of the crest a dragon with three heads strains against chains of braided lightning, staked into the rock."
+  text "A book is chained to its back. Thunder walks down the tunnel behind you."
+  text "There is nobody else here. A frame of brass rings and mirrors, half built. A glass cabinet, locked."
+  text "And at the crest's edge, over the lake, a lantern left burning, a length of chain beside it running down over the edge."
+  letterbox off
+  walk player up 5
+  text "The three heads turn. It sees you."
+  # III-4: the first fight, a staged one: its level hidden, nothing touches it, and every way it ends goes on alike
+  wildbattle "Furtunaur" 260 hidelevel untouchable canlose endafter 8
+  music stop
+  effect burst 7 4 hold
+  text "..."
+  effect stop 7 4
+  heal
+  # III-5: the arrival
+  text "Out of the white: the storm, and the rock under one knee. Footsteps, from two sides of the crest."
+  setflag FLAG_CARPATHIA_PROFESSORS_ON_CREST
+  face player ilie_crest
+  speaker "Professor Sorescu"
+  say "Easy. Easy. Let me see them. ...There. A lantern's worth of light, and a drop from the flask. They'll stand."
+  face player doina_crest
+  speaker "Professor Lupescu"
+  say "Hold still. I've a flask too. Older than his, and better. There."
+  face ilie_crest doina_crest
+  face doina_crest ilie_crest
+  speaker "Professor Sorescu"
+  say "I had a feeling."
+  speaker "Professor Lupescu"
+  say "So did I."
+  # III-6: the binding
+  face doina_crest player
+  speaker "Professor Lupescu"
+  say "We can't unbind it. Nobody can. But we can hold it. Give me the Book, {player}."
+  text "The Book of Tales opens by itself in her hands, to two pages side by side."
+  face doina_crest furtunaur
+  face ilie_crest furtunaur
+  speaker "Professor Sorescu"
+  say "The sun cannot set. The Zmeu took it into his mouth and would not give it back, and the day stood still."
+  speaker "Professor Lupescu"
+  say "And the moon went dark, for the Vârcolac had eaten it, and every wolf in the valley lay down to wait."
+  text "Gold spreads across the sky on one side of the crest, deep blue on the other. The storm quiets into a weather."
+  text "The chains brighten. Furtunaur sinks to the rock."
+  letterbox on
+  slowmo 0.4 3
+  text "Then the lightning turns on them."
+  effect burst 9 8 1.5 wait
+  effect burst 5 8 1.5 wait
+  hide ilie_crest
+  hide doina_crest
+  clearflag FLAG_CARPATHIA_PROFESSORS_ON_CREST
+  setflag FLAG_CARPATHIA_BEASTS_ON_CREST
+  setflag FLAG_CARPATHIA_PROFESSORS_GONE
+  seen "Solzmeu"
+  seen "Lunacolac"
+  text "Where the professor stood, a great golden beast with a sun-disc at its shoulders. Where the other stood, a night-blue one, a crescent in its jaws."
+  text "A scarf is caught in the dark one's mane. On the rock, a pair of spectacles."
+  text "For one heartbeat, at the crest's far edge, three tall pale figures stand side by side. Two threads drift down in the wind."
+  wait 0.5
+  text "Then they are gone."
+  letterbox off
+  setvar VAR_CARPATHIA_RIDGE 4
+  objective carpathiaRidgeCatch
+  endscene
+  call SecondFight
+  end
+
+
+# Furtunaur in its chains, once the crest's scene has played: the second fight again
+script Furtunaur
+  if var VAR_CARPATHIA_RIDGE != 4 end
+  text "Furtunaur strains against its brightened chains, held between the sun's light and the night's."
+  call SecondFight
+  end
+
+
+script SecondFight
+  # III-7: the second fight, its real level and a third of its HP, between the two new beasts' light and night
+  if item "Ultra Ball" >= 5 goto Balls
+  text "The Stillers' cabinet has a drawer standing open. Inside, a box of Ultra Balls."
+  give "Ultra Ball" 5
+label Balls
+  wildbattle "Furtunaur" 56 nofleeing hp 33 canlose
+  if result == 3 goto Caught
+  if lost goto Spent
+  if rule nocatching goto LiesDown
+  text "Furtunaur sags in its chains, and the chains hold it up. It will not be let fall. It rises again, slowly."
+  end
+label Spent
+  text "Your team is spent, but the light and the night hold the dragon in its place. It isn't going anywhere."
+  end
+label LiesDown
+  text "Furtunaur falls, and its chains break into light. It lies down on the crest, its three heads on the rock, and stays."
+  setflag FLAG_CARPATHIA_FURTUNAUR_LIES
+  goto After
+label Caught
+  text "The chains break into light."
+label After
+  setflag FLAG_CARPATHIA_FURTUNAUR_DEALT
+  hide furtunaur
+  call TheRoamersLeave
+  end
+
+
+# III-8 and III-9: the roamers' leaving, the Solomonar's tale, the cabinet opened, Ruxandra and the rival
+script TheRoamersLeave
+  scene "What the storm left"
+  text "The storm clears into a cold clear night. The moon is up, and the sun's last red lies behind the ridge."
+  face solzmeu_crest right
+  face lunacolac_crest left
+  cry "Solzmeu"
+  text "The golden beast growls. Inside the growl, for a moment, there are words: the sun does not stand still."
+  cry "Lunacolac"
+  text "The dark one answers with four notes of a tune. A tune hummed once over a kettle in a lab full of books."
+  hide solzmeu_crest
+  hide lunacolac_crest
+  clearflag FLAG_CARPATHIA_BEASTS_ON_CREST
+  setflag FLAG_CARPATHIA_ROAMERS_OUT
+  text "The golden one goes off the crest's east edge in a gust of heat. The dark one runs down the western screes."
+  # III-9: what is left
+  text "Furtunaur's chained book has fallen open on the rock. Its pages turn in the wind, and stop."
+  tale learn "solomonar"
+  text "The glass cabinet's lock has broken with the chains. Its stolen scenes drift out as light, away to the north."
+  setflag FLAG_CARPATHIA_WALL_WHOLE
+  setflag FLAG_CARPATHIA_RIDGE_ON_CREST
+  text "Footsteps in the tunnel. Ruxandra comes out onto the crest, and the rival behind her."
+  face player rival_crest
+  text "The rival sees the scarf on the rock, and the spectacles, and says nothing at all."
+  face player ruxandra_crest
+  speaker "Ruxandra"
+  say "Bring these to the observatory. Then come to the capital when you have all eight."
+  setflag FLAG_CARPATHIA_HAS_SPECTACLES
+  text "{player} took Professor Sorescu's spectacles."
+  text "{player} picked up Professor Lupescu's scarf as well."
+  setflag FLAG_CARPATHIA_HAS_SCARF
+  setvar VAR_CARPATHIA_RIDGE 5
+  objective carpathiaRidgeDawn
+  endscene
+  return
+
+
+# Furtunaur lying on the crest, under a run that bars catching
+script FurtunaurLies
+  text "Furtunaur lies on the crest with its three heads on the rock. Its breath is a warm wind. It watches the sky."
+  end

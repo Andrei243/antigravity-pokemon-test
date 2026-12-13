@@ -1,0 +1,157 @@
+{
+  "name": "CreastaFurtunii",
+  "displayName": "Creasta Furtunii",
+  "bgmTrack": "sinnoh/spear_pillar",
+  "interior": "None",
+  "trees": "Pine",
+  "weather": "Thunderstorm",
+  "width": 15,
+  "height": 14,
+  "ground": [
+    "XXXXXXXXXXXXXXX",
+    "XXXXXXXXXXXXXXX",
+    "X;;;;;;;;;;;;;X",
+    "X;;^;;;;;;;;^;X",
+    "X;;;;;;;;;;;;;X",
+    "X;;;;;;;;;;;;;X",
+    "X;;^;;;;;;;;^;X",
+    "X;;;;;;;;;;;;;X",
+    "X;;;;;;;;;;;;;X",
+    "X;;;;;;;;;;;;;X",
+    "X;;;;;;;;;;;;;X",
+    "X;;;;;;;;;;;;;X",
+    "X;;;;;;;;;;;;;X",
+    "XXXXXXX;XXXXXXX"
+  ],
+  "solid": [
+    "###############",
+    "###############",
+    "#.............#",
+    "#.............#",
+    "#..#.......#..#",
+    "#.............#",
+    "#.............#",
+    "#............##",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#######.#######"
+  ],
+  "props": [
+    {
+      "type": "LabMachine",
+      "x": 3,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "DisplayCase",
+      "x": 11,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "LampPost",
+      "x": 13,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 13,
+      "targetMap": "Carpathia",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "furtunaur",
+      "name": "Furtunaur",
+      "npcType": "Pokemon",
+      "x": 7,
+      "y": 4,
+      "facing": "Down",
+      "script": "Furtunaur",
+      "hiddenBy": "FLAG_CARPATHIA_FURTUNAUR_DEALT",
+      "species": "Furtunaur"
+    },
+    {
+      "id": "furtunaur_lying",
+      "name": "Furtunaur",
+      "npcType": "Pokemon",
+      "x": 7,
+      "y": 5,
+      "facing": "Down",
+      "script": "FurtunaurLies",
+      "shownBy": "FLAG_CARPATHIA_FURTUNAUR_LIES",
+      "species": "Furtunaur"
+    },
+    {
+      "id": "ilie_crest",
+      "name": "Professor Sorescu",
+      "npcType": "ilie",
+      "x": 9,
+      "y": 8,
+      "facing": "Left",
+      "shownBy": "FLAG_CARPATHIA_PROFESSORS_ON_CREST"
+    },
+    {
+      "id": "doina_crest",
+      "name": "Professor Lupescu",
+      "npcType": "doina",
+      "x": 5,
+      "y": 8,
+      "facing": "Right",
+      "shownBy": "FLAG_CARPATHIA_PROFESSORS_ON_CREST"
+    },
+    {
+      "id": "solzmeu_crest",
+      "name": "Solzmeu",
+      "npcType": "Pokemon",
+      "x": 10,
+      "y": 8,
+      "facing": "Left",
+      "shownBy": "FLAG_CARPATHIA_BEASTS_ON_CREST",
+      "species": "Solzmeu"
+    },
+    {
+      "id": "lunacolac_crest",
+      "name": "Lunacolac",
+      "npcType": "Pokemon",
+      "x": 4,
+      "y": 8,
+      "facing": "Right",
+      "shownBy": "FLAG_CARPATHIA_BEASTS_ON_CREST",
+      "species": "Lunacolac"
+    },
+    {
+      "id": "ruxandra_crest",
+      "name": "Ruxandra",
+      "npcType": "ruxandra",
+      "x": 6,
+      "y": 11,
+      "facing": "Up",
+      "shownBy": "FLAG_CARPATHIA_RIDGE_ON_CREST"
+    },
+    {
+      "id": "rival_crest",
+      "name": "{rival}",
+      "npcType": "Rival:ilinca:radu",
+      "x": 8,
+      "y": 11,
+      "facing": "Up",
+      "shownBy": "FLAG_CARPATHIA_RIDGE_ON_CREST"
+    }
+  ],
+  "wildEncounters": []
+}

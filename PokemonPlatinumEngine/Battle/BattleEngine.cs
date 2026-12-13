@@ -406,6 +406,8 @@ public partial class BattleEngine
             Untouchable = setup.Untouchable,
             Passive = setup.Passive,
             EndAfterTurns = setup.EndAfterTurns,
+            WatchTurns = setup.WatchTurns,
+            FleeAfterTurns = setup.FleeAfterTurns,
             // A Key Stone in the bag lets one of the player's Pokémon Mega Evolve (plan 06 · R20); a battle watched
             // has what the recorded one had (plan 08 · P11)
             KeyStone = watched?.KeyStone ?? setup.Inventory.AllItems.Any(s => s.Name == BattleCore.KeyStoneItem),

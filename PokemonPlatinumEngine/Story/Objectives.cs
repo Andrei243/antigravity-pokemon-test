@@ -525,6 +525,15 @@ public static class Objectives
         // (CP25) The castle on the crag: Team Zenith's keep and the Stilling machine, and the Ghost gym's tale
         (1026, "carpathiaStronghold", s => s.Has("FLAG_CARPATHIA_STRONGHOLD_DONE"), false),
         (1027, "carpathiaVarcolac", s => s.Has("FLAG_TALE_VARCOLAC"), false),
+        // (CP25b) The ridge, the chapters' Act III by VAR_CARPATHIA_RIDGE (CreastaFurtunii.txt's header has its count): the
+        // rival at the foot, Teodor on the bend, Zamfira at the tunnel, the crest, Furtunaur, the dawn and the two labs
+        (1028, "carpathiaRidgeFoot", AtLeast("VAR_CARPATHIA_RIDGE", 1), false),
+        (1029, "carpathiaRidgeBend", AtLeast("VAR_CARPATHIA_RIDGE", 2), false),
+        (1030, "carpathiaRidgeTunnel", AtLeast("VAR_CARPATHIA_RIDGE", 3), false),
+        (1031, "carpathiaRidgeCrest", AtLeast("VAR_CARPATHIA_RIDGE", 4), false),
+        (1032, "carpathiaRidgeCatch", AtLeast("VAR_CARPATHIA_RIDGE", 5), false),
+        (1033, "carpathiaRidgeDawn", AtLeast("VAR_CARPATHIA_RIDGE", 6), false),
+        (1034, "carpathiaRidgeLabs", AtLeast("VAR_CARPATHIA_RIDGE", 7), false),
         (1099, "carpathiaFree", null, false));
 
     // The Lumiose era (plan 23 · Z21): Hotel Z's welcome by VAR_ZA_STORY (LumioseZA_HotelZ.txt's header has its count).

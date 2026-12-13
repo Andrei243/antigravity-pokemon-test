@@ -34,7 +34,7 @@
     // (plan 46 · CP21) I-2: Ilie by the stall at the horse's supper, with a badge, to tell Făt-Frumos' tale
     {
       "name": "ilie_stall", "at": [-82, 70, 34], "yaw": 90, "look": "ilie", "displayName": "Professor Sorescu",
-      "script": "FatFrumosTale", "shownBy": "FLAG_CARPATHIA_ILIE_AT_STALL"
+      "script": "FatFrumosTale", "shownBy": "FLAG_CARPATHIA_ILIE_AT_STALL", "hiddenBy": "FLAG_CARPATHIA_PROFESSORS_GONE"
     }
   ]
 }

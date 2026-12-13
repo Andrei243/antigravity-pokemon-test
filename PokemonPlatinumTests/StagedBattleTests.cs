@@ -252,4 +252,103 @@ public class StagedBattleTests
         Assert.False(runner.EndedInDefeat);
         Assert.Equal(1, host.Story.Var("VAR_AFTER"));
     }
+
+    // ------------------------------------------------------------------ a wary meeting (plan 46 · CP25b)
+
+    private static BattleCore Wary(Pokemon mine, Pokemon foe, int watch, int fleeAfter)
+    {
+        var party = new Party();
+        party.Add(mine);
+        var core = new BattleCore(new CoreSetup
+        {
+            PlayerParty = party, WildPokemon = new List<Pokemon> { foe }, Random = Calm(), Rules = Ruleset.Modern,
+            PlayerController = null, EnemyController = null, PlayerName = "Lucas",
+            WatchTurns = watch, FleeAfterTurns = fleeAfter
+        });
+        core.Start();
+        return core;
+    }
+
+    [Fact]
+    public void AWaryFoeWatchesItsTurnsThenFightsAndRunsAtItsTurnsEnd()
+    {
+        var mine = Of(Gender.Male, "Bidoof", 30, "Growl");
+        var core = Wary(mine, Of(Gender.Male, "Bidoof", 30, "Tackle"), watch: 2, fleeAfter: 3);
+        Assert.False(core.Staged);
+        // A ball is no staged battle's refusal
+        Assert.Null(core.WhyNot(BattleChoice.UseItem(Mine, "Poké Ball")));
+        for (int turn = 0; turn < 2; turn++)
+        {
+            Assert.Equal(new[] { Mine }, Assert.IsType<ActionRequest>(core.Request).Places);
+            core.Submit(new[] { BattleChoice.Fight(Mine, 0) });
+            Assert.Single(Lines(core.TakeLog()), l => l == Text.Of("battle.onlyWatches"));
+        }
+        int hp = core.PlayerSlots[0].Pokemon!.CurrentHP;
+        // The third turn it fights, and at its end it runs
+        Assert.Equal(2, Assert.IsType<ActionRequest>(core.Request).Places.Count());
+        var said = Turn(core, mine: 0, foe: 0);
+        Assert.DoesNotContain(Text.Of("battle.onlyWatches"), said);
+        Assert.True(core.PlayerSlots[0].Pokemon!.CurrentHP < hp, "its Tackle lands on the third turn");
+        Assert.Equal(BattleResult.EnemyFled, core.Result);
+    }
+
+    [Fact]
+    public void AWaryFoeHeldByMeanLookStaysAndTriesAgain()
+    {
+        var mine = Of(Gender.Male, "Umbreon", 50, "Mean Look", "Growl");
+        var core = Wary(mine, Of(Gender.Male, "Bidoof", 30, "Growl"), watch: 0, fleeAfter: 1);
+        var said = Turn(core, mine: 0, foe: 0);
+        Assert.Equal(BattleResult.None, core.Result);
+        Assert.Contains(Text.Of("battle.triedToGetAway", ("pokemon", core.EnemySlots[0].Name)), said);
+        Turn(core, mine: 1, foe: 0);
+        Assert.Equal(BattleResult.None, core.Result);
+    }
+
+    [Fact]
+    public void AScriptsWaryAndWornLinesParseAndMeetTheFoeWorn()
+    {
+        var wild = ScriptParser.Parse("test", "script S\n wildbattle \"Bidoof\" 30 watch 2 fleeafter 3 hp 33")[0].Everything().Single(i => i.Op == Op.WildBattle);
+        Assert.Equal(new BattleTerms(WatchTurns: 2, FleeAfterTurns: 3), wild.Staged);
+        Assert.False(wild.Staged!.Staged);
+        Assert.False(wild.Option);
+        Assert.Equal(33, wild.X);
+        Assert.ThrowsAny<Exception>(() => ScriptParser.Parse("test", "script S\n wildbattle \"Bidoof\" 30 watch 2 passive"));
+        Assert.ThrowsAny<Exception>(() => ScriptParser.Parse("test", "script S\n wildbattle \"Bidoof\" 30 hp 0"));
+        Assert.ThrowsAny<Exception>(() => ScriptParser.Parse("test", "script S\n wildbattle \"Bidoof\" 30 watch 2 watch 2"));
+
+        // The headless host meets it a third worn, and writes the terms
+        var library = ScriptLibrary.FromSources(("test", "script S\n wildbattle \"Bidoof\" 30 hp 33 watch 2"), ("common", ""));
+        var host = new HeadlessScriptHost { Fight = _ => BattleOutcome.Caught };
+        var runner = new ScriptRunner(library, host);
+        runner.Start(library.All.First(s => s.File == "test"), null, null);
+        runner.RunToEnd();
+        // (caught, as it was met: a wary meeting is no staged battle)
+        var met = host.Party.Members.Last(p => p.Species.Name == "Bidoof");
+        Assert.Equal(met.MaxHP * 33 / 100, met.CurrentHP);
+        Assert.Contains(host.Log, l => l.Contains(" watch 2"));
+    }
+
+    [Fact]
+    public void AWaryBattlesFileKeepsItsTerms()
+    {
+        var mine = new Party();
+        mine.Add(Scenario.Mon("Monferno", 20, "Ember"));
+        var battle = new BattleEngine(new BattleSetup
+        {
+            PlayerParty = mine, Inventory = new Inventory(), Pokedex = new Pokedex(), WildPokemon = { Scenario.Mon("Bidoof", 18, "Tackle") },
+            Random = new BattleRandom(7), Rules = Ruleset.Modern, PlayerName = "Lucas", WatchTurns = 1, FleeAfterTurns = 2
+        });
+        Scenario.Settle(battle);
+        for (int turn = 0; turn < 5 && !battle.IsBattleOver; turn++)
+        {
+            battle.SelectMove(0);
+            Scenario.Settle(battle);
+        }
+        var file = battle.RecordFile(new DateTime(2026, 12, 13));
+        if (file == null) return;
+        var back = BattleRecordFile.Read(file.Serialize()).File!;
+        Assert.Equal(1, back.WatchTurns);
+        Assert.Equal(2, back.FleeAfterTurns);
+        Assert.Equal(Golden.BattleText.Written(battle.Core), Golden.BattleText.Written(back.Replay()));
+    }
 }

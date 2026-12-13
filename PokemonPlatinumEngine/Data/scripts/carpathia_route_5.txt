@@ -18,3 +18,27 @@ script DochiaTale
   hide stancu_rock
   endscene
   end
+
+
+# The chapters' III-1 (plan 46 · CP25b): Executive Teodor Uitescu, without his cabinet, on the parapet of the bend above
+# the hollow once the rival has had his battle at the foot (VAR_CARPATHIA_RIDGE 1; CreastaFurtunii.txt has the count).
+# His second battle, half-hearted; then he walks down the road and is not seen again.
+script TeodorOnTheBend
+  if var VAR_CARPATHIA_RIDGE != 1 end
+  scene "Teodor on the bend"
+  faceto player teodor_bend
+  speaker "Teodor"
+  say "Oh. You. I wondered who'd come up the road tonight. I hoped it would be nobody. It's never nobody."
+  say "No cabinet, you see. They took it up hours ago. With him. I'm only sitting here because my legs stopped."
+  say "You want to go past. Fine. Let's do the part where I try to stop you. I don't think either of us will enjoy it."
+  battle teodor_bend as "carpathia_zenith_teodor_2"
+  speaker "Teodor"
+  say "There. Done. I took the tales because a tale told against you is a weapon. We didn't want a war. We wanted quiet."
+  say "Up there it isn't quiet. Go on, then. I'm going down. I've been going up my whole life and look where it got me."
+  clearflag FLAG_CARPATHIA_TEODOR_ON_BEND
+  setflag FLAG_CARPATHIA_ZAMFIRA_AT_TUNNEL
+  setvar VAR_CARPATHIA_RIDGE 2
+  objective carpathiaRidgeTunnel
+  text "Teodor walks down the road toward the town without looking back, his hands in his pockets."
+  endscene
+  end

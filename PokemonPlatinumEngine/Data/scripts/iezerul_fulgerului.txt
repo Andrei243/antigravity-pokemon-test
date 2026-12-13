@@ -1,11 +1,17 @@
 # Iezerul Fulgerului, the glacial lake under the crest (plan 46 · CP21). A storm has sat on the crest all through the
-# first act: the ranger at the tunnel's mouth turns everyone back. The chapters open the crest at the act's end, with
-# seven badges, the plateau's and the castle's among them (III-2), which is not built yet: until then the storm holds.
-# The lines are our own.
+# first act: the ranger at the tunnel's mouth turns everyone back. Since CP25b the ridge's act opens it: once the rival
+# and Teodor have been met on the road (VAR_CARPATHIA_RIDGE 2; CreastaFurtunii.txt has the count), Zamfira and her
+# Stillers hold the bore, Ruxandra comes up the road behind the player and stays to hold it (the chapters' III-2), and
+# the bore's far end leads out onto the crest. Coming back through it after the crest is the dawn (III-9b). The lines
+# are our own.
 
 
-# Into the tunnel's bore: the storm's noise and the ranger's call turn the player back to the shore
+# Into the tunnel's bore
 script StormOnTheCrest
+  if var VAR_CARPATHIA_RIDGE == 2 goto Zamfira
+  if var VAR_CARPATHIA_RIDGE == 5 goto Dawn
+  if var VAR_CARPATHIA_RIDGE >= 3 end
+  # The storm's noise and the ranger's call turn the player back to the shore
   text "Thunder rolls down the tunnel from the far end, and stones rattle out of the dark onto the road."
   faceto player ranger_mouth
   speaker "Ranger"
@@ -13,15 +19,78 @@ script StormOnTheCrest
   walkto player turned_back
   end
 
+# The chapters' III-2: Zamfira and a line of Stillers hold the bore; Ruxandra comes up the road behind the player
+label Zamfira
+  scene "Zamfira at the tunnel"
+  faceto player zamfira_tunnel
+  speaker "Zamfira"
+  say "Stop there. No, I mean it this time. Not for him. For you. You don't want to see what's at the other end."
+  say "Still here? Of course. You never once listened in the salt mine either. Fine. My best, then. My last."
+  battle zamfira_tunnel as "carpathia_zenith_zamfira_2"
+  speaker "Zamfira"
+  say "...The chains are on it now. Lightning braided into iron. Nobody can take them off. Not even him."
+  say "We're leaving. All of us. Down the road, tonight, while there's still a road. Do what you like up there."
+  hide zamfira_tunnel
+  hide stiller_tunnel_1
+  hide stiller_tunnel_2
+  clearflag FLAG_CARPATHIA_ZAMFIRA_AT_TUNNEL
+  text "The Stillers run past, down toward the lake. Behind the player, a long low note of a bucium carries up the road."
+  setflag FLAG_CARPATHIA_RIDGE_HOLDERS
+  faceto player ruxandra_tunnel
+  speaker "Ruxandra"
+  say "I heard the thunder from the pass. And then I heard nothing, which was worse. Are you hurt? No. Good."
+  say "Listen. They're running down in the dark, the storm is throwing rocks onto the bends, and your friend and the pony are on that road."
+  say "Someone has to hold the road and get everyone down alive. That is my work tonight, not yours."
+  say "It is your Book they need up there, not my horn. Go."
+  faceto player rival_tunnel
+  speaker "{rival}"
+  say "I'm staying with her. Someone should be here to remember it. ...Go on, {player}. I'll be right here."
+  setvar VAR_CARPATHIA_RIDGE 3
+  objective carpathiaRidgeCrest
+  endscene
+  end
+
+# The chapters' III-9b: back down through the tunnel with Ruxandra and the rival, and the first light on the lake
+label Dawn
+  scene "The dawn at the lake"
+  clearflag FLAG_CARPATHIA_RIDGE_HOLDERS
+  clearflag FLAG_CARPATHIA_RIDGE_ON_CREST
+  setflag FLAG_CARPATHIA_RIDGE_DAWN
+  text "The three of you come out of the tunnel's mouth. The storm is gone. The lake lies still, and the sky over it is greying."
+  lighting 5
+  setflag FLAG_CARPATHIA_ZORILA_AT_DAWN
+  text "On the far shore, out of the first light, something pale steps down to the water's edge."
+  seen "Zorila"
+  text "A rose-gold creature like a young deer, with branches of light and a small star between them. It looks at Ruxandra."
+  text "Ruxandra looks back at it. Neither of them moves. Her fingers find the red-and-white cord in her braid."
+  wait 1
+  hide zorila_dawn
+  clearflag FLAG_CARPATHIA_ZORILA_AT_DAWN
+  text "Then it is gone, and it is morning."
+  lighting clock
+  clearflag FLAG_CARPATHIA_RIDGE_DAWN
+  setvar VAR_CARPATHIA_RIDGE 6
+  objective carpathiaRidgeLabs
+  endscene
+  end
+
 
 # The ranger at the tunnel's mouth
 script Ranger
   face ranger_mouth player
   speaker "Ranger"
+  if var VAR_CARPATHIA_RIDGE >= 6 goto After
+  if var VAR_CARPATHIA_RIDGE >= 3 goto Open
   if badges >= 7 goto Many
   say "That's no ordinary storm up there. It sits on the crest and doesn't move, day or night. It's too high for anyone."
   say "I've kept this road for twenty years. Lightning goes up, not down, under that cloud. Stay on this side of it."
   end
 label Many
   say "Seven badges, and still the storm's too high. Whatever is up there isn't waiting on badges. I'm sorry."
+  end
+label Open
+  say "The Champion says you're going through. I don't like it. I'll be here when you come back. Come back."
+  end
+label After
+  say "The crest's clear for the first time in a week. I went up at sunrise. Nothing up there but a frame and a cold lantern."
   end

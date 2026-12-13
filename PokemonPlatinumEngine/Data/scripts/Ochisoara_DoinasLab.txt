@@ -6,6 +6,7 @@
 
 # In at the door for the first time, the morning after the battle under the walnut tree
 script OnEnter
+  if var VAR_CARPATHIA_RIDGE >= 5 goto Ridge
   if var VAR_CARPATHIA_STORY != 5 end
   scene "Doina's lab"
   face player doina_lab
@@ -47,6 +48,28 @@ label Numbers
   endscene
   end
 
+# The chapters' III-10 (plan 46 · CP25b): after the ridge the professor is not here, and Mara keeps the lab. The first
+# visit with the scarf she takes it and hangs it on the door
+label Ridge
+  hide doina_lab
+  clearflag FLAG_CARPATHIA_HIDE_MARA_LAB
+  show mara_lab
+  if not flag FLAG_CARPATHIA_HAS_SCARF end
+  scene "Mara and the scarf"
+  face player mara_lab
+  speaker "Mara"
+  say "Oh, it's you. I've put the kettle on. I always put the kettle on at this hour. Two cups, out of habit."
+  text "{player} handed Mara Professor Lupescu's scarf."
+  clearflag FLAG_CARPATHIA_HAS_SCARF
+  setflag FLAG_CARPATHIA_SCARF_ON_DOOR
+  say "...I'll hang it on the door. Where she'd see it coming in. She always forgot it, you know. Every single morning."
+  say "She'll be back when the tales say so. That's what she'd say. So that's what I'm saying."
+  if not flag FLAG_CARPATHIA_SPECTACLES_ON_EYEPIECE goto Kept
+  setvar VAR_CARPATHIA_RIDGE 7
+  objective carpathiaFree
+label Kept
+  endscene
+  end
 
 # The professor, after the first scene
 script Doina

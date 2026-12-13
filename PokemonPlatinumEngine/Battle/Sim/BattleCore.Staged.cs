@@ -57,12 +57,36 @@ public sealed partial class BattleCore
     }
 
     /// <summary>Whether a place chooses nothing this turn: the other side's, in a passive battle.</summary>
-    private bool WatchesOnly(Battler b) => Passive && b.Side == BattleSide.Enemy;
+    private bool WatchesOnly(Battler b) => b.Side == BattleSide.Enemy && (Passive || Turn < WatchTurns);
 
     /// <summary>The passive term's line, once a turn while the other side has anyone out, after the turn's actions.</summary>
     private void SayItOnlyWatches()
     {
-        if (Passive && EnemySlots.Any(b => b.IsActive)) Say(Text.Of("battle.onlyWatches"));
+        if ((Passive || Turn < WatchTurns) && EnemySlots.Any(b => b.IsActive)) Say(Text.Of("battle.onlyWatches"));
+    }
+
+    /// <summary>
+    /// A wary meeting's first turns (<see cref="CoreSetup.WatchTurns"/>, plan 46 · CP25b: a roamer met for the first
+    /// time): the other side only watches for so many turns, then fights. 0 for never. No staged term: a ball still
+    /// catches, and the battle gives what any battle gives.
+    /// </summary>
+    public int WatchTurns { get; }
+
+    /// <summary>
+    /// The turn at whose end the other side runs (<see cref="CoreSetup.FleeAfterTurns"/>), through <see cref="Flee"/>: a
+    /// bind, Mean Look or Muma Pădurii's hold keeps it there, and it tries again at the next turn's end. 0 for never.
+    /// </summary>
+    public int FleeAfterTurns { get; }
+
+    /// <summary>A wary meeting's flight: once its turns are played, each of the other side's on the field tries to run.</summary>
+    private void FleeIfItsTime()
+    {
+        if (Result != BattleResult.None || FleeAfterTurns <= 0 || Turn < FleeAfterTurns) return;
+        foreach (var b in EnemySlots.Where(b => b.IsActive).ToList())
+        {
+            if (Result != BattleResult.None) return;
+            Flee(b);
+        }
     }
 
     /// <summary>
