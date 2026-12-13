@@ -4,7 +4,7 @@
   "bgmTrack": "carpathia/pescarusa",
   "interior": "Gym",
   "trees": "Round",
-  "hall": "League",
+  "arenaType": "Rock",
   "width": 13,
   "height": 12,
   "ground": [
