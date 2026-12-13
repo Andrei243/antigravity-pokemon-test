@@ -31,7 +31,14 @@ label Crest
   text "And at the crest's edge, over the lake, a lantern left burning, a length of chain beside it running down over the edge."
   letterbox off
   walk player up 5
+  letterbox on
+  camera pan 7 4 0.8
+  camera zoom 1.4 0.8
+  effect burst 7 4
+  cry "Furtunaur"
   text "The three heads turn. It sees you."
+  camera release 0.5
+  letterbox off
   # III-4: the first fight, a staged one: its level hidden, nothing touches it, and every way it ends goes on alike
   wildbattle "Furtunaur" 260 hidelevel untouchable canlose endafter 8
   music stop
@@ -106,6 +113,13 @@ script SecondFight
   text "The Stillers' cabinet has a drawer standing open. Inside, a box of Ultra Balls."
   give "Ultra Ball" 5
 label Balls
+  scene "Furtunaur in its chains"
+  camera pan 7 4 0.6
+  camera zoom 1.3 0.6
+  effect burst 7 4
+  cry "Furtunaur"
+  camera release 0.4
+  endscene
   wildbattle "Furtunaur" 56 nofleeing hp 33 canlose
   if result == 3 goto Caught
   if lost goto Spent
