@@ -664,8 +664,11 @@ public class WildEncounterTests
         Assert.Equal("Suicune", read.Roamers[suicune].Species);
         Assert.Equal("kanto", read.Roamers[suicune].Region);
         // and Kalos's bird (plan 23 · Z4b), the last slots
-        Assert.Equal("Moltres", read.Roamers[^1].Species);
-        Assert.Equal("kalos", read.Roamers[^1].Region);
+        Assert.Equal("Moltres", read.Roamers[15].Species);
+        Assert.Equal("kalos", read.Roamers[15].Region);
+        // and Carpathia's two, which roam its open map (plan 46 · CP25b)
+        Assert.Equal("Lunacolac", read.Roamers[^1].Species);
+        Assert.Equal("carpathia", read.Roamers[^1].Region);
     }
 
     [Fact]
@@ -681,7 +684,7 @@ public class WildEncounterTests
         Assert.Equal(made.MaxHP, made.CurrentHP);
         Assert.NotEqual("route_202", Roamers.PlaceOf(mesprit));
         Assert.NotEqual("route_201", Roamers.PlaceOf(mesprit));   // MoveRoamerRandom never stays where it was (index 0 at first)
-        Assert.Equal(new[] { 50, 50, 40, 60, 60, 60, 40, 40, 40, 40, 50, 50, 50, 70, 70, 70 }, Roamers.Slots.Select(s => s.Level));   // and HeartGold's Raikou and Entei (plan 20 · J7), Emerald's Latias and Latios (plan 21 · H9, part b), FireRed's beast (plan 29 · LS9), X and Y's bird (plan 23 · Z4b)
+        Assert.Equal(new[] { 50, 50, 40, 60, 60, 60, 40, 40, 40, 40, 50, 50, 50, 70, 70, 70, 70, 70 }, Roamers.Slots.Select(s => s.Level));   // and HeartGold's Raikou and Entei (plan 20 · J7), Emerald's Latias and Latios (plan 21 · H9, part b), FireRed's beast (plan 29 · LS9), X and Y's bird (plan 23 · Z4b)
         Assert.Null(Roamers.SlotOf("Bidoof"));
     }
 

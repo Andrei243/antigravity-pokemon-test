@@ -48,18 +48,29 @@ public static class Roamers
         ("Raikou", 50), ("Entei", 50), ("Suicune", 50),
         // X and Y's bird (plan 23 · Z4b, at level 70): one of the three, by the first Pokémon chosen in Kalos, set loose
         // after Kalos's Hall of Fame. Slots of their own beside Sinnoh's three birds, as Kanto's beast's are
-        ("Articuno", 70), ("Zapdos", 70), ("Moltres", 70)
+        ("Articuno", 70), ("Zapdos", 70), ("Moltres", 70),
+        // Carpathia's two professors become Pokémon (plan 46 · CP25b): set loose on the ridge at III-8, at level 70, and
+        // seen on the open map rather than met by a step's roll (OpenRoamers): slots of their own, apart from every grid's
+        ("Solzmeu", 70), ("Lunacolac", 70)
     };
 
     /// <summary>The region each slot roams, in <see cref="Slots"/>' order.</summary>
     private static readonly string[] SlotRegions =
     {
         "sinnoh", "sinnoh", "sinnoh", "sinnoh", "sinnoh", "sinnoh", "johto", "johto", "hoenn", "hoenn", "kanto", "kanto", "kanto",
-        "kalos", "kalos", "kalos"
+        "kalos", "kalos", "kalos", "carpathia", "carpathia"
     };
 
     /// <summary>The region a slot roams (<c>sinnoh</c>, <c>johto</c>, <c>hoenn</c>, <c>kanto</c>, <c>kalos</c>).</summary>
     public static string RegionOf(int slot) => SlotRegions[slot];
+
+    /// <summary>
+    /// Whether a slot roams an open map (plan 46 · CP25b: Carpathia's two): seen there by <see cref="OpenRoamers"/>'s day,
+    /// never moved between places, met by a step or scattered by the grid's rules, which pass it by and draw nothing for it.
+    /// </summary>
+    public static bool OnAnOpenMap(int slot) => SlotRegions[slot] == "carpathia";
+
+    private static bool OnAnOpenMap(Roamer roamer) => roamer.Region == "carpathia";
 
     /// <summary>The slots that roam Johto (HeartGold's <c>roamer_idx == ROAMER_RAIKOU || ROAMER_ENTEI</c>): the rest roam Sinnoh.</summary>
     public static bool InJohto(string species) => species is "Raikou" or "Entei";
@@ -317,7 +328,7 @@ public static class Roamers
     /// <summary>The place a roamer is, by its key; null for one that isn't roaming.</summary>
     public static string? PlaceOf(Roamer roamer)
     {
-        if (!roamer.Active) return null;
+        if (!roamer.Active || OnAnOpenMap(roamer)) return null;
         var routes = RoutesOf(roamer);
         return routes[Math.Clamp(roamer.Route, 0, routes.Length - 1)];
     }
@@ -337,7 +348,8 @@ public static class Roamers
         var made = new Pokemon(PokemonDatabase.Get(species)!, level, rng);
         roamer.Pokemon = SavedPokemonData.FromPokemon(made);
         roamer.Active = true;
-        MoveRandom(state, slot, rng);
+        // (one of an open map has no route: where it stands is its day's, OpenRoamers)
+        if (!OnAnOpenMap(slot)) MoveRandom(state, slot, rng);
     }
 
     /// <summary><c>MoveRoamerRandom</c>: anywhere but where it is and where the player has just been.</summary>
@@ -386,7 +398,7 @@ public static class Roamers
         NotePlace(state, place);
         for (int slot = 0; slot < state.Roamers.Count; slot++)
         {
-            if (!state.Roamers[slot].Active) continue;
+            if (!state.Roamers[slot].Active || OnAnOpenMap(slot)) continue;
             if (rng.Next(16) == 0) MoveRandom(state, slot, rng);
             else MoveNearby(state, slot, rng);
         }
@@ -395,14 +407,14 @@ public static class Roamers
     /// <summary>A warp has taken the player into another place (<c>FieldSystem_InitFlagsWarp</c>): it is noted, and nobody moves.</summary>
     public static void NotePlace(SpecialEncounters state, string place)
     {
-        if (state.Roamers.Any(r => r.Active)) state.Arrive(place);
+        if (state.Roamers.Any(r => r.Active && !OnAnOpenMap(r))) state.Arrive(place);
     }
 
     /// <summary><c>RoamingPokemon_RandomizeAllLocations</c>: Fly, Teleport, or a saved game come back to: every roamer anywhere.</summary>
     public static void Scatter(SpecialEncounters state, Random rng)
     {
         for (int slot = 0; slot < state.Roamers.Count; slot++)
-            if (state.Roamers[slot].Active) MoveRandom(state, slot, rng);
+            if (state.Roamers[slot].Active && !OnAnOpenMap(slot)) MoveRandom(state, slot, rng);
     }
 
     /// <summary>
@@ -477,6 +489,6 @@ public static class Roamers
     private static void MoveOff(SpecialEncounters state, string? place, Random rng)
     {
         for (int slot = 0; slot < state.Roamers.Count; slot++)
-            if (state.Roamers[slot].Active && PlaceOf(state.Roamers[slot]) == place) MoveRandom(state, slot, rng);
+            if (state.Roamers[slot].Active && !OnAnOpenMap(slot) && PlaceOf(state.Roamers[slot]) == place) MoveRandom(state, slot, rng);
     }
 }

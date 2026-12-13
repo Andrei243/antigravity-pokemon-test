@@ -22,7 +22,13 @@ public enum OpenWildMood
     Watching,
 
     /// <summary>Running at the player (an aggressive one).</summary>
-    Charging
+    Charging,
+
+    /// <summary>
+    /// Standing its ground facing the player, run from them as often as it will (a roamer of an open map, plan 46 ·
+    /// CP25b: <see cref="Overworld.OpenRoamers.Flights"/>): it moves no more until the player meets it or leaves.
+    /// </summary>
+    AtBay
 }
 
 /// <summary>Why a wild Pokémon of an open map left the field (plan 32 · OW7): what the zone's wait before the next is chosen by.</summary>
@@ -94,6 +100,12 @@ public sealed class OpenWildPokemon
 
     /// <summary>Whether it came out of a patch of rustling grass as the player touched it (plan 33 · GL2): never seen walking about.</summary>
     public bool FromRustle { get; internal init; }
+
+    /// <summary>The roamer's slot it is (plan 46 · CP25b: Carpathia's two, <see cref="Overworld.OpenRoamers"/>), or -1 for any other.</summary>
+    public int RoamerSlot { get; internal init; } = -1;
+
+    /// <summary>How many times it has run from the player (a roamer's count: it stands at bay after <see cref="Overworld.OpenRoamers.Flights"/>).</summary>
+    public int Fled { get; internal set; }
 
     public override string ToString() => $"{Species} {Level} in {Zone.Name} at {Pos} ({Mood})";
 }
@@ -404,15 +416,28 @@ public sealed class OpenWildField
     /// One put down by hand (a test's, a tool's): the zone's row and level as given, at a place, facing a way. It is a
     /// wild Pokémon of the field like any that came out.
     /// </summary>
-    public OpenWildPokemon Put(OpenMap map, OpenZone zone, OpenSlot slot, int level, OpenPos at, int yaw)
+    public OpenWildPokemon Put(OpenMap map, OpenZone zone, OpenSlot slot, int level, OpenPos at, int yaw) => Put(map, zone, slot, level, at, yaw, null, -1);
+
+    /// <summary>
+    /// One put down by the engine with senses of its own and, for a roamer of an open map (plan 46 · CP25b), its slot:
+    /// a zone not of the map's own, so nothing else comes out of it, and drawn and met like any.
+    /// </summary>
+    public OpenWildPokemon Put(OpenMap map, OpenZone zone, OpenSlot slot, int level, OpenPos at, int yaw, OpenWildKind? kind, int roamerSlot)
     {
-        var w = new OpenWildPokemon(made, zone, slot, level, (Kinds ?? OpenWildKinds.Game).For(slot.Species), at, yaw,
-            SplitMix.Mix(Seed(map.Name, zone.Name), (uint)made, 0x5EED));
+        var w = new OpenWildPokemon(made, zone, slot, level, kind ?? (Kinds ?? OpenWildKinds.Game).For(slot.Species), at, yaw,
+            SplitMix.Mix(Seed(map.Name, zone.Name), (uint)made, 0x5EED)) { RoamerSlot = roamerSlot };
         made++;
         // It stands a while before its first leg
         w.Wait = 2 * OpenClock.TicksPerSecond;
         all.Add(w);
         return w;
+    }
+
+    /// <summary>One taken off the field without being met (a roamer whose hour is over, plan 46 · CP25b).</summary>
+    public void Remove(OpenWildPokemon wild)
+    {
+        all.Remove(wild);
+        noticed.Remove(wild);
     }
 
     /// <summary>The zone's wait in ticks before it may bring another out (nought when it may).</summary>
@@ -570,7 +595,7 @@ public sealed class OpenWildField
                     noticed.Add(w);
                     return;
                 case OpenWildMood.Fleeing when w.Walk == null:
-                    // Run on while it still senses the player; rest otherwise
+                    // Run on while it still senses the player; rest otherwise (a roamer that has run its count stands at bay, Flee)
                     if (sensed) Flee(map, w, player);
                     else w.Mood = OpenWildMood.Roaming;
                     return;
@@ -604,6 +629,10 @@ public sealed class OpenWildField
                 return;
             }
             case OpenWildMood.Fleeing:
+                return;
+            case OpenWildMood.AtBay:
+                // It turns to face the player wherever they go, and waits
+                if (w.Pos.X != player.X || w.Pos.Z != player.Z) w.Body.Face(OpenTriangles.YawOf(player.X - w.Pos.X, player.Z - w.Pos.Z));
                 return;
         }
         // Roaming: a wait, then a leg within its zone
@@ -661,6 +690,17 @@ public sealed class OpenWildField
     /// </summary>
     private static void Flee(OpenMap map, OpenWildPokemon w, OpenPos player)
     {
+        // A roamer that has run as often as it will stands at bay instead (plan 46 · CP25b: each run is a leg away)
+        if (w.RoamerSlot >= 0)
+        {
+            if (w.Fled >= Overworld.OpenRoamers.Flights)
+            {
+                w.Mood = OpenWildMood.AtBay;
+                w.Walk = null;
+                return;
+            }
+            w.Fled++;
+        }
         w.Mood = OpenWildMood.Fleeing;
         w.Walk = null;
         double dx = w.Pos.X - player.X, dz = w.Pos.Z - player.Z;

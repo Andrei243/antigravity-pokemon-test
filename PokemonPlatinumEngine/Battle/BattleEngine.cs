@@ -445,6 +445,7 @@ public partial class BattleEngine
         // species met for the first time gets no hint (plan 12 · Q10, as Sun and Moon have it)
         ShowsMoveHints = setup.MoveHints;
         SpeaksTrainerLines = setup.TrainerLines;
+        beastWords = setup.BeastWords?.ToList() ?? new List<BeastWord>();
         Scene = setup.Scene;
         // The leads' coming out is a moment the picture may split at (plan 45 · BC3): a trainer's battle, or a wild
         // legendary or mythical Pokémon (decision 3); the camera's manner decides whether it does
@@ -891,6 +892,8 @@ public partial class BattleEngine
                 // Pokémon's entry comes next, by itself
                 pokemon.Status = showing?.Shows.OfType<CameInWith>().FirstOrDefault(brings => brings.Place == entered.Place)?.Status ?? StatusCondition.None;
                 At(entered.Place).Pokemon = pokemon;
+                // The first time the player sends one of the professors' out, a word through its throat (plan 46 · CP25b, V4)
+                if (entered.Place.Side == BattleSide.Player) SayABeastWord(pokemon, inTheRed: false);
                 if (entered.FromBall)
                 {
                     Anim.SendOut(entered.Place.Side, pokemon, entered.Place.Slot);
@@ -1034,7 +1037,12 @@ public partial class BattleEngine
                 break;
             }
             case Struck struck:
-                if (At(struck.Place).Pokemon is { } hit) hit.CurrentHP = struck.Hp;
+                if (At(struck.Place).Pokemon is { } hit)
+                {
+                    hit.CurrentHP = struck.Hp;
+                    // A move's hit that puts one of the professors' into the red: a word through its throat (plan 46 · CP25b, V3)
+                    if (struck.Place.Side == BattleSide.Enemy && RedAt(hit, struck.Hp)) SayABeastWord(hit, inTheRed: true);
+                }
                 Anim.Hit(struck.Place.Side, struck.Place.Slot, struck.Hard ? 1.8f : 1f);
                 break;
             case HitSounded sound:
@@ -1045,11 +1053,20 @@ public partial class BattleEngine
                 // shake, no sound of a hit and no aura of a heal (SYSCTL_SKIP_SPRITE_BLINK; plan 25 · Y3)
                 After(ImpactDelay, () =>
                 {
-                    if (At(change.Place).Pokemon is { } quietly) quietly.CurrentHP = change.Hp;
+                    if (At(change.Place).Pokemon is { } quietly)
+                    {
+                        quietly.CurrentHP = change.Hp;
+                        if (change.Place.Side == BattleSide.Enemy && RedAt(quietly, change.Hp)) SayABeastWord(quietly, inTheRed: true);
+                    }
                 });
                 break;
             case HpChanged change:
-                if (At(change.Place).Pokemon is { } changed) changed.CurrentHP = change.Hp;
+                if (At(change.Place).Pokemon is { } changed)
+                {
+                    changed.CurrentHP = change.Hp;
+                    // The first time one of the professors' falls into the red, a word through its throat (plan 46 · CP25b, V3)
+                    if (change.Place.Side == BattleSide.Enemy && RedAt(changed, change.Hp)) SayABeastWord(changed, inTheRed: true);
+                }
                 if (change.Healed)
                 {
                     // A heal's aura is one of the battle's animations: none with the scene off, nor its sound
@@ -1544,6 +1561,30 @@ public partial class BattleEngine
 
     /// <summary>The trainers across the field speak at the moments the rules mark (<see cref="BattleSetup.TrainerLines"/>).</summary>
     public bool SpeaksTrainerLines { get; }
+
+    // What the professors' Pokémon have yet to say in this battle, each once (plan 46 · CP25b): the face's alone
+    private readonly List<BeastWord> beastWords;
+
+    /// <summary>The words through a monster's throat said in this battle (plan 46 · CP25b), which the game keeps as said.</summary>
+    public List<BeastWord> BeastWordsSaid { get; } = new();
+
+    /// <summary>
+    /// A word through a monster's throat, if one is waiting for what was just shown (plan 46 · CP25b, the chapters' V3 and
+    /// V4): read after the line it came with, in the box with no speaker named. Nothing of the rules hears of it.
+    /// </summary>
+    private void SayABeastWord(Pokemon? who, bool inTheRed)
+    {
+        if (who == null || beastWords.Count == 0) return;
+        int at = beastWords.FindIndex(w => w.InTheRed == inTheRed && w.Species == who.Species.Name);
+        if (at < 0) return;
+        var word = beastWords[at];
+        beastWords.RemoveAt(at);
+        BeastWordsSaid.Add(word);
+        interlude.Enqueue(new Line(word.Line, null));
+    }
+
+    // Whether a foe's HP stands in the red, as the bar draws it (BattleAnimator.LowHpRatio)
+    private static bool RedAt(Pokemon p, int hp) => hp > 0 && hp <= p.MaxHP * BattleAnimator.LowHpRatio;
 
     /// <summary>A message is on screen waiting to be dismissed, or a question about a move to learn waits for its answer.</summary>
     public bool IsWaitingForConfirm => waitingForMessageConfirm || IsLearningMove;

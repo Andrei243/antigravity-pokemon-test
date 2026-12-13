@@ -4307,6 +4307,10 @@
     "onlyWatches": "It only watches...",
     "stagedLeaves": "{pokemon} turned away and was gone!",
     "stagedNoCatch": "It's beyond the reach of any Ball!",
+    "beast": {
+      "red": { "16": "...don't... lie...", "17": "...listen..." },
+      "sent": { "16": "Deep in its growl, the sound of a man laughing.", "17": "...tell it..." }
+    },
     "hiddenLevel": "???",
     "theTrainerBlockedThe": "The Trainer blocked the Ball! Don't be a thief!",
     "thereAreTwoPokemon": "There are two Pokémon out! The Ball can't be aimed!",

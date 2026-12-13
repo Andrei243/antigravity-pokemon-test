@@ -4379,6 +4379,10 @@
     "onlyWatches": "Doar privește...",
     "stagedLeaves": "{pokemon} s-a întors și a dispărut!",
     "stagedNoCatch": "E dincolo de puterea oricărui Ball!",
+    "beast": {
+      "red": { "16": "...nu... minți...", "17": "...ascultă..." },
+      "sent": { "16": "Adânc în mârâitul lui, se aude un om râzând.", "17": "...spune-o..." }
+    },
     "hiddenLevel": "???",
     "theTrainerBlockedThe": "Antrenorul a blocat Ball-ul! Nu fi hoț!",
     "thereAreTwoPokemon": "Sunt doi Pokémoni pe teren! Ball-ul nu poate fi țintit!",

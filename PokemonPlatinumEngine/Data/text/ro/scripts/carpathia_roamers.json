@@ -1,0 +1,54 @@
+{
+  "SolzmeuSeen": [
+    {
+      "en": [
+        "Far off, the golden beast lifts its head and turns it toward {player}."
+      ],
+      "text": [
+        "Departe, fiara aurie își ridică capul și îl întoarce spre {player}."
+      ]
+    },
+    {
+      "en": [
+        "{speed 0.4}...mercy...{pause 0.6}"
+      ],
+      "text": [
+        "{speed 0.4}...milă...{pause 0.6}"
+      ]
+    },
+    {
+      "en": [
+        "Then it is running, gold in the grass, and gone over the rise."
+      ],
+      "text": [
+        "Apoi o ia la fugă, aur prin iarbă, și dispare dincolo de culme."
+      ]
+    }
+  ],
+  "LunacolacSeen": [
+    {
+      "en": [
+        "Far off, the dark one stops among the shadows and turns its head toward {player}."
+      ],
+      "text": [
+        "Departe, cea întunecată se oprește printre umbre și își întoarce capul spre {player}."
+      ]
+    },
+    {
+      "en": [
+        "{speed 0.4}...a body...{pause 0.6}"
+      ],
+      "text": [
+        "{speed 0.4}...un trup...{pause 0.6}"
+      ]
+    },
+    {
+      "en": [
+        "Then it is running, low and silent, and the dark takes it."
+      ],
+      "text": [
+        "Apoi o ia la fugă, jos și fără zgomot, și întunericul o înghite."
+      ]
+    }
+  ]
+}
