@@ -929,6 +929,8 @@ public sealed partial class ScriptRunner
                 if (!swapped && !string.Equals(species.Name, i.Name, StringComparison.OrdinalIgnoreCase)) wild.ChangeForm(i.Name);
                 // One that holds something (the eon Pokémon's Soul Dew, plan 21 · H12)
                 if (i.Op == Op.WildBattle && i.Other.Length > 0) wild.HeldItem = ItemDatabase.Get(i.Other);
+                // One met already worn down (plan 46 · CP25b: `hp 33`, Furtunaur after the binding), its share of HP in hundredths
+                if (i.Op == Op.WildBattle && i.X > 0) wild.CurrentHP = Math.Clamp(wild.MaxHP * i.X / 100, 1, wild.MaxHP);
                 // A lesson someone else shows (plan 21 · H2): their name and their Pokémon
                 var catcher = i.Op == Op.CatchingLesson && i.Other.Length > 0
                     ? new LessonCatcher(i.Other, new Pokemon(PokemonDatabase.Get(i.Partner) ?? throw Wrong(i, $"there is no species '{i.Partner}'"), i.X))

@@ -152,6 +152,12 @@ public sealed class BattleRecordFile
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
     public int EndAfterTurns { get; set; }
 
+    /// <summary>A wary meeting's turns of watching and the turn it runs at (plan 46 · CP25b), 0 for none.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public int WatchTurns { get; set; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public int FleeAfterTurns { get; set; }
+
     /// <summary>A battle between two players (plan 28 · I4), which may be given up; null, as a file without it, for every other.</summary>
     public bool? Link { get; set; }
 
@@ -242,6 +248,8 @@ public sealed class BattleRecordFile
             Untouchable = setup.Untouchable,
             Passive = setup.Passive,
             EndAfterTurns = setup.EndAfterTurns,
+            WatchTurns = setup.WatchTurns,
+            FleeAfterTurns = setup.FleeAfterTurns,
             Link = setup.Link ? true : null,
             FriendPartner = setup.Partner != null && setup.PartnerController == null ? true : null,
             Conditions = new RecordedConditions
@@ -386,6 +394,8 @@ public sealed class BattleRecordFile
             Untouchable = Untouchable,
             Passive = Passive,
             EndAfterTurns = EndAfterTurns,
+            WatchTurns = WatchTurns,
+            FleeAfterTurns = FleeAfterTurns,
             Link = Link == true
         };
     }

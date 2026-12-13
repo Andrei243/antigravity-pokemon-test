@@ -980,9 +980,10 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     }
 
     /// <summary>A staged battle's terms as the log writes them (docs/mechanics/rulings.md, "Staged battles"); nothing for none.</summary>
-    private static string StagedWords(BattleTerms? terms) => terms is not { Staged: true } t ? ""
+    private static string StagedWords(BattleTerms? terms) => terms is not { } t || !t.Staged && !t.Wary ? ""
         : (t.HideLevel ? " hidelevel" : "") + (t.Untouchable ? " untouchable" : "") + (t.Passive ? " passive" : "")
-          + (t.EndAfterTurns > 0 ? $" endafter {t.EndAfterTurns}" : "");
+          + (t.EndAfterTurns > 0 ? $" endafter {t.EndAfterTurns}" : "")
+          + (t.WatchTurns > 0 ? $" watch {t.WatchTurns}" : "") + (t.FleeAfterTurns > 0 ? $" fleeafter {t.FleeAfterTurns}" : "");
 
     public void WildBattle(Pokemon wild, BattleKind kind, bool cannotFlee, LessonCatcher? catcher = null, BattleTerms? terms = null, bool mayLose = false)
     {

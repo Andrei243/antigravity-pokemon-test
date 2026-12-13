@@ -290,6 +290,8 @@ public partial class GameEngine
             Untouchable = file.Untouchable,
             Passive = file.Passive,
             EndAfterTurns = file.EndAfterTurns,
+            WatchTurns = file.WatchTurns,
+            FleeAfterTurns = file.FleeAfterTurns,
             Scene = Settings.BattleScene
         };
         AwaitModels(PrepareModels(setup.WildPokemon.Concat(setup.Trainers.SelectMany(t => t.Party.Members))

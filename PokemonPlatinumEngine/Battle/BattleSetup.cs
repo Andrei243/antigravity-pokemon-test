@@ -163,13 +163,19 @@ public static class BattleFormats
 /// team alone (<see cref="Alone"/>): the team's own, not a copy, so what the battle does to it stays.
 /// A staged battle (docs/mechanics/rulings.md, "Staged battles"): the foe's level drawn as ??? (<see cref="HideLevel"/>),
 /// every move aimed at it failing (<see cref="Untouchable"/>), it choosing nothing (<see cref="Passive"/>), and the battle
-/// ending by itself after so many turns (<see cref="EndAfterTurns"/>), each by itself.
+/// ending by itself after so many turns (<see cref="EndAfterTurns"/>), each by itself. A wary meeting (plan 46 · CP25b:
+/// a roamer met for the first time), which is no staged battle: the foe only watching for its first turns
+/// (<see cref="WatchTurns"/>) and running at a turn's end (<see cref="FleeAfterTurns"/>).
 /// </summary>
 public sealed record BattleTerms(bool Inverse = false, bool NoBattleItems = false, Pokemon? Alone = null,
-    bool HideLevel = false, bool Untouchable = false, bool Passive = false, int EndAfterTurns = 0)
+    bool HideLevel = false, bool Untouchable = false, bool Passive = false, int EndAfterTurns = 0,
+    int WatchTurns = 0, int FleeAfterTurns = 0)
 {
     /// <summary>Any of a staged battle's terms: no EXP, catch or Pokédex in it.</summary>
     public bool Staged => HideLevel || Untouchable || Passive || EndAfterTurns > 0;
+
+    /// <summary>Either of a wary meeting's terms (plan 46 · CP25b): no staged battle, the foe only slow to fight and quick to run.</summary>
+    public bool Wary => WatchTurns > 0 || FleeAfterTurns > 0;
 }
 
 /// <summary>Everything a battle starts from.</summary>
@@ -384,6 +390,10 @@ public sealed class BattleSetup
     public bool Passive { get; init; }
     public int EndAfterTurns { get; init; }
 
+    /// <summary>A wary meeting's terms (<see cref="Sim.CoreSetup.WatchTurns"/>, <see cref="Sim.CoreSetup.FleeAfterTurns"/>). 0 unless given.</summary>
+    public int WatchTurns { get; init; }
+    public int FleeAfterTurns { get; init; }
+
     /// <summary>The trainer's first Pokémon when it isn't the first in their party (the old constructor's foe argument).</summary>
     internal Pokemon? FirstTrainerPokemon { get; init; }
 
@@ -437,6 +447,8 @@ public sealed class BattleSetup
         Untouchable = Untouchable,
         Passive = Passive,
         EndAfterTurns = EndAfterTurns,
+        WatchTurns = WatchTurns,
+        FleeAfterTurns = FleeAfterTurns,
         // (a film's take is never fought again: its director has been used, and a take is a Frontier battle, which no retry takes)
         FirstTrainerPokemon = first
     };
