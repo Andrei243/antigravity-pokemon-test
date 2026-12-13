@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1911 | 1848 | 63 | 1 | 0 |
-| Scripts (`script:`) | 15016 | 14419 | 597 | 18 | 36 |
+| Scripts (`script:`) | 15052 | 14455 | 597 | 18 | 36 |
 | People of the world (`world:`) | 8113 | 8074 | 39 | 4 | 0 |
-| **All** | 25372 | 24670 | 702 | 23 | 36 |
+| **All** | 25408 | 24706 | 702 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -26,7 +26,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a sign | 1818 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 334 |
-| the game's own voice (text) | 2579 |
+| the game's own voice (text) | 2623 |
 
 ## The cast
 
@@ -43,7 +43,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 |---|---|---|
 | `look:gentleman (any)` | 1239 | 54 |
 | `look:clerk (any)` | 650 | 17 |
-| `rival` | 644 | 21 |
+| `rival` | 650 | 21 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 599 | 10 |
 | `look:lass (any)` | 572 | 22 |
@@ -137,6 +137,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:lockwork_agent_m (any)` | 49 | 0 |
 | `volkner` | 49 | 1 |
 | `wallace` | 49 | 2 |
+| `professor_lupescu` | 48 | 0 |
 | `scott` | 48 | 0 |
 | `look:pokefan_m (any)` | 47 | 0 |
 | `maid` | 47 | 4 |
@@ -149,7 +150,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:team_aqua (any)` | 44 | 0 |
 | `class:team_magma (any)` | 44 | 0 |
 | `gardenia` | 44 | 0 |
-| `professor_lupescu` | 44 | 0 |
 | `riley` | 44 | 1 |
 | `backers` | 43 | 0 |
 | `flint` | 43 | 1 |
@@ -232,6 +232,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:aroma_lady (any)` | 28 | 0 |
 | `class:triathlete (any)` | 28 | 0 |
 | `ione` | 28 | 7 |
+| `professor_sorescu` | 28 | 0 |
 | `blaine` | 27 | 0 |
 | `sailor_eldritch` | 27 | 0 |
 | `trick_master` | 27 | 0 |
@@ -254,7 +255,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:striker (any)` | 25 | 0 |
 | `park_attendant` | 25 | 1 |
 | `prof_magnolia` | 25 | 0 |
-| `professor_sorescu` | 25 | 0 |
 | `assistant_2` | 24 | 1 |
 | `class:ace_trainer_f (any)` | 24 | 0 |
 | `class:cyclist (any)` | 24 | 0 |

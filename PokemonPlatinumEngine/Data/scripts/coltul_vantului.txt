@@ -1,0 +1,42 @@
+# Colțul Vântului, the high pass's town (plan 46 · CP21; its own script since CP25b). The chapters' III-0: once seven
+# badges are held, the castle's stronghold is done and Zamfira has been beaten in the salt mine, the rival waits by the
+# road up to Route 5 with the pony, battles the player with his strongest team before the League (he tells the
+# Miorița's tale in it, his teams' `tales`) and goes up behind them to watch. VAR_CARPATHIA_RIDGE is the act's count
+# (CreastaFurtunii.txt says what each value is). The lines are our own.
+
+
+script RivalAtTheFoot
+  if var VAR_CARPATHIA_RIDGE != 0 end
+  if badges < 7 end
+  if not badge psychic end
+  if not badge ghost end
+  if not flag FLAG_CARPATHIA_STRONGHOLD_DONE end
+  if not flag FLAG_CARPATHIA_ZAMFIRA_BEATEN end
+  scene "The rival at the foot of the ridge"
+  setflag FLAG_CARPATHIA_RIVAL_AT_THE_FOOT
+  text "The pony is tied to the last fence post in town, and someone is sitting on the post beside it, swinging their legs."
+  faceto player rival_foot
+  speaker "{rival}"
+  say "There you are. Seven badges. Me too, nearly. Look up there: the crest's been black for a week and tonight it's worse."
+  say "The Stillers went up the road this afternoon. All of them. With carts. Nobody comes down from a storm with carts."
+  say "Before you go up: one battle. My best. Doina's Book let me read the Miorița's tale, the lamb who saw what was coming."
+  if starter "Lynkit" goto WithA
+  if starter "Salamint" goto WithB
+  battle rival_foot as "carpathia_rival_ridge_c"
+  goto Fought
+label WithA
+  battle rival_foot as "carpathia_rival_ridge_a"
+  goto Fought
+label WithB
+  battle rival_foot as "carpathia_rival_ridge_b"
+label Fought
+  speaker "{rival}"
+  say "Fine. You're ready, then. I'm not going to argue with my own team lying on the ground."
+  say "I'm coming up behind you. Not to fight. Someone should be there to remember it, whatever it is."
+  clearflag FLAG_CARPATHIA_RIVAL_AT_THE_FOOT
+  setflag FLAG_CARPATHIA_TEODOR_ON_BEND
+  setvar VAR_CARPATHIA_RIDGE 1
+  objective carpathiaRidgeBend
+  text "The pony stamps and blows. Above the town, the first bend of the road is lit white by the lightning, and dark again."
+  endscene
+  end

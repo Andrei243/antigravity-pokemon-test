@@ -1,13 +1,17 @@
 {
   // Colțul Vântului (plan 46 · CP21), the high pass's town at 96 m on its shelf of the ridge: a handful of log houses in
   // the wooden way round a paved square where the pony road comes up, the Pokémon Center west of the square and Vasile
-  // Stâncu's Rock gym east of it; south of the square the ground rises into Route 5's hollow. Scripts: none of its
-  // own; the gym's are ColtulVantului_Gym.txt
+  // Stâncu's Rock gym east of it; south of the square the ground rises into Route 5's hollow. Scripts:
+  // coltul_vantului.txt (the rival at the foot of the ridge, plan 46 · CP25b); the gym's are ColtulVantului_Gym.txt
   "markers": [
     { "name": "coltul_square", "at": [10, 96, 136], "yaw": 180 },
     { "name": "coltul_center_door", "at": [-12, 96, 144], "yaw": 180 },
     { "name": "coltul_gym_door", "at": [34, 96, 136], "yaw": 180 },
     { "name": "coltul_south_edge", "at": [12, 98, 150], "yaw": 180 }
+  ],
+  "triggers": [
+    // (plan 46 · CP25b) the chapters' III-0: the rival waits by the road up to Route 5 once the ridge is open
+    { "name": "the_rival_at_the_foot", "box": { "min": [4, 94, 145], "max": [24, 105, 149] }, "script": "RivalAtTheFoot" }
   ],
   "doors": [
     {
@@ -42,6 +46,10 @@
     {
       "name": "stableman_square", "at": [20, 96, 140], "yaw": 180, "look": "shepherd", "displayName": "Stableman",
       "lines": ["A Hucul pony! You don't see one carry a rider up the bends every day. They're born on these roads."]
+    },
+    {
+      "name": "rival_foot", "at": [14, 98, 151], "yaw": 0, "look": "Rival:ilinca:radu", "displayName": "{rival}",
+      "script": "RivalAtTheFoot", "shownBy": "FLAG_CARPATHIA_RIVAL_AT_THE_FOOT"
     }
   ],
   "trees": [

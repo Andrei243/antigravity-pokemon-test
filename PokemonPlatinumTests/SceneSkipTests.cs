@@ -1125,6 +1125,12 @@ public class SceneSkipTests
         "zugrava.Teodor's blank wall", "codrul_batran.Muma Padurii's tale",
         // (CP24) the second sun at the arch, played both ways by CarpathiaTests.TheCapitalsScenesPlayedAndSkippedLeaveTheSame
         "voioasa.The second sun",
+        // (CP25b) the ridge's open scenes: the rival at the foot, Teodor on the bend, Zamfira at the tunnel and the dawn at the lake,
+        // played both ways by CarpathiaTests.TheRidgesActPlayedAndSkippedLeavesTheSame
+        "coltul_vantului.The rival at the foot of the ridge", "carpathia_route_5.Teodor on the bend", "iezerul_fulgerului.Zamfira at the tunnel",
+        "iezerul_fulgerului.The dawn at the lake",
+        // (CP25b) the crest after Furtunaur is caught, which the walk's battles (all won) never reach: played both ways by the same test
+        "CreastaFurtunii.What the storm left",
         // Plan 34 · PD4: the Path of Legends' scenes of the open map, played both ways by
         // PaldeaLegendsTests.ThePathsScenesPlayedAndSkippedLeaveTheSame
         "poco_path.Arven at the lighthouse", "stony_cliff.The Stony Cliff Titan", "stony_cliff.The Titan's Herba Mystica",
