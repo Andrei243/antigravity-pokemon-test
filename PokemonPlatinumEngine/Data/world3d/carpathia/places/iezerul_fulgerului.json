@@ -1,7 +1,7 @@
 {
   // Iezerul Fulgerului (plan 46 · CP21), the glacial lake on its shelf at 113 m under the crest, and the tunnel's mouth
   // in the crest's wall south of it (carve/ridge.json bores it). A storm sits over the crest: the ranger at the mouth
-  // turns everyone back until the act's end, when the crest opens with seven badges (the chapters' III-2). Scripts:
+  // turns everyone back until the ridge's act (plan 46 · CP25b): Zamfira in the bore (III-2), then the crest beyond it. Scripts:
   // Data/scripts/iezerul_fulgerului.txt
   "markers": [
     { "name": "lake_shore", "at": [32, 113, 220], "yaw": 90 },

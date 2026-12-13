@@ -28,7 +28,8 @@ public partial class CarpathiaTests
         foreach (string id in new[] { "carpathia_rival_ridge_a", "carpathia_rival_ridge_b", "carpathia_rival_ridge_c" })
         {
             var record = TrainerDatabase.Get(id, Region.Folder)!;
-            Assert.Equal(6, record.Party.Count);
+            // (five, as the ridge's two executives field)
+            Assert.Equal(5, record.Party.Count);
             Assert.Equal(56, record.Party[^1].Level);
             Assert.All(record.Party, p => Assert.True(PokemonDatabase.Get(p.Species)!.IsCarpathian, p.Species));
         }
@@ -65,6 +66,8 @@ public partial class CarpathiaTests
         var crest = CoastHost(story, "CreastaFurtunii");
         crest.Party.Add(new Pokemon(PokemonDatabase.Get("Lynkit")!, 56, new Random(0)));
         crest.Fight = _ => BattleOutcome.Lost;
+        // (come in by the bore's door, as the open map's crest_door puts the player down)
+        crest.PlayerTile = (7, 12);
         Play(crest, "CreastaFurtunii", "OnEnter");
         Assert.Equal(4, story.Var("VAR_CARPATHIA_RIDGE"));
         Assert.True(story.Has("FLAG_CARPATHIA_PROFESSORS_GONE"));
