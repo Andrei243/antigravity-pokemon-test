@@ -241,7 +241,7 @@ public sealed class DataArchive
     }
 
     // FNV-1a of 64 bits over the bytes eight at a time (megabytes, on every start), the odd ones at the end one by one
-    private static ulong ChecksumOf(ReadOnlySpan<byte> bytes)
+    internal static ulong ChecksumOf(ReadOnlySpan<byte> bytes)
     {
         const ulong offset = 14695981039346656037UL, prime = 1099511628211UL;
         ulong hash = offset;

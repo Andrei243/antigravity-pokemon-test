@@ -1467,6 +1467,7 @@
     "grew": "{name} grew to Lv. {level}!",
     "useOnMove": "Use the {item} on which move?",
     "nuzlockeNoRevive": "A Pokémon that has fallen in a Nuzlocke can't be brought back.",
+    "eggCantHold": "An Egg can't hold an item.",
     "catalog": { "heat": "Microwave oven", "wash": "Washing machine", "frost": "Refrigerator", "fan": "Electric fan", "mow": "Lawn mower", "bulb": "Light bulb" },
     "cube": { "changeForme": "Change Forme" },
     "optionsFor": "What should the {item} do for {name}?"

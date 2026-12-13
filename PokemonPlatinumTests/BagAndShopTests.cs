@@ -211,7 +211,8 @@ public class BagAndShopTests
 
         Assert.Null(egg.HeldItem);
         Assert.Equal(1, inventory.GetQuantity(Item("Oran Berry")));
-        Assert.Equal("An Egg can't be chosen.", notes[^1]);
+        // A line of the bag's own (docs/bug-hunt-2026-12-05-open.md, section 4): the party screen's "can't be chosen" was a stand-in
+        Assert.Equal("An Egg can't hold an item.", notes[^1]);
         // Turned down as the bag turns everything down, with the error's sound (the review of the fix found it silent)
         Assert.Equal(new[] { "error" }, heard);
     }

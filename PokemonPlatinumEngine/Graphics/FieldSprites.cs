@@ -124,14 +124,79 @@ internal static class FieldSprites
     private static readonly Dictionary<(string Name, int Facing), Strip> Walks = new();
     private static readonly Dictionary<int, RenderTexture2D> Targets = new();
 
+    /// <summary>
+    /// How many names' field sprites are held before the longest unasked for go (<c>docs/bug-hunt-2026-12-05.md</c>,
+    /// 4.6): every species and form seen in the field had kept its four facings' cards, and their walk strips, on the
+    /// graphics card for the session. Far more than a place shows at once: an outbreak's crowd of ten, a zone's kinds.
+    /// </summary>
+    public const int Kept = 64;
+
+    /// <summary>For how many frames after it was last drawn or asked for a name's sprites are never let go.</summary>
+    public const int FreshFrames = 300;
+
+    private static readonly SpriteLedger Ledger = new(Kept, FreshFrames);
+
+    /// <summary>How many names' sprites are held now.</summary>
+    public static int Held => Ledger.Count;
+
+    /// <summary>What lets a card go: its texture and its two materials' maps (a test hands a counter of its own).</summary>
+    internal static Action<CharacterSprites.Card> Free { get; set; } = FreeCard;
+
+    private static unsafe void FreeCard(CharacterSprites.Card card)
+    {
+        Gpu.Unload(card.Texture);
+        // Never UnloadMaterial: it would free the shared shaders the materials point at
+        Raylib.MemFree(card.Color.Maps);
+        Raylib.MemFree(card.Depth.Maps);
+    }
+
+    /// <summary>
+    /// A frame has passed: the sprites longest unasked for go, so that <see cref="Kept"/> names are held, never one
+    /// drawn or asked for in the last <see cref="FreshFrames"/>. Call once a frame, before anything is drawn.
+    /// </summary>
+    public static void Service()
+    {
+        Ledger.Tick();
+        foreach (var name in Ledger.Overflow()) Forget(name);
+    }
+
+    /// <summary>Lets go of a name's sprites, every facing's idle frames and walk strip; they are made again when next asked for.</summary>
+    public static void Forget(string name)
+    {
+        for (int facing = 0; facing < 4; facing++)
+        {
+            if (Baked.Remove((name, facing), out var strip)) foreach (var card in strip.Frames) Free(card);
+            if (Walks.Remove((name, facing), out var walk)) foreach (var card in walk.Frames) Free(card);
+        }
+        Ledger.Forget(name);
+    }
+
+    /// <summary>Holds a facing's frames (or its walk strip) under a name, as asked for just now.</summary>
+    internal static void Hold(string name, int facing, Strip strip, bool walk)
+    {
+        var held = walk ? Walks : Baked;
+        // A strip made again over one held frees the old one's cards
+        if (held.TryGetValue((name, facing), out var old) && !ReferenceEquals(old, strip)) foreach (var card in old.Frames) Free(card);
+        held[(name, facing)] = strip;
+        Ledger.Keep(name);
+    }
+
+    /// <summary>A strip asked for: it is held a while longer.</summary>
+    private static Strip? Asked(Dictionary<(string Name, int Facing), Strip> held, string name, int facing)
+    {
+        if (!held.TryGetValue((name, facing), out var strip)) return null;
+        Ledger.Touch(name);
+        return strip;
+    }
+
     private static readonly SceneLighting StudioLight = new(Vector3.Normalize(new Vector3(-0.5f, 0.75f, 0.6f)),
         new Vector3(0.62f, 0.58f, 0.52f), new Vector3(0.6f, 0.62f, 0.7f), new Vector3(0.42f, 0.4f, 0.38f));
 
     /// <summary>A facing's frames if they are ready; null while they aren't (ask with <see cref="Prepare"/>).</summary>
-    public static Strip? Get(string name, int facing) => Baked.GetValueOrDefault((name, facing));
+    public static Strip? Get(string name, int facing) => Asked(Baked, name, facing);
 
     /// <summary>A facing's walk strip if it is ready (plan 10 · F2); null while it isn't (ask with <see cref="PrepareWalk"/>).</summary>
-    public static Strip? GetWalk(string name, int facing) => Walks.GetValueOrDefault((name, facing));
+    public static Strip? GetWalk(string name, int facing) => Asked(Walks, name, facing);
 
     /// <summary>The walk frame a walker's stride shows: eight to a stride (two tiles), as the people's.</summary>
     public static int WalkFrameAt(float walkCycle) =>
@@ -152,7 +217,7 @@ internal static class FieldSprites
 
     private static void Prepare(RenderContext context, string name, int facing, ref int bakes, bool walk)
     {
-        if ((walk ? Walks : Baked).ContainsKey((name, facing))) return;
+        if (Asked(walk ? Walks : Baked, name, facing) != null) return;
         if (TryOverride(context, name, facing, walk) || TryLoad(context, name, facing, walk)) return;
         if (bakes <= 0 && !Patient) return;
         PokeModel model;
@@ -259,7 +324,7 @@ internal static class FieldSprites
         int size = sheet.Height, count = walk ? WalkFrames : IdleFrames;
         var frames = new CharacterSprites.Card[count];
         for (int f = 0; f < count; f++) frames[f] = CharacterSprites.MakeCard(context, sheet.Crop(f * size, 0, size, size));
-        (walk ? Walks : Baked)[(name, facing)] = new Strip(frames, size, RowsFilled(sheet.Crop(0, 0, size, size)));
+        Hold(name, facing, new Strip(frames, size, RowsFilled(sheet.Crop(0, 0, size, size))), walk);
     }
 
     /// <summary>How many rows above the foot the art reaches (its topmost opaque row), for whoever sits on it.</summary>

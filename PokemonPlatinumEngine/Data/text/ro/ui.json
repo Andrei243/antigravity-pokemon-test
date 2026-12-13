@@ -1988,6 +1988,7 @@
   "bag": {
     "title": "RUCSAC",
     "nuzlockeNoRevive": "Un Pokémon care a leșinat într-un Nuzlocke nu poate fi readus.",
+    "eggCantHold": "Un Ou nu poate ține un obiect.",
     "catalog": { "heat": "Cuptor cu microunde", "wash": "Mașină de spălat", "frost": "Frigider", "fan": "Ventilator", "mow": "Mașină de tuns iarba", "bulb": "Bec" },
     "cube": { "changeForme": "Schimbă forma" },
     "optionsFor": "Ce să facă {item} pentru {name}?",

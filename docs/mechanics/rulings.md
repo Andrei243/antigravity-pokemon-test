@@ -46,6 +46,7 @@ In the `Ruleset` today, because the engine already runs these rules:
 | Synchronize hands a bad poisoning back | as plain poison | as bad poison |
 | Low Kick and Grass Knot against exactly 10, 25, 50, 100 or 200 kg | the lighter band's power: 20, 40, 60, 80, 100 (`sWeightToPower`, whose bands end at their mark) | the heavier band's: 40, 60, 80, 100, 120 (`Ruleset.WeightBandsFromTheirMark`) |
 | A Figy, Wiki, Mago, Aguav or Iapapa Berry | eaten at half HP, an eighth of its HP back | eaten at a quarter (half with Gluttony), a third of its HP before any Dynamax back (`Ruleset.FlavorBerriesInAPinch`) |
+| A held item's heal under a Heal Block | given: no item asks after it | turned down: Leftovers, Black Sludge, a Shell Bell and an Enigma Berry give nothing, a healing berry stays held, a berry eaten out of turn is gone and heals nothing (`Ruleset.HealBlockStopsItems`) |
 | An Intimidate against Inner Focus, Oblivious, Own Tempo or Scrappy | lowers the Attack | is kept off, and the ability says so (`Ruleset.IntimidateKeptOff`) |
 | Effect Spore, touched | 3 times in 10, then poison, paralysis or sleep alike, whoever touched | one draw of a hundred: sleep 11, paralysis 10, poison 9; nothing to a Grass type, Overcoat or Safety Goggles (`Ruleset.EffectSporeOutOfAHundred`) |
 | Shed Skin cures at a turn's end | 30 times in 100 | 33 (`Ruleset.ShedSkinChance`) |
@@ -108,7 +109,7 @@ R3 (2026-10-05) wrote the conditions and the field from the original's turn (`ba
 Our own choices in R3, where the original leaves room or this game is built differently:
 
 - **Counters count as the original's do**, each kind in its own way (some end when they reach nothing, Encore and Disable a turn end after), so the lengths in the table above are what the scripts' numbers come to in play. An uproar's is as the script draws it (3 to 6 turns).
-- **Heal Block** stops the moves on the original's own list, a draining move, Leech Seed, a Wish, Ingrain and Aqua Ring. It does not stop Leftovers or an ability that heals in the weather: Platinum's doesn't.
+- **Heal Block** stops the moves on the original's own list, a draining move, Leech Seed, a Wish, Ingrain and Aqua Ring. It does not stop Leftovers or an ability that heals in the weather: Platinum's doesn't. Under the modern rules it also stops every held item's heal (the table above).
 - **Rest** is stopped by Insomnia and Vital Spirit only; Leaf Guard doesn't stop it even in the sun, as in Platinum.
 - **Brick Break** breaks the screens of a target its type can't hurt (a Ghost), as the original takes care to.
 - **A Jump Kick that doesn't land** costs half of what it would have done to that target, at most half the target's HP; a Protect counts as not landing; against a Ghost the damage is nothing and so is the fall.

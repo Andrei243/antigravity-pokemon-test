@@ -10,7 +10,9 @@ leads, four of 4.6's and three of the review's points); they have Mended lines i
 own run also found two failures on main that later commits had brought (the report's section 6); both are mended
 now. A fourth pass on 2026-12-13 mended seven more (a shape shown on its own line, the Sitrus and Enigma Berries on
 a giant, the log's writes off a frame's path, the PACKS order, the fuzz test's last check and the photo tour's
-blink), and read Platinum's Heal Block, which needs no mend; they too are gone from here.
+blink), and read Platinum's Heal Block, which needs no mend; they too are gone from here. A fifth pass the same day
+mended five more (a Repeat Ball at an SOS ally replayed, the field sprites let go, Heal Block and held items under
+the modern rules, the bag's own line for an Egg and the data archive's count test); gone from here as well.
 
 ## 1. Wants your ruling or your acceptance
 
@@ -23,8 +25,7 @@ Each of these was read and is true; what the game should do is yours to say.
 ## 2. Real, read, and more than the pass had time for
 
 - 1.9: BuildSave drops SaveData.Receipts. Loses six Pokemon only if a move is cut between its 2nd and 3rd write AND the receiving save is damaged in both copies. Carrying receipts through the running game risks putting the six back twice unless CONTINUE is shown never to apply a save read before Resolve or a title-side move; that needs the title's reading order followed end to end.
-- 2.11: a Repeat Ball thrown at an SOS ally replays otherwise. Read and real (the record keeps 'already caught' only for the opening species; it reaches a suspended battle too). Needs the SOS allies' table read at the opening and a field of the record file.
-- section 3's end: no held item asks after Heal Block before it heals (berries, Leftovers, Shell Bell). Platinum's side was read on 2026-12-13 (`c248fb3f8`): only Ingrain and Aqua Ring at the turn's end (`battle_controller_player.c:1315`, `:1336`), the healing moves (`sMovesAffectedByHealBlock`, `Move_HealBlocked`), and the subscripts of the drain moves, Dream Eater, Leech Seed's sap, Present's heal and Wish ask after it; no held item, berry or ability does, so Platinum's rules are right as they are. The later games' (Showdown's `healblock` condition, `onTryHeal` false for every heal but a Z-Power's, and a berry's `onTryEatItem` asking `TryHeal`) stop every held item's heal and leave a healing berry uneaten. The mend is a `Ruleset` flag read in the one place every item's heal goes through, a berry's eating included, and it may move modern golden battles: a session of its own.
+- section 3's end, what the held items' mend of 2026-12-13 left: under the modern rules an ability's heal (Rain Dish, Ice Body, Dry Skin, Water Absorb, Volt Absorb and their kin, Poison Heal, Hospitality) still heals a Pokemon under a Heal Block, which Showdown's `onTryHeal` turns down; only Cheek Pouch asks. The same `IBattleContext.ItemHealBlocked` question (or one beside it for abilities) at each, with a test each; it may move modern golden battles. Platinum's Heal Block stops none of them and is right as it is.
 - section 5 (all four: GivePokemon, fly/teleport/escape, defeat, a trade in HeadlessScriptHost). Only `defeat` was read (it is as the lead says; the headless host has only the one map a test hands it). The mend moves rules out of the game's host into something both hosts call and rewrites scripts.txt: a session of its own.
 
 
@@ -33,14 +34,13 @@ Each of these was read and is true; what the game should do is yours to say.
 Leads of the report that nobody has checked a second time yet.
 
 - 8.5: the five of Unova (Dreamyard ball 3, Route 22 ball 14, Route 11 person 4, Lacunosa person 4, Virbank person 3). Black 2's source is not among the importer's caches on this machine.
-- 4.6: one lead, field sprites never let go (`Graphics/FieldSprites.cs` keeps every species' and facing's cards for the session; a ledger like the menu sprites' `SpriteLedger` would bound it). The log's flush and the photo tour's blink were mended on 2026-12-13. A failed model build held as failed until the next `Trim` was read and left: a sculpt that throws throws again.
+
+- New, found 2026-12-13 while checking the field sprites: two runs of the same build of the harness's `amity` shots (`SHOTS_FILTER=am6`) are not the same picture. Every one of the forty differs in about 0.1% of its pixels, all in the water's glints and the flecks of the trees and grass, never in a person or a Pokemon, though the harness promises the same pictures every run. Something those draw is timed by more than the harness's counted clock. Not traced.
 
 ## 4. Small points the review of the fixes raised
 
 None of these makes a fix wrong; each is a gap or a rough edge the reviewer named and nobody closed.
 
-- **The bag's refusal of an Egg says 'An Egg can't be chosen.'**, the party screen's own line, which the report admits is a stand-in for a line of its own. (Its error sound and the two places an Egg still counted as a knower were mended on 2026-12-12.)
-- **1.9 lead: the data archive's count test and the write path** (PokemonPlatinumEngine/Data/DataArchive.cs:191-196 and :215-240; PokemonPlatinumTests/DataArchiveTests.cs): AnArchiveWhoseCountIsNonsenseIsMadeAgain damages the count after the checksum, so it passes because the checksum fails; the new 'count < 0 || count > all.Length' guard is only reached when the checksum matches and is never exercised. Separately, Write now lays the whole body (index and every packed file) into a MemoryStream before writing so the header can carry the checksum, where it used to stream to the file: a transient extra copy of the archive in memory on the background write after a first start or a data change. Neither is a fault; the start-up cost of the checksum is one pass over the file and was not measured, as the report says. *Suggested:* None needed; the guard could be dropped or the comment could say the checksum is what the test holds.
 - **1.9 lead: the engine's own half of the trade fix has no test, and its memory is the process's** (PokemonPlatinumEngine/Core/GameEngine.GlobalLink.cs:59-90; PokemonPlatinumEngine/Core/GameEngine.cs:1207-1208): Only OnlineClient.Apply's rule is tested, with a fake keeper; GameEngine's SaveKeeper.EnsureSaved, tradeNotSaved and its clearing in WriteSave are unexercised (the report says so). The flag is not saved and not cleared on loading a game, which is harmless today since a running game has no way back to the title and a fresh process starts from a save that holds the given Pokemon. WriteSave also refuses for a run that has ended, in which case the receipt is never acknowledged, which matches the ruling ('stays open on the server'). *Suggested:* Optional: a headless test that makes the slot unwritable, applies a receipt twice and then lets the write through.
 - **2.11 lead: Toxic Debris in a Battle Royal now lays spikes on the side its holder shares** (PokemonPlatinumEngine/Battle/Effects/LaterAbilityEffects.cs:335-341): Before, a rival of the same side hitting the holder scattered nothing. Now AreFoes is true for any other place, so the spikes go round attacker.Side, which in a Royal's two-side layout is also the holder's own side and the third rival's. It follows Showdown's free-for-all rule as far as shared sides allow and is recorded in rulings.md, and Stone Axe already behaves this way; noted because it is a change of behaviour with no test of its own. *Suggested:* None needed unless the user would rather a rival's hit scatter nothing, as before.
 

@@ -262,6 +262,8 @@ public sealed partial class BattleCore : IBattleContext
     public IReadOnlyList<Pokemon> WildPokemon { get; }
     public BattleFormat Format { get; }
     public Ruleset Rules { get; }
+
+    public bool ItemHealBlocked(Battler battler) => Rules.HealBlockStopsItems && battler.Volatile.HealBlockTurns > 0;
     public BattleConditions Conditions { get; }
     public Random Random => rng;
 

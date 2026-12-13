@@ -3604,6 +3604,8 @@ public partial class GameEngine
 
         // Menu sprites asked for since the last frame are loaded or baked first, offscreen like the 3D scenes
         PokemonSprites.Service(renderContext);
+        // ... and the field's Pokémon sprites longest unasked for are let go, as the menus' are
+        FieldSprites.Service();
         // ... and so are a band's portraits (plan 09 · L15): each once, in the first frame of the closing that finds
         // its rig ready, and before the scene, which sets the uniforms it needs after them
         if (shown == GameState.Transition && flow.Closing) band.Render(renderContext);

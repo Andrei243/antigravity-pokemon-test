@@ -261,8 +261,9 @@ public sealed class BattleRecordFile
                 InTheAir = conditions.InTheAir,
                 Styles = conditions.Styles,
                 TotemAura = conditions.TotemAura,
-                // The only species a battle asks about having caught is the wild one's (the Repeat Ball)
-                Caught = setup.WildPokemon.Select(p => p.Species).Distinct().Where(conditions.HasCaught).Select(s => s.DexNumber).ToList(),
+                // The only species a battle asks about having caught is a wild one's (the Repeat Ball): those it opens
+                // with, and in an SOS battle every ally a call can bring (docs/bug-hunt-2026-12-05.md, 2.11)
+                Caught = WildSpeciesOf(setup).Where(conditions.HasCaught).Select(s => s.DexNumber).Distinct().ToList(),
                 // What a critical capture reads, and the charms a battle reads (plan 40 · GE5)
                 CaughtSpecies = conditions.CaughtSpecies,
                 CatchingCharm = conditions.CatchingCharm,
@@ -271,6 +272,29 @@ public sealed class BattleRecordFile
                 Powers = conditions.Powers is { IsEmpty: false } powers ? powers : null
             }
         };
+    }
+
+    /// <summary>
+    /// Every species a battle can bring out on the wild side: those it opens with, and in an SOS battle (plan 14 · B5)
+    /// every species a call can bring, an ally's own calls included (<see cref="SosAllies.Candidates"/> at any level, the
+    /// file's pairs among them) and the ally a totem's aura names. More than the battle meets is harmless: the record
+    /// keeps only those the player had caught, which is all a Repeat Ball asks.
+    /// </summary>
+    private static IEnumerable<PokemonSpecies> WildSpeciesOf(CoreSetup setup)
+    {
+        var met = setup.WildPokemon.Select(p => p.Species).ToList();
+        if (setup.Format != BattleFormat.Sos) return met;
+        if (setup.Conditions.TotemAura?.Ally is { } named && PokemonDatabase.Get(named) is { } totemsAlly) met.Add(totemsAlly);
+        var seen = new HashSet<string>();
+        var found = new List<PokemonSpecies>();
+        var waiting = new Queue<PokemonSpecies>(met);
+        while (waiting.TryDequeue(out var species))
+        {
+            if (!seen.Add(species.Name)) continue;
+            found.Add(species);
+            foreach (var (ally, _) in SosAllies.Candidates(species, int.MaxValue)) waiting.Enqueue(ally);
+        }
+        return found;
     }
 
     /// <summary>
