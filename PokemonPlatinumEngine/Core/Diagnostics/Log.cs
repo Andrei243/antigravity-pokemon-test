@@ -25,7 +25,12 @@ public sealed class LogBook : IDisposable
     // The most timed steps kept: more than a run through every place of the game makes
     private const int MostPhases = 4000;
 
+    // The lines, the tail and the steps: what every line takes, and only for as long as a list is changed
     private readonly object gate = new();
+    // The file: whoever writes to the disk holds it, and the lines' lock only for the moment the waiting lines are
+    // taken, so a frame's line never waits for the disk (docs/bug-hunt-2026-12-05.md, 4.6). Taken before the
+    // lines' lock, never inside it
+    private readonly object fileGate = new();
     private readonly Func<DateTime> clock;
     private readonly int tailLines;
     private readonly LinkedList<(string Line, int Times)> tail = new();
@@ -39,6 +44,16 @@ public sealed class LogBook : IDisposable
     private int repeats;
     // Whether the buffer holds what the disk doesn't yet
     private bool behind;
+    // The lines written since the last flush, which only a flush writes out (the timer's thread, an error, Flush, Close):
+    // handed to the writer as they came, its 4 KB buffer went to the disk from whatever thread wrote the line that
+    // filled it, a frame's (docs/bug-hunt-2026-12-05.md, 4.6). A flush takes the list whole and writes it outside the
+    // lines' lock
+    private List<string> pending = new();
+    // Whether lines are kept for a file: one is open and writing hasn't failed
+    private bool accepting;
+
+    /// <summary>A test's hand on the moment lines are being written to the disk: called there, with the lines written and not yet flushed.</summary>
+    internal Action? WhileWriting;
 
     /// <param name="clock">Where the lines' times come from; the game's is <see cref="WallClock.Local"/>.</param>
     public LogBook(Func<DateTime> clock, int tailLines = Log.TailLines)
@@ -52,7 +67,7 @@ public sealed class LogBook : IDisposable
 
     public bool IsOpen
     {
-        get { lock (gate) return writer != null; }
+        get { lock (fileGate) return writer != null; }
     }
 
     /// <summary>The file a full log is put aside as: <c>log.txt</c>'s is <c>log.1.txt</c>.</summary>
@@ -65,7 +80,7 @@ public sealed class LogBook : IDisposable
     /// </summary>
     public bool Open(string path, long rollAt = Log.RollAt)
     {
-        lock (gate)
+        lock (fileGate)
         {
             CloseFile();
             this.rollAt = Math.Max(1, rollAt);
@@ -83,6 +98,7 @@ public sealed class LogBook : IDisposable
                 }
                 OpenFile(full);
                 Path = full;
+                lock (gate) accepting = true;
                 return true;
             }
             catch (Exception e) when (Unwritable(e))
@@ -125,9 +141,9 @@ public sealed class LogBook : IDisposable
             PutRepeats();
             lastBody = body;
             Put(line);
-            // An error is on the disk at once: what follows it may be the end
-            if (level == Log.ErrorLevel) FlushFile();
         }
+        // An error is on the disk at once: what follows it may be the end
+        if (level == Log.ErrorLevel) FlushToDisk(repeatsToo: false, onlyIfBehind: false);
     }
 
     /// <summary>A line as it is, with no time or level: a run's heading.</summary>
@@ -156,20 +172,53 @@ public sealed class LogBook : IDisposable
 
     private void Put(string line)
     {
-        if (writer == null) return;
+        if (!accepting) return;
+        pending.Add(line);
+        behind = true;
+    }
+
+    // Under the lines' lock: the lines waiting, taken whole, and none waiting after
+    private IReadOnlyList<string> TakePending()
+    {
+        behind = false;
+        if (pending.Count == 0) return Array.Empty<string>();
+        var batch = pending;
+        pending = new List<string>(batch.Count);
+        return batch;
+    }
+
+    // The file is gone: no line is kept for it any more
+    private void Shut()
+    {
+        lock (gate)
+        {
+            accepting = false;
+            behind = false;
+            pending.Clear();
+        }
+    }
+
+    // Under the file's lock alone: the lines taken go to the writer, the file put aside wherever one reaches the limit
+    private void WriteBatch(IReadOnlyList<string> batch)
+    {
+        if (writer == null || batch.Count == 0) return;
         try
         {
-            long bytes = Utf8.GetByteCount(line) + 1;
-            if (size > 0 && size + bytes > rollAt && size >= tryRollFrom) Roll();
-            writer!.WriteLine(line);
-            size += bytes;
-            behind = true;
+            foreach (string line in batch)
+            {
+                long bytes = Utf8.GetByteCount(line) + 1;
+                if (size > 0 && size + bytes > rollAt && size >= tryRollFrom) Roll();
+                writer!.WriteLine(line);
+                size += bytes;
+            }
+            WhileWriting?.Invoke();
         }
         catch (Exception e) when (Unwritable(e) || e is ObjectDisposedException)
         {
             // A disk that is full or gone must never stop the game: the lines stay in memory
             try { writer?.Dispose(); } catch (Exception f) when (Unwritable(f) || f is ObjectDisposedException) { }
             writer = null;
+            Shut();
         }
     }
 
@@ -196,12 +245,32 @@ public sealed class LogBook : IDisposable
         size += Utf8.GetByteCount(note) + 1;
     }
 
-    private void FlushFile()
+    // The lines waiting reach the disk: taken under the lines' lock, written under the file's alone
+    private void FlushToDisk(bool repeatsToo, bool onlyIfBehind)
     {
-        behind = false;
-        if (writer == null) return;
-        try { writer.Flush(); }
-        catch (Exception e) when (Unwritable(e) || e is ObjectDisposedException) { writer = null; }
+        lock (fileGate)
+        {
+            IReadOnlyList<string> batch;
+            lock (gate)
+            {
+                if (onlyIfBehind && !behind) return;
+                if (repeatsToo)
+                {
+                    PutRepeats();
+                    // The count is written, so the same line coming again is a line again
+                    lastBody = null;
+                }
+                batch = TakePending();
+            }
+            WriteBatch(batch);
+            if (writer == null) return;
+            try { writer.Flush(); }
+            catch (Exception e) when (Unwritable(e) || e is ObjectDisposedException)
+            {
+                writer = null;
+                Shut();
+            }
+        }
     }
 
     /// <summary>
@@ -209,31 +278,29 @@ public sealed class LogBook : IDisposable
     /// and then from a thread of its own (the game's log, once a second), so that a game the system kills, which can
     /// flush nothing, leaves a log that is a second behind at most. A line still being counted stays as it is.
     /// </summary>
-    public void FlushIfBehind()
-    {
-        lock (gate)
-        {
-            if (behind) FlushFile();
-        }
-    }
+    public void FlushIfBehind() => FlushToDisk(repeatsToo: false, onlyIfBehind: true);
 
     /// <summary>Everything written so far reaches the disk.</summary>
-    public void Flush()
+    public void Flush() => FlushToDisk(repeatsToo: true, onlyIfBehind: false);
+
+    // Under the file's lock
+    private void CloseFile()
     {
+        if (writer == null)
+        {
+            Shut();
+            return;
+        }
+        IReadOnlyList<string> batch;
         lock (gate)
         {
             PutRepeats();
-            // The count is written, so the same line coming again is a line again
             lastBody = null;
-            FlushFile();
+            batch = TakePending();
+            accepting = false;
         }
-    }
-
-    private void CloseFile()
-    {
+        WriteBatch(batch);
         if (writer == null) return;
-        PutRepeats();
-        lastBody = null;
         try { writer.Dispose(); } catch (Exception e) when (Unwritable(e) || e is ObjectDisposedException) { }
         writer = null;
     }
@@ -241,7 +308,7 @@ public sealed class LogBook : IDisposable
     /// <summary>Closes the file; the lines kept in memory stay.</summary>
     public void Close()
     {
-        lock (gate)
+        lock (fileGate)
         {
             CloseFile();
             Path = null;

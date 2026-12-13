@@ -75,6 +75,7 @@ public sealed class PacksScreen
         // A choice made for a pack that isn't found this time (its folder away for a start) is kept as it was
         absent = chosen.Where(c => !rows.Any(r => string.Equals(r.Pack.Name, c.Name, StringComparison.OrdinalIgnoreCase)))
             .Select(c => new PackChoice { Name = c.Name, Enabled = c.Enabled }).ToList();
+        chosenOrder = chosen.Select(c => c.Name).ToList();
         InUse = inUse.Where(l => l.Pack != null).Select(l => l.Pack!.Name).ToList();
         Problems = problems?.ToList() ?? new List<string>();
         Folders = folders?.ToList() ?? new List<string>();
@@ -121,11 +122,37 @@ public sealed class PacksScreen
         return true;
     }
 
-    /// <summary>The order and the on and off as the options keep them.</summary>
-    public List<PackChoice> Choices => rows.Select(r => new PackChoice { Name = r.Pack.Name, Enabled = r.Enabled }).Concat(absent).ToList();
+    /// <summary>
+    /// The order and the on and off as the options keep them. A choice for a pack this start didn't find goes back after
+    /// the pack it followed in the options' order (first, where none did), not after every row: where a pack stands
+    /// decides whose files win the day it is back.
+    /// </summary>
+    public List<PackChoice> Choices
+    {
+        get
+        {
+            var list = rows.Select(r => new PackChoice { Name = r.Pack.Name, Enabled = r.Enabled }).ToList();
+            foreach (var away in absent)
+            {
+                int at = 0;
+                for (int i = chosenOrder.IndexOf(away.Name) - 1; i >= 0; i--)
+                {
+                    string before = chosenOrder[i];
+                    int found = list.FindIndex(c => string.Equals(c.Name, before, StringComparison.OrdinalIgnoreCase));
+                    if (found < 0) continue;
+                    at = found + 1;
+                    break;
+                }
+                list.Insert(at, new PackChoice { Name = away.Name, Enabled = away.Enabled });
+            }
+            return list;
+        }
+    }
 
-    // The options' choices for packs this start didn't find: no row shows them, and the options keep them
+    // The options' choices for packs this start didn't find: no row shows them, and the options keep them, each where
+    // it stood among the names the options gave
     private List<PackChoice> absent = new();
+    private List<string> chosenOrder = new();
 
     /// <summary>Writes the choices into the options.</summary>
     public void WriteTo(GameSettings settings) => settings.Packs = Choices;

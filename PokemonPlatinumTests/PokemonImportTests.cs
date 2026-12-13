@@ -458,6 +458,23 @@ public class PokemonImportTests
     }
 
     [Fact]
+    public void APhotoTourPrintClaimsAModelTheSpriteBakerHasOnLoan()
+    {
+        // docs/bug-hunt-2026-12-05.md, 4.6: the print asked only for the models it didn't find made, so one the sprite
+        // baker had built on loan was drawn as it stood, and went from the print the moment the baker gave it back
+        PokemonModels.Release("Kakuna");
+        PokemonModels.Borrow("Kakuna");
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        while (clock.Elapsed.TotalSeconds < 60 && !PokemonModels.TryGet("Kakuna", out _)) System.Threading.Thread.Sleep(20);
+        Assert.True(PokemonModels.TryGet("Kakuna", out _), "Kakuna was never built");
+
+        Assert.True(PokemonPlatinumEngine.Core.GameEngine.ClaimTourModels(new[] { "Kakuna" }));
+        PokemonModels.Return("Kakuna");
+        Assert.True(PokemonModels.TryGet("Kakuna", out _));
+        PokemonModels.Release("Kakuna");
+    }
+
+    [Fact]
     public void SpriteCachesFollowTheirModels()
     {
         PokemonModels.ForgetSignatures();

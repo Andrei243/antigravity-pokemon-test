@@ -234,6 +234,46 @@ public class DiagnosticsTests
     }
 
     [Fact]
+    public void ManyLinesAtOnceStillReachNoDiskUntilTheyAreAskedFor()
+    {
+        // docs/bug-hunt-2026-12-05.md, 4.6: the writer's buffer was 4 KB, and the line that filled it wrote it out on
+        // the thread that wrote the line, a frame's, against "never from a frame"; the lines wait now for the timer's
+        // thread, or a flush, however many come
+        using var folder = new Folder();
+        string path = folder.File("log.txt");
+        using var book = Book();
+        book.Open(path);
+        for (int i = 0; i < 200; i++) book.Write(Log.InfoLevel, $"line {i:000} " + new string('x', 150));
+        Assert.Equal("", ReadShared(path));
+        book.FlushIfBehind();
+        var lines = ReadShared(path).Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        Assert.Equal(200, lines.Length);
+        Assert.Contains("line 199 ", lines[^1]);
+    }
+
+    [Fact]
+    public void ALineIsNeverHeldUpByTheDiskBeingWritten()
+    {
+        // docs/bug-hunt-2026-12-05.md, 4.6: the timer's thread wrote the lines out under the lock every line takes, so
+        // a frame's line waited for the disk; now only the swap of the waiting lines is under it
+        using var folder = new Folder();
+        string path = folder.File("log.txt");
+        using var book = Book();
+        book.Open(path);
+        book.Write(Log.InfoLevel, "first");
+        bool through = false;
+        book.WhileWriting = () => through = System.Threading.Tasks.Task.Run(() => book.Write(Log.InfoLevel, "second")).Wait(TimeSpan.FromSeconds(3));
+        book.FlushIfBehind();
+        book.WhileWriting = null;
+        Assert.True(through, "a line written while the disk was being written waited for it");
+        book.Flush();
+        var lines = ReadShared(path).Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        Assert.Equal(2, lines.Length);
+        Assert.Contains("first", lines[0]);
+        Assert.Contains("second", lines[1]);
+    }
+
+    [Fact]
     public void AStepIsTimedAndKept()
     {
         using var book = Book();

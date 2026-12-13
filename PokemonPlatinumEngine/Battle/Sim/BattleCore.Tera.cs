@@ -196,7 +196,7 @@ public sealed partial class BattleCore
         if (Is(b, "Terapagos", "Tera Shift") && p.Form == null && p.Species.Form("Terapagos-Terastal") != null)
         {
             TakeForm(b, "Terapagos-Terastal");
-            Say(Text.Of("battle.transformed", ("pokemon", b.Name))).With(new Reshaped(b.Place));
+            Say(Text.Of("battle.transformed", ("pokemon", b.Name))).With(Reshaping(b));
         }
         else if (p.Terastallized != null && p.Species.Name == "Ogerpon" && b.Ability?.Name == EmbodyAspect && !b.Volatile.Transformed)
             ChangeStat(b, EmbodiedStat(p.Form), 1, b, false, By.Ability);

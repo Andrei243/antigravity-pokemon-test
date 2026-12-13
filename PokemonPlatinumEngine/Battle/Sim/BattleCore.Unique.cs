@@ -564,7 +564,8 @@ public sealed partial class BattleCore
         switch (effect)
         {
             case "HpRestore": Heal(param); break;
-            case "HpPctRestore": Heal(Formulas.Divide(p.MaxHP * param, 100)); break;
+            // A share is of the HP before any Dynamax, as a held one's is (HealBerry): a berry Flung at a giant is eaten by it
+            case "HpPctRestore": Heal(Formulas.Divide((eater.Volatile.Dynamaxed ? eater.Volatile.MaxHpBeforeDynamax : p.MaxHP) * param, 100)); break;
             case "HpRestoreSpicy" or "HpRestoreDry" or "HpRestoreSweet" or "HpRestoreBitter" or "HpRestoreSour":
                 // (a third of its HP by the later rules: HeldItemEffects.FlavorBerryHeal)
                 Heal(HeldItemEffects.FlavorBerryHeal(Rules, eater, param));
@@ -761,7 +762,7 @@ public sealed partial class BattleCore
         v.SlowStartTurn = Turn + 1;
         v.SlowStartEnded = false;
         v.TruantParity = Turn & 1;
-        Say(Text.Of("battle.transformedInto", ("user", user.Name), ("target", t.Name))).With(new Reshaped(user.Place));
+        Say(Text.Of("battle.transformedInto", ("user", user.Name), ("target", t.Name))).With(Reshaping(user));
         return true;
     }
 

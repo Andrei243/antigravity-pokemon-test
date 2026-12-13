@@ -54,7 +54,7 @@ public sealed partial class BattleCore
             o.MoveSlots.TryAdd(slot, (p.Moves[slot].Data, p.Moves[slot].CurrentPP, p.Moves[slot].PPUps));
             p.Moves[slot] = new Move(crowned, Math.Min(p.Moves[slot].CurrentPP, crowned.MaxPP), p.Moves[slot].PPUps);
         }
-        Emit(new Reshaped(b.Place));
+        Emit(Reshaping(b));
     }
 
     // ---------------------------------------------------------------- the Legend Plate

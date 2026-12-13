@@ -56,10 +56,14 @@ public sealed partial class BattleCore
         return true;
     }
 
+    /// <summary>The event the screen takes a new shape from, with the shape as it is now: the screen reads it as the line appears.</summary>
+    private static Reshaped Reshaping(Battler b) =>
+        b.Pokemon is { } p ? new(b.Place) { Species = p.Species, Form = p.Form, Nickname = p.Nickname } : new(b.Place);
+
     /// <summary>Says a shape's line with the event the screen takes the new shape from.</summary>
     private void Reshape(Battler b, string? form, string line, bool lasting = false)
     {
-        if (Become(b, form, lasting)) Say(line).With(new Reshaped(b.Place));
+        if (Become(b, form, lasting)) Say(line).With(Reshaping(b));
     }
 
     private static bool Is(Battler b, string species, string ability) =>
@@ -93,8 +97,8 @@ public sealed partial class BattleCore
         if (Is(b, "Palafin", "Zero to Hero") && p.Form == "Palafin-Hero")
         {
             var said = heroesTold.Add(p) ? Say(Text.Of("battle.heroicTransformation", ("pokemon", b.Name))) : null;
-            if (said != null) said.With(new Reshaped(b.Place));
-            else Emit(new Reshaped(b.Place));
+            if (said != null) said.With(Reshaping(b));
+            else Emit(Reshaping(b));
         }
         if (Is(b, "Eiscue", "Ice Face") && p.Form == "Eiscue-Noice" && Field.WeatherInEffect == BattleWeather.Hail)
             Reshape(b, null, Text.Of("battle.iceFaceRestored", ("pokemon", b.Name)), lasting: true);
@@ -148,7 +152,7 @@ public sealed partial class BattleCore
         }
         HpShapes(b);
         // Hunger Switch turns Morpeko about every turn, with nothing said (Showdown's hungerswitch onResidual)
-        if (Is(b, "Morpeko", "Hunger Switch") && Become(b, p.Form == "Morpeko-Hangry" ? null : "Morpeko-Hangry")) Emit(new Reshaped(b.Place));
+        if (Is(b, "Morpeko", "Hunger Switch") && Become(b, p.Form == "Morpeko-Hangry" ? null : "Morpeko-Hangry")) Emit(Reshaping(b));
     }
 
     // ---------------------------------------------------------------- moves
@@ -182,7 +186,7 @@ public sealed partial class BattleCore
         if (move.Name is not ("Surf" or "Dive") || !Is(user, "Cramorant", "Gulp Missile")) return;
         var p = user.Pokemon!;
         if (p.Form != null) return;
-        if (Become(user, p.CurrentHP * 2 <= p.MaxHP ? "Cramorant-Gorging" : "Cramorant-Gulping")) Emit(new Reshaped(user.Place));
+        if (Become(user, p.CurrentHP * 2 <= p.MaxHP ? "Cramorant-Gorging" : "Cramorant-Gulping")) Emit(Reshaping(user));
     }
 
     /// <summary>
@@ -199,7 +203,7 @@ public sealed partial class BattleCore
         hit.Notes.AddRange(Capture(() =>
         {
             Become(t, null);
-            Say(Text.Of("battle.spatOutItsCatch", ("pokemon", t.Name))).With(new Reshaped(t.Place));
+            Say(Text.Of("battle.spatOutItsCatch", ("pokemon", t.Name))).With(Reshaping(t));
             LoseHp(attacker, Math.Max(1, attacker.Pokemon!.MaxHP / 4), Text.Of("battle.wasHitByTheCatch", ("pokemon", attacker.Name)));
             if (!attacker.IsActive || attacker.Pokemon.CurrentHP <= 0) return;
             if (gorging) TryInflictStatus(attacker, StatusCondition.Paralyze, t, false, By.Ability);
@@ -224,7 +228,7 @@ public sealed partial class BattleCore
             hit.Notes.AddRange(Capture(() =>
             {
                 Become(t, "Mimikyu-Busted", lasting: true);
-                Say(Text.Of("battle.disguiseServedAsADecoy")).With(new Reshaped(t.Place));
+                Say(Text.Of("battle.disguiseServedAsADecoy")).With(Reshaping(t));
                 LoseHp(t, Math.Max(1, p.MaxHP / 8), Text.Of("battle.disguiseWasBusted", ("pokemon", t.Name)));
             }));
             return true;
@@ -234,7 +238,7 @@ public sealed partial class BattleCore
             hit.Notes.AddRange(Capture(() =>
             {
                 Become(t, "Eiscue-Noice", lasting: true);
-                Say(Text.Of("battle.iceFaceBroke", ("pokemon", t.Name))).With(new Reshaped(t.Place));
+                Say(Text.Of("battle.iceFaceBroke", ("pokemon", t.Name))).With(Reshaping(t));
             }));
             return true;
         }

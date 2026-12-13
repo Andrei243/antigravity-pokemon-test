@@ -7,8 +7,10 @@ the report's leads (twelve mended, each with a failing test first; a second agen
 the one serious fault it found was put right); the rest is from the day's graphics and model work (the report's
 section 9). A third pass on 2026-12-12 mended sixteen more (the online protocol's three, the six field-movement
 leads, four of 4.6's and three of the review's points); they have Mended lines in the report and are gone from here. Its
-own run also found two failures on main that later commits had brought (the report's section 6): one is mended,
-and the other is mended as far as its softlock goes (below).
+own run also found two failures on main that later commits had brought (the report's section 6); both are mended
+now. A fourth pass on 2026-12-13 mended seven more (a shape shown on its own line, the Sitrus and Enigma Berries on
+a giant, the log's writes off a frame's path, the PACKS order, the fuzz test's last check and the photo tour's
+blink), and read Platinum's Heal Block, which needs no mend; they too are gone from here.
 
 ## 1. Wants your ruling or your acceptance
 
@@ -22,30 +24,21 @@ Each of these was read and is true; what the game should do is yours to say.
 
 - 1.9: BuildSave drops SaveData.Receipts. Loses six Pokemon only if a move is cut between its 2nd and 3rd write AND the receiving save is damaged in both copies. Carrying receipts through the running game risks putting the six back twice unless CONTINUE is shown never to apply a save read before Resolve or a title-side move; that needs the title's reading order followed end to end.
 - 2.11: a Repeat Ball thrown at an SOS ally replays otherwise. Read and real (the record keeps 'already caught' only for the opening species; it reaches a suspended battle too). Needs the SOS allies' table read at the opening and a field of the record file.
-- section 3's end: no held item asks after Heal Block before it heals (berries, Leftovers, Shell Bell). Wants Platinum's side read from the decompilation, a Ruleset flag and every healing item looked at; may move modern golden battles.
-- section 3's end, remainder: a Sitrus Berry thrown at a Dynamaxed Pokemon (BattleCore.Unique.cs:567) still reckons by the raised HP; needs a Fling-at-a-giant test first.
+- section 3's end: no held item asks after Heal Block before it heals (berries, Leftovers, Shell Bell). Platinum's side was read on 2026-12-13 (`c248fb3f8`): only Ingrain and Aqua Ring at the turn's end (`battle_controller_player.c:1315`, `:1336`), the healing moves (`sMovesAffectedByHealBlock`, `Move_HealBlocked`), and the subscripts of the drain moves, Dream Eater, Leech Seed's sap, Present's heal and Wish ask after it; no held item, berry or ability does, so Platinum's rules are right as they are. The later games' (Showdown's `healblock` condition, `onTryHeal` false for every heal but a Z-Power's, and a berry's `onTryEatItem` asking `TryHeal`) stop every held item's heal and leave a healing berry uneaten. The mend is a `Ruleset` flag read in the one place every item's heal goes through, a berry's eating included, and it may move modern golden battles: a session of its own.
 - section 5 (all four: GivePokemon, fly/teleport/escape, defeat, a trade in HeadlessScriptHost). Only `defeat` was read (it is as the lead says; the headless host has only the one map a test hands it). The mend moves rules out of the game's host into something both hosts call and rewrites scripts.txt: a session of its own.
 
-- section 6, the third pass's run: **the open world's fuzz test still fails its last check.**
-  `FieldFuzzTests.TheFieldFuzzerWalksTheOpenTestWorldAndFindsNothingWrong` no longer finds a softlock (the bot now
-  backs out of an open map's start menu), but the fuzzer covers 17 squares of 4 m where the test asks for more than
-  18. Likely the start menu and its screens, which its Menu press reaches since `4cc51852e`, eat part of each
-  place's ten seconds; to be measured (frames in the field against frames in a menu) before the test or the fuzzer
-  is changed.
 
 ## 3. Not reached, or could not be read
 
 Leads of the report that nobody has checked a second time yet.
 
 - 8.5: the five of Unova (Dreamyard ball 3, Route 22 ball 14, Route 11 person 4, Lacunosa person 4, Virbank person 3). Black 2's source is not among the importer's caches on this machine.
-- 2.11: a Reshaped event reading the rules' Pokemon a turn ahead (BattleEngine.cs:1112-1124).
-- 4.6: three leads (field sprites never let go; the log's flush to disk under the lock a frame's `Log` call takes, read: true, and more than the lead says, since the writer's 4 KB buffer also reaches the disk from whatever thread writes the line that fills it, so a frame that logs more than 4 KB between the timer's flushes writes to the disk itself, against CLAUDE.md's "never from a frame"; the mend is a queue the timer's thread alone writes out, a change of its own; the photo tour's Pokemon blinking out when the sprite baker gives back a model both were using). A failed model build held as failed until the next `Trim` was read and left: a sculpt that throws throws again.
+- 4.6: one lead, field sprites never let go (`Graphics/FieldSprites.cs` keeps every species' and facing's cards for the session; a ledger like the menu sprites' `SpriteLedger` would bound it). The log's flush and the photo tour's blink were mended on 2026-12-13. A failed model build held as failed until the next `Trim` was read and left: a sculpt that throws throws again.
 
 ## 4. Small points the review of the fixes raised
 
 None of these makes a fix wrong; each is a gap or a rough edge the reviewer named and nobody closed.
 
-- **2.11 lead: the PACKS screen keeps an absent pack's on/off but not its place in the order** (PokemonPlatinumEngine/UI/PacksScreen.cs:75-76 and :125; PokemonPlatinumTests/PackScreenTests.cs, AChoiceMadeForAPackThatIsNotFoundNowIsKept): Choices for packs not found are appended after the rows, so an absent pack that was first in the order comes back last once anything is changed on the screen while it is away; load order decides which pack's file wins. The test pins this ('beta, alpha, gamma' from a chosen order of gamma, beta, alpha). Not a regression: before the fix the pack was forgotten and also came back last, and turned on. *Suggested:* Optional: write the absent choices back at the positions they had in the options' list rather than at the end.
 - **The bag's refusal of an Egg says 'An Egg can't be chosen.'**, the party screen's own line, which the report admits is a stand-in for a line of its own. (Its error sound and the two places an Egg still counted as a knower were mended on 2026-12-12.)
 - **1.9 lead: the data archive's count test and the write path** (PokemonPlatinumEngine/Data/DataArchive.cs:191-196 and :215-240; PokemonPlatinumTests/DataArchiveTests.cs): AnArchiveWhoseCountIsNonsenseIsMadeAgain damages the count after the checksum, so it passes because the checksum fails; the new 'count < 0 || count > all.Length' guard is only reached when the checksum matches and is never exercised. Separately, Write now lays the whole body (index and every packed file) into a MemoryStream before writing so the header can carry the checksum, where it used to stream to the file: a transient extra copy of the archive in memory on the background write after a first start or a data change. Neither is a fault; the start-up cost of the checksum is one pass over the file and was not measured, as the report says. *Suggested:* None needed; the guard could be dropped or the comment could say the checksum is what the test holds.
 - **1.9 lead: the engine's own half of the trade fix has no test, and its memory is the process's** (PokemonPlatinumEngine/Core/GameEngine.GlobalLink.cs:59-90; PokemonPlatinumEngine/Core/GameEngine.cs:1207-1208): Only OnlineClient.Apply's rule is tested, with a fake keeper; GameEngine's SaveKeeper.EnsureSaved, tradeNotSaved and its clearing in WriteSave are unexercised (the report says so). The flag is not saved and not cleared on loading a game, which is harmless today since a running game has no way back to the title and a fresh process starts from a save that holds the given Pokemon. WriteSave also refuses for a run that has ended, in which case the receipt is never acknowledged, which matches the ruling ('stays open on the server'). *Suggested:* Optional: a headless test that makes the slot unwritable, applies a receipt twice and then lets the write through.

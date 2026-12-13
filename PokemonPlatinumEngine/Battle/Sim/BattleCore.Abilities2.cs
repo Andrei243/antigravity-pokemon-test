@@ -419,7 +419,7 @@ public sealed partial class BattleCore
         if (!self.IsActive || p.Species.Name != "Zygarde" || p.Form == "Zygarde-Complete" || self.Volatile.Transformed || p.CurrentHP * 2 > p.MaxHP) return;
         Say(Text.Of("battle.powerConstruct"));
         TakeForm(self, "Zygarde-Complete");
-        Say(Text.Of("battle.completeForme", ("pokemon", self.Name))).With(new Reshaped(self.Place)).With(new FormHpChanged(self.Place, p.MaxHP, p.CurrentHP));
+        Say(Text.Of("battle.completeForme", ("pokemon", self.Name))).With(Reshaping(self)).With(new FormHpChanged(self.Place, p.MaxHP, p.CurrentHP));
     }
 
     // ---------------------------------------------------------------- Ball Fetch

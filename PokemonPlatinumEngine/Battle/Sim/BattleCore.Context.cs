@@ -185,7 +185,7 @@ public sealed partial class BattleCore
         // Shaymin's Sky Forme can't stand the cold: frozen, it is back in its Land Forme for good
         // (subscript_check_shaymin_form, after the hit; plan 06 · R10)
         if (status == StatusCondition.Freeze && !target.HasSubstitute && FormRules.BackToLand(p))
-            Say(Text.Of("battle.changedBackIntoIts", ("target", target.Name))).With(new Reshaped(target.Place));
+            Say(Text.Of("battle.changedBackIntoIts", ("target", target.Name))).With(Reshaping(target));
         CheckConditionHooks(target, source);
         // Poison Puppeteer confuses whoever it poisons (plan 06 · R27)
         // (only Pecharunt's, and only by a move: plan 06 · R27b's audit, Showdown's poisonpuppeteer onAnyAfterSetStatus)
