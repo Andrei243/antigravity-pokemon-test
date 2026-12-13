@@ -1,11 +1,25 @@
 {
   // Cetatea Corbului's covers (plan 46 · CP25): its heights are terrain/zcastle.json's, read last; its paints are here,
   // read before terrain/plateau_east.json, whose deep grass over the mountains west of the terrace would otherwise hold
-  // these vertices first (the first paint that holds a vertex wins)
+  // these vertices first (the first paint that holds a vertex wins). Since its second sitting every border here is
+  // ragged (`edge`), so no cover meets another along a ruled line
   "paint": [
-    // The crag's bare rock on its slopes, the castle's courtyard of flags on its top, and the hamlet's packed earth
-    { "cover": "Paving", "polygon": [[118, 132], [138, 132], [138, 160], [118, 160]], "minY": 71.6 },
-    { "cover": "Rock", "at": [128, 146], "radius": 30, "minY": 65.5, "maxY": 71.6 },
-    { "cover": "Path", "at": [132, 200], "radius": 12, "maxY": 64.6 }
+    // The castle's courtyard of flags on the crag's top (nothing higher: the spurs of rock over it stay rock)
+    { "cover": "Paving", "polygon": [[116.5, 130.5], [140, 129], [140.5, 160.5], [117, 160]], "minY": 71.6, "maxY": 72.6 },
+    // The way cut up the crag's south face to the gate keeps its packed earth (a paint comes before a road)
+    { "cover": "Path", "polygon": [[143, 185], [139.5, 176], [133, 170.5], [130.6, 167.5], [130.4, 160], [125.6, 160], [125.4, 169], [129, 173.5], [134.5, 179.5], [137, 186]], "minY": 63, "maxY": 72.4, "level": true },
+    // The spurs of rock standing over the crag's top, its faces, buttresses and ledges and the blocks fallen at its foot,
+    // bare rock whatever their slope (the mountains' deep grass would otherwise hold them)
+    { "cover": "Rock", "at": [129, 145], "radius": 26, "minY": 72.6, "edge": 1 },
+    { "cover": "Rock", "polygon": [[110, 120], [148, 120], [150, 168], [140, 170], [126, 175], [110, 175]], "minY": 64.8, "maxY": 72.6, "edge": 1.5 },
+    // The hamlet's square of packed earth, from the crag's way up to the Pokémon Center's door and the two houses, and
+    // the cobbles round the well
+    { "cover": "Paving", "at": [134.5, 185.5], "radius": 3.6, "maxY": 64.8, "edge": 0.8 },
+    { "cover": "Path", "polygon": [[121, 176], [146, 172], [149, 196], [146, 214], [134, 217], [121, 209]], "maxY": 64.8, "edge": 2.5 },
+    // The rest of the shelf the terrace's own highland, so the hamlet meets the terrace without a seam
+    { "cover": "Highland", "polygon": [[112, 120], [150, 116], [154, 220], [114, 220]], "minY": 63.4, "maxY": 64.8, "level": true, "edge": 4 },
+    // ...and the shelf's gentle falloff east into the terrace too, whatever its slope, where the terrace's level highland
+    // gave way to deep grass along a ruled line
+    { "cover": "Highland", "polygon": [[146, 112], [178, 112], [178, 240], [146, 240]], "minY": 62, "maxY": 65.2, "edge": 4 }
   ]
 }

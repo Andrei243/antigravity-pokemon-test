@@ -102,7 +102,26 @@ public enum OpenMonumentKind
     Bench,
     FlowerBed,
     Rosette,
-    Kiosk
+    Kiosk,
+    // (plan 46 · CP25, its second sitting: the castle on the raven's crag and its hamlet; style guide, "Monuments")
+    /// <summary>A castle's keep: a tower of rubble under a machicolated, battlemented parapet, corner turrets and a hip roof.</summary>
+    CastleKeep,
+    /// <summary>A castle's hall and chapel: buttressed walls with pointed windows under a steep pitched roof, a belfry on its ridge.</summary>
+    CastleHall,
+    /// <summary>A stretch of curtain wall, its battlements on its front (the side it faces, outward).</summary>
+    CurtainWall,
+    /// <summary>A gatehouse: two square towers either side of a pointed arch, the portcullis raised in it.</summary>
+    Gatehouse,
+    /// <summary>A round tower of a castle's walls under a conical roof.</summary>
+    CastleTower,
+    /// <summary>A village well: a stone kerb, two posts, a windlass and a little roof.</summary>
+    Well,
+    /// <summary>A farm cart with a load of hay, its shafts down.</summary>
+    Cart,
+    /// <summary>A run of post-and-rail fence along its box's length.</summary>
+    Fence,
+    /// <summary>A haystack round a pole.</summary>
+    Haystack
 }
 
 /// <summary>
