@@ -820,3 +820,15 @@ and every form of Sinnoh but Arceus's seventeen plates has a Blender sculpt**.
 - **Next** (this plan's own list): Arceus's eighteen plates, female looks from files, shiny looks.
 
 **Approved by the user on 2026-12-01** ([ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md)): the Blender sculpts made so far.
+
+### Arceus's plates (2026-12-13)
+
+**Arceus's eighteen plates are Blender sculpts** (the seventeen types and this game's own Sound), one family through the kit's `variant()` on `arceus.py`, built by one agent, shot in the game beside their pictures and installed through the tool. With them every form the game sculpts by hand has a Blender sculpt; what `formsleft.js` still lists is drawn by rule.
+
+- **References**: 34 pictures (the drawing and the 3D model of each of the seventeen plates, PokeAPI's `493-<type>`) fetched into the reference folder outside the repository, as the user decided on 2026-11-12. Arceus-Sound has none.
+- **The family**: `arceusfighting.py` holds `plate(src, out, which)` and the table `PLATES`; the other seventeen are two lines through `sibling`. Arceus builds as it is read, so each plate is `variant("arceus", None, …, recolor=…)`: nothing skipped, nothing added. A row is six colours over the base's own: the plate (the hoop, spokes, hooves, shin edges, nose tip and the stripe down the face), its shade (the prongs), the underside (every grey paint), the gems with their glow, the eye's ring and the eye's middle; a `None` keeps the base's colour.
+- **The colours were measured, not guessed**: every plate's 3D picture has the pose and frame of the base's, so masks of the base picture's gold, grey, gems and eye were laid on each plate's picture and the median taken. The pictures overruled the task's rule ("the grey takes a dark tone of the type") for seven plates that keep the grey underside (Fighting, Flying, Poison, Rock, Bug, Steel, Psychic); Electric keeps the gold wheel and reads by its olive underside; Psychic and Dragon keep the green gems and eye.
+- **Sound** has no picture: its row is built in the family's manner from the game's own sculptor's teal (a bright teal plate, a dark teal underside, a pale teal gem and eye), apart from Water, Ice, Grass and Flying on the board.
+- **Proof**: a plate's `KIT: eyes.*` lines, its body line and its `KIT: board` line (0.49 across, 0.83 up) are the base's to the digit; the skeletons of all eighteen are Arceus's. All eighteen were shot in the game beside their pictures, front and back, and accepted at the first look; the tool then built each twice and installed it, and every installed file is the bytes of the build that was looked at (1,880 built models).
+- **Still weak**: Rock, Electric and the base are three yellowish wheels told apart by the plate's tone and the underside; Ghost and Dragon are both purple, as in their pictures, and lean on the underside and the gems; the gems and the eyes' middles are a few pixels at the game's size.
+- **Next** (this plan's own list): female looks from files, shiny looks.

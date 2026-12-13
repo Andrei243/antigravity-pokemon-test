@@ -1350,6 +1350,19 @@ were reworked by agents and all ten accepted. What made it work, and what it cos
   what costs. Three species and a judge took about a seventh of a week's allowance of the model; five and two
   judges about a fifth. Size a wave from that before launching it.
 
+## What Arceus's plates taught (2026-12-13)
+
+- **A family that differs by colour alone is a table over `variant(base, None, …)`**: one script holds the
+  rows and a function, the others are two lines through `sibling`. A row names only the base's colours it
+  changes (`None` keeps one), so the proof is short: a member's `KIT: eyes.*`, body and `KIT: board` lines are
+  the base's to the digit.
+- **Where every member's picture has the base's pose and frame, measure**: masks of the base picture's parts
+  (the gold, the grey, the gems, the eye) laid on each member's picture give each row's medians, and the base's
+  own constants over the base's samples give the factors every row is put through. It showed what a rule
+  written from memory had wrong: seven plates keep the grey underside, one keeps the gold wheel.
+- **Close rows are moved apart at the game's size, not on the turntable**: two yellowish plates were told
+  apart by darkening one underside. What is only in the gems or the eye's middle is a few pixels there.
+
 ## Not tried yet
 
 Record each here as verified or as failing, with what was run: moving or scaling a part by its bone's vertex group;
