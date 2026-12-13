@@ -66,6 +66,9 @@
     { "name": "Voioasa's avenue to the opera", "points": [[196, 645], [196, 656], [196, 666]], "width": 8, "shoulder": 1, "surface": "Paving" },
     { "name": "Voioasa's lane to the Pokémon Center", "points": [[66, 635], [66, 628], [66, 621]], "width": 4, "shoulder": 1, "surface": "Paving" },
     { "name": "Voioasa's lane to the park", "points": [[266, 645], [266, 666], [266, 684], [264, 696], [258, 701]], "width": 4, "shoulder": 1.5, "surface": "Paving" },
-    { "name": "the path round the park's lake", "points": [[258, 701], [270.8, 712], [274, 724], [270.8, 736], [262, 744.8], [250, 748], [238, 744.8], [229.2, 736], [226, 724], [229.2, 712], [238, 703.2], [250, 700], [258, 701]], "width": 3, "shoulder": 1 }
+    { "name": "the path round the park's lake", "points": [[258, 701], [270.8, 712], [274, 724], [270.8, 736], [262, 744.8], [250, 748], [238, 744.8], [229.2, 736], [226, 724], [229.2, 712], [238, 703.2], [250, 700], [258, 701]], "width": 3, "shoulder": 1 },
+    // (CP25, its second sitting) The way cut up the raven's crag's south face from the hamlet's square to the castle's
+    // gate, banked up over the shelf and climbing its last stretch in a cutting
+    { "name": "the way up the raven's crag", "points": [[140, 64, 183], [137, 65.4, 176.5], [131, 67.6, 171], [128, 69.6, 168], [128, 71.2, 164], [128, 72, 161]], "width": 3.6, "shoulder": 2 }
   ]
 }

@@ -779,7 +779,16 @@
               "Bench",
               "FlowerBed",
               "Rosette",
-              "Kiosk"
+              "Kiosk",
+              "CastleKeep",
+              "CastleHall",
+              "CurtainWall",
+              "Gatehouse",
+              "CastleTower",
+              "Well",
+              "Cart",
+              "Fence",
+              "Haystack"
             ]
           },
           "min": {

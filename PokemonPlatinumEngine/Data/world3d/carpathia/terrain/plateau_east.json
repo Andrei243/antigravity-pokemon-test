@@ -76,8 +76,9 @@
     { "cover": "GrassDeep", "polygon": [[270, -120], [340, -120], [340, -40], [270, -40]], "maxY": 37 },
     // The terrace's thin turf among the stones, and its long grass in the south where the shepherds don't graze, on
     // its level ground alone (the cliff and the slopes keep their rock and grass); the ramp's end keeps its road
-    { "cover": "GrassDeep", "polygon": [[170, 180], [340, 180], [340, 216], [170, 216]], "minY": 60, "maxY": 70, "level": true },
-    { "cover": "Highland", "polygon": [[144, 88], [366, 88], [366, 176], [340, 182], [340, 200], [366, 204], [366, 236], [144, 236]], "minY": 60, "maxY": 64.6, "level": true },
+    // (their borders ragged since CP25's second sitting, `edge`: they had met the grass round them along ruled lines)
+    { "cover": "GrassDeep", "polygon": [[170, 180], [340, 180], [340, 216], [170, 216]], "minY": 60, "maxY": 70, "level": true, "edge": 6 },
+    { "cover": "Highland", "polygon": [[144, 88], [366, 88], [366, 176], [340, 182], [340, 200], [366, 204], [366, 236], [144, 236]], "minY": 60, "maxY": 64.6, "level": true, "edge": 4 },
     // Limestone showing through the slopes' turf
     { "cover": "Rock", "at": [120, -180], "radius": 7, "minY": 46 },
     { "cover": "Rock", "at": [300, -178], "radius": 8, "minY": 46 },

@@ -197,6 +197,8 @@ public sealed class PaintFile
     public bool Level { get; set; }
     /// <summary>Also on the floors and walls of what is carved under the land (plan 46 · CP22: the ice cave's snow), which no other paint reaches.</summary>
     public bool Underground { get; set; }
+    /// <summary>How far its border wanders in and out, metres (nought: a straight border): a ragged edge where it meets the cover round it.</summary>
+    public double Edge { get; set; }
 }
 
 /// <summary><c>carve/*.json</c>: what is cut out of the land (air) and what is added to it (rock).</summary>
@@ -515,7 +517,7 @@ public sealed class RegionDescription
         };
         // A season's own paint first: the first paint that holds a vertex wins
         foreach (var p in s?.Paint ?? new())
-            land.Paint.Add(new Paint(p.Cover, p.Polygon is { } poly ? Ground(poly) : null, p.At is { } at ? Ground(at) : null, p.Radius, p.MinY, p.MaxY, p.Level, p.Underground));
+            land.Paint.Add(new Paint(p.Cover, p.Polygon is { } poly ? Ground(poly) : null, p.At is { } at ? Ground(at) : null, p.Radius, p.MinY, p.MaxY, p.Level, p.Underground, p.Edge));
         foreach (var (_, t) in Terrain)
         {
             if (t.Grid is { } g)
@@ -534,7 +536,7 @@ public sealed class RegionDescription
                     _ => throw new InvalidDataException($"a brush of kind {brush.GetType().Name}")
                 });
             foreach (var p in t.Paint)
-                land.Paint.Add(new Paint(p.Cover, p.Polygon is { } poly ? Ground(poly) : null, p.At is { } at ? Ground(at) : null, p.Radius, p.MinY, p.MaxY, p.Level, p.Underground));
+                land.Paint.Add(new Paint(p.Cover, p.Polygon is { } poly ? Ground(poly) : null, p.At is { } at ? Ground(at) : null, p.Radius, p.MinY, p.MaxY, p.Level, p.Underground, p.Edge));
         }
         // The roads are graded at the land's height under them, brushes and all, before any road is laid
         if (Roads is { } roads)

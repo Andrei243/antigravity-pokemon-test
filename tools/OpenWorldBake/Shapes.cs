@@ -270,17 +270,41 @@ public sealed class River(string name, IReadOnlyList<P2> points, IReadOnlyList<d
 }
 
 /// <summary>A cover painted on the land's surface inside a polygon or a circle, between two heights.</summary>
-public sealed class Paint(Cover cover, IReadOnlyList<P2>? polygon, P2? centre, double radius, double minY, double maxY, bool levelOnly = false, bool underground = false)
+/// <remarks>
+/// With an <paramref name="edge"/> of more than nought (metres) its border is ragged rather than straight: it wanders up
+/// to that far in and out by two octaves of the baker's smooth noise (3 m and 1.2 m), so where a paint meets the cover
+/// round it the two interlock in blotches instead of a ruled line (plan 46 · CP25's second sitting: the terrace's
+/// rectangles of deep grass and highland). Nought, every paint until then, is the straight border it always was.
+/// </remarks>
+public sealed class Paint(Cover cover, IReadOnlyList<P2>? polygon, P2? centre, double radius, double minY, double maxY, bool levelOnly = false, bool underground = false, double edge = 0)
 {
     public Cover Cover { get; } = cover;
 
     /// <summary>Whether it also paints what is carved under the land.</summary>
     public bool Underground { get; } = underground;
 
+    readonly (double X0, double Z0, double X1, double Z1) box = polygon != null ? Flat.Bounds(polygon)
+        : (centre!.Value.X - radius, centre!.Value.Z - radius, centre!.Value.X + radius, centre!.Value.Z + radius);
+
     /// <summary>Whether the paint holds a point of the surface; <paramref name="level"/>, whether it is walkable there.</summary>
     public bool Holds(D3 p, bool level)
     {
         if (p.Y < minY || p.Y > maxY || levelOnly && !level) return false;
+        if (edge > 0)
+        {
+            if (p.X < box.X0 - edge || p.X > box.X1 + edge || p.Z < box.Z0 - edge || p.Z > box.Z1 + edge) return false;
+            double d;
+            if (polygon != null) d = Flat.ToPolygon(polygon, p.X, p.Z);
+            else
+            {
+                var o = centre!.Value;
+                d = Math.Sqrt((p.X - o.X) * (p.X - o.X) + (p.Z - o.Z) * (p.Z - o.Z)) - radius;
+            }
+            if (d <= -edge) return true;
+            if (d >= edge) return false;
+            double n = 0.65 * Noise.Smooth(p.X / 3, p.Z / 3, 4609) + 0.35 * Noise.Smooth(p.X / 1.2, p.Z / 1.2, 4610);
+            return d < (n - 0.5) * 2 * edge;
+        }
         if (polygon != null) return Flat.Inside(polygon, p.X, p.Z);
         var c = centre!.Value;
         double dx = p.X - c.X, dz = p.Z - c.Z;

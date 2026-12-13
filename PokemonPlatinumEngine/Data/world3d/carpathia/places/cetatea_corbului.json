@@ -15,8 +15,28 @@
   ],
   "solids": [
     { "name": "Cetatea Corbului's Pokémon Center", "min": [122, 64, 194], "max": [134, 72, 207], "building": { "kind": "pokemoncenter", "town": "plateau" } },
-    { "name": "the castle's halls and chapel (the Ghost gym)", "min": [118, 72, 138], "max": [131, 82, 152], "building": { "kind": "hall", "town": "castle" } },
-    { "name": "the keep", "min": [132, 72, 133], "max": [137, 92, 140], "building": { "kind": "tower", "town": "castle" } },
+    // The castle (CP25, its second sitting): each solid is drawn by the monument of the same box (below), so none names a
+    // building. The halls and chapel stand with their door in the middle of their front, the keep with its own
+    { "name": "the castle's halls and chapel (the Ghost gym)", "min": [120, 72, 138], "max": [132, 90, 152] },
+    { "name": "the keep", "min": [132, 72, 133], "max": [137, 92, 140] },
+    { "name": "the castle's north wall", "min": [118.6, 72, 129.4], "max": [138.4, 76.5, 130.6] },
+    { "name": "the castle's west wall", "min": [116.2, 72, 131.8], "max": [117.4, 76.5, 158.4] },
+    { "name": "the castle's east wall", "min": [139.6, 72, 131.8], "max": [140.8, 76.5, 158.4] },
+    { "name": "the castle's south wall, west", "min": [118.6, 72, 159.6], "max": [124.4, 76.5, 160.8] },
+    { "name": "the castle's south wall, east", "min": [131.6, 72, 159.6], "max": [138.4, 76.5, 160.8] },
+    { "name": "the gatehouse's west tower", "min": [124.4, 72, 158.6], "max": [126.5, 83, 161.8] },
+    { "name": "the gatehouse's east tower", "min": [129.5, 72, 158.6], "max": [131.6, 83, 161.8] },
+    { "name": "the north-west tower", "min": [115, 72, 128.2], "max": [118.6, 81, 131.8] },
+    { "name": "the north-east tower", "min": [138.4, 72, 128.2], "max": [142, 81, 131.8] },
+    { "name": "the south-west tower", "min": [115, 72, 158.4], "max": [118.6, 81, 162] },
+    { "name": "the south-east tower", "min": [138.4, 72, 158.4], "max": [142, 81, 162] },
+    // The hamlet's well, cart and haystacks, and its fences
+    { "name": "the well", "min": [133.4, 64, 184.4], "max": [135.6, 66.5, 186.6] },
+    { "name": "the cart", "min": [140.6, 64, 186.2], "max": [143.6, 66, 187.8] },
+    { "name": "a haystack, north", "min": [118.3, 64, 188.8], "max": [120.7, 67, 191.2] },
+    { "name": "a haystack, south", "min": [120.4, 64, 195.1], "max": [122.6, 66.8, 197.3] },
+    { "name": "the fence west of the square", "min": [122.05, 64, 179], "max": [122.35, 65.2, 191] },
+    { "name": "the fence by the haystacks", "min": [117, 64, 199.35], "max": [122, 65.2, 199.65] },
     { "name": "a house under the crag, east", "min": [140, 64, 198], "max": [148, 71, 206], "building": { "kind": "house", "town": "castle", "storeys": 2 } },
     { "name": "a house under the crag, south", "min": [136, 64, 210], "max": [144, 71, 216], "building": { "kind": "house", "town": "castle" } }
   ],
@@ -54,7 +74,7 @@
       "lines": ["The ravens left the crag the week the Stillers came. Ravens know a stopped clock when they see one."]
     },
     {
-      "name": "castle_guide", "at": [122, 70.6, 166], "yaw": 180, "look": "gentleman", "displayName": "Guide",
+      "name": "castle_guide", "at": [129, 64, 177], "yaw": 180, "look": "gentleman", "displayName": "Guide",
       "lines": ["The halls below are the chapel and Ecaterina's gym. The keep above was shut for restoration. Odd: nobody restores anything at night, and its lights burn all night."],
       "moves": "wander", "radius": 2
     }
@@ -62,6 +82,32 @@
   "trees": [
     { "at": [116, 204], "kind": "pine", "size": 0.9 },
     { "at": [148, 214], "kind": "pine" },
-    { "at": [146, 182], "kind": "pine", "size": 0.8 }
+    { "at": [146, 182], "kind": "pine", "size": 0.8 },
+    { "at": [125.5, 180.5], "kind": "round", "size": 1.0, "trunk": true },
+    { "at": [123.5, 186.5], "kind": "round", "size": 0.8, "trunk": true },
+    { "at": [124, 214], "kind": "round", "size": 1.1, "trunk": true },
+    { "at": [150.5, 188], "kind": "pine", "size": 0.9, "trunk": true },
+    // A lime in the courtyard's south-west corner
+    { "at": [120, 156.5], "kind": "round", "size": 0.7, "trunk": true }
+  ],
+  "monuments": [
+    { "name": "the halls and chapel", "kind": "castleHall", "min": [120, 72, 138], "max": [132, 90, 152] },
+    { "name": "the keep", "kind": "castleKeep", "min": [132, 72, 133], "max": [137, 92, 140] },
+    { "name": "the north wall", "kind": "curtainWall", "min": [118.6, 72, 129.4], "max": [138.4, 76.5, 130.6], "faces": "up" },
+    { "name": "the west wall", "kind": "curtainWall", "min": [116.2, 72, 131.8], "max": [117.4, 76.5, 158.4], "faces": "left" },
+    { "name": "the east wall", "kind": "curtainWall", "min": [139.6, 72, 131.8], "max": [140.8, 76.5, 158.4], "faces": "right" },
+    { "name": "the south wall, west", "kind": "curtainWall", "min": [118.6, 72, 159.6], "max": [124.4, 76.5, 160.8] },
+    { "name": "the south wall, east", "kind": "curtainWall", "min": [131.6, 72, 159.6], "max": [138.4, 76.5, 160.8] },
+    { "name": "the gatehouse", "kind": "gatehouse", "min": [124.4, 72, 158.6], "max": [131.6, 83, 161.8] },
+    { "name": "the north-west tower", "kind": "castleTower", "min": [115, 72, 128.2], "max": [118.6, 81, 131.8] },
+    { "name": "the north-east tower", "kind": "castleTower", "min": [138.4, 72, 128.2], "max": [142, 81, 131.8] },
+    { "name": "the south-west tower", "kind": "castleTower", "min": [115, 72, 158.4], "max": [118.6, 81, 162] },
+    { "name": "the south-east tower", "kind": "castleTower", "min": [138.4, 72, 158.4], "max": [142, 81, 162] },
+    { "name": "the well", "kind": "well", "min": [133.3, 64, 184.3], "max": [135.7, 67, 186.7] },
+    { "name": "the cart", "kind": "cart", "min": [140, 64, 186], "max": [144.5, 66.5, 188] },
+    { "name": "a haystack, north", "kind": "haystack", "min": [118.1, 64, 188.6], "max": [120.9, 67.4, 191.4] },
+    { "name": "a haystack, south", "kind": "haystack", "min": [120.2, 64, 194.9], "max": [122.8, 67, 197.5] },
+    { "name": "the fence west of the square", "kind": "fence", "min": [122, 64, 179], "max": [122.4, 65.3, 191], "faces": "left" },
+    { "name": "the fence by the haystacks", "kind": "fence", "min": [117, 64, 199.3], "max": [122, 65.3, 199.7] }
   ]
 }

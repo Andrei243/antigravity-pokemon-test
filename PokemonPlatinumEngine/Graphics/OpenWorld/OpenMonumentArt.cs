@@ -15,7 +15,7 @@ namespace PokemonPlatinumEngine.Graphics.OpenWorld;
 /// in texels, scaled with the rest of the sheet's) and tinted by its vertices. One limestone, one bronze, one iron and
 /// one patina for all of them. GPU-free: tests build with it.
 /// </summary>
-internal static class OpenMonumentArt
+internal static partial class OpenMonumentArt
 {
     /// <summary>Texels of art to a metre of a monument's face.</summary>
     private const float T = 16f;
@@ -63,13 +63,22 @@ internal static class OpenMonumentArt
             case OpenMonumentKind.FlowerBed: mason.FlowerBed(); break;
             case OpenMonumentKind.Rosette: mason.Rosette(); break;
             case OpenMonumentKind.Kiosk: mason.Kiosk(); break;
+            case OpenMonumentKind.CastleKeep: mason.CastleKeep(); break;
+            case OpenMonumentKind.CastleHall: mason.CastleHall(); break;
+            case OpenMonumentKind.CurtainWall: mason.CurtainWall(); break;
+            case OpenMonumentKind.Gatehouse: mason.Gatehouse(); break;
+            case OpenMonumentKind.CastleTower: mason.CastleTower(); break;
+            case OpenMonumentKind.Well: mason.Well(); break;
+            case OpenMonumentKind.Cart: mason.Cart(); break;
+            case OpenMonumentKind.Fence: mason.Fence(); break;
+            case OpenMonumentKind.Haystack: mason.Haystack(); break;
         }
         var toWorld = Matrix4x4.CreateRotationY(turn) * Matrix4x4.CreateTranslation((x0 + x1) / 2f, footY, (z0 + z1) / 2f);
         into.Append(mason.Mesh, toWorld);
     }
 
     /// <summary>Builds the monument's geometry in its own frame: x along its front, y up, z toward its front, metres.</summary>
-    private sealed class Mason
+    private sealed partial class Mason
     {
         private readonly KitBuilder kit;
         private readonly float w, d, h;

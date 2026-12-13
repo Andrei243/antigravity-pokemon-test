@@ -270,6 +270,9 @@
           },
           "underground": {
             "type": "boolean"
+          },
+          "edge": {
+            "type": "number"
           }
         },
         "required": [
