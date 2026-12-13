@@ -145,7 +145,7 @@ public sealed partial class BattleCore
 
     /// <summary>Whether Metronome, Assist or Copycat may call a move (<c>Move_CanBeMetronomed</c>): not one of the list, nor one Gravity or Heal Block would stop.</summary>
     private bool CanBeCalled(Battler user, MoveData data) =>
-        !NotCalled.Contains(data.Name) && !(Field.Gravity && FailsUnderGravity(data)) && !(user.Volatile.HealBlockTurns > 0 && IsHealingMove(data));
+        !NotCalled.Contains(data.Name) && !(Field.Gravity && FailsUnderGravity(data)) && !(user.Volatile.HealBlockTurns > 0 && HealBlockStops(data));
 
     // ---------------------------------------------------------------- calling and copying moves
 

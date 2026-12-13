@@ -540,7 +540,7 @@ internal static partial class LaterAbilities
         "Sandsear Storm", "Sandstorm", "Springtide Storm", "Tailwind", "Twister", "Whirlwind", "Wildbolt Storm"
     };
 
-    /// <summary>Showdown's healing moves (Triage).</summary>
+    /// <summary>Showdown's healing moves, its <c>heal</c> flag: what Triage hastens and what a modern Heal Block keeps back (<c>BattleCore.HealBlockStops</c>).</summary>
     public static readonly HashSet<string> Healing = new()
     {
         "Absorb", "Bitter Blade", "Bouncy Bubble", "Draining Kiss", "Drain Punch", "Dream Eater", "Floral Healing", "Giga Drain", "Healing Wish",

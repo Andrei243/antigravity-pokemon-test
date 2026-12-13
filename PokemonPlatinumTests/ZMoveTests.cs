@@ -308,4 +308,27 @@ public class ZMoveTests
         Assert.Contains("Bidoof used Breakneck Blitz!", said);
         Assert.False(battle.ZArmed);
     }
+
+    [Fact]
+    public void UnderAHealBlockTheMoveMenuTakesAHealingMoveOnlyAsAZMove()
+    {
+        // A modern Heal Block keeps Giga Drain back, but not its Z-Move (data/moves.ts' healblock lets isZ through):
+        // the menu refuses the move until the item button has armed the Z-Power for it
+        var bag = new Inventory();
+        bag.AddItem(ItemDatabase.Get(BattleCore.ZRingItem)!);
+        var battle = new BattleEngine(new BattleSetup
+        {
+            PlayerParty = PartyOf(With(Mon("Roserade", 50, "Giga Drain"), item: "Grassium Z")), Inventory = bag, Pokedex = new Pokedex(),
+            WildPokemon = new List<Pokemon> { Mon("Snorlax", 50, "Splash") }, Random = Calm(), Rules = Modern
+        });
+        Settle(battle);
+        battle.MenuBattler.Volatile.HealBlockTurns = 5;     // the screen's battler, which the rules take over before they are asked
+        battle.SelectMainMenuOption(0);
+        battle.SelectMove(0);
+        Assert.Contains("Roserade can't use Giga Drain while it is kept from healing!", Settle(battle));
+        Assert.DoesNotContain(battle.Core.Log, e => e is Said s && s.Text.Contains("used Giga Drain"));
+        Assert.True(battle.ToggleLaterMechanic());
+        battle.SelectMove(0);
+        Assert.Contains("Roserade used Bloom Doom!", Settle(battle));
+    }
 }

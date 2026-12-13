@@ -408,6 +408,179 @@ public class BattleLeadsTests
         Assert.Equal(100 + slowbro.MaxHP / 3, slowbro.CurrentHP);
     }
 
+    // The moves a Heal Block keeps back. Platinum's are its own list of fourteen (battle_lib.c's sMovesAffectedByHealBlock:
+    // the drains are not on it, and they hit and only heal nothing); the later games' are every move flagged heal
+    // (data/moves.ts' healblock: onDisableMove, onBeforeMove), the drains among them, but for a Z-Move or a Max Move
+    // (!move.isZ && !move.isMax). And a heal of another asks that other's Heal Block (onTryHeal), whoever heals.
+
+    /// <summary>A wild battle with a Z-Ring and a Dynamax Band, under the modern rules.</summary>
+    private static BattleCore Powered(Pokemon mine, Pokemon foe)
+    {
+        var party = new Party();
+        party.Add(mine);
+        var core = new BattleCore(new CoreSetup
+        {
+            PlayerParty = party, WildPokemon = new List<Pokemon> { foe }, Random = Calm(), Rules = Modern,
+            PlayerController = null, EnemyController = null, PlayerName = "Lucas", ZRing = true, DynamaxBand = true
+        });
+        core.Start();
+        return core;
+    }
+
+    [Theory]
+    [InlineData("Recover", false, true)]
+    [InlineData("Recover", true, true)]
+    [InlineData("Giga Drain", false, false)]
+    [InlineData("Giga Drain", true, true)]
+    [InlineData("Dream Eater", false, false)]
+    [InlineData("Dream Eater", true, true)]
+    [InlineData("Shore Up", true, true)]
+    [InlineData("Strength Sap", true, true)]
+    [InlineData("Purify", true, true)]
+    [InlineData("Parabolic Charge", true, true)]
+    [InlineData("Heal Pulse", true, true)]
+    [InlineData("Leech Seed", true, false)]
+    [InlineData("Pain Split", true, false)]
+    [InlineData("Soft-Boiled", true, true)]
+    [InlineData("Soft-Boiled", false, true)]
+    [InlineData("Rest", true, true)]
+    [InlineData("Rest", false, true)]
+    [InlineData("Milk Drink", true, true)]
+    [InlineData("Milk Drink", false, true)]
+    [InlineData("Morning Sun", true, true)]
+    [InlineData("Morning Sun", false, true)]
+    [InlineData("Synthesis", true, true)]
+    [InlineData("Synthesis", false, true)]
+    [InlineData("Moonlight", true, true)]
+    [InlineData("Moonlight", false, true)]
+    [InlineData("Swallow", true, true)]
+    [InlineData("Swallow", false, true)]
+    [InlineData("Heal Order", true, true)]
+    [InlineData("Heal Order", false, true)]
+    [InlineData("Slack Off", true, true)]
+    [InlineData("Slack Off", false, true)]
+    [InlineData("Roost", true, true)]
+    [InlineData("Roost", false, true)]
+    [InlineData("Lunar Dance", true, true)]
+    [InlineData("Lunar Dance", false, true)]
+    [InlineData("Healing Wish", true, true)]
+    [InlineData("Healing Wish", false, true)]
+    [InlineData("Wish", true, true)]
+    [InlineData("Wish", false, true)]
+    public void UnderTheModernRulesAHealBlockKeepsBackEveryMoveTheLaterGamesCallAHeal(string move, bool modern, bool keptBack)
+    {
+        var bidoof = Mon("Bidoof", 50, move);
+        var core = Wild(bidoof, Idling(Mon("Snorlax", 50)), rules: modern ? Modern : Ruleset.Platinum);
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        Assert.Equal(keptBack, core.WhyNotMove(core.At(Mine), bidoof.Moves[0]) != null);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void UnderTheModernRulesADrainBlockedThisTurnIsNotUsedAtAll(bool modern)
+    {
+        // The foe's Heal Block lands first; Platinum's Giga Drain still hits and heals nothing, the later games' is refused
+        var bidoof = Mon("Bidoof", 50, "Giga Drain");
+        bidoof.CurrentHP = 50;
+        var alakazam = Mon("Alakazam", 50, "Heal Block");
+        var core = Wild(bidoof, alakazam, rules: modern ? Modern : Ruleset.Platinum);
+        var said = Turn(core);
+        Assert.Equal(50, bidoof.CurrentHP);
+        if (modern)
+        {
+            Assert.Contains("Bidoof can't use Giga Drain while it is kept from healing!", said);
+            Assert.Equal(alakazam.MaxHP, alakazam.CurrentHP);
+        }
+        else Assert.True(alakazam.CurrentHP < alakazam.MaxHP);
+    }
+
+    [Fact]
+    public void UnderTheModernRulesAHealBlockedPokemonMayStillUseAHealingMoveAsAZMove()
+    {
+        var roserade = With(Mon("Roserade", 50, "Giga Drain"), item: "Grassium Z");
+        var core = Powered(roserade, Idling(Mon("Snorlax", 50)));
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        Assert.NotNull(core.WhyNot(BattleChoice.Fight(Mine, 0)));
+        Assert.Null(core.WhyNot(BattleChoice.Fight(Mine, 0) with { ZMove = true }));
+        core.Submit(BattleChoice.Fight(Mine, 0) with { ZMove = true }, BattleChoice.Fight(Foe, 0));
+        Assert.Contains("Roserade used Bloom Doom!", Lines(core.TakeLog()));
+    }
+
+    [Fact]
+    public void UnderTheModernRulesAHealBlockedPokemonMayStillUseAHealingMoveAsAMaxMove()
+    {
+        var roserade = Mon("Roserade", 50, "Recover");
+        roserade.DynamaxLevel = 10;
+        var core = Powered(roserade, Idling(Mon("Snorlax", 50)));
+        core.At(Mine).Volatile.HealBlockTurns = 5;
+        core.Submit(BattleChoice.Fight(Mine, 0) with { Dynamax = true }, BattleChoice.Fight(Foe, 0));
+        Assert.Contains("Roserade used Max Guard!", Lines(core.TakeLog()));
+    }
+
+    [Fact]
+    public void EveryMoveTheModernHealBlockKeepsBackIsAMoveOfTheData()
+    {
+        foreach (var name in PokemonPlatinumEngine.Battle.Effects.LaterAbilities.Healing)
+            Assert.True(MoveDatabase.Get(name) != null, name);
+    }
+
+    [Fact]
+    public void GMaxFinaleDoesNotHealAHealBlockedAlly()
+    {
+        // gmaxfinale: this.heal(pokemon.maxhp / 6, pokemon, source, move) for each of the side, which the ally's own
+        // Heal Block turns down; the user, not blocked, is healed
+        var alcremie = Mon("Alcremie", 50, "Dazzling Gleam");
+        alcremie.DynamaxLevel = 10;
+        alcremie.GigantamaxFactor = true;
+        alcremie.CurrentHP = 60;
+        var snorlax = Idling(Mon("Snorlax", 50));
+        snorlax.CurrentHP = 100;
+        var party = new Party();
+        party.Add(alcremie);
+        party.Add(snorlax);
+        var trainer = new Trainer { Id = "ace", Name = "Vera", TrainerClass = "Ace Trainer", PrizeMoney = 100, DoubleBattle = true };
+        trainer.Party.Add(Idling(Mon("Snorlax", 50)));
+        trainer.Party.Add(Idling(Mon("Snorlax", 50)));
+        var core = new BattleCore(new CoreSetup
+        {
+            PlayerParty = party, Trainers = new List<Trainer> { trainer }, Format = BattleFormat.Double, Random = Calm(), Rules = Modern,
+            PlayerController = null, EnemyController = null, PlayerName = "Lucas", DynamaxBand = true
+        });
+        core.Start();
+        core.At(Mine2).Volatile.HealBlockTurns = 5;
+        core.Submit(BattleChoice.Fight(Mine, 0) with { Dynamax = true }, BattleChoice.Fight(Mine2, 0), BattleChoice.Fight(Foe, 0), BattleChoice.Fight(Foe2, 0));
+        var said = Lines(core.TakeLog());
+        Assert.Contains("Alcremie used G-Max Finale!", said);
+        Assert.Contains("Alcremie regained health!", said);
+        Assert.DoesNotContain("Snorlax regained health!", said);
+        Assert.Equal(100, snorlax.CurrentHP);
+    }
+
+    [Fact]
+    public void FloralHealingDoesNotHealAHealBlockedTarget()
+    {
+        // floralhealing: this.heal() turned down by the target's onTryHeal, so "-fail"
+        var blissey = Idling(Mon("Blissey", 50));
+        var core = Wild(Mon("Comfey", 50, "Floral Healing"), blissey, rules: Modern);
+        blissey.CurrentHP = 100;
+        core.At(Foe).Volatile.HealBlockTurns = 5;
+        Turn(core);
+        Assert.Equal(100, blissey.CurrentHP);
+    }
+
+    [Fact]
+    public void PollenPuffDoesNotHealAHealBlockedAlly()
+    {
+        // healblock's onTryHeal: an ally's Pollen Puff is turned down, as its user's own Heal Block turns it down (onTryMove)
+        var ally = Idling(Mon("Snorlax", 50));
+        var core = Doubles(new[] { Mon("Ribombee", 50, "Pollen Puff"), ally }, new[] { Idling(Mon("Snorlax", 50)), Idling(Mon("Snorlax", 50)) }, rules: Modern);
+        ally.CurrentHP = 100;
+        core.At(Mine2).Volatile.HealBlockTurns = 5;
+        DoubleTurn(core, (Mine, 0, Mine2), (Mine2, 0, null), (Foe, 0, null), (Foe2, 0, null));
+        Assert.Equal(100, ally.CurrentHP);
+    }
+
     // ---------------------------------------------------------------- what a record knows of species caught
 
     [Fact]

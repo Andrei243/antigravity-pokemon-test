@@ -282,7 +282,10 @@ public sealed class Ruleset
     /// Absorb, Volt Absorb, Dry Skin and Earth Eater still take the move in and heal nothing, Rain Dish, Ice Body and
     /// Dry Skin's rain give nothing, Poison Heal neither hurts nor heals, and Hospitality passes a blocked ally by;
     /// Regenerator, whose <c>pokemon.heal()</c> asks nothing, still heals. In Platinum no item's or ability's heal asks
-    /// after a Heal Block: only the moves, the drains, Leech Seed, Present and a Wish do.
+    /// after a Heal Block: only the moves, the drains, Leech Seed, Present and a Wish do. And the moves kept back are
+    /// every move flagged <c>heal</c> (healblock's <c>onDisableMove</c> and <c>onBeforeMove</c>; the drains, Dream Eater,
+    /// Shore Up, Strength Sap and Purify among them, a Z-Move's and a Max Move's never), where Platinum keeps back its
+    /// list of fourteen and lets a drain hit (<c>sMovesAffectedByHealBlock</c>).
     /// </summary>
     public bool HealBlockStopsEveryHeal { get; private init; }
 
