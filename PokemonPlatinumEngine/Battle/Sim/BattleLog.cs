@@ -106,7 +106,15 @@ public sealed record Vanished(Place Place) : BattleEvent;
 public sealed record Reappeared(Place Place) : BattleEvent;
 
 /// <summary>A Pokémon has taken another's shape (Transform): the screen shows it as the rules now have it.</summary>
-public sealed record Reshaped(Place Place) : BattleEvent;
+public sealed record Reshaped(Place Place) : BattleEvent
+{
+    // The shape as the line has it, which the screen takes: the rules' own Pokémon are a turn ahead, and by the turn's
+    // end may have changed shape again or be another, one that came in for a Pokémon that fainted (docs/bug-hunt-
+    // 2026-12-05.md, 2.11). Kept from the log's text, which tells a shape by the lines round it, as it always did
+    internal PokemonSpecies? Species { get; init; }
+    internal string? Form { get; init; }
+    internal string? Nickname { get; init; }
+}
 
 /// <summary>A Substitute is put up in a place, or is gone from it.</summary>
 public sealed record SubstituteChanged(Place Place, bool Up) : BattleEvent;

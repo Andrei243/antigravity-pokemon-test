@@ -215,7 +215,10 @@ public sealed partial class BattleCore
             case "HpRestoreSe":
                 if (t.IsActive && hit.Damage.IsSuperEffective)
                 {
-                    RestoreHp(t, Formulas.Divide(t.Pokemon!.MaxHP, param), Text.Of("battle.restoredItsHealthUsing", ("target", t.Name), ("item", ItemAtWork(t))));
+                    // A giant's quarter is of its HP before Dynamax, as a Sitrus Berry's is (enigmaberry:
+                    // heal(target.baseMaxhp / 4); docs/bug-hunt-2026-12-05.md, section 3's end)
+                    int own = t.Volatile.Dynamaxed ? t.Volatile.MaxHpBeforeDynamax : t.Pokemon!.MaxHP;
+                    RestoreHp(t, Formulas.Divide(own, param), Text.Of("battle.restoredItsHealthUsing", ("target", t.Name), ("item", ItemAtWork(t))));
                     ConsumeItem(t);
                 }
                 break;

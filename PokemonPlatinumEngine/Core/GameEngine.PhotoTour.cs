@@ -193,16 +193,26 @@ public partial class GameEngine
     {
         printShown = null;
         if (flow.TourReportScreen.Selected is not { } best || PhotoTourCourses.Get(best.Frame.Course) is not { } course) return;
-        bool ready = true;
-        foreach (var s in best.Frame.Subjects)
-            if (!PokemonModels.TryGet(s.Look, out _))
-            {
-                PokemonModels.Request(s.Look);
-                ready = false;
-            }
-        if (!ready) return;
+        if (!ClaimTourModels(best.Frame.Subjects.Select(s => s.Look))) return;
         Course.Render(best.Frame, course, best.Frame.Time);
         printShown = best;
+    }
+
+    /// <summary>
+    /// Whether every look a print shows has its model made, asking for those that aren't and for any on loan (no GPU
+    /// calls). A model the sprite baker had built on loan was drawn as it stood and went from the print the moment the
+    /// baker gave it back (docs/bug-hunt-2026-12-05.md, 4.6); asked for, it is the game's and stays.
+    /// </summary>
+    internal static bool ClaimTourModels(IEnumerable<string> looks)
+    {
+        bool ready = true;
+        foreach (string look in looks)
+        {
+            bool made = PokemonModels.TryGet(look, out _);
+            if (!made || PokemonModels.IsBorrowed(look)) PokemonModels.Request(look);
+            ready &= made;
+        }
+        return ready;
     }
 
     private void DrawTourReport() =>

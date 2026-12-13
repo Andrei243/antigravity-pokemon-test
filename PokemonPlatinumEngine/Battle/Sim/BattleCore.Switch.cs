@@ -266,7 +266,7 @@ public sealed partial class BattleCore
         {
             if (!b.IsActive) continue;
             string? line = b.Pokemon!.Species.Name == "Cherrim" ? Shapes.Cherrim(this, b) : b.Ability?.Effect?.ChangeShape(this, b);
-            if (line != null) Say(line).With(new Reshaped(b.Place));
+            if (line != null) Say(line).With(Reshaping(b));
             // The later games' shapes taken on entry, once a stay (plan 06 · R19b)
             if (b.IsActive) ShapeOnEntry(b);
         }

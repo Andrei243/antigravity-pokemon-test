@@ -90,6 +90,30 @@ public class BattleLeadsTests
         Assert.Equal("Adrenaline Orb", foe.HeldItem?.Name);
     }
 
+    // ---------------------------------------------------------------- a shape on screen
+
+    [Fact]
+    public void TheScreenShowsAShapeAsItsLineHasItNotAsTheTurnLeftIt()
+    {
+        // docs/bug-hunt-2026-12-05.md, 2.11: a Reshaped event made the screen's Pokémon take the rules' shape, which is
+        // a turn ahead. A Cramorant that caught its Arrokuda with Surf and spat it at the Snorlax that hit it later in
+        // the turn was shown without its catch throughout; and a Pokémon reshaped before it fainted and was replaced in
+        // the same turn took the shape of whoever came in after it
+        var cramorant = With(Mon("Cramorant", 50, "Surf"), ability: "Gulp Missile");
+        var battle = Battle(cramorant, Mon("Snorlax", 50, "Tackle"), rules: Modern);
+        battle.SelectMove(0);
+        string? atTheTackle = "never read";
+        for (int i = 0; i < 400 && !battle.IsBattleOver; i++)
+        {
+            if (battle.HUD.MenuState is not (BattleMenuState.Message or BattleMenuState.LearnMove)) break;
+            if (battle.IsWaitingForConfirm && battle.CurrentMessage.Contains("used Tackle")) atTheTackle = battle.PlayerPokemon.Form;
+            battle.ConfirmMessage();
+            battle.Update(1f / 60f);
+        }
+        Assert.Equal("Cramorant-Gulping", atTheTackle);
+        Assert.Null(battle.PlayerPokemon.Form);
+    }
+
     // ---------------------------------------------------------------- a Sitrus Berry and Dynamax
 
     [Fact]
@@ -115,5 +139,65 @@ public class BattleLeadsTests
 
         Assert.Null(snorlax.HeldItem);
         Assert.Equal(200 + 55, snorlax.CurrentHP);
+    }
+
+    [Fact]
+    public void ASitrusBerryFlungAtAGiantGivesAQuarterOfItsOwnHp()
+    {
+        // docs/bug-hunt-2026-12-05.md, section 3's end: the berry a Fling throws is eaten by its target, whose quarter
+        // is of the HP before Dynamax as a held one's is (sitrusberry: heal(pokemon.baseMaxhp / 4)): 55 of the 220,
+        // where it had reckoned by the 440 the giant stands at
+        var snorlax = Mon("Snorlax", 50, "Tackle");
+        snorlax.DynamaxLevel = 10;
+        snorlax.CurrentHP = 100;
+        var party = new Party();
+        party.Add(snorlax);
+        var steelix = With(Mon("Steelix", 50, "Fling"), item: "Sitrus Berry");
+        var core = new BattleCore(new CoreSetup
+        {
+            PlayerParty = party, WildPokemon = new List<Pokemon> { steelix }, Random = Calm(), Rules = Modern,
+            PlayerController = null, EnemyController = null, PlayerName = "Lucas", DynamaxBand = true
+        });
+        core.Start();
+        core.TakeLog();
+        core.Submit(BattleChoice.Fight(Mine, 0) with { Dynamax = true }, BattleChoice.Fight(Foe, 0));
+
+        Assert.Null(steelix.HeldItem);
+        Assert.Equal(440, snorlax.MaxHP);
+        var events = core.TakeLog().SelectMany(e => e is Said s ? s.Shows.Concat(s.OnImpact).Prepend(e) : new[] { e }).ToList();
+        // The berry is eaten after the hit it came with: the HP the hit left, then the heal
+        int hit = events.OfType<Struck>().Last(s => s.Place == Mine).Hp;
+        var heal = events.OfType<HpChanged>().Last(h => h.Place == Mine);
+        Assert.True(heal.Healed);
+        Assert.Equal(hit + 55, heal.Hp);
+    }
+
+    [Fact]
+    public void AnEnigmaBerryHeldByAGiantGivesAQuarterOfItsOwnHp()
+    {
+        // docs/bug-hunt-2026-12-05.md, section 3's end: the Enigma Berry's quarter, as a Sitrus Berry's, is of the HP
+        // before Dynamax (enigmaberry: heal(target.baseMaxhp / 4)): 55 of the 220, where it had reckoned by the 440
+        var snorlax = With(Mon("Snorlax", 50, "Tackle"), item: "Enigma Berry");
+        snorlax.DynamaxLevel = 10;
+        snorlax.CurrentHP = 100;
+        var party = new Party();
+        party.Add(snorlax);
+        var machamp = Mon("Machamp", 50, "Karate Chop");
+        var core = new BattleCore(new CoreSetup
+        {
+            PlayerParty = party, WildPokemon = new List<Pokemon> { machamp }, Random = Calm(), Rules = Modern,
+            PlayerController = null, EnemyController = null, PlayerName = "Lucas", DynamaxBand = true
+        });
+        core.Start();
+        core.TakeLog();
+        core.Submit(BattleChoice.Fight(Mine, 0) with { Dynamax = true }, BattleChoice.Fight(Foe, 0));
+
+        Assert.Null(snorlax.HeldItem);
+        Assert.Equal(440, snorlax.MaxHP);
+        var events = core.TakeLog().SelectMany(e => e is Said s ? s.Shows.Concat(s.OnImpact).Prepend(e) : new[] { e }).ToList();
+        int hit = events.OfType<Struck>().Last(s => s.Place == Mine).Hp;
+        var heal = events.OfType<HpChanged>().Last(h => h.Place == Mine);
+        Assert.True(heal.Healed);
+        Assert.Equal(hit + 55, heal.Hp);
     }
 }

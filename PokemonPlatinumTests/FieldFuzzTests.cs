@@ -130,7 +130,7 @@ public class FieldFuzzTests
             Assert.NotEmpty(spots);
             var fuzzer = new Autoplayer(engine, new FieldFuzzer(seed, stick: true));
             string? unsettled = null;
-            int openFrames = 0;
+            int openFrames = 0, freeFrames = 0, allFrames = 0;
             var feet = new HashSet<(int, int)>();
             const float dt = 1f / 60f;
             foreach (var (pos, yaw) in spots)
@@ -142,21 +142,25 @@ public class FieldFuzzTests
                 for (double t = 0; t < SecondsASpot && !fuzzer.Stopped; t += dt)
                 {
                     fuzzer.Frame(dt);
+                    allFrames++;
                     if (game.OpenPlayer is { } player) { openFrames++; feet.Add((player.Pos.X / 4000, player.Pos.Z / 4000)); }
+                    if (engine.InOpenField && game.State == GameState.Overworld && !game.StartMenu.IsActive) freeFrames++;
                 }
             }
             fuzzer.Release();
             var report = fuzzer.Report;
-            output.WriteLine($"{report.Seconds:0} s of game time at {spots.Count} places, {openFrames} frames in the open map over {feet.Count} squares of 4 m");
+            output.WriteLine($"{report.Seconds:0} s of game time at {spots.Count} places, {openFrames} frames in the open map ({freeFrames} with the field free) over {feet.Count} squares of 4 m");
             output.WriteLine(report.ToMarkdown());
             Assert.Empty(report.Exceptions);
             Assert.Empty(report.Softlocks);
             Assert.Empty(report.OutOfRange);
             Assert.Empty(report.ScriptsGoneWrong);
             Assert.Null(unsettled);
-            // It went places: over a good stretch of the meadow, not stood at the spots. Two squares a spot and more: about a
-            // fifth of the frames go to the start menu and its screens, which the Menu press opens in an open map
-            Assert.True(feet.Count > 2 * spots.Count, $"{feet.Count} squares");
+            // It went places: over a good stretch of the meadow, not stood at the spots, three squares a place for the
+            // time the field was its own. The menu button opens the start menu in an open map since its Paldea session,
+            // and the fuzzer's presses leave it open a fifth of the time (796 of 3,600 frames, 2026-12-13), when nothing walks
+            double free = allFrames == 0 ? 0 : (double)freeFrames / allFrames;
+            Assert.True(feet.Count > 3 * spots.Count * free, $"{feet.Count} squares, the field free {free:P0} of the time");
         });
     }
 

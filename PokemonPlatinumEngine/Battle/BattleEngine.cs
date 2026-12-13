@@ -1118,14 +1118,15 @@ public partial class BattleEngine
                 break;
             case Reshaped reshaped:
             {
-                // Transform: the screen's Pokémon takes the rules' shape as the line appears, ahead of the next sync.
-                // A link screen's own core is a stage that is never fought: its Pokémon are the leads as they began,
-                // whose shape must not go to whoever stands there now
-                if (link == null && core.At(reshaped.Place).Pokemon is { } theirs && At(reshaped.Place).Pokemon is { } shown)
+                // Transform, a form taken: the screen's Pokémon takes the shape the event carries as the line appears,
+                // ahead of the next sync, never the rules' Pokémon, which are a turn ahead (docs/bug-hunt-2026-12-05.md,
+                // 2.11). A link screen's events carry none: its own core is a stage that is never fought, whose
+                // Pokémon are the leads as they began, so its shape goes to nobody
+                if (reshaped.Species is { } species && At(reshaped.Place).Pokemon is { } shown)
                 {
-                    shown.Species = theirs.Species;
-                    shown.Form = theirs.Form;
-                    shown.Nickname = theirs.Nickname;
+                    shown.Species = species;
+                    shown.Form = reshaped.Form;
+                    if (reshaped.Nickname != null) shown.Nickname = reshaped.Nickname;
                 }
                 break;
             }

@@ -96,9 +96,37 @@ public class PackScreenTests
         var settings = new GameSettings();
         screen.WriteTo(settings);
 
-        Assert.Equal(new[] { "beta", "alpha", "gamma" }, settings.Packs!.Select(c => c.Name));
+        // And keeps its place in the order: written after the rows, gamma came back last of the three (the open
+        // list of docs/bug-hunt-2026-12-05-open.md, 2.11)
+        Assert.Equal(new[] { "gamma", "beta", "alpha" }, settings.Packs!.Select(c => c.Name));
         Assert.False(settings.Packs!.Single(c => c.Name == "gamma").Enabled);
         Assert.Equal(new[] { "alpha", "beta" }, screen.WillLoad);
+    }
+
+    [Fact]
+    public void AnAbsentPackKeepsItsPlaceAfterThePackBeforeItWhenTheRowsAreMoved()
+    {
+        var screen = new PacksScreen();
+        var chosen = new[] { new PackChoice { Name = "delta" }, new PackChoice { Name = "beta" }, new PackChoice { Name = "gamma" }, new PackChoice { Name = "alpha" } };
+        screen.Open(Found(), chosen, Array.Empty<DataLayer>());
+        Assert.Equal(new[] { "beta", "alpha" }, screen.Rows.Select(r => r.Pack.Name));
+        Assert.Equal(new[] { "delta", "beta", "gamma", "alpha" }, screen.Choices.Select(c => c.Name));
+        // alpha moved above beta while delta and gamma are away: delta stays first, gamma after beta, the pack it followed
+        screen.Move(1);
+        Assert.True(screen.Shift(-1));
+        Assert.Equal(new[] { "delta", "alpha", "beta", "gamma" }, screen.Choices.Select(c => c.Name));
+    }
+
+    [Fact]
+    public void TwoAbsentPacksSideBySideComeBackInTheirOrder()
+    {
+        var screen = new PacksScreen();
+        var chosen = new[] { "d1", "d2", "beta", "g1", "g2", "alpha" }.Select(n => new PackChoice { Name = n }).ToArray();
+        screen.Open(Found(), chosen, Array.Empty<DataLayer>());
+        Assert.Equal(new[] { "d1", "d2", "beta", "g1", "g2", "alpha" }, screen.Choices.Select(c => c.Name));
+        screen.Move(1);
+        Assert.True(screen.Shift(-1));
+        Assert.Equal(new[] { "d1", "d2", "alpha", "beta", "g1", "g2" }, screen.Choices.Select(c => c.Name));
     }
 
     [Fact]
