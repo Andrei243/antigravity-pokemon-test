@@ -27,6 +27,16 @@
           "Costel"
         ]
       }
+    },
+    "rival_observatory": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      }
     }
   },
   "signs": {}

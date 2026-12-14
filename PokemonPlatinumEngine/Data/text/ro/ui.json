@@ -2299,6 +2299,25 @@
     "learned": "{player} a învățat basmul despre {tale}!",
     "writtenDown": "A fost scris în Cartea Basmelor."
   },
+  "notes": {
+      "heading": "Însemnări, neterminate",
+      "title": {
+        "doina": "Însemnările profesoarei Lupescu",
+        "ilie": "Însemnările profesorului Sorescu"
+      },
+      "page": {
+        "doina1": "Bunica Floarea spune că Sânzienele umblă doar pe unde iarba n-a fost cosită de la Paști. Trei sate mi-au spus la fel, aproape cu aceleași cuvinte. Un basm care trece prin trei sate neschimbat nu e podoabă. E o poruncă.",
+        "doina2": "Peste tot pe platou basmul Zmeului se spune cu soarele în el, numai la Chipeana se spune cu luna. Am întrebat de ce. Nu știa nimeni. Întreabă iar la iarnă, când oamenii stau mai mult și vorbesc mai mult.",
+        "doina3": "Pokémonii ascultă basmele. Acum sunt sigură. Pupazelul din curte a stat la tot basmul lui Făt-Frumos și a plecat chiar înainte de sfârșit, de parcă știa deja cum se termină. Mara zice că a fost de la ploaie. Mara e tânără.",
+        "doina4": "Stillerii mă îngrijorează. Nu urăsc basmele. Vor doar ca ele să se oprească la partea frumoasă și să rămână acolo. Un basm care se oprește la partea frumoasă e cel mai trist lucru pe care-l știu.",
+        "doina5": "Ilie a coborât iar din pas ca să-mi spună că mă înșel în privința zorilor. E singurul om pe care-l știu care se ceartă cu soarele, pierde și o face cu grație de fiecare dată. Nu i-am spus-o niciodată. O scriu aici pentru că el îmi citește însemnările.",
+        "ilie1": "Pete solare azi-dimineață: unsprezece, în două grupuri. Grupul de la apus se întoarce spre noi. Costel a numărat douăsprezece, dar Costel numără și praful de pe lentilă. Cer senin până la munți, vânt dinspre sud.",
+        "ilie2": "Soarele de la miezul verii a răsărit în scobitura crestei, exact unde ziceau bătrânii ciobani. L-am măsurat cu teodolitul. Ciobanii l-au măsurat cu bunicii lor. Ne-a ieșit același răspuns.",
+        "ilie3": "Soarele nu stă pe loc, și asta e singura lui milă. Merge mai departe în fiecare dimineață, fie că suntem gata, fie că nu. Un om din capitală crede că e o cruzime. Eu cred că e lucrul cel mai blând din lume.",
+        "ilie4": "Calul cel bătrân n-a vrut să-și mănânce jarul în seara asta. A stat cu capul spre creastă până s-a răcit soba. Am stat cu el. Niciunul n-a scos o vorbă. A fost o seară bună.",
+        "ilie5": "Basmele Doinei sunt mai adevărate decât telescopul meu. Telescopul îmi spune unde e soarele. Basmele ei îmi spun de ce-i pasă cuiva. N-o să i-o spun niciodată. Ar scrie-o doar într-unul din caietele ei."
+      }
+  },
   "bookOfTales": {
     "title": "Cartea Basmelor",
     "empty": "Încă nu e scris niciun basm în Carte.",

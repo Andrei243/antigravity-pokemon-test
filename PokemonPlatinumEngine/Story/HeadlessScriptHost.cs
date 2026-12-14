@@ -51,6 +51,12 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     /// <summary>The Survey Corps' rank in Hisui (plan 23 · Z19, <c>HISUI_RANK</c>); a test sets it.</summary>
     public int HisuiRank { get; set; } = 1;
 
+    /// <summary>The day as a number (<c>TODAY</c>, plan 46 · CP27), as a test says: the game's date's unless set.</summary>
+    public int Day { get; set; } = Models.ApricornBox.DayOf(GameClock.Today);
+
+    /// <summary>Whether a professor's notes are read to their last page (plan 46 · CP27), as a test says: yes unless told.</summary>
+    public bool NotesReadToTheEnd { get; set; } = true;
+
     /// <summary>The Nobles' fights begun (plan 23 · Z19), by species, in order; a host with no field plays none.</summary>
     public List<string> NobleFights { get; } = new();
     public bool Noble(string species)
@@ -1078,6 +1084,7 @@ public sealed partial class HeadlessScriptHost : IScriptHost
             : screen == ScriptScreen.ChoosePokemon && counter != null ? $"open {screen} {counter}"
             : screen == ScriptScreen.Crafting && counter != null ? $"open {screen} {counter}"
             : screen == ScriptScreen.HallOfFame && counter != null ? $"open {screen} {counter}"
+            : screen == ScriptScreen.Notes && counter != null ? $"open {screen} {counter}"
             : screen == ScriptScreen.AlphPuzzle ?$"open {screen} {counter} {(PuzzleSolved ? "solved" : "left")}"
             : screen == ScriptScreen.Phrase ? $"open {screen} {counter} {(PhraseGroups.IsWhole(PhraseChoice) ? string.Join(" ", PhraseChoice!) : "none")}"
             : $"open {screen}");
@@ -1086,6 +1093,8 @@ public sealed partial class HeadlessScriptHost : IScriptHost
         if (screen == ScriptScreen.ChoosePokemon) Answer = PokemonChoice;
         // The film desk (plan 43 · LF10): as many films kept as the test says
         if (screen == ScriptScreen.FilmDesk) Answer = FilmsKept;
+        // A professor's notes (plan 46 · CP27): read to the last page unless the test says not
+        if (screen == ScriptScreen.Notes) Answer = NotesReadToTheEnd ? 1 : 0;
         // A panel of the Ruins of Alph: put together, unless the test says it was left (plan 20 · J5)
         if (screen == ScriptScreen.AlphPuzzle) Answer = PuzzleSolved ? 1 : 0;
         // A map on a wall (plan 08 · P8): it opens where the region has one, unless the test says it has none

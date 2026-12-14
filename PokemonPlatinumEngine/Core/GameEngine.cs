@@ -201,7 +201,9 @@ public enum GameState
     /// <summary>The café of orders, a script's <c>cafe orders</c> waiting on its shift (plan 42 · PS10).</summary>
     CafeOrders,
     /// <summary>The film desk, a script's <c>film</c> waiting on it (plan 43 · LF10).</summary>
-    FilmDesk
+    FilmDesk,
+    /// <summary>A professor's notes on their table, a script's <c>notes</c> waiting on them (plan 46 · CP27).</summary>
+    Notes
 }
 
 public partial class GameEngine
@@ -2096,6 +2098,9 @@ public partial class GameEngine
                 flow.JournalScreen.Update(flow.Journal, dt);
                 if (!flow.JournalScreen.IsActive) flow.State = GameState.Overworld;
                 break;
+            case GameState.Notes:
+                UpdateNotes(dt);
+                break;
             case GameState.BookOfTales:
                 UpdateBookOfTales(dt);
                 break;
@@ -3950,6 +3955,9 @@ public partial class GameEngine
                 break;
             case GameState.Journal:
                 flow.JournalScreen.Draw(VirtualWidth, VirtualHeight, flow.Journal);
+                break;
+            case GameState.Notes:
+                flow.NotesScreen.Draw(VirtualWidth, VirtualHeight);
                 break;
             case GameState.BookOfTales:
                 flow.BookOfTalesScreen.Draw(VirtualWidth, VirtualHeight);

@@ -100,5 +100,127 @@
         "Discul de piatră al soarelui stă cald în soare. Copacii din jurul luminișului sunt nemișcați."
       ]
     }
+  ],
+  "RivalVerse": [
+    {
+      "en": [
+        "{rival} is sitting on the edge of the sun-disc, back to the path, watching the last light go out of the trees."
+      ],
+      "text": [
+        "{rival} stă pe marginea discului solar, cu spatele la potecă, privind cum se stinge ultima lumină printre copaci."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "Oh. It's you. Good. I wanted someone here for this, and I couldn't think who else."
+      ],
+      "text": [
+        "A. Tu erai. Bine. Voiam să fie cineva aici pentru asta, și nu mă puteam gândi la altcineva."
+      ]
+    },
+    {
+      "en": [
+        "There's an old song my grandmother sang. Nobody in the village remembers how it ends. I've been coming here at dusk to try."
+      ],
+      "text": [
+        "E un cântec vechi pe care-l cânta bunica. Nimeni din sat nu mai știe cum se termină. Vin aici la amurg să încerc."
+      ]
+    },
+    {
+      "en": [
+        "{rival} sings. It is not a very good voice, and that does not seem to matter. The verse goes up, and stops, and waits."
+      ],
+      "text": [
+        "{rival} cântă. Nu e o voce prea bună, dar parcă nu contează. Strofa urcă, se oprește și așteaptă."
+      ]
+    },
+    {
+      "en": [
+        "At the edge of the clearing, pale shapes have stopped among the trees. They turn toward the singing, all together."
+      ],
+      "text": [
+        "La marginea luminișului, niște umbre palide s-au oprit printre copaci. Se întorc spre cântec, toate deodată."
+      ]
+    },
+    {
+      "en": [
+        "Then a bird with feathers like a lamp comes down out of the dusk and settles on one of the standing stones."
+      ],
+      "text": [
+        "Apoi o pasăre cu pene ca o lampă coboară din amurg și se așază pe una dintre pietrele în picioare."
+      ]
+    },
+    {
+      "en": [
+        "It sings the end of the verse. Just the end. Then it is quiet, and the clearing is very dark."
+      ],
+      "text": [
+        "Cântă sfârșitul strofei. Doar sfârșitul. Apoi tace, și luminișul e foarte întunecat."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "...So that's how it goes."
+      ],
+      "text": [
+        "...Deci așa merge."
+      ]
+    },
+    {
+      "en": [
+        "Do you think they'd have been proud of us? The professors, I mean. Do you think they..."
+      ],
+      "text": [
+        "Crezi că ar fi fost mândri de noi? Profesorii, adică. Crezi că ei..."
+      ]
+    },
+    {
+      "en": [
+        "The question stops there, unfinished. It doesn't need finishing."
+      ],
+      "text": [
+        "Întrebarea se oprește acolo, neterminată. Nu e nevoie să fie terminată."
+      ]
+    },
+    {
+      "en": [
+        "From somewhere deep in the trees, something answers, low and slow."
+      ],
+      "text": [
+        "De undeva din adâncul pădurii, ceva răspunde, încet și grav."
+      ]
+    },
+    {
+      "en": [
+        "{speed 0.4}...yes...{pause 0.6}"
+      ],
+      "text": [
+        "{speed 0.4}...da...{pause 0.6}"
+      ]
+    },
+    {
+      "en": [
+        "{rival} looks at the trees for a long time. Neither of you says anything."
+      ],
+      "text": [
+        "{rival} se uită mult timp la copaci. Niciunul dintre voi nu spune nimic."
+      ]
+    }
   ]
 }

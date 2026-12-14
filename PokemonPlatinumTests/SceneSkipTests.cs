@@ -1134,6 +1134,8 @@ public class SceneSkipTests
         // (CP27) the sanctuary's Draco's tale and the banner at dawn, played both ways by
         // CarpathiaTests.TheSanctuarysScenesPlayedAndSkippedLeaveTheSame
         "piatra_steagului.The Draco's tale", "piatra_steagului.The banner at dawn",
+        // (CP27, its second sitting) the rival's verse at dusk, played both ways by CarpathiaTests.TheRivalsVersePlayedAndSkippedLeavesTheSame
+        "piatra_steagului.The rival's verse",
         // Plan 34 · PD4: the Path of Legends' scenes of the open map, played both ways by
         // PaldeaLegendsTests.ThePathsScenesPlayedAndSkippedLeaveTheSame
         "poco_path.Arven at the lighthouse", "stony_cliff.The Stony Cliff Titan", "stony_cliff.The Titan's Herba Mystica",

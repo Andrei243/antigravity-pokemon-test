@@ -17,7 +17,9 @@
     // A-3: the draco banner's tale cut on the carved blocks, read from before them
     { "name": "the_carved_blocks", "box": { "min": [-983, 62, -78.4], "max": [-967, 68, -76.4] }, "script": "DracoCarvings" },
     // A-3: at dawn, Stindrac on the sun-disc
-    { "name": "the_sun_disc", "cylinder": { "at": [-975, -70], "radius": 3.5, "bottom": 62, "top": 68 }, "script": "SunDisc" }
+    { "name": "the_sun_disc", "cylinder": { "at": [-975, -70], "radius": 3.5, "bottom": 62, "top": 68 }, "script": "SunDisc" },
+    // A-4: the rival's verse at dusk, a hundred days after the Hall of Fame or with both roamers caught
+    { "name": "the_clearing_at_dusk", "cylinder": { "at": [-975, -90], "radius": 6, "bottom": 58, "top": 80 }, "script": "RivalVerse" }
   ],
   "zones": [
     {
@@ -94,6 +96,11 @@
     {
       "name": "stindrac_disc", "at": [-975, 64.3, -70], "yaw": 0, "species": "Stindrac", "script": "SunDisc",
       "shownBy": "FLAG_CARPATHIA_STINDRAC_DOWN"
+    },
+    // A-4: the rival on the sun-disc's edge at dusk, for the length of his verse
+    {
+      "name": "rival_sanctuary", "at": [-975, 64, -73], "yaw": 0, "look": "Rival:ilinca:radu", "displayName": "{rival}",
+      "script": "RivalVerse", "shownBy": "FLAG_CARPATHIA_RIVAL_AT_SANCTUARY"
     }
   ],
   "groves": [

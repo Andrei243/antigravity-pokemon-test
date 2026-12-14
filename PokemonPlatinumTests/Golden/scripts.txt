@@ -8216,6 +8216,13 @@ way -
 from Mara at 10,8 of Ochisoara_DoinasLab
 way -
   Mara> Did I do it right, the lesson? I practised on the professor's hat stand. It never ran away, though.
+=== Ochisoara_DoinasLab.Notes
+from the tile read at 2,6 of Ochisoara_DoinasLab
+from the tile read at 2,7 of Ochisoara_DoinasLab
+from the tile read at 3,6 of Ochisoara_DoinasLab
+from the tile read at 3,7 of Ochisoara_DoinasLab
+way -
+  > Notebooks, stacked as high as the lamp, every one full. Better not touch them while the professor is working.
 === OldChateauBackMiddleWestRoom.TV
 from the sign at 11,3 of OldChateauBackMiddleWestRoom
 from the sign at 12,3 of OldChateauBackMiddleWestRoom
@@ -8706,6 +8713,18 @@ way -
 from Professor Sorescu at 7,5 of PlaiulSoarelui_Observatory
 way -
   Professor Sorescu> Costel's waiting outside with his map. He's been folding and unfolding it since breakfast.
+=== PlaiulSoarelui_Observatory.Notes
+from the tile read at 2,6 of PlaiulSoarelui_Observatory
+from the tile read at 2,7 of PlaiulSoarelui_Observatory
+from the tile read at 3,6 of PlaiulSoarelui_Observatory
+from the tile read at 3,7 of PlaiulSoarelui_Observatory
+way -
+  > A notebook full of numbers, and a cold cup of tea. The professor will want it left exactly where it is.
+=== PlaiulSoarelui_Observatory.Rival
+from {rival} at 8,10 of PlaiulSoarelui_Observatory
+way -
+  Barry> I keep the door. Costel keeps the numbers. Between us we keep the place the way he'd want it.
+  Barry> I don't sing at the door. I listen. You'd be surprised what you hear, up here, when you stop talking.
 === Plaureni_Gym.GymGuide
 from Gym Guide at 5,13 of Plaureni_Gym
 way -

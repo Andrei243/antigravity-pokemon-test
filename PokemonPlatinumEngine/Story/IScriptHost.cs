@@ -15,7 +15,7 @@ public enum BattleOutcome { None, Won, Lost, Fled, Caught }
 public sealed record LessonCatcher(string Name, Pokemon Own);
 
 /// <summary>The screens a script can open and wait for.</summary>
-public enum ScriptScreen { Starter, Shop, Pc, Travel, ChoosePokemon, HallOfFame, Wardrobe, ChooseItem, PoffinCooking, BallCapsules, SealShop, ContestPhoto, Ceremony, Credits, AlphPuzzle, TownMap, Phrase, NameRival, Crossing, BugContestResults, Athlon, Apricorns, ContestPainting, Bracket, Tournament, Jobs, PhotoAlbum, GlobalLink, Crafting, Training, GiftBox, TradeBoard, MissionBoard, DressingRoom, StageShow, PhotoBook, PhotoStudio, PhotoTour, TourReport, Delve, DelveBoard, Ride, LoopCatch, CafeCard, CafeOrders, FilmDesk }
+public enum ScriptScreen { Starter, Shop, Pc, Travel, ChoosePokemon, HallOfFame, Wardrobe, ChooseItem, PoffinCooking, BallCapsules, SealShop, ContestPhoto, Ceremony, Credits, AlphPuzzle, TownMap, Phrase, NameRival, Crossing, BugContestResults, Athlon, Apricorns, ContestPainting, Bracket, Tournament, Jobs, PhotoAlbum, GlobalLink, Crafting, Training, GiftBox, TradeBoard, MissionBoard, DressingRoom, StageShow, PhotoBook, PhotoStudio, PhotoTour, TourReport, Delve, DelveBoard, Ride, LoopCatch, CafeCard, CafeOrders, FilmDesk, Notes }
 
 /// <summary>
 /// What a script needs of the game it runs in. The <see cref="ScriptRunner"/> decides what happens and in what
@@ -103,6 +103,9 @@ public interface IScriptHost
 
     /// <summary>The Survey Corps' rank in Hisui, 1 to 10, read from the Pokédex's research (plan 23 · Z19, <c>HISUI_RANK</c>: <see cref="Models.HisuiRank"/>).</summary>
     int HisuiRank => 1;
+
+    /// <summary>The day as a number, the days since 1 January 2000 (<c>TODAY</c>; plan 46 · CP27): <see cref="Models.ApricornBox.DayOf"/> of the game's date.</summary>
+    int Day => Models.ApricornBox.DayOf(GameClock.Today);
 
     /// <summary>
     /// Begins a frenzied Noble's fight with the Noble of <paramref name="species"/> standing in the place (plan 23 · Z19,

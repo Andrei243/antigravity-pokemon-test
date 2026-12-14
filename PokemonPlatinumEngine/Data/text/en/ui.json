@@ -1726,6 +1726,25 @@
     "learned": "{player} learned the tale of {tale}!",
     "writtenDown": "It was written into the Book of Tales."
   },
+  "notes": {
+      "heading": "Notes, unfinished",
+      "title": {
+        "doina": "Professor Lupescu's Notes",
+        "ilie": "Professor Sorescu's Notes"
+      },
+      "page": {
+        "doina1": "Bunica Floarea says the Sânziene walk only where the grass has not been cut since Easter. Three villages told me the same, in nearly the same words. A tale that crosses three villages unchanged is not decoration. It is an instruction.",
+        "doina2": "Everywhere on the plateau the Zmeu's tale is told with the sun in it, except in Chipeana, where they tell it with the moon. I asked why. Nobody knew. Ask again in winter, when people sit longer and talk more.",
+        "doina3": "Pokémon listen to tales. I am sure of it now. The Pupazel in the yard sat through the whole of Făt-Frumos and left just before the end, as if it knew the ending already. Mara says it was the rain. Mara is young.",
+        "doina4": "The Stillers worry me. They do not hate the tales. They want them to stop at the good part, and stay there. A tale that stops at the good part is the saddest thing I know.",
+        "doina5": "Ilie came down from the pass again to tell me I am wrong about the dawn. He is the only man I know who argues with the sun, and loses, and is gracious about it every single time. I have never told him so. I write it here because he reads my notes.",
+        "ilie1": "Sunspots this morning: eleven, in two groups. The western group is turning toward us. Costel counted twelve, but Costel counts the dust on the lens. Sky clear to the mountains, wind from the south.",
+        "ilie2": "The midsummer sun came up in the notch of the ridge, exactly where the old shepherds said it would. I measured it with the theodolite. The shepherds measured it with their grandfathers. We got the same answer.",
+        "ilie3": "The sun does not stand still, and that is its only mercy. It goes on every morning whether we are ready or not. A man in the capital thinks that is cruel. I think it is the kindest thing there is.",
+        "ilie4": "The old horse would not eat his embers tonight. He stood with his head toward the ridge until the stove went cold. I sat with him. Neither of us said a word. It was a good evening.",
+        "ilie5": "Doina's tales are truer than my telescope. The telescope tells me where the sun is. Her tales tell me why anybody cares. I will never tell her so. She would only write it down in one of her notebooks."
+      }
+  },
   "bookOfTales": {
     "title": "Book of Tales",
     "empty": "No tale is written in the Book yet.",

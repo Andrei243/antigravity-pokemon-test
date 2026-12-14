@@ -70,3 +70,51 @@ label NotYet
 label Empty
   text "The stone sun-disc lies warm in the sun. The trees round the clearing are still."
   end
+
+
+# A-4 (plan 46 · CP27, its second sitting): the rival's verse. Once a hundred days have passed since the Hall of Fame,
+# or both roamers are caught (carpathia_roamers.Settled), the rival is in the clearing at dusk, once, and sings the
+# verse of the old song nobody remembered the end of. The reeds' maidens turn on the meadow's edge to listen, the
+# sanctuary's bird lands on the ring and sings the end back (Maiastra is met here at dusk from then on: A-7), and the
+# rival asks the question the story leaves unfinished. If the dark one still roams, it answers from the trees (V5,
+# text alone until the user has heard the beast voices). The rival's taken voice (I-4b) is not built: the rival sings.
+script RivalVerse
+  if not flag CarpathiaHallOfFame end
+  if flag FLAG_CARPATHIA_RIVAL_VERSE_HEARD end
+  call carpathia_roamers.Settled
+  if not flag FLAG_CARPATHIA_LONG_AFTER end
+  if not time twilight end
+  scene "The rival's verse"
+  letterbox on
+  setflag FLAG_CARPATHIA_RIVAL_AT_SANCTUARY
+  show rival_sanctuary
+  camera look sun_disc 1.0
+  text "{rival} is sitting on the edge of the sun-disc, back to the path, watching the last light go out of the trees."
+  speaker "{rival}"
+  say "Oh. It's you. Good. I wanted someone here for this, and I couldn't think who else."
+  say "There's an old song my grandmother sang. Nobody in the village remembers how it ends. I've been coming here at dusk to try."
+  text "{rival} sings. It is not a very good voice, and that does not seem to matter. The verse goes up, and stops, and waits."
+  cry "Ielele"
+  seen "Ielele"
+  text "At the edge of the clearing, pale shapes have stopped among the trees. They turn toward the singing, all together."
+  cry "Maiastra"
+  seen "Maiastra"
+  text "Then a bird with feathers like a lamp comes down out of the dusk and settles on one of the standing stones."
+  text "It sings the end of the verse. Just the end. Then it is quiet, and the clearing is very dark."
+  speaker "{rival}"
+  say "...So that's how it goes."
+  say "Do you think they'd have been proud of us? The professors, I mean. Do you think they..."
+  text "The question stops there, unfinished. It doesn't need finishing."
+  if caught "Lunacolac" goto Quiet
+  cry "Lunacolac"
+  text "From somewhere deep in the trees, something answers, low and slow."
+  text "{speed 0.4}...yes...{pause 0.6}"
+  text "{rival} looks at the trees for a long time. Neither of you says anything."
+label Quiet
+  setflag FLAG_CARPATHIA_RIVAL_VERSE_HEARD
+  clearflag FLAG_CARPATHIA_RIVAL_AT_SANCTUARY
+  hide rival_sanctuary
+  letterbox off
+  camera release 0.6
+  endscene
+  end

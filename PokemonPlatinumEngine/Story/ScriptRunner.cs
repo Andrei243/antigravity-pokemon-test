@@ -408,6 +408,8 @@ public sealed partial class ScriptRunner
         Op.Folk => i.Name == "swap",
         // The film desk is the player's to work (plan 43 · LF10)
         Op.Film => true,
+        // A professor's notes are the player's to read
+        Op.Notes => true,
         // A Noble's fight is the player's to play (plan 23 · Z19)
         Op.Noble => true,
         // The battle for a neighbour's flag is the player's to fight; the rest is said or counted (plan 43 · LF8)
@@ -1668,6 +1670,11 @@ public sealed partial class ScriptRunner
                 host.Open(ScriptScreen.FilmDesk, Subject);
                 afterBusy = () => Result = host.Answer;
                 break;
+            // A professor's notes (plan 46 · CP27): waited for, RESULT 1 where the last page was turned to
+            case Op.Notes:
+                host.Open(ScriptScreen.Notes, Subject, i.Name);
+                afterBusy = () => Result = host.Answer;
+                break;
             // A Noble's fight begun (plan 23 · Z19): RESULT 1, or 0 where it can't be (no such Noble standing here)
             case Op.Noble:
                 Result = host.Noble(i.Name) ? 1 : 0;
@@ -2874,6 +2881,8 @@ public sealed partial class ScriptRunner
         "CROSSED_IN" => string.Equals(host.Region, host.BeganIn, StringComparison.OrdinalIgnoreCase) ? 0 : 1,
         // Where tonight's word of Buena's Password stands among her three, 0 to 2 (plan 20, Johto's leftovers)
         "PASSWORD" => BuenasPassword.RightPlace(GameClock.Today),
+        // The day as a number (plan 46 · CP27), the host's: a test sets it, the game reads its clock
+        "TODAY" => host.Day,
         _ => host.Story.Var(variable)
     };
 

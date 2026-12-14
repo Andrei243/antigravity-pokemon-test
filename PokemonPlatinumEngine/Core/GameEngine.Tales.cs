@@ -50,4 +50,21 @@ public partial class GameEngine
         flow.BookOfTalesScreen.Update(dt);
         if (!flow.BookOfTalesScreen.IsActive) flow.State = GameState.Overworld;
     }
+
+    /// <summary>A professor's notes over the field, a script's <c>notes</c> waiting on them (plan 46 · CP27, the chapters' A-1).</summary>
+    internal void OpenNotes(string who)
+    {
+        flow.NotesScreen.Open(who);
+        flow.ScriptAnswer = 0;
+        flow.State = GameState.Notes;
+    }
+
+    private void UpdateNotes(float dt)
+    {
+        flow.NotesScreen.Update(dt);
+        if (flow.NotesScreen.IsActive) return;
+        // What the script hears: whether the last page was turned to
+        flow.ScriptAnswer = flow.NotesScreen.ReachedTheLast ? 1 : 0;
+        flow.State = GameState.Overworld;
+    }
 }

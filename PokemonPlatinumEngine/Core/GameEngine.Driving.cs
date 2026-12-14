@@ -271,6 +271,10 @@ public partial class GameEngine
         /// <summary>The Book of Tales (plan 46 · CP11), and opening it as USE on the Book does.</summary>
         public BookOfTalesScreen BookOfTalesScreen => game.flow.BookOfTalesScreen;
         public void OpenBookOfTales() => game.OpenBookOfTales();
+
+        /// <summary>A professor's notes (plan 46 · CP27), and opening them as a script's <c>notes</c> does.</summary>
+        public NotesScreen Notes => game.flow.NotesScreen;
+        public void OpenNotes(string who) => game.OpenNotes(who);
         public PokedexScreen PokedexScreen => game.flow.PokedexScreen;
         public EvolutionScreen Evolution => game.flow.EvolutionScreen;
         public OptionsScreen Options => game.flow.OptionsScreen;
