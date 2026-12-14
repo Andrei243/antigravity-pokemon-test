@@ -71,6 +71,9 @@ public partial class GameEngine
     {
         if (flow.Open is not { } open) return;
         openFrameSeconds = dt;
+        // The grid's camera rig is moved on by the grid's renderer, which an open map never runs: its bars, lens and
+        // slow motion are moved on here instead, or a scene's letterbox never comes in (plan 46 · CP27, the sanctuary)
+        world.Camera.Advance(dt);
         bool theirs = flow.State == GameState.Overworld && !ScriptRunning && !flow.StartMenu.IsActive;
         if (theirs)
         {

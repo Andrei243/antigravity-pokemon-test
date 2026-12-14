@@ -30,7 +30,7 @@
         { "species": "Hribarde", "minLevel": 58, "maxLevel": 61, "weight": 15 },
         { "species": "Cerbanor", "minLevel": 59, "maxLevel": 62, "weight": 15, "time": "Day" },
         { "species": "Vulpoi", "minLevel": 59, "maxLevel": 62, "weight": 15, "time": "Night" },
-        { "species": "Bronzong-Carpathia", "minLevel": 60, "maxLevel": 63, "weight": 15 }
+        { "species": "Clopotitan", "minLevel": 60, "maxLevel": 63, "weight": 15 }
       ],
       "density": 3, "cap": 4, "openedBy": "CarpathiaHallOfFame"
     }

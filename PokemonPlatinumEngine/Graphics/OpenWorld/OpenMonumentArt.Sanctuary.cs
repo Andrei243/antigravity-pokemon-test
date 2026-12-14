@@ -60,7 +60,7 @@ internal static partial class OpenMonumentArt
             Box(x0, x1, bottom, y1, z0, z1, AndesiteFace(x1 - x0, y1 - bottom), AndesiteFace(z1 - z0, y1 - bottom), AndesiteTop(), White);
         }
 
-        /// <summary>A ring of short posts on the ellipse inside the box, a post every 2.2 m or so, and a low kerb of flat blocks round their foot.</summary>
+        /// <summary>A ring of short posts on the ellipse inside the box, a post every 2.2 m or so, and a low kerb of flat blocks round their foot (0.16 m: stepped over), open on the north where the path comes in.</summary>
         public void StoneCircle()
         {
             float rx = w / 2f - 0.4f, rz = d / 2f - 0.4f;
@@ -81,6 +81,8 @@ internal static partial class OpenMonumentArt
             for (int i = 0; i < kerbs; i++)
             {
                 float a = MathF.Tau * (i + 0.5f) / kerbs;
+                // none across the way in on the north (-z), where the forest path arrives
+                if (MathF.Abs(a - MathF.PI) < 0.32f) continue;
                 float x = MathF.Sin(a) * (rx + 0.45f), z = MathF.Cos(a) * (rz + 0.45f);
                 float half = MathF.Min(0.42f, perimeter / kerbs * 0.42f);
                 // laid along the ring: its long side along the way round
