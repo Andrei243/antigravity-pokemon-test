@@ -5452,3 +5452,16 @@ label Taught
 label All
   say "You know every word I have! I shall have to go and collect some more."
   end
+
+
+# ------------------------------------------------------------------ Carpathia's League (plan 46 · CP26)
+
+# The flags of a challenge, cleared in Voioasa's palace (the palace hall's arrival,
+# Voioasa_PalaceHall.txt, and the Hall of Fame's scene): the League put back for a second challenge
+script CarpathiaLeagueAfresh
+  clearflag FLAG_CARPATHIA_DEFEATED_NOPTEANU
+  clearflag FLAG_CARPATHIA_DEFEATED_VATAFU
+  clearflag FLAG_CARPATHIA_DEFEATED_FLORESCU
+  clearflag FLAG_CARPATHIA_DEFEATED_GLODEANU
+  clearflag FLAG_CARPATHIA_DEFEATED_RUXANDRA
+  return

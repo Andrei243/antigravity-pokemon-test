@@ -1,0 +1,72 @@
+{
+  "PalaceGuard": [
+    {
+      "en": [
+        "Palace Guard"
+      ],
+      "text": [
+        "Străjer al palatului"
+      ]
+    },
+    {
+      "en": [
+        "Halt there. This is the palace, and the palace is the Pokémon League. Nobody goes in without eight badges."
+      ],
+      "text": [
+        "Stai pe loc. Acesta e palatul, iar palatul e Liga Pokémon. Nimeni nu intră fără opt insigne."
+      ]
+    },
+    {
+      "en": [
+        "Come back when you have them all. I'll count every one, mind."
+      ],
+      "text": [
+        "Întoarce-te când le ai pe toate. Și le număr pe fiecare, să știi."
+      ]
+    }
+  ],
+  "PalaceGuardSpoken": [
+    {
+      "en": [
+        "Palace Guard"
+      ],
+      "text": [
+        "Străjer al palatului"
+      ]
+    },
+    {
+      "en": [
+        "The palace is the Pokémon League. Eight badges, or you stay on this side of the door. Those are the rules."
+      ],
+      "text": [
+        "Palatul e Liga Pokémon. Opt insigne, sau rămâi de partea asta a ușii. Astea-s regulile."
+      ]
+    },
+    {
+      "en": [
+        "In you go. The Elite Four don't like to be kept waiting, and the Champion likes it even less."
+      ],
+      "text": [
+        "Intră. Elita celor Patru nu-i place să aștepte, iar Campionului îi place și mai puțin."
+      ]
+    }
+  ],
+  "CountTheBadges": [
+    {
+      "en": [
+        "Badges, please. One, two, three... five, six, seven... and eight. Every one of them, and none of them painted on."
+      ],
+      "text": [
+        "Insignele, te rog. Una, două, trei... cinci, șase, șapte... și opt. Toate, și niciuna pictată."
+      ]
+    },
+    {
+      "en": [
+        "Then the palace is open to you. The Elite Four wait inside, one room after another, and the Champion beyond them."
+      ],
+      "text": [
+        "Atunci palatul îți e deschis. Elita celor Patru așteaptă înăuntru, sală după sală, iar Campionul după ei."
+      ]
+    }
+  ]
+}

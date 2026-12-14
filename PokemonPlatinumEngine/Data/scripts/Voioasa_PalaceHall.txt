@@ -1,0 +1,22 @@
+# The palace's hall, the Pokémon League's way in (plan 46 · CP26). The lines are our own, on the chapters' L-1 and L-2
+# (docs/plans/decisions/CP-story-chapters.md, "The League"). The Elite Four's rooms lead one into the next, each doorway
+# opened by its master's defeat (FLAG_CARPATHIA_DEFEATED_<WHO>, a `from` of the room's way ahead) and none leading back,
+# the last into the throne room and the Champion, and hers into the Hall of Fame. Coming into the hall puts the League
+# back as it was, so it can be fought again from the first room: nothing is kept between one challenge and the next.
+
+
+script OnEnter
+  call CarpathiaLeagueAfresh
+  end
+
+
+script Steward
+  speaker "Steward"
+  if flag CarpathiaHallOfFame goto Again
+  say "Welcome to the palace. The old kings held court in these rooms. Now the Elite Four do, and they are harder to please."
+  say "Four rooms, one after another: the night, the dance, the meadow and the mud. Then the throne room, and the Champion."
+  say "The doors close behind you. Rest here with the nurse before you go through. You won't pass this way again until it's over."
+  end
+label Again
+  say "Back again, Champion? The rooms are as they were. The Elite Four have had time to think about you."
+  end

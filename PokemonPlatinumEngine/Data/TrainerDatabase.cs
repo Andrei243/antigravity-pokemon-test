@@ -34,6 +34,10 @@ public sealed class TrainerRecord
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<string>? Tales { get; set; }
 
+    /// <summary>The winter masks the trainer holds (plan 46 · CP26: Carpathia's Champion and her stag), by <see cref="WinterMasks"/>' ids; none of the games' trainers has any.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? Masks { get; set; }
+
     /// <summary>A format of the later games (plan 14 · B6: <c>"triple"</c>); left out for Platinum's single or double, as every one of Platinum's is.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Format { get; set; }
@@ -344,6 +348,7 @@ public static class TrainerDatabase
         trainer.Items = record.Items.ToList();
         trainer.KeyStone = record.KeyStone;
         if (record.Tales is { Count: > 0 } tales) trainer.Tales = tales.ToList();
+        if (record.Masks is { Count: > 0 } masks) trainer.Masks = masks.ToList();
         trainer.ZRing = record.ZRing;
         trainer.DynamaxBand = record.DynamaxBand;
         trainer.MegaMaxBand = record.MegaMaxBand;

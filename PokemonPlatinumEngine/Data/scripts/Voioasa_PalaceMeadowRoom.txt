@@ -1,0 +1,23 @@
+# The third room of the palace's League (plan 46 · CP26): Rodica Florescu, keeper of the Sânziene's meadows, Fairy. She
+# tells the Sânziene's tale in battle. Beaten, FLAG_CARPATHIA_DEFEATED_FLORESCU opens the doorway behind her; the hall's
+# arrival clears it. The lines are our own, on the chapters' L-2.
+
+
+script Rodica
+  face florescu player
+  speaker "Rodica"
+  if flag FLAG_CARPATHIA_DEFEATED_FLORESCU goto Won
+  scene "Rodica of the Elite Four"
+  say "Hello. I'm Rodica. I keep the high meadows where the yellow bedstraw grows, the Sânziene's flowers."
+  say "On midsummer night the girls weave them into crowns and throw them over the roofs. Whatever heals, heals twice then. Shall we see?"
+  battle self as "carpathia_florescu"
+  say "Oh, that was lovely. Your team doesn't wilt, does it? Go through. Mind the mud on the other side."
+  if var VAR_CARPATHIA_RIDGE < 4 goto Beaten
+  say "Lupescu taught me that tale. She'd pick the bedstraw with me every June and never once let me finish a crown before her."
+label Beaten
+  setflag FLAG_CARPATHIA_DEFEATED_FLORESCU
+  endscene
+  end
+label Won
+  say "Dumitru's room is through there. Wipe your boots on the way out, not the way in."
+  end

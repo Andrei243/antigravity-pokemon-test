@@ -29,7 +29,9 @@ public partial class CarpathiaTests
     });
 
     // The keep's upper floors, come to by its stair from the hall below (plan 46 · CP25)
-    private static readonly string[] Upstairs = { "CetateaCorbului_Keep2F", "CetateaCorbului_Keep3F", "CetateaCorbului_KeepRoof" };
+    private static readonly string[] Upstairs = { "CetateaCorbului_Keep2F", "CetateaCorbului_Keep3F", "CetateaCorbului_KeepRoof",
+        // The palace's League (plan 46 · CP26): come to from its hall, room after room
+        "Voioasa_PalaceNightRoom", "Voioasa_PalaceCalusRoom", "Voioasa_PalaceMeadowRoom", "Voioasa_PalaceMudRoom", "Voioasa_PalaceThroneRoom", "Voioasa_PalaceHallOfFame" };
 
     private static readonly string[] Areas = { "vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor", "carpathia_route_4", "coltul_vantului", "carpathia_route_5", "iezerul_fulgerului", "carpathia_route_6", "ocna_adanca", "salina_ocnei", "carpathia_route_6_west", "brumari", "pestera_ghetarului", "carpathia_route_7", "sindrilesti", "codrul_batran", "carpathia_route_8", "zugrava", "carpathia_route_11", "voioasa", "cetatea_corbului" };
 

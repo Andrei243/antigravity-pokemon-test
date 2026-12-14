@@ -1,0 +1,46 @@
+# The throne room of the palace's League (plan 46 · CP26): Ruxandra Zorescu, the Champion, on the chapters' L-3. She is
+# playing the bucium when the player comes in; she says the dawn always comes, and that someone had to bring the player
+# this far without being the one to finish it. Her team is the chapters' section 2 (carpathia_ruxandra: level 66, her
+# ace Stimalaur at 68 wearing the stag's mask, CP13), and she tells the Draco's tale. Beaten,
+# FLAG_CARPATHIA_DEFEATED_RUXANDRA, and she takes the player through to the Hall of Fame (Voioasa_PalaceHallOfFame.txt).
+# The lines are our own.
+
+
+script OnEnter
+  if flag FLAG_CARPATHIA_DEFEATED_RUXANDRA end
+  scene "The bucium in the throne room"
+  text "A long, low note fills the throne room and rolls around its painted ceiling. Ruxandra lowers the wooden horn."
+  endscene
+  end
+
+
+script Ruxandra
+  face ruxandra_throne player
+  speaker "Ruxandra"
+  if flag FLAG_CARPATHIA_DEFEATED_RUXANDRA goto Won
+  if flag CarpathiaHallOfFame goto Again
+  scene "Ruxandra"
+  say "You came. I knew you would. I play the bucium every morning on the heights, you know. It calls the dawn."
+  say "Not that the dawn needs calling. The night has three brothers, and the last of them always comes. That's all I've ever trusted."
+  say "Someone had to bring you this far without being the one to finish it. I've done my part. Now let me see you finish it."
+  battle self as "carpathia_ruxandra"
+  say "There it is. The dawn, coming up over the ridge. I thought it might look like you."
+  say "Come, {player}. There's a room behind this one where Carpathia keeps its Champions. It's yours now."
+  setflag FLAG_CARPATHIA_DEFEATED_RUXANDRA
+  endscene
+  warp "Voioasa_PalaceHallOfFame" 6 10 up
+  end
+label Again
+  scene "RuxandraAgain"
+  say "Back from the heights, Champion? Good. A horn sounds better with someone to answer it."
+  say "Same tune as before, but I've learned a verse or two since. Let's hear yours."
+  battle self as "carpathia_ruxandra"
+  say "Still the dawn. Every time. Go on through, the Hall remembers you."
+  setflag FLAG_CARPATHIA_DEFEATED_RUXANDRA
+  endscene
+  warp "Voioasa_PalaceHallOfFame" 6 10 up
+  end
+label Won
+  say "The Hall of Fame is through there."
+  warp "Voioasa_PalaceHallOfFame" 6 10 up
+  end

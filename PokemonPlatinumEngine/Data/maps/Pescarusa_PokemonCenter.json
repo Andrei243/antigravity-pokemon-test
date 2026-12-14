@@ -252,6 +252,19 @@
       "dialog": [
         "The boat from up the great river puts in at the quay every tide. Fisherman Ion never misses one."
       ]
+    },
+    {
+      "id": "paldea_sailor",
+      "name": "Sailor",
+      "npcType": "sailor",
+      "x": 3,
+      "y": 8,
+      "facing": "Right",
+      "dialog": [
+        "Bound for Paldea? The ship sails west tonight, back over the sea to the sunny country of the academy. Climb aboard whenever you like, Champion."
+      ],
+      "isTransportAttendant": true,
+      "shownBy": "CarpathiaHallOfFame"
     }
   ],
   "wildEncounters": []

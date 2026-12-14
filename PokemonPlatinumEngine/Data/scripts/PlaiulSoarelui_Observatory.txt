@@ -61,7 +61,7 @@ label Ridge
   say "None of them lead away. I've looked. I looked twice."
   if not flag FLAG_CARPATHIA_SCARF_ON_DOOR goto Kept
   setvar VAR_CARPATHIA_RIDGE 7
-  objective carpathiaFree
+  objective carpathiaLeague
 label Kept
   endscene
   end

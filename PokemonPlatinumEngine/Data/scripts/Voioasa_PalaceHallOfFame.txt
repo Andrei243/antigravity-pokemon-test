@@ -1,0 +1,52 @@
+# Carpathia's Hall of Fame, behind the palace's throne room (plan 46 · CP26), on the chapters' L-4 and L-5. One scene,
+# played as the new Champion comes in behind Ruxandra, as the other regions' are: her words, the team recorded
+# (halloffame), Carpathia's story ended (CarpathiaHallOfFame, the region's flag, which opens Pescărușa's harbour back
+# across the sea), the League put back for a second challenge (CarpathiaLeagueAfresh), the scene of the team's entry, the
+# team healed, the credits; and as they end, the observatory on Plaiul Soarelui at dawn with two cups on the table (the
+# chapters' last picture, told over the room with its light held at dawn); then home, the player waking in their room in
+# Vatra Nucului, the game saved, and the parent's news of the sezatoare when they come down
+# (VatraNucului_PlayersHouse_1F.txt, FLAG_CARPATHIA_HOME_LINE_DUE). The lines are our own.
+
+
+script OnEnter
+  if not flag FLAG_CARPATHIA_DEFEATED_RUXANDRA end
+  scene "Carpathia's Hall of Fame"
+  face ruxandra_hof player
+  speaker "Ruxandra"
+  say "This is the Hall of Fame. The old kings kept their crowns in this room. We keep our Champions, and the Pokémon who stood with them."
+  say "You came all the way from the evening of the tales to here. Let's write your team down, so the tale is told properly."
+  endscene
+  wait 0.4
+  fade out 0.8
+  halloffame
+  setflag CarpathiaHallOfFame
+  objective carpathiaHome
+  call CarpathiaLeagueAfresh
+  halloffame show
+  heal
+  warp "PlaiulSoarelui_Observatory" 7 9 up
+  lighting 6
+  credits
+  fade in 1.2
+  text "Dawn on Plaiul Soarelui. The first light comes in at the observatory's window and falls across the table."
+  text "On the table, two cups. One of them has been drunk from. The other is still full, and still warm, as if someone has only just stepped out."
+  wait 1.0
+  fade out 1.2
+  setflag FLAG_CARPATHIA_HOME_LINE_DUE
+  warp "VatraNucului_PlayersHouse_2F" 4 6 down
+  save
+  if result == 0 goto NotSaved
+  fade in 0.8
+  sound "save"
+  text "{player} saved the game."
+  end
+label NotSaved
+  fade in 0.8
+  text "The game could not be saved."
+  end
+
+
+script RuxandraWaits
+  speaker "Ruxandra"
+  say "Carpathia's lucky to have you, {player}. Go home for a while. The heights will still be there."
+  end
