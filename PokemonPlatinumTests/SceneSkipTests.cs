@@ -1140,6 +1140,9 @@ public class SceneSkipTests
         // CarpathiaTests.TheMythicalsMeetingsPlayedAndSkippedLeaveTheSame
         "voioasa.The brother of midnight", "poiana_ielelor.The night dance", "codrul_batran.The forest mother",
         "plaiul_soarelui.The horse that eats embers", "piatra_steagului.The wonder bird",
+        // (CP27, its third sitting) the measurer in Doina's lab garden at midday, played both ways by
+        // CarpathiaTests.TheMythicalsMeetingsPlayedAndSkippedLeaveTheSame with the mythicals
+        "ochisoara.The measurer in the garden",
         // Plan 34 · PD4: the Path of Legends' scenes of the open map, played both ways by
         // PaldeaLegendsTests.ThePathsScenesPlayedAndSkippedLeaveTheSame
         "poco_path.Arven at the lighthouse", "stony_cliff.The Stony Cliff Titan", "stony_cliff.The Titan's Herba Mystica",

@@ -98,3 +98,42 @@ script RemnantStall
   text "A woman is hanging the market's clocks back on their hooks, wiping each one clean before it goes up."
   text "A pocket watch with no hands swings on a chain at her waist. She works on without a word."
   end
+
+
+# After the Hall of Fame (plan 46 · CP27, its third sitting; the chapters' section 9, "The Fates"): Ursifira, the
+# measurer, the second of the three Fates, met alone in the garden beside Doina's lab at midday. Silent, as the Fates
+# are: she measures. Battled at 67 and catchable; beaten or run from, she comes again another day.
+script Measurer
+  if not flag CarpathiaHallOfFame end
+  if flag FLAG_CARPATHIA_URSIFIRA_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_URSIFIRA_GONE end
+  if not time day end
+  scene "The measurer in the garden"
+  letterbox on
+  camera look lab_garden 1.2
+  text "The professor's herb garden is hot and still at midday. The bees have gone quiet, and the bean poles cast no shadow."
+  effect ripple 0 0 1.2
+  cry "Ursifira"
+  setflag FLAG_CARPATHIA_URSIFIRA_DOWN
+  show ursifira_garden
+  effect burst 0 0
+  text "Between the rows stands someone tall in a robe of green and gold, a long golden thread held out between her hands. She is measuring it, knot by knot."
+  text "She stops at a knot that shines brighter than the others, and looks up at you."
+  letterbox off
+  wildbattle "Ursifira" 67 canlose
+  setflag FLAG_DAILY_CARPATHIA_URSIFIRA_GONE
+  clearflag FLAG_CARPATHIA_URSIFIRA_DOWN
+  hide ursifira_garden
+  camera release 0.6
+  if result == 3 goto UrsifiraCaught
+  if result == 1 setflag FLAG_CARPATHIA_URSIFIRA_MET
+  text "The garden is only a garden again, and the bees start up. She will come to measure on another day."
+  endscene
+  end
+label UrsifiraCaught
+  setflag FLAG_CARPATHIA_URSIFIRA_MET
+  setflag FLAG_CARPATHIA_URSIFIRA_CAUGHT
+  text "The bees come back to the bean flowers. A length of golden thread is caught on one of the poles, and then it isn't."
+  endscene
+  end

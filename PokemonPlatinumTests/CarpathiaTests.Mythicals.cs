@@ -12,7 +12,7 @@ namespace PokemonPlatinumTests;
 /// caught or beaten, Zorilă at dawn on the crest once both are), the Ielele dance on their meadow at night after the
 /// rival's verse, Muma Pădurii comes to the carved gate after dark with the wall whole and the Grass Badge, the old horse
 /// comes back to its stall at noon once Ilie's notes are read, and Măiastra sings on the sanctuary's stones at dusk after
-/// the verse.
+/// the verse. The three Fates (its third sitting) are met alone in the same way, each at its own place and hour.
 /// </summary>
 public partial class CarpathiaTests
 {
@@ -28,6 +28,12 @@ public partial class CarpathiaTests
         new("codrul_batran", "ForestMother", "Mumapadura", 67, TimeOfDay.Night, new[] { "FLAG_CARPATHIA_WALL_WHOLE", "badge:grass" }, false),
         new("plaiul_soarelui", "EmptyStall", "Nazdravan", 68, TimeOfDay.Day, new[] { "FLAG_CARPATHIA_READ_ILIES_NOTES" }, false),
         new("piatra_steagului", "RivalVerse", "Maiastra", 68, TimeOfDay.Twilight, new[] { "FLAG_CARPATHIA_RIVAL_VERSE_HEARD" }, false),
+        // The three Fates (CP27, its third sitting), each met alone and needing nothing but the Hall of Fame: the spinner at
+        // the sezatoare in Floarea's house at night, the measurer in Doina's garden at midday, the cutter on the storm's
+        // crest at dusk, where the binding was
+        new("VatraNucului_FloareasHouse", "OnEnter", "Ursivia", 66, TimeOfDay.Night, Array.Empty<string>(), true),
+        new("ochisoara", "Measurer", "Ursifira", 67, TimeOfDay.Day, Array.Empty<string>(), false),
+        new("CreastaFurtunii", "OnEnter", "Ursimora", 68, TimeOfDay.Twilight, Array.Empty<string>(), true),
     };
 
     public static TheoryData<int> MythicalIndices()
@@ -87,7 +93,7 @@ public partial class CarpathiaTests
         Assert.False(Battled(early, m), $"{m.Species} came at {hour}");
 
         // Without what it needs, nothing (the keep's roof needs its stronghold's end only to reach the meeting at all)
-        if (m.File != "CetateaCorbului_KeepRoof")
+        if (m.File != "CetateaCorbului_KeepRoof" && m.Needs.Length > 0)
         {
             var unready = MeetingHost(m, m.Hour, BattleOutcome.Won, needsMet: false);
             Meet(unready, m);
@@ -174,5 +180,16 @@ public partial class CarpathiaTests
                 }
                 Assert.True(ends[0] == ends[1], $"{m.Species} ({outcome}) skipped leaves otherwise than played:\n{ends[0]}\n{ends[1]}");
             }
+    }
+
+    [Fact]
+    public void TheCutterIsNeverMetBesideTheLantern()
+    {
+        // The chapters' section 9: Ursimora stands where the binding was, never by the lantern left burning at the edge
+        var crest = GameDataFiles.Load<MapFile>(Path.Combine("maps", "CreastaFurtunii.json")).ToMap();
+        var lantern = crest.Props.Single(p => p.Type == PokemonPlatinumEngine.Overworld.PropType.LampPost);
+        var cutter = crest.Everyone.Single(n => n.Name == "Ursimora");
+        Assert.True(Math.Abs(cutter.GridX - lantern.X) + Math.Abs(cutter.GridY - lantern.Y) >= 5, "Ursimora stands beside the lantern");
+        Assert.True(Math.Abs(cutter.GridX - 7) <= 1, "Ursimora stands off the middle of the crest, where the binding was");
     }
 }
