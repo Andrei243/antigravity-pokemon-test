@@ -1136,6 +1136,10 @@ public class SceneSkipTests
         "piatra_steagului.The Draco's tale", "piatra_steagului.The banner at dawn",
         // (CP27, its second sitting) the rival's verse at dusk, played both ways by CarpathiaTests.TheRivalsVersePlayedAndSkippedLeavesTheSame
         "piatra_steagului.The rival's verse",
+        // (CP19, its second sitting) the rival's voice taken at the reed meadow and the Champion landed on Pescărușa's quay, both
+        // open places' scripts, played both ways by CarpathiaTests.TheVoiceTakenPlayedAndSkippedLeavesTheSame and
+        // TheChampionOnTheQuayPlayedAndSkippedLeavesTheSame
+        "poiana_ielelor.The voice taken", "pescarusa.The Champion on the quay",
         // (CP27, its second sitting) the mythicals of the open map, each at its hour, played both ways by
         // CarpathiaTests.TheMythicalsMeetingsPlayedAndSkippedLeaveTheSame
         "voioasa.The brother of midnight", "poiana_ielelor.The night dance", "codrul_batran.The forest mother",

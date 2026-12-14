@@ -208,6 +208,42 @@ public class PlaythroughTests
     }
 
     [Fact]
+    public void ACarpathiaGameWinsItsThirdBadgeAtThePortAndPlaysTheFalseDawn()
+    {
+        // Plan 46 · CP19, its second sitting: the chapters' I-6 reached in the whole game, not a script played by itself. A
+        // game with the country open and two badges held (the Flying and the Psychic, which Pescărușa's own test of three
+        // gyms wins in play) put down on the port's square; the bot wins Nicoleta's Water Badge in her gym's room, walks
+        // into the old casino, and plays Sabina's false dawn and its tag battle beside the rival to its end
+        Headless.Play(engine =>
+        {
+            var game = engine.Drive;
+            foreach (var (species, level) in new[] { ("Codrulynx", 60), ("Codrulynx", 60), ("Codrulynx", 60) })
+                game.Party.Add(new Pokemon(PokemonDatabase.Get(species)!, level));
+            game.Flow.EncounterAids.RepelSteps = 1_000_000;
+            game.Story.SetVar("VAR_CARPATHIA_STORY", 9);
+            foreach (string badge in new[] { "Flying", "Psychic" }) game.Story.GiveBadge(RegionDatabase.Carpathia, badge);
+            game.PlaceOpen(engine.OpenMapNamed("Carpathia")!, "pescarusa_square");
+            var bot = new Autoplayer(engine, seed: 1) { Itinerary = new Itinerary(Itineraries.CarpathiaFalseDawn) };
+            // (the casino's leg is done at its door; the scene behind it is played on by the bot to its end)
+            const float dt = 1f / 60f;
+            for (double t = 0; t < 1800 && !bot.Stopped; t += dt)
+            {
+                bot.Frame(dt);
+                if (game.Story.Has("FLAG_CARPATHIA_FALSE_DAWN_DONE") && game.ScriptNow == null && game.State == GameState.Overworld) break;
+            }
+            bot.Release();
+            output.WriteLine(bot.Report.ToMarkdown());
+            var report = bot.Report;
+            Assert.True(report.Clean, report.ToMarkdown());
+            Assert.Empty(report.LegsGivenUp);
+            Assert.True(bot.Itinerary!.Finished, report.ToMarkdown());
+            Assert.Equal(3, game.Story.BadgeCount(RegionDatabase.Carpathia));
+            Assert.True(game.Story.Has("FLAG_CARPATHIA_FALSE_DAWN_DONE"));
+            Assert.False(game.Story.Has("FLAG_CARPATHIA_SABINA_AT_CASINO"));
+        }, Seed, RegionDatabase.Carpathia);
+    }
+
+    [Fact]
     public void APaldeaGamePlaysFromTheBedroomInCaboPocoToTheThirdBadge()
     {
         // Plan 34 · PD3's second session: on from the academy's door through the first three gyms in the academy's order,

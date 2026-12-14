@@ -8,7 +8,10 @@
   ],
   "triggers": [
     // After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7): the Ielele's night dance in the ring of reeds
-    { "name": "the_ring_at_night", "cylinder": { "at": [1400, 418], "radius": 6, "bottom": -2, "top": 8 }, "script": "NightDance" }
+    { "name": "the_ring_at_night", "cylinder": { "at": [1400, 418], "radius": 6, "bottom": -2, "top": 8 }, "script": "NightDance" },
+    // (plan 46 · CP19, its second sitting) the chapters' I-4b: at the meadow's edge up from the boat, at night, two badges
+    // and the rival's battle on the pony road behind the player, the rival singing over the Ielele
+    { "name": "the_meadows_edge", "cylinder": { "at": [1400, 437], "radius": 8, "bottom": -2, "top": 8 }, "script": "VoiceTaken" }
   ],
   "zones": [
     {
@@ -33,6 +36,11 @@
     {
       "name": "ielele_meadow_down", "at": [1400, 1.2, 416], "yaw": 180, "species": "Ielele", "displayName": "Ielele",
       "lines": ["..."], "shownBy": "FLAG_CARPATHIA_IELELE_DOWN"
+    },
+    // (plan 46 · CP19, its second sitting) I-4b: the rival on the trampled reeds for the length of the scene
+    {
+      "name": "rival_meadow", "at": [1398, 1.2, 428], "yaw": 0, "look": "Rival:ilinca:radu", "displayName": "{rival}",
+      "lines": ["..."], "shownBy": "FLAG_CARPATHIA_RIVAL_AT_MEADOW"
     }
   ],
   "groves": [

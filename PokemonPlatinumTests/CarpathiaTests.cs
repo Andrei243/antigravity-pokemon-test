@@ -79,7 +79,7 @@ public partial class CarpathiaTests
         var sailor = port.Everyone.Single(n => n.IsTransportAttendant);
         Assert.Equal("PaldeaHallOfFame", sailor.ShownBy);
         Assert.True(port.IsWalkable(sailor.GridX, sailor.GridY) || port.GetNpcAt(sailor.GridX, sailor.GridY) == sailor);
-        // A Champion's landing and a return are inside the player's house's door, on open floor, until Pescarusa's quay stands
+        // A Champion's landing and a return are in Pescarusa's Pokémon Center on the coast, on open floor (CP19's second sitting)
         foreach (var spot in new[] { Region.ArrivalSpot!, Region.HarbourSpot! })
             Assert.True(Rooms.Value(spot.Map).IsWalkable(spot.X, spot.Y));
     }
@@ -122,7 +122,7 @@ public partial class CarpathiaTests
     }
 
     [Fact]
-    public void ANewGameInCarpathiaBeginsInThePlayersRoomAndAChampionArrivesInsideTheDoor()
+    public void ANewGameInCarpathiaBeginsInThePlayersRoomAndAChampionArrivesAtThePort()
     {
         var start = Region.Start!;
         Assert.Equal("VatraNucului_PlayersHouse_2F", start.Map);
@@ -131,9 +131,12 @@ public partial class CarpathiaTests
         Assert.True(bedroom.IsWalkable(start.X, start.Y));
         var downstairs = Rooms.Value("VatraNucului_PlayersHouse_1F");
         Assert.Contains(downstairs.NPCs, n => n.Name == "Mom" && n.IsHealingNurse);
+        // A Champion lands in Pescarusa's Pokémon Center, inside its door onto the open map, and is sent out onto the quay
+        // (CP19's second sitting): the same tile as a return's
         var arrival = Region.ArrivalSpot!;
-        Assert.Equal("VatraNucului_PlayersHouse_1F", arrival.Map);
-        Assert.Equal("Carpathia", downstairs.GetWarpAt(arrival.X, arrival.Y + 1)?.TargetMap);
+        Assert.Equal("Pescarusa_PokemonCenter", arrival.Map);
+        Assert.Equal(Region.HarbourSpot, arrival);
+        Assert.Equal("Carpathia", Rooms.Value(arrival.Map).GetWarpAt(arrival.X, arrival.Y + 1)?.TargetMap);
         // A white-out goes home: the village has no Pokémon Center, as Cabo Poco has none
         Assert.Equal(new[] { "VatraNucului_PlayersHouse_1F", "Ochisoara_PokemonCenter", "Pescarusa_PokemonCenter", "Chipeana_PokemonCenter", "ColtulVantului_PokemonCenter", "OcnaAdanca_PokemonCenter", "Brumari_PokemonCenter", "Sindrilesti_PokemonCenter", "Voioasa_PokemonCenter", "CetateaCorbului_PokemonCenter" }, Region.File!.Spawns.Select(s => s.Room));
         Assert.Contains(Rooms.Value("Ochisoara_PokemonCenter").NPCs, n => n.IsHealingNurse);

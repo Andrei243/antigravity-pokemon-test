@@ -77,7 +77,7 @@ label Empty
 # verse of the old song nobody remembered the end of. The reeds' maidens turn on the meadow's edge to listen, the
 # sanctuary's bird lands on the ring and sings the end back (Maiastra is met here at dusk from then on: A-7), and the
 # rival asks the question the story leaves unfinished. If the dark one still roams, it answers from the trees (V5,
-# text alone until the user has heard the beast voices). The rival's taken voice (I-4b) is not built: the rival sings.
+# text alone until the user has heard the beast voices). A rival whose voice the Ielele took (I-4b) is given it back here (Listens).
 script RivalVerse
   if not flag CarpathiaHallOfFame end
   if flag FLAG_CARPATHIA_RIVAL_VERSE_HEARD goto Wonder
@@ -93,10 +93,12 @@ script RivalVerse
   speaker "{rival}"
   say "Oh. It's you. Good. I wanted someone here for this, and I couldn't think who else."
   say "There's an old song my grandmother sang. Nobody in the village remembers how it ends. I've been coming here at dusk to try."
+  if flag FLAG_CARPATHIA_RIVAL_VOICE_TAKEN goto Listens
   text "{rival} sings. It is not a very good voice, and that does not seem to matter. The verse goes up, and stops, and waits."
   cry "Ielele"
   seen "Ielele"
   text "At the edge of the clearing, pale shapes have stopped among the trees. They turn toward the singing, all together."
+label Bird
   cry "Maiastra"
   seen "Maiastra"
   text "Then a bird with feathers like a lamp comes down out of the dusk and settles on one of the standing stones."
@@ -152,3 +154,13 @@ label MaiastraCaught
   text "The clearing is quiet. The stones keep the gold a little longer than the sky does."
   endscene
   end
+# (plan 46 · CP19, its second sitting) the voice given back: a rival whose singing voice the Ielele took (I-4b) only
+# listens a long while, the Ielele turn once over the grass, and the verse comes
+label Listens
+  text "{rival} does not sing. For a long time {rival} only listens: to the wind in the stones, to the trees, to nothing much."
+  cry "Ielele"
+  seen "Ielele"
+  text "Then three pale shapes turn once above the clearing's grass, hand in hand, and are gone."
+  text "The verse comes out of {rival} as if it had only been waiting. It is not a very good voice, and that does not seem to matter."
+  clearflag FLAG_CARPATHIA_RIVAL_VOICE_TAKEN
+  goto Bird
