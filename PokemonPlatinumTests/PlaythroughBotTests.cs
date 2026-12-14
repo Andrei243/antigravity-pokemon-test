@@ -375,6 +375,32 @@ public class PlaythroughBotTests
         });
     }
 
+    [Fact]
+    public void TheBotBacksOutOfTwoScreensWhoseAAndBLeadIntoOneAnother()
+    {
+        // A on a Pokédex entry opens the gallery and B in the gallery goes back to the entry. The bot's patience began
+        // again with each screen, so it pressed A on the entry at once, B in the gallery after its patience, and so for
+        // ever: the field fuzzer's seed 29 left it so for a whole minute of settling (the bug hunt's thirteenth pass)
+        PokemonPlatinumTests.Headless.Play(engine =>
+        {
+            PokemonPlatinumTests.Headless.PastTheOpening(engine);
+            var game = engine.Drive;
+            game.Pokedex.RegisterSeen(396);   // Starly
+            game.ChooseFromStartMenu(PokemonPlatinumEngine.UI.StartMenuChoice.Pokedex);
+            Assert.Equal(GameState.PokedexMenu, game.State);
+            var dex = game.PokedexScreen;
+            dex.SelectedIndex = dex.Rows.ToList().FindIndex(r => r.Number == 10);   // Starly, No. 10 in Sinnoh
+            dex.Confirm();
+            Assert.Equal(PokemonPlatinumEngine.UI.PokedexFocus.Entry, dex.Focus);
+
+            var bot = new Autoplayer(engine);
+            bool settled = bot.Settle(60);
+            bot.Release();
+            Assert.True(settled, $"still {game.State} after a minute of settling");
+            Assert.Equal(GameState.Overworld, game.State);
+        });
+    }
+
     private static (int X, int Y) OpenTileNearTheMiddle(Map map)
     {
         int cx = map.Width / 2, cy = map.Height / 2;

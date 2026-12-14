@@ -148,8 +148,12 @@ internal sealed partial class Autoplayer
         var state = game.State;
         if (state != lastState)
         {
+            // A screen being backed out of that gives way to another screen goes on being backed out of: begun again at
+            // its A, the second could lead straight back into the first (a Pokédex entry's A opens the gallery, whose B
+            // comes back to the entry), and the two were gone round for ever (the bug hunt's thirteenth pass)
+            bool backingOut = IsScreen(lastState) && BackingOut(stateSeconds);
             lastState = state;
-            stateSeconds = 0f;
+            stateSeconds = backingOut && IsScreen(state) ? ScreenPatience : 0f;
         }
         stateSeconds += dt;
         if (!game.Choice.IsOpen) question = null;
@@ -185,9 +189,17 @@ internal sealed partial class Autoplayer
                 // A screen: confirmed, and after a while backed out of: B for twelve seconds in every sixteen, since a
                 // press of A and one of B taken in turns can open and shut a page's own mode for ever (the summary's
                 // marks, found by the field fuzzer, plan 16 · T13)
-                return stateSeconds > ScreenPatience && (stateSeconds - ScreenPatience) % 16f < 12f ? Pulse(GameAction.Cancel) : Pulse(GameAction.Confirm);
+                return BackingOut(stateSeconds) ? Pulse(GameAction.Cancel) : Pulse(GameAction.Confirm);
         }
     }
+
+    // Whether a screen confirmed this long is in its time of being backed out of: B for twelve seconds in every sixteen
+    // once the bot's patience with it is up
+    private static bool BackingOut(float seconds) => seconds > ScreenPatience && (seconds - ScreenPatience) % 16f < 12f;
+
+    // A state Decide handles as a screen (its default): not the field, a battle, a fade, a line, a timed scene or the briefcase
+    private static bool IsScreen(GameState state) => state is not (GameState.Overworld or GameState.Battle or GameState.Transition
+        or GameState.Dialogue or GameState.Credits or GameState.HallOfFameCeremony or GameState.StarterSelect);
 
     // An action pressed every sixth frame: a press needs the frames between with nothing down
     private ActionFrame Pulse(GameAction action) => frame % 6 == 0 ? ActionFrame.Press(action) : ActionFrame.None;

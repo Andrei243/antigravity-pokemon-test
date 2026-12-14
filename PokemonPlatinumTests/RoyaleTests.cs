@@ -156,6 +156,24 @@ public class RoyaleTests
         Assert.False(Royale.Score(two.Log, two.Turn, RoyaleCard.OneType));
     }
 
+    [Theory]
+    [InlineData(120, 3, true)]
+    [InlineData(121, 4, false)]
+    public void TheThreeTurnCardIsMetByAWinInTheThirdTurnAndNotTheFourth(int foeHp, int turnWon, bool met)
+    {
+        // Dragon Rage takes 40 every turn from a Magikarp that only Splashes: 120 HP fall in the third turn, 121 in the
+        // fourth. BattleCore.Turn counts the turns finished, so a win in the fourth reads 3, and "3 <= 3" met the card
+        // a turn late (the bug hunt's thirteenth pass)
+        var foe = Of(Gender.Male, "Magikarp", 100, "Splash");
+        foe.CurrentHP = foeHp;
+        var core = Wild(Of(Gender.Male, "Dratini", 30, "Dragon Rage"), foe, Calm());
+        int turns = 0;
+        while (core.Result == BattleResult.None && turns < 10) { Turn(core); turns++; }
+        Assert.Equal(BattleResult.PlayerVictory, core.Result);
+        Assert.Equal(turnWon, turns);
+        Assert.Equal(met, Royale.Score(core.Log, core.Turn, RoyaleCard.WithinThreeTurns));
+    }
+
     [Fact]
     public void TheNightAndItsBeatenGoRoundTheSave()
     {
