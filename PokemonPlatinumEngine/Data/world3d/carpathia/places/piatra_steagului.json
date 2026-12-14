@@ -101,6 +101,11 @@
     {
       "name": "rival_sanctuary", "at": [-975, 64, -73], "yaw": 0, "look": "Rival:ilinca:radu", "displayName": "{rival}",
       "script": "RivalVerse", "shownBy": "FLAG_CARPATHIA_RIVAL_AT_SANCTUARY"
+    },
+    // After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7): Măiastra on the carved stones for the length of her meeting
+    {
+      "name": "maiastra_stones", "at": [-975, 64, -78], "yaw": 180, "species": "Maiastra", "displayName": "Măiastra",
+      "lines": ["..."], "shownBy": "FLAG_CARPATHIA_MAIASTRA_DOWN"
     }
   ],
   "groves": [

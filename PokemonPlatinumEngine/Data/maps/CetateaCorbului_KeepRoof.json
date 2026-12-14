@@ -120,6 +120,16 @@
       "y": 9,
       "facing": "Up",
       "shownBy": "FLAG_CARPATHIA_RUXANDRA_ON_ROOF"
+    },
+    {
+      "id": "murgila_dusk",
+      "name": "Murgilă",
+      "npcType": "Pokemon",
+      "x": 6,
+      "y": 5,
+      "facing": "Down",
+      "shownBy": "FLAG_CARPATHIA_MURGILA_DOWN",
+      "species": "Murgila"
     }
   ],
   "wildEncounters": []

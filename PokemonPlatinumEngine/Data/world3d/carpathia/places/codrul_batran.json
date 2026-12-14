@@ -9,6 +9,10 @@
     { "name": "carved_gate", "at": [-515, 50, -604], "yaw": 180 },
     { "name": "old_forest_pond", "at": [-454, 50, -545], "yaw": 270 }
   ],
+  "triggers": [
+    // After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7): the forest mother at the carved gate after dark
+    { "name": "the_gate_at_night", "cylinder": { "at": [-515, -600], "radius": 6, "bottom": 44, "top": 58 }, "script": "ForestMother" }
+  ],
   "zones": [
     {
       "name": "old_forest_floor",
@@ -44,6 +48,11 @@
     {
       "name": "mushroom_picker_old_forest", "at": [-450, 50, -585], "yaw": 270, "look": "old_woman", "displayName": "Mushroom Picker",
       "lines": ["I pick here every autumn, and every autumn I leave the biggest mushroom for the forest's mother. You don't take the last of anything in Codrul Bătrân."]
+    },
+    // After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7): the forest mother in the gateway for the length of her meeting
+    {
+      "name": "mumapadura_gate", "at": [-515, 50, -606], "yaw": 0, "species": "Mumapadura", "displayName": "Mumapădure",
+      "lines": ["..."], "shownBy": "FLAG_CARPATHIA_MUMAPADURA_DOWN"
     }
   ],
   "trees": [

@@ -165,7 +165,10 @@ public partial class CarpathiaTests
         var again = CoastHost(story, null);
         again.TimeOfDay = TimeOfDay.Twilight;
         Play(again, "piatra_steagului", "RivalVerse");
-        Assert.Empty(again.Transcript);
+        // The verse is sung once: the dusks after it are Măiastra's (CarpathiaTests.Mythicals), and the rival is not there
+        Assert.DoesNotContain(again.Log, l => l.Contains("rival_sanctuary"));
+        Assert.False(again.Story.Has("FLAG_CARPATHIA_RIVAL_AT_SANCTUARY"));
+        Assert.Contains(again.Log, l => l.StartsWith("wildbattle Maiastra"));
     }
 
     [Fact]

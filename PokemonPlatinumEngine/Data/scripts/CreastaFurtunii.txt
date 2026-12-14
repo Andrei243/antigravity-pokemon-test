@@ -16,7 +16,7 @@
 
 script OnEnter
   if var VAR_CARPATHIA_RIDGE == 3 goto Crest
-  end
+  goto Dawn
 
 # III-3 to III-6: the crest, the lost fight, the professors' arrival and the binding
 label Crest
@@ -96,6 +96,47 @@ label Crest
   objective carpathiaRidgeCatch
   endscene
   call SecondFight
+  end
+# After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7 and section 9): Zorilă, the youngest
+# brother, at dawn on the crest once both his brothers are caught or beaten, with Ruxandra in the tunnel's mouth. Battled
+# at 68 and catchable; beaten or run from, he comes again at another dawn.
+label Dawn
+  if not flag CarpathiaHallOfFame end
+  if flag FLAG_CARPATHIA_ZORILA_CAUGHT end
+  if not flag FLAG_CARPATHIA_MURGILA_MET end
+  if not flag FLAG_CARPATHIA_MIEZILA_MET end
+  if not time morning end
+  scene "The youngest brother"
+  letterbox on
+  setflag FLAG_CARPATHIA_RUXANDRA_AT_DAWN
+  show ruxandra_dawn
+  camera pan 7 6 1.0
+  text "The crest is still. The east goes grey, then pale, and Ruxandra is standing in the tunnel's mouth with her horn under her arm, not playing it."
+  effect ripple 0 0 1.2
+  cry "Zorila"
+  setflag FLAG_CARPATHIA_ZORILA_DOWN
+  show zorila_dawn
+  effect burst 7 6
+  text "Something light and quick comes up the far side of the crest with the first light on its back, a morning star hung in its branches. It looks at Ruxandra, a long moment, and then at you."
+  letterbox off
+  wildbattle "Zorila" 68 canlose
+  clearflag FLAG_CARPATHIA_ZORILA_DOWN
+  hide zorila_dawn
+  camera release 0.6
+  if result == 3 goto ZorilaCaught
+  if result == 1 setflag FLAG_CARPATHIA_ZORILA_MET
+  text "It turns into the sunrise and is gone in it. Ruxandra lets out her breath. It will come up again at another dawn."
+  clearflag FLAG_CARPATHIA_RUXANDRA_AT_DAWN
+  hide ruxandra_dawn
+  endscene
+  end
+label ZorilaCaught
+  setflag FLAG_CARPATHIA_ZORILA_MET
+  setflag FLAG_CARPATHIA_ZORILA_CAUGHT
+  text "The sun is up. Ruxandra puts the horn to her lips and plays one long note, the dawn song's first, and goes back down the tunnel without a word."
+  clearflag FLAG_CARPATHIA_RUXANDRA_AT_DAWN
+  hide ruxandra_dawn
+  endscene
   end
 
 

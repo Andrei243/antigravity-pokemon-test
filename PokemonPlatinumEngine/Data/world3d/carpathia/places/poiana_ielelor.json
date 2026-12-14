@@ -6,6 +6,10 @@
     { "name": "ielele_meadow", "at": [1400, 1.2, 418], "yaw": 0 },
     { "name": "ielele_shore", "at": [1400, 1.2, 444], "yaw": 0 }
   ],
+  "triggers": [
+    // After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7): the Ielele's night dance in the ring of reeds
+    { "name": "the_ring_at_night", "cylinder": { "at": [1400, 418], "radius": 6, "bottom": -2, "top": 8 }, "script": "NightDance" }
+  ],
   "zones": [
     {
       "name": "poiana_ielelor_reeds",
@@ -24,6 +28,11 @@
     {
       "name": "stufaru_meadow", "at": [1404, 1.2, 422], "yaw": 180, "look": "stufaru", "displayName": "Pavel",
       "script": "IeleleTale", "shownBy": "FLAG_CARPATHIA_STUFARU_AT_MEADOW"
+    },
+    // After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7): the Ielele in their ring for the length of their meeting
+    {
+      "name": "ielele_meadow_down", "at": [1400, 1.2, 416], "yaw": 180, "species": "Ielele", "displayName": "Ielele",
+      "lines": ["..."], "shownBy": "FLAG_CARPATHIA_IELELE_DOWN"
     }
   ],
   "groves": [

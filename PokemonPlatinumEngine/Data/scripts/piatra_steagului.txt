@@ -80,7 +80,7 @@ label Empty
 # text alone until the user has heard the beast voices). The rival's taken voice (I-4b) is not built: the rival sings.
 script RivalVerse
   if not flag CarpathiaHallOfFame end
-  if flag FLAG_CARPATHIA_RIVAL_VERSE_HEARD end
+  if flag FLAG_CARPATHIA_RIVAL_VERSE_HEARD goto Wonder
   call carpathia_roamers.Settled
   if not flag FLAG_CARPATHIA_LONG_AFTER end
   if not time twilight end
@@ -116,5 +116,36 @@ label Quiet
   hide rival_sanctuary
   letterbox off
   camera release 0.6
+  endscene
+  end
+# After the verse (the chapters' A-7 and section 9): Măiastra, the wonder bird, on the ring of stones at dusk. Battled at
+# 68 and catchable; beaten or run from, she sings there again at another dusk
+label Wonder
+  if flag FLAG_CARPATHIA_MAIASTRA_CAUGHT end
+  if not time twilight end
+  scene "The wonder bird"
+  letterbox on
+  camera look carved_stones 1.2
+  text "The last light lies gold on the ring of stones. One of them has a bird on it, upright and still, polished like bronze."
+  effect ripple 0 0 1.2
+  cry "Maiastra"
+  setflag FLAG_CARPATHIA_MAIASTRA_DOWN
+  show maiastra_stones
+  effect burst 0 0
+  text "She raises her beak and sings the verse's end, and rings of golden light go out over the clearing. Then she sees you."
+  letterbox off
+  wildbattle "Maiastra" 68 canlose
+  clearflag FLAG_CARPATHIA_MAIASTRA_DOWN
+  hide maiastra_stones
+  camera release 0.6
+  if result == 3 goto MaiastraCaught
+  if result == 1 setflag FLAG_CARPATHIA_MAIASTRA_MET
+  text "The bird goes up off the stone in a flash of gold and is over the trees. She will sing here again at another dusk."
+  endscene
+  end
+label MaiastraCaught
+  setflag FLAG_CARPATHIA_MAIASTRA_MET
+  setflag FLAG_CARPATHIA_MAIASTRA_CAUGHT
+  text "The clearing is quiet. The stones keep the gold a little longer than the sky does."
   endscene
   end

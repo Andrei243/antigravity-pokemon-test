@@ -19,3 +19,40 @@ script MumaPaduriiTale
   hide lemnaru_gate
   endscene
   end
+
+
+# After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7 and section 9): the forest mother at the
+# carved gate, once the monastery's wall is whole again (III-9) and the Grass Badge is held, after dark. Battled at 67 and
+# catchable; beaten or run from, she comes to the gate again another night.
+script ForestMother
+  if not flag CarpathiaHallOfFame end
+  if flag FLAG_CARPATHIA_MUMAPADURA_CAUGHT end
+  if not flag FLAG_CARPATHIA_WALL_WHOLE end
+  if not badge grass end
+  if not time night end
+  scene "The forest mother"
+  letterbox on
+  camera look carved_gate 1.2
+  text "The carved gate stands open on nothing, as it always does. Tonight a spoon lies on its step, and the forest behind it is leaning in to listen."
+  effect ripple 0 0 1.2
+  cry "Mumapadura"
+  setflag FLAG_CARPATHIA_MUMAPADURA_DOWN
+  show mumapadura_gate
+  effect burst 0 0
+  text "Something steps through the gate that was not there a moment ago: old as the first tree, bent over a crooked branch, with owls in her shoulders."
+  letterbox off
+  wildbattle "Mumapadura" 67 canlose
+  clearflag FLAG_CARPATHIA_MUMAPADURA_DOWN
+  hide mumapadura_gate
+  camera release 0.6
+  if result == 3 goto MumapaduraCaught
+  if result == 1 setflag FLAG_CARPATHIA_MUMAPADURA_MET
+  text "She steps back through the gate, and the forest closes after her. She will come to the gate again another night."
+  endscene
+  end
+label MumapaduraCaught
+  setflag FLAG_CARPATHIA_MUMAPADURA_MET
+  setflag FLAG_CARPATHIA_MUMAPADURA_CAUGHT
+  text "The spoon is gone from the step. The forest straightens up, and the path home is plain to see."
+  endscene
+  end
