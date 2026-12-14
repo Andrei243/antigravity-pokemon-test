@@ -1431,7 +1431,7 @@ public sealed partial class ScriptRunner
                 // the Manaphy Egg of plan 29 · LS11a). A bred Egg is the parents', and stays theirs
                 if (Randomizer.For(host.Rules) is { MapsSpecies: true } random) species = PokemonDatabase.Get(random.Given(species.Name)) ?? species;
                 var egg = Breeding.GiftEgg(species, host.TrainerNumber, host.Chance, Ruleset.Current);
-                egg.Met(PlayerIdentity.Fill(i.Sender.Length > 0 ? i.Sender : speaker ?? Subject?.Name ?? "a stranger"), Core.GameClock.Today);
+                egg.Met(PlayerIdentity.Fill(i.Sender.Length > 0 ? i.Sender : speaker ?? Subject?.Name ?? Models.Breeding.Stranger), Core.GameClock.Today);
                 egg.MetLevel = 0;
                 // A gift's Egg in its ball with its ribbon (plan 40 · GE7); hatched, it is the player's own
                 if (i.Ball.Length > 0) egg.Ball = i.Ball;

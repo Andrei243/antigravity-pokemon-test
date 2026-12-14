@@ -100,8 +100,14 @@ public sealed class TrapEffect
     public int BlowFrames { get; private set; }
     private readonly int fullFlame;
 
-    /// <summary>The line an Alert Trap calls out, in our own words (the original's four greetings to whoever is near).</summary>
-    public string? Call { get; }
+    /// <summary>
+    /// The line an Alert Trap calls out, in our own words (the original's four greetings to whoever is near): the
+    /// table's, in the language in force when it is read (the bug hunt's eleventh pass; it had been English everywhere).
+    /// </summary>
+    public string? Call => alertCall == null ? null : Core.Text.Of($"tunnels.alertCall.{alertCall}");
+
+    // Which of the four greetings an Alert Trap calls out, as its key in the table
+    private readonly string? alertCall;
 
     public static TrapFamily FamilyOf(int trap) => (UndergroundDatabase.Trap(trap)?.Id ?? "") switch
     {
@@ -192,12 +198,12 @@ public sealed class TrapEffect
                 Flame = fullFlame = id == "TRAP_FIRE" ? 4 : 2;
                 break;
             case TrapFamily.Alert:
-                Call = id switch
+                alertCall = id switch
                 {
-                    "TRAP_ALERT_1" => "Hello! Is anybody there?",
-                    "TRAP_ALERT_2" => "Goodbye, everyone!",
-                    "TRAP_ALERT_3" => "Shall we meet at the Union Room?",
-                    _ => "Over here! Come over here!"
+                    "TRAP_ALERT_1" => "hello",
+                    "TRAP_ALERT_2" => "goodbye",
+                    "TRAP_ALERT_3" => "union",
+                    _ => "over"
                 };
                 break;
             default:
@@ -365,16 +371,23 @@ public sealed class TrapEffect
         if (f.X < radius || f.X >= ScreenWidth - radius) f.Angle = (0xFFFF - (f.Angle - 0x8000)) & 0xFFFF;
     }
 
-    /// <summary>What the player is told to do, in our own words.</summary>
-    public string Hint => Family switch
+    /// <summary>What the player is told to do, in our own words: the table's (it had been English in every language), nothing for a trap that asks nothing.</summary>
+    public string Hint
     {
-        TrapFamily.Hole => "Turn this way and that to climb out!",
-        TrapFamily.Smoke => "Wipe the smoke away with the arrows!",
-        TrapFamily.Rock => "Break the boulder!",
-        TrapFamily.Bubbles => "Burst the bubbles!",
-        TrapFamily.Leaves => "Hold the button to blow the leaves away!",
-        TrapFamily.Fire => "Hold the button to blow the flame out in one breath!",
-        TrapFamily.Steering => "Which way is which?",
-        _ => ""
-    };
+        get
+        {
+            string? family = Family switch
+            {
+                TrapFamily.Hole => "hole",
+                TrapFamily.Smoke => "smoke",
+                TrapFamily.Rock => "rock",
+                TrapFamily.Bubbles => "bubbles",
+                TrapFamily.Leaves => "leaves",
+                TrapFamily.Fire => "fire",
+                TrapFamily.Steering => "steering",
+                _ => null
+            };
+            return family == null ? "" : Core.Text.Of($"tunnels.trapHint.{family}");
+        }
+    }
 }

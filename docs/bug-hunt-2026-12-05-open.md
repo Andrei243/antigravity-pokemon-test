@@ -26,7 +26,10 @@ suspended beside either save). A tenth pass the same day mended two more places 
 Pokémon was dropped with no room left for it (a recruit brought home from a hollow, and a starter chosen by a
 Champion who crossed in with six), and ran the fuzzers on a new seed: nothing found but the open world's walk falling
 just short of its own "went places" heuristic (17 squares of 4 m where 17.6 were asked, with the field free 98% of
-the time), which is the test's threshold, not the game.
+the time), which is the test's threshold, not the game. An eleventh pass the same day swept the rules for sentences that go round the
+string table and mended four that showed English in a Romanian game (a trap's hint and the Alert Trap's call, the
+Egg Watch, an Egg's giver, and Piatra Steagului's line on Carpathia's Town Map, whose missing Romanian had kept a
+test red on main); the report's 4.9.
 
 ## 1. Wants your ruling or your acceptance
 
@@ -38,6 +41,7 @@ Each of these was read and is true; what the game should do is yours to say.
 
 ## 2. Real, read, and more than the pass had time for
 
+- 4.9: a met place or an Egg's giver a script or a trade writes in words of its own stays English in Romanian ("a trade", "Stroll Counter", the Laurel Gallery's gift Eggs). The trade needs its own Romanian wording, since the PC puts a preposition before the place ("în un schimb" is not Romanian).
 - section 5 (all four: GivePokemon, fly/teleport/escape, defeat, a trade in HeadlessScriptHost). Only `defeat` was read (it is as the lead says; the headless host has only the one map a test hands it). The mend moves rules out of the game's host into something both hosts call and rewrites scripts.txt: a session of its own.
 
 

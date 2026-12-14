@@ -561,7 +561,7 @@ internal static partial class ModernUi
         if (egg.MetLocation != null)
         {
             Label(Text.Of("summary.receivedFrom"), x, who.Y + 692);
-            UiFonts.Draw(egg.MetLocation, x, who.Y + 716, 34, Ink, UiWeight.Black);
+            UiFonts.Draw(Breeding.GiverShown(egg.MetLocation), x, who.Y + 716, 34, Ink, UiWeight.Black);
         }
         if (egg.MetDate is { } day)
         {
