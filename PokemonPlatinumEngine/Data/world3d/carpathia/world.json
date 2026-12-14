@@ -76,9 +76,12 @@
     { "key": "carpathia_route_11", "name": "Route 11", "polygon": [[-200, 530], [40, 530], [40, 744], [-200, 744]], "music": "carpathia/ochisoara" },
     { "key": "voioasa", "name": "Voioasa", "polygon": [[40, 504], [398, 504], [398, 806], [40, 806]], "music": "carpathia/ochisoara" },
     // (plan 46 · CP25) Cetatea Corbului, the castle on the crag at the west end of Platoul Chipurilor, and its hamlet
-    { "key": "cetatea_corbului", "name": "Cetatea Corbului", "polygon": [[100, 116], [140, 116], [140, 230], [100, 230]], "music": "carpathia/ochisoara" }
+    { "key": "cetatea_corbului", "name": "Cetatea Corbului", "polygon": [[100, 116], [140, 116], [140, 230], [100, 230]], "music": "carpathia/ochisoara" },
+    // (plan 46 · CP27) Piatra Steagului, the Dacian sanctuary in the forest on the west mountains' plateau, south-west of
+    // Brumari down a forest path (the sketch's place 19); it shares Ochișoara's song for now
+    { "key": "piatra_steagului", "name": "Piatra Steagului", "polygon": [[-1040, -140], [-900, -140], [-900, -10], [-1040, -10]], "music": "carpathia/ochisoara" }
   ],
   "maps": [
-    { "name": "Carpathia", "areas": ["vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor", "carpathia_route_4", "coltul_vantului", "carpathia_route_5", "iezerul_fulgerului", "carpathia_route_6", "ocna_adanca", "salina_ocnei", "carpathia_route_6_west", "brumari", "pestera_ghetarului", "carpathia_route_7", "sindrilesti", "codrul_batran", "carpathia_route_8", "zugrava", "carpathia_route_11", "voioasa", "cetatea_corbului"] }
+    { "name": "Carpathia", "areas": ["vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor", "carpathia_route_4", "coltul_vantului", "carpathia_route_5", "iezerul_fulgerului", "carpathia_route_6", "ocna_adanca", "salina_ocnei", "carpathia_route_6_west", "brumari", "pestera_ghetarului", "carpathia_route_7", "sindrilesti", "codrul_batran", "carpathia_route_8", "zugrava", "carpathia_route_11", "voioasa", "cetatea_corbului", "piatra_steagului"] }
   ]
 }

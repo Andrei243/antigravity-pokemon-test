@@ -126,6 +126,9 @@ public sealed record OpenZone(string Name, string Place, IReadOnlyList<(int X, i
     /// zone's grass never rustles.
     /// </summary>
     public IReadOnlyList<OpenSlot> Rustle { get; init; } = Array.Empty<OpenSlot>();
+
+    /// <summary>The story's flag the zone waits for (plan 46 · CP27), null for none: shut, nothing of it comes out or rustles.</summary>
+    public string? OpenedBy { get; init; }
 }
 
 /// <summary>

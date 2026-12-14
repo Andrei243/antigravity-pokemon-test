@@ -45,6 +45,8 @@
     { "name": "Brumari's lane to the Pokémon Center", "points": [[-879, -186], [-879, -192], [-879, -196]], "width": 3, "shoulder": 1.5 },
     { "name": "Brumari's lane to the gym", "points": [[-882, -184], [-896, -184], [-907, -184]], "width": 3, "shoulder": 1.5 },
     { "name": "the path down into the doline", "points": [[-890, 64, -190], [-893, 64, -214], [-910, 63, -230], [-926, 57, -240], [-938, 45, -250], [-950, 37, -258], [-958, 34.4, -260]], "width": 3, "shoulder": 3 },
+    // (plan 46 · CP27) The forest path from Brumari's square south-west to the sanctuary at Piatra Steagului
+    { "name": "the forest path to Piatra Steagului", "points": [[-882, -180], [-905, -179], [-925, -174], [-945, -160], [-960, -138], [-970, -112], [-975, -90]], "width": 3, "shoulder": 2 },
     // The wooden north (plan 46 · CP23): Route 7 from Ochișoara's square to its north gate, up its valley through the
     // rim and down over the upland to Șindrilești's square; the village's lanes to its Pokémon Center, its gym and its
     // church; Route 8 east over the saddle to Zugrava's courtyard; and the footpath west into the old forest, which no
