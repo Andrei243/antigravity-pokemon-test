@@ -391,7 +391,16 @@ internal static partial class ModernUi
         var tint = PixelCanvas.Mix(Disc, colour, 0.1f);
         UiShapes.Shape(plate, 30, tint, tint, Rule, 4);
         UiShapes.Fill(new Rectangle(plate.X + 28, plate.Y + plate.Height - 64, plate.Width - 56, 16), 8, Rule);
-        if (portrait is { } sprite)
+        if (info.Grown)
+        {
+            // A grown look's bust (plan 30): head and shoulders over the plate's ground line, never a field sprite
+            // stretched, which a grown body overflows; the plate stands empty while it is made
+            if (info.Bust is { } bust)
+                Raylib.DrawTexturePro(bust, new Rectangle(0, 0, bust.Width, -bust.Height),
+                    new Rectangle(plate.X + (plate.Width - CardBustSize) / 2f, plate.Y + plate.Height - 64 - CardBustSize, CardBustSize, CardBustSize),
+                    Vector2.Zero, 0f, Color.White);
+        }
+        else if (portrait is { } sprite)
         {
             const int scale = 6;
             float w = sprite.Width * scale, h = sprite.Height * scale;

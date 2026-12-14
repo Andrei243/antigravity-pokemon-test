@@ -587,22 +587,25 @@ public sealed partial class WorldRenderer
     /// </summary>
     private FieldView LensOf(Map? map) => LensOf(map, Camera.Lens);
 
-    private static FieldView LensOf(Map? map, float zoom)
+    private static FieldView LensOf(Map? map, float zoom) => LensOf(map, zoom, Canvas2D.Layout);
+
+    private static FieldView LensOf(Map? map, float zoom, AspectLayout canvas)
     {
         var lens = map != null ? MapScene.ViewOf(map) : FieldView.Outdoor;
-        return lens with { FovYDeg = Canvas2D.Layout.FovYFor(CameraRig.FovAt(lens.FovYDeg, zoom)) };
+        return lens with { FovYDeg = canvas.FovYFor(CameraRig.FovAt(lens.FovYDeg, zoom)) };
     }
 
     /// <summary>How much of a room a zoom in has taken out of the picture, 0 to 1: nothing at the place's own lens or a wider one.</summary>
     private float ZoomSlack => MathF.Max(0f, 1f - 1f / Camera.Lens);
 
     /// <summary>A character's field sprite facing the camera, for the interface to show large. Call outside any texture mode.</summary>
-    public Texture2D Portrait(string characterType)
+    public Texture2D? Portrait(string characterType)
     {
         context.EnsureLoaded();
-        // A look of the grown kit (a grown region's player, plan 30) is its impostor facing the eye, never a chibi sprite
+        // A look of the grown kit (a grown region's player, plan 30) is its impostor facing the eye, never a chibi sprite;
+        // never a wait: none while its rig is being made (the Trainer Card's plate takes a bust instead, its own)
         if (CharacterStyle.For(characterType).Kit == Data.CharacterKit.Grown)
-            return liveRigs.Portrait(context, CharacterModels.Get(characterType, context.Shaders));
+            return CharacterModels.TryGet(characterType, context.Shaders) is { } rig ? liveRigs.Portrait(context, rig) : null;
         return CharacterSprites.Portrait(context, characterType);
     }
 
@@ -1071,8 +1074,11 @@ public sealed partial class WorldRenderer
 
     /// <param name="room">The scene of an indoor map, whose middle the camera looks at; null outdoors.</param>
     /// <param name="groundY">The drawn height of the ground the camera follows.</param>
-    private Camera3D BuildCamera(Map map, RoomFrame? room, float px, float pz, float groundY = 0f, float? aspect = null)
+    /// <param name="layout">The canvas whose shape the lens follows: the picture's own (<see cref="Canvas2D.Layout"/>) unless
+    /// a click's pick names the canvas its pointer was read on (plan 30, click to walk on other shapes of screen).</param>
+    private Camera3D BuildCamera(Map map, RoomFrame? room, float px, float pz, float groundY = 0f, float? aspect = null, AspectLayout? layout = null)
     {
+        var canvas = layout ?? Canvas2D.Layout;
         float pitch = MapScene.PitchOf(map) * MathF.PI / 180f;
         var dir = new Vector3(0, MathF.Sin(pitch), MathF.Cos(pitch));
 
@@ -1102,13 +1108,13 @@ public sealed partial class WorldRenderer
                 roomTarget.X = SnapToTexel(Math.Clamp(px, roomTarget.X - reach, roomTarget.X + reach));
             }
             return new Camera3D(roomTarget + dir * distance, roomTarget, Vector3.UnitY,
-                Canvas2D.Layout.FovYFor(Camera.Fov(MapScene.IndoorFovYDeg)), CameraProjection.Perspective);
+                canvas.FovYFor(Camera.Fov(MapScene.IndoorFovYDeg)), CameraProjection.Perspective);
         }
 
         // Aim at the player's middle so they sit near the centre of the screen, then keep the view
         // inside the map plus a few tiles of the surrounding forest
         var t = new Vector3(px, groundY + 0.6f * MapScene.VerticalScaleOf(map), pz);
-        var lens = LensOf(map);
+        var lens = LensOf(map, Camera.Lens, canvas);
         var (farOff, nearOff, halfW) = VisibleGround(t.Y - groundY, lens, aspect);
         // A cave ends at its rock and the Distortion World at its edge: the view stays inside them. The open country
         // shows a few tiles of forest past its edge

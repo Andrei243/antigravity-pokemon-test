@@ -99,6 +99,16 @@ public sealed record TrainerCardInfo(string Name, int TrainerId, int Money, int 
 
     /// <summary>The card as the player designed it (plan 43 · LF1); null for a card never designed, whose front is today's.</summary>
     public TrainerCardFace? Design { get; init; }
+
+    /// <summary>
+    /// The player's bust where their look is of the grown kit (plan 30, the card's grown portrait; style guide, "Live rigs
+    /// in the field"), drawn on the plate in place of the field sprite; null in a chibi region, with no window, and while
+    /// it is made (the plate stands empty meanwhile).
+    /// </summary>
+    public Texture2D? Bust { get; init; }
+
+    /// <summary>Whether the plate shows a grown bust rather than a field sprite: the bust, made or still being made.</summary>
+    public bool Grown { get; init; }
 }
 
 /// <summary>

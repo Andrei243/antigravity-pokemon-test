@@ -23,6 +23,7 @@ public partial class GameEngine
         if (layout != Canvas2D.Layout)
         {
             Canvas2D.Layout = layout;
+            InputManager.Canvas = layout;
             Gpu.Unload(virtualScreen);
             virtualScreen = Gpu.Target(layout.CanvasWidth * RenderScale, layout.CanvasHeight * RenderScale, "screen");
             Raylib.SetTextureFilter(virtualScreen.Texture, TextureFilter.Bilinear);

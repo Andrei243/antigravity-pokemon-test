@@ -167,6 +167,12 @@ public static class InputManager
     /// <summary>Where the picture stands in the window, as the last frame drawn fitted it (<c>GameEngine.Draw</c>).</summary>
     public static Viewport Viewport { get; set; } = Viewport.Identity;
 
+    /// <summary>
+    /// The picture's canvas as the window last gave it its shape (plan 30, click to walk on other shapes of screen): kept
+    /// with every frame of the mouse read, so a click on the field is turned into a tile through the canvas it was made on.
+    /// </summary>
+    public static AspectLayout Canvas { get; set; } = AspectLayout.Standard;
+
     [ThreadStatic] private static PointerFrame fedPointer;
     private static Vector2 lastMouse;
     private static bool sawTheMouse;
@@ -194,7 +200,7 @@ public static class InputManager
         if (Viewport.OnThePicture(at)) buttons |= PointerButtons.Inside;
         sawTheMouse = true;
         lastMouse = at;
-        var frame = new PointerFrame(at.X, at.Y, buttons, Raylib.GetMouseWheelMove());
+        var frame = new PointerFrame(at.X, at.Y, buttons, Raylib.GetMouseWheelMove()).On(Canvas);
         if (frame.Any) LastDevice = InputDevice.Keyboard;
         return frame;
     }

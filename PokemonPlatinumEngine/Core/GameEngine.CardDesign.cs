@@ -223,9 +223,50 @@ public partial class GameEngine
         cardFigureDrawn = true;
     }
 
+    // The player's grown bust on the card's plate (plan 30), made once the card is up and let go with the figure
+    private RenderTexture2D cardBust;
+    private bool cardBustLoaded, cardBustDrawn;
+    private string? cardBustLook;
+
+    /// <summary>The bust's side in pixels: drawn <see cref="ModernUi.CardBustSize"/> across, which is this at 4K.</summary>
+    internal const int CardBustPixels = (int)ModernUi.CardBustSize * RenderScale;
+
+    /// <summary>Whether the player's look here is of the grown kit, so the card's plate shows a bust and not a field sprite.</summary>
+    private bool CardShowsABust => CharacterStyle.For(InTheKitHere(PlayerIdentity.Character)).Kit == CharacterKit.Grown;
+
+    private Texture2D? CardBustNow() => cardBustLoaded && cardBustDrawn ? cardBust.Texture : null;
+
+    /// <summary>
+    /// The player's grown bust for the card's plate (plan 30, the card's grown portrait), rendered offscreen (before the
+    /// virtual screen's texture mode) as the bands' and the album's busts are (<see cref="CharacterStudio.RenderBust"/>),
+    /// once. Never with no window and never a wait: a look not made yet is asked for, and the plate stands empty until it is.
+    /// </summary>
+    private void RenderCardBust()
+    {
+        if (IsHeadless || DesignNow != null || !CardShowsABust) return;
+        string look = InTheKitHere(PlayerIdentity.Character);
+        if (cardBustDrawn && look == cardBustLook) return;
+        if (CharacterModels.TryGet(look, renderContext.Shaders) is not { } rig || rig.Kind != RigKind.Humanoid) return;
+        if (!cardBustLoaded)
+        {
+            cardBust = Gpu.Target(CardBustPixels, CardBustPixels, "ui");
+            Raylib.SetTextureFilter(cardBust.Texture, TextureFilter.Bilinear);
+            cardBustLoaded = true;
+        }
+        CharacterStudio.RenderBust(renderContext, rig, cardBust, new CharacterPose { Expression = CallPortrait.Face }, -CallPortrait.Turn);
+        cardBustDrawn = true;
+        cardBustLook = look;
+    }
+
     /// <summary>The figure's picture let go, and the face forgotten, once the card is put away.</summary>
     private void ForgetCardFigure()
     {
+        if (cardBustLoaded)
+        {
+            Gpu.Unload(cardBust);
+            cardBustLoaded = cardBustDrawn = false;
+            cardBustLook = null;
+        }
         if (cardFigureLoaded)
         {
             Gpu.Unload(cardFigure);
@@ -298,6 +339,9 @@ public partial class GameEngine
 
         /// <summary>What the Trainer Card shows now, its design's face among it.</summary>
         public TrainerCardInfo CardNow => game.TrainerCardNow();
+
+        /// <summary>Whether the card's grown bust has been rendered (wave 133): never with no window.</summary>
+        public bool CardBustReady => game.cardBustDrawn;
 
         /// <summary>What the card's looks wait for, as the game stands.</summary>
         public CardFacts CardFacts => game.CardFactsNow();

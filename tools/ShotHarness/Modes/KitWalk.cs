@@ -117,9 +117,11 @@ partial class Harness
                 .OrderByDescending(t => Math.Abs(t.X - startX) + Math.Abs(t.Y - startY)).ThenBy(t => t.Y).ThenBy(t => t.X)
                 .FirstOrDefault(t => ClickWalk.To(map, px, py, walker, t.X, t.Y) is { } w && w.Tiles.Skip(1).All(s => Quiet(s.X, s.Y)));
             if (goal == default) { Console.WriteLine($"!! kw2{leg}: no plain goal near {px},{py}"); break; }
-            var on = game.PictureOf(goal.X, goal.Y)!.Value;
-            var layout = new Vector2(on.X * GameEngine.VirtualWidth, on.Y * GameEngine.VirtualHeight);
-            game.Point(PointerFrame.Over(layout, PointerButtons.Moved | PointerButtons.Click));
+            // (through the canvas the window gives the picture: 16:9 under the harness's own window, another shape under SHOTS_WINDOW)
+            var canvas = PokemonPlatinumEngine.Graphics.Canvas2D.Layout;
+            var on = game.PictureOf(goal.X, goal.Y, canvas)!.Value;
+            var layout = GameEngine.Driver.LayoutOf(on, canvas);
+            game.Point(PointerFrame.Over(layout, PointerButtons.Moved | PointerButtons.Click).On(canvas));
             Frames(1);
             var walk = game.ClickWalk;
             Console.WriteLine($"kw2{leg}: from {px},{py} clicked {goal.X},{goal.Y} at {layout.X:0},{layout.Y:0}: walk {(walk == null ? "none" : string.Join(" ", walk.Tiles.Select(t => $"{t.X},{t.Y}")))}");
@@ -132,6 +134,13 @@ partial class Harness
             Console.WriteLine($"kw2{leg}: arrived at {game.Player.GridX},{game.Player.GridY} (goal {goal.X},{goal.Y}), ended {game.ClickWalkEnded}");
             Shot($"kw2{leg}c_arrived");
         }
+        // Last, the Trainer Card in a grown region: the player's grown bust on its plate (wave 133), once its rig is made
+        game.State = GameState.Overworld;
+        game.ChooseFromStartMenu(StartMenuChoice.Trainer);
+        for (int i = 0; i < 240 && !game.CardBustReady; i++) Frames(1);
+        Frames(30);
+        Console.WriteLine($"kw25: the card's bust {(game.CardBustReady ? "rendered" : "!! not rendered")}, grown {game.CardNow.Grown}");
+        Shot("kw25_card_grown_bust");
     }
 }
 
