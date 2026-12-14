@@ -48,7 +48,8 @@ public class OverlayTrainerTests
         int seen = 0;
         foreach (var map in MapDatabase.MapNames.Select(MapDatabase.Get).Where(m => m.IsStreamed))
         {
-            foreach (var npc in map.Everyone.Where(n => n.IsTrainer))
+            // A zone's slot of the Royale (plan 23 · Z23) has no team of the table's: the night's draw gives it one (RoyaleGameTests)
+            foreach (var npc in map.Everyone.Where(n => n.IsTrainer && n.Key?.StartsWith(PokemonPlatinumEngine.Core.GameEngine.RoyaleSlotPrefix) != true))
             {
                 var t = npc.TrainerData!;
                 var record = TrainerDatabase.Get(t.Id);
