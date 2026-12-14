@@ -1,0 +1,72 @@
+# Piatra Steagului, the Dacian sanctuary in the forest south-west of Brumari (plan 46 · CP27), on the chapters' A-3:
+# Ruxandra names it in the Hall of Fame (Voioasa_PalaceHallOfFame.txt), and the way in is open to the region's Champion
+# (CarpathiaHallOfFame). The draco banner's tale is carved on the blocks on the ring's north side, the twelfth tale had
+# where it was found; at dawn Stindrac, the war banner, coils down onto the stone sun-disc, met once a dawn at 68 until
+# it is caught. Its wild Pokémon wait for the Champion too (the zone's openedBy). The lines are our own.
+
+
+# The way into the clearing, shut until the player is the region's Champion
+script SanctuaryWay
+  if flag CarpathiaHallOfFame end
+  text "Old stones stand in a ring in the clearing ahead. The forest has gone so quiet that you turn back without quite knowing why."
+  walkto player sanctuary_path
+  end
+
+
+# A-3: the Draco's tale, carved on the andesite blocks
+script DracoCarvings
+  if not flag CarpathiaHallOfFame end
+  # Read once: crossing the strip before the blocks again says nothing
+  if flag FLAG_CARPATHIA_DRACO_READ end
+  scene "The Draco's tale"
+  faceto player carved_stones
+  camera look carved_stones 0.8
+  text "Three blocks of grey stone, worn smooth by the rain. Someone cut pictures into them a very long time ago."
+  text "A wolf's head with its jaws open. Behind it, a long body like a serpent's, made of cloth, streaming out in the wind."
+  text "Men carry it on a pole in front of an army. As they ride, the wind fills the cloth, and the wolf howls."
+  text "Under the last picture, the howling has been cut as rings that grow wider and wider, until they run off the edge of the stone."
+  text "The banner's howl grows louder with every stride, and so does the courage of those who follow it."
+  tale learn "draco"
+  setflag FLAG_CARPATHIA_DRACO_READ
+  camera release 0.6
+  endscene
+  end
+
+
+# A-3: at dawn, the war banner on the sun-disc
+script SunDisc
+  if not flag CarpathiaHallOfFame end
+  if flag FLAG_CARPATHIA_STINDRAC_CAUGHT goto Empty
+  if not time morning goto NotYet
+  scene "The banner at dawn"
+  letterbox on
+  camera look sun_disc 1.2
+  text "The first light reaches the clearing and lies across the stone sun-disc. The wind gets up in the trees, all at once."
+  effect ripple 0 0 1.4
+  cry "Stindrac"
+  seen "Stindrac"
+  setflag FLAG_CARPATHIA_STINDRAC_DOWN
+  show stindrac_disc
+  effect burst 0 0
+  text "Something long and red comes down out of the sky, coiling, and the howl of it fills the whole ring of stones!"
+  letterbox off
+  # Lost, the team is healed and the banner goes as from a battle run (canlose), so it never stays on the disc
+  wildbattle "Stindrac" 68 canlose
+  clearflag FLAG_CARPATHIA_STINDRAC_DOWN
+  hide stindrac_disc
+  camera release 0.6
+  if result == 3 goto Caught
+  text "The banner streams up into the sky and away over the trees. The wind goes with it. It will be back at another dawn."
+  endscene
+  end
+label Caught
+  setflag FLAG_CARPATHIA_STINDRAC_CAUGHT
+  text "The wind drops. The clearing is still again, and the sun is up."
+  endscene
+  end
+label NotYet
+  text "The stone sun-disc lies cold in the middle of the ring. Its rays all point to the east, where the sun comes up."
+  end
+label Empty
+  text "The stone sun-disc lies warm in the sun. The trees round the clearing are still."
+  end

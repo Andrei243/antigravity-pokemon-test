@@ -1421,6 +1421,9 @@ public partial class GameEngine
             world.RunCamera(dt);
             // An open map's orbit camera, beside it (plan 32 · OW8): nothing while the player is on the grid
             KeepTheOpenCamera(dt);
+            // and who of it is there, while a line is read as well: a scene that shows someone before its next line
+            // (Stindrac come down onto the sun-disc, plan 46 · CP27) shows them under that line, as the grid does
+            if (flow.Open is { } openField) KeepTheOpenPeopleThere(openField);
             // The set pieces playing are heard as they go, by the field's own clock (plan 09 · L12)
             RunTheSetPieces();
             // The poison's flash fades, and the Poké Radar's patches and the honey trees stir (plan 06 · R13)

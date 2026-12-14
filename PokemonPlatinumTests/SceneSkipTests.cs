@@ -1131,6 +1131,9 @@ public class SceneSkipTests
         "iezerul_fulgerului.The dawn at the lake",
         // (CP25b) the crest after Furtunaur is caught, which the walk's battles (all won) never reach: played both ways by the same test
         "CreastaFurtunii.What the storm left",
+        // (CP27) the sanctuary's Draco's tale and the banner at dawn, played both ways by
+        // CarpathiaTests.TheSanctuarysScenesPlayedAndSkippedLeaveTheSame
+        "piatra_steagului.The Draco's tale", "piatra_steagului.The banner at dawn",
         // Plan 34 · PD4: the Path of Legends' scenes of the open map, played both ways by
         // PaldeaLegendsTests.ThePathsScenesPlayedAndSkippedLeaveTheSame
         "poco_path.Arven at the lighthouse", "stony_cliff.The Stony Cliff Titan", "stony_cliff.The Titan's Herba Mystica",

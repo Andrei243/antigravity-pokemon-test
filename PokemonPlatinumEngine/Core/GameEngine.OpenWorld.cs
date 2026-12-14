@@ -93,6 +93,8 @@ public partial class GameEngine
         field.Wild.MoreStanding = OpenWildField.MoreStandingBy(flow.Powers);
         // and with the rows of our own species once the region's slots of ours are open (plan 03 · D15, plan 34 · PD9)
         field.Wild.OursOpen = Overworld.OursSlots.Open(Here, flow.Story);
+        // and with a zone that waits for the story's flag shut until it is set (plan 46 · CP27)
+        field.Wild.FlagSet ??= flag => flow.Story.Has(flag);
         // and in the season where the region has seasons (plan 46 · CP16): its rows by season, and its land's covers
         // (the ground a battle is fought on) read as the season has them; null everywhere else
         var seasonHere = SeasonOnOpen(field.Map);

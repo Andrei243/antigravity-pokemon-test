@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1912 | 1849 | 63 | 1 | 0 |
-| Scripts (`script:`) | 15097 | 14500 | 597 | 18 | 36 |
+| Scripts (`script:`) | 15098 | 14501 | 597 | 18 | 36 |
 | People of the world (`world:`) | 8113 | 8074 | 39 | 4 | 0 |
-| **All** | 25454 | 24752 | 702 | 23 | 36 |
+| **All** | 25455 | 24753 | 702 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -26,7 +26,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a sign | 1818 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 334 |
-| the game's own voice (text) | 2634 |
+| the game's own voice (text) | 2646 |
 
 ## The cast
 
@@ -202,13 +202,13 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:ace_trainer_m (any)` | 32 | 0 |
 | `class:channeler (any)` | 32 | 0 |
 | `giovanni` | 32 | 2 |
+| `ruxandra` | 32 | 0 |
 | `zinzolin` | 32 | 0 |
 | `kimono_girl` | 31 | 0 |
 | `look:linebacker (any)` | 31 | 0 |
 | `look:middle_aged_woman (any)` | 31 | 0 |
 | `lt_surge` | 31 | 0 |
 | `marley` | 31 | 1 |
-| `ruxandra` | 31 | 0 |
 | `brock` | 30 | 0 |
 | `class:dragon_tamer (any)` | 30 | 0 |
 | `class:school_kid_m (any)` | 30 | 0 |
