@@ -1953,6 +1953,10 @@
       "metLine": "Întâlnit la {where}, la nivelul {level}.",
       "hatchedLine": "Ieșit din ou la {where}.",
       "unknownLine": "Întâlnit undeva, demult.",
+      "came": {
+        "trade": "Primit printr-un schimb, la nivelul {level}.",
+        "stroll": "Întâlnit la o plimbare, la nivelul {level}."
+      },
       "characteristic": "CARACTERISTICĂ",
       "ability": "ABILITATE"
     },
@@ -2481,6 +2485,11 @@
     "met": "ÎNTÂLNIT",
     "metOn": "ÎNTÂLNIT  {date}",
     "metLine": "Întâlnit {where} la Nv. {level}.",
+    "hatchedLine": "Ieșit din ou {where}.",
+    "came": {
+      "trade": "Primit printr-un schimb, la Nv. {level}.",
+      "stroll": "Întâlnit la o plimbare, la Nv. {level}."
+    },
     "holding": "ȚINE",
     "marks": "SEMNE",
     "noneSet": "Niciunul",
@@ -2912,7 +2921,11 @@
     "trainer": "ANTRENOR ORIGINAL",
     "metAlong": "Întâlnit pe drum.",
     "hatchedAt": "Eclozat: {place}.",
-    "metAt": "Întâlnit: {place}, la Nv. {level}."
+    "metAt": "Întâlnit: {place}, la Nv. {level}.",
+    "came": {
+      "trade": "Primit printr-un schimb, la Nv. {level}.",
+      "stroll": "Întâlnit la o plimbare, la Nv. {level}."
+    }
   },
   "creditsRoll": {
     "level": "Nv. {level}",

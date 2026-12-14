@@ -29,7 +29,10 @@ just short of its own "went places" heuristic (17 squares of 4 m where 17.6 were
 the time), which is the test's threshold, not the game. An eleventh pass the same day swept the rules for sentences that go round the
 string table and mended four that showed English in a Romanian game (a trap's hint and the Alert Trap's call, the
 Egg Watch, an Egg's giver, and Piatra Steagului's line on Carpathia's Town Map, whose missing Romanian had kept a
-test red on main); the report's 4.9.
+test red on main); the report's 4.9. A twelfth pass the same day mended 4.9's leftovers and the wider fault behind
+them: where a Pokémon was met never showed a room's name in another language, and a trade, a stroll and a hatching
+had no lines of their own on some of the three screens (the report's 4.10), and found two test classes that left the
+modern rules in force for the tests after them (4.11).
 
 ## 1. Wants your ruling or your acceptance
 
@@ -41,7 +44,6 @@ Each of these was read and is true; what the game should do is yours to say.
 
 ## 2. Real, read, and more than the pass had time for
 
-- 4.9: a met place or an Egg's giver a script or a trade writes in words of its own stays English in Romanian ("a trade", "Stroll Counter", the Laurel Gallery's gift Eggs). The trade needs its own Romanian wording, since the PC puts a preposition before the place ("în un schimb" is not Romanian).
 - section 5 (all four: GivePokemon, fly/teleport/escape, defeat, a trade in HeadlessScriptHost). Only `defeat` was read (it is as the lead says; the headless host has only the one map a test hands it). The mend moves rules out of the game's host into something both hosts call and rewrites scripts.txt: a session of its own.
 
 
@@ -107,6 +109,7 @@ have a test now (the report's Mended lines name them).*
 
 ## 7. Housekeeping
 
+- **Places with no name in Romanian** (the report's 4.10): 228 names of the grid regions' areas have none, in `places` or in the area's own file (Unova 71, Alola 56, Hoenn 30, the Lumiose era 25, Hisui 18, Kalos 16, Johto 10, Sinnoh 3, the hub 1), so a met line with them stays English, and by reading the code their signs too. Galar, Paldea and Carpathia were not counted. A translation's work for a session of its own, not a fault.
 - CLAUDE.md was left alone (an agent's task can't authorise changing it); its 'What the bug hunt of 2026-12-05 settled' list could gain a line for the rules above. The merge, push and E:/F: sync of the relayed request are not this step: nothing was committed, pushed or touched outside this worktree.
 - **The files the new models and people replaced are kept only in the session's scratch folder**
   (`G:/Temp/claude/s/135225408274/scratchpad/sculpt`: `backup-main-built-models`, `backup-main-characters`,

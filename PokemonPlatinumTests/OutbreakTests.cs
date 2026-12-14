@@ -280,11 +280,15 @@ public class OutbreakTests
 /// <summary>
 /// Plan 38 · EX1: the engine's part. A Pokémon of the day's outbreak in its place is given the count's shiny rolls, drawn
 /// only then; every other is made with the draws it always was. It shares the dice and the databases with the whole
-/// process, so it runs alone.
+/// process, so it runs alone, and puts Platinum's rules back after each test: a new game is played by the modern ones,
+/// which a test after it would otherwise find in force (the bug hunt's twelfth pass: the Pokédex's English entries
+/// were composed with Clefairy a Fairy type).
 /// </summary>
 [Collection("Shared clocks and dice")]
-public class OutbreakGameTests
+public class OutbreakGameTests : IDisposable
 {
+    public void Dispose() => Ruleset.Use(RulesPreset.Platinum);
+
     private static GameEngine NewGameInSinnoh()
     {
         var engine = new GameEngine(new GameSettings { Muted = true });

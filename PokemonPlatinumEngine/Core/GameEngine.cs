@@ -740,6 +740,8 @@ public partial class GameEngine
         renderContext.SetQuality(Settings.Quality);
         // The language every later string is given in (plan 17 · N1)
         Text.Use(Settings.Language);
+        // The language's names of rooms, which a met place is shown by, read behind the game (the bug hunt's twelfth pass)
+        if (Text.Current != Text.English && !Text.Language.Pseudo) TranslationFiles.WarmPlaceNames(Text.Current);
         // The keys and the pad as the options have them (plan 12 · Q4)
         InputManager.Use(Settings);
         GameClock.Fixed = Settings.TimeOfDay;
