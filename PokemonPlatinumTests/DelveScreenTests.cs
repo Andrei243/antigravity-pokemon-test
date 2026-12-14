@@ -214,6 +214,39 @@ public class DelveScreenTests
     }
 
     [Fact]
+    public void ARecruitBroughtHomeToAFullTeamAndFullBoxesIsHeldAsideNotLost()
+    {
+        Headless(engine =>
+        {
+            var game = engine.Drive;
+            var hollow = DelveHollows.All[0];
+            // A seed whose run with this team is cleared with a recruit at its end (the run goes down with copies)
+            var (leader, partner) = DelveHome.PairOf(game.Party.Members)!.Value;
+            int recruits = 0;
+            uint seed = Enumerable.Range(1, 300).Select(s => (uint)s).First(s =>
+            {
+                var run = DelveRun.Begin(hollow, leader, partner, s);
+                for (int n = 0; n < 20000 && run.Outcome == DelveOutcome.Going; n++) run.Act(DelvePolicy.Next(run));
+                recruits = run.RecruitsAtTheEnd.Count;
+                return run.Outcome == DelveOutcome.Cleared && recruits > 0;
+            });
+
+            // The team and every box full
+            while (!game.Party.IsFull) game.Party.Add(Mon("Bidoof", 5));
+            while (!game.Boxes.IsFull) game.Boxes.Store(Mon("Bidoof", 5));
+            int owned = game.OwnedPokemon.Count();
+            int caught = game.Pokedex.CaughtCount;
+
+            Assert.True(engine.OpenDelve(hollow.Key, seed));
+            Assert.Null(game.Delve);
+            // Each recruit that came home is the player's, held aside until a box has a place, never dropped
+            Assert.Equal(owned + recruits, game.OwnedPokemon.Count());
+            Assert.Equal(recruits, game.DelveRecord.RecruitsHome);
+            Assert.True(game.Pokedex.CaughtCount >= caught);
+        });
+    }
+
+    [Fact]
     public void TheKeyFuzzerMashesAFloorWithNoWindowAndLoadsNothingOntoTheCard()
     {
         Headless(engine =>

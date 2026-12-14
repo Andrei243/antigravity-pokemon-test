@@ -1795,7 +1795,9 @@ public partial class GameEngine
                 if (chosen != null)
                 {
                     chosen.Met(PlaceName(), GameClock.Today);
-                    flow.Party.Add(chosen);
+                    // Onto the team, or into a box where a Champion who crossed in has six already: never dropped
+                    TakeIn(chosen);
+                    GiveIds();
                     flow.Pokedex.RegisterSeen(chosen);
                     flow.Pokedex.RegisterCaught(chosen);
                     // The story remembers which was taken, and with it which the rival takes

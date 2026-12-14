@@ -210,7 +210,8 @@ public partial class GameEngine
                 flow.Pokedex.RegisterCaught(p);
                 // The Nuzlocke's gifts clause: a recruit home is the camp's gift (plan 13 · V4)
                 Nuzlocke.Gift(flow.Run, flow.RunState, place);
-                if (!flow.Party.Add(p) && flow.Boxes.Store(p) == null) return false;
+                // On the team, in a box, or held aside until a box has a place: a recruit come home is never dropped
+                TakeIn(p);
                 return true;
             }, run.Hollow.Name ?? run.Hollow.Key);
         GiveIds();
