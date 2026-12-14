@@ -252,6 +252,18 @@
       "dialog": [
         "Everything in the capital is a little too big. The palace, the boulevard, the arch. The old prince built it for parades and never had one."
       ]
+    },
+    {
+      "id": "designer",
+      "name": "Designer",
+      "npcType": "artist",
+      "x": 3,
+      "y": 8,
+      "facing": "Right",
+      "dialog": [
+        "I draw the Pokémon of the hills for a living. Most of them won't sit still. The ones that will are usually asleep."
+      ],
+      "script": "Designer"
     }
   ],
   "wildEncounters": []

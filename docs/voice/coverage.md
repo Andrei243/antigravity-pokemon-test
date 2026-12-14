@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1912 | 1849 | 63 | 1 | 0 |
-| Scripts (`script:`) | 15098 | 14501 | 597 | 18 | 36 |
+| People of the hand-made maps (`map:`) | 1913 | 1850 | 63 | 1 | 0 |
+| Scripts (`script:`) | 15135 | 14538 | 597 | 18 | 36 |
 | People of the world (`world:`) | 8113 | 8074 | 39 | 4 | 0 |
-| **All** | 25455 | 24753 | 702 | 23 | 36 |
+| **All** | 25493 | 24791 | 702 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -26,7 +26,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a sign | 1818 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 334 |
-| the game's own voice (text) | 2646 |
+| the game's own voice (text) | 2695 |
 
 ## The cast
 
@@ -42,8 +42,8 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | Voice | Lines | Shown only |
 |---|---|---|
 | `look:gentleman (any)` | 1239 | 54 |
+| `rival` | 658 | 21 |
 | `look:clerk (any)` | 650 | 17 |
-| `rival` | 650 | 21 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 599 | 10 |
 | `look:lass (any)` | 572 | 22 |
@@ -150,6 +150,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:team_aqua (any)` | 44 | 0 |
 | `class:team_magma (any)` | 44 | 0 |
 | `gardenia` | 44 | 0 |
+| `look:artist (any)` | 44 | 0 |
 | `riley` | 44 | 1 |
 | `backers` | 43 | 0 |
 | `flint` | 43 | 1 |
@@ -190,7 +191,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:school_kid (any)` | 34 | 0 |
 | `class:super_nerd (any)` | 34 | 0 |
 | `clay` | 34 | 3 |
-| `look:artist (any)` | 34 | 0 |
 | `look:expert_m (any)` | 34 | 0 |
 | `mr_briney` | 34 | 1 |
 | `psychic` | 34 | 1 |

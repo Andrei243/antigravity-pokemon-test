@@ -50,7 +50,9 @@
     // to once)
     { "name": "the_second_sun", "cylinder": { "at": [128, 640], "radius": 8, "bottom": 2, "top": 12 }, "script": "SecondSun" },
     // L-1 (CP26): before the palace door the guard counts the badges; eight open the door for good
-    { "name": "the_palace_steps", "box": { "min": [192, 3, 575.6], "max": [200, 8, 579] }, "script": "PalaceGuard" }
+    { "name": "the_palace_steps", "box": { "min": [192, 3, 575.6], "max": [200, 8, 579] }, "script": "PalaceGuard" },
+    // After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7): Miezilă under the arch at midnight
+    { "name": "the_arch_at_midnight", "cylinder": { "at": [110, 640], "radius": 4, "bottom": 2, "top": 12 }, "script": "Midnight" }
   ],
   "zones": [
     {
@@ -189,6 +191,11 @@
     {
       "name": "miezila_glimpse", "at": [102, 4, 640], "yaw": 90, "species": "Miezila", "displayName": "???",
       "lines": ["..."], "shownBy": "FLAG_CARPATHIA_MIEZILA_GLIMPSED"
+    },
+    // After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7): Miezilă under the arch for the length of his meeting
+    {
+      "name": "miezila_arch", "at": [110, 4, 640], "yaw": 90, "species": "Miezila", "displayName": "Miezilă",
+      "lines": ["..."], "shownBy": "FLAG_CARPATHIA_MIEZILA_DOWN"
     }
   ],
   "trees": [

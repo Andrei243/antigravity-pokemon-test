@@ -115,6 +115,7 @@ public class CharmTests
     [InlineData("Designer", "celadon_city_condominiums_3f")]
     [InlineData("Director", "celadon_condominiums_3f")]
     [InlineData("Designer", "lilycove_city_cove_lily_motel_2f")]
+    [InlineData("Designer", "Voioasa_PokemonCenter")]
     public void ADesignerHandsOverEveryCharmDueAndThenNothing(string script, string file)
     {
         // Two regional Pokédexes seen whole: the Oval Charm and the Exp. Charm, one after the other, each as a gift is given

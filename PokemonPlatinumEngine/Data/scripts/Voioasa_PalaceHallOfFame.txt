@@ -21,6 +21,8 @@ script OnEnter
   fade out 0.8
   halloffame
   setflag CarpathiaHallOfFame
+  # The hundredth day after it counted from today (plan 46 · CP27: the rival's verse and the greetings at the window)
+  call carpathia_roamers.Settled
   objective carpathiaHome
   call CarpathiaLeagueAfresh
   halloffame show

@@ -36,6 +36,8 @@ public static class ScriptParser
         "FAINTED", "LEAD_SPECIES", "SECOND_SPECIES",
         "CROSSED_IN",
         "PASSWORD",
+        // The day as a number (plan 46 · CP27: a hundred days after Carpathia's Hall of Fame), the Apricorn Box's count
+        "TODAY",
     };
 
     private static readonly Regex Identifier = new("^[A-Za-z_][A-Za-z0-9_]*$", RegexOptions.Compiled);
@@ -1341,6 +1343,15 @@ public static class ScriptParser
             // The film desk (plan 43 · LF10): `film` opens it and waits; RESULT the films kept
             case "film":
                 return new Instruction { Op = Op.Film, Line = line };
+
+            // A professor's notes (plan 46 · CP27, the chapters' A-1): `notes "doina"` opens them and waits; RESULT 1
+            // where the reader turned to the last page
+            case "notes":
+            {
+                string who = r.Text("whose notes");
+                if (!Models.ProfessorsNotes.Has(who)) throw r.Error($"'{who}' has no notes ({string.Join(", ", Models.ProfessorsNotes.Who)})");
+                return new Instruction { Op = Op.Notes, Line = line, Name = who };
+            }
 
             // A frenzied Noble's fight (plan 23 · Z19): `noble "Kleavor"` begins it with the Noble of that species standing
             // in the place; the script ends there, and the fight's end runs the place's Calmed or DrivenBack

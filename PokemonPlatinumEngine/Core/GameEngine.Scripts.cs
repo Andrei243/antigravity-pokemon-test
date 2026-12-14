@@ -1448,6 +1448,10 @@ public partial class GameEngine
                     // The film desk (plan 43 · LF10): the script waits until it is left
                     game.OpenFilmDesk();
                     break;
+                case ScriptScreen.Notes:
+                    // A professor's notes (plan 46 · CP27): the script waits until they are put down
+                    game.OpenNotes(counter ?? "");
+                    break;
                 case ScriptScreen.CafeCard:
                     // A café's card (plan 43 · LF9): the script waits until it is put away
                     game.OpenCafeCard(counter ?? "");

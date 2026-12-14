@@ -64,5 +64,16 @@ label Beaten
   endscene
   end
 label Won
+  # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): a rematch at 62 to 64, once a day
+  if flag CarpathiaHallOfFame goto Rematch
+label Calm
   say "I carved Doina's door when we were both young and she was already shouting at the sky. Tell her the hinge still holds."
+  end
+label Rematch
+  if flag FLAG_DAILY_CARPATHIA_LEMNARU_REMATCH goto Calm
+  ask "I've been carving all winter, and my team's been growing all winter. Battle me again?"
+  if no goto Calm
+  battle self as "carpathia_lemnaru_rematch"
+  say "Good grain in you. Tomorrow, if you like, we'll see if it splits."
+  setflag FLAG_DAILY_CARPATHIA_LEMNARU_REMATCH
   end

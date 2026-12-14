@@ -48,6 +48,8 @@ label Ridge
   hide ilie_observatory
   setflag FLAG_CARPATHIA_COSTEL_INSIDE
   show costel_observatory
+  # After the Hall of Fame (plan 46 · CP27): the day counted, and the professor's greeting at the window by night (V6)
+  call Afterwards
   if not flag FLAG_CARPATHIA_HAS_SPECTACLES end
   scene "Costel and the spectacles"
   face player costel_observatory
@@ -95,5 +97,73 @@ label Told
 script Costel
   face costel_observatory player
   speaker "Costel"
+  if flag CarpathiaHallOfFame goto Keeper
   say "I'm writing down where the sun set yesterday, to the minute. The professor checks. He always checks."
+  end
+# After the Hall of Fame (plan 46 · CP27, the chapters' A-1): Costel keeps the observatory, the rival with him
+label Keeper
+  say "Eleven spots this morning. I counted twice so he can't say I counted the dust. ...He'd say it anyway."
+  say "His notebook's on the table. Go on, read it. He wrote in it every night. Mostly about the weather. Mostly."
+  end
+
+
+# After the Hall of Fame (plan 46 · CP27; the chapters' A-1 and V6). Called by the arrival once the ridge is behind the
+# player: the hundredth day counted (carpathia_roamers.Settled), and once that has come, or both roamers are caught, the
+# professor's ordinary greeting at the window, at night, once, in a monster's voice. Costel looks up and says nothing.
+# The words are text alone until the user has heard the beast voices
+script Afterwards
+  call carpathia_roamers.Settled
+  if not flag FLAG_CARPATHIA_LONG_AFTER return
+  if flag FLAG_CARPATHIA_WINDOW_ILIE return
+  if time latenight goto Window
+  if not time night return
+label Window
+  scene "A greeting at the window"
+  setflag FLAG_CARPATHIA_WINDOW_ILIE
+  face player costel_observatory
+  text "Costel is writing at the table. Outside, under the dome, something large settles against the wall."
+  cry "Solzmeu"
+  text "{speed 0.4}...shut the door... you're letting the weather in...{pause 0.6}"
+  text "Two eyes like coals look in through the window. Then they are gone, and the glass is dark."
+  text "Costel looks up at the window for a long time. He says nothing, and goes back to his numbers."
+  endscene
+  return
+
+
+# The professor's notebook on the table (the chapters' A-1), read a page at a time once the Hall of Fame is behind the
+# player. The last page is what he wrote about Professor Lupescu; reading it is what Nazdravan waits for (A-7)
+script Notes
+  if not flag CarpathiaHallOfFame goto Working
+  text "Professor Sorescu's notebook lies open on the table beside a cold cup. His spectacles' case is on top of it."
+  notes "ilie"
+  if result != 1 end
+  setflag FLAG_CARPATHIA_READ_ILIES_NOTES
+  end
+label Working
+  text "A notebook full of numbers, and a cold cup of tea. The professor will want it left exactly where it is."
+  end
+
+
+# The rival keeps the observatory's door with Costel after the Hall of Fame (the chapters' A-1)
+script Rival
+  face rival_observatory player
+  speaker "{rival}"
+  say "I keep the door. Costel keeps the numbers. Between us we keep the place the way he'd want it."
+  say "I don't sing at the door. I listen. You'd be surprised what you hear, up here, when you stop talking."
+  # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): the rival's rematch, once a day, at 68 to 70
+  if flag FLAG_DAILY_CARPATHIA_RIVAL_REMATCH end
+  ask "...Or we could stop listening for a bit. One battle, the way we used to. Best teams?"
+  if no end
+  if starter "Lynkit" goto RematchA
+  if starter "Salamint" goto RematchB
+  battle self as "carpathia_rival_observatory_c"
+  goto Rematched
+label RematchA
+  battle self as "carpathia_rival_observatory_a"
+  goto Rematched
+label RematchB
+  battle self as "carpathia_rival_observatory_b"
+label Rematched
+  say "Still you. Fine. Same time tomorrow, and I'll have listened harder."
+  setflag FLAG_DAILY_CARPATHIA_RIVAL_REMATCH
   end

@@ -1,0 +1,102 @@
+{
+  "GymGuide": [
+    {
+      "en": [
+        "Gym Guide"
+      ],
+      "text": [
+        "Ghidul Arenei"
+      ]
+    },
+    {
+      "en": [
+        "Toma's Grass types grow back as fast as you cut them. Fire burns them, and Flying, Ice, Poison and Bug wear them down."
+      ],
+      "text": [
+        "Pokémonii de tip Iarbă ai lui Toma cresc la loc cât de repede îi tai. Focul îi arde, iar Zburător, Gheață, Otravă și Insectă îi tocesc."
+      ]
+    },
+    {
+      "en": [
+        "The Grass Badge! He's gone out to the old forest, to the carved gate. He tells his tale nowhere else."
+      ],
+      "text": [
+        "Insigna Iarbă! A plecat în codrul bătrân, la poarta sculptată. Povestea lui n-o spune în altă parte."
+      ]
+    }
+  ],
+  "Leader": [
+    {
+      "en": [
+        "Toma"
+      ],
+      "text": [
+        "Toma"
+      ]
+    },
+    {
+      "en": [
+        "Mind the floor, I laid it myself. I'm Toma Lemnaru. I carve gates, mostly. Doors, spoons, the odd church."
+      ],
+      "text": [
+        "Ai grijă la podea, am pus-o eu. Sunt Toma Lemnaru. Sculptez porți, mai ales. Uși, linguri, câte o biserică."
+      ]
+    },
+    {
+      "en": [
+        "Wood remembers how it grew. Every ring is a year it held on. Let's see how many rings your team has!"
+      ],
+      "text": [
+        "Lemnul își amintește cum a crescut. Fiecare inel e un an în care a rezistat. Să vedem câte inele are echipa ta!"
+      ]
+    },
+    {
+      "en": [
+        "Clean through the grain. I couldn't have cut it better myself. That's the Grass Badge, carved from a pear tree."
+      ],
+      "text": [
+        "Curat, pe fibră. Nici eu n-aș fi tăiat mai bine. Asta e Insigna Iarbă, sculptată din lemn de păr."
+      ]
+    },
+    {
+      "en": [
+        "{player} received the Grass Badge from Toma!"
+      ],
+      "text": [
+        "{player} a primit Insigna Iarbă de la Toma!"
+      ]
+    },
+    {
+      "en": [
+        "Every leader keeps a tale. Mine is told at the carved gate in the old forest, west of the village. Come and find me."
+      ],
+      "text": [
+        "Fiecare lider păstrează o poveste. A mea se spune la poarta sculptată din codrul bătrân, la vest de sat. Vino să mă găsești."
+      ]
+    },
+    {
+      "en": [
+        "I carved Doina's door when we were both young and she was already shouting at the sky. Tell her the hinge still holds."
+      ],
+      "text": [
+        "I-am sculptat ușa Doinei când eram amândoi tineri și ea deja striga la cer. Spune-i că balamaua încă ține."
+      ]
+    },
+    {
+      "en": [
+        "I've been carving all winter, and my team's been growing all winter. Battle me again?"
+      ],
+      "text": [
+        "Am sculptat toată iarna, și echipa mea a crescut toată iarna. Ne mai luptăm o dată?"
+      ]
+    },
+    {
+      "en": [
+        "Good grain in you. Tomorrow, if you like, we'll see if it splits."
+      ],
+      "text": [
+        "Ai fibră bună. Mâine, dacă vrei, vedem dacă se despică."
+      ]
+    }
+  ]
+}

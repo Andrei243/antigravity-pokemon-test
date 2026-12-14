@@ -1,0 +1,150 @@
+{
+  "GymGuide": [
+    {
+      "en": [
+        "Gym Guide"
+      ],
+      "text": [
+        "Ghidul Arenei"
+      ]
+    },
+    {
+      "en": [
+        "Ecaterina's Ghost types slip past a Normal type's punches and go right through a Fighting type's. Something Dark makes them nervous."
+      ],
+      "text": [
+        "Pokémonii de tip Fantomă ai Ecaterinei se strecoară pe lângă pumnii unui tip Normal și trec prin cei ai unui tip Luptă. Ceva Întunecat îi face să tremure."
+      ]
+    },
+    {
+      "en": [
+        "The Ghost Badge! Did she tell you about the wolf that eats the moon? Then you'll be looking up at night for weeks."
+      ],
+      "text": [
+        "Insigna Fantomă! Ți-a spus de lupul care mănâncă luna? Atunci o să te tot uiți în sus noaptea câteva săptămâni."
+      ]
+    }
+  ],
+  "Leader": [
+    {
+      "en": [
+        "Ecaterina"
+      ],
+      "text": [
+        "Ecaterina"
+      ]
+    },
+    {
+      "en": [
+        "Shh. Listen. Every hall in this castle has a draught, and every draught has a voice. Tonight they're all talking about you."
+      ],
+      "text": [
+        "Șșt. Ascultă. Fiecare sală din castelul ăsta are un curent, și fiecare curent are o voce. În seara asta toate vorbesc despre tine."
+      ]
+    },
+    {
+      "en": [
+        "I'm Ecaterina Umbrescu. I keep the chapel, and the candles, and whatever comes to warm its hands at them."
+      ],
+      "text": [
+        "Sunt Ecaterina Umbrescu. Păzesc capela, și lumânările, și orice vine să-și încălzească mâinile la ele."
+      ]
+    },
+    {
+      "en": [
+        "Professor Lupescu taught me to write down what the old ones say. She never said anything about battling them. Let's see how it goes."
+      ],
+      "text": [
+        "Profesoara Lupescu m-a învățat să notez ce spun bătrânii. N-a zis nimic despre lupta cu ei. Să vedem cum merge."
+      ]
+    },
+    {
+      "en": [
+        "The candles are all leaning toward you. That only happens when they've made up their minds."
+      ],
+      "text": [
+        "Toate lumânările se apleacă spre tine. Asta se întâmplă doar când s-au hotărât."
+      ]
+    },
+    {
+      "en": [
+        "{player} received the Ghost Badge from Ecaterina!"
+      ],
+      "text": [
+        "{player} a primit Insigna Fantomă de la Ecaterina!"
+      ]
+    },
+    {
+      "en": [
+        "Ecaterina pinches out the candles one by one until only the chapel's high window is bright. The moon is coming up over the crag."
+      ],
+      "text": [
+        "Ecaterina stinge lumânările una câte una până rămâne luminoasă doar fereastra înaltă a capelei. Luna răsare peste stâncă."
+      ]
+    },
+    {
+      "en": [
+        "There's a land, the old women say, where there's no sun at all, only a dark sky and the dogs of the dark that live under it."
+      ],
+      "text": [
+        "E un tărâm, zic bătrânele, unde nu e soare deloc, doar un cer întunecat și câinii întunericului care trăiesc sub el."
+      ]
+    },
+    {
+      "en": [
+        "The king of that land sends his vârcolaci up to eat the moon. They bite, and the moon goes red and thin, and everyone below bangs on pots."
+      ],
+      "text": [
+        "Craiul tărâmului ăluia își trimite vârcolacii sus să mănânce luna. Mușcă, și luna se face roșie și subțire, și toți cei de jos bat în oale."
+      ]
+    },
+    {
+      "en": [
+        "But the moon is too hot to hold, or too cold. They always let go. It always comes back whole. That's the part the old women like best."
+      ],
+      "text": [
+        "Dar luna e prea fierbinte ca s-o țină, sau prea rece. Mereu îi dau drumul. Mereu se întoarce întreagă. Partea asta le place cel mai mult bătrânelor."
+      ]
+    },
+    {
+      "en": [
+        "Tell it in a battle and the light goes out of the field. The dark ones fight harder for it, and nobody can quite see where to strike."
+      ],
+      "text": [
+        "Spune-o într-o luptă și lumina se stinge pe câmp. Cei întunecați luptă mai tare pentru ea, și nimeni nu prea vede unde să lovească."
+      ]
+    },
+    {
+      "en": [
+        "I see the lights in the keep upstairs at all hours. Zenith says it's restoration. Nobody restores a castle at three in the morning."
+      ],
+      "text": [
+        "Văd luminile din donjon la toate orele. Zenit zice că e restaurare. Nimeni nu restaurează un castel la trei dimineața."
+      ]
+    },
+    {
+      "en": [
+        "Come back after dark sometime. The chapel's better with the candles lit, and the old ones are better company than they look."
+      ],
+      "text": [
+        "Mai vino după lăsarea întunericului. Capela e mai frumoasă cu lumânările aprinse, iar bătrânii sunt o companie mai bună decât par."
+      ]
+    },
+    {
+      "en": [
+        "The candles are lit and the old ones are listening. Will you battle me again?"
+      ],
+      "text": [
+        "Lumânările sunt aprinse și bătrânii ascultă. Te mai lupți o dată cu mine?"
+      ]
+    },
+    {
+      "en": [
+        "The old ones approve. Come back tomorrow night, they'll want to see it again."
+      ],
+      "text": [
+        "Bătrânii sunt mulțumiți. Vino mâine seară, o să vrea s-o mai vadă."
+      ]
+    }
+  ]
+}

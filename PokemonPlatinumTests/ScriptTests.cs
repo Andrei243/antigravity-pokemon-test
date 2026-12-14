@@ -327,6 +327,7 @@ public class ScriptTests
           neighbour battle
           neighbour take
           film
+          notes "doina"
           noble "Kleavor"
           train open
           train drill

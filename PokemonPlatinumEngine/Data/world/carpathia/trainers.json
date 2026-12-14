@@ -4642,5 +4642,814 @@
         "personality": 322971612
       }
     ]
+  },
+  {
+    "id": "carpathia_valureanu_rematch",
+    "name": "Nicoleta",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 5120,
+    "party": [
+      {
+        "species": "Racoroi",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 2864579323
+      },
+      {
+        "species": "Calutregal",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 3719901805
+      },
+      {
+        "species": "Delfinora",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 1152410583
+      },
+      {
+        "species": "Somnoros",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 867652417
+      },
+      {
+        "species": "Stiucon",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 2916337378
+      },
+      {
+        "species": "Belugrand",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 3671389812
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stufaru_rematch",
+    "name": "Pavel",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 5120,
+    "party": [
+      {
+        "species": "Porumbor",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 1014927797
+      },
+      {
+        "species": "Vantoroi",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 1266262307
+      },
+      {
+        "species": "Huhurez",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 3530616985
+      },
+      {
+        "species": "Acviltor",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 2776088591
+      },
+      {
+        "species": "Hatzegon",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 991122860
+      },
+      {
+        "species": "Starcarno",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 1276405050
+      }
+    ]
+  },
+  {
+    "id": "carpathia_chipescu_rematch",
+    "name": "Octavian",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 5120,
+    "party": [
+      {
+        "species": "Carturel",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 2573988914
+      },
+      {
+        "species": "Covoron",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 4000105636
+      },
+      {
+        "species": "Orologiu",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 2003146014
+      },
+      {
+        "species": "Cerbanor",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 6464904
+      },
+      {
+        "species": "Coloanfinit",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 2651205675
+      },
+      {
+        "species": "Babelossus",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 3909157053
+      }
+    ]
+  },
+  {
+    "id": "carpathia_stancu_rematch",
+    "name": "Vasile",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 5120,
+    "party": [
+      {
+        "species": "Coltarina",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 3162615035
+      },
+      {
+        "species": "Cremenor",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 3414596717
+      },
+      {
+        "species": "Cornviper",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 1385156055
+      },
+      {
+        "species": "Zaganul",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 629734721
+      },
+      {
+        "species": "Hategant",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 3152832738
+      },
+      {
+        "species": "Capraneagra",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 3437975668
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ghetaru_rematch",
+    "name": "Viorica",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 5120,
+    "party": [
+      {
+        "species": "Nameton",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 3172399866
+      },
+      {
+        "species": "Babadochia",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 3390163564
+      },
+      {
+        "species": "Grindinel",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 1394121686
+      },
+      {
+        "species": "Bradonor",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 606055232
+      },
+      {
+        "species": "Zimbrunt",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 3128639203
+      },
+      {
+        "species": "Stalaghet",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 3447459445
+      }
+    ]
+  },
+  {
+    "id": "carpathia_lemnaru_rematch",
+    "name": "Toma",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 5120,
+    "party": [
+      {
+        "species": "Hribarde",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 2797763969
+      },
+      {
+        "species": "Stejaron",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 3519368471
+      },
+      {
+        "species": "Caprioara",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 1221336237
+      },
+      {
+        "species": "Panusa",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 1070279739
+      },
+      {
+        "species": "Cerbanor",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 2712648088
+      },
+      {
+        "species": "Poartaur",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 3601369358
+      }
+    ]
+  },
+  {
+    "id": "carpathia_cantarescu_rematch",
+    "name": "Lavinia",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 5120,
+    "party": [
+      {
+        "species": "Clopotitan",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 3385071981
+      },
+      {
+        "species": "Cobzar",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 3200461307
+      },
+      {
+        "species": "Privigale",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 667580481
+      },
+      {
+        "species": "Doinatoare",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 1355630807
+      },
+      {
+        "species": "Calusar",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 3467238772
+      },
+      {
+        "species": "Tambalon",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 3115249122
+      }
+    ]
+  },
+  {
+    "id": "carpathia_umbrescu_rematch",
+    "name": "Ecaterina",
+    "class": "Leader",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 5120,
+    "party": [
+      {
+        "species": "Panusa",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 1825400066
+      },
+      {
+        "species": "Mascaron",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 466245012
+      },
+      {
+        "species": "Strigoion",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 2193818670
+      },
+      {
+        "species": "Pricolici",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 4123276472
+      },
+      {
+        "species": "Carturel",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 1805689115
+      },
+      {
+        "species": "Cetatoare",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 480743821
+      }
+    ]
+  },
+  {
+    "id": "carpathia_nopteanu_rematch",
+    "name": "Costache",
+    "class": "Elite Four",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 7920,
+    "tales": [
+      "varcolac"
+    ],
+    "party": [
+      {
+        "species": "Huhurez",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 1982305802
+      },
+      {
+        "species": "Motanor",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 18917020
+      },
+      {
+        "species": "Vulpoi",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 2552887078
+      },
+      {
+        "species": "Stiucon",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 4012820400
+      },
+      {
+        "species": "Pricolici",
+        "level": 66,
+        "ivScale": 31,
+        "personality": 1900696083
+      }
+    ]
+  },
+  {
+    "id": "carpathia_vatafu_rematch",
+    "name": "Ion",
+    "class": "Elite Four",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 8040,
+    "tales": [
+      "ielele"
+    ],
+    "party": [
+      {
+        "species": "Cocosor",
+        "level": 65,
+        "ivScale": 31,
+        "personality": 3355207307
+      },
+      {
+        "species": "Capraneagra",
+        "level": 65,
+        "ivScale": 31,
+        "personality": 2969261597
+      },
+      {
+        "species": "Mistretor",
+        "level": 65,
+        "ivScale": 31,
+        "personality": 703727527
+      },
+      {
+        "species": "Tobosar",
+        "level": 65,
+        "ivScale": 31,
+        "personality": 1593128753
+      },
+      {
+        "species": "Calusar",
+        "level": 67,
+        "ivScale": 31,
+        "personality": 3230769810
+      }
+    ]
+  },
+  {
+    "id": "carpathia_florescu_rematch",
+    "name": "Rodica",
+    "class": "Elite Four",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 8160,
+    "tales": [
+      "sanziene"
+    ],
+    "party": [
+      {
+        "species": "Martisoara",
+        "level": 66,
+        "ivScale": 31,
+        "personality": 2053129318
+      },
+      {
+        "species": "Coltarina",
+        "level": 66,
+        "ivScale": 31,
+        "personality": 224883952
+      },
+      {
+        "species": "Izvorana",
+        "level": 66,
+        "ivScale": 31,
+        "personality": 2490246474
+      },
+      {
+        "species": "Stelar",
+        "level": 66,
+        "ivScale": 31,
+        "personality": 3815314908
+      },
+      {
+        "species": "Spiriduke",
+        "level": 68,
+        "ivScale": 31,
+        "personality": 2098036863
+      }
+    ]
+  },
+  {
+    "id": "carpathia_glodeanu_rematch",
+    "name": "Dumitru",
+    "class": "Elite Four",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 8160,
+    "tales": [
+      "uriasi"
+    ],
+    "party": [
+      {
+        "species": "Ulcior",
+        "level": 66,
+        "ivScale": 31,
+        "personality": 1208075931
+      },
+      {
+        "species": "Cartiton",
+        "level": 66,
+        "ivScale": 31,
+        "personality": 1057420813
+      },
+      {
+        "species": "Dunaroi",
+        "level": 66,
+        "ivScale": 31,
+        "personality": 2786043831
+      },
+      {
+        "species": "Zimbrunt",
+        "level": 66,
+        "ivScale": 31,
+        "personality": 3507001121
+      },
+      {
+        "species": "Namolcan",
+        "level": 68,
+        "ivScale": 31,
+        "personality": 1332478594
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ruxandra_rematch",
+    "name": "Ruxandra",
+    "class": "Champion",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 14000,
+    "tales": [
+      "draco"
+    ],
+    "masks": [
+      "stag"
+    ],
+    "party": [
+      {
+        "species": "Acviltor",
+        "level": 70,
+        "ivScale": 31,
+        "personality": 1050788415
+      },
+      {
+        "species": "Babelossus",
+        "level": 70,
+        "ivScale": 31,
+        "personality": 1235677865
+      },
+      {
+        "species": "Clopotitan",
+        "level": 70,
+        "ivScale": 31,
+        "personality": 3501171475
+      },
+      {
+        "species": "Strigoion",
+        "level": 70,
+        "ivScale": 31,
+        "personality": 2812842885
+      },
+      {
+        "species": "Sanziana",
+        "level": 70,
+        "ivScale": 31,
+        "personality": 969672230
+      },
+      {
+        "species": "Stimalaur",
+        "level": 70,
+        "ivScale": 31,
+        "personality": 1321940656
+      }
+    ]
+  },
+  {
+    "id": "carpathia_rival_observatory_a",
+    "name": "Radu",
+    "class": "Rival",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 7000,
+    "tales": [
+      "miorita"
+    ],
+    "party": [
+      {
+        "species": "Privigale",
+        "level": 68,
+        "ivScale": 31,
+        "personality": 1220351186
+      },
+      {
+        "species": "Mioritar",
+        "level": 68,
+        "ivScale": 31,
+        "personality": 1069163588
+      },
+      {
+        "species": "Acviltor",
+        "level": 68,
+        "ivScale": 31,
+        "personality": 2796779006
+      },
+      {
+        "species": "Cremenor",
+        "level": 68,
+        "ivScale": 31,
+        "personality": 3518252392
+      },
+      {
+        "species": "Fierander",
+        "level": 70,
+        "ivScale": 31,
+        "personality": 1339085003
+      }
+    ]
+  },
+  {
+    "id": "carpathia_rival_observatory_b",
+    "name": "Radu",
+    "class": "Rival",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 7000,
+    "tales": [
+      "miorita"
+    ],
+    "party": [
+      {
+        "species": "Privigale",
+        "level": 68,
+        "ivScale": 31,
+        "personality": 1670399761
+      },
+      {
+        "species": "Mioritar",
+        "level": 68,
+        "ivScale": 31,
+        "personality": 345470855
+      },
+      {
+        "species": "Acviltor",
+        "level": 68,
+        "ivScale": 31,
+        "personality": 2375951933
+      },
+      {
+        "species": "Cremenor",
+        "level": 68,
+        "ivScale": 31,
+        "personality": 4204336811
+      },
+      {
+        "species": "Buciumbill",
+        "level": 70,
+        "ivScale": 31,
+        "personality": 1694335752
+      }
+    ]
+  },
+  {
+    "id": "carpathia_rival_observatory_c",
+    "name": "Radu",
+    "class": "Rival",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 7000,
+    "tales": [
+      "miorita"
+    ],
+    "party": [
+      {
+        "species": "Privigale",
+        "level": 68,
+        "ivScale": 31,
+        "personality": 2055960144
+      },
+      {
+        "species": "Mioritar",
+        "level": 68,
+        "ivScale": 31,
+        "personality": 227296966
+      },
+      {
+        "species": "Acviltor",
+        "level": 68,
+        "ivScale": 31,
+        "personality": 2491750268
+      },
+      {
+        "species": "Cremenor",
+        "level": 68,
+        "ivScale": 31,
+        "personality": 3816957930
+      },
+      {
+        "species": "Codrulynx",
+        "level": 70,
+        "ivScale": 31,
+        "personality": 2112270921
+      }
+    ]
   }
 ]

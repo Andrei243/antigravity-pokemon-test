@@ -91,3 +91,42 @@ script CountTheBadges
   setflag FLAG_CARPATHIA_PALACE_OPEN
   objective carpathiaLeague
   return
+
+
+# After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7 and section 9): Miezilă, the middle
+# brother, under the arch at midnight once Murgilă has been caught or beaten. Battled at 67 and catchable; beaten or run
+# from, he stands there again another midnight.
+script Midnight
+  if not flag CarpathiaHallOfFame end
+  if flag FLAG_CARPATHIA_MIEZILA_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_MIEZILA_GONE end
+  if not flag FLAG_CARPATHIA_MURGILA_MET end
+  if not time latenight end
+  scene "The brother of midnight"
+  letterbox on
+  camera look voioasa_arch 1.2
+  text "The boulevard is empty. Every window is dark, and even the fountains have stopped. The arch stands black against the stars."
+  effect ripple 0 0 1.2
+  cry "Miezila"
+  setflag FLAG_CARPATHIA_MIEZILA_DOWN
+  show miezila_arch
+  effect burst 0 0
+  text "Under the arch stands something huge and night-black, a silver crescent between its horns, its eyes shut. The air round it doesn't move at all."
+  letterbox off
+  wildbattle "Miezila" 67 canlose
+  setflag FLAG_DAILY_CARPATHIA_MIEZILA_GONE
+  clearflag FLAG_CARPATHIA_MIEZILA_DOWN
+  hide miezila_arch
+  camera release 0.6
+  if result == 3 goto MiezilaCaught
+  if result == 1 setflag FLAG_CARPATHIA_MIEZILA_MET
+  text "When you look again the arch is empty, and the fountains start up all at once. It will stand there again at another midnight."
+  endscene
+  end
+label MiezilaCaught
+  setflag FLAG_CARPATHIA_MIEZILA_MET
+  setflag FLAG_CARPATHIA_MIEZILA_CAUGHT
+  text "The fountains start up all at once. Somewhere a clock strikes one, and the city breathes out."
+  endscene
+  end

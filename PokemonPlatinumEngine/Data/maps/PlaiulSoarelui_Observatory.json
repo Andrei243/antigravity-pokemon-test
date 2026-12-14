@@ -130,7 +130,23 @@
       "facing": "Left",
       "script": "Costel",
       "shownBy": "FLAG_CARPATHIA_COSTEL_INSIDE"
+    },
+    {
+      "id": "rival_observatory",
+      "name": "{rival}",
+      "npcType": "Rival:ilinca:radu",
+      "x": 8,
+      "y": 10,
+      "facing": "Down",
+      "script": "Rival",
+      "shownBy": "CarpathiaHallOfFame"
     }
+  ],
+  "tileScripts": [
+    { "x": 2, "y": 6, "script": "Notes" },
+    { "x": 3, "y": 6, "script": "Notes" },
+    { "x": 2, "y": 7, "script": "Notes" },
+    { "x": 3, "y": 7, "script": "Notes" }
   ],
   "wildEncounters": []
 }

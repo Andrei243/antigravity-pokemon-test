@@ -64,5 +64,16 @@ label Beaten
   endscene
   end
 label Won
+  # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): a rematch at 62 to 64, once a day
+  if flag CarpathiaHallOfFame goto Rematch
+label Calm
   say "Ilie says my ice grows by the weather. The weather says nothing. The ice says a finger a year, and I believe the ice."
+  end
+label Rematch
+  if flag FLAG_DAILY_CARPATHIA_GHETARU_REMATCH goto Calm
+  ask "The ice has grown its finger this year. So has my team. Shall we test it?"
+  if no goto Calm
+  battle self as "carpathia_ghetaru_rematch"
+  say "Clean break. The ice will have closed over by tomorrow. Come and crack it again."
+  setflag FLAG_DAILY_CARPATHIA_GHETARU_REMATCH
   end

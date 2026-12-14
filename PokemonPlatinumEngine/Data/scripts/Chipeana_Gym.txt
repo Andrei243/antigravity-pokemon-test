@@ -63,5 +63,16 @@ label Beaten
   endscene
   end
 label Won
+  # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): a rematch at 62 to 64, once a day
+  if flag CarpathiaHallOfFame goto Rematch
+label Calm
   say "The faces weather a finger's width a lifetime. I measure them every spring. This year, for the first time, they didn't."
+  end
+label Rematch
+  if flag FLAG_DAILY_CARPATHIA_CHIPESCU_REMATCH goto Calm
+  ask "I saw you coming in the stone this morning. I didn't see who won. Shall we find out?"
+  if no goto Calm
+  battle self as "carpathia_chipescu_rematch"
+  say "The faces kept their thoughts to themselves again. Come back tomorrow and ask them."
+  setflag FLAG_DAILY_CARPATHIA_CHIPESCU_REMATCH
   end

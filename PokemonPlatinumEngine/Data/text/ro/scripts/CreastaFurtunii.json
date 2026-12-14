@@ -1,0 +1,436 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "The tunnel opens onto the crest. Hail rattles on the rock, and the whole sky is dark at sunset."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "In the middle of the crest a dragon with three heads strains against chains of braided lightning, staked into the rock."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "A book is chained to its back. Thunder walks down the tunnel behind you."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "There is nobody else here. A frame of brass rings and mirrors, half built. A glass cabinet, locked."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "And at the crest's edge, over the lake, a lantern left burning, a length of chain beside it running down over the edge."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "The three heads turn. It sees you."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "..."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Out of the white: the storm, and the rock under one knee. Footsteps, from two sides of the crest."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Professor Sorescu"
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Easy. Easy. Let me see them. ...There. A lantern's worth of light, and a drop from the flask. They'll stand."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Professor Lupescu"
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Hold still. I've a flask too. Older than his, and better. There."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Professor Sorescu"
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "I had a feeling."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Professor Lupescu"
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "So did I."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Professor Lupescu"
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "We can't unbind it. Nobody can. But we can hold it. Give me the Book, {player}."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "The Book of Tales opens by itself in her hands, to two pages side by side."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Professor Sorescu"
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "The sun cannot set. The Zmeu took it into his mouth and would not give it back, and the day stood still."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Professor Lupescu"
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "And the moon went dark, for the Vârcolac had eaten it, and every wolf in the valley lay down to wait."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Gold spreads across the sky on one side of the crest, deep blue on the other. The storm quiets into a weather."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "The chains brighten. Furtunaur sinks to the rock."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Then the lightning turns on them."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Where the professor stood, a great golden beast with a sun-disc at its shoulders. Where the other stood, a night-blue one, a crescent in its jaws."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "A scarf is caught in the dark one's mane. On the rock, a pair of spectacles."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "For one heartbeat, at the crest's far edge, three tall pale figures stand side by side. Two threads drift down in the wind."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Then they are gone."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "The crest is still. The east goes grey, then pale, and Ruxandra is standing in the tunnel's mouth with her horn under her arm, not playing it."
+      ],
+      "text": [
+        "Creasta e nemișcată. Răsăritul se face cenușiu, apoi palid, iar Ruxandra stă la gura tunelului cu bucinul sub braț, fără să cânte din el."
+      ]
+    },
+    {
+      "en": [
+        "Something light and quick comes up the far side of the crest with the first light on its back, a morning star hung in its branches. It looks at Ruxandra, a long moment, and then at you."
+      ],
+      "text": [
+        "Ceva ușor și iute urcă pe partea cealaltă a crestei cu prima lumină pe spinare și cu un luceafăr agățat între ramuri. Se uită la Ruxandra, o clipă lungă, apoi la tine."
+      ]
+    },
+    {
+      "en": [
+        "It turns into the sunrise and is gone in it. Ruxandra lets out her breath. It will come up again at another dawn."
+      ],
+      "text": [
+        "Se întoarce spre răsărit și se pierde în el. Ruxandra răsuflă. O să urce iar, într-o altă dimineață."
+      ]
+    },
+    {
+      "en": [
+        "The sun is up. Ruxandra puts the horn to her lips and plays one long note, the dawn song's first, and goes back down the tunnel without a word."
+      ],
+      "text": [
+        "Soarele a răsărit. Ruxandra duce bucinul la buze, cântă o singură notă lungă, prima din cântecul zorilor, și coboară înapoi în tunel fără un cuvânt."
+      ]
+    }
+  ],
+  "Furtunaur": [
+    {
+      "en": [
+        "Furtunaur strains against its brightened chains, held between the sun's light and the night's."
+      ],
+      "text": [
+        ""
+      ]
+    }
+  ],
+  "SecondFight": [
+    {
+      "en": [
+        "The Stillers' cabinet has a drawer standing open. Inside, a box of Ultra Balls."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Furtunaur sags in its chains, and the chains hold it up. It will not be let fall. It rises again, slowly."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Your team is spent, but the light and the night hold the dragon in its place. It isn't going anywhere."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Furtunaur falls, and its chains break into light. It lies down on the crest, its three heads on the rock, and stays."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "The chains break into light."
+      ],
+      "text": [
+        ""
+      ]
+    }
+  ],
+  "TheRoamersLeave": [
+    {
+      "en": [
+        "The storm clears into a cold clear night. The moon is up, and the sun's last red lies behind the ridge."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "The golden beast growls. Inside the growl, for a moment, there are words: the sun does not stand still."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "The dark one answers with four notes of a tune. A tune hummed once over a kettle in a lab full of books."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "The golden one goes off the crest's east edge in a gust of heat. The dark one runs down the western screes."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Furtunaur's chained book has fallen open on the rock. Its pages turn in the wind, and stop."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "The glass cabinet's lock has broken with the chains. Its stolen scenes drift out as light, away to the north."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Footsteps in the tunnel. Ruxandra comes out onto the crest, and the rival behind her."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "The rival sees the scarf on the rock, and the spectacles, and says nothing at all."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Ruxandra"
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Bring these to the observatory. Then come to the capital when you have all eight."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "{player} took Professor Sorescu's spectacles."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "{player} picked up Professor Lupescu's scarf as well."
+      ],
+      "text": [
+        ""
+      ]
+    }
+  ],
+  "FurtunaurLies": [
+    {
+      "en": [
+        "Furtunaur lies on the crest with its three heads on the rock. Its breath is a warm wind. It watches the sky."
+      ],
+      "text": [
+        ""
+      ]
+    }
+  ]
+}

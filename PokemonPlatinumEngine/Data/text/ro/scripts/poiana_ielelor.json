@@ -56,5 +56,39 @@
         "Asta e povestea mea. Ai grijă de barcă la întoarcere. Noaptea stuful se mută din loc. Sau îl mută zânele."
       ]
     }
+  ],
+  "NightDance": [
+    {
+      "en": [
+        "The reeds are silver under the moon. Out in the meadow a ring of grass lies trampled flat, and it is glowing faintly, as if it remembered feet."
+      ],
+      "text": [
+        "Stuful e argintiu sub lună. În mijlocul poienii, un cerc de iarbă stă călcat la pământ și strălucește slab, ca și cum și-ar aminti de pași."
+      ]
+    },
+    {
+      "en": [
+        "Three white shapes come down into the ring, hand in hand, and begin to turn. They are singing the end of the rival's verse, the part nobody remembered."
+      ],
+      "text": [
+        "Trei forme albe coboară în cerc, mână în mână, și încep să se rotească. Cântă sfârșitul versului, partea pe care n-o mai ținea minte nimeni."
+      ]
+    },
+    {
+      "en": [
+        "The three let go of each other's hands and are mist on the reeds. They will dance here again another night."
+      ],
+      "text": [
+        "Cele trei își dau drumul la mâini și se fac ceață peste stuf. O să danseze iar aici, într-o altă noapte."
+      ]
+    },
+    {
+      "en": [
+        "The ring of grass goes dark. The reeds stand up again, slowly, one by one."
+      ],
+      "text": [
+        "Cercul de iarbă se întunecă. Stuful se ridică la loc, încet, fir cu fir."
+      ]
+    }
   ]
 }

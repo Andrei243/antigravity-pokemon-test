@@ -34,7 +34,7 @@ label Again
   scene "RuxandraAgain"
   say "Back from the heights, Champion? Good. A horn sounds better with someone to answer it."
   say "Same tune as before, but I've learned a verse or two since. Let's hear yours."
-  battle self as "carpathia_ruxandra"
+  battle self as "carpathia_ruxandra_rematch"
   say "Still the dawn. Every time. Go on through, the Hall remembers you."
   setflag FLAG_CARPATHIA_DEFEATED_RUXANDRA
   endscene

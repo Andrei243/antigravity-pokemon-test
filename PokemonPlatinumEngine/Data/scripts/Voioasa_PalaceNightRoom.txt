@@ -10,7 +10,10 @@ script Costache
   scene "Costache of the Elite Four"
   say "Evening. I'm Costache. Forty years I walked the old town at night with a lantern, calling the hours."
   say "You learn the dark that way. Who's out in it, and why, and what's waiting round the corner. Let's see what you're made of when the lamps go out."
+  # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): the team at 64 to 68
+  if flag CarpathiaHallOfFame goto Rematch
   battle self as "carpathia_nopteanu"
+label Fought
   say "Well. You walk the dark as if you'd brought your own lantern. Go on through."
   if var VAR_CARPATHIA_RIDGE < 4 goto Beaten
   say "That tale, the wolf that eats the moon. Lupescu taught it to me, years ago, on a night like this one. Tell her it still works, when you see her."
@@ -21,3 +24,6 @@ label Beaten
 label Won
   say "The door's open. Mind the step, it's dark through there. It's always dark through there."
   end
+label Rematch
+  battle self as "carpathia_nopteanu_rematch"
+  goto Fought

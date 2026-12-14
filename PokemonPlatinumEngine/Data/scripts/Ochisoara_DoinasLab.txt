@@ -54,6 +54,8 @@ label Ridge
   hide doina_lab
   clearflag FLAG_CARPATHIA_HIDE_MARA_LAB
   show mara_lab
+  # After the Hall of Fame (plan 46 · CP27): the day counted, and the professor's greeting at the window by night (V6)
+  call Afterwards
   if not flag FLAG_CARPATHIA_HAS_SCARF end
   scene "Mara and the scarf"
   face player mara_lab
@@ -92,5 +94,48 @@ label Country
 script Mara
   face mara_lab player
   speaker "Mara"
+  if flag CarpathiaHallOfFame goto Keeper
   say "Did I do it right, the lesson? I practised on the professor's hat stand. It never ran away, though."
+  end
+# After the Hall of Fame (plan 46 · CP27, the chapters' A-1): Mara keeps the lab
+label Keeper
+  say "I open the lab every morning at eight, the way she did. Somebody might come with a tale. Somebody usually does."
+  say "Her notes are still on the table. I haven't moved them. You can read them, if you like. She never minded."
+  end
+
+
+# After the Hall of Fame (plan 46 · CP27; the chapters' A-1 and V6). Called by the arrival once the ridge is behind the
+# player: the hundredth day after the Hall of Fame counted (carpathia_roamers.Settled), and once that has come, or both
+# roamers are caught, the professor's ordinary greeting at the window, at night, once, in a monster's voice. Mara looks
+# up and says nothing. The words are text alone until the user has heard the beast voices
+script Afterwards
+  call carpathia_roamers.Settled
+  if not flag FLAG_CARPATHIA_LONG_AFTER return
+  if flag FLAG_CARPATHIA_WINDOW_DOINA return
+  if time latenight goto Window
+  if not time night return
+label Window
+  scene "A greeting at the window"
+  setflag FLAG_CARPATHIA_WINDOW_DOINA
+  face player mara_lab
+  text "Mara is reading at the table by the lamp. Outside, something moves past the window, slowly."
+  cry "Lunacolac"
+  text "{speed 0.4}...come in... mind the books...{pause 0.6}"
+  text "Two pale eyes look in at the dark glass. Then they are gone."
+  text "Mara looks up at the window for a long time. She says nothing, and turns the page."
+  endscene
+  return
+
+
+# The professor's notes on the table (the chapters' A-1), read a page at a time once the Hall of Fame is behind the
+# player. The last page is what she wrote about Professor Sorescu
+script Notes
+  if not flag CarpathiaHallOfFame goto Working
+  text "Professor Lupescu's notebooks lie open on the table, where she left them. The pen is still beside them."
+  notes "doina"
+  if result != 1 end
+  setflag FLAG_CARPATHIA_READ_DOINAS_NOTES
+  end
+label Working
+  text "Notebooks, stacked as high as the lamp, every one full. Better not touch them while the professor is working."
   end

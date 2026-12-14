@@ -17,3 +17,22 @@ script LunacolacSeen
   text "{speed 0.4}...a body...{pause 0.6}"
   text "Then it is running, low and silent, and the dark takes it."
   end
+
+
+# After the Hall of Fame (plan 46 · CP27): the hundredth day counted from the first time it is asked after the Hall of
+# Fame (the Hall of Fame's own scene sets it as well), and FLAG_CARPATHIA_LONG_AFTER set once that day has come, or once
+# both roamers are caught: what the rival's verse at the sanctuary (A-4) and the greetings at the window (V6) wait for.
+# It says nothing; the labs' and the sanctuary's arrivals call it
+script Settled
+  if not flag CarpathiaHallOfFame return
+  if flag FLAG_CARPATHIA_LONG_AFTER return
+  if var VAR_CARPATHIA_HUNDREDTH_DAY != 0 goto Counted
+  setvar VAR_CARPATHIA_HUNDREDTH_DAY TODAY
+  addvar VAR_CARPATHIA_HUNDREDTH_DAY 100
+label Counted
+  if var TODAY >= VAR_CARPATHIA_HUNDREDTH_DAY goto Long
+  if not caught "Solzmeu" return
+  if not caught "Lunacolac" return
+label Long
+  setflag FLAG_CARPATHIA_LONG_AFTER
+  return

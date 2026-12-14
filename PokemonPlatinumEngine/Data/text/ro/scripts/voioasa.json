@@ -1,4 +1,118 @@
 {
+  "SecondSun": [
+    {
+      "en": [
+        "The sun went down behind the hills a while ago. And yet, inside the arch, a second sun is rising."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "All along the boulevard, people have stopped where they stood. Gold light spills out of the arch and over the paving, and nobody's shadow points the right way."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Sabina"
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "You again. Do you like it? Every lamp in the capital, caught in a hundred mirrors and given back. A sunrise, at dusk."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "The port was a rehearsal. This is the dress rehearsal. And you've walked onto my stage."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "No partner tonight? Then it's just the two of us. Good. I'd rather not be interrupted."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Sabina"
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Well. Bravo, as they say at the opera across the square."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Keep your dusk, then. The real dawn won't be here. It will be on the ridge, under the storm, and it will not end. There will be no mirrors to break."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "You think I hate the winter? I never minded the cold. It was only ever the dark."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "The mirrors go dark all at once."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "For a moment, under the arch, something stands where the false sun was: a huge black shape with a pale crescent between its horns, its eyes shut, as if it were asleep on its feet."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Then it is gone, and real midnight comes down on the capital all at once. Lamps go on in the windows. Somewhere a clock strikes twelve."
+      ],
+      "text": [
+        ""
+      ]
+    },
+    {
+      "en": [
+        "Sabina is nowhere to be seen."
+      ],
+      "text": [
+        ""
+      ]
+    }
+  ],
   "PalaceGuard": [
     {
       "en": [
@@ -66,6 +180,40 @@
       ],
       "text": [
         "Atunci palatul îți e deschis. Elita celor Patru așteaptă înăuntru, sală după sală, iar Campionul după ei."
+      ]
+    }
+  ],
+  "Midnight": [
+    {
+      "en": [
+        "The boulevard is empty. Every window is dark, and even the fountains have stopped. The arch stands black against the stars."
+      ],
+      "text": [
+        "Bulevardul e pustiu. Toate ferestrele sunt întunecate, și până și fântânile s-au oprit. Arcul stă negru pe fundalul stelelor."
+      ]
+    },
+    {
+      "en": [
+        "Under the arch stands something huge and night-black, a silver crescent between its horns, its eyes shut. The air round it doesn't move at all."
+      ],
+      "text": [
+        "Sub arc stă ceva uriaș și negru ca noaptea, cu o seceră de argint între coarne și ochii închiși. Aerul din jurul lui nu se mișcă deloc."
+      ]
+    },
+    {
+      "en": [
+        "When you look again the arch is empty, and the fountains start up all at once. It will stand there again at another midnight."
+      ],
+      "text": [
+        "Când te uiți din nou, arcul e gol, iar fântânile pornesc toate deodată. O să stea iar acolo, într-un alt miez de noapte."
+      ]
+    },
+    {
+      "en": [
+        "The fountains start up all at once. Somewhere a clock strikes one, and the city breathes out."
+      ],
+      "text": [
+        "Fântânile pornesc toate deodată. Undeva bate ceasul ora unu, și orașul răsuflă."
       ]
     }
   ]

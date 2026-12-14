@@ -163,5 +163,11 @@
       ]
     }
   ],
+  "tileScripts": [
+    { "x": 2, "y": 6, "script": "Notes" },
+    { "x": 3, "y": 6, "script": "Notes" },
+    { "x": 2, "y": 7, "script": "Notes" },
+    { "x": 3, "y": 7, "script": "Notes" }
+  ],
   "wildEncounters": []
 }

@@ -75,5 +75,16 @@ label Beaten
   endscene
   end
 label Won
+  # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): a rematch at 62 to 64, once a day
+  if flag CarpathiaHallOfFame goto Rematch
+label Calm
   say "Come to a performance some evening. Sit at the back. The sound is better there, whatever the tickets say."
+  end
+label Rematch
+  if flag FLAG_DAILY_CARPATHIA_CANTARESCU_REMATCH goto Calm
+  ask "There's an encore owed, Champion. The hall's empty and the acoustics are perfect. Shall we?"
+  if no goto Calm
+  battle self as "carpathia_cantarescu_rematch"
+  say "Bravo. The stage is yours again tomorrow, if you want it."
+  setflag FLAG_DAILY_CARPATHIA_CANTARESCU_REMATCH
   end
