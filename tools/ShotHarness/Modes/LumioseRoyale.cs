@@ -81,7 +81,7 @@ partial class Harness
         }
 
         // Vert at night, from below its plaza, out of both challengers' sight
-        At(Royale.MapName, 64, 112, Direction.Up);
+        At(Royale.MapName, 64, 109, Direction.Up);
         Frames(240);
         game.LocationSign.Hide();
         Frames(2);

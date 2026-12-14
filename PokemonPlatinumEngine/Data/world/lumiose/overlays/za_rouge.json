@@ -9,6 +9,8 @@
   // A zone of the Z-A Royale (plan 23 · Z23): by night its challengers stand at their slots, each the night's draw from
   // royale.json (the overlay's people only hold the place, the look and the lines), and the Royale's panel shows
   "royaleZone": true,
+  // Its battles, the Royale's among them, are fought on the city's stage, not a meadow's
+  "battleArena": "City",
   // Z2's tower, fountains, lamps and benches, moved with the city
   "props": [
     { "type": "Fountain", "x": 152, "y": 106, "width": 3, "depth": 3 }
