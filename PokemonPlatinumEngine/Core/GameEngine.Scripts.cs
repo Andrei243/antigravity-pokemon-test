@@ -154,6 +154,8 @@ public partial class GameEngine
         TimeTheArrival();
         // A Remix run's wild tables lie over the place come to, a map made afresh since the game began too (plan 13 · V15)
         flow.Map.Tables = Remix.For(flow.Run);
+        // The Z-A Royale's slots laid for tonight before anyone there could look for the player (plan 23 · Z23)
+        KeepTheRoyale();
         // Coming to a place is the fifth moment of an autosave, written once the place's own script has ended (plan 12 · Q3)
         AutosaveSoon(AutosaveMoment.Arrival);
         // The Pokégear's radio is off once a door has been gone through (plan 20 · J3)

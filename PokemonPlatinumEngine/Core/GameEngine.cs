@@ -580,6 +580,7 @@ public partial class GameEngine
         flow.Apricorns.Clear();
         flow.SafariObjects.Clear();
         flow.Crafting.Clear();
+        flow.Royale.Load(null);
         flow.Care.Clear();
         flow.Stroll = new StrollSave();
         flow.Gifts.Clear();
@@ -875,6 +876,7 @@ public partial class GameEngine
         flow.Apricorns.Load(save.Apricorns);
         flow.SafariObjects.Load(save.SafariObjects);
         flow.Crafting.Load(save.Crafting);
+        flow.Royale.Load(save.Royale);
         flow.Care.Restore(save.Care);
         // A visit to the pasture under way (plan 35 · BN5): its herd is laid as the place is come to
         flow.Pasture = save.Pasture?.Copy();
@@ -1131,6 +1133,7 @@ public partial class GameEngine
             Apricorns = flow.Apricorns.ToSave(),
             SafariObjects = flow.SafariObjects.ToSave(),
             Crafting = flow.Crafting.ToSave(),
+            Royale = flow.Royale.ToSave(),
             Care = CareToSave(),
             Pasture = flow.Pasture?.Copy(),
             Stroll = flow.Stroll.IsEmpty ? null : flow.Stroll.Copy(),
@@ -1647,6 +1650,12 @@ public partial class GameEngine
                         {
                             battleTrainer.FinishBattle(beaten);
                             // Two people who battle as one trainer (a pair of twins) are beaten together, and the story remembers it
+                            // A challenger of the Z-A Royale is beaten for the night, and the Royale scores the win (plan 23 · Z23)
+                            if (beaten && Royale.IsChallenger(battleTrainer.TrainerData?.Id))
+                            {
+                                RoyaleWon(battleTrainer.TrainerData!.Id, flow.Battle);
+                                continue;
+                            }
                             if (beaten && battleTrainer.TrainerData is { Id.Length: > 0 } pair)
                             {
                                 flow.Story.Defeat(pair.Id);
@@ -2200,6 +2209,8 @@ public partial class GameEngine
         float fieldDt = FieldTime(dt);
         // What field moves left in force (Strength, Flash, Defog), and boulders sliding on from a push
         KeepFieldMovesInForce();
+        // The Z-A Royale's night and the zones' challengers (plan 23 · Z23)
+        KeepTheRoyale();
         // The Seaside Cycling Road's timed run (plan 21 · H12, part k)
         KeepTheCyclingRun(dt);
         if (flow.Map.Name == DewfordLights.GymMap) DewfordLights.Keep(flow.Map, flow.Story, fieldDt);
@@ -3786,6 +3797,8 @@ public partial class GameEngine
                 else if (!InBugContest && StreakShown is var (streakSpecies, streak, hooks)) ModernUi.StreakCount(VirtualWidth, streakSpecies, streak, hooks);
                 // A raid on a Team Star base's gate: its count and its clock (plan 34 · PD5)
                 DrawStarRaidCorner();
+                // The Z-A Royale's rank, points and card in one of its zones by night (plan 23 · Z23)
+                DrawRoyaleCorner();
                 DrawBugContestCount();
                 // What is in hand where a ball may be thrown from the field (plan 23 · Z18, second part)
                 if (shown == GameState.Overworld) DrawFieldHand();

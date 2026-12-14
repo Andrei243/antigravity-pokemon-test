@@ -20,5 +20,9 @@
   },
   "signs": {
     "PrismTowerSign": "Prism Tower\nUnder repair. The light of Lumiose will shine again."
-  }
+  },
+  // The Z-A Royale's judge (plan 23 · Z23): the Royale explained, and for a ticket the rank's promotion match
+  "npcs": [
+    {"id": "judge", "name": "Royale Judge", "npcType": "Gentleman", "x": 100, "y": 108, "facing": "Right", "script": "RoyaleJudge"}
+  ]
 }

@@ -995,6 +995,12 @@ public sealed class WorldOverlayFile
     public bool? WildVisible { get; set; }
 
     /// <summary>
+    /// The area is a zone of the Z-A Royale (plan 23 · Z23, <see cref="Overworld.MapArea.RoyaleZone"/>): by night its
+    /// challengers stand in it and the Royale's panel shows over the field. The Lumiose era's districts.
+    /// </summary>
+    public bool? RoyaleZone { get; set; }
+
+    /// <summary>
     /// A ball may be thrown from the field at a wild Pokémon in sight here, with no battle (plan 23 · Z18,
     /// <see cref="Overworld.FieldCatch"/>): the Let's Go key, facing it. Hisui's open areas; Lumiose's Wild Zones later.
     /// </summary>

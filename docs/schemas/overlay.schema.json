@@ -139,6 +139,12 @@
         "null"
       ]
     },
+    "royaleZone": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
     "fieldCatch": {
       "type": [
         "boolean",

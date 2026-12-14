@@ -15,9 +15,12 @@ public static partial class MapDatabase
         }
     }
 
-    /// <summary>Ids of the trainers the player has beaten, for the save file.</summary>
+    /// <summary>
+    /// Ids of the trainers the player has beaten, for the save file. A challenger of the Z-A Royale is beaten for a night
+    /// only (plan 23 · Z23): the Royale keeps those, never the story.
+    /// </summary>
     public static List<string> DefeatedTrainerIds() =>
-        Trainers.Where(n => n.HasBattled).Select(n => n.TrainerData!.Id).ToList();
+        Trainers.Where(n => n.HasBattled && !Models.Royale.IsChallenger(n.TrainerData!.Id)).Select(n => n.TrainerData!.Id).ToList();
 
     /// <summary>
     /// Puts everyone of every map where the story has them: on it, or off it while a flag hides them (plan 02 ·

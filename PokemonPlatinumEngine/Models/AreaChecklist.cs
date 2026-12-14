@@ -76,6 +76,8 @@ public static class AreaChecklist
             if (!person.IsTrainer || person.TrainerData is not { } trainer || !Present(person, story)) continue;
             string id = trainer.Id.Length > 0 ? trainer.Id : person.Name;
             if (trainer.IsDefeated || story.HasDefeated(id)) continue;
+            // The Z-A Royale's challengers are the night's, not the place's (plan 23 · Z23)
+            if (Royale.IsChallenger(id)) continue;
             if (InArea(person.GridX, person.GridY) && Near(person.GridX, person.GridY)) trainers.Add(id);
         }
 

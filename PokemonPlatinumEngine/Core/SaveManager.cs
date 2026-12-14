@@ -422,6 +422,9 @@ public class SaveData
     /// <summary>The crafting kit's pouch of materials (plan 39 · CR1). Null in saves from before it, and while nothing is held.</summary>
     public Models.CraftingSave? Crafting { get; set; }
 
+    /// <summary>The Z-A Royale's night and who was beaten in it (plan 23 · Z23); its rank, points and ticket are story variables. Null before the first night, so no version was raised.</summary>
+    public Models.RoyaleSave? Royale { get; set; }
+
     /// <summary>
     /// The care book (plan 35 · BN1): each Pokémon's marks, meals, pats, grooming, mood and owed cure, by its id, pruned to
     /// the Pokémon the save holds. Null in saves from before it, and while nothing is written.

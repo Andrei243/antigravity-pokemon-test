@@ -26,6 +26,9 @@ public sealed class MapArea
     /// </summary>
     public bool WildVisible { get; set; }
 
+    /// <summary>A zone of the Z-A Royale (plan 23 · Z23): by night its challengers stand in it and the Royale's panel shows.</summary>
+    public bool RoyaleZone { get; set; }
+
     public TreeStyle? Trees { get; set; }
 
     /// <summary>What falls or hangs in the air here.</summary>
