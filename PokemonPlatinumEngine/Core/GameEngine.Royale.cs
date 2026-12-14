@@ -59,7 +59,7 @@ public partial class GameEngine
             if (at < 0 || drawn[at] is not { } challenger) continue;
             trainer.Id = challenger.Trainer.Id;
             trainer.Name = "";
-            trainer.TrainerClass = "Trainer";
+            trainer.TrainerClass = "";
             trainer.Party.Clear();
             TrainerDatabase.Fill(trainer, challenger.Trainer);
             trainer.IsDefeated = false;

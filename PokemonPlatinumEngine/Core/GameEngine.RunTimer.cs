@@ -92,7 +92,8 @@ public partial class GameEngine
         flow.State is GameState.Overworld or GameState.Dialogue
         && (flow.Safari.Active || (flow.BugContest.Active && !flow.BugContest.Judged && flow.Map.Name == BugContestPark)
             || (InPalPark && flow.Pastimes.PalPark.Show != null) || (showBattlePoints && ScriptRunning) || (showCastlePoints && ScriptRunning)
-            || (flow.Missions.Running is { } timed && string.Equals(timed.Region, Here.Id, StringComparison.OrdinalIgnoreCase)));
+            || (flow.Missions.Running is { } timed && string.Equals(timed.Region, Here.Id, StringComparison.OrdinalIgnoreCase))
+            || RoyalePanelNow() != null);
 
     /// <summary>The corner (style guide, "Field menus and notices", "The run timer"): with the row on, over the field and over a battle's commands and lines.</summary>
     private void DrawTheTimer()

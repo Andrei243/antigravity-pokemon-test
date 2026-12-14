@@ -225,6 +225,7 @@ if (mode == "leftovers") h.LeftoversMode();
 if (mode == "lumiose") h.LumioseEraMode();
 // Plan 23 · Z22: the Lumiose era's first four Wild Zones and its Rogue Mega Absol (not part of all)
 if (mode == "wildzones") h.LumioseZonesMode();
+if (mode == "royale") h.LumioseRoyaleMode();
 if (mode == "alola") h.AlolaMode();
 if (mode == "ulaula") h.UlaulaMode();
 // Plan 23 · Z6: the rest of Akala and a totem's battle
