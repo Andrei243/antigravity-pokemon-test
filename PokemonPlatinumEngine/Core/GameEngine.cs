@@ -581,6 +581,7 @@ public partial class GameEngine
         flow.SafariObjects.Clear();
         flow.Crafting.Clear();
         flow.Royale.Load(null);
+        royaleLaid = null;
         flow.Care.Clear();
         flow.Stroll = new StrollSave();
         flow.Gifts.Clear();
@@ -877,6 +878,7 @@ public partial class GameEngine
         flow.SafariObjects.Load(save.SafariObjects);
         flow.Crafting.Load(save.Crafting);
         flow.Royale.Load(save.Royale);
+        royaleLaid = null;
         flow.Care.Restore(save.Care);
         // A visit to the pasture under way (plan 35 · BN5): its herd is laid as the place is come to
         flow.Pasture = save.Pasture?.Copy();

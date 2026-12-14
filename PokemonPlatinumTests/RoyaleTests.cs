@@ -285,8 +285,52 @@ public class RoyaleGameTests
         }
         finally { End(); }
     }
+    /// <summary>Plays whatever the field has started (a script, a battle) to its end, choosing a hurting move at each menu.</summary>
+    private static BattleEngine? PlayOut(GameEngine engine, GameEngine.Driver game)
+    {
+        BattleEngine? battle = null;
+        for (int f = 0; f < 60 * 240 && (game.State != GameState.Overworld || engine.ScriptRunning); f++)
+        {
+            battle ??= game.Battle;
+            if (game.State == GameState.Battle && battle is { IsBattleOver: false } && battle.HUD.MenuState == BattleMenuState.Main)
+                battle.SelectMove(battle.PlayerPokemon.Moves.FindIndex(m => m.Data.Category != MoveCategory.Status && m.Data.Power > 0));
+            Run(engine, f % 8 == 0 ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None);
+        }
+        return battle;
+    }
+
     [Fact]
-    public void ATicketTakenToTheJudgeIsAPromotionFromZToY()
+    public void ALoadedSaveBringsBackItsOwnNightsBeaten()
+    {
+        try
+        {
+            var (engine, game) = Begin();
+            GameClock.FixedDate = Day;
+            GameClock.Fixed = TimeOfDay.Night;
+            var city = MapDatabase.Get(Royale.MapName);
+            game.Place(city, 60, 110, Direction.Down);
+            Run(engine, ActionFrame.None);
+            var (a, b) = (Slots(city)[0], Slots(city)[1]);
+            game.StartTrainerBattle(a);
+            Assert.Equal(BattleResult.PlayerVictory, PlayOut(engine, game)!.Result);
+            var save = game.BuildSave();
+            game.StartTrainerBattle(b);
+            Assert.Equal(BattleResult.PlayerVictory, PlayOut(engine, game)!.Result);
+            Assert.True(a.HasBattled && b.HasBattled);
+
+            // The same night and rank, so only the load can tell the slots who was beaten
+            game.ApplySave(save);
+            game.State = GameState.Overworld;
+            for (int f = 0; f < 3; f++) Run(engine, ActionFrame.None);
+            Assert.True(a.HasBattled);
+            Assert.False(b.HasBattled);
+            Assert.Equal(save.StoryVariables![Royale.PointsVar], game.Story.Var(Royale.PointsVar));
+        }
+        finally { End(); }
+    }
+
+    [Fact]
+    public void WithoutATicketTheJudgeOnlyExplains()
     {
         try
         {
@@ -297,33 +341,51 @@ public class RoyaleGameTests
             var judge = city.Everyone.Single(n => n.Key == "judge");
             game.Place(city, judge.GridX + 1, judge.GridY, Direction.Left);
             Run(engine, ActionFrame.None);
-            // Without a ticket the judge only explains
             game.Interact();
-            for (int f = 0; f < 60 * 20 && (game.State != GameState.Overworld || engine.ScriptRunning); f++)
-                Run(engine, f % 8 == 0 ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None);
+            Assert.Null(PlayOut(engine, game));
             Assert.Equal(0, game.Story.Var(Royale.RankVar));
+        }
+        finally { End(); }
+    }
 
-            game.Story.SetVar(Royale.PointsVar, Royale.Threshold(0));
+    /// <summary>Each promotion the judge sets (Z to Y, Y to X, X to W) and its prize; at W a ticket only gets a word.</summary>
+    [Theory]
+    [InlineData(0, "Rare Candy")]
+    [InlineData(1, "PP Up")]
+    [InlineData(2, "Lucky Egg")]
+    [InlineData(3, null)]
+    public void ATicketTakenToTheJudgeIsAPromotion(int rank, string? prize)
+    {
+        try
+        {
+            var (engine, game) = Begin();
+            GameClock.FixedDate = Day;
+            GameClock.Fixed = TimeOfDay.Night;
+            var city = MapDatabase.Get(Royale.MapName);
+            var judge = city.Everyone.Single(n => n.Key == "judge");
+            game.Place(city, judge.GridX + 1, judge.GridY, Direction.Left);
+            game.Story.SetVar(Royale.RankVar, rank);
+            game.Story.SetVar(Royale.PointsVar, Royale.Threshold(rank));
             game.Story.SetVar(Royale.TicketVar, 1);
-            int candies = game.Bag.GetQuantity(ItemDatabase.Get("Rare Candy")!);
+            Run(engine, ActionFrame.None);
+            int had = prize == null ? 0 : game.Bag.GetQuantity(ItemDatabase.Get(prize)!);
             game.Interact();
-            BattleEngine? battle = null;
-            for (int f = 0; f < 60 * 240 && (battle == null || game.State != GameState.Overworld || engine.ScriptRunning); f++)
+            var battle = PlayOut(engine, game);
+            if (prize == null)
             {
-                battle ??= game.Battle;
-                if (game.State == GameState.Battle && battle is { IsBattleOver: false } && battle.HUD.MenuState == BattleMenuState.Main)
-                    battle.SelectMove(battle.PlayerPokemon.Moves.FindIndex(m => m.Data.Category != MoveCategory.Status && m.Data.Power > 0));
-                Run(engine, f % 8 == 0 ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None);
+                Assert.Null(battle);
+                Assert.Equal(rank, game.Story.Var(Royale.RankVar));
+                Assert.Equal(1, game.Story.Var(Royale.TicketVar));
+                return;
             }
             Assert.Equal(BattleResult.PlayerVictory, battle!.Result);
-            Assert.Equal(1, game.Story.Var(Royale.RankVar));
+            Assert.Equal(rank + 1, game.Story.Var(Royale.RankVar));
             Assert.Equal(0, game.Story.Var(Royale.TicketVar));
             Assert.Equal(0, game.Story.Var(Royale.PointsVar));
-            Assert.Equal(candies + 1, game.Bag.GetQuantity(ItemDatabase.Get("Rare Candy")!));
-            Assert.Equal('Y', Royale.Letter(game.Story.Var(Royale.RankVar)));
-            // Rank Y draws its own night
+            Assert.Equal(had + 1, game.Bag.GetQuantity(ItemDatabase.Get(prize)!));
+            // The new rank draws its own night
             for (int f = 0; f < 3; f++) Run(engine, ActionFrame.None);
-            var drawn = Royale.Draw(Day, 1, RoyaleTable.Default).Select(c => c!.Trainer.Id).ToList();
+            var drawn = Royale.Draw(Day, rank + 1, RoyaleTable.Default).Select(c => c!.Trainer.Id).ToList();
             Assert.Equal(drawn, Slots(city).Select(n => n.TrainerData!.Id).ToList());
         }
         finally { End(); }

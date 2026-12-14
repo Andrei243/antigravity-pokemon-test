@@ -5,9 +5,10 @@ partial class Harness
     /// with the welcome's work set by hand (a Chikorita, <c>VAR_ZA_STORY</c> 1) and the hour made night. Vert's plaza with
     /// the night's two challengers (<c>wz30_royale_zone_night</c>), one spoken to and its line (<c>wz31_royale_challenge</c>),
     /// its battle at the menu (<c>wz31b_royale_battle</c>), the panel with the points after the win
-    /// (<c>wz32_royale_panel</c>); then every challenger of the night beaten, Rouge's too, a night on where the points fall
-    /// short, the ticket, the judge in Centrico (<c>wz33_royale_promotion</c>), his match and rank Y on the panel
-    /// (<c>wz33b_royale_rank_y</c>). It prints each night's draw, so two runs can be held to meet the same challengers.
+    /// (<c>wz32_royale_panel</c>); then the night's other challengers beaten in turn until the ticket is earned (on the
+    /// harness's night, 2026-06-01, the second win in Vert does it: 30 and 20 for the card twice), a night on only if the points
+    /// fall short, the judge in Centrico (<c>wz33_royale_promotion</c>), his match at its menu (<c>wz33c_royale_promotion_battle</c>)
+    /// and rank Y on the panel (<c>wz33b_royale_rank_y</c>). It prints each night's draw, so two runs can be held to meet the same challengers.
     /// The names are this mode's own: <c>wildzones</c>' <c>wz30</c> to <c>wz3f</c> are others, so the two are shot into
     /// folders of their own.
     /// </summary>
@@ -133,9 +134,9 @@ partial class Harness
         Frames(20);
         Shot("wz33_royale_promotion");
         Console.WriteLine($"wz33: \"{Box().VisibleText}\"");
-        PlayOn();
+        PlayOn(() => Shot("wz33c_royale_promotion_battle"));
         Console.WriteLine($"after the judge: rank {Royale.Letter(story.Var(Royale.RankVar))}, points {story.Var(Royale.PointsVar)}, ticket {story.Var(Royale.TicketVar)}");
-        At(Royale.MapName, 64, 112, Direction.Up);
+        At(Royale.MapName, 64, 109, Direction.Up);
         Frames(120);
         game.LocationSign.Hide();
         Frames(2);
