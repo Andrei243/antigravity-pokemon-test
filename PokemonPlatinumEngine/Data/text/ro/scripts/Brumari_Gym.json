@@ -1,0 +1,102 @@
+{
+  "GymGuide": [
+    {
+      "en": [
+        "Gym Guide"
+      ],
+      "text": [
+        "Ghidul Arenei"
+      ]
+    },
+    {
+      "en": [
+        "Viorica's Ice types are as hard as the cave's old ice. Fire melts them, and Fighting and Rock and Steel crack them."
+      ],
+      "text": [
+        "Pokémonii de tip Gheață ai Vioricăi sunt tari ca gheața veche a peșterii. Focul îi topește, iar Luptă, Rocă și Oțel îi crapă."
+      ]
+    },
+    {
+      "en": [
+        "The Ice Badge! She's gone down to the ice cave, to the giant's bone in the hall. She tells her tale nowhere else."
+      ],
+      "text": [
+        "Insigna Gheață! A coborât la peștera de gheață, la osul uriașului din sală. Povestea ei n-o spune în altă parte."
+      ]
+    }
+  ],
+  "Leader": [
+    {
+      "en": [
+        "Viorica"
+      ],
+      "text": [
+        "Viorica"
+      ]
+    },
+    {
+      "en": [
+        "Come in out of the cold. Well, into a different cold. I'm Viorica Ghețaru. I keep this gym, and I keep the ice cave."
+      ],
+      "text": [
+        "Intră de la frig. Mă rog, într-alt frig. Sunt Viorica Ghețaru. Păzesc arena asta și păzesc peștera de gheață."
+      ]
+    },
+    {
+      "en": [
+        "The ice down there grows a finger a year and never gives any back. Let's see how long your Pokémon hold out!"
+      ],
+      "text": [
+        "Gheața de acolo crește un deget pe an și nu dă nimic înapoi. Să vedem cât rezistă Pokémonii tăi!"
+      ]
+    },
+    {
+      "en": [
+        "You went through my team like a sledge through fresh snow. That's the Ice Badge. Take it before it melts. It won't."
+      ],
+      "text": [
+        "Mi-ai trecut prin echipă ca sania prin zăpadă proaspătă. Asta e Insigna Gheață. Ia-o până nu se topește. N-o să se topească."
+      ]
+    },
+    {
+      "en": [
+        "{player} received the Ice Badge from Viorica!"
+      ],
+      "text": [
+        "{player} a primit Insigna Gheață de la Viorica!"
+      ]
+    },
+    {
+      "en": [
+        "Every leader keeps a tale. Mine is told in the ice cave, at the giant's bone in the hall. Come down the doline."
+      ],
+      "text": [
+        "Fiecare lider păstrează o poveste. A mea se spune în peștera de gheață, la osul uriașului din sală. Coboară pe dolină."
+      ]
+    },
+    {
+      "en": [
+        "Ilie says my ice grows by the weather. The weather says nothing. The ice says a finger a year, and I believe the ice."
+      ],
+      "text": [
+        "Ilie zice că gheața mea crește după vreme. Vremea nu zice nimic. Gheața zice un deget pe an, și eu cred gheața."
+      ]
+    },
+    {
+      "en": [
+        "The ice has grown its finger this year. So has my team. Shall we test it?"
+      ],
+      "text": [
+        "Gheața și-a crescut degetul anul ăsta. Și echipa mea la fel. O încercăm?"
+      ]
+    },
+    {
+      "en": [
+        "Clean break. The ice will have closed over by tomorrow. Come and crack it again."
+      ],
+      "text": [
+        "Ruptură curată. Până mâine gheața se închide la loc. Vino s-o crapi din nou."
+      ]
+    }
+  ]
+}

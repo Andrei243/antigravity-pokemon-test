@@ -239,4 +239,45 @@ public partial class CarpathiaTests
         Assert.Contains(designer.Code, i => i.Op == Op.Charm);
         Assert.Contains(designer.Code, i => i.Condition?.Query == Query.Diploma && i.Condition.Name == "Carpathia");
     }
+
+    /// <summary>A script of a Carpathian room played to its end on a host past the Hall of Fame, spoken to as a person of the room.</summary>
+    private static HeadlessScriptHost PastTheLeague(string script, string file)
+    {
+        var host = new HeadlessScriptHost { Region = RegionDatabase.Carpathia };
+        StoryMigration.BeginNewGame(host.Story, ScriptLibrary.Default);
+        host.Story.Set("CarpathiaHallOfFame");
+        foreach (var badge in Region.BadgeNames) host.Story.GiveBadge(RegionDatabase.Carpathia, badge);
+        var map = GameDataFiles.Load<MapFile>(Path.Combine("maps", file + ".json")).ToMap();
+        host.Map = map;
+        var person = map.Everyone.FirstOrDefault(n => n.Script == script);
+        var runner = new ScriptRunner(ScriptLibrary.Default, host);
+        runner.Start(ScriptLibrary.Default.Find(script, file)!, person);
+        runner.RunToEnd();
+        Assert.Empty(host.Problems);
+        return host;
+    }
+
+    [Fact]
+    public void ALeaderBattlesTheRematchOnceADay()
+    {
+        var host = PastTheLeague("Leader", "Brumari_Gym");
+        // The Leader's own talk after the Badge, then the question, the battle and the day's flag
+        Assert.Contains(host.Log, l => l.StartsWith("battle carpathia_ghetaru_rematch Won"));
+        Assert.True(host.Story.Has("FLAG_DAILY_CARPATHIA_GHETARU_REMATCH"));
+        // Spoken to again the same day: no battle
+        var again = new ScriptRunner(ScriptLibrary.Default, host);
+        int before = host.Log.Count(l => l.StartsWith("battle"));
+        again.Start(ScriptLibrary.Default.Find("Leader", "Brumari_Gym")!, host.Map!.Everyone.First(n => n.Script == "Leader"));
+        again.RunToEnd();
+        Assert.Equal(before, host.Log.Count(l => l.StartsWith("battle")));
+    }
+
+    [Fact]
+    public void AnEliteFourRoomFightsItsRematchTeamAndStillOpensItsDoor()
+    {
+        var host = PastTheLeague("Dumitru", "Voioasa_PalaceMudRoom");
+        Assert.Contains(host.Log, l => l.StartsWith("battle carpathia_glodeanu_rematch Won"));
+        Assert.DoesNotContain(host.Log, l => l.StartsWith("battle carpathia_glodeanu Won"));
+        Assert.True(host.Story.Has("FLAG_CARPATHIA_DEFEATED_GLODEANU"));
+    }
 }

@@ -1,0 +1,166 @@
+{
+  "GymGuide": [
+    {
+      "en": [
+        "Gym Guide"
+      ],
+      "text": [
+        "Ghidul Arenei"
+      ]
+    },
+    {
+      "en": [
+        "Lavinia's Sound types hit straight through a Substitute and wake whatever's asleep. Steel and Rock don't ring as much, they say."
+      ],
+      "text": [
+        "Pokémonii de tip Sunet ai Laviniei lovesc direct prin Substitut și trezesc orice doarme. Oțelul și Roca nu răsună la fel de tare, se zice."
+      ]
+    },
+    {
+      "en": [
+        "The Sound Badge! She sang you the shepherd's ballad, didn't she? I could hear it from the foyer."
+      ],
+      "text": [
+        "Insigna Sunet! Ți-a cântat balada ciobanului, nu-i așa? Am auzit-o din foaier."
+      ]
+    }
+  ],
+  "Leader": [
+    {
+      "en": [
+        "Lavinia"
+      ],
+      "text": [
+        "Lavinia"
+      ]
+    },
+    {
+      "en": [
+        "You walked onto my stage in the middle of the second act. Nobody does that. I rather like it."
+      ],
+      "text": [
+        "Ai urcat pe scena mea în mijlocul actului doi. Nimeni nu face asta. Îmi cam place."
+      ]
+    },
+    {
+      "en": [
+        "I'm Lavinia Cântărescu. I sing here, and I battle here, and I don't really see the difference."
+      ],
+      "text": [
+        "Sunt Lavinia Cântărescu. Cânt aici și mă lupt aici, și nu prea văd diferența."
+      ]
+    },
+    {
+      "en": [
+        "A battle is a duet. One of us keeps time and the other loses it. Shall we find out which?"
+      ],
+      "text": [
+        "O luptă e un duet. Unul ține ritmul și celălalt îl pierde. Aflăm care?"
+      ]
+    },
+    {
+      "en": [
+        "Bravo. Truly. You never once came in late."
+      ],
+      "text": [
+        "Bravo. Sincer. N-ai intrat nici măcar o dată în întârziere."
+      ]
+    },
+    {
+      "en": [
+        "{player} received the Sound Badge from Lavinia!"
+      ],
+      "text": [
+        "{player} a primit Insigna Sunet de la Lavinia!"
+      ]
+    },
+    {
+      "en": [
+        "Everyone, that's all for tonight. Go home. Leave the lights on the stage."
+      ],
+      "text": [
+        "Gata pe ziua de azi, toată lumea. Mergeți acasă. Lăsați luminile pe scenă."
+      ]
+    },
+    {
+      "en": [
+        "The chorus files out into the wings. The hall goes quiet, and Lavinia stands alone in the middle of the empty stage."
+      ],
+      "text": [
+        "Corul iese șir în culise. Sala se liniștește, și Lavinia rămâne singură în mijlocul scenei goale."
+      ]
+    },
+    {
+      "en": [
+        "Doina brought me this one years ago. She'd written it down from an old shepherd in the mountains. I've sung it ever since."
+      ],
+      "text": [
+        "Doina mi-a adus-o acum mulți ani. O notase de la un cioban bătrân din munți. De atunci o cânt."
+      ]
+    },
+    {
+      "en": [
+        "Three shepherds drove their flocks over the mountain, and two of them meant to kill the third when the sun went down."
+      ],
+      "text": [
+        "Trei ciobani își mânau turmele peste munte, și doi dintre ei voiau să-l omoare pe al treilea la apusul soarelui."
+      ]
+    },
+    {
+      "en": [
+        "His little ewe lamb, Miorița, heard them and told him. And he didn't run. He asked to be buried by the fold, with his flutes."
+      ],
+      "text": [
+        "Mioara lui, Miorița, i-a auzit și i-a spus. Și el n-a fugit. A cerut să fie îngropat lângă stână, cu fluierele lui."
+      ]
+    },
+    {
+      "en": [
+        "So the wind plays them, and his sheep gather round, and the stars come to the wedding he never had."
+      ],
+      "text": [
+        "Așa că vântul cântă din ele, oile se adună în jur, și stelele vin la nunta pe care n-a avut-o."
+      ]
+    },
+    {
+      "en": [
+        "Sing it in a battle and when one of yours falls, the others take up what it had left. Nobody goes down for nothing."
+      ],
+      "text": [
+        "Cânt-o într-o luptă și, când unul de-al tău cade, ceilalți preiau ce-i rămăsese. Nimeni nu cade degeaba."
+      ]
+    },
+    {
+      "en": [
+        "Your friend {rival} came to the opera last spring and sat in the front row every night for a week. Tell them I noticed."
+      ],
+      "text": [
+        "Prietenul tău {rival} a venit la operă primăvara trecută și a stat în primul rând în fiecare seară, o săptămână. Spune-i că am observat."
+      ]
+    },
+    {
+      "en": [
+        "Come to a performance some evening. Sit at the back. The sound is better there, whatever the tickets say."
+      ],
+      "text": [
+        "Vino la un spectacol într-o seară. Stai în spate. Sunetul e mai bun acolo, orice ar scrie pe bilete."
+      ]
+    },
+    {
+      "en": [
+        "There's an encore owed, Champion. The hall's empty and the acoustics are perfect. Shall we?"
+      ],
+      "text": [
+        "Se cuvine un bis, Campionule. Sala e goală și acustica e perfectă. Începem?"
+      ]
+    },
+    {
+      "en": [
+        "Bravo. The stage is yours again tomorrow, if you want it."
+      ],
+      "text": [
+        "Bravo. Scena e iar a ta mâine, dacă o vrei."
+      ]
+    }
+  ]
+}
