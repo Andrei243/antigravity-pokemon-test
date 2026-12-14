@@ -1,0 +1,78 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "Ruxandra"
+      ],
+      "text": [
+        "Ruxandra"
+      ]
+    },
+    {
+      "en": [
+        "This is the Hall of Fame. The old kings kept their crowns in this room. We keep our Champions, and the Pokémon who stood with them."
+      ],
+      "text": [
+        "Aceasta e Sala Gloriei. Vechii regi își țineau coroanele în sala asta. Noi ne ținem Campionii, și Pokémonii care au stat lângă ei."
+      ]
+    },
+    {
+      "en": [
+        "You came all the way from the evening of the tales to here. Let's write your team down, so the tale is told properly."
+      ],
+      "text": [
+        "Ai venit tot drumul de la seara poveștilor până aici. Să-ți trecem echipa în scris, ca povestea să fie spusă cum trebuie."
+      ]
+    },
+    {
+      "en": [
+        "Dawn on Plaiul Soarelui. The first light comes in at the observatory's window and falls across the table."
+      ],
+      "text": [
+        "Zori pe Plaiul Soarelui. Prima lumină intră pe fereastra observatorului și cade peste masă."
+      ]
+    },
+    {
+      "en": [
+        "On the table, two cups. One of them has been drunk from. The other is still full, and still warm, as if someone has only just stepped out."
+      ],
+      "text": [
+        "Pe masă, două căni. Din una s-a băut. Cealaltă e încă plină și încă caldă, de parcă cineva abia a ieșit."
+      ]
+    },
+    {
+      "en": [
+        "{player} saved the game."
+      ],
+      "text": [
+        "{player} a salvat jocul."
+      ]
+    },
+    {
+      "en": [
+        "The game could not be saved."
+      ],
+      "text": [
+        "Jocul nu a putut fi salvat."
+      ]
+    }
+  ],
+  "RuxandraWaits": [
+    {
+      "en": [
+        "Ruxandra"
+      ],
+      "text": [
+        "Ruxandra"
+      ]
+    },
+    {
+      "en": [
+        "Carpathia's lucky to have you, {player}. Go home for a while. The heights will still be there."
+      ],
+      "text": [
+        "Carpatia are noroc cu tine, {player}. Du-te acasă o vreme. Înălțimile tot aici vor fi."
+      ]
+    }
+  ]
+}

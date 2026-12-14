@@ -5,6 +5,7 @@
 
 # Coming down on the evening of the sezatoare (or in through the door from Paldea), and down again the next morning
 script OnEnter
+  if flag FLAG_CARPATHIA_HOME_LINE_DUE goto HomeFromTheLeague
   if var VAR_CARPATHIA_STORY == 0 goto Evening
   if var VAR_CARPATHIA_STORY == 3 goto Morning
   end
@@ -34,6 +35,19 @@ label Morning
   say "Go on up to the hill farm, then. The track starts behind our house. And come back for a rest whenever you need one."
   setvar VAR_CARPATHIA_STORY 4
   objective carpathiaFarm
+  endscene
+  end
+# L-5 (plan 46 · CP26): down the stairs the morning after the Hall of Fame (Voioasa_PalaceHallOfFame.txt sets the flag)
+label HomeFromTheLeague
+  scene "Home from the League"
+  face mom player
+  speaker "Mom"
+  say "There's the Champion! The whole village heard it on the radio. Bunica Floarea cried into the cake mixture."
+  say "And the șezătoare is tonight again, at hers. The old people say they've a new tale to tell."
+  say "Two beasts on the ridge, one of the sun and one of the moon. Nobody knows where they heard it first. Will you come?"
+  clearflag FLAG_CARPATHIA_HOME_LINE_DUE
+  setflag FLAG_CARPATHIA_HOME_AFTER_LEAGUE
+  objective carpathiaFree
   endscene
   end
 

@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1911 | 1848 | 63 | 1 | 0 |
-| Scripts (`script:`) | 15052 | 14455 | 597 | 18 | 36 |
+| People of the hand-made maps (`map:`) | 1912 | 1849 | 63 | 1 | 0 |
+| Scripts (`script:`) | 15097 | 14500 | 597 | 18 | 36 |
 | People of the world (`world:`) | 8113 | 8074 | 39 | 4 | 0 |
-| **All** | 25408 | 24706 | 702 | 23 | 36 |
+| **All** | 25454 | 24752 | 702 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -26,14 +26,14 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a sign | 1818 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 334 |
-| the game's own voice (text) | 2629 |
+| the game's own voice (text) | 2634 |
 
 ## The cast
 
-- Named characters: 1073 voices (450 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1079 voices (456 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
 - Archetypes in use: 249, with 752 voices to cast (V5).
-- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 445.
+- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 447.
 
 ## Lines by voice
 
@@ -48,7 +48,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:lady (any)` | 599 | 10 |
 | `look:lass (any)` | 572 | 22 |
 | `look:youngster (any)` | 529 | 32 |
-| `@self` | 445 | 70 |
+| `@self` | 447 | 70 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
 | `look:scientist (any)` | 330 | 13 |
@@ -57,11 +57,11 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `looker` | 248 | 1 |
 | `class:ace_trainer (any)` | 210 | 0 |
 | `class:hiker (any)` | 202 | 0 |
-| `look:sailor (any)` | 197 | 0 |
+| `look:sailor (any)` | 198 | 0 |
 | `look:old_man (any)` | 180 | 4 |
 | `cynthia` | 179 | 1 |
 | `class:fisherman (any)` | 178 | 0 |
-| `mom` | 171 | 4 |
+| `mom` | 174 | 4 |
 | `look:man (any)` | 164 | 9 |
 | `class:youngster (any)` | 162 | 0 |
 | `rowan` | 156 | 6 |
@@ -208,6 +208,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:middle_aged_woman (any)` | 31 | 0 |
 | `lt_surge` | 31 | 0 |
 | `marley` | 31 | 1 |
+| `ruxandra` | 31 | 0 |
 | `brock` | 30 | 0 |
 | `class:dragon_tamer (any)` | 30 | 0 |
 | `class:school_kid_m (any)` | 30 | 0 |

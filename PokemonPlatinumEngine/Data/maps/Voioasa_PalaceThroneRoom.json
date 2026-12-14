@@ -1,0 +1,104 @@
+{
+  "name": "Voioasa_PalaceThroneRoom",
+  "displayName": "Pokémon League",
+  "bgmTrack": "common/gym",
+  "interior": "Gym",
+  "trees": "Round",
+  "battleArena": "League",
+  "hall": "Champion",
+  "width": 15,
+  "height": 14,
+  "ground": [
+    "###############",
+    "###############",
+    "###############",
+    "#######_#######",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#######D#######"
+  ],
+  "solid": [
+    "###############",
+    "###############",
+    "###############",
+    "#######.#######",
+    "#.#.........#.#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.#.........#.#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "###############"
+  ],
+  "props": [
+    {
+      "type": "Statue",
+      "x": 2,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Statue",
+      "x": 12,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Statue",
+      "x": 2,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Statue",
+      "x": 12,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 7,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 3,
+      "targetMap": "Voioasa_PalaceHallOfFame",
+      "targetX": 6,
+      "targetY": 10,
+      "targetFacing": "Up",
+      "from": "FLAG_CARPATHIA_DEFEATED_RUXANDRA"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "ruxandra_throne",
+      "name": "Ruxandra",
+      "npcType": "ruxandra",
+      "x": 7,
+      "y": 5,
+      "facing": "Down",
+      "script": "Ruxandra"
+    }
+  ],
+  "wildEncounters": []
+}

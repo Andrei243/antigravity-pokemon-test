@@ -4289,6 +4289,10 @@
       "note": "first spoken at KalosRoute7_BattleChateau.txt(183)",
       "provisional": true
     },
+    "costache": {
+      "note": "first spoken at Voioasa_PalaceNightRoom.txt(8)",
+      "provisional": true
+    },
     "costel": {
       "note": "first spoken at PlaiulSoarelui_Observatory.txt(26)",
       "brief": {
@@ -4711,6 +4715,10 @@
     },
     "dulse": {
       "note": "first spoken at poni_wilds.txt(8)",
+      "provisional": true
+    },
+    "dumitru": {
+      "note": "first spoken at Voioasa_PalaceMudRoom.txt(8)",
       "provisional": true
     },
     "dusty": {
@@ -5497,6 +5505,10 @@
     },
     "ingo": {
       "note": "first spoken at nimbasa_city.txt(52)",
+      "provisional": true
+    },
+    "ion": {
+      "note": "first spoken at Voioasa_PalaceCalusRoom.txt(8)",
       "provisional": true
     },
     "ione": {
@@ -10038,6 +10050,10 @@
       "note": "first spoken at phone.txt(377)",
       "provisional": true
     },
+    "palace_guard": {
+      "note": "first spoken at voioasa.txt(62)",
+      "provisional": true
+    },
     "palace_maven": {
       "note": "first spoken at BattlePalace.txt(18)",
       "brief": {
@@ -10701,6 +10717,10 @@
         "accent": "en-us"
       }
     },
+    "rodica": {
+      "note": "first spoken at Voioasa_PalaceMeadowRoom.txt(8)",
+      "provisional": true
+    },
     "ron": {
       "note": "first spoken at opelucid_city_gym.txt(40)",
       "provisional": true
@@ -11246,6 +11266,10 @@
       "provisional": true
     },
     "steven": {},
+    "steward": {
+      "note": "first spoken at Voioasa_PalaceHall.txt(14)",
+      "provisional": true
+    },
     "storyteller": {
       "note": "first spoken at lacunosa_town.txt(140)",
       "provisional": true
@@ -12068,6 +12092,7 @@
     "Cook": "cook",
     "Cooltrainer": "cooltrainer",
     "Corentin": "corentin",
+    "Costache": "costache",
     "Costel": "costel",
     "Cowgirl": "cowgirl",
     "Cozmo's Wife": "cozmos_wife",
@@ -12108,6 +12133,7 @@
     "Drasna": "drasna",
     "Drayden": "drayden",
     "Dulse": "dulse",
+    "Dumitru": "dumitru",
     "Dusty": "dusty",
     "Dyer": "dyer",
     "Dylan": "dylan",
@@ -12217,6 +12243,7 @@
     "Ilima": "ilima",
     "Ilse": "ilse",
     "Ingo": "ingo",
+    "Ion": "ion",
     "Ione": "ione",
     "Iono": "iono",
     "Iris": "iris",
@@ -12399,6 +12426,7 @@
     "Ottoline": "ottoline",
     "Owner": "owner",
     "Pablo": "pablo",
+    "Palace Guard": "palace_guard",
     "Palace Maven": "palace_maven",
     "Palace Owner": "palace_owner",
     "Palmer": "palmer",
@@ -12476,6 +12504,7 @@
     "Road Mender": "road_mender",
     "Roark": "roark",
     "Robert": "robert",
+    "Rodica": "rodica",
     "Ron": "ron",
     "Ronan": "ronan",
     "Rood": "rood",
@@ -12542,6 +12571,7 @@
     "Station Attendant": "station_attendant",
     "Station Staff": "station_staff",
     "Steven": "steven",
+    "Steward": "steward",
     "Stiller": "class:stiller",
     "Storyteller": "storyteller",
     "Studio Hand": "studio_hand",

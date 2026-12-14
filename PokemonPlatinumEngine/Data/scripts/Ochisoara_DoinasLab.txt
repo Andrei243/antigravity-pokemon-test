@@ -66,7 +66,7 @@ label Ridge
   say "She'll be back when the tales say so. That's what she'd say. So that's what I'm saying."
   if not flag FLAG_CARPATHIA_SPECTACLES_ON_EYEPIECE goto Kept
   setvar VAR_CARPATHIA_RIDGE 7
-  objective carpathiaFree
+  objective carpathiaLeague
 label Kept
   endscene
   end

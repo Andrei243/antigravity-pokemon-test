@@ -1,0 +1,23 @@
+{
+  "displayName": {
+    "en": [
+      "Hall of Fame"
+    ],
+    "text": [
+      "Sala Gloriei"
+    ]
+  },
+  "people": {
+    "ruxandra_hof": {
+      "name": {
+        "en": [
+          "Ruxandra"
+        ],
+        "text": [
+          "Ruxandra"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

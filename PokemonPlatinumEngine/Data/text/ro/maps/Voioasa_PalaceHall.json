@@ -1,0 +1,33 @@
+{
+  "displayName": {
+    "en": [
+      "Voioasa Palace"
+    ],
+    "text": [
+      "Palatul din Voioasa"
+    ]
+  },
+  "people": {
+    "nurse": {
+      "name": {
+        "en": [
+          "Nurse Joy"
+        ],
+        "text": [
+          "Asistenta Joy"
+        ]
+      }
+    },
+    "palace_steward": {
+      "name": {
+        "en": [
+          "Steward"
+        ],
+        "text": [
+          "Intendent"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

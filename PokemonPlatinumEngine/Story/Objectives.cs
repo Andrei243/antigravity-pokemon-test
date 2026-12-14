@@ -534,6 +534,9 @@ public static class Objectives
         (1032, "carpathiaRidgeCatch", AtLeast("VAR_CARPATHIA_RIDGE", 5), false),
         (1033, "carpathiaRidgeDawn", AtLeast("VAR_CARPATHIA_RIDGE", 6), false),
         (1034, "carpathiaRidgeLabs", AtLeast("VAR_CARPATHIA_RIDGE", 7), false),
+        // (CP26) The League in Voioasa's palace, done by the Hall of Fame, and the chapters' L-5, the morning after at home
+        (1035, "carpathiaLeague", s => s.Has("CarpathiaHallOfFame"), false),
+        (1036, "carpathiaHome", s => s.Has("FLAG_CARPATHIA_HOME_AFTER_LEAGUE"), false),
         (1099, "carpathiaFree", null, false));
 
     // The Lumiose era (plan 23 · Z21): Hotel Z's welcome by VAR_ZA_STORY (LumioseZA_HotelZ.txt's header has its count).

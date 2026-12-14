@@ -1,0 +1,70 @@
+{
+  "name": "Voioasa_PalaceHallOfFame",
+  "displayName": "Hall of Fame",
+  "bgmTrack": "common/gym",
+  "interior": "Gym",
+  "trees": "Round",
+  "hall": "HallOfFame",
+  "width": 13,
+  "height": 12,
+  "ground": [
+    "#############",
+    "#############",
+    "#############",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "######D######"
+  ],
+  "solid": [
+    "#############",
+    "#############",
+    "#############",
+    "#...........#",
+    "#....###....#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "######.######"
+  ],
+  "props": [
+    {
+      "type": "LabMachine",
+      "x": 5,
+      "y": 4,
+      "width": 3,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 6,
+      "sourceY": 11,
+      "targetMap": "Voioasa_PalaceHall",
+      "targetX": 7,
+      "targetY": 12,
+      "targetFacing": "Up"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "ruxandra_hof",
+      "name": "Ruxandra",
+      "npcType": "ruxandra",
+      "x": 8,
+      "y": 6,
+      "facing": "Left",
+      "script": "RuxandraWaits"
+    }
+  ],
+  "wildEncounters": []
+}

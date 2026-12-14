@@ -51,3 +51,43 @@ label Dusk
   setflag FLAG_CARPATHIA_SECOND_SUN_DONE
   endscene
   end
+
+
+# L-1 (plan 46 · CP26): the palace is the Pokémon League, and its guard counts the badges. On the steps before the door
+# whoever has fewer than eight is turned back; eight open the door for good (FLAG_CARPATHIA_PALACE_OPEN, which the door
+# in places/voioasa.json waits for)
+script PalaceGuard
+  if flag FLAG_CARPATHIA_PALACE_OPEN end
+  faceto player palace_guard
+  speaker "Palace Guard"
+  if badges >= 8 goto Eight
+  say "Halt there. This is the palace, and the palace is the Pokémon League. Nobody goes in without eight badges."
+  say "Come back when you have them all. I'll count every one, mind."
+  walkto player palace_turned_back
+  end
+label Eight
+  call CountTheBadges
+  end
+
+
+# The guard spoken to
+script PalaceGuardSpoken
+  speaker "Palace Guard"
+  if flag FLAG_CARPATHIA_PALACE_OPEN goto Open
+  if badges >= 8 goto Eight
+  say "The palace is the Pokémon League. Eight badges, or you stay on this side of the door. Those are the rules."
+  end
+label Eight
+  call CountTheBadges
+  end
+label Open
+  say "In you go. The Elite Four don't like to be kept waiting, and the Champion likes it even less."
+  end
+
+
+script CountTheBadges
+  say "Badges, please. One, two, three... five, six, seven... and eight. Every one of them, and none of them painted on."
+  say "Then the palace is open to you. The Elite Four wait inside, one room after another, and the Champion beyond them."
+  setflag FLAG_CARPATHIA_PALACE_OPEN
+  objective carpathiaLeague
+  return
