@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- The Z-A Royale's "in three turns" card is met only by a battle won by its third turn: a win in the fourth turn had earned its bonus too.
 - In the Lumiose era the Z-A Royale runs by night: after dark, challengers stand in the Vert and Rouge districts, different ones each night. Beat them for points (more for the stronger ones, and a bonus for winning the way the night's card asks: with one type, without taking a hit, or in three turns); a panel at the top right shows your rank, your points and the card. Reach your rank's mark for a ticket and take it to the judge in Centrico Plaza for a promotion match, from rank Z up to W so far.
 - In the regions where people are drawn grown (Kalos, Alola, Galar, Paldea, Carpathia) the Trainer Card shows your grown self as a head-and-shoulders portrait on its plate, where a grown body used to spill over the plate's top; opening the card or the Pokédex there no longer waits for your figure to be made.
 - Click to walk works on screens of other shapes: on a wide 21:9 window or a 4:3 one a click finds the tile under the pointer, the ring stands where you clicked, and a click on the ground at the far sides of a wide picture (past where a 16:9 screen ends) walks there too.
