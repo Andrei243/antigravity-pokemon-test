@@ -102,7 +102,6 @@ public class BuiltModelTests
             ModelOverrides.Refresh();
             // With no file of her own a female shows her species' file, shiny or not
             Assert.Equal("Rhyhorn.glb", System.IO.Path.GetFileName(PokemonModels.FileFor("Rhyhorn+f")));
-            string maleBefore = PokemonModels.Signature("Rhyhorn");
 
             System.IO.File.WriteAllBytes(System.IO.Path.Combine(folder, "Rhyhorn+f.glb"), new byte[] { 1, 2 });
             ModelOverrides.Refresh();
