@@ -267,7 +267,8 @@ public class GiftBoxTests
         Assert.Contains(host.Transcript, l => l.Text.Contains("wouldn't leave a name", StringComparison.Ordinal));
 
         // By words: told at the runner, and taken
-        Play("Courier", story, party, On(2027, 3, 1), h =>
+        // (a day of no festival: from 1 to 9 March, Carpathia's Mărțișor gift would come first)
+        Play("Courier", story, party, On(2027, 3, 12), h =>
         {
             h.Gifts = box;
             h.PhraseChoice = new[] { "small:sparrow", "small:clockwork" };
@@ -278,7 +279,7 @@ public class GiftBoxTests
         Assert.Equal("Surf", pichu.Moves[0].Name);
         Assert.Contains("RIBBON_GIFT_DAY", pichu.Ribbons);
         Assert.Equal("the Gift Desk", pichu.OriginalTrainer?.Name);
-        Assert.Equal(new DateTime(2027, 3, 1), box.TakenOn("gift_day").Single());
+        Assert.Equal(new DateTime(2027, 3, 12), box.TakenOn("gift_day").Single());
     }
 
     [Fact]

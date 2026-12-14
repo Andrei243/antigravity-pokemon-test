@@ -259,6 +259,71 @@
       "dialog": [
         "I walked up the Red Gorge this morning. The river's loud, but the path is kind."
       ]
+    },
+    {
+      "id": "gift_runner",
+      "name": "Gift Runner",
+      "npcType": "gift_runner",
+      "x": 15,
+      "y": 6,
+      "facing": "Down",
+      "dialog": [
+        "Gift Runners, at your service!"
+      ],
+      "script": "Courier"
+    },
+    {
+      "id": "ochisoara.Festival_martisor_1",
+      "name": "Red and white cords",
+      "npcType": "FestivalBunting",
+      "x": 2,
+      "y": 7,
+      "facing": "Down",
+      "shownBy": "FLAG_FESTIVAL_MARTISOR"
+    },
+    {
+      "id": "ochisoara.Festival_martisor_2",
+      "name": "Red and white cords",
+      "npcType": "FestivalBunting",
+      "x": 14,
+      "y": 7,
+      "facing": "Down",
+      "shownBy": "FLAG_FESTIVAL_MARTISOR"
+    },
+    {
+      "id": "ochisoara.Festival_martisor_stall",
+      "name": "Stall",
+      "npcType": "FestivalStall",
+      "x": 4,
+      "y": 8,
+      "facing": "Down",
+      "shownBy": "FLAG_FESTIVAL_MARTISOR"
+    },
+    {
+      "id": "ochisoara.Festival_martisor_keeper",
+      "name": "Stall keeper",
+      "npcType": "old_woman",
+      "x": 5,
+      "y": 8,
+      "facing": "Down",
+      "dialog": [
+        "Stall keeper: Mărțișor! A red and white cord for luck, worn until the blossom comes out. Honey from the hills too, or a berry?"
+      ],
+      "isPokeMartClerk": true,
+      "mart": "festival_martisor",
+      "shownBy": "FLAG_FESTIVAL_MARTISOR"
+    },
+    {
+      "id": "ochisoara.Festival_martisor_guest",
+      "name": "Girl with cords",
+      "npcType": "lass",
+      "x": 11,
+      "y": 7,
+      "facing": "Down",
+      "dialog": [
+        "My grandmother says whoever wears the cord through Baba Dochia's nine days won't feel the cold all year. I've got three on."
+      ],
+      "shownBy": "FLAG_FESTIVAL_MARTISOR"
     }
   ],
   "tileScripts": [

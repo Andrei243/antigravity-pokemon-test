@@ -134,6 +134,40 @@ script FestivalSheafFeast
   give "Miracle Seed"
   return
 
+# Carpathia's (plan 46 · CP27, its third sitting). The mask dances give the first mask the bag lacks, in the dances'
+# order (the bear leads them), and a Star Piece once the bag has all four
+script FestivalMartisor
+  give "Soothe Bell"
+  return
+
+script FestivalDragobete
+  give "Heart Scale"
+  return
+
+script FestivalSanziene
+  give "Fairy Feather"
+  return
+
+script FestivalMaskDances
+  if not item "Bear Mask" goto Bear
+  if not item "Goat Mask" goto Goat
+  if not item "Horse Mask" goto Horse
+  if not item "Stag Mask" goto Stag
+  give "Star Piece"
+  return
+label Bear
+  give "Bear Mask"
+  return
+label Goat
+  give "Goat Mask"
+  return
+label Horse
+  give "Horse Mask"
+  return
+label Stag
+  give "Stag Mask"
+  return
+
 # The three great days of the year, in every region, and the quiet fourth
 script Easter
   give "Lucky Egg"

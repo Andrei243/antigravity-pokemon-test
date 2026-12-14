@@ -3501,6 +3501,10 @@
       "festivalGarland": { "sender": "Hau'oli City", "title": "Garland Days", "card": "A pearl for the lei you string next year. Dance one pose for us!" },
       "festivalWoolFair": { "sender": "Wedgehurst", "title": "The Wool Fair", "card": "From the fair's wishing well: a coin that came back with a shine on it." },
       "festivalSheafFeast": { "sender": "Jubilife Village", "title": "The Sheaf Feast", "card": "The first seed of this year's sheaves, saved for the next field." },
+      "festivalMartisor": { "sender": "Ochișoara", "title": "Mărțișor", "card": "A red and white cord for the first days of spring, and a bell to keep the luck in." },
+      "festivalDragobete": { "sender": "Voioasa", "title": "Dragobete", "card": "The day the birds choose their mates. A scale that shines like a promise." },
+      "festivalSanziene": { "sender": "Chipeana", "title": "The Sânziene", "card": "From the fairies' night on the meadows: a feather one of them let fall." },
+      "festivalMaskDances": { "sender": "Șindrilești", "title": "The Mask Dances", "card": "The dancers went round every house. One of them left this at your door." },
       "easter": { "sender": "the Gift Runners", "title": "Easter", "card": "An egg that brings luck, as eggs do this time of year." },
       "christmas": { "sender": "the Gift Runners", "title": "Christmas", "card": "A star for the top of the tree. Merry Christmas!" },
       "valentine": { "sender": "someone", "title": "A card with no name", "card": "Thinking of you." }
