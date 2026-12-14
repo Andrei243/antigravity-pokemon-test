@@ -1,0 +1,14 @@
+# Pescărușa's Pokémon Center (plan 46 · CP19). A Champion crossing from Paldea is put in here (the region's Arrival,
+# which must be a grid room's tile) before anything of Carpathia's story has begun; this sends them straight out onto the
+# quay, where Doina waits with the crate of books (pescarusa.txt's OnEnter, CP19's second sitting). A return later lands
+# here too (the Harbour) and finds the story begun, so nothing plays.
+
+
+script OnEnter
+  if var CROSSED_IN != 1 end
+  if var VAR_CARPATHIA_STORY != 0 end
+  if flag FLAG_CARPATHIA_QUAY_LANDED end
+  setflag FLAG_CARPATHIA_QUAY_LANDED
+  setflag FLAG_CARPATHIA_DOINA_AT_QUAY
+  warpto "Carpathia" pescarusa_quay
+  end

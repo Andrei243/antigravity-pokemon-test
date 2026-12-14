@@ -1,0 +1,168 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "The keep's hall is cold and full of ticking. Every clock on its walls has had its hands taken off."
+      ],
+      "text": [
+        "Sala donjonului e rece și plină de ticăit. Toate ceasurile de pe pereți au rămas fără limbi."
+      ]
+    },
+    {
+      "en": [
+        "Ruxandra"
+      ],
+      "text": [
+        "Ruxandra"
+      ]
+    },
+    {
+      "en": [
+        "There you are. I thought you'd come. I've been listening to them up there all morning, winding something enormous."
+      ],
+      "text": [
+        "Aici erai. Mă gândeam eu că vii. I-am ascultat acolo sus toată dimineața, cum întorc ceva uriaș."
+      ]
+    },
+    {
+      "en": [
+        "You shouldn't go up alone. Nobody should. Let me walk you as far as the stair."
+      ],
+      "text": [
+        "N-ar trebui să urci singur. Nimeni n-ar trebui. Lasă-mă să te conduc până la scară."
+      ]
+    },
+    {
+      "en": [
+        "Stiller"
+      ],
+      "text": [
+        "Stiller"
+      ]
+    },
+    {
+      "en": [
+        "The keep is closed for restoration! You'll have to... Wait, isn't that the horn woman? The executive said to watch for the horn woman."
+      ],
+      "text": [
+        "Donjonul e închis pentru restaurare! O să trebuiască să... Stai, nu e femeia cu bucinul? Executivul a zis să fim atenți la femeia cu bucinul."
+      ]
+    },
+    {
+      "en": [
+        "Ruxandra"
+      ],
+      "text": [
+        "Ruxandra"
+      ]
+    },
+    {
+      "en": [
+        "Then watch. {player}, the one on the left is yours."
+      ],
+      "text": [
+        "Atunci fiți atenți. {player}, cel din stânga e al tău."
+      ]
+    },
+    {
+      "en": [
+        "The two Stillers run for the stair, think better of it, and run for the door instead."
+      ],
+      "text": [
+        "Cei doi Stilleri o iau spre scară, se răzgândesc și fug spre ușă."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "{player}! I saw the gate open from the road. More of them are coming up from the chapel side, a whole line of white coats."
+      ],
+      "text": [
+        "{player}! Am văzut poarta deschisă de pe drum. Mai urcă alții dinspre capelă, un șir întreg de haine albe."
+      ]
+    },
+    {
+      "en": [
+        "Go! I'll make them listen to me sing!"
+      ],
+      "text": [
+        "Du-te! O să-i fac să mă asculte cântând!"
+      ]
+    },
+    {
+      "en": [
+        "Ruxandra"
+      ],
+      "text": [
+        "Ruxandra"
+      ]
+    },
+    {
+      "en": [
+        "And I'll keep the way out open. Whatever's on the roof, it's yours to stop. Go on up."
+      ],
+      "text": [
+        "Iar eu țin calea de ieșire deschisă. Orice e pe acoperiș, tu trebuie să-l oprești. Hai, urcă."
+      ]
+    },
+    {
+      "en": [
+        "Go! I'll make them listen to me, voice or no voice!"
+      ],
+      "text": [
+        "Du-te! O să-i fac să mă asculte, cu voce sau fără!"
+      ]
+    }
+  ],
+  "Ruxandra": [
+    {
+      "en": [
+        "Ruxandra"
+      ],
+      "text": [
+        "Ruxandra"
+      ]
+    },
+    {
+      "en": [
+        "Up the stair. I'll be here. If anything comes down after you, it'll have to get past me and the horn."
+      ],
+      "text": [
+        "Sus pe scară. Eu rămân aici. Dacă vine ceva după tine, trebuie să treacă de mine și de bucin."
+      ]
+    }
+  ],
+  "Rival": [
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "Go on! I've got three more verses and they haven't heard any of them yet."
+      ],
+      "text": [
+        "Hai, du-te! Mai am trei strofe și n-au auzit-o încă pe niciuna."
+      ]
+    },
+    {
+      "en": [
+        "Go on! I can't sing at them, but I can shout, and they hate that nearly as much."
+      ],
+      "text": [
+        "Hai, du-te! Nu pot să le cânt, dar pot să strig, și asta îi supără aproape la fel de tare."
+      ]
+    }
+  ]
+}

@@ -34,4 +34,17 @@ public static partial class Itineraries
         Leg.Enter("PlaiulSoarelui_Observatory") with { Until = CarpathiaStory(8) },
         Leg.OpenTrigger(CarpathiaMap, "the_map_at_the_door") with { Until = CarpathiaStory(9) },
     };
+
+    /// <summary>
+    /// Plan 46 · CP19, its second sitting: from Pescărușa's square, Nicoleta's Water Badge won in her gym's room (the third,
+    /// where two are held already), and the chapters' I-6 in the old casino on the promenade: Sabina's false dawn and the
+    /// tag battle beside the rival. The casino's leg is done once the scene has set FLAG_CARPATHIA_FALSE_DAWN_DONE, not at its door.
+    /// </summary>
+    public static IReadOnlyList<Leg> CarpathiaFalseDawn { get; } = new[]
+    {
+        Leg.Heal("Pescarusa_PokemonCenter"),
+        Leg.Talk("Pescarusa_Gym", "valureanu") with { Until = story => story.HasBadge(RegionDatabase.Carpathia, "Water") },
+        Leg.Heal("Pescarusa_PokemonCenter"),
+        Leg.Enter("Pescarusa_Casino") with { Until = Flag("FLAG_CARPATHIA_FALSE_DAWN_DONE") },
+    };
 }

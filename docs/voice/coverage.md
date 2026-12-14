@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1926 | 1863 | 63 | 1 | 0 |
-| Scripts (`script:`) | 15146 | 14549 | 597 | 18 | 36 |
+| Scripts (`script:`) | 15157 | 14559 | 598 | 18 | 36 |
 | People of the world (`world:`) | 8121 | 8082 | 39 | 4 | 0 |
-| **All** | 25525 | 24823 | 702 | 23 | 36 |
+| **All** | 25536 | 24833 | 703 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -26,7 +26,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a sign | 1818 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 337 |
-| the game's own voice (text) | 2716 |
+| the game's own voice (text) | 2726 |
 
 ## The cast
 
@@ -42,7 +42,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | Voice | Lines | Shown only |
 |---|---|---|
 | `look:gentleman (any)` | 1240 | 54 |
-| `rival` | 658 | 21 |
+| `rival` | 663 | 21 |
 | `look:clerk (any)` | 650 | 17 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 599 | 10 |
@@ -129,6 +129,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `school_kid` | 54 | 0 |
 | `bill` | 53 | 0 |
 | `owner` | 53 | 5 |
+| `professor_lupescu` | 53 | 1 |
 | `class:gentleman (any)` | 50 | 0 |
 | `class:young_couple (any)` | 50 | 0 |
 | `drayden` | 50 | 0 |
@@ -137,7 +138,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:lockwork_agent_m (any)` | 49 | 0 |
 | `volkner` | 49 | 1 |
 | `wallace` | 49 | 2 |
-| `professor_lupescu` | 48 | 0 |
 | `scott` | 48 | 0 |
 | `look:pokefan_m (any)` | 47 | 0 |
 | `maid` | 47 | 4 |
@@ -198,11 +198,11 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `socialite` | 34 | 0 |
 | `backer` | 33 | 0 |
 | `norman` | 33 | 0 |
+| `ruxandra` | 33 | 0 |
 | `alder` | 32 | 1 |
 | `class:ace_trainer_m (any)` | 32 | 0 |
 | `class:channeler (any)` | 32 | 0 |
 | `giovanni` | 32 | 2 |
-| `ruxandra` | 32 | 0 |
 | `zinzolin` | 32 | 0 |
 | `kimono_girl` | 31 | 0 |
 | `look:linebacker (any)` | 31 | 0 |
