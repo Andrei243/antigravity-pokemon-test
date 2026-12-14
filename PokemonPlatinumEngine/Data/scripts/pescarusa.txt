@@ -16,3 +16,11 @@ script BoatHome
 label Later
   say "Whenever you're ready. The boat's here every tide."
   end
+
+
+# A-5 (plan 46 · CP27, its third sitting): a Stiller in ordinary clothes after the Hall of Fame, carrying back to the
+# quay's stalls the clocks his team bought up. Not a story: he says nothing.
+script RemnantQuay
+  text "A man is carrying a crate of old clocks along the quay, back towards the stalls. They tick out of step with each other."
+  text "A pocket watch with no hands hangs at his belt. He nods to nobody and goes on without a word."
+  end

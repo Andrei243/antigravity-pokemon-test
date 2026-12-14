@@ -84,3 +84,17 @@ label Begin
   objective carpathiaSecondBadge
   endscene
   end
+
+
+# A-5 (plan 46 · CP27, its third sitting): the remnants. After the Hall of Fame two Stillers in ordinary clothes stand
+# at the market's stalls, winding back up the clocks their team bought at I-1 and keeping the handless watch. Not a
+# story: they say nothing, and nothing comes of speaking to them.
+script RemnantClocks
+  text "A man in a plain grey coat is winding the clocks on the stall one after another, setting each by the tower."
+  text "A brass watch with its hands taken off hangs from his belt. He doesn't look up, and he says nothing."
+  end
+
+script RemnantStall
+  text "A woman is hanging the market's clocks back on their hooks, wiping each one clean before it goes up."
+  text "A pocket watch with no hands swings on a chain at her waist. She works on without a word."
+  end

@@ -276,5 +276,41 @@
         "Trei frați? Noaptea? Am auzit toate poveștile din sat și pe asta niciodată. Mă duc să aflu. Ne vedem!"
       ]
     }
+  ],
+  "RemnantClocks": [
+    {
+      "en": [
+        "A man in a plain grey coat is winding the clocks on the stall one after another, setting each by the tower."
+      ],
+      "text": [
+        "Un bărbat într-o haină cenușie, simplă, întoarce ceasurile de pe tarabă unul după altul și le potrivește pe fiecare după turn."
+      ]
+    },
+    {
+      "en": [
+        "A brass watch with its hands taken off hangs from his belt. He doesn't look up, and he says nothing."
+      ],
+      "text": [
+        "La cingătoare îi atârnă un ceas de alamă fără limbi. Nu ridică privirea și nu spune nimic."
+      ]
+    }
+  ],
+  "RemnantStall": [
+    {
+      "en": [
+        "A woman is hanging the market's clocks back on their hooks, wiping each one clean before it goes up."
+      ],
+      "text": [
+        "O femeie agață la loc ceasurile târgului în cârlige și le șterge pe fiecare înainte să-l pună sus."
+      ]
+    },
+    {
+      "en": [
+        "A pocket watch with no hands swings on a chain at her waist. She works on without a word."
+      ],
+      "text": [
+        "Un ceas de buzunar fără limbi i se leagănă pe un lănțișor la mijloc. Lucrează mai departe fără un cuvânt."
+      ]
+    }
   ]
 }

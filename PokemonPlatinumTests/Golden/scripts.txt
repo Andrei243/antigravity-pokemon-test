@@ -19617,6 +19617,10 @@ way -
 from a trainer with lines of their own
 way -
   Sign> A line of its own.
+=== common.StillerBrochures
+from a trainer with lines of their own
+way -
+  > Nothing in it but a few scraps of paper.
 === common.StrengthOn
 from an obstacle, with every field move and every badge
 way -

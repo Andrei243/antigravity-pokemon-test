@@ -129,6 +129,18 @@
     {
       "name": "ruxandra_market", "at": [-362, 32, -128], "yaw": 45, "look": "ruxandra", "displayName": "Ruxandra",
       "lines": ["The stone faces, east of here."], "shownBy": "FLAG_CARPATHIA_MARKET_SCENE"
+    },
+    // (plan 46 · CP27, its third sitting) A-5, the remnants: after the Hall of Fame two Stillers in ordinary clothes at the
+    // market's stalls, winding back up the clocks their team bought, the handless watch still at the belt. Not a story:
+    // they say nothing (their scripts narrate, ochisoara.txt)
+    {
+      "name": "remnant_clocks", "at": [-372, 32, -112], "yaw": 90, "look": "middle_aged_man", "displayName": "Man in Grey",
+      "script": "RemnantClocks", "shownBy": "CarpathiaHallOfFame"
+    },
+    {
+      "name": "remnant_stall", "at": [-330, 32, -112], "yaw": 270, "look": "middle_aged_woman", "displayName": "Quiet Woman",
+      "script": "RemnantStall", "shownBy": "CarpathiaHallOfFame"
+    }
     }
   ],
   "trees": [

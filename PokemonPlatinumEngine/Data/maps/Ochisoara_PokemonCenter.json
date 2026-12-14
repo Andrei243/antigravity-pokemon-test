@@ -27,7 +27,7 @@
     "#################",
     "#################",
     "########..###..##",
-    "#....###..##....#",
+    "#....###..##...##",
     "#.##########....#",
     "#...............#",
     "#...............#",
@@ -199,6 +199,13 @@
       "y": 3,
       "width": 1,
       "depth": 1
+    },
+    {
+      "type": "TrashCan",
+      "x": 15,
+      "y": 4,
+      "width": 1,
+      "depth": 1
     }
   ],
   "warps": [
@@ -253,6 +260,9 @@
         "I walked up the Red Gorge this morning. The river's loud, but the path is kind."
       ]
     }
+  ],
+  "tileScripts": [
+    { "x": 15, "y": 4, "script": "StillerBrochures" }
   ],
   "wildEncounters": []
 }
