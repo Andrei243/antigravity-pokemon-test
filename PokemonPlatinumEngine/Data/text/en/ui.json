@@ -1407,6 +1407,10 @@
     },
     "egg": "A Pokémon Egg",
     "receivedFrom": "RECEIVED FROM",
+    "giver": {
+      "dayCare": "the Day-Care Couple",
+      "stranger": "a stranger"
+    },
     "on": "ON",
     "date": "{day} {month} {year}",
     "month": {
@@ -2406,6 +2410,12 @@
   },
   "hatching": {
     "eggWatch": "THE EGG WATCH",
+    "watch": {
+      "soon": "Sounds are coming from inside! It's going to hatch any moment now!",
+      "near": "It wobbles now and then. It can't be far from hatching.",
+      "notYet": "What could be inside? It doesn't seem ready to hatch yet.",
+      "long": "It looks as though this Egg will take a long time to hatch."
+    },
     "hatched": "{species} hatched from the Egg!"
   },
   "ceremony": {
@@ -4046,6 +4056,21 @@
     "dugUpGrown": "You dug up the {sphere}: size {size}. It had grown by {grew}!",
     "nothingAnswers": "Nothing answers nearby...",
     "feetFree": "Your feet go where you tell them again.",
+    "trapHint": {
+      "hole": "Turn this way and that to climb out!",
+      "smoke": "Wipe the smoke away with the arrows!",
+      "rock": "Break the boulder!",
+      "bubbles": "Burst the bubbles!",
+      "leaves": "Hold the button to blow the leaves away!",
+      "fire": "Hold the button to blow the flame out in one breath!",
+      "steering": "Which way is which?"
+    },
+    "alertCall": {
+      "hello": "Hello! Is anybody there?",
+      "goodbye": "Goodbye, everyone!",
+      "union": "Shall we meet at the Union Room?",
+      "over": "Over here! Come over here!"
+    },
     "gotFree": "You got free of the trap!",
     "sphereBuried": "The {sphere} of size {size} was buried.",
     "trapSet": "The {trap} was set.",

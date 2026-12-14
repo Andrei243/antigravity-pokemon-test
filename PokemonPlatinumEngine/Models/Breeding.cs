@@ -33,8 +33,26 @@ public static class Breeding
     /// <summary>A hatched Pokémon's friendship (<c>Egg_CreateHatchedMonInternal</c>).</summary>
     public const int HatchedFriendship = 120;
 
-    /// <summary>Who an Egg from the Day Care is received from (the original's special met location "Day-Care Couple").</summary>
+    /// <summary>
+    /// Who an Egg from the Day Care is received from (the original's special met location "Day-Care Couple"). The save
+    /// keeps it in English; the screen says it through <see cref="GiverShown"/>.
+    /// </summary>
     public const string DayCareCouple = "the Day-Care Couple";
+
+    /// <summary>Who a gift's Egg is received from where the script names nobody and nobody is spoken to.</summary>
+    public const string Stranger = "a stranger";
+
+    /// <summary>
+    /// Who an Egg was received from, as the Egg's summary says it: the Day-Care Couple and a stranger in the table's
+    /// words, anyone else by their name as the place names are shown (the bug hunt's eleventh pass: the summary drew the
+    /// saved English whatever the language).
+    /// </summary>
+    public static string GiverShown(string giver) => giver switch
+    {
+        DayCareCouple => Core.Text.Of("summary.giver.dayCare"),
+        Stranger => Core.Text.Of("summary.giver.stranger"),
+        _ => LocalNames.PlaceShown(null, giver)
+    };
 
     /// <summary>The ball an Egg is in, and a hatched Pokémon with it.</summary>
     public const string EggBall = "Poké Ball";
@@ -554,11 +572,16 @@ public static class Breeding
     /// What the summary says of an Egg by the cycles it has left (the original's four sentences, by its thresholds:
     /// five or fewer, ten, forty, more), in our own words.
     /// </summary>
-    public static string Watch(Pokemon egg) => egg.EggCycles switch
+    public static string Watch(Pokemon egg)
     {
-        <= 5 => "Sounds are coming from inside! It's going to hatch any moment now!",
-        <= 10 => "It wobbles now and then. It can't be far from hatching.",
-        <= 40 => "What could be inside? It doesn't seem ready to hatch yet.",
-        _ => "It looks as though this Egg will take a long time to hatch."
-    };
+        // The table's words (the bug hunt's eleventh pass: they had been English in every language)
+        string stage = egg.EggCycles switch
+        {
+            <= 5 => "soon",
+            <= 10 => "near",
+            <= 40 => "notYet",
+            _ => "long"
+        };
+        return Core.Text.Of($"hatching.watch.{stage}");
+    }
 }

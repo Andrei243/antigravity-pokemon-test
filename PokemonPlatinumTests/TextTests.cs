@@ -44,6 +44,8 @@ public class TextTests
         "Models/Poffins.cs", "Models/SuperContests/ContestRules.cs", "Models/Ribbons.cs", "Models/Underground/SecretBaseRules.cs",
         "Overworld/FieldMoveRules.cs", "Overworld/Fishing.cs", "Overworld/Bicycle.cs", "Models/ItemUse.cs", "Models/MoveTeaching.cs",
         "Models/EncounterAids.cs", "Models/Journal.cs",
+        // The bug hunt's eleventh pass: the hint and the Alert Trap's call a trap shows while it has the player
+        "Models/Underground/TrapEffect.cs",
         // Plan 08 · P8: the programmes a television shows
         "Story/Broadcasts.cs",
         // Plan 17 · N2: the battle's words that are no line of its log (which TheBattleSaysNothingInQuotesOfItsOwn holds)
@@ -708,6 +710,52 @@ public class TextTests
             Assert.Equal(played.Result, bracketed.Result);
             Assert.All(LinesOf(bracketed), line => Assert.Matches(@"^\[.*\]$", line));
             Assert.Equal(LinesOf(played), LinesOf(bracketed).Select(line => line.Replace("[", "").Replace("]", "")));
+        }
+        finally
+        {
+            Text.Use(Text.English);
+        }
+    }
+
+    /// <summary>
+    /// What a trap and an Egg say on screen is the table's (the bug hunt's eleventh pass): the hint under a trap that has
+    /// the player, the Alert Trap's call and the Egg Watch's word were written in English in the rules (TrapEffect,
+    /// Breeding), and the Egg's summary drew who it came from as the save keeps it, so all of it was English whatever
+    /// the language. The English is what it always was.
+    /// </summary>
+    [Fact]
+    public void ATrapsAndAnEggsWordsAreTheTables()
+    {
+        var egg = Breeding.GiftEgg(PokemonDatabase.Get("Togepi")!, 1, new Random(1), Ruleset.Platinum);
+        var hole = new PokemonPlatinumEngine.Models.Underground.TrapEffect(UndergroundDatabase.TrapId("TRAP_HOLE"), new Random(3));
+        var alert = new PokemonPlatinumEngine.Models.Underground.TrapEffect(UndergroundDatabase.TrapId("TRAP_ALERT_1"), new Random(3));
+        int[] stages = { 3, 8, 20, 60 };
+        string[] Said()
+        {
+            var said = new List<string> { hole.Hint, alert.Call!, Breeding.GiverShown(Breeding.DayCareCouple), Breeding.GiverShown(Breeding.Stranger) };
+            foreach (int cycles in stages)
+            {
+                egg.EggCycles = cycles;
+                said.Add(Breeding.Watch(egg));
+            }
+            return said.ToArray();
+        }
+        var english = Said();
+        Assert.Equal("Turn this way and that to climb out!", english[0]);
+        Assert.Equal("Hello! Is anybody there?", english[1]);
+        Assert.Equal("the Day-Care Couple", english[2]);
+        Assert.Equal("a stranger", english[3]);
+        Assert.Equal("Sounds are coming from inside! It's going to hatch any moment now!", english[4]);
+        Assert.Equal("It looks as though this Egg will take a long time to hatch.", english[7]);
+        // Anyone else who gave an Egg is said by their name, as a place's name is
+        Assert.Equal("Cynthia", Breeding.GiverShown("Cynthia"));
+        try
+        {
+            Text.Use(Text.Pseudo);
+            Assert.All(Said(), line => Assert.Matches(@"^\[.*\]$", line));
+            Text.Use("ro");
+            var romanian = Said();
+            for (int i = 0; i < english.Length; i++) Assert.NotEqual(english[i], romanian[i]);
         }
         finally
         {

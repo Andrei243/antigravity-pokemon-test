@@ -1978,6 +1978,10 @@
     },
     "egg":"Un Ou de Pokémon",
     "receivedFrom": "PRIMIT DE LA",
+    "giver": {
+      "dayCare": "cuplul de la Pensiune",
+      "stranger": "un străin"
+    },
     "on": "PE",
     "date": "{day} {month} {year}",
     "month": {
@@ -2891,6 +2895,12 @@
   },
   "hatching": {
     "eggWatch": "PAZA OULUI",
+    "watch": {
+      "soon": "Se aud sunete dinăuntru! O să eclozeze din clipă în clipă!",
+      "near": "Se clatină din când în când. Nu mai e mult până eclozează.",
+      "notYet": "Oare ce o fi înăuntru? Nu pare încă gata să eclozeze.",
+      "long": "Se pare că Oul acesta mai are mult până să eclozeze."
+    },
     "hatched": "{species} a ieșit din Ou!"
   },
   "ceremony": {
@@ -4121,6 +4131,21 @@
     "dugUpGrown": "Ai dezgropat {sphere}: mărimea {size}. A crescut cu {grew}!",
     "nothingAnswers": "Nu răspunde nimic prin preajmă...",
     "feetFree": "Picioarele te ascultă din nou.",
+    "trapHint": {
+      "hole": "Întoarce-te încoace și încolo ca să ieși!",
+      "smoke": "Șterge fumul cu săgețile!",
+      "rock": "Sparge bolovanul!",
+      "bubbles": "Sparge bulele!",
+      "leaves": "Ține apăsat butonul ca să sufli frunzele!",
+      "fire": "Ține apăsat butonul ca să stingi flacăra dintr-o suflare!",
+      "steering": "Care direcție e care?"
+    },
+    "alertCall": {
+      "hello": "Alo! E cineva acolo?",
+      "goodbye": "La revedere tuturor!",
+      "union": "Ne vedem în Sala Uniunii?",
+      "over": "Aici! Vino încoace!"
+    },
     "gotFree": "Ai scăpat din capcană!",
     "sphereBuried": "{sphere} de mărimea {size} a fost îngropată.",
     "trapSet": "{trap} a fost pusă.",
