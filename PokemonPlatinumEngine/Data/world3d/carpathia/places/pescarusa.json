@@ -63,6 +63,12 @@
       "name": "girl_promenade", "at": [1380, 4, 934], "yaw": 0, "look": "lass", "displayName": "Girl",
       "lines": ["At night something moves about in the casino's card room. Grandad says it's a house sprite and we should leave it a biscuit."],
       "moves": "wander", "radius": 4
+    },
+    // (plan 46 · CP27, its third sitting) A-5, the remnants: after the Hall of Fame a Stiller in ordinary clothes carrying
+    // back to the quay's stalls the clocks his team bought, saying nothing (pescarusa.txt narrates)
+    {
+      "name": "remnant_quay", "at": [1460, 4, 852], "yaw": 90, "look": "middle_aged_man", "displayName": "Man with a Crate",
+      "script": "RemnantQuay", "shownBy": "CarpathiaHallOfFame"
     }
   ],
   "trees": [

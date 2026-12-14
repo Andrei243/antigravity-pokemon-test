@@ -115,6 +115,16 @@
           "Nu mi-e somn. Închid ochii doar ca să-mi intre povestea mai bine."
         ]
       }
+    },
+    "ursivia_sezatoare": {
+      "name": {
+        "en": [
+          "Ursivia"
+        ],
+        "text": [
+          "Ursivia"
+        ]
+      }
     }
   },
   "signs": {

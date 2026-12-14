@@ -81,6 +81,24 @@
           "Spre Paldea? Corabia pleacă spre vest la noapte, înapoi peste mare, în țara însorită a academiei. Urcă la bord când vrei, Campionule."
         ]
       }
+    },
+    "gift_runner": {
+      "name": {
+        "en": [
+          "Gift Runner"
+        ],
+        "text": [
+          "Curier de Cadouri"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Gift Runners, at your service!"
+        ],
+        "text": [
+          "Curierii de Cadouri, la dispoziția ta!"
+        ]
+      }
     }
   },
   "signs": {}

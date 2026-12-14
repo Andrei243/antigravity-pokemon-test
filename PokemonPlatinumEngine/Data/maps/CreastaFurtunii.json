@@ -170,6 +170,16 @@
       "y": 12,
       "facing": "Up",
       "shownBy": "FLAG_CARPATHIA_RUXANDRA_AT_DAWN"
+    },
+    {
+      "id": "ursimora_dusk",
+      "name": "Ursimora",
+      "npcType": "Pokemon",
+      "x": 7,
+      "y": 3,
+      "facing": "Down",
+      "shownBy": "FLAG_CARPATHIA_URSIMORA_DOWN",
+      "species": "Ursimora"
     }
   ],
   "wildEncounters": []

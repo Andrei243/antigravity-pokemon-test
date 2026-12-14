@@ -252,6 +252,71 @@
       "dialog": [
         "The old forest west of the village has a carved gate with nothing behind it. Nobody remembers carving it. Toma goes and sits by it."
       ]
+    },
+    {
+      "id": "gift_runner",
+      "name": "Gift Runner",
+      "npcType": "gift_runner",
+      "x": 15,
+      "y": 6,
+      "facing": "Down",
+      "dialog": [
+        "Gift Runners, at your service!"
+      ],
+      "script": "Courier"
+    },
+    {
+      "id": "sindrilesti.Festival_mask_dances_1",
+      "name": "Bells",
+      "npcType": "FestivalBells",
+      "x": 2,
+      "y": 7,
+      "facing": "Down",
+      "shownBy": "FLAG_FESTIVAL_MASK_DANCES"
+    },
+    {
+      "id": "sindrilesti.Festival_mask_dances_2",
+      "name": "Pine",
+      "npcType": "FestivalPine",
+      "x": 14,
+      "y": 7,
+      "facing": "Down",
+      "shownBy": "FLAG_FESTIVAL_MASK_DANCES"
+    },
+    {
+      "id": "sindrilesti.Festival_mask_dances_stall",
+      "name": "Stall",
+      "npcType": "FestivalStall",
+      "x": 4,
+      "y": 8,
+      "facing": "Down",
+      "shownBy": "FLAG_FESTIVAL_MASK_DANCES"
+    },
+    {
+      "id": "sindrilesti.Festival_mask_dances_keeper",
+      "name": "Stall keeper",
+      "npcType": "middle_aged_man",
+      "x": 5,
+      "y": 8,
+      "facing": "Down",
+      "dialog": [
+        "Stall keeper: The dancers will be round every house before midnight! A cake for them, or something warm for yourself?"
+      ],
+      "isPokeMartClerk": true,
+      "mart": "festival_mask_dances",
+      "shownBy": "FLAG_FESTIVAL_MASK_DANCES"
+    },
+    {
+      "id": "sindrilesti.Festival_mask_dances_guest",
+      "name": "Boy with a goat mask",
+      "npcType": "youngster",
+      "x": 11,
+      "y": 7,
+      "facing": "Down",
+      "dialog": [
+        "I'm the goat this year! The jaw clacks when you pull the string, like this. The bear goes first and then everyone follows."
+      ],
+      "shownBy": "FLAG_FESTIVAL_MASK_DANCES"
     }
   ],
   "wildEncounters": []

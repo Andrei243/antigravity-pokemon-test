@@ -15,7 +15,8 @@
     { "name": "ochisoara_south_gate", "at": [-350, 32, -40], "yaw": 0 },
     { "name": "ochisoara_east_gate", "at": [-266, 32, -122], "yaw": 90 },
     { "name": "lesson_grass", "at": [-350, 32, -150], "yaw": 0 },
-    { "name": "spring_pond", "at": [-330, 32, 60], "yaw": 90 }
+    { "name": "spring_pond", "at": [-330, 32, 60], "yaw": 90 },
+    { "name": "lab_garden", "at": [-327, 32, -169], "yaw": 270 }
   ],
   "doors": [
     {
@@ -42,7 +43,9 @@
     { "name": "the_catching_lesson", "cylinder": { "at": [-350, -152], "radius": 7, "bottom": 29, "top": 37 }, "script": "CatchingLesson", "var": "VAR_CARPATHIA_STORY", "value": 6 },
     // (plan 46 · CP20) The chapters' I-1: under the clock tower's square once the first badge is won, the Stillers buying
     // up the market's clocks, and Ruxandra (the script asks for the badge; the count keeps it to once)
-    { "name": "the_clocks_bought", "cylinder": { "at": [-350, -118], "radius": 14, "bottom": 29, "top": 37 }, "script": "ClocksBought", "var": "VAR_CARPATHIA_MARKET", "value": 0 }
+    { "name": "the_clocks_bought", "cylinder": { "at": [-350, -118], "radius": 14, "bottom": 29, "top": 37 }, "script": "ClocksBought", "var": "VAR_CARPATHIA_MARKET", "value": 0 },
+    // (plan 46 · CP27, its third sitting) Ursifira, the measurer, at midday in the herb garden east of Doina's lab
+    { "name": "the_garden_at_noon", "cylinder": { "at": [-329, -169], "radius": 4, "bottom": 29, "top": 37 }, "script": "Measurer" }
   ],
   "zones": [
     {
@@ -129,6 +132,23 @@
     {
       "name": "ruxandra_market", "at": [-362, 32, -128], "yaw": 45, "look": "ruxandra", "displayName": "Ruxandra",
       "lines": ["The stone faces, east of here."], "shownBy": "FLAG_CARPATHIA_MARKET_SCENE"
+    },
+    // (plan 46 · CP27, its third sitting) A-5, the remnants: after the Hall of Fame two Stillers in ordinary clothes at the
+    // market's stalls, winding back up the clocks their team bought, the handless watch still at the belt. Not a story:
+    // they say nothing (their scripts narrate, ochisoara.txt)
+    {
+      "name": "remnant_clocks", "at": [-372, 32, -112], "yaw": 90, "look": "middle_aged_man", "displayName": "Man in Grey",
+      "script": "RemnantClocks", "shownBy": "CarpathiaHallOfFame"
+    },
+    {
+      "name": "remnant_stall", "at": [-330, 32, -112], "yaw": 270, "look": "middle_aged_woman", "displayName": "Quiet Woman",
+      "script": "RemnantStall", "shownBy": "CarpathiaHallOfFame"
+    },
+    // After the Hall of Fame (plan 46 · CP27, its third sitting; the chapters' section 9): Ursifira, the measurer, in the herb
+    // garden east of the lab for the length of her meeting
+    {
+      "name": "ursifira_garden", "at": [-327, 32, -169], "yaw": 270, "species": "Ursifira", "displayName": "Ursifira",
+      "lines": ["..."], "shownBy": "FLAG_CARPATHIA_URSIFIRA_DOWN"
     }
   ],
   "trees": [

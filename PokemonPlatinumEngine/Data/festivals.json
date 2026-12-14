@@ -24,6 +24,15 @@
     { "id": "garland", "region": "Alola", "town": "hauoli_city", "from": "08-08", "to": "08-10", "night": true, "stall": "festival_garland" },
     { "id": "wool_fair", "region": "Galar", "town": "wedgehurst", "from": "05-01", "to": "05-03", "stall": "festival_wool_fair" },
     { "id": "sheaf_feast", "region": "Hisui", "town": "jubilife_village", "from": "09-22", "to": "09-24", "stall": "festival_sheaf_feast" },
+    // Carpathia's own (plan 46 · CP27, its third sitting; plan 46's calendar): Mărțișor, the red-and-white cords of spring
+    // in Ochișoara, to the end of Baba Dochia's days; Dragobete, the day the birds pair, in Voioasa; the Sânziene, the
+    // fairies' night at midsummer, with its wreaths in Chipeana; and the New Year's mask dances in Șindrilești, where the
+    // bear, the goat, the horse and the stag dance from house to house and a mask is won. Carpathia's towns are open maps,
+    // so each is held indoors at its town's Pokémon Center, as Galar's Wool Fair is
+    { "id": "martisor", "region": "Carpathia", "town": "ochisoara", "from": "03-01", "to": "03-09", "stall": "festival_martisor" },
+    { "id": "dragobete", "region": "Carpathia", "town": "voioasa", "from": "02-24", "to": "02-24", "stall": "festival_dragobete" },
+    { "id": "sanziene", "region": "Carpathia", "town": "chipeana", "from": "06-24", "to": "06-24", "night": true, "stall": "festival_sanziene" },
+    { "id": "mask_dances", "region": "Carpathia", "town": "sindrilesti", "from": "12-30", "to": "01-02", "night": true, "stall": "festival_mask_dances" },
     { "id": "new_year", "from": "12-31", "to": "01-01" },
     { "id": "easter", "easter": [ -2, 1 ] },
     { "id": "christmas", "from": "12-24", "to": "12-26" },

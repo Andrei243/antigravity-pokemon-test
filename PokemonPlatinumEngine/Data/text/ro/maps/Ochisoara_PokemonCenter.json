@@ -63,6 +63,90 @@
           "Am urcat azi-dimineață prin Strunga Roșie. Râul e gălăgios, dar poteca e blândă."
         ]
       }
+    },
+    "gift_runner": {
+      "name": {
+        "en": [
+          "Gift Runner"
+        ],
+        "text": [
+          "Curier de Cadouri"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Gift Runners, at your service!"
+        ],
+        "text": [
+          "Curierii de Cadouri, la dispoziția ta!"
+        ]
+      }
+    },
+    "ochisoara.Festival_martisor_1": {
+      "name": {
+        "en": [
+          "Red and white cords"
+        ],
+        "text": [
+          "Șnururi albe și roșii"
+        ]
+      }
+    },
+    "ochisoara.Festival_martisor_2": {
+      "name": {
+        "en": [
+          "Red and white cords"
+        ],
+        "text": [
+          "Șnururi albe și roșii"
+        ]
+      }
+    },
+    "ochisoara.Festival_martisor_stall": {
+      "name": {
+        "en": [
+          "Stall"
+        ],
+        "text": [
+          "Tarabă"
+        ]
+      }
+    },
+    "ochisoara.Festival_martisor_keeper": {
+      "name": {
+        "en": [
+          "Stall keeper"
+        ],
+        "text": [
+          "Negustoreasă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Stall keeper: Mărțișor! A red and white cord for luck, worn until the blossom comes out. Honey from the hills too, or a berry?"
+        ],
+        "text": [
+          "Negustoreasă: Mărțișor! Un șnur alb și roșu pentru noroc, purtat până înfloresc pomii. Și miere de pe dealuri, sau o bobiță?"
+        ]
+      }
+    },
+    "ochisoara.Festival_martisor_guest": {
+      "name": {
+        "en": [
+          "Girl with cords"
+        ],
+        "text": [
+          "Fată cu mărțișoare"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "My grandmother says whoever wears the cord through Baba Dochia's nine days won't feel the cold all year. I've got three on."
+        ],
+        "text": [
+          "Bunica zice că cine poartă șnurul în cele nouă zile ale Babei Dochia nu simte frigul tot anul. Eu am trei."
+        ]
+      }
     }
   },
   "signs": {}

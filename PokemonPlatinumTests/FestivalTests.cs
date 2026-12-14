@@ -34,6 +34,12 @@ public class FestivalTests
         Assert.Equal((RegionDatabase.Alola, "hauoli_city"), (F("garland").Region, F("garland").Town));
         Assert.Equal((RegionDatabase.Galar, "wedgehurst"), (F("wool_fair").Region, F("wool_fair").Town));
         Assert.Equal((RegionDatabase.Hisui, "jubilife_village"), (F("sheaf_feast").Region, F("sheaf_feast").Town));
+        // Carpathia's four (plan 46 · CP27, its third sitting), each inside its town's Pokémon Center
+        Assert.Equal((RegionDatabase.Carpathia, "ochisoara"), (F("martisor").Region, F("martisor").Town));
+        Assert.Equal((RegionDatabase.Carpathia, "voioasa"), (F("dragobete").Region, F("dragobete").Town));
+        Assert.Equal((RegionDatabase.Carpathia, "chipeana"), (F("sanziene").Region, F("sanziene").Town));
+        Assert.Equal((RegionDatabase.Carpathia, "sindrilesti"), (F("mask_dances").Region, F("mask_dances").Town));
+        Assert.True(F("sanziene").Night && F("mask_dances").Night);
         // The three great days and the quiet fourth belong to no one region: every region's Gift Runners keep them
         Assert.All(new[] { "new_year", "easter", "christmas", "valentine" }, id => Assert.Null(F(id).Region));
         // A town's festival has a stall of its own in marts.json
@@ -63,6 +69,16 @@ public class FestivalTests
         Assert.False(On("sheaf_feast", 2026, 9, 21));
         Assert.True(On("sheaf_feast", 2026, 9, 22) && On("sheaf_feast", 2026, 9, 24));
         Assert.False(On("sheaf_feast", 2026, 9, 25));
+        // Carpathia's: Mărțișor to the end of Baba Dochia's nine days, Dragobete and the Sânziene each a day, the mask dances
+        // across the year's end
+        Assert.False(On("martisor", 2027, 2, 28));
+        Assert.True(On("martisor", 2027, 3, 1) && On("martisor", 2027, 3, 9));
+        Assert.False(On("martisor", 2027, 3, 10));
+        Assert.True(On("dragobete", 2027, 2, 24) && !On("dragobete", 2027, 2, 25) && !On("dragobete", 2027, 2, 23));
+        Assert.True(On("sanziene", 2027, 6, 24) && !On("sanziene", 2027, 6, 23) && !On("sanziene", 2027, 6, 25));
+        Assert.False(On("mask_dances", 2026, 12, 29));
+        Assert.True(On("mask_dances", 2026, 12, 30) && On("mask_dances", 2027, 1, 1) && On("mask_dances", 2027, 1, 2));
+        Assert.False(On("mask_dances", 2027, 1, 3));
         Assert.True(On("valentine", 2027, 2, 14));
         Assert.False(On("valentine", 2027, 2, 15));
         // Across the year's end: Snowpoint's Midwinter Lights, 18 December to 2 January
@@ -147,6 +163,14 @@ public class FestivalTests
     {
         // Galar's Centers are rooms of their own on one plan (plan 40 · GE7's owed line): a Runner in each, by the counter
         foreach (string town in new[] { "Wedgehurst", "Motostoke", "Turffield", "Hulbury", "Hammerlocke", "StowOnSide", "Ballonlea", "Circhester", "Spikemuth" })
+            Assert.Contains(MapDatabase.Get(town + "_PokemonCenter").Everyone, n => n.Script == "Courier" && n.NpcType == "gift_runner");
+    }
+
+    [Fact]
+    public void CarpathiasFestivalTownsHaveAGiftRunner()
+    {
+        // Plan 46 · CP27, its third sitting: the four festival towns' Centers, and Pescărușa's by the boats
+        foreach (string town in new[] { "Ochisoara", "Voioasa", "Chipeana", "Sindrilesti", "Pescarusa" })
             Assert.Contains(MapDatabase.Get(town + "_PokemonCenter").Everyone, n => n.Script == "Courier" && n.NpcType == "gift_runner");
     }
 

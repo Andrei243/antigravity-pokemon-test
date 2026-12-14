@@ -63,6 +63,90 @@
           "Am coborât turma de pe platou pentru iarnă. Chipurile de acolo s-au uitat după noi. Mereu se uită."
         ]
       }
+    },
+    "gift_runner": {
+      "name": {
+        "en": [
+          "Gift Runner"
+        ],
+        "text": [
+          "Curier de Cadouri"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Gift Runners, at your service!"
+        ],
+        "text": [
+          "Curierii de Cadouri, la dispoziția ta!"
+        ]
+      }
+    },
+    "chipeana.Festival_sanziene_1": {
+      "name": {
+        "en": [
+          "Lanterns"
+        ],
+        "text": [
+          "Felinare"
+        ]
+      }
+    },
+    "chipeana.Festival_sanziene_2": {
+      "name": {
+        "en": [
+          "Wreaths of bedstraw"
+        ],
+        "text": [
+          "Cununi de sânziene"
+        ]
+      }
+    },
+    "chipeana.Festival_sanziene_stall": {
+      "name": {
+        "en": [
+          "Stall"
+        ],
+        "text": [
+          "Tarabă"
+        ]
+      }
+    },
+    "chipeana.Festival_sanziene_keeper": {
+      "name": {
+        "en": [
+          "Stall keeper"
+        ],
+        "text": [
+          "Negustoreasă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Stall keeper: It's the Sânziene's night! The fairies are out on the meadows. Leave them a bowl of milk and they leave you alone."
+        ],
+        "text": [
+          "Negustoreasă: E noaptea Sânzienelor! Zânele umblă pe pajiști. Lasă-le un castron cu lapte și te lasă în pace."
+        ]
+      }
+    },
+    "chipeana.Festival_sanziene_guest": {
+      "name": {
+        "en": [
+          "Girl in a wreath"
+        ],
+        "text": [
+          "Fată cu cunună"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I wove my wreath of yellow bedstraw and threw it over the roof. It stayed up! So I'm going to marry this year. Who, though?"
+        ],
+        "text": [
+          "Mi-am împletit cununa din sânziene galbene și am aruncat-o peste acoperiș. A rămas sus! Deci mă mărit anul ăsta. Dar cu cine?"
+        ]
+      }
     }
   },
   "signs": {}

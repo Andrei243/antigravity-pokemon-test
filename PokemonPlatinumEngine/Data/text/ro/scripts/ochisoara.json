@@ -276,5 +276,83 @@
         "Trei frați? Noaptea? Am auzit toate poveștile din sat și pe asta niciodată. Mă duc să aflu. Ne vedem!"
       ]
     }
+  ],
+  "RemnantClocks": [
+    {
+      "en": [
+        "A man in a plain grey coat is winding the clocks on the stall one after another, setting each by the tower."
+      ],
+      "text": [
+        "Un bărbat într-o haină cenușie, simplă, întoarce ceasurile de pe tarabă unul după altul și le potrivește pe fiecare după turn."
+      ]
+    },
+    {
+      "en": [
+        "A brass watch with its hands taken off hangs from his belt. He doesn't look up, and he says nothing."
+      ],
+      "text": [
+        "La cingătoare îi atârnă un ceas de alamă fără limbi. Nu ridică privirea și nu spune nimic."
+      ]
+    }
+  ],
+  "RemnantStall": [
+    {
+      "en": [
+        "A woman is hanging the market's clocks back on their hooks, wiping each one clean before it goes up."
+      ],
+      "text": [
+        "O femeie agață la loc ceasurile târgului în cârlige și le șterge pe fiecare înainte să-l pună sus."
+      ]
+    },
+    {
+      "en": [
+        "A pocket watch with no hands swings on a chain at her waist. She works on without a word."
+      ],
+      "text": [
+        "Un ceas de buzunar fără limbi i se leagănă pe un lănțișor la mijloc. Lucrează mai departe fără un cuvânt."
+      ]
+    }
+  ],
+  "Measurer": [
+    {
+      "en": [
+        "The professor's herb garden is hot and still at midday. The bees have gone quiet, and the bean poles cast no shadow."
+      ],
+      "text": [
+        "Grădina de ierburi a profesoarei e fierbinte și nemișcată la amiază. Albinele au tăcut, iar aracii de fasole nu fac nicio umbră."
+      ]
+    },
+    {
+      "en": [
+        "Between the rows stands someone tall in a robe of green and gold, a long golden thread held out between her hands. She is measuring it, knot by knot."
+      ],
+      "text": [
+        "Printre straturi stă cineva înalt, într-o haină verde cu auriu, cu un fir lung de aur întins între mâini. Îl măsoară, nod cu nod."
+      ]
+    },
+    {
+      "en": [
+        "She stops at a knot that shines brighter than the others, and looks up at you."
+      ],
+      "text": [
+        "Se oprește la un nod care strălucește mai tare decât celelalte și ridică privirea spre tine."
+      ]
+    },
+    {
+      "en": [
+        "The garden is only a garden again, and the bees start up. She will come to measure on another day."
+      ],
+      "text": [
+        "Grădina e iar doar o grădină, iar albinele pornesc din nou. Va veni să măsoare în altă zi."
+      ]
+    },
+    {
+      "en": [
+        "The bees come back to the bean flowers. A length of golden thread is caught on one of the poles, and then it isn't."
+      ],
+      "text": [
+        "Albinele se întorc la florile de fasole. O bucată de fir de aur s-a agățat de unul dintre araci, și apoi nu mai e."
+      ]
+    }
   ]
 }

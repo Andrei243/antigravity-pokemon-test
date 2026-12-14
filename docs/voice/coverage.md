@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1913 | 1850 | 63 | 1 | 0 |
+| People of the hand-made maps (`map:`) | 1926 | 1863 | 63 | 1 | 0 |
 | Scripts (`script:`) | 15135 | 14538 | 597 | 18 | 36 |
 | People of the world (`world:`) | 8113 | 8074 | 39 | 4 | 0 |
-| **All** | 25493 | 24791 | 702 | 23 | 36 |
+| **All** | 25506 | 24804 | 702 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -25,8 +25,8 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a question's answers | 1344 |
 | a sign | 1818 |
 | a thing's words | 81 |
-| the game's own voice (speaker none) | 334 |
-| the game's own voice (text) | 2695 |
+| the game's own voice (speaker none) | 337 |
+| the game's own voice (text) | 2716 |
 
 ## The cast
 
@@ -41,13 +41,13 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 
 | Voice | Lines | Shown only |
 |---|---|---|
-| `look:gentleman (any)` | 1239 | 54 |
+| `look:gentleman (any)` | 1240 | 54 |
 | `rival` | 658 | 21 |
 | `look:clerk (any)` | 650 | 17 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 599 | 10 |
-| `look:lass (any)` | 572 | 22 |
-| `look:youngster (any)` | 529 | 32 |
+| `look:lass (any)` | 574 | 22 |
+| `look:youngster (any)` | 530 | 32 |
 | `@self` | 447 | 70 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
@@ -87,10 +87,10 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:worker (any)` | 97 | 0 |
 | `ace_trainer` | 96 | 0 |
 | `class:swimmer (any)` | 92 | 0 |
+| `gift_runner` | 92 | 0 |
 | `steven` | 91 | 1 |
 | `class:bug_catcher (any)` | 90 | 0 |
 | `class:bird_keeper (any)` | 88 | 0 |
-| `gift_runner` | 87 | 0 |
 | `class:galactic (any)` | 84 | 0 |
 | `class:twins (any)` | 84 | 0 |
 | `look:aqua_grunt (any)` | 83 | 3 |
@@ -102,11 +102,11 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `waitress` | 76 | 0 |
 | `look:girl (any)` | 75 | 0 |
 | `prof_kukui` | 73 | 1 |
+| `stall_keeper` | 73 | 12 |
 | `class:gym_trainer (any)` | 72 | 0 |
 | `class:pokémon_ranger (any)` | 70 | 0 |
 | `hop` | 70 | 0 |
 | `prof_juniper` | 69 | 0 |
-| `stall_keeper` | 69 | 12 |
 | `class:backpacker (any)` | 68 | 0 |
 | `class:biker (any)` | 68 | 0 |
 | `class:sailor (any)` | 68 | 0 |

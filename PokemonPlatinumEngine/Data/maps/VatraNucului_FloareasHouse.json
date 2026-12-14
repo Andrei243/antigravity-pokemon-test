@@ -256,6 +256,16 @@
       "dialog": [
         "I'm not sleepy. I'm only closing my eyes so the tale goes in better."
       ]
+    },
+    {
+      "id": "ursivia_sezatoare",
+      "name": "Ursivia",
+      "npcType": "Pokemon",
+      "x": 7,
+      "y": 7,
+      "facing": "Down",
+      "shownBy": "FLAG_CARPATHIA_URSIVIA_DOWN",
+      "species": "Ursivia"
     }
   ],
   "wildEncounters": []

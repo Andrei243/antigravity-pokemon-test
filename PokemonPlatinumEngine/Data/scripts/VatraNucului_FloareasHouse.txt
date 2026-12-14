@@ -7,7 +7,7 @@
 # Coming in on the evening of the sezatoare: the tale, the verse and the chest
 script OnEnter
   if var VAR_CARPATHIA_STORY == 1 goto Evening
-  end
+  goto Spinner
 label Evening
   scene "The tales and the painted chest"
   text "The room is warm and crowded. Spindles turn, the stove ticks, and every bench is full."
@@ -58,6 +58,45 @@ label Outside
   hide rival_room
   setvar VAR_CARPATHIA_STORY 2
   objective carpathiaWalnut
+  endscene
+  end
+
+# After the Hall of Fame (plan 46 · CP27, its third sitting; the chapters' section 9, "The Fates"): Ursivia, the spinner,
+# the first of the three Fates who came on the player's third night, met alone at the sezatoare in Floarea's house on a
+# night after the Hall of Fame. Silent, as the Fates are: she spins. Battled at 66 and catchable; beaten or run from, she
+# comes to another evening's spinning.
+label Spinner
+  if not flag CarpathiaHallOfFame end
+  if flag FLAG_CARPATHIA_URSIVIA_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_URSIVIA_GONE end
+  if not time night end
+  scene "The spinner at the sezatoare"
+  letterbox on
+  camera pan 7 7 1.0
+  text "The spindles are turning and the stove ticks. One by one the spinners stop, and their thread goes slack in their hands."
+  effect ripple 0 0 1.2
+  cry "Ursivia"
+  setflag FLAG_CARPATHIA_URSIVIA_DOWN
+  show ursivia_sezatoare
+  effect burst 7 7
+  text "By the hearth stands someone tall in a robe of white wool, spinning. A single golden thread runs out from her spindle and loops round the whole room."
+  text "Bunica Floarea doesn't look up from her own spindle. She only smiles, as if she had been expecting a guest."
+  letterbox off
+  wildbattle "Ursivia" 66 canlose
+  setflag FLAG_DAILY_CARPATHIA_URSIVIA_GONE
+  clearflag FLAG_CARPATHIA_URSIVIA_DOWN
+  hide ursivia_sezatoare
+  camera release 0.6
+  if result == 3 goto UrsiviaCaught
+  if result == 1 setflag FLAG_CARPATHIA_URSIVIA_MET
+  text "The golden thread runs back into nothing, and the spindles start turning again. She will come to another evening's spinning."
+  endscene
+  end
+label UrsiviaCaught
+  setflag FLAG_CARPATHIA_URSIVIA_MET
+  setflag FLAG_CARPATHIA_URSIVIA_CAUGHT
+  text "The spinners take up their thread as if nothing had happened. Bunica Floarea ties a knot in hers and puts it by for you."
   endscene
   end
 
