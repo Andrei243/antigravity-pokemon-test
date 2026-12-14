@@ -33,6 +33,10 @@ test red on main); the report's 4.9. A twelfth pass the same day mended 4.9's le
 them: where a Pokémon was met never showed a room's name in another language, and a trade, a stroll and a hatching
 had no lines of their own on some of the three screens (the report's 4.10), and found two test classes that left the
 modern rules in force for the tests after them (4.11).
+A thirteenth pass the same day ran the fuzzers on new seeds (the field's 29, the keys' 47, five minutes each): the
+open world's walk stopped in the gallery, which the bot went round with a Pokédex entry for ever (the report's 4.12,
+the bot's fault, not the game's), and reading the Z-A Royale's card found its "in three turns" met by a win in the
+fourth (4.13). Both are mended.
 
 ## 1. Wants your ruling or your acceptance
 

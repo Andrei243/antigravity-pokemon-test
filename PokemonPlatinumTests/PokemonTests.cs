@@ -467,7 +467,8 @@ public class PokemonTests
     public void TestEveryTrainerBringsTheirOwnTeam()
     {
         MapDatabase.Initialize();
-        var trainers = MapDatabase.MapNames.SelectMany(n => MapDatabase.Get(n).NPCs).Where(n => n.IsTrainer).ToList();
+        // But the Royale's slots (plan 23 · Z23), which have nobody's team until the night draws one (RoyaleGameTests)
+        var trainers = MapDatabase.MapNames.SelectMany(n => MapDatabase.Get(n).NPCs).Where(n => n.IsTrainer && n.Key?.StartsWith(PokemonPlatinumEngine.Core.GameEngine.RoyaleSlotPrefix) != true).ToList();
 
         Assert.NotEmpty(trainers);
         Assert.All(trainers, t => Assert.True(t.TrainerData!.Party.Count > 0, $"{t.Name} has no Pokémon"));

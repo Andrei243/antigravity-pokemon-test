@@ -1300,10 +1300,11 @@ public static class RegionDatabase
             // Carpathia on the open world's engine (plan 46 · CP18; plan 32), as Galar and Paldea are: its outdoors are the
             // open map "Carpathia" (Data/world3d/carpathia), and these its grid rooms behind their doors. A new game begun
             // there wakes in the player's room in Vatra Nucului on the evening of the sezatoare. A Champion come across
-            // from Paldea lands inside the house's door: the chapters put the landing on Pescarusa's quay, with Doina
-            // riding them in to the village, and that quay is plan 46 · CP19's; until it stands the house is the stand-in
+            // from Paldea lands in Pescarusa's Pokémon Center on the coast (since plan 46 · CP19's second sitting; an
+            // Arrival must be a grid room's tile), whose OnEnter sends them out onto the quay, where Doina rides them in
+            // to the village (Pescarusa_PokemonCenter.txt, pescarusa.txt)
             Start = new MapSpot("VatraNucului_PlayersHouse_2F", 4, 6, Direction.Down),
-            Arrival = new MapSpot("VatraNucului_PlayersHouse_1F", 6, 10, Direction.Up),
+            Arrival = new MapSpot("Pescarusa_PokemonCenter", 8, 12, Direction.Up),
             // Where a return to Carpathia lands (plan 18 · W8): since plan 46 · CP19, Pescărușa's Pokémon Center on the
             // coast, the port the ships put in at (Paldea's harbour is Los Platos's Pokémon Center the same way)
             Harbour = new MapSpot("Pescarusa_PokemonCenter", 8, 12, Direction.Up),

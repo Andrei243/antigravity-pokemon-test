@@ -1,6 +1,6 @@
 # The player's house in Vatra Nucului, downstairs (plan 46 · CP18). The lines are our own, on the chapters' P1 and the
-# morning before P4. VAR_CARPATHIA_STORY is vatra_nucului.txt's count. A Champion who crosses in from Paldea lands inside
-# the door with the story at 0 (the stand-in for Pescărușa's quay, plan 46 · CP19), and has the same evening.
+# morning before P4. VAR_CARPATHIA_STORY is vatra_nucului.txt's count. A Champion who crosses in from Paldea is brought
+# here by Doina from Pescărușa's quay (pescarusa.txt) with the story at 0, and has the same evening.
 
 
 # Coming down on the evening of the sezatoare (or in through the door from Paldea), and down again the next morning

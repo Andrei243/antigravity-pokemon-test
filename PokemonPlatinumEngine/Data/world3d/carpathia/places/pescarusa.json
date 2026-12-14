@@ -64,6 +64,12 @@
       "lines": ["At night something moves about in the casino's card room. Grandad says it's a house sprite and we should leave it a biscuit."],
       "moves": "wander", "radius": 4
     },
+    // (plan 46 · CP19, its second sitting) a Champion crossing from Paldea: Doina on the quay with a crate of books off the
+    // same ship, for the length of the landing's scene (pescarusa.txt's OnEnter)
+    {
+      "name": "doina_quay", "at": [1462, 4, 880], "yaw": 90, "look": "doina", "displayName": "Professor Lupescu",
+      "lines": ["..."], "shownBy": "FLAG_CARPATHIA_DOINA_AT_QUAY"
+    },
     // (plan 46 · CP27, its third sitting) A-5, the remnants: after the Hall of Fame a Stiller in ordinary clothes carrying
     // back to the quay's stalls the clocks his team bought, saying nothing (pescarusa.txt narrates)
     {

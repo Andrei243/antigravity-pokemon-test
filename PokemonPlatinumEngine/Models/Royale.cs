@@ -87,8 +87,9 @@ public sealed class Royale
     private static int DayNumber(DateTime night) => (int)(night.Date - new DateTime(2000, 1, 1)).TotalDays;
 
     /// <summary>
-    /// Whether a battle the player won met the card, read from its log as the screen showed it and the number of turns
-    /// it took (<see cref="BattleCore.Turn"/>: the log has no event for a turn, and none is added for this).
+    /// Whether a battle the player won met the card, read from its log as the screen showed it and
+    /// <see cref="BattleCore.Turn"/> (the log has no event for a turn, and none is added for this), which counts the turns
+    /// <em>finished</em>: a battle won in its third turn ends with it at 2.
     /// </summary>
     public static bool Score(IEnumerable<BattleEvent> log, int turns, RoyaleCard card)
     {
@@ -112,7 +113,9 @@ public sealed class Royale
                     || e is Fainted fainted && fainted.Place.Side == BattleSide.Player);
             }
             default:
-                return turns <= 3;
+                // Over by its third turn: two finished before the turn that won it (the bug hunt's thirteenth pass; read
+                // as the turns taken, a win in the fourth met the card)
+                return turns + 1 <= 3;
         }
     }
 

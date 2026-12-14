@@ -2,8 +2,8 @@
 # until the chapters' Act II. At four badges its gate is open and two Stillers hold the hall inside it (the chapters'
 # II-2, first and second beats): Ruxandra is there already, says the player shouldn't go up alone and battles beside them,
 # and the rival comes in behind and stays to hold the stair. The gate's tag battle is staged in the keep's hall, as the
-# casino's was (the chapters put it at the gate outside). The rival's line for a voice the Ielele took (I-4b) is owed
-# with that scene's flag. The lines are our own.
+# casino's was (the chapters put it at the gate outside). A rival whose voice the Ielele took (I-4b,
+# FLAG_CARPATHIA_RIVAL_VOICE_TAKEN) shouts where the other sings. The lines are our own.
 
 
 # In at the door with four badges, before the gate is won
@@ -33,11 +33,17 @@ label Gate
   show rival_keep
   speaker "{rival}"
   say "{player}! I saw the gate open from the road. More of them are coming up from the chapel side, a whole line of white coats."
+  if flag FLAG_CARPATHIA_RIVAL_VOICE_TAKEN goto Hoarse
   say "Go! I'll make them listen to me sing!"
+label Stair
   speaker "Ruxandra"
   say "And I'll keep the way out open. Whatever's on the roof, it's yours to stop. Go on up."
   endscene
   end
+# (plan 46 · CP19, its second sitting) the rival whose singing voice the Ielele took (I-4b)
+label Hoarse
+  say "Go! I'll make them listen to me, voice or no voice!"
+  goto Stair
 
 
 # Ruxandra at the gate, keeping the way out open (the roof's scene sends her and the rival on their way)
@@ -52,5 +58,9 @@ script Ruxandra
 script Rival
   face rival_keep player
   speaker "{rival}"
+  if flag FLAG_CARPATHIA_RIVAL_VOICE_TAKEN goto Hoarse
   say "Go on! I've got three more verses and they haven't heard any of them yet."
+  end
+label Hoarse
+  say "Go on! I can't sing at them, but I can shout, and they hate that nearly as much."
   end
