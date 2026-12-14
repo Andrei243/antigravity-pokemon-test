@@ -35,6 +35,16 @@
           "Planul de reconstrucție are loc pentru toată lumea, oameni și Pokémoni deopotrivă. Cel puțin așa scrie în broșură."
         ]
       }
+    },
+    "judge": {
+      "name": {
+        "en": [
+          "Royale Judge"
+        ],
+        "text": [
+          "Arbitrul Royale"
+        ]
+      }
     }
   },
   "signs": {

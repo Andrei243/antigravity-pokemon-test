@@ -10804,6 +10804,10 @@
       "note": "first spoken at virbank_city.txt(39)",
       "provisional": true
     },
+    "royale_judge": {
+      "note": "first spoken at za_centrico.txt(11)",
+      "provisional": true
+    },
     "ruxandra": {
       "note": "first spoken at ochisoara.txt(62)",
       "brief": {
@@ -12515,6 +12519,7 @@
     "Round Clerk": "round_clerk",
     "Roxanne": "roxanne",
     "Roxie": "roxie",
+    "Royale Judge": "royale_judge",
     "Ruxandra": "ruxandra",
     "Rydel": "rydel",
     "Ryme": "ryme",
