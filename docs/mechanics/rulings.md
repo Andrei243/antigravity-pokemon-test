@@ -12737,6 +12737,12 @@ shown in bars, the monitor's own resolution to be found, and a choice of resolut
   NATIVE (the default, 0) is today's picture, the preset's own; a smaller size caps the scene's share of its target
   (`RenderContext.ResolutionCap`, taken as the smaller with dynamic resolution's step), and the interface stays at 4K.
   The harness never sets it.
+- **The pointer on another shape** (2026-12-14, plan 30's wave 133): a frame of the mouse is still read in the safe
+  area's units (running past 0 and 1920 or 1080 into the canvas round it), and it now carries the canvas it was read on
+  (`PointerFrame.CanvasWidth`, `CanvasHeight`, nought for 16:9; recordings of format 6 keep them, an older file reads 16:9). Whatever turns a click into the world (click to walk's tile) does it through that canvas, never through
+  `Canvas2D.Layout`, which is the window's shape now: a recording made in a 21:9 window and played back headless, or in
+  another window, finds the same tile. Click to walk takes a click anywhere on the canvas; the screens' own hit tests are
+  the safe area's, as before.
 
 ## Records mixed between one's own saves (2026-11-12, plan 40 · GE10)
 
