@@ -300,10 +300,10 @@ internal static partial class ModernUi
         }
 
         if (shown.MetLocation != null || shown.HeldItem != null) UiShapes.Fill(new Rectangle(x, y + 680, wide, 3), 1.5f, Rule);
-        if (shown.MetLocation is { } place)
+        if (shown.MetLocation != null)
         {
             Label(shown.MetDate is { } day ? Text.Of("boxes.metOn", ("date", Words.ShortDate(day).ToUpperInvariant())) : Text.Of("boxes.met"), x, y + 696);
-            var lines = Wrap(Text.Of("boxes.metLine", ("where", PlaceWords.In(place)), ("level", shown.MetLevel)), wide, 26, UiWeight.ExtraBold);
+            var lines = Wrap(MetWords.Boxes(shown), wide, 26, UiWeight.ExtraBold);
             for (int i = 0; i < lines.Count && i < 2; i++) UiFonts.Draw(lines[i], x, y + 722 + i * 34, 26, Ink, UiWeight.ExtraBold);
         }
         if (shown.HeldItem is { } item)

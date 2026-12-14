@@ -1382,6 +1382,10 @@
       "metLine": "Met at {where} at Lv {level}.",
       "hatchedLine": "Hatched at {where}.",
       "unknownLine": "Met somewhere, a long time ago.",
+      "came": {
+        "trade": "Received in a trade at Lv {level}.",
+        "stroll": "Met on a stroll at Lv {level}."
+      },
       "characteristic": "CHARACTERISTIC",
       "ability": "ABILITY"
     },
@@ -2006,6 +2010,11 @@
     "met": "MET",
     "metOn": "MET  {date}",
     "metLine": "Met {where} at Lv. {level}.",
+    "hatchedLine": "Hatched {where}.",
+    "came": {
+      "trade": "Received in a trade at Lv. {level}.",
+      "stroll": "Met on a stroll at Lv. {level}."
+    },
     "holding": "HOLDING",
     "marks": "MARKS",
     "noneSet": "None set",
@@ -2453,7 +2462,11 @@
     "trainer": "ORIGINAL TRAINER",
     "metAlong": "Met along the way.",
     "hatchedAt": "Hatched at {place}.",
-    "metAt": "Met at {place}, at Lv. {level}."
+    "metAt": "Met at {place}, at Lv. {level}.",
+    "came": {
+      "trade": "Received in a trade, at Lv. {level}.",
+      "stroll": "Met on a stroll, at Lv. {level}."
+    }
   },
   "creditsRoll": {
     "level": "Lv. {level}",

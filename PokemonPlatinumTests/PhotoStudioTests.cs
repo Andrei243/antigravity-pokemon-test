@@ -310,6 +310,8 @@ public class PhotoStudioTests
         finally
         {
             SavePaths.Current = paths;
+            // A new game is played by the modern rules: Platinum's back for the tests after this one
+            Ruleset.Use(RulesPreset.Platinum);
             try { Directory.Delete(folder, true); } catch (IOException) { }
         }
     }

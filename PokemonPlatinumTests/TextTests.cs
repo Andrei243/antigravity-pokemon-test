@@ -46,6 +46,8 @@ public class TextTests
         "Models/EncounterAids.cs", "Models/Journal.cs",
         // The bug hunt's eleventh pass: the hint and the Alert Trap's call a trap shows while it has the player
         "Models/Underground/TrapEffect.cs",
+        // The bug hunt's twelfth pass: where a Pokémon was met, as the summary, the PC and the Hall of Fame's card say it
+        "Models/MetWords.cs",
         // Plan 08 · P8: the programmes a television shows
         "Story/Broadcasts.cs",
         // Plan 17 · N2: the battle's words that are no line of its log (which TheBattleSaysNothingInQuotesOfItsOwn holds)

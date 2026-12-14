@@ -51,8 +51,21 @@ public static class Breeding
     {
         DayCareCouple => Core.Text.Of("summary.giver.dayCare"),
         Stranger => Core.Text.Of("summary.giver.stranger"),
-        _ => LocalNames.PlaceShown(null, giver)
+        _ => PlaceOrNamed(giver)
     };
+
+    /// <summary>
+    /// A giver as the places are named, and one a script names with its article ("the Laurel Gallery", the bug hunt's
+    /// twelfth pass) by the place's own name where the language has one: an article of English's is no other language's.
+    /// </summary>
+    private static string PlaceOrNamed(string giver)
+    {
+        string shown = LocalNames.PlaceShown(null, giver);
+        if (shown != giver || !giver.StartsWith("the ", StringComparison.Ordinal)) return shown;
+        string bare = giver[4..];
+        string place = LocalNames.PlaceShown(null, bare);
+        return place != bare ? place : giver;
+    }
 
     /// <summary>The ball an Egg is in, and a hatched Pokémon with it.</summary>
     public const string EggBall = "Poké Ball";
