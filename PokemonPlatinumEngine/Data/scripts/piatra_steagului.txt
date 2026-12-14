@@ -122,6 +122,8 @@ label Quiet
 # 68 and catchable; beaten or run from, she sings there again at another dusk
 label Wonder
   if flag FLAG_CARPATHIA_MAIASTRA_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_MAIASTRA_GONE end
   if not time twilight end
   scene "The wonder bird"
   letterbox on
@@ -135,6 +137,7 @@ label Wonder
   text "She raises her beak and sings the verse's end, and rings of golden light go out over the clearing. Then she sees you."
   letterbox off
   wildbattle "Maiastra" 68 canlose
+  setflag FLAG_DAILY_CARPATHIA_MAIASTRA_GONE
   clearflag FLAG_CARPATHIA_MAIASTRA_DOWN
   hide maiastra_stones
   camera release 0.6

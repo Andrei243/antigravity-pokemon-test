@@ -67,6 +67,8 @@ label After
 script EmptyStall
   if not flag CarpathiaHallOfFame end
   if flag FLAG_CARPATHIA_NAZDRAVAN_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_NAZDRAVAN_GONE end
   if not flag FLAG_CARPATHIA_READ_ILIES_NOTES end
   if not time day end
   scene "The horse that eats embers"
@@ -81,6 +83,7 @@ script EmptyStall
   text "Wings of flame fold down out of the sun, and the old horse is in its stall again. It puts its nose in your hand. You find you are holding a glowing ember, and it eats it."
   letterbox off
   wildbattle "Nazdravan" 68 canlose
+  setflag FLAG_DAILY_CARPATHIA_NAZDRAVAN_GONE
   clearflag FLAG_CARPATHIA_NAZDRAVAN_DOWN
   hide nazdravan_stall
   camera release 0.6

@@ -31,6 +31,8 @@ label Night
 script NightDance
   if not flag CarpathiaHallOfFame end
   if flag FLAG_CARPATHIA_IELELE_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_IELELE_GONE end
   if not flag FLAG_CARPATHIA_RIVAL_VERSE_HEARD end
   if not time night end
   scene "The night dance"
@@ -45,6 +47,7 @@ script NightDance
   text "Three white shapes come down into the ring, hand in hand, and begin to turn. They are singing the end of the rival's verse, the part nobody remembered."
   letterbox off
   wildbattle "Ielele" 66 canlose
+  setflag FLAG_DAILY_CARPATHIA_IELELE_GONE
   clearflag FLAG_CARPATHIA_IELELE_DOWN
   hide ielele_meadow_down
   camera release 0.6

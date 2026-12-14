@@ -103,6 +103,8 @@ label Crest
 label Dawn
   if not flag CarpathiaHallOfFame end
   if flag FLAG_CARPATHIA_ZORILA_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_ZORILA_GONE end
   if not flag FLAG_CARPATHIA_MURGILA_MET end
   if not flag FLAG_CARPATHIA_MIEZILA_MET end
   if not time morning end
@@ -120,6 +122,7 @@ label Dawn
   text "Something light and quick comes up the far side of the crest with the first light on its back, a morning star hung in its branches. It looks at Ruxandra, a long moment, and then at you."
   letterbox off
   wildbattle "Zorila" 68 canlose
+  setflag FLAG_DAILY_CARPATHIA_ZORILA_GONE
   clearflag FLAG_CARPATHIA_ZORILA_DOWN
   hide zorila_dawn
   camera release 0.6

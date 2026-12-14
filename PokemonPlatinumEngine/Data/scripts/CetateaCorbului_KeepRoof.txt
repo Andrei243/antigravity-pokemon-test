@@ -64,6 +64,8 @@ script OnEnter
 label After
   if not flag CarpathiaHallOfFame end
   if flag FLAG_CARPATHIA_MURGILA_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_MURGILA_GONE end
   if not time twilight end
   scene "The dusk comes home"
   letterbox on
@@ -77,6 +79,7 @@ label After
   text "A dark bay horse comes up over the west wall as if the wall were a meadow, and stands in the ruin of its cage. Its back glows like a grate."
   letterbox off
   wildbattle "Murgila" 66 canlose
+  setflag FLAG_DAILY_CARPATHIA_MURGILA_GONE
   clearflag FLAG_CARPATHIA_MURGILA_DOWN
   hide murgila_dusk
   camera release 0.6

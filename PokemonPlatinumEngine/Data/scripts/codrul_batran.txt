@@ -27,6 +27,8 @@ script MumaPaduriiTale
 script ForestMother
   if not flag CarpathiaHallOfFame end
   if flag FLAG_CARPATHIA_MUMAPADURA_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_MUMAPADURA_GONE end
   if not flag FLAG_CARPATHIA_WALL_WHOLE end
   if not badge grass end
   if not time night end
@@ -42,6 +44,7 @@ script ForestMother
   text "Something steps through the gate that was not there a moment ago: old as the first tree, bent over a crooked branch, with owls in her shoulders."
   letterbox off
   wildbattle "Mumapadura" 67 canlose
+  setflag FLAG_DAILY_CARPATHIA_MUMAPADURA_GONE
   clearflag FLAG_CARPATHIA_MUMAPADURA_DOWN
   hide mumapadura_gate
   camera release 0.6

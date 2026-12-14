@@ -106,7 +106,7 @@ public partial class CarpathiaTests
 
     [Theory]
     [MemberData(nameof(MythicalIndices))]
-    public void AMythicalIsNeverLeftStandingAndComesAgainUntilCaught(int index)
+    public void AMythicalIsNeverLeftStandingAndComesAgainADayLaterUntilCaught(int index)
     {
         var m = Mythicals[index];
         string upper = m.Species.ToUpperInvariant();
@@ -119,6 +119,13 @@ public partial class CarpathiaTests
             Assert.Equal(outcome is BattleOutcome.Caught or BattleOutcome.Won, host.Story.Has($"FLAG_CARPATHIA_{upper}_MET"));
             Assert.False(host.Story.Has("FLAG_CARPATHIA_RUXANDRA_AT_DAWN"));
 
+            // Not again the same day, whatever came of it
+            var sameDay = MeetingHost(m, m.Hour, BattleOutcome.Won, needsMet: true, host.Story);
+            Meet(sameDay, m);
+            Assert.False(Battled(sameDay, m), $"{m.Species} came twice in a day after {outcome}");
+
+            // The next day at its hour, unless caught
+            host.Story.ClearDaily();
             var again = MeetingHost(m, m.Hour, BattleOutcome.Won, needsMet: true, host.Story);
             Meet(again, m);
             Assert.Equal(outcome != BattleOutcome.Caught, Battled(again, m));

@@ -99,6 +99,8 @@ script CountTheBadges
 script Midnight
   if not flag CarpathiaHallOfFame end
   if flag FLAG_CARPATHIA_MIEZILA_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_MIEZILA_GONE end
   if not flag FLAG_CARPATHIA_MURGILA_MET end
   if not time latenight end
   scene "The brother of midnight"
@@ -113,6 +115,7 @@ script Midnight
   text "Under the arch stands something huge and night-black, a silver crescent between its horns, its eyes shut. The air round it doesn't move at all."
   letterbox off
   wildbattle "Miezila" 67 canlose
+  setflag FLAG_DAILY_CARPATHIA_MIEZILA_GONE
   clearflag FLAG_CARPATHIA_MIEZILA_DOWN
   hide miezila_arch
   camera release 0.6
