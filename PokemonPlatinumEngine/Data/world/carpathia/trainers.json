@@ -4377,5 +4377,270 @@
         "personality": 4255906178
       }
     ]
+  },
+  {
+    "id": "carpathia_nopteanu",
+    "name": "Costache",
+    "class": "Elite Four",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 7440,
+    "tales": [
+      "varcolac"
+    ],
+    "party": [
+      {
+        "species": "Huhurez",
+        "level": 60,
+        "ivScale": 31,
+        "personality": 89178215
+      },
+      {
+        "species": "Motanor",
+        "level": 60,
+        "ivScale": 31,
+        "personality": 3568008724
+      },
+      {
+        "species": "Vulpoi",
+        "level": 61,
+        "ivScale": 31,
+        "personality": 1692858045
+      },
+      {
+        "species": "Stiucon",
+        "level": 61,
+        "ivScale": 31,
+        "personality": 682808498
+      },
+      {
+        "species": "Pricolici",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 2225011715
+      }
+    ]
+  },
+  {
+    "id": "carpathia_vatafu",
+    "name": "Ion",
+    "class": "Elite Four",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 7560,
+    "tales": [
+      "ielele"
+    ],
+    "party": [
+      {
+        "species": "Cocosor",
+        "level": 61,
+        "ivScale": 31,
+        "personality": 2513201024
+      },
+      {
+        "species": "Capraneagra",
+        "level": 61,
+        "ivScale": 31,
+        "personality": 2626765241
+      },
+      {
+        "species": "Mistretor",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 3119876606
+      },
+      {
+        "species": "Tobosar",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 906712415
+      },
+      {
+        "species": "Calusar",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 2639297452
+      }
+    ]
+  },
+  {
+    "id": "carpathia_florescu",
+    "name": "Rodica",
+    "class": "Elite Four",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 7680,
+    "tales": [
+      "sanziene"
+    ],
+    "party": [
+      {
+        "species": "Martisoara",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 3556458613
+      },
+      {
+        "species": "Coltarina",
+        "level": 62,
+        "ivScale": 31,
+        "personality": 1595688970
+      },
+      {
+        "species": "Izvorana",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 1589241979
+      },
+      {
+        "species": "Stelar",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 69183128
+      },
+      {
+        "species": "Spiriduke",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 3620499185
+      }
+    ]
+  },
+  {
+    "id": "carpathia_glodeanu",
+    "name": "Dumitru",
+    "class": "Elite Four",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 7800,
+    "tales": [
+      "uriasi"
+    ],
+    "party": [
+      {
+        "species": "Ulcior",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 725539542
+      },
+      {
+        "species": "Cartiton",
+        "level": 63,
+        "ivScale": 31,
+        "personality": 670339415
+      },
+      {
+        "species": "Dunaroi",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 129274948
+      },
+      {
+        "species": "Zimbrunt",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 1034422573
+      },
+      {
+        "species": "Namolcan",
+        "level": 65,
+        "ivScale": 31,
+        "personality": 4180004450
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ruxandra",
+    "name": "Ruxandra",
+    "class": "Champion",
+    "ai": [
+      "CheckHp",
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 13600,
+    "tales": [
+      "draco"
+    ],
+    "masks": [
+      "stag"
+    ],
+    "party": [
+      {
+        "species": "Acviltor",
+        "level": 66,
+        "ivScale": 31,
+        "personality": 466021363
+      },
+      {
+        "species": "Babelossus",
+        "level": 66,
+        "ivScale": 31,
+        "personality": 2693312688
+      },
+      {
+        "species": "Clopotitan",
+        "level": 66,
+        "ivScale": 31,
+        "personality": 1479084841
+      },
+      {
+        "species": "Strigoion",
+        "level": 66,
+        "ivScale": 31,
+        "personality": 362180270
+      },
+      {
+        "species": "Sanziana",
+        "level": 66,
+        "ivScale": 31,
+        "personality": 3478803535
+      },
+      {
+        "species": "Stimalaur",
+        "level": 68,
+        "ivScale": 31,
+        "personality": 322971612
+      }
+    ]
   }
 ]

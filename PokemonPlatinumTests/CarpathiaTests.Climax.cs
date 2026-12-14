@@ -95,7 +95,7 @@ public partial class CarpathiaTests
         Play(CoastHost(story, "PlaiulSoarelui_Observatory"), "PlaiulSoarelui_Observatory", "OnEnter");
         Assert.True(story.Has("FLAG_CARPATHIA_SPECTACLES_ON_EYEPIECE"));
         Assert.Equal(7, story.Var("VAR_CARPATHIA_RIDGE"));
-        Assert.Equal("carpathiaFree", Objectives.Current(story, RegionDatabase.Carpathia)?.Name);
+        Assert.Equal("carpathiaLeague", Objectives.Current(story, RegionDatabase.Carpathia)?.Name);
     }
 
     [Fact]

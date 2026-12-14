@@ -1,0 +1,86 @@
+{
+  "name": "Voioasa_PalaceCalusRoom",
+  "displayName": "Pokémon League",
+  "bgmTrack": "common/gym",
+  "interior": "Gym",
+  "trees": "Round",
+  "battleArena": "League",
+  "arenaType": "Fighting",
+  "width": 13,
+  "height": 12,
+  "ground": [
+    "#############",
+    "#############",
+    "#############",
+    "######_######",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "######D######"
+  ],
+  "solid": [
+    "#############",
+    "#############",
+    "#############",
+    "######.######",
+    "#...........#",
+    "#.#.......#.#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#############"
+  ],
+  "props": [
+    {
+      "type": "Statue",
+      "x": 2,
+      "y": 5,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Statue",
+      "x": 10,
+      "y": 5,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 6,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 6,
+      "sourceY": 3,
+      "targetMap": "Voioasa_PalaceMeadowRoom",
+      "targetX": 6,
+      "targetY": 10,
+      "targetFacing": "Up",
+      "from": "FLAG_CARPATHIA_DEFEATED_VATAFU"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "vatafu",
+      "name": "Ion",
+      "npcType": "vatafu",
+      "x": 6,
+      "y": 6,
+      "facing": "Down",
+      "script": "Ion"
+    }
+  ],
+  "wildEncounters": []
+}

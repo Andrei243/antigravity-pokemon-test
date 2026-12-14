@@ -1,0 +1,94 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "A long, low note fills the throne room and rolls around its painted ceiling. Ruxandra lowers the wooden horn."
+      ],
+      "text": [
+        "O notă lungă și joasă umple sala tronului și se rostogolește pe sub tavanul pictat. Ruxandra coboară buciumul de lemn."
+      ]
+    }
+  ],
+  "Ruxandra": [
+    {
+      "en": [
+        "Ruxandra"
+      ],
+      "text": [
+        "Ruxandra"
+      ]
+    },
+    {
+      "en": [
+        "You came. I knew you would. I play the bucium every morning on the heights, you know. It calls the dawn."
+      ],
+      "text": [
+        "Ai venit. Știam că o să vii. Cânt din bucium în fiecare dimineață pe înălțimi, știi. Cheamă zorile."
+      ]
+    },
+    {
+      "en": [
+        "Not that the dawn needs calling. The night has three brothers, and the last of them always comes. That's all I've ever trusted."
+      ],
+      "text": [
+        "Nu că zorile ar avea nevoie să fie chemate. Noaptea are trei frați, și ultimul dintre ei vine mereu. Doar în asta am avut încredere vreodată."
+      ]
+    },
+    {
+      "en": [
+        "Someone had to bring you this far without being the one to finish it. I've done my part. Now let me see you finish it."
+      ],
+      "text": [
+        "Cineva trebuia să te aducă până aici fără să fie cel care termină. Mi-am făcut partea. Acum lasă-mă să te văd terminând."
+      ]
+    },
+    {
+      "en": [
+        "There it is. The dawn, coming up over the ridge. I thought it might look like you."
+      ],
+      "text": [
+        "Uite-o. Zorile, răsărind peste creastă. Mă gândeam că o să semene cu tine."
+      ]
+    },
+    {
+      "en": [
+        "Come, {player}. There's a room behind this one where Carpathia keeps its Champions. It's yours now."
+      ],
+      "text": [
+        "Vino, {player}. În spatele acestei săli e una unde Carpatia își ține Campionii. Acum e a ta."
+      ]
+    },
+    {
+      "en": [
+        "Back from the heights, Champion? Good. A horn sounds better with someone to answer it."
+      ],
+      "text": [
+        "Te-ai întors de pe înălțimi, Campionule? Bine. Un bucium sună mai frumos când are cine să-i răspundă."
+      ]
+    },
+    {
+      "en": [
+        "Same tune as before, but I've learned a verse or two since. Let's hear yours."
+      ],
+      "text": [
+        "Aceeași melodie ca înainte, dar am mai învățat o strofă-două de atunci. Să o auzim pe a ta."
+      ]
+    },
+    {
+      "en": [
+        "Still the dawn. Every time. Go on through, the Hall remembers you."
+      ],
+      "text": [
+        "Tot zorile. De fiecare dată. Treci mai departe, Sala își amintește de tine."
+      ]
+    },
+    {
+      "en": [
+        "The Hall of Fame is through there."
+      ],
+      "text": [
+        "Sala Gloriei e pe acolo."
+      ]
+    }
+  ]
+}

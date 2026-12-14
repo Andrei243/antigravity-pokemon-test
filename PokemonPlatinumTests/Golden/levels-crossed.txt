@@ -1738,6 +1738,7 @@ carpathia_chipescu_b5 278 (47)
 carpathia_chipescu_b6 280 (52)
 carpathia_chipescu_b7 282 (57)
 carpathia_fisherman_vasile 266 (13) [Racut → Racoroi]
+carpathia_florescu 285 (64)
 carpathia_ghetaru_b0 267 (15) [Nametel → Nameton, Ghetel → Stalaghet]
 carpathia_ghetaru_b1 269 (22) [Nametel → Nameton, Dochita → Babadochia, Ghetel → Stalaghet]
 carpathia_ghetaru_b2 272 (29) [Nametel → Nameton, Dochita → Babadochia, Ghetel → Stalaghet]
@@ -1746,6 +1747,7 @@ carpathia_ghetaru_b4 276 (41)
 carpathia_ghetaru_b5 278 (47)
 carpathia_ghetaru_b6 280 (52)
 carpathia_ghetaru_b7 282 (57)
+carpathia_glodeanu 285 (65)
 carpathia_hiker_dorin 267 (17) [Caprita → Capraneagra, Babut → Babelossus]
 carpathia_hiker_gelu 272 (30) [Speleurs → Pesterurs, Ghetel → Stalaghet]
 carpathia_hiker_mihai 269 (20) [Babut → Babelossus, Cremenel → Cremenor]
@@ -1758,6 +1760,7 @@ carpathia_lemnaru_b4 276 (41)
 carpathia_lemnaru_b5 278 (47)
 carpathia_lemnaru_b6 280 (52)
 carpathia_lemnaru_b7 282 (57)
+carpathia_nopteanu 284 (62)
 carpathia_picnicker_irina 269 (22) [Veverel → Veverar, Capriorel → Caprioara]
 carpathia_picnicker_viorica 265 (11) [Iepurel → Iepuroi]
 carpathia_psychic_ana 267 (17) [Covoras → Covoron, Filuta → Carturel]
@@ -1776,6 +1779,7 @@ carpathia_rival_ridge_c 282 (56)
 carpathia_rival_road_a 270 (25) [Nightrill → Privigale, Ciobipup → Mioritar, Furnander → Fierander]
 carpathia_rival_road_b 270 (25) [Nightrill → Privigale, Ciobipup → Mioritar, Pelireed → Buciumbill]
 carpathia_rival_road_c 270 (25) [Nightrill → Privigale, Ciobipup → Mioritar, Firlynx → Codrulynx]
+carpathia_ruxandra 286 (68)
 carpathia_ruxandra_gate 275 (37)
 carpathia_shepherd_gheorghe 268 (19) [Ciobipup → Mioritar, Caprita → Capraneagra]
 carpathia_stancu_b0 267 (15) [Babut → Babelossus, Caprita → Capraneagra]
@@ -1813,6 +1817,7 @@ carpathia_valureanu_b4 276 (41)
 carpathia_valureanu_b5 278 (47)
 carpathia_valureanu_b6 280 (52)
 carpathia_valureanu_b7 282 (57)
+carpathia_vatafu 284 (63)
 carpathia_woodcutter_vlad 270 (23) [Mistretel → Mistretor, Ghindel → Stejaron]
 carpathia_zenith_grigore_1 275 (37) [Coloanel → Coloanfinit]
 carpathia_zenith_sabina_1 273 (31) [Zburel → Zburator]

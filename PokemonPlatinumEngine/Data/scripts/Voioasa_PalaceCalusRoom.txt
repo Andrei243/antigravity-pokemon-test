@@ -1,0 +1,23 @@
+# The second room of the palace's League (plan 46 · CP26): Ion Vătafu, a căluș master, Fighting. He tells the Ielele's
+# tale in battle, the night dancers the căluș is danced against. Beaten, FLAG_CARPATHIA_DEFEATED_VATAFU opens the
+# doorway behind him; the hall's arrival clears it. The lines are our own, on the chapters' L-2.
+
+
+script Ion
+  face vatafu player
+  speaker "Ion"
+  if flag FLAG_CARPATHIA_DEFEATED_VATAFU goto Won
+  scene "Ion of the Elite Four"
+  say "Ha! You got past Costache. I'm Ion, vătaf of the căluș. I lead the dancers, and the dancers lead the battle."
+  say "Seven days we dance at Whitsun, with bells on our boots and sticks in our hands, so the Ielele can't steal anyone away. Keep up!"
+  battle self as "carpathia_vatafu"
+  say "Hoo! You've got the step. Not a beat missed, from the first bell to the last. On you go."
+  if var VAR_CARPATHIA_RIDGE < 4 goto Beaten
+  say "Lupescu taught me that tale, the night dancers. She said the dance and the tale need each other. Neither works alone."
+label Beaten
+  setflag FLAG_CARPATHIA_DEFEATED_VATAFU
+  endscene
+  end
+label Won
+  say "Go on, through the door! The meadow's next, and it's prettier than my room."
+  end

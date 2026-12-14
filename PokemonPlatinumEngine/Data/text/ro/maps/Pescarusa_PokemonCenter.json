@@ -63,6 +63,24 @@
           "Barca de pe Râul Mare acostează la chei la fiecare maree. Pescarul Ion nu ratează niciuna."
         ]
       }
+    },
+    "paldea_sailor": {
+      "name": {
+        "en": [
+          "Sailor"
+        ],
+        "text": [
+          "Marinar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Bound for Paldea? The ship sails west tonight, back over the sea to the sunny country of the academy. Climb aboard whenever you like, Champion."
+        ],
+        "text": [
+          "Spre Paldea? Corabia pleacă spre vest la noapte, înapoi peste mare, în țara însorită a academiei. Urcă la bord când vrei, Campionule."
+        ]
+      }
     }
   },
   "signs": {}

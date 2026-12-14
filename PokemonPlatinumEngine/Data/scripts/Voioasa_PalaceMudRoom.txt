@@ -1,0 +1,23 @@
+# The fourth room of the palace's League (plan 46 · CP26): Dumitru Glodeanu, keeper of the mud volcanoes, Ground. He
+# tells the Uriași's tale in battle, the giants under the hills. Beaten, FLAG_CARPATHIA_DEFEATED_GLODEANU opens the
+# doorway into the throne room; the hall's arrival clears it. The lines are our own, on the chapters' L-2.
+
+
+script Dumitru
+  face glodeanu player
+  speaker "Dumitru"
+  if flag FLAG_CARPATHIA_DEFEATED_GLODEANU goto Won
+  scene "Dumitru of the Elite Four"
+  say "Dumitru. I keep the mud volcanoes in the hills. Little grey hills that bubble and never quite boil over."
+  say "The old people say the giants are asleep under them, breathing. The heaviest of them hits hardest. Come on, then!"
+  battle self as "carpathia_glodeanu"
+  say "Ha. You didn't sink. Most do, the first time. The throne room's through there, and she's waiting."
+  if var VAR_CARPATHIA_RIDGE < 4 goto Beaten
+  say "Lupescu taught me that tale, the giants. She'd sit on the warm mud with her notebook and say the hills were snoring."
+label Beaten
+  setflag FLAG_CARPATHIA_DEFEATED_GLODEANU
+  endscene
+  end
+label Won
+  say "Go on. Don't keep her waiting. She plays to the dawn, and the dawn won't wait for anyone."
+  end

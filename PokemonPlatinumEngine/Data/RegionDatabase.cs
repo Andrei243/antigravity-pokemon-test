@@ -1334,6 +1334,10 @@ public static class RegionDatabase
             "CetateaCorbului_Keep3F", "CetateaCorbului_KeepRoof",
             // (CP25b) the crest of the ridge, beyond the tunnel's bore
             "CreastaFurtunii",
+            // (CP26) the League in Voioasa's palace: its hall, the Elite Four's four rooms one after another, the throne
+            // room and the Hall of Fame
+            "Voioasa_PalaceHall", "Voioasa_PalaceNightRoom", "Voioasa_PalaceCalusRoom", "Voioasa_PalaceMeadowRoom",
+            "Voioasa_PalaceMudRoom", "Voioasa_PalaceThroneRoom", "Voioasa_PalaceHallOfFame",
             }
         },
         // Side regions stand after the chain (plan 23 · Z17)
@@ -1608,7 +1612,7 @@ public static class RegionDatabase
                     ways.Add(new RegionLink { From = region.Id, To = other.Id, Transport = own.Transport, Vessel = own.Vessel, DepartureMap = own.DepartureMap });
             return ways;
         }
-        if (!story.Has(region.StoryCompleteFlag) || LinkFrom(region.Id) is not { } onward) return ways;
+        if (!story.Has(region.StoryCompleteFlag) || HarbourLinkOf(region.Id) is not { } onward) return ways;
         if (Get(onward.To) is { IsBuilt: true }) ways.Add(onward);
         foreach (var other in All)
         {
@@ -1626,11 +1630,22 @@ public static class RegionDatabase
     }
 
     /// <summary>
-    /// The link whose vessel and departure a region's harbour uses: the chain's way on, or the hub's own (plan 41 · EG1);
-    /// null for a region with no harbour (a branch, Paldea).
+    /// The link whose vessel and departure a region's harbour uses: the chain's way on, or the hub's own (plan 41 · EG1),
+    /// or for the chain's last region (plan 46 · CP26: Carpathia) the way it was come into turned round: the same vessel
+    /// back to the region before, from the last region's own harbour (<see cref="Region.HarbourSpot"/>). Null for a
+    /// region with no harbour (a branch).
     /// </summary>
     public static RegionLink? HarbourLinkOf(string regionId) =>
-        LinkFrom(regionId) ?? Links.FirstOrDefault(l => l.Kind == LinkKind.Hub && string.Equals(l.From, regionId, StringComparison.OrdinalIgnoreCase));
+        LinkFrom(regionId) ?? Links.FirstOrDefault(l => l.Kind == LinkKind.Hub && string.Equals(l.From, regionId, StringComparison.OrdinalIgnoreCase))
+        ?? HarbourOfTheLast(regionId);
+
+    /// <summary>The last region's harbour (plan 46 · CP26): the link into it turned round, sailing from its own harbour.</summary>
+    private static RegionLink? HarbourOfTheLast(string regionId)
+    {
+        if (Get(regionId) is not { IsBuilt: true, Side: false, HarbourSpot: { } harbour } region) return null;
+        if (Links.FirstOrDefault(l => l.Kind == LinkKind.Next && string.Equals(l.To, region.Id, StringComparison.OrdinalIgnoreCase)) is not { } into) return null;
+        return new RegionLink { From = region.Id, To = into.From, Transport = into.Transport, Vessel = into.Vessel, DepartureMap = harbour.Map };
+    }
 
     /// <summary>The most answers a harbour's question shows besides STAY before it asks in two steps (the field's <c>ChoiceBox</c> holds six).</summary>
     public const int HarbourAnswers = 5;

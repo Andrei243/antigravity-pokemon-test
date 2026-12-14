@@ -11952,6 +11952,94 @@ way 0
 way 1, from answer 1
   * battle carpathia_cantarescu_b0 Lost
   * scene over, unseen
+=== Voioasa_PalaceCalusRoom.Ion
+from Ion at 6,6 of Voioasa_PalaceCalusRoom
+way 0
+  Ion> Ha! You got past Costache. I'm Ion, vătaf of the căluș. I lead the dancers, and the dancers lead the battle.
+  Ion> Seven days we dance at Whitsun, with bells on our boots and sticks in our hands, so the Ielele can't steal anyone away. Keep up!
+  Ion> Hoo! You've got the step. Not a beat missed, from the first bell to the last. On you go.
+  * scene Voioasa_PalaceCalusRoom.Ion of the Elite Four
+  * battle carpathia_vatafu Won
+  * endscene
+  + FLAG_CARPATHIA_DEFEATED_VATAFU
+  + beaten carpathia_vatafu
+  + seen Voioasa_PalaceCalusRoom.Ion of the Elite Four
+way 1, from answer 1
+  * battle carpathia_vatafu Lost
+  * scene over, unseen
+=== Voioasa_PalaceHall.Steward
+from Steward at 11,7 of Voioasa_PalaceHall
+way -
+  Steward> Welcome to the palace. The old kings held court in these rooms. Now the Elite Four do, and they are harder to please.
+  Steward> Four rooms, one after another: the night, the dance, the meadow and the mud. Then the throne room, and the Champion.
+  Steward> The doors close behind you. Rest here with the nurse before you go through. You won't pass this way again until it's over.
+=== Voioasa_PalaceHallOfFame.RuxandraWaits
+from Ruxandra at 8,6 of Voioasa_PalaceHallOfFame
+way -
+  Ruxandra> Carpathia's lucky to have you, Lucas. Go home for a while. The heights will still be there.
+=== Voioasa_PalaceMeadowRoom.Rodica
+from Rodica at 6,6 of Voioasa_PalaceMeadowRoom
+way 0
+  Rodica> Hello. I'm Rodica. I keep the high meadows where the yellow bedstraw grows, the Sânziene's flowers.
+  Rodica> On midsummer night the girls weave them into crowns and throw them over the roofs. Whatever heals, heals twice then. Shall we see?
+  Rodica> Oh, that was lovely. Your team doesn't wilt, does it? Go through. Mind the mud on the other side.
+  * scene Voioasa_PalaceMeadowRoom.Rodica of the Elite Four
+  * battle carpathia_florescu Won
+  * endscene
+  + FLAG_CARPATHIA_DEFEATED_FLORESCU
+  + beaten carpathia_florescu
+  + seen Voioasa_PalaceMeadowRoom.Rodica of the Elite Four
+way 1, from answer 1
+  * battle carpathia_florescu Lost
+  * scene over, unseen
+=== Voioasa_PalaceMudRoom.Dumitru
+from Dumitru at 6,6 of Voioasa_PalaceMudRoom
+way 0
+  Dumitru> Dumitru. I keep the mud volcanoes in the hills. Little grey hills that bubble and never quite boil over.
+  Dumitru> The old people say the giants are asleep under them, breathing. The heaviest of them hits hardest. Come on, then!
+  Dumitru> Ha. You didn't sink. Most do, the first time. The throne room's through there, and she's waiting.
+  * scene Voioasa_PalaceMudRoom.Dumitru of the Elite Four
+  * battle carpathia_glodeanu Won
+  * endscene
+  + FLAG_CARPATHIA_DEFEATED_GLODEANU
+  + beaten carpathia_glodeanu
+  + seen Voioasa_PalaceMudRoom.Dumitru of the Elite Four
+way 1, from answer 1
+  * battle carpathia_glodeanu Lost
+  * scene over, unseen
+=== Voioasa_PalaceNightRoom.Costache
+from Costache at 6,6 of Voioasa_PalaceNightRoom
+way 0
+  Costache> Evening. I'm Costache. Forty years I walked the old town at night with a lantern, calling the hours.
+  Costache> You learn the dark that way. Who's out in it, and why, and what's waiting round the corner. Let's see what you're made of when the lamps go out.
+  Costache> Well. You walk the dark as if you'd brought your own lantern. Go on through.
+  * scene Voioasa_PalaceNightRoom.Costache of the Elite Four
+  * battle carpathia_nopteanu Won
+  * endscene
+  + FLAG_CARPATHIA_DEFEATED_NOPTEANU
+  + beaten carpathia_nopteanu
+  + seen Voioasa_PalaceNightRoom.Costache of the Elite Four
+way 1, from answer 1
+  * battle carpathia_nopteanu Lost
+  * scene over, unseen
+=== Voioasa_PalaceThroneRoom.Ruxandra
+from Ruxandra at 7,5 of Voioasa_PalaceThroneRoom
+way 0
+  Ruxandra> You came. I knew you would. I play the bucium every morning on the heights, you know. It calls the dawn.
+  Ruxandra> Not that the dawn needs calling. The night has three brothers, and the last of them always comes. That's all I've ever trusted.
+  Ruxandra> Someone had to bring you this far without being the one to finish it. I've done my part. Now let me see you finish it.
+  Ruxandra> There it is. The dawn, coming up over the ridge. I thought it might look like you.
+  Ruxandra> Come, Lucas. There's a room behind this one where Carpathia keeps its Champions. It's yours now.
+  * scene Voioasa_PalaceThroneRoom.Ruxandra
+  * battle carpathia_ruxandra Won
+  * endscene
+  * warp Voioasa_PalaceHallOfFame 6 10
+  + FLAG_CARPATHIA_DEFEATED_RUXANDRA
+  + beaten carpathia_ruxandra
+  + seen Voioasa_PalaceThroneRoom.Ruxandra
+way 1, from answer 1
+  * battle carpathia_ruxandra Lost
+  * scene over, unseen
 === Wedgehurst_ResearchLab.Researcher
 from Researcher at 7,4 of Wedgehurst_ResearchLab
 way -
@@ -17250,6 +17338,9 @@ way 1, from answer 1
   Cameron> No? Well, if you change your mind, I'll be right here with my camera.
   ? Hi, I'm Cameron, the photographer! This spot makes a great picture. Shall I take one of you and your team's lead? = No
 === common.CampaignOver
+from a trainer with lines of their own
+way -
+=== common.CarpathiaLeagueAfresh
 from a trainer with lines of their own
 way -
 === common.CarpathiaNewGame
