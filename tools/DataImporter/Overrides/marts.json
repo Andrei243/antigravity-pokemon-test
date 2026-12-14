@@ -101,6 +101,12 @@
     "festival_serenade": [ "Lumiose Galette", "Lemonade", "Sweet Heart" ],
     "festival_garland": [ "Big Malasada", "Soda Pop", "Fresh Water" ],
     "festival_wool_fair": [ "Moomoo Milk", "Sweet Heart", "Lemonade" ],
+    // Carpathia's four festivals' stalls (plan 46 · CP27, third sitting), written into Data/marts.json at first and kept
+    // here since, or a run of the importer drops them
+    "festival_martisor": [ "Pecha Berry", "Fresh Water", "Honey" ],
+    "festival_dragobete": [ "Sweet Heart", "Lemonade", "Pinap Berry" ],
+    "festival_sanziene": [ "Sitrus Berry", "Moomoo Milk", "Honey" ],
+    "festival_mask_dances": [ "Old Gateau", "Moomoo Milk", "Lava Cookie" ],
     "festival_sheaf_feast": [ "Honey", "Old Gateau", "Moomoo Milk" ],
     // The workshop garden's keeper (plan 39 · CR8): the four mulches, for the garden's soils and any other
     "workshop_garden": [ "Growth Mulch", "Damp Mulch", "Stable Mulch", "Gooey Mulch" ]

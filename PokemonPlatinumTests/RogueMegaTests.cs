@@ -147,4 +147,46 @@ public class RogueMegaTests
         runner.RunToEnd();
         Assert.Contains(host.Log, l => l.StartsWith("roguebattle Absol 30 holding Absolite"));
     }
+
+    /// <summary>
+    /// The user's answer B19 of 2026-12-14 (style guide, "A rogue's aura"): a rogue's aura is more than its wisps. Two
+    /// crimson flames burn behind it, alpha-blended and depth-tested, set back from its middle so its own body hides
+    /// theirs, their tips past its head and reaching wider than it; the pool under its feet is matter; it stays under the
+    /// totem's cap; and a totem's aura has no flames and is drawn as it was.
+    /// </summary>
+    [Theory]
+    [InlineData(1.2f, 0.35f)]
+    [InlineData(0.9f, 0.7f)]
+    public void ARoguesAuraBurnsRoundItsOutlineUnderTheTotemsCap(float h, float w)
+    {
+        var feet = new System.Numerics.Vector3(2f, 0.4f, -6f);
+        for (float time = 0f; time < 4.4f; time += 0.07f)
+        {
+            var fx = new PokemonPlatinumEngine.Graphics.FxList();
+            PokemonPlatinumEngine.Graphics.MoveFx.TotemAura(feet, h, w, time, 5, 1f, fx, rogue: true);
+            Assert.InRange(fx.Quads.Count, 4, PokemonPlatinumEngine.Graphics.MoveFx.TotemCap);
+            var flames = fx.Quads.Where(q => q.Shape == PokemonPlatinumEngine.Graphics.FxShape.Flame).ToList();
+            Assert.Equal(2, flames.Count);
+            foreach (var f in flames)
+            {
+                Assert.True(f.Depth);
+                Assert.Equal(PokemonPlatinumEngine.Graphics.FxBlend.Alpha, f.Blend);
+                // Behind the body's middle, its tip past the head, its side past the body's flank
+                Assert.True(f.Center.Z < feet.Z - w * 0.9f);
+                Assert.True(f.Center.Y + f.Size * 0.85f > feet.Y + h);
+                Assert.True(MathF.Abs(f.Center.X - feet.X) + f.Size * 0.5f > w);
+                Assert.True(f.Color.A > 200);
+            }
+            Assert.Contains(flames, f => f.Center.X < feet.X);
+            Assert.Contains(flames, f => f.Center.X > feet.X);
+            var pool = fx.Quads.Single(q => q.Normal != System.Numerics.Vector3.Zero);
+            Assert.Equal(PokemonPlatinumEngine.Graphics.FxBlend.Alpha, pool.Blend);
+
+            var totem = new PokemonPlatinumEngine.Graphics.FxList();
+            PokemonPlatinumEngine.Graphics.MoveFx.TotemAura(feet, h, w, time, 5, 1f, totem);
+            Assert.InRange(totem.Quads.Count, 1, PokemonPlatinumEngine.Graphics.MoveFx.TotemCap);
+            Assert.DoesNotContain(totem.Quads, q => q.Shape == PokemonPlatinumEngine.Graphics.FxShape.Flame);
+            Assert.Equal(PokemonPlatinumEngine.Graphics.FxBlend.Add, totem.Quads.Single(q => q.Normal != System.Numerics.Vector3.Zero).Blend);
+        }
+    }
 }

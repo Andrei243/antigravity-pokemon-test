@@ -7,7 +7,7 @@ partial class Harness
     /// <c>wz10</c> the first zone's gate and its posts, <c>wz11</c> inside it with its Pokémon about, <c>wz12</c> the second
     /// zone's keeper in its gate, <c>wz13</c> to <c>wz15</c> the second, third and fourth zones open, <c>wz16</c> a gate's
     /// posts after dark; then the Rogue Mega Absol spoken to, its battle as it opens Mega Evolved in its aura
-    /// (<c>wz20_rogue_mega_entry</c>, at the menu <c>wz20b</c>) and the field after it, the Absolite in the bag
+    /// (<c>wz20_rogue_mega_entry</c>, at the menu <c>wz20b</c>, close up as the first turn plays <c>wz20c</c>) and the field after it, the Absolite in the bag
     /// (<c>wz21_rogue_mega_won</c>). The names are this mode's own: the <c>lumiose</c> mode's <c>wz10</c>, <c>wz20</c> and
     /// <c>wz21</c> are others, so the two are shot into folders of their own.
     /// </summary>
@@ -27,10 +27,13 @@ partial class Harness
         story.Set("FLAG_ZA_WILD_ZONE_1_OPEN");
         game.LocationSign.Hide();
 
-        void Look(string name, int x, int y, Direction facing, int frames = 240)
+        // A zone's shot waits on, half a second at a time and a minute at most, until as many of its Pokémon as asked stand
+        // in sight (wave 124 saw zone 3 empty after ten seconds: the field brings one out where a tile drawn at random allows)
+        void Look(string name, int x, int y, Direction facing, int frames = 240, int wild = 0)
         {
             At("LumioseZA", x, y, facing);
             Frames(frames);
+            for (int f = 0; f < 3600 && game.WildInSight.All.Count < wild; f += 30) Frames(30);
             game.LocationSign.Hide();
             Frames(2);
             Shot(name);
@@ -45,7 +48,8 @@ partial class Harness
         story.Set("FLAG_ZA_WILD_ZONE_3_OPEN");
         story.Set("FLAG_ZA_WILD_ZONE_4_OPEN");
         Look("wz13_zone2_open", 144, 83, Direction.Right, 600);
-        Look("wz14_zone3_open", 84, 112, Direction.Left, 600);
+        // From inside the gate in its north fence, its posts behind and the plaza's grass before (the user's answer B19)
+        Look("wz14_zone3_open", 84, 113, Direction.Up, 600, wild: 2);
         Look("wz15_zone4_open", 131, 112, Direction.Right, 600);
         engine.Settings.TimeOfDay = TimeOfDay.Night;
         engine.ApplySettings(window: false);
@@ -86,7 +90,7 @@ partial class Harness
         }
         Console.WriteLine($"rogue's field fight: {(game.Noble is { } rf ? $"{rf.Species} at {rf.At}, clearing {rf.Arena}" : "!! none began")}");
         CalmTheNoble(new System.Numerics.Vector2(absol.GridX - 1, absol.GridY), "wz19_rogue_field_charge", "wz19b_rogue_field_battle");
-        bool shotEntry = false;
+        bool shotEntry = false, shotHit = false;
         for (int i = 0; i < 9000; i++)
         {
             if (game.State == GameState.Battle)
@@ -122,6 +126,14 @@ partial class Harness
                     fight.SelectMainMenuOption(0);
                     int hurts = lead == null ? 0 : Math.Max(0, lead.Moves.FindIndex(m => m.Data.Category != MoveCategory.Status));
                     fight.SelectMove(hurts);
+                    if (!shotHit)
+                    {
+                        // The rogue as the director cuts to it in the first turn (the fixed seed has it move first, Detect): its aura
+                        // seen from another camera than the overview's (the user's answer B19)
+                        Skip(0.3);
+                        Shot("wz20c_rogue_mega_turn");
+                        shotHit = true;
+                    }
                 }
                 else Confirm(fight);
                 Skip(0.5);

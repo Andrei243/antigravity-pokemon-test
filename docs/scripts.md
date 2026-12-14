@@ -1439,8 +1439,9 @@ hurry dropped (`Unread`, `Dropped`) and tells as a problem anything it reached t
 Plan 40 · GE5; `docs/mechanics/rulings.md`, "The charms, critical captures and EXP for a catch". Which charm a Pokédex
 filled earns is `Data/charms.json` (`Models/Charms.cs`), read from the player's Pokédex itself (`IScriptHost.Pokedex`;
 a host with none has nothing due): each regional Pokédex the player has that is seen whole, or whose diploma they hold,
-earns the next of the Oval, Exp., Catching and Mark Charms, whichever region's it is, and the National Pokédex caught
-whole the Shiny Charm. A charm in the bag has been given, so nothing else is kept. Any region's designer hands over
+earns the next of the Oval, Exp., Catching and Mark Charms, whichever region's it is, but a Pokédex with a charm of its
+own (`charms.json`'s `own`: the Carpathian Pokédex's Spindle Charm, plan 46 · CP27) earns that instead, and the National
+Pokédex caught whole the Shiny Charm. A charm in the bag has been given, so nothing else is kept. Any region's designer hands over
 what is due: Sinnoh's game director (`GrandLakeValorLakefrontWestHouse.Director`), FireRed's in Celadon Mansion
 (`celadon_city_condominiums_3f.Designer`), HeartGold's in Johto's Celadon (`celadon_condominiums_3f.Director`) and
 Emerald's in the Cove Lily Motel (`lilycove_city_cove_lily_motel_2f.Designer`) and, since plan 40 · GE4, Unova's, a person of

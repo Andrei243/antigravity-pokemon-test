@@ -1,0 +1,125 @@
+# Plan 49 · Battles in real time for the Lumiose era
+
+Written 2026-12-15, before any session, on the user's answer B2 of 2026-12-14 (`decisions/ANSWERS-2026-12-14.md`: "real-time battles in the Lumiose era: changed. Yes, plan them."). It replaces the default that stood since the study of what else to add (`studies/what-else-to-add-study.md`, question 1) and the user's decisions of 2026-11-07 (`decisions/USER-DECISIONS-2026-11-07.md`, "keep turn-based"), which this answer supersedes; plan 23's line that Z-A's battles "are not rebuilt" (its Lumiose decisions and Z22) now points here.
+
+**Goal**: in the Lumiose era (plan 23 · Z21 to Z24), battles are fought in real time, as Legends: Z-A fights them: the trainer and the Pokémon move about, each move has a range and comes back after a cooldown instead of costing a turn, a move can be dodged by standing out of its way, a Pokémon can be switched at any moment, and a Mega Evolution is fed by a gauge. Everything else in the game stays turn-based.
+
+**What is ours.** Nothing of Legends: Z-A is read: no table, number, line or picture. The rules below are our own, written for this game's battlers, moves and data; where Z-A's shape is followed (cooldowns, ranges, a gauge), the numbers are ours and `docs/mechanics/rulings.md` says so, as it does for the Royale (Z23) and the Wild Zones (Z22).
+
+## Where we are
+
+- **The rules are one turn-based core.** `Battle/Sim/BattleCore` is asked for choices (`Request`), answered (`Submit` of `BattleChoice`s), and works each answer out to the next question at once, writing a log (`BattleLog.cs`) that the face (`BattleEngine`) plays. A seed and the answers are the whole battle (`BattleRecord`, `Replay`, the Vs. Recorder's file). A move runs in the original's order (`ExecuteMove`, `Perform`, `Strike`, `StrikeOnce`, `AfterStrike`, all private iterators), and the end of a turn (`BattleCore.Turn.cs`) counts everything that lasts: screens, weather, Taunt, Encore, sleep, Future Sight, a terrain, Trick Room.
+- **What counts in turns is everywhere.** `Volatiles` and `FieldState` hold counters ended by the turn's end; the trainer AI (`Battle/Sim/Ai`) scores a turn's choices; `Battler.Turn` is what a Pokémon took this turn (Counter, Revenge, Assurance). The damage itself (`DamageCalculator.Calculate`, both formulas, the oracle's 3,000 scenarios) knows nothing of turns and can be called by anything that has two `Battler`s and a `Move`.
+- **There is a fight on a clock already, in the field.** Hisui's Nobles and the Lumiose era's rogues are `Overworld/NobleFight.cs` (plan 23 · Z19, Z22): GPU-free, a pure function of its seed and the player's input frame by frame, a Noble's wind-up, charge along a laid line, strikes within a reach of its path, balms thrown and a stun that opens a turn-based battle. The Pokéathlon's events (plan 15 · E6) are another: thirty frames a second, rivals thinking on the event's own seed, an autopilot for tests.
+- **The Lumiose era** is a grid region that moves freely (`RegionFile.Movement` `Free`, plan 30 · FM7 to FM9), its people grown and live (the grown kit), the stick steering by the camera (plan 32's decision 17, the user's answer B1). Its battles today: wild Pokémon of twenty Wild Zones met by touch (`MeetWildPokemon`, plan 10 · F5's field Pokémon, F10's alphas), caught from the field by Z18's `FieldCatch`; the Rogue Megas (`BattleKind.Rogue`, a Titan's aura, first a `NobleFight` of balms as a stand-in for Z-A's real-time rogue fights); the Royale's challengers by night and its bonus card "a win within three turns" (`RoyaleCard`, `Royale.Score(log, turns, card)`), the judge's promotions Y to W; Z24's story, rank A and the Mega Dimension still to be written.
+- **The battle's face** draws two platforms on a stage (`BattleStage`, `BattleArenas`), each Pokémon where its place stands (`FxPlaces`, `BattlePlaces`), its effects from place to place (`MoveFx`, placed for the camera director's shots, `BattleCamera`), the menus of `BattleHUD` and `ModernUi.Battle`. Nothing in it moves a Pokémon across the stage but a lunge, a dodge's step aside (plan 25 · Y5) and a body's motion (Y16).
+- **Mastery exists.** `Move.Mastered` (Hisui's styles, plan 23 · Z18) says a Pokémon has mastered a move; nothing outside Hisui reads it.
+
+## Decisions for the user
+
+Each has a recommended answer first. Session LB0 is a prototype made so that questions 1 to 5 are answered from pictures and a played battle, not from this text, as plan 30 · FM0 and plan 32 · OW0 were.
+
+1. **Where a real-time battle is fought.** *Recommended:* **(a) on the battle stage, widened into an arena of the place's own ground** (a disc of about fourteen metres, the stage's sky and scenery round it), entered through the way into a battle the game has today (`SceneTransition`), the trainer and the Pokémon moving on it. Everything the battle's face has (the models, the effects, the stages, the HP boxes, the sounds) is kept. (b) In the field itself, with no transition, as Z-A has it: the city's street is the arena and the Pokémon models are drawn live on the grid map at battle scale. (b) is the look of the original and the larger build (the grid's renderer draws no battle model and its camera is steep); it is offered as LB7, after (a) has been played.
+2. **What a real-time battle is, beside the core.** *Recommended:* **(a) a driver of its own on the clock, over the core's battlers and its one way of carrying out a move.** `Battle/Live/LiveBattle.cs` (GPU-free) owns the clock (thirty ticks a second), where everyone stands, the ranges, the cooldowns and the dodges; when a move lands it hands the move to the core's resolution, taken out of `ExecuteMove` into an entry point the turn-based course also calls, so every move effect, ability and item written for plans 06, 14 and 25 runs as it does in a turn; whatever the core counts in turns is counted in **beats**, a fixed share of the clock (decision 3). (b) A second, smaller rules engine with its own short list of effects and no abilities, as Z-A has: fewer rules to bend, but a second damage path beside the oracle's and most of the game's moves thrown away. (c) Keep the turn-based core and put a gauge on each side that fills with time (an "active time" battle), the Pokémon still on their platforms: the cheapest, but no positioning, no range and no dodge, so not what the answer asked for.
+3. **What a turn becomes.** *Recommended:* **a beat of 1.5 seconds of the battle's clock**, on which the end of a turn runs (weather and its damage, poison and burn, Leftovers, screens and Taunt and Encore counted down, a terrain's heal), and by which everything counted in turns is counted (sleep's turns, Future Sight's two, Trick Room's five). A move's own `Battler.Turn` record (what it took this turn, for Counter and Revenge) is what it took in the last beat. The alternative is each rule given a time in seconds of its own, a table of hundreds of rows to tune.
+4. **Which moves a real-time battle has.** *Recommended:* **every move the era's Pokémon learn** (the `lumiose-city` dex's 232 species and `hyperspace`'s 132: their learnsets by level, machine, tutor and Egg) gets a live row in `Data/live-moves.json` (ours, hand-written, strict): its **shape** (a strike in front of the user, a line, a circle round a point, round the user, the user alone), its **reach**, its **wind-up**, its **travel** and its **cooldown**, the first four from a rule over the move's data (`MoveFlags.Contact`, `MoveTarget`, power, category) and the cooldown from its power, with rows written by hand where the rule is wrong. A move with no row is refused in a real-time battle (greyed, as a sky battle greys the grounded moves, `WhyNotMove`), so a Pokémon brought from another region keeps the moves the era has. The alternative is a row for every move of the game (over nine hundred), or only the era's level-up moves.
+5. **Accuracy and dodging.** *Recommended:* **a move hits what stands in its shape when it lands, and nothing else**: no accuracy roll, so a move with an accuracy under 100 has a longer wind-up or a narrower shape instead (the rule of decision 4), and accuracy and evasion stages widen or narrow the shape (Double Team's stage, Sand Attack's, a Bright Powder). A Pokémon told to dodge (a button) side-steps with a short time in which nothing hits it and a cooldown of its own; the trainer dodges by walking. Critical hits and the damage roll stay the battle's generator's. The alternative keeps the accuracy roll as well, so a well-aimed move can still miss.
+6. **PP and the bag.** *Recommended:* **no PP is spent in a real-time battle** (the cooldown is the cost; a move's PP stay as they were, for a turn-based battle elsewhere), and **the bag stops the clock** while it is open, as the evolution's and the summary's screens stop a battle's playback today: a player chooses a Potion without being hit for it. The alternative spends PP as well, and keeps the clock running under the bag as Z-A does.
+7. **Switching and the player's own body.** *Recommended:* **a Pokémon is switched at any moment** with a short recall (half a second, the clock running), and **the trainer can be hit** by a wild Pokémon's move whose shape takes them in: the screen's edge reddens, and a third hit within a few seconds stuns the player's Pokémon for a moment (never a loss of the battle by the trainer's body). The alternative keeps the trainer out of every move's reach.
+8. **Conditions on the clock.** *Recommended:* each condition gets a rule of time of ours: **asleep becomes drowsy** (cooldowns half as long again, the Pokémon slower; it wakes after its beats or on a hit), **paralysis slows** its movement by half and stops it in fits (the fit is a roll per beat), **frozen** stops it for its beats or until a Fire move thaws it, **burn and poison** bite on the beat, **confusion** sends its moves off at an angle now and then; abilities and items keep their hooks and read beats as turns, with a list in the rulings of those that do nothing on the clock (Run Away, Truant reads its beats). The alternative is Z-A's way of having no abilities at all in the era.
+9. **Mega Evolution in a real-time battle.** *Recommended:* **a Mega gauge** under the Key Stone: landing moves fills it, full it lets the player Mega Evolve (`BattleChoice.Mega` on the next move), the Mega lasts while the gauge drains and the Pokémon returns to its form when it is empty, and recalling a Mega stops its gauge; and **a stronger move from the gauge**: a mastered move (`Move.Mastered`, set in the era as Hisui sets it, by level after learning) may be spent from a share of the gauge for a quarter more power or a longer effect, our version of the original's idea, never its numbers. Plan 06 · R20's once-a-battle Mega Evolution stays the rule of every turn-based battle. The alternative keeps R20's rule in the era too, with no gauge.
+10. **Who it is for.** *Recommended:* **the region's file decides** (`RegionFile.Battle`: `Turns`, the default, or `Live`; the Lumiose era `Live`), and **an options row** (BATTLES: `As the era` or `Turn-based`) lets a player fight the era turn-based, as plan 30's MOVEMENT row lets a player walk the grid, because a battle on the clock asks quick hands and plan 12's accessibility rows have none for it; a row of `GameSettings` at the end of the settings, before Help. With `Turn-based` the era's battles are today's, card and all. The alternative is no row.
+11. **What stays turn-based, always.** *Recommended:* every other region; the Battle Frontier and every facility of plans 06, 14 and 37 (a Frontier battle in the era is turn-based too); link battles, VERSUS and the online server (plans 07, 28); the Vs. Recorder's turn-based file; the golden battles and both damage oracles; Platinum's rules (a real-time battle exists only under the modern rules); a double, triple or rotation battle and any format the driver lacks. The alternative is a real-time Frontier facility of the era's own, a later plan's question.
+12. **The era's content already built.** *Recommended:* the **Royale's card** "a win within three turns" becomes "a win within twenty seconds" in a real-time battle (`RoyaleCard`'s rule asked of the battle's kind); the **Rogue Megas** are fought in real time from the first blow, and the balm phase (`NobleFight`, Z22's stand-in) is kept for the turn-based row of decision 10 only; the **promotions** and the **Wild Zones** go through the driver by the region's file with nothing of their own changed; **Z24** is written as planned on today's battles and needs nothing from this plan, since its scripts start battles through `wildbattle` and `battle`, which the region's file sends to the driver once LB5 is built.
+
+## Design
+
+### The driver (LB1)
+
+`Battle/Live/LiveBattle.cs` (GPU-free, no clock but its own ticks, no `Dice`): made from a `BattleSetup` like a turn-based battle (two sides, the rules, the generator, the conditions) and a `LiveArena` (a disc of the place's ground, its radius, any blocks the stage stands on it). It steps by `Step(LiveInput)`: one tick of a thirtieth of a second, the player's stick and presses for it (move the trainer, lock a target, move 1 to 4, dodge, switch, bag, Mega), so **a seed and the ticks' inputs are the whole battle**, as a seed and the answers are a turn-based one.
+
+- **Bodies** are circles on the arena's plane in centimetres (a whole number, so a tick is exact everywhere): the trainer, each Pokémon out, its radius from the species' size. The player's Pokémon follows its trainer and closes to the reach of the move it was told to use; the trainer walks by the stick. Nothing of `FreeMovement` is reused (it walks tiles); the arena has no tiles.
+- **A move** is told, then winds up (its shape laid on the ground, which is what a dodge reads), then travels (a projectile's flight, a beam's sweep, nothing for a strike), then lands: everyone in its shape at that tick is hit, the core resolves the move against each (the resolution entry point, decision 2), its log lines are written as the turn-based ones are, and its cooldown begins.
+- **The beat** (decision 3) runs the core's end of a turn every 45 ticks, with the turn counter moved on, so the counters, the AI's notion of a turn and the log's `TurnBegan` all mean a beat.
+- **The log is the turn-based log's events**, plus a few of the clock's own at the end of `BattleLog.cs`: `Moved` (who stands where, every few ticks, for the face), `WindingUp` (a move's shape, its place, its time), `Landed`, `Dodged`, `Cooldown`. The face plays it as it plays a turn's log, so every cue, moment, condition's look and sound of plans 09 and 25 plays by itself.
+- **Chance** is the battle's generator alone (`BattleRandom`, kinds of `RollKind`): the damage roll, critical hits, a condition's fits, the mind's choices. No roll is made for accuracy (decision 5).
+- **The record** is the seed and the ticks' inputs: `LiveRecord`, a file of its own beside the Vs. Recorder's (`BattleRecordFile` gains a `Live` section of a new format version; a turn-based file reads as it did).
+
+### The resolution entry point (LB1)
+
+The one change to the core: the part of `ExecuteMove` from "X used Y!" to what follows its hits is taken out into `BattleCore.Resolve(user, move, targets, MoveUse)`, which `ExecuteMove` then calls, so the turn-based course is the same to the event. **The golden battles, both oracles and the scripts' corpus must not move** (`battles-platinum.txt`, `battles-modern.txt`, `OracleTests`, `OracleGen4Tests`): that is how the change is held. The driver calls `Resolve` with the targets its shape found, never the core's own `ResolveTargets`.
+
+### The mind (LB3)
+
+`Battle/Live/LiveMind.cs`: a wild Pokémon closes, keeps to its best move's reach, uses what is off cooldown by a score (the trainer AI's damage estimate, `AiThinking`'s 40ths chart, reused), and dodges a wound-up move whose shape it stands in now and then (more often with a higher level, a trainer's class, an alpha); a trainer's Pokémon switches when the chart tells it to, as the turn-based AI's switching routine does. Every choice is a roll of `RollKind.AiChoice` on the battle's generator. A shy wild Pokémon flees when hurt (a battle the player ends by its flight, as Z18's field Pokémon flee).
+
+### The face (LB4)
+
+- **The arena** is `BattleStage` widened (decision 1 (a)): the place's ground and scenery from `BattleArenas`, the two platforms gone, a ring of its own at the edge.
+- **The camera** follows behind the player's trainer at the battle's scale (a `ShotKind` of the director's, the stick turning it as the field's does, the target lock framing both), so **every move's effect is looked at from that camera** before LB4 is done: `MoveFx` is placed for the director's shots and an effect that reads only from the overview is fixed there, as plan 25 · Y4 did for the shots it added.
+- **The HUD** (style guide first, a section "A battle in real time"): the four moves round a button each with their cooldown as a ring, the target's HP over its head, the player's Pokémon's HP and the Mega gauge in a corner, the wind-up's shape on the ground in the move's type colour, the screen's edge reddening for the trainer's hits. No text box during the fight: the log's lines go to a short feed in a corner, three lines at most, each fading.
+- **Input**: new `GameAction`s at the enum's end (`LiveTarget`, `LiveMove1` to `LiveMove4`, `LiveDodge`), bound in every preset; the face buttons are moves only while the target is held, so `InputBindings.MayShare` lets them share with Confirm and Cancel (plan 12 · Q4's rules; `PadInputTests` holds both).
+- **Sounds**: a move's own `use_<key>` at its wind-up and its landing sound at the hit (plan 25's), a dodge's whoosh and the cooldown's tick are new rows of `docs/sound-effects.md`.
+
+### Into the era (LB5)
+
+`RegionFile.Battle` (decision 10) read by `GameEngine.StartWildBattle`, `StartTrainerBattle` and the script's `wildbattle` and `battle`, which start a `LiveBattle` in place of a `BattleEngine` where the region and the options say `Live` and the format is a single; the options' BATTLES row; the Royale's card read by the battle's kind (decision 12); the Rogue Megas fought live (the balm phase kept for the turn-based row); the Mega gauge and the moves spent from it (decision 9); `Move.Mastered` set in the era by level as Hisui sets it.
+
+## Sessions
+
+### LB0 · The prototype (the gate)
+- In the harness only, nothing of it in the game, as FM0 and OW0 were: a real-time battle on a widened stage with the era's Chikorita against a wild Pikachu, both driven by a first mind; three looks of a wind-up's shape on the ground (a flat band in the type's colour, a ring of marks, a glow that fills), the follow camera at two heights, the HUD's cooldown rings, the trainer hit; shots of each (`lb00` to `lb09`) and a headless run of a minute printing every tick's positions and the log.
+- **Done when** the user has looked at the shots and answered decisions 1 to 5 (and the look of the wind-up) from them. **Nothing after LB0 starts before the user's answer.**
+
+### LB1 · The driver and the resolution entry point
+- `Battle/Live/` (`LiveBattle`, `LiveArena`, `LiveInput`, `LiveRecord`), the beat, `BattleCore.Resolve` taken out of `ExecuteMove`, the clock's events at the end of `BattleLog.cs`.
+- Tests (`LiveBattleTests`): the same seed and ticks give the same log; the golden battles and both oracles unchanged; a move lands on who stands in its shape and on nobody who stepped out; a beat runs a turn's end (a burn bites, Reflect's five beats); a switch in the middle of a wind-up; a record played back to the same log.
+- **Done when** a headless battle of a minute plays twice to the same log and the turn-based corpus has not moved.
+
+### LB2 · The moves' live table, conditions and abilities on the clock
+- `Data/live-moves.json` (strict, with its schema) for every move the era's species learn, the rule that writes a first row and the hand rows; conditions on the clock (decision 8); abilities and items by beats with the rulings' list of exceptions; `ContentCheck` holding the table (a move of the era's learnsets with no row is a finding).
+- Tests: every move of the era's learnsets has a row; each shape's reach and each condition's rule; a sample of abilities (Speed Boost by beats, Intimidate on entry, Levitate against a Ground circle).
+
+### LB3 · The mind
+- `LiveMind` for wild Pokémon, alphas and trainers (decision 2's AI reuse); its dodges and switches; a wild Pokémon's flight.
+- Tests: two minds fight a hundred seeded battles headless and every battle ends; an alpha dodges more than a level-5 Pokémon; a trainer switches out of a bad matchup.
+
+### LB4 · The face (2 sessions)
+- The arena, the follow camera, the HUD (style guide's section first), the input actions, the feed of lines, the sounds; every move of the era's learnsets looked at from the follow camera (the harness's new `live` mode, not part of `all`, boards of moves as `moves` makes them, `lv*`).
+- **Done when** a battle is played to its end in the harness's window by the autopilot and its shots read at the follow camera.
+
+### LB5 · Into the era
+- Decisions 9, 10 and 12: the region's file, the options row, the Wild Zones, the Royale's card, the rogues live, the promotions, the Mega gauge and the moves spent from it, mastery set by level.
+- Tests (headless): a Wild Zone's Pokémon touched starts a live battle, a caught one is in the box; a Royale night scored with the live card; the rogue Absol fought live gives its stone; with the row on `Turn-based` every one of them is today's battle.
+- **Done when** the harness plays the era from Hotel Z through zone 1 and its rogue in real time.
+
+### LB6 · The record, the tools and the budgets
+- The Vs. Recorder's live section and its replay; the playthrough bot and the key fuzzer through live battles (`Autoplayer` answers the driver as it answers `Suggest()`), `RecordingTests` with a live battle; `profile`'s scene of a live battle (the floor judged on a quiet machine); `BudgetTests`' line for a tick.
+
+### LB7 · In the street (optional)
+- Decision 1 (b): the fight in the field itself with no transition, the city's street the arena, the models drawn live on the grid map. Only if the user asks for it once LB5 has been played.
+
+## Risks
+
+- **The resolution entry point is the core's heart.** Taking `Resolve` out of `ExecuteMove` touches the path every turn-based battle runs; the golden battles and the oracles are the guard, and LB1 is not done while one block moves.
+- **A turn is load-bearing in hundreds of rules.** The beat is the bet that reading a turn as 1.5 s holds for nearly all of them; the rulings keep the list of those that don't, and a rule that can't be read by beats is refused in a live battle rather than half kept.
+- **The effects were placed for other cameras.** Plan 25's 467 moves (and the later moves' boards) were judged from the director's shots; the follow camera may need many to be moved, which LB4's board of the era's learnsets finds.
+- **Quick hands.** A battle on the clock shuts out players a turn-based battle doesn't: decision 10's row is the answer, and the bag stops the clock (decision 6).
+- **The harness and the bot.** Every tool that reads a battle by its menus (`ToMainMenu`, `Confirm`, the bot's `Suggest()`) needs a way through a battle with no menu; LB6 gives it, and until then the harness's Lumiose modes fight the era turn-based (the row set by the harness).
+- **Size.** About nine sessions with the gate; the largest single feature of the sweep, as the study said.
+
+## Needs and gives
+
+- **Needs** plan 23 · Z21 to Z23 (the era, its zones and the Royale: built), plan 30's free movement and the grown kit in the era (built), plan 32's decision 17 (the stick by the camera, the user's answer B1, built 2026-12-15), plan 06 · R20 (Mega Evolution) and R19 (the modern rules), plan 25 (the moves' looks and sounds), plan 12 · Q4 (the actions and the pad), plan 16 · T19 (recorded play).
+- **Gives** plan 23 · Z24 its battles in real time once LB5 is built (Z24 does not wait for it); the rulings a section "Battles in real time" with every number of ours; the style guide a section "A battle in real time".
+
+## Status
+
+- [ ] LB0 The prototype (the gate)
+- [ ] LB1 The driver and the resolution entry point
+- [ ] LB2 The moves' live table, conditions and abilities on the clock
+- [ ] LB3 The mind
+- [ ] LB4 The face (2 sessions)
+- [ ] LB5 Into the era
+- [ ] LB6 The record, the tools and the budgets
+- [ ] LB7 In the street (optional)

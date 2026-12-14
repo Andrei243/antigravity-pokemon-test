@@ -1,8 +1,8 @@
 # Voioasa's Pokémon Center (plan 46 · CP26). Plan 46 · CP27, its second sitting (the chapters' A-6, plan 40 · GE4 and GE5):
 # Carpathia's designer, of ours, sketching by the window. Like the other regions' designers she hands over the charms a
-# Pokédex filled has earned (charm due, charm give; Models/Charms.cs: the Carpathian Pokédex seen whole earns the next
-# regional charm in charms.json's order) and reads the diplomas the Pokédex has handed out (diploma, DIPLOMAS). With
-# nothing to say of either she says her own line (the map's).
+# Pokédex filled has earned (charm due, charm give; Models/Charms.cs: the Carpathian Pokédex seen whole earns a charm of
+# its own, the Spindle Charm, charms.json's "own", since the user's answer B5 of 2026-12-14) and reads the diplomas the
+# Pokédex has handed out (diploma, DIPLOMAS). With nothing to say of either she says her own line (the map's).
 
 script Designer
   face self player

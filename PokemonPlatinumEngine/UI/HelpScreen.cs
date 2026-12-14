@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using PokemonPlatinumEngine.Battle;
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.Data;
@@ -34,8 +35,57 @@ public sealed class HelpScreen
         (Text.Of("help.note.about.title"), Text.Of("help.note.about.text")),
         (Text.Of("help.note.battle.title"), Text.Of("help.note.battle.text")),
         (Text.Of("help.note.poketch.title"), Text.Of("help.note.poketch.text")),
-        (Text.Of("help.note.saving.title"), Text.Of("help.note.saving.text"))
+        (Text.Of("help.note.saving.title"), Text.Of("help.note.saving.text")),
+        // The ten sound moves made Sound-type, named from the data (plan 46 · CP2b; the user's answer of 2026-12-14)
+        (Text.Of("help.note.sound.title"), Text.Of("help.note.sound.text", ("moves", SoundMoves()), ("ability", LocalNames.Ability("Pixilate"))))
     };
+
+    /// <summary>The games' moves made Sound-type as a list in words: "A, B and C".</summary>
+    private static string SoundMoves()
+    {
+        var names = MoveDatabase.SoundRetyped.Select(m => m.DisplayName).ToList();
+        if (names.Count < 2) return string.Join("", names);
+        return Text.Of("help.note.sound.last", ("rest", string.Join(", ", names.Take(names.Count - 1))), ("last", names[^1]));
+    }
+
+    /// <summary>The NOTES page's panel on a screen <paramref name="sw"/> layout units wide (<c>ModernUi.NotesPanel</c> draws it here).</summary>
+    public static (float X, float Y, float Width, float Height) NotesPanelOf(int sw) => (64, 232, sw - 64 * 2, 1032 - 232);
+
+    /// <summary>The notes' insets in the panel, the gutter between a row's two, a title's line and the text's leading.</summary>
+    public const float NoteInsetX = 56, NoteInsetY = 48, NoteGutter = 64, NoteTitleLine = 64, NoteLeading = 42;
+
+    /// <summary>
+    /// Where each note stands on the NOTES page (style guide, "Menu screens", Help): two to a row, a row as tall as the
+    /// taller of its pair (a title's line and its text's lines), the height left over shared under each row, and a note
+    /// alone in the last row as wide as the panel. <paramref name="lines"/> counts the lines a text takes at a width.
+    /// <paramref name="fits"/> says whether every note fits the panel.
+    /// </summary>
+    public static (float X, float Y, float Width, float Height)[] NotePlaces((string Title, string Text)[] notes, Func<string, float, int> lines, out bool fits, int sw = 1920)
+    {
+        var (px, py, pw, ph) = NotesPanelOf(sw);
+        float inner = pw - NoteInsetX * 2, half = (inner - NoteGutter) / 2f;
+        int rows = (notes.Length + 1) / 2;
+        var widths = new float[notes.Length];
+        var heights = new float[rows];
+        for (int i = 0; i < notes.Length; i++)
+        {
+            bool alone = i % 2 == 0 && i == notes.Length - 1;
+            widths[i] = alone ? inner : half;
+            heights[i / 2] = Math.Max(heights[i / 2], NoteTitleLine + lines(notes[i].Text, widths[i]) * NoteLeading);
+        }
+        float free = ph - NoteInsetY * 2 - heights.Sum();
+        fits = free >= 0;
+        float spread = Math.Max(0, free) / rows;
+        var places = new (float, float, float, float)[notes.Length];
+        float y = py + NoteInsetY;
+        for (int r = 0; r < rows; r++)
+        {
+            for (int i = r * 2; i < Math.Min(notes.Length, r * 2 + 2); i++)
+                places[i] = (px + NoteInsetX + (i % 2) * (half + NoteGutter), y, widths[i], heights[r]);
+            y += heights[r] + spread;
+        }
+        return places;
+    }
 
 
     public bool IsActive { get; private set; }

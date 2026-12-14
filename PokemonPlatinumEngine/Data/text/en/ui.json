@@ -2410,6 +2410,11 @@
       "saving": {
         "title": "Saving",
         "text": "Save from the menu whenever you like. A Pokémon Center heals your team for nothing, and the last one you visited is where you wake up after losing a battle."
+      },
+      "sound": {
+        "title": "Sound moves",
+        "text": "{moves} are Sound-type here. They lose their old same-type bonus, and {ability} and its kin no longer turn them. A ringed dot on a move's type marks them.",
+        "last": "{rest} and {last}"
       }
     },
     "matchup": {

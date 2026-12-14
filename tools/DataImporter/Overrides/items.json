@@ -772,7 +772,8 @@
     "cantBeTossed": true,
     "canBeRegistered": true,
     "fieldUse": "CraftingKit"
-  },
+  }
+,
   // Johto's Berry Pots (plan 39 · CR5; HeartGold's key item of four pots, which plan 20 · J7 left out): given by Goldenrod's
   // florist to a player with the crafting kit, used from the bag wherever the player is (common.BerryPots); berries grown in
   // two pots side by side cross as two soils do. Id 9901, after the kit
@@ -965,5 +966,8 @@
   "Bear Mask": {"new": true, "id": 9931, "pocket": "Masks", "effectType": "None", "effectValue": 0, "price": 0, "canUseInBattle": false, "canUseInOverworld": false, "description": "A winter mask of the bear's dance, carved and hung with dark fur. Worn by a Pokémon once in a battle: its second type turns Ground, its ability Fur Coat, and it draws the foes' attacks meant for its allies."},
   "Goat Mask": {"new": true, "id": 9932, "pocket": "Masks", "effectType": "None", "effectValue": 0, "price": 0, "canUseInBattle": false, "canUseInOverworld": false, "description": "A winter mask of the goat's dance, its wooden jaw on a string to clack. Worn by a Pokémon once in a battle: its second type turns Dark, its ability Prankster, and its attacks steal the target's raised stats."},
   "Horse Mask": {"new": true, "id": 9933, "pocket": "Masks", "effectType": "None", "effectValue": 0, "price": 0, "canUseInBattle": false, "canUseInOverworld": false, "description": "A winter mask of the horse's dance, a wooden head with a mane of plant fibre. Worn by a Pokémon once in a battle: its second type turns Fighting, its ability Regenerator, and its attacks carry it out to an ally."},
-  "Stag Mask": {"new": true, "id": 9934, "pocket": "Masks", "effectType": "None", "effectValue": 0, "price": 0, "canUseInBattle": false, "canUseInOverworld": false, "description": "A winter mask of the stag's dance, crowned with antlers of carved wood. Worn by a Pokémon once in a battle: its second type turns Grass, its ability Sap Sipper, and it leads its side's stats up turn by turn."}
+  "Stag Mask": {"new": true, "id": 9934, "pocket": "Masks", "effectType": "None", "effectValue": 0, "price": 0, "canUseInBattle": false, "canUseInOverworld": false, "description": "A winter mask of the stag's dance, crowned with antlers of carved wood. Worn by a Pokémon once in a battle: its second type turns Grass, its ability Sap Sipper, and it leads its side's stats up turn by turn."},
+  // Plan 46 · CP27 (the user's answer B5 of 2026-12-14): the Carpathian Pokédex's own charm (id 9935, after the masks;
+  // Data/charms.json's "own"), handed over by any designer once it is seen whole
+  "Spindle Charm": {"new": true, "id": 9935, "pocket": "KeyItems", "effectType": "None", "effectValue": 0, "price": 0, "canUseInBattle": false, "canUseInOverworld": false, "description": "A little spindle wound with red and white thread, as the old women spin. While it is in the Bag, wild Pokémon are holding items more often."}
 }

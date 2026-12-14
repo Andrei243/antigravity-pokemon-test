@@ -101,6 +101,8 @@ public class TextTests
     {
         ["UI/TitleScreen.cs"] = new[] { "Sinnoh", "Giratina", "PLATINUM", "Pokémon", "A  FAN  REMAKE" },
         ["UI/StartMenu.cs"] = new[] { "Trainer" },
+        // The ability the help's note on the Sound type names, found by its name in the data and shown through LocalNames (plan 46 · CP2b)
+        ["UI/HelpScreen.cs"] = new[] { "Pixilate" },
         // The character look an open map's person is made with when its file names none: a name of characters.json, never drawn as a word (plan 32 · OW6)
         ["Core/GameEngine.OpenPeople.cs"] = new[] { "Trainer" },
         // Key prefixes of the open map's figures list (a person's name or a wild one's id), data and no words (plan 32 · OW9)

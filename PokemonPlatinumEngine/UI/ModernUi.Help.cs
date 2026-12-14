@@ -6,6 +6,7 @@ using PokemonPlatinumEngine.Battle;
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Graphics;
+using PokemonPlatinumEngine.Models;
 using PokemonPlatinumEngine.UI.Kit;
 
 namespace PokemonPlatinumEngine.UI;
@@ -171,15 +172,32 @@ internal static partial class ModernUi
 
     private static void NotesPanel(float top, int sw)
     {
-        var panel = new Rectangle(Margin, top, sw - Margin * 2, ContentBottom - top);
-        Panel(panel, 30);
-        float colW = (panel.Width - 112 - Gutter * 2) / 2f;
-        for (int i = 0; i < HelpScreen.Notes.Length; i++)
+        var (px, py, pw, ph) = HelpScreen.NotesPanelOf(sw);
+        Panel(new Rectangle(px, py, pw, ph), 30);
+        var notes = HelpScreen.Notes;
+        // Laid out by how tall each note is, two to a row and a note alone as wide as the panel (plan 46 · CP2b)
+        var places = HelpScreen.NotePlaces(notes, (text, width) => Wrap(text, width, 30).Count, out _, sw);
+        for (int i = 0; i < notes.Length; i++)
         {
-            var (title, text) = HelpScreen.Notes[i];
-            float x = panel.X + 56 + (i % 2) * (colW + Gutter * 2), y = panel.Y + 48 + (i / 2) * (panel.Height - 96) / 2f;
+            var (title, text) = notes[i];
+            var (x, y, width, _) = places[i];
             UiFonts.Draw(title, x, y, 40, Ink, UiWeight.Black);
-            DrawWrapped(text, x, y + 64, colW, 30, Ink, 42);
+            DrawWrapped(text, x, y + HelpScreen.NoteTitleLine, width, 30, Ink, HelpScreen.NoteLeading);
         }
+    }
+
+    /// <summary>
+    /// A retyped move's mark (plan 46 · CP2b, the user's answer of 2026-12-14; style guide, "The retyped mark"): a white
+    /// disc 18 across ringed 3 wide in the type's colour with a dot of it in its middle, on a type band's or pill's top
+    /// right corner, its centre 5 in from the right edge and 5 down from the top.
+    /// </summary>
+    private static void RetypedMark(MoveData move, float right, float top)
+    {
+        if (!move.Retyped) return;
+        var color = Palette.GetTypeColor(move.Type.ToString());
+        var at = new Vector2(right - 5, top + 5);
+        UiShapes.Circle(at, 9, Color.White);
+        UiShapes.Ring(at, 9, 3, color);
+        UiShapes.Circle(at, 3, color);
     }
 }
