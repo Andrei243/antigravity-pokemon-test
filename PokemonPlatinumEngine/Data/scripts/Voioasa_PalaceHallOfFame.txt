@@ -24,6 +24,12 @@ script OnEnter
   call CarpathiaLeagueAfresh
   halloffame show
   heal
+  # The dawn with nobody in the observatory but Costel and his two cups: the professor is lent to his stall for the picture
+  # (his own flag hides him there), and given back once the player is home
+  if flag FLAG_CARPATHIA_ILIE_AT_STALL goto Dawn
+  setflag FLAG_CARPATHIA_ILIE_AT_STALL
+  setvar VAR_CARPATHIA_DAWN 1
+label Dawn
   warp "PlaiulSoarelui_Observatory" 7 9 up
   lighting 6
   credits
@@ -34,6 +40,10 @@ script OnEnter
   fade out 1.2
   setflag FLAG_CARPATHIA_HOME_LINE_DUE
   warp "VatraNucului_PlayersHouse_2F" 4 6 down
+  if var VAR_CARPATHIA_DAWN != 1 goto Saving
+  clearflag FLAG_CARPATHIA_ILIE_AT_STALL
+  setvar VAR_CARPATHIA_DAWN 0
+label Saving
   save
   if result == 0 goto NotSaved
   fade in 0.8

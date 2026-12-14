@@ -89,10 +89,15 @@ public partial class CarpathiaTests
         // The Hall of Fame: Carpathia's story ended, the League put back, home and the parent's news
         var hall = CoastHost(story, "Voioasa_PalaceHallOfFame");
         hall.Party.Add(new Pokemon(PokemonDatabase.Get("Lynkit")!, 70, new Random(0)));
+        hall.MapNamed = name => Rooms.Value(name);
         Play(hall, "Voioasa_PalaceHallOfFame", "OnEnter");
         Assert.True(story.Has("CarpathiaHallOfFame"));
         Assert.False(story.Has("FLAG_CARPATHIA_DEFEATED_RUXANDRA"));
         Assert.True(story.Has("FLAG_CARPATHIA_HOME_LINE_DUE"));
+        // (the observatory at dawn is shown with nobody in it: the two cups alone)
+        Assert.Contains("warp PlaiulSoarelui_Observatory 7 9", hall.Log);
+        Assert.False(story.Has("FLAG_CARPATHIA_ILIE_AT_STALL"));
+        Assert.Equal(0, story.Var("VAR_CARPATHIA_DAWN"));
         var home = CoastHost(story, "VatraNucului_PlayersHouse_1F");
         Play(home, "VatraNucului_PlayersHouse_1F", "OnEnter");
         Assert.Contains(home.Transcript, l => l.Text.Contains("sun and one of the moon"));
@@ -172,6 +177,9 @@ public partial class CarpathiaTests
         }
         // Fly between regions reaches no open region yet (Crossing.CanFly asks for a grid overworld): Paldea's and
         // Carpathia's tabs are owed to the session that teaches CrossTo to land on an open map's marker
-        Assert.False(Crossing.CanFly(RegionDatabase.Get(RegionDatabase.Paldea)!, Region, new StoryState(), Array.Empty<string>()));
+        var entered = new StoryState();
+        entered.Set("CarpathiaEntered");
+        Assert.True(Crossing.HasEntered(Region, entered, Array.Empty<string>()));
+        Assert.False(Crossing.CanFly(RegionDatabase.Get(RegionDatabase.Paldea)!, Region, entered, Array.Empty<string>()));
     }
 }
