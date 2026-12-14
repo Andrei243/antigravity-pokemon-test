@@ -6120,6 +6120,12 @@ files written by `Core/MigrationOut.cs`.
   source's first free places, and a source with no room for one says so in the log. A receiving slot that now holds another game (it has neither the receipt nor a
   single one of the six) is treated as gone. A save that can't be read keeps the receipt open until it can. A save of this game copied into
   migrate/ is not a source: the readers know no JSON save, so it is not listed.
+- **A receipt left open is the save's own** (2026-12-14, the bug hunt's 1.9): a game continued from a save the start couldn't finish a
+  receipt for (the other save damaged) keeps it and writes it back into every save of it, the autosave and a suspended battle's
+  included, so the six can still be put back once the damaged slot is deleted. The title reads every slot again after a move,
+  whatever came of it (a move begins by finishing any an earlier run left, which can write any slot), and **a move from or into a
+  save with a battle suspended beside it is refused** (`MigrationBlock.Suspended`), as HOME refuses such a slot: the battle is
+  taken up from the save as it began. Six brought from a file into such a save are refused the same way.
 - **The way out** (`MigrationOut`): a Pokémon of a save (the team, then the boxes) written, as a copy, into `migrate/out/`: as
   **a `.pk4`** (`DsPokemon.Write`: Platinum's 136 bytes in a box, plain and in the order A, B, C, D, with the checksum, as the tools
   that read a `.pk4` read them; `DsPokemon.ReadPlain` reads one back) or as **Pokémon Showdown's text** (`ShowdownText.Of`: the name

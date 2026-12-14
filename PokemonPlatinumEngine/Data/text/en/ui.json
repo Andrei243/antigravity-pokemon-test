@@ -2680,7 +2680,8 @@
       "wait": "This one gave Pokémon in the last day. Try again in {hours} h.",
       "notSix": "{n} different Pokémon must be chosen.",
       "refused": "One of the Pokémon chosen can't come.",
-      "notSaved": "The save could not be written, so nothing was brought over."
+      "notSaved": "The save could not be written, so nothing was brought over.",
+      "suspended": "A battle is suspended in a save this would change. Finish it first."
     }
   },
   "replays": {

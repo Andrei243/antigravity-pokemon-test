@@ -113,6 +113,49 @@ public class PalParkMigrationEngineTests
     }
 
     [Fact]
+    public void ASaveWithABattleSuspendedBesideItIsBroughtNothingAndSaysSo()
+    {
+        // A suspended battle is taken up from the save as it began: six brought into the slot's park meanwhile would be
+        // gone once it is taken up and saved, and with them the ledger's word that they came
+        string folder = Path.Combine(Path.GetTempPath(), "migrate-game-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        var paths = SavePaths.Current;
+        try
+        {
+            SavePaths.Current = SavePaths.In(folder);
+            Assert.True(SaveSlots.Write(SavePaths.Current, 1, new SaveData { PlayerName = "Lucas", NationalPokedex = true }));
+            Directory.CreateDirectory(SavePaths.Current.Migrate);
+            File.WriteAllBytes(Path.Combine(SavePaths.Current.Migrate, "emerald.sav"), GbaSaveOf(8));
+
+            var engine = Headless();
+            var game = engine.Drive;
+            engine.MigrationClock = () => Noon;
+            game.OpenMigrate();
+            var screen = game.Migrate;
+            screen.Confirm();
+            screen.Confirm();
+            for (int i = 0; i < 6; i++) { screen.Confirm(); screen.Move(1, 0); }
+            screen.Done();
+            screen.Move(1, 0);
+            screen.Confirm();
+
+            // A battle is suspended beside the slot while the question is on screen
+            File.WriteAllText(SavePaths.Current.Suspend(1), "{}");
+            var before = File.ReadAllText(SavePaths.Current.Slot(1));
+            engine.Update(1f / 60f);
+            Assert.Equal(MigratePhase.Result, screen.Phase);
+            Assert.Equal(MigrationBlock.Suspended, screen.Outcome);
+            Assert.False(screen.Brought);
+            Assert.Equal(before, File.ReadAllText(SavePaths.Current.Slot(1)));
+        }
+        finally
+        {
+            SavePaths.Current = paths;
+            try { Directory.Delete(folder, recursive: true); } catch (IOException) { }
+        }
+    }
+
+    [Fact]
     public void ASaveThatCannotBeWrittenKeepsTheSixAtHomeAndSaysSo()
     {
         string folder = Path.Combine(Path.GetTempPath(), "migrate-game-" + Guid.NewGuid().ToString("N"));

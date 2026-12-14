@@ -102,19 +102,26 @@ public partial class GameEngine
             // Between this game's saves: four writes with a receipt, so that a crash in the middle is finished at the next start
             var ids = request.Six.Where(p => p.Own?.Id != null).Select(p => p.Own!.Id!.Value).ToList();
             var moved = SlotMoves.Move(paths, fromSlot, request.Target.Slot, ids);
-            if (moved == MigrationBlock.None)
-            {
-                // The title holds the two saves as they were read: bring them level with the files
-                titleSlots = titleSlots.Select(s => s.Number == fromSlot || s.Number == request.Target.Slot
-                    ? SaveSlots.Read(paths, s.Number) : s).ToList();
-                Log.Info($"{ids.Count} Pokémon of slot {fromSlot} were moved into slot {request.Target.Slot}.");
-            }
+            // The title holds the saves as they were read: bring them level with the files whatever came of it. A move
+            // begins by finishing any an earlier run left (SlotMoves.Resolve), which can write any slot, and one stopped
+            // half way has written a slot too; CONTINUE on a copy read before would take up a game whose Pokémon are
+            // elsewhere now, or have come back
+            titleSlots = SaveSlots.Read(paths);
+            if (moved == MigrationBlock.None) Log.Info($"{ids.Count} Pokémon of slot {fromSlot} were moved into slot {request.Target.Slot}.");
             else Log.Warn($"Pokémon of slot {fromSlot} were to be moved into slot {request.Target.Slot}: {moved}.");
             // Whatever was written, the cards show it, and an autosave the move took away is offered no longer
             // (a move stopped half way has written a slot too)
             flow.TitleScreen.Renew(TitleCards());
             flow.MigrateScreen.Finish(moved);
             return moved;
+        }
+        // A battle suspended beside the slot is taken up from the save as it began: the six, and the ledger's word that
+        // they came, would be gone once it is taken up and saved (as a move between slots and HOME refuse such a slot)
+        if (BattleSuspension.Exists(paths, request.Target.Slot))
+        {
+            Log.Warn($"Pokémon were to be brought into slot {request.Target.Slot}, which has a battle suspended beside it; nothing was brought.");
+            flow.MigrateScreen.Finish(MigrationBlock.Suspended);
+            return MigrationBlock.Suspended;
         }
         var fresh = SaveSlots.Read(paths, request.Target.Slot).Save;
         var block = MigrationBlock.CouldNotSave;

@@ -75,6 +75,27 @@ public class SlotMigrationTests : IDisposable
     }
 
     [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void AMoveFromOrIntoASaveWithABattleSuspendedBesideItIsRefusedAndChangesNothing(int suspendedIn)
+    {
+        // A suspended battle is taken up from the save as the battle began, not from the slot's file (GameEngine.Retry.cs):
+        // a move that wrote the slot meanwhile would have the six in both saves (the source's battle) or in neither (the
+        // receiving one's). HOME refuses such a slot (HomeRefusal.Suspended), and so does a move
+        var source = SaveWith("Lucas", 8);
+        Write(1, source);
+        Write(2, SaveWith("Dawn", 0));
+        File.WriteAllText(paths.Suspend(suspendedIn), "{}");
+        var (before1, before2) = (File.ReadAllText(paths.Slot(1)), File.ReadAllText(paths.Slot(2)));
+
+        Assert.Equal(MigrationBlock.Suspended, SlotMoves.Move(paths, 1, 2, IdsOf(source, 6)));
+
+        Assert.Equal(before1, File.ReadAllText(paths.Slot(1)));
+        Assert.Equal(before2, File.ReadAllText(paths.Slot(2)));
+        Assert.NotEmpty(Migration.Words(MigrationBlock.Suspended));
+    }
+
+    [Theory]
     [InlineData(1, false)]
     [InlineData(2, false)]
     [InlineData(3, true)]
