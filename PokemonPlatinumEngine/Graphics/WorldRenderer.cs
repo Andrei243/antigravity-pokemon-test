@@ -597,12 +597,13 @@ public sealed partial class WorldRenderer
     private float ZoomSlack => MathF.Max(0f, 1f - 1f / Camera.Lens);
 
     /// <summary>A character's field sprite facing the camera, for the interface to show large. Call outside any texture mode.</summary>
-    public Texture2D Portrait(string characterType)
+    public Texture2D? Portrait(string characterType)
     {
         context.EnsureLoaded();
-        // A look of the grown kit (a grown region's player, plan 30) is its impostor facing the eye, never a chibi sprite
+        // A look of the grown kit (a grown region's player, plan 30) is its impostor facing the eye, never a chibi sprite;
+        // never a wait: none while its rig is being made (the Trainer Card's plate takes a bust instead, its own)
         if (CharacterStyle.For(characterType).Kit == Data.CharacterKit.Grown)
-            return liveRigs.Portrait(context, CharacterModels.Get(characterType, context.Shaders));
+            return CharacterModels.TryGet(characterType, context.Shaders) is { } rig ? liveRigs.Portrait(context, rig) : null;
         return CharacterSprites.Portrait(context, characterType);
     }
 

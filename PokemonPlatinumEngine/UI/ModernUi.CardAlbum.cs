@@ -15,6 +15,9 @@ internal static partial class ModernUi
     /// <summary>A small card's bust and an opened card's, in layout units (square).</summary>
     public const float AlbumBustSize = 166, AlbumLargeBustSize = 600;
 
+    /// <summary>The player's grown bust on the Trainer Card's plate (plan 30), in layout units (square): the plate's width less 20 a side.</summary>
+    public const float CardBustSize = 300;
+
     /// <summary>The most lines of a trainer's words an opened card holds.</summary>
     public const int AlbumLineRows = 4;
 

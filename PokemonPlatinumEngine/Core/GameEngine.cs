@@ -3327,7 +3327,8 @@ public partial class GameEngine
                 flow.State = GameState.TrainerCard;
             {
                 var card = TrainerCardNow();
-                flow.TrainerCardScreen.Open((IsHeadless ? null : world.Portrait(InTheKitHere(PlayerIdentity.Character))), card.RegionPages.Count, card.Run != null, card.Titles.Count, card.Counts is { IsEmpty: false }, card.Counts is { IsEmpty: false } || card.Medals is { IsEmpty: false }, ReadTheAlbum());
+                // (a grown look's plate is its bust, made in the offscreen phase: no field sprite is asked for, plan 30)
+                flow.TrainerCardScreen.Open((IsHeadless || card.Grown ? null : world.Portrait(InTheKitHere(PlayerIdentity.Character))), card.RegionPages.Count, card.Run != null, card.Titles.Count, card.Counts is { IsEmpty: false }, card.Counts is { IsEmpty: false } || card.Medals is { IsEmpty: false }, ReadTheAlbum());
             }
                 break;
             case StartMenuChoice.Options:
@@ -3447,7 +3448,9 @@ public partial class GameEngine
             TitlesOf = MasterTitles.Total,
             LatestTitle = CardTitleNow(),
             Album = AlbumNow(),
-            Design = CardFaceNow()
+            Design = CardFaceNow(),
+            Grown = CardShowsABust,
+            Bust = CardBustNow()
         };
     }
 
@@ -3710,6 +3713,8 @@ public partial class GameEngine
         {
             // The designed card's posed figure (plan 43 · LF1); nothing for a card never designed
             RenderCardFigure();
+            // A grown look's bust for the plate of a card never designed (plan 30)
+            if (scene == GameState.TrainerCard) RenderCardBust();
         }
         else if (scene == GameState.Wardrobe)
         {
