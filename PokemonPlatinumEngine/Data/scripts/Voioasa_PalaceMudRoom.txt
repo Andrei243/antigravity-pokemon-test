@@ -10,7 +10,10 @@ script Dumitru
   scene "Dumitru of the Elite Four"
   say "Dumitru. I keep the mud volcanoes in the hills. Little grey hills that bubble and never quite boil over."
   say "The old people say the giants are asleep under them, breathing. The heaviest of them hits hardest. Come on, then!"
+  # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): the team at 64 to 68
+  if flag CarpathiaHallOfFame goto Rematch
   battle self as "carpathia_glodeanu"
+label Fought
   say "Ha. You didn't sink. Most do, the first time. The throne room's through there, and she's waiting."
   if var VAR_CARPATHIA_RIDGE < 4 goto Beaten
   say "Lupescu taught me that tale, the giants. She'd sit on the warm mud with her notebook and say the hills were snoring."
@@ -21,3 +24,6 @@ label Beaten
 label Won
   say "Go on. Don't keep her waiting. She plays to the dawn, and the dawn won't wait for anyone."
   end
+label Rematch
+  battle self as "carpathia_glodeanu_rematch"
+  goto Fought

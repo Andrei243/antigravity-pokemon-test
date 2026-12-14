@@ -203,4 +203,40 @@ public partial class CarpathiaTests
         }
         Assert.True(ends[0] == ends[1], $"the verse skipped leaves otherwise than played:\n{ends[0]}\n{ends[1]}");
     }
+
+    [Fact]
+    public void EveryLeaderTheFourRuxandraAndTheRivalHaveARematchAfterTheHallOfFame()
+    {
+        var expected = new (string File, string Id, int Lowest, int Highest)[]
+        {
+            ("Voioasa_Gym", "carpathia_cantarescu_rematch", 62, 64), ("Pescarusa_Gym", "carpathia_valureanu_rematch", 62, 64),
+            ("Chipeana_Gym", "carpathia_chipescu_rematch", 62, 64), ("ColtulVantului_Gym", "carpathia_stancu_rematch", 62, 64),
+            ("Brumari_Gym", "carpathia_ghetaru_rematch", 62, 64), ("Sindrilesti_Gym", "carpathia_lemnaru_rematch", 62, 64),
+            ("Plaureni_Gym", "carpathia_stufaru_rematch", 62, 64), ("CetateaCorbului_Gym", "carpathia_umbrescu_rematch", 62, 64),
+            ("Voioasa_PalaceNightRoom", "carpathia_nopteanu_rematch", 64, 68), ("Voioasa_PalaceCalusRoom", "carpathia_vatafu_rematch", 64, 68),
+            ("Voioasa_PalaceMeadowRoom", "carpathia_florescu_rematch", 64, 68), ("Voioasa_PalaceMudRoom", "carpathia_glodeanu_rematch", 64, 68),
+            ("Voioasa_PalaceThroneRoom", "carpathia_ruxandra_rematch", 70, 70),
+            ("PlaiulSoarelui_Observatory", "carpathia_rival_observatory_a", 68, 70), ("PlaiulSoarelui_Observatory", "carpathia_rival_observatory_b", 68, 70),
+            ("PlaiulSoarelui_Observatory", "carpathia_rival_observatory_c", 68, 70),
+        };
+        foreach (var (file, id, lowest, highest) in expected)
+        {
+            var team = TrainerDatabase.Get(id, Region.Folder);
+            Assert.True(team != null, $"{id} is no trainer of Carpathia's");
+            Assert.InRange(team!.Party.Count, 3, 6);
+            Assert.All(team.Party, p => Assert.InRange(p.Level, lowest, highest));
+            // The script that battles it asks for the Hall of Fame first
+            var scripts = ScriptLibrary.Default.All.Where(s => s.File == file).ToList();
+            Assert.Contains(scripts, s => s.Code.Any(i => i.Op == Op.Battle && i.AsTrainer == id));
+            Assert.Contains(scripts, s => s.Code.Any(i => i.Condition?.Name == "CarpathiaHallOfFame"));
+        }
+    }
+
+    [Fact]
+    public void VoioasasDesignerHandsOverTheCharmsAndReadsTheCarpathianDiploma()
+    {
+        var designer = ScriptLibrary.Default.Find("Designer", "Voioasa_PokemonCenter")!;
+        Assert.Contains(designer.Code, i => i.Op == Op.Charm);
+        Assert.Contains(designer.Code, i => i.Condition?.Query == Query.Diploma && i.Condition.Name == "Carpathia");
+    }
 }

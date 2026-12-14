@@ -1,0 +1,87 @@
+{
+  "displayName": {
+    "en": [
+      "Voioasa Pokémon Center"
+    ],
+    "text": [
+      "Centrul Pokémon din Voioasa"
+    ]
+  },
+  "people": {
+    "nurse": {
+      "name": {
+        "en": [
+          "Nurse Joy"
+        ],
+        "text": [
+          "Asistenta Joy"
+        ]
+      }
+    },
+    "12,3": {
+      "name": {
+        "en": [
+          "PC Terminal"
+        ],
+        "text": [
+          "Terminal PC"
+        ]
+      }
+    },
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzătorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Clerk: Welcome to Voioasa! Tickets for the opera are sold across the square, not here. Everybody asks."
+        ],
+        "text": [
+          "Vânzătorul: Bun venit în Voioasa! Biletele la operă se vând peste piață, nu aici. Toată lumea întreabă."
+        ]
+      }
+    },
+    "student_center": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Eleva"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Everything in the capital is a little too big. The palace, the boulevard, the arch. The old prince built it for parades and never had one."
+        ],
+        "text": [
+          "Totul în capitală e un pic prea mare. Palatul, bulevardul, arcul. Bătrânul prinț l-a construit pentru parade și n-a avut niciodată una."
+        ]
+      }
+    },
+    "designer": {
+      "name": {
+        "en": [
+          "Designer"
+        ],
+        "text": [
+          "Designerul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I draw the Pokémon of the hills for a living. Most of them won't sit still. The ones that will are usually asleep."
+        ],
+        "text": [
+          "Desenez Pokémonii dealurilor ca să-mi câștig pâinea. Cei mai mulți nu stau locului. Cei care stau, de obicei dorm."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

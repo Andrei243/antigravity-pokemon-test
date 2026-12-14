@@ -73,5 +73,16 @@ label Beaten
   endscene
   end
 label Won
+  # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): a rematch at 62 to 64, once a day
+  if flag CarpathiaHallOfFame goto Rematch
+label Calm
   say "Come back after dark sometime. The chapel's better with the candles lit, and the old ones are better company than they look."
+  end
+label Rematch
+  if flag FLAG_DAILY_CARPATHIA_UMBRESCU_REMATCH goto Calm
+  ask "The candles are lit and the old ones are listening. Will you battle me again?"
+  if no goto Calm
+  battle self as "carpathia_umbrescu_rematch"
+  say "The old ones approve. Come back tomorrow night, they'll want to see it again."
+  setflag FLAG_DAILY_CARPATHIA_UMBRESCU_REMATCH
   end

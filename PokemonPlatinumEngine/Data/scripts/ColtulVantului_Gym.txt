@@ -64,5 +64,16 @@ label Beaten
   endscene
   end
 label Won
+  # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): a rematch at 62 to 64, once a day
+  if flag CarpathiaHallOfFame goto Rematch
+label Calm
   say "Ilie says the storm on the crest is a front that won't move. I've kept sheep under that crest forty years. It's no front."
+  end
+label Rematch
+  if flag FLAG_DAILY_CARPATHIA_STANCU_REMATCH goto Calm
+  ask "The flock's grown and so have the stones. One more battle on the pass, Champion?"
+  if no goto Calm
+  battle self as "carpathia_stancu_rematch"
+  say "Steady footing, that. The pass will be here tomorrow, and so will I."
+  setflag FLAG_DAILY_CARPATHIA_STANCU_REMATCH
   end

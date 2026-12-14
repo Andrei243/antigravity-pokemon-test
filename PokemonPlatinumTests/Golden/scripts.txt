@@ -8722,9 +8722,19 @@ way -
   > A notebook full of numbers, and a cold cup of tea. The professor will want it left exactly where it is.
 === PlaiulSoarelui_Observatory.Rival
 from {rival} at 8,10 of PlaiulSoarelui_Observatory
-way -
+way 0.0
   Barry> I keep the door. Costel keeps the numbers. Between us we keep the place the way he'd want it.
   Barry> I don't sing at the door. I listen. You'd be surprised what you hear, up here, when you stop talking.
+  Barry> ...Or we could stop listening for a bit. One battle, the way we used to. Best teams?
+  Barry> Still you. Fine. Same time tomorrow, and I'll have listened harder.
+  ? ...Or we could stop listening for a bit. One battle, the way we used to. Best teams? = Yes
+  * battle carpathia_rival_observatory_c Won
+  + FLAG_DAILY_CARPATHIA_RIVAL_REMATCH
+  + beaten carpathia_rival_observatory_c
+way 0.1, from answer 2
+  * battle carpathia_rival_observatory_c Lost
+way 1, from answer 1
+  ? ...Or we could stop listening for a bit. One battle, the way we used to. Best teams? = No
 === Plaureni_Gym.GymGuide
 from Gym Guide at 5,13 of Plaureni_Gym
 way -
@@ -12059,6 +12069,10 @@ way 0
 way 1, from answer 1
   * battle carpathia_ruxandra Lost
   * scene over, unseen
+=== Voioasa_PokemonCenter.Designer
+from Designer at 3,8 of Voioasa_PokemonCenter
+way -
+  Designer> I draw the Pokémon of the hills for a living. Most of them won't sit still. The ones that will are usually asleep.
 === Wedgehurst_ResearchLab.Researcher
 from Researcher at 7,4 of Wedgehurst_ResearchLab
 way -

@@ -62,5 +62,16 @@ label Beaten
   endscene
   end
 label Won
+  # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): a rematch at 62 to 64, once a day
+  if flag CarpathiaHallOfFame goto Rematch
+label Calm
   say "I send the professor a pelican feather every spring. She says she keeps them in the tale of the birds' wedding."
+  end
+label Rematch
+  if flag FLAG_DAILY_CARPATHIA_STUFARU_REMATCH goto Calm
+  ask "The pelicans have been fishing all season. So have I. Will you fly against us once more?"
+  if no goto Calm
+  battle self as "carpathia_stufaru_rematch"
+  say "Fair winds, Champion. The birds will want another go tomorrow."
+  setflag FLAG_DAILY_CARPATHIA_STUFARU_REMATCH
   end

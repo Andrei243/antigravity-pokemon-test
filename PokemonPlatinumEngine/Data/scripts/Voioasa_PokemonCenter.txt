@@ -1,0 +1,33 @@
+# Voioasa's Pokémon Center (plan 46 · CP26). Plan 46 · CP27, its second sitting (the chapters' A-6, plan 40 · GE4 and GE5):
+# Carpathia's designer, of ours, sketching by the window. Like the other regions' designers she hands over the charms a
+# Pokédex filled has earned (charm due, charm give; Models/Charms.cs: the Carpathian Pokédex seen whole earns the next
+# regional charm in charms.json's order) and reads the diplomas the Pokédex has handed out (diploma, DIPLOMAS). With
+# nothing to say of either she says her own line (the map's).
+
+script Designer
+  face self player
+  charm due
+  if var RESULT > 0 goto Charms
+  if diploma Carpathia goto OwnDiploma
+  if var DIPLOMAS >= 3 goto ManyDiplomas
+  if var DIPLOMAS > 0 goto AnyDiploma
+  sayown
+  end
+label Charms
+  say "Is that Pokédex full? Every page, even the ones the old women only whisper about? Let me shake your hand."
+  say "Those of us who draw the Pokémon keep a few charms for whoever sees them all. This one is yours."
+label Give
+  charm give
+  charm due
+  if var RESULT > 0 goto Give
+  say "Fill in another Pokédex, in some other country, and come and find me. There may be another charm in it."
+  end
+label OwnDiploma
+  say "A Carpathian diploma! Every Pokémon from the plains to the peaks, the Fates and the dragons too." "I've been drawing them for twenty years and I still haven't seen the Fates. Tell me, do they really spin?"
+  end
+label ManyDiplomas
+  say "Several diplomas on one Pokédex? You've seen more Pokémon than I've drawn." "If you ever stop travelling, come and sketch with me. You'd be good at it."
+  end
+label AnyDiploma
+  say "I see a diploma on your Pokédex. Carpathia has a list of its own, you know." "Fill it in and come back. I'll have something for you."
+  end
