@@ -487,6 +487,32 @@ internal static partial class ModernUi
     }
 
     /// <summary>
+    /// The Z-A Royale's panel (plan 23 · Z23; style guide, "Field menus and notices"), at the top right where the Safari
+    /// Game's count stands: the rank's letter, the points over the rank's threshold (Gold once the ticket is held) and the
+    /// night's card.
+    /// </summary>
+    public static void RoyaleCount(int sw, int rank, int points, int threshold, Models.RoyaleCard card, bool ticket)
+    {
+        const float width = 460;
+        var r = new Rectangle(sw - 32 - width, 32, width, 96);
+        Panel(r, 24);
+        Label(Text.Of("field.royale.rank"), r.X + 28, r.Y + 18);
+        UiFonts.Draw(Models.Royale.Letter(rank).ToString(), r.X + 28, r.Y + 44, 36, Ink, UiWeight.Black);
+        Label(Text.Of("field.royale.points"), r.X + 112, r.Y + 18);
+        UiFonts.Draw(Text.Of("field.royale.count", ("points", points), ("threshold", threshold)), r.X + 112, r.Y + 44, 36, ticket ? Gold : Ink, UiWeight.Black);
+        Label(Text.Of("field.royale.tonight"), r.X + 290, r.Y + 18);
+        string kind = CardKey(card);
+        UiFonts.Draw(Text.Of($"field.royale.card.{kind}"), r.X + 290, r.Y + 50, 22, Ink, UiWeight.Bold);
+    }
+
+    private static string CardKey(Models.RoyaleCard card) => card switch
+    {
+        Models.RoyaleCard.OneType => "onetype",
+        Models.RoyaleCard.NoHitTaken => "nohit",
+        _ => "threeturns"
+    };
+
+    /// <summary>
     /// A raid on a Team Star base's gate (plan 34 · PD5; style guide, "Field menus and notices"), at the top right as the
     /// Safari Game's count is: the crew felled of the goal, and the clock's minutes and seconds, red in its last thirty.
     /// </summary>

@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1926 | 1863 | 63 | 1 | 0 |
-| Scripts (`script:`) | 15135 | 14538 | 597 | 18 | 36 |
-| People of the world (`world:`) | 8113 | 8074 | 39 | 4 | 0 |
-| **All** | 25506 | 24804 | 702 | 23 | 36 |
+| Scripts (`script:`) | 15146 | 14549 | 597 | 18 | 36 |
+| People of the world (`world:`) | 8121 | 8082 | 39 | 4 | 0 |
+| **All** | 25525 | 24823 | 702 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -30,7 +30,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 
 ## The cast
 
-- Named characters: 1079 voices (456 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1080 voices (457 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
 - Archetypes in use: 249, with 752 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 447.
@@ -55,7 +55,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:nurse (any)` | 297 | 2 |
 | `look:gym_guide (any)` | 294 | 1 |
 | `looker` | 248 | 1 |
-| `class:ace_trainer (any)` | 210 | 0 |
+| `class:ace_trainer (any)` | 218 | 0 |
 | `class:hiker (any)` | 202 | 0 |
 | `look:sailor (any)` | 198 | 0 |
 | `look:old_man (any)` | 180 | 4 |

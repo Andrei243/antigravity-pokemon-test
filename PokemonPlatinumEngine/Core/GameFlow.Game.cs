@@ -173,6 +173,9 @@ public sealed partial class GameFlow
     /// <summary>The crafting kit's pouch of materials (plan 39 · CR1; saved).</summary>
     public CraftingState Crafting { get; } = new();
 
+    /// <summary>The Z-A Royale's night and its beaten (plan 23 · Z23).</summary>
+    public Royale Royale { get; } = new();
+
     /// <summary>The gift box: what it has handed over and the words told (plan 40 · GE7; saved).</summary>
     public GiftBox Gifts { get; } = new();
 

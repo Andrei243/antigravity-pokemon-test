@@ -1,0 +1,55 @@
+# Centrico Plaza (plan 23 · Z23; docs/mechanics/rulings.md, "The Z-A Royale"). Our own words, on Legends: Z-A's beats as
+# they are publicly described: no script of the original is read.
+#
+# The Royale's judge explains the Royale and, for a ticket, calls the rank's promotion match against a named challenger of
+# ours (our-trainers.json, za_promotion_y and on). VAR_ROYALE_RANK is the rank (0 for Z), VAR_ROYALE_POINTS the points
+# won at it and VAR_ROYALE_TICKET 1 once they reach its threshold: the game keeps the points and gives the ticket as the
+# zones' challengers are beaten (Models/Royale.cs); a promotion takes the ticket and the points and raises the rank. The
+# matches go as far as rank W; the rest of the ladder, to rank A, is plan 23 · Z24's.
+
+script RoyaleJudge
+  speaker "Royale Judge"
+  if var VAR_ROYALE_TICKET == 1 goto Ticket
+  say "Welcome to the Z-A Royale. When night falls on Lumiose, the districts east and west of the tower become battle zones."
+  say "Beat the challengers you find there for points. Win the way tonight's card asks and the points come faster."
+  say "Reach your rank's mark and you earn a ticket. Bring it to me, and I'll set you a promotion match."
+  end
+label Ticket
+  if var VAR_ROYALE_RANK == 0 goto ToY
+  if var VAR_ROYALE_RANK == 1 goto ToX
+  if var VAR_ROYALE_RANK == 2 goto ToW
+  say "A ticket! The matches above rank W aren't set yet. Keep it safe for now."
+  end
+label ToY
+  say "A ticket for rank Y! Your promotion match is against Corentin. Show us you belong a rank higher!"
+  battle self as "za_promotion_y" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 1
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted! From tonight you battle at rank Y. Take this, with the Royale's compliments."
+  give "Rare Candy"
+  end
+label ToX
+  say "A ticket for rank X! Isaure is waiting for you. She doesn't hand out promotions lightly."
+  battle self as "za_promotion_x" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 2
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted! You're rank X now. The zones' challengers will be tougher from here."
+  give "PP Up"
+  end
+label ToW
+  say "A ticket for rank W! Gauthier has held the line at W for a long time. Let's see you get past him."
+  battle self as "za_promotion_w" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 3
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted! Rank W suits you. The rest of the ladder is still being drawn up, so enjoy the view."
+  give "Lucky Egg"
+  end
+label Lost
+  say "Not this time. Your ticket still stands; come back when your team is ready."
+  end

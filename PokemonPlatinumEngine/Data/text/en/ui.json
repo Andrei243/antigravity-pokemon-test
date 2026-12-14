@@ -2098,7 +2098,14 @@
     "streak": "STREAK",
     "hooks": "HOOKS",
     "steps": "STEPS",
-    "starRaid": { "felled": "FELLED", "count": "{felled}/{goal}", "clock": "TIME" }
+    "starRaid": { "felled": "FELLED", "count": "{felled}/{goal}", "clock": "TIME" },
+    "royale": { "rank": "RANK", "points": "POINTS", "count": "{points}/{threshold}", "tonight": "TONIGHT'S CARD",
+      "card": { "onetype": "One type", "nohit": "No hit taken", "threeturns": "In three turns" } }
+  },
+  "royale": {
+    "won": "Royale: +{points} points.",
+    "wonWithCard": "Royale: +{points} points, and +{bonus} for tonight's card!",
+    "ticket": "You've earned a promotion ticket!"
   },
   "riftToast": {
     "opened": "A rift has opened on {place}! It will close within the hour.",

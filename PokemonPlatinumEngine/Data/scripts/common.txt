@@ -1083,6 +1083,17 @@ label Stay
 
 # A trainer: the challenge and the battle. Spoken to again once beaten, they say what they have left to say.
 # A battle lost ends the script, as the player wakes up elsewhere.
+# A challenger of the Z-A Royale (plan 23 · Z23): the night's draw at a slot of a Royale zone, beaten for the night only
+# (the Royale scores the win, never the story) and never asked for a rematch
+script RoyaleChallenger
+  if defeated self goto Beaten
+  trainerline before
+  battle self
+  end
+label Beaten
+  trainerline after
+  end
+
 script Trainer
   if defeated self goto Beaten
   trainerline before

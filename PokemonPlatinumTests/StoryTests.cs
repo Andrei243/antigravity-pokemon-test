@@ -832,7 +832,9 @@ public class StoryTests
             // What the Hall of Fame's script asks ahead of the scenes that set it (plan 02 · S14)
             .Concat(AskedAheadOfTheirScenes)
             // The festivals' flags, which the clock keeps by the calendar (plan 40 · GE9)
-            .Concat(PokemonPlatinumEngine.Models.Festivals.All.Select(f => PokemonPlatinumEngine.Models.Festivals.FlagOf(f.Id))).ToHashSet();
+            .Concat(PokemonPlatinumEngine.Models.Festivals.All.Select(f => PokemonPlatinumEngine.Models.Festivals.FlagOf(f.Id)))
+            // The Z-A Royale's night, which the game keeps by the clock in the Lumiose era (plan 23 · Z23)
+            .Append(PokemonPlatinumEngine.Models.Royale.NightFlag).ToHashSet();
         Assert.DoesNotContain(Scripts.FlagsRead, f => !known.Contains(f));
         // ...each of which leaves that list with the session that writes its scene: one that is set somewhere has no
         // business on it any longer
@@ -842,7 +844,9 @@ public class StoryTests
         Assert.DoesNotContain(Scripts.VariablesRead, v => !Scripts.VariablesWritten.Contains(v) && !PokemonPlatinumEngine.Core.GameEngine.PastimeVariables.Contains(v)
             && !PokemonPlatinumEngine.Overworld.AmitySquare.KeptByTheGame.Contains(v)
             // and what kind of call a call of the Pokégear's phone is, which the game sets as it begins (plan 20 · J3)
-            && !PokemonPlatinumEngine.Models.Pokegear.KeptByTheGame.Contains(v));
+            && !PokemonPlatinumEngine.Models.Pokegear.KeptByTheGame.Contains(v)
+            // and the Z-A Royale's points and ticket, which the game keeps as challengers are beaten (plan 23 · Z23)
+            && !PokemonPlatinumEngine.Models.Royale.KeptByTheGame.Contains(v));
     }
 
     [Fact]

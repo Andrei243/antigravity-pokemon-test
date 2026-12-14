@@ -19397,6 +19397,14 @@ way 1, from answer 1
 from an obstacle, with no field move and no badge
 way -
   > A steep, rough wall of rock. A Pokémon might be able to scale it.
+=== common.RoyaleChallenger
+from a trainer with lines of their own
+way 0
+  Anyone> Before.
+  * battle anyone Won
+  + beaten anyone
+way 1, from answer 1
+  * battle anyone Lost
 === common.Rumour
 from a trainer with lines of their own
 way -
@@ -46195,6 +46203,12 @@ way 0
 way 1, from answer 1
   * wildbattle Lugia 45 nofleeing Lost
   + seen whirl_islands_b3f_lugia_cave.Lugia in the Whirl Islands
+=== za_centrico.RoyaleJudge
+from Royale Judge at 100,108 of LumioseZA
+way -
+  Royale Judge> Welcome to the Z-A Royale. When night falls on Lumiose, the districts east and west of the tower become battle zones.
+  Royale Judge> Beat the challengers you find there for points. Win the way tonight's card asks and the points come faster.
+  Royale Judge> Reach your rank's mark and you earn a ticket. Bring it to me, and I'll set you a promotion match.
 === za_wild_zone_1.Keeper
 from Zone Keeper at 145,128 of LumioseZA
 way -

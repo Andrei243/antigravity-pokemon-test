@@ -3,6 +3,7 @@ using PokemonPlatinumEngine.Audio;
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Graphics;
+using PokemonPlatinumEngine.Models;
 using PokemonPlatinumEngine.Overworld;
 using PokemonPlatinumEngine.Story;
 
@@ -44,6 +45,7 @@ public static class Checks
         // The Tales (plan 46 · CP11)
         TaleFiles.Check(content, found);
         OutbreakFiles.Check(content, found);
+        RoyaleTableCheck(found);
         flags.Stale(found);
         return found;
     }
@@ -78,6 +80,8 @@ public static class Checks
             written.UnionWith(PokemonPlatinumEngine.Story.ClockFlags.All.Select(f => f.Flag));
             // ...and the festivals' flags, which the clock keeps by the calendar (plan 40 · GE9)
             written.UnionWith(PokemonPlatinumEngine.Models.Festivals.All.Select(f => PokemonPlatinumEngine.Models.Festivals.FlagOf(f.Id)));
+            // ...and the Z-A Royale's night, which the game keeps by the clock in the Lumiose era (plan 23 · Z23)
+            written.Add(PokemonPlatinumEngine.Models.Royale.NightFlag);
             // ...and those Pennant Hall shows its keepers and guests by, as the plaza stands (plan 41 · EG3)
             written.UnionWith(PokemonPlatinumEngine.Models.Plaza.Flags);
         }
@@ -176,6 +180,45 @@ public static class Checks
     /// Someone written out in full, as a room's file and an overlay's <c>npcs</c> write them: their look, their script,
     /// their counter, their team, their flags and their lines.
     /// </summary>
+    /// <summary>A slot of the Z-A Royale's zones (plan 23 · Z23): named by royale.json, with a challenger there at every rank.</summary>
+    internal static void RoyaleSlot(List<Finding> found, string file, string name, string? key)
+    {
+        var table = RoyaleTable.Default;
+        string slot = key != null && key.StartsWith(GameEngine.RoyaleSlotPrefix, StringComparison.Ordinal) ? key[GameEngine.RoyaleSlotPrefix.Length..] : "";
+        if (!table.Slots.Contains(slot))
+        {
+            found.Add(new Finding(Kind.Data, file, name, $"is a Royale challenger's slot, but royale.json has no slot '{slot}'"));
+            return;
+        }
+        for (int rank = 0; rank < Royale.Ranks; rank++)
+            if (!table.Challengers.Any(c => c.Slot == slot && c.FromRank <= rank && rank <= c.ToRank))
+                found.Add(new Finding(Kind.Data, file, name, $"is the Royale's slot '{slot}', where royale.json stands nobody at rank {Royale.Letter(rank)}"));
+    }
+
+    /// <summary>The Z-A Royale's table (plan 23 · Z23): its challengers' ids, species, moves and items.</summary>
+    internal static void RoyaleTableCheck(List<Finding> found)
+    {
+        const string file = RoyaleTable.File;
+        var table = RoyaleTable.Default;
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var c in table.Challengers)
+        {
+            string id = c.Trainer.Id;
+            if (!Royale.IsChallenger(id)) found.Add(new Finding(Kind.Data, file, id, "is no challenger's id: royale_ and a number"));
+            if (!seen.Add(id)) found.Add(new Finding(Kind.Data, file, id, "is listed twice"));
+            if (TrainerDatabase.Get(id) != null) found.Add(new Finding(Kind.Data, file, id, "is also a trainer of trainers.json"));
+            if (!table.Slots.Contains(c.Slot)) found.Add(new Finding(Kind.Data, file, id, $"stands at the slot '{c.Slot}', which the table doesn't list"));
+            if (c.Tier is < 1 or > 3) found.Add(new Finding(Kind.Data, file, id, $"has the tier {c.Tier}, not 1 to 3"));
+            if (c.Trainer.Party.Count == 0) found.Add(new Finding(Kind.Data, file, id, "has no team"));
+            foreach (var m in c.Trainer.Party)
+            {
+                if (PokemonDatabase.Get(m.Species) == null) found.Add(new Finding(Kind.Data, file, id, $"has '{m.Species}', which is no species"));
+                foreach (string move in m.Moves ?? new()) if (MoveDatabase.Get(move) == null) found.Add(new Finding(Kind.Data, file, id, $"knows '{move}', which is no move"));
+                if (m.Item != null && ItemDatabase.Get(m.Item) == null) found.Add(new Finding(Kind.Data, file, id, $"holds '{m.Item}', which is no item"));
+            }
+        }
+    }
+
     internal static void Person(GameContent content, Flags flags, List<Finding> found, string file, string name, MapFile.NpcRecord n, string place)
     {
         Look(found, file, name, n.NpcType);
@@ -193,6 +236,14 @@ public static class Checks
         foreach (string line in n.Dialog ?? new()) Lines.Check(found, file, name, line, n.Name);
         if (n.Trainer is not { } t) return;
 
+        // A slot of the Z-A Royale's zones takes its team from the night's draw (plan 23 · Z23): royale.json must stand
+        // someone there at every rank
+        if (n.Script == "RoyaleChallenger")
+        {
+            RoyaleSlot(found, file, name, n.Id);
+            TrainerLines(found, file, name, t.DialogueBefore, t.DialogueAfter, n.Name, t.Name, t.TrainerClass, null);
+            return;
+        }
         var record = TrainerDatabase.Get(t.Id);
         if (t.Party.Count == 0 && record == null)
             found.Add(new Finding(Kind.Data, file, name, $"is the trainer '{t.Id}', whom trainers.json lacks, and types no team: there is nobody to battle"));

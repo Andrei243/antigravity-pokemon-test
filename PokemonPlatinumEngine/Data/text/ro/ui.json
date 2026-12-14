@@ -2592,7 +2592,14 @@
     "streak": "ȘIR",
     "hooks": "AGĂȚATE",
     "steps": "PAȘI",
-    "starRaid": { "felled": "ÎNVINȘI", "count": "{felled}/{goal}", "clock": "TIMP" }
+    "starRaid": { "felled": "ÎNVINȘI", "count": "{felled}/{goal}", "clock": "TIMP" },
+    "royale": { "rank": "RANG", "points": "PUNCTE", "count": "{points}/{threshold}", "tonight": "CARTEA NOPȚII",
+      "card": { "onetype": "Un singur tip", "nohit": "Nicio lovitură", "threeturns": "În trei ture" } }
+  },
+  "royale": {
+    "won": "Royale: +{points} puncte.",
+    "wonWithCard": "Royale: +{points} puncte și +{bonus} pentru cartea nopții!",
+    "ticket": "Ai câștigat un bilet de promovare!"
   },
   "riftToast": {
     "opened": "S-a deschis o ruptură pe {place}! Se închide în ora asta.",

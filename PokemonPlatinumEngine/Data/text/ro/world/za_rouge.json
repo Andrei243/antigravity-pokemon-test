@@ -17,6 +17,58 @@
           "Noaptea, gardurile din Wild Zones strălucesc și auzi Pokémonii strigând în spatele lor."
         ]
       }
+    },
+    "royale_rouge_1": {
+      "name": {
+        "en": [
+          "Royale Challenger"
+        ],
+        "text": [
+          "Concurent Royale"
+        ]
+      },
+      "before": {
+        "en": [
+          "Rouge District belongs to whoever wins tonight. Let's settle it!"
+        ],
+        "text": [
+          "Cartierul Rouge e al celui care câștigă în noaptea asta. Hai să lămurim!"
+        ]
+      },
+      "after": {
+        "en": [
+          "The night is still young. For me, anyway."
+        ],
+        "text": [
+          "Noaptea e încă tânără. Pentru mine, cel puțin."
+        ]
+      }
+    },
+    "royale_rouge_2": {
+      "name": {
+        "en": [
+          "Royale Challenger"
+        ],
+        "text": [
+          "Concurent Royale"
+        ]
+      },
+      "before": {
+        "en": [
+          "Every win is worth points, and you look like a lot of points!"
+        ],
+        "text": [
+          "Fiecare victorie valorează puncte, iar tu arăți a multe puncte!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Hmph. Spend those points well."
+        ],
+        "text": [
+          "Hm. Folosește-ți bine punctele alea."
+        ]
+      }
     }
   },
   "signs": {
