@@ -1,6 +1,7 @@
 using PokemonPlatinumEngine.Battle;
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.Data;
+using PokemonPlatinumEngine.Foreign;
 using PokemonPlatinumEngine.Models;
 using PokemonPlatinumEngine.Overworld;
 using PokemonPlatinumEngine.Story;
@@ -451,6 +452,110 @@ public class HeadlessGameTests
                 Assert.Equal(SaveLoad.Ok, outcome);
                 return save!.Party.Last().SpeciesName;
             }
+        }
+        finally
+        {
+            Dice.Seed(null);
+            Ruleset.Use(RulesPreset.Platinum);
+            SavePaths.Current = paths;
+            try { Directory.Delete(folder, recursive: true); } catch (IOException) { }
+        }
+    }
+
+    [Fact]
+    public void AMoveCutShortWhoseReceivingSaveIsDamagedIsKeptThroughASaveByHandUntilItCanBeUndone()
+    {
+        // The bug hunt's 1.9 lead, "BuildSave drops the receipts": a move between slots cut between its second and third
+        // writes leaves the six in the receiving save alone, with an open receipt in both; if the receiving save then
+        // reads as damaged in both its copies, the next start can't finish the move and leaves the source's receipt
+        // open, which is the only record of the six once the damaged slot is deleted. A save by hand of the source in
+        // the meantime must keep it, or the six are gone
+        string folder = Path.Combine(Path.GetTempPath(), "headless-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        var paths = SavePaths.Current;
+        try
+        {
+            var here = SavePaths.In(folder);
+            SavePaths.Current = here;
+            var six = AMoveCutShortIntoADamagedSave(here);
+
+            // The game starts again, can't finish the move, and the source is continued and saved by hand
+            var again = Headless();
+            Assert.Equal(SaveLoad.Damaged, SaveSlots.Read(here, 2).Outcome);
+            again.ContinueGame(1);
+            Until(again, () => again.Drive.State == GameState.Overworld, "the continued game");
+            Assert.True(again.Drive.Save());
+            Assert.NotNull(SaveSlots.Read(here, 1).Save!.Receipts);
+
+            // The damaged slot is deleted, and the next start gives the six back to the source
+            Assert.True(SaveSlots.Delete(here, 2));
+            SlotMoves.Resolve(here);
+            var source = SaveSlots.Read(here, 1).Save!;
+            Assert.Subset(SlotMoves.Held(source), six.ToHashSet());
+            Assert.Null(source.Receipts);
+        }
+        finally
+        {
+            Dice.Seed(null);
+            Ruleset.Use(RulesPreset.Platinum);
+            SavePaths.Current = paths;
+            try { Directory.Delete(folder, recursive: true); } catch (IOException) { }
+        }
+    }
+
+    // Slot 1 a game of eight Pokémon in its boxes, slot 2 a save with the National Pokédex; six of the eight moved from
+    // the first into the second's park by a move cut short after its second write (both receipts open, the six in
+    // slot 2 alone), and slot 2 then damaged in both its copies. Returns the six's ids
+    private static List<Guid> AMoveCutShortIntoADamagedSave(SavePaths here)
+    {
+        Dice.Seed(12);
+        var engine = Headless();
+        var game = engine.Drive;
+        engine.NewGameRegion = "Sinnoh";
+        engine.StartNewGame();
+        StoryMigration.PastTheOpening(game.Story, ScriptLibrary.Default);
+        game.Party.Add(new Pokemon(PokemonDatabase.Get("Turtwig")!, 20));
+        for (int i = 0; i < 8; i++) Assert.NotNull(game.Boxes.Store(new Pokemon(PokemonDatabase.GetByDex(10 + i)!, 10)));
+        game.SaveSlot = 1;
+        Assert.True(game.Save());
+        Assert.True(SaveSlots.Write(here, 2, new SaveData { PlayerName = "Dawn", NationalPokedex = true }));
+        var six = SlotMoves.Boxed(SaveSlots.Read(here, 1).Save!).Select(b => b.Place.Pokemon.Id!.Value).Take(6).ToList();
+        Assert.Equal(6, six.Count);
+        Assert.Equal(MigrationBlock.CouldNotSave, SlotMoves.Move(here, 1, 2, six, write => write == 2));
+        File.WriteAllText(here.Slot(2), "{ damaged");
+        File.WriteAllText(SaveManager.BackupOf(here.Slot(2)), "{ damaged");
+        Assert.Equal(SaveLoad.Damaged, SaveSlots.Read(here, 2).Outcome);
+        return six;
+    }
+
+    [Fact]
+    public void AMoveRefusedAtTheTitleAfterFinishingAnotherLeavesTheTitleHoldingTheSavesAsTheyNowAre()
+    {
+        // A move begins by finishing whatever an earlier one left (SlotMoves.Resolve), which can write any slot; refused
+        // after that, it must not leave CONTINUE taking up the copy the title read before
+        string folder = Path.Combine(Path.GetTempPath(), "headless-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        var paths = SavePaths.Current;
+        try
+        {
+            var here = SavePaths.In(folder);
+            SavePaths.Current = here;
+            var six = AMoveCutShortIntoADamagedSave(here);
+            Assert.True(SaveSlots.Write(here, 3, new SaveData { PlayerName = "Barry", NationalPokedex = false }));
+
+            // The title reads the saves (slot 1 without the six), the damaged slot is deleted, and a move into slot 3
+            // is refused for its want of the National Pokédex, after it has given the six back to slot 1
+            var engine = Headless();
+            Assert.True(SaveSlots.Delete(here, 2));
+            var request = new MigrateRequest(new MigrateTarget(3, SaveSlots.Read(here, 3).Save!),
+                new MigrationSource("slot 1", null, default, Slot: 1), Array.Empty<ForeignPokemon>());
+            Assert.Equal(MigrationBlock.NeedsNationalPokedex, engine.CarryOutMigration(request));
+            Assert.Subset(SlotMoves.Held(SaveSlots.Read(here, 1).Save!), six.ToHashSet());
+
+            engine.ContinueGame(1);
+            Until(engine, () => engine.Drive.State == GameState.Overworld, "the continued game");
+            var ids = engine.Drive.Boxes.All.Select(p => p.Id).ToHashSet();
+            Assert.Subset(ids, six.ToHashSet());
         }
         finally
         {

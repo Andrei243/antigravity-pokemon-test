@@ -116,6 +116,9 @@ public static class SlotMoves
         var target = SaveSlots.Read(paths, to);
         if (from == to || source.Outcome != SaveLoad.Ok || target.Outcome != SaveLoad.Ok || source.Save == null || target.Save == null)
             return MigrationBlock.CouldNotSave;
+        // A battle suspended beside either slot is taken up from the save as the battle began, which a move would leave
+        // behind: the six in both saves, or in neither (HOME refuses such a slot the same way)
+        if (BattleSuspension.Exists(paths, from) || BattleSuspension.Exists(paths, to)) return MigrationBlock.Suspended;
         var (s, t) = (source.Save, target.Save);
 
         if (!t.NationalPokedex) return MigrationBlock.NeedsNationalPokedex;

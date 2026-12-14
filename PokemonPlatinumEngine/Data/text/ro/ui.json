@@ -6039,7 +6039,8 @@
       "wait": "Acesta a dat Pokémon în ultima zi. Încearcă din nou peste {hours} h.",
       "notSix": "Trebuie aleși {n} Pokémon diferiți.",
       "refused": "Unul dintre Pokémonii aleși nu poate veni.",
-      "notSaved": "Salvarea nu a putut fi scrisă, așa că nu s-a adus nimic."
+      "notSaved": "Salvarea nu a putut fi scrisă, așa că nu s-a adus nimic.",
+      "suspended": "O luptă e suspendată într-o salvare pe care asta ar schimba-o. Termin-o întâi."
     }
   },
   "replays": {

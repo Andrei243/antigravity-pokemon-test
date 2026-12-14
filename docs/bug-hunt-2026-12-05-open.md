@@ -19,7 +19,10 @@ the later games flag as a heal is kept back (drains included), never as a Z-Move
 Floral Healing and Pollen Puff on an ally ask the healed one's own block (section 4's G-Max Finale point with it).
 An eighth pass the same day mended what the seventh had read and left: under a modern Heal Block a healing move
 called by Sleep Talk, Metronome, Assist or Copycat is drawn and stopped as it starts, as Showdown's is; and it gave
-section 4's two points their tests, so that section is empty.
+section 4's two points their tests, so that section is empty. A ninth pass on 2026-12-14 mended section 2's 1.9
+lead (the receipts a save by hand dropped) after following the title's reading order end to end, and two holes that
+reading found (a move refused after it had finished another left the title a stale copy; a move ignored a battle
+suspended beside either save).
 
 ## 1. Wants your ruling or your acceptance
 
@@ -31,7 +34,6 @@ Each of these was read and is true; what the game should do is yours to say.
 
 ## 2. Real, read, and more than the pass had time for
 
-- 1.9: BuildSave drops SaveData.Receipts. Loses six Pokemon only if a move is cut between its 2nd and 3rd write AND the receiving save is damaged in both copies. Carrying receipts through the running game risks putting the six back twice unless CONTINUE is shown never to apply a save read before Resolve or a title-side move; that needs the title's reading order followed end to end.
 - section 5 (all four: GivePokemon, fly/teleport/escape, defeat, a trade in HeadlessScriptHost). Only `defeat` was read (it is as the lead says; the headless host has only the one map a test hands it). The mend moves rules out of the game's host into something both hosts call and rewrites scripts.txt: a session of its own.
 
 

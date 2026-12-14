@@ -244,6 +244,12 @@ public partial class GameEngine
 
     // The slot the title's NEW GAME chose, until the game it is for begins
     private int? newGameSlot;
+
+    // The receipts the save being played was continued with: moves and trades between slots, or with the Home box, that
+    // the start could not finish (a save on the other side damaged). They are the save's own and go back into every save
+    // of it, since an open receipt is the only record of the Pokémon on their way; only the start (SlotMoves.Resolve,
+    // HomeMoves.Resolve) and the title's own moves close one, and none of those runs while a game is played
+    private List<MoveReceipt>? openReceipts;
     // The ways to play the title asked for, kept between the title and the introduction (plan 13 · V1)
     private RunRules? newGameRun;
 
@@ -655,6 +661,8 @@ public partial class GameEngine
         flow.Circuit = new CircuitState();
         flow.Journal = new Journal();
         flow.PokemonIdsIssued = 0;
+        // A new game has no move or trade under way (a New Game+ too: the finished save's receipts are that file's)
+        openReceipts = null;
         flow.LinkBattles = new LinkBattleRecord();
         flow.Teams = new List<SavedTeam>();
 
@@ -998,6 +1006,8 @@ public partial class GameEngine
         // save from before the opening, two that came to hold one id) takes the next
         flow.PokemonIdsIssued = save.PokemonIdsIssued;
         GiveIds();
+        // The receipts the start left open, kept to be written back (a copy: the title's save is not the game's)
+        openReceipts = save.Receipts is { Count: > 0 } receipts ? receipts.ToList() : null;
         flow.Teams = save.Teams?.Select(t => t.Copy()).ToList() ?? new List<SavedTeam>();
         // Where the game began, which decides whose levels are mapped (plan 18 · W4); an older save began where it stands
         flow.BeganIn = save.BeganInOrHere();
@@ -1153,6 +1163,7 @@ public partial class GameEngine
             SaveVersion = SaveData.CurrentSave,
             GameVersion = Diagnostics.GameVersion.Shown,
             PokemonIdsIssued = flow.PokemonIdsIssued,
+            Receipts = openReceipts?.ToList(),
             BeganIn = flow.BeganIn,
             LinkBattles = flow.LinkBattles.ToSave(),
             Party = flow.Party.Members.Select(SavedPokemonData.FromPokemon).ToList(),

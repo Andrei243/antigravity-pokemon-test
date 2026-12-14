@@ -42,7 +42,12 @@ public enum MigrationBlock
     /// <summary>One of the six chosen can't come (<see cref="MigrationRefusal"/>).</summary>
     Refused,
     /// <summary>The receiving save could not be read or written, so nothing was brought.</summary>
-    CouldNotSave
+    CouldNotSave,
+    /// <summary>
+    /// A save the six would come from or go into has a battle suspended beside it: the battle is taken up from the save
+    /// as it began, which the move would leave behind (as HOME's <c>HomeRefusal.Suspended</c>).
+    /// </summary>
+    Suspended
 }
 
 /// <summary>A Pokémon's verdict: whether it can come, and for a refusal that names something (a move), the thing.</summary>
@@ -297,6 +302,7 @@ public static class Migration
         MigrationBlock.NotSix => Text.Of("migrate.block.notSix", ("n", Size)),
         MigrationBlock.Refused => Text.Of("migrate.block.refused"),
         MigrationBlock.CouldNotSave => Text.Of("migrate.block.notSaved"),
+        MigrationBlock.Suspended => Text.Of("migrate.block.suspended"),
         _ => ""
     };
 }

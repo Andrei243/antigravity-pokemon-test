@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Moving Pokémon between your saves is safer: a move cut short by a crash, whose other save was then damaged, is no longer forgotten when you save the game you were moving from, so the six can still come back; a move refused at the title no longer leaves CONTINUE on an out-of-date copy of a save; and a save with a battle suspended in it can't give or receive Pokémon (from another save or from Pal Park's files) until the battle is finished, as with HOME.
 - Under Heal Block, a healing move called by Sleep Talk, Metronome, Assist or Copycat is now stopped as it starts, as in the later games, instead of never being picked.
 - Heal Block now keeps back every healing move of the later games, not just Platinum's fourteen: draining moves like Giga Drain, Dream Eater, Shore Up, Strength Sap, Purify and Heal Pulse can't be chosen while it lasts. A healing move used as a Z-Move or a Max Move still goes through. G-Max Finale, Floral Healing and Pollen Puff on a partner no longer heal a Pokémon under Heal Block.
 - Heal Block now also stops abilities that heal: Water Absorb, Volt Absorb, Dry Skin and Earth Eater still soak up the move but restore nothing, Rain Dish, Ice Body and Dry Skin in the rain give nothing, Poison Heal neither hurts nor heals, and Hospitality skips a blocked partner. Regenerator still heals as its Pokémon is switched out.
