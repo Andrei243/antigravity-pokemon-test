@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Two more ways a Pokémon could be lost with your team and every box full are closed: a Pokémon that joins you in a hollow and comes home with you, and the starter a Champion who crosses into a new region with six Pokémon chooses from its professor. Each goes into a box, or waits until one has room, as other gifts do.
 - Moving Pokémon between your saves is safer: a move cut short by a crash, whose other save was then damaged, is no longer forgotten when you save the game you were moving from, so the six can still come back; a move refused at the title no longer leaves CONTINUE on an out-of-date copy of a save; and a save with a battle suspended in it can't give or receive Pokémon (from another save or from Pal Park's files) until the battle is finished, as with HOME.
 - Under Heal Block, a healing move called by Sleep Talk, Metronome, Assist or Copycat is now stopped as it starts, as in the later games, instead of never being picked.
 - Heal Block now keeps back every healing move of the later games, not just Platinum's fourteen: draining moves like Giga Drain, Dream Eater, Shore Up, Strength Sap, Purify and Heal Pulse can't be chosen while it lasts. A healing move used as a Z-Move or a Max Move still goes through. G-Max Finale, Floral Healing and Pollen Puff on a partner no longer heal a Pokémon under Heal Block.

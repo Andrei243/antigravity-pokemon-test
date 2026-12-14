@@ -12856,8 +12856,10 @@ the user's answer 48a names the camp's keeper and the hollows, SD9's). The numbe
   Heart Scale, a Rare Candy), handed over by the keeper (`delve reward`).
 - **Coming home** (SD9): what the bag found is put in the player's bag on a clear or a rope, nothing on a fall. A recruit
   at a clear's end comes home whole, holding nothing, met in the hollow at its level, seen and caught, as a gift the
-  Nuzlocke's gifts clause counts (`Nuzlocke.Gift` on the camp's place), onto the team or into the PC, with its id
-  (`GiveIds`); a run with no catching or a Monotype it breaks leaves it in the hollow. **A resident's species is the
+  Nuzlocke's gifts clause counts (`Nuzlocke.Gift` on the camp's place), onto the team or into the PC (or held aside
+  with both full, "No room for a Pokémon": since the bug hunt's tenth pass, where it had been left in the hollow after
+  the Pokédex had counted it), with its id (`GiveIds`); a run with no catching or a Monotype it breaks leaves it in the
+  hollow. **A resident's species is the
   randomiser's** where the run randomises species (mapped as it is made, so the recruit is the species met).
 - **Medals** (SD9): the first clear of each hollow is a medal of its own (`MedalFacts.HollowBrinecave` and its fellows,
   judged from the record's clears), in the League tab beside Lockwork's, since the Journey tab is full.
@@ -13991,7 +13993,9 @@ answer where the original has one; the first is a design of the fix itself and t
     (`CoreSetup.RoomForCatches`, null where a catch goes elsewhere or nobody counts: Pal Park's show, the
     Bug-Catching Contest, a battle a tool or a test makes with no PC).
   - **What the game itself gives is held aside**, not refused: a script's gift, a revived Fossil, a raid's catch, a
-    trade's Pokémon, a heart unlocked, Pal Park's six. The original asks at each giver ("you have no room") and ends
+    trade's Pokémon, a heart unlocked, Pal Park's six, and since the bug hunt's tenth pass (2026-12-14) a recruit
+    brought home from a hollow and the starter chosen by a Champion who crosses into a region with six (a box first,
+    as for every gift). The original asks at each giver ("you have no room") and ends
     the talk, to be come back to; twenty of this game's sixty-five gift scripts set a flag, hide someone or take an
     item before they give, so ending the script there would have lost the gift for good or cost a rewrite of each.
     A Pokémon held aside (`GameFlow.HeldAside`, `SaveData.HeldAside`) is the player's own (it has its id, and a move

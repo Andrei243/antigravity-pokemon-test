@@ -336,4 +336,61 @@ public class CrossingTests
             try { Directory.Delete(folder, true); } catch (IOException) { }
         }
     }
+
+    /// <summary>
+    /// Bug hunt, tenth pass: a Champion who crossed in with a whole team of six still chooses a Pokémon from Oak's table
+    /// (Kanto's opening plays for them, CROSSED_IN), and the one chosen was added to the full team with the answer
+    /// unread: counted caught, the story's starter set, and the Pokémon itself gone. It goes into a box as every gift does.
+    /// </summary>
+    [Fact]
+    public void AStarterChosenWithAFullTeamGoesIntoABoxNotNowhere()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "crossing-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        var paths = SavePaths.Current;
+        try
+        {
+            SavePaths.Current = SavePaths.In(folder);
+            Dice.Seed(18);
+            var engine = new GameEngine(new GameSettings { Muted = true });
+            engine.InitializeHeadless();
+            engine.PeopleStayPut = true;
+            var game = engine.Drive;
+            engine.NewGameRegion = RegionDatabase.Sinnoh;
+            engine.StartNewGame();
+            game.Party.Clear();
+            foreach (var species in new[] { "Infernape", "Garchomp", "Staraptor", "Luxray", "Gastrodon", "Lucario" }) game.Party.Add(Mon(species, 60));
+            game.State = GameState.Overworld;
+            int owned = game.OwnedPokemon.Count();
+
+            engine.StartScript(ScriptParser.Parse("test", "script T\n  starter\n  end\n").Single());
+            for (int f = 0; f < 60 * 20 && game.State != GameState.StarterSelect; f++)
+            {
+                InputManager.Feed(ActionFrame.None);
+                engine.Update(Frame);
+            }
+            Assert.Equal(GameState.StarterSelect, game.State);
+            // As the bot answers the briefcase: look, then yes to the question
+            for (int f = 0; f < 60 * 20 && game.State == GameState.StarterSelect; f++)
+            {
+                var press = game.StarterSelect is { ConfirmingSelection: true, AnswerYes: false } ? GameAction.Right : GameAction.Confirm;
+                InputManager.Feed(f % 6 == 0 ? ActionFrame.Press(press) : ActionFrame.None);
+                engine.Update(Frame);
+            }
+            Assert.NotEqual(GameState.StarterSelect, game.State);
+
+            Assert.Equal(6, game.Party.Count);
+            Assert.Equal(owned + 1, game.OwnedPokemon.Count());
+            Assert.Contains(game.OwnedPokemon, p => p.Level == StarterSelectScreen.Level && p.Species.Name is "Turtwig" or "Chimchar" or "Piplup");
+        }
+        finally
+        {
+            InputManager.Feed(null);
+            Dice.Seed(null);
+            Ruleset.Use(RulesPreset.Platinum);
+            PlayerIdentity.SetRival(null);
+            SavePaths.Current = paths;
+            try { Directory.Delete(folder, true); } catch (IOException) { }
+        }
+    }
 }

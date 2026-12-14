@@ -22,7 +22,11 @@ called by Sleep Talk, Metronome, Assist or Copycat is drawn and stopped as it st
 section 4's two points their tests, so that section is empty. A ninth pass on 2026-12-14 mended section 2's 1.9
 lead (the receipts a save by hand dropped) after following the title's reading order end to end, and two holes that
 reading found (a move refused after it had finished another left the title a stale copy; a move ignored a battle
-suspended beside either save).
+suspended beside either save). A tenth pass the same day mended two more places of section 1.1's family, where a
+Pokémon was dropped with no room left for it (a recruit brought home from a hollow, and a starter chosen by a
+Champion who crossed in with six), and ran the fuzzers on a new seed: nothing found but the open world's walk falling
+just short of its own "went places" heuristic (17 squares of 4 m where 17.6 were asked, with the field free 98% of
+the time), which is the test's threshold, not the game.
 
 ## 1. Wants your ruling or your acceptance
 
