@@ -23,11 +23,32 @@ public enum PointerButtons : byte
 /// <summary>
 /// A frame of the mouse (plan 12 · Q6): where the pointer stands in the interface's own 1920×1080 units, what its
 /// buttons did and how far the wheel turned (up is positive). Kept in layout units, so a recording plays the same in a
-/// window of any size; the default is a mouse that did nothing.
+/// window of any size; the default is a mouse that did nothing. It also keeps the picture's canvas the pointer was read
+/// on (plan 30, click to walk on other shapes of screen; <see cref="AspectLayout"/>), nought for 16:9: what a click on the
+/// field is turned into a tile by, so a recording made in a window of another shape finds the same tile played back
+/// anywhere (format 6).
 /// </summary>
-public readonly record struct PointerFrame(float X, float Y, PointerButtons Buttons, float Wheel)
+public readonly record struct PointerFrame(float X, float Y, PointerButtons Buttons, float Wheel, ushort CanvasWidth = 0, ushort CanvasHeight = 0)
 {
     public Vector2 At => new(X, Y);
+
+    /// <summary>The canvas the pointer was read on: <see cref="AspectLayout.Standard"/> where none was kept.</summary>
+    public AspectLayout Canvas => CanvasWidth > 0 && CanvasHeight > 0 ? new AspectLayout(CanvasWidth, CanvasHeight) : AspectLayout.Standard;
+
+    /// <summary>This frame read on a canvas (nought for 16:9, so a 16:9 frame is what it always was).</summary>
+    public PointerFrame On(AspectLayout canvas) => canvas.IsStandard
+        ? this with { CanvasWidth = 0, CanvasHeight = 0 }
+        : this with { CanvasWidth = (ushort)canvas.CanvasWidth, CanvasHeight = (ushort)canvas.CanvasHeight };
+
+    /// <summary>Whether a point (in the safe area's units) stands on the canvas round it, bars excepted.</summary>
+    public bool OnTheCanvas
+    {
+        get
+        {
+            var c = Canvas;
+            return X >= -c.PadX && Y >= -c.PadY && X < c.CanvasWidth - c.PadX && Y < c.CanvasHeight - c.PadY;
+        }
+    }
     public bool Moved => (Buttons & PointerButtons.Moved) != 0;
     public bool Click => (Buttons & PointerButtons.Click) != 0;
     public bool RightClick => (Buttons & PointerButtons.RightClick) != 0;

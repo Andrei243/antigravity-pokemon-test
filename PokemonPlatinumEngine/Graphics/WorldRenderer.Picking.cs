@@ -29,18 +29,21 @@ public sealed partial class WorldRenderer
 {
     /// <summary>
     /// The camera the field is looked at through for this state of the game: the player's place, the ground under them
-    /// as it stands (not eased), the rig's look and lens, a room's frame. In the picture's own shape (16 to 9).
+    /// as it stands (not eased), the rig's look and lens, a room's frame. In the shape of the canvas the click was read on
+    /// (<paramref name="canvas"/>, 16 to 9 where none is named), never the shape the window has now: a recording made in a
+    /// window of another shape finds the same tile played back headless.
     /// </summary>
-    internal PickCamera PickCameraFor(Map map, Player player)
+    internal PickCamera PickCameraFor(Map map, Player player, AspectLayout? canvas = null)
     {
+        var layout = canvas ?? AspectLayout.Standard;
         float px = player.PixelX / Player.TileSize + 0.5f, pz = player.PixelY / Player.TileSize + 0.5f;
         float groundY = Relief.Under(map, px, pz, player.HeightOn(map));
         RoomFrame? room = null;
         if (map.IsIndoors)
             room = scenes.TryGetValue(map.Name, out var scene) ? new RoomFrame(scene.RoomCenter, scene.RoomDepth, scene.RoomWidth) : RoomFrame.Of(map);
         var look = Camera.Look(new Vector2(px, pz));
-        const float aspect = GameEngine.VirtualWidth / (float)GameEngine.VirtualHeight;
-        var camera = BuildCamera(map, room, look.X, look.Y, groundY, aspect);
+        float aspect = layout.Aspect;
+        var camera = BuildCamera(map, room, look.X, look.Y, groundY, aspect, layout);
         return new PickCamera(camera.Position, camera.Target, camera.FovY, aspect);
     }
 
@@ -49,9 +52,10 @@ public sealed partial class WorldRenderer
         scenes.TryGetValue(map.Name, out var scene) ? new RoomFrame(scene.RoomCenter, scene.RoomDepth, scene.RoomWidth) : null;
 
     /// <summary>The tile under a point of the field's picture (0 to 1 from the top left), or null where no ground is.</summary>
-    internal (int X, int Y)? TileUnder(Map map, Player player, Vector2 picture)
+    /// <param name="picture">0 to 1 of the canvas named, from its top left (the safe area's bars included).</param>
+    internal (int X, int Y)? TileUnder(Map map, Player player, Vector2 picture, AspectLayout? canvas = null)
     {
-        var camera = PickCameraFor(map, player);
+        var camera = PickCameraFor(map, player, canvas);
         float start = Relief.Under(map, player.PixelX / Player.TileSize + 0.5f, player.PixelY / Player.TileSize + 0.5f, player.HeightOn(map));
         if (FieldPick.Ground(camera, picture, start, (x, z) => Relief.At(map, x, z)) is not { } ground) return null;
         var (tx, ty) = FieldPick.TileOf(ground);
