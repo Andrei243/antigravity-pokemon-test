@@ -89,6 +89,58 @@ public class BuiltModelTests
         }
     }
 
+    [Fact]
+    public void AFemaleIsReadFromAFileOfHerOwnAndFromHerSpeciesUntilThereIsOne()
+    {
+        string folder = System.IO.Directory.CreateTempSubdirectory("pokemon-built-").FullName;
+        var saved = ModelOverrides.Folders.ToList();
+        try
+        {
+            System.IO.File.WriteAllBytes(System.IO.Path.Combine(folder, "Rhyhorn.glb"), new byte[] { 1 });
+            ModelOverrides.Folders.Clear();
+            ModelOverrides.Folders.Add(folder);
+            ModelOverrides.Refresh();
+            // With no file of her own a female shows her species' file, shiny or not
+            Assert.Equal("Rhyhorn.glb", System.IO.Path.GetFileName(PokemonModels.FileFor("Rhyhorn+f")));
+
+            System.IO.File.WriteAllBytes(System.IO.Path.Combine(folder, "Rhyhorn+f.glb"), new byte[] { 1, 2 });
+            ModelOverrides.Refresh();
+            Assert.Equal("Rhyhorn+f.glb", System.IO.Path.GetFileName(PokemonModels.FileFor("Rhyhorn+f")));
+            // The male's file is never hers, and a shiny female is built from her own (Build asks for the look unshined)
+            Assert.Equal("Rhyhorn.glb", System.IO.Path.GetFileName(PokemonModels.FileFor("Rhyhorn")));
+            Assert.Equal("Rhyhorn+f.glb", System.IO.Path.GetFileName(PokemonModels.FileFor(PokemonPlatinumEngine.Models.PokemonLook.Unshined("Rhyhorn+f+s"))));
+            // No other species' name comes to her file's key, nor hers to another's
+            Assert.Null(ModelOverrides.Find("Rhydon+f"));
+        }
+        finally
+        {
+            ModelOverrides.Folders.Clear();
+            ModelOverrides.Folders.AddRange(saved);
+            ModelOverrides.Refresh();
+            System.IO.Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void EveryFemaleTheGameSculptsMayHaveASculptOfHerOwn()
+    {
+        var names = BlenderAnim.Sculpt.Names().ToList();
+        var females = BlenderAnim.Sculpt.Females().ToList();
+        Assert.Equal(PokemonModels.Females.Count, females.Count);
+        foreach (string female in females)
+        {
+            Assert.Contains(female, names);
+            Assert.True(PokemonPlatinumEngine.Models.PokemonLook.IsFemale(female));
+            Assert.EndsWith("+f.glb", BlenderAnim.Sculpt.FileOf(female) + ".glb");
+            // Her built file answers to her look and to nothing else's
+            Assert.Equal(ModelOverrides.Key(female), ModelOverrides.Key(BlenderAnim.Sculpt.FileOf(female)));
+        }
+        // A file is found by its name's letters and digits: no female's file may answer to another name of the tool's
+        var byFileKey = names.GroupBy(n => ModelOverrides.Key(BlenderAnim.Sculpt.FileOf(n))).Where(g => g.Count() > 1 && g.Any(females.Contains))
+            .Select(g => string.Join(" = ", g)).ToList();
+        Assert.True(byFileKey.Count == 0, "names that share a built file: " + string.Join("; ", byFileKey));
+    }
+
     [Theory]
     [InlineData("eyes.Open", "Open")]
     [InlineData("eyes.Shut", "Shut")]

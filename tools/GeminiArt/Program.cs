@@ -9,6 +9,11 @@ using System.Text.RegularExpressions;
 //   dotnet run --project tools/GeminiArt -- missing [--set carpathia]     what generate would draw, and pictures no brief names
 //   dotnet run --project tools/GeminiArt -- generate [--set kanto|johto|hoenn|sinnoh|megas|carpathia] [--model <id>] [--size 1K|2K]
 //                                                   [--force] [--delay <ms>] [--limit <n>] [name ...]
+//   dotnet run --project tools/GeminiArt -- views [--set kanto|...] [--single] [--out <dir>] [--force] [--limit <n>] [name ...]
+//       a creature's own picture sent back with the request to show the same creature as a 3D game model from three
+//       sides (a front three-quarter view, a side view, a three-quarter view from behind) on one wide sheet,
+//       docs/art/reference/gemini/<set>/views/<No>-<Name>.jpg; --single asks for one square render from the front
+//       three-quarter (<set>/views/<No>-<Name>-front.jpg). A sculptor's second reference: what the back holds.
 // The key is read from the GEMINI_API_KEY environment variable and never written anywhere.
 // Pictures go to docs/art/reference/gemini/<set>/: references for the sculptors, not game art, not shipped.
 // A brief that evolves from another brief of its set (the other's "- **Evolution**: into <Name>") is sent the other's
@@ -40,6 +45,8 @@ static class Cli
         int delay = int.TryParse(Take(rest, "--delay"), out var d) ? d : 1500;
         int limit = int.TryParse(Take(rest, "--limit"), out var l) ? l : int.MaxValue;
         bool force = Flag(rest, "--force");
+        string? outDir = Take(rest, "--out");
+        bool single = Flag(rest, "--single");
 
         var chosen = all.Where(b => set == null || b.Set == set)
                         .Where(b => rest.Count == 0 || rest.Any(n => b.Name.Equals(n, StringComparison.OrdinalIgnoreCase)
@@ -82,6 +89,9 @@ static class Cli
 
             case "generate":
                 return await Generate(root, all, chosen, model, size, delay, limit, force);
+
+            case "views":
+                return await Views(root, chosen, model, size, delay, limit, force, outDir, single);
 
             default:
                 Console.Error.WriteLine($"unknown command {verb}");
@@ -171,9 +181,57 @@ static class Cli
         return failed == 0 ? 0 : 1;
     }
 
+    /// <summary>
+    /// A creature's own picture shown again as a 3D model from three sides (or, single, once from the front
+    /// three-quarter): the picture is one view, and a sculptor has to build the back too.
+    /// </summary>
+    static async Task<int> Views(string root, List<Brief> chosen, string model, string size, int delay, int limit, bool force, string? outDir, bool single)
+    {
+        string? key = Environment.GetEnvironmentVariable("GEMINI_API_KEY");
+        if (string.IsNullOrWhiteSpace(key))
+        {
+            Console.Error.WriteLine("set GEMINI_API_KEY first (the key is only read from the environment).");
+            return 2;
+        }
+        if (chosen.Count == 0) { Console.Error.WriteLine("nothing matches."); return 2; }
+
+        using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(4) };
+        http.DefaultRequestHeaders.Add("x-goog-api-key", key);
+
+        int made = 0, skipped = 0, failed = 0, undrawn = 0;
+        foreach (var b in chosen)
+        {
+            if (made >= limit) break;
+            string drawn = Path.Combine(root, "docs", "art", "reference", "gemini", b.Set, b.Slug + ".jpg");
+            if (!File.Exists(drawn)) { undrawn++; continue; }
+            string dir = outDir != null ? Path.Combine(Path.GetFullPath(outDir), b.Set) : Path.Combine(root, "docs", "art", "reference", "gemini", b.Set, "views");
+            Directory.CreateDirectory(dir);
+            string path = Path.Combine(dir, b.Slug + (single ? "-front" : "") + ".jpg");
+            if (File.Exists(path) && !force) { skipped++; continue; }
+
+            Console.Write($"{b.Set}/{b.Slug} {(single ? "front" : "views")} ... ");
+            var result = await Ask(http, model, size, b.ViewsPrompt(single), dir, new[] { await File.ReadAllBytesAsync(drawn) }, single ? "1:1" : "16:9");
+            if (result.Bytes == null)
+            {
+                Console.WriteLine("FAILED: " + result.Error);
+                failed++;
+                if (result.Fatal) return 1;
+            }
+            else
+            {
+                await File.WriteAllBytesAsync(path, result.Bytes);
+                Console.WriteLine($"{result.Bytes.Length / 1024} KB");
+                made++;
+            }
+            await Task.Delay(delay);
+        }
+        Console.WriteLine($"made {made}, kept {skipped}, failed {failed}" + (undrawn > 0 ? $", with no picture to start from {undrawn}" : ""));
+        return failed == 0 ? 0 : 1;
+    }
+
     record Reply(byte[]? Bytes, string? Error, bool Fatal);
 
-    static async Task<Reply> Ask(HttpClient http, string model, string size, string prompt, string dumpDir, IReadOnlyList<byte[]> images)
+    static async Task<Reply> Ask(HttpClient http, string model, string size, string prompt, string dumpDir, IReadOnlyList<byte[]> images, string aspect = "1:1")
     {
         var input = new List<object> { new { type = "text", text = prompt } };
         foreach (var image in images)
@@ -182,7 +240,7 @@ static class Cli
         {
             model,
             input,
-            response_format = new { type = "image", mime_type = "image/jpeg", aspect_ratio = "1:1", image_size = size },
+            response_format = new { type = "image", mime_type = "image/jpeg", aspect_ratio = aspect, image_size = size },
         });
 
         for (int attempt = 1; attempt <= 4; attempt++)
@@ -211,6 +269,10 @@ static class Cli
             }
 
             int code = (int)resp.StatusCode;
+            // The content filter's refusal is one picture's (and not the same every time: a picture refused once was
+            // drawn the time before), so the run goes on to the next; any other 400 is a request this tool built wrong
+            if (code == 400 && text.Contains("prohibited_content", StringComparison.Ordinal))
+                return new(null, $"HTTP {code}: {Trim(text)}", false);
             if (code is 400 or 401 or 403 or 404)
                 return new(null, $"HTTP {code}: {Trim(text)}", Fatal: true);
             if (attempt == 4) return new(null, $"HTTP {code}: {Trim(text)}", false);
@@ -362,6 +424,31 @@ record Brief(string Set, string Name, string Slug, string Typing, string Categor
     public string BaseMega => "Mega " + Name["Mega Dynamax ".Length..];
 
     public string Prompt(bool baseAttached = false) => Prompt(baseAttached, false);
+
+    /// <summary>
+    /// What is asked of a creature's own picture for a sculptor's second reference: the same creature as a 3D game
+    /// model, from three sides on one sheet, or (single) once from the front three-quarter.
+    /// </summary>
+    public string ViewsPrompt(bool single)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("The attached picture is the 2D concept drawing of one original fictional creature for a monster-collecting video game. Make a reference for the 3D sculptor who will model it: show this exact same creature as a finished 3D game model, rendered as a modern creature-collecting game renders its creatures: smooth, simple, rounded shapes, clean flat colours with soft shading, matte surfaces, no drawn outlines.");
+        sb.AppendLine("Keep the design exactly: the same body, proportions, face, markings and colours as the drawing, every feature in its place. Add nothing and leave nothing out. It is the same creature, only turned and rendered in 3D.");
+        if (single)
+            sb.AppendLine("Show it once, whole, in a front three-quarter view, standing in a neutral rest pose, centred on a plain light grey background with enough room round it.");
+        else
+        {
+            sb.AppendLine("Show three views of the same model side by side on one wide sheet, on a plain light grey background, the same size in each, each whole with room round it: on the left a front three-quarter view; in the middle a straight side view; on the right a three-quarter view from behind, which shows its back, the back of its head and its tail.");
+            sb.AppendLine("The back view must be the same creature seen from behind: carry its markings and colours round the body, and show what the drawing implies is there (the tail, a shell, a mane, wings, a pack).");
+        }
+        sb.AppendLine("A neutral rest pose in every view: every foot on the ground (a creature that flies or floats hangs level), the body level, limbs relaxed, the mouth closed unless the design needs it open. No ground, no cast scenery, no effects, no motion lines, no text, no labels, no arrows, no frame.");
+        sb.AppendLine();
+        sb.AppendLine($"Name (do not write it in the picture): {Name}");
+        if (Size.Length > 0) sb.AppendLine($"Real-world size: {Size}");
+        sb.AppendLine("The written brief the drawing was made from, to settle what a part is where the drawing is unclear:");
+        sb.AppendLine(Look);
+        return sb.ToString();
+    }
 
     // The pictures go in this order: the original species' (a Carpathian form), then the stage before (a later stage).
     public string Prompt(bool fromAttached, bool originalAttached)

@@ -86,6 +86,12 @@ beside the published game. It prints the eye states, surfaces and clips the game
 species' script is its name in lower case, letters and digits only, with a gender sign as f or m (`mrmime.py`,
 `farfetchd.py`, `nidoranf.py` and `nidoranm.py`, `unownexclamation.py`): `Sculpt.KeyOf`.
 
+A female look (plan 48; the species of `PokemonModels.Females`) is asked by her look's name, `sculpt Pikachu+f`:
+her script is `pikachuf.py`, her export the game's own sculpt of the female, and her file `Pikachu+f.glb`, which
+the game reads for a female before her species' file (`PokemonModels.FileFor`). Her script runs her male's through
+the kit's `variant()` and changes only what differs, so his script and his file stay as they are; `sculpt all`
+builds the females after everything else.
+
 `sculpts/hero.py` is a person, whom the game reads from no file yet: the boy hero as a wardrobe of pieces (a body in
 parts, a hair cut, two hats, two tops, two bottoms, shoes, a bag, a scarf) on the chibi kit's joints, each piece's
 colours kept as zones so that any colourway is the same mesh. Its header has the format; `sculpts/hero_outfits.py`

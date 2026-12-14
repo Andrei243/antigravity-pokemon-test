@@ -35,12 +35,22 @@ internal static class Sculpt
     /// Every name a sculpt may be written for: the species and forms the game sculpts by hand, in their lists' order,
     /// and after them every other species and form of the data. A species the game draws by rule (Carpathia's last
     /// forty and its regional forms have no sculptor, plan 46) is sculpted in Blender all the same: its export is the
-    /// generated body, which gives the skeleton and the clips.
+    /// generated body, which gives the skeleton and the clips. Last come the female looks (<see cref="Females"/>).
     /// </summary>
     public static IEnumerable<string> Names() =>
         PokemonModels.Species.Concat(PokemonModels.Forms)
             .Concat(PokemonDatabase.Everyone().SelectMany(s => (s.Forms ?? new()).Select(f => f.Name).Prepend(s.Name)))
+            .Concat(Females())
             .Distinct();
+
+    /// <summary>
+    /// The female looks a sculpt may be written for, by their looks' names (<c>Pikachu+f</c>): every species the game
+    /// sculpts a female of. Her script is her name's letters and digits like any other (<c>pikachuf.py</c>), her
+    /// export the game's own sculpt of the female, and her built file <c>Pikachu+f.glb</c>, which the game reads for
+    /// a female in place of her species' file (<c>PokemonModels.FileFor</c>).
+    /// </summary>
+    public static IEnumerable<string> Females() =>
+        PokemonModels.Females.Select(s => s + PokemonPlatinumEngine.Models.PokemonLook.FemaleSuffix);
 
     /// <summary>The species that have a sculpt, by their scripts' names.</summary>
     public static IEnumerable<string> Sculpted()

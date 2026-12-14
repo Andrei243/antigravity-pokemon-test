@@ -1363,6 +1363,30 @@ were reworked by agents and all ten accepted. What made it work, and what it cos
 - **Close rows are moved apart at the game's size, not on the turntable**: two yellowish plates were told
   apart by darkening one underside. What is only in the gems or the eye's middle is a few pixels there.
 
+## What the female looks taught (2026-12-14)
+
+- **A female is a script of her own through `variant()`, never a flag in his**: `<species>f.py` builds
+  `<Species>+f.glb` on the game's export of the female (`sculpt Pikachu+f`); his script and his file are not
+  touched. Read `hippopotasf.py` (colours), `rhyhornf.py` (a part skipped and re-added), `cacturnef.py` (his
+  decals found by their middles in `k.decals` and replaced, with an assert on the count), `xatuf.py` and
+  `girafarigf.py` (his paint covered; the cover a little larger than his mask, or its rim shows).
+- **Her picture is the design; a written note of the difference is a hint.** Eleven of 95 notes were wrong in
+  what differs (a tuft taller, not shorter; a chin plate, not the patches). Lay his and her 3D pictures side by
+  side before reading the note.
+- **Never louder than the picture**: measure the changed part against the part beside it (a seed against the
+  crown round it). What an agent builds from "bigger" or "longer" tends to come back half as much again as the
+  picture has (a seed as a tall cone, red up a whole forearm).
+- **A part that is the model's top or bottom sets its size**: a file is brought to a height of 1 by its own
+  bounds, so a shorter crest makes her body larger in the game and a fin hung below it makes it smaller. Keep
+  such a change inside his box where the picture allows (trail a fin back, not down), and where it cannot be,
+  say so.
+- **Review**: shoot her beside the installed male, his picture and hers on the same row (`quickf.sh` in the
+  session's scratch: `dex <Species> <Species>+f`, front and back). The difference is often a few pixels at the
+  game's size; that is right, as long as it is there.
+- **One agent at a time, fifteen females each**, took about half an hour a lot and some 400,000 tokens; the
+  main session's corrections by hand (two numbers in a script, two builds, one shot) cost less than waking the
+  lot's agent.
+
 ## Not tried yet
 
 Record each here as verified or as failing, with what was run: moving or scaling a part by its bone's vertex group;
