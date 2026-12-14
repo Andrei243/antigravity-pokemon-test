@@ -121,7 +121,14 @@ public enum OpenMonumentKind
     /// <summary>A run of post-and-rail fence along its box's length.</summary>
     Fence,
     /// <summary>A haystack round a pole.</summary>
-    Haystack
+    Haystack,
+    // (plan 46 · CP27: the Dacian sanctuary, Piatra Steagului; style guide, "Monuments")
+    /// <summary>A ring of short andesite posts on the ellipse inside its box, a low kerb round their foot.</summary>
+    StoneCircle,
+    /// <summary>A round disc of andesite laid flat, its face cut into rays round a middle stone: the sanctuary's sun.</summary>
+    SunDisc,
+    /// <summary>A low andesite block carved with the draco banner's wolf and serpent and a spiral: a tale read from its front.</summary>
+    CarvedBlock
 }
 
 /// <summary>

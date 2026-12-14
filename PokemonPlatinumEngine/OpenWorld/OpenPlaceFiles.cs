@@ -220,6 +220,12 @@ public sealed class OpenZoneFile
     /// never seen walking about. Left out where the grass never rustles.
     /// </summary>
     public List<OpenSlotFile>? Rustle { get; set; }
+
+    /// <summary>
+    /// The story's flag the zone waits for (plan 46 · CP27: the Dacian sanctuary's forest, the region's Champion's):
+    /// nothing of it comes out or rustles until the flag is set. Left out, always open.
+    /// </summary>
+    public string? OpenedBy { get; set; }
 }
 
 /// <summary>A row of a zone's table.</summary>
@@ -327,7 +333,7 @@ public static class OpenPlaceFiles
             map.Add(new OpenDoor(d.Name, key, ShapeOf(d.Box, d.Cylinder), d.Room, d.At[0], d.At[1], d.Facing, d.Out, d.OpenedBy));
         foreach (var z in place.Zones)
             map.Add(new OpenZone(z.Name, key, z.Polygon.Select(Ground).ToList(), OpenPos.Millimetres(z.MinY), OpenPos.Millimetres(z.MaxY),
-                z.Slots.Select(SlotOf).ToList(), z.Density, z.Cap) { Rustle = z.Rustle?.Select(SlotOf).ToList() ?? (IReadOnlyList<OpenSlot>)Array.Empty<OpenSlot>() });
+                z.Slots.Select(SlotOf).ToList(), z.Density, z.Cap) { Rustle = z.Rustle?.Select(SlotOf).ToList() ?? (IReadOnlyList<OpenSlot>)Array.Empty<OpenSlot>(), OpenedBy = z.OpenedBy });
         foreach (var w in place.Water) map.Add(OpenWaterBox.Metres(w.Name, w.Min[0], w.Min[1], w.Max[0], w.Max[1], w.Level));
         foreach (var s in place.Solids)
         {

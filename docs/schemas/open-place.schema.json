@@ -332,6 +332,12 @@
             "items": {
               "$ref": "#/properties/zones/items/properties/slots/items"
             }
+          },
+          "openedBy": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -788,7 +794,10 @@
               "Well",
               "Cart",
               "Fence",
-              "Haystack"
+              "Haystack",
+              "StoneCircle",
+              "SunDisc",
+              "CarvedBlock"
             ]
           },
           "min": {

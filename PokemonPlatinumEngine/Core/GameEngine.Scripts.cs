@@ -1281,7 +1281,8 @@ public partial class GameEngine
             // In a hurry an effect that passes is dropped; one that is held is lit, since the scene leaves it lit
             if (Skipping && !hold) return;
             game.world.Life.Effect(game.flow.Map, kind, x, y, seconds, way ?? Direction.Right, hold);
-            AudioManager.PlaySound(SceneEffects.SoundOf(kind), game.PanAt(x));
+            // In an open map a scene's effect is its whole-picture flash and ripple alone (plan 46 · CP27), heard in the middle
+            AudioManager.PlaySound(SceneEffects.SoundOf(kind), game.flow.Open != null ? 0f : game.PanAt(x));
         }
 
         public void StopEffect(int x, int y) => game.world.Life.StopEffect(x, y);
