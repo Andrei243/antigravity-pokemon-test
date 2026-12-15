@@ -18,12 +18,13 @@ partial class Harness
         DialogueManager Box() => game.Dialogue;
         engine.Settings.WildInSight = false;
         engine.Settings.TimeOfDay = TimeOfDay.Day;
+        engine.Settings.BattleStyle = BattleStyle.Set;
         engine.ApplySettings(window: false);
         engine.NewGameRegion = "Lumiose";
         engine.StartNewGame();
         game.State = GameState.Overworld;
         game.SaveSlot = 1;
-        for (int k = 0; k < 6; k++) game.Party.Add(new Pokemon(PokemonDatabase.Get(k == 0 ? "Chikorita" : "Garchomp")!, k == 0 ? 40 : 90));
+        for (int k = 0; k < 6; k++) game.Party.Add(new Pokemon(PokemonDatabase.Get(k == 0 ? "Chikorita" : "Arceus")!, k == 0 ? 40 : 100));
         story.SetVar("VAR_ZA_STORY", 1);
         story.Set("FLAG_ZA_STORY_BEGUN");
         story.SetVar(Royale.RankVar, 4);
@@ -62,7 +63,7 @@ partial class Harness
                         foreach (var slot in fight.Core.EnemySlots) if (slot.Pokemon is { } p) p.CurrentHP = Math.Min(p.CurrentHP, 1);
                         if (fight.EnemyPokemon is { } met) met.CurrentHP = Math.Min(met.CurrentHP, 1);
                         var lead = fight.PlayerPokemon;
-                        if (lead != null) lead.CurrentHP = lead.MaxHP;
+                        if (lead != null) { lead.CurrentHP = lead.MaxHP; foreach (var m in lead.Moves) m.CurrentPP = m.MaxPP; }
                         fight.SelectMainMenuOption(0);
                         int hurts = lead == null ? 0 : Math.Max(0, lead.Moves.FindIndex(m => m.Data.Category != MoveCategory.Status && m.Data.Power > 0));
                         fight.SelectMove(hurts);
@@ -149,6 +150,7 @@ partial class Harness
         PlayOn();
 
         story.Set("FLAG_ZA_ROGUE_DRAGONITE_CALMED");
+        game.Party.Members.RemoveAt(0); // the last match is fought by the five Arceus
         At(Royale.MapName, judge.GridX + 1, judge.GridY, Direction.Left);
         Frames(10);
         game.Interact();
@@ -156,20 +158,20 @@ partial class Harness
         Frames(20);
         Shot("wz48_promotion_a");
         Tell("wz48");
-        bool lit = false, zephyrine = false;
-        for (int i = 0; i < 12000; i++)
+        bool lit = false, zephyrine = false, told = false;
+        for (int i = 0; i < 30000; i++)
         {
             if (game.State == GameState.Battle)
             {
                 var fight = game.Battle;
-                if (fight.IsBattleOver) { Confirm(fight); Skip(0.5); continue; }
+                if (fight.IsBattleOver) { if (!told) { Console.WriteLine($"last match: {fight.Result}"); told = true; } Confirm(fight); Skip(0.5); continue; }
                 if (fight.HUD.MenuState == BattleMenuState.Main)
                 {
                     if (i < 6000 && !lit) { Frames(20); Shot("wz49_promotion_a_battle"); lit = true; }
                     foreach (var slot in fight.Core.EnemySlots) if (slot.Pokemon is { } p) p.CurrentHP = Math.Min(p.CurrentHP, 1);
                     if (fight.EnemyPokemon is { } met) met.CurrentHP = Math.Min(met.CurrentHP, 1);
                     var lead = fight.PlayerPokemon;
-                    if (lead != null) lead.CurrentHP = lead.MaxHP;
+                    if (lead != null) { lead.CurrentHP = lead.MaxHP; foreach (var m in lead.Moves) m.CurrentPP = m.MaxPP; }
                     fight.SelectMainMenuOption(0);
                     fight.SelectMove(lead == null ? 0 : Math.Max(0, lead.Moves.FindIndex(m => m.Data.Category != MoveCategory.Status && m.Data.Power > 0)));
                 }

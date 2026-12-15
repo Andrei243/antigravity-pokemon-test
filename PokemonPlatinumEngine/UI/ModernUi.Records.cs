@@ -449,6 +449,8 @@ internal static partial class ModernUi
     /// <summary>A region's name as the card writes it: in capitals.</summary>
     private static string RegionName(CardRegion region)
     {
+        // The Lumiose era shares Kalos's generation with no number of its own: its page names the era (plan 23 · Z24)
+        if (region.Royale != null) return Text.Of("card.royaleEra").ToUpperInvariant();
         int generation = region.Generation;
         return Text.Of($"dexText.region.{generation}").ToUpperInvariant();
     }
@@ -465,7 +467,7 @@ internal static partial class ModernUi
         {
             var c = new Vector2(x + 26 + r * step, y);
             string letter = Models.Royale.Letter(r).ToString();
-            if (r == royale.Rank) UiShapes.Circle(c, 26, Gold);
+            if (r == royale.Rank) UiShapes.Circle(new Vector2(c.X, c.Y - 22), 26, Gold);
             var colour = r == royale.Rank ? Color.White : r < royale.Rank ? Ink : Muted;
             UiFonts.DrawCentered(letter, c.X - UiFonts.Measure(letter, 30, UiWeight.Black) / 2f, c.Y - 20, 30, colour, UiWeight.Black);
         }
