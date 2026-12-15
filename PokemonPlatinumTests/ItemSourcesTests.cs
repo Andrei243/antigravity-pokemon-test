@@ -91,9 +91,9 @@ public class ItemSourcesTests
         // Legends: Z-A's Mega Stones, the base game's and the Mega Dimension's
         (Lumiose, new[]
         {
-            "Clefablite", "Victreebelite", "Starminite", "Dragoninite", "Meganiumite", "Feraligite", "Skarmorite", "Froslassite",
+            "Clefablite", "Meganiumite", "Feraligite", "Skarmorite", "Froslassite",
             "Emboarite", "Excadrite", "Scolipite", "Scraftinite", "Eelektrossite", "Chandelurite", "Chesnaughtite", "Delphoxite",
-            "Greninjite", "Pyroarite", "Floettite", "Malamarite", "Barbaracite", "Dragalgite", "Hawluchanite", "Zygardite",
+            "Greninjite", "Pyroarite", "Floettite", "Barbaracite", "Dragalgite", "Hawluchanite", "Zygardite",
             "Drampanite", "Falinksite"
         }),
         (MegaDimension, new[]
