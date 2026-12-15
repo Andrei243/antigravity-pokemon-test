@@ -15,3 +15,24 @@ script Keeper
   speaker "Zone Keeper"
   say "Wild Zone 6 opens after Zone 5. Stand back from the fence; they are bolder than they look."
   end
+
+# The Rogue Mega Malamar (plan 23 · Z24): shown by the era's chapter at Hotel Z (FLAG_ZA_ROGUE_MALAMAR_SEEN), fought in one battle, its own
+# stone in hand (no field fight: only the Absol has one), and gone once calmed (FLAG_ZA_ROGUE_MALAMAR_CALMED)
+script RogueMalamar
+  scene "Rogue Mega Malamar"
+  cry "Malamar"
+  text "The Malamar's body pulses with a harsh light, and the stone in its tentacles glows!"
+  ask "Calm the Malamar?"
+  if no goto Leave
+  endscene
+  wildbattle "Malamar" 30 rogue
+  setflag FLAG_ZA_ROGUE_MALAMAR_CALMED
+  hide self
+  text "The light went out of the Malamar. It drifted off over the fence, calm again."
+  text "Something was left glittering in the grass..."
+  give "Malamarite"
+  objective zaClimb
+  end
+label Leave
+  endscene
+  end

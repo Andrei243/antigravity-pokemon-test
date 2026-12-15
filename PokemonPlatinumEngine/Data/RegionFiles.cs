@@ -147,6 +147,9 @@ public sealed class RegionFile
     [System.Text.Json.Serialization.JsonIgnore]
     public bool Stamps => string.Equals(Challenge, "trials", StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>The region's steps are the Z-A Royale's ranks, not Badges (<see cref="Challenge"/> is <c>royale</c>, plan 23 · Z24).</summary>
+    public bool Royale => string.Equals(Challenge, "royale", StringComparison.OrdinalIgnoreCase);
+
     /// <summary>The name the introduction offers for the rival; null where the region's rival is its other hero.</summary>
     public string? Rival { get; set; }
 
@@ -191,7 +194,8 @@ public sealed class RegionFile
     /// <summary>
     /// The level cap by Badges held (plan 13 · V3; plan 18 · W4b-1), in the region's own game's levels: index 0 the cap
     /// with none, the last the cap with every Badge (the Champion's). <c>LevelCaps.TableOf</c> reads it and maps it by
-    /// <see cref="Levels"/> where the region is crossed into. None where the region has no table yet.
+    /// <see cref="Levels"/> where the region is crossed into. None where the region has no table yet. In a region whose
+    /// <see cref="Challenge"/> is <c>royale</c> (Lumiose's era, plan 23 · Z24) the index is the Royale's rank, Z to A.
     /// </summary>
     public List<int>? Caps { get; set; }
 

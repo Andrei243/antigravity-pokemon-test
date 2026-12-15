@@ -6,15 +6,24 @@
 # Zéphyrine, a partner of the three chosen and the era's young hero met; the districts, the Wild Zones and the Royale
 # are plan 23 · Z22 to Z24's.
 #
+# Plan 23 · Z24's chapters (Chapter, below), each told in the lobby the first time the player comes in at the rank it
+# waits for: 2 at rank V, a Rogue Mega Malamar loose in Wild Zone 6; 3 at rank P once it is calmed, a Rogue Mega Starmie
+# in Wild Zone 11; 4 at rank J once that is calmed, a Rogue Mega Victreebel in Wild Zone 15; 5 at rank D once that is
+# calmed, a Rogue Mega Dragonite in Wild Zone 19. The Royale's last match waits for the Dragonite, and the promotion to
+# rank A ends the era's story (za_centrico.txt's EraEnds).
+#
 # The people: zephyrine behind the desk, the partner (the hero the player isn't: Taunie beside the boy, Urbain beside
 # the girl, hidden by FLAG_ZA_HIDE_PARTNER_LOBBY until the welcome) and the bellhop, who sees a Champion of Kalos back
 # to the night train.
 
 
-# Into the lobby: the welcome, the first time
+# Into the lobby: the welcome, the first time; after it, the era's next chapter once the Royale's rank has reached it
 script OnEnter
-  if var VAR_ZA_STORY != 0 end
+  if var VAR_ZA_STORY != 0 goto Chapters
   call Welcome
+  end
+label Chapters
+  call Chapter
   end
 
 # The keeper of the hotel at her desk
@@ -77,3 +86,99 @@ script Bellhop
 label Plain
   say "Welcome to Hotel Z! Your room is up the stairs, whenever you need a rest."
   end
+
+# Plan 23 · Z24: the era's next chapter, if the Royale's rank has reached it (the header has the count)
+script Chapter
+  if var VAR_ZA_STORY == 1 goto Two
+  if var VAR_ZA_STORY == 2 goto Three
+  if var VAR_ZA_STORY == 3 goto Four
+  if var VAR_ZA_STORY == 4 goto Five
+  return
+label Two
+  if var VAR_ROYALE_RANK < 4 return
+  call ChapterTwo
+  return
+label Three
+  if var VAR_ROYALE_RANK < 10 return
+  if not flag FLAG_ZA_ROGUE_MALAMAR_CALMED return
+  call ChapterThree
+  return
+label Four
+  if var VAR_ROYALE_RANK < 16 return
+  if not flag FLAG_ZA_ROGUE_STARMIE_CALMED return
+  call ChapterFour
+  return
+label Five
+  if var VAR_ROYALE_RANK < 22 return
+  if not flag FLAG_ZA_ROGUE_VICTREEBEL_CALMED return
+  call ChapterFive
+  return
+
+# The second chapter, at rank V: a strange light under the city, and a Rogue Mega Malamar in Wild Zone 6
+script ChapterTwo
+  scene "A light under the city"
+  face partner player
+  speaker "{rival}"
+  say "There you are! Rank V already? The whole hotel heard you climbing the stairs tonight."
+  speaker "Zéphyrine"
+  say "Then you've earned a word of warning. The workmen digging under the tower struck something last week."
+  say "An old light, buried long before the redevelopment. Since then the stones the wild Pokémon carry have been waking."
+  speaker "{rival}"
+  say "A Malamar in Wild Zone 6 is glowing like a street lamp. It's frightening everyone in the Jaune District!"
+  say "Calm it before it hurts someone, {player}. Wild Zone 6 is in the Jaune District, north-east of the tower."
+  setflag FLAG_ZA_ROGUE_MALAMAR_SEEN
+  setvar VAR_ZA_STORY 2
+  objective zaMalamar
+  endscene
+  return
+
+# The third chapter, at rank P: the board wants more fences; a Rogue Mega Starmie in Wild Zone 11
+script ChapterThree
+  scene "More fences"
+  face partner player
+  speaker "{rival}"
+  say "{player}! The redevelopment board met this morning. They want to fence off half the west of the city!"
+  speaker "Zéphyrine"
+  say "Fences won't hold back what's under the tower. The light is spreading along the old water pipes."
+  say "A Starmie in Wild Zone 11 has started to shine. The west side's fountains have run dry around it."
+  speaker "{rival}"
+  say "You calmed the Malamar. You can calm this one too. Wild Zone 11 is in the Vert District, once its gate is open."
+  setflag FLAG_ZA_ROGUE_STARMIE_SEEN
+  setvar VAR_ZA_STORY 3
+  objective zaStarmie
+  endscene
+  return
+
+# The fourth chapter, at rank J: the keeper of the hotel tells what she knows; a Rogue Mega Victreebel in Wild Zone 15
+script ChapterFour
+  scene "The keeper's story"
+  face zephyrine player
+  speaker "Zéphyrine"
+  say "Sit down a moment, both of you. I've kept this hotel a long time, and I remember the light before it was buried."
+  say "It was the city's heart, once. When it was buried, nobody thought to ask what it would do in the dark."
+  speaker "{rival}"
+  say "And now it's waking up. A Victreebel in Wild Zone 15 has grown so wild that the gardeners won't go near it."
+  speaker "Zéphyrine"
+  say "Wild Zone 15 is in the Jaune District, north-west of the tower. Calm it, {player}, and keep climbing. The Royale draws the city's strongest."
+  setflag FLAG_ZA_ROGUE_VICTREEBEL_SEEN
+  setvar VAR_ZA_STORY 4
+  objective zaVictreebel
+  endscene
+  return
+
+# The fifth chapter, at rank D: the last Rogue Mega, a Dragonite in Wild Zone 19, and why the Royale was begun
+script ChapterFive
+  scene "Why the Royale began"
+  face partner player
+  speaker "{rival}"
+  say "I asked the judge why the Royale was started. He said the board wanted to find one Trainer the light would answer to."
+  speaker "Zéphyrine"
+  say "That sounds like the board. The light is strongest now. A Dragonite has been circling Wild Zone 19 since dawn."
+  say "Calm it, then win your way to rank A. When the city's strongest stands under the tower, the light may settle."
+  speaker "{rival}"
+  say "Wild Zone 19 is in the Rouge District, east of the tower. I'll be cheering from the plaza!"
+  setflag FLAG_ZA_ROGUE_DRAGONITE_SEEN
+  setvar VAR_ZA_STORY 5
+  objective zaDragonite
+  endscene
+  return

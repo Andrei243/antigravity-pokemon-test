@@ -15,3 +15,24 @@ script Keeper
   speaker "Zone Keeper"
   say "Wild Zone 15 opens after Zone 14. Come back when the speakers say so."
   end
+
+# The Rogue Mega Victreebel (plan 23 · Z24): shown by the era's chapter at Hotel Z (FLAG_ZA_ROGUE_VICTREEBEL_SEEN), fought in one battle, its own
+# stone in hand (no field fight: only the Absol has one), and gone once calmed (FLAG_ZA_ROGUE_VICTREEBEL_CALMED)
+script RogueVictreebel
+  scene "Rogue Mega Victreebel"
+  cry "Victreebel"
+  text "The Victreebel thrashes its vines, and the stone it swallowed shines through its body!"
+  ask "Calm the Victreebel?"
+  if no goto Leave
+  endscene
+  wildbattle "Victreebel" 54 rogue
+  setflag FLAG_ZA_ROGUE_VICTREEBEL_CALMED
+  hide self
+  text "The Victreebel drooped, then settled. It shuffled off between the hedges."
+  text "Something was left glittering in the grass..."
+  give "Victreebelite"
+  objective zaClimb
+  end
+label Leave
+  endscene
+  end

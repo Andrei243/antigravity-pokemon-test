@@ -14,6 +14,7 @@
     {"type": "ZonePost", "x": 71, "y": 105}
   ],
   "npcs": [
-    {"id": "keeper", "name": "Zone Keeper", "npcType": "Policeman", "x": 70, "y": 105, "facing": "Down", "script": "Keeper", "hiddenBy": "FLAG_ZA_WILD_ZONE_11_OPEN"}
+    {"id": "keeper", "name": "Zone Keeper", "npcType": "Policeman", "x": 70, "y": 105, "facing": "Down", "script": "Keeper", "hiddenBy": "FLAG_ZA_WILD_ZONE_11_OPEN"},
+    {"id": "rogue_starmie", "name": "Starmie", "npcType": "Pokemon", "species": "Starmie", "x": 71, "y": 100, "facing": "Down", "script": "RogueStarmie", "shownBy": "FLAG_ZA_ROGUE_STARMIE_SEEN", "hiddenBy": "FLAG_ZA_ROGUE_STARMIE_CALMED"}
   ]
 }

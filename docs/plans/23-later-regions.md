@@ -794,6 +794,19 @@ Off the chain, after Kalos's Hall of Fame (decision 10): Z21 to Z24 need Z1 to Z
 - Tests: every chapter headless; rank A and the end set the flag. Shots: `wz40` to `wz52`.
 - **Done when** a game of the era runs from Hotel Z to rank A and its end, and the player returns to Kalos.
 
+#### Z24 as built (2026-12-15, wave 136; without the Mega Dimension)
+
+The user approved Z24 without the Mega Dimension (decision 8 leaves it optional); rulings.md, "The Lumiose era's story and its end", has every rule.
+
+- **The climb to A**: twenty-two more teams of ours in `our-trainers.json` (`za_promotion_v` to `za_promotion_a`, the strongest from 26 to 70, four Pokémon from R, five from L, six from F; Aurélien's with a Key Stone) and the judge's labels `ToV` to `ToA` in `za_centrico.txt`, each with its prize. `Royale.PromotionsWritten` is `Ranks - 1` (25). The last match waits for the Dragonite (`label Waiting`).
+- **The chapters**: `LumioseZA_HotelZ.Chapter`, from the lobby's `OnEnter`, `VAR_ZA_STORY` 2 to 5 at ranks V, P, J and D, each opening its Rogue Mega (Malamar in Wild Zone 6, Starmie in 11, Victreebel in 15, Dragonite in 19: overlay people `shownBy` `FLAG_ZA_ROGUE_<SPECIES>_SEEN`, `hiddenBy` `_CALMED`, scripts `Rogue<Species>` in their zones' files, a `wildbattle … rogue` each and its stone given). Objectives `zaRoyale` to `zaRankA` and `zaFree` (1101 to 1107, 1198), set by the scenes' `objective`.
+- **The end**: `za_centrico.EraEnds`, called by `ToA`: the tower lit, the partner and Zéphyrine, `LumioseHallOfFame`, `objective zaFree`. The way back to Kalos is Z21's bellhop for a crossed-in game; a game begun in the era stays (LumioseTests hold it).
+- **What Z23 owed**: the Trainer Card's rank (`CardRegion.Royale`, `ModernUi.RoyaleRow`; the style guide's row first), the level cap by rank (`lumiose.json`'s `caps`, 26, read through `LevelCaps.StepOf` when `RegionFile.Royale`), a challenger's own title on the pill (`trainerline`).
+- **Left as it was**: the One type card (a lone Pokémon meets it: the stricter rule breaks Z23's test and harness night) and the pace (about thirty nights from W to A), both for the user.
+- **Tests**: `RoyaleTests` (no ticket at A, every promotion's team and match and rising strength, the promotions at Y, X, W and V with their prizes, the last match put off and then ending the era, the cap by rank and the end lifting it), and the story's, translations', objectives' and voices' tests over the new scripts.
+- **Shots**: the harness's `zastory` mode (`Modes/LumioseStory.cs`, not part of `all`): `wz40_chapter_two` to `wz52_card_rank_a`.
+- **Owed**: the Mega Dimension (optional, not asked for); side missions; the era's other Rogue Megas; voice takes for the new lines (provisional voices in the cast) and the era's songs, by the user's ear; the user's judgement of the pace and of the One type card.
+
 ## Risks
 
 - **The readers may not be possible.** No decompilation documents the 3DS or Switch containers as Platinum's does; a session that can't read a dump within its first day falls back to hand-authored layouts in the region's shape (decision 1's (b)) and says so in the plan.
@@ -848,5 +861,5 @@ Off the chain, after Kalos's Hall of Fame (decision 10): Z21 to Z24 need Z1 to Z
 - [x] Z20 Hisui's forms and the story's end (wanted since 2026-11-22, decision 9) (2026-11-29: first part built: the forms checked, the Nobles Lilligant and Arcanine, the Cobalt Coastlands and their camp, the Peat Block, "Z20 as built, first part"; the Highlands, the Icelands, the temple and the end left) (2026-11-29: second part built: the Coronet Highlands and the Alabaster Icelands with Electrode and Avalugg, the Temple of Sinnoh and the end, Enamorus, three songs, "Z20 as built, second part"; shots, Arceus and Palkia's version left)
 - [ ] Z21 A side era: Lumiose City and Hotel Z (2026-11-29, first part: the night train off Kalos and back, the city drawn from Z2's with its five districts, Hotel Z and the welcome, headless and shot; the user's look at the city owed, listed in "Z21 as built, first part")
 - [ ] Z22 The Wild Zones and the Rogue Mega Evolutions (first part 2026-12-06: `BattleKind.Rogue` and `wildbattle … rogue`, four zones of twenty, the Rogue Mega Absol; second part 2026-12-06, wave 124: the other sixteen zones, the rogue's field phase on `NobleFight`, `profile`'s `lumiose_zone`; the timing and the user's look owed)
-- [x] Z23 The Z-A Royale: zones by night, points and ranks (2026-12-14, wave 134: ranks Z to W, W to A with Z24)
-- [ ] Z24 The era's story, rank A and the Mega Dimension (optional)
+- [x] Z23 The Z-A Royale: zones by night, points and ranks (2026-12-14, wave 134: ranks Z to W; W to A built by Z24)
+- [ ] Z24 The era's story, rank A and the Mega Dimension (optional) (2026-12-15, wave 136: the climb Z to A, four chapters and their Rogue Megas, the era's end setting LumioseHallOfFame, the card's rank, the cap by rank, the challenger's pill, "Z24 as built"; the Mega Dimension, side missions, the other Rogue Megas, voices and songs left)

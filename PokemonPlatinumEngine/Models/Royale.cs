@@ -53,10 +53,10 @@ public sealed class Royale
     public const int Ranks = 26;
 
     /// <summary>
-    /// The ranks a promotion match is written for (Z to Y, Y to X, X to W): a ticket is never given at a rank whose match
-    /// isn't written, so W is as far as the climb goes until plan 23 · Z24 writes the rest.
+    /// The ranks a promotion match is written for (every one from Z to A since plan 23 · Z24: Z23 wrote Z to W): a ticket is
+    /// never given at a rank whose match isn't written, so none is given at A, the top.
     /// </summary>
-    public const int PromotionsWritten = 3;
+    public const int PromotionsWritten = Ranks - 1;
 
     /// <summary>The points the night's card adds to a win that meets it.</summary>
     public const int CardBonus = 20;

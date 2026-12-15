@@ -46237,6 +46237,31 @@ way -
 from Zone Keeper at 70,105 of LumioseZA
 way -
   Zone Keeper> Wild Zone 11 opens after Zone 10. Come back when the speakers say so.
+=== za_wild_zone_11.RogueStarmie
+from Starmie at 71,100 of LumioseZA
+way 0.0
+  > The Starmie spins faster and faster, its core blazing with a wild light!
+  Starmie> Calm the Starmie?
+  > The Starmie's core dimmed to a gentle glow. It skipped away over the fence.
+  > Something was left glittering in the grass...
+  > Lucas received the Starminite!
+  > Lucas put it away in the Items pocket.
+  ? Calm the Starmie? = Yes
+  * scene za_wild_zone_11.Rogue Mega Starmie
+  * cry Starmie
+  * endscene
+  * roguebattle Starmie 42 holding Starminite Attack,Defense,SpAttack,SpDefense,Speed+1 Won
+  * fanfare FanfareItem
+  + FLAG_ZA_ROGUE_STARMIE_CALMED
+  = VAR_OBJECTIVE 0 -> 1103
+  + seen za_wild_zone_11.Rogue Mega Starmie
+way 0.1, from answer 2
+  * roguebattle Starmie 42 holding Starminite Attack,Defense,SpAttack,SpDefense,Speed+1 Lost
+  + seen za_wild_zone_11.Rogue Mega Starmie
+way 1, from answer 1
+  ? Calm the Starmie? = No
+  * endscene
+  + seen za_wild_zone_11.Rogue Mega Starmie
 === za_wild_zone_12.Keeper
 from Zone Keeper at 143,105 of LumioseZA
 way -
@@ -46253,6 +46278,31 @@ way -
 from Zone Keeper at 82,88 of LumioseZA
 way -
   Zone Keeper> Wild Zone 15 opens after Zone 14. Come back when the speakers say so.
+=== za_wild_zone_15.RogueVictreebel
+from Victreebel at 83,93 of LumioseZA
+way 0.0
+  > The Victreebel thrashes its vines, and the stone it swallowed shines through its body!
+  Victreebel> Calm the Victreebel?
+  > The Victreebel drooped, then settled. It shuffled off between the hedges.
+  > Something was left glittering in the grass...
+  > Lucas received the Victreebelite!
+  > Lucas put it away in the Items pocket.
+  ? Calm the Victreebel? = Yes
+  * scene za_wild_zone_15.Rogue Mega Victreebel
+  * cry Victreebel
+  * endscene
+  * roguebattle Victreebel 54 holding Victreebelite Attack,Defense,SpAttack,SpDefense,Speed+1 Won
+  * fanfare FanfareItem
+  + FLAG_ZA_ROGUE_VICTREEBEL_CALMED
+  = VAR_OBJECTIVE 0 -> 1103
+  + seen za_wild_zone_15.Rogue Mega Victreebel
+way 0.1, from answer 2
+  * roguebattle Victreebel 54 holding Victreebelite Attack,Defense,SpAttack,SpDefense,Speed+1 Lost
+  + seen za_wild_zone_15.Rogue Mega Victreebel
+way 1, from answer 1
+  ? Calm the Victreebel? = No
+  * endscene
+  + seen za_wild_zone_15.Rogue Mega Victreebel
 === za_wild_zone_16.Keeper
 from Zone Keeper at 128,85 of LumioseZA
 way -
@@ -46269,6 +46319,31 @@ way -
 from Zone Keeper at 153,102 of LumioseZA
 way -
   Zone Keeper> Wild Zone 19 opens after Zone 18. Come back when the speakers say so.
+=== za_wild_zone_19.RogueDragonite
+from Dragonite at 155,99 of LumioseZA
+way 0.0
+  > The Dragonite roars, wreathed in a crimson light! The stone on its chest is blazing!
+  Dragonite> Calm the Dragonite?
+  > The Dragonite's roar softened. It shook out its wings and flew off over the rooftops.
+  > Something was left glittering in the grass...
+  > Lucas received the Dragoninite!
+  > Lucas put it away in the Items pocket.
+  ? Calm the Dragonite? = Yes
+  * scene za_wild_zone_19.Rogue Mega Dragonite
+  * cry Dragonite
+  * endscene
+  * roguebattle Dragonite 66 holding Dragoninite Attack,Defense,SpAttack,SpDefense,Speed+1 Won
+  * fanfare FanfareItem
+  + FLAG_ZA_ROGUE_DRAGONITE_CALMED
+  = VAR_OBJECTIVE 0 -> 1107
+  + seen za_wild_zone_19.Rogue Mega Dragonite
+way 0.1, from answer 2
+  * roguebattle Dragonite 66 holding Dragoninite Attack,Defense,SpAttack,SpDefense,Speed+1 Lost
+  + seen za_wild_zone_19.Rogue Mega Dragonite
+way 1, from answer 1
+  ? Calm the Dragonite? = No
+  * endscene
+  + seen za_wild_zone_19.Rogue Mega Dragonite
 === za_wild_zone_2.Keeper
 from Zone Keeper at 144,82 of LumioseZA
 way -
@@ -46293,6 +46368,31 @@ way -
 from Zone Keeper at 133,88 of LumioseZA
 way -
   Zone Keeper> Wild Zone 6 opens after Zone 5. Stand back from the fence; they are bolder than they look.
+=== za_wild_zone_6.RogueMalamar
+from Malamar at 137,92 of LumioseZA
+way 0.0
+  > The Malamar's body pulses with a harsh light, and the stone in its tentacles glows!
+  Malamar> Calm the Malamar?
+  > The light went out of the Malamar. It drifted off over the fence, calm again.
+  > Something was left glittering in the grass...
+  > Lucas received the Malamarite!
+  > Lucas put it away in the Items pocket.
+  ? Calm the Malamar? = Yes
+  * scene za_wild_zone_6.Rogue Mega Malamar
+  * cry Malamar
+  * endscene
+  * roguebattle Malamar 30 holding Malamarite Attack,Defense,SpAttack,SpDefense,Speed+1 Won
+  * fanfare FanfareItem
+  + FLAG_ZA_ROGUE_MALAMAR_CALMED
+  = VAR_OBJECTIVE 0 -> 1103
+  + seen za_wild_zone_6.Rogue Mega Malamar
+way 0.1, from answer 2
+  * roguebattle Malamar 30 holding Malamarite Attack,Defense,SpAttack,SpDefense,Speed+1 Lost
+  + seen za_wild_zone_6.Rogue Mega Malamar
+way 1, from answer 1
+  ? Calm the Malamar? = No
+  * endscene
+  + seen za_wild_zone_6.Rogue Mega Malamar
 === za_wild_zone_7.Keeper
 from Zone Keeper at 116,95 of LumioseZA
 way -

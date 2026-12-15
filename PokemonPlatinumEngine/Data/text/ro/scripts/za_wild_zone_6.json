@@ -26,5 +26,39 @@
         "Zona Sălbatică 6 se deschide după Zona 5. Dă-te înapoi de la gard; sunt mai îndrăzneți decât par."
       ]
     }
+  ],
+  "RogueMalamar": [
+    {
+      "en": [
+        "The Malamar's body pulses with a harsh light, and the stone in its tentacles glows!"
+      ],
+      "text": [
+        "Trupul lui Malamar pulsează într-o lumină aspră, iar piatra din tentaculele lui strălucește!"
+      ]
+    },
+    {
+      "en": [
+        "Calm the Malamar?"
+      ],
+      "text": [
+        "Calmezi Malamar?"
+      ]
+    },
+    {
+      "en": [
+        "The light went out of the Malamar. It drifted off over the fence, calm again."
+      ],
+      "text": [
+        "Lumina s-a stins din Malamar. A plutit peste gard, din nou liniștit."
+      ]
+    },
+    {
+      "en": [
+        "Something was left glittering in the grass..."
+      ],
+      "text": [
+        "Ceva a rămas sclipind în iarbă..."
+      ]
+    }
   ]
 }

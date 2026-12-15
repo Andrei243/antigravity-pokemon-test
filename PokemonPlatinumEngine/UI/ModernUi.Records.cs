@@ -416,6 +416,18 @@ internal static partial class ModernUi
         UiShapes.Fill(new Rectangle(card.X + 72, by, card.Width - 144, 3), 1.5f, Rule);
         // The badges of the region the player is in (plan 18 · W2), at the eight places' spacing from the left
         var here = info.Here;
+        // The Z-A Royale's rank in their place (plan 23 · Z24)
+        if (here.Royale is { } royale)
+        {
+            Label(Text.Of("card.royale", ("rank", Models.Royale.Letter(royale.Rank).ToString())), card.X + 72, by + 24);
+            if (info.RegionPages.Count > 0 || info.Run != null)
+            {
+                string era = RegionName(here);
+                UiFonts.Draw(era, card.X + card.Width - 72 - UiFonts.Measure(era, 26, UiWeight.Black), by + 24, 26, Muted, UiWeight.Black);
+            }
+            RoyaleRow(card.X + 72, card.X + card.Width - 72, by + 100, royale);
+            return;
+        }
         // An island challenge's are stamps (plan 23 · Z6)
         Label(Text.Of(here.Stamps ? "card.stamps" : "card.badges", ("count", here.Count), ("of", here.BadgeNames.Count)), card.X + 72, by + 24);
         if (info.RegionPages.Count > 0 || info.Run != null)
@@ -437,10 +449,33 @@ internal static partial class ModernUi
     /// <summary>A region's name as the card writes it: in capitals.</summary>
     private static string RegionName(CardRegion region)
     {
+        // The Lumiose era shares Kalos's generation with no number of its own: its page names the era (plan 23 · Z24)
+        if (region.Royale != null) return Text.Of("card.royaleEra").ToUpperInvariant();
         int generation = region.Generation;
         return Text.Of($"dexText.region.{generation}").ToUpperInvariant();
     }
 
+    /// <summary>
+    /// The Z-A Royale's ranks in the badges' place (plan 23 · Z24; style guide, "The Z-A Royale's rank"): the 26 letters Z
+    /// to A in a row from <paramref name="x"/> to <paramref name="right"/> centred on <paramref name="y"/>, the one held on a
+    /// Gold disc, and a line under them of the points toward the next ticket.
+    /// </summary>
+    private static void RoyaleRow(float x, float right, float y, (int Rank, int Points, int Threshold, bool Ticket) royale)
+    {
+        float step = (right - x - 52) / (Models.Royale.Ranks - 1);
+        for (int r = 0; r < Models.Royale.Ranks; r++)
+        {
+            var c = new Vector2(x + 26 + r * step, y);
+            string letter = Models.Royale.Letter(r).ToString();
+            if (r == royale.Rank) UiShapes.Circle(new Vector2(c.X, c.Y - 22), 26, Gold);
+            var colour = r == royale.Rank ? Color.White : r < royale.Rank ? Ink : Muted;
+            UiFonts.DrawCentered(letter, c.X - UiFonts.Measure(letter, 30, UiWeight.Black) / 2f, c.Y - 20, 30, colour, UiWeight.Black);
+        }
+        string line = royale.Rank >= Models.Royale.Ranks - 1 ? Text.Of("card.royaleTop")
+            : royale.Ticket ? Text.Of("card.royaleTicket")
+            : Text.Of("card.royalePoints", ("points", Text.Grouped(royale.Points)), ("of", Text.Grouped(royale.Threshold)));
+        UiFonts.Draw(line, x, y + 44, 26, Muted, UiWeight.ExtraBold);
+    }
     /// <summary>
     /// A region's page of the card (plan 18 · W2, decision 1): its name and how many of its badges are won, CHAMPION once
     /// its Hall of Fame is entered, and its medallions in a row with their names.
@@ -467,8 +502,13 @@ internal static partial class ModernUi
             UiFonts.Draw(houseTitle, right - UiFonts.Measure(houseTitle, 26, UiWeight.ExtraBold), top + 124, 26, Muted, UiWeight.ExtraBold);
         }
 
-        int n = Math.Min(region.BadgeNames.Count, 8);
-        if (n == 0) UiFonts.Draw(Text.Of("card.noBadges"), x, top + 150, 30, Muted, UiWeight.ExtraBold);
+        if (region.Royale is { } royale)
+        {
+            UiFonts.Draw(Text.Of("card.royale", ("rank", Models.Royale.Letter(royale.Rank).ToString())), x, top + 150, 30, Muted, UiWeight.Black);
+            RoyaleRow(x, right, top + 230, royale);
+        }
+        int n = region.Royale != null ? 0 : Math.Min(region.BadgeNames.Count, 8);
+        if (region.Royale == null && n == 0) UiFonts.Draw(Text.Of("card.noBadges"), x, top + 150, 30, Muted, UiWeight.ExtraBold);
         float step = (right - x - 112) / 7f;
         for (int b = 0; b < n; b++)
         {

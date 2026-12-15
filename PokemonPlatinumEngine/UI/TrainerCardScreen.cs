@@ -23,6 +23,12 @@ public sealed record CardRegion(string Id, int Generation, IReadOnlyList<string>
     /// <summary>Its badges are an island challenge's stamps (plan 23 · Z6: Alola's grand trials), and the card says so.</summary>
     public bool Stamps { get; init; }
 
+    /// <summary>
+    /// Its steps are the Z-A Royale's ranks (plan 23 · Z24: Lumiose's era): the rank held, 0 (Z) to 25 (A), the points toward
+    /// the next ticket and what they must reach, and whether a ticket is in hand; null for a region of Badges.
+    /// </summary>
+    public (int Rank, int Points, int Threshold, bool Ticket)? Royale { get; init; }
+
     /// <summary>How many of the region's badges are won.</summary>
     public int Count => TitleScreen.CountBadges(Badges);
 

@@ -34,9 +34,12 @@
     },
     {
       "en": [
-        "A ticket! The matches above rank W aren't set yet. Keep it safe for now."
+        "A ticket? You stand at rank A already; there is no rank above it. Keep it as a keepsake."
       ],
       "text": [
+        "Un bilet? Ești deja la rangul A; nu există rang mai sus. Păstrează-l ca amintire."
+      ],
+      "was": [
         "Un bilet! Meciurile de peste rangul W nu sunt încă stabilite. Păstrează-l bine deocamdată."
       ]
     },
@@ -82,9 +85,12 @@
     },
     {
       "en": [
-        "Promoted! Rank W suits you. The rest of the ladder is still being drawn up, so enjoy the view."
+        "Promoted! Rank W suits you. From here the ladder climbs all the way to A, one match at a time."
       ],
       "text": [
+        "Promovat! Rangul W ți se potrivește. De aici scara urcă până la A, câte un meci pe rând."
+      ],
+      "was": [
         "Promovat! Rangul W ți se potrivește. Restul scării încă se întocmește, așa că bucură-te de priveliște."
       ]
     },
@@ -94,6 +100,432 @@
       ],
       "text": [
         "Nu de data asta. Biletul tău rămâne valabil; întoarce-te când echipa ta e gata."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank V! Anatole fights from the shadows of the old arcades. Don't let him wear you down."
+      ],
+      "text": [
+        "Un bilet pentru rangul V! Anatole luptă din umbra vechilor arcade. Nu-l lăsa să te obosească."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank V! Take this; the matches from here on run longer."
+      ],
+      "text": [
+        "Promovat la rangul V! Ia asta; de acum meciurile durează mai mult."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank U! Bérénice trains on the rooftops at dawn. She hits hard and early."
+      ],
+      "text": [
+        "Un bilet pentru rangul U! Bérénice se antrenează pe acoperișuri în zori. Lovește tare și devreme."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank U! A little something for the moves you'll lean on."
+      ],
+      "text": [
+        "Promovat la rangul U! Un mic ceva pentru mișcările pe care te vei bizui."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank T! Clément loves a current; keep your footing and don't get tangled."
+      ],
+      "text": [
+        "Un bilet pentru rangul T! Clément iubește curentul; ține-te bine pe picioare și nu te încurca."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank T! Here, for whatever the zones throw at you next."
+      ],
+      "text": [
+        "Promovat la rangul T! Poftim, pentru orice îți vor arunca zonele de acum înainte."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank S! Delphine collects the strange ones the city hides. Expect anything."
+      ],
+      "text": [
+        "Un bilet pentru rangul S! Delphine îi adună pe cei ciudați pe care orașul îi ascunde. Așteaptă-te la orice."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank S! Keep this close; one fall shouldn't end a night."
+      ],
+      "text": [
+        "Promovat la rangul S! Ține-l aproape; o singură cădere n-ar trebui să încheie o noapte."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank R! Étienne brings four to the plaza now. The Royale is growing up, and so are you."
+      ],
+      "text": [
+        "Un bilet pentru rangul R! Étienne aduce acum patru în piață. Royale crește, și tu la fel."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank R! The Royale's compliments, sweet as ever."
+      ],
+      "text": [
+        "Promovat la rangul R! Complimentele Royale, dulci ca întotdeauna."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank Q! Fanny's team is all charm until it isn't. Stay sharp."
+      ],
+      "text": [
+        "Un bilet pentru rangul Q! Echipa lui Fanny e numai farmec, până nu mai e. Fii atent."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank Q! A treat for your favourite move."
+      ],
+      "text": [
+        "Promovat la rangul Q! O răsplată pentru mișcarea ta preferată."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank P! Gilles has fought in every corner of this city. He knows every trick."
+      ],
+      "text": [
+        "Un bilet pentru rangul P! Gilles a luptat în fiecare colț al acestui oraș. Știe toate trucurile."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank P! Something to keep a long battle going."
+      ],
+      "text": [
+        "Promovat la rangul P! Ceva care să țină o luptă lungă."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank O! Héloïse is quick and patient at once, which is rarer than it sounds."
+      ],
+      "text": [
+        "Un bilet pentru rangul O! Héloïse e iute și răbdătoare deodată, ceea ce e mai rar decât pare."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank O! Speed wins nights; take this."
+      ],
+      "text": [
+        "Promovat la rangul O! Viteza câștigă nopțile; ia asta."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank N! Jules digs old giants out of the museum's cellars and battles with them."
+      ],
+      "text": [
+        "Un bilet pentru rangul N! Jules scoate uriași străvechi din pivnițele muzeului și luptă cu ei."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank N! Power has a price, but sometimes it's worth paying."
+      ],
+      "text": [
+        "Promovat la rangul N! Puterea are un preț, dar uneori merită plătit."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank M! Léonie brings the cold with her. Wrap up warm."
+      ],
+      "text": [
+        "Un bilet pentru rangul M! Léonie aduce frigul cu ea. Îmbracă-te gros."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank M! For a Trainer who can spot a weakness."
+      ],
+      "text": [
+        "Promovat la rangul M! Pentru un Antrenor care știe să vadă o slăbiciune."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank L! Five now. Maxence's team comes out of the dusk, so don't blink."
+      ],
+      "text": [
+        "Un bilet pentru rangul L! Acum sunt cinci. Echipa lui Maxence iese din amurg, așa că nu clipi."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank L! It holds on when nothing else will."
+      ],
+      "text": [
+        "Promovat la rangul L! Rezistă când nimic altceva nu mai rezistă."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank K! Nolwenn's team is built like the city's foundations. Good luck moving it."
+      ],
+      "text": [
+        "Un bilet pentru rangul K! Echipa lui Nolwenn e clădită ca temeliile orașului. Baftă s-o clintești."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank K! A little healing with every blow you land."
+      ],
+      "text": [
+        "Promovat la rangul K! Puțină vindecare la fiecare lovitură pe care o dai."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank J! Octave's team strikes from every angle. Watch the edges."
+      ],
+      "text": [
+        "Un bilet pentru rangul J! Echipa lui Octave lovește din toate unghiurile. Fii atent la margini."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank J! Your aim was true; this will make it truer."
+      ],
+      "text": [
+        "Promovat la rangul J! Ai țintit bine; cu asta vei ținti și mai bine."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank I! Perrine tends the gardens round the tower, and her team has grown wild there."
+      ],
+      "text": [
+        "Un bilet pentru rangul I! Perrine îngrijește grădinile din jurul turnului, iar echipa ei s-a sălbăticit acolo."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank I! Sweets again; you've earned them."
+      ],
+      "text": [
+        "Promovat la rangul I! Iar dulciuri; le-ai meritat."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank H! Quentin swears the river under the city talks to him. His team listens."
+      ],
+      "text": [
+        "Un bilet pentru rangul H! Quentin jură că râul de sub oraș îi vorbește. Echipa lui ascultă."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank H! Every move, back to full."
+      ],
+      "text": [
+        "Promovat la rangul H! Fiecare mișcare, din nou plină."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank G! Rosalie is why the plaza's lights flicker. Expect sparks."
+      ],
+      "text": [
+        "Un bilet pentru rangul G! Din cauza lui Rosalie pâlpâie luminile din piață. Așteaptă-te la scântei."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank G! A clear view for strong moves."
+      ],
+      "text": [
+        "Promovat la rangul G! O privire limpede pentru mișcări puternice."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank F! Six now, Sacha's full team. They train together every morning by the fountain."
+      ],
+      "text": [
+        "Un bilet pentru rangul F! Acum șase, echipa întreagă a lui Sacha. Se antrenează împreună în fiecare dimineață lângă fântână."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank F! Strength, and plenty of it."
+      ],
+      "text": [
+        "Promovat la rangul F! Putere, și din belșug."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank E! Timothée reads a battle three turns ahead. Surprise him if you can."
+      ],
+      "text": [
+        "Un bilet pentru rangul E! Timothée citește o luptă cu trei ture înainte. Surprinde-l dacă poți."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank E! A curious gift for a curious Trainer."
+      ],
+      "text": [
+        "Promovat la rangul E! Un dar curios pentru un Antrenor curios."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank D! Ursule's team has stood up to every challenger for a season. Rock doesn't move easily."
+      ],
+      "text": [
+        "Un bilet pentru rangul D! Echipa lui Ursule a ținut piept tuturor concurenților un sezon întreg. Piatra nu se clintește ușor."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank D! Only the best Trainers get one of these."
+      ],
+      "text": [
+        "Promovat la rangul D! Doar cei mai buni Antrenori primesc așa ceva."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank C! Valentin rides with dragons. The sky over the plaza is his tonight."
+      ],
+      "text": [
+        "Un bilet pentru rangul C! Valentin zboară alături de dragoni. Cerul de deasupra pieței e al lui în seara asta."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank C! Gold, for the Trainer the whole city is talking about."
+      ],
+      "text": [
+        "Promovat la rangul C! Aur, pentru Antrenorul despre care vorbește tot orașul."
+      ]
+    },
+    {
+      "en": [
+        "A ticket for rank B! Yvette was at rank A once. She means to take it back through you."
+      ],
+      "text": [
+        "Un bilet pentru rangul B! Yvette a fost odată la rangul A. Vrea să-l recâștige trecând de tine."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank B! One match left between you and the top."
+      ],
+      "text": [
+        "Promovat la rangul B! A mai rămas un meci între tine și vârf."
+      ]
+    },
+    {
+      "en": [
+        "The ticket for rank A! The last match. Aurélien has held the top of the Royale since it began. Everyone is watching."
+      ],
+      "text": [
+        "Biletul pentru rangul A! Ultimul meci. Aurélien ține vârful Royale de când a început. Toată lumea privește."
+      ]
+    },
+    {
+      "en": [
+        "Promoted to rank A! The top of the Z-A Royale! The board asked me to give you this. There is only one."
+      ],
+      "text": [
+        "Promovat la rangul A! Vârful Royale Z-A! Consiliul m-a rugat să-ți dau asta. Există doar una."
+      ]
+    },
+    {
+      "en": [
+        "The ticket for rank A! But the board has put the last match off while a Rogue Mega still runs loose in the city."
+      ],
+      "text": [
+        "Biletul pentru rangul A! Dar consiliul a amânat ultimul meci cât timp un Mega rebel încă umblă liber prin oraș."
+      ]
+    },
+    {
+      "en": [
+        "They say the folk at Hotel Z know more. Settle that first, and Aurélien will be waiting."
+      ],
+      "text": [
+        "Se spune că oamenii de la Hotelul Z știu mai multe. Rezolvă asta întâi, și Aurélien te va aștepta."
+      ]
+    }
+  ],
+  "EraEnds": [
+    {
+      "en": [
+        "A low hum rose from under the plaza. The scaffolding round the tower rattled... and then, all at once, the tower lit up."
+      ],
+      "text": [
+        "Un zumzet adânc s-a ridicat de sub piață. Schelele din jurul turnului au zăngănit... și apoi, dintr-odată, turnul s-a aprins."
+      ]
+    },
+    {
+      "en": [
+        "{rival} came running across the plaza, with Zéphyrine close behind."
+      ],
+      "text": [
+        "{rival} a venit în fugă prin piață, cu Zéphyrine chiar în urmă."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "Look at it, {player}! The whole tower is shining! The Rogue Megas, the light under the city... it's all calm!"
+      ],
+      "text": [
+        "Uită-te, {player}! Tot turnul strălucește! Mega rebelii, lumina de sub oraș... totul e liniștit!"
+      ]
+    },
+    {
+      "en": [
+        "Zéphyrine"
+      ],
+      "text": [
+        "Zéphyrine"
+      ]
+    },
+    {
+      "en": [
+        "I haven't seen the tower shine like this since I was a girl. The light was waiting for someone it could trust."
+      ],
+      "text": [
+        "N-am mai văzut turnul strălucind așa de când eram fetiță. Lumina aștepta pe cineva în care să poată avea încredere."
+      ]
+    },
+    {
+      "en": [
+        "The city will keep changing, it always does. But tonight Lumiose is whole again. Thank you, {player}."
+      ],
+      "text": [
+        "Orașul se va schimba mai departe, ca întotdeauna. Dar în seara asta Lumiose e din nou întreg. Mulțumesc, {player}."
       ]
     }
   ]

@@ -182,5 +182,245 @@
         "Bun venit la Hotel Z! Camera ta e sus, pe scări, oricând ai nevoie de odihnă."
       ]
     }
+  ],
+  "ChapterTwo": [
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "There you are! Rank V already? The whole hotel heard you climbing the stairs tonight."
+      ],
+      "text": [
+        "Aici erai! Deja rangul V? Tot hotelul te-a auzit urcând scările în seara asta."
+      ]
+    },
+    {
+      "en": [
+        "Zéphyrine"
+      ],
+      "text": [
+        "Zéphyrine"
+      ]
+    },
+    {
+      "en": [
+        "Then you've earned a word of warning. The workmen digging under the tower struck something last week."
+      ],
+      "text": [
+        "Atunci meriți un cuvânt de avertizare. Muncitorii care sapă sub turn au dat de ceva săptămâna trecută."
+      ]
+    },
+    {
+      "en": [
+        "An old light, buried long before the redevelopment. Since then the stones the wild Pokémon carry have been waking."
+      ],
+      "text": [
+        "O lumină veche, îngropată cu mult înainte de reconstrucție. De atunci, pietrele purtate de Pokémonii sălbatici se trezesc."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "A Malamar in Wild Zone 6 is glowing like a street lamp. It's frightening everyone in the Jaune District!"
+      ],
+      "text": [
+        "Un Malamar din Zona Sălbatică 6 strălucește ca un felinar. Sperie pe toată lumea din cartierul Jaune!"
+      ]
+    },
+    {
+      "en": [
+        "Calm it before it hurts someone, {player}. Wild Zone 6 is in the Jaune District, north-east of the tower."
+      ],
+      "text": [
+        "Calmează-l până nu rănește pe cineva, {player}. Zona Sălbatică 6 e în cartierul Jaune, la nord-est de turn."
+      ]
+    }
+  ],
+  "ChapterThree": [
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "{player}! The redevelopment board met this morning. They want to fence off half the west of the city!"
+      ],
+      "text": [
+        "{player}! Consiliul reconstrucției s-a întrunit azi-dimineață. Vor să îngrădească jumătate din vestul orașului!"
+      ]
+    },
+    {
+      "en": [
+        "Zéphyrine"
+      ],
+      "text": [
+        "Zéphyrine"
+      ]
+    },
+    {
+      "en": [
+        "Fences won't hold back what's under the tower. The light is spreading along the old water pipes."
+      ],
+      "text": [
+        "Gardurile nu vor opri ce e sub turn. Lumina se întinde de-a lungul vechilor conducte de apă."
+      ]
+    },
+    {
+      "en": [
+        "A Starmie in Wild Zone 11 has started to shine. The west side's fountains have run dry around it."
+      ],
+      "text": [
+        "Un Starmie din Zona Sălbatică 11 a început să strălucească. Fântânile din vest au secat în jurul lui."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "You calmed the Malamar. You can calm this one too. Wild Zone 11 is in the Vert District, once its gate is open."
+      ],
+      "text": [
+        "L-ai calmat pe Malamar. Îl poți calma și pe acesta. Zona Sălbatică 11 e în cartierul Vert, odată ce i se deschide poarta."
+      ]
+    }
+  ],
+  "ChapterFour": [
+    {
+      "en": [
+        "Zéphyrine"
+      ],
+      "text": [
+        "Zéphyrine"
+      ]
+    },
+    {
+      "en": [
+        "Sit down a moment, both of you. I've kept this hotel a long time, and I remember the light before it was buried."
+      ],
+      "text": [
+        "Stați jos o clipă, amândoi. Țin hotelul acesta de mult timp și îmi amintesc lumina dinainte să fie îngropată."
+      ]
+    },
+    {
+      "en": [
+        "It was the city's heart, once. When it was buried, nobody thought to ask what it would do in the dark."
+      ],
+      "text": [
+        "Odinioară era inima orașului. Când a fost îngropată, nimeni nu s-a gândit să întrebe ce va face în întuneric."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "And now it's waking up. A Victreebel in Wild Zone 15 has grown so wild that the gardeners won't go near it."
+      ],
+      "text": [
+        "Iar acum se trezește. Un Victreebel din Zona Sălbatică 15 s-a sălbăticit atât de tare încât grădinarii nu se mai apropie de el."
+      ]
+    },
+    {
+      "en": [
+        "Zéphyrine"
+      ],
+      "text": [
+        "Zéphyrine"
+      ]
+    },
+    {
+      "en": [
+        "Wild Zone 15 is in the Jaune District, north-west of the tower. Calm it, {player}, and keep climbing. The Royale draws the city's strongest."
+      ],
+      "text": [
+        "Zona Sălbatică 15 e în cartierul Jaune, la nord-vest de turn. Calmează-l, {player}, și urcă mai departe. Royale îi atrage pe cei mai puternici din oraș."
+      ]
+    }
+  ],
+  "ChapterFive": [
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "I asked the judge why the Royale was started. He said the board wanted to find one Trainer the light would answer to."
+      ],
+      "text": [
+        "L-am întrebat pe arbitru de ce a început Royale. Mi-a spus că consiliul voia să găsească un Antrenor căruia lumina să-i răspundă."
+      ]
+    },
+    {
+      "en": [
+        "Zéphyrine"
+      ],
+      "text": [
+        "Zéphyrine"
+      ]
+    },
+    {
+      "en": [
+        "That sounds like the board. The light is strongest now. A Dragonite has been circling Wild Zone 19 since dawn."
+      ],
+      "text": [
+        "Asta sună a consiliu. Lumina e acum cea mai puternică. Un Dragonite dă târcoale Zonei Sălbatice 19 din zori."
+      ]
+    },
+    {
+      "en": [
+        "Calm it, then win your way to rank A. When the city's strongest stands under the tower, the light may settle."
+      ],
+      "text": [
+        "Calmează-l, apoi luptă-te până la rangul A. Când cel mai puternic din oraș va sta sub turn, lumina s-ar putea liniști."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "Wild Zone 19 is in the Rouge District, east of the tower. I'll be cheering from the plaza!"
+      ],
+      "text": [
+        "Zona Sălbatică 19 e în cartierul Rouge, la est de turn. Te voi încuraja din piață!"
+      ]
+    }
   ]
 }

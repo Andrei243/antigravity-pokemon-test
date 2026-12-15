@@ -26,5 +26,39 @@
         "Zona Sălbatică 15 se deschide după Zona 14. Revino când spun difuzoarele."
       ]
     }
+  ],
+  "RogueVictreebel": [
+    {
+      "en": [
+        "The Victreebel thrashes its vines, and the stone it swallowed shines through its body!"
+      ],
+      "text": [
+        "Victreebel își zvârcolește lianele, iar piatra pe care a înghițit-o strălucește prin trupul lui!"
+      ]
+    },
+    {
+      "en": [
+        "Calm the Victreebel?"
+      ],
+      "text": [
+        "Calmezi Victreebel?"
+      ]
+    },
+    {
+      "en": [
+        "The Victreebel drooped, then settled. It shuffled off between the hedges."
+      ],
+      "text": [
+        "Victreebel s-a lăsat, apoi s-a liniștit. A plecat târșâindu-se printre tufișuri."
+      ]
+    },
+    {
+      "en": [
+        "Something was left glittering in the grass..."
+      ],
+      "text": [
+        "Ceva a rămas sclipind în iarbă..."
+      ]
+    }
   ]
 }
