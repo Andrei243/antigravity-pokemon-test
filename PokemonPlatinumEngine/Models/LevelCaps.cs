@@ -41,8 +41,15 @@ public static class LevelCaps
         if (run is not { LevelCap: true }) return null;
         if (TableOf(regionId, crossed) is not { } table) return null;
         if (story.IsRegionComplete(regionId)) return null;
-        return table[Math.Clamp(story.BadgeCount(regionId), 0, table.Count - 1)];
+        return table[Math.Clamp(StepOf(regionId, story), 0, table.Count - 1)];
     }
+
+    /// <summary>
+    /// How far up a region's cap table the story stands: its Badges, or in a region whose challenge is the Z-A Royale
+    /// (plan 23 · Z24) the Royale's rank, Z 0 to A 25.
+    /// </summary>
+    public static int StepOf(string regionId, StoryState story) =>
+        RegionDatabase.Get(regionId)?.File?.Royale == true ? story.Var(Royale.RankVar) : story.BadgeCount(regionId);
 
     /// <summary>The share over a crossed region's next milestone the ceiling stands at (plan 18 · W4b-3): 110%.</summary>
     public const int CeilingPercent = 110;
@@ -59,7 +66,7 @@ public static class LevelCaps
     {
         if (RegionDatabase.Get(regionId) is not { Levels: { } levels } || TableOf(regionId, crossed: true) is not { } table) return null;
         if (story.IsRegionComplete(regionId)) return levels.Points[^1].To;
-        return table[Math.Clamp(story.BadgeCount(regionId), 0, table.Count - 1)];
+        return table[Math.Clamp(StepOf(regionId, story), 0, table.Count - 1)];
     }
 
     /// <summary>

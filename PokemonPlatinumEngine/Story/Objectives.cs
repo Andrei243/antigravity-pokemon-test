@@ -543,6 +543,16 @@ public static class Objectives
     // Its ids are the 1100s; the Wild Zones, the Royale and the story (Z22 to Z24) add theirs before zaExplore
     private static Objective[] Lumiose => Region(RegionDatabase.Lumiose,
         (1100, "zaWelcome", AtLeast("VAR_ZA_STORY", 1), true),
+        // Plan 23 · Z24: the Royale and the era's chapters, each set by its script (`objective`), never derived: the welcome
+        // stores zaExplore (1199), which a later script's `objective` replaces, since the stored number is the one shown
+        (1101, "zaRoyale", null, false),
+        (1102, "zaMalamar", null, false),
+        (1103, "zaClimb", null, false),
+        (1104, "zaStarmie", null, false),
+        (1105, "zaVictreebel", null, false),
+        (1106, "zaDragonite", null, false),
+        (1107, "zaRankA", null, false),
+        (1198, "zaFree", null, false),
         (1199, "zaExplore", null, false));
 
     private static readonly Dictionary<string, Objective> ByName = All.ToDictionary(o => o.Name, StringComparer.Ordinal);

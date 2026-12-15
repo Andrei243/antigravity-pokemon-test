@@ -15,3 +15,24 @@ script Keeper
   speaker "Zone Keeper"
   say "Wild Zone 11 opens after Zone 10. Come back when the speakers say so."
   end
+
+# The Rogue Mega Starmie (plan 23 · Z24): shown by the era's chapter at Hotel Z (FLAG_ZA_ROGUE_STARMIE_SEEN), fought in one battle, its own
+# stone in hand (no field fight: only the Absol has one), and gone once calmed (FLAG_ZA_ROGUE_STARMIE_CALMED)
+script RogueStarmie
+  scene "Rogue Mega Starmie"
+  cry "Starmie"
+  text "The Starmie spins faster and faster, its core blazing with a wild light!"
+  ask "Calm the Starmie?"
+  if no goto Leave
+  endscene
+  wildbattle "Starmie" 42 rogue
+  setflag FLAG_ZA_ROGUE_STARMIE_CALMED
+  hide self
+  text "The Starmie's core dimmed to a gentle glow. It skipped away over the fence."
+  text "Something was left glittering in the grass..."
+  give "Starminite"
+  objective zaClimb
+  end
+label Leave
+  endscene
+  end

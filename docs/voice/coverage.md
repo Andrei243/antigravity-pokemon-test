@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1926 | 1863 | 63 | 1 | 0 |
-| Scripts (`script:`) | 15157 | 14559 | 598 | 18 | 36 |
+| Scripts (`script:`) | 15227 | 14629 | 598 | 18 | 36 |
 | People of the world (`world:`) | 8121 | 8082 | 39 | 4 | 0 |
-| **All** | 25536 | 24833 | 703 | 23 | 36 |
+| **All** | 25606 | 24903 | 703 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -26,14 +26,14 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a sign | 1818 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 337 |
-| the game's own voice (text) | 2726 |
+| the game's own voice (text) | 2740 |
 
 ## The cast
 
 - Named characters: 1080 voices (457 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
 - Archetypes in use: 249, with 752 voices to cast (V5).
-- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 447.
+- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 451.
 
 ## Lines by voice
 
@@ -42,13 +42,13 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | Voice | Lines | Shown only |
 |---|---|---|
 | `look:gentleman (any)` | 1240 | 54 |
-| `rival` | 663 | 21 |
+| `rival` | 672 | 21 |
 | `look:clerk (any)` | 650 | 17 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 599 | 10 |
 | `look:lass (any)` | 574 | 22 |
 | `look:youngster (any)` | 530 | 32 |
-| `@self` | 447 | 70 |
+| `@self` | 451 | 70 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
 | `look:scientist (any)` | 330 | 13 |
@@ -122,6 +122,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `cheren` | 59 | 1 |
 | `prof_elm` | 59 | 1 |
 | `officer` | 57 | 5 |
+| `royale_judge` | 57 | 0 |
 | `crasher_wake` | 55 | 0 |
 | `elder` | 55 | 0 |
 | `maxie` | 55 | 1 |
@@ -196,6 +197,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `psychic` | 34 | 1 |
 | `saturn` | 34 | 0 |
 | `socialite` | 34 | 0 |
+| `zephyrine` | 34 | 0 |
 | `backer` | 33 | 0 |
 | `norman` | 33 | 0 |
 | `ruxandra` | 33 | 0 |
@@ -287,7 +289,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `skyla` | 23 | 1 |
 | `traveller` | 23 | 0 |
 | `valet` | 23 | 5 |
-| `zephyrine` | 23 | 0 |
 | `class:parasol_lady (any)` | 22 | 0 |
 | `class:poke_maniac (any)` | 22 | 0 |
 | `class:pokemaniac (any)` | 22 | 0 |

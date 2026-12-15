@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using PokemonPlatinumEngine.Battle;
@@ -55,10 +56,10 @@ public class RoyaleTests
     }
 
     [Fact]
-    public void NoTicketIsGivenAtARankWhosePromotionIsntWritten()
+    public void NoTicketIsGivenAtRankA()
     {
         var story = new StoryState();
-        story.SetVar(Royale.RankVar, Royale.PromotionsWritten);
+        story.SetVar(Royale.RankVar, Royale.Ranks - 1);
         story.SetVar(Royale.PointsVar, 10_000);
         var royale = new Royale();
         royale.Begin(Night);
@@ -304,14 +305,20 @@ public class RoyaleGameTests
         finally { End(); }
     }
     /// <summary>Plays whatever the field has started (a script, a battle) to its end, choosing a hurting move at each menu.</summary>
-    private static BattleEngine? PlayOut(GameEngine engine, GameEngine.Driver game)
+    private static BattleEngine? PlayOut(GameEngine engine, GameEngine.Driver game, bool weaken = false)
     {
         BattleEngine? battle = null;
         for (int f = 0; f < 60 * 240 && (game.State != GameState.Overworld || engine.ScriptRunning); f++)
         {
             battle ??= game.Battle;
             if (game.State == GameState.Battle && battle is { IsBattleOver: false } && battle.HUD.MenuState == BattleMenuState.Main)
+            {
+                // A long match is won by leaving each foe a single HP (as the harness does), so no faint of the player's asks who comes next
+                if (weaken) foreach (var slot in battle.Core.EnemySlots) if (slot.Pokemon is { } p) p.CurrentHP = Math.Min(p.CurrentHP, 1);
+                if (weaken && battle.EnemyPokemon is { } met) met.CurrentHP = Math.Min(met.CurrentHP, 1);
+                if (weaken && battle.PlayerPokemon is { } lead) { lead.CurrentHP = lead.MaxHP; foreach (var m in lead.Moves) m.CurrentPP = m.MaxPP; }
                 battle.SelectMove(battle.PlayerPokemon.Moves.FindIndex(m => m.Data.Category != MoveCategory.Status && m.Data.Power > 0));
+            }
             Run(engine, f % 8 == 0 ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None);
         }
         return battle;
@@ -366,12 +373,13 @@ public class RoyaleGameTests
         finally { End(); }
     }
 
-    /// <summary>Each promotion the judge sets (Z to Y, Y to X, X to W) and its prize; at W a ticket only gets a word.</summary>
+    /// <summary>Each promotion the judge sets and its prize (the first three and the first of plan 23 · Z24's); at A a ticket only gets a word.</summary>
     [Theory]
     [InlineData(0, "Rare Candy")]
     [InlineData(1, "PP Up")]
     [InlineData(2, "Lucky Egg")]
-    [InlineData(3, null)]
+    [InlineData(3, "Hyper Potion")]
+    [InlineData(25, null)]
     public void ATicketTakenToTheJudgeIsAPromotion(int rank, string? prize)
     {
         try
@@ -407,5 +415,92 @@ public class RoyaleGameTests
             Assert.Equal(drawn, Slots(city).Select(n => n.TrainerData!.Id).ToList());
         }
         finally { End(); }
+    }
+
+    /// <summary>
+    /// Every rank below A has its promotion written (plan 23 · Z24): a team of ours named za_promotion_<the next rank's
+    /// letter>, and the judge's script battling it, so no ticket is ever given for a match nobody wrote.
+    /// </summary>
+    [Fact]
+    public void EveryPromotionHasItsTeamAndItsMatch()
+    {
+        Assert.Equal(Royale.Ranks - 1, Royale.PromotionsWritten);
+        string script = File.ReadAllText(Path.Combine(Repository.Root, "PokemonPlatinumEngine", "Data", "scripts", "za_centrico.txt"));
+        const string letters = "ZYXWVUTSRQPONMLKJIHGFEDCBA";
+        int lastTop = 0;
+        for (int rank = 0; rank < Royale.PromotionsWritten; rank++)
+        {
+            string id = "za_promotion_" + char.ToLowerInvariant(letters[rank + 1]);
+            var team = TrainerDatabase.Get(id);
+            Assert.True(team != null, id + " has no team");
+            Assert.Contains("as \"" + id + "\"", script);
+            int top = team!.Party.Max(p => p.Level);
+            Assert.True(top > lastTop, id + " is no stronger than the match before it");
+            lastTop = top;
+        }
+    }
+
+    /// <summary>
+    /// The last match waits for the era's last Rogue Mega (plan 23 · Z24): with the Dragonite still loose the judge only
+    /// says so; once it is calmed the match is fought and the promotion to A ends the era's story (LumioseHallOfFame).
+    /// </summary>
+    [Fact]
+    public void ThePromotionToAEndsTheEra()
+    {
+        try
+        {
+            var (engine, game) = Begin();
+            // A match of six: no switch offered at the foe's faints, which PlayOut would answer by switching to the one already out
+            engine.Settings.BattleStyle = BattleStyle.Set;
+            GameClock.FixedDate = Day;
+            GameClock.Fixed = TimeOfDay.Night;
+            var city = MapDatabase.Get(Royale.MapName);
+            var judge = city.Everyone.Single(n => n.Key == "judge");
+            game.Place(city, judge.GridX + 1, judge.GridY, Direction.Left);
+            game.Story.SetVar(Royale.RankVar, 24);
+            game.Story.SetVar(Royale.TicketVar, 1);
+            Run(engine, ActionFrame.None);
+            game.Interact();
+            Assert.Null(PlayOut(engine, game));
+            Assert.Equal(24, game.Story.Var(Royale.RankVar));
+            Assert.False(game.Story.Has("LumioseHallOfFame"));
+
+            game.Story.Set("FLAG_ZA_ROGUE_DRAGONITE_CALMED");
+            game.Party.Clear();
+            for (int k = 0; k < 6; k++) game.Party.Add(new Pokemon(PokemonDatabase.Get("Garchomp")!, 100));
+            game.Place(city, judge.GridX + 1, judge.GridY, Direction.Left);
+            Run(engine, ActionFrame.None);
+            game.Interact();
+            var battle = PlayOut(engine, game, weaken: true);
+            Assert.Equal(BattleResult.PlayerVictory, battle!.Result);
+            Assert.Equal(25, game.Story.Var(Royale.RankVar));
+            Assert.True(game.Story.Has("LumioseHallOfFame"));
+        }
+        finally { End(); }
+    }
+
+    /// <summary>
+    /// The era's level cap goes by the Royale's rank (plan 23 · Z24): its table has a cap for each of the 26 ranks, each the
+    /// strongest of the promotion match out of that rank and A's its last, read by the rank and not by Badges; and in an era
+    /// crossed into from Kalos the same caps are mapped by its levels.
+    /// </summary>
+    [Fact]
+    public void TheErasCapGoesByTheRoyalesRank()
+    {
+        const string letters = "ZYXWVUTSRQPONMLKJIHGFEDCBA";
+        var caps = LevelCaps.TableOf(RegionDatabase.Lumiose)!;
+        Assert.Equal(Royale.Ranks, caps.Count);
+        for (int rank = 0; rank < Royale.PromotionsWritten; rank++)
+            Assert.Equal(TrainerDatabase.Get("za_promotion_" + char.ToLowerInvariant(letters[rank + 1]))!.Party.Max(p => p.Level), caps[rank]);
+        Assert.Equal(caps[^2], caps[^1]);
+        var capped = new RunRules { LevelCap = true };
+        var story = new StoryState();
+        Assert.Equal(caps[0], LevelCaps.For(capped, RegionDatabase.Lumiose, story));
+        story.SetVar(Royale.RankVar, 10);
+        Assert.Equal(caps[10], LevelCaps.For(capped, RegionDatabase.Lumiose, story));
+        Assert.Equal(RegionDatabase.Get(RegionDatabase.Lumiose)!.Levels!.Map(caps[10]), LevelCaps.For(capped, RegionDatabase.Lumiose, story, crossed: true));
+        // The era's end lifts it, as a Hall of Fame does
+        story.Set("LumioseHallOfFame");
+        Assert.Null(LevelCaps.For(capped, RegionDatabase.Lumiose, story));
     }
 }

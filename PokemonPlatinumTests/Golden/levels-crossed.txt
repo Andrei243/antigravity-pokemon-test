@@ -1846,6 +1846,7 @@ carpathia_zenith_zamfira_2 281 (54)
 levels 2 → 62, 75 → 104
 === region Lumiose
 levels 2 → 205, 70 → 222
+caps 208 210 211 211 212 212 213 213 214 214 215 215 216 216 217 217 218 218 219 220 220 221 221 222 222 222 (own 15 20 24 26 28 30 32 34 37 39 41 43 45 47 49 51 53 55 57 60 62 64 66 68 70 70)
 === Alfornada_GymTest
 Alfornada Gym, Paldea
 trainers 1, 253 (own 43): paldea_gym_trainer_bruno 253 (43) [Gothorita → Gothitelle, Medicham → Ascetrance]

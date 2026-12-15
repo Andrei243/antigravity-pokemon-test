@@ -15,3 +15,24 @@ script Keeper
   speaker "Zone Keeper"
   say "Wild Zone 19 opens after Zone 18. Come back when the speakers say so."
   end
+
+# The Rogue Mega Dragonite (plan 23 · Z24): shown by the era's chapter at Hotel Z (FLAG_ZA_ROGUE_DRAGONITE_SEEN), fought in one battle, its own
+# stone in hand (no field fight: only the Absol has one), and gone once calmed (FLAG_ZA_ROGUE_DRAGONITE_CALMED)
+script RogueDragonite
+  scene "Rogue Mega Dragonite"
+  cry "Dragonite"
+  text "The Dragonite roars, wreathed in a crimson light! The stone on its chest is blazing!"
+  ask "Calm the Dragonite?"
+  if no goto Leave
+  endscene
+  wildbattle "Dragonite" 66 rogue
+  setflag FLAG_ZA_ROGUE_DRAGONITE_CALMED
+  hide self
+  text "The Dragonite's roar softened. It shook out its wings and flew off over the rooftops."
+  text "Something was left glittering in the grass..."
+  give "Dragoninite"
+  objective zaRankA
+  end
+label Leave
+  endscene
+  end

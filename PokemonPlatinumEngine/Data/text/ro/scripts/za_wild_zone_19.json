@@ -26,5 +26,39 @@
         "Zona Sălbatică 19 se deschide după Zona 18. Revino când spun difuzoarele."
       ]
     }
+  ],
+  "RogueDragonite": [
+    {
+      "en": [
+        "The Dragonite roars, wreathed in a crimson light! The stone on its chest is blazing!"
+      ],
+      "text": [
+        "Dragonite răcnește, învăluit într-o lumină stacojie! Piatra de pe pieptul lui arde!"
+      ]
+    },
+    {
+      "en": [
+        "Calm the Dragonite?"
+      ],
+      "text": [
+        "Calmezi Dragonite?"
+      ]
+    },
+    {
+      "en": [
+        "The Dragonite's roar softened. It shook out its wings and flew off over the rooftops."
+      ],
+      "text": [
+        "Răcnetul lui Dragonite s-a îmblânzit. Și-a scuturat aripile și a zburat peste acoperișuri."
+      ]
+    },
+    {
+      "en": [
+        "Something was left glittering in the grass..."
+      ],
+      "text": [
+        "Ceva a rămas sclipind în iarbă..."
+      ]
+    }
   ]
 }

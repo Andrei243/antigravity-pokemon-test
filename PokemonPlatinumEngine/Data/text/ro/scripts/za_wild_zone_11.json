@@ -26,5 +26,39 @@
         "Zona Sălbatică 11 se deschide după Zona 10. Revino când spun difuzoarele."
       ]
     }
+  ],
+  "RogueStarmie": [
+    {
+      "en": [
+        "The Starmie spins faster and faster, its core blazing with a wild light!"
+      ],
+      "text": [
+        "Starmie se rotește tot mai repede, cu miezul arzând într-o lumină sălbatică!"
+      ]
+    },
+    {
+      "en": [
+        "Calm the Starmie?"
+      ],
+      "text": [
+        "Calmezi Starmie?"
+      ]
+    },
+    {
+      "en": [
+        "The Starmie's core dimmed to a gentle glow. It skipped away over the fence."
+      ],
+      "text": [
+        "Miezul lui Starmie s-a domolit într-o lumină blândă. A țopăit peste gard și a plecat."
+      ]
+    },
+    {
+      "en": [
+        "Something was left glittering in the grass..."
+      ],
+      "text": [
+        "Ceva a rămas sclipind în iarbă..."
+      ]
+    }
   ]
 }

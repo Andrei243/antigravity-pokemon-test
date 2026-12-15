@@ -55,6 +55,9 @@
   ],
   // Plan 18 · W4: the levels a team that crossed from Kalos meets the era's at (ours: a side era off Kalos climbs from
   // Diantha's 205 as Hisui does from Cynthia's, its own levels reaching about 70 at their end), until the user rules
-  // otherwise; the Royale's ranks are no Badges, so no cap table until plan 23 · Z23
-  "levels": [[2, 205], [70, 222]]
+  // otherwise
+  "levels": [[2, 205], [70, 222]],
+  // The level cap by the Royale's rank, not Badges (plan 23 · Z24; "challenge": "royale"): index 0 at rank Z, the last at A,
+  // each the strongest of the promotion match out of that rank (za_promotion_<letter> of our-trainers.json), A's its last
+  "caps": [15, 20, 24, 26, 28, 30, 32, 34, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 60, 62, 64, 66, 68, 70, 70]
 }
