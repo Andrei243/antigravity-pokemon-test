@@ -1438,7 +1438,10 @@ public sealed partial class ScriptRunner
                 // A gift's Egg in its ball with its ribbon (plan 40 · GE7); hatched, it is the player's own
                 if (i.Ball.Length > 0) egg.Ball = i.Ball;
                 if (i.Ribbon.Length > 0) RibbonRules.Give(egg, i.Ribbon);
-                host.Party.Add(egg);
+                // A one-type run boxes an Egg of another type as it is given, where it can never hatch (the user's ruling of
+                // 2026-12-14, A1): what would hatch from it could never ride on the team
+                if (host.Rules.MayCarry(egg, host.Story.PlayerStarter)) host.Party.Add(egg);
+                else host.BoxForTheRun(egg);
                 Result = 1;
                 break;
             }
@@ -2244,6 +2247,12 @@ public sealed partial class ScriptRunner
                 {
                     egg.Met(Models.Breeding.DayCareCouple, Core.GameClock.Today);
                     egg.MetLevel = 0;
+                    // An Egg of another type than a one-type run's goes to the PC as it is given (A1, as giveegg's)
+                    if (!host.Rules.MayCarry(egg, host.Story.PlayerStarter))
+                    {
+                        party.Remove(egg);
+                        host.BoxForTheRun(egg);
+                    }
                 }
                 Result = egg != null ? 1 : 0;
                 break;

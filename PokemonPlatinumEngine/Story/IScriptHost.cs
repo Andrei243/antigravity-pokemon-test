@@ -87,6 +87,13 @@ public interface IScriptHost
     void PutInBox(Pokemon pokemon);
 
     /// <summary>
+    /// A Pokémon the run's one type keeps off the team (<see cref="RunRules.MayCarry"/>) goes to the PC as it is, and the
+    /// player is told so: a gift of another type (plan 13 · V5), and since the user's ruling of 2026-12-14 an Egg given
+    /// (A1) and the Bug-Catching Contest's catch (A2). A host with no screen boxes it and says nothing.
+    /// </summary>
+    void BoxForTheRun(Pokemon pokemon) => PutInBox(pokemon);
+
+    /// <summary>
     /// A level of the game's own as the player meets it here: the region crossed into maps it (plan 18 · W4), and
     /// anywhere else it is as it is. The Bug-Catching Contest judges a catch against its table's highest so.
     /// </summary>

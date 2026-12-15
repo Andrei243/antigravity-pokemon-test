@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Under a one-type run (Monotype), an Egg of another type is sent to the PC as it is given, whether a person hands it over or the Day Care finds it, and so is a Bug-Catching Contest catch of another type, as a gift of another type already was. A notice says so each time.
 - The Z-A Royale's "in three turns" card is met only by a battle won by its third turn: a win in the fourth turn had earned its bonus too.
 - In the Lumiose era the Z-A Royale runs by night: after dark, challengers stand in the Vert and Rouge districts, different ones each night. Beat them for points (more for the stronger ones, and a bonus for winning the way the night's card asks: with one type, without taking a hit, or in three turns); a panel at the top right shows your rank, your points and the card. Reach your rank's mark for a ticket and take it to the judge in Centrico Plaza for a promotion match, from rank Z up to W so far.
 - In the regions where people are drawn grown (Kalos, Alola, Galar, Paldea, Carpathia) the Trainer Card shows your grown self as a head-and-shoulders portrait on its plate, where a grown body used to spill over the plate's top; opening the card or the Pokédex there no longer waits for your figure to be made.

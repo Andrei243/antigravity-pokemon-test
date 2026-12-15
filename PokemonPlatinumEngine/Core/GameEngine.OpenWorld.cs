@@ -58,6 +58,7 @@ public partial class GameEngine
         // What the player is put down in is no crossing (plan 32 · OW5)
         openCrossings.Settle(map, pos);
         openWalk = null;
+        doorAfterTheScene = null;
         // A raid and a Let's Go don't outlast being put down elsewhere (plan 34 · PD5)
         ForgetTheLetsGo();
         // Everyone back where they were put, and whoever travels along behind the player (OW6)
@@ -110,6 +111,8 @@ public partial class GameEngine
             UpdateScript(dt);
             return;
         }
+        // A door crossed with a trigger whose scene has just ended (A3)
+        if (GoThroughTheDoorAfterTheScene(field)) return;
         // A trainer who saw the player walks up, and nothing else happens meanwhile (OW6)
         if (openApproach != null)
         {
@@ -223,6 +226,7 @@ public partial class GameEngine
             bikeForTheWater = bikeOnTheWater = false;
             openCrossings.Settle(map, place.Pos);
             openWalk = null;
+            doorAfterTheScene = null;
             BeginTheOpenPeople(flow.Open);
             BeginTheOpenCamera(place.Yaw);
         }

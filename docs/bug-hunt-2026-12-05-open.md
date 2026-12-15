@@ -37,14 +37,14 @@ A thirteenth pass the same day ran the fuzzers on new seeds (the field's 29, the
 open world's walk stopped in the gallery, which the bot went round with a Pokédex entry for ever (the report's 4.12,
 the bot's fault, not the game's), and reading the Z-A Royale's card found its "in three turns" met by a win in the
 fourth (4.13). Both are mended.
+A fourteenth pass on 2026-12-15 carried out the user's rulings of the decisions sheet of 2026-12-14 on the four
+leads that waited for them (A1 to A4): section 1 below is empty since.
 
 ## 1. Wants your ruling or your acceptance
 
 Each of these was read and is true; what the game should do is yours to say.
 
-- 2.11: giveegg and the Bug-Catching Contest's end put a Pokemon on the team without asking a one-type run. Read and true; whether an Egg of another type is boxed at once (where it can never hatch) or rides until it hatches, and whether the contest's catch goes as a battle's catch does, is the user's to decide.
-- 2.11: an open map's trigger and door crossed in one tick. Read and true (the scene runs, the door does nothing until left and re-entered); what should happen after the scene is a decision. Whether any place lays a trigger over a door was not looked up.
-- 4.8, the tie between chunks at one depth: the mend (sorting chunks by place) moves pixels in other shots and can only be judged with the harness's shots on the Windows machine; no shots were run in this pass.
+Nothing, since the fourteenth pass (2026-12-15). The three that stood here were ruled on in the decisions sheet of 2026-12-14 and mended by those rulings: a one-type run boxes an Egg of another type as it is given and the Bug-Catching Contest's catch of another type (2.11, A1 and A2), a door crossed with a trigger is gone through once the trigger's scene ends with the player still in it (2.11, A3; no place of today lays one over the other), and the chunks are drawn in the order of their places (4.8, A4; two shots of 358 moved, by a few pixels each).
 
 ## 2. Real, read, and more than the pass had time for
 

@@ -1821,7 +1821,8 @@
     },
     "monotype": {
       "notThis": "This run only keeps {type}-type Pokémon on the team.",
-      "sentToPc": "{name} isn't of this run's type, so it was sent to the PC."
+      "sentToPc": "{name} isn't of this run's type, so it was sent to the PC.",
+      "eggSentToPc": "The Egg isn't of this run's type, so it was sent to the PC."
     },
     "row": {
       "Preset": "Preset",

@@ -796,7 +796,8 @@
     "difficulty": { "Easy": "Ușor", "Normal": "Normal", "Challenge": "Provocare" },
     "monotype": {
       "notThis": "Această partidă ține în echipă doar Pokémoni de tip {type}.",
-      "sentToPc": "{name} nu e de tipul acestei partide, așa că a fost trimis la PC."
+      "sentToPc": "{name} nu e de tipul acestei partide, așa că a fost trimis la PC.",
+      "eggSentToPc": "Oul nu e de tipul acestei partide, așa că a fost trimis la PC."
     },
     "hint": { "start": "Start" },
     "markSeed": "{preset} · SĂMÂNȚĂ {seed}",

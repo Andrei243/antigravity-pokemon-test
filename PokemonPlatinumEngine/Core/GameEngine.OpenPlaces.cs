@@ -24,6 +24,10 @@ public partial class GameEngine
     // A script's walk to a marker under way, or null
     private OpenMarkerWalk? openWalk;
 
+    // A door crossed in the same tick as a trigger whose scene began, in the field it was crossed in: gone through once
+    // the scene ends with the capsule's centre still in it (the user's ruling of 2026-12-14, A3), or null
+    private (OpenField Field, OpenDoor Door)? doorAfterTheScene;
+
     /// <summary>The marker a script's <c>camera look</c> sent the open map's camera to last (OW8's orbit camera reads it); null for the player.</summary>
     internal string? OpenLook { get; private set; }
 
@@ -60,15 +64,21 @@ public partial class GameEngine
     /// After a tick of the stick: the triggers and doors the capsule's centre crossed into. A trigger the story is
     /// waiting at starts its script (looked for in its place's file first), a door the story has opened goes through
     /// into its room; either ends the frame's walking (true). One crossed while the story isn't waiting for it is
-    /// crossed all the same, and nothing happens until it is left and come into again.
+    /// crossed all the same, and nothing happens until it is left and come into again. A door crossed in the same tick
+    /// as a trigger whose scene begins waits for the scene's end (<see cref="GoThroughTheDoorAfterTheScene"/>).
     /// </summary>
     private bool CrossTheVolumes(OpenField field)
     {
-        foreach (var crossing in openCrossings.Cross(field.Map, field.Player.Pos))
+        var crossings = openCrossings.Cross(field.Map, field.Player.Pos);
+        foreach (var crossing in crossings)
         {
             if (crossing.Trigger is { } trigger && trigger.Waits(flow.Story.Var))
             {
-                if (StartScript(trigger.Script, file: trigger.Place)) return true;
+                if (StartScript(trigger.Script, file: trigger.Place))
+                {
+                    doorAfterTheScene = crossings.FirstOrDefault(c => c.Door != null) is { Door: { } door } ? (field, door) : null;
+                    return true;
+                }
             }
             else if (crossing.Door is { } door && door.Open(flow.Story.Has))
             {
@@ -77,6 +87,22 @@ public partial class GameEngine
             }
         }
         return false;
+    }
+
+    /// <summary>
+    /// After a trigger's scene, the door crossed in the same tick as the trigger (the user's ruling of 2026-12-14, A3):
+    /// gone through if the scene has left the capsule's centre in it, in the same field, and the story has the door open
+    /// (judged now, so a scene that opens its own door lets the player in); otherwise forgotten, and the door waits for
+    /// the next crossing as every door does. True when the player goes through.
+    /// </summary>
+    private bool GoThroughTheDoorAfterTheScene(OpenField field)
+    {
+        if (doorAfterTheScene is not { } waiting) return false;
+        doorAfterTheScene = null;
+        if (!ReferenceEquals(waiting.Field, field) || !waiting.Door.Open(flow.Story.Has)
+            || !waiting.Door.Shape.Contains(OpenCrossings.CentreOf(field.Player.Pos))) return false;
+        GoThroughADoor(field, waiting.Door);
+        return true;
     }
 
     /// <summary>
