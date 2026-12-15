@@ -6568,7 +6568,11 @@ shiny roll reads the rules' own odds), so nothing a Normal game does moved. Each
 - **Monotype** (`RunRules.MayCarry`): a Pokémon may be on the team only if it has the type; **the starter's whole line is
   exempt** (it is given before any type could be chosen for). A ball is refused in a battle against a wild Pokémon without the
   type (`battle.runMonotype`); a gift of another type goes to the PC with a line saying so (`IScriptHost.GivePokemon`, both
-  hosts) and the PC refuses to withdraw it or put it on the team (`PCScreen.WhyNotCarry`). Left: a trade, a hatched Egg, an
+  hosts) and the PC refuses to withdraw it or put it on the team (`PCScreen.WhyNotCarry`). **An Egg of another type and the
+  Bug-Catching Contest's catch of another type go the same way** (the user's ruling of 2026-12-14): an Egg is boxed as it is
+  given, by `giveegg` or by the Day Care, where it never hatches, since the PC won't hand it back; the contest's catch is
+  boxed whether or not the team has room, and the judge says nothing of a full team for it. All three go through one step of
+  the hosts (`IScriptHost.BoxForTheRun`, with `run.monotype.sentToPc` or `run.monotype.eggSentToPc`). Left: a trade and an
   evolution into another type: the rule is not enforced on those.
 - **No items in battle** (`RunTerms.NoItems`) is the player's side only (the trainers keep their items), **balls excepted**:
   a wild battle's BAG still opens for a ball, since a Nuzlocke with no ball is no Nuzlocke, and everything else is refused with

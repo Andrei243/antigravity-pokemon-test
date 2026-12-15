@@ -146,6 +146,8 @@ public sealed partial class WorldRenderer
 
     private readonly Dictionary<(Map Map, int X, int Y), ChunkSlot> chunks = new();
     private readonly List<MapScene> drawn = new();
+    // The chunks ready this frame with their places, put in the order they are drawn in
+    private readonly List<(int Y, int X, MapScene Scene)> drawnByPlace = new();
 
     /// <summary>What streaming has cost so far, for the harness: a chunk that isn't ready in time shows up as a wait.</summary>
     public sealed class StreamingStats
@@ -312,8 +314,15 @@ public sealed partial class WorldRenderer
         Streaming.WorstFrameMs = Math.Max(Streaming.WorstFrameMs, spent);
 
         Evict(map, focusX, focusZ);
+        // Drawn in the order of their places, row by row from the north and from the west in each row, as ChunksAround
+        // makes them: where two chunks' pieces meet at one depth the one drawn last shows, and the table's own order
+        // follows everything loaded and dropped before it, so a few texels of a seam once changed with the session's
+        // history (the user's ruling of 2026-12-14, A4)
+        drawnByPlace.Clear();
         foreach (var (key, slot) in chunks)
-            if (key.Map == map && slot.Scene != null) drawn.Add(slot.Scene);
+            if (key.Map == map && slot.Scene != null) drawnByPlace.Add((key.Y, key.X, slot.Scene));
+        drawnByPlace.Sort(static (a, b) => a.Y != b.Y ? a.Y.CompareTo(b.Y) : a.X.CompareTo(b.X));
+        foreach (var (_, _, scene) in drawnByPlace) drawn.Add(scene);
         return drawn;
     }
 

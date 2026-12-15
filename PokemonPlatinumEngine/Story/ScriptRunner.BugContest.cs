@@ -107,7 +107,10 @@ public sealed partial class ScriptRunner
                 Result = 0;
                 if (caught != null)
                 {
-                    if (host.Party.Add(caught)) Result = 1;
+                    // A one-type run keeps a catch of another type off the team, as any catch (the user's ruling of 2026-12-14,
+                    // A2): to the PC, with the run's notice; the script hears no catch, so says nothing of a full team
+                    if (!host.Rules.MayCarry(caught, host.Story.PlayerStarter)) host.BoxForTheRun(caught);
+                    else if (host.Party.Add(caught)) Result = 1;
                     else
                     {
                         host.PutInBox(caught);

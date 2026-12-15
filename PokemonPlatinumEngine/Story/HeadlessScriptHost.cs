@@ -44,6 +44,12 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     public int AthlonPlace { get; set; } = 1;
     public int AthlonScore { get; set; } = 120;
     public void PutInBox(Pokemon pokemon) => Box.Add(pokemon);
+
+    public void BoxForTheRun(Pokemon pokemon)
+    {
+        Box.Add(pokemon);
+        Log.Add($"{(pokemon.IsEgg ? "egg " : "")}{pokemon.Species.Name} boxed for the run's type");
+    }
     public int SeenInSinnoh { get; set; }
     public int Caught { get; set; }
     public int FieldCaught { get; set; }

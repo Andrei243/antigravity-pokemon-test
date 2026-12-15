@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Under a one-type run (Monotype), an Egg of another type is sent to the PC as it is given, whether a person hands it over or the Day Care finds it, and so is a Bug-Catching Contest catch of another type, as a gift of another type already was. A notice says so each time.
 - The Z-A Royale's "in three turns" card is met only by a battle won by its third turn: a win in the fourth turn had earned its bonus too.
 - A Champion sailing from Paldea to Carpathia now lands at Pescărușa's port: Professor Doina Lupescu is on the quay collecting a crate of old books off the same ship, knows you from the papers, and rides you up the river by pony to her village in time for the evening of the tales.
 - In Carpathia, after the rival's battle on the pony road and with two badges, a night visit to the Ielele's reed meadow in the delta finds the rival singing over the dancing fairies, who take the rival's singing voice. From then on the rival shouts instead of singing at the Raven's Keep, and gets the voice back much later at the forest sanctuary, after listening for a long while.

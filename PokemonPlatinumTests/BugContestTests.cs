@@ -386,6 +386,33 @@ public class BugContestTests
         Assert.Equal("Caterpie", Assert.Single(host.Box).Species.Name);
     }
 
+    [Theory]
+    [InlineData(PokemonType.Fire, false)]
+    [InlineData(PokemonType.Bug, true)]
+    public void UnderAOneTypeRunTheCatchGoesWhereABattlesCatchOfItsTypeWould(PokemonType type, bool onTheTeam)
+    {
+        // The user's ruling of 2026-12-14 (A2): the contest's catch is asked of the run's one type as any catch is, and
+        // one of another type goes to the PC
+        var host = Host(DayOfWeek.Thursday, Mon("Cyndaquil", 12));
+        host.Rules = new RunRules { Monotype = type };
+        host.Answers.Enqueue(0);
+        Run(host, "Officer", Gate36);
+        host.BugContest.Catch(Mon("Caterpie", 9));
+        Run(host, "BugContestJudging", Gate36);
+        if (onTheTeam)
+        {
+            Assert.Equal(new[] { "Cyndaquil", "Caterpie" }, host.Party.Members.Select(p => p.Species.Name));
+            Assert.Empty(host.Box);
+        }
+        else
+        {
+            Assert.Equal("Cyndaquil", Assert.Single(host.Party.Members).Species.Name);
+            Assert.Equal("Caterpie", Assert.Single(host.Box).Species.Name);
+            // (the script hears no catch: the run's notice tells it, never the line of a full team)
+            Assert.DoesNotContain(host.Transcript, t => t.Text.Contains("team was full"));
+        }
+    }
+
     [Fact]
     public void TheSwapQuestionKeepsWhatThePlayerSays()
     {
