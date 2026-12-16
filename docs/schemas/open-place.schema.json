@@ -797,7 +797,14 @@
               "Haystack",
               "StoneCircle",
               "SunDisc",
-              "CarvedBlock"
+              "CarvedBlock",
+              "Casino",
+              "QuayWall",
+              "Jetty",
+              "Bollard",
+              "Boat",
+              "Reeds",
+              "FairyRing"
             ]
           },
           "min": {

@@ -4,6 +4,11 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Pescărușa has a real harbour now: a stone quay wall with bollards, a jetty on piles and fishing boats, with the boatman at the quay's edge. Its casino has a sign, a dome and windows that light up after dark.
+- The Ielele's meadow in the delta has reed beds along the water and a fairy ring of mushrooms where the fairies dance.
+- Around Vatra Nucului the horizon to the south is a wooded rise instead of a pale strip, and evenings in Carpathia, Galar and Paldea are a gentler gold instead of pink.
+- On the Plateau of Faces, Ochișoara's market square is walled in stone instead of two black slabs, and Chipeana's cliff rises in broken tiers instead of one striped wall.
+
 - Under a one-type run (Monotype), an Egg of another type is sent to the PC as it is given, whether a person hands it over or the Day Care finds it, and so is a Bug-Catching Contest catch of another type, as a gift of another type already was. A notice says so each time.
 - The Lumiose era has a story to its end: Hotel Z's lobby tells a new chapter as you climb the Z-A Royale, each sending you after a Mega Pokémon gone wild in one of the Wild Zones (Malamar, Starmie, Victreebel and Dragonite), whose Mega Stone you keep once it is calmed. The judge in Centrico Plaza now holds a promotion match for every rank up to A, each with a prize; the last waits until the Dragonite is calmed, and winning it lights Prism Tower and ends the era, after which the city is yours to wander.
 - In the Lumiose era the Trainer Card shows your Royale rank where other regions show their badges, with the points toward your next match; a capped run is held to a level cap that rises with the rank; and a Royale challenger speaks under their own name.

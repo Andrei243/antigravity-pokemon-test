@@ -128,7 +128,22 @@ public enum OpenMonumentKind
     /// <summary>A round disc of andesite laid flat, its face cut into rays round a middle stone: the sanctuary's sun.</summary>
     SunDisc,
     /// <summary>A low andesite block carved with the draco banner's wolf and serpent and a spiral: a tale read from its front.</summary>
-    CarvedBlock
+    CarvedBlock,
+    // (plan 46, the CP fixes: Pescărușa's casino and harbour, the delta's reeds; style guide, "Monuments", "The coast and the delta")
+    /// <summary>The old casino: two storeys of limestone under a flat roof and balustrade, a projecting centre with its sign, a patina dome on a drum.</summary>
+    Casino,
+    /// <summary>A quay wall of grey stone from its box's bottom (under the water) to its top, its front (the sea's side) with rings and a ladder.</summary>
+    QuayWall,
+    /// <summary>A timber jetty: a deck of planks at its box's top on piles down to its box's bottom.</summary>
+    Jetty,
+    /// <summary>An iron bollard on a dressed stone.</summary>
+    Bollard,
+    /// <summary>A fishing boat afloat, its waterline on its box's bottom, its length along its box's width.</summary>
+    Boat,
+    /// <summary>A bed of reeds over the ellipse in its box.</summary>
+    Reeds,
+    /// <summary>A ring of reeds trodden flat on the ellipse in its box, mushrooms round its rim: the Ielele's dancing place.</summary>
+    FairyRing
 }
 
 /// <summary>

@@ -87,7 +87,29 @@
     { "name": "a house by the south wall, west", "min": [-412, 31, -97], "max": [-400, 40, -87], "building": { "kind": "house", "town": "plateau", "storeys": 2 } },
     { "name": "a house by the south wall", "min": [-392, 31, -82], "max": [-380, 39, -72], "building": { "kind": "house", "town": "plateau" } },
     { "name": "a house south-east of the square", "min": [-318, 31, -94], "max": [-306, 40, -84], "building": { "kind": "house", "town": "plateau", "storeys": 2 } },
-    { "name": "a house by the south wall, east", "min": [-298, 31, -80], "max": [-286, 39, -70], "building": { "kind": "house", "town": "plateau" } }
+    { "name": "a house by the south wall, east", "min": [-298, 31, -80], "max": [-286, 39, -70], "building": { "kind": "house", "town": "plateau" } },
+    // (plan 46, the CP fixes) the town's walls, each the collision of its monument below
+    { "name": "the south wall, west of the gate", "min": [-426, 29, -51], "max": [-357, 37, -49] },
+    { "name": "the south wall, east of the gate", "min": [-343, 29, -51], "max": [-274, 37, -49] },
+    { "name": "the north wall, west of the gate", "min": [-426, 29, -201], "max": [-380, 37, -199] },
+    { "name": "the north wall, east of the gate", "min": [-366, 29, -201], "max": [-274, 37, -199] },
+    { "name": "the west wall, north", "min": [-426, 29, -201], "max": [-424, 37, -125] },
+    { "name": "the west wall, south", "min": [-426, 29, -125], "max": [-424, 37, -49] },
+    { "name": "the east wall, north of the gate", "min": [-276, 29, -201], "max": [-274, 37, -131] },
+    { "name": "the east wall, south of the gate", "min": [-276, 29, -113], "max": [-274, 37, -49] }
+  ],
+  // (plan 46, the CP fixes) the old town's walls in the castle's rubble with a slit every few metres and merlons outward
+  // (style guide, "Monuments", "The castle on the raven's crag"), where they were flat slabs of carved rock; the gaps are
+  // the gates
+  "monuments": [
+    { "name": "the south wall, west of the gate", "kind": "curtainWall", "min": [-426, 29, -51], "max": [-357, 37, -49], "faces": "down" },
+    { "name": "the south wall, east of the gate", "kind": "curtainWall", "min": [-343, 29, -51], "max": [-274, 37, -49], "faces": "down" },
+    { "name": "the north wall, west of the gate", "kind": "curtainWall", "min": [-426, 29, -201], "max": [-380, 37, -199], "faces": "up" },
+    { "name": "the north wall, east of the gate", "kind": "curtainWall", "min": [-366, 29, -201], "max": [-274, 37, -199], "faces": "up" },
+    { "name": "the west wall, north", "kind": "curtainWall", "min": [-426, 29, -201], "max": [-424, 37, -125], "faces": "left" },
+    { "name": "the west wall, south", "kind": "curtainWall", "min": [-426, 29, -125], "max": [-424, 37, -49], "faces": "left" },
+    { "name": "the east wall, north of the gate", "kind": "curtainWall", "min": [-276, 29, -201], "max": [-274, 37, -131], "faces": "right" },
+    { "name": "the east wall, south of the gate", "kind": "curtainWall", "min": [-276, 29, -113], "max": [-274, 37, -49], "faces": "right" }
   ],
   "people": [
     // P5's second half: Mara in the lab's forecourt, waiting to show the catching lesson once the professor's scene is

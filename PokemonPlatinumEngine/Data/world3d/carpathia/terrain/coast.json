@@ -16,7 +16,10 @@
     { "kind": "channel", "name": "the great arm's bed", "points": [[1232, 578], [1300, 574], [1380, 580], [1440, 576], [1512, 578]], "width": 28, "depth": 3.4 },
     { "kind": "channel", "name": "the fairies' arm's bed", "points": [[1232, 464], [1300, 460], [1370, 468], [1440, 464], [1512, 466]], "width": 26, "depth": 3.4 },
     // The sea's floor east of the shore, a beach of sand easing down from the land
-    { "kind": "plateau", "name": "the sea's floor", "polygon": [[1500, 320], [1640, 320], [1640, 1020], [1500, 1020]], "height": -6, "falloff": 22 }
+    { "kind": "plateau", "name": "the sea's floor", "polygon": [[1500, 320], [1640, 320], [1640, 1020], [1500, 1020]], "height": -6, "falloff": 22 },
+    // (plan 46, the CP fixes) Pescărușa's harbour: the water deep against the quay wall (places/pescarusa.json's
+    // monuments), so the wall stands in the sea rather than on the beach's slope
+    { "kind": "plateau", "name": "the harbour's basin", "polygon": [[1482, 832], [1500, 832], [1500, 926], [1482, 926]], "height": -3, "falloff": 1.5 }
   ],
   "paint": [
     // The beach along the shore, sand from the town's edge to the water
