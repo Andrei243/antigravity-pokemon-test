@@ -14187,7 +14187,9 @@ user's answers of 2026-12-01.
   stands, folded shelves, shoes), in our own colours. A finish changes only the floor, the wall strip and the counters'
   colour: the room is a Poké Mart in everything else. No world version was raised for the new plans: the clerks' and
   dyers' places behind their counters lie where nobody could stand on the old floors, so a save from before wakes on
-  an open tile reached from the lift, or is moved inside the door where its tile is taken.
+  an open tile reached from the lift, or, where its tile is taken, on the tile inside the lift's door. A room that no
+  warp leads back into (these floors, which their lifts reach by script) now wakes such a save on the open tile its
+  first way out is stepped into from (`SaveData.SteppedInto`), where it had kept the save in the wall.
 
 ## Carpathia's plateau towns (2026-12-06, plan 46 · CP20, its first sitting)
 

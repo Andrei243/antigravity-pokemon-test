@@ -177,8 +177,12 @@ escalators, with no clothes on show: "they should differ, I leave it to you to d
 - **The dyers' last lines** differ floor by floor (rewritten in place, so no line's key moved; English and Romanian).
 - **Old saves**: no world version was raised. The clerks' and dyers' places behind the counters were laid over tiles
   nobody could stand on before (the old counters' pockets, walls, or ground the old 15 by 12 rooms didn't have), so
-  every tile open in the old floors is open and reached from the lift today or taken by something, and a save on one
-  of those is moved inside the door by `SaveData.PlaceOn` (`ClothingFloorTests.EveryOpenTileOfAFloorIsReachedFromTheLift`).
+  every tile open in the old floors is open and reached from the lift today or taken by something (checked once
+  against the old maps by script). A save on a taken tile, or beyond Celadon's narrower walls, is moved by
+  `SaveData.PlaceOn`: the three imported lifts reach their floors by a script's warp, so no warp leads back in, and
+  `PlaceOn` now falls back to `SaveData.SteppedInto`, the open tile the room's first way out is stepped into from
+  (`AGameSavedOnATileTakenNowWakesWhereTheLiftIsReached`; before, such a save kept its tile, in a wall). A save on a
+  tile where a shopper stands now wakes on the shopper's tile, as any save under a person does.
   The lifts put the player down inside each floor's own door (the three imported stores' lift scripts changed their
   tile; `TheLiftPutsThePlayerDownInsideTheFloorsDoor`).
 - **Tests**: `EachFloorHasItsOwnPlanFinishAndClothesOnShow`, `TheFittingsWallsAndFloorsAreEachFinishsOwn`, the two

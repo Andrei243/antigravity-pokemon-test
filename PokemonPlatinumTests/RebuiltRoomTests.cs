@@ -1020,11 +1020,12 @@ public class RebuiltRoomTests
                 Assert.True(map.InBounds(arrival.X, arrival.Y) && !map.IsSolid(arrival.X, arrival.Y), $"{name}: wakes in a wall at {arrival.X},{arrival.Y}");
                 rooms++;
             }
-            // A room no way leads back into (a lift's car a script rides) keeps the save's own tile; the room a game
-            // begins in is come into by the tile it begins on
+            // A room no way leads back into (a lift's car a script rides, a clothing floor its lift reaches by script) is
+            // stepped into from its first way out, or keeps the save's own tile with none; the room a game begins in is
+            // come into by the tile it begins on
             var stuck = new SaveData { CurrentMapName = name, PlayerGridX = -1, PlayerGridY = -1, WorldVersion = SaveData.CurrentWorld };
             var begins = RegionDatabase.Get(RegionDatabase.Sinnoh)!.Start!;
-            Assert.Equal(name == begins.Map ? begins : arrival ?? stuck.Place(), stuck.PlaceOn(MapDatabase.Get));
+            Assert.Equal(name == begins.Map ? begins : arrival ?? SaveData.SteppedInto(map) ?? stuck.Place(), stuck.PlaceOn(MapDatabase.Get));
         }
         Assert.True(rooms >= 250, $"only {rooms} rooms have a tile to wake on");
     }

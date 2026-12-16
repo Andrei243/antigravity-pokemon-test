@@ -390,8 +390,33 @@ public class ClothingFloorTests
             for (int x = 0; x < map.Width; x++)
                 if (!map.IsSolid(x, y) && map.GetWarpAt(x, y) == null && !map.Everyone.Any(n => n.GridX == x && n.GridY == y))
                     Assert.True(walked.Contains((x, y)) || behind.Contains((x, y)), $"{room}: the open tile {x},{y} is shut off from the lift");
-        // and no pocket is more than the counter's own length: nobody's lost in a room behind the counter
+        // and the pockets behind both counters are small: nobody is lost in a room behind a counter
         Assert.True(behind.Count <= 16, $"{room}: {behind.Count} tiles behind the counters");
+    }
+
+    /// <summary>
+    /// A game saved on a floor before its second sitting, on a tile a fitting or a counter takes now or beyond today's
+    /// walls, wakes on an open tile reached from the lift (SaveData.PlaceOn): the three imported stores' lifts put the
+    /// player down by script, so no warp of theirs names the floor and the floor is stepped into from its own door.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(FloorRooms))]
+    public void AGameSavedOnATileTakenNowWakesWhereTheLiftIsReached(string room)
+    {
+        var map = MapDatabase.Get(room);
+        var door = map.Warps.Single(w => w.TargetMap.Contains("Elevator"));
+        var walked = WorldWalk.From(MapDatabase.Get, new MapSpot(room, door.SourceX, door.SourceY + 1, Direction.Down))[map];
+        var taken = new List<(int X, int Y)> { (map.Width, 5), (map.Width + 1, map.Height - 2) };
+        for (int y = 3; y < map.Height - 1; y++)
+            for (int x = 1; x < map.Width - 1; x++)
+                if (map.IsSolid(x, y)) taken.Add((x, y));
+        foreach (var (x, y) in taken)
+        {
+            var old = new SaveData { CurrentMapName = room, PlayerGridX = x, PlayerGridY = y, PlayerFacing = Direction.Up, WorldVersion = SaveData.CurrentWorld };
+            var woke = old.PlaceOn(MapDatabase.Get);
+            Assert.Equal(room, woke.Map);
+            Assert.True(walked.Contains((woke.X, woke.Y)), $"{room}: a save on {x},{y} wakes on {woke.X},{woke.Y}");
+        }
     }
 
     public static IEnumerable<object[]> FloorRooms() => Rooms.Select(r => new object[] { r });

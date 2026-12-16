@@ -664,7 +664,7 @@ public class SaveData
         if (standable && !RebuiltAfter(room.Name, WorldVersion)) return spot;
         if (RegionDatabase.RegionOfMap(room.Name)?.Start is { } start && string.Equals(start.Map, room.Name, StringComparison.OrdinalIgnoreCase)
             && room.InBounds(start.X, start.Y) && !room.IsSolid(start.X, start.Y)) return start;
-        return ArrivalIn(room, maps) ?? spot;
+        return ArrivalIn(room, maps) ?? SteppedInto(room) ?? spot;
     }
 
     /// <summary>
@@ -688,6 +688,23 @@ public class SaveData
             if (back != null && room.InBounds(back.TargetX, back.TargetY) && !room.IsSolid(back.TargetX, back.TargetY))
                 return new MapSpot(room.Name, back.TargetX, back.TargetY, back.TargetFacing);
         }
+        return null;
+    }
+
+    /// <summary>
+    /// The open tile a room's first way out is stepped into from, looking away from it: where a save wakes in a room
+    /// no warp leads back into, as the grid stores' clothing floors are, which their lifts reach by a script's warp
+    /// (plan 47 · WD7a, second sitting). Null for a room with no way out beside open floor.
+    /// </summary>
+    public static MapSpot? SteppedInto(Map room)
+    {
+        foreach (var way in room.Warps)
+            foreach (var (dx, dy, facing) in new[] { (0, 1, Direction.Down), (0, -1, Direction.Up), (1, 0, Direction.Right), (-1, 0, Direction.Left) })
+            {
+                int x = way.SourceX + dx, y = way.SourceY + dy;
+                if (room.InBounds(x, y) && !room.IsSolid(x, y) && room.GetWarpAt(x, y) == null)
+                    return new MapSpot(room.Name, x, y, facing);
+            }
         return null;
     }
 

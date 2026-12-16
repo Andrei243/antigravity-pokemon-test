@@ -322,9 +322,9 @@ internal static class StoreArt
                 // Flags 32 by 16, every other row half a flag along, in three cool greys; a grout of slate
                 int row = y / 16, along = x + row % 2 * 16, flag = along / 32;
                 int lx = along % 32, ly = y % 16;
-                if (lx == 31 || ly == 15) return Rgb(150, 156, 168);
+                if (lx == 31 || ly == 15) return Rgb(112, 126, 148);
                 uint pick = Hash(flag, row, 701) % 3;
-                var tone = pick == 0 ? Rgb(196, 202, 210) : pick == 1 ? Rgb(184, 190, 200) : Rgb(204, 208, 214);
+                var tone = pick == 0 ? Rgb(164, 178, 198) : pick == 1 ? Rgb(150, 166, 188) : Rgb(176, 188, 206);
                 return lx == 0 || ly == 0 ? PixelCanvas.Light1(tone, 0.3f) : tone;
             }
             case HallStyle.StoreBrass:
@@ -363,8 +363,8 @@ internal static class StoreArt
         HallStyle.StoreBrass => (Rgb(178, 92, 66), Rgb(214, 172, 140), Tone.Of(110, 70, 44), Tone.Of(220, 176, 84), Tone.Of(70, 46, 30)),
         // Lilycove: white with sea-blue waves over a wainscot of sea blue
         HallStyle.StoreSea => (Rgb(246, 250, 252), Rgb(110, 166, 214), Tone.Of(60, 120, 190), Tone.Of(250, 252, 254), Tone.Of(36, 74, 130)),
-        // Veilstone: pale stone over a wainscot of wood
-        _ => (Rgb(218, 222, 228), Rgb(196, 202, 212), Tone.Of(150, 104, 66), Tone.Of(236, 238, 242), Tone.Of(96, 66, 44)),
+        // Veilstone: blue-grey stone over a wainscot of wood
+        _ => (Rgb(192, 204, 220), Rgb(168, 182, 204), Tone.Of(150, 104, 66), Tone.Of(236, 238, 242), Tone.Of(96, 66, 44)),
     };
 
     private static uint Hash(int x, int y, int salt)

@@ -59,7 +59,7 @@ A form (`PokemonForm`, plan 03 · D11) has a `name`, the species' and the form's
   "architecture": "City",        // optional: how the town's houses are built (Timber when left out, Plaster, City, Clapboard)
   "battleArena": "Forest",       // optional: the stage its battles are fought on (see below)
   "arenaType": "Rock",           // optional: for a Gym or League arena, the type its hall is themed on
-  "hall": "League",              // optional: the look of a hall with no type (League, Champion, HallOfFame; see "A room of the League" below)
+  "hall": "League",              // optional: the look of a hall with no type (League, Champion, HallOfFame; see "A room of the League" below), or a clothing floor's finish (StoreStone, StoreBright, StoreBrass, StoreSea; plan 47 · WD7a)
   "evolutionSites": [ "Moss Rock" ], // optional: places some Pokémon evolve at when they level up here (Moss Rock, Ice Rock, Magnetic Field, Stone Arch)
   "puzzle": "EternaClock",       // optional: a Gym's puzzle (EternaClock, VeilstoneBags, HearthomeRoom1, HearthomeRoom2, PastoriaWater, CanalaveLifts, SunyshoreGears1 to 3, a League lift; see below)
   "width": 40, "height": 34,
