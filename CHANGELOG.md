@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- The clothing floors of Veilstone's, Celadon's, Goldenrod's and Lilycove's department stores are each a floor of their own now: their own shape, cool stone in Veilstone, bright white and mint in Celadon, brick and honey parquet in Goldenrod and sea blue and white in Lilycove, with rails of clothes, dressed mannequins, hat stands, shelves of folded clothes and shoe displays on show. The clerks and dyers stand somewhere else on each floor, and each dyer has a parting word of their own.
 - Pescărușa has a real harbour now: a stone quay wall with bollards, a jetty on piles and fishing boats, with the boatman at the quay's edge. Its casino has a sign, a dome and windows that light up after dark.
 - The Ielele's meadow in the delta has reed beds along the water and a fairy ring of mushrooms where the fairies dance.
 - Around Vatra Nucului the horizon to the south is a wooded rise instead of a pale strip, and evenings in Carpathia, Galar and Paldea are a gentler gold instead of pink.

@@ -223,6 +223,10 @@
         "League",
         "Champion",
         "HallOfFame",
+        "StoreStone",
+        "StoreBright",
+        "StoreBrass",
+        "StoreSea",
         null
       ]
     },
@@ -1135,7 +1139,12 @@
               "Campfire",
               "GrandTree",
               "ArenaPost",
-              "ZonePost"
+              "ZonePost",
+              "GarmentRail",
+              "Mannequin",
+              "HatStand",
+              "FoldedShelf",
+              "ShoeDisplay"
             ]
           },
           "x": {

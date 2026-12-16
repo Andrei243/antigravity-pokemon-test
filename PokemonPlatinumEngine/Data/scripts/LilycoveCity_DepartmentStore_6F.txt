@@ -23,5 +23,5 @@ script Dyer
   say "The sea gives me ideas for colours. Shall I try one on your clothes?"
   wardrobe dye "lilycove"
   speaker "Dyer"
-  say "Give it a little while to dry, and the colour will stay."
+  say "Let the sea breeze dry it, and the colour will hold through every wave."
   end

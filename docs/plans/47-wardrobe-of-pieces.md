@@ -156,6 +156,41 @@ before the answer.
     regions; turntables of the new hat kinds on both players (Beanie, Visor, Headband, Bandana, WideHat, Fedora,
     Cowboy, Bow), chibi and grown; a ball of a scattered garment in the field (deep snow on Route 217 above all).
 
+### WD7a, second sitting: the floors made each their own (2026-12-16)
+
+The user found Celadon's, Goldenrod's and Lilycove's floors the same room and Veilstone's the same but for its
+escalators, with no clothes on show: "they should differ, I leave it to you to decide how".
+
+- **A plan of its own to each floor**, within its store's other floors' rules (the back wall three rows deep; the lift
+  where the store's lift stands on its other floors, as near as the room lets): Veilstone 22 by 15, its escalators and
+  lift where they were, a ring of fittings round its stairwell; Celadon 14 by 16, tall like its fifth floor, the lift
+  in the west of the back wall; Goldenrod 25 by 13, wide like its sixth, the lift in the east; Lilycove 18 by 12, the
+  lift at the west end. The clerk, the dyer and both shoppers stand somewhere else on every floor, the clerk and the
+  dyer each behind a counter of their own placing (a counter across the floor or along it).
+- **A finish to each** (`HallStyle.StoreStone`, `StoreBright`, `StoreBrass`, `StoreSea`, the map's `hall`; the
+  room stays `PokeMart`): Veilstone cool stone flags and a wood wainscot, Celadon white and mint tiles and green,
+  Goldenrod honey parquet under brick walls with a brass rail, Lilycove white and pale blue tiles with a sea-blue
+  lozenge under waves; the counters take the finish's colour (style guide, "Rooms", "The clothing floors").
+- **Clothes on show**: five fittings at the end of `PropType` (`GarmentRail`, `Mannequin`, `HatStand`,
+  `FoldedShelf`, `ShoeDisplay`), painted by `Graphics/StoreArt.cs` in each finish's wood, metal and eight cloths,
+  blocking nothing by themselves; 15 to 22 of them to a floor.
+- **The dyers' last lines** differ floor by floor (rewritten in place, so no line's key moved; English and Romanian).
+- **Old saves**: no world version was raised. The clerks' and dyers' places behind the counters were laid over tiles
+  nobody could stand on before (the old counters' pockets, walls, or ground the old 15 by 12 rooms didn't have), so
+  every tile open in the old floors is open and reached from the lift today or taken by something (checked once
+  against the old maps by script). A save on a taken tile, or beyond Celadon's narrower walls, is moved by
+  `SaveData.PlaceOn`: the three imported lifts reach their floors by a script's warp, so no warp leads back in, and
+  `PlaceOn` now falls back to `SaveData.SteppedInto`, the open tile the room's first way out is stepped into from
+  (`AGameSavedOnATileTakenNowWakesWhereTheLiftIsReached`; before, such a save kept its tile, in a wall). A save on a
+  tile where a shopper stands now wakes on the shopper's tile, as any save under a person does.
+  The lifts put the player down inside each floor's own door (the three imported stores' lift scripts changed their
+  tile; `TheLiftPutsThePlayerDownInsideTheFloorsDoor`).
+- **Tests**: `EachFloorHasItsOwnPlanFinishAndClothesOnShow`, `TheFittingsWallsAndFloorsAreEachFinishsOwn`, the two
+  above, the counters' test widened to a counter on any side; the fittings in BuildingTests' list of things that stand
+  on the floor.
+- **Still owed**: the voices of the four dyers' new last lines (stale until generated); the fittings carry no garment
+  of the floor's own stock (they are dressed from the finish's cloths, not from `clothes.json`).
+
 ### The placements, for the user to confirm
 
 **Sinnoh**
@@ -365,6 +400,6 @@ before the answer.
 - [ ] WD4 · New shapes
 - [ ] WD5 · The grown player
 - [ ] WD6 · Optional
-- [~] WD7 · The clothing floors: **WD7a built** (the grid stores, 2026-12-06; its 60 placements wait for the user), **WD7b built** (the drawn stores and the mall, 2026-12-06; its 60 placements wait for the user), WD7c open (**answered 2026-12-01**: the eleven questions at their defaults, and about 15 more garments to every region scattered in its land as gifts and finds, [ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md); proposal written 2026-11-22, [WD-clothing-floors.md](decisions/WD-clothing-floors.md); its questions answered)
+- [~] WD7 · The clothing floors: **WD7a built** (the grid stores, 2026-12-06; the floors made each their own in a second sitting, 2026-12-16; its 60 placements wait for the user), **WD7b built** (the drawn stores and the mall, 2026-12-06; its 60 placements wait for the user), WD7c open (**answered 2026-12-01**: the eleven questions at their defaults, and about 15 more garments to every region scattered in its land as gifts and finds, [ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md); proposal written 2026-11-22, [WD-clothing-floors.md](decisions/WD-clothing-floors.md); its questions answered)
 
 Built before the plan, as drafts (2026-11-12, uncommitted when this was written): `tools/BlenderAnim/blender/sculptkit.py` (a model built a piece at a time, zones, `cut`, decals on another piece), `sculpts/hero.py` (the 18 pieces and the file's format in its header) and `sculpts/hero_outfits.py` (the board).

@@ -3007,16 +3007,16 @@ way 1, from answer 1
   ? What will it be? = Spiced Flatbread, 1,500
   = VAR_TEMP_1 0 -> 1
 === CeladonCity_DepartmentStore_6F.Clerk
-from Clerk at 3,5 of CeladonCity_DepartmentStore_6F
+from Clerk at 11,5 of CeladonCity_DepartmentStore_6F
 way -
   Clerk> Welcome to Kanto Classics! Caps, visors and tees in the colours of our towns.
   Clerk> Thank you, and enjoy your day in Celadon!
   * open Wardrobe celadon
 === CeladonCity_DepartmentStore_6F.Dyer
-from Dyer at 11,5 of CeladonCity_DepartmentStore_6F
+from Dyer at 1,12 of CeladonCity_DepartmentStore_6F
 way -
   Dyer> A garment, a berry and a little money. I'll dye it any colour you please.
-  Dyer> Give it a little while to dry, and the colour will stay.
+  Dyer> Done! Let it dry in the sun by the window, and it will keep that colour for good.
   * open Wardrobe dye:celadon
 === CelesticPokemonCenter.Pokefan
 from Pokéfan at 3,8 of CelesticPokemonCenter
@@ -5215,16 +5215,16 @@ way 1, from answer 1
   Receptionist> Very well. The board changes every day, so do look in again!
   ? There's also the trade board, where Trainers far and wide post the trades they'd like. Would you care to see it? = No
 === Goldenrod_DeptStore_7F.Clerk
-from Clerk at 3,5 of Goldenrod_DeptStore_7F
+from Clerk at 22,5 of Goldenrod_DeptStore_7F
 way -
   Clerk> Welcome to Johto Wear! Old styles and new, all under one roof.
   Clerk> Please come again soon!
   * open Wardrobe goldenrod
 === Goldenrod_DeptStore_7F.Dyer
-from Dyer at 11,5 of Goldenrod_DeptStore_7F
+from Dyer at 3,4 of Goldenrod_DeptStore_7F
 way -
   Dyer> Goldenrod has every colour you can think of. Which shall it be?
-  Dyer> Give it a little while to dry, and the colour will stay.
+  Dyer> There! Give it an hour to settle, and the colour won't run however often you wash it.
   * open Wardrobe dye:goldenrod
 === GrandLakeRoute213EastHouse.Traveller
 from Guest at 8,5 of GrandLakeRoute213EastHouse
@@ -7037,16 +7037,16 @@ from Iono at 6,3 of Levincia_GymTest
 way -
   Iono> A challenger who isn't a student yet? The chat says enrol at the academy first! Then come back, okay?
 === LilycoveCity_DepartmentStore_6F.Clerk
-from Clerk at 3,5 of LilycoveCity_DepartmentStore_6F
+from Clerk at 16,6 of LilycoveCity_DepartmentStore_6F
 way -
   Clerk> Welcome to Hoenn Wear! Everything for sea and sun.
   Clerk> Enjoy the sunshine!
   * open Wardrobe lilycove
 === LilycoveCity_DepartmentStore_6F.Dyer
-from Dyer at 11,5 of LilycoveCity_DepartmentStore_6F
+from Dyer at 12,4 of LilycoveCity_DepartmentStore_6F
 way -
   Dyer> The sea gives me ideas for colours. Shall I try one on your clothes?
-  Dyer> Give it a little while to dry, and the colour will stay.
+  Dyer> Let the sea breeze dry it, and the colour will hold through every wave.
   * open Wardrobe dye:lilycove
 === LockworkCellHoenn.Admin
 from Rafe Ottoline at 6,4 of LockworkCellHoenn
@@ -11897,16 +11897,16 @@ way 1, from answer 1
   * warp VeilstoneStoreWear 15 3
   = VAR_MAP_LOCAL_0x00 0 -> 7
 === VeilstoneStoreWear.Clerk
-from Clerk at 3,5 of VeilstoneStoreWear
+from Clerk at 19,4 of VeilstoneStoreWear
 way -
   Clerk> Welcome to Sinnoh Wear! Snowpoint knits, Pastoria visors, colours from every corner of the region.
   Clerk> Thank you for visiting. Dress warmly out there!
   * open Wardrobe veilstone
 === VeilstoneStoreWear.Dyer
-from Dyer at 18,5 of VeilstoneStoreWear
+from Dyer at 2,5 of VeilstoneStoreWear
 way -
   Dyer> Bring me a garment and a berry, and I'll give it a colour all your own.
-  Dyer> Give it a little while to dry, and the colour will stay.
+  Dyer> Hang it somewhere cool tonight. By morning the colour will have set.
   * open Wardrobe dye:veilstone
 === VistaLighthouse.Binoculars
 from the sign at 6,3 of VistaLighthouse
@@ -15302,7 +15302,7 @@ way 0
   > Which floor?
   ? Which floor? = 6F
   * anim elevator up 4
-  * warp CeladonCity_DepartmentStore_6F 7 3
+  * warp CeladonCity_DepartmentStore_6F 6 3
   = VAR_ELEVATOR_FLOOR 0 -> 6
   = VAR_TEMP_1 0 -> 6
 way 5, from answer 1
@@ -25392,7 +25392,7 @@ way 0
   Attendant> Here we are. Please come again!
   ? Welcome. Which floor would you like? = 7F
   * anim elevator up 4
-  * warp Goldenrod_DeptStore_7F 7 3
+  * warp Goldenrod_DeptStore_7F 18 3
   = VAR_GOLDENROD_STORE_LIFT_FLOOR 0 -> 8
   = VAR_TEMP_1 0 -> 8
 way 5, from answer 1
