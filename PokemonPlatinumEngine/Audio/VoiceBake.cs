@@ -37,6 +37,10 @@ public static class VoiceBake
     /// <summary>Words a second a line can be spoken at; outside them the take has gone wrong (a word skipped or repeated, a long gap).</summary>
     public const double SlowestWords = 0.8, FastestWords = 6.0;
 
+    /// <summary>A line of up to <see cref="ShortLine"/> words is cut so close that its pace reads a little higher than a long line's: it may be said at this many words a second.</summary>
+    public const double FastestShortWords = 7.5;
+    public const int ShortLine = 10;
+
     /// <summary>
     /// Cleans a take: <paramref name="samples"/> at <paramref name="rate"/>, mono. <paramref name="text"/> is what it says
     /// (null for no check of its length). The result is at <paramref name="outRate"/> (the DS's rate the game plays voices
@@ -107,7 +111,7 @@ public static class VoiceBake
         // A line of a word or two is said in about a second whatever it is
         wordsPerSecond = words / Math.Max(seconds - 0.25, 0.1);
         if (words <= 2) return seconds is > 0.2 and < 4;
-        return wordsPerSecond is >= SlowestWords and <= FastestWords;
+        return wordsPerSecond >= SlowestWords && wordsPerSecond <= (words <= ShortLine ? FastestShortWords : FastestWords);
     }
 
     /// <summary>A second-order Butterworth high-pass, in place.</summary>
