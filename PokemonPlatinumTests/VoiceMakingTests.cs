@@ -196,6 +196,15 @@ public sealed class VoiceMakingTests : IDisposable
     }
 
     [Fact]
+    public void AShortLineMayBeSaidAHairFasterThanALongOne()
+    {
+        // Six words over 1.2 s (the trimmed take of a short line) fit; twelve words at a pace as quick do not
+        Assert.True(VoiceBake.Fits("Să nu-mi mai stai în cale.", 1.2, out _));
+        Assert.False(VoiceBake.Fits("unu doi trei patru cinci șase șapte opt nouă zece unsprezece doisprezece", 1.9, out _));
+        Assert.False(VoiceBake.Fits("Să nu-mi mai stai în cale.", 0.6, out _));
+    }
+
+    [Fact]
     public void TheBakeTakesOutTheRumbleAndSoftensAThump()
     {
         int rate = 48000;
