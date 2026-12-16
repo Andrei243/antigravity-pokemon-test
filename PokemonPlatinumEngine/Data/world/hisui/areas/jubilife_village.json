@@ -38,7 +38,7 @@
     { "id": "villager", "looks": "old_woman", "movement": "look_east", "x": 41, "z": 32, "facing": 3, "rangeX": 0, "rangeZ": 0, "script": "" },
     { "id": "stallholder", "looks": "hisui_stallholder", "movement": "look_south", "x": 64, "z": 21, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
     { "id": "potter", "looks": "hisui_potter", "movement": "look_south", "x": 72, "z": 21, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
-    { "id": "smith", "looks": "hisui_smith", "movement": "look_west", "x": 20, "z": 35, "facing": 2, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "smith", "looks": "hisui_smith", "movement": "look_north", "x": 19, "z": 37, "facing": 0, "rangeX": 0, "rangeZ": 0, "script": "" },
     { "id": "bath_keeper", "looks": "hisui_bath_keeper", "movement": "look_south", "x": 70, "z": 17, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
     { "id": "washer", "looks": "hisui_washer", "movement": "look_north", "x": 64, "z": 47, "facing": 0, "rangeX": 0, "rangeZ": 0, "script": "" },
     { "id": "pond_child", "looks": "hisui_child", "movement": "look_east", "x": 65, "z": 53, "facing": 3, "rangeX": 0, "rangeZ": 0, "script": "" },
