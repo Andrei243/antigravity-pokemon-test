@@ -8,7 +8,7 @@
   "markers": [
     { "name": "plateau_top", "at": [350, 64, 190], "yaw": 270 },
     { "name": "great_face", "at": [250, 64, 124], "yaw": 0 },
-    { "name": "plateau_edge", "at": [280, 64, 100], "yaw": 0 }
+    { "name": "plateau_edge", "at": [280, 64, 100], "yaw": 180 }
   ],
   "triggers": [
     // I-3: before the great face at two badges, Ruxandra and the zburător's way

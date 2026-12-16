@@ -144,6 +144,8 @@
     { "name": "the woods along the west bank", "polygon": [[-500, 556], [-462, 556], [-462, 742], [-500, 742]], "spacing": 5, "fill": 0.85, "pines": 0.3, "seed": 467 },
     { "name": "the oaks over the far bank", "polygon": [[-206, 380], [-180, 380], [-180, 736], [-206, 736]], "spacing": 6, "fill": 0.8, "pines": 0.2, "seed": 491 },
     { "name": "the poplars along the great river", "polygon": [[-470, 722], [-250, 722], [-250, 730], [-470, 730]], "spacing": 9, "fill": 0.5, "pines": 0, "seed": 499 },
-    { "name": "the willows on the river bank", "polygon": [[-262, 676], [-252, 676], [-252, 716], [-262, 716]], "spacing": 5, "fill": 0.6, "pines": 0, "seed": 479 }
+    { "name": "the willows on the river bank", "polygon": [[-262, 676], [-252, 676], [-252, 716], [-262, 716]], "spacing": 5, "fill": 0.6, "pines": 0, "seed": 479 },
+    // (plan 46, the CP fixes) the woods on the rise beyond the great river, which close the view south
+    { "name": "the woods beyond the great river", "polygon": [[-540, 784], [-150, 784], [-150, 804], [-540, 804]], "spacing": 6, "fill": 0.85, "pines": 0.35, "seed": 503 }
   ]
 }

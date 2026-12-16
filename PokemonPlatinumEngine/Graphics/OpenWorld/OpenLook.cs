@@ -31,7 +31,7 @@ internal static class OpenLook
         var rig = ArtLook.BattleRig(hour);
         // Lit glass glows after dark as the field's does (plan 32 · OW9's buildings): a battle's rig lights none
         var field = ArtLook.FieldRig(hour, indoors: false);
-        return rig with
+        rig = rig with
         {
             FogNear = FogNear, FogFar = FogFar, FogAmount = FogAmount,
             // A camera low behind the player is no diorama: no tilt-shift, no wide blur
@@ -43,6 +43,44 @@ internal static class OpenLook
                 AoStrength = MathF.Max(rig.Post.AoStrength, 0.6f), Saturation = rig.Post.Saturation * 0.94f
             },
             LampGlow = field.LampGlow, HomeGlow = field.HomeGlow
+        };
+        return Calmed(rig, EveningShare(hour));
+    }
+
+    /// <summary>How much of the hour is the evening's (style guide, "Open world", "The light"): 1 from 17:30 to 19:30, eased over the hour round each end.</summary>
+    public static float EveningShare(float hour)
+    {
+        hour = ((hour % 24f) + 24f) % 24f;
+        float rise = Math.Clamp(hour - 16.5f, 0f, 1f), fall = Math.Clamp(20.5f - hour, 0f, 1f);
+        float t = MathF.Min(rise, fall);
+        return t * t * (3f - 2f * t);
+    }
+
+    /// <summary>The evening's rig held back over a whole land by <paramref name="share"/>: its sun, sky light and haze toward neutrals of their own brightness, its colour quieter. Nought hands the rig back to the bit.</summary>
+    static LightRig Calmed(LightRig rig, float share)
+    {
+        if (share <= 0f) return rig;
+        static Vector3 Toward(Vector3 c, Vector3 tint, float t)
+        {
+            float lum = 0.299f * c.X + 0.587f * c.Y + 0.114f * c.Z;
+            float tl = 0.299f * tint.X + 0.587f * tint.Y + 0.114f * tint.Z;
+            return Vector3.Lerp(c, tint * (lum / tl), t);
+        }
+        return rig with
+        {
+            Light = rig.Light with
+            {
+                SunColor = Toward(rig.Light.SunColor, new Vector3(1.0f, 0.88f, 0.72f), 0.5f * share),
+                SkyAmbient = Toward(rig.Light.SkyAmbient, new Vector3(0.9f, 0.92f, 1.0f), 0.6f * share),
+                GroundAmbient = Toward(rig.Light.GroundAmbient, new Vector3(0.96f, 0.94f, 0.9f), 0.5f * share)
+            },
+            FogColor = Toward(rig.FogColor, new Vector3(0.64f, 0.62f, 0.66f), 0.55f * share),
+            Post = rig.Post with
+            {
+                Saturation = rig.Post.Saturation * (1f - 0.08f * share),
+                ShadowTint = Vector3.Lerp(rig.Post.ShadowTint, Vector3.One, 0.5f * share),
+                HighlightTint = Vector3.Lerp(rig.Post.HighlightTint, Vector3.One, 0.5f * share)
+            }
         };
     }
 

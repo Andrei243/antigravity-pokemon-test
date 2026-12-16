@@ -22,7 +22,11 @@
     { "kind": "plateau", "name": "the hills before the gorge, west", "polygon": [[-516, 356], [-366, 356], [-366, 386], [-516, 386]], "height": 14, "falloff": 8 },
     { "kind": "plateau", "name": "the hills before the gorge, east", "polygon": [[-334, 356], [-268, 356], [-268, 386], [-334, 386]], "height": 14, "falloff": 8 },
     { "kind": "plateau", "name": "the hills west of Route 1", "polygon": [[-516, 356], [-388, 356], [-388, 470], [-516, 470]], "height": 12, "falloff": 8 },
-    { "kind": "plateau", "name": "the far bank's bluffs", "polygon": [[-210, 356], [-176, 356], [-176, 740], [-210, 740]], "height": 10, "falloff": 6 }
+    { "kind": "plateau", "name": "the far bank's bluffs", "polygon": [[-210, 356], [-176, 356], [-176, 740], [-210, 740]], "height": 10, "falloff": 6 },
+    // (plan 46, the CP fixes) the great river's south bank rising to a wooded rise at the bake's edge, so that what is
+    // looked at south over the river is a hill with woods on it and never the empty strip between the last chunk baked
+    // and the land beyond the region (a pale band along the horizon in every shot south of the square)
+    { "kind": "plateau", "name": "the rise beyond the great river", "polygon": [[-560, 798], [-140, 798], [-140, 806], [-560, 806]], "height": 11, "falloff": 22 }
   ],
   "paint": [
     // The square round the walnut tree, packed earth
