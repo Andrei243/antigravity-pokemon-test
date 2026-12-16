@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Hisui's Jubilife Village is busier: a market of three stalls on Floaro Main Street, a well and a bell post by Galaxy Hall, a smithy with its forge, a bathhouse, a pond, a rabbit pen, hay, firewood, washing lines and a dyer's rack. Nine new villagers have something to say, a few Pokémon wander about, the street lamps are paper lanterns, smoke rises from the chimneys, butterflies flutter over the grass by day and fireflies after dark.
 - Standing by the sea, as on the beach below the lab on Melemele, the ground no longer vanishes into a flat dark green a few seconds after arriving.
 - The clothing floors of Veilstone's, Celadon's, Goldenrod's and Lilycove's department stores are each a floor of their own now: their own shape, cool stone in Veilstone, bright white and mint in Celadon, brick and honey parquet in Goldenrod and sea blue and white in Lilycove, with rails of clothes, dressed mannequins, hat stands, shelves of folded clothes and shoe displays on show. The clerks and dyers stand somewhere else on each floor, and each dyer has a parting word of their own.
 - Pescărușa has a real harbour now: a stone quay wall with bollards, a jetty on piles and fishing boats, with the boatman at the quay's edge. Its casino has a sign, a dome and windows that light up after dark.

@@ -435,6 +435,21 @@ public enum PropType
     HatStand,
     FoldedShelf,
     ShoeDisplay,
+    /// <summary>
+    /// Jubilife Village's life (plan 23 · Z17, life; style guide, "Props", "Hisui's village"; <c>Landmarks.Village.cs</c>),
+    /// our own drawing, laid by an overlay's <c>props</c>: a market stall under a striped awning (two tiles), a stone well
+    /// with its windlass, a stack of hay, a drying rack of dyed cloth (two tiles), a line of washing between two posts
+    /// (walked under: it blocks nothing), a stack of firewood, a post with a bell under its little roof and a smith's open
+    /// forge with its anvil, whose fire glows after dark. All but the washing block their tiles.
+    /// </summary>
+    MarketStall,
+    VillageWell,
+    HayStack,
+    DryingRack,
+    LaundryLine,
+    Firewood,
+    BellPost,
+    Forge,
 }
 
 /// <summary>A piece of furniture or decoration placed in a room, covering a rectangle of tiles.</summary>
@@ -457,7 +472,8 @@ public sealed class Prop
 
     /// <summary>Whether it blocks every tile it covers. A conveyor and its gantry stand over open ground: the world says which of their tiles block.</summary>
     // Lumiose City's tower (plan 23 · Z2) is appended past the decorations and blocks all the same: nothing walks through it
-    public bool IsSolid => Type < PropType.Rug && Type is not (PropType.Conveyor or PropType.Gantry) || Type is PropType.PrismTower or PropType.PosterWall or PropType.CampTent or PropType.Campfire or PropType.GrandTree or PropType.ArenaPost or PropType.ZonePost;
+    public bool IsSolid => Type < PropType.Rug && Type is not (PropType.Conveyor or PropType.Gantry) || Type is PropType.PrismTower or PropType.PosterWall or PropType.CampTent or PropType.Campfire or PropType.GrandTree or PropType.ArenaPost or PropType.ZonePost
+        or PropType.MarketStall or PropType.VillageWell or PropType.HayStack or PropType.DryingRack or PropType.Firewood or PropType.BellPost or PropType.Forge;
 
     /// <summary>Reception and shop counters: you can talk to whoever stands behind them.</summary>
     public bool IsCounter => Type is PropType.Counter or PropType.LabDesk;

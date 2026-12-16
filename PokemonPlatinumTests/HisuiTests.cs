@@ -480,4 +480,37 @@ public class HisuiTests
         runner.Start(library.Find(script, file)!, null);
         runner.RunToEnd();
     }
+
+    [Fact]
+    public void TheVillagesLifeStandsAndItsAirFliesOnlyWhereItsOverlaySays()
+    {
+        // Plan 23 · Z17, life: the market, the well, the forge and the rest laid by the overlay, the new people and
+        // Pokémon on the map, and butterflies by day and fireflies after dark over the village's grass alone
+        var village = Overworld;
+        foreach (var type in new[] { PropType.MarketStall, PropType.VillageWell, PropType.HayStack, PropType.DryingRack, PropType.LaundryLine, PropType.Firewood, PropType.BellPost, PropType.Forge })
+            Assert.Contains(village.Props, p => p.Type == type);
+        foreach (var key in new[] { "stallholder", "smith", "elder", "pen_buneary_1", "smithy_machop" })
+            Assert.Contains(village.Everyone, n => n.Key == key);
+        Assert.True(village.AreaAt(47, 30)!.AirLife);
+        var life = new PokemonPlatinumEngine.Graphics.FieldLife();
+        life.Advance(3f);
+        List<PokemonPlatinumEngine.Graphics.LifeQuad> At(Map map, float x, float z, float hour, FieldWeather weather = FieldWeather.Clear)
+        {
+            var quads = new List<PokemonPlatinumEngine.Graphics.LifeQuad>();
+            life.AirQuads(map, x, z, hour, weather, (_, _) => 0f, quads);
+            return quads;
+        }
+        var day = At(village, 30, 50, 12f);
+        Assert.NotEmpty(day);
+        Assert.All(day, q => Assert.False(q.Glows));
+        Assert.True(day.Count <= PokemonPlatinumEngine.Graphics.FieldLife.MostInTheAir);
+        var night = At(village, 30, 50, 22f);
+        Assert.NotEmpty(night);
+        Assert.All(night, q => Assert.True(q.Glows));
+        Assert.Empty(At(village, 30, 50, 19f));
+        Assert.Empty(At(village, 30, 50, 12f, FieldWeather.Rain));
+        Assert.Empty(At(BuiltMaps.Value["ObsidianFieldlands"], 40, 40, 12f));
+        // The same moment draws the same air
+        Assert.Equal(day, At(village, 30, 50, 12f));
+    }
 }

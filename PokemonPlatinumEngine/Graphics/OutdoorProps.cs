@@ -70,6 +70,11 @@ internal static class OutdoorProps
             kit.Origin = new Vector3(prop.X, Relief.At(map, prop.X + prop.Width / 2f, prop.Y + prop.Depth / 2f), prop.Y);
             switch (prop.Type)
             {
+                // In Hisui's past a street lamp is a post with a paper lantern (plan 23 · Z17, life), never iron
+                case PropType.LampPost when map.ArchitectureAt(prop.X, prop.Y) == Architecture.Hisuian:
+                    kit.Sprite(kit.Face("hisui.lantern", Landmarks.LanternWidth, LampHeight, Landmarks.PaintVillageLantern), 16, 16);
+                    LampLight(kit, lamplight, LampHeight - Landmarks.LanternGlowDepth);
+                    break;
                 case PropType.LampPost:
                     kit.Sprite(kit.Face("lamp", 16, LampHeight, PaintLamp), 16, 16);
                     LampLight(kit, lamplight);
@@ -213,7 +218,7 @@ internal static class OutdoorProps
     // ------------------------------------------------------------------ light
 
     /// <summary>A round pool of light at the lamp's foot and a soft halo round its lantern.</summary>
-    private static void LampLight(KitBuilder kit, MeshBuilder lamplight)
+    private static void LampLight(KitBuilder kit, MeshBuilder lamplight, int haloAt = LampHeight - 9)
     {
         // The vertex colour scales the light: the pool is gentler than the glow texture's full strength
         const float pool = 1.9f, halo = 0.62f;
@@ -223,7 +228,7 @@ internal static class OutdoorProps
         lamplight.Quad(foot + new Vector3(-pool, 0, pool), foot + new Vector3(pool, 0, pool), foot + new Vector3(pool, 0, -pool), foot + new Vector3(-pool, 0, -pool),
             new(0, 1), new(1, 1), new(1, 0), new(0, 0), poolLevel, Vector3.UnitY);
 
-        var lantern = kit.At(16, LampHeight - 9, 17);
+        var lantern = kit.At(16, haloAt, 17);
         float up = halo * kit.VS;
         lamplight.Quad(lantern + new Vector3(-halo, -up, 0), lantern + new Vector3(halo, -up, 0), lantern + new Vector3(halo, up, 0), lantern + new Vector3(-halo, up, 0),
             new(0, 1), new(1, 1), new(1, 0), new(0, 0), haloLevel, Vector3.UnitZ);

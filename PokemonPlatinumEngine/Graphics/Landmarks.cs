@@ -50,6 +50,8 @@ internal static partial class Landmarks
     {
         int w = prop.Width * 32, d = prop.Depth * 32;
         bool snowy = map.ArchitectureAt(prop.X, prop.Y) == Architecture.Snow;
+        // Jubilife Village's life (plan 23 · Z17, life: Landmarks.Village.cs)
+        if (AddVillage(kit, prop, w, d)) return true;
         switch (prop.Type)
         {
             case PropType.Fountain:

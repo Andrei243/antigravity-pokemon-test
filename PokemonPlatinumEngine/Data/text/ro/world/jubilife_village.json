@@ -148,6 +148,294 @@
         ]
       }
     },
+    "stallholder": {
+      "name": {
+        "en": [
+          "Stallholder"
+        ],
+        "text": [
+          "Negustoreasă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Apples from the orchard, greens from the gardens! Fresh this morning, or my name isn't on the stall."
+        ],
+        "text": [
+          "Mere din livadă, verdețuri din grădini! Proaspete de azi-dimineață, sau nu mai stau la tarabă."
+        ]
+      }
+    },
+    "potter": {
+      "name": {
+        "en": [
+          "Potter"
+        ],
+        "text": [
+          "Olar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Every pot in the village came off my wheel. The clay by the river is good, if a Wooper doesn't sit in it first."
+        ],
+        "text": [
+          "Fiecare oală din sat a ieșit de pe roata mea. Lutul de la râu e bun, dacă nu stă vreun Wooper în el."
+        ]
+      }
+    },
+    "smith": {
+      "name": {
+        "en": [
+          "Smith"
+        ],
+        "text": [
+          "Fierar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Nails, hinges, a plough's share... the fire never gets a day off. Neither does my Machop, the poor lad."
+        ],
+        "text": [
+          "Cuie, balamale, un brăzdar de plug... focul nu are nicio zi liberă. Nici Machop-ul meu, bietul de el."
+        ]
+      }
+    },
+    "bath_keeper": {
+      "name": {
+        "en": [
+          "Bathhouse Keeper"
+        ],
+        "text": [
+          "Îngrijitoarea băii"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The bathhouse isn't open yet. Once the stove is mended, there's nothing like hot water after a day in the wilds."
+        ],
+        "text": [
+          "Baia încă nu e deschisă. Când se repară soba, nimic nu-i ca apa caldă după o zi în sălbăticie."
+        ]
+      }
+    },
+    "washer": {
+      "name": {
+        "en": [
+          "Washerwoman"
+        ],
+        "text": [
+          "Spălătoreasă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The Survey Corps come back with half the Fieldlands on their trousers. Good thing the sun dries quick up here."
+        ],
+        "text": [
+          "Corpul de Cercetare se întoarce cu jumătate din Câmpii pe pantaloni. Noroc că soarele usucă repede aici sus."
+        ]
+      }
+    },
+    "pond_child": {
+      "name": {
+        "en": [
+          "Girl"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I'm waiting for a Magikarp to jump. Grandpa says they can't do anything else, so it has to be soon!"
+        ],
+        "text": [
+          "Aștept să sară un Magikarp. Bunicul zice că altceva nu știu să facă, deci trebuie să fie curând!"
+        ]
+      }
+    },
+    "walker": {
+      "name": {
+        "en": [
+          "Villager"
+        ],
+        "text": [
+          "Sătean"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Floaro Main Street, they call it! A grand name for a muddy lane, but give it time. Give it a hundred years."
+        ],
+        "text": [
+          "Strada Mare Floaro, îi zic! Un nume măreț pentru o ulicioară plină de noroi, dar dați-i timp. O sută de ani."
+        ]
+      }
+    },
+    "farmhand": {
+      "name": {
+        "en": [
+          "Farmhand"
+        ],
+        "text": [
+          "Argat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Hay for the pastures, hay for the beds, hay in my boots. I've stopped asking where it all goes."
+        ],
+        "text": [
+          "Fân pentru pășuni, fân pentru paturi, fân în cizme. Am încetat să mai întreb unde se duce tot."
+        ]
+      }
+    },
+    "elder": {
+      "name": {
+        "en": [
+          "Elder"
+        ],
+        "text": [
+          "Bătrân"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "We dug this well the first summer, before there was a single roof. Water first, the old saying goes. Then walls."
+        ],
+        "text": [
+          "Fântâna asta am săpat-o în prima vară, înainte să fie vreun acoperiș. Întâi apa, zice vorba veche. Apoi zidurile."
+        ]
+      }
+    },
+    "pen_buneary_1": {
+      "name": {
+        "en": [
+          "Buneary"
+        ],
+        "text": [
+          "Buneary"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Buneary: Bun! Its ears twitch at every sound."
+        ],
+        "text": [
+          "Buneary: Bun! Își mișcă urechile la fiecare sunet."
+        ]
+      }
+    },
+    "pen_buneary_2": {
+      "name": {
+        "en": [
+          "Buneary"
+        ],
+        "text": [
+          "Buneary"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Buneary: Neary! It nibbles a carrot top."
+        ],
+        "text": [
+          "Buneary: Neary! Ronțăie o frunză de morcov."
+        ]
+      }
+    },
+    "street_starly": {
+      "name": {
+        "en": [
+          "Starly"
+        ],
+        "text": [
+          "Starly"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Starly: Chirp! It pecks at grain dropped from the market."
+        ],
+        "text": [
+          "Starly: Cip! Ciugulește grăunțe căzute de la piață."
+        ]
+      }
+    },
+    "yard_shinx": {
+      "name": {
+        "en": [
+          "Shinx"
+        ],
+        "text": [
+          "Shinx"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Shinx: Rrrinx! Its fur crackles. It wants to play."
+        ],
+        "text": [
+          "Shinx: Rrrinx! Blana îi pârâie. Vrea să se joace."
+        ]
+      }
+    },
+    "smithy_machop": {
+      "name": {
+        "en": [
+          "Machop"
+        ],
+        "text": [
+          "Machop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Machop: Mah! It carries an armful of firewood for the forge."
+        ],
+        "text": [
+          "Machop: Mah! Duce un braț de lemne pentru forjă."
+        ]
+      }
+    },
+    "tree_pachirisu": {
+      "name": {
+        "en": [
+          "Pachirisu"
+        ],
+        "text": [
+          "Pachirisu"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Pachirisu: Chipa! It has hidden an acorn somewhere and forgotten where."
+        ],
+        "text": [
+          "Pachirisu: Cipa! A ascuns o ghindă undeva și a uitat unde."
+        ]
+      }
+    },
+    "farm_wurmple": {
+      "name": {
+        "en": [
+          "Wurmple"
+        ],
+        "text": [
+          "Wurmple"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Wurmple: Wurm... It munches on a cabbage leaf. The farmer won't be pleased."
+        ],
+        "text": [
+          "Wurmple: Wurm... Ronțăie o frunză de varză. Fermierul n-o să fie încântat."
+        ]
+      }
+    },
     "jubilife_village.thatch_hat": {
       "name": {
         "en": [
