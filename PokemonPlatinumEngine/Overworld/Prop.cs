@@ -423,6 +423,18 @@ public enum PropType
     ArenaPost,
     /// <summary>A post at a Wild Zone's gate in the Lumiose era (plan 23 · Z22; style guide, "Props", "Wild Zone post"): dark steel with a lamp of green glass; it blocks its tile.</summary>
     ZonePost,
+    /// <summary>
+    /// The clothing floors' fittings (plan 47 · WD7a, second sitting; style guide, "Rooms", "The clothing floors";
+    /// <c>StoreArt</c>): a round rail of garments, a mannequin dressed on a stand, a stand of hats, a wall of folded
+    /// clothes in cubbies hung on the back wall and a low tiered stand of shoes, each in the colours of its room's
+    /// finish (<see cref="HallStyle.StoreStone"/> and the rest). Like every piece past the rug they block nothing by
+    /// themselves: the room's <c>solid</c> does.
+    /// </summary>
+    GarmentRail,
+    Mannequin,
+    HatStand,
+    FoldedShelf,
+    ShoeDisplay,
 }
 
 /// <summary>A piece of furniture or decoration placed in a room, covering a rectangle of tiles.</summary>

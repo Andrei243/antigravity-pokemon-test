@@ -32,7 +32,7 @@ label Down
 label Ride
   setvar VAR_ELEVATOR_FLOOR VAR_TEMP_1
 label Out
-  if var VAR_ELEVATOR_FLOOR == 6 warp "CeladonCity_DepartmentStore_6F" 7 3 down
+  if var VAR_ELEVATOR_FLOOR == 6 warp "CeladonCity_DepartmentStore_6F" 6 3 down
   if var VAR_ELEVATOR_FLOOR == 5 warp "CeladonCity_DepartmentStore_5F" 6 2 down
   if var VAR_ELEVATOR_FLOOR == 4 warp "CeladonCity_DepartmentStore_4F" 6 2 down
   if var VAR_ELEVATOR_FLOOR == 3 warp "CeladonCity_DepartmentStore_3F" 6 2 down

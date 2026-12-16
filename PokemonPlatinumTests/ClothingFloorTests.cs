@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.Data;
+using PokemonPlatinumEngine.Graphics;
 using PokemonPlatinumEngine.Overworld;
 using PokemonPlatinumEngine.Story;
 using PokemonPlatinumEngine.UI;
@@ -257,8 +258,171 @@ public class ClothingFloorTests
         var door = map.Warps.Single(w => w.TargetMap.Contains("Elevator"));
         var walked = WorldWalk.From(name => name == room ? map : MapDatabase.Get(name), new MapSpot(room, door.SourceX, door.SourceY + 1, Direction.Down))[map];
         Assert.Contains((door.SourceX, door.SourceY + 1), walked);
+        // Each stands behind a counter facing the floor and is spoken to across it, the counter's tile between
         foreach (var who in map.Everyone.Where(n => n.Script is "Clerk" or "Dyer"))
-            Assert.Contains(walked, t => Math.Abs(t.X - who.GridX) == 2 && t.Y == who.GridY);
+        {
+            var (dx, dy) = who.Facing switch { Direction.Up => (0, -1), Direction.Down => (0, 1), Direction.Left => (-1, 0), _ => (1, 0) };
+            Assert.Equal(TileBehavior.Counter, map.BehaviourAt(who.GridX + dx, who.GridY + dy));
+            Assert.Contains((who.GridX + 2 * dx, who.GridY + 2 * dy), walked);
+            // and nobody walks round behind the counter to them
+            Assert.DoesNotContain((who.GridX, who.GridY), walked);
+        }
+    }
+
+    /// <summary>
+    /// Each floor is a room of its own (plan 47 · WD7a, second sitting): its own size and plan, its own finish, its
+    /// own clerk's and dyer's places, and clothes on show on its floor (rails, mannequins, hats, folded shelves, shoes).
+    /// </summary>
+    [Fact]
+    public void EachFloorHasItsOwnPlanFinishAndClothesOnShow()
+    {
+        var maps = Rooms.Select(Room).ToList();
+        var shapes = maps.Select(m => string.Join("/", Enumerable.Range(0, m.Height).Select(y =>
+            new string(Enumerable.Range(0, m.Width).Select(x => m.IsSolid(x, y) ? '#' : '.').ToArray())))).ToList();
+        Assert.Equal(Rooms.Length, shapes.Distinct().Count());
+        Assert.Equal(Rooms.Length, maps.Select(m => (m.Width, m.Height)).Distinct().Count());
+        Assert.Equal(Rooms.Length, maps.Select(m => m.Hall).Distinct().Count());
+        Assert.All(maps, m => Assert.True(StoreArt.IsStore(m.Hall), $"{m.Name} has no store finish"));
+        foreach (string id in new[] { "clerk", "dyer", "shopper", "shopper_2" })
+            Assert.Equal(Rooms.Length, maps.Select(m => m.Everyone.Single(n => n.Id == id)).Select(n => (n.GridX, n.GridY)).Distinct().Count());
+        var clothes = new[] { PropType.GarmentRail, PropType.Mannequin, PropType.HatStand, PropType.FoldedShelf, PropType.ShoeDisplay };
+        foreach (var m in maps)
+        {
+            Assert.All(clothes, kind => Assert.Contains(m.Props, p => p.Type == kind));
+            Assert.True(m.Props.Count(p => clothes.Contains(p.Type)) >= 12, $"{m.Name} shows too few clothes");
+            // The fittings block nothing by themselves: the room's own plan does, under every one that stands on the floor
+            foreach (var p in m.Props.Where(p => clothes.Contains(p.Type) && p.Type != PropType.FoldedShelf))
+            {
+                Assert.False(p.IsSolid);
+                for (int y = p.Y; y < p.Y + p.Depth; y++)
+                    for (int x = p.X; x < p.X + p.Width; x++) Assert.True(m.IsSolid(x, y), $"{m.Name}: the {p.Type} at {x},{y} stands on open floor");
+            }
+        }
+    }
+
+    /// <summary>
+    /// The fittings and the walls and floors are painted in each finish's own colours (style guide, "Rooms", "The
+    /// clothing floors"): every fitting builds something in every room it stands in, its sprites are outlined cut-outs
+    /// with nothing see-through inside, and no two finishes paint a wall, a floor or a rail alike.
+    /// </summary>
+    [Fact]
+    public void TheFittingsWallsAndFloorsAreEachFinishsOwn()
+    {
+        var finishes = new[] { HallStyle.StoreStone, HallStyle.StoreBright, HallStyle.StoreBrass, HallStyle.StoreSea };
+        var walls = new List<string>();
+        var floors = new List<string>();
+        var rails = new List<string>();
+        foreach (var finish in finishes)
+        {
+            var wall = new PixelCanvas(64, PropModels.WallHeight);
+            GroundBaker.PaintWall(wall, InteriorStyle.PokeMart, 0, null, finish);
+            for (int y = 0; y < wall.Height; y++) Assert.Equal(wall.Get(20, y), wall.Get(36, y));
+            walls.Add(Picture(wall));
+            var floor = new PixelCanvas(64, 64);
+            for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++) floor.SetRaw(x, y, StoreArt.FloorTexel(finish, x, y));
+            floors.Add(Picture(floor));
+            var pal = StoreArt.Of(finish);
+            var rail = new PixelCanvas(60, 46);
+            StoreArt.PaintRail(rail, pal, 0);
+            rails.Add(Picture(rail));
+            foreach (var art in new[] { rail, Painted(24, 58, c => StoreArt.PaintMannequin(c, pal, 1)), Painted(24, 52, c => StoreArt.PaintHatStand(c, pal, 2)) })
+            {
+                // A cut-out: its corners clear, its middle column solid somewhere, every texel whole or nothing
+                Assert.False(art.IsOpaque(0, 0));
+                Assert.Contains(Enumerable.Range(0, art.Height), y => art.IsOpaque(art.Width / 2, y));
+                for (int y = 0; y < art.Height; y++)
+                    for (int x = 0; x < art.Width; x++) Assert.True(art.Get(x, y).A is 0 or 255);
+            }
+        }
+        Assert.Equal(finishes.Length, walls.Distinct().Count());
+        Assert.Equal(finishes.Length, floors.Distinct().Count());
+        Assert.Equal(finishes.Length, rails.Distinct().Count());
+
+        foreach (string name in Rooms)
+        {
+            var map = Room(name);
+            foreach (var prop in map.Props.Where(p => StoreArt.Builds(p)))
+            {
+                var kit = new KitBuilder(new ArtSheet(), 1.624f);
+                PropModels.Build(kit, prop, map);
+                Assert.True(kit.Solid.VertexCount + kit.Flat.VertexCount > 0, $"{name}: the {prop.Type} at {prop.X},{prop.Y} builds nothing");
+            }
+        }
+    }
+
+    private static PixelCanvas Painted(int w, int h, Action<PixelCanvas> paint)
+    {
+        var c = new PixelCanvas(w, h);
+        paint(c);
+        return c;
+    }
+
+    private static string Picture(PixelCanvas c) => string.Join(",", Enumerable.Range(0, c.Height).SelectMany(y => Enumerable.Range(0, c.Width).Select(x => c.Get(x, y))).Select(col => $"{col.R}.{col.G}.{col.B}.{col.A}"));
+
+    /// <summary>
+    /// Every open tile of a floor is walked to from inside the lift's door, but the clerk's and the dyer's own
+    /// places behind their counters: the floors were laid out again in the second sitting, and those places were laid
+    /// over tiles nobody could stand on before (the old counters' pockets, walls, or ground the old room didn't have),
+    /// so a game saved on any tile of the old floors that is still open walks out from there, and one saved on a tile
+    /// now taken by a fitting is put down inside the door by SaveData.PlaceOn, which moves a save off a solid tile.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(FloorRooms))]
+    public void EveryOpenTileOfAFloorIsReachedFromTheLift(string room)
+    {
+        var map = Room(room);
+        var door = map.Warps.Single(w => w.TargetMap.Contains("Elevator"));
+        var walked = WorldWalk.From(name => name == room ? map : MapDatabase.Get(name), new MapSpot(room, door.SourceX, door.SourceY + 1, Direction.Down))[map];
+        // The pockets behind the counters, each the open tiles joined to a clerk's or a dyer's own
+        var behind = new HashSet<(int X, int Y)>();
+        foreach (var who in map.Everyone.Where(n => n.Script is "Clerk" or "Dyer"))
+        {
+            var queue = new Queue<(int X, int Y)>();
+            queue.Enqueue((who.GridX, who.GridY));
+            while (queue.Count > 0)
+            {
+                var (x, y) = queue.Dequeue();
+                if (!map.InBounds(x, y) || map.IsSolid(x, y) || walked.Contains((x, y)) || !behind.Add((x, y))) continue;
+                queue.Enqueue((x + 1, y)); queue.Enqueue((x - 1, y)); queue.Enqueue((x, y + 1)); queue.Enqueue((x, y - 1));
+            }
+        }
+        for (int y = 3; y < map.Height; y++)
+            for (int x = 0; x < map.Width; x++)
+                if (!map.IsSolid(x, y) && map.GetWarpAt(x, y) == null && !map.Everyone.Any(n => n.GridX == x && n.GridY == y))
+                    Assert.True(walked.Contains((x, y)) || behind.Contains((x, y)), $"{room}: the open tile {x},{y} is shut off from the lift");
+        // and no pocket is more than the counter's own length: nobody's lost in a room behind the counter
+        Assert.True(behind.Count <= 16, $"{room}: {behind.Count} tiles behind the counters");
+    }
+
+    public static IEnumerable<object[]> FloorRooms() => Rooms.Select(r => new object[] { r });
+
+    /// <summary>The lift puts whoever rides it to a clothing floor down on the open tile inside that floor's door.</summary>
+    [Theory]
+    [InlineData("VeilstoneStoreElevator", "Attendant", "1", "VeilstoneStoreWear")]
+    [InlineData("celadon_city_department_store_elevator", "Panel", "0", "CeladonCity_DepartmentStore_6F")]
+    [InlineData("goldenrod_department_store_elevator", "Attendant", "0", "Goldenrod_DeptStore_7F")]
+    [InlineData("lilycove_city_department_store_elevator", "Attendant", "0", "LilycoveCity_DepartmentStore_6F")]
+    public void TheLiftPutsThePlayerDownInsideTheFloorsDoor(string place, string name, string answers, string room)
+    {
+        var host = new HeadlessScriptHost
+        {
+            Map = place switch
+            {
+                "VeilstoneStoreElevator" => Room("VeilstoneStoreElevator"),
+                "goldenrod_department_store_elevator" => BuiltOf("johto")["Goldenrod_DeptStore_Elevator"],
+                _ => null
+            }
+        };
+        foreach (string answer in answers.Split(',')) host.Answers.Enqueue(int.Parse(answer));
+        Run(ScriptLibrary.Default.In(place, name)!, place == "lilycove_city_department_store_elevator" ? new NPC { Name = "Lift Attendant" } : null, host);
+        if (place == "lilycove_city_department_store_elevator") Run(ScriptLibrary.Default.In(place, "Out")!, host: host);
+        string warp = host.Log.Single(l => l.StartsWith($"warp {room} ", StringComparison.Ordinal));
+        var words = warp.Split(' ');
+        int x = int.Parse(words[2]), y = int.Parse(words[3]);
+        var map = Room(room);
+        var door = map.Warps.Single(w => w.TargetMap.Contains("Elevator"));
+        Assert.Equal((door.SourceX, door.SourceY + 1), (x, y));
+        Assert.False(map.IsSolid(x, y));
     }
 
     [Theory]

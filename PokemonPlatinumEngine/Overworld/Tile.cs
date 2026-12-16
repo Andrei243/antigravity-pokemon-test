@@ -492,7 +492,20 @@ public enum HallStyle
     /// <summary>The Champion's room: white and gold.</summary>
     Champion,
     /// <summary>The Hall of Fame and the hallway to it: dark polished stone that mirrors whoever walks on it.</summary>
-    HallOfFame
+    HallOfFame,
+    /// <summary>
+    /// A store's clothing floor in its own finish (plan 47 · WD7a, second sitting; style guide, "Rooms", "The clothing
+    /// floors"): set by a map file's <c>hall</c> on a room of <see cref="InteriorStyle.PokeMart"/>, whose floor, walls,
+    /// counters and garments on show it colours; the room stays a Poké Mart in everything else. Veilstone's cool stone
+    /// and wood.
+    /// </summary>
+    StoreStone,
+    /// <summary>Celadon's bright city: white and mint tiles, a white wall with a band of the town's green.</summary>
+    StoreBright,
+    /// <summary>Goldenrod's warm brick and brass: honey parquet, a wall of brick over dark wood with a brass rail.</summary>
+    StoreBrass,
+    /// <summary>Lilycove's sea blue and white: white and pale blue tiles in a wave border, a white wall over sea blue.</summary>
+    StoreSea
 }
 
 public class Warp

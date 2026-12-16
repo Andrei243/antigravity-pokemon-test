@@ -4,167 +4,236 @@
   "bgmTrack": "hoenn/lilycove",
   "interior": "PokeMart",
   "trees": "Round",
-  "width": 15,
+  "hall": "StoreSea",
+  "width": 18,
   "height": 12,
   "ground": [
-    "###############",
-    "###############",
-    "###############",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "###############"
+    "##################",
+    "##################",
+    "##################",
+    "#________________#",
+    "#________________#",
+    "#________________#",
+    "#________________#",
+    "#________________#",
+    "#________________#",
+    "#________________#",
+    "#________________#",
+    "##################"
   ],
   "solid": [
-    "###############",
-    "###############",
-    "#######.#######",
-    "####.#...#.####",
-    "#...#.....#...#",
-    "#...#.....#...#",
-    "#...#.....#...#",
-    "#####.....#####",
-    "#.............#",
-    "#.##.......##.#",
-    "##...........##",
-    "###############"
+    "##################",
+    "##################",
+    "##.###############",
+    "#.........#...####",
+    "##........#...##.#",
+    "#...##.....###.#.#",
+    "#......###.....#.#",
+    "#..#..#...#....#.#",
+    "#.......##......##",
+    "#.##...........###",
+    "#...#....##..#...#",
+    "##################"
   ],
   "behaviours": [
-    { "x": 4, "y": 4, "width": 1, "depth": 3, "behaviour": "Counter" },
-    { "x": 10, "y": 4, "width": 1, "depth": 3, "behaviour": "Counter" },
-    { "x": 7, "y": 2, "width": 1, "depth": 1, "behaviour": "Door" },
-    { "x": 1, "y": 7, "width": 4, "depth": 1, "behaviour": "Counter" },
-    { "x": 10, "y": 7, "width": 4, "depth": 1, "behaviour": "Counter" }
+    { "x": 11, "y": 5, "width": 3, "depth": 1, "behaviour": "Counter" },
+    { "x": 15, "y": 5, "width": 1, "depth": 3, "behaviour": "Counter" },
+    { "x": 2, "y": 2, "width": 1, "depth": 1, "behaviour": "Door" }
   ],
   "props": [
     {
-      "type": "Wardrobe",
-      "x": 1,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Wardrobe",
-      "x": 2,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Wardrobe",
-      "x": 3,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Plant",
-      "x": 5,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Plant",
-      "x": 9,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Wardrobe",
-      "x": 11,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Wardrobe",
-      "x": 12,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Wardrobe",
-      "x": 13,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Counter",
+      "type": "FoldedShelf",
       "x": 4,
-      "y": 4,
-      "width": 1,
-      "depth": 3
+      "y": 2,
+      "width": 4,
+      "depth": 1
     },
     {
-      "type": "Counter",
+      "type": "FoldedShelf",
       "x": 10,
-      "y": 4,
-      "width": 1,
-      "depth": 3
-    },
-    {
-      "type": "Table",
-      "x": 2,
-      "y": 9,
-      "width": 2,
-      "depth": 1
-    },
-    {
-      "type": "Table",
-      "x": 11,
-      "y": 9,
-      "width": 2,
-      "depth": 1
-    },
-    {
-      "type": "Plant",
-      "x": 1,
-      "y": 10,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Plant",
-      "x": 13,
-      "y": 10,
-      "width": 1,
+      "y": 2,
+      "width": 4,
       "depth": 1
     },
     {
       "type": "Rug",
-      "x": 7,
+      "x": 2,
       "y": 3,
       "width": 1,
       "depth": 1
     },
     {
-      "type": "Counter",
+      "type": "HatStand",
+      "x": 10,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Mannequin",
+      "x": 14,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "HatStand",
+      "x": 15,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 16,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Mannequin",
       "x": 1,
-      "y": 7,
-      "width": 4,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ShoeDisplay",
+      "x": 10,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ShoeDisplay",
+      "x": 14,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Mannequin",
+      "x": 15,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 4,
+      "y": 5,
+      "width": 2,
       "depth": 1
     },
     {
       "type": "Counter",
+      "x": 11,
+      "y": 5,
+      "width": 3,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 15,
+      "y": 5,
+      "width": 1,
+      "depth": 3
+    },
+    {
+      "type": "Mannequin",
+      "x": 7,
+      "y": 6,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "HatStand",
+      "x": 8,
+      "y": 6,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Mannequin",
+      "x": 9,
+      "y": 6,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ShoeDisplay",
+      "x": 3,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 6,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
       "x": 10,
       "y": 7,
-      "width": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 8,
+      "y": 8,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 16,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 2,
+      "y": 9,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "ShoeDisplay",
+      "x": 15,
+      "y": 9,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Mannequin",
+      "x": 4,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 9,
+      "y": 10,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "HatStand",
+      "x": 13,
+      "y": 10,
+      "width": 1,
       "depth": 1
     }
   ],
   "warps": [
     {
-      "sourceX": 7,
+      "sourceX": 2,
       "sourceY": 2,
       "targetMap": "LilycoveCity_DepartmentStoreElevator",
       "targetX": 1,
@@ -174,7 +243,7 @@
   ],
   "signboards": [
     {
-      "x": 8,
+      "x": 3,
       "y": 2,
       "text": "6F: Hoenn Wear"
     }
@@ -184,27 +253,27 @@
       "id": "clerk",
       "name": "Clerk",
       "npcType": "Clerk",
-      "x": 3,
-      "y": 5,
-      "facing": "Right",
+      "x": 16,
+      "y": 6,
+      "facing": "Left",
       "script": "Clerk"
     },
     {
       "id": "dyer",
       "name": "Dyer",
       "npcType": "Lady",
-      "x": 11,
-      "y": 5,
-      "facing": "Left",
+      "x": 12,
+      "y": 4,
+      "facing": "Down",
       "script": "Dyer"
     },
     {
       "id": "shopper",
       "name": "Shopper",
       "npcType": "Lass",
-      "x": 6,
-      "y": 9,
-      "facing": "Up",
+      "x": 13,
+      "y": 7,
+      "facing": "Left",
       "dialog": [
         "I buy a new bandana every time I come back from the sea."
       ]
@@ -213,9 +282,9 @@
       "id": "shopper_2",
       "name": "Shopper",
       "npcType": "Gentleman",
-      "x": 9,
-      "y": 7,
-      "facing": "Left",
+      "x": 5,
+      "y": 9,
+      "facing": "Down",
       "dialog": [
         "Sailor stripes! I wore them for thirty years on the water."
       ]

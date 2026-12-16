@@ -14182,6 +14182,12 @@ user's answers of 2026-12-01.
   first (a Navy Beret bought in Lumiose is under Sinnoh), the given and the found under one heading, "FOUND". A
   boutique's list is as it was.
 - Garment names and descriptions are English only; the new rooms' and people's lines wait for their translation.
+- **The floors made each their own** (second sitting, 2026-12-16): each floor has its own plan, size and finish
+  (`HallStyle.StoreStone`, `StoreBright`, `StoreBrass`, `StoreSea`) and clothes on show (rails, mannequins, hat
+  stands, folded shelves, shoes), in our own colours. A finish changes only the floor, the wall strip and the counters'
+  colour: the room is a Poké Mart in everything else. No world version was raised for the new plans: the clerks' and
+  dyers' places behind their counters lie where nobody could stand on the old floors, so a save from before wakes on
+  an open tile reached from the lift, or is moved inside the door where its tile is taken.
 
 ## Carpathia's plateau towns (2026-12-06, plan 46 · CP20, its first sitting)
 
