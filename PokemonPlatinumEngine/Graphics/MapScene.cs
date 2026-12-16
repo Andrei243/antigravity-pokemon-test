@@ -322,6 +322,16 @@ internal sealed class MapScene
     /// it looks up must exist: see <see cref="Warm"/>).
     /// </summary>
     /// <param name="season">The season the field is baked in (plan 22 · U3): null for a region without seasons. A room takes none.</param>
+    /// <summary>
+    /// Smoke climbing from a chimney's top (plan 23 · Z17, life; style guide, "Props", "Hisui's village"): a card of four
+    /// frames standing on the chimney's mark, its puffs rising in whole texels as a fountain's water moves.
+    /// </summary>
+    private static void Smoke(KitBuilder kit, Vector3 chimneyTop)
+    {
+        kit.Origin = chimneyTop;
+        kit.Sprite(kit.Frames("hisui.smoke", Landmarks.SmokeWidth, Landmarks.SmokeHeight, Landmarks.MovingFrames, 3f, Landmarks.PaintChimneySmoke), 0f, 0f);
+    }
+
     public static Prepared Prepare(Map map, TileWindow? chunk = null, Core.Season? season = null)
     {
         var scene = new MapScene(map, chunk) { Season = map.IsIndoors ? null : season };
@@ -366,7 +376,14 @@ internal sealed class MapScene
             };
             // A building stands on the ground at the foot of its front wall
             foreach (var b in BuildingsIn(map, chunk))
-                BuildingModels.Add(kit, b, BuildingArt.StyleOf(b, map.ArchitectureAt(b.X0, b.Y0), GrownScale.Of(map)), targets, Relief.At(map, b.X0 + b.Width / 2f, b.Y1 + 0.5f));
+            {
+                int marked = kit.Marks.Count;
+                var town = map.ArchitectureAt(b.X0, b.Y0);
+                BuildingModels.Add(kit, b, BuildingArt.StyleOf(b, town, GrownScale.Of(map)), targets, Relief.At(map, b.X0 + b.Width / 2f, b.Y1 + 0.5f));
+                // Hisui's village keeps its hearths lit: smoke climbs from its chimneys (plan 23 · Z17, life)
+                if (town == Architecture.Hisuian && b.Model.Length == 0)
+                    for (int i = marked; i < kit.Marks.Count; i++) Smoke(kit, kit.Marks[i]);
+            }
             OutdoorProps.Add(kit, map, batches.For(SceneTextures.LampGlow, MeshPass.Light), chunk);
         }
 

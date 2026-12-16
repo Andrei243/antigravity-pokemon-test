@@ -696,7 +696,15 @@
               "Mannequin",
               "HatStand",
               "FoldedShelf",
-              "ShoeDisplay"
+              "ShoeDisplay",
+              "MarketStall",
+              "VillageWell",
+              "HayStack",
+              "DryingRack",
+              "LaundryLine",
+              "Firewood",
+              "BellPost",
+              "Forge"
             ]
           },
           "x": {

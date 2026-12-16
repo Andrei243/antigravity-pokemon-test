@@ -634,6 +634,8 @@ public sealed partial class WorldRenderer
         bool indoors = map.IsIndoors;
         float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map);
         lastWasIndoors = indoors;
+        // Where the air's life (plan 23 · Z17, life) flies: round the player, at the hour the picture is lit for
+        airAround = player != null ? (px, pz, hour) : null;
         // The weather where the player stands changes the light; the opening's fly-overs are always fair
         weather = player != null ? map.WeatherAt(player.GridX, player.GridY) : FieldWeather.Clear;
         // ... or the weather a photo borrows (plan 12 · Q16), which the place never learns of
@@ -1821,6 +1823,7 @@ public sealed partial class WorldRenderer
     // ------------------------------------------------------------------ life
 
     private readonly List<LifeQuad> lifeFlat = new(), lifeUpright = new();
+    private (float X, float Z, float Hour)? airAround;
 
     /// <summary>
     /// Footprints and rings lying on the ground, or dust, leaves and drops standing up: cells of the life atlas
@@ -1839,6 +1842,8 @@ public sealed partial class WorldRenderer
             Life.ThrowQuads(lifeUpright);
             // A frenzied Noble's fight (plan 23 · Z19)
             Life.NobleQuads((x, z) => Relief.At(map, x, z), lifeFlat, lifeUpright, MapScene.VerticalScaleOf(map));
+            // Butterflies and fireflies in a village's air (plan 23 · Z17, life)
+            if (airAround is { } air) Life.AirQuads(map, air.X, air.Z, air.Hour, weather, (x, z) => Relief.At(map, x, z), lifeUpright);
             sceneQuads.Clear();
             Life.SceneQuads(sceneQuads);
         }
@@ -1856,7 +1861,8 @@ public sealed partial class WorldRenderer
         {
             // Water thrown up catches the sky: it dims only half as far as the ground does
             bool wet = FieldLife.IsWet(q.Cell);
-            var tint = Dimmed(q.Tint, wet ? 0.5f + 0.5f * lit : lit);
+            // A firefly is light of its own (plan 23 · Z17, life): never dimmed
+            var tint = q.Glows ? q.Tint : Dimmed(q.Tint, wet ? 0.5f + 0.5f * lit : lit);
             // A mark (plan 21 · part r) is a block of two cells by two
             float span = FieldLife.IsMark(q.Cell) ? cell * 2 : cell;
             var src = new Rectangle(q.Cell % FieldLife.Columns * cell, q.Cell / FieldLife.Columns * cell, span, span);

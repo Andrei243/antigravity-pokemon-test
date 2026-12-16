@@ -69,6 +69,9 @@ public sealed class MapArea
     /// <summary>Its wild Pokémon may call for help (plan 14 · B5): its overlay's <c>callsForHelp</c>.</summary>
     public bool CallsForHelp { get; init; }
 
+    /// <summary>Butterflies by day and fireflies after dark fly in its air (plan 23 · Z17, life): its overlay's <c>airLife</c>.</summary>
+    public bool AirLife { get; init; }
+
     /// <summary>A ball may be thrown here from the field at a wild Pokémon in sight (plan 23 · Z18, <see cref="Overworld.FieldCatch"/>): its overlay's <c>fieldCatch</c>.</summary>
     public bool FieldCatch { get; init; }
 

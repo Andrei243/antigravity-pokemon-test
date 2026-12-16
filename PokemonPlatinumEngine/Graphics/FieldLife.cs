@@ -8,7 +8,7 @@ using PokemonPlatinumEngine.Overworld;
 namespace PokemonPlatinumEngine.Graphics;
 
 /// <summary>One piece of the field's small effects to draw: a cell of the life atlas, tinted, lying on the ground or standing up.</summary>
-internal readonly record struct LifeQuad(Vector3 At, float Width, float Height, int Cell, Color Tint, int Turn = 0);
+internal readonly record struct LifeQuad(Vector3 At, float Width, float Height, int Cell, Color Tint, int Turn = 0, bool Glows = false);
 
 /// <summary>A block of weather drawn over the picture, in layout units (1920 by 1080).</summary>
 internal readonly record struct WeatherBlock(float X, float Y, float Width, float Height, Color Color);

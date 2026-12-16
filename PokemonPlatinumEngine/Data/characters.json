@@ -481,6 +481,19 @@
     "akari": { "hairColor": "#2e2a36", "hair": "Ponytail", "hat": "Headband", "hatColor": "#d8343c", "hatBand": "#d8343c", "top": "#2a3460", "accent": "#d8343c", "bottom": "#2a2a36", "shoes": "#3a2a22", "eyes": "#3a3a5a", "skirt": true, "lashes": true, "blush": true },
     "rei": { "hairColor": "#2e2a36", "hat": "Cap", "hatColor": "#2a3460", "hatBand": "#d8343c", "top": "#2a3460", "accent": "#d8343c", "bottom": "#2a2a36", "shoes": "#3a2a22", "eyes": "#3a3a5a", "blush": true },
     "galaxy_member": { "hairColor": "#3a2e28", "hat": "Cap", "hatColor": "#2a3460", "hatBand": "#f2f2ee", "top": "#2a3460", "accent": "#d8343c", "bottom": "#2a2a36", "shoes": "#2a2420", "eyes": "#3a2a24", "build": "Adult" },
+    // Plan 23 · Z17, life: Jubilife Village's own folk, our designs in the homespun of a settlement in a past age (undyed
+    // linen, woad blue, madder red, ochre): a stallholder in a madder headscarf, a potter in a clay-brown smock, the smith
+    // in a dark apron over his shirt, the bathhouse keeper in a blue robe, a washerwoman with her sleeves short, a child
+    // in patched blue, a villager in an ochre jacket, a farmhand under a wide straw hat, and an elder with a white beard
+    "hisui_stallholder": { "hairColor": "#3a2a24", "hair": "Bun", "hat": "Bandana", "hatColor": "#b8483a", "hatBand": "#b8483a", "top": "#d8ccae", "accent": "#b8483a", "bottom": "#5a4a3a", "shoes": "#3a2a22", "skirt": true, "lashes": true, "build": "Adult" },
+    "hisui_potter": { "hairColor": "#4a3a2e", "hair": "Short", "top": "#9a6a4a", "accent": "#d8ccae", "bottom": "#4a3e34", "shoes": "#3a2a22", "mustache": true, "coat": true, "build": "Adult", "height": 1.02 },
+    "hisui_smith": { "hairColor": "#2a221e", "hair": "Short", "hat": "Bandana", "hatColor": "#5a4a40", "hatBand": "#5a4a40", "top": "#c8b898", "accent": "#3a3230", "bottom": "#3a3230", "shoes": "#2a2420", "beard": true, "bushyBrows": true, "shortSleeves": true, "build": "Adult", "height": 1.08 },
+    "hisui_bath_keeper": { "hairColor": "#5a5a62", "hair": "Bun", "top": "#4a6a9a", "accent": "#e8e0cc", "bottom": "#4a6a9a", "shoes": "#3a2a22", "robe": true, "lashes": true, "build": "Adult" },
+    "hisui_washer": { "hairColor": "#7a4a2e", "hair": "Ponytail", "top": "#e8e0cc", "accent": "#4a68a8", "bottom": "#4a68a8", "shoes": "#3a2a22", "skirt": true, "shortSleeves": true, "lashes": true, "build": "Adult" },
+    "hisui_child": { "hairColor": "#3a2a24", "hair": "Bowl", "top": "#4a68a8", "accent": "#d8ccae", "bottom": "#6a5a44", "shoes": "#3a2a22", "shorts": true, "blush": true },
+    "hisui_villager": { "hairColor": "#4a3a2e", "hair": "Swept", "top": "#c89a4a", "accent": "#e8e0cc", "bottom": "#4a4a3e", "shoes": "#3a2a22", "jacket": true, "build": "Adult" },
+    "hisui_farmhand": { "hairColor": "#6a4a30", "hat": "WideHat", "hatColor": "#d8be78", "hatBand": "#8a6a3a", "top": "#8a9a5a", "accent": "#e8e0cc", "bottom": "#5a4a3a", "shoes": "#3a2a22", "shortSleeves": true, "build": "Adult" },
+    "hisui_elder": { "hairColor": "#e0dcd4", "hair": "Bald", "top": "#6a5a7a", "accent": "#d8ccae", "bottom": "#4a4250", "shoes": "#2a2420", "beard": true, "robe": true, "build": "Elder" },
     // Plan 23 · Z19: a Noble's warden of our own, who keeps the Grandtree Arena: a long moss-green coat, a wide hat of
     // woven straw with a gold band, her hair in a long braid
     "warden": { "hairColor": "#2e2420", "hair": "Braids", "hat": "WideHat", "hatColor": "#b89a5a", "hatBand": "#d8a83a", "top": "#4a6a3a", "accent": "#d8a83a", "bottom": "#3a3026", "shoes": "#2a2420", "eyes": "#2a2a24", "coat": true, "lashes": true, "build": "Adult", "height": 1.04 },

@@ -12,8 +12,8 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1926 | 1863 | 63 | 1 | 0 |
 | Scripts (`script:`) | 15227 | 14629 | 598 | 18 | 36 |
-| People of the world (`world:`) | 8121 | 8082 | 39 | 4 | 0 |
-| **All** | 25606 | 24903 | 703 | 23 | 36 |
+| People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
+| **All** | 25615 | 24912 | 703 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -21,7 +21,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 
 | What | Lines |
 |---|---|
-| a Pokémon's cry | 260 |
+| a Pokémon's cry | 267 |
 | a question's answers | 1344 |
 | a sign | 1818 |
 | a thing's words | 81 |
@@ -32,7 +32,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 
 - Named characters: 1080 voices (457 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
-- Archetypes in use: 249, with 752 voices to cast (V5).
+- Archetypes in use: 257, with 776 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 451.
 
 ## Lines by voice
@@ -123,8 +123,8 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `prof_elm` | 59 | 1 |
 | `officer` | 57 | 5 |
 | `royale_judge` | 57 | 0 |
+| `elder` | 56 | 0 |
 | `crasher_wake` | 55 | 0 |
-| `elder` | 55 | 0 |
 | `maxie` | 55 | 1 |
 | `arven` | 54 | 0 |
 | `school_kid` | 54 | 0 |

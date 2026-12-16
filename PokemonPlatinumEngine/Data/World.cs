@@ -1927,6 +1927,7 @@ public static class WorldMapBuilder
             Architecture = overlay?.Architecture,
             Climate = overlay?.Climate ?? AreaClimate.Temperate,
             CallsForHelp = overlay?.CallsForHelp ?? false,
+            AirLife = overlay?.AirLife ?? false,
             // Hisui's open areas: their Pokémon stand in sight, a ball may be thrown at them, their alphas walk from the start (plan 23 · Z18)
             WildVisible = overlay?.WildVisible ?? false,
             // A zone of the Z-A Royale (plan 23 · Z23)
