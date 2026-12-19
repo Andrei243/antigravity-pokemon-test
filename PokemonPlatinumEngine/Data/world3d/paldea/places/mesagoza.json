@@ -47,18 +47,18 @@
     { "name": "the house under the mountain, east", "min": [46, 11.5, -374], "max": [62, 19, -360], "building": { "kind": "house", "town": "plaster", "storeys": 2 } },
     { "name": "the house behind the bookshop", "min": [28, 11.5, -374], "max": [42, 21, -360], "building": { "kind": "apartments", "town": "townhouse", "storeys": 3 } },
     // The arcades' piers and back walls, and the plaza's furniture that stands in the way
-    { "name": "the west arcade", "min": [-80, 11.5, -338], "max": [-48, 16, -337.4] },
-    { "name": "the east arcade", "min": [48, 11.5, -338], "max": [80, 16, -337.4] },
-    { "name": "the fountain's basin", "min": [-17, 11.5, -316], "max": [-11, 14, -310] },
-    { "name": "the fruit stall", "min": [14, 11.5, -305.6], "max": [18, 14.5, -302.4] },
-    { "name": "the flower stall", "min": [19, 11.5, -305.6], "max": [23, 14.5, -302.4] },
-    { "name": "the spice stall", "min": [24, 11.5, -305.6], "max": [28, 14.5, -302.4] },
-    { "name": "the pottery stall", "min": [-28, 11.5, -305.6], "max": [-24, 14.5, -302.4] },
-    { "name": "the cheese stall", "min": [-23, 11.5, -305.6], "max": [-19, 14.5, -302.4] },
-    { "name": "the planter at the stairs' west", "min": [-7.8, 11.5, -321.8], "max": [-6.2, 13.5, -320.2] },
-    { "name": "the planter at the stairs' east", "min": [6.2, 11.5, -321.8], "max": [7.8, 13.5, -320.2] },
-    { "name": "the bench south of the fountain", "min": [-15, 11.5, -306.8], "max": [-13, 13.5, -306.2] },
-    { "name": "the bench north of the fountain", "min": [-15, 11.5, -319.8], "max": [-13, 13.5, -319.2] }
+    { "name": "the west arcade", "min": [-80.0, 12, -338.0], "max": [-48.0, 16.6, -337.4] },
+    { "name": "the east arcade", "min": [48.0, 12, -338.0], "max": [80.0, 16.6, -337.4] },
+    { "name": "the fountain's basin", "min": [-17, 12, -316], "max": [-11, 14, -310] },
+    { "name": "the fruit stall", "min": [14.0, 12, -305.6], "max": [18.0, 15, -302.4] },
+    { "name": "the flower stall", "min": [19.0, 12, -305.6], "max": [23.0, 15, -302.4] },
+    { "name": "the spice stall", "min": [24.0, 12, -305.6], "max": [28.0, 15, -302.4] },
+    { "name": "the pottery stall", "min": [-28.0, 12, -305.6], "max": [-24.0, 15, -302.4] },
+    { "name": "the cheese stall", "min": [-23.0, 12, -305.6], "max": [-19.0, 15, -302.4] },
+    { "name": "the planter at the stairs' west", "min": [-7.8, 12, -321.8], "max": [-6.2, 14, -320.2] },
+    { "name": "the planter at the stairs' east", "min": [6.2, 12, -321.8], "max": [7.8, 14, -320.2] },
+    { "name": "the bench south of the fountain", "min": [-15.0, 12, -306.8], "max": [-13.0, 13, -306.2] },
+    { "name": "the bench north of the fountain", "min": [-15.0, 12, -319.8], "max": [-13.0, 13, -319.2] }
   ],
   "monuments": [
     // The plaza (style guide, "Monuments", "Town pieces")

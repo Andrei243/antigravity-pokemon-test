@@ -783,3 +783,9 @@ Snacksworth's legendaries (PD11); the new lines' voices.
 ## Tera crystals, a shots pass (2026-11-28, wave 117)
 
 - A crystal (and a black one, the same code) was four stepped lengths of camera-facing ribbons, a stack of blocks. Now (style guide, "Tera crystals") it is a cluster: a main shard and two smaller ones leaning out, each a kite that tapers without a step (`WeatherPiece.TailWidth`, a ribbon of a width at each end, which only `OpenRenderer.DrawBeamRibbons` honours), the body laid with alpha (a lit facet beside the ridge, a shaded one down the far edge), the ridge and a glint added; the glow narrows as it climbs in five widths. `pd93`, `pd93n` before and after. Not shot: the ordinary crystal's `ft72b`/`ft72c` (the whole `paldea` mode); the glow's foot still ends flat at the crystal's point.
+
+## Mesagoza and Cabo Poco made fuller (2026-12-19)
+
+- The user found Mesagoza's plaza "a large bare paved area with a few houses at its edges". It has a fountain with benches, five market stalls inside the south wall either side of the gate, planters at the stairs' foot, lamps, flower beds and plane trees; arcades of shops along the north side of the west and east avenues, four houses and shops along their south side, four tall houses behind the arcades and four more under the mountain behind the café and the bookshop. Seven townsfolk (two stallholders, an old woman by the fountain, a shopper under the arcade, a baker, a student) and a Lechonk at the fruit stall.
+- Cabo Poco: six whitewashed cottages along the lane and over the cliffs, a well, three washing lines, planters, lamps and two stone walls; four neighbours and a Lechonk.
+- Rulings, "Galar's and Paldea's first towns made fuller"; style guide, "Town pieces".

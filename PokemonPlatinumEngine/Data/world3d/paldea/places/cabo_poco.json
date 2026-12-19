@@ -43,11 +43,11 @@
     { "name": "the cottage over the beach", "min": [-4, 7, 22], "max": [5, 12, 30], "building": { "kind": "house", "town": "isle", "faces": "up" } },
     { "name": "the cottage by the fisherman's", "min": [56, 7, 4], "max": [64, 12, 12], "building": { "kind": "house", "town": "wharf", "faces": "left" } },
     // The things that stand in the way
-    { "name": "the well", "min": [-1.2, 7, 7.8], "max": [1.2, 11, 10.2] },
-    { "name": "the bench over the beach", "min": [-21, 7, 30.2], "max": [-19, 9, 30.8] },
-    { "name": "the fisherman's cart", "min": [46, 7, -12], "max": [49, 9.5, -10] },
-    { "name": "the wall round the west cottage's yard", "min": [-49.6, 7, 3], "max": [-49, 8.2, 18] },
-    { "name": "the wall along the lane's top", "min": [-14, 7, -28.6], "max": [-9, 8.2, -28] }
+    { "name": "the well", "min": [-1.2, 8, 7.8], "max": [1.2, 11, 10.2] },
+    { "name": "the bench over the beach", "min": [-21.0, 8, 30.2], "max": [-19.0, 9, 30.8] },
+    { "name": "the fisherman's cart", "min": [46.0, 8, -12.0], "max": [49.0, 10.5, -10.0] },
+    { "name": "the wall round the west cottage's yard", "min": [-49.6, 8, 3.0], "max": [-49.0, 9.2, 18.0] },
+    { "name": "the wall along the lane's top", "min": [-14.0, 8, -28.6], "max": [-9.0, 9.2, -28.0] }
   ],
   "monuments": [
     // Town pieces (style guide, "Monuments", "Town pieces")
