@@ -58,7 +58,12 @@
     { "name": "the planter at the stairs' west", "min": [-7.8, 12, -321.8], "max": [-6.2, 14, -320.2] },
     { "name": "the planter at the stairs' east", "min": [6.2, 12, -321.8], "max": [7.8, 14, -320.2] },
     { "name": "the bench south of the fountain", "min": [-15.0, 12, -306.8], "max": [-13.0, 13, -306.2] },
-    { "name": "the bench north of the fountain", "min": [-15.0, 12, -319.8], "max": [-13.0, 13, -319.2] }
+    { "name": "the bench north of the fountain", "min": [-15.0, 12, -319.8], "max": [-13.0, 13, -319.2] },
+    { "name": "the narrow house west of the stairs", "min": [-14.5, 11.5, -343.5], "max": [-9.5, 19, -336.5], "building": { "kind": "house", "town": "paldea", "storeys": 2, "faces": "down" } },
+    { "name": "the narrow house east of the stairs", "min": [9.5, 11.5, -343.5], "max": [14.5, 19, -336.5], "building": { "kind": "house", "town": "townhouse", "storeys": 2, "faces": "down" } },
+    { "name": "the flower stall", "min": [-26, 12, -334], "max": [-22, 15, -331] },
+    { "name": "the flower bed under the plane tree", "min": [-17, 12, -333], "max": [-13, 12.8, -329] },
+    { "name": "the bench by the plane tree", "min": [-17, 12, -335.6], "max": [-15, 13, -335] }
   ],
   "monuments": [
     // The plaza (style guide, "Monuments", "Town pieces")
@@ -80,7 +85,12 @@
     { "name": "a flower bed on the east avenue", "kind": "flowerBed", "min": [22, 12, -330], "max": [26, 12.8, -326] },
     // The arcades along the avenues' north side, their arches to the street
     { "name": "the west arcade", "kind": "arcade", "min": [-80, 12, -338], "max": [-48, 16.6, -332] },
-    { "name": "the east arcade", "kind": "arcade", "min": [48, 12, -338], "max": [80, 16.6, -332] }
+    { "name": "the east arcade", "kind": "arcade", "min": [48, 12, -338], "max": [80, 16.6, -332] },
+    // Before the café, in the plaza's north-west (2026-12-19, the second pass),
+    { "name": "the flower stall", "kind": "marketStall", "min": [-26, 12, -334], "max": [-22, 15, -331], "faces": "right" },
+    { "name": "the flower bed under the plane tree", "kind": "flowerBed", "min": [-17, 12, -333], "max": [-13, 12.8, -329] },
+    { "name": "the bench by the plane tree", "kind": "bench", "min": [-17, 12, -335.6], "max": [-15, 13, -335], "faces": "down" },
+    { "name": "a lamp before the café", "kind": "lamp", "min": [-11.4, 12, -334.4], "max": [-10.6, 16.6, -333.6], "faces": "down" }
   ],
   "people": [
     // Nemona inside the south gate, gone ahead after the lesson (hidden once she has shown the way)
@@ -90,7 +100,7 @@
       "hiddenBy": "FLAG_PALDEA_HIDE_NEMONA_GATE"
     },
     {
-      "name": "mesagoza_student", "at": [-14, 12.0, -330], "yaw": 90, "look": "school_kid_f", "displayName": "Student",
+      "name": "mesagoza_student", "at": [-8, 12.0, -328], "yaw": 90, "look": "school_kid_f", "displayName": "Student",
       "lines": ["Three hundred steps up to the academy, every single morning. I've stopped counting them. Mostly."],
       "moves": "wander", "radius": 4
     },
@@ -133,6 +143,10 @@
       "name": "mesagoza_lechonk", "at": [12, 12.0, -309], "yaw": 90, "species": "Lechonk", "displayName": "Lechonk",
       "lines": ["Lechonk is sniffing hard at the fruit stall. It looks like it's waiting for something to roll off."],
       "moves": "wander", "radius": 4
+    },
+    {
+      "name": "mesagoza_flower_seller", "at": [-21, 12, -332.5], "yaw": 90, "look": "woman", "displayName": "Flower Seller",
+      "lines": ["Geraniums for your windowsill? Every balcony in Mesagoza has a pot of them by the end of spring."]
     }
   ],
   "trees": [
@@ -146,6 +160,7 @@
     { "at": [-36, -306], "kind": "round", "size": 0.85 },
     { "at": [36, -306], "kind": "round", "size": 0.85 },
     { "at": [-64, -328.5], "kind": "round", "size": 0.75 },
-    { "at": [64, -328.5], "kind": "round", "size": 0.75 }
+    { "at": [64, -328.5], "kind": "round", "size": 0.75 },
+    { "at": [-15, -331], "kind": "round", "size": 0.8 }
   ]
 }

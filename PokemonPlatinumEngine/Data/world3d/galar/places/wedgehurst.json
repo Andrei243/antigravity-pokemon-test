@@ -72,7 +72,10 @@
     { "name": "the farmhouse's hedge, east of its gate", "min": [43.5, 1.8, -122.6], "max": [49.0, 3.4, -121.4] },
     { "name": "the wall before the cottage by the lab, west", "min": [39.0, 1.8, -155.3], "max": [43.5, 3.0, -154.7] },
     { "name": "the wall before the cottage by the lab, east", "min": [46.5, 1.8, -155.3], "max": [51.0, 3.0, -154.7] },
-    { "name": "the wall along the inn's yard", "min": [-55.6, 1.8, -145.0], "max": [-55.0, 3.0, -128.0] }
+    { "name": "the wall along the inn's yard", "min": [-55.6, 1.8, -145.0], "max": [-55.0, 3.0, -128.0] },
+    { "name": "the newspaper stall", "min": [-53.8, 1.8, -155], "max": [-50.2, 4.8, -152] },
+    { "name": "the flower bed by the station", "min": [-52.5, 1.8, -162], "max": [-48.5, 2.6, -158] },
+    { "name": "the bench by the flower bed", "min": [-47.8, 1.8, -161], "max": [-47.2, 2.8, -159] }
   ],
   "monuments": [
     // The station square (style guide, "Monuments", "Town pieces")
@@ -95,7 +98,11 @@
     { "name": "the wall before the cottage by the lab, east", "kind": "stoneWall", "min": [46.5, 1.8, -155.3], "max": [51, 3.0, -154.7] },
     { "name": "the wall along the inn's yard", "kind": "stoneWall", "min": [-55.6, 1.8, -145], "max": [-55, 3.0, -128], "faces": "right" },
     { "name": "the washing behind the cottage", "kind": "washingLine", "min": [-30.2, 1.8, -124], "max": [-29.8, 4.0, -116], "faces": "right" },
-    { "name": "the cart by the tea room", "kind": "cart", "min": [33, 1.8, -140], "max": [36, 4.3, -138], "faces": "right" }
+    { "name": "the cart by the tea room", "kind": "cart", "min": [33, 1.8, -140], "max": [36, 4.3, -138], "faces": "right" },
+    // The square's west end, beyond where the Champion walks (2026-12-19, the second pass),
+    { "name": "the newspaper stall", "kind": "marketStall", "min": [-53.8, 1.8, -155], "max": [-50.2, 4.8, -152], "faces": "right" },
+    { "name": "the flower bed by the station", "kind": "flowerBed", "min": [-52.5, 1.8, -162], "max": [-48.5, 2.6, -158] },
+    { "name": "the bench by the flower bed", "kind": "bench", "min": [-47.8, 1.8, -161], "max": [-47.2, 2.8, -159], "faces": "right" }
   ],
   "people": [
     // The Champion off the train and his brother beside him, once Hop has gone ahead (FLAG_GALAR_HIDE_LEON_STATION)
@@ -157,6 +164,10 @@
       "name": "wedgehurst_postman", "at": [28, 1.9, -144], "yaw": 90, "look": "worker", "displayName": "Postman",
       "lines": ["Letters for the lab, letters for the farm, a parcel for the inn. Wedgehurst writes more than you'd think."],
       "moves": "wander", "radius": 5
+    },
+    {
+      "name": "wedgehurst_paperboy", "at": [-49, 1.9, -153.5], "yaw": 270, "look": "youngster", "displayName": "Paper Seller",
+      "lines": ["Morning paper! The Champion's coming home on today's train, it says so right on the front!"]
     }
   ],
   "trees": [

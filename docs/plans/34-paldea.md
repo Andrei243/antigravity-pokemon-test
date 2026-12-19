@@ -787,5 +787,6 @@ Snacksworth's legendaries (PD11); the new lines' voices.
 ## Mesagoza and Cabo Poco made fuller (2026-12-19)
 
 - The user found Mesagoza's plaza "a large bare paved area with a few houses at its edges". It has a fountain with benches, five market stalls inside the south wall either side of the gate, planters at the stairs' foot, lamps, flower beds and plane trees; arcades of shops along the north side of the west and east avenues, four houses and shops along their south side, four tall houses behind the arcades and four more under the mountain behind the café and the bookshop. Seven townsfolk (two stallholders, an old woman by the fountain, a shopper under the arcade, a baker, a student) and a Lechonk at the fruit stall.
+- In the `mesagoza_plaza` marker's view, before the café: a flower stall with its seller, a plane tree over a flower bed with a bench, a lamp; two narrow town houses flank the great stairs' foot.
 - Cabo Poco: six whitewashed cottages along the lane and over the cliffs, a well, three washing lines, planters, lamps and two stone walls; four neighbours and a Lechonk.
 - Rulings, "Galar's and Paldea's first towns made fuller"; style guide, "Town pieces".
