@@ -293,3 +293,11 @@ The faults wave 120's passes saw and left, shot again.
 
 - **The Mirror's band, its cause (wave 122)**: the water's planar mirror draws the land and not the sky (`OpenRenderer.RenderMirror` clears it to nothing), so where a ripple's reflected ray clears the cliff's top the water keeps its own blue, and everywhere else it takes the cliff's grey: the band's straight edge is the reflection of the wall's straight top. At Low, with no mirror, the sheet is one blue. Left as it is: drawing the sky into the mirror would change every open water, and would make that strip paler still.
 - **The Mirror's band**: the lighter blue strip along its near shore is in the new shot too, along a curved shore now; its straight upper edge reads as where the water's mirrored picture begins (`gb06` shows such a band, with the far wall's gap in it). Seen and left; not checked from a second angle.
+
+## Postwick and Wedgehurst made fuller (2026-12-19)
+
+- The user found the villages sparse and Wedgehurst's square "grass and a path". Wedgehurst's station square is paved (a terrain paint, the high street and the way to the station a road of paving) and furnished: a station clock, planters with small trees, benches, a flower bed, lamps and a fingerpost at the junction, all clear of the square before the station where the Champion steps off.
+- Seven buildings along and behind the high street (two cottages, an inn, a half-timbered cottage, a tea room, a farmhouse with a hedge and a granite cottage with a wall), a washing line and a cart; six townsfolk and a Yamper.
+- Postwick: three cottages, a farmhouse and a barn by the paddock, the paddock fenced with a gap, three Wooloo wandering in it, a well, stone walls behind the player's house, hedges, washing lines and a fingerpost; three neighbours.
+- The square's west end, beyond the `leon_arrives` box and in the `station_square` marker's view: a newspaper stall with its seller, a flower bed and a bench.
+- New town pieces for any region (`OpenMonumentArt.Towns.cs`; style guide, "Town pieces"): stone wall, hedge, market stall, arcade, station clock, fingerpost, washing line, planter. Rulings, "Galar's and Paldea's first towns made fuller".

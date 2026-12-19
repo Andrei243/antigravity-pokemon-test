@@ -31,7 +31,66 @@
     { "name": "the south wall, west", "min": [-88, 10.5, -302], "max": [-10, 15.5, -300] },
     { "name": "the south wall, east", "min": [10, 10.5, -302], "max": [88, 15.5, -300] },
     { "name": "the gate's west tower", "min": [-10, 10.5, -304], "max": [-7.5, 17.5, -300] },
-    { "name": "the gate's east tower", "min": [7.5, 10.5, -304], "max": [10, 17.5, -300] }
+    { "name": "the gate's east tower", "min": [7.5, 10.5, -304], "max": [10, 17.5, -300] },
+    // The city made fuller (2026-12-19): houses of stucco and plaster along the west and east avenues, an arcade of
+    // shops north of each with tall houses behind it, and a back row under the mountain; none has a door of its own
+    { "name": "the house at the west avenue's end", "min": [-80, 11.5, -320], "max": [-66, 18, -309], "building": { "kind": "house", "town": "seaport", "storeys": 2, "faces": "up" } },
+    { "name": "the grocer's on the west avenue", "min": [-62, 11.5, -320], "max": [-48, 18, -309], "building": { "kind": "shop", "town": "paldea", "storeys": 2, "faces": "up", "sign": "GROCER" } },
+    { "name": "the house at the east avenue's end", "min": [66, 11.5, -320], "max": [80, 18, -309], "building": { "kind": "house", "town": "parkside", "storeys": 2, "faces": "up" } },
+    { "name": "the baker's on the east avenue", "min": [48, 11.5, -320], "max": [62, 18, -309], "building": { "kind": "shop", "town": "paldea", "storeys": 2, "faces": "up", "sign": "BAKERY" } },
+    { "name": "the tall house behind the west arcade", "min": [-80, 11.5, -352], "max": [-64, 21, -338], "building": { "kind": "apartments", "town": "plaster", "storeys": 3 } },
+    { "name": "the house behind the west arcade", "min": [-62, 11.5, -352], "max": [-48, 19, -338], "building": { "kind": "house", "town": "townhouse", "storeys": 3 } },
+    { "name": "the tall house behind the east arcade", "min": [64, 11.5, -352], "max": [80, 21, -338], "building": { "kind": "apartments", "town": "seaport", "storeys": 3 } },
+    { "name": "the house behind the east arcade", "min": [48, 11.5, -352], "max": [62, 19, -338], "building": { "kind": "house", "town": "paldea", "storeys": 3 } },
+    { "name": "the house under the mountain, west", "min": [-62, 11.5, -374], "max": [-46, 19, -360], "building": { "kind": "house", "town": "parkside", "storeys": 2 } },
+    { "name": "the house behind the café", "min": [-42, 11.5, -374], "max": [-28, 21, -360], "building": { "kind": "apartments", "town": "paldea", "storeys": 3 } },
+    { "name": "the house under the mountain, east", "min": [46, 11.5, -374], "max": [62, 19, -360], "building": { "kind": "house", "town": "plaster", "storeys": 2 } },
+    { "name": "the house behind the bookshop", "min": [28, 11.5, -374], "max": [42, 21, -360], "building": { "kind": "apartments", "town": "townhouse", "storeys": 3 } },
+    // The arcades' piers and back walls, and the plaza's furniture that stands in the way
+    { "name": "the west arcade", "min": [-80.0, 12, -338.0], "max": [-48.0, 16.6, -337.4] },
+    { "name": "the east arcade", "min": [48.0, 12, -338.0], "max": [80.0, 16.6, -337.4] },
+    { "name": "the fountain's basin", "min": [-17, 12, -316], "max": [-11, 14, -310] },
+    { "name": "the fruit stall", "min": [14.0, 12, -305.6], "max": [18.0, 15, -302.4] },
+    { "name": "the flower stall", "min": [19.0, 12, -305.6], "max": [23.0, 15, -302.4] },
+    { "name": "the spice stall", "min": [24.0, 12, -305.6], "max": [28.0, 15, -302.4] },
+    { "name": "the pottery stall", "min": [-28.0, 12, -305.6], "max": [-24.0, 15, -302.4] },
+    { "name": "the cheese stall", "min": [-23.0, 12, -305.6], "max": [-19.0, 15, -302.4] },
+    { "name": "the planter at the stairs' west", "min": [-7.8, 12, -321.8], "max": [-6.2, 14, -320.2] },
+    { "name": "the planter at the stairs' east", "min": [6.2, 12, -321.8], "max": [7.8, 14, -320.2] },
+    { "name": "the bench south of the fountain", "min": [-15.0, 12, -306.8], "max": [-13.0, 13, -306.2] },
+    { "name": "the bench north of the fountain", "min": [-15.0, 12, -319.8], "max": [-13.0, 13, -319.2] },
+    { "name": "the narrow house west of the stairs", "min": [-14.5, 11.5, -343.5], "max": [-9.5, 19, -336.5], "building": { "kind": "house", "town": "paldea", "storeys": 2, "faces": "down" } },
+    { "name": "the narrow house east of the stairs", "min": [9.5, 11.5, -343.5], "max": [14.5, 19, -336.5], "building": { "kind": "house", "town": "townhouse", "storeys": 2, "faces": "down" } },
+    { "name": "the flower stall", "min": [-26, 12, -334], "max": [-22, 15, -331] },
+    { "name": "the flower bed under the plane tree", "min": [-17, 12, -333], "max": [-13, 12.8, -329] },
+    { "name": "the bench by the plane tree", "min": [-17, 12, -335.6], "max": [-15, 13, -335] }
+  ],
+  "monuments": [
+    // The plaza (style guide, "Monuments", "Town pieces")
+    { "name": "the plaza's fountain", "kind": "fountain", "min": [-17.5, 12, -316.5], "max": [-10.5, 17, -309.5] },
+    { "name": "the bench south of the fountain", "kind": "bench", "min": [-15, 12, -306.8], "max": [-13, 13, -306.2], "faces": "up" },
+    { "name": "the bench north of the fountain", "kind": "bench", "min": [-15, 12, -319.8], "max": [-13, 13, -319.2] },
+    { "name": "the fruit stall", "kind": "marketStall", "min": [14, 12, -305.6], "max": [18, 15, -302.4], "faces": "up" },
+    { "name": "the flower stall", "kind": "marketStall", "min": [19, 12, -305.6], "max": [23.1, 15, -302.4], "faces": "up" },
+    { "name": "the spice stall", "kind": "marketStall", "min": [24, 12, -305.6], "max": [28.2, 15, -302.4], "faces": "up" },
+    { "name": "the pottery stall", "kind": "marketStall", "min": [-28, 12, -305.6], "max": [-23.9, 15, -302.4], "faces": "up" },
+    { "name": "the cheese stall", "kind": "marketStall", "min": [-23, 12, -305.6], "max": [-18.8, 15, -302.4], "faces": "up" },
+    { "name": "the planter at the stairs' west", "kind": "planter", "min": [-7.8, 12, -321.8], "max": [-6.2, 14, -320.2] },
+    { "name": "the planter at the stairs' east", "kind": "planter", "min": [6.2, 12, -321.8], "max": [7.8, 14, -320.2] },
+    { "name": "a lamp by the gate, west", "kind": "lamp", "min": [-5.4, 12, -308.4], "max": [-4.6, 16.6, -307.6], "faces": "right" },
+    { "name": "a lamp by the gate, east", "kind": "lamp", "min": [4.6, 12, -314.4], "max": [5.4, 16.6, -313.6], "faces": "left" },
+    { "name": "a lamp on the west avenue", "kind": "lamp", "min": [-46.4, 12, -322.4], "max": [-45.6, 16.6, -321.6] },
+    { "name": "a lamp on the east avenue", "kind": "lamp", "min": [45.6, 12, -322.4], "max": [46.4, 16.6, -321.6] },
+    { "name": "a flower bed on the west avenue", "kind": "flowerBed", "min": [-26, 12, -330], "max": [-22, 12.8, -326] },
+    { "name": "a flower bed on the east avenue", "kind": "flowerBed", "min": [22, 12, -330], "max": [26, 12.8, -326] },
+    // The arcades along the avenues' north side, their arches to the street
+    { "name": "the west arcade", "kind": "arcade", "min": [-80, 12, -338], "max": [-48, 16.6, -332] },
+    { "name": "the east arcade", "kind": "arcade", "min": [48, 12, -338], "max": [80, 16.6, -332] },
+    // Before the café, in the plaza's north-west (2026-12-19, the second pass),
+    { "name": "the flower stall", "kind": "marketStall", "min": [-26, 12, -334], "max": [-22, 15, -331], "faces": "right" },
+    { "name": "the flower bed under the plane tree", "kind": "flowerBed", "min": [-17, 12, -333], "max": [-13, 12.8, -329] },
+    { "name": "the bench by the plane tree", "kind": "bench", "min": [-17, 12, -335.6], "max": [-15, 13, -335], "faces": "down" },
+    { "name": "a lamp before the café", "kind": "lamp", "min": [-11.4, 12, -334.4], "max": [-10.6, 16.6, -333.6], "faces": "down" }
   ],
   "people": [
     // Nemona inside the south gate, gone ahead after the lesson (hidden once she has shown the way)
@@ -41,7 +100,7 @@
       "hiddenBy": "FLAG_PALDEA_HIDE_NEMONA_GATE"
     },
     {
-      "name": "mesagoza_student", "at": [-14, 12.0, -330], "yaw": 90, "look": "school_kid_f", "displayName": "Student",
+      "name": "mesagoza_student", "at": [-8, 12.0, -328], "yaw": 90, "look": "school_kid_f", "displayName": "Student",
       "lines": ["Three hundred steps up to the academy, every single morning. I've stopped counting them. Mostly."],
       "moves": "wander", "radius": 4
     },
@@ -52,12 +111,56 @@
     // The deli before the café at the stairs' foot (plan 34 · PD7): the pantry's goods for a picnic's sandwiches, no kit needed
     {
       "name": "mesagoza_deli", "at": [-21, 12.0, -342.5], "yaw": 0, "look": "clerk", "displayName": "Deli Clerk", "script": "MesagozaDeli"
+    },
+    // The city made fuller (2026-12-19): the stallholders, people under the arcades and round the fountain, a Lechonk
+    {
+      "name": "mesagoza_fruit_seller", "at": [16, 12.0, -307], "yaw": 180, "look": "middle_aged_man", "displayName": "Fruit Seller",
+      "lines": ["Oranges from the coast, figs from the hills! Pick them up, give them a squeeze. Gently, please."]
+    },
+    {
+      "name": "mesagoza_cheese_seller", "at": [-21, 12.0, -307], "yaw": 180, "look": "woman", "displayName": "Cheese Seller",
+      "lines": ["This one's aged in a cave up the mountain for a whole year. It smells like it, too, but trust me."]
+    },
+    {
+      "name": "mesagoza_grandmother", "at": [-11.5, 12.0, -306.5], "yaw": 180, "look": "old_woman", "displayName": "Old Woman",
+      "lines": ["I sit by this fountain every afternoon. The students run past, the pigeons stay. I prefer the pigeons."]
+    },
+    {
+      "name": "mesagoza_shopper", "at": [-60, 12.0, -329.5], "yaw": 90, "look": "lady", "displayName": "Lady",
+      "lines": ["The arcade keeps the sun off while you shop. In summer it's the only place in the city you can think."],
+      "moves": "wander", "radius": 5
+    },
+    {
+      "name": "mesagoza_baker", "at": [55, 12.0, -322], "yaw": 180, "look": "baker", "displayName": "Baker",
+      "lines": ["Bread's been in the oven since before dawn. The whole avenue wakes up to the smell of it."]
+    },
+    {
+      "name": "mesagoza_student_boy", "at": [22, 12.0, -318], "yaw": 270, "look": "school_kid_m", "displayName": "Student",
+      "lines": ["Classes don't start for an hour, so I'm buying breakfast at the market. Second breakfast, technically."],
+      "moves": "wander", "radius": 5
+    },
+    {
+      "name": "mesagoza_lechonk", "at": [12, 12.0, -309], "yaw": 90, "species": "Lechonk", "displayName": "Lechonk",
+      "lines": ["Lechonk is sniffing hard at the fruit stall. It looks like it's waiting for something to roll off."],
+      "moves": "wander", "radius": 4
+    },
+    {
+      "name": "mesagoza_flower_seller", "at": [-21, 12, -332.5], "yaw": 90, "look": "woman", "displayName": "Flower Seller",
+      "lines": ["Geraniums for your windowsill? Every balcony in Mesagoza has a pot of them by the end of spring."]
     }
   ],
   "trees": [
     { "at": [-22, -312], "kind": "round" },
     { "at": [22, -312], "kind": "round" },
     { "at": [-10, -344], "kind": "round", "size": 0.9 },
-    { "at": [10, -344], "kind": "round", "size": 0.9 }
+    { "at": [10, -344], "kind": "round", "size": 0.9 },
+    // The city made fuller: a tree in each planter at the stairs' foot, and plane trees along the avenues
+    { "at": [-7, -321], "kind": "round", "size": 0.55 },
+    { "at": [7, -321], "kind": "round", "size": 0.55 },
+    { "at": [-36, -306], "kind": "round", "size": 0.85 },
+    { "at": [36, -306], "kind": "round", "size": 0.85 },
+    { "at": [-64, -328.5], "kind": "round", "size": 0.75 },
+    { "at": [64, -328.5], "kind": "round", "size": 0.75 },
+    { "at": [-15, -331], "kind": "round", "size": 0.8 }
   ]
 }

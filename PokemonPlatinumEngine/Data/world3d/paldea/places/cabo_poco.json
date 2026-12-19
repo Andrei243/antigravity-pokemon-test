@@ -34,7 +34,35 @@
   "solids": [
     { "name": "the player's house", "min": [-24, 7, -4], "max": [-12, 13, 6], "building": { "kind": "house", "town": "paldea", "storeys": 2 } },
     { "name": "the president's house", "min": [24, 9.5, 4], "max": [38, 16.5, 14], "building": { "kind": "house", "town": "paldea", "storeys": 2 } },
-    { "name": "the fisherman's cottage", "min": [52, 7, -14], "max": [62, 12, -6], "building": { "kind": "house", "town": "paldea", "storeys": 1 } }
+    { "name": "the fisherman's cottage", "min": [52, 7, -14], "max": [62, 12, -6], "building": { "kind": "house", "town": "paldea", "storeys": 1 } },
+    // The village made fuller (2026-12-19): whitewashed cottages along the lane and over the cliffs, none with a door of its own
+    { "name": "the cottage up the lane", "min": [-8, 7, -26], "max": [2, 12, -17], "building": { "kind": "house", "town": "paldea", "faces": "right" } },
+    { "name": "the cottage across the lane", "min": [20, 7, -26], "max": [30, 12, -18], "building": { "kind": "house", "town": "seaport", "faces": "left" } },
+    { "name": "the cottage behind the player's", "min": [-40, 7, -18], "max": [-30, 13, -8], "building": { "kind": "house", "town": "plaster", "storeys": 2, "faces": "right" } },
+    { "name": "the cottage on the west cliff", "min": [-46, 7, 4], "max": [-36, 12, 14], "building": { "kind": "house", "town": "paldea", "faces": "right" } },
+    { "name": "the cottage over the beach", "min": [-4, 7, 22], "max": [5, 12, 30], "building": { "kind": "house", "town": "isle", "faces": "up" } },
+    { "name": "the cottage by the fisherman's", "min": [56, 7, 4], "max": [64, 12, 12], "building": { "kind": "house", "town": "wharf", "faces": "left" } },
+    // The things that stand in the way
+    { "name": "the well", "min": [-1.2, 8, 7.8], "max": [1.2, 11, 10.2] },
+    { "name": "the bench over the beach", "min": [-21.0, 8, 30.2], "max": [-19.0, 9, 30.8] },
+    { "name": "the fisherman's cart", "min": [46.0, 8, -12.0], "max": [49.0, 10.5, -10.0] },
+    { "name": "the wall round the west cottage's yard", "min": [-49.6, 8, 3.0], "max": [-49.0, 9.2, 18.0] },
+    { "name": "the wall along the lane's top", "min": [-14.0, 8, -28.6], "max": [-9.0, 9.2, -28.0] }
+  ],
+  "monuments": [
+    // Town pieces (style guide, "Monuments", "Town pieces")
+    { "name": "the well", "kind": "well", "min": [-1.2, 8, 7.8], "max": [1.2, 11, 10.2] },
+    { "name": "the bench over the beach", "kind": "bench", "min": [-21, 8, 30.2], "max": [-19, 9, 30.8], "faces": "down" },
+    { "name": "the fisherman's cart", "kind": "cart", "min": [46, 8, -12], "max": [49, 10.5, -10], "faces": "left" },
+    { "name": "the washing by the player's house", "kind": "washingLine", "min": [-28.2, 8, -2], "max": [-27.8, 10.2, 5], "faces": "right" },
+    { "name": "the washing over the beach", "kind": "washingLine", "min": [-12, 8, 24.8], "max": [-6, 10.2, 25.2] },
+    { "name": "the washing by the fisherman's", "kind": "washingLine", "min": [52, 8, 15.8], "max": [60, 10.2, 16.2] },
+    { "name": "a planter by the player's door", "kind": "planter", "min": [-14.6, 8, 7], "max": [-13.4, 10, 8.2] },
+    { "name": "a planter up the lane", "kind": "planter", "min": [3, 8, -23.6], "max": [4.2, 10, -22.4] },
+    { "name": "a lamp on the lane", "kind": "lamp", "min": [-8.4, 8, 6.6], "max": [-7.6, 12.6, 7.4], "faces": "up" },
+    { "name": "a lamp at the lane's top", "kind": "lamp", "min": [14.6, 8, -16.4], "max": [15.4, 12.6, -15.6], "faces": "left" },
+    { "name": "the wall round the west cottage's yard", "kind": "stoneWall", "min": [-49.6, 8, 3], "max": [-49, 9.2, 18], "faces": "left" },
+    { "name": "the wall along the lane's top", "kind": "stoneWall", "min": [-14, 8, -28.6], "max": [-9, 9.2, -28] }
   ],
   "people": [
     // The director and the president on the terrace, waiting with the three (hidden once the battle is over)
@@ -57,6 +85,25 @@
       "name": "cabo_old_woman", "at": [-2, 8.0, 18], "yaw": 180, "look": "old_woman", "displayName": "Old Woman",
       "lines": ["A new family in the house by the lane! It's been empty since the summer. Welcome to Cabo Poco, dear."],
       "moves": "wander", "radius": 4
+    },
+    // The village made fuller (2026-12-19): neighbours at their washing and on the lane, and a Fletchling
+    {
+      "name": "cabo_washerwoman", "at": [-10, 8.0, 23.5], "yaw": 0, "look": "woman", "displayName": "Neighbour",
+      "lines": ["Sheets dry in an hour on this cape. The wind off the sea does all the work, so long as it doesn't steal them."]
+    },
+    {
+      "name": "cabo_boy", "at": [8, 8.0, -12], "yaw": 270, "look": "youngster", "displayName": "Boy",
+      "lines": ["Everyone says the new kid's going to the academy in Mesagoza. I'm going too, in three years. Maybe four."],
+      "moves": "wander", "radius": 5
+    },
+    {
+      "name": "cabo_old_man", "at": [-34, 8.0, 10], "yaw": 90, "look": "old_man", "displayName": "Old Man",
+      "lines": ["I've watched the sun go down over that sea every evening for sixty years. Hasn't done the same thing twice."]
+    },
+    {
+      "name": "cabo_lechonk", "at": [-6, 8.0, 12], "yaw": 90, "species": "Lechonk", "displayName": "Lechonk",
+      "lines": ["Lechonk is snuffling round the well. Someone must have dropped a crumb here once, long ago."],
+      "moves": "wander", "radius": 4
     }
   ],
   "trees": [
@@ -65,7 +112,11 @@
     { "at": [46, 22], "kind": "round", "size": 0.9 },
     { "at": [16, 26], "kind": "round", "size": 1.15 },
     { "at": [70, 10], "kind": "pine" },
-    { "at": [-40, 22], "kind": "round" }
+    { "at": [-40, 22], "kind": "round" },
+    // The village made fuller: an olive by the lane's top, one in each yard
+    { "at": [12, -20], "kind": "round", "size": 0.8 },
+    { "at": [-26, -14], "kind": "round", "size": 0.75 },
+    { "at": [62, 18], "kind": "round", "size": 0.7 }
   ],
   "groves": [
     { "name": "the copse by the east hills", "polygon": [[66, -26], [84, -26], [84, 24], [66, 24]], "spacing": 5, "fill": 0.6, "pines": 0.4, "seed": 341 }
