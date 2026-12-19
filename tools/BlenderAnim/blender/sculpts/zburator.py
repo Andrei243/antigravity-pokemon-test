@@ -21,6 +21,7 @@ INK = z.INK
 DEEPRED, EMBERS = "#E2441A", "#FF7A26"
 
 H = np.array([0.0, -0.128, 0.505])          # the head's middle
+LIFT = 0.12                                # what the export's skeleton stands higher than the generated one
 
 
 def cracks(P):
@@ -64,16 +65,16 @@ def zburator(src, out):
     # the chest's cracks wider and brighter: the ember showing through the coal
     k.paint(lambda P: chest_embers(P), EMBERS, on=["chest", "torso", "neck"])
     # the thighs fused into the belly; the shins short, bent at a mid joint and carried tucked back under the body
-    k.add("thigh", ell((0.052, 0.02, 0.275), (0.042, 0.055, 0.05)), COAL, "leg{s}", mirror=True)
+    k.add("thigh", ell((0.052, 0.02, 0.275), (0.042, 0.055, 0.05)), COAL, "body", mirror=True)
     KNEE, MID, FOOT = (0.056, 0.05, 0.24), (0.058, 0.075, 0.205), (0.058, 0.115, 0.19)
-    k.add("shin", tube([KNEE, MID, FOOT], [0.026, 0.021, 0.019]), COAL2, "leg{s}", mirror=True)
+    k.add("shin", tube([KNEE, MID, FOOT], [0.026, 0.021, 0.019]), COAL2, "body", mirror=True)
     # three clear talons on each foot, curling back and down, glowing
     for i, a in enumerate((-35, 0, 35)):
         r = math.radians(a)
         d = unit(math.sin(r) * 0.55, 0.75, -0.62)
         root = np.array(FOOT) + np.array([0.012 * math.sin(r), 0.008, -0.004])
         k.add(f"talon{i}", outward(blade([root, root + d * 0.03, root + d * 0.05 + (0, -0.004, -0.014)],
-                                         [0.012, 0.0105, 0.009], (0, 0, 1), 0.85)), GOLD, "leg{s}", fuse=False,
+                                         [0.012, 0.0105, 0.009], (0, 0, 1), 0.85)), GOLD, "body", fuse=False,
               mirror=True, glow="#FFB43A", surface="shell")
 
     # --- the beak: pale, hooked, standing clear of the eyes ---
@@ -172,6 +173,10 @@ def zburator(src, out):
     k.decal(H + (0, -0.018, 0.016) + db * 0.064, db, (0.027, 0.0075), EMBER, up=unit(-0.4, 0, 1), eps=0.0045,
             rings=4, segs=28, mirror=True)
 
+    # The export is the game's hand-built skeleton, not the generated one this was laid out on: its joints stand 0.06
+    # (the tail) to 0.17 (the head) higher, and it has no legs (the legs went on the body above). So the whole body is
+    # raised as it is written, to sit on those joints, hovering as the game's own sculpt does.
+    sibling("taleform").lift(k, LIFT)
     k.build(voxel=0.0055, smooth=4)
     k.eye_states(eyes)
     k.export(out)

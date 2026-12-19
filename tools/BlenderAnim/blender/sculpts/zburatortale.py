@@ -6,9 +6,10 @@
 # its near-black coal a deep ember red, its gold paler and hotter, and behind it a ring of sun fire standing upright,
 # facing forward, with tongues of flame running out round its rim. The face and eyes are the base's to the digit (its
 # KIT: eyes.* lines). The form's export (like the species' own today) is the game's hand-built skeleton, not the
-# generated one zburator.py was laid out on: its joints stand 0.12 to 0.23 higher and it has no legs. So the whole
-# body is raised 0.17 to sit on those joints (the bird hovering, as the game's own sculpt of the form does) and what
-# zburator.py hangs on the legs (the tucked legs and talons) goes on the body.
+# generated one zburator.py was laid out on: its joints stand 0.12 to 0.23 higher and it has no legs. zburator.py
+# now raises itself 0.12 onto the species' own export (hovering, as the game's own sculpt does) and hangs its legs and
+# talons on the body; this form's skeleton stands 0.053 higher again, so the body is raised 0.05 more here (0.17 in
+# all, as it was).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
@@ -29,7 +30,7 @@ R = 0.3
 
 
 MOVED = {"legR": "body", "legL": "body"}
-LIFT = 0.17
+LIFT = 0.05     # over zburator.py's own 0.12: the form's skeleton stands 0.053 higher than the species'
 
 
 def own(k):

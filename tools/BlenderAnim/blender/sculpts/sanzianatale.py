@@ -25,7 +25,7 @@ LIT, STARLIT = "#FFD24A", "#FFF0A0"     # the wreath's light
 HC = np.array([0.0, -0.005, 0.785])
 
 
-MOVED = {"legR": "body", "legL": "body", "sprout": "head"}
+MOVED = {"legR": "body", "legL": "body", "sprout": "head"}     # nothing left on them since sanziana.py moved them itself
 
 
 def own(k):
