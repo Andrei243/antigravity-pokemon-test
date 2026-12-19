@@ -141,3 +141,23 @@ def note(c, h, face=(0, -1, 0), flag=True):
                             s1 + side * h * 0.22 - up * h * 0.42, s1 + np.array(face) * h * 0.03,
                             s1 - np.array(face) * h * 0.03]))
     return joined(shapes)
+
+
+def lift(k, dz):
+    """
+    A Tale Form whose export stands its whole skeleton dz higher than its base's (the game's own sculpt of the form
+    is set down to hover, Ground(HoverGap)): every piece the base builds is raised by dz as it is written, so the body
+    sits on its bones as the base's does on its own and turns about the right joints. Call it from own(k).
+    """
+    import bpy
+    from mathutils import Vector
+    plain = type(k).export
+
+    def export(out):
+        for o in bpy.data.objects:
+            if o.type == "MESH":
+                up = o.matrix_world.inverted().to_3x3() @ Vector((0.0, 0.0, dz))
+                for v in o.data.vertices:
+                    v.co += up
+        return plain(k, out)
+    k.export = export
