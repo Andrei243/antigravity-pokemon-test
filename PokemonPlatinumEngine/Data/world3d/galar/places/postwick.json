@@ -34,7 +34,42 @@
   ],
   "solids": [
     { "name": "the player's house", "min": [-31, -1, 11], "max": [-19, 6, 19], "building": { "kind": "house", "town": "galar", "storeys": 2 } },
-    { "name": "Hop's house", "min": [20, -1, -12], "max": [32, 6, -3], "building": { "kind": "house", "town": "galar", "storeys": 2 } }
+    { "name": "Hop's house", "min": [20, -1, -12], "max": [32, 6, -3], "building": { "kind": "house", "town": "galar", "storeys": 2 } },
+    // The village made fuller (2026-12-19): neighbours' cottages along the lane, a farmhouse and its barn by the
+    // paddock, none with a door of its own
+    { "name": "the cottage in the lane's bend", "min": [-8, -1, 2], "max": [2, 5, 10], "building": { "kind": "house", "town": "cottage" } },
+    { "name": "the cottage south of the lane", "min": [2, -1, 32], "max": [12, 5, 41], "building": { "kind": "house", "town": "galar", "faces": "up" } },
+    { "name": "the cottage by the copse", "min": [-17, -1, -14], "max": [-7, 5, -5], "building": { "kind": "house", "town": "halfTimber", "faces": "right" } },
+    { "name": "the farmhouse by the paddock", "min": [40, -1, -24], "max": [52, 6, -14], "building": { "kind": "house", "town": "farm", "storeys": 2, "faces": "left" } },
+    { "name": "the barn", "min": [50, -1, -6], "max": [64, 7, 5], "building": { "kind": "warehouse", "town": "hayloft", "faces": "down" } },
+    // What stands in the way: the well, the walls and the paddock's fence (its gap by the farmer)
+    { "name": "the well", "min": [5.8, -1, 12.8], "max": [8.2, 3, 15.2] },
+    { "name": "the cart by the barn", "min": [44, -1, -4], "max": [48.5, 1.5, -2] },
+    { "name": "a haystack in the paddock", "min": [54.6, -1, 40.6], "max": [57.4, 2.4, 43.4] },
+    { "name": "a haystack at the paddock's back", "min": [58.6, -1, 46.6], "max": [61.4, 2.2, 49.4] },
+    { "name": "the paddock's fence, north of its gap", "min": [30, -1, 10], "max": [30.4, 1.3, 25] },
+    { "name": "the paddock's fence, south of its gap", "min": [30, -1, 31], "max": [30.4, 1.3, 47] },
+    { "name": "the wall west of the player's house", "min": [-34.6, -1, 8], "max": [-34, 1.2, 19] },
+    { "name": "the wall behind the player's house", "min": [-34, -1, 7.4], "max": [-16, 1.2, 8] },
+    { "name": "the hedge before the cottage in the bend, west", "min": [-9, -1, 11.4], "max": [-4.5, 1.6, 12.4] },
+    { "name": "the hedge before the cottage in the bend, east", "min": [-1.5, -1, 11.4], "max": [3, 1.6, 12.4] }
+  ],
+  "monuments": [
+    // Town pieces (style guide, "Monuments", "Town pieces")
+    { "name": "the well", "kind": "well", "min": [5.8, 0, 12.8], "max": [8.2, 3, 15.2] },
+    { "name": "the cart by the barn", "kind": "cart", "min": [44, 0, -4], "max": [48.5, 2.5, -2], "faces": "right" },
+    { "name": "a haystack in the paddock", "kind": "haystack", "min": [54.6, 0, 40.6], "max": [57.4, 3.2, 43.4] },
+    { "name": "a haystack at the paddock's back", "kind": "haystack", "min": [58.6, 0, 46.6], "max": [61.4, 3.2, 49.4] },
+    { "name": "the paddock's fence, north of its gap", "kind": "fence", "min": [30, 0, 10], "max": [30.4, 1.3, 25], "faces": "left" },
+    { "name": "the paddock's fence, south of its gap", "kind": "fence", "min": [30, 0, 31], "max": [30.4, 1.3, 47], "faces": "left" },
+    { "name": "the wall west of the player's house", "kind": "stoneWall", "min": [-34.6, 0, 8], "max": [-34, 1.2, 19], "faces": "left" },
+    { "name": "the wall behind the player's house", "kind": "stoneWall", "min": [-34, 0, 7.4], "max": [-16, 1.2, 8], "faces": "up" },
+    { "name": "the hedge before the cottage in the bend, west", "kind": "hedge", "min": [-9, 0, 11.4], "max": [-4.5, 1.6, 12.4] },
+    { "name": "the hedge before the cottage in the bend, east", "kind": "hedge", "min": [-1.5, 0, 11.4], "max": [3, 1.6, 12.4] },
+    { "name": "the washing behind the player's house", "kind": "washingLine", "min": [-29, 0, 9.3], "max": [-21, 2.2, 9.7] },
+    { "name": "the washing by the cottage south of the lane", "kind": "washingLine", "min": [13.3, 0, 32], "max": [13.7, 2.2, 39], "faces": "right" },
+    { "name": "the fingerpost at the lane's end", "kind": "signpost", "min": [2.5, 0, -21.5], "max": [3.5, 3.8, -20.5] },
+    { "name": "a lamp on the lane", "kind": "lamp", "min": [-8.4, 0, 29.6], "max": [-7.6, 4.6, 30.4], "faces": "up" }
   ],
   "people": [
     // Hop before the player's door on the first morning (hidden once he has gone ahead to the station)
@@ -69,6 +104,35 @@
     {
       "name": "postwick_girl", "at": [4, 0.5, 22], "yaw": 180, "look": "lass", "displayName": "Girl",
       "lines": ["Leon is coming home today! The whole of Postwick is going to the station to see him."]
+    },
+    // The village made fuller (2026-12-19): neighbours, and the Wooloo in their paddock
+    {
+      "name": "postwick_grandad", "at": [6, 0.5, 18], "yaw": 180, "look": "old_man", "displayName": "Old Man",
+      "lines": ["This well's older than the village. They say the first Wooloo of Postwick drank from it. I believe them."]
+    },
+    {
+      "name": "postwick_neighbour", "at": [-22, 0.3, 10], "yaw": 180, "look": "woman", "displayName": "Neighbour",
+      "lines": ["Your mum and I take turns hanging out the washing. Whoever's first gets the sunny end of the line."]
+    },
+    {
+      "name": "postwick_farmhand", "at": [46, 0.6, -6], "yaw": 270, "look": "shepherdess", "displayName": "Farmhand",
+      "lines": ["We shear in the spring and the barn's full of wool till autumn. You can smell it from the lane on warm days."],
+      "moves": "wander", "radius": 4
+    },
+    {
+      "name": "postwick_wooloo_1", "at": [40, 0.6, 20], "yaw": 90, "species": "Wooloo", "displayName": "Wooloo",
+      "lines": ["Wooloo baas and rolls over in the grass. It doesn't seem to want to get back up."],
+      "moves": "wander", "bounds": [[33, 12], [62, 12], [62, 50], [33, 50]]
+    },
+    {
+      "name": "postwick_wooloo_2", "at": [52, 0.6, 34], "yaw": 180, "species": "Wooloo", "displayName": "Wooloo",
+      "lines": ["Wooloo is munching the paddock's short grass, very slowly and very thoroughly."],
+      "moves": "wander", "bounds": [[33, 12], [62, 12], [62, 50], [33, 50]]
+    },
+    {
+      "name": "postwick_wooloo_3", "at": [58, 0.6, 18], "yaw": 270, "species": "Wooloo", "displayName": "Wooloo",
+      "lines": ["Wooloo bumps against your legs, as soft as a cushion. It wants its head scratched."],
+      "moves": "wander", "bounds": [[33, 12], [62, 12], [62, 50], [33, 50]]
     }
   ],
   "trees": [
@@ -78,7 +142,11 @@
     { "at": [12, -14], "kind": "pine" },
     { "at": [36, -10], "kind": "round", "size": 1.15 },
     { "at": [16, 40], "kind": "round" },
-    { "at": [-8, 44], "kind": "round", "size": 1.2 }
+    { "at": [-8, 44], "kind": "round", "size": 1.2 },
+    // The village made fuller: apple trees in the gardens and one by the farmhouse
+    { "at": [-6, -2], "kind": "round", "size": 0.75 },
+    { "at": [18, 36], "kind": "round", "size": 0.7 },
+    { "at": [34, -22], "kind": "round", "size": 0.9 }
   ],
   "groves": [
     { "name": "the south hedgerow", "polygon": [[-50, 48], [64, 48], [64, 55], [-50, 55]], "spacing": 4.5, "fill": 0.7, "pines": 0.2, "seed": 101 },
