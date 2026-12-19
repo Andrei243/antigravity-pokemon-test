@@ -88,3 +88,56 @@ def recolour(k, prefix, color, glow=None):
 def names(k):
     """The base's parts' names and bones (for writing a tale script: print it once)."""
     return [(p["name"], p["bone"], p["fuse"]) for p in k.parts]
+
+
+def cloud(c, r, n=7, seed=1, flat=0.55):
+    """A thundercloud: n round puffs run into one loose piece about c, r its half width (x), flattened below."""
+    from sculptkit import ell
+    rs = np.random.RandomState(seed)
+    c = np.array(c, float)
+    shapes = [ell(c, (r * 0.62, r * 0.55, r * 0.42 * flat / 0.55), sub=3)]
+    for i in range(n):
+        a = 2 * math.pi * (i + rs.rand() * 0.4) / n
+        o = np.array((math.cos(a) * r * 0.62, math.sin(a) * r * 0.42, r * (0.05 + 0.2 * rs.rand())))
+        q = r * (0.3 + 0.14 * rs.rand())
+        shapes.append(ell(c + o, (q, q, q * 0.85), sub=3))
+    return joined(shapes)
+
+
+def bolt(pts, w=0.012, thick=0.012):
+    """A jagged bolt of lightning through pts: each leg a flat-faced bar, narrowing to the last point. Drawn twice as
+    broad as w says, which is what a dex picture shows of a bolt at all."""
+    w, thick = w * 2.0, thick * 1.7
+    P = [np.array(p, float) for p in pts]
+    shapes = []
+    for i, (a, b) in enumerate(zip(P, P[1:])):
+        d = b - a
+        L = np.linalg.norm(d); d = d / L
+        ex, ey = axes(d)[:2]
+        wa = w * (1 - 0.6 * i / len(P)); wb = w * (1 - 0.6 * (i + 1) / len(P))
+        corners = [a + ex * wa + ey * thick * 0.5, a - ex * wa + ey * thick * 0.5, a + ex * wa - ey * thick * 0.5,
+                   a - ex * wa - ey * thick * 0.5, b + ex * wb * 1.1, b - ex * wb * 1.1, b + ey * thick * 0.5,
+                   b - ey * thick * 0.5]
+        shapes.append(hull(corners))
+    return joined(shapes)
+
+
+def note(c, h, face=(0, -1, 0), flag=True):
+    """A music note of light standing at c, h its height: a tilted round head, a stem up from its right, a flag."""
+    from sculptkit import ell
+    c = np.array(c, float)
+    a, b = axes(np.array(face, float))[:2]
+    up = np.array((0, 0, 1.0))
+    side = np.cross(up, np.array(face, float)); side /= np.linalg.norm(side)
+    shapes = [ell(c, (h * 0.24, h * 0.12, h * 0.17), rot=(0, 25, math.degrees(math.atan2(face[1], face[0])) + 90),
+                  sub=3)]
+    s0 = c + side * h * 0.2
+    s1 = s0 + up * h
+    shapes.append(hull([s0 + side * h * 0.035 + np.array(face) * h * 0.035, s0 - side * h * 0.035 + np.array(face) * h * 0.035,
+                        s0 + side * h * 0.035 - np.array(face) * h * 0.035, s0 - side * h * 0.035 - np.array(face) * h * 0.035,
+                        s1 + side * h * 0.035, s1 - side * h * 0.035]))
+    if flag:
+        shapes.append(hull([s1, s1 - up * h * 0.12, s1 + side * h * 0.3 - up * h * 0.3,
+                            s1 + side * h * 0.22 - up * h * 0.42, s1 + np.array(face) * h * 0.03,
+                            s1 - np.array(face) * h * 0.03]))
+    return joined(shapes)
