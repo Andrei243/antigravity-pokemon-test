@@ -143,7 +143,24 @@ public enum OpenMonumentKind
     /// <summary>A bed of reeds over the ellipse in its box.</summary>
     Reeds,
     /// <summary>A ring of reeds trodden flat on the ellipse in its box, mushrooms round its rim: the Ielele's dancing place.</summary>
-    FairyRing
+    FairyRing,
+    // (the towns made fuller, 2026-12-19: Galar's villages and Paldea's towns; style guide, "Monuments", "Town pieces")
+    /// <summary>A dry-stone wall along its box's width, its height the box's (at most 1.4 m), a row of upright coping stones on top.</summary>
+    StoneWall,
+    /// <summary>A clipped hedge along its box's width, as high as the box (at most 2 m), its top rounded off.</summary>
+    Hedge,
+    /// <summary>A market stall: a trestle of crates of produce under a striped awning on four posts, its front the shoppers' side.</summary>
+    MarketStall,
+    /// <summary>An arcade along its box's width: a row of round arches in a whitewashed front, a tiled roof back to a wall of shopfronts.</summary>
+    Arcade,
+    /// <summary>A station clock: a dark green iron post with a drum of four faces on top.</summary>
+    StationClock,
+    /// <summary>A fingerpost: a white post with three arms pointing different ways and a cap.</summary>
+    Signpost,
+    /// <summary>A washing line along its box's width between two posts, cloths of many colours pegged on it.</summary>
+    WashingLine,
+    /// <summary>A planter: a square box of terracotta and a clipped shrub in it (a tree stands in one where the file puts a tree).</summary>
+    Planter
 }
 
 /// <summary>

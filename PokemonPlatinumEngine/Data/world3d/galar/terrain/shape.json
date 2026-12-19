@@ -29,6 +29,8 @@
     { "cover": "GrassDeep", "polygon": [[62, -196], [88, -196], [88, -168], [62, -168]] },
     { "cover": "GrassDeep", "polygon": [[60, -248], [88, -248], [88, -214], [60, -214]] },
     // Postwick's paddock, kept short by the Wooloo
-    { "cover": "GrassLight", "polygon": [[30, 8], [64, 8], [64, 54], [30, 54]] }
+    { "cover": "GrassLight", "polygon": [[30, 8], [64, 8], [64, 54], [30, 54]] },
+    // Wedgehurst's station square, paved from the station's front to the high street (2026-12-19, the towns made fuller)
+    { "cover": "Paving", "polygon": [[-54, -167], [-12, -167], [-8, -158], [-8, -146], [-54, -146]], "minY": 0, "maxY": 5 }
   ]
 }
