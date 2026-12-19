@@ -64,7 +64,7 @@ def blade_feather(k, name, base, d, side, n, ln, w, th, colour, bone, bands=(), 
 
 def wing(k):
     """A wing half open and raised: an arm out and up, a fan of overlapping pointed banded feathers facing forward."""
-    S, W = np.array([0.112, 0.02, 0.53]), np.array([0.19, 0.06, 0.61])
+    S, W = np.array([0.112, 0.02, 0.53]), np.array([0.21, 0.06, 0.75])
     n = unit(0.38, -0.78, 0.3)
     k.add("arm", blade([S, (S + W) / 2 + np.array([0, 0, 0.012]), W], [0.048, 0.04, 0.028], n, 0.45), BROWN, "wing{s}",
           mirror=True)
@@ -72,8 +72,11 @@ def wing(k):
     eu = np.cross(n, eo)
     if eu[2] < 0:
         eu = -eu
-    feathers = [(-80, 0.19, 0.25), (-62, 0.205, 0.38), (-44, 0.22, 0.5), (-26, 0.23, 0.62), (-8, 0.24, 0.74),
-                (10, 0.245, 0.84), (28, 0.245, 0.93), (46, 0.23, 1.0)]
+    # Redone 2026-12-19: the first fan spread from straight down to half up, short feathers in a round frill that
+    # read as a ruffled shield at the game's size; the picture's wings are raised, long feathers pointing up and out
+    # past the head, the longest at the top.
+    feathers = [(-40, 0.2, 0.12), (-26, 0.22, 0.26), (-12, 0.24, 0.4), (2, 0.26, 0.53), (16, 0.28, 0.65),
+                (30, 0.3, 0.77), (44, 0.31, 0.88), (58, 0.3, 1.0)]
     for i, (th, ln, at) in enumerate(feathers):
         a = math.radians(th)
         d = math.cos(a) * eo + math.sin(a) * eu
@@ -82,7 +85,7 @@ def wing(k):
         blade_feather(k, f"wingf{i}", base, d, side, n, ln * 0.88, 0.09, 0.012, RUF, "wing{s}",
                       bands=[(0.42, 0.07, DARK), (0.6, 0.07, DARK)], tip=SILVER, mirror=True)
     # coverts over the feathers' roots, brown, pointed too
-    for i, (th, ln, at) in enumerate([(-62, 0.12, 0.3), (-30, 0.13, 0.55), (0, 0.13, 0.78), (30, 0.12, 0.95)]):
+    for i, (th, ln, at) in enumerate([(-20, 0.13, 0.3), (8, 0.15, 0.55), (36, 0.16, 0.78), (62, 0.15, 0.95)]):
         a = math.radians(th)
         d = math.cos(a) * eo + math.sin(a) * eu
         base = S + (W - S) * at + n * 0.022

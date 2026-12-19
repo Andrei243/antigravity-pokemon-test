@@ -24,7 +24,7 @@ SHUT = "#F08A24"                                               # a closed eye's 
 # --- the frame ----------------------------------------------------------------------------------------------------
 C = np.array([0.0, 0.0, 0.182])                 # the ball's centre, over the body's joint (0, 0, 0.2)
 R = np.array([0.18, 0.168, 0.184])             # its radii: the picture's ball is 0.97 as wide as it is tall
-SEED, NFACETS = 106, 30
+SEED, NFACETS = 106, 52                 # (2026-12-19: was 30, which read as a smooth helmet at the game's size)
 EYE_X, EYE_Z = 0.04, 0.192                    # the eyes' places on the front
 EYE = (0.0155, 0.026)                           # the eyes' half sizes: upright ovals
 SLOT_HALF = (0.095, 0.047)
@@ -118,7 +118,7 @@ def feet(k, x=0.066, colour=FLINT_DK):
     """Two stubby angular feet, a toe forward: chipped stones of their own under the ball."""
     for s, side in ((1, "R"), (-1, "L")):
         k.add(f"foot{side}", ell((x * s, -0.022, 0.028), (0.036, 0.046, 0.03), rot=(0, 0, 8 * s),
-                                 deform=facets(9, 0.7, 30 + (s > 0), depth=(0.82, 0.95)), sub=4), colour,
+                                 deform=facets(14, 0.95, 30 + (s > 0), depth=(0.78, 0.93)), sub=4), colour,
               f"leg{side}", surface="shell")
         k.add(f"leg{side}", ell((x * s * 0.96, -0.006, 0.05), (0.03, 0.03, 0.03)), colour, f"leg{side}",
               surface="shell")
@@ -135,9 +135,9 @@ def board(ob):
 
 def cremenel(src, out_path):
     k = Kit(src, coat="shell")
-    stone(k, "ball", C, R, SEED, NFACETS, "body", keep_front=0.55, amount=0.8)
+    stone(k, "ball", C, R, SEED, NFACETS, "body", keep_front=0.3, amount=0.95)
     feet(k)
-    shade_facets(k, C, R, SEED, NFACETS, on=["ball"], keep_front=0.55)
+    shade_facets(k, C, R, SEED, NFACETS, on=["ball"], keep_front=0.3, tones=("#232429", FLINT, "#6A6C75", "#9CA0AA"))
     # the round front round the slot the plain flint, so the slot's rim reads against it
     k.paint(lambda P: inside(np.hypot(P[:, 0] / 0.12, (P[:, 2] - EYE_Z) / 0.075) - 1, 0.02) * (P[:, 1] < -0.1),
             FLINT, on=["ball"])
