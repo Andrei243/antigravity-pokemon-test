@@ -2,8 +2,8 @@
   // Codrul Bătrân (plan 46 · CP23), the old forest west of Șindrilești: no road goes in, only the villagers' footpath to
   // the clearing before the carved gate, among old beeches and firs on rolling ground with a pond in a hollow
   // (terrain/wooden.json, water.json). Once the Grass badge is won Toma Lemnaru waits at the gate and tells Muma
-  // Pădurii's tale. The gate is a roofed shrine of boards standing in for the carved gate, whose own model is owed (plan
-  // 46, "CP23 as built"). Scripts: Data/scripts/codrul_batran.txt
+  // Pădurii's tale. The carved gate is a monument of its own (plan 46, "CP23 as built, second sitting"), over the box
+  // that has always been its collision. Scripts: Data/scripts/codrul_batran.txt
   "markers": [
     { "name": "old_forest_path", "at": [-430, 50, -579], "yaw": 270 },
     { "name": "carved_gate", "at": [-515, 50, -604], "yaw": 180 },
@@ -32,7 +32,10 @@
     }
   ],
   "solids": [
-    { "name": "the carved gate in the old forest", "min": [-519, 49, -613], "max": [-511, 55, -609], "building": { "kind": "shrine", "town": "wooden" } }
+    { "name": "the carved gate in the old forest", "min": [-519, 49, -613], "max": [-511, 55, -609] }
+  ],
+  "monuments": [
+    { "name": "the carved gate", "kind": "carvedGate", "min": [-519.2, 49, -613.2], "max": [-510.8, 56.5, -608.8] }
   ],
   "people": [
     // After the Grass badge (Sindrilesti_Gym.txt sets the flag), Toma at the gate with the tale

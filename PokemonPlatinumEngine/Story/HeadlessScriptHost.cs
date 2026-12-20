@@ -288,6 +288,10 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     /// <see cref="LoopSlips"/> has the player give it up.
     /// </summary>
     public uint LoopSeed { get; set; } = 1;
+
+    /// <summary>Toma's căluș (plan 46 · CP23): danced at once by the autopilot on <see cref="CalusSeed"/>, unless <see cref="CalusStumbles"/>.</summary>
+    public uint CalusSeed { get; set; } = 1;
+    public bool CalusStumbles { get; set; }
     public bool LoopSlips { get; set; }
 
     /// <summary>The runs played, the last last (a test's eye on what a run did).</summary>
@@ -1204,6 +1208,12 @@ public sealed partial class HeadlessScriptHost : IScriptHost
             TourAutopilot.Play(ride);
             Answer = PhotoTour.Take(ride);
             Log[^1] = $"open {screen} {course.Id} {Answer}";
+        }
+        // Toma's căluș (plan 46 · CP23)
+        if (screen == ScriptScreen.Calus)
+        {
+            Answer = !CalusStumbles && Models.CalusDance.Play(new Models.CalusDance(CalusSeed)) ? 1 : 0;
+            Log[^1] = $"open {screen} {Answer}";
         }
         // A try of the loop catch (plan 44 · SD10)
         if (screen == ScriptScreen.LoopCatch && Models.LoopTasks.Get(counter) is { } loop)

@@ -14299,9 +14299,18 @@ user's answers of 2026-12-01.
   gate, where he tells Muma Pădurii's tale once and goes. His lines name the voice id `lemnaru`, since Brumari's gym
   has a trainer called Toma whose lines would otherwise take the Leader's voice.
 - **I-5.** At two of Carpathia's badges, whichever two, a step into Zugrava's courtyard plays the blank wall: Teodor
-  (a Stiller executive) at the wall, the battle, the one scene taken and the second settled back. Its features the open
-  map can't play yet (the wall's look by flag, the sparkles at a marker, the roots) and the Fresco item are owed; the
-  scene says what happens in its lines meanwhile.
+  (a Stiller executive) at the wall, the battle, the one scene taken and the second settled back. Since the second
+  sitting (2026-12-20) the wall shows it: monuments of an open place may be hidden or shown by a flag (`hiddenBy`,
+  `shownBy`), the ploughman's scene is blank until `FLAG_CARPATHIA_WALL_WHOLE` (CP27's), the old forest's scene is
+  lifted and the roots come out of the wall's foot while the scene plays (`FLAG_CARPATHIA_WALL_LIFTED`,
+  `FLAG_CARPATHIA_WALL_ROOTS`, both cleared before its end), and Sister Paraschiva gives the Fresco Flake, a rare field
+  material no recipe takes yet. The sparkles at a marker are still owed; the lines tell them.
+- **Toma's căluș** (the second sitting). Danced on a screen of its own before his battle, once: 24 steps of four kinds
+  on the stick at 120 beats a minute, each within 0.12 s of its beat, 18 to pass; a timing assist doubles the window and
+  Automatic dances the steps (nobody is scored against). Turned down or lost, it ends the talk and is asked again. Its
+  figure is drawn from `Dice` in the game, from a seed a test or tool gives otherwise.
+- **The carved gate** is a monument of its own over the first sitting's collision box: oak posts, a beam, carved
+  openings, shut leaves and a shingle roof.
 
 ## Carpathia's capital (2026-12-12, plan 46 · CP24, its first sitting)
 

@@ -203,7 +203,9 @@ public enum GameState
     /// <summary>The film desk, a script's <c>film</c> waiting on it (plan 43 · LF10).</summary>
     FilmDesk,
     /// <summary>A professor's notes on their table, a script's <c>notes</c> waiting on them (plan 46 · CP27).</summary>
-    Notes
+    Notes,
+    /// <summary>Toma's căluș, a script's <c>calus go</c> waiting on it (plan 46 · CP23).</summary>
+    Calus
 }
 
 public partial class GameEngine
@@ -1921,6 +1923,9 @@ public partial class GameEngine
                 break;
             case GameState.Loop:
                 UpdateLoop(dt);
+                break;
+            case GameState.Calus:
+                UpdateCalus(dt);
                 break;
             case GameState.PhotoTour:
                 UpdatePhotoTour(dt);
@@ -3886,6 +3891,9 @@ public partial class GameEngine
                 break;
             case GameState.Loop:
                 DrawLoop();
+                break;
+            case GameState.Calus:
+                DrawCalus();
                 break;
             case GameState.TourReport:
                 DrawTourReport();

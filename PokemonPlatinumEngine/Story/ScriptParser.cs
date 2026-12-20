@@ -1370,6 +1370,10 @@ public static class ScriptParser
             case "neighbour":
                 return new Instruction { Op = Op.Neighbour, Line = line, Name = r.OneOf("greet", "beaten", "again", "taken", "battle", "take") };
 
+            // Toma's căluș (plan 46 · CP23): `calus go`
+            case "calus":
+                return new Instruction { Op = Op.Calus, Line = line, Name = r.OneOf("go") };
+
             case "loop":
             {
                 string loopWord = r.OneOf("go");

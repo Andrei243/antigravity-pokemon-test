@@ -3658,7 +3658,7 @@
         "nightFur": "Night Fur", "umbralClaw": "Umbral Claw", "charmGlitter": "Charm Glitter", "moonRibbon": "Moon Ribbon", "hollowReed": "Hollow Reed", "echoCrystal": "Echo Crystal",
         "quarryStone": "Quarry Stone", "rawOre": "Raw Ore", "timber": "Timber", "amberResin": "Amber Resin",
         "plantFibre": "Plant Fibre", "wildHerbs": "Wild Herbs", "seaShell": "Sea Shell", "coarseSalt": "Coarse Salt",
-        "frostCrystal": "Frost Crystal", "riverClay": "River Clay",
+        "frostCrystal": "Frost Crystal", "riverClay": "River Clay", "frescoFlake": "Fresco Flake",
         "flour": "Flour", "rice": "Rice", "beans": "Beans", "potatoes": "Potatoes", "onions": "Onions",
         "cheese": "Cheese", "butter": "Butter", "oats": "Oats", "tomatoes": "Tomatoes", "spices": "Spices"
       },
@@ -3711,6 +3711,7 @@
         "coarseSalt": "Coarse salt crystals from the tideline.",
         "frostCrystal": "A crystal of frost found where the snow lies deep.",
         "riverClay": "Fine clay that holds its shape when it dries.",
+        "frescoFlake": "A flake of old painted plaster from Zugrava's wall, its blue still bright. The nuns give it in thanks.",
         "flour": "A sack of fine flour for flatbread and batter.",
         "rice": "A bag of short grain rice that cooks up sticky.",
         "beans": "Dried beans that soften slowly in the pot.",
@@ -8183,6 +8184,23 @@
       "Hollow": "Hollow of the Day",
       "Peak": "Peak of the Day"
     }
+  },
+  "calus": {
+    "title": "THE CĂLUȘ",
+    "danced": "STEPS",
+    "tally": "{hits} / {needed}",
+    "how": {
+      "steps": "Left and right stamp, up leaps, down clicks the heels.",
+      "beat": "Dance each step as it reaches the gold line, on its beat.",
+      "pass": "Dance {needed} of the {beats} steps to pass."
+    },
+    "start": "Dance",
+    "giveUp": "Stop",
+    "passed": "DANCED!",
+    "failed": "OUT OF STEP",
+    "passedLine": "{hits} steps danced. Toma claps along.",
+    "failedLine": "{hits} steps danced, {needed} wanted.",
+    "goOn": "Go on"
   },
   "loopCatch": {
     "title": "THE LOOP CATCH",

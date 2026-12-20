@@ -139,6 +139,9 @@ public partial class GameEngine
             // The loop catch (plan 44 · SD10): a click reads on past its brief and its end; the try itself reads the button held
             case GameState.Loop when flow.LoopScreen.Phase != LoopPhase.Playing:
                 return Pointable.ReadsOn;
+            // Toma's căluș (plan 46 · CP23): a click reads on past its brief and its end; the dance is the stick's
+            case GameState.Calus when flow.CalusScreen.Phase != CalusPhase.Dancing:
+                return Pointable.ReadsOn;
             // The card-flip table (plan 42 · PS3)
             case GameState.Cabinet:
                 return flow.MatchThreeScreen.IsActive ? flow.MatchThreeScreen
