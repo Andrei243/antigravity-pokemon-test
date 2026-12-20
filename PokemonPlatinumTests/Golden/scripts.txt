@@ -11956,7 +11956,10 @@ way -
   Gym Guide> Lavinia's Sound types hit straight through a Substitute and wake whatever's asleep. Steel and Rock don't ring as much, they say.
 === Voioasa_Gym.Leader
 from Lavinia at 7,3 of Voioasa_Gym
-way 0
+way 0.0
+  Lavinia> Before we battle, my chorus wants a conductor. They sing well enough. They only need someone to bring them in on time.
+  Lavinia> Low voices left, middle up, high right, each on its beat. Will you take the baton?
+  Lavinia> Every entry on the beat! The chorus is in love with you. Now then, the duet.
   Lavinia> You walked onto my stage in the middle of the second act. Nobody does that. I rather like it.
   Lavinia> I'm Lavinia Cântărescu. I sing here, and I battle here, and I don't really see the difference.
   Lavinia> A battle is a duet. One of us keeps time and the other loses it. Shall we find out which?
@@ -11972,6 +11975,8 @@ way 0
   > Lucas learned the tale of the Miorița!
   > It was written into the Book of Tales.
   Lavinia> Your friend Barry came to the opera last spring and sat in the front row every night for a week. Tell them I noticed.
+  ? Low voices left, middle up, high right, each on its beat. Will you take the baton? = Yes
+  * open Choir 1
   * scene Voioasa_Gym.Lavinia
   * battle carpathia_cantarescu_b0 Won
   * fanfare FanfareBadge
@@ -11981,6 +11986,7 @@ way 0
   * scene Voioasa_Gym.The Mioritas tale
   * fanfare FanfareKeyItem
   * endscene
+  + FLAG_CARPATHIA_CHOIR_LED
   + FLAG_TALE_MIORITA
   + beaten carpathia_cantarescu_b0
   + beaten carpathia_gym_trainer_aurelia
@@ -11988,9 +11994,13 @@ way 0
   = badges Carpathia 0 -> 10000000
   + seen Voioasa_Gym.Lavinia
   + seen Voioasa_Gym.The Mioritas tale
-way 1, from answer 1
+way 0.1, from answer 2
   * battle carpathia_cantarescu_b0 Lost
   * scene over, unseen
+  + FLAG_CARPATHIA_CHOIR_LED
+way 1, from answer 1
+  Lavinia> The chorus will wait. They're very patient, for singers. Come back when you're ready to lead them.
+  ? Low voices left, middle up, high right, each on its beat. Will you take the baton? = No
 === Voioasa_PalaceCalusRoom.Ion
 from Ion at 6,6 of Voioasa_PalaceCalusRoom
 way 0

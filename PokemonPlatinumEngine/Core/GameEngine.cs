@@ -205,7 +205,9 @@ public enum GameState
     /// <summary>A professor's notes on their table, a script's <c>notes</c> waiting on them (plan 46 · CP27).</summary>
     Notes,
     /// <summary>Toma's căluș, a script's <c>calus go</c> waiting on it (plan 46 · CP23).</summary>
-    Calus
+    Calus,
+    /// <summary>Lavinia's choir, a script's <c>choir go</c> waiting on it (plan 46 · CP24).</summary>
+    Choir
 }
 
 public partial class GameEngine
@@ -1926,6 +1928,9 @@ public partial class GameEngine
                 break;
             case GameState.Calus:
                 UpdateCalus(dt);
+                break;
+            case GameState.Choir:
+                UpdateChoir(dt);
                 break;
             case GameState.PhotoTour:
                 UpdatePhotoTour(dt);
@@ -3894,6 +3899,9 @@ public partial class GameEngine
                 break;
             case GameState.Calus:
                 DrawCalus();
+                break;
+            case GameState.Choir:
+                DrawChoir();
                 break;
             case GameState.TourReport:
                 DrawTourReport();

@@ -292,6 +292,10 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     /// <summary>Toma's căluș (plan 46 · CP23): danced at once by the autopilot on <see cref="CalusSeed"/>, unless <see cref="CalusStumbles"/>.</summary>
     public uint CalusSeed { get; set; } = 1;
     public bool CalusStumbles { get; set; }
+
+    /// <summary>Lavinia's choir (plan 46 · CP24): led at once by the autopilot on <see cref="ChoirSeed"/>, unless <see cref="ChoirFalters"/>.</summary>
+    public uint ChoirSeed { get; set; } = 1;
+    public bool ChoirFalters { get; set; }
     public bool LoopSlips { get; set; }
 
     /// <summary>The runs played, the last last (a test's eye on what a run did).</summary>
@@ -1213,6 +1217,12 @@ public sealed partial class HeadlessScriptHost : IScriptHost
         if (screen == ScriptScreen.Calus)
         {
             Answer = !CalusStumbles && Models.CalusDance.Play(new Models.CalusDance(CalusSeed)) ? 1 : 0;
+            Log[^1] = $"open {screen} {Answer}";
+        }
+        // Lavinia's choir (plan 46 · CP24)
+        if (screen == ScriptScreen.Choir)
+        {
+            Answer = !ChoirFalters && Models.ChoirSong.Play(new Models.ChoirSong(ChoirSeed)) ? 1 : 0;
             Log[^1] = $"open {screen} {Answer}";
         }
         // A try of the loop catch (plan 44 · SD10)

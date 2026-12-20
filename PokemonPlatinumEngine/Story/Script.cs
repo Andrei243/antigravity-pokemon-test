@@ -256,6 +256,8 @@ public enum Op
     Notes,
     // Toma's căluș (plan 46 · CP23): danced and waited for, RESULT 1 where the figure was danced
     Calus,
+    // Lavinia's choir (plan 46 · CP24): led and waited for, RESULT 1 where the chorus kept in time
+    Choir,
 }
 
 /// <summary>How two numbers are compared in a condition.</summary>

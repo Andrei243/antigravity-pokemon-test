@@ -5,7 +5,8 @@
 # the mirrors go dark the player alone sees for a moment a huge black shape with a crescent between its horns standing
 # under the arch, eyes shut (the chapters' Miezilă, never named here), and real midnight comes down on the capital all at
 # once. The light is held with `lighting` (dusk, then midnight) until the player next goes through a door; the mirrors'
-# own light on the arch and the shape's crescent are owed as effects of the open map (plan 46, "CP24 as built").
+# own light is a beam held in the arch (`effect beam at voioasa_arch hold`) until they go dark, and the shape's crescent
+# a spill of sparkles over its horns (CP24's second sitting: effects lit at markers of the open map).
 # FLAG_CARPATHIA_SECOND_SUN_DONE says it has been played. The lines are our own.
 
 
@@ -20,6 +21,7 @@ label Dusk
   show watcher_arch_north
   show watcher_arch_south
   lighting 19
+  effect beam at voioasa_arch hold
   camera look voioasa_arch 1.2
   text "The sun went down behind the hills a while ago. And yet, inside the arch, a second sun is rising."
   text "All along the boulevard, people have stopped where they stood. Gold light spills out of the arch and over the paving, and nobody's shadow points the right way."
@@ -34,6 +36,7 @@ label Dusk
   say "Keep your dusk, then. The real dawn won't be here. It will be on the ridge, under the storm, and it will not end. There will be no mirrors to break."
   say "You think I hate the winter? I never minded the cold. It was only ever the dark."
   camera release 0.6
+  effect stop at voioasa_arch
   text "The mirrors go dark all at once."
   hide sabina
   clearflag FLAG_CARPATHIA_SABINA_AT_ARCH
@@ -42,8 +45,10 @@ label Dusk
   setflag FLAG_CARPATHIA_MIEZILA_GLIMPSED
   show miezila_glimpse
   lighting 0
+  effect sparkles at miezila_glimpse_crescent hold
   text "For a moment, under the arch, something stands where the false sun was: a huge black shape with a pale crescent between its horns, its eyes shut, as if it were asleep on its feet."
   wait 1
+  effect stop at miezila_glimpse_crescent
   hide miezila_glimpse
   clearflag FLAG_CARPATHIA_MIEZILA_GLIMPSED
   text "Then it is gone, and real midnight comes down on the capital all at once. Lamps go on in the windows. Somewhere a clock strikes twelve."
@@ -111,7 +116,8 @@ script Midnight
   cry "Miezila"
   setflag FLAG_CARPATHIA_MIEZILA_DOWN
   show miezila_arch
-  effect burst 0 0
+  effect burst at voioasa_arch
+  effect sparkles at miezila_crescent
   text "Under the arch stands something huge and night-black, a silver crescent between its horns, its eyes shut. The air round it doesn't move at all."
   letterbox off
   wildbattle "Miezila" 67 canlose

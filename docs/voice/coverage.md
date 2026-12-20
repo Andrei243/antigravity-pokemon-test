@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1926 | 1863 | 63 | 1 | 0 |
-| Scripts (`script:`) | 15233 | 14635 | 598 | 18 | 36 |
+| Scripts (`script:`) | 15238 | 14640 | 598 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 25621 | 24918 | 703 | 23 | 36 |
+| **All** | 25626 | 24923 | 703 | 23 | 36 |
 
 ## Not voiced, by decision
 

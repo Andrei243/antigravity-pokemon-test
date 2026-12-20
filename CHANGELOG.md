@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Carpathia's capital: Lavinia Cântărescu asks you to conduct her choir before she battles, bringing in her low, middle and high voices on the beat. When the false sun rises at Voioasa's arch, its light now stands in the arch until the mirrors go dark, and the shape seen there has a glittering crescent between its horns.
 - Carpathia's wooden north: Toma Lemnaru asks you to dance the căluș before he battles, a rhythm trial on the stick; Zugrava's painted wall now shows what Teodor does to it, a blank where a scene was stolen and roots out of the wall's foot; the nuns give a Fresco Flake for the crafting kit; and Codrul Bătrân's carved gate stands as a roofed oak gate.
 - Galar's first villages are fuller: Wedgehurst's station square is paved now, with a station clock, benches, planters, lamps and a fingerpost, and the town has an inn, a tea room, a farmhouse and more cottages with garden walls and hedges. Postwick has neighbours' cottages, a farmhouse and barn, and a fenced paddock with Wooloo wandering in it. New townsfolk have something to say, and a Yamper runs about the square.
 - Mesagoza's plaza is a real plaza: a fountain with benches, market stalls inside the south wall, arcades of shops along the avenues and many more houses round it, with stallholders, shoppers and a Lechonk sniffing at the fruit. Cabo Poco has more whitewashed cottages, a well and washing in the wind, with neighbours to talk to.

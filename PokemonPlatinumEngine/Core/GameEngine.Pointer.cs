@@ -142,6 +142,9 @@ public partial class GameEngine
             // Toma's căluș (plan 46 · CP23): a click reads on past its brief and its end; the dance is the stick's
             case GameState.Calus when flow.CalusScreen.Phase != CalusPhase.Dancing:
                 return Pointable.ReadsOn;
+            // Lavinia's choir (plan 46 · CP24): a click reads on past its brief and its end; the song is the stick's
+            case GameState.Choir when flow.ChoirScreen.Phase != ChoirPhase.Singing:
+                return Pointable.ReadsOn;
             // The card-flip table (plan 42 · PS3)
             case GameState.Cabinet:
                 return flow.MatchThreeScreen.IsActive ? flow.MatchThreeScreen

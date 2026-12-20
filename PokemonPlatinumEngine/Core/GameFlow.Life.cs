@@ -51,6 +51,9 @@ public sealed partial class GameFlow
     /// <summary>Toma's căluș on its screen (plan 46 · CP23); a dance is never saved.</summary>
     public CalusScreen CalusScreen { get; } = new();
 
+    /// <summary>Lavinia's choir on its screen (plan 46 · CP24); a song is never saved.</summary>
+    public ChoirScreen ChoirScreen { get; } = new();
+
     /// <summary>The photo tour's report on a screen of its own (plan 44 · SD6).</summary>
     public TourReportScreen TourReportScreen { get; } = new();
 

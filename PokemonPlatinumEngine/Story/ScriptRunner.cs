@@ -404,6 +404,7 @@ public sealed partial class ScriptRunner
         // A try of the loop catch is the player's to play (plan 44 · SD10)
         Op.Loop => true,
         Op.Calus => true,
+        Op.Choir => true,
         // The cafés' menu and the swapper's offer are questions, the card a screen; the rest is paid, said or counted (plan 43 · LF9)
         Op.Cafe => i.Name is "menu" or "card" or "orders",
         Op.Folk => i.Name == "swap",
@@ -1032,10 +1033,13 @@ public sealed partial class ScriptRunner
             case Op.Effect:
                 if (i.Name == "stop")
                 {
-                    host.StopEffect(i.X, i.Y);
+                    if (i.Other != "") host.StopEffectAt(i.Other);
+                    else host.StopEffect(i.X, i.Y);
                     break;
                 }
-                host.Effect(i.Effect, i.X, i.Y, i.Seconds, i.Direction, i.Name == "hold");
+                // At a marker of an open map (plan 46 · CP24), or on a tile
+                if (i.Other != "") host.EffectAt(i.Effect, i.Other, i.Seconds, i.Name == "hold");
+                else host.Effect(i.Effect, i.X, i.Y, i.Seconds, i.Direction, i.Name == "hold");
                 // An effect plays on under whatever comes next, unless the script waits for it to end
                 if (i.Name == "wait") waiting = i.Seconds;
                 break;
@@ -1668,6 +1672,11 @@ public sealed partial class ScriptRunner
             // Toma's căluș (plan 46 · CP23)
             case Op.Calus:
                 host.Open(ScriptScreen.Calus, Subject, null);
+                afterBusy = () => Result = host.Answer;
+                break;
+            // Lavinia's choir (plan 46 · CP24)
+            case Op.Choir:
+                host.Open(ScriptScreen.Choir, Subject, null);
                 afterBusy = () => Result = host.Answer;
                 break;
             // The cafés and the travelling folk (plan 43 · LF9)

@@ -162,5 +162,55 @@
         "Bravo. Scena e iar a ta mâine, dacă o vrei."
       ]
     }
+  ],
+  "Choir": [
+    {
+      "en": [
+        "Lavinia"
+      ],
+      "text": [
+        "Lavinia"
+      ]
+    },
+    {
+      "en": [
+        "Before we battle, my chorus wants a conductor. They sing well enough. They only need someone to bring them in on time."
+      ],
+      "text": [
+        "Înainte să ne luptăm, corul meu vrea un dirijor. Cântă destul de bine. Le trebuie doar cineva care să le dea intrarea la timp."
+      ]
+    },
+    {
+      "en": [
+        "Low voices left, middle up, high right, each on its beat. Will you take the baton?"
+      ],
+      "text": [
+        "Vocile joase la stânga, cele mijlocii sus, cele înalte la dreapta, fiecare pe bătaia ei. Iei bagheta?"
+      ]
+    },
+    {
+      "en": [
+        "Every entry on the beat! The chorus is in love with you. Now then, the duet."
+      ],
+      "text": [
+        "Fiecare intrare pe bătaie! Corul s-a îndrăgostit de tine. Și acum, duetul."
+      ]
+    },
+    {
+      "en": [
+        "The chorus will wait. They're very patient, for singers. Come back when you're ready to lead them."
+      ],
+      "text": [
+        "Corul o să aștepte. Sunt foarte răbdători, pentru niște cântăreți. Vino înapoi când ești gata să-i dirijezi."
+      ]
+    },
+    {
+      "en": [
+        "Ah, they ran away from you in the second verse. It happens to every conductor once. Speak to me when you'd try again."
+      ],
+      "text": [
+        "Ah, ți-au fugit în strofa a doua. I se întâmplă oricărui dirijor măcar o dată. Vorbește-mi când vrei să mai încerci."
+      ]
+    }
   ]
 }

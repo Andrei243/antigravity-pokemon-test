@@ -320,6 +320,8 @@ public class OpenWorldPlacesTests
                   camera pan 3 4
                   walkto player nowhere
                   camera look nowhere
+                  effect burst at nowhere
+                  effect stop at cavern_east
                   end
                 """),
             ("PlayerHouse", """
@@ -328,6 +330,7 @@ public class OpenWorldPlacesTests
                   warpto "OpenLab" nowhere
                   warpto "NoSuchMap" hill_foot
                   warp "OpenLab" 3 4
+                  effect beam at cavern_east
                   end
                 """),
             ("common", "script Any\n warpto \"OpenLab\" hill_foot\n placeat player anything\n end\n"));
@@ -341,10 +344,12 @@ public class OpenWorldPlacesTests
             "lab_cave.txt(13): 'camera pan' names tiles, and lab_cave is a place of an open map: camera look <marker>.",
             "lab_cave.txt(14): 'walkto' names the marker 'nowhere', which the open map of lab_cave hasn't.",
             "lab_cave.txt(15): 'camera look' names the marker 'nowhere', which the open map of lab_cave hasn't.",
+            "lab_cave.txt(16): 'effect at' names the marker 'nowhere', which the open map of lab_cave hasn't.",
             "PlayerHouse.txt(2): 'walkto' names a marker of an open map, and PlayerHouse is a grid place: its forms name tiles.",
             "PlayerHouse.txt(3): warpto goes to the marker 'nowhere', which OpenLab hasn't.",
             "PlayerHouse.txt(4): warpto goes to 'NoSuchMap', which is no open map.",
             "PlayerHouse.txt(5): 'OpenLab' is an open map, gone to by a marker: warpto \"OpenLab\" <marker>.",
+            "PlayerHouse.txt(6): 'effect at cavern_east' names a marker of an open map, and PlayerHouse is a grid place: an effect there is lit on a tile.",
         }, problems.OrderBy(p => p.StartsWith("lab", StringComparison.Ordinal) ? 0 : 1).ThenBy(p => p, StringComparer.Ordinal));
     }
 

@@ -15,7 +15,7 @@ public enum BattleOutcome { None, Won, Lost, Fled, Caught }
 public sealed record LessonCatcher(string Name, Pokemon Own);
 
 /// <summary>The screens a script can open and wait for.</summary>
-public enum ScriptScreen { Starter, Shop, Pc, Travel, ChoosePokemon, HallOfFame, Wardrobe, ChooseItem, PoffinCooking, BallCapsules, SealShop, ContestPhoto, Ceremony, Credits, AlphPuzzle, TownMap, Phrase, NameRival, Crossing, BugContestResults, Athlon, Apricorns, ContestPainting, Bracket, Tournament, Jobs, PhotoAlbum, GlobalLink, Crafting, Training, GiftBox, TradeBoard, MissionBoard, DressingRoom, StageShow, PhotoBook, PhotoStudio, PhotoTour, TourReport, Delve, DelveBoard, Ride, LoopCatch, CafeCard, CafeOrders, FilmDesk, Notes, Calus }
+public enum ScriptScreen { Starter, Shop, Pc, Travel, ChoosePokemon, HallOfFame, Wardrobe, ChooseItem, PoffinCooking, BallCapsules, SealShop, ContestPhoto, Ceremony, Credits, AlphPuzzle, TownMap, Phrase, NameRival, Crossing, BugContestResults, Athlon, Apricorns, ContestPainting, Bracket, Tournament, Jobs, PhotoAlbum, GlobalLink, Crafting, Training, GiftBox, TradeBoard, MissionBoard, DressingRoom, StageShow, PhotoBook, PhotoStudio, PhotoTour, TourReport, Delve, DelveBoard, Ride, LoopCatch, CafeCard, CafeOrders, FilmDesk, Notes, Calus, Choir }
 
 /// <summary>
 /// What a script needs of the game it runs in. The <see cref="ScriptRunner"/> decides what happens and in what
@@ -1115,6 +1115,14 @@ public interface IScriptHost
     /// long the move takes, which the runner waits unless the line says <c>nowait</c>. A host with no open map can't.
     /// </summary>
     float LookAt(string marker, float seconds) => throw new ScriptException($"camera look {marker}: the player is in no open map here; a grid map's is 'camera pan'");
+
+    /// <summary>
+    /// Lights a scene effect at a marker of an open map (<c>effect &lt;kind&gt; at &lt;marker&gt;</c>, plan 46 · CP24) as
+    /// <see cref="Effect"/> lights one on a tile; and lets every effect held at the marker go (<c>effect stop at</c>). A
+    /// host with no open map can't.
+    /// </summary>
+    void EffectAt(SceneEffect kind, string marker, float seconds, bool hold) => throw new ScriptException($"effect {kind.ToString().ToLowerInvariant()} at {marker}: the player is in no open map here; a grid map's effect is lit on a tile");
+    void StopEffectAt(string marker) => throw new ScriptException($"effect stop at {marker}: the player is in no open map here");
 
     /// <summary>
     /// The Battle Arcade challenge under way (plan 06 · R18d); null while none is. <see cref="FrontierAct"/> takes one
