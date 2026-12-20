@@ -154,19 +154,47 @@ internal sealed class OpenFigureDraw
     /// <summary>The scale a Pokémon's model is drawn at for its height in metres.</summary>
     private static float PokemonScale(PokeModel model, OpenFigure f) => OpenFigures.PokemonHeight(f.Height) / MathF.Max(0.05f, model.Height);
 
-    /// <summary>The live figures in a pass: the depth (a shadow map, the nearest within a reach of a sphere), the colour or the outline.</summary>
-    public int DrawLive(RenderContext context, CharacterPass pass, double time, Vector3? centre = null, float radius = 0f)
+    /// <summary>How many live figures the last scene's colour pass passed over as wholly outside the view.</summary>
+    public int OffView { get; private set; }
+
+    /// <summary>
+    /// A box sure to hold a live figure however it is posed, with its outline's shell: a person within a metre and a half
+    /// of its feet across and three metres up, a Pokémon within three times its drawn height and a metre more across (a
+    /// long body lies along the ground) and twice it and a metre more up.
+    /// </summary>
+    internal static (Vector3 Min, Vector3 Max) LiveBounds(OpenFigure f)
     {
-        int drawn = 0;
+        if (f.Kind == OpenFigureKind.Person) return (f.Feet - new Vector3(1.5f, 0.5f, 1.5f), f.Feet + new Vector3(1.5f, 3f, 1.5f));
+        float h = MathF.Max(1f, OpenFigures.PokemonHeight(f.Height));
+        float across = h * 3f + 1f, up = h * 2f + 1f;
+        return (f.Feet - new Vector3(across, 1f, across), f.Feet + new Vector3(across, up, across));
+    }
+
+    private static bool Sees(OpenView view, OpenFigure f)
+    {
+        var (min, max) = LiveBounds(f);
+        return view.Sees(min, max);
+    }
+
+    /// <summary>
+    /// The live figures in a pass: the depth (a shadow map, the nearest within a reach of a sphere), the colour or the
+    /// outline; given the scene's view, those wholly outside it are passed over (they would put nothing on the picture;
+    /// never for a shadow map or the mirror, where a figure out of view still casts or is reflected into it).
+    /// </summary>
+    public int DrawLive(RenderContext context, CharacterPass pass, double time, Vector3? centre = null, float radius = 0f, OpenView? view = null)
+    {
+        int drawn = 0, off = 0;
         foreach (int i in live)
         {
             var f = figures[i];
             if (centre is { } c && Vector3.Distance(f.Feet, c) > radius + 3f) continue;
             if (pass == CharacterPass.Outline && !WithinOutline(f)) continue;
-            var (person, pokemon) = PoseOf(f, time);
+            bool outOfView = view is { } v && !Sees(v, f);
             if (f.Kind == OpenFigureKind.Person)
             {
                 if (CharacterModels.TryGet(f.Look, context.Shaders) is not { } rig) continue;
+                if (outOfView) { off++; continue; }
+                var (person, _) = PoseOf(f, time);
                 // (turned the way its grown motion has it, which eases and step-turns: plan 30 · FM6)
                 var root = grownMotion.TryGetValue(f.Key, out var gm) ? Matrix4x4.CreateRotationY(gm.Yaw) * Matrix4x4.CreateTranslation(f.Feet) : RootOf(f);
                 CharacterRenderer.Draw(context, rig, person, root, pass);
@@ -174,12 +202,19 @@ internal sealed class OpenFigureDraw
             else
             {
                 if (!PokemonModels.TryGet(f.Look, out var model)) continue;
+                if (outOfView) { off++; continue; }
+                var (_, pokemon) = PoseOf(f, time);
                 var root = Matrix4x4.CreateScale(PokemonScale(model, f)) * RootOf(f);
                 PokemonRenderer.Draw(context, model, pokemon, root, pass);
             }
             drawn++;
         }
-        if (pass == CharacterPass.Color) Live = drawn;
+        if (pass == CharacterPass.Color)
+        {
+            // (Live counts the figures drawn live, in view or not: what the harness prints of a shot is as it was)
+            Live = drawn + off;
+            OffView = off;
+        }
         return drawn;
     }
 

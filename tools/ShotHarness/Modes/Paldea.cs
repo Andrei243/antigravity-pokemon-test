@@ -343,7 +343,17 @@ partial class Harness
         game.OpenWeather = null;
         PutInLab(paldea, plaza.Pos, 180, 180);
         Profile("mesagoza_plaza: Mesagoza's plaza toward the academy, by day");
+        TellProfiledFigures("mesagoza_plaza");
         game.Place(stood, x, y, facing);
+    }
+
+    /// <summary>What the scene just timed drew of its figures and buildings, printed under its line.</summary>
+    void TellProfiledFigures(string label)
+    {
+        if (game.OpenRenderer is not { } renderer) return;
+        var p = renderer.Figures;
+        Console.WriteLine($"    {label}: figures {game.OpenFigures.Count}, {p.Live} live ({p.OffView} out of view), {p.Impostors} impostors; "
+            + $"buildings {renderer.Buildings.Buildings} ({renderer.Buildings.Triangles} triangles); shadow triangles {string.Join(", ", renderer.ShadowTriangles)}");
     }
 
     /// <summary>
@@ -369,6 +379,7 @@ partial class Harness
             Frames(300);
             game.LocationSign.Hide();
             Profile("galar_wild_area: the meet-up spot with its Pokémon about, by day");
+            TellProfiledFigures("galar_wild_area");
         }
         else Console.WriteLine("!! no meet-up spot to time");
         if (galar.Marker("motostoke_top_of_steps") is { } steps)
@@ -378,6 +389,7 @@ partial class Harness
             Frames(60);
             game.LocationSign.Hide();
             Profile("galar_motostoke: Motostoke from the top of its steps, by day");
+            TellProfiledFigures("galar_motostoke");
         }
         else Console.WriteLine("!! no Motostoke steps to time");
         game.OpenWeather = null;
