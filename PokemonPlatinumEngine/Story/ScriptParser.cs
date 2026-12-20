@@ -1374,6 +1374,10 @@ public static class ScriptParser
             case "calus":
                 return new Instruction { Op = Op.Calus, Line = line, Name = r.OneOf("go") };
 
+            // Lavinia's choir (plan 46 · CP24): `choir go`
+            case "choir":
+                return new Instruction { Op = Op.Choir, Line = line, Name = r.OneOf("go") };
+
             case "loop":
             {
                 string loopWord = r.OneOf("go");

@@ -2439,6 +2439,20 @@ Plan 46 · CP23, its second sitting (`Models/CalusDance.cs`, `UI/CalusScreen.cs`
 - **The brief**: the floor dimmed (alpha 120), a panel 1120 by 500 with the title in Black 44, the four steps' arrows on red discs of 40 and three lines of how in Bold 30, Muted.
 - **The end**: the floor dimmed, a panel 900 by 260 with its top 330 over the screen's bottom edge, DANCED! in Green or OUT OF STEP in Muted at Black 56, the steps danced in Bold 30, and the hint once it has stood 0.6 s.
 
+### The choir
+
+Plan 46 · CP24, its second sitting (`Models/ChoirSong.cs`, `UI/ChoirScreen.cs`, `ModernUi.Choir.cs`). Lavinia Cântărescu's trial: a screen of its own, flat, as the căluș's is. Our own design (a chorus led through a song by its three voices; no game's rhythm screen copied).
+
+- **The stage**: the dark hall (28, 22, 34) behind, the opera's curtains in red (150, 28, 40) with a deeper fold (112, 18, 30) 6 wide every 40 units down the first and last 140 units of the picture, gold tassels (234, 186, 74) at their foot, and the stage's boards (96, 62, 40) with a seam (74, 46, 30) every 120 units across its bottom 220.
+- **The staves**: three lines of Gold (234, 186, 74) 4 wide across the picture, 120 apart about its middle, the high voices on the top line, the middle on the middle and the low on the bottom; at each line's left end the voice's arrow on a disc of 34 in its colour (right for the high, up for the middle, left for the low).
+- **The entries**: discs of 44 with a white rim 6 wide in the voice's colour (low (88, 112, 204), middle (98, 168, 92), high (222, 146, 56)) coming from the right on their staff, 200 units to a beat, a note's stem 8 wide up from the disc's right side; Green once cued, the Rule grey once missed. A rest is a breath mark, a white comma of 14 over the top staff.
+- **The baton's line**: white, 6 wide, upright across the three staves at x 480; an entry is cued as its disc's middle crosses it. An entry marked flashes a ring from 52 outward at 120 a second over 0.3 s, Green or red (196, 46, 44).
+- **The chorus**: nine singers along the boards, three of each voice in its colour, a head of 26 over a robe (a rounded triangle 64 tall); a voice's three rise 10 units for 0.3 s when one of its entries is cued.
+- **The count-in**: in the four beats before the first entry, the beats left in white Black 96 above the top staff.
+- **The card**: top left, a panel 460 by 110 with THE CHOIR in Black 34 and IN TIME with the entries cued over those wanted, Green once enough.
+- **The brief**: the stage dimmed (alpha 120), a panel 1120 by 500 with the title in Black 44, the three voices' arrows on their discs of 40 and three lines of how in Bold 30, Muted.
+- **The end**: the stage dimmed, a panel 900 by 260 with its top 330 over the screen's bottom edge, BRAVO! in Green or OUT OF TIME in Muted at Black 56, the entries cued in Bold 30, and the hint once it has stood 0.6 s.
+
 ### Menu screens (G10)
 
 Every full-screen menu is the same frame: the backdrop, its title at the top left, key hints at the top right, and its content between rows 132 and 1032 with 64 margins and 32 gutters. Its parts rise or slide into place over 0.25–0.45 s when it opens.

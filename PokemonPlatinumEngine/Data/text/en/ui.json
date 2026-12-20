@@ -8202,6 +8202,23 @@
     "failedLine": "{hits} steps danced, {needed} wanted.",
     "goOn": "Go on"
   },
+  "choir": {
+    "title": "THE CHOIR",
+    "inTime": "IN TIME",
+    "tally": "{hits} / {needed}",
+    "how": {
+      "voices": "Left cues the low voices, up the middle, right the high.",
+      "beat": "Cue each entry as it reaches the white line, on its beat.",
+      "pass": "Cue {needed} of the {cues} entries to keep the chorus in time."
+    },
+    "start": "Begin",
+    "giveUp": "Stop",
+    "passed": "BRAVO!",
+    "failed": "OUT OF TIME",
+    "passedLine": "{hits} entries cued. Lavinia smiles from the wings.",
+    "failedLine": "{hits} entries cued, {needed} wanted.",
+    "goOn": "Go on"
+  },
   "loopCatch": {
     "title": "THE LOOP CATCH",
     "calm": "CALM",

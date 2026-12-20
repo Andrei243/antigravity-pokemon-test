@@ -66,6 +66,29 @@ public partial class CarpathiaTests
     }
 
     [Fact]
+    public void LaviniaAsksTheChoirOnceBeforeHerBattle()
+    {
+        var story = new StoryState();
+        StoryMigration.BeginNewGame(story, ScriptLibrary.Default);
+        story.SetVar("VAR_CARPATHIA_STORY", 9);
+
+        // A song lost ends the talk: no battle, no badge, and it is asked again
+        var lost = CoastHost(story, "Voioasa_Gym");
+        lost.ChoirFalters = true;
+        Play(lost, "Voioasa_Gym", "Leader", "cantarescu");
+        Assert.Contains(lost.Log, l => l == "open Choir 0");
+        Assert.False(story.HasBadge(RegionDatabase.Carpathia, "Sound"));
+        Assert.False(story.Has("FLAG_CARPATHIA_CHOIR_LED"));
+
+        // Led in time: the battle and the badge, and it is never asked again
+        var led = CoastHost(story, "Voioasa_Gym");
+        Play(led, "Voioasa_Gym", "Leader", "cantarescu");
+        Assert.Contains(led.Log, l => l == "open Choir 1");
+        Assert.True(story.Has("FLAG_CARPATHIA_CHOIR_LED"));
+        Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Sound"));
+    }
+
+    [Fact]
     public void TheCuttingIsShutUntilThePonyIsLent()
     {
         var story = new StoryState();

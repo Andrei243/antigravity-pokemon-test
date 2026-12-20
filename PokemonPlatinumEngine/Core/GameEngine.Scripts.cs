@@ -1442,6 +1442,10 @@ public partial class GameEngine
                     // Toma's căluș (plan 46 · CP23): the script hears whether the figure was danced
                     game.OpenCalus();
                     break;
+                case ScriptScreen.Choir:
+                    // Lavinia's choir (plan 46 · CP24): the script hears whether the chorus kept in time
+                    game.OpenChoir();
+                    break;
                 case ScriptScreen.LoopCatch:
                     // A try of the loop catch (plan 44 · SD10): the script hears whether the Pokémon was calmed
                     game.OpenLoop(counter ?? "");

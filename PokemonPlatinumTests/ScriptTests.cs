@@ -309,6 +309,7 @@ public class ScriptTests
           delve reward
           loop go "fallen_trunk"
           calus go
+          choir go
           cafe menu "cabin"
           cafe order "cabin"
           cafe sip "cabin"

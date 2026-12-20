@@ -8552,6 +8552,23 @@
     "failedLine": "{hits} pași jucați, trebuiau {needed}.",
     "goOn": "Mai departe"
   },
+  "choir": {
+    "title": "CORUL",
+    "inTime": "ÎN RITM",
+    "tally": "{hits} / {needed}",
+    "how": {
+      "voices": "Stânga dă intrarea vocilor joase, sus celor mijlocii, dreapta celor înalte.",
+      "beat": "Dă fiecare intrare când ajunge la linia albă, pe bătaia ei.",
+      "pass": "Dă {needed} din cele {cues} de intrări ca să ții corul în ritm."
+    },
+    "start": "Începe",
+    "giveUp": "Oprește",
+    "passed": "BRAVO!",
+    "failed": "PE LÂNGĂ RITM",
+    "passedLine": "{hits} intrări date. Lavinia zâmbește din culise.",
+    "failedLine": "{hits} intrări date, trebuiau {needed}.",
+    "goOn": "Mai departe"
+  },
   "loopCatch": {
     "title": "PRINDEREA ÎN BUCLĂ",
     "calm": "CALM",
