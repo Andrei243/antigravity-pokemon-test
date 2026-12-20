@@ -484,6 +484,8 @@ partial class Harness
             OpenLabProfile();
             // Paldea's busiest place (plan 34 · PD1): Mesagoza's plaza on its open map, when SHOTS_ONLY names it
             MesagozaProfile();
+            // Galar's Wild Area and Motostoke on their open map, when SHOTS_ONLY names them (galar)
+            GalarProfile();
             // A grown region's crowd of thirty as live rigs and impostors (plan 30 · FM3), when SHOTS_ONLY names it
             FreeWalkCrowdProfile();
             // The Lumiose era's busiest Wild Zone with its Pokémon in sight (plan 23 · Z22, second part), when SHOTS_ONLY names it

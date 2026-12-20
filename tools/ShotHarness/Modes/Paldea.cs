@@ -7,6 +7,7 @@ using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Graphics;
 using PokemonPlatinumEngine.Models;
 using PokemonPlatinumEngine.OpenWorld;
+using PokemonPlatinumEngine.Overworld;
 
 partial class Harness
 {
@@ -342,6 +343,56 @@ partial class Harness
         game.OpenWeather = null;
         PutInLab(paldea, plaza.Pos, 180, 180);
         Profile("mesagoza_plaza: Mesagoza's plaza toward the academy, by day");
+        TellProfiledFigures("mesagoza_plaza");
+        game.Place(stood, x, y, facing);
+    }
+
+    /// <summary>What the scene just timed drew of its figures and buildings, printed under its line.</summary>
+    void TellProfiledFigures(string label)
+    {
+        if (game.OpenRenderer is not { } renderer) return;
+        var p = renderer.Figures;
+        Console.WriteLine($"    {label}: figures {game.OpenFigures.Count}, {p.Live} live ({p.OffView} out of view), {p.Impostors} impostors; "
+            + $"buildings {renderer.Buildings.Buildings} ({renderer.Buildings.Triangles} triangles); shadow triangles {string.Join(", ", renderer.ShadowTriangles)}");
+    }
+
+    /// <summary>
+    /// `profile`'s Galar scenes (2026-12-20): the Wild Area's meet-up spot from the middle of its area with its wild
+    /// Pokémon about, and the top of Motostoke's steps over the filled-out town, by day. Only when SHOTS_ONLY names them
+    /// (galar), or SHOTS_LOOK=1 asks for their pictures, so the mode's other scenes and their dice are as they were; the
+    /// player is put back where they stood afterwards.
+    /// </summary>
+    void GalarProfile()
+    {
+        var only = (Environment.GetEnvironmentVariable("SHOTS_ONLY") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries);
+        bool look = Environment.GetEnvironmentVariable("SHOTS_LOOK") == "1";
+        if (!only.Any(word => "galar_wild_area galar_motostoke".Contains(word, StringComparison.OrdinalIgnoreCase)) && !look) return;
+        var galar = engine.OpenMapNamed("Galar") ?? OpenRegions.Load(RegionDatabase.Get(RegionDatabase.Galar)!).SingleOrDefault();
+        if (galar == null) { Console.WriteLine("!! no Galar to time"); return; }
+        if (engine.OpenMapNamed("Galar") == null) game.AddOpenMap(galar);
+        var (stood, x, y, facing) = (game.Map, game.Player.GridX, game.Player.GridY, game.Player.Facing);
+        game.OpenWeather = FieldWeather.Clear;
+        if (galar.Areas.FirstOrDefault(a => a.Key == "wild_area_meetup_spot") is { Polygon.Count: > 0 } meetup
+            && DryGroundNear(galar, meetup.Polygon.Average(p => p.X) / 1000.0, meetup.Polygon.Average(p => p.Z) / 1000.0, 200, -200, meetup.Key) is { } at)
+        {
+            PutInLab(galar, at, 0, 0);
+            Frames(300);
+            game.LocationSign.Hide();
+            Profile("galar_wild_area: the meet-up spot with its Pokémon about, by day");
+            TellProfiledFigures("galar_wild_area");
+        }
+        else Console.WriteLine("!! no meet-up spot to time");
+        if (galar.Marker("motostoke_top_of_steps") is { } steps)
+        {
+            double yaw = OpenYaw.Radians(steps.Yaw) * 180 / Math.PI;
+            PutInLab(galar, steps.Pos, yaw, yaw);
+            Frames(60);
+            game.LocationSign.Hide();
+            Profile("galar_motostoke: Motostoke from the top of its steps, by day");
+            TellProfiledFigures("galar_motostoke");
+        }
+        else Console.WriteLine("!! no Motostoke steps to time");
+        game.OpenWeather = null;
         game.Place(stood, x, y, facing);
     }
 }

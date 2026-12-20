@@ -259,8 +259,9 @@ internal sealed class OpenRenderer
         DrawMount(scene, CharacterPass.Outline);
         DrawBike(scene, CharacterPass.Color);
         DrawBike(scene, CharacterPass.Outline);
-        figureDraw.DrawLive(context, CharacterPass.Color, scene.Time);
-        figureDraw.DrawLive(context, CharacterPass.Outline, scene.Time);
+        // (those wholly outside the view passed over: here only, never in a shadow map or the mirror)
+        figureDraw.DrawLive(context, CharacterPass.Color, scene.Time, view: view);
+        figureDraw.DrawLive(context, CharacterPass.Outline, scene.Time, view: view);
         FrameProfiler.Lap(FrameSection.Characters);
         // The light the buildings throw on the ground after dark, the "!" over a trainer, then the weather
         buildings.DrawLights(rig);

@@ -301,3 +301,7 @@ The faults wave 120's passes saw and left, shot again.
 - Postwick: three cottages, a farmhouse and a barn by the paddock, the paddock fenced with a gap, three Wooloo wandering in it, a well, stone walls behind the player's house, hedges, washing lines and a fingerpost; three neighbours.
 - The square's west end, beyond the `leon_arrives` box and in the `station_square` marker's view: a newspaper stall with its seller, a flower bed and a bench.
 - New town pieces for any region (`OpenMonumentArt.Towns.cs`; style guide, "Town pieces"): stone wall, hedge, market stall, arcade, station clock, fingerpost, washing line, planter. Rulings, "Galar's and Paldea's first towns made fuller".
+
+## Timed (2026-12-20)
+
+- `profile` has two Galar scenes now (`GalarProfile` in `Modes/Paldea.cs`, `SHOTS_ONLY=galar`): `galar_wild_area`, the meet-up spot from its area's middle after five seconds for its Pokémon to come out, and `galar_motostoke`, the town from the top of its steps, both by day. On the Windows machine at 1920×1080 High, before / after / before again (plan 34's "Timed (2026-12-20)" has the change): the Wild Area's floor 7.10 / 7.01 / 7.11 ms (median 7.41 / 7.17 / 7.43; shadows 2.0 ms over 1.0M triangles, foliage 1.04, terrain 0.97, the people 0.71 to 0.39 ms), Motostoke's 7.09 / 6.77 / 7.10 (terrain 1.39 over 317 pieces, shadows 1.77; the people 0.52 to 0.18). Both under the 8 ms budget by the floor; the Wild Area's 90th percentile (8.4 to 8.7) is over it.
