@@ -3009,6 +3009,150 @@
       "seed": 1249740943
     },
     {
+      "key": "script:porto_marinada.Auctioneer#1.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#1.0.ogg",
+      "textHash": "bff2f7dc",
+      "fileHash": "c868e71b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1450779030
+    },
+    {
+      "key": "script:porto_marinada.Auctioneer#10.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#10.0.ogg",
+      "textHash": "ecc53525",
+      "fileHash": "886d932c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1228323100
+    },
+    {
+      "key": "script:porto_marinada.Auctioneer#12.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#12.0.ogg",
+      "textHash": "72495b67",
+      "fileHash": "f6c79483",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 686740662
+    },
+    {
+      "key": "script:porto_marinada.Auctioneer#14.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#14.0.ogg",
+      "textHash": "e99dd1e4",
+      "fileHash": "eca5f7ed",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1630051939
+    },
+    {
+      "key": "script:porto_marinada.Auctioneer#16.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#16.0.ogg",
+      "textHash": "83bf9680",
+      "fileHash": "ad35c393",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 456887965
+    },
+    {
+      "key": "script:porto_marinada.Auctioneer#17.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#17.0.ogg",
+      "textHash": "59004091",
+      "fileHash": "1f98b8b1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1312509319
+    },
+    {
+      "key": "script:porto_marinada.Auctioneer#18.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#18.0.ogg",
+      "textHash": "0ca627fc",
+      "fileHash": "45589931",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 490596919
+    },
+    {
+      "key": "script:porto_marinada.Auctioneer#19.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#19.0.ogg",
+      "textHash": "23628446",
+      "fileHash": "16146611",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1331045212
+    },
+    {
+      "key": "script:porto_marinada.Auctioneer#2.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#2.0.ogg",
+      "textHash": "ee411f00",
+      "fileHash": "c958393e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 323095156
+    },
+    {
+      "key": "script:porto_marinada.Auctioneer#20.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#20.0.ogg",
+      "textHash": "08671730",
+      "fileHash": "84852bc0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 823566732
+    },
+    {
+      "key": "script:porto_marinada.Auctioneer#3.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#3.0.ogg",
+      "textHash": "883c67c4",
+      "fileHash": "a84c8f57",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 67584418
+    },
+    {
+      "key": "script:porto_marinada.Auctioneer#4.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#4.0.ogg",
+      "textHash": "65e27c02",
+      "fileHash": "bc8c649b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 900015994
+    },
+    {
+      "key": "script:porto_marinada.Auctioneer#5.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#5.0.ogg",
+      "textHash": "ef638994",
+      "fileHash": "367ece4c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 868696957
+    },
+    {
+      "key": "script:porto_marinada.Auctioneer#6.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#6.0.ogg",
+      "textHash": "fd37a1f1",
+      "fileHash": "071ee76d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 991428955
+    },
+    {
+      "key": "script:porto_marinada.Auctioneer#7.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#7.0.ogg",
+      "textHash": "9aadaabf",
+      "fileHash": "67d2f8fa",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1653866416
+    },
+    {
+      "key": "script:porto_marinada.Auctioneer#8.0",
+      "voice": "auctioneer",
+      "file": "auctioneer/script+porto_marinada.Auctioneer#8.0.ogg",
+      "textHash": "ad79f2c6",
+      "fileHash": "d5d170c6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1907745409
+    },
+    {
       "key": "script:HauoliCity_TrainersSchool.Aukai#1.0",
       "voice": "aukai",
       "file": "aukai/script+HauoliCity_TrainersSchool.Aukai#1.0.ogg",
@@ -4845,6 +4989,96 @@
       "seed": 1863489091
     },
     {
+      "key": "script:Artazon_GymTest.Leader#1.0",
+      "voice": "brassius",
+      "file": "brassius/script+Artazon_GymTest.Leader#1.0.ogg",
+      "textHash": "df032186",
+      "fileHash": "c7cd3e7d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 34312234
+    },
+    {
+      "key": "script:Artazon_GymTest.Leader#10.0",
+      "voice": "brassius",
+      "file": "brassius/script+Artazon_GymTest.Leader#10.0.ogg",
+      "textHash": "531c25b1",
+      "fileHash": "766695d3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1610908329
+    },
+    {
+      "key": "script:Artazon_GymTest.Leader#11.0",
+      "voice": "brassius",
+      "file": "brassius/script+Artazon_GymTest.Leader#11.0.ogg",
+      "textHash": "5b0d7495",
+      "fileHash": "cb290ca6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1747628422
+    },
+    {
+      "key": "script:Artazon_GymTest.Leader#2.0",
+      "voice": "brassius",
+      "file": "brassius/script+Artazon_GymTest.Leader#2.0.ogg",
+      "textHash": "fb1eabbb",
+      "fileHash": "94f3747c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2105730355
+    },
+    {
+      "key": "script:Artazon_GymTest.Leader#3.0",
+      "voice": "brassius",
+      "file": "brassius/script+Artazon_GymTest.Leader#3.0.ogg",
+      "textHash": "ab744e0d",
+      "fileHash": "2c76c2fd",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 332096203
+    },
+    {
+      "key": "script:Artazon_GymTest.Leader#5.0",
+      "voice": "brassius",
+      "file": "brassius/script+Artazon_GymTest.Leader#5.0.ogg",
+      "textHash": "794cc374",
+      "fileHash": "c8f1486a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 621170947
+    },
+    {
+      "key": "script:Artazon_GymTest.Leader#6.0",
+      "voice": "brassius",
+      "file": "brassius/script+Artazon_GymTest.Leader#6.0.ogg",
+      "textHash": "fc47eb9a",
+      "fileHash": "71c65c5c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 125314495
+    },
+    {
+      "key": "script:Artazon_GymTest.Leader#7.0",
+      "voice": "brassius",
+      "file": "brassius/script+Artazon_GymTest.Leader#7.0.ogg",
+      "textHash": "09094f02",
+      "fileHash": "0bff04c1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2002968055
+    },
+    {
+      "key": "script:Artazon_GymTest.Leader#8.0",
+      "voice": "brassius",
+      "file": "brassius/script+Artazon_GymTest.Leader#8.0.ogg",
+      "textHash": "7de95633",
+      "fileHash": "0b546af9",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 156689122
+    },
+    {
+      "key": "script:Artazon_GymTest.Leader#9.0",
+      "voice": "brassius",
+      "file": "brassius/script+Artazon_GymTest.Leader#9.0.ogg",
+      "textHash": "9ce7fb5a",
+      "fileHash": "0f519543",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1134208402
+    },
+    {
       "key": "map:BattleFrontierGateToFightArea.pokemon_breeder_m.dialog.0",
       "voice": "breeder",
       "file": "breeder/map+BattleFrontierGateToFightArea.pokemon_breeder_m.dialog.0.ogg",
@@ -5140,6 +5374,24 @@
       "fileHash": "6801e024",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1523769106
+    },
+    {
+      "key": "map:Alfornada_GymTest.paldea_gym_trainer_bruno.after.0",
+      "voice": "bruno",
+      "file": "bruno/map+Alfornada_GymTest.paldea_gym_trainer_bruno.after.0.ogg",
+      "textHash": "ccc9bc04",
+      "fileHash": "2c897bc3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 755941630
+    },
+    {
+      "key": "map:Alfornada_GymTest.paldea_gym_trainer_bruno.before.0",
+      "voice": "bruno",
+      "file": "bruno/map+Alfornada_GymTest.paldea_gym_trainer_bruno.before.0.ogg",
+      "textHash": "df3259ae",
+      "fileHash": "42bc69cf",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1589657145
     },
     {
       "key": "map:CyllageCity_Gym.kalos_hiker_bruno.after.0",
@@ -26103,6 +26355,69 @@
       "seed": 833308912
     },
     {
+      "key": "script:glaseado_mountain.Coach#1.0",
+      "voice": "coach",
+      "file": "coach/script+glaseado_mountain.Coach#1.0.ogg",
+      "textHash": "89ca99d3",
+      "fileHash": "aa375aeb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 933290911
+    },
+    {
+      "key": "script:glaseado_mountain.Coach#2.0",
+      "voice": "coach",
+      "file": "coach/script+glaseado_mountain.Coach#2.0.ogg",
+      "textHash": "d68cce75",
+      "fileHash": "30e55c0a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1829128744
+    },
+    {
+      "key": "script:glaseado_mountain.Coach#3.0",
+      "voice": "coach",
+      "file": "coach/script+glaseado_mountain.Coach#3.0.ogg",
+      "textHash": "bfded928",
+      "fileHash": "91efcfc8",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1978878208
+    },
+    {
+      "key": "script:glaseado_mountain.Coach#5.0",
+      "voice": "coach",
+      "file": "coach/script+glaseado_mountain.Coach#5.0.ogg",
+      "textHash": "aaabd978",
+      "fileHash": "9af5082b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1616541310
+    },
+    {
+      "key": "script:glaseado_mountain.Coach#6.0",
+      "voice": "coach",
+      "file": "coach/script+glaseado_mountain.Coach#6.0.ogg",
+      "textHash": "2f3cdae8",
+      "fileHash": "7a99a2d9",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1534193620
+    },
+    {
+      "key": "script:glaseado_mountain.Coach#7.0",
+      "voice": "coach",
+      "file": "coach/script+glaseado_mountain.Coach#7.0.ogg",
+      "textHash": "cc7e9a87",
+      "fileHash": "f2baca2e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 594068748
+    },
+    {
+      "key": "script:glaseado_mountain.Coach#8.0",
+      "voice": "coach",
+      "file": "coach/script+glaseado_mountain.Coach#8.0.ogg",
+      "textHash": "512026e3",
+      "fileHash": "df31ba3d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1277861754
+    },
+    {
       "key": "map:GlobalTerminal1F.collector.dialog.0",
       "voice": "collector",
       "file": "collector/map+GlobalTerminal1F.collector.dialog.0.ogg",
@@ -30702,6 +31017,330 @@
       "seed": 921723692
     },
     {
+      "key": "intro:Paldea.AskName.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.AskName.0.ogg",
+      "textHash": "3e50fa7e",
+      "fileHash": "041db621",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 25484077
+    },
+    {
+      "key": "intro:Paldea.BoyOrGirl.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.BoyOrGirl.0.ogg",
+      "textHash": "8535f56f",
+      "fileHash": "88730242",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2079342124
+    },
+    {
+      "key": "intro:Paldea.Enough.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.Enough.0.ogg",
+      "textHash": "35df5c01",
+      "fileHash": "2420b9a7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1491284470
+    },
+    {
+      "key": "intro:Paldea.FineName.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.FineName.0.ogg",
+      "textHash": "5af8a603",
+      "fileHash": "5beb0e12",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1756098653
+    },
+    {
+      "key": "intro:Paldea.Hello.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.Hello.0.ogg",
+      "textHash": "aa0b6721",
+      "fileHash": "8818751b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 40234734
+    },
+    {
+      "key": "intro:Paldea.LiveAlongside.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.LiveAlongside.0.ogg",
+      "textHash": "1a87fb35",
+      "fileHash": "07137591",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 331766597
+    },
+    {
+      "key": "intro:Paldea.MyName.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.MyName.0.ogg",
+      "textHash": "0af3d054",
+      "fileHash": "9be35e49",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1676923319
+    },
+    {
+      "key": "intro:Paldea.NeverStill.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.NeverStill.0.ogg",
+      "textHash": "0ac0339e",
+      "fileHash": "044abd00",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 796204687
+    },
+    {
+      "key": "intro:Paldea.NextDoor.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.NextDoor.0.ogg",
+      "textHash": "3aea2374",
+      "fileHash": "867644fe",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 171291943
+    },
+    {
+      "key": "intro:Paldea.OfCourse.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.OfCourse.0.ogg",
+      "textHash": "62124ace",
+      "fileHash": "9a64c3ec",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 861208285
+    },
+    {
+      "key": "intro:Paldea.OffYouGo.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.OffYouGo.0.ogg",
+      "textHash": "8c3e0e5c",
+      "fileHash": "5ecdc926",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1070222380
+    },
+    {
+      "key": "intro:Paldea.OneOfThem.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.OneOfThem.0.ogg",
+      "textHash": "19957404",
+      "fileHash": "e776339c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2116483012
+    },
+    {
+      "key": "intro:Paldea.Story.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.Story.0.ogg",
+      "textHash": "aa68ebe0",
+      "fileHash": "670319cf",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 498232586
+    },
+    {
+      "key": "intro:Paldea.Study.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.Study.0.ogg",
+      "textHash": "90495566",
+      "fileHash": "4fc9de7f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1491266527
+    },
+    {
+      "key": "intro:Paldea.Welcome.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.Welcome.0.ogg",
+      "textHash": "2462c88f",
+      "fileHash": "1b8ecd6a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1149118429
+    },
+    {
+      "key": "intro:Paldea.World.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/intro+Paldea.World.0.ogg",
+      "textHash": "da0b2c1a",
+      "fileHash": "24bd5570",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2083862018
+    },
+    {
+      "key": "map:CaboPoco_PlayersHouse_1F.clavell_home.dialog.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/map+CaboPoco_PlayersHouse_1F.clavell_home.dialog.0.ogg",
+      "textHash": "d1a022a1",
+      "fileHash": "ecf4c3de",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1333016791
+    },
+    {
+      "key": "map:Mesagoza_AcademyHall.clavell_hall.dialog.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/map+Mesagoza_AcademyHall.clavell_hall.dialog.0.ogg",
+      "textHash": "cc22a2e3",
+      "fileHash": "01e21675",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 363843446
+    },
+    {
+      "key": "script:CaboPoco_PlayersHouse_1F.OnEnter#3.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+CaboPoco_PlayersHouse_1F.OnEnter#3.0.ogg",
+      "textHash": "afa3482b",
+      "fileHash": "2562c2ff",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 526880345
+    },
+    {
+      "key": "script:CaboPoco_PlayersHouse_1F.OnEnter#4.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+CaboPoco_PlayersHouse_1F.OnEnter#4.0.ogg",
+      "textHash": "7ea555af",
+      "fileHash": "5f2ded15",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1445878627
+    },
+    {
+      "key": "script:CaboPoco_PlayersHouse_1F.OnEnter#5.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+CaboPoco_PlayersHouse_1F.OnEnter#5.0.ogg",
+      "textHash": "80890730",
+      "fileHash": "92ae51f8",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 43217275
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.Clavell#1.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+Mesagoza_AcademyHall.Clavell#1.0.ogg",
+      "textHash": "aa283c5e",
+      "fileHash": "e785c36d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 293105203
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.Clavell#2.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+Mesagoza_AcademyHall.Clavell#2.0.ogg",
+      "textHash": "98aaa2b2",
+      "fileHash": "8474997f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 843929884
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.Clavell#3.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+Mesagoza_AcademyHall.Clavell#3.0.ogg",
+      "textHash": "e4297434",
+      "fileHash": "3ea41d35",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1322095636
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.Clavell#4.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+Mesagoza_AcademyHall.Clavell#4.0.ogg",
+      "textHash": "804bc4f9",
+      "fileHash": "a3e3c02f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 72494749
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.Clavell#5.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+Mesagoza_AcademyHall.Clavell#5.0.ogg",
+      "textHash": "1064336e",
+      "fileHash": "0a02d90d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 961671341
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.OnEnter#1.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+Mesagoza_AcademyHall.OnEnter#1.0.ogg",
+      "textHash": "a2d9ad73",
+      "fileHash": "3ce4c0c0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2063968804
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.OnEnter#2.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+Mesagoza_AcademyHall.OnEnter#2.0.ogg",
+      "textHash": "d94a7d69",
+      "fileHash": "d32e5992",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 869224646
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.OnEnter#3.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+Mesagoza_AcademyHall.OnEnter#3.0.ogg",
+      "textHash": "01dac297",
+      "fileHash": "c8cecbee",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 732504553
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.OnEnter#4.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+Mesagoza_AcademyHall.OnEnter#4.0.ogg",
+      "textHash": "826839e1",
+      "fileHash": "b86fb38a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 52802694
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.OnEnter#5.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+Mesagoza_AcademyHall.OnEnter#5.0.ogg",
+      "textHash": "9b6d377b",
+      "fileHash": "64242382",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 393096952
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.OnEnter#6.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+Mesagoza_AcademyHall.OnEnter#6.0.ogg",
+      "textHash": "7b8dba33",
+      "fileHash": "883591d5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 74388122
+    },
+    {
+      "key": "script:cabo_poco.TheThree#1.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+cabo_poco.TheThree#1.0.ogg",
+      "textHash": "0b79ae15",
+      "fileHash": "5854932a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1580227093
+    },
+    {
+      "key": "script:cabo_poco.TheThree#17.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+cabo_poco.TheThree#17.0.ogg",
+      "textHash": "6669f05b",
+      "fileHash": "dd5a30f2",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 413409032
+    },
+    {
+      "key": "script:cabo_poco.TheThree#2.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+cabo_poco.TheThree#2.0.ogg",
+      "textHash": "02b54e36",
+      "fileHash": "6f922e52",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1717097611
+    },
+    {
+      "key": "script:cabo_poco.TheThree#5.0",
+      "voice": "director_clavell",
+      "file": "director_clavell/script+cabo_poco.TheThree#5.0.ogg",
+      "textHash": "47a97b33",
+      "fileHash": "6d300cac",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1477915681
+    },
+    {
       "key": "script:PoniGauntlet_BattleTreeHall.CastLine#81.0",
       "voice": "drake",
       "file": "drake/script+PoniGauntlet_BattleTreeHall.CastLine#81.0.ogg",
@@ -33321,6 +33960,96 @@
       "seed": 1914875747
     },
     {
+      "key": "script:Glaseado_GymTest.Leader#1.0",
+      "voice": "grusha",
+      "file": "grusha/script+Glaseado_GymTest.Leader#1.0.ogg",
+      "textHash": "2d670ff2",
+      "fileHash": "68d8fb52",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 25153786
+    },
+    {
+      "key": "script:Glaseado_GymTest.Leader#10.0",
+      "voice": "grusha",
+      "file": "grusha/script+Glaseado_GymTest.Leader#10.0.ogg",
+      "textHash": "fdb699e2",
+      "fileHash": "46de30d0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1417672134
+    },
+    {
+      "key": "script:Glaseado_GymTest.Leader#11.0",
+      "voice": "grusha",
+      "file": "grusha/script+Glaseado_GymTest.Leader#11.0.ogg",
+      "textHash": "77f73eb7",
+      "fileHash": "13c5f8e2",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1247396803
+    },
+    {
+      "key": "script:Glaseado_GymTest.Leader#2.0",
+      "voice": "grusha",
+      "file": "grusha/script+Glaseado_GymTest.Leader#2.0.ogg",
+      "textHash": "4000cf4a",
+      "fileHash": "7e1a00d4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 57168619
+    },
+    {
+      "key": "script:Glaseado_GymTest.Leader#3.0",
+      "voice": "grusha",
+      "file": "grusha/script+Glaseado_GymTest.Leader#3.0.ogg",
+      "textHash": "cdcea0c5",
+      "fileHash": "e75ddea6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 93840462
+    },
+    {
+      "key": "script:Glaseado_GymTest.Leader#5.0",
+      "voice": "grusha",
+      "file": "grusha/script+Glaseado_GymTest.Leader#5.0.ogg",
+      "textHash": "8cf2471c",
+      "fileHash": "8c13f6b4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 320088910
+    },
+    {
+      "key": "script:Glaseado_GymTest.Leader#6.0",
+      "voice": "grusha",
+      "file": "grusha/script+Glaseado_GymTest.Leader#6.0.ogg",
+      "textHash": "da32a482",
+      "fileHash": "849911f0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1554957106
+    },
+    {
+      "key": "script:Glaseado_GymTest.Leader#7.0",
+      "voice": "grusha",
+      "file": "grusha/script+Glaseado_GymTest.Leader#7.0.ogg",
+      "textHash": "1784c9c1",
+      "fileHash": "fc147d87",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1925906434
+    },
+    {
+      "key": "script:Glaseado_GymTest.Leader#8.0",
+      "voice": "grusha",
+      "file": "grusha/script+Glaseado_GymTest.Leader#8.0.ogg",
+      "textHash": "e0d6bc68",
+      "fileHash": "a14f592c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1374907012
+    },
+    {
+      "key": "script:Glaseado_GymTest.Leader#9.0",
+      "voice": "grusha",
+      "file": "grusha/script+Glaseado_GymTest.Leader#9.0.ogg",
+      "textHash": "5898322e",
+      "fileHash": "3e68eb22",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 550073932
+    },
+    {
       "key": "script:common.TrainingCoach#1.0",
       "voice": "head_coach",
       "file": "head_coach/script+common.TrainingCoach#1.0.ogg",
@@ -33859,6 +34588,96 @@
       "fileHash": "e8e0f0c1",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 658588126
+    },
+    {
+      "key": "script:Levincia_GymTest.Leader#1.0",
+      "voice": "iono",
+      "file": "iono/script+Levincia_GymTest.Leader#1.0.ogg",
+      "textHash": "0bcec03c",
+      "fileHash": "eb8b4cf1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2043775147
+    },
+    {
+      "key": "script:Levincia_GymTest.Leader#10.0",
+      "voice": "iono",
+      "file": "iono/script+Levincia_GymTest.Leader#10.0.ogg",
+      "textHash": "b499a126",
+      "fileHash": "e2a06134",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 54497458
+    },
+    {
+      "key": "script:Levincia_GymTest.Leader#11.0",
+      "voice": "iono",
+      "file": "iono/script+Levincia_GymTest.Leader#11.0.ogg",
+      "textHash": "c5f2a81f",
+      "fileHash": "4e455412",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 425446786
+    },
+    {
+      "key": "script:Levincia_GymTest.Leader#2.0",
+      "voice": "iono",
+      "file": "iono/script+Levincia_GymTest.Leader#2.0.ogg",
+      "textHash": "a5b6664d",
+      "fileHash": "a1829e39",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2011760314
+    },
+    {
+      "key": "script:Levincia_GymTest.Leader#3.0",
+      "voice": "iono",
+      "file": "iono/script+Levincia_GymTest.Leader#3.0.ogg",
+      "textHash": "40e509db",
+      "fileHash": "b784a852",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1054857823
+    },
+    {
+      "key": "script:Levincia_GymTest.Leader#5.0",
+      "voice": "iono",
+      "file": "iono/script+Levincia_GymTest.Leader#5.0.ogg",
+      "textHash": "225eb38e",
+      "fileHash": "f749edbc",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1410857605
+    },
+    {
+      "key": "script:Levincia_GymTest.Leader#6.0",
+      "voice": "iono",
+      "file": "iono/script+Levincia_GymTest.Leader#6.0.ogg",
+      "textHash": "74df75c6",
+      "fileHash": "daeaf2f5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 125656552
+    },
+    {
+      "key": "script:Levincia_GymTest.Leader#7.0",
+      "voice": "iono",
+      "file": "iono/script+Levincia_GymTest.Leader#7.0.ogg",
+      "textHash": "728a981e",
+      "fileHash": "df68d042",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 275406016
+    },
+    {
+      "key": "script:Levincia_GymTest.Leader#8.0",
+      "voice": "iono",
+      "file": "iono/script+Levincia_GymTest.Leader#8.0.ogg",
+      "textHash": "696866eb",
+      "fileHash": "d1a23a2a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1789252729
+    },
+    {
+      "key": "script:Levincia_GymTest.Leader#9.0",
+      "voice": "iono",
+      "file": "iono/script+Levincia_GymTest.Leader#9.0.ogg",
+      "textHash": "ef1d0412",
+      "fileHash": "88c523a7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 603722889
     },
     {
       "key": "map:SnowpointGym.ace_trainer_isaiah.after.0",
@@ -35319,6 +36138,87 @@
       "seed": 2014872654
     },
     {
+      "key": "script:Cortondo_GymTest.Leader#1.0",
+      "voice": "katy",
+      "file": "katy/script+Cortondo_GymTest.Leader#1.0.ogg",
+      "textHash": "5e3238ab",
+      "fileHash": "2435169d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 315629524
+    },
+    {
+      "key": "script:Cortondo_GymTest.Leader#10.0",
+      "voice": "katy",
+      "file": "katy/script+Cortondo_GymTest.Leader#10.0.ogg",
+      "textHash": "896ab003",
+      "fileHash": "a60a2ede",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1022430553
+    },
+    {
+      "key": "script:Cortondo_GymTest.Leader#2.0",
+      "voice": "katy",
+      "file": "katy/script+Cortondo_GymTest.Leader#2.0.ogg",
+      "textHash": "616555c1",
+      "fileHash": "cc406e79",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 397977214
+    },
+    {
+      "key": "script:Cortondo_GymTest.Leader#3.0",
+      "voice": "katy",
+      "file": "katy/script+Cortondo_GymTest.Leader#3.0.ogg",
+      "textHash": "5d7b1f2e",
+      "fileHash": "58e170ff",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 417871438
+    },
+    {
+      "key": "script:Cortondo_GymTest.Leader#5.0",
+      "voice": "katy",
+      "file": "katy/script+Cortondo_GymTest.Leader#5.0.ogg",
+      "textHash": "ab82ad76",
+      "fileHash": "9dc0d7f4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 610564648
+    },
+    {
+      "key": "script:Cortondo_GymTest.Leader#6.0",
+      "voice": "katy",
+      "file": "katy/script+Cortondo_GymTest.Leader#6.0.ogg",
+      "textHash": "b649f24e",
+      "fileHash": "aec2acb6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1895765701
+    },
+    {
+      "key": "script:Cortondo_GymTest.Leader#7.0",
+      "voice": "katy",
+      "file": "katy/script+Cortondo_GymTest.Leader#7.0.ogg",
+      "textHash": "ffeb45ab",
+      "fileHash": "4a144122",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 102453762
+    },
+    {
+      "key": "script:Cortondo_GymTest.Leader#8.0",
+      "voice": "katy",
+      "file": "katy/script+Cortondo_GymTest.Leader#8.0.ogg",
+      "textHash": "b578bb98",
+      "fileHash": "fc170157",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1715715607
+    },
+    {
+      "key": "script:Cortondo_GymTest.Leader#9.0",
+      "voice": "katy",
+      "file": "katy/script+Cortondo_GymTest.Leader#9.0.ogg",
+      "textHash": "cf6394b5",
+      "fileHash": "c16d04f8",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 874104908
+    },
+    {
       "key": "script:HauoliCity_TrainersSchool.Keahi#1.0",
       "voice": "keahi",
       "file": "keahi/script+HauoliCity_TrainersSchool.Keahi#1.0.ogg",
@@ -35452,6 +36352,123 @@
       "fileHash": "daac4cdb",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 871058305
+    },
+    {
+      "key": "script:Cascarrafa_GymTest.Leader#1.0",
+      "voice": "kofu",
+      "file": "kofu/script+Cascarrafa_GymTest.Leader#1.0.ogg",
+      "textHash": "1e036c93",
+      "fileHash": "373bb45b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 906727895
+    },
+    {
+      "key": "script:Cascarrafa_GymTest.Leader#10.0",
+      "voice": "kofu",
+      "file": "kofu/script+Cascarrafa_GymTest.Leader#10.0.ogg",
+      "textHash": "eb90ab32",
+      "fileHash": "89a70a38",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 707029660
+    },
+    {
+      "key": "script:Cascarrafa_GymTest.Leader#11.0",
+      "voice": "kofu",
+      "file": "kofu/script+Cascarrafa_GymTest.Leader#11.0.ogg",
+      "textHash": "221ea389",
+      "fileHash": "db113ad6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1997287396
+    },
+    {
+      "key": "script:Cascarrafa_GymTest.Leader#12.0",
+      "voice": "kofu",
+      "file": "kofu/script+Cascarrafa_GymTest.Leader#12.0.ogg",
+      "textHash": "3404b49f",
+      "fileHash": "94828256",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2090080846
+    },
+    {
+      "key": "script:Cascarrafa_GymTest.Leader#13.0",
+      "voice": "kofu",
+      "file": "kofu/script+Cascarrafa_GymTest.Leader#13.0.ogg",
+      "textHash": "f7fff086",
+      "fileHash": "a013ab05",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 829921758
+    },
+    {
+      "key": "script:Cascarrafa_GymTest.Leader#14.0",
+      "voice": "kofu",
+      "file": "kofu/script+Cascarrafa_GymTest.Leader#14.0.ogg",
+      "textHash": "78f33b66",
+      "fileHash": "27aa8316",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2081444944
+    },
+    {
+      "key": "script:Cascarrafa_GymTest.Leader#2.0",
+      "voice": "kofu",
+      "file": "kofu/script+Cascarrafa_GymTest.Leader#2.0.ogg",
+      "textHash": "098d147e",
+      "fileHash": "80edecdf",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1448395494
+    },
+    {
+      "key": "script:Cascarrafa_GymTest.Leader#3.0",
+      "voice": "kofu",
+      "file": "kofu/script+Cascarrafa_GymTest.Leader#3.0.ogg",
+      "textHash": "6729d48f",
+      "fileHash": "d401b324",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 279643273
+    },
+    {
+      "key": "script:Cascarrafa_GymTest.Leader#4.0",
+      "voice": "kofu",
+      "file": "kofu/script+Cascarrafa_GymTest.Leader#4.0.ogg",
+      "textHash": "26456230",
+      "fileHash": "e9bb92d4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 106267411
+    },
+    {
+      "key": "script:Cascarrafa_GymTest.Leader#5.0",
+      "voice": "kofu",
+      "file": "kofu/script+Cascarrafa_GymTest.Leader#5.0.ogg",
+      "textHash": "fa4ede44",
+      "fileHash": "2094c221",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 989045419
+    },
+    {
+      "key": "script:Cascarrafa_GymTest.Leader#6.0",
+      "voice": "kofu",
+      "file": "kofu/script+Cascarrafa_GymTest.Leader#6.0.ogg",
+      "textHash": "f5c4fe08",
+      "fileHash": "1ea85ecd",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1397793594
+    },
+    {
+      "key": "script:Cascarrafa_GymTest.Leader#7.0",
+      "voice": "kofu",
+      "file": "kofu/script+Cascarrafa_GymTest.Leader#7.0.ogg",
+      "textHash": "5c2a6e75",
+      "fileHash": "24482c0e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1106292490
+    },
+    {
+      "key": "script:Cascarrafa_GymTest.Leader#9.0",
+      "voice": "kofu",
+      "file": "kofu/script+Cascarrafa_GymTest.Leader#9.0.ogg",
+      "textHash": "f39f6166",
+      "fileHash": "1015f54d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 714000588
     },
     {
       "key": "script:PoniGauntlet_BattleTreeHall.CastLine#53.0",
@@ -38838,6 +39855,15 @@
       "seed": 1510045411
     },
     {
+      "key": "map:Artazon_PokemonCenter.clerk.dialog.0",
+      "voice": "look:clerk#1",
+      "file": "look+clerk#1/map+Artazon_PokemonCenter.clerk.dialog.0.ogg",
+      "textHash": "c1122915",
+      "fileHash": "92cb660b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 207666970
+    },
+    {
       "key": "map:Ballonlea_PokemonCenter.clerk.dialog.0",
       "voice": "look:clerk#1",
       "file": "look+clerk#1/map+Ballonlea_PokemonCenter.clerk.dialog.0.ogg",
@@ -38910,6 +39936,15 @@
       "seed": 1680451204
     },
     {
+      "key": "map:PaldeaLeague_Lobby.clerk.dialog.0",
+      "voice": "look:clerk#1",
+      "file": "look+clerk#1/map+PaldeaLeague_Lobby.clerk.dialog.0.ogg",
+      "textHash": "69bc5be2",
+      "fileHash": "736b6f24",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 57277646
+    },
+    {
       "key": "map:PastoriaCityObservatoryGate1F.cashier_m.dialog.0",
       "voice": "look:clerk#1",
       "file": "look+clerk#1/map+PastoriaCityObservatoryGate1F.cashier_m.dialog.0.ogg",
@@ -38944,6 +39979,15 @@
       "fileHash": "fb6789de",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 83445348
+    },
+    {
+      "key": "map:PortoMarinada_PokemonCenter.clerk.dialog.0",
+      "voice": "look:clerk#1",
+      "file": "look+clerk#1/map+PortoMarinada_PokemonCenter.clerk.dialog.0.ogg",
+      "textHash": "c1122915",
+      "fileHash": "92cb660b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1746832831
     },
     {
       "key": "map:Route206CyclingRoadSouthGate.cashier_m_west.dialog.0",
@@ -39603,6 +40647,15 @@
       "seed": 1701582389
     },
     {
+      "key": "map:Cascarrafa_PokemonCenter.clerk.dialog.0",
+      "voice": "look:clerk#2",
+      "file": "look+clerk#2/map+Cascarrafa_PokemonCenter.clerk.dialog.0.ogg",
+      "textHash": "c1122915",
+      "fileHash": "0860aa40",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 756856054
+    },
+    {
       "key": "map:Circhester_PokemonCenter.clerk.dialog.0",
       "voice": "look:clerk#2",
       "file": "look+clerk#2/map+Circhester_PokemonCenter.clerk.dialog.0.ogg",
@@ -39648,6 +40701,15 @@
       "seed": 2094045422
     },
     {
+      "key": "map:Glaseado_PokemonCenter.clerk.dialog.0",
+      "voice": "look:clerk#2",
+      "file": "look+clerk#2/map+Glaseado_PokemonCenter.clerk.dialog.0.ogg",
+      "textHash": "c1122915",
+      "fileHash": "0860aa40",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1483282669
+    },
+    {
       "key": "map:HearthomePokeMart.cashier_f.dialog.0",
       "voice": "look:clerk#2",
       "file": "look+clerk#2/map+HearthomePokeMart.cashier_f.dialog.0.ogg",
@@ -39691,6 +40753,33 @@
       "fileHash": "d7768135",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1443360372
+    },
+    {
+      "key": "map:LosPlatos_PokemonCenter.clerk.dialog.0",
+      "voice": "look:clerk#2",
+      "file": "look+clerk#2/map+LosPlatos_PokemonCenter.clerk.dialog.0.ogg",
+      "textHash": "c1122915",
+      "fileHash": "0860aa40",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 605120011
+    },
+    {
+      "key": "map:Medali_PokemonCenter.clerk.dialog.0",
+      "voice": "look:clerk#2",
+      "file": "look+clerk#2/map+Medali_PokemonCenter.clerk.dialog.0.ogg",
+      "textHash": "c1122915",
+      "fileHash": "0860aa40",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 394351987
+    },
+    {
+      "key": "map:Montenevera_PokemonCenter.clerk.dialog.0",
+      "voice": "look:clerk#2",
+      "file": "look+clerk#2/map+Montenevera_PokemonCenter.clerk.dialog.0.ogg",
+      "textHash": "c1122915",
+      "fileHash": "0860aa40",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1673886106
     },
     {
       "key": "map:Motostoke_PokemonCenter.clerk.dialog.0",
@@ -40341,6 +41430,15 @@
       "seed": 973977858
     },
     {
+      "key": "map:Alfornada_PokemonCenter.clerk.dialog.0",
+      "voice": "look:clerk#3",
+      "file": "look+clerk#3/map+Alfornada_PokemonCenter.clerk.dialog.0.ogg",
+      "textHash": "c1122915",
+      "fileHash": "23fc6748",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 233653002
+    },
+    {
       "key": "map:AnistarCity_PokemonCenter_1F.clerk.dialog.0",
       "voice": "look:clerk#3",
       "file": "look+clerk#3/map+AnistarCity_PokemonCenter_1F.clerk.dialog.0.ogg",
@@ -40357,6 +41455,15 @@
       "fileHash": "d6ce7c12",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 116636822
+    },
+    {
+      "key": "map:Cortondo_PokemonCenter.clerk.dialog.0",
+      "voice": "look:clerk#3",
+      "file": "look+clerk#3/map+Cortondo_PokemonCenter.clerk.dialog.0.ogg",
+      "textHash": "c1122915",
+      "fileHash": "2a6ced27",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1973417962
     },
     {
       "key": "map:DendemilleTown_PokemonCenter_1F.clerk.dialog.0",
@@ -40465,6 +41572,15 @@
       "fileHash": "007a7311",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 232102090
+    },
+    {
+      "key": "map:Levincia_PokemonCenter.clerk.dialog.0",
+      "voice": "look:clerk#3",
+      "file": "look+clerk#3/map+Levincia_PokemonCenter.clerk.dialog.0.ogg",
+      "textHash": "c1122915",
+      "fileHash": "2a6ced27",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 458169091
     },
     {
       "key": "map:LumioseCity_TradeSociety.clerk.dialog.0",
@@ -46558,6 +47674,15 @@
       "fileHash": "f994cdd2",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1104947572
+    },
+    {
+      "key": "map:Medali_TreasureEatery.eatery_diner.dialog.0",
+      "voice": "look:gentleman#3",
+      "file": "look+gentleman#3/map+Medali_TreasureEatery.eatery_diner.dialog.0.ogg",
+      "textHash": "0efdde16",
+      "fileHash": "84bcda07",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1196819968
     },
     {
       "key": "map:OreburghCityEastHouse2F.gentleman.dialog.0",
@@ -54678,6 +55803,42 @@
       "seed": 883771082
     },
     {
+      "key": "script:Alfornada_Gym.GymGuide#1.0",
+      "voice": "look:gym_guide#1",
+      "file": "look+gym_guide#1/script+Alfornada_Gym.GymGuide#1.0.ogg",
+      "textHash": "0d5f47b7",
+      "fileHash": "dd2d31f1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1311449957
+    },
+    {
+      "key": "script:Alfornada_Gym.GymGuide#2.0",
+      "voice": "look:gym_guide#1",
+      "file": "look+gym_guide#1/script+Alfornada_Gym.GymGuide#2.0.ogg",
+      "textHash": "e97d3954",
+      "fileHash": "98e197a2",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 374339280
+    },
+    {
+      "key": "script:Cascarrafa_Gym.GymGuide#1.0",
+      "voice": "look:gym_guide#1",
+      "file": "look+gym_guide#1/script+Cascarrafa_Gym.GymGuide#1.0.ogg",
+      "textHash": "50dc3b36",
+      "fileHash": "7eca58eb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 726003312
+    },
+    {
+      "key": "script:Cascarrafa_Gym.GymGuide#2.0",
+      "voice": "look:gym_guide#1",
+      "file": "look+gym_guide#1/script+Cascarrafa_Gym.GymGuide#2.0.ogg",
+      "textHash": "34b4ee80",
+      "fileHash": "d61e95bf",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 243087346
+    },
+    {
       "key": "script:CoumarineCity_Gym.GymGuide#1.0",
       "voice": "look:gym_guide#1",
       "file": "look+gym_guide#1/script+CoumarineCity_Gym.GymGuide#1.0.ogg",
@@ -54795,6 +55956,24 @@
       "seed": 904056895
     },
     {
+      "key": "script:Levincia_Gym.GymGuide#1.0",
+      "voice": "look:gym_guide#1",
+      "file": "look+gym_guide#1/script+Levincia_Gym.GymGuide#1.0.ogg",
+      "textHash": "10e02488",
+      "fileHash": "23b89a1d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 885788746
+    },
+    {
+      "key": "script:Levincia_Gym.GymGuide#2.0",
+      "voice": "look:gym_guide#1",
+      "file": "look+gym_guide#1/script+Levincia_Gym.GymGuide#2.0.ogg",
+      "textHash": "de2468dc",
+      "fileHash": "cdebba5a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2016469696
+    },
+    {
       "key": "script:LumioseCity_PrismTowerGym.GymGuide#1.0",
       "voice": "look:gym_guide#1",
       "file": "look+gym_guide#1/script+LumioseCity_PrismTowerGym.GymGuide#1.0.ogg",
@@ -54811,6 +55990,24 @@
       "fileHash": "0569922c",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 731647106
+    },
+    {
+      "key": "script:Medali_Gym.GymGuide#1.0",
+      "voice": "look:gym_guide#1",
+      "file": "look+gym_guide#1/script+Medali_Gym.GymGuide#1.0.ogg",
+      "textHash": "44c89476",
+      "fileHash": "7872ba6c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 897504894
+    },
+    {
+      "key": "script:Medali_Gym.GymGuide#2.0",
+      "voice": "look:gym_guide#1",
+      "file": "look+gym_guide#1/script+Medali_Gym.GymGuide#2.0.ogg",
+      "textHash": "9b6941bb",
+      "fileHash": "d32cb6c5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 228784719
     },
     {
       "key": "script:PastoriaGym.GymGuide#1.0",
@@ -55425,6 +56622,24 @@
       "seed": 530813418
     },
     {
+      "key": "script:Artazon_Gym.GymGuide#1.0",
+      "voice": "look:gym_guide#3",
+      "file": "look+gym_guide#3/script+Artazon_Gym.GymGuide#1.0.ogg",
+      "textHash": "fab213e9",
+      "fileHash": "b577df8c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2120237649
+    },
+    {
+      "key": "script:Artazon_Gym.GymGuide#2.0",
+      "voice": "look:gym_guide#3",
+      "file": "look+gym_guide#3/script+Artazon_Gym.GymGuide#2.0.ogg",
+      "textHash": "16c1ec55",
+      "fileHash": "a2dc0084",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2021112340
+    },
+    {
       "key": "script:CanalaveHarborInn.Innkeeper#0.0",
       "voice": "look:gym_guide#3",
       "file": "look+gym_guide#3/script+CanalaveHarborInn.Innkeeper#0.0.ogg",
@@ -55468,6 +56683,42 @@
       "fileHash": "e52d7f15",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 131502731
+    },
+    {
+      "key": "script:Cortondo_Gym.GymGuide#1.0",
+      "voice": "look:gym_guide#3",
+      "file": "look+gym_guide#3/script+Cortondo_Gym.GymGuide#1.0.ogg",
+      "textHash": "5a524edb",
+      "fileHash": "0a4b8a85",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 789061591
+    },
+    {
+      "key": "script:Cortondo_Gym.GymGuide#2.0",
+      "voice": "look:gym_guide#3",
+      "file": "look+gym_guide#3/script+Cortondo_Gym.GymGuide#2.0.ogg",
+      "textHash": "0c0d2e61",
+      "fileHash": "4644f638",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1794401089
+    },
+    {
+      "key": "script:Glaseado_Gym.GymGuide#1.0",
+      "voice": "look:gym_guide#3",
+      "file": "look+gym_guide#3/script+Glaseado_Gym.GymGuide#1.0.ogg",
+      "textHash": "6954a8e6",
+      "fileHash": "d5241057",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1358470212
+    },
+    {
+      "key": "script:Glaseado_Gym.GymGuide#2.0",
+      "voice": "look:gym_guide#3",
+      "file": "look+gym_guide#3/script+Glaseado_Gym.GymGuide#2.0.ogg",
+      "textHash": "f246a01d",
+      "fileHash": "16bb0ce7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 216326062
     },
     {
       "key": "script:Hulbury_Stadium.GymGuide#1.0",
@@ -55522,6 +56773,24 @@
       "fileHash": "e6ddf682",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 184474207
+    },
+    {
+      "key": "script:Montenevera_Gym.GymGuide#1.0",
+      "voice": "look:gym_guide#3",
+      "file": "look+gym_guide#3/script+Montenevera_Gym.GymGuide#1.0.ogg",
+      "textHash": "21e2f8d8",
+      "fileHash": "523b96a7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1643562118
+    },
+    {
+      "key": "script:Montenevera_Gym.GymGuide#2.0",
+      "voice": "look:gym_guide#3",
+      "file": "look+gym_guide#3/script+Montenevera_Gym.GymGuide#2.0.ogg",
+      "textHash": "75bae265",
+      "fileHash": "324d605d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1702850026
     },
     {
       "key": "script:OreburghGym.GymGuide#1.0",
@@ -64641,6 +65910,285 @@
       "seed": 1693085062
     },
     {
+      "key": "script:common.NextHint#1.0~objective=paldeaAcademy",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaAcademy.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "a4258501",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 765606544
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaAreaZero",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaAreaZero.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "98284d61",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1545980862
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaArven",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaArven.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "a3600532",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1856453251
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaArvenBattle",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaArvenBattle.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "c90dfafc",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1758254224
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaAtticus",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaAtticus.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "22e7497d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1575857329
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaBeach",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaBeach.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "1db7e875",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 702431538
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaBombirdier",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaBombirdier.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "0e80d885",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1197229573
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaBrassius",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaBrassius.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "1532c017",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1616973286
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaDownstairs",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaDownstairs.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "ef043c8b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1090058752
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaEri",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaEri.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "21639240",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 52266928
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaFalseDragon",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaFalseDragon.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "ca73e852",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 155770461
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaFree",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaFree.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "5b536acf",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 127133303
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaGiacomo",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaGiacomo.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "7d217f01",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1510782547
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaGrotto",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaGrotto.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "981b9c70",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 158419669
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaGrusha",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaGrusha.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "07e833e9",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1774194244
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaIono",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaIono.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "9ddd7364",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1204753885
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaKaty",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaKaty.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "bde10141",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 52007209
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaKlawf",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaKlawf.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "529080cb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 185959909
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaKofu",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaKofu.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "253fb923",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1486103314
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaLarry",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaLarry.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "39152372",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 136602328
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaLeague",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaLeague.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "d9439397",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 923452495
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaLighthouse",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaLighthouse.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "6105c823",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1966970539
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaMela",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaMela.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "96d3d3ae",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1736041252
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaMesagoza",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaMesagoza.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "3c13acd8",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1709842228
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaOrtega",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaOrtega.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "9d451d36",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 160875864
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaOrthworm",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaOrthworm.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "09a94db3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 377167332
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaQuaking",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaQuaking.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "b25aed53",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 4784928
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaRyme",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaRyme.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "e27505f3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 972410142
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaStarfall",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaStarfall.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "bf74d04b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 554334720
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaTerrace",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaTerrace.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "dff8bfb0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2073984852
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaTulip",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=paldeaTulip.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "fecff390",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2060371735
+    },
+    {
       "key": "script:common.Nurse#0.0",
       "voice": "look:nurse#1",
       "file": "look+nurse#1/script+common.Nurse#0.0.ogg",
@@ -66675,6 +68223,285 @@
       "seed": 1693085062
     },
     {
+      "key": "script:common.NextHint#1.0~objective=paldeaAcademy",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaAcademy.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "b0d782ed",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 765606544
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaAreaZero",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaAreaZero.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "7fe4cf47",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1545980862
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaArven",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaArven.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "52d307f7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1856453251
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaArvenBattle",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaArvenBattle.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "a590c43e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1758254224
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaAtticus",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaAtticus.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "8bf2aee7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1575857329
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaBeach",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaBeach.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "41a7ce1e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 702431538
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaBombirdier",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaBombirdier.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "fb44be4d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1197229573
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaBrassius",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaBrassius.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "0836f581",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1616973286
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaDownstairs",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaDownstairs.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "4304f9fa",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1090058752
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaEri",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaEri.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "20341d8d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 52266928
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaFalseDragon",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaFalseDragon.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "f2c5803d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 138992842
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaFree",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaFree.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "e5ea0d89",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 110355684
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaGiacomo",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaGiacomo.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "e6b31f28",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1510782547
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaGrotto",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaGrotto.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "040f1d9e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 158419669
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaGrusha",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaGrusha.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "8bdc75a7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1774194244
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaIono",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaIono.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "46dce466",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1204753885
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaKaty",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaKaty.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "274e3e74",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 52007209
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaKlawf",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaKlawf.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "2cf03a67",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 185959909
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaKofu",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaKofu.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "90205148",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1486103314
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaLarry",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaLarry.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "04876de7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 136602328
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaLeague",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaLeague.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "32f7b5a1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 923452495
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaLighthouse",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaLighthouse.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "28f3e4f5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1966970539
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaMela",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaMela.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "f8503b21",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1736041252
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaMesagoza",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaMesagoza.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "c4dea3f7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1709842228
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaOrtega",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaOrtega.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "7d059da3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 160875864
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaOrthworm",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaOrthworm.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "f8247c6f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 377167332
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaQuaking",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaQuaking.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "e074417a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 4784928
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaRyme",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaRyme.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "ba5504ae",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 972410142
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaStarfall",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaStarfall.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "ffbe923d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 587889958
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaTerrace",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaTerrace.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "a0ea4c87",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2073984852
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaTulip",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=paldeaTulip.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "4f3473d5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2060371735
+    },
+    {
       "key": "script:common.Nurse#0.0",
       "voice": "look:nurse#2",
       "file": "look+nurse#2/script+common.Nurse#0.0.ogg",
@@ -67123,6 +68950,24 @@
       "fileHash": "66be7c44",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1784751682
+    },
+    {
+      "key": "script:medali.Hint1#1.0",
+      "voice": "look:old_man#1",
+      "file": "look+old_man#1/script+medali.Hint1#1.0.ogg",
+      "textHash": "5bbba36e",
+      "fileHash": "71704575",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2029170107
+    },
+    {
+      "key": "script:medali.Hint1#2.0",
+      "voice": "look:old_man#1",
+      "file": "look+old_man#1/script+medali.Hint1#2.0.ogg",
+      "textHash": "bf85d5cd",
+      "fileHash": "a659aaa7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 94406218
     },
     {
       "key": "script:ultra_megalopolis.Resident1#1.0",
@@ -69591,6 +71436,33 @@
       "seed": 288913108
     },
     {
+      "key": "script:Artazon_Gym.Receptionist#1.0",
+      "voice": "look:receptionist#1",
+      "file": "look+receptionist#1/script+Artazon_Gym.Receptionist#1.0.ogg",
+      "textHash": "49344e36",
+      "fileHash": "13549e24",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2102270679
+    },
+    {
+      "key": "script:Artazon_Gym.Receptionist#2.0",
+      "voice": "look:receptionist#1",
+      "file": "look+receptionist#1/script+Artazon_Gym.Receptionist#2.0.ogg",
+      "textHash": "87eb3d06",
+      "fileHash": "3eeafa85",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 496454630
+    },
+    {
+      "key": "script:Artazon_Gym.Receptionist#3.0",
+      "voice": "look:receptionist#1",
+      "file": "look+receptionist#1/script+Artazon_Gym.Receptionist#3.0.ogg",
+      "textHash": "1d094e0b",
+      "fileHash": "33c8d3cf",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1475186057
+    },
+    {
       "key": "script:BattleFrontierAnnex.PalaceDesk#1.0",
       "voice": "look:receptionist#1",
       "file": "look+receptionist#1/script+BattleFrontierAnnex.PalaceDesk#1.0.ogg",
@@ -69915,6 +71787,33 @@
       "seed": 364793374
     },
     {
+      "key": "script:Cascarrafa_Gym.Receptionist#1.0",
+      "voice": "look:receptionist#1",
+      "file": "look+receptionist#1/script+Cascarrafa_Gym.Receptionist#1.0.ogg",
+      "textHash": "8ee95942",
+      "fileHash": "37334694",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 67892482
+    },
+    {
+      "key": "script:Cascarrafa_Gym.Receptionist#2.0",
+      "voice": "look:receptionist#1",
+      "file": "look+receptionist#1/script+Cascarrafa_Gym.Receptionist#2.0.ogg",
+      "textHash": "a0a8c819",
+      "fileHash": "9950c2cc",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 204763000
+    },
+    {
+      "key": "script:Cascarrafa_Gym.Receptionist#3.0",
+      "voice": "look:receptionist#1",
+      "file": "look+receptionist#1/script+Cascarrafa_Gym.Receptionist#3.0.ogg",
+      "textHash": "1fcaf509",
+      "fileHash": "857ccd8a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 7278025
+    },
+    {
       "key": "script:Circhester_Stadium.Receptionist#1.0",
       "voice": "look:receptionist#1",
       "file": "look+receptionist#1/script+Circhester_Stadium.Receptionist#1.0.ogg",
@@ -69958,6 +71857,33 @@
       "fileHash": "35bbbe04",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 985393654
+    },
+    {
+      "key": "script:Glaseado_Gym.Receptionist#1.0",
+      "voice": "look:receptionist#1",
+      "file": "look+receptionist#1/script+Glaseado_Gym.Receptionist#1.0.ogg",
+      "textHash": "a636388e",
+      "fileHash": "1092a2cb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 438457954
+    },
+    {
+      "key": "script:Glaseado_Gym.Receptionist#2.0",
+      "voice": "look:receptionist#1",
+      "file": "look+receptionist#1/script+Glaseado_Gym.Receptionist#2.0.ogg",
+      "textHash": "83e03fb3",
+      "fileHash": "7e2cb685",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 763155571
+    },
+    {
+      "key": "script:Glaseado_Gym.Receptionist#3.0",
+      "voice": "look:receptionist#1",
+      "file": "look+receptionist#1/script+Glaseado_Gym.Receptionist#3.0.ogg",
+      "textHash": "476115e9",
+      "fileHash": "b5952924",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1236218542
     },
     {
       "key": "script:Hammerlocke_Stadium.Receptionist#1.0",
@@ -70590,6 +72516,60 @@
       "seed": 868442848
     },
     {
+      "key": "script:Levincia_Gym.Receptionist#1.0",
+      "voice": "look:receptionist#2",
+      "file": "look+receptionist#2/script+Levincia_Gym.Receptionist#1.0.ogg",
+      "textHash": "1fe21416",
+      "fileHash": "1cf65832",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 207093616
+    },
+    {
+      "key": "script:Levincia_Gym.Receptionist#2.0",
+      "voice": "look:receptionist#2",
+      "file": "look+receptionist#2/script+Levincia_Gym.Receptionist#2.0.ogg",
+      "textHash": "70a1a3dc",
+      "fileHash": "7de5e814",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1871661298
+    },
+    {
+      "key": "script:Levincia_Gym.Receptionist#3.0",
+      "voice": "look:receptionist#2",
+      "file": "look+receptionist#2/script+Levincia_Gym.Receptionist#3.0.ogg",
+      "textHash": "4591d28b",
+      "fileHash": "02fb17ac",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1352413666
+    },
+    {
+      "key": "script:Montenevera_Gym.Receptionist#1.0",
+      "voice": "look:receptionist#2",
+      "file": "look+receptionist#2/script+Montenevera_Gym.Receptionist#1.0.ogg",
+      "textHash": "25c8e160",
+      "fileHash": "e01982dc",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2053778977
+    },
+    {
+      "key": "script:Montenevera_Gym.Receptionist#2.0",
+      "voice": "look:receptionist#2",
+      "file": "look+receptionist#2/script+Montenevera_Gym.Receptionist#2.0.ogg",
+      "textHash": "da1a9d93",
+      "fileHash": "ccebcaa3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 994634572
+    },
+    {
+      "key": "script:Montenevera_Gym.Receptionist#3.0",
+      "voice": "look:receptionist#2",
+      "file": "look+receptionist#2/script+Montenevera_Gym.Receptionist#3.0.ogg",
+      "textHash": "9e55a20a",
+      "fileHash": "1d8bcb36",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1951537063
+    },
+    {
       "key": "script:Motostoke_Stadium.OnEnter#1.0",
       "voice": "look:receptionist#2",
       "file": "look+receptionist#2/script+Motostoke_Stadium.OnEnter#1.0.ogg",
@@ -71022,6 +73002,33 @@
       "seed": 387911863
     },
     {
+      "key": "script:Alfornada_Gym.Receptionist#1.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+Alfornada_Gym.Receptionist#1.0.ogg",
+      "textHash": "915b32b7",
+      "fileHash": "f3fa9889",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 130826020
+    },
+    {
+      "key": "script:Alfornada_Gym.Receptionist#2.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+Alfornada_Gym.Receptionist#2.0.ogg",
+      "textHash": "42932149",
+      "fileHash": "ef905d66",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 223619470
+    },
+    {
+      "key": "script:Alfornada_Gym.Receptionist#3.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+Alfornada_Gym.Receptionist#3.0.ogg",
+      "textHash": "c6cf72f4",
+      "fileHash": "637c888e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1127721649
+    },
+    {
       "key": "script:Ballonlea_Stadium.Receptionist#1.0",
       "voice": "look:receptionist#3",
       "file": "look+receptionist#3/script+Ballonlea_Stadium.Receptionist#1.0.ogg",
@@ -71238,6 +73245,33 @@
       "seed": 1731257280
     },
     {
+      "key": "script:Cortondo_Gym.Receptionist#1.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+Cortondo_Gym.Receptionist#1.0.ogg",
+      "textHash": "7b79ab42",
+      "fileHash": "de18285e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1898444898
+    },
+    {
+      "key": "script:Cortondo_Gym.Receptionist#2.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+Cortondo_Gym.Receptionist#2.0.ogg",
+      "textHash": "dbdf7c76",
+      "fileHash": "dff14425",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 75658867
+    },
+    {
+      "key": "script:Cortondo_Gym.Receptionist#3.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+Cortondo_Gym.Receptionist#3.0.ogg",
+      "textHash": "ce06f3b4",
+      "fileHash": "51e44173",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 531944219
+    },
+    {
       "key": "script:HauoliCity_CityHall.Receptionist#1.0",
       "voice": "look:receptionist#3",
       "file": "look+receptionist#3/script+HauoliCity_CityHall.Receptionist#1.0.ogg",
@@ -71380,6 +73414,78 @@
       "fileHash": "82146b5f",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 331091832
+    },
+    {
+      "key": "script:Medali_Gym.Receptionist#1.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+Medali_Gym.Receptionist#1.0.ogg",
+      "textHash": "a9fbd5ad",
+      "fileHash": "4398e325",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2134571776
+    },
+    {
+      "key": "script:Medali_Gym.Receptionist#2.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+Medali_Gym.Receptionist#2.0.ogg",
+      "textHash": "3bb41059",
+      "fileHash": "b09af654",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1003890826
+    },
+    {
+      "key": "script:Medali_Gym.Receptionist#3.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+Medali_Gym.Receptionist#3.0.ogg",
+      "textHash": "96815fde",
+      "fileHash": "056b52fb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1295391930
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.AceDesk#1.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+Mesagoza_AcademyHall.AceDesk#1.0.ogg",
+      "textHash": "b56502fe",
+      "fileHash": "7302b428",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1393555435
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.AceDesk#2.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+Mesagoza_AcademyHall.AceDesk#2.0.ogg",
+      "textHash": "1a1eee03",
+      "fileHash": "825a3a71",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 103719010
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.AceDesk#3.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+Mesagoza_AcademyHall.AceDesk#3.0.ogg",
+      "textHash": "9d9d4500",
+      "fileHash": "4db73d1b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 622966642
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.AceDesk#4.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+Mesagoza_AcademyHall.AceDesk#4.0.ogg",
+      "textHash": "d6195c66",
+      "fileHash": "29f629bf",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 104536636
+    },
+    {
+      "key": "script:Mesagoza_AcademyHall.AceDesk#5.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+Mesagoza_AcademyHall.AceDesk#5.0.ogg",
+      "textHash": "446bb752",
+      "fileHash": "3da11d34",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 300619396
     },
     {
       "key": "script:RoyalAvenue_BattleRoyalDome.RingMaster#2.0",
@@ -71758,6 +73864,15 @@
       "fileHash": "14fda94c",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1673273815
+    },
+    {
+      "key": "map:LosPlatos_PokemonCenter.carpathia_sailor.dialog.0",
+      "voice": "look:sailor#1",
+      "file": "look+sailor#1/map+LosPlatos_PokemonCenter.carpathia_sailor.dialog.0.ogg",
+      "textHash": "86e9cb03",
+      "fileHash": "23868d4c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 939635550
     },
     {
       "key": "script:common.SeagallopRainbow#0.0",
@@ -81813,6 +83928,114 @@
       "seed": 145360918
     },
     {
+      "key": "script:Montenevera_GymTest.RapBattle#1.0",
+      "voice": "mc",
+      "file": "mc/script+Montenevera_GymTest.RapBattle#1.0.ogg",
+      "textHash": "b88d7539",
+      "fileHash": "72189a4e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1873986292
+    },
+    {
+      "key": "script:Montenevera_GymTest.RapBattle#11.0",
+      "voice": "mc",
+      "file": "mc/script+Montenevera_GymTest.RapBattle#11.0.ogg",
+      "textHash": "7adc5d40",
+      "fileHash": "cb00d16c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1762302307
+    },
+    {
+      "key": "script:Montenevera_GymTest.RapBattle#13.0",
+      "voice": "mc",
+      "file": "mc/script+Montenevera_GymTest.RapBattle#13.0.ogg",
+      "textHash": "089dc248",
+      "fileHash": "b6969054",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 275458519
+    },
+    {
+      "key": "script:Montenevera_GymTest.RapBattle#14.0",
+      "voice": "mc",
+      "file": "mc/script+Montenevera_GymTest.RapBattle#14.0.ogg",
+      "textHash": "db9fa217",
+      "fileHash": "3412326f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 783301837
+    },
+    {
+      "key": "script:Montenevera_GymTest.RapBattle#2.0",
+      "voice": "mc",
+      "file": "mc/script+Montenevera_GymTest.RapBattle#2.0.ogg",
+      "textHash": "bfe9e71f",
+      "fileHash": "4525d0cd",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1469693323
+    },
+    {
+      "key": "script:Montenevera_GymTest.RapBattle#3.0",
+      "voice": "mc",
+      "file": "mc/script+Montenevera_GymTest.RapBattle#3.0.ogg",
+      "textHash": "1d3aeac3",
+      "fileHash": "8236085e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1854806017
+    },
+    {
+      "key": "script:Montenevera_GymTest.RapBattle#4.0",
+      "voice": "mc",
+      "file": "mc/script+Montenevera_GymTest.RapBattle#4.0.ogg",
+      "textHash": "fc383aed",
+      "fileHash": "9394ba5c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 187964851
+    },
+    {
+      "key": "script:Montenevera_GymTest.RapBattle#5.0",
+      "voice": "mc",
+      "file": "mc/script+Montenevera_GymTest.RapBattle#5.0.ogg",
+      "textHash": "a00fc9ba",
+      "fileHash": "7edd5255",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 627472584
+    },
+    {
+      "key": "script:Montenevera_GymTest.RapBattle#6.0",
+      "voice": "mc",
+      "file": "mc/script+Montenevera_GymTest.RapBattle#6.0.ogg",
+      "textHash": "1d3aeac3",
+      "fileHash": "8236085e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 840786514
+    },
+    {
+      "key": "script:Montenevera_GymTest.RapBattle#7.0",
+      "voice": "mc",
+      "file": "mc/script+Montenevera_GymTest.RapBattle#7.0.ogg",
+      "textHash": "4371d02f",
+      "fileHash": "f17075c1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2010750882
+    },
+    {
+      "key": "script:Montenevera_GymTest.RapBattle#8.0",
+      "voice": "mc",
+      "file": "mc/script+Montenevera_GymTest.RapBattle#8.0.ogg",
+      "textHash": "804aecc8",
+      "fileHash": "fb50e02f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1709546167
+    },
+    {
+      "key": "script:Montenevera_GymTest.RapBattle#9.0",
+      "voice": "mc",
+      "file": "mc/script+Montenevera_GymTest.RapBattle#9.0.ogg",
+      "textHash": "1d3aeac3",
+      "fileHash": "8236085e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1962598636
+    },
+    {
       "key": "script:common.PastureKeeper#1.0",
       "voice": "meadow_keeper",
       "file": "meadow_keeper/script+common.PastureKeeper#1.0.ogg",
@@ -82218,6 +84441,24 @@
       "seed": 792232270
     },
     {
+      "key": "map:CaboPoco_PlayersHouse_1F.mom.dialog.0",
+      "voice": "mom",
+      "file": "mom/map+CaboPoco_PlayersHouse_1F.mom.dialog.0.ogg",
+      "textHash": "b441a657",
+      "fileHash": "5aa1dff4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 668663899
+    },
+    {
+      "key": "map:CaboPoco_PlayersHouse_1F.mom.dialog.1",
+      "voice": "mom",
+      "file": "mom/map+CaboPoco_PlayersHouse_1F.mom.dialog.1.ogg",
+      "textHash": "dbeebcef",
+      "fileHash": "8a13f025",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 614984447
+    },
+    {
       "key": "map:PlayerHouse.mom.dialog.0",
       "voice": "mom",
       "file": "mom/map+PlayerHouse.mom.dialog.0.ogg",
@@ -82308,6 +84549,24 @@
       "seed": 150305584
     },
     {
+      "key": "script:AreaZero_ZeroLab.WayHome#13.0",
+      "voice": "mom",
+      "file": "mom/script+AreaZero_ZeroLab.WayHome#13.0.ogg",
+      "textHash": "b01646e2",
+      "fileHash": "8f50d290",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 223674408
+    },
+    {
+      "key": "script:AreaZero_ZeroLab.WayHome#14.0",
+      "voice": "mom",
+      "file": "mom/script+AreaZero_ZeroLab.WayHome#14.0.ogg",
+      "textHash": "6a5adbd6",
+      "fileHash": "a826749f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 699802102
+    },
+    {
       "key": "script:BattleHall.Mom#0.0",
       "voice": "mom",
       "file": "mom/script+BattleHall.Mom#0.0.ogg",
@@ -82324,6 +84583,33 @@
       "fileHash": "5c7d4ac6",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 704500175
+    },
+    {
+      "key": "script:CaboPoco_PlayersHouse_1F.Mom#1.0",
+      "voice": "mom",
+      "file": "mom/script+CaboPoco_PlayersHouse_1F.Mom#1.0.ogg",
+      "textHash": "1c260a6a",
+      "fileHash": "f07e01f9",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 738648559
+    },
+    {
+      "key": "script:CaboPoco_PlayersHouse_1F.OnEnter#1.0",
+      "voice": "mom",
+      "file": "mom/script+CaboPoco_PlayersHouse_1F.OnEnter#1.0.ogg",
+      "textHash": "63ae25ca",
+      "fileHash": "46860ec8",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1522315540
+    },
+    {
+      "key": "script:CaboPoco_PlayersHouse_1F.OnEnter#7.0",
+      "voice": "mom",
+      "file": "mom/script+CaboPoco_PlayersHouse_1F.OnEnter#7.0.ogg",
+      "textHash": "2d955a77",
+      "fileHash": "63445bbb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1128336007
     },
     {
       "key": "script:ContestHallLobby.OnEnter#13.0",
@@ -83460,6 +85746,285 @@
       "seed": 1709862681
     },
     {
+      "key": "script:common.NextHint#1.0~objective=paldeaAcademy",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaAcademy.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "e183582a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 765606544
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaAreaZero",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaAreaZero.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "ed634db8",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1545980862
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaArven",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaArven.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "cfdd3746",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1890008489
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaArvenBattle",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaArvenBattle.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "d328d73d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1758254224
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaAtticus",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaAtticus.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "3db09315",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1575857329
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaBeach",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaBeach.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "0c5fc6e3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 702431538
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaBombirdier",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaBombirdier.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "b50ad5e7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1180451954
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaBrassius",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaBrassius.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "a5ee645f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1600195667
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaDownstairs",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaDownstairs.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "29932e3b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1090058752
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaEri",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaEri.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "02bdf97e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 52266928
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaFalseDragon",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaFalseDragon.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "c32e153a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 122215223
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaFree",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaFree.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "af5e4045",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 127133303
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaGiacomo",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaGiacomo.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "bd30a02d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1510782547
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaGrotto",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaGrotto.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "7eff822a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 158419669
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaGrusha",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaGrusha.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "4a8bc538",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1774194244
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaIono",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaIono.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "2a59c458",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1187976266
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaKaty",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaKaty.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "b85fdce0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 52007209
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaKlawf",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaKlawf.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "7c629613",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 185959909
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaKofu",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaKofu.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "5eed6320",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1502880933
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaLarry",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaLarry.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "f7b8d10d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 136602328
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaLeague",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaLeague.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "b8ad1774",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 906674876
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaLighthouse",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaLighthouse.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "12b82132",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1966970539
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaMela",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaMela.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "cb674616",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1736041252
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaMesagoza",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaMesagoza.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "aaf88884",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1726619847
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaOrtega",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaOrtega.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "ec340bb5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 160875864
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaOrthworm",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaOrthworm.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "49e75804",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 377167332
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaQuaking",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaQuaking.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "c81c1e23",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 4784928
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaRyme",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaRyme.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "5ab23843",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 989187761
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaStarfall",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaStarfall.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "c63ce476",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 571112339
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaTerrace",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaTerrace.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "a55398c1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2073984852
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=paldeaTulip",
+      "voice": "mom",
+      "file": "mom/script+common.NextHint#1.0~objective=paldeaTulip.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "c2ffe95e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2093926973
+    },
+    {
       "key": "map:CanalaveCitySailorEldritchHouse.pokefan_f.dialog.0",
       "voice": "mother",
       "file": "mother/map+CanalaveCitySailorEldritchHouse.pokefan_f.dialog.0.ogg",
@@ -84072,6 +86637,240 @@
       "seed": 811261828
     },
     {
+      "key": "script:AreaZero.StationFour#4.0",
+      "voice": "nemona",
+      "file": "nemona/script+AreaZero.StationFour#4.0.ogg",
+      "textHash": "4919895e",
+      "fileHash": "405e8c75",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 650037175
+    },
+    {
+      "key": "script:AreaZero.StationOne#3.0",
+      "voice": "nemona",
+      "file": "nemona/script+AreaZero.StationOne#3.0.ogg",
+      "textHash": "bc5f4951",
+      "fileHash": "8f1fb53e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1687164586
+    },
+    {
+      "key": "script:AreaZero.StationThree#2.0",
+      "voice": "nemona",
+      "file": "nemona/script+AreaZero.StationThree#2.0.ogg",
+      "textHash": "2cf94498",
+      "fileHash": "b3dd4cf8",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 369921598
+    },
+    {
+      "key": "script:AreaZero_ZeroLab.Nemona#1.0",
+      "voice": "nemona",
+      "file": "nemona/script+AreaZero_ZeroLab.Nemona#1.0.ogg",
+      "textHash": "fd139966",
+      "fileHash": "e9dec0fa",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1182499842
+    },
+    {
+      "key": "script:AreaZero_ZeroLab.WayHome#4.0",
+      "voice": "nemona",
+      "file": "nemona/script+AreaZero_ZeroLab.WayHome#4.0.ogg",
+      "textHash": "5e38faca",
+      "fileHash": "fd63388c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 63181060
+    },
+    {
+      "key": "script:PaldeaLeague_Court.Nemona#1.0",
+      "voice": "nemona",
+      "file": "nemona/script+PaldeaLeague_Court.Nemona#1.0.ogg",
+      "textHash": "3cfa2941",
+      "fileHash": "1ab607bf",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 363352138
+    },
+    {
+      "key": "script:PaldeaLeague_Court.Nemona#2.0",
+      "voice": "nemona",
+      "file": "nemona/script+PaldeaLeague_Court.Nemona#2.0.ogg",
+      "textHash": "0cebc54a",
+      "fileHash": "66c6b2d0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1494033088
+    },
+    {
+      "key": "script:PaldeaLeague_Court.Nemona#3.0",
+      "voice": "nemona",
+      "file": "nemona/script+PaldeaLeague_Court.Nemona#3.0.ogg",
+      "textHash": "da405783",
+      "fileHash": "ed1d836e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 246105067
+    },
+    {
+      "key": "script:PaldeaLeague_Court.Nemona#5.0",
+      "voice": "nemona",
+      "file": "nemona/script+PaldeaLeague_Court.Nemona#5.0.ogg",
+      "textHash": "dbaa7ed3",
+      "fileHash": "d2f52764",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1667408950
+    },
+    {
+      "key": "script:PaldeaLeague_Court.Nemona#6.0",
+      "voice": "nemona",
+      "file": "nemona/script+PaldeaLeague_Court.Nemona#6.0.ogg",
+      "textHash": "9bf7c4ed",
+      "fileHash": "257fec56",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1486438111
+    },
+    {
+      "key": "script:PaldeaLeague_Court.Nemona#9.0",
+      "voice": "nemona",
+      "file": "nemona/script+PaldeaLeague_Court.Nemona#9.0.ogg",
+      "textHash": "8876acb2",
+      "fileHash": "4b3e4404",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 310282399
+    },
+    {
+      "key": "script:cabo_poco.TheThree#10.0",
+      "voice": "nemona",
+      "file": "nemona/script+cabo_poco.TheThree#10.0.ogg",
+      "textHash": "7e5bdb6c",
+      "fileHash": "398f62b6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1289185009
+    },
+    {
+      "key": "script:cabo_poco.TheThree#11.0",
+      "voice": "nemona",
+      "file": "nemona/script+cabo_poco.TheThree#11.0.ogg",
+      "textHash": "0ee94c50",
+      "fileHash": "b3c4f8ad",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1623964846
+    },
+    {
+      "key": "script:cabo_poco.TheThree#14.0",
+      "voice": "nemona",
+      "file": "nemona/script+cabo_poco.TheThree#14.0.ogg",
+      "textHash": "ff164c67",
+      "fileHash": "4a62d8ce",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 609945343
+    },
+    {
+      "key": "script:cabo_poco.TheThree#15.0",
+      "voice": "nemona",
+      "file": "nemona/script+cabo_poco.TheThree#15.0.ogg",
+      "textHash": "3d464856",
+      "fileHash": "540cea51",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1813464949
+    },
+    {
+      "key": "script:cabo_poco.TheThree#7.0",
+      "voice": "nemona",
+      "file": "nemona/script+cabo_poco.TheThree#7.0.ogg",
+      "textHash": "c48a8b3e",
+      "fileHash": "cc14e9da",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 94864495
+    },
+    {
+      "key": "script:cabo_poco.TheThree#8.0",
+      "voice": "nemona",
+      "file": "nemona/script+cabo_poco.TheThree#8.0.ogg",
+      "textHash": "7f2aa7f2",
+      "fileHash": "2bad69b3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1351413277
+    },
+    {
+      "key": "script:mesagoza.NemonaAtTheGate#1.0",
+      "voice": "nemona",
+      "file": "nemona/script+mesagoza.NemonaAtTheGate#1.0.ogg",
+      "textHash": "513169d6",
+      "fileHash": "c0e1dc86",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1555176864
+    },
+    {
+      "key": "script:mesagoza.NemonaAtTheGate#2.0",
+      "voice": "nemona",
+      "file": "nemona/script+mesagoza.NemonaAtTheGate#2.0.ogg",
+      "textHash": "b92a8e46",
+      "fileHash": "6b5442f1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1264034485
+    },
+    {
+      "key": "script:mesagoza.NemonaAtTheGate#3.0",
+      "voice": "nemona",
+      "file": "nemona/script+mesagoza.NemonaAtTheGate#3.0.ogg",
+      "textHash": "7e5aace8",
+      "fileHash": "1a8b3407",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 60514879
+    },
+    {
+      "key": "script:north_province_area_one.ZeroGate#3.0",
+      "voice": "nemona",
+      "file": "nemona/script+north_province_area_one.ZeroGate#3.0.ogg",
+      "textHash": "25103b5b",
+      "fileHash": "26684e3c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1517758312
+    },
+    {
+      "key": "script:poco_path.NemonasLesson#1.0",
+      "voice": "nemona",
+      "file": "nemona/script+poco_path.NemonasLesson#1.0.ogg",
+      "textHash": "687ed947",
+      "fileHash": "638c1b02",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 850070832
+    },
+    {
+      "key": "script:poco_path.NemonasLesson#2.0",
+      "voice": "nemona",
+      "file": "nemona/script+poco_path.NemonasLesson#2.0.ogg",
+      "textHash": "cd2cfa90",
+      "fileHash": "adf5f79d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 367154866
+    },
+    {
+      "key": "script:poco_path.NemonasLesson#3.0",
+      "voice": "nemona",
+      "file": "nemona/script+poco_path.NemonasLesson#3.0.ogg",
+      "textHash": "abdfc476",
+      "fileHash": "4d6a8f46",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1978613263
+    },
+    {
+      "key": "script:poco_path.NemonasLesson#4.0",
+      "voice": "nemona",
+      "file": "nemona/script+poco_path.NemonasLesson#4.0.ogg",
+      "textHash": "4d04f674",
+      "fileHash": "5099fa73",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 44807620
+    },
+    {
+      "key": "script:poco_path.NemonasLesson#5.0",
+      "voice": "nemona",
+      "file": "nemona/script+poco_path.NemonasLesson#5.0.ogg",
+      "textHash": "f45b0e27",
+      "fileHash": "09d376f6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1996208508
+    },
+    {
       "key": "script:cinnabar_island_pokemon_lab_lounge.TradeNorma#1.0",
       "voice": "norma",
       "file": "norma/script+cinnabar_island_pokemon_lab_lounge.TradeNorma#1.0.ogg",
@@ -84295,6 +87094,132 @@
       "fileHash": "8ad4959c",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1967227982
+    },
+    {
+      "key": "script:Medali_GymTest.Leader#1.0",
+      "voice": "paldea_larry",
+      "file": "paldea_larry/script+Medali_GymTest.Leader#1.0.ogg",
+      "textHash": "218d0b6e",
+      "fileHash": "1007d390",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1294695126
+    },
+    {
+      "key": "script:Medali_GymTest.Leader#10.0",
+      "voice": "paldea_larry",
+      "file": "paldea_larry/script+Medali_GymTest.Leader#10.0.ogg",
+      "textHash": "05e2fa82",
+      "fileHash": "fb7f5076",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1710832642
+    },
+    {
+      "key": "script:Medali_GymTest.Leader#11.0",
+      "voice": "paldea_larry",
+      "file": "paldea_larry/script+Medali_GymTest.Leader#11.0.ogg",
+      "textHash": "eeb782fd",
+      "fileHash": "85d14f07",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 7959508
+    },
+    {
+      "key": "script:Medali_GymTest.Leader#2.0",
+      "voice": "paldea_larry",
+      "file": "paldea_larry/script+Medali_GymTest.Leader#2.0.ogg",
+      "textHash": "5889532d",
+      "fileHash": "8b58f515",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 183788871
+    },
+    {
+      "key": "script:Medali_GymTest.Leader#3.0",
+      "voice": "paldea_larry",
+      "file": "paldea_larry/script+Medali_GymTest.Leader#3.0.ogg",
+      "textHash": "97be2d43",
+      "fileHash": "3242902f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2042206543
+    },
+    {
+      "key": "script:Medali_GymTest.Leader#5.0",
+      "voice": "paldea_larry",
+      "file": "paldea_larry/script+Medali_GymTest.Leader#5.0.ogg",
+      "textHash": "461c70a6",
+      "fileHash": "0da8d134",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 712613053
+    },
+    {
+      "key": "script:Medali_GymTest.Leader#6.0",
+      "voice": "paldea_larry",
+      "file": "paldea_larry/script+Medali_GymTest.Leader#6.0.ogg",
+      "textHash": "fd38733c",
+      "fileHash": "3639ef34",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 835345051
+    },
+    {
+      "key": "script:Medali_GymTest.Leader#7.0",
+      "voice": "paldea_larry",
+      "file": "paldea_larry/script+Medali_GymTest.Leader#7.0.ogg",
+      "textHash": "8d4df631",
+      "fileHash": "90c6ab17",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1497782512
+    },
+    {
+      "key": "script:Medali_GymTest.Leader#8.0",
+      "voice": "paldea_larry",
+      "file": "paldea_larry/script+Medali_GymTest.Leader#8.0.ogg",
+      "textHash": "f03d6658",
+      "fileHash": "1857ed9f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1751661505
+    },
+    {
+      "key": "script:Medali_GymTest.Leader#9.0",
+      "voice": "paldea_larry",
+      "file": "paldea_larry/script+Medali_GymTest.Leader#9.0.ogg",
+      "textHash": "08e045c0",
+      "fileHash": "feb204e2",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1235737041
+    },
+    {
+      "key": "script:PaldeaLeague_Court.Larry#1.0",
+      "voice": "paldea_larry",
+      "file": "paldea_larry/script+PaldeaLeague_Court.Larry#1.0.ogg",
+      "textHash": "ca41dd17",
+      "fileHash": "f2a5babd",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 486400348
+    },
+    {
+      "key": "script:PaldeaLeague_Court.Larry#2.0",
+      "voice": "paldea_larry",
+      "file": "paldea_larry/script+PaldeaLeague_Court.Larry#2.0.ogg",
+      "textHash": "98900b64",
+      "fileHash": "69ddd69c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 609292446
+    },
+    {
+      "key": "script:PaldeaLeague_Court.Larry#3.0",
+      "voice": "paldea_larry",
+      "file": "paldea_larry/script+PaldeaLeague_Court.Larry#3.0.ogg",
+      "textHash": "33d48628",
+      "fileHash": "87e51d65",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1852673915
+    },
+    {
+      "key": "script:PaldeaLeague_Court.Larry#4.0",
+      "voice": "paldea_larry",
+      "file": "paldea_larry/script+PaldeaLeague_Court.Larry#4.0.ogg",
+      "textHash": "dd8dadf6",
+      "fileHash": "801db385",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2108633464
     },
     {
       "key": "script:BattleTowerBattleRoom.OnEnter#10.0",
@@ -86284,6 +89209,78 @@
       "fileHash": "ddfa1175",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 402860218
+    },
+    {
+      "key": "script:Mesagoza_AceCourt.Match#1.0",
+      "voice": "referee",
+      "file": "referee/script+Mesagoza_AceCourt.Match#1.0.ogg",
+      "textHash": "1fb4ad57",
+      "fileHash": "4a01b2e3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 699427600
+    },
+    {
+      "key": "script:Mesagoza_AceCourt.Match#10.0",
+      "voice": "referee",
+      "file": "referee/script+Mesagoza_AceCourt.Match#10.0.ogg",
+      "textHash": "c8cbed53",
+      "fileHash": "3090fad7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2067515674
+    },
+    {
+      "key": "script:Mesagoza_AceCourt.Match#11.0",
+      "voice": "referee",
+      "file": "referee/script+Mesagoza_AceCourt.Match#11.0.ogg",
+      "textHash": "dfdc7cfd",
+      "fileHash": "5117af79",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2121995773
+    },
+    {
+      "key": "script:Mesagoza_AceCourt.Match#4.0",
+      "voice": "referee",
+      "file": "referee/script+Mesagoza_AceCourt.Match#4.0.ogg",
+      "textHash": "2f1edf0d",
+      "fileHash": "39591234",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 809419751
+    },
+    {
+      "key": "script:Mesagoza_AceCourt.Match#7.0",
+      "voice": "referee",
+      "file": "referee/script+Mesagoza_AceCourt.Match#7.0.ogg",
+      "textHash": "4d743ff5",
+      "fileHash": "141e679f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1920377590
+    },
+    {
+      "key": "script:Mesagoza_AceCourt.Match#9.0",
+      "voice": "referee",
+      "file": "referee/script+Mesagoza_AceCourt.Match#9.0.ogg",
+      "textHash": "8ab0a926",
+      "fileHash": "54033344",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2072986846
+    },
+    {
+      "key": "script:Mesagoza_AceCourt.Referee#1.0",
+      "voice": "referee",
+      "file": "referee/script+Mesagoza_AceCourt.Referee#1.0.ogg",
+      "textHash": "a39949d7",
+      "fileHash": "93126cb3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 535090603
+    },
+    {
+      "key": "script:Mesagoza_AceCourt.Referee#2.0",
+      "voice": "referee",
+      "file": "referee/script+Mesagoza_AceCourt.Referee#2.0.ogg",
+      "textHash": "19f33d43",
+      "fileHash": "30d3ea85",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 503075770
     },
     {
       "key": "script:PoniGauntlet_BattleTreeHall.OnEnter#13.0",
@@ -91065,6 +94062,96 @@
       "seed": 1667366721
     },
     {
+      "key": "script:Montenevera_GymTest.Leader#1.0",
+      "voice": "ryme",
+      "file": "ryme/script+Montenevera_GymTest.Leader#1.0.ogg",
+      "textHash": "8f719844",
+      "fileHash": "8e731eda",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1472645438
+    },
+    {
+      "key": "script:Montenevera_GymTest.Leader#10.0",
+      "voice": "ryme",
+      "file": "ryme/script+Montenevera_GymTest.Leader#10.0.ogg",
+      "textHash": "dd44819a",
+      "fileHash": "4c668bf4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2107256293
+    },
+    {
+      "key": "script:Montenevera_GymTest.Leader#11.0",
+      "voice": "ryme",
+      "file": "ryme/script+Montenevera_GymTest.Leader#11.0.ogg",
+      "textHash": "089375ff",
+      "fileHash": "75480825",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1281092930
+    },
+    {
+      "key": "script:Montenevera_GymTest.Leader#2.0",
+      "voice": "ryme",
+      "file": "ryme/script+Montenevera_GymTest.Leader#2.0.ogg",
+      "textHash": "da182c63",
+      "fileHash": "291e16d0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 149253775
+    },
+    {
+      "key": "script:Montenevera_GymTest.Leader#3.0",
+      "voice": "ryme",
+      "file": "ryme/script+Montenevera_GymTest.Leader#3.0.ogg",
+      "textHash": "70df8ec8",
+      "fileHash": "6654f9e7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 685279026
+    },
+    {
+      "key": "script:Montenevera_GymTest.Leader#5.0",
+      "voice": "ryme",
+      "file": "ryme/script+Montenevera_GymTest.Leader#5.0.ogg",
+      "textHash": "df35279a",
+      "fileHash": "b7d857ff",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 396487018
+    },
+    {
+      "key": "script:Montenevera_GymTest.Leader#6.0",
+      "voice": "ryme",
+      "file": "ryme/script+Montenevera_GymTest.Leader#6.0.ogg",
+      "textHash": "d9181104",
+      "fileHash": "450b218a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1385048897
+    },
+    {
+      "key": "script:Montenevera_GymTest.Leader#7.0",
+      "voice": "ryme",
+      "file": "ryme/script+Montenevera_GymTest.Leader#7.0.ogg",
+      "textHash": "61fc0829",
+      "fileHash": "f056ae4e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 852346814
+    },
+    {
+      "key": "script:Montenevera_GymTest.Leader#8.0",
+      "voice": "ryme",
+      "file": "ryme/script+Montenevera_GymTest.Leader#8.0.ogg",
+      "textHash": "019a9c15",
+      "fileHash": "d4e10386",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 451954824
+    },
+    {
+      "key": "script:Montenevera_GymTest.Leader#9.0",
+      "voice": "ryme",
+      "file": "ryme/script+Montenevera_GymTest.Leader#9.0.ogg",
+      "textHash": "c268d9a1",
+      "fileHash": "87424f34",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1147947523
+    },
+    {
       "key": "script:PoniGauntlet_BattleTreeHall.CastLine#45.0",
       "voice": "sabrina",
       "file": "sabrina/script+PoniGauntlet_BattleTreeHall.CastLine#45.0.ogg",
@@ -92982,6 +96069,96 @@
       "seed": 647316555
     },
     {
+      "key": "script:Alfornada_GymTest.Leader#1.0",
+      "voice": "tulip",
+      "file": "tulip/script+Alfornada_GymTest.Leader#1.0.ogg",
+      "textHash": "82a0222e",
+      "fileHash": "39a2cad3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 522250821
+    },
+    {
+      "key": "script:Alfornada_GymTest.Leader#10.0",
+      "voice": "tulip",
+      "file": "tulip/script+Alfornada_GymTest.Leader#10.0.ogg",
+      "textHash": "907af353",
+      "fileHash": "bb2011fd",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1077941443
+    },
+    {
+      "key": "script:Alfornada_GymTest.Leader#11.0",
+      "voice": "tulip",
+      "file": "tulip/script+Alfornada_GymTest.Leader#11.0.ogg",
+      "textHash": "6966d4c0",
+      "fileHash": "2b66ac8a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 398726363
+    },
+    {
+      "key": "script:Alfornada_GymTest.Leader#2.0",
+      "voice": "tulip",
+      "file": "tulip/script+Alfornada_GymTest.Leader#2.0.ogg",
+      "textHash": "f6ab90ee",
+      "fileHash": "8f73e8eb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 988389168
+    },
+    {
+      "key": "script:Alfornada_GymTest.Leader#3.0",
+      "voice": "tulip",
+      "file": "tulip/script+Alfornada_GymTest.Leader#3.0.ogg",
+      "textHash": "4e550ba5",
+      "fileHash": "51bb7d1c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1276061995
+    },
+    {
+      "key": "script:Alfornada_GymTest.Leader#5.0",
+      "voice": "tulip",
+      "file": "tulip/script+Alfornada_GymTest.Leader#5.0.ogg",
+      "textHash": "396c0137",
+      "fileHash": "828afd29",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 672540990
+    },
+    {
+      "key": "script:Alfornada_GymTest.Leader#6.0",
+      "voice": "tulip",
+      "file": "tulip/script+Alfornada_GymTest.Leader#6.0.ogg",
+      "textHash": "79fcab32",
+      "fileHash": "a9c35729",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 37376053
+    },
+    {
+      "key": "script:Alfornada_GymTest.Leader#7.0",
+      "voice": "tulip",
+      "file": "tulip/script+Alfornada_GymTest.Leader#7.0.ogg",
+      "textHash": "897511d8",
+      "fileHash": "58f1140e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 183125956
+    },
+    {
+      "key": "script:Alfornada_GymTest.Leader#8.0",
+      "voice": "tulip",
+      "file": "tulip/script+Alfornada_GymTest.Leader#8.0.ogg",
+      "textHash": "515c4975",
+      "fileHash": "038816e4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 180736039
+    },
+    {
+      "key": "script:Alfornada_GymTest.Leader#9.0",
+      "voice": "tulip",
+      "file": "tulip/script+Alfornada_GymTest.Leader#9.0.ogg",
+      "textHash": "c7dbeb40",
+      "fileHash": "11277a5d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 166194621
+    },
+    {
       "key": "script:CanalaveLibrary3F.Meeting#39.0",
       "voice": "tv",
       "file": "tv/script+CanalaveLibrary3F.Meeting#39.0.ogg",
@@ -94575,6 +97752,87 @@
       "seed": 206813292
     },
     {
+      "key": "script:Medali_TreasureEatery.Order#1.0",
+      "voice": "waiter",
+      "file": "waiter/script+Medali_TreasureEatery.Order#1.0.ogg",
+      "textHash": "e9a01282",
+      "fileHash": "bf7d6147",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 122933592
+    },
+    {
+      "key": "script:Medali_TreasureEatery.Order#10.0",
+      "voice": "waiter",
+      "file": "waiter/script+Medali_TreasureEatery.Order#10.0.ogg",
+      "textHash": "60f841bb",
+      "fileHash": "53798d6a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 201842232
+    },
+    {
+      "key": "script:Medali_TreasureEatery.Order#11.0",
+      "voice": "waiter",
+      "file": "waiter/script+Medali_TreasureEatery.Order#11.0.ogg",
+      "textHash": "65cec6d4",
+      "fileHash": "8dd2b556",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2009031622
+    },
+    {
+      "key": "script:Medali_TreasureEatery.Order#2.0",
+      "voice": "waiter",
+      "file": "waiter/script+Medali_TreasureEatery.Order#2.0.ogg",
+      "textHash": "398f68af",
+      "fileHash": "14f0e19a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 548459386
+    },
+    {
+      "key": "script:Medali_TreasureEatery.Order#3.0",
+      "voice": "waiter",
+      "file": "waiter/script+Medali_TreasureEatery.Order#3.0.ogg",
+      "textHash": "cfe32e4f",
+      "fileHash": "006d8b71",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 273735901
+    },
+    {
+      "key": "script:Medali_TreasureEatery.Order#4.0",
+      "voice": "waiter",
+      "file": "waiter/script+Medali_TreasureEatery.Order#4.0.ogg",
+      "textHash": "cb093f9a",
+      "fileHash": "2d4bda01",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1396821874
+    },
+    {
+      "key": "script:Medali_TreasureEatery.Order#6.0",
+      "voice": "waiter",
+      "file": "waiter/script+Medali_TreasureEatery.Order#6.0.ogg",
+      "textHash": "9aac0219",
+      "fileHash": "e786c239",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 599061286
+    },
+    {
+      "key": "script:Medali_TreasureEatery.Order#7.0",
+      "voice": "waiter",
+      "file": "waiter/script+Medali_TreasureEatery.Order#7.0.ogg",
+      "textHash": "5a7e1e24",
+      "fileHash": "8c108dbe",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1577792713
+    },
+    {
+      "key": "script:Medali_TreasureEatery.Order#8.0",
+      "voice": "waiter",
+      "file": "waiter/script+Medali_TreasureEatery.Order#8.0.ogg",
+      "textHash": "656d1999",
+      "fileHash": "8e9bd600",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1116503995
+    },
+    {
       "key": "script:SevenStarsRestaurant.OnEnter#1.0",
       "voice": "waiter",
       "file": "waiter/script+SevenStarsRestaurant.OnEnter#1.0.ogg",
@@ -94825,6 +98083,15 @@
       "fileHash": "9a463cfb",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1385469036
+    },
+    {
+      "key": "script:medali.Hint2#1.0",
+      "voice": "waitress",
+      "file": "waitress/script+medali.Hint2#1.0.ogg",
+      "textHash": "b4647883",
+      "fileHash": "5f3074b2",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 751968550
     },
     {
       "key": "map:PastoriaGym.fisherman_walter.after.0",
