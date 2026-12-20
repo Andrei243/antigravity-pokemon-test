@@ -509,6 +509,8 @@ public sealed class ScriptLibrary
                 {
                     if (i.Op is Op.WalkTo or Op.PlaceAt or Op.FaceTo or Op.LookAt)
                         Wrong(i, $"'{Verb(i)}' names a marker of an open map, and {script.File} is a grid place: its forms name tiles");
+                    if (i.Op == Op.Effect && i.Other != "")
+                        Wrong(i, $"'effect at {i.Other}' names a marker of an open map, and {script.File} is a grid place: an effect there is lit on a tile");
                     continue;
                 }
                 switch (i.Op)
@@ -531,6 +533,10 @@ public sealed class ScriptLibrary
                         break;
                     case Op.LookAt when !markers.Contains(i.Name):
                         Wrong(i, $"'camera look' names the marker '{i.Name}', which the open map of {script.File} hasn't");
+                        break;
+                    // An effect lit at a marker (plan 46 · CP24); one lit on a tile of an open place plays its flash and ripple alone
+                    case Op.Effect when i.Other != "" && !markers.Contains(i.Other):
+                        Wrong(i, $"'effect at' names the marker '{i.Other}', which the open map of {script.File} hasn't");
                         break;
                 }
             }

@@ -113,6 +113,27 @@ public sealed partial class HeadlessScriptHost
         Stand("player", marker);
     }
 
+    // An effect lit at a marker (plan 46 · CP24): as one on a tile, kept by the marker's name
+    public void EffectAt(SceneEffect kind, string marker, float seconds, bool hold)
+    {
+        Shown("show an effect");
+        Marker(marker);
+        string entry = $"effect {kind} at {marker}" + (hold ? " hold" : "");
+        if (!hold) Passing(entry);
+        else
+        {
+            Log.Add(entry);
+            HeldEffects.Add($"{kind} at {marker}");
+        }
+    }
+
+    public void StopEffectAt(string marker)
+    {
+        Shown("stop an effect");
+        Log.Add($"effect stop at {marker}");
+        HeldEffects.RemoveWhere(held => held.EndsWith($" at {marker}", StringComparison.Ordinal));
+    }
+
     public float LookAt(string marker, float seconds)
     {
         Shown("move the camera");

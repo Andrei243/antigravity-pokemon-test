@@ -186,7 +186,17 @@ public partial class GameEngine
         return new OpenScene(open.Map, V(feet), yaw, pose, OpenPlayerLook,
             V(eye), V(target), world.HeldHour ?? GameClock.Hour, OpenWeatherHere(open), (float)openUnderRock.Share, FrameClock.Now,
             body.Stance == OpenStance.Swimming, (float)openCamera.RideLens(OrbitCamera.LensFor(world.Camera.Lens)), figures, OpenWalkersOf(open, figures),
-            mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, SeasonOnOpen(open.Map), bike);
+            mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, SeasonOnOpen(open.Map), bike, OpenEffectsNow());
+    }
+
+    private readonly List<Graphics.SceneQuad> openEffects = new();
+
+    /// <summary>The scene's effects lit at markers now, in metres (plan 46 · CP24); null while none is, as most frames.</summary>
+    private IReadOnlyList<Graphics.SceneQuad>? OpenEffectsNow()
+    {
+        openEffects.Clear();
+        world.Life.OpenQuads(openEffects, Graphics.OpenWorld.OpenRenderer.EffectMetresPerTile);
+        return openEffects.Count == 0 ? null : openEffects;
     }
 
     // The distance the bike has been ridden on land, which turns its wheels and its crank

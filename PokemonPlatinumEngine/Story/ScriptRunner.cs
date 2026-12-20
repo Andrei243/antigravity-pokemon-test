@@ -1033,10 +1033,13 @@ public sealed partial class ScriptRunner
             case Op.Effect:
                 if (i.Name == "stop")
                 {
-                    host.StopEffect(i.X, i.Y);
+                    if (i.Other != "") host.StopEffectAt(i.Other);
+                    else host.StopEffect(i.X, i.Y);
                     break;
                 }
-                host.Effect(i.Effect, i.X, i.Y, i.Seconds, i.Direction, i.Name == "hold");
+                // At a marker of an open map (plan 46 · CP24), or on a tile
+                if (i.Other != "") host.EffectAt(i.Effect, i.Other, i.Seconds, i.Name == "hold");
+                else host.Effect(i.Effect, i.X, i.Y, i.Seconds, i.Direction, i.Name == "hold");
                 // An effect plays on under whatever comes next, unless the script waits for it to end
                 if (i.Name == "wait") waiting = i.Seconds;
                 break;

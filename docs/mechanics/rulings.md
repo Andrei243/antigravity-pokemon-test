@@ -14329,6 +14329,15 @@ user's answers of 2026-12-01.
   and hidden by flag, never named), and midnight. The light is held with `lighting`, which an open map honours since
   this sitting (`world.HeldHour`, as on the grid); it lasts until the next door. The mirrors' light and the crescent as
   effects at a marker are owed.
+- **Lavinia's choir** (the second sitting, 2026-12-20). Conducted on a screen of its own before her battle, once, as
+  Toma's căluș is danced: a song of 32 beats at 96 a minute, every eighth a rest, 28 entries of three voices drawn from a
+  seed (low on left, middle on up, high on right; never one voice four times running), each brought in within its beat's
+  window, widened by a Generous timing assist and sung for the player under Automatic, since nobody is set against the
+  player; 21 of 28 pass. A no or a loss leaves her waiting; a win sets `FLAG_CARPATHIA_CHOIR_LED` and her battle follows.
+- **The arch's light and the crescent** (the second sitting). Effects at a marker of the open map (`effect … at`): a beam
+  held in the arch's opening from the false sun's rise to "The mirrors go dark", sparkles over Miezilă's horns as it is
+  glimpsed and as it stands at midnight (two markers 2 m over the shape's), and the midnight's burst lit at the arch. A
+  shadow, which crosses tiles, is lit at no marker.
 
 ## Carpathia's ridge (2026-12-13, plan 46 · CP25b, its first sitting)
 

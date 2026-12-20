@@ -59,6 +59,12 @@ public partial class CarpathiaTests
         Assert.True(story.Has("FLAG_CARPATHIA_SECOND_SUN_DONE"));
         Assert.False(story.Has("FLAG_CARPATHIA_SABINA_AT_ARCH"));
         Assert.False(story.Has("FLAG_CARPATHIA_MIEZILA_GLIMPSED"));
+        // The mirrors' light held in the arch until they go dark, and the crescent's sparkles (CP24's second sitting)
+        Assert.Contains("effect Beam at voioasa_arch hold", arch.Log);
+        Assert.Contains("effect stop at voioasa_arch", arch.Log);
+        Assert.Contains(arch.Log, l => l.StartsWith("effect Sparkles at miezila_glimpse_crescent", StringComparison.Ordinal));
+        Assert.Empty(arch.HeldEffects);
+        Assert.Empty(arch.Problems);
         // ...and once
         var again = CoastHost(story, null);
         Play(again, "voioasa", "SecondSun");

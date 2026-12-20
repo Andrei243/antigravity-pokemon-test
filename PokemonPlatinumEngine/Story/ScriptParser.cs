@@ -631,10 +631,33 @@ public static class ScriptParser
                 if (r.PeekIs("stop"))
                 {
                     r.Next();
+                    // effect stop at <marker> (plan 46 · CP24): an open map's effect held at a marker
+                    if (r.PeekIs("at"))
+                    {
+                        r.Next();
+                        return new Instruction { Op = Op.Effect, Line = line, Name = "stop", Other = r.Identifier("a marker's name") };
+                    }
                     int sx = r.Int("a tile's x"), sy = r.Int("a tile's y");
                     return new Instruction { Op = Op.Effect, Line = line, Name = "stop", X = sx, Y = sy };
                 }
                 var kind = r.Enum<SceneEffect>("a scene effect");
+                // effect <kind> at <marker> [seconds] [wait|hold] (plan 46 · CP24): lit at a marker of an open map; never sent a way
+                if (r.PeekIs("at"))
+                {
+                    r.Next();
+                    string marker = r.Identifier("a marker's name");
+                    float atSeconds = SceneEffects.Length(kind);
+                    bool atTimed = r.PeekSeconds;
+                    if (atTimed)
+                    {
+                        atSeconds = r.Seconds();
+                        if (atSeconds <= 0f) throw r.Error("an effect lasts longer than nothing");
+                    }
+                    if (SceneEffects.Moves(kind)) throw r.Error("a shadow crosses the tiles of a grid map, and is lit at none of an open map's markers");
+                    string atMode = r.More ? r.OneOf("wait", "hold") : "";
+                    if (atMode == "hold" && atTimed) throw r.Error("a held effect lasts until 'effect stop', and is given no time");
+                    return new Instruction { Op = Op.Effect, Line = line, Effect = kind, Other = marker, Seconds = atSeconds, Name = atMode };
+                }
                 int x = r.Int("a tile's x"), y = r.Int("a tile's y");
                 float seconds = SceneEffects.Length(kind);
                 bool timed = r.PeekSeconds;

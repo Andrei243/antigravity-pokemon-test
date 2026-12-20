@@ -5,8 +5,9 @@
   // crosses it; the opera south of the square under its patina dome, which is Lavinia Cântărescu's Sound gym; the palace,
   // too big for its square, north of it behind its forecourt's lawns; the Pokémon Center at the west end; blocks of
   // four storeys either side of the boulevard; the park south of the blocks with its lake. The chapters' II-4 plays at
-  // the arch at six badges (voioasa.txt). The opera's choir task and the
-  // east road on to Pescărușa (R12, R13) are owed (plan 46, "CP24 as built"); the palace is the League (CP26: its door,
+  // the arch at six badges (voioasa.txt). The opera's choir task is
+  // Lavinia's (CP24's second sitting, Voioasa_Gym.txt); the east road on to Pescărușa (R12, R13) is owed (plan 46,
+  // "CP24 as built"); the palace is the League (CP26: its door,
   // its guard and its rooms, Voioasa_Palace*). Scripts: Data/scripts/voioasa.txt
   "markers": [
     { "name": "voioasa_west", "at": [52, 4, 640], "yaw": 90 },
@@ -15,6 +16,9 @@
     { "name": "second_sun_watch", "at": [128, 4, 640], "yaw": 270 },
     { "name": "sabina_under_arch", "at": [116, 4, 640], "yaw": 90 },
     { "name": "sabina_leaves", "at": [60, 4, 640], "yaw": 270 },
+    // Over Miezilă's horns, where its crescent's sparkles are lit (CP24's second sitting): as glimpsed, and at midnight
+    { "name": "miezila_glimpse_crescent", "at": [102, 6, 640], "yaw": 90 },
+    { "name": "miezila_crescent", "at": [110, 6, 640], "yaw": 90 },
     { "name": "voioasa_square", "at": [196, 4, 640], "yaw": 0 },
     { "name": "voioasa_center_door", "at": [66, 4, 622], "yaw": 180 },
     { "name": "voioasa_opera_door", "at": [196, 4, 664], "yaw": 0 },

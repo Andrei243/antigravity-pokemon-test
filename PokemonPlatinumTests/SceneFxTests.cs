@@ -225,6 +225,9 @@ public class SceneFxTests
     [InlineData("effect rift 3 4 0", "longer than nothing")]
     [InlineData("effect sparkles 3 4 soon", "'wait' or 'hold'")]
     [InlineData("effect stop 3", "a tile's y")]
+    [InlineData("effect shadow at arch", "is lit at none of an open map's markers")]
+    [InlineData("effect beam at arch 2 hold", "is given no time")]
+    [InlineData("effect stop at", "a marker's name")]
     public void AWrongEffectIsTold(string line, string message)
     {
         var wrong = Assert.Throws<ScriptException>(() => ScriptParser.Parse("test", "script Scene\n  " + line + "\n  end\n"));
@@ -369,5 +372,71 @@ public class SceneFxTests
         Assert.All(petals, q => Assert.True(!q.Flat && q.Cell is SceneFx.Petal or SceneFx.Petal + 1));
         Assert.Contains(petals, q => q.Tint.G > 200);
         Assert.Contains(petals, q => q.Tint.G < 200);
+    }
+}
+
+/// <summary>
+/// A scene's effects lit at a marker of an open map (plan 46 · CP24, its second sitting): the field keeps them with the
+/// tiles' own, the grid draws none of them, and the open renderer's pieces stand on the marker in metres.
+/// </summary>
+public class SceneFxAtAMarkerTests
+{
+    private static void Run(FieldLife life, float seconds)
+    {
+        for (float t = 0f; t < seconds; t += 1f / 60f) life.Advance(1f / 60f);
+    }
+
+    [Fact]
+    public void AnEffectAtAMarkerStandsOnItInMetresAndNotOnTheGrid()
+    {
+        var life = new FieldLife();
+        var foot = new Vector3(110f, 4f, 640f);
+        life.EffectAt(SceneEffect.Beam, "arch", foot, SceneEffects.Length(SceneEffect.Beam), hold: true);
+        Run(life, 0.5f);
+        var grid = new List<SceneQuad>();
+        life.SceneQuads(grid);
+        Assert.Empty(grid);
+        var open = new List<SceneQuad>();
+        life.OpenQuads(open, 3f);
+        Assert.NotEmpty(open);
+        Assert.All(open, q => Assert.InRange(MathF.Abs(q.At.X - foot.X), 0f, 3f));
+        Assert.All(open, q => Assert.InRange(q.At.Y, foot.Y - 0.01f, foot.Y + 0.1f));
+        Assert.All(open, q => Assert.Equal(3f, q.Width));
+        Assert.Contains(open, q => q.Lift >= 15f - 0.01f);
+        Assert.True(life.HasEffectAt(SceneEffect.Beam, "arch"));
+
+        // A tile's stop leaves it alone; its marker's lets it go
+        life.StopEffect(int.MinValue, int.MinValue);
+        Run(life, 1f);
+        Assert.True(life.HasEffectAt(SceneEffect.Beam, "arch"));
+        life.StopEffectAt("arch");
+        Run(life, 0.5f);
+        open.Clear();
+        life.OpenQuads(open, 3f);
+        Assert.Empty(open);
+        Assert.Equal(0, life.EffectCount);
+    }
+
+    [Fact]
+    public void ABurstAtAMarkerFlashesThePictureAndAPlaceChangeForgetsIt()
+    {
+        var life = new FieldLife();
+        life.EffectAt(SceneEffect.Burst, "arch", Vector3.Zero, SceneEffects.Length(SceneEffect.Burst), hold: false);
+        life.Advance(0.02f);
+        Assert.True(life.Flash > 0f);
+        life.EffectAt(SceneEffect.Sparkles, "crescent", Vector3.Zero, 1.5f, hold: true);
+        life.EndPassingEffects();
+        Assert.Equal(1, life.EffectCount);
+        life.ClearEffects();
+        Assert.Equal(0, life.EffectCount);
+    }
+
+    [Fact]
+    public void AScriptLightsAndStopsAnEffectAtAMarker()
+    {
+        var code = ScriptParser.Parse("test", "script Scene\n  effect beam at arch hold\n  effect sparkles at crescent 2 wait\n  effect stop at arch\n  end\n")[0].Code;
+        Assert.Equal(("arch", "hold", SceneEffect.Beam), (code[0].Other, code[0].Name, code[0].Effect));
+        Assert.Equal(("crescent", "wait", 2f), (code[1].Other, code[1].Name, code[1].Seconds));
+        Assert.Equal(("stop", "arch"), (code[2].Name, code[2].Other));
     }
 }

@@ -299,6 +299,20 @@ public partial class GameEngine
             else game.StartTransition(GameState.Overworld, () => game.ArriveInTheOpen(open, at));
         }
 
+        // A scene's effect lit at a marker (plan 46 · CP24): the field's life keeps it with the tiles' own, so the flash,
+        // the ripple, a skip and a place's change treat it alike; the open renderer draws it, heard in the middle
+        public void EffectAt(SceneEffect kind, string marker, float seconds, bool hold)
+        {
+            var at = game.MarkerHere(marker, nameof(Op.Effect));
+            // In a hurry an effect that passes is dropped; one that is held is lit, since the scene leaves it lit
+            if (Skipping && !hold) return;
+            var pos = OpenVec.Of(at.Pos);
+            game.world.Life.EffectAt(kind, marker, new System.Numerics.Vector3((float)pos.X, (float)pos.Y, (float)pos.Z), seconds, hold);
+            AudioManager.PlaySound(SceneEffects.SoundOf(kind), 0f);
+        }
+
+        public void StopEffectAt(string marker) => game.world.Life.StopEffectAt(marker);
+
         public float LookAt(string marker, float seconds)
         {
             var at = game.MarkerHere(marker, nameof(Op.LookAt));

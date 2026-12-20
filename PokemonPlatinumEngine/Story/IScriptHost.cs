@@ -1117,6 +1117,14 @@ public interface IScriptHost
     float LookAt(string marker, float seconds) => throw new ScriptException($"camera look {marker}: the player is in no open map here; a grid map's is 'camera pan'");
 
     /// <summary>
+    /// Lights a scene effect at a marker of an open map (<c>effect &lt;kind&gt; at &lt;marker&gt;</c>, plan 46 · CP24) as
+    /// <see cref="Effect"/> lights one on a tile; and lets every effect held at the marker go (<c>effect stop at</c>). A
+    /// host with no open map can't.
+    /// </summary>
+    void EffectAt(SceneEffect kind, string marker, float seconds, bool hold) => throw new ScriptException($"effect {kind.ToString().ToLowerInvariant()} at {marker}: the player is in no open map here; a grid map's effect is lit on a tile");
+    void StopEffectAt(string marker) => throw new ScriptException($"effect stop at {marker}: the player is in no open map here");
+
+    /// <summary>
     /// The Battle Arcade challenge under way (plan 06 · R18d); null while none is. <see cref="FrontierAct"/> takes one
     /// more word for it: <c>arcadeboard</c> opens the game board the challenge has brought up
     /// (<see cref="Models.Frontier.BattleArcadeChallenge.Board"/>) and plays it until its cursor is stopped (the script

@@ -18,7 +18,8 @@ internal sealed record OpenScene(
     bool Swimming = false, float Lens = (float)OrbitCamera.LensDegrees,
     IReadOnlyList<OpenFigure>? Figures = null, IReadOnlyList<Vector3>? Walkers = null,
     OpenMountDraw? Mount = null, Matrix4x4? RiderRoot = null, IReadOnlyList<DenBeam>? Beams = null,
-    string? Mood = null, float MoodShare = 0f, Core.Season? Season = null, OpenBikeDraw? Bike = null);
+    string? Mood = null, float MoodShare = 0f, Core.Season? Season = null, OpenBikeDraw? Bike = null,
+    IReadOnlyList<SceneQuad>? Effects = null);
 
 /// <summary>
 /// The mount as a frame draws it (plan 30 · FM13; style guide, "Open world", "The mount"): its ride form's model, its
@@ -267,6 +268,7 @@ internal sealed class OpenRenderer
         buildings.DrawLights(rig);
         figureDraw.DrawBubbles(camera, Paper(rig), scene.Time);
         DrawBeams(scene);
+        DrawSceneEffects(scene);
         DrawLife(scene, rig);
         DrawWeather(scene, rig);
         // The rules as layers over everything (plan 32 · OW10), only where a tool has turned some on
@@ -823,6 +825,62 @@ internal sealed class OpenRenderer
         // A black crystal's body first, over the picture; then every light, added to it
         DrawBeamRibbons(scene, beamSolids, BlendMode.Alpha);
         DrawBeamRibbons(scene, beamPieces, BlendMode.Additive);
+    }
+
+    /// <summary>
+    /// How many metres a tile of a scene effect is drawn at when it is lit at a marker of an open map (plan 46 · CP24;
+    /// style guide, "Open world", "Scene effects at a marker"): twice the building kit's tile, since an open map is
+    /// looked at from further off than the grid.
+    /// </summary>
+    public const float EffectMetresPerTile = 3f;
+
+    /// <summary>
+    /// A script's scene effects lit at markers (plan 46 · CP24): the grid's own cells of their atlas, a standing piece
+    /// turned to the eye about the upright and a flat one lying on the ground, drawn as the grid draws them, undimmed
+    /// and writing no depth.
+    /// </summary>
+    private void DrawSceneEffects(OpenScene scene)
+    {
+        if (scene.Effects is not { Count: > 0 } effects) return;
+        var atlas = SceneTextures.Effects;
+        const float cell = SceneFx.Cell;
+        Rlgl.DrawRenderBatchActive();
+        Rlgl.DisableDepthMask();
+        Rlgl.DisableBackfaceCulling();
+        foreach (var q in effects)
+        {
+            float u0 = q.Cell % SceneFx.Columns * cell / atlas.Width, u1 = (q.Cell % SceneFx.Columns + 1) * cell / atlas.Width;
+            float v0 = q.Cell / SceneFx.Columns * cell / atlas.Height, v1 = (q.Cell / SceneFx.Columns + 1) * cell / atlas.Height;
+            Vector3 a, b, c, d;
+            if (q.Flat)
+            {
+                float hw = q.Width / 2f, hd = q.Height / 2f, y = q.At.Y + 0.05f;
+                a = new(q.At.X - hw, y, q.At.Z + hd); b = new(q.At.X + hw, y, q.At.Z + hd);
+                c = new(q.At.X + hw, y, q.At.Z - hd); d = new(q.At.X - hw, y, q.At.Z - hd);
+            }
+            else
+            {
+                var toEye = new Vector2(scene.Eye.X - q.At.X, scene.Eye.Z - q.At.Z);
+                var side = toEye.LengthSquared() < 1e-6f ? Vector2.UnitX : Vector2.Normalize(new Vector2(-toEye.Y, toEye.X));
+                var half = new Vector3(side.X, 0, side.Y) * (q.Width / 2f);
+                var foot = q.At + Vector3.UnitY * q.Lift;
+                var top = foot + Vector3.UnitY * q.Height;
+                a = foot - half; b = foot + half; c = top + half; d = top - half;
+            }
+            Rlgl.CheckRenderBatchLimit(4);
+            Rlgl.SetTexture(atlas.Id);
+            Rlgl.Begin(DrawMode.Quads);
+            Rlgl.Color4ub(q.Tint.R, q.Tint.G, q.Tint.B, q.Tint.A);
+            Rlgl.TexCoord2f(u0, v1); Rlgl.Vertex3f(a.X, a.Y, a.Z);
+            Rlgl.TexCoord2f(u1, v1); Rlgl.Vertex3f(b.X, b.Y, b.Z);
+            Rlgl.TexCoord2f(u1, v0); Rlgl.Vertex3f(c.X, c.Y, c.Z);
+            Rlgl.TexCoord2f(u0, v0); Rlgl.Vertex3f(d.X, d.Y, d.Z);
+            Rlgl.End();
+        }
+        Rlgl.SetTexture(0);
+        Rlgl.DrawRenderBatchActive();
+        Rlgl.EnableBackfaceCulling();
+        Rlgl.EnableDepthMask();
     }
 
     private static void DrawBeamRibbons(OpenScene scene, List<WeatherPiece> pieces, BlendMode blend, float lit = 1f)
