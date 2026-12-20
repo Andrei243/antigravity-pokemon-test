@@ -1,0 +1,75 @@
+{
+  // Route 12 (plan 46 · CP24, its third sitting), the valley road north from Route 13's crossroads inn: up a winding
+  // valley of long grass between beech-wooded hills, where the herb gatherer works the bends and an old man keeps the
+  // bench at the turn, to the shelf of Fierbătoarea's mud volcanoes (terrain/zplain.json). Scripts:
+  // Data/scripts/carpathia_route_12.txt; trainers are Data/world/carpathia/trainers.json's
+  "markers": [
+    { "name": "route_12_south", "at": [534, 4, 600], "yaw": 0 },
+    { "name": "route_12_bend", "at": [560, 4, 530], "yaw": 45 },
+    { "name": "route_12_north", "at": [690, 4, 462], "yaw": 45 }
+  ],
+  "zones": [
+    {
+      "name": "route_12_lower_bend",
+      "polygon": [[514, 560], [540, 560], [540, 590], [514, 590]],
+      "minY": 2, "maxY": 9,
+      "slots": [
+        { "species": "Viperin", "minLevel": 15, "maxLevel": 18, "weight": 25 },
+        { "species": "Mistretel", "minLevel": 15, "maxLevel": 18, "weight": 25 },
+        { "species": "Nevastel", "minLevel": 15, "maxLevel": 18, "weight": 20 },
+        { "species": "Radascuta", "minLevel": 16, "maxLevel": 18, "weight": 15, "time": "Day" },
+        { "species": "Noptila", "minLevel": 16, "maxLevel": 18, "weight": 15, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "route_12_upper_bend",
+      "polygon": [[600, 492], [640, 482], [646, 500], [606, 512]],
+      "minY": 2, "maxY": 9,
+      "slots": [
+        { "species": "Viperin", "minLevel": 16, "maxLevel": 19, "weight": 25 },
+        { "species": "Sarel", "minLevel": 16, "maxLevel": 19, "weight": 20 },
+        { "species": "Mistretel", "minLevel": 16, "maxLevel": 19, "weight": 20 },
+        { "species": "Cartitel", "minLevel": 16, "maxLevel": 19, "weight": 20 },
+        { "species": "Licurici", "minLevel": 16, "maxLevel": 19, "weight": 15, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "solids": [
+    { "name": "the bench at the valley's turn", "min": [567.7, 3, 513.5], "max": [570.3, 4.8, 514.5] }
+  ],
+  "monuments": [
+    { "name": "the bench at the valley's turn", "kind": "bench", "min": [567.7, 3, 513.5], "max": [570.3, 4.8, 514.5] }
+  ],
+  "people": [
+    {
+      "name": "gatherer_route_12", "at": [548, 4, 574], "yaw": 270, "look": "old_woman", "displayName": "Herb Gatherer",
+      "script": "Gatherer", "moves": "wander", "radius": 4
+    },
+    {
+      "name": "old_man_route_12", "at": [569, 4, 516], "yaw": 180, "look": "old_man", "displayName": "Old Man",
+      "script": "OldMan"
+    },
+    {
+      "name": "hiker_route_12", "at": [560, 4, 550], "yaw": 225, "look": "hiker", "displayName": "Hiker",
+      "trainer": "carpathia_hiker_vlad", "sight": { "length": 9, "angle": 50 },
+      "lines": ["Up the valley, down the valley. My legs know every stone of it. Let's see if yours can keep up!", "My legs are fine. It's my Pokémon who need a rest."]
+    },
+    {
+      "name": "ranger_route_12", "at": [628, 4, 478], "yaw": 225, "look": "ranger_m", "displayName": "Pokémon Ranger",
+      "trainer": "carpathia_ranger_victor", "sight": { "length": 9, "angle": 50 },
+      "lines": ["I watch the valley for the wild ones that come down from the mud field. And for trainers who don't watch where they're going!", "Watched and beaten. The valley's yours, traveller."]
+    }
+  ],
+  "trees": [
+    { "at": [522, 600], "kind": "round", "size": 1.0, "trunk": true },
+    { "at": [575, 520], "kind": "round", "size": 1.2, "trunk": true },
+    { "at": [660, 494], "kind": "round", "size": 0.9 }
+  ],
+  "groves": [
+    { "name": "the beeches on the valley's west side", "polygon": [[490, 520], [520, 508], [520, 600], [490, 600]], "spacing": 7, "fill": 0.55, "pines": 0.2, "seed": 2421 },
+    { "name": "the beeches on the valley's east side", "polygon": [[576, 590], [576, 560], [604, 532], [624, 526], [596, 556], [590, 590]], "spacing": 7, "fill": 0.55, "pines": 0.2, "seed": 2423 },
+    { "name": "the beeches over the upper bend", "polygon": [[586, 478], [646, 448], [650, 440], [590, 470]], "spacing": 7, "fill": 0.4, "pines": 0.3, "seed": 2425 }
+  ]
+}

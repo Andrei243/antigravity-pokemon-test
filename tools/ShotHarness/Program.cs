@@ -260,6 +260,8 @@ if (mode == "carpathia") h.CarpathiaMode();
 // Plan 46 · CP18: Carpathia's home village, Vatra Nucului, for the user's judgement (not part of all)
 if (mode == "vatra") h.VatraMode();
 if (mode == "ochisoara") h.OchisoaraMode();
+// Plan 46 · CP24, its third sitting: the plain east of the capital, Routes 12 and 13 and Fierbătoarea (not part of all)
+if (mode == "plain") h.PlainMode();
 if (mode == "openseasons") h.OpenSeasonsMode();
 if (mode == "beats") h.LegendBeatsMode();
 if (mode == "seasons") h.SeasonsMode();

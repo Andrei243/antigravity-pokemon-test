@@ -1,0 +1,23 @@
+# Route 12, the valley road north from Route 13's crossroads inn up to the mud volcanoes of Fierbătoarea (plan 46 · CP24,
+# its third sitting). The lines are our own.
+
+
+# The herb gatherer in the valley's bend: a potion, once
+script Gatherer
+  speaker "Herb Gatherer"
+  if flag FLAG_CARPATHIA_ROUTE_12_POTION goto Given
+  say "Thyme, yarrow, a little wormwood. The valley grows the best of them, where the warm mud seeps under the grass."
+  say "I make potions from them for the inn. Have one. Don't tell the innkeeper I gave it away."
+  give "Super Potion" 1
+  setflag FLAG_CARPATHIA_ROUTE_12_POTION
+  end
+label Given
+  say "Up at the top the grass gives out and the ground starts to bubble. Watch where you step."
+  end
+
+
+# The old man on the bench where the valley turns
+script OldMan
+  speaker "Old Man"
+  say "My father used to say the mud volcanoes are the earth breathing in its sleep. When it snores, you'll hear it from the inn."
+  end

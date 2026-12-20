@@ -11,8 +11,9 @@
   // (CP19) And in the far east, some 1.6 km east of the village, the coast and the delta: Pescărușa, the port on the
   // shore with its old casino, about 1,380 m east and 880 m south of the middle; Route 14 north of it to the delta;
   // Plaureni, the delta's reed villages on their island between two arms of the great river; and Poiana Ielelor, the
-  // trampled reed meadow across the last arm. Until CP24 builds R11 to R13 across the plain, the coast is reached by
-  // the fisherman's boat down the great river from the village (decided here, for the user), so the province is baked
+  // trampled reed meadow across the last arm. The coast was first reached only by
+  // the fisherman's boat down the great river from the village (decided here, for the user); since CP24's third sitting
+  // Route 13 crosses the plain to it through a pass in the eastern hills' feet as well. The province is baked
   // as land of its own, walled on the west by the eastern hills' wooded feet and on the east by the sea.
   // (CP20) And east of Ochișoara the plateau's towns: Route 9 through the mountains to Chipeana, the village in its basin
   // about 210 m east and 40 m north of the middle, and Platoul Chipurilor, the terrace of the stone faces over it.
@@ -79,9 +80,15 @@
     { "key": "cetatea_corbului", "name": "Cetatea Corbului", "polygon": [[100, 116], [140, 116], [140, 230], [100, 230]], "music": "carpathia/ochisoara" },
     // (plan 46 · CP27) Piatra Steagului, the Dacian sanctuary in the forest on the west mountains' plateau, south-west of
     // Brumari down a forest path (the sketch's place 19); it shares Ochișoara's song for now
-    { "key": "piatra_steagului", "name": "Piatra Steagului", "polygon": [[-1040, -140], [-900, -140], [-900, -10], [-1040, -10]], "music": "carpathia/ochisoara" }
+    { "key": "piatra_steagului", "name": "Piatra Steagului", "polygon": [[-1040, -140], [-900, -140], [-900, -10], [-1040, -10]], "music": "carpathia/ochisoara" },
+    // (plan 46 · CP24, its third sitting) Route 13 out of the capital's east gate across the plain to the coast, Route 12
+    // from its crossroads north up a winding valley, and Fierbătoarea, the field of mud volcanoes at its head (the sketch's
+    // place 17); Route 12 and the mud volcanoes share Ochișoara's song, Route 13 the coast's, which it comes down to
+    { "key": "carpathia_route_13", "name": "Route 13", "polygon": [[398, 600], [1240, 600], [1240, 700], [398, 700]], "music": "carpathia/pescarusa" },
+    { "key": "carpathia_route_12", "name": "Route 12", "polygon": [[500, 600], [572, 600], [578, 556], [602, 524], [652, 498], [712, 476], [712, 450], [640, 450], [580, 480], [536, 516], [502, 560]], "music": "carpathia/ochisoara" },
+    { "key": "fierbatoarea", "name": "Fierbătoarea", "polygon": [[636, 330], [860, 330], [860, 450], [636, 450]], "music": "carpathia/ochisoara" }
   ],
   "maps": [
-    { "name": "Carpathia", "areas": ["vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor", "carpathia_route_4", "coltul_vantului", "carpathia_route_5", "iezerul_fulgerului", "carpathia_route_6", "ocna_adanca", "salina_ocnei", "carpathia_route_6_west", "brumari", "pestera_ghetarului", "carpathia_route_7", "sindrilesti", "codrul_batran", "carpathia_route_8", "zugrava", "carpathia_route_11", "voioasa", "cetatea_corbului", "piatra_steagului"] }
+    { "name": "Carpathia", "areas": ["vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor", "carpathia_route_4", "coltul_vantului", "carpathia_route_5", "iezerul_fulgerului", "carpathia_route_6", "ocna_adanca", "salina_ocnei", "carpathia_route_6_west", "brumari", "pestera_ghetarului", "carpathia_route_7", "sindrilesti", "codrul_batran", "carpathia_route_8", "zugrava", "carpathia_route_11", "voioasa", "cetatea_corbului", "piatra_steagului", "carpathia_route_13", "carpathia_route_12", "fierbatoarea"] }
   ]
 }
