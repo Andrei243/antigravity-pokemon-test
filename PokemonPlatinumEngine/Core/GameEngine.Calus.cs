@@ -37,7 +37,7 @@ public partial class GameEngine
             : InputManager.IsActionPressed(GameAction.Down) ? CalusStep.Click
             : null;
         screen.Advance(dt, pressed);
-        if (screen.Happened == CalusMark.Hit) AudioManager.PlaySound("step_wood");
+        if (screen.Happened == CalusMark.Hit) AudioManager.PlaySound("select");
         else if (screen.Happened == CalusMark.Missed) AudioManager.PlaySound("bump");
 
         if (!screen.IsActive)

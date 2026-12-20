@@ -55,6 +55,10 @@ public partial class CarpathiaTests
         Play(wall, "zugrava", "BlankWall");
         Assert.True(story.Has("FLAG_CARPATHIA_TEODOR_BEATEN"));
         Assert.False(story.Has("FLAG_CARPATHIA_TEODOR_AT_WALL"));
+        // The sisters' thanks, and the wall as Teodor left it: neither lifted nor held by the roots any more
+        Assert.Equal(1, wall.Crafting!.Pouch.Count("frescoFlake"));
+        Assert.False(story.Has("FLAG_CARPATHIA_WALL_LIFTED"));
+        Assert.False(story.Has("FLAG_CARPATHIA_WALL_ROOTS"));
         // ...and once
         var again = CoastHost(story, null);
         Play(again, "zugrava", "BlankWall");

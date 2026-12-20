@@ -46,6 +46,13 @@ label Lifting
   say "Toma in Șindrilești knows the forest's tale better than any of us. If you've the wood badge, he'll tell it to you at the carved gate."
   say "And take this, with the sisters' thanks: a flake of the old blue that fell when he set his knife to the wall. Paint it into something. It would rather be used than swept up."
   craft give "Fresco Flake" 1
+  craft has
+  if result == 0 goto NoKit
   text "{player} put the Fresco Flake into the kit."
+  endscene
+  end
+label NoKit
+  # (no kit yet: the flake waits in its pouch for the day one is had)
+  text "{player} wrapped the Fresco Flake up to keep for a crafting kit."
   endscene
   end
