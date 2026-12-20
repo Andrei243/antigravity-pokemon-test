@@ -159,20 +159,24 @@ internal sealed class OpenFigureDraw
 
     /// <summary>
     /// A box sure to hold a live figure however it is posed, with its outline's shell: a person within a metre and a half
-    /// of its feet across and three metres up, a Pokémon within three times its drawn height and a metre more across (a
-    /// long body lies along the ground) and twice it and a metre more up.
+    /// of its feet across and three metres up; a Pokémon within three times its drawn height and a metre more across and
+    /// twice it and a metre more up, or, where its model reaches further (a long body along the ground), half again the
+    /// model's own reach and height as drawn and a metre more.
     /// </summary>
-    internal static (Vector3 Min, Vector3 Max) LiveBounds(OpenFigure f)
+    internal static (Vector3 Min, Vector3 Max) LiveBounds(OpenFigure f, float modelHeight = 0f, float modelReach = 0f)
     {
         if (f.Kind == OpenFigureKind.Person) return (f.Feet - new Vector3(1.5f, 0.5f, 1.5f), f.Feet + new Vector3(1.5f, 3f, 1.5f));
-        float h = MathF.Max(1f, OpenFigures.PokemonHeight(f.Height));
-        float across = h * 3f + 1f, up = h * 2f + 1f;
+        float drawn = OpenFigures.PokemonHeight(f.Height);
+        float h = MathF.Max(1f, drawn);
+        float scale = drawn / MathF.Max(0.05f, modelHeight);
+        float across = MathF.Max(h * 3f + 1f, modelReach * scale * 1.5f + 1f);
+        float up = MathF.Max(h * 2f + 1f, modelHeight * scale * 1.5f + 1f);
         return (f.Feet - new Vector3(across, 1f, across), f.Feet + new Vector3(across, up, across));
     }
 
-    private static bool Sees(OpenView view, OpenFigure f)
+    private static bool Sees(OpenView view, OpenFigure f, PokeModel? model = null)
     {
-        var (min, max) = LiveBounds(f);
+        var (min, max) = model is null ? LiveBounds(f) : LiveBounds(f, model.Height, model.Reach);
         return view.Sees(min, max);
     }
 
@@ -189,11 +193,10 @@ internal sealed class OpenFigureDraw
             var f = figures[i];
             if (centre is { } c && Vector3.Distance(f.Feet, c) > radius + 3f) continue;
             if (pass == CharacterPass.Outline && !WithinOutline(f)) continue;
-            bool outOfView = view is { } v && !Sees(v, f);
             if (f.Kind == OpenFigureKind.Person)
             {
                 if (CharacterModels.TryGet(f.Look, context.Shaders) is not { } rig) continue;
-                if (outOfView) { off++; continue; }
+                if (view is { } v && !Sees(v, f)) { off++; continue; }
                 var (person, _) = PoseOf(f, time);
                 // (turned the way its grown motion has it, which eases and step-turns: plan 30 · FM6)
                 var root = grownMotion.TryGetValue(f.Key, out var gm) ? Matrix4x4.CreateRotationY(gm.Yaw) * Matrix4x4.CreateTranslation(f.Feet) : RootOf(f);
@@ -202,7 +205,7 @@ internal sealed class OpenFigureDraw
             else
             {
                 if (!PokemonModels.TryGet(f.Look, out var model)) continue;
-                if (outOfView) { off++; continue; }
+                if (view is { } v && !Sees(v, f, model)) { off++; continue; }
                 var (_, pokemon) = PoseOf(f, time);
                 var root = Matrix4x4.CreateScale(PokemonScale(model, f)) * RootOf(f);
                 PokemonRenderer.Draw(context, model, pokemon, root, pass);
@@ -213,7 +216,7 @@ internal sealed class OpenFigureDraw
         {
             // (Live counts the figures drawn live, in view or not: what the harness prints of a shot is as it was)
             Live = drawn + off;
-            OffView = off;
+            if (view != null) OffView = off;
         }
         return drawn;
     }

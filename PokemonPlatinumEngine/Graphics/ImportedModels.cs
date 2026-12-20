@@ -589,6 +589,7 @@ internal static class ImportedModels
         float top = 0f;
         foreach (var p in positions) top = Math.Max(top, p.Y);
         m.Height = Math.Max(0.1f, top);
+        m.Reach = PokeModel.ReachOf(positions);
     }
 
     /// <summary>

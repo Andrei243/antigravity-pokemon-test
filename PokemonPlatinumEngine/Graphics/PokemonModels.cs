@@ -195,6 +195,20 @@ internal sealed class PokeModel
     /// <summary>Height of the model's top at rest, which clips scale their moves by.</summary>
     public float Height = 1f;
 
+    /// <summary>
+    /// How far the model reaches from its origin along the ground at rest (the farthest vertex's horizontal distance):
+    /// with <see cref="Height"/>, the open world's box round a live figure (<c>OpenFigureDraw.LiveBounds</c>).
+    /// </summary>
+    public float Reach = 1f;
+
+    /// <summary>The farthest of these points' horizontal distances from the origin.</summary>
+    public static float ReachOf(IEnumerable<Vector3> positions)
+    {
+        float reach = 0f;
+        foreach (var p in positions) reach = Math.Max(reach, MathF.Sqrt(p.X * p.X + p.Z * p.Z));
+        return Math.Max(0.1f, reach);
+    }
+
     /// <summary>How each view frames the model (see <see cref="PokemonSprites.Framing"/>), worked out once; models are built on several threads.</summary>
     internal readonly ConcurrentDictionary<(SpriteView, int), SpriteFraming> Framings = new();
 
@@ -2699,6 +2713,7 @@ internal static partial class PokemonModels
         float top = 0f;
         foreach (var p in mesh.Positions) top = Math.Max(top, p.Y);
         m.Height = Math.Max(0.1f, top);
+        m.Reach = PokeModel.ReachOf(mesh.Positions);
 
         var framing = PokemonSprites.Framing(m, SpriteView.Front, PokemonSprites.Size);
         m.Shell = SdfCache.Get(sdf, cell * 1.25f, framing.WorldPerPixel * OutlinePixels);
