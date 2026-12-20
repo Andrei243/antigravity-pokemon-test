@@ -98,6 +98,14 @@ public sealed class OpenMonumentFile
     [DataRequired] public double[] Max { get; set; } = Array.Empty<double>();
     /// <summary>The way its front faces (<c>down</c>, south, unless told): an arch's front is one of its two faces across the way through.</summary>
     public Direction Faces { get; set; } = Direction.Down;
+
+    /// <summary>
+    /// The flags that take it away or put it there (plan 46 · CP23, its second sitting: Zugrava's painted wall, a scene
+    /// gone blank, and the roots at its foot), read as a person's are: there unless <see cref="HiddenBy"/> is set, and
+    /// only once <see cref="ShownBy"/> is.
+    /// </summary>
+    public string? HiddenBy { get; set; }
+    public string? ShownBy { get; set; }
 }
 
 /// <summary>
@@ -346,7 +354,7 @@ public static class OpenPlaceFiles
         foreach (var t in place.Trees) map.Add(TreeOf(t));
         foreach (var g in place.Groves) map.Add(GroveOf(g));
         foreach (var m in place.Monuments)
-            map.Add(new OpenMonument(m.Name, m.Kind, OpenBox.Metres(m.Name, m.Min[0], m.Min[1], m.Min[2], m.Max[0], m.Max[1], m.Max[2]), m.Faces));
+            map.Add(new OpenMonument(m.Name, m.Kind, OpenBox.Metres(m.Name, m.Min[0], m.Min[1], m.Min[2], m.Max[0], m.Max[1], m.Max[2]), m.Faces) { HiddenBy = m.HiddenBy, ShownBy = m.ShownBy });
         if (place.EvolutionSites.Count > 0) map.AddSites(key, place.EvolutionSites);
     }
 

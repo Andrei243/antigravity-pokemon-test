@@ -62,6 +62,29 @@ public partial class CarpathiaTests
     }
 
     [Fact]
+    public void TomaAsksTheCalusOnceBeforeHisBattle()
+    {
+        var story = new StoryState();
+        StoryMigration.BeginNewGame(story, ScriptLibrary.Default);
+        story.SetVar("VAR_CARPATHIA_STORY", 9);
+
+        // A dance lost ends the talk: no battle, no badge, and it is asked again
+        var lost = CoastHost(story, "Sindrilesti_Gym");
+        lost.CalusStumbles = true;
+        Play(lost, "Sindrilesti_Gym", "Leader", "lemnaru");
+        Assert.Contains(lost.Log, l => l == "open Calus 0");
+        Assert.False(story.HasBadge(RegionDatabase.Carpathia, "Grass"));
+        Assert.False(story.Has("FLAG_CARPATHIA_CALUS_DANCED"));
+
+        // Danced: the battle and the badge
+        var danced = CoastHost(story, "Sindrilesti_Gym");
+        Play(danced, "Sindrilesti_Gym", "Leader", "lemnaru");
+        Assert.Contains(danced.Log, l => l == "open Calus 1");
+        Assert.True(story.Has("FLAG_CARPATHIA_CALUS_DANCED"));
+        Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Grass"));
+    }
+
+    [Fact]
     public void TheNorthsScenesPlayedAndSkippedLeaveTheSame()
     {
         foreach (var (file, script, set) in new (string, string, Action<StoryState>)[]

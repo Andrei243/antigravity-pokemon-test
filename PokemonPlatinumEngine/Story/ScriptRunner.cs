@@ -403,6 +403,7 @@ public sealed partial class ScriptRunner
         Op.Delve => i.Name is "go" or "board",
         // A try of the loop catch is the player's to play (plan 44 · SD10)
         Op.Loop => true,
+        Op.Calus => true,
         // The cafés' menu and the swapper's offer are questions, the card a screen; the rest is paid, said or counted (plan 43 · LF9)
         Op.Cafe => i.Name is "menu" or "card" or "orders",
         Op.Folk => i.Name == "swap",
@@ -1663,6 +1664,11 @@ public sealed partial class ScriptRunner
             // The loop catch (plan 44 · SD10)
             case Op.Loop:
                 LoopCommand(i);
+                break;
+            // Toma's căluș (plan 46 · CP23)
+            case Op.Calus:
+                host.Open(ScriptScreen.Calus, Subject, null);
+                afterBusy = () => Result = host.Answer;
                 break;
             // The cafés and the travelling folk (plan 43 · LF9)
             case Op.Cafe:

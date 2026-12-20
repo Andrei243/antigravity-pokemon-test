@@ -3,8 +3,10 @@
   // the church painted all over with the tales scene by scene under its steep shingle hip, the nuns' cells either side
   // of the flagged courtyard, the orchard behind. The chapters' I-5 plays in the courtyard at two badges: a scene of the
   // wall gone blank overnight, and Executive Teodor Uitescu lifting a second into a glass-fronted cabinet. The wall's
-  // scene that changes by flag, the sparkles as the paint settles back, the roots and the Fresco item are owed (plan
-  // 46, "CP23 as built"). Scripts: Data/scripts/zugrava.txt
+  // two scenes stand a hand proud of the church's front (plan 46, "CP23 as built, second sitting"): the ploughman blank
+  // until the stolen scenes come home (FLAG_CARPATHIA_WALL_WHOLE, the chapters' III-9), the old forest lifted while
+  // Teodor peels it (FLAG_CARPATHIA_WALL_LIFTED) and the roots over it as it settles back (FLAG_CARPATHIA_WALL_ROOTS).
+  // Scripts: Data/scripts/zugrava.txt
   "markers": [
     { "name": "zugrava_gate", "at": [-60, 56, -582], "yaw": 90 },
     { "name": "zugrava_courtyard", "at": [-41, 56, -580], "yaw": 0 },
@@ -50,6 +52,15 @@
       "name": "teodor", "at": [-41, 56, -589], "yaw": 0, "look": "teodor", "displayName": "Teodor",
       "lines": ["Mind the cabinet. It's very old glass."], "shownBy": "FLAG_CARPATHIA_TEODOR_AT_WALL"
     }
+  ],
+  "monuments": [
+    // The scene of the ploughman: gone before the player comes, back once the crest is won
+    { "name": "the ploughman's scene, blank", "kind": "frescoBlank", "min": [-46.2, 55.5, -592], "max": [-42.2, 59.2, -591.8], "hiddenBy": "FLAG_CARPATHIA_WALL_WHOLE" },
+    { "name": "the ploughman's scene", "kind": "frescoScene", "min": [-46.2, 55.5, -592], "max": [-42.2, 59.2, -591.8], "shownBy": "FLAG_CARPATHIA_WALL_WHOLE" },
+    // The scene of the old forest: painted, lifted while Teodor peels it, and the roots that pull it back
+    { "name": "the old forest's scene", "kind": "frescoScene", "min": [-39.8, 55.5, -592], "max": [-35.8, 59.2, -591.8], "hiddenBy": "FLAG_CARPATHIA_WALL_LIFTED" },
+    { "name": "the old forest's scene, lifted", "kind": "frescoBlank", "min": [-39.8, 55.5, -592], "max": [-35.8, 59.2, -591.8], "shownBy": "FLAG_CARPATHIA_WALL_LIFTED" },
+    { "name": "the roots at the wall's foot", "kind": "wallRoots", "min": [-40.1, 55.5, -592], "max": [-35.5, 59.4, -591.76], "shownBy": "FLAG_CARPATHIA_WALL_ROOTS" }
   ],
   "trees": [
     { "at": [-66, -576], "kind": "round", "size": 1.0, "trunk": true },

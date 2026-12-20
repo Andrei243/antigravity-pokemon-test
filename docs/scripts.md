@@ -981,6 +981,7 @@ Plan 44 · SD10 (`Models/LoopCatch.cs`, `Core/GameEngine.Loop.cs`; rulings, "The
 | Command | What it does |
 |---|---|
 | `loop go "<task>"` | A try at the task (`GameState.Loop`, `LoopScreen`): its Pokémon is calmed by three loops drawn round it. The script waits until the screen is left and hears `RESULT` 1 when it was calmed, else 0 (it slipped away, or the try was given up). Nothing of the player's is touched, and what a task pays is the script's own `give`. A game with no window plays the try at once by the autopilot (a test has it fail with `HeadlessScriptHost.LoopSlips`). It stops a scene's hurry. |
+| `calus go` | Toma's căluș (plan 46 · CP23; `GameState.Calus`, `CalusScreen`, `Models/CalusDance.cs`): a figure of 24 steps danced on the stick's four ways at 120 beats a minute, each within its beat's window (doubled under a timing assist; danced for the player under Automatic, since the trial is set against nobody). The script waits until the screen is left and hears `RESULT` 1 when 18 steps or more were danced, else 0 (fewer, or the dance given up or never begun). Nothing of the player's is touched. A game with no window dances it at once by the autopilot (a test has it fail with `HeadlessScriptHost.CalusStumbles`). It stops a scene's hurry. |
 
 ### Treats
 

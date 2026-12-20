@@ -254,6 +254,8 @@ public enum Op
     // A professor's notes read page by page (plan 46 · CP27, the chapters' A-1): opened and waited for, RESULT 1 where the
     // last page was reached
     Notes,
+    // Toma's căluș (plan 46 · CP23): danced and waited for, RESULT 1 where the figure was danced
+    Calus,
 }
 
 /// <summary>How two numbers are compared in a condition.</summary>

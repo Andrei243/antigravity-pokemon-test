@@ -160,7 +160,16 @@ public enum OpenMonumentKind
     /// <summary>A washing line along its box's width between two posts, cloths of many colours pegged on it.</summary>
     WashingLine,
     /// <summary>A planter: a square box of terracotta and a clipped shrub in it (a tree stands in one where the file puts a tree).</summary>
-    Planter
+    Planter,
+    // (plan 46 · CP23, its second sitting: the wooden north; style guide, "Monuments", "The wooden north")
+    /// <summary>A painted scene of a church's wall: a panel standing a hand proud of the wall, a frame of red ochre round a tale painted on a deep blue ground.</summary>
+    FrescoScene,
+    /// <summary>The same panel with its scene gone: bare plaster in the frame, only the ghost of the figures' outlines left.</summary>
+    FrescoBlank,
+    /// <summary>Thin roots climbing out of a wall's foot over its box's front, gripping what is painted there.</summary>
+    WallRoots,
+    /// <summary>A carved gate of the wooden north: three oak posts carved with rope twist and suns, a beam over them, a row of little openings under a steep roof of shingles, the leaves shut.</summary>
+    CarvedGate
 }
 
 /// <summary>
@@ -170,6 +179,17 @@ public enum OpenMonumentKind
 /// </summary>
 public sealed record OpenMonument(string Name, OpenMonumentKind Kind, OpenBox Box, Direction Faces)
 {
+    /// <summary>The flags that take it away or put it there (plan 46 · CP23, its second sitting), as a person's.</summary>
+    public string? HiddenBy { get; init; }
+    public string? ShownBy { get; init; }
+
+    /// <summary>Whether it changes with the story at all: one that doesn't is built with the rest and always drawn.</summary>
+    public bool Flagged => HiddenBy != null || ShownBy != null;
+
+    /// <summary>Whether it stands, the story's flags being what <paramref name="flagSet"/> says: as a person's (<c>NPC.IsPresent</c>).</summary>
+    public bool IsPresent(Func<string, bool> flagSet) =>
+        (HiddenBy == null || !flagSet(HiddenBy)) && (ShownBy == null || flagSet(ShownBy));
+
     /// <summary>Whether a solid lies wholly inside the monument's box (and so is the monument's, not drawn by itself).</summary>
     public bool Holds(OpenBox solid) =>
         solid.Min.X >= Box.Min.X && solid.Min.Y >= Box.Min.Y && solid.Min.Z >= Box.Min.Z
@@ -248,4 +268,17 @@ public sealed partial class OpenMap
     public IReadOnlyList<OpenMonument> Monuments => monuments;
 
     public void Add(OpenMonument monument) => monuments.Add(monument);
+
+    private readonly HashSet<string> absentMonuments = new();
+
+    /// <summary>The names of the flagged monuments that don't stand as the story is (plan 46 · CP23): what the drawing leaves out.</summary>
+    public IReadOnlySet<string> AbsentMonuments => absentMonuments;
+
+    /// <summary>Which flagged monuments stand, the story's flags being what <paramref name="flagSet"/> says (the engine asks whenever the story moves).</summary>
+    public void PlaceMonuments(Func<string, bool> flagSet)
+    {
+        absentMonuments.Clear();
+        foreach (var m in monuments)
+            if (m.Flagged && !m.IsPresent(flagSet)) absentMonuments.Add(m.Name);
+    }
 }

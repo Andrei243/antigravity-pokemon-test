@@ -35,7 +35,8 @@ internal sealed class OpenBuildingKit
     /// <summary>The town a block of stone's art is painted in, and the stone it is.</summary>
     private static Tone BlockStone => BuildingArt.StepStone;
 
-    private sealed record Part(Mesh Mesh, Material Main, Material Depth, bool Culled = false);
+    // (a flagged monument's part names it, and is left out while the map says it doesn't stand: plan 46 · CP23)
+    private sealed record Part(Mesh Mesh, Material Main, Material Depth, bool Culled = false, string? Monument = null);
     private readonly List<Part> parts = new();
     private SceneMeshes? lights;
     private Texture2D sheet;
@@ -188,23 +189,32 @@ internal sealed class OpenBuildingKit
         // (into a mesh of their own, drawn with its back faces culled: round shafts and drums seen edge on show their far
         // side's slivers through the near side's silhouette otherwise, as dark dashes)
         var monuments = new MeshBuilder();
+        // (a monument that changes with the story is a mesh of its own, drawn only while it stands: plan 46 · CP23)
+        var flagged = new List<(string Name, MeshBuilder Mesh)>();
         foreach (var m in next.Monuments)
         {
             var kit = new KitBuilder(art, 1f);
             float mx = (m.Box.Min.X + m.Box.Max.X) / 2f / OpenPos.PerMetre, mz = (m.Box.Min.Z + m.Box.Max.Z) / 2f / OpenPos.PerMetre;
             float foot = ground.Footing(mx, mz, m.Box.Min.Y / (double)OpenPos.PerMetre + 1.5, m.Box.Min.Y / (double)OpenPos.PerMetre - 4) is { } f
                 ? (float)f.Y : m.Box.Min.Y / (float)OpenPos.PerMetre;
-            OpenMonumentArt.Build(m, kit, monuments, foot);
+            var into = monuments;
+            if (m.Flagged)
+            {
+                into = new MeshBuilder();
+                flagged.Add((m.Name, into));
+            }
+            OpenMonumentArt.Build(m, kit, into, foot);
             Monuments++;
         }
 
-        if (solid.VertexCount == 0 && monuments.VertexCount == 0 && !HasAny(roofs)) return;
+        if (solid.VertexCount == 0 && monuments.VertexCount == 0 && flagged.Count == 0 && !HasAny(roofs)) return;
         var fs = context.Shaders;
         Triangles = 0;
-        if (solid.VertexCount > 0 || monuments.VertexCount > 0)
+        if (solid.VertexCount > 0 || monuments.VertexCount > 0 || flagged.Count > 0)
         {
             solid.ScaleUVs(1f / ArtSheet.Width, 1f / art.Height);
             monuments.ScaleUVs(1f / ArtSheet.Width, 1f / art.Height);
+            foreach (var (_, mesh) in flagged) mesh.ScaleUVs(1f / ArtSheet.Width, 1f / art.Height);
             var canvas = art.ToCanvas();
             sheet = canvas.ToTexture(1, "openbuilding");
             Raylib.SetTextureWrap(sheet, TextureWrap.Clamp);
@@ -213,6 +223,7 @@ internal sealed class OpenBuildingKit
             sheetLoaded = true;
             Add(solid, sheet, shaders, fs);
             Add(monuments, sheet, shaders, fs, culled: true);
+            foreach (var (name, mesh) in flagged) Add(mesh, sheet, shaders, fs, culled: true, monument: name);
         }
         foreach (var (tex, _, _, builder) in roofs.All) Add(builder, tex, shaders, fs);
         if (HasAny(pools))
@@ -222,6 +233,9 @@ internal sealed class OpenBuildingKit
                 if (builder.VertexCount > 0) lights.Add(builder.Upload("openbuilding"), tex, pass, null, fs);
         }
     }
+
+    /// <summary>Whether a part is a flagged monument the map says doesn't stand as the story is.</summary>
+    private bool Absent(Part part) => part.Monument != null && map != null && map.AbsentMonuments.Contains(part.Monument);
 
     private static bool HeldByAMonument(OpenMap map, OpenBox box)
     {
@@ -235,14 +249,14 @@ internal sealed class OpenBuildingKit
         return false;
     }
 
-    private void Add(MeshBuilder builder, Texture2D texture, OpenShaders shaders, FieldShaders fs, bool culled = false)
+    private void Add(MeshBuilder builder, Texture2D texture, OpenShaders shaders, FieldShaders fs, bool culled = false, string? monument = null)
     {
         if (builder.VertexCount == 0) return;
         var mesh = builder.Upload("openbuilding");
         var main = RenderContext.MaterialFor(shaders.Scenery, texture);
         // (the noise sheet its grain is read from, as the program's second texture)
         Raylib.SetMaterialTexture(ref main, MaterialMapIndex.Metalness, Grain);
-        parts.Add(new Part(mesh, main, RenderContext.MaterialFor(fs.Depth, texture), culled));
+        parts.Add(new Part(mesh, main, RenderContext.MaterialFor(fs.Depth, texture), culled, monument));
         Triangles += mesh.TriangleCount;
     }
 
@@ -268,6 +282,7 @@ internal sealed class OpenBuildingKit
         int triangles = 0;
         foreach (var part in parts)
         {
+            if (Absent(part)) continue;
             Raylib.DrawMesh(part.Mesh, part.Depth, Matrix4x4.Identity);
             triangles += part.Mesh.TriangleCount;
         }
@@ -285,14 +300,14 @@ internal sealed class OpenBuildingKit
         Rlgl.DisableBackfaceCulling();
         foreach (var part in parts)
         {
-            if (part.Culled) continue;
+            if (part.Culled || Absent(part)) continue;
             Raylib.DrawMesh(part.Mesh, part.Main, Matrix4x4.Identity);
             FrameProfiler.Count(part.Mesh.TriangleCount);
         }
         Rlgl.EnableBackfaceCulling();
         foreach (var part in parts)
         {
-            if (!part.Culled) continue;
+            if (!part.Culled || Absent(part)) continue;
             Raylib.DrawMesh(part.Mesh, part.Main, Matrix4x4.Identity);
             FrameProfiler.Count(part.Mesh.TriangleCount);
         }
