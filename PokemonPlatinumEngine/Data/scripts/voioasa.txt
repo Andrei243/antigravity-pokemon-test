@@ -45,9 +45,10 @@ label Dusk
   setflag FLAG_CARPATHIA_MIEZILA_GLIMPSED
   show miezila_glimpse
   lighting 0
-  effect sparkles at miezila_glimpse_crescent
+  effect sparkles at miezila_glimpse_crescent hold
   text "For a moment, under the arch, something stands where the false sun was: a huge black shape with a pale crescent between its horns, its eyes shut, as if it were asleep on its feet."
   wait 1
+  effect stop at miezila_glimpse_crescent
   hide miezila_glimpse
   clearflag FLAG_CARPATHIA_MIEZILA_GLIMPSED
   text "Then it is gone, and real midnight comes down on the capital all at once. Lamps go on in the windows. Somewhere a clock strikes twelve."

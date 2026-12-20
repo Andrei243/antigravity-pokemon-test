@@ -14328,7 +14328,7 @@ user's answers of 2026-12-01.
   sun: Sabina alone, her second battle, the mirrors dark, a moment's glimpse of Miezilă (a figure of its species shown
   and hidden by flag, never named), and midnight. The light is held with `lighting`, which an open map honours since
   this sitting (`world.HeldHour`, as on the grid); it lasts until the next door. The mirrors' light and the crescent as
-  effects at a marker are owed.
+  effects at a marker are the second sitting's (below).
 - **Lavinia's choir** (the second sitting, 2026-12-20). Conducted on a screen of its own before her battle, once, as
   Toma's căluș is danced: a song of 32 beats at 96 a minute, every eighth a rest, 28 entries of three voices drawn from a
   seed (low on left, middle on up, high on right; never one voice four times running), each brought in within its beat's
