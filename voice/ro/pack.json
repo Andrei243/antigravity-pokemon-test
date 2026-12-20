@@ -417,6 +417,15 @@
       "seed": 1842464753
     },
     {
+      "key": "map:Wyndon_PokemonCenter.challenger.dialog.0",
+      "voice": "ace_trainer",
+      "file": "ace_trainer/map+Wyndon_PokemonCenter.challenger.dialog.0.ogg",
+      "textHash": "e732c64c",
+      "fileHash": "fc455462",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 2116805845
+    },
+    {
       "key": "script:FloaromaPokemonCenter.AceTrainer#0.0",
       "voice": "ace_trainer",
       "file": "ace_trainer/script+FloaromaPokemonCenter.AceTrainer#0.0.ogg",
@@ -1819,6 +1828,51 @@
       "fileHash": "250c1afc",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 681824142
+    },
+    {
+      "key": "script:StowOnSide_StadiumPitch.Allister#1.0",
+      "voice": "allister",
+      "file": "allister/script+StowOnSide_StadiumPitch.Allister#1.0.ogg",
+      "textHash": "3277e2ac",
+      "fileHash": "aa082227",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1734607174
+    },
+    {
+      "key": "script:StowOnSide_StadiumPitch.Allister#2.0",
+      "voice": "allister",
+      "file": "allister/script+StowOnSide_StadiumPitch.Allister#2.0.ogg",
+      "textHash": "2ad0a5e6",
+      "fileHash": "f9f2225c",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 798645303
+    },
+    {
+      "key": "script:StowOnSide_StadiumPitch.Allister#3.0",
+      "voice": "allister",
+      "file": "allister/script+StowOnSide_StadiumPitch.Allister#3.0.ogg",
+      "textHash": "52fc8482",
+      "fileHash": "3b365734",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1051697772
+    },
+    {
+      "key": "script:StowOnSide_StadiumPitch.Allister#4.0",
+      "voice": "allister",
+      "file": "allister/script+StowOnSide_StadiumPitch.Allister#4.0.ogg",
+      "textHash": "a2eaa71e",
+      "fileHash": "cbce9e47",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 994250749
+    },
+    {
+      "key": "script:StowOnSide_StadiumPitch.Allister#6.0",
+      "voice": "allister",
+      "file": "allister/script+StowOnSide_StadiumPitch.Allister#6.0.ogg",
+      "textHash": "0e2ee74f",
+      "fileHash": "74ef877d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1275257099
     },
     {
       "key": "script:poni_altar.Keeper#1.0",
@@ -6645,6 +6699,24 @@
       "seed": 1197996454
     },
     {
+      "key": "script:wild_area_meetup_spot.BallGuy#1.0",
+      "voice": "ball_guy",
+      "file": "ball_guy/script+wild_area_meetup_spot.BallGuy#1.0.ogg",
+      "textHash": "976c4ae2",
+      "fileHash": "58c808ba",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1544804685
+    },
+    {
+      "key": "script:wild_area_meetup_spot.BallGuy#2.0",
+      "voice": "ball_guy",
+      "file": "ball_guy/script+wild_area_meetup_spot.BallGuy#2.0.ogg",
+      "textHash": "8dc7a82d",
+      "fileHash": "5b912799",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 134393840
+    },
+    {
       "key": "script:olivine.OnEnter#2.0",
       "voice": "baoba",
       "file": "baoba/script+olivine.OnEnter#2.0.ogg",
@@ -7309,6 +7381,51 @@
       "fileHash": "dc5c5032",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 1522985256
+    },
+    {
+      "key": "script:StowOnSide_StadiumPitch.Bea#1.0",
+      "voice": "bea",
+      "file": "bea/script+StowOnSide_StadiumPitch.Bea#1.0.ogg",
+      "textHash": "643f152a",
+      "fileHash": "4f300f80",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 571018498
+    },
+    {
+      "key": "script:StowOnSide_StadiumPitch.Bea#2.0",
+      "voice": "bea",
+      "file": "bea/script+StowOnSide_StadiumPitch.Bea#2.0.ogg",
+      "textHash": "bfa7ef64",
+      "fileHash": "8edb7227",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1245656467
+    },
+    {
+      "key": "script:StowOnSide_StadiumPitch.Bea#3.0",
+      "voice": "bea",
+      "file": "bea/script+StowOnSide_StadiumPitch.Bea#3.0.ogg",
+      "textHash": "c0c1f708",
+      "fileHash": "9a09cbe4",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1079129384
+    },
+    {
+      "key": "script:StowOnSide_StadiumPitch.Bea#4.0",
+      "voice": "bea",
+      "file": "bea/script+StowOnSide_StadiumPitch.Bea#4.0.ogg",
+      "textHash": "7a113e30",
+      "fileHash": "71abf1a3",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 883319569
+    },
+    {
+      "key": "script:StowOnSide_StadiumPitch.Bea#6.0",
+      "voice": "bea",
+      "file": "bea/script+StowOnSide_StadiumPitch.Bea#6.0.ogg",
+      "textHash": "fe48af26",
+      "fileHash": "9ec24962",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2008330655
     },
     {
       "key": "map:BattleFrontierGateToFightArea.beauty.dialog.0",
@@ -7993,6 +8110,177 @@
       "fileHash": "0af143af",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
       "seed": 1867673302
+    },
+    {
+      "key": "map:GalarMine.bede_mine.dialog.0",
+      "voice": "bede",
+      "file": "bede/map+GalarMine.bede_mine.dialog.0.ogg",
+      "textHash": "8789dc28",
+      "fileHash": "d7f3a6c0",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 167506874
+    },
+    {
+      "key": "map:GalarMine2.bede_mine_2.dialog.0",
+      "voice": "bede",
+      "file": "bede/map+GalarMine2.bede_mine_2.dialog.0.ogg",
+      "textHash": "8789dc28",
+      "fileHash": "4c0282ec",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1014277265
+    },
+    {
+      "key": "map:Motostoke_Stadium.bede_lobby.dialog.0",
+      "voice": "bede",
+      "file": "bede/map+Motostoke_Stadium.bede_lobby.dialog.0.ogg",
+      "textHash": "8789dc28",
+      "fileHash": "02df7527",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 974020688
+    },
+    {
+      "key": "map:Motostoke_StadiumPitch.bede_pitch.dialog.0",
+      "voice": "bede",
+      "file": "bede/map+Motostoke_StadiumPitch.bede_pitch.dialog.0.ogg",
+      "textHash": "8789dc28",
+      "fileHash": "68a73e41",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 932677024
+    },
+    {
+      "key": "script:GalarMine.BedeInTheMine#1.0",
+      "voice": "bede",
+      "file": "bede/script+GalarMine.BedeInTheMine#1.0.ogg",
+      "textHash": "28eff048",
+      "fileHash": "6be04b99",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 370722746
+    },
+    {
+      "key": "script:GalarMine.BedeInTheMine#2.0",
+      "voice": "bede",
+      "file": "bede/script+GalarMine.BedeInTheMine#2.0.ogg",
+      "textHash": "fc2b8669",
+      "fileHash": "31e8375b",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2109458219
+    },
+    {
+      "key": "script:GalarMine.BedeInTheMine#4.0",
+      "voice": "bede",
+      "file": "bede/script+GalarMine.BedeInTheMine#4.0.ogg",
+      "textHash": "ec023722",
+      "fileHash": "8fb5c7d5",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1400056073
+    },
+    {
+      "key": "script:GalarMine2.BedeInMineTwo#1.0",
+      "voice": "bede",
+      "file": "bede/script+GalarMine2.BedeInMineTwo#1.0.ogg",
+      "textHash": "b586ccc5",
+      "fileHash": "0e603e0b",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 788507523
+    },
+    {
+      "key": "script:GalarMine2.BedeInMineTwo#2.0",
+      "voice": "bede",
+      "file": "bede/script+GalarMine2.BedeInMineTwo#2.0.ogg",
+      "textHash": "2e592c0a",
+      "fileHash": "fb168988",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 288813938
+    },
+    {
+      "key": "script:GalarMine2.BedeInMineTwo#4.0",
+      "voice": "bede",
+      "file": "bede/script+GalarMine2.BedeInMineTwo#4.0.ogg",
+      "textHash": "539b1146",
+      "fileHash": "e7d71f9f",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2113950340
+    },
+    {
+      "key": "script:Motostoke_Stadium.OnEnter#7.0",
+      "voice": "bede",
+      "file": "bede/script+Motostoke_Stadium.OnEnter#7.0.ogg",
+      "textHash": "2e22750b",
+      "fileHash": "1f31439a",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 835700821
+    },
+    {
+      "key": "script:Motostoke_Stadium.OnEnter#8.0",
+      "voice": "bede",
+      "file": "bede/script+Motostoke_Stadium.OnEnter#8.0.ogg",
+      "textHash": "b9bf602f",
+      "fileHash": "c5b193ba",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1378322140
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.OnEnter#16.0",
+      "voice": "bede",
+      "file": "bede/script+Motostoke_StadiumPitch.OnEnter#16.0.ogg",
+      "textHash": "33ffba66",
+      "fileHash": "2c05e0dc",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 501725057
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Bede#1.0",
+      "voice": "bede",
+      "file": "bede/script+Wyndon_StadiumPitch.Bede#1.0.ogg",
+      "textHash": "1e417e07",
+      "fileHash": "3a13de56",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2084265050
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Bede#2.0",
+      "voice": "bede",
+      "file": "bede/script+Wyndon_StadiumPitch.Bede#2.0.ogg",
+      "textHash": "d688e979",
+      "fileHash": "8dbe539d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 272267851
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Bede#3.0",
+      "voice": "bede",
+      "file": "bede/script+Wyndon_StadiumPitch.Bede#3.0.ogg",
+      "textHash": "56a2dafc",
+      "fileHash": "f9c3d333",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2029124384
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Bede#4.0",
+      "voice": "bede",
+      "file": "bede/script+Wyndon_StadiumPitch.Bede#4.0.ogg",
+      "textHash": "082dd046",
+      "fileHash": "74a653d2",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 594897833
+    },
+    {
+      "key": "script:stow_on_side.Mural#11.0",
+      "voice": "bede",
+      "file": "bede/script+stow_on_side.Mural#11.0.ogg",
+      "textHash": "38ee5779",
+      "fileHash": "d245c4e7",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1262055020
+    },
+    {
+      "key": "script:stow_on_side.Mural#2.0",
+      "voice": "bede",
+      "file": "bede/script+stow_on_side.Mural#2.0.ogg",
+      "textHash": "40625ab0",
+      "fileHash": "8ad126ee",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1673317310
     },
     {
       "key": "script:goldenrod_radio_tower_4f.Ben#1.0",
@@ -15321,6 +15609,159 @@
       "seed": 886498178
     },
     {
+      "key": "map:Motostoke_Hotel.rose_hotel.dialog.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/map+Motostoke_Hotel.rose_hotel.dialog.0.ogg",
+      "textHash": "95b0a9c0",
+      "fileHash": "c0b993f7",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 672710376
+    },
+    {
+      "key": "map:Motostoke_StadiumPitch.rose_pitch.dialog.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/map+Motostoke_StadiumPitch.rose_pitch.dialog.0.ogg",
+      "textHash": "d4b0bfb2",
+      "fileHash": "25ec2bd8",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 181519407
+    },
+    {
+      "key": "script:Motostoke_Hotel.OnEnter#4.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/script+Motostoke_Hotel.OnEnter#4.0.ogg",
+      "textHash": "b5c31645",
+      "fileHash": "37345a7a",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1197094521
+    },
+    {
+      "key": "script:Motostoke_Hotel.OnEnter#8.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/script+Motostoke_Hotel.OnEnter#8.0.ogg",
+      "textHash": "d325781a",
+      "fileHash": "2396e58a",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1993886645
+    },
+    {
+      "key": "script:Motostoke_Hotel.OnEnter#9.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/script+Motostoke_Hotel.OnEnter#9.0.ogg",
+      "textHash": "695e1c24",
+      "fileHash": "bf0fbb65",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 348873010
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.OnEnter#12.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/script+Motostoke_StadiumPitch.OnEnter#12.0.ogg",
+      "textHash": "32845090",
+      "fileHash": "153a7c90",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1446968821
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.OnEnter#2.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/script+Motostoke_StadiumPitch.OnEnter#2.0.ogg",
+      "textHash": "df038804",
+      "fileHash": "2d31e92f",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1385419970
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.OnEnter#3.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/script+Motostoke_StadiumPitch.OnEnter#3.0.ogg",
+      "textHash": "557c95e6",
+      "fileHash": "88dd2ceb",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1031248261
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.OnEnter#4.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/script+Motostoke_StadiumPitch.OnEnter#4.0.ogg",
+      "textHash": "41038510",
+      "fileHash": "b054c99e",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1598595732
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.OnEnter#8.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/script+Motostoke_StadiumPitch.OnEnter#8.0.ogg",
+      "textHash": "9d75d3c0",
+      "fileHash": "bc8bfd82",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 33960064
+    },
+    {
+      "key": "script:Wyndon_EnergyPlant.OnEnter#1.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/script+Wyndon_EnergyPlant.OnEnter#1.0.ogg",
+      "textHash": "cc3baf23",
+      "fileHash": "0e9dac35",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 962650081
+    },
+    {
+      "key": "script:Wyndon_EnergyPlant.OnEnter#2.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/script+Wyndon_EnergyPlant.OnEnter#2.0.ogg",
+      "textHash": "70e48ff8",
+      "fileHash": "d954eb55",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 853079012
+    },
+    {
+      "key": "script:Wyndon_EnergyPlant.OnEnter#3.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/script+Wyndon_EnergyPlant.OnEnter#3.0.ogg",
+      "textHash": "39eb7137",
+      "fileHash": "67c49d7f",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1727082543
+    },
+    {
+      "key": "script:Wyndon_EnergyPlant.OnEnter#4.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/script+Wyndon_EnergyPlant.OnEnter#4.0.ogg",
+      "textHash": "473d4735",
+      "fileHash": "669c8657",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1857569618
+    },
+    {
+      "key": "script:Wyndon_EnergyPlant.Rose#1.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/script+Wyndon_EnergyPlant.Rose#1.0.ogg",
+      "textHash": "b671055c",
+      "fileHash": "d2c9bad4",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 702508193
+    },
+    {
+      "key": "script:stow_on_side.Mural#8.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/script+stow_on_side.Mural#8.0.ogg",
+      "textHash": "d6c0c5f5",
+      "fileHash": "67bfcad0",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 332303164
+    },
+    {
+      "key": "script:stow_on_side.Mural#9.0",
+      "voice": "chairman_rose",
+      "file": "chairman_rose/script+stow_on_side.Mural#9.0.ogg",
+      "textHash": "af469147",
+      "fileHash": "3c1f1442",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 638146759
+    },
+    {
       "key": "script:azalea_charcoal_kiln.Master#0.0",
       "voice": "charcoal_maker",
       "file": "charcoal_maker/script+azalea_charcoal_kiln.Master#0.0.ogg",
@@ -15553,6 +15994,15 @@
       "fileHash": "eed3f359",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
       "seed": 1660484034
+    },
+    {
+      "key": "map:Hulbury_Restaurant.restaurant_chef.dialog.0",
+      "voice": "chef",
+      "file": "chef/map+Hulbury_Restaurant.restaurant_chef.dialog.0.ogg",
+      "textHash": "937ced43",
+      "fileHash": "0a15aa29",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1142339499
     },
     {
       "key": "script:KonikoniCity_Restaurant.Chef#1.0",
@@ -21394,6 +21844,24 @@
       "fileHash": "42a4a013",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 111172650
+    },
+    {
+      "key": "map:GlimwoodTangle.galar_beauty_rhian.after.0",
+      "voice": "class:beauty#2",
+      "file": "class+beauty#2/map+GlimwoodTangle.galar_beauty_rhian.after.0.ogg",
+      "textHash": "e734efdc",
+      "fileHash": "ccb6bf58",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 746688642
+    },
+    {
+      "key": "map:GlimwoodTangle.galar_beauty_rhian.before.0",
+      "voice": "class:beauty#2",
+      "file": "class+beauty#2/map+GlimwoodTangle.galar_beauty_rhian.before.0.ogg",
+      "textHash": "1603e3a1",
+      "fileHash": "265999ae",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1219586861
     },
     {
       "key": "map:SevenStarsRestaurant.beauty_harley.after.0",
@@ -32779,6 +33247,240 @@
       "fileHash": "409317e2",
       "engine": "Gemini gemini-3.8-flash-lite-tts",
       "seed": 1583108275
+    },
+    {
+      "key": "map:Circhester_StadiumMission.galar_gym_trainer_carys.after.0",
+      "voice": "class:gym_trainer#1",
+      "file": "class+gym_trainer#1/map+Circhester_StadiumMission.galar_gym_trainer_carys.after.0.ogg",
+      "textHash": "1f494066",
+      "fileHash": "629e82ab",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 24813824
+    },
+    {
+      "key": "map:Circhester_StadiumMission.galar_gym_trainer_carys.before.0",
+      "voice": "class:gym_trainer#1",
+      "file": "class+gym_trainer#1/map+Circhester_StadiumMission.galar_gym_trainer_carys.before.0.ogg",
+      "textHash": "eb6af251",
+      "fileHash": "fe6dedca",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 33415311
+    },
+    {
+      "key": "map:Hammerlocke_StadiumMission.galar_gym_trainer_nia.after.0",
+      "voice": "class:gym_trainer#1",
+      "file": "class+gym_trainer#1/map+Hammerlocke_StadiumMission.galar_gym_trainer_nia.after.0.ogg",
+      "textHash": "bee8c3d8",
+      "fileHash": "ff9b2622",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 643941092
+    },
+    {
+      "key": "map:Hammerlocke_StadiumMission.galar_gym_trainer_nia.before.0",
+      "voice": "class:gym_trainer#1",
+      "file": "class+gym_trainer#1/map+Hammerlocke_StadiumMission.galar_gym_trainer_nia.before.0.ogg",
+      "textHash": "6f89b90a",
+      "fileHash": "927e6c3c",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1854438035
+    },
+    {
+      "key": "map:Hammerlocke_StadiumMission.galar_gym_trainer_osian.after.0",
+      "voice": "class:gym_trainer#1",
+      "file": "class+gym_trainer#1/map+Hammerlocke_StadiumMission.galar_gym_trainer_osian.after.0.ogg",
+      "textHash": "9d694a49",
+      "fileHash": "f7ba426a",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1486839406
+    },
+    {
+      "key": "map:Hammerlocke_StadiumMission.galar_gym_trainer_osian.before.0",
+      "voice": "class:gym_trainer#1",
+      "file": "class+gym_trainer#1/map+Hammerlocke_StadiumMission.galar_gym_trainer_osian.before.0.ogg",
+      "textHash": "d2316af6",
+      "fileHash": "e627a3b3",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1259281001
+    },
+    {
+      "key": "map:Hulbury_StadiumMission.galar_gym_trainer_marina.after.0",
+      "voice": "class:gym_trainer#1",
+      "file": "class+gym_trainer#1/map+Hulbury_StadiumMission.galar_gym_trainer_marina.after.0.ogg",
+      "textHash": "7a66a684",
+      "fileHash": "545e80b5",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1427927773
+    },
+    {
+      "key": "map:Hulbury_StadiumMission.galar_gym_trainer_marina.before.0",
+      "voice": "class:gym_trainer#1",
+      "file": "class+gym_trainer#1/map+Hulbury_StadiumMission.galar_gym_trainer_marina.before.0.ogg",
+      "textHash": "ea0797ac",
+      "fileHash": "6eebceeb",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 917342244
+    },
+    {
+      "key": "map:Motostoke_StadiumMission.galar_gym_trainer_ember.after.0",
+      "voice": "class:gym_trainer#1",
+      "file": "class+gym_trainer#1/map+Motostoke_StadiumMission.galar_gym_trainer_ember.after.0.ogg",
+      "textHash": "8a655b4e",
+      "fileHash": "84d70f1b",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1676718602
+    },
+    {
+      "key": "map:Motostoke_StadiumMission.galar_gym_trainer_ember.before.0",
+      "voice": "class:gym_trainer#1",
+      "file": "class+gym_trainer#1/map+Motostoke_StadiumMission.galar_gym_trainer_ember.before.0.ogg",
+      "textHash": "1f3c7bfa",
+      "fileHash": "0bfa294c",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1430420725
+    },
+    {
+      "key": "map:Ballonlea_StadiumMission.galar_gym_trainer_posy.after.0",
+      "voice": "class:gym_trainer#2",
+      "file": "class+gym_trainer#2/map+Ballonlea_StadiumMission.galar_gym_trainer_posy.after.0.ogg",
+      "textHash": "9a66600a",
+      "fileHash": "7cbdf806",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1502341989
+    },
+    {
+      "key": "map:Ballonlea_StadiumMission.galar_gym_trainer_posy.before.0",
+      "voice": "class:gym_trainer#2",
+      "file": "class+gym_trainer#2/map+Ballonlea_StadiumMission.galar_gym_trainer_posy.before.0.ogg",
+      "textHash": "0b189e3f",
+      "fileHash": "da832060",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1332057452
+    },
+    {
+      "key": "map:Circhester_StadiumMission.galar_gym_trainer_tomos.after.0",
+      "voice": "class:gym_trainer#2",
+      "file": "class+gym_trainer#2/map+Circhester_StadiumMission.galar_gym_trainer_tomos.after.0.ogg",
+      "textHash": "77bae3d8",
+      "fileHash": "fbe13499",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1030213292
+    },
+    {
+      "key": "map:Circhester_StadiumMission.galar_gym_trainer_tomos.before.0",
+      "voice": "class:gym_trainer#2",
+      "file": "class+gym_trainer#2/map+Circhester_StadiumMission.galar_gym_trainer_tomos.before.0.ogg",
+      "textHash": "b37cfcd4",
+      "fileHash": "f6b54fe3",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1169657755
+    },
+    {
+      "key": "map:Hulbury_StadiumMission.galar_gym_trainer_finn.after.0",
+      "voice": "class:gym_trainer#2",
+      "file": "class+gym_trainer#2/map+Hulbury_StadiumMission.galar_gym_trainer_finn.after.0.ogg",
+      "textHash": "78e55505",
+      "fileHash": "36f6db21",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1218273802
+    },
+    {
+      "key": "map:Hulbury_StadiumMission.galar_gym_trainer_finn.before.0",
+      "voice": "class:gym_trainer#2",
+      "file": "class+gym_trainer#2/map+Hulbury_StadiumMission.galar_gym_trainer_finn.before.0.ogg",
+      "textHash": "a1318643",
+      "fileHash": "2f0e6ae2",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1360760053
+    },
+    {
+      "key": "map:Motostoke_StadiumMission.galar_gym_trainer_ash.after.0",
+      "voice": "class:gym_trainer#2",
+      "file": "class+gym_trainer#2/map+Motostoke_StadiumMission.galar_gym_trainer_ash.after.0.ogg",
+      "textHash": "32169966",
+      "fileHash": "9de94caa",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1992514197
+    },
+    {
+      "key": "map:Motostoke_StadiumMission.galar_gym_trainer_ash.before.0",
+      "voice": "class:gym_trainer#2",
+      "file": "class+gym_trainer#2/map+Motostoke_StadiumMission.galar_gym_trainer_ash.before.0.ogg",
+      "textHash": "58e04802",
+      "fileHash": "3e556cff",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 400749020
+    },
+    {
+      "key": "map:StowOnSide_StadiumMission.galar_gym_trainer_dai.after.0",
+      "voice": "class:gym_trainer#2",
+      "file": "class+gym_trainer#2/map+StowOnSide_StadiumMission.galar_gym_trainer_dai.after.0.ogg",
+      "textHash": "a6eaf914",
+      "fileHash": "ac412150",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2091691249
+    },
+    {
+      "key": "map:StowOnSide_StadiumMission.galar_gym_trainer_dai.before.0",
+      "voice": "class:gym_trainer#2",
+      "file": "class+gym_trainer#2/map+StowOnSide_StadiumMission.galar_gym_trainer_dai.before.0.ogg",
+      "textHash": "86168968",
+      "fileHash": "47dc2741",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1605691304
+    },
+    {
+      "key": "map:Turffield_StadiumMission.galar_gym_trainer_cole.after.0",
+      "voice": "class:gym_trainer#2",
+      "file": "class+gym_trainer#2/map+Turffield_StadiumMission.galar_gym_trainer_cole.after.0.ogg",
+      "textHash": "42d2979a",
+      "fileHash": "ae9f366f",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1011727302
+    },
+    {
+      "key": "map:Turffield_StadiumMission.galar_gym_trainer_cole.before.0",
+      "voice": "class:gym_trainer#2",
+      "file": "class+gym_trainer#2/map+Turffield_StadiumMission.galar_gym_trainer_cole.before.0.ogg",
+      "textHash": "09245b24",
+      "fileHash": "d85e7819",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2143342081
+    },
+    {
+      "key": "map:Ballonlea_StadiumMission.galar_gym_trainer_luned.after.0",
+      "voice": "class:gym_trainer#3",
+      "file": "class+gym_trainer#3/map+Ballonlea_StadiumMission.galar_gym_trainer_luned.after.0.ogg",
+      "textHash": "b54eb284",
+      "fileHash": "f9792333",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1333342632
+    },
+    {
+      "key": "map:Ballonlea_StadiumMission.galar_gym_trainer_luned.before.0",
+      "voice": "class:gym_trainer#3",
+      "file": "class+gym_trainer#3/map+Ballonlea_StadiumMission.galar_gym_trainer_luned.before.0.ogg",
+      "textHash": "357606ac",
+      "fileHash": "47892d99",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1519604151
+    },
+    {
+      "key": "map:StowOnSide_StadiumMission.galar_gym_trainer_cerys.after.0",
+      "voice": "class:gym_trainer#3",
+      "file": "class+gym_trainer#3/map+StowOnSide_StadiumMission.galar_gym_trainer_cerys.after.0.ogg",
+      "textHash": "8d9e554e",
+      "fileHash": "379d9d62",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 473357085
+    },
+    {
+      "key": "map:StowOnSide_StadiumMission.galar_gym_trainer_cerys.before.0",
+      "voice": "class:gym_trainer#3",
+      "file": "class+gym_trainer#3/map+StowOnSide_StadiumMission.galar_gym_trainer_cerys.before.0.ogg",
+      "textHash": "20f86bf4",
+      "fileHash": "a6c4c3cb",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 666724964
     },
     {
       "key": "world:unova_route_7.6.before.0",
@@ -52788,6 +53490,24 @@
       "seed": 1524773291
     },
     {
+      "key": "map:GalarMine2.galar_yell_grunt_1.after.0",
+      "voice": "class:team_yell#2",
+      "file": "class+team_yell#2/map+GalarMine2.galar_yell_grunt_1.after.0.ogg",
+      "textHash": "9ee58b01",
+      "fileHash": "9249404a",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 901609607
+    },
+    {
+      "key": "map:GalarMine2.galar_yell_grunt_1.before.0",
+      "voice": "class:team_yell#2",
+      "file": "class+team_yell#2/map+GalarMine2.galar_yell_grunt_1.before.0.ogg",
+      "textHash": "6d97744c",
+      "fileHash": "cf5d0f17",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1220378210
+    },
+    {
       "key": "world:route_110.cycling_triathlete_m_3.after.0",
       "voice": "class:triathlete#1",
       "file": "class+triathlete#1/world+route_110.cycling_triathlete_m_3.after.0.ogg",
@@ -55315,6 +56035,42 @@
       "fileHash": "74515cc2",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 204472879
+    },
+    {
+      "key": "map:GalarMine.galar_worker_morris.after.0",
+      "voice": "class:worker#3",
+      "file": "class+worker#3/map+GalarMine.galar_worker_morris.after.0.ogg",
+      "textHash": "afc174b3",
+      "fileHash": "43050b21",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 720972293
+    },
+    {
+      "key": "map:GalarMine.galar_worker_morris.before.0",
+      "voice": "class:worker#3",
+      "file": "class+worker#3/map+GalarMine.galar_worker_morris.before.0.ogg",
+      "textHash": "90f5e320",
+      "fileHash": "c0fac430",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 367751948
+    },
+    {
+      "key": "map:GalarMine2.galar_worker_hale.after.0",
+      "voice": "class:worker#3",
+      "file": "class+worker#3/map+GalarMine2.galar_worker_hale.after.0.ogg",
+      "textHash": "f2e98b7e",
+      "fileHash": "597c2a47",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1221957881
+    },
+    {
+      "key": "map:GalarMine2.galar_worker_hale.before.0",
+      "voice": "class:worker#3",
+      "file": "class+worker#3/map+GalarMine2.galar_worker_hale.before.0.ogg",
+      "textHash": "e0775233",
+      "fileHash": "9710e027",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 78326224
     },
     {
       "key": "world:clay_tunnel_2.1.after.0",
@@ -65271,6 +66027,42 @@
       "seed": 99530615
     },
     {
+      "key": "script:wild_area_rolling_fields.DiggingDuo#2.0",
+      "voice": "digging_brother",
+      "file": "digging_brother/script+wild_area_rolling_fields.DiggingDuo#2.0.ogg",
+      "textHash": "bf0462a8",
+      "fileHash": "58a070d1",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1829281419
+    },
+    {
+      "key": "script:wild_area_rolling_fields.DiggingDuo#4.0",
+      "voice": "digging_brother",
+      "file": "digging_brother/script+wild_area_rolling_fields.DiggingDuo#4.0.ogg",
+      "textHash": "cdaa9530",
+      "fileHash": "4922c852",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 4427753
+    },
+    {
+      "key": "script:wild_area_rolling_fields.DiggingDuo#5.0",
+      "voice": "digging_brother",
+      "file": "digging_brother/script+wild_area_rolling_fields.DiggingDuo#5.0.ogg",
+      "textHash": "1ff67bc5",
+      "fileHash": "1a8d4679",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 141147846
+    },
+    {
+      "key": "script:wild_area_rolling_fields.DiggingDuo#6.0",
+      "voice": "digging_brother",
+      "file": "digging_brother/script+wild_area_rolling_fields.DiggingDuo#6.0.ogg",
+      "textHash": "54029792",
+      "fileHash": "dddd8ee0",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1352669623
+    },
+    {
       "key": "map:LumioseCity_PrStudio.director.dialog.0",
       "voice": "director",
       "file": "director/map+LumioseCity_PrStudio.director.dialog.0.ogg",
@@ -72669,6 +73461,33 @@
       "seed": 1586407997
     },
     {
+      "key": "script:Hulbury_StadiumMission.MissionSwitch1#1.0",
+      "voice": "gatekeeper",
+      "file": "gatekeeper/script+Hulbury_StadiumMission.MissionSwitch1#1.0.ogg",
+      "textHash": "a26776c0",
+      "fileHash": "d6562201",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 865935639
+    },
+    {
+      "key": "script:Hulbury_StadiumMission.MissionSwitch2#1.0",
+      "voice": "gatekeeper",
+      "file": "gatekeeper/script+Hulbury_StadiumMission.MissionSwitch2#1.0.ogg",
+      "textHash": "b36fff2c",
+      "fileHash": "6f054e43",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2128377250
+    },
+    {
+      "key": "script:Hulbury_StadiumMission.MissionSwitch3#1.0",
+      "voice": "gatekeeper",
+      "file": "gatekeeper/script+Hulbury_StadiumMission.MissionSwitch3#1.0.ogg",
+      "textHash": "5885103d",
+      "fileHash": "03607ac8",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1987573813
+    },
+    {
       "key": "script:giant_chasm_6.Ghetsis#1.0",
       "voice": "ghetsis",
       "file": "ghetsis/script+giant_chasm_6.Ghetsis#1.0.ogg",
@@ -74271,6 +75090,51 @@
       "seed": 1365379405
     },
     {
+      "key": "script:Circhester_StadiumPitch.Gordie#1.0",
+      "voice": "gordie",
+      "file": "gordie/script+Circhester_StadiumPitch.Gordie#1.0.ogg",
+      "textHash": "487d549c",
+      "fileHash": "63d774f9",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 30307297
+    },
+    {
+      "key": "script:Circhester_StadiumPitch.Gordie#2.0",
+      "voice": "gordie",
+      "file": "gordie/script+Circhester_StadiumPitch.Gordie#2.0.ogg",
+      "textHash": "80a1d44d",
+      "fileHash": "291b3ba1",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2068219876
+    },
+    {
+      "key": "script:Circhester_StadiumPitch.Gordie#3.0",
+      "voice": "gordie",
+      "file": "gordie/script+Circhester_StadiumPitch.Gordie#3.0.ogg",
+      "textHash": "a094d501",
+      "fileHash": "d6e26b4b",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 794739759
+    },
+    {
+      "key": "script:Circhester_StadiumPitch.Gordie#4.0",
+      "voice": "gordie",
+      "file": "gordie/script+Circhester_StadiumPitch.Gordie#4.0.ogg",
+      "textHash": "275e5644",
+      "fileHash": "a6942529",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 925226834
+    },
+    {
+      "key": "script:Circhester_StadiumPitch.Gordie#6.0",
+      "voice": "gordie",
+      "file": "gordie/script+Circhester_StadiumPitch.Gordie#6.0.ogg",
+      "textHash": "3605f656",
+      "fileHash": "5d6a95d2",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 252711608
+    },
+    {
       "key": "script:KalosRoute7_BattleChateau.Guest#50.0",
       "voice": "grant",
       "file": "grant/script+KalosRoute7_BattleChateau.Guest#50.0.ogg",
@@ -74800,6 +75664,150 @@
       "fileHash": "95ea12f1",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 1525347657
+    },
+    {
+      "key": "script:Circhester_StadiumMission.MissionGate1#1.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+Circhester_StadiumMission.MissionGate1#1.0.ogg",
+      "textHash": "e410eb7f",
+      "fileHash": "e0195dcb",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1218382823
+    },
+    {
+      "key": "script:Circhester_StadiumMission.MissionGate1#3.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+Circhester_StadiumMission.MissionGate1#3.0.ogg",
+      "textHash": "d1292041",
+      "fileHash": "30068c7d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 206170009
+    },
+    {
+      "key": "script:Circhester_StadiumMission.MissionGate2#1.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+Circhester_StadiumMission.MissionGate2#1.0.ogg",
+      "textHash": "e419a0ab",
+      "fileHash": "0b1858ac",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 690350706
+    },
+    {
+      "key": "script:Circhester_StadiumMission.MissionGate2#3.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+Circhester_StadiumMission.MissionGate2#3.0.ogg",
+      "textHash": "5abde929",
+      "fileHash": "2f22b1f9",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1444161880
+    },
+    {
+      "key": "script:Circhester_StadiumMission.MissionGate3#1.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+Circhester_StadiumMission.MissionGate3#1.0.ogg",
+      "textHash": "8df3874d",
+      "fileHash": "b241ebfc",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1119639877
+    },
+    {
+      "key": "script:Circhester_StadiumMission.MissionGate3#3.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+Circhester_StadiumMission.MissionGate3#3.0.ogg",
+      "textHash": "eb39c63e",
+      "fileHash": "ae5ab2dd",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 965907
+    },
+    {
+      "key": "script:Hammerlocke_StadiumMission.MissionGate1#1.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+Hammerlocke_StadiumMission.MissionGate1#1.0.ogg",
+      "textHash": "0ab3f56e",
+      "fileHash": "d49a4389",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1728564607
+    },
+    {
+      "key": "script:Hammerlocke_StadiumMission.MissionGate2#1.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+Hammerlocke_StadiumMission.MissionGate2#1.0.ogg",
+      "textHash": "b6f95b6e",
+      "fileHash": "dd0b9ba4",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1815229770
+    },
+    {
+      "key": "script:Hammerlocke_StadiumMission.MissionGate3#1.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+Hammerlocke_StadiumMission.MissionGate3#1.0.ogg",
+      "textHash": "7516e2cc",
+      "fileHash": "7c48b4ef",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1126614781
+    },
+    {
+      "key": "script:Motostoke_StadiumMission.MissionGate#1.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+Motostoke_StadiumMission.MissionGate#1.0.ogg",
+      "textHash": "6af72ff9",
+      "fileHash": "6db677fa",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1327631979
+    },
+    {
+      "key": "script:StowOnSide_StadiumMission.MissionGate1#1.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+StowOnSide_StadiumMission.MissionGate1#1.0.ogg",
+      "textHash": "5e129141",
+      "fileHash": "e7892338",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1208446820
+    },
+    {
+      "key": "script:StowOnSide_StadiumMission.MissionGate1#3.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+StowOnSide_StadiumMission.MissionGate1#3.0.ogg",
+      "textHash": "b1bba3de",
+      "fileHash": "379c0f6b",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 41081182
+    },
+    {
+      "key": "script:StowOnSide_StadiumMission.MissionGate2#1.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+StowOnSide_StadiumMission.MissionGate2#1.0.ogg",
+      "textHash": "f669759a",
+      "fileHash": "58cc7ebb",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 485803781
+    },
+    {
+      "key": "script:StowOnSide_StadiumMission.MissionGate2#3.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+StowOnSide_StadiumMission.MissionGate2#3.0.ogg",
+      "textHash": "a8e4f549",
+      "fileHash": "f1df3f70",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1514613459
+    },
+    {
+      "key": "script:StowOnSide_StadiumMission.MissionGate3#1.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+StowOnSide_StadiumMission.MissionGate3#1.0.ogg",
+      "textHash": "04bfe23b",
+      "fileHash": "b24e2113",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 56514610
+    },
+    {
+      "key": "script:StowOnSide_StadiumMission.MissionGate3#3.0",
+      "voice": "gym_trainer",
+      "file": "gym_trainer/script+StowOnSide_StadiumMission.MissionGate3#3.0.ogg",
+      "textHash": "727ef9f0",
+      "fileHash": "4c797f8d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 810325784
     },
     {
       "key": "script:goldenrod.GymTrainer#1.0",
@@ -76206,6 +77214,177 @@
       "seed": 1538830704
     },
     {
+      "key": "map:Motostoke_Stadium.hop_lobby.dialog.0",
+      "voice": "hop",
+      "file": "hop/map+Motostoke_Stadium.hop_lobby.dialog.0.ogg",
+      "textHash": "ac0ca631",
+      "fileHash": "81e2cb22",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 455314939
+    },
+    {
+      "key": "map:Motostoke_StadiumPitch.hop_pitch.dialog.0",
+      "voice": "hop",
+      "file": "hop/map+Motostoke_StadiumPitch.hop_pitch.dialog.0.ogg",
+      "textHash": "22c95403",
+      "fileHash": "90128f32",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1331200439
+    },
+    {
+      "key": "map:Wyndon_EnergyPlant.hop_plant.dialog.0",
+      "voice": "hop",
+      "file": "hop/map+Wyndon_EnergyPlant.hop_plant.dialog.0.ogg",
+      "textHash": "36345553",
+      "fileHash": "8a3fb4c5",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 2145970272
+    },
+    {
+      "key": "script:Hammerlocke_StadiumPitch.Sordward#10.0",
+      "voice": "hop",
+      "file": "hop/script+Hammerlocke_StadiumPitch.Sordward#10.0.ogg",
+      "textHash": "44396db5",
+      "fileHash": "402ec63e",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 441049057
+    },
+    {
+      "key": "script:Motostoke_Stadium.OnEnter#10.0",
+      "voice": "hop",
+      "file": "hop/script+Motostoke_Stadium.OnEnter#10.0.ogg",
+      "textHash": "1b180304",
+      "fileHash": "3ef47ea2",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1834456023
+    },
+    {
+      "key": "script:Motostoke_Stadium.OnEnter#5.0",
+      "voice": "hop",
+      "file": "hop/script+Motostoke_Stadium.OnEnter#5.0.ogg",
+      "textHash": "13ac7c16",
+      "fileHash": "b460283a",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 724753507
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.OnEnter#14.0",
+      "voice": "hop",
+      "file": "hop/script+Motostoke_StadiumPitch.OnEnter#14.0.ogg",
+      "textHash": "fe14d2f9",
+      "fileHash": "0d46afe7",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1447786447
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.Shielbert#5.0",
+      "voice": "hop",
+      "file": "hop/script+Motostoke_StadiumPitch.Shielbert#5.0.ogg",
+      "textHash": "dbc82cbc",
+      "fileHash": "419e46c5",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1494810898
+    },
+    {
+      "key": "script:Wyndon_EnergyPlant.OnEnter#10.0",
+      "voice": "hop",
+      "file": "hop/script+Wyndon_EnergyPlant.OnEnter#10.0.ogg",
+      "textHash": "a68031c4",
+      "fileHash": "e4f44a98",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1637252053
+    },
+    {
+      "key": "script:Wyndon_EnergyPlant.OnEnter#12.0",
+      "voice": "hop",
+      "file": "hop/script+Wyndon_EnergyPlant.OnEnter#12.0.ogg",
+      "textHash": "27f12c02",
+      "fileHash": "744f6fe4",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1526304739
+    },
+    {
+      "key": "script:Wyndon_EnergyPlant.OnEnter#14.0",
+      "voice": "hop",
+      "file": "hop/script+Wyndon_EnergyPlant.OnEnter#14.0.ogg",
+      "textHash": "cf453f7c",
+      "fileHash": "3b1a42d9",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1534940641
+    },
+    {
+      "key": "script:Wyndon_Stadium.OnEnter#2.0",
+      "voice": "hop",
+      "file": "hop/script+Wyndon_Stadium.OnEnter#2.0.ogg",
+      "textHash": "f1b132a6",
+      "fileHash": "4e526139",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1026813174
+    },
+    {
+      "key": "script:Wyndon_Stadium.OnEnter#3.0",
+      "voice": "hop",
+      "file": "hop/script+Wyndon_Stadium.OnEnter#3.0.ogg",
+      "textHash": "929e7d9a",
+      "fileHash": "c937f8c8",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1051126169
+    },
+    {
+      "key": "script:Wyndon_Stadium.OnEnter#4.0",
+      "voice": "hop",
+      "file": "hop/script+Wyndon_Stadium.OnEnter#4.0.ogg",
+      "textHash": "56be19a2",
+      "fileHash": "228b2154",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1953346832
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Hop#1.0",
+      "voice": "hop",
+      "file": "hop/script+Wyndon_StadiumPitch.Hop#1.0.ogg",
+      "textHash": "bc2c3f88",
+      "fileHash": "0234c8e1",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1135888409
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Hop#2.0",
+      "voice": "hop",
+      "file": "hop/script+Wyndon_StadiumPitch.Hop#2.0.ogg",
+      "textHash": "64e42e5a",
+      "fileHash": "8c5d12a6",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1653157852
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Hop#4.0",
+      "voice": "hop",
+      "file": "hop/script+Wyndon_StadiumPitch.Hop#4.0.ogg",
+      "textHash": "95db09bd",
+      "fileHash": "288e0c34",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 864945098
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Hop#5.0",
+      "voice": "hop",
+      "file": "hop/script+Wyndon_StadiumPitch.Hop#5.0.ogg",
+      "textHash": "8c82a0fa",
+      "fileHash": "103a2226",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1770899309
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Hop#6.0",
+      "voice": "hop",
+      "file": "hop/script+Wyndon_StadiumPitch.Hop#6.0.ogg",
+      "textHash": "829f332d",
+      "fileHash": "1c49078e",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 2038109072
+    },
+    {
       "key": "script:circhester.HerosBath#5.0",
       "voice": "hop",
       "file": "hop/script+circhester.HerosBath#5.0.ogg",
@@ -76458,6 +77637,15 @@
       "seed": 1979192082
     },
     {
+      "key": "script:slumbering_weald.Legend#10.0",
+      "voice": "hop",
+      "file": "hop/script+slumbering_weald.Legend#10.0.ogg",
+      "textHash": "c5ed9c0a",
+      "fileHash": "02df7f59",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 788152788
+    },
+    {
       "key": "script:slumbering_weald.Legend#2.0",
       "voice": "hop",
       "file": "hop/script+slumbering_weald.Legend#2.0.ogg",
@@ -76465,6 +77653,33 @@
       "fileHash": "cdf80217",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
       "seed": 1034829487
+    },
+    {
+      "key": "script:slumbering_weald.Legend#3.0",
+      "voice": "hop",
+      "file": "hop/script+slumbering_weald.Legend#3.0.ogg",
+      "textHash": "6e5a9f82",
+      "fileHash": "39791252",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 160825956
+    },
+    {
+      "key": "script:slumbering_weald.Legend#7.0",
+      "voice": "hop",
+      "file": "hop/script+slumbering_weald.Legend#7.0.ogg",
+      "textHash": "fca50d54",
+      "fileHash": "bcaf2275",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 492801336
+    },
+    {
+      "key": "script:slumbering_weald.Legend#9.0",
+      "voice": "hop",
+      "file": "hop/script+slumbering_weald.Legend#9.0.ogg",
+      "textHash": "9cdc58db",
+      "fileHash": "19f04cfd",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 373747318
     },
     {
       "key": "script:slumbering_weald.Shadow#1.0",
@@ -76584,6 +77799,87 @@
       "seed": 767556496
     },
     {
+      "key": "script:wild_area_meetup_spot.OnEnter#1.0",
+      "voice": "hop",
+      "file": "hop/script+wild_area_meetup_spot.OnEnter#1.0.ogg",
+      "textHash": "fbd2d2a6",
+      "fileHash": "cda9ae3d",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1618407192
+    },
+    {
+      "key": "script:wild_area_meetup_spot.OnEnter#2.0",
+      "voice": "hop",
+      "file": "hop/script+wild_area_meetup_spot.OnEnter#2.0.ogg",
+      "textHash": "7f25033b",
+      "fileHash": "882d01d7",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 362126005
+    },
+    {
+      "key": "script:wild_area_meetup_spot.OnEnter#3.0",
+      "voice": "hop",
+      "file": "hop/script+wild_area_meetup_spot.OnEnter#3.0.ogg",
+      "textHash": "d2027483",
+      "fileHash": "a1459215",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 864596018
+    },
+    {
+      "key": "script:wyndon.WyndonArrival#1.0",
+      "voice": "hop",
+      "file": "hop/script+wyndon.WyndonArrival#1.0.ogg",
+      "textHash": "bd3fc955",
+      "fileHash": "5cf4eaf8",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 276946874
+    },
+    {
+      "key": "script:wyndon.WyndonArrival#7.0",
+      "voice": "hop",
+      "file": "hop/script+wyndon.WyndonArrival#7.0.ogg",
+      "textHash": "2a251204",
+      "fileHash": "946636a0",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1091754124
+    },
+    {
+      "key": "map:Postwick_HopsHouse.hops_mum.dialog.0",
+      "voice": "hops_mum",
+      "file": "hops_mum/map+Postwick_HopsHouse.hops_mum.dialog.0.ogg",
+      "textHash": "2058f990",
+      "fileHash": "cdd0e6c1",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1905879667
+    },
+    {
+      "key": "script:Postwick_HopsHouse.HopsMum#1.0",
+      "voice": "hops_mum",
+      "file": "hops_mum/script+Postwick_HopsHouse.HopsMum#1.0.ogg",
+      "textHash": "e50afbc3",
+      "fileHash": "321c7107",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1968798847
+    },
+    {
+      "key": "script:Postwick_HopsHouse.HopsMum#2.0",
+      "voice": "hops_mum",
+      "file": "hops_mum/script+Postwick_HopsHouse.HopsMum#2.0.ogg",
+      "textHash": "d939b09a",
+      "fileHash": "7fc1e4ab",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 314846894
+    },
+    {
+      "key": "script:Postwick_HopsHouse.HopsMum#3.0",
+      "voice": "hops_mum",
+      "file": "hops_mum/script+Postwick_HopsHouse.HopsMum#3.0.ogg",
+      "textHash": "e5496446",
+      "fileHash": "28cc5607",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2127550705
+    },
+    {
       "key": "script:ResortAreaRibbonSyndicate1F.Hostess#1.0",
       "voice": "hostess",
       "file": "hostess/script+ResortAreaRibbonSyndicate1F.Hostess#1.0.ogg",
@@ -76609,6 +77905,24 @@
       "fileHash": "1c35176b",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 950692179
+    },
+    {
+      "key": "script:Motostoke_Hotel.HotelClerk#1.0",
+      "voice": "hotel_clerk",
+      "file": "hotel_clerk/script+Motostoke_Hotel.HotelClerk#1.0.ogg",
+      "textHash": "b803122e",
+      "fileHash": "ccf8d0a5",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 287934376
+    },
+    {
+      "key": "script:Motostoke_Hotel.HotelClerk#2.0",
+      "voice": "hotel_clerk",
+      "file": "hotel_clerk/script+Motostoke_Hotel.HotelClerk#2.0.ogg",
+      "textHash": "97cd1d78",
+      "fileHash": "a112f27f",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1573135429
     },
     {
       "key": "script:olivine_lighthouse_2f.Huey#1.0",
@@ -79390,6 +80704,60 @@
       "fileHash": "daf3c075",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 1661817992
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.Kabu#1.0",
+      "voice": "kabu",
+      "file": "kabu/script+Motostoke_StadiumPitch.Kabu#1.0.ogg",
+      "textHash": "7086d848",
+      "fileHash": "d80574e5",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1056169069
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.Kabu#2.0",
+      "voice": "kabu",
+      "file": "kabu/script+Motostoke_StadiumPitch.Kabu#2.0.ogg",
+      "textHash": "899c17d1",
+      "fileHash": "794a83dd",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1323378832
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.Kabu#3.0",
+      "voice": "kabu",
+      "file": "kabu/script+Motostoke_StadiumPitch.Kabu#3.0.ogg",
+      "textHash": "5e6050b8",
+      "fileHash": "a459a48b",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2084978747
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.Kabu#4.0",
+      "voice": "kabu",
+      "file": "kabu/script+Motostoke_StadiumPitch.Kabu#4.0.ogg",
+      "textHash": "226217a2",
+      "fileHash": "ba7616b0",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 396845174
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.Kabu#6.0",
+      "voice": "kabu",
+      "file": "kabu/script+Motostoke_StadiumPitch.Kabu#6.0.ogg",
+      "textHash": "0a386178",
+      "fileHash": "15812d5e",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 938427612
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.Kabu#7.0",
+      "voice": "kabu",
+      "file": "kabu/script+Motostoke_StadiumPitch.Kabu#7.0.ogg",
+      "textHash": "aa2920d2",
+      "fileHash": "93324824",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1433370983
     },
     {
       "key": "script:AlolaLeague_KahiliRoom.League#1.0",
@@ -83280,6 +84648,267 @@
       "seed": 633621981
     },
     {
+      "key": "script:hammerlocke.StadiumShut#1.0",
+      "voice": "league_staff",
+      "file": "league_staff/script+hammerlocke.StadiumShut#1.0.ogg",
+      "textHash": "b97b9155",
+      "fileHash": "5b8eb26d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1273298624
+    },
+    {
+      "key": "script:hulbury.MineTwoShut#1.0",
+      "voice": "league_staff",
+      "file": "league_staff/script+hulbury.MineTwoShut#1.0.ogg",
+      "textHash": "ca448681",
+      "fileHash": "7eb33581",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 300735857
+    },
+    {
+      "key": "script:motostoke.MineTwoShut#1.0",
+      "voice": "league_staff",
+      "file": "league_staff/script+motostoke.MineTwoShut#1.0.ogg",
+      "textHash": "97487c0b",
+      "fileHash": "a2dd03cb",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1914369083
+    },
+    {
+      "key": "script:motostoke.WestGate#1.0",
+      "voice": "league_staff",
+      "file": "league_staff/script+motostoke.WestGate#1.0.ogg",
+      "textHash": "46e71866",
+      "fileHash": "97e383ae",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 452683016
+    },
+    {
+      "key": "script:wild_area_motostoke_riverbank.MotostokeSteps#1.0",
+      "voice": "league_steward",
+      "file": "league_steward/script+wild_area_motostoke_riverbank.MotostokeSteps#1.0.ogg",
+      "textHash": "4edc5a60",
+      "fileHash": "17bda03d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 606478774
+    },
+    {
+      "key": "script:wild_area_motostoke_riverbank.MotostokeSteps#2.0",
+      "voice": "league_steward",
+      "file": "league_steward/script+wild_area_motostoke_riverbank.MotostokeSteps#2.0.ogg",
+      "textHash": "8ab8496a",
+      "fileHash": "f2569dcc",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1643004583
+    },
+    {
+      "key": "script:wild_area_motostoke_riverbank.MotostokeSteps#4.0",
+      "voice": "league_steward",
+      "file": "league_steward/script+wild_area_motostoke_riverbank.MotostokeSteps#4.0.ogg",
+      "textHash": "919a05a4",
+      "fileHash": "38967d7b",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1265802669
+    },
+    {
+      "key": "script:wild_area_motostoke_riverbank.MotostokeSteps#5.0",
+      "voice": "league_steward",
+      "file": "league_steward/script+wild_area_motostoke_riverbank.MotostokeSteps#5.0.ogg",
+      "textHash": "fe9ebec8",
+      "fileHash": "6453eb04",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 359848458
+    },
+    {
+      "key": "map:Motostoke_StadiumPitch.leon_pitch.dialog.0",
+      "voice": "leon",
+      "file": "leon/map+Motostoke_StadiumPitch.leon_pitch.dialog.0.ogg",
+      "textHash": "d9e0ffdf",
+      "fileHash": "49b11719",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 581212928
+    },
+    {
+      "key": "map:Wyndon_EnergyPlant.leon_plant.dialog.0",
+      "voice": "leon",
+      "file": "leon/map+Wyndon_EnergyPlant.leon_plant.dialog.0.ogg",
+      "textHash": "5afaaa86",
+      "fileHash": "b2ad47b0",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 2088043739
+    },
+    {
+      "key": "script:Hammerlocke_StadiumPitch.Sordward#4.0",
+      "voice": "leon",
+      "file": "leon/script+Hammerlocke_StadiumPitch.Sordward#4.0.ogg",
+      "textHash": "d7fb25e9",
+      "fileHash": "53a7d492",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 114247630
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.OnEnter#10.0",
+      "voice": "leon",
+      "file": "leon/script+Motostoke_StadiumPitch.OnEnter#10.0.ogg",
+      "textHash": "941c3750",
+      "fileHash": "b0573735",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 301648771
+    },
+    {
+      "key": "script:Wyndon_EnergyPlant.OnEnter#17.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_EnergyPlant.OnEnter#17.0.ogg",
+      "textHash": "b240204e",
+      "fileHash": "ee827aac",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1425369572
+    },
+    {
+      "key": "script:Wyndon_EnergyPlant.OnEnter#21.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_EnergyPlant.OnEnter#21.0.ogg",
+      "textHash": "f605a951",
+      "fileHash": "f4d5216d",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1141542777
+    },
+    {
+      "key": "script:Wyndon_EnergyPlant.OnEnter#22.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_EnergyPlant.OnEnter#22.0.ogg",
+      "textHash": "f5a48f57",
+      "fileHash": "b407441e",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1266858556
+    },
+    {
+      "key": "script:Wyndon_EnergyPlant.OnEnter#7.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_EnergyPlant.OnEnter#7.0.ogg",
+      "textHash": "fda9347a",
+      "fileHash": "7597e224",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 954014179
+    },
+    {
+      "key": "script:Wyndon_RoseTower.Ladder#3.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_RoseTower.Ladder#3.0.ogg",
+      "textHash": "cd221246",
+      "fileHash": "b9d8e6a7",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 757169263
+    },
+    {
+      "key": "script:Wyndon_RoseTower.Ladder#9.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_RoseTower.Ladder#9.0.ogg",
+      "textHash": "490fb2a9",
+      "fileHash": "7d0bef61",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 120400089
+    },
+    {
+      "key": "script:Wyndon_RoseTower.LeonTower#1.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_RoseTower.LeonTower#1.0.ogg",
+      "textHash": "0d1c49d5",
+      "fileHash": "95cc7b49",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 53080046
+    },
+    {
+      "key": "script:Wyndon_RoseTower.LeonTower#2.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_RoseTower.LeonTower#2.0.ogg",
+      "textHash": "fb639562",
+      "fileHash": "1e7c9d82",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1707031999
+    },
+    {
+      "key": "script:Wyndon_RoseTower.LeonTower#4.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_RoseTower.LeonTower#4.0.ogg",
+      "textHash": "0b4e5dd8",
+      "fileHash": "532e056b",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1220099429
+    },
+    {
+      "key": "script:Wyndon_RoseTower.LeonTower#6.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_RoseTower.LeonTower#6.0.ogg",
+      "textHash": "8f7eb8f5",
+      "fileHash": "a8059c82",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 550500147
+    },
+    {
+      "key": "script:Wyndon_RoseTower.LeonTower#7.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_RoseTower.LeonTower#7.0.ogg",
+      "textHash": "0718cdec",
+      "fileHash": "787c2961",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 990007880
+    },
+    {
+      "key": "script:Wyndon_RoseTower.LeonTower#8.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_RoseTower.LeonTower#8.0.ogg",
+      "textHash": "33fd3c44",
+      "fileHash": "5d57f7e2",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 723839593
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Leon#1.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_StadiumPitch.Leon#1.0.ogg",
+      "textHash": "10185343",
+      "fileHash": "42c4aaf3",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1893030726
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Leon#2.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_StadiumPitch.Leon#2.0.ogg",
+      "textHash": "1b5d21d4",
+      "fileHash": "ccadd737",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 957068855
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Leon#3.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_StadiumPitch.Leon#3.0.ogg",
+      "textHash": "73c882f7",
+      "fileHash": "01cae0a7",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1210121324
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Leon#4.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_StadiumPitch.Leon#4.0.ogg",
+      "textHash": "b676cf7a",
+      "fileHash": "aa7e5566",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1152674301
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Leon#7.0",
+      "voice": "leon",
+      "file": "leon/script+Wyndon_StadiumPitch.Leon#7.0.ogg",
+      "textHash": "15634d1e",
+      "fileHash": "8128c0ce",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1043053536
+    },
+    {
       "key": "script:galar_route_2.WishingStars#10.0",
       "voice": "leon",
       "file": "leon/script+galar_route_2.WishingStars#10.0.ogg",
@@ -83296,6 +84925,51 @@
       "fileHash": "6a160845",
       "engine": "Gemini gemini-2.5-pro-preview-tts",
       "seed": 785173147
+    },
+    {
+      "key": "script:hammerlocke.LeonInHammerlocke#3.0",
+      "voice": "leon",
+      "file": "leon/script+hammerlocke.LeonInHammerlocke#3.0.ogg",
+      "textHash": "e6ce8005",
+      "fileHash": "1ec2a594",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1483919684
+    },
+    {
+      "key": "script:hammerlocke.LeonInHammerlocke#4.0",
+      "voice": "leon",
+      "file": "leon/script+hammerlocke.LeonInHammerlocke#4.0.ogg",
+      "textHash": "282f7790",
+      "fileHash": "0508e529",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1303796917
+    },
+    {
+      "key": "script:hammerlocke.LeonInHammerlocke#5.0",
+      "voice": "leon",
+      "file": "leon/script+hammerlocke.LeonInHammerlocke#5.0.ogg",
+      "textHash": "50a759f5",
+      "fileHash": "47301699",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1806266930
+    },
+    {
+      "key": "script:slumbering_weald.Shadow#11.0",
+      "voice": "leon",
+      "file": "leon/script+slumbering_weald.Shadow#11.0.ogg",
+      "textHash": "06f754df",
+      "fileHash": "5f72b3f3",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 119404892
+    },
+    {
+      "key": "script:slumbering_weald.Shadow#12.0",
+      "voice": "leon",
+      "file": "leon/script+slumbering_weald.Shadow#12.0.ogg",
+      "textHash": "ea7b5894",
+      "fileHash": "e4825475",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1749619097
     },
     {
       "key": "script:wedgehurst.LeonArrives#12.0",
@@ -83341,6 +85015,33 @@
       "fileHash": "37d23650",
       "engine": "Gemini gemini-2.5-pro-preview-tts",
       "seed": 597228465
+    },
+    {
+      "key": "script:wyndon.WyndonArrival#3.0",
+      "voice": "leon",
+      "file": "leon/script+wyndon.WyndonArrival#3.0.ogg",
+      "textHash": "de797095",
+      "fileHash": "c8ddc500",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1116126720
+    },
+    {
+      "key": "script:wyndon.WyndonArrival#4.0",
+      "voice": "leon",
+      "file": "leon/script+wyndon.WyndonArrival#4.0.ogg",
+      "textHash": "aa3e9f57",
+      "fileHash": "7b47c03f",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1306280201
+    },
+    {
+      "key": "script:wyndon.WyndonArrival#5.0",
+      "voice": "leon",
+      "file": "leon/script+wyndon.WyndonArrival#5.0.ogg",
+      "textHash": "ecac0277",
+      "fileHash": "7e4370d4",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 327548774
     },
     {
       "key": "map:MalieCity_Library.librarian.dialog.0",
@@ -84574,6 +86275,15 @@
       "fileHash": "ae4e3ed2",
       "engine": "Gemini gemini-2.5-pro-preview-tts",
       "seed": 504186129
+    },
+    {
+      "key": "map:Motostoke_PokemonCenter.challenger.dialog.0",
+      "voice": "look:ace_trainer_m#2",
+      "file": "look+ace_trainer_m#2/map+Motostoke_PokemonCenter.challenger.dialog.0.ogg",
+      "textHash": "639f4fab",
+      "fileHash": "551c3bce",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 539461759
     },
     {
       "key": "world:jubilife_city.ace_trainer_m_3.dialog.0",
@@ -119838,6 +121548,24 @@
       "seed": 1980484925
     },
     {
+      "key": "script:Ballonlea_Stadium.GymGuide#1.0",
+      "voice": "look:gym_guide#2",
+      "file": "look+gym_guide#2/script+Ballonlea_Stadium.GymGuide#1.0.ogg",
+      "textHash": "42bfae70",
+      "fileHash": "06f26fdf",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 928101902
+    },
+    {
+      "key": "script:Ballonlea_Stadium.GymGuide#2.0",
+      "voice": "look:gym_guide#2",
+      "file": "look+gym_guide#2/script+Ballonlea_Stadium.GymGuide#2.0.ogg",
+      "textHash": "7f54309e",
+      "fileHash": "19400994",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 2049996383
+    },
+    {
       "key": "script:CanalaveGym.GymGuide#1.0",
       "voice": "look:gym_guide#2",
       "file": "look+gym_guide#2/script+CanalaveGym.GymGuide#1.0.ogg",
@@ -119872,6 +121600,33 @@
       "fileHash": "d903c027",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 1082657309
+    },
+    {
+      "key": "script:Circhester_Stadium.GymGuide#1.0",
+      "voice": "look:gym_guide#2",
+      "file": "look+gym_guide#2/script+Circhester_Stadium.GymGuide#1.0.ogg",
+      "textHash": "126ff6e9",
+      "fileHash": "4b63458d",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 542098012
+    },
+    {
+      "key": "script:Circhester_Stadium.GymGuide#2.0",
+      "voice": "look:gym_guide#2",
+      "file": "look+gym_guide#2/script+Circhester_Stadium.GymGuide#2.0.ogg",
+      "textHash": "a10f671e",
+      "fileHash": "d3f1c700",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 24828569
+    },
+    {
+      "key": "script:Circhester_Stadium.GymGuide#3.0",
+      "voice": "look:gym_guide#2",
+      "file": "look+gym_guide#2/script+Circhester_Stadium.GymGuide#3.0.ogg",
+      "textHash": "62e668b7",
+      "fileHash": "e3d32172",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 515574
     },
     {
       "key": "script:HearthomeGym.GymGuide#1.0",
@@ -119946,6 +121701,33 @@
       "seed": 518102604
     },
     {
+      "key": "script:StowOnSide_Stadium.GymGuide#1.0",
+      "voice": "look:gym_guide#2",
+      "file": "look+gym_guide#2/script+StowOnSide_Stadium.GymGuide#1.0.ogg",
+      "textHash": "748d5401",
+      "fileHash": "3dfb020f",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 441367345
+    },
+    {
+      "key": "script:StowOnSide_Stadium.GymGuide#2.0",
+      "voice": "look:gym_guide#2",
+      "file": "look+gym_guide#2/script+StowOnSide_Stadium.GymGuide#2.0.ogg",
+      "textHash": "3e3ce1a4",
+      "fileHash": "e2a578b4",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 812105076
+    },
+    {
+      "key": "script:StowOnSide_Stadium.GymGuide#3.0",
+      "voice": "look:gym_guide#2",
+      "file": "look+gym_guide#2/script+StowOnSide_Stadium.GymGuide#3.0.ogg",
+      "textHash": "f7575a9e",
+      "fileHash": "2ae7a196",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 282615487
+    },
+    {
       "key": "script:VeilstoneGym.GymGuide#1.0",
       "voice": "look:gym_guide#2",
       "file": "look+gym_guide#2/script+VeilstoneGym.GymGuide#1.0.ogg",
@@ -119980,6 +121762,24 @@
       "fileHash": "7c65cd1f",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 1786642191
+    },
+    {
+      "key": "script:Wyndon_Stadium.CupGuide#1.0",
+      "voice": "look:gym_guide#2",
+      "file": "look+gym_guide#2/script+Wyndon_Stadium.CupGuide#1.0.ogg",
+      "textHash": "14ca0b94",
+      "fileHash": "d26f4841",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 2074904924
+    },
+    {
+      "key": "script:Wyndon_Stadium.CupGuide#2.0",
+      "voice": "look:gym_guide#2",
+      "file": "look+gym_guide#2/script+Wyndon_Stadium.CupGuide#2.0.ogg",
+      "textHash": "a23cb0ca",
+      "fileHash": "a16f2991",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1557635481
     },
     {
       "key": "script:aspertia_city_gym.GymGuide#1.0",
@@ -138216,6 +140016,24 @@
       "seed": 506003681
     },
     {
+      "key": "script:common.NextHint#1.0~objective=galarCirchester",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarCirchester.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "2119c4fd",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 698432689
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarDownstairs",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarDownstairs.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "ce99d8b9",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1418289851
+    },
+    {
       "key": "script:common.NextHint#1.0~objective=galarEnergyPlant",
       "voice": "look:nurse#1",
       "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarEnergyPlant.ogg",
@@ -138250,6 +140068,15 @@
       "fileHash": "1dbf63b9",
       "engine": "Gemini gemini-2.5-pro-preview-tts",
       "seed": 49163128
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarGate",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarGate.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "6702ad59",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1661018269
     },
     {
       "key": "script:common.NextHint#1.0~objective=galarHammerlocke",
@@ -138324,6 +140151,15 @@
       "seed": 804520162
     },
     {
+      "key": "script:common.NextHint#1.0~objective=galarLobby",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarLobby.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "ae20828b",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 43027809
+    },
+    {
       "key": "script:common.NextHint#1.0~objective=galarMagnolia",
       "voice": "look:nurse#1",
       "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarMagnolia.ogg",
@@ -138349,6 +140185,15 @@
       "fileHash": "ee9471e9",
       "engine": "Gemini gemini-2.5-pro-preview-tts",
       "seed": 1355542822
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarMineTwo",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarMineTwo.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "cbd6258d",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1908293394
     },
     {
       "key": "script:common.NextHint#1.0~objective=galarMum",
@@ -138378,13 +140223,13 @@
       "seed": 76191631
     },
     {
-      "key": "script:common.NextHint#1.0~objective=galarPiers",
+      "key": "script:common.NextHint#1.0~objective=galarOpal",
       "voice": "look:nurse#1",
-      "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarPiers.ogg",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarOpal.ogg",
       "textHash": "c087d3ac",
-      "fileHash": "ca35c227",
+      "fileHash": "db2b3f5e",
       "engine": "Gemini gemini-2.5-pro-preview-tts",
-      "seed": 68074096
+      "seed": 156797403
     },
     {
       "key": "script:common.NextHint#1.0~objective=galarRaihan",
@@ -138468,6 +140313,24 @@
       "seed": 1154443229
     },
     {
+      "key": "script:common.NextHint#1.0~objective=galarSordward",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarSordward.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "fca9af70",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 690632415
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarSpikemuth",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarSpikemuth.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "e4f52cab",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1704783625
+    },
+    {
       "key": "script:common.NextHint#1.0~objective=galarStation",
       "voice": "look:nurse#1",
       "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarStation.ogg",
@@ -138504,13 +140367,13 @@
       "seed": 135389752
     },
     {
-      "key": "script:common.NextHint#1.0~objective=galarVault",
+      "key": "script:common.NextHint#1.0~objective=galarWeald",
       "voice": "look:nurse#1",
-      "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarVault.ogg",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarWeald.ogg",
       "textHash": "c087d3ac",
-      "fileHash": "63ce489b",
+      "fileHash": "f025bec1",
       "engine": "Gemini gemini-2.5-pro-preview-tts",
-      "seed": 991031317
+      "seed": 607183698
     },
     {
       "key": "script:common.NextHint#1.0~objective=galarWedgehurst",
@@ -138520,6 +140383,15 @@
       "fileHash": "8001bda8",
       "engine": "Gemini gemini-2.5-pro-preview-tts",
       "seed": 1796920645
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarWildArea",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarWildArea.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "0bdbdf4e",
+      "engine": "Gemini gemini-2.5-pro-preview-tts",
+      "seed": 1278268321
     },
     {
       "key": "script:common.NextHint#1.0~objective=galarWooloo",
@@ -142599,6 +144471,24 @@
       "seed": 506003681
     },
     {
+      "key": "script:common.NextHint#1.0~objective=galarCirchester",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarCirchester.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "97498818",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 465852904
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarDownstairs",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarDownstairs.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "630309e7",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1418289851
+    },
+    {
       "key": "script:common.NextHint#1.0~objective=galarEnergyPlant",
       "voice": "look:nurse#2",
       "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarEnergyPlant.ogg",
@@ -142633,6 +144523,15 @@
       "fileHash": "61cdf2aa",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
       "seed": 49163128
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarGate",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarGate.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "b533a834",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1952945439
     },
     {
       "key": "script:common.NextHint#1.0~objective=galarHammerlocke",
@@ -142707,6 +144606,15 @@
       "seed": 804520162
     },
     {
+      "key": "script:common.NextHint#1.0~objective=galarLobby",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarLobby.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "a7ce3f5c",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 43027809
+    },
+    {
       "key": "script:common.NextHint#1.0~objective=galarMagnolia",
       "voice": "look:nurse#2",
       "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarMagnolia.ogg",
@@ -142732,6 +144640,15 @@
       "fileHash": "8df2a0fc",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
       "seed": 1355542822
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarMineTwo",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarMineTwo.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "82e50320",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1943694945
     },
     {
       "key": "script:common.NextHint#1.0~objective=galarMum",
@@ -142761,13 +144678,13 @@
       "seed": 76191631
     },
     {
-      "key": "script:common.NextHint#1.0~objective=galarPiers",
+      "key": "script:common.NextHint#1.0~objective=galarOpal",
       "voice": "look:nurse#2",
-      "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarPiers.ogg",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarOpal.ogg",
       "textHash": "c087d3ac",
-      "fileHash": "30c355b1",
+      "fileHash": "21bb33f4",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
-      "seed": 68074096
+      "seed": 156797403
     },
     {
       "key": "script:common.NextHint#1.0~objective=galarRaihan",
@@ -142851,6 +144768,24 @@
       "seed": 1154443229
     },
     {
+      "key": "script:common.NextHint#1.0~objective=galarSordward",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarSordward.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "4e2bcca9",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 690632415
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarSpikemuth",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarSpikemuth.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "72252fee",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1704783625
+    },
+    {
       "key": "script:common.NextHint#1.0~objective=galarStation",
       "voice": "look:nurse#2",
       "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarStation.ogg",
@@ -142887,13 +144822,13 @@
       "seed": 135389752
     },
     {
-      "key": "script:common.NextHint#1.0~objective=galarVault",
+      "key": "script:common.NextHint#1.0~objective=galarWeald",
       "voice": "look:nurse#2",
-      "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarVault.ogg",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarWeald.ogg",
       "textHash": "c087d3ac",
-      "fileHash": "08716b5f",
+      "fileHash": "b5e6c0e3",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
-      "seed": 991031317
+      "seed": 607183698
     },
     {
       "key": "script:common.NextHint#1.0~objective=galarWedgehurst",
@@ -142903,6 +144838,15 @@
       "fileHash": "91e7e4c9",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
       "seed": 1796920645
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarWildArea",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarWildArea.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "6d786347",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1114560964
     },
     {
       "key": "script:common.NextHint#1.0~objective=galarWooloo",
@@ -153417,6 +155361,15 @@
       "seed": 1485452491
     },
     {
+      "key": "script:Wyndon_RoseTower.TowerDesk#11.0",
+      "voice": "look:receptionist#2",
+      "file": "look+receptionist#2/script+Wyndon_RoseTower.TowerDesk#11.0.ogg",
+      "textHash": "1d916d2f",
+      "fileHash": "6386f164",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1213127242
+    },
+    {
       "key": "script:Wyndon_RoseTower.TowerDesk#12.0",
       "voice": "look:receptionist#2",
       "file": "look+receptionist#2/script+Wyndon_RoseTower.TowerDesk#12.0.ogg",
@@ -156189,6 +158142,33 @@
       "seed": 985242610
     },
     {
+      "key": "map:Circhester_PokemonCenter.challenger.dialog.0",
+      "voice": "look:sailor#2",
+      "file": "look+sailor#2/map+Circhester_PokemonCenter.challenger.dialog.0.ogg",
+      "textHash": "f17bcc22",
+      "fileHash": "b48c85a1",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1867140014
+    },
+    {
+      "key": "map:Hammerlocke_PokemonCenter.challenger.dialog.0",
+      "voice": "look:sailor#2",
+      "file": "look+sailor#2/map+Hammerlocke_PokemonCenter.challenger.dialog.0.ogg",
+      "textHash": "4952498c",
+      "fileHash": "b3bca225",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1742479716
+    },
+    {
+      "key": "map:Hulbury_PokemonCenter.challenger.dialog.0",
+      "voice": "look:sailor#2",
+      "file": "look+sailor#2/map+Hulbury_PokemonCenter.challenger.dialog.0.ogg",
+      "textHash": "7893f025",
+      "fileHash": "519c5aad",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1545758761
+    },
+    {
       "key": "script:CasteliaCity.LibertySailor#1.0",
       "voice": "look:sailor#2",
       "file": "look+sailor#2/script+CasteliaCity.LibertySailor#1.0.ogg",
@@ -157035,6 +159015,24 @@
       "seed": 599322026
     },
     {
+      "key": "map:Spikemuth_PokemonCenter.challenger.dialog.0",
+      "voice": "look:sailor#3",
+      "file": "look+sailor#3/map+Spikemuth_PokemonCenter.challenger.dialog.0.ogg",
+      "textHash": "43e5b779",
+      "fileHash": "2ad62d4b",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 490764136
+    },
+    {
+      "key": "map:StowOnSide_PokemonCenter.challenger.dialog.0",
+      "voice": "look:sailor#3",
+      "file": "look+sailor#3/map+StowOnSide_PokemonCenter.challenger.dialog.0.ogg",
+      "textHash": "abf41b14",
+      "fileHash": "bbe8a440",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1779841253
+    },
+    {
       "key": "script:aether_paradise.Ferry#1.0",
       "voice": "look:sailor#3",
       "file": "look+sailor#3/script+aether_paradise.Ferry#1.0.ogg",
@@ -157861,6 +159859,15 @@
       "fileHash": "969d84bb",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 1210587847
+    },
+    {
+      "key": "map:Wedgehurst_ResearchLab.researcher.dialog.0",
+      "voice": "look:scientist#1",
+      "file": "look+scientist#1/map+Wedgehurst_ResearchLab.researcher.dialog.0.ogg",
+      "textHash": "27615236",
+      "fileHash": "b9f35fec",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1663297455
     },
     {
       "key": "script:GalacticHQ1F.Scientist#0.0",
@@ -158914,6 +160921,15 @@
       "fileHash": "f5cb4bf2",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 953723753
+    },
+    {
+      "key": "script:Wedgehurst_ResearchLab.Researcher#1.0",
+      "voice": "look:scientist#2",
+      "file": "look+scientist#2/script+Wedgehurst_ResearchLab.Researcher#1.0.ogg",
+      "textHash": "5aabea41",
+      "fileHash": "9d339543",
+      "engine": "Gemini gemini-3.1-flash-tts-preview",
+      "seed": 1624023658
     },
     {
       "key": "script:cinnabar_island_pokemon_lab_research_room.MetronomeTutor#1.0",
@@ -172236,6 +174252,15 @@
       "seed": 210023884
     },
     {
+      "key": "script:wyndon.TowerShut#1.0",
+      "voice": "macro_cosmos_staff",
+      "file": "macro_cosmos_staff/script+wyndon.TowerShut#1.0.ogg",
+      "textHash": "94ab61bb",
+      "fileHash": "19e4b427",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 249529317
+    },
+    {
       "key": "map:JubilifeTV1F.gift_questionnaire.dialog.0",
       "voice": "madame_ottilie_fray",
       "file": "madame_ottilie_fray/map+JubilifeTV1F.gift_questionnaire.dialog.0.ogg",
@@ -174061,6 +176086,96 @@
       "fileHash": "69a9e539",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 596618574
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Marnie#1.0",
+      "voice": "marnie",
+      "file": "marnie/script+Wyndon_StadiumPitch.Marnie#1.0.ogg",
+      "textHash": "83bca8c6",
+      "fileHash": "403b2507",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 371586192
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Marnie#2.0",
+      "voice": "marnie",
+      "file": "marnie/script+Wyndon_StadiumPitch.Marnie#2.0.ogg",
+      "textHash": "a11f7bce",
+      "fileHash": "8e9d3afc",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 104376429
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Marnie#3.0",
+      "voice": "marnie",
+      "file": "marnie/script+Wyndon_StadiumPitch.Marnie#3.0.ogg",
+      "textHash": "ef47db83",
+      "fileHash": "a08e8bb4",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1345905866
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Marnie#4.0",
+      "voice": "marnie",
+      "file": "marnie/script+Wyndon_StadiumPitch.Marnie#4.0.ogg",
+      "textHash": "8d9e343a",
+      "fileHash": "80d989ee",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 481578343
+    },
+    {
+      "key": "script:galar_route_9.SpikemuthGate#3.0",
+      "voice": "marnie",
+      "file": "marnie/script+galar_route_9.SpikemuthGate#3.0.ogg",
+      "textHash": "70a2a1dd",
+      "fileHash": "6f7df310",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1460926969
+    },
+    {
+      "key": "script:galar_route_9.SpikemuthGate#4.0",
+      "voice": "marnie",
+      "file": "marnie/script+galar_route_9.SpikemuthGate#4.0.ogg",
+      "textHash": "e36d9e56",
+      "fileHash": "ef361ddd",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1058596336
+    },
+    {
+      "key": "script:galar_route_9.SpikemuthGate#7.0",
+      "voice": "marnie",
+      "file": "marnie/script+galar_route_9.SpikemuthGate#7.0.ogg",
+      "textHash": "42c26c7b",
+      "fileHash": "8cd14d32",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 321523533
+    },
+    {
+      "key": "script:motostoke.MarnieInMotostoke#1.0",
+      "voice": "marnie",
+      "file": "marnie/script+motostoke.MarnieInMotostoke#1.0.ogg",
+      "textHash": "9b735b98",
+      "fileHash": "7ed1e8a6",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 129542228
+    },
+    {
+      "key": "script:motostoke.MarnieInMotostoke#2.0",
+      "voice": "marnie",
+      "file": "marnie/script+motostoke.MarnieInMotostoke#2.0.ogg",
+      "textHash": "a213ab98",
+      "fileHash": "4d3cce1c",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 228667537
+    },
+    {
+      "key": "script:motostoke.MarnieInMotostoke#4.0",
+      "voice": "marnie",
+      "file": "marnie/script+motostoke.MarnieInMotostoke#4.0.ogg",
+      "textHash": "1799b6f9",
+      "fileHash": "9c19536e",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 591004435
     },
     {
       "key": "script:common.FolkSinger#1.0",
@@ -175953,6 +178068,42 @@
       "seed": 1109635770
     },
     {
+      "key": "script:galar_route_9.BikeKit#1.0",
+      "voice": "mechanic",
+      "file": "mechanic/script+galar_route_9.BikeKit#1.0.ogg",
+      "textHash": "e4789138",
+      "fileHash": "42b53df7",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 776455599
+    },
+    {
+      "key": "script:galar_route_9.BikeKit#2.0",
+      "voice": "mechanic",
+      "file": "mechanic/script+galar_route_9.BikeKit#2.0.ogg",
+      "textHash": "9f3f2730",
+      "fileHash": "83c25a0f",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 882570078
+    },
+    {
+      "key": "script:galar_route_9.BikeKit#4.0",
+      "voice": "mechanic",
+      "file": "mechanic/script+galar_route_9.BikeKit#4.0.ogg",
+      "textHash": "a7fde85e",
+      "fileHash": "92e160dc",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 234427448
+    },
+    {
+      "key": "script:galar_route_9.BikeKit#5.0",
+      "voice": "mechanic",
+      "file": "mechanic/script+galar_route_9.BikeKit#5.0.ogg",
+      "textHash": "7bb4b3dd",
+      "fileHash": "9238e1f9",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 3387235
+    },
+    {
       "key": "world:mistralton_city_3.8.dialog.0",
       "voice": "mechanic",
       "file": "mechanic/world+mistralton_city_3.8.dialog.0.ogg",
@@ -175960,6 +178111,51 @@
       "fileHash": "e17f1ab2",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 1992210197
+    },
+    {
+      "key": "script:Circhester_StadiumPitch.Melony#1.0",
+      "voice": "melony",
+      "file": "melony/script+Circhester_StadiumPitch.Melony#1.0.ogg",
+      "textHash": "c13ca1cd",
+      "fileHash": "392cf3f7",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 142435737
+    },
+    {
+      "key": "script:Circhester_StadiumPitch.Melony#2.0",
+      "voice": "melony",
+      "file": "melony/script+Circhester_StadiumPitch.Melony#2.0.ogg",
+      "textHash": "924958fc",
+      "fileHash": "f6fb576d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 659705180
+    },
+    {
+      "key": "script:Circhester_StadiumPitch.Melony#3.0",
+      "voice": "melony",
+      "file": "melony/script+Circhester_StadiumPitch.Melony#3.0.ogg",
+      "textHash": "5e9ee0f2",
+      "fileHash": "3c5bb287",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1154648551
+    },
+    {
+      "key": "script:Circhester_StadiumPitch.Melony#4.0",
+      "voice": "melony",
+      "file": "melony/script+Circhester_StadiumPitch.Melony#4.0.ogg",
+      "textHash": "399e1b92",
+      "fileHash": "19db6091",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2018976074
+    },
+    {
+      "key": "script:Circhester_StadiumPitch.Melony#6.0",
+      "voice": "melony",
+      "file": "melony/script+Circhester_StadiumPitch.Melony#6.0.ogg",
+      "textHash": "894da859",
+      "fileHash": "5d2ded30",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1044656400
     },
     {
       "key": "map:LumioseCity_TradeSociety.member.dialog.0",
@@ -178590,15 +180786,6 @@
       "seed": 76191631
     },
     {
-      "key": "script:common.NextHint#1.0~objective=galarPiers",
-      "voice": "mom",
-      "file": "mom/script+common.NextHint#1.0~objective=galarPiers.ogg",
-      "textHash": "c087d3ac",
-      "fileHash": "3f09a803",
-      "engine": "Gemini gemini-3.1-flash-tts-preview",
-      "seed": 68074096
-    },
-    {
       "key": "script:common.NextHint#1.0~objective=galarRaihan",
       "voice": "mom",
       "file": "mom/script+common.NextHint#1.0~objective=galarRaihan.ogg",
@@ -178714,15 +180901,6 @@
       "fileHash": "b147b649",
       "engine": "Gemini gemini-3.1-flash-tts-preview",
       "seed": 135389752
-    },
-    {
-      "key": "script:common.NextHint#1.0~objective=galarVault",
-      "voice": "mom",
-      "file": "mom/script+common.NextHint#1.0~objective=galarVault.ogg",
-      "textHash": "c087d3ac",
-      "fileHash": "41914c76",
-      "engine": "Gemini gemini-3.1-flash-tts-preview",
-      "seed": 991031317
     },
     {
       "key": "script:common.NextHint#1.0~objective=galarWedgehurst",
@@ -182568,6 +184746,564 @@
       "seed": 240250865
     },
     {
+      "key": "map:Postwick_PlayersHouse_1F.mum.dialog.0",
+      "voice": "mum",
+      "file": "mum/map+Postwick_PlayersHouse_1F.mum.dialog.0.ogg",
+      "textHash": "b521991c",
+      "fileHash": "da9adf36",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2108820458
+    },
+    {
+      "key": "map:Postwick_PlayersHouse_1F.mum.dialog.1",
+      "voice": "mum",
+      "file": "mum/map+Postwick_PlayersHouse_1F.mum.dialog.1.ogg",
+      "textHash": "c7236c27",
+      "fileHash": "eab90086",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 51109945
+    },
+    {
+      "key": "script:Postwick_PlayersHouse_1F.Mum#1.0",
+      "voice": "mum",
+      "file": "mum/script+Postwick_PlayersHouse_1F.Mum#1.0.ogg",
+      "textHash": "14cbc39f",
+      "fileHash": "fd9ddb75",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 569672947
+    },
+    {
+      "key": "script:Postwick_PlayersHouse_1F.OnEnter#1.0",
+      "voice": "mum",
+      "file": "mum/script+Postwick_PlayersHouse_1F.OnEnter#1.0.ogg",
+      "textHash": "9736df05",
+      "fileHash": "b50c77a0",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2139721643
+    },
+    {
+      "key": "script:Postwick_PlayersHouse_1F.OnEnter#10.0",
+      "voice": "mum",
+      "file": "mum/script+Postwick_PlayersHouse_1F.OnEnter#10.0.ogg",
+      "textHash": "cfbbf4d8",
+      "fileHash": "aa27d7d3",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1990197771
+    },
+    {
+      "key": "script:Postwick_PlayersHouse_1F.OnEnter#2.0",
+      "voice": "mum",
+      "file": "mum/script+Postwick_PlayersHouse_1F.OnEnter#2.0.ogg",
+      "textHash": "f25d79bd",
+      "fileHash": "4192db89",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 400986170
+    },
+    {
+      "key": "script:Postwick_PlayersHouse_1F.OnEnter#3.0",
+      "voice": "mum",
+      "file": "mum/script+Postwick_PlayersHouse_1F.OnEnter#3.0.ogg",
+      "textHash": "71c4b755",
+      "fileHash": "f75606ac",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 126262685
+    },
+    {
+      "key": "script:Postwick_PlayersHouse_1F.OnEnter#4.0",
+      "voice": "mum",
+      "file": "mum/script+Postwick_PlayersHouse_1F.OnEnter#4.0.ogg",
+      "textHash": "d48f15f4",
+      "fileHash": "95eb9b23",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1215793420
+    },
+    {
+      "key": "script:Postwick_PlayersHouse_1F.OnEnter#5.0",
+      "voice": "mum",
+      "file": "mum/script+Postwick_PlayersHouse_1F.OnEnter#5.0.ogg",
+      "textHash": "d0776945",
+      "fileHash": "a343b57a",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2057404119
+    },
+    {
+      "key": "script:Postwick_PlayersHouse_1F.OnEnter#6.0",
+      "voice": "mum",
+      "file": "mum/script+Postwick_PlayersHouse_1F.OnEnter#6.0.ogg",
+      "textHash": "f2dc2dc7",
+      "fileHash": "949ff6ae",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 451588070
+    },
+    {
+      "key": "script:Postwick_PlayersHouse_1F.OnEnter#8.0",
+      "voice": "mum",
+      "file": "mum/script+Postwick_PlayersHouse_1F.OnEnter#8.0.ogg",
+      "textHash": "03ac34a3",
+      "fileHash": "5bb8b7e9",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 952253160
+    },
+    {
+      "key": "script:Postwick_PlayersHouse_1F.OnEnter#9.0",
+      "voice": "mum",
+      "file": "mum/script+Postwick_PlayersHouse_1F.OnEnter#9.0.ogg",
+      "textHash": "7d6b74a1",
+      "fileHash": "be7a5b1c",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1118780243
+    },
+    {
+      "key": "script:common.NextHint#0.0",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#0.0.ogg",
+      "textHash": "0d5760b5",
+      "fileHash": "d65b0ddd",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 652734065
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarAltar",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarAltar.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "ac284365",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 436124485
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarBike",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarBike.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "9e9d1e7a",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1107028164
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarCeremony",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarCeremony.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "4a58b2fa",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 506003681
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarCirchester",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarCirchester.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "f7c14cc1",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1737519585
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarDownstairs",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarDownstairs.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "a41ac898",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1418289851
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarEnergyPlant",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarEnergyPlant.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "4801d6d1",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1521305112
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarFinals",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarFinals.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "b3856e56",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 396613464
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarFree",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarFree.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "540e03e3",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 586699759
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarGarden",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarGarden.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "754cb1ab",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 49163128
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarGate",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarGate.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "8e616074",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 463247473
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarHammerlocke",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarHammerlocke.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "41257d66",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 647934277
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarHop",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarHop.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "c1b59017",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1474877606
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarHopCup",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarHopCup.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "d1aebebf",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1325032648
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarHotel",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarHotel.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "8b05e1f9",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1797618819
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarKabu",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarKabu.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "db0ce19e",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 98051008
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarLake",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarLake.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "e9d9ea7f",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1400865178
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarLeon",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarLeon.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "bcccf262",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 649276663
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarLeonTower",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarLeonTower.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "b073c6b1",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 804520162
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarLobby",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarLobby.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "9e430708",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 43027809
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarMagnolia",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarMagnolia.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "1c9bbffc",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 750460599
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarMarnie",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarMarnie.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "51405b11",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1548288741
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarMilo",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarMilo.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "090d6ce7",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1355542822
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarMineTwo",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarMineTwo.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "7765d03d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 121517402
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarMum",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarMum.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "bf9bfeb6",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1399959648
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarMural",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarMural.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "a6ff0226",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 172691200
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarNessa",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarNessa.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "931237b7",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 76191631
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarOpal",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarOpal.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "38c9ae6e",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 156797403
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarPiers",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarPiers.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "231826d0",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 54755381
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarRaihan",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarRaihan.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "a0ebd854",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1364108922
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarRaihanCup",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarRaihanCup.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "d1cd6485",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 602812172
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarRegister",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarRegister.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "0ca5c832",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 526257000
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarRoseTower",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarRoseTower.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "85f4f370",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1939987061
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarRoute5",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarRoute5.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "8456c347",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 843367073
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarRoute6",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarRoute6.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "196e36fc",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1815405640
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarSemifinal",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarSemifinal.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "79c93c59",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2084919171
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarShielbert",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarShielbert.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "2e788d49",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 371944729
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarSixth",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarSixth.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "b4e36010",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1154443229
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarSordward",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarSordward.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "98b9ae51",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 690632415
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarSpikemuth",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarSpikemuth.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "6dc561c3",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1704783625
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarStation",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarStation.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "caea4be6",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1896286877
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarStow",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarStow.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "28a8ec00",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 295768764
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarTrain",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarTrain.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "14c0166a",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 579008923
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarTurffield",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarTurffield.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "a321430d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 135389752
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarVault",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarVault.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "bee7201a",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1279913228
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarWeald",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarWeald.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "2d8bcbde",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 607183698
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarWedgehurst",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarWedgehurst.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "baa3dc73",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1796920645
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarWildArea",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarWildArea.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "5ddc03c6",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 39470017
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarWooloo",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarWooloo.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "28471b6e",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 674750058
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarWyndon",
+      "voice": "mum",
+      "file": "mum/script+common.NextHint#1.0~objective=galarWyndon.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "cbfcb448",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1613934582
+    },
+    {
       "key": "script:team_rocket_headquarters_b2f.Password#1.0",
       "voice": "murkrow",
       "file": "murkrow/script+team_rocket_headquarters_b2f.Password#1.0.ogg",
@@ -183484,6 +186220,60 @@
       "fileHash": "a3744e25",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 2012986127
+    },
+    {
+      "key": "script:Hulbury_StadiumPitch.Nessa#1.0",
+      "voice": "nessa",
+      "file": "nessa/script+Hulbury_StadiumPitch.Nessa#1.0.ogg",
+      "textHash": "7791b7e8",
+      "fileHash": "1676fd9a",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1032910262
+    },
+    {
+      "key": "script:Hulbury_StadiumPitch.Nessa#2.0",
+      "voice": "nessa",
+      "file": "nessa/script+Hulbury_StadiumPitch.Nessa#2.0.ogg",
+      "textHash": "5880954e",
+      "fileHash": "3ff08d63",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2069436071
+    },
+    {
+      "key": "script:Hulbury_StadiumPitch.Nessa#3.0",
+      "voice": "nessa",
+      "file": "nessa/script+Hulbury_StadiumPitch.Nessa#3.0.ogg",
+      "textHash": "ff830b00",
+      "fileHash": "e0b46fc5",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1574492700
+    },
+    {
+      "key": "script:Hulbury_StadiumPitch.Nessa#4.0",
+      "voice": "nessa",
+      "file": "nessa/script+Hulbury_StadiumPitch.Nessa#4.0.ogg",
+      "textHash": "bb7a28bb",
+      "fileHash": "9f215165",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1692234157
+    },
+    {
+      "key": "script:Hulbury_StadiumPitch.Nessa#6.0",
+      "voice": "nessa",
+      "file": "nessa/script+Hulbury_StadiumPitch.Nessa#6.0.ogg",
+      "textHash": "ee33f605",
+      "fileHash": "36c024c6",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 573560187
+    },
+    {
+      "key": "script:Hulbury_StadiumPitch.Nessa#7.0",
+      "voice": "nessa",
+      "file": "nessa/script+Hulbury_StadiumPitch.Nessa#7.0.ogg",
+      "textHash": "51dbc3e2",
+      "fileHash": "e98ea771",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1959443920
     },
     {
       "key": "script:nimbasa_city_gym.Model#0.0",
@@ -184926,6 +187716,42 @@
       "seed": 1708386618
     },
     {
+      "key": "script:Wyndon_RoseTower.Oleana#1.0",
+      "voice": "oleana",
+      "file": "oleana/script+Wyndon_RoseTower.Oleana#1.0.ogg",
+      "textHash": "dec8d15a",
+      "fileHash": "488dc5ae",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1853404325
+    },
+    {
+      "key": "script:Wyndon_RoseTower.Oleana#2.0",
+      "voice": "oleana",
+      "file": "oleana/script+Wyndon_RoseTower.Oleana#2.0.ogg",
+      "textHash": "e7ef2fb5",
+      "fileHash": "acc9d437",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1623312776
+    },
+    {
+      "key": "script:Wyndon_RoseTower.Oleana#3.0",
+      "voice": "oleana",
+      "file": "oleana/script+Wyndon_RoseTower.Oleana#3.0.ogg",
+      "textHash": "37e69fe5",
+      "fileHash": "dad21a8d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1183805043
+    },
+    {
+      "key": "script:Wyndon_RoseTower.Oleana#5.0",
+      "voice": "oleana",
+      "file": "oleana/script+Wyndon_RoseTower.Oleana#5.0.ogg",
+      "textHash": "537bc9c5",
+      "fileHash": "2687cc30",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 351605105
+    },
+    {
       "key": "script:AlolaLeague_OliviaRoom.League#1.0",
       "voice": "olivia",
       "file": "olivia/script+AlolaLeague_OliviaRoom.League#1.0.ogg",
@@ -185167,6 +187993,60 @@
       "fileHash": "cccf0b78",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 1264347339
+    },
+    {
+      "key": "script:Ballonlea_StadiumPitch.Opal#1.0",
+      "voice": "opal",
+      "file": "opal/script+Ballonlea_StadiumPitch.Opal#1.0.ogg",
+      "textHash": "ab9f164a",
+      "fileHash": "242a9472",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2058060255
+    },
+    {
+      "key": "script:Ballonlea_StadiumPitch.Opal#2.0",
+      "voice": "opal",
+      "file": "opal/script+Ballonlea_StadiumPitch.Opal#2.0.ogg",
+      "textHash": "48c5b490",
+      "fileHash": "073049e4",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 936165774
+    },
+    {
+      "key": "script:Ballonlea_StadiumPitch.Opal#3.0",
+      "voice": "opal",
+      "file": "opal/script+Ballonlea_StadiumPitch.Opal#3.0.ogg",
+      "textHash": "05d9e2d9",
+      "fileHash": "e00f22e7",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 933049169
+    },
+    {
+      "key": "script:Ballonlea_StadiumPitch.Opal#4.0",
+      "voice": "opal",
+      "file": "opal/script+Ballonlea_StadiumPitch.Opal#4.0.ogg",
+      "textHash": "5fa61020",
+      "fileHash": "0695a1d3",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1128858984
+    },
+    {
+      "key": "script:Ballonlea_StadiumPitch.Opal#6.0",
+      "voice": "opal",
+      "file": "opal/script+Ballonlea_StadiumPitch.Opal#6.0.ogg",
+      "textHash": "5787bb25",
+      "fileHash": "c3a56f90",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 620748098
+    },
+    {
+      "key": "script:Ballonlea_StadiumPitch.Opal#7.0",
+      "voice": "opal",
+      "file": "opal/script+Ballonlea_StadiumPitch.Opal#7.0.ogg",
+      "textHash": "04515bb2",
+      "fileHash": "353692be",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 266576389
     },
     {
       "key": "script:LockworkTower2F.Head#0.0",
@@ -186931,6 +189811,69 @@
       "fileHash": "c2416348",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 293068011
+    },
+    {
+      "key": "script:spikemuth.Piers#1.0",
+      "voice": "piers",
+      "file": "piers/script+spikemuth.Piers#1.0.ogg",
+      "textHash": "2c735aff",
+      "fileHash": "3e2f7c19",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 406000836
+    },
+    {
+      "key": "script:spikemuth.Piers#2.0",
+      "voice": "piers",
+      "file": "piers/script+spikemuth.Piers#2.0.ogg",
+      "textHash": "cb220f16",
+      "fileHash": "b79bd0c1",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1428117953
+    },
+    {
+      "key": "script:spikemuth.Piers#3.0",
+      "voice": "piers",
+      "file": "piers/script+spikemuth.Piers#3.0.ogg",
+      "textHash": "b3624a27",
+      "fileHash": "9b5f29fc",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 895415870
+    },
+    {
+      "key": "script:spikemuth.Piers#4.0",
+      "voice": "piers",
+      "file": "piers/script+spikemuth.Piers#4.0.ogg",
+      "textHash": "e67a6305",
+      "fileHash": "9ef56864",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1228041667
+    },
+    {
+      "key": "script:spikemuth.Piers#5.0",
+      "voice": "piers",
+      "file": "piers/script+spikemuth.Piers#5.0.ogg",
+      "textHash": "2a6ed48a",
+      "fileHash": "7bdc558a",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1482159256
+    },
+    {
+      "key": "script:spikemuth.Piers#7.0",
+      "voice": "piers",
+      "file": "piers/script+spikemuth.Piers#7.0.ogg",
+      "textHash": "301877cc",
+      "fileHash": "70899451",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 728348082
+    },
+    {
+      "key": "script:spikemuth.Piers#8.0",
+      "voice": "piers",
+      "file": "piers/script+spikemuth.Piers#8.0.ogg",
+      "textHash": "07ae2928",
+      "fileHash": "62c2d95e",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2007728967
     },
     {
       "key": "script:route_218.Pikachu#1.0",
@@ -190506,6 +193449,186 @@
       "seed": 1228067136
     },
     {
+      "key": "intro:Galar.AskName.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.AskName.0.ogg",
+      "textHash": "941c1589",
+      "fileHash": "af4e0fd1",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 576705135
+    },
+    {
+      "key": "intro:Galar.BoyOrGirl.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.BoyOrGirl.0.ogg",
+      "textHash": "8535f56f",
+      "fileHash": "df3a3586",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 760940468
+    },
+    {
+      "key": "intro:Galar.Enough.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.Enough.0.ogg",
+      "textHash": "70d99cf3",
+      "fileHash": "bf033b74",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1122636737
+    },
+    {
+      "key": "intro:Galar.FineName.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.FineName.0.ogg",
+      "textHash": "a6638b4c",
+      "fileHash": "1d5b3e56",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 577649842
+    },
+    {
+      "key": "intro:Galar.Hello.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.Hello.0.ogg",
+      "textHash": "68f42568",
+      "fileHash": "5ebf3c58",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 742898393
+    },
+    {
+      "key": "intro:Galar.LiveAlongside.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.LiveAlongside.0.ogg",
+      "textHash": "5f66c014",
+      "fileHash": "d9dc4824",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1571180637
+    },
+    {
+      "key": "intro:Galar.MyName.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.MyName.0.ogg",
+      "textHash": "3dab2e1f",
+      "fileHash": "ca885ab1",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 191547916
+    },
+    {
+      "key": "intro:Galar.NeverStill.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.NeverStill.0.ogg",
+      "textHash": "56f02027",
+      "fileHash": "00ea67bf",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 824027069
+    },
+    {
+      "key": "intro:Galar.NextDoor.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.NextDoor.0.ogg",
+      "textHash": "9651ec1c",
+      "fileHash": "6d5c0175",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1605837820
+    },
+    {
+      "key": "intro:Galar.OfCourse.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.OfCourse.0.ogg",
+      "textHash": "0d117c7e",
+      "fileHash": "6d60924e",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1186303429
+    },
+    {
+      "key": "intro:Galar.OffYouGo.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.OffYouGo.0.ogg",
+      "textHash": "3f199ee1",
+      "fileHash": "11bc90e4",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1344255303
+    },
+    {
+      "key": "intro:Galar.OneOfThem.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.OneOfThem.0.ogg",
+      "textHash": "0c8bc3dc",
+      "fileHash": "795e8ebc",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 341462770
+    },
+    {
+      "key": "intro:Galar.Story.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.Story.0.ogg",
+      "textHash": "055ef62b",
+      "fileHash": "5abf822d",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 251749916
+    },
+    {
+      "key": "intro:Galar.Study.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.Study.0.ogg",
+      "textHash": "a919c75d",
+      "fileHash": "afd3fda2",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 460725396
+    },
+    {
+      "key": "intro:Galar.Welcome.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.Welcome.0.ogg",
+      "textHash": "2462c88f",
+      "fileHash": "ef0df95a",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 394217989
+    },
+    {
+      "key": "intro:Galar.World.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/intro+Galar.World.0.ogg",
+      "textHash": "eea50e94",
+      "fileHash": "33ee168c",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1924864717
+    },
+    {
+      "key": "script:Route2_MagnoliasHouse.Magnolia#1.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/script+Route2_MagnoliasHouse.Magnolia#1.0.ogg",
+      "textHash": "6a8617dd",
+      "fileHash": "d56711a0",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 316593518
+    },
+    {
+      "key": "script:Route2_MagnoliasHouse.Magnolia#2.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/script+Route2_MagnoliasHouse.Magnolia#2.0.ogg",
+      "textHash": "c21ef6d8",
+      "fileHash": "333c0170",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1970545471
+    },
+    {
+      "key": "script:Route2_MagnoliasHouse.OnEnter#1.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/script+Route2_MagnoliasHouse.OnEnter#1.0.ogg",
+      "textHash": "7fa8d2b3",
+      "fileHash": "16bcbd94",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 547926835
+    },
+    {
+      "key": "script:Route2_MagnoliasHouse.OnEnter#9.0",
+      "voice": "prof_magnolia",
+      "file": "prof_magnolia/script+Route2_MagnoliasHouse.OnEnter#9.0.ogg",
+      "textHash": "551514c3",
+      "fileHash": "3cae1f3c",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 398636299
+    },
+    {
       "key": "script:galar_route_2.WishingStars#5.0",
       "voice": "prof_magnolia",
       "file": "prof_magnolia/script+galar_route_2.WishingStars#5.0.ogg",
@@ -192783,6 +195906,87 @@
       "seed": 1059311957
     },
     {
+      "key": "script:Ballonlea_StadiumMission.MissionQuiz1#1.0",
+      "voice": "quizmaster",
+      "file": "quizmaster/script+Ballonlea_StadiumMission.MissionQuiz1#1.0.ogg",
+      "textHash": "e3abed41",
+      "fileHash": "e9c4da97",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 377299815
+    },
+    {
+      "key": "script:Ballonlea_StadiumMission.MissionQuiz1#2.0",
+      "voice": "quizmaster",
+      "file": "quizmaster/script+Ballonlea_StadiumMission.MissionQuiz1#2.0.ogg",
+      "textHash": "003f4d70",
+      "fileHash": "1d00c487",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1488257654
+    },
+    {
+      "key": "script:Ballonlea_StadiumMission.MissionQuiz1#3.0",
+      "voice": "quizmaster",
+      "file": "quizmaster/script+Ballonlea_StadiumMission.MissionQuiz1#3.0.ogg",
+      "textHash": "4404586a",
+      "fileHash": "a86b4244",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1512570649
+    },
+    {
+      "key": "script:Ballonlea_StadiumMission.MissionQuiz2#1.0",
+      "voice": "quizmaster",
+      "file": "quizmaster/script+Ballonlea_StadiumMission.MissionQuiz2#1.0.ogg",
+      "textHash": "6f53c767",
+      "fileHash": "d5502cdc",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1996751346
+    },
+    {
+      "key": "script:Ballonlea_StadiumMission.MissionQuiz2#2.0",
+      "voice": "quizmaster",
+      "file": "quizmaster/script+Ballonlea_StadiumMission.MissionQuiz2#2.0.ogg",
+      "textHash": "003f4d70",
+      "fileHash": "6e393d1d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 348961283
+    },
+    {
+      "key": "script:Ballonlea_StadiumMission.MissionQuiz2#3.0",
+      "voice": "quizmaster",
+      "file": "quizmaster/script+Ballonlea_StadiumMission.MissionQuiz2#3.0.ogg",
+      "textHash": "01717c36",
+      "fileHash": "72e72401",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 603078872
+    },
+    {
+      "key": "script:Ballonlea_StadiumMission.MissionQuiz3#1.0",
+      "voice": "quizmaster",
+      "file": "quizmaster/script+Ballonlea_StadiumMission.MissionQuiz3#1.0.ogg",
+      "textHash": "6c5bf33a",
+      "fileHash": "0d9c070b",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 278556869
+    },
+    {
+      "key": "script:Ballonlea_StadiumMission.MissionQuiz3#2.0",
+      "voice": "quizmaster",
+      "file": "quizmaster/script+Ballonlea_StadiumMission.MissionQuiz3#2.0.ogg",
+      "textHash": "cc329824",
+      "fileHash": "567f070f",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1140839464
+    },
+    {
+      "key": "script:Ballonlea_StadiumMission.MissionQuiz3#3.0",
+      "voice": "quizmaster",
+      "file": "quizmaster/script+Ballonlea_StadiumMission.MissionQuiz3#3.0.ogg",
+      "textHash": "81bba544",
+      "fileHash": "717c5725",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1307366547
+    },
+    {
       "key": "script:LockworkCellHoenn.Admin#0.0",
       "voice": "rafe_ottoline",
       "file": "rafe_ottoline/script+LockworkCellHoenn.Admin#0.0.ogg",
@@ -192853,6 +196057,96 @@
       "fileHash": "382d74f7",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 406962153
+    },
+    {
+      "key": "script:Hammerlocke_StadiumPitch.Raihan#1.0",
+      "voice": "raihan",
+      "file": "raihan/script+Hammerlocke_StadiumPitch.Raihan#1.0.ogg",
+      "textHash": "526e316a",
+      "fileHash": "dc4516fa",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 872621180
+    },
+    {
+      "key": "script:Hammerlocke_StadiumPitch.Raihan#2.0",
+      "voice": "raihan",
+      "file": "raihan/script+Hammerlocke_StadiumPitch.Raihan#2.0.ogg",
+      "textHash": "ac80cbff",
+      "fileHash": "2513956d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 747305401
+    },
+    {
+      "key": "script:Hammerlocke_StadiumPitch.Raihan#3.0",
+      "voice": "raihan",
+      "file": "raihan/script+Hammerlocke_StadiumPitch.Raihan#3.0.ogg",
+      "textHash": "b50825cc",
+      "fileHash": "c7d2e809",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 141887382
+    },
+    {
+      "key": "script:Hammerlocke_StadiumPitch.Raihan#4.0",
+      "voice": "raihan",
+      "file": "raihan/script+Hammerlocke_StadiumPitch.Raihan#4.0.ogg",
+      "textHash": "03769cb7",
+      "fileHash": "21c4b870",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1830020955
+    },
+    {
+      "key": "script:Hammerlocke_StadiumPitch.Raihan#6.0",
+      "voice": "raihan",
+      "file": "raihan/script+Hammerlocke_StadiumPitch.Raihan#6.0.ogg",
+      "textHash": "998be688",
+      "fileHash": "d1f5bb0d",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1755385613
+    },
+    {
+      "key": "script:Hammerlocke_StadiumPitch.Raihan#7.0",
+      "voice": "raihan",
+      "file": "raihan/script+Hammerlocke_StadiumPitch.Raihan#7.0.ogg",
+      "textHash": "47e01d61",
+      "fileHash": "a4b9d6b9",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1690511338
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Raihan#1.0",
+      "voice": "raihan",
+      "file": "raihan/script+Wyndon_StadiumPitch.Raihan#1.0.ogg",
+      "textHash": "c9fe6d55",
+      "fileHash": "b2818480",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 173768207
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Raihan#2.0",
+      "voice": "raihan",
+      "file": "raihan/script+Wyndon_StadiumPitch.Raihan#2.0.ogg",
+      "textHash": "d818f3fb",
+      "fileHash": "d4a3d04e",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 842488382
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Raihan#3.0",
+      "voice": "raihan",
+      "file": "raihan/script+Wyndon_StadiumPitch.Raihan#3.0.ogg",
+      "textHash": "fd723c96",
+      "fileHash": "7ce1988b",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1375190465
+    },
+    {
+      "key": "script:Wyndon_StadiumPitch.Raihan#4.0",
+      "voice": "raihan",
+      "file": "raihan/script+Wyndon_StadiumPitch.Raihan#4.0.ogg",
+      "textHash": "b8e8d10d",
+      "fileHash": "9bcb6dfe",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1429231768
     },
     {
       "key": "script:route_32.Ralph#1.0",
@@ -206409,6 +209703,51 @@
       "seed": 344014627
     },
     {
+      "key": "script:Motostoke_StadiumPitch.Shielbert#1.0",
+      "voice": "shielbert",
+      "file": "shielbert/script+Motostoke_StadiumPitch.Shielbert#1.0.ogg",
+      "textHash": "9e99aba7",
+      "fileHash": "84a69a96",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1470438302
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.Shielbert#11.0",
+      "voice": "shielbert",
+      "file": "shielbert/script+Motostoke_StadiumPitch.Shielbert#11.0.ogg",
+      "textHash": "db95b966",
+      "fileHash": "0e220779",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 580778591
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.Shielbert#2.0",
+      "voice": "shielbert",
+      "file": "shielbert/script+Motostoke_StadiumPitch.Shielbert#2.0.ogg",
+      "textHash": "c901425b",
+      "fileHash": "37cdd7a6",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1364323823
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.Shielbert#7.0",
+      "voice": "shielbert",
+      "file": "shielbert/script+Motostoke_StadiumPitch.Shielbert#7.0.ogg",
+      "textHash": "45d50c09",
+      "fileHash": "4f222c6c",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 822295672
+    },
+    {
+      "key": "script:Motostoke_StadiumPitch.Shielbert#9.0",
+      "voice": "shielbert",
+      "file": "shielbert/script+Motostoke_StadiumPitch.Shielbert#9.0.ogg",
+      "textHash": "37fdfb8c",
+      "fileHash": "13866342",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 703241654
+    },
+    {
       "key": "script:EternaCycleShop.ShopBoy#1.0",
       "voice": "shop_boy",
       "file": "shop_boy/script+EternaCycleShop.ShopBoy#1.0.ogg",
@@ -207588,6 +210927,141 @@
       "seed": 468829470
     },
     {
+      "key": "map:Hammerlocke_Vault.sonia_vault.dialog.0",
+      "voice": "sonia",
+      "file": "sonia/map+Hammerlocke_Vault.sonia_vault.dialog.0.ogg",
+      "textHash": "1044bdd8",
+      "fileHash": "6924a6a1",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1578599992
+    },
+    {
+      "key": "script:Hammerlocke_Vault.OnEnter#1.0",
+      "voice": "sonia",
+      "file": "sonia/script+Hammerlocke_Vault.OnEnter#1.0.ogg",
+      "textHash": "649ab8f3",
+      "fileHash": "3eaf216b",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 824917919
+    },
+    {
+      "key": "script:Hammerlocke_Vault.OnEnter#2.0",
+      "voice": "sonia",
+      "file": "sonia/script+Hammerlocke_Vault.OnEnter#2.0.ogg",
+      "textHash": "587fb0cb",
+      "fileHash": "8140e45b",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1850507086
+    },
+    {
+      "key": "script:Hammerlocke_Vault.OnEnter#3.0",
+      "voice": "sonia",
+      "file": "sonia/script+Hammerlocke_Vault.OnEnter#3.0.ogg",
+      "textHash": "18ca6008",
+      "fileHash": "332da8f2",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1819350943
+    },
+    {
+      "key": "script:Hammerlocke_Vault.OnEnter#4.0",
+      "voice": "sonia",
+      "file": "sonia/script+Hammerlocke_Vault.OnEnter#4.0.ogg",
+      "textHash": "011ccfe4",
+      "fileHash": "19714ccc",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 2043200296
+    },
+    {
+      "key": "script:Hammerlocke_Vault.OnEnter#5.0",
+      "voice": "sonia",
+      "file": "sonia/script+Hammerlocke_Vault.OnEnter#5.0.ogg",
+      "textHash": "bcdee261",
+      "fileHash": "2ebeadb5",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 62243731
+    },
+    {
+      "key": "script:Route2_MagnoliasHouse.OnEnter#3.0",
+      "voice": "sonia",
+      "file": "sonia/script+Route2_MagnoliasHouse.OnEnter#3.0.ogg",
+      "textHash": "ca9cacea",
+      "fileHash": "92434098",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1217526117
+    },
+    {
+      "key": "script:Route2_MagnoliasHouse.OnEnter#7.0",
+      "voice": "sonia",
+      "file": "sonia/script+Route2_MagnoliasHouse.OnEnter#7.0.ogg",
+      "textHash": "f4cf38ab",
+      "fileHash": "e9bdada7",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1863210545
+    },
+    {
+      "key": "script:Route2_MagnoliasHouse.Sonia#1.0",
+      "voice": "sonia",
+      "file": "sonia/script+Route2_MagnoliasHouse.Sonia#1.0.ogg",
+      "textHash": "52fa066e",
+      "fileHash": "00cb2335",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 135278264
+    },
+    {
+      "key": "script:Wedgehurst_ResearchLab.Sonia#1.0",
+      "voice": "sonia",
+      "file": "sonia/script+Wedgehurst_ResearchLab.Sonia#1.0.ogg",
+      "textHash": "79b484e1",
+      "fileHash": "f365b9d1",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1786671497
+    },
+    {
+      "key": "script:Wedgehurst_ResearchLab.Sonia#2.0",
+      "voice": "sonia",
+      "file": "sonia/script+Wedgehurst_ResearchLab.Sonia#2.0.ogg",
+      "textHash": "a5270896",
+      "fileHash": "75f6e319",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1208754485
+    },
+    {
+      "key": "script:Wedgehurst_ResearchLab.Sonia#4.0",
+      "voice": "sonia",
+      "file": "sonia/script+Wedgehurst_ResearchLab.Sonia#4.0.ogg",
+      "textHash": "61e14f61",
+      "fileHash": "63e1fe87",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1209572111
+    },
+    {
+      "key": "script:Wedgehurst_ResearchLab.Sonia#5.0",
+      "voice": "sonia",
+      "file": "sonia/script+Wedgehurst_ResearchLab.Sonia#5.0.ogg",
+      "textHash": "84f154e9",
+      "fileHash": "0b6acba2",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1388877252
+    },
+    {
+      "key": "script:Wedgehurst_ResearchLab.Sonia#6.0",
+      "voice": "sonia",
+      "file": "sonia/script+Wedgehurst_ResearchLab.Sonia#6.0.ogg",
+      "textHash": "b53155cc",
+      "fileHash": "a1d55f92",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 263510721
+    },
+    {
+      "key": "script:Wedgehurst_ResearchLab.Sonia#7.0",
+      "voice": "sonia",
+      "file": "sonia/script+Wedgehurst_ResearchLab.Sonia#7.0.ogg",
+      "textHash": "0b4613a9",
+      "fileHash": "4aa8c104",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1878292286
+    },
+    {
       "key": "script:circhester.HerosBath#1.0",
       "voice": "sonia",
       "file": "sonia/script+circhester.HerosBath#1.0.ogg",
@@ -207703,6 +211177,42 @@
       "fileHash": "55f9b78d",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 1309317710
+    },
+    {
+      "key": "script:Hammerlocke_StadiumPitch.Sordward#1.0",
+      "voice": "sordward",
+      "file": "sordward/script+Hammerlocke_StadiumPitch.Sordward#1.0.ogg",
+      "textHash": "53e7f641",
+      "fileHash": "9487a28e",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1592141893
+    },
+    {
+      "key": "script:Hammerlocke_StadiumPitch.Sordward#12.0",
+      "voice": "sordward",
+      "file": "sordward/script+Hammerlocke_StadiumPitch.Sordward#12.0.ogg",
+      "textHash": "02c28f0e",
+      "fileHash": "491d2bee",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1205481519
+    },
+    {
+      "key": "script:Hammerlocke_StadiumPitch.Sordward#6.0",
+      "voice": "sordward",
+      "file": "sordward/script+Hammerlocke_StadiumPitch.Sordward#6.0.ogg",
+      "textHash": "cb49689e",
+      "fileHash": "0c591410",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 12005716
+    },
+    {
+      "key": "script:Hammerlocke_StadiumPitch.Sordward#8.0",
+      "voice": "sordward",
+      "file": "sordward/script+Hammerlocke_StadiumPitch.Sordward#8.0.ogg",
+      "textHash": "3add3844",
+      "fileHash": "e0e5f553",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1903157498
     },
     {
       "key": "script:BattleFrontierStadium.Sparring#1.0",
@@ -208531,6 +212041,240 @@
       "fileHash": "6ef9dd00",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 1101905730
+    },
+    {
+      "key": "map:Wedgehurst_Station.station_attendant.dialog.0",
+      "voice": "station_attendant",
+      "file": "station_attendant/map+Wedgehurst_Station.station_attendant.dialog.0.ogg",
+      "textHash": "6696c3a3",
+      "fileHash": "668149c1",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1535629303
+    },
+    {
+      "key": "script:Wedgehurst_Station.Attendant#1.0",
+      "voice": "station_attendant",
+      "file": "station_attendant/script+Wedgehurst_Station.Attendant#1.0.ogg",
+      "textHash": "226ffcb0",
+      "fileHash": "0875f834",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 24921239
+    },
+    {
+      "key": "script:Wedgehurst_Station.Attendant#2.0",
+      "voice": "station_attendant",
+      "file": "station_attendant/script+Wedgehurst_Station.Attendant#2.0.ogg",
+      "textHash": "b304bc28",
+      "fileHash": "3cd60045",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 566588838
+    },
+    {
+      "key": "script:Wedgehurst_Station.Attendant#3.0",
+      "voice": "station_attendant",
+      "file": "station_attendant/script+Wedgehurst_Station.Attendant#3.0.ogg",
+      "textHash": "054a7e8a",
+      "fileHash": "d17b5857",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1545320265
+    },
+    {
+      "key": "script:Wedgehurst_Station.Attendant#6.0",
+      "voice": "station_attendant",
+      "file": "station_attendant/script+Wedgehurst_Station.Attendant#6.0.ogg",
+      "textHash": "fae7392a",
+      "fileHash": "09b5e380",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 515986938
+    },
+    {
+      "key": "script:Wedgehurst_Station.Attendant#7.0",
+      "voice": "station_attendant",
+      "file": "station_attendant/script+Wedgehurst_Station.Attendant#7.0.ogg",
+      "textHash": "24aacafd",
+      "fileHash": "5cd755be",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 241263453
+    },
+    {
+      "key": "script:Wedgehurst_Station.Attendant#8.0",
+      "voice": "station_attendant",
+      "file": "station_attendant/script+Wedgehurst_Station.Attendant#8.0.ogg",
+      "textHash": "decb4cb1",
+      "fileHash": "8151e296",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 772318804
+    },
+    {
+      "key": "script:Wedgehurst_Station.Attendant#9.0",
+      "voice": "station_attendant",
+      "file": "station_attendant/script+Wedgehurst_Station.Attendant#9.0.ogg",
+      "textHash": "8823cc23",
+      "fileHash": "7149bd8f",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1996455199
+    },
+    {
+      "key": "script:wild_area_meetup_spot.Attendant#1.0",
+      "voice": "station_attendant",
+      "file": "station_attendant/script+wild_area_meetup_spot.Attendant#1.0.ogg",
+      "textHash": "c89bff67",
+      "fileHash": "9a3f5073",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1294254696
+    },
+    {
+      "key": "script:wild_area_meetup_spot.Attendant#2.0",
+      "voice": "station_attendant",
+      "file": "station_attendant/script+wild_area_meetup_spot.Attendant#2.0.ogg",
+      "textHash": "5a79eea9",
+      "fileHash": "eac6095b",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 431972101
+    },
+    {
+      "key": "script:wild_area_meetup_spot.Attendant#3.0",
+      "voice": "station_attendant",
+      "file": "station_attendant/script+wild_area_meetup_spot.Attendant#3.0.ogg",
+      "textHash": "15761336",
+      "fileHash": "25a832ba",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 786143810
+    },
+    {
+      "key": "script:galar_route_10.StationStaff#1.0",
+      "voice": "station_staff",
+      "file": "station_staff/script+galar_route_10.StationStaff#1.0.ogg",
+      "textHash": "2379f42b",
+      "fileHash": "abcd8d3c",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1281719990
+    },
+    {
+      "key": "script:galar_route_10.StationStaff#2.0",
+      "voice": "station_staff",
+      "file": "station_staff/script+galar_route_10.StationStaff#2.0.ogg",
+      "textHash": "d3fc3a0c",
+      "fileHash": "a8ece35e",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 170762151
+    },
+    {
+      "key": "script:galar_route_10.StationStaff#3.0",
+      "voice": "station_staff",
+      "file": "station_staff/script+galar_route_10.StationStaff#3.0.ogg",
+      "textHash": "b8a40a69",
+      "fileHash": "36cb6975",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1823302428
+    },
+    {
+      "key": "script:galar_route_10.StationStaff#4.0",
+      "voice": "station_staff",
+      "file": "station_staff/script+galar_route_10.StationStaff#4.0.ogg",
+      "textHash": "2b01f0d9",
+      "fileHash": "a603ae45",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1941043885
+    },
+    {
+      "key": "script:galar_route_10.StationStaff#5.0",
+      "voice": "station_staff",
+      "file": "station_staff/script+galar_route_10.StationStaff#5.0.ogg",
+      "textHash": "9fdff81e",
+      "fileHash": "65de96c2",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1035089674
+    },
+    {
+      "key": "script:hammerlocke.TrainToWyndon#1.0",
+      "voice": "station_staff",
+      "file": "station_staff/script+hammerlocke.TrainToWyndon#1.0.ogg",
+      "textHash": "5bd81f39",
+      "fileHash": "9858274b",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 915419949
+    },
+    {
+      "key": "script:hammerlocke.TrainToWyndon#2.0",
+      "voice": "station_staff",
+      "file": "station_staff/script+hammerlocke.TrainToWyndon#2.0.ogg",
+      "textHash": "b193878e",
+      "fileHash": "66140547",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1182629712
+    },
+    {
+      "key": "script:hammerlocke.TrainToWyndon#3.0",
+      "voice": "station_staff",
+      "file": "station_staff/script+hammerlocke.TrainToWyndon#3.0.ogg",
+      "textHash": "f5776508",
+      "fileHash": "8da412c4",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1944229627
+    },
+    {
+      "key": "script:hammerlocke.TrainToWyndon#4.0",
+      "voice": "station_staff",
+      "file": "station_staff/script+hammerlocke.TrainToWyndon#4.0.ogg",
+      "textHash": "dabfe5f2",
+      "fileHash": "7ad46551",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 256096054
+    },
+    {
+      "key": "script:hammerlocke.TrainToWyndon#5.0",
+      "voice": "station_staff",
+      "file": "station_staff/script+hammerlocke.TrainToWyndon#5.0.ogg",
+      "textHash": "1f618f80",
+      "fileHash": "3da7aa6c",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 280409049
+    },
+    {
+      "key": "script:hammerlocke.TrainToWyndon#6.0",
+      "voice": "station_staff",
+      "file": "station_staff/script+hammerlocke.TrainToWyndon#6.0.ogg",
+      "textHash": "087fc75d",
+      "fileHash": "ae47447c",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 797678492
+    },
+    {
+      "key": "script:hammerlocke.TrainToWyndon#7.0",
+      "voice": "station_staff",
+      "file": "station_staff/script+hammerlocke.TrainToWyndon#7.0.ogg",
+      "textHash": "a4ba9897",
+      "fileHash": "8a7573cb",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1292621863
+    },
+    {
+      "key": "script:wyndon.TrainBack#1.0",
+      "voice": "station_staff",
+      "file": "station_staff/script+wyndon.TrainBack#1.0.ogg",
+      "textHash": "766e603a",
+      "fileHash": "70816e79",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1054026671
+    },
+    {
+      "key": "script:wyndon.TrainBack#2.0",
+      "voice": "station_staff",
+      "file": "station_staff/script+wyndon.TrainBack#2.0.ogg",
+      "textHash": "2b01f0d9",
+      "fileHash": "c80c71c7",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1160141150
+    },
+    {
+      "key": "script:wyndon.TrainBack#3.0",
+      "voice": "station_staff",
+      "file": "station_staff/script+wyndon.TrainBack#3.0.ogg",
+      "textHash": "a634e70c",
+      "fileHash": "f2bc19c9",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 289594209
     },
     {
       "key": "script:granite_cave_stevens_room.Steven#1.0",
@@ -209953,6 +213697,51 @@
       "fileHash": "182731db",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
       "seed": 1019372016
+    },
+    {
+      "key": "map:Motostoke_Hotel.yell_grunt_1.dialog.0",
+      "voice": "team_yell_grunt",
+      "file": "team_yell_grunt/map+Motostoke_Hotel.yell_grunt_1.dialog.0.ogg",
+      "textHash": "5f332b8f",
+      "fileHash": "ab80a5ef",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1122260699
+    },
+    {
+      "key": "map:Motostoke_Hotel.yell_grunt_2.dialog.0",
+      "voice": "team_yell_grunt",
+      "file": "team_yell_grunt/map+Motostoke_Hotel.yell_grunt_2.dialog.0.ogg",
+      "textHash": "398ded30",
+      "fileHash": "994d971f",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1249947656
+    },
+    {
+      "key": "script:Motostoke_Hotel.OnEnter#1.0",
+      "voice": "team_yell_grunt",
+      "file": "team_yell_grunt/script+Motostoke_Hotel.OnEnter#1.0.ogg",
+      "textHash": "ef46a9a4",
+      "fileHash": "ea12a873",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2140300458
+    },
+    {
+      "key": "script:Motostoke_Hotel.OnEnter#2.0",
+      "voice": "team_yell_grunt",
+      "file": "team_yell_grunt/script+Motostoke_Hotel.OnEnter#2.0.ogg",
+      "textHash": "533ae58b",
+      "fileHash": "3498bb78",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 132326427
+    },
+    {
+      "key": "script:Motostoke_Hotel.OnEnter#6.0",
+      "voice": "team_yell_grunt",
+      "file": "team_yell_grunt/script+Motostoke_Hotel.OnEnter#6.0.ogg",
+      "textHash": "f1d2ac89",
+      "fileHash": "a5973402",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1628253895
     },
     {
       "key": "script:snowpoint_city.Guard#1.0",
@@ -216588,6 +220377,33 @@
       "seed": 443150637
     },
     {
+      "key": "script:wild_area_meetup_spot.WattTrader#2.0",
+      "voice": "watt_trader",
+      "file": "watt_trader/script+wild_area_meetup_spot.WattTrader#2.0.ogg",
+      "textHash": "e81a443d",
+      "fileHash": "4792c862",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 338834048
+    },
+    {
+      "key": "script:wild_area_meetup_spot.WattTrader#3.0",
+      "voice": "watt_trader",
+      "file": "watt_trader/script+wild_area_meetup_spot.WattTrader#3.0.ogg",
+      "textHash": "6cbb72c5",
+      "fileHash": "41acb298",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1238389675
+    },
+    {
+      "key": "script:wild_area_meetup_spot.WattTrader#5.0",
+      "voice": "watt_trader",
+      "file": "watt_trader/script+wild_area_meetup_spot.WattTrader#5.0.ogg",
+      "textHash": "3e53cc3d",
+      "fileHash": "877f2be0",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 528987529
+    },
+    {
       "key": "script:PoniGauntlet_BattleTreeHall.CastLine#87.0",
       "voice": "wattson",
       "file": "wattson/script+PoniGauntlet_BattleTreeHall.CastLine#87.0.ogg",
@@ -217495,6 +221311,24 @@
       "fileHash": "0ec8533c",
       "engine": "Gemini gemini-3.8-flash-tts",
       "seed": 1859198834
+    },
+    {
+      "key": "map:Turffield_StadiumMission.galar_gym_trainer_wren.after.0",
+      "voice": "wren",
+      "file": "wren/map+Turffield_StadiumMission.galar_gym_trainer_wren.after.0.ogg",
+      "textHash": "2db07a74",
+      "fileHash": "b22c4fe7",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 1605528677
+    },
+    {
+      "key": "map:Turffield_StadiumMission.galar_gym_trainer_wren.before.0",
+      "voice": "wren",
+      "file": "wren/map+Turffield_StadiumMission.galar_gym_trainer_wren.before.0.ogg",
+      "textHash": "1708b6f2",
+      "fileHash": "afd2cd38",
+      "engine": "Gemini gemini-3.8-flash-tts",
+      "seed": 2114103404
     },
     {
       "key": "script:sootopolis_city_mystery_events_house_b1f.Visitor#5.0",
