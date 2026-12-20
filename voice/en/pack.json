@@ -31755,6 +31755,15 @@
       "seed": 1567642792
     },
     {
+      "key": "world:jubilife_village.elder.dialog.0",
+      "voice": "elder",
+      "file": "elder/world+jubilife_village.elder.dialog.0.ogg",
+      "textHash": "3fde9ab4",
+      "fileHash": "d682270c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1546636477
+    },
+    {
       "key": "world:seafolk_village.elder.dialog.0",
       "voice": "elder",
       "file": "elder/world+seafolk_village.elder.dialog.0.ogg",
@@ -32664,6 +32673,24 @@
       "seed": 456215146
     },
     {
+      "key": "script:jubilife_village.WardrobeGiftFarmKerchief#0.0",
+      "voice": "farmer",
+      "file": "farmer/script+jubilife_village.WardrobeGiftFarmKerchief#0.0.ogg",
+      "textHash": "598e90fc",
+      "fileHash": "e212ba41",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 988800112
+    },
+    {
+      "key": "script:jubilife_village.WardrobeGiftFarmKerchief#1.0",
+      "voice": "farmer",
+      "file": "farmer/script+jubilife_village.WardrobeGiftFarmKerchief#1.0.ogg",
+      "textHash": "3a5dce39",
+      "fileHash": "1cb3009f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 326362651
+    },
+    {
       "key": "world:alola_route_2.farmer.dialog.0",
       "voice": "farmer",
       "file": "farmer/world+alola_route_2.farmer.dialog.0.ogg",
@@ -32671,6 +32698,24 @@
       "fileHash": "5ef6b936",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1631907042
+    },
+    {
+      "key": "world:jubilife_village.farmer.dialog.0",
+      "voice": "farmer",
+      "file": "farmer/world+jubilife_village.farmer.dialog.0.ogg",
+      "textHash": "1550bebd",
+      "fileHash": "fae22402",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2126361235
+    },
+    {
+      "key": "world:jubilife_village.jubilife_village.Festival_sheaf_feast_farmer.dialog.0",
+      "voice": "farmer",
+      "file": "farmer/world+jubilife_village.jubilife_village.Festival_sheaf_feast_farmer.dialog.0.ogg",
+      "textHash": "b279da6c",
+      "fileHash": "839c602f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 869326855
     },
     {
       "key": "script:vermilion_city_house_1.FishingGuru#1.0",
@@ -41563,6 +41608,15 @@
       "fileHash": "392b6eb3",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1564312690
+    },
+    {
+      "key": "map:JubilifeVillage_GeneralStore.clerk.dialog.0",
+      "voice": "look:clerk#3",
+      "file": "look+clerk#3/map+JubilifeVillage_GeneralStore.clerk.dialog.0.ogg",
+      "textHash": "614453c3",
+      "fileHash": "32bee88a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 25963609
     },
     {
       "key": "map:LaverreCity_PokemonCenter_1F.clerk.dialog.0",
@@ -59403,6 +59457,24 @@
       "seed": 501971454
     },
     {
+      "key": "script:jubilife_village.WardrobeGiftLoomSkirt#0.0",
+      "voice": "look:lady#2",
+      "file": "look+lady#2/script+jubilife_village.WardrobeGiftLoomSkirt#0.0.ogg",
+      "textHash": "9115ae12",
+      "fileHash": "e7149d12",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 505997449
+    },
+    {
+      "key": "script:jubilife_village.WardrobeGiftLoomSkirt#1.0",
+      "voice": "look:lady#2",
+      "file": "look+lady#2/script+jubilife_village.WardrobeGiftLoomSkirt#1.0.ogg",
+      "textHash": "ec37e2b2",
+      "fileHash": "d358cc91",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1674749670
+    },
+    {
       "key": "script:santalune_city.WardrobeGiftEaselBeret#0.0",
       "voice": "look:lady#2",
       "file": "look+lady#2/script+santalune_city.WardrobeGiftEaselBeret#0.0.ogg",
@@ -59482,6 +59554,15 @@
       "fileHash": "7b3623cd",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 379219946
+    },
+    {
+      "key": "world:jubilife_village.jubilife_village.weaver.dialog.0",
+      "voice": "look:lady#2",
+      "file": "look+lady#2/world+jubilife_village.jubilife_village.weaver.dialog.0.ogg",
+      "textHash": "c307f97d",
+      "fileHash": "eed67db3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1222969638
     },
     {
       "key": "world:malie_garden.tea_lady.dialog.0",
@@ -67899,6 +67980,240 @@
       "seed": 1613934582
     },
     {
+      "key": "script:common.NextHint#1.0~objective=hisuiArcanine",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiArcanine.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "92dba093",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 275232924
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiAvalugg",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiAvalugg.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "eb1a85e4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2033284915
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiCatch",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiCatch.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "21ed12a1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 950941765
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiCoastlands",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiCoastlands.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "39928b53",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1135246636
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiCoastlandsWord",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiCoastlandsWord.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "8f0e7adb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 882391327
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiElectrode",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiElectrode.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "5080aef8",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1895280658
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiExplore",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiExplore.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "ff479737",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1533875901
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiGather",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiGather.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "cd3b7fca",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1428458899
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiHall",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiHall.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "0a5eb7b6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1512911539
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiHighlands",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiHighlands.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "c3673433",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1463978932
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiHighlandsWord",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiHighlandsWord.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "2fa4488b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1580027908
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiIcelands",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiIcelands.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "042a46f8",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 50938288
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiIcelandsWord",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiIcelandsWord.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "0ce74b64",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1327409364
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiKleavor",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiKleavor.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "83ce1dd5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 752104650
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiKleavorWord",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiKleavorWord.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "0b70d266",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1205155078
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiLaventon",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiLaventon.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "db650624",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 573337291
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiLilligant",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiLilligant.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "9096c5bf",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 757000630
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiLilligantWord",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiLilligantWord.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "e98e52c6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1704719773
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiMirelands",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiMirelands.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "421a884a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 153399139
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiMirelandsWord",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiMirelandsWord.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "12ef6703",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 555755617
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiPartner",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiPartner.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "f8c3abeb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 604304635
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiQuarters",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiQuarters.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "fc282a53",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1057400221
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiTemple",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiTemple.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "de39d294",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 39068218
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiTrial",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiTrial.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "d34db255",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 831721626
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiVillage",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiVillage.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "3fc5132a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1464612498
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=hisuiWallflower",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=hisuiWallflower.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "fba01e9d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 51226780
+    },
+    {
       "key": "script:common.NextHint#1.0~objective=kalosAquacorde",
       "voice": "look:nurse#2",
       "file": "look+nurse#2/script+common.NextHint#1.0~objective=kalosAquacorde.ogg",
@@ -69132,6 +69447,24 @@
       "seed": 879151972
     },
     {
+      "key": "script:jubilife_village.WardrobeGiftCobblerSandals#0.0",
+      "voice": "look:old_man#2",
+      "file": "look+old_man#2/script+jubilife_village.WardrobeGiftCobblerSandals#0.0.ogg",
+      "textHash": "f920ec18",
+      "fileHash": "df206c23",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 190684840
+    },
+    {
+      "key": "script:jubilife_village.WardrobeGiftCobblerSandals#1.0",
+      "voice": "look:old_man#2",
+      "file": "look+old_man#2/script+jubilife_village.WardrobeGiftCobblerSandals#1.0.ogg",
+      "textHash": "272b8030",
+      "fileHash": "a76b301e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 340434304
+    },
+    {
       "key": "script:one_island_kindle_road_ember_spa.RockSmashMan#1.0",
       "voice": "look:old_man#2",
       "file": "look+old_man#2/script+one_island_kindle_road_ember_spa.RockSmashMan#1.0.ogg",
@@ -69184,6 +69517,15 @@
       "fileHash": "97aa39d4",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 640116252
+    },
+    {
+      "key": "world:jubilife_village.jubilife_village.cobbler.dialog.0",
+      "voice": "look:old_man#2",
+      "file": "look+old_man#2/world+jubilife_village.jubilife_village.cobbler.dialog.0.ogg",
+      "textHash": "62922258",
+      "fileHash": "24d4e82a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1697281804
     },
     {
       "key": "world:laverre_city.old_man.dialog.0",
@@ -69654,6 +69996,24 @@
       "seed": 1514268528
     },
     {
+      "key": "script:jubilife_village.WardrobeGiftVoyageShirt#0.0",
+      "voice": "look:old_woman#3",
+      "file": "look+old_woman#3/script+jubilife_village.WardrobeGiftVoyageShirt#0.0.ogg",
+      "textHash": "86a1e1c8",
+      "fileHash": "c5733b97",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 735217165
+    },
+    {
+      "key": "script:jubilife_village.WardrobeGiftVoyageShirt#1.0",
+      "voice": "look:old_woman#3",
+      "file": "look+old_woman#3/script+jubilife_village.WardrobeGiftVoyageShirt#1.0.ogg",
+      "textHash": "d5e423b1",
+      "fileHash": "21d3f597",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 410160823
+    },
+    {
       "key": "world:cerulean_city_house_3.old_woman.dialog.0",
       "voice": "look:old_woman#3",
       "file": "look+old_woman#3/world+cerulean_city_house_3.old_woman.dialog.0.ogg",
@@ -69670,6 +70030,15 @@
       "fileHash": "f2559668",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1474846698
+    },
+    {
+      "key": "world:jubilife_village.villager.dialog.0",
+      "voice": "look:old_woman#3",
+      "file": "look+old_woman#3/world+jubilife_village.villager.dialog.0.ogg",
+      "textHash": "63cf7874",
+      "fileHash": "b66fb4bf",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 429831667
     },
     {
       "key": "world:one_island_kindle_road_ember_spa.old_woman.dialog.0",
@@ -78159,6 +78528,24 @@
       "seed": 330207607
     },
     {
+      "key": "script:jubilife_village.WardrobeGiftPatchedShorts#0.0",
+      "voice": "look:youngster#1",
+      "file": "look+youngster#1/script+jubilife_village.WardrobeGiftPatchedShorts#0.0.ogg",
+      "textHash": "f2bab95f",
+      "fileHash": "88c7e94a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 409713114
+    },
+    {
+      "key": "script:jubilife_village.WardrobeGiftPatchedShorts#1.0",
+      "voice": "look:youngster#1",
+      "file": "look+youngster#1/script+jubilife_village.WardrobeGiftPatchedShorts#1.0.ogg",
+      "textHash": "9aa2b294",
+      "fileHash": "c09edb35",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1668020170
+    },
+    {
       "key": "script:rock_tunnel_b1f.RockSlideTutor#1.0",
       "voice": "look:youngster#1",
       "file": "look+youngster#1/script+rock_tunnel_b1f.RockSlideTutor#1.0.ogg",
@@ -78256,6 +78643,15 @@
       "fileHash": "0ef28125",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1405309852
+    },
+    {
+      "key": "world:jubilife_village.child.dialog.0",
+      "voice": "look:youngster#1",
+      "file": "look+youngster#1/world+jubilife_village.child.dialog.0.ogg",
+      "textHash": "b4c927a6",
+      "fileHash": "6bde1231",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 634631123
     },
     {
       "key": "world:pewter_city_pokemon_center_1f.gba_kid_2.dialog.0",
@@ -89994,6 +90390,33 @@
       "seed": 2030029105
     },
     {
+      "key": "script:JubilifeVillage_GalaxyHall.OnEnter#13.0",
+      "voice": "rival",
+      "file": "rival/script+JubilifeVillage_GalaxyHall.OnEnter#13.0.ogg",
+      "textHash": "84981660",
+      "fileHash": "9582d1d1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1735036303
+    },
+    {
+      "key": "script:JubilifeVillage_GalaxyHall.Partner#1.0",
+      "voice": "rival",
+      "file": "rival/script+JubilifeVillage_GalaxyHall.Partner#1.0.ogg",
+      "textHash": "b16fdf81",
+      "fileHash": "04d3bf08",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1473979663
+    },
+    {
+      "key": "script:JubilifeVillage_Wallflower.Partner#1.0",
+      "voice": "rival",
+      "file": "rival/script+JubilifeVillage_Wallflower.Partner#1.0.ogg",
+      "textHash": "94eaffc8",
+      "fileHash": "c3c871a6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 757194055
+    },
+    {
       "key": "script:PlayerHouse2F.RivalRushesIn#1.0",
       "voice": "rival",
       "file": "rival/script+PlayerHouse2F.RivalRushesIn#1.0.ogg",
@@ -91054,6 +91477,51 @@
       "fileHash": "d4364821",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 307903678
+    },
+    {
+      "key": "script:obsidian_base_camp.Laventon#5.0",
+      "voice": "rival",
+      "file": "rival/script+obsidian_base_camp.Laventon#5.0.ogg",
+      "textHash": "22ba8aa6",
+      "fileHash": "9e999d7b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1386835812
+    },
+    {
+      "key": "script:obsidian_base_camp.Laventon#6.0",
+      "voice": "rival",
+      "file": "rival/script+obsidian_base_camp.Laventon#6.0.ogg",
+      "textHash": "94adb30a",
+      "fileHash": "bfd3e8d9",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 192091654
+    },
+    {
+      "key": "script:obsidian_base_camp.OnEnter#6.0",
+      "voice": "rival",
+      "file": "rival/script+obsidian_base_camp.OnEnter#6.0.ogg",
+      "textHash": "7ddf38ad",
+      "fileHash": "a82be25a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1139839870
+    },
+    {
+      "key": "script:obsidian_base_camp.Partner#1.0",
+      "voice": "rival",
+      "file": "rival/script+obsidian_base_camp.Partner#1.0.ogg",
+      "textHash": "f4f6e060",
+      "fileHash": "1de39e78",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1722651102
+    },
+    {
+      "key": "script:obsidian_base_camp.Partner#2.0",
+      "voice": "rival",
+      "file": "rival/script+obsidian_base_camp.Partner#2.0.ogg",
+      "textHash": "2d32ef0a",
+      "fileHash": "e462ef67",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1599759004
     },
     {
       "key": "script:oreburgh_city.Rival#1.0",
@@ -95878,6 +96346,15 @@
       "fileHash": "f46c73a3",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 664061219
+    },
+    {
+      "key": "world:jubilife_village.jubilife_village.Festival_sheaf_feast_keeper.dialog.0",
+      "voice": "stall_keeper",
+      "file": "stall_keeper/world+jubilife_village.jubilife_village.Festival_sheaf_feast_keeper.dialog.0.ogg",
+      "textHash": "63cb6a33",
+      "fileHash": "1eae8560",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1487413624
     },
     {
       "key": "world:lumiose_city.lumiose_city.Festival_serenade_keeper.dialog.0",
