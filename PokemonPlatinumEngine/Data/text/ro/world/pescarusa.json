@@ -1,0 +1,115 @@
+{
+  "people": {
+    "boatman_quay": {
+      "name": {
+        "en": [
+          "Fisherman Ion"
+        ],
+        "text": [
+          "Pescarul Ion"
+        ]
+      }
+    },
+    "casino_doorman": {
+      "name": {
+        "en": [
+          "Doorman"
+        ],
+        "text": [
+          "Portarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The old casino hasn't seen a card game in fifty years. The town keeps it for dances and for the view from the dome."
+        ],
+        "text": [
+          "În vechiul cazino nu s-a mai jucat cărți de cincizeci de ani. Orașul îl ține pentru baluri și pentru priveliștea din cupolă."
+        ]
+      }
+    },
+    "fisherwoman_quay": {
+      "name": {
+        "en": [
+          "Fisherwoman"
+        ],
+        "text": [
+          "Pescăriță"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The gulls tell you the weather before the radio does. If they sit on the casino's dome, stay ashore."
+        ],
+        "text": [
+          "Pescărușii îți spun vremea înaintea radioului. Dacă stau pe cupola cazinoului, rămâi pe uscat."
+        ]
+      }
+    },
+    "old_sailor_square": {
+      "name": {
+        "en": [
+          "Old Sailor"
+        ],
+        "text": [
+          "Bătrânul Marinar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Nicoleta charts the tides from the old professor's tables up on the pass. She's never once been wrong about a high water."
+        ],
+        "text": [
+          "Nicoleta calculează mareele după tabelele bătrânului profesor din pas. N-a greșit niciodată un flux."
+        ]
+      }
+    },
+    "girl_promenade": {
+      "name": {
+        "en": [
+          "Girl"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "At night something moves about in the casino's card room. Grandad says it's a house sprite and we should leave it a biscuit."
+        ],
+        "text": [
+          "Noaptea se mișcă ceva în sala de cărți a cazinoului. Bunicul zice că e un spiriduș al casei și să-i lăsăm un biscuit."
+        ]
+      }
+    },
+    "doina_quay": {
+      "name": {
+        "en": [
+          "Professor Lupescu"
+        ],
+        "text": [
+          "Profesoara Lupescu"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "..."
+        ],
+        "text": [
+          "..."
+        ]
+      }
+    },
+    "remnant_quay": {
+      "name": {
+        "en": [
+          "Man with a Crate"
+        ],
+        "text": [
+          "Omul cu lada"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

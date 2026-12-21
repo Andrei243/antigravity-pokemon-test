@@ -1,0 +1,51 @@
+{
+  "people": {
+    "costel_door": {
+      "name": {
+        "en": [
+          "Costel"
+        ],
+        "text": [
+          "Costel"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The professor's inside. Mind the telescope, he's got it pointed at the sun and he'll make you look."
+        ],
+        "text": [
+          "Profesorul e înăuntru. Ai grijă la telescop: l-a îndreptat spre soare și o să te pună să te uiți."
+        ]
+      }
+    },
+    "nazdravan_stall": {
+      "name": {
+        "en": [
+          "Năzdrăvanul"
+        ],
+        "text": [
+          "Năzdrăvanul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "..."
+        ],
+        "text": [
+          "..."
+        ]
+      }
+    },
+    "ilie_stall": {
+      "name": {
+        "en": [
+          "Professor Sorescu"
+        ],
+        "text": [
+          "Profesorul Sorescu"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

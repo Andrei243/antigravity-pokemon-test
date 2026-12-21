@@ -1,0 +1,179 @@
+{
+  "people": {
+    "ranger_mouth": {
+      "name": {
+        "en": [
+          "Ranger"
+        ],
+        "text": [
+          "Ranger"
+        ]
+      }
+    },
+    "ranger_shore": {
+      "dialog": {
+        "en": [
+          "I keep the lake's paths clear of the stones the storm throws down. And of challengers!",
+          "The lake's yours. Stay off the crest while it's black up there."
+        ],
+        "text": [
+          "Curăț potecile lacului de pietrele aruncate de furtună. Și de cei care mă provoacă!",
+          "Lacul e al tău. Stai departe de creastă cât e negru acolo sus."
+        ]
+      },
+      "before": {
+        "en": [
+          "I keep the lake's paths clear of the stones the storm throws down. And of challengers!"
+        ],
+        "text": [
+          "Curăț potecile lacului de pietrele aruncate de furtună. Și de cei care mă provoacă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "The lake's yours. Stay off the crest while it's black up there."
+        ],
+        "text": [
+          "Lacul e al tău. Stai departe de creastă cât e negru acolo sus."
+        ]
+      }
+    },
+    "zamfira_tunnel": {
+      "name": {
+        "en": [
+          "Zamfira"
+        ],
+        "text": [
+          "Zamfira"
+        ]
+      }
+    },
+    "stiller_tunnel_1": {
+      "name": {
+        "en": [
+          "Stiller"
+        ],
+        "text": [
+          "Stiller"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The executive does the talking."
+        ],
+        "text": [
+          "Vorbește executivul."
+        ]
+      }
+    },
+    "stiller_tunnel_2": {
+      "name": {
+        "en": [
+          "Stiller"
+        ],
+        "text": [
+          "Stiller"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Don't look at the sky. I've stopped looking at the sky."
+        ],
+        "text": [
+          "Nu te uita la cer. Eu nu mă mai uit la cer."
+        ]
+      }
+    },
+    "ruxandra_tunnel": {
+      "name": {
+        "en": [
+          "Ruxandra"
+        ],
+        "text": [
+          "Ruxandra"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Go. It is your Book they need up there, not my horn. I'll keep the road."
+        ],
+        "text": [
+          "Du-te. Sus le trebuie Cartea ta, nu buciumul meu. Eu păzesc drumul."
+        ]
+      }
+    },
+    "rival_tunnel": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I'm staying with her. Someone should be here to remember it. ...Go on, {player}."
+        ],
+        "text": [
+          "Eu rămân cu ea. Trebuie să fie cineva aici care să țină minte. ...Du-te, {player}."
+        ]
+      }
+    },
+    "zorila_dawn": {
+      "name": {
+        "en": [
+          "Zorilă"
+        ],
+        "text": [
+          "Zorilă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "It looks at you only for a moment, and then past you, at Ruxandra."
+        ],
+        "text": [
+          "Se uită la tine doar o clipă, apoi dincolo de tine, la Ruxandra."
+        ]
+      }
+    },
+    "ruxandra_dawn": {
+      "name": {
+        "en": [
+          "Ruxandra"
+        ],
+        "text": [
+          "Ruxandra"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "..."
+        ],
+        "text": [
+          "..."
+        ]
+      }
+    },
+    "rival_dawn": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Shh. Look at the lake."
+        ],
+        "text": [
+          "Șșt. Uită-te la lac."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

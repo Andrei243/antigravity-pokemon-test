@@ -310,7 +310,12 @@ internal static partial class ModernUi
         var places = habitats == null ? Array.Empty<Habitat>()
             : random is { MapsSpecies: true } ? habitats.Of(random.Sources(s.Name)) : habitats.Of(s.Name);
         var map = new Rectangle(detail.X + 44, detail.Y + 124, 600, 500);
-        RegionMap(map, 20, new HashSet<(int, int)>(places.SelectMany(p => p.Cells)), of: region);
+        // 20 units to a cell, or as many whole units as fit a view too large for it (an open region's Town Map, a cell
+        // a chunk of 32 metres; style guide, the Pokédex's AREA): every grid region's view fits 20
+        float cell = region != null && Data.RegionMap.Of(region.Folder) is { } shown
+            ? MathF.Min(20f, MathF.Max(1f, MathF.Floor(MathF.Min(map.Width / shown.View.Width, (map.Height + 60f) / shown.View.Height))))
+            : 20f;
+        RegionMap(map, cell, new HashSet<(int, int)>(places.SelectMany(p => p.Cells)), of: region, wholeCells: cell < 12f);
 
         // The places, in the region's order, with how the species is met there
         float lx = map.X + map.Width + 28, room = detail.X + detail.Width - 44 - lx, ly = map.Y;

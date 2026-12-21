@@ -4,6 +4,8 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- The Pokédex's AREA page shows Carpathia: every species of its wild meadows, forests, caves and shores lights its places on Carpathia's own map, by the hours it is met at, and the legendaries met in a scene of their own say where. Paldea's Pokémon show on its map the same way.
+- In Romanian, everyone who stands about Carpathia's open country now speaks Romanian: names, lines and the trainers' words before and after their battles, in every village and on every route.
 - Carpathia's capital: Lavinia Cântărescu asks you to conduct her choir before she battles, bringing in her low, middle and high voices on the beat. When the false sun rises at Voioasa's arch, its light now stands in the arch until the mirrors go dark, and the shape seen there has a glittering crescent between its horns.
 - Carpathia's wooden north: Toma Lemnaru asks you to dance the căluș before he battles, a rhythm trial on the stick; Zugrava's painted wall now shows what Teodor does to it, a blank where a scene was stolen and roots out of the wall's foot; the nuns give a Fresco Flake for the crafting kit; and Codrul Bătrân's carved gate stands as a roofed oak gate.
 - In Carpathia you can now walk from the capital to the coast: Route 13 leaves Voioasa by its east gate and crosses the plain past the Crossroads Inn, over the salt brook's ford and along a sunflower field, through a pass in the hills and down to Pescărușa (the fisherman's boat still runs too). At the inn Route 12 turns north up a wooded valley to Fierbătoarea, a shelf of bubbling mud volcanoes where Namolel lives. Both routes have their own wild Pokémon, trainers and a few people with something to give.

@@ -1,0 +1,279 @@
+{
+  "people": {
+    "lady_arch": {
+      "name": {
+        "en": [
+          "Lady"
+        ],
+        "text": [
+          "Doamnă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The arch was built for a victory parade. The prince had it finished in a year, and then nobody could remember which victory it was for."
+        ],
+        "text": [
+          "Arcul a fost ridicat pentru o paradă a victoriei. Prințul l-a terminat într-un an, iar apoi nimeni nu mai știa pentru ce victorie era."
+        ]
+      }
+    },
+    "gentleman_boulevard": {
+      "name": {
+        "en": [
+          "Gentleman"
+        ],
+        "text": [
+          "Gentleman"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Every evening at six the whole boulevard walks from the arch to the opera and back again. It's called taking the air. Nobody takes anything."
+        ],
+        "text": [
+          "În fiecare seară la șase tot bulevardul se plimbă de la arc la operă și înapoi. Se cheamă „a lua aer”. Nimeni nu ia nimic."
+        ]
+      }
+    },
+    "busker_square": {
+      "name": {
+        "en": [
+          "Busker"
+        ],
+        "text": [
+          "Cântărețul de stradă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I play the cobza on the square for coins and for Lavinia. She walked past once and hummed along. Once! I've played here every day since."
+        ],
+        "text": [
+          "Cânt la cobză în piață pentru bani și pentru Lavinia. A trecut o dată pe aici și a fredonat cu mine. O dată! De atunci cânt aici în fiecare zi."
+        ]
+      }
+    },
+    "artist_square": {
+      "name": {
+        "en": [
+          "Painter"
+        ],
+        "text": [
+          "Pictor"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I'm painting the opera's dome. Every afternoon the patina goes a different green and I have to start again."
+        ],
+        "text": [
+          "Pictez cupola operei. În fiecare după-amiază patina capătă alt verde și trebuie s-o iau de la capăt."
+        ]
+      }
+    },
+    "palace_guard": {
+      "name": {
+        "en": [
+          "Palace Guard"
+        ],
+        "text": [
+          "Străjer al palatului"
+        ]
+      }
+    },
+    "idol_fan_opera": {
+      "name": {
+        "en": [
+          "Fan"
+        ],
+        "text": [
+          "Admirator"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Lavinia Cântărescu is the best singer in the country. She sang the old shepherd's ballads at the opera before she ever battled anyone. Her Gym's on the stage!"
+        ],
+        "text": [
+          "Lavinia Cântărescu e cea mai bună cântăreață din țară. A cântat la operă vechile balade ciobănești înainte să se lupte cu cineva. Sala ei e pe scenă!"
+        ]
+      }
+    },
+    "old_man_pigeons": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrânul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I bring the pigeons a crust every afternoon. They know my hat. My wife says they only love me for the bread, and she's right."
+        ],
+        "text": [
+          "Le aduc porumbeilor un colț de pâine în fiecare după-amiază. Îmi cunosc pălăria. Nevastă-mea zice că mă iubesc doar pentru pâine și are dreptate."
+        ]
+      }
+    },
+    "lass_square": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Domnișoară"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "My grandmother says the fountain's singer turns her head to follow you if you walk round it slowly. I've tried twelve times. Nothing yet."
+        ],
+        "text": [
+          "Bunica zice că cântăreața de pe fântână întoarce capul după tine dacă o ocolești încet. Am încercat de douăsprezece ori. Nimic, deocamdată."
+        ]
+      }
+    },
+    "youngster_fountain": {
+      "name": {
+        "en": [
+          "Youngster"
+        ],
+        "text": [
+          "Puști"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "If you throw a coin in and it lands in the top bowl, you get a wish. I've lost all my pocket money finding that out."
+        ],
+        "text": [
+          "Dacă arunci o monedă și pică în cupa de sus, ai o dorință. Mi-am pierdut toți banii de buzunar ca s-aflu asta."
+        ]
+      }
+    },
+    "porumbel_square": {
+      "dialog": {
+        "en": [
+          "The Porumbel coos and pecks at the flags of the rosette."
+        ],
+        "text": [
+          "Porumbelul gângurește și ciugulește dalele rozetei."
+        ]
+      }
+    },
+    "porumbel_fountain": {
+      "dialog": {
+        "en": [
+          "The Porumbel puffs itself up and waits for the old man's crust."
+        ],
+        "text": [
+          "Porumbelul se umflă în pene și așteaptă colțul de pâine al bătrânului."
+        ]
+      }
+    },
+    "pisicut_bench": {
+      "dialog": {
+        "en": [
+          "The Pisicut blinks at you slowly from beside the bench. It doesn't get up."
+        ],
+        "text": [
+          "Pisicutul clipește încet spre tine de lângă bancă. Nu se ridică."
+        ]
+      }
+    },
+    "sabina": {
+      "name": {
+        "en": [
+          "Sabina"
+        ],
+        "text": [
+          "Sabina"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Look at the light. Isn't it lovely?"
+        ],
+        "text": [
+          "Uită-te la lumină. Nu-i minunată?"
+        ]
+      }
+    },
+    "watcher_arch_north": {
+      "name": {
+        "en": [
+          "Gentleman"
+        ],
+        "text": [
+          "Gentleman"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The sun's coming up in the arch. At dusk. That's not right, is it?"
+        ],
+        "text": [
+          "Răsare soarele în arc. La amurg. Nu e în regulă, nu?"
+        ]
+      }
+    },
+    "watcher_arch_south": {
+      "name": {
+        "en": [
+          "Lady"
+        ],
+        "text": [
+          "Doamnă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "It's beautiful. Why does it frighten me?"
+        ],
+        "text": [
+          "E frumos. De ce mă sperie?"
+        ]
+      }
+    },
+    "miezila_glimpse": {
+      "name": {
+        "en": [
+          "???"
+        ],
+        "text": [
+          "???"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "..."
+        ],
+        "text": [
+          "..."
+        ]
+      }
+    },
+    "miezila_arch": {
+      "name": {
+        "en": [
+          "Miezilă"
+        ],
+        "text": [
+          "Miezilă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "..."
+        ],
+        "text": [
+          "..."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

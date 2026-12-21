@@ -1,0 +1,79 @@
+{
+  "people": {
+    "hiker_valley": {
+      "dialog": {
+        "en": [
+          "These walls were cut by a river older than the mountains, the old folk say. Let's see if you're as stubborn!",
+          "Worn down like a riverbed. Chipeana's at the valley's end, under the faces."
+        ],
+        "text": [
+          "Pereții ăștia i-a tăiat un râu mai bătrân decât munții, zic bătrânii. Hai să vedem dacă ești la fel de încăpățânat!",
+          "Ros ca o albie de râu. Chipeana e la capătul văii, sub chipuri."
+        ]
+      },
+      "before": {
+        "en": [
+          "These walls were cut by a river older than the mountains, the old folk say. Let's see if you're as stubborn!"
+        ],
+        "text": [
+          "Pereții ăștia i-a tăiat un râu mai bătrân decât munții, zic bătrânii. Hai să vedem dacă ești la fel de încăpățânat!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Worn down like a riverbed. Chipeana's at the valley's end, under the faces."
+        ],
+        "text": [
+          "Ros ca o albie de râu. Chipeana e la capătul văii, sub chipuri."
+        ]
+      }
+    },
+    "psychic_valley": {
+      "dialog": {
+        "en": [
+          "The stone faces up on the plateau talk to me in my sleep. Today they said you'd come. Battle!",
+          "They didn't say I'd lose. Faces can be rude like that."
+        ],
+        "text": [
+          "Chipurile de piatră de pe platou îmi vorbesc în somn. Azi mi-au spus că vii. La luptă!",
+          "Nu mi-au spus că pierd. Chipurile pot fi nepoliticoase așa."
+        ]
+      },
+      "before": {
+        "en": [
+          "The stone faces up on the plateau talk to me in my sleep. Today they said you'd come. Battle!"
+        ],
+        "text": [
+          "Chipurile de piatră de pe platou îmi vorbesc în somn. Azi mi-au spus că vii. La luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "They didn't say I'd lose. Faces can be rude like that."
+        ],
+        "text": [
+          "Nu mi-au spus că pierd. Chipurile pot fi nepoliticoase așa."
+        ]
+      }
+    },
+    "shepherd_valley": {
+      "name": {
+        "en": [
+          "Shepherd"
+        ],
+        "text": [
+          "Cioban"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Route 9 runs through the mountains to Chipeana. The village sits under a cliff full of stone faces. Mind you don't stare back."
+        ],
+        "text": [
+          "Drumul 9 trece prin munți până la Chipeana. Satul stă sub o faleză plină de chipuri de piatră. Ai grijă să nu te holbezi și tu."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

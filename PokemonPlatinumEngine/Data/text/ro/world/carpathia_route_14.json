@@ -1,0 +1,79 @@
+{
+  "people": {
+    "fisherman_dunes": {
+      "dialog": {
+        "en": [
+          "Shh! Something's biting. No, it's you. Well, if you're here, we may as well battle!",
+          "Lost to a landlubber. The sea will laugh at me all week."
+        ],
+        "text": [
+          "Șșt! Trage ceva. A, nu, ești tu. Ei, dacă tot ești aici, hai să ne luptăm!",
+          "Bătut de unul de pe uscat. Marea o să râdă de mine toată săptămâna."
+        ]
+      },
+      "before": {
+        "en": [
+          "Shh! Something's biting. No, it's you. Well, if you're here, we may as well battle!"
+        ],
+        "text": [
+          "Șșt! Trage ceva. A, nu, ești tu. Ei, dacă tot ești aici, hai să ne luptăm!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Lost to a landlubber. The sea will laugh at me all week."
+        ],
+        "text": [
+          "Bătut de unul de pe uscat. Marea o să râdă de mine toată săptămâna."
+        ]
+      }
+    },
+    "bird_keeper_meadow": {
+      "dialog": {
+        "en": [
+          "My birds follow the pelicans down to the delta every morning. Today they'll follow me into a battle!",
+          "They flew off without me. Typical."
+        ],
+        "text": [
+          "Păsările mele se țin după pelicani până în deltă în fiecare dimineață. Azi se țin după mine în luptă!",
+          "Au zburat fără mine. Ca de obicei."
+        ]
+      },
+      "before": {
+        "en": [
+          "My birds follow the pelicans down to the delta every morning. Today they'll follow me into a battle!"
+        ],
+        "text": [
+          "Păsările mele se țin după pelicani până în deltă în fiecare dimineață. Azi se țin după mine în luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "They flew off without me. Typical."
+        ],
+        "text": [
+          "Au zburat fără mine. Ca de obicei."
+        ]
+      }
+    },
+    "hiker_route_14": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumeț"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "North of here the road ends at the great arm. Plaureni's on the island beyond. You'll want a boat for the rest of the delta."
+        ],
+        "text": [
+          "Spre nord, drumul se termină la brațul cel mare. Plaureni e pe ostrovul de dincolo. Pentru restul deltei îți trebuie barcă."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

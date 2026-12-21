@@ -1,0 +1,105 @@
+{
+  "people": {
+    "road_mender": {
+      "name": {
+        "en": [
+          "Road Mender"
+        ],
+        "text": [
+          "Drumarul"
+        ]
+      }
+    },
+    "picnicker_route_11": {
+      "name": {
+        "en": [
+          "Picnicker"
+        ],
+        "text": [
+          "Excursionistă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Halfway to the capital and my sandwiches are gone already. Battle me while I think about it!",
+          "The city's two hours' walk from the ford. Less if you don't stop for sandwiches."
+        ],
+        "text": [
+          "Abia la jumătatea drumului spre capitală și sendvișurile s-au terminat deja. Luptă cu mine cât mă gândesc la asta!",
+          "Orașul e la două ore de mers de la vad. Mai puțin, dacă nu te oprești la sendvișuri."
+        ]
+      },
+      "before": {
+        "en": [
+          "Halfway to the capital and my sandwiches are gone already. Battle me while I think about it!"
+        ],
+        "text": [
+          "Abia la jumătatea drumului spre capitală și sendvișurile s-au terminat deja. Luptă cu mine cât mă gândesc la asta!"
+        ]
+      },
+      "after": {
+        "en": [
+          "The city's two hours' walk from the ford. Less if you don't stop for sandwiches."
+        ],
+        "text": [
+          "Orașul e la două ore de mers de la vad. Mai puțin, dacă nu te oprești la sendvișuri."
+        ]
+      }
+    },
+    "bird_keeper_route_11": {
+      "name": {
+        "en": [
+          "Bird Keeper"
+        ],
+        "text": [
+          "Crescător de păsări"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "My birds can hear the opera from here when the wind's right. Can yours?",
+          "The pigeons in the capital are the fattest in the country. They eat in front of the opera."
+        ],
+        "text": [
+          "Păsările mele aud opera de aici, când bate vântul cum trebuie. Ale tale o aud?",
+          "Porumbeii din capitală sunt cei mai grași din țară. Mănâncă în fața operei."
+        ]
+      },
+      "before": {
+        "en": [
+          "My birds can hear the opera from here when the wind's right. Can yours?"
+        ],
+        "text": [
+          "Păsările mele aud opera de aici, când bate vântul cum trebuie. Ale tale o aud?"
+        ]
+      },
+      "after": {
+        "en": [
+          "The pigeons in the capital are the fattest in the country. They eat in front of the opera."
+        ],
+        "text": [
+          "Porumbeii din capitală sunt cei mai grași din țară. Mănâncă în fața operei."
+        ]
+      }
+    },
+    "carter_route_11": {
+      "name": {
+        "en": [
+          "Carter"
+        ],
+        "text": [
+          "Căruțașul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I bring walnuts from the village to the capital every week. They sell them roasted on the boulevard for three times what I get."
+        ],
+        "text": [
+          "Aduc nuci din sat în capitală în fiecare săptămână. Pe bulevard le vând prăjite de trei ori mai scump decât le iau eu."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

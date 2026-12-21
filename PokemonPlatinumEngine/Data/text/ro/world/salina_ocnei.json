@@ -1,0 +1,99 @@
+{
+  "people": {
+    "stiller_gallery": {
+      "name": {
+        "en": [
+          "Stiller"
+        ],
+        "text": [
+          "Stiller"
+        ]
+      }
+    },
+    "stiller_hall": {
+      "dialog": {
+        "en": [
+          "The executive said nobody comes down here. You're nobody, so I suppose it's all right. No, wait. Battle!",
+          "The executive won't like this. Neither do I."
+        ],
+        "text": [
+          "Executivul a zis că nu coboară nimeni aici. Tu nu ești nimeni, deci cred că e în regulă. Ba nu, stai. La luptă!",
+          "Executivului n-o să-i placă asta. Nici mie."
+        ]
+      },
+      "before": {
+        "en": [
+          "The executive said nobody comes down here. You're nobody, so I suppose it's all right. No, wait. Battle!"
+        ],
+        "text": [
+          "Executivul a zis că nu coboară nimeni aici. Tu nu ești nimeni, deci cred că e în regulă. Ba nu, stai. La luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "The executive won't like this. Neither do I."
+        ],
+        "text": [
+          "Executivului n-o să-i placă asta. Nici mie."
+        ]
+      }
+    },
+    "stiller_bay": {
+      "dialog": {
+        "en": [
+          "Every link of the chain gets counted twice. Every intruder too. One!",
+          "Counted, and beaten. Write that down somewhere."
+        ],
+        "text": [
+          "Fiecare zală a lanțului se numără de două ori. Și fiecare intrus. Unu!",
+          "Numărat și bătut. Scrie asta undeva."
+        ]
+      },
+      "before": {
+        "en": [
+          "Every link of the chain gets counted twice. Every intruder too. One!"
+        ],
+        "text": [
+          "Fiecare zală a lanțului se numără de două ori. Și fiecare intrus. Unu!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Counted, and beaten. Write that down somewhere."
+        ],
+        "text": [
+          "Numărat și bătut. Scrie asta undeva."
+        ]
+      }
+    },
+    "zamfira": {
+      "name": {
+        "en": [
+          "Zamfira"
+        ],
+        "text": [
+          "Zamfira"
+        ]
+      }
+    },
+    "old_salt_cutter": {
+      "name": {
+        "en": [
+          "Old Salt Cutter"
+        ],
+        "text": [
+          "Bătrânul ocnaș"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "They're gone, and the mine's ours again. I've come down to see the lake. It's the same as when I was a boy: still as a held breath."
+        ],
+        "text": [
+          "Au plecat, iar salina e iar a noastră. Am coborât să văd lacul. E ca pe când eram băiat: nemișcat ca o suflare ținută."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

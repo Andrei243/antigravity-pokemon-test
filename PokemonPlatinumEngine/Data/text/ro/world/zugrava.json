@@ -1,0 +1,59 @@
+{
+  "people": {
+    "nun_zugrava": {
+      "name": {
+        "en": [
+          "Sister Paraschiva"
+        ],
+        "text": [
+          "Maica Paraschiva"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Every scene on our church is a tale, painted five hundred years ago in a blue nobody can make any more. Last night one of them went blank. Just plaster. As if it had never been painted."
+        ],
+        "text": [
+          "Fiecare scenă de pe biserica noastră e o poveste, pictată acum cinci sute de ani într-un albastru pe care nu-l mai știe face nimeni. Azi-noapte una s-a albit. Doar tencuială, ca și cum n-ar fi fost pictată."
+        ]
+      }
+    },
+    "painter_zugrava": {
+      "name": {
+        "en": [
+          "Brother Ilarion"
+        ],
+        "text": [
+          "Fratele Ilarion"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I mend the paint on the walls, with my Smeargle to hold the brushes. We came out at dawn and the scene of the ploughman was gone. Strangers came in the night with a cabinet on a cart, the bell-ringer says."
+        ],
+        "text": [
+          "Repar pictura zidurilor, iar Smeargle-ul meu ține pensulele. În zori, scena plugarului nu mai era. Clopotarul zice că noaptea au venit străini cu un dulap într-o căruță."
+        ]
+      }
+    },
+    "teodor": {
+      "name": {
+        "en": [
+          "Teodor"
+        ],
+        "text": [
+          "Teodor"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mind the cabinet. It's very old glass."
+        ],
+        "text": [
+          "Atenție la dulap. E sticlă foarte veche."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

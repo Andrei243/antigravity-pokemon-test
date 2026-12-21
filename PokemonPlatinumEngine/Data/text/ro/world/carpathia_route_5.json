@@ -1,0 +1,53 @@
+{
+  "people": {
+    "hiker_hollow": {
+      "dialog": {
+        "en": [
+          "Every layer in these walls is a thousand years. I've counted them. Now count to three!",
+          "Three, and down. I'll go back to counting layers."
+        ],
+        "text": [
+          "Fiecare strat din pereții ăștia e o mie de ani. I-am numărat. Acum numără până la trei!",
+          "Trei, și la pământ. Mă întorc la numărat straturi."
+        ]
+      },
+      "before": {
+        "en": [
+          "Every layer in these walls is a thousand years. I've counted them. Now count to three!"
+        ],
+        "text": [
+          "Fiecare strat din pereții ăștia e o mie de ani. I-am numărat. Acum numără până la trei!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Three, and down. I'll go back to counting layers."
+        ],
+        "text": [
+          "Trei, și la pământ. Mă întorc la numărat straturi."
+        ]
+      }
+    },
+    "stancu_rock": {
+      "name": {
+        "en": [
+          "Vasile"
+        ],
+        "text": [
+          "Vasile"
+        ]
+      }
+    },
+    "teodor_bend": {
+      "name": {
+        "en": [
+          "Teodor"
+        ],
+        "text": [
+          "Teodor"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

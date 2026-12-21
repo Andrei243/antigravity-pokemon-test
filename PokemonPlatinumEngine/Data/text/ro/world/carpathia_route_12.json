@@ -1,0 +1,97 @@
+{
+  "people": {
+    "gatherer_route_12": {
+      "name": {
+        "en": [
+          "Herb Gatherer"
+        ],
+        "text": [
+          "Culegătoarea de ierburi"
+        ]
+      }
+    },
+    "old_man_route_12": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrânul"
+        ]
+      }
+    },
+    "hiker_route_12": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumeț"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Up the valley, down the valley. My legs know every stone of it. Let's see if yours can keep up!",
+          "My legs are fine. It's my Pokémon who need a rest."
+        ],
+        "text": [
+          "Urcă valea, coboară valea. Picioarele mele știu fiecare piatră. Hai să vedem dacă ale tale țin pasul!",
+          "Picioarele mele sunt bine. Pokémonii mei au nevoie de odihnă."
+        ]
+      },
+      "before": {
+        "en": [
+          "Up the valley, down the valley. My legs know every stone of it. Let's see if yours can keep up!"
+        ],
+        "text": [
+          "Urcă valea, coboară valea. Picioarele mele știu fiecare piatră. Hai să vedem dacă ale tale țin pasul!"
+        ]
+      },
+      "after": {
+        "en": [
+          "My legs are fine. It's my Pokémon who need a rest."
+        ],
+        "text": [
+          "Picioarele mele sunt bine. Pokémonii mei au nevoie de odihnă."
+        ]
+      }
+    },
+    "ranger_route_12": {
+      "name": {
+        "en": [
+          "Pokémon Ranger"
+        ],
+        "text": [
+          "Ranger Pokémon"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I watch the valley for the wild ones that come down from the mud field. And for trainers who don't watch where they're going!",
+          "Watched and beaten. The valley's yours, traveller."
+        ],
+        "text": [
+          "Păzesc valea de sălbaticii care coboară de pe câmpul de noroi. Și de antrenorii care nu se uită pe unde merg!",
+          "Păzit și învins. Valea e a ta, călătorule."
+        ]
+      },
+      "before": {
+        "en": [
+          "I watch the valley for the wild ones that come down from the mud field. And for trainers who don't watch where they're going!"
+        ],
+        "text": [
+          "Păzesc valea de sălbaticii care coboară de pe câmpul de noroi. Și de antrenorii care nu se uită pe unde merg!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Watched and beaten. The valley's yours, traveller."
+        ],
+        "text": [
+          "Păzit și învins. Valea e a ta, călătorule."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

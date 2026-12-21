@@ -1,0 +1,33 @@
+{
+  "people": {
+    "ranger_route6": {
+      "dialog": {
+        "en": [
+          "I keep the path to Brumari open in winter. In summer I keep it open from challengers!",
+          "That's the path open, then. Mind the doline past the village."
+        ],
+        "text": [
+          "Iarna țin deschisă poteca spre Brumari. Vara o apăr de cei care mă provoacă!",
+          "Atunci poteca e deschisă. Ai grijă la dolina de după sat."
+        ]
+      },
+      "before": {
+        "en": [
+          "I keep the path to Brumari open in winter. In summer I keep it open from challengers!"
+        ],
+        "text": [
+          "Iarna țin deschisă poteca spre Brumari. Vara o apăr de cei care mă provoacă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "That's the path open, then. Mind the doline past the village."
+        ],
+        "text": [
+          "Atunci poteca e deschisă. Ai grijă la dolina de după sat."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

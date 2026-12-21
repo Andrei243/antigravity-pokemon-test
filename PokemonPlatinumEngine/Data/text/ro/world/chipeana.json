@@ -1,0 +1,77 @@
+{
+  "people": {
+    "stonecarver_square": {
+      "name": {
+        "en": [
+          "Stonecarver"
+        ],
+        "text": [
+          "Cioplitorul în piatră"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I carve little faces for the travellers. Never the big ones. The big ones were carved by nobody, or by the wind, or by themselves."
+        ],
+        "text": [
+          "Ciopleșc chipuri mici pentru călători. Pe cele mari, niciodată. Pe ele nu le-a cioplit nimeni, sau vântul, sau s-au cioplit singure."
+        ]
+      }
+    },
+    "girl_square": {
+      "name": {
+        "en": [
+          "Girl"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The faces on the plateau watch the sun go down every night. Granny says the day they don't, something has gone wrong."
+        ],
+        "text": [
+          "Chipurile de pe platou privesc apusul în fiecare seară. Bunica zice că în ziua în care n-o fac, ceva a mers prost."
+        ]
+      }
+    },
+    "shepherdess_meadow": {
+      "name": {
+        "en": [
+          "Shepherdess"
+        ],
+        "text": [
+          "Ciobăniță"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The ramp past the meadow climbs up to the stone faces. Mind the edge at the top: it drops straight down to our roofs."
+        ],
+        "text": [
+          "Rampa de după pajiște urcă la chipurile de piatră. Ai grijă la margine, sus: cade drept pe acoperișurile noastre."
+        ]
+      }
+    },
+    "old_woman_lane": {
+      "name": {
+        "en": [
+          "Old Woman"
+        ],
+        "text": [
+          "Bătrâna"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Look up. That's the great face, right over the cliff. It was a zmeu once, they say, that wanted the sun for itself."
+        ],
+        "text": [
+          "Uită-te în sus. Acolo e chipul cel mare, chiar deasupra falezei. Se zice că a fost odată un zmeu care voia soarele numai pentru el."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

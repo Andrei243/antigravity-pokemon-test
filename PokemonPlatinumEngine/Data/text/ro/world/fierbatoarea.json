@@ -1,0 +1,61 @@
+{
+  "people": {
+    "mud_bather": {
+      "name": {
+        "en": [
+          "Mud Bather"
+        ],
+        "text": [
+          "Femeia de la băi"
+        ]
+      }
+    },
+    "scientist_fierbatoarea": {
+      "name": {
+        "en": [
+          "Scientist"
+        ],
+        "text": [
+          "Om de știință"
+        ]
+      }
+    },
+    "ranger_fierbatoarea": {
+      "name": {
+        "en": [
+          "Pokémon Ranger"
+        ],
+        "text": [
+          "Ranger Pokémon"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The cones spit hot mud when they're cross, and so do I. This is no place for a stroll!",
+          "Fine, stroll then. Just keep off the crust round the big one."
+        ],
+        "text": [
+          "Conurile scuipă noroi fierbinte când se supără, și eu la fel. Aici nu-i loc de plimbare!",
+          "Bine, plimbă-te atunci. Numai să nu calci pe crusta din jurul celui mare."
+        ]
+      },
+      "before": {
+        "en": [
+          "The cones spit hot mud when they're cross, and so do I. This is no place for a stroll!"
+        ],
+        "text": [
+          "Conurile scuipă noroi fierbinte când se supără, și eu la fel. Aici nu-i loc de plimbare!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Fine, stroll then. Just keep off the crust round the big one."
+        ],
+        "text": [
+          "Bine, plimbă-te atunci. Numai să nu calci pe crusta din jurul celui mare."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}
