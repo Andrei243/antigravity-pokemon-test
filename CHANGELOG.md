@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- In Hisui, once the story there is finished, six species of our own past level 100 can be found in the wild, very rarely and at level 238 or higher: in the Crimson Mirelands, the Cobalt Coastlands, the Coronet Highlands and the Alabaster Icelands.
 - West of Carpathia's home village, Route 15 follows the great river's bank past reeds, willows and a fisherwoman's boat to an old stone bridge, and over it into Porțile de Aramă, a gorge between sheer cliffs where a bearded king's face is carved in the rock above the water. A terrace and a bench face it across the river, an old stonecarver keeps it, and the cliffs are home to vultures and bats. The way west opens once the professors send you on your journey.
 - The Pokédex's AREA page shows Carpathia: every species of its wild meadows, forests, caves and shores lights its places on Carpathia's own map, by the hours it is met at, and the legendaries met in a scene of their own say where. Paldea's Pokémon show on its map the same way.
 - In Romanian, everyone who stands about Carpathia's open country now speaks Romanian: names, lines and the trainers' words before and after their battles, in every village and on every route.

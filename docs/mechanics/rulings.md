@@ -13718,7 +13718,8 @@ Paldea's rule and Kalos's, applied to the two regions that still had none. Where
   checks, so Alola's moved nothing.
 - **Not shown on the Pokédex's area page for Galar**, which has no habitats file (as Paldea's rows aren't). Alola's are
   shown, as every grid region's are.
-- **Hisui's six** are left: they are numbered in Hisui's block, and their gate would be Hisui's own Hall of Fame.
+- **Hisui's six** were left then and are placed since 2026-12-22 (plan 03 · D15), in four of Hisui's open areas, by the
+  same rule, once Hisui's own Hall of Fame is entered.
 - **No teams beyond** for Alola or Galar. The approved design T is the 26 teams of the five regions built then; Kalos's
   five came from a later word of the user's that allowed two repeats for that batch alone, and Paldea has none. The
   numbers, for when the user decides: Alola's Elite Four's four rematch teams are 24 places for its 24 species (no

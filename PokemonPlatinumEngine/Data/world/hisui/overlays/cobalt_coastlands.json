@@ -5,6 +5,8 @@
   // wild Pokémon stand in sight on any open ground (wildVisible), a ball may be thrown at one from the field (fieldCatch),
   // and its alphas walk from the first day (alphas.fromStart). Its song is its own (plan 23 · Z20, second part)
   "area": "cobalt_coastlands",
+  // Species of our own past level 100 (plan 03 · D15), once Hisui's Hall of Fame is entered, at their own levels
+  "ours": { "land": [ ["Obsidhound", 238, 242] ] },
   "bgmTrack": "hisui/cobalt_coastlands",
   "trees": "Pine",
   "architecture": "Hisuian",
