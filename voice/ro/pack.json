@@ -87915,6 +87915,15 @@
       "seed": 1258416158
     },
     {
+      "key": "world:rustboro_city.rustboro_little_boy.dialog.0",
+      "voice": "little_boy",
+      "file": "little_boy/world+rustboro_city.rustboro_little_boy.dialog.0.ogg",
+      "textHash": "5b36c58f",
+      "fileHash": "9d30186c",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 322537171
+    },
+    {
       "key": "world:three_island.little_boy.dialog.0",
       "voice": "little_boy",
       "file": "little_boy/world+three_island.little_boy.dialog.0.ogg",
@@ -167149,6 +167158,15 @@
       "fileHash": "8ffb4a37",
       "engine": "Gemini gemini-2.5-flash-preview-tts",
       "seed": 563365110
+    },
+    {
+      "key": "script:sootopolis_city_pokemon_center_1f.DoubleEdgeTutor#1.0",
+      "voice": "look:woman#2",
+      "file": "look+woman#2/script+sootopolis_city_pokemon_center_1f.DoubleEdgeTutor#1.0.ogg",
+      "textHash": "3f5c4303",
+      "fileHash": "41b2aa9f",
+      "engine": "Gemini gemini-2.5-flash-preview-tts",
+      "seed": 1717440991
     },
     {
       "key": "script:sootopolis_city_pokemon_center_1f.DoubleEdgeTutor#10.0",
