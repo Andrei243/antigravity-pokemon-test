@@ -150,7 +150,14 @@ public partial class CarpathiaTests
             Assert.True(grid.Keys.Any(m => m.Name == room), $"{room} is never reached");
         Assert.True(open.TryGetValue("Carpathia", out var walk), "the walk never came out into Carpathia");
         var map = Open.Value;
-        Assert.Empty(walk!.Unreached(map.Markers).Select(m => m.Name));
+        // A marker only an effect is lit at (`effect <kind> at <marker>`, CP24's second sitting: the crescent over Miezilă's
+        // head) is a point in the air, never a place to stand; every other marker is walked to
+        var code = ScriptLibrary.Default.All.SelectMany(s => s.Code).ToList();
+        var lit = code.Where(i => i.Op == Op.Effect && i.Other != "").Select(i => i.Other).ToHashSet();
+        var named = code.Where(i => i.Op != Op.Effect).SelectMany(i => new[] { i.Name, i.Other }).ToHashSet();
+        var effectOnly = lit.Where(m => !named.Contains(m)).ToHashSet();
+        Assert.Equal(new[] { "miezila_crescent", "miezila_glimpse_crescent" }, effectOnly.Order());
+        Assert.Empty(walk!.Unreached(map.Markers.Where(m => !effectOnly.Contains(m.Name))).Select(m => m.Name));
         foreach (var trigger in map.Triggers)
         {
             var at = trigger.Shape.Base;
