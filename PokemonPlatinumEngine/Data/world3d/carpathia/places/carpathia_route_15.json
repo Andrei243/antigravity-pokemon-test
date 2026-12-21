@@ -19,7 +19,7 @@
   "triggers": [
     // Across the gap in the west woods' rise and the river beside it: the river warden turns the player back until the
     // country is open
-    { "name": "the_west_gate", "box": { "min": [-494, 0, 684], "max": [-488, 16, 778] }, "script": "WestGate" }
+    { "name": "the_west_gate", "box": { "min": [-494, 0, 600], "max": [-488, 40, 830] }, "script": "WestGate" }
   ],
   "zones": [
     {

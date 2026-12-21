@@ -67,6 +67,9 @@ public partial class CarpathiaTests
         Assert.Empty(open.Transcript);
         var gate = Assert.Single(Open.Value.Triggers, t => t.Name == "the_west_gate");
         Assert.Equal("WestGate", gate.Script);
+        // It spans the route from wall to wall (the area runs z 686 to 800) and stands higher than any bank, so nobody walks round it
+        Assert.True(gate.Shape.Min.Z <= 686_000 && gate.Shape.Max.Z >= 800_000, $"the gate spans z {gate.Shape.Min.Z} to {gate.Shape.Max.Z}");
+        Assert.True(gate.Shape.Min.Y <= 0 && gate.Shape.Max.Y >= 30_000);
         // The turned-back marker stands east of the gate, toward the village, and still on Route 15
         var back = Open.Value.Marker("route_15_turned_back")!.Pos;
         Assert.Equal("carpathia_route_15", Open.Value.AreaAt(back)?.Key);
