@@ -1,0 +1,25 @@
+# Porțile de Aramă, the brass gates (plan 46 · CP24, its fourth sitting; the sketch's place 18): the gorge where the
+# great river comes into the region between sheer walls, a bearded king's face carved in its north cliff over the water.
+# A side area with no scene yet. The lines are our own.
+
+
+# The old stonecarver on the terrace, who keeps the face: a Hard Stone, once
+script Stonecarver
+  speaker "Stonecarver"
+  if flag FLAG_CARPATHIA_PORTILE_STONE goto Given
+  say "Every spring I climb down on a rope and clear the moss out of his eyes. My father did it before me, and his father before him."
+  say "Nobody knows who carved him first. We only keep him tidy. Here, a chip of the cliff, from round his beard. Hard as anything."
+  give "Hard Stone" 1
+  setflag FLAG_CARPATHIA_PORTILE_STONE
+  end
+label Given
+  say "In the morning the sun comes round the east wall and lights him up all at once. That's when the vultures leave their nests and circle him."
+  end
+
+
+# The painter at her easel, facing the cliff
+script Painter
+  speaker portile_painter "Painter"
+  say "Seven summers I've come here to paint him, and he looks different every time. Stern in the morning, almost kind at dusk."
+  say "The river below has no face at all, and it's harder to paint than he is."
+  end

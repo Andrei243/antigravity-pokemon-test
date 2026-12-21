@@ -1,0 +1,46 @@
+{
+  // Porțile de Aramă's rock and Route 15's bridge (plan 46 · CP24, its fourth sitting): the old stone bridge where the
+  // route crosses the great river to its south bank, on two piers with a parapet each side; the gorge's north cliff
+  // broken by buttresses set forward and back, so it reads as weathered rock and never as one straight wall; and the
+  // face carved in that cliff over the water, a bearded king's head facing south across the river to the terrace on
+  // the south ledge, where the sun lights it. Additions join the land and nothing carves them, so the face's hollows
+  // (its eyes under the brow, its mouth between moustache and beard) are the head's own front left set back where the
+  // brow, cheeks, nose, moustache and beard stand forward of it. Rock joined to the land, our own
+  "additions": [
+    // The bridge: its deck a hair over the road's four metres at both ends, its parapets, and its piers in the water
+    { "kind": "box", "name": "the old bridge's deck", "min": [-872, 3.0, 721], "max": [-864, 4.2, 783], "round": 0.4 },
+    { "kind": "box", "name": "the old bridge's parapet, west", "min": [-872, 4.0, 721], "max": [-871.2, 5.0, 783], "round": 0.2 },
+    { "kind": "box", "name": "the old bridge's parapet, east", "min": [-864.8, 4.0, 721], "max": [-864, 5.0, 783], "round": 0.2 },
+    { "kind": "box", "name": "the old bridge's north pier", "min": [-871.5, -3, 739], "max": [-864.5, 3.2, 743], "round": 0.6 },
+    { "kind": "box", "name": "the old bridge's south pier", "min": [-871.5, -3, 761], "max": [-864.5, 3.2, 765], "round": 0.6 },
+
+    // The gorge's north cliff, its buttresses set forward of the wall at their own heights (none before the face)
+    { "kind": "box", "name": "a buttress of the north cliff, 1 of 5", "min": [-1090, 1, 730], "max": [-1066, 30, 736.5], "round": 3 },
+    { "kind": "box", "name": "a buttress of the north cliff, 2 of 5", "min": [-1048, 1, 729], "max": [-1026, 38, 735.5], "round": 2.5 },
+    { "kind": "box", "name": "a buttress of the north cliff, 3 of 5", "min": [-962, 1, 729], "max": [-944, 34, 736], "round": 2.5 },
+    { "kind": "box", "name": "a buttress of the north cliff, 4 of 5", "min": [-936, 1, 730], "max": [-918, 26, 737], "round": 3 },
+    { "kind": "box", "name": "a buttress of the north cliff, 5 of 5", "min": [-912, 1, 729], "max": [-894, 40, 735], "round": 2 },
+    // The south wall over the ledge, broken the same way behind the path
+    { "kind": "box", "name": "a buttress of the south wall, 1 of 3", "min": [-1032, 3, 788], "max": [-1012, 30, 796], "round": 3 },
+    { "kind": "box", "name": "a buttress of the south wall, 2 of 3", "min": [-944, 3, 789], "max": [-926, 26, 797], "round": 2.5 },
+    { "kind": "box", "name": "a buttress of the south wall, 3 of 3", "min": [-904, 3, 790], "max": [-884, 34, 798], "round": 3 },
+    { "kind": "box", "name": "a block fallen from the south wall", "min": [-1024, 3.5, 783], "max": [-1020, 6.2, 786.4], "round": 0.6 },
+
+    // The face: a dressed panel of the cliff round it, the head, its cap and forehead, the brow over the eyes and the eyes under it, the nose,
+    // the cheeks, the moustache and the long beard, all standing forward of the head's own front
+    { "kind": "box", "name": "the face's dressed panel", "min": [-1003, 1, 730.5], "max": [-967, 38, 735.5], "round": 2.5 },
+    { "kind": "ellipsoid", "name": "the face: its head", "centre": [-985, 19, 735], "radii": [10.5, 15, 4.5] },
+    { "kind": "ellipsoid", "name": "the face: its cap", "centre": [-985, 32, 735.8], "radii": [11.5, 3.4, 5] },
+    { "kind": "ellipsoid", "name": "the face: its forehead", "centre": [-985, 27.4, 737.4], "radii": [8.4, 2.8, 3.4] },
+    { "kind": "ellipsoid", "name": "the face: its brow", "centre": [-985, 24.2, 740], "radii": [9, 1.5, 3] },
+    { "kind": "ellipsoid", "name": "the face: its eye, west", "centre": [-989, 21.6, 738.8], "radii": [2.4, 1.4, 1.9] },
+    { "kind": "ellipsoid", "name": "the face: its eye, east", "centre": [-981, 21.6, 738.8], "radii": [2.4, 1.4, 1.9] },
+    { "kind": "ellipsoid", "name": "the face: its cheekbone, west", "centre": [-990.6, 18.2, 739], "radii": [3, 2, 2.8] },
+    { "kind": "ellipsoid", "name": "the face: its cheekbone, east", "centre": [-979.4, 18.2, 739], "radii": [3, 2, 2.8] },
+    { "kind": "ellipsoid", "name": "the face: its nose", "centre": [-985, 19.4, 741.2], "radii": [1.8, 4.6, 3.2] },
+    { "kind": "ellipsoid", "name": "the face: its moustache, west", "centre": [-988.6, 13.6, 740.8], "radii": [4, 1.4, 2.4] },
+    { "kind": "ellipsoid", "name": "the face: its moustache, east", "centre": [-981.4, 13.6, 740.8], "radii": [4, 1.4, 2.4] },
+    { "kind": "ellipsoid", "name": "the face: its beard", "centre": [-985, 8, 738.6], "radii": [7.8, 6, 3.8] },
+    { "kind": "ellipsoid", "name": "the face: its beard's point", "centre": [-985, 2.6, 738], "radii": [3.9, 3.2, 3] }
+  ]
+}

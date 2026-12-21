@@ -5631,5 +5631,143 @@
         "personality": 1877603352
       }
     ]
+  },
+  {
+    "id": "carpathia_fisherman_sandu",
+    "name": "Sandu",
+    "class": "Fisherman",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 380,
+    "party": [
+      {
+        "species": "Tritonel",
+        "level": 18,
+        "ivScale": 4,
+        "personality": 3226789920
+      },
+      {
+        "species": "Castorel",
+        "level": 19,
+        "ivScale": 4,
+        "personality": 3243261643
+      }
+    ]
+  },
+  {
+    "id": "carpathia_bird_keeper_dorina",
+    "name": "Dorina",
+    "class": "Bird Keeper",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 380,
+    "party": [
+      {
+        "species": "Barzlet",
+        "level": 18,
+        "ivScale": 4,
+        "personality": 4143991137
+      },
+      {
+        "species": "Porumbel",
+        "level": 18,
+        "ivScale": 4,
+        "personality": 2314408581
+      },
+      {
+        "species": "Pupazel",
+        "level": 19,
+        "ivScale": 4,
+        "personality": 2411826052
+      }
+    ]
+  },
+  {
+    "id": "carpathia_picnicker_ilinca",
+    "name": "Ilinca",
+    "class": "Picnicker",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 380,
+    "party": [
+      {
+        "species": "Iepurel",
+        "level": 18,
+        "ivScale": 4,
+        "personality": 42145780
+      },
+      {
+        "species": "Nufarel",
+        "level": 19,
+        "ivScale": 4,
+        "personality": 900488098
+      }
+    ]
+  },
+  {
+    "id": "carpathia_hiker_toader",
+    "name": "Toader",
+    "class": "Hiker",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 420,
+    "party": [
+      {
+        "species": "Caprita",
+        "level": 20,
+        "ivScale": 4,
+        "personality": 118768123
+      },
+      {
+        "species": "Cremenel",
+        "level": 20,
+        "ivScale": 4,
+        "personality": 3589860341
+      },
+      {
+        "species": "Babut",
+        "level": 21,
+        "ivScale": 4,
+        "personality": 889804945
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ranger_mirela",
+    "name": "Mirela",
+    "class": "Pokémon Ranger",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 420,
+    "party": [
+      {
+        "species": "Zaganul",
+        "level": 20,
+        "ivScale": 4,
+        "personality": 2115950677
+      },
+      {
+        "species": "Liliacel",
+        "level": 21,
+        "ivScale": 4,
+        "personality": 2088728987
+      },
+      {
+        "species": "Caprita",
+        "level": 21,
+        "ivScale": 4,
+        "personality": 1070854290
+      }
+    ]
   }
 ]
