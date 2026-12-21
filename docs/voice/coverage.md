@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1926 | 1863 | 63 | 1 | 0 |
-| Scripts (`script:`) | 15227 | 14629 | 598 | 18 | 36 |
+| Scripts (`script:`) | 15248 | 14650 | 598 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 25615 | 24912 | 703 | 23 | 36 |
+| **All** | 25636 | 24933 | 703 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -30,9 +30,9 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 
 ## The cast
 
-- Named characters: 1080 voices (457 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1085 voices (462 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
-- Archetypes in use: 257, with 776 voices to cast (V5).
+- Archetypes in use: 256, with 773 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 451.
 
 ## Lines by voice
@@ -51,16 +51,16 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `@self` | 451 | 70 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
-| `look:scientist (any)` | 330 | 13 |
+| `look:scientist (any)` | 332 | 13 |
 | `look:nurse (any)` | 297 | 2 |
-| `look:gym_guide (any)` | 294 | 1 |
+| `look:gym_guide (any)` | 289 | 1 |
 | `looker` | 248 | 1 |
 | `class:ace_trainer (any)` | 218 | 0 |
 | `class:hiker (any)` | 202 | 0 |
 | `look:sailor (any)` | 198 | 0 |
-| `look:old_man (any)` | 180 | 4 |
+| `look:old_man (any)` | 181 | 4 |
 | `cynthia` | 179 | 1 |
-| `class:fisherman (any)` | 178 | 0 |
+| `class:fisherman (any)` | 176 | 0 |
 | `mom` | 174 | 4 |
 | `look:man (any)` | 164 | 9 |
 | `class:youngster (any)` | 162 | 0 |
@@ -98,9 +98,9 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:camper (any)` | 82 | 0 |
 | `kanto_rival` | 79 | 0 |
 | `prof_laventon` | 79 | 2 |
-| `class:veteran (any)` | 76 | 0 |
 | `waitress` | 76 | 0 |
 | `look:girl (any)` | 75 | 0 |
+| `class:veteran (any)` | 74 | 0 |
 | `prof_kukui` | 73 | 1 |
 | `stall_keeper` | 73 | 12 |
 | `class:gym_trainer (any)` | 72 | 0 |

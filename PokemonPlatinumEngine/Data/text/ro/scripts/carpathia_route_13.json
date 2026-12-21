@@ -1,0 +1,158 @@
+{
+  "EastGate": [
+    {
+      "en": [
+        "Road Warden"
+      ],
+      "text": [
+        "Paznicul drumului"
+      ]
+    },
+    {
+      "en": [
+        "Not so fast. The plain road's shut to travellers until the professors say the country's safe to cross."
+      ],
+      "text": [
+        "Nu așa repede. Drumul câmpiei e închis drumeților până spun profesorii că țara se poate străbate fără grijă."
+      ]
+    },
+    {
+      "en": [
+        "Go and see Professor Lupescu in Ochișoara, and Professor Sorescu up on the pass. Once they've sent you on your way, the road's yours as far as the sea."
+      ],
+      "text": [
+        "Du-te la profesoara Lupescu în Ochișoara și la profesorul Sorescu sus, în pas. După ce te trimit ei la drum, drumul e al tău până la mare."
+      ]
+    }
+  ],
+  "Warden": [
+    {
+      "en": [
+        "Road Warden"
+      ],
+      "text": [
+        "Paznicul drumului"
+      ]
+    },
+    {
+      "en": [
+        "Orders from the palace. Nobody crosses the plain alone until the professors have had a look at them."
+      ],
+      "text": [
+        "Ordin de la palat. Nimeni nu trece câmpia singur până nu se uită profesorii la el."
+      ]
+    },
+    {
+      "en": [
+        "East to the coast, a day's walk, or less with a good Pokémon. The road forks at the inn: north up the valley to the mud volcanoes, east to the sea."
+      ],
+      "text": [
+        "Spre răsărit, până la coastă, e o zi de mers, sau mai puțin cu un Pokémon bun. La han drumul se desparte: la nord, pe vale, spre vulcanii noroioși, la răsărit, spre mare."
+      ]
+    }
+  ],
+  "Innkeeper": [
+    {
+      "en": [
+        "Innkeeper"
+      ],
+      "text": [
+        "Hangița"
+      ]
+    },
+    {
+      "en": [
+        "Welcome to the Crossroads Inn! Carters, shepherds, the odd professor, they all stop here. You look like you've walked from the capital."
+      ],
+      "text": [
+        "Bine ai venit la Hanul Răscrucii! Căruțași, ciobani, câte un profesor, toți se opresc aici. Arăți de parcă ai venit pe jos din capitală."
+      ]
+    },
+    {
+      "en": [
+        "Take this for the road. The well water's the sweetest on the plain."
+      ],
+      "text": [
+        "Ia asta de drum. Apa din fântâna noastră e cea mai dulce din toată câmpia."
+      ]
+    },
+    {
+      "en": [
+        "North is Route 12, up the valley. It smells of sulphur by the time you reach the top, but the mud baths are said to be good for the joints."
+      ],
+      "text": [
+        "La nord e Drumul 12, pe vale în sus. Până ajungi sus miroase a sulf, dar se zice că băile de nămol fac bine la încheieturi."
+      ]
+    }
+  ],
+  "Carter": [
+    {
+      "en": [
+        "Carter"
+      ],
+      "text": [
+        "Căruțașul"
+      ]
+    },
+    {
+      "en": [
+        "Salt from the brook, fish from the coast, walnuts from the village. Everything that's sold in the capital comes along this road sooner or later."
+      ],
+      "text": [
+        "Sare de la pârâu, pește de la coastă, nuci din sat. Tot ce se vinde în capitală trece pe drumul ăsta, mai devreme sau mai târziu."
+      ]
+    }
+  ],
+  "Farmer": [
+    {
+      "en": [
+        "Farmer"
+      ],
+      "text": [
+        "Fermierul"
+      ]
+    },
+    {
+      "en": [
+        "Every head in this field turns to follow the sun, all day long. My grandmother said they were looking for the one that got away."
+      ],
+      "text": [
+        "Fiecare floare din lanul ăsta se întoarce după soare toată ziua. Bunica zicea că-l caută pe cel care a fugit."
+      ]
+    },
+    {
+      "en": [
+        "Here, roasted seeds. They're good for Pokémon, too."
+      ],
+      "text": [
+        "Na, semințe prăjite. Sunt bune și pentru Pokémoni."
+      ]
+    },
+    {
+      "en": [
+        "When the sun's low, the whole field faces west, toward the capital. Nobody knows why it bothers."
+      ],
+      "text": [
+        "Când soarele e jos, tot lanul privește spre apus, spre capitală. Nimeni nu știe de ce se mai obosește."
+      ]
+    }
+  ],
+  "Shepherd": [
+    {
+      "en": [
+        "Shepherd"
+      ],
+      "text": [
+        "Ciobanul"
+      ]
+    },
+    {
+      "en": [
+        "From up here you can see the sea on a clear morning. Pescărușa's down there, and the delta north of it. The wind smells of salt even in the pass."
+      ],
+      "text": [
+        "De aici, într-o dimineață senină, vezi marea. Jos e Pescărușa, iar la nord de ea, delta. Vântul miroase a sare chiar și în pas."
+      ]
+    }
+  ]
+}

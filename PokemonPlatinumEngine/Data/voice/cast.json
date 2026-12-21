@@ -818,6 +818,10 @@
       "note": "first spoken at AlolaRoute2_BerryFieldsHouse.txt(5)",
       "provisional": true
     },
+    "carter": {
+      "note": "first spoken at carpathia_route_13.txt(46)",
+      "provisional": true
+    },
     "cassiopeia": {
       "note": "first spoken at starfall_street.txt(20)",
       "provisional": true
@@ -5408,6 +5412,10 @@
       "note": "first spoken at LumioseCity_TableATrois.txt(26)",
       "provisional": true
     },
+    "herb_gatherer": {
+      "note": "first spoken at carpathia_route_12.txt(7)",
+      "provisional": true
+    },
     "herbalist": {
       "note": "first spoken at goldenrod_tunnel_b1f.txt(47)",
       "brief": {
@@ -5505,6 +5513,10 @@
     },
     "ingo": {
       "note": "first spoken at nimbasa_city.txt(52)",
+      "provisional": true
+    },
+    "innkeeper": {
+      "note": "first spoken at carpathia_route_13.txt(32)",
       "provisional": true
     },
     "ion": {
@@ -9785,6 +9797,10 @@
       "note": "first spoken at phone.txt(162)",
       "provisional": true
     },
+    "mud_bather": {
+      "note": "first spoken at fierbatoarea.txt(8)",
+      "provisional": true
+    },
     "mum": {
       "note": "first spoken at Postwick_PlayersHouse_1F.txt(16)",
       "provisional": true
@@ -10682,6 +10698,10 @@
     },
     "road_mender": {
       "note": "first spoken at carpathia_route_11.txt(10)",
+      "provisional": true
+    },
+    "road_warden": {
+      "note": "first spoken at carpathia_route_13.txt(12)",
       "provisional": true
     },
     "roark": {
@@ -12050,6 +12070,7 @@
     "Captain Stern": "captain_stern",
     "Capucine": "capucine",
     "Caretaker": "caretaker",
+    "Carter": "carter",
     "Cassiopeia": "cassiopeia",
     "Castellan Aubert": "castellan_aubert",
     "Casting Clerk": "casting_clerk",
@@ -12231,6 +12252,7 @@
     "Hau": "hau",
     "Head Coach": "head_coach",
     "Héloïse": "heloise",
+    "Herb Gatherer": "herb_gatherer",
     "Herbalist": "herbalist",
     "Herdier": "herdier",
     "Hiker": "look:hiker",
@@ -12247,6 +12269,7 @@
     "Ilima": "ilima",
     "Ilse": "ilse",
     "Ingo": "ingo",
+    "Innkeeper": "innkeeper",
     "Ion": "ion",
     "Ione": "ione",
     "Iono": "iono",
@@ -12391,6 +12414,7 @@
     "Mr. Pokémon": "mr_pokemon",
     "Mr. Psychic": "mr_psychic",
     "Mr. Stone": "mr_stone",
+    "Mud Bather": "mud_bather",
     "Mum": "mum",
     "Murkrow": "murkrow",
     "N": "n",
@@ -12506,6 +12530,7 @@
     "Rika": "rika",
     "Riley": "riley",
     "Road Mender": "road_mender",
+    "Road Warden": "road_warden",
     "Roark": "roark",
     "Robert": "robert",
     "Rodica": "rodica",
