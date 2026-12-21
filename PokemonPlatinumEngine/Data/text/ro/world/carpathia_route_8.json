@@ -1,0 +1,95 @@
+{
+  "people": {
+    "woodcutter_route_8": {
+      "name": {
+        "en": [
+          "Woodcutter"
+        ],
+        "text": [
+          "Tăietorul de lemne"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I cut shingles for every roof between here and the monastery. Let's see how you split!",
+          "Oak for the beams, fir for the shingles, and never a tree from the old forest. That's the rule."
+        ],
+        "text": [
+          "Eu tai șindrila pentru toate acoperișurile de aici până la mănăstire. Hai să vedem cum crapi tu!",
+          "Stejar pentru grinzi, brad pentru șindrilă și niciodată vreun copac din codrul bătrân. Asta-i regula."
+        ]
+      },
+      "before": {
+        "en": [
+          "I cut shingles for every roof between here and the monastery. Let's see how you split!"
+        ],
+        "text": [
+          "Eu tai șindrila pentru toate acoperișurile de aici până la mănăstire. Hai să vedem cum crapi tu!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Oak for the beams, fir for the shingles, and never a tree from the old forest. That's the rule."
+        ],
+        "text": [
+          "Stejar pentru grinzi, brad pentru șindrilă și niciodată vreun copac din codrul bătrân. Asta-i regula."
+        ]
+      }
+    },
+    "aroma_lady_route_8": {
+      "name": {
+        "en": [
+          "Aroma Lady"
+        ],
+        "text": [
+          "Doamna Aromelor"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The hay smells of summer up here, and so do my Pokémon. Breathe in!",
+          "The nuns at Zugrava dry flowers for their paints. Blue from cornflowers, they say, though I've never seen a cornflower that blue."
+        ],
+        "text": [
+          "Aici sus fânul miroase a vară, și Pokémonii mei la fel. Trage aer în piept!",
+          "Maicile de la Zugrava usucă flori pentru vopsele. Albastrul e din albăstrele, zic ele, deși n-am văzut niciodată o albăstrea așa de albastră."
+        ]
+      },
+      "before": {
+        "en": [
+          "The hay smells of summer up here, and so do my Pokémon. Breathe in!"
+        ],
+        "text": [
+          "Aici sus fânul miroase a vară, și Pokémonii mei la fel. Trage aer în piept!"
+        ]
+      },
+      "after": {
+        "en": [
+          "The nuns at Zugrava dry flowers for their paints. Blue from cornflowers, they say, though I've never seen a cornflower that blue."
+        ],
+        "text": [
+          "Maicile de la Zugrava usucă flori pentru vopsele. Albastrul e din albăstrele, zic ele, deși n-am văzut niciodată o albăstrea așa de albastră."
+        ]
+      }
+    },
+    "farmer_route_8": {
+      "name": {
+        "en": [
+          "Farmer"
+        ],
+        "text": [
+          "Țăran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The monastery's on the knoll ahead. The nuns were in a state this morning: a whole painting gone off their wall in the night, they said. Paint doesn't just walk off."
+        ],
+        "text": [
+          "Mănăstirea e pe dâmbul din față. Maicile erau răvășite azi-dimineață: o pictură întreagă a dispărut peste noapte de pe zid. Vopseaua nu pleacă singură."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

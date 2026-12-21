@@ -1,0 +1,33 @@
+{
+  "people": {
+    "shepherd_narrows": {
+      "name": {
+        "en": [
+          "Shepherd"
+        ],
+        "text": [
+          "Cioban"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Hold on there! The whole flock's coming down from the summer pastures, and the narrows are full of sheep from here to the gorge."
+        ],
+        "text": [
+          "Stai așa! Toată turma coboară de la stânele de vară, iar strâmtoarea e plină de oi de aici până la chei."
+        ]
+      }
+    },
+    "shepherd_aside": {
+      "name": {
+        "en": [
+          "Shepherd"
+        ],
+        "text": [
+          "Cioban"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

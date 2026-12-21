@@ -1,0 +1,51 @@
+{
+  "people": {
+    "stufaru_meadow": {
+      "name": {
+        "en": [
+          "Pavel"
+        ],
+        "text": [
+          "Pavel"
+        ]
+      }
+    },
+    "ielele_meadow_down": {
+      "name": {
+        "en": [
+          "Ielele"
+        ],
+        "text": [
+          "Ielele"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "..."
+        ],
+        "text": [
+          "..."
+        ]
+      }
+    },
+    "rival_meadow": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "..."
+        ],
+        "text": [
+          "..."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

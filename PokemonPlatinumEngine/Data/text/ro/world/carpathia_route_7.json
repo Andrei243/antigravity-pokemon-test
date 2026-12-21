@@ -1,0 +1,95 @@
+{
+  "people": {
+    "bug_catcher_route_7": {
+      "name": {
+        "en": [
+          "Bug Catcher"
+        ],
+        "text": [
+          "Vânător de insecte"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The meadows up here buzz all summer! Let me show you what I found in the long grass.",
+          "Back into the grass with you, little ones. There's always more of you up here."
+        ],
+        "text": [
+          "Pajiștile de aici bâzâie toată vara! Stai să-ți arăt ce-am găsit în iarba înaltă.",
+          "Înapoi în iarbă, micuților. Aici sus mereu sunteți mai mulți."
+        ]
+      },
+      "before": {
+        "en": [
+          "The meadows up here buzz all summer! Let me show you what I found in the long grass."
+        ],
+        "text": [
+          "Pajiștile de aici bâzâie toată vara! Stai să-ți arăt ce-am găsit în iarba înaltă."
+        ]
+      },
+      "after": {
+        "en": [
+          "Back into the grass with you, little ones. There's always more of you up here."
+        ],
+        "text": [
+          "Înapoi în iarbă, micuților. Aici sus mereu sunteți mai mulți."
+        ]
+      }
+    },
+    "picnicker_route_7": {
+      "name": {
+        "en": [
+          "Picnicker"
+        ],
+        "text": [
+          "Excursionistă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I walked up from Ochișoara for the view of the wooden roofs. A battle with it would be even better!",
+          "From here you can see the spire in Șindrilești. It's the tallest thing in the north that isn't a tree."
+        ],
+        "text": [
+          "Am urcat din Ochișoara pentru priveliștea acoperișurilor de lemn. Cu o luptă pe deasupra ar fi și mai bine!",
+          "De aici se vede turla din Șindrilești. E cel mai înalt lucru din nord care nu-i copac."
+        ]
+      },
+      "before": {
+        "en": [
+          "I walked up from Ochișoara for the view of the wooden roofs. A battle with it would be even better!"
+        ],
+        "text": [
+          "Am urcat din Ochișoara pentru priveliștea acoperișurilor de lemn. Cu o luptă pe deasupra ar fi și mai bine!"
+        ]
+      },
+      "after": {
+        "en": [
+          "From here you can see the spire in Șindrilești. It's the tallest thing in the north that isn't a tree."
+        ],
+        "text": [
+          "De aici se vede turla din Șindrilești. E cel mai înalt lucru din nord care nu-i copac."
+        ]
+      }
+    },
+    "shepherd_route_7": {
+      "name": {
+        "en": [
+          "Shepherd"
+        ],
+        "text": [
+          "Cioban"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "My grandfather cut this road through the rim with a spade and a mule. Up north the villages build everything of wood, even the churches. Wait till you see the spire."
+        ],
+        "text": [
+          "Bunicul a tăiat drumul ăsta prin creastă cu o cazma și un catâr. În nord satele fac totul din lemn, chiar și bisericile. Stai să vezi turla."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

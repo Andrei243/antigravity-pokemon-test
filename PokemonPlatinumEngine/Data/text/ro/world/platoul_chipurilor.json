@@ -1,0 +1,43 @@
+{
+  "people": {
+    "ruxandra_faces": {
+      "name": {
+        "en": [
+          "Ruxandra"
+        ],
+        "text": [
+          "Ruxandra"
+        ]
+      }
+    },
+    "chipescu_faces": {
+      "name": {
+        "en": [
+          "Octavian"
+        ],
+        "text": [
+          "Octavian"
+        ]
+      }
+    },
+    "shepherd_plateau": {
+      "name": {
+        "en": [
+          "Shepherd"
+        ],
+        "text": [
+          "Cioban"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "My grandfather counted the faces every spring. Some years there was one more. He never said which."
+        ],
+        "text": [
+          "Bunicul număra chipurile în fiecare primăvară. În unii ani era unul în plus. N-a spus niciodată care."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

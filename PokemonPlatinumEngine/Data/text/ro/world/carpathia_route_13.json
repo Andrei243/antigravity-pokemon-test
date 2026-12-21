@@ -1,0 +1,199 @@
+{
+  "people": {
+    "road_warden": {
+      "name": {
+        "en": [
+          "Road Warden"
+        ],
+        "text": [
+          "Paznicul drumului"
+        ]
+      }
+    },
+    "innkeeper": {
+      "name": {
+        "en": [
+          "Innkeeper"
+        ],
+        "text": [
+          "Hangița"
+        ]
+      }
+    },
+    "carter_inn": {
+      "name": {
+        "en": [
+          "Carter"
+        ],
+        "text": [
+          "Căruțașul"
+        ]
+      }
+    },
+    "hiker_route_13": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumeț"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I walked here from the capital this morning and I'll walk to the sea by night. Unless you slow me down!",
+          "Slowed down. Fine, I'll have lunch at the inn instead."
+        ],
+        "text": [
+          "Azi-dimineață am plecat pe jos din capitală și până la noapte ajung la mare. Doar dacă nu mă încetinești tu!",
+          "M-ai încetinit. Bine, atunci iau prânzul la han."
+        ]
+      },
+      "before": {
+        "en": [
+          "I walked here from the capital this morning and I'll walk to the sea by night. Unless you slow me down!"
+        ],
+        "text": [
+          "Azi-dimineață am plecat pe jos din capitală și până la noapte ajung la mare. Doar dacă nu mă încetinești tu!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Slowed down. Fine, I'll have lunch at the inn instead."
+        ],
+        "text": [
+          "M-ai încetinit. Bine, atunci iau prânzul la han."
+        ]
+      }
+    },
+    "bug_catcher_route_13": {
+      "name": {
+        "en": [
+          "Bug Catcher"
+        ],
+        "text": [
+          "Vânător de insecte"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The long grass out here is full of things that crawl, hop and buzz. I've caught three of them. Want to see?",
+          "They buzzed off the moment you won. I'll catch them again."
+        ],
+        "text": [
+          "Iarba înaltă de aici e plină de gângănii care se târăsc, sar și bâzâie. Am prins trei. Vrei să le vezi?",
+          "Au zbughit-o bâzâind cum ai câștigat. Le prind iar."
+        ]
+      },
+      "before": {
+        "en": [
+          "The long grass out here is full of things that crawl, hop and buzz. I've caught three of them. Want to see?"
+        ],
+        "text": [
+          "Iarba înaltă de aici e plină de gângănii care se târăsc, sar și bâzâie. Am prins trei. Vrei să le vezi?"
+        ]
+      },
+      "after": {
+        "en": [
+          "They buzzed off the moment you won. I'll catch them again."
+        ],
+        "text": [
+          "Au zbughit-o bâzâind cum ai câștigat. Le prind iar."
+        ]
+      }
+    },
+    "fisherman_route_13": {
+      "name": {
+        "en": [
+          "Fisherman"
+        ],
+        "text": [
+          "Pescar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The salt brook's no deeper than your knee, but the fish in it are bigger than you'd think. Like my team!",
+          "You'd think a man who fishes a brook would be used to small catches. I'm not."
+        ],
+        "text": [
+          "Pârâul sărat nu-ți vine nici la genunchi, dar peștii din el sunt mai mari decât ai crede. Ca echipa mea!",
+          "Ai crede că unul care pescuiește într-un pârâu s-a obișnuit cu prada mică. Eu nu."
+        ]
+      },
+      "before": {
+        "en": [
+          "The salt brook's no deeper than your knee, but the fish in it are bigger than you'd think. Like my team!"
+        ],
+        "text": [
+          "Pârâul sărat nu-ți vine nici la genunchi, dar peștii din el sunt mai mari decât ai crede. Ca echipa mea!"
+        ]
+      },
+      "after": {
+        "en": [
+          "You'd think a man who fishes a brook would be used to small catches. I'm not."
+        ],
+        "text": [
+          "Ai crede că unul care pescuiește într-un pârâu s-a obișnuit cu prada mică. Eu nu."
+        ]
+      }
+    },
+    "aroma_lady_route_13": {
+      "name": {
+        "en": [
+          "Aroma Lady"
+        ],
+        "text": [
+          "Doamna Aromelor"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Smell that? Warm sunflowers and the sea, both at once. My Pokémon love it here. Let's battle while it lasts!",
+          "Even losing smells sweet out here."
+        ],
+        "text": [
+          "Simți? Floarea-soarelui caldă și marea, deodată. Pokémonilor mei le place aici. Hai la luptă cât ține!",
+          "Aici până și înfrângerea miroase dulce."
+        ]
+      },
+      "before": {
+        "en": [
+          "Smell that? Warm sunflowers and the sea, both at once. My Pokémon love it here. Let's battle while it lasts!"
+        ],
+        "text": [
+          "Simți? Floarea-soarelui caldă și marea, deodată. Pokémonilor mei le place aici. Hai la luptă cât ține!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Even losing smells sweet out here."
+        ],
+        "text": [
+          "Aici până și înfrângerea miroase dulce."
+        ]
+      }
+    },
+    "farmer_sunflowers": {
+      "name": {
+        "en": [
+          "Farmer"
+        ],
+        "text": [
+          "Țăran"
+        ]
+      }
+    },
+    "shepherd_pass": {
+      "name": {
+        "en": [
+          "Shepherd"
+        ],
+        "text": [
+          "Cioban"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

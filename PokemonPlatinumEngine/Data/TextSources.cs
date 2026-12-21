@@ -104,6 +104,45 @@ public static class TextSources
                 if (place.DisplayName != null || place.People.Count > 0 || place.Signs.Count > 0) places[Path.GetFileNameWithoutExtension(path)] = place;
             }
         }
+        foreach (var (key, place) in OpenPlaces())
+            if (!places.TryAdd(key, place))
+                throw new InvalidDataException($"The open place {key} has the key of an area overlay: their translations would share text/<tag>/world/{key}.json");
+        return places;
+    }
+
+    /// <summary>
+    /// The people of every open region's places (plan 32 · OW5: <c>Data/world3d/&lt;region&gt;/places/&lt;key&gt;.json</c>),
+    /// by the place's key, as <c>GameEngine.NpcOf</c> makes them: a name only where the file gives a <c>displayName</c>,
+    /// every line as what they say (<c>sayown</c>), and for one who battles as a trainer of the data the first two
+    /// lines as their words before and after the battle as well. Their translations are <c>world/&lt;key&gt;.json</c>
+    /// files like an overlay's, since a person's lines are found by their place and key alone (plan 46 · CP24's follow-up).
+    /// </summary>
+    public static SortedDictionary<string, PlaceTexts> OpenPlaces()
+    {
+        var places = new SortedDictionary<string, PlaceTexts>(StringComparer.Ordinal);
+        string root = GameDataFiles.PathOf("world3d");
+        if (!Directory.Exists(root)) return places;
+        foreach (string regionFolder in Directory.GetDirectories(root).OrderBy(p => p, StringComparer.Ordinal))
+        {
+            string folder = Path.Combine(regionFolder, OpenWorld.OpenPlaceFiles.Folder), index = Path.Combine(regionFolder, "world.json");
+            if (!Directory.Exists(folder)) continue;
+            string region = File.Exists(index)
+                ? System.Text.Json.JsonSerializer.Deserialize<OpenWorld.OpenRegionIndexFile>(File.ReadAllText(index), GameDataFiles.Json)?.Region ?? ""
+                : "";
+            foreach (string path in Directory.GetFiles(folder, "*.json").OrderBy(p => p, StringComparer.Ordinal))
+            {
+                var file = System.Text.Json.JsonSerializer.Deserialize<OpenWorld.OpenPlaceFile>(File.ReadAllText(path), GameDataFiles.Json);
+                if (file == null) continue;
+                var place = new PlaceTexts();
+                foreach (var p in file.People)
+                {
+                    bool trainer = p.Trainer != null && (TrainerDatabase.Get(p.Trainer, region) ?? TrainerDatabase.Get(p.Trainer)) != null;
+                    Add(place, p.Name, p.DisplayName ?? "", p.Lines,
+                        trainer && p.Lines.Count > 0 ? p.Lines[0] : null, trainer && p.Lines.Count > 1 ? p.Lines[1] : null);
+                }
+                if (place.People.Count > 0) places[Path.GetFileNameWithoutExtension(path)] = place;
+            }
+        }
         return places;
     }
 
@@ -275,7 +314,7 @@ public static class TextSources
         report.AppendLine("| Kind | Files | Lines |");
         report.AppendLine("|---|---|---|");
         report.AppendLine($"| Scripts (`scripts/<file>.json`) | {scripts.Count} | {Lines(scriptLines.Values)} |");
-        report.AppendLine($"| Overlays (`world/<key>.json`) | {overlays.Count} | {Lines(overlayLines.Values)} |");
+        report.AppendLine($"| Overlays and open places (`world/<key>.json`: an open region's places' people too) | {overlays.Count} | {Lines(overlayLines.Values)} |");
         report.AppendLine($"| Hand-made maps (`maps/<Name>.json`) | {maps.Count} | {Lines(mapLines.Values)} |");
         report.AppendLine($"| Data files' lines (`data.json`: the professors, the trainers in battle, the radio, the Town Map's words about each place, the credits' roll) | 1 | {dataLines.Count} |");
         report.AppendLine();

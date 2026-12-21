@@ -1,0 +1,17 @@
+{
+  // Hand-written (plan 08 · P12's file, Carpathia's from plan 46 · CP24's follow-up): the Pokémon no wild zone lists,
+  // where a scene of their own meets them, for the Pokédex's area page beside the habitats its places make
+  // (Data/OpenHabitats.cs). A place with no cells here takes its area's blocks of the Town Map. The two professors who
+  // roam after the crest (Solzmeu, Lunacolac) have no place of their own, as Mesprit has none in Sinnoh.
+  "map": [],
+  "areas": [
+    { "key": "ochisoara", "name": "Ochișoara", "cells": "", "special": [ "Ursifira" ], "how": "The measurer's tale, by day" },
+    { "key": "voioasa", "name": "Voioasa", "cells": "", "special": [ "Miezila" ], "how": "At midnight" },
+    { "key": "codrul_batran", "name": "Codrul Bătrân", "cells": "", "special": [ "Mumapadura" ], "how": "The forest's mother" },
+    { "key": "piatra_steagului", "name": "Piatra Steagului", "cells": "", "special": [ "Stindrac", "Maiastra" ], "how": "The sun disc and the rival's verse" },
+    { "key": "plaiul_soarelui", "name": "Plaiul Soarelui", "cells": "", "special": [ "Nazdravan" ], "how": "The empty stall" },
+    { "key": "poiana_ielelor", "name": "Poiana Ielelor", "cells": "", "special": [ "Ielele" ], "how": "The night dance" },
+    { "key": "cetatea_corbului", "name": "Cetatea Corbului", "cells": "", "special": [ "Murgila" ], "how": "The keep's roof" },
+    { "key": "iezerul_fulgerului", "name": "Iezerul Fulgerului", "cells": "", "special": [ "Furtunaur", "Zorila", "Ursimora" ], "how": "Creasta Furtunii, the storm's crest" }
+  ]
+}

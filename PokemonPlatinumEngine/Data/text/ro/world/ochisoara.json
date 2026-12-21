@@ -1,0 +1,205 @@
+{
+  "people": {
+    "mara_forecourt": {
+      "name": {
+        "en": [
+          "Mara"
+        ],
+        "text": [
+          "Mara"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Over here! The professor says I'm to show you how it's done. Come into the light."
+        ],
+        "text": [
+          "Aici! Profesoara zice să-ți arăt cum se face. Vino la lumină."
+        ]
+      }
+    },
+    "guard_south_gate": {
+      "name": {
+        "en": [
+          "Gatekeeper"
+        ],
+        "text": [
+          "Portarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Welcome to Ochișoara! Mind the roofs: the houses watch you back. The professor's lab is north of the square."
+        ],
+        "text": [
+          "Bun venit în Ochișoara! Atenție la acoperișuri: casele se uită și ele la tine. Laboratorul profesoarei e la nord de piață."
+        ]
+      }
+    },
+    "market_woman": {
+      "name": {
+        "en": [
+          "Market Woman"
+        ],
+        "text": [
+          "Precupeața"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Cheese from the high pastures, honey from the gorge! The clock in the tower's been slow for a hundred years, and nobody minds."
+        ],
+        "text": [
+          "Brânză de la stânele de sus, miere din chei! Ceasul din turn rămâne în urmă de o sută de ani și nu-i pasă nimănui."
+        ]
+      }
+    },
+    "old_man_square": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrânul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "See the slits in the roofs? Eyes, the children call them. My grandmother said the town keeps watch over its tales that way."
+        ],
+        "text": [
+          "Vezi crăpăturile din acoperișuri? Ochi, le zic copiii. Bunica spunea că așa își păzește orașul poveștile."
+        ]
+      }
+    },
+    "boy_east_gate": {
+      "name": {
+        "en": [
+          "Youngster"
+        ],
+        "text": [
+          "Puști"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Route 3 goes up the hairpins to the observatory on the pass. The professor up there shouts at the sun, they say."
+        ],
+        "text": [
+          "Drumul 3 urcă pe serpentine la observatorul din pas. Se zice că profesorul de acolo strigă la soare."
+        ]
+      }
+    },
+    "stiller_market": {
+      "name": {
+        "en": [
+          "Stiller"
+        ],
+        "text": [
+          "Stiller"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Every clock, at double the price."
+        ],
+        "text": [
+          "Toate ceasurile, la preț dublu."
+        ]
+      }
+    },
+    "stiller_market_2": {
+      "name": {
+        "en": [
+          "Stiller"
+        ],
+        "text": [
+          "Stiller"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A day without end. Take a brochure."
+        ],
+        "text": [
+          "O zi fără sfârșit. Ia o broșură."
+        ]
+      }
+    },
+    "rival_market": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "That man has my grandfather's clock!"
+        ],
+        "text": [
+          "Omul ăla are ceasul bunicului meu!"
+        ]
+      }
+    },
+    "ruxandra_market": {
+      "name": {
+        "en": [
+          "Ruxandra"
+        ],
+        "text": [
+          "Ruxandra"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The stone faces, east of here."
+        ],
+        "text": [
+          "Chipurile de piatră, la răsărit de aici."
+        ]
+      }
+    },
+    "remnant_clocks": {
+      "name": {
+        "en": [
+          "Man in Grey"
+        ],
+        "text": [
+          "Omul în gri"
+        ]
+      }
+    },
+    "remnant_stall": {
+      "name": {
+        "en": [
+          "Quiet Woman"
+        ],
+        "text": [
+          "Femeia tăcută"
+        ]
+      }
+    },
+    "ursifira_garden": {
+      "name": {
+        "en": [
+          "Ursifira"
+        ],
+        "text": [
+          "Ursifira"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "..."
+        ],
+        "text": [
+          "..."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

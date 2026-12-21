@@ -68,9 +68,9 @@ internal static partial class ModernUi
     /// <summary>
     /// The region's map in a rectangle, as large as whole cells of <paramref name="cell"/> allow and centred in it,
     /// with the cells <paramref name="lit"/> breathing in the Selection colour and the one at <paramref name="ring"/>
-    /// ringed in white. Used by the Pokédex's area page.
+    /// ringed in white (<paramref name="wholeCells"/>: each lit cell filled whole, with no edge, for cells too small for one). Used by the Pokédex's area page.
     /// </summary>
-    public static void RegionMap(Rectangle map, float cell, IReadOnlySet<(int X, int Y)> lit, (int X, int Y)? ring = null, Region? of = null)
+    public static void RegionMap(Rectangle map, float cell, IReadOnlySet<(int X, int Y)> lit, (int X, int Y)? ring = null, Region? of = null, bool wholeCells = false)
     {
         if ((of == null ? Data.RegionMap.Sinnoh : Data.RegionMap.Of(of.Folder)) is not { } region)
             return;
@@ -81,8 +81,15 @@ internal static partial class ModernUi
         foreach (var (x, y) in lit)
         {
             if (!region.InView(x, y)) continue;
+            var glow = Selection with { A = (byte)(120 + 90 * pulse) };
+            if (wholeCells)
+            {
+                // Too small a cell for an edge (an open region's map on the Pokédex's AREA): the whole cell lit
+                Raylib.DrawRectangleRec(new Rectangle(picture.X + (x - view.X) * cell, picture.Y + (y - view.Y) * cell, cell, cell), glow);
+                continue;
+            }
             var r = new Rectangle(picture.X + (x - view.X) * cell + 1.5f, picture.Y + (y - view.Y) * cell + 1.5f, cell - 3, cell - 3);
-            UiShapes.Shape(r, 5, Selection with { A = (byte)(120 + 90 * pulse) }, Selection with { A = (byte)(120 + 90 * pulse) }, Color.White, 2.5f);
+            UiShapes.Shape(r, 5, glow, glow, Color.White, 2.5f);
         }
         if (ring is var (rx, ry) && region.InView(rx, ry))
         {
