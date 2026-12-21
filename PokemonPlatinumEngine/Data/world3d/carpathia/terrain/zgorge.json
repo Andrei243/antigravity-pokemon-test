@@ -1,0 +1,49 @@
+{
+  // West of the home village (plan 46 · CP24, its fourth sitting): Route 15 out of Vatra Nucului's west side along the
+  // great river's north bank, over the old stone bridge (carve/gorge.json) to the south bank, and on west into Porțile de
+  // Aramă, the brass gates (the sketch's place 18, a side area with no scene), the gorge where the great river comes into
+  // the region between sheer walls, with a face carved in its north cliff over the water. The sketch puts the gorge at
+  // its west edge, x -1162, which is past the land's rectangle (chunk -34 is the westmost the Town Map's grid holds), so
+  // the gorge stands at x -1036 to -880 and the river comes into it from the bake's edge between its walls.
+  // Everything round the route is the province's walls, steep bands of hill over 40° (plan 32's decision 14) with gentle
+  // hills over their tops, so nothing beyond what is built is reached. Named to be read after terrain/shape.json, so the
+  // valley cuts the west woods' rise where the road leaves the village. Our own land
+  "brushes": [
+    // The province's walls first: one block of hill west of the village over the whole of the great river's valley,
+    // which the route's valley is cut out of below
+    { "kind": "plateau", "name": "the hills west of the village", "polygon": [[-1110, 560], [-520, 560], [-520, 900], [-1110, 900]], "height": 24, "falloff": 9 },
+    // Porțile de Aramă's walls, higher still: the gorge's two cliffs, which its floor and ledge are cut out of
+    { "kind": "plateau", "name": "Porțile de Aramă's walls", "polygon": [[-1110, 560], [-890, 560], [-890, 900], [-1110, 900]], "height": 46, "falloff": 8 },
+
+    // Route 15's valley on the great river's north bank, at the village's own four metres; it cuts the west woods' rise
+    // where the road leaves the village
+    { "kind": "plateau", "name": "Route 15's valley, north bank", "polygon": [[-880, 702], [-832, 695], [-772, 701], [-712, 690], [-650, 698], [-590, 688], [-530, 695], [-470, 690], [-470, 738], [-880, 738]], "height": 4, "falloff": 8 },
+    // The south bank's meadow west of the bridge, walled to the east well before the village's own far bank
+    { "kind": "plateau", "name": "Route 15's south bank meadow", "polygon": [[-882, 766], [-612, 766], [-612, 784], [-660, 791], [-730, 786], [-804, 793], [-882, 790]], "height": 4, "falloff": 8 },
+    // Porțile de Aramă's south ledge, the path into the gorge along the foot of its south wall, and the terrace at its
+    // widest where the face is seen across the water
+    { "kind": "plateau", "name": "Porțile de Aramă's south ledge", "polygon": [[-1034, 752], [-1004, 752], [-960, 752], [-920, 752], [-872, 752], [-872, 788], [-920, 786], [-956, 790], [-1004, 787], [-1034, 784]], "height": 4, "falloff": 3 },
+    { "kind": "plateau", "name": "Porțile de Aramă's terrace", "polygon": [[-1002, 760], [-958, 760], [-952, 782], [-962, 802], [-990, 806], [-1004, 790]], "height": 4, "falloff": 4 },
+
+    // The great river's floor, a metre up as at the village: between the gorge's walls, and along the route's valley
+    // (where it meets the village's own grid at the same height)
+    { "kind": "plateau", "name": "the great river's floor in Porțile de Aramă", "polygon": [[-1110, 734], [-880, 736], [-880, 756], [-1110, 756]], "height": 1, "falloff": 2 },
+    { "kind": "plateau", "name": "the great river's floor along Route 15", "polygon": [[-884, 732], [-470, 732], [-470, 768], [-884, 768]], "height": 1, "falloff": 5 },
+    { "kind": "channel", "name": "the great river's bed through Porțile de Aramă", "points": [[-1110, 745], [-1040, 744], [-980, 743], [-920, 746], [-876, 750]], "width": 24, "depth": 3.2 },
+    { "kind": "channel", "name": "the great river's bed along Route 15", "points": [[-884, 750], [-820, 754], [-740, 756], [-640, 751], [-540, 752], [-460, 754]], "width": 40, "depth": 3.2 }
+  ],
+  "paint": [
+    // The old bridge's deck and parapets: dressed stone, never the banks' lawn (the first paint that holds a vertex wins)
+    { "cover": "Paving", "polygon": [[-872.5, 720.5], [-863.5, 720.5], [-863.5, 783.5], [-872.5, 783.5]], "minY": 3.8, "maxY": 5.4 },
+    // The route's long grass on the north bank and on the south bank's meadow, where wild Pokémon live, on its level
+    // ground alone (the walls keep their rock and grass), their borders ragged
+    { "cover": "GrassDeep", "polygon": [[-820, 700], [-700, 696], [-700, 708], [-820, 709]], "minY": 3, "maxY": 6, "level": true, "edge": 5 },
+    { "cover": "GrassDeep", "polygon": [[-640, 696], [-530, 698], [-530, 707], [-640, 707]], "minY": 3, "maxY": 6, "level": true, "edge": 5 },
+    { "cover": "GrassDeep", "polygon": [[-850, 770], [-700, 770], [-700, 784], [-850, 784]], "minY": 3, "maxY": 6, "level": true, "edge": 5 },
+    // The gorge's ledge: thin grass on its stone, the terrace's turf a little greener, and the river's shingle under
+    // the walls
+    { "cover": "GrassLight", "polygon": [[-1000, 764], [-958, 764], [-954, 782], [-962, 798], [-990, 800], [-1000, 788]], "minY": 3, "maxY": 6, "level": true, "edge": 3 },
+    { "cover": "GrassDeep", "polygon": [[-1030, 776], [-1006, 776], [-1006, 786], [-1030, 786]], "minY": 3, "maxY": 6, "level": true, "edge": 3 },
+    { "cover": "Grass", "polygon": [[-1034, 758], [-872, 758], [-872, 790], [-1034, 790]], "minY": 3, "maxY": 6, "level": true }
+  ]
+}

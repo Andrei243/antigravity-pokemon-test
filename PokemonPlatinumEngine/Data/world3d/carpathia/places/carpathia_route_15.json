@@ -1,0 +1,118 @@
+{
+  // Route 15 (plan 46 · CP24, its fourth sitting), the river road west out of Vatra Nucului: through the gap in the west
+  // woods' rise, along the great river's north bank under the hills, over the old stone bridge (carve/gorge.json) and on
+  // the far bank to Porțile de Aramă's gorge (terrain/zgorge.json). Until the country is open (VAR_CARPATHIA_STORY 9, as
+  // for the fisherman's boat and the plain road) the village's river warden at the gap turns the player back. Scripts:
+  // Data/scripts/carpathia_route_15.txt; trainers are Data/world/carpathia/trainers.json's
+  "markers": [
+    { "name": "route_15_west_gate", "at": [-492, 4, 712], "yaw": 270 },
+    { "name": "route_15_turned_back", "at": [-484, 4, 714], "yaw": 90 },
+    { "name": "route_15_east", "at": [-520, 4, 713], "yaw": 270 },
+    { "name": "route_15_meadow", "at": [-640, 4, 712], "yaw": 270 },
+    { "name": "route_15_rest", "at": [-700, 4, 716], "yaw": 0 },
+    { "name": "route_15_reeds", "at": [-790, 4, 716], "yaw": 270 },
+    { "name": "route_15_bridge_north", "at": [-868, 4, 716], "yaw": 0 },
+    { "name": "route_15_bridge", "at": [-868, 4.2, 752], "yaw": 0 },
+    { "name": "route_15_south_bank", "at": [-868, 4, 786], "yaw": 0 },
+    { "name": "route_15_south_meadow", "at": [-780, 4, 778], "yaw": 90 }
+  ],
+  "triggers": [
+    // Across the gap in the west woods' rise and the river beside it: the river warden turns the player back until the
+    // country is open
+    { "name": "the_west_gate", "box": { "min": [-494, 0, 600], "max": [-488, 40, 830] }, "script": "WestGate" }
+  ],
+  "zones": [
+    {
+      "name": "route_15_north_bank_west",
+      "polygon": [[-820, 698], [-700, 694], [-700, 710], [-820, 711]],
+      "minY": 2, "maxY": 9,
+      "slots": [
+        { "species": "Iepurel", "minLevel": 16, "maxLevel": 19, "weight": 25 },
+        { "species": "Barzlet", "minLevel": 16, "maxLevel": 19, "weight": 20 },
+        { "species": "Pupazel", "minLevel": 17, "maxLevel": 20, "weight": 20, "time": "Day" },
+        { "species": "Noptila", "minLevel": 17, "maxLevel": 20, "weight": 20, "time": "Night" },
+        { "species": "Nufarel", "minLevel": 16, "maxLevel": 19, "weight": 15 }
+      ],
+      "density": 3, "cap": 5
+    },
+    {
+      "name": "route_15_north_bank_east",
+      "polygon": [[-640, 694], [-530, 696], [-530, 709], [-640, 709]],
+      "minY": 2, "maxY": 9,
+      "slots": [
+        { "species": "Porumbel", "minLevel": 16, "maxLevel": 19, "weight": 30, "time": "Day" },
+        { "species": "Harciog", "minLevel": 16, "maxLevel": 19, "weight": 25 },
+        { "species": "Iepurel", "minLevel": 16, "maxLevel": 18, "weight": 25 },
+        { "species": "Licurici", "minLevel": 17, "maxLevel": 20, "weight": 20, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "route_15_south_meadow",
+      "polygon": [[-850, 768], [-700, 768], [-700, 786], [-850, 786]],
+      "minY": 2, "maxY": 9,
+      "slots": [
+        { "species": "Tritonel", "minLevel": 17, "maxLevel": 20, "weight": 25 },
+        { "species": "Nufarel", "minLevel": 17, "maxLevel": 20, "weight": 25 },
+        { "species": "Barzlet", "minLevel": 17, "maxLevel": 20, "weight": 25, "time": "Day" },
+        { "species": "Licurici", "minLevel": 17, "maxLevel": 20, "weight": 25, "time": "Night" }
+      ],
+      "density": 3, "cap": 5
+    }
+  ],
+  "solids": [
+    { "name": "the old bridge's milestone", "min": [-874.5, 3, 714.5], "max": [-873, 5.4, 716] },
+    { "name": "a bench by the river", "min": [-701.3, 3, 721], "max": [-698.7, 4.8, 722] },
+    { "name": "a bench at the old bridge's south end", "min": [-862, 3, 788.5], "max": [-859.4, 4.8, 789.5] }
+  ],
+  "monuments": [
+    { "name": "a bench by the river", "kind": "bench", "min": [-701.3, 3, 721], "max": [-698.7, 4.8, 722] },
+    { "name": "a bench at the old bridge's south end", "kind": "bench", "min": [-862, 3, 788.5], "max": [-859.4, 4.8, 789.5] },
+    { "name": "the old bridge's milestone", "kind": "carvedBlock", "min": [-874.5, 3, 714.5], "max": [-873, 5.4, 716] },
+    { "name": "reeds on the north bank, east", "kind": "reeds", "min": [-660, 1.8, 726], "max": [-620, 4.2, 731] },
+    { "name": "reeds on the north bank, west", "kind": "reeds", "min": [-820, 1.8, 728], "max": [-770, 4.2, 733] },
+    { "name": "reeds on the south bank", "kind": "reeds", "min": [-760, 1.8, 768], "max": [-720, 4.2, 773] },
+    { "name": "the fisherwoman's boat pulled up by the reeds", "kind": "boat", "min": [-770, 0.4, 733], "max": [-762, 2, 735.8] }
+  ],
+  "people": [
+    {
+      "name": "river_warden", "at": [-498, 4, 702], "yaw": 90, "look": "policeman", "displayName": "River Warden",
+      "script": "Warden"
+    },
+    {
+      "name": "fisherman_route_15", "at": [-600, 4, 722], "yaw": 90, "look": "fisherman", "displayName": "Fisherman",
+      "trainer": "carpathia_fisherman_sandu", "sight": { "length": 9, "angle": 50 },
+      "lines": ["The great river comes in from the gorge cold and fast. The fish that live in it have to be tough. So do mine!", "Tough, but not tough enough. Back to the reeds with you, lads."]
+    },
+    {
+      "name": "bird_keeper_route_15", "at": [-730, 4, 706], "yaw": 90, "look": "bird_keeper", "displayName": "Bird Keeper",
+      "trainer": "carpathia_bird_keeper_dorina", "sight": { "length": 9, "angle": 50 },
+      "lines": ["The storks come back to this bank every spring, to the same nests on the same poles. My birds and I have been waiting for you!", "They'll fly better next time. Storks always come back."]
+    },
+    {
+      "name": "fisherwoman_route_15", "at": [-766, 4, 724], "yaw": 180, "look": "old_woman", "displayName": "Fisherwoman",
+      "script": "Fisherwoman"
+    },
+    {
+      "name": "shepherd_route_15", "at": [-560, 4, 700], "yaw": 0, "look": "shepherd", "displayName": "Shepherd",
+      "script": "Shepherd"
+    },
+    {
+      "name": "picnicker_route_15", "at": [-820, 4, 778], "yaw": 90, "look": "picnicker", "displayName": "Picnicker",
+      "trainer": "carpathia_picnicker_ilinca", "sight": { "length": 9, "angle": 50 },
+      "lines": ["I walked all the way over the old bridge for a quiet picnic. Then you came along. Well, a battle's nice too!", "My sandwiches are safe, at least."]
+    }
+  ],
+  "trees": [
+    { "at": [-706, 722], "kind": "round", "size": 1.3, "trunk": true },
+    { "at": [-520, 724], "kind": "round", "size": 1.0, "trunk": true },
+    { "at": [-858, 782], "kind": "round", "size": 1.1, "trunk": true },
+    { "at": [-668, 774], "kind": "round", "size": 0.9 },
+    { "at": [-600, 704], "kind": "round", "size": 0.9 }
+  ],
+  "groves": [
+    { "name": "the willows along Route 15's north bank", "polygon": [[-860, 724], [-520, 724], [-520, 728], [-860, 728]], "spacing": 10, "fill": 0.45, "pines": 0, "seed": 2451 },
+    { "name": "the beeches under the hills north of Route 15", "polygon": [[-860, 692], [-520, 692], [-520, 698], [-860, 698]], "spacing": 7, "fill": 0.5, "pines": 0.2, "seed": 2453 },
+    { "name": "the beeches under the hills south of Route 15", "polygon": [[-850, 784], [-640, 784], [-640, 790], [-850, 790]], "spacing": 7, "fill": 0.5, "pines": 0.3, "seed": 2455 }
+  ]
+}

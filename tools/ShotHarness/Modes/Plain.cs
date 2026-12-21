@@ -11,7 +11,9 @@ partial class Harness
     /// new game in Carpathia with the country open, the player put down on Route 13's, Route 12's and Fierbătoarea's
     /// markers by day (<c>cp00</c> to <c>cp13</c>: the east gate, the road west, the Crossroads Inn, the salt brook's ford,
     /// the sunflowers, the pass, Route 12's bends, the mud volcanoes), a few things faced (<c>cp20</c> to <c>cp23</c>), and
-    /// the inn, the ford and the great cone at dusk (<c>cp30</c> to <c>cp32</c>). It prints the area each shot stands in.
+    /// the inn, the ford and the great cone at dusk (<c>cp30</c> to <c>cp32</c>); and since its fourth sitting Route 15 west of
+    /// the village and Porțile de Aramă's gorge (<c>cp40</c> to <c>cp47</c>), the carved face and the old bridge faced (<c>cp50</c>
+    /// to <c>cp53</c>) and the bridge and the face at dusk (<c>cp60</c>, <c>cp61</c>). It prints the area each shot stands in.
     /// </summary>
     public void PlainMode()
     {
@@ -48,13 +50,47 @@ partial class Harness
         ShootToward(carpathia, "cp22_the_great_cone", "fierbatoarea_way_in", 770, 384, 26);
         ShootToward(carpathia, "cp23_the_pass_from_the_coast", "route_13_pass", 1150, 640, 26);
 
+        // (CP24, its fourth sitting) Route 15 and Porțile de Aramă
+        ShootAt(carpathia, "cp40_route_15_west_gate", "route_15_west_gate");
+        ShootAt(carpathia, "cp41_route_15_meadow", "route_15_meadow");
+        ShootAt(carpathia, "cp42_route_15_rest", "route_15_rest");
+        ShootAt(carpathia, "cp43_route_15_bridge_north", "route_15_bridge_north");
+        ShootAt(carpathia, "cp44_route_15_south_meadow", "route_15_south_meadow");
+        ShootAt(carpathia, "cp45_portile_way_in", "portile_way_in");
+        ShootAt(carpathia, "cp46_portile_terrace", "portile_terrace");
+        ShootAt(carpathia, "cp47_portile_west", "portile_west");
+        ShootToward(carpathia, "cp50_the_carved_face", "portile_terrace", -985, 740, 30);
+        ShootToward(carpathia, "cp51_the_old_bridge", "route_15_reeds", -868, 745, 40);
+        ShootToward(carpathia, "cp52_the_face_from_the_ledge", "portile_ledge", -985, 740, 30);
+        LookUpAt(carpathia, "cp53_the_face_looked_up_at", "portile_terrace", -985, 740);
+
         var hour = engine.Settings.TimeOfDay;
         engine.Settings.TimeOfDay = TimeOfDay.Twilight;
         engine.ApplySettings(window: false);
         ShootAt(carpathia, "cp30_dusk_inn", "route_13_inn");
         ShootAt(carpathia, "cp31_dusk_ford", "route_13_ford");
         ShootAt(carpathia, "cp32_dusk_great_cone", "fierbatoarea_great_cone");
+        ShootAt(carpathia, "cp60_dusk_route_15_bridge", "route_15_bridge_north");
+        ShootToward(carpathia, "cp61_dusk_the_carved_face", "portile_terrace", -985, 740, 30);
         engine.Settings.TimeOfDay = hour;
         engine.ApplySettings(window: false);
+    }
+
+    /// <summary>Stood at a marker facing a spot with the camera low behind and looking up (the carved face whole, which the
+    /// field's usual pitch from the terrace cuts at its brow).</summary>
+    void LookUpAt(PokemonPlatinumEngine.OpenWorld.OpenMap map, string shot, string marker, double tx, double tz)
+    {
+        if (!Wanted(shot)) return;
+        if (map.Marker(marker) is not { } m) { Console.WriteLine($"!! {map.Name} has no marker {marker}"); return; }
+        double yaw = Math.Atan2(tx - m.Pos.X / 1000.0, tz - m.Pos.Z / 1000.0) * 180 / Math.PI;
+        var at = new PokemonPlatinumEngine.OpenWorld.OpenPos(m.Pos.X + 9000, m.Pos.Y, m.Pos.Z);
+        yaw = Math.Atan2(tx - at.X / 1000.0, tz - at.Z / 1000.0) * 180 / Math.PI;
+        PutInLab(map, at, yaw, yaw);
+        game.OpenCamera.Pose(yaw * Math.PI / 180, -14 * Math.PI / 180, 8);
+        game.SettleOpenView();
+        game.LocationSign.Hide();
+        Frames(40);
+        Shot(shot);
+        Console.WriteLine($"  {shot}: from {marker} looking up at ({tx}, {tz}), {map.AreaAt(m.Pos)?.Key ?? "no area"}");
     }
 }

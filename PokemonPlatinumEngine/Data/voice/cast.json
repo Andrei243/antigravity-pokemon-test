@@ -5054,6 +5054,10 @@
         "accent": "en-gb"
       }
     },
+    "fisherwoman": {
+      "note": "first spoken at carpathia_route_15.txt(32)",
+      "provisional": true
+    },
     "fishing_guru": {
       "note": "first spoken at route_32_pokecenter_1f.txt(6)",
       "brief": {
@@ -10295,6 +10299,10 @@
       "note": "first spoken at route_114.txt(36)",
       "provisional": true
     },
+    "portile_painter": {
+      "note": "first spoken at portile_de_arama.txt(22)",
+      "provisional": true
+    },
     "poppy": {
       "note": "first spoken at PaldeaLeague_Court.txt(76)",
       "provisional": true
@@ -10694,6 +10702,10 @@
     },
     "rivals_sister": {
       "note": "first spoken at aspertia_city.txt(51)",
+      "provisional": true
+    },
+    "river_warden": {
+      "note": "first spoken at carpathia_route_15.txt(12)",
       "provisional": true
     },
     "road_mender": {
@@ -11292,6 +11304,10 @@
     "steven": {},
     "steward": {
       "note": "first spoken at Voioasa_PalaceHall.txt(14)",
+      "provisional": true
+    },
+    "stonecarver": {
+      "note": "first spoken at portile_de_arama.txt(8)",
       "provisional": true
     },
     "storyteller": {
@@ -12193,6 +12209,7 @@
     "Fisherman": "look:fisherman",
     "Fisherman Ion": "fisherman_ion",
     "Fisherman Toma": "fisherman_toma",
+    "Fisherwoman": "fisherwoman",
     "Fishing Guru": "fishing_guru",
     "Flannery": "flannery",
     "Fleming": "fleming",
@@ -12529,6 +12546,7 @@
     "Ricky": "ricky",
     "Rika": "rika",
     "Riley": "riley",
+    "River Warden": "river_warden",
     "Road Mender": "road_mender",
     "Road Warden": "road_warden",
     "Roark": "roark",
@@ -12603,6 +12621,7 @@
     "Steven": "steven",
     "Steward": "steward",
     "Stiller": "class:stiller",
+    "Stonecarver": "stonecarver",
     "Storyteller": "storyteller",
     "Studio Hand": "studio_hand",
     "Stylist": "stylist",

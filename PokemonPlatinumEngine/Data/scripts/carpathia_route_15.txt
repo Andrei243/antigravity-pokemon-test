@@ -1,0 +1,48 @@
+# Route 15, the river road west out of Vatra Nucului (plan 46 · CP24, its fourth sitting): through the gap in the west
+# woods' rise, along the great river's north bank, over the old stone bridge and on to Porțile de Aramă's gorge. Until
+# the country is open (VAR_CARPATHIA_STORY 9, as for the fisherman's boat down the great river and the plain road) the
+# river warden at the gap turns the player back, as the road warden does at the capital's east gate.
+# The lines are our own.
+
+
+# At the gap in the west woods' rise: the warden turns the player back until the country is open
+script WestGate
+  if var VAR_CARPATHIA_STORY >= 9 end
+  faceto player river_warden
+  speaker "River Warden"
+  say "Hold on there. The river road's no place to wander on your own, not with the water this high and the gorge so close."
+  say "Get yourself a proper send-off from the professors first. Once they say you're ready, the road west is yours."
+  walkto player route_15_turned_back
+  end
+
+
+# The river warden, spoken to
+script Warden
+  speaker "River Warden"
+  if var VAR_CARPATHIA_STORY >= 9 goto Open
+  say "I keep an eye on the river for the village. When it rises, it rises fast, and someone has to tell the children to stay off the bank."
+  end
+label Open
+  say "West along the bank to the old bridge, then over and on into the gorge. Porțile de Aramă, the brass gates. Look up at the north cliff when you get there."
+  end
+
+
+# The fisherwoman mending nets by her boat: a Great Ball for the road, once
+script Fisherwoman
+  speaker "Fisherwoman"
+  if flag FLAG_CARPATHIA_ROUTE_15_NET goto Given
+  say "Forty years I've fished this bank, and every spring the river brings something new down out of the gorge."
+  say "Last week it was this, tangled in my net. A ball's no use to an old woman with no Pokémon. You take it."
+  give "Great Ball" 1
+  setflag FLAG_CARPATHIA_ROUTE_15_NET
+  end
+label Given
+  say "If you see the king in the cliff, give him my greetings. My grandmother said he keeps the floods away. He hasn't kept away many."
+  end
+
+
+# The shepherd on the north bank, his flock on the hill above
+script Shepherd
+  speaker "Shepherd"
+  say "The sheep go up on the hills in the morning and come down to drink in the evening. I just stand here and count them, both ways."
+  end
