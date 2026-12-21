@@ -1,0 +1,53 @@
+{
+  // Fierbătoarea (plan 46 · CP24, its third sitting; the sketch's place 17), the field of mud volcanoes at the head of
+  // Route 12: grey cones of clay on a bare shelf over the valley, the great one in the middle with a path round it and a
+  // rail on its near side, smaller ones about it, thin salty grass between (terrain/zplain.json). A side area with no scene
+  // yet. Scripts: Data/scripts/fierbatoarea.txt; trainers are Data/world/carpathia/trainers.json's
+  "markers": [
+    { "name": "fierbatoarea_way_in", "at": [722, 6, 438], "yaw": 45 },
+    { "name": "fierbatoarea_great_cone", "at": [766, 6, 408], "yaw": 175 },
+    { "name": "fierbatoarea_east", "at": [836, 6, 436], "yaw": 315 }
+  ],
+  "zones": [
+    {
+      "name": "fierbatoarea_mud_field",
+      "polygon": [[662, 348], [850, 348], [850, 440], [662, 440]],
+      "minY": 4, "maxY": 16,
+      "slots": [
+        { "species": "Namolel", "minLevel": 16, "maxLevel": 20, "weight": 35 },
+        { "species": "Dunel", "minLevel": 16, "maxLevel": 19, "weight": 25 },
+        { "species": "Sarel", "minLevel": 17, "maxLevel": 20, "weight": 20 },
+        { "species": "Viperin", "minLevel": 17, "maxLevel": 19, "weight": 10, "time": "Day" },
+        { "species": "Noptila", "minLevel": 17, "maxLevel": 19, "weight": 10, "time": "Night" }
+      ],
+      "density": 2, "cap": 5
+    }
+  ],
+  "solids": [
+    { "name": "a bench by the great cone", "min": [748.7, 5, 405.5], "max": [751.3, 6.8, 406.5] }
+  ],
+  "monuments": [
+    { "name": "a bench by the great cone", "kind": "bench", "min": [748.7, 5, 405.5], "max": [751.3, 6.8, 406.5] },
+    { "name": "the rail on the great cone's south side", "kind": "fence", "min": [758, 5, 404.6], "max": [782, 6.3, 405] },
+    { "name": "the rail on the great cone's west side", "kind": "fence", "min": [749.6, 5, 372], "max": [750, 6.3, 396], "faces": "left" }
+  ],
+  "people": [
+    {
+      "name": "mud_bather", "at": [746, 6, 410], "yaw": 90, "look": "old_woman", "displayName": "Mud Bather",
+      "script": "MudBather"
+    },
+    {
+      "name": "scientist_fierbatoarea", "at": [812, 6, 430], "yaw": 315, "look": "scientist", "displayName": "Scientist",
+      "script": "Scientist", "moves": "lookAbout"
+    },
+    {
+      "name": "ranger_fierbatoarea", "at": [704, 6, 396], "yaw": 90, "look": "ranger_f", "displayName": "Pokémon Ranger",
+      "trainer": "carpathia_ranger_silvia", "sight": { "length": 10, "angle": 50 },
+      "lines": ["The cones spit hot mud when they're cross, and so do I. This is no place for a stroll!", "Fine, stroll then. Just keep off the crust round the big one."]
+    }
+  ],
+  "groves": [
+    { "name": "the pines along the shelf's north edge", "polygon": [[640, 326], [860, 326], [860, 340], [640, 340]], "spacing": 7, "fill": 0.45, "pines": 0.8, "seed": 2441 },
+    { "name": "the pines along the shelf's east edge", "polygon": [[852, 340], [866, 340], [866, 446], [852, 446]], "spacing": 7, "fill": 0.45, "pines": 0.8, "seed": 2443 }
+  ]
+}

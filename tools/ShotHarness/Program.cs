@@ -262,6 +262,8 @@ if (mode == "vatra") h.VatraMode();
 // Plan 46 · CP24, the second sitting: the arch's beam, the crescent and Lavinia's choir screen (not part of all)
 if (mode == "capital") h.CapitalMode();
 if (mode == "ochisoara") h.OchisoaraMode();
+// Plan 46 · CP24, its third sitting: the plain east of the capital, Routes 12 and 13 and Fierbătoarea (not part of all)
+if (mode == "plain") h.PlainMode();
 if (mode == "openseasons") h.OpenSeasonsMode();
 if (mode == "beats") h.LegendBeatsMode();
 if (mode == "seasons") h.SeasonsMode();

@@ -58,9 +58,11 @@ public partial class CarpathiaTests
         Assert.Null(Policy.Route(map, landing, meadow));
         Assert.NotNull(Policy.Route(map, landing, gym, MovementGrants.Swim));
         Assert.NotNull(Policy.Route(map, landing, meadow, MovementGrants.Swim));
-        // ...and nothing the boat swims to lies off the baked land: out to sea past the bake, or the village a mile west
+        // ...and nothing the boat swims to lies off the baked land: out to sea past the bake
         Assert.Null(Policy.Route(map, landing, OpenPos.FromMetres(1580, 0, 600), MovementGrants.Swim));
-        Assert.Null(Policy.Route(map, landing, OpenPos.FromMetres(-350, 4, 640), MovementGrants.Swim));
+        // The village a mile west was across the eastern hills' feet until CP24's third sitting; Route 13 crosses the
+        // plain to it now, so it is walked to with nothing granted (CarpathiaTests.Plain holds the land way)
+        Assert.NotNull(Policy.Route(map, landing, OpenPos.FromMetres(-350, 4, 640)));
     }
 
     [Fact]

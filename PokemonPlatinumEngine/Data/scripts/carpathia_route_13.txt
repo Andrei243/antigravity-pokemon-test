@@ -1,0 +1,69 @@
+# Route 13, the plain road from the capital's east gate to the coast (plan 46 · CP24, its third sitting): past the
+# crossroads inn where Route 12 turns north, through the salt brook's ford and the pass in the eastern hills' feet down to
+# Route 14 north of Pescărușa. Until the country is open (VAR_CARPATHIA_STORY 9, as for the fisherman's boat down the
+# great river) the road warden at the east gate turns the player back, as the road mender does in Route 11's cutting.
+# The lines are our own.
+
+
+# On the road out of the east gate: the warden turns the player back until the country is open
+script EastGate
+  if var VAR_CARPATHIA_STORY >= 9 end
+  faceto player road_warden
+  speaker "Road Warden"
+  say "Not so fast. The plain road's shut to travellers until the professors say the country's safe to cross."
+  say "Go and see Professor Lupescu in Ochișoara, and Professor Sorescu up on the pass. Once they've sent you on your way, the road's yours as far as the sea."
+  walkto player route_13_turned_back
+  end
+
+
+# The road warden, spoken to
+script Warden
+  speaker "Road Warden"
+  if var VAR_CARPATHIA_STORY >= 9 goto Open
+  say "Orders from the palace. Nobody crosses the plain alone until the professors have had a look at them."
+  end
+label Open
+  say "East to the coast, a day's walk, or less with a good Pokémon. The road forks at the inn: north up the valley to the mud volcanoes, east to the sea."
+  end
+
+
+# The innkeeper at the crossroads: a bottle of fresh water for the road, once
+script Innkeeper
+  speaker "Innkeeper"
+  if flag FLAG_CARPATHIA_ROUTE_13_INN_WATER goto Given
+  say "Welcome to the Crossroads Inn! Carters, shepherds, the odd professor, they all stop here. You look like you've walked from the capital."
+  say "Take this for the road. The well water's the sweetest on the plain."
+  give "Fresh Water" 3
+  setflag FLAG_CARPATHIA_ROUTE_13_INN_WATER
+  end
+label Given
+  say "North is Route 12, up the valley. It smells of sulphur by the time you reach the top, but the mud baths are said to be good for the joints."
+  end
+
+
+# The carter resting his horse by the inn's trough
+script Carter
+  speaker "Carter"
+  say "Salt from the brook, fish from the coast, walnuts from the village. Everything that's sold in the capital comes along this road sooner or later."
+  end
+
+
+# The sunflower farmer at the field's edge, east of the brook
+script Farmer
+  speaker "Farmer"
+  if flag FLAG_CARPATHIA_ROUTE_13_SEEDS goto Given
+  say "Every head in this field turns to follow the sun, all day long. My grandmother said they were looking for the one that got away."
+  say "Here, roasted seeds. They're good for Pokémon, too."
+  give "Oran Berry" 2
+  setflag FLAG_CARPATHIA_ROUTE_13_SEEDS
+  end
+label Given
+  say "When the sun's low, the whole field faces west, toward the capital. Nobody knows why it bothers."
+  end
+
+
+# The shepherd at the pass, looking down at the sea
+script Shepherd
+  speaker "Shepherd"
+  say "From up here you can see the sea on a clear morning. Pescărușa's down there, and the delta north of it. The wind smells of salt even in the pass."
+  end

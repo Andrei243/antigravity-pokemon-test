@@ -71,6 +71,13 @@
     { "name": "the path round the park's lake", "points": [[258, 701], [270.8, 712], [274, 724], [270.8, 736], [262, 744.8], [250, 748], [238, 744.8], [229.2, 736], [226, 724], [229.2, 712], [238, 703.2], [250, 700], [258, 701]], "width": 3, "shoulder": 1 },
     // (CP25, its second sitting) The way cut up the raven's crag's south face from the hamlet's square to the castle's
     // gate, banked up over the shelf and climbing its last stretch in a cutting
-    { "name": "the way up the raven's crag", "points": [[140, 64, 183], [137, 65.4, 176.5], [131, 67.6, 171], [128, 69.6, 168], [128, 71.2, 164], [128, 72, 161]], "width": 3.6, "shoulder": 2 }
+    { "name": "the way up the raven's crag", "points": [[140, 64, 183], [137, 65.4, 176.5], [131, 67.6, 171], [128, 69.6, 168], [128, 71.2, 164], [128, 72, 161]], "width": 3.6, "shoulder": 2 },
+    // (CP24, its third sitting) The boulevard on out of the capital's east gate, and Route 13 across the plain past the
+    // crossroads inn, through the salt brook's ford and the pass in the eastern hills' feet, down to Route 14's road north
+    // of Pescărușa; and Route 12 from the crossroads north up its valley to the mud volcanoes of Fierbătoarea
+    { "name": "Voioasa's boulevard out of the east gate", "points": [[344, 640], [370, 640], [398, 640]], "width": 8, "shoulder": 1.5, "surface": "Paving" },
+    { "name": "Route 13", "points": [[398, 640], [430, 640], [470, 641], [520, 642], [548, 642], [600, 645], [660, 648], [720, 646], [780, 644], [802, 644], [826, 645], [850, 646], [880, 646], [940, 648], [1000, 645], [1060, 642], [1120, 640], [1170, 640], [1210, 640], [1250, 640], [1290, 638], [1336, 640]], "width": 4, "shoulder": 3 },
+    { "name": "Route 12", "points": [[536, 642], [534, 620], [532, 600], [532, 580], [540, 556], [560, 530], [590, 510], [624, 494], [660, 478], [690, 462], [710, 446], [730, 430], [748, 418]], "width": 3, "shoulder": 2.5 },
+    { "name": "the path round Fierbătoarea's great mud volcano", "points": [[748, 418], [778, 412], [800, 398], [804, 376], [792, 366]], "width": 2, "shoulder": 1.5 }
   ]
 }

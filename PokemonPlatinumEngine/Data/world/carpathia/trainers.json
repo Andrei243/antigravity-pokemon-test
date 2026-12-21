@@ -5451,5 +5451,185 @@
         "personality": 2112270921
       }
     ]
+  },
+  {
+    "id": "carpathia_hiker_petru",
+    "name": "Petru",
+    "class": "Hiker",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 300,
+    "party": [
+      {
+        "species": "Cartitel",
+        "level": 14,
+        "ivScale": 4,
+        "personality": 2147811931
+      },
+      {
+        "species": "Sarel",
+        "level": 15,
+        "ivScale": 4,
+        "personality": 893254117
+      }
+    ]
+  },
+  {
+    "id": "carpathia_bug_catcher_matei",
+    "name": "Matei",
+    "class": "Bug Catcher",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 300,
+    "party": [
+      {
+        "species": "Melcut",
+        "level": 14,
+        "ivScale": 4,
+        "personality": 3311578202
+      },
+      {
+        "species": "Radascuta",
+        "level": 14,
+        "ivScale": 4,
+        "personality": 120998761
+      },
+      {
+        "species": "Fluturel",
+        "level": 15,
+        "ivScale": 4,
+        "personality": 2775316043
+      }
+    ]
+  },
+  {
+    "id": "carpathia_aroma_lady_lavinia",
+    "name": "Lavinia",
+    "class": "Aroma Lady",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 320,
+    "party": [
+      {
+        "species": "Soarel",
+        "level": 15,
+        "ivScale": 4,
+        "personality": 1599831244
+      },
+      {
+        "species": "Panusel",
+        "level": 16,
+        "ivScale": 4,
+        "personality": 3984012775
+      }
+    ]
+  },
+  {
+    "id": "carpathia_fisherman_grigore",
+    "name": "Grigore",
+    "class": "Fisherman",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 320,
+    "party": [
+      {
+        "species": "Guvizel",
+        "level": 15,
+        "ivScale": 4,
+        "personality": 402866319
+      },
+      {
+        "species": "Racut",
+        "level": 16,
+        "ivScale": 4,
+        "personality": 2988140531
+      }
+    ]
+  },
+  {
+    "id": "carpathia_hiker_vlad",
+    "name": "Vlad",
+    "class": "Hiker",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 340,
+    "party": [
+      {
+        "species": "Sarel",
+        "level": 16,
+        "ivScale": 4,
+        "personality": 1730985526
+      },
+      {
+        "species": "Dunel",
+        "level": 17,
+        "ivScale": 4,
+        "personality": 3462250917
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ranger_victor",
+    "name": "Victor",
+    "class": "Pokémon Ranger",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 340,
+    "party": [
+      {
+        "species": "Viperin",
+        "level": 16,
+        "ivScale": 4,
+        "personality": 615309273
+      },
+      {
+        "species": "Mistretel",
+        "level": 17,
+        "ivScale": 4,
+        "personality": 2201465980
+      }
+    ]
+  },
+  {
+    "id": "carpathia_ranger_silvia",
+    "name": "Silvia",
+    "class": "Pokémon Ranger",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 360,
+    "party": [
+      {
+        "species": "Namolel",
+        "level": 17,
+        "ivScale": 4,
+        "personality": 3105587721
+      },
+      {
+        "species": "Dunel",
+        "level": 17,
+        "ivScale": 4,
+        "personality": 941172306
+      },
+      {
+        "species": "Viperin",
+        "level": 18,
+        "ivScale": 4,
+        "personality": 1877603352
+      }
+    ]
   }
 ]

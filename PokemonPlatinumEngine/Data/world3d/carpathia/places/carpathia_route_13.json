@@ -1,0 +1,152 @@
+{
+  // Route 13 (plan 46 · CP24, its third sitting), the plain road from Voioasa's east gate to the coast: out between the
+  // capital's hills, past the Crossroads Inn where Route 12 turns north up its valley, over the salt brook by a ford,
+  // along the sunflower field and through the pass in the eastern hills' feet down to Route 14's road north of Pescărușa
+  // (terrain/zplain.json). Until the country is open (VAR_CARPATHIA_STORY 9, as for the fisherman's boat) the road warden
+  // at the east gate turns the player back. Scripts: Data/scripts/carpathia_route_13.txt; trainers are
+  // Data/world/carpathia/trainers.json's
+  "markers": [
+    { "name": "route_13_east_gate", "at": [404, 4, 640], "yaw": 90 },
+    { "name": "route_13_turned_back", "at": [390, 4, 640], "yaw": 270 },
+    { "name": "route_13_west", "at": [470, 4, 641], "yaw": 90 },
+    { "name": "route_13_crossroads", "at": [548, 4, 642], "yaw": 90 },
+    { "name": "route_13_inn", "at": [562, 4, 632], "yaw": 180 },
+    { "name": "route_13_toward_the_capital", "at": [700, 4, 647], "yaw": 270 },
+    { "name": "route_13_ford", "at": [826, 2.5, 645], "yaw": 90 },
+    { "name": "route_13_sunflowers", "at": [1090, 4, 641], "yaw": 0 },
+    { "name": "route_13_pass", "at": [1215, 4, 640], "yaw": 90 }
+  ],
+  "triggers": [
+    // Across the road out of the east gate: the road warden turns the player back until the country is open
+    { "name": "the_east_gate", "box": { "min": [404, 0, 608], "max": [410, 16, 672] }, "script": "EastGate" }
+  ],
+  "zones": [
+    {
+      "name": "route_13_west_fields",
+      "polygon": [[620, 612], [700, 612], [700, 632], [620, 632]],
+      "minY": 2, "maxY": 9,
+      "slots": [
+        { "species": "Pupazel", "minLevel": 14, "maxLevel": 17, "weight": 25 },
+        { "species": "Nevastel", "minLevel": 14, "maxLevel": 17, "weight": 25 },
+        { "species": "Harciog", "minLevel": 14, "maxLevel": 16, "weight": 20 },
+        { "species": "Melcut", "minLevel": 15, "maxLevel": 17, "weight": 15, "time": "Day" },
+        { "species": "Noptila", "minLevel": 15, "maxLevel": 17, "weight": 15, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "route_13_brook_meadow",
+      "polygon": [[700, 656], [790, 656], [790, 680], [700, 680]],
+      "minY": 2, "maxY": 9,
+      "slots": [
+        { "species": "Cartitel", "minLevel": 15, "maxLevel": 18, "weight": 25 },
+        { "species": "Porumbel", "minLevel": 14, "maxLevel": 17, "weight": 25 },
+        { "species": "Iepurel", "minLevel": 14, "maxLevel": 17, "weight": 20 },
+        { "species": "Radascuta", "minLevel": 15, "maxLevel": 18, "weight": 15 },
+        { "species": "Licurici", "minLevel": 15, "maxLevel": 18, "weight": 15, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "route_13_east_fields",
+      "polygon": [[860, 610], [960, 610], [960, 630], [860, 630]],
+      "minY": 2, "maxY": 9,
+      "slots": [
+        { "species": "Soarel", "minLevel": 15, "maxLevel": 18, "weight": 20, "time": "Day" },
+        { "species": "Panusel", "minLevel": 15, "maxLevel": 18, "weight": 20 },
+        { "species": "Nevastel", "minLevel": 15, "maxLevel": 17, "weight": 25 },
+        { "species": "Fluturel", "minLevel": 15, "maxLevel": 18, "weight": 20 },
+        { "species": "Licurici", "minLevel": 15, "maxLevel": 18, "weight": 15, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "route_13_before_the_pass",
+      "polygon": [[980, 656], [1100, 656], [1100, 680], [980, 680]],
+      "minY": 2, "maxY": 9,
+      "slots": [
+        { "species": "Porumbel", "minLevel": 15, "maxLevel": 18, "weight": 25 },
+        { "species": "Pupazel", "minLevel": 15, "maxLevel": 18, "weight": 25 },
+        { "species": "Cartitel", "minLevel": 15, "maxLevel": 18, "weight": 20 },
+        { "species": "Sarel", "minLevel": 16, "maxLevel": 18, "weight": 15 },
+        { "species": "Noptila", "minLevel": 15, "maxLevel": 18, "weight": 15, "time": "Night" }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "solids": [
+    { "name": "the Crossroads Inn", "min": [552, 3, 608], "max": [572, 14, 626], "building": { "kind": "hotel", "town": "wooden", "storeys": 2, "sign": "INN" } },
+    { "name": "the inn's well", "min": [576.8, 3, 628.8], "max": [579.2, 6, 631.2] },
+    { "name": "the carter's cart by the inn", "min": [540, 3, 627], "max": [544.5, 5.5, 629] },
+    { "name": "a haystack behind the inn", "min": [575, 3, 612], "max": [577.8, 6.4, 614.8] },
+    { "name": "a haystack by the sunflowers", "min": [1150.6, 3, 612.6], "max": [1153.4, 6.4, 615.4] }
+  ],
+  "monuments": [
+    { "name": "the inn's well", "kind": "well", "min": [576.8, 3, 628.8], "max": [579.2, 6, 631.2] },
+    { "name": "the carter's cart by the inn", "kind": "cart", "min": [540, 3, 627], "max": [544.5, 5.5, 629], "faces": "right" },
+    { "name": "a haystack behind the inn", "kind": "haystack", "min": [575, 3, 612], "max": [577.8, 6.4, 614.8] },
+    { "name": "a bench before the inn", "kind": "bench", "min": [557.7, 3, 628.5], "max": [560.3, 4.8, 629.5] },
+    { "name": "the inn's paddock fence", "kind": "fence", "min": [574, 3, 608], "max": [574.4, 4.3, 626], "faces": "left" },
+    { "name": "a haystack by the sunflowers", "kind": "haystack", "min": [1150.6, 3, 612.6], "max": [1153.4, 6.4, 615.4] },
+    { "name": "the sunflower field's fence", "kind": "fence", "min": [1040, 3, 631], "max": [1150, 4.3, 631.4] },
+    { "name": "reeds on the salt brook, north", "kind": "reeds", "min": [813, 1.8, 604], "max": [818, 4.2, 630] },
+    { "name": "reeds on the salt brook, south", "kind": "reeds", "min": [826, 1.8, 660], "max": [831, 4.2, 686] }
+  ],
+  "people": [
+    {
+      "name": "road_warden", "at": [410, 4, 632], "yaw": 270, "look": "policeman", "displayName": "Road Warden",
+      "script": "Warden"
+    },
+    {
+      "name": "innkeeper", "at": [562, 4, 628], "yaw": 180, "look": "middle_aged_woman", "displayName": "Innkeeper",
+      "script": "Innkeeper"
+    },
+    {
+      "name": "carter_inn", "at": [546, 4, 630], "yaw": 90, "look": "middle_aged_man", "displayName": "Carter",
+      "script": "Carter"
+    },
+    {
+      "name": "hiker_route_13", "at": [600, 4, 656], "yaw": 0, "look": "hiker", "displayName": "Hiker",
+      "trainer": "carpathia_hiker_petru", "sight": { "length": 9, "angle": 50 },
+      "lines": ["I walked here from the capital this morning and I'll walk to the sea by night. Unless you slow me down!", "Slowed down. Fine, I'll have lunch at the inn instead."]
+    },
+    {
+      "name": "bug_catcher_route_13", "at": [680, 4, 634], "yaw": 180, "look": "bug_catcher", "displayName": "Bug Catcher",
+      "trainer": "carpathia_bug_catcher_matei", "sight": { "length": 9, "angle": 50 },
+      "lines": ["The long grass out here is full of things that crawl, hop and buzz. I've caught three of them. Want to see?", "They buzzed off the moment you won. I'll catch them again."]
+    },
+    {
+      "name": "fisherman_route_13", "at": [834, 4, 626], "yaw": 270, "look": "fisherman", "displayName": "Fisherman",
+      "trainer": "carpathia_fisherman_grigore", "sight": { "length": 9, "angle": 50 },
+      "lines": ["The salt brook's no deeper than your knee, but the fish in it are bigger than you'd think. Like my team!", "You'd think a man who fishes a brook would be used to small catches. I'm not."]
+    },
+    {
+      "name": "aroma_lady_route_13", "at": [1060, 4, 652], "yaw": 0, "look": "aroma_lady", "displayName": "Aroma Lady",
+      "trainer": "carpathia_aroma_lady_lavinia", "sight": { "length": 9, "angle": 50 },
+      "lines": ["Smell that? Warm sunflowers and the sea, both at once. My Pokémon love it here. Let's battle while it lasts!", "Even losing smells sweet out here."]
+    },
+    {
+      "name": "farmer_sunflowers", "at": [1100, 4, 632.5], "yaw": 180, "look": "old_man", "displayName": "Farmer",
+      "script": "Farmer"
+    },
+    {
+      "name": "shepherd_pass", "at": [1200, 4, 650], "yaw": 90, "look": "shepherd", "displayName": "Shepherd",
+      "script": "Shepherd"
+    }
+  ],
+  "trees": [
+    { "at": [582, 620], "kind": "round", "size": 1.3, "trunk": true },
+    { "at": [538, 618], "kind": "round", "size": 1.0, "trunk": true },
+    { "at": [804, 630], "kind": "round", "size": 0.9 },
+    { "at": [846, 662], "kind": "round", "size": 0.9 },
+    { "at": [960, 660], "kind": "round", "size": 1.1, "trunk": true },
+    { "at": [1170, 652], "kind": "pine", "size": 1.0 }
+  ],
+  "groves": [
+    { "name": "the beeches on the hills north of Route 13, west", "polygon": [[440, 590], [800, 590], [800, 604], [440, 604]], "spacing": 7, "fill": 0.5, "pines": 0.15, "seed": 2431 },
+    { "name": "the beeches on the hills north of Route 13, east", "polygon": [[840, 590], [1180, 590], [1180, 604], [840, 604]], "spacing": 7, "fill": 0.5, "pines": 0.25, "seed": 2433 },
+    { "name": "the beeches on the hills south of Route 13", "polygon": [[440, 686], [1180, 686], [1180, 700], [440, 700]], "spacing": 7, "fill": 0.5, "pines": 0.2, "seed": 2435 },
+    { "name": "the pines in the pass", "polygon": [[1176, 610], [1236, 610], [1236, 620], [1176, 620]], "spacing": 6, "fill": 0.6, "pines": 0.8, "seed": 2437 },
+    { "name": "the pines south of the pass", "polygon": [[1176, 660], [1236, 660], [1236, 670], [1176, 670]], "spacing": 6, "fill": 0.6, "pines": 0.8, "seed": 2439 }
+  ]
+}

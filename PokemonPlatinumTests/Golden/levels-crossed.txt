@@ -1717,10 +1717,12 @@ paldea_tulip_rematch 260 (70) [Farigiraf → Farigigiraf, Espathra → Mirastric
 levels 2 → 262, 68 → 286, 70 → 296
 caps 267 269 272 274 276 278 280 282 286 (own 15 22 29 35 41 47 52 57 68)
 carpathia_aroma_lady_elena 270 (23) [Soarel → Floarsol, Floricolt → Coltarina]
+carpathia_aroma_lady_lavinia 267 (16) [Soarel → Floarsol, Panusel → Panusa]
 carpathia_bird_keeper_ioana 266 (13) [Porumbel → Porumbor, Pupazel → Pupazoi]
 carpathia_bird_keeper_radu 265 (11) [Chirpet → Fiddlecrick, Ciocbit → Ciocanor]
 carpathia_breeder_maria 271 (26) [Nametel → Nameton, Dochita → Babadochia]
 carpathia_bug_catcher_luca 269 (21) [Albinut → Stupara, Melcut → Melcobor, Radascuta → Radaskon]
+carpathia_bug_catcher_matei 267 (15) [Melcut → Melcobor, Radascuta → Radaskon, Fluturel → Fluturapol]
 carpathia_cantarescu_b0 267 (15) [Cobzel → Cobzar, Tambalet → Tambalon]
 carpathia_cantarescu_b1 269 (22) [Cobzel → Cobzar, Tambalet → Tambalon]
 carpathia_cantarescu_b2 272 (29) [Clopotel → Clopotitan, Cobzel → Cobzar, Tambalet → Tambalon]
@@ -1739,6 +1741,7 @@ carpathia_chipescu_b5 278 (47)
 carpathia_chipescu_b6 280 (52)
 carpathia_chipescu_b7 282 (57)
 carpathia_chipescu_rematch 285 (64)
+carpathia_fisherman_grigore 267 (16) [Racut → Racoroi]
 carpathia_fisherman_vasile 266 (13) [Racut → Racoroi]
 carpathia_florescu 285 (64)
 carpathia_florescu_rematch 286 (68)
@@ -1756,7 +1759,9 @@ carpathia_glodeanu_rematch 286 (68)
 carpathia_hiker_dorin 267 (17) [Caprita → Capraneagra, Babut → Babelossus]
 carpathia_hiker_gelu 272 (30) [Speleurs → Pesterurs, Ghetel → Stalaghet]
 carpathia_hiker_mihai 269 (20) [Babut → Babelossus, Cremenel → Cremenor]
+carpathia_hiker_petru 267 (15) [Cartitel → Cartiton, Sarel → Salinax]
 carpathia_hiker_toma 271 (26) [Caprita → Capraneagra, Speleurs → Pesterurs]
+carpathia_hiker_vlad 267 (17) [Sarel → Salinax, Dunel → Dunaroi]
 carpathia_lemnaru_b0 267 (15) [Ghindel → Stejaron, Dulgherel → Poartaur]
 carpathia_lemnaru_b1 269 (22) [Hribling → Hribarde, Stejarel → Stejaron, Dulgherel → Poartaur]
 carpathia_lemnaru_b2 272 (29) [Arichip → Aricorn, Stejarel → Stejaron, Capriorel → Caprioara, Dulgherel → Poartaur]
@@ -1773,7 +1778,9 @@ carpathia_picnicker_viorica 265 (11) [Iepurel → Iepuroi]
 carpathia_psychic_ana 267 (17) [Covoras → Covoron, Filuta → Carturel]
 carpathia_ranger_dan 269 (22) [Acvilet → Acviltor]
 carpathia_ranger_ioan 271 (27) [Liliacel → Liliacon]
+carpathia_ranger_silvia 268 (18) [Namolel → Namolcan, Dunel → Dunaroi, Viperin → Cornviper]
 carpathia_ranger_sorina 270 (24) [Lupling → Lupodac, Panusel → Panusa]
+carpathia_ranger_victor 267 (17) [Viperin → Cornviper, Mistretel → Mistretor]
 carpathia_rival_1a 263 (5) [Salamint → Fierander]
 carpathia_rival_1b 263 (5) [Pelicub → Buciumbill]
 carpathia_rival_1c 263 (5) [Lynkit → Codrulynx]
