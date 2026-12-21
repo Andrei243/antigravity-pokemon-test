@@ -146,6 +146,10 @@
     { "name": "the beeches on the hills north of Route 13, west", "polygon": [[440, 590], [800, 590], [800, 604], [440, 604]], "spacing": 7, "fill": 0.5, "pines": 0.15, "seed": 2431 },
     { "name": "the beeches on the hills north of Route 13, east", "polygon": [[840, 590], [1180, 590], [1180, 604], [840, 604]], "spacing": 7, "fill": 0.5, "pines": 0.25, "seed": 2433 },
     { "name": "the beeches on the hills south of Route 13", "polygon": [[440, 686], [1180, 686], [1180, 700], [440, 700]], "spacing": 7, "fill": 0.5, "pines": 0.2, "seed": 2435 },
+    // Along the walls' tops over the crags (carve/plain.json), so the long slopes end in woods and not in a bare line
+    { "name": "the woods over Route 13's north wall, west", "polygon": [[572, 574], [806, 574], [806, 590], [572, 590]], "spacing": 8, "fill": 0.5, "pines": 0.4, "seed": 2461 },
+    { "name": "the woods over Route 13's north wall, east", "polygon": [[840, 574], [1180, 574], [1180, 590], [840, 590]], "spacing": 8, "fill": 0.45, "pines": 0.5, "seed": 2463 },
+    { "name": "the woods over Route 13's south wall", "polygon": [[446, 700], [1180, 700], [1180, 716], [446, 716]], "spacing": 8, "fill": 0.45, "pines": 0.4, "seed": 2465 },
     { "name": "the pines in the pass", "polygon": [[1176, 610], [1236, 610], [1236, 620], [1176, 620]], "spacing": 6, "fill": 0.6, "pines": 0.8, "seed": 2437 },
     { "name": "the pines south of the pass", "polygon": [[1176, 660], [1236, 660], [1236, 670], [1176, 670]], "spacing": 6, "fill": 0.6, "pines": 0.8, "seed": 2439 }
   ]

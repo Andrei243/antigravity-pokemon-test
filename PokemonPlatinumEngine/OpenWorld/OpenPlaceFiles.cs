@@ -51,10 +51,25 @@ public sealed class OpenPlaceFile
     public List<OpenMonumentFile> Monuments { get; set; } = new();
 
     /// <summary>
+    /// Spots with an air of their own (plan 46 · CP24, the looks' sitting; style guide, "Open world", "A place's own air"): a
+    /// mud volcano's steam, vultures round a cliff, the morning sun on a carved face. Drawn only.
+    /// </summary>
+    public List<OpenAirFile> Air { get; set; } = new();
+
+    /// <summary>
     /// The places some Pokémon evolve at in this area (plan 33 · GL2: <c>Stone Arch</c>, the Runerigus line's), as a
     /// grid overlay's <c>evolutionSites</c>: a level-up anywhere in the area counts as at them.
     /// </summary>
     public List<string> EvolutionSites { get; set; } = new();
+}
+
+/// <summary>A spot with an air of its own: its name, its kind, where it is ([x, y, z] metres) and its size as a share of the kind's own.</summary>
+public sealed class OpenAirFile
+{
+    [DataRequired] public string Name { get; set; } = "";
+    [DataRequired] public OpenAirKind Kind { get; set; }
+    [DataRequired] public double[] At { get; set; } = Array.Empty<double>();
+    public double Size { get; set; } = 1;
 }
 
 /// <summary>A tree: its foot ([x, z] on the highest ground there, or [x, y, z] on the ground nearest y), its kind and its size.</summary>
@@ -354,7 +369,8 @@ public static class OpenPlaceFiles
         foreach (var t in place.Trees) map.Add(TreeOf(t));
         foreach (var g in place.Groves) map.Add(GroveOf(g));
         foreach (var m in place.Monuments)
-            map.Add(new OpenMonument(m.Name, m.Kind, OpenBox.Metres(m.Name, m.Min[0], m.Min[1], m.Min[2], m.Max[0], m.Max[1], m.Max[2]), m.Faces) { HiddenBy = m.HiddenBy, ShownBy = m.ShownBy });
+            map.Add(new OpenMonument(m.Name, m.Kind, OpenBox.Metres(m.Name, m.Min[0], m.Min[1], m.Min[2], m.Max[0], m.Max[1], m.Max[2]), m.Faces) { HiddenBy = m.HiddenBy, ShownBy = m.ShownBy, Place = key });
+        foreach (var a in place.Air) map.Add(new OpenAirSpot(a.Name, a.Kind, OpenPos.FromMetres(a.At[0], a.At[1], a.At[2]), (float)a.Size));
         if (place.EvolutionSites.Count > 0) map.AddSites(key, place.EvolutionSites);
     }
 
@@ -533,6 +549,13 @@ public static class OpenPlaceFiles
             if (m.Min.Zip(m.Max).Any(p => p.Second <= p.First)) Fail(file, $"$.monuments[{i}]", "max is more than min on every axis");
             if (!Enum.IsDefined(m.Kind)) Fail(file, $"$.monuments[{i}].kind", "is a kind of monument");
         }
+        for (int i = 0; i < place.Air.Count; i++)
+        {
+            var a = place.Air[i];
+            Point(a.At, 3, file, $"$.air[{i}].at");
+            if (!Enum.IsDefined(a.Kind)) Fail(file, $"$.air[{i}].kind", "is a kind of air");
+            if (!(a.Size > 0) || a.Size > MostAir) Fail(file, $"$.air[{i}].size", $"is more than nought and {MostAir} at most");
+        }
         for (int i = 0; i < place.Groves.Count; i++)
         {
             var g = place.Groves[i];
@@ -551,6 +574,9 @@ public static class OpenPlaceFiles
 
     /// <summary>How near and how far apart a grove's trees may stand, in metres.</summary>
     public const double LeastSpacing = 1.5, MostSpacing = 50;
+
+    /// <summary>The largest a spot of air may be, as a share of its kind's own.</summary>
+    public const int MostAir = 4;
 
     static void Validate(List<OpenPersonFile> people, string file)
     {

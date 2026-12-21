@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using PokemonPlatinumEngine.Graphics.OpenWorld;
+using PokemonPlatinumEngine.OpenWorld;
 using PokemonPlatinumEngine.Overworld;
 using Raylib_cs;
 using Xunit;
@@ -275,6 +276,60 @@ public class OpenLifeTests
         var under = new List<WeatherPiece>();
         OpenLife.Pieces(At(12f, cave: 1f, eye: eye), Level, Dry, new List<WeatherPiece>(), under, new List<WeatherPiece>(), many);
         Assert.Empty(under);
+    }
+
+    // ------------------------------------------------------------------ a place's own air
+
+    private static (List<WeatherPiece> Lit, List<WeatherPiece> Dots, List<WeatherPiece> Glow) SpotOnly(OpenAirKind kind, OpenAir air, float size = 1f)
+    {
+        var lit = new List<WeatherPiece>();
+        var dots = new List<WeatherPiece>();
+        var glow = new List<WeatherPiece>();
+        // Without flowers there are birds and fireflies alone beside it, told apart by their colours
+        OpenLife.Pieces(air, Level, Dry, lit, dots, glow, null, (_, _) => false, new[] { new OpenAirSpot("a spot", kind, OpenPos.FromMetres(520, GroundHeight, 500), size) });
+        return (lit, dots, glow);
+    }
+
+    [Fact]
+    public void AVentSteamsAtEveryHourAndInEveryWeatherAndNoneUnderRock()
+    {
+        foreach (float hour in new[] { 0f, 8f, 12f, 21f })
+            foreach (var weather in new[] { FieldWeather.Clear, FieldWeather.Rain })
+            {
+                var (_, dots, _) = SpotOnly(OpenAirKind.Steam, At(hour, weather: weather, flowers: false));
+                Assert.Contains(dots, p => p.Colour.R == OpenLife.Steam.R);
+                // Never under the vent, never more than its puffs, its bubbles and their drops, and gone within a few metres of it
+                Assert.InRange(dots.Count, 5, OpenLife.SteamPuffs + 4 * OpenLife.Bubbles);
+                Assert.All(dots, p => Assert.InRange(((p.Head + p.Tail) / 2).Y, GroundHeight - 0.6f, GroundHeight + 8f));
+            }
+        Assert.Empty(SpotOnly(OpenAirKind.Steam, At(12f, cave: 1f, flowers: false)).Dots);
+        // The same clock gives the same vent, and mud swells in it somewhere in every round
+        Assert.Equal(SpotOnly(OpenAirKind.Steam, At(12f, 33.3, flowers: false)).Dots, SpotOnly(OpenAirKind.Steam, At(12f, 33.3, flowers: false)).Dots);
+        for (double t = 0; t < 12; t += 0.25)
+            Assert.Contains(SpotOnly(OpenAirKind.Steam, At(12f, t, flowers: false)).Dots, p => p.Colour.R == OpenLife.MudBubble.R);
+    }
+
+    [Fact]
+    public void VulturesCircleByDayInDryWeatherAlone()
+    {
+        static List<WeatherPiece> Theirs(List<WeatherPiece> lit) => lit.Where(p => p.Colour.R == OpenLife.Vulture.R && p.Colour.G == OpenLife.Vulture.G).ToList();
+        // A body and two wings of two pieces each
+        var noon = Theirs(SpotOnly(OpenAirKind.Vultures, At(12f, flowers: false)).Lit);
+        Assert.Equal(5 * OpenLife.Vultures, noon.Count);
+        Assert.All(noon, p => Assert.InRange(Vector2.Distance(new Vector2(p.Head.X, p.Head.Z), new Vector2(520f, 500f)), 3f, OpenLife.VultureRadius + 3f));
+        Assert.Empty(Theirs(SpotOnly(OpenAirKind.Vultures, At(0f, flowers: false)).Lit));
+        Assert.Empty(Theirs(SpotOnly(OpenAirKind.Vultures, At(12f, weather: FieldWeather.Rain, flowers: false)).Lit));
+        Assert.NotEqual(noon, Theirs(SpotOnly(OpenAirKind.Vultures, At(12f, 101, flowers: false)).Lit));
+    }
+
+    [Fact]
+    public void TheMorningsLightIsTheFirstHoursAndAClearSkysAlone()
+    {
+        Assert.Equal((0f, 0f, 1f, 1f, 0f, 0f), (OpenLife.MorningShare(5f), OpenLife.MorningShare(6f), OpenLife.MorningShare(7f), OpenLife.MorningShare(9f), OpenLife.MorningShare(10.5f), OpenLife.MorningShare(18f)));
+        Assert.NotEmpty(SpotOnly(OpenAirKind.MorningLight, At(8f, flowers: false)).Glow);
+        Assert.InRange(SpotOnly(OpenAirKind.MorningLight, At(8f, flowers: false)).Glow.Count, 3, 3 + OpenLife.MorningMotes);
+        Assert.Empty(SpotOnly(OpenAirKind.MorningLight, At(12f, flowers: false)).Glow);
+        Assert.Empty(SpotOnly(OpenAirKind.MorningLight, At(8f, weather: FieldWeather.Rain, flowers: false)).Glow);
     }
 
     [Fact]

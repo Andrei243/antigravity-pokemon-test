@@ -702,7 +702,7 @@ internal sealed class OpenRenderer
             OpenSeasonLook.For(scene.Season).Flowers, scene.Season == Core.Season.Winter,
             look.LengthSquared() > 1e-6f ? Vector3.Normalize(look) : default);
         OpenLife.Pieces(air, (x, z) => ShelterAt(scene.Map, x, z), (x, z) => WaterOver(scene.Map, x, z), lifeLit, lifeDots, lifeGlow, buildings.Chimneys,
-            (x, z) => GrassAt(scene.Map, x, z));
+            (x, z) => GrassAt(scene.Map, x, z), scene.Map.AirSpots);
         LifePieces = lifeLit.Count + lifeDots.Count + lifeGlow.Count;
         if (LifePieces == 0) return;
         var lightLevel = rig.Light.SkyAmbient * 0.8f + rig.Light.SunColor * MathF.Max(0f, rig.Light.SunDirection.Y) * 0.9f;

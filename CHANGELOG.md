@@ -4,6 +4,8 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- The carved king at Porțile de Aramă has a real face now, with a brow over deep eyes, a moustache, a mouth and a beard in locks. Vultures circle him by day, the early sun lights him gold, and the old stonecarver turns your eyes up to him. The gorge's cliffs are broken and wooded, and so are the hills either side of Route 13
+- Fierbătoarea's mud volcanoes steam and bubble, and the paint of Zugrava's old forest sparkles as it settles back on the wall
 - West of Carpathia's home village, Route 15 follows the great river's bank past reeds, willows and a fisherwoman's boat to an old stone bridge, and over it into Porțile de Aramă, a gorge between sheer cliffs where a bearded king's face is carved in the rock above the water. A terrace and a bench face it across the river, an old stonecarver keeps it, and the cliffs are home to vultures and bats. The way west opens once the professors send you on your journey.
 - The Pokédex's AREA page shows Carpathia: every species of its wild meadows, forests, caves and shores lights its places on Carpathia's own map, by the hours it is met at, and the legendaries met in a scene of their own say where. Paldea's Pokémon show on its map the same way.
 - In Romanian, everyone who stands about Carpathia's open country now speaks Romanian: names, lines and the trainers' words before and after their battles, in every village and on every route.

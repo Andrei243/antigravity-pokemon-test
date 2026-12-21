@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using Raylib_cs;
 using PokemonPlatinumEngine.Core;
+using PokemonPlatinumEngine.OpenWorld;
 using PokemonPlatinumEngine.Overworld;
 
 namespace PokemonPlatinumEngine.Graphics.OpenWorld;
@@ -84,7 +85,7 @@ internal static class OpenLife
     /// </summary>
     public static void Pieces(in OpenAir air, Func<float, float, float> ground, Func<float, float, float?> water,
         List<WeatherPiece> lit, List<WeatherPiece> dots, List<WeatherPiece> glow, IReadOnlyList<Vector3>? chimneys = null,
-        Func<float, float, bool>? grassy = null)
+        Func<float, float, bool>? grassy = null, IReadOnlyList<OpenAirSpot>? spots = null)
     {
         lit.Clear();
         dots.Clear();
@@ -93,6 +94,8 @@ internal static class OpenLife
         if (open <= 0.01f) return;
         // A fire is lit whatever falls: the chimneys smoke at every hour and in every weather
         if (chimneys != null) ChimneySmoke(air, open, chimneys, dots);
+        // ...and so do a mud field's vents steam
+        if (spots is { Count: > 0 }) SpotsOfTheirOwn(air, open, spots, lit, dots, glow);
         // Nothing else lives in falling weather
         if (OpenWeatherFx.CountOf(air.Weather) > 0) return;
         float day = ByDay(air.Hour) * open, night = ByNight(air.Hour) * open;
@@ -314,6 +317,147 @@ internal static class OpenLife
             }
         }
     }
+
+    // ------------------------------------------------------------------ a place's own air
+
+    /// <summary>A vent's steam: how far off it is seen, its puffs, their seconds, and its colours; and the bubbles in its mud, each round of so many seconds.</summary>
+    public const float SteamReach = 220f, SteamLife = 5.6f, BubbleRound = 2.8f;
+    public const int SteamPuffs = 9, Bubbles = 3;
+    public static readonly Color Steam = new(222, 222, 220, 210), MudBubble = new(138, 134, 126, 255);
+
+    /// <summary>The vultures round a spot: how many, how far off they are seen, how wide they circle, how fast they glide and their colour.</summary>
+    public const int Vultures = 5;
+    public const float VultureReach = 460f, VultureRadius = 13f, VultureSpeed = 7f;
+    public static readonly Color Vulture = new(58, 44, 36, 255);
+
+    /// <summary>The morning's light on a spot: how far off it is seen, its colour, and the motes that drift in it.</summary>
+    public const float MorningReach = 320f;
+    public const int MorningMotes = 14;
+    public static readonly Color MorningGold = new(255, 196, 104, 255);
+
+    /// <summary>How much of the morning's light lies on a spot at an hour: nought until 06:00, whole from 07:00 to 09:00, nought again from 10:30.</summary>
+    public static float MorningShare(float hour)
+    {
+        hour = ((hour % 24f) + 24f) % 24f;
+        return Smooth(hour - 6f) * (1f - Smooth((hour - 9f) / 1.5f));
+    }
+
+    private static void SpotsOfTheirOwn(in OpenAir air, float open, IReadOnlyList<OpenAirSpot> spots, List<WeatherPiece> lit, List<WeatherPiece> dots, List<WeatherPiece> glow)
+    {
+        bool dry = OpenWeatherFx.CountOf(air.Weather) == 0;
+        float day = dry ? ByDay(air.Hour) * open : 0f;
+        // The morning's light is the sun's own: none under a grey sky either
+        float morning = air.Weather == FieldWeather.Clear ? MorningShare(air.Hour) * open : 0f;
+        for (int i = 0; i < spots.Count; i++)
+        {
+            var spot = spots[i];
+            var at = new Vector3((float)spot.At.MetresX, (float)spot.At.MetresY, (float)spot.At.MetresZ);
+            float away = Vector3.Distance(at, air.Eye);
+            // Its number is its place's, so it is the same air in every game and no two spots keep step
+            uint h = SplitMix.Mix(0x3C6EF372u, (uint)spot.At.X, (uint)spot.At.Z);
+            switch (spot.Kind)
+            {
+                case OpenAirKind.Steam when away < SteamReach && Faces(air, at.X, at.Z):
+                    Vent(air, at, spot.Size, h, Shown(away, SteamReach, 40f) * open, dots);
+                    break;
+                case OpenAirKind.Vultures when day > 0.01f && away < VultureReach && Faces(air, at.X, at.Z, FlockKeptNear):
+                    VulturesRound(air, at, spot.Size, h, Shown(away, VultureReach, 80f) * day, lit);
+                    break;
+                case OpenAirKind.MorningLight when morning > 0.01f && away < MorningReach && Faces(air, at.X, at.Z):
+                    MorningOn(air, at, spot.Size, h, Shown(away, MorningReach, 60f) * morning, glow);
+                    break;
+            }
+        }
+    }
+
+    /// <summary>A vent: bubbles of mud swelling on it and bursting into a few drops, and the steam going up off it in soft puffs, leaning east with the wind.</summary>
+    private static void Vent(in OpenAir air, Vector3 at, float size, uint h, float shown, List<WeatherPiece> into)
+    {
+        for (int b = 0; b < Bubbles; b++)
+        {
+            double t = air.Time + (b + Unit(h, 4 * b)) * (BubbleRound / Bubbles);
+            float age = (float)(t % BubbleRound);
+            // Each round's bubble comes up somewhere else in the crater
+            uint g = SplitMix.Mix(h, (uint)b, (uint)(long)(t / BubbleRound));
+            float turn = Unit(g, 0) * MathF.Tau, off = 0.9f * size * Unit(g, 8);
+            var foot = at + new Vector3(MathF.Cos(turn) * off, 0f, MathF.Sin(turn) * off);
+            const float swell = 1.5f, burst = 0.6f;
+            if (age < swell)
+            {
+                float across = (0.25f + 0.95f * Smooth(age / swell)) * size;
+                into.Add(Dot(foot + Vector3.UnitY * across * 0.2f, across, Faded(MudBubble, shown)));
+            }
+            else if (age < swell + burst)
+            {
+                float fly = age - swell;
+                for (int d = 0; d < 4; d++)
+                {
+                    float way = turn + d * MathF.Tau / 4f;
+                    var drop = foot + new Vector3(MathF.Cos(way) * 1.1f * fly * size, (0.25f + 2.4f * fly - 4.6f * fly * fly) * size, MathF.Sin(way) * 1.1f * fly * size);
+                    into.Add(Dot(drop, 0.22f * size, Faded(MudBubble, shown * (1f - fly / burst))));
+                }
+            }
+        }
+        for (int p = 0; p < SteamPuffs; p++)
+        {
+            float age = (float)((air.Time + Unit(h, 12) * SteamLife + p * (SteamLife / SteamPuffs)) % SteamLife);
+            float sway = 0.25f * MathF.Sin(age * 1.4f + p * 2.3f);
+            var puff = at + new Vector3(0.4f * age + sway, 0.3f + 1.15f * age, 0.12f * age + sway * 0.6f) * size;
+            float strength = Smooth(age / 0.9f) * (1f - age / SteamLife) * shown;
+            if (strength <= 0.01f) continue;
+            into.Add(Dot(puff, (1.1f + 2.4f * age / SteamLife) * size, Faded(Steam, strength)));
+        }
+    }
+
+    /// <summary>Vultures gliding round a spot, each its own circle at its own height, banked into the turn, with a slow beat now and then.</summary>
+    private static void VulturesRound(in OpenAir air, Vector3 at, float size, uint h, float shown, List<WeatherPiece> into)
+    {
+        var colour = Faded(Vulture, shown);
+        float way = (h & 1u) != 0 ? 1f : -1f;
+        for (int k = 0; k < Vultures; k++)
+        {
+            uint g = SplitMix.Mix(h, (uint)k, 0x9Eu);
+            float radius = VultureRadius * size * (0.55f + 0.45f * Unit(g, 0));
+            float turn = Turned(air.Time, VultureSpeed / radius * way, k * MathF.Tau / Vultures + Unit(g, 8));
+            float up = (k - (Vultures - 1) / 2f) * 2.6f + 0.8f * MathF.Sin(Turned(air.Time, 0.35, k * 1.9f));
+            var body = at + new Vector3(MathF.Cos(turn) * radius, up, MathF.Sin(turn) * radius);
+            var heading = new Vector3(-MathF.Sin(turn), 0f, MathF.Cos(turn)) * way;
+            var outward = new Vector3(MathF.Cos(turn), 0f, MathF.Sin(turn));
+            // Three beats in every eleven seconds, and the wings held a little up for the rest
+            double cycle = (air.Time + Unit(g, 16) * 11.0) % 11.0;
+            float beat = (cycle < 2.4 ? 26f * MathF.Sin((float)(cycle / 0.8 * Math.PI * 2)) : 9f) * MathF.PI / 180f;
+            const float bank = 0.32f;
+            into.Add(new WeatherPiece(body + heading * 0.6f, body - heading * 0.75f, 0.3f, colour, 0.22f));
+            foreach (float side in new[] { 1f, -1f })
+            {
+                // The wing on the outside of the turn rides higher
+                var along = Vector3.Normalize(outward * side + Vector3.UnitY * (MathF.Sin(beat) + bank * side));
+                var wrist = body + along * 0.95f + heading * 0.12f;
+                into.Add(new WeatherPiece(body - along * 0.1f + heading * 0.1f, wrist, 0.62f, colour, 0.6f));
+                into.Add(new WeatherPiece(wrist - along * 0.12f, wrist + along * 0.85f - heading * 0.22f, 0.6f, colour, 0.2f));
+            }
+        }
+    }
+
+    /// <summary>The early sun on a spot: wide soft lights over one another, and motes of gold drifting up through them.</summary>
+    private static void MorningOn(in OpenAir air, Vector3 at, float size, uint h, float shown, List<WeatherPiece> into)
+    {
+        // A slow breath, as light through river mist has
+        float breath = 0.92f + 0.08f * MathF.Sin(Turned(air.Time, 0.5, Unit(h, 0) * MathF.Tau));
+        foreach (var (up, across, strength) in new[] { (0.22f, 26f, 0.26f), (-0.08f, 22f, 0.20f), (-0.38f, 18f, 0.14f) })
+            into.Add(Dot(at + Vector3.UnitY * up * 24f * size, across * size, Faded(MorningGold, strength * breath * shown)));
+        for (int m = 0; m < MorningMotes; m++)
+        {
+            uint g = SplitMix.Mix(h, (uint)m, 0x4Du);
+            const float life = 7f;
+            float age = (float)((air.Time + Unit(g, 0) * life + m * (life / MorningMotes)) % life);
+            var mote = at + new Vector3((Unit(g, 8) - 0.5f) * 20f + 0.6f * MathF.Sin(age + m), (Unit(g, 16) - 0.5f) * 22f + 0.5f * age, 1f + 3f * Unit(g, 24)) * size;
+            into.Add(Dot(mote, 0.4f * size, Faded(MorningGold, 0.8f * Smooth(age) * Smooth(life - age) * shown)));
+        }
+    }
+
+    private static WeatherPiece Dot(Vector3 middle, float across, Color colour) =>
+        new(middle + Vector3.UnitY * across * 0.5f, middle - Vector3.UnitY * across * 0.5f, across, colour);
 
     // ------------------------------------------------------------------ fireflies
 

@@ -183,6 +183,9 @@ public sealed record OpenMonument(string Name, OpenMonumentKind Kind, OpenBox Bo
     public string? HiddenBy { get; init; }
     public string? ShownBy { get; init; }
 
+    /// <summary>The place whose file lays it (an area's key); null for one a tool laid by itself.</summary>
+    public string? Place { get; init; }
+
     /// <summary>Whether it changes with the story at all: one that doesn't is built with the rest and always drawn.</summary>
     public bool Flagged => HiddenBy != null || ShownBy != null;
 
@@ -195,6 +198,24 @@ public sealed record OpenMonument(string Name, OpenMonumentKind Kind, OpenBox Bo
         solid.Min.X >= Box.Min.X && solid.Min.Y >= Box.Min.Y && solid.Min.Z >= Box.Min.Z
         && solid.Max.X <= Box.Max.X && solid.Max.Y <= Box.Max.Y && solid.Max.Z <= Box.Max.Z;
 }
+
+/// <summary>What a place of an open map has in its air besides what lives in every meadow (style guide, "Open world", "A place's own air"): new ones at the end.</summary>
+public enum OpenAirKind
+{
+    /// <summary>A mud volcano's vent: steam off it and mud bubbling in it, at every hour and in every weather.</summary>
+    Steam,
+    /// <summary>Vultures circling a spot by day.</summary>
+    Vultures,
+    /// <summary>The early sun on a cliff: gold light on the spot in the first hours of the morning.</summary>
+    MorningLight
+}
+
+/// <summary>
+/// A spot of an open map with an air of its own (plan 46 · CP24, the looks' sitting: Fierbătoarea's vents, the vultures and
+/// the morning sun at Porțile de Aramă's carved face), drawn by <c>OpenLife</c>: its name, its kind, where it is and its
+/// size as a share of the kind's own. Drawing only: nothing of it is in the rules, the save or the hash. GPU-free.
+/// </summary>
+public sealed record OpenAirSpot(string Name, OpenAirKind Kind, OpenPos At, float Size);
 
 /// <summary>
 /// Solid trunks (plan 32, after OW10; style guide, "Open world", "Trees"): a tree whose place gives it a trunk is a
@@ -268,6 +289,13 @@ public sealed partial class OpenMap
     public IReadOnlyList<OpenMonument> Monuments => monuments;
 
     public void Add(OpenMonument monument) => monuments.Add(monument);
+
+    private readonly List<OpenAirSpot> airSpots = new();
+
+    /// <summary>The map's spots with an air of their own (plan 46 · CP24), in the order laid.</summary>
+    public IReadOnlyList<OpenAirSpot> AirSpots => airSpots;
+
+    public void Add(OpenAirSpot spot) => airSpots.Add(spot);
 
     private readonly HashSet<string> absentMonuments = new();
 

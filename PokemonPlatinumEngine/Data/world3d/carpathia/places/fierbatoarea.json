@@ -46,6 +46,14 @@
       "lines": ["The cones spit hot mud when they're cross, and so do I. This is no place for a stroll!", "Fine, stroll then. Just keep off the crust round the big one."]
     }
   ],
+  // The cones at work: steam off each crater and mud bubbling in it, at every hour (style guide, "A place's own air")
+  "air": [
+    { "name": "the great mud volcano's crater", "kind": "steam", "at": [770, 11.7, 384], "size": 1.7 },
+    { "name": "the west mud volcano's crater", "kind": "steam", "at": [728, 8.5, 404], "size": 1.0 },
+    { "name": "the north mud volcano's crater", "kind": "steam", "at": [798, 8.8, 356], "size": 1.1 },
+    { "name": "the east mud volcano's crater", "kind": "steam", "at": [822, 8.0, 412], "size": 0.9 },
+    { "name": "the small mud volcano's crater", "kind": "steam", "at": [694, 7.4, 372], "size": 0.7 }
+  ],
   "groves": [
     { "name": "the pines along the shelf's north edge", "polygon": [[640, 326], [860, 326], [860, 340], [640, 340]], "spacing": 7, "fill": 0.45, "pines": 0.8, "seed": 2441 },
     { "name": "the pines along the shelf's east edge", "polygon": [[852, 340], [866, 340], [866, 446], [852, 446]], "spacing": 7, "fill": 0.45, "pines": 0.8, "seed": 2443 }

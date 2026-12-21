@@ -19,6 +19,7 @@ namespace ContentCheck;
 /// of the navigation mesh inside it where the map's land is baked (plan 32 · OW7: its Pokémon come out only on the
 /// mesh); and <c>open-wild.json</c>'s temperaments read as the game reads them, each species it names one the data
 /// has;</item>
+/// <item>a monument (plan 46 · CP23) hidden or shown by a flag nothing sets;</item>
 /// <item>what <c>ScriptLibrary.OpenProblems</c> says of the scripts: a tile form in an open place, a marker its map
 /// hasn't, an open form in a grid place, a <c>warpto</c> to no open map's marker, a <c>warp</c> to an open map.</item>
 /// <item>someone (plan 32 · OW6) standing in rock, running a script that isn't there, battling as a trainer the data
@@ -147,6 +148,15 @@ public static class OpenWorlds
                 found.Add(new Finding(Kind.Person, file, p.Key, $"sees nothing: no ground within {sight.Length} mm of their cone can be seen from their eyes, so the player is never seen"));
             if (p.Moves == OpenPersonMoves.Wander && !OpenPolygons.Holds(p.Bounds, p.Home.X, p.Home.Z))
                 found.Add(new Finding(Kind.Person, file, p.Key, "wanders within bounds that don't hold where they stand"));
+        }
+
+        // The monuments that change with the story (plan 46 · CP23: Zugrava's painted wall): whatever puts one there or takes
+        // it away is a flag something sets, or it never changes
+        foreach (var m in map.Monuments.Where(m => m.Flagged))
+        {
+            string file = m.Place is { } key ? PlaceFile(region, key) : $"{region.Folder}/world.json";
+            flags?.Check(found, file, m.Name, m.HiddenBy, "is hidden by");
+            flags?.Check(found, file, m.Name, m.ShownBy, "is shown by");
         }
 
         foreach (var zone in map.Zones)

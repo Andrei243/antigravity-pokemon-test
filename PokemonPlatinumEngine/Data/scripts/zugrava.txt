@@ -4,7 +4,7 @@
 # the cabinet, but the second scene, half lifted, settles back on the wall: thin roots out of the wall's foot (the
 # chapters' Mumapadura, never named here) pull it back. The wall's scenes are monuments of zugrava.json shown by flag
 # (plan 46, "CP23 as built, second sitting"): FLAG_CARPATHIA_WALL_LIFTED while the forest's scene is peeled,
-# FLAG_CARPATHIA_WALL_ROOTS while the roots hold it; both are cleared before the scene ends. The sisters give a Fresco
+# FLAG_CARPATHIA_WALL_ROOTS while the roots hold it, with sparkles over the paint at forest_scene; both are cleared before the scene ends. The sisters give a Fresco
 # Flake for the kit. FLAG_CARPATHIA_TEODOR_BEATEN says it has been fought. The lines are our own.
 
 
@@ -34,8 +34,11 @@ label Lifting
   say "Scratched. My poor Valvoara. Very well, one scene will have to do for today."
   clearflag FLAG_CARPATHIA_WALL_LIFTED
   setflag FLAG_CARPATHIA_WALL_ROOTS
+  # The paint settles back: sparkles over the forest's scene while the roots hold it
+  effect sparkles at forest_scene hold
   text "Teodor shuts the cabinet on the first scene and turns back to the wall for the second. It is no longer lifting. The half-peeled paint has settled flat against the plaster again, as if something under the wall had pulled it back."
   say "That's... not how paint behaves. I'll make a note."
+  effect stop at forest_scene
   clearflag FLAG_CARPATHIA_WALL_ROOTS
   walkto teodor teodor_leaves fast
   hide teodor

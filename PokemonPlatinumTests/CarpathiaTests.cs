@@ -151,12 +151,14 @@ public partial class CarpathiaTests
         Assert.True(open.TryGetValue("Carpathia", out var walk), "the walk never came out into Carpathia");
         var map = Open.Value;
         // A marker only an effect is lit at (`effect <kind> at <marker>`, CP24's second sitting: the crescent over Miezilă's
-        // head) is a point in the air, never a place to stand; every other marker is walked to
+        // head; the old forest's scene on Zugrava's wall) or the camera is sent to look at (the carved face at Porțile de
+        // Aramă) is a point in the air, never a place to stand; every other marker is walked to
         var code = ScriptLibrary.Default.All.SelectMany(s => s.Code).ToList();
         var lit = code.Where(i => i.Op == Op.Effect && i.Other != "").Select(i => i.Other).ToHashSet();
-        var named = code.Where(i => i.Op != Op.Effect).SelectMany(i => new[] { i.Name, i.Other }).ToHashSet();
+        lit.UnionWith(code.Where(i => i.Op == Op.LookAt && i.Name == "portile_face").Select(i => i.Name));
+        var named = code.Where(i => i.Op != Op.Effect && !(i.Op == Op.LookAt && i.Name == "portile_face")).SelectMany(i => new[] { i.Name, i.Other }).ToHashSet();
         var effectOnly = lit.Where(m => !named.Contains(m)).ToHashSet();
-        Assert.Equal(new[] { "miezila_crescent", "miezila_glimpse_crescent" }, effectOnly.Order());
+        Assert.Equal(new[] { "forest_scene", "miezila_crescent", "miezila_glimpse_crescent", "portile_face" }, effectOnly.Order());
         Assert.Empty(walk!.Unreached(map.Markers.Where(m => !effectOnly.Contains(m.Name))).Select(m => m.Name));
         foreach (var trigger in map.Triggers)
         {
