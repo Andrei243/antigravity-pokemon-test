@@ -29,6 +29,10 @@ public sealed class OpenHabitatTests
     {
         var habitats = Habitats.For(region);
         Assert.NotNull(habitats);
+        // the path the area page takes: the region's folder
+        var of = RegionDatabase.All.Single(r => string.Equals(r.Folder, region, StringComparison.OrdinalIgnoreCase));
+        Assert.Same(habitats, Habitats.Of(of));
+        Assert.NotNull(RegionMap.Of(of.Folder));
         var map = RegionMap.Of(region)!;
         var places = PlacesOf(region, out var keys);
         int checkedSpecies = 0;
@@ -63,7 +67,7 @@ public sealed class OpenHabitatTests
     }
 
     [Fact]
-    public void AZonesRowsAreMetAtTheirHoursAndARustleAllDay()
+    public void AZonesRowMetAtOneHourIsMetThenAlone()
     {
         var habitats = Habitats.For("carpathia")!;
         var places = PlacesOf("carpathia", out var keys);
