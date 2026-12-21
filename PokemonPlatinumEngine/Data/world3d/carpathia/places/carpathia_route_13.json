@@ -10,7 +10,7 @@
     { "name": "route_13_turned_back", "at": [390, 4, 640], "yaw": 270 },
     { "name": "route_13_west", "at": [470, 4, 641], "yaw": 90 },
     { "name": "route_13_crossroads", "at": [548, 4, 642], "yaw": 90 },
-    { "name": "route_13_inn", "at": [562, 4, 632], "yaw": 0 },
+    { "name": "route_13_inn", "at": [562, 4, 632], "yaw": 180 },
     { "name": "route_13_toward_the_capital", "at": [700, 4, 647], "yaw": 270 },
     { "name": "route_13_ford", "at": [826, 2.5, 645], "yaw": 90 },
     { "name": "route_13_sunflowers", "at": [1090, 4, 641], "yaw": 0 },

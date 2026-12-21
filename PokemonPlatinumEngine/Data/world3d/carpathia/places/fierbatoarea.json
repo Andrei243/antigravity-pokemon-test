@@ -5,7 +5,7 @@
   // yet. Scripts: Data/scripts/fierbatoarea.txt; trainers are Data/world/carpathia/trainers.json's
   "markers": [
     { "name": "fierbatoarea_way_in", "at": [722, 6, 438], "yaw": 45 },
-    { "name": "fierbatoarea_great_cone", "at": [760, 6, 418], "yaw": 0 },
+    { "name": "fierbatoarea_great_cone", "at": [766, 6, 408], "yaw": 175 },
     { "name": "fierbatoarea_east", "at": [836, 6, 436], "yaw": 315 }
   ],
   "zones": [
