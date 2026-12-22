@@ -198,7 +198,8 @@ public partial class GameEngine
             foreach (string flag in region.ArrivalFlags(area.Key)) flow.Story.Set(flag);
         if (area.Music is { Length: > 0 } song && MusicLibrary.Exists(song))
         {
-            AudioManager.Region = Here.Id;
+            // (the open map's own region, whichever grid map the player was on last: a battle's song is its region's, plan 46 · CP26)
+            AudioManager.Region = RegionDatabase.RegionOfMap(field.Map.Name)?.Id ?? Here.Id;
             AudioManager.PlayMusic(song);
         }
     }

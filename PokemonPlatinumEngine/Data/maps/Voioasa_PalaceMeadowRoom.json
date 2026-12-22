@@ -1,68 +1,128 @@
 {
   "name": "Voioasa_PalaceMeadowRoom",
   "displayName": "Pokémon League",
-  "bgmTrack": "common/gym",
+  "bgmTrack": "carpathia/palat",
   "interior": "Gym",
   "trees": "Round",
   "battleArena": "League",
   "arenaType": "Fairy",
+  "hall": "PalaceMeadow",
   "width": 13,
   "height": 12,
   "ground": [
     "#############",
     "#############",
     "#############",
-    "######_######",
-    "#___________#",
-    "#___________#",
-    "#___________#",
-    "#___________#",
-    "#___________#",
-    "#___________#",
-    "#___________#",
-    "######D######"
+    "#*...._....*#",
+    "#....._...*.#",
+    "#.*..._.....#",
+    "#.........*.#",
+    "#*..........#",
+    "#.*.......*.#",
+    "#....._....*#",
+    "#..*.._..*..#",
+    "#############"
   ],
   "solid": [
     "#############",
     "#############",
-    "#############",
     "######.######",
+    "#..........##",
     "#...........#",
-    "#.#.......#.#",
+    "##..........#",
+    "#..........##",
     "#...........#",
-    "#...........#",
-    "#...........#",
-    "#...........#",
+    "##..........#",
+    "#..........##",
     "#...........#",
     "#############"
   ],
   "props": [
     {
-      "type": "Statue",
+      "type": "PalaceHanging",
+      "x": 1,
+      "y": 2,
+      "width": 1,
+      "depth": 1,
+      "model": "wreath"
+    },
+    {
+      "type": "PalaceHanging",
       "x": 2,
-      "y": 5,
-      "width": 1,
-      "depth": 1
+      "y": 2,
+      "width": 3,
+      "depth": 1,
+      "model": "tapestry.fairies"
     },
     {
-      "type": "Statue",
+      "type": "PalaceHanging",
+      "x": 8,
+      "y": 2,
+      "width": 1,
+      "depth": 1,
+      "model": "window.dawn"
+    },
+    {
+      "type": "PalaceHanging",
+      "x": 9,
+      "y": 2,
+      "width": 1,
+      "depth": 1,
+      "model": "wreath"
+    },
+    {
+      "type": "PalaceHanging",
       "x": 10,
-      "y": 5,
+      "y": 2,
       "width": 1,
-      "depth": 1
+      "depth": 1,
+      "model": "window.dawn"
     },
     {
-      "type": "Rug",
-      "x": 6,
-      "y": 7,
+      "type": "PalacePiece",
+      "x": 11,
+      "y": 3,
       "width": 1,
-      "depth": 1
+      "depth": 1,
+      "model": "birch"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 1,
+      "y": 5,
+      "width": 1,
+      "depth": 1,
+      "model": "birch"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 11,
+      "y": 6,
+      "width": 1,
+      "depth": 1,
+      "model": "hay"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 1,
+      "y": 8,
+      "width": 1,
+      "depth": 1,
+      "model": "hay"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 11,
+      "y": 9,
+      "width": 1,
+      "depth": 1,
+      "model": "birch"
     }
   ],
   "warps": [
     {
       "sourceX": 6,
-      "sourceY": 3,
+      "sourceY": 2,
       "targetMap": "Voioasa_PalaceMudRoom",
       "targetX": 6,
       "targetY": 10,

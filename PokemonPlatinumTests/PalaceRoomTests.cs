@@ -1,0 +1,170 @@
+using PokemonPlatinumEngine.Audio;
+using PokemonPlatinumEngine.Core;
+using PokemonPlatinumEngine.Data;
+using PokemonPlatinumEngine.Graphics;
+using PokemonPlatinumEngine.Models;
+using PokemonPlatinumEngine.Overworld;
+using Raylib_cs;
+
+namespace PokemonPlatinumTests;
+
+/// <summary>
+/// The League's rooms in Voioasa's palace (plan 46 · CP26; style guide, "The palace's rooms"): each room's own floor,
+/// walls and door, every piece and hanging on tiles of its own, and the League's songs where the game asks for them.
+/// </summary>
+[Collection("Shared clocks and dice")]
+public class PalaceRoomTests
+{
+    private static readonly (string Room, HallStyle Hall)[] Rooms =
+    {
+        ("Voioasa_PalaceHall", HallStyle.PalaceHall), ("Voioasa_PalaceNightRoom", HallStyle.PalaceNight), ("Voioasa_PalaceCalusRoom", HallStyle.PalaceDance),
+        ("Voioasa_PalaceMeadowRoom", HallStyle.PalaceMeadow), ("Voioasa_PalaceMudRoom", HallStyle.PalaceMud),
+        ("Voioasa_PalaceThroneRoom", HallStyle.PalaceThrone), ("Voioasa_PalaceHallOfFame", HallStyle.PalaceFame)
+    };
+
+    private static Map Room(string name) => GameDataFiles.Load<MapFile>(Path.Combine(MapDatabase.Folder, name + ".json")).ToMap();
+
+    private static string Picture(PixelCanvas c) =>
+        string.Join(",", Enumerable.Range(0, c.Height).SelectMany(y => Enumerable.Range(0, c.Width).Select(x => c.Get(x, y))).Select(p => $"{p.R}.{p.G}.{p.B}.{p.A}"));
+
+    [Fact]
+    public void EachRoomHasAFloorWallsAndADoorOfItsOwn()
+    {
+        var walls = new List<string>();
+        var floors = new List<string>();
+        foreach (var (name, hall) in Rooms)
+        {
+            var map = Room(name);
+            Assert.Equal((hall, InteriorStyle.Gym, "carpathia/palat"), (map.Hall!.Value, map.Interior, map.BgmTrack));
+            var wall = new PixelCanvas(64, PropModels.WallHeight);
+            GroundBaker.PaintWall(wall, InteriorStyle.Gym, 0, map.ArenaType, hall);
+            // The same strip every sixteen texels, so walls of any length line up
+            for (int y = 0; y < wall.Height; y++)
+                for (int x = 0; x < 16; x++) Assert.Equal(wall.Get(16 + x, y), wall.Get(32 + x, y));
+            walls.Add(Picture(wall));
+            var floor = new PixelCanvas(64, 64);
+            for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++) floor.SetRaw(x, y, PalaceArt.FloorTexel(hall, x, y));
+            // Nothing near white, or the daylight blooms it blank
+            for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++) Assert.True(floor.Get(x, y).G <= 232, $"{hall}'s floor");
+            floors.Add(Picture(floor));
+
+            var shut = new PixelCanvas(PalaceArt.DoorWidth, PalaceArt.DoorHeight);
+            var open = new PixelCanvas(PalaceArt.DoorWidth, PalaceArt.DoorHeight);
+            PalaceArt.PaintDoor(shut, hall, 0);
+            PalaceArt.PaintDoor(open, hall, 1);
+            // Only what is in the opening changes: a held face's rim must stay as it is
+            for (int x = 0; x < shut.Width; x++) { Assert.Equal(shut.Get(x, 0), open.Get(x, 0)); Assert.Equal(shut.IsOpaque(x, 40), open.IsOpaque(x, 40)); }
+            for (int y = 0; y < shut.Height; y++) Assert.Equal(shut.Get(2, y), open.Get(2, y));
+            Assert.NotEqual(shut.Get(PalaceArt.DoorWidth / 2 + 4, 40), open.Get(PalaceArt.DoorWidth / 2 + 4, 40));
+        }
+        Assert.Equal(Rooms.Length, walls.Distinct().Count());
+        // (the three of octagons differ in their stones)
+        Assert.Equal(Rooms.Length, floors.Distinct().Count());
+    }
+
+    [Fact]
+    public void EveryPieceStandsOnBlockedTilesAndEveryHangingOnTheWallsRow()
+    {
+        var pieces = PalaceArt.Pieces.ToDictionary(p => p.Name);
+        var hangings = PalaceArt.Hangings.ToDictionary(p => p.Name);
+        var used = new HashSet<string>();
+        foreach (var (name, _) in Rooms)
+        {
+            var map = Room(name);
+            int back = map.RoomCorner().Back;
+            var props = map.Props.Where(PalaceArt.Builds).ToList();
+            Assert.True(props.Count >= 10, $"{name} is bare");
+            foreach (var p in props)
+            {
+                used.Add(p.Model);
+                var kit = new KitBuilder(new ArtSheet(), 1.624f);
+                PropModels.Build(kit, p, map);
+                Assert.True(kit.Solid.VertexCount > 0, $"{name}: {p.Model} builds nothing");
+                if (p.Type == PropType.PalaceHanging)
+                {
+                    Assert.True(p.Y == back - 1, $"{name}: {p.Model} hangs off the wall");
+                    // (as wide as its art or wider: the arms hang in the middle of three tiles in the last room)
+                    Assert.True(p.Width >= hangings[p.Model].Width, $"{name}: {p.Model}");
+                    Assert.DoesNotContain(map.Warps, w => w.SourceY == back - 1 && w.SourceX >= p.X && w.SourceX < p.X + p.Width && p.Model != "vault");
+                    continue;
+                }
+                Assert.Equal((pieces[p.Model].Width, pieces[p.Model].Depth), (p.Width, p.Depth));
+                for (int y = p.Y; y < p.Y + p.Depth; y++) for (int x = p.X; x < p.X + p.Width; x++) Assert.True(map.IsSolid(x, y), $"{name}: {p.Model} at {x},{y} stands on open floor");
+            }
+        }
+        // Nothing is drawn for nobody
+        Assert.Equal(pieces.Keys.Concat(hangings.Keys).Order(), used.Order());
+    }
+
+    [Fact]
+    public void ARoomsWayOnIsWalkedToAndShutUntilItsMasterIsBeaten()
+    {
+        foreach (var (name, _) in Rooms.Skip(1).Take(5))
+        {
+            var map = Room(name);
+            var way = map.Warps.Single();
+            Assert.Equal(map.RoomCorner().Back - 1, way.SourceY);
+            map.ApplyDoors(_ => false);
+            Assert.True(way.Shut && map.IsSolid(way.SourceX, way.SourceY));
+            map.ApplyDoors(f => f == way.From);
+            Assert.True(!way.Shut && !map.IsSolid(way.SourceX, way.SourceY));
+
+            // From the tile come in by, round the master, to the way on
+            var from = name == "Voioasa_PalaceThroneRoom" ? (7, 12) : (6, 10);
+            var seen = new HashSet<(int, int)> { from };
+            var next = new Queue<(int X, int Y)>(seen);
+            while (next.TryDequeue(out var at))
+                foreach (var (dx, dy) in new[] { (0, 1), (0, -1), (1, 0), (-1, 0) })
+                {
+                    var to = (at.X + dx, at.Y + dy);
+                    if (map.InBounds(to.Item1, to.Item2) && !map.IsSolid(to.Item1, to.Item2) && map.GetNpcAt(to.Item1, to.Item2) == null && seen.Add(to)) next.Enqueue(to);
+                }
+            Assert.Contains((way.SourceX, way.SourceY), seen);
+        }
+    }
+
+    [Fact]
+    public void TheLeagueAndTheRivalHaveSongsOfCarpathiasOwn()
+    {
+        string? Song(MusicRole role) => MusicDirector.Resolve(role, RegionDatabase.Carpathia, MusicLibrary.Exists);
+        Assert.Equal("carpathia/battle_elite_four", Song(MusicDirector.BattleRole(new[] { "Elite Four" })));
+        Assert.Equal("carpathia/battle_champion", Song(MusicDirector.BattleRole(new[] { "Champion" })));
+        Assert.Equal("carpathia/battle_rival", Song(MusicDirector.BattleRole(new[] { "Rival" })));
+        foreach (string id in new[] { "battle_elite_four", "battle_champion", "battle_rival", "palat" })
+        {
+            var song = MusicLibrary.Get("carpathia/" + id)!;
+            Assert.Equal(SynthSound.Modern, song.PlaysIn);
+            Assert.True(song.Loops && song.LoopDuration() >= 25, id);
+        }
+        // The rooms have candles for their hours: one arrangement
+        Assert.False(MusicLibrary.Get("carpathia/palat")!.HasNight);
+        // The Elite Four's is a geampara: seven sixteenths to the bar, a whole number of bars round
+        var seven = MusicLibrary.Get("carpathia/battle_elite_four")!;
+        Assert.Equal(0, (seven.EndTick - seven.LoopTick) % (Song.TicksPerWhole * 7 / 16));
+    }
+
+    /// <summary>
+    /// A battle begun in Carpathia plays Carpathia's song wherever the player stands: a room of the palace, or the open map,
+    /// whichever region the last grid map the player stood on belongs to (a Champion come over the sea).
+    /// </summary>
+    [Theory]
+    [InlineData("carpathia_nopteanu", "Voioasa_PalaceNightRoom", "carpathia/battle_elite_four")]
+    [InlineData("carpathia_ruxandra", "Voioasa_PalaceThroneRoom", "carpathia/battle_champion")]
+    [InlineData("carpathia_rival_road_a", null, "carpathia/battle_rival")]
+    public void ABattleInCarpathiaPlaysItsOwnSong(string id, string? room, string song) =>
+        Headless.Play(engine =>
+        {
+            var game = engine.Drive;
+            game.Party.Add(new Pokemon(PokemonDatabase.Get("Lynkit")!, 70, new Random(0)));
+            if (room != null) game.Place(MapDatabase.Get(room), 6, 9, Direction.Up);
+            else game.PlaceOpen(engine.OpenMapNamed("Carpathia")!, "square_south");
+            InputManager.Feed(ActionFrame.None);
+            engine.Update(1f / 60f);
+            Assert.Equal(RegionDatabase.Carpathia, AudioManager.Region);
+            AudioManager.SetHeard(null);
+            var trainer = new Trainer { Id = id };
+            TrainerDatabase.Fill(trainer, TrainerDatabase.Get(id, "carpathia")!);
+            game.StartTrainerBattle(new NPC { Name = trainer.Name, NpcType = "Youngster", TrainerData = trainer });
+            Assert.Contains(song, AudioManager.Heard);
+        });
+}

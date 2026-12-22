@@ -1,18 +1,18 @@
 {
   "name": "Voioasa_PalaceMudRoom",
   "displayName": "Pokémon League",
-  "bgmTrack": "common/gym",
+  "bgmTrack": "carpathia/palat",
   "interior": "Gym",
   "trees": "Round",
   "battleArena": "League",
   "arenaType": "Ground",
+  "hall": "PalaceMud",
   "width": 13,
   "height": 12,
   "ground": [
     "#############",
     "#############",
     "#############",
-    "######_######",
     "#___________#",
     "#___________#",
     "#___________#",
@@ -20,49 +20,101 @@
     "#___________#",
     "#___________#",
     "#___________#",
-    "######D######"
+    "#___________#",
+    "#############"
   ],
   "solid": [
     "#############",
     "#############",
-    "#############",
     "######.######",
     "#...........#",
-    "#.#.......#.#",
-    "#...........#",
-    "#...........#",
-    "#...........#",
-    "#...........#",
+    "#.........#.#",
+    "###........##",
+    "###.........#",
+    "#.........###",
+    "#.........###",
+    "####........#",
     "#...........#",
     "#############"
   ],
   "props": [
     {
-      "type": "Statue",
+      "type": "PalaceHanging",
       "x": 2,
-      "y": 5,
-      "width": 1,
-      "depth": 1
+      "y": 2,
+      "width": 3,
+      "depth": 1,
+      "model": "tapestry.giant"
     },
     {
-      "type": "Statue",
+      "type": "PalaceHanging",
+      "x": 8,
+      "y": 2,
+      "width": 2,
+      "depth": 1,
+      "model": "plates"
+    },
+    {
+      "type": "PalaceHanging",
       "x": 10,
-      "y": 5,
-      "width": 1,
-      "depth": 1
+      "y": 2,
+      "width": 2,
+      "depth": 1,
+      "model": "plates"
     },
     {
-      "type": "Rug",
-      "x": 6,
-      "y": 7,
+      "type": "PalacePiece",
+      "x": 1,
+      "y": 5,
+      "width": 2,
+      "depth": 2,
+      "model": "volcano"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 10,
+      "y": 4,
       "width": 1,
-      "depth": 1
+      "depth": 1,
+      "model": "cone"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 10,
+      "y": 7,
+      "width": 2,
+      "depth": 2,
+      "model": "volcano"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 3,
+      "y": 9,
+      "width": 1,
+      "depth": 1,
+      "model": "cone"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 1,
+      "y": 9,
+      "width": 2,
+      "depth": 1,
+      "model": "shoe"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 11,
+      "y": 5,
+      "width": 1,
+      "depth": 1,
+      "model": "cone"
     }
   ],
   "warps": [
     {
       "sourceX": 6,
-      "sourceY": 3,
+      "sourceY": 2,
       "targetMap": "Voioasa_PalaceThroneRoom",
       "targetX": 7,
       "targetY": 12,

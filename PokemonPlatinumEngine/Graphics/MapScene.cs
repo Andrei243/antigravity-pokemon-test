@@ -1273,6 +1273,17 @@ internal sealed class MapScene
                 kit.Quad(kit.At(x0, 0, z), kit.At(x0 + dw, 0, z), kit.At(x0 + dw, dh, z), kit.At(x0, dh, z), doorway, KitBuilder.FrontNormal);
             }
 
+        // The palace's ways on (plan 46 · CP26): a carved door at each warp of the back wall, held shut or open as the
+        // way is (WorldRenderer.HoldFaces)
+        if (PalaceArt.IsPalace(look))
+            foreach (var warp in Map.Warps)
+            {
+                if (warp.SourceY != by - 1 || warp.SourceX < lx || warp.SourceX >= w - 1) continue;
+                var door = kit.Held(PalaceArt.DoorPrefix + warp.SourceX, PalaceArt.DoorWidth, PalaceArt.DoorHeight, 2, (c, frame) => PalaceArt.PaintDoor(c, look!.Value, frame));
+                float x0 = warp.SourceX * T + (T - PalaceArt.DoorWidth) / 2f, z = back + 0.6f;
+                kit.Quad(kit.At(x0, 0, z), kit.At(x0 + PalaceArt.DoorWidth, 0, z), kit.At(x0 + PalaceArt.DoorWidth, PalaceArt.DoorHeight, z), kit.At(x0, PalaceArt.DoorHeight, z), door, KitBuilder.FrontNormal);
+            }
+
         // The dark tops of the cut-away walls frame the room
         Art Top(int tw, int td) => kit.Face($"wall.top.{tw}x{td}", tw, td, GroundBaker.PaintWallTop);
         // One length of a long top or kerb: its pale line along its sides, and at an end only where the whole run ends
