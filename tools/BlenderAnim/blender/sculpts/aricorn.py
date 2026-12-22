@@ -1,30 +1,19 @@
-# Aricorn sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Aricorn, the orchard hedgehog (Carpathia No. 10020), sculpted from nothing on the skeleton and clips of the game's own export
+# of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/aricorn.py -- <the export's Aricorn.glb> <out.glb>
-# Carpathia No. 10020 (plan 46), the project's own design: docs/art/reference/gemini/carpathia/10020-Aricorn.jpg and
-# CP-dex-1-plateau.md, "20. Aricorn: the orchard hedgehog". Arichip grown (arichip.py's hedgehog(), on a skeleton
-# exactly 1.6 times Arichip's): from the picture, the same round brown hedgehog, its mound of leaves now mostly green
-# plain pointed leaves with a few orange and yellow oak leaves left among them; fruit all over it like a small orchard
-# (red apples with a leaf, small yellow plums, yellow-green pears with stems), several on the back for the back camera;
-# a grey muzzle over the snout's front; kindly brows over the eyes; dark claws on its paws.
+#
+# From its picture (docs/art/reference/gemini/carpathia/10020-Aricorn.jpg) and its brief (CP-dex-1-plateau.md, "20. Aricorn: the
+# orchard hedgehog"): Arichip grown to a small orchard: its coat in green leaf, with a few oak and maple leaves gone orange
+# among it, and hung with a harvest, red apples, yellow plums and green pears; a grey muzzle, kindly brows, dark claws.
+#
+# All of it is arichip.py's hedgehog(), on a skeleton 1.6 times that one's.
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from sculptkit import args, sibling
 
-A = sibling("arichip")
-
-GREENS = ["#4E8E3A", "#3C7A30", "#68A548", "#58963E", "#467F34"]
-APPLE, PLUM, PEAR = "#C8352C", "#EAC83A", "#B8C640"
-
-ARICORN = dict(
-    name="Aricorn", K=1.6, leaves=GREENS, plain_share=0.78, mound="#4A7E34", count=1.35, size=0.86,
-    fruit=[("apple", (0.45, 0.1, 0.88), APPLE), ("apple", (-0.75, -0.25, 0.55), APPLE),
-           ("apple", (0.8, 0.45, 0.15), APPLE), ("apple", (-0.35, 0.85, 0.35), APPLE),
-           ("plum", (-0.2, -0.3, 0.95), PLUM), ("plum", (0.35, -0.55, 0.75), PLUM),
-           ("plum", (-0.6, 0.55, 0.6), PLUM), ("plum", (0.25, 0.9, 0.45), PLUM),
-           ("pear", (0.95, 0.05, 0.25), PEAR), ("pear", (-0.85, 0.4, 0.1), PEAR),
-           ("pear", (0.55, 0.75, 0.25), PEAR)],
-    muzzle="#9A9A9E", brows=True, claws=True, seed=1020, fruit_size=0.92,
-)
+ARICORN = dict(K=1.6, leaves=("#3F7A34", "#4C8C3C", "#356C30", "#5A9A44"), few=("#DE8E2C", "#D2702A"), kinds=("plain", "plain", "plain", "oak"), pad="#234A22", seed=20, blush="#D29A7C", muzzle="#86868A", brows=True, claws="#453C3A", lift=0.24,
+               fruit=[("apple", 657, 386, 0.031, 1), ("apple", 262, 402, 0.026, 1), ("plum", 445, 303, 0.0185, 1), ("plum", 540, 342, 0.0185, 1), ("pear", 730, 545, 0.0215, 1), ("plum", 610, 272, 0.015, 1), ("apple", 812, 600, 0.026, 1),
+                      ("apple", 430, 360, 0.031, -1), ("pear", 330, 520, 0.0215, -1), ("plum", 560, 300, 0.0185, -1), ("plum", 520, 470, 0.0185, -1), ("apple", 640, 520, 0.028, -1), ("pear", 700, 400, 0.02, -1)])
 
 if __name__ == "__main__":
-    A.hedgehog(*args(), ARICORN)
+    sibling("arichip").hedgehog(*args(), ARICORN)
