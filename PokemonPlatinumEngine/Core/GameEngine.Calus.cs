@@ -25,11 +25,17 @@ public partial class GameEngine
         flow.State = GameState.Calus;
     }
 
+    /// <summary>The dance's own song: a bar counting in, then a beat to a step, at the dance's tempo day and night.</summary>
+    internal const string CalusSong = "carpathia/calus";
+
     private void UpdateCalus(float dt)
     {
         var screen = flow.CalusScreen;
+        var before = screen.Phase;
         if (InputManager.IsActionPressed(GameAction.Cancel)) screen.Cancel();
         else if (InputManager.IsActionPressed(GameAction.Confirm)) screen.Confirm();
+        // Its song cuts in on the frame the count-in begins, or the steps and the beat would part
+        if (before == CalusPhase.Brief && screen.Phase == CalusPhase.Dancing) AudioManager.PlayMusic(CalusSong, immediate: true);
         CalusStep? pressed =
             InputManager.IsActionPressed(GameAction.Left) ? CalusStep.Left
             : InputManager.IsActionPressed(GameAction.Right) ? CalusStep.Right
@@ -44,6 +50,7 @@ public partial class GameEngine
         {
             flow.ScriptAnswer = screen.Passed ? 1 : 0;
             flow.State = GameState.Overworld;
+            PlayFieldMusic();
         }
     }
 

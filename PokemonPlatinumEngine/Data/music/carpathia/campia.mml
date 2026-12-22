@@ -1,0 +1,58 @@
+# The southern plain, Route 13 from the capital to the coast and Route 12 up to the mud volcanoes: a long straight road
+# and a fiddle's hora in D with the raised fourth and the flat seventh of the shepherds' scale, a nai answering it, a
+# cobza running like a cart's wheels and an accordion on the offbeats; at night a caval and a harp. Original
+# composition for this game (plan 46 · CP24's plain), in the modern sound.
+title Campia
+tempo 112
+meter 4/4
+reverb 0.26
+nighttempo 0.86
+room hall 1.4
+
+track lead fiddle night=caval vol=0.7 pan=-0.1 rev=0.26
+  r2 r4 o5 d8 e8 | L o5 a4 f+8 g+8 a4 o6 d4 | o6 d8 c8 o5 b8 a8 f+4 d4 | o5 e4 g+8 b8 b4 g+4 | o5 a4 o6 c8 o5 b8 a2 |
+  o5 a4 f+8 g+8 a4 o6 d4 | o6 e8 d8 c8 o5 b8 g4 e4 | o5 a8 b8 o6 c4 o5 a8 g8 e4 | o5 d2. r4 |
+  o6 d4. c+8 o5 b4 f+4 | o5 g+4 b8 o6 d8 e4 o5 b4 | o6 c+4 e8 d8 c+4 o5 a4 | o5 f+8 a8 o6 d4 o5 a2 |
+  o5 b4. a8 g4 d4 | o5 e4 g8 a8 o6 c4 o5 g4 | o5 b4 g+8 a8 b4 o6 e4 | o6 c+2 o5 a4 r4 |
+  o5 a4 f+8 g+8 a8 b8 o6 d4 | o6 f+8 e8 d8 c8 o5 a4 f+4 | o5 g+4 e8 f+8 g+8 b8 o6 e4 | o6 e4 c+8 d8 c+4 o5 a4 |
+  o6 e4 d8 c8 o5 g4 o6 c4 | o5 b4 d8 g8 b4 d4 | o6 c4 o5 b8 a8 e8 g8 a4 | o5 d2. r4 |
+
+track answer nai vol=0.68 pan=0.25 rev=0.36
+  r1 | L r1 | r1 | r1 | r2 o5 e4 c4 |
+  r1 | r1 | r1 | r4 o5 f+8 g+8 a8 g8 f+4 |
+  o5 f+2 d2 | o5 e2 g+2 | r1 | r2 o5 f+4 o6 d4 |
+  o5 d2 b2 | o5 g2 e2 | r1 | r4 o6 e8 d8 c+8 o5 b8 a4 |
+  r1 | r1 | r1 | r1 |
+  r1 | r1 | r1 | r4 o5 a8 g8 f+8 e8 d4 |
+
+track wheels cobza night=harp vol=0.4 pan=-0.32 rev=0.22
+  o4 d8 a8 o5 d8 o4 a8 f+8 a8 o5 d8 o4 a8 | L o4 d8 a8 o5 d8 o4 a8 f+8 a8 o5 d8 o4 a8 | o4 d8 a8 o5 d8 o4 a8 f+8 a8 o5 d8 o4 a8 | o4 e8 b8 o5 e8 o4 b8 g+8 b8 o5 e8 o4 b8 | o4 a8 o5 e8 a8 e8 c8 e8 a8 e8 |
+  o4 d8 a8 o5 d8 o4 a8 f+8 a8 o5 d8 o4 a8 | o4 c8 g8 o5 c8 o4 g8 e8 g8 o5 c8 o4 g8 | o4 a8 o5 e8 a8 e8 c8 e8 a8 e8 | o4 d8 a8 o5 d8 o4 a8 f+8 a8 o5 d8 o4 a8 |
+  o4 b8 o5 f+8 b8 f+8 d8 f+8 b8 f+8 | o4 e8 b8 o5 e8 o4 b8 g+8 b8 o5 e8 o4 b8 | o4 a8 o5 e8 a8 e8 c+8 e8 a8 e8 | o4 d8 a8 o5 d8 o4 a8 f+8 a8 o5 d8 o4 a8 |
+  o4 g8 o5 d8 g8 d8 o4 b8 o5 d8 g8 d8 | o4 c8 g8 o5 c8 o4 g8 e8 g8 o5 c8 o4 g8 | o4 e8 b8 o5 e8 o4 b8 g+8 b8 o5 e8 o4 b8 | o4 a8 o5 e8 a8 e8 c+8 e8 a8 e8 |
+  o4 d8 a8 o5 d8 o4 a8 f+8 a8 o5 d8 o4 a8 | o4 d8 a8 o5 d8 o4 a8 f+8 a8 o5 d8 o4 a8 | o4 e8 b8 o5 e8 o4 b8 g+8 b8 o5 e8 o4 b8 | o4 a8 o5 e8 a8 e8 c+8 e8 a8 e8 |
+  o4 c8 g8 o5 c8 o4 g8 e8 g8 o5 c8 o4 g8 | o4 g8 o5 d8 g8 d8 o4 b8 o5 d8 g8 d8 | o4 a8 o5 e8 a8 e8 c8 e8 a8 e8 | o4 d8 a8 o5 d8 o4 a8 f+8 a8 o5 d8 o4 a8 |
+
+track offbeat accordion night=warmpad vol=0.2 pan=0.3 rev=0.24
+  o4 r4 (d f+ a)8 (d f+ a)8 r4 (d f+ a)4 | L o4 r4 (d f+ a)8 (d f+ a)8 r4 (d f+ a)4 | o4 r4 (d f+ a)8 (d f+ a)8 r4 (d f+ a)4 | o4 r4 (e g+ b)8 (e g+ b)8 r4 (e g+ b)4 | o4 r4 (a > c e)8 (a > c e)8 r4 (a > c e)4 |
+  o4 r4 (d f+ a)8 (d f+ a)8 r4 (d f+ a)4 | o4 r4 (c e g)8 (c e g)8 r4 (c e g)4 | o4 r4 (a > c e)8 (a > c e)8 r4 (a > c e)4 | o4 r4 (d f+ a)8 (d f+ a)8 r4 (d f+ a)4 |
+  o4 r4 (d f+ b)8 (d f+ b)8 r4 (d f+ b)4 | o4 r4 (e g+ b)8 (e g+ b)8 r4 (e g+ b)4 | o4 r4 (e a > c+)8 (e a > c+)8 r4 (e a > c+)4 | o4 r4 (d f+ a)8 (d f+ a)8 r4 (d f+ a)4 |
+  o4 r4 (d g b)8 (d g b)8 r4 (d g b)4 | o4 r4 (c e g)8 (c e g)8 r4 (c e g)4 | o4 r4 (e g+ b)8 (e g+ b)8 r4 (e g+ b)4 | o4 r4 (e a > c+)8 (e a > c+)8 r4 (e a > c+)4 |
+  o4 r4 (d f+ a)8 (d f+ a)8 r4 (d f+ a)4 | o4 r4 (d f+ a)8 (d f+ a)8 r4 (d f+ a)4 | o4 r4 (e g+ b)8 (e g+ b)8 r4 (e g+ b)4 | o4 r4 (e a > c+)8 (e a > c+)8 r4 (e a > c+)4 |
+  o4 r4 (c e g)8 (c e g)8 r4 (c e g)4 | o4 r4 (d g b)8 (d g b)8 r4 (d g b)4 | o4 r4 (a > c e)8 (a > c e)8 r4 (a > c e)4 | o4 r4 (d f+ a)8 (d f+ a)8 r4 (d f+ a)4 |
+
+track bass contrabass vol=0.66 rev=0.1
+  o3 d4 r8 d8 a4 r4 | L o3 d4 r8 d8 a4 r4 | o3 d4 r8 d8 a4 r4 | o3 e4 r8 e8 b4 r4 | o2 a4 r8 a8 o3 e4 r4 |
+  o3 d4 r8 d8 a4 r4 | o3 c4 r8 c8 g4 r4 | o2 a4 r8 a8 o3 e4 r4 | o3 d4 r8 d8 a4 r4 |
+  o2 b4 r8 b8 o3 f+4 r4 | o3 e4 r8 e8 b4 r4 | o2 a4 r8 a8 o3 e4 r4 | o3 d4 r8 d8 a4 r4 |
+  o3 g4 r8 g8 d4 r4 | o3 c4 r8 c8 g4 r4 | o3 e4 r8 e8 b4 r4 | o2 a4 r8 a8 o3 e4 r4 |
+  o3 d4 r8 d8 a4 r4 | o3 d4 r8 d8 a4 r4 | o3 e4 r8 e8 b4 r4 | o2 a4 r8 a8 o3 e4 r4 |
+  o3 c4 r8 c8 g4 r4 | o3 g4 r8 g8 d4 r4 | o2 a4 r8 a8 o3 e4 r4 | o3 d4 r8 d8 a4 r4 |
+
+track drums kit vol=0.3 rev=0.12
+  b4 k8 k8 b4 k4 | L (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 |
+  (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 |
+  (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 |
+  (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 |
+  (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 |
+  (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 | (b k)8 k8 g8 k8 (b k)8 b8 g8 k8 |
