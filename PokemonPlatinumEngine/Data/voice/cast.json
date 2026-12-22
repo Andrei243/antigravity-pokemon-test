@@ -5994,6 +5994,14 @@
       "note": "first spoken at sootopolis_city.txt(159)",
       "provisional": true
     },
+    "kitakami_caretaker": {
+      "note": "first spoken at Kitakami_CommunityCenter.txt(16): Mossui Town's caretaker, apart from the other caretakers",
+      "provisional": true
+    },
+    "kitakami_driver": {
+      "note": "first spoken at kitakami_mossui_town.txt(75): the bus's driver, in the valley and in the academy's hall",
+      "provisional": true
+    },
     "klara": {
       "note": "first spoken at armor_fields_of_honor.txt(18)",
       "provisional": true

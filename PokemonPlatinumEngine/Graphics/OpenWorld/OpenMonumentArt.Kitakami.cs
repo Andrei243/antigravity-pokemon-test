@@ -383,8 +383,8 @@ internal static partial class OpenMonumentArt
             }
             for (int i = 0; i < 4; i++)
             {
-                float a = Next() * MathF.Tau, k = (0.35f + 0.5f * Next()) * rx;
-                Apple(MathF.Cos(a) * k, 0.1f, MathF.Sin(a) * k, 0.12f);
+                float a = Next() * MathF.Tau, k = 0.55f + 0.5f * Next();
+                Apple(MathF.Cos(a) * k, 0.06f, MathF.Sin(a) * k, 0.12f);
             }
         }
     }

@@ -159,7 +159,8 @@ public class PaldeaTests
         // A white-out goes home, then to Los Platos's Pokémon Center
         Assert.Equal(new[] { "CaboPoco_PlayersHouse_1F", "LosPlatos_PokemonCenter", "Cortondo_PokemonCenter", "Artazon_PokemonCenter", "Levincia_PokemonCenter",
             "Cascarrafa_PokemonCenter", "PortoMarinada_PokemonCenter", "Medali_PokemonCenter",
-            "Montenevera_PokemonCenter", "Alfornada_PokemonCenter", "Glaseado_PokemonCenter" },
+            "Montenevera_PokemonCenter", "Alfornada_PokemonCenter", "Glaseado_PokemonCenter",
+            "Kitakami_CommunityCenter" },
             Region.File!.Spawns.Select(s => s.Room));
     }
 

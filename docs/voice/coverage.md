@@ -30,10 +30,10 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 
 ## The cast
 
-- Named characters: 1097 voices (474 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1099 voices (476 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
 - Archetypes in use: 256, with 773 voices to cast (V5).
-- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 458.
+- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 451.
 
 ## Lines by voice
 
@@ -48,7 +48,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:lady (any)` | 600 | 10 |
 | `look:lass (any)` | 575 | 22 |
 | `look:youngster (any)` | 531 | 32 |
-| `@self` | 458 | 70 |
+| `@self` | 451 | 70 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
 | `look:scientist (any)` | 332 | 13 |
@@ -324,6 +324,4 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 
 ## Casting problems
 
-- speaker id `kitakami_caretaker` at Kitakami_CommunityCenter.txt(16) is no voice of the cast
-- speaker id `kitakami_driver` at Mesagoza_AcademyHall.txt(115) is no voice of the cast
 None: every speaker of every script has a cast entry.
