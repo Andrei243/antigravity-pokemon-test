@@ -33,7 +33,7 @@ internal static partial class PalaceArt
         int turn = (p.X * 3 + p.Y * 5) % 4;
         switch (p.Model)
         {
-            case "column":
+            case "" or "column":
                 kit.Block("palace.column.foot", Stone, 5, 27, 8, 28, 0, 8);
                 kit.Sprite(kit.Face("palace.column", 24, 70, PaintColumn), 16, 20, 8);
                 break;

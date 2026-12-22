@@ -36,20 +36,8 @@
     "######.######"
   ],
   "behaviours": [
-    {
-      "x": 1,
-      "y": 3,
-      "width": 4,
-      "depth": 8,
-      "behaviour": "ShinyFloor"
-    },
-    {
-      "x": 8,
-      "y": 3,
-      "width": 4,
-      "depth": 8,
-      "behaviour": "ShinyFloor"
-    }
+    { "x": 1, "y": 3, "width": 4, "depth": 8, "behaviour": "ShinyFloor" },
+    { "x": 8, "y": 3, "width": 4, "depth": 8, "behaviour": "ShinyFloor" }
   ],
   "props": [
     {

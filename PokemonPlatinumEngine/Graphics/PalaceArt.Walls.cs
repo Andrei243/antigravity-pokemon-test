@@ -28,7 +28,7 @@ internal static partial class PalaceArt
         }
         switch (p.Model)
         {
-            case "crest": Card("crest", 52, 30, 44, PaintCrest); break;
+            case "" or "crest": Card("crest", 52, 30, 44, PaintCrest); break;
             case "tapestry.moon": Card("tapestry.moon", 90, 30, 44, PaintMoonTapestry); break;
             case "tapestry.dance": Card("tapestry.dance", 90, 32, 40, PaintDanceTapestry); break;
             case "tapestry.fairies": Card("tapestry.fairies", 90, 30, 44, PaintFairies); break;

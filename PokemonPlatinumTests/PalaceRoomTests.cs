@@ -126,10 +126,10 @@ public class PalaceRoomTests
     [Fact]
     public void TheLeagueAndTheRivalHaveSongsOfCarpathiasOwn()
     {
-        string? Song(MusicRole role) => MusicDirector.Resolve(role, RegionDatabase.Carpathia, MusicLibrary.Exists);
-        Assert.Equal("carpathia/battle_elite_four", Song(MusicDirector.BattleRole(new[] { "Elite Four" })));
-        Assert.Equal("carpathia/battle_champion", Song(MusicDirector.BattleRole(new[] { "Champion" })));
-        Assert.Equal("carpathia/battle_rival", Song(MusicDirector.BattleRole(new[] { "Rival" })));
+        string? Of(MusicRole role) => MusicDirector.Resolve(role, RegionDatabase.Carpathia, MusicLibrary.Exists);
+        Assert.Equal("carpathia/battle_elite_four", Of(MusicDirector.BattleRole(new[] { "Elite Four" })));
+        Assert.Equal("carpathia/battle_champion", Of(MusicDirector.BattleRole(new[] { "Champion" })));
+        Assert.Equal("carpathia/battle_rival", Of(MusicDirector.BattleRole(new[] { "Rival" })));
         foreach (string id in new[] { "battle_elite_four", "battle_champion", "battle_rival", "palat" })
         {
             var song = MusicLibrary.Get("carpathia/" + id)!;
