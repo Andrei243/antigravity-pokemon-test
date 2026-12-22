@@ -22,6 +22,7 @@ public sealed partial class ScriptRunner
 {
     private string materialId = "";
     private int materialCount;
+    private readonly System.Collections.Generic.List<ItemData> crammed = new();
 
     /// <summary>Whether the crafting kit is in the bag: nothing of plan 39 happens without it.</summary>
     private bool HasCraftingKit() => ItemDatabase.Get(GameEngine.CraftingKitItem) is { } kit && host.Bag.GetQuantity(kit) > 0;
@@ -43,6 +44,35 @@ public sealed partial class ScriptRunner
             host.Story.Set(GameEngine.CraftingKitFlag);
             lastItem = kit.Name;
             Result = 1;
+            return;
+        }
+        // The cram-o-matic (plan 33 · GL8): emptied (what was in it back into the bag), an item of the bag the last `chooseitem` chose dropped in (RESULT how many
+        // are in, 0 where none was chosen), and worked (RESULT 1 and {item} what came out, into the bag; 0 with fewer than four).
+        // It is no part of the kit
+        if (i.Name == "cram")
+        {
+            Result = 0;
+            switch (i.Other)
+            {
+                case "empty":
+                    foreach (var back in crammed) host.Bag.AddItem(back, 1);
+                    crammed.Clear();
+                    break;
+                case "add":
+                    if (host.ChosenItem is not { } name || ItemDatabase.Get(name) is not { } chosen || host.Bag.GetQuantity(chosen) <= 0) break;
+                    host.Bag.RemoveItem(chosen, 1);
+                    crammed.Add(chosen);
+                    Result = crammed.Count;
+                    break;
+                default:
+                    if (crammed.Count != CramOMatic.Slots) break;
+                    var made = ItemDatabase.Get(CramOMatic.Cram(crammed, host.Random))!;
+                    crammed.Clear();
+                    host.Bag.AddItem(made, 1);
+                    lastItem = made.Name;
+                    Result = 1;
+                    break;
+            }
             return;
         }
         var pouch = host.Crafting?.Pouch;

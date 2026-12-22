@@ -1,0 +1,38 @@
+{
+  "KubfuInTheLowlands": [
+    {
+      "en": [
+        "There was nothing over the lowlands but sky. Kubfu leaned back to see the top of it and fell over."
+      ],
+      "text": [
+        "Deasupra câmpiilor nu era decât cer. Kubfu s-a lăsat pe spate să-i vadă capătul și a căzut."
+      ]
+    },
+    {
+      "en": [
+        "It lay where it was. After a moment, so did you."
+      ],
+      "text": [
+        "A rămas întins acolo. După o clipă, te-ai întins și tu."
+      ]
+    },
+    {
+      "en": [
+        "A cloud went by in the shape of a slipper. Kubfu bit at it."
+      ],
+      "text": [
+        "A trecut un nor în formă de papuc. Kubfu a încercat să-l muște."
+      ]
+    }
+  ],
+  "Twigs6": [
+    {
+      "en": [
+        "Green twigs with a smell of pepper lie where the wind left them. {player} gathered 2 Galarica twigs, and has {var:VAR_GALAR_TWIGS}."
+      ],
+      "text": [
+        "Crenguțe verzi cu miros de piper stau unde le-a lăsat vântul. {player} a adunat 2 crenguțe de Galarica și are {var:VAR_GALAR_TWIGS}."
+      ]
+    }
+  ]
+}

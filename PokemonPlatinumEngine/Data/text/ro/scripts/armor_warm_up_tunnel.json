@@ -1,0 +1,56 @@
+{
+  "Mushroom1": [
+    {
+      "en": [
+        "A fat mushroom grows out of the warm rock, red whirls turning on its cap."
+      ],
+      "text": [
+        "O ciupercă grasă crește din stânca încălzită, cu vârtejuri roșii pe pălărie."
+      ]
+    },
+    {
+      "en": [
+        "Pick it?"
+      ],
+      "text": [
+        "O culegi?"
+      ]
+    }
+  ],
+  "Mushroom2": [
+    {
+      "en": [
+        "A mushroom as big as a stool, with red whirls on its cap. The rock round it hums."
+      ],
+      "text": [
+        "O ciupercă mare cât un scaun, cu vârtejuri roșii pe pălărie. Stânca din jurul ei zumzăie."
+      ]
+    },
+    {
+      "en": [
+        "Pick it?"
+      ],
+      "text": [
+        "O culegi?"
+      ]
+    }
+  ],
+  "Mushroom3": [
+    {
+      "en": [
+        "Behind a boulder, a mushroom with red whirls. Something has had a nibble and thought better of it."
+      ],
+      "text": [
+        "După un bolovan, o ciupercă cu vârtejuri roșii. Cineva a gustat din ea și s-a răzgândit."
+      ]
+    },
+    {
+      "en": [
+        "Pick it?"
+      ],
+      "text": [
+        "O culegi?"
+      ]
+    }
+  ]
+}

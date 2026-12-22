@@ -1,0 +1,55 @@
+# Honeycalm Island (plan 33 · GL8): the great tree and its nest, a Vespiquen at a giant's size the first time and a jar of
+# Max Honey, and a jar a day from then on. Our own lines.
+
+
+script Nest
+  if var VAR_GALAR_ARMOR >= 13 goto Quiet
+  if var VAR_GALAR_ARMOR == 12 goto Angry
+  text "The whole tree hums. High up, something gold drips from a nest the size of a boat."
+  end
+label Angry
+  text "The humming stopped. That was worse."
+  cry "Vespiquen"
+  text "Red light poured out of the nest, and the Vespiquen that came out of it did not stop growing!"
+  ask "Your friends from the dojo have come over the water behind you. Raid the nest?"
+  if no end
+  if var VAR_GALAR_VERSION == 2 goto WithAvery
+  raid boss "Vespiquen" 64 stars 4 with "galar_raid_klara" "galar_raid_honey" "galar_raid_hyde"
+  goto Fought
+label WithAvery
+  raid boss "Vespiquen" 64 stars 4 with "galar_raid_avery" "galar_raid_honey" "galar_raid_hyde"
+label Fought
+  if won goto Felled
+  text "The Vespiquen went back up into its tree. It will be there when you're ready."
+  end
+label Felled
+  text "The Vespiquen shrank back to its own size, straightened its skirts, and sat down."
+  choose "Throw a ball?" "Great Ball" "Ultra Ball" "Leave it its tree"
+  if result == 0 goto Great
+  if result == 1 goto Ultra
+  goto Honey
+label Great
+  raid catch "Great Ball"
+  goto Thrown
+label Ultra
+  raid catch "Ultra Ball"
+label Thrown
+  if result == 1 goto Caught
+  text "The ball rolled back across the grass. The Vespiquen gave it a look."
+  goto Honey
+label Caught
+  text "Gotcha! The Vespiquen was caught!"
+label Honey
+  text "Honey ran down the trunk as thick as rope. {player} filled a jar for Mustard."
+  setflag FLAG_DAILY_GALAR_HONEYCALM
+  setvar VAR_GALAR_ARMOR 13
+  end
+label Quiet
+  if flag FLAG_DAILY_GALAR_HONEYCALM goto Dry
+  setflag FLAG_DAILY_GALAR_HONEYCALM
+  text "Honey runs down the great tree's trunk. The bees don't seem to mind one jar."
+  give "Max Honey"
+  end
+label Dry
+  text "The trunk is sticky, and there's nothing left to fill a jar with today."
+  end

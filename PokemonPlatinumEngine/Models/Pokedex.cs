@@ -217,7 +217,7 @@ public class Pokedex
     public static string FromDiplomaKey(string key) => key switch { "Sinnoh" => Sinnoh, "National" => National, _ => key };
 
     /// <summary>The region whose own Pokédex this is (<c>RegionFile.Dex</c>); null for the National one or one no region plays by.</summary>
-    public static Region? RegionOf(string dex) => dex == National ? null : RegionDatabase.All.FirstOrDefault(r => r.Dexes.Contains(dex));
+    public static Region? RegionOf(string dex) => dex == National ? null : RegionDatabase.All.FirstOrDefault(r => r.AllDexes.Contains(dex));
 
     /// <summary>Notes that the player has entered a region, which gives them its regional Pokédex (a region with none gives nothing).</summary>
     public void Enter(Region region)
@@ -225,8 +225,15 @@ public class Pokedex
         foreach (var dex in region.Dexes) if (!entered.Contains(dex)) entered.Add(dex);
     }
 
+    /// <summary>The further Pokédexes of a region whose flags the story has set (plan 33 · GL8: the Isle of Armor's), given once each.</summary>
+    public void EnterLater(Region region, System.Func<string, bool> flagSet)
+    {
+        foreach (var later in region.LaterDexes)
+            if (flagSet(later.Flag) && !entered.Contains(later.Dex)) entered.Add(later.Dex);
+    }
+
     /// <summary>The regional Pokédexes the player has, in the order of the chain of regions.</summary>
-    public IReadOnlyList<string> Regional => RegionDatabase.All.SelectMany(r => r.Dexes).Where(entered.Contains).Distinct().ToList();
+    public IReadOnlyList<string> Regional => RegionDatabase.All.SelectMany(r => r.AllDexes).Where(entered.Contains).Distinct().ToList();
 
     /// <summary>The Pokédexes the player can open: the regional ones of the regions they have entered, then the National one once it is unlocked.</summary>
     public IReadOnlyList<string> Dexes => !NationalUnlocked ? Regional
@@ -275,7 +282,7 @@ public class Pokedex
         if (string.Equals(name, "National", System.StringComparison.OrdinalIgnoreCase)) return new[] { National };
         if (string.Equals(name, Ours, System.StringComparison.OrdinalIgnoreCase)) return new[] { Ours };
         if (RegionDatabase.Get(name) is { } region) return region.Dexes;
-        if (name == Sinnoh || RegionDatabase.All.Any(r => r.Dexes.Contains(name))) return new[] { name };
+        if (name == Sinnoh || RegionDatabase.All.Any(r => r.AllDexes.Contains(name))) return new[] { name };
         return System.Array.Empty<string>();
     }
 

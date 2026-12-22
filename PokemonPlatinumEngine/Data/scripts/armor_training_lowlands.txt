@@ -1,0 +1,29 @@
+# The Training Lowlands (plan 33 · GL8): Kubfu under the big sky, Galarica twigs, and the lowlands' den. Our own lines.
+
+
+script KubfuInTheLowlands
+  if flag FLAG_GALAR_KUBFU_SIGHT_3 end
+  if not has "Kubfu" end
+  scene "Kubfu's sight 3"
+  cry "Kubfu"
+  text "There was nothing over the lowlands but sky. Kubfu leaned back to see the top of it and fell over."
+  text "It lay where it was. After a moment, so did you."
+  text "A cloud went by in the shape of a slipper. Kubfu bit at it."
+  setflag FLAG_GALAR_KUBFU_SIGHT_3
+  call armor_fields_of_honor.SightSeen
+  endscene
+  end
+
+
+script Twigs6
+  if flag FLAG_DAILY_GALAR_TWIGS_6 end
+  setflag FLAG_DAILY_GALAR_TWIGS_6
+  addvar VAR_GALAR_TWIGS 2
+  text "Green twigs with a smell of pepper lie where the wind left them. {player} gathered 2 Galarica twigs, and has {var:VAR_GALAR_TWIGS}."
+  end
+
+
+script DenLowlands
+  raid den "armor_lowlands_1"
+  call GalarDen
+  end

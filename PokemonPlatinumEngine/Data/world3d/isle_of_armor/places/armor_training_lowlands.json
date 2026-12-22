@@ -5,6 +5,14 @@
     { "name": "training_lowlands", "at": [112, 3.83, -68], "yaw": 180 },
     { "name": "lowlands_head", "at": [103, 3.06, -116], "yaw": 180 }
   ],
+  "triggers": [
+    { "name": "kubfu_in_the_lowlands", "cylinder": { "at": [103, -116], "radius": 6, "bottom": 0, "top": 8 }, "script": "KubfuInTheLowlands", "var": "VAR_GALAR_ARMOR", "value": 8 },
+    { "name": "galarica_twigs_6", "cylinder": { "at": [130, -70], "radius": 1.2, "bottom": 2.23, "top": 6.23 }, "script": "Twigs6" },
+    { "name": "den_armor_lowlands_1", "cylinder": { "at": [140, -100], "radius": 1.5, "bottom": -1, "top": 12 }, "script": "DenLowlands" }
+  ],
+  "monuments": [
+    { "name": "Galarica twigs 6", "kind": "galaricaTwigs", "min": [129.2, 3.23, -70.8], "max": [130.8, 3.73, -69.2], "hiddenBy": "FLAG_DAILY_GALAR_TWIGS_6" }
+  ],
   "zones": [
     {
       "name": "lowlands_south",

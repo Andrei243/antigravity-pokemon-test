@@ -4,6 +4,10 @@
   "markers": [
     { "name": "loop_lagoon", "at": [-88, 2.76, -82], "yaw": 180 }
   ],
+  "triggers": [
+    { "name": "kubfu_at_the_lagoon", "cylinder": { "at": [-88, -82], "radius": 6, "bottom": -1, "top": 7 }, "script": "KubfuAtTheLagoon", "var": "VAR_GALAR_ARMOR", "value": 8 },
+    { "name": "den_armor_lagoon_1", "cylinder": { "at": [-64, -100], "radius": 1.5, "bottom": -1, "top": 12 }, "script": "DenLagoon" }
+  ],
   "zones": [
     {
       "name": "lagoon_shore",

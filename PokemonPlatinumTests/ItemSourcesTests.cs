@@ -73,7 +73,6 @@ public class ItemSourcesTests
     private const string GalarCafes = "plan 33 · GL4: the cafés whose battles give the Sweets (or GL5's, the study's finding)";
     private const string Galar = "plan 33 · GL7: Galar's last session, after its Hall of Fame";
     private const string GalarStones = "plan 33 · GL7: Galar's Hall of Fame, its professor's gift once the bag holds a Key Stone (decisions/R20b-mega-proposals.md)";
-    private const string IsleOfArmor = "plan 33 · GL8 (optional): the Isle of Armor";
     private const string CrownTundra = "plan 33 · GL9 (optional): the Crown Tundra";
     private const string Provinces = "plan 34 · PD3: the provinces' chests and roaming Gimmighoul (and PD6's)";
     private const string TealMask = "plan 34 · PD10 (optional): the Teal Mask";
@@ -110,9 +109,10 @@ public class ItemSourcesTests
         // (Hisui owes nothing since plan 23 · Z20: the Mirelands Camp's scout gives the Peat Block)
         // Galar, with the Isle of Armor and the Crown Tundra
         (GalarCafes, new[] { "Strawberry Sweet", "Love Sweet", "Berry Sweet", "Clover Sweet", "Flower Sweet", "Star Sweet", "Ribbon Sweet" }),
-        (Galar, new[] { "Sweet Apple", "Tart Apple", "Cracked Pot", "Chipped Pot", "Rotom Catalog" }),
+        (Galar, new[] { "Cracked Pot", "Chipped Pot", "Rotom Catalog" }),
         (GalarStones, new[] { "Rillaboomite", "Cinderacite", "Inteleonite" }),
-        (IsleOfArmor, new[] { "Galarica Cuff", "Galarica Wreath", "Scroll of Darkness", "Scroll of Waters" }),
+        // (the Isle of Armor owes nothing since plan 33 · GL8's second session: the weaver's Cuff and Wreath, the towers' scrolls, and
+        // the two apples from the isle's Watt trader)
         (CrownTundra, new[] { "Reins of Unity" }),
         // Paldea, with the Teal Mask and the Indigo Disk
         // (the Tera Orb is had since PD1: Mesagoza's academy hall hands it to a bag without one)

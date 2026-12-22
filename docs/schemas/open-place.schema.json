@@ -829,7 +829,10 @@
               "CountryBus",
               "Apples",
               "MaskHall",
-              "TunnelMouth"
+              "TunnelMouth",
+              "MaxMushroom",
+              "GalaricaTwigs",
+              "HoneyNest"
             ]
           },
           "min": {

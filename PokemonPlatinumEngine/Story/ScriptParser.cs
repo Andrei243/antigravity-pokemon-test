@@ -219,10 +219,13 @@ public static class ScriptParser
                 // (plan 20 · J11, part c: `knowing "Extreme Speed"`, a move in its first place, as the Dragon Shrine's elder gives)
                 // (plan 40 · GE7: an event Pokémon's `in "Cherish Ball"`, `ribbon RIBBON_GIFT_DAY` and `from "the Registry"`)
                 string held = "", knows = "", ball = "", ribbon = "", sender = "";
+                // (plan 33 · GL8: `gigantamax`, with the Gigantamax Factor)
+                bool gigantamax = false;
                 while (r.More)
                 {
-                    switch (r.OneOf("holding", "knowing", "in", "ribbon", "from"))
+                    switch (r.OneOf("holding", "knowing", "in", "ribbon", "from", "gigantamax"))
                     {
+                        case "gigantamax": gigantamax = true; break;
                         case "holding": held = r.Text("the item it holds"); break;
                         case "knowing": knows = r.Text("the move it knows"); break;
                         case "in": ball = EventBall(r); break;
@@ -230,7 +233,7 @@ public static class ScriptParser
                         default: sender = r.Text("who sends it"); break;
                     }
                 }
-                return new Instruction { Op = Op.GivePokemon, Line = line, Name = species, Number = level, Other = held, Move = knows, Ball = ball, Ribbon = ribbon, Sender = sender };
+                return new Instruction { Op = Op.GivePokemon, Line = line, Name = species, Number = level, Other = held, Move = knows, Ball = ball, Ribbon = ribbon, Sender = sender, Option = gigantamax };
             }
             case "givebadge":
             {
@@ -283,12 +286,12 @@ public static class ScriptParser
                 string who = r.Who();
                 if (who == "player") throw r.Error("the player can't be battled");
                 // What may follow, in any order: a second trainer, someone at the player's side, a battle that may be lost
-                bool mayLose = false, byId = false, first = false, rematch = false, inverse = false;
+                bool mayLose = false, byId = false, first = false, rematch = false, inverse = false, alone = false;
                 string second = "", partner = "", asTrainer = "";
                 var staged = new Battle.BattleTerms();
                 while (r.More)
                 {
-                    string option = r.OneOf("canlose", "first", "and", "with", "as", "rematch", "inverse", "hidelevel", "untouchable", "passive", "endafter");
+                    string option = r.OneOf("canlose", "first", "and", "with", "as", "rematch", "inverse", "alone", "hidelevel", "untouchable", "passive", "endafter");
                     switch (option)
                     {
                         // A staged battle's terms (docs/mechanics/rulings.md, "Staged battles")
@@ -300,6 +303,10 @@ public static class ScriptParser
                             break;
                         case "inverse":
                             inverse = true;
+                            break;
+                        // The Pokémon chosen last (`choosepokemon`, `team pick`) by itself, with the bag closed (plan 33 · GL8: the Towers of Two Fists)
+                        case "alone":
+                            alone = true;
                             break;
                         case "rematch":
                             rematch = true;
@@ -324,7 +331,7 @@ public static class ScriptParser
                             break;
                     }
                 }
-                return new Instruction { Op = Op.Battle, Line = line, Name = who, Other = second, Partner = partner, PartnerById = byId, Option = mayLose, FirstBattle = first, AsTrainer = asTrainer, Rematch = rematch, Inverse = inverse,
+                return new Instruction { Op = Op.Battle, Line = line, Name = who, Other = second, Partner = partner, PartnerById = byId, Option = mayLose, FirstBattle = first, AsTrainer = asTrainer, Rematch = rematch, Inverse = inverse, Alone = alone,
                     Staged = staged.Staged ? staged : null };
             }
             // A Master Trainer's battle (plan 14 · B14): the one choosepokemon chose, alone, with the bag closed
@@ -1108,9 +1115,13 @@ public static class ScriptParser
             // What a room's people ask of the team (plan 01 · M11, part b)
             case "team":
             {
-                string what = r.OneOf("befriend", "level", "combee", "condition", "massage", "first", "nature", "size", "record", "holds", "deoxys", "ends", "rotom", "fliers", "trim");
+                string what = r.OneOf("befriend", "level", "combee", "condition", "massage", "first", "nature", "size", "record", "holds", "deoxys", "ends", "rotom", "fliers", "trim", "pick", "evolve", "soup");
                 return what switch
                 {
+                    // Plan 33 · GL8: the first able one of a species chosen with no screen (`team pick "Kubfu"`), the chosen one evolved
+                    // by an item of the bag (`team evolve "Scroll of Darkness"`), and a bowl of Max Soup (`team soup check`, `team soup`)
+                    "pick" or "evolve" => new Instruction { Op = Op.Team, Line = line, Name = what, Other = r.Text(what == "pick" ? "a species' name" : "an item's name") },
+                    "soup" => new Instruction { Op = Op.Team, Line = line, Name = what, Option = r.More && r.OneOf("check") == "check" },
                     // Plan 23, "Finishing Kalos": Lumiose's groomer, a trim by its word for the Furfrou a variable names
                     // (`team trim heart VAR_KALOS_GROOM_SLOT`)
                     "trim" => new Instruction { Op = Op.Team, Line = line, Name = what, Other = r.OneOf(PokemonPlatinumEngine.Models.FormRules.Trims.Select(t => t.Word).ToArray()), Record = r.Variable(writable: false) },
@@ -1482,7 +1493,9 @@ public static class ScriptParser
             case "craft":
             {
                 // (plan 34 · PD7's `craft deli`: the pantry's goods sold at a Paldean deli, with no kit needed)
-                string what = r.OneOf("has", "give", "take", "count", "open", "tm", "tradable", "trade", "pantry", "meal", "gather", "cleared", "crosses", "deli", "learn", "knows");
+                string what = r.OneOf("has", "give", "take", "count", "open", "tm", "tradable", "trade", "pantry", "meal", "gather", "cleared", "crosses", "deli", "learn", "knows", "cram");
+                // The cram-o-matic of the Master Dojo (plan 33 · GL8): `craft cram empty`, `craft cram add`, the item `chooseitem` chose dropped in, and `craft cram go`
+                if (what == "cram") return new Instruction { Op = Op.Craft, Line = line, Name = what, Other = r.OneOf("empty", "add", "go") };
                 // A dish eaten there and then (plan 39 · CR6): `craft meal "beanHotpot"`, or with its grade, `craft meal "beanHotpot" superb`
                 if (what == "meal")
                 {

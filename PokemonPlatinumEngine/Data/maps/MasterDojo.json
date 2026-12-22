@@ -30,6 +30,7 @@
     "#################",
     "#################",
     "#################",
+    "#.............#.#",
     "#...............#",
     "#...............#",
     "#...............#",
@@ -38,8 +39,7 @@
     "#...............#",
     "#...............#",
     "#...............#",
-    "#...............#",
-    "#...............#",
+    "#.#...........###",
     "#...............#",
     "#...............#",
     "########.########"
@@ -142,6 +142,27 @@
       "y": 14,
       "width": 1,
       "depth": 1
+    },
+    {
+      "type": "LabMachine",
+      "x": 2,
+      "y": 12,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "FlowerStand",
+      "x": 14,
+      "y": 12,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Computer",
+      "x": 14,
+      "y": 3,
+      "width": 1,
+      "depth": 1
     }
   ],
   "warps": [
@@ -235,7 +256,45 @@
       "dialog": [
         "There's a bear cub that comes to the back door at night for scraps. The Master pretends he hasn't seen it. I pretend I haven't seen him feed it."
       ]
+    },
+    {
+      "name": "PC Terminal",
+      "npcType": "Trainer",
+      "x": 14,
+      "y": 3,
+      "facing": "Up",
+      "isPCTerminal": true,
+      "shownBy": "FLAG_GALAR_DOJO_PC"
+    },
+    {
+      "id": "hyde",
+      "name": "Hyde",
+      "npcType": "hyde",
+      "x": 3,
+      "y": 12,
+      "facing": "Right",
+      "script": "Hyde"
+    },
+    {
+      "id": "kubfu",
+      "name": "Kubfu",
+      "npcType": "Pokemon",
+      "x": 9,
+      "y": 6,
+      "facing": "Down",
+      "dialog": [
+        "Kubfu looks at you, then at your shoes, then at you again."
+      ],
+      "shownBy": "FLAG_GALAR_KUBFU_IN_DOJO",
+      "species": "Kubfu"
     }
+  ],
+  "tileScripts": [
+    { "x": 3, "y": 3, "script": "Shelf" },
+    { "x": 4, "y": 3, "script": "Shelf" },
+    { "x": 14, "y": 3, "script": "DeadPc" },
+    { "x": 14, "y": 12, "script": "MushroomBed" },
+    { "x": 15, "y": 12, "script": "MushroomBed" }
   ],
   "wildEncounters": []
 }

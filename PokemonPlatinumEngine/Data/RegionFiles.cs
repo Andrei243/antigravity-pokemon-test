@@ -66,6 +66,15 @@ public sealed class RegionIntroLines
     public string OffYouGo { get; set; } = "";
 }
 
+/// <summary>A further Pokédex the story hands over (<see cref="RegionFile.LaterDexes"/>).</summary>
+public sealed class RegionLaterDex
+{
+    /// <summary>A PokeAPI identifier (<c>isle-of-armor</c>).</summary>
+    public string Dex { get; set; } = "";
+    /// <summary>The story flag that opens it.</summary>
+    public string Flag { get; set; } = "";
+}
+
 /// <summary>One of the places a region's trainer flies to and comes back to (<see cref="SpawnLocation"/>'s shape, as the file writes it).</summary>
 public sealed class RegionSpawn
 {
@@ -110,6 +119,12 @@ public sealed class RegionFile
     /// is the first of them, the one the player's own region shows first.
     /// </summary>
     public List<string>? Dexes { get; set; }
+
+    /// <summary>
+    /// Further Pokédexes of the region's that the story hands over after its own (plan 33 · GL8: the Isle of Armor's), each
+    /// with the flag that opens it; none of them comes with entering the region, nor is asked for by its own diploma.
+    /// </summary>
+    public List<RegionLaterDex>? LaterDexes { get; set; }
 
     /// <summary>Which rule opens the National Pokédex (<c>HallOfFameAndSeenAll</c>, <c>Caught60</c>); plan 18 · W3 reads it.</summary>
     public string NationalUnlock { get; set; } = "";

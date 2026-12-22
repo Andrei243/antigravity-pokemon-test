@@ -222,7 +222,8 @@ public class IsleOfArmorTests
         Assert.True(story.Has("FLAG_GALAR_MUSTARD_IN_DOJO"));
         Assert.True(story.Has($"FLAG_GALAR_{flag}_AT_DOJO"));
         Assert.Equal(1, bag.GetQuantity(ItemDatabase.Get("Black Belt")!));
-        Assert.Equal("galarFree", Next());
+        // (the story goes on in IsleOfArmorStoryTests)
+        Assert.Equal("galarArmorTrials", Next());
         // Come to again it plays nothing, and the train runs both ways
         Assert.DoesNotContain(Play("MasterDojo", "OnEnter", "MasterDojo").Log, l => l.StartsWith("battle", StringComparison.Ordinal));
         Assert.Contains(Play("ArmorStation", "Attendant", "ArmorStation").Log, l => l.Contains("Wedgehurst_Station", StringComparison.Ordinal));
@@ -253,17 +254,40 @@ public class IsleOfArmorTests
     }
 
     [Theory]
+    [InlineData(RegionDatabase.Galar)]
+    [InlineData(RegionDatabase.Paldea)]
+    public void NoMonumentStandsOnItsOwnSolid(string region)
+    {
+        // A solid under a metre and a half tall was taken for the ground under its own bench, hedge or low wall, which
+        // hung in the air over it (found at Armor Station; Wedgehurst's and Mesagoza's benches too)
+        int own = 0;
+        foreach (var map in OpenRegions.Load(RegionDatabase.Get(region)!))
+            foreach (var m in map.Monuments)
+                foreach (var s in map.Solids.Where(s => m.Holds(s) && s.Max.Y - m.Box.Min.Y is > 300 and <= 1500))
+                {
+                    float foot;
+                    lock (OpenRegions.Reading) foot = PokemonPlatinumEngine.Graphics.OpenWorld.OpenBuildingKit.FootOf(map, m, map.Ground);
+                    Assert.True(Math.Abs(foot * 1000 - s.Max.Y) > 50, $"{map.Name}: {m.Name} stands on its own solid at {foot} m");
+                    own++;
+                }
+        Assert.True(own > 0);
+    }
+
+    [Theory]
     [InlineData("Wedgehurst_Station.txt")]
     [InlineData("armor_fields_of_honor.txt")]
     [InlineData("MasterDojo.txt")]
+    [InlineData("TowerOfDarkness.txt")]
+    [InlineData("TowerOfWaters.txt")]
+    [InlineData("armor_honeycalm_island.txt")]
     public void TheIslesScriptsHideNoObjectiveAChampionStillHas(string file)
     {
-        // The isle's three are read from VAR_GALAR_ARMOR; one stored by a script would stand over the Weald's, Leon's and
+        // The isle's are read from VAR_GALAR_ARMOR; one stored by a script would stand over the Weald's, Leon's and
         // the brothers', which a Champion may ride past
         string text = System.IO.File.ReadAllText(GameDataFiles.PathOf(System.IO.Path.Combine("scripts", file)));
         Assert.DoesNotContain("objective galarArmor", text);
         Assert.DoesNotContain("objective galarFree", text);
-        for (int count = 0; count <= 3; count++)
+        for (int count = 0; count <= 15; count++)
         {
             var story = new StoryState();
             story.Set("GalarHallOfFame");

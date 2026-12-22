@@ -118,6 +118,96 @@ internal static partial class OpenMonumentArt
             Box(0.18f, 0.27f, height * 0.34f, height * 0.34f + 0.09f, -0.05f, 0.5f, arm, arm, arm, White, bottom: true);
         }
 
+        /// <summary>A Max Mushroom of the Warm-Up Tunnel: a fat pale stalk, a wide cap of cream with red whirls lit a little after dark, two small ones at its foot.</summary>
+        public void MaxMushroom()
+        {
+            float high = MathF.Max(0.6f, h), r = MathF.Min(w, d) * 0.46f;
+            var stalk = kit.Face("mon.a.shroom.stalk", 8, 16, c =>
+            {
+                c.Rect(0, 0, 8, 16, new Color(236, 224, 204, 255));
+                c.VLine(2, 0, 16, new Color(250, 242, 228, 255));
+                c.VLine(6, 0, 16, new Color(200, 180, 156, 255));
+            });
+            var cap = kit.Face("mon.a.shroom.cap", 32, 24, c =>
+            {
+                c.Rect(0, 0, 32, 24, new Color(240, 222, 196, 255));
+                // two bands of red that wind up the cap, a paler edge along each
+                for (int x = 0; x < 32; x++)
+                    foreach (int start in new[] { 0, 12 })
+                    {
+                        int y = (start + x * 12 / 32) % 24;
+                        for (int k = 0; k < 6; k++) c.SetRaw(x, (y + k) % 24, k == 0 ? new Color(238, 120, 104, 255) : k == 5 ? new Color(150, 32, 44, 255) : new Color(204, 52, 60, 255));
+                    }
+                c.HLine(0, 23, 32, new Color(206, 178, 146, 255));
+            });
+            var gills = kit.Face("mon.a.shroom.gills", 16, 16, c => { c.Rect(0, 0, 16, 16, new Color(206, 178, 146, 255)); for (int x = 0; x < 16; x += 3) c.VLine(x, 0, 16, new Color(166, 134, 108, 255)); });
+            void One(float cx, float cz, float s)
+            {
+                float t = high * s, cr = r * s;
+                Lathe(cx, cz, new[] { (cr * 0.42f, -0.12f), (cr * 0.34f, t * 0.3f), (cr * 0.3f, t * 0.56f) }, 8, stalk, White);
+                Lathe(cx, cz, new[] { (cr * 0.3f, t * 0.56f), (cr, t * 0.5f) }, 10, gills, White);
+                Lathe(cx, cz, new[] { (cr, t * 0.5f), (cr * 0.98f, t * 0.64f), (cr * 0.74f, t * 0.86f), (cr * 0.36f, t * 0.98f), (0.01f, t) }, 10, cap, White);
+            }
+            One(0, 0, 1f);
+            One(r * 0.95f, r * 0.5f, 0.42f);
+            One(-r * 0.7f, r * 0.85f, 0.3f);
+        }
+
+        /// <summary>Galarica twigs where they fell: a handful of thin forked sticks lying across one another, still green, a red berry at a fork here and there.</summary>
+        public void GalaricaTwigs(int seed)
+        {
+            var bark = kit.Face("mon.a.twig", 16, 4, c => { c.Rect(0, 0, 16, 4, new Color(96, 132, 64, 255)); c.HLine(0, 0, 16, new Color(150, 184, 92, 255)); c.HLine(0, 3, 16, new Color(62, 88, 48, 255)); });
+            var berry = kit.Face("mon.a.twig.berry", 4, 4, c => { c.Rect(0, 0, 4, 4, new Color(206, 52, 56, 255)); c.SetRaw(1, 1, new Color(250, 190, 180, 255)); });
+            float half = MathF.Min(w, d) * 0.46f;
+            void Stick(Vector3 a, Vector3 b, float t)
+            {
+                var along = Vector3.Normalize(b - a);
+                var side = Vector3.Normalize(Vector3.Cross(along, Vector3.UnitY)) * t;
+                var up = Vector3.UnitY * t * 1.6f;
+                Q(a + side, b + side, b + up, a + up, bark, White, Vector3.Normalize(side + up));
+                Q(b - side, a - side, a + up, b + up, bark, White, Vector3.Normalize(up - side));
+            }
+            for (int i = 0; i < 6; i++)
+            {
+                float turn = MathF.PI * i / 6f + (((seed * 31 + i * 17) % 13 + 13) % 13) * 0.05f, reach = half * (0.72f + 0.06f * (i % 4)), y = 0.02f + 0.035f * i;
+                var way = new Vector3(MathF.Cos(turn), 0, MathF.Sin(turn));
+                var a = -way * reach + Vector3.UnitY * y;
+                var b = way * reach + Vector3.UnitY * (y + 0.05f);
+                Stick(a, b, 0.03f);
+                var fork = Vector3.Lerp(a, b, 0.62f);
+                var off = Vector3.Normalize(way + new Vector3(-way.Z, 0.35f, way.X) * (i % 2 == 0 ? 0.8f : -0.8f));
+                Stick(fork, fork + off * reach * 0.5f, 0.02f);
+                if (i % 2 == 0) Lathe(fork.X, fork.Z, new[] { (0.01f, y + 0.03f), (0.05f, y + 0.08f), (0.01f, y + 0.13f) }, 6, berry, White);
+            }
+        }
+
+        /// <summary>A Vespiquen's nest on a great trunk: the trunk itself, three swelling tiers of comb round its upper part, each with a row of dark cells, and honey run down the bark under them.</summary>
+        public void HoneyNest()
+        {
+            float high = MathF.Max(5f, h), r = MathF.Min(w, d) * 0.47f;
+            var trunk = kit.Face("mon.a.nest.trunk", 32, 64, c =>
+            {
+                c.Rect(0, 0, 32, 64, new Color(112, 82, 56, 255));
+                for (int x = 0; x < 32; x += 4) { c.VLine(x, 0, 64, new Color(76, 54, 38, 255)); c.VLine(x + 1, 0, 64, new Color(142, 108, 74, 255)); }
+                foreach (int x in new[] { 5, 13, 22 }) { int run = 26 + x; c.Rect(x, 0, 3, run, new Color(232, 164, 40, 255)); c.VLine(x, 0, run, new Color(252, 214, 104, 255)); c.Rect(x - 1, run - 3, 5, 4, new Color(232, 164, 40, 255)); }
+            });
+            var comb = kit.Face("mon.a.nest.comb", 48, 24, c =>
+            {
+                c.Rect(0, 0, 48, 24, new Color(236, 184, 72, 255));
+                c.HLine(0, 0, 48, new Color(252, 222, 130, 255));
+                c.HLine(0, 23, 48, new Color(170, 112, 36, 255));
+                for (int row = 0; row < 3; row++)
+                    for (int x = (row % 2) * 4; x < 48; x += 8) { c.Rect(x + 1, 3 + row * 7, 5, 5, new Color(140, 84, 28, 255)); c.Rect(x + 2, 4 + row * 7, 3, 3, new Color(84, 48, 22, 255)); }
+            });
+            Lathe(0, 0, new[] { (r * 0.62f, -0.4f), (r * 0.42f, high * 0.12f), (r * 0.34f, high * 0.45f) }, 9, trunk, White);
+            Lathe(0, 0, new[] { (r * 0.34f, high * 0.45f), (r * 0.4f, high) }, 9, trunk, White);
+            for (int t = 0; t < 3; t++)
+            {
+                float y0 = high * (0.46f + 0.16f * t), y1 = y0 + high * 0.15f, wide = r * (0.78f + (t == 1 ? 0.22f : 0f));
+                Lathe(0, 0, new[] { (r * 0.4f, y0 - high * 0.02f), (wide, y0 + high * 0.03f), (wide, y1 - high * 0.03f), (r * 0.4f, y1 + high * 0.01f) }, 10, comb, White);
+            }
+        }
+
         /// <summary>
         /// The Master Dojo's hall: one storey of plaster panels between dark posts on a stone footing, its front a row of
         /// paper screens lit after dark with the doors in the middle, under a deep skirt of green tiles whose corners lift and

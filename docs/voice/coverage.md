@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1942 | 1879 | 63 | 1 | 0 |
-| Scripts (`script:`) | 15354 | 14755 | 599 | 18 | 36 |
+| Scripts (`script:`) | 15514 | 14904 | 610 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 25758 | 25054 | 704 | 23 | 36 |
+| **All** | 25918 | 25203 | 715 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -21,19 +21,19 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 
 | What | Lines |
 |---|---|
-| a Pokémon's cry | 267 |
-| a question's answers | 1344 |
+| a Pokémon's cry | 270 |
+| a question's answers | 1367 |
 | a sign | 1820 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 337 |
-| the game's own voice (text) | 2762 |
+| the game's own voice (text) | 2831 |
 
 ## The cast
 
-- Named characters: 1099 voices (476 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1100 voices (477 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
 - Archetypes in use: 256, with 773 voices to cast (V5).
-- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 451.
+- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 463.
 
 ## Lines by voice
 
@@ -46,9 +46,9 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:clerk (any)` | 652 | 17 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 600 | 10 |
-| `look:lass (any)` | 575 | 22 |
+| `look:lass (any)` | 585 | 22 |
 | `look:youngster (any)` | 531 | 32 |
-| `@self` | 451 | 70 |
+| `@self` | 463 | 71 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
 | `look:scientist (any)` | 332 | 13 |
@@ -98,6 +98,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:camper (any)` | 82 | 0 |
 | `kanto_rival` | 79 | 0 |
 | `prof_laventon` | 79 | 2 |
+| `mustard` | 77 | 1 |
 | `waitress` | 76 | 0 |
 | `look:girl (any)` | 75 | 0 |
 | `class:veteran (any)` | 74 | 0 |
@@ -159,6 +160,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `mystery` | 43 | 4 |
 | `class:bird_keeper_gs (any)` | 42 | 0 |
 | `class:ruin_maniac (any)` | 42 | 0 |
+| `look:blackbelt (any)` | 42 | 1 |
 | `look:pokefan_f (any)` | 42 | 0 |
 | `waiter` | 42 | 0 |
 | `leon` | 41 | 1 |
@@ -206,6 +208,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:channeler (any)` | 32 | 0 |
 | `giovanni` | 32 | 2 |
 | `zinzolin` | 32 | 0 |
+| `honey` | 31 | 5 |
 | `kimono_girl` | 31 | 0 |
 | `look:linebacker (any)` | 31 | 0 |
 | `look:middle_aged_woman (any)` | 31 | 0 |

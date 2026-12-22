@@ -118,6 +118,8 @@ public partial class GameEngine
                 world?.Forget(map, cx * Map.ChunkTiles, cy * Map.ChunkTiles, Map.ChunkTiles, Map.ChunkTiles);
         MapDatabase.ApplyPresence(flow.Story.Has, forget: startOver);
         KeepTheRegionsPicture();
+        // The further Pokédexes the story has opened (plan 33 · GL8: the Isle of Armor's)
+        foreach (var region in RegionDatabase.All) flow.Pokedex.EnterLater(region, flow.Story.Has);
     }
 
     /// <summary>Whether the player came to this map from outdoors (<see cref="IScriptHost.CameInFromOutdoors"/>), set as they arrive.</summary>
@@ -1115,6 +1117,14 @@ public partial class GameEngine
         public TradeBoard? Board => game.flow.Board;
         public IReadOnlyList<string> RegionsEntered => game.RegionsEnteredNow();
         public bool RunHoldsTrades => game.RunHoldsTradesNow();
+
+        public bool Evolve(Pokemon pokemon, ItemData item)
+        {
+            var context = game.EvolutionContextNow();
+            context.Item = item;
+            return Evolution.Find(pokemon, EvolutionTrigger.UseItem, context) is { } evolution
+                && game.PlayEvolutions(new[] { new EvolutionRequest(pokemon, evolution, Cancellable: false) }, GameState.Overworld);
+        }
 
         public void ReceiveTraded(Pokemon received, Pokemon given)
         {
