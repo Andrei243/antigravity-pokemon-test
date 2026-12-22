@@ -273,6 +273,7 @@ public sealed class BattleRecordFile
                 // with, and in an SOS battle every ally a call can bring (docs/bug-hunt-2026-12-05.md, 2.11)
                 Caught = WildSpeciesOf(setup).Where(conditions.HasCaught).Select(s => s.DexNumber).Distinct().ToList(),
                 // What a critical capture reads, and the charms a battle reads (plan 40 · GE5)
+                Champion = conditions.Champion,
                 CaughtSpecies = conditions.CaughtSpecies,
                 CatchingCharm = conditions.CatchingCharm,
                 ExpCharm = conditions.ExpCharm,
@@ -377,6 +378,7 @@ public sealed class BattleRecordFile
                 InTheAir = Conditions.InTheAir,
                 Styles = Conditions.Styles,
                 TotemAura = Conditions.TotemAura,
+                Champion = Conditions.Champion,
                 CaughtSpecies = Conditions.CaughtSpecies,
                 CatchingCharm = Conditions.CatchingCharm,
                 ExpCharm = Conditions.ExpCharm,
@@ -661,6 +663,10 @@ public sealed class RecordedConditions
 
     /// <summary>The wild species met that the player had caught before, by their National Pokédex numbers (the Repeat Ball).</summary>
     public List<int> Caught { get; set; } = new();
+
+    /// <summary>The player was a Champion, whom every Pokémon obeys (the ruling of 2026-12-22). A file without it is of a battle fought by the Badges alone.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Champion { get; set; }
 
     /// <summary>How many species the player had caught (plan 40 · GE5), which a critical capture's chance is read by; a file without it, none.</summary>
     public int CaughtSpecies { get; set; }

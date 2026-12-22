@@ -224,6 +224,43 @@ public class RetryAndSuspendTests
     }
 
     [Fact]
+    public void ARoamersSuspendedBattleStillTellsTheRoamersHowItEnded()
+    {
+        Play(folder =>
+        {
+            // (found 2026-12-22, the sixteenth pass: the battle taken up was no longer one met in the field, so a Mesprit
+            // caught in it went on roaming, to be caught again)
+            var (engine, game) = Begun(retry: false, level: 60);
+            int slot = Roamers.SlotOf("Mesprit")!.Value;
+            Roamers.SetLoose(game.Encounters, slot, new Random(4));
+            game.Bag.AddItem(ItemDatabase.Get("Master Ball")!, 1);
+            Assert.True(game.Save());
+            game.StartWildBattle(new WildEncounterEntry { SpeciesName = "Mesprit", MinLevel = 50, MaxLevel = 50, Weight = 100, Roamer = slot });
+            Until(engine, () => game.State == GameState.Battle, "the battle");
+            var battle = game.Battle!;
+            Until(engine, () => battle.HUD.MenuState == BattleMenuState.Main, "the battle's menu", press: true);
+            Assert.True(game.CanSuspend);
+            game.RequestClose();
+            game.AnswerClose(CloseChoice.SuspendAndQuit);
+
+            var later = Headless();
+            later.ContinueGame(game.SaveSlot);
+            Until(later, () => later.Drive.State == GameState.Battle, "the battle taken up");
+            var taken = later.Drive.Battle!;
+            Until(later, () => taken.HUD.MenuState == BattleMenuState.Main, "its menu", press: true);
+            int balls = taken.PlayerInventory.GetQuantity(ItemDatabase.Get("Master Ball")!);
+            taken.UseBagItem("Master Ball");
+            string said = $"balls {balls}, menu {taken.HUD.MenuState}, waiting {taken.IsWaitingForConfirm}, says {taken.CurrentMessage}";
+            Until(later, () => taken.IsBattleOver, "the catch", press: true);
+            Assert.True(taken.Result == BattleResult.EnemyCaught, taken.Result + " (" + said + "): " + string.Join(" / ", taken.Core.Log.OfType<Said>().Select(s => s.Text)));
+            Until(later, () => later.Drive.State == GameState.Overworld, "the field after the catch", press: true);
+            Assert.Contains(later.Drive.OwnedPokemon, p => p.Species.Name == "Mesprit");
+            Assert.False(later.Drive.Encounters.Roamers[slot].Active, "The Mesprit caught still roams.");
+            Assert.Equal(Roamers.Captured, later.Drive.Story.Var(Roamers.StateVariable(slot)));
+        });
+    }
+
+    [Fact]
     public void ASuspendedBattleInWhichATaleWasToldIsTakenUpWithItsTales()
     {
         Play(folder =>

@@ -4,6 +4,7 @@ using System.Numerics;
 using Raylib_cs;
 using PokemonPlatinumEngine.Audio;
 using PokemonPlatinumEngine.Core;
+using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Graphics;
 using PokemonPlatinumEngine.Models;
 using PokemonPlatinumEngine.UI.Kit;
@@ -239,13 +240,13 @@ public sealed class EvolutionScreen
             if (p.Knows(move)) continue;
             if (p.TryLearn(move))
             {
-                Go(EvolutionPhase.MoveNotice, Text.Of("evolution.learned", ("pokemon", p.DisplayName), ("move", move)));
+                Go(EvolutionPhase.MoveNotice, Text.Of("evolution.learned", ("pokemon", p.DisplayName), ("move", LocalNames.Move(move))));
                 AudioManager.PlaySound("select");
                 return;
             }
             MoveToLearn = move;
             Cursor = 0;
-            Go(EvolutionPhase.MoveChoice, Text.Of("evolution.wantsToLearnBut", ("pokemon", p.DisplayName), ("move", move)));
+            Go(EvolutionPhase.MoveChoice, Text.Of("evolution.wantsToLearnBut", ("pokemon", p.DisplayName), ("move", LocalNames.Move(move))));
             return;
         }
         MoveToLearn = null;
@@ -256,16 +257,23 @@ public sealed class EvolutionScreen
     {
         var p = pokemon!;
         string move = MoveToLearn!;
+        // An HM's move can't be forgotten to make room: it is said, and the choice stays open
+        if (MoveTeaching.WhyNotForget(p, choice) is { } why)
+        {
+            Go(EvolutionPhase.MoveChoice, why);
+            AudioManager.PlaySound("error");
+            return;
+        }
         if (choice >= 0 && choice < p.Moves.Count)
         {
             string forgotten = p.Moves[choice].DisplayName;
             p.ReplaceMove(choice, move);
-            Go(EvolutionPhase.MoveNotice, Text.Of("evolution.forgotAndLearned", ("pokemon", p.DisplayName), ("forgotten", forgotten), ("move", move)));
+            Go(EvolutionPhase.MoveNotice, Text.Of("evolution.forgotAndLearned", ("pokemon", p.DisplayName), ("forgotten", forgotten), ("move", LocalNames.Move(move))));
             AudioManager.PlaySound("select");
         }
         else
         {
-            Go(EvolutionPhase.MoveNotice, Text.Of("evolution.didNotLearn", ("pokemon", p.DisplayName), ("move", move)));
+            Go(EvolutionPhase.MoveNotice, Text.Of("evolution.didNotLearn", ("pokemon", p.DisplayName), ("move", LocalNames.Move(move))));
             AudioManager.PlaySound("cancel");
         }
         MoveToLearn = null;

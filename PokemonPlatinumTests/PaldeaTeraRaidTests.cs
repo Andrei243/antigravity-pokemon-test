@@ -243,6 +243,39 @@ public class PaldeaTeraRaidTests
         Assert.Empty(again.Asked);
     }
 
+    [Theory]
+    [InlineData("CrystalAreaTwo1", "south_province_area_two", RegionDatabase.Paldea, "VAR_PALDEA_VERSION")]
+    [InlineData("DenRolling1", "wild_area_rolling_fields", RegionDatabase.Galar, "VAR_GALAR_VERSION")]
+    public void NoBallIsThrownAtARaidsBossInARunWithNoCatching(string script, string place, string region, string version)
+    {
+        // (the boss is a wild Pokémon; found 2026-12-22, the sixteenth pass)
+        int asked = 0;
+        for (uint day = 0; day < 60 && asked == 0; day++)
+        {
+            var story = new StoryState();
+            story.SetVar(version, 1);
+            var party = new Party();
+            party.Add(Mon("Fuecoco", 14, "Ember"));
+            var bag = new Inventory();
+            bag.AddItem(ItemDatabase.Get("Poké Ball")!, 3);
+            bag.AddItem(ItemDatabase.Get(BattleCore.TeraOrbItem)!, 1);
+            var host = new HeadlessScriptHost(story, party, bag) { Region = region, DayNumber = day, Rules = new RunRules { NoCatching = true } };
+            host.Answers.Enqueue(0);
+            host.Answers.Enqueue(0);
+            host.Rolls.Enqueue(0);
+            var runner = new ScriptRunner(ScriptLibrary.Default, host);
+            runner.Start(ScriptLibrary.Default.Find(script, place)!, null);
+            runner.RunToEnd();
+            Assert.Empty(host.Problems);
+            if (!host.Log.Any(l => l.StartsWith("raidbattle "))) continue;
+            asked++;
+            Assert.Single(party.Members);
+            Assert.Equal(3, bag.GetQuantity(ItemDatabase.Get("Poké Ball")!));
+            Assert.DoesNotContain(host.Asked, a => a.ToString()!.Contains("Throw a ball"));
+        }
+        Assert.Equal(1, asked);
+    }
+
     [Fact]
     public void EveryCrystalTriggerNamesACrystalAndItsGlowStandsWhereItsScriptSaysItIsLit()
     {

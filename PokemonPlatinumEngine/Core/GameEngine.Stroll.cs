@@ -49,7 +49,7 @@ public partial class GameEngine
     {
         var region = StrollCounter.Course(flow.Stroll.Course) is { } course ? RegionDatabase.Get(course.Region) : null;
         bool crossed = region != null && !string.Equals(region.Id, flow.BeganIn, StringComparison.OrdinalIgnoreCase);
-        return StrollCounter.EndMeet(flow.Stroll, meet, TrainerNumber, level => crossed ? region!.Levels?.Map(level) ?? level : level,
+        return StrollCounter.EndMeet(flow.Stroll, meet, TrainerNumber, level => crossed ? RegionLevels.Met(region!, flow.Story)?.Map(level) ?? level : level,
             Randomizer.For(flow.Run), GameClock.Today);
     }
 

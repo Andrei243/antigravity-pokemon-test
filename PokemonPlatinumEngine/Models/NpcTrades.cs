@@ -89,6 +89,8 @@ public static class NpcTrades
         var given = party.Members[slot];
         // An Egg is no species anyone asks for (GetPartyMonSpecies reads nothing from one; plan 06 · R15)
         if (given.IsEgg || given.Species.Name != trade.Wants) return null;
+        // A locked heart isn't traded until it opens (plan 44 · SD1); the script says why (ScriptRunner's trade)
+        if (HeartLock.Refuses(given, LockedUse.Trade)) return null;
         // HeartGold's girl in Blackthorn wants a female Dragonair, and takes no male one
         if (trade.WantsGender is { } wanted && given.Gender != wanted) return null;
         var received = Make(trade, given.Level, today);

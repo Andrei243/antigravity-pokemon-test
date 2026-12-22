@@ -53,6 +53,8 @@ public partial class GameEngine
         if (lead == null) return false;
         var seen = NearestWild(field);
         if (seen == null) return false;
+        // A roamer is the save's own Pokémon, met in its wary battle and never fought unseen (plan 46 · CP25b)
+        if (seen.RoamerSlot >= 0) return MeetOpenRoamer(field, seen);
         var wild = WildOfTheField(field, seen);
         // One higher than the lead, a shiny one, or any under the Nuzlocke (whose catches and burials are a real
         // battle's): met as walking into it would meet it
@@ -155,6 +157,8 @@ public partial class GameEngine
             FormName = form,
             MinLevel = seen.Level,
             MaxLevel = seen.Level,
+            // (a row of our own species at its own levels, as walking into it has it: plan 03 · D15)
+            Unmapped = seen.Slot.Ours,
             Nature = WildEncounterRules.NatureFor(lead, fieldRandom),
             Gender = WildEncounterRules.GenderFor(species, lead, fieldRandom)
         }, null);

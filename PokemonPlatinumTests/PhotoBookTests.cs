@@ -22,6 +22,21 @@ public class PhotoBookTests
         new() { File = $"photo-{n:000}.png", Place = "Sinnoh", Region = region, Day = new DateTime(2026, 11, 1).AddDays(n), Spot = spot };
 
     [Fact]
+    public void EveryPictureOfTheBookIsCutFromTheSafeAreaInOnePlace()
+    {
+        // The studio's and the photo tour's pictures were the whole canvas pressed into the book's shape, narrow on any
+        // screen that isn't 16:9 (rulings, "Other shapes of screen"; found 2026-12-22, the sixteenth pass)
+        string core = Path.Combine(Repository.Root, "PokemonPlatinumEngine", "Core");
+        var sizing = Directory.GetFiles(core, "*.cs").Where(f => File.ReadAllText(f).Contains("PhotoBook.Width, PhotoBook.Height)")).ToList();
+        string only = Assert.Single(sizing);
+        string text = File.ReadAllText(only);
+        int resize = text.IndexOf("PhotoBook.Width, PhotoBook.Height)", StringComparison.Ordinal);
+        Assert.Equal(resize, text.LastIndexOf("PhotoBook.Width, PhotoBook.Height)", StringComparison.Ordinal));
+        int crop = text.LastIndexOf("ImageCrop(ref image, SafePixels)", resize, StringComparison.Ordinal);
+        Assert.InRange(resize - crop, 1, 200);
+    }
+
+    [Fact]
     public void TheBookHoldsAHundredInOrderAndRoundTrips()
     {
         var book = new PhotoBook();

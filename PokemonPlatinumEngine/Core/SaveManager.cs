@@ -35,8 +35,12 @@ public sealed class SavedOpenPlace
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public bool? Cycling { get; set; }
 
-    public static SavedOpenPlace From(OpenWorld.OpenPlace place, bool mounted = false, bool cycling = false) =>
-        new() { Map = place.Map, X = place.Pos.X, Y = place.Pos.Y, Z = place.Pos.Z, Yaw = place.Yaw, Mounted = mounted ? true : null, Cycling = cycling ? true : null };
+    /// <summary>The name of the area stood in, for the save's card, which knows no open map; null in a save from before 2026-12-22.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? Area { get; set; }
+
+    public static SavedOpenPlace From(OpenWorld.OpenPlace place, bool mounted = false, bool cycling = false, string? area = null) =>
+        new() { Map = place.Map, X = place.Pos.X, Y = place.Pos.Y, Z = place.Pos.Z, Yaw = place.Yaw, Mounted = mounted ? true : null, Cycling = cycling ? true : null, Area = area };
 
     /// <summary>The place as the field takes it (a yaw out of range brought into a turn).</summary>
     public OpenWorld.OpenPlace ToPlace() => new(Map, new OpenWorld.OpenPos(X, Y, Z), Yaw);
@@ -102,7 +106,7 @@ public class SaveData
         if (OpenPlace is not { } place) return null;
         if (WorldVersion >= GalarRoute10 || !string.Equals(place.Map, GalarOpenMap, StringComparison.OrdinalIgnoreCase) || place.Z > WyndonFrom)
             return place;
-        return new SavedOpenPlace { Map = place.Map, X = place.X, Y = place.Y, Z = place.Z + WyndonMoved, Yaw = place.Yaw, Mounted = place.Mounted, Cycling = place.Cycling };
+        return new SavedOpenPlace { Map = place.Map, X = place.X, Y = place.Y, Z = place.Z + WyndonMoved, Yaw = place.Yaw, Mounted = place.Mounted, Cycling = place.Cycling, Area = place.Area };
     }
 
     public string PlayerName { get; set; } = "Lucas";

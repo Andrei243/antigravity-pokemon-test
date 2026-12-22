@@ -74,6 +74,8 @@ label HasSome
   ask "Would you like it back now?"
   if no goto Saving
   givemoney VAR_JOHTO_MOM_SAVINGS
+  # What the purse has no room for she keeps
+  if result >= 1 goto TooMuch
   setvar VAR_JOHTO_MOM_SAVINGS 0
   say "Here you are, every last bit of it. Spend it wisely, dear!"
 label Saving
@@ -84,3 +86,7 @@ label Saving
   say "All right. Just say the word if you change your mind."
 label Done
   return
+label TooMuch
+  setvar VAR_JOHTO_MOM_SAVINGS RESULT
+  say "Goodness, that's all your purse will hold! I'll look after the rest until you've room for it."
+  goto Saving

@@ -183,6 +183,8 @@ public partial class GameEngine
             Place = setup.Place,
             TrainerPeople = flow.BattleTrainers.Select(n => n.Key).OfType<string>().ToList(),
             Hooked = battleHooked,
+            Field = flow.FieldEncounter,
+            OpenRoamer = openRoamerMet >= 0 ? openRoamerMet : null,
             Restrictions = setup.Restrictions,
             Foe = ShownFoe(file)
         };
@@ -311,6 +313,9 @@ public partial class GameEngine
             return true;
         }
         flow.Battle = keptFor = battle;
+        // Met in the field still, so whoever waits to hear how it ends does (found 2026-12-22)
+        flow.FieldEncounter = suspension.Field;
+        openRoamerMet = suspension.OpenRoamer ?? -1;
         flow.BattleTrainers.Clear();
         foreach (var key in suspension.TrainerPeople)
             if (flow.Map.Everyone.FirstOrDefault(n => n.Key == key && n.TrainerData != null) is { } person) flow.BattleTrainers.Add(person);

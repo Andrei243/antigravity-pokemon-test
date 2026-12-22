@@ -25,7 +25,7 @@ public partial class GameEngine
     }
 
     /// <summary>The area the player stands in, by key, or the map's name where no area is (a room).</summary>
-    private string AreaKeyHere() => flow.Map.AreaAt(flow.Player.GridX, flow.Player.GridY)?.Key is { Length: > 0 } key ? key : flow.Map.Name;
+    private string AreaKeyHere() => flow.Open != null ? PlaceKey() : flow.Map.AreaAt(flow.Player.GridX, flow.Player.GridY)?.Key is { Length: > 0 } key ? key : flow.Map.Name;
 
     /// <summary>What a battle of the field that has ended counts for the board: a catch, and a trainer beaten (a rematch's team besides).</summary>
     private void TellTheBoardOfABattle(BattleEngine fought)

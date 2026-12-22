@@ -213,6 +213,29 @@ public class TrainerAiTests
     }
 
     [Fact]
+    public void ARoamersFlightIsInItsTurnBySpeedAfterABallIsThrown()
+    {
+        // BattleControllerPlayer_CalcTurnOrder: only the player's own RUN goes before everything; an item is next, and a
+        // roamer's flight is sorted with the moves (found 2026-12-22, the sixteenth pass: it went first, so no ball was
+        // ever thrown at a roamer nor any move used on it)
+        var ball = Special(BattleKind.Roamer, Of(Gender.Male, "Bidoof", 30, "Tackle"), Of(Gender.Male, "Mesprit", 50, "Confusion"));
+        ball.Submit(BattleChoice.UseItem(Mine, "Master Ball"));
+        Assert.Equal(BattleResult.EnemyCaught, ball.Result);
+
+        var quick = Of(Gender.Male, "Mesprit", 50, "Confusion");
+        var faster = Special(BattleKind.Roamer, Of(Gender.Male, "Electrode", 60, "Tackle"), quick);
+        Turn(faster);
+        Assert.Equal(BattleResult.EnemyFled, faster.Result);
+        Assert.True(quick.CurrentHP < quick.MaxHP, "The faster Pokémon's move never landed before the flight.");
+
+        var untouched = Of(Gender.Male, "Mesprit", 50, "Confusion");
+        var slower = Special(BattleKind.Roamer, Of(Gender.Male, "Bidoof", 30, "Tackle"), untouched);
+        Turn(slower);
+        Assert.Equal(BattleResult.EnemyFled, slower.Result);
+        Assert.Equal(untouched.MaxHP, untouched.CurrentHP);
+    }
+
+    [Fact]
     public void ABattleThatCantBeFledIsntFled()
     {
         var core = Special(BattleKind.Normal, Of(Gender.Male, "Bidoof", 30, "Tackle"), Of(Gender.Male, "Giratina", 47, "Shadow Claw"), cannotFlee: true);

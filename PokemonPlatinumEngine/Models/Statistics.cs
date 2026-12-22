@@ -74,9 +74,10 @@ public sealed class Statistics
 
     /// <summary>
     /// Counts a battle of the field once it is over: a wild or a trainer's, by its result. A catch is counted
-    /// by <see cref="Catches"/> and nothing else; a defeat is a whiteout too.
+    /// by <see cref="Catches"/> and nothing else; a defeat is a whiteout too, unless the story goes on from it
+    /// (<paramref name="goesOn"/>: a script's <c>canlose</c>).
     /// </summary>
-    public void CountBattle(BattleResult result, bool trainer, bool caughtNewSpecies = false)
+    public void CountBattle(BattleResult result, bool trainer, bool caughtNewSpecies = false, bool goesOn = false)
     {
         string? key = (trainer, result) switch
         {
@@ -92,7 +93,7 @@ public sealed class Statistics
         if (key == null) return;
         Count(key);
         if (key == Catches && caughtNewSpecies) Count(NewSpecies);
-        if (result == BattleResult.PlayerDefeat) Count(Whiteouts);
+        if (result == BattleResult.PlayerDefeat && !goesOn) Count(Whiteouts);
     }
 
     /// <summary>The counters as the save keeps them: null while nothing is counted.</summary>

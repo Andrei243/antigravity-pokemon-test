@@ -114,6 +114,48 @@ public class CardDesignTests
         Assert.Equal(new[] { a }, new CardDesign().ShownOf(new[] { a }, owned));
     }
 
+    [Fact]
+    public void OneOfTheSixThatIsAwayKeepsItsPlaceUntilAnotherIsWantedThere()
+    {
+        // (found 2026-12-22, the sixteenth pass: one left at the Day Care held the sixth place with nothing to show for it,
+        // and no other could be chosen)
+        var screen = Designer(out var candidates);
+        var away = Guid.NewGuid();
+        screen.Design.Shown = candidates.Take(5).Select(c => c.Id).Prepend(away).ToList();
+        while (screen.Row != CardDesignRow.Shown) screen.Move(1);
+        screen.Confirm();
+        for (int i = 0; i < 6; i++) screen.Move(1);
+        screen.Confirm();
+        Assert.True(screen.IsShown(candidates[6].Id));
+        Assert.Equal(candidates.Take(5).Select(c => c.Id).Append(candidates[6].Id), screen.Design.Shown!);
+        // With six on show who are all here, a seventh is refused as ever
+        screen.Move(1);
+        screen.Confirm();
+        Assert.Equal(6, screen.Design.Shown!.Count);
+        Assert.False(screen.IsShown(candidates[7].Id));
+    }
+
+    [Fact]
+    public void ASaveKeepsTheSixsWhoAreOnlyAway()
+    {
+        Headless.Play(engine =>
+        {
+            // On a job, or in the Stroll Counter: the player's still (found 2026-12-22, the sixteenth pass)
+            Headless.PastTheOpening(engine);
+            var game = engine.Drive;
+            var (worker, walker, gone) = (new Pokemon(PokemonDatabase.Get("Bidoof")!, 9), new Pokemon(PokemonDatabase.Get("Starly")!, 9), Guid.NewGuid());
+            game.Boxes.Store(worker);
+            game.Boxes.Store(walker);
+            game.GiveIds();
+            game.Flow.CardDesign = new CardDesign { Shown = new List<Guid> { worker.Id, walker.Id, gone } };
+            game.Boxes.Release(worker, game.Party);
+            Assert.NotNull(game.JobBoard.Post(worker, JobKind.Errand, 4, GameClock.Moment));
+            game.Boxes.Release(walker, game.Party);
+            game.Stroll.Pokemon = SavedPokemonData.FromPokemon(walker);
+            Assert.Equal(new[] { worker.Id, walker.Id }, game.BuildSave().CardDesign!.Shown);
+        });
+    }
+
     private static CardDesignScreen Designer(out List<CardCandidate> candidates)
     {
         candidates = Enumerable.Range(0, 8).Select(i =>

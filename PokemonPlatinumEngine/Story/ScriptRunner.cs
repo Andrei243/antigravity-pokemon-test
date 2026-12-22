@@ -723,8 +723,14 @@ public sealed partial class ScriptRunner
                 host.Milestone(AutosaveMoment.Badge);
                 break;
             case Op.GiveMoney:
-                host.Money += Math.Max(0, i.Other.Length > 0 ? Value(i.Other) : i.Number);
+            {
+                int given = Math.Max(0, i.Other.Length > 0 ? Value(i.Other) : i.Number);
+                int held = host.Money;
+                host.Money += given;
+                // A sum kept in a variable (Mom's savings): what the purse had no room for, so whoever keeps it can go on doing so
+                if (i.Other.Length > 0) Result = Math.Max(0, given - (host.Money - held));
                 break;
+            }
             case Op.TakeMoney:
             {
                 int amount = Math.Max(0, i.Other.Length > 0 ? Value(i.Other) : i.Number);
@@ -1332,6 +1338,13 @@ public sealed partial class ScriptRunner
                     break;
                 }
                 // The Pokémon chosen last (choosepokemon's RESULT) for the trade's: 1 if it was the one asked for
+                // (a locked heart is told of in its own words before the script says it isn't the one asked for)
+                if (Result >= 0 && Result < host.Party.Count && HeartLock.WhyNot(host.Party.Members[Result], LockedUse.Trade) is { } lockedHeart)
+                {
+                    host.Say(null, new List<string> { lockedHeart });
+                    Result = 0;
+                    break;
+                }
                 Result = host.Trade(i.Name, Result) ? 1 : 0;
                 break;
 

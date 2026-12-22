@@ -3,6 +3,7 @@ using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Models;
 using PokemonPlatinumEngine.Overworld;
 using PokemonPlatinumEngine.UI;
+using PokemonPlatinumEngine.Story;
 using PokemonPlatinumEngine.UI.Kit;
 
 namespace PokemonPlatinumTests;
@@ -69,6 +70,95 @@ public class PartyToolsTests
         Assert.True(p.Knows(move));
         Assert.DoesNotContain(move, Relearning.MovesFor(p));
         Assert.False(Relearning.Teach(p, "Splash"), "a move off its list can't be remembered");
+    }
+
+    /// <summary>REMEMBER makes no room of an HM's move (found 2026-12-22, the sixteenth pass): it says so, and the choice stays open.</summary>
+    [Fact]
+    public void AnHmsMoveIsNotForgottenForOneRemembered()
+    {
+        var p = Turtwig(30, "Tackle", "Cut", "Leer", "Growl");
+        var (screen, team) = Menu(p);
+        Choose(screen, team, PartyActionKind.Remember);
+        string move = screen.RememberMoves[0];
+        screen.Confirm(team);
+        Assert.Equal(move, screen.ForgetFor);
+        screen.MoveRemember(1);
+        screen.Confirm(team);
+        Assert.Equal(new[] { "Tackle", "Cut", "Leer", "Growl" }, p.Moves.Select(m => m.Name));
+        Assert.Equal(move, screen.ForgetFor);
+        Assert.Equal(MoveTeaching.WhyNotForget(p, 1), screen.Prompt);
+        Assert.False(Relearning.Teach(p, move, 1));
+
+        screen.MoveRemember(1);
+        screen.Confirm(team);
+        Assert.Equal(new[] { "Tackle", "Cut", move, "Growl" }, p.Moves.Select(m => m.Name));
+    }
+
+    /// <summary>
+    /// Keldeo is Resolute while it knows Secret Sword, however it came by it or lost it: REMEMBER and the Move Deleter left its
+    /// form as it was until the next battle (found 2026-12-22, the sixteenth pass).
+    /// </summary>
+    [Fact]
+    public void ATypeAndAStatAPersonNamesAreInTheLanguageChosen()
+    {
+        // The guitarist's Hidden Power and the Battle Tower's judge (found 2026-12-22, the sixteenth pass)
+        try
+        {
+            Text.Use("ro");
+            var bidoof = Scenario.Mon("Bidoof", 20, "Tackle");
+            bidoof.IvAttack = 31;
+            bidoof.IvHP = bidoof.IvDefense = bidoof.IvSpAttack = bidoof.IvSpDefense = bidoof.IvSpeed = 3;
+            var library = ScriptLibrary.FromSources(("test", """
+                script S
+                  gamecorner hiddenpower
+                  text "Type {thing}"
+                  setvar VAR_TEST 0
+                  frontier judge
+                  text "Stat {thing}"
+                """), ("common", ""));
+            var host = new HeadlessScriptHost();
+            host.Party.Add(bidoof);
+            host.Party.Add(bidoof.Clone());
+            host.Party.Add(bidoof.Clone());
+            var runner = new ScriptRunner(library, host);
+            runner.Start(library.All.First(s => s.File == "test"));
+            runner.RunToEnd();
+            Assert.Empty(host.Problems);
+            var type = PokemonPlatinumEngine.Battle.Sim.BattleCore.HiddenPowerType(bidoof);
+            Assert.NotEqual(type.ToString(), Words.Type(type));
+            Assert.Contains(host.Transcript, t => t.Text == $"Type {Words.Type(type)}");
+            Assert.NotEqual("Attack", Words.Stat(StatType.Attack));
+            Assert.Contains(host.Transcript, t => t.Text == $"Stat {Words.Stat(StatType.Attack)}");
+        }
+        finally { Text.Use("en"); }
+    }
+
+    [Fact]
+    public void KeldeosFormGoesWithSecretSwordRememberedAndDeleted()
+    {
+        var keldeo = Scenario.Mon("Keldeo", 60, "Surf");
+        if (!Relearning.MovesFor(keldeo).Contains("Secret Sword")) keldeo = Scenario.Mon("Keldeo", 100, "Surf");
+        Assert.Contains("Secret Sword", Relearning.MovesFor(keldeo));
+        Assert.True(Relearning.Teach(keldeo, "Secret Sword"));
+        Assert.Equal("Keldeo-Resolute", keldeo.Form);
+        MoveTutors.Forget(keldeo, keldeo.Moves.FindIndex(m => m.Name == "Secret Sword"));
+        Assert.Null(keldeo.Form);
+    }
+
+    /// <summary>A move is told of by the name of the language chosen, as every other line says it: a TM's line and an evolution's wrote the English one.</summary>
+    [Fact]
+    public void AMoveLearnedIsToldInTheLanguageChosen()
+    {
+        string tag = Text.Current;
+        try
+        {
+            Text.Use("fr");
+            string name = LocalNames.Move("Tackle");
+            Assert.NotEqual("Tackle", name);
+            var p = Turtwig(5, "Withdraw");
+            Assert.Contains(name, MoveTeaching.Learn(p, "Tackle"));
+        }
+        finally { Text.Use(tag); }
     }
 
     [Fact]

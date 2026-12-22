@@ -238,6 +238,12 @@ public partial class BattleEngine
                 Interlude(Text.Of("battle.whichMoveShouldForget", ("pokemon", p.DisplayName)));
                 Open(LearnStep.Choose, Text.Of("battle.whichMoveShouldForget", ("pokemon", p.DisplayName)));
                 break;
+            // An HM's move can't be forgotten to make room (MoveTeaching.WhyNotForget): it is said, and asked again
+            case LearnStep.Choose when MoveTeaching.WhyNotForget(p, answer) is { } why:
+                AudioManager.PlaySound("error");
+                Interlude(why);
+                Open(LearnStep.Choose, Text.Of("battle.whichMoveShouldForget", ("pokemon", p.DisplayName)));
+                break;
             case LearnStep.Choose when answer >= 0 && answer < p.Moves.Count:
             {
                 AudioManager.PlaySound("select");

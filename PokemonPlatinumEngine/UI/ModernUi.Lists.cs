@@ -401,13 +401,14 @@ internal static partial class ModernUi
     /// <summary>A slot as its tag and its caption name it: SLOT 2.</summary>
     public static string SlotLabel(int slot) => Text.Of("saving.slot", ("slot", slot));
 
-    /// <summary>The place a game was saved in, as its card names it.</summary>
     /// <summary>The name of the badge in that place of the row of the region a save was made in, for its own look.</summary>
     private static string? BadgeNameOf(SaveData save, int place) =>
         RegionDatabase.Get(save.RegionId)?.BadgeNames is { } names && place < names.Count ? names[place] : null;
 
+    /// <summary>The place a game was saved in, as its card names it: in an open map its area, not the last room left.</summary>
     public static string PlaceOf(SaveData save)
     {
+        if (save.OpenPlace?.Area is { Length: > 0 } area) return LocalNames.PlaceShown(null, area);
         var place = save.Place();
         return MapDatabase.Get(place.Map).ShownNameAt(place.X, place.Y);
     }

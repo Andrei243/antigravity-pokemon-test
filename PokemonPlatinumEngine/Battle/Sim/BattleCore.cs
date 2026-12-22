@@ -1138,16 +1138,19 @@ public sealed partial class BattleCore : IBattleContext
     private static int Number(Battler b) => b.Place.Number;
 
     /// <summary>
-    /// The order of a turn, as the original works it out: running first; then items and switches, in the order
-    /// of the places; then the moves, by priority, a Quick Claw or Custap Berry, a Lagging Tail, Stall and Speed,
-    /// with a coin for Pokémon of equal Speed.
+    /// The order of a turn, as the original works it out: the player's running first (in a link battle, or against a
+    /// trainer, either side's); then items and switches, in the order of the places; then the moves, by priority, a
+    /// Quick Claw or Custap Berry, a Lagging Tail, Stall and Speed, with a coin for Pokémon of equal Speed. A wild
+    /// Pokémon that runs does so among the moves: the original's roamer chooses its flight in the place of a move
+    /// (<c>COMMAND_SELECTION_MOVE_SELECT</c>'s fifth, its selected command still <c>PLAYER_INPUT_FIGHT</c>), so a ball
+    /// is thrown at it first and whoever is faster acts first (found 2026-12-22: it was gone before either).
     /// </summary>
     private List<Act> Order(List<Act> acts)
     {
         foreach (var act in acts) ItemsInTheOrder(act);
 
         var byPlace = acts.OrderBy(a => Number(a.User)).ToList();
-        var runner = byPlace.FirstOrDefault(a => a.Choice.Kind == ChoiceKind.Run);
+        var runner = byPlace.FirstOrDefault(a => a.Choice.Kind == ChoiceKind.Run && (a.User.IsPlayerSide || IsTrainerBattle));
         if (runner != null) return byPlace.Where(a => a == runner).Concat(byPlace.Where(a => a != runner)).ToList();
 
         // A triple battle's shifts go with the switches, before any move (plan 14 · B6)
@@ -1157,12 +1160,15 @@ public sealed partial class BattleCore : IBattleContext
         {
             for (int j = i + 1; j < order.Count; j++)
             {
-                if (order[i].Choice.Kind != order[j].Choice.Kind) continue;
+                if (KindInTheOrder(order[i]) != KindInTheOrder(order[j])) continue;
                 if (GoesAfter(order[i], order[j])) (order[i], order[j]) = (order[j], order[i]);
             }
         }
         return order;
     }
+
+    /// <summary>What an action is compared with in the turn's order: a wild Pokémon's flight with the moves.</summary>
+    private static ChoiceKind KindInTheOrder(Act act) => act.Choice.Kind == ChoiceKind.Run ? ChoiceKind.Fight : act.Choice.Kind;
 
     private readonly int[] speedRolls;
 
@@ -1566,6 +1572,27 @@ public sealed partial class BattleCore : IBattleContext
 
     private void End(BattleResult result)
     {
+        GiveBackWhatWasTheBattles();
+        if (result == BattleResult.PlayerVictory && !Frontier && !NoRewards) PickUp();
+        // Burmy takes the cloak of the ground it fought on (BattleSystem_SetBurmyForm; not in the Great Marsh or Pal Park)
+        if (Kind is not (BattleKind.Safari or BattleKind.PalPark or BattleKind.CatchingLesson) && !Frontier)
+            FormRules.CloakBurmy(sentOut, Conditions.Terrain);
+        Result = result;
+        Emit(new Ended(result));
+    }
+
+    /// <summary>
+    /// The battle left where it stands, by whoever fights it on the player's own Pokémon and stops before its end (a
+    /// Let's Go broken off at its last turn): what it changed for itself is given back, as at an end, and there is no
+    /// result, no word and nothing found. Nothing is asked of the battle afterwards.
+    /// </summary>
+    internal void LeaveOff()
+    {
+        if (Result == BattleResult.None) GiveBackWhatWasTheBattles();
+    }
+
+    private void GiveBackWhatWasTheBattles()
+    {
         // Whatever a move changed for the battle is put back (the original's party data was never touched), and
         // a knocked-off item is in its holder's hands again
         // A Dynamax ends with the battle (plan 06 · R22)
@@ -1583,12 +1610,6 @@ public sealed partial class BattleCore : IBattleContext
         TakeOffMasks();
         foreach (var (pokemon, item) in knockedOff) pokemon.HeldItem ??= item;
         knockedOff.Clear();
-        if (result == BattleResult.PlayerVictory && !Frontier && !NoRewards) PickUp();
-        // Burmy takes the cloak of the ground it fought on (BattleSystem_SetBurmyForm; not in the Great Marsh or Pal Park)
-        if (Kind is not (BattleKind.Safari or BattleKind.PalPark or BattleKind.CatchingLesson) && !Frontier)
-            FormRules.CloakBurmy(sentOut, Conditions.Terrain);
-        Result = result;
-        Emit(new Ended(result));
     }
 
     /// <summary>What Pickup finds, from the commonest up: the table slides up a row every ten levels (the original's <c>sCommonPickupItems</c>).</summary>

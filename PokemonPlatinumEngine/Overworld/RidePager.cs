@@ -69,6 +69,14 @@ public static class RidePager
     /// <summary>Whether a species is a ride over the water.</summary>
     public static bool IsWaterRide(string? species) => WaterRideOf(species) != null;
 
+    /// <summary>The ride a tile is crossed on and on nothing else (<see cref="FieldMovement.Step"/>): Route 17's drifts, Alola's rough ground; null for any other.</summary>
+    public static string? OnlyRideOver(TileBehavior behaviour) => behaviour switch
+    {
+        TileBehavior.SnowDrift => "Mamoswine",
+        TileBehavior.RoughGround => "Mudsdale",
+        _ => null
+    };
+
     /// <summary>Whether a ride gallops over rough ground (Mudsdale's Gallop, <see cref="TileBehavior.RoughGround"/>).</summary>
     public static bool CrossesRoughGround(string? species) => string.Equals(species, "Mudsdale", StringComparison.OrdinalIgnoreCase);
 

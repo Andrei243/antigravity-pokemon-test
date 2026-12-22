@@ -326,8 +326,11 @@ public static class StudioFilms
     public static int BoxOffice(StudioFilm film, int stars) =>
         stars * stars * 1200 + film.Genre switch { "ghost" => 900, "heist" => 1500, "detective" => 1100, "race" => 1800, _ => 1000 };
 
-    /// <summary>The file a film's best take is kept in, in the Vs. Recorder's folder: <c>studio-&lt;id&gt;.json</c>.</summary>
-    public static string TakeFileName(string film) => $"studio-{film}.json";
+    /// <summary>The file a slot's best take of a film is kept in, in the Vs. Recorder's folder: <c>studio-&lt;id&gt;-&lt;slot&gt;.json</c>.</summary>
+    public static string TakeFileName(string film, int slot) => $"studio-{film}-{slot}.json";
+
+    /// <summary>The file every slot's best take of a film shared before 2026-12-22: shown where the slot has none of its own.</summary>
+    public static string SharedTakeFileName(string film) => $"studio-{film}.json";
 }
 
 /// <summary>What a save keeps of the studio (<see cref="Core.SaveData.Studio"/>): null while no film has been shot.</summary>

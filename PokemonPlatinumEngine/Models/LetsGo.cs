@@ -130,6 +130,9 @@ public sealed class LetsGoBattle
         while (core.Request is { } request && core.Turn < MostTurns)
             core.Submit(Answer(core, request));
         var file = opening.Closing(core, DateTime.UnixEpoch) ?? throw new InvalidOperationException("A Let's Go battle's chance is its own BattleRandom");
+        // Broken off, it never came to its end, where a Transform, a knocked-off item or a busted disguise is given back:
+        // the lead is the team's own Pokémon, no copy (found 2026-12-22, a Ditto left as what it had turned into)
+        core.LeaveOff();
         return Read(core, file, lead);
     }
 

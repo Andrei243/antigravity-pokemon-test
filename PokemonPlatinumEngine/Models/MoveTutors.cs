@@ -238,7 +238,7 @@ public static class MoveTutors
 
     /// <summary>The moves of a Lounge 7 tutor a Pokémon may learn and doesn't know.</summary>
     public static List<(string Move, int Points, string Kin)> FrontierTeachable(Pokemon p, string side) =>
-        p.IsEgg || !FrontierLounge.TryGetValue(side, out var moves) ? new()
+        p.IsEgg || HeartLock.Refuses(p, LockedUse.Teach) || !FrontierLounge.TryGetValue(side, out var moves) ? new()
         : moves.Where(m => !p.Knows(m.Move) && (Legality.CanLearn(p.Species, m.Move) || Legality.CanLearn(p.Species, m.Kin))).ToList();
 
     /// <summary>The flag a Kanto tutor sets once their move is taught (FireRed's <c>FLAG_TUTOR_MEGA_PUNCH</c>).</summary>
@@ -250,7 +250,7 @@ public static class MoveTutors
         p == null ? TutorAnswer.Nobody
         : p.IsEgg ? TutorAnswer.Egg
         : p.Knows(move) ? TutorAnswer.Knows
-        : !Kanto.TryGetValue(move, out var kin) || !(Legality.CanLearn(p.Species, move) || Legality.CanLearn(p.Species, kin)) ? TutorAnswer.NotAble
+        : HeartLock.Refuses(p, LockedUse.Teach) || !Kanto.TryGetValue(move, out var kin) || !(Legality.CanLearn(p.Species, move) || Legality.CanLearn(p.Species, kin)) ? TutorAnswer.NotAble
         : TutorAnswer.Able;
 
     /// <summary>
@@ -264,6 +264,8 @@ public static class MoveTutors
         if (!CanForget(p) || slot < 0 || slot >= p.Moves.Count) throw new ArgumentOutOfRangeException(nameof(slot), "A Pokémon keeps its last move");
         string name = p.Moves[slot].Name;
         p.Moves.RemoveAt(slot);
+        // (Keldeo's form goes with Secret Sword)
+        FormRules.ByMoves(p);
         return name;
     }
 }
