@@ -305,3 +305,7 @@ The faults wave 120's passes saw and left, shot again.
 ## Timed (2026-12-20)
 
 - `profile` has two Galar scenes now (`GalarProfile` in `Modes/Paldea.cs`, `SHOTS_ONLY=galar`): `galar_wild_area`, the meet-up spot from its area's middle after five seconds for its Pokémon to come out, and `galar_motostoke`, the town from the top of its steps, both by day. On the Windows machine at 1920×1080 High, before / after / before again (plan 34's "Timed (2026-12-20)" has the change): the Wild Area's floor 7.10 / 7.01 / 7.11 ms (median 7.41 / 7.17 / 7.43; shadows 2.0 ms over 1.0M triangles, foliage 1.04, terrain 0.97, the people 0.71 to 0.39 ms), Motostoke's 7.09 / 6.77 / 7.10 (terrain 1.39 over 317 pieces, shadows 1.77; the people 0.52 to 0.18). Both under the 8 ms budget by the floor; the Wild Area's 90th percentile (8.4 to 8.7) is over it.
+
+## Romanian (2026-12-22)
+
+- Every open place's people of this region (names, lines, trainers' words) are in `Data/text/ro/world/<key>.json` (plan 17 · N4, `TextSources.OpenPlaces`); a place or person added later is listed by `tools/TextTool -- extract ro --update` and translated the same way.

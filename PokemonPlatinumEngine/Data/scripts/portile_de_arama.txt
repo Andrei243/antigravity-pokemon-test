@@ -7,12 +7,15 @@
 script Stonecarver
   speaker "Stonecarver"
   if flag FLAG_CARPATHIA_PORTILE_STONE goto Given
+  camera look portile_face 1.2
   say "Every spring I climb down on a rope and clear the moss out of his eyes. My father did it before me, and his father before him."
   say "Nobody knows who carved him first. We only keep him tidy. Here, a chip of the cliff, from round his beard. Hard as anything."
   give "Hard Stone" 1
   setflag FLAG_CARPATHIA_PORTILE_STONE
   end
 label Given
+  # He turns the player's eyes up to the face, which the camera's usual look from the terrace cuts at its beard
+  camera look portile_face 1.2
   say "In the morning the sun comes round the east wall and lights him up all at once. That's when the vultures leave their nests and circle him."
   end
 

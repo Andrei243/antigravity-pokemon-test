@@ -1,0 +1,51 @@
+{
+  "people": {
+    "student_dario": {
+      "dialog": {
+        "en": [
+          "Sand in my boots, sand in my lunch, sand in my Poké Balls. A battle will take my mind off it!",
+          "At least the sand broke my fall."
+        ],
+        "text": [
+          "Nisip în ghete, nisip în prânz, nisip în Poké Ball-uri. O luptă mă va ajuta să uit de el!",
+          "Măcar nisipul mi-a amortizat căzătura."
+        ]
+      },
+      "before": {
+        "en": [
+          "Sand in my boots, sand in my lunch, sand in my Poké Balls. A battle will take my mind off it!"
+        ],
+        "text": [
+          "Nisip în ghete, nisip în prânz, nisip în Poké Ball-uri. O luptă mă va ajuta să uit de el!"
+        ]
+      },
+      "after": {
+        "en": [
+          "At least the sand broke my fall."
+        ],
+        "text": [
+          "Măcar nisipul mi-a amortizat căzătura."
+        ]
+      }
+    },
+    "desert_hiker": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumețul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "North is Cascarrafa and its falls. East, the road runs on through the West Province to Medali. Take water either way."
+        ],
+        "text": [
+          "La nord e Cascarrafa cu cascadele ei. La est, drumul continuă prin Provincia de Vest până la Medali. Ia apă cu tine, oricum ai merge."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

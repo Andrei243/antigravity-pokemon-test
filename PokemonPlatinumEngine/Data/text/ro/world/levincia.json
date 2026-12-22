@@ -1,0 +1,71 @@
+{
+  "people": {
+    "hidden_wattrel_1": {
+      "name": {
+        "en": [
+          "Wattrel"
+        ],
+        "text": [
+          "Wattrel"
+        ]
+      }
+    },
+    "hidden_wattrel_2": {
+      "name": {
+        "en": [
+          "Wattrel"
+        ],
+        "text": [
+          "Wattrel"
+        ]
+      }
+    },
+    "hidden_wattrel_3": {
+      "name": {
+        "en": [
+          "Wattrel"
+        ],
+        "text": [
+          "Wattrel"
+        ]
+      }
+    },
+    "levincia_fan": {
+      "name": {
+        "en": [
+          "Fan"
+        ],
+        "text": [
+          "Admiratorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Iono's stream starts any minute! If you're taking on her gym, you'll be on it. Everyone will see!"
+        ],
+        "text": [
+          "Transmisiunea lui Iono începe în orice clipă! Dacă îi iei sala, vei fi în ea. Toți te vor vedea!"
+        ]
+      }
+    },
+    "levincia_worker": {
+      "name": {
+        "en": [
+          "Worker"
+        ],
+        "text": [
+          "Muncitorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The power plant keeps every light in this city burning all night. Some of us would like to sleep."
+        ],
+        "text": [
+          "Centrala electrică ține aprinse toate luminile orașului toată noaptea. Unii dintre noi am vrea să dormim."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

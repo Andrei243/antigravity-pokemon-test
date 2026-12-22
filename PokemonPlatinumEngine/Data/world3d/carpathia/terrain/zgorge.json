@@ -33,6 +33,8 @@
     { "kind": "channel", "name": "the great river's bed along Route 15", "points": [[-884, 750], [-820, 754], [-740, 756], [-640, 751], [-540, 752], [-460, 754]], "width": 40, "depth": 3.2 }
   ],
   "paint": [
+    // The carved face bare stone all over, no turf on its brow or its cap
+    { "cover": "Rock", "polygon": [[-1005, 729], [-965, 729], [-965, 750], [-1005, 750]], "minY": 1.5, "maxY": 44 },
     // The old bridge's deck and parapets: dressed stone, never the banks' lawn (the first paint that holds a vertex wins)
     { "cover": "Paving", "polygon": [[-872.5, 720.5], [-863.5, 720.5], [-863.5, 783.5], [-872.5, 783.5]], "minY": 3.8, "maxY": 5.4 },
     // The route's long grass on the north bank and on the south bank's meadow, where wild Pokémon live, on its level

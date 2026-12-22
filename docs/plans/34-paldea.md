@@ -791,3 +791,7 @@ Snacksworth's legendaries (PD11); the new lines' voices.
 - In the `mesagoza_plaza` marker's view, before the café: a flower stall with its seller, a plane tree over a flower bed with a bench, a lamp; two narrow town houses flank the great stairs' foot.
 - Cabo Poco: six whitewashed cottages along the lane and over the cliffs, a well, three washing lines, planters, lamps and two stone walls; four neighbours and a Lechonk.
 - Rulings, "Galar's and Paldea's first towns made fuller"; style guide, "Town pieces".
+
+## Romanian (2026-12-22)
+
+- Every open place's people of this region (names, lines, trainers' words) are in `Data/text/ro/world/<key>.json` (plan 17 · N4, `TextSources.OpenPlaces`); a place or person added later is listed by `tools/TextTool -- extract ro --update` and translated the same way.

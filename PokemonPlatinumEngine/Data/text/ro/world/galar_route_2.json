@@ -1,0 +1,161 @@
+{
+  "people": {
+    "youngster_alfie": {
+      "dialog": {
+        "en": [
+          "You've got a Pokémon! So have I. That means we battle, that's the rule!",
+          "Fair enough. You and your Pokémon are better friends than we are, for now."
+        ],
+        "text": [
+          "Ai un Pokémon! Și eu. Asta înseamnă că luptăm, așa e regula!",
+          "Cum să nu. Tu și Pokémonul tău sunteți prieteni mai buni decât suntem noi, deocamdată."
+        ]
+      },
+      "before": {
+        "en": [
+          "You've got a Pokémon! So have I. That means we battle, that's the rule!"
+        ],
+        "text": [
+          "Ai un Pokémon! Și eu. Asta înseamnă că luptăm, așa e regula!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Fair enough. You and your Pokémon are better friends than we are, for now."
+        ],
+        "text": [
+          "Cum să nu. Tu și Pokémonul tău sunteți prieteni mai buni decât suntem noi, deocamdată."
+        ]
+      }
+    },
+    "lass_poppy": {
+      "dialog": {
+        "en": [
+          "My Chewtle bites anything that moves. Including you, if you're not careful!",
+          "Ow, ow. I think it bit me that time."
+        ],
+        "text": [
+          "Chewtle al meu mușcă tot ce se mișcă. Inclusiv pe tine, dacă nu ești atent!",
+          "Au, au. Cred că m-a mușcat de data asta."
+        ]
+      },
+      "before": {
+        "en": [
+          "My Chewtle bites anything that moves. Including you, if you're not careful!"
+        ],
+        "text": [
+          "Chewtle al meu mușcă tot ce se mișcă. Inclusiv pe tine, dacă nu ești atent!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Ow, ow. I think it bit me that time."
+        ],
+        "text": [
+          "Au, au. Cred că m-a mușcat de data asta."
+        ]
+      }
+    },
+    "youngster_reggie": {
+      "dialog": {
+        "en": [
+          "I'm off on the gym challenge next year. You can be my warm-up!",
+          "Warm-up's over. I think I need more of one."
+        ],
+        "text": [
+          "Anul viitor plec în turul sălilor. Poți să-mi fii încălzirea!",
+          "Încălzirea s-a terminat. Cred că mai am nevoie de una."
+        ]
+      },
+      "before": {
+        "en": [
+          "I'm off on the gym challenge next year. You can be my warm-up!"
+        ],
+        "text": [
+          "Anul viitor plec în turul sălilor. Poți să-mi fii încălzirea!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Warm-up's over. I think I need more of one."
+        ],
+        "text": [
+          "Încălzirea s-a terminat. Cred că mai am nevoie de una."
+        ]
+      }
+    },
+    "hop_garden2": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Right then! Let's see whose Pokédex fills up first!"
+        ],
+        "text": [
+          "Așa! Să vedem al cui Pokédex se umple primul!"
+        ]
+      }
+    },
+    "hop_lake": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Look at the stars over the water! Something's going to happen tonight, I can feel it."
+        ],
+        "text": [
+          "Uită-te la stelele de deasupra apei! Se va întâmpla ceva în seara asta, simt."
+        ]
+      }
+    },
+    "magnolia_lake": {
+      "name": {
+        "en": [
+          "Prof. Magnolia"
+        ],
+        "text": [
+          "Prof. Magnolia"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Wishing Stars fall here more often than anywhere I know."
+        ],
+        "text": [
+          "Stelele Dorințelor cad aici mai des decât oriunde știu."
+        ]
+      }
+    },
+    "leon_lake": {
+      "name": {
+        "en": [
+          "Leon"
+        ],
+        "text": [
+          "Leon"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Two Wishing Stars on the same night. That's no accident."
+        ],
+        "text": [
+          "Două Stele ale Dorințelor în aceeași noapte. Nu-i o întâmplare."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

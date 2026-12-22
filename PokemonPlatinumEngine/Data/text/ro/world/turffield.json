@@ -1,0 +1,41 @@
+{
+  "people": {
+    "turffield_farmer": {
+      "name": {
+        "en": [
+          "Farmer"
+        ],
+        "text": [
+          "Fermierul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Milo grows the best vegetables in Galar, and his Pokémon help with every harvest."
+        ],
+        "text": [
+          "Milo cultivă cele mai bune legume din Galar, iar Pokémonii lui ajută la fiecare recoltă."
+        ]
+      }
+    },
+    "turffield_girl": {
+      "name": {
+        "en": [
+          "Girl"
+        ],
+        "text": [
+          "Fata"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The gym mission here is herding Wooloo. Sounds easy, doesn't it? It isn't!"
+        ],
+        "text": [
+          "Misiunea sălii de aici e să mâni Wooloo. Pare simplu, nu? Nu e!"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

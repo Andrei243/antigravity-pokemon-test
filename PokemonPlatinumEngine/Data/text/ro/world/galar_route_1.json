@@ -1,0 +1,23 @@
+{
+  "people": {
+    "route1_walker": {
+      "name": {
+        "en": [
+          "Gentleman"
+        ],
+        "text": [
+          "Gentlemanul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The grass either side of the path is thick with Pokémon. Walk straight up the middle if you have none of your own."
+        ],
+        "text": [
+          "Iarba din ambele părți ale potecii e plină de Pokémoni. Mergi drept pe mijloc dacă n-ai niciunul al tău."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

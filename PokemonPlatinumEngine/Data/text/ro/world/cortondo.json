@@ -1,0 +1,41 @@
+{
+  "people": {
+    "cortondo_farmer": {
+      "name": {
+        "en": [
+          "Farmer"
+        ],
+        "text": [
+          "Fermierul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "These groves have grown olives since before Mesagoza had walls. Katy bakes with the best of them."
+        ],
+        "text": [
+          "Livezile astea de măslini sunt aici de dinainte ca Mesagoza să aibă ziduri. Katy coace cu cei mai buni dintre ei."
+        ]
+      }
+    },
+    "cortondo_girl": {
+      "name": {
+        "en": [
+          "Girl"
+        ],
+        "text": [
+          "Fata"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The gym's the big building up the lane. Katy's test is all about rolling olives. Honestly!"
+        ],
+        "text": [
+          "Sala de luptă e clădirea mare de pe alee. Proba lui Katy e totul despre rostogolit măsline. Pe bune!"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

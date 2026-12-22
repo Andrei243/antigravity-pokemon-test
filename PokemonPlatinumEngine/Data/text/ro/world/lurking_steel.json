@@ -1,0 +1,61 @@
+{
+  "people": {
+    "titan_orthworm": {
+      "name": {
+        "en": [
+          "Orthworm"
+        ],
+        "text": [
+          "Orthworm"
+        ]
+      }
+    },
+    "titan_orthworm_den": {
+      "name": {
+        "en": [
+          "Orthworm"
+        ],
+        "text": [
+          "Orthworm"
+        ]
+      }
+    },
+    "arven_lurking_steel": {
+      "name": {
+        "en": [
+          "Arven"
+        ],
+        "text": [
+          "Arven"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Bitter Herba Mystica. Bitter's the best kind."
+        ],
+        "text": [
+          "Herba Mystica amară. Amară e cea mai bună."
+        ]
+      }
+    },
+    "lurking_steel_worker": {
+      "name": {
+        "en": [
+          "Worker"
+        ],
+        "text": [
+          "Muncitorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "We stopped digging here when our drills started digging back. Something steel's down in that sand."
+        ],
+        "text": [
+          "Am încetat să săpăm aici când burghiele noastre au început să sape înapoi. Ceva de oțel e în nisipul ăla."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

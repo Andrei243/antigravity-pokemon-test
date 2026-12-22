@@ -1,0 +1,23 @@
+{
+  "people": {
+    "bridge_field_camper": {
+      "name": {
+        "en": [
+          "Camper"
+        ],
+        "text": [
+          "Campistul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The bridge? It's the bank in the middle of the stream. The water never wore it away, so everyone walks over it."
+        ],
+        "text": [
+          "Podul? E malul din mijlocul pârâului. Apa nu l-a ros niciodată, așa că toți trec peste el."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -1,0 +1,61 @@
+{
+  "people": {
+    "camper_wade": {
+      "dialog": {
+        "en": [
+          "I'm camping my way up to Turffield. A battle's the best way to warm up after a cold night!",
+          "Right, I'm properly awake now."
+        ],
+        "text": [
+          "Mă duc spre Turffield pe cărări de camping. O luptă e cea mai bună încălzire după o noapte rece!",
+          "Gata, acum chiar m-am trezit."
+        ]
+      },
+      "before": {
+        "en": [
+          "I'm camping my way up to Turffield. A battle's the best way to warm up after a cold night!"
+        ],
+        "text": [
+          "Mă duc spre Turffield pe cărări de camping. O luptă e cea mai bună încălzire după o noapte rece!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Right, I'm properly awake now."
+        ],
+        "text": [
+          "Gata, acum chiar m-am trezit."
+        ]
+      }
+    },
+    "worker_glen": {
+      "dialog": {
+        "en": [
+          "Off to the mine, are you? You'll have to get past me first!",
+          "Go on, then. Mind your head in there."
+        ],
+        "text": [
+          "Te duci la mină, nu? Mai întâi trebuie să treci de mine!",
+          "Hai, treci. Ai grijă la cap acolo înăuntru."
+        ]
+      },
+      "before": {
+        "en": [
+          "Off to the mine, are you? You'll have to get past me first!"
+        ],
+        "text": [
+          "Te duci la mină, nu? Mai întâi trebuie să treci de mine!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Go on, then. Mind your head in there."
+        ],
+        "text": [
+          "Hai, treci. Ai grijă la cap acolo înăuntru."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

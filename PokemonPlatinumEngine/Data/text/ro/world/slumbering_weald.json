@@ -1,0 +1,41 @@
+{
+  "people": {
+    "hop_weald": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Wooloo! Where are you? It's so quiet in here..."
+        ],
+        "text": [
+          "Wooloo! Unde ești? E atât de liniște aici..."
+        ]
+      }
+    },
+    "hop_weald_altar": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The altar's just ahead. The stories all end here."
+        ],
+        "text": [
+          "Altarul e chiar în față. Poveștile se sfârșesc toate aici."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

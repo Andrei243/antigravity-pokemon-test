@@ -1,0 +1,23 @@
+{
+  "people": {
+    "lake_of_outrage_fisherman": {
+      "name": {
+        "en": [
+          "Fisherman"
+        ],
+        "text": [
+          "Pescarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Nobody fishes this lake twice. Whatever bites back is always bigger than whatever bit last time."
+        ],
+        "text": [
+          "Nimeni nu pescuiește în lacul ăsta de două ori. Ce mușcă înapoi e mereu mai mare decât ce a mușcat data trecută."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

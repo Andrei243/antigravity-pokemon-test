@@ -1,0 +1,41 @@
+{
+  "people": {
+    "montenevera_fan": {
+      "name": {
+        "en": [
+          "Fan"
+        ],
+        "text": [
+          "Admiratorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Ryme's show tonight is sold out. Every night is sold out. If you want in, you'll have to battle your way in."
+        ],
+        "text": [
+          "Spectacolul lui Ryme din seara asta e sold out. În fiecare seară e sold out. Dacă vrei înăuntru, trebuie să te lupți ca să intri."
+        ]
+      }
+    },
+    "montenevera_old_woman": {
+      "name": {
+        "en": [
+          "Old Woman"
+        ],
+        "text": [
+          "Bătrâna"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The snow never quite leaves Montenevera. Neither do the ghosts, they say. They come for the music."
+        ],
+        "text": [
+          "Zăpada nu părăsește de tot Montenevera. Nici fantomele, se zice. Vin pentru muzică."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

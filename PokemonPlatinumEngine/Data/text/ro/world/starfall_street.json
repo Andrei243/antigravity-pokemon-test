@@ -1,0 +1,123 @@
+{
+  "people": {
+    "giacomo_grunt": {
+      "name": {
+        "en": [
+          "Team Star Grunt"
+        ],
+        "text": [
+          "Recrutul Team Star"
+        ]
+      }
+    },
+    "giacomo_boss": {
+      "name": {
+        "en": [
+          "Giacomo"
+        ],
+        "text": [
+          "Giacomo"
+        ]
+      }
+    },
+    "mela_grunt": {
+      "name": {
+        "en": [
+          "Team Star Grunt"
+        ],
+        "text": [
+          "Recrutul Team Star"
+        ]
+      }
+    },
+    "mela_boss": {
+      "name": {
+        "en": [
+          "Mela"
+        ],
+        "text": [
+          "Mela"
+        ]
+      }
+    },
+    "atticus_grunt": {
+      "name": {
+        "en": [
+          "Team Star Grunt"
+        ],
+        "text": [
+          "Recrutul Team Star"
+        ]
+      }
+    },
+    "atticus_boss": {
+      "name": {
+        "en": [
+          "Atticus"
+        ],
+        "text": [
+          "Atticus"
+        ]
+      }
+    },
+    "ortega_grunt": {
+      "name": {
+        "en": [
+          "Team Star Grunt"
+        ],
+        "text": [
+          "Recrutul Team Star"
+        ]
+      }
+    },
+    "ortega_boss": {
+      "name": {
+        "en": [
+          "Ortega"
+        ],
+        "text": [
+          "Ortega"
+        ]
+      }
+    },
+    "eri_grunt": {
+      "name": {
+        "en": [
+          "Team Star Grunt"
+        ],
+        "text": [
+          "Recrutul Team Star"
+        ]
+      }
+    },
+    "eri_boss": {
+      "name": {
+        "en": [
+          "Eri"
+        ],
+        "text": [
+          "Eri"
+        ]
+      }
+    },
+    "starfall_lookout": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Elevul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The crews out here used to be students like us. Then they stopped coming to class and started guarding gates."
+        ],
+        "text": [
+          "Echipele de pe-aici erau cândva elevi ca noi. Apoi au încetat să vină la ore și au început să păzească porți."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -1,0 +1,33 @@
+{
+  "people": {
+    "giants_cap_lass": {
+      "dialog": {
+        "en": [
+          "They say a giant left his hat here and never came back for it. Battle me!",
+          "Maybe he'll come back for my Pokémon instead."
+        ],
+        "text": [
+          "Se zice că un uriaș și-a uitat aici pălăria și n-a mai venit după ea. Luptă cu mine!",
+          "Poate va veni în loc după Pokémonii mei."
+        ]
+      },
+      "before": {
+        "en": [
+          "They say a giant left his hat here and never came back for it. Battle me!"
+        ],
+        "text": [
+          "Se zice că un uriaș și-a uitat aici pălăria și n-a mai venit după ea. Luptă cu mine!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Maybe he'll come back for my Pokémon instead."
+        ],
+        "text": [
+          "Poate va veni în loc după Pokémonii mei."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -1,0 +1,239 @@
+{
+  "people": {
+    "leon_station": {
+      "name": {
+        "en": [
+          "Leon"
+        ],
+        "text": [
+          "Leon"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "It's good to be home!"
+        ],
+        "text": [
+          "Ce bine e să fii acasă!"
+        ]
+      }
+    },
+    "hop_station": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "He'll be on this train, I just know it!"
+        ],
+        "text": [
+          "Va fi în trenul ăsta, simt eu!"
+        ]
+      }
+    },
+    "hop_wedgehurst": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Ready for another go?"
+        ],
+        "text": [
+          "Gata pentru încă o rundă?"
+        ]
+      }
+    },
+    "porter": {
+      "name": {
+        "en": [
+          "Porter"
+        ],
+        "text": [
+          "Hamalul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The line runs north to the Wild Area and on to Motostoke. Every Trainer on the gym challenge passes through here."
+        ],
+        "text": [
+          "Linia merge spre nord până la Zona Sălbatică și mai departe la Motostoke. Fiecare Antrenor din turul sălilor trece pe aici."
+        ]
+      }
+    },
+    "wedgehurst_lady": {
+      "name": {
+        "en": [
+          "Lady"
+        ],
+        "text": [
+          "Doamna"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Sonia from the lab is the professor's granddaughter. She's terribly clever, though she'd never say so."
+        ],
+        "text": [
+          "Sonia de la laborator e nepoata profesoarei. E foarte isteață, deși n-ar spune-o niciodată."
+        ]
+      }
+    },
+    "wedgehurst_boy": {
+      "name": {
+        "en": [
+          "Boy"
+        ],
+        "text": [
+          "Băiatul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The road east of town goes to the professor's house by the lake. There are Pokémon in the grass all the way."
+        ],
+        "text": [
+          "Drumul spre est din oraș duce la casa profesoarei de lângă lac. Sunt Pokémoni în iarbă pe tot drumul."
+        ]
+      }
+    },
+    "wedgehurst_waiting_man": {
+      "name": {
+        "en": [
+          "Gentleman"
+        ],
+        "text": [
+          "Gentlemanul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I come down every morning to watch the first train go. Twenty years now, and it hasn't once been late."
+        ],
+        "text": [
+          "Vin aici în fiecare dimineață să văd cum pleacă primul tren. De douăzeci de ani, și n-a întârziat nici o dată."
+        ]
+      }
+    },
+    "wedgehurst_tea_lady": {
+      "name": {
+        "en": [
+          "Tea Room Owner"
+        ],
+        "text": [
+          "Proprietara ceainăriei"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Scones are fresh out of the oven! Trainers on the gym challenge get a second one free. Don't tell my husband."
+        ],
+        "text": [
+          "Scones calde, abia scoase din cuptor! Antrenorii din turul sălilor primesc al doilea gratis. Să nu-i spui soțului meu."
+        ]
+      }
+    },
+    "wedgehurst_gardener": {
+      "name": {
+        "en": [
+          "Gardener"
+        ],
+        "text": [
+          "Grădinarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A hedge wants clipping twice a summer. My Wooloo would happily do it for me, if I let it near."
+        ],
+        "text": [
+          "Un gard viu trebuie tuns de două ori pe vară. Wooloo al meu l-ar tunde bucuros pentru mine, dacă l-aș lăsa să se apropie."
+        ]
+      }
+    },
+    "wedgehurst_girl": {
+      "name": {
+        "en": [
+          "Girl"
+        ],
+        "text": [
+          "Fata"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "My Yamper runs after every train that leaves. It never catches one, but it never stops trying!"
+        ],
+        "text": [
+          "Yamper al meu aleargă după fiecare tren care pleacă. Nu prinde niciunul, dar nu renunță niciodată!"
+        ]
+      }
+    },
+    "wedgehurst_yamper": {
+      "name": {
+        "en": [
+          "Yamper"
+        ],
+        "text": [
+          "Yamper"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Yamper is wagging its tail so hard its whole back end wags with it."
+        ],
+        "text": [
+          "Yamper dă din coadă atât de tare că i se mișcă tot spatele odată cu ea."
+        ]
+      }
+    },
+    "wedgehurst_postman": {
+      "name": {
+        "en": [
+          "Postman"
+        ],
+        "text": [
+          "Poștașul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Letters for the lab, letters for the farm, a parcel for the inn. Wedgehurst writes more than you'd think."
+        ],
+        "text": [
+          "Scrisori pentru laborator, scrisori pentru fermă, un colet pentru han. Wedgehurst scrie mai mult decât ai crede."
+        ]
+      }
+    },
+    "wedgehurst_paperboy": {
+      "name": {
+        "en": [
+          "Paper Seller"
+        ],
+        "text": [
+          "Vânzătorul de ziare"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Morning paper! The Champion's coming home on today's train, it says so right on the front!"
+        ],
+        "text": [
+          "Ziarul de dimineață! Campionul se întoarce acasă cu trenul de azi, scrie chiar pe prima pagină!"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

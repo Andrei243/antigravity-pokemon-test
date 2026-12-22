@@ -13,7 +13,9 @@ partial class Harness
     /// the sunflowers, the pass, Route 12's bends, the mud volcanoes), a few things faced (<c>cp20</c> to <c>cp23</c>), and
     /// the inn, the ford and the great cone at dusk (<c>cp30</c> to <c>cp32</c>); and since its fourth sitting Route 15 west of
     /// the village and Porțile de Aramă's gorge (<c>cp40</c> to <c>cp47</c>), the carved face and the old bridge faced (<c>cp50</c>
-    /// to <c>cp53</c>) and the bridge and the face at dusk (<c>cp60</c>, <c>cp61</c>). It prints the area each shot stands in.
+    /// to <c>cp53</c>) and the bridge and the face at dusk (<c>cp60</c>, <c>cp61</c>); and
+    /// last the looks' sitting: the face from the terrace and as its stonecarver shows it, the walls' crags, the mud field's
+    /// vents, the morning on the face and the great cone at night (<c>cp70</c> to <c>cp78</c>). It prints the area each shot stands in.
     /// </summary>
     public void PlainMode()
     {
@@ -74,6 +76,37 @@ partial class Harness
         ShootToward(carpathia, "cp61_dusk_the_carved_face", "portile_terrace", -985, 740, 30);
         engine.Settings.TimeOfDay = hour;
         engine.ApplySettings(window: false);
+
+        // (The looks' sitting) The face from the terrace at the field's usual pitch and as the stonecarver's script turns the
+        // camera to it, in the morning's sun with its vultures, the crags of Route 13's walls, and the mud field's vents
+        ShootToward(carpathia, "cp70_the_face_from_the_terraces_back", "portile_terrace", -985, 740, 60);
+        LookAtTheFace(carpathia, "cp71_the_face_shown_by_the_stonecarver");
+        ShootToward(carpathia, "cp72_the_gorge_from_the_way_in", "portile_way_in", -985, 744, 90);
+        ShootToward(carpathia, "cp73_route_13s_north_wall", "route_13_toward_the_capital", 665, 600, 40);
+        ShootToward(carpathia, "cp74_route_13s_south_wall", "route_13_sunflowers", 1134, 690, 40);
+        ShootToward(carpathia, "cp75_the_mud_field", "fierbatoarea_way_in", 740, 404, 34);
+        engine.Settings.TimeOfDay = TimeOfDay.Morning;
+        engine.ApplySettings(window: false);
+        LookAtTheFace(carpathia, "cp76_morning_the_face_shown_by_the_stonecarver");
+        LookUpAt(carpathia, "cp77_morning_the_face_looked_up_at", "portile_terrace", -985, 740);
+        engine.Settings.TimeOfDay = TimeOfDay.Night;
+        engine.ApplySettings(window: false);
+        ShootToward(carpathia, "cp78_night_the_great_cone", "fierbatoarea_great_cone", 770, 384, 30);
+        engine.Settings.TimeOfDay = hour;
+        engine.ApplySettings(window: false);
+    }
+
+    /// <summary>The player beside the old stonecarver with the camera sent to the face as his script sends it (<c>camera look portile_face</c>).</summary>
+    void LookAtTheFace(PokemonPlatinumEngine.OpenWorld.OpenMap map, string shot)
+    {
+        if (!Wanted(shot)) return;
+        PutInLab(map, PokemonPlatinumEngine.OpenWorld.OpenPos.FromMetres(-972, 4, 788), 180, 180);
+        if (!game.OpenLookAt("portile_face", 0f)) Console.WriteLine($"!! {map.Name} has no marker portile_face");
+        game.LocationSign.Hide();
+        Frames(40);
+        Shot(shot);
+        game.OpenLookHome();
+        Console.WriteLine($"  {shot}: beside the stonecarver, the camera on portile_face");
     }
 
     /// <summary>Stood at a marker facing a spot with the camera low behind and looking up (the carved face whole, which the

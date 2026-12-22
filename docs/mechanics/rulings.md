@@ -14302,10 +14302,11 @@ user's answers of 2026-12-01.
 - **I-5.** At two of Carpathia's badges, whichever two, a step into Zugrava's courtyard plays the blank wall: Teodor
   (a Stiller executive) at the wall, the battle, the one scene taken and the second settled back. Since the second
   sitting (2026-12-20) the wall shows it: monuments of an open place may be hidden or shown by a flag (`hiddenBy`,
-  `shownBy`), the ploughman's scene is blank until `FLAG_CARPATHIA_WALL_WHOLE` (CP27's), the old forest's scene is
+  `shownBy`), the ploughman's scene is blank until `FLAG_CARPATHIA_WALL_WHOLE` (set on the crest in III-9), the old forest's scene is
   lifted and the roots come out of the wall's foot while the scene plays (`FLAG_CARPATHIA_WALL_LIFTED`,
   `FLAG_CARPATHIA_WALL_ROOTS`, both cleared before its end), and Sister Paraschiva gives the Fresco Flake, a rare field
-  material no recipe takes yet. The sparkles at a marker are still owed; the lines tell them.
+  material no recipe takes yet. Sparkles stand over the forest's scene (the marker
+  `forest_scene`) from the moment the paint settles back until the roots let go.
 - **Toma's căluș** (the second sitting). Danced on a screen of its own before his battle, once: 24 steps of four kinds
   on the stick at 120 beats a minute, each within 0.12 s of its beat, 18 to pass; a timing assist doubles the window and
   Automatic dances the steps (nobody is scored against). Turned down or lost, it ends the talk and is asked again. Its

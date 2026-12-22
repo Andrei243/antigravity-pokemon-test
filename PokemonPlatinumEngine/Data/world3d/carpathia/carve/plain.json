@@ -1,0 +1,52 @@
+{
+  // Route 13's valley walls (plan 46 · CP24, the looks' sitting): crags where the long even slopes either side of the
+  // plain road have broken away to the rock, one to three blocks to a crag, each a step higher and further back than the
+  // last, their tops grassed over with the wall's own trees on them (terrain/zplain.json paints their faces rock). Every
+  // crag stands back in the wall, its foot over the valley's edge, so nothing of the valley's floor is taken and none is a
+  // way up. Rock joined to the land, our own
+  "additions": [
+    { "kind": "box", "name": "a crag of Route 13's north wall, 1a", "min": [584, 3, 595.4], "max": [596, 13, 604.4], "round": 1.2 },
+    { "kind": "ellipsoid", "name": "the shoulder of a crag of Route 13's north wall, 1a", "centre": [583.5, 6, 601.8], "radii": [4.5, 3.6, 3.4] },
+    { "kind": "box", "name": "a crag of Route 13's north wall, 1b", "min": [594, 3, 594.4], "max": [602, 17, 603.4], "round": 0.9 },
+    { "kind": "box", "name": "a crag of Route 13's north wall, 2a", "min": [648, 3, 595.8], "max": [664, 11, 604.8], "round": 1.2 },
+    { "kind": "ellipsoid", "name": "the shoulder of a crag of Route 13's north wall, 2a", "centre": [664.5, 6, 602.2], "radii": [4.5, 2.2, 3.4] },
+    { "kind": "box", "name": "a crag of Route 13's north wall, 2b", "min": [660, 3, 594.6], "max": [672, 16, 603.6], "round": 0.9 },
+    { "kind": "box", "name": "a crag of Route 13's north wall, 2c", "min": [668, 3, 593.4], "max": [676, 19, 602.4], "round": 1.5 },
+    { "kind": "box", "name": "a crag of Route 13's north wall, 3a", "min": [742, 3, 595.2], "max": [752, 14, 604.2], "round": 1.2 },
+    { "kind": "ellipsoid", "name": "the shoulder of a crag of Route 13's north wall, 3a", "centre": [741.5, 6, 601.6], "radii": [4.5, 4.3, 3.4] },
+    { "kind": "box", "name": "a crag of Route 13's north wall, 3b", "min": [750, 3, 594.2], "max": [764, 18, 603.2], "round": 0.9 },
+    { "kind": "box", "name": "a crag of Route 13's north wall, 4a", "min": [868, 3, 595.8], "max": [884, 12, 604.8], "round": 1.2 },
+    { "kind": "ellipsoid", "name": "the shoulder of a crag of Route 13's north wall, 4a", "centre": [884.5, 6, 602.2], "radii": [4.5, 2.9, 3.4] },
+    { "kind": "box", "name": "a crag of Route 13's north wall, 4b", "min": [880, 3, 594.6], "max": [890, 17, 603.6], "round": 0.9 },
+    { "kind": "box", "name": "a crag of Route 13's north wall, 5a", "min": [966, 3, 595], "max": [980, 15, 604], "round": 1.2 },
+    { "kind": "ellipsoid", "name": "the shoulder of a crag of Route 13's north wall, 5a", "centre": [965.5, 6, 601.4], "radii": [4.5, 5, 3.4] },
+    { "kind": "box", "name": "a crag of Route 13's north wall, 5b", "min": [976, 3, 593.8], "max": [984, 19.5, 602.8], "round": 0.9 },
+    { "kind": "box", "name": "a crag of Route 13's north wall, 6a", "min": [1034, 3, 595.6], "max": [1046, 12, 604.6], "round": 1.2 },
+    { "kind": "ellipsoid", "name": "the shoulder of a crag of Route 13's north wall, 6a", "centre": [1046.5, 6, 602], "radii": [4.5, 2.9, 3.4] },
+    { "kind": "box", "name": "a crag of Route 13's north wall, 7a", "min": [1104, 3, 595.2], "max": [1120, 14, 604.2], "round": 1.2 },
+    { "kind": "ellipsoid", "name": "the shoulder of a crag of Route 13's north wall, 7a", "centre": [1103.5, 6, 601.6], "radii": [4.5, 4.3, 3.4] },
+    { "kind": "box", "name": "a crag of Route 13's north wall, 7b", "min": [1116, 3, 594], "max": [1126, 18, 603], "round": 0.9 },
+    { "kind": "box", "name": "a crag of Route 13's south wall, 1a", "min": [470, 3, 685.8], "max": [484, 13, 694.8], "round": 1.2 },
+    { "kind": "ellipsoid", "name": "the shoulder of a crag of Route 13's south wall, 1a", "centre": [469.5, 6, 688.4], "radii": [4.5, 3.6, 3.4] },
+    { "kind": "box", "name": "a crag of Route 13's south wall, 1b", "min": [482, 3, 687.2], "max": [490, 17, 696.2], "round": 0.9 },
+    { "kind": "box", "name": "a crag of Route 13's south wall, 2a", "min": [566, 3, 685.4], "max": [582, 12, 694.4], "round": 1.2 },
+    { "kind": "ellipsoid", "name": "the shoulder of a crag of Route 13's south wall, 2a", "centre": [582.5, 6, 688], "radii": [4.5, 2.9, 3.4] },
+    { "kind": "box", "name": "a crag of Route 13's south wall, 2b", "min": [578, 3, 686.6], "max": [588, 17, 695.6], "round": 0.9 },
+    { "kind": "box", "name": "a crag of Route 13's south wall, 3a", "min": [650, 3, 686], "max": [660, 15, 695], "round": 1.2 },
+    { "kind": "ellipsoid", "name": "the shoulder of a crag of Route 13's south wall, 3a", "centre": [649.5, 6, 688.6], "radii": [4.5, 5, 3.4] },
+    { "kind": "box", "name": "a crag of Route 13's south wall, 4a", "min": [752, 3, 685.6], "max": [768, 13, 694.6], "round": 1.2 },
+    { "kind": "ellipsoid", "name": "the shoulder of a crag of Route 13's south wall, 4a", "centre": [768.5, 6, 688.2], "radii": [4.5, 3.6, 3.4] },
+    { "kind": "box", "name": "a crag of Route 13's south wall, 4b", "min": [764, 3, 687], "max": [774, 18, 696], "round": 0.9 },
+    { "kind": "box", "name": "a crag of Route 13's south wall, 5a", "min": [858, 3, 685.8], "max": [870, 14, 694.8], "round": 1.2 },
+    { "kind": "ellipsoid", "name": "the shoulder of a crag of Route 13's south wall, 5a", "centre": [857.5, 6, 688.4], "radii": [4.5, 4.3, 3.4] },
+    { "kind": "box", "name": "a crag of Route 13's south wall, 6a", "min": [940, 3, 685.4], "max": [956, 12, 694.4], "round": 1.2 },
+    { "kind": "ellipsoid", "name": "the shoulder of a crag of Route 13's south wall, 6a", "centre": [956.5, 6, 688], "radii": [4.5, 2.9, 3.4] },
+    { "kind": "box", "name": "a crag of Route 13's south wall, 6b", "min": [952, 3, 686.6], "max": [964, 17, 695.6], "round": 0.9 },
+    { "kind": "box", "name": "a crag of Route 13's south wall, 6c", "min": [960, 3, 687.8], "max": [968, 20, 696.8], "round": 1.5 },
+    { "kind": "box", "name": "a crag of Route 13's south wall, 7a", "min": [1040, 3, 686], "max": [1052, 15, 695], "round": 1.2 },
+    { "kind": "ellipsoid", "name": "the shoulder of a crag of Route 13's south wall, 7a", "centre": [1039.5, 6, 688.6], "radii": [4.5, 5, 3.4] },
+    { "kind": "box", "name": "a crag of Route 13's south wall, 8a", "min": [1126, 3, 685.6], "max": [1142, 13, 694.6], "round": 1.2 },
+    { "kind": "ellipsoid", "name": "the shoulder of a crag of Route 13's south wall, 8a", "centre": [1142.5, 6, 688.2], "radii": [4.5, 3.6, 3.4] },
+    { "kind": "box", "name": "a crag of Route 13's south wall, 8b", "min": [1138, 3, 687], "max": [1146, 17, 696], "round": 0.9 }
+  ]
+}

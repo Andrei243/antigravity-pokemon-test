@@ -59,6 +59,9 @@ public partial class CarpathiaTests
         Assert.Equal(1, wall.Crafting!.Pouch.Count("frescoFlake"));
         Assert.False(story.Has("FLAG_CARPATHIA_WALL_LIFTED"));
         Assert.False(story.Has("FLAG_CARPATHIA_WALL_ROOTS"));
+        // The paint sparkles as it settles back, and stops with the scene (plan 46 · CP24, the looks' sitting)
+        Assert.Contains("effect Sparkles at forest_scene hold", wall.Log);
+        Assert.Empty(wall.HeldEffects);
         // ...and once
         var again = CoastHost(story, null);
         Play(again, "zugrava", "BlankWall");

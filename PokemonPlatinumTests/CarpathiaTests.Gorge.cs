@@ -98,6 +98,30 @@ public partial class CarpathiaTests
     }
 
     [Fact]
+    public void TheMudFieldsVentsAndTheGorgesFaceHaveAnAirOfTheirOwn()
+    {
+        var map = Open.Value;
+        string PlaceOf(OpenAirSpot a) => map.AreaAt(a.At)?.Key ?? "";
+        // A vent on each of the five craters, over its ground and within a metre of it
+        var vents = map.AirSpots.Where(a => a.Kind == OpenAirKind.Steam).ToList();
+        Assert.Equal(5, vents.Count);
+        foreach (var vent in vents)
+        {
+            Assert.Equal("fierbatoarea", PlaceOf(vent));
+            (double Y, int Triangle)? ground;
+            lock (OpenRegions.Reading) ground = map.Ground.Footing(vent.At.MetresX, vent.At.MetresZ, vent.At.MetresY + 3, vent.At.MetresY - 3, walkableOnly: false);
+            Assert.True(ground != null, $"{vent.Name} stands over no ground");
+            Assert.InRange(vent.At.MetresY - ground!.Value.Y, -0.2, 1.0);
+        }
+        // The vultures circle the face and the way in, and the morning sun lies on the face
+        Assert.Equal(2, map.AirSpots.Count(a => a.Kind == OpenAirKind.Vultures));
+        var sun = Assert.Single(map.AirSpots, a => a.Kind == OpenAirKind.MorningLight);
+        var face = map.Marker("portile_face")!.Pos;
+        Assert.InRange(Math.Abs(sun.At.X - face.X), 0, 2_000);
+        Assert.All(map.AirSpots.Where(a => a.Kind != OpenAirKind.Steam), a => Assert.True(a.At.X is > -1_050_000 and < -880_000, a.Name));
+    }
+
+    [Fact]
     public void TheGorgeIsComeToOnFootFromTheVillageOverTheOldBridge()
     {
         var (_, open) = Walked.Value;

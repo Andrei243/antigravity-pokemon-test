@@ -1,0 +1,41 @@
+{
+  "people": {
+    "ballonlea_lady": {
+      "name": {
+        "en": [
+          "Lady"
+        ],
+        "text": [
+          "Doamna"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The glow in the woods comes from the mushrooms. On a dark night the whole glade shines pink and blue."
+        ],
+        "text": [
+          "Lumina din pădure vine de la ciuperci. Într-o noapte întunecată, toată poiana strălucește roz și albastru."
+        ]
+      }
+    },
+    "ballonlea_youngster": {
+      "name": {
+        "en": [
+          "Youngster"
+        ],
+        "text": [
+          "Puștiul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Opal's been the Leader here longer than anyone can remember. She's looking for someone to take over, they say."
+        ],
+        "text": [
+          "Opal e Liderul de aici de mai mult timp decât ține minte oricine. Zice lumea că își caută un urmaș."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

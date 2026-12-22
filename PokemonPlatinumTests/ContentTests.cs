@@ -468,6 +468,40 @@ public class ContentTests
         Has(folder.Check(), Kind.Flag, "tools/ContentCheck/Checks.cs", "FLAG_HIDE_ETERNA_CITY_GYM_GARDENIA", "take it off");
     }
 
+    [Fact]
+    public void AMonumentThatGoesByAFlagNothingSetsIsNamed()
+    {
+        // Plan 46 · CP23's owed check: an open place's monument hidden or shown by a flag no script sets never changes. The
+        // folder's own open region: a flat chunk with a wall painted two ways, one flag set by a script and one by nothing
+        using var folder = Sound();
+        folder.Write("world3d/isle/world.json", """
+            {
+              "region": "isle", "chunks": [0, 0, 0, 0], "baseHeight": 0,
+              "areas": [ { "key": "isle_green", "name": "Green", "polygon": [[0, 0], [32, 0], [32, 32], [0, 32]] } ],
+              "maps": [ { "name": "OpenIsle", "areas": ["isle_green"] } ]
+            }
+            """);
+        string Place(string hiddenBy, string shownBy) => $$"""
+            {
+              "monuments": [
+                { "name": "a fountain", "kind": "fountain", "min": [4, 0, 4], "max": [8, 3, 8] },
+                { "name": "the wall, bare", "kind": "frescoBlank", "min": [10, 0, 10], "max": [14, 3, 10.2], "hiddenBy": "{{hiddenBy}}" },
+                { "name": "the wall, painted", "kind": "frescoScene", "min": [10, 0, 10], "max": [14, 3, 10.2], "shownBy": "{{shownBy}}" }
+              ]
+            }
+            """;
+        const string file = "world3d/isle/places/isle_green.json";
+        folder.Write(file, Place("FLAG_TEST_HIKER_MET", "FLAG_TEST_HIKER_MET"));
+        var sound = folder.Check();
+        Assert.True(sound.Count == 0, string.Join("\n", sound));
+
+        folder.Write(file, Place("FLAG_TEST_WALL_NEVER", "FLAG_TEST_WALL_NOR_THIS"));
+        var found = folder.Check();
+        Has(found, Kind.Flag, file, "the wall, bare", "is hidden by the flag FLAG_TEST_WALL_NEVER");
+        Has(found, Kind.Flag, file, "the wall, painted", "is shown by the flag FLAG_TEST_WALL_NOR_THIS");
+        Assert.Equal(2, found.Count);
+    }
+
     // ------------------------------------------------------------------ measuring with no window
 
     [Fact]

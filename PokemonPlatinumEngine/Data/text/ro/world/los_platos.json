@@ -1,0 +1,41 @@
+{
+  "people": {
+    "los_platos_girl": {
+      "name": {
+        "en": [
+          "Girl"
+        ],
+        "text": [
+          "Fata"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Students from the academy come through here all year. They always stop at the Pokémon Center first."
+        ],
+        "text": [
+          "Elevii academiei trec pe aici tot anul. Se opresc mereu întâi la Centrul Pokémon."
+        ]
+      }
+    },
+    "los_platos_man": {
+      "name": {
+        "en": [
+          "Man"
+        ],
+        "text": [
+          "Bărbatul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mesagoza is straight up the road. You'll see the academy on its hill long before you get there."
+        ],
+        "text": [
+          "Mesagoza e chiar în capătul drumului. O să vezi academia pe dealul ei cu mult înainte să ajungi."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -1,0 +1,33 @@
+{
+  "people": {
+    "digger_drill": {
+      "name": {
+        "en": [
+          "Digging Brother"
+        ],
+        "text": [
+          "Fratele săpător"
+        ]
+      }
+    },
+    "digger_drill_brother": {
+      "name": {
+        "en": [
+          "Digging Brother"
+        ],
+        "text": [
+          "Fratele săpător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "My brother does the digging. I do the cheering. It's a fair split, I'd say."
+        ],
+        "text": [
+          "Fratele meu sapă. Eu încurajez. E o împărțire corectă, zic eu."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}
