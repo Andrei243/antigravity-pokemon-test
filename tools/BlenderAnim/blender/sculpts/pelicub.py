@@ -1,205 +1,197 @@
-# Pelicub sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Pelicub, the pelican chick (Carpathia No. 10007, the Water starter), sculpted from nothing on the skeleton and clips of the
+# game's own export of it (sculptkit.py), with the feathers of the birds' frame (acvilet.py) and Cocosel's Picture (cocosel.py):
 #   blender --background --factory-startup --python sculpts/pelicub.py -- <the export's Pelicub.glb> <out.glb>
 #
-# The Carpathian Water starter (No. 10007), from its picture (docs/art/reference/gemini/carpathia/10007-Pelicub.jpg)
-# and its brief (CP-dex-1-plateau.md, 7): a round, fluffy pelican chick in white down with a pale blue sheen. A big
-# round head sitting straight on a round body with no neck showing, little tufts of down on its crown and at the
-# lower edge of the body; an oversized pale yellow beak, its upper half flat with a rounded tip turned down a little,
-# and under it a wobbly pouch of paler yellow sagging lowest toward the middle; round black eyes high on the head
-# either side of the beak's root, a white glint each; short stubby folded wings, tipped in a few soft points; a small
-# fluffy tail turned up behind; big orange webbed feet on hardly any legs, the belly sitting almost on them.
-# Written to be grown from: pelireed.py imports it (sibling("pelicub")) for the family's feet, eyes, pouch and
-# palette, and buciumbill.py through pelireed.py.
+# From its picture (docs/art/reference/gemini/carpathia/10007-Pelicub.jpg) and its brief (CP-dex-1, "7. Pelicub: the Water
+# starter"): a round chick, one smooth soft shape, white with a breath of blue in it and blue-grey underneath, its down seen
+# only along its edge; a head as wide as its body is long, two round black eyes, and a pale yellow bill far too big for it, broad and
+# blunt with a hooked nail at its end, from which a great soft pouch hangs down over its breast; stubby wings, a tuft of a
+# tail and big orange webbed feet.
+#
+# The pelicans' frame is here (pelireed.py and buciumbill.py take it through sibling("pelicub")): bag (a form through
+# sections along a bill, with bands of colour whose edges are its own rings), bill, lip, webfoot, tuft.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, slab, srgb, inside, smoothstep, lumpy, unit, eye_look, args, sibling
+from sculptkit import Kit, ell, tube, sheet, srgb, inside, smoothstep, tri, unit, spline, outward, args, sibling
 
-d_ = sibling("ducklett")
-p_ = sibling("pidgey")
-spike = p_.spike
-frame_ell = d_.frame_ell
-
-# The family's palette
-WHITE, SHEEN, BEAK, POUCH, FOOT, INK = "#EEF6FA", "#CDE2EF", "#EBD290", "#F5E3A8", "#F29A4C", "#16181E"
-INKC, WHITEC = srgb(INK), np.array([1.0, 1.0, 1.0])
-
-HEIGHT = 0.56                               # the export's
-VOXEL = 0.0052
-HC = np.array([0.0, -0.02, 0.43])           # the head's centre, over the head's joint (0, -0.02, 0.34)
-HR = np.array([0.137, 0.128, 0.13])
-BC = np.array([0.0, 0.03, 0.195])           # the body's centre, over the body's joint (0, 0.02, 0.22)
-BR = np.array([0.19, 0.18, 0.162])
+C = sibling("cocosel")
+av, m, gl, Fur, look, plume, mix = C.av, C.m, C.gl, C.Fur, C.look, C.plume, C.mix
+Picture, Fold = C.Picture, C.Fold
+ROUND, LEAF, FINGER, UP = C.ROUND, C.LEAF, C.FINGER, C.UP
+WISP = ((0, 0.42), (0.15, 0.8), (0.36, 1), (0.6, 0.82), (0.8, 0.5), (0.93, 0.2), (1, 0.02))
 
 
-def on_ell(c, r, d):
-    d = np.array(d, float)
-    return np.array(c, float) + d / np.linalg.norm(d / np.array(r, float))
+# ==== the pelicans' frame =======================================================================================================
+def I(*q):
+    """Places of a picture whose bird faces left, turned round to face right as Picture has it."""
+    return [(1024 - a, b) for a, b in q]
 
 
-def board(k):
-    """The game's board check on the built body: the span it shows at the board's turn against its square."""
-    V = np.array([v.co[:] for v in k.ob.data.vertices])
-    a = math.radians(31.5)
-    proj = V[:, 0] * math.cos(a) + V[:, 1] * math.sin(a)
-    h, w, l = V[:, 2].max(), np.ptp(V[:, 0]), np.ptp(V[:, 1])
-    sq = 1.3 * max(h, 0.85 * max(w, l))
-    print("KIT: board: shows %.3f in a square of %.3f (%.2f); four corners %.3f" % (np.ptp(proj), sq, np.ptp(proj) / sq,
-                                                                                  0.853 * w + 0.522 * l))
-
-
-# --- the family's parts ---------------------------------------------------------------------------------------------
-def feet(k, x, ankle, top, scale, thick, legr, colour=FOOT, turn=14, toes_y=-0.012):
-    """Short legs from top down to the ankle, and a broad webbed foot of three toes (ducklett's outline) at scale."""
-    foot = [(a * scale, b * scale) for a, b in d_.FOOT_OUTLINE]
-    for s, side in ((1, "R"), (-1, "L")):
-        xs = x * s
-        k.add(f"leg{side}", tube([(xs, top[0], top[1]), (xs * 1.04, ankle[0], ankle[1] + legr * 0.8)], [legr, legr * 0.9]), colour,
-              f"leg{side}", fuse=False, surface="scales")
-        t = math.radians(turn * s)
-        ex = np.array([math.cos(t), math.sin(t), 0])
-        ez = np.array([math.sin(t), -math.cos(t), 0])
-        k.add(f"foot{side}", slab(foot, (xs * 1.08, ankle[0] + toes_y, thick / 2), ex, ez, thick), colour,
-              f"leg{side}", fuse=False, surface="scales")
-
-
-def eye_round(iris, pupil=None, pupil_r=0.5, lid=None, lid_at=None, rim=0.86, glint=(-0.3, 0.36, 0.26)):
+def bag(rows, seg=36, per=6, sq=2.2, sqt=None, cuts=(), skew=0.0, sag=0.0):
     """
-    The family's eye (u outward, v up): a dark rim, an iris, a dark pupil, a white glint toward the inner top; lid_at
-    (a, b) cuts its top along v = a + b u with the lid's colour over it and an ink line along the cut.
+    A closed form through sections along a bill: rows of (y, z, half its breadth, how far it reaches down, how far up).
+    Gives the shape and for each of its points t (0 at its root to 1 at its end), how far round it is (-1 at the bottom to 1
+    at the top) and how far out (-1 to 1). sq, sqt: how square a section is (2 is round), its upper half by sqt. cuts: places t where a ring stands on each side of an edge of colour. skew: how
+    far a point is pushed on for each pixel it hangs, so that the bands run aslant; sag: how much they bow.
     """
-    I = srgb(iris)
-    P = srgb(pupil) if pupil else None
-    L = srgb(lid) if lid else None
-    def look(u, v):
-        c = np.tile(I, (len(u), 1))
-        c[u * u + v * v > rim ** 2] = INKC
-        if P is not None:
-            c[u * u + (v + 0.04) ** 2 < pupil_r ** 2] = P
-        gu, gv, gr = glint
-        c[(u - gu) ** 2 + (v - gv) ** 2 < gr ** 2] = WHITEC
-        if lid_at is not None:
-            edge = lid_at[0] + lid_at[1] * u
-            c[v > edge] = L
-            c[np.abs(v - edge) < 0.13] = INKC
-        return c
-    return look
+    A = np.array(rows, float); K = np.concatenate([[0], np.cumsum(np.maximum(1, np.linalg.norm(np.diff(A[:, :2], axis=0), axis=1)))]); K /= K[-1]; g = np.linspace(0, 1, 121)
+    M = np.gradient(A, K, axis=0); j = np.clip(np.searchsorted(K, g, side="right") - 1, 0, len(K) - 2); h = K[j + 1] - K[j]; q = ((g - K[j]) / h)[:, None]; h = h[:, None]      # one curve through every column
+    R = (2 * q ** 3 - 3 * q ** 2 + 1) * A[j] + (q ** 3 - 2 * q ** 2 + q) * h * M[j] + (3 * q ** 2 - 2 * q ** 3) * A[j + 1] + (q ** 3 - q ** 2) * h * M[j + 1]
+    t = np.unique(np.round(np.concatenate([np.linspace(0, 1, per * (len(rows) - 1) + 1), [c + e for c in cuts for e in (-0.002, 0.002)]]), 5))
+    f = lambda c: np.interp(t, g, R[:, c]); Y, Zc, wd, lo, hi = f(0), f(1), np.maximum(f(2), 0.5), np.maximum(f(3), 0.5), np.maximum(f(4), 0.5)
+    th = np.linspace(0, math.tau, seg, endpoint=False); c, s = np.cos(th), np.sin(th); top = s > 0; c, s = np.sign(c) * np.abs(c) ** (2 / np.where(top, sqt or sq, sq)), np.sign(s) * np.abs(s) ** (2 / np.where(top, sqt or sq, sq))
+    V, T, B, O = [], [], [], []
+    for i in range(len(t)):
+        for e in ((0.45, 0.8) if i == 0 else ()) + (1.0,) + ((0.8, 0.45) if i == len(t) - 1 else ()):
+            z = np.where(s > 0, hi[i], lo[i]) * s * e; hang = np.maximum(-z, 0); y = Y[i] - skew * hang + sag * hang * (np.abs(c) ** 2)
+            y = y + (1 - e) * (6 if i == 0 else -6); V.append(np.stack([c * wd[i] * e, y, Zc[i] + z], 1)); T.append(np.full(seg, t[i])); B.append(s); O.append(c)
+    n = len(V); V = np.vstack(V + [[[0, Y[0] + 5, Zc[0]]], [[0, Y[-1] - 5, Zc[-1]]]]); T, B, O = (np.concatenate(q + [[a, b]]) for q, a, b in ((T, 0, 1), (B, 0, 0), (O, 0, 0)))
+    F = [[i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j] for i in range(n - 1) for j in range(seg)]
+    F += [[n * seg, (j + 1) % seg, j] for j in range(seg)] + [[n * seg + 1, (n - 1) * seg + j, (n - 1) * seg + (j + 1) % seg] for j in range(seg)]
+    return outward((V, F)), T, B, O
 
 
-def eye_layer(k, centre, direction, half, look, lid, line=0.16, eps=0.0035):
-    """The eyes in a state: one patch a side cast down direction onto the head (mirrored, u outward)."""
-    L = srgb(lid)
-    def lay(state):
-        k.decal(centre, direction, half, eye_look(state, look, L, INKC, line=line), eps=eps, rings=20, segs=56,
-                mirror=True)
-    return lay
+def bill(H, k, rows, stops, low=0.25, name="bill", bone="head", dark="#B89C5C", **kw):
+    """The upper half of a bill: colours along it, darker toward its under edge."""
+    (V, F), t, b, o = bag(rows, **{**dict(seg=28, per=5, sq=2.3), **kw})
+    m.tint(k, name, outward(H.put((V, F))), mix(m.ramp(t, stops), dark, low * smoothstep(0.1, -0.9, b)), bone, surface="shell")
 
 
-def tufts(k, base, dirs, length, r, colour, bone, name="tuft"):
-    """Little fused points of down: one from base[i] along dirs[i] each."""
-    for i, (b, d) in enumerate(zip(base, dirs)):
-        b = np.array(b, float); d = unit(*d)
-        k.add(f"{name}{i}", tube([b, b + d * length * 0.6, b + d * length], [r, r * 0.85, max(r * 0.65, 0.009)]), colour, bone)
+def lip(H, k, name, line, r, colour, bone="head"):
+    """The line of the mouth along both edges of the bill, drawn up at its corner into a smile."""
+    for s in (1, -1):
+        k.add(f"{name}{s}", outward(H.put(tube([(x * s, y, z) for x, y, z in line], [r * q for q in np.interp(np.linspace(0, 1, len(line)), (0, 0.2, 0.8, 1), (0.7, 1, 1, 0.5))], seg=8, per=5))), colour, bone, fuse=False, surface="shell")
 
 
-# --- Pelicub's own --------------------------------------------------------------------------------------------------
-def body(k):
-    k.add("body", ell(BC, BR, deform=lumpy(7, 4, 0.02)), WHITE, "body")
-    # the head sits straight on the body, a broad joining mass and no neck
-    k.add("join", ell((0.0, 0.01, 0.35), (0.135, 0.13, 0.13)), WHITE, "head")
-    k.add("head", ell(HC, HR), WHITE, "head")
-    # the tail: a small fluffy point turned up behind
-    k.add("tail", blade([(0, 0.17, 0.22), (0, 0.235, 0.265), (0, 0.27, 0.305)], [0.05, 0.034, 0.012], (1, 0, 0), 0.6),
-          WHITE, "tail")
-    # tufts of down: on the crown, behind the head, and round the body's lower edge
-    crown = HC + np.array([0, 0.01, HR[2] * 0.93])
-    tufts(k, [crown + (0, -0.02, 0), crown + (0.035, 0.0, -0.005), crown + (-0.035, 0.0, -0.005), crown + (0, 0.04, -0.01)],
-          [(0, -0.3, 1), (0.6, -0.1, 0.8), (-0.6, -0.1, 0.8), (0, 0.5, 0.8)], 0.036, 0.014, WHITE, "head")
-    nape = [HC + np.array([0.09 * math.sin(a), 0.1 * math.cos(a) + 0.01, -0.07]) for a in (-0.9, 0.0, 0.9)]
-    tufts(k, nape, [(math.sin(a) * 0.6, 0.9, -0.1) for a in (-0.9, 0.0, 0.9)], 0.03, 0.014, WHITE, "head", "napetuft")
-    low = []
-    dirs = []
-    for j in range(9):
-        a = 2 * math.pi * (j + 0.5) / 9
-        if abs(math.sin(a)) < 0.35 and math.cos(a) < 0:      # leave the front under the pouch plain
-            continue
-        p = BC + np.array([BR[0] * 0.92 * math.sin(a), BR[1] * 0.92 * math.cos(a), -0.075])
-        low.append(p); dirs.append((math.sin(a), math.cos(a), -0.55))
-    tufts(k, low, dirs, 0.022, 0.016, WHITE, "body", "lowtuft")
+def webfoot(d, name, side, ankle, turn, L, h, colour, dark, lit, top=None, r=20, spread=33, u=1.0, scallop=0.17):
+    """A broad webbed foot in one skin: three toes that stand out as ridges, the web sunk between them, its edge scalloped;
+    ankle is the place on the ground under the leg, top the place its short leg comes out of the down. Sizes in pixels of u."""
+    b = f"leg{side}"; a0 = np.array(ankle, float); L, h, r = L * u, h * u, r * u; K = math.radians(turn); W = math.radians(spread)
+    o = np.array([math.sin(K), -math.cos(K), 0]) * -0.1 * L
+    def at(q, v):
+        a = (q * 2 - 1) * 1.16; c = np.clip(np.abs(a), 0, 1.0); toe = np.abs(np.cos(math.pi * np.clip(a, -1, 1))) ** 1.3 * (np.abs(a) <= 1.0) + (np.abs(a) > 1.0) * np.exp(-((np.abs(a) - 1) / 0.1) ** 2)
+        R = L * (1 - scallop * (1 - toe)) * (1 - 0.05 * c); ang = a * W + K; v_ = v ** 0.9
+        z = 0.012 * L + h * (1 - v_) ** 1.7 + (0.055 * L * toe ** 2.2 * np.sin(np.pi * np.clip(v * 0.86 + 0.12, 0, 1)) ** 0.6)
+        e = np.stack([np.sin(ang), -np.cos(ang), np.zeros_like(ang)], -1); o = np.array([math.sin(K), -math.cos(K), 0]) * -0.1 * L
+        return a0 + o + e * (R * (v_ * 0.96 + 0.04))[..., None] + np.stack([z * 0, z * 0, z], -1)
+    nu, nv = 43, 10; V, F = sheet(at, nu, nv, 0.045 * L); V = np.asarray(V); V[:, 2] = np.maximum(V[:, 2], 0.0)
+    q = np.repeat(np.linspace(0, 1, nu), nv); v = np.tile(np.linspace(0, 1, nv), nu); a = (q * 2 - 1) * 1.16; toe = np.abs(np.cos(math.pi * np.clip(a, -1, 1)))
+    col = mix(m.ramp(toe, [(0, dark), (0.45, colour), (1, lit)]), colour, 0.6 * (v < 0.25)); col = np.vstack([col, np.tile(srgb(dark), (len(col), 1))])
+    d.add(name + "foot" + side, outward((V, F)), None, b, tint=col, surface="skin")
+    if top is not None:
+        t = np.array(top, float); d.add(name + "heel" + side, ell(a0 - o * 0.9 + UP * h * 0.52, np.array([1.02 * r, 0.12 * L, h * 0.52]), rot=(0, 0, turn)), colour, b, fuse=False, surface="skin"); d.add(name + "shin" + side, outward(tube([t, (t + a0) / 2 + UP * h * 0.3, a0 - o * 0.7 + UP * h * 0.8], [r, r * 0.9, r * 1.0], seg=14, per=5)), colour, b, fuse=False, surface="skin")
 
 
-def colours(k):
-    """The pale blue sheen low on the body and in the wings' shade."""
-    k.paint(lambda P: inside(P[:, 2] - (0.105 + 0.02 * np.sin(3 * np.arctan2(P[:, 0], P[:, 1]))), 0.02)
-            * (P[:, 2] < 0.3), SHEEN, on=["body", "lowtuft"])
-    k.paint(lambda P: inside(P[:, 2] - 0.21, 0.02) * (P[:, 1] > 0.03), SHEEN, on=["wing"])
+def tuft(F, p, d, L, r, lift=0.22, f=0.62):
+    """A soft pointed tuft of down to be fused with the skin, so that it has no root to show: it rises out of the surface
+    near p, lies along d and lifts at its point. L how long, r half how broad at its root."""
+    q, n = F.near(p); d = unit(*d); d = unit(*(d - n * (d @ n))); q1, n1 = F.near(q + d * L * 0.4)
+    P = [q - n * r * 0.75 - d * r * 0.6, q + d * L * 0.12 - n * r * 0.12, q1 + n1 * r * 0.12, q1 + d * L * 0.36 + n1 * L * lift * 0.6, q1 + d * L * 0.62 + n1 * L * lift]
+    return outward(m.tress(P, [r * 0.95, r, r * 0.9, r * 0.54, r * 0.1], n, f=f, seg=14, per=5)[0])
 
 
-def wings(k):
-    """Short stubby wings folded at the sides, back and down, each ending in three soft points."""
-    sh = np.array([0.168, 0.01, 0.265])
-    d = unit(0.22, 0.72, -0.66)
-    ch = unit(0.0, -0.6, -0.65)
-    k.add("wing", frame_ell(sh + d * 0.06, (0.095, 0.062, 0.03), d, ch), WHITE, "wing{s}", mirror=True)
-    for j, a in enumerate((-0.5, 0.0, 0.5)):
-        root = sh + d * 0.11 + ch * a * 0.04
-        fd = unit(*(d + ch * a * 0.5))
-        k.add(f"wingpoint{j}", tube([root, root + fd * 0.04], [0.018, 0.011]), WHITE, "wing{s}", mirror=True)
+# ==== Pelicub ===================================================================================================================
+DOWN, DOWNLT, DOWNDK, LOW = "#DCF3F4", "#E6F6F6", "#C3DFE3", "#A6C8CF"
+BILL, BILLLT, BILLDK, POUCH, POUCHDK, LINE = "#EFDC9E", "#F7E9B8", "#CDB577", "#F0DC98", "#C9B079", "#8A7444"
+FOOT, FOOTDK, FOOTLT, INK = "#EE9850", "#CB7A3C", "#F8AC66", "#0E1013"
+U, X0, GROUND, YAW = 0.00077, 470, 880, 8
 
 
-def upper_beak(root, tip, width, thick, bulb=0.3, hook=0.6, narrow=0.78):
-    """
-    The family's upper bill, one smooth piece from root to tip: flat, drawn in a little at its root and broadening to
-    a rounded tip (bulb), thicker there, the tip turned down by hook of its thickness.
-    """
-    root, tip = np.array(root, float), np.array(tip, float)
-    L = np.linalg.norm(tip - root)
-    V, F = ell((0, 0, 0), (width, L / 2, thick), sub=4)
-    t = (V[:, 1] / (L / 2) + 1) / 2                     # 0 at the root, 1 at the tip
-    V[:, 0] *= narrow + (1 - narrow) * smoothstep(0.0, 0.5, t) + bulb * smoothstep(0.55, 0.92, t) * (1 - t) * 4
-    V[:, 2] *= 1 + bulb * 1.2 * smoothstep(0.6, 0.95, t)
-    V[:, 2] -= hook * thick * smoothstep(0.7, 1.0, t)
-    d = (tip - root) / L
-    side = np.array([1.0, 0, 0])
-    up = np.cross(side, d)          # right-handed: side, d, up
-    M = np.stack([side, d, up], axis=1)
-    return V @ M.T + (root + tip) / 2, F
+def trunk(p):
+    p.ball("body", 1024 - 580, 612, (206, 214, 168), DOWN, "body", rot=(-4, 0, 0))
+    p.ball("breast", 1024 - 520, 640, (170, 150, 138), DOWN, "body")
+    p.ball("rump", 1024 - 706, 572, (112, 108, 88), DOWN, "tail", rot=(30, 0, 0))
+    p.d.add("neck", tube([p.at(*q) for q in I((566, 520), (556, 440), (550, 380))], [146 * p.u, 130 * p.u, 130 * p.u]), DOWN, "head")
+    p.d.add("neckroot", tube([p.at(*q) for q in I((566, 540), (558, 480))], [150 * p.u, 134 * p.u]), DOWN, "body")
+    for s, b in ((1, "R"), (-1, "L")):
+        p.d.add(f"thigh{b}", ell(np.array([92 * s, 0, 0]) * p.u + p.at(X0, 742), np.array([60, 62, 44]) * p.u), LOW, f"leg{b}")
 
 
-def beak(k):
-    """The upper half: broad and flat from the face, rounded at its tip, the tip turned down a little."""
-    k.add("beak", upper_beak((0, -0.07, 0.4), (0, -0.46, 0.36), 0.074, 0.03), BEAK, "head", fuse=False,
-          surface="shell")
-    # the pouch: a sack of paler yellow sagging under it, lowest toward the middle, its top flat under the beak
-    PC, PR = np.array([0.0, -0.255, 0.27]), np.array([0.092, 0.18, 0.13])
-    def sack(V):
-        V = V.copy()
-        V[:, 2] = np.minimum(V[:, 2], 0.74)                      # its top flat under the beak
-        V[:, 2] -= 0.18 * np.clip(-V[:, 2], 0, 1) * (1 - np.abs(V[:, 1] - 0.15))   # sagging lowest at the middle
-        V[:, 0] *= 1 + 0.12 * np.clip(-V[:, 2], 0, 1)                             # wider where it sags
-        return V
-    k.add("pouch", ell(PC, PR, rot=(9, 0, 0), deform=sack), POUCH, "jaw", fuse=False, surface="shell")
+def head(p):
+    k = p.k; H = m.Head(p.d.out(p.at(1024 - 543, 312)), 4, 12, p.u)
+    k.add("skull", H.put(ell((0, 4, 0), (163, 164, 154))), DOWN, "head")
+    for s in (1, -1):
+        k.add(f"cheek{s}", H.put(ell((70 * s, -58, -62), (92, 94, 84))), DOWN, "head")
+    B = [(-92, -30, 134, 18, 20), (-140, -34, 118, 22, 46), (-185, -38, 92, 24, 50), (-250, -52, 70, 24, 38), (-330, -72, 58, 26, 34), (-405, -92, 57, 34, 36), (-450, -106, 52, 46, 34), (-480, -114, 38, 40, 26)]
+    bill(H, k, B, [(0, BILLDK), (0.12, BILL), (0.45, BILL), (0.8, BILLLT), (1, "#F2E0A4")], sqt=1.75)
+    (V, F_), t, b, o = bag([(-88, -50, 122, 70, 10), (-140, -58, 114, 176, 12), (-196, -66, 110, 246, 12), (-256, -76, 104, 272, 12), (-314, -88, 92, 256, 12), (-364, -100, 74, 196, 12), (-404, -110, 54, 104, 12), (-428, -116, 40, 40, 10)], seg=40, per=6, sq=2.2)
+    D = m.ramp((b + 1) / 2, [(0, POUCHDK), (0.12, "#DCC586"), (0.34, POUCH), (0.6, "#F3E1A4")])
+    D = mix(D, "#FBF0C6", 0.85 * np.exp(-(((t - 0.52) / 0.12) ** 2 + ((b + 0.62) / 0.12) ** 2)) * (o > 0))                         # the wet shine on it
+    m.tint(k, "pouch", outward(H.put((V, F_))), D, "jaw", surface="skin")
+    lip(H, k, "lip", [(138, -78, -34)] + [(w * 0.985, y, z - l * 0.42) for y, z, w, l, _ in B[1:-1]], 5.2, LINE)
+    for s in (1, -1):
+        k.add(f"corner{s}", H.put(ell((122 * s, -92, -32), (17, 26, 17), rot=(-14, 0, 0))), BILL, "head", fuse=False, surface="shell")
+        k.add(f"nostril{s}", H.put(ell((34 * s, -186, 6), (4, 13, 4.4), rot=(12, 0, -14 * s), sub=2)), LINE, "head", fuse=False, surface="shell")
+    return H
 
 
-EYEDIR = unit(0.5, -0.8, 0.2)
-EYE = (0.028, 0.031)
+def tone(p, P):
+    """The down's colour at places of the bird: a breath of blue, blue-grey underneath, a shade in the crease of the neck."""
+    x, px, py = p.seen(P); D = np.tile(srgb(DOWN), (len(P), 1)); D = mix(D, DOWNLT, smoothstep(330, 220, py) * 0.8); D = mix(D, DOWNLT, np.exp(-((py - 560) / 60) ** 2) * 0.5)
+    D = mix(D, LOW, smoothstep(600, 740, py)); return mix(D, DOWNDK, np.exp(-((py - 466) / 24) ** 2) * 0.8)
 
 
-def eyes(k):
-    E = on_ell(HC, HR, EYEDIR)
-    return eye_layer(k, E, EYEDIR, EYE, eye_round("#1C1E26"), WHITE)
+def skin(p, H):
+    return lambda P, D: tone(p, P)
+
+
+def down(p, F, H):
+    """The down, only where it breaks the outline: tufts fused into one smooth skin at the crown, the nape, the cheeks, the
+    lower edge of the breast and flanks, the rump and the tail."""
+    k, u = p.k, p.u; n = 0
+    def add(q, d, L, r, bone, **kw):
+        nonlocal n
+        k.add(f"tuft{n}", tuft(F, np.array(q, float), np.array(d, float), L * u, r * u, **kw), DOWN, bone); n += 1
+    for x, y, z, dx, L, r in ((-10, 2, 152, -0.2, 84, 33), (10, 36, 146, 0.2, 90, 35), (-6, 76, 132, -0.1, 88, 35), (20, 108, 110, 0.15, 88, 36)):              # the crown, blown back
+        add(H.at(x, y, z), H.way(dx, 1, 0.3), L, r, "head", lift=0.3, f=0.5)
+    for x, y, z, L, r in ((56, 124, 76, 88, 38), (84, 122, 36, 88, 39), (100, 114, -6, 88, 39), (108, 98, -48, 84, 38)):        # the nape
+        add(H.at(x, y, z), H.way(x * 0.007, 0.9, -0.75), L, r, "head", lift=0.27, f=0.5)
+    for s in (1, -1):                                                                                                 # behind each cheek
+        add(H.at(140 * s, 40, -84), H.way(0.4 * s, 0.9, -0.6), 82, 38, "head", lift=0.26, f=0.5)
+    c = 1024 - 586
+    for a, py, L, r in ((-26, 716, 80, 34), (4, 722, 80, 34), (32, 718, 84, 35), (60, 710, 88, 37), (88, 702, 92, 38), (116, 695, 92, 38), (144, 694, 90, 37), (-56, 710, 86, 37), (-88, 700, 92, 38), (-118, 694, 92, 38), (-148, 694, 90, 37), (176, 700, 86, 36)):      # the lower edge, each lapping the next, swept back
+        q = math.radians(a); g = 1 if a > 0 else -1; add(p.d.out(p.at(c, py) + np.array([math.sin(q) * 180, -math.cos(q) * 188, 0]) * u), p.d.out(np.array([math.cos(q) * g * 0.42 + math.sin(q) * 0.3, math.sin(q) * g * 0.42 - math.cos(q) * 0.3, -0.9])), L, r, "body", lift=0.3, f=0.55)
+    for x, px, py, L, r in ((48, 768, 600, 84, 40), (-50, 768, 604, 84, 40)):                                         # the rump
+        add(p.d.out(p.at(1024 - px, py) + np.array([x, 0, 0]) * u), p.d.out(np.array([x * 0.006, 1, -0.5])), L, r, "tail", lift=0.22, f=0.5)
+    # the tail, three points turned up
+    for i, (a, b, c_, r, x0, x1) in enumerate((((736, 562), (790, 532), (834, 470), 48, 0, 0), ((736, 572), (794, 552), (838, 508), 44, 14, 32), ((736, 572), (792, 552), (834, 508), 44, -14, -32))):
+        P = [p.d.out(p.at(1024 - q[0], q[1]) + np.array([x, 0, 0]) * u) for q, x in zip((a, b, c_), (x0, (x0 + x1) / 2, x1))]
+        k.add(f"tail{i}", outward(tube(P, [r * u, r * 0.82 * u, r * 0.14 * u], seg=16, per=8)), DOWN, "tail")
+
+
+def wing(p):
+    """A stub of a wing in one skin: a soft pad with four points along its hem."""
+    w = Fold(p, I((622, 516))[0], I((792, 612))[0], (196, 214, 208, 180), 66, sag=(8, 30)); u = p.u
+    S = [tube([w.at(*q, 2) for q in I((628, 528), (664, 548), (708, 568), (742, 584))], [40 * u, 58 * u, 56 * u, 40 * u], seg=20)]
+    for (a, b, c_), r in (((716, 572), (774, 590), (830, 588)), 34), (((700, 586), (752, 624), (800, 644)), 33), (((674, 590), (712, 636), (746, 672)), 32), (((642, 576), (664, 624), (684, 662)), 28):
+        S.append(tube([w.at(*q, 2) for q in I(a, b, c_)], [r * u, r * 0.8 * u, r * 0.16 * u], seg=14))
+    n = w.n; mid = w.at(*I((690, 570))[0], 2)
+    S = [(V - np.outer((V - mid) @ n, n) * 0.52, F_) for V, F_ in ((np.asarray(V, float), F_) for V, F_ in S)]              # pressed flat against its side
+    V, F_ = m.melt(p.k, S, 0.0050, 5); V = np.asarray(V, float)
+    t = (V[:, 2] / u - (p.g - 640)) / 120; D = mix(np.tile(srgb(DOWNDK), (len(V), 1)), DOWNLT, smoothstep(0.0, 0.55, t))
+    p.d.add("wing", outward((V, F_)), None, "wing{s}", tint=D, mirror=True)
+
+
+def feet(p, colour, dark, lit, x=92, L=196, far=I((440, 0))[0][0], near=I((626, 0))[0][0]):
+    """The two broad feet, the -X one ahead."""
+    for side, s, px, turn, y in (("R", 1, near, 12, 0), ("L", -1, far, -20, 0)):
+        t = p.at(X0 * 0.65 + px * 0.35, 742) + np.array([x * s, 0, 0]) * p.u * np.array([1, 1, 1]); g = p.at(px, p.g, x * s)
+        webfoot(p.d, "web", side, g, turn, L, 46, colour, dark, lit, top=t, r=27, spread=37, u=p.u)
 
 
 def pelicub(src, out_path):
-    k = Kit(src, coat="fur")
-    body(k)
-    wings(k)
-    colours(k)
-    beak(k)
-    feet(k, 0.07, (0.0, 0.016), (0.012, 0.085), 2.6, 0.018, 0.02)
-    k.build(voxel=VOXEL, band=0.006)
-    board(k)
-    k.eye_states(eyes(k))
+    k = Kit(src, coat="fur"); p = Picture(k, U, X0, GROUND, YAW)
+    trunk(p); H = head(p)
+    F = Fur(k, 0.0056, 4, seed=7)
+    down(p, F, H); wing(p); feet(p, FOOT, FOOTDK, FOOTLT)
+    m.build(k, skin(p, H), voxel=0.0056, smooth=5, band=0.01, wband=0.035)
+    E = av.eye_places(k, H, (96, -122, 42), (0.6, -0.78, 0.16))
+    def eye(u, v):
+        D = np.tile(srgb(INK), (len(u), 1)); r_ = np.hypot(u, v)
+        D[(v < -0.34) & (r_ < 0.86)] = srgb("#33454A"); D[np.hypot(u + 0.2, v - 0.4) < 0.3] = 1.0
+        return D
+    k.eye_states(lambda s: av.lay_eyes(k, s, E, (27 * p.u, 30 * p.u), C.OVAL, eye, DOWNLT, INK, rimwide=1.05, shut=1.1, line=0.15, rings=24, segs=72))
     k.export(out_path)
 
 

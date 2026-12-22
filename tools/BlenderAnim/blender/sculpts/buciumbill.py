@@ -1,130 +1,124 @@
-# Buciumbill sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Buciumbill, the alphorn pelican (Carpathia No. 10009), sculpted from nothing on the skeleton and clips of the game's own
+# export of it (sculptkit.py), on the grown pelican of pelireed.py (through sibling("pelireed")):
 #   blender --background --factory-startup --python sculpts/buciumbill.py -- <the export's Buciumbill.glb> <out.glb>
 #
-# The Carpathian Water starter's final stage (No. 10009, Water/Sound), Pelireed grown (its body, neck, folded wings,
-# tail, pouch, feet and eyes imported from pelireed.py, which has them from pelicub.py), from its picture
-# (docs/art/reference/gemini/carpathia/10009-Buciumbill.jpg) and its brief (CP-dex-1-plateau.md, 9): a great white
-# Dalmatian pelican. Its beak has become a bucium, the shepherd's long wooden alphorn: a straight wooden tube out of
-# the face, forward and down, bound twice with bands of woven bark and flaring to a wide bell with a dark bore. Under
-# it the pouch is a drum of blue skin striped in cream; a white face with a stern brown eye under a heavy lid; a
-# curly mop of a crest, grey with dark green, over the crown and down the nape; a grey-blue mantle over the folded
-# wings, their long flight feathers deep teal running back over a grey tail; a white breast and belly, short orange
-# legs on great orange webbed feet.
+# From its picture (docs/art/reference/gemini/carpathia/10009-Buciumbill.jpg) and its brief (CP-dex-1, "9. Buciumbill: the
+# alphorn pelican"): a tall pelican with a hard dark eye in a grey mask; its bill has grown into a bucium, the shepherds' long
+# wooden horn, that runs down before it, bound twice with cord, to a flared bell; under it the pouch, the horn's bag of wind,
+# striped blue and cream and aslant; a wild crest of grey and dark green curls, each ending in a hook; a white neck and
+# breast, a mantle and folded wings of layered slate, long teal flight feathers, a slate tail and broad orange webbed feet.
+#
+# buciumbilltale.py builds it in other colours (pal) and hangs its ring of light on the bell (k.bell: its middle, the
+# way it points and how wide it is, once the bird is laid out).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, lathe, ring_band, srgb, inside, smoothstep, unit, args, sibling, lumpy
+from sculptkit import Kit, ell, tube, lathe, loop, srgb, inside, smoothstep, tri, unit, spline, outward, args, sibling
 
-r_ = sibling("pelireed")
-c_ = r_.c_
+R_ = sibling("pelireed")
+L_, av, m, Fur, look, plume, mix, I, UP = R_.L_, R_.av, R_.m, R_.Fur, R_.look, R_.plume, R_.mix, R_.I, R_.UP
+Picture, ROUND, LEAF, FINGER = R_.Picture, R_.ROUND, R_.LEAF, R_.FINGER
 
-
-class Cfg(r_.Cfg):
-    g = 1.3                                     # the skeleton's scale against Pelireed's
-    WHITE, SHADE = "#F2F6F6", "#C3D0DA"
-    POUCH, STRIPE = "#4E85C8", "#EEDFB4"        # the drum: blue skin, cream stripes
-    FOOT = "#F2A04C"
-    WINGTIP, MANTLE = "#2E7A6C", "#8E9DB0"
-    TAIL, TAIL2 = "#8E9DB0", "#6F7E92"
-    IRIS, PUPIL = "#5A3424", "#1A120E"
-    VOXEL = 0.0085
-    HC, HR = (0.0, -0.08, 0.86), (0.122, 0.13, 0.112)
-    NECK = [(0, -0.1, 0.4), (0, -0.145, 0.54), (0, -0.11, 0.67), (0, -0.085, 0.78)]
-    NECKR = [0.115, 0.092, 0.082, 0.086]
-    raised = False
-    EYEDIR = unit(0.62, -0.7, 0.32)
-    EYE = (0.028, 0.026)
-    LID = (0.2, 0.32)                           # the heavy lid sloping down toward the horn: a stern look
+PAL = dict(slate="#8797A0", slatelt="#A3B1B8", slatedk="#65757F", curl="#83919A", curllt="#A4B1B7", curldk="#5F6E78", dark="#4C6152", darklt="#6C8470", quill="#33756E", quilllt="#4B9087", quilldk="#22524E")
+BODY, BODYLT, SHADE, LOW, LOWDK, MASK = "#E2EFE6", "#EDF6EF", "#C4D4D8", "#A9BAC4", "#8FA2AE", "#877F7D"
+WOOD, WOODLT, WOODDK, CORD, CORDDK, BORE = "#A0815A", "#B99C70", "#6F573C", "#86673F", "#54402B", "#46352A"
+BLUE, BLUEDK, CREAM, CREAMDK = "#4F93C2", "#356F9E", "#F0E3C2", "#CDBA90"
+FOOT, FOOTDK, FOOTLT, INK = "#E2964C", "#AF6F34", "#F3B16C", "#171215"
+U, X0, GROUND, YAW = 0.00138, 470, 880, 8
+NECK = ((556, 276, 70), (556, 352, 52), (546, 424, 46), (524, 496, 62), (514, 576, 94))
+HORN, DROP = 552, 38                                                    # how long the horn is, and how steeply it falls from the head's own level
 
 
-C = Cfg
-WOOD, WOOD2, BARK, BORE, ROOT = "#9A7550", "#B08A60", "#6E5034", "#3A2818", "#C7A676"
-CURL, CURL2, MOSS = "#8C99A5", "#A9B3BC", "#3F6A50"
+def horn(H, k):
+    """The bucium: a wooden pipe from the face to its bell, a hollow one, with its grain, its rim and its two bindings."""
+    a = math.radians(DROP); d = np.array([0, -math.cos(a), -math.sin(a)]); o = np.array([0, -40, -2.0]); at = lambda s: o + d * s
+    prof = [(0, 0), (37, 0), (36, 24), (31, 70), (28.5, 130), (28.5, 200), (30, 262), (32, 330), (35, 396), (41, 440), (52, 484), (66, 520), (77, 542), (81, HORN - 2), (79, HORN + 6), (73, HORN + 6), (67, HORN - 4), (52, HORN - 34), (34, HORN - 74), (24, HORN - 110), (0, HORN - 112)]
+    V, F = lathe(o, d, prof, seg=44); V = np.asarray(V); s = (V - o) @ d; q = V - o - s[:, None] * d; r = np.linalg.norm(q, axis=1); an = np.arctan2(q[:, 0], q @ np.array([0, -math.sin(a), math.cos(a)]))
+    g = np.sin(an * 9 + 1.3 * np.sin(s / 60) + 0.7) * np.sin(an * 4 - s / 90); D = m.ramp(np.clip(s / HORN, 0, 1), [(0, WOODDK), (0.06, WOOD), (0.5, WOOD), (0.8, WOODLT), (1, WOODLT)])
+    D = mix(D, WOODDK, 0.55 * smoothstep(0.35, 0.8, g) + 0.35 * smoothstep(0.3, -1.0, np.cos(an))); D = mix(D, WOODLT, 0.5 * smoothstep(0.6, 1, np.cos(an - 0.5)) * (g < 0.3))
+    n = len(V); i = np.arange(n) // 44 if n % 44 == 0 else None
+    inner = (s > HORN - 113) & (r < np.interp(s, [p[1] for p in prof[:14]], [p[0] for p in prof[:14]]) - 9); D[inner] = m.ramp(np.clip((s[inner] - HORN + 112) / 100, 0, 1), [(0, "#33261E"), (0.6, BORE), (1, "#6B533A")])
+    m.tint(k, "horn", outward(H.put((V, F))), D, "head", surface="wood")
+    def cord(name, s0, n, r, th, lean, col):
+        for j in range(n):
+            c, w = at(s0 + j * th * 1.55), math.radians(lean * (-1) ** j); e1 = np.array([1.0, 0, 0]); e2 = np.array([0, -math.sin(a), math.cos(a)]); e2 = e2 * math.cos(w) + d * math.sin(w)
+            R = r + 0.5 * th + (0 if j % 2 else 1.5)
+            k.add(f"{name}{j}", H.put(loop([c + (e1 * math.cos(t) + e2 * math.sin(t)) * R for t in np.linspace(0, math.tau, 17)[:-1]], th, seg=8, per=2)), col[j % 2], "head", fuse=False, surface="wood")
+    cord("cordup", 208, 4, 28.5, 6.4, 5, (CORD, CORDDK)); cord("cordlow", 352, 6, 34, 7, 7, (CORD, CORDDK))
+    for i in range(6):                                                                                      # the cord laid crosswise over the lower binding
+        t0 = math.tau * i / 6; P = [at(350 + 62 * v) + (np.array([math.sin(t0 + 0.9 * v * (-1) ** i), 0, 0]) + np.array([0, -math.sin(a), math.cos(a)]) * math.cos(t0 + 0.9 * v * (-1) ** i)) * (45 + 2 * v) for v in np.linspace(0, 1, 5)]
+        k.add(f"cross{i}", outward(H.put(tube(P, [4.6] * 5, seg=7, per=3))), CORD, "head", fuse=False, surface="wood")
+    k.bell = dict(at=H.at(*at(HORN)), way=H.way(*d), size=82 * H.s)
+    return at
 
 
-def mantle(k):
-    """The grey-blue mantle over the back and the wings' tops; the breast and belly stay white."""
-    k.paint(lambda P: inside(0.06 - P[:, 1] + 0.35 * (0.5 - P[:, 2]), 0.02) * inside(0.2 - P[:, 2], 0.02) * inside(P[:, 2] - 0.62, 0.02),
-            C.MANTLE, on=["body", "wing"])
+def head(p):
+    k = p.k; H = m.Head(p.d.out(p.at(1024 - 552, 250)), 0, 16, p.u)
+    k.add("skull", H.put(ell((0, 4, 0), (80, 94, 76))), BODY, "head")
+    for s in (1, -1):
+        k.add(f"cheek{s}", H.put(ell((30 * s, -36, -26), (48, 54, 42))), BODY, "head")
+    at = horn(H, k)
+    # the bill's root laid over the horn's: it holds the pipe to the face and draws the corner of the mouth back
+    R_.bill(H, k, [(-44, -18, 72, 12, 14), (-74, -26, 64, 14, 30), (-106, -46, 50, 16, 34), (-150, -78, 36, 18, 26), (-196, -114, 22, 14, 16)], [(0, WOODDK), (0.2, WOOD), (1, WOODLT)], dark=WOODDK, sqt=1.8)
+    c, sn = math.cos(math.radians(DROP)), math.sin(math.radians(DROP)); row = lambda s, w, lo, hi=8: (-40 - s * c, -8 - s * sn, w, lo, hi)
+    R_.stripes(H, k, [row(12, 56, 60), row(56, 60, 136), row(112, 64, 206), row(172, 64, 234), row(232, 58, 224), row(290, 47, 176), row(338, 33, 104), row(368, 20, 36)], 8, (BLUE, CREAM), (BLUEDK, CREAMDK), (0.56, -0.5, 0.035, 0.2), first=0, skew=-0.3)
+    R_.lip(H, k, "lip", [(66, -58, -28), (62, -78, -38), (50, -108, -58), (36, -150, -91)], 3.4, "#5F4830")
+    for s in (1, -1):
+        k.add(f"nostril{s}", H.put(ell((20 * s, -108, -18), (3, 11, 3.6), rot=(30, 0, -14 * s), sub=2)), "#4E3B29", "head", fuse=False, surface="shell")
+    return H
 
 
-def crest(k):
-    """A curly mop over the crown and down the nape: fused round curls of grey with dark green among them."""
-    hc, hr = np.array(C.HC), np.array(C.HR)
-    rs = np.random.RandomState(9)
-    n = 0
-    for ring, (el, cnt, rr) in enumerate(((1.25, 1, 0.07), (0.95, 6, 0.058), (0.6, 9, 0.052), (0.2, 7, 0.048))):
-        for j in range(cnt):
-            az = 2 * math.pi * (j + 0.5 * ring) / cnt
-            if ring >= 2 and math.cos(az) < -0.2:      # leave the face and the brow free
-                continue
-            d = np.array([math.sin(az) * math.cos(el) * 1.05, math.cos(az) * math.cos(el) + 0.25, math.sin(el)])
-            if ring == 0:
-                d = np.array([0, 0.25, 1.0])
-            p = hc + d / np.linalg.norm(d) * np.array([hr[0] * 1.05, hr[1], hr[2]]) + rs.uniform(-0.01, 0.01, 3)
-            col = MOSS if (n % 3 == 1) else (CURL2 if n % 3 == 2 else CURL)
-            k.add(f"curl{n}", ell(p, (rr, rr, rr * 0.9), deform=lumpy(3, 2, 0.12)), col, "head")
-            n += 1
-    # curls spilling down the nape, and a few locks curling out at the edges
-    for j, (x, dy, dz) in enumerate(((0.06, 0.12, -0.02), (-0.06, 0.12, -0.02), (0.0, 0.14, -0.08), (0.05, 0.1, -0.12),
-                                     (-0.05, 0.1, -0.12))):
-        p = hc + np.array([x, dy, dz])
-        k.add(f"curl{n}", ell(p, (0.05, 0.045, 0.05), deform=lumpy(3, 2, 0.12)), MOSS if j % 2 else CURL, "head")
-        n += 1
-    for j, a in enumerate((-0.45, 0.45)):
-        b = hc + np.array([math.sin(a) * 0.1, 0.02 + 0.04 * abs(a), hr[2] * 0.85])
-        o = np.array([math.sin(a), 0.4, 0.5])
-        pts = [b, b + o * 0.06, b + o * 0.09 + np.array([0, 0.02, -0.03]), b + o * 0.075 + np.array([0, 0.03, -0.055])]
-        k.add(f"lock{j}", tube(pts, [0.024, 0.021, 0.019, 0.017]), CURL if j % 2 else MOSS, "head")
+def curls(H, k, pal):
+    """The crest: locks that spring from the crown and the nape, each running out, back and round into a hook."""
+    C = [[(0, pal[a]), (0.4, pal[b]), (1, pal[c])] for a, b, c in (("curldk", "curl", "curllt"), ("dark", "dark", "darklt"), ("curldk", "curl", "curl"), ("curldk", "curllt", "curllt"), ("dark", "dark", "dark"))]
+    rs = np.random.RandomState(9); i = 0
+    #   from the brow over the crown to the nape: where on the skull (degrees back from the brow), how many abreast, length
+    for ph, n, L in ((40, 3, 92), (60, 4, 128), (80, 4, 152), (100, 5, 164), (120, 5, 168), (140, 5, 164), (160, 4, 152), (180, 4, 138), (200, 4, 120), (218, 3, 100)):
+        for j in range(n):
+            lat = ((j + 0.5) / n * 2 - 1) * 0.92 + rs.uniform(-0.08, 0.08); f = math.radians(ph + rs.uniform(-7, 7)); b = lat * 1.0
+            o = np.array([math.sin(b), -math.cos(f) * math.cos(b), math.sin(f) * math.cos(b)]); root = o * np.array([80, 94, 76]) * 0.92 + (0, 4, 0)
+            out = unit(*(o + np.array([0, 0.3, 0.25 if ph < 150 else -0.1]))); back = np.array([0, math.sin(f), math.cos(f)]) + np.array([lat * 0.5, 0, 0]); back = unit(*(back - out * (back @ out)))
+            sgn = 1 if (j + int(ph / 20)) % 3 else -1; l = L * rs.uniform(0.85, 1.18); P, h, q = [root], -0.35 * sgn, root; N = 13
+            for t in np.linspace(0, 1, N)[1:]:
+                h += sgn * (0.12 + 0.62 * t ** 2.2) * (1.05 if sgn > 0 else 0.9); q = q + (out * math.cos(h) + back * math.sin(h)) * l * 1.3 / (N - 1) * (1 - 0.42 * t); P.append(q)
+            (V, F), t, a = m.tress(P, [13, 17, 17, 14.5, 11, 7, 1.5], np.cross(out, back), f=0.62, seg=8, per=2)
+            D = m.ramp(t, C[(i * 3 + j) % 5]); m.tint(k, f"curl{i}", outward(H.put((V, F))), mix(D, pal["curldk"], 0.0 * t), "head"); i += 1
 
 
-def horn(k, root, d, L):
-    """
-    The bucium: a short stretch of the old beak at the face, then a straight wooden tube widening slowly, bound twice
-    with woven bark, flaring to a bell with a lip and a dark bore. Loose pieces, each its own colour.
-    """
-    d = unit(*d)
-    k.add("hornroot", lathe(root, d, [(0, -0.02), (0.058, -0.02), (0.06, 0.04), (0.058, 0.1), (0, 0.1)]), ROOT,
-          "head", fuse=False, surface="shell")
-    prof = [(0, 0.08), (0.056, 0.08), (0.06, 0.3 * L), (0.067, 0.6 * L), (0.076, 0.78 * L), (0.092, 0.88 * L),
-            (0.118, 0.95 * L), (0.14, L), (0.127, L + 0.009), (0.108, 0.985 * L), (0.08, 0.93 * L), (0.0, 0.9 * L)]
-    k.add("horn", lathe(root, d, prof, seg=48), WOOD, "head", fuse=False, surface="shell")
-    # the bore's floor: dark, just inside the rim, so the bell reads open
-    k.add("bore", lathe(root, d, [(0, 0.9 * L + 0.006), (0.082, 0.93 * L), (0.107, 0.98 * L), (0.0, 0.975 * L)], seg=48),
-          BORE, "head", fuse=False, surface="shell")
-    # two bindings of woven bark, a darker and a lighter band each
-    for t, col in ((0.36, BARK), (0.44, WOOD2), (0.6, BARK), (0.68, WOOD2)):
-        r = 0.06 + (0.067 - 0.06) * (t - 0.3) / 0.3 + 0.006
-        k.add(f"binding{int(t * 100)}", ring_band(root + d * t * L, d, r, 0.05 * L if col == BARK else 0.025 * L,
-                                                   thick=0.012), col, "head", fuse=False, surface="shell")
+def mantle(p, F, pal):
+    """The slate shawl over its back, in falls from the neck's root to the rump."""
+    back = lambda px, py, r, t=0.55: [p.d.out(p.at(px, py) + np.array([x * r, 0, -abs(x) ** 2 * r * t]) * p.u) for x in np.linspace(-1, 1, 13)]
+    for r, (px, py, w, n, L, c) in enumerate(((300, 588, 66, 7, 64, "slatedk"), (334, 548, 88, 8, 66, "slate"), (372, 520, 100, 9, 66, "slatedk"), (410, 504, 100, 9, 64, "slate"), (444, 500, 90, 8, 58, "slatelt"), (472, 500, 78, 7, 48, "slate"))):
+        p.fall(F, f"mantle{r}", back(px, py, w), (0, 1, -0.35), n, L, 34, pal[c], "body", flick=0.16, wild=0.5, sway=0.14, ridge=0.12, sharp=1.05)
 
 
-def eyes(k):
-    E = c_.on_ell(C.HC, C.HR, C.EYEDIR)
-    look = c_.eye_round(C.IRIS, C.PUPIL, pupil_r=0.48, lid=C.WHITE, lid_at=C.LID, glint=(-0.32, 0.02, 0.2))
-    return c_.eye_layer(k, E, C.EYEDIR, C.EYE, look, C.WHITE)
+def wings(p, pal):
+    Q = [look([(0, pal["quilldk"]), (0.45, pal[a]), (1, pal[b])], heart=[(0, pal["quilldk"]), (1, pal[a])], shade=0.2) for a, b in (("quill", "quilllt"), ("quilldk", "quill"))]
+    S = [look([(0, pal["slatedk"]), (0.45, pal[a]), (1, pal[b])], shade=0.1) for a, b in (("slate", "slatelt"), ("slatedk", "slate"))]
+    w = R_.folded(p, pal["slate"], Q, S)
+    w.row("covert", 7, I((640, 646), (704, 570)), I((664, 712), (698, 702), (730, 686), (760, 664), (776, 634), (764, 600), (736, 574)), 28, S, 16, step=1.2, thick=12)
+    w.row("mid", 6, I((612, 620), (676, 556)), I((634, 672), (664, 678), (694, 662), (718, 636), (724, 602), (704, 570)), 28, S[::-1], 24, step=0.9, thick=11)
+    w.row("lesser", 5, I((576, 592), (624, 536)), I((590, 636), (620, 648), (650, 632), (668, 602), (662, 560)), 30, S, 31, step=0.7, thick=10)
 
 
-def buciumbill(src, out_path):
-    k = Kit(src, coat="fur")
-    r_.body(k, C)
-    r_.shade(k, C)
-    r_.folded_wing(k, C, -1, "L")
-    r_.folded_wing(k, C, 1, "R")
-    mantle(k)
-    r_.tail(k, C)
-    crest(k)
-    hc, hr = np.array(C.HC), np.array(C.HR)
-    root = hc + np.array([0, -hr[1] * 0.72, -0.03])
-    d = (0, -1, -0.72)
-    L = 0.72
-    horn(k, root, d, L)
-    du = unit(*d)
-    r_.pouch(k, C, root + np.array([0, 0.1, -0.11]), root + du * 0.42 + np.array([0, 0, -0.085]), 0.36, 0.11, stripes=4, slant=0.9)
-    r_.legs(k, C)
-    k.build(voxel=C.VOXEL, band=0.006)
-    c_.board(k)
-    k.eye_states(eyes(k))
+def buciumbill(src, out_path, pal=None):
+    k = Kit(src, coat="fur"); p = Picture(k, U, X0, GROUND, YAW); pal = {**PAL, **(pal or {})}
+    R_.trunk(p, NECK, BODY, LOW); H = head(p)
+    F = Fur(k, 0.009, 5, seed=10)
+    R_.breast(p, F, BODY, LOW); R_.cuffs(p, F, (LOWDK, LOW)); mantle(p, F, pal); wings(p, pal); curls(H, k, pal)
+    T = [look([(0, pal["slatedk"]), (0.5, pal[a]), (1, pal[b])], shade=0.12) for a, b in (("slatedk", "slate"), ("slate", "slatelt"))]
+    R_.tail(p, T, (((690, 648), (792, 792), 25, 0, 0), ((696, 640), (808, 772), 25, 12, 30), ((696, 640), (806, 768), 25, -12, -30), ((700, 632), (814, 744), 24, 24, 56), ((700, 632), (812, 742), 24, -24, -56), ((684, 652), (758, 790), 23, 14, 22)))
+    R_.feet(p, FOOT, FOOTDK, FOOTLT)
+    shade = R_.skin(p, H, BODY, BODYLT, LOW)
+    def skin(P, D):
+        D = shade(P, D); q = (P - H.o) @ H.M / H.s; x, px, py = p.seen(P)
+        D = mix(D, pal["slatedk"], (np.linalg.norm(q, axis=1) > 110) * smoothstep(420, 390, px) * smoothstep(690, 660, py - 0.12 * (330 - px)))
+        return mix(D, MASK, 0.95 * np.exp(-(((np.abs(q[:, 0]) - 52) / 30) ** 4 + ((q[:, 1] + 62) / 40) ** 4 + ((q[:, 2] - 9 + 0.25 * (q[:, 1] + 62)) / 25) ** 4)))
+    m.build(k, skin, voxel=0.009, smooth=5, band=0.012, wband=0.05)
+    E = av.eye_places(k, H, (54, -64, 16), (0.68, -0.72, 0.08))
+    eye = av.round_eye([(0, "#5C4644"), (0.5, "#3E2C2E"), (1, "#241A1C")], INK, INK, at=(-0.04, 0.0), size=0.5, glint=((-0.3, 0.24, 0.22), (0.22, -0.34, 0.1)))
+    k.eye_states(lambda s: av.lay_eyes(k, s, E, (21 * p.u, 16.5 * p.u), R_.CUT, eye, MASK, INK, rimwide=1.24, shut=1.0, line=0.18, rings=24, segs=72))
+    R_.ease(k, R_.hold(p, H, 310, 530)); R_.ease(k, R_.slack(p, H, 330), "jaw")
     k.export(out_path)
 
 
