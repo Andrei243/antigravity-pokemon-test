@@ -365,6 +365,24 @@ def eye(u, v):
     return c
 
 
+def held(k, reach, to="body"):
+    """The outer part of a limb held back by the body: reach {bone: (near, far, share)}, a point of that bone gives up to share
+    of its hold to `to`, none within near of the joint and all of it from far on, so that a long wing beats in the game's
+    square cell. Nothing moves at rest."""
+    import bpy
+    joint = {n: np.array(k.arm.matrix_world @ k.arm.data.bones[n].head_local) for n in reach}
+    for o in bpy.data.objects:
+        if o.type != "MESH" or not len(o.data.vertices) or to not in o.vertex_groups: continue
+        g, names = o.vertex_groups[to], {v.index: v.name for v in o.vertex_groups}; gain = {}
+        for v in o.data.vertices:
+            for q in v.groups:
+                n = names[q.group]
+                if n in reach and q.weight > 0:
+                    a, z, share = reach[n]; w = q.weight * share * float(smoothstep(a, z, np.linalg.norm(np.array(o.matrix_world @ v.co) - joint[n])))
+                    if w > 1e-4: q.weight -= w; gain[v.index] = gain.get(v.index, 0.0) + w
+        for i, w in gain.items(): g.add([i], w, "ADD")
+
+
 def furtunaur(src, out):
     k = Kit(src, coat="scales")
     b = Bird(k)
@@ -386,6 +404,7 @@ def furtunaur(src, out):
         for pair in E:
             lay_eyes(k, state, pair, (0.0275, 0.0185), ALMOND, eye, DARK, INK if state in ("Open", "Fierce") else "#AEBBC8", rimwide=1.32, shut=1.0, line=0.2, rings=10, segs=36)
     k.eye_states(lay)
+    held(k, {"wingL": (0.2, 0.85, 0.52), "wingR": (0.2, 0.85, 0.52)})
     k.export(out)
 
 

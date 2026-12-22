@@ -27,6 +27,7 @@ fire = sibling("pyrevant")                   # its plume
 Dress = sibling("maiastra").Dress
 lay_eyes = sibling("pincerex").lay_eyes
 stone = sibling("zburel").stone
+held = sibling("furtunaur").held             # a long wing kept in the game's cell as it beats
 ramp, mix = m.ramp, m.mix
 
 TOWARD, RIGHT, UP = np.array([0.522, -0.853, 0.0]), np.array([0.853, 0.522, 0.0]), np.array([0, 0, 1.0])
@@ -223,6 +224,7 @@ def zburator(src, out, pal=PALE):
         C[np.hypot((u - 0.06) / 0.15, (v - 0.22) / 0.18) < 1] = srgb("#FFFBEA")
         return C
     k.eye_states(lambda state: lay_eyes(k, state, E, (0.0245, 0.0205), ALMOND, eye, pal["face"], pal["ink"], rimwide=1.28, shut=1.0, line=0.18, rings=24, segs=72))
+    held(k, {"wingR": (0.14, 0.64, 0.78), "wingL": (0.12, 0.42, 0.35)})
     k.export(out)
 
 
