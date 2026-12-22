@@ -115,7 +115,7 @@ public class WardrobeTests
         string[] mine = g.Slot switch
         {
             ClothingSlot.Hat => new[] { "Hat", "HatColor", "HatBand" },
-            ClothingSlot.Top => new[] { "Top", "Accent", "Coat", "ShortSleeves", "Stripes", "Scarf" },
+            ClothingSlot.Top => new[] { "Top", "Accent", "Coat", "ShortSleeves", "Stripes", "Scarf", "TopPiece" },
             ClothingSlot.Bottoms => new[] { "Bottom", "Skirt", "Shorts" },
             ClothingSlot.Shoes => new[] { "Shoes", "Sole" },
             _ => new[] { "Bag" }

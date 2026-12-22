@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- In a downloaded build, whose people are the modelled ones, clothes fit what they are: a T-shirt on the boy is a T-shirt and not a zipped jacket, coats fall over skirts and can be worn open, hats sit over the hair without it coming through, and hair has a round crown. Sad and angry faces no longer have each other’s eyebrows.
 - In Romanian, everyone who stands about Galar's and Paldea's open country now speaks Romanian too: names and lines of the people in every town, route and Wild Area place of both regions, and their trainers' words before and after battles.
 - Carpathia has four new songs: the plain between the capital and the coast has a fiddle's hora of its own, Porțile de Aramă a slow horn call that echoes between its cliffs, and Toma's căluș and Lavinia's choir are now danced and sung to music that keeps the beat you play to.
 - Hoenn now speaks: about 2,500 more lines said by its trainers, townsfolk, Gym guides, attendants and others are voiced in English (voices that were still waiting for a design stay silent).

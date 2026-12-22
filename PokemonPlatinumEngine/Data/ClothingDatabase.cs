@@ -39,6 +39,13 @@ public sealed class Garment
     public bool Stripes { get; set; }
     public bool Scarf { get; set; }
 
+    /// <summary>
+    /// The shape it is worn as in the people's files, where the switches don't say it (plan 47 · WD2): a jacket is
+    /// <c>Jacket</c>, which the sculpting kits know only as a look's own. Left out, the switches name it
+    /// (<c>CharacterFiles.PieceOf</c>); the kits never read it.
+    /// </summary>
+    public string? Piece { get; set; }
+
     // The bottoms' shape: trousers unless one of these
     public bool Skirt { get; set; }
     public bool Shorts { get; set; }
@@ -173,7 +180,8 @@ public static class ClothingDatabase
             Id = plain.Id + DyeMark + dye.Id, Name = Text.Of("salon.dyedName", ("garment", plain.Name), ("dye", Text.Of($"salon.dye.{dye.Id}"))),
             Slot = plain.Slot, Price = plain.Price, Description = plain.Description, Found = plain.Found,
             Color = dye.Color, Accent = dye.Accent, Hat = plain.Hat, Coat = plain.Coat, ShortSleeves = plain.ShortSleeves,
-            Stripes = plain.Stripes, Scarf = plain.Scarf, Skirt = plain.Skirt, Shorts = plain.Shorts
+            Stripes = plain.Stripes, Scarf = plain.Scarf, Skirt = plain.Skirt, Shorts = plain.Shorts,
+            Piece = plain.Piece
         };
     }
 

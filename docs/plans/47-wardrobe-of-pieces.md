@@ -110,6 +110,44 @@ Decisions 3 to 5 were not asked. As built, decision 3 answers itself: with no fi
 - **Owed in the scripts**: `people_grown.py` calls `pp.k.build` itself to pass `band` and `wband`, which `People.piece` should take, and its `garment_body` reaches into the kit's parts to flatten a hem; hair's vertex counts (up to 17,000 for a long cut) are where a file's size would come down first.
 - `--safe-mode` and `CharacterFiles.Enabled = false` draw everyone from the sculpting kits, which therefore stay.
 
+## WD2 as built (2026-12-22)
+
+The boards of WD1 were approved on 2026-12-14. Since route b the files held a piece for every garment already, so WD2
+is what was wrong or missing when each of the 310 rows of `clothes.json` was put on both players and looked at beside
+the kits' own. **Still no switch thrown: with no file, every picture is the one it was.**
+
+- **A garment names its piece** (`CharacterFiles.PieceOf`): by its switches, or by a new optional field `piece` of its
+  row where they can't say it. Three rows have it, `red_jacket`, `black_jacket` and `forest_hoodie` (`"Jacket"`, until
+  WD4 has a hood). `CharacterStyle.TopPiece` carries it, and only the files read it. Before this the boy, whose own top
+  is a jacket, wore **every** top as a long-sleeved zipped jacket, tees and stripes among them, and the girl wore the
+  Red Jacket as a plain shirt.
+- **A coat** is worn buttoned (the girl's way) or open over the shirt, a new piece `extra.Front` in both kits (the grown
+  coats' "closed" of WD1). It falls to just over the knee as the kits' does, over any skirt, which is left out under it
+  (the "two tiers", and a skirt that stood through the coat's waist), and clears the trousers' hips in the grown kit.
+- **Mended in the scripts**: the chibi skirt was wholly in its shade colour with only its hem lit; the chibi Sad and
+  Angry brows were each other's; the crown's locks made a pointed tent of five cuts in both kits and the back's locks
+  hung apart over a bare nape; Long had dark holes behind; the fringe came out through caps and brims; the Afro and the
+  Bun had nothing of their own under a hat and came through it (`hair.Afro.hat`, a low knot); the crowns of hats were
+  faceted; a cap's button was in the peak's colour; the shoes stood up the leg like socks.
+- **Shading**: a chibi rig made from a file is shaded as the kit's (`SoftenFace`, `SoftenHair`): half the face went brown
+  seen from the side.
+- **The harness's `wardrobe` mode** (not part of `all`; `tools/dev/people.sh <out dir>` first): `wd00` to `wd05`, one
+  garment of each shape and every cut, bare and under a cap, on both players, the kits' row over the files'; `wd06` every
+  dye; `wd07_*` six outfits walking, running, sitting and cheering; `wd08` the five expressions, a blink and a syllable.
+  `WARDROBE_KIT=grown` shoots the same on the grown players (`wdg*`). It says `!!` for a look that fell back to the kits.
+  The screens (the boutique, the wardrobe at home, the salon, the dye house, the introduction) are the `boutique`,
+  `lifestyle` (`LIFESTYLE_PART=salon`) and `intro` modes run with the same out dir.
+- **Tests** (`CharacterFilesTests`): every garment is a piece both scripts make, and what a piece hides is a part of the
+  body; the same piece on both players; a dye is the same pieces in other colours; the coat's rules; and with
+  `CHARACTER_FILES=<folder>` every garment and every cut, on both players in both kits, made from the built files the
+  same twice. No save field, no version, no id changed.
+- **Seen and left** (for WD3's gate or WD4): the grown Swept and Bun keep two ridges over the crown; the grown neck
+  openings are a little stepped; the bag shows through long hair with both arms up; stripes are the garment's accent
+  colour all the way down the sleeves, where the kits paint two bands (and lighten a dark top's); boots, sandals and
+  satchels are still the one shoe and the one backpack, as the kits have them (WD4).
+- **To build the files again**: a developer's `assets/characters` from before this day still works (an open coat only
+  lacks its front) but has the old faults until `tools/dev/people.sh --here` is run.
+
 ## Clothing floors (2026-11-22)
 
 The user's answers of 2026-11-22 ([ANSWERS-2026-11-22.md](decisions/ANSWERS-2026-11-22.md)) settle **decision 5**:
@@ -394,8 +432,8 @@ escalators, with no clothes on show: "they should differ, I leave it to you to d
 ## Status
 
 - [~] Decisions 3 and 4 answered 2026-12-01 at their defaults (the plain look unchanged until WD3's gate; the chibi player first). Decisions 1 and 2 answered and the face decided (2026-11-13: route b, everyone, a modelled face); 5 answered 2026-11-22 (all six new garments, no new slots, a lot more clothing); 3 and 4 open
-- [~] WD1 · The reader, the format and both kits' files built behind "no file, no change" (2026-11-13); the user's look at the boards and where the files live are open
-- [ ] WD2 · Every garment of today as a piece
+- [~] WD1 · The reader, the format and both kits' files built behind "no file, no change" (2026-11-13); the boards approved 2026-12-14; the files are built at release
+- [x] WD2 · Every garment of today as a piece (2026-12-22; "WD2 as built"; the boards wait for the user's eye with WD3's gate)
 - [ ] WD3 · The switch thrown
 - [ ] WD4 · New shapes
 - [ ] WD5 · The grown player

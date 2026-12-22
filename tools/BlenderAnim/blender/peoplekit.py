@@ -99,6 +99,25 @@ def lathe(c, profile, pitch=0.0, yaw=0.0, roll=0.0, sx=1.0, sz=1.0, seg=24, clos
     return Vs, F
 
 
+def rounded(profile, per=4):
+    """A lathe's profile with its corners rounded off: a smooth curve through the same points (a hat's crown)."""
+    p = [np.array(q, float) for q in profile]
+    out = []
+    for i in range(len(p) - 1):
+        a, b, c, d = p[max(i - 1, 0)], p[i], p[i + 1], p[min(i + 2, len(p) - 1)]
+        for k in range(per):
+            t = k / per
+            out.append(tuple(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)))
+    return out + [tuple(p[-1])]
+
+
+def opening(theta):
+    """A decal's outline for a coat's open front: a wedge, wide at the collar, that comes to a point below."""
+    x, y = math.cos(theta), math.sin(theta)
+    # The nearest of the wedge's three sides along the ray: the top, and the two that meet at the foot
+    return min(1 / d for d in (y, 2 * x - y, -2 * x - y) if d > 1e-6)
+
+
 def torus(c, R, r, pitch=0.0, yaw=0.0, roll=0.0, sx=1.0, sz=1.0, seg=24, ring=8):
     """A ring lying flat about the up axis."""
     prof = [(R + r * math.cos(t), r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, ring, endpoint=False)]

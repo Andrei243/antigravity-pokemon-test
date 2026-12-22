@@ -73,6 +73,9 @@ internal static partial class CharacterModels
         (rig.Mesh, rig.Shell) = (mesh ?? new SdfMesh(), shell ?? new SdfMesh());
         (rig.Clothes, rig.ClothesShell, rig.Held, rig.HeldShell) = (wear, wearShell, holds, holdsShell);
 
+        // A chibi head is shaded as the kit shades its own: one clean edge over the face and one sheen over the hair
+        if (!grown) { SoftenFace(rig); SoftenHair(rig); }
+
         // The face's place, for the field's pixel faces: the head's surface between the eyes
         var head = file.Pieces["body.head"].Mesh;
         if (grown)
