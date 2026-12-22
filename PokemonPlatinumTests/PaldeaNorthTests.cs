@@ -16,7 +16,7 @@ namespace PokemonPlatinumTests;
 public class PaldeaNorthTests
 {
     private static Region Region => RegionDatabase.Get(RegionDatabase.Paldea)!;
-    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single());
+    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == "Paldea"));
     private static readonly Lazy<Func<string, PokemonPlatinumEngine.Overworld.Map>> Rooms = new(MapDatabase.Fresh);
 
     private sealed class Game

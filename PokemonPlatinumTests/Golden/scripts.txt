@@ -7005,6 +7005,25 @@ way -
 from TMV Attendant at 6,4 of KiloudeCity_Station
 way -
   TMV Attendant> I'm sorry, the TMV is for pass holders only. Passes are given out by Professor Sycamore's laboratory in Lumiose City.
+=== Kitakami_CommunityCenter.Briar
+from Briar at 9,5 of Kitakami_CommunityCenter
+way -
+  Briar> Kieran's out in the square. Be kind to him. I think he has been looking for somebody to walk with for a long time.
+=== Kitakami_CommunityCenter.Caretaker
+from Caretaker at 7,4 of Kitakami_CommunityCenter
+way -
+  Caretaker> Boots by the door, bags anywhere. Let me see to your Pokémon.
+  Caretaker> There. Fed, brushed and told they're good. Off you go.
+  * fanfare FanfareHeal
+=== Kitakami_CommunityCenter.Carmine
+from Carmine at 4,5 of Kitakami_CommunityCenter
+way -
+  Carmine> What? I'm not waiting for a rematch. I'm resting. Standing up. On purpose.
+  Carmine> ...Look after my brother out there. He walks into things when he's happy.
+=== Kitakami_CommunityCenter.Kieran
+from Kieran at 5,6 of Kitakami_CommunityCenter
+way -
+  Kieran> I'll be by the well!
 === KonikoniCity_Restaurant.Chef
 from Chef at 8,4 of KonikoniCity_Restaurant
 way 0
@@ -8090,6 +8109,32 @@ way -
 from Director Clavell at 7,4 of Mesagoza_AcademyHall
 way -
   Director Clavell> Welcome to the academy. Term begins properly tomorrow; tonight, settle in.
+=== Mesagoza_AcademyHall.TripDriver
+from Bus Driver at 10,9 of Mesagoza_AcademyHall
+way 0
+  Bus Driver> Kitakami again? It's a flight, a train and me. Shall we?
+  ? Kitakami again? It's a flight, a train and me. Shall we? = Yes
+  * warpto Kitakami kitakami_bus_stop
+way 1, from answer 1
+  Bus Driver> I'll be here. The bus isn't, it's round the back, but I will.
+  ? Kitakami again? It's a flight, a train and me. Shall we? = No
+=== Mesagoza_AcademyHall.TripTeacher
+from Briar at 10,9 of Mesagoza_AcademyHall
+way 0
+  Briar> Oh, good, a face I haven't asked yet! I'm Briar. I teach at a school across the sea, and I'm borrowing a few of your classmates.
+  Briar> There's a valley called Kitakami, a long way from here, with a tale about an ogre older than any map of it. We go to walk the place and write the tale down.
+  Briar> And I'm told you walked out of the Great Crater with your notes in order. I'd very much like you on my bus.
+  Briar> Go on the school trip to Kitakami?
+  Briar> Wonderful! Bring a coat. And whatever you ride on, if it fits in the luggage hold.
+  > A flight over the sea, a train up the coast, and a small teal bus with a hard seat. Then a long, dark tunnel...
+  ? Go on the school trip to Kitakami? = Yes
+  * warpto Kitakami kitakami_bus_stop
+  + FLAG_PALDEA_CARMINE_AT_GATE
+  + FLAG_PALDEA_KITAKAMI_TRIP
+  = VAR_PALDEA_KITAKAMI 0 -> 1
+way 1, from answer 1
+  Briar> The seat's yours until the bus leaves, and it doesn't leave until I say so. That's the best thing about being the teacher.
+  ? Go on the school trip to Kitakami? = No
 === Mesagoza_AceCourt.Match
 from Brassius at 7,5 of Mesagoza_AceCourt
 from Geeta at 7,5 of Mesagoza_AceCourt

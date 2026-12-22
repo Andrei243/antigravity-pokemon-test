@@ -18,7 +18,7 @@ public class PaldeaTests
     private static Region Region => RegionDatabase.Get(RegionDatabase.Paldea)!;
 
     // The open map read afresh for this class alone, and the rooms as fresh copies
-    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single());
+    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == "Paldea"));
     private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
     // The walk of the region from its start, through the rooms' ways out into the open map and its doors back in
@@ -45,7 +45,8 @@ public class PaldeaTests
         Assert.True(Region.IsBuilt);
         Assert.Equal(9, Region.Generation);
         Assert.Equal(FieldKind.Open, Region.Field);
-        Assert.Equal(new[] { "Paldea" }, Region.OpenMaps);
+        // (Kitakami is its second open map since plan 34 · PD10: KitakamiTests)
+        Assert.Equal(new[] { "Paldea", "Kitakami" }, Region.OpenMaps);
         Assert.Equal(new[] { "Sprigatito", "Fuecoco", "Quaxly" }, Region.Starters);
         Assert.Equal(new[] { "Bug", "Grass", "Electric", "Water", "Normal", "Ghost", "Psychic", "Ice" }, Region.BadgeNames);
         Assert.Equal("Director Clavell", Region.Professor!.Name);
@@ -109,7 +110,9 @@ public class PaldeaTests
         var behind = new[] { "CaboPoco_PlayersHouse_2F", "Cortondo_GymTest", "Artazon_GymTest", "Levincia_GymTest", "Cascarrafa_GymTest", "Medali_GymTest",
             "Montenevera_GymTest", "Alfornada_GymTest", "Glaseado_GymTest", "PaldeaLeague_Court", "AreaZero", "AreaZero_ZeroLab",
             // (the Ace Tournament's court, walked onto from the entrance hall's desk by its script: plan 34 · PD9)
-            "Mesagoza_AceCourt" };
+            "Mesagoza_AceCourt",
+            // (and Kitakami's, behind the valley's own doors: KitakamiTests)
+            "Kitakami_CommunityCenter", "Kitakami_Shop", "Kitakami_GrandparentsHouse" };
         Assert.Equal(Region.Maps.Where(m => !behind.Contains(m)).OrderBy(m => m), map.Doors.Select(d => d.Room).Distinct().OrderBy(m => m));
         foreach (var door in map.Doors)
         {
@@ -156,7 +159,8 @@ public class PaldeaTests
         // A white-out goes home, then to Los Platos's Pokémon Center
         Assert.Equal(new[] { "CaboPoco_PlayersHouse_1F", "LosPlatos_PokemonCenter", "Cortondo_PokemonCenter", "Artazon_PokemonCenter", "Levincia_PokemonCenter",
             "Cascarrafa_PokemonCenter", "PortoMarinada_PokemonCenter", "Medali_PokemonCenter",
-            "Montenevera_PokemonCenter", "Alfornada_PokemonCenter", "Glaseado_PokemonCenter" },
+            "Montenevera_PokemonCenter", "Alfornada_PokemonCenter", "Glaseado_PokemonCenter",
+            "Kitakami_CommunityCenter" },
             Region.File!.Spawns.Select(s => s.Room));
     }
 
@@ -323,7 +327,8 @@ public class PaldeaTests
         Assert.Same(map, RegionMap.ForMap("Paldea"));
         var (_, _, columns, rows) = PokemonPlatinumEngine.Graphics.RegionMapArt.OpenBoundsOf(open.Land!);
         Assert.Equal((columns, rows), (map.Columns, map.Rows));
-        var spawns = SpawnLocations.In(RegionDatabase.Paldea);
+        // (Kitakami's community centre is no place of this map's: plan 34 · PD10)
+        var spawns = SpawnLocations.In(RegionDatabase.Paldea).Where(s => s.Map == "Paldea").ToList();
         Assert.Equal(spawns.Count, map.FlySpots.Count);
         foreach (var spot in map.FlySpots)
         {
@@ -351,7 +356,7 @@ public class PaldeaTests
         var party = new Party();
         var bag = new Inventory();
         var library = ScriptLibrary.Default;
-        var open = OpenRegions.Load(Region).Single();
+        var open = OpenRegions.Load(Region).Single(m => m.Name == "Paldea");
         HeadlessScriptHost Play(string file, string script, string? room = null, params int[] answers)
         {
             var host = new HeadlessScriptHost(story, party, bag)

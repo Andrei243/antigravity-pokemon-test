@@ -1,0 +1,9 @@
+# Loyalty Plaza (plan 34 · PD10): the first of the three boards the valley's tale is painted on, read as it is come up to. The
+# tale in our own words, on the original's beats (docs/mechanics/rulings.md, "Kitakami"); the walk of the boards with Kieran
+# is PD10's second session's.
+
+
+script TaleBoard
+  text "The first board: \"Long ago an ogre came down the mountain in a mask, and the village shut its doors.\""
+  text "\"Three friends stood in its way. They fell where they stood, and the ogre fled. We gave them these stones, so that nobody would forget them.\""
+  end

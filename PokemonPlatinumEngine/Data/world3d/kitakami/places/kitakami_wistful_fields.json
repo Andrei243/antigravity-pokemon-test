@@ -1,0 +1,86 @@
+{
+  // Wistful Fields (plan 34 · PD10): the wide flowering fields in the valley's west along the river, down to the lake it ends in.
+  // Our own place
+  "markers": [
+    { "name": "wistful_fields", "at": [-86, 4.94, 2], "yaw": 180 },
+    { "name": "wistful_lake", "at": [-85, 4.59, 30], "yaw": 270 }
+  ],
+  "monuments": [
+    { "name": "reeds by the lake, 1", "kind": "reeds", "min": [-116.0, 4.55, 41.5], "max": [-108.0, 6.25, 44.5] },
+    { "name": "reeds by the lake, 2", "kind": "reeds", "min": [-135.5, 4.54, 24.0], "max": [-132.5, 6.24, 32.0] },
+    { "name": "reeds by the lake, 3", "kind": "reeds", "min": [-100.5, 4.04, 4.0], "max": [-95.5, 5.74, 8.0] },
+    { "name": "the lake's jetty", "kind": "jetty", "min": [-92.5, 3.0, 23.0], "max": [-85.5, 3.6, 25.0], "faces": "right" }
+  ],
+  "zones": [
+    {
+      "name": "wistful_west",
+      "polygon": [[-148, -58], [-124, -60], [-121, -12], [-136, 4], [-150, 4]],
+      "minY": 2, "maxY": 12,
+      "slots": [
+        { "species": "Mudbray", "minLevel": 61, "maxLevel": 63, "weight": 16 },
+        { "species": "Mudsdale", "minLevel": 64, "maxLevel": 66, "weight": 3 },
+        { "species": "Tandemaus", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Petilil", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Fomantis", "minLevel": 60, "maxLevel": 62, "weight": 14, "time": "Day" },
+        { "species": "Lurantis", "minLevel": 63, "maxLevel": 65, "weight": 4 },
+        { "species": "Oricorio", "minLevel": 61, "maxLevel": 63, "weight": 8 },
+        { "species": "Grubbin", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Pachirisu", "minLevel": 60, "maxLevel": 62, "weight": 12 },
+        { "species": "Snorlax", "minLevel": 66, "maxLevel": 66, "weight": 1 }
+      ],
+      "rustle": [
+        { "species": "Cutiefly", "minLevel": 60, "maxLevel": 62, "weight": 16 },
+        { "species": "Ribombee", "minLevel": 63, "maxLevel": 65, "weight": 6 },
+        { "species": "Lilligant", "minLevel": 64, "maxLevel": 66, "weight": 3 }
+      ],
+      "density": 2, "cap": 6
+    },
+    {
+      "name": "wistful_east",
+      "polygon": [[-102, -52], [-84, -52], [-76, 6], [-92, 4]],
+      "minY": 2, "maxY": 12,
+      "slots": [
+        { "species": "Tandemaus", "minLevel": 60, "maxLevel": 62, "weight": 18 },
+        { "species": "Grubbin", "minLevel": 60, "maxLevel": 62, "weight": 16 },
+        { "species": "Mudbray", "minLevel": 61, "maxLevel": 63, "weight": 12 },
+        { "species": "Staravia", "minLevel": 62, "maxLevel": 64, "weight": 10 },
+        { "species": "Fomantis", "minLevel": 60, "maxLevel": 62, "weight": 14, "time": "Day" },
+        { "species": "Volbeat", "minLevel": 61, "maxLevel": 63, "weight": 10, "time": "Night" },
+        { "species": "Illumise", "minLevel": 61, "maxLevel": 63, "weight": 10, "time": "Night" },
+        { "species": "Oricorio", "minLevel": 61, "maxLevel": 63, "weight": 8 }
+      ],
+      "density": 3, "cap": 4
+    },
+    {
+      "name": "wistful_south",
+      "polygon": [[-148, 40], [-112, 46], [-110, 62], [-148, 64]],
+      "minY": 2, "maxY": 12,
+      "slots": [
+        { "species": "Corphish", "minLevel": 60, "maxLevel": 62, "weight": 16 },
+        { "species": "Crawdaunt", "minLevel": 63, "maxLevel": 65, "weight": 4 },
+        { "species": "Lotad", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Ducklett", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Wooper", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Yanma", "minLevel": 61, "maxLevel": 63, "weight": 8 },
+        { "species": "Yanmega", "minLevel": 64, "maxLevel": 66, "weight": 2 }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    { "name": "fields_poet", "at": [-88, 3.82, 18], "yaw": 270, "look": "gentleman", "displayName": "Poet", "lines": ["I came to write one line about this lake. It's been eleven years. I have the comma."] },
+    { "name": "fields_mudbray", "at": [-90, 5.21, -24], "yaw": 200, "species": "Mudbray", "displayName": "Mudbray", "lines": ["Mudbray stamps twice and waits, as if it were your turn."] },
+    { "name": "kitakami_chiyo", "at": [-85, 5.39, -40], "yaw": 340, "trainer": "paldea_beauty_chiyo", "sight": {"length": 8, "angle": 50}, "lines": ["I came out here to feel wistful, and now I feel like a battle. How annoying. En garde!", "There. Wistful again."] }
+  ],
+  "trees": [
+    { "at": [-74, -20], "kind": "round", "size": 1.0 },
+    { "at": [-134, -30], "kind": "round", "size": 1.2 },
+    { "at": [-140, 14], "kind": "round", "size": 1.1 },
+    { "at": [-70, 34], "kind": "round", "size": 1.0 },
+    { "at": [-128, 52], "kind": "round", "size": 1.0 },
+    { "at": [-78, 58], "kind": "round", "size": 1.1 }
+  ],
+  "groves": [
+    { "name": "the wood on the western hills", "polygon": [[-190, -66], [-166, -66], [-164, 70], [-190, 70]], "spacing": 7, "fill": 0.75, "pines": 0.5, "size": [0.9, 1.4], "seed": 1071 }
+  ]
+}

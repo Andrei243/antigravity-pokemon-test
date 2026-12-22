@@ -1,0 +1,51 @@
+{
+  "people": {
+    "woods_woman": {
+      "name": {
+        "en": [
+          "Woman"
+        ],
+        "text": [
+          "Femeie"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Keep to the path. It isn't that the woods are wicked. It's that they all look like the same tree."
+        ],
+        "text": [
+          "Ține-te de potecă. Nu că pădurea ar fi rea. Dar toți copacii par același copac."
+        ]
+      }
+    },
+    "kitakami_kaede": {
+      "dialog": {
+        "en": [
+          "Shh! You've scared off a beetle as big as my head! Make it up to me!",
+          "It's back! It came to watch!"
+        ],
+        "text": [
+          "Șșt! Ai speriat un gândac cât capul meu! Trebuie să te revanșezi!",
+          "S-a întors! A venit să se uite!"
+        ]
+      },
+      "before": {
+        "en": [
+          "Shh! You've scared off a beetle as big as my head! Make it up to me!"
+        ],
+        "text": [
+          "Șșt! Ai speriat un gândac cât capul meu! Trebuie să te revanșezi!"
+        ]
+      },
+      "after": {
+        "en": [
+          "It's back! It came to watch!"
+        ],
+        "text": [
+          "S-a întors! A venit să se uite!"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

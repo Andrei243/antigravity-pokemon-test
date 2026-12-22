@@ -1,0 +1,147 @@
+{
+  "name": "Kitakami_GrandparentsHouse",
+  "displayName": "Carmine and Kieran's House",
+  "bgmTrack": "paldea/cortondo",
+  "interior": "House",
+  "trees": "Round",
+  "width": 11,
+  "height": 10,
+  "ground": [
+    "###########",
+    "###########",
+    "###########",
+    "#_________#",
+    "#_________#",
+    "#_________#",
+    "#_________#",
+    "#_________#",
+    "#_________#",
+    "#####D#####"
+  ],
+  "solid": [
+    "###########",
+    "###########",
+    "###########",
+    "##.....####",
+    "#.........#",
+    "#..##.....#",
+    "#..##.....#",
+    "#.........#",
+    "#.........#",
+    "#####.#####"
+  ],
+  "props": [
+    {
+      "type": "Window",
+      "x": 4,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "KitchenCounter",
+      "x": 7,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Fridge",
+      "x": 8,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Bookshelf",
+      "x": 9,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Table",
+      "x": 3,
+      "y": 5,
+      "width": 2,
+      "depth": 2
+    },
+    {
+      "type": "Cushion",
+      "x": 2,
+      "y": 5,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 5,
+      "y": 5,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 5,
+      "y": 6,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 5,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 5,
+      "sourceY": 9,
+      "targetMap": "Kitakami",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [
+    {
+      "x": 9,
+      "y": 3,
+      "text": "A shelf of picture books, all of them about the same ogre. The oldest is held together with tape and care."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "kitakami_grandfather",
+      "name": "Grandfather",
+      "npcType": "old_man",
+      "x": 2,
+      "y": 6,
+      "facing": "Right",
+      "dialog": [
+        "Our two are off at a school over the sea most of the year. The house is very quiet. I've started talking to the kettle."
+      ]
+    },
+    {
+      "id": "kitakami_grandmother",
+      "name": "Grandmother",
+      "npcType": "old_woman",
+      "x": 7,
+      "y": 4,
+      "facing": "Down",
+      "dialog": [
+        "Kieran's put a candle in the window again. For the ogre, he says, so it can find its way. He's done it since he was six."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

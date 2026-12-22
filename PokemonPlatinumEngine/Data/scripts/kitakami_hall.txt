@@ -1,0 +1,6 @@
+# Kitakami Hall (plan 34 · PD10): its doors, shut until the Festival of Masks (PD10's second session). Our own words.
+
+
+script HallDoors
+  text "The doors of Kitakami Hall are barred with a rope of new straw. A notice hangs from it: \"The masks are being dusted. They will see you at the festival.\""
+  end

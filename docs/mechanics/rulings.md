@@ -14455,6 +14455,23 @@ Plan 33's decisions stay at their recommendations. What GL8 left open is **decid
   Honey's dojo improvements, Mustard's last battle, the Isle of Armor's Pokédex, its dens, its Town Map and Fly, its songs
   (Galar's route, Wild Area and stadium songs stand in), species of our own in its grass, and the playthrough bot's way.
 
+## Kitakami (2026-12-22, plan 34 · PD10, its first session)
+
+The Teal Mask's valley, Paldea's second open map. Plan 34's decisions stay at their recommendations. What PD10 left open is **decided here, for the user to confirm**:
+
+- **The split.** The first session is the land and the arrival; the second the tale itself: the walk of the boards with Kieran, the festival, the ogre, the three friends and the masks (plan 34, "PD10", has the list).
+- **Its own folder, its own bake**: `Data/world3d/kitakami`, whose `world.json` names the region Paldea, as the Isle of Armor is Galar's (`OpenRegions.FoldersOf`). Paldea's own 910 chunks are untouched to the byte. `mount` is true: the player's Koraidon or Miraidon is ridden here as at home.
+- **A valley and not an island.** The original's land lies in a sea; ours is shut in by a ring of wooded hills 25 m high and too steep to walk, which the bus comes through by a tunnel. No sea has to be drawn, and nothing but the hills has to say where the land ends. About 310 m across inside the ring: thirteen places, the original's by name and by what they are, laid out our own way. The Kitakami Wilds, Kitakami Road and the like are folded into their neighbours. Oni Mountain's road is one shelf wound once and a third round it.
+- **When it opens.** Once Paldea's Hall of Fame is entered, as plan 34's design says ("The expansions"), where Scarlet and Violet let a player go early at levels that follow. Wild Pokémon stand at 60 to 66, trainers at 62 to 66. A crossed game meets them at Paldea's mapped levels.
+- **The trip.** Briar, who leads it in the original, asks in the academy's entrance hall herself; a script's `warpto` lands at the bus stop, with no room between (a journey of a flight, a train and a bus in one line over the picture). From then on a driver stands in the hall and one at the stop, and the bus runs both ways. It costs nothing.
+- **Carmine and Kieran.** A loss to Carmine is a loss as anywhere, and she waits. Kieran's battle may be lost: he goes on either way, and may be told "not yet". No Pokémon is given as an apology, and the player's team isn't changed by the exercise.
+- **The community centre heals** (the caretaker) and is a place a white-out comes back to, Paldea's twelfth. Fly has no place in the valley yet: Paldea's Town Map is the mainland's, and a test holds only that map's spawns to it.
+- **What is read now and does nothing**: the three boards (our own words; the third hints at two figures under its paint), the ogre's den, the hall's barred doors, the pool. The boards are read as they are come up to, each time.
+- **Wild Pokémon** are of the Kitakami Pokédex alone (a test holds every row to it), in places that suit them, with our weights and levels. **Ogerpon, the Loyal Three and Ursaluna are met nowhere yet.** The Pokédex itself is the second session's, as the isle's was: naming it in Paldea's file would hand it over at the crossing.
+- **Weather** is the valley's own `calendar.json`, a table of ours: the low places share one sky with its rains in June, the Timeless Woods keep fog, the heights have snow in winter.
+- **The songs** are Paldea's own by what a place is (Cortondo's in the town, the provinces' in the wilds) until the second session writes the valley's.
+- **`Objectives`** 860 to 863 are read from `VAR_PALDEA_KITAKAMI` and stored by no script, so a Champion who rides past Area Zero's or Starfall Street's still has those first.
+
 ## Galar's and Paldea's first towns made fuller (2026-12-19)
 
 The user found Galar's villages sparse and Paldea's towns short of buildings and life, Wedgehurst's station square "grass and a path with the centre at the edge" and Mesagoza's plaza "a large bare paved area with a few houses at its edges". Built from our own designs, nothing of the games' towns copied (style guide, "Monuments", "Town pieces"):

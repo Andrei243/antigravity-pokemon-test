@@ -1,0 +1,212 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "Caretaker"
+      ],
+      "text": [
+        "Îngrijitorul"
+      ]
+    },
+    {
+      "en": [
+        "Ah, that's the last of you! Come in, come in. You've met our Carmine, I hear. The whole square heard."
+      ],
+      "text": [
+        "A, cu tine s-au strâns toți! Intră, intră. Am auzit că ai cunoscut-o pe Carmine a noastră. A auzit toată piața."
+      ]
+    },
+    {
+      "en": [
+        "Briar"
+      ],
+      "text": [
+        "Briar"
+      ]
+    },
+    {
+      "en": [
+        "There you are! Now that everybody's in, the exercise. It's very simple, and I'm very proud of it."
+      ],
+      "text": [
+        "Iată-te! Acum, că suntem toți, exercițiul. E foarte simplu și sunt foarte mândră de el."
+      ]
+    },
+    {
+      "en": [
+        "Three boards stand in this valley, and between them they tell the tale of the ogre and the three who drove it off."
+      ],
+      "text": [
+        "În vale sunt trei panouri, iar împreună spun povestea căpcăunului și a celor trei care l-au alungat."
+      ]
+    },
+    {
+      "en": [
+        "You'll find all three, and you'll find them in pairs: one of you from outside, and one who has lived with the tale all their life."
+      ],
+      "text": [
+        "Le veți găsi pe toate trei, și le veți găsi în perechi: cineva din afară și cineva care a trăit cu povestea o viață întreagă."
+      ]
+    },
+    {
+      "en": [
+        "Carmine"
+      ],
+      "text": [
+        "Carmine"
+      ]
+    },
+    {
+      "en": [
+        "I'm not walking anywhere with one of them."
+      ],
+      "text": [
+        "Eu nu merg nicăieri cu cineva din ăștia."
+      ]
+    },
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "I will! I mean. I could. If... if that's all right."
+      ],
+      "text": [
+        "Merg eu! Adică. Aș putea. Dacă... dacă se poate."
+      ]
+    },
+    {
+      "en": [
+        "Briar"
+      ],
+      "text": [
+        "Briar"
+      ]
+    },
+    {
+      "en": [
+        "Then that's settled! {player} and Kieran. Take your time. A tale that old won't run off."
+      ],
+      "text": [
+        "Atunci așa rămâne! {player} și Kieran. Nu vă grăbiți. O poveste atât de veche nu fuge nicăieri."
+      ]
+    },
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "I'll wait for you in the square. By the well. I'll... I'll be by the well!"
+      ],
+      "text": [
+        "Te aștept în piață. Lângă fântână. O să... o să fiu lângă fântână!"
+      ]
+    }
+  ],
+  "Caretaker": [
+    {
+      "en": [
+        "Caretaker"
+      ],
+      "text": [
+        "Îngrijitorul"
+      ]
+    },
+    {
+      "en": [
+        "Boots by the door, bags anywhere. Let me see to your Pokémon."
+      ],
+      "text": [
+        "Încălțările la ușă, bagajele oriunde. Lasă-mă să am grijă de Pokémonii tăi."
+      ]
+    },
+    {
+      "en": [
+        "There. Fed, brushed and told they're good. Off you go."
+      ],
+      "text": [
+        "Gata. Hrăniți, periați și lăudați. La drum."
+      ]
+    }
+  ],
+  "Briar": [
+    {
+      "en": [
+        "Briar"
+      ],
+      "text": [
+        "Briar"
+      ]
+    },
+    {
+      "en": [
+        "Kieran's out in the square. Be kind to him. I think he has been looking for somebody to walk with for a long time."
+      ],
+      "text": [
+        "Kieran e afară, în piață. Poartă-te frumos cu el. Cred că de mult caută pe cineva cu care să meargă la drum."
+      ]
+    },
+    {
+      "en": [
+        "Read the boards slowly. Whoever paints a tale also chooses what to leave out."
+      ],
+      "text": [
+        "Citește panourile pe îndelete. Cine pictează o poveste alege și ce să lase deoparte."
+      ]
+    }
+  ],
+  "Carmine": [
+    {
+      "en": [
+        "Carmine"
+      ],
+      "text": [
+        "Carmine"
+      ]
+    },
+    {
+      "en": [
+        "What? I'm not waiting for a rematch. I'm resting. Standing up. On purpose."
+      ],
+      "text": [
+        "Ce e? Nu aștept o revanșă. Mă odihnesc. În picioare. Intenționat."
+      ]
+    },
+    {
+      "en": [
+        "...Look after my brother out there. He walks into things when he's happy."
+      ],
+      "text": [
+        "...Ai grijă de fratele meu. Când e fericit, se lovește de toate."
+      ]
+    }
+  ],
+  "Kieran": [
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "I'll be by the well!"
+      ],
+      "text": [
+        "O să fiu lângă fântână!"
+      ]
+    }
+  ]
+}

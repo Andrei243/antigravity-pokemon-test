@@ -3840,5 +3840,388 @@
         "teraType": "Grass"
       }
     ]
+  },
+  // Plan 34 · PD10 (ours): Kitakami's: Carmine at the head of the bus road and Kieran in the square, and twelve about the valley
+  {
+    "id": "paldea_carmine_1",
+    "name": "Carmine",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 6600,
+    "party": [
+      {
+        "species": "Mightyena",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 1266277096
+      },
+      {
+        "species": "Leavanny",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 2808453133
+      },
+      {
+        "species": "Morpeko",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 151184415
+      },
+      {
+        "species": "Ninetales",
+        "level": 66,
+        "ivScale": 20,
+        "personality": 2933755790
+      }
+    ]
+  },
+  {
+    "id": "paldea_kieran_1",
+    "name": "Kieran",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 6600,
+    "party": [
+      {
+        "species": "Furret",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 12263058
+      },
+      {
+        "species": "Yanmega",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 3915594127
+      },
+      {
+        "species": "Poliwrath",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 3394818826
+      },
+      {
+        "species": "Dipplin",
+        "level": 66,
+        "ivScale": 20,
+        "personality": 1944724575
+      }
+    ]
+  },
+  {
+    "id": "paldea_picnicker_yui",
+    "name": "Yui",
+    "class": "Picnicker",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1280,
+    "party": [
+      {
+        "species": "Flapple",
+        "level": 62,
+        "ivScale": 14,
+        "personality": 3878470927
+      },
+      {
+        "species": "Ribombee",
+        "level": 63,
+        "ivScale": 14,
+        "personality": 2123544684
+      }
+    ]
+  },
+  {
+    "id": "paldea_youngster_genta",
+    "name": "Genta",
+    "class": "Youngster",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1280,
+    "party": [
+      {
+        "species": "Staraptor",
+        "level": 62,
+        "ivScale": 14,
+        "personality": 3077244535
+      },
+      {
+        "species": "Ambipom",
+        "level": 63,
+        "ivScale": 14,
+        "personality": 2052493838
+      }
+    ]
+  },
+  {
+    "id": "paldea_hiker_sota",
+    "name": "Sota",
+    "class": "Hiker",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1920,
+    "party": [
+      {
+        "species": "Golem",
+        "level": 63,
+        "ivScale": 14,
+        "personality": 1372342488
+      },
+      {
+        "species": "Conkeldurr",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 411090310
+      }
+    ]
+  },
+  {
+    "id": "paldea_lass_mina",
+    "name": "Mina",
+    "class": "Lass",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1280,
+    "party": [
+      {
+        "species": "Raichu",
+        "level": 62,
+        "ivScale": 14,
+        "personality": 2506142485
+      },
+      {
+        "species": "Hatterene",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 3706014777
+      }
+    ]
+  },
+  {
+    "id": "paldea_black_belt_tatsu",
+    "name": "Tatsu",
+    "class": "Black Belt",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1920,
+    "party": [
+      {
+        "species": "Lucario",
+        "level": 63,
+        "ivScale": 14,
+        "personality": 818142891
+      },
+      {
+        "species": "Primeape",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 1894527244
+      }
+    ]
+  },
+  {
+    "id": "paldea_hiker_goro",
+    "name": "Goro",
+    "class": "Hiker",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1920,
+    "party": [
+      {
+        "species": "Probopass",
+        "level": 63,
+        "ivScale": 14,
+        "personality": 1701464773
+      },
+      {
+        "species": "Sudowoodo",
+        "level": 63,
+        "ivScale": 14,
+        "personality": 1784572716
+      },
+      {
+        "species": "Gliscor",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 447425244
+      }
+    ]
+  },
+  {
+    "id": "paldea_battle_girl_hana",
+    "name": "Hana",
+    "class": "Battle Girl",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1920,
+    "party": [
+      {
+        "species": "Mienshao",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 927335338
+      },
+      {
+        "species": "Gallade",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 1317116337
+      }
+    ]
+  },
+  {
+    "id": "paldea_black_belt_ren",
+    "name": "Ren",
+    "class": "Black Belt",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1920,
+    "party": [
+      {
+        "species": "Houndoom",
+        "level": 63,
+        "ivScale": 14,
+        "personality": 2578223971
+      },
+      {
+        "species": "Annihilape",
+        "level": 65,
+        "ivScale": 20,
+        "personality": 1334667442
+      }
+    ]
+  },
+  {
+    "id": "paldea_bug_catcher_kaede",
+    "name": "Kaede",
+    "class": "Bug Catcher",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1280,
+    "party": [
+      {
+        "species": "Heracross",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 4179270279
+      },
+      {
+        "species": "Vikavolt",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 1484322306
+      }
+    ]
+  },
+  {
+    "id": "paldea_hiker_iwao",
+    "name": "Iwao",
+    "class": "Hiker",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1920,
+    "party": [
+      {
+        "species": "Noivern",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 1047726677
+      },
+      {
+        "species": "Garchomp",
+        "level": 65,
+        "ivScale": 20,
+        "personality": 1788200975
+      }
+    ]
+  },
+  {
+    "id": "paldea_beauty_chiyo",
+    "name": "Chiyo",
+    "class": "Beauty",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 2560,
+    "party": [
+      {
+        "species": "Milotic",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 2430887919
+      },
+      {
+        "species": "Lilligant",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 432303569
+      }
+    ]
+  },
+  {
+    "id": "paldea_camper_shun",
+    "name": "Shun",
+    "class": "Camper",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1280,
+    "party": [
+      {
+        "species": "Sandslash",
+        "level": 63,
+        "ivScale": 14,
+        "personality": 3241938353
+      },
+      {
+        "species": "Mudsdale",
+        "level": 64,
+        "ivScale": 20,
+        "personality": 3371964242
+      }
+    ]
   }
 ]

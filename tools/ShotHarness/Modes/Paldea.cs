@@ -21,7 +21,7 @@ partial class Harness
     /// rooms (<c>pd20</c> Inlet Grotto, <c>pd60a</c> to <c>pd60f</c>), the same after dark (<c>pd*n</c>), and last the
     /// chapter played by the playthrough bot on <see cref="Itineraries.PaldeaToTheAcademy"/> in a new game of its own,
     /// shot at each scene (<c>pds00</c> the bedroom to <c>pds10</c> the director's welcome). It prints the area each shot
-    /// stands in, the wild Pokémon out in the field, and the bot's legs. <c>PALDEA_ONLY=postgame</c> runs plan 34 · PD9's
+    /// stands in, the wild Pokémon out in the field, and the bot's legs. <c>PALDEA_ONLY=kitakami</c> runs plan 34 · PD10's valley alone; <c>PALDEA_ONLY=postgame</c> runs plan 34 · PD9's
     /// part alone (<c>pd90</c> to <c>pd93n</c>).
     /// </summary>
     public void PaldeaMode()
@@ -39,6 +39,8 @@ partial class Harness
 
         // PALDEA_ONLY=postgame: after the Hall of Fame (plan 34 · PD9) alone
         if (Environment.GetEnvironmentVariable("PALDEA_ONLY") == "postgame") { PaldeaPostgame(paldea); return; }
+        // PALDEA_ONLY=kitakami: the Teal Mask's valley (plan 34 · PD10) alone
+        if (Environment.GetEnvironmentVariable("PALDEA_ONLY") == "kitakami") { PaldeaKitakami(); return; }
 
         PaldeaPlaces(paldea, "");
 
@@ -336,7 +338,7 @@ partial class Harness
         bool look = Environment.GetEnvironmentVariable("SHOTS_LOOK") == "1";
         if (only.Length > 0 && !only.Any(word => label.Contains(word, StringComparison.OrdinalIgnoreCase)) && !look) return;
         // Paldea's open map read from the game's own bake, added beside whatever the profile's game has
-        var paldea = engine.OpenMapNamed("Paldea") ?? OpenRegions.Load(RegionDatabase.Get(RegionDatabase.Paldea)!).SingleOrDefault();
+        var paldea = engine.OpenMapNamed("Paldea") ?? OpenRegions.Load(RegionDatabase.Get(RegionDatabase.Paldea)!).SingleOrDefault(m => m.Name == "Paldea");
         if (paldea == null || paldea.Marker("mesagoza_plaza") is not { } plaza) { Console.WriteLine("!! no Mesagoza plaza to time"); return; }
         if (engine.OpenMapNamed("Paldea") == null) game.AddOpenMap(paldea);
         var (stood, x, y, facing) = (game.Map, game.Player.GridX, game.Player.GridY, game.Player.Facing);

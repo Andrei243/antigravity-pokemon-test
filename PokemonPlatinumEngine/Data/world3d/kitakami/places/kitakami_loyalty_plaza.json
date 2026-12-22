@@ -1,0 +1,61 @@
+{
+  // Loyalty Plaza (plan 34 · PD10): a round of flags under Oni Mountain with three old stones in paper masks, the valley's
+  // three friends as its tale has them, and the first of the tale's boards. Four ways meet here. Our own place. Scripts:
+  // Data/scripts/kitakami_loyalty_plaza.txt
+  "markers": [
+    { "name": "loyalty_plaza", "at": [-4, 4.61, 50.5], "yaw": 180 }
+  ],
+  "triggers": [
+    { "name": "tale_board_plaza", "cylinder": {"at": [-10.9, 51.4], "radius": 1.5, "bottom": 3.6, "top": 8.6}, "script": "TaleBoard" }
+  ],
+  "solids": [
+    { "name": "the friends' stone 1", "min": [-9.65, 4.6, 41.35], "max": [-8.35, 6.4, 42.65] },
+    { "name": "the friends' stone 2", "min": [-5.65, 4.6, 39.75], "max": [-4.35, 6.7, 41.05] },
+    { "name": "the friends' stone 3", "min": [-1.65, 4.6, 41.35], "max": [-0.35, 6.3, 42.65] },
+    { "name": "the plaza's tale board 1", "min": [-13.15, 4.6, 49.95], "max": [-12.85, 6.9, 52.85] },
+    { "name": "a lamp at the plaza", "min": [2.45, 4.6, 52.25], "max": [2.75, 7.6, 52.55] },
+    { "name": "a bench at the plaza", "min": [3.05, 4.6, 45.6], "max": [3.75, 6.3, 47.6] }
+  ],
+  "monuments": [
+    { "name": "the friends' stone 1", "kind": "guardianStone", "min": [-9.85, 4.6, 41.15], "max": [-8.15, 6.5, 42.85] },
+    { "name": "the friends' stone 2", "kind": "guardianStone", "min": [-5.85, 4.6, 39.55], "max": [-4.15, 6.8, 41.25] },
+    { "name": "the friends' stone 3", "kind": "guardianStone", "min": [-1.85, 4.6, 41.15], "max": [-0.15, 6.3, 42.85] },
+    { "name": "the plaza's tale board 1", "kind": "taleBoard", "min": [-13.6, 4.6, 49.8], "max": [-12.4, 7.3, 53.0], "faces": "right" },
+    { "name": "a lamp at the plaza", "kind": "lamp", "min": [2.2, 4.6, 52.0], "max": [3.0, 8.2, 52.8] },
+    { "name": "a bench at the plaza", "kind": "bench", "min": [3.0, 4.6, 45.6], "max": [3.8, 6.3, 47.6], "faces": "left" }
+  ],
+  "zones": [
+    {
+      "name": "plaza_grass",
+      "polygon": [[-50, 32], [-27, 32], [-25, 43], [-46, 47]],
+      "minY": 2, "maxY": 10,
+      "slots": [
+        { "species": "Rockruff", "minLevel": 60, "maxLevel": 62, "weight": 16 },
+        { "species": "Shinx", "minLevel": 60, "maxLevel": 62, "weight": 18 },
+        { "species": "Lotad", "minLevel": 60, "maxLevel": 62, "weight": 12 },
+        { "species": "Lombre", "minLevel": 62, "maxLevel": 64, "weight": 5 },
+        { "species": "Kricketot", "minLevel": 60, "maxLevel": 61, "weight": 16 },
+        { "species": "Sentret", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Skwovet", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Lycanroc", "minLevel": 64, "maxLevel": 66, "weight": 2, "time": "Day" }
+      ],
+      "rustle": [
+        { "species": "Riolu", "minLevel": 61, "maxLevel": 63, "weight": 4 },
+        { "species": "Ralts", "minLevel": 60, "maxLevel": 62, "weight": 10 },
+        { "species": "Hatenna", "minLevel": 61, "maxLevel": 63, "weight": 8 }
+      ],
+      "density": 3, "cap": 5
+    }
+  ],
+  "people": [
+    { "name": "plaza_woman", "at": [0, 4.6, 56], "yaw": 150, "look": "old_woman", "displayName": "Woman", "lines": ["We bring them an apple each at the new moon. By morning they're always gone. My husband says it's the Greedent. I say thank you all the same."] },
+    { "name": "kitakami_tatsu", "at": [-22, 4.57, 50.4], "yaw": 90, "trainer": "paldea_black_belt_tatsu", "sight": {"length": 8, "angle": 50}, "lines": ["I bow to the three stones, then I battle whoever's behind me. That's you!", "I shall bow lower next time."] }
+  ],
+  "trees": [
+    { "at": [-20, 34], "kind": "round", "size": 1.1 },
+    { "at": [12, 54], "kind": "round", "size": 1.0 },
+    { "at": [14, 34], "kind": "round", "size": 1.1 },
+    { "at": [-34, 60], "kind": "round", "size": 1.0 },
+    { "at": [24, 56], "kind": "pine", "size": 1.0 }
+  ]
+}
