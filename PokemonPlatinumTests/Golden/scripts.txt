@@ -381,6 +381,16 @@ from Professor Sada at 7,5 of AreaZero_ZeroLab
 from Professor Turo at 7,5 of AreaZero_ZeroLab
 way -
   Professor Sada> Follow the stations down. I'll be waiting.
+=== ArmorStation.Attendant
+from Station Attendant at 7,4 of ArmorStation
+way 0
+  Station Attendant> Armor Station, end of the line! The Fields of Honor are straight out of the door, and the dojo's on the terrace to the west.
+  Station Attendant> Take the train to Wedgehurst?
+  ? Take the train to Wedgehurst? = Yes
+  * warp Wedgehurst_Station 8 7
+way 1, from answer 1
+  Station Attendant> Mind the Slowpoke on the way out. They won't mind you.
+  ? Take the train to Wedgehurst? = No
 === Artazon_Gym.GymGuide
 from Gym Guide at 2,7 of Artazon_Gym
 way -
@@ -7919,6 +7929,26 @@ way -
   * letterbox off
   * endscene
   + seen MahaloTrail_RuinsOfConflict.Tapu Koko rises
+=== MasterDojo.Avery
+from Avery at 4,6 of MasterDojo
+way -
+  Avery> You will find that I am the dojo's most promising student. I have told everyone so.
+=== MasterDojo.Honey
+from Honey at 12,5 of MasterDojo
+way -
+  Honey> Honey: Sit, sit! Shoes off, bowls out. Your Pokémon first, then you.
+  Honey> Honey: ...There! Full bellies and bright eyes, the lot of them.
+  * fanfare FanfareHeal
+=== MasterDojo.Klara
+from Klara at 4,6 of MasterDojo
+way -
+  Klara> I totally got here first, so I'm, like, the senior student. Obviously.
+=== MasterDojo.Mustard
+from Mustard at 8,5 of MasterDojo
+way -
+  Mustard> Hoho! Still here? Good. The trials want a little longer in the pot.
+  Mustard> Have you been up Challenge Road yet? There's a tower at the top, and another out on the rock by the beach. One asks for your fist, the other for your open hand.
+  Mustard> No, I shan't tell you which is better. I've been arguing it with myself for fifty years.
 === MastersHall.Master
 from Master at 5,4 of MastersHall
 way -
@@ -12102,6 +12132,21 @@ from Sonia at 10,5 of Wedgehurst_ResearchLab
 way -
   Sonia> Champion! I've been reading about the Wishing Stars again, and about a stone from Kalos whose light does something very like theirs.
   Sonia> If you ever find a Key Stone, from Kalos I'd guess, bring it here with your Dynamax Band. I've a band I'm itching to build.
+=== Wedgehurst_Station.ArmorLine
+from Isle Line Attendant at 9,6 of Wedgehurst_Station
+way 0
+  Isle Line Attendant> The line on this side runs out under the sea to the Isle of Armor. There's a dojo there, a famous one.
+  Isle Line Attendant> It's not for every traveller, but the Master himself left word: "Let the new Champion ride." So here's your pass, and it never runs out.
+  Isle Line Attendant> Take the train to the Isle of Armor?
+  > Lucas stepped aboard. The train dipped into the dark, and green water slid past the glass.
+  ? Take the train to the Isle of Armor? = Yes
+  * warp ArmorStation 7 6
+  + FLAG_GALAR_KLARA_AT_STATION
+  = VAR_GALAR_ARMOR 0 -> 1
+  = VAR_OBJECTIVE 0 -> 749
+way 1, from answer 1
+  Isle Line Attendant> It runs all day, there and back. Come by whenever you fancy the sea air.
+  ? Take the train to the Isle of Armor? = No
 === Wedgehurst_Station.Attendant
 from Station Attendant at 7,5 of Wedgehurst_Station
 way -
