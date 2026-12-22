@@ -2,47 +2,43 @@
 # Stimalaur's own sculpt (stimara.py's lake_dragon with great=True, untouched, run through variant()) under the storm:
 #   blender --background --factory-startup --python sculpts/stimalaurtale.py -- <the export's Stimalaur-Tale.glb> <out.glb>
 #
-# The brief (CP12b): a thundercloud over its crown with lightning, one at the tail fin. So: a small storm-dark
-# thundercloud hanging over the crown of ice-blue horns with bolts striking down to it, and a smaller one over the
-# tail's fan with a bolt of its own; the fins a stormier aqua. The face and eyes are the base's to the digit (its KIT:
-# eyes.* lines). Stimalaur's script builds through Stimara's lake_dragon(great=True), so variant() calls that. The
-# form's export has the species' skeleton unchanged.
-import os, sys, math
+# The brief (CP12b): a thundercloud over its crown with lightning, one at the tail fin. So: a storm-dark thundercloud
+# caught on the tips of its crown of ice, bolts striking down from it on either side clear of the face, and a smaller one
+# over the tail's fan with a bolt of its own; the fins a storm's blue in place of aqua, the flecks of its skin darker. The
+# face and eyes are the base's to the digit (its KIT: eyes.* lines). The clouds' places are read off the base's own antlers
+# and fan, so they stay with them. The form's export has the species' skeleton unchanged.
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import variant, args, sibling
 
 t = sibling("taleform")
+b = sibling("stimara")
 
-RECOLOR = {
-    "#8CDAD2": "#86C2D6",      # the fins, a stormier aqua
-    "#5DB8B4": "#5A98B4",
-}
-CLOUDTOP, CLOUDLOW, LIGHTNING = "#A8B0C2", "#4E566A", "#D8F2FF"
+STORM = dict(fin="#5F9CB8", finlit="#A3CFE6", findark="#2F6180", vein="#24516E")
+CLOUDTOP, CLOUDLOW, LIGHTNING = "#A2AABF", "#474F66", "#DDF4FF"
 
-HC = np.array([0.0, -0.335, 0.875])       # the head's middle (stimara.lake_dragon)
+
+def thunder(k, name, c, r, bone, seed, bolts):
+    """A thundercloud about c, dark below, and its bolts, each through places told from its middle."""
+    c = np.array(c, float)
+    k.add(name, t.cloud(c, r, n=7, seed=seed), CLOUDTOP, bone, fuse=False, surface="leather")
+    k.add(name + "low", t.cloud(c + (0, 0, -0.2 * r), r * 0.9, n=5, seed=seed + 1, flat=0.42), CLOUDLOW, bone, fuse=False, surface="leather")
+    k.add(name + "bolts", t.joined([t.bolt([c + np.array(p) for p in P], w=w) for w, *P in bolts]), LIGHTNING, bone, fuse=False, glow=LIGHTNING, surface="shell")
 
 
 def own(k):
-    c = HC + (0.0, 0.04, 0.24)
-    k.add("tcloud", t.cloud(c, 0.12, n=7, seed=182), CLOUDTOP, "head", fuse=False, surface="leather")
-    k.add("tcloudlow", t.cloud(c + (0, 0, -0.025), 0.105, n=6, seed=183, flat=0.4), CLOUDLOW, "head", fuse=False,
-          surface="leather")
-    bolts = [t.bolt([c + (0.05, -0.02, -0.04), c + (0.08, -0.03, -0.08), c + (0.06, -0.01, -0.11),
-                     c + (0.1, -0.02, -0.16)], w=0.011),
-             t.bolt([c + (-0.05, 0.02, -0.04), c + (-0.07, 0.04, -0.09), c + (-0.05, 0.05, -0.12),
-                     c + (-0.09, 0.07, -0.17)], w=0.01)]
-    k.add("tbolts", t.joined(bolts), LIGHTNING, "head", fuse=False, glow=LIGHTNING, surface="shell")
-    # the tail's: a smaller cloud over the fan at its tip, a bolt down to it
-    tc = np.array((0.12, 0.74, 0.97))
-    k.add("ttailcloud", t.cloud(tc, 0.085, n=6, seed=184), CLOUDTOP, "tail", fuse=False, surface="leather")
-    k.add("ttailcloudlow", t.cloud(tc + (0, 0, -0.02), 0.075, n=5, seed=185, flat=0.4), CLOUDLOW, "tail", fuse=False,
-          surface="leather")
-    k.add("ttailbolt", t.bolt([tc + (0.01, -0.01, -0.03), tc + (0.04, -0.02, -0.07), tc + (0.02, -0.01, -0.1),
-                               tc + (0.05, -0.03, -0.15)], w=0.01), LIGHTNING, "tail", fuse=False, glow=LIGHTNING,
-          surface="shell")
+    crown = b.HEAD(b.hg(640, 90, 0.0))                              # between the tips of its antlers
+    thunder(k, "tcloud", crown + (0, 0, 0.035), 0.15, "head", 182,
+            [(0.0125, (0.085, -0.03, -0.03), (0.135, -0.045, -0.09), (0.1, -0.035, -0.12), (0.155, -0.05, -0.22)),
+             (0.0125, (-0.085, -0.01, -0.03), (-0.13, -0.015, -0.09), (-0.095, -0.01, -0.125), (-0.15, -0.02, -0.225)),
+             (0.011, (0.0, 0.07, -0.03), (0.02, 0.11, -0.1), (-0.015, 0.115, -0.13), (0.02, 0.16, -0.235))])
+    fan = b.at(205, 108, -0.31)                                      # over the curl of its tail
+    thunder(k, "ttail", fan + (0, 0, 0.045), 0.1, "tail", 184,
+            [(0.011, *[b.SEEN(r, z, e) for r, z, e in ((0.05, -0.02, 0.05), (0.075, -0.075, 0.075), (0.045, -0.1, 0.08), (0.085, -0.185, 0.085))]),
+             (0.011, *[b.SEEN(r, z, e) for r, z, e in ((-0.045, -0.02, -0.05), (-0.08, -0.07, -0.075), (-0.05, -0.095, -0.08), (-0.09, -0.175, -0.085))])])
 
 
 if __name__ == "__main__":
     src, out = args()
-    variant("stimara", "lake_dragon", src, out, recolor=RECOLOR, own=own, great=True)
+    variant("stimara", "lake_dragon", src, out, own=own, great=True, pal=STORM)
