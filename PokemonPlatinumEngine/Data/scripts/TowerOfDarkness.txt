@@ -19,7 +19,7 @@ script OnEnter
 
 script FloorOne
   face self player
-  speaker "Dojo Student"
+  speaker self
   say "The first floor is patience. I've been sat here since breakfast."
   team pick "Kubfu"
   if result == 255 goto None
@@ -28,7 +28,7 @@ script FloorOne
   battle self as "galar_tower_darkness_1" alone canlose
   heal
   if lost goto Lost
-  speaker "Dojo Student"
+  speaker self
   say "And there it goes. Up you go, little one. Mind the third stair."
   fade out
   clearflag FLAG_GALAR_TOWER_FLOOR_1
@@ -39,7 +39,7 @@ script FloorOne
   text "The second floor. The lamps burn lower here."
   end
 label Lost
-  speaker "Dojo Student"
+  speaker self
   say "Sit with me a while. Then we'll go again."
   end
 label None
@@ -49,7 +49,7 @@ label None
 
 script FloorTwo
   face self player
-  speaker "Dojo Student"
+  speaker self
   say "The second floor is nerve. Most cubs hide behind a leg by now."
   team pick "Kubfu"
   if result == 255 goto None
@@ -58,7 +58,7 @@ script FloorTwo
   battle self as "galar_tower_darkness_2" alone canlose
   heal
   if lost goto Lost
-  speaker "Dojo Student"
+  speaker self
   say "Not a step back! I'd shake its paw if I weren't lying down."
   fade out
   clearflag FLAG_GALAR_TOWER_FLOOR_2
@@ -69,7 +69,7 @@ script FloorTwo
   text "The third floor. Somebody has blown out half the lamps."
   end
 label Lost
-  speaker "Dojo Student"
+  speaker self
   say "Nerve's like a belt. It comes loose, and you tie it again."
   end
 label None
@@ -79,7 +79,7 @@ label None
 
 script FloorThree
   face self player
-  speaker "Dojo Student"
+  speaker self
   say "The third floor is the dark. You needn't like it. You need only stand in it."
   team pick "Kubfu"
   if result == 255 goto None
@@ -88,7 +88,7 @@ script FloorThree
   battle self as "galar_tower_darkness_3" alone canlose
   heal
   if lost goto Lost
-  speaker "Dojo Student"
+  speaker self
   say "It never blinked. I did."
   fade out
   clearflag FLAG_GALAR_TOWER_FLOOR_3
@@ -99,7 +99,7 @@ script FloorThree
   text "The fourth floor. The wind comes in at the slits."
   end
 label Lost
-  speaker "Dojo Student"
+  speaker self
   say "The dark will still be here when you're ready. It's very reliable."
   end
 label None
@@ -109,7 +109,7 @@ label None
 
 script FloorFour
   face self player
-  speaker "Dojo Student"
+  speaker self
   say "The fourth floor is one blow. Everything you have, once. That's all this tower ever asks."
   team pick "Kubfu"
   if result == 255 goto None
@@ -118,7 +118,7 @@ script FloorFour
   battle self as "galar_tower_darkness_4" alone canlose
   heal
   if lost goto Lost
-  speaker "Dojo Student"
+  speaker self
   say "...One. I felt it in my teeth. Go on up. He's waiting, and he'll pretend he isn't."
   fade out
   clearflag FLAG_GALAR_TOWER_FLOOR_4
@@ -129,7 +129,7 @@ script FloorFour
   text "The top of the tower. An old scroll hangs on the far wall."
   end
 label Lost
-  speaker "Dojo Student"
+  speaker self
   say "You held something back. Find it, and come at me again."
   end
 label None

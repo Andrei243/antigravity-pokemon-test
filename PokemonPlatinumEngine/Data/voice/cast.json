@@ -5511,6 +5511,10 @@
       "note": "first spoken at olivine_lighthouse_2f.txt(11)",
       "provisional": true
     },
+    "hyde": {
+      "note": "first spoken at MasterDojo.txt(485)",
+      "provisional": true
+    },
     "ian": {
       "note": "first spoken at phone.txt(253)",
       "provisional": true
@@ -12303,6 +12307,7 @@
     "Hotel Clerk": "hotel_clerk",
     "Housekeeper": "housekeeper",
     "Huey": "huey",
+    "Hyde": "hyde",
     "Ian": "ian",
     "Ilima": "ilima",
     "Ilse": "ilse",

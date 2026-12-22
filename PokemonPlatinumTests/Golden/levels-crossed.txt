@@ -1545,6 +1545,7 @@ levels 2 → 224, 65 → 242
 caps 229 230 231 234 234 235 237 237 242 (own 20 24 27 36 38 42 46 48 65)
 galar_allister_1 234 (36) [Mimikyu → Masqueradoll, Gourgeist → Lanternhusk]
 galar_avery_1 241 (63) [Abra → Alakazam, Swoobat → Amorabat]
+galar_avery_2 242 (65) [Slowking → Slowmagus, Swoobat → Amorabat, Rapidash → Glimmane]
 galar_battle_girl_carys 241 (61) [Croagunk → Venomsensei]
 galar_battle_girl_mair 241 (63) [Emolga → Nimbolga, Hakamo-o → Kommo-o, Mienshao → Mienshifu]
 galar_battle_girl_nia 241 (61) [Rockruff → Lupinacle, Scraggy → Brawlhood, Mienfoo → Mienshifu]
@@ -1570,6 +1571,7 @@ galar_hiker_dylan 241 (62) [Sandslash → Sandspire, Marowak → Ossugard, Kroko
 galar_hiker_emrys 236 (44) [Boldore → Gigalith, Rhydon → Rhyperior]
 galar_hiker_owain 231 (28) [Onix → Ironwyrm, Rhyhorn → Rhyperior]
 galar_hiker_rhodri 232 (31) [Hippopotas → Behemowdon, Gurdurr → Conkeldurr]
+galar_honey_1 244 (72) [Granbull → Mastiffang, Vespiquen → Hivempress, Slurpuff → Soufflair, Miltank → Pastorine, Tangrowth → Tanglewood]
 galar_hop_1a 225 (5) [Sobble → Inteleon]
 galar_hop_1b 225 (5) [Grookey → Rillaboom]
 galar_hop_1c 225 (5) [Scorbunny → Cinderace]
@@ -1590,6 +1592,7 @@ galar_hop_6b 238 (50) [Dubwool → Ramsworth, Pincurchin → Voltechinus, Snorla
 galar_hop_6c 238 (50) [Dubwool → Ramsworth, Pincurchin → Voltechinus, Snorlax → Dozemount]
 galar_kabu_1 231 (27) [Ninetales → Kitsunox, Arcanine → Kirinine]
 galar_klara_1 241 (63) [Skorupi → Dreadpion, Venipede → Scolipede, Toxicroak → Venomsensei]
+galar_klara_2 242 (65) [Slowbro → Slowslinger, Drapion → Dreadpion, Whirlipede → Scolipede, Toxicroak → Venomsensei]
 galar_lass_eden 228 (17) [Wingull → Pelicaptain, Lotad → Ludicolo]
 galar_lass_ffion 232 (31) [Hatenna → Hatterene, Pancham → Bambrawler]
 galar_lass_ivy 227 (14) [Gossifleur → Thistlewisp, Wooloo → Ramsworth]
@@ -1602,15 +1605,23 @@ galar_marnie_2 237 (49) [Liepard → Umbrapard, Toxicroak → Venomsensei, Scraf
 galar_melony_1 235 (42) [Frosmoth → Auroramoth, Darmanitan → Frostruma, Eiscue → Floeguin, Lapras → Ferrisle]
 galar_milo_1 229 (20) [Gossifleur → Thistlewisp, Eldegoss → Thistlewisp]
 galar_mustard_1 242 (66) [Mienshao → Mienshifu, Lycanroc → Lupinacle]
+galar_mustard_2_darkness 245 (75) [Mienshao → Mienshifu, Lycanroc → Lupinacle]
+galar_mustard_2_waters 245 (75) [Mienshao → Mienshifu, Lycanroc → Lupinacle]
+galar_mustard_darkness 240 (59)
+galar_mustard_waters 240 (59)
 galar_nessa_1 230 (24) [Goldeen → Sabrefin, Arrokuda → Rapierfin, Drednaw → Juggernaw]
 galar_oleana_1 240 (58) [Froslass → Frostbride, Salazzle → Smolderess, Milotic → Prismaria, Garbodor → Scrapodor]
 galar_opal_1 234 (38) [Mawile → Deceivore, Alcremie → Patisserene]
 galar_picnicker_elin 241 (62) [Petilil → Ballerilly, Fomantis → Orchimantis, Lilligant → Ballerilly]
 galar_picnicker_tamsin 232 (30) [Helioptile → Coronafrill, Dwebble → Crustadel]
 galar_piers_1 237 (46) [Scrafty → Brawlhood, Malamar → Mesmerquid, Skuntank → Mephitarch]
+galar_raid_avery 241 (60) [Rapidash → Glimmane]
+galar_raid_honey 241 (60) [Granbull → Mastiffang]
 galar_raid_hop_a 241 (60)
 galar_raid_hop_b 241 (60)
 galar_raid_hop_c 241 (60)
+galar_raid_hyde 241 (60)
+galar_raid_klara 241 (60)
 galar_raid_post_hop 241 (62) [Dubwool → Ramsworth]
 galar_raid_post_leon 241 (62)
 galar_raid_post_sonia 241 (62) [Boltund → Voltcourser]
@@ -1621,6 +1632,14 @@ galar_raihan_2 240 (58) [Torkoal → Smeltortoise, Turtonator → Caldertoise, D
 galar_rose_1 241 (62) [Escavalier → Lancelier, Ferrothorn → Ferrospire, Perrserker → Jarlkatt, Copperajah → Verdigrand]
 galar_shielbert_1 241 (63) [Klefki → Chatelkey, Bronzong → Dotakuron, Copperajah → Verdigrand]
 galar_sordward_1 242 (64) [Escavalier → Lancelier, Bisharp → Kingambit, Golisopod → Shogunpod]
+galar_tower_darkness_1 239 (55) [Pawniard → Kingambit]
+galar_tower_darkness_2 239 (56) [Scraggy → Brawlhood]
+galar_tower_darkness_3 240 (57) [Krokorok → Krookodile]
+galar_tower_darkness_4 240 (58) [Zorua → Zoromirage]
+galar_tower_waters_1 239 (55) [Krabby → Pincerex]
+galar_tower_waters_2 239 (56) [Clobbopus → Kraketsu]
+galar_tower_waters_3 240 (57)
+galar_tower_waters_4 240 (58) [Buizel → Tidestoat]
 galar_worker_brann 232 (30) [Silicobra → Duneconda, Drilbur → Excavarch]
 galar_worker_glen 227 (12) [Rolycoly → Coalossal, Roggenrola → Gigalith]
 galar_worker_idris 233 (35) [Boldore → Gigalith, Throh → Throjutsu]

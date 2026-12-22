@@ -135,7 +135,7 @@ public class GalarTests
             "Circhester_StadiumMission", "Circhester_StadiumPitch", "Hammerlocke_StadiumMission", "Hammerlocke_StadiumPitch",
             "Wyndon_StadiumPitch", "Wyndon_EnergyPlant",
             // (and the Isle of Armor's, behind the isle's own doors: IsleOfArmorTests)
-            "ArmorStation", "MasterDojo" };
+            "ArmorStation", "MasterDojo", "TowerOfDarkness", "TowerOfWaters" };
         Assert.Equal(Region.Maps.Where(m => !behind.Contains(m)).OrderBy(m => m), map.Doors.Select(d => d.Room).Distinct().OrderBy(m => m));
         foreach (var door in map.Doors)
         {

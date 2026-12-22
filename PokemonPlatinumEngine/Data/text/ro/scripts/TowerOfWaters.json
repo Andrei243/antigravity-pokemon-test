@@ -2,18 +2,13 @@
   "FloorOne": [
     {
       "en": [
-        "Dojo Student"
-      ],
-      "text": [
-        "Elev al dojoului"
-      ]
-    },
-    {
-      "en": [
         "The first floor is listening. Hear the water in the walls? It never stops to think."
       ],
       "text": [
         "Primul etaj e ascultarea. Auzi apa din pereți? Nu se oprește niciodată să se gândească."
+      ],
+      "was": [
+        "Elev al dojoului"
       ]
     },
     {
@@ -22,14 +17,9 @@
       ],
       "text": [
         "Îl trimiți pe Kubfu singur, fără nimic din Rucsac?"
-      ]
-    },
-    {
-      "en": [
-        "Dojo Student"
       ],
-      "text": [
-        "Elev al dojoului"
+      "was": [
+        "Primul etaj e ascultarea. Auzi apa din pereți? Nu se oprește niciodată să se gândească."
       ]
     },
     {
@@ -38,6 +28,9 @@
       ],
       "text": [
         "M-a auzit venind înainte să mă ridic. Sus cu voi doi."
+      ],
+      "was": [
+        "Îl trimiți pe Kubfu singur, fără nimic din Rucsac?"
       ]
     },
     {
@@ -46,13 +39,8 @@
       ],
       "text": [
         "Etajul al doilea. Apa curge pe pereți fără niciun sunet."
-      ]
-    },
-    {
-      "en": [
-        "Dojo Student"
       ],
-      "text": [
+      "was": [
         "Elev al dojoului"
       ]
     },
@@ -62,6 +50,9 @@
       ],
       "text": [
         "Mă ascultai pe mine. Ascultă apa."
+      ],
+      "was": [
+        "M-a auzit venind înainte să mă ridic. Sus cu voi doi."
       ]
     },
     {
@@ -70,24 +61,22 @@
       ],
       "text": [
         "Etajul ăsta e pentru Kubfu, și trebuie să se țină pe picioare. Întoarce-te când poate."
+      ],
+      "was": [
+        "Etajul al doilea. Apa curge pe pereți fără niciun sunet."
       ]
     }
   ],
   "FloorTwo": [
     {
       "en": [
-        "Dojo Student"
-      ],
-      "text": [
-        "Elev al dojoului"
-      ]
-    },
-    {
-      "en": [
         "The second floor is balance. The boards are wet. I wet them myself."
       ],
       "text": [
         "Al doilea etaj e echilibrul. Scândurile sunt ude. Le-am udat chiar eu."
+      ],
+      "was": [
+        "Elev al dojoului"
       ]
     },
     {
@@ -96,14 +85,9 @@
       ],
       "text": [
         "Îl trimiți pe Kubfu singur, fără nimic din Rucsac?"
-      ]
-    },
-    {
-      "en": [
-        "Dojo Student"
       ],
-      "text": [
-        "Elev al dojoului"
+      "was": [
+        "Al doilea etaj e echilibrul. Scândurile sunt ude. Le-am udat chiar eu."
       ]
     },
     {
@@ -112,6 +96,9 @@
       ],
       "text": [
         "A alunecat, și s-a folosit de alunecare! Asta nu l-a învățat nimeni."
+      ],
+      "was": [
+        "Îl trimiți pe Kubfu singur, fără nimic din Rucsac?"
       ]
     },
     {
@@ -120,13 +107,8 @@
       ],
       "text": [
         "Etajul al treilea. Prin crăpături, marea se vede departe, jos."
-      ]
-    },
-    {
-      "en": [
-        "Dojo Student"
       ],
-      "text": [
+      "was": [
         "Elev al dojoului"
       ]
     },
@@ -136,6 +118,9 @@
       ],
       "text": [
         "Cazi, te ridici. Scândurilor le e totuna."
+      ],
+      "was": [
+        "A alunecat, și s-a folosit de alunecare! Asta nu l-a învățat nimeni."
       ]
     },
     {
@@ -144,24 +129,22 @@
       ],
       "text": [
         "Etajul ăsta e pentru Kubfu, și trebuie să se țină pe picioare. Întoarce-te când poate."
+      ],
+      "was": [
+        "Etajul al treilea. Prin crăpături, marea se vede departe, jos."
       ]
     }
   ],
   "FloorThree": [
     {
       "en": [
-        "Dojo Student"
-      ],
-      "text": [
-        "Elev al dojoului"
-      ]
-    },
-    {
-      "en": [
         "The third floor is letting go. Whatever you missed with, you've already forgotten."
       ],
       "text": [
         "Al treilea etaj e să lași în urmă. Orice lovitură ratată, ai uitat-o deja."
+      ],
+      "was": [
+        "Elev al dojoului"
       ]
     },
     {
@@ -170,14 +153,9 @@
       ],
       "text": [
         "Îl trimiți pe Kubfu singur, fără nimic din Rucsac?"
-      ]
-    },
-    {
-      "en": [
-        "Dojo Student"
       ],
-      "text": [
-        "Elev al dojoului"
+      "was": [
+        "Al treilea etaj e să lași în urmă. Orice lovitură ratată, ai uitat-o deja."
       ]
     },
     {
@@ -186,6 +164,9 @@
       ],
       "text": [
         "Am ratat, și m-am supărat. Asta e diferența dintre noi."
+      ],
+      "was": [
+        "Îl trimiți pe Kubfu singur, fără nimic din Rucsac?"
       ]
     },
     {
@@ -194,13 +175,8 @@
       ],
       "text": [
         "Etajul al patrulea. Tot turnul zumzăie ca o scoică."
-      ]
-    },
-    {
-      "en": [
-        "Dojo Student"
       ],
-      "text": [
+      "was": [
         "Elev al dojoului"
       ]
     },
@@ -210,6 +186,9 @@
       ],
       "text": [
         "Încă ești supărat pe ultima? De aceea a venit și următoarea."
+      ],
+      "was": [
+        "Am ratat, și m-am supărat. Asta e diferența dintre noi."
       ]
     },
     {
@@ -218,24 +197,22 @@
       ],
       "text": [
         "Etajul ăsta e pentru Kubfu, și trebuie să se țină pe picioare. Întoarce-te când poate."
+      ],
+      "was": [
+        "Etajul al patrulea. Tot turnul zumzăie ca o scoică."
       ]
     }
   ],
   "FloorFour": [
     {
       "en": [
-        "Dojo Student"
-      ],
-      "text": [
-        "Elev al dojoului"
-      ]
-    },
-    {
-      "en": [
         "The fourth floor is one blow after another after another. Water never knocked a rock down in one go."
       ],
       "text": [
         "Al patrulea etaj e lovitură după lovitură după lovitură. Apa n-a dărâmat niciodată o stâncă dintr-o dată."
+      ],
+      "was": [
+        "Elev al dojoului"
       ]
     },
     {
@@ -244,14 +221,9 @@
       ],
       "text": [
         "Îl trimiți pe Kubfu singur, fără nimic din Rucsac?"
-      ]
-    },
-    {
-      "en": [
-        "Dojo Student"
       ],
-      "text": [
-        "Elev al dojoului"
+      "was": [
+        "Al patrulea etaj e lovitură după lovitură după lovitură. Apa n-a dărâmat niciodată o stâncă dintr-o dată."
       ]
     },
     {
@@ -260,6 +232,9 @@
       ],
       "text": [
         "Am încetat să număr. Cred că asta e ideea. Hai, e în vârf."
+      ],
+      "was": [
+        "Îl trimiți pe Kubfu singur, fără nimic din Rucsac?"
       ]
     },
     {
@@ -268,13 +243,8 @@
       ],
       "text": [
         "Vârful turnului. Un sul vechi atârnă pe peretele din fund."
-      ]
-    },
-    {
-      "en": [
-        "Dojo Student"
       ],
-      "text": [
+      "was": [
         "Elev al dojoului"
       ]
     },
@@ -284,6 +254,9 @@
       ],
       "text": [
         "Te-ai oprit după două. Marea nu se oprește."
+      ],
+      "was": [
+        "Am încetat să număr. Cred că asta e ideea. Hai, e în vârf."
       ]
     },
     {
@@ -292,6 +265,9 @@
       ],
       "text": [
         "Etajul ăsta e pentru Kubfu, și trebuie să se țină pe picioare. Întoarce-te când poate."
+      ],
+      "was": [
+        "Vârful turnului. Un sul vechi atârnă pe peretele din fund."
       ]
     }
   ],

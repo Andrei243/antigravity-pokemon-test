@@ -19,7 +19,7 @@ script OnEnter
 
 script FloorOne
   face self player
-  speaker "Dojo Student"
+  speaker self
   say "The first floor is listening. Hear the water in the walls? It never stops to think."
   team pick "Kubfu"
   if result == 255 goto None
@@ -28,7 +28,7 @@ script FloorOne
   battle self as "galar_tower_waters_1" alone canlose
   heal
   if lost goto Lost
-  speaker "Dojo Student"
+  speaker self
   say "It heard me coming before I'd stood up. Up you go, the pair of you."
   fade out
   clearflag FLAG_GALAR_TOWER_FLOOR_1
@@ -39,7 +39,7 @@ script FloorOne
   text "The second floor. Water runs down the walls without a sound."
   end
 label Lost
-  speaker "Dojo Student"
+  speaker self
   say "You were listening to me. Listen to the water instead."
   end
 label None
@@ -49,7 +49,7 @@ label None
 
 script FloorTwo
   face self player
-  speaker "Dojo Student"
+  speaker self
   say "The second floor is balance. The boards are wet. I wet them myself."
   team pick "Kubfu"
   if result == 255 goto None
@@ -58,7 +58,7 @@ script FloorTwo
   battle self as "galar_tower_waters_2" alone canlose
   heal
   if lost goto Lost
-  speaker "Dojo Student"
+  speaker self
   say "It slid, and it used the slide! Nobody taught it that."
   fade out
   clearflag FLAG_GALAR_TOWER_FLOOR_2
@@ -69,7 +69,7 @@ script FloorTwo
   text "The third floor. The sea is a long way down through the slits."
   end
 label Lost
-  speaker "Dojo Student"
+  speaker self
   say "Fall down, get up. The boards don't mind which."
   end
 label None
@@ -79,7 +79,7 @@ label None
 
 script FloorThree
   face self player
-  speaker "Dojo Student"
+  speaker self
   say "The third floor is letting go. Whatever you missed with, you've already forgotten."
   team pick "Kubfu"
   if result == 255 goto None
@@ -88,7 +88,7 @@ script FloorThree
   battle self as "galar_tower_waters_3" alone canlose
   heal
   if lost goto Lost
-  speaker "Dojo Student"
+  speaker self
   say "I missed, and I minded. That's the difference between us."
   fade out
   clearflag FLAG_GALAR_TOWER_FLOOR_3
@@ -99,7 +99,7 @@ script FloorThree
   text "The fourth floor. The whole tower hums like a shell."
   end
 label Lost
-  speaker "Dojo Student"
+  speaker self
   say "Still cross about that last one? That's why there was a next one."
   end
 label None
@@ -109,7 +109,7 @@ label None
 
 script FloorFour
   face self player
-  speaker "Dojo Student"
+  speaker self
   say "The fourth floor is one blow after another after another. Water never knocked a rock down in one go."
   team pick "Kubfu"
   if result == 255 goto None
@@ -118,7 +118,7 @@ script FloorFour
   battle self as "galar_tower_waters_4" alone canlose
   heal
   if lost goto Lost
-  speaker "Dojo Student"
+  speaker self
   say "I stopped counting. I think that's the idea. Go on, he's at the top."
   fade out
   clearflag FLAG_GALAR_TOWER_FLOOR_4
@@ -129,7 +129,7 @@ script FloorFour
   text "The top of the tower. An old scroll hangs on the far wall."
   end
 label Lost
-  speaker "Dojo Student"
+  speaker self
   say "You stopped after two. The sea doesn't."
   end
 label None

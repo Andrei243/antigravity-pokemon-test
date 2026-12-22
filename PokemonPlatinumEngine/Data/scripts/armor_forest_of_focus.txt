@@ -5,7 +5,7 @@
 
 script Weaver
   face galarica_weaver player
-  speaker "Weaver"
+  speaker self
   if flag FLAG_GALAR_MET_WEAVER goto Known
   setflag FLAG_GALAR_MET_WEAVER
   say "Hush a minute... There. You hear it? That's Galarica, creaking. It only grows on this isle, and it only bends for somebody who isn't in a hurry."

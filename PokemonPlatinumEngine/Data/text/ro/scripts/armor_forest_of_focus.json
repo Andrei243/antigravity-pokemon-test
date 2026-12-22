@@ -2,18 +2,13 @@
   "Weaver": [
     {
       "en": [
-        "Weaver"
-      ],
-      "text": [
-        "Împletitoarea"
-      ]
-    },
-    {
-      "en": [
         "Hush a minute... There. You hear it? That's Galarica, creaking. It only grows on this isle, and it only bends for somebody who isn't in a hurry."
       ],
       "text": [
         "Sst, o clipă... Uite. Auzi? E Galarica, scârțâie. Crește doar pe insula asta și se îndoaie doar pentru cine nu se grăbește."
+      ],
+      "was": [
+        "Împletitoarea"
       ]
     },
     {
@@ -22,6 +17,9 @@
       ],
       "text": [
         "Slowpoke ai noștri se dau în vânt după ea. O brățară la unul, o cunună la altul, și devin ceva de necrezut. Adu-mi crenguțe și îți împletesc oricare."
+      ],
+      "was": [
+        "Sst, o clipă... Uite. Auzi? E Galarica, scârțâie. Crește doar pe insula asta și se îndoaie doar pentru cine nu se grăbește."
       ]
     },
     {
@@ -36,6 +34,9 @@
         "O brățară: 8 crenguțe",
         "O cunună: 15 crenguțe",
         "Nimic azi"
+      ],
+      "was": [
+        "Slowpoke ai noștri se dau în vânt după ea. O brățară la unul, o cunună la altul, și devin ceva de necrezut. Adu-mi crenguțe și îți împletesc oricare."
       ]
     },
     {
@@ -44,6 +45,12 @@
       ],
       "text": [
         "Se găsesc pe sub copaci, pe toată insula. Proaspete în fiecare dimineață."
+      ],
+      "was": [
+        "Ai {var:VAR_GALAR_TWIGS} crenguțe. Ce să fie?",
+        "O brățară: 8 crenguțe",
+        "O cunună: 15 crenguțe",
+        "Nimic azi"
       ]
     },
     {
@@ -52,6 +59,9 @@
       ],
       "text": [
         "Peste, pe dedesubt și de jur împrejur. Gata! Pune-o la laba unui Slowpoke și dă-te înapoi."
+      ],
+      "was": [
+        "Se găsesc pe sub copaci, pe toată insula. Proaspete în fiecare dimineață."
       ]
     },
     {
@@ -60,6 +70,9 @@
       ],
       "text": [
         "Cununile cer răbdare. ...Gata. Să n-o porți tu, orice ți-ar spune."
+      ],
+      "was": [
+        "Peste, pe dedesubt și de jur împrejur. Gata! Pune-o la laba unui Slowpoke și dă-te înapoi."
       ]
     },
     {
@@ -68,6 +81,9 @@
       ],
       "text": [
         "Nu ajunge cât să-i dau ocol, puiule. Caută pe sub copaci."
+      ],
+      "was": [
+        "Cununile cer răbdare. ...Gata. Să n-o porți tu, orice ți-ar spune."
       ]
     }
   ],

@@ -14473,7 +14473,8 @@ numbers. Every choice here is **decided here, for the user to confirm**:
 - **Kubfu** is given at level 58, knowing Close Combat (a gift with a move of its own is what a randomised run leaves alone, and
   the towers need a Kubfu), and is shown three places of the isle before the towers open.
 - **The Towers of Two Fists** are one hall each, dressed again for every floor: four students with one Pokémon each (55 to 58)
-  and Mustard's own Kubfu (59). Kubfu fights alone, with the bag closed, is healed after every battle, and a floor lost is tried
+  and Mustard's own Kubfu (59). As a Master Trainer does, each follows
+  Kubfu's level where that is the higher, in a crossed game too, and keeps the species written. Kubfu fights alone, with the bag closed, is healed after every battle, and a floor lost is tried
   again where it stands; leaving begins again at the first. At the top the scroll is read there and then. Both doors then shut.
 - **Both styles in one game.** The original gives one Kubfu to a save. Beating Mustard at the end gives its brother and opens
   the other tower, so that nothing of the isle needs a second player or a second save, as everywhere in this game.

@@ -289,7 +289,6 @@
       "species": "Kubfu"
     }
   ],
-  "wildEncounters": [],
   "tileScripts": [
     {
       "x": 3,
@@ -316,5 +315,6 @@
       "y": 3,
       "script": "DeadPc"
     }
-  ]
+  ],
+  "wildEncounters": []
 }
