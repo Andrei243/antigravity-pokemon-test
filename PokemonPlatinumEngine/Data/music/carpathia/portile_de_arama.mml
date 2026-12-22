@@ -1,0 +1,52 @@
+# The gorge where the great river comes in between walls of stone, a king's face carved over the water: a bucium's slow
+# calls thrown from one cliff and answered from the other, a caval's lament on the scale of the doina (C minor with a
+# raised fourth), the cimbalom's water running under it and strings as wide as the walls; at night a nai and a harp.
+# Original composition for this game (plan 46 · CP24's gorge), in the modern sound.
+title Portile de Arama
+tempo 60
+meter 4/4
+reverb 0.46
+nighttempo 0.92
+room hall 3.0 predelay=0.05
+
+track call bucium vol=0.86 pan=-0.3 rev=0.5
+  r1 | L o3 g2 o4 c2 | o4 g2. r4 | o4 d4. g8 d4 o3 b-4 | o4 c2 r2 |
+  r1 | r1 | r1 | r1 |
+  o4 c4 e-4 g2 | o4 f4. e-8 c2 | o4 e-2 g4 b-4 | o4 a2. r4 |
+  o3 g2 o4 c2 | o4 d4 g4 d2 | o4 d4. c8 o3 a2 | o4 c2. r4 |
+
+track echo bucium vol=0.46 pan=0.6 rev=0.85
+  r1 | L r1 | r4 o3 g4 o4 c2 | r1 | r2 o4 g4 c4 |
+  r4 r8 o4 g8 e-2 | r1 | r1 | r1 |
+  r2 r8 o4 c8 e-8 g8 | r2 r8 o4 f8 c4 | r1 | r2 o4 a4 f+4 |
+  r1 | r2 r8 o4 g8 d4 | r1 | r4 o4 c4 g2 |
+
+track lament caval night=nai vol=0.74 pan=0.1 rev=0.45
+  r1 | L r1 | r1 | r1 | r1 |
+  o5 g4. a8 b-4 o6 e-4 | o6 d4. c8 o5 b-4 f4 | o5 f+4. g8 a4 o6 c4 | o5 b-8 a8 g8 f+8 g2 |
+  r1 | r1 | r2 o5 b-4 g4 | r1 |
+  r1 | r2 o5 b-4. a8 | o5 f+2 a4 o6 c4 | o5 g2. r4 |
+
+track water cimbalom night=harp vol=0.24 pan=0.3 rev=0.4
+  o4 c8 g8 o5 c8 o4 g8 e-8 g8 o5 c8 o4 g8 | L o4 c8 g8 o5 c8 o4 g8 e-8 g8 o5 c8 o4 g8 | o4 c8 g8 o5 c8 o4 g8 e-8 g8 o5 c8 o4 g8 | o4 g8 o5 d8 g8 d8 o4 b-8 o5 d8 g8 d8 | o4 c8 g8 o5 c8 o4 g8 e-8 g8 o5 c8 o4 g8 |
+  o4 e-8 b-8 o5 e-8 o4 b-8 g8 b-8 o5 e-8 o4 b-8 | o4 f8 b-8 o5 d8 o4 b-8 f8 b-8 o5 d8 o4 b-8 | o4 d8 a8 o5 d8 o4 a8 f+8 a8 o5 d8 o4 a8 | o4 g8 o5 d8 g8 d8 o4 b-8 o5 d8 g8 d8 |
+  o4 c8 g8 o5 c8 o4 g8 e-8 g8 o5 c8 o4 g8 | o4 f8 a8 o5 c8 o4 a8 f8 a8 o5 c8 o4 a8 | o4 e-8 b-8 o5 e-8 o4 b-8 g8 b-8 o5 e-8 o4 b-8 | o4 d8 a8 o5 d8 o4 a8 f+8 a8 o5 d8 o4 a8 |
+  o4 c8 g8 o5 c8 o4 g8 e-8 g8 o5 c8 o4 g8 | o4 g8 o5 d8 g8 d8 o4 b-8 o5 d8 g8 d8 | o4 d8 a8 o5 d8 o4 a8 f+8 a8 o5 d8 o4 a8 | o4 c8 g8 o5 c8 o4 g8 e-8 g8 o5 c8 o4 g8 |
+
+track walls orchestra night=warmpad vol=0.34 pan=0 rev=0.4
+  o4 (c e- g)1 | L o4 (c e- g)1 | o4 (c e- g)1 | o3 (b- > d g)1 | o4 (c e- g)1 |
+  o3 (b- > e- g)1 | o3 (b- > d f)1 | o3 (a > d f+)1 | o3 (b- > d g)1 |
+  o4 (c e- g)1 | o3 (a > c f)1 | o3 (b- > e- g)1 | o3 (a > d f+)1 |
+  o4 (c e- g)1 | o3 (b- > d g)1 | o3 (a > d f+)1 | o4 (c e- g)1 |
+
+track depth contrabass vol=0.7 rev=0.16
+  o3 c1 | L o3 c1 | o3 c1 | o2 g1 | o3 c1 |
+  o3 e-1 | o2 b-1 | o3 d1 | o2 g1 |
+  o3 c1 | o2 f1 | o3 e-1 | o3 d1 |
+  o3 c1 | o2 g1 | o3 d1 | o3 c1 |
+
+track stone timpani vol=0.42 rev=0.5
+  o3 c4 r2 r8 c8 | L o3 c4 r2. | o3 c4 r2 r8 c8 | o2 g4 r2. | o3 c4 r2 r8 c8 |
+  o3 e-4 r2. | o2 b-4 r2 r8 b-8 | o3 d4 r2. | o2 g4 r2 r8 g8 |
+  o3 c4 r2. | o2 f4 r2 r8 f8 | o3 e-4 r2. | o3 d4 r2 r8 d8 |
+  o3 c4 r2. | o2 g4 r2 r8 g8 | o3 d4 r2. | o3 c4 r2 r8 c8 |

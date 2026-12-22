@@ -105,6 +105,9 @@ public class TextTests
         ["Core/GameEngine.OpenPeople.cs"] = new[] { "Trainer" },
         // Key prefixes of the open map's figures list (a person's name or a wild one's id), data and no words (plan 32 · OW9)
         ["Core/GameEngine.OpenFigures.cs"] = new[] { "person:", "wild:" },
+        // The songs of Carpathia's two trials, by their ids: files of Data/music, never drawn (plan 46)
+        ["Core/GameEngine.Calus.cs"] = new[] { "carpathia/calus" },
+        ["Core/GameEngine.Choir.cs"] = new[] { "carpathia/corul" },
         // The same keys of a raid's crew and a Let's Go's target (plan 34 · PD5)
         ["Core/GameEngine.LetsGo.cs"] = new[] { "raid:", "letsgo:target" },
         // What the mount's drawing tells a tool (`openMountTold`, the harness's print), never drawn; the reader cuts its nested

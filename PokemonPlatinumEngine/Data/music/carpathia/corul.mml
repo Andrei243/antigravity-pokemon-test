@@ -1,0 +1,43 @@
+# The song Lavinia has the player conduct (Models/ChoirSong.cs): voices alone, soprano, alto, tenor and bass in D minor,
+# a breath on every eighth beat, where the trial rests; the first strophe is its 32 beats, a chord to a beat, the second a
+# solo over held chords. A baton taps the bar that counts it in and a cello plucked very softly keeps the beat under the
+# voices. The tempo is the trial's own (96), day and night alike, or the entries would leave the music
+# (CarpathiaSongTests). Original composition for this game (plan 46 · CP24's trial), in the modern sound.
+title Corul
+tempo 96
+meter 4/4
+night none
+reverb 0.36
+room hall 2.2
+
+track soprano choir vol=0.84 pan=-0.25 rev=0.36
+  v70 o5 d2. r4 | L v104 o5 d4 f4 e4 f4 | o5 g4 e4 d4 r4 | o5 f4 g4 a4 b-4 | o5 b-4 g4 f4 r4 |
+  o5 a4 a4 b-4 a4 | o5 g4 f4 e4 r4 | o5 f4 e4 f4 d4 | o5 g4 e4 d4 r4 |
+  o5 a4. g8 f4 a4 | o5 g4 e8 f8 e4 r4 | o5 b-4. a8 f4 a4 | o5 b-8 a8 g8 e8 f4 r4 |
+  o5 g4 b-8 a8 a4 f4 | o5 d4 f8 g8 e4 r4 | o5 f4 a4 g4 b-4 | o5 a4 e8 f8 d4 r4 |
+
+track alto choir vol=0.6 pan=0.2 rev=0.36
+  v70 o4 a2. r4 | L v100 o4 a4 a4 g4 a4 | o4 b-4 a4 a4 r4 | o5 c4 c4 d4 d4 | o5 d4 c4 c4 r4 |
+  o5 d4 c4 d4 c4 | o4 b-4 a4 a4 r4 | o4 a4 g4 a4 b-4 | o4 b-4 a4 a4 r4 |
+  o4 a2 a2 | o4 g2 a4 r4 | o5 d2 c2 | o5 d4 c4 c4 r4 |
+  o4 b-2 a2 | o4 b-2 a4 r4 | o4 a2 b-2 | o4 a2 a4 r4 |
+
+track tenor choir vol=0.6 pan=-0.1 rev=0.36
+  v70 o4 f2. r4 | L v100 o4 f4 d4 c4 c4 | o4 d4 c4 f4 r4 | o4 a4 g4 f4 f4 | o4 g4 e4 a4 r4 |
+  o4 f4 e4 f4 f4 | o4 d4 d4 c+4 r4 | o4 d4 c4 c4 f4 | o4 d4 c+4 f4 r4 |
+  o4 f2 d2 | o4 e2 e4 r4 | o4 f2 f2 | o4 g4 e4 a4 r4 |
+  o4 d2 d2 | o4 f2 c+4 r4 | o4 d2 d2 | o4 c+2 f4 r4 |
+
+track basses choir vol=0.8 pan=0.1 rev=0.3
+  v70 o3 d2. r4 | L v104 o3 d4 d4 c4 f4 | o3 g4 a4 d4 r4 | o3 f4 e4 d4 o2 b-4 | o3 g4 c4 f4 r4 |
+  o3 d4 o2 a4 b-4 o3 f4 | o3 g4 d4 o2 a4 r4 | o3 d4 c4 f4 o2 b-4 | o3 g4 o2 a4 o3 d4 r4 |
+  o3 d2 d2 | o3 c2 o2 a4 r4 | o2 b-2 o3 f2 | o3 g4 c4 f4 r4 |
+  o3 g2 d2 | o2 b-2 a4 r4 | o3 d2 g2 | o2 a2 o3 d4 r4 |
+
+track pluck pizzicato double=basses beats=4 vol=0.3 rev=0.2
+
+track baton kit vol=0.6 rev=0.1
+  w4 w4 w4 w4 | L r1 | r1 | r1 | r1 |
+  r1 | r1 | r1 | r1 |
+  r1 | r1 | r1 | r1 |
+  r1 | r1 | r1 | r1 |
