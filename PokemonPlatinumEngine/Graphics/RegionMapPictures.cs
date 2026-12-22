@@ -57,7 +57,11 @@ public static class RegionMapPictures
         if (!MapDatabase.MapNames.Contains(region.Map) && OpenMapOf?.Invoke(region.Map) is { Land: { } land } open)
         {
             // An open region's map, painted from above out of its bake (plan 32 · OW10)
-            canvas = RegionMapArt.PaintOpen(land, open.Solids);
+            // ...or out of several, each laid at its own cell (plan 33 · GL8: Galar and the Isle of Armor)
+            canvas = region.Overworlds.Count > 1
+                ? RegionMapArt.PaintOpen(region, region.Overworlds.Select(o => (OpenMapOf(o.Key), o.Value.X, o.Value.Y))
+                    .Where(o => o.Item1?.Land != null).Select(o => (o.Item1!.Land!, (IEnumerable<PokemonPlatinumEngine.OpenWorld.OpenBox>)o.Item1!.Solids, o.X, o.Y)))
+                : RegionMapArt.PaintOpen(land, open.Solids);
         }
         else
         {

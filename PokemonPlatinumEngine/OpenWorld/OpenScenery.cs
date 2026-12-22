@@ -180,7 +180,13 @@ public enum OpenMonumentKind
     /// <summary>The Tower of Waters: its twin in pale stone under sea-blue tiles, an open hand over the door.</summary>
     TowerOfWaters,
     /// <summary>The Master Dojo: a long low hall of plaster between dark posts, paper doors in its middle, a deep roof of green tiles with a gabled upper part, a lacquered board over the door.</summary>
-    DojoHall
+    DojoHall,
+    /// <summary>A Max Mushroom: a fat pale stalk under a wide cap with red whirls, two small ones at its foot.</summary>
+    MaxMushroom,
+    /// <summary>A handful of fallen Galarica twigs, green and forked, a red berry or two on them.</summary>
+    GalaricaTwigs,
+    /// <summary>A Vespiquen's nest hung on a great trunk: combs of wax in three swelling tiers, honey running down under it.</summary>
+    HoneyNest
 }
 
 /// <summary>

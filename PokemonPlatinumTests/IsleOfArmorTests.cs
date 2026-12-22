@@ -222,7 +222,8 @@ public class IsleOfArmorTests
         Assert.True(story.Has("FLAG_GALAR_MUSTARD_IN_DOJO"));
         Assert.True(story.Has($"FLAG_GALAR_{flag}_AT_DOJO"));
         Assert.Equal(1, bag.GetQuantity(ItemDatabase.Get("Black Belt")!));
-        Assert.Equal("galarFree", Next());
+        // (the story goes on in IsleOfArmorStoryTests)
+        Assert.Equal("galarArmorTrials", Next());
         // Come to again it plays nothing, and the train runs both ways
         Assert.DoesNotContain(Play("MasterDojo", "OnEnter", "MasterDojo").Log, l => l.StartsWith("battle", StringComparison.Ordinal));
         Assert.Contains(Play("ArmorStation", "Attendant", "ArmorStation").Log, l => l.Contains("Wedgehurst_Station", StringComparison.Ordinal));
@@ -256,14 +257,17 @@ public class IsleOfArmorTests
     [InlineData("Wedgehurst_Station.txt")]
     [InlineData("armor_fields_of_honor.txt")]
     [InlineData("MasterDojo.txt")]
+    [InlineData("TowerOfDarkness.txt")]
+    [InlineData("TowerOfWaters.txt")]
+    [InlineData("armor_honeycalm_island.txt")]
     public void TheIslesScriptsHideNoObjectiveAChampionStillHas(string file)
     {
-        // The isle's three are read from VAR_GALAR_ARMOR; one stored by a script would stand over the Weald's, Leon's and
+        // The isle's are read from VAR_GALAR_ARMOR; one stored by a script would stand over the Weald's, Leon's and
         // the brothers', which a Champion may ride past
         string text = System.IO.File.ReadAllText(GameDataFiles.PathOf(System.IO.Path.Combine("scripts", file)));
         Assert.DoesNotContain("objective galarArmor", text);
         Assert.DoesNotContain("objective galarFree", text);
-        for (int count = 0; count <= 3; count++)
+        for (int count = 0; count <= 15; count++)
         {
             var story = new StoryState();
             story.Set("GalarHallOfFame");

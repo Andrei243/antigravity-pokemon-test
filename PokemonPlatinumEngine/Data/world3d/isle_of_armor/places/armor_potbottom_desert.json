@@ -4,6 +4,9 @@
   "markers": [
     { "name": "potbottom_desert", "at": [106, 2.95, 99], "yaw": 0 }
   ],
+  "triggers": [
+    { "name": "den_armor_desert_1", "cylinder": { "at": [130, 110], "radius": 1.5, "bottom": -1, "top": 12 }, "script": "DenDesert" }
+  ],
   "zones": [
     {
       "name": "desert_west",

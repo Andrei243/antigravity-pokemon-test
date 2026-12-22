@@ -315,6 +315,8 @@ internal static partial class ModernUi
         float cell = region != null && Data.RegionMap.Of(region.Folder) is { } shown
             ? MathF.Min(20f, MathF.Max(1f, MathF.Floor(MathF.Min(map.Width / shown.View.Width, (map.Height + 60f) / shown.View.Height))))
             : 20f;
+        // (a view so tall that its cells are that small keeps to the page's own height: Galar's, plan 33 · GL8)
+        if (cell < 12f && region != null && Data.RegionMap.Of(region.Folder) is { } tall) cell = MathF.Max(1f, MathF.Min(cell, MathF.Floor(map.Height / tall.View.Height)));
         RegionMap(map, cell, new HashSet<(int, int)>(places.SelectMany(p => p.Cells)), of: region, wholeCells: cell < 12f);
 
         // The places, in the region's order, with how the species is met there

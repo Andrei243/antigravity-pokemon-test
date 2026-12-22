@@ -1,8 +1,18 @@
 {
   // The Warm-Up Tunnel (plan 33 · GL8): under the ridge between the Forest of Focus and Potbottom Desert, warmer with every step
-  // south. The mushrooms the Master's second trial asks for will grow here (GL8's second session). Our own place.
+  // south. The mushrooms the Master's second trial asks for grow here, three a day. Our own place.
   "markers": [
     { "name": "warm_up_tunnel", "at": [108, 2.95, 78], "yaw": 180 }
+  ],
+  "triggers": [
+    { "name": "max_mushroom_1", "cylinder": { "at": [103, 75], "radius": 1.4, "bottom": 1.9, "top": 7 }, "script": "Mushroom1" },
+    { "name": "max_mushroom_2", "cylinder": { "at": [112, 80], "radius": 1.4, "bottom": 1.9, "top": 7 }, "script": "Mushroom2" },
+    { "name": "max_mushroom_3", "cylinder": { "at": [115, 76], "radius": 1.4, "bottom": 1.9, "top": 7 }, "script": "Mushroom3" }
+  ],
+  "monuments": [
+    { "name": "Max Mushroom 1", "kind": "maxMushroom", "min": [102.3, 2.9, 74.3], "max": [103.7, 4, 75.7], "hiddenBy": "FLAG_DAILY_GALAR_MUSHROOM_1" },
+    { "name": "Max Mushroom 2", "kind": "maxMushroom", "min": [111.3, 2.9, 79.3], "max": [112.7, 4, 80.7], "hiddenBy": "FLAG_DAILY_GALAR_MUSHROOM_2" },
+    { "name": "Max Mushroom 3", "kind": "maxMushroom", "min": [114.3, 2.9, 75.3], "max": [115.7, 4, 76.7], "hiddenBy": "FLAG_DAILY_GALAR_MUSHROOM_3" }
   ],
   "zones": [
     {

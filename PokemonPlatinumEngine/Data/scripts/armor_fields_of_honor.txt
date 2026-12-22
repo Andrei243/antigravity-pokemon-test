@@ -6,8 +6,19 @@
 #   0  never been (Wedgehurst Station's far platform waits for Galar's Hall of Fame)
 #   1  off the train: the version's rival (Klara in a Sword game, Avery in a Shield game) outside the station
 #   2  the rival beaten, gone ahead to the dojo
-#   3  welcomed at the Master Dojo: Mustard's battle won, the player his student. The three trials, Kubfu and the two
-#      towers go on from here (GL8's second session)
+#   3  welcomed at the Master Dojo: Mustard's battle fought, the player his student
+#   4  the first trial set: three Slowpoke off with the students' belts, a chase each (below; VAR_GALAR_ARMOR_BELTS)
+#   5  the three belts won back
+#   6  the second trial set: three Max Mushrooms out of the Warm-Up Tunnel
+#   7  the mushrooms handed over; the third trial, the rival's match in the hall, waits to be won
+#   8  Kubfu given; the isle shown to it at three places (SightSeen, VAR_GALAR_KUBFU_SIGHTS)
+#   9  the three places seen
+#  10  both the Towers of Two Fists open (TowerOfDarkness.txt, TowerOfWaters.txt)
+#  11  Kubfu an Urshifu (VAR_GALAR_ARMOR_STYLE), the towers shut again
+#  12  sent for Max Honey (armor_honeycalm_island.txt)
+#  13  the honey in hand
+#  14  the soup drunk, Mustard's last battle offered
+#  15  Mustard beaten with nothing held back: a second cub given for the other tower, Zarude in the Forest of Focus
 
 
 script TheRival
@@ -42,4 +53,172 @@ label Avery
 label Gone
   setvar VAR_GALAR_ARMOR 2
   endscene
+  end
+
+
+# The Slowpoke of the west field: found, it's off; found again, it stands its ground
+script Slowpoke1
+  cry "Slowpoke-Galar"
+  text "A Slowpoke with a black belt round its middle."
+  emote slowpoke_1a exclaim
+  walkto slowpoke_1a fields_slowpoke_1_far fast
+  hide slowpoke_1a
+  clearflag FLAG_GALAR_ARMOR_SLOWPOKE_1A
+  setflag FLAG_GALAR_ARMOR_SLOWPOKE_1B
+  show slowpoke_1b
+  text "It looked at you for a long while. Then it was a pink line in the grass."
+  end
+
+
+script Slowpoke1Again
+  cry "Slowpoke-Galar"
+  text "The Slowpoke has nowhere left to run. It doesn't look as if it minds."
+  wildbattle "Slowpoke-Galar" 61
+  if result == 2 end
+  clearflag FLAG_GALAR_ARMOR_SLOWPOKE_1B
+  hide slowpoke_1b
+  addvar VAR_GALAR_ARMOR_BELTS 1
+  text "{player} got a student's belt back! The belt smells of clover."
+  if var VAR_GALAR_ARMOR_BELTS < 3 end
+  text "That's all three belts. Mustard will want to hear about this."
+  setvar VAR_GALAR_ARMOR 5
+  end
+
+
+# The Slowpoke of the east field: found, it's off; found again, it stands its ground
+script Slowpoke2
+  cry "Slowpoke-Galar"
+  text "A Slowpoke with a black belt round its middle."
+  emote slowpoke_2a exclaim
+  walkto slowpoke_2a fields_slowpoke_2_far fast
+  hide slowpoke_2a
+  clearflag FLAG_GALAR_ARMOR_SLOWPOKE_2A
+  setflag FLAG_GALAR_ARMOR_SLOWPOKE_2B
+  show slowpoke_2b
+  text "It yawned, turned round, and was gone before the yawn was."
+  end
+
+
+script Slowpoke2Again
+  cry "Slowpoke-Galar"
+  text "The Slowpoke has nowhere left to run. It doesn't look as if it minds."
+  wildbattle "Slowpoke-Galar" 61
+  if result == 2 end
+  clearflag FLAG_GALAR_ARMOR_SLOWPOKE_2B
+  hide slowpoke_2b
+  addvar VAR_GALAR_ARMOR_BELTS 1
+  text "{player} got a student's belt back! The belt is tied in a neat bow. No Slowpoke did that."
+  if var VAR_GALAR_ARMOR_BELTS < 3 end
+  text "That's all three belts. Mustard will want to hear about this."
+  setvar VAR_GALAR_ARMOR 5
+  end
+
+
+# The Slowpoke of the yard: found, it's off; found again, it stands its ground
+script Slowpoke3
+  cry "Slowpoke-Galar"
+  text "A Slowpoke with a black belt round its middle."
+  emote slowpoke_3a exclaim
+  walkto slowpoke_3a fields_slowpoke_3_far fast
+  hide slowpoke_3a
+  clearflag FLAG_GALAR_ARMOR_SLOWPOKE_3A
+  setflag FLAG_GALAR_ARMOR_SLOWPOKE_3B
+  show slowpoke_3b
+  text "It took the dojo's steps in one bound. You saw it, and you still don't believe it."
+  end
+
+
+script Slowpoke3Again
+  cry "Slowpoke-Galar"
+  text "The Slowpoke has nowhere left to run. It doesn't look as if it minds."
+  wildbattle "Slowpoke-Galar" 61
+  if result == 2 end
+  clearflag FLAG_GALAR_ARMOR_SLOWPOKE_3B
+  hide slowpoke_3b
+  addvar VAR_GALAR_ARMOR_BELTS 1
+  text "{player} got a student's belt back! The belt is dripping wet."
+  if var VAR_GALAR_ARMOR_BELTS < 3 end
+  text "That's all three belts. Mustard will want to hear about this."
+  setvar VAR_GALAR_ARMOR 5
+  end
+
+
+# Kubfu shown one of the three places Mustard named (each place's own script sets its flag first)
+script SightSeen
+  addvar VAR_GALAR_KUBFU_SIGHTS 1
+  if var VAR_GALAR_KUBFU_SIGHTS < 3 return
+  text "Kubfu puffed out its chest. It's ready for something, and Mustard would know what."
+  setvar VAR_GALAR_ARMOR 9
+  return
+
+
+script DenFields
+  raid den "armor_fields_1"
+  call GalarDen
+  end
+
+
+# The Watt trader before Armor Station: what the isle's evolutions ask for, for the Watts its dens give
+script WattTrader
+  speaker "Watt Trader"
+  say "Straight off the train and straight to me! I've what the shops haven't. Watts only. You have {var:VAR_GALAR_WATTS} W."
+  choose "What would you like?" "Linking Cord: 3,000 W" "Metal Coat: 2,000 W" "Upgrade: 2,000 W" "Dubious Disc: 3,000 W" "What else is there?" "Nothing, thanks"
+  if result == 0 goto Good1
+  if result == 1 goto Good2
+  if result == 2 goto Good3
+  if result == 3 goto Good4
+  if result == 5 goto Leave
+  choose "And there are these." "Thunder Stone: 1,500 W" "Moon Stone: 1,500 W" "Sweet Apple: 2,000 W" "Tart Apple: 2,000 W" "Nothing, thanks"
+  if result == 0 goto Good5
+  if result == 1 goto Good6
+  if result == 2 goto Good7
+  if result == 3 goto Good8
+label Leave
+  say "No hurry. I'm here till the train stops, and it doesn't."
+  end
+label Good1
+  if var VAR_GALAR_WATTS < 3000 goto Short
+  addvar VAR_GALAR_WATTS -3000
+  give "Linking Cord"
+  goto Sold
+label Good2
+  if var VAR_GALAR_WATTS < 2000 goto Short
+  addvar VAR_GALAR_WATTS -2000
+  give "Metal Coat"
+  goto Sold
+label Good3
+  if var VAR_GALAR_WATTS < 2000 goto Short
+  addvar VAR_GALAR_WATTS -2000
+  give "Upgrade"
+  goto Sold
+label Good4
+  if var VAR_GALAR_WATTS < 3000 goto Short
+  addvar VAR_GALAR_WATTS -3000
+  give "Dubious Disc"
+  goto Sold
+label Good5
+  if var VAR_GALAR_WATTS < 1500 goto Short
+  addvar VAR_GALAR_WATTS -1500
+  give "Thunder Stone"
+  goto Sold
+label Good6
+  if var VAR_GALAR_WATTS < 1500 goto Short
+  addvar VAR_GALAR_WATTS -1500
+  give "Moon Stone"
+  goto Sold
+label Good7
+  if var VAR_GALAR_WATTS < 2000 goto Short
+  addvar VAR_GALAR_WATTS -2000
+  give "Sweet Apple"
+  goto Sold
+label Good8
+  if var VAR_GALAR_WATTS < 2000 goto Short
+  addvar VAR_GALAR_WATTS -2000
+  give "Tart Apple"
+  goto Sold
+label Sold
+  say "Lovely doing business. You've {var:VAR_GALAR_WATTS} W left."
+  end
+label Short
+  say "Not enough Watts for that. The isle's dens give plenty."
   end

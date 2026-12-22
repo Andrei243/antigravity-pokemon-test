@@ -92,9 +92,11 @@ public sealed partial class BattleCore
     /// cap's Pikachu); one in none takes its species' (or the first of them, the Amped Form's and the Single Strike
     /// Style's).
     /// </summary>
-    public static string? GigantamaxFormOf(Pokemon p)
+    public static string? GigantamaxFormOf(Pokemon p) => p.GigantamaxFactor && !p.IsEgg ? GigantamaxFormFor(p) : null;
+
+    /// <summary>The Gigantamax form a Pokémon would take had it the Factor, or null for a kind with none: what Max Soup asks (<see cref="Models.MaxSoup"/>).</summary>
+    public static string? GigantamaxFormFor(Pokemon p)
     {
-        if (!p.GigantamaxFactor || p.IsEgg) return null;
         if (p.Form != null) return p.Species.Form(p.Form + "-Gmax")?.Name;
         return p.Species.Form(p.Species.Name + "-Gmax")?.Name
             ?? p.Species.Forms?.FirstOrDefault(f => f.Kind == FormKind.Gigantamax)?.Name;

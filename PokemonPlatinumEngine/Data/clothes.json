@@ -330,7 +330,10 @@
     { "id": "salt_kerchief", "name": "Sea-Salt Kerchief", "slot": "Hat", "price": 1000, "hat": "Bandana", "color": "#4c8cb0", "accent": "#f0f0e8", "found": "hisui", "description": "A blue cloth stiff with sea salt." },
     { "id": "highland_shirt", "name": "Highland Shirt", "slot": "Top", "price": 1000, "color": "#7c3c3c", "accent": "#e0d0b0", "found": "hisui", "description": "A thick red shirt for the cold of the highlands." },
     { "id": "frost_pack", "name": "Frost Pack", "slot": "Bag", "price": 1000, "color": "#e0e8f0", "found": "hisui", "description": "A pale pack that the snow hides well." },
-    { "id": "pilgrim_shirt", "name": "Pilgrim Shirt", "slot": "Top", "price": 1000, "color": "#d8d0c0", "accent": "#8c7c5c", "found": "hisui", "description": "A pale shirt worn on the climb to the temple." }
+    { "id": "pilgrim_shirt", "name": "Pilgrim Shirt", "slot": "Top", "price": 1000, "color": "#d8d0c0", "accent": "#8c7c5c", "found": "hisui", "description": "A pale shirt worn on the climb to the temple." },
+    // The Master Dojo's uniform (plan 33 · GL8), given by Mustard and by Honey on the Isle of Armor: our own cut and colours
+    { "id": "isle_dojo_top", "name": "Isle Dojo Jacket", "slot": "Top", "price": 1000, "color": "#e8c040", "accent": "#4a7a4a", "piece": "Jacket", "found": "galar", "description": "A mustard-yellow jacket with a green collar, the Master Dojo's own." },
+    { "id": "isle_dojo_trousers", "name": "Isle Dojo Trousers", "slot": "Bottoms", "price": 1000, "color": "#3a4a3e", "found": "galar", "description": "Dark green trousers, roomy at the knee for high kicks." }
   ],
   "boutiques": {
     // The clothing floors of the big stores (plan 47 · WD7a): Veilstone, Celadon, Goldenrod and Lilycove

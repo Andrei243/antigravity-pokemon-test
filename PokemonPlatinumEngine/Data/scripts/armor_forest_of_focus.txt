@@ -1,0 +1,90 @@
+# The Forest of Focus (plan 33 · GL8): the weaver of Galarica twigs, whose Cuff and Wreath a Slowpoke of Galar evolves by
+# (VAR_GALAR_TWIGS, the twigs held, gathered under the trees two at a time), Zarude once Mustard has been beaten with nothing
+# held back, and the forest's den. Our own lines.
+
+
+script Weaver
+  face galarica_weaver player
+  speaker "Weaver"
+  if flag FLAG_GALAR_MET_WEAVER goto Known
+  setflag FLAG_GALAR_MET_WEAVER
+  say "Hush a minute... There. You hear it? That's Galarica, creaking. It only grows on this isle, and it only bends for somebody who isn't in a hurry."
+  say "Our Slowpoke love the stuff. A cuff of it on one, a wreath on another, and they turn into something you'd not believe. Bring me twigs and I'll weave you either."
+label Known
+  choose "You have {var:VAR_GALAR_TWIGS} twigs. What shall it be?" "A cuff: 8 twigs" "A wreath: 15 twigs" "Nothing today"
+  if result == 0 goto Cuff
+  if result == 1 goto Wreath
+  say "They lie under the trees, all over the isle. Fresh ones every morning."
+  end
+label Cuff
+  if var VAR_GALAR_TWIGS < 8 goto Few
+  addvar VAR_GALAR_TWIGS -8
+  say "Over, under, and round itself. There! Put it to a Slowpoke's paw and stand back."
+  give "Galarica Cuff"
+  end
+label Wreath
+  if var VAR_GALAR_TWIGS < 15 goto Few
+  addvar VAR_GALAR_TWIGS -15
+  say "Wreaths want patience. ...There. Don't wear it yourself, whatever it tells you."
+  give "Galarica Wreath"
+  end
+label Few
+  say "Not enough to go round, dear. Look under the trees."
+  end
+
+
+script Zarude
+  scene "Something in the deep of the forest"
+  cry "Zarude"
+  text "Vines moved where there was no wind. Something hung over you by one long arm and looked you up and down."
+  text "It beat its chest once, softly, as if knocking at a door."
+  wildbattle "Zarude" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_GALAR_ZARUDE
+  hide zarude_forest
+  text "It swung up into the leaves. It will be back. This is its forest, after all."
+  endscene
+  end
+label Caught
+  clearflag FLAG_GALAR_ZARUDE_IN_FOREST
+  hide zarude_forest
+  endscene
+  end
+
+
+script Twigs1
+  if flag FLAG_DAILY_GALAR_TWIGS_1 end
+  setflag FLAG_DAILY_GALAR_TWIGS_1
+  addvar VAR_GALAR_TWIGS 2
+  text "Green twigs with a smell of pepper lie where the wind left them. {player} gathered 2 Galarica twigs, and has {var:VAR_GALAR_TWIGS}."
+  end
+
+
+script Twigs2
+  if flag FLAG_DAILY_GALAR_TWIGS_2 end
+  setflag FLAG_DAILY_GALAR_TWIGS_2
+  addvar VAR_GALAR_TWIGS 2
+  text "Green twigs with a smell of pepper lie where the wind left them. {player} gathered 2 Galarica twigs, and has {var:VAR_GALAR_TWIGS}."
+  end
+
+
+script Twigs3
+  if flag FLAG_DAILY_GALAR_TWIGS_3 end
+  setflag FLAG_DAILY_GALAR_TWIGS_3
+  addvar VAR_GALAR_TWIGS 2
+  text "Green twigs with a smell of pepper lie where the wind left them. {player} gathered 2 Galarica twigs, and has {var:VAR_GALAR_TWIGS}."
+  end
+
+
+script Twigs4
+  if flag FLAG_DAILY_GALAR_TWIGS_4 end
+  setflag FLAG_DAILY_GALAR_TWIGS_4
+  addvar VAR_GALAR_TWIGS 2
+  text "Green twigs with a smell of pepper lie where the wind left them. {player} gathered 2 Galarica twigs, and has {var:VAR_GALAR_TWIGS}."
+  end
+
+
+script DenForest
+  raid den "armor_forest_1"
+  call GalarDen
+  end

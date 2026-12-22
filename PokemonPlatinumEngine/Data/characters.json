@@ -789,6 +789,7 @@
     "avery": { "skin": "#f0dcd0", "hairColor": "#ecd890", "hair": "Swept", "top": "#3e5a9a", "accent": "#e8b84a", "bottom": "#e8e4f0", "shoes": "#2a2e48", "eyes": "#7a5aa8", "coat": true, "scarf": true, "build": "Adult", "height": 1.08 },
     "honey": { "skin": "#e8c0a0", "hairColor": "#e0b050", "hair": "Bun", "top": "#e8944a", "accent": "#f6efe0", "bottom": "#c86a3a", "shoes": "#6a4634", "eyes": "#4a6a4a", "apron": "#f6efe0", "skirt": true, "lashes": true, "blush": true, "build": "Adult", "height": 1.02 },
     "mustard": { "skin": "#e4b890", "hairColor": "#ecebe6", "hair": "Short", "hat": "Cap", "hatColor": "#4a7a4a", "hatBand": "#e8c040", "top": "#e8c040", "accent": "#4a7a4a", "bottom": "#3a4a3e", "shoes": "#2e2a28", "eyes": "#3a3430", "mustache": true, "beard": true, "jacket": true, "build": "Adult", "height": 0.92 },
+    "hyde": { "skin": "#e4b890", "hairColor": "#6a4a34", "hair": "Swept", "top": "#f0ece0", "accent": "#e8c040", "bottom": "#4a7a4a", "shoes": "#3a342e", "eyes": "#4a6a4a", "coat": true, "build": "Adult", "height": 1.04 },
     // Paldea's first chapter (plan 34 · PD1; our own designs, on the Adult build as Galar's cast is, drawn in the grown kit
     // in Paldea): Nemona, the student council president and the player's rival, dark hair in a short side tail, the
     // academy's white shirt and tie under a brown sleeveless jumper, dark shorts; Director Clavell, greying hair swept

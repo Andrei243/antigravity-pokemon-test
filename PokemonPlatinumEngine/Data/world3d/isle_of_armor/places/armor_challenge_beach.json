@@ -1,14 +1,16 @@
 {
   // Challenge Beach (plan 33 · GL8): the isle's long west beach under the brawlers' ridge, where the dojo's students spar. Off it,
-  // at the end of a causeway of rock, the Tower of Darkness stands shut until the Master sends a student in (GL8's second session).
+  // at the end of a causeway of rock, the Tower of Darkness stands shut until the Master sends a student in.
   // Brawlers' Cave opens in the ridge at its north end. Our own place. Scripts: Data/scripts/armor_challenge_beach.txt
   "markers": [
     { "name": "challenge_beach", "at": [-94, 2.71, 34], "yaw": 270 },
     { "name": "tower_of_darkness_back", "at": [-126, 3.26, 58], "yaw": 270 },
-    { "name": "brawlers_cave_south", "at": [-92, 3.16, -6], "yaw": 180 }
+    { "name": "brawlers_cave_south", "at": [-92, 3.16, -6], "yaw": 180 },
+    { "name": "tower_of_darkness_door", "at": [-130.5, 4.21, 58.1], "yaw": 90 }
   ],
   "triggers": [
-    { "name": "tower_of_darkness_shut", "box": { "min": [-134.8, 4, 55.5], "max": [-132.4, 9, 60.5] }, "script": "TowerOfDarkness" }
+    { "name": "tower_of_darkness_shut", "box": { "min": [-134.8, 4, 55.5], "max": [-132.4, 9, 60.5] }, "script": "TowerOfDarkness" },
+    { "name": "den_armor_beach_1", "cylinder": { "at": [-104, 20], "radius": 1.5, "bottom": -1, "top": 12 }, "script": "DenBeach" }
   ],
   "solids": [
     { "name": "the Tower of Darkness", "min": [-147, 4.6, 52.5], "max": [-135.8, 30, 63.7] },
@@ -23,6 +25,9 @@
     { "name": "a second post on the beach", "kind": "trainingPost", "min": [-100.6, 1.29, 39.4], "max": [-99.4, 3.29, 40.6] },
     { "name": "a third post on the beach", "kind": "trainingPost", "min": [-98.6, 1.68, 43.4], "max": [-97.4, 3.68, 44.6] },
     { "name": "a fingerpost over the beach", "kind": "signpost", "min": [-86.5, 2.95, 33.5], "max": [-85.5, 6.75, 34.5] }
+  ],
+  "doors": [
+    { "name": "tower_of_darkness_door", "box": { "min": [-135.8, 4.6, 57.1], "max": [-134.8, 8.5, 59.1] }, "room": "TowerOfDarkness", "at": [6, 13], "facing": "up", "out": "tower_of_darkness_door", "openedBy": "FLAG_GALAR_ARMOR_DARKNESS_OPEN" }
   ],
   "zones": [
     {

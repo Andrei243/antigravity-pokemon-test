@@ -37,11 +37,14 @@ public class ClothingFloorTests
     /// <summary>A hand-made room, read afresh from its file.</summary>
     private static Map Room(string name) => GameDataFiles.Load<MapFile>(Path.Combine(MapDatabase.Folder, name + ".json")).ToMap();
 
-    private static IEnumerable<Garment> Scattered => ClothingDatabase.All.Where(g => g.Found != null);
+    private static IEnumerable<Garment> Scattered => ClothingDatabase.All.Where(g => g.Found != null && Regions.Contains(g.Found));
+
+    // (the Isle of Armor's dojo uniform, plan 33 · GL8, is two garments of the story's own and no fifth land's fifteen)
 
     /// <summary>Every <c>wardrobe give</c> and <c>wardrobe find</c> of the scripts: how, the garment and the script.</summary>
     private static List<(string How, string Garment, Script Script)> Handed() =>
-        ScriptLibrary.Default.All.SelectMany(s => s.Code.Where(i => i.Op == Op.Garment).Select(i => (i.Name, i.Other, s))).ToList();
+        ScriptLibrary.Default.All.SelectMany(s => s.Code.Where(i => i.Op == Op.Garment).Select(i => (i.Name, i.Other, s)))
+            .Where(h => Regions.Contains(ClothingDatabase.Get(h.Other)?.Found)).ToList();
 
     private static (HeadlessScriptHost Host, ScriptRunner Runner) Run(Script script, NPC? subject = null, HeadlessScriptHost? host = null)
     {

@@ -170,6 +170,12 @@ public sealed class Region
     public IReadOnlyList<string> Dexes =>
         File?.Dexes is { Count: > 0 } many ? many : Dex is { } one ? new[] { one } : Array.Empty<string>();
 
+    /// <summary>The further Pokédexes the story hands over here (<see cref="RegionFile.LaterDexes"/>, plan 33 · GL8).</summary>
+    public IReadOnlyList<RegionLaterDex> LaterDexes => (IReadOnlyList<RegionLaterDex>?)File?.LaterDexes ?? Array.Empty<RegionLaterDex>();
+
+    /// <summary><see cref="Dexes"/> and then the further ones: every Pokédex that is this region's.</summary>
+    public IEnumerable<string> AllDexes => Dexes.Concat(LaterDexes.Select(d => d.Dex));
+
     /// <summary>The rule that opens the National Pokédex here, read from the file (plan 18 · W3); the Hall of Fame alone for a region that names none.</summary>
     public NationalUnlock NationalUnlock => NationalUnlock.Parse(File?.NationalUnlock);
 
@@ -1253,6 +1259,8 @@ public static class RegionDatabase
                 // Plan 33 · GL8: the Isle of Armor's station and the Master Dojo, on Galar's second open map, "IsleOfArmor"
                 // (Data/world3d/isle_of_armor)
                 "ArmorStation", "MasterDojo",
+                // (GL8's second session: the insides of the Towers of Two Fists)
+                "TowerOfDarkness", "TowerOfWaters",
             }
         },
         new()

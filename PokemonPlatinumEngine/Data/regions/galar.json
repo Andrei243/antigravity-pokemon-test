@@ -9,8 +9,10 @@
   // Data/world3d/galar and baked by tools/OpenWorldBake, its rooms grid maps behind their doors. It has no grid
   // overworld, so it names no "map"
   "field": "open",
-  // Sword and Shield's own Galar Pokédex; the two expansions' are further Pokédexes their sessions add (GL8, GL9)
+  // Sword and Shield's own Galar Pokédex; the Isle of Armor's is a further one Mustard hands over with
+  // the first trial (plan 33 · GL8), as the Crown Tundra's will be (GL9)
   "dex": "galar",
+  "laterDexes": [ { "dex": "isle-of-armor", "flag": "FLAG_GALAR_ISLE_POKEDEX" } ],
   "nationalUnlock": "HallOfFame",
   // A new game begun here (--region Galar) wakes in the player's room in Postwick with nothing, and the Champion hands
   // over the first Pokémon in his brother's garden (plan 33 · GL1)
@@ -54,14 +56,24 @@
       "offYouGo": "Off you go, then. Galar is waiting for you!"
     }
   },
-  // The heal places of the places built so far: the player's house in Postwick, where a white-out goes before any
-  // Pokémon Center, and Wedgehurst's Pokémon Center. An open region's spawns name their rooms; the tiles a grid region
-  // gives for Fly's landing are nought, since Fly over an open map lands on a marker (plan 32 · OW10's, not built)
+  // The heal places, one to a town (the player's house in Postwick, where a white-out goes before any Pokémon Center). An
+  // open region's spawns name their rooms; the tiles a grid region gives for Fly's landing are nought, since Fly over an
+  // open map lands on the marker the Town Map names (world/galar/townmap.json)
   "spawns": [
-    { "id": 1, "area": "postwick", "x": 0, "y": 0, "room": "Postwick_PlayersHouse_1F" },
-    { "id": 2, "area": "wedgehurst", "x": 0, "y": 0, "room": "Wedgehurst_PokemonCenter" },
+    { "id": 1, "area": "postwick", "x": 0, "y": 0, "room": "Postwick_PlayersHouse_1F", "map": "Galar" },
+    { "id": 2, "area": "wedgehurst", "x": 0, "y": 0, "room": "Wedgehurst_PokemonCenter", "map": "Galar" },
     // The Master Dojo on the Isle of Armor (plan 33 · GL8), whose Honey sees to a team
-    { "id": 3, "area": "armor_fields_of_honor", "x": 0, "y": 0, "room": "MasterDojo" }
+    { "id": 3, "area": "armor_fields_of_honor", "x": 0, "y": 0, "room": "MasterDojo", "map": "IsleOfArmor" },
+    // The other towns' Pokémon Centers (plan 33 · GL8's second session, with the Town Map): a white-out comes back to the last used
+    { "id": 4, "area": "motostoke", "x": 0, "y": 0, "room": "Motostoke_PokemonCenter", "map": "Galar" },
+    { "id": 5, "area": "turffield", "x": 0, "y": 0, "room": "Turffield_PokemonCenter", "map": "Galar" },
+    { "id": 6, "area": "hulbury", "x": 0, "y": 0, "room": "Hulbury_PokemonCenter", "map": "Galar" },
+    { "id": 7, "area": "hammerlocke", "x": 0, "y": 0, "room": "Hammerlocke_PokemonCenter", "map": "Galar" },
+    { "id": 8, "area": "stow_on_side", "x": 0, "y": 0, "room": "StowOnSide_PokemonCenter", "map": "Galar" },
+    { "id": 9, "area": "ballonlea", "x": 0, "y": 0, "room": "Ballonlea_PokemonCenter", "map": "Galar" },
+    { "id": 10, "area": "circhester", "x": 0, "y": 0, "room": "Circhester_PokemonCenter", "map": "Galar" },
+    { "id": 11, "area": "spikemuth", "x": 0, "y": 0, "room": "Spikemuth_PokemonCenter", "map": "Galar" },
+    { "id": 12, "area": "wyndon", "x": 0, "y": 0, "room": "Wyndon_PokemonCenter", "map": "Galar" }
   ],
   // Plan 18 · W4 with plan 03 · D14's Galar proposals: Sword and Shield's levels for a team that crossed from Alola,
   // from Alola's post-game at 238 the first route stands at 224 (a crossed region's climb starts under the region

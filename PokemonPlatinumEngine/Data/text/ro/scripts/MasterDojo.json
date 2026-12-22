@@ -172,26 +172,985 @@
     },
     {
       "en": [
-        "Hoho! Still here? Good. The trials want a little longer in the pot."
+        "Hoho! There you are! The first trial's ready. It ran out of the door ten minutes ago."
       ],
       "text": [
+        "Hoho! Uite-te și pe tine! Prima încercare e gata. A fugit pe ușă acum zece minute."
+      ],
+      "was": [
         "Hoho! Tot aici? Bine. Încercările mai trebuie să fiarbă puțin."
       ]
     },
     {
       "en": [
-        "Have you been up Challenge Road yet? There's a tower at the top, and another out on the rock by the beach. One asks for your fist, the other for your open hand."
+        "Three of our Slowpoke have gone off with my students' belts. Slowpoke! And nobody can catch them. That ought to tell you something about belts."
       ],
       "text": [
+        "Trei Slowpoke de-ai noștri au plecat cu centurile elevilor mei. Slowpoke! Și nimeni nu-i poate prinde. Asta ar trebui să-ți spună ceva despre centuri."
+      ],
+      "was": [
         "Ai urcat pe Challenge Road? E un turn în vârf și încă unul pe stânca de lângă plajă. Unul îți cere pumnul, celălalt palma deschisă."
       ]
     },
     {
       "en": [
-        "No, I shan't tell you which is better. I've been arguing it with myself for fifty years."
+        "One was by the east field, one by the west, and one never got past the yard. Bring me the three belts. Walk or run, I shan't judge. I'll be watching from the roof."
       ],
       "text": [
+        "Unul era pe câmpul de est, unul pe cel de vest, iar unul n-a trecut de curte. Adu-mi cele trei centuri. Mergi sau aleargă, nu te judec. Mă uit de pe acoperiș."
+      ],
+      "was": [
         "Nu, nu-ți spun care e mai bun. Mă cert cu mine însumi pe tema asta de cincizeci de ani."
+      ]
+    },
+    {
+      "en": [
+        "The Isle of Armor's own pages were added to the Pokédex!"
+      ],
+      "text": [
+        "Paginile insulei Isle of Armor au fost adăugate în Pokédex!"
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "Still {var:VAR_GALAR_ARMOR_BELTS} of three belts? They're only Slowpoke. Fast ones, mind you. I feed them well."
+      ],
+      "text": [
+        "Tot {var:VAR_GALAR_ARMOR_BELTS} din trei centuri? Sunt doar niște Slowpoke. Iuți, ce-i drept. Îi hrănesc bine."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "Three belts, and one of them's even dry! First trial passed. That was for your legs."
+      ],
+      "text": [
+        "Trei centuri, și una e chiar uscată! Prima încercare e trecută. Aceea a fost pentru picioare."
+      ]
+    },
+    {
+      "en": [
+        "The second's for your nose. There's a mushroom with red whirls on its cap that grows in the Warm-Up Tunnel, past the Forest of Focus. Max Mushrooms, we call them. Fetch me three."
+      ],
+      "text": [
+        "A doua e pentru nas. În Warm-Up Tunnel, dincolo de Forest of Focus, crește o ciupercă cu vârtejuri roșii pe pălărie. Le zicem Ciuperci Maxime. Adu-mi trei."
+      ]
+    },
+    {
+      "en": [
+        "And here, you can't go about the isle dressed like a tourist. Honey ran it up last night. She guessed your size. She's never wrong."
+      ],
+      "text": [
+        "Și poftim, nu poți umbla pe insulă îmbrăcat ca un turist. Honey a cusut-o azi-noapte. Ți-a ghicit măsura. Nu greșește niciodată."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "Three Max Mushrooms, from the Warm-Up Tunnel. If you've picked what's there, they'll have grown again by tomorrow. They're keen."
+      ],
+      "text": [
+        "Trei Ciuperci Maxime, din Warm-Up Tunnel. Dacă ai cules ce era acolo, până mâine cresc la loc. Sunt harnice."
+      ]
+    },
+    {
+      "en": [
+        "Ooh, smell that! Like a wet dog in a bakery. Those are the ones. Into Honey's pot they go."
+      ],
+      "text": [
+        "Oo, ce miros! Ca un câine ud într-o brutărie. Astea sunt. În oala lui Honey cu ele."
+      ]
+    },
+    {
+      "en": [
+        "Second trial passed! Now the third, and this one I don't have to hide anywhere. It's standing right behind you with its arms folded."
+      ],
+      "text": [
+        "A doua încercare e trecută! Acum a treia, și pe asta n-am unde s-o ascund. Stă chiar în spatele tău, cu brațele încrucișate."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "One secret, two students who've earned it. So you'll battle for it, here, on my nice clean floor."
+      ],
+      "text": [
+        "Un singur secret, doi elevi care l-au câștigat. Așa că vă bateți pentru el, aici, pe podeaua mea curată."
+      ]
+    },
+    {
+      "en": [
+        "Klara"
+      ],
+      "text": [
+        "Klara"
+      ]
+    },
+    {
+      "en": [
+        "Okay, so, I've been up ALL night for this. I had a whole plan with tacks and the floor and everything. And then I swept them up again. Ugh!"
+      ],
+      "text": [
+        "Deci, gen, am stat trează TOATĂ noaptea pentru asta. Aveam un plan întreg, cu pioneze pe podea și tot. Și apoi le-am măturat la loc. Of!"
+      ]
+    },
+    {
+      "en": [
+        "I want to win it properly. That's so annoying. Come on!"
+      ],
+      "text": [
+        "Vreau să câștig cinstit. Ce enervant. Hai odată!"
+      ]
+    },
+    {
+      "en": [
+        "Klara"
+      ],
+      "text": [
+        "Klara"
+      ]
+    },
+    {
+      "en": [
+        "I didn't cheat. I didn't cheat, and I lost, and I'm not even... Why am I smiling? Stop looking at me!"
+      ],
+      "text": [
+        "N-am trișat. N-am trișat, și am pierdut, și nici măcar nu-s... De ce zâmbesc? Nu te mai uita la mine!"
+      ]
+    },
+    {
+      "en": [
+        "Avery"
+      ],
+      "text": [
+        "Avery"
+      ]
+    },
+    {
+      "en": [
+        "I ought to tell you that I had arranged for the floorboards to tilt. I have since un-arranged it. It seemed... inelegant."
+      ],
+      "text": [
+        "Se cuvine să-ți spun că aranjasem ca scândurile podelei să se încline. Între timp le-am dezaranjat. Mi s-a părut... lipsit de eleganță."
+      ]
+    },
+    {
+      "en": [
+        "If I am to be the better student, I should like to know it, and not merely to have said it. En garde!"
+      ],
+      "text": [
+        "Dacă e să fiu elevul cel mai bun, aș vrea s-o știu, nu doar s-o fi spus. En garde!"
+      ]
+    },
+    {
+      "en": [
+        "Avery"
+      ],
+      "text": [
+        "Avery"
+      ]
+    },
+    {
+      "en": [
+        "Beaten. Honestly beaten. How perfectly dreadful. I believe I should like to do it again tomorrow."
+      ],
+      "text": [
+        "Învins. Învins cinstit. Ce lucru îngrozitor. Cred că mi-ar plăcea s-o luăm de la capăt mâine."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "Hoho! Did you hear? Nobody's cheated in my hall today. I shall have to put up a plaque."
+      ],
+      "text": [
+        "Hoho! Ai auzit? Nimeni n-a trișat azi în sala mea. Va trebui să pun o plăcuță."
+      ]
+    },
+    {
+      "en": [
+        "Third trial passed. So here's my secret. It's been under the porch the whole time, eating Honey's slippers."
+      ],
+      "text": [
+        "A treia încercare e trecută. Iată deci secretul meu. A stat tot timpul sub prispă și a mâncat papucii lui Honey."
+      ]
+    },
+    {
+      "en": [
+        "This is Kubfu. It's stubborn, it's shy, and it's never lost its nerve in front of anyone it liked. It's been watching you since you came. I think it's made up its mind."
+      ],
+      "text": [
+        "El e Kubfu. E încăpățânat, e sfios și nu și-a pierdut niciodată curajul în fața cuiva care-i place. Se uită la tine de când ai venit. Cred că s-a hotărât."
+      ]
+    },
+    {
+      "en": [
+        "Kubfu climbed up onto {player}'s shoulder and held on tight."
+      ],
+      "text": [
+        "Kubfu s-a cățărat pe umărul lui {player} și s-a ținut strâns."
+      ]
+    },
+    {
+      "en": [
+        "Your team was full, so Kubfu was sent to the PC."
+      ],
+      "text": [
+        "Echipa ta era plină, așa că Kubfu a fost trimis în PC."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "It doesn't know the isle from up there yet. Show it round! The quiet water in the wetlands, the lagoon behind the ridge, the big sky over the lowlands."
+      ],
+      "text": [
+        "Încă nu știe cum se vede insula de acolo, de sus. Arată-i-o! Apa liniștită din mlaștini, laguna din spatele crestei, cerul mare de peste câmpii."
+      ]
+    },
+    {
+      "en": [
+        "Take it to all three. It isn't training. It's better than training."
+      ],
+      "text": [
+        "Du-l în toate trei. Nu e antrenament. E mai bun decât antrenamentul."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "Well fought, both of you! But a trial's a trial. Have a sit down, have a bun, and ask me again. Nobody's in a hurry but the young."
+      ],
+      "text": [
+        "Bună luptă, amândoi! Dar o încercare e o încercare. Așază-te, ia o chiflă și întreabă-mă din nou. Doar tinerii se grăbesc."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "The wetlands, the lagoon, the lowlands. With Kubfu, mind. You've seen water before. It hasn't."
+      ],
+      "text": [
+        "Mlaștinile, laguna, câmpiile. Cu Kubfu, ai grijă. Tu ai mai văzut apă. El, nu."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "I can smell the sea on that cub. And reeds. And is that my curry? Good. It's a different animal from the one under the porch."
+      ],
+      "text": [
+        "Simt miros de mare pe puiul ăsta. Și de stuf. Și ăla e curry-ul meu? Bine. E alt animal decât cel de sub prispă."
+      ]
+    },
+    {
+      "en": [
+        "So now there's a choice, and it isn't mine. Two towers. In the Tower of Darkness you learn to strike once. In the Tower of Waters you learn never to stop."
+      ],
+      "text": [
+        "Așa că acum e de făcut o alegere, și nu e a mea. Două turnuri. În Tower of Darkness înveți să lovești o dată. În Tower of Waters înveți să nu te oprești."
+      ]
+    },
+    {
+      "en": [
+        "Kubfu climbs alone, and at the top it becomes what the tower teaches. Ask it which. I've sent word, and both the doors are open. One of them shuts behind you."
+      ],
+      "text": [
+        "Kubfu urcă singur, iar în vârf devine ceea ce îl învață turnul. Întreabă-l pe el care. Am dat de știre și ambele uși sunt deschise. Una se închide în urma ta."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "The Tower of Darkness is on the rock off Challenge Beach. The Tower of Waters is at the top of Challenge Road. No, I shan't tell you which is better."
+      ],
+      "text": [
+        "Tower of Darkness e pe stânca de lângă Challenge Beach. Tower of Waters e în vârful Challenge Road. Nu, nu-ți spun care e mai bun."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "Look at you two, filling the doorway! Now, Honey's soup. Max Soup. Whoever drinks it and has it in them grows into something else altogether when they Dynamax."
+      ],
+      "text": [
+        "Uite-vă la voi doi, cât ocupați ușa! Acum, supa lui Honey. Supa Maximă. Cine o bea și are asta în el devine cu totul altceva când se Dynamaxează."
+      ]
+    },
+    {
+      "en": [
+        "Trouble is, an Urshifu won't touch it. Too bitter. I had one that sulked for a week. It wants Max Honey in it, and that comes from one place only."
+      ],
+      "text": [
+        "Necazul e că un Urshifu nu se atinge de ea. Prea amară. Am avut unul care a stat bosumflat o săptămână. Vrea Miere Maximă în ea, și aceea vine dintr-un singur loc."
+      ]
+    },
+    {
+      "en": [
+        "Honeycalm Island, out in the sea to the south-west. One tree, one nest, and one Vespiquen with a temper. You'll want a bike that floats. And some friends."
+      ],
+      "text": [
+        "Honeycalm Island, în larg, spre sud-vest. Un copac, un cuib și un Vespiquen cu toane. Îți trebuie o bicicletă care plutește. Și câțiva prieteni."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "Honeycalm Island, over the water to the south-west. Listen for the buzzing. When you wish you'd stopped listening, you're there."
+      ],
+      "text": [
+        "Honeycalm Island, peste apă, spre sud-vest. Ascultă bâzâitul. Când ai să vrei să nu-l mai fi auzit, ai ajuns."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "Is that the honey? Honey! The honey's here! ...I've waited forty years to say that."
+      ],
+      "text": [
+        "Aia e mierea? Honey! A venit mierea! ...Aștept de patruzeci de ani să spun asta."
+      ]
+    },
+    {
+      "en": [
+        "Urshifu sniffed the bowl, looked at you, and drank it down in one go."
+      ],
+      "text": [
+        "Urshifu a mirosit castronul, s-a uitat la tine și l-a băut dintr-o suflare."
+      ]
+    },
+    {
+      "en": [
+        "Urshifu can now Gigantamax!"
+      ],
+      "text": [
+        "Urshifu se poate Gigantamaxa acum!"
+      ]
+    },
+    {
+      "en": [
+        "Ah, that one's had its soup already. I'll have this bowl myself. Waste not!"
+      ],
+      "text": [
+        "A, ăsta și-a băut deja supa. Castronul ăsta îl beau eu. Să nu se irosească!"
+      ]
+    },
+    {
+      "en": [
+        "Urshifu isn't with you. Shall we keep its bowl for another day?"
+      ],
+      "text": [
+        "Urshifu nu e cu tine. Îi păstrăm castronul pentru altă zi?"
+      ]
+    },
+    {
+      "en": [
+        "We'll keep it warm. Bring anyone you like to Honey's pot, any day, with three mushrooms."
+      ],
+      "text": [
+        "O ținem caldă. Adu pe cine vrei la oala lui Honey, în orice zi, cu trei ciuperci."
+      ]
+    },
+    {
+      "en": [
+        "Then go and get it. Soup's no good to a Pokémon in a box."
+      ],
+      "text": [
+        "Atunci du-te și adu-l. Supa nu-i de folos unui Pokémon dintr-o cutie."
+      ]
+    },
+    {
+      "en": [
+        "Now. That first day, I let you see an old man enjoying himself. You've trained in my hall, on my isle, with my cub. You've earned the other one."
+      ],
+      "text": [
+        "Așa. În prima zi te-am lăsat să vezi un bătrân care se distrează. Te-ai antrenat în sala mea, pe insula mea, cu puiul meu. L-ai câștigat și pe celălalt."
+      ]
+    },
+    {
+      "en": [
+        "Eighteen years I was Champion here, and I'd like to be him once more before supper. Say when. Heal up first. I mean that."
+      ],
+      "text": [
+        "Optsprezece ani am fost Campion aici, și aș vrea să mai fiu el o dată înainte de cină. Spune când. Vindecă-ți echipa întâi. Vorbesc serios."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "Ready? I shan't be sweeping up after this one."
+      ],
+      "text": [
+        "Gata? După asta nu mai mătur eu."
+      ]
+    },
+    {
+      "en": [
+        "Quite right. Eat something. So shall I."
+      ],
+      "text": [
+        "Foarte bine. Mănâncă ceva. Mănânc și eu."
+      ]
+    },
+    {
+      "en": [
+        "...Good. No broom. No jokes. This is what I was, and this is what I am. Come and see."
+      ],
+      "text": [
+        "...Bun. Fără mătură. Fără glume. Asta am fost și asta sunt. Vino să vezi."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "...Ha. Hahaha! There it is! That's what it feels like from the other side! Honey, I'd forgotten!"
+      ],
+      "text": [
+        "...Ha. Hahaha! Asta e! Așa se simte din partea cealaltă! Honey, uitasem!"
+      ]
+    },
+    {
+      "en": [
+        "I've nothing more to teach you. That's a lie, I've hundreds of things. But you don't need them. You need somebody to teach."
+      ],
+      "text": [
+        "Nu mai am ce să te învăț. E o minciună, am sute de lucruri. Dar n-ai nevoie de ele. Ai nevoie de cineva pe care să-l înveți tu."
+      ]
+    },
+    {
+      "en": [
+        "And would you believe it, there was another one under the porch. Its brother. It's been sulking since you left with the first. Take it up the tower you didn't choose."
+      ],
+      "text": [
+        "Și, să vezi și să nu crezi, mai era unul sub prispă. Fratele lui. Stă bosumflat de când ai plecat cu primul. Du-l în turnul pe care nu l-ai ales."
+      ]
+    },
+    {
+      "en": [
+        "Come and see us. The floor always wants sweeping. And if you hear something swinging about in the deep of the forest, it isn't me. My knees won't have it."
+      ],
+      "text": [
+        "Mai treci pe la noi. Podeaua mereu trebuie măturată. Iar dacă auzi ceva legănându-se în adâncul pădurii, nu-s eu. Nu mă lasă genunchii."
+      ]
+    },
+    {
+      "en": [
+        "Hoho... still got it! No, don't look at your shoes, look at me. You were this close. Same time whenever you like."
+      ],
+      "text": [
+        "Hoho... încă mai pot! Nu, nu te uita la pantofi, uită-te la mine. Ai fost atât de aproape. Oricând vrei, la aceeași oră."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "Hoho! Back again! Shall we? Just for the joy of it."
+      ],
+      "text": [
+        "Hoho! Iar aici! Hai? Doar de bucurie."
+      ]
+    },
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "Lovely. I'll sleep like a Snorlax. Come back tomorrow."
+      ],
+      "text": [
+        "Minunat. O să dorm ca un Snorlax. Întoarce-te mâine."
+      ]
+    },
+    {
+      "en": [
+        "Mind the wet bit. I've just done that board."
+      ],
+      "text": [
+        "Atenție, acolo e ud. Tocmai am spălat scândura aia."
+      ]
+    }
+  ],
+  "Honey": [
+    {
+      "en": [
+        "Honey"
+      ],
+      "text": [
+        "Honey"
+      ]
+    },
+    {
+      "en": [
+        "Now, you've got room for one more, haven't you? Two little ones were left on our step this spring. I can only keep up with one of them."
+      ],
+      "text": [
+        "Mai ai loc pentru unul, nu-i așa? Doi mititei au fost lăsați pe treapta noastră în primăvară. Eu nu pot ține pasul decât cu unul."
+      ]
+    },
+    {
+      "en": [
+        "Which will you take?",
+        "Bulbasaur",
+        "Squirtle",
+        "Not today"
+      ],
+      "text": [
+        "Pe care îl iei?",
+        "Bulbasaur",
+        "Squirtle",
+        "Nu azi"
+      ]
+    },
+    {
+      "en": [
+        "They'll keep. They're both asleep in the laundry."
+      ],
+      "text": [
+        "Mai așteaptă. Dorm amândoi în spălătorie."
+      ]
+    },
+    {
+      "en": [
+        "Somebody's been feeding them soup, so don't be surprised by how big they get. I won't say who. He's on the roof."
+      ],
+      "text": [
+        "Cineva le tot dă supă, așa că nu te mira cât de mari se fac. Nu spun cine. E pe acoperiș."
+      ]
+    },
+    {
+      "en": [
+        "What else can I do for you, dear?",
+        "The dojo's repairs",
+        "Max Soup",
+        "Nothing, thanks"
+      ],
+      "text": [
+        "Cu ce te mai pot ajuta, puiule?",
+        "Reparațiile dojoului",
+        "Supa Maximă",
+        "Nimic, mulțumesc"
+      ]
+    },
+    {
+      "en": [
+        "Off you go, then. Supper's at seven."
+      ],
+      "text": [
+        "Hai, du-te. Cina e la șapte."
+      ]
+    },
+    {
+      "en": [
+        "Three Max Mushrooms to a bowl, and a jar of Max Honey as well if it's for an Urshifu. Who's hungry?"
+      ],
+      "text": [
+        "Trei Ciuperci Maxime la un castron, și un borcan de Miere Maximă dacă e pentru un Urshifu. Cui îi e foame?"
+      ]
+    },
+    {
+      "en": [
+        "It would grow into another shape when it Dynamaxes. Shall I ladle it out?"
+      ],
+      "text": [
+        "Ar lua altă formă când se Dynamaxează. Să-i pun un polonic?"
+      ]
+    },
+    {
+      "en": [
+        "All gone! It can Gigantamax now. Look at that face. No, that's soup on it."
+      ],
+      "text": [
+        "Nimic n-a rămas! Acum se poate Gigantamaxa. Ce mai mutriță. Nu, aia e supă."
+      ]
+    },
+    {
+      "en": [
+        "This one can Gigantamax already. Another bowl would undo it. Are you sure?"
+      ],
+      "text": [
+        "Ăsta se poate Gigantamaxa deja. Încă un castron ar strica totul. Sigur?"
+      ]
+    },
+    {
+      "en": [
+        "There. Back to an ordinary sort of enormous."
+      ],
+      "text": [
+        "Gata. Înapoi la un uriaș obișnuit."
+      ]
+    },
+    {
+      "en": [
+        "It would only give that one hiccups, dear."
+      ],
+      "text": [
+        "Pe ăsta l-ar lua doar sughițul, puiule."
+      ]
+    },
+    {
+      "en": [
+        "An Urshifu won't touch it without Max Honey. There's always a jar's worth at the tree on Honeycalm Island."
+      ],
+      "text": [
+        "Un Urshifu nu se atinge de ea fără Miere Maximă. La copacul de pe Honeycalm Island se găsește mereu cât un borcan."
+      ]
+    },
+    {
+      "en": [
+        "I'll need three Max Mushrooms for a bowl. They come up every day in the Warm-Up Tunnel."
+      ],
+      "text": [
+        "Îmi trebuie trei Ciuperci Maxime pentru un castron. Răsar în fiecare zi în Warm-Up Tunnel."
+      ]
+    },
+    {
+      "en": [
+        "That pot's not ready, and don't let him tell you it is. Finish your trials first."
+      ],
+      "text": [
+        "Oala aia nu e gata, și să nu-l lași să-ți spună că e. Termină-ți întâi încercările."
+      ]
+    },
+    {
+      "en": [
+        "It's all done, thanks to you! And I've a free hour, for once. Would you like to see how I kept up with him all those years?"
+      ],
+      "text": [
+        "E gata totul, mulțumită ție! Și am o oră liberă, în sfârșit. Vrei să vezi cum am ținut pasul cu el atâția ani?"
+      ]
+    },
+    {
+      "en": [
+        "Honey"
+      ],
+      "text": [
+        "Honey"
+      ]
+    },
+    {
+      "en": [
+        "Oh, that did me good! Don't tell Musty who won. He'll only want a turn."
+      ],
+      "text": [
+        "Oh, ce bine mi-a prins! Nu-i spune lui Musty cine a câștigat. O să vrea și el."
+      ]
+    },
+    {
+      "en": [
+        "The roof's dry, the lamps are lit and the bath runs hot. I sat down yesterday. In a chair!"
+      ],
+      "text": [
+        "Acoperișul e uscat, lămpile ard și baia e caldă. Ieri am stat jos. Pe un scaun!"
+      ]
+    },
+    {
+      "en": [
+        "The PC's not worked since the storm. 500 Watts would see it right. You have {var:VAR_GALAR_WATTS}. Would you?"
+      ],
+      "text": [
+        "PC-ul nu mai merge de la furtună. 500 de wați l-ar pune pe picioare. Ai {var:VAR_GALAR_WATTS}. Vrei?"
+      ]
+    },
+    {
+      "en": [
+        "I'd like to keep something on the shelf for the students, one each a day. 1,000 Watts would run the cold box. You have {var:VAR_GALAR_WATTS}."
+      ],
+      "text": [
+        "Aș vrea să țin câte ceva pe raft pentru elevi, câte unul pe zi. 1.000 de wați ar porni lada frigorifică. Ai {var:VAR_GALAR_WATTS}."
+      ]
+    },
+    {
+      "en": [
+        "Those mushrooms would grow in our back bed if it were warm enough. 2,000 Watts for the lamp. You have {var:VAR_GALAR_WATTS}."
+      ],
+      "text": [
+        "Ciupercile acelea ar crește și la noi, în spate, dacă ar fi destul de cald. 2.000 de wați pentru lampă. Ai {var:VAR_GALAR_WATTS}."
+      ]
+    },
+    {
+      "en": [
+        "The loom wants a new motor, and then I could finish that uniform of yours. 3,000 Watts. You have {var:VAR_GALAR_WATTS}."
+      ],
+      "text": [
+        "Războiului de țesut îi trebuie alt motor, și atunci ți-aș putea termina uniforma. 3.000 de wați. Ai {var:VAR_GALAR_WATTS}."
+      ]
+    },
+    {
+      "en": [
+        "And then there's only the bath. 5,000 Watts, and hot water for everyone, and perhaps an hour to myself. You have {var:VAR_GALAR_WATTS}."
+      ],
+      "text": [
+        "Și apoi rămâne doar baia. 5.000 de wați, și apă caldă pentru toți, și poate o oră doar pentru mine. Ai {var:VAR_GALAR_WATTS}."
+      ]
+    },
+    {
+      "en": [
+        "You're a dear. I'll have it done before he's finished his nap."
+      ],
+      "text": [
+        "Ești o comoară. E gata până își termină el somnul de prânz."
+      ]
+    },
+    {
+      "en": [
+        "That's not quite enough, dear. The dens on the isle give plenty, if you put your hand in the light."
+      ],
+      "text": [
+        "Nu ajunge chiar, puiule. Bârlogurile de pe insulă dau din plin, dacă bagi mâna în lumină."
+      ]
+    }
+  ],
+  "Shelf": [
+    {
+      "en": [
+        "A note in Honey's hand says: One each. That means you, Musty."
+      ],
+      "text": [
+        "Un bilet scris de Honey spune: Câte unul fiecare. Asta înseamnă și tu, Musty."
+      ]
+    },
+    {
+      "en": [
+        "A gap on the shelf where today's one was."
+      ],
+      "text": [
+        "Un loc gol pe raft, acolo unde era cel de azi."
+      ]
+    },
+    {
+      "en": [
+        "Books on footwork, a jar of buttons, and an empty cold box with its door open."
+      ],
+      "text": [
+        "Cărți despre jocul de picioare, un borcan cu nasturi și o ladă frigorifică goală, cu ușa deschisă."
+      ]
+    }
+  ],
+  "DeadPc": [
+    {
+      "en": [
+        "The dojo's PC. The storm got into it, and a Rookidee got into it after that."
+      ],
+      "text": [
+        "PC-ul dojoului. A intrat furtuna în el, iar după aceea a intrat un Rookidee."
+      ]
+    }
+  ],
+  "MushroomBed": [
+    {
+      "en": [
+        "Under the lamp, one fat mushroom with red whirls on its cap."
+      ],
+      "text": [
+        "Sub lampă, o ciupercă grasă cu vârtejuri roșii pe pălărie."
+      ]
+    },
+    {
+      "en": [
+        "Small red caps are pushing up out of the earth. Tomorrow, perhaps."
+      ],
+      "text": [
+        "Pălărioare roșii ies din pământ. Mâine, poate."
+      ]
+    },
+    {
+      "en": [
+        "A tub of cold earth. Somebody has stuck a label in it that says MUSHROOMS, and under that, PLEASE."
+      ],
+      "text": [
+        "O ladă cu pământ rece. Cineva a înfipt în ea o etichetă pe care scrie CIUPERCI, iar dedesubt, VĂ ROG."
+      ]
+    }
+  ],
+  "Hyde": [
+    {
+      "en": [
+        "Hyde"
+      ],
+      "text": [
+        "Hyde"
+      ]
+    },
+    {
+      "en": [
+        "Don't lean on it! It's the cram-o-matic. You put four things in the top, it thinks about them, and it gives you one thing back. Usually a better one."
+      ],
+      "text": [
+        "Nu te sprijini de ea! E cram-o-matic. Pui patru lucruri pe sus, ea se gândește la ele și îți dă unul înapoi. De obicei mai bun."
+      ]
+    },
+    {
+      "en": [
+        "Dad says it's a bin with opinions. Four dear things make a dear thing. Four of the same can surprise you. That's the science of it."
+      ],
+      "text": [
+        "Tata zice că e o ladă de gunoi cu păreri. Patru lucruri scumpe fac unul scump. Patru la fel te pot surprinde. Asta e toată știința."
+      ]
+    },
+    {
+      "en": [
+        "Want to feed it? Four things, and I can't get them back once it's started."
+      ],
+      "text": [
+        "Vrei s-o hrănești? Patru lucruri, și nu le mai pot scoate după ce pornește."
+      ]
+    },
+    {
+      "en": [
+        "{item}. In it goes! That's {result} of four."
+      ],
+      "text": [
+        "{item}. Înăuntru cu el! Asta face {result} din patru."
+      ]
+    },
+    {
+      "en": [
+        "{item}. And that's four. Stand back. Further. Fingers in your ears."
+      ],
+      "text": [
+        "{item}. Și cu asta, patru. Dă-te înapoi. Mai încolo. Degetele în urechi."
+      ]
+    },
+    {
+      "en": [
+        "It likes you! Out came one {item}."
+      ],
+      "text": [
+        "Îi place de tine! A ieșit: {item}."
+      ]
+    },
+    {
+      "en": [
+        "Changed your mind? Here, take them back. It hadn't started chewing."
+      ],
+      "text": [
+        "Te-ai răzgândit? Poftim, ia-le înapoi. Nu începuse să mestece."
+      ]
+    },
+    {
+      "en": [
+        "I'll be here. I'm teaching it to say thank you."
+      ],
+      "text": [
+        "Aici mă găsești. O învăț să spună mulțumesc."
       ]
     }
   ],

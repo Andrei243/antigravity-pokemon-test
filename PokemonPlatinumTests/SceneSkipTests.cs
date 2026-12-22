@@ -1103,6 +1103,9 @@ public class SceneSkipTests
         // Plan 33 · GL8: the version's rival outside Armor Station, on the Isle of Armor's own open map, played both ways by
         // IsleOfArmorTests.TheRivalOutsideTheStationPlayedAndSkippedLeavesTheSame
         "armor_fields_of_honor.Outside Armor Station",
+        // (GL8's second session: Kubfu's three sights and Zarude, by IsleOfArmorStoryTests.KubfusSightsPlayedAndSkippedLeaveTheSame)
+        "armor_soothing_wetlands.Kubfu's sight 1", "armor_loop_lagoon.Kubfu's sight 2", "armor_training_lowlands.Kubfu's sight 3",
+        "armor_forest_of_focus.Something in the deep of the forest",
         // Paldea's scenes of its open map (plan 34 · PD1), started by the open places' triggers:
         // PaldeaTests.EveryOpenSceneOfTheChapterPlayedAndSkippedLeavesTheSame plays each both ways
         "cabo_poco.The three on the terrace", "poco_path.A roar on the beach", "poco_path.Nemona at the lighthouse",

@@ -436,6 +436,15 @@ public static class Objectives
         (748, "galarArmorTrain", AtLeast("VAR_GALAR_ARMOR", 1), false),
         (749, "galarArmorRival", AtLeast("VAR_GALAR_ARMOR", 2), false),
         (750, "galarArmorDojo", AtLeast("VAR_GALAR_ARMOR", 3), false),
+        // (GL8's second session: the three trials, Kubfu, the towers, the honey and Mustard's last battle)
+        (751, "galarArmorTrials", AtLeast("VAR_GALAR_ARMOR", 4), false),
+        (752, "galarArmorSlowpoke", AtLeast("VAR_GALAR_ARMOR", 5), false),
+        (753, "galarArmorMushrooms", AtLeast("VAR_GALAR_ARMOR", 7), false),
+        (754, "galarArmorMatch", AtLeast("VAR_GALAR_ARMOR", 8), false),
+        (755, "galarArmorSights", AtLeast("VAR_GALAR_ARMOR", 9), false),
+        (756, "galarArmorTowers", AtLeast("VAR_GALAR_ARMOR", 11), false),
+        (757, "galarArmorHoney", AtLeast("VAR_GALAR_ARMOR", 13), false),
+        (758, "galarArmorMustard", AtLeast("VAR_GALAR_ARMOR", 15), false),
         (799, "galarFree", null, false));
 
     // Paldea (plan 34 · PD1): the first chapter, Cabo Poco to the academy's door in Mesagoza, by VAR_PALDEA_STORY

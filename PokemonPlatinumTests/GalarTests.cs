@@ -178,7 +178,10 @@ public class GalarTests
         Assert.True(downstairs.IsWalkable(arrival.X, arrival.Y));
         Assert.Equal("Galar", downstairs.GetWarpAt(arrival.X, arrival.Y + 1)?.TargetMap);
         // A white-out goes home, then to Wedgehurst's Pokémon Center
-        Assert.Equal(new[] { "Postwick_PlayersHouse_1F", "Wedgehurst_PokemonCenter", "MasterDojo" }, Region.File!.Spawns.Select(s => s.Room));
+        // (one to a town since plan 33 · GL8's second session, with the Town Map; the first three keep their numbers)
+        Assert.Equal(new[] { "Postwick_PlayersHouse_1F", "Wedgehurst_PokemonCenter", "MasterDojo", "Motostoke_PokemonCenter", "Turffield_PokemonCenter",
+            "Hulbury_PokemonCenter", "Hammerlocke_PokemonCenter", "StowOnSide_PokemonCenter", "Ballonlea_PokemonCenter", "Circhester_PokemonCenter",
+            "Spikemuth_PokemonCenter", "Wyndon_PokemonCenter" }, Region.File!.Spawns.Select(s => s.Room));
     }
 
     [Fact]

@@ -183,6 +183,76 @@
           "A meritat să pierd o baie în mare!"
         ]
       }
+    },
+    "slowpoke_1a": {
+      "name": {
+        "en": [
+          "Slowpoke"
+        ],
+        "text": [
+          "Slowpoke"
+        ]
+      }
+    },
+    "slowpoke_1b": {
+      "name": {
+        "en": [
+          "Slowpoke"
+        ],
+        "text": [
+          "Slowpoke"
+        ]
+      }
+    },
+    "slowpoke_2a": {
+      "name": {
+        "en": [
+          "Slowpoke"
+        ],
+        "text": [
+          "Slowpoke"
+        ]
+      }
+    },
+    "slowpoke_2b": {
+      "name": {
+        "en": [
+          "Slowpoke"
+        ],
+        "text": [
+          "Slowpoke"
+        ]
+      }
+    },
+    "slowpoke_3a": {
+      "name": {
+        "en": [
+          "Slowpoke"
+        ],
+        "text": [
+          "Slowpoke"
+        ]
+      }
+    },
+    "slowpoke_3b": {
+      "name": {
+        "en": [
+          "Slowpoke"
+        ],
+        "text": [
+          "Slowpoke"
+        ]
+      }
+    },
+    "armor_watt_trader": {
+      "name": {
+        "en": [
+          "Watt Trader"
+        ],
+        "text": [
+          "Negustorul de Watt"
+        ]
+      }
     }
   },
   "signs": {}

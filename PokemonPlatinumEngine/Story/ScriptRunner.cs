@@ -368,7 +368,9 @@ public sealed partial class ScriptRunner
         Op.Save => true,
         // Wild Pokémon, the day's events, the berries, the team: asked and changed without a screen, but a tree's battle
         Op.HoneyTree => i.Name == "battle",
-        Op.Swarms or Op.TrophyGarden or Op.Roamer or Op.SurvivePoison or Op.Lottery or Op.Berry or Op.DayCare or Op.Ribbon or Op.Team or Op.Random => false,
+        Op.Swarms or Op.TrophyGarden or Op.Roamer or Op.SurvivePoison or Op.Lottery or Op.Berry or Op.DayCare or Op.Ribbon or Op.Random => false,
+        // (an evolution is played for the player to see, plan 33 · GL8)
+        Op.Team => i.Name == "evolve",
         Op.Poffin => i.Name == "cook",
         Op.SuperContest => i.Name is "enter" or "photo",
         Op.Seal => i.Name is "capsules" or "shop",
@@ -706,6 +708,7 @@ public sealed partial class ScriptRunner
                     if (gift.Moves.Count == 0) gift.Moves.Add(move);
                     else gift.Moves[0] = move;
                 }
+                if (i.Option) gift.GigantamaxFactor = true;
                 MarkAsAnEvent(gift, i);
                 Result = host.GivePokemon(gift) ? 1 : 2;
                 // A gift sent to the PC for a full team brings its tip (plan 12 · Q23)
@@ -829,6 +832,16 @@ public sealed partial class ScriptRunner
                 // What the line asks of the battle itself (plan 14 · B1): an inverse battle
                 // and a staged battle's terms (docs/mechanics/rulings.md, "Staged battles")
                 var terms = i.Inverse || i.Staged != null ? (i.Staged ?? new BattleTerms()) with { Inverse = i.Inverse } : null;
+                // The one chosen by itself, with the bag closed (plan 33 · GL8); nobody chosen, or fainted since, is no battle
+                if (i.Alone)
+                {
+                    if (chosenMember is not { IsEgg: false, IsFainted: false } only || !host.Party.Members.Contains(only))
+                    {
+                        Result = NoneChosen;
+                        break;
+                    }
+                    terms = (terms ?? new BattleTerms()) with { NoBattleItems = true, Alone = only };
+                }
                 // A rematch the Vs. Seeker found: the trainer brings the team of the level the story has reached, for
                 // this battle, and stops waiting for one (VsSeeker_GetRematchTrainerID, SetMoveCodeForFacingDirection)
                 var own = foe.TrainerData;
@@ -2628,6 +2641,30 @@ public sealed partial class ScriptRunner
         var team = host.Party.Members;
         switch (i.Name)
         {
+            // Plan 33 · GL8: the first of the team of one species that can battle, chosen with no screen (RESULT its place, 255 with none)
+            case "pick":
+                chosenMember = team.FirstOrDefault(p => !p.IsFainted && Fits(p, i.Other));
+                Result = chosenMember == null ? NoneChosen : host.Party.Members.IndexOf(chosenMember);
+                break;
+            // The one chosen evolved by an item of the bag, which is used up (RESULT 1; 0 where it does nothing for it or there is none)
+            case "evolve":
+            {
+                Result = 0;
+                var item = ItemDatabase.Get(i.Other) ?? throw Wrong(i, $"there is no item '{i.Other}'");
+                if (chosenMember is not { } member || !team.Contains(member) || host.Bag.GetQuantity(item) <= 0) break;
+                if (!host.Evolve(member, item)) break;
+                host.Bag.RemoveItem(item, 1);
+                Result = 1;
+                break;
+            }
+            // A bowl of Max Soup for the one chosen (Models/MaxSoup.cs): RESULT the answer; with no `check` it is served
+            case "soup":
+            {
+                var answer = MaxSoup.Ask(chosenMember, host.Bag);
+                Result = (int)answer;
+                if (!i.Option && answer is SoupAnswer.Gains or SoupAnswer.Loses) MaxSoup.Serve(chosenMember!, host.Bag);
+                break;
+            }
             // Plan 14 · B2: how many of the team may go up into a Sky Battle and can still fight (SkyBattles.CanFly):
             // a sky trainer asks before the battle, which the game would otherwise refuse
             case "fliers":

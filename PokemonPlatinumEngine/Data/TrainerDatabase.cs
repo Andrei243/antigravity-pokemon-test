@@ -97,6 +97,9 @@ public sealed class TrainerPokemonRecord
     /// </summary>
     public string? TeraType { get; set; }
 
+    /// <summary>It has the Gigantamax Factor (plan 33 · GL8): Dynamaxed, it takes its Gigantamax form. Absent for none.</summary>
+    public bool Gigantamax { get; set; }
+
     /// <summary>The moves the trainer chose for it; null when it knows what its level taught it.</summary>
     public List<string>? Moves { get; set; }
 
@@ -416,6 +419,7 @@ public static class TrainerDatabase
         if (m.Lock != null) pokemon.Lock = HeartLock.Locked(m.Lock);
         // A Tera Type of the trainer's choosing (plan 34 · PD3)
         if (Models.TeraType.Parse(m.TeraType) is { } tera) pokemon.TeraType = tera;
+        pokemon.GigantamaxFactor = m.Gigantamax;
         pokemon.RecalculateStats();
         pokemon.CurrentHP = pokemon.MaxHP;
         return pokemon;

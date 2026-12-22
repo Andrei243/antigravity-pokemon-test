@@ -1,0 +1,35 @@
+# The Warm-Up Tunnel (plan 33 · GL8): Max Mushrooms, three a day, which Mustard's second trial asks for and Max Soup is
+# made of (docs/mechanics/rulings.md, "The Isle of Armor's story"). Our own lines.
+
+
+script Mushroom1
+  if flag FLAG_DAILY_GALAR_MUSHROOM_1 end
+  text "A fat mushroom grows out of the warm rock, red whirls turning on its cap."
+  if var VAR_GALAR_ARMOR < 6 end
+  ask "Pick it?"
+  if no end
+  setflag FLAG_DAILY_GALAR_MUSHROOM_1
+  give "Max Mushrooms"
+  end
+
+
+script Mushroom2
+  if flag FLAG_DAILY_GALAR_MUSHROOM_2 end
+  text "A mushroom as big as a stool, with red whirls on its cap. The rock round it hums."
+  if var VAR_GALAR_ARMOR < 6 end
+  ask "Pick it?"
+  if no end
+  setflag FLAG_DAILY_GALAR_MUSHROOM_2
+  give "Max Mushrooms"
+  end
+
+
+script Mushroom3
+  if flag FLAG_DAILY_GALAR_MUSHROOM_3 end
+  text "Behind a boulder, a mushroom with red whirls. Something has had a nibble and thought better of it."
+  if var VAR_GALAR_ARMOR < 6 end
+  ask "Pick it?"
+  if no end
+  setflag FLAG_DAILY_GALAR_MUSHROOM_3
+  give "Max Mushrooms"
+  end

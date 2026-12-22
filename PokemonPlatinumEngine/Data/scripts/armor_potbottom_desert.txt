@@ -1,0 +1,7 @@
+# Potbottom Desert (plan 33 · GL8): its den. Our own lines.
+
+
+script DenDesert
+  raid den "armor_desert_1"
+  call GalarDen
+  end

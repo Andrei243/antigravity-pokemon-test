@@ -14452,8 +14452,62 @@ Plan 33's decisions stay at their recommendations. What GL8 left open is **decid
 - **The Master Dojo heals** (Honey) and is a place a white-out comes back to, Galar's third.
 - **Owed to the second session**: the three trials, Kubfu, the towers' insides and Urshifu's two styles, Max Mushrooms, Max
   Soup and the Gigantamax Factor, Galarian Slowpoke's Cuff and Wreath, the cram-o-matic, the choice of Bulbasaur or Squirtle,
-  Honey's dojo improvements, Mustard's last battle, the Isle of Armor's Pokédex, its dens, its Town Map and Fly, its songs
+  Honey's dojo improvements, Mustard's last battle, the Isle of Armor's Pokédex, its dens, its Town Map and Fly (all built in it: "The
+  Isle of Armor's story", below), and its songs
   (Galar's route, Wild Area and stadium songs stand in), species of our own in its grass, and the playthrough bot's way.
+
+## The Isle of Armor's story (2026-12-22, plan 33 · GL8, its second session)
+
+On the beats of Sword and Shield's expansion as they are publicly described, in our own words, with our own rooms, teams and
+numbers. Every choice here is **decided here, for the user to confirm**:
+
+- **One count.** `VAR_GALAR_ARMOR` goes on from 3 to 15 (`armor_fields_of_honor.txt`'s header); a save of the first session
+  stands at 3 and goes on by itself. The objectives (751 to 758) are read from it and none is stored, since a Champion may ride
+  here with the Weald's, Leon's or the brothers' still to do.
+- **The first trial** is three Slowpoke of Galar with the students' belts, each found once and off again, then met where it can
+  run no further and battled (level 61). Beaten or caught, the belt is won; run from, it waits. **The second** is three Max
+  Mushrooms. **The third** is the version's rival's match, in the dojo's hall; both had a trick ready and took it down again
+  (the original's rival cheats), and losing it costs nothing but the asking again.
+- **Max Mushrooms** grow at three spots of the Warm-Up Tunnel, one each a day, and once Honey has Watts for a lamp in a bed at
+  the dojo, one a day. In the original they also spring up when a den is cleared; dens here give none.
+- **Kubfu** is given at level 58, knowing Close Combat (a gift with a move of its own is what a randomised run leaves alone, and
+  the towers need a Kubfu), and is shown three places of the isle before the towers open.
+- **The Towers of Two Fists** are one hall each, dressed again for every floor: four students with one Pokémon each (55 to 58)
+  and Mustard's own Kubfu (59). Kubfu fights alone, with the bag closed, is healed after every battle, and a floor lost is tried
+  again where it stands; leaving begins again at the first. At the top the scroll is read there and then. Both doors then shut.
+- **Both styles in one game.** The original gives one Kubfu to a save. Beating Mustard at the end gives its brother and opens
+  the other tower, so that nothing of the isle needs a second player or a second save, as everywhere in this game.
+- **Max Soup** (`Models/MaxSoup.cs`) takes three Max Mushrooms and gives any Pokémon with a Gigantamax form the Factor, or takes
+  it away. An Urshifu's first bowl needs Max Honey too. The original refuses the soup to a few species (Melmetal); ours doesn't.
+- **Max Honey** is won the first time from a raid on a giant Vespiquen (level 64, four stars) at Honeycalm Island's nest, beside
+  the rival, Honey and Hyde; from then on the tree gives a jar a day.
+- **Mustard's last battle** is six Pokémon at 72 to 75 with a Dynamax Band and an Urshifu of the style the player did *not*
+  choose, with the Gigantamax Factor (`"gigantamax": true` on a trainer's Pokémon). It may be lost and tried again, and fought
+  once a day afterwards.
+- **Zarude** stands in the Forest of Focus (level 70) once Mustard is beaten. The original gave it by an event alone. Beaten or
+  run from it is back the next day; caught it is gone.
+- **Honey's gift** is a Bulbasaur or a Squirtle at level 10 with the Gigantamax Factor, once the first trial is passed.
+- **The dojo's repairs** cost 500, 1,000, 2,000, 3,000 and 5,000 Watts: the PC, a shelf that gives something each day, the
+  mushroom bed, the uniform's trousers, and Honey's battle once a day. The original's cost far more and end with her battle too.
+- **The uniform** is two garments of the clothes' table in our own colours (a mustard jacket with a green collar, dark green
+  trousers), the jacket from Mustard with the second trial. They are found garments of Galar's and no counter's.
+- **The cram-o-matic** (`Models/CramOMatic.cs`) is ours: four items of the bag, told by what they cost together in a shop, reach
+  one of five shelves and a die picks from it; four Big Mushrooms make Max Mushrooms, four Exp. Candy L an XL, four Bottle Caps a
+  gold one. What comes out always sells for less than what went in cost. The original's hundreds of recipes are not copied, and
+  no Apricorn goes to it (Johto's Kurt has those).
+- **Galarica twigs** lie at six spots, two a day at each, and are counted by the story as Watts are, no item of the bag. The
+  weaver in the Forest of Focus makes a Cuff of 8 and a Wreath of 15, the original's numbers.
+- **The Watt trader** before Armor Station sells what the isle's own evolutions ask for (the Linking Cord, the Metal Coat, the
+  Upgrade, the Dubious Disc, two stones, the Sweet and the Tart Apple) for 1,500 to 3,000 Watts, so that all 211 species of the
+  isle's Pokédex can be had with nobody else.
+- **Seven dens**, one to each place on land, of the isle's own Pokédex, at 58 to 64 whatever their stars.
+- **The isle's Pokédex** (PokeAPI's `isle-of-armor`, 211 species) is a further Pokédex of Galar's (`laterDexes`), which Mustard
+  hands over with the first trial. It has a diploma of its own and counts toward the regional charms, as
+  Alola's island ones do; Galar's own diploma and its species check ask nothing of it.
+- **Galar's Town Map** is drawn from both bakes on one grid, the isle out at sea to the mainland's south-east. Fly goes to eleven
+  towns and to Armor Station's square, each once come to since this was built (an older save rides to a town again to open it).
+  With it came heal places for the nine towns that had none: a white-out goes back to the last Pokémon Center used.
+- **The jetty** reaches back to the dry sand now, so that it is stepped onto, and its deck is a solid.
 
 ## Galar's and Paldea's first towns made fuller (2026-12-19)
 

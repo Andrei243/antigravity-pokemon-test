@@ -1,11 +1,12 @@
 {
   // Challenge Road (plan 33 · GL8): the isle's mountain, climbed in one long turn round its shoulder from the wetlands to the bare
-  // summit, where the Tower of Waters stands shut until the Master sends a student in (GL8's second session). Our own place.
+  // summit, where the Tower of Waters stands shut until the Master sends a student in. Our own place.
   // Scripts: Data/scripts/armor_challenge_road.txt
   "markers": [
     { "name": "challenge_road_foot", "at": [9, 2.8, -47], "yaw": 180 },
     { "name": "tower_of_waters_back", "at": [2, 25.05, -112], "yaw": 180 },
-    { "name": "challenge_road_shoulder", "at": [28, 16.85, -146], "yaw": 270 }
+    { "name": "challenge_road_shoulder", "at": [28, 16.85, -146], "yaw": 270 },
+    { "name": "tower_of_waters_door", "at": [2, 25, -116.5], "yaw": 0 }
   ],
   "triggers": [
     { "name": "tower_of_waters_shut", "box": { "min": [-1, 24, -120.4], "max": [5, 29, -118] }, "script": "TowerOfWaters" }
@@ -18,6 +19,9 @@
   "monuments": [
     { "name": "the Tower of Waters", "kind": "towerOfWaters", "min": [-5, 24.8, -134], "max": [9, 56, -120] },
     { "name": "Challenge Road's gate", "kind": "dojoGate", "min": [5, 2.8, -50.5], "max": [13, 7.2, -49.5] }
+  ],
+  "doors": [
+    { "name": "tower_of_waters_door", "box": { "min": [1, 24.6, -121.4], "max": [3, 29, -120.4] }, "room": "TowerOfWaters", "at": [6, 13], "facing": "up", "out": "tower_of_waters_door", "openedBy": "FLAG_GALAR_ARMOR_WATERS_OPEN" }
   ],
   "zones": [
     {

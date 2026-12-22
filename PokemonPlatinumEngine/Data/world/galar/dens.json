@@ -69,7 +69,62 @@
       { "species": "Salamence", "stars": 5, "weight": 10, "item": "Salamencite" },
       { "species": "Abomasnow", "stars": 5, "weight": 10, "item": "Abomasite", "version": 2 },
       { "species": "Lucario", "stars": 5, "weight": 10, "item": "Lucarionite", "version": 1 },
-      { "species": "Excadrill", "stars": 5, "weight": 10, "item": "Excadrite" } ] }
+      { "species": "Excadrill", "stars": 5, "weight": 10, "item": "Excadrite" } ] },
+    // The Isle of Armor's dens (plan 33 · GL8, its second session): one to each of its places on land, of the isle's own Pokédex, at the
+    // isle's levels whatever the stars
+    { "id": "armor_fields_1", "area": "armor_fields_of_honor", "opens": "GalarHallOfFame", "levels": [58, 64], "rows": [
+      { "species": "Lopunny", "stars": 3, "weight": 25 },
+      { "species": "Slowpoke-Galar", "stars": 3, "weight": 25 },
+      { "species": "Lickilicky", "stars": 4, "weight": 15 },
+      { "species": "Greedent", "stars": 4, "weight": 15 },
+      { "species": "Blissey", "stars": 5, "weight": 8 },
+      { "species": "Venusaur", "stars": 5, "weight": 4 },
+      { "species": "Blastoise", "stars": 5, "weight": 4 } ] },
+    { "id": "armor_wetlands_1", "area": "armor_soothing_wetlands", "opens": "GalarHallOfFame", "levels": [58, 64], "rows": [
+      { "species": "Poliwhirl", "stars": 3, "weight": 25 },
+      { "species": "Marill", "stars": 3, "weight": 25 },
+      { "species": "Azumarill", "stars": 4, "weight": 15 },
+      { "species": "Quagsire", "stars": 4, "weight": 15 },
+      { "species": "Poliwrath", "stars": 5, "weight": 6 },
+      { "species": "Politoed", "stars": 5, "weight": 6 },
+      { "species": "Venusaur", "stars": 5, "weight": 3 } ] },
+    { "id": "armor_forest_1", "area": "armor_forest_of_focus", "opens": "GalarHallOfFame", "levels": [58, 64], "rows": [
+      { "species": "Exeggcute", "stars": 3, "weight": 25 },
+      { "species": "Karrablast", "stars": 3, "weight": 15 },
+      { "species": "Shelmet", "stars": 3, "weight": 15 },
+      { "species": "Exeggutor", "stars": 4, "weight": 15 },
+      { "species": "Applin", "stars": 4, "weight": 10 },
+      { "species": "Heracross", "stars": 5, "weight": 6, "version": 1 },
+      { "species": "Pinsir", "stars": 5, "weight": 6, "version": 2 },
+      { "species": "Amoonguss", "stars": 5, "weight": 8 } ] },
+    { "id": "armor_beach_1", "area": "armor_challenge_beach", "opens": "GalarHallOfFame", "levels": [58, 64], "rows": [
+      { "species": "Clobbopus", "stars": 3, "weight": 25 },
+      { "species": "Krabby", "stars": 3, "weight": 25 },
+      { "species": "Kingler", "stars": 4, "weight": 15 },
+      { "species": "Grapploct", "stars": 4, "weight": 12 },
+      { "species": "Toxapex", "stars": 5, "weight": 8 },
+      { "species": "Palossand", "stars": 5, "weight": 8 } ] },
+    { "id": "armor_lagoon_1", "area": "armor_loop_lagoon", "opens": "GalarHallOfFame", "levels": [58, 64], "rows": [
+      { "species": "Horsea", "stars": 3, "weight": 25 },
+      { "species": "Chinchou", "stars": 3, "weight": 25 },
+      { "species": "Seadra", "stars": 4, "weight": 15 },
+      { "species": "Lanturn", "stars": 4, "weight": 15 },
+      { "species": "Kingdra", "stars": 5, "weight": 8 },
+      { "species": "Sharpedo", "stars": 5, "weight": 8 } ] },
+    { "id": "armor_lowlands_1", "area": "armor_training_lowlands", "opens": "GalarHallOfFame", "levels": [58, 64], "rows": [
+      { "species": "Tauros", "stars": 4, "weight": 20 },
+      { "species": "Miltank", "stars": 4, "weight": 20 },
+      { "species": "Mienfoo", "stars": 3, "weight": 25 },
+      { "species": "Mienshao", "stars": 5, "weight": 8 },
+      { "species": "Kangaskhan", "stars": 5, "weight": 8 },
+      { "species": "Passimian", "stars": 4, "weight": 12 } ] },
+    { "id": "armor_desert_1", "area": "armor_potbottom_desert", "opens": "GalarHallOfFame", "levels": [58, 64], "rows": [
+      { "species": "Sandile", "stars": 3, "weight": 25 },
+      { "species": "Marowak", "stars": 4, "weight": 15 },
+      { "species": "Krokorok", "stars": 4, "weight": 15 },
+      { "species": "Krookodile", "stars": 5, "weight": 8 },
+      { "species": "Lycanroc", "stars": 4, "weight": 12 },
+      { "species": "Magnezone", "stars": 5, "weight": 8 } ] }
   ],
   "raiders": [
     { "name": "Ada", "look": "lass", "species": ["Eldegoss", "Dubwool", "Toxtricity"] },

@@ -1,0 +1,140 @@
+{
+  "Weaver": [
+    {
+      "en": [
+        "Weaver"
+      ],
+      "text": [
+        "Împletitoarea"
+      ]
+    },
+    {
+      "en": [
+        "Hush a minute... There. You hear it? That's Galarica, creaking. It only grows on this isle, and it only bends for somebody who isn't in a hurry."
+      ],
+      "text": [
+        "Sst, o clipă... Uite. Auzi? E Galarica, scârțâie. Crește doar pe insula asta și se îndoaie doar pentru cine nu se grăbește."
+      ]
+    },
+    {
+      "en": [
+        "Our Slowpoke love the stuff. A cuff of it on one, a wreath on another, and they turn into something you'd not believe. Bring me twigs and I'll weave you either."
+      ],
+      "text": [
+        "Slowpoke ai noștri se dau în vânt după ea. O brățară la unul, o cunună la altul, și devin ceva de necrezut. Adu-mi crenguțe și îți împletesc oricare."
+      ]
+    },
+    {
+      "en": [
+        "You have {var:VAR_GALAR_TWIGS} twigs. What shall it be?",
+        "A cuff: 8 twigs",
+        "A wreath: 15 twigs",
+        "Nothing today"
+      ],
+      "text": [
+        "Ai {var:VAR_GALAR_TWIGS} crenguțe. Ce să fie?",
+        "O brățară: 8 crenguțe",
+        "O cunună: 15 crenguțe",
+        "Nimic azi"
+      ]
+    },
+    {
+      "en": [
+        "They lie under the trees, all over the isle. Fresh ones every morning."
+      ],
+      "text": [
+        "Se găsesc pe sub copaci, pe toată insula. Proaspete în fiecare dimineață."
+      ]
+    },
+    {
+      "en": [
+        "Over, under, and round itself. There! Put it to a Slowpoke's paw and stand back."
+      ],
+      "text": [
+        "Peste, pe dedesubt și de jur împrejur. Gata! Pune-o la laba unui Slowpoke și dă-te înapoi."
+      ]
+    },
+    {
+      "en": [
+        "Wreaths want patience. ...There. Don't wear it yourself, whatever it tells you."
+      ],
+      "text": [
+        "Cununile cer răbdare. ...Gata. Să n-o porți tu, orice ți-ar spune."
+      ]
+    },
+    {
+      "en": [
+        "Not enough to go round, dear. Look under the trees."
+      ],
+      "text": [
+        "Nu ajunge cât să-i dau ocol, puiule. Caută pe sub copaci."
+      ]
+    }
+  ],
+  "Zarude": [
+    {
+      "en": [
+        "Vines moved where there was no wind. Something hung over you by one long arm and looked you up and down."
+      ],
+      "text": [
+        "Lianele s-au mișcat fără să bată vântul. Ceva atârna deasupra ta de un braț lung și te măsura din cap până în picioare."
+      ]
+    },
+    {
+      "en": [
+        "It beat its chest once, softly, as if knocking at a door."
+      ],
+      "text": [
+        "S-a bătut o dată în piept, încet, de parcă ar fi bătut la o ușă."
+      ]
+    },
+    {
+      "en": [
+        "It swung up into the leaves. It will be back. This is its forest, after all."
+      ],
+      "text": [
+        "S-a avântat sus, printre frunze. Se va întoarce. La urma urmei, e pădurea lui."
+      ]
+    }
+  ],
+  "Twigs1": [
+    {
+      "en": [
+        "Green twigs with a smell of pepper lie where the wind left them. {player} gathered 2 Galarica twigs, and has {var:VAR_GALAR_TWIGS}."
+      ],
+      "text": [
+        "Crenguțe verzi cu miros de piper stau unde le-a lăsat vântul. {player} a adunat 2 crenguțe de Galarica și are {var:VAR_GALAR_TWIGS}."
+      ]
+    }
+  ],
+  "Twigs2": [
+    {
+      "en": [
+        "Green twigs with a smell of pepper lie where the wind left them. {player} gathered 2 Galarica twigs, and has {var:VAR_GALAR_TWIGS}."
+      ],
+      "text": [
+        "Crenguțe verzi cu miros de piper stau unde le-a lăsat vântul. {player} a adunat 2 crenguțe de Galarica și are {var:VAR_GALAR_TWIGS}."
+      ]
+    }
+  ],
+  "Twigs3": [
+    {
+      "en": [
+        "Green twigs with a smell of pepper lie where the wind left them. {player} gathered 2 Galarica twigs, and has {var:VAR_GALAR_TWIGS}."
+      ],
+      "text": [
+        "Crenguțe verzi cu miros de piper stau unde le-a lăsat vântul. {player} a adunat 2 crenguțe de Galarica și are {var:VAR_GALAR_TWIGS}."
+      ]
+    }
+  ],
+  "Twigs4": [
+    {
+      "en": [
+        "Green twigs with a smell of pepper lie where the wind left them. {player} gathered 2 Galarica twigs, and has {var:VAR_GALAR_TWIGS}."
+      ],
+      "text": [
+        "Crenguțe verzi cu miros de piper stau unde le-a lăsat vântul. {player} a adunat 2 crenguțe de Galarica și are {var:VAR_GALAR_TWIGS}."
+      ]
+    }
+  ]
+}

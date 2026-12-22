@@ -1,0 +1,180 @@
+{
+  "name": "TowerOfWaters",
+  "displayName": "Tower of Waters",
+  "bgmTrack": "galar/stadium",
+  "interior": "Tower",
+  "trees": "Round",
+  "battleArena": "Gym",
+  "arenaType": "Water",
+  "width": 13,
+  "height": 15,
+  "ground": [
+    "#############",
+    "#############",
+    "#############",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "######D######"
+  ],
+  "solid": [
+    "#############",
+    "#############",
+    "#############",
+    "##.........##",
+    "###.........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "##.........##",
+    "######.######"
+  ],
+  "props": [
+    {
+      "type": "SideStairsUp",
+      "x": 1,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 11,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 13,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 11,
+      "y": 13,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Painting",
+      "x": 6,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Window",
+      "x": 3,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Window",
+      "x": 9,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 6,
+      "y": 13,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 6,
+      "sourceY": 14,
+      "targetMap": "IsleOfArmor",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "tower_student_1",
+      "name": "Dojo Student",
+      "npcType": "blackbelt",
+      "x": 6,
+      "y": 6,
+      "facing": "Down",
+      "script": "FloorOne",
+      "shownBy": "FLAG_GALAR_TOWER_FLOOR_1"
+    },
+    {
+      "id": "tower_student_2",
+      "name": "Dojo Student",
+      "npcType": "lass",
+      "x": 5,
+      "y": 6,
+      "facing": "Down",
+      "script": "FloorTwo",
+      "shownBy": "FLAG_GALAR_TOWER_FLOOR_2"
+    },
+    {
+      "id": "tower_student_3",
+      "name": "Dojo Student",
+      "npcType": "blackbelt",
+      "x": 7,
+      "y": 6,
+      "facing": "Down",
+      "script": "FloorThree",
+      "shownBy": "FLAG_GALAR_TOWER_FLOOR_3"
+    },
+    {
+      "id": "tower_student_4",
+      "name": "Dojo Student",
+      "npcType": "blackbelt",
+      "x": 6,
+      "y": 5,
+      "facing": "Down",
+      "script": "FloorFour",
+      "shownBy": "FLAG_GALAR_TOWER_FLOOR_4"
+    },
+    {
+      "id": "mustard",
+      "name": "Mustard",
+      "npcType": "mustard",
+      "x": 6,
+      "y": 4,
+      "facing": "Down",
+      "script": "Master",
+      "shownBy": "FLAG_GALAR_TOWER_FLOOR_5"
+    },
+    {
+      "id": "mustards_kubfu",
+      "name": "Kubfu",
+      "npcType": "Pokemon",
+      "x": 7,
+      "y": 4,
+      "facing": "Down",
+      "dialog": [
+        "The Master's own cub has its paws up, just as yours does."
+      ],
+      "shownBy": "FLAG_GALAR_TOWER_FLOOR_5",
+      "species": "Kubfu"
+    }
+  ],
+  "wildEncounters": []
+}

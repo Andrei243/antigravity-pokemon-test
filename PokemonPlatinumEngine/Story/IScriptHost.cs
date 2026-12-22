@@ -200,6 +200,19 @@ public interface IScriptHost
     bool RunHoldsTrades => false;
 
     /// <summary>
+    /// One of the team evolved by an item used on it (plan 33 · GL8: the scrolls of the Towers of Two Fists): false, and
+    /// nothing done, where the item does nothing for it. The item is the caller's to take. A host with a screen plays the
+    /// evolution and the script waits for it; one with none carries it out at once.
+    /// </summary>
+    bool Evolve(Pokemon pokemon, ItemData item)
+    {
+        var context = new EvolutionContext { Party = Party, Bag = Bag, Item = item };
+        if (Evolution.Find(pokemon, EvolutionTrigger.UseItem, context) is not { } evolution) return false;
+        Evolution.Evolve(pokemon, evolution, context);
+        return true;
+    }
+
+    /// <summary>
     /// A Pokémon received by a trade of the board in the given one's place (plan 40 · GE8): the game's own way in,
     /// <c>ReceiveTradedPokemon</c>, which plays its trade evolution; a host with none swaps it into the team.
     /// </summary>

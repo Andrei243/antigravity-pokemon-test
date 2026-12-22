@@ -137,6 +137,17 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     /// <summary>What the board's screen chooses: a request 1 to 3, 4 for a blind trade, 0 to back out.</summary>
     public int BoardChoice { get; set; } = 1;
 
+    public bool Evolve(Pokemon pokemon, ItemData item)
+    {
+        var context = new EvolutionContext { Party = Party, Bag = Bag, Item = item };
+        if (Evolution.Find(pokemon, EvolutionTrigger.UseItem, context) is not { } evolution) return false;
+        string from = pokemon.Species.Name;
+        Evolution.Evolve(pokemon, evolution, context);
+        Pokedex?.RegisterCaught(pokemon);
+        Log.Add($"evolved {from} into {pokemon.ModelName}");
+        return true;
+    }
+
     public void ReceiveTraded(Pokemon received, Pokemon given)
     {
         int at = Party.Members.IndexOf(given);

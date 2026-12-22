@@ -9,14 +9,18 @@
     { "name": "armor_station_square", "at": [26, 2.71, 90], "yaw": 0 },
     { "name": "master_dojo_door", "at": [-51, 6.55, 85], "yaw": 0 },
     { "name": "dojo_steps_foot", "at": [-50, 3.29, 114], "yaw": 180 },
-    { "name": "fields_north_gap", "at": [-2, 3.33, 56], "yaw": 180 }
+    { "name": "fields_north_gap", "at": [-2, 3.33, 56], "yaw": 180 },
+    { "name": "fields_slowpoke_1_far", "at": [6, 2.97, 98], "yaw": 270 },
+    { "name": "fields_slowpoke_2_far", "at": [44, 2.78, 84], "yaw": 90 },
+    { "name": "fields_slowpoke_3_far", "at": [-24, 0.46, 118], "yaw": 0 }
   ],
   "doors": [
     { "name": "armor_station_door", "box": { "min": [26, 2.4, 107], "max": [28, 6, 108] }, "room": "ArmorStation", "at": [4, 8], "facing": "up", "out": "armor_station_door" },
     { "name": "master_dojo_door", "box": { "min": [-52, 5.9, 80], "max": [-50, 9.5, 81] }, "room": "MasterDojo", "at": [8, 14], "facing": "up", "out": "master_dojo_door" }
   ],
   "triggers": [
-    { "name": "the_rival_at_the_station", "box": { "min": [8, 1, 92], "max": [46, 7, 98] }, "script": "TheRival", "var": "VAR_GALAR_ARMOR", "value": 1 }
+    { "name": "the_rival_at_the_station", "box": { "min": [8, 1, 92], "max": [46, 7, 98] }, "script": "TheRival", "var": "VAR_GALAR_ARMOR", "value": 1 },
+    { "name": "den_armor_fields_1", "cylinder": { "at": [34, 74], "radius": 1.5, "bottom": -1, "top": 12 }, "script": "DenFields" }
   ],
   "solids": [
     { "name": "Armor Station", "min": [14, 2.4, 108], "max": [40, 9, 118], "building": { "kind": "terminal", "town": "seabreeze", "sign": "ARMOR STATION", "faces": "up" } },
@@ -31,14 +35,15 @@
     { "name": "a training post in the dojo's yard", "min": [-70.6, 6.5, 86.4], "max": [-69.4, 8.5, 87.6] },
     { "name": "a second training post", "min": [-70.6, 6.5, 90.4], "max": [-69.4, 8.5, 91.6] },
     { "name": "a third training post", "min": [-70.6, 6.5, 94.4], "max": [-69.4, 8.5, 95.6] },
-    { "name": "the hedge at the terrace's east side", "min": [-34, 6.5, 70], "max": [-32.8, 7.9, 90] }
+    { "name": "the hedge at the terrace's east side", "min": [-34, 6.5, 70], "max": [-32.8, 7.9, 90] },
+    { "name": "the jetty's deck", "min": [-14, 0.4, 109.6], "max": [-10, 0.7, 142] }
   ],
   "monuments": [
     { "name": "the Master Dojo", "kind": "dojoHall", "min": [-66.6, 6.3, 62.4], "max": [-35.4, 15.6, 81.6] },
     { "name": "the dojo's gate", "kind": "dojoGate", "min": [-54, 6.24, 97.5], "max": [-46, 10.64, 98.5] },
     { "name": "a lamp at the station's west", "kind": "lamp", "min": [10.6, 3, 96.6], "max": [11.4, 7.6, 97.4] },
     { "name": "a lamp at the station's east", "kind": "lamp", "min": [42.6, 3, 96.6], "max": [43.4, 7.6, 97.4] },
-    { "name": "the station's jetty", "kind": "jetty", "min": [-14, -2.5, 124], "max": [-10, 0.7, 142] },
+    { "name": "the station's jetty", "kind": "jetty", "min": [-14, -2.5, 109.6], "max": [-10, 0.7, 142] },
     { "name": "a boat by the jetty", "kind": "boat", "min": [-9.4, 0, 131], "max": [-6.6, 2.4, 138], "faces": "right" },
     { "name": "the dojo's steps' foot, a fingerpost", "kind": "signpost", "min": [-44.5, 2.99, 109.5], "max": [-43.5, 6.79, 110.5] },
     { "name": "the station clock", "kind": "stationClock", "min": [12.6, 3, 100.6], "max": [13.4, 7.6, 101.4] },
@@ -105,7 +110,14 @@
     { "name": "dojo_student_posts", "at": [-67.5, 6.55, 91], "yaw": 270, "look": "blackbelt", "displayName": "Dojo Student", "lines": ["Two hundred on the left arm, two hundred on the right. My Machoke counts for me. I think it skips some."] },
     { "name": "dojo_student_yard", "at": [-38, 6.55, 88], "yaw": 300, "look": "lass", "displayName": "Dojo Student", "lines": ["Honey does the cooking, the accounts, the roof and the lessons nobody else will teach. We say the dojo's his. It's hers."], "moves": "wander", "radius": 3 },
     { "name": "armor_gethin", "at": [-28, 2.69, 104], "yaw": 90, "trainer": "galar_black_belt_gethin", "lines": ["Fresh off the train? Then you won't mind if I see how you stand!", "You stand like a mountain. I ran into it."], "sight": { "length": 8, "angle": 50 } },
-    { "name": "armor_tegan", "at": [16, 2.65, 72], "yaw": 180, "trainer": "galar_lass_tegan", "lines": ["I came for the beach and stayed for the battles. Let's have one!", "Worth missing a swim for!"], "sight": { "length": 8, "angle": 50 } }
+    { "name": "armor_tegan", "at": [16, 2.65, 72], "yaw": 180, "trainer": "galar_lass_tegan", "lines": ["I came for the beach and stayed for the battles. Let's have one!", "Worth missing a swim for!"], "sight": { "length": 8, "angle": 50 } },
+    { "name": "slowpoke_1a", "at": [-12, 3.53, 72], "yaw": 0, "species": "Slowpoke-Galar", "displayName": "Slowpoke", "script": "Slowpoke1", "shownBy": "FLAG_GALAR_ARMOR_SLOWPOKE_1A" },
+    { "name": "slowpoke_1b", "at": [6, 2.97, 98], "yaw": 270, "species": "Slowpoke-Galar", "displayName": "Slowpoke", "script": "Slowpoke1Again", "shownBy": "FLAG_GALAR_ARMOR_SLOWPOKE_1B" },
+    { "name": "slowpoke_2a", "at": [22, 2.71, 66], "yaw": 0, "species": "Slowpoke-Galar", "displayName": "Slowpoke", "script": "Slowpoke2", "shownBy": "FLAG_GALAR_ARMOR_SLOWPOKE_2A" },
+    { "name": "slowpoke_2b", "at": [44, 2.78, 84], "yaw": 90, "species": "Slowpoke-Galar", "displayName": "Slowpoke", "script": "Slowpoke2Again", "shownBy": "FLAG_GALAR_ARMOR_SLOWPOKE_2B" },
+    { "name": "slowpoke_3a", "at": [-42, 6.5, 94], "yaw": 0, "species": "Slowpoke-Galar", "displayName": "Slowpoke", "script": "Slowpoke3", "shownBy": "FLAG_GALAR_ARMOR_SLOWPOKE_3A" },
+    { "name": "slowpoke_3b", "at": [-24, 0.46, 118], "yaw": 0, "species": "Slowpoke-Galar", "displayName": "Slowpoke", "script": "Slowpoke3Again", "shownBy": "FLAG_GALAR_ARMOR_SLOWPOKE_3B" },
+    { "name": "armor_watt_trader", "at": [33, 3.05, 98.5], "yaw": 180, "look": "clerk", "displayName": "Watt Trader", "script": "WattTrader" }
   ],
   "trees": [
     { "at": [-60, 57.5], "kind": "pine", "size": 1.1 },
