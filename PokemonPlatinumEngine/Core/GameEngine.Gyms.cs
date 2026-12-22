@@ -90,6 +90,31 @@ public partial class GameEngine
         puzzle.Apply(flow.Map, flow.Story);
     }
 
+    /// <summary>
+    /// A game taken up finds the room as it was left: its puzzle as it stood and the boulders where they were pushed, which
+    /// the original keeps in its save (docs/bug-hunt-2026-12-05.md, 4.23). A save from before that was kept finds the puzzle
+    /// laid out afresh, and whoever would then stand where nobody can (over the Blackthorn Gym's lava, on an arm of ice
+    /// turned away) wakes inside the room's door instead.
+    /// </summary>
+    private void LayTheRoomAsItWasLeft(SavedRoom? room)
+    {
+        flow.Map.ResetObstacles();
+        if (room?.Pushed is { } pushed) flow.Map.PushObstaclesBack(pushed);
+        if (flow.Map.Puzzle is not { } puzzle) return;
+        ArrivePuzzle();
+        var p = flow.Player;
+        if (room?.Kept is { } kept && string.Equals(room.Puzzle, puzzle.Name, StringComparison.Ordinal))
+        {
+            puzzle.Recall(flow.Map, kept);
+            puzzle.Apply(flow.Map, flow.Story);
+        }
+        else if (puzzle.Refuses(flow.Map, p.GridX, p.GridY, p.HeightOn(flow.Map), false) && SaveData.ArrivalIn(flow.Map, MapDatabase.TryGet) is { } door)
+        {
+            p.SetPosition(door.X, door.Y, door.Facing);
+            ArrivePuzzle();
+        }
+    }
+
     /// <summary>Whether something a puzzle set moving is still being played out (the script waits for it).</summary>
     private bool PuzzleMoving => flow.ClockTurn != null
         || flow.Map.Puzzle is PastoriaWater { Moving: true } or CanalaveLifts { Moving: not null } or SunyshoreGears { Turning: not null }

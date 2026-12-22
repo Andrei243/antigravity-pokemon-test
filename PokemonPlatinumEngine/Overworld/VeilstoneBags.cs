@@ -153,4 +153,26 @@ public sealed class VeilstoneBags : GymPuzzle
         }
         map.ApplyPresence(story.Has);
     }
+
+    /// <summary>Each bag and stack that isn't as it first was: where it first stood, where it hangs now, and whether it has fallen.</summary>
+    public override IReadOnlyList<int> Kept(Map map)
+    {
+        var kept = new List<int>();
+        foreach (var (npc, (x, y)) in homes)
+        {
+            bool fallen = IsTireStack(npc) && npc.Forced == false;
+            if (fallen || (npc.GridX, npc.GridY) != (x, y)) kept.AddRange(new[] { x, y, npc.GridX, npc.GridY, fallen ? 1 : 0 });
+        }
+        return kept;
+    }
+
+    public override void Recall(Map map, IReadOnlyList<int> kept)
+    {
+        for (int i = 0; i + 4 < kept.Count; i += 5)
+        {
+            if (homes.FirstOrDefault(h => h.Value == (kept[i], kept[i + 1])).Key is not { } npc) continue;
+            (npc.GridX, npc.GridY) = (kept[i + 2], kept[i + 3]);
+            if (kept[i + 4] != 0 && IsTireStack(npc)) Topple(map, npc);
+        }
+    }
 }

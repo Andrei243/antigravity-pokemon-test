@@ -73,6 +73,13 @@ public sealed class ShalourRails : GymPuzzle
 
     public override void Arrive(Map map, StoryState story, Random rng) => Reset();
 
+    public override IReadOnlyList<int> Kept(Map map) => new[] { Thrown ? 1 : 0 };
+
+    public override void Recall(Map map, IReadOnlyList<int> kept)
+    {
+        if (kept.Count == 1 && kept[0] != 0 != Thrown) Throw();
+    }
+
     /// <summary>A step onto a gap from the ramp that faces it is a hop over it.</summary>
     public override bool HopsOver(int x, int y, Direction dir) => GapAt(x, y) is int g and >= 0 && WayOver(g) == dir;
 

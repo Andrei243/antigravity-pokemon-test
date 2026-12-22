@@ -214,7 +214,7 @@ public sealed class BattleDomeChallenge
         int round = Round;
         int match = Bracket.MatchOf(round, Player);
         Bracket.Decide(round, match, Player);
-        records.Dome.Matches++;
+        records.Dome.Matches = Math.Min(FrontierRecords.Most, records.Dome.Matches + 1);
         Bracket.DecideRound(round, (a, b) => FightHeadless(a, b, party, next16));
         return Bracket.IsOver;
     }

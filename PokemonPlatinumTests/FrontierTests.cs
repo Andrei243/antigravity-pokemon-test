@@ -669,6 +669,15 @@ public class FrontierTests
         var changed = Six();
         changed.Members[1].HeldItem = ItemDatabase.Get("Leftovers");
         Assert.False(resumed.StillValid(changed));
+        // ... nor another Pokémon in the place of one of them, nor two of them changed about (found 2026-12-22: the places
+        // alone were asked, so any three that may enter went on with the streak)
+        var other = Six();
+        other.Members[resumed.Slots[0]] = Mon("Bidoof", 50);
+        Assert.Equal(FrontierRefusal.None, FrontierRules.WhyNot(resumed.Entered(other)));
+        Assert.False(resumed.StillValid(other));
+        var about = Six();
+        (about.Members[resumed.Slots[0]], about.Members[resumed.Slots[1]]) = (about.Members[resumed.Slots[1]], about.Members[resumed.Slots[0]]);
+        Assert.False(resumed.StillValid(about));
 
         // sub_0204A064: a challenge walked out on ends its streak and moves the kept number on
         records.SetRunning(FrontierFacility.Tower, 0, true);

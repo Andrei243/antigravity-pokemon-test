@@ -180,11 +180,9 @@ public sealed partial class ScriptRunner
                     afterBusy = () =>
                     {
                         if (host.Answer < 0 || host.Answer >= mine.Count) { Result = 2; return; }
-                        var given = store.First(s => !s.Out && s.Kind == mine[host.Answer]);
-                        store.Remove(given);
-                        if (!SecretBases.Add(store, offer.Id))
+                        int given = store.FindIndex(s => !s.Out && s.Kind == mine[host.Answer]);
+                        if (!SecretBases.Swap(store, given, offer.Id, host.SecretBase))
                         {
-                            store.Add(given);
                             Result = 2;
                             return;
                         }

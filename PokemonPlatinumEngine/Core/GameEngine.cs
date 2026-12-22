@@ -994,6 +994,7 @@ public partial class GameEngine
         OweTheTravelPhone();
         MapDatabase.RestoreDefeatedTrainers(flow.Story.DefeatedTrainers);
         RefreshPresence(startOver: true);
+        LayTheRoomAsItWasLeft(save.Room);
 
         flow.Money = Wallet.Held(save.Money);
         flow.PlayTime = save.PlayTimeSeconds;
@@ -1110,6 +1111,7 @@ public partial class GameEngine
             PlayerSubX = flow.Player.Offset.X,
             PlayerSubY = flow.Player.Offset.Y,
             OpenPlace = flow.Open is { } open ? SavedOpenPlace.From(open.Place, open.Player.Body.Mounted, open.Player.Body.Cycling) : null,
+            Room = flow.Open == null ? SavedRoom.Of(flow.Map) : null,
             Travel = flow.Player.Mode,
             PlayerHeight = flow.Player.HeightOn(flow.Map),
             Exit = flow.ExitSpot,

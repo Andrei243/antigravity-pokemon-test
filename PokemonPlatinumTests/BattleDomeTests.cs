@@ -125,6 +125,17 @@ public class BattleDomeTests
     }
 
     [Fact]
+    public void TheMatchesWonStopAtTheMostTheBoardShows()
+    {
+        // (as every other count of the Frontier's: found 2026-12-22, the fifteenth pass)
+        var records = new FrontierRecords();
+        records.Dome.Matches = FrontierRecords.Most;
+        var dome = BattleDomeChallenge.Begin(records, new[] { 0, 1, 2 }, Draws(11));
+        dome.Won(records, Three(), Draws(12));
+        Assert.Equal(FrontierRecords.Most, records.Dome.Matches);
+    }
+
+    [Fact]
     public void FourWinsTakeTheTournamentAndItsBattlePoints()
     {
         var records = new FrontierRecords();

@@ -384,6 +384,7 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     /// base's commands in the field come to, which a test may set by name (1 where it sets none).
     /// </summary>
     public List<Models.StoredDecoration> Decorations { get; } = new();
+    public Models.SecretBaseSave? SecretBase { get; set; }
     public Dictionary<string, int> SecretBaseResults { get; } = new();
 
     public int SecretBaseAct(string what)

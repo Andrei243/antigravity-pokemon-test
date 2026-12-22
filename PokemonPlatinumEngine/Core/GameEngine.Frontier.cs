@@ -45,6 +45,9 @@ public partial class GameEngine
         flow.Hall = null;
         flow.Castle = null;
         flow.Arcade = null;
+        flow.Dome = null;
+        flow.Venue = null;
+        flow.Tournament = null;
         flow.Pike = null;
         flow.Pyramid = null;
         flow.Facility = null;

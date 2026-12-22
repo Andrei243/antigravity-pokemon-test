@@ -319,7 +319,8 @@ public partial class GameEngine
         Night = GameClock.IsNight,
         HasCaught = species => flow.Pokedex.IsCaught(species.DexNumber),
         Weather = Weathers.InBattle(FieldWeatherHere()),
-        Badges = flow.Story.BadgeCount(RulesHere.Id),
+        // (in eight Badges, whatever the region's own ladder is: Alola's stamps, the Royale's ranks, the Survey Corps')
+        Badges = BadgeSteps.Of(RulesHere.Id, flow.Story, RulesHere.Id == RegionDatabase.Hisui ? HisuiRank.Of(flow.Pokedex.Research) : null),
         Money = flow.Money,
         Player = PlayerMark,
         // The Bug-Catching Contest throws its Sport Balls and nothing else (plan 15 · E5)

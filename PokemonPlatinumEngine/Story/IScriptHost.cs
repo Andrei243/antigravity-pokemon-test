@@ -832,6 +832,9 @@ public interface IScriptHost
     /// <summary>The decoration PC: every decoration the player has, and whether it stands in the base.</summary>
     List<Models.StoredDecoration> Decorations { get; }
 
+    /// <summary>The player's home, or null with none: what stands in it, and in the rooms it has left, is named by its place in <see cref="Decorations"/>.</summary>
+    Models.SecretBaseSave? SecretBase => null;
+
     /// <summary>
     /// What a secret base's commands do where the player stands (<c>openbase</c>, <c>check</c>, <c>kind</c>,
     /// <c>enter</c>, <c>pc</c>, <c>packup</c>); the number is the script's RESULT. Going in or out is a warp, and the

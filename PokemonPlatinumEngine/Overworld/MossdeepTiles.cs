@@ -172,4 +172,25 @@ public sealed class MossdeepTiles : GymPuzzle
         }
         homes.Clear();
     }
+
+    /// <summary>Everyone a switch has moved: where they first stood, where they stand now and the way they face.</summary>
+    public override IReadOnlyList<int> Kept(Map map)
+    {
+        var kept = new List<int>();
+        foreach (var (who, (x, y, _)) in homes) kept.AddRange(new[] { x, y, who.GridX, who.GridY, (int)who.Facing });
+        return kept;
+    }
+
+    public override void Recall(Map map, IReadOnlyList<int> kept)
+    {
+        // Found first and moved after, since one may stand now where another first stood
+        var moved = new List<(NPC Who, int X, int Y, Direction Facing)>();
+        for (int i = 0; i + 4 < kept.Count; i += 5)
+            if (map.NPCs.At(kept[i], kept[i + 1]) is { } who) moved.Add((who, kept[i + 2], kept[i + 3], (Direction)kept[i + 4]));
+        foreach (var (who, x, y, facing) in moved)
+        {
+            Remember(who);
+            (who.GridX, who.GridY, who.Facing) = (x, y, facing);
+        }
+    }
 }

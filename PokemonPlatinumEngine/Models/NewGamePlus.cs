@@ -13,7 +13,8 @@ namespace PokemonPlatinumEngine.Models;
 /// slot of its own.
 /// <list type="bullet">
 /// <item>Carried: the Pokédex's seen, caught and shiny caught and the looks seen; the PC's boxes as they were (the
-/// National Pokédex's hundred kept); the team and whatever was left at the Day Care, put into the boxes; half the money
+/// National Pokédex's hundred kept); the team and whoever was left at the Day Care, sent on a job, riding in the Stroll
+/// Counter, set aside for a Bug-Catching Contest or waiting in Pal Park since they were brought over, put into the boxes; half the money
 /// (never less than the 3,000 every game begins with); the Trainer Card's number and its hidden half, and the count of
 /// Pokémon ids, so every carried Pokémon is still the player's own and no id is given twice; the run's rules, a step
 /// harder with trainers scaled to the team; the clears, one more.</item>
@@ -41,9 +42,22 @@ public static class NewGamePlus
     /// <summary>Whether a save has finished a region's story: its Hall of Fame flag is set.</summary>
     public static bool IsFinished(SaveData? save) => FinishedRegion(save) != null;
 
-    /// <summary>The Pokémon that go into the boxes: the team, then the Day Care's (an Egg it found stays behind with the couple).</summary>
+    /// <summary>
+    /// The Pokémon that go into the boxes: the team, the Day Care's (an Egg it found stays behind with the couple), and
+    /// whoever of the player's is in neither: away on a job, riding in the Stroll Counter or caught on its way, the team a
+    /// Bug-Catching Contest under way set aside with its catch, and the six brought over to Pal Park (never the day's
+    /// visitors). With the boxes' own and those held aside they are everyone <see cref="SlotMoves.Held"/> finds.
+    /// </summary>
     public static IReadOnlyList<SavedPokemonData> ToBox(SaveData save) =>
-        save.Party.Concat(save.DayCare?.Places.Select(p => p?.Pokemon).OfType<SavedPokemonData>() ?? Enumerable.Empty<SavedPokemonData>()).ToList();
+        save.Party
+            .Concat(save.DayCare?.Places.Select(p => p?.Pokemon) ?? None)
+            .Concat(save.Jobs?.Select(j => j.Pokemon) ?? None)
+            .Append(save.Stroll?.Pokemon).Concat(save.Stroll?.Caught ?? None)
+            .Concat(save.BugContest?.Team ?? None).Append(save.BugContest?.Caught)
+            .Concat(PalParkState.BroughtOver(save.Pastimes))
+            .OfType<SavedPokemonData>().ToList();
+
+    private static readonly IEnumerable<SavedPokemonData?> None = Array.Empty<SavedPokemonData?>();
 
     /// <summary>How many boxes the carried PC has: the save's, or the National Pokédex's hundred where the save had the National Pokédex.</summary>
     public static int BoxCount(SaveData save)

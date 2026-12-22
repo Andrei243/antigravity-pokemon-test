@@ -109,6 +109,13 @@ public sealed class SnowbelleTurntables : GymPuzzle
 
     public override void Arrive(Map map, StoryState story, Random rng) => Reset();
 
+    public override IReadOnlyList<int> Kept(Map map) => (int[])states.Clone();
+
+    public override void Recall(Map map, IReadOnlyList<int> kept)
+    {
+        if (kept.Count == states.Length) Set(kept);
+    }
+
     /// <summary>An arm tile no arm lies on now is the dark, for anyone stepping onto it (as the Sunyshore Gym's gears refuse theirs).</summary>
     public override bool Refuses(Map map, int x, int y, float from, bool afloat) => Covers(x, y) && !Open(x, y);
 

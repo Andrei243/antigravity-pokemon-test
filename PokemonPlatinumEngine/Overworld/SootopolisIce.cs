@@ -135,4 +135,21 @@ public sealed class SootopolisIce : GymPuzzle
         Count = 1;
         applied = -1;
     }
+
+    /// <summary>The count of ice stepped on, then each cracked tile.</summary>
+    public override IReadOnlyList<int> Kept(Map map)
+    {
+        var kept = new List<int> { Count };
+        foreach (var (x, y) in cracked) kept.AddRange(new[] { x, y });
+        return kept;
+    }
+
+    public override void Recall(Map map, IReadOnlyList<int> kept)
+    {
+        if (kept.Count % 2 != 1) return;
+        cracked.Clear();
+        for (int i = 1; i < kept.Count; i += 2) cracked.Add((kept[i], kept[i + 1]));
+        Count = kept[0];
+        applied = -1;
+    }
 }

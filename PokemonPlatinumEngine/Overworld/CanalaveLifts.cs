@@ -354,6 +354,16 @@ public sealed class CanalaveLifts : GymPuzzle
     /// <summary>The room's own script lays the platforms out as the player comes in (<c>InitPersistedMapFeaturesForCanalaveGym</c>).</summary>
     public override void Arrive(Map map, StoryState story, Random rng) => Reset();
 
+    /// <summary>The end each platform stands at.</summary>
+    public override IReadOnlyList<int> Kept(Map map) => Array.ConvertAll(atB, b => b ? 1 : 0);
+
+    public override void Recall(Map map, IReadOnlyList<int> kept)
+    {
+        if (kept.Count != atB.Length) return;
+        for (int i = 0; i < atB.Length; i++) atB[i] = kept[i] != 0;
+        Moving = null;
+    }
+
     /// <summary>
     /// The floor someone at a height stands at on a tile, above the ground: the floor nearest them where its map lets
     /// them, and wherever a ride passes, the ride's own height.

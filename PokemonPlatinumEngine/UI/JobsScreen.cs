@@ -81,8 +81,12 @@ public class JobsScreen
     public static IReadOnlyList<JobKind> KindsFor(Pokemon? pokemon) =>
         pokemon is { IsEgg: true } ? new[] { JobKind.Nursery } : Enum.GetValues<JobKind>().Where(k => k != JobKind.Nursery).ToArray();
 
-    public void Open(JobBoard board, PcBoxes boxes, Inventory bag, Random random, string? region = null)
+    /// <summary>The level no Pokémon grows past where the board stands (the game's <c>CurrentLevelCap</c>: a run's cap, a crossed region's ceiling); null for none.</summary>
+    public int? LevelCap { get; private set; }
+
+    public void Open(JobBoard board, PcBoxes boxes, Inventory bag, Random random, string? region = null, int? levelCap = null)
     {
+        LevelCap = levelCap;
         Region = region ?? Data.RegionDatabase.Sinnoh;
         Board = board;
         Boxes = boxes;
@@ -249,7 +253,7 @@ public class JobsScreen
             AudioManager.PlaySound("error");
             return;
         }
-        var result = Board.Collect(job, now, random, Region, out var refusal);
+        var result = Board.Collect(job, now, random, Region, out var refusal, LevelCap);
         if (result == null)
         {
             Notice = refusal == JobRefusal.ClockBack ? Text.Of("jobs.clockBack") : null;

@@ -371,6 +371,13 @@ public sealed class SunyshoreGears : GymPuzzle
     public override void ArriveAt(Map map, StoryState story, Random rng, int x, int y) =>
         Set(y == EntranceRow[Room] ? 0 : BackState[Room]);
 
+    public override IReadOnlyList<int> Kept(Map map) => new[] { State };
+
+    public override void Recall(Map map, IReadOnlyList<int> kept)
+    {
+        if (kept.Count == 1) Set(kept[0]);
+    }
+
     /// <summary>A walkway that isn't there now (<c>SunyshoreGym_DynamicMapFeaturesCheckCollision</c>), whatever the height.</summary>
     public override bool Refuses(Map map, int x, int y, float from, bool afloat) => Closed(x, y);
 }

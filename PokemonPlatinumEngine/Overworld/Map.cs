@@ -1117,6 +1117,26 @@ public class Map
         }
     }
 
+    /// <summary>
+    /// The boulders and blocks of ice that stand somewhere else than they first did, four numbers each (where it first stood,
+    /// where it stands): what a save keeps of them, as the original's keeps its map's objects. Null while none does.
+    /// </summary>
+    public List<int>? PushedObstacles()
+    {
+        List<int>? pushed = null;
+        foreach (var (thing, (x, y)) in obstacleHomes)
+            if ((thing.GridX, thing.GridY) != (x, y)) (pushed ??= new List<int>()).AddRange(new[] { x, y, thing.GridX, thing.GridY });
+        return pushed;
+    }
+
+    /// <summary>Puts what <see cref="PushedObstacles"/> told back where it had been pushed.</summary>
+    public void PushObstaclesBack(IReadOnlyList<int> pushed)
+    {
+        for (int i = 0; i + 3 < pushed.Count; i += 4)
+            foreach (var (thing, home) in obstacleHomes)
+                if (home == (pushed[i], pushed[i + 1])) (thing.GridX, thing.GridY) = (pushed[i + 2], pushed[i + 3]);
+    }
+
     /// <summary>Places furniture or decoration; furniture makes the tiles it covers solid.</summary>
     public Prop AddProp(PropType type, int x, int y, int width = 1, int depth = 1)
     {
