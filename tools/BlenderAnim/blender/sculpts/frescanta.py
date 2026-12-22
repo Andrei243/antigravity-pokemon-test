@@ -5,7 +5,7 @@
 # From its picture (docs/art/reference/gemini/carpathia/10187-Frescanta.jpg) and its brief (CP-dex-4, "187. Frescanta: the
 # painted wall's spirit"): a saint who has come off the wall of an old painted monastery with a hand's breadth of the wall
 # still on its back. A hooded head with a calm painted face before a great gilded disc worked in rings and roundels; a robe
-# of the deep blue of the frescoes, on which small saints, clouds and stars go by; two long sleeves that hang open before it,
+# of the deep blue of the frescoes, on which a saint, two clouds and a few stars go by, drawn large; two long sleeves that hang open before it,
 # hemmed in red and gold and empty within. Below, the plaster breaks off and its pieces hang in the air.
 #
 # The made things' frame is here; felinaroi, orologiu, cobzar and sperietoare take it through sibling("frescanta"): Face (a
@@ -115,10 +115,12 @@ class Face:
 
 
 # ==== Frescanta ====================================================================================================================
-BLUE, BLUELT, BLUEDK, BLUEIN = "#325A94", "#4872AA", "#213860", "#1C2F52"
+BLUE, BLUELT, BLUEDK, BLUEIN = "#325FA0", "#4676B6", "#213860", "#27416E"
 RED, REDDK, GOLD, GOLDLT, GOLDDK, GILT = "#A9532E", "#7C3A22", "#CFA052", "#EDCB7F", "#84592A", "#DDB060"
 PLAS, PLASLT, PLASDK, CLOUD, CLOUDSH = "#9C876A", "#BBA688", "#6C5B47", "#D9CAB2", "#A3917A"
-SKIN, SKINSH, MARK, INK, LIP, SLATE, BROWC = "#E6D2B2", "#C2AB8C", "#B25F3C", "#3A2E2C", "#A8573F", "#4C6076", "#8E7A62"
+CLOUDLN = "#C3B297"
+REDLT = "#C06B42"
+SKIN, SKINSH, MARK, INK, LIP, SLATE, BROWC = "#E6D2B2", "#C2AB8C", "#B25F3C", "#3A2E2C", "#A4604A", "#4C6076", "#8E7A62"
 AT = Place(540, 1000, 0.00122, 0.148)
 U = AT.U
 
@@ -128,17 +130,18 @@ def world(x, y, py):
     x, y, py = (np.asarray(q, float) for q in (x, y, py)); x, y, py = np.broadcast_arrays(x, y, py); return np.stack([x * U, -y * U, (1000 - py) * U + 0.148], -1)
 
 
-WIDE = around([(286, 60), (296, 70), (312, 98), (336, 121), (372, 129), (450, 131), (600, 136), (840, 139), (950, 137)])
-FORE = around([(286, 57), (296, 60), (320, 66), (345, 73), (450, 80), (700, 88), (950, 92)])
+GIRTH = 1.15                                                                 # how much broader the robe is than the picture's strip of wall, so that it reads at the board's size
+WIDE = around([(286, 70), (296, 82), (312, 114), (336, 140), (372, 149), (450, 151), (600, 157), (840, 160), (950, 158)])
+FORE = around([(286, 62), (296, 65), (320, 72), (345, 80), (450, 88), (700, 96), (950, 100)])
 BACK = 46.0
-jagged = lambda L: lambda x: np.interp(x, *np.array(L, float).T)
+jagged = lambda L: lambda x: np.interp(np.asarray(x, float) / GIRTH, *np.array(L, float).T)
 HEM = jagged([(-139, 826), (-124, 838), (-118, 862), (-98, 874), (-92, 860), (-74, 866), (-66, 900), (-50, 924), (-30, 918), (-22, 890), (-8, 884), (2, 896), (22, 898), (34, 926), (52, 944), (70, 934), (76, 904), (92, 898), (100, 868), (118, 862), (126, 836), (139, 800)])
 HEMB = jagged([(-141, 806), (-120, 830), (-112, 862), (-90, 872), (-80, 852), (-62, 866), (-54, 904), (-30, 910), (-20, 934), (4, 938), (16, 902), (36, 896), (48, 912), (66, 906), (74, 860), (96, 852), (106, 818), (128, 812), (141, 778)])
 
 
 def folds(x, py):
-    """The robe hangs in broad shallow folds from the breast down."""
-    x = np.asarray(x, float); q = x + 9 * np.sin(np.asarray(py) / 150 + 0.7); return (np.abs(np.sin(q * math.pi / 58)) ** 0.8 - 0.62) * 13 * smoothstep(380, 640, py) * smoothstep(139, 112, np.abs(x))
+    """The robe hangs in a few broad round folds from the breast down: shape alone, with no edge an outline could catch on."""
+    x = np.asarray(x, float); q = x + 12 * np.sin(np.asarray(py) / 170 + 0.7); return np.cos(q * 2 * math.pi / 92) * 6.5 * smoothstep(400, 700, py) * smoothstep(150, 105, np.abs(x))
 
 
 def robe(x, py):
@@ -146,22 +149,22 @@ def robe(x, py):
 
 
 def add_robe(k):
-    hue, wear, rough = noise(5, 60, 21), noise(8, 13, 6), noise(9, 34, 12); a = np.sin(np.linspace(-math.pi / 2, math.pi / 2, 100)); a = np.sign(a) * np.abs(a) ** 0.92; q = np.linspace(0, 1, 124); A, Q = np.meshgrid(a, q, indexing="ij")
-    Y = 286 + (HEM(A * 137) - 286) * Q; X = A * WIDE(Y); P = robe(X, Y); h = folds(X, Y); C = mix(flat(BLUE, X.size), BLUEDK, (smoothstep(-1, -7.5, h).ravel() * 0.75)); C = mix(C, BLUELT, (smoothstep(1.5, 4.5, h) * 0.45 + smoothstep(0.1, 1.0, hue(X, Y)) * 0.35).ravel()); C = mix(C, BLUEDK, smoothstep(0.1, 1.0, -hue(X, Y)).ravel() * 0.35)
-    left = HEM(X) - Y; worn = smoothstep(14, -10, left - 20 - 26 * wear(X, Y) - 14 * rough(X, Y)); C = mix(C, PLASLT, worn.ravel()); C = mix(C, PLASDK, (worn * smoothstep(9, 0, left)).ravel() * 0.6)
+    hue, wear, rough = noise(5, 110, 60), noise(8, 26, 15), noise(9, 34, 12); a = np.sin(np.linspace(-math.pi / 2, math.pi / 2, 100)); a = np.sign(a) * np.abs(a) ** 0.92; q = np.linspace(0, 1, 124); A, Q = np.meshgrid(a, q, indexing="ij")
+    Y = 286 + (HEM(A * 157.5) - 286) * Q; X = A * WIDE(Y); P = robe(X, Y); C = mix(flat(BLUE, X.size), BLUELT, (smoothstep(0.0, 1.0, hue(X, Y)) * 0.35).ravel()); C = mix(C, BLUEDK, smoothstep(0.0, 1.0, -hue(X, Y)).ravel() * 0.16)
+    left = HEM(X) - Y; worn = smoothstep(4, -4, left - 24 - 9 * wear(X, Y)); C = mix(C, PLASLT, worn.ravel())
     grid(k, "robe", P, C, "body", surface="cloth", out=world(0, -60, 640))
-    e, d = robe(a * 60, 286.0), np.linspace(0, 1, 6); G = e[:, None] * (1 - d[None, :, None]) + world(a * 74, -BACK, 300.0)[:, None] * d[None, :, None]; grid(k, "nape", G, mix(flat(BLUEDK, 600), PLASLT, np.tile(smoothstep(0.3, 0.6, d), 100)), "body", surface="cloth", out=world(0, 0, 700))
+    e, d = robe(a * 69, 286.0), np.linspace(0, 1, 6); G = e[:, None] * (1 - d[None, :, None]) + world(a * 85, -BACK, 300.0)[:, None] * d[None, :, None]; grid(k, "nape", G, mix(flat(BLUE, 600), PLASLT, np.tile(smoothstep(0.3, 0.6, d), 100)), "body", surface="cloth", out=world(0, 0, 700))
     # the wall it brought along: its two edges, its rough back, and the break below
     chip = lambda s: 7 * np.round(1.6 * rough(np.asarray(s) * 1.7, 40.0)) / 1.6
     for s in (1, -1):
-        g = np.linspace(0, 1, 90); y = 306 + (np.minimum(HEM(137.0 * s), HEMB(139.0 * s)) - 306) * g; w = WIDE(y); d = np.linspace(0, 1, 5); Y, D = np.meshgrid(y, d, indexing="ij"); W = w[:, None] + 3 + (5 + chip(y + 300 * s))[:, None] * smoothstep(0, 0.4, D); G = -2 - D * (BACK - 2); C = mix(flat(PLASLT, Y.size), PLASDK, (0.25 + 0.45 * rough(Y * 1.3, D * 60) + 0.35 * (D > 0.85)).ravel())
+        g = np.linspace(0, 1, 90); y = 306 + (np.minimum(HEM(157.5 * s), HEMB(160.0 * s)) - 306) * g; w = WIDE(y); d = np.linspace(0, 1, 5); Y, D = np.meshgrid(y, d, indexing="ij"); W = w[:, None] + 3 + (5 + chip(y + 300 * s))[:, None] * smoothstep(0, 0.4, D); G = -2 - D * (BACK - 2); C = mix(flat(PLASLT, Y.size), PLASDK, (0.25 + 0.45 * rough(Y * 1.3, D * 60) + 0.35 * (D > 0.85)).ravel())
         grid(k, f"edge{s}", world(W * s, G, Y), C, "body", surface="shell", out=world(0, -20, 640))
         grid(k, f"lip{s}", world(np.stack([w - 1, w + 3], 1) * s, np.stack([w * 0 + 1, w * 0 - 2], 1), np.stack([y, y], 1)), flat(PLASDK, 180), "body", surface="shell", out=world(0, -20, 640))
-    a = np.linspace(-1, 1, 46); q = np.linspace(0, 1, 74); A, Q = np.meshgrid(a, q, indexing="ij"); Y = 306 + (HEMB(A * 139) - 306) * Q; W = WIDE(Y) + 8 + np.stack([np.where(a_ > 0, chip(y_ + 300), chip(y_ - 300)) for a_, y_ in zip(a, Y)])
-    lump = rough(A * 137, Y); lost = smoothstep(0.32, 0.4, noise(12, 46, 17)(A * 137, Y)); C = mix(flat(PLAS, Y.size), PLASLT, smoothstep(0, 0.9, lump).ravel() * 0.8); C = mix(C, PLASDK, smoothstep(0, -0.9, lump).ravel() * 0.6); C = mix(C, PLASDK, smoothstep(0.25, 1.0, noise(13, 9, 5)(A * 137, Y)).ravel() * 0.35)
+    a = np.linspace(-1, 1, 46); q = np.linspace(0, 1, 74); A, Q = np.meshgrid(a, q, indexing="ij"); Y = 306 + (HEMB(A * 160) - 306) * Q; W = WIDE(Y) + 8 + np.stack([np.where(a_ > 0, chip(y_ + 300), chip(y_ - 300)) for a_, y_ in zip(a, Y)])
+    lump = rough(A * 157, Y); lost = smoothstep(0.32, 0.4, noise(12, 46, 17)(A * 157, Y)); C = mix(flat(PLAS, Y.size), PLASLT, smoothstep(0, 0.9, lump).ravel() * 0.8); C = mix(C, PLASDK, smoothstep(0, -0.9, lump).ravel() * 0.6); C = mix(C, PLASDK, smoothstep(0.25, 1.0, noise(13, 9, 5)(A * 157, Y)).ravel() * 0.35)
     grid(k, "wall", world(A * W, -BACK - 3 * lump, Y), C, "body", surface="shell", out=world(0, 60, 640))
     B = Face(k, lambda a, b: world(a, -BACK - 5.0, b), world(0, 60, 640), step=2.0, tag="b", lift=0.0)                       # where the coat has gone the brick shows, in its courses
-    for i, (x, y, w, h) in enumerate(((58, 420, 56, 46), (-52, 640, 64, 62), (64, 806, 40, 34))):
+    for i, (x, y, w, h) in enumerate(((66, 420, 58, 48), (-60, 640, 66, 64), (74, 806, 42, 36))):
         r = np.random.RandomState(30 + i); T = np.linspace(0, 2 * math.pi, 15, endpoint=False); R = r.uniform(0.72, 1.08, 15); O = np.stack([x + np.cos(T) * w * R, y + np.sin(T) * h * R], 1); B.patch(f"hole{i}", O, PLASDK, lift=0.0002, centre=(x, y), rings=1, surface="shell"); f = lambda a, b: np.interp(np.arctan2((b - y) / h, (a - x) / w) % (2 * math.pi), np.append(T, 2 * math.pi), np.append(R, R[0])) - np.hypot((a - x) / w, (b - y) / h)
         for j in range(-3, 4):
             for c in range(-3, 4):
@@ -170,123 +173,102 @@ def add_robe(k):
                     k.add(f"brick{i}{j}{c}", hull([world(a, -BACK - g, b) for a, b in Q for g in (4, 8)], merge=0), ("#9A5B3F", "#8A4E36", "#A8694A")[(j * 3 + c) % 3], "body", fuse=False, surface="shell")
     for i, L in enumerate(([(-100, 330), (-70, 400), (-86, 450), (-50, 520), (-60, 570)], [(120, 520), (90, 570), (100, 630), (60, 700), (70, 760)], [(10, 330), (20, 372)])):
         B.line(f"crack{i}", L, 2.2 * U, "#4A3D30", per=2, surface="shell")
-    x = np.linspace(-1, 1, 60); d = np.linspace(0, 1, 6); X, D = np.meshgrid(x, d, indexing="ij"); f, b = robe(x * 137, HEM(x * 137)), world(x * (WIDE(900) + 8), -BACK, HEMB(x * 139)); G = f[:, None] * (1 - D[..., None]) + b[:, None] * D[..., None]; G[..., 2] += (np.sin(D * math.pi) ** 0.6 * (24 + 12 * rough(X * 160, D * 90))) * U
+    x = np.linspace(-1, 1, 60); d = np.linspace(0, 1, 6); X, D = np.meshgrid(x, d, indexing="ij"); f, b = robe(x * 157.5, HEM(x * 157.5)), world(x * (WIDE(900) + 8), -BACK, HEMB(x * 160)); G = f[:, None] * (1 - D[..., None]) + b[:, None] * D[..., None]; G[..., 2] += (np.sin(D * math.pi) ** 0.6 * (24 + 12 * rough(X * 160, D * 90))) * U
     grid(k, "break", G, mix(flat(PLAS, X.size), PLASDK, 0.55 + 0.4 * rough(X * 200, D * 120).ravel()), "body", surface="shell", out=world(0, 10, 400))
 
-    # its own cracks: dark, a pale lip on one side
-    S = Face(k, robe, world(0, -200, 640), step=1.0)
-    for i, L in enumerate(([(-88, 360), (-80, 392), (-92, 420), (-78, 462), (-86, 500)], [(-126, 640), (-104, 668), (-84, 676), (-70, 700), (-44, 716)], [(-6, 640), (-14, 672), (-4, 700), (-24, 740), (-20, 790), (-34, 830)], [(60, 380), (72, 420), (58, 450), (70, 500)], [(118, 560), (96, 600), (104, 640), (80, 690)], [(40, 820), (52, 780), (44, 750)])):
-        S.line(f"crack{i}", L, 1.9 * U, "#1A2B49", per=2, surface="cloth"); S.line(f"cracklip{i}", [(a + 2.8, b + 0.8) for a, b in L], 1.1 * U, "#8FAECB", per=2, surface="cloth")
-    paint(S)
+    paint(Face(k, robe, world(0, -200, 640), step=1.0))
 
 
 def cloud(S, name, c, w, h, seed=0, lift=0.0018):
-    """A painted cloud: three heaps over a flat foot, and a curl in each of two."""
-    x, y = c; o = [(-1.0, 0.36), (-0.86, -0.1), (-0.62, -0.2), (-0.5, -0.68), (-0.1, -0.98), (0.2, -0.68), (0.32, -0.42), (0.62, -0.5), (0.84, -0.12), (1.0, 0.2), (0.7, 0.5), (0.2, 0.42), (-0.3, 0.56), (-0.72, 0.52)]; o = [(a if seed % 2 else -a, b) for a, b in o]
-    S.patch(name + "edge", [(x + a * (w + 3), y + b * (h + 3)) for a, b in o], REDDK, lift * 0.75, centre=c, smooth=True, n=40); S.patch(name, [(x + a * w, y + b * h) for a, b in o], lambda Q: mix(flat(CLOUD, len(Q)), CLOUDSH, smoothstep(-0.2, 0.7, (Q[:, 1] - y) / h) * 0.7), lift, centre=c, smooth=True, n=40)
-    f = 1 if seed % 2 else -1; S.scroll(name + "curl", (x - 0.12 * w * f, y - 0.3 * h), 2.0, h * 0.42, 1.2, 90, 1.5 * U, REDDK, hand=f, lift=lift, surface="cloth"); S.scroll(name + "curl2", (x + 0.52 * w * f, y), 2.0, h * 0.3, 1.1, 0, 1.4 * U, REDDK, hand=-f, lift=lift, surface="cloth")
+    """A painted cloud: three heaps over a flat foot, shaded below, with a curl in a tone near its own."""
+    x, y = c; f = 1 if seed % 2 else -1; o = [(-1.0, 0.36), (-0.9, -0.1), (-0.62, -0.24), (-0.5, -0.7), (-0.1, -0.98), (0.24, -0.72), (0.36, -0.42), (0.66, -0.5), (0.88, -0.12), (1.0, 0.24), (0.7, 0.5), (0.2, 0.46), (-0.3, 0.56), (-0.72, 0.54)]
+    S.patch(name, [(x + a * w * f, y + b * h) for a, b in o], lambda Q: mix(flat(CLOUD, len(Q)), CLOUDSH, smoothstep(0.1, 0.62, (Q[:, 1] - y) / h) * 0.55), lift, centre=c, smooth=True, n=44, rings=9)
+    S.scroll(name + "curl", (x - 0.14 * w * f, y - 0.26 * h), 3.0, h * 0.42, 1.1, 90, 2.6 * U, CLOUDLN, hand=f, lift=lift - 0.0006, surface="cloth")
 
 
-def saint(S, name, c, h, robe_, gown, f=1, pray=True):
-    """A little painted saint, h tall: a gold round behind the head, a mantle, a gown, hands together."""
-    x, y = c; g = lambda L: [(x + a * h * f, y + b * h) for a, b in L]; q = 0.0016
-    S.disc(name + "halo", g([(0.03, -0.38)])[0], 0.17 * h, GOLDLT, q, n=22, surface="metal"); S.disc(name + "halo_", g([(0.03, -0.38)])[0], 0.125 * h, GOLD, q * 1.25, n=18, surface="metal")
-    S.patch(name + "mantle", g([(0.02, -0.5), (0.12, -0.44), (0.15, -0.3), (0.2, -0.16), (0.24, 0.1), (0.25, 0.42), (0.1, 0.5), (-0.14, 0.5), (-0.17, 0.2), (-0.16, -0.06), (-0.1, -0.24), (-0.09, -0.42)]), robe_, q * 1.5, smooth=True, n=36, centre=g([(0.03, 0.02)])[0])
-    S.patch(name + "gown", g([(-0.05, -0.08), (0.05, 0.02), (0.07, 0.48), (-0.1, 0.49), (-0.12, 0.2)]), gown, q * 1.9, n=20); S.disc(name + "head", g([(-0.015, -0.36)])[0], 0.075 * h, SKIN, q * 1.9, n=14, squash=1.25)
-    if pray:
-        S.patch(name + "hands", g([(-0.12, -0.12), (-0.27, -0.17), (-0.25, -0.06), (-0.1, 0.0)]), SKIN, q * 2.1, n=12)
+def saint(S, name, c, h, robe_, fold, gown, f=1):
+    """A painted saint, h tall: a gold round behind the head, a mantle over it with one deep fold, a gown, hands together."""
+    x, y = c; g = lambda L: [(x + a * h * f, y + b * h) for a, b in L]; q = 0.0016; P = lambda n, L, col, up, at: S.patch(name + n, g(L), col, q * up, smooth=True, n=40, rings=9, centre=g([at])[0])
+    S.disc(name + "halo", g([(0.0, -0.37)])[0], 0.185 * h, GILT, q, n=30, rings=4, surface="metal"); S.disc(name + "halo_", g([(0.0, -0.37)])[0], 0.145 * h, GOLDLT, q * 1.2, n=26, rings=4, surface="metal")
+    P("mantle", [(0.0, -0.49), (0.08, -0.45), (0.11, -0.35), (0.13, -0.24), (0.21, -0.13), (0.24, 0.1), (0.26, 0.44), (0.1, 0.5), (-0.14, 0.5), (-0.17, 0.2), (-0.18, -0.08), (-0.12, -0.24), (-0.1, -0.36), (-0.07, -0.45)], robe_, 1.6, (0.02, 0.0))
+    P("fold", [(0.11, -0.12), (0.15, 0.05), (0.19, 0.46), (0.11, 0.48), (0.1, 0.2)], fold, 2.1, (0.13, 0.2)); P("gown", [(-0.05, -0.02), (0.02, 0.04), (0.06, 0.24), (0.06, 0.49), (-0.11, 0.49), (-0.11, 0.2)], gown, 2.1, (-0.03, 0.26))
+    S.disc(name + "head", g([(-0.01, -0.345)])[0], 0.068 * h, SKIN, q * 2.0, n=20, rings=4, squash=1.3); P("hands", [(-0.13, -0.09), (-0.19, -0.2), (-0.235, -0.215), (-0.24, -0.13), (-0.19, -0.03), (-0.12, 0.0)], SKIN, 2.4, (-0.185, -0.11))
 
 
 def paint(S):
-    """What goes by on the robe."""
+    """What goes by on the robe: few things, each large enough to be read from across a field."""
     for s in (1, -1):
-        S.band(f"border{s}", [((WIDE(y) - 7) * s, y) for y in np.linspace(352, HEM(130.0 * s) - 34, 24)], 4.5, GOLD, 0.0012, per=1, surface="metal")
+        S.band(f"border{s}", [((WIDE(y) - 13) * s, y) for y in np.linspace(362, HEM(150.0 * s) - 40, 24)], 9, GOLD, 0.0012, per=1, surface="metal")
     # the yoke: a gold band at the neck, a red one between two of gold that comes to a point on the breast
-    S.band("neckgold", [(x, 294 + 5 * (1 - (x / 62) ** 2)) for x in np.linspace(-57, 57, 30)], 6.5, GILT, 0.0022, per=1, surface="metal")
-    Y = [(-121, 338), (-100, 358), (-72, 378), (-50, 384), (-45, 402), (-24, 424), (0, 447), (24, 424), (45, 402), (50, 384), (72, 378), (100, 358), (121, 338)]
-    S.band("yokegold", Y, 13.5, GOLD, 0.0018, per=4, surface="metal"); S.band("yokered", Y, 8.2, RED, 0.0026, per=4)
-    S.star("breaststar", (0, 392), 24, GILT, points=4, thin=0.3, long_=1.3, lift=0.0022); S.star("breaststar_", (0, 392), 14, GOLDLT, points=4, thin=0.42, turn=math.pi / 4, lift=0.0026)
-    for s in (1, -1):
-        S.scroll(f"yokescroll{s}", (44 * s, 362), 3, 13, 1.35, 90, 2.0 * U, GILT, hand=s, tail=[(62 * s, 350), (78 * s, 338)]); S.scroll(f"yokescroll_{s}", (84 * s, 344), 2, 8, 1.2, 60, 1.8 * U, GILT, hand=-s)
-    cloud(S, "cloudup", (-36, 556), 58, 26, 1); saint(S, "high", (-22, 500), 98, RED, GOLD, f=1); cloud(S, "cloudlow", (-84, 612), 44, 20, 0)
-    saint(S, "low", (-70, 726), 138, RED, GOLDLT, f=-1); cloud(S, "cloudfoot", (-84, 822), 50, 40, 1); cloud(S, "cloudfoot_", (92, 800), 46, 42, 0); cloud(S, "cloudmid", (30, 872), 34, 22, 1); cloud(S, "cloudright", (74, 520), 46, 22, 0); saint(S, "right", (74, 462), 84, "#6E7E52", RED, f=1)
-    S.line("arch", [(-118, 720), (-116, 660), (-98, 640), (-70, 634), (-40, 640), (-24, 662)], 1.8 * U, GILT, per=4)
-    S.disc("moon", (70, 640), 21, GILT, 0.0018, n=26, surface="metal"); S.disc("moon_", (77, 634), 17, BLUE, 0.0024, n=22)
-    for i, (x, y, r) in enumerate(((30, 600, 10), (100, 590, 8), (20, 700, 11), (60, 706, 8), (108, 690, 9), (-104, 470, 8), (-104, 540, 9), (36, 760, 9), (-12, 838, 10), (106, 440, 8))):
-        S.star(f"star{i}", (x, y), r, GILT, points=4, thin=0.36, turn=0.2 * (i % 3))
+    S.band("neckgold", [(x, 305 + 14 * (1 - (x / 98) ** 2)) for x in np.linspace(-91, 91, 50)], 9, GILT, 0.0022, per=1, surface="metal")
+    Y = [(-139, 338), (-115, 360), (-83, 382), (-56, 392), (-48, 412), (-28, 438), (0, 466), (28, 438), (48, 412), (56, 392), (83, 382), (115, 360), (139, 338)]
+    even = lambda q: np.convolve(np.pad(q, 5, mode="reflect", reflect_type="odd"), np.ones(11) / 11, "valid"); x = np.linspace(-129, 129, 141); y = even(np.interp(x, *np.array(Y, float).T)); t = even(even(np.minimum(np.hypot(1, np.gradient(y, x)), 1.5)))          # laid down in upright steps, so that it never folds over itself in a bend
+    d = np.array([-23, -10.4, -9.6, 0, 9.6, 10.4, 23]); G = np.stack([np.repeat(x[:, None], 7, 1), y[:, None] + t[:, None] * d], -1); G[..., 0] = np.clip(G[..., 0], -0.95 * WIDE(G[..., 1]), 0.95 * WIDE(G[..., 1])); C = np.tile(np.stack([srgb(RED if abs(q) < 10 else GOLD) for q in d]), (141, 1, 1)); grid(S.k, "yoke", S.put(G, 0.0026)[0], C, "body", surface="cloth", out=S.middle * (1, 0, 1))
+    S.star("breaststar", (0, 382), 31, GILT, points=4, thin=0.42, long_=1.2, lift=0.0022)
+    cloud(S, "cloudhigh", (-60, 548), 66, 37, 1); saint(S, "saint", (-10, 704), 232, RED, REDDK, GOLDLT, f=-1); cloud(S, "cloudlow", (-42, 836), 88, 44, 0, lift=0.005)
+    for i, (x, y, r) in enumerate(((46, 530, 25), (-116, 668, 25), (66, 770, 23), (54, 886, 23), (110, 700, 24))):
+        S.star(f"star{i}", (x, y), r, GILT, points=4, thin=0.5)
+
+
+RT = np.array([1.0, 0, 0])
 
 
 def add_sleeve(k, s):
     """A long sleeve held out before it, empty: from the shoulder to an open cuff as tall as a door."""
-    bone = "armR" if s > 0 else "armL"; h = unit(0.12 * (s < 0) * -1, -1, 0); p = np.cross(h, UP) * -s; L = 212 if s > 0 else 196; g = np.concatenate([np.linspace(-0.2, 0.52, 20), np.linspace(0.55, 1, 24)]); th = np.linspace(0, 2 * math.pi, 76, endpoint=False)
-    top = around([(-0.2, 352), (0, 350), (0.18, 372), (0.42, 420), (0.7, 454), (1, 470 if s > 0 else 484)])(g); low = around([(-0.2, 430), (0, 476), (0.16, 580), (0.36, 676), (0.65, 762), (0.86, 800), (1, 812 if s > 0 else 818)])(g); w = around([(-0.2, 34), (0, 47), (0.25, 49), (0.6, 41), (1, 34)])(g); A = world(112 * s, 4, 0) * (1, 1, 0)
+    bone = "armR" if s > 0 else "armL"; h = unit(0.16 * (s < 0) * -1, -1, 0); p = np.cross(h, UP) * -s; L = 212 if s > 0 else 196; g = np.concatenate([np.linspace(-0.2, 0.52, 20), np.linspace(0.55, 1, 24), *[[q - 0.004, q + 0.004] for q in (0.5, 0.59, 0.885)]]); g = np.sort(g[np.abs(g[:, None] - (0.5, 0.59, 0.885)).min(1) > 0.0039]); th = np.linspace(0, 2 * math.pi, 76, endpoint=False)
+    top = around([(-0.2, 352), (0, 350), (0.18, 372), (0.42, 420), (0.7, 454), (1, 470 if s > 0 else 484)])(g); low = around([(-0.2, 430), (0, 476), (0.16, 580), (0.36, 676), (0.65, 762), (0.86, 800), (1, 812 if s > 0 else 818)])(g); w = around([(-0.2, 38), (0, 52), (0.25, 54), (0.6, 46), (1, 40)])(g); A = world(129 * s, 4, 0) * (1, 1, 0); swing = lambda a: s * (54 if s > 0 else 46) * smoothstep(-0.15, 0.6, a)          # the arm goes out to its side before it comes forward
     crease = noise(20 + s, 1.0)
     def at(a, t):
         """a: how far along it, 0 to 1; t: round it in turns from its top, the outer side first."""
         a, t = np.asarray(a, float), np.asarray(t, float); T, B, W = (np.interp(a, g, q) for q in (top, low, w)); c = np.cos(2 * math.pi * t); q = (1 - c) / 2; o = np.sin(2 * math.pi * t); f = np.sin(a * 21 + 4.5 * q + s) * smoothstep(0.6, 0.35, a) * smoothstep(0.03, 0.2, q) * 5 + np.sin(a * 5 + q * 13) * 2.2 * smoothstep(0.2, 0.5, q) * smoothstep(0.95, 0.6, a)
-        W = W * np.sign(o) * np.abs(o) ** 0.8 * (1 - 0.42 * q ** 1.7) + np.sign(o) * f * np.abs(o) ** 0.5; return A + h * ((a * L - 44 * q ** 1.4 * a) * U)[..., None] + p * (W * U)[..., None] * 1 + UP * ((1000 - (T + (B - T) * q)) * U + 0.148)[..., None]
+        W = W * np.sign(o) * np.abs(o) ** 0.8 * (1 - 0.42 * q ** 1.7) + np.sign(o) * f * np.abs(o) ** 0.5; return A + h * ((a * L - 44 * q ** 1.4 * a) * U)[..., None] + RT * (swing(a) * U)[..., None] + p * (W * U)[..., None] * 1 + UP * ((1000 - (T + (B - T) * q)) * U + 0.148)[..., None]
     G, H = np.meshgrid(g, th / (2 * math.pi), indexing="ij"); R = at(G, H); q = (1 - np.cos(2 * math.pi * H)) / 2; f = np.sin(G * 21 + 4.5 * q + s) * smoothstep(0.6, 0.35, G); hue = noise(31 + s, 0.16, 0.06)(G, q)
     C = mix(flat(BLUE, G.size), BLUEDK, (np.clip(-f, 0, 1) * 0.6 + smoothstep(0.2, 1, -hue) * 0.4).ravel()); C = mix(C, BLUELT, (np.clip(f, 0, 1) * 0.35 + smoothstep(0.1, 1, hue) * 0.4).ravel())
-    e = G.ravel(); C[e > 0.585] = srgb(GOLD); C[e > 0.625] = srgb(RED); C[e > 0.9] = srgb(GOLD); C = C.reshape(*G.shape, 3); hold = lambda P: {bone: np.full(len(P), 0.46), "body": np.full(len(P), 0.54)}
-    pipe(k, f"sleeve{s}", R, C, bone, share=hold, within=BLUEIN, deep=0.72, thick=9 * U, inner=0.93, steps=9); V = k.parts[-1]["V"]
+    e = G.ravel(); C[e > 0.5] = srgb(GOLD); C[e > 0.59] = srgb(RED); C[e > 0.885] = srgb(GOLD); C = C.reshape(*G.shape, 3); hold = lambda P: {bone: np.full(len(P), 0.46), "body": np.full(len(P), 0.54)}
+    pipe(k, f"sleeve{s}", R, C, bone, share=hold, within=BLUEIN, deep=0.72, thick=9 * U, inner=0.985, steps=9); V = k.parts[-1]["V"]
     S = Face(k, at, A - h * 60 * U + UP * (0.148 + 370 * U), bone, hold, step=0.004, tag=f"s{s}"); mid = lambda a: A + h * a
     S.middle = R.reshape(-1, 3).mean(0)
-    # the hem's waving gold line with a dot in each bend, its edge, the scallops above it
+    # the hem's waving line, in a red a little lighter than its own
     for o in (1, -1):
-        t = np.linspace(0.05, 0.47, 90); S.line(f"wave{o}", [(0.76 + 0.062 * math.sin(x * 2 * math.pi * 11), x * o) for x in t], 3.0 * U, GILT, lift=0.0014, raw=True)
-        for i in range(10):
-            for x, a in ((i + 0.25) / 11, 0.7), ((i + 0.75) / 11, 0.82):
-                if 0.06 < x < 0.46:
-                    S.patch(f"dot{o}{i}{a}", [(a + 0.022 * math.cos(q), x * o + 0.0065 * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 9, endpoint=False)], GILT, centre=(a, x * o), rings=1, surface="metal")
-        c = np.linspace(0.06, 0.45, 100); S.line(f"scallop{o}", [(0.545 - 0.028 * abs(math.sin(x * math.pi * 34)), x * o) for x in c], 1.7 * U, GILT, raw=True)
-    S.line("rim", [(0.995, t) for t in np.linspace(0, 1, 60, endpoint=False)], 4.2 * U, GILT, closed=True, per=1, raw=True)
+        t = np.linspace(0.09, 0.42, 80); S.line(f"wave{o}", [(0.735 + 0.06 * math.sin(x * 2 * math.pi * 8), x * o) for x in t], 3.4 * U, REDLT, lift=0.0002, raw=True, surface="cloth")
+    S.line("rim", [(0.995, t) for t in np.linspace(0, 1, 60, endpoint=False)], 6.5 * U, GILT, closed=True, per=1, raw=True)
 
-    for i, (a, t, r) in enumerate(((0.3, 0.29, 0.055), (0.44, 0.24, 0.05), (0.36, 0.38, 0.05), (0.16, 0.24, 0.045), (0.47, 0.35, 0.04))):
-        for o_ in (1, -1):
-            S.patch(f"star{i}{o_}", [(a + math.sin(x) * r * (1 if j % 2 == 0 else 0.36), (t + math.cos(x) * r * 0.33 * (1 if j % 2 == 0 else 0.36)) * o_) for j, x in enumerate(np.linspace(0, 2 * math.pi, 8, endpoint=False))], GILT, centre=(a, t * o_), rings=2, surface="metal")
+    for i, (a, t) in enumerate(((0.36, 0.2), (0.24, 0.32))):                                                               # its stars, drawn true on the hanging cloth: upright and square whatever way it runs
+        for o in (1, -1):
+            a_, t_ = np.array([a, a + 0.01, a]), np.array([t, t, t + 0.01]) * o; E = at(a_, t_); J = np.stack([E[1] - E[0], E[2] - E[0]], 1) * 100; n = unit(*np.cross(J[:, 0], J[:, 1])); e = unit(*(UP - n * n[2])); side = np.cross(e, n); D = [np.linalg.lstsq(J, (side * math.sin(x) + e * math.cos(x)) * 25 * U * (1 if j % 2 == 0 else 0.5), rcond=None)[0] for j, x in enumerate(np.linspace(0, 2 * math.pi, 8, endpoint=False))]
+            S.patch(f"star{i}{o}", [(a + d[0], t * o + d[1]) for d in D], GILT, centre=(a, t * o), rings=3, surface="metal")
 
 
-FACEOVAL = [(0.0, 0.53), (0.2, 0.49), (0.35, 0.33), (0.41, 0.08), (0.39, -0.14), (0.325, -0.35), (0.2, -0.51), (0.0, -0.585)]
+FACEOVAL = [(0.0, 0.55), (0.21, 0.51), (0.37, 0.34), (0.435, 0.08), (0.415, -0.14), (0.345, -0.36), (0.21, -0.525), (0.0, -0.6)]
 
 
 def add_head(k):
-    H = m.Head(AT(520, 213, 8), 3, 2, 128 * U); v_.visage(k, H, SKIN, nose=1.05)
-    k.add("hood", H.put(ell((0, 0.1, 0.05), (0.56, 0.52, 0.63), deform=lambda V: V * (1 + 0.06 * smoothstep(0.2, 1.0, V[:, 2:3]) * (0, 1, 1)))), BLUE, "head", surface="cloth")
-    k.add("throat", m.loft([(AT(524, y, t), w * U, d * U, d * U) for y, t, w, d in ((236, 4, 62, 60), (262, 6, 55, 54), (284, 8, 53, 52), (306, 6, 52, 50))], TOWARD, per=5, seg=30, side=RIGHT), BLUE, "head", surface="cloth")
+    H = m.Head(AT(523, 199, 12), 3, -7, 158 * U); v_.visage(k, H, SKIN, nose=1.05)
+    k.add("hood", H.put(ell((0, 0.05, 0.05), (0.565, 0.44, 0.63), deform=lambda V: V * (1 + 0.06 * smoothstep(0.2, 1.0, V[:, 2:3]) * (0, 1, 1)))), BLUE, "head", surface="cloth")
+    k.add("throat", m.loft([(AT(524, y, t), w * U, d * U, d * U) for y, t, w, d in ((236, 4, 74, 68), (262, 6, 66, 62), (284, 8, 63, 59), (308, 6, 62, 57))], TOWARD, per=5, seg=30, side=RIGHT), BLUE, "head", surface="cloth")
     return H
 
 
 def oval(q):
     """How far a place of the level head lies within the face's opening: 0 on its edge, less inside."""
-    z = np.array([p[1] for p in FACEOVAL][::-1]); x = np.array([p[0] for p in FACEOVAL][::-1]); w = np.interp(q[:, 2], z, x, left=0, right=0); return np.abs(q[:, 0]) - w
+    z = np.array([p[1] for p in FACEOVAL][::-1]); x = np.array([p[0] for p in FACEOVAL][::-1]); w = np.interp(q[:, 2], z, x, left=-1, right=-1); return np.abs(q[:, 0]) - w
 
 
 def add_face(k, H, tree):
     P = []; O = FACEOVAL + [(-x, z) for x, z in FACEOVAL[-2:0:-1]]; Q = spline([(x, z, 0) for x, z in O], per=6, closed=True)[:, :2]
     for x, z in Q:
         p = u_.cast(tree, H.at(x, -1.3, z), H.way(0, 1, 0)); P.append(p - H.way(0, 1, 0) * 0.002)
-    V, F = loop(P, 5.6 * U, seg=8, per=1); m.tint(k, "facerim", (V, F), flat(GILT, len(V)), "head", surface="metal")
-    for i in range(0, 32):                                                                                              # beads of gold round it, and a point at the crown, the temples and the cheeks
-        j = int(i / 32 * len(Q)); x, z = Q[j]; d = unit(x, 0, z * 0.8); L, w = 0.15, 0.052
-        if z < -0.42:
-            continue
-        if i not in (0, 5, 8, 11, 21, 24, 27):
-            p = u_.cast(tree, H.at(x + d[0] * 0.052, -1.3, z + d[2] * 0.052), H.way(0, 1, 0)); k.add(f"bead{i}", ell(p, np.array([0.05, 0.05, 0.05]) * H.s, sub=2), GILT, "head", fuse=False, surface="metal"); continue
-        a = np.array([x, 0, z]); s = np.array([-d[2], 0, d[0]]); C = []
-        for q in (a + s * w, a - s * w, a + d * (L + 0.04)):
-            h = u_.cast(tree, H.at(q[0], -1.3, q[2]), H.way(0, 1, 0)); C.append(h)
-        if all(c is not None for c in C) and max(np.linalg.norm(C[0] - C[1]), np.linalg.norm(C[2] - C[0])) < 0.05:
-            n = H.way(d[0] * 0.5, -1, d[2] * 0.5); k.add(f"ray{i}", hull([c + n * e for c in C for e in (0.0035, -0.004)], merge=0), GILT, "head", fuse=False, surface="metal")
+    V, F = loop(P, 9.5 * U, seg=10, per=1); m.tint(k, "facerim", (V, F), flat(GILT, len(V)), "head", surface="metal")
     line = lambda name, pts, r, c, **kw: u_.stroke(k, name, H, tree, pts, r * H.s, c, **kw)
-    line("mouth", [(-0.105, -0.348), (-0.04, -0.342), (0, -0.352), (0.04, -0.342), (0.105, -0.348)], 0.019, LIP); line("lower", [(-0.06, -0.386), (0, -0.4), (0.06, -0.386)], 0.021, "#BF7358")
+    line("mouth", [(-0.125, -0.352), (-0.05, -0.352), (0, -0.36), (0.05, -0.352), (0.125, -0.352)], 0.027, LIP, seg=10); line("lower", [(-0.06, -0.385), (0, -0.395), (0.06, -0.385)], 0.028, "#C08068", seg=10)
     for s in (1, -1):
-        line(f"brow{s}", [(0.055 * s, 0.13), (0.13 * s, 0.185), (0.24 * s, 0.185), (0.34 * s, 0.11)], 0.017, BROWC); line(f"cheek{s}", [(0.35 * s, -0.04), (0.3 * s, -0.1), (0.29 * s, -0.17), (0.24 * s, -0.23)], 0.021, MARK); line(f"leaf{s}", [(0.05 * s, 0.24), (0.09 * s, 0.3), (0.125 * s, 0.34)], 0.017, MARK); line(f"temple{s}", [(0.21 * s, 0.43), (0.22 * s, 0.34), (0.3 * s, 0.3), (0.36 * s, 0.2)], 0.024, MARK)
-    line("leaf", [(0, 0.22), (0, 0.29), (0, 0.375)], 0.022, MARK); line("crownmark", [(-0.11, 0.49), (-0.07, 0.43), (0, 0.41), (0.07, 0.43), (0.11, 0.49)], 0.019, MARK); line("chin", [(-0.05, -0.53), (0, -0.485), (0.05, -0.53)], 0.017, MARK)
+        line(f"brow{s}", [(0.075 * s, 0.16), (0.15 * s, 0.21), (0.26 * s, 0.205), (0.355 * s, 0.13)], 0.024, BROWC, seg=10)
+    line("leaf", [(0, 0.27), (0, 0.34), (0, 0.43)], 0.034, MARK, seg=10); line("cheek", [(0.375, -0.02), (0.315, -0.09), (0.33, -0.16), (0.27, -0.235)], 0.027, MARK, seg=10)         # two marks of the painter's, no more
 
 
 def add_disc(k):
     """The gilded disc: a rim, a ring of roundels, a ring of petals, alike on both faces."""
-    n = unit(*(TOWARD * 0.965 - RIGHT * 0.24 + UP * 0.03)); x = unit(*np.cross(UP, n)); y = np.cross(n, x); c = AT(543, 166, -72); R = 152 * U; T = 11 * U; hold = lambda P: {"head": np.full(len(P), 0.6), "body": np.full(len(P), 0.4)}
+    n = unit(*(TOWARD * 0.965 - RIGHT * 0.24 + UP * 0.03)); x = unit(*np.cross(UP, n)); y = np.cross(n, x); c = AT(545, 160, -76); R = 166 * U; T = 11 * U; hold = lambda P: {"head": np.full(len(P), 0.6), "body": np.full(len(P), 0.4)}
     prof = [(0, T * 0.55, GOLD), (0.52, T * 0.55, GOLD), (0.525, T * 0.8, GOLDDK), (0.555, T * 0.85, GOLDDK), (0.56, T * 0.6, GOLD), (0.885, T * 0.6, GOLD), (0.89, T, GOLDDK), (0.915, T * 1.05, GOLDDK), (0.92, T * 1.2, GILT), (0.985, T * 1.2, GILT), (1.0, T, GOLDDK), (1.0, 0, GOLDDK)]; prof = prof + [(r, -h, col) for r, h, col in prof[-2::-1]]
     V, F = lathe(c, n, [(r * R, h) for r, h, _ in prof], seg=84); K = np.vstack([np.tile(srgb(col), (1 if r == 0 else 84, 1)) for r, _, col in prof]); m.tint(k, "disc", (V, F), K, "head", share=hold, surface="metal")
     for s in (1, -1):
@@ -300,24 +282,22 @@ def add_disc(k):
         for i in range(30):
             a = 2 * math.pi * i / 30; u, w = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)]); g = lambda r, h: [tuple(u * (0.42 + l * r) + w * t * h) for l, t in ((-0.09, 0.5), (-0.02, 0.85), (0.05, 1), (0.085, 0.6), (0.1, 0), (0.085, -0.6), (0.05, -1), (-0.02, -0.85), (-0.09, -0.5))]
             S.patch(f"petal{i}", g(1.0, 0.042), GOLDDK, 0.0008, rings=1, surface="metal"); S.patch(f"petal_{i}", g(0.82, 0.031), GOLDLT, 0.0016, rings=1, surface="metal")
-    for i, L in enumerate(([(0.93, 0.3), (0.86, 0.26), (0.82, 0.3), (0.74, 0.24)], [(0.55, -0.79), (0.52, -0.7), (0.56, -0.62)])):
-        S = Face(k, lambda a, b: c + n * T * 1.2 + x * np.asarray(a)[..., None] * R + y * np.asarray(b)[..., None] * R, c - n, "head", hold, step=0.01, tag="split"); S.line(f"{i}", L, 1.7 * U, "#5A3B1E", per=2)
 
 
 def add_chips(k):
     """What has broken off and not yet fallen."""
     r = np.random.RandomState(7)
-    for i, (px, py, t, w, h, turn) in enumerate(((459, 902, 20, 12, 18, 20), (486, 934, 34, 7, 8, 0), (536, 944, 26, 19, 24, 35), (636, 892, 8, 18, 30, -22), (661, 832, -8, 8, 9, 10), (592, 966, 6, 9, 12, -30), (571, 988, 14, 7, 8, 12))):
+    for i, (px, py, t, w, h, turn) in enumerate(((402, 902, 20, 15, 21, 22), (476, 970, 30, 20, 27, 12), (590, 986, 24, 28, 33, 34), (662, 924, 8, 21, 38, -22), (716, 856, -14, 14, 20, 14))):
         c = AT(px, py, t); a = math.radians(turn); q = []
         for j in range(6):
-            b = 2 * math.pi * j / 6 + r.uniform(-0.3, 0.3); e = r.uniform(0.8, 1.05); X, Z = math.cos(b) * w * e, math.sin(b) * h * e; X, Z = X * math.cos(a) - Z * math.sin(a), X * math.sin(a) + Z * math.cos(a); q.append((X, Z))
+            b = 2 * math.pi * j / 6 + r.uniform(-0.3, 0.3); e = r.uniform(0.7, 1.12); X, Z = math.cos(b) * w * e, math.sin(b) * h * e; X, Z = X * math.cos(a) - Z * math.sin(a), X * math.sin(a) + Z * math.cos(a); q.append((X, Z))
         front, back = np.array([1, 0, 0]), np.array([0, -1, 0]); d = 7 if w > 10 else 5
         k.add(f"chip{i}", hull([c + (front * X * 1.1 - back * g + UP * Z) * U for X, Z in q for g in (-d, d)], merge=0), PLASLT if i % 2 else PLAS, "root", fuse=False, surface="shell")
         if w > 10:
             k.add(f"chipblue{i}", hull([c + (front * X * 0.98 + back * g + UP * Z * 0.94) * U for X, Z in q for g in (d - 1, d + 1.6)], merge=0), BLUE, "root", fuse=False, surface="cloth")
 
 
-EYE, EYEN, EYEH = (0.185, -0.42, 0.035), (0.22, -1, 0.0), (0.128, 0.082)
+EYE, EYEN, EYEH = (0.205, -0.42, 0.04), (0.22, -1, 0.0), (0.155, 0.104)
 LIDDED = v_.soft([(-1.1, -0.22), (-0.5, 0.26), (0.1, 0.42), (0.65, 0.28), (1.15, -0.16), (0.6, -0.62), (0.0, -0.8), (-0.6, -0.64)])
 
 
@@ -325,9 +305,9 @@ def frescanta(src, dest):
     k = Kit(src, coat="cloth"); H = add_head(k); tree = m.tree_of(k._fuse(0.0062, 3)); add_face(k, H, tree); add_robe(k); add_sleeve(k, 1); add_sleeve(k, -1); add_disc(k); add_chips(k)
     def skin(P, C):
         q = (P - H.o) @ H.M / H.s; f = smoothstep(0.02, -0.02, oval(q)) * smoothstep(0.0, -0.12, q[:, 1]); px, py, _ = AT.back(P); w = noise(41, 40, 15)(px, py); B = mix(mix(flat(BLUE, len(P)), BLUELT, smoothstep(0, 1, w) * 0.4 + smoothstep(0.1, 0.6, q[:, 2]) * 0.2), BLUEDK, smoothstep(0, -1, w) * 0.4 + smoothstep(262, 290, py) * 0.45)
-        S = mix(mix(flat(SKIN, len(P)), SKINSH, smoothstep(0.24, 0.42, np.abs(q[:, 0])) * 0.65 + smoothstep(-0.44, -0.56, q[:, 2]) * 0.5), SKINSH, smoothstep(0.075, 0.03, np.abs(np.abs(q[:, 0]) - 0.075)) * smoothstep(0.1, 0.02, q[:, 2]) * smoothstep(-0.26, -0.16, q[:, 2]) * 0.7)
+        S = mix(mix(flat(SKIN, len(P)), SKINSH, smoothstep(0.24, 0.42, np.abs(q[:, 0])) * 0.65 + smoothstep(-0.44, -0.56, q[:, 2]) * 0.5), SKINSH, smoothstep(0.075, 0.03, np.abs(np.abs(q[:, 0]) - 0.075)) * smoothstep(0.1, 0.02, q[:, 2]) * smoothstep(-0.26, -0.16, q[:, 2]) * 0.5)
         for s in (1, -1):
-            S = mix(S, SKINSH, smoothstep(1.0, 0.5, np.linalg.norm((q[:, [0, 2]] - (0.185 * s, 0.08)) / (0.17, 0.09), axis=1)) * 0.75)
+            S = mix(S, SKINSH, smoothstep(1.0, 0.5, np.linalg.norm((q[:, [0, 2]] - (0.205 * s, 0.09)) / (0.19, 0.1), axis=1)) * 0.75)
         return mix(B, S, f)
     u_.build(k, skin, voxel=0.0062, smooth=3, band=0.006, wband=0.03)
     look = v_.gaze([(0, "#8896A0"), (1, "#566472")], white="#F1E8D6", lash=INK, pupil="#2A303A", size=(0.52, 0.86), at=(0.0, -0.1), glint=0.17, low="#A8927A", outline=LIDDED, lid=0.24)
