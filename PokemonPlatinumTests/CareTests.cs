@@ -204,7 +204,7 @@ public class CareTests
     [Fact]
     public void CareAloneTakesAPokemonFromSeventyToTwoHundredAndTwentyInNoFewerThanSevenDays()
     {
-        // The plan's risk: friendship must not climb too fast. Every day: a pat, five berries and a grooming.
+        // The plan's risk: friendship must not climb too fast. Every day: a pat, five berries, a grooming and a round played.
         var book = new CareBook();
         var p = Owned("Turtwig", 10, 1);
         p.Friendship = 70;
@@ -218,6 +218,7 @@ public class CareTests
             while (CareRules.FeedBerry(page, p, day, berry)) { }
             CareRules.Soil(page, SoilMark.Dust);
             CareRules.Groom(page, p, SoilMark.Dust, day);
+            CareRules.Played(page, p, day);
             days++;
         }
         Assert.True(days >= 7, $"care alone made a close friend in {days} days");

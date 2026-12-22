@@ -19369,6 +19369,10 @@ way 2, from answer 1
 way 1, from answer 1
   Anyone> The Pokémon of  came out into the meadow.
   ? What will you do? = NEXT BOX
+=== common.PastureCart
+from a thing of the pasture's jobs
+way -
+  > The cart is heaped high, and the digging has stopped. Bring the digger back at the board by the shed.
 === common.PastureGate
 from a trainer with lines of their own
 way 0
@@ -19399,6 +19403,10 @@ way 2, from answer 1
 way 1, from answer 1
   ? What will you do? = TREAT
   * open ChooseItem meal none
+=== common.PastureNursery
+from a thing of the pasture's jobs
+way -
+  > An Egg in the nursery's basket has had all its hours. Bring it back at the board by the shed.
 === common.PastureWorker
 from a Pokémon of the pasture
 way -

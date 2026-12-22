@@ -12,7 +12,9 @@ partial class Harness
 {
     // ---------------------------------------------------------------- bonding (plan 35)
 
-    // The camp and the care close-up (bn*; not part of "all"; BONDING_FROM=care runs it alone, the only part so far):
+    // The parts, in this order: care, pasture, stroll, and in BondingMore.cs moods (bn11 to bn16), treats (bn20 to bn28),
+    // mood (the follower, bn30 to bn35), members (bn47 to bn55), jobs (bn60 to bn67), gift (bn76 to bn79b), play (bn80 to bn89).
+    // The camp and the care close-up (bn*; not part of "all"; BONDING_FROM=care runs it alone):
     // the camp's clearing (bn01, plan 10 · F6's owed shot), a Turtwig close up (bn02), the hand over its liked spot with
     // its head turning (bn03) and a pat's lean (bn04), a sand battle's dust and the brush at work (bn05, bn06), poison and
     // the medicine (bn07, bn08), a berry eaten (bn09) and the close-up after dark (bn10). It prints the book's page at each.
@@ -22,6 +24,13 @@ partial class Harness
         if (from is "" or "care") BondingCare();
         if (from is "" or "pasture") BondingPasture();
         if (from is "" or "stroll") BondingStroll();
+        if (from is "" or "moods") BondingMoods();
+        if (from is "" or "treats") BondingTreats();
+        if (from is "" or "mood") BondingFollower();
+        if (from is "" or "members") BondingMembers();
+        if (from is "" or "jobs") BondingJobs();
+        if (from is "" or "gift") BondingStrollEnds();
+        if (from is "" or "play") BondingPlay();
     }
 
     // The pasture (bn40 on; plan 35 · BN5, BN6): a box of thirty laid out from Jubilife's Pokémon Center, the herd from the

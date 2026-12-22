@@ -104,7 +104,8 @@ public partial class GameEngine
 
     /// <summary>
     /// Those away on a job of the pasture's fields, seen at their work (plan 35 · BN6): the orchard's pickers under its
-    /// trees, the hot spring's bathers in its pool to the chest. They stand still and are no part of the box shown.
+    /// trees, the hot spring's bathers in its pool to the chest, and for those out of sight a basket of Eggs by the shed (the
+    /// nursery) and a cart before the cave's mouth. They stand still and are no part of the box shown.
     /// </summary>
     private void LayWorkers(Map map)
     {
@@ -132,6 +133,17 @@ public partial class GameEngine
             herdBodies.Add(body);
             workers[body.Id] = job;
             if (!IsHeadless && !FieldSprites.Ready(body.Species!)) flow.WantModel(body.Species!);
+        }
+        // The jobs done out of sight, one thing for each however many are there; it tells of the one due back first
+        foreach (var kind in new[] { JobKind.Nursery, JobKind.Cave })
+        {
+            if (flow.Jobs.Jobs.Where(j => j.Kind == kind).MinBy(j => j.Ends) is not { } first || Pasture.ThingOf(kind) is not { } thing) continue;
+            // (never on the player's own tile, which an older save may stand on)
+            if ((flow.Player.GridX, flow.Player.GridY) == (thing.X, thing.Y)) continue;
+            var body = new NPC { Id = Pasture.WorkerPrefix + kind, NpcType = thing.Type, GridX = thing.X, GridY = thing.Y, Script = thing.Script };
+            map.Add(body);
+            herdBodies.Add(body);
+            workers[body.Id] = first;
         }
     }
 
@@ -255,7 +267,7 @@ public partial class GameEngine
             }
             case "care":
             {
-                if (!flow.CareScreen.Open(p, flow.Care, day, GameClock.IsNight)) return new(0);
+                if (!flow.CareScreen.Open(p, flow.Care, day, GameClock.IsNight, Settings.TimingAssist)) return new(0);
                 if (!IsHeadless)
                 {
                     PokemonModels.Request(p.LookName);

@@ -1017,7 +1017,7 @@ belongs to (a body of the herd or of one away on a job); with nobody they answer
 | `pasture feed` | The item last chosen (`chooseitem meal`) eaten: `RESULT` 1 and `{item}`, 0 too full, 2 nothing to eat. |
 | `pasture care` | Opens the care close-up on it and waits; the field comes back as it closes. |
 | `pasture take` | Into the team: `RESULT` 1 taken, 2 the team full, 3 the run's rules refuse it, 4 an Egg. |
-| `pasture job` | One away on a job, at its work: `RESULT` and `{number}` the whole hours it has left (0 once due back), `{thing}` its job's word. |
+| `pasture job` | One away on a job, at its work: `RESULT` and `{number}` the whole hours it has left (0 once due back), `{thing}` its job's word; of the nursery's basket or the cave's cart, the one of that job due back first. |
 
 `chooseitem meal` opens the bag on its berries and treats.
 

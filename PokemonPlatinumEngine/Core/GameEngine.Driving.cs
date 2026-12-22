@@ -430,6 +430,7 @@ public partial class GameEngine
         /// <summary>The lead the options' FOLLOWER row has out of its ball now (plan 10 · F3); null when none is.</summary>
         public Follower? Lead => game.Lead;
         /// <summary>The lead spoken to as the player faces it (plan 10 · F4): true when it answered.</summary>
+        public void NoteForTheLead(Overworld.LeadFollower.Moment moment) => game.NoteForTheLead(moment);
         public bool TalkToTheLead() => game.leadBody is { } body && game.TalkToTheLead(body);
         /// <summary>The wild Pokémon standing in sight with the WILD POKéMON row at VISIBLE (plan 10 · F5).</summary>
         public FieldPokemon WildInSight => game.WildInSight;

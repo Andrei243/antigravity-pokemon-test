@@ -58,10 +58,10 @@ public sealed class CampVisit
     {
         if (WhyNotPet(p) != CampRefusal.None) return false;
         petted.Add(p);
-        // A locked heart is lowered by the pat (plan 44 · SD1)
-        HeartLock.Lower(p, HeartLock.Fall.Pat);
-        if (Book != null) CareRules.Pat(Book.Of(p), p, Day);
-        else FriendshipRules.Apply(p, FriendshipEvent.Petted);
+        // A locked heart is lowered by a visit's pat (plan 44 · SD1): by the book's own where the day counted it
+        bool lowered = Book != null && CareRules.Pat(Book.Of(p), p, Day);
+        if (!lowered) HeartLock.Lower(p, HeartLock.Fall.Pat);
+        if (Book == null) FriendshipRules.Apply(p, FriendshipEvent.Petted);
         return true;
     }
 
@@ -80,10 +80,13 @@ public sealed class CampVisit
         if (WhyNotFeed(p, berry, bag) != CampRefusal.None) return false;
         bag.RemoveItem(berry);
         fed.Add(p);
-        // ...and by the meal (plan 44 · SD1)
-        HeartLock.Lower(p, HeartLock.Fall.Meal);
+        // ...and by the meal (plan 44 · SD1), which the book sees to itself
         if (Book != null) CareRules.FeedBerry(Book.Of(p), p, Day, berry);
-        else FriendshipRules.Apply(p, FriendshipEvent.Fed);
+        else
+        {
+            HeartLock.Lower(p, HeartLock.Fall.Meal);
+            FriendshipRules.Apply(p, FriendshipEvent.Fed);
+        }
         return true;
     }
 

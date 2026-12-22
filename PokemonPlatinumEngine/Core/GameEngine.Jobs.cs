@@ -32,7 +32,7 @@ public partial class GameEngine
                 break;
             case { LevelsGained: > 0 } back:
             {
-                var evolutions = FindEvolutions(new[] { back.Pokemon }, EvolutionTrigger.LevelUp, cancellable: true);
+                var evolutions = FindEvolutions(new[] { back.Pokemon }, EvolutionTrigger.LevelUp, cancellable: true, boxed: true);
                 if (PlayEvolutions(evolutions, GameState.Jobs)) return;
                 break;
             }

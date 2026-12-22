@@ -73,9 +73,12 @@ public static class Pasture
     /// <summary>The hot spring's pool, where its bathers wade (plan 35 · BN6).</summary>
     public static readonly IReadOnlyList<(int X, int Y)> SpringPool = new[] { (4, 12), (5, 12), (6, 12), (4, 13), (5, 13), (6, 13) };
 
+    /// <summary>Where the nursery's basket stands by the shed, and the cart before the cave's mouth, while someone is away there (plan 35 · BN6).</summary>
+    public const int BasketX = 18, BasketY = 12, CartX = 5, CartY = 4;
+
     /// <summary>
     /// The tiles of the meadow a Pokémon may be put on: open, not water, on grass or flowers, north of the gate's rows, and
-    /// none of the orchard's pickers' places nor the tile the board is read from. In reading order; the same every visit.
+    /// none of the orchard's pickers' places, the nursery's basket's nor the tile the board is read from. In reading order; the same every visit.
     /// </summary>
     public static List<(int X, int Y)> OpenTiles(Map map)
     {
@@ -87,7 +90,7 @@ public static class Pasture
                 var tile = map.GetGroundTile(x, y);
                 if (tile is not (TileType.Grass or TileType.FlowerGrass)) continue;
                 if (y == OrchardRow && x >= OrchardFrom && x <= OrchardTo) continue;
-                if ((x, y) == (BoardX, BoardY + 1)) continue;
+                if ((x, y) == (BoardX, BoardY + 1) || (x, y) == (BasketX, BasketY) || (x, y) == (CartX, CartY)) continue;
                 tiles.Add((x, y));
             }
         return tiles;
@@ -151,12 +154,20 @@ public static class Pasture
     /// <summary>
     /// Where the <paramref name="nth"/> Pokémon away on a job of this kind is seen at its work (plan 35 · BN6): under the
     /// orchard's trees, wading in the hot spring's pool. Null for a job done out of sight (an errand in town, an Egg in the
-    /// nursery's shed, a dig inside the cave).
+    /// nursery, a dig inside the cave: a basket and a cart stand for those two, <see cref="ThingOf"/>).
     /// </summary>
     public static (int X, int Y)? WorkerPlace(JobKind kind, int nth) => kind switch
     {
         JobKind.Orchard when nth <= OrchardTo - OrchardFrom => (OrchardFrom + nth, OrchardRow),
         JobKind.HotSpring when nth < SpringPool.Count => SpringPool[nth],
+        _ => null
+    };
+
+    /// <summary>The thing of the map that stands for everyone away on a job done out of sight, its place and its script: the nursery's basket, the cave's cart.</summary>
+    public static (string Type, int X, int Y, string Script)? ThingOf(JobKind kind) => kind switch
+    {
+        JobKind.Nursery => (NPC.NurseryBasketType, BasketX, BasketY, "PastureNursery"),
+        JobKind.Cave => (NPC.CaveCartType, CartX, CartY, "PastureCart"),
         _ => null
     };
 

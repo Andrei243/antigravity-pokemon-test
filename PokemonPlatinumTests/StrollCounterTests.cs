@@ -129,12 +129,14 @@ public class StrollCounterTests
         foreach (var course in StrollCounter.Courses)
         {
             var region = RegionDatabase.Get(course.Region)!;
-            var habitats = Habitats.Of(region)!;
-            Assert.NotNull(habitats);
+            var habitats = Habitats.Of(region);
+            // (Galar has no Town Map to make a habitats file by: its open places' own zones are asked)
+            var zones = habitats == null ? ZonesOf(region.Folder) : null;
+            Assert.True(habitats != null || zones!.Count > 0, $"{region.Id} has no wild Pokémon to ask of");
             foreach (string species in course.Species)
             {
                 Assert.NotNull(PokemonDatabase.Get(species));
-                if (!habitats.Of(species).Any(h => (h.Ways & HabitatWays.Grass) != 0))
+                if (zones != null ? !zones.Contains(species) : !habitats!.Of(species).Any(h => (h.Ways & HabitatWays.Grass) != 0))
                     misses.Add($"{species} of {course.Id}");
             }
             Assert.All(course.Finds, item => Assert.NotNull(ItemDatabase.Get(item)));
@@ -142,6 +144,40 @@ public class StrollCounterTests
         }
         Assert.True(misses.Count == 0, "met in none of their region's grass: " + string.Join(", ", misses));
         Assert.Equal(StrollCounter.Courses.Count, StrollCounter.Courses.Select(c => c.Id).Distinct().Count());
+        // Two to every region of the chain with maps of its own, each with a name; the regions beside it have none
+        foreach (var region in RegionDatabase.All.Where(r => !r.Side && !r.IsHub && r.File != null))
+            Assert.Equal(2, StrollCounter.Courses.Count(c => c.Region == region.Id));
+        Assert.All(StrollCounter.Courses, c => Assert.DoesNotContain("stroll.course", Text.Of($"stroll.course.{c.Id}")));
+        Assert.DoesNotContain(StrollCounter.Courses, c => c.Region == RegionDatabase.Hisui);
+    }
+
+    // The species of every wild zone of an open region's places
+    private static System.Collections.Generic.HashSet<string> ZonesOf(string folder)
+    {
+        var found = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+        foreach (string file in Directory.GetFiles(GameDataFiles.PathOf(Path.Combine("world3d", folder, "places")), "*.json"))
+            foreach (var zone in System.Text.Json.JsonSerializer.Deserialize<PokemonPlatinumEngine.OpenWorld.OpenPlaceFile>(File.ReadAllText(file), GameDataFiles.Json)!.Zones)
+                foreach (var slot in zone.Slots) found.Add(slot.Species);
+        return found;
+    }
+
+    [Fact]
+    public void TheListOfCoursesFollowsTheCursorThroughAllOfThem()
+    {
+        var save = new StrollSave { StridesEver = 1000 };
+        StrollCounter.Put(save, Bidoof(), "sinnoh_meadow");
+        var screen = new StrollCounterScreen();
+        screen.Open(save, null, 1, _ => true, _ => null);
+        screen.Move(0, 1);
+        screen.Move(0, 1);
+        screen.Confirm(); // COURSE
+        Assert.Equal(StrollPage.Courses, screen.Page);
+        for (int i = 0; i < screen.Courses.Count + 3; i++)
+        {
+            Assert.InRange(screen.Cursor, screen.FirstCourse, screen.FirstCourse + StrollCounterScreen.VisibleCourses - 1);
+            Assert.InRange(screen.FirstCourse, 0, Math.Max(0, screen.Courses.Count - StrollCounterScreen.VisibleCourses));
+            screen.Move(0, 1);
+        }
     }
 
     [Fact]
@@ -167,6 +203,7 @@ public class StrollCounterTests
         Assert.Equal(StrollCounter.MetPlace, caught.MetLocation);
         Assert.Single(save.Caught);
         Assert.Equal(before, Dice.New().Next());
+        Assert.Equal("Kanto", save.Caught[0].ToPokemon().Region);
     }
 
     // ------------------------------------------------------------------ in the game
@@ -272,9 +309,24 @@ public class StrollCounterTests
             Assert.Equal(ids.Count, ids.Distinct().Count());
             Assert.DoesNotContain(Guid.Empty, ids);
 
+            // A level of a stroll's that its species evolves at plays the evolution at the PC (Starly at 14)
+            game.Boxes.Remove(game.Boxes.All.Single(p => p.Id == starly.Id));
+            var ready = new Pokemon(PokemonDatabase.Get("Starly")!, 13);
+            Assert.True(StrollCounter.Put(game.Stroll, ready, "sinnoh_meadow"));
+            for (int i = 0; i < 20 * StrollCounter.StridesToALevel; i++) StrollCounter.Step(game.Stroll);
+            Assert.Equal(1, game.StrollAct("back").Result);
+            game.StrollAct("caught");
+            for (int i = 0; i < 60 * 60 && !(game.State == GameState.Overworld && i > 60); i++)
+            {
+                InputManager.Feed(i % 20 == 0 ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None);
+                engine.Update(1f / 60f);
+            }
+            InputManager.Feed(null);
+            Assert.Contains(game.Boxes.All, p => p.Species.Name == "Staravia" && p.Level == 14);
+
             // A save of it all reads back with the same counter
             var data = game.BuildSave();
-            Assert.Equal(100, data.Stroll!.StridesEver);
+            Assert.Equal(200, data.Stroll!.StridesEver);
         }
         finally
         {

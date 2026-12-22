@@ -25,7 +25,9 @@ public enum FriendshipEvent
     /// <summary>A mark a battle left cleaned off its coat (plan 35 · BN1, ours), once a day.</summary>
     Groomed,
     /// <summary>A drink with the player at a café (plan 43 · LF9, ours), once a day at each café.</summary>
-    Cafe
+    Cafe,
+    /// <summary>A round played with it in the close-up (plan 35 · BN8, ours), once a day.</summary>
+    Played
 }
 
 /// <summary>
@@ -66,6 +68,8 @@ public static class FriendshipRules
         FriendshipEvent.Groomed => (2, 1, 1),
         // A café's drink (plan 43 · LF9): as much as a grooming, once a day at each café
         FriendshipEvent.Cafe => (2, 1, 1),
+        // A day's play in the close-up (plan 35 · BN8): as much as a grooming
+        FriendshipEvent.Played => (2, 1, 1),
         _ => (0, 0, 0)
     };
 

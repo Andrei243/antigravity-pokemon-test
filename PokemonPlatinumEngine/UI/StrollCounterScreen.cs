@@ -60,6 +60,11 @@ public sealed class StrollCounterScreen
     /// <summary>The courses it may walk now.</summary>
     public IReadOnlyList<StrollCourse> Courses => StrollCounter.Open(Save.StridesEver, entered);
 
+    /// <summary>How many courses show at once, and the first that does: the list follows the cursor.</summary>
+    public const int VisibleCourses = 8;
+    public int FirstCourse => Page == StrollPage.Courses ? UiNav.Window(firstCourse, Math.Min(Cursor, Math.Max(0, Courses.Count - 1)), Courses.Count, VisibleCourses) : 0;
+    private int firstCourse;
+
     /// <summary>The three choices of a meet, in order.</summary>
     public static readonly IReadOnlyList<StrollMove> Moves = new[] { StrollMove.Strike, StrollMove.Dodge, StrollMove.Catch };
 
@@ -116,6 +121,7 @@ public sealed class StrollCounterScreen
         int step = Page is StrollPage.Seek or StrollPage.Meet ? dx : dy;
         if (step == 0) return;
         Cursor = UiNav.Wrap(Math.Min(Cursor, CountOn(Page) - 1), Math.Sign(step), CountOn(Page));
+        firstCourse = FirstCourse;
         AudioManager.PlaySound("cursor");
     }
 
@@ -188,6 +194,8 @@ public sealed class StrollCounterScreen
             case StrollRow.Course:
                 Page = StrollPage.Courses;
                 Cursor = Math.Max(0, Courses.ToList().FindIndex(c => c.Id == Save.Course));
+                firstCourse = 0;
+                firstCourse = FirstCourse;
                 Message = null;
                 AudioManager.PlaySound("select");
                 return;
