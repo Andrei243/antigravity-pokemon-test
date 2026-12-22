@@ -14,6 +14,7 @@
 # by rays, hammered smooth), acorn, cup.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -281,6 +282,24 @@ def add_acorns(k, tree, arms, legs):
         m.tint(k, f"boss{nm}", (V, F), mix(np.tile(srgb(RIDGE), (len(V), 1)), BARK, smoothstep(0.3, -0.6, (V[:, 2] - c[2]) / 0.062)), f"leg{nm}", surface="leaf")
 
 
+NOD = {"head": 0.35, "body": 0.4, "root": 0.25}
+
+
+def lean():
+    """The head nods about half as far as its bone does, so that the cap never comes down over the face: whatever hangs on that
+    bone (face, cap, beard, the eyes in every state) hangs on the same three in the same shares. The eye on the far side of
+    the nose stands a little out of its socket, or the nose hides it from before as soon as the head goes down."""
+    way = np.array([[math.cos(math.radians(YAW)), -math.sin(math.radians(YAW)), 0], [math.sin(math.radians(YAW)), math.cos(math.radians(YAW)), 0], [0, 0, 1]]) @ (-0.01, -0.01, -0.01)
+    for o in bpy.data.objects:
+        if o.type != "MESH": continue
+        G = o.vertex_groups; h = G["head"].index; on = [v.index for v in o.data.vertices if any(g.group == h and g.weight > 0 for g in v.groups)]
+        if on:
+            for bone, share in NOD.items(): G[bone].add(on, share, "REPLACE")
+        if o.name.startswith("eyes."):
+            for v in o.data.vertices:
+                if v.co.x < 0: v.co += Vector(way)
+
+
 def stejaron(src, out):
     k = Kit(src, coat="leaf")
     add_body(k)
@@ -300,7 +319,7 @@ def stejaron(src, out):
         return mix(S, "#17100B", ((np.abs(L[:, 2] - (-0.115 - 2.6 * L[:, 0] ** 2)) < 0.0075) & (ax < 0.092) & front) * 0.95)
     m.build(k, face, voxel=0.0104, smooth=2, band=0.005, wband=0.03, name="face")
     b.lights(k, [(s, H.at(0.074 * s, -0.12, 0.028), H.way(0.34 * s, -1, 0.0)) for s in (1, -1)], (0.052, 0.031), [(-0.95, -0.45), (-0.4, -0.85), (0.4, -0.8), (0.95, -0.1), (0.85, 0.5), (0.3, 0.45), (-0.4, 0.05), (-0.9, -0.15)], GLOW, LIGHT, "#6A5946", "#150E09", surface="face", deep=0.02, core="#FFF0B8")
-    k.export(out)
+    lean(); k.export(out)
 
 
 if __name__ == "__main__":

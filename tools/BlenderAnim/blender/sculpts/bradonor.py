@@ -330,9 +330,10 @@ def add_beard(k):
 
 
 # ==== eyes that are lamps ===========================================================================================================
-def lights(k, places, half, outline, glow, light, lid, ink, cut=(0.1, 0.62), deep=0.02, core="#F2FEFF", up=(0, 0, 1.0), surface=None, rim=None, bone="head"):
+def lights(k, places, half, outline, glow, light, lid, ink, cut=(0.1, 0.62), deep=0.02, core="#F2FEFF", up=(0, 0, 1.0), surface=None, rim=None, bone="head", stout=1.0, crack=None):
     """Eyes that give their own light: a bead of an outline (u outward, v up, in halves) set at each place (side, point, the
-    way it looks), a paler heart in it; lids of the face's own colour close over them. cut: the slant of the lid when fierce."""
+    way it looks), a paler heart in it; lids of the face's own colour close over them. cut: the slant of the lid when fierce. stout: how
+    much thicker the line of a closed eye is; crack: the light that comes through it (none: a line of ink)."""
     P, F, _ = k.surfaces[surface or k.name]; tree = BVHTree.FromPolygons(P.tolist(), F); up = np.array(up)
     O = spline([(a, b, 0) for a, b in outline], n=26, closed=True)[:, :2]
     LINES = {"Shut": [[(-0.92, 0.1), (-0.45, -0.25), (0.1, -0.35), (0.55, -0.22), (0.95, 0.14)]], "Smile": [[(-0.9, -0.3), (-0.45, 0.2), (0.0, 0.36), (0.45, 0.2), (0.9, -0.3)]],
@@ -357,7 +358,7 @@ def lights(k, places, half, outline, glow, light, lid, ink, cut=(0.1, 0.62), dee
                 continue
             k.add(f"lid{s}", bead(q, n, x, y, s, 1.04, O), lid, bone, fuse=False, surface="leaf")
             for i, L in enumerate(LINES[state]):
-                k.add(f"crease{i}{s}", outward(tube([q + x * a * s * half[0] + y * b * half[1] + n * deep * (0.82 - 0.5 * (a * a + b * b)) for a, b in L], [half[0] * 0.045] + [half[0] * 0.085] * (len(L) - 2) + [half[0] * 0.045], seg=6, per=4)), ink, bone, fuse=False)
+                k.add(f"crease{i}{s}", outward(tube([q + x * a * s * half[0] + y * b * half[1] + n * deep * (0.82 - 0.5 * (a * a + b * b)) for a, b in L], [half[0] * 0.045 * stout] + [half[0] * 0.085 * stout] * (len(L) - 2) + [half[0] * 0.045 * stout], seg=6, per=4)), ink, bone, fuse=False, glow=crack)
     k.eye_states(lay, surface=surface)
 
 
@@ -370,7 +371,7 @@ def bradonor(src, out):
         S[dark] = C[dark]
         return S
     m.build(k, wood, voxel=0.0122, smooth=2, band=0.008, wband=0.03)
-    lights(k, [(s, (0.09 * s, -0.27, 1.088), (0.3 * s, -1, 0.05)) for s in (1, -1)], (0.073, 0.048), [(-0.95, -0.35), (-0.5, -0.8), (0.2, -0.85), (0.85, -0.3), (1.0, 0.35), (0.6, 0.72), (-0.2, 0.42), (-0.8, 0.02)], GLOW, LIGHT, "#33463C", "#0E1816", deep=0.022)
+    lights(k, [(s, (0.09 * s, -0.27, 1.088), (0.3 * s, -1, 0.05)) for s in (1, -1)], (0.073, 0.048), [(-0.95, -0.35), (-0.5, -0.8), (0.2, -0.85), (0.85, -0.3), (1.0, 0.35), (0.6, 0.72), (-0.2, 0.42), (-0.8, 0.02)], GLOW, LIGHT, "#33463C", "#B4F1FB", deep=0.022, stout=1.9, crack=LIGHT)
     k.export(out)
 
 
