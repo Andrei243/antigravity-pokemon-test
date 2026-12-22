@@ -1,0 +1,189 @@
+{
+  "people": {
+    "klara_station": {
+      "name": {
+        "en": [
+          "Klara"
+        ],
+        "text": [
+          "Klara"
+        ]
+      }
+    },
+    "avery_station": {
+      "name": {
+        "en": [
+          "Avery"
+        ],
+        "text": [
+          "Avery"
+        ]
+      }
+    },
+    "armor_porter": {
+      "name": {
+        "en": [
+          "Porter"
+        ],
+        "text": [
+          "Hamalul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The line runs under the sea the whole way from Wedgehurst. You'd never know it but for your ears."
+        ],
+        "text": [
+          "Linia merge pe sub mare tot drumul de la Wedgehurst. Nici n-ai ști, dacă nu ți s-ar înfunda urechile."
+        ]
+      }
+    },
+    "armor_fisherwoman": {
+      "name": {
+        "en": [
+          "Fisherman"
+        ],
+        "text": [
+          "Pescar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Slowpoke fish off this beach all day with their tails in the water. They never catch a thing, and they never mind."
+        ],
+        "text": [
+          "Slowpoke pescuiesc toată ziua pe plaja asta, cu coada în apă. Nu prind niciodată nimic și nu le pasă deloc."
+        ]
+      }
+    },
+    "armor_beach_slowpoke": {
+      "name": {
+        "en": [
+          "Slowpoke"
+        ],
+        "text": [
+          "Slowpoke"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Slowpoke looks at you for a long time. Then it looks at the sea again."
+        ],
+        "text": [
+          "Slowpoke se uită lung la tine. Apoi se uită iar la mare."
+        ]
+      }
+    },
+    "dojo_student_gate": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Up the steps is the Master Dojo. We sweep them every morning, all of us, the Master too when he can find his broom."
+        ],
+        "text": [
+          "Sus pe trepte e Dojoul Maestrului. Le măturăm în fiecare dimineață, cu toții, și Maestrul, când își găsește mătura."
+        ]
+      }
+    },
+    "dojo_student_posts": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Two hundred on the left arm, two hundred on the right. My Machoke counts for me. I think it skips some."
+        ],
+        "text": [
+          "Două sute cu stânga, două sute cu dreapta. Îmi numără Machoke. Cred că mai sare peste câteva."
+        ]
+      }
+    },
+    "dojo_student_yard": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Honey does the cooking, the accounts, the roof and the lessons nobody else will teach. We say the dojo's his. It's hers."
+        ],
+        "text": [
+          "Honey gătește, ține socotelile, repară acoperișul și predă lecțiile pe care nu le vrea nimeni. Zicem că dojoul e al lui. E al ei."
+        ]
+      }
+    },
+    "armor_gethin": {
+      "dialog": {
+        "en": [
+          "Fresh off the train? Then you won't mind if I see how you stand!",
+          "You stand like a mountain. I ran into it."
+        ],
+        "text": [
+          "Abia ai coborât din tren? Atunci n-ai nimic împotrivă să văd cum stai pe picioare!",
+          "Stai ca un munte. M-am izbit de el."
+        ]
+      },
+      "before": {
+        "en": [
+          "Fresh off the train? Then you won't mind if I see how you stand!"
+        ],
+        "text": [
+          "Abia ai coborât din tren? Atunci n-ai nimic împotrivă să văd cum stai pe picioare!"
+        ]
+      },
+      "after": {
+        "en": [
+          "You stand like a mountain. I ran into it."
+        ],
+        "text": [
+          "Stai ca un munte. M-am izbit de el."
+        ]
+      }
+    },
+    "armor_tegan": {
+      "dialog": {
+        "en": [
+          "I came for the beach and stayed for the battles. Let's have one!",
+          "Worth missing a swim for!"
+        ],
+        "text": [
+          "Am venit pentru plajă și am rămas pentru lupte. Hai la una!",
+          "A meritat să pierd o baie în mare!"
+        ]
+      },
+      "before": {
+        "en": [
+          "I came for the beach and stayed for the battles. Let's have one!"
+        ],
+        "text": [
+          "Am venit pentru plajă și am rămas pentru lupte. Hai la una!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Worth missing a swim for!"
+        ],
+        "text": [
+          "A meritat să pierd o baie în mare!"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

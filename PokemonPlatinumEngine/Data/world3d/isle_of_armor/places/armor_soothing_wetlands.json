@@ -1,0 +1,82 @@
+{
+  // The Soothing Wetlands (plan 33 · GL8): the isle's middle, two pools joined by a brook under the way north and a third to the
+  // south, reeds round their edges and long wet grass between them. The ways from the fields, the beach, the forest and Challenge
+  // Road meet here. Our own place.
+  "markers": [
+    { "name": "wetlands_crossing", "at": [4, 2.73, 14], "yaw": 180 },
+    { "name": "wetlands_north", "at": [4, 2.42, -42], "yaw": 180 }
+  ],
+  "zones": [
+    {
+      "name": "wetlands_west",
+      "polygon": [[-54, -46], [-4, -46], [-3, 14], [-14, 26], [-52, 28]],
+      "minY": -2, "maxY": 7,
+      "slots": [
+        { "species": "Poliwag", "minLevel": 58, "maxLevel": 60, "weight": 18 },
+        { "species": "Poliwhirl", "minLevel": 60, "maxLevel": 62, "weight": 10 },
+        { "species": "Marill", "minLevel": 58, "maxLevel": 60, "weight": 15 },
+        { "species": "Azumarill", "minLevel": 61, "maxLevel": 63, "weight": 5 },
+        { "species": "Wooper", "minLevel": 58, "maxLevel": 60, "weight": 15 },
+        { "species": "Goomy", "minLevel": 59, "maxLevel": 61, "weight": 10, "weather": ["Rain", "Thunderstorm", "Fog"] },
+        { "species": "Tangela", "minLevel": 60, "maxLevel": 62, "weight": 8 },
+        { "species": "Chewtle", "minLevel": 58, "maxLevel": 60, "weight": 10 },
+        { "species": "Psyduck", "minLevel": 58, "maxLevel": 60, "weight": 12 }
+      ],
+      "rustle": [
+        { "species": "Azurill", "minLevel": 58, "maxLevel": 58, "weight": 10 },
+        { "species": "Croagunk", "minLevel": 59, "maxLevel": 61, "weight": 20 },
+        { "species": "Bulbasaur", "minLevel": 58, "maxLevel": 60, "weight": 4 }
+      ],
+      "density": 2, "cap": 5
+    },
+    {
+      "name": "wetlands_east",
+      "polygon": [[8, -48], [54, -48], [54, 44], [8, 44], [5, 18], [12, 6]],
+      "minY": -2, "maxY": 7,
+      "slots": [
+        { "species": "Slowpoke-Galar", "minLevel": 58, "maxLevel": 61, "weight": 18 },
+        { "species": "Poliwag", "minLevel": 58, "maxLevel": 60, "weight": 14 },
+        { "species": "Quagsire", "minLevel": 61, "maxLevel": 63, "weight": 6 },
+        { "species": "Barboach", "minLevel": 58, "maxLevel": 60, "weight": 8 },
+        { "species": "Croagunk", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Venipede", "minLevel": 58, "maxLevel": 60, "weight": 10 },
+        { "species": "Shinx", "minLevel": 58, "maxLevel": 60, "weight": 12 },
+        { "species": "Sliggoo", "minLevel": 62, "maxLevel": 64, "weight": 3, "weather": ["Rain", "Thunderstorm"] },
+        { "species": "Drednaw", "minLevel": 62, "maxLevel": 64, "weight": 4 }
+      ],
+      "rustle": [
+        { "species": "Squirtle", "minLevel": 58, "maxLevel": 60, "weight": 4 },
+        { "species": "Exeggcute", "minLevel": 59, "maxLevel": 61, "weight": 15 },
+        { "species": "Happiny", "minLevel": 58, "maxLevel": 60, "weight": 8 }
+      ],
+      "density": 2, "cap": 5
+    }
+  ],
+  "people": [
+    { "name": "wetlands_painter", "at": [9, 2.93, 18], "yaw": 300, "look": "artist", "displayName": "Artist", "lines": ["I came to paint the pools at dawn. Then a Psyduck stood in front of them. It's in every picture now."] },
+    { "name": "wetlands_student", "at": [-14, 2.68, 30], "yaw": 180, "look": "blackbelt", "displayName": "Dojo Student", "lines": ["North is Challenge Road. The Tower of Waters is at its top, and its door only opens for a student the Master has sent."] },
+    { "name": "armor_carys", "at": [0, 2.45, -26], "yaw": 180, "trainer": "galar_battle_girl_carys", "lines": ["Wet socks build character. So do battles. Ready?", "My socks are wet AND I lost. So much character!"], "sight": { "length": 8, "angle": 50 } },
+    { "name": "armor_osian", "at": [30, 2.95, 8], "yaw": 270, "trainer": "galar_bug_catcher_osian", "lines": ["Everything that buzzes on this isle buzzes here! Look what I caught!", "They'll buzz louder next time."], "sight": { "length": 8, "angle": 50 } }
+  ],
+  "monuments": [
+    { "name": "reeds on the west pool's shore", "kind": "reeds", "min": [-52, 2.82, -6], "max": [-46, 4.62, 12] },
+    { "name": "reeds on the west pool's south shore", "kind": "reeds", "min": [-38, 2.47, 22], "max": [-22, 4.17, 27] },
+    { "name": "reeds on the east pool's shore", "kind": "reeds", "min": [40, 3.46, -46], "max": [54, 5.36, -38] },
+    { "name": "reeds on the east pool's west shore", "kind": "reeds", "min": [7, 2.45, -34], "max": [11, 4.15, -22] },
+    { "name": "reeds by the south pool", "kind": "reeds", "min": [42, 2.85, 18], "max": [47, 4.55, 32] }
+  ],
+  "trees": [
+    { "at": [-48, -34], "kind": "round", "size": 1.2 },
+    { "at": [-20, -36], "kind": "round", "size": 1.1 },
+    { "at": [-52, 20], "kind": "round", "size": 1.2 },
+    { "at": [12, 38], "kind": "round", "size": 1 },
+    { "at": [48, 40], "kind": "round", "size": 1.1 },
+    { "at": [50, -44], "kind": "round", "size": 1.2 },
+    { "at": [14, -44], "kind": "round", "size": 1 }
+  ],
+  "groves": [
+    { "name": "the trees on the west bank", "polygon": [[-65, -26], [-58, -26], [-57, 12], [-65, 12]], "spacing": 5, "fill": 0.75, "pines": 0.3, "size": [0.9, 1.3], "seed": 821 },
+    { "name": "the trees on the east bank, north", "polygon": [[58, -58], [66, -58], [65, -13], [59, -13]], "spacing": 5, "fill": 0.75, "pines": 0.3, "size": [0.9, 1.3], "seed": 822 },
+    { "name": "the trees on the east bank, south", "polygon": [[59, 13], [66, 13], [65, 66], [59, 66]], "spacing": 5, "fill": 0.75, "pines": 0.3, "size": [0.9, 1.3], "seed": 823 }
+  ]
+}

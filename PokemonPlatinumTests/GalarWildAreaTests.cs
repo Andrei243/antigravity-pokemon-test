@@ -26,7 +26,7 @@ namespace PokemonPlatinumTests;
 public class GalarWildAreaTests
 {
     private static Region Region => RegionDatabase.Get(RegionDatabase.Galar)!;
-    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single());
+    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == "Galar"));
     private static string Folder => Path.Combine(Repository.Root, "PokemonPlatinumEngine", "Data", "world3d", "galar");
 
     private static readonly string[] WildArea =
@@ -216,7 +216,7 @@ public class GalarWildAreaTests
         var story = new StoryState();
         StoryMigration.BeginNewGame(story, ScriptLibrary.Default);
         story.SetVar("VAR_GALAR_STORY", 10);
-        var open = OpenRegions.Load(Region).Single();
+        var open = OpenRegions.Load(Region).Single(m => m.Name == "Galar");
         var rooms = MapDatabase.Fresh();
         HeadlessScriptHost Play(string file, string script, string? room = null)
         {

@@ -1,0 +1,27 @@
+{
+  // Honeycalm Island (plan 33 · GL8): an islet in the south-west of the Workout Sea with one great tree, come to over the water on
+  // the Rotom Bike. Our own place.
+  "markers": [
+    { "name": "honeycalm_island", "at": [-140, 1.4, 140], "yaw": 225 }
+  ],
+  "zones": [
+    {
+      "name": "honeycalm_island",
+      "polygon": [[-166, 136], [-150, 130], [-134, 138], [-132, 156], [-146, 166], [-164, 160]],
+      "minY": 0.2, "maxY": 10,
+      "slots": [
+        { "species": "Combee", "minLevel": 59, "maxLevel": 61, "weight": 30 },
+        { "species": "Vespiquen", "minLevel": 62, "maxLevel": 64, "weight": 6 },
+        { "species": "Heracross", "minLevel": 61, "maxLevel": 63, "weight": 6 },
+        { "species": "Applin", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Exeggcute", "minLevel": 60, "maxLevel": 62, "weight": 10 }
+      ],
+      "density": 4, "cap": 4
+    }
+  ],
+  "trees": [
+    { "at": [-150, 150], "kind": "round", "size": 2.6, "trunk": true },
+    { "at": [-158, 144], "kind": "round", "size": 0.8 },
+    { "at": [-142, 158], "kind": "round", "size": 0.8 }
+  ]
+}

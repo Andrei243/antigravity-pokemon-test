@@ -1,0 +1,51 @@
+{
+  "people": {
+    "armor_huw": {
+      "dialog": {
+        "en": [
+          "Shh! ...Too late. Whatever it was, it's gone. You owe me a battle.",
+          "Quits, then. And quietly, please."
+        ],
+        "text": [
+          "Șșt! ...Prea târziu. Orice ar fi fost, s-a dus. Îmi ești dator cu o luptă.",
+          "Suntem chit, atunci. Și în liniște, te rog."
+        ]
+      },
+      "before": {
+        "en": [
+          "Shh! ...Too late. Whatever it was, it's gone. You owe me a battle."
+        ],
+        "text": [
+          "Șșt! ...Prea târziu. Orice ar fi fost, s-a dus. Îmi ești dator cu o luptă."
+        ]
+      },
+      "after": {
+        "en": [
+          "Quits, then. And quietly, please."
+        ],
+        "text": [
+          "Suntem chit, atunci. Și în liniște, te rog."
+        ]
+      }
+    },
+    "lagoon_couple": {
+      "name": {
+        "en": [
+          "Gentleman"
+        ],
+        "text": [
+          "Domn"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "We proposed to each other right here, forty years ago, both at once. Neither of us heard the other."
+        ],
+        "text": [
+          "Ne-am cerut în căsătorie chiar aici, acum patruzeci de ani, amândoi deodată. Niciunul nu l-a auzit pe celălalt."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

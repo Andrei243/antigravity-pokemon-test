@@ -1,0 +1,44 @@
+{
+  // What is cut through the isle's two ridges and what stands on it (plan 33 · GL8), our own shapes: Brawlers' Cave from
+  // Challenge Beach to Loop Lagoon with a chamber half way, the Warm-Up Tunnel from the Forest of Focus to Potbottom
+  // Desert, wide at its middle; the desert's mesas, and the stacks off the beach
+  "carves": [
+    { "kind": "capsules", "name": "Brawlers' Cave", "points": [[-92, 4.6, -10], [-92, 4.6, -30], [-102, 4.6, -46], [-96, 4.6, -62], [-90, 4.4, -80]], "radius": 2.8, "floor": 2.8 },
+    { "kind": "ellipsoid", "name": "the brawlers' chamber", "centre": [-103, 4.5, -45], "radii": [13, 6, 9], "floor": 2.8 },
+    { "kind": "capsules", "name": "the Warm-Up Tunnel", "points": [[104, 4.7, 56], [104, 4.7, 72], [110, 4.7, 80], [106, 4.5, 98]], "radius": 2.8, "floor": 2.9 },
+    { "kind": "ellipsoid", "name": "the tunnel's middle", "centre": [108, 4.5, 77], "radii": [11, 5, 6], "floor": 2.9 }
+  ],
+  "additions": [
+    { "kind": "capsules", "name": "the desert's rock arch", "points": [[121, 1, 107], [121.5, 4.5, 106.6], [119.5, 7.6, 106], [116, 9, 105.4], [112.5, 8, 104.8], [110.4, 5, 104.2], [110, 1, 104]], "radius": 1.6 },
+    { "kind": "ellipsoid", "name": "the arch's heavier foot", "centre": [121, 2, 107], "radii": [3, 3.4, 2.6] },
+    { "kind": "ellipsoid", "name": "a stack off Challenge Beach", "centre": [-146, -2, 22], "radii": [4, 11, 3.4] },
+    { "kind": "ellipsoid", "name": "its shoulder", "centre": [-142.5, -2, 24], "radii": [3, 5, 3] },
+    { "kind": "ellipsoid", "name": "a lower stack off Challenge Beach", "centre": [-138, -2, 94], "radii": [3.4, 7, 3] },
+    { "kind": "ellipsoid", "name": "a stack in the lagoon's mouth", "centre": [-150, -2, -114], "radii": [4, 10, 3.6] },
+    { "kind": "ellipsoid", "name": "a stack off the lowlands", "centre": [174, -2, -84], "radii": [5, 12, 4] },
+    { "kind": "ellipsoid", "name": "its shoulder in the sea", "centre": [170, -2, -81], "radii": [3, 6, 3] },
+    // Boulders come down from the cliffs
+    { "kind": "ellipsoid", "name": "a boulder, 1", "centre": [-40, 3, -24], "radii": [2.4, 1.9, 2.2] },
+    { "kind": "ellipsoid", "name": "a boulder, 2", "centre": [-46, 3, -19], "radii": [1.4, 1.1, 1.3] },
+    { "kind": "ellipsoid", "name": "a boulder, 3", "centre": [-108, 3, -14], "radii": [2.2, 1.8, 2] },
+    { "kind": "ellipsoid", "name": "a boulder, 4", "centre": [-116, 3, -10], "radii": [1.4, 1.1, 1.3] },
+    { "kind": "ellipsoid", "name": "a boulder, 5", "centre": [-74, 3, -76], "radii": [2.6, 2.1, 2.3] },
+    { "kind": "ellipsoid", "name": "a boulder, 6", "centre": [-68, 3, -81], "radii": [1.5, 1.2, 1.4] },
+    { "kind": "ellipsoid", "name": "a boulder, 7", "centre": [72, 3, -104], "radii": [2.8, 2.2, 2.5] },
+    { "kind": "ellipsoid", "name": "a boulder, 8", "centre": [70, 3, -96], "radii": [1.6, 1.3, 1.4] },
+    { "kind": "ellipsoid", "name": "a boulder, 9", "centre": [70, 3, -70], "radii": [2.2, 1.8, 2] },
+    { "kind": "ellipsoid", "name": "a boulder, 10", "centre": [78, 3, -28], "radii": [1.8, 1.4, 1.6] },
+    { "kind": "ellipsoid", "name": "a boulder, 11", "centre": [142, 3, 58], "radii": [2.4, 1.9, 2.2] },
+    { "kind": "ellipsoid", "name": "a boulder, 12", "centre": [136, 3, 61], "radii": [1.5, 1.2, 1.4] },
+    { "kind": "ellipsoid", "name": "a boulder, 13", "centre": [74, 3, 96], "radii": [2.2, 1.8, 2] },
+    { "kind": "ellipsoid", "name": "a boulder, 14", "centre": [80, 3, 92], "radii": [1.3, 1, 1.2] },
+    { "kind": "ellipsoid", "name": "a boulder, 15", "centre": [-16, 3, -44], "radii": [2, 1.6, 1.8] },
+    { "kind": "ellipsoid", "name": "a boulder, 16", "centre": [50, 3, -46], "radii": [2.2, 1.8, 2] },
+    { "kind": "ellipsoid", "name": "a boulder, 17", "centre": [-84, 3, 64], "radii": [1.8, 1.4, 1.6] },
+    { "kind": "ellipsoid", "name": "a boulder, 18", "centre": [-60, 3, -94], "radii": [2.2, 1.8, 2] },
+    { "kind": "ellipsoid", "name": "a boulder, 19", "centre": [14, 3, 60], "radii": [1.2, 1, 1.1] },
+    { "kind": "ellipsoid", "name": "a boulder, 20", "centre": [90, 3, -128], "radii": [2.6, 2.1, 2.3] },
+    { "kind": "ellipsoid", "name": "a boulder, 21", "centre": [96, 3, -131], "radii": [1.5, 1.2, 1.4] },
+    { "kind": "ellipsoid", "name": "a boulder, 22", "centre": [134, 3, -100], "radii": [2, 1.6, 1.8] }
+  ]
+}

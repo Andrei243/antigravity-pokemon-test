@@ -1,0 +1,69 @@
+{
+  // The Forest of Focus (plan 33 · GL8): old broad trees over dark ground in the isle's east, walked round and not through. The
+  // way in from the wetlands forks in its middle: north to the Training Lowlands, south to the Warm-Up Tunnel's mouth. Our own.
+  "markers": [
+    { "name": "forest_west", "at": [66, 3, 1], "yaw": 90 },
+    { "name": "forest_fork", "at": [98, 3.16, 21], "yaw": 90 },
+    { "name": "tunnel_north", "at": [104, 2.95, 59], "yaw": 180 }
+  ],
+  "zones": [
+    {
+      "name": "forest_north",
+      "polygon": [[70, -30], [148, -30], [148, 12], [112, 12], [96, 14], [70, -2]],
+      "minY": 0, "maxY": 7,
+      "slots": [
+        { "species": "Pinsir", "minLevel": 60, "maxLevel": 62, "weight": 10 },
+        { "species": "Heracross", "minLevel": 60, "maxLevel": 62, "weight": 10 },
+        { "species": "Scyther", "minLevel": 60, "maxLevel": 62, "weight": 10 },
+        { "species": "Applin", "minLevel": 58, "maxLevel": 60, "weight": 12 },
+        { "species": "Fomantis", "minLevel": 58, "maxLevel": 60, "weight": 14 },
+        { "species": "Shelmet", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Karrablast", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Zorua", "minLevel": 60, "maxLevel": 62, "weight": 3 },
+        { "species": "Lurantis", "minLevel": 62, "maxLevel": 64, "weight": 4 }
+      ],
+      "rustle": [
+        { "species": "Larvesta", "minLevel": 60, "maxLevel": 62, "weight": 2 },
+        { "species": "Emolga", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Dottler", "minLevel": 58, "maxLevel": 60, "weight": 15 }
+      ],
+      "density": 2, "cap": 5
+    },
+    {
+      "name": "forest_south",
+      "polygon": [[70, 8], [94, 24], [99, 62], [109, 62], [108, 34], [148, 16], [148, 62], [70, 62]],
+      "minY": 0, "maxY": 7,
+      "slots": [
+        { "species": "Foongus", "minLevel": 58, "maxLevel": 60, "weight": 16 },
+        { "species": "Amoonguss", "minLevel": 61, "maxLevel": 63, "weight": 6 },
+        { "species": "Petilil", "minLevel": 58, "maxLevel": 60, "weight": 14 },
+        { "species": "Bouffalant", "minLevel": 61, "maxLevel": 63, "weight": 6 },
+        { "species": "Ralts", "minLevel": 58, "maxLevel": 60, "weight": 8, "weather": ["Fog", "Cloudy"] },
+        { "species": "Oranguru", "minLevel": 61, "maxLevel": 63, "weight": 4, "time": "Night" },
+        { "species": "Passimian", "minLevel": 61, "maxLevel": 63, "weight": 4, "time": "Day" },
+        { "species": "Venipede", "minLevel": 58, "maxLevel": 60, "weight": 14 },
+        { "species": "Pikachu", "minLevel": 59, "maxLevel": 61, "weight": 6 }
+      ],
+      "rustle": [
+        { "species": "Comfey", "minLevel": 60, "maxLevel": 62, "weight": 4 },
+        { "species": "Orbeetle", "minLevel": 62, "maxLevel": 64, "weight": 4 },
+        { "species": "Tangela", "minLevel": 60, "maxLevel": 62, "weight": 14 }
+      ],
+      "density": 2, "cap": 5
+    }
+  ],
+  "people": [
+    { "name": "forest_student", "at": [92, 3.03, 18], "yaw": 120, "look": "blackbelt", "displayName": "Dojo Student", "lines": ["Shut your eyes in here and count the sounds. When you've lost count, you're focusing. That's the lesson. I've never passed it."] },
+    { "name": "forest_lady", "at": [110, 3.36, 30], "yaw": 270, "look": "lady", "displayName": "Lady", "lines": ["Straight south there's a tunnel under the ridge, and on the other side a desert. On an isle this size! I sat down when I saw it."] },
+    { "name": "armor_elin", "at": [118, 2.88, -10], "yaw": 200, "trainer": "galar_picnicker_elin", "lines": ["There's a picnic at stake here, and I only packed for one!", "Go on then, have a sandwich."], "sight": { "length": 8, "angle": 50 } }
+  ],
+  "trees": [
+    { "at": [100, -34], "kind": "round", "size": 1.3 }
+  ],
+  "groves": [
+    { "name": "the forest, north-west", "polygon": [[72, -28], [112, -28], [113, -14], [104, 0], [95, 10], [84, -3], [72, -7]], "spacing": 6.5, "fill": 0.8, "pines": 0.12, "size": [1.1, 1.7], "seed": 831, "trunks": true },
+    { "name": "the forest, south-west", "polygon": [[72, 10], [82, 13], [92, 27], [98, 44], [98, 58], [72, 60]], "spacing": 6.5, "fill": 0.8, "pines": 0.12, "size": [1.1, 1.7], "seed": 832, "trunks": true },
+    { "name": "the forest, east", "polygon": [[126, -28], [146, -28], [146, 56], [111, 56], [111, 38], [106, 24], [118, 10], [126, -10]], "spacing": 6.5, "fill": 0.8, "pines": 0.12, "size": [1.1, 1.7], "seed": 833, "trunks": true },
+    { "name": "the trees on the tunnel's ridge", "polygon": [[72, 71], [166, 70], [166, 79], [72, 80]], "spacing": 6, "fill": 0.7, "pines": 0.5, "size": [0.9, 1.3], "seed": 834 }
+  ]
+}

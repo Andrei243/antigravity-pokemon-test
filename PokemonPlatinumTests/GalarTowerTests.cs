@@ -80,7 +80,8 @@ public class GalarTowerTests
         Assert.Equal("galarWeald", Objectives.Current(story, RegionDatabase.Galar)?.Name);
         story.SetVar("VAR_GALAR_STORY", 47);
         story.Set("FLAG_GALAR_LEON_TOWER_WON");
-        Assert.Equal("galarFree", Objectives.Current(story, RegionDatabase.Galar)?.Name);
+        // (and then the line to the Isle of Armor, plan 33 · GL8)
+        Assert.Equal("galarArmorTrain", Objectives.Current(story, RegionDatabase.Galar)?.Name);
     }
 
     [Fact]

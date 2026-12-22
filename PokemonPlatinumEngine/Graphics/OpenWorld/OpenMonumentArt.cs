@@ -95,6 +95,11 @@ internal static partial class OpenMonumentArt
             case OpenMonumentKind.FrescoBlank: mason.FrescoBlank(); break;
             case OpenMonumentKind.WallRoots: mason.WallRoots(x0 + z0); break;
             case OpenMonumentKind.CarvedGate: mason.CarvedGate(); break;
+            case OpenMonumentKind.DojoGate: mason.DojoGate(); break;
+            case OpenMonumentKind.TrainingPost: mason.TrainingPost(); break;
+            case OpenMonumentKind.DojoHall: mason.DojoHall(); break;
+            case OpenMonumentKind.TowerOfDarkness: mason.TowerOfTheFist(waters: false); break;
+            case OpenMonumentKind.TowerOfWaters: mason.TowerOfTheFist(waters: true); break;
         }
         var toWorld = Matrix4x4.CreateRotationY(turn) * Matrix4x4.CreateTranslation((x0 + x1) / 2f, footY, (z0 + z1) / 2f);
         into.Append(mason.Mesh, toWorld);

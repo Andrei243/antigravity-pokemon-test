@@ -1,0 +1,28 @@
+{
+  // Brawlers' Cave (plan 33 · GL8): the way under the ridge from Challenge Beach to Loop Lagoon, with a chamber half way whose
+  // floor is worn flat by sparring. The land's own rock, cut by carve/caves.json. Our own place.
+  "markers": [
+    { "name": "brawlers_chamber", "at": [-102, 2.85, -45], "yaw": 180 }
+  ],
+  "zones": [
+    {
+      "name": "brawlers_cave",
+      "polygon": [[-114, -52], [-94, -52], [-92, -40], [-112, -38]],
+      "minY": 1, "maxY": 9,
+      "slots": [
+        { "species": "Whismur", "minLevel": 58, "maxLevel": 60, "weight": 16 },
+        { "species": "Loudred", "minLevel": 61, "maxLevel": 63, "weight": 8 },
+        { "species": "Woobat", "minLevel": 58, "maxLevel": 60, "weight": 16 },
+        { "species": "Roggenrola", "minLevel": 58, "maxLevel": 60, "weight": 14 },
+        { "species": "Boldore", "minLevel": 61, "maxLevel": 63, "weight": 8 },
+        { "species": "Salandit", "minLevel": 60, "maxLevel": 62, "weight": 8 },
+        { "species": "Swoobat", "minLevel": 62, "maxLevel": 64, "weight": 5 },
+        { "species": "Exploud", "minLevel": 63, "maxLevel": 64, "weight": 2 }
+      ],
+      "density": 6, "cap": 4
+    }
+  ],
+  "people": [
+    { "name": "cave_student", "at": [-108, 2.85, -42], "yaw": 120, "look": "blackbelt", "displayName": "Dojo Student", "lines": ["Shout in here and the cave shouts back, louder. That's how the Master taught me to be quiet."] }
+  ]
+}

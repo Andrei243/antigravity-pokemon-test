@@ -29,34 +29,31 @@ public class GalarSpeciesTests
     public static readonly Dictionary<string, string> Owed = Owe(Places,
         "Vikavolt", "Obstagoon",
         "Shiftry", "Cinccino", "Vileplume", "Bellossom", "Musharna",
-        "Goldeen", "Seaking", "Remoraid", "Octillery", "Shellder",
-        "Cloyster", "Feebas", "Milotic", "Wishiwashi",
-        
-        "Gigalith", 
+       
+        "Feebas", "Milotic",
         
         "Alcremie", "Cutiefly", "Ribombee",
         "Gourgeist", "Raichu",  "Vaporeon", "Jolteon",
            "Leafeon", "Glaceon",  "Flapple",
         "Appletun", "Espurr", "Meowstic", "Swirlix", "Slurpuff",  "Aromatisse", "Dewpider",
-        "Araquanid", "Wynaut", "Wobbuffet", "Chinchou", "Lanturn",         "Scraggy", "Scrafty", "Shuckle", "Barboach", "Whiscash",
-        "Salandit", "Salazzle", "Bonsly", "Sudowoodo", "Cleffa",
+        "Araquanid", "Wynaut", "Wobbuffet",         "Shuckle",
+        "Bonsly", "Sudowoodo", "Cleffa",
         "Clefairy", "Clefable", "Togepi", "Togetic", "Togekiss",
         "Whimsicott", "Gothita", "Gothorita", "Gothitelle", "Solosis",
         "Duosion", "Reuniclus", "Escavalier", "Accelgor",
         "Litwick", "Lampent", "Chandelure", "Sableye",
         "Mawile", "Maractus", "Sigilyph",  "Mimikyu", 
-        "Frillish", "Jellicent", 
             
         "Heliolisk", "Hawlucha",   
         "Honedge", "Doublade", "Aegislash", 
-        "Sinistea", "Polteageist", "Trevenant", "Oranguru",
-        "Passimian", "Falinks", "Drampa", "Turtonator",
-        "Mantyke", "Mantine", 
+        "Polteageist", "Trevenant",
+        "Drampa", "Turtonator",
+        
         "Dhelmise", "Lunatone", "Solrock", "Mime Jr.", "Mr. Mime", "Mr. Rime",
-        "Rotom", "Ditto", "Dracozolt",
+        "Rotom", "Dracozolt",
         "Arctozolt", "Dracovish", "Arctovish", "Charmander", "Charmeleon", "Charizard", "Type: Null", "Silvally",
         "Deino", "Zweilous", "Hydreigon", 
-        "Jangmo-o", "Hakamo-o", "Kommo-o", "Dreepy", "Drakloak", "Dragapult");
+        "Dreepy", "Drakloak", "Dragapult");
 
     /// <summary>The items and places Galar's evolutions ask for that nothing in Galar gives, and who owes each.</summary>
     public static readonly Dictionary<string, string> OwedNeeds = Owe(Places,

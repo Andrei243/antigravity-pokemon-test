@@ -1,0 +1,8 @@
+# Challenge Beach (plan 33 · GL8): the Tower of Darkness's door, shut until the Master sends his student in (GL8's second
+# session). Our own lines.
+
+
+script TowerOfDarkness
+  text "The door of the Tower of Darkness has no handle and no keyhole. A fist is carved in it, and under the fist, a row of small scratches, like a cub's."
+  text "It won't open. Perhaps the Master of the dojo knows how."
+  end

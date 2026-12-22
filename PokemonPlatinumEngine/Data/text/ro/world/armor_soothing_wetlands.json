@@ -1,0 +1,97 @@
+{
+  "people": {
+    "wetlands_painter": {
+      "name": {
+        "en": [
+          "Artist"
+        ],
+        "text": [
+          "Pictor"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I came to paint the pools at dawn. Then a Psyduck stood in front of them. It's in every picture now."
+        ],
+        "text": [
+          "Am venit să pictez iazurile în zori. Apoi s-a pus un Psyduck în fața lor. Acum e în toate tablourile."
+        ]
+      }
+    },
+    "wetlands_student": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "North is Challenge Road. The Tower of Waters is at its top, and its door only opens for a student the Master has sent."
+        ],
+        "text": [
+          "Spre nord e Challenge Road. În vârf e Turnul Apelor, iar ușa lui se deschide doar pentru un elev trimis de Maestru."
+        ]
+      }
+    },
+    "armor_carys": {
+      "dialog": {
+        "en": [
+          "Wet socks build character. So do battles. Ready?",
+          "My socks are wet AND I lost. So much character!"
+        ],
+        "text": [
+          "Șosetele ude formează caracterul. Și luptele la fel. Gata?",
+          "Am șosetele ude ȘI am pierdut. Cât caracter!"
+        ]
+      },
+      "before": {
+        "en": [
+          "Wet socks build character. So do battles. Ready?"
+        ],
+        "text": [
+          "Șosetele ude formează caracterul. Și luptele la fel. Gata?"
+        ]
+      },
+      "after": {
+        "en": [
+          "My socks are wet AND I lost. So much character!"
+        ],
+        "text": [
+          "Am șosetele ude ȘI am pierdut. Cât caracter!"
+        ]
+      }
+    },
+    "armor_osian": {
+      "dialog": {
+        "en": [
+          "Everything that buzzes on this isle buzzes here! Look what I caught!",
+          "They'll buzz louder next time."
+        ],
+        "text": [
+          "Tot ce bâzâie pe insula asta bâzâie aici! Uite ce am prins!",
+          "Data viitoare vor bâzâi mai tare."
+        ]
+      },
+      "before": {
+        "en": [
+          "Everything that buzzes on this isle buzzes here! Look what I caught!"
+        ],
+        "text": [
+          "Tot ce bâzâie pe insula asta bâzâie aici! Uite ce am prins!"
+        ]
+      },
+      "after": {
+        "en": [
+          "They'll buzz louder next time."
+        ],
+        "text": [
+          "Data viitoare vor bâzâi mai tare."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

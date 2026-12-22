@@ -1250,6 +1250,9 @@ public static class RegionDatabase
                 "Wyndon_PokemonCenter", "Wyndon_Stadium", "Wyndon_StadiumPitch", "Wyndon_RoseTower", "Wyndon_EnergyPlant",
                 // Plan 33 · GL7: the airfield's lounge by Wyndon's station, where the plane on to Paldea leaves
                 "Wyndon_Airfield",
+                // Plan 33 · GL8: the Isle of Armor's station and the Master Dojo, on Galar's second open map, "IsleOfArmor"
+                // (Data/world3d/isle_of_armor)
+                "ArmorStation", "MasterDojo",
             }
         },
         new()

@@ -1100,6 +1100,9 @@ public class SceneSkipTests
         "wyndon.Wyndon", "slumbering_weald.The altar in the Weald",
         // Plan 33 · GL7: the version's legendary at the altar after the Hall of Fame
         "slumbering_weald.The legend in the fog",
+        // Plan 33 · GL8: the version's rival outside Armor Station, on the Isle of Armor's own open map, played both ways by
+        // IsleOfArmorTests.TheRivalOutsideTheStationPlayedAndSkippedLeavesTheSame
+        "armor_fields_of_honor.Outside Armor Station",
         // Paldea's scenes of its open map (plan 34 · PD1), started by the open places' triggers:
         // PaldeaTests.EveryOpenSceneOfTheChapterPlayedAndSkippedLeavesTheSame plays each both ways
         "cabo_poco.The three on the terrace", "poco_path.A roar on the beach", "poco_path.Nemona at the lighthouse",

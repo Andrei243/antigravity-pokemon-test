@@ -31,3 +31,34 @@ label Again
   if no goto Later
   warpto "Galar" wild_area_station
   end
+
+
+# The line to the Isle of Armor (plan 33 · GL8), from the far platform once Galar's Hall of Fame is entered: a second
+# attendant, so nothing of the first's lines moves. The first ride brings the version's rival to the isle's station.
+# VAR_GALAR_ARMOR is armor_fields_of_honor.txt's count
+script ArmorLine
+  speaker "Isle Line Attendant"
+  if var VAR_GALAR_ARMOR >= 1 goto Again
+  say "The line on this side runs out under the sea to the Isle of Armor. There's a dojo there, a famous one."
+  say "It's not for every traveller, but the Master himself left word: \"Let the new Champion ride.\" So here's your pass, and it never runs out."
+  ask "Take the train to the Isle of Armor?"
+  if no goto Later
+  text "{player} stepped aboard. The train dipped into the dark, and green water slid past the glass."
+  setvar VAR_GALAR_ARMOR 1
+  if var VAR_GALAR_VERSION == 2 goto Shield
+  setflag FLAG_GALAR_KLARA_AT_STATION
+  goto Ride
+label Shield
+  setflag FLAG_GALAR_AVERY_AT_STATION
+label Ride
+  objective galarArmorRival
+  warp "ArmorStation" 7 6 down
+  end
+label Again
+  ask "Take the train to the Isle of Armor?"
+  if no goto Later
+  warp "ArmorStation" 7 6 down
+  end
+label Later
+  say "It runs all day, there and back. Come by whenever you fancy the sea air."
+  end

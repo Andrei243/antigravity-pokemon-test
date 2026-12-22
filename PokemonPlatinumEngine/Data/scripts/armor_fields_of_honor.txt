@@ -1,0 +1,46 @@
+# The Fields of Honor (plan 33 · GL8), on Galar's second open map, the Isle of Armor: its places are
+# Data/world3d/isle_of_armor/places/armor_fields_of_honor.json. The lines are our own, on the beats of Sword and Shield's
+# Isle of Armor as they are publicly described (docs/mechanics/rulings.md, "The Isle of Armor").
+#
+# VAR_GALAR_ARMOR, the isle's own count beside VAR_GALAR_STORY:
+#   0  never been (Wedgehurst Station's far platform waits for Galar's Hall of Fame)
+#   1  off the train: the version's rival (Klara in a Sword game, Avery in a Shield game) outside the station
+#   2  the rival beaten, gone ahead to the dojo
+#   3  welcomed at the Master Dojo: Mustard's battle won, the player his student. The three trials, Kubfu and the two
+#      towers go on from here (GL8's second session)
+
+
+script TheRival
+  scene "Outside Armor Station"
+  if var VAR_GALAR_VERSION == 2 goto Avery
+  faceto klara_station player
+  faceto player klara_station
+  speaker "Klara"
+  say "Oh! Um, hiii! Are you, like, off the same train? You're not here for the Master Dojo, are you?"
+  say "It's just, I'm the new star student there. Poison types, a million fans, all of that. Well, the fans are coming."
+  say "And there's only so much of the Master to go round. So how about a teensy battle? Loser takes the next train home!"
+  battle klara_station as "galar_klara_1"
+  speaker "Klara"
+  say "...What? No. Nooo. That didn't count, my hair was in my eyes!"
+  say "Fine! Stay, then! But I'm getting to the dojo first, and I'm telling them I went easy on you!"
+  clearflag FLAG_GALAR_KLARA_AT_STATION
+  hide klara_station
+  goto Gone
+label Avery
+  faceto avery_station player
+  faceto player avery_station
+  speaker avery_armor "Avery"
+  say "Ah. Another hopeful for the Master Dojo, one presumes, and with the sea still in your hair. How brave."
+  say "I am Avery, of a long line of psychics and by some distance its most elegant. The Master's time is spoken for. By me."
+  say "Still, one mustn't be unkind. A battle, then. When you have lost, the train is just behind you."
+  battle avery_station as "galar_avery_1"
+  speaker avery_armor "Avery"
+  say "I... foresaw that. Naturally. I merely wished to see whether you would."
+  say "I shall go on ahead and tell them to lay a second place. A smaller one. Do try not to run."
+  clearflag FLAG_GALAR_AVERY_AT_STATION
+  hide avery_station
+label Gone
+  setvar VAR_GALAR_ARMOR 2
+  objective galarArmorDojo
+  endscene
+  end

@@ -399,8 +399,10 @@ public static class VoiceCatalogue
             {
                 string folder = Path.Combine(region, "places");
                 if (!Directory.Exists(folder)) continue;
+                // (a further folder of a region's, the Isle of Armor's, is the region's its world.json names: plan 33 · GL8)
+                string owner = OpenWorld.OpenRegions.RegionOfFolder(Path.GetFileName(region)) is { } id && RegionDatabase.Get(id) is { } of ? of.Folder : Path.GetFileName(region);
                 foreach (string path in Directory.GetFiles(folder, "*.json"))
-                    map.TryAdd(Path.GetFileNameWithoutExtension(path), Path.GetFileName(region));
+                    map.TryAdd(Path.GetFileNameWithoutExtension(path), owner);
             }
         return map;
     }

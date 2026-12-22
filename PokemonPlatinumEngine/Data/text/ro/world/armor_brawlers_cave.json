@@ -1,0 +1,23 @@
+{
+  "people": {
+    "cave_student": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Shout in here and the cave shouts back, louder. That's how the Master taught me to be quiet."
+        ],
+        "text": [
+          "Strigă aici și peștera îți strigă înapoi, mai tare. Așa m-a învățat Maestrul să tac."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}
