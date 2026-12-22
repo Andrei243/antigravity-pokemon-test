@@ -63,7 +63,7 @@ public partial class GameEngine
     private CardDesign? CardDesignToSave()
     {
         if (flow.CardDesign is not { } design) return null;
-        var owned = OwnedPokemon().Select(p => p.Id).ToHashSet();
+        var owned = IdsOfEveryoneOfThePlayers().ToHashSet();
         design.Forget(owned.Contains);
         return design.Copy();
     }

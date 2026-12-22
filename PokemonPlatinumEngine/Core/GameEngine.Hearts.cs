@@ -49,10 +49,28 @@ public partial class GameEngine
         flow.Pokedex.RegisterSeen(p);
         flow.Pokedex.RegisterCaught(p);
         // The Nuzlocke's gifts clause: a reclaim is the place's catch (plan 13 · V4)
-        Nuzlocke.Gift(flow.Run, flow.RunState, Nuzlocke.PlaceKeyOf(flow.Map, flow.Player.GridX, flow.Player.GridY));
-        // (the battle's rules refused the ball with no place left for it; held aside all the same should one be wanting)
-        TakeIn(p);
+        Nuzlocke.Gift(flow.Run, flow.RunState, AreaKeyHere());
+        // (the battle's rules refused the ball with no place left for it; held aside all the same should one be wanting; a
+        // one-type run's gift of another type goes to the PC, plan 13 · V5)
+        bool travels = flow.Run.MayCarry(p, flow.Story.PlayerStarter);
+        if (TakeIn(p, boxOnly: !travels) == Kept.InABox && !travels) ShowNotification(Text.Of("run.monotype.sentToPc", ("name", p.DisplayName)));
         GiveIds();
+    }
+
+    /// <summary>
+    /// A trainer without the locked Pokémon already reclaimed from them: each lock is one Pokémon, and a battle lost after
+    /// the reclaim keeps it and leaves its trainer to be met again (found 2026-12-22, who had it once more). A copy, so the
+    /// trainer of the map keeps the team the data gives; the trainer themself where nothing of theirs was reclaimed.
+    /// </summary>
+    private Trainer WithoutTheReclaimed(Trainer trainer)
+    {
+        bool Gone(Pokemon p) => p.Lock is { } locked && flow.Hearts.Reclaimed.Contains(locked.Id);
+        if (!trainer.Party.Members.Any(Gone) || trainer.Party.Members.All(Gone)) return trainer;
+        var copy = trainer.Copied();
+        var left = copy.Party.Members.Where(p => !Gone(p)).ToList();
+        copy.Party.Clear();
+        foreach (var p in left) copy.Party.Add(p);
+        return copy;
     }
 
     /// <summary>Lowers a locked Pokémon's gauge; an emptied one waits for the field to be free to open.</summary>

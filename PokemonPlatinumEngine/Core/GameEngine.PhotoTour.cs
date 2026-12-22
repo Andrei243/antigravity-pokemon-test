@@ -142,13 +142,7 @@ public partial class GameEngine
             string folder = SavePaths.Current.Photos;
             Directory.CreateDirectory(folder);
             string path = PhotoBook.PathFor(folder, WallClock.Local, File.Exists);
-            var image = Raylib.LoadImageFromTexture(virtualScreen.Texture);
-            Raylib.ImageFlipVertical(ref image);
-            Raylib.ImageResize(ref image, PhotoBook.Width, PhotoBook.Height);
-            Raylib.ExportImage(image, path);
-            Raylib.ImageResize(ref image, PhotoBook.SmallWidth, PhotoBook.SmallHeight);
-            Raylib.ExportImage(image, PhotoPrint.SmallOf(path));
-            Raylib.UnloadImage(image);
+            WriteTheBooksPicture(path);
             flow.PhotoBook.Add(TourPrint(Path.GetFileName(path), best));
             screen.Kept = true;
             LastTourPhoto = path;

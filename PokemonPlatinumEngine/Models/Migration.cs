@@ -104,6 +104,8 @@ public static class Migration
     public static MigrationVerdict WhyNotOwn(SavedPokemonData pokemon, IReadOnlySet<Guid> heldByTarget)
     {
         if (pokemon.IsEgg) return new(MigrationRefusal.Egg);
+        // A locked heart stays with the trainer who reclaimed it until it opens (plan 44 · SD1), as HOME has it
+        if (pokemon.Lock != null) return new(MigrationRefusal.Impossible, HeartLock.WhyNot(pokemon.ToPokemon(), LockedUse.Trade));
         if (pokemon.Id is not { } id) return new(MigrationRefusal.Impossible, Text.Of("migrate.impossible.noId"));
         if (heldByTarget.Contains(id)) return new(MigrationRefusal.CameBefore);
         return ImpossibleSaved(pokemon) is { } why ? new(MigrationRefusal.Impossible, why) : new(MigrationRefusal.None);

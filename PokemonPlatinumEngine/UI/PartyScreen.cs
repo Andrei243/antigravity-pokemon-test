@@ -163,6 +163,13 @@ public class PartyScreen
                 AudioManager.PlaySound("cancel");
                 return;
             }
+            // An HM's move can't be forgotten to make room: it is said, and the choice stays open
+            if (MoveTeaching.WhyNotForget(p, ForgetCursor) is { } why)
+            {
+                Message = why;
+                AudioManager.PlaySound("error");
+                return;
+            }
             if (Relearning.Teach(p, ForgetFor, ForgetCursor)) learned = ForgetFor;
         }
         else

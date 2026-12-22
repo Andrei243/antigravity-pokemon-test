@@ -83,7 +83,7 @@ public static class MoveTeaching
         {
             p.Moves.Add(learned);
             FormRules.ByMoves(p);
-            return Text.Of("bag.learned", ("name", p.DisplayName), ("move", move));
+            return Text.Of("bag.learned", ("name", p.DisplayName), ("move", LocalNames.Move(move)));
         }
         if (forget < 0 || forget >= p.Moves.Count) throw new ArgumentOutOfRangeException(nameof(forget), "A Pokémon with four moves forgets one to learn another");
         string old = p.Moves[forget].DisplayName;

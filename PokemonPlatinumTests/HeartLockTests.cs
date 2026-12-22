@@ -297,6 +297,21 @@ public class HeartLockTests
         var saved = SavedPokemonData.FromPokemon(gible);
         saved.Id = System.Guid.NewGuid();
         Assert.Equal(HomeRefusal.Locked, HomeMoves.WhyNotLeave(new SaveData(), saved, trade: true));
+        // Nor is it taught by the Move Relearner or REMEMBER, a tutor of Kanto's or the Frontier lounge's, nor traded to a
+        // person, by the trade board or into another save's Pal Park (found 2026-12-22, the sixteenth pass)
+        Assert.Empty(Relearning.MovesFor(gible));
+        var machop = Locked("Machop", 40, "lock_test", "Low Kick");
+        Assert.Equal(TutorAnswer.NotAble, MoveTutors.ForKanto(machop, "Mega Kick"));
+        Assert.Empty(MoveTutors.FrontierTeachable(machop, "left"));
+        machop.Lock = null;
+        Assert.Equal(TutorAnswer.Able, MoveTutors.ForKanto(machop, "Mega Kick"));
+        Assert.NotEmpty(MoveTutors.FrontierTeachable(machop, "left"));
+        var today = new System.DateTime(2026, 12, 22);
+        party.Add(Locked("Machop", 20, "lock_test"));
+        Assert.Null(NpcTrades.Trade(NpcTrades.Get("kazza")!, party, 2, today));
+        Assert.Equal("Machop", party.Members[2].Species.Name);
+        Assert.Equal("locked", new TradeBoard().WhyNot(today, null, gible, party, false));
+        Assert.False(Migration.WhyNotOwn(saved, new HashSet<System.Guid>()).Allowed);
         // An unlocked Pokémon is turned away by none of them
         Assert.Null(HeartLock.WhyNot(Of(Gender.Male, "Gible", 20), LockedUse.Trade));
     }

@@ -173,6 +173,36 @@ public class CarpathiaRoamerTests
         OpenPos.FromMetres(x, map.Ground.Footing(x, z, 20, -20, walkableOnly: true)!.Value.Y, z);
 
     [Fact]
+    public void LetsGoAtARoamerIsAMeetingWithItAndNoFightOfItsOwn()
+    {
+        Headless.Play(engine =>
+        {
+            Headless.PastTheOpening(engine, level: 50);
+            var game = engine.Drive;
+            var map = OpenWorldPeopleTests.LabWithPeople();
+            game.AddOpenMap(map);
+            game.PlaceOpen(map, On(map, 14, 22), OpenYaw.East);
+            Run(engine, 2);
+            game.OpenWild!.Clear();
+            int slot = Slot("Solzmeu");
+            Roamers.SetLoose(game.Encounters, slot, new Random(5), 20);
+            var roamer = game.Encounters.Roamers[slot];
+            roamer.Pokemon!.CurrentHP = roamer.Pokemon.CurrentHP * 2 / 3;
+            int hpBefore = roamer.Pokemon.CurrentHP;
+            game.Story.Set(OpenRoamers.SeenFlag(slot));
+            var zone = new OpenZone("roamer_solzmeu", "lab_meadow", new (int X, int Z)[] { (0, 0), (60_000, 0), (60_000, 60_000), (0, 60_000) },
+                -100_000, 100_000, new[] { new OpenSlot("Solzmeu", 20, 20, 1) }, 0, 1);
+            game.OpenWild!.Put(map, zone, zone.Slots[0], 20, On(map, 19, 22), OpenYaw.West, new OpenWildKind(OpenTemperament.Shy, 1, 1, 1, 0), slot);
+            Run(engine, 1, ActionFrame.Press(GameAction.LetsGo));
+            Assert.Null(game.LastLetsGo);
+            Assert.Equal(slot, game.OpenRoamerMet);
+            for (int f = 0; f < 300 && game.State != GameState.Battle; f++) Run(engine, 1);
+            Assert.Equal(hpBefore, game.Battle!.EnemyPokemon!.CurrentHP);
+            Assert.Equal(3, game.Battle.Core.FleeAfterTurns);
+        });
+    }
+
+    [Fact]
     public void ARoamerRunsStandsAtBayAndIsMetAsItselfInAWaryBattle()
     {
         Headless.Play(engine =>

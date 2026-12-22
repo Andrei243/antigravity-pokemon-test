@@ -45,7 +45,12 @@ public static class DelveBoard
 {
     public const int RequestsADay = 3;
 
-    public static IReadOnlyList<DelveRequest> Of(uint dailyNumber, int rank, IReadOnlyList<DelveHollow>? hollows = null)
+    /// <param name="mapSpecies">
+    /// A randomised run's species for each species, as a run's hollows have them (<see cref="DelveRun.MapSpecies"/>): the
+    /// board asks for a recruit the hollow holds (found 2026-12-22, it asked for one that is never met there).
+    /// </param>
+    public static IReadOnlyList<DelveRequest> Of(uint dailyNumber, int rank, IReadOnlyList<DelveHollow>? hollows = null,
+        Func<string, string>? mapSpecies = null)
     {
         var open = (hollows ?? DelveHollows.All).Where(h => h.Rank <= rank).ToList();
         var list = new List<DelveRequest>();
@@ -64,6 +69,7 @@ public static class DelveBoard
             };
             // (a rescue on a hollow of one floor would be done by going down: it asks for the hollow's end instead)
             if (request is { Kind: DelveRequestKind.Rescue } r && r.Floor > h.Floors) request = r with { Floor = h.Floors };
+            if (mapSpecies != null && request.Species is { } asked) request = request with { Species = mapSpecies(asked) };
             list.Add(request);
         }
         return list;

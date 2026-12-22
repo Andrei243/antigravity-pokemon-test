@@ -21,13 +21,14 @@ public static class LevelCaps
     /// none (Roark's), the last the cap with every Badge (Cynthia's). Sinnoh's is plan 02's: Roark 14, Gardenia 22,
     /// Fantina 26, Maylene 32, Crasher Wake 37, Byron 41, Candice 44, Volkner 50, then the League's 62. Each later
     /// region's is its own game's levels; <paramref name="crossed"/> (a region the game didn't begin in) gives them as
-    /// they are met there, through the region's <c>levels</c>. Null for a region with no table.
+    /// they are met there, through the region's <c>levels</c>, as they stand in <paramref name="story"/> for a side region
+    /// (<see cref="RegionLevels"/>). Null for a region with no table.
     /// </summary>
-    public static IReadOnlyList<int>? TableOf(string regionId, bool crossed = false)
+    public static IReadOnlyList<int>? TableOf(string regionId, bool crossed = false, StoryState? story = null)
     {
         var region = RegionDatabase.Get(regionId);
         if (region?.File?.Caps is not { Count: > 0 } own) return null;
-        if (!crossed || region.Levels is not { } levels) return own;
+        if (!crossed || (story == null ? region.Levels : RegionLevels.Met(region, story)) is not { } levels) return own;
         return own.Select(levels.Map).ToArray();
     }
 
@@ -39,7 +40,7 @@ public static class LevelCaps
     public static int? For(RunRules? run, string regionId, StoryState story, bool crossed = false)
     {
         if (run is not { LevelCap: true }) return null;
-        if (TableOf(regionId, crossed) is not { } table) return null;
+        if (TableOf(regionId, crossed, story) is not { } table) return null;
         if (story.IsRegionComplete(regionId)) return null;
         return table[Math.Clamp(StepOf(regionId, story), 0, table.Count - 1)];
     }
@@ -64,7 +65,7 @@ public static class LevelCaps
     /// </summary>
     public static int? MilestoneOf(string regionId, StoryState story)
     {
-        if (RegionDatabase.Get(regionId) is not { Levels: { } levels } || TableOf(regionId, crossed: true) is not { } table) return null;
+        if (RegionDatabase.Get(regionId) is not { } region || RegionLevels.Met(region, story) is not { } levels || TableOf(regionId, crossed: true, story) is not { } table) return null;
         if (story.IsRegionComplete(regionId)) return levels.Points[^1].To;
         return table[Math.Clamp(StepOf(regionId, story), 0, table.Count - 1)];
     }
@@ -77,14 +78,15 @@ public static class LevelCaps
     /// region catches up. In every difficulty; null where there is no milestone.
     /// </summary>
     public static int? Ceiling(string regionId, StoryState story) =>
-        MilestoneOf(regionId, story) is { } m ? Math.Min(TopOf(regionId), m * CeilingPercent / 100) : null;
+        MilestoneOf(regionId, story) is { } m ? Math.Min(TopOf(regionId, story), m * CeilingPercent / 100) : null;
 
     /// <summary>
     /// The highest a crossed region's ceiling may stand (plan 46 · CP15): <see cref="Ruleset.FormerHighestLevel"/> (260)
     /// for a region whose levels, as met, end at or under it (every region before Carpathia, whose post-game ceilings
     /// stood at 260 when that was the cap and stay there), and <see cref="Ruleset.HighestLevel"/> for one that climbs past it.
     /// </summary>
-    public static int TopOf(string regionId) => RegionDatabase.Get(regionId)?.Levels?.Top ?? Ruleset.FormerHighestLevel;
+    public static int TopOf(string regionId, StoryState? story = null) =>
+        RegionDatabase.Get(regionId) is { } region && (story == null ? region.Levels : RegionLevels.Met(region, story)) is { } levels ? levels.Top : Ruleset.FormerHighestLevel;
 
     /// <summary>The lower of two caps, either of which may be none: a run's own cap wins where it is lower (W4b-3's L5).</summary>
     public static int? Lower(int? a, int? b) => a is { } x ? (b is { } y ? Math.Min(x, y) : x) : b;

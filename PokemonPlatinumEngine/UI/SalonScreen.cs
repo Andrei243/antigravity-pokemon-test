@@ -230,6 +230,17 @@ public sealed class SalonScreen
             return 0;
         }
         if (!Dyeing && string.Equals(WornFor(Tab), Selected, StringComparison.OrdinalIgnoreCase)) return 0;
+        // Something owned already costs nothing (Wardrobe.Buy's own rule): the dyed one is put on, no berry and no fee
+        if (Dyeing && Garment != null && Selected != null && ClothingDatabase.DyeOf(Selected) is { } same
+            && wardrobe.Owns(ClothingDatabase.DyedId(Garment, same.Id)))
+        {
+            wardrobe.Dye(Garment, Selected);
+            Step = DyeStep.Garment;
+            Garment = null;
+            Fill();
+            AudioManager.PlaySound("select");
+            return 0;
+        }
         if (Price > money)
         {
             onNotification(Text.Of("shop.notEnoughMoney"));

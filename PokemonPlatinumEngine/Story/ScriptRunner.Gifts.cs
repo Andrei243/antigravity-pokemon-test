@@ -119,7 +119,7 @@ public sealed partial class ScriptRunner
     /// chosen, 1 to 3, 4 for a blind trade, 0 backed out of. <c>trade board N</c> and <c>trade blind</c>: the Pokémon chosen
     /// last (<c>choosepokemon</c>'s RESULT) sent to request N or blind, and the one received through the game's own way in
     /// (its trade evolution plays): RESULT 1 done, 0 not the species or the level asked, 2 the request met already, 3 an
-    /// Egg or the last able to fight, 4 a run that holds its Pokémon, 5 no blind trade left today.
+    /// Egg or the last able to fight, 4 a run that holds its Pokémon, 5 no blind trade left today, 6 a locked heart (said).
     /// </summary>
     private void BoardTrade(Instruction i)
     {
@@ -152,7 +152,9 @@ public sealed partial class ScriptRunner
         string? why = board.WhyNot(today, request, given, host.Party, host.RunHoldsTrades);
         if (why != null)
         {
-            Result = why switch { "met" => 2, "egg" or "last" => 3, "run" => 4, "spent" => 5, _ => 0 };
+            // (a locked heart is told of in its own words, whatever counter it is, and the desk's script ends there)
+            if (why == "locked") host.Say(null, new List<string> { HeartLock.WhyNot(given, LockedUse.Trade)! });
+            Result = why switch { "met" => 2, "egg" or "last" => 3, "run" => 4, "spent" => 5, "locked" => 6, _ => 0 };
             return;
         }
         BoardTrainer trainer;

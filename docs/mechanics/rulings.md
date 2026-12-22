@@ -242,7 +242,7 @@ Platinum's quirks, kept because they are what the game does:
 
 The battles of their own (`BattleKind`):
 
-- **A roamer** runs at its first chance (`RoamingPokemon_Main`) unless bound, held by Mean Look, or held by Shadow Tag or by Arena Trap (Levitate floats above it).
+- **A roamer** runs at its first chance (`RoamingPokemon_Main`) unless bound, held by Mean Look, or held by Shadow Tag or by Arena Trap (Levitate floats above it). That chance is its turn among the moves, by Speed (`BattleControllerPlayer_CalcTurnOrder`, where only the player's own RUN goes before everything): a ball is thrown at it first, and a faster Pokémon's move lands first. Until 2026-12-22 it ran before either.
 - **The catching lesson** (`FieldBattleDTO_NewCatchingTutorial`): the assistant's own starter at level 5 against a level-2 Bidoof, twenty Poké Balls, nothing chosen by the player; no critical hit, no move misses, and a ball that can't fail. The original's screens choose the assistant's first move and then the ball; here the assistant uses one move and then throws (the AI's `CatchTutorial` routine would throw at a fifth of the HP). The player's Pokédex isn't told of the Bidoof, and the catch is the assistant's.
 - **The first battle** (the rival's on Route 201, `BATTLE_STATUS_FIRST_BATTLE`) has no critical hits.
 - **A battle that can't be run from** (the story's legendaries) refuses RUN.
@@ -387,7 +387,7 @@ Platinum's table and thresholds (`Pokemon_UpdateFriendship`). The +1 for being i
 - **Vitamins and berries** (`CalculateEVUpdate`, `Pokemon_ApplyItemEffects`): a vitamin adds 10 up to 100 and does nothing at 100 or with the total full; a berry takes 10 away and brings a stat over 100 down to 100 at once. A berry on a stat at 0 still pleases its Pokémon, and is refused only when friendship is full too. Shedinja's HP effort can't be raised. The stats are worked out again at once.
 - **An item's friendship** (`UpdatePokemonFriendship`): by the three bands (below 100, below 200, from 200), a gain × 150 / 100 with a Soothe Bell, then + 1 in a Luxury Ball; never past 255 or under 0.
 - **Pokérus** (`Pokemon_ApplyPokerus`, `Pokemon_ValidatePokerus`, `Party_UpdatePokerusStatus`): after every battle but the catching lesson, three draws in 65,536 give one Pokémon of the team a strain, unless it has had one; then, one time in three, each carrier gives its strain to the one before it and the one after it that never had it. Each day takes a day off; with none left, or after more than four days at once, it is cured and can't come back. Its draws are the field's chance, not the battle's. The nurse notices it (`FLAG_POKECENTER_IDENTIFIED_POKERUS`, once).
-- **Obedience** (`BattleControllerPlayer_CheckObedience`): only a Pokémon whose original trainer is someone else can disobey, and only above the level the badges allow (10, then 30 from two badges, 50 from four, 70 from six, any with eight). Its three rolls of 256 are the original's: one against level and cap to obey, a second to use another move (or, asleep and told to Snore or Sleep Talk, to sleep on), and a third against the levels over the cap for a nap (not with a condition, Vital Spirit, Insomnia or an uproar), hurting itself (a typeless hit of 40) or doing nothing in one of four ways. A Rage it was in ends. Such a Pokémon gains half as much EXP again. A region with other than eight Badges is read in eight ("A region with other than eight Badges", below).
+- **Obedience** (`BattleControllerPlayer_CheckObedience`): only a Pokémon whose original trainer is someone else can disobey, and only above the level the badges allow (10, then 30 from two badges, 50 from four, 70 from six, any with eight). Its three rolls of 256 are the original's: one against level and cap to obey, a second to use another move (or, asleep and told to Snore or Sleep Talk, to sleep on), and a third against the levels over the cap for a nap (not with a condition, Vital Spirit, Insomnia or an uproar), hurting itself (a typeless hit of 40) or doing nothing in one of four ways. A Rage it was in ends. Such a Pokémon gains half as much EXP again. **Nobody disobeys a Champion** (the user's ruling of 2026-12-22): whoever has entered any region's Hall of Fame is obeyed in every region ("Levels climb with each region", below). A region with other than eight Badges is read in eight ("A region with other than eight Badges", below).
 - **Losing** (`subscript_battle_lost`, `BattleSystem_CalcMoneyPenalty`): the team's highest level × 4 × the badges' step (2, 4, 6, 9, 12, 16, 20, 25, 30), never more than the player has, is dropped before a wild Pokémon or paid to a trainer, in a battle the story lets the player lose as much as any other. The player wakes up in the Pokémon Center last gone into, in front of the nurse, or at home beside Mom before any (`FieldTask_BlackOutFromBattle`, `Location_InitBlackOut`; the spot is the one Teleport also reads, `VAR_SPAWN_LOCATION`), and the team is healed.
 - **Forms outside battle**: Burmy takes the cloak of the ground of every battle it was sent out in (`BattleSystem_SetBurmyForm`: grass the plant cloak, open ground, sand, mountains and caves the sandy one, buildings, bridges and the League's and Frontier's rooms the trash one; not in the Great Marsh or Pal Park). Shellos and Gastrodon are met in the east sea's colours where the area's encounter data says so, and Unown in its table's letters (the ruins' dead ends most letters, the rooms of the way through F, R, I, E, N, D, the room past Maniac Tunnel the two marks; `WildEncounters_UnownTables`). Giratina is in its Origin Forme while it holds the Griseous Orb, and Arceus with Multitype is the type of its plate, whenever what it holds changes (giving, taking, a battle that took or gave an item). The Gracidea sends Shaymin into its Sky Forme from 4:00 to 19:59, if it is standing and not frozen; night, being frozen (in battle too: "changed back into its Land Forme!") and being put in a box bring it back.
 - **A move to learn** (`SEQ_GET_EXP_WANTS_TO_LEARN_MOVE`): a level whose move doesn't fit asks, in the battle, whether to forget one; no asks whether to give up on it, and not giving up asks again. A move the Pokémon already knows is passed over.
@@ -6578,7 +6578,8 @@ shiny roll reads the rules' own odds), so nothing a Normal game does moved. Each
   given, by `giveegg` or by the Day Care, where it never hatches, since the PC won't hand it back; the contest's catch is
   boxed whether or not the team has room, and the judge says nothing of a full team for it. All three go through one step of
   the hosts (`IScriptHost.BoxForTheRun`, with `run.monotype.sentToPc` or `run.monotype.eggSentToPc`). Left: a trade and an
-  evolution into another type: the rule is not enforced on those.
+  evolution into another type: the rule is not enforced on those. Since 2026-12-22 a Paldean picnic's Eggs go the same way as
+  the Day Care's, and a locked Pokémon reclaimed the way of any gift.
 - **No items in battle** (`RunTerms.NoItems`) is the player's side only (the trainers keep their items), **balls excepted**:
   a wild battle's BAG still opens for a ball, since a Nuzlocke with no ball is no Nuzlocke, and everything else is refused with
   the closed bag's line. Where no ball could be thrown either (a trainer's battle, or catching forbidden) BAG is greyed as in a
@@ -6586,7 +6587,9 @@ shiny roll reads the rules' own odds), so nothing a Normal game does moved. Each
   assistant's lesson or the Bug-Catching Contest, whose bags are their own. (`BattleSetup.NoBattleItems` stays the Master
   Trainers' rule for both sides.)
 - **No catching** refuses every ball for the player's side in a wild battle (`battle.runNoCatching`), the Safari's included;
-  not Pal Park's or the contest's, which are those places' own. **No running** refuses RUN from a wild Pokémon
+  not Pal Park's or the contest's, which are those places' own. Nor is one thrown at the boss of a Galar den or a Tera crystal
+  once it is felled (2026-12-22; the scripts ask `if rule nocatching`), which slips away as if let go; the story's own
+  Eternatus is caught as ever. **No running** refuses RUN from a wild Pokémon
   (`battle.runNoRunning`); a trainer's battle never offered it, and the Great Marsh's RUN is the marsh's own.
 - **No Center**: `common.Nurse` asks `if rule nocenter` and declines in a line of our own, healing nothing. Mom's rest, the
   Hall of Fame and the other regions' own healers are not asked (left).
@@ -11456,7 +11459,7 @@ The user's word of 2026-11-07 ("build it", `decisions/USER-DECISIONS-2026-11-07.
 - **Where Hisui's layout comes from.** Kalos's way (the user's decision of 2026-11-02, option (b)), followed for Hisui as for Alola: Legends: Arceus has no decompilation and no dump is read, so Jubilife Village and Prelude Beach are drawn by hand on the tile grid as they are publicly described (the village inside its palisade, Galaxy Hall on Floaro Main Street with the player's quarters just east of it, Canala Avenue down the west side past the Wallflower and the general store, the pastures, the farm, the training grounds, the front gate north to the Obsidian Fieldlands and the beach below), never from a picture, model, line or script of the original: `tools/MapDraw/hisui`, matrix 0, the map `JubilifeVillage`, three chunks by three, its keys the places' names in lower case. One way of building of its own (style guide, "Buildings"): `Architecture.Hisuian`, half-timber under slate-grey gables. The open areas are later sessions' matrices (decision 3: "five open areas as matrices of their own").
 - **The first chapter** (our words on Legends: Arceus's beats as they are publicly told; no script of the original is read), `VAR_HISUI_STORY` 0 to 7 (`prelude_beach.txt`'s header): Professor Laventon finds the player fallen out of the sky on Prelude Beach, his satchel spills and Rowlet, Cyndaquil and Oshawott run off along the sand; the player brings each back by a word (`VAR_HISUI_RUNAWAYS`) and the professor offers one as a partner (`starter`) with five Poké Balls; at the village's south gate he goes to report and sends the player to the Wallflower, where Beni is wary and Captain Cyllene and the Survey Corps' young member (Akari beside the boy, Rei beside the girl: the region's `rivals`, drawn `Rival:AKARI:REI`) come for the stranger; in Galaxy Hall Commander Kamado offers a place on the Survey Corps after an entry trial in the Obsidian Fieldlands and the professor gives the Pokédex; a night in the quarters, and the trial waits (plan 23 · Z18). The objectives are Hisui's block (900 to 999). **Ours**: the partner is chosen on the beach, before the trial (Legends: Arceus hands it over after), so a new game's empty team and a Champion's alike have a Pokémon of Hisui's own; the quarters come the night before the trial, not after it; the player is never handed the Arc Phone, and their uniform waits for the trial; Galaxy Hall is one room (the original's has floors); and the front gate's guards turn everyone back until Z18. The professor's lines of a new game's introduction are the region file's.
 - **The pastures are the boxes**, as decision 3 asks: the keeper inside the pastures' fence opens the PC's storage (`jubilife_village.Pastures`, the script's `pc`). Galaxy Hall's medic heals and is where a white-out wakes (the region's one spawn). The general store's clerk sells the common counter's stock for no badges. The craftworks, the clothier and the photography studio are shut (`locked`) until a session builds their rooms.
-- **Levels and songs.** A crossed team meets Hisui's Pokémon at `levels` [[2, 62], [75, 104]] (ours: a side region off Sinnoh climbs as Kanto does from Cynthia's 62; Legends: Arceus's own levels reach about 75), until the user rules otherwise; with no Badges there is no cap table. Hisui has no songs of its own yet: Sinnoh's Jubilife City plays in the village and Sandgem Town's on the beach, the same ground a long time before; Hisui's own are owed to a session of plan 23 with the user's ears.
+- **Levels and songs.** A crossed team meets Hisui's Pokémon at `levels` [[2, 62], [75, 104]] (ours: a side region off Sinnoh climbs as Kanto does from Cynthia's 62; Legends: Arceus's own levels reach about 75), and higher once Kanto and the regions after it are finished ("Levels climb with each region", below; the user's ruling of 2026-12-22); with no Badges there is no cap table. Hisui has no songs of its own yet: Sinnoh's Jubilife City plays in the village and Sandgem Town's on the beach, the same ground a long time before; Hisui's own are owed to a session of plan 23 with the user's ears.
 - **What holds it**: `HisuiTests` (the record, the branch and everything a side region is refused, the world files the drawings give, the places and rooms, the start and the arrival, the walk from the beach to every room, the crossing through the painting and back by the stone, the stone that only shimmers for a game begun in Hisui, the chapter headless), `RegionTests` (the chain's links alone, every side region with one branch into it), `HisuiSpeciesTests` (plan 40 · GE1's check begun: the 242 of the Hisui Pokédex, all but the professor's three and what they grow into owed to Z18 to Z20, with every item and place the Pokédex's evolutions ask).
 
 ## Catching from the field: the Obsidian Fieldlands and the entry trial (2026-11-28, plan 23 · Z18)
@@ -12679,7 +12682,10 @@ Colosseum's and XD's snag and purification as a mechanic, with everything in it 
 - **While locked** it gains no level (`Pokemon.GainExp` refuses), no friendship (`FriendshipRules.Apply`) and no evolution
   (`Evolution.Find`), is taught nothing by a machine or a tutor, takes no Rare Candy, and is turned away by the Day Care,
   the Poké Jobs, the Battle Frontier and its venues, the Pokéathlon, the contests and the Home box's trades: one rule,
-  `HeartLock.WhyNot`, at each place.
+  `HeartLock.WhyNot`, at each place. Since 2026-12-22 every other place that teaches or takes one away asks it too: REMEMBER
+  and the Move Relearner, Kanto's tutors and the Frontier lounge's, the people who trade, the trade board and its blind
+  trade, the Global Link's trade and a move into another save's Pal Park. A machine and a tutor were refused from the first,
+  and those had been forgotten.
 - **The opening** (decision 4): at once, wherever the gauge empties, once the field is free. The lock goes, the held EXP is
   given through `GainExp` up to `GameEngine.CurrentLevelCap()`, and its friendship is its species' base.
 - **The reclaim** (`BattleCore.Locks.cs`): with the Reclaimer in the bag (`CoreSetup.Reclaimer`, kept by the record and the
@@ -12698,6 +12704,8 @@ Colosseum's and XD's snag and purification as a mechanic, with everything in it 
   turn after it took a critical or super-effective hit. Loose, it heeds the order one time in two (the other it ignores
   it), and loses a sixteenth of its HP at each turn's end. CALM (`ChoiceKind.Calm`, the Pokémon's turn, taken with the
   items and switches) ends it and lowers the gauge. A switch ends it too.
+- **Reclaimed once** (2026-12-22): a trainer beaten by nobody yet, but with a locked Pokémon already reclaimed (the battle was
+  lost after the ball), is met again without it (`GameEngine.WithoutTheReclaimed`, on a copy): each lock is one Pokémon.
 - **What is not taken**: no Shadow move, Shadow type, Snag Machine, Purify Chamber, Relic Stone, region, villain team or
   name of Colosseum's or XD's; the locked fight with their own moves.
 
@@ -14463,3 +14471,85 @@ own (`GymPuzzle.Kept`), and where its boulders and blocks of ice were pushed. Wh
 own height tell is not kept twice (Eterna's clock, the League's platforms), and nothing else of a room is: whoever
 wanders begins again from where they first stood, as on any arrival. A save from before this finds the puzzle as the
 door lays it out, and one that stands where that leaves nothing to stand on wakes inside the door.
+
+## Levels climb with each region, and a Champion is obeyed in all of them (2026-12-22, the user's ruling)
+
+Asked whom a traded Pokémon should obey in a region crossed into, the user answered: "obey champions in every region, but
+you should update the level of the pokemons so they scale up with each region traversed".
+
+- **A Champion is obeyed everywhere.** Whoever has entered any region's Hall of Fame (a side region's too) is obeyed by
+  every Pokémon, traded or not, whatever its level and however few Badges the region stood in has given
+  (`BattleConditions.Champion`, filled by `GameEngine.BattleConditionsHere` and kept by a battle's record, asked first by
+  `BattleCore.Disobeys`, which then rolls nothing). Nobody crosses before a Hall of Fame, so the levels Platinum's Badges
+  command (10, 30, 50, 70) are the first region's alone now. What a loss costs and what the Marts sell still go by the
+  Badges of the region stood in. The Leaders' lines about how high a level their Badge commands stay: they are true of the
+  Badge.
+- **The chain's regions climb already** (plan 18 · W4), each from the Champion before it to its own, as met: Sinnoh to 62,
+  Kanto 62 to 104, Johto to 136, Hoenn to 162, Unova to 185, Kalos to 205, Alola to 224, Galar to 242, Paldea to 258,
+  Carpathia 262 to 286. They are crossed in one order, so nothing of them changed.
+- **A side region climbs with the journey** (`Models/RegionLevels.cs`). Hisui opens after Sinnoh and the Lumiose era after
+  Kalos, and either can be come to at any time from then on, while their files' pairs stood for the first of those times
+  alone: a team that had finished Paldea met Hisui at 62 to 104. Now a side region is met where the next region of the
+  chain would be: from that region's first route to its Champion, by the furthest Hall of Fame entered (`RematchLevels.
+  Furthest`), and never lower than its own pairs. So Hisui is met at 62 to 104 after Sinnoh, 104 to 136 after Kanto, and on
+  to 286 to 296 after Carpathia; the era at 205 to 222 until Alola is finished and 224 to 242 then. Its wild Pokémon,
+  trainers, gifts, Nobles, the Stroll Counter's meets, the level caps and the EXP ceiling all read it. It rises while a side
+  region is under way too, if another region is finished meanwhile. A trainer's line that names their Pokémon goes by the
+  file's own pairs; lifted, the Pokémon may have evolved past the name, as a rematch's may.
+- **Not changed**: a region of the chain come back to keeps the levels it was met at, and only its rematches climb
+  ("Rematches of a region gone past", which the user approved on 2026-10-26); the hub reads the furthest region's; the
+  Battle Frontier, the raids' own ranges as mapped, and the slots of our own species, which keep theirs.
+- **The trade board** gives a Pokémon of the level it takes, past 100 too (it stopped at 100).
+- **What holds it**: `RegionLevelsTests`, `AfterBattleTests.AChampionIsAlwaysObeyed`, `TradeBoardTests`.
+
+## The open regions' field does what the grid's does (2026-12-22, the sixteenth pass)
+
+Galar, Paldea, Carpathia and the Isle of Armor are walked in open maps, whose frame is one of its own
+(`GameEngine.UpdateOpenField`). It left out what the grid's does each frame and at each step, and whatever asks where the
+player stands was told the last room they had left. None of that was a decision.
+
+- **Each frame** the open field now ends the arrival a continued game begins with (so it may be saved there), turns the day (`KeepTheClock`: the daily flags, the day's number, the festivals), names a
+  Nuzlocke's catch, opens a locked heart whose gauge has emptied, welcomes a traded Pokémon, offers the battle just fought to
+  the Vs. Recorder, and closes and opens the dark of a scene skipped. A thing the grid's `UpdateOverworld` learns to wait for
+  is added to both.
+- **Steps in an open map** (ours): a metre of ground covered, on foot, by bike or on the mount, is one step
+  (`GameEngine.OpenStepLength`), and a step there counts what a step on the grid counts that asks nothing of a tile: the
+  statistics, the team's friendship and moods, evolutions by walking, the Pokétch's pedometer, locked hearts, the Power Watch,
+  the Stroll Counter, the Day Care's couple and the team's Eggs, a Repel. Being put down somewhere is no walking, and a raid on
+  a base's gate counts none. What a step does to a tile (grass, triggers, the phone's rings, the Poké Radar) has its own way
+  there or none, as before.
+- **Where the player stands** (`PlaceName`, `PlaceKey`, `AreaKeyHere`) is the open map's area: where a Pokémon was met, what
+  spends a Nuzlocke's place, the Journal, photographs, and the save's card (`SavedOpenPlace.Area`, so a save from before names
+  the last room until it is saved again). A Pokémon caught before this keeps the place written on it.
+- **Let's Go** meets a roamer of Carpathia as walking into it does, never fights it unseen, and meets a species of ours at its
+  own level. A Let's Go broken off gives the lead back as it was (`BattleCore.LeaveOff`): a Transform, a swapped ability and a
+  knocked-off item end with the battle, whichever way it ends.
+
+## The way out of a cave, in every region (2026-12-22, the sixteenth pass)
+
+Dig and an Escape Rope lead back to the last door the player went in by from **their region's own map** (`NoteTheWayIn`; Alola's
+islands each one), where only Sinnoh's doors were noted. A door noted in another region leads nowhere (`GameEngine.WayOut`): a
+Champion from Sinnoh who used a rope in Mt. Moon was carried to Sinnoh with no crossing made. In a cave come to with no door of
+the region behind the player there is "no way out", as in Sinnoh before the first door. In an open region both stay as they are
+listed there (left).
+
+## An HM's move is only ever forgotten at the Move Deleter's (2026-12-22, the sixteenth pass)
+
+The bag has always refused to teach over one. A level in battle, an evolution and REMEMBER (the Move Relearner with it) let it
+be overwritten; each now says the machine's own line and keeps the choice open (`MoveTeaching.WhyNotForget`). With the options'
+FIELD HELPERS an HM's move is needed by nobody, but the rule is the original's and stays one rule.
+
+## Small rulings of the sixteenth pass (2026-12-22)
+
+- **A loss the story allows** (`canlose`) is no whiteout for the statistics page and its medals: nobody wakes in a Pokémon Center.
+- **Mom's savings** in Johto that don't fit the purse stay with her, in a line of our own.
+- **The dye house** puts a dyed garment already owned on for nothing, as the wardrobe at home does and as a boutique charges
+  nothing for what is owned.
+- **The studio's best takes** are each save slot's own (`studio-<film>-<slot>.json`); a take kept before is shown to a slot
+  that has none of its own.
+- **The delve's board** asks a randomised run for the species its hollows hold.
+- **One of the Trainer Card's six** who is only away (a job, the Stroll Counter, a contest, the Day Care) keeps the place until
+  another is chosen for it.
+- **A ride only a ride crosses**: a game saved on the Mamoswine in the middle of Route 17's drifts, or on Mudsdale on rough
+  ground, wakes on its back; anywhere else a save made riding wakes on foot, as ruled.
+- **A battle suspended** keeps that it was met in the field, so a roamer caught in one taken up is caught, and one that ran is gone.

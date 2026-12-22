@@ -742,11 +742,11 @@ public class BagScreen
             switch (MoveTeaching.Answer(target, item))
             {
                 case TeachAnswer.Learned:
-                    onNotification(Text.Of("bag.knowsAlready", ("name", target.DisplayName), ("move", move)));
+                    onNotification(Text.Of("bag.knowsAlready", ("name", target.DisplayName), ("move", LocalNames.Move(move))));
                     AudioManager.PlaySound("error");
                     return;
                 case TeachAnswer.NotAble:
-                    onNotification(Text.Of("bag.cantLearn", ("name", target.DisplayName), ("move", move)));
+                    onNotification(Text.Of("bag.cantLearn", ("name", target.DisplayName), ("move", LocalNames.Move(move))));
                     AudioManager.PlaySound("error");
                     return;
             }
@@ -996,7 +996,7 @@ public class BagScreen
         if (teaching is not var (p, move, machine)) return;
         if (ForgetIndex >= 4 || ForgetIndex >= p.Moves.Count)
         {
-            onNotification(Text.Of("bag.didNotLearn", ("name", p.DisplayName), ("move", move)));
+            onNotification(Text.Of("bag.didNotLearn", ("name", p.DisplayName), ("move", LocalNames.Move(move))));
             AudioManager.PlaySound("cancel");
         }
         else if (MoveTeaching.WhyNotForget(p, ForgetIndex) is { } why)

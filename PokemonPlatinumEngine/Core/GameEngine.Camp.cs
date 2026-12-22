@@ -72,15 +72,20 @@ public partial class GameEngine
         if (Here.Id != RegionDatabase.Paldea) return;
         var eggs = PicnicBasket.Find(flow.Party, flow.CampScreen.Age, flow.Powers.Strength(PowerKind.Egg),
             SplitMix.Hash((int)(flow.PlayTime * 30), 0xB45EE7u), PlayerIdentity.Number, Ruleset.Current, ShinyCharm.Held(flow.Bag));
-        // No Egg leaves the basket that has nowhere to go: as many as the team and the boxes have places for
-        if (eggs.Count > RoomLeft) eggs = eggs.Take(RoomLeft).ToList();
-        if (eggs.Count == 0) return;
+        int found = 0, boxed = 0;
         foreach (var egg in eggs)
         {
+            // An Egg of another type than a one-type run's goes to the PC, as the Day Care's does (the ruling of 2026-12-14, A1)
+            bool travels = flow.Run.MayCarry(egg, flow.Story.PlayerStarter);
+            // No Egg leaves the basket that has nowhere to go: as many as there are places for
+            if ((travels ? RoomLeft : flow.Boxes.Free) == 0) continue;
             egg.Met(PlaceName(), GameClock.Today);
-            TakeIn(egg);
+            TakeIn(egg, boxOnly: !travels);
+            found++;
+            if (!travels) boxed++;
         }
-        ShowNotification(Text.Of("picnic.eggs", ("n", eggs.Count)));
+        if (found == 0) return;
+        ShowNotification(boxed > 0 ? Text.Of("run.monotype.eggSentToPc") : Text.Of("picnic.eggs", ("n", found)));
     }
 
     // The bag put away: the berry chosen is eaten by whoever stands under the camp's cursor, and the camp is back

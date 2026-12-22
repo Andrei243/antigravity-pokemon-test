@@ -18,6 +18,24 @@ public class LetsGoTests
     private static LetsGoTerms Terms(uint seed) => new() { Seed = seed, Rules = Ruleset.Modern, PlayerName = "Test" };
 
     [Fact]
+    public void ALeadThatTransformedInALetsGoBrokenOffIsItselfAgain()
+    {
+        // (found 2026-12-22, the sixteenth pass: the battle is left off at its twelfth turn and never came to its end,
+        // where what it changed for itself is given back, and the lead is the team's own Pokémon)
+        var lead = Scenario.Mon("Ditto", 40, "Transform");
+        var battle = LetsGoBattle.Fight(lead, Scenario.Mon("Pyukumuku", 37, "Counter", "Purify", "Curse", "Gastro Acid"), Terms(7));
+        Assert.Equal(LetsGoEnd.BrokenOff, battle.End);
+        Assert.Equal("Ditto", lead.Species.Name);
+        Assert.Equal("Transform", Assert.Single(lead.Moves).Data.Name);
+        Assert.Contains(lead.Ability!.Name, new[] { "Limber", "Imposter" });
+        Assert.True(lead.HasType(PokemonType.Normal));
+        // And the record still tells the same battle, left off at the same turn
+        var again = battle.File.Replay();
+        again.LeaveOff();
+        Assert.Equal(BattleText.Written(battle.Core), BattleText.Written(again));
+    }
+
+    [Fact]
     public void ALetsGoBattleReplaysFromItsRecordAndGivesItsExp()
     {
         var lead = Mon("Fuecoco", 20, 1);

@@ -99,6 +99,23 @@ public class HomeAcrossRegionsTests
     }
 
     [Fact]
+    public void MomKeepsWhatThePurseHasNoRoomFor()
+    {
+        // (found 2026-12-22, the sixteenth pass: she gave it all back, and what was over the purse's most was gone)
+        var library = ScriptLibrary.Default;
+        var host = new HeadlessScriptHost { Region = RegionDatabase.Johto, Money = 800_000 };
+        host.Story.SetVar(MomSavings.Var, 400_000);
+        host.Answers.Enqueue(0);
+        var runner = new ScriptRunner(library, host);
+        runner.Start(library.Find("MomSavings", "new_bark_player_house_1f")!);
+        runner.RunToEnd();
+        Assert.Empty(host.Problems);
+        Assert.Equal(Wallet.Most, host.Money);
+        Assert.Equal(400_000 - (Wallet.Most - 800_000), host.Story.Var(MomSavings.Var));
+        Assert.DoesNotContain(host.Transcript, t => t.Text.Contains("every last bit"));
+    }
+
+    [Fact]
     public void MomAsksGivesTheSavingsBackWholeAndSaysWhatSheBought()
     {
         var library = ScriptLibrary.Default;

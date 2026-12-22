@@ -4,6 +4,32 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Once you are the Champion of any region, every Pokémon obeys you in all of them, traded ones too, with no Badge of the new region needed.
+- Hisui and the Lumiose era now rise with your journey: come to them after more regions and their Pokémon, trainers and Nobles are stronger to match. Hisui used to stay at levels 62 to 104 however far you had been.
+- A Pokémon above level 100 traded at a Pokémon Center's trade board now brings back one of the same level; it used to bring back one of level 100.
+- Skipping a scene in Galar, Paldea or Carpathia no longer freezes the game.
+- Walking in Galar, Paldea and Carpathia now counts as steps: Eggs hatch, the Nursery finds Eggs, friendship grows and Repels wear off out in the open, where only steps taken indoors used to count.
+- After continuing a game saved out in Galar, Paldea or Carpathia, the autosave works again and closing the window offers to save. Both used to wait until you went through a door.
+- A new day now begins while you are out in Galar, Paldea or Carpathia: dens and crystals light up again without going through a door first.
+- Pokémon you catch or are given in Galar, Paldea and Carpathia say where you really met them. It used to be the last building you had left, and under a Nuzlocke that building's one chance was spent instead.
+- In a Nuzlocke, naming a new catch now works out in those regions too, and the Vs. Recorder offers to keep a battle fought there.
+- Escape Rope and Dig work in the caves of every region, and lead out to that region. They used to work in Sinnoh's alone, and a rope used in Mt. Moon could carry you back to Sinnoh.
+- You can throw a ball at a roaming Pokémon, or hit it with a faster Pokémon, before it runs. It used to flee before you could do anything, so roamers like Mesprit, Cresselia and the legendary birds and beasts could hardly ever be caught.
+- A roaming Pokémon caught in a battle you had suspended and taken up again no longer goes on roaming to be caught twice.
+- Your lead is itself again after every Let's Go: a Ditto that had transformed could stay the other Pokémon for good.
+- Let's Go no longer fights Carpathia's two roaming legends unseen, and meets our own species at their real level.
+- Moves like Surf and Cut can no longer be overwritten by accident when a Pokémon levels up, evolves or remembers a move. The Move Deleter still removes them.
+- A Pokémon whose heart is still locked can no longer be traded away for good, or taught moves by tutors, before its heart opens.
+- A locked Pokémon you reclaimed is no longer in its old trainer's team if you lost that battle and meet them again.
+- Losing a battle the story lets you lose no longer counts as blacking out on your statistics page.
+- In Johto, Mom now keeps the part of your savings your purse has no room for; it used to be lost.
+- The dye house no longer charges you, or takes a berry, for a dyed garment you already own.
+- Photographs from the studio and the photo tour are no longer squashed on wide or square screens.
+- Keldeo changes form as soon as it learns or forgets Secret Sword outside a battle.
+- A game saved on the Mamoswine in the middle of Route 17's snow no longer wakes you stuck on foot.
+- A Pokémon on your Trainer Card's six keeps its place there while it is away on a job or in the Stroll Counter.
+- Under a one-type run, a picnic's Eggs and reclaimed Pokémon of another type go to the PC. Under a run with no catching, no ball is thrown at a raid's boss.
+- Each save slot now keeps its own best takes at the film studio.
 - Johto speaks more: about 2,300 more lines said by its trainers, townsfolk, attendants and others are voiced in English (Johto's own people who are still waiting for a voice stay silent).
 - Six Pokémon moved from one of your saves into another's Pal Park are safe there now. Talking to the attendant used to swap them for the day's visitors, and they were gone from both saves.
 - Saving inside a Gym's puzzle now keeps it as you left it: the slabs, lifts, gears, gates, ice and doors stay where they were when you continue. Saving on a moved slab in the Blackthorn Gym used to leave you stuck on the lava; a save stuck like that now wakes at the Gym's door. Boulders you pushed stay pushed too.

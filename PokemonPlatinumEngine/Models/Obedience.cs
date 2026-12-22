@@ -20,7 +20,8 @@ public enum Disobedience
 /// <summary>
 /// Whether a Pokémon obeys its trainer, by Platinum's rule (plan 06 · R10; <c>BattleControllerPlayer_CheckObedience</c>).
 /// Only one whose original trainer is someone else can disobey, and only above the level the player's badges let
-/// them command: 10 with fewer than two badges, 30 from two, 50 from four, 70 from six, any level with all eight.
+/// them command: 10 with fewer than two badges, 30 from two, 50 from four, 70 from six, any level with all eight. Nobody
+/// disobeys a Champion, in whatever region they stand (<c>BattleConditions.Champion</c>; the user's ruling of 2026-12-22).
 /// No drawing or input; the battle core asks it before a move and rolls on its own generator.
 /// </summary>
 public static class Obedience

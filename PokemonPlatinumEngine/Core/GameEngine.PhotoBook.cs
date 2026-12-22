@@ -128,15 +128,7 @@ public partial class GameEngine
             string folder = SavePaths.Current.Photos;
             Directory.CreateDirectory(folder);
             string path = PhotoBook.PathFor(folder, WallClock.Local, File.Exists);
-            var image = Raylib.LoadImageFromTexture(virtualScreen.Texture);
-            Raylib.ImageFlipVertical(ref image);
-            // (The safe area alone, so a photo keeps the book's shape on any screen: rulings, "Other shapes of screen")
-            if (!Canvas.IsStandard) Raylib.ImageCrop(ref image, SafePixels);
-            Raylib.ImageResize(ref image, PhotoBook.Width, PhotoBook.Height);
-            Raylib.ExportImage(image, path);
-            Raylib.ImageResize(ref image, PhotoBook.SmallWidth, PhotoBook.SmallHeight);
-            Raylib.ExportImage(image, PhotoPrint.SmallOf(path));
-            Raylib.UnloadImage(image);
+            WriteTheBooksPicture(path);
             flow.PhotoBook.Add(PrintHere(spot, Path.GetFileName(path)));
             LastBookPhoto = path;
             flow.Toast.Show(Text.Of("photoBook.kept"));
@@ -150,6 +142,22 @@ public partial class GameEngine
         {
             Log.Warn($"The photograph couldn't be kept: {e.Message}");
         }
+    }
+
+    /// <summary>
+    /// What is on the screen written as a picture of the book and its small copy: photo mode's, the studio's and the photo
+    /// tour's alike. The safe area alone, so a picture keeps the book's shape on any screen (rulings, "Other shapes of screen").
+    /// </summary>
+    private void WriteTheBooksPicture(string path)
+    {
+        var image = Raylib.LoadImageFromTexture(virtualScreen.Texture);
+        Raylib.ImageFlipVertical(ref image);
+        if (!Canvas.IsStandard) Raylib.ImageCrop(ref image, SafePixels);
+        Raylib.ImageResize(ref image, PhotoBook.Width, PhotoBook.Height);
+        Raylib.ExportImage(image, path);
+        Raylib.ImageResize(ref image, PhotoBook.SmallWidth, PhotoBook.SmallHeight);
+        Raylib.ExportImage(image, PhotoPrint.SmallOf(path));
+        Raylib.UnloadImage(image);
     }
 
     /// <summary>The book opened (a script's <c>photo book</c>).</summary>

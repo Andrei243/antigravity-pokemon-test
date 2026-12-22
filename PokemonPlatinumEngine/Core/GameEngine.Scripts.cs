@@ -327,7 +327,7 @@ public partial class GameEngine
         // Dig needs a way out to lead to, and Fly a place on the region's map that is open to fly to
         // (in any region Fly can reach from here, plan 18 · W9)
         var flyChoice = move == FieldMove.Fly ? FlyChoiceNow() : default;
-        if (error == FieldMoveError.None && spot.Braille != move && ((move == FieldMove.Dig && flow.ExitSpot == null)
+        if (error == FieldMoveError.None && spot.Braille != move && ((move == FieldMove.Dig && WayOut == null)
             || (move == FieldMove.Fly && !flyChoice.Tabs.Any(t => t.Spots.Any(s => s.Open)))))
             error = FieldMoveError.Location;
         if (error != FieldMoveError.None)
@@ -363,19 +363,36 @@ public partial class GameEngine
     }
 
     /// <summary>
-    /// A warp is taken: going from the map of Sinnoh into anywhere else marks the way back out for Dig and an
-    /// Escape Rope (<c>Field_SetMapConnection</c>: the door's tile, or the one south of it for someone who walked
-    /// in northward), and going into a Pokémon Center makes its town the one Teleport goes back to
+    /// A warp is taken: going from a region's own map (Sinnoh's; since 2026-12-22 every region's, Alola's islands each
+    /// one, and Sootopolis City's) into anywhere else marks the way back out for Dig and an Escape Rope
+    /// (<c>Field_SetMapConnection</c>: the door's tile, or the one south of it for someone who walked in northward), and going into a Pokémon Center makes its town the one Teleport goes back to
     /// (<c>GetMapBlackOutWarpId</c>).
     /// </summary>
-    private void NoteTheWayIn(Warp warp)
+    internal void NoteTheWayIn(Warp warp)
     {
-        if (flow.Map.Name == "Sinnoh" && warp.TargetMap != "Sinnoh")
-            flow.ExitSpot = new MapSpot("Sinnoh", flow.Player.GridX, flow.Player.GridY + (flow.Player.Facing == Direction.Up ? 1 : 0), flow.Player.Facing);
+        if (IsRegionsOutdoors(flow.Map.Name) && !IsRegionsOutdoors(warp.TargetMap))
+            flow.ExitSpot = new MapSpot(flow.Map.Name, flow.Player.GridX, flow.Player.GridY + (flow.Player.Facing == Direction.Up ? 1 : 0), flow.Player.Facing);
         // (in its own region: a Pokémon Center of Kanto is Kanto's place to come back to, plan 18 · W9)
         if (SpawnLocations.OfRoomAnywhere(warp.TargetMap) is { } center)
             flow.Story.SetVar(SpawnLocations.VariableOf(RegionDatabase.RegionOfMap(warp.TargetMap)?.Id), center.Id);
     }
+
+    /// <summary>
+    /// Whether a map is a region's outdoors, whose doors are the way back out: its overworld, one of the islands its map
+    /// lays on one grid, or a town that is a map of its own (Sootopolis City; not the bedroom a region's list begins with).
+    /// </summary>
+    private static bool IsRegionsOutdoors(string map) =>
+        RegionDatabase.RegionOfMap(map) is { } region
+        && (string.Equals(region.OverworldMap, map, StringComparison.OrdinalIgnoreCase)
+            || RegionMap.ForMap(map)?.IsOverworld(map) == true
+            || MapDatabase.TryGet(map) is { IsIndoors: false } && SpawnLocations.In(region.Id).Any(s => string.Equals(s.Map, map, StringComparison.OrdinalIgnoreCase)));
+
+    /// <summary>
+    /// The way back out Dig and an Escape Rope lead to, or null: a door of the region the player is in. One noted in
+    /// another, before a crossing, leads nowhere here (it carried a Champion out of Mt. Moon back to Sinnoh).
+    /// </summary>
+    private MapSpot? WayOut => flow.ExitSpot is { } exit
+        && string.Equals(RegionDatabase.RegionOfMap(exit.Map)?.Id, Here.Id, StringComparison.OrdinalIgnoreCase) ? exit : null;
 
     /// <summary>Arriving in a town for the first time is what lets one fly there (<c>TryUnlockFlyLocationByMap</c>).</summary>
     private void NoteArrival()
@@ -665,7 +682,7 @@ public partial class GameEngine
         if (item.FieldUse == "EscapeRope")
         {
             var spot = FieldMoveRules.SpotOf(flow.Map, x, y, flow.Player.Facing, new Walker(flow.Player.Mode, flow.Player.HeightOn(flow.Map))) with { Partner = partner != null };
-            if (!spot.CaveWithAWayOut || flow.ExitSpot == null)
+            if (!spot.CaveWithAWayOut || WayOut == null)
             {
                 ShowNotification(Text.Of("engine.noWayOut"));
                 AudioManager.PlaySound("error");
@@ -1699,7 +1716,7 @@ public partial class GameEngine
             pokemon.Met(game.PlaceName(), GameClock.Today);
             game.flow.Poketch.Remember(pokemon);
             // The Nuzlocke's gifts clause: a gift is the place's catch (plan 13 · V4)
-            Nuzlocke.Gift(game.flow.Run, game.flow.RunState, Nuzlocke.PlaceKeyOf(game.flow.Map, game.flow.Player.GridX, game.flow.Player.GridY));
+            Nuzlocke.Gift(game.flow.Run, game.flow.RunState, game.AreaKeyHere());
             // A run that keeps one type on the team has a gift of another go to the PC, from which it can't be withdrawn (plan 13 · V5)
             if (!game.flow.Run.MayCarry(pokemon, game.flow.Story.PlayerStarter))
             {
@@ -1807,7 +1824,7 @@ public partial class GameEngine
 
         public bool Escape()
         {
-            if (game.flow.ExitSpot is not { } exit) return false;
+            if (game.WayOut is not { } exit) return false;
             game.flow.Player.SetMode(TravelMode.OnFoot);
             game.WarpTo(exit.Map, exit.X, exit.Y, exit.Facing);
             return true;

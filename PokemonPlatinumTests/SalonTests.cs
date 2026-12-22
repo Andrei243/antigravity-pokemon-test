@@ -135,6 +135,16 @@ public class SalonTests
         Assert.True(wardrobe.Owns("striped_tee~mint"));
         Assert.True(wardrobe.Owns("striped_tee"));
         Assert.Equal("striped_tee~mint", wardrobe.Worn.Top);
+        // The same dye again is owned already: worn for nothing, with nothing asked (found 2026-12-22, the sixteenth pass)
+        wardrobe.Wear(ClothingSlot.Top, "striped_tee");
+        while (screen.Selected != "striped_tee") screen.Move(1);
+        Assert.Equal(0, screen.Confirm(5000, _ => { }));
+        while (screen.Selected != "mint") screen.Move(1);
+        Assert.Equal(0, screen.Confirm(5000, _ => { }));
+        Assert.False(screen.Asking);
+        Assert.Null(screen.TakeBerry());
+        Assert.Equal("striped_tee~mint", wardrobe.Worn.Top);
+        Assert.Equal(DyeStep.Garment, screen.Step);
         // With no berry, nothing is asked or paid
         while (screen.Selected != "striped_tee") screen.Move(1);
         screen.Confirm(5000, _ => { });
