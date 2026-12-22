@@ -53,8 +53,12 @@ public class PalaceRoomTests
             PalaceArt.PaintDoor(shut, hall, 0);
             PalaceArt.PaintDoor(open, hall, 1);
             // Only what is in the opening changes: a held face's rim must stay as it is
-            for (int x = 0; x < shut.Width; x++) { Assert.Equal(shut.Get(x, 0), open.Get(x, 0)); Assert.Equal(shut.IsOpaque(x, 40), open.IsOpaque(x, 40)); }
-            for (int y = 0; y < shut.Height; y++) Assert.Equal(shut.Get(2, y), open.Get(2, y));
+            for (int x = 0; x < shut.Width; x++) foreach (int y in new[] { 0, shut.Height - 1 }) Assert.Equal(shut.Get(x, y), open.Get(x, y));
+            for (int y = 0; y < shut.Height; y++)
+            {
+                foreach (int x in new[] { 0, shut.Width - 1 }) Assert.Equal(shut.Get(x, y), open.Get(x, y));
+                for (int x = 0; x < shut.Width; x++) Assert.Equal(shut.IsOpaque(x, y), open.IsOpaque(x, y));
+            }
             Assert.NotEqual(shut.Get(PalaceArt.DoorWidth / 2 + 4, 40), open.Get(PalaceArt.DoorWidth / 2 + 4, 40));
         }
         Assert.Equal(Rooms.Length, walls.Distinct().Count());
@@ -142,6 +146,47 @@ public class PalaceRoomTests
         var seven = MusicLibrary.Get("carpathia/battle_elite_four")!;
         Assert.Equal(0, (seven.EndTick - seven.LoopTick) % (Song.TicksPerWhole * 7 / 16));
     }
+
+    /// <summary>A game saved in one of these rooms before they were laid out again, on a tile a piece now stands on, wakes on open floor of that room.</summary>
+    [Fact]
+    public void ASaveOnATileAPieceNowTakesWakesOnOpenFloor()
+    {
+        foreach (var (name, _) in Rooms)
+        {
+            var map = Room(name);
+            var taken = map.Props.First(p => p.Type == PropType.PalacePiece);
+            var spot = new SaveData { CurrentMapName = name, PlayerGridX = taken.X, PlayerGridY = taken.Y, WorldVersion = SaveData.CurrentWorld }.PlaceOn(MapDatabase.TryGet);
+            Assert.Equal(name, spot.Map);
+            Assert.False(map.IsSolid(spot.X, spot.Y), $"{name}: {spot.X},{spot.Y}");
+        }
+    }
+
+    /// <summary>
+    /// The field's music asked for again in an open map (as after a battle, or a trial's screen here) is the open area's, not
+    /// the song of the grid map the player was on last.
+    /// </summary>
+    [Fact]
+    public void TheOpenAreasSongComesBackAfterAScreenAndNotTheLastRooms() =>
+        Headless.Play(engine =>
+        {
+            var game = engine.Drive;
+            string room = game.Map.BgmTrack!;
+            game.PlaceOpen(engine.OpenMapNamed("Carpathia")!, "square_south");
+            game.CalusScreen.Open(new CalusDance(5));
+            game.State = GameState.Calus;
+            void Step(ActionFrame keys) { InputManager.Feed(keys); engine.Update(1f / 60f); }
+            Step(ActionFrame.None);
+            Step(ActionFrame.Press(GameAction.Confirm));
+            Step(ActionFrame.None);
+            Step(ActionFrame.Press(GameAction.Cancel));
+            Step(ActionFrame.None);
+            AudioManager.SetHeard(null);
+            Step(ActionFrame.Press(GameAction.Cancel));
+            Assert.Equal(GameState.Overworld, game.State);
+            Assert.Contains("carpathia/vatra_nucului", AudioManager.Heard);
+            Assert.DoesNotContain(room, AudioManager.Heard);
+            Assert.Equal(RegionDatabase.Carpathia, AudioManager.Region);
+        });
 
     /// <summary>
     /// A battle begun in Carpathia plays Carpathia's song wherever the player stands: a room of the palace, or the open map,

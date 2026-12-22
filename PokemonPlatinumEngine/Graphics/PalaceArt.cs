@@ -538,9 +538,10 @@ internal static partial class PalaceArt
                 if (y < arch) continue;
                 bool jamb = y < arch + 1.5f || t > 1f - 1.5f / half;
                 Color col;
-                if (jamb) col = stone.Deep;
+                // (the last row is the sill in either frame: a held face's rim must not change, the sheet repeats it all round)
+                if (jamb || y == h - 1) col = stone.Deep;
                 else if (frame == 1)
-                    col = y >= h - 3 ? Rgb(120, 98, 70) : y >= h - 8 ? Rgb(44, 36, 44) : t > 0.72f ? Rgb(40, 34, 48) : Rgb(20, 18, 28);
+                    col = y >= h - 4 ? Rgb(120, 98, 70) : y >= h - 8 ? Rgb(44, 36, 44) : t > 0.72f ? Rgb(40, 34, 48) : Rgb(20, 18, 28);
                 else
                 {
                     // Boards of walnut, a seam between the leaves, straps with studs

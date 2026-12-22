@@ -3238,9 +3238,9 @@ public partial class GameEngine
         musicTravel = flow.Player.Mode;
         // In an open map the place is the open area, not the room the player last stood in, whose song came back after every
         // battle out there (plan 46 · CP26)
-        if (flow.Open is { } open && open.Map.AreaAt(open.Player.Pos) is { } area)
+        if (flow.Open is { } open && open.Map.AreaAt(open.Player.Pos)?.Music is { Length: > 0 } outside && MusicLibrary.Exists(outside))
         {
-            PlayOpenAreaMusic(area.Music);
+            PlayOpenAreaMusic(outside);
             return;
         }
         AudioManager.Region = RegionDatabase.RegionOfMap(flow.Map.Name)?.Id;
