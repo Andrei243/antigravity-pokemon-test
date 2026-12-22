@@ -173,6 +173,8 @@ if (mode == "veilstone") h.VeilstoneMode();
 if (mode == "celestic") h.CelesticMode();
 if (mode == "opening") h.OpeningMode();
 if (mode == "boutique") h.BoutiqueMode();
+// Plan 47 · WD2: every garment of the wardrobe, the kits' beside the people's files' (not part of all)
+if (mode == "wardrobe") h.WardrobeMode();
 if (mode == "daycare") h.DayCareMode();
 if (mode == "cast") h.CastMode();
 if (mode == "export") h.ExportMode();

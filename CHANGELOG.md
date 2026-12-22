@@ -15,6 +15,7 @@ What changes from one release to the next, for players. Every session's close-ou
 - Playing the Driftveil Tournament no longer wipes a Battle Subway run you put down at the Gear Station.
 - A Battle Subway run or a Battle Tower challenge you put down can only be taken up by the same Pokémon it was begun with.
 - In a smoke trap in the Underground, every press of an arrow now moves the hand; half of them used to do nothing.
+- In a downloaded build, whose people are the modelled ones, clothes fit what they are: a T-shirt on the boy is a T-shirt and not a zipped jacket, coats fall over skirts and can be worn open, hats sit over the hair without it coming through, and hair has a round crown. Sad and angry faces no longer have each other’s eyebrows.
 - In Romanian, everyone who stands about Galar's and Paldea's open country now speaks Romanian too: names and lines of the people in every town, route and Wild Area place of both regions, and their trainers' words before and after battles.
 - Carpathia has four new songs: the plain between the capital and the coast has a fiddle's hora of its own, Porțile de Aramă a slow horn call that echoes between its cliffs, and Toma's căluș and Lavinia's choir are now danced and sung to music that keeps the beat you play to.
 - Hoenn now speaks: about 2,500 more lines said by its trainers, townsfolk, Gym guides, attendants and others are voiced in English (voices that were still waiting for a design stay silent).
