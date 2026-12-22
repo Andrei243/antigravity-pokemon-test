@@ -1,314 +1,195 @@
-# Veverel sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Veverel (Carpathia No. 10091), sculpted from nothing on the skeleton and clips of the game's own export of it
+# (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/veverel.py -- <the export's Veverel.glb> <out.glb>
-# Carpathia No. 10091, the Normal squirrel kit (docs/plans/decisions/CP-dex-2b-mountains-more.md, "91. Veverel"). From
-# its picture (docs/art/reference/gemini/carpathia/10091-Veverel.jpg): a tiny red squirrel kit sitting up on its hind
-# legs, bright orange-red; a round head with great puffed cream cheeks, a cream muzzle with a small pink nose and two
-# buck teeth; big round dark eyes with a wide glint, a cream ring round each; long narrow ears standing up, lined pink,
-# each ending in a dark brush; a cream belly; little arms holding a big hazelnut; long hind feet; a huge plume of a tail
-# rising behind it in an S and curling over at its top, darker rust with darker swirls.
-# The picture holds the nut at the mouth; here it is held under the chin (nothing covers the face in the game).
-# Reference ratios (picture, the ear brushes to the feet): head height / total 0.26 (here 0.28), ears with brushes /
-# total 0.4 (here 0.38), head width with the cheeks / body width 1.1 (here 1.12), tail height / total 0.7 (here 0.7).
 #
-# Written to be grown from: veverar.py keeps this frame (a stage is a dict of sizes and colours, every part a function
-# of the kit and the stage). squirrel(src, out, P, extra) builds a stage; extra(k, P) adds what a later stage grows.
-import os, sys, math
+# From its picture (docs/art/reference/gemini/carpathia/10091-Veverel.jpg) and its brief: a young red squirrel sitting up on
+# its haunches, its cheeks stuffed out round and pale, holding a hazelnut nearly as big as its face to its two front
+# teeth. Great dark eyes in pale masks; tall ears that end in dark brushes; behind it, higher than its head, a brush of a
+# tail that sweeps up in an S and curls over on itself, with spirals carved in its darker fur, which is what it is known by.
+#
+# The tail lies in a plane of its own that faces both of the game's cameras: sail(p, z, d) is a place of it, p across, z up,
+# d away from the front view. The nut goes half with the head and half with the body, and the hands with it, so that it
+# stays at the teeth. The line's frame is here; veverar.py takes it through sibling("veverel") with a table of its own:
+# Squirrel, sail, plume (a brush swept along a line, with its falls of fur) and spiral (a coil laid on it).
+import os, sys, math, copy
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, hull, outward, srgb, inside, unit, eye_look, polygon, axes, tri, args)
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, spline, outward, sibling, args
+
+hz = sibling("hatzlet")
+lu, m = hz.lu, hz.m
+Frame, Fur, loft, mix, build, tint, Turn, lick = hz.Frame, hz.Fur, hz.loft, hz.mix, hz.build, hz.tint, hz.Turn, hz.lu.lick
+dish = sibling("liliacel").dish
+
+COAT, COATD, COATL = "#D9562E", "#A93C22", "#E46D42"
+BELLY, BELLYD = "#F6E1B8", "#D9B78C"
+TAILC, TAILD, SPIRAL, CURL = "#A33F27", "#8A3221", "#6A2219", "#7A2C1E"
+EARIN, TUFT, PAW, PAWD, NOSE, LINE = "#D08A6C", "#33221C", "#C8805F", "#7A4A38", "#7E4C40", "#3A1D16"
+NUT, NUTL, NUTD, BITE = "#A85A2C", "#C98A4E", "#74401F", "#D9B07A"
+IRIS, IRISD, INK = "#5E3220", "#2A1712", "#1A100E"
+R_, B_ = np.array((0.853, 0.522, 0.0)), np.array((-0.522, 0.853, 0.0))
 
 
-# Skeleton: body (0, 0, 0.18), arms (+-0.05, -0.03, 0.24), head (0, -0.02, 0.29), ears (+-0.03, -0.02, 0.385),
-# legs (+-0.06, 0.02, 0.1), tail (0, 0.06, 0.1). The export stands 0.55 tall.
-VEVEREL = dict(
-    name="Veverel",
-    height=0.55,
-    voxel=0.0046,
-    s=1.0,
-    coat="#DE5A2C", cream="#F6DFA8", tailc="#B04A2A", swirl="#7A2C18", tuft="#3A2018", earin="#E8A090",
-    nose="#C86A5C", ink="#160E0A", iris="#2E1A10", white="#FFFFFF", nut="#8A5A30", nutcap="#5A3A1E",
-    tooth="#FFFFFF",
-    # the head and its cheeks
-    H=(0, -0.035, 0.302), HR=(0.08, 0.072, 0.072),
-    cheek=((0.054, -0.034, -0.032), (0.05, 0.046, 0.043)),
-    muzzle=((0, -0.07, -0.022), (0.03, 0.026, 0.024)),
-    # the trunk: a pear sitting up
-    chest=((0, -0.018, 0.215), (0.064, 0.06, 0.07)),
-    belly=((0, -0.006, 0.125), (0.078, 0.072, 0.09)),
-    belly_top=0.27,
-    # the hind legs: a haunch fused into each flank, a long foot forward
-    haunch=((0.058, 0.018, 0.075), (0.046, 0.062, 0.062)),
-    foot=((0.064, -0.048, 0.012), (0.024, 0.052, 0.013)),
-    # the arms, forward and in to the nut under the chin
-    arm=[(0.048, -0.032, 0.238), (0.05, -0.07, 0.205), (0.03, -0.096, 0.198)], arm_r=[0.02, 0.017, 0.015],
-    hand=((0.026, -0.1, 0.196), (0.017, 0.016, 0.017)),
-    nutc=(0, -0.115, 0.19), nutr=(0.03, 0.026, 0.034), hold_nut=True,
-    # the ears: long, narrow, up and a little out
-    ear_at=(0.42, 0.1, 0.86), ear_tip=(0.016, 0.006, 0.15), ear_w=0.021, ear_d=0.009, brush=0.05,
-    # the tail: an S up behind, turned out toward +X, its top curling back and down
-    tail=[(0, 0.055, 0.075), (0, 0.13, 0.09), (0, 0.18, 0.18), (0, 0.17, 0.3), (0, 0.19, 0.42), (0, 0.27, 0.465),
-          (0, 0.325, 0.41), (0, 0.3, 0.345)],
-    tail_r=[0.032, 0.062, 0.082, 0.088, 0.084, 0.073, 0.057, 0.038],
-    tail_out=unit(0.5, 0.866, 0), tail_kind="fur",
-    # the face
-    eye_x=0.04, eye_dz=0.014, eye_half=(0.025, 0.029), eye_tilt=1.2, ring=1.32,
-)
+def sail(p, z, d=0.075):
+    return R_ * p + B_ * d + np.array((0, 0, z))
 
 
-def V3(a):
-    return np.array(a, float)
+class Young:
+    """Veverel's measures before the turn, facing -y."""
+    YAW, VOXEL, K = -4, 0.0052, 1.0
+    TORSO = ((0.048, 0.012, 0.064, 0.06, 0.066), (0.07, 0.006, 0.08, 0.076, 0.076), (0.12, -0.004, 0.072, 0.07, 0.07), (0.17, -0.02, 0.06, 0.058, 0.06), (0.21, -0.035, 0.05, 0.048, 0.052))            # z, y, half width, ahead, behind
+    HEAD, SIZE, HYAW, HPITCH = (-0.004, -0.062, 0.264), 0.085, -4, 0
+    HAUNCH = ((0.07, 0.0, 0.066), (0.044, 0.062, 0.062))
+    HSTEP = dict(R=(0.0, 0.0), L=(-0.004, -0.012))
+    FOOT = dict(at=(0.066, -0.048), w=0.019, L=0.027, r=0.0078, h=0.022, long=0.03)
+    ARM = (((0.05, -0.03, 0.186), 0.03), ((0.074, -0.05, 0.15), 0.026), ((0.074, -0.095, 0.132), 0.02), ((0.05, -0.14, 0.146), 0.0155))
+    EARS = dict(R=((0.045, -0.05, 0.318), (0.092, -0.03, 0.47), (0.5, -1.0, 0.05)), L=((-0.043, -0.066, 0.322), (-0.052, -0.03, 0.47), (-1.0, -0.42, 0.0)))
+    EARW, TUFTL = 0.029, 0.09
 
 
-def sc(P, a):
-    return V3(a) * P["s"]
+class Squirrel:
+    def __init__(self, k, S):
+        self.k, self.S, self.T = k, S, Turn(S.YAW); self.F = Frame(k, self.T(*S.HEAD), S.SIZE, yaw=S.HYAW + S.YAW, pitch=S.HPITCH)
+
+    def body(self):
+        k, S, T = self.k, self.S, self.T; X, back = tuple(T.way(1, 0, 0)), T.way(0, 1, 0)
+        k.add("torso", loft([(T(0, y, z), w, a, b) for z, y, w, a, b in S.TORSO], back, side=X, seg=28), COAT, "body")
+        for s, b in ((1, "R"), (-1, "L")):
+            dx, dy = S.HSTEP[b]; c, r = S.HAUNCH; k.add(f"haunch{b}", T.put(ell(((c[0] + dx) * s, c[1] + dy, c[2]), r, rot=(16, 0, -8 * s))), COAT, f"leg{b}")
+            f = S.FOOT; q = T((f["at"][0] + dx) * s, f["at"][1] + dy, 0); w = T.way((0.12, 0.7)[s < 0] * s, -1, 0)
+            k.add(f"heel{b}", ell(q - w * f["long"] * 0.35 + (0, 0, f["h"] * 0.5), (f["w"] * 0.95, f["long"], f["h"] * 0.52), rot=(0, 0, math.degrees(math.atan2(w[0], -w[1])))), PAW, f"leg{b}")
+            hz.hand(k, f"foot{b}", q + w * f["long"] * 0.35, w, f["w"], f["L"], f["r"], f["h"], PAW, PAWD, f"leg{b}", splay=[a * s for a in (-33, -11, 11, 33)], clawl=0.5)
+
+    def head(self):
+        F = self.F
+        F.add("skull", ell((0, 0.02, 0.1), (0.93, 0.94, 0.92)), COAT); F.add("jaw", ell((0, -0.2, -0.4), (0.66, 0.7, 0.5)), COAT)
+
+    def ear(self, b, tufts=6):
+        """A tall ear, lined, and the brush of dark hair at its end."""
+        k, S, T, F = self.k, self.S, self.T, self.F; r, e, fc = S.EARS[b]; r, e, fc = T(*r), T(*e), T.way(*fc); L = np.linalg.norm(e - r); d = unit(*(e - r)); w = S.EARW; s = 1 if b == "R" else -1
+        share = lambda P: {"head": np.full(len(P), 0.65), f"ear{b}": np.full(len(P), 0.35)}
+        dish(k, f"ear{b}", "head", r, d, L, w, fc, (0.86, 1.0, 1.02, 0.94, 0.78, 0.6, 0.46), (COAT, COATL), lambda u, v: mix(np.tile(srgb(EARIN), (len(u), 1)), COATD, 0.5 * smoothstep(0.35, 0.05, np.abs(v)) * smoothstep(0.7, 0.2, u)), None, share=share, cup=0.8, rim=0.7, foot=0.12, top=0.9, thick=0.3, blunt=0.9, nu=20, nv=13)
+        ac = np.cross(d, fc); up = e - d * L * 0.16; rs = np.random.RandomState(7)
+        for i, (x, l, c) in enumerate(((0.0, 1.0, TUFT), (0.5, 0.84, TUFT), (-0.5, 0.8, TUFT), (0.92, 0.6, COATD), (-0.92, 0.56, COATD), (0.25, 0.7, "#4A2A20"))[:tufts]):
+            o = up + ac * x * w * 0.5 + fc * (0.1 if i < 5 else 0.5) * w * 0.4; g = unit(*(d + ac * x * 0.32)); l = S.TUFTL * l * 1.25; bend = R_ * 0.3 * l
+            V, Q = lick([o, o + g * l * 0.33, o + g * l * 0.66 + bend * 0.3, o + g * l + bend], [w * 0.42, w * 0.5, w * 0.34, 0.0008], fc, 0.6); h = (V - o) @ g / l
+            tint(k, f"tuft{b}{i}", (V, Q), mix(np.tile(srgb(COATD if i < 5 else COAT), (len(V), 1)), c, smoothstep(0.12, 0.45, h)), "head", share=share, surface="hair")
+        for j, x in enumerate((0.8, -0.8)):
+            o = r + ac * x * w * 0.9 - d * 0.004 * S.K; k.add(f"earfoot{b}{j}", lick([o, o + d * 0.012 * S.K, o + (d + ac * x * 0.7) * 0.022 * S.K, o + (d + ac * x) * 0.032 * S.K], [0.007 * S.K, 0.0085 * S.K, 0.005 * S.K, 0.0008], fc, 0.5), (COAT, COATD)[j], "head", fuse=False)
+
+    def eyes(self, place, normal, half, look, outline=None):
+        lu.eyes(self.k, self.F, place, normal, half, outline or sibling("iepurel").ROUND, look, BELLY, INK, rim=INK, rimwide=1.16, line=0.17, lift=0.004 * self.S.K, shut=1.08)
 
 
-def on_head(x, z, h, hr, lift=0.0):
-    zn = (z - h[2]) / hr[2]
-    q = max(0.0, 1 - zn * zn - (x / hr[0]) ** 2)
-    p = np.array([x, h[1] - hr[1] * math.sqrt(q), z])
-    n = (p - h) / np.array(hr) ** 2; n /= np.linalg.norm(n)
-    return p + n * lift, n
+def plume(k, name, core, radii, deep, bone, colour, nu=90, nv=36):
+    """A brush swept along core (places of the sail), radii across and deep (a share of them) through it. Gives its shape, a
+    tree to lay things on and on(t, a): the place on its face at t along it, a across (-1 to 1), side 1 toward the front view."""
+    P = spline(core, n=nu); D = np.gradient(P, axis=0); D /= np.linalg.norm(D, axis=1, keepdims=True); R = np.maximum(np.interp(np.linspace(0, len(radii) - 1, nu), np.arange(len(radii)), radii), 0.0015)
+    th = np.linspace(0, 2 * math.pi, nv, endpoint=False); A = np.cross(D, B_); A /= np.linalg.norm(A, axis=1, keepdims=True)
+    V = (P[:, None] + (R[:, None] * np.cos(th))[..., None] * A[:, None] + (R[:, None] * deep * np.sin(th))[..., None] * -B_[None, None]).reshape(-1, 3); V = np.vstack([V, P[0] - D[0] * R[0] * 0.5, P[-1] + D[-1] * R[-1] * 0.6])
+    F = [[i * nv + j, i * nv + (j + 1) % nv, (i + 1) * nv + (j + 1) % nv, (i + 1) * nv + j] for i in range(nu - 1) for j in range(nv)] + [[nu * nv, (j + 1) % nv, j] for j in range(nv)] + [[nu * nv + 1, (nu - 1) * nv + j, (nu - 1) * nv + (j + 1) % nv] for j in range(nv)]
+    shp = outward((V, F)); t = np.concatenate([np.repeat(np.linspace(0, 1, nu), nv), [0, 1]]); c = np.concatenate([np.tile(np.cos(th), nu), [0, 0]])
+    tint(k, name, shp, colour(t, c), bone, surface="hair")
+    def on(q, a, side=1, off=0.0):
+        i = q * (nu - 1); j = int(min(i, nu - 2)); f = i - j; p, x, r = (Y[j] * (1 - f) + Y[j + 1] * f for Y in (P, A, R)); return p + x * r * a - B_ * side * (r * deep * math.sqrt(max(1 - a * a, 0)) + off)
+    return shp, m.tree_of(shp), on, P, D, A, R
 
 
-def spike(base, d, length, width, depth=None, across=None):
-    """A solid point (fur, a needle), flat-faced, from a diamond of a root along d; across turns the diamond."""
-    d = unit(*d)
-    depth = depth or width * 0.6
-    if across is None:
-        a, b = axes(d)
-    else:
-        a = V3(across) - d * (V3(across) @ d); a /= np.linalg.norm(a)
-        b = np.cross(d, a)
-    base = V3(base)
-    return hull([base + a * width, base - a * width, base + b * depth, base - b * depth, base - d * width * 0.5,
-                 base + d * length])
+def point(k, name, P, D, A, R, t, s, L, w, colour, bone="tail", out=0.3):
+    """A pointed lock that breaks a brush's outline on side s: its root within, along the flow, its end parting from it."""
+    n = len(P) - 1; j = int(t * n); a, d, r = A[j] * s, D[j], R[j]; e = min(j + 4, n)
+    pts = [P[j] + a * (r - w * 1.5), P[j] + a * (r - w * 0.75) + d * L * 0.35, P[j] + a * (r - w * 0.35 + L * out * 0.4) + d * L * 0.7, P[j] + a * (r - w * 0.4 + L * out) + d * L]
+    k.add(name, lick(pts, [w * 0.8, w, w * 0.62, 0.0008], B_, 1.1), colour, bone, fuse=False, surface="hair")
 
 
-# --- body, legs, arms -------------------------------------------------------------------------------------------------
-def add_body(k, P):
-    for nm in ("chest", "belly"):
-        c, r = P[nm]
-        k.add(nm, ell(sc(P, c), sc(P, r)), P["coat"], "body")
-    c, r = P["haunch"]
-    k.add("haunch", ell(sc(P, c), sc(P, r)), P["coat"], "leg{s}", mirror=True)
-    c, r = P["foot"]
-    k.add("foot", ell(sc(P, c), sc(P, r)), P["coat"], "leg{s}", mirror=True)
-    k.add("arm", tube([sc(P, p) for p in P["arm"]], np.array(P["arm_r"]) * P["s"]), P["coat"], "arm{s}", mirror=True)
-    c, r = P["hand"]
-    k.add("hand", ell(sc(P, c), sc(P, r)), P["coat"], "arm{s}", mirror=True)
-    s = P["s"]
-    # the cream belly: the front of the trunk, from the throat to between the legs
-    bt = P["belly_top"] * s
-    def belly(Q):
-        w = 0.05 * s + 0.012 * s * np.clip((bt - Q[:, 2]) / (0.1 * s), 0, 1)
-        return (inside(np.abs(Q[:, 0]) - w, 0.004) * inside(Q[:, 1] + 0.025 * s, 0.012) * inside(Q[:, 2] - bt, 0.006))
-    k.paint(belly, P["cream"], on=["chest", "belly"])
-    # toes: three dark grooves over each foot's front
-    def toes(Q):
-        fx = abs(P["foot"][0][0]) * s
-        ax = np.abs(Q[:, 0]) - fx
-        front = Q[:, 1] < (P["foot"][0][1] - P["foot"][1][1] * 0.55) * s
-        return inside(np.abs(np.abs(ax) - 0.008 * s) - 0.002 * s, 0.001) * front
-    k.paint(toes, P["swirl"], on=["foot"])
+def spiral(k, name, tree, c, r, turns, w, colour, bone, side=1, start=0.0, hand=1, tail=0.0, tailway=(0, 0, -1), lift=0.0002):
+    """A coil laid on a brush's face about c: r its outer radius, w its half width at its fattest, running out at its end along
+    tailway for tail."""
+    n = int(26 * turns) + 8; a = np.linspace(0, turns * 2 * math.pi, n); q = r * (1 - 0.86 * a / a[-1]); u, v = R_, np.array((0, 0, 1.0))
+    P = [np.array(c) + u * math.cos(start + hand * x) * y + v * math.sin(start + hand * x) * y for x, y in zip(a, q)]
+    if tail:
+        t0 = P[0]; tw = unit(*tailway); T0 = unit(*(P[0] - P[1])); P = [t0 + T0 * tail * f * (1 - 0.5 * f) + tw * tail * 0.5 * f * f for f in np.linspace(1, 0.12, 9)] + P
+    L = []
+    for p in P:
+        h = tree.ray_cast(Vector(p - B_ * side * 0.6), Vector(B_ * side))
+        if h[0] is not None:
+            L.append(np.array(h[0]) + np.array(h[1]) * (np.sign(np.array(h[1]) @ (-B_ * side)) or 1) * lift)
+    s = np.linspace(0, 1, len(L)); W = w * np.interp(s, [0, 0.18, 0.45, 0.85, 1], [0.05, 0.9, 1.0, 0.75, 0.5])
+    V, Q, _ = (lambda o: (o[0][0], o[0][1], 0))(m.tress(L, W, -B_ * side, f=0.14, seg=8, per=1)); tint(k, name, (V, Q), np.tile(srgb(colour), (len(V), 1)), bone, surface="hair")
 
 
-def add_nut(k, P):
-    s = P["s"]
-    c, r = sc(P, P["nutc"]), sc(P, P["nutr"])
-    def acorn(V):
-        V = V.copy(); V[:, 2] -= 0.18 * np.clip(-V[:, 2], 0, 1) ** 2 * 0; return V
-    k.add("nut", outward(ell(c, r, rot=(-15, 0, 0), deform=acorn, sub=3)), P["nut"], "body", fuse=False, surface="shell")
-    # the pale scar of its top and a dark cap line
-    k.add("nuttop", outward(ell(c + np.array([0, 0.004 * s, r[2] * 0.72]), (r[0] * 0.62, r[1] * 0.62, r[2] * 0.32),
-                                rot=(-15, 0, 0), sub=3)), P["nutcap"], "body", fuse=False, surface="shell")
+def veverel(src, out):
+    k = Kit(src, coat="fur"); b = Squirrel(k, Young); T, F, S = b.T, b.F, b.S; g = F.g
+    b.body(); b.head()
+    F.add("cheek", ell((0.74, -0.44, -0.5), (0.58, 0.54, 0.42), rot=(0, 14, 0)), BELLY, both=True); F.add("snout", ell((0, -0.84, -0.26), (0.36, 0.3, 0.24)), BELLY); F.add("lip", ell((0.17, -1.02, -0.34), (0.2, 0.16, 0.14)), BELLY, both=True); F.add("bridge", ell((0, -0.86, -0.02), (0.22, 0.24, 0.2)), COAT)
+    # the arms, folded to the nut
+    half = lambda P: {"body": np.full(len(P), 0.5), "head": np.full(len(P), 0.5)}
+    NC = np.array((0.0, -0.178, 0.163)); nr = 0.047
+    for s, B in ((1, "R"), (-1, "L")):
+        k.add(f"arm{B}", loft([(T(x * s, y, z), r, r, r * 1.05) for (x, y, z), r in S.ARM], T.way(0, 1, 0), side=tuple(T.way(1, 0, 0)), seg=16), COAT, "body")
+        q = T(0.046 * s, -0.146, 0.15); V, Q = ell(q, (0.0135, 0.0165, 0.0145), sub=3); tint(k, f"palm{B}", (V, Q), np.tile(srgb(PAW), (len(V), 1)), "body", share=half)
+        for i, (a, l) in enumerate(((34, 1.0), (6, 1.06), (-20, 0.98), (-46, 0.8))):
+            e = math.radians(a); L = [T(*(NC + np.array((s * math.sin(t) * 1.05, -math.cos(t), 0)) * (nr + 0.003) * math.cos(e * 0.6) + (0, 0, math.sin(e) * nr * 0.72 - 0.006))) for t in np.linspace(1.6, 1.6 - 0.82 * l, 6)]
+            V, Q = outward(tube([q] + L, [0.0062, 0.0062, 0.006, 0.0058, 0.0055, 0.0052, 0.0046], seg=9, per=2)); tint(k, f"finger{B}{i}", (V, Q), np.tile(srgb(PAW), (len(V), 1)), "body", share=half)
+            V, Q = ell(L[-1] + T.way(0, -1, 0) * 0.002, (0.0036, 0.0036, 0.0036), sub=2); tint(k, f"nail{B}{i}", (V, Q), np.tile(srgb(PAWD), (len(V), 1)), "body", share=half)
+    V, Q = outward(loft([(T(*(NC + (0, y, z))), r, r, r) for z, y, r in ((0.034, 0.002, 0.034), (0.024, 0.001, 0.0425), (0.006, 0, 0.0475), (-0.018, 0, 0.042), (-0.038, 0, 0.026), (-0.051, 0, 0.007))], (0, 1, 0), seg=40, per=6)); t = T.back(V) - NC; a = np.arctan2(t[:, 0], -t[:, 1])
+    c = mix(np.tile(srgb(NUT), (len(V), 1)), NUTL, 0.7 * inside(np.abs(np.sin(a * 3 + 0.4)) - 0.25, 0.2) * smoothstep(-0.04, 0.0, t[:, 2])); c = mix(c, NUTD, 0.9 * smoothstep(-0.028, -0.036, t[:, 2] + 0.004 * np.sin(a * 11))); c = mix(c, NUTD, 0.7 * inside(np.abs(np.sin(a * 5)) - 0.04, 0.05)); c = mix(c, BITE, smoothstep(0.0285, 0.0315, t[:, 2] + 0.003 * np.sin(a * 4)))
+    tint(k, "nut", (V, Q), c, "body", share=half, surface="shell")
+    fur = Fur(k, Young.VOXEL, 4, 3)
+    b.ear("R"); b.ear("L")
 
+    # the tail: one great brush, up in an S and over; its end curled in on itself before it
+    U = 0.00064; pl = lambda px, py, d=0.078: sail((px - 465) * U, (930 - py) * U, d)
+    CORE = [pl(520, 850, 0.06), pl(610, 820, 0.07), pl(695, 755), pl(715, 650), pl(680, 540), pl(655, 430), pl(690, 345), pl(770, 312), pl(845, 350), pl(872, 430)]; RAD = [0.03, 0.054, 0.077, 0.081, 0.077, 0.075, 0.07, 0.064, 0.055, 0.03]
+    def coat(t, c):
+        A = mix(np.tile(srgb(TAILC), (len(t), 1)), TAILD, 0.8 * smoothstep(0.45, 0.95, c) + 0.5 * smoothstep(0.25, 0.0, t)); return mix(A, "#B84C2F", 0.5 * smoothstep(-0.2, -0.95, c))
+    shp, tree, on, P, D, A, R = plume(k, "tail", CORE, RAD, 0.62, "tail", coat, nu=70, nv=32)
+    CUR = [pl(852, 360), pl(874, 430, 0.076), pl(866, 510, 0.072), pl(822, 548, 0.064), pl(778, 520, 0.054), pl(778, 472, 0.046), pl(812, 452, 0.041), pl(834, 478, 0.039)]
+    plume(k, "tailcurl", CUR, [0.046, 0.0545, 0.047, 0.038, 0.03, 0.023, 0.016, 0.007], 0.7, "tail", lambda t, c: mix(mix(np.tile(srgb(TAILC), (len(t), 1)), CURL, smoothstep(0.3, 0.6, t)), SPIRAL, 0.65 * smoothstep(0.3, 1.0, -c) * smoothstep(0.35, 0.55, t)), nu=50, nv=22)
+    brush = copy.copy(fur); brush.tree = tree
+    # its fur: falls round it one over the next, and points that break its outline
+    for s, F_ in ((1, [(t, 0.052) for t in np.arange(0.1, 0.99, 0.068)]), (-1, [(t, 0.05) for t in np.arange(0.08, 0.62, 0.068)])):
+        for i, (t, L) in enumerate(F_):
+            point(k, f"point{s}{i}", P, D, A, R, t, s, L * (1.35, 1.1, 1.5)[i % 3], 0.018, (TAILC, TAILD)[i % 2], out=(0.18, 0.1, 0.24)[i % 3]); point(k, f"pointb{s}{i}", P, D, A, R, min(t + 0.045, 0.99), s, L * (0.8, 1.05, 0.9)[i % 3], 0.014, (TAILD, TAILC)[i % 2], out=(0.12, 0.2)[i % 2])
+    k.add("curlheart", ell(pl(822, 494, 0.07), (0.034, 0.02, 0.034)), SPIRAL, "tail", fuse=False)
+    # its spirals, on both faces
+    for f in (1, -1):
+        for i, (px, py, r, tr, w, st, hd, tl, tw) in enumerate(((680, 432, 0.041, 1.6, 0.012, 2.4, -1, 0.06, (0.2, 0, -1)), (668, 585, 0.043, 1.6, 0.0125, 0.4, 1, 0.09, (0.5, 0, -1)), (770, 306, 0.037, 1.5, 0.0115, 3.4, 1, 0.075, (-1, 0, -0.1)), (722, 716, 0.033, 1.5, 0.0105, 0.8, 1, 0.055, (-0.3, 0, -1)), )):
+            spiral(k, f"spiral{f}{i}", tree, pl(px, py), r, tr, w, SPIRAL, "tail", side=f, start=st, hand=hd, tail=tl, tailway=tw)
 
-# --- the head: cheeks, muzzle, nose, teeth, the cream rings round the eyes ----------------------------------------------
-def add_head(k, P):
-    H, HR = sc(P, P["H"]), sc(P, P["HR"])
-    k.add("head", ell(H, HR), P["coat"], "head")
-    o, r = P["cheek"]
-    k.add("cheek", ell(H + sc(P, o), sc(P, r)), P["cream"], "head", mirror=True)
-    o, r = P["muzzle"]
-    k.add("muzzle", ell(H + sc(P, o), sc(P, r)), P["cream"], "head")
-    k.add("neck", ell(H + sc(P, (0, 0.02, -0.07)), sc(P, (0.06, 0.055, 0.05))), P["coat"], "head")
+    # fur at the cheeks, the crown, the breast, the elbows, the haunches
+    for s in (1, -1):
+        fur.tier(f"cheekf{s}", [F.at((0.95 * s, 0.05, 0.1)), F.at((0.98 * s, 0.12, -0.25)), F.at((0.82 * s, 0.14, -0.6))], F.way((0.6 * s, 0.75, -0.25)), 5, 0.3 * g, 0.08 * g, COAT, "head", lift=0.0015, flick=0.28, wild=0.4, thick=0.002)
+        for j, (p, d, L) in enumerate((((0.086, -0.05, 0.142), (0.35, 0.75, -0.6), 0.034), ((0.08, -0.03, 0.155), (0.4, 0.9, -0.2), 0.03))):
+            fur.lay(f"wisp{s}{j}", T(p[0] * s, p[1], p[2]), T.way(d[0] * s, d[1], d[2]), L, 0.009, (COATD, COAT)[j], "body", flick=0.1, free=0.75)
+    for i, (x, d) in enumerate(((-0.1, (-0.4, 0.1, 1)), (0.06, (-0.1, 0.15, 1)), (0.2, (0.3, 0.2, 1)))):
+        fur.lay(f"crown{i}", F.at((x, -0.25, 1.0)), F.way(d), 0.36 * g, 0.09 * g, COAT if i != 1 else COATD, "head", flick=0.0, free=0.75)
 
+    # the nose, the teeth, the mouth's line, the brows
+    V, Q = outward(loft([(F.at((0, -1.16, -0.1)), 0.17 * g, 0.07 * g, 0.07 * g), (F.at((0, -1.2, -0.17)), 0.13 * g, 0.075 * g, 0.075 * g), (F.at((0, -1.18, -0.25)), 0.03 * g, 0.03 * g, 0.03 * g)], F.way((0, 1, 0)), side=tuple(F.way((1, 0, 0))), seg=16)); k.add("nose", (V, Q), NOSE, "head", fuse=False)
+    for s in (1, -1):
+        F.add(f"tooth{s}", ell((0.066 * s, -1.08, -0.53), (0.062, 0.05, 0.12)), "#FBF6EA", fuse=False, surface="shell")
+        lu_ = lambda L, r, c, nm: k.add(f"{nm}{s}", tube([np.array(h[0]) + np.array(h[1]) * 0.003 * g for h in (fur.tree.ray_cast(Vector(F.at((x * s, -2.2, z))), Vector(F.way((0, 1, 0)))) for x, z in spline([(p, q, 0) for p, q in L], n=11)[:, :2]) if h[0] is not None], np.sin(np.linspace(0.3, math.pi - 0.3, 11)) ** 0.6 * r * g, seg=6, per=1), c, "head", fuse=False)
+        lu_(((0.0, -0.26), (0.05, -0.4), (0.2, -0.47), (0.36, -0.4)), 0.026, LINE, "mouth"); lu_(((0.32, 0.7), (0.46, 0.79), (0.64, 0.74)), 0.045, "#7A2A1A", "brow")
 
-def add_face(k, P):
-    s = P["s"]
-    H, HR = sc(P, P["H"]), sc(P, P["HR"])
-    o, r = P["muzzle"]
-    mc, mr = H + sc(P, o), sc(P, r)
-    eps = P["height"] * 0.004
-    k.add("nose", outward(ell(mc + np.array([0, -mr[1] * 0.86, mr[2] * 0.55]), (0.011 * s, 0.008 * s, 0.007 * s),
-                              sub=3)), P["nose"], "head", fuse=False, surface="skin")
-    # two buck teeth under the nose
-    for side in (1, -1):
-        x = side * 0.0045 * s
-        top = mc + np.array([x, -mr[1] * 0.88, -mr[2] * 0.35])
-        k.add(f"tooth{'R' if side > 0 else 'L'}", hull([top + np.array([-0.004, 0, 0]) * s, top + np.array([0.004, 0, 0]) * s,
-                                                         top + np.array([-0.004, 0.005, 0]) * s, top + np.array([0.004, 0.005, 0]) * s,
-                                                         top + np.array([-0.0035, -0.001, -0.012]) * s,
-                                                         top + np.array([0.0035, -0.001, -0.012]) * s,
-                                                         top + np.array([-0.0035, 0.004, -0.012]) * s,
-                                                         top + np.array([0.0035, 0.004, -0.012]) * s]),
-              P["tooth"], "head", fuse=False, surface="shell")
-    CC, CI = srgb(P["cream"]), srgb(P["ink"])
-    def mouth(u, v):
-        c = np.tile(CC, (len(u), 1))
-        c[(np.abs(v - (-0.25 + 0.6 * u * u)) < 0.28) & (np.abs(u) < 0.85)] = CI
-        return c
-    k.decal(mc + np.array([0, -mr[1] * 0.9, -mr[2] * 0.3]), unit(0, -1, -0.1), (0.017 * s, 0.009 * s), mouth,
-            eps=eps, rings=10, segs=44)
-    # the cream rings round the eyes
-    p, n = on_head(P["eye_x"] * s, H[2] + P["eye_dz"] * s, H, HR)
-    n = unit(n[0] * P["eye_tilt"], n[1], n[2])
-    hr = (P["eye_half"][0] * s * P["ring"], P["eye_half"][1] * s * P["ring"])
-    k.decal(p, n, hr, P["cream"], eps=eps * 0.7, rings=10, segs=44, mirror=True)
-
-
-# --- the ears: long and narrow, a pink lining, a dark brush at the tip ----------------------------------------------
-def add_ears(k, P):
-    s = P["s"]
-    H, HR = sc(P, P["H"]), sc(P, P["HR"])
-    w, dp = P["ear_w"] * s, P["ear_d"] * s
-    for side in (1, -1):
-        nm = "R" if side > 0 else "L"
-        m = np.array([side, 1, 1.0])
-        root = (H + HR * V3(P["ear_at"])) * m
-        tp = root + sc(P, P["ear_tip"]) * m
-        d = tp - root; L = np.linalg.norm(d); d = d / L
-        face = unit(side * 0.25, -1, 0.0); face = unit(*(face - d * (face @ d)))
-        across = unit(*np.cross(d, face))
-        def ring(t, ww, ff, off=0.0):
-            c = root + d * L * t + face * off
-            return [c + across * ww + face * ff, c - across * ww + face * ff, c + across * ww - face * ff,
-                    c - across * ww - face * ff]
-        def wid(t):
-            return w * (1 - 0.1 * t - 0.75 * t ** 3) + 0.001
-        k.add("ear" + nm, hull(ring(0.0, w * 0.9, dp) + ring(0.35, wid(0.35), dp) + ring(0.7, wid(0.7), dp * 0.85)
-                              + [tp]), P["coat"], "ear" + nm, fuse=False, surface="fur")
-        lp = []
-        for t, f in ((0.08, 0.6), (0.4, 0.6), (0.7, 0.5)):
-            lp += [root + d * L * t + across * wid(t) * f + face * dp * 1.15, root + d * L * t - across * wid(t) * f + face * dp * 1.15,
-                   root + d * L * t + across * wid(t) * f * 0.8 + face * dp * 0.2, root + d * L * t - across * wid(t) * f * 0.8 + face * dp * 0.2]
-        lp.append(root + d * L * 0.88 + face * dp * 0.8)
-        k.add("earin" + nm, hull(lp), P["earin"], "ear" + nm, fuse=False, surface="fur")
-        # the brush: thick dark points out of the tip, fanning up and out
-        bl, bw = P["brush"] * s, 0.011 * s
-        base = root + d * L * 0.72
-        for i, (ang, ln) in enumerate(((0.0, 1.0), (0.42, 0.8), (-0.4, 0.78), (0.75, 0.55), (-0.7, 0.55))):
-            way = unit(*(d * math.cos(ang) + across * math.sin(ang) * side - face * 0.15))
-            k.add(f"brush{i}{nm}", spike(base + across * side * ang * 0.004 * s, way, bl * ln, bw, bw * 0.65, across=across),
-                  P["tuft"], "ear" + nm, fuse=False, surface="fur")
-
-
-# --- the tail ---------------------------------------------------------------------------------------------------------
-def tail_pts(P):
-    t = P["tail"]
-    y0 = t[0][1]
-    return [sc(P, np.array([0, y0, z]) + P["tail_out"] * (y - y0)) for x, y, z in t]
-
-
-def chevrons(P, pts, colour_period=0.15, cover=0.3, start=0.06):
-    """A paint mask of chevrons along a tube (arc length, the angle from its outer side): the swirls' stand-in."""
-    s = P["s"]
-    line = np.vstack([pts[i] + (pts[i + 1] - pts[i]) * f for i in range(len(pts) - 1)
-                      for f in np.linspace(0, 1, 30, endpoint=False)])
-    arc = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
-    mid = line.mean(axis=0)
-    def mask(Q):
-        idx = np.argmin(((Q[:, None, :] - line[None, ::2]) ** 2).sum(2), axis=1) * 2
-        idx = np.clip(idx, 0, len(line) - 2)
-        c = line[idx]
-        d = line[idx + 1] - line[idx]; d /= np.linalg.norm(d, axis=1, keepdims=True)
-        outv = c - mid; outv -= d * (outv * d).sum(1, keepdims=True); outv /= np.linalg.norm(outv, axis=1, keepdims=True) + 1e-9
-        r = Q - c; r -= d * (r * d).sum(1, keepdims=True); r /= np.linalg.norm(r, axis=1, keepdims=True) + 1e-9
-        ang = np.arccos(np.clip((r * outv).sum(1), -1, 1))
-        t = arc[idx]
-        band = np.abs(tri(t / (colour_period * s) + ang * 0.28))
-        return inside(band - cover, 0.06) * inside(start * s - t, 0.02)
-    return mask
-
-
-def add_tail(k, P):
-    s = P["s"]
-    pts = tail_pts(P)
-    k.add("tail", tube(pts, np.array(P["tail_r"]) * s), P["tailc"], "tail")
-    k.paint(chevrons(P, pts, cover=P.get("swirl_cover", 0.3)), P["swirl"], on=["tail"])
-    if P["tail_kind"] != "fur":
-        return
-    # tufts of fur round the plume's outline, longest on its outer side, and a brush at the curl's end
-    rng = np.random.RandomState(4)
-    mid = np.mean(pts, axis=0)
-    for i in range(18):
-        t = 1.0 + (len(pts) - 2.2) * i / 17
-        j = int(t); f = t - j
-        c = pts[j] * (1 - f) + pts[j + 1] * f
-        rr = (P["tail_r"][j] * (1 - f) + P["tail_r"][j + 1] * f) * s
-        d = unit(*(pts[j + 1] - pts[j]))
-        a, b = axes(d)
-        th = rng.rand() * 2 * math.pi if i % 3 else 0.0
-        o = c - mid; o -= d * (o @ d)
-        o = unit(*o) if np.linalg.norm(o) > 1e-6 else a
-        if i % 3:
-            o = unit(*(o * 0.6 + (math.cos(th) * a + math.sin(th) * b) * 0.8))
-        k.add(f"tailfur{i}", spike(c + o * rr * 0.75, unit(*(o + d * 0.7)), (0.05 + 0.018 * rng.rand()) * s,
-                                   0.027 * s, 0.019 * s), P["tailc"] if i % 2 else P["swirl"], "tail", fuse=False,
-              surface="fur")
-
-
-# --- the eyes ---------------------------------------------------------------------------------------------------------
-def eye_colour(P):
-    CW, CI, CK, CG = srgb(P["white"]), srgb(P["iris"]), srgb(P["ink"]), srgb(P["white"])
-    def eye(u, v):
-        c = np.tile(CW, (len(u), 1))
-        c[np.hypot((u + 0.06) / 0.74, (v + 0.04) / 0.8) < 1] = CI
-        c[np.hypot((u + 0.06) / 0.38, (v + 0.04) / 0.42) < 1] = CK
-        c[np.hypot((u - 0.2) / 0.24, (v - 0.28) / 0.24) < 1] = CG
-        c[np.hypot((u + 0.3) / 0.1, (v + 0.35) / 0.1) < 1] = CG
-        c[np.hypot(u, v) > 0.9] = CK
-        return c
-    return eye
-
-
-def lay_eyes(k, P, state):
-    s = P["s"]
-    H, HR = sc(P, P["H"]), sc(P, P["HR"])
-    p, n = on_head(P["eye_x"] * s, H[2] + P["eye_dz"] * s, H, HR)
-    n = unit(n[0] * P["eye_tilt"], n[1], n[2])
-    look = eye_look(state, eye_colour(P), srgb(P["cream"]), srgb(P["ink"]), line=0.16)
-    k.decal(p, n, (P["eye_half"][0] * s, P["eye_half"][1] * s), look, eps=P["height"] * 0.0045, rings=20, segs=56,
-            mirror=True)
-
-
-def board(ob):
-    me = ob.data
-    co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
-    h = co[:, 2].max(); w = co[:, 0].max() - co[:, 0].min(); l = co[:, 1].max() - co[:, 1].min()
-    square = 1.3 * max(h, 0.85 * max(w, l))
-    corners = 0.853 * w + 0.522 * l
-    print(f"KIT: board: height {h:.3f} width {w:.3f} length {l:.3f}; four-corner sum {corners:.3f} of a square "
-          f"{square:.3f} ({corners / square:.2f})")
-
-
-def squirrel(src, out_path, P, extra=None):
-    k = Kit(src, coat="fur")
-    add_body(k, P)
-    add_head(k, P)
-    add_ears(k, P)
-    add_tail(k, P)
-    if P["hold_nut"]:
-        add_nut(k, P)
-    if extra:
-        extra(k, P)
-    add_face(k, P)
-    ob = k.build(voxel=P["voxel"], smooth=4, band=P["voxel"] * 0.8, wband=P["height"] * 0.06)
-    board(ob)
-    k.eye_states(lambda st: lay_eyes(k, P, st))
-    k.export(out_path)
+    def skin(P_, C):
+        q, t = F.back(P_), T.back(P_); A_ = np.array(C); hd = smoothstep(1.62, 1.55, np.linalg.norm(q - (0, 0, -0.05), axis=1)) * (t[:, 2] > 0.19); x = np.abs(q[:, 0])
+        for s in (1, -1):
+            d = np.linalg.norm((q - (0.55 * s, -0.78, 0.2)) / (0.4, 0.62, 0.5), axis=1); A_ = mix(A_, BELLY, hd * inside(d - 1, 0.07) * (q[:, 1] < -0.2))
+        A_ = mix(A_, BELLY, hd * smoothstep(-0.52, -0.6, q[:, 2] + 0.18 * x) * smoothstep(0.02, -0.1, q[:, 1])); A_ = mix(A_, BELLYD, hd * 0.55 * smoothstep(-0.68, -0.86, q[:, 2]) * smoothstep(0.3, 0.1, q[:, 1]))
+        body = 1 - hd; arm = smoothstep(0.052, 0.06, np.abs(t[:, 0])) * (t[:, 2] > 0.105)
+        cy = np.interp(t[:, 2], [z for z, *_ in S.TORSO], [y for _, y, *_ in S.TORSO]); front = smoothstep(0.052, 0.045, np.abs(t[:, 0]) + 0.004 * np.sin(t[:, 2] * 260)) * smoothstep(-0.03, -0.045, t[:, 1] - cy)
+        A_ = mix(A_, BELLY, body * front * (1 - arm) * smoothstep(0.022, 0.028, t[:, 2])); A_ = mix(A_, BELLYD, body * front * (1 - arm) * 0.5 * smoothstep(0.06, 0.035, t[:, 2]))
+        A_ = mix(A_, COATD, body * (1 - front) * 0.45 * smoothstep(0.06, 0.025, t[:, 2]) * smoothstep(0.018, 0.026, t[:, 2])); return A_
+    build(k, skin, voxel=Young.VOXEL, smooth=4, band=0.0045, wband=0.025)
+    W_, K_ = srgb("#FFFFFF"), srgb(INK)
+    def look(u, v):
+        r = np.hypot(u, v * 0.98); c = np.tile(srgb("#FBF5E8"), (len(u), 1)); e = np.hypot((u + 0.05) / 0.9, (v - 0.0) / 0.93); c[e < 1] = K_; i = e < 0.86; c[i] = mix(np.tile(srgb(IRISD), (len(u), 1)), IRIS, smoothstep(0.35, -0.7, v))[i]; c[np.hypot(u + 0.05, v - 0.06) < 0.5] = K_
+        c[np.hypot((u + 0.28) / 0.25, (v - 0.42) / 0.25) < 1] = W_; c[np.hypot((u + 0.34) / 0.11, (v + 0.1) / 0.12) < 1] = W_; c[r > 0.985] = K_; return c
+    b.eyes((0.55, -0.8, 0.2), (0.56, -0.83, 0.02), (0.265, 0.33), look)
+    k.export(out)
 
 
 if __name__ == "__main__":
-    squirrel(*args(), VEVEREL)
+    veverel(*args())

@@ -1,62 +1,42 @@
-# Liliacon's Tale Form (plan 46 · CP12a, the eclipse): Liliacon's own sculpt (liliacon.py, untouched, run through
-# variant()) in the eclipse:
+# Liliacon's Tale Form (plan 46 · CP12a, the eclipse): Liliacon's own sculpt (liliacon.py, run through variant()) in the
+# eclipse:
 #   blender --background --factory-startup --python sculpts/liliacontale.py -- <the export's Liliacon-Tale.glb> <out.glb>
 #
 # The brief (CP12a): a dark sun behind it between its wings, its wings gone blood-black and the insides of its ears
-# red. So: the membranes and their violet insides a blood-black and a deep red, the ears' violet rings red, and behind
-# its back, framed by the raised fingers of its wings, an eclipsed sun: a near-black disc with a glowing corona of rays
-# round it. The face and eyes are the base's to the digit (its KIT: eyes.* lines). The form's export is the base's
-# skeleton set 0.005 higher, so the whole body is raised with it (lift).
+# red. So: the membranes blood-black without and a deep red within, the ears' lit linings and their rings red, and behind
+# its shoulders, framed by the raised fingers of its wings, an eclipsed sun: a near-black disc turned toward the game's
+# front view, with a thin burning rim and a corona of rays round it. The face, the eyes and the fur are the base's. The
+# form's export is the base's skeleton set 0.004 higher, so the whole body is raised with it (lift).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import variant, args, sibling, lathe, ring_band, outward, unit, slab, srgb
+from sculptkit import variant, args, sibling, lathe, ring_band, outward, unit, slab
 
 t = sibling("taleform")
 ll = sibling("liliacon")
 
-ECLIPSE, CORONA, CORONAGLOW = "#100C1A", "#FFD07A", "#FFC060"
-RECOLOR = {
-    ll.VIOLET: "#C83C3C",
-    ll.VIOLETDARK: "#8E2030",
-    ll.VIOLETLIGHT: "#EC6054",
-    ll.EARCORE: "#3A1218",
-}
-C = np.array((0.0, 0.2, 0.64))      # the dark sun's middle, behind the back between the wings
-R = 0.17
-
-
-BLOODBLACK = "#48162A"
+ECLIPSE, CORONA, CORONAGLOW, OUTER = "#100C1A", "#FFC45C", "#F0A030", "#F08838"
+TONE = {ll.VIOLET: "#8C2232", ll.VIOLETDARK: "#7A1428", ll.VIOLETLIGHT: "#E2483E", ll.EARCORE: "#FF8A5C", ll.EARGLOW: "#C83028",
+        ll.MEMBRANE: "#3E1420", ll.MEMBRANELIT: "#5A1E2C", }
+C = np.array((0.035, 0.15, 0.565))      # the dark sun's middle, behind the shoulders and between the wings
+R = 0.155
 
 
 def own(k):
-    t.lift(k, 0.005)
-    # the membranes by their own pieces: their brown is the fur's to within what recolor tells apart
-    mem = srgb(ll.MEMBRANE)
-    for p in k.parts:
-        c = np.asarray(p["color"], float)
-        if not p["fuse"] and p["surface"] == "leather" and c.ndim == 1 and np.abs(c[:3] - mem).max() < 2e-3:
-            p["color"] = srgb(BLOODBLACK)
-    n = unit(0, -1, 0.12)
-    k.add("tdisc", lathe(C, n, [(0, -0.008), (R, -0.008), (R, 0.008), (0, 0.008)], seg=48), ECLIPSE, "body",
-          fuse=False, surface="shell")
-    k.add("tcorona", outward(ring_band(C + n * 0.004, n, R + 0.012, 0.018, thick=0.012)), CORONA, "body",
-          fuse=False, glow=CORONAGLOW, surface="shell")
-    rays = []
-    a_ = np.cross(n, (1.0, 0, 0))
-    a_ /= np.linalg.norm(a_)
-    b_ = np.cross(n, a_)
-    for i in range(14):
-        a = 2 * math.pi * (i + 0.5) / 14
-        d = math.cos(a) * a_ + math.sin(a) * b_
-        if (C + d * R)[2] < 0.5:     # none down into the back
-            continue
-        L = 0.07 if i % 2 == 0 else 0.045
-        p = C + n * 0.002 + d * (R + 0.02)
-        rays.append(slab([(0, -0.011), (L, 0), (0, 0.011)], p, d, np.cross(n, d), 0.008))
-    k.add("trays", outward(t.joined(rays)), CORONA, "body", fuse=False, glow=CORONAGLOW, surface="shell")
+    t.lift(k, 0.004)
+    n = unit(0.3, -1, 0.1); a_ = unit(*np.cross(n, (1.0, 0, 0))); b_ = np.cross(n, a_)
+    k.add("tdisc", lathe(C, n, [(0, -0.009), (R, -0.009), (R + 0.004, 0), (R, 0.009), (0, 0.009)], seg=56), ECLIPSE, "body", fuse=False, surface="shell")
+    k.add("tcorona", outward(ring_band(C, n, R + 0.009, 0.02, thick=0.014)), CORONA, "body", fuse=False, glow=CORONAGLOW, surface="shell")
+    for tag, colour, count, off, lengths, w in (("trays", CORONA, 16, 0.5, (0.075, 0.045), 0.0135), ("trays2", OUTER, 16, 0.0, (0.032, 0.032), 0.01)):
+        rays = []
+        for i in range(count):
+            a = 2 * math.pi * (i + off) / count; d = math.cos(a) * a_ + math.sin(a) * b_
+            if (C + d * R)[2] < 0.46:     # none down into the back
+                continue
+            rays.append(slab([(0, -w), (lengths[i % 2], 0), (0, w)], C + d * (R + 0.014), d, np.cross(n, d), 0.009))
+        k.add(tag, outward(t.joined(rays)), colour, "body", fuse=False, glow=CORONAGLOW, surface="shell")
 
 
 if __name__ == "__main__":
     src, out = args()
-    variant("liliacon", "liliacon", src, out, recolor=RECOLOR, own=own)
+    variant("liliacon", "liliacon", src, out, own=own, tone=TONE, coarse=1.05)
