@@ -382,6 +382,7 @@ internal static partial class ModernUi
             else UiShapes.Shape(row, 24, new Color(248, 250, 253, 255), new Color(236, 241, 248, 255), Rule, 3);
             float cy = row.Y + row.Height / 2f;
             TypePill(row.X + 16, cy - 22, move.Type, 44, 150);
+            RetypedMark(move.Data, row.X + 16 + 150, cy - 22);
             UiFonts.DrawCentered(move.DisplayName, row.X + 190, cy - 12, 32, Ink, UiWeight.Black);
             // A locked heart's sealed move wears a padlock and its numbers are hidden (plan 44 · SD2)
             if (p.Lock is { } sealedBy && sealedBy.Seals(i))

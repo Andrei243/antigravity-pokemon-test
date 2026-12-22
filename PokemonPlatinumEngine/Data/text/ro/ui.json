@@ -2909,6 +2909,11 @@
       "saving": {
         "title": "Salvarea",
         "text": "Salvează din meniu oricând vrei. Un Centru Pokémon îți vindecă echipa pe gratis, iar ultimul vizitat e locul unde te trezești după o luptă pierdută."
+      },
+      "sound": {
+        "title": "Mișcări de sunet",
+        "text": "Aici {moves} sunt de tip Sunet. Își pierd vechiul bonus de același tip, iar {ability} și cele asemenea ei nu le mai schimbă. Un punct încercuit pe tipul mișcării le arată.",
+        "last": "{rest} și {last}"
       }
     },
     "matchup": {

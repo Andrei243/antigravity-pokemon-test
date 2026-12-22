@@ -222,7 +222,8 @@ public static class Program
         // The mouse is read in the game's own window alone, and drawn as the game's own arrow (plan 12 · Q6)
         InputManager.ReadsTheMouse = true;
         // An open map (Paldea) is walked by the camera and the camera turned by the mouse, in the game's own window alone
-        engine.CameraRelativeControls = true;
+        // (plan 32's decision 17): the stick is turned by the camera as it is read, before the frame is recorded
+        engine.SteersByTheCamera = true;
         Raylib.HideCursor();
         try
         {
@@ -236,7 +237,8 @@ public static class Program
                 float dt = Raylib.GetFrameTime();
                 if (dt > 0.1f) dt = 0.1f; // Prevent spiral of death on lag spike
 
-                recorder.Step(engine, live.Next(dt)!.Value);
+                // The stick turned by the open camera where it steers (plan 32's decision 17): the frame kept is in the world's ways
+                recorder.Step(engine, CameraSteering.Turn(live.Next(dt)!.Value, engine.OpenStickYaw));
                 engine.Draw();
 
                 // --crash-after: the crash handler seen at work on the real game

@@ -152,8 +152,7 @@ public partial class GameEngine
         field.Grants = OpenGrants.Of(flow.Story, Data.RegionDatabase.RegionOfMap(field.Map.Name)?.Id); // (the open map's own region, as the bot asks it)
         var stick = InputManager.GetStick();
         bool run = InputManager.IsActionDown(GameAction.Run) != Settings.Autorun;
-        // Steered by the camera where the game's own window asks: up goes the way the camera looks
-        if (CameraRelativeControls) { var (sx, sz) = openCamera.Steer(stick.X, stick.Y); stick = new System.Numerics.Vector2((float)sx, (float)sz); }
+        // In the world's ways: where the stick steers by the camera, the game's window turned it as it was read (plan 32's decision 17)
         var input = new OpenInput(stick.X, stick.Y, run);
         // The press is the frame's first tick's alone
         // (on foot only where the walker glides, plan 46 · CP20: the button in the air)

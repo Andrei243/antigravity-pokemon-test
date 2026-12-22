@@ -277,6 +277,146 @@ public class OpenFieldGameTests
     }
 
     [Fact]
+    public void TheRulesSteerByTheWorldWhateverTheCameraLooksAt()
+    {
+        // Plan 32's decision 17: the stick is turned by the camera where the game's window reads it, so a frame the
+        // engine is handed is in the world's ways: a camera turned to look west changes nothing of a walk east
+        Headless.Play(engine =>
+        {
+            Headless.PastTheOpening(engine);
+            var game = engine.Drive;
+            game.PlaceOpen(OpenWorldCapsuleTests.LabMap(), "west_road");
+            game.OpenCamera.Face(System.Math.PI * 1.5);
+            var start = game.OpenPlayer!.Pos;
+            RunStick(engine, 120, 127, 0);
+            Assert.InRange(game.OpenPlayer!.Pos.X - start.X, 2_990, 3_010);
+            Assert.Equal(OpenYaw.East, game.OpenPlayer.Yaw);
+            // and a tool's engine hands its frames on as they come: it has no camera to steer by
+            Assert.Null(engine.OpenStickYaw);
+        });
+    }
+
+    [Fact]
+    public void TheGamesWindowTurnsTheStickByTheCameraAndLeavesTheCameraWhereItIsTurned()
+    {
+        Headless.Play(engine =>
+        {
+            Headless.PastTheOpening(engine);
+            var game = engine.Drive;
+            // On the grid nothing is turned
+            engine.SteersByTheCamera = true;
+            Assert.Null(engine.OpenStickYaw);
+            game.PlaceOpen(OpenWorldCapsuleTests.LabMap(), "west_road");
+            game.OpenCamera.Face(System.Math.PI / 2);
+            Assert.Equal(System.Math.PI / 2, engine.OpenStickYaw!.Value, 9);
+
+            // Up at a camera looking east walks east, as the window's frames are turned before the engine has them
+            var start = game.OpenPlayer!.Pos;
+            for (int f = 0; f < 120; f++) Window(engine, ActionFrame.Stick(0, -127));
+            Assert.InRange(game.OpenPlayer!.Pos.X - start.X, 2_980, 3_010);
+            Assert.InRange(System.Math.Abs(game.OpenPlayer.Pos.Z - start.Z), 0, 20);
+
+            // Right, held five seconds, walks south and the camera stays where it was turned: a camera that eased round
+            // behind the walker would turn the way right goes with it, and a walk to the side would run in circles
+            double yaw = game.OpenCamera.Yaw;
+            var before = game.OpenPlayer.Pos;
+            for (int f = 0; f < 300; f++) Window(engine, ActionFrame.Stick(127, 0));
+            Assert.Equal(yaw, game.OpenCamera.Yaw, 9);
+            Assert.InRange(game.OpenPlayer.Pos.Z - before.Z, 7_000, 7_600);
+            Assert.InRange(System.Math.Abs(game.OpenPlayer.Pos.X - before.X), 0, 40);
+
+            // The start menu's cursor keeps the keys: the menu open, nothing is turned
+            Window(engine, ActionFrame.Press(GameAction.Menu));
+            Assert.True(game.StartMenu.IsActive);
+            Assert.Null(engine.OpenStickYaw);
+        });
+        InputManager.Feed(null);
+    }
+
+    /// <summary>A frame as the game's own window hands it on: turned by the camera's way as it was read (plan 32's decision 17).</summary>
+    private static void Window(GameEngine engine, ActionFrame read)
+    {
+        InputManager.Feed(CameraSteering.Turn(read, engine.OpenStickYaw));
+        engine.Update(Frame);
+    }
+
+    [Fact]
+    public void TenSecondsWalkedByTheCameraRecordedPlayBackTheSameTwice()
+    {
+        // Plan 32's decision 17: a recording made as the game's window makes it, the stick turned by the camera as it is
+        // read and the camera turned by the shoulder now and then, holds the stick in the world's ways, so an engine with
+        // no camera to steer by (a replay's) plays it back to the same hashes and save
+        InputRecording? recording = null;
+        string recorded = "", first = "", second = "";
+        List<MovieCheckpoint>? firstRows = null, secondRows = null;
+        OpenPos startedAt = default, endedAt = default;
+        bool turnedTheStick = false;
+
+        Sandbox(folder =>
+        {
+            string written = "";
+            Headless.Play(engine =>
+            {
+                Headless.PastTheOpening(engine);
+                engine.Drive.PlaceOpen(OpenWorldCapsuleTests.LabMap(), "west_road");
+                startedAt = engine.Drive.OpenPlayer!.Pos;
+                written = SaveManager.Write(engine.Drive.BuildSave());
+            });
+            File.WriteAllText(SavePaths.Current.Slot(1), written);
+
+            var settings = new GameSettings { Muted = true };
+            var recorder = MovieRecorder.Begin(settings, folder, "Sinnoh", seed: 655, fixFrameClock: true);
+            var engine = new GameEngine(settings) { NewGameRegion = "Sinnoh", SteersByTheCamera = true };
+            engine.InitializeHeadless();
+            engine.Drive.AddOpenMap(OpenWorldCapsuleTests.LabMap());
+            int inField = -1;
+            var source = new ListInput(f =>
+            {
+                if (inField < 0 && engine.InOpenField && engine.Drive.State == GameState.Overworld) inField = f;
+                if (inField >= 0 && f >= inField + 60 * 10) return null;
+                if (f >= 60 * 60) return null;
+                if (inField < 0) return f % 6 == 0 ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None;
+                int k = (f - inField) / 75;
+                double angle = 0.3 + k % 4 * 0.5;
+                var stick = Stick((sbyte)Math.Round(Math.Cos(angle) * 127), (sbyte)Math.Round(-Math.Abs(Math.Sin(angle)) * 127), run: k % 3 == 1);
+                // The camera turned to the right by the shoulder for a moment of every other stretch
+                bool turning = k % 2 == 1 && (f - inField) % 75 < 30;
+                return turning ? new ActionFrame(stick.Down | ActionFrame.Press(GameAction.PageRight).Down, stick.Pressed) { MoveX = stick.MoveX, MoveY = stick.MoveY } : stick;
+            }, Start);
+            while (source.Next(Frame) is { } frame)
+            {
+                // Turned as the window's frames are, before the recorder keeps them
+                var turned = CameraSteering.Turn(frame, engine.OpenStickYaw);
+                if (turned.Actions.MoveX != frame.Actions.MoveX || turned.Actions.MoveY != frame.Actions.MoveY) turnedTheStick = true;
+                recorder.Step(engine, turned);
+            }
+            Assert.True(inField >= 0, $"the game never came into the open map: {engine.Drive.State}");
+            endedAt = engine.Drive.OpenPlayer!.Pos;
+            recorded = Final(engine);
+            recording = recorder.Recording;
+            Movie.Release();
+        });
+        Assert.NotNull(recording);
+        Assert.True(turnedTheStick, "the camera never turned the stick");
+        Assert.True(Math.Sqrt(endedAt.GroundDistanceSquared(startedAt)) > 3_000, $"{startedAt} to {endedAt}");
+
+        using (var stream = new MemoryStream())
+        {
+            recording!.Write(stream);
+            stream.Position = 0;
+            recording = InputRecording.Read(stream);
+        }
+
+        Sandbox(folder => (first, firstRows) = PlayBack(recording, folder, () => OpenWorldCapsuleTests.LabMap()));
+        Sandbox(folder => (second, secondRows) = PlayBack(recording, folder, () => OpenWorldCapsuleTests.LabMap()));
+
+        Assert.Equal(recorded, first);
+        Assert.Equal(recorded, second);
+        Assert.Equal(Rows(recording.Checkpoints), Rows(firstRows!));
+        Assert.Equal(Rows(recording.Checkpoints), Rows(secondRows!));
+    }
+
+    [Fact]
     public void TenSecondsWalkedInTheOpenTestWorldRecordedPlayBackTheSameTwice()
     {
         // Plan 32 · OW3: as the empty map's recording, but walking: the stick swung round eight ways, the run button

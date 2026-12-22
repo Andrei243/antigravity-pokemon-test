@@ -1,8 +1,11 @@
 // The charms a Pokédex filled earns (plan 40 · GE5, decision 3; Models/Charms.cs; docs/data-files.md, "Charms"). Ours:
 // the later games give each charm for a Pokédex of their own, and here any region's designer hands over what is due.
 // "regional" is the order the regional Pokédexes seen whole earn them, whichever regions they are: the first completed
-// earns the first, the second the second. "national" is what the National Pokédex caught whole earns.
+// earns the first, the second the second. "national" is what the National Pokédex caught whole earns. "own" names a
+// Pokédex with a charm of its own (plan 46 · CP27): it earns that charm and none of the regional ones, which stay for the
+// others. The Carpathian Pokédex's is the Spindle Charm.
 {
   "regional": [ "Oval Charm", "Exp. Charm", "Catching Charm", "Mark Charm" ],
-  "national": "Shiny Charm"
+  "national": "Shiny Charm",
+  "own": { "carpathia": "Spindle Charm" }
 }

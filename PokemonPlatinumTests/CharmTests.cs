@@ -85,6 +85,71 @@ public class CharmTests
         Assert.Equal(new[] { Charms.Oval, Charms.Shiny }, Charms.Earned(pokedex));
     }
 
+    // ------------------------------------------------------------------ Carpathia's own (plan 46 · CP27, B5 of 2026-12-14)
+
+    [Fact]
+    public void TheCarpathianPokedexEarnsTheSpindleCharmAndNoRegionalOne()
+    {
+        // The table names a charm of a Pokédex's own, a key item of ours
+        Assert.Equal(Charms.Spindle, Charms.Table.Own[Pokedex.Carpathia]);
+        var item = ItemDatabase.Get(Charms.Spindle);
+        Assert.True(item != null && item.Name == Charms.Spindle, "the Spindle Charm is in the data");
+        Assert.Equal(ItemPocket.KeyItems, item!.Pocket);
+        Assert.False(string.IsNullOrWhiteSpace(item.Description));
+
+        // The Carpathian Pokédex seen whole earns its own charm, and the four regional ones stay for the other Pokédexes
+        var pokedex = new Pokedex();
+        var carpathia = RegionDatabase.Get(RegionDatabase.Carpathia)!;
+        pokedex.Enter(carpathia);
+        SeeAll(pokedex, Pokedex.Carpathia);
+        Assert.Equal(new[] { Charms.Spindle }, Charms.Earned(pokedex));
+        SeeAll(pokedex, Pokedex.Sinnoh);
+        Assert.Equal(new[] { Charms.Oval, Charms.Spindle }, Charms.Earned(pokedex));
+
+        // Its diploma counts as it seen whole, as every Pokédex's does
+        var diploma = new Pokedex();
+        diploma.Restore(nationalUnlocked: false, new[] { Pokedex.Carpathia });
+        diploma.Enter(carpathia);
+        Assert.Equal(new[] { Charms.Spindle }, Charms.Earned(diploma));
+    }
+
+    [Fact]
+    public void VoioasasDesignerHandsOverTheSpindleCharm()
+    {
+        var pokedex = new Pokedex();
+        pokedex.Enter(RegionDatabase.Get(RegionDatabase.Carpathia)!);
+        SeeAll(pokedex, Pokedex.Carpathia);
+        var bag = new Inventory();
+        var host = Designer("Designer", "Voioasa_PokemonCenter", pokedex, bag);
+        Assert.Equal(1, bag.GetQuantity(ItemDatabase.Get(Charms.Spindle)!));
+        Assert.Equal(0, bag.GetQuantity(ItemDatabase.Get(Charms.Oval)!));
+        Assert.Contains("received the Spindle Charm", Said(host));
+    }
+
+    [Fact]
+    public void TheSpindleCharmMakesWildPokemonHoldItemsAsCompoundEyesDoesWithTheSameDraw()
+    {
+        // Out of a hundred, nothing under 45, the common item under 95 and the rare one above; with the charm (or Compound
+        // Eyes at the head of the team) 20, 80 and the rest. Bidoof holds nothing in the data, so a species that holds both
+        var species = PokemonDatabase.GetAll().First(s => s.WildItems is { Common: { } c, Rare: { } r } && c != r);
+        foreach (int roll in new[] { 0, 19, 20, 44, 45, 79, 80, 94, 95, 99 })
+        {
+            var plainDraws = new Draws(roll);
+            var charmDraws = new Draws(roll);
+            var plain = WildEncounterRules.HeldItem(species, null, plainDraws);
+            var charmed = WildEncounterRules.HeldItem(species, null, charmDraws, spindleCharm: true);
+            string? want = roll < 45 ? null : roll < 95 ? species.WildItems!.Common : species.WildItems!.Rare;
+            string? wantCharmed = roll < 20 ? null : roll < 80 ? species.WildItems!.Common : species.WildItems!.Rare;
+            Assert.Equal(want, plain?.Name);
+            Assert.Equal(wantCharmed, charmed?.Name);
+            // One draw either way: nothing that comes after moves
+            Assert.Equal(plainDraws.Taken, charmDraws.Taken);
+        }
+        // Compound Eyes and the charm don't add up: the same as either alone
+        var eyes = new WildLead("Compound Eyes", 20, Nature.Hardy, Gender.Male);
+        Assert.Equal(WildEncounterRules.HeldItem(species, eyes, new Draws(85))?.Name, WildEncounterRules.HeldItem(species, eyes, new Draws(85), spindleCharm: true)?.Name);
+    }
+
     // ------------------------------------------------------------------ the designers
 
     private static HeadlessScriptHost Designer(string script, string file, Pokedex? pokedex, Inventory? bag = null)
@@ -177,6 +242,8 @@ public class CharmTests
     private sealed class Draws(params int[] values) : Random
     {
         private int next;
+        /// <summary>How many draws have been taken.</summary>
+        public int Taken => next;
         public override int Next(int maxValue) => values[next++ % values.Length] % maxValue;
         public override int Next(int minValue, int maxValue) => minValue + Next(maxValue - minValue);
     }

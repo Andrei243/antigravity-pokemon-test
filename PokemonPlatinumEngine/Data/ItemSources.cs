@@ -228,7 +228,7 @@ public sealed class ItemSources
                         foreach (var cross in Overworld.BerryCrossing.Table.Rows) Add(cross.Makes, ItemSourceKind.Crossed, $"{where}: berries crossed");
                         break;
                     case Op.Charm when i.Name == "give":
-                        foreach (string charm in Charms.Table.Regional.Append(Charms.Table.National)) Add(charm, ItemSourceKind.Given, where);
+                        foreach (string charm in Charms.Table.Regional.Append(Charms.Table.National).Concat(Charms.Table.Own.Values)) Add(charm, ItemSourceKind.Given, where);
                         break;
                     // Join Avenue's shops, at every level (plan 22 · U11)
                     case Op.JoinAvenue when i.Name == "shop":

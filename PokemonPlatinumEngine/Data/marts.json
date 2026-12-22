@@ -838,6 +838,12 @@
       "Old Gateau",
       "Moomoo Milk"
     ],
+    "workshop_garden": [
+      "Growth Mulch",
+      "Damp Mulch",
+      "Stable Mulch",
+      "Gooey Mulch"
+    ],
     "training_hall_machines": [
       "TM93",
       "TM94",
@@ -1051,12 +1057,6 @@
       "TM302",
       "TM303",
       "TM304"
-    ],
-    "workshop_garden": [
-      "Growth Mulch",
-      "Damp Mulch",
-      "Stable Mulch",
-      "Gooey Mulch"
     ]
   }
 }

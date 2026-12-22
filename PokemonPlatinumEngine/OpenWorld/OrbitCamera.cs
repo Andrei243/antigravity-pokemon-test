@@ -133,9 +133,12 @@ public sealed class OrbitCamera
     /// The way a stick tilt (east, south: its y down the screen) goes along the ground when the camera faces
     /// <see cref="Yaw"/>: up goes the way the camera looks, right goes to its right.
     /// </summary>
-    public (double X, double Z) Steer(double stickX, double stickY)
+    public (double X, double Z) Steer(double stickX, double stickY) => SteerAt(Yaw, stickX, stickY);
+
+    /// <summary>The way a stick tilt goes along the ground at a camera looking along <paramref name="yaw"/> (plan 32's decision 17).</summary>
+    public static (double X, double Z) SteerAt(double yaw, double stickX, double stickY)
     {
-        double s = Math.Sin(Yaw), c = Math.Cos(Yaw);
+        double s = Math.Sin(yaw), c = Math.Cos(yaw);
         return (-c * stickX - s * stickY, s * stickX - c * stickY);
     }
 

@@ -793,6 +793,8 @@ internal static partial class ModernUi
                 UiFonts.DrawCentered(typeName, band.X + (band.Width - tw) / 2f, band.Y + band.Height - 16, 20, Color.White, UiWeight.Black);
             }
             else UiFonts.DrawCentered(typeName, band.X + (band.Width - tw) / 2f, band.Y + band.Height / 2f, 20, Color.White, UiWeight.Black);
+            // A sound move the rules made Sound-type is marked on its band (plan 46 · CP2b)
+            if (cardName == move.DisplayName) RetypedMark(move.Data, band.X + band.Width, band.Y);
             string named = cardName ?? move.DisplayName;
             float nameSize = Math.Min(32f, 32f * 250f / Math.Max(1f, UiFonts.Measure(named, 32, UiWeight.Black)));
             UiFonts.DrawCentered(named, r.X + 156, r.Y + r.Height / 2f, nameSize, move.CurrentPP > 0 && cardName != null ? Ink : Muted, UiWeight.Black);

@@ -79,7 +79,12 @@ public partial class GameEngine
         {
             double turn = (InputManager.IsActionDown(GameAction.PageRight) ? 1 : 0) - (InputManager.IsActionDown(GameAction.PageLeft) ? 1 : 0);
             openCamera.Turn(turn, dt);
+            DragTheOpenCamera();
         }
+        else openMouseWas = null;
+        // Where the stick steers by the camera the camera stays where it is turned: eased behind the walker, it would turn
+        // the way the stick goes with it, and a walk held to the side would run in circles (plan 32's decision 17)
+        openCamera.FollowsPlayer = !SteersByTheCamera;
         var feet = OpenVec.Of(open.Player.Pos);
         double speed = 0;
         if (openLastFeet is { } last && dt > 0)
@@ -100,18 +105,31 @@ public partial class GameEngine
     }
 
     /// <summary>
-    /// Whether an open map is steered by the camera (the stick goes the way the camera looks) and the camera by the mouse
-    /// (dragged with the left button held): set by <c>Program.Main</c> for the game's own window; a tool's or a test's
-    /// engine keeps the world's own directions (up is north), which the bot and the scenarios steer by.
+    /// Whether an open map is steered by the camera (plan 32's decision 17, the user's answer of 2026-12-14: up goes the
+    /// way the camera looks), the camera turned by the mouse (dragged with the left button held) and left where it is
+    /// turned: set by <c>Program.Main</c> for the game's own window. The engine never turns the stick itself: the window
+    /// turns it by <see cref="OpenStickYaw"/> as it is read (<see cref="CameraSteering"/>), before the frame is recorded,
+    /// so a recording keeps the world's ways and plays back on an engine with no camera to steer by. A tool's or a
+    /// test's engine keeps the world's own directions (up is north), which the bot and the scenarios steer by.
     /// </summary>
-    public bool CameraRelativeControls { get; set; }
+    public bool SteersByTheCamera { get; set; }
+
+    /// <summary>
+    /// The camera's yaw a frame read from the stick is turned by (<see cref="CameraSteering.Turn(InputFrame, double?)"/>):
+    /// the open camera's while the player walks an open map's field and the engine <see cref="SteersByTheCamera"/>,
+    /// null otherwise (the grid, a menu, a script, a battle), which leaves the frame as it was read.
+    /// </summary>
+    public double? OpenStickYaw =>
+        SteersByTheCamera && flow.Open != null && flow.State == GameState.Overworld && !ScriptRunning && !flow.StartMenu.IsActive
+            ? openCamera.Yaw
+            : null;
 
     private Vector2? openMouseWas;
 
     /// <summary>The mouse turns the open camera while the left button is held over the picture: right and down by how far it moved.</summary>
     private void DragTheOpenCamera()
     {
-        if (!CameraRelativeControls) return;
+        if (!SteersByTheCamera) return;
         var pointer = InputManager.Pointer;
         if (!pointer.Held || !pointer.Inside) { openMouseWas = null; return; }
         if (openMouseWas is { } was)
