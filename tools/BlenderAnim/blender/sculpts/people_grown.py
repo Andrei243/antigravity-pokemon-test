@@ -627,6 +627,25 @@ if want("top.Jacket"):
     pp.paint(lambda Q: inside(np.maximum(np.abs(np.abs(Q[:, 0]) - WW * 0.55) - 0.028 * SZ, np.abs(Q[:, 1] - (WAIST - 0.02 * SZ)) - 0.005 * SZ), 0.0015) * (Q[:, 2] > 0),
              SHADE, on=["gwaist", "gpelvis"])
     piece("top.Jacket", "top", "torso,arms", voxel=0.0095, cut=cuts(neck_cut(0.05 * SZ), below(HEM_Y)))
+def follow_thighs(most=0.85):
+    """
+    A long garment's front goes with the thigh under it (left and right, eased into one another at the middle), so a
+    knee that comes up carries the cloth with it instead of standing out through it.
+    """
+    def weigh(Pb, W, bi):
+        x, y, z = Pb[:, 0], Pb[:, 2], -Pb[:, 1]
+        share = most * smoothstep(-0.03 * SZ, 0.05 * SZ, z) * (1 - smoothstep(LT[1] - 0.12 * SZ, LT[1] + 0.03 * SZ, y))
+        left = smoothstep(-0.05 * SZ, 0.05 * SZ, x)
+        W = W / np.maximum(W.sum(1, keepdims=True), 1e-9)
+        # Never the sleeves, whose cuffs hang beside the thighs
+        share = share * (1 - np.clip(sum(W[:, bi[b]] for b in ("upperArm.L", "upperArm.R", "foreArm.L", "foreArm.R")) * 2, 0, 1))
+        W = W * (1 - share)[:, None]
+        W[:, bi["thigh.L"]] += share * left
+        W[:, bi["thigh.R"]] += share * (1 - left)
+        return W
+    pp.k.weigh = weigh
+
+
 if want("top.Coat"):
     hem = KN[1] - 0.05 * SZ
     garment_body(0.006 * SZ, hem=hem, flare=0.04 * SZ); arm_parts(OFF * 1.3, "g", to=0.96)
@@ -634,6 +653,7 @@ if want("top.Coat"):
     pp.add("gtail", E((0, lerp(hem, HIP, 0.55), -PD * 0.7), (PW * 0.7, (HIP - hem) * 0.4, 0.03 * SZ)), P, "coatTail")
     pp.paint(lambda Q: inside(np.abs(Q[:, 0] - 0.004 * SZ) - 0.004 * SZ, 0.0015) * (Q[:, 2] > 0) * (Q[:, 1] < NECKF - 0.05 * SZ), SHADE, on=["gribs", "gwaist", "gpelvis", "gskirts"])
     cuffs(); hem_band(hem, ["gskirts"])
+    follow_thighs()
     piece("top.Coat", "top", "torso,arms", voxel=0.011, cut=cuts(neck_cut(0.06 * SZ), below(hem)))
     # A coat worn open: the shirt in the accent colour between its two fronts, down to the waist
     low = WAIST - 0.03 * SZ; top = NECKF - 0.035 * SZ; tall = (top - low) / 2

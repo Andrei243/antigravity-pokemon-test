@@ -123,7 +123,9 @@ the kits' own. **Still no switch thrown: with no file, every picture is the one 
   Red Jacket as a plain shirt.
 - **A coat** is worn buttoned (the girl's way) or open over the shirt, a new piece `extra.Front` in both kits (the grown
   coats' "closed" of WD1). It falls to just over the knee as the kits' does, over any skirt, which is left out under it
-  (the "two tiers", and a skirt that stood through the coat's waist), and clears the trousers' hips in the grown kit.
+  (the "two tiers", and a skirt that stood through the coat's waist), and clears the trousers' hips in the grown kit, where its
+  front goes with the thigh under it (`follow_thighs`), so a running knee carries the cloth with it instead of standing
+  out through it.
 - **Mended in the scripts**: the chibi skirt was wholly in its shade colour with only its hem lit; the chibi Sad and
   Angry brows were each other's; the crown's locks made a pointed tent of five cuts in both kits and the back's locks
   hung apart over a bare nape; Long had dark holes behind; the fringe came out through caps and brims; the Afro and the
@@ -142,7 +144,8 @@ the kits' own. **Still no switch thrown: with no file, every picture is the one 
   `CHARACTER_FILES=<folder>` every garment and every cut, on both players in both kits, made from the built files the
   same twice. No save field, no version, no id changed.
 - **Seen and left** (for WD3's gate or WD4): the grown Swept and Bun keep two ridges over the crown; the grown neck
-  openings are a little stepped; the bag shows through long hair with both arms up; stripes are the garment's accent
+  openings are a little stepped; the bag shows through long hair with both arms up; a grown sitter's
+  coat is one barrel over both knees with a little of the thighs showing behind (as before); stripes are the garment's accent
   colour all the way down the sleeves, where the kits paint two bands (and lighten a dark top's); boots, sandals and
   satchels are still the one shoe and the one backpack, as the kits have them (WD4).
 - **To build the files again**: a developer's `assets/characters` from before this day still works (an open coat only
