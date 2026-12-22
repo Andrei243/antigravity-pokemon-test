@@ -75,6 +75,12 @@ internal static class PropModels
             StoreArt.Build(kit, p, map);
             return;
         }
+        // The rooms of Voioasa's palace (plan 46 · CP26)
+        if (PalaceArt.Builds(p))
+        {
+            PalaceArt.Build(kit, p, map);
+            return;
+        }
         // A secret base's decorations (plan 21 · H10)
         if (DecorationArt.Builds(p))
         {

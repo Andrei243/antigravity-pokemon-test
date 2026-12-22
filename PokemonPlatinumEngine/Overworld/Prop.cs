@@ -450,6 +450,14 @@ public enum PropType
     Firewood,
     BellPost,
     Forge,
+    /// <summary>
+    /// What stands in the rooms of Voioasa's palace (plan 46 · CP26; style guide, "The palace's rooms"; <c>PalaceArt</c>):
+    /// a column, a throne, a mud volcano, each by its <see cref="Prop.Model"/>. Like every piece past the rug it blocks
+    /// nothing by itself: the room's <c>solid</c> does.
+    /// </summary>
+    PalacePiece,
+    /// <summary>What hangs on the palace's back walls, by its <see cref="Prop.Model"/>: on the wall's row like a painting, blocking nothing.</summary>
+    PalaceHanging,
 }
 
 /// <summary>A piece of furniture or decoration placed in a room, covering a rectangle of tiles.</summary>

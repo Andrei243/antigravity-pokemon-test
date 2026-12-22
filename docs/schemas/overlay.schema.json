@@ -233,6 +233,13 @@
         "StoreBright",
         "StoreBrass",
         "StoreSea",
+        "PalaceHall",
+        "PalaceNight",
+        "PalaceDance",
+        "PalaceMeadow",
+        "PalaceMud",
+        "PalaceThrone",
+        "PalaceFame",
         null
       ]
     },
@@ -1158,7 +1165,9 @@
               "LaundryLine",
               "Firewood",
               "BellPost",
-              "Forge"
+              "Forge",
+              "PalacePiece",
+              "PalaceHanging"
             ]
           },
           "x": {
@@ -1172,6 +1181,12 @@
           },
           "depth": {
             "type": "integer"
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "additionalProperties": false

@@ -489,6 +489,9 @@ public sealed partial class WorldRenderer
         // Every PC that is used is dark but the one switched on
         if (Pieces.Screen(Life.Now) is { } on) room.HoldEach(PropModels.PcScreenPrefix, SetPieces.PcDark, PropModels.PcScreen(on.X, on.Y), on.Frame);
         else room.HoldEach(PropModels.PcScreenPrefix, SetPieces.PcDark);
+        // The palace's doors stand open once the way is (plan 46 · CP26: a master beaten)
+        if (PalaceArt.IsPalace(room.Map.Hall))
+            foreach (var warp in room.Map.Warps) room.Hold(PalaceArt.DoorPrefix + warp.SourceX, warp.Shut ? 0 : 1);
     }
 
     /// <summary>

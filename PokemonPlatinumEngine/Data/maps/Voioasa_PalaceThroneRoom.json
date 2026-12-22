@@ -1,18 +1,17 @@
 {
   "name": "Voioasa_PalaceThroneRoom",
   "displayName": "Pokémon League",
-  "bgmTrack": "common/gym",
+  "bgmTrack": "carpathia/palat",
   "interior": "Gym",
   "trees": "Round",
   "battleArena": "League",
-  "hall": "Champion",
+  "hall": "PalaceThrone",
   "width": 15,
   "height": 14,
   "ground": [
     "###############",
     "###############",
     "###############",
-    "#######_#######",
     "#_____________#",
     "#_____________#",
     "#_____________#",
@@ -22,65 +21,151 @@
     "#_____________#",
     "#_____________#",
     "#_____________#",
-    "#######D#######"
+    "#_____________#",
+    "###############"
   ],
   "solid": [
     "###############",
     "###############",
-    "###############",
-    "#######.#######",
+    "###########.###",
+    "#.....###.....#",
+    "#.##.#...#....#",
+    "#.............#",
+    "#.............#",
     "#.#.........#.#",
     "#.............#",
-    "#.............#",
-    "#.............#",
+    "##...........##",
     "#.............#",
     "#.#.........#.#",
-    "#.............#",
-    "#.............#",
     "#.............#",
     "###############"
   ],
   "props": [
     {
-      "type": "Statue",
+      "type": "PalaceHanging",
+      "x": 1,
+      "y": 2,
+      "width": 13,
+      "depth": 1,
+      "model": "vault"
+    },
+    {
+      "type": "PalaceHanging",
       "x": 2,
+      "y": 2,
+      "width": 1,
+      "depth": 1,
+      "model": "window.dawn"
+    },
+    {
+      "type": "PalaceHanging",
+      "x": 4,
+      "y": 2,
+      "width": 1,
+      "depth": 1,
+      "model": "window.dawn"
+    },
+    {
+      "type": "PalaceHanging",
+      "x": 6,
+      "y": 2,
+      "width": 3,
+      "depth": 1,
+      "model": "canopy"
+    },
+    {
+      "type": "PalaceHanging",
+      "x": 13,
+      "y": 2,
+      "width": 1,
+      "depth": 1,
+      "model": "window.dawn"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 6,
+      "y": 3,
+      "width": 3,
+      "depth": 1,
+      "model": "throne"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 5,
       "y": 4,
       "width": 1,
-      "depth": 1
+      "depth": 1,
+      "model": "standard.sun"
     },
     {
-      "type": "Statue",
-      "x": 12,
+      "type": "PalacePiece",
+      "x": 9,
       "y": 4,
       "width": 1,
-      "depth": 1
+      "depth": 1,
+      "model": "standard.moon"
     },
     {
-      "type": "Statue",
+      "type": "PalacePiece",
       "x": 2,
-      "y": 9,
-      "width": 1,
-      "depth": 1
+      "y": 4,
+      "width": 2,
+      "depth": 1,
+      "model": "bucium"
     },
     {
-      "type": "Statue",
-      "x": 12,
-      "y": 9,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Rug",
-      "x": 7,
+      "type": "PalacePiece",
+      "x": 2,
       "y": 7,
       "width": 1,
-      "depth": 1
+      "depth": 1,
+      "model": "column"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 12,
+      "y": 7,
+      "width": 1,
+      "depth": 1,
+      "model": "column"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 2,
+      "y": 11,
+      "width": 1,
+      "depth": 1,
+      "model": "column"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 12,
+      "y": 11,
+      "width": 1,
+      "depth": 1,
+      "model": "column"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 1,
+      "y": 9,
+      "width": 1,
+      "depth": 1,
+      "model": "candles"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 13,
+      "y": 9,
+      "width": 1,
+      "depth": 1,
+      "model": "candles"
     }
   ],
   "warps": [
     {
-      "sourceX": 7,
-      "sourceY": 3,
+      "sourceX": 11,
+      "sourceY": 2,
       "targetMap": "Voioasa_PalaceHallOfFame",
       "targetX": 6,
       "targetY": 10,

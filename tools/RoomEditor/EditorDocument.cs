@@ -391,7 +391,10 @@ public sealed class EditorDocument
             case ThingKind.TileScript when f.TileScripts?.FirstOrDefault(t => t.X == x && t.Y == y) is { } r:
                 return new EditorField[] { new("script", r.Script) };
             case ThingKind.Prop when f.Props.LastOrDefault(p => Covers(p.X, p.Y, p.Width, p.Depth, x, y)) is { } p:
-                return new EditorField[] { new("type", p.Type.ToString()), new("width", Number(p.Width)), new("depth", Number(p.Depth)) };
+                // (a type of several looks says which: the palace's pieces, plan 46 · CP26)
+                return p.Model is { Length: > 0 } || p.Type is PropType.PalacePiece or PropType.PalaceHanging
+                    ? new EditorField[] { new("type", p.Type.ToString()), new("model", p.Model ?? ""), new("width", Number(p.Width)), new("depth", Number(p.Depth)) }
+                    : new EditorField[] { new("type", p.Type.ToString()), new("width", Number(p.Width)), new("depth", Number(p.Depth)) };
             case ThingKind.HiddenItem when f.HiddenItems?.FirstOrDefault(h => h.X == x && h.Y == y) is { } h:
                 return new EditorField[] { new("item", h.Item), new("count", h.Count is { } c ? Number(c) : ""), new("flag", h.Flag) };
         }
@@ -467,6 +470,7 @@ public sealed class EditorDocument
                 switch (label)
                 {
                     case "type": prop.Type = Enum.Parse<PropType>(value, true); break;
+                    case "model": prop.Model = Optional(value); break;
                     case "width": prop.Width = ParseNumber(value); break;
                     case "depth": prop.Depth = ParseNumber(value); break;
                     default: Unknown(); break;

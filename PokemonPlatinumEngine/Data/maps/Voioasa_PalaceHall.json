@@ -1,17 +1,17 @@
 {
   "name": "Voioasa_PalaceHall",
   "displayName": "Voioasa Palace",
-  "bgmTrack": "common/gym",
+  "bgmTrack": "carpathia/palat",
   "interior": "Gym",
   "trees": "Round",
-  "hall": "League",
+  "hall": "PalaceHall",
   "width": 15,
   "height": 14,
   "ground": [
     "###############",
     "###############",
     "###############",
-    "#######_#######",
+    "#_____________#",
     "#_____________#",
     "#_____________#",
     "#_____________#",
@@ -26,8 +26,8 @@
   "solid": [
     "###############",
     "###############",
-    "###############",
     "#######.#######",
+    "##...........##",
     "#.............#",
     "#.............#",
     "#.............#",
@@ -35,45 +35,106 @@
     "#.............#",
     "#.#.........#.#",
     "#.............#",
-    "#.............#",
+    "#...#.....#...#",
     "#.............#",
     "#######.#######"
   ],
   "props": [
     {
-      "type": "Rug",
-      "x": 7,
-      "y": 4,
+      "type": "PalaceHanging",
+      "x": 2,
+      "y": 2,
       "width": 1,
-      "depth": 1
+      "depth": 1,
+      "model": "portrait"
     },
     {
-      "type": "Statue",
+      "type": "PalaceHanging",
+      "x": 3,
+      "y": 2,
+      "width": 2,
+      "depth": 1,
+      "model": "crest"
+    },
+    {
+      "type": "PalaceHanging",
+      "x": 5,
+      "y": 2,
+      "width": 1,
+      "depth": 1,
+      "model": "portrait"
+    },
+    {
+      "type": "PalaceHanging",
+      "x": 9,
+      "y": 2,
+      "width": 1,
+      "depth": 1,
+      "model": "portrait"
+    },
+    {
+      "type": "PalaceHanging",
+      "x": 10,
+      "y": 2,
+      "width": 2,
+      "depth": 1,
+      "model": "crest"
+    },
+    {
+      "type": "PalaceHanging",
+      "x": 12,
+      "y": 2,
+      "width": 1,
+      "depth": 1,
+      "model": "portrait"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 1,
+      "y": 3,
+      "width": 1,
+      "depth": 1,
+      "model": "stove"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 13,
+      "y": 3,
+      "width": 1,
+      "depth": 1,
+      "model": "stove"
+    },
+    {
+      "type": "PalacePiece",
       "x": 2,
       "y": 9,
       "width": 1,
-      "depth": 1
+      "depth": 1,
+      "model": "column"
     },
     {
-      "type": "Statue",
+      "type": "PalacePiece",
       "x": 12,
       "y": 9,
       "width": 1,
-      "depth": 1
+      "depth": 1,
+      "model": "column"
     },
     {
-      "type": "Plant",
-      "x": 1,
-      "y": 4,
+      "type": "PalacePiece",
+      "x": 4,
+      "y": 11,
       "width": 1,
-      "depth": 1
+      "depth": 1,
+      "model": "candles"
     },
     {
-      "type": "Plant",
-      "x": 13,
-      "y": 4,
+      "type": "PalacePiece",
+      "x": 10,
+      "y": 11,
       "width": 1,
-      "depth": 1
+      "depth": 1,
+      "model": "candles"
     }
   ],
   "warps": [
@@ -87,7 +148,7 @@
     },
     {
       "sourceX": 7,
-      "sourceY": 3,
+      "sourceY": 2,
       "targetMap": "Voioasa_PalaceNightRoom",
       "targetX": 6,
       "targetY": 10,

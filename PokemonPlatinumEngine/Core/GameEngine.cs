@@ -3238,6 +3238,13 @@ public partial class GameEngine
     {
         eyeThemePlaying = false;
         musicTravel = flow.Player.Mode;
+        // In an open map the place is the open area, not the room the player last stood in, whose song came back after every
+        // battle out there (plan 46 · CP26)
+        if (flow.Open is { } open && open.Map.AreaAt(open.Player.Pos)?.Music is { Length: > 0 } outside && MusicLibrary.Exists(outside))
+        {
+            PlayOpenAreaMusic(outside);
+            return;
+        }
         AudioManager.Region = RegionDatabase.RegionOfMap(flow.Map.Name)?.Id;
         // The Pokégear's radio plays over the field's theme while it is on (plan 20 · J3)
         if (RadioDial.SongFile(radioSong) is { } radio)

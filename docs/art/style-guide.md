@@ -684,6 +684,26 @@ The rooms behind the League's door (plan 01 · M9, part 2d) are halls as the Gym
 - **The Champion's piers** are four blocks of marble two tiles by three and 76 texels high, panelled, with a band of gold at head and foot. **The Hall of Fame's machine** stands against the back wall: a console of dark steel `60,66,96` three tiles wide and 20 texels high edged in gold, six sockets for Poké Balls in a ring on its top, and behind it a screen 60 by 44 in a gold frame, lit blue `96,170,236` with a ball's outline. As the Champion's team is entered (plan 02 · S14) a Poké Ball stands in each socket for each of the team, laid one after another: the field's own ball (red `218,62,58` over white `240,240,236`, a band and a button of `58,52,72`, outlined), ten texels across on a card of twelve, upright on the console's top. Statues on plinths line the hallway and the Hall where the original's pillars stand.
 - **Don't**: light a room of the League white, or let a door move while the player can act: the door shuts and opens inside its script, and the lift holds the field until it has stopped.
 
+#### The palace's rooms
+
+Carpathia's League sits in Voioasa's palace (plan 46 · CP26): seven rooms of ours, each a look of its own named by the map file's `hall` (`HallStyle.PalaceHall` to `PalaceFame`), which wins over the `arenaType` that still themes the battle's stage. The surfaces, the furniture and the hangings are `PalaceArt`'s, our own drawing after the country's carved stone, weaving, painted churches and pottery. The crown, the chair rail, the wainscot and the skirting are every room's; what lies between crown and rail is the room's paper, which repeats every sixteen texels.
+
+| Room | Whose | Floor | Laid into it | Paper over wainscot |
+|---|---|---|---|---|
+| `PalaceHall` | the way in | octagons of cream stone `204,190,166` / `190,176,152`, 32 across, a key stone `104,92,98` where four meet | a woven runner from door to door | damask `128,40,48` over walnut `112,72,48` |
+| `PalaceNight` | Costache, the night watch | dark oak in a herringbone `84,68,76` | a roundel of midnight 144 across: a month of twelve moons round a crescent, gold rings | midnight `38,44,84` with leaf stars `206,196,150` over `62,54,80`, a silver rail |
+| `PalaceDance` | Ion, the căluș | scrubbed boards `200,156,106`, eight wide | the dance's ring, 168 across: teeth of red `166,46,42` and linen, an eight-pointed star, boot soles worn going round | whitewash `224,212,186` between two stitched borders of red `176,46,46` over blue boards `70,104,142` |
+| `PalaceMeadow` | Rodica, the Sânziene | lawn as the field's own, river stones `188,182,158` before the doors | a crown of bedstraw `238,200,62`, daisies and leaves, 164 across | painted stems with yellow heads on `186,208,176` over green `108,144,84` |
+| `PalaceMud` | Dumitru, the mud volcanoes | dried mud `152,144,134` in plates about 22 across, parted by cracks `92,84,82` | one giant's footprint, five tiles long, water in its heel | beds of clay in waves over terracotta `140,94,70` |
+| `PalaceThrone` | Ruxandra | octagons `212,198,172` with keys of rose stone `150,60,58` | the dawn, sixteen rays of gold and rose 232 across, under a crimson runner | ivory `222,206,176` with suns of gold leaf over oxblood `142,48,50` |
+| `PalaceFame` | the Champions | octagons of green marble `52,78,72` with keys of gold, mirroring whoever stands beside the runner (`ShinyFloor`) | the dawn, 184 across, under a darker runner | bottle green `36,72,64` with crowns over walnut |
+
+- **The door** of each is 44 by 68 on the back wall: a slab with a crest, a column turned like rope at each side, and an arch drawn up to a point (an ogee) round a way 26 wide. It is a held face in two frames, shut (walnut leaves, iron straps, two gold rings) while the way's flag is not set and open (the dark beyond, a line of light on the sill) from the moment its master is beaten. The way in behind the challenger is the plain kerb: these rooms lead one way.
+- **A runner** is 92 wide (76 in the last room): a dark selvage, a zigzag in two texel steps, and down the field stepped lozenges in two colours by turns with a cross at the heart, fringed at its near end.
+- **What stands** (`PropType.PalacePiece`, the look by the prop's `model`; it blocks nothing by itself): `column` (a rope-turned shaft of stone, 78 rows with its foot), `candles` (an iron tree of five, the flames in four frames at five a second), `stove` (green glazed tiles, 66 high), `lantern`, `halberds`, `flag` (the căluș's, with garlic and wormwood), `drum`, `sticks`, `birch` (in a willow tub, a flower crown on a ribbon), `hay`, `cone` and `volcano` (a mud volcano one tile or two across, its mouth swelling, bursting and falling in eight frames at four a second), `shoe` (a giant's opincă, two tiles), `throne` (three tiles: a dais nine high under crimson, a chair whose back ends in a rising sun, a stag's antlers over it), `bucium` (the Champion's long horn on two crossed stands), `standard.sun` and `standard.moon`, `register` (three tiles: the book the Champions are written in, six cups for their Poké Balls), `crown` (grey steel under glass).
+- **What hangs** (`PropType.PalaceHanging`, on the wall's row as a painting does): `crest`, the weavings `tapestry.moon` (the Vârcolac at the moon), `tapestry.dance`, `tapestry.fairies`, `tapestry.giant`, `window.moon` and `window.dawn` (leaded glass marked as lit), `towel`, `wreath`, `plates`, `canopy` (the cloth of state, three tiles, the wall's whole height), `portrait` (four kings and queens, by the tile) and `vault` (as wide as it is given): the foot of the painted ceiling where it comes down to the back wall, blue bays 48 wide between ribs of gold with the sun, the stars and the moon by turns. The ceiling itself is never seen: the camera looks from over it.
+- **Don't**: stand a tall piece before a hanging, paint a floor over 232 in green, or give one of these looks to a room outside the palace.
+
 ### Characters
 
 - **Sculpted with the SDF kit** (G6): each character is one smooth body of signed-distance shapes (`SdfModel`: ellipsoids, round cones, round boxes, tori, cylinders) joined with smooth unions, carved with cuts and coloured with paint, meshed by surface nets into a skinned mesh (`SdfMesher`, cells of 1/112 unit), with the clothes a second one over it ("Layered clothes", below) and cached on disk (`SdfCache`). The same model is the 3D trainer in battle and the source of the field sprites (`CharacterModels`).
@@ -1044,6 +1064,16 @@ The drought and the abnormal weather are Emerald's (plan 21 · H8, part b): Grou
   | Wikstrom | steel, a knight's plate | `152,160,176` | `72,80,96` | `220,224,232` |
   | Drasna | dragons, a jade | `72,156,128` | `28,84,64` | `168,220,200` |
   | Diantha | the Champion's room, a diamond's rose | `216,96,120` | `124,36,60` | `248,192,204` |
+
+  **Carpathia's League** (plan 46 · CP26; `SceneTransition.CarpathiaBands`, the same beats and the same rules of colour), the four of the palace and Ruxandra, each after their room, none the base colour of a band of another region. The card behind a portrait is the band's light colour for three; Ion's is the blue of his room's boards, `124,160,204`, and Rodica's a midsummer evening's lilac, `180,188,232`, since his linen, her blouse and her pale gold hair sank into theirs. All five were judged with their grown busts on them (the harness's `palace`, `pl_band_*`). The region's eight Leaders wear the plain band still.
+
+  | Whose | After | Base | Deep | Light |
+  |---|---|---|---|---|
+  | Costache | the night watch, midnight and moonlight | `64,72,128` | `26,30,64` | `172,182,226` |
+  | Ion | the căluș, its red stitching on linen | `192,52,56` | `108,24,34` | `240,216,180` |
+  | Rodica | the Sânziene's meadow, green under bedstraw | `120,168,64` | `56,92,32` | `250,228,120` |
+  | Dumitru | the potter's clay | `196,112,72` | `108,54,36` | `240,200,160` |
+  | Ruxandra | the dawn her bucium calls | `232,132,96` | `118,42,62` | `252,218,152` |
 
   The card behind a portrait is the band's light colour, but for the two whose hair is that colour: Volkner's is the pale blue of a spark, `196,224,252`, and Cynthia's a moonlit blue, `132,140,196`, between her hair's gold and her coat's night. A band's colours are chosen with its person on it (the harness's `gyms` and `league` shoot all thirteen, `g_band_<name>` and `lg_band_<name>`), never from the table alone.
 

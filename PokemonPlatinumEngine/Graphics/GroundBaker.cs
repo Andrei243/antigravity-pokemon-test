@@ -55,8 +55,10 @@ internal static class GroundBaker
                     if (map.GetGroundTile(tx, ty) is not (TileType.Floor or TileType.Wall or TileType.Door)) continue;
                     for (int y = 0; y < ArtTile; y++)
                         for (int x = 0; x < ArtTile; x++)
-                            c.SetRaw(tx * ArtTile + x, ty * ArtTile + y, HallTexel(hall, tx * ArtTile + x, ty * ArtTile + y));
+                            c.SetRaw(tx * ArtTile + x, ty * ArtTile + y, PalaceArt.IsPalace(map.Hall) ? PalaceArt.FloorTexel(map.Hall!.Value, tx * ArtTile + x, ty * ArtTile + y) : HallTexel(hall, tx * ArtTile + x, ty * ArtTile + y));
                 }
+            // What is laid into the floors of Voioasa's palace, and the runners over them (plan 46 · CP26)
+            if (PalaceArt.IsPalace(map.Hall)) PalaceArt.PaintInlays(c, map);
             // A slope of ice is streaked down its fall, so a ramp reads as one (the Snowpoint Gym's bowl)
             for (int ty = 0; ty < map.Height; ty++)
                 for (int tx = 0; tx < map.Width; tx++)
@@ -383,7 +385,10 @@ internal static class GroundBaker
                 {
                     // Wallpaper: a four-texel motif on a grid 16 by 14, every other row of them half a step along
                     int row = (y - crown) / 14, my = (y - crown) % 14, mx = (x + row % 2 * 8) % 16;
-                    if (style == InteriorStyle.Tower)
+                    if (PalaceArt.IsPalace(hall))
+                        // Voioasa's palace: a paper of each room's own (plan 46 · CP26)
+                        col = PalaceArt.PaperTexel(hall!.Value, x, y - crown);
+                    else if (style == InteriorStyle.Tower)
                         // Paper screens: a lattice of timber two texels wide every sixteen across and fourteen down
                         col = x % 16 is 0 or 1 || my is 0 or 1 ? motif : y == crown ? PixelCanvas.Shadow(paper, 0.14f) : paper;
                     else if (style is InteriorStyle.DenRedCave or InteriorStyle.DenBrownCave or InteriorStyle.DenBlueCave or InteriorStyle.DenYellowCave)
@@ -497,6 +502,7 @@ internal static class GroundBaker
         HallStyle.League => (Rgb(58, 70, 112), Rgb(226, 190, 96), Tone.Of(84, 96, 138), Tone.Of(226, 190, 96), Tone.Of(38, 46, 76)),
         HallStyle.Champion => (Rgb(236, 230, 212), Rgb(222, 190, 104), Tone.Of(206, 178, 110), Tone.Of(250, 246, 232), Tone.Of(150, 120, 60)),
         HallStyle.HallOfFame => (Rgb(40, 44, 74), Rgb(214, 180, 92), Tone.Of(70, 60, 96), Tone.Of(214, 180, 92), Tone.Of(26, 26, 44)),
+        not null when PalaceArt.IsPalace(hall) => PalaceArt.WallColours(hall.Value),
         _ => GymWall(theme)
     };
 

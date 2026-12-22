@@ -126,6 +126,9 @@ public sealed class MapFile
         public int Y { get; set; }
         public int Width { get; set; } = 1;
         public int Depth { get; set; } = 1;
+
+        /// <summary>Which look of its type a prop takes, where the type has several (the palace's pieces, plan 46 · CP26); left out otherwise.</summary>
+        public string? Model { get; set; }
     }
 
     public sealed class BuildingRecord
@@ -334,7 +337,7 @@ public sealed class MapFile
 
         // The solid grid already includes furniture, so props are listed without marking tiles again
         foreach (var p in Props)
-            map.Props.Add(new Prop { Type = p.Type, X = p.X, Y = p.Y, Width = p.Width, Depth = p.Depth });
+            map.Props.Add(new Prop { Type = p.Type, X = p.X, Y = p.Y, Width = p.Width, Depth = p.Depth, Model = p.Model ?? "" });
 
         foreach (var b in Buildings ?? new())
         {
@@ -617,7 +620,7 @@ public sealed class MapFile
         if (map.Plates.Count > 0) file.Heights = map.Plates.ToList();
         if (map.BehaviourPatches.Count > 0) file.Behaviours = map.BehaviourPatches.ToList();
 
-        file.Props = map.Props.Select(p => new PropRecord { Type = p.Type, X = p.X, Y = p.Y, Width = p.Width, Depth = p.Depth }).ToList();
+        file.Props = map.Props.Select(p => new PropRecord { Type = p.Type, X = p.X, Y = p.Y, Width = p.Width, Depth = p.Depth, Model = p.Model.Length > 0 ? p.Model : null }).ToList();
         if (map.BuildingKinds.Count > 0)
             file.Buildings = map.BuildingKinds.Select(kv => new BuildingRecord { X = kv.Key.X, Y = kv.Key.Y, Kind = kv.Value }).ToList();
         file.Warps = map.Warps.ToList();
