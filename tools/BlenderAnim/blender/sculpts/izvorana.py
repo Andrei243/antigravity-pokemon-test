@@ -1,185 +1,137 @@
-# Izvorana (Carpathia No. 10102, the mountain spring spirit) sculpted from nothing on the skeleton and clips of the
-# game's own export of it (sculptkit.py), grown from Izvoras (sibling("izvoras")): its palette of spring water, on_ell,
-# its navy eyes with one glint and the water's own colour for their lids, its mossy grey stone.
+# Izvorana, the mountain spring spirit (Carpathia No. 10102), sculpted from nothing on the skeleton and clips of the game's
+# own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/izvorana.py -- <the export's Izvorana.glb> <out.glb>
 #
-# From its picture (docs/art/reference/gemini/carpathia/10102-Izvorana.jpg) and its brief (CP-dex-2b-mountains-more.md,
-# 102): a slim maiden poured of clear running water. A small calm face with almond navy eyes and a faint smile, long
-# hair of deeper water falling behind the shoulders to the waist with a lock framing each cheek; a crown of fern
-# fronds and round watercress leaves on her head; a slender body with a pinched waist that flows below the hips into a
-# long gown of water flaring to the ground and pooling there, streaked paler down its folds; arms held out and down,
-# and from each forearm a broad streamer of water running down beside the gown; smooth grey pebbles with moss lying at
-# the gown's hem (the brief's, kept on `root`). The picture's drops in the air are left out.
-# Bones: root (0, 0, 0), body (0, 0, 0.562), armR/L (+-0.075, 0, 0.692), head (0, -0.005, 0.772).
+# From its picture (docs/art/reference/gemini/carpathia/10102-Izvorana.jpg) and its brief (CP-dex-2, "102. Izvorana: the
+# mountain spring spirit"): a slim maiden poured from a stream. A calm face, water for hair that runs from her crown down one
+# side of her and breaks off in drops, arms held a little out with long streamers of water falling from them, and a gown of
+# falling water from the shoulders to the ground, narrow at the waist, that spreads and pools in a round lip among smooth
+# mossy pebbles. On her head a wreath of ferns and watercress. (The picture's gown leaves her body in sight; here the water
+# falls over all of her.)
+#
+# The picture looks to the right and the game shows a model looking to the left: it is laid out mirrored (a place's px is
+# 1024 less the picture's), in the spirits' frame of valvoara.py.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, leaf, outward, srgb, inside, smoothstep, unit, eye_look, facets, lumpy, \
-    polygon, args, sibling
+from sculptkit import Kit, ell, tube, srgb, smoothstep, unit, spline, outward, sibling, args
 
-iz = sibling("izvoras")
+v_ = sibling("valvoara")
+u_, m, ramp, mix, flat = v_.u_, v_.m, v_.ramp, v_.mix, v_.flat
+TOWARD, RIGHT, UP = v_.TOWARD, v_.RIGHT, v_.UP
+Bunch = sibling("cerbel").Bunch
 
-SKIN, HAIR, DEEP, PALE = "#84D3E6", "#56ADD9", iz.DEEP, iz.PALE
-FERN, FERNDARK, CRESS = "#4E8E3E", "#3C7432", "#79B456"
-STONE, MOSS = iz.STONE, iz.MOSS
-
-HC, HR = np.array([0.0, -0.006, 0.836]), np.array([0.071, 0.067, 0.077])
-EYE_AZ, EYE_EL, EYE_HALF = 25.0, 1.0, (0.018, 0.0135)
-VOXEL = 0.0058
-
-
-def gown(k):
-    """The gown: a bell of water from the hips flaring to the ground, a little deeper side to side than front to back,
-    pooling round its hem."""
-    prof = [(0.57, 0.055), (0.5, 0.062), (0.42, 0.075), (0.33, 0.095), (0.24, 0.125), (0.16, 0.165), (0.09, 0.205),
-            (0.045, 0.228)]
-    V, F = tube([(0, 0.0, z) for z, _ in prof], [r for _, r in prof], seg=24)
-    V = V * np.array([1.0, 0.86, 1.0])
-    V[:, 2] = np.maximum(V[:, 2], 0.004)
-    k.add("gown", (V, F), SKIN, "root", surface="shell")
-    k.add("pool", ell((0, 0.0, 0.022), (0.25, 0.215, 0.026), deform=lumpy(7, 1, 0.08)), SKIN, "root",
-          surface="shell")
-    # paler streaks down its folds, deeper water at its foot
-    def streaks(P):
-        th = np.arctan2(P[:, 0], -P[:, 1])
-        r = np.hypot(P[:, 0], P[:, 1])
-        res = np.zeros(len(P))
-        for j, a in enumerate((-50, 18, 52, 150, 215)):
-            d = np.abs(np.sin((th - math.radians(a + 8 * math.sin(j))) / 2)) * 2 * r
-            top = 0.44 - 0.06 * (j % 2)
-            res = np.maximum(res, inside(d - 0.006 - 0.014 * smoothstep(top, 0.08, P[:, 2]), 0.004)
-                             * inside(P[:, 2] - top, 0.03))
-        return res * (P[:, 2] > 0.07)
-    k.paint(streaks, PALE, on=["gown"])
-    k.paint(lambda P: smoothstep(0.1, 0.03, P[:, 2]), DEEP, on=["gown", "pool"])
+WATER, LIGHT, DEEP, FOAM, SKIN, SKINLT, INK = "#55C2D6", "#9FE9E8", "#2B7FB8", "#E3FBFA", "#7FDCE4", "#B4F2F0", "#2C4478"
+FERN, FERNLT, FERNDK = "#5F9644", "#86B95A", "#3C6A3A"
+AT = v_.Place(500, 950, 0.00115, 0.0)
+GLOSS = "shell"
 
 
-def body(k):
-    # one smooth trunk: hips, a pinched waist, the chest broader under the shoulders
-    V, F = tube([(0, 0.0, z) for z in (0.5, 0.55, 0.6, 0.65, 0.69)], [0.066, 0.06, 0.052, 0.07, 0.06], seg=24)
-    k.add("torso", (V * np.array([1.0, 0.8, 1.0]), F), SKIN, "body", surface="shell")
-    k.add("chest", ell((0, -0.012, 0.655), (0.066, 0.045, 0.042)), SKIN, "body", surface="shell")
-    k.add("neck", tube([(0, 0.0, 0.695), (0, -0.003, 0.78)], [0.026, 0.024]), SKIN, "head", surface="shell")
-    # a glint of the water on the chest's +X and at the waist
-    def gloss(P):
-        res = np.zeros(len(P))
-        for c, r in (((0.04, -0.05, 0.665), (0.012, 0.02, 0.018)), ((-0.028, -0.045, 0.58), (0.01, 0.02, 0.03))):
-            res = np.maximum(res, inside(np.linalg.norm((P - np.array(c)) / np.array(r), axis=1) - 1, 0.1))
-        return res
-    k.paint(gloss, PALE, on=["chest", "torso"])
+def water(t, gr, ang, k=0.0):
+    """Running water: deep in its folds, pale along its crests, white where it breaks at its end."""
+    C = flat(WATER, len(t)); C = mix(C, LIGHT, smoothstep(0.25, 0.95, np.sin(ang * 3 + 5 * t + k)) * 0.85); C = mix(C, DEEP, smoothstep(0.12, 0.75, gr) * 0.85)
+    C = mix(C, FOAM, smoothstep(0.86, 1.0, np.sin(ang * 3 + 1.1 * np.sin(t * 4) + k + 0.6)) * smoothstep(0.1, 0.3, t) * 0.7); return mix(C, FOAM, smoothstep(0.72, 1.0, t) * 0.6)
 
 
-def arms(k):
-    for s, nm in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        sh, el, ha = np.array((0.072, 0.0, 0.69)) * m, np.array((0.125, -0.035, 0.605)) * m, \
-            np.array((0.145, -0.085, 0.525)) * m
-        k.add("arm" + nm, tube([sh, el, ha], [0.027, 0.023, 0.019]), SKIN, "arm" + nm, surface="shell")
-        k.add("hand" + nm, ell(ha + np.array((0.004 * s, -0.01, -0.02)), (0.016, 0.02, 0.026), rot=(-20, 0, 0)), SKIN,
-              "arm" + nm, surface="shell")
-        # the streamer of water from the forearm, broad, its face turned to the front three-quarter and out
-        # it leaves the whole forearm (from just below the elbow to the wrist) and falls broad beside the gown,
-        # curling out at its foot
-        pts = [el * 0.6 + ha * 0.4 + np.array((0.012 * s, 0.012, -0.01)), np.array((0.165 * s, 0.01, 0.46)),
-               np.array((0.185 * s, 0.03, 0.36)), np.array((0.195 * s, 0.04, 0.26)), np.array((0.215 * s, 0.035, 0.17)),
-               np.array((0.245 * s, 0.02, 0.12))]
-        face = unit(0.55 * s, -0.83, 0)
-        k.add("streamer" + nm, outward(blade(pts, [0.034, 0.045, 0.05, 0.048, 0.04, 0.022], face, 0.4)),
-              SKIN, "arm" + nm, fuse=False, surface="shell")
-        k.add("streampale" + nm, outward(blade([p + face * 0.011 for p in pts[1:5]],
-                                               [0.01, 0.012, 0.011, 0.008], face, 0.5)),
-              PALE, "arm" + nm, fuse=False, surface="shell")
+def add_gown(k, at):
+    D = v_.Drape(at, [(316, 440, 552, 0, 30, 30), (345, 430, 562, 0, 45, 40), (382, 438, 546, 0, 44, 36), (414, 446, 530, 0, 35, 31), (450, 433, 546, 0, 45, 43), (500, 417, 566, 0, 58, 56), (570, 406, 582, 0, 72, 72), (650, 386, 596, 0, 88, 92), (740, 352, 620, 0, 108, 120),
+                      (820, 308, 662, 0, 132, 150), (880, 274, 722, 0, 154, 174), (918, 262, 742, 0, 164, 184), (938, 268, 736, 0, 160, 180), (950, 290, 712, 0, 140, 160)])
+    n = 17; f0 = u_.fan(-180, 180, n, 6, wob=0.4); L = [[(316, p - 30), (440, p - 8 + 14 * math.sin(i * 1.3)), (640, p + 10 + 8 * math.sin(i * 2.1)), (950, p + 4)] for i, p in enumerate(f0)]
+    fold = u_.pleats(L, [(316, 1), (420, 3), (520, 6), (700, 13), (860, 20), (920, 22), (950, 12)], ref=19)
+    def tone(T, Y, s):
+        q = np.sin(np.radians(T * 7) + 1.6 * np.sin(Y * 0.017) + 0.5 * np.sin(Y * 0.05)); C = flat(WATER, len(T)); C = mix(C, "#6FD6D2", 0.6 * smoothstep(0, 1, np.sin(np.radians(T * 2.0) + Y * 0.012)))
+        C = mix(C, LIGHT, smoothstep(0.35, 0.95, q) * 0.8); C = mix(C, DEEP, np.maximum(s * 0.85, smoothstep(-0.55, -1.0, q) * 0.55)); C = mix(C, FOAM, smoothstep(0.9, 0.985, q) * smoothstep(0.1, 0.7, np.sin(Y * 0.031 + T * 0.05)) * 0.9)
+        C = mix(C, FOAM, smoothstep(326, 316, Y) * 0.7); return mix(C, FOAM, smoothstep(908, 935, Y) * (1 - s) * 0.45)
+    D.cloth((-180, 180), lambda T: 322 + 9 * np.cos(np.radians(2 * T)) + 12 * np.exp(-((T + 34) / 26) ** 2), 949, relief=fold, tone=tone, nu=190, nv=62, closed=True).lay(k, "gown", share=u_.grounded(at, 600, 900), thick=4, lining=DEEP, step=(2, 8), surface=GLOSS)
+    # a swathe of water that crosses her from the shoulder to the hip and falls down her side
+    for i, (P, w) in enumerate((([(452, 330, 28), (478, 362, 46), (516, 398, 38), (548, 442, 34), (566, 510, 44), (572, 600, 64), (590, 700, 88), (626, 800, 112), (668, 880, 128)], (5, 13, 14, 15, 20, 24, 24, 20, 3)), ([(548, 330, 20), (516, 370, 44), (470, 406, 36), (436, 456, 36), (420, 530, 52), (404, 630, 72), (376, 740, 92), (340, 840, 100)], (4, 10, 11, 14, 17, 18, 15, 2)))):
+        v_.stream(k, at, f"swathe{i}", P, w, [q * 0.45 for q in w], lambda t, g, a, i=i: mix(water(t, g, a, i), LIGHT, 0.3), share=u_.grounded(at, 600, 900), flutes=6, amp=0.22, twist=0.8, n=40, seg=20, surface=GLOSS)
 
 
-def head(k):
-    k.add("head", ell(HC, HR), SKIN, "head", surface="shell")
-    k.add("jaw", ell(HC + (0, -0.014, -0.04), (0.044, 0.044, 0.038)), SKIN, "head", surface="shell")
-    # the hair: a cap over the crown and sides set back so the face stands forward of it, a mass behind, long falls
-    g = 1.1
-    k.add("haircap", ell(HC + np.array((0, 0.02, 0.022)) * g, (0.079, 0.07, 0.075)), HAIR, "head", surface="hair")
-    k.add("hairback", ell(HC + np.array((0, 0.05, -0.03)) * g, (0.077, 0.055, 0.077)), HAIR, "head", surface="hair")
-    for s, nm in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0]) * g
-        # each fall flows out over the shoulder and down the back in a slow wave, broad, ending at the waist
-        # (rooted inside the cap behind the ear, hugging the head, widening only below the jaw)
-        k.add("fall" + nm, tube([HC + np.array(p) * m for p in [(0.035, 0.035, 0.0), (0.058, 0.045, -0.06),
-                                                                (0.085, 0.06, -0.13), (0.095, 0.07, -0.2),
-                                                                (0.108, 0.07, -0.26), (0.098, 0.06, -0.31)]],
-                                [0.034, 0.036, 0.036, 0.03, 0.024, 0.015]), HAIR, "head", surface="hair")
-        # the hair's side mass over each ear, joining the cap to the falls, and a lock down the cheek from it
-        k.add("side" + nm, ell(HC + np.array((0.05, 0.012, -0.02)) * m, (0.032, 0.05, 0.07)), HAIR, "head",
-              surface="hair")
-        k.add("lock" + nm, tube([HC + np.array(p) * m for p in [(0.056, -0.022, 0.0), (0.064, -0.024, -0.055),
-                                                                (0.07, -0.016, -0.1), (0.074, -0.006, -0.13)]],
-                                [0.019, 0.018, 0.015, 0.011]), HAIR, "head", surface="hair")
-    k.add("fallmid", tube([HC + np.array(p) * g for p in [(0, 0.06, 0.0), (0, 0.08, -0.12), (0, 0.085, -0.25),
-                                                          (0, 0.075, -0.31)]], [0.055, 0.05, 0.038, 0.022]),
-          HAIR, "head", surface="hair")
-    # the face's own water colour back over the front where the cap meets it
-    def face(P):
-        q = P - HC
-        return inside(q[:, 1] + 0.045, 0.003) * inside(q[:, 2] - 0.03 + 0.5 * np.abs(q[:, 0]), 0.003)
-    k.paint(face, SKIN, on=["head", "haircap", "jaw"])
+def add_arms(k, at):
+    def tone(P):
+        px, py, t = at.back(P); q = np.sin(px * 0.045 - py * 0.05); return mix(mix(flat(SKIN, len(P)), SKINLT, smoothstep(0.3, 0.95, q) * 0.8), WATER, smoothstep(-0.3, -0.95, q) * 0.6)
+    v_.arm(k, at, "armskinL", [(446, 336, -4), (424, 380, 4), (406, 426, 14), (366, 462, 38), (326, 486, 56)], (19, 17.5, 15.5, 13.5, 10.5), tone, "armL", fw=-RIGHT * 0.92 - UP * 0.42 + TOWARD * 0.3, side=TOWARD * 0.6 + UP * 0.7, size=66, curls=((8, 16, 12), (4, 14, 10), (8, 14, 10), (12, 18, 12)), thumb=(0.7, 0.3), splay=0.2, surface=GLOSS)
+    v_.arm(k, at, "armskinR", [(546, 336, 4), (570, 380, 8), (594, 420, 18), (636, 450, 40), (680, 482, 56)], (19, 17.5, 15.5, 13.5, 10.5), tone, "armR", fw=RIGHT * 0.92 - UP * 0.45 + TOWARD * 0.3, side=TOWARD * 0.6 + UP * 0.7, size=66, curls=((-8, -16, -12), (-4, -14, -10), (-8, -14, -10), (-12, -18, -12)), thumb=(0.7, -0.3), splay=0.2, surface=GLOSS)
+    A = [("armL", [(436, 392, -2), (394, 470, 4), (338, 548, 6), (296, 626, 4), (284, 700, 6), (304, 760, 10), (336, 806, 14)], (14, 32, 37, 36, 33, 23, 2), 0), ("armL", [(400, 440, 14), (374, 520, 24), (352, 600, 30), (344, 668, 30), (354, 716, 28)], (12, 20, 19, 12, 1.5), 1), ("armL", [(330, 540, -6), (286, 600, -14), (258, 650, -16), (252, 706, -14)], (16, 19, 13, 1.5), 2), ("armL", [(292, 670, 18), (270, 730, 22), (278, 786, 20)], (16, 13, 1.5), 3),
+         ("armR", [(566, 384, 6), (616, 466, 12), (684, 540, 14), (734, 620, 10), (748, 700, 8), (724, 766, 10), (684, 812, 14)], (14, 32, 37, 36, 33, 23, 2), 4), ("armR", [(606, 430, 18), (646, 510, 28), (690, 590, 32), (702, 660, 30), (698, 716, 28)], (12, 20, 19, 12, 1.5), 5), ("armR", [(700, 540, 4), (748, 590, -2), (780, 640, -6), (790, 696, -6)], (16, 19, 13, 1.5), 6), ("armR", [(744, 660, 16), (770, 722, 18), (764, 782, 16)], (16, 13, 1.5), 7)]
+    for b, P, w, i in A:
+        v_.stream(k, at, f"ribbon{i}", P, w, [q * 0.36 for q in w], lambda t, g, a, i=i: water(t, g, a, i * 1.7), bone=b, share=v_.reach(at, b, 700, 430, other="body", most=1.0), flutes=7, amp=0.26, twist=0.9, n=30, seg=26, surface=GLOSS)
 
 
-def crown(k):
-    """Fern fronds and watercress round the crown: fronds swept out and up on a ring, cress leaves between."""
-    top = HC + (0, 0.012, 0.068)
-    for i in range(8):
-        a = (i / 8) * 2 * math.pi + 0.3
-        rim = top + np.array([math.sin(a) * 0.052, -math.cos(a) * 0.048, -0.01])
-        outd = np.array([math.sin(a), -math.cos(a), 0.0])
-        if i % 2 == 0:
-            d = unit(*(outd * 0.75 + np.array([0, 0, 0.75])))
-            k.add(f"frond{i}", outward(leaf(rim, d, 0.085, 0.017, thick=0.014)), FERN, "head", fuse=False,
-                  surface="leaf")
-            side = unit(*np.cross(d, (0, 0, 1.0)))
-            for j, t in enumerate((0.3, 0.55)):
-                for sg in (1, -1):
-                    b0 = rim + d * 0.085 * t
-                    dd = unit(*(d * 0.5 + side * sg * 0.85))
-                    k.add(f"leaflet{i}{j}{'a' if sg > 0 else 'b'}", outward(leaf(b0, dd, 0.03, 0.011, thick=0.012)),
-                          FERNDARK, "head", fuse=False, surface="leaf")
-        for j, (ofs, lift) in enumerate(((0.0, 0.006), (0.4, 0.018))):
-            aa = a + ofs
-            p = top + np.array([math.sin(aa) * 0.05, -math.cos(aa) * 0.046, lift])
-            k.add(f"cress{i}{j}", outward(ell(p, (0.019, 0.019, 0.011), rot=(20 * math.cos(aa), -20 * math.sin(aa), 0),
-                                             sub=3)), CRESS, "head", fuse=False, surface="leaf")
+def add_hair(k, H, at):
+    def cap(P):
+        q = (P - H.o) @ H.M / H.s; c = np.sin(np.arctan2(q[:, 0], -q[:, 1]) * 7 + q[:, 2] * 5); return mix(mix(flat(WATER, len(P)), LIGHT, smoothstep(0.2, 0.9, c) * 0.8), DEEP, smoothstep(-0.4, -0.95, c) * 0.6)
+    v_.cap(k, H, cap, surface=GLOSS)
+    L = [([(530, 158, -16), (590, 200, -14), (622, 270, -14), (616, 350, -18), (580, 404, -20), (524, 422, -18)], (30, 47, 50, 47, 34, 3), 0), ([(476, 150, -40), (500, 220, -58), (520, 300, -64), (512, 370, -62), (488, 418, -56)], (52, 58, 52, 34, 3), 1), ([(516, 156, 22), (556, 204, 30), (580, 262, 26), (590, 326, 18), (606, 372, 14)], (22, 27, 25, 17, 2), 2),
+         ([(560, 190, 0), (612, 220, 4), (650, 256, 4), (664, 306, 2), (666, 330, 2)], (16, 19, 14, 10, 6), 3), ([(610, 300, -6), (640, 336, -4), (650, 372, -4), (652, 392, -4)], (16, 13, 9, 6), 4), ([(560, 176, 10), (598, 196, 14), (624, 208, 14), (636, 222, 12)], (13, 12, 9, 5), 5),
+         ([(436, 176, -10), (414, 220, -14), (404, 270, -16), (412, 318, -14), (436, 340, -12)], (18, 25, 26, 18, 2), 6), ([(424, 190, 4), (400, 226, 6), (388, 262, 6), (386, 290, 6)], (12, 13, 9, 5), 7)]
+    for P, w, i in L:
+        P, w = [(480 + (P[0][0] - 480) * 0.6, 132, P[0][2] * 0.55)] + P, (8,) + tuple(w)
+        v_.stream(k, at, f"hair{i}", P, w, [q * 0.55 for q in w], lambda t, g, a, i=i: water(t, g, a, i * 2.3), "head", flutes=8, amp=0.24, twist=1.0, n=28, seg=30, surface=GLOSS, full=0.12)
+    # the two sweeps that part on her brow
+    for i, (P, w) in enumerate((([(454, 152, 46), (482, 162, 56), (510, 186, 52), (526, 222, 38), (532, 262, 20)], (6, 15, 18, 15, 2)), ([(456, 152, 46), (440, 172, 44), (430, 204, 32), (424, 244, 18)], (6, 12, 12, 2)))):
+        v_.stream(k, at, f"brow{i}", P, w, [q * 0.5 for q in w], lambda t, g, a, i=i: mix(water(t, g, a, i), LIGHT, 0.35), "head", flutes=5, amp=0.18, twist=0.6, n=20, seg=18, surface=GLOSS, full=0.1)
 
 
-def pebbles(k):
-    for j, (x, y, r) in enumerate(((0.22, -0.13, 0.045), (-0.215, -0.1, 0.04), (0.13, -0.2, 0.03), (-0.2, 0.12, 0.034),
-                                   (0.2, 0.12, 0.03))):
-        c = (x, y, r * 0.55)
-        k.add(f"pebble{j}", outward(ell(c, (r, r * 0.82, r * 0.6), deform=facets(8, 0.3, j + 3), sub=3)), STONE,
-              "root", fuse=False, surface="shell")
-        if j < 3:
-            k.add(f"pebblemoss{j}", outward(ell((x, y, r * 1.1), (r * 0.45, r * 0.4, r * 0.2), deform=lumpy(4, 2, 0.3),
-                                                sub=2)), MOSS, "root", fuse=False, surface="leaf")
+def add_wreath(k, H, at):
+    B = Bunch(); U = at.U; rs = np.random.RandomState(5); g = ("#5F9644", "#74A84E", "#4C8040")
+    for ring in range(3):                                                                                                                    # a bed of moss heaped over the crown, so that no scalp shows
+        for i in range((22, 15, 7)[ring]):
+            a = 2 * math.pi * (i + 0.5 * ring) / (22, 15, 7)[ring]; r = (0.44, 0.3, 0.13)[ring]; c = H.at(r * math.sin(a), 0.05 - r * 1.1 * math.cos(a), (0.46, 0.6, 0.67)[ring] + rs.uniform(-0.03, 0.04)); d = unit(math.sin(a) * 0.8 * (r + 0.1) * 2, -math.cos(a) * 0.8 * (r + 0.1) * 2, 0.9); q = 0.15 * H.s
+            B.add(ell(c, (q, q, q * 0.8), sub=1), g[i % 3]); B.leaf(c + d * q * 0.5, d + rs.normal(0, 0.25, 3), 0.28 * H.s, 0.2 * H.s, FERNLT, FERNDK, face=UP + TOWARD * 0.6, n=4, fat=1.0)
+    for i in range(46):                                                                                                                      # moss and small leaves all round
+        a = 2 * math.pi * i / 46; r = 1 + rs.uniform(-0.05, 0.06); c = H.at(0.47 * math.sin(a) * r, 0.03 - 0.51 * math.cos(a) * r, 0.36 + rs.uniform(-0.05, 0.1) + 0.05 * math.cos(a)); q = 0.1 * rs.uniform(0.8, 1.2) * H.s
+        B.add(ell(c, (q, q, q * 0.9), sub=1), g[i % 3])
+    def cress(px, py, t, d, L, seed):
+        """A stalk of watercress: round leaves in pairs and one at its end."""
+        q = np.random.RandomState(seed); o = np.array(at(px, py, t)); d = unit(*d); s = unit(*np.cross(d, TOWARD)); f = unit(*(TOWARD + UP * 0.35)); L = L * U; P = [o + d * L * v + s * L * 0.14 * math.sin(v * 3) for v in np.linspace(0, 1, 5)]; B.stalk(P, 2.6 * U, FERNDK, seg=5, per=2)
+        for c, r in [(P[-1] + d * 8 * U, 15)] + [(P[j] + s * e * 14 * U + d * 3 * U, 12.5) for j in (2, 3) for e in (1, -1)] + [(P[1] + s * 11 * U, 10)]:
+            V, F = ell((0, 0, 0), (r * U, r * U * 0.86, r * U * 0.17), sub=2); M = np.stack([s, d, f], 1); W = V @ M.T + c + f * 3 * U; B.add((W, F), mix(flat("#6FA64B" if q.rand() > 0.4 else "#8CC060", len(V)), FERNDK, np.maximum(smoothstep(0.72, 0.95, np.hypot(V[:, 0], V[:, 1] / 0.86) / (r * U)) * 0.75, smoothstep(0.2, 0.06, np.abs(V[:, 0]) / (r * U)) * 0.4)))
+    for i, (x, y, t, dx, dy, dt, L) in enumerate(((440, 120, 24, -0.5, 1, 0.2, 40), (462, 112, 34, -0.1, 1, 0.3, 42), (420, 140, 14, -1, 0.6, 0.1, 40), (486, 116, 30, 0.2, 1, 0.3, 30), (424, 164, 24, -1, -0.5, 0.3, 30), (408, 150, -10, -1, 0.1, -0.2, 32), (446, 122, -30, -0.4, 1, -0.5, 38), (490, 114, -46, 0.1, 1, -0.5, 36), (530, 120, -34, 0.5, 1, -0.4, 34), (536, 150, 40, 0.5, -0.9, 0.4, 30), (560, 166, 16, 0.8, -0.8, 0.3, 32), (450, 142, 58, -0.5, 0.2, 0.8, 18), (500, 140, 54, 0.3, 0.4, 0.8, 20), (560, 160, -20, 0.8, -0.7, -0.3, 30), (440, 160, -54, -0.5, -0.6, -0.6, 30), (500, 150, -66, 0.2, 0.2, -1, 26))):
+        cress(x, y, t, RIGHT * dx + UP * dy + TOWARD * dt, L, i)
+    for i, (x, y, t, dx, dy, dt, L, w, b) in enumerate(((534, 132, 6, 0.42, 1, 0.1, 96, 25, 0.12), (548, 142, 14, 1.0, 0.42, 0.25, 104, 25, -0.12), (550, 156, 12, 1.0, -0.06, 0.2, 90, 22, -0.1), (512, 124, -10, -0.05, 1, -0.1, 74, 19, -0.12), (540, 134, -34, 0.8, 0.85, -0.35, 86, 22, 0.1))):
+        d = RIGHT * dx + UP * dy + TOWARD * dt; B.fern(at(x, y, t), d, L * U * 1.12, w * U * 1.25, FERNLT if i % 2 else "#74AA4E", FERNDK if i < 4 else FERN, face=TOWARD + UP * 0.25, pairs=7, bend=b, r=3.0 * U)
+    B.put(k, "wreath", "head")
 
 
-def mouth(k):
-    Sk, Mo = srgb(SKIN), srgb("#2D5A8C")
-    def smile(u, v):
-        c = np.tile(Sk, (len(u), 1))
-        c[(np.abs(v - (-0.25 + 0.6 * u * u)) < 0.3) & (np.abs(u) < 0.85)] = Mo
-        return c
-    p, n = iz.on_ell(HC + (0, -0.014, -0.04), (0.044, 0.044, 0.038), 0, 18)
-    k.decal(p, n, (0.013, 0.005), smile, eps=0.0018, rings=10, segs=48)
+def add_stones(k, at):
+    U = at.U; rs = np.random.RandomState(2)
+    from sculptkit import lumpy
+    for i, (x, t, r, moss) in enumerate(((744, 34, 30, 1), (684, 118, 44, 1), (622, 172, 26, 0), (300, 66, 46, 1), (358, 140, 28, 0), (270, 20, 22, 0), (420, -186, 34, 1), (560, -192, 28, 0), (690, -120, 36, 1))):
+        o = np.array(at(x, 950 - r * 0.42, t)); V, F = ell((0, 0, 0), np.array([1.12, 1.0, 0.74]) * r * U, rot=(0, rs.uniform(-10, 10), rs.uniform(0, 90)), sub=3); V[:, 2] = np.maximum(V[:, 2], -r * 0.42 * U); z = V[:, 2] / (r * U)
+        C = mix(mix(flat("#8E979B", len(V)), "#B9C1C2", smoothstep(0.2, 0.7, z) * 0.7), "#62696F", smoothstep(0.05, -0.4, z) * 0.7)
+        if moss:
+            C = mix(C, "#79A24B", smoothstep(0.42, 0.5, z + 0.09 * np.sin(V[:, 0] * 260) * np.sin(V[:, 1] * 230)))
+        m.tint(k, f"stone{i}", outward((V + o, F)), C, "root", surface="shell")
+
+
+def add_drops(k, at):
+    for i, (x, y, t, r, b) in enumerate(((676, 352, 0, 8, "head"), (660, 414, -4, 7, "head"), (384, 314, 6, 7, "head"), (644, 238, 12, 6, "head"), (254, 734, -14, 9, "body"), (794, 722, -6, 9, "body"), (344, 838, 14, 8, "body"), (670, 846, 14, 8, "body"))):
+        k.add(f"drop{i}", outward(ell(at(x, y, t), np.array([0.8, 0.8, 1.15]) * r * at.U, sub=2)), LIGHT, b, fuse=False, surface=GLOSS)
+
+
+EYE, EYEN, EYEH = (0.205, -0.43, -0.05), (0.38, -1, 0.0), (0.118, 0.15)
+ROUND = v_.soft([(-0.9, -0.1), (-0.62, 0.62), (0.0, 0.96), (0.62, 0.78), (1.12, 0.42), (0.94, -0.2), (0.5, -0.82), (-0.1, -0.96), (-0.68, -0.66)])
 
 
 def izvorana(src, out):
-    k = Kit(src, coat="shell")
-    gown(k)
-    body(k)
-    arms(k)
-    head(k)
-    crown(k)
-    pebbles(k)
-    mouth(k)
-    k.build(voxel=VOXEL, smooth=4, band=0.006, wband=0.05)
-    iz.board(k.ob)
-    k.eye_states(lambda state: iz.lay_eyes(k, HC, HR, EYE_AZ, EYE_EL, EYE_HALF, SKIN, state, eps=0.0018))
+    k = Kit(src, coat=GLOSS); at = AT; H = m.Head(at(478, 198, 2), 3, -10, 124 * at.U)
+    v_.visage(k, H, SKIN, surface="skin")
+    k.add("neck", tube(at.line([(488, 240, -4), (492, 276, -4), (494, 316, -2)]), np.array([22, 18.5, 24]) * at.U, seg=16, per=5), SKIN, "head", surface="skin")
+    v_.body(k, at, "yoke", ((494, 300, -2, 22, 18, 20), (495, 320, -2, 54, 24, 26), (495, 350, 0, 56, 36, 32), (494, 384, 0, 46, 34, 28)), SKIN)
+    tree = m.tree_of(k._fuse(0.0062, 3)); v_.smile(k, H, tree, "mouth", [(-0.1, -0.325), (-0.04, -0.352), (0.04, -0.352), (0.1, -0.325)], 0.017, INK)
+    for s in (1, -1):
+        u_.stroke(k, f"eyebrow{s}", H, tree, [(0.1 * s, 0.185), (0.2 * s, 0.215), (0.31 * s, 0.175)], 0.015 * H.s, "#3E7FB0")
+    add_gown(k, at); add_arms(k, at); add_hair(k, H, at); add_wreath(k, H, at); add_stones(k, at); add_drops(k, at)
+    def skin(P, C):
+        q = (P - H.o) @ H.M / H.s; f = (np.linalg.norm(q * (1, 1, 0.9), axis=1) < 0.72) * 1.0; px, py, _ = at.back(P); C = flat(SKIN, len(P)); C = mix(C, SKINLT, f * smoothstep(-0.15, -0.42, q[:, 1]) * 0.8); C = mix(C, WATER, np.maximum(f * smoothstep(-0.46, -0.6, q[:, 2]), smoothstep(300, 272, py) * (1 - f)) * 0.8)
+        for s in (1, -1):
+            C = mix(C, "#A9C8F0", f * smoothstep(1.0, 0.3, np.linalg.norm((q - (0.3 * s, -0.36, -0.24)) / (0.12, 0.4, 0.075), axis=1)) * 0.9)
+        return C
+    u_.build(k, skin, voxel=0.0062, smooth=3, band=0.008, wband=0.028)
+    look = v_.gaze([(0, "#7FB4EC"), (0.5, "#3F66B4"), (1, "#24346E")], white="#EAFBFC", lash="#22346A", pupil="#1C2856", size=(0.72, 0.9), glint=0.26, low="#4E8FBE", outline=ROUND, slit=(0.45, 0.45))
+    H.eyes(k, EYE, EYEN, np.array(EYEH) * H.s, look, srgb("#8CDCE6"), srgb("#22346A"), line=0.16, lift=0.0036, rings=22, segs=64, outline=ROUND)
     k.export(out)
 
 
