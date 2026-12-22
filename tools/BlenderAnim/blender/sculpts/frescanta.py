@@ -268,7 +268,7 @@ def add_face(k, H, tree):
 
 def add_disc(k):
     """The gilded disc: a rim, a ring of roundels, a ring of petals, alike on both faces."""
-    n = unit(*(TOWARD * 0.965 - RIGHT * 0.24 + UP * 0.03)); x = unit(*np.cross(UP, n)); y = np.cross(n, x); c = AT(545, 160, -76); R = 166 * U; T = 11 * U; hold = lambda P: {"head": np.full(len(P), 0.6), "body": np.full(len(P), 0.4)}
+    n = unit(*(TOWARD * 0.965 - RIGHT * 0.24 + UP * 0.03)); x = unit(*np.cross(UP, n)); y = np.cross(n, x); c = AT(545, 160, -76); R = 166 * U; T = 11 * U; hold = None                             # the disc moves with the head, wholly: nothing between them slides
     prof = [(0, T * 0.55, GOLD), (0.52, T * 0.55, GOLD), (0.525, T * 0.8, GOLDDK), (0.555, T * 0.85, GOLDDK), (0.56, T * 0.6, GOLD), (0.885, T * 0.6, GOLD), (0.89, T, GOLDDK), (0.915, T * 1.05, GOLDDK), (0.92, T * 1.2, GILT), (0.985, T * 1.2, GILT), (1.0, T, GOLDDK), (1.0, 0, GOLDDK)]; prof = prof + [(r, -h, col) for r, h, col in prof[-2::-1]]
     V, F = lathe(c, n, [(r * R, h) for r, h, _ in prof], seg=84); K = np.vstack([np.tile(srgb(col), (1 if r == 0 else 84, 1)) for r, _, col in prof]); m.tint(k, "disc", (V, F), K, "head", share=hold, surface="metal")
     for s in (1, -1):
@@ -301,6 +301,22 @@ EYE, EYEN, EYEH = (0.205, -0.42, 0.04), (0.22, -1, 0.0), (0.155, 0.104)
 LIDDED = v_.soft([(-1.1, -0.22), (-0.5, 0.26), (0.1, 0.42), (0.65, 0.28), (1.15, -0.16), (0.6, -0.62), (0.0, -0.8), (-0.6, -0.64)])
 
 
+def steady_head(k, keep, to="body"):
+    """The whole model's hold on the head bone brought down to keep of itself and the rest given to another, just before the
+    export: whatever hangs on the head (face, eyes, hood or hat, hair) goes on moving as one, and bows by so much less, so that a
+    brim never comes down over the eyes. The model at rest is not changed, and a neck that ran from one bone to the other
+    still does."""
+    import bpy, bmesh
+    for o in bpy.data.objects:
+        if o.type != "MESH" or "head" not in o.vertex_groups:
+            continue
+        h, t = o.vertex_groups["head"].index, (o.vertex_groups.get(to) or o.vertex_groups.new(name=to)).index; b = bmesh.new(); b.from_mesh(o.data); L = b.verts.layers.deform.verify()
+        for v in b.verts:
+            if h in v[L]:
+                q = v[L][h]; v[L][t] = (v[L][t] if t in v[L] else 0.0) + q * (1 - keep); v[L][h] = q * keep
+        b.to_mesh(o.data); b.free()
+
+
 def frescanta(src, dest):
     k = Kit(src, coat="cloth"); H = add_head(k); tree = m.tree_of(k._fuse(0.0062, 3)); add_face(k, H, tree); add_robe(k); add_sleeve(k, 1); add_sleeve(k, -1); add_disc(k); add_chips(k)
     def skin(P, C):
@@ -312,7 +328,7 @@ def frescanta(src, dest):
     u_.build(k, skin, voxel=0.0062, smooth=3, band=0.006, wband=0.03)
     look = v_.gaze([(0, "#8896A0"), (1, "#566472")], white="#F1E8D6", lash=INK, pupil="#2A303A", size=(0.52, 0.86), at=(0.0, -0.1), glint=0.17, low="#A8927A", outline=LIDDED, lid=0.24)
     H.eyes(k, EYE, EYEN, np.array(EYEH) * H.s, look, srgb(SKINSH), srgb(INK), line=0.2, lift=0.0032, rings=20, segs=60, outline=LIDDED)
-    k.export(dest)
+    steady_head(k, 0.12); k.export(dest)
 
 
 if __name__ == "__main__":
