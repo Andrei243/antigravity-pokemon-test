@@ -204,7 +204,7 @@ public sealed class TradeBoard
     };
 
     /// <summary>
-    /// Why the Pokémon given can't go to a request (or to a blind trade, with none), or null: an Egg, the last of the team
+    /// Why the Pokémon given can't go to a request (or to a blind trade, with none), or null: an Egg, a locked heart, the last of the team
     /// able to fight, a species or level the request doesn't ask, a request met already, no blind trade left today, a run
     /// under way that holds its Pokémon (<see cref="RunHolds"/>, as the Home box asks of a save).
     /// </summary>
@@ -212,6 +212,7 @@ public sealed class TradeBoard
     {
         Turn(today);
         if (given.IsEgg) return "egg";
+        if (HeartLock.Refuses(given, LockedUse.Trade)) return "locked";
         if (party.Members.Contains(given) && party.Members.Count(p => !p.IsEgg && !p.IsFainted) <= 1 && !given.IsFainted) return "last";
         if (runHolds) return "run";
         if (request == null) return BlindMade >= BlindADay ? "spent" : null;
@@ -229,7 +230,7 @@ public sealed class TradeBoard
     public static Pokemon Make(BoardTrainer trainer, string species, string? item, int level, DateTime today, Random chance)
     {
         var s = PokemonDatabase.Get(species) ?? throw new InvalidOperationException($"No species {species}.");
-        var mon = new Pokemon(s, Math.Clamp(level, 1, 100), chance)
+        var mon = new Pokemon(s, Math.Clamp(level, 1, Ruleset.HighestLevel), chance)
         {
             Ball = "Poké Ball",
             HeldItem = item != null ? ItemDatabase.Get(item) : null,

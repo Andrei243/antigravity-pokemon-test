@@ -297,6 +297,24 @@ public class AfterBattleTests
         Assert.Contains("Machop used Karate Chop!", Turn(WildIn(Badges(2), Traded(Mon("Machop", 30, "Karate Chop")), Mon("Bidoof", 20), rolls)));
     }
 
+    /// <summary>A Champion of any region is obeyed with no Badge of the one stood in (the user's ruling of 2026-12-22), and the battle's file says so.</summary>
+    [Fact]
+    public void AChampionIsAlwaysObeyed()
+    {
+        var champion = new BattleConditions { Badges = 0, Player = Player, Champion = true };
+        var battle = WildIn(champion, Traded(Mon("Machop", 90, "Karate Chop")), Mon("Bidoof", 20), Calm().Force(RollKind.Obedience, 255));
+        Assert.Contains("Machop used Karate Chop!", Turn(battle));
+
+        var party = new Party();
+        party.Add(Mon("Machop", 90, "Karate Chop"));
+        var engine = new BattleEngine(new BattleSetup
+        {
+            PlayerParty = party, Inventory = new Inventory(), Pokedex = new Pokedex(), WildPokemon = new List<Pokemon> { Mon("Bidoof", 20) },
+            Random = new BattleRandom(5), Rules = Ruleset.Modern, PlayerName = "Lucas", Conditions = champion
+        });
+        Assert.True(engine.Opening!.ToSetup().Conditions.Champion);
+    }
+
     [Fact]
     public void ATradedPokemonGainsBoostedExp()
     {
@@ -460,6 +478,32 @@ public class AfterBattleTests
         // The game's Turtwig and the rules' copy of it both know it
         Assert.Equal(new[] { "Tackle", "Absorb", "Growl", "Leer" }, battle.PlayerPokemon.Moves.Select(m => m.Name));
         Assert.Equal(new[] { "Tackle", "Absorb", "Growl", "Leer" }, battle.Core.PlayerParty.Members[0].Moves.Select(m => m.Name));
+    }
+
+    /// <summary>
+    /// An HM's move can't be forgotten to make room for another (the original's "HM moves can't be forgotten now!"), in battle as
+    /// from the bag; only the bag's TMs and the tutors asked (found 2026-12-22, the sixteenth pass).
+    /// </summary>
+    [Fact]
+    public void AnHmsMoveIsNotForgottenInBattle()
+    {
+        var turtwig = Mon("Turtwig", 8, "Tackle", "Cut", "Growl", "Leer");
+        turtwig.CurrentExp = turtwig.ExpForNextLevel - 1;
+        var battle = Battle(turtwig, Weak(Mon("Magikarp", 5)));
+        battle.SelectMove(0);
+        UntilAsked(battle);
+        battle.ChooseLearn(0);
+        UntilAsked(battle);
+        battle.ChooseLearn(1);
+        var said = UntilAsked(battle);
+        Assert.Contains(MoveTeaching.WhyNotForget(turtwig, 1), said);
+        Assert.Equal((true, LearnStep.Choose), (battle.IsLearningMove, battle.LearnStep));
+        Assert.Equal(new[] { "Tackle", "Cut", "Growl", "Leer" }, battle.PlayerPokemon.Moves.Select(m => m.Name));
+
+        // Asked again, another goes in its place
+        battle.ChooseLearn(2);
+        Settle(battle);
+        Assert.Equal(new[] { "Tackle", "Cut", "Absorb", "Leer" }, battle.PlayerPokemon.Moves.Select(m => m.Name));
     }
 
     [Fact]

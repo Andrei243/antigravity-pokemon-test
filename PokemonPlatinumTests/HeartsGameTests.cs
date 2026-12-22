@@ -45,13 +45,13 @@ public class HeartsGameTests
         Assert.Fail($"Waited {most / 60} seconds of game time for {what}; the game is in {engine.Drive.State}.");
     }
 
-    private static (GameEngine Engine, GameEngine.Driver Game, Pokemon Lead) Begin(bool reclaimer)
+    private static (GameEngine Engine, GameEngine.Driver Game, Pokemon Lead) Begin(bool reclaimer, RunRules? run = null)
     {
         Dice.Seed(44);
         var engine = Headless();
         var game = engine.Drive;
         engine.NewGameRegion = "Sinnoh";
-        engine.StartNewGame();
+        engine.StartNewGame(null, PlayerLook.Boy, null, run);
         game.Story.Set("SinnohHallOfFame");
         game.Party.Clear();
         var lead = new Pokemon(PokemonDatabase.Get("Luxray")!, 90);
@@ -101,6 +101,59 @@ public class HeartsGameTests
             Assert.Empty(game.Hearts.Missed);
             Assert.NotNull(stunky.Id);
             Assert.True(game.Pokedex.IsCaught(stunky.Species.DexNumber));
+        }
+        finally
+        {
+            InputManager.Feed(null);
+            Dice.Seed(null);
+            Ruleset.Use(RulesPreset.Platinum);
+            SavePaths.Current = paths;
+        }
+    }
+
+    [Fact]
+    public void AReclaimedPokemonOfAnotherTypeGoesToThePcUnderAOneTypeRun()
+    {
+        var paths = SavePaths.Current;
+        try
+        {
+            // (a reclaim is a gift, and a gift of another type is sent to the PC; found 2026-12-22, the sixteenth pass)
+            var (engine, game, lead) = Begin(reclaimer: true, RunRules.Normal with { Monotype = PokemonType.Electric });
+            Fight(engine, game, lead, throwBalls: true);
+            Assert.DoesNotContain(game.Party.Members, p => p.Species.Name == "Stunky");
+            Assert.Contains(game.Boxes.All, p => p.Lock?.Id == "lock_sinnoh_stunky");
+        }
+        finally
+        {
+            InputManager.Feed(null);
+            Dice.Seed(null);
+            Ruleset.Use(RulesPreset.Platinum);
+            SavePaths.Current = paths;
+        }
+    }
+
+    [Fact]
+    public void AnAgentMetAgainNoLongerHasWhatWasReclaimed()
+    {
+        var paths = SavePaths.Current;
+        try
+        {
+            // A battle lost after the reclaim keeps the Pokémon and leaves its trainer undefeated: met again, the trainer
+            // had it once more, to be reclaimed over and over
+            var (engine, game, _) = Begin(reclaimer: true);
+            game.Hearts.Reclaim("lock_sinnoh_stunky");
+            var agent = game.Map.Everyone.Single(n => n.Id == "lockwork_agent_1");
+            var team = new Trainer { Id = "lockwork_sinnoh_agent_1" };
+            TrainerDatabase.Fill(team, TrainerDatabase.Get(team.Id)!);
+            agent.TrainerData = team;
+            int size = team.Party.Count;
+            game.StartTrainerBattle(agent);
+            Until(engine, () => game.State == GameState.Battle, "the battle");
+            var met = game.Battle!.Trainers[0].Party.Members;
+            Assert.Equal(size - 1, met.Count);
+            Assert.DoesNotContain(met, p => p.Lock != null);
+            // The trainer of the map keeps the team the data gives
+            Assert.Equal(size, team.Party.Count);
         }
         finally
         {

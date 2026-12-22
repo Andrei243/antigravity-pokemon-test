@@ -843,6 +843,10 @@ public partial class GameEngine
         flow.Player.Facing = place.Facing;
         // A save made out on the water wakes up there, still on its Pokémon's back; one made on a bridge, on its deck
         flow.Player.SetMode(save.Travel);
+        // One made on a ride where only a ride goes (the middle of Route 17's drifts, Alola's rough ground) wakes on its
+        // back: on foot there no step can be taken (found 2026-12-22)
+        if (save.Travel == TravelMode.Riding && flow.Map.InBounds(place.X, place.Y)
+            && RidePager.OnlyRideOver(flow.Map.BehaviourAt(place.X, place.Y)) is { } steed) flow.Player.SetRiding(steed);
         // A save made on one of Emerald's bicycles rides the one in the bag (plan 21 · H3): the save keeps only that the
         // player was cycling
         flow.Player.Bike = save.Travel == TravelMode.Cycling ? BikeInTheBag() : BikeKind.Bicycle;
@@ -1110,7 +1114,7 @@ public partial class GameEngine
             PlayerFacing = flow.Player.Facing,
             PlayerSubX = flow.Player.Offset.X,
             PlayerSubY = flow.Player.Offset.Y,
-            OpenPlace = flow.Open is { } open ? SavedOpenPlace.From(open.Place, open.Player.Body.Mounted, open.Player.Body.Cycling) : null,
+            OpenPlace = flow.Open is { } open ? SavedOpenPlace.From(open.Place, open.Player.Body.Mounted, open.Player.Body.Cycling, PlaceName()) : null,
             Room = flow.Open == null ? SavedRoom.Of(flow.Map) : null,
             Travel = flow.Player.Mode,
             PlayerHeight = flow.Player.HeightOn(flow.Map),
@@ -2529,7 +2533,8 @@ public partial class GameEngine
         c.Map = flow.Map;
         c.X = flow.Player?.GridX ?? 0;
         c.Y = flow.Player?.GridY ?? 0;
-        c.Outside = flow.ExitSpot is { } outside ? (outside.X, outside.Y) : null;
+        // (the Marking Map's picture is Sinnoh's, and so is its tile outside)
+        c.Outside = flow.ExitSpot is { Map: "Sinnoh" } outside ? (outside.X, outside.Y) : null;
         c.Story = flow.Story;
         c.Pokedex = flow.Pokedex;
         c.Encounters = flow.Encounters;
@@ -2578,22 +2583,20 @@ public partial class GameEngine
         partnerHeading = head;
     }
 
-    private bool OnStep()
+    /// <summary>A step written down: the game's count and the statistics page's, by how it was taken.</summary>
+    private void CountTheStep(TravelMode mode)
     {
-        if (charactersReadyAt != (flow.Map.Name, flow.Player.GridX >> 5, flow.Player.GridY >> 5)) KeepCharactersNear(trim: false);
-        // A step below ground: a base's way in or out, a trap (plan 06 · R16a)
-        if (IsUnderground && UndergroundStep()) return true;
-        // A step in a hideaway: a wall that holds something today glints as the player comes near it (plan 38 · EX6, part b)
-        HideawayStep();
-        // A step onto a place of the day's beacon lifts the player back into the sky (plan 38 · EX7, part b)
-        if (flow.SkyPlaceMap != null && flow.Map == flow.SkyPlaceMap && SkyBeaconStep()) return true;
-        // The steps the game has counted (RECORD_STEPS), and a step of Pal Park's Catching Show (plan 06 · R16b)
         flow.Pastimes.Steps++;
-        flow.Statistics.Count(Statistics.StepKey(flow.Player.Mode));
-        // And the steps a Pokémon out of its ball has walked since it last turned something up (plan 06 · R16c;
-        // SystemVars_IncrementAmitySquareStepCount, which the original counts everywhere and reads only in the square)
-        if (flow.Story.Var(AmitySquare.ActiveVar) == 1) AmitySquare.CountStep(flow.Story);
-        if (PalParkStep()) return true;
+        flow.Statistics.Count(Statistics.StepKey(mode));
+    }
+
+    /// <summary>
+    /// What a step does for the team wherever it is taken, on the grid (<see cref="OnStep"/>) or in an open map
+    /// (<see cref="AStepInTheOpen"/>): its locked hearts, its friendship every 128 steps, the first's evolution by
+    /// walking, the Pokétch's pedometer.
+    /// </summary>
+    private void TheTeamWalks()
+    {
         // The team's locked hearts are lowered by its steps (plan 44 · SD1)
         HeartsOnStep();
         if (++flow.FriendshipSteps >= FriendshipRules.WalkCycleSteps)
@@ -2612,6 +2615,24 @@ public partial class GameEngine
         }
         if (flow.Party.Count > 0) Evolution.CountStep(flow.Party.Members[0]);
         flow.Poketch.Step();
+    }
+
+    private bool OnStep()
+    {
+        if (charactersReadyAt != (flow.Map.Name, flow.Player.GridX >> 5, flow.Player.GridY >> 5)) KeepCharactersNear(trim: false);
+        // A step below ground: a base's way in or out, a trap (plan 06 · R16a)
+        if (IsUnderground && UndergroundStep()) return true;
+        // A step in a hideaway: a wall that holds something today glints as the player comes near it (plan 38 · EX6, part b)
+        HideawayStep();
+        // A step onto a place of the day's beacon lifts the player back into the sky (plan 38 · EX7, part b)
+        if (flow.SkyPlaceMap != null && flow.Map == flow.SkyPlaceMap && SkyBeaconStep()) return true;
+        // The steps the game has counted (RECORD_STEPS), and a step of Pal Park's Catching Show (plan 06 · R16b)
+        CountTheStep(flow.Player.Mode);
+        // And the steps a Pokémon out of its ball has walked since it last turned something up (plan 06 · R16c;
+        // SystemVars_IncrementAmitySquareStepCount, which the original counts everywhere and reads only in the square)
+        if (flow.Story.Var(AmitySquare.ActiveVar) == 1) AmitySquare.CountStep(flow.Story);
+        if (PalParkStep()) return true;
+        TheTeamWalks();
         SniffOnStoutland();
         // The cell of the region's map stood in is written down as it changes (OverworldMapHistory_Push, plan 01 · M12)
         if (RegionMap.ForMap(flow.Map.Name) is { } region && region.IsOverworld(flow.Map.Name))
@@ -2681,8 +2702,13 @@ public partial class GameEngine
     /// up the new place's name and its music, as arriving through a door does.
     /// </summary>
     /// <returns>True when the place walked into has a script of its own, which has been started.</returns>
-    /// <summary>The name of the place the player stands in, with whoever it names filled in: where a Pokémon met here was met.</summary>
-    private string PlaceName() => PlayerIdentity.Fill(flow.Map.DisplayNameAt(flow.Player.GridX, flow.Player.GridY));
+    /// <summary>
+    /// The name of the place the player stands in, with whoever it names filled in: where a Pokémon met here was met. In
+    /// an open map its area's (the grid's map is then the last room left; found 2026-12-22).
+    /// </summary>
+    private string PlaceName() => PlayerIdentity.Fill(flow.Open is { } open
+        ? open.Map.AreaAt(open.Player.Pos)?.Name ?? open.Map.Name
+        : flow.Map.DisplayNameAt(flow.Player.GridX, flow.Player.GridY));
 
     /// <summary>
     /// A step through grass where volcanic ash falls (plan 21 · H4; Emerald's STEP_CB_ASH on Route 113) brushes the ash off
@@ -3563,7 +3589,7 @@ public partial class GameEngine
             : home ? HomeSpot(healer) : (healer.GridX, healer.GridY + 2, Direction.Up);
         flow.Player.SetMode(TravelMode.OnFoot);
         flow.Player.SetPosition(x, y, facing);
-        if (SpawnLocations.Get(Here.Id, flow.Story.Var(SpawnLocations.VariableOf(Here.Id))) is { } town) flow.ExitSpot = new MapSpot(Here.OverworldMap ?? "Sinnoh", town.X, town.Y, Direction.Down);
+        if (SpawnLocations.Get(Here.Id, flow.Story.Var(SpawnLocations.VariableOf(Here.Id))) is { } town) flow.ExitSpot = TownsTile(town);
         // A scene the battle was lost in left its camera, its bars and its pace behind with the place (plan 09 · L4)
         world.Camera.Reset();
         world.HeldHour = null;
@@ -3572,6 +3598,14 @@ public partial class GameEngine
         AnnounceLocation();
         if (healer == null || !StartScript(home ? FieldScripts.BlackOutHome : FieldScripts.BlackOutCenter, healer)) flow.Party.HealAll();
     }
+
+    /// <summary>
+    /// A town of the region the player is in as a way back out: its tile on its own map (Sootopolis City's, an island's of
+    /// Alola), or null in an open region, whose towns have no tile of the grid, and for a bedroom a list begins with.
+    /// </summary>
+    internal MapSpot? TownsTile(SpawnLocation town) =>
+        MapDatabase.TryGet(town.Map) is { IsIndoors: false } && string.Equals(RegionDatabase.RegionOfMap(town.Map)?.Id, Here.Id, StringComparison.OrdinalIgnoreCase)
+            ? new MapSpot(town.Map, town.X, town.Y, Direction.Down) : null;
 
     /// <summary>
     /// Where a white-out wakes the player at home: on the tile east of Mom, turned to her. In the player's house that

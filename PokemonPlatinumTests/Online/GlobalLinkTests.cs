@@ -74,6 +74,12 @@ public class GlobalLinkTests
 
         // Nobody may agree before both have offered
         Assert.False(a.ConfirmTrade());
+        // A locked heart isn't offered at all, and the session says so (plan 44 · SD1's one rule; found 2026-12-22)
+        var locked = Tradeable.Make("Gible", 20, 303);
+        locked.Lock = HeartLock.Locked("lock_test");
+        Assert.False(a.Offer(locked));
+        Assert.Equal("hearts.refused", a.Line);
+        Assert.Null(a.MyOffer);
         Assert.True(a.Offer(x));
         await Until(() => a.MyOffer != null && b.TheirOffer != null, a, b);
         Assert.Equal("globalLink.line.theyOffered", b.Line);

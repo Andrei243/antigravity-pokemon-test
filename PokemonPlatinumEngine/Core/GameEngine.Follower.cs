@@ -172,6 +172,8 @@ public partial class GameEngine
         string name = pokemon.DisplayName;
         if (LeadFollower.Find(leadSteps, fieldRandom) is { } found)
         {
+            // (the steps since its last bubble go on counting, or it had none for as long again)
+            leadBubbleStep -= leadSteps;
             leadSteps = 0;
             return StartScript(FieldScripts.FollowerFound, npc, own: new[] { Text.Of("followerTalk.found", ("name", name)) }, item: (found, 1));
         }

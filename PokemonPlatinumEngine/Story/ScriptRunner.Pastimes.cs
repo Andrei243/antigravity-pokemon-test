@@ -183,7 +183,7 @@ public sealed partial class ScriptRunner
                 var pokemon = Result >= 0 && Result < host.Party.Count ? host.Party.Members[Result] : null;
                 if (pokemon == null) { Result = 0; break; }
                 if (pokemon.IsEgg) { Result = 3; break; }
-                lastThing = Battle.Sim.BattleCore.HiddenPowerType(pokemon).ToString();
+                lastThing = Core.Words.Type(Battle.Sim.BattleCore.HiddenPowerType(pokemon));
                 Result = pokemon.Moves.Any(m => m.Data.Name == "Hidden Power") ? 1 : 2;
                 break;
             }

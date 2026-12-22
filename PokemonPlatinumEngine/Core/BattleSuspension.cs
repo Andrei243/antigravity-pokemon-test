@@ -35,6 +35,15 @@ public sealed class BattleSuspension
     /// <summary>A Pokémon hooked on a rod: the battle is fought on the water's stage.</summary>
     public bool Hooked { get; set; }
 
+    /// <summary>
+    /// Met in the field (<c>GameFlow.FieldEncounter</c>): the roamers, the radar's chain and the day's outbreak hear how
+    /// it ends. False in a file from before 2026-12-22, whose roamer went on roaming once caught.
+    /// </summary>
+    public bool Field { get; set; }
+
+    /// <summary>The slot of a roamer of an open map met in it (plan 46 · CP25b), which is gone for the day if it runs; null for any other battle.</summary>
+    public int? OpenRoamer { get; set; }
+
     /// <summary>The run's terms the battle was handed (plan 13 · V5), which the battle file keeps only in part.</summary>
     public RunTerms? Restrictions { get; set; }
 

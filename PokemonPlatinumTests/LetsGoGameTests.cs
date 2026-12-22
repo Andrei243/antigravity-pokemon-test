@@ -81,6 +81,30 @@ public class LetsGoGameTests
     }
 
     [Fact]
+    public void ASpeciesOfOursIsFoughtByLetsGoAtItsOwnLevel()
+    {
+        Headless.Play(engine =>
+        {
+            var game = engine.Drive;
+            Team(engine);
+            foreach (var p in game.Party.Members) p.Relevel(290);
+            // A region crossed into, whose own rows are met at its mapped levels and ours never are (plan 03 · D15)
+            game.Flow.BeganIn = RegionDatabase.Sinnoh;
+            var map = Paldea(engine);
+            var zone = map.Zones.First(z => z.Place == "south_province_area_one");
+            double cx = zone.Polygon.Average(p => p.X) / 1000.0, cz = zone.Polygon.Average(p => p.Z) / 1000.0;
+            OpenPos On(double x, double z) => OpenPos.FromMetres(x, map.Ground.Footing(x, z, 90, 0)!.Value.Y, z);
+            game.PlaceOpen(map, On(cx, cz + 3), OpenYaw.North);
+            Frames(engine, 2);
+            game.OpenWild!.Clear();
+            var ours = PokemonDatabase.Ours().First();
+            game.OpenWild.Put(map, zone, new OpenSlot(ours.Name, 50, 50, 1) { Ours = true }, 50, On(cx, cz - 2), OpenYaw.South);
+            Frames(engine, 1, ActionFrame.Press(GameAction.LetsGo));
+            Assert.Equal(50, game.LastLetsGo!.Core.WildPokemon[0].Level);
+        }, region: "Paldea");
+    }
+
+    [Fact]
     public void AWildPokemonAboveTheLeadsLevelIsMetInARealBattle()
     {
         Headless.Play(engine =>

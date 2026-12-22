@@ -63,13 +63,18 @@ public partial class GameEngine
     /// </summary>
     private CareSave? CareToSave()
     {
-        var held = OwnedPokemon().Select(p => p.Id)
-            .Concat(flow.Jobs.Away.Where(j => j.Id is { }).Select(j => j.Id!.Value))
-            .Concat(flow.BugContest.Team.Select(p => p.Id))
-            // whoever rides in the Stroll Counter keeps their page (plan 35 · BN7)
-            .Concat(flow.Stroll.Pokemon?.Id is { } strolling ? new[] { strolling } : Array.Empty<Guid>())
-            .Where(id => id != Guid.Empty);
-        flow.Care.Prune(held);
+        flow.Care.Prune(IdsOfEveryoneOfThePlayers());
         return flow.Care.ToSave();
     }
+
+    /// <summary>
+    /// The ids of every Pokémon the player still has, those who are only away among them: on a Poké Job, set aside by a
+    /// Bug-Catching Contest, riding in the Stroll Counter (plan 35 · BN7). Whatever a save forgets of a Pokémon that is
+    /// gone (its care book's page, its place on the Trainer Card) asks this.
+    /// </summary>
+    private IEnumerable<Guid> IdsOfEveryoneOfThePlayers() => OwnedPokemon().Select(p => p.Id)
+        .Concat(flow.Jobs.Away.Where(j => j.Id is { }).Select(j => j.Id!.Value))
+        .Concat(flow.BugContest.Team.Select(p => p.Id))
+        .Concat(flow.Stroll.Pokemon?.Id is { } strolling ? new[] { strolling } : Array.Empty<Guid>())
+        .Where(id => id != Guid.Empty);
 }

@@ -91,14 +91,14 @@ public sealed partial class ScriptRunner
                 if (pokemon == null) { Result = 0; break; }
                 if (pokemon.IsEgg) { Result = 3; break; }
                 // JudgeStats: the six IVs added up, and the highest of them, the first of the highest in the stats' order
-                (string Name, int Iv)[] ivs =
+                (StatType Stat, int Iv)[] ivs =
                 {
-                    ("HP", pokemon.IvHP), ("Attack", pokemon.IvAttack), ("Defense", pokemon.IvDefense),
-                    ("Speed", pokemon.IvSpeed), ("Sp. Atk", pokemon.IvSpAttack), ("Sp. Def", pokemon.IvSpDefense)
+                    (StatType.HP, pokemon.IvHP), (StatType.Attack, pokemon.IvAttack), (StatType.Defense, pokemon.IvDefense),
+                    (StatType.Speed, pokemon.IvSpeed), (StatType.SpAttack, pokemon.IvSpAttack), (StatType.SpDefense, pokemon.IvSpDefense)
                 };
                 judgedTotal = ivs.Sum(s => s.Iv);
                 judgedBest = ivs.Max(s => s.Iv);
-                lastThing = ivs.First(s => s.Iv == judgedBest).Name;
+                lastThing = Core.Words.Stat(ivs.First(s => s.Iv == judgedBest).Stat);
                 lastWearer = pokemon.DisplayName;
                 Result = 1;
                 break;

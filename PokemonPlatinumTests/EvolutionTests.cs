@@ -883,6 +883,28 @@ public class EvolutionTests
         Assert.False(screen.IsActive);
     }
 
+    /// <summary>An HM's move can't be forgotten for the one an evolution brings either (found 2026-12-22, the sixteenth pass).</summary>
+    [Fact]
+    public void AnHmsMoveIsNotForgottenOnEvolving()
+    {
+        var p = Mon("Metapod", 10);
+        p.Moves.Clear();
+        foreach (var m in new[] { "Harden", "Flash", "Fly", "Bug Bite" }) p.Moves.Add(MoveDatabase.Create(m));
+        var screen = new EvolutionScreen();
+        screen.Begin(p, Evolution.Find(p, EvolutionTrigger.LevelUp, Day)!, Day, cancellable: true);
+        Run(screen, WholeScene);
+        screen.PressConfirm();
+        Assert.Equal(EvolutionPhase.MoveChoice, screen.Phase);
+        screen.MoveCursor(2);
+        screen.PressConfirm();
+        Assert.Equal(EvolutionPhase.MoveChoice, screen.Phase);
+        Assert.Equal(MoveTeaching.WhyNotForget(p, 2), screen.Message);
+        Assert.Equal(new[] { "Harden", "Flash", "Fly", "Bug Bite" }, p.Moves.Select(m => m.Name));
+        screen.MoveCursor(1);
+        screen.PressConfirm();
+        Assert.Equal(new[] { "Harden", "Flash", "Fly", "Confusion" }, p.Moves.Select(m => m.Name));
+    }
+
     [Fact]
     public void TestWithFourMovesThePlayerChoosesWhichToForget()
     {

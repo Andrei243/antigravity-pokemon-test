@@ -4398,10 +4398,13 @@ label Look
 label Felled
   text "The {species:VAR_GALAR_RAID_SPECIES} has shrunk back to its own size and lies still in the den."
 label Throw
+  # The boss is a wild Pokémon: a run with no catching throws no ball at it
+  if rule nocatching goto SlipsAway
   choose "Throw a ball?" "Poké Ball" "Great Ball" "Ultra Ball" "Let it go"
   if result == 0 goto Poke
   if result == 1 goto Great
   if result == 2 goto Ultra
+label SlipsAway
   text "The {species:VAR_GALAR_RAID_SPECIES} slipped back into the den's light."
   return
 label Poke
@@ -4457,10 +4460,13 @@ label Felled
   if result == 0 goto Throw
   text "{player} picked up {item} ×{result} from the crystal's pieces!"
 label Throw
+  # The boss is a wild Pokémon: a run with no catching throws no ball at it
+  if rule nocatching goto WandersOff
   choose "Throw a ball?" "Poké Ball" "Great Ball" "Ultra Ball" "Let it go"
   if result == 0 goto Poke
   if result == 1 goto Great
   if result == 2 goto Ultra
+label WandersOff
   text "The {species:VAR_PALDEA_RAID_SPECIES} got up and wandered off into the grass."
   return
 label Poke
@@ -4742,6 +4748,7 @@ label Traded
   if result == 3 goto Last
   if result == 4 goto Run
   if result == 5 goto Spent
+  if result == 6 end
   say "That one isn't what they asked for. Have a look at the card again: the species and the level both count."
   end
 label Done

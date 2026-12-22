@@ -112,6 +112,15 @@ public class TradeBoardTests
         Assert.InRange(abroad, 25, 80);
     }
 
+    /// <summary>A trade gives a Pokémon of the level of the one it takes, past 100 too: a team that has crossed regions was handed back one of 100 (found 2026-12-22).</summary>
+    [Fact]
+    public void ATradePastLevelAHundredKeepsTheLevel()
+    {
+        var trainer = new BoardTrainer("Wren", "lass", 12345, null);
+        Assert.Equal(180, TradeBoard.Make(trainer, "Kadabra", null, 180, Day, new Random(1)).Level);
+        Assert.Equal(Ruleset.HighestLevel, TradeBoard.Make(trainer, "Kadabra", null, Ruleset.HighestLevel, Day, new Random(1)).Level);
+    }
+
     [Fact]
     public void TheDesksScriptMakesABlindTradeAndNothingIsInTwoPlaces()
     {

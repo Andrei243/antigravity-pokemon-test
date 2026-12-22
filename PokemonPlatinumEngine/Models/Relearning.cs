@@ -18,7 +18,7 @@ public static class Relearning
     /// </summary>
     public static IReadOnlyList<string> MovesFor(Pokemon pokemon)
     {
-        if (pokemon.IsEgg) return Array.Empty<string>();
+        if (pokemon.IsEgg || HeartLock.Refuses(pokemon, LockedUse.Teach)) return Array.Empty<string>();
         return pokemon.Learnset
             .Where(m => m.Level <= pokemon.Level)
             .Select((m, i) => (m, i))
@@ -31,14 +31,18 @@ public static class Relearning
 
     /// <summary>
     /// Teaches one of them: into a free place, or in place of the move at <paramref name="forget"/> (0 to 3) when it
-    /// knows four. False, changing nothing, when the move isn't one it may remember or no place is named for a full set.
+    /// knows four. False, changing nothing, when the move isn't one it may remember, or no place is named for a full set, or
+    /// the place's move is an HM's (<see cref="MoveTeaching.WhyNotForget"/>). Keldeo's form goes with the moves it knows.
     /// </summary>
     public static bool Teach(Pokemon pokemon, string move, int forget = -1)
     {
         if (!MovesFor(pokemon).Contains(move, StringComparer.OrdinalIgnoreCase)) return false;
-        if (pokemon.TryLearn(move)) return true;
-        if (forget < 0 || forget >= pokemon.Moves.Count) return false;
-        pokemon.ReplaceMove(forget, move);
+        if (!pokemon.TryLearn(move))
+        {
+            if (forget < 0 || forget >= pokemon.Moves.Count || MoveTeaching.WhyNotForget(pokemon, forget) != null) return false;
+            pokemon.ReplaceMove(forget, move);
+        }
+        FormRules.ByMoves(pokemon);
         return true;
     }
 }

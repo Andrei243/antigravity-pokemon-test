@@ -236,10 +236,13 @@ public sealed class CardDesignScreen
         if (PickIndex >= candidates.Count) return;
         var c = candidates[PickIndex];
         var shown = Design.Shown ??= new List<Guid>();
+        // One of the six who is away and not on the list (at the Day Care, on a job) gives up the place once it is wanted
+        int away = shown.FindIndex(id => candidates.All(o => o.Id != id));
         if (shown.Remove(c.Id)) AudioManager.PlaySound("cancel");
-        else if (c.Pokemon.IsEgg || shown.Count >= Party.MaxSize) AudioManager.PlaySound("error");
+        else if (c.Pokemon.IsEgg || shown.Count >= Party.MaxSize && away < 0) AudioManager.PlaySound("error");
         else
         {
+            if (shown.Count >= Party.MaxSize) shown.RemoveAt(away);
             shown.Add(c.Id);
             AudioManager.PlaySound("select");
         }

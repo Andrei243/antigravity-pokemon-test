@@ -43,19 +43,27 @@ A fifteenth pass on 2026-12-22 read areas the first hunt had not (the minigames'
 Frontier venues, secret bases, the phone, Apricorns, berries, `Player.cs`, and the small features built since) and
 mended twelve, among them a save that could never be played on (a game saved on a slab of the Blackthorn Gym) and six
 Pokémon lost for good (moved between saves and thrown away by Pal Park): the report's 4.14 to 4.24. One question for the user came of it, section 1's.
+A sixteenth pass the same day, with three agents reading, mended some thirty more, most of them out in the open regions,
+whose frame had left out what the grid's does (a scene skipped there froze the game), and one that no roamer could be caught by: it fled before a ball was thrown: the report's 4.25 to 4.35. Four
+questions came of it, section 1's.
 
 ## 1. Wants your ruling or your acceptance
 
 Each of these was read and is true; what the game should do is yours to say.
 
-- **Whom a traded Pokémon obeys in a region crossed into** (the fifteenth pass). Obedience is Platinum's: level 10 with
-  no Badge, 30 from two, 50 from four, 70 from six, any with eight, by the Badges of the region the player stands in
-  (plan 07's words). But a region crossed into is played at the levels it is met at (Kanto from 62, Johto from 104, Kalos
-  from 185), so any traded Pokémon of a crossed team disobeys there until the region's eighth Badge, whatever it did for
-  a Champion the day before. Either that is meant, or the steps want mapping by the region's `levels` as its caps are, or
-  a Champion of any region is obeyed everywhere.
+Four from the sixteenth pass (2026-12-22):
 
-The three that stood here before the fourteenth pass (2026-12-15) were ruled on in the decisions sheet of 2026-12-14 and mended by those rulings: a one-type run boxes an Egg of another type as it is given and the Bug-Catching Contest's catch of another type (2.11, A1 and A2), a door crossed with a trigger is gone through once the trigger's scene ends with the player still in it (2.11, A3; no place of today lays one over the other), and the chunks are drawn in the order of their places (4.8, A4; two shots of 358 moved, by a few pixels each).
+- **How fast a locked heart opens at the camp.** A pat and a meal lower it by 6 each on every visit, so opening and closing the
+  camp a dozen times empties it in minutes, where the rulings expect about two hours. Once a day each would hold them to it.
+- **A Nuzlocke at the Global Link.** The trade board and HOME refuse a run that holds its Pokémon; the Global Link's counter
+  refuses only one that has ended.
+- **Leads that fall in a raid under a Nuzlocke** are buried only at the next battle's end, so a Pokémon Center in between
+  saves them; the raid's script says "Everyone's Pokémon are safe". Buried, or safe?
+- **Raids and the randomiser.** A randomised run meets a den's and a crystal's own species, unlike every other meeting.
+
+The fifteenth pass's question, whom a traded Pokémon obeys in a region crossed into, was ruled
+on that day: a Champion of any region is obeyed everywhere, and the side regions' levels climb with the journey (rulings,
+"Levels climb with each region"). The three that stood here before the fourteenth pass (2026-12-15) were ruled on in the decisions sheet of 2026-12-14 and mended by those rulings: a one-type run boxes an Egg of another type as it is given and the Bug-Catching Contest's catch of another type (2.11, A1 and A2), a door crossed with a trigger is gone through once the trigger's scene ends with the player still in it (2.11, A3; no place of today lays one over the other), and the chunks are drawn in the order of their places (4.8, A4; two shots of 358 moved, by a few pixels each).
 
 ## 2. Real, read, and more than the pass had time for
 

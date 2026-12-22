@@ -75,8 +75,9 @@ public partial class GameEngine
         };
     }
 
-    /// <summary>The place the player is in, as the roamers know places: its area's key, or a hand-made map's name.</summary>
-    private string PlaceKey() => flow.Map.AreaAt(flow.Player.GridX, flow.Player.GridY)?.Key ?? flow.Map.Name;
+    /// <summary>The place the player is in, as the roamers know places: its area's key (an open map's too), or a hand-made map's name.</summary>
+    private string PlaceKey() => flow.Open is { } open ? open.Map.AreaAt(open.Player.Pos)?.Key ?? open.Map.Name
+        : flow.Map.AreaAt(flow.Player.GridX, flow.Player.GridY)?.Key ?? flow.Map.Name;
 
     /// <summary>The Poké Radar's chain is over, its patches still.</summary>
     private void EndRadarChain() => flow.Radar.Clear();
@@ -90,6 +91,12 @@ public partial class GameEngine
     {
         if (flow.Bag.GetQuantity(ItemDatabase.Get("Poké Radar")!) > 0) RadarChain.Charge(flow.Encounters);
         flow.Radar.KeepInView(flow.Player.GridX, flow.Player.GridY);
+        return TheStepsBite();
+    }
+
+    /// <summary>The poison's part of a step, on the grid or in an open map. True when a script took over (a Pokémon came through it).</summary>
+    private bool TheStepsBite()
+    {
         switch (FieldPoison.Step(flow.Encounters, flow.Party, Ruleset.Current))
         {
             case PoisonStep.Hurt:

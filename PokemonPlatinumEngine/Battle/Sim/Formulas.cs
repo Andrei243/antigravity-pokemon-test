@@ -397,6 +397,13 @@ public sealed class BattleConditions
     public TotemAura? TotemAura { get; init; }
 
     /// <summary>
+    /// The player has entered a region's Hall of Fame, any region's (the user's ruling of 2026-12-22): every Pokémon obeys a
+    /// Champion, traded or not, whatever its level and however few Badges the region stood in has given
+    /// (<c>BattleCore.Disobeys</c>). Off unless given; a record's file keeps it.
+    /// </summary>
+    public bool Champion { get; init; }
+
+    /// <summary>
     /// How many species the player has caught (plan 40 · GE5): the National Pokédex's count, species of our own left out
     /// (<see cref="Models.Pokedex.CaughtCount"/>), which a critical capture's chance is read by under the modern rules
     /// (<see cref="Formulas.CriticalCapture"/>). 0 unless given, which gives no critical capture; a record's file keeps it.

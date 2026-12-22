@@ -586,7 +586,8 @@ public sealed partial class BattleCore
     {
         var p = user.Pokemon!;
         if (!user.IsPlayerSide || user.Trainer != null || Kind == BattleKind.CatchingLesson || Frontier) return false;
-        if (!Obedience.IsOutsider(p, Conditions.Player)) return false;
+        // (a Champion of any region is obeyed everywhere: the user's ruling of 2026-12-22)
+        if (Conditions.Champion || !Obedience.IsOutsider(p, Conditions.Player)) return false;
         if (Obedience.LevelCap(Conditions.Badges) is not { } cap || p.Level <= cap) return false;
         if (Obedience.Obeys(p.Level, cap, rng.Roll(RollKind.Obedience, 256))) return false;
 

@@ -258,6 +258,12 @@ public sealed class GlobalLinkSession
     public bool Offer(SavedPokemonData pokemon)
     {
         if (Phase != LinkPhase.Room || Checking || client == null || pokemon.Id is not { } id || id == Guid.Empty) return false;
+        // A locked heart isn't traded until it opens (plan 44 · SD1)
+        if (pokemon.Lock != null)
+        {
+            Say("hearts.refused", ("pokemon", pokemon.ToPokemon().DisplayName));
+            return false;
+        }
         client.Send(new TradeOffer(pokemon));
         Checking = true;
         Details = null;

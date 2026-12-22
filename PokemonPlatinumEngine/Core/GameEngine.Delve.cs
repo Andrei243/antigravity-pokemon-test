@@ -201,7 +201,7 @@ public partial class GameEngine
     /// <summary>A run's end settled: the bag, the recruits home (ids, the Pokédex, the Nuzlocke's gifts clause), the record, the script's answer.</summary>
     private DelveSettled SettleTheDelve(DelveRun run)
     {
-        string place = Nuzlocke.PlaceKeyOf(flow.Map, flow.Player.GridX, flow.Player.GridY);
+        string place = AreaKeyHere();
         var settled = DelveHome.Settle(run, flow.DelveRecord, DelveBoardToday(), ApricornBox.DayOf(GameClock.Today), flow.Bag,
             p => !flow.Run.NoCatching && flow.Run.MayCarry(p, flow.Story.PlayerStarter),
             p =>
@@ -221,7 +221,8 @@ public partial class GameEngine
     }
 
     /// <summary>Today's board, drawn from the day's number over the hollows the camp's rank has opened.</summary>
-    internal IReadOnlyList<DelveRequest> DelveBoardToday() => DelveBoard.Of(flow.Encounters.DailyNumber, flow.DelveRecord.RankOn(ApricornBox.DayOf(GameClock.Today)));
+    internal IReadOnlyList<DelveRequest> DelveBoardToday() =>
+        DelveBoard.Of(flow.Encounters.DailyNumber, flow.DelveRecord.RankOn(ApricornBox.DayOf(GameClock.Today)), mapSpecies: Randomizer.For(flow.Run) is { } random ? random.Species : null);
 
     /// <summary>The board opened (a script's <c>delve board</c>); with no window there is nothing to read and the script goes on.</summary>
     internal void OpenDelveBoard()

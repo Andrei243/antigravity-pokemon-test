@@ -65,8 +65,9 @@ public partial class GameEngine
         BeginTheOpenPeople(flow.Open);
         // The orbit camera begun behind them (plan 32 · OW8)
         BeginTheOpenCamera(yaw);
-        // The area come to (plan 34 · PD3's second session)
+        // The area come to (plan 34 · PD3's second session), and the ground covered toward a step counted afresh
         openAreaKey = null;
+        openStepped = 0;
         ComeToTheOpenArea(flow.Open);
     }
 
@@ -83,6 +84,12 @@ public partial class GameEngine
     private void UpdateOpenField(float dt)
     {
         var field = flow.Open!;
+        // The day turns here as it does on the grid (found 2026-12-22: a den felled yesterday stayed dark until a door)
+        KeepTheClock();
+        // The arrival a continued game begins with (EnterGame) is the grid's to see to, and here it is over at once: left
+        // standing, the game took itself for one that may not be saved until a door (found 2026-12-22: no autosave, no
+        // SAVE AND QUIT, and a locked heart that never opened)
+        flow.Arrived = false;
         // Who of the map is there (plan 32 · OW6), as the story has them
         KeepTheOpenPeopleThere(field);
         // The zones' tables are read at the game's time of day (plan 32 · OW7)
@@ -101,6 +108,10 @@ public partial class GameEngine
         var seasonHere = SeasonOnOpen(field.Map);
         field.Wild.Season = seasonHere;
         if (field.Map.Land is { } seasonalLand) seasonalLand.Season = seasonHere;
+        // What waits for the field to come back, in the grid's order (UpdateOverworld; found 2026-12-22, all of it was left
+        // out here): a Nuzlocke's catch named, a locked heart opened, a traded Pokémon welcomed, a skipped scene's dark
+        // closed and opened (without it the scene waited for good), and the battle just fought offered to the Vs. Recorder
+        if (NameTheCatch() || openApproach == null && KeepTheHearts() || !flow.Runner.IsRunning && HandOverATrade() || UpdateSkip(dt) || AskToRecord()) return;
         if (ScriptRunning)
         {
             // A script that begins takes the player off the mount (plan 30 · FM12), and off the bike
@@ -157,12 +168,19 @@ public partial class GameEngine
         // The press is the frame's first tick's alone
         // (on foot only where the walker glides, plan 46 · CP20: the button in the air)
         bool jump = pressed && (OpenMounted || (field.Grants & OpenWorld.MovementGrants.Glide) != 0);
+        var walkedFrom = field.Player.Pos;
         field.Run(dt, _ =>
         {
             var tick = jump ? input with { Jump = true } : input;
             jump = false;
             return tick;
-        }, f => RaidTick(f) || CrossTheVolumes(f) || LookForOpenTrainers(f) || starRaid == null && MeetOpenWild(f) || CarpathiaCallsOutdoors());
+        }, f =>
+        {
+            var from = walkedFrom;
+            walkedFrom = f.Player.Pos;
+            return RaidTick(f) || CrossTheVolumes(f) || LookForOpenTrainers(f) || starRaid == null && MeetOpenWild(f) || CarpathiaCallsOutdoors()
+                || starRaid == null && WalkedInTheOpen(from, walkedFrom);
+        });
         // The bike takes a walker over the water at its edge, and off again on the far shore
         TakeTheBikeOverTheWater(field);
         // The area the player stands in now (plan 34 · PD3's second session): its song and its first arrival
@@ -173,6 +191,47 @@ public partial class GameEngine
         KeepTheOpenRoamers(field);
         // A wild Pokémon that noticed the player in those ticks cries out (plan 32, after OW10)
         HearTheNoticed(field);
+    }
+
+    /// <summary>
+    /// How much ground covered in an open map is one of the grid's steps, in millimetres: a metre, our own measure
+    /// (docs/mechanics/rulings.md, "Steps in an open map"). What a tick can cover on foot, by bike or on the mount is far
+    /// under <see cref="MostInATick"/>; more than that is being put down somewhere, which is no walking.
+    /// </summary>
+    internal const int OpenStepLength = 1_000;
+    private const int MostInATick = 1_000;
+
+    // The ground covered since the last whole step, in millimetres
+    private double openStepped;
+
+    /// <summary>
+    /// A tick's ground covered in an open map: each whole step of it counts what a step on the grid counts that asks
+    /// nothing of a tile (found 2026-12-22: an Egg never hatched in Galar, Paldea or Carpathia but by steps taken indoors).
+    /// True when a step began something (an Egg hatching, a Repel worn off), which ends the frame's walking.
+    /// </summary>
+    private bool WalkedInTheOpen(OpenPos from, OpenPos to)
+    {
+        double covered = Math.Sqrt(from.GroundDistanceSquared(to));
+        if (covered <= 0 || covered > MostInATick) return false;
+        openStepped += covered;
+        while (openStepped >= OpenStepLength)
+        {
+            openStepped -= OpenStepLength;
+            if (AStepInTheOpen()) return true;
+        }
+        return false;
+    }
+
+    /// <summary>One such step, in <see cref="OnStep"/>'s order.</summary>
+    private bool AStepInTheOpen()
+    {
+        CountTheStep(flow.Open is { Player.Body: { Cycling: true } } ? Overworld.TravelMode.Cycling : Overworld.TravelMode.OnFoot);
+        TheTeamWalks();
+        if (TheStepsBite()) return true;
+        if (HoldsPowerWatch) flow.Powers.Walk();
+        StrollCounter.Step(flow.Stroll);
+        if (DayCareStep()) return true;
+        return flow.EncounterAids.Step() && StartScript(Story.FieldScripts.RepelWoreOff);
     }
 
     // The open area the player was last told to be in (its key), so a crossing into another is told once
@@ -219,6 +278,7 @@ public partial class GameEngine
     {
         flow.Open = null;
         openAreaKey = null;
+        openStepped = 0;
         // A raid and a Let's Go are never saved (plan 34 · PD5)
         ForgetTheLetsGo();
         // Where it stood on today's land (a save made in Wyndon before Route 10 moved the city north: SaveData.GalarRoute10)

@@ -158,14 +158,14 @@ public partial class GameEngine
     /// Bug-Catching Contest, whose catch is the contest's.
     /// </summary>
     private NuzlockeCatch MeetUnderTheRun(Pokemon wild) => InBugContest ? NuzlockeCatch.Free
-        : Nuzlocke.Meet(flow.Run, flow.RunState, Nuzlocke.PlaceKeyOf(flow.Map, flow.Player.GridX, flow.Player.GridY), wild, flow.Pokedex);
+        : Nuzlocke.Meet(flow.Run, flow.RunState, AreaKeyHere(), wild, flow.Pokedex);
 
     /// <summary>What the run restricts in a battle (plan 13 · V5): none in the assistant's lesson, which isn't the player's; null under a run with nothing to restrict.</summary>
     private RunTerms? RunTermsFor(BattleKind kind) => kind == BattleKind.CatchingLesson ? null : flow.Run.BattleTerms();
 
     /// <summary>The Nuzlocke's word on a Pokémon a script puts in the player's way (a static encounter, plan 13 · V4's gifts clause); free without the clause.</summary>
     private NuzlockeCatch MeetStaticUnderTheRun(Pokemon wild) =>
-        Nuzlocke.MeetStatic(flow.Run, flow.RunState, Nuzlocke.PlaceKeyOf(flow.Map, flow.Player.GridX, flow.Player.GridY), wild, flow.Pokedex);
+        Nuzlocke.MeetStatic(flow.Run, flow.RunState, AreaKeyHere(), wild, flow.Pokedex);
 
     /// <summary>What a battle is told of the Nuzlocke (plan 13 · V4): null under any other run and in the assistant's lesson, which isn't the player's.</summary>
     private NuzlockeTerms? NuzlockeTermsFor(BattleKind kind, NuzlockeCatch catching = NuzlockeCatch.Free) =>
@@ -321,6 +321,8 @@ public partial class GameEngine
         Weather = Weathers.InBattle(FieldWeatherHere()),
         // (in eight Badges, whatever the region's own ladder is: Alola's stamps, the Royale's ranks, the Survey Corps')
         Badges = BadgeSteps.Of(RulesHere.Id, flow.Story, RulesHere.Id == RegionDatabase.Hisui ? HisuiRank.Of(flow.Pokedex.Research) : null),
+        // Whoever has entered a Hall of Fame, any region's, is obeyed by every Pokémon in all of them (the ruling of 2026-12-22)
+        Champion = RegionDatabase.All.Any(r => flow.Story.IsRegionComplete(r.Id)),
         Money = flow.Money,
         Player = PlayerMark,
         // The Bug-Catching Contest throws its Sport Balls and nothing else (plan 15 · E5)
@@ -510,13 +512,13 @@ public partial class GameEngine
     /// <summary>
     /// The levels of the region the player stands in for a team that crossed into it (plan 18 · W4, the region file's
     /// <c>levels</c>): null in the region the game began in, where its own game's levels stand, and where the file maps
-    /// none (Sinnoh).
+    /// none (Sinnoh). A side region's climb with the regions behind the player (<see cref="RegionLevels"/>).
     /// </summary>
     private LevelMapping? CrossedLevels()
     {
         // At the hub, the furthest finished region's (plan 41 · EG1)
         var here = RulesHere;
-        return string.Equals(here.Id, flow.BeganIn, StringComparison.OrdinalIgnoreCase) ? null : here.Levels;
+        return string.Equals(here.Id, flow.BeganIn, StringComparison.OrdinalIgnoreCase) ? null : RegionLevels.Met(here, flow.Story);
     }
 
     /// <summary>The level a Pokémon of the region's own game's <paramref name="level"/> is met at where the player stands (plan 18 · W4).</summary>
@@ -570,6 +572,9 @@ public partial class GameEngine
         // nobody in particular (plan 11 · C1), whose rig is built behind the fade
         trainer.Look = trainerNpc.NpcType;
         if (secondNpc?.TrainerData is { } carried) carried.Look = secondNpc.NpcType;
+        // A locked Pokémon already reclaimed is no longer its trainer's (plan 44 · SD1)
+        trainers = trainers.Select(WithoutTheReclaimed).ToList();
+        trainer = trainers[0];
         // Under Challenge a trainer the game gave a Challenge Mode team of its own meets the player with it (plan 22:
         // Black 2's Leaders, Four and Iris), on a copy, before anything else is laid on it
         if (!firstBattle && terms?.Alone == null)
@@ -849,6 +854,8 @@ public partial class GameEngine
     private void EndBattle()
     {
         bool isDefeat = flow.Battle?.Result == BattleResult.PlayerDefeat;
+        // A battle a script says may be lost is lost without waking up at home: the story goes on from the loss
+        bool goesOn = isDefeat && flow.Runner.IsRunning && flow.BattleMayBeLost;
         // A back strike was for the battle just fought alone (plan 10 · F5)
         wildSurprised = false;
         // The tips its last lines brought wait for the field (plan 12 · Q23)
@@ -861,7 +868,7 @@ public partial class GameEngine
         // The battle is counted once, as it is over (plan 13 · V8)
         if (flow.Battle is { Kind: not BattleKind.CatchingLesson } counted)
         {
-            flow.Statistics.CountBattle(counted.Result, counted.IsTrainerBattle, counted.CaughtNewSpecies);
+            flow.Statistics.CountBattle(counted.Result, counted.IsTrainerBattle, counted.CaughtNewSpecies, goesOn);
             flow.Statistics.Count(Statistics.Levelled, counted.LeveledUp.Count);
             // ...and the Week's Work hears of a catch and a trainer beaten (plan 41 · EG6)
             TellTheBoardOfABattle(counted);
@@ -887,8 +894,6 @@ public partial class GameEngine
         if (flow.Battle != null) CareAfterBattle(flow.Battle, isDefeat);
         // Lockwork's locked Pokémon: those reclaimed come home, those knocked out are missed, and the team's own locks fall (plan 44 · SD1)
         if (flow.Battle != null) HeartsAfterBattle(flow.Battle);
-        // A battle a script says may be lost is lost without waking up at home: the story goes on from the loss
-        bool goesOn = isDefeat && flow.Runner.IsRunning && flow.BattleMayBeLost;
         flow.BattleMayBeLost = false;
         // Under the Nuzlocke (plan 13 · V4) the team's fallen go into the graveyard, out of the team for good, before
         // anything heals them; a whiteout ends the run; and a Pokémon caught is named once the field is back
@@ -991,8 +996,8 @@ public partial class GameEngine
         if (fought.Kind == BattleKind.CatchingLesson || fought.Core.FirstBattle) return false;
         // A staged battle (a foe the story brings to be lost to) buries nobody (docs/mechanics/rulings.md, "Staged battles")
         if (fought.IsStaged) return false;
-        var fallen = Nuzlocke.Bury(flow.RunState, flow.Party, Nuzlocke.PlaceKeyOf(flow.Map, flow.Player.GridX, flow.Player.GridY),
-            flow.Map.DisplayNameAt(flow.Player.GridX, flow.Player.GridY), flow.PlayTime);
+        var fallen = Nuzlocke.Bury(flow.RunState, flow.Party, AreaKeyHere(),
+            flow.Open != null ? PlaceName() : flow.Map.DisplayNameAt(flow.Player.GridX, flow.Player.GridY), flow.PlayTime);
         if (fallen.Count > 0) Diagnostics.Log.Info($"The run lost {string.Join(", ", fallen.Select(p => p.Species.Name))}.");
         if (whiteout)
         {

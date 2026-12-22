@@ -70,13 +70,16 @@ public partial class GameEngine
     /// </summary>
     internal string StudioTakesFolder => System.IO.Path.Combine(ReplaysFolder, "studio");
 
+    /// <summary>The file of this slot's best take of a film.</summary>
+    internal string StudioTakePath(string film) => System.IO.Path.Combine(StudioTakesFolder, StudioFilms.TakeFileName(film, flow.SaveSlot));
+
     /// <summary>A film's best take written over the one before it, beside itself first and moved into place.</summary>
     private void KeepTheTakeFile(BattleRecordFile file)
     {
         try
         {
             System.IO.Directory.CreateDirectory(StudioTakesFolder);
-            string path = System.IO.Path.Combine(StudioTakesFolder, StudioFilms.TakeFileName(file.StudioFilm!));
+            string path = StudioTakePath(file.StudioFilm!);
             string temporary = SaveManager.TempOf(path);
             System.IO.File.WriteAllText(temporary, file.Serialize());
             System.IO.File.Move(temporary, path, overwrite: true);
@@ -97,7 +100,8 @@ public partial class GameEngine
     /// </summary>
     internal bool StartPremiere(StudioFilm film)
     {
-        string path = System.IO.Path.Combine(StudioTakesFolder, StudioFilms.TakeFileName(film.Id));
+        string path = StudioTakePath(film.Id);
+        if (!System.IO.File.Exists(path)) path = System.IO.Path.Combine(StudioTakesFolder, StudioFilms.SharedTakeFileName(film.Id));
         if (!System.IO.File.Exists(path)) return false;
         if (BattleRecordFile.ReadFile(path).File is not { } file || file.StudioFilm != film.Id) return false;
         flow.Studio.LastBoxOffice = 0;
