@@ -12288,6 +12288,24 @@
       "seed": 299460241
     },
     {
+      "key": "world:route_37.r37_gswoman2.after.0",
+      "voice": "class:beauty#1",
+      "file": "class+beauty#1/world+route_37.r37_gswoman2.after.0.ogg",
+      "textHash": "942c47aa",
+      "fileHash": "7deed4cf",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 592388955
+    },
+    {
+      "key": "world:route_37.r37_gswoman2.before.0",
+      "voice": "class:beauty#1",
+      "file": "class+beauty#1/world+route_37.r37_gswoman2.before.0.ogg",
+      "textHash": "a562aa33",
+      "fileHash": "de498e43",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1909613270
+    },
+    {
       "key": "world:sootopolis_city_gym_b1f.beauty.after.0",
       "voice": "class:beauty#1",
       "file": "class+beauty#1/world+sootopolis_city_gym_b1f.beauty.after.0.ogg",
@@ -12304,6 +12322,24 @@
       "fileHash": "35e5db7d",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1645620074
+    },
+    {
+      "key": "world:ss_aqua_1f_northeast_rooms.p01r0305_gswoman2.after.0",
+      "voice": "class:beauty#1",
+      "file": "class+beauty#1/world+ss_aqua_1f_northeast_rooms.p01r0305_gswoman2.after.0.ogg",
+      "textHash": "6129c7b2",
+      "fileHash": "a78afa34",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 938554703
+    },
+    {
+      "key": "world:ss_aqua_1f_northeast_rooms.p01r0305_gswoman2.before.0",
+      "voice": "class:beauty#1",
+      "file": "class+beauty#1/world+ss_aqua_1f_northeast_rooms.p01r0305_gswoman2.before.0.ogg",
+      "textHash": "d10ed6ac",
+      "fileHash": "5c0c2ec7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 111172650
     },
     {
       "key": "map:GlimwoodTangle.galar_beauty_rhian.after.0",
@@ -12423,6 +12459,24 @@
       "seed": 1229143146
     },
     {
+      "key": "world:celadon_gym.t07gym0101_gswoman2.after.0",
+      "voice": "class:beauty#2",
+      "file": "class+beauty#2/world+celadon_gym.t07gym0101_gswoman2.after.0.ogg",
+      "textHash": "dc3c8872",
+      "fileHash": "d0d78527",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 327500331
+    },
+    {
+      "key": "world:celadon_gym.t07gym0101_gswoman2.before.0",
+      "voice": "class:beauty#2",
+      "file": "class+beauty#2/world+celadon_gym.t07gym0101_gswoman2.before.0.ogg",
+      "textHash": "579dfc12",
+      "fileHash": "1b019a36",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1214522278
+    },
+    {
       "key": "world:mt_chimney.beauty_2.after.0",
       "voice": "class:beauty#2",
       "file": "class+beauty#2/world+mt_chimney.beauty_2.after.0.ogg",
@@ -12493,6 +12547,24 @@
       "fileHash": "222070ea",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 710698559
+    },
+    {
+      "key": "world:route_37.r37_gswoman2_2.after.0",
+      "voice": "class:beauty#2",
+      "file": "class+beauty#2/world+route_37.r37_gswoman2_2.after.0.ogg",
+      "textHash": "ed258afa",
+      "fileHash": "5f7f558e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 278744190
+    },
+    {
+      "key": "world:route_37.r37_gswoman2_2.before.0",
+      "voice": "class:beauty#2",
+      "file": "class+beauty#2/world+route_37.r37_gswoman2_2.before.0.ogg",
+      "textHash": "bccd9319",
+      "fileHash": "6fbd361b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 405133497
     },
     {
       "key": "world:sootopolis_city_gym_b1f.beauty_2.after.0",
