@@ -142,6 +142,26 @@ public static partial class RegionMapArt
         return canvas;
     }
 
+    /// <summary>
+    /// Several open maps of one region painted onto its grid (plan 33 · GL8), each at the cell its north-west chunk is shown
+    /// at (<see cref="RegionMap.Overworlds"/>), with open sea between them.
+    /// </summary>
+    public static PixelCanvas PaintOpen(PokemonPlatinumEngine.Data.RegionMap region, System.Collections.Generic.IEnumerable<(BakedRegion Land, System.Collections.Generic.IEnumerable<OpenBox> Solids, int X, int Y)> maps, int level = 0)
+    {
+        var whole = new PixelCanvas(region.Columns * CellTexels, region.Rows * CellTexels);
+        for (int y = 0; y < whole.Height; y++)
+            for (int x = 0; x < whole.Width; x++) whole.SetRaw(x, y, SeaDeep);
+        foreach (var (land, solids, cx, cy) in maps)
+        {
+            var part = PaintOpen(land, solids, level);
+            for (int y = 0; y < part.Height; y++)
+                for (int x = 0; x < part.Width; x++)
+                    if (part.Get(x, y) is { A: > 0 } c && x + cx * CellTexels < whole.Width && y + cy * CellTexels < whole.Height)
+                        whole.SetRaw(x + cx * CellTexels, y + cy * CellTexels, c);
+        }
+        return whole;
+    }
+
     // A triangle faces up when its normal, from its corners' own normals, points to the sky (decision 14's faces up)
     private static bool FacesUp(BakedChunk chunk, int a, int b, int c) =>
         chunk.Normals[3 * a + 1] + chunk.Normals[3 * b + 1] + chunk.Normals[3 * c + 1] > 3 * 127 * OpenGround.FacesUpY;

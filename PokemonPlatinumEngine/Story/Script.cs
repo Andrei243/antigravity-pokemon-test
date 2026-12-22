@@ -423,6 +423,9 @@ public sealed class Instruction
     /// <summary>For <c>battle self inverse</c>: an inverse battle, its type chart turned round (plan 14 · B1).</summary>
     public bool Inverse { get; init; }
 
+    /// <summary>For <c>battle self as "…" alone</c>: the Pokémon chosen last by itself, with the bag closed (plan 33 · GL8).</summary>
+    public bool Alone { get; init; }
+
     /// <summary>
     /// For <c>battle</c> and <c>wildbattle</c> with <c>hidelevel</c>, <c>untouchable</c>, <c>passive</c> and <c>endafter N</c>:
     /// a staged battle's terms (docs/mechanics/rulings.md, "Staged battles"); null for none.

@@ -3101,5 +3101,564 @@
         "personality": 1517184523
       }
     ]
+  },
+  // The Isle of Armor's second session (plan 33 · GL8, ours): the rival's match, the Towers of Two Fists' floors and the Master's
+  // cubs, his last teams with his Urshifu of the other style, Honey, and who answers at Honeycalm's nest
+  {
+    "id": "galar_klara_2",
+    "name": "Klara",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 6400,
+    "party": [
+      {
+        "species": "Slowbro",
+        "form": "Slowbro-Galar",
+        "level": 63,
+        "ivScale": 24,
+        "personality": 4080900096
+      },
+      {
+        "species": "Drapion",
+        "level": 63,
+        "ivScale": 24,
+        "personality": 2226590720
+      },
+      {
+        "species": "Scolipede",
+        "level": 63,
+        "ivScale": 24,
+        "personality": 685552640
+      },
+      {
+        "species": "Whirlipede",
+        "level": 62,
+        "ivScale": 24,
+        "personality": 1134679040
+      },
+      {
+        "species": "Toxicroak",
+        "level": 65,
+        "ivScale": 24,
+        "personality": 2035315712
+      }
+    ]
+  },
+  {
+    "id": "galar_avery_2",
+    "name": "Avery",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 6400,
+    "party": [
+      {
+        "species": "Slowking",
+        "form": "Slowking-Galar",
+        "level": 63,
+        "ivScale": 24,
+        "personality": 1231721472
+      },
+      {
+        "species": "Swoobat",
+        "level": 63,
+        "ivScale": 24,
+        "personality": 2588554240
+      },
+      {
+        "species": "Alakazam",
+        "level": 63,
+        "ivScale": 24,
+        "personality": 3963704320
+      },
+      {
+        "species": "Gardevoir",
+        "level": 63,
+        "ivScale": 24,
+        "personality": 3728339968
+      },
+      {
+        "species": "Rapidash",
+        "form": "Rapidash-Galar",
+        "level": 65,
+        "ivScale": 24,
+        "personality": 1708528640
+      }
+    ]
+  },
+  {
+    "id": "galar_tower_darkness_1",
+    "name": "Tegwen",
+    "class": "Black Belt",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1500,
+    "party": [
+      {
+        "species": "Pawniard",
+        "level": 55,
+        "ivScale": 8,
+        "personality": 1963963392
+      }
+    ]
+  },
+  {
+    "id": "galar_tower_darkness_2",
+    "name": "Catrin",
+    "class": "Black Belt",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1500,
+    "party": [
+      {
+        "species": "Scraggy",
+        "level": 56,
+        "ivScale": 8,
+        "personality": 1062786048
+      }
+    ]
+  },
+  {
+    "id": "galar_tower_darkness_3",
+    "name": "Emyr",
+    "class": "Black Belt",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1500,
+    "party": [
+      {
+        "species": "Krokorok",
+        "level": 57,
+        "ivScale": 8,
+        "personality": 1748725760
+      }
+    ]
+  },
+  {
+    "id": "galar_tower_darkness_4",
+    "name": "Ithel",
+    "class": "Black Belt",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1500,
+    "party": [
+      {
+        "species": "Zorua",
+        "level": 58,
+        "ivScale": 8,
+        "personality": 2641990656
+      }
+    ]
+  },
+  {
+    "id": "galar_mustard_darkness",
+    "name": "Mustard",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 6600,
+    "party": [
+      {
+        "species": "Kubfu",
+        "level": 59,
+        "ivScale": 16,
+        "personality": 4138546176,
+        "moves": [
+          "Sucker Punch",
+          "Aerial Ace",
+          "Brick Break",
+          "Focus Energy"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "galar_tower_waters_1",
+    "name": "Tegwen",
+    "class": "Black Belt",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1500,
+    "party": [
+      {
+        "species": "Krabby",
+        "level": 55,
+        "ivScale": 8,
+        "personality": 4198940672
+      }
+    ]
+  },
+  {
+    "id": "galar_tower_waters_2",
+    "name": "Catrin",
+    "class": "Black Belt",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1500,
+    "party": [
+      {
+        "species": "Clobbopus",
+        "level": 56,
+        "ivScale": 8,
+        "personality": 81983488
+      }
+    ]
+  },
+  {
+    "id": "galar_tower_waters_3",
+    "name": "Emyr",
+    "class": "Black Belt",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1500,
+    "party": [
+      {
+        "species": "Poliwhirl",
+        "level": 57,
+        "ivScale": 8,
+        "personality": 2879023616
+      }
+    ]
+  },
+  {
+    "id": "galar_tower_waters_4",
+    "name": "Ithel",
+    "class": "Black Belt",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 1500,
+    "party": [
+      {
+        "species": "Buizel",
+        "level": 58,
+        "ivScale": 8,
+        "personality": 2145144832
+      }
+    ]
+  },
+  {
+    "id": "galar_mustard_waters",
+    "name": "Mustard",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 6600,
+    "party": [
+      {
+        "species": "Kubfu",
+        "level": 59,
+        "ivScale": 16,
+        "personality": 1687951360,
+        "moves": [
+          "Aqua Jet",
+          "Aerial Ace",
+          "Brick Break",
+          "Focus Energy"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "galar_mustard_2_darkness",
+    "name": "Mustard",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [
+      "Full Restore"
+    ],
+    "prizeMoney": 15000,
+    "dynamaxBand": true,
+    "party": [
+      {
+        "species": "Mienshao",
+        "level": 72,
+        "ivScale": 31,
+        "personality": 3912516096
+      },
+      {
+        "species": "Luxray",
+        "level": 72,
+        "ivScale": 31,
+        "personality": 2855094784
+      },
+      {
+        "species": "Lycanroc",
+        "level": 72,
+        "ivScale": 31,
+        "personality": 3836063744
+      },
+      {
+        "species": "Kommo-o",
+        "level": 73,
+        "ivScale": 31,
+        "personality": 3919181824
+      },
+      {
+        "species": "Corviknight",
+        "level": 73,
+        "ivScale": 31,
+        "personality": 596419072
+      },
+      {
+        "species": "Urshifu",
+        "level": 75,
+        "ivScale": 31,
+        "personality": 1022138368,
+        "item": "Black Belt",
+        "moves": [
+          "Wicked Blow",
+          "Close Combat",
+          "Iron Head",
+          "Sucker Punch"
+        ],
+        "gigantamax": true
+      }
+    ]
+  },
+  {
+    "id": "galar_mustard_2_waters",
+    "name": "Mustard",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [
+      "Full Restore"
+    ],
+    "prizeMoney": 15000,
+    "dynamaxBand": true,
+    "party": [
+      {
+        "species": "Mienshao",
+        "level": 72,
+        "ivScale": 31,
+        "personality": 2356145664
+      },
+      {
+        "species": "Luxray",
+        "level": 72,
+        "ivScale": 31,
+        "personality": 1627228160
+      },
+      {
+        "species": "Lycanroc",
+        "level": 72,
+        "ivScale": 31,
+        "personality": 76193792
+      },
+      {
+        "species": "Kommo-o",
+        "level": 73,
+        "ivScale": 31,
+        "personality": 1385648128
+      },
+      {
+        "species": "Corviknight",
+        "level": 73,
+        "ivScale": 31,
+        "personality": 2342404096
+      },
+      {
+        "species": "Urshifu",
+        "form": "Urshifu-Rapid-Strike",
+        "level": 75,
+        "ivScale": 31,
+        "personality": 2427613184,
+        "item": "Black Belt",
+        "moves": [
+          "Surging Strikes",
+          "Close Combat",
+          "Ice Punch",
+          "Aqua Jet"
+        ],
+        "gigantamax": true
+      }
+    ]
+  },
+  {
+    "id": "galar_honey_1",
+    "name": "Honey",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 9000,
+    "party": [
+      {
+        "species": "Granbull",
+        "level": 70,
+        "ivScale": 28,
+        "personality": 15392768
+      },
+      {
+        "species": "Vespiquen",
+        "level": 70,
+        "ivScale": 28,
+        "personality": 686881792
+      },
+      {
+        "species": "Slurpuff",
+        "level": 70,
+        "ivScale": 28,
+        "personality": 1164139520
+      },
+      {
+        "species": "Blissey",
+        "level": 71,
+        "ivScale": 28,
+        "personality": 1613192192
+      },
+      {
+        "species": "Miltank",
+        "level": 71,
+        "ivScale": 28,
+        "personality": 2107333632
+      },
+      {
+        "species": "Tangrowth",
+        "level": 72,
+        "ivScale": 28,
+        "personality": 1610570752
+      }
+    ]
+  },
+  {
+    "id": "galar_raid_klara",
+    "name": "Klara",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "party": [
+      {
+        "species": "Scolipede",
+        "level": 60,
+        "ivScale": 16,
+        "personality": 1016290304
+      }
+    ]
+  },
+  {
+    "id": "galar_raid_avery",
+    "name": "Avery",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "party": [
+      {
+        "species": "Rapidash",
+        "form": "Rapidash-Galar",
+        "level": 60,
+        "ivScale": 16,
+        "personality": 1066885120
+      }
+    ]
+  },
+  {
+    "id": "galar_raid_honey",
+    "name": "Honey",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "party": [
+      {
+        "species": "Granbull",
+        "level": 60,
+        "ivScale": 16,
+        "personality": 3226164224
+      }
+    ]
+  },
+  {
+    "id": "galar_raid_hyde",
+    "name": "Hyde",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "party": [
+      {
+        "species": "Magnezone",
+        "level": 60,
+        "ivScale": 16,
+        "personality": 1693409280
+      }
+    ]
   }
 ]

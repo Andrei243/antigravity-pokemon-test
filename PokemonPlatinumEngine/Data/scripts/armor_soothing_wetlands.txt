@@ -1,0 +1,29 @@
+# The Soothing Wetlands (plan 33 · GL8): Kubfu and the still pool, Galarica twigs, and the wetlands' den. Our own lines.
+
+
+script KubfuAtThePool
+  if flag FLAG_GALAR_KUBFU_SIGHT_1 end
+  if not has "Kubfu" end
+  scene "Kubfu's sight 1"
+  cry "Kubfu"
+  text "Kubfu slid down from your shoulder and crept to the edge of the pool."
+  text "Another Kubfu looked up at it out of the water. They stared at one another. Neither blinked."
+  text "Kubfu put out a paw. So did the other. The rings went out and out across the pool, and Kubfu laughed."
+  setflag FLAG_GALAR_KUBFU_SIGHT_1
+  call armor_fields_of_honor.SightSeen
+  endscene
+  end
+
+
+script Twigs5
+  if flag FLAG_DAILY_GALAR_TWIGS_5 end
+  setflag FLAG_DAILY_GALAR_TWIGS_5
+  addvar VAR_GALAR_TWIGS 2
+  text "Green twigs with a smell of pepper lie where the wind left them. {player} gathered 2 Galarica twigs, and has {var:VAR_GALAR_TWIGS}."
+  end
+
+
+script DenWetlands
+  raid den "armor_wetlands_1"
+  call GalarDen
+  end

@@ -24,29 +24,30 @@ public class GalarSpeciesTests
     /// What the Galar Pokédex has that nothing in Galar gives yet, and who owes it. A session that gives one takes it off.
     /// (Since plan 03 · D15 thirteen are had after the Hall of Fame from the Eggs of the species of ours met in the
     /// zones, which count as ways as Paldea's do: Basculin, Milcery, Stunfisk, Cufant and Copperajah, Qwilfish, Cramorant,
-    /// Ponyta and Rapidash, Indeedee, Morpeko, Pincurchin and Eiscue.)
+    /// Ponyta and Rapidash, Indeedee, Morpeko, Pincurchin and Eiscue. Since plan 33 · GL8's second session the Isle of Armor's
+    /// Watt trader sells the Linking Cord, the Metal Coat, two stones and the two apples.)
     /// </summary>
     public static readonly Dictionary<string, string> Owed = Owe(Places,
-        "Vikavolt", "Obstagoon",
-        "Shiftry", "Cinccino", "Vileplume", "Bellossom", "Musharna",
+        "Obstagoon",
+        "Shiftry", "Cinccino", "Vileplume", "Bellossom", 
        
         "Feebas", "Milotic",
         
         "Alcremie", "Cutiefly", "Ribombee",
-        "Gourgeist", "Raichu",  "Vaporeon", "Jolteon",
-           "Leafeon", "Glaceon",  "Flapple",
-        "Appletun", "Espurr", "Meowstic", "Swirlix", "Slurpuff",  "Aromatisse", "Dewpider",
+         "Vaporeon", 
+           "Leafeon", "Glaceon",  
+        "Espurr", "Meowstic", "Swirlix", "Slurpuff",  "Aromatisse", "Dewpider",
         "Araquanid", "Wynaut", "Wobbuffet",         "Shuckle",
         "Bonsly", "Sudowoodo", "Cleffa",
         "Clefairy", "Clefable", "Togepi", "Togetic", "Togekiss",
         "Whimsicott", "Gothita", "Gothorita", "Gothitelle", "Solosis",
-        "Duosion", "Reuniclus", "Escavalier", "Accelgor",
+        "Duosion", "Reuniclus", 
         "Litwick", "Lampent", "Chandelure", "Sableye",
         "Mawile", "Maractus", "Sigilyph",  "Mimikyu", 
             
         "Heliolisk", "Hawlucha",   
         "Honedge", "Doublade", "Aegislash", 
-        "Polteageist", "Trevenant",
+        "Polteageist", 
         "Drampa", "Turtonator",
         
         "Dhelmise", "Lunatone", "Solrock", "Mime Jr.", "Mr. Mime", "Mr. Rime",
@@ -57,10 +58,10 @@ public class GalarSpeciesTests
 
     /// <summary>The items and places Galar's evolutions ask for that nothing in Galar gives, and who owes each.</summary>
     public static readonly Dictionary<string, string> OwedNeeds = Owe(Places,
-        "Thunder Stone", "Water Stone", "Leaf Stone", "Shiny Stone", "Sun Stone", "Dawn Stone", "Moon Stone",
-        "Dusk Stone", "Reaper Cloth", "Linking Cord", "Metal Coat", "Protector", "Razor Claw", "Whipped Dream", "Sachet",
+        "Water Stone", "Leaf Stone", "Shiny Stone", "Sun Stone", "Dawn Stone", 
+        "Dusk Stone", "Reaper Cloth", "Protector", "Razor Claw", "Whipped Dream", "Sachet",
         "Strawberry Sweet", "Berry Sweet", "Love Sweet", "Star Sweet", "Clover Sweet", "Flower Sweet", "Ribbon Sweet",
-        "Tart Apple", "Sweet Apple", "Cracked Pot", "Moss Rock", "Ice Rock");
+        "Cracked Pot", "Moss Rock", "Ice Rock");
 
     [Fact]
     public void EverySpeciesOfTheGalarPokedexCanBeHadInGalarButWhatIsOwed()

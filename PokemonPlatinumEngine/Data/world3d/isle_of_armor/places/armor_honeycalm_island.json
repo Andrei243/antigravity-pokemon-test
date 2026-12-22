@@ -2,7 +2,17 @@
   // Honeycalm Island (plan 33 · GL8): an islet in the south-west of the Workout Sea with one great tree, come to over the water on
   // the Rotom Bike. Our own place.
   "markers": [
-    { "name": "honeycalm_island", "at": [-140, 1.4, 140], "yaw": 225 }
+    { "name": "honeycalm_island", "at": [-140, 1.4, 140], "yaw": 225 },
+    { "name": "honeycalm_nest", "at": [-141, 1.76, 141], "yaw": 310 }
+  ],
+  "triggers": [
+    { "name": "the_nest", "cylinder": { "at": [-146, 145], "radius": 3, "bottom": 1.5, "top": 9 }, "script": "Nest" }
+  ],
+  "solids": [
+    { "name": "the nest's trunk", "min": [-146.8, 3, 144.2], "max": [-145.2, 9.8, 145.8] }
+  ],
+  "monuments": [
+    { "name": "the Vespiquen's nest", "kind": "honeyNest", "min": [-147.8, 3, 143.2], "max": [-144.2, 10, 146.8] }
   ],
   "zones": [
     {

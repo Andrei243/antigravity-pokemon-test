@@ -1,0 +1,38 @@
+{
+  "KubfuAtThePool": [
+    {
+      "en": [
+        "Kubfu slid down from your shoulder and crept to the edge of the pool."
+      ],
+      "text": [
+        "Kubfu a alunecat de pe umărul tău și s-a furișat până la marginea iazului."
+      ]
+    },
+    {
+      "en": [
+        "Another Kubfu looked up at it out of the water. They stared at one another. Neither blinked."
+      ],
+      "text": [
+        "Un alt Kubfu s-a uitat la el din apă. S-au privit unul pe altul. Niciunul n-a clipit."
+      ]
+    },
+    {
+      "en": [
+        "Kubfu put out a paw. So did the other. The rings went out and out across the pool, and Kubfu laughed."
+      ],
+      "text": [
+        "Kubfu a întins laba. La fel și celălalt. Cercurile s-au tot lărgit pe iaz, iar Kubfu a râs."
+      ]
+    }
+  ],
+  "Twigs5": [
+    {
+      "en": [
+        "Green twigs with a smell of pepper lie where the wind left them. {player} gathered 2 Galarica twigs, and has {var:VAR_GALAR_TWIGS}."
+      ],
+      "text": [
+        "Crenguțe verzi cu miros de piper stau unde le-a lăsat vântul. {player} a adunat 2 crenguțe de Galarica și are {var:VAR_GALAR_TWIGS}."
+      ]
+    }
+  ]
+}

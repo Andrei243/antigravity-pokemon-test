@@ -185,7 +185,7 @@ internal sealed class OpenBuildingKit
         }
 
         // The monuments (plan 46 · CP24): pieces of our own over their boxes, stood on the ground at their middle (asked no
-        // higher than a metre and a half over the box's bottom, or the top of its own solid is the ground found)
+        // higher than a metre and a half over the box's bottom, and never the top of a solid of its own: FootOf)
         // (into a mesh of their own, drawn with its back faces culled: round shafts and drums seen edge on show their far
         // side's slivers through the near side's silhouette otherwise, as dark dashes)
         var monuments = new MeshBuilder();
@@ -194,9 +194,7 @@ internal sealed class OpenBuildingKit
         foreach (var m in next.Monuments)
         {
             var kit = new KitBuilder(art, 1f);
-            float mx = (m.Box.Min.X + m.Box.Max.X) / 2f / OpenPos.PerMetre, mz = (m.Box.Min.Z + m.Box.Max.Z) / 2f / OpenPos.PerMetre;
-            float foot = ground.Footing(mx, mz, m.Box.Min.Y / (double)OpenPos.PerMetre + 1.5, m.Box.Min.Y / (double)OpenPos.PerMetre - 4) is { } f
-                ? (float)f.Y : m.Box.Min.Y / (float)OpenPos.PerMetre;
+            float foot = FootOf(next, m, ground);
             var into = monuments;
             if (m.Flagged)
             {
@@ -236,6 +234,23 @@ internal sealed class OpenBuildingKit
 
     /// <summary>Whether a part is a flagged monument the map says doesn't stand as the story is.</summary>
     private bool Absent(Part part) => part.Monument != null && map != null && map.AbsentMonuments.Contains(part.Monument);
+
+    /// <summary>
+    /// The height a monument stands at: the ground under its middle, asked no higher than a metre and a half over its box's
+    /// bottom. Where that is the top of a solid the monument holds (a bench's, a hedge's or a low wall's own collision,
+    /// which had lifted the piece onto itself), the land under it is asked instead.
+    /// </summary>
+    internal static float FootOf(OpenMap map, OpenMonument m, OpenGround ground)
+    {
+        float mx = (m.Box.Min.X + m.Box.Max.X) / 2f / OpenPos.PerMetre, mz = (m.Box.Min.Z + m.Box.Max.Z) / 2f / OpenPos.PerMetre;
+        double low = m.Box.Min.Y / (double)OpenPos.PerMetre;
+        if (ground.Footing(mx, mz, low + 1.5, low - 4) is not { } f) return (float)low;
+        bool onItself = false;
+        foreach (var s in map.Solids)
+            onItself |= m.Holds(s) && Math.Abs(s.Max.Y / (double)OpenPos.PerMetre - f.Y) < 0.01;
+        if (!onItself) return (float)f.Y;
+        return ground.Footing(mx, mz, low + 1.5, low - 4, boxes: false) is { } land ? (float)land.Y : (float)low;
+    }
 
     private static bool HeldByAMonument(OpenMap map, OpenBox box)
     {

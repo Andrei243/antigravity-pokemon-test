@@ -205,7 +205,14 @@ public enum OpenMonumentKind
     MaskHall,
 
     /// <summary>A road tunnel's mouth: a front of dressed stone against the hill with a dark round-headed opening in it.</summary>
-    TunnelMouth
+    TunnelMouth,
+
+    /// <summary>A Max Mushroom: a fat pale stalk under a wide cap with red whirls, two small ones at its foot.</summary>
+    MaxMushroom,
+    /// <summary>A handful of fallen Galarica twigs, green and forked, a red berry or two on them.</summary>
+    GalaricaTwigs,
+    /// <summary>A Vespiquen's nest hung on a great trunk: combs of wax in three swelling tiers, honey running down under it.</summary>
+    HoneyNest
 }
 
 /// <summary>

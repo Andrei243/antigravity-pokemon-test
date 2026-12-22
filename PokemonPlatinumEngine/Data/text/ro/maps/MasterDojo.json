@@ -119,6 +119,44 @@
           "Noaptea vine un pui de urs la ușa din spate, după resturi. Maestrul se preface că nu l-a văzut. Eu mă prefac că nu l-am văzut hrănindu-l."
         ]
       }
+    },
+    "14,3": {
+      "name": {
+        "en": [
+          "PC Terminal"
+        ],
+        "text": [
+          "Terminal PC"
+        ]
+      }
+    },
+    "hyde": {
+      "name": {
+        "en": [
+          "Hyde"
+        ],
+        "text": [
+          "Hyde"
+        ]
+      }
+    },
+    "kubfu": {
+      "name": {
+        "en": [
+          "Kubfu"
+        ],
+        "text": [
+          "Kubfu"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Kubfu looks at you, then at your shoes, then at you again."
+        ],
+        "text": [
+          "Kubfu se uită la tine, apoi la pantofii tăi, apoi iar la tine."
+        ]
+      }
     }
   },
   "signs": {}

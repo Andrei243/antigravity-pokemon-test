@@ -1,0 +1,21 @@
+# Loop Lagoon (plan 33 · GL8): Kubfu and the ring of quiet water, and the lagoon's den. Our own lines.
+
+
+script KubfuAtTheLagoon
+  if flag FLAG_GALAR_KUBFU_SIGHT_2 end
+  if not has "Kubfu" end
+  scene "Kubfu's sight 2"
+  cry "Kubfu"
+  text "The lagoon lay as round as a coin. Kubfu ran all the way out along the sand, and all the way back, to make sure."
+  text "It found a shell, listened to it, and held it up for you to listen too."
+  text "You could hear the sea. Kubfu nodded, very seriously, and put the shell back where it had been."
+  setflag FLAG_GALAR_KUBFU_SIGHT_2
+  call armor_fields_of_honor.SightSeen
+  endscene
+  end
+
+
+script DenLagoon
+  raid den "armor_lagoon_1"
+  call GalarDen
+  end

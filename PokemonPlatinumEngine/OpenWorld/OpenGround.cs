@@ -293,8 +293,9 @@ public sealed class OpenGround
     /// <summary>
     /// The highest ground facing up at a column between two heights, and its triangle's index: what the capsule
     /// stands on, steep or not (decision 14). A face turned down (a ceiling, the inside of the rock) is never stood on.
+    /// With <paramref name="boxes"/> false the land alone is asked, not what is placed on it.
     /// </summary>
-    public (double Y, int Triangle)? Footing(double x, double z, double top, double bottom, bool walkableOnly = false)
+    public (double Y, int Triangle)? Footing(double x, double z, double top, double bottom, bool walkableOnly = false, bool boxes = true)
     {
         ReadAround(x, z, x, z);
         SortIfNeeded();
@@ -304,6 +305,7 @@ public sealed class OpenGround
         {
             var t = triangles[i];
             if (walkableOnly ? !t.Walkable : !t.FacesUp) continue;
+            if (!boxes && t.Key >= BoxKeys) continue;
             if (x < t.MinX - 1e-9 || x > t.MaxX + 1e-9 || z < t.MinZ - 1e-9 || z > t.MaxZ + 1e-9) continue;
             if (t.MinY > top + 1e-9 || t.MaxY < bottom - 1e-9) continue;
             if (OpenTriangles.HeightIn(x, z, t.A, t.B, t.C) is not { } y) continue;

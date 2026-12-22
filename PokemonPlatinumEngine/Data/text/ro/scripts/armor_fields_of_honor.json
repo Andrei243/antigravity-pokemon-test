@@ -112,5 +112,227 @@
         "Voi merge înainte și le voi spune să mai pună un tacâm. Unul mai mic. Încearcă să nu alergi."
       ]
     }
+  ],
+  "Slowpoke1": [
+    {
+      "en": [
+        "A Slowpoke with a black belt round its middle."
+      ],
+      "text": [
+        "Un Slowpoke cu o centură neagră pe mijloc."
+      ]
+    },
+    {
+      "en": [
+        "It looked at you for a long while. Then it was a pink line in the grass."
+      ],
+      "text": [
+        "S-a uitat la tine îndelung. Apoi a fost doar o dungă roz prin iarbă."
+      ]
+    }
+  ],
+  "Slowpoke1Again": [
+    {
+      "en": [
+        "The Slowpoke has nowhere left to run. It doesn't look as if it minds."
+      ],
+      "text": [
+        "Slowpoke nu mai are unde fugi. Nu pare să-i pese."
+      ]
+    },
+    {
+      "en": [
+        "{player} got a student's belt back! The belt smells of clover."
+      ],
+      "text": [
+        "{player} a recăpătat centura unui elev! Centura miroase a trifoi."
+      ]
+    },
+    {
+      "en": [
+        "That's all three belts. Mustard will want to hear about this."
+      ],
+      "text": [
+        "Acestea sunt toate trei centurile. Mustard va vrea să afle."
+      ]
+    }
+  ],
+  "Slowpoke2": [
+    {
+      "en": [
+        "A Slowpoke with a black belt round its middle."
+      ],
+      "text": [
+        "Un Slowpoke cu o centură neagră pe mijloc."
+      ]
+    },
+    {
+      "en": [
+        "It yawned, turned round, and was gone before the yawn was."
+      ],
+      "text": [
+        "A căscat, s-a întors și a dispărut înaintea căscatului."
+      ]
+    }
+  ],
+  "Slowpoke2Again": [
+    {
+      "en": [
+        "The Slowpoke has nowhere left to run. It doesn't look as if it minds."
+      ],
+      "text": [
+        "Slowpoke nu mai are unde fugi. Nu pare să-i pese."
+      ]
+    },
+    {
+      "en": [
+        "{player} got a student's belt back! The belt is tied in a neat bow. No Slowpoke did that."
+      ],
+      "text": [
+        "{player} a recăpătat centura unui elev! Centura e legată cu o fundă frumoasă. N-a făcut-o niciun Slowpoke."
+      ]
+    },
+    {
+      "en": [
+        "That's all three belts. Mustard will want to hear about this."
+      ],
+      "text": [
+        "Acestea sunt toate trei centurile. Mustard va vrea să afle."
+      ]
+    }
+  ],
+  "Slowpoke3": [
+    {
+      "en": [
+        "A Slowpoke with a black belt round its middle."
+      ],
+      "text": [
+        "Un Slowpoke cu o centură neagră pe mijloc."
+      ]
+    },
+    {
+      "en": [
+        "It took the dojo's steps in one bound. You saw it, and you still don't believe it."
+      ],
+      "text": [
+        "A sărit treptele dojoului dintr-o dată. Ai văzut asta, și tot nu-ți vine să crezi."
+      ]
+    }
+  ],
+  "Slowpoke3Again": [
+    {
+      "en": [
+        "The Slowpoke has nowhere left to run. It doesn't look as if it minds."
+      ],
+      "text": [
+        "Slowpoke nu mai are unde fugi. Nu pare să-i pese."
+      ]
+    },
+    {
+      "en": [
+        "{player} got a student's belt back! The belt is dripping wet."
+      ],
+      "text": [
+        "{player} a recăpătat centura unui elev! Din centură curge apa."
+      ]
+    },
+    {
+      "en": [
+        "That's all three belts. Mustard will want to hear about this."
+      ],
+      "text": [
+        "Acestea sunt toate trei centurile. Mustard va vrea să afle."
+      ]
+    }
+  ],
+  "SightSeen": [
+    {
+      "en": [
+        "Kubfu puffed out its chest. It's ready for something, and Mustard would know what."
+      ],
+      "text": [
+        "Kubfu și-a umflat pieptul. E pregătit pentru ceva, iar Mustard știe pentru ce."
+      ]
+    }
+  ],
+  "WattTrader": [
+    {
+      "en": [
+        "Watt Trader"
+      ],
+      "text": [
+        "Negustorul de Watt"
+      ]
+    },
+    {
+      "en": [
+        "Straight off the train and straight to me! I've what the shops haven't. Watts only. You have {var:VAR_GALAR_WATTS} W."
+      ],
+      "text": [
+        "Direct din tren și direct la mine! Am ce nu au magazinele. Doar pe wați. Ai {var:VAR_GALAR_WATTS} W."
+      ]
+    },
+    {
+      "en": [
+        "What would you like?",
+        "Linking Cord: 3,000 W",
+        "Metal Coat: 2,000 W",
+        "Upgrade: 2,000 W",
+        "Dubious Disc: 3,000 W",
+        "What else is there?",
+        "Nothing, thanks"
+      ],
+      "text": [
+        "Ce-ți dorești?",
+        "Șnur de Legătură: 3.000 W",
+        "Strat de Metal: 2.000 W",
+        "Upgrade: 2.000 W",
+        "Disc Îndoielnic: 3.000 W",
+        "Ce mai ai?",
+        "Nimic, mulțumesc"
+      ]
+    },
+    {
+      "en": [
+        "And there are these.",
+        "Thunder Stone: 1,500 W",
+        "Moon Stone: 1,500 W",
+        "Sweet Apple: 2,000 W",
+        "Tart Apple: 2,000 W",
+        "Nothing, thanks"
+      ],
+      "text": [
+        "Mai sunt și acestea.",
+        "Piatra Fulgerului: 1.500 W",
+        "Piatra Lunii: 1.500 W",
+        "Măr Dulce: 2.000 W",
+        "Măr Acru: 2.000 W",
+        "Nimic, mulțumesc"
+      ]
+    },
+    {
+      "en": [
+        "No hurry. I'm here till the train stops, and it doesn't."
+      ],
+      "text": [
+        "Nu-i grabă. Sunt aici până se oprește trenul, și nu se oprește."
+      ]
+    },
+    {
+      "en": [
+        "Lovely doing business. You've {var:VAR_GALAR_WATTS} W left."
+      ],
+      "text": [
+        "O plăcere să fac afaceri. Ți-au rămas {var:VAR_GALAR_WATTS} W."
+      ]
+    },
+    {
+      "en": [
+        "Not enough Watts for that. The isle's dens give plenty."
+      ],
+      "text": [
+        "Nu ajung wații pentru asta. Bârlogurile insulei dau din plin."
+      ]
+    }
   ]
 }

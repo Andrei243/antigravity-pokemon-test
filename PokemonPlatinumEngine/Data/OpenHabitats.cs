@@ -39,13 +39,13 @@ public static class OpenHabitats
     /// </summary>
     public static (WorldHabitatsFile File, List<(string Key, OverlayOurs Ours)> Ours) FileOf(string folder, RegionMap map)
     {
-        string root = GameDataFiles.PathOf(Path.Combine("world3d", folder));
-        var index = JsonSerializer.Deserialize<OpenRegionIndexFile>(File.ReadAllText(Path.Combine(root, "world.json")), GameDataFiles.Json)
-            ?? throw new InvalidDataException($"{folder}: world.json is empty");
         var file = new WorldHabitatsFile { Map = Picture(map) };
         var ours = new List<(string, OverlayOurs)>();
-        string placesFolder = Path.Combine(root, OpenPlaceFiles.Folder);
-        foreach (var area in index.Areas)
+        // Every folder the region's land is in: its own, then those of a further bake (plan 33 · GL8: the Isle of Armor)
+        var region = RegionDatabase.All.FirstOrDefault(r => string.Equals(r.Folder, folder, StringComparison.OrdinalIgnoreCase));
+        var roots = region != null && OpenRegions.FoldersOf(region) is { Count: > 0 } all ? all
+            : new[] { GameDataFiles.PathOf(Path.Combine("world3d", folder)) };
+        foreach (var (placesFolder, area) in roots.SelectMany(AreasOf))
         {
             string path = Path.Combine(placesFolder, area.Key + ".json");
             if (!File.Exists(path)) continue;
@@ -73,6 +73,15 @@ public static class OpenHabitats
             if (own.Land.Count > 0) ours.Add((area.Key, own));
         }
         return (file, ours);
+    }
+
+    // The areas of one folder of open land, each with the folder its places are in
+    private static IEnumerable<(string Places, OpenRegionAreaFile Area)> AreasOf(string root)
+    {
+        var index = JsonSerializer.Deserialize<OpenRegionIndexFile>(File.ReadAllText(Path.Combine(root, "world.json")), GameDataFiles.Json)
+            ?? throw new InvalidDataException($"{root}: world.json is empty");
+        string places = Path.Combine(root, OpenPlaceFiles.Folder);
+        return index.Areas.Select(a => (places, a));
     }
 
     private static void Add(List<string> list, string species)

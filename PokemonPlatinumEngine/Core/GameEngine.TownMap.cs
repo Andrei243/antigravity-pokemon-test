@@ -31,8 +31,20 @@ public partial class GameEngine
     private (int X, int Y)? RegionCellNow(RegionMap region)
     {
         // In an open map the region's map is painted from (plan 34 · PD3's second session): the chunk the player stands in
-        if (flow.Open is { } open && open.Map.Land is { } land && string.Equals(open.Map.Name, region.Map, StringComparison.OrdinalIgnoreCase))
-            return RegionMapArt.OpenCellOf(land, open.Player.Pos);
+        // (or a further open map laid on the same grid at its own cell, plan 33 · GL8: the Isle of Armor)
+        if (flow.Open is { } open && open.Map.Land is { } land && region.Overworlds.TryGetValue(open.Map.Name, out var laid))
+        {
+            var (cx, cy) = RegionMapArt.OpenCellOf(land, open.Player.Pos);
+            return (laid.X + cx, laid.Y + cy);
+        }
+        // In a room behind an open map's door (plan 33 · GL8): the cell the door is in
+        foreach (var (name, at) in region.Overworlds)
+            if (OpenMapNamed(name) is { Land: { } baked } outside
+                && outside.Doors.FirstOrDefault(d => string.Equals(d.Room, flow.Map.Name, StringComparison.Ordinal)) is { } door)
+            {
+                var (dx, dy) = RegionMapArt.OpenCellOf(baked, door.Shape.Base);
+                return (at.X + dx, at.Y + dy);
+            }
         if (region.IsOverworld(flow.Map.Name)) return region.CellOn(flow.Map.Name, flow.Player.GridX, flow.Player.GridY);
         if (flow.ExitSpot is { } exit && region.IsOverworld(exit.Map)) return region.CellOn(exit.Map, exit.X, exit.Y);
         if (regionPlaces == null || regionPlacesOf != region.Region)

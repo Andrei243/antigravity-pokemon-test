@@ -7952,22 +7952,61 @@ way -
 from Avery at 4,6 of MasterDojo
 way -
   Avery> You will find that I am the dojo's most promising student. I have told everyone so.
+=== MasterDojo.DeadPc
+from the tile read at 14,3 of MasterDojo
+way -
+  > The dojo's PC. The storm got into it, and a Rookidee got into it after that.
 === MasterDojo.Honey
 from Honey at 12,5 of MasterDojo
 way -
   Honey> Honey: Sit, sit! Shoes off, bowls out. Your Pokémon first, then you.
   Honey> Honey: ...There! Full bellies and bright eyes, the lot of them.
   * fanfare FanfareHeal
+=== MasterDojo.Hyde
+from Hyde at 3,12 of MasterDojo
+way 0
+  Hyde> Don't lean on it! It's the cram-o-matic. You put four things in the top, it thinks about them, and it gives you one thing back. Usually a better one.
+  Hyde> Dad says it's a bin with opinions. Four dear things make a dear thing. Four of the same can surprise you. That's the science of it.
+  Hyde> Want to feed it? Four things, and I can't get them back once it's started.
+  Hyde> Changed your mind? Here, take them back. It hadn't started chewing.
+  Hyde> I'll be here. I'm teaching it to say thank you.
+  ? Want to feed it? Four things, and I can't get them back once it's started. = Yes
+  * open ChooseItem gift none
+  + FLAG_GALAR_MET_HYDE
+way 1, from answer 1
+  Hyde> I'll be here. I'm teaching it to say thank you.
+  ? Want to feed it? Four things, and I can't get them back once it's started. = No
+  + FLAG_GALAR_MET_HYDE
 === MasterDojo.Klara
 from Klara at 4,6 of MasterDojo
 way -
   Klara> I totally got here first, so I'm, like, the senior student. Obviously.
+=== MasterDojo.MushroomBed
+from the tile read at 14,12 of MasterDojo
+from the tile read at 15,12 of MasterDojo
+way -
+  > A tub of cold earth. Somebody has stuck a label in it that says MUSHROOMS, and under that, PLEASE.
 === MasterDojo.Mustard
 from Mustard at 8,5 of MasterDojo
+way 0.0
+  Mustard> Hoho! Back again! Shall we? Just for the joy of it.
+  Mustard> Lovely. I'll sleep like a Snorlax. Come back tomorrow.
+  ? Hoho! Back again! Shall we? Just for the joy of it. = Yes
+  * battle galar_mustard_2_waters Won
+  + FLAG_DAILY_GALAR_MUSTARD
+  + beaten galar_mustard_2_waters
+way 0.1, from answer 2
+  Mustard> Lovely. I'll sleep like a Snorlax. Come back tomorrow.
+  * battle galar_mustard_2_waters Lost
+  + FLAG_DAILY_GALAR_MUSTARD
+way 1, from answer 1
+  Mustard> Mind the wet bit. I've just done that board.
+  ? Hoho! Back again! Shall we? Just for the joy of it. = No
+=== MasterDojo.Shelf
+from the tile read at 3,3 of MasterDojo
+from the tile read at 4,3 of MasterDojo
 way -
-  Mustard> Hoho! Still here? Good. The trials want a little longer in the pot.
-  Mustard> Have you been up Challenge Road yet? There's a tower at the top, and another out on the rock by the beach. One asks for your fist, the other for your open hand.
-  Mustard> No, I shan't tell you which is better. I've been arguing it with myself for fifty years.
+  > Books on footwork, a jar of buttons, and an empty cold box with its door open.
 === MastersHall.Master
 from Master at 5,4 of MastersHall
 way -
@@ -11022,6 +11061,54 @@ way 1, from answer 1
 from Mimikyu at 8,6 of ThriftyMegamart
 way -
   > The counter's quiet. The ghosts among the shelves come first.
+=== TowerOfDarkness.FloorFour
+from Dojo Student at 6,5 of TowerOfDarkness
+way -
+  Dojo Student> The fourth floor is one blow. Everything you have, once. That's all this tower ever asks.
+  Dojo Student> This floor is for Kubfu, and it has to be able to stand. Come back when it can.
+=== TowerOfDarkness.FloorOne
+from Dojo Student at 6,6 of TowerOfDarkness
+way -
+  Dojo Student> The first floor is patience. I've been sat here since breakfast.
+  Dojo Student> This floor is for Kubfu, and it has to be able to stand. Come back when it can.
+=== TowerOfDarkness.FloorThree
+from Dojo Student at 7,6 of TowerOfDarkness
+way -
+  Dojo Student> The third floor is the dark. You needn't like it. You need only stand in it.
+  Dojo Student> This floor is for Kubfu, and it has to be able to stand. Come back when it can.
+=== TowerOfDarkness.FloorTwo
+from Dojo Student at 5,6 of TowerOfDarkness
+way -
+  Dojo Student> The second floor is nerve. Most cubs hide behind a leg by now.
+  Dojo Student> This floor is for Kubfu, and it has to be able to stand. Come back when it can.
+=== TowerOfDarkness.Master
+from Mustard at 6,4 of TowerOfDarkness
+way -
+  Mustard> Go on down. I like to sit up here a minute when it's quiet.
+=== TowerOfWaters.FloorFour
+from Dojo Student at 6,5 of TowerOfWaters
+way -
+  Dojo Student> The fourth floor is one blow after another after another. Water never knocked a rock down in one go.
+  Dojo Student> This floor is for Kubfu, and it has to be able to stand. Come back when it can.
+=== TowerOfWaters.FloorOne
+from Dojo Student at 6,6 of TowerOfWaters
+way -
+  Dojo Student> The first floor is listening. Hear the water in the walls? It never stops to think.
+  Dojo Student> This floor is for Kubfu, and it has to be able to stand. Come back when it can.
+=== TowerOfWaters.FloorThree
+from Dojo Student at 7,6 of TowerOfWaters
+way -
+  Dojo Student> The third floor is letting go. Whatever you missed with, you've already forgotten.
+  Dojo Student> This floor is for Kubfu, and it has to be able to stand. Come back when it can.
+=== TowerOfWaters.FloorTwo
+from Dojo Student at 5,6 of TowerOfWaters
+way -
+  Dojo Student> The second floor is balance. The boards are wet. I wet them myself.
+  Dojo Student> This floor is for Kubfu, and it has to be able to stand. Come back when it can.
+=== TowerOfWaters.Master
+from Mustard at 6,4 of TowerOfWaters
+way -
+  Mustard> Go on down. I like to sit up here a minute when it's quiet.
 === TrainerHillFloor.Down
 from the trigger at 3,3 of TrainerHillFloor
 way -

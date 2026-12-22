@@ -1,0 +1,81 @@
+{
+  "displayName": {
+    "en": [
+      "Tower of Darkness"
+    ],
+    "text": [
+      "Tower of Darkness"
+    ]
+  },
+  "people": {
+    "tower_student_1": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      }
+    },
+    "tower_student_2": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      }
+    },
+    "tower_student_3": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      }
+    },
+    "tower_student_4": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      }
+    },
+    "mustard": {
+      "name": {
+        "en": [
+          "Mustard"
+        ],
+        "text": [
+          "Mustard"
+        ]
+      }
+    },
+    "mustards_kubfu": {
+      "name": {
+        "en": [
+          "Kubfu"
+        ],
+        "text": [
+          "Kubfu"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The Master's own cub has its paws up, just as yours does."
+        ],
+        "text": [
+          "Puiul Maestrului ține labele ridicate, exact ca al tău."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -1,0 +1,185 @@
+# The Tower of Waters's inside (plan 33 · GL8, its second session), on the Isle of Armor: five floors in one hall, climbed by
+# Kubfu alone. A student of the dojo waits on each of the first four, and the Master with a cub of his own on the fifth
+# (docs/mechanics/rulings.md, "The Isle of Armor's story"). FLAG_GALAR_TOWER_FLOOR_1 to _5 say which floor the hall is; coming
+# in begins at the first again. Beaten at the top, the Master shows the Scroll of Waters: Kubfu becomes an Urshifu of the
+# Rapid Strike Style, and both towers' doors shut. VAR_GALAR_ARMOR_STYLE: 2 this style, 1 the Tower of Darkness', 3 both.
+# Our own lines.
+
+
+script OnEnter
+  clearflag FLAG_GALAR_TOWER_FLOOR_1
+  clearflag FLAG_GALAR_TOWER_FLOOR_2
+  clearflag FLAG_GALAR_TOWER_FLOOR_3
+  clearflag FLAG_GALAR_TOWER_FLOOR_4
+  clearflag FLAG_GALAR_TOWER_FLOOR_5
+  if not flag FLAG_GALAR_ARMOR_WATERS_OPEN end
+  setflag FLAG_GALAR_TOWER_FLOOR_1
+  end
+
+
+script FloorOne
+  face self player
+  speaker self
+  say "The first floor is listening. Hear the water in the walls? It never stops to think."
+  team pick "Kubfu"
+  if result == 255 goto None
+  ask "Send Kubfu in alone, with nothing from the Bag?"
+  if no end
+  battle self as "galar_tower_waters_1" alone canlose
+  heal
+  if lost goto Lost
+  speaker self
+  say "It heard me coming before I'd stood up. Up you go, the pair of you."
+  fade out
+  clearflag FLAG_GALAR_TOWER_FLOOR_1
+  setflag FLAG_GALAR_TOWER_FLOOR_2
+  place player 6 11 up
+  wait 0.4
+  fade in
+  text "The second floor. Water runs down the walls without a sound."
+  end
+label Lost
+  speaker self
+  say "You were listening to me. Listen to the water instead."
+  end
+label None
+  say "This floor is for Kubfu, and it has to be able to stand. Come back when it can."
+  end
+
+
+script FloorTwo
+  face self player
+  speaker self
+  say "The second floor is balance. The boards are wet. I wet them myself."
+  team pick "Kubfu"
+  if result == 255 goto None
+  ask "Send Kubfu in alone, with nothing from the Bag?"
+  if no end
+  battle self as "galar_tower_waters_2" alone canlose
+  heal
+  if lost goto Lost
+  speaker self
+  say "It slid, and it used the slide! Nobody taught it that."
+  fade out
+  clearflag FLAG_GALAR_TOWER_FLOOR_2
+  setflag FLAG_GALAR_TOWER_FLOOR_3
+  place player 6 11 up
+  wait 0.4
+  fade in
+  text "The third floor. The sea is a long way down through the slits."
+  end
+label Lost
+  speaker self
+  say "Fall down, get up. The boards don't mind which."
+  end
+label None
+  say "This floor is for Kubfu, and it has to be able to stand. Come back when it can."
+  end
+
+
+script FloorThree
+  face self player
+  speaker self
+  say "The third floor is letting go. Whatever you missed with, you've already forgotten."
+  team pick "Kubfu"
+  if result == 255 goto None
+  ask "Send Kubfu in alone, with nothing from the Bag?"
+  if no end
+  battle self as "galar_tower_waters_3" alone canlose
+  heal
+  if lost goto Lost
+  speaker self
+  say "I missed, and I minded. That's the difference between us."
+  fade out
+  clearflag FLAG_GALAR_TOWER_FLOOR_3
+  setflag FLAG_GALAR_TOWER_FLOOR_4
+  place player 6 11 up
+  wait 0.4
+  fade in
+  text "The fourth floor. The whole tower hums like a shell."
+  end
+label Lost
+  speaker self
+  say "Still cross about that last one? That's why there was a next one."
+  end
+label None
+  say "This floor is for Kubfu, and it has to be able to stand. Come back when it can."
+  end
+
+
+script FloorFour
+  face self player
+  speaker self
+  say "The fourth floor is one blow after another after another. Water never knocked a rock down in one go."
+  team pick "Kubfu"
+  if result == 255 goto None
+  ask "Send Kubfu in alone, with nothing from the Bag?"
+  if no end
+  battle self as "galar_tower_waters_4" alone canlose
+  heal
+  if lost goto Lost
+  speaker self
+  say "I stopped counting. I think that's the idea. Go on, he's at the top."
+  fade out
+  clearflag FLAG_GALAR_TOWER_FLOOR_4
+  setflag FLAG_GALAR_TOWER_FLOOR_5
+  place player 6 11 up
+  wait 0.4
+  fade in
+  text "The top of the tower. An old scroll hangs on the far wall."
+  end
+label Lost
+  speaker self
+  say "You stopped after two. The sea doesn't."
+  end
+label None
+  say "This floor is for Kubfu, and it has to be able to stand. Come back when it can."
+  end
+
+
+script Master
+  face self player
+  speaker "Mustard"
+  if not flag FLAG_GALAR_ARMOR_WATERS_OPEN goto Over
+  team pick "Kubfu"
+  if result == 255 goto None
+  scene "The top of the Tower of Waters"
+  say "Hoho! I heard you two splashing on every floor. A fine noise. I've missed it."
+  say "No jokes up here. I left them at the door with my shoes. My cub against yours. One of them goes home with a new name."
+  battle self as "galar_mustard_waters" alone canlose
+  heal
+  speaker "Mustard"
+  if lost goto Lost
+  say "There. Did you see? It stopped fighting mine and started dancing with it. Mine took a year to learn that."
+  say "This is the Scroll of Waters. It says one thing only: never stop. Let your cub read it."
+  give "Scroll of Waters"
+  text "Kubfu looked at the scroll for a long, long time."
+  team pick "Kubfu"
+  team evolve "Scroll of Waters"
+  clearflag FLAG_GALAR_ARMOR_DARKNESS_OPEN
+  clearflag FLAG_GALAR_ARMOR_WATERS_OPEN
+  if var VAR_GALAR_ARMOR_STYLE == 1 goto Both
+  setvar VAR_GALAR_ARMOR_STYLE 2
+  setvar VAR_GALAR_ARMOR 11
+  speaker "Mustard"
+  say "Rapid Strike! Look at those feet. They haven't stood still since."
+  say "Come back down to the dojo when you've done admiring. There's something in Honey's pot I want you both to try."
+  endscene
+  end
+label Both
+  setvar VAR_GALAR_ARMOR_STYLE 3
+  speaker "Mustard"
+  say "Rapid Strike! Look at those feet. They haven't stood still since."
+  say "One of each. So now you can have my argument with yourself, and leave me out of it. Hoho!"
+  endscene
+  end
+label Lost
+  say "Not yet. It planted its feet, and the water went round it. Catch your breath. I've nowhere to be."
+  endscene
+  end
+label None
+  say "But where's your cub? This tower's no use to you alone. Go and fetch it."
+  end
+label Over
+  say "Go on down. I like to sit up here a minute when it's quiet."
+  end

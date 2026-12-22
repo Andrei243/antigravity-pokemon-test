@@ -6,6 +6,19 @@
     { "name": "forest_fork", "at": [98, 3.16, 21], "yaw": 90 },
     { "name": "tunnel_north", "at": [104, 2.95, 59], "yaw": 180 }
   ],
+  "triggers": [
+    { "name": "galarica_twigs_1", "cylinder": { "at": [84, 6], "radius": 1.2, "bottom": 1.67, "top": 5.67 }, "script": "Twigs1" },
+    { "name": "galarica_twigs_2", "cylinder": { "at": [120, 30], "radius": 1.2, "bottom": 2.20, "top": 6.20 }, "script": "Twigs2" },
+    { "name": "galarica_twigs_3", "cylinder": { "at": [90, 50], "radius": 1.2, "bottom": 2.01, "top": 6.01 }, "script": "Twigs3" },
+    { "name": "galarica_twigs_4", "cylinder": { "at": [116, -4], "radius": 1.2, "bottom": 1.76, "top": 5.76 }, "script": "Twigs4" },
+    { "name": "den_armor_forest_1", "cylinder": { "at": [120, -22], "radius": 1.5, "bottom": -1, "top": 12 }, "script": "DenForest" }
+  ],
+  "monuments": [
+    { "name": "Galarica twigs 1", "kind": "galaricaTwigs", "min": [83.2, 2.67, 5.2], "max": [84.8, 3.17, 6.8], "hiddenBy": "FLAG_DAILY_GALAR_TWIGS_1" },
+    { "name": "Galarica twigs 2", "kind": "galaricaTwigs", "min": [119.2, 3.2, 29.2], "max": [120.8, 3.70, 30.8], "hiddenBy": "FLAG_DAILY_GALAR_TWIGS_2" },
+    { "name": "Galarica twigs 3", "kind": "galaricaTwigs", "min": [89.2, 3.01, 49.2], "max": [90.8, 3.51, 50.8], "hiddenBy": "FLAG_DAILY_GALAR_TWIGS_3" },
+    { "name": "Galarica twigs 4", "kind": "galaricaTwigs", "min": [115.2, 2.76, -4.8], "max": [116.8, 3.26, -3.2], "hiddenBy": "FLAG_DAILY_GALAR_TWIGS_4" }
+  ],
   "zones": [
     {
       "name": "forest_north",
@@ -55,7 +68,9 @@
   "people": [
     { "name": "forest_student", "at": [92, 3.03, 18], "yaw": 120, "look": "blackbelt", "displayName": "Dojo Student", "lines": ["Shut your eyes in here and count the sounds. When you've lost count, you're focusing. That's the lesson. I've never passed it."] },
     { "name": "forest_lady", "at": [110, 3.36, 30], "yaw": 270, "look": "lady", "displayName": "Lady", "lines": ["Straight south there's a tunnel under the ridge, and on the other side a desert. On an isle this size! I sat down when I saw it."] },
-    { "name": "armor_elin", "at": [118, 2.88, -10], "yaw": 200, "trainer": "galar_picnicker_elin", "lines": ["There's a picnic at stake here, and I only packed for one!", "Go on then, have a sandwich."], "sight": { "length": 8, "angle": 50 } }
+    { "name": "armor_elin", "at": [118, 2.88, -10], "yaw": 200, "trainer": "galar_picnicker_elin", "lines": ["There's a picnic at stake here, and I only packed for one!", "Go on then, have a sandwich."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "galarica_weaver", "at": [101, 3.18, 25], "yaw": 270, "look": "old_woman", "displayName": "Weaver", "script": "Weaver" },
+    { "name": "zarude_forest", "at": [136, 2.99, -2], "yaw": 270, "species": "Zarude", "displayName": "Zarude", "script": "Zarude", "shownBy": "FLAG_GALAR_ZARUDE_IN_FOREST", "hiddenBy": "FLAG_DAILY_GALAR_ZARUDE" }
   ],
   "trees": [
     { "at": [100, -34], "kind": "round", "size": 1.3 }

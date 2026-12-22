@@ -6,6 +6,11 @@
     { "name": "wetlands_crossing", "at": [4, 2.73, 14], "yaw": 180 },
     { "name": "wetlands_north", "at": [4, 2.42, -42], "yaw": 180 }
   ],
+  "triggers": [
+    { "name": "kubfu_at_the_pool", "cylinder": { "at": [-8, -6], "radius": 5, "bottom": -1, "top": 6 }, "script": "KubfuAtThePool", "var": "VAR_GALAR_ARMOR", "value": 8 },
+    { "name": "galarica_twigs_5", "cylinder": { "at": [-40, -20], "radius": 1.2, "bottom": 1.52, "top": 5.52 }, "script": "Twigs5" },
+    { "name": "den_armor_wetlands_1", "cylinder": { "at": [-30, -34], "radius": 1.5, "bottom": -1, "top": 12 }, "script": "DenWetlands" }
+  ],
   "zones": [
     {
       "name": "wetlands_west",
@@ -63,7 +68,8 @@
     { "name": "reeds on the west pool's south shore", "kind": "reeds", "min": [-38, 2.47, 22], "max": [-22, 4.17, 27] },
     { "name": "reeds on the east pool's shore", "kind": "reeds", "min": [40, 3.46, -46], "max": [54, 5.36, -38] },
     { "name": "reeds on the east pool's west shore", "kind": "reeds", "min": [7, 2.45, -34], "max": [11, 4.15, -22] },
-    { "name": "reeds by the south pool", "kind": "reeds", "min": [42, 2.85, 18], "max": [47, 4.55, 32] }
+    { "name": "reeds by the south pool", "kind": "reeds", "min": [42, 2.85, 18], "max": [47, 4.55, 32] },
+    { "name": "Galarica twigs 5", "kind": "galaricaTwigs", "min": [-40.8, 2.52, -20.8], "max": [-39.2, 3.02, -19.2], "hiddenBy": "FLAG_DAILY_GALAR_TWIGS_5" }
   ],
   "trees": [
     { "at": [-48, -34], "kind": "round", "size": 1.2 },

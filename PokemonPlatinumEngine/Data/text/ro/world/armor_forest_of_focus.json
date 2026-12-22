@@ -63,6 +63,26 @@
           "Haide, ia un sandviș."
         ]
       }
+    },
+    "galarica_weaver": {
+      "name": {
+        "en": [
+          "Weaver"
+        ],
+        "text": [
+          "Împletitoarea"
+        ]
+      }
+    },
+    "zarude_forest": {
+      "name": {
+        "en": [
+          "Zarude"
+        ],
+        "text": [
+          "Zarude"
+        ]
+      }
     }
   },
   "signs": {}
