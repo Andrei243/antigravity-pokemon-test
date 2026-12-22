@@ -4,6 +4,8 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- More voices in English: about 1,050 more lines are spoken, mostly in Carpathia, Sinnoh and at the hub, with the calls on your phone and Pokégear (people still waiting for a voice stay silent).
+
 - Johto speaks more: about 2,300 more lines said by its trainers, townsfolk, attendants and others are voiced in English (Johto's own people who are still waiting for a voice stay silent).
 - Six Pokémon moved from one of your saves into another's Pal Park are safe there now. Talking to the attendant used to swap them for the day's visitors, and they were gone from both saves.
 - Saving inside a Gym's puzzle now keeps it as you left it: the slabs, lifts, gears, gates, ice and doors stay where they were when you continue. Saving on a moved slab in the Blackthorn Gym used to leave you stuck on the lava; a save stuck like that now wakes at the Gym's door. Boulders you pushed stay pushed too.

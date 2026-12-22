@@ -109488,15 +109488,6 @@
       "seed": 652734065
     },
     {
-      "key": "script:common.NextHint#1.0",
-      "voice": "look:nurse#1",
-      "file": "look+nurse#1/script+common.NextHint#1.0.ogg",
-      "textHash": "c087d3ac",
-      "fileHash": "b1d44442",
-      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
-      "seed": 987513902
-    },
-    {
       "key": "script:common.NextHint#1.0~objective=afterwards",
       "voice": "look:nurse#1",
       "file": "look+nurse#1/script+common.NextHint#1.0~objective=afterwards.ogg",
