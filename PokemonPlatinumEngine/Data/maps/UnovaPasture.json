@@ -10,9 +10,9 @@
   "height": 20,
   "ground": [
     "TTTTTTTTTTTTTTTTTTTTTTTTTT",
-    "TXXXXXXXX................T",
-    "TXXXXXXXX......~~~~~.....T",
-    "TXXXMXXXX.....~~~~~~~....T",
+    "TRRRRRRRR................T",
+    "TRRRRRRRR......~~~~~.....T",
+    "TRRRMRRRR.....~~~~~~~....T",
     "T...;;;.......~~~~~~~....T",
     "T....;........~~~~~~~....T",
     "T...............~~~......T",

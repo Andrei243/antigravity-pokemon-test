@@ -6,6 +6,7 @@ using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Models;
 using PokemonPlatinumEngine.Overworld;
 using PokemonPlatinumEngine.Story;
+using PokemonPlatinumEngine.UI;
 using static PokemonPlatinumTests.Scenario;
 
 namespace PokemonPlatinumTests;
@@ -115,6 +116,61 @@ public class TreatTests
                 if (across) { x += dx; y += dy; }
                 Assert.True(m.IsWalkable(x, y), $"{map}: nobody can stand before the {who.Name} at {who.GridX},{who.GridY}");
             }
+        }
+    }
+
+    [Fact]
+    public void TheBagsUseOfATreatFeedsAPokemonOfTheTeam()
+    {
+        var bag = new Inventory();
+        var bun = Treats.Of(Flavor.Spicy, 1)!;
+        var loaf = Treats.Of(null, 3)!;
+        bag.AddItem(bun, 9);
+        var party = new Party();
+        var likes = Mon("Turtwig", 10); likes.Nature = Nature.Adamant; likes.Friendship = 50;
+        var egg = Mon("Togepi", 1); egg.IsEgg = true;
+        party.Add(likes);
+        party.Add(egg);
+        Assert.Contains(BagAction.Use, BagScreen.ActionsFor(bun));
+        Assert.False(BagScreen.UsedInField(bun));
+        // No battle's bag offers it
+        for (int pocket = 0; pocket < 4; pocket++) Assert.False(PokemonPlatinumEngine.Battle.BattleBag.InPocket(bun, pocket));
+
+        var book = new CareBook();
+        var screen = new BagScreen { Care = book, CareDay = Today };
+        var told = new System.Collections.Generic.List<string>();
+        var context = new EvolutionContext { Party = party, Bag = bag };
+        screen.Open();
+        screen.BeginTargetChoice(bun, give: false);
+        Assert.True(screen.WouldWorkOn(likes, context));
+        Assert.False(screen.WouldWorkOn(egg, context));
+        screen.UseOnTarget(bag, party, told.Add, context);
+        Assert.Equal(50 + 8, likes.Friendship);
+        Assert.Equal(1, CareRules.FullnessOn(book.Of(likes), Today));
+        Assert.Equal(8, bag.GetQuantity(bun));
+        Assert.Contains(told, t => t == PokemonPlatinumEngine.Core.Text.Of("care.note.ate.Liked", ("name", likes.DisplayName), ("item", bun.DisplayName)));
+        // Four more and it is full; the sixth stays in the bag, and an Egg eats nothing
+        for (int i = 0; i < 4; i++) screen.UseOnTarget(bag, party, told.Add, context);
+        Assert.Equal(4, bag.GetQuantity(bun));
+        Assert.False(screen.WouldWorkOn(likes, context));
+        screen.UseOnTarget(bag, party, told.Add, context);
+        screen.MoveTarget(1, 0, party.Count);
+        screen.UseOnTarget(bag, party, told.Add, context);
+        Assert.Equal(4, bag.GetQuantity(bun));
+        Assert.NotNull(screen.ChoosingFor);
+        Assert.NotNull(loaf);
+    }
+
+    [Fact]
+    public void EveryTreatHasAnIconOfItsOwn()
+    {
+        var seen = new System.Collections.Generic.HashSet<string>();
+        foreach (var treat in Treats.All)
+        {
+            var art = PokemonPlatinumEngine.Graphics.PixelArtGenerator.ItemIcon(treat);
+            var texels = new System.Text.StringBuilder();
+            for (int y = 0; y < 20; y++) for (int x = 0; x < 20; x++) texels.Append(art.Get(x, y)).Append(';');
+            Assert.True(seen.Add(texels.ToString()), $"{treat.Name} looks like another");
         }
     }
 

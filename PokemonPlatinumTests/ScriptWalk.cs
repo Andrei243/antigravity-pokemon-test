@@ -583,6 +583,12 @@ internal sealed class ScriptWalk
                     yield return new Played("a Pokémon of the pasture", script, EveryWayThrough(script, new Map(8, 8),
                         new NPC { NpcType = NPC.PokemonType, Name = "Bidoof", Species = "Bidoof" }));
                     break;
+                // The basket and the cart that stand for the pasture's jobs done out of sight (plan 35 · BN6)
+                case "common.PastureNursery":
+                case "common.PastureCart":
+                    yield return new Played("a thing of the pasture's jobs", script, EveryWayThrough(script, new Map(8, 8),
+                        new NPC { NpcType = script.Name.EndsWith("PastureCart", StringComparison.Ordinal) ? NPC.CaveCartType : NPC.NurseryBasketType }));
+                    break;
                 // The follower spoken to with something found (plan 10 · F4)
                 case FieldScripts.FollowerFound:
                     yield return new Played("the follower with something found", script, EveryWayThrough(script, new Map(8, 8),

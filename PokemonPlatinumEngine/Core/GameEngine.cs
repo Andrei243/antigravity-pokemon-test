@@ -318,6 +318,9 @@ public partial class GameEngine
         flow.BagScreen.RunCap = CurrentLevelCap();
         flow.BagScreen.CubeMoves = FormChanges.CubeMovesFor(flow.Story.Has);
         flow.BagScreen.NoRevives = flow.Run.Nuzlocke;
+        // A treat used from the bag is a meal of the care book's (plan 35 · BN3)
+        flow.BagScreen.Care = flow.Care;
+        flow.BagScreen.CareDay = CareDay;
         flow.PartyScreen.RunCap = flow.DayCare.LevelCap = flow.BagScreen.RunCap;
         // The summary's Tera Type, while a Tera Orb is in the bag (plan 36 · TR5)
         flow.PartyScreen.View.ShowsTera = flow.PCScreen.View.ShowsTera = HoldsTeraOrb;
@@ -2771,14 +2774,15 @@ public partial class GameEngine
     };
 
     /// <summary>The evolutions a trigger sets off among these Pokémon right now.</summary>
-    private List<EvolutionRequest> FindEvolutions(IEnumerable<Pokemon> candidates, EvolutionTrigger trigger, bool cancellable, PokemonSpecies? tradedFor = null)
+    private List<EvolutionRequest> FindEvolutions(IEnumerable<Pokemon> candidates, EvolutionTrigger trigger, bool cancellable, PokemonSpecies? tradedFor = null, bool boxed = false)
     {
+        // (only the team's evolve, but for one a PC has just put in the boxes, back from a job or a stroll: boxed)
         var context = EvolutionContextNow();
         context.TradedFor = tradedFor;
         var found = new List<EvolutionRequest>();
         foreach (var p in candidates)
         {
-            if (flow.Party.Members.Contains(p) && Evolution.Find(p, trigger, context) is { } evolution)
+            if ((boxed || flow.Party.Members.Contains(p)) && Evolution.Find(p, trigger, context) is { } evolution)
                 found.Add(new EvolutionRequest(p, evolution, cancellable));
         }
         return found;

@@ -31,6 +31,12 @@ What changes from one release to the next, for players. Every session's close-ou
 - Under a one-type run, a picnic's Eggs and reclaimed Pokémon of another type go to the PC. Under a run with no catching, no ball is thrown at a raid's boss.
 - Each save slot now keeps its own best takes at the film studio.
 - More voices in English: about 1,100 more lines are spoken, mostly in Carpathia, Sinnoh and at the hub, with the calls on your phone and Pokégear (people still waiting for a voice stay silent).
+- You can play with your Pokémon now. PLAY, the sixth tool of the camp's close-up, offers two rounds: tossing a ball back and forth, where you catch it as it comes to your hands, and a sliding picture of the Pokémon to put back together. A round lifts its mood, and once a day its friendship.
+- The camp's close-up works with the mouse: the hand follows the pointer, holding the button strokes, and a click picks a tool. A Pokémon's mood shows in its face there too.
+- Treats look like the little cakes they are, and can be used straight from the bag on a Pokémon of your team.
+- In the pasture, an Egg in the nursery now lies in a basket by the shed, and a cart stands before the cave while someone digs there; both tell you how long is left.
+- The Stroll Counter has courses in Kalos, Alola, Galar, Paldea and Carpathia, two in each. A Pokémon that grows a level on a stroll can now evolve when it comes back, and so can one back from a Poké Job, which was meant to and never did; one you met on a course belongs to that course's region.
+- A Pokémon with a locked heart is now helped by a pat, a meal or a game in the close-up and the pasture, as it is at the camp.
 - Johto speaks more: about 2,300 more lines said by its trainers, townsfolk, attendants and others are voiced in English (Johto's own people who are still waiting for a voice stay silent).
 - Six Pokémon moved from one of your saves into another's Pal Park are safe there now. Talking to the attendant used to swap them for the day's visitors, and they were gone from both saves.
 - Saving inside a Gym's puzzle now keeps it as you left it: the slabs, lifts, gears, gates, ice and doors stay where they were when you continue. Saving on a moved slab in the Blackthorn Gym used to leave you stuck on the lava; a save stuck like that now wakes at the Gym's door. Boulders you pushed stay pushed too.

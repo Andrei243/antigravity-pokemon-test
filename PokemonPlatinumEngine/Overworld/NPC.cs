@@ -435,6 +435,13 @@ public class NPC
     public const string SeagallopType = "Seagallop", NetworkMachineType = "NetworkMachine";
 
     /// <summary>
+    /// What the pasture's jobs done out of sight show (plan 35 · BN6): the nursery's basket of Eggs by the shed and the cart
+    /// before the cave's mouth, things of the map stood there while someone is away on that job, in the way like a person and
+    /// spoken to like one (<c>common.PastureNursery</c>, <c>PastureCart</c>). Drawn as cards (<c>PastureArt</c>).
+    /// </summary>
+    public const string NurseryBasketType = "NurseryBasket", CaveCartType = "CaveCart";
+
+    /// <summary>
     /// The festivals' things (plan 40 · GE9; style guide, "Life", "Festivals"): things of the map an overlay stands in a
     /// festival's town, shown by <c>FLAG_FESTIVAL_&lt;ID&gt;</c>, in the way like a person and saying nothing. Drawn as cards of
     /// our own (<c>FestivalArt</c>). <see cref="FestivalType"/> is what every one of their names begins with.
@@ -483,6 +490,8 @@ public class NPC
         GiantOliveType => PropType.GiantOlive,
         SeagallopType => PropType.Seagallop,
         NetworkMachineType => PropType.NetworkMachine,
+        NurseryBasketType => PropType.NurseryBasket,
+        CaveCartType => PropType.CaveCart,
         FestivalLanternsType => PropType.FestivalLanterns,
         FestivalMoonLanternType => PropType.FestivalMoonLantern,
         FestivalPineType => PropType.FestivalPine,

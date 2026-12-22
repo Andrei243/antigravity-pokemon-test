@@ -10,21 +10,24 @@ using PokemonPlatinumEngine.UI.Kit;
 
 namespace PokemonPlatinumEngine.UI;
 
-/// <summary>The close-up's tools, in the tray's order (plan 35 · BN2).</summary>
-public enum CareTool { Hand, Treat, Brush, Cloth, Medicine }
+/// <summary>The close-up's tools, in the tray's order (plan 35 · BN2; PLAY since BN8).</summary>
+public enum CareTool { Hand, Treat, Brush, Cloth, Medicine, Play }
+
+/// <summary>Where the close-up's play is (plan 35 · BN8): not playing, choosing a round, the toss, the sliding picture.</summary>
+public enum CarePlay { None, Choose, Toss, Picture }
 
 /// <summary>What the close-up asks of the engine.</summary>
 public enum CareRequest { None, Treat, Close }
 
 /// <summary>
-/// One Pokémon close up (plan 35 · BN2; style guide, "The care close-up"): a hand and a tray of five tools. The hand held
+/// One Pokémon close up (plan 35 · BN2; style guide, "The care close-up"): a hand and a tray of six tools. The hand held
 /// and moved over the body strokes it (strokes over the spot its body plan likes count double toward a pat), the brush and
-/// the cloth wear away the marks of soil they take, the medicine cures, and a treat or a berry from the bag is eaten. The
-/// rules are the care book's (<see cref="CareRules"/>); where things lie on the picture is <see cref="CareStage"/>'s. Its
+/// the cloth wear away the marks of soil they take, the medicine cures, and a treat or a berry from the bag is eaten. PLAY
+/// (BN8, <c>CareScreen.Play.cs</c>) offers a toss and a sliding picture. The rules are the care book's (<see cref="CareRules"/>); where things lie on the picture is <see cref="CareStage"/>'s. Its
 /// logic takes no input (<see cref="MoveHand"/>, <see cref="Hold"/>, <see cref="Release"/>, <see cref="ChooseTool"/>,
 /// <see cref="Feed"/>, <see cref="Cancel"/>, <see cref="Advance"/>); <see cref="Update"/> reads the keys into those.
 /// </summary>
-public sealed class CareScreen
+public sealed partial class CareScreen
 {
     /// <summary>How fast the hand moves, in the picture's widths a second.</summary>
     public const float HandSpeed = 0.9f;
@@ -69,10 +72,16 @@ public sealed class CareScreen
     /// <summary>The page of the Pokémon looked after.</summary>
     public CareRecord? Page => Pokemon != null && Book != null ? Book.Of(Pokemon) : null;
 
-    /// <summary>Opens on a Pokémon (not an Egg) with the book and the day; <paramref name="night"/> makes it sleepy.</summary>
-    public bool Open(Pokemon pokemon, CareBook book, int day, bool night)
+    /// <summary>
+    /// Opens on a Pokémon (not an Egg) with the book and the day; <paramref name="night"/> makes it sleepy, and
+    /// <paramref name="assist"/> is the options' help with the toss's press.
+    /// </summary>
+    public bool Open(Pokemon pokemon, CareBook book, int day, bool night, TimingAssist assist = TimingAssist.Off)
     {
         if (pokemon.IsEgg) return false;
+        Assist = assist;
+        StopPlaying();
+        rounds = 0;
         Pokemon = pokemon;
         Book = book;
         Day = day;
@@ -132,6 +141,9 @@ public sealed class CareScreen
                 }
                 else Refuse(Text.Of("care.note.nothingToCure", ("name", p.DisplayName)));
                 return;
+            case CareTool.Play:
+                BeginPlaying();
+                return;
         }
         Holding = true;
     }
@@ -152,6 +164,54 @@ public sealed class CareScreen
         var from = Hand;
         Hand = Vector2.Clamp(Hand + by, new Vector2(0.04f), new Vector2(0.96f));
         if (Holding) Stroke(Vector2.Distance(from, Hand));
+    }
+
+    /// <summary>The longest stroke one move of the pointer makes, so a pointer that comes back somewhere else is no stroke across.</summary>
+    public const float LongestStroke = 0.12f;
+
+    /// <summary>The hand to a place of the picture (the pointer's, plan 12 · Q6): held, it strokes as it goes, <see cref="LongestStroke"/> at most.</summary>
+    public void MoveHandTo(Vector2 share)
+    {
+        if (!IsActive || Playing != CarePlay.None) return;
+        var from = Hand;
+        Hand = Vector2.Clamp(share, new Vector2(0.04f), new Vector2(0.96f));
+        if (Holding && Hand != from) Stroke(MathF.Min(LongestStroke, Vector2.Distance(from, Hand)));
+    }
+
+    /// <summary>What <see cref="HitTest"/> answers for the picture, a row of the play's choice and a place of the sliding picture (the tray's chips are the tools' own numbers).</summary>
+    public const int PictureHit = 100, PlayRowHits = 200, PieceHits = 300;
+
+    /// <summary>What lies under the pointer: a chip of the tray, the picture, and while playing the choice's rows or the picture's pieces.</summary>
+    public int? HitTest(Vector2 at)
+    {
+        if (!IsActive) return null;
+        switch (Playing)
+        {
+            case CarePlay.Choose:
+                return UiPointer.Hit(ModernUi.CarePlayRows(), at) is int row ? PlayRowHits + row : null;
+            case CarePlay.Picture when Puzzle is { IsWhole: false }:
+                return UiPointer.Hit(ModernUi.CarePieces(), at) is int piece ? PieceHits + piece : null;
+            case CarePlay.Toss or CarePlay.Picture:
+                return UiPointer.Inside(ModernUi.CarePicture, at) ? PictureHit : null;
+        }
+        foreach (var tool in Enum.GetValues<CareTool>())
+            if (UiPointer.Inside(ModernUi.CareToolChip((int)tool), at)) return (int)tool;
+        return UiPointer.Inside(ModernUi.CarePicture, at) ? PictureHit : null;
+    }
+
+    /// <summary>A hover: the play's cursor onto the row (the hand follows the pointer by itself, <see cref="MoveHandTo"/>, and a chip waits for a click).</summary>
+    public void PointAt(int index)
+    {
+        if (Playing == CarePlay.Choose && index is >= PlayRowHits and < PieceHits && index - PlayRowHits != PlayCursor) MovePlay(0, index - PlayRowHits - PlayCursor);
+    }
+
+    /// <summary>A click on a chip takes the tool, on a piece slides it; on the picture it is the A button, held as long as the button is.</summary>
+    public bool Press(int index)
+    {
+        if (index >= PieceHits) { SlidePiece(index - PieceHits); return true; }
+        if (index >= PictureHit || Playing != CarePlay.None) return false;
+        ChooseTool((CareTool)index);
+        return true;
     }
 
     // A stroke of the length given at the hand's place, with the tool in hand
@@ -223,9 +283,10 @@ public sealed class CareScreen
         AudioManager.PlaySound("error");
     }
 
-    /// <summary>Back to the camp.</summary>
+    /// <summary>Back: out of a round to the choice (nothing counted), out of the choice to the tools, and then to the camp.</summary>
     public void Cancel()
     {
+        if (LeavePlay()) return;
         request = CareRequest.Close;
         IsActive = false;
         Holding = false;
@@ -244,19 +305,24 @@ public sealed class CareScreen
         Age += dt;
         if (happyFor >= 0f) happyFor = happyFor + dt > HappyTime ? -1f : happyFor + dt;
         if (eatingFor >= 0f) eatingFor = eatingFor + dt > EatingTime ? -1f : eatingFor + dt;
+        AdvancePlay(dt);
     }
 
     /// <summary>The model's pose now: its head toward the hand, leaning into a pat, chewing, drooping at night or in a low mood.</summary>
     internal PokePose Pose()
     {
         var head = Layout.Head;
-        var toward = new Vector2(-(Hand.X - head.X) * 2.5f, -(Hand.Y - head.Y) * 2.5f);
+        // (it watches the ball while one is in the air)
+        var watched = Playing == CarePlay.Toss ? BallAt : Hand;
+        var toward = new Vector2(-(watched.X - head.X) * 2.5f, -(watched.Y - head.Y) * 2.5f);
         var mood = Page is { } page ? CareRules.MoodOf(page.Mood) : CareMood.Calm;
+        // A good mood shows by itself: a little lift when cheerful, smiling eyes when elated (not over a chew)
+        float glad = Night || eatingFor >= 0f ? 0f : mood switch { CareMood.Elated => 0.35f, CareMood.Cheerful => 0.2f, _ => 0f };
         return new PokePose
         {
             Time = Age,
-            Happy = happyFor >= 0f ? MathF.Sin(MathF.PI * happyFor / HappyTime) : Holding && Tool == CareTool.Hand && Layout.OnBody(Hand) ? 0.4f : 0f,
-            Sleepy = Night || mood is CareMood.Glum or CareMood.Low ? 0.8f : 0f,
+            Happy = happyFor >= 0f ? MathF.Sin(MathF.PI * happyFor / HappyTime) : Holding && Tool == CareTool.Hand && Layout.OnBody(Hand) ? 0.4f : glad,
+            Sleepy = mood == CareMood.Glum ? 1f : Night ? 0.8f : mood == CareMood.Low ? 0.6f : 0f,
             LookAt = Vector2.Clamp(toward, new Vector2(-1f), new Vector2(1f)),
             Eating = eatingFor >= 0f ? MathF.Sin(MathF.PI * eatingFor / EatingTime) : 0f
         };
@@ -268,6 +334,13 @@ public sealed class CareScreen
         if (!IsActive) return;
         Advance(dt);
         if (InputManager.IsActionPressed(GameAction.Cancel)) { Cancel(); return; }
+        if (Playing != CarePlay.None)
+        {
+            Release();
+            if (InputManager.IsActionPressed(GameAction.Confirm)) ConfirmPlay();
+            else MovePlay(InputManager.Axis(GameAction.Left, GameAction.Right), InputManager.Axis(GameAction.Up, GameAction.Down));
+            return;
+        }
         if (InputManager.IsActionPressed(GameAction.PageLeft)) NextTool(-1);
         else if (InputManager.IsActionPressed(GameAction.PageRight)) NextTool(1);
         if (InputManager.IsActionPressed(GameAction.Confirm))

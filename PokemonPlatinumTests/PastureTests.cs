@@ -347,6 +347,176 @@ public class PastureTests
     }
 
     [Fact]
+    public void TheNurserysBasketAndTheCavesCartStandWhileSomeoneIsAwayThereAndTellOfTheFirstDueBack()
+    {
+        var paths = SavePaths.Current;
+        var (engine, game, _) = NewGame();
+        try
+        {
+            FillBox(game, 0, "Bidoof");
+            var now = WallClock.UtcNow;
+            var egg = new Pokemon(PokemonDatabase.Get("Togepi")!, 1) { IsEgg = true };
+            egg.EggCycles = 60;
+            Assert.NotNull(game.JobBoard.Post(egg, JobKind.Nursery, 9, now));
+            Assert.NotNull(game.JobBoard.Post(new Pokemon(PokemonDatabase.Get("Geodude")!, 12), JobKind.Cave, 8, now));
+            Assert.NotNull(game.JobBoard.Post(new Pokemon(PokemonDatabase.Get("Onix")!, 12), JobKind.Cave, 5, now));
+            Enter(engine, game);
+            var basket = game.Map.NPCs.Single(n => n.NpcType == NPC.NurseryBasketType);
+            var cart = game.Map.NPCs.Single(n => n.NpcType == NPC.CaveCartType);
+            Assert.Equal((Pasture.BasketX, Pasture.BasketY), (basket.GridX, basket.GridY));
+            Assert.Equal((Pasture.CartX, Pasture.CartY), (cart.GridX, cart.GridY));
+            Assert.Equal(9, game.Pasture("job", subject: basket).Result);
+            Assert.Equal(5, game.Pasture("job", subject: cart).Result);
+            Assert.Single(game.Herd);
+
+            // Read from the tile south of it, its script says so
+            game.Place(game.Map, cart.GridX, cart.GridY + 1, Direction.Up);
+            game.Interact();
+            Assert.True(engine.ScriptRunning);
+            PlayOut(engine, game, _ => 0);
+
+            // Gone with the meadow left, like the herd
+            Assert.Equal(1, game.Pasture("leave").Result);
+            for (int i = 0; i < 240 && game.Map.Name != "JubilifePokemonCenter"; i++) Frames(engine, 1);
+            Assert.DoesNotContain(MapDatabase.Get("SinnohPasture").NPCs, n => n.NpcType is NPC.NurseryBasketType or NPC.CaveCartType);
+        }
+        finally
+        {
+            SavePaths.Current = paths;
+            Ruleset.Use(RulesPreset.Platinum);
+        }
+    }
+
+    [Fact]
+    public void AStrollsLevelEvolvesItsPokemonInTheMiddleOfThePCsScriptWhichGoesOnAfterTheScene()
+    {
+        var paths = SavePaths.Current;
+        var (engine, game, _) = NewGame();
+        try
+        {
+            game.Bag.AddItem(ItemDatabase.Get(StrollCounter.Item)!, 1);
+            Assert.True(StrollCounter.Put(game.Stroll, new Pokemon(PokemonDatabase.Get("Starly")!, 13), "sinnoh_meadow"));
+            for (int i = 0; i < StrollCounter.StepsPerStride * StrollCounter.StridesToALevel; i++) StrollCounter.Step(game.Stroll);
+            game.Stroll.Found.Add("Great Ball");
+            game.Interact();
+            // What is told and shown, in order: a line's first words, or the scene
+            var seen = new List<string>();
+            for (int i = 0; i < 60 * 120 && (engine.ScriptRunning || game.State != GameState.Overworld); i++)
+            {
+                if (game.State == GameState.Evolution)
+                {
+                    if (seen.LastOrDefault() != "evolution") seen.Add("evolution");
+                    InputManager.Feed(i % 20 == 0 ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None);
+                }
+                else
+                {
+                    InputManager.Feed(ActionFrame.None);
+                    if (engine.Choice.IsOpen && engine.Choice.Shown >= 0.99f)
+                    {
+                        var options = engine.Choice.Options.ToList();
+                        int pick = options.IndexOf("STROLL COUNTER");
+                        if (pick < 0) pick = options.FindIndex(o => o.Equals("NO", StringComparison.OrdinalIgnoreCase));
+                        for (int k = 0; k < pick; k++) engine.Choice.Move(1);
+                        engine.Choice.Confirm();
+                    }
+                    else if (game.Dialogue.IsActive && !game.Dialogue.IsQuestion)
+                    {
+                        game.Dialogue.FinishLine();
+                        if (game.Dialogue.CurrentLine is var line && seen.LastOrDefault() != line) seen.Add(line);
+                        game.Dialogue.Advance();
+                    }
+                }
+                engine.Update(1f / 60f);
+            }
+            Assert.False(engine.ScriptRunning);
+            int back = seen.FindIndex(s => s.StartsWith("Starly came back", StringComparison.Ordinal)), scene = seen.IndexOf("evolution"),
+                found = seen.FindIndex(s => s.Contains("things found", StringComparison.Ordinal));
+            Assert.True(back >= 0 && scene > back && found > scene, string.Join(" / ", seen));
+            Assert.Contains(game.Boxes.All, p => p.Species.Name == "Staravia" && p.Level == 14);
+            Assert.Null(game.Stroll.Pokemon);
+        }
+        finally
+        {
+            InputManager.Feed(null);
+            SavePaths.Current = paths;
+            Ruleset.Use(RulesPreset.Platinum);
+        }
+    }
+
+    [Fact]
+    public void AJobsLevelEvolvesThePokemonBroughtBackFromTheBoard()
+    {
+        var paths = SavePaths.Current;
+        var (engine, game, _) = NewGame();
+        try
+        {
+            var starly = new Pokemon(PokemonDatabase.Get("Starly")!, 13);
+            Assert.NotNull(game.JobBoard.Post(starly, JobKind.Errand, 8, WallClock.UtcNow.AddHours(-9)));
+            game.OpenJobs();
+            game.Jobs.Confirm(WallClock.UtcNow);
+            bool played = false;
+            for (int i = 0; i < 60 * 60 && !(played && game.State == GameState.Jobs); i++)
+            {
+                InputManager.Feed(i % 20 == 0 && game.State == GameState.Evolution ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None);
+                engine.Update(1f / 60f);
+                played |= game.State == GameState.Evolution;
+            }
+            Assert.True(played);
+            Assert.Contains(game.Boxes.All, p => p.Species.Name == "Staravia" && p.Level == 14);
+        }
+        finally
+        {
+            InputManager.Feed(null);
+            SavePaths.Current = paths;
+            Ruleset.Use(RulesPreset.Platinum);
+        }
+    }
+
+    [Theory]
+    [InlineData("Kanto", "ViridianCity_PokemonCenter_1F")]
+    [InlineData("Hoenn", "OldaleTown_PokemonCenter_1F")]
+    public void KantosAndHoennsOwnPCsLeadToTheirPastureAndTheGateBackToThem(string region, string center)
+    {
+        var paths = SavePaths.Current;
+        var (engine, game, _) = NewGame();
+        try
+        {
+            FillBox(game, 0, "Bidoof", "Starly");
+            var room = MapDatabase.Get(center);
+            Assert.Equal(center, room.Name);
+            var pc = room.TileScripts.First(t => t.Value == "PC").Key;
+            game.Place(room, pc.Item1, pc.Item2 + 1, Direction.Up);
+            game.ArriveOnMap();
+            Frames(engine, 60);
+            Assert.True(room.IsWalkable(pc.Item1, pc.Item2 + 1));
+            game.Interact();
+            PlayOut(engine, game, options => Math.Max(0, options.ToList().IndexOf("GO TO THE PASTURE")));
+            Frames(engine, 90);
+            Assert.Equal(region + "Pasture", game.Map.Name);
+            Assert.Equal(2, game.Herd.Count);
+            Assert.True(engine.StartScript("PastureGate"));
+            PlayOut(engine, game, _ => 0);
+            Frames(engine, 90);
+            Assert.Equal(center, game.Map.Name);
+            Assert.Equal((pc.Item1, pc.Item2 + 1, Direction.Up), (game.Player.GridX, game.Player.GridY, game.Player.Facing));
+            // ...and USE THE PC opens the boxes there
+            game.Interact();
+            for (int i = 0; i < 1500 && game.State != GameState.PCStorage; i++)
+            {
+                if (engine.Choice.IsOpen && engine.Choice.Shown >= 0.99f) engine.Choice.Confirm();
+                else if (game.Dialogue.IsActive && !game.Dialogue.IsQuestion) { game.Dialogue.FinishLine(); game.Dialogue.Advance(); }
+                Frames(engine, 1);
+            }
+            Assert.Equal(GameState.PCStorage, game.State);
+        }
+        finally
+        {
+            SavePaths.Current = paths;
+            Ruleset.Use(RulesPreset.Platinum);
+        }
+    }
+
+    [Fact]
     public void ASaveMadeInTheMeadowLaysTheSameHerdAsItLoads()
     {
         var paths = SavePaths.Current;

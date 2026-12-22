@@ -1180,7 +1180,10 @@
     "title": "CARE",
     "hint": {
       "hold": "Hold",
-      "tool": "Tool"
+      "tool": "Tool",
+      "throw": "Throw",
+      "catch": "Catch",
+      "slide": "Slide"
     },
     "keys": {
       "tool": "Q / E"
@@ -1200,12 +1203,14 @@
       "Brush": "BRUSH",
       "Cloth": "CLOTH",
       "Medicine": "MEDICINE",
+      "Play": "PLAY",
       "help": {
         "Hand": "Hold Z and stroke it. It has a spot it likes best.",
         "Treat": "Press Z to give it a berry or a treat from the bag.",
         "Brush": "Hold Z and brush off dust, leaves and snow.",
         "Cloth": "Hold Z and wipe off mud and wet.",
-        "Medicine": "Press Z on it to treat a condition."
+        "Medicine": "Press Z on it to treat a condition.",
+        "Play": "Press Z to play a round together."
       }
     },
     "note": {
@@ -1231,6 +1236,27 @@
         "Liked": "{name} loved the {item}!",
         "Disliked": "{name} ate the {item}, but made a face."
       }
+    },
+    "play": {
+      "choose": "What shall you and {name} play?",
+      "toss": "TOSS",
+      "picture": "PICTURE",
+      "caught": "CAUGHT",
+      "moves": "MOVES",
+      "tossHow": "Press Z to throw, and again as the ball comes back to your hands.",
+      "tossOut": "Up it goes!",
+      "tossBack": "{name} bats it back! Ready...",
+      "tossEnd": {
+        "Caught": "Caught it!",
+        "Missed": "It went by!",
+        "TooSoon": "Too soon! It slipped through your hands.",
+        "ItMissed": "{name} jumped and missed. It noses the ball back to you."
+      },
+      "tossDone": "You caught {n} of {of}.",
+      "pictureHow": "Slide the pieces until {name} is whole again.",
+      "pictureDone": "There's {name}, whole again in {moves} moves!",
+      "counted": "{name} had a wonderful time.",
+      "again": "{name} is always happy to play."
     }
   },
 
@@ -1978,7 +2004,17 @@
       "hoenn_meadow": "Hoenn · Seaside Trail",
       "hoenn_heights": "Hoenn · Ash Slopes",
       "unova_meadow": "Unova · Orchard Walk",
-      "unova_heights": "Unova · Bridgeview Bluff"
+      "unova_heights": "Unova · Bridgeview Bluff",
+      "kalos_meadow": "Kalos · Windmill Lane",
+      "kalos_heights": "Kalos · Vineyard Slopes",
+      "alola_meadow": "Alola · Palm Shade Path",
+      "alola_heights": "Alola · Volcano Foot",
+      "galar_meadow": "Galar · Drystone Lane",
+      "galar_heights": "Galar · Heather Moor",
+      "paldea_meadow": "Paldea · Olive Terraces",
+      "paldea_heights": "Paldea · Sunflower Mesa",
+      "carpathia_meadow": "Carpathia · Walnut Lane",
+      "carpathia_heights": "Carpathia · Fir Pass"
     },
     "seek": {
       "begin": "Something is hidden in one of the bushes. Two tries!",

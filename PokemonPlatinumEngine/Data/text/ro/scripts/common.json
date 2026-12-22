@@ -5131,6 +5131,42 @@
       ]
     }
   ],
+  "PastureNursery": [
+    {
+      "en": [
+        "An Egg lies snug in the nursery's basket. It has about {number} more hours to stay warm."
+      ],
+      "text": [
+        "Un Ou stă la căldurică în coșul creșei. Mai are de stat la cald vreo {number} ore."
+      ]
+    },
+    {
+      "en": [
+        "An Egg in the nursery's basket has had all its hours. Bring it back at the board by the shed."
+      ],
+      "text": [
+        "Un Ou din coșul creșei și-a împlinit orele. Adu-l înapoi de la panoul de lângă șopron."
+      ]
+    }
+  ],
+  "PastureCart": [
+    {
+      "en": [
+        "Something taps away inside the cave. Whoever is digging has about {number} more hours to go."
+      ],
+      "text": [
+        "Ceva ciocănește înăuntru, în peșteră. Cine sapă mai are de lucru vreo {number} ore."
+      ]
+    },
+    {
+      "en": [
+        "The cart is heaped high, and the digging has stopped. Bring the digger back at the board by the shed."
+      ],
+      "text": [
+        "Vagonetul e plin ochi, iar săpatul s-a oprit. Adu săpătorul înapoi de la panoul de lângă șopron."
+      ]
+    }
+  ],
   "PaldeaStakePulledPurple": [
     {
       "en": [

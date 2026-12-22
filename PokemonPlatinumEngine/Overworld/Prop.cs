@@ -458,6 +458,10 @@ public enum PropType
     PalacePiece,
     /// <summary>What hangs on the palace's back walls, by its <see cref="Prop.Model"/>: on the wall's row like a painting, blocking nothing.</summary>
     PalaceHanging,
+    /// <summary>The nursery's basket of Eggs by the pasture's shed (plan 35 · BN6): a thing of the map (<see cref="NPC.NurseryBasketType"/>), drawn as a card (<c>PastureArt</c>).</summary>
+    NurseryBasket,
+    /// <summary>The cart before the pasture's cave (plan 35 · BN6): a thing of the map (<see cref="NPC.CaveCartType"/>), drawn as a card.</summary>
+    CaveCart,
 }
 
 /// <summary>A piece of furniture or decoration placed in a room, covering a rectangle of tiles.</summary>

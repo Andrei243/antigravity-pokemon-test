@@ -136,5 +136,16 @@ public class PastureJobsTests
         Assert.Null(Pasture.WorkerPlace(JobKind.Errand, 0));
         Assert.Null(Pasture.WorkerPlace(JobKind.Nursery, 0));
         Assert.Null(Pasture.WorkerPlace(JobKind.Cave, 0));
+        // The two done out of sight have a thing of the map each, on open ground the herd is never put on
+        foreach (var kind in new[] { JobKind.Nursery, JobKind.Cave })
+        {
+            var thing = Pasture.ThingOf(kind)!.Value;
+            Assert.False(map.IsSolid(thing.X, thing.Y));
+            Assert.DoesNotContain((thing.X, thing.Y), Pasture.OpenTiles(map));
+            Assert.True(new NPC { NpcType = thing.Type }.IsThing);
+            Assert.NotNull(PokemonPlatinumEngine.Story.ScriptLibrary.Default.Find("common." + thing.Script, null));
+        }
+        Assert.Null(Pasture.ThingOf(JobKind.Errand));
+        Assert.Null(Pasture.ThingOf(JobKind.Orchard));
     }
 }
