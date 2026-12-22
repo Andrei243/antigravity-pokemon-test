@@ -20550,6 +20550,42 @@
       "seed": 1182025450
     },
     {
+      "key": "world:johto_route_12.r12_fishing_2_3.after.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+johto_route_12.r12_fishing_2_3.after.0.ogg",
+      "textHash": "da63a59c",
+      "fileHash": "23d55e49",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1382306785
+    },
+    {
+      "key": "world:johto_route_12.r12_fishing_2_3.before.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+johto_route_12.r12_fishing_2_3.before.0.ogg",
+      "textHash": "9f71d65e",
+      "fileHash": "ab0395f5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 772023896
+    },
+    {
+      "key": "world:johto_route_12.r12_fishing_2_5.after.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+johto_route_12.r12_fishing_2_5.after.0.ogg",
+      "textHash": "511f165b",
+      "fileHash": "c745e630",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 564970239
+    },
+    {
+      "key": "world:johto_route_12.r12_fishing_2_5.before.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+johto_route_12.r12_fishing_2_5.before.0.ogg",
+      "textHash": "236463c7",
+      "fileHash": "f6d80b72",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 714451610
+    },
+    {
       "key": "world:kalos_route_7.fisherman.after.0",
       "voice": "class:fisherman#1",
       "file": "class+fisherman#1/world+kalos_route_7.fisherman.after.0.ogg",
@@ -20566,6 +20602,24 @@
       "fileHash": "80a0fca1",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 189121927
+    },
+    {
+      "key": "world:lake_of_rage.t29_fishing_2.after.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+lake_of_rage.t29_fishing_2.after.0.ogg",
+      "textHash": "db3b3aa5",
+      "fileHash": "803ea085",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1796485972
+    },
+    {
+      "key": "world:lake_of_rage.t29_fishing_2.before.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+lake_of_rage.t29_fishing_2.before.0.ogg",
+      "textHash": "59f9cd99",
+      "fileHash": "18041843",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2015366531
     },
     {
       "key": "world:one_island_kindle_road.fisher.after.0",
@@ -20784,6 +20838,24 @@
       "seed": 413838014
     },
     {
+      "key": "world:route_21.w21_fishing_2_2.after.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+route_21.w21_fishing_2_2.after.0.ogg",
+      "textHash": "4aa3b579",
+      "fileHash": "e85d4123",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 831463380
+    },
+    {
+      "key": "world:route_21.w21_fishing_2_2.before.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+route_21.w21_fishing_2_2.before.0.ogg",
+      "textHash": "2fe10252",
+      "fileHash": "c0f2ebcd",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1805802243
+    },
+    {
       "key": "world:route_213.fisherman_kenneth.after.0",
       "voice": "class:fisherman#1",
       "file": "class+fisherman#1/world+route_213.fisherman_kenneth.after.0.ogg",
@@ -20854,6 +20926,60 @@
       "fileHash": "dc85ff08",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1252951909
+    },
+    {
+      "key": "world:route_32.r32_fishing_2_2.after.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+route_32.r32_fishing_2_2.after.0.ogg",
+      "textHash": "c5a4eda7",
+      "fileHash": "8b30794d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1585091091
+    },
+    {
+      "key": "world:route_32.r32_fishing_2_2.before.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+route_32.r32_fishing_2_2.before.0.ogg",
+      "textHash": "f6edb275",
+      "fileHash": "798f5e25",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 909086254
+    },
+    {
+      "key": "world:route_42.r42_fishing_2.after.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+route_42.r42_fishing_2.after.0.ogg",
+      "textHash": "43cf0bae",
+      "fileHash": "9c612a31",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 452759730
+    },
+    {
+      "key": "world:route_42.r42_fishing_2.before.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+route_42.r42_fishing_2.before.0.ogg",
+      "textHash": "987dc821",
+      "fileHash": "e5d05081",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 684593629
+    },
+    {
+      "key": "world:route_43.r43_fishing_2.after.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+route_43.r43_fishing_2.after.0.ogg",
+      "textHash": "36a868b6",
+      "fileHash": "9c40e864",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1472423526
+    },
+    {
+      "key": "world:route_43.r43_fishing_2.before.0",
+      "voice": "class:fisherman#1",
+      "file": "class+fisherman#1/world+route_43.r43_fishing_2.before.0.ogg",
+      "textHash": "279d17d1",
+      "fileHash": "15d77066",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 583640097
     },
     {
       "key": "world:six_island_outcast_island.fisher.after.0",
@@ -21000,6 +21126,24 @@
       "seed": 585391696
     },
     {
+      "key": "world:johto_route_12.r12_fishing_2.after.0",
+      "voice": "class:fisherman#2",
+      "file": "class+fisherman#2/world+johto_route_12.r12_fishing_2.after.0.ogg",
+      "textHash": "30071223",
+      "fileHash": "a1c400dd",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1787010103
+    },
+    {
+      "key": "world:johto_route_12.r12_fishing_2.before.0",
+      "voice": "class:fisherman#2",
+      "file": "class+fisherman#2/world+johto_route_12.r12_fishing_2.before.0.ogg",
+      "textHash": "853bcbe8",
+      "fileHash": "1ee58651",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2077057554
+    },
+    {
       "key": "world:kalos_route_19.fisherman.after.0",
       "voice": "class:fisherman#2",
       "file": "class+fisherman#2/world+kalos_route_19.fisherman.after.0.ogg",
@@ -21034,6 +21178,24 @@
       "fileHash": "d957201b",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1719310462
+    },
+    {
+      "key": "world:lake_of_rage.t29_fishing_2_2.after.0",
+      "voice": "class:fisherman#2",
+      "file": "class+fisherman#2/world+lake_of_rage.t29_fishing_2_2.after.0.ogg",
+      "textHash": "986e1de7",
+      "fileHash": "13996345",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 819410461
+    },
+    {
+      "key": "world:lake_of_rage.t29_fishing_2_2.before.0",
+      "voice": "class:fisherman#2",
+      "file": "class+fisherman#2/world+lake_of_rage.t29_fishing_2_2.before.0.ogg",
+      "textHash": "184a0f64",
+      "fileHash": "41d746b9",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 539798372
     },
     {
       "key": "world:moor_of_icirrus.2.after.0",
@@ -21124,6 +21286,42 @@
       "fileHash": "fc0b9542",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 634219054
+    },
+    {
+      "key": "world:route_21.w21_fishing_2.after.0",
+      "voice": "class:fisherman#2",
+      "file": "class+fisherman#2/world+route_21.w21_fishing_2.after.0.ogg",
+      "textHash": "59717125",
+      "fileHash": "3cb13e8b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 655619929
+    },
+    {
+      "key": "world:route_21.w21_fishing_2.before.0",
+      "voice": "class:fisherman#2",
+      "file": "class+fisherman#2/world+route_21.w21_fishing_2.before.0.ogg",
+      "textHash": "b7d5b38f",
+      "fileHash": "d0dd458e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 345100592
+    },
+    {
+      "key": "world:route_21.w21_fishing_2_3.after.0",
+      "voice": "class:fisherman#2",
+      "file": "class+fisherman#2/world+route_21.w21_fishing_2_3.after.0.ogg",
+      "textHash": "1722893e",
+      "fileHash": "59a49ee7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1584962387
+    },
+    {
+      "key": "world:route_21.w21_fishing_2_3.before.0",
+      "voice": "class:fisherman#2",
+      "file": "class+fisherman#2/world+route_21.w21_fishing_2_3.before.0.ogg",
+      "textHash": "896e17f9",
+      "fileHash": "3b4ac19c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 595287918
     },
     {
       "key": "world:route_212_south.fisherman_josh.after.0",
@@ -21232,6 +21430,42 @@
       "fileHash": "fa27806b",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1930179054
+    },
+    {
+      "key": "world:route_32.r32_fishing_2.after.0",
+      "voice": "class:fisherman#2",
+      "file": "class+fisherman#2/world+route_32.r32_fishing_2.after.0.ogg",
+      "textHash": "ea70e857",
+      "fileHash": "05b62f7b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1547505394
+    },
+    {
+      "key": "world:route_32.r32_fishing_2.before.0",
+      "voice": "class:fisherman#2",
+      "file": "class+fisherman#2/world+route_32.r32_fishing_2.before.0.ogg",
+      "textHash": "c066257e",
+      "fileHash": "41fa756b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1299394845
+    },
+    {
+      "key": "world:route_44.r44_fishing_2_2.after.0",
+      "voice": "class:fisherman#2",
+      "file": "class+fisherman#2/world+route_44.r44_fishing_2_2.after.0.ogg",
+      "textHash": "7d47f77c",
+      "fileHash": "93acd3c5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 77762787
+    },
+    {
+      "key": "world:route_44.r44_fishing_2_2.before.0",
+      "voice": "class:fisherman#2",
+      "file": "class+fisherman#2/world+route_44.r44_fishing_2_2.before.0.ogg",
+      "textHash": "aa7ba65c",
+      "fileHash": "f7f18e34",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 480282110
     },
     {
       "key": "world:ss_anne_b1f_room_1.fisher.after.0",
@@ -21376,6 +21610,42 @@
       "fileHash": "b35215cb",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1392417030
+    },
+    {
+      "key": "world:johto_route_12.r12_fishing_2_2.after.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+johto_route_12.r12_fishing_2_2.after.0.ogg",
+      "textHash": "4ee01792",
+      "fileHash": "c2f65e17",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1301235810
+    },
+    {
+      "key": "world:johto_route_12.r12_fishing_2_2.before.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+johto_route_12.r12_fishing_2_2.before.0.ogg",
+      "textHash": "2ac3d095",
+      "fileHash": "dedfc0a0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 22374669
+    },
+    {
+      "key": "world:johto_route_12.r12_fishing_2_4.after.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+johto_route_12.r12_fishing_2_4.after.0.ogg",
+      "textHash": "2286d122",
+      "fileHash": "4a7a55ec",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 987561024
+    },
+    {
+      "key": "world:johto_route_12.r12_fishing_2_4.before.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+johto_route_12.r12_fishing_2_4.before.0.ogg",
+      "textHash": "32a95f2b",
+      "fileHash": "d58d6982",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1418123983
     },
     {
       "key": "world:kalos_route_8.fisherman.after.0",
@@ -21700,6 +21970,42 @@
       "fileHash": "bdb71c24",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 478657270
+    },
+    {
+      "key": "world:route_44.r44_fishing_2.after.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+route_44.r44_fishing_2.after.0.ogg",
+      "textHash": "328e0bb7",
+      "fileHash": "112ebda0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2098732418
+    },
+    {
+      "key": "world:route_44.r44_fishing_2.before.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+route_44.r44_fishing_2.before.0.ogg",
+      "textHash": "170ea8ff",
+      "fileHash": "9e22c19a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 632381997
+    },
+    {
+      "key": "world:ss_aqua_b1f.p01r0307_fishing_2.after.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+ss_aqua_b1f.p01r0307_fishing_2.after.0.ogg",
+      "textHash": "d28a6a85",
+      "fileHash": "262f2ec3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1246732826
+    },
+    {
+      "key": "world:ss_aqua_b1f.p01r0307_fishing_2.before.0",
+      "voice": "class:fisherman#3",
+      "file": "class+fisherman#3/world+ss_aqua_b1f.p01r0307_fishing_2.before.0.ogg",
+      "textHash": "97af371b",
+      "fileHash": "be0da401",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1549154437
     },
     {
       "key": "world:ulaula_route_12.loke.after.0",
@@ -22737,6 +23043,24 @@
       "seed": 320554006
     },
     {
+      "key": "world:olivine_lighthouse_4f.d27r0105_gsgentleman.after.0",
+      "voice": "class:gentleman#1",
+      "file": "class+gentleman#1/world+olivine_lighthouse_4f.d27r0105_gsgentleman.after.0.ogg",
+      "textHash": "9d5bb1bb",
+      "fileHash": "d685e563",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 699951005
+    },
+    {
+      "key": "world:olivine_lighthouse_4f.d27r0105_gsgentleman.before.0",
+      "voice": "class:gentleman#1",
+      "file": "class+gentleman#1/world+olivine_lighthouse_4f.d27r0105_gsgentleman.before.0.ogg",
+      "textHash": "cbda8579",
+      "fileHash": "0f6cb236",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1789761508
+    },
+    {
       "key": "world:akala_outskirts.gentleman.after.0",
       "voice": "class:gentleman#2",
       "file": "class+gentleman#2/world+akala_outskirts.gentleman.after.0.ogg",
@@ -22771,6 +23095,24 @@
       "fileHash": "7c5b765a",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1012350568
+    },
+    {
+      "key": "world:olivine_lighthouse_2f.everywhere_gsgentleman.after.0",
+      "voice": "class:gentleman#2",
+      "file": "class+gentleman#2/world+olivine_lighthouse_2f.everywhere_gsgentleman.after.0.ogg",
+      "textHash": "a90e8579",
+      "fileHash": "85aaf50e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1755413694
+    },
+    {
+      "key": "world:olivine_lighthouse_2f.everywhere_gsgentleman.before.0",
+      "voice": "class:gentleman#2",
+      "file": "class+gentleman#2/world+olivine_lighthouse_2f.everywhere_gsgentleman.before.0.ogg",
+      "textHash": "2134b91c",
+      "fileHash": "26e8ca1c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1113454073
     },
     {
       "key": "world:seven_island_tanoby_ruins.gentleman.after.0",
@@ -22845,6 +23187,24 @@
       "seed": 1261350235
     },
     {
+      "key": "world:vermilion_gym.t06gym0101_gsgentleman.after.0",
+      "voice": "class:gentleman#2",
+      "file": "class+gentleman#2/world+vermilion_gym.t06gym0101_gsgentleman.after.0.ogg",
+      "textHash": "4caee7bd",
+      "fileHash": "32f7f308",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 543183222
+    },
+    {
+      "key": "world:vermilion_gym.t06gym0101_gsgentleman.before.0",
+      "voice": "class:gentleman#2",
+      "file": "class+gentleman#2/world+vermilion_gym.t06gym0101_gsgentleman.before.0.ogg",
+      "textHash": "a275c745",
+      "fileHash": "37ed133d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 297947249
+    },
+    {
       "key": "world:akala_route_4.gentleman.after.0",
       "voice": "class:gentleman#3",
       "file": "class+gentleman#3/world+akala_route_4.gentleman.after.0.ogg",
@@ -22861,6 +23221,24 @@
       "fileHash": "a643f8c1",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1096329130
+    },
+    {
+      "key": "world:johto_route_8.r08_gsgentleman.after.0",
+      "voice": "class:gentleman#3",
+      "file": "class+gentleman#3/world+johto_route_8.r08_gsgentleman.after.0.ogg",
+      "textHash": "4a9eeb2d",
+      "fileHash": "f1797911",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 796228505
+    },
+    {
+      "key": "world:johto_route_8.r08_gsgentleman.before.0",
+      "voice": "class:gentleman#3",
+      "file": "class+gentleman#3/world+johto_route_8.r08_gsgentleman.before.0.ogg",
+      "textHash": "186498bd",
+      "fileHash": "a4c90389",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 688191088
     },
     {
       "key": "world:mossdeep_city_gym.gentleman.after.0",
@@ -23005,6 +23383,24 @@
       "fileHash": "6234eab8",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1510641143
+    },
+    {
+      "key": "world:ss_aqua_1f_southeast_rooms.p01r0303_gsgentleman.after.0",
+      "voice": "class:gentleman#3",
+      "file": "class+gentleman#3/world+ss_aqua_1f_southeast_rooms.p01r0303_gsgentleman.after.0.ogg",
+      "textHash": "0d783008",
+      "fileHash": "4228bab1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 456065204
+    },
+    {
+      "key": "world:ss_aqua_1f_southeast_rooms.p01r0303_gsgentleman.before.0",
+      "voice": "class:gentleman#3",
+      "file": "class+gentleman#3/world+ss_aqua_1f_southeast_rooms.p01r0303_gsgentleman.before.0.ogg",
+      "textHash": "411ba58b",
+      "fileHash": "401eaf97",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2112223459
     },
     {
       "key": "world:ss_tidal_rooms.gentleman.after.0",
@@ -23167,6 +23563,24 @@
       "fileHash": "a0a15063",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1147995107
+    },
+    {
+      "key": "world:vermilion_gym.t06gym0101_gsman2.after.0",
+      "voice": "class:guitarist#2",
+      "file": "class+guitarist#2/world+vermilion_gym.t06gym0101_gsman2.after.0.ogg",
+      "textHash": "104bc6b0",
+      "fileHash": "33a58d51",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1925523659
+    },
+    {
+      "key": "world:vermilion_gym.t06gym0101_gsman2.before.0",
+      "voice": "class:guitarist#2",
+      "file": "class+guitarist#2/world+vermilion_gym.t06gym0101_gsman2.before.0.ogg",
+      "textHash": "3b2c6516",
+      "fileHash": "8452eea7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1456327622
     },
     {
       "key": "world:virbank_city_gym_2.2.after.0",
@@ -23383,6 +23797,24 @@
       "fileHash": "01888f47",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1646483820
+    },
+    {
+      "key": "world:johto_route_3.r03_mount_2.after.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+johto_route_3.r03_mount_2.after.0.ogg",
+      "textHash": "8f0584ae",
+      "fileHash": "247491b6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1413635996
+    },
+    {
+      "key": "world:johto_route_3.r03_mount_2.before.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+johto_route_3.r03_mount_2.before.0.ogg",
+      "textHash": "661f960e",
+      "fileHash": "f1b2bca1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1893478539
     },
     {
       "key": "world:kalos_route_15.hiker.after.0",
@@ -23637,6 +24069,24 @@
       "seed": 173899102
     },
     {
+      "key": "world:route_10_south.r10r0101_mount_2.after.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+route_10_south.r10r0101_mount_2.after.0.ogg",
+      "textHash": "cfc5f425",
+      "fileHash": "c3325d94",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1123059847
+    },
+    {
+      "key": "world:route_10_south.r10r0101_mount_2.before.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+route_10_south.r10r0101_mount_2.before.0.ogg",
+      "textHash": "63159596",
+      "fileHash": "39d60ee8",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 270511714
+    },
+    {
       "key": "world:route_114.hiker.after.0",
       "voice": "class:hiker#1",
       "file": "class+hiker#1/world+route_114.hiker.after.0.ogg",
@@ -23709,6 +24159,60 @@
       "seed": 177238583
     },
     {
+      "key": "world:route_45.r45_mount_2_3.after.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+route_45.r45_mount_2_3.after.0.ogg",
+      "textHash": "4ad134d7",
+      "fileHash": "d47d301b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1890888443
+    },
+    {
+      "key": "world:route_45.r45_mount_2_3.before.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+route_45.r45_mount_2_3.before.0.ogg",
+      "textHash": "4d32263e",
+      "fileHash": "16ff1406",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1640044534
+    },
+    {
+      "key": "world:route_46.r46_mount_2.after.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+route_46.r46_mount_2.after.0.ogg",
+      "textHash": "deb7f2d0",
+      "fileHash": "e3e483c6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 48308141
+    },
+    {
+      "key": "world:route_46.r46_mount_2.before.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+route_46.r46_mount_2.before.0.ogg",
+      "textHash": "e4cc5d2c",
+      "fileHash": "17699500",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1595631924
+    },
+    {
+      "key": "world:route_47.r47_mount_2_2.after.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+route_47.r47_mount_2_2.after.0.ogg",
+      "textHash": "cb373447",
+      "fileHash": "159a8c6b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 137728932
+    },
+    {
+      "key": "world:route_47.r47_mount_2_2.before.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+route_47.r47_mount_2_2.before.0.ogg",
+      "textHash": "fe4af603",
+      "fileHash": "9b05d539",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1268475731
+    },
+    {
       "key": "world:six_island_ruin_valley.hiker_4.after.0",
       "voice": "class:hiker#1",
       "file": "class+hiker#1/world+six_island_ruin_valley.hiker_4.after.0.ogg",
@@ -23725,6 +24229,24 @@
       "fileHash": "f1422a02",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 603333816
+    },
+    {
+      "key": "world:ss_aqua_1f_southwest_rooms.p01r0304_mount_2.after.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+ss_aqua_1f_southwest_rooms.p01r0304_mount_2.after.0.ogg",
+      "textHash": "8d1b135f",
+      "fileHash": "e3313898",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1933209138
+    },
+    {
+      "key": "world:ss_aqua_1f_southwest_rooms.p01r0304_mount_2.before.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+ss_aqua_1f_southwest_rooms.p01r0304_mount_2.before.0.ogg",
+      "textHash": "1e1b6cea",
+      "fileHash": "a8b935a0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 305250909
     },
     {
       "key": "world:terminus_cave.anselme.after.0",
@@ -23761,6 +24283,24 @@
       "fileHash": "e7cceb4c",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1554084913
+    },
+    {
+      "key": "world:union_cave_b1f.d25r0102_mount_2.after.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+union_cave_b1f.d25r0102_mount_2.after.0.ogg",
+      "textHash": "0c4a7bf6",
+      "fileHash": "15178752",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1557730370
+    },
+    {
+      "key": "world:union_cave_b1f.d25r0102_mount_2.before.0",
+      "voice": "class:hiker#1",
+      "file": "class+hiker#1/world+union_cave_b1f.d25r0102_mount_2.before.0.ogg",
+      "textHash": "0d88883b",
+      "fileHash": "1bca92e1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1399960045
     },
     {
       "key": "world:vast_poni_canyon.nalani.after.0",
@@ -23815,6 +24355,42 @@
       "fileHash": "35421860",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 247749568
+    },
+    {
+      "key": "world:johto_route_3.r03_mount_2_2.after.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+johto_route_3.r03_mount_2_2.after.0.ogg",
+      "textHash": "424794ef",
+      "fileHash": "58f9d637",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 468439317
+    },
+    {
+      "key": "world:johto_route_3.r03_mount_2_2.before.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+johto_route_3.r03_mount_2_2.before.0.ogg",
+      "textHash": "e9728c2d",
+      "fileHash": "988056ea",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 378895708
+    },
+    {
+      "key": "world:johto_route_9.r09_mount_2_2.after.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+johto_route_9.r09_mount_2_2.after.0.ogg",
+      "textHash": "7782a5c2",
+      "fileHash": "e9d2e106",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1654206037
+    },
+    {
+      "key": "world:johto_route_9.r09_mount_2_2.before.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+johto_route_9.r09_mount_2_2.before.0.ogg",
+      "textHash": "64f42103",
+      "fileHash": "3d9a3d08",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 355480476
     },
     {
       "key": "world:lavaridge_town_gym_b1f.eli.after.0",
@@ -24123,6 +24699,24 @@
       "seed": 1334007426
     },
     {
+      "key": "world:route_45.r45_mount_2.after.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+route_45.r45_mount_2.after.0.ogg",
+      "textHash": "022d3927",
+      "fileHash": "060b65ce",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2026641
+    },
+    {
+      "key": "world:route_45.r45_mount_2.before.0",
+      "voice": "class:hiker#2",
+      "file": "class+hiker#2/world+route_45.r45_mount_2.before.0.ogg",
+      "textHash": "c39d74bf",
+      "fileHash": "d6879291",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2035725768
+    },
+    {
       "key": "world:route_9.hiker_3.after.0",
       "voice": "class:hiker#2",
       "file": "class+hiker#2/world+route_9.hiker_3.after.0.ogg",
@@ -24429,6 +25023,42 @@
       "seed": 835565376
     },
     {
+      "key": "world:johto_route_13.r13_mount_2.after.0",
+      "voice": "class:hiker#3",
+      "file": "class+hiker#3/world+johto_route_13.r13_mount_2.after.0.ogg",
+      "textHash": "1aa35232",
+      "fileHash": "4fbc2d11",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1551373112
+    },
+    {
+      "key": "world:johto_route_13.r13_mount_2.before.0",
+      "voice": "class:hiker#3",
+      "file": "class+hiker#3/world+johto_route_13.r13_mount_2.before.0.ogg",
+      "textHash": "dee9fdc2",
+      "fileHash": "03033582",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 140308295
+    },
+    {
+      "key": "world:johto_route_9.r09_mount_2.after.0",
+      "voice": "class:hiker#3",
+      "file": "class+hiker#3/world+johto_route_9.r09_mount_2.after.0.ogg",
+      "textHash": "bbd08f43",
+      "fileHash": "a8564f5c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1322360668
+    },
+    {
+      "key": "world:johto_route_9.r09_mount_2.before.0",
+      "voice": "class:hiker#3",
+      "file": "class+hiker#3/world+johto_route_9.r09_mount_2.before.0.ogg",
+      "textHash": "04041210",
+      "fileHash": "b557b824",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 989547083
+    },
+    {
       "key": "world:kalos_route_10.hiker.after.0",
       "voice": "class:hiker#3",
       "file": "class+hiker#3/world+kalos_route_10.hiker.after.0.ogg",
@@ -24627,6 +25257,42 @@
       "seed": 1948988974
     },
     {
+      "key": "world:route_33.r33_mount_2.after.0",
+      "voice": "class:hiker#3",
+      "file": "class+hiker#3/world+route_33.r33_mount_2.after.0.ogg",
+      "textHash": "f00b4209",
+      "fileHash": "b00cd6ad",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2136388977
+    },
+    {
+      "key": "world:route_33.r33_mount_2.before.0",
+      "voice": "class:hiker#3",
+      "file": "class+hiker#3/world+route_33.r33_mount_2.before.0.ogg",
+      "textHash": "599f127e",
+      "fileHash": "6fb8a9e7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 291522856
+    },
+    {
+      "key": "world:route_45.r45_mount_2_4.after.0",
+      "voice": "class:hiker#3",
+      "file": "class+hiker#3/world+route_45.r45_mount_2_4.after.0.ogg",
+      "textHash": "11f9c6ed",
+      "fileHash": "19290381",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1288082966
+    },
+    {
+      "key": "world:route_45.r45_mount_2_4.before.0",
+      "voice": "class:hiker#3",
+      "file": "class+hiker#3/world+route_45.r45_mount_2_4.before.0.ogg",
+      "textHash": "2a937b62",
+      "fileHash": "5f013778",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1474919313
+    },
+    {
       "key": "world:route_9.hiker.after.0",
       "voice": "class:hiker#3",
       "file": "class+hiker#3/world+route_9.hiker.after.0.ogg",
@@ -24733,6 +25399,60 @@
       "fileHash": "fe434087",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 799473470
+    },
+    {
+      "key": "world:union_cave_1f.d25r0101_mount_2.after.0",
+      "voice": "class:hiker#3",
+      "file": "class+hiker#3/world+union_cave_1f.d25r0101_mount_2.after.0.ogg",
+      "textHash": "6d7b4bdb",
+      "fileHash": "372f54cd",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 86422067
+    },
+    {
+      "key": "world:union_cave_1f.d25r0101_mount_2.before.0",
+      "voice": "class:hiker#3",
+      "file": "class+hiker#3/world+union_cave_1f.d25r0101_mount_2.before.0.ogg",
+      "textHash": "ef37ab16",
+      "fileHash": "c44683fb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1313818830
+    },
+    {
+      "key": "world:union_cave_1f.d25r0101_mount_2_2.after.0",
+      "voice": "class:hiker#3",
+      "file": "class+hiker#3/world+union_cave_1f.d25r0101_mount_2_2.after.0.ogg",
+      "textHash": "219cb555",
+      "fileHash": "0278092e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1379033318
+    },
+    {
+      "key": "world:union_cave_1f.d25r0101_mount_2_2.before.0",
+      "voice": "class:hiker#3",
+      "file": "class+hiker#3/world+union_cave_1f.d25r0101_mount_2_2.before.0.ogg",
+      "textHash": "2e2b7707",
+      "fileHash": "f88504a9",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1602091937
+    },
+    {
+      "key": "world:union_cave_b1f.d25r0102_mount_2_2.after.0",
+      "voice": "class:hiker#3",
+      "file": "class+hiker#3/world+union_cave_b1f.d25r0102_mount_2_2.after.0.ogg",
+      "textHash": "389cb379",
+      "fileHash": "5dd4fe57",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 756644387
+    },
+    {
+      "key": "world:union_cave_b1f.d25r0102_mount_2_2.before.0",
+      "voice": "class:hiker#3",
+      "file": "class+hiker#3/world+union_cave_b1f.d25r0102_mount_2_2.before.0.ogg",
+      "textHash": "d296f26b",
+      "fileHash": "c1b97fbf",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2085716798
     },
     {
       "key": "world:wayward_cave_1f.hiker_lorenzo.after.0",
@@ -24879,6 +25599,24 @@
       "seed": 16878089
     },
     {
+      "key": "world:vermilion_gym.t06gym0101_juggrer.after.0",
+      "voice": "class:juggler#1",
+      "file": "class+juggler#1/world+vermilion_gym.t06gym0101_juggrer.after.0.ogg",
+      "textHash": "8497663a",
+      "fileHash": "84438f61",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 757181075
+    },
+    {
+      "key": "world:vermilion_gym.t06gym0101_juggrer.before.0",
+      "voice": "class:juggler#1",
+      "file": "class+juggler#1/world+vermilion_gym.t06gym0101_juggrer.before.0.ogg",
+      "textHash": "683efd91",
+      "fileHash": "d0cd824c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 121315246
+    },
+    {
       "key": "world:fuchsia_city_gym.rocker_2.after.0",
       "voice": "class:juggler#2",
       "file": "class+juggler#2/world+fuchsia_city_gym.rocker_2.after.0.ogg",
@@ -24969,6 +25707,24 @@
       "seed": 965276201
     },
     {
+      "key": "world:ss_aqua_b1f.p01r0307_juggrer.after.0",
+      "voice": "class:juggler#2",
+      "file": "class+juggler#2/world+ss_aqua_b1f.p01r0307_juggrer.after.0.ogg",
+      "textHash": "9a8ca268",
+      "fileHash": "ccec9208",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1883222793
+    },
+    {
+      "key": "world:ss_aqua_b1f.p01r0307_juggrer.before.0",
+      "voice": "class:juggler#2",
+      "file": "class+juggler#2/world+ss_aqua_b1f.p01r0307_juggrer.before.0.ogg",
+      "textHash": "3e7e10a0",
+      "fileHash": "2eb47dda",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 22226848
+    },
+    {
       "key": "world:fuchsia_city_gym.rocker.after.0",
       "voice": "class:juggler#3",
       "file": "class+juggler#3/world+fuchsia_city_gym.rocker.after.0.ogg",
@@ -25003,6 +25759,24 @@
       "fileHash": "3fa8d37c",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 976193502
+    },
+    {
+      "key": "world:route_35.r35_juggrer.after.0",
+      "voice": "class:juggler#3",
+      "file": "class+juggler#3/world+route_35.r35_juggrer.after.0.ogg",
+      "textHash": "4a7b1986",
+      "fileHash": "859f04f9",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2128782841
+    },
+    {
+      "key": "world:route_35.r35_juggrer.before.0",
+      "voice": "class:juggler#3",
+      "file": "class+juggler#3/world+route_35.r35_juggrer.before.0.ogg",
+      "textHash": "2a06b4e2",
+      "fileHash": "d7ece209",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 456564944
     },
     {
       "key": "world:five_island_resort_gorgeous.woman_2_2.after.0",
@@ -25320,6 +26094,42 @@
       "seed": 1353899654
     },
     {
+      "key": "world:johto_route_25.r25_gsgirl1.after.0",
+      "voice": "class:lass#1",
+      "file": "class+lass#1/world+johto_route_25.r25_gsgirl1.after.0.ogg",
+      "textHash": "d132867e",
+      "fileHash": "a19807bc",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1739085679
+    },
+    {
+      "key": "world:johto_route_25.r25_gsgirl1.before.0",
+      "voice": "class:lass#1",
+      "file": "class+lass#1/world+johto_route_25.r25_gsgirl1.before.0.ogg",
+      "textHash": "a44b0dfd",
+      "fileHash": "c5873321",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 919085770
+    },
+    {
+      "key": "world:johto_route_25.r25_gsgirl1_2.after.0",
+      "voice": "class:lass#1",
+      "file": "class+lass#1/world+johto_route_25.r25_gsgirl1_2.after.0.ogg",
+      "textHash": "c1bf2d05",
+      "fileHash": "51b81beb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2137256682
+    },
+    {
+      "key": "world:johto_route_25.r25_gsgirl1_2.before.0",
+      "voice": "class:lass#1",
+      "file": "class+lass#1/world+johto_route_25.r25_gsgirl1_2.before.0.ogg",
+      "textHash": "8ac52257",
+      "fileHash": "13a2ca39",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 388071893
+    },
+    {
       "key": "world:kalos_route_12.lass.after.0",
       "voice": "class:lass#1",
       "file": "class+lass#1/world+kalos_route_12.lass.after.0.ogg",
@@ -25464,6 +26274,24 @@
       "seed": 815363296
     },
     {
+      "key": "world:national_park.d22r0101_gsgirl1_2.after.0",
+      "voice": "class:lass#1",
+      "file": "class+lass#1/world+national_park.d22r0101_gsgirl1_2.after.0.ogg",
+      "textHash": "d030ac81",
+      "fileHash": "0cfa993a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 432528472
+    },
+    {
+      "key": "world:national_park.d22r0101_gsgirl1_2.before.0",
+      "voice": "class:lass#1",
+      "file": "class+lass#1/world+national_park.d22r0101_gsgirl1_2.before.0.ogg",
+      "textHash": "ba405a98",
+      "fileHash": "372b93b3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1985294183
+    },
+    {
       "key": "world:pinwheel_forest_2.27.after.0",
       "voice": "class:lass#1",
       "file": "class+lass#1/world+pinwheel_forest_2.27.after.0.ogg",
@@ -25570,6 +26398,24 @@
       "fileHash": "8bea5c14",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1594309846
+    },
+    {
+      "key": "world:route_38.r38_gsgirl1.after.0",
+      "voice": "class:lass#1",
+      "file": "class+lass#1/world+route_38.r38_gsgirl1.after.0.ogg",
+      "textHash": "f6c76a6a",
+      "fileHash": "3750afea",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1306050338
+    },
+    {
+      "key": "world:route_38.r38_gsgirl1.before.0",
+      "voice": "class:lass#1",
+      "file": "class+lass#1/world+route_38.r38_gsgirl1.before.0.ogg",
+      "textHash": "c9d8821b",
+      "fileHash": "eccbdb7d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 985372109
     },
     {
       "key": "world:six_island_pattern_bush.lass.after.0",
@@ -25806,6 +26652,24 @@
       "seed": 904420363
     },
     {
+      "key": "world:johto_route_25.r25_gsgirl1_3.after.0",
+      "voice": "class:lass#2",
+      "file": "class+lass#2/world+johto_route_25.r25_gsgirl1_3.after.0.ogg",
+      "textHash": "fe881d10",
+      "fileHash": "5627e8d9",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 360654889
+    },
+    {
+      "key": "world:johto_route_25.r25_gsgirl1_3.before.0",
+      "voice": "class:lass#2",
+      "file": "class+lass#2/world+johto_route_25.r25_gsgirl1_3.before.0.ogg",
+      "textHash": "bfe7bcbf",
+      "fileHash": "06e01688",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 258363328
+    },
+    {
       "key": "world:kalos_route_10.lass.after.0",
       "voice": "class:lass#2",
       "file": "class+lass#2/world+kalos_route_10.lass.after.0.ogg",
@@ -25858,6 +26722,24 @@
       "fileHash": "6edc1c3b",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1844143031
+    },
+    {
+      "key": "world:olivine_lighthouse_4f.d27r0105_gsgirl1.after.0",
+      "voice": "class:lass#2",
+      "file": "class+lass#2/world+olivine_lighthouse_4f.d27r0105_gsgirl1.after.0.ogg",
+      "textHash": "9c2261cf",
+      "fileHash": "9fa25294",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1227009307
+    },
+    {
+      "key": "world:olivine_lighthouse_4f.d27r0105_gsgirl1.before.0",
+      "voice": "class:lass#2",
+      "file": "class+lass#2/world+olivine_lighthouse_4f.d27r0105_gsgirl1.before.0.ogg",
+      "textHash": "79817f36",
+      "fileHash": "3270e298",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 590773654
     },
     {
       "key": "world:route_102.lass.after.0",
@@ -26119,6 +27001,60 @@
       "fileHash": "97c747e2",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 2058720348
+    },
+    {
+      "key": "world:celadon_gym.t07gym0101_gsgirl1.after.0",
+      "voice": "class:lass#3",
+      "file": "class+lass#3/world+celadon_gym.t07gym0101_gsgirl1.after.0.ogg",
+      "textHash": "e67f3107",
+      "fileHash": "7172eaab",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 734154178
+    },
+    {
+      "key": "world:celadon_gym.t07gym0101_gsgirl1.before.0",
+      "voice": "class:lass#3",
+      "file": "class+lass#3/world+celadon_gym.t07gym0101_gsgirl1.before.0.ogg",
+      "textHash": "e2a188cd",
+      "fileHash": "fdaf1bed",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 211236461
+    },
+    {
+      "key": "world:goldenrod_gym.t25gym0101_gsgirl1.after.0",
+      "voice": "class:lass#3",
+      "file": "class+lass#3/world+goldenrod_gym.t25gym0101_gsgirl1.after.0.ogg",
+      "textHash": "89c69e1b",
+      "fileHash": "9a3b458e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1509015744
+    },
+    {
+      "key": "world:goldenrod_gym.t25gym0101_gsgirl1.before.0",
+      "voice": "class:lass#3",
+      "file": "class+lass#3/world+goldenrod_gym.t25gym0101_gsgirl1.before.0.ogg",
+      "textHash": "084e8844",
+      "fileHash": "e13a136f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1110978639
+    },
+    {
+      "key": "world:goldenrod_gym.t25gym0101_gsgirl1_2.after.0",
+      "voice": "class:lass#3",
+      "file": "class+lass#3/world+goldenrod_gym.t25gym0101_gsgirl1_2.after.0.ogg",
+      "textHash": "3fc42b05",
+      "fileHash": "5cf27bab",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1374205137
+    },
+    {
+      "key": "world:goldenrod_gym.t25gym0101_gsgirl1_2.before.0",
+      "voice": "class:lass#3",
+      "file": "class+lass#3/world+goldenrod_gym.t25gym0101_gsgirl1_2.before.0.ogg",
+      "textHash": "40854318",
+      "fileHash": "bd70bdfe",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 101355784
     },
     {
       "key": "world:kalae_bay.mele.after.0",
@@ -27066,6 +28002,96 @@
       "seed": 1741372022
     },
     {
+      "key": "world:johto_route_13.r13_picnicgirl_2_2.after.0",
+      "voice": "class:picnicker#1",
+      "file": "class+picnicker#1/world+johto_route_13.r13_picnicgirl_2_2.after.0.ogg",
+      "textHash": "6b912a78",
+      "fileHash": "6f3b481e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1222979206
+    },
+    {
+      "key": "world:johto_route_13.r13_picnicgirl_2_2.before.0",
+      "voice": "class:picnicker#1",
+      "file": "class+picnicker#1/world+johto_route_13.r13_picnicgirl_2_2.before.0.ogg",
+      "textHash": "b5fe153d",
+      "fileHash": "198fce76",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 713565121
+    },
+    {
+      "key": "world:johto_route_20.w20_picnicgirl_2_2.after.0",
+      "voice": "class:picnicker#1",
+      "file": "class+picnicker#1/world+johto_route_20.w20_picnicgirl_2_2.after.0.ogg",
+      "textHash": "21d786df",
+      "fileHash": "f28f060d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1160380995
+    },
+    {
+      "key": "world:johto_route_20.w20_picnicgirl_2_2.before.0",
+      "voice": "class:picnicker#1",
+      "file": "class+picnicker#1/world+johto_route_20.w20_picnicgirl_2_2.before.0.ogg",
+      "textHash": "e9c60a1e",
+      "fileHash": "2feaa9b0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 992818782
+    },
+    {
+      "key": "world:johto_route_4.r04_picnicgirl_2.after.0",
+      "voice": "class:picnicker#1",
+      "file": "class+picnicker#1/world+johto_route_4.r04_picnicgirl_2.after.0.ogg",
+      "textHash": "7b79dbe0",
+      "fileHash": "95c8db5b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 565759611
+    },
+    {
+      "key": "world:johto_route_4.r04_picnicgirl_2.before.0",
+      "voice": "class:picnicker#1",
+      "file": "class+picnicker#1/world+johto_route_4.r04_picnicgirl_2.before.0.ogg",
+      "textHash": "b9134d08",
+      "fileHash": "9e7d7364",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 189069942
+    },
+    {
+      "key": "world:johto_route_6.r06_picnicgirl_2.after.0",
+      "voice": "class:picnicker#1",
+      "file": "class+picnicker#1/world+johto_route_6.r06_picnicgirl_2.after.0.ogg",
+      "textHash": "326d53d5",
+      "fileHash": "2f5a5f7f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 336619387
+    },
+    {
+      "key": "world:johto_route_6.r06_picnicgirl_2.before.0",
+      "voice": "class:picnicker#1",
+      "file": "class+picnicker#1/world+johto_route_6.r06_picnicgirl_2.before.0.ogg",
+      "textHash": "b6dac155",
+      "fileHash": "cff1d637",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 187356534
+    },
+    {
+      "key": "world:johto_route_9.r09_picnicgirl_2_2.after.0",
+      "voice": "class:picnicker#1",
+      "file": "class+picnicker#1/world+johto_route_9.r09_picnicgirl_2_2.after.0.ogg",
+      "textHash": "e10830d6",
+      "fileHash": "15599ef0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2064904506
+    },
+    {
+      "key": "world:johto_route_9.r09_picnicgirl_2_2.before.0",
+      "voice": "class:picnicker#1",
+      "file": "class+picnicker#1/world+johto_route_9.r09_picnicgirl_2_2.before.0.ogg",
+      "textHash": "d2c4e65e",
+      "fileHash": "7c7ed7ce",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 659894309
+    },
+    {
       "key": "world:kalos_route_16.constance.after.0",
       "voice": "class:picnicker#1",
       "file": "class+picnicker#1/world+kalos_route_16.constance.after.0.ogg",
@@ -27354,6 +28380,24 @@
       "seed": 109559187
     },
     {
+      "key": "world:celadon_gym.t07gym0101_picnicgirl_2.after.0",
+      "voice": "class:picnicker#2",
+      "file": "class+picnicker#2/world+celadon_gym.t07gym0101_picnicgirl_2.after.0.ogg",
+      "textHash": "e494884f",
+      "fileHash": "bc67b107",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1438312544
+    },
+    {
+      "key": "world:celadon_gym.t07gym0101_picnicgirl_2.before.0",
+      "voice": "class:picnicker#2",
+      "file": "class+picnicker#2/world+celadon_gym.t07gym0101_picnicgirl_2.before.0.ogg",
+      "textHash": "a98130fb",
+      "fileHash": "ccdc0173",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1107017583
+    },
+    {
       "key": "world:fortree_city_gym.picnicker.after.0",
       "voice": "class:picnicker#2",
       "file": "class+picnicker#2/world+fortree_city_gym.picnicker.after.0.ogg",
@@ -27606,6 +28650,42 @@
       "seed": 1073717448
     },
     {
+      "key": "world:route_34.r34_picnicgirl_2.after.0",
+      "voice": "class:picnicker#2",
+      "file": "class+picnicker#2/world+route_34.r34_picnicgirl_2.after.0.ogg",
+      "textHash": "5dfb6ddc",
+      "fileHash": "07629e4d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 750033168
+    },
+    {
+      "key": "world:route_34.r34_picnicgirl_2.before.0",
+      "voice": "class:picnicker#2",
+      "file": "class+picnicker#2/world+route_34.r34_picnicgirl_2.before.0.ogg",
+      "textHash": "7f83af87",
+      "fileHash": "1e4ec5d0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 379063391
+    },
+    {
+      "key": "world:route_43.r43_picnicgirl_2.after.0",
+      "voice": "class:picnicker#2",
+      "file": "class+picnicker#2/world+route_43.r43_picnicgirl_2.after.0.ogg",
+      "textHash": "9b40a21f",
+      "fileHash": "f4146671",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 561530864
+    },
+    {
+      "key": "world:route_43.r43_picnicgirl_2.before.0",
+      "voice": "class:picnicker#2",
+      "file": "class+picnicker#2/world+route_43.r43_picnicgirl_2.before.0.ogg",
+      "textHash": "37cd376a",
+      "fileHash": "4807f1ac",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2033414591
+    },
+    {
       "key": "world:route_6.picnicker.after.0",
       "voice": "class:picnicker#2",
       "file": "class+picnicker#2/world+route_6.picnicker.after.0.ogg",
@@ -27694,6 +28774,78 @@
       "fileHash": "7e4fccaa",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1188282530
+    },
+    {
+      "key": "world:johto_route_13.r13_picnicgirl_2.after.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+johto_route_13.r13_picnicgirl_2.after.0.ogg",
+      "textHash": "81156e10",
+      "fileHash": "cbf0ab5a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 5695635
+    },
+    {
+      "key": "world:johto_route_13.r13_picnicgirl_2.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+johto_route_13.r13_picnicgirl_2.before.0.ogg",
+      "textHash": "17aedebe",
+      "fileHash": "6772985d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 67877294
+    },
+    {
+      "key": "world:johto_route_20.w20_picnicgirl_2.after.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+johto_route_20.w20_picnicgirl_2.after.0.ogg",
+      "textHash": "c0f8b00a",
+      "fileHash": "73ba69b8",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 244281250
+    },
+    {
+      "key": "world:johto_route_20.w20_picnicgirl_2.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+johto_route_20.w20_picnicgirl_2.before.0.ogg",
+      "textHash": "858e387c",
+      "fileHash": "75ca0ee8",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 441675597
+    },
+    {
+      "key": "world:johto_route_4.r04_picnicgirl_2_2.after.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+johto_route_4.r04_picnicgirl_2_2.after.0.ogg",
+      "textHash": "27dd60f8",
+      "fileHash": "1b2724c0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1708529758
+    },
+    {
+      "key": "world:johto_route_4.r04_picnicgirl_2_2.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+johto_route_4.r04_picnicgirl_2_2.before.0.ogg",
+      "textHash": "9f6862d6",
+      "fileHash": "a09eb965",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1222963993
+    },
+    {
+      "key": "world:johto_route_9.r09_picnicgirl_2.after.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+johto_route_9.r09_picnicgirl_2.after.0.ogg",
+      "textHash": "ca4ef092",
+      "fileHash": "8c690875",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 510905919
+    },
+    {
+      "key": "world:johto_route_9.r09_picnicgirl_2.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+johto_route_9.r09_picnicgirl_2.before.0.ogg",
+      "textHash": "c6ed0898",
+      "fileHash": "506ab888",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 59232218
     },
     {
       "key": "world:rock_tunnel_b1f.picnicker.after.0",
@@ -27966,6 +29118,42 @@
       "seed": 1183327239
     },
     {
+      "key": "world:route_35.r35_picnicgirl_2.after.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_35.r35_picnicgirl_2.after.0.ogg",
+      "textHash": "6e1b3c16",
+      "fileHash": "3aa2ad4f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1702173244
+    },
+    {
+      "key": "world:route_35.r35_picnicgirl_2.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_35.r35_picnicgirl_2.before.0.ogg",
+      "textHash": "6bf1be4a",
+      "fileHash": "f6622a92",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 821578283
+    },
+    {
+      "key": "world:route_35.r35_picnicgirl_2_2.after.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_35.r35_picnicgirl_2_2.after.0.ogg",
+      "textHash": "0aec8a0b",
+      "fileHash": "b619be31",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 180133749
+    },
+    {
+      "key": "world:route_35.r35_picnicgirl_2_2.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+route_35.r35_picnicgirl_2_2.before.0.ogg",
+      "textHash": "a455ab0c",
+      "fileHash": "13478618",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 807251772
+    },
+    {
       "key": "world:route_9.picnicker.after.0",
       "voice": "class:picnicker#3",
       "file": "class+picnicker#3/world+route_9.picnicker.after.0.ogg",
@@ -28000,6 +29188,24 @@
       "fileHash": "d0561308",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 123178651
+    },
+    {
+      "key": "world:ss_aqua_b1f.p01r0307_picnicgirl_2.after.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+ss_aqua_b1f.p01r0307_picnicgirl_2.after.0.ogg",
+      "textHash": "250ddf0e",
+      "fileHash": "a608aead",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1161748748
+    },
+    {
+      "key": "world:ss_aqua_b1f.p01r0307_picnicgirl_2.before.0",
+      "voice": "class:picnicker#3",
+      "file": "class+picnicker#3/world+ss_aqua_b1f.p01r0307_picnicgirl_2.before.0.ogg",
+      "textHash": "dc480bc2",
+      "fileHash": "e07bf6da",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1564507771
     },
     {
       "key": "world:five_island_water_labyrinth.woman_2.after.0",
@@ -29568,6 +30774,24 @@
       "seed": 2003339760
     },
     {
+      "key": "world:route_34.r34_policeman.after.0",
+      "voice": "class:policeman#2",
+      "file": "class+policeman#2/world+route_34.r34_policeman.after.0.ogg",
+      "textHash": "fa9c6b0a",
+      "fileHash": "11d001d7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 349770435
+    },
+    {
+      "key": "world:route_34.r34_policeman.before.0",
+      "voice": "class:policeman#2",
+      "file": "class+policeman#2/world+route_34.r34_policeman.before.0.ogg",
+      "textHash": "4f461118",
+      "fileHash": "80cddcac",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 734277598
+    },
+    {
       "key": "world:route_212_north.policeman_bobby.after.0",
       "voice": "class:policeman#3",
       "file": "class+policeman#3/world+route_212_north.policeman_bobby.after.0.ogg",
@@ -29584,6 +30808,24 @@
       "fileHash": "11df7c95",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1352418631
+    },
+    {
+      "key": "world:route_35.r35_policeman.after.0",
+      "voice": "class:policeman#3",
+      "file": "class+policeman#3/world+route_35.r35_policeman.after.0.ogg",
+      "textHash": "f4d20baf",
+      "fileHash": "ab706c5d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 344135519
+    },
+    {
+      "key": "world:route_35.r35_policeman.before.0",
+      "voice": "class:policeman#3",
+      "file": "class+policeman#3/world+route_35.r35_policeman.before.0.ogg",
+      "textHash": "72db76e5",
+      "fileHash": "a52b4a60",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 319880698
     },
     {
       "key": "map:AnistarCity_Gym.kalos_psychic_aurele.after.0",
@@ -31449,6 +32691,24 @@
       "seed": 497397264
     },
     {
+      "key": "world:ss_aqua_b1f.p01r0307_seaman_2_2.after.0",
+      "voice": "class:sailor#1",
+      "file": "class+sailor#1/world+ss_aqua_b1f.p01r0307_seaman_2_2.after.0.ogg",
+      "textHash": "b0855415",
+      "fileHash": "16825646",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1683920256
+    },
+    {
+      "key": "world:ss_aqua_b1f.p01r0307_seaman_2_2.before.0",
+      "voice": "class:sailor#1",
+      "file": "class+sailor#1/world+ss_aqua_b1f.p01r0307_seaman_2_2.before.0.ogg",
+      "textHash": "1078d575",
+      "fileHash": "3e34c58a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 785892879
+    },
+    {
       "key": "world:abandoned_ship_corridors_b1f.sailor.after.0",
       "voice": "class:sailor#2",
       "file": "class+sailor#2/world+abandoned_ship_corridors_b1f.sailor.after.0.ogg",
@@ -31483,6 +32743,24 @@
       "fileHash": "c149f42c",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 2064527385
+    },
+    {
+      "key": "world:olivine_lighthouse_3f.everywhere_seaman_2.after.0",
+      "voice": "class:sailor#2",
+      "file": "class+sailor#2/world+olivine_lighthouse_3f.everywhere_seaman_2.after.0.ogg",
+      "textHash": "1cfc56b8",
+      "fileHash": "2b81f77f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1129322514
+    },
+    {
+      "key": "world:olivine_lighthouse_3f.everywhere_seaman_2.before.0",
+      "voice": "class:sailor#2",
+      "file": "class+sailor#2/world+olivine_lighthouse_3f.everywhere_seaman_2.before.0.ogg",
+      "textHash": "17edc8f0",
+      "fileHash": "a243983b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1096924477
     },
     {
       "key": "world:route_108.sailor.after.0",
@@ -31557,6 +32835,42 @@
       "seed": 947639271
     },
     {
+      "key": "world:route_38.r38_seaman_2.after.0",
+      "voice": "class:sailor#2",
+      "file": "class+sailor#2/world+route_38.r38_seaman_2.after.0.ogg",
+      "textHash": "a7fd2f8d",
+      "fileHash": "0219ef17",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1029135585
+    },
+    {
+      "key": "world:route_38.r38_seaman_2.before.0",
+      "voice": "class:sailor#2",
+      "file": "class+sailor#2/world+route_38.r38_seaman_2.before.0.ogg",
+      "textHash": "e8e57004",
+      "fileHash": "c0b447f8",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 177951064
+    },
+    {
+      "key": "world:route_39.r39_seaman_2.after.0",
+      "voice": "class:sailor#2",
+      "file": "class+sailor#2/world+route_39.r39_seaman_2.after.0.ogg",
+      "textHash": "af4d42b0",
+      "fileHash": "2e325040",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 901688501
+    },
+    {
+      "key": "world:route_39.r39_seaman_2.before.0",
+      "voice": "class:sailor#2",
+      "file": "class+sailor#2/world+route_39.r39_seaman_2.before.0.ogg",
+      "textHash": "dad73b6c",
+      "fileHash": "80beb447",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 23631484
+    },
+    {
       "key": "world:ss_anne_b1f_room_2.sailor.after.0",
       "voice": "class:sailor#2",
       "file": "class+sailor#2/world+ss_anne_b1f_room_2.sailor.after.0.ogg",
@@ -31593,6 +32907,42 @@
       "seed": 1313988366
     },
     {
+      "key": "world:ss_aqua_b1f.p01r0307_seaman_2_3.after.0",
+      "voice": "class:sailor#2",
+      "file": "class+sailor#2/world+ss_aqua_b1f.p01r0307_seaman_2_3.after.0.ogg",
+      "textHash": "e5bce480",
+      "fileHash": "83472757",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 684511551
+    },
+    {
+      "key": "world:ss_aqua_b1f.p01r0307_seaman_2_3.before.0",
+      "voice": "class:sailor#2",
+      "file": "class+sailor#2/world+ss_aqua_b1f.p01r0307_seaman_2_3.before.0.ogg",
+      "textHash": "7cbd1a78",
+      "fileHash": "53b1fafc",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1302825178
+    },
+    {
+      "key": "world:ss_aqua_b1f.p01r0307_seaman_2_4.after.0",
+      "voice": "class:sailor#2",
+      "file": "class+sailor#2/world+ss_aqua_b1f.p01r0307_seaman_2_4.after.0.ogg",
+      "textHash": "8a545fbd",
+      "fileHash": "716d7095",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 469705378
+    },
+    {
+      "key": "world:ss_aqua_b1f.p01r0307_seaman_2_4.before.0",
+      "voice": "class:sailor#2",
+      "file": "class+sailor#2/world+ss_aqua_b1f.p01r0307_seaman_2_4.before.0.ogg",
+      "textHash": "13a7bfef",
+      "fileHash": "78c02d7e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1093285965
+    },
+    {
       "key": "world:ss_tidal_lower_deck.sailor.after.0",
       "voice": "class:sailor#2",
       "file": "class+sailor#2/world+ss_tidal_lower_deck.sailor.after.0.ogg",
@@ -31627,6 +32977,78 @@
       "fileHash": "32aca411",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 2027908947
+    },
+    {
+      "key": "world:cerulean_gym.t04gym0101_seaman_2.after.0",
+      "voice": "class:sailor#3",
+      "file": "class+sailor#3/world+cerulean_gym.t04gym0101_seaman_2.after.0.ogg",
+      "textHash": "6a210479",
+      "fileHash": "c62fe29e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 685397619
+    },
+    {
+      "key": "world:cerulean_gym.t04gym0101_seaman_2.before.0",
+      "voice": "class:sailor#3",
+      "file": "class+sailor#3/world+cerulean_gym.t04gym0101_seaman_2.before.0.ogg",
+      "textHash": "e985d288",
+      "fileHash": "cb1adcd6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1589389326
+    },
+    {
+      "key": "world:cerulean_gym.t04gym0101_seaman_2_2.after.0",
+      "voice": "class:sailor#3",
+      "file": "class+sailor#3/world+cerulean_gym.t04gym0101_seaman_2_2.after.0.ogg",
+      "textHash": "39c96205",
+      "fileHash": "e497322a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2024523430
+    },
+    {
+      "key": "world:cerulean_gym.t04gym0101_seaman_2_2.before.0",
+      "voice": "class:sailor#3",
+      "file": "class+sailor#3/world+cerulean_gym.t04gym0101_seaman_2_2.before.0.ogg",
+      "textHash": "2f3394a3",
+      "fileHash": "2e16a5d1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1637156961
+    },
+    {
+      "key": "world:olivine_lighthouse_5f.d27r0106_seaman_2.after.0",
+      "voice": "class:sailor#3",
+      "file": "class+sailor#3/world+olivine_lighthouse_5f.d27r0106_seaman_2.after.0.ogg",
+      "textHash": "c8027ebe",
+      "fileHash": "5b660178",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1966715996
+    },
+    {
+      "key": "world:olivine_lighthouse_5f.d27r0106_seaman_2.before.0",
+      "voice": "class:sailor#3",
+      "file": "class+sailor#3/world+olivine_lighthouse_5f.d27r0106_seaman_2.before.0.ogg",
+      "textHash": "f1899ee1",
+      "fileHash": "819089b5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 819222859
+    },
+    {
+      "key": "world:olivine_lighthouse_5f.d27r0106_seaman_2_2.after.0",
+      "voice": "class:sailor#3",
+      "file": "class+sailor#3/world+olivine_lighthouse_5f.d27r0106_seaman_2_2.after.0.ogg",
+      "textHash": "67aca0d6",
+      "fileHash": "f6428fe5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1733020501
+    },
+    {
+      "key": "world:olivine_lighthouse_5f.d27r0106_seaman_2_2.before.0",
+      "voice": "class:sailor#3",
+      "file": "class+sailor#3/world+olivine_lighthouse_5f.d27r0106_seaman_2_2.before.0.ogg",
+      "textHash": "09714f7d",
+      "fileHash": "648d3071",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2052938396
     },
     {
       "key": "world:route_134.sailor_2.after.0",
@@ -32925,6 +34347,24 @@
       "seed": 224432167
     },
     {
+      "key": "world:johto_seafoam_islands_b2f.everywhere_skierw.after.0",
+      "voice": "class:skier#1",
+      "file": "class+skier#1/world+johto_seafoam_islands_b2f.everywhere_skierw.after.0.ogg",
+      "textHash": "58d6a93a",
+      "fileHash": "5ec9d90c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1968017889
+    },
+    {
+      "key": "world:johto_seafoam_islands_b2f.everywhere_skierw.before.0",
+      "voice": "class:skier#1",
+      "file": "class+skier#1/world+johto_seafoam_islands_b2f.everywhere_skierw.before.0.ogg",
+      "textHash": "a514b16e",
+      "fileHash": "9af49501",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 590397528
+    },
+    {
       "key": "world:route_216.skier_andrea.after.0",
       "voice": "class:skier#1",
       "file": "class+skier#1/world+route_216.skier_andrea.after.0.ogg",
@@ -32977,6 +34417,42 @@
       "fileHash": "ffa0da91",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 330233897
+    },
+    {
+      "key": "world:mahogany_gym_leader_room.t28gym0101_skierw.after.0",
+      "voice": "class:skier#2",
+      "file": "class+skier#2/world+mahogany_gym_leader_room.t28gym0101_skierw.after.0.ogg",
+      "textHash": "8b2877f7",
+      "fileHash": "2c5288f2",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1580464391
+    },
+    {
+      "key": "world:mahogany_gym_leader_room.t28gym0101_skierw.before.0",
+      "voice": "class:skier#2",
+      "file": "class+skier#2/world+mahogany_gym_leader_room.t28gym0101_skierw.before.0.ogg",
+      "textHash": "46a12de4",
+      "fileHash": "ab1f8285",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2068432866
+    },
+    {
+      "key": "world:mahogany_gym_room_2.everywhere_skierw.after.0",
+      "voice": "class:skier#2",
+      "file": "class+skier#2/world+mahogany_gym_room_2.everywhere_skierw.after.0.ogg",
+      "textHash": "b5a9a91c",
+      "fileHash": "73825976",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1305076437
+    },
+    {
+      "key": "world:mahogany_gym_room_2.everywhere_skierw.before.0",
+      "voice": "class:skier#2",
+      "file": "class+skier#2/world+mahogany_gym_room_2.everywhere_skierw.before.0.ogg",
+      "textHash": "6aec057f",
+      "fileHash": "17ba8404",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1390172444
     },
     {
       "key": "world:route_217.skier_bjorn.after.0",
@@ -33204,6 +34680,24 @@
       "seed": 998545526
     },
     {
+      "key": "world:johto_route_8.r08_gsassistantm_2.after.0",
+      "voice": "class:super_nerd#1",
+      "file": "class+super_nerd#1/world+johto_route_8.r08_gsassistantm_2.after.0.ogg",
+      "textHash": "917eee2e",
+      "fileHash": "50d60112",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 642712518
+    },
+    {
+      "key": "world:johto_route_8.r08_gsassistantm_2.before.0",
+      "voice": "class:super_nerd#1",
+      "file": "class+super_nerd#1/world+johto_route_8.r08_gsassistantm_2.before.0.ogg",
+      "textHash": "969a1354",
+      "fileHash": "dd4166d6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1606755841
+    },
+    {
       "key": "world:mt_moon_1f.scientist.after.0",
       "voice": "class:super_nerd#1",
       "file": "class+super_nerd#1/world+mt_moon_1f.scientist.after.0.ogg",
@@ -33265,6 +34759,132 @@
       "fileHash": "16262941",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1630414056
+    },
+    {
+      "key": "world:goldenrod_tunnel_b1f.d37r0102_gsassistantm.after.0",
+      "voice": "class:super_nerd#2",
+      "file": "class+super_nerd#2/world+goldenrod_tunnel_b1f.d37r0102_gsassistantm.after.0.ogg",
+      "textHash": "1276648d",
+      "fileHash": "482be67c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1726393038
+    },
+    {
+      "key": "world:goldenrod_tunnel_b1f.d37r0102_gsassistantm.before.0",
+      "voice": "class:super_nerd#2",
+      "file": "class+super_nerd#2/world+goldenrod_tunnel_b1f.d37r0102_gsassistantm.before.0.ogg",
+      "textHash": "a59e64b4",
+      "fileHash": "00e58dae",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1322470473
+    },
+    {
+      "key": "world:goldenrod_tunnel_b1f.d37r0102_gsassistantm_2.after.0",
+      "voice": "class:super_nerd#2",
+      "file": "class+super_nerd#2/world+goldenrod_tunnel_b1f.d37r0102_gsassistantm_2.after.0.ogg",
+      "textHash": "bbf8fe44",
+      "fileHash": "cf3fd81d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1674449703
+    },
+    {
+      "key": "world:goldenrod_tunnel_b1f.d37r0102_gsassistantm_2.before.0",
+      "voice": "class:super_nerd#2",
+      "file": "class+super_nerd#2/world+goldenrod_tunnel_b1f.d37r0102_gsassistantm_2.before.0.ogg",
+      "textHash": "d3278641",
+      "fileHash": "0d95cfce",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 534216706
+    },
+    {
+      "key": "world:johto_route_25.r25_gsassistantm.after.0",
+      "voice": "class:super_nerd#2",
+      "file": "class+super_nerd#2/world+johto_route_25.r25_gsassistantm.after.0.ogg",
+      "textHash": "41514325",
+      "fileHash": "3ee2cab7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1066121307
+    },
+    {
+      "key": "world:johto_route_25.r25_gsassistantm.before.0",
+      "voice": "class:super_nerd#2",
+      "file": "class+super_nerd#2/world+johto_route_25.r25_gsassistantm.before.0.ogg",
+      "textHash": "8fb6ce10",
+      "fileHash": "4b5a669d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1697706454
+    },
+    {
+      "key": "world:johto_route_8.r08_gsassistantm.after.0",
+      "voice": "class:super_nerd#2",
+      "file": "class+super_nerd#2/world+johto_route_8.r08_gsassistantm.after.0.ogg",
+      "textHash": "5862890c",
+      "fileHash": "05147565",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1685967955
+    },
+    {
+      "key": "world:johto_route_8.r08_gsassistantm.before.0",
+      "voice": "class:super_nerd#2",
+      "file": "class+super_nerd#2/world+johto_route_8.r08_gsassistantm.before.0.ogg",
+      "textHash": "533f6757",
+      "fileHash": "f10ca053",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 498342510
+    },
+    {
+      "key": "world:mount_mortar_1f_back.everywhere_gsassistantm.after.0",
+      "voice": "class:super_nerd#2",
+      "file": "class+super_nerd#2/world+mount_mortar_1f_back.everywhere_gsassistantm.after.0.ogg",
+      "textHash": "c6526145",
+      "fileHash": "2d91e7ae",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 46974139
+    },
+    {
+      "key": "world:mount_mortar_1f_back.everywhere_gsassistantm.before.0",
+      "voice": "class:super_nerd#2",
+      "file": "class+super_nerd#2/world+mount_mortar_1f_back.everywhere_gsassistantm.before.0.ogg",
+      "textHash": "ced8f88b",
+      "fileHash": "dfb9b186",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 17764022
+    },
+    {
+      "key": "world:mount_mortar_2f.everywhere_gsassistantm.after.0",
+      "voice": "class:super_nerd#2",
+      "file": "class+super_nerd#2/world+mount_mortar_2f.everywhere_gsassistantm.after.0.ogg",
+      "textHash": "f254cfc7",
+      "fileHash": "fc7e7e59",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1303040938
+    },
+    {
+      "key": "world:mount_mortar_2f.everywhere_gsassistantm.before.0",
+      "voice": "class:super_nerd#2",
+      "file": "class+super_nerd#2/world+mount_mortar_2f.everywhere_gsassistantm.before.0.ogg",
+      "textHash": "1ea2274f",
+      "fileHash": "45f3f2f9",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 769315733
+    },
+    {
+      "key": "world:ss_aqua_1f_northwest_rooms.p01r0306_gsassistantm.after.0",
+      "voice": "class:super_nerd#2",
+      "file": "class+super_nerd#2/world+ss_aqua_1f_northwest_rooms.p01r0306_gsassistantm.after.0.ogg",
+      "textHash": "c4ce91b2",
+      "fileHash": "22df371d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1137819197
+    },
+    {
+      "key": "world:ss_aqua_1f_northwest_rooms.p01r0306_gsassistantm.before.0",
+      "voice": "class:super_nerd#2",
+      "file": "class+super_nerd#2/world+ss_aqua_1f_northwest_rooms.p01r0306_gsassistantm.before.0.ogg",
+      "textHash": "055ac5f4",
+      "fileHash": "fc925bc3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1745088516
     },
     {
       "key": "script:cinnabar_island_gym.Quiz6#3.0",
@@ -34176,6 +35796,60 @@
       "seed": 451251559
     },
     {
+      "key": "world:cerulean_gym.t04gym0101_gsswimmerw_3.after.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+cerulean_gym.t04gym0101_gsswimmerw_3.after.0.ogg",
+      "textHash": "ea6cebb3",
+      "fileHash": "57a5471d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 232937170
+    },
+    {
+      "key": "world:cerulean_gym.t04gym0101_gsswimmerw_3.before.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+cerulean_gym.t04gym0101_gsswimmerw_3.before.0.ogg",
+      "textHash": "ecb38b05",
+      "fileHash": "83cfbe6a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1094281725
+    },
+    {
+      "key": "world:johto_route_20.w20_gsswimmerw.after.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+johto_route_20.w20_gsswimmerw.after.0.ogg",
+      "textHash": "f9d984fa",
+      "fileHash": "f6b44e30",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1391962060
+    },
+    {
+      "key": "world:johto_route_20.w20_gsswimmerw.before.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+johto_route_20.w20_gsswimmerw.before.0.ogg",
+      "textHash": "7a2be1b6",
+      "fileHash": "468c73a9",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1511084859
+    },
+    {
+      "key": "world:johto_route_20.w20_gsswimmerw_3.after.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+johto_route_20.w20_gsswimmerw_3.after.0.ogg",
+      "textHash": "7456885f",
+      "fileHash": "a6cb349e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1982873670
+    },
+    {
+      "key": "world:johto_route_20.w20_gsswimmerw_3.before.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+johto_route_20.w20_gsswimmerw_3.before.0.ogg",
+      "textHash": "5917c7b4",
+      "fileHash": "19d79602",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 525820801
+    },
+    {
       "key": "world:route_107.swimmer_f_2.after.0",
       "voice": "class:swimmer_f#1",
       "file": "class+swimmer_f#1/world+route_107.swimmer_f_2.after.0.ogg",
@@ -34410,6 +36084,42 @@
       "seed": 940467771
     },
     {
+      "key": "world:route_21.w21_gsswimmerw.after.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+route_21.w21_gsswimmerw.after.0.ogg",
+      "textHash": "ca4aa830",
+      "fileHash": "3f93f950",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1404441715
+    },
+    {
+      "key": "world:route_21.w21_gsswimmerw.before.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+route_21.w21_gsswimmerw.before.0.ogg",
+      "textHash": "6a52f443",
+      "fileHash": "c0388904",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1453867534
+    },
+    {
+      "key": "world:route_21.w21_gsswimmerw_2.after.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+route_21.w21_gsswimmerw_2.after.0.ogg",
+      "textHash": "d06b0742",
+      "fileHash": "107e4a74",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1096332454
+    },
+    {
+      "key": "world:route_21.w21_gsswimmerw_2.before.0",
+      "voice": "class:swimmer_f#1",
+      "file": "class+swimmer_f#1/world+route_21.w21_gsswimmerw_2.before.0.ogg",
+      "textHash": "eda44cdb",
+      "fileHash": "ac02abd6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1238348385
+    },
+    {
       "key": "world:six_island_water_path.swimmer_f_water.after.0",
       "voice": "class:swimmer_f#1",
       "file": "class+swimmer_f#1/world+six_island_water_path.swimmer_f_water.after.0.ogg",
@@ -34426,6 +36136,96 @@
       "fileHash": "e237b66a",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1556416406
+    },
+    {
+      "key": "world:cerulean_gym.t04gym0101_gsswimmerw.after.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+cerulean_gym.t04gym0101_gsswimmerw.after.0.ogg",
+      "textHash": "0a9363d7",
+      "fileHash": "0ad5eec3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1680465216
+    },
+    {
+      "key": "world:cerulean_gym.t04gym0101_gsswimmerw.before.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+cerulean_gym.t04gym0101_gsswimmerw.before.0.ogg",
+      "textHash": "d901b48b",
+      "fileHash": "e626b07f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1485639119
+    },
+    {
+      "key": "world:cerulean_gym.t04gym0101_gsswimmerw_2.after.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+cerulean_gym.t04gym0101_gsswimmerw_2.after.0.ogg",
+      "textHash": "7cea58b2",
+      "fileHash": "7e4f1049",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2038523217
+    },
+    {
+      "key": "world:cerulean_gym.t04gym0101_gsswimmerw_2.before.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+cerulean_gym.t04gym0101_gsswimmerw_2.before.0.ogg",
+      "textHash": "8ab15497",
+      "fileHash": "c047a288",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1533569672
+    },
+    {
+      "key": "world:johto_route_19.w19_gsswimmerw.after.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+johto_route_19.w19_gsswimmerw.after.0.ogg",
+      "textHash": "7726cb3f",
+      "fileHash": "0c0c7255",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1693808680
+    },
+    {
+      "key": "world:johto_route_19.w19_gsswimmerw.before.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+johto_route_19.w19_gsswimmerw.before.0.ogg",
+      "textHash": "e511432e",
+      "fileHash": "82d0760a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 758533431
+    },
+    {
+      "key": "world:johto_route_20.w20_gsswimmerw_2.after.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+johto_route_20.w20_gsswimmerw_2.after.0.ogg",
+      "textHash": "c788fe4b",
+      "fileHash": "3d281c72",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1541822725
+    },
+    {
+      "key": "world:johto_route_20.w20_gsswimmerw_2.before.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+johto_route_20.w20_gsswimmerw_2.before.0.ogg",
+      "textHash": "21182b27",
+      "fileHash": "83eaf8d1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 457994252
+    },
+    {
+      "key": "world:johto_route_20.w20_gsswimmerw_4.after.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+johto_route_20.w20_gsswimmerw_4.after.0.ogg",
+      "textHash": "a4a21160",
+      "fileHash": "43f9b2a0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 528490987
+    },
+    {
+      "key": "world:johto_route_20.w20_gsswimmerw_4.before.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+johto_route_20.w20_gsswimmerw_4.before.0.ogg",
+      "textHash": "b432783c",
+      "fileHash": "0f68bb85",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1350973286
     },
     {
       "key": "world:one_island_kindle_road.swimmer_f_water.after.0",
@@ -34588,6 +36388,78 @@
       "fileHash": "2e490368",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1171270316
+    },
+    {
+      "key": "world:route_21.w21_gsswimmerw_3.after.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+route_21.w21_gsswimmerw_3.after.0.ogg",
+      "textHash": "58816175",
+      "fileHash": "e37c96e4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 125799397
+    },
+    {
+      "key": "world:route_21.w21_gsswimmerw_3.before.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+route_21.w21_gsswimmerw_3.before.0.ogg",
+      "textHash": "60356dc9",
+      "fileHash": "64caf905",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 636174060
+    },
+    {
+      "key": "world:route_41.w41_gsswimmerw.after.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+route_41.w41_gsswimmerw.after.0.ogg",
+      "textHash": "bf271580",
+      "fileHash": "6a91b8ad",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 729194555
+    },
+    {
+      "key": "world:route_41.w41_gsswimmerw.before.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+route_41.w41_gsswimmerw.before.0.ogg",
+      "textHash": "4aa8c92a",
+      "fileHash": "b9144ea4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 74684726
+    },
+    {
+      "key": "world:route_41.w41_gsswimmerw_2.after.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+route_41.w41_gsswimmerw_2.after.0.ogg",
+      "textHash": "91df931f",
+      "fileHash": "9d02669a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1103494558
+    },
+    {
+      "key": "world:route_41.w41_gsswimmerw_2.before.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+route_41.w41_gsswimmerw_2.before.0.ogg",
+      "textHash": "6b0efc1b",
+      "fileHash": "2e623ec9",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 724378969
+    },
+    {
+      "key": "world:route_41.w41_gsswimmerw_4.after.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+route_41.w41_gsswimmerw_4.after.0.ogg",
+      "textHash": "2283f418",
+      "fileHash": "4c891a2a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1332316804
+    },
+    {
+      "key": "world:route_41.w41_gsswimmerw_4.before.0",
+      "voice": "class:swimmer_f#2",
+      "file": "class+swimmer_f#2/world+route_41.w41_gsswimmerw_4.before.0.ogg",
+      "textHash": "8023a5d5",
+      "fileHash": "6da66548",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1892547635
     },
     {
       "key": "world:three_island_bond_bridge.swimmer_f_water.after.0",
