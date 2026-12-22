@@ -25,6 +25,24 @@
           "Bun venit la Gara din Wedgehurst. Trenurile spre Zona Sălbatică și Motostoke pleacă de pe peron."
         ]
       }
+    },
+    "armor_line_clerk": {
+      "name": {
+        "en": [
+          "Isle Line Attendant"
+        ],
+        "text": [
+          "Însoțitoarea liniei"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The Isle of Armor's line leaves from the far platform."
+        ],
+        "text": [
+          "Linia spre Isle of Armor pleacă de la peronul din capăt."
+        ]
+      }
     }
   },
   "signs": {}

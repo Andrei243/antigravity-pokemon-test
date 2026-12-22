@@ -1,0 +1,51 @@
+{
+  "people": {
+    "lowlands_student": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Lift the stone, walk ten steps, put it down. Then lift it and bring it back. The Master says one day I'll see why."
+        ],
+        "text": [
+          "Ridică piatra, mergi zece pași, pune-o jos. Apoi ridic-o și adu-o înapoi. Maestrul zice că într-o zi o să văd de ce."
+        ]
+      }
+    },
+    "armor_bryn": {
+      "dialog": {
+        "en": [
+          "These are the only hills on the isle I like. Low ones! Battle?",
+          "Even my losses are gentle out here."
+        ],
+        "text": [
+          "Astea sunt singurele dealuri de pe insulă care-mi plac. Joase! O luptă?",
+          "Aici până și înfrângerile mele sunt blânde."
+        ]
+      },
+      "before": {
+        "en": [
+          "These are the only hills on the isle I like. Low ones! Battle?"
+        ],
+        "text": [
+          "Astea sunt singurele dealuri de pe insulă care-mi plac. Joase! O luptă?"
+        ]
+      },
+      "after": {
+        "en": [
+          "Even my losses are gentle out here."
+        ],
+        "text": [
+          "Aici până și înfrângerile mele sunt blânde."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

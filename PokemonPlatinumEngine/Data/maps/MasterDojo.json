@@ -1,0 +1,241 @@
+{
+  "name": "MasterDojo",
+  "displayName": "Master Dojo",
+  "bgmTrack": "galar/stadium",
+  "interior": "Gym",
+  "trees": "Round",
+  "battleArena": "Gym",
+  "arenaType": "Fighting",
+  "width": 17,
+  "height": 16,
+  "ground": [
+    "#################",
+    "#################",
+    "#################",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "########D########"
+  ],
+  "solid": [
+    "#################",
+    "#################",
+    "#################",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "########.########"
+  ],
+  "props": [
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 15,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 14,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 15,
+      "y": 14,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Bookshelf",
+      "x": 3,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Bookshelf",
+      "x": 4,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 3,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 3,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 13,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 13,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Painting",
+      "x": 7,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Painting",
+      "x": 9,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Window",
+      "x": 11,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 8,
+      "y": 14,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 8,
+      "sourceY": 15,
+      "targetMap": "IsleOfArmor",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "honey",
+      "name": "Honey",
+      "npcType": "honey",
+      "x": 12,
+      "y": 5,
+      "facing": "Down",
+      "dialog": [
+        "Honey: Sit, sit! Shoes off, bowls out. Your Pokémon first, then you.",
+        "Honey: ...There! Full bellies and bright eyes, the lot of them."
+      ],
+      "isHealingNurse": true,
+      "script": "Honey"
+    },
+    {
+      "id": "mustard",
+      "name": "Mustard",
+      "npcType": "mustard",
+      "x": 8,
+      "y": 5,
+      "facing": "Down",
+      "dialog": [
+        "Mustard: Hoho! There you are."
+      ],
+      "script": "Mustard",
+      "shownBy": "FLAG_GALAR_MUSTARD_IN_DOJO"
+    },
+    {
+      "id": "klara",
+      "name": "Klara",
+      "npcType": "klara",
+      "x": 4,
+      "y": 6,
+      "facing": "Right",
+      "script": "Klara",
+      "shownBy": "FLAG_GALAR_KLARA_AT_DOJO"
+    },
+    {
+      "id": "avery",
+      "name": "Avery",
+      "npcType": "avery",
+      "x": 4,
+      "y": 6,
+      "facing": "Right",
+      "script": "Avery",
+      "shownBy": "FLAG_GALAR_AVERY_AT_DOJO"
+    },
+    {
+      "id": "dojo_student_1",
+      "name": "Dojo Student",
+      "npcType": "blackbelt",
+      "x": 3,
+      "y": 9,
+      "facing": "Right",
+      "dialog": [
+        "Mornings we train. Afternoons we train. Evenings, Honey's curry. I came for the training. I stayed for the evenings."
+      ]
+    },
+    {
+      "id": "dojo_student_2",
+      "name": "Dojo Student",
+      "npcType": "blackbelt",
+      "x": 13,
+      "y": 9,
+      "facing": "Left",
+      "dialog": [
+        "They say the Master was the Champion for eighteen years. Ask him and he'll tell you he was the caretaker."
+      ]
+    },
+    {
+      "id": "dojo_student_3",
+      "name": "Dojo Student",
+      "npcType": "lass",
+      "x": 12,
+      "y": 12,
+      "facing": "Left",
+      "dialog": [
+        "There's a bear cub that comes to the back door at night for scraps. The Master pretends he hasn't seen it. I pretend I haven't seen him feed it."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

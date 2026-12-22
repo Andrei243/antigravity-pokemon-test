@@ -9,7 +9,8 @@ namespace PokemonPlatinumEngine.OpenWorld;
 
 /// <summary>
 /// The open maps the game's data makes (plan 33 · GL1, the first region whose file says <c>"field": "open"</c>): each
-/// open region's <c>Data/world3d/&lt;folder&gt;/world.json</c>, read for its maps' names alone (cheap, and safe to ask
+/// open region's <c>Data/world3d/&lt;folder&gt;/world.json</c> (and of each further folder that names the region,
+/// <see cref="FoldersOf"/>), read for its maps' names alone (cheap, and safe to ask
 /// from anywhere: a grid room whose way out leads to an open map is told apart from one that leads to a grid map, which
 /// <c>MapDatabase.Get</c> would answer with the map of Sinnoh), and loaded whole with their places and baked land
 /// (<see cref="Load"/>, fresh maps each time, as the game's own engine and a test each want theirs, or
@@ -30,6 +31,33 @@ public static class OpenRegions
         return File.Exists(world) ? Path.GetDirectoryName(world) : null;
     }
 
+    /// <summary>
+    /// Every folder an open region's land is described and baked in (plan 33 · GL8): its own first
+    /// (<see cref="FolderOf"/>), then each other folder of <c>Data/world3d</c> whose <c>world.json</c> names it as its
+    /// <c>region</c>, in the order of their names. A folder is one bake with an extent, a horizon and a navigation mesh of
+    /// its own, so an island far from the rest (the Isle of Armor) is one of its own and nothing of the region's first
+    /// bake moves for it. None for a region that isn't open.
+    /// </summary>
+    public static IReadOnlyList<string> FoldersOf(Region region)
+    {
+        if (FolderOf(region) is not { } own) return Array.Empty<string>();
+        var folders = new List<string> { own };
+        foreach (string name in DataLayers.FoldersIn("world3d"))
+        {
+            if (string.Equals(name, region.Folder, StringComparison.OrdinalIgnoreCase)) continue;
+            if (string.Equals(RegionOfFolder(name), region.Id, StringComparison.OrdinalIgnoreCase))
+                folders.Add(Path.GetDirectoryName(GameDataFiles.PathOf($"world3d/{name}/world.json"))!);
+        }
+        return folders;
+    }
+
+    /// <summary>The id of the region a folder of <c>Data/world3d</c> says it belongs to (its <c>world.json</c>'s <c>region</c>); null where it has no such file.</summary>
+    public static string? RegionOfFolder(string name)
+    {
+        string path = GameDataFiles.PathOf($"world3d/{name}/world.json");
+        return File.Exists(path) ? JsonSerializer.Deserialize<OpenRegionIndexFile>(File.ReadAllText(path), GameDataFiles.Json)?.Region : null;
+    }
+
     /// <summary>Every open map's name, to the id of the region it belongs to.</summary>
     public static IReadOnlyDictionary<string, string> MapNames
     {
@@ -41,8 +69,8 @@ public static class OpenRegions
                 var found = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 var ofArea = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var region in RegionDatabase.All)
+                foreach (string folder in FoldersOf(region))
                 {
-                    if (FolderOf(region) is not { } folder) continue;
                     var index = JsonSerializer.Deserialize<OpenRegionIndexFile>(File.ReadAllText(Path.Combine(folder, "world.json")), GameDataFiles.Json);
                     foreach (var map in index?.Maps ?? new())
                     {
@@ -72,7 +100,7 @@ public static class OpenRegions
 
     /// <summary>An open region's maps read afresh, with their places and (where it is baked) their land.</summary>
     public static List<OpenMap> Load(Region region, bool withLand = true) =>
-        FolderOf(region) is { } folder ? OpenPlaceFiles.LoadRegion(folder, withLand) : new List<OpenMap>();
+        FoldersOf(region).SelectMany(folder => OpenPlaceFiles.LoadRegion(folder, withLand)).ToList();
 
     /// <summary>
     /// One open map of the data's, kept for everyone who only reads it (the walk of the whole game, the content check's

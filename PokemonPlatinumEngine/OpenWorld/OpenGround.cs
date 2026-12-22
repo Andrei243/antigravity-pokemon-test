@@ -126,7 +126,18 @@ public sealed class OpenGround
 
     /// <summary>A map's ground: its land's level 0, its boxes and water, and its trees' solid trunks.</summary>
     public static OpenGround Of(OpenMap map) =>
-        new(map.Land is { } land ? (x, z) => land.Chunk(x, z, 0) : null, map.Solids, map.Waters, map.Trees);
+        new(map.Land is { } land ? (x, z) => land.Chunk(x, z, 0) : null, map.Solids, map.Waters, map.Trees)
+        { baked = map.Land is { } whole ? whole.Has : null };
+
+    private Func<int, int, bool>? baked;
+
+    /// <summary>
+    /// Whether a column lies past the baked land (plan 33 · GL8: an island's sea runs on to the horizon as a picture, and
+    /// a body afloat stops where the bake does): no chunk of the land there and no water laid by hand. Never for a ground
+    /// with no baked land.
+    /// </summary>
+    public bool PastTheLand(double x, double z) =>
+        baked is { } has && !has(ChunkOf(x), ChunkOf(z)) && !waterBoxes.Exists(b => b.Holds(x, z));
 
     /// <summary>Whether there is any ground at all: a map with none (OW1's empty maps) is a place to stand, not to fall through.</summary>
     public bool HasAnything { get; }

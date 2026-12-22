@@ -1,0 +1,13 @@
+{
+  // The sea round the isle at nought, everywhere the land is under it (Workout Sea and its neighbours are one here), and
+  // the Soothing Wetlands' pools with the brook between them, over the hollows terrain/shape.json lays (plan 33 · GL8)
+  "sea": { "level": 0 },
+  "lakes": [
+    { "name": "the west pool", "polygon": [[-6, 4], [-9, 16], [-18, 25], [-30, 28], [-42, 25], [-51, 16], [-54, 4], [-51, -8], [-42, -17], [-30, -20], [-18, -17], [-9, -8]], "level": 1.6 },
+    { "name": "the east pool", "polygon": [[57, -22], [54, -10], [45, 0], [32, 3], [20, 0], [10, -10], [7, -22], [10, -34], [19, -44], [32, -47], [45, -44], [54, -35]], "level": 1.6 },
+    { "name": "the south pool", "polygon": [[47, 27], [45, 36], [39, 42], [30, 44], [22, 42], [15, 36], [13, 27], [15, 19], [21, 12], [30, 10], [39, 12], [45, 18]], "level": 1.6 }
+  ],
+  "rivers": [
+    { "name": "the brook between the pools", "points": [[-14, 1.6, 0], [0, 1.6, -8], [16, 1.6, -16]], "width": 5 }
+  ]
+}

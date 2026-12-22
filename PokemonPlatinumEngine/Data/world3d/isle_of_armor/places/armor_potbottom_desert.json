@@ -1,0 +1,44 @@
+{
+  // Potbottom Desert (plan 33 · GL8): a bowl of sand shut in between two ridges and the sea in the isle's south-east, dunes, two
+  // mesas and an arch of rock, come to through the Warm-Up Tunnel. Our own place.
+  "markers": [
+    { "name": "potbottom_desert", "at": [106, 2.95, 99], "yaw": 0 }
+  ],
+  "zones": [
+    {
+      "name": "desert_west",
+      "polygon": [[74, 94], [104, 104], [106, 136], [88, 132], [76, 142], [72, 120]],
+      "minY": 0, "maxY": 7,
+      "slots": [
+        { "species": "Sandile", "minLevel": 59, "maxLevel": 61, "weight": 16 },
+        { "species": "Krokorok", "minLevel": 61, "maxLevel": 63, "weight": 8 },
+        { "species": "Sandshrew", "minLevel": 58, "maxLevel": 60, "weight": 16 },
+        { "species": "Cubone", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Silicobra", "minLevel": 59, "maxLevel": 61, "weight": 14 },
+        { "species": "Krookodile", "minLevel": 63, "maxLevel": 64, "weight": 3 }
+      ],
+      "density": 2, "cap": 4
+    },
+    {
+      "name": "desert_east",
+      "polygon": [[110, 96], [150, 90], [150, 116], [134, 116], [122, 134], [108, 134]],
+      "minY": 0, "maxY": 7,
+      "slots": [
+        { "species": "Sandslash", "minLevel": 61, "maxLevel": 63, "weight": 8 },
+        { "species": "Marowak", "minLevel": 61, "maxLevel": 63, "weight": 8 },
+        { "species": "Sandaconda", "minLevel": 62, "maxLevel": 64, "weight": 5 },
+        { "species": "Dwebble", "minLevel": 59, "maxLevel": 61, "weight": 14 },
+        { "species": "Crustle", "minLevel": 62, "maxLevel": 64, "weight": 4 },
+        { "species": "Mandibuzz", "minLevel": 62, "maxLevel": 64, "weight": 3 },
+        { "species": "Braviary", "minLevel": 62, "maxLevel": 64, "weight": 3 },
+        { "species": "Skorupi", "minLevel": 59, "maxLevel": 61, "weight": 14 },
+        { "species": "Larvesta", "minLevel": 60, "maxLevel": 62, "weight": 2, "weather": ["Drought"] }
+      ],
+      "density": 2, "cap": 4
+    }
+  ],
+  "people": [
+    { "name": "armor_dylan", "at": [96, 3.03, 108], "yaw": 30, "trainer": "galar_hiker_dylan", "lines": ["I came looking for ruins. I found sand. Under it, more sand. Battle me before I dig again!", "Back to the sand, then."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "desert_student", "at": [118, 4.05, 100], "yaw": 300, "look": "blackbelt", "displayName": "Dojo Student", "lines": ["The sand holds the sun long after dark. We sleep out here before a trial. It's the best night's sleep on the isle."] }
+  ]
+}

@@ -2641,5 +2641,465 @@
         "personality": 1478832541
       }
     ]
+  },
+  // Plan 33 · GL8 (ours): the Isle of Armor's: Klara (Sword) and Avery (Shield) outside its station, Mustard's welcome in the
+  // Master Dojo, and twelve about the isle
+  {
+    "id": "galar_klara_1",
+    "name": "Klara",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 6200,
+    "party": [
+      {
+        "species": "Slowpoke",
+        "form": "Slowpoke-Galar",
+        "level": 61,
+        "ivScale": 20,
+        "personality": 3779851977
+      },
+      {
+        "species": "Skorupi",
+        "level": 61,
+        "ivScale": 20,
+        "personality": 188715412
+      },
+      {
+        "species": "Venipede",
+        "level": 61,
+        "ivScale": 20,
+        "personality": 1511935971
+      },
+      {
+        "species": "Toxicroak",
+        "level": 63,
+        "ivScale": 20,
+        "personality": 2969072614
+      }
+    ]
+  },
+  {
+    "id": "galar_avery_1",
+    "name": "Avery",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 6200,
+    "party": [
+      {
+        "species": "Slowpoke",
+        "form": "Slowpoke-Galar",
+        "level": 61,
+        "ivScale": 20,
+        "personality": 2293266957
+      },
+      {
+        "species": "Abra",
+        "level": 61,
+        "ivScale": 20,
+        "personality": 1766544392
+      },
+      {
+        "species": "Swoobat",
+        "level": 61,
+        "ivScale": 20,
+        "personality": 3448072135
+      },
+      {
+        "species": "Gardevoir",
+        "level": 63,
+        "ivScale": 20,
+        "personality": 4127031930
+      }
+    ]
+  },
+  {
+    "id": "galar_mustard_1",
+    "name": "Mustard",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 6600,
+    "party": [
+      {
+        "species": "Mienshao",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 2050305937
+      },
+      {
+        "species": "Luxray",
+        "level": 64,
+        "ivScale": 31,
+        "personality": 1195320252
+      },
+      {
+        "species": "Lycanroc",
+        "level": 66,
+        "ivScale": 31,
+        "personality": 2151459819
+      }
+    ]
+  },
+  {
+    "id": "galar_black_belt_gethin",
+    "name": "Gethin",
+    "class": "Black Belt",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1500,
+    "party": [
+      {
+        "species": "Machoke",
+        "level": 60,
+        "ivScale": 10,
+        "personality": 3052818510
+      },
+      {
+        "species": "Mienfoo",
+        "level": 61,
+        "ivScale": 10,
+        "personality": 1972247381
+      }
+    ]
+  },
+  {
+    "id": "galar_lass_tegan",
+    "name": "Tegan",
+    "class": "Lass",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 900,
+    "party": [
+      {
+        "species": "Buneary",
+        "level": 60,
+        "ivScale": 10,
+        "personality": 2128032944
+      },
+      {
+        "species": "Marill",
+        "level": 60,
+        "ivScale": 10,
+        "personality": 2441789519
+      },
+      {
+        "species": "Pikachu",
+        "level": 61,
+        "ivScale": 10,
+        "personality": 2966499682
+      }
+    ]
+  },
+  {
+    "id": "galar_battle_girl_carys",
+    "name": "Carys",
+    "class": "Battle Girl",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1000,
+    "party": [
+      {
+        "species": "Poliwrath",
+        "level": 61,
+        "ivScale": 10,
+        "personality": 1666023769
+      },
+      {
+        "species": "Croagunk",
+        "level": 60,
+        "ivScale": 10,
+        "personality": 3399023332
+      }
+    ]
+  },
+  {
+    "id": "galar_bug_catcher_osian",
+    "name": "Osian",
+    "class": "Bug Catcher",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 900,
+    "party": [
+      {
+        "species": "Dottler",
+        "level": 60,
+        "ivScale": 10,
+        "personality": 4201548019
+      },
+      {
+        "species": "Karrablast",
+        "level": 60,
+        "ivScale": 10,
+        "personality": 1582807478
+      },
+      {
+        "species": "Shelmet",
+        "level": 60,
+        "ivScale": 10,
+        "personality": 497542557
+      }
+    ]
+  },
+  {
+    "id": "galar_picnicker_elin",
+    "name": "Elin",
+    "class": "Picnicker",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 900,
+    "party": [
+      {
+        "species": "Petilil",
+        "level": 60,
+        "ivScale": 10,
+        "personality": 264710744
+      },
+      {
+        "species": "Fomantis",
+        "level": 60,
+        "ivScale": 10,
+        "personality": 2265131479
+      },
+      {
+        "species": "Lilligant",
+        "level": 62,
+        "ivScale": 10,
+        "personality": 1883422026
+      }
+    ]
+  },
+  {
+    "id": "galar_black_belt_rhodri",
+    "name": "Rhodri",
+    "class": "Black Belt",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1500,
+    "party": [
+      {
+        "species": "Clobbopus",
+        "level": 61,
+        "ivScale": 10,
+        "personality": 58199073
+      },
+      {
+        "species": "Pawniard",
+        "level": 61,
+        "ivScale": 10,
+        "personality": 1838528268
+      },
+      {
+        "species": "Grapploct",
+        "level": 62,
+        "ivScale": 10,
+        "personality": 1411647227
+      }
+    ]
+  },
+  {
+    "id": "galar_battle_girl_nia",
+    "name": "Nia",
+    "class": "Battle Girl",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1000,
+    "party": [
+      {
+        "species": "Rockruff",
+        "level": 60,
+        "ivScale": 10,
+        "personality": 2341359646
+      },
+      {
+        "species": "Scraggy",
+        "level": 61,
+        "ivScale": 10,
+        "personality": 3649239269
+      },
+      {
+        "species": "Mienfoo",
+        "level": 61,
+        "ivScale": 10,
+        "personality": 3315455232
+      }
+    ]
+  },
+  {
+    "id": "galar_black_belt_idris",
+    "name": "Idris",
+    "class": "Black Belt",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1500,
+    "party": [
+      {
+        "species": "Scrafty",
+        "level": 62,
+        "ivScale": 10,
+        "personality": 4115711071
+      },
+      {
+        "species": "Heracross",
+        "level": 62,
+        "ivScale": 10,
+        "personality": 219006514
+      }
+    ]
+  },
+  {
+    "id": "galar_battle_girl_mair",
+    "name": "Mair",
+    "class": "Battle Girl",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1000,
+    "party": [
+      {
+        "species": "Emolga",
+        "level": 62,
+        "ivScale": 10,
+        "personality": 3187404777
+      },
+      {
+        "species": "Hakamo-o",
+        "level": 62,
+        "ivScale": 10,
+        "personality": 2979133492
+      },
+      {
+        "species": "Mienshao",
+        "level": 63,
+        "ivScale": 10,
+        "personality": 2798732803
+      }
+    ]
+  },
+  {
+    "id": "galar_fisherman_huw",
+    "name": "Huw",
+    "class": "Fisherman",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1100,
+    "party": [
+      {
+        "species": "Remoraid",
+        "level": 60,
+        "ivScale": 10,
+        "personality": 3980374918
+      },
+      {
+        "species": "Seaking",
+        "level": 61,
+        "ivScale": 10,
+        "personality": 843609389
+      },
+      {
+        "species": "Whiscash",
+        "level": 62,
+        "ivScale": 10,
+        "personality": 439473320
+      }
+    ]
+  },
+  {
+    "id": "galar_hiker_bryn",
+    "name": "Bryn",
+    "class": "Hiker",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1100,
+    "party": [
+      {
+        "species": "Rhyhorn",
+        "level": 61,
+        "ivScale": 10,
+        "personality": 806989799
+      },
+      {
+        "species": "Miltank",
+        "level": 62,
+        "ivScale": 10,
+        "personality": 392293402
+      }
+    ]
+  },
+  {
+    "id": "galar_hiker_dylan",
+    "name": "Dylan",
+    "class": "Hiker",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1100,
+    "party": [
+      {
+        "species": "Sandslash",
+        "level": 61,
+        "ivScale": 10,
+        "personality": 2130988209
+      },
+      {
+        "species": "Marowak",
+        "level": 61,
+        "ivScale": 10,
+        "personality": 3816709724
+      },
+      {
+        "species": "Krokorok",
+        "level": 62,
+        "ivScale": 10,
+        "personality": 1517184523
+      }
+    ]
   }
 ]

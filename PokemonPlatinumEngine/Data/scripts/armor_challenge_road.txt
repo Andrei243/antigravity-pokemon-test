@@ -1,0 +1,8 @@
+# Challenge Road (plan 33 · GL8): the Tower of Waters' door at its top, shut until the Master sends his student in (GL8's
+# second session). Our own lines.
+
+
+script TowerOfWaters
+  text "Water runs down the door of the Tower of Waters without ever wetting the step. An open hand is carved in it."
+  text "It won't open. Perhaps the Master of the dojo knows how."
+  end

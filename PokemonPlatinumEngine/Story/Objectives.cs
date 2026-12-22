@@ -431,6 +431,11 @@ public static class Objectives
         // Plan 33 · GL7, part b: Sordward and Shielbert, Shielbert at Motostoke's stadium and Sordward at Hammerlocke's
         (746, "galarShielbert", s => s.Has("FLAG_GALAR_SHIELBERT_BEATEN"), false),
         (747, "galarSordward", s => s.Has("FLAG_GALAR_SORDWARD_BEATEN"), false),
+        // Plan 33 · GL8: the Isle of Armor by VAR_GALAR_ARMOR (armor_fields_of_honor.txt's header): the train from Wedgehurst,
+        // the version's rival outside the isle's station, the Master Dojo
+        (748, "galarArmorTrain", AtLeast("VAR_GALAR_ARMOR", 1), false),
+        (749, "galarArmorRival", AtLeast("VAR_GALAR_ARMOR", 2), false),
+        (750, "galarArmorDojo", AtLeast("VAR_GALAR_ARMOR", 3), false),
         (799, "galarFree", null, false));
 
     // Paldea (plan 34 · PD1): the first chapter, Cabo Poco to the academy's door in Mesagoza, by VAR_PALDEA_STORY

@@ -1,0 +1,71 @@
+{
+  // Challenge Beach (plan 33 · GL8): the isle's long west beach under the brawlers' ridge, where the dojo's students spar. Off it,
+  // at the end of a causeway of rock, the Tower of Darkness stands shut until the Master sends a student in (GL8's second session).
+  // Brawlers' Cave opens in the ridge at its north end. Our own place. Scripts: Data/scripts/armor_challenge_beach.txt
+  "markers": [
+    { "name": "challenge_beach", "at": [-94, 2.71, 34], "yaw": 270 },
+    { "name": "tower_of_darkness_back", "at": [-126, 3.26, 58], "yaw": 270 },
+    { "name": "brawlers_cave_south", "at": [-92, 3.16, -6], "yaw": 180 }
+  ],
+  "triggers": [
+    { "name": "tower_of_darkness_shut", "box": { "min": [-134.8, 4, 55.5], "max": [-132.4, 9, 60.5] }, "script": "TowerOfDarkness" }
+  ],
+  "solids": [
+    { "name": "the Tower of Darkness", "min": [-147, 4.6, 52.5], "max": [-135.8, 30, 63.7] },
+    { "name": "a training post on the beach", "min": [-98.6, 1.85, 35.4], "max": [-97.4, 3.85, 36.6] },
+    { "name": "a second post on the beach", "min": [-100.6, 1.29, 39.4], "max": [-99.4, 3.29, 40.6] },
+    { "name": "a third post on the beach", "min": [-98.6, 1.68, 43.4], "max": [-97.4, 3.68, 44.6] },
+    { "name": "a fingerpost over the beach", "min": [-86.2, 2.95, 33.8], "max": [-85.8, 6.75, 34.2] }
+  ],
+  "monuments": [
+    { "name": "the Tower of Darkness", "kind": "towerOfDarkness", "min": [-148.4, 4.6, 51.1], "max": [-134.4, 36, 65.1], "faces": "right" },
+    { "name": "a training post on the beach", "kind": "trainingPost", "min": [-98.6, 1.85, 35.4], "max": [-97.4, 3.85, 36.6] },
+    { "name": "a second post on the beach", "kind": "trainingPost", "min": [-100.6, 1.29, 39.4], "max": [-99.4, 3.29, 40.6] },
+    { "name": "a third post on the beach", "kind": "trainingPost", "min": [-98.6, 1.68, 43.4], "max": [-97.4, 3.68, 44.6] },
+    { "name": "a fingerpost over the beach", "kind": "signpost", "min": [-86.5, 2.95, 33.5], "max": [-85.5, 6.75, 34.5] }
+  ],
+  "zones": [
+    {
+      "name": "challenge_beach",
+      "polygon": [[-124, 16], [-84, 16], [-84, 76], [-112, 80], [-114, 40]],
+      "minY": -0.3, "maxY": 6,
+      "slots": [
+        { "species": "Krabby", "minLevel": 58, "maxLevel": 61, "weight": 16 },
+        { "species": "Clobbopus", "minLevel": 59, "maxLevel": 61, "weight": 14 },
+        { "species": "Mareanie", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Wingull", "minLevel": 58, "maxLevel": 60, "weight": 14 },
+        { "species": "Sandygast", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Exeggcute", "minLevel": 59, "maxLevel": 61, "weight": 8 },
+        { "species": "Morpeko", "minLevel": 60, "maxLevel": 62, "weight": 5 },
+        { "species": "Exeggutor", "minLevel": 62, "maxLevel": 64, "weight": 4 }
+      ],
+      "density": 2, "cap": 4
+    },
+    {
+      "name": "under_the_ridge",
+      "polygon": [[-128, -12], [-98, -10], [-96, 14], [-122, 14]],
+      "minY": 0, "maxY": 7,
+      "slots": [
+        { "species": "Rockruff", "minLevel": 58, "maxLevel": 61, "weight": 18 },
+        { "species": "Inkay", "minLevel": 59, "maxLevel": 61, "weight": 14, "time": "Night" },
+        { "species": "Dedenne", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Pawniard", "minLevel": 60, "maxLevel": 62, "weight": 8 },
+        { "species": "Skwovet", "minLevel": 58, "maxLevel": 60, "weight": 14 }
+      ],
+      "density": 2, "cap": 3
+    }
+  ],
+  "people": [
+    { "name": "beach_student", "at": [-96.5, 2.08, 48], "yaw": 30, "look": "blackbelt", "displayName": "Dojo Student", "lines": ["The tower on the rock is the Tower of Darkness. There's its twin on the mountain. Nobody goes in either without the Master's word."] },
+    { "name": "beach_swimmer", "at": [-102, 1.02, 46], "yaw": 240, "look": "youngster", "displayName": "Boy", "lines": ["If you've a bike that floats, you can ride right round the isle. There's a little island out there with one tree and too many Combee."] },
+    { "name": "armor_rhodri", "at": [-90, 2.8, 54], "yaw": 180, "trainer": "galar_black_belt_rhodri", "lines": ["Sand in my belt, wind in my face, and now a challenger! What a morning!", "I'll be finding sand in that defeat for weeks."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "armor_nia", "at": [-92, 3.21, 8], "yaw": 0, "trainer": "galar_battle_girl_nia", "lines": ["I run this beach end to end before breakfast. Try and keep up!", "You kept up. You more than kept up."], "sight": { "length": 8, "angle": 50 } }
+  ],
+  "trees": [
+    { "at": [-78, 28], "kind": "round", "size": 1 },
+    { "at": [-76, 42], "kind": "round", "size": 1.1 },
+    { "at": [-118, 4], "kind": "pine", "size": 1 },
+    { "at": [-80, 2], "kind": "pine", "size": 1.1 },
+    { "at": [-76, -12], "kind": "pine", "size": 1 }
+  ]
+}

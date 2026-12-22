@@ -1,0 +1,51 @@
+{
+  "people": {
+    "armor_dylan": {
+      "dialog": {
+        "en": [
+          "I came looking for ruins. I found sand. Under it, more sand. Battle me before I dig again!",
+          "Back to the sand, then."
+        ],
+        "text": [
+          "Am venit să caut ruine. Am găsit nisip. Sub el, și mai mult nisip. Luptă cu mine înainte să sap iar!",
+          "Atunci, înapoi la nisip."
+        ]
+      },
+      "before": {
+        "en": [
+          "I came looking for ruins. I found sand. Under it, more sand. Battle me before I dig again!"
+        ],
+        "text": [
+          "Am venit să caut ruine. Am găsit nisip. Sub el, și mai mult nisip. Luptă cu mine înainte să sap iar!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Back to the sand, then."
+        ],
+        "text": [
+          "Atunci, înapoi la nisip."
+        ]
+      }
+    },
+    "desert_student": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The sand holds the sun long after dark. We sleep out here before a trial. It's the best night's sleep on the isle."
+        ],
+        "text": [
+          "Nisipul ține căldura soarelui mult după ce se întunecă. Dormim aici înaintea unei încercări. E cel mai bun somn de pe insulă."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

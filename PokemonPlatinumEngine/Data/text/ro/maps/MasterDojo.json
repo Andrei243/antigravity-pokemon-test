@@ -1,0 +1,125 @@
+{
+  "displayName": {
+    "en": [
+      "Master Dojo"
+    ],
+    "text": [
+      "Dojoul Maestrului"
+    ]
+  },
+  "people": {
+    "honey": {
+      "name": {
+        "en": [
+          "Honey"
+        ],
+        "text": [
+          "Honey"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Honey: Sit, sit! Shoes off, bowls out. Your Pokémon first, then you.",
+          "Honey: ...There! Full bellies and bright eyes, the lot of them."
+        ],
+        "text": [
+          "Honey: Stai jos, stai jos! Jos încălțările, scoate castroanele. Întâi Pokémonii tăi, apoi tu.",
+          "Honey: ...Gata! Cu burțile pline și ochii vii, toți."
+        ]
+      }
+    },
+    "mustard": {
+      "name": {
+        "en": [
+          "Mustard"
+        ],
+        "text": [
+          "Mustard"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mustard: Hoho! There you are."
+        ],
+        "text": [
+          "Mustard: Hoho! Iată-te."
+        ]
+      }
+    },
+    "klara": {
+      "name": {
+        "en": [
+          "Klara"
+        ],
+        "text": [
+          "Klara"
+        ]
+      }
+    },
+    "avery": {
+      "name": {
+        "en": [
+          "Avery"
+        ],
+        "text": [
+          "Avery"
+        ]
+      }
+    },
+    "dojo_student_1": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mornings we train. Afternoons we train. Evenings, Honey's curry. I came for the training. I stayed for the evenings."
+        ],
+        "text": [
+          "Dimineața ne antrenăm. După-amiaza ne antrenăm. Seara, curry făcut de Honey. Am venit pentru antrenament. Am rămas pentru seri."
+        ]
+      }
+    },
+    "dojo_student_2": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "They say the Master was the Champion for eighteen years. Ask him and he'll tell you he was the caretaker."
+        ],
+        "text": [
+          "Se zice că Maestrul a fost Campion optsprezece ani. Întreabă-l și-ți va spune că era îngrijitorul."
+        ]
+      }
+    },
+    "dojo_student_3": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "There's a bear cub that comes to the back door at night for scraps. The Master pretends he hasn't seen it. I pretend I haven't seen him feed it."
+        ],
+        "text": [
+          "Noaptea vine un pui de urs la ușa din spate, după resturi. Maestrul se preface că nu l-a văzut. Eu mă prefac că nu l-am văzut hrănindu-l."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

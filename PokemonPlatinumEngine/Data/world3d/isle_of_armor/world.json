@@ -1,0 +1,32 @@
+{
+  // The Isle of Armor (plan 33 · GL8), Galar's second open map, in a folder of its own: its land is baked by itself with
+  // the sea and the horizon all round it, and nothing of the mainland's bake (world3d/galar) moves for it
+  // (OpenRegions.FoldersOf finds it by the region it names). Our own island after the original's list of places: the
+  // Fields of Honor under the Master Dojo and the station, the Soothing Wetlands, the Forest of Focus, Challenge Beach with
+  // the Tower of Darkness, Challenge Road up to the Tower of Waters, Loop Lagoon through Brawlers' Cave, the Training
+  // Lowlands, Potbottom Desert through the Warm-Up Tunnel, the Workout Sea and Honeycalm Island. x runs east, z south, y
+  // up, in metres; the sea is at nought and the origin is the middle of the wetlands
+  "region": "Galar",
+  "chunks": [-6, -6, 5, 5],
+  "baseHeight": -4.5,
+  "cover": { "shore": 0.8, "highland": 8.4 },
+  "areas": [
+    // The sea first: every place on the isle listed after it is the place's own
+    { "key": "armor_workout_sea", "name": "Workout Sea", "polygon": [[-192, -192], [192, -192], [192, 192], [-192, 192]], "maxY": 1.2, "music": "galar/wild_area" },
+    { "key": "armor_fields_of_honor", "name": "Fields of Honor", "polygon": [[-124, 57], [54, 57], [54, 192], [-124, 192]], "minY": 0.2, "music": "galar/route1" },
+    { "key": "armor_soothing_wetlands", "name": "Soothing Wetlands", "polygon": [[-62, -50], [62, -50], [62, 57], [-62, 57]], "music": "galar/wild_area" },
+    { "key": "armor_forest_of_focus", "name": "Forest of Focus", "polygon": [[62, -40], [192, -40], [192, 75], [62, 75]], "minY": 0.2, "music": "galar/wild_area" },
+    { "key": "armor_challenge_beach", "name": "Challenge Beach", "polygon": [[-192, -40], [-62, -40], [-62, 57], [-84, 57], [-84, 100], [-192, 100]], "minY": 0.2, "music": "galar/wild_area" },
+    { "key": "armor_challenge_road", "name": "Challenge Road", "polygon": [[-46, -192], [66, -192], [66, -50], [-46, -50]], "music": "galar/wild_area" },
+    { "key": "armor_loop_lagoon", "name": "Loop Lagoon", "polygon": [[-192, -192], [-46, -192], [-46, -40], [-192, -40]], "minY": 0.2, "music": "galar/wild_area" },
+    { "key": "armor_training_lowlands", "name": "Training Lowlands", "polygon": [[66, -192], [192, -192], [192, -40], [66, -40]], "minY": 0.2, "music": "galar/wild_area" },
+    { "key": "armor_potbottom_desert", "name": "Potbottom Desert", "polygon": [[54, 75], [192, 75], [192, 192], [54, 192]], "minY": 0.2, "music": "galar/wild_area" },
+    { "key": "armor_honeycalm_island", "name": "Honeycalm Island", "polygon": [[-184, 116], [-116, 116], [-116, 184], [-184, 184]], "minY": 0.2, "music": "galar/route1" },
+    // The two caves under the ridges, listed last so that they are their own under the land over them
+    { "key": "armor_brawlers_cave", "name": "Brawlers' Cave", "polygon": [[-120, -64], [-84, -64], [-84, -25], [-120, -25]], "minY": 0, "maxY": 11.5, "music": "galar/route1" },
+    { "key": "armor_warm_up_tunnel", "name": "Warm-Up Tunnel", "polygon": [[94, 69], [122, 69], [122, 85], [94, 85]], "minY": 0, "maxY": 10.5, "music": "galar/route1" }
+  ],
+  "maps": [
+    { "name": "IsleOfArmor", "areas": ["armor_workout_sea", "armor_fields_of_honor", "armor_soothing_wetlands", "armor_forest_of_focus", "armor_challenge_beach", "armor_challenge_road", "armor_loop_lagoon", "armor_training_lowlands", "armor_potbottom_desert", "armor_honeycalm_island", "armor_brawlers_cave", "armor_warm_up_tunnel"] }
+  ]
+}

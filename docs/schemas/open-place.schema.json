@@ -816,7 +816,12 @@
               "FrescoScene",
               "FrescoBlank",
               "WallRoots",
-              "CarvedGate"
+              "CarvedGate",
+              "DojoGate",
+              "TrainingPost",
+              "TowerOfDarkness",
+              "TowerOfWaters",
+              "DojoHall"
             ]
           },
           "min": {

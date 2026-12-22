@@ -169,7 +169,18 @@ public enum OpenMonumentKind
     /// <summary>Thin roots climbing out of a wall's foot over its box's front, gripping what is painted there.</summary>
     WallRoots,
     /// <summary>A carved gate of the wooden north: three oak posts carved with rope twist and suns, a beam over them, a row of little openings under a steep roof of shingles, the leaves shut.</summary>
-    CarvedGate
+    CarvedGate,
+    // (plan 33 · GL8: the Isle of Armor; style guide, "Monuments", "The Isle of Armor")
+    /// <summary>The Master Dojo's gate: two lacquered posts one walks between, a head beam with lifted ends under a narrow tiled roof, a gilded disc on its tie beam.</summary>
+    DojoGate,
+    /// <summary>A post to train on: timber bound with straw, a padded head and two short arms.</summary>
+    TrainingPost,
+    /// <summary>The Tower of Darkness: five storeys narrowing upward, near-black walls under dark red tiled eaves, a carved fist over its shut door.</summary>
+    TowerOfDarkness,
+    /// <summary>The Tower of Waters: its twin in pale stone under sea-blue tiles, an open hand over the door.</summary>
+    TowerOfWaters,
+    /// <summary>The Master Dojo: a long low hall of plaster between dark posts, paper doors in its middle, a deep roof of green tiles with a gabled upper part, a lacquered board over the door.</summary>
+    DojoHall
 }
 
 /// <summary>

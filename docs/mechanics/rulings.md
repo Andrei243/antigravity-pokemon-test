@@ -14414,6 +14414,47 @@ user's answers of 2026-12-01.
 - **The three Fates** (the chapters' section 9: the *Ursitoare*, legendaries, not mythicals; met alone, silent, after the Hall of Fame), built on the mythicals' pattern: a `scene` with a camera look and a sign, `wildbattle … canlose`, a `_DOWN` flag for the meeting's length, `_MET` once caught or beaten, `_CAUGHT` for good, `FLAG_DAILY_CARPATHIA_<X>_GONE` after every battle. **Ursivia**, the spinner, in Bunica Floarea's house in Vatra Nucului, where the *șezătoare* is held, at night (the room's `OnEnter` goes on to `Spinner` whenever the prologue's evening isn't due; `ursivia_sezatoare` by the hearth; 66). **Ursifira**, the measurer, in the herb garden east of Doina's lab in Ochișoara at midday (the open trigger `the_garden_at_noon`, `ochisoara.Measurer`, marker `lab_garden`, `ursifira_garden`; 67). **Ursimora**, the cutter, on the storm's crest at dusk (`CreastaFurtunii.OnEnter` goes to `Cutter` at twilight; `ursimora_dusk` at 7, 3, the crest's middle where the binding was, eight tiles from the lantern at 13, 7; 68), her shears staying closed: what she means for the one who never came down is left unsaid.
 - **Decided here** (for the user to confirm or change): "the night of the next *șezătoare*" is any night after the Hall of Fame in Floarea's house (no calendar of *șezători* is kept); "Doina's lab garden" is a garden east of the lab, apart from the lesson's grass; the hours (night, day, twilight) and levels (66, 67, 68, the mythicals' band); none needs anything but the Hall of Fame; the festivals' towns, days and gifts, and the mask dances' year end beside the New Year.
 
+## The Isle of Armor (2026-12-22, plan 33 · GL8, its first session)
+
+Plan 33's decisions stay at their recommendations. What GL8 left open is **decided here, for the user to confirm**:
+
+- **Its own folder, its own bake.** The isle is Galar's second open map (`IsleOfArmor`), described and baked in
+  `Data/world3d/isle_of_armor`, whose `world.json` names the region Galar. `OpenRegions.FoldersOf` gives a region its own
+  folder and then every other folder of `world3d` that names it, each one bake with an extent, a horizon and a navigation
+  mesh of its own. In the mainland's folder it would have shared one rectangle of chunks: its far land and its sea would
+  have been drawn round both, and the 82 MB of mainland would have been baked again for every change of the isle. No other
+  region has a second folder, so every one of them loads what it did.
+- **When it opens.** Once Galar's Hall of Fame is entered (plan 33, "The expansions"), where Sword and Shield let a player go
+  early on at levels that follow their badges. Wild Pokémon stand at 58 to 64 and trainers at 60 to 66, a Champion's
+  levels; a crossed game meets them at Galar's mapped ones as anywhere in the region.
+- **The train** leaves from Wedgehurst's far platform: a second attendant there, shown by `GalarHallOfFame`, with a script of
+  her own, so none of the first attendant's lines moved. The pass is a word of hers and `VAR_GALAR_ARMOR` 1, no item. The
+  line runs under the sea, so no viaduct is drawn. It runs both ways from then on.
+- **The island is ours**: about 300 m across under half the original's distances, its places the original's by name and by
+  what they are, laid out our own way. The four seas of the original are one, the Workout Sea; its smaller islets are left
+  out but Honeycalm; Courageous Cavern is folded into Brawlers' Cave, the one way on foot to Loop Lagoon; the Warm-Up Tunnel
+  runs from the Forest of Focus, not from the lowlands. The two caves are the land's own rock, walked into with no door.
+- **The sea's edge.** The isle's baked sea ends 40 m and more off its beaches and the horizon's sea is a picture. A body
+  afloat stops at the bake's edge (`OpenGround.PastTheLand`), in every open region: it had fallen through the picture and
+  been put back on the last shore it stood on. On foot nothing changes. The sea is the Rotom Bike's to ride, with Route 9's
+  kit, as all of Galar's deep water is.
+- **Weather** is the isle's own `calendar.json`, a table of ours by seasons and runs of one to four days; the desert has the
+  sandstorms and the hard sun, the wetlands the rain. The caves have none.
+- **Wild Pokémon** are of Sword and Shield's Isle of Armor Pokédex alone (a test holds every row to it), in the places public
+  lists have them as far as our places go, with our weights and levels. Bulbasaur and Squirtle rustle, rarely, in the
+  wetlands' grass; Porygon and Ditto by the lagoon. **Kubfu, Urshifu and Zarude are met nowhere yet.** The isle's Pokédex
+  itself is the second session's: naming it in Galar's file would hand it over at the crossing.
+- **The arrival.** Klara in a Sword game and Avery in a Shield one (decision 2) wait outside the station, never both; losing
+  to them is a loss as anywhere, and they wait. Honey takes the player for the new student, Mustard drops in from the lamps he was dusting,
+  and his welcome battle may be lost: he takes the player on either way (Sword's may not). He gives no uniform (a garment
+  of the clothes' table would be the second session's to add) but Honey a Black Belt. Then the trials are promised and
+  not begun, and the two towers' doors are read and stay shut.
+- **The Master Dojo heals** (Honey) and is a place a white-out comes back to, Galar's third.
+- **Owed to the second session**: the three trials, Kubfu, the towers' insides and Urshifu's two styles, Max Mushrooms, Max
+  Soup and the Gigantamax Factor, Galarian Slowpoke's Cuff and Wreath, the cram-o-matic, the choice of Bulbasaur or Squirtle,
+  Honey's dojo improvements, Mustard's last battle, the Isle of Armor's Pokédex, its dens, its Town Map and Fly, its songs
+  (Galar's route, Wild Area and stadium songs stand in), species of our own in its grass, and the playthrough bot's way.
+
 ## Galar's and Paldea's first towns made fuller (2026-12-19)
 
 The user found Galar's villages sparse and Paldea's towns short of buildings and life, Wedgehurst's station square "grass and a path with the centre at the edge" and Mesagoza's plaza "a large bare paved area with a few houses at its edges". Built from our own designs, nothing of the games' towns copied (style guide, "Monuments", "Town pieces"):

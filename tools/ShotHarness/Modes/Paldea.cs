@@ -367,7 +367,7 @@ partial class Harness
         var only = (Environment.GetEnvironmentVariable("SHOTS_ONLY") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries);
         bool look = Environment.GetEnvironmentVariable("SHOTS_LOOK") == "1";
         if (!only.Any(word => "galar_wild_area galar_motostoke".Contains(word, StringComparison.OrdinalIgnoreCase)) && !look) return;
-        var galar = engine.OpenMapNamed("Galar") ?? OpenRegions.Load(RegionDatabase.Get(RegionDatabase.Galar)!).SingleOrDefault();
+        var galar = engine.OpenMapNamed("Galar") ?? OpenRegions.Load(RegionDatabase.Get(RegionDatabase.Galar)!).SingleOrDefault(m => m.Name == "Galar");
         if (galar == null) { Console.WriteLine("!! no Galar to time"); return; }
         if (engine.OpenMapNamed("Galar") == null) game.AddOpenMap(galar);
         var (stood, x, y, facing) = (game.Map, game.Player.GridX, game.Player.GridY, game.Player.Facing);

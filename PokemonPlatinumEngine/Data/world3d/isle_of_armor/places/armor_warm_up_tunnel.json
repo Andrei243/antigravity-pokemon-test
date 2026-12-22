@@ -1,0 +1,24 @@
+{
+  // The Warm-Up Tunnel (plan 33 · GL8): under the ridge between the Forest of Focus and Potbottom Desert, warmer with every step
+  // south. The mushrooms the Master's second trial asks for will grow here (GL8's second session). Our own place.
+  "markers": [
+    { "name": "warm_up_tunnel", "at": [108, 2.95, 78], "yaw": 180 }
+  ],
+  "zones": [
+    {
+      "name": "warm_up_tunnel",
+      "polygon": [[100, 72], [116, 72], [117, 82], [102, 83]],
+      "minY": 1, "maxY": 9,
+      "slots": [
+        { "species": "Salandit", "minLevel": 60, "maxLevel": 62, "weight": 16 },
+        { "species": "Woobat", "minLevel": 58, "maxLevel": 60, "weight": 14 },
+        { "species": "Sandshrew", "minLevel": 58, "maxLevel": 60, "weight": 14 },
+        { "species": "Rhyhorn", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Salazzle", "minLevel": 62, "maxLevel": 64, "weight": 3 },
+        { "species": "Gigalith", "minLevel": 62, "maxLevel": 64, "weight": 3 },
+        { "species": "Torkoal", "minLevel": 60, "maxLevel": 62, "weight": 8 }
+      ],
+      "density": 6, "cap": 4
+    }
+  ]
+}

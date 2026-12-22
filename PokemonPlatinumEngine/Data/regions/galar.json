@@ -59,7 +59,9 @@
   // gives for Fly's landing are nought, since Fly over an open map lands on a marker (plan 32 · OW10's, not built)
   "spawns": [
     { "id": 1, "area": "postwick", "x": 0, "y": 0, "room": "Postwick_PlayersHouse_1F" },
-    { "id": 2, "area": "wedgehurst", "x": 0, "y": 0, "room": "Wedgehurst_PokemonCenter" }
+    { "id": 2, "area": "wedgehurst", "x": 0, "y": 0, "room": "Wedgehurst_PokemonCenter" },
+    // The Master Dojo on the Isle of Armor (plan 33 · GL8), whose Honey sees to a team
+    { "id": 3, "area": "armor_fields_of_honor", "x": 0, "y": 0, "room": "MasterDojo" }
   ],
   // Plan 18 · W4 with plan 03 · D14's Galar proposals: Sword and Shield's levels for a team that crossed from Alola,
   // from Alola's post-game at 238 the first route stands at 224 (a crossed region's climb starts under the region

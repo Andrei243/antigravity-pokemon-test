@@ -1,0 +1,97 @@
+{
+  "people": {
+    "beach_student": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The tower on the rock is the Tower of Darkness. There's its twin on the mountain. Nobody goes in either without the Master's word."
+        ],
+        "text": [
+          "Turnul de pe stâncă e Turnul Întunericului. Geamănul lui e pe munte. Nimeni nu intră în vreunul fără cuvântul Maestrului."
+        ]
+      }
+    },
+    "beach_swimmer": {
+      "name": {
+        "en": [
+          "Boy"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "If you've a bike that floats, you can ride right round the isle. There's a little island out there with one tree and too many Combee."
+        ],
+        "text": [
+          "Dacă ai o bicicletă care plutește, poți face înconjurul insulei. E acolo o insuliță cu un singur copac și prea mulți Combee."
+        ]
+      }
+    },
+    "armor_rhodri": {
+      "dialog": {
+        "en": [
+          "Sand in my belt, wind in my face, and now a challenger! What a morning!",
+          "I'll be finding sand in that defeat for weeks."
+        ],
+        "text": [
+          "Nisip la centură, vânt în față și acum un adversar! Ce dimineață!",
+          "O să găsesc nisip în înfrângerea asta săptămâni la rând."
+        ]
+      },
+      "before": {
+        "en": [
+          "Sand in my belt, wind in my face, and now a challenger! What a morning!"
+        ],
+        "text": [
+          "Nisip la centură, vânt în față și acum un adversar! Ce dimineață!"
+        ]
+      },
+      "after": {
+        "en": [
+          "I'll be finding sand in that defeat for weeks."
+        ],
+        "text": [
+          "O să găsesc nisip în înfrângerea asta săptămâni la rând."
+        ]
+      }
+    },
+    "armor_nia": {
+      "dialog": {
+        "en": [
+          "I run this beach end to end before breakfast. Try and keep up!",
+          "You kept up. You more than kept up."
+        ],
+        "text": [
+          "Alerg plaja asta de la un cap la altul înainte de micul dejun. Încearcă să ții pasul!",
+          "Ai ținut pasul. Ba chiar mai mult."
+        ]
+      },
+      "before": {
+        "en": [
+          "I run this beach end to end before breakfast. Try and keep up!"
+        ],
+        "text": [
+          "Alerg plaja asta de la un cap la altul înainte de micul dejun. Încearcă să ții pasul!"
+        ]
+      },
+      "after": {
+        "en": [
+          "You kept up. You more than kept up."
+        ],
+        "text": [
+          "Ai ținut pasul. Ba chiar mai mult."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}
