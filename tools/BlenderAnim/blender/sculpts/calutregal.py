@@ -1,229 +1,135 @@
-# Calutregal sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py), grown
-# from calutmar.py (its coil, its fans of fin with spines, its belly's grooves and its eye):
+# Calutregal (Carpathia No. 10132, Water / Fairy) sculpted from nothing on the skeleton and clips of the game's own export
+# of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/calutregal.py -- <the export's Calutregal.glb> <out.glb>
+# From its picture (docs/art/reference/gemini/carpathia/10132-Calutregal.jpg) and its brief (CP-dex-3, "132"): Calutmar grown
+# into the steed of the sea's court: the head of a proud mare on a tall S of a body, pearl plates down its breast, cream
+# behind with scrolls of coral; a rose mane that falls from its throat and streams out before it to sea-green ends; a webbed
+# crest from between its ears down its nape, a webbed ear a side, two fins like wings, one at its tail; a crown of small
+# shells on its brow, and strings of pearls round the coil of its tail.
 #
-# Carpathia No. 10132, the Sea Steed Pokemon (plan 46, CP-dex-3, "132. Calutregal: the royal seahorse"); no sculptor
-# in the game, so its export gives only a fish's skeleton, its clips and its size. From the picture: a large seahorse
-# in pearly cream with coral pink swirls, standing upright; its head a proud horse's, with a long muzzle and a nostril,
-# two pointed ears, and between them a crown of a coral scallop shell, two little spiral shells and a row of pearls;
-# a calm almond eye, blue, with a lash at its outer corner; a coral blaze down its face; from the back of its head a
-# mane of pink fins with mint ribs and edges (the brief's "translucent fins"), and long pink locks with mint tips
-# streaming down from under its jaw beside its chest; a belly of pale plates crossed by lines; a great pink fin like a
-# wing on its back with mint ribs, a smaller one under it; its long tail curled forward under it and wrapped with
-# strings of pearls.
-#
-# As Calutmar's: every part on `body` (an upright seahorse on a level fish's skeleton: the head joint lies 0.7 under
-# the head, the tail swings 46 degrees), built to the export's longest side as its height, hovering from its lowest.
+# It stands on the frames of stiucuta.py (Swim) and calutmar.py (column, plated, webbed): the picture as the front camera
+# sees it. Everything on its flanks is on both of them.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, unit, args, outward, slab, polygon, hull, lathe, sibling
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, scroll, srgb, inside, smoothstep, unit, spline, outward, sibling, args
 
-c = sibling("calutmar")
+y = sibling("calutmar"); s = y.s
+Swim, disc, UPZ, EYE = s.Swim, s.disc, s.UPZ, s.EYE
+Cord, veil, ramp, mix, tint, tress, build, surface_of, lay_eyes = s.Cord, s.veil, s.ramp, s.mix, s.tint, s.tress, s.build, s.surface_of, s.lay_eyes
 
-PEARL, BELLY, GROOVE = "#F6EDE6", "#FBF5F0", "#D9BFB2"
-CORAL, PINK, MINT = "#EE7F78", "#F4A8A0", "#86D8C4"
-SHELL, SHELL_DK, BEAD = "#F0866E", "#D96852", "#F4F0F4"
-NOSTRIL, IRIS, INK = "#7A4A48", "#4E9CC8", "#3A2026"
-
-S_, Z0, PX0, PY0 = 0.00127, 0.09, 500, 925
-
-
-def at(px, py, x=0.0):
-    return np.array([x, (px - PX0) * S_, Z0 + (PY0 - py) * S_])
-
-
-HEAD_C, HEAD_R = at(458, 240), np.array([0.092, 0.088, 0.082])
-EYE_N = unit(0.76, -0.6, 0.1)
-EYE_HALF = (0.034, 0.031)
-EYE_TOP = lambda u: 0.5 - 0.22 * u * u + 0.35 * np.clip(u - 0.45, 0, None)
-LASH = lambda u, v: (u > 0.35) & (v > EYE_TOP(u) - 0.42) & (u * u + v * v < 0.95)
+PEARL = dict(skin="#FAF1DF", low="#E3CDBE", groove="#B58E84", belly="#FCF6EA", lilac="#ECE5F3", gold="#FBEBC9", rose="#F8D5CB", coral="#F0897A", coral2="#F7A794", hem="#EBD3C6", mint="#8EDFCB", mintlit="#C4F2E5", mintdk="#5CC4AE",
+             ink="#3B2A33", lid="#EFD9CB", shell="#EE9280", shell2="#F9D9CB", bead="#F1E6E6", nose="#F6CDBE")
+W = Swim(500, 930, 905, -30, off=(0.0, 0.0, 0.114))
+PAIRS = [(512, 290, 582, 270), (488, 336, 594, 318), (473, 392, 594, 384), (445, 432, 588, 440), (413, 490, 576, 500), (395, 550, 572, 560), (398, 606, 582, 602), (422, 654, 602, 636), (462, 692, 618, 672), (512, 720, 631, 708), (544, 752, 640, 752), (556, 794, 637, 806), (546, 836, 615, 866),
+         (518, 858, 570, 908), (499, 861, 498, 917), (470, 845, 436, 886), (463, 812, 414, 818), (470, 793, 440, 758), (491, 787, 491, 746), (506, 800, 538, 784), (506, 816, 534, 830), (499, 817, 506, 842), (494, 814, 481, 827), (494, 808, 483, 803)]
+RINGS = [-0.5, 0.9, 1.75, 2.6, 3.5, 4.4, 5.35, 6.35, 7.4, 8.5, 9.5, 10.4, 11.2, 24.0]
 
 
-def head(k):
-    k.add("head", ell(HEAD_C, HEAD_R), PEARL, "body")
-    k.add("jowl", ell(at(470, 285), (0.074, 0.072, 0.062)), PEARL, "body")
-    k.add("cheek", ell(HEAD_C + EYE_N * HEAD_R * 0.6, (0.046, 0.042, 0.046),
-                       rot=(0, 0, -math.degrees(math.atan2(EYE_N[0], -EYE_N[1])))), PEARL, "body", mirror=True)
-    # the horse's muzzle, long and forward and down, with a soft round nose
-    k.add("muzzle", tube([at(445, 262), at(400, 305), at(362, 340)], [0.056, 0.045, 0.04]), PEARL, "body")
-    nose = at(350, 350)
-    k.add("nose", ell(nose, (0.044, 0.04, 0.036)), PEARL, "body")
-    k.paint(lambda P: inside(np.hypot((P[:, 1] - nose[1]) / 1.0, (P[:, 2] - nose[2]) / 1.2) - 0.05, 0.006)
-            * inside(P[:, 1] - nose[1] + 0.005, 0.006), "#F6DCD6", on=["nose", "muzzle"])
-    for s in (1, -1):
-        k.decal(nose + (s * 0.024, -0.026, 0.006), unit(s * 0.5, -1, 0.15), (0.009, 0.007), NOSTRIL, eps=0.0025,
-                rings=6, segs=28)
-    # a coral blaze from the brow down the bridge of the muzzle
-    def blaze(P):
-        t = np.clip(((P[:, 1] - at(462, 205)[1]) * -1 + (at(462, 205)[2] - P[:, 2])) / 0.16, 0, 1)
-        y0 = at(462, 205)[1] + (at(392, 300)[1] - at(462, 205)[1]) * t
-        z0 = at(462, 205)[2] + (at(392, 300)[2] - at(462, 205)[2]) * t
-        d = np.hypot(P[:, 1] - y0, P[:, 2] - z0)
-        return inside(np.abs(P[:, 0]) - (0.014 + 0.006 * (1 - t)), 0.003) * inside(d - 0.03, 0.004) * (P[:, 1] < -0.02)
-    k.paint(blaze, CORAL, on=["head", "muzzle"])
+def almond(u, v):
+    """A blue iris in a pale eye, its pupil, a glint."""
+    c = np.tile(srgb("#FBF8F6"), (len(u), 1)); q = np.hypot((u - 0.12) / 0.56, (v + 0.02) / 0.82); c[q < 1] = srgb("#2F6F8C"); c[(q < 0.84) & (v < 0.25)] = srgb("#5FA9C2"); c[(q < 0.84) & (v >= 0.25)] = srgb("#3F87A3")
+    c[np.hypot((u - 0.12) / 0.27, v / 0.42) < 1] = srgb("#17222E"); c[np.hypot((u + 0.08) / 0.17, (v - 0.32) / 0.24) < 1] = srgb("#FFFFFF")
+    return c
 
 
-def ears(k):
-    for i, s in enumerate((1, -1)):
-        root = at(470, 190, s * 0.044)
-        tip = root + np.array([s * 0.03, 0.012, 0.085])
-        side = np.array([s * 1.0, 0, 0])
-        pts = [root + (0, -0.026, 0), root + (0, 0.022, 0), root + side * 0.02, root - side * 0.016,
-               root + (tip - root) * 0.5 + (0, -0.018, 0) + side * 0.012, root + (tip - root) * 0.5 + (0, 0.016, 0),
-               tip]
-        k.add(f"ear{'RL'[i]}", hull(pts), PEARL, "body", fuse=False, surface="skin")
-        # the pink inside, a thinner hull just in front
-        inn = [root + (0, -0.03, 0.01) + side * 0.004, root + (tip - root) * 0.55 + (0, -0.02, 0) + side * 0.008,
-               tip + (0, -0.006, -0.01), root + (tip - root) * 0.5 + (0, -0.012, 0) - side * 0.006,
-               root + (0, -0.018, 0.012)]
-        k.add(f"earin{'RL'[i]}", hull(inn), PINK, "body", fuse=False, surface="skin")
+LASH = s.soft([(-1.0, -0.5), (-0.72, 0.1), (-0.25, 0.62), (0.3, 0.82), (0.75, 0.72), (1.0, 0.5), (0.84, -0.05), (0.45, -0.58), (-0.05, -0.8), (-0.6, -0.76)], 64)
 
 
-def crown(k):
-    """A coral scallop shell on the brow between the ears, a spiral shell each side, a row of pearls before them."""
-    o = at(452, 178)
-    ex, ez = unit(0.0, 0.25, 1.0), unit(1.0, 0, 0)        # a fan standing up, its face forward
-    pts = [(0.0, -0.016), (0.0, 0.016)]
-    out = [(-0.004, -0.01)]
-    for i in range(13):
-        a = math.radians(-70 + 140 * i / 12)
-        r = 0.056 if i % 2 == 0 else 0.05
-        out.append((0.008 + r * math.cos(a), r * math.sin(a)))
-    out.append((-0.004, 0.01))
-    k.add("scallop", slab(out, o, ex, ez, 0.026), SHELL, "body", fuse=False, surface="shell")
-    n = np.cross(ex, ez)
-    for i in range(5):
-        a = math.radians(-56 + 112 * i / 4)
-        d = ex * math.cos(a) + ez * math.sin(a)
-        p0, p1 = o + d * 0.012 - n * 0.013, o + d * 0.05 - n * 0.013
-        k.add(f"scalrib{i}", outward(tube([p0, (p0 + p1) / 2, p1], [0.008, 0.008, 0.007], seg=8, per=3)), SHELL_DK,
-              "body", fuse=False, surface="shell")
-    for s in (1, -1):
-        b = at(470, 192, s * 0.032) + np.array([0, 0, 0.004])
-        d = unit(s * 0.5, 0.2, 1.0)
-        prof = [(0.0, -0.002), (0.02, 0.0), (0.022, 0.008), (0.016, 0.018), (0.017, 0.024), (0.011, 0.034),
-                (0.011, 0.04), (0.005, 0.05), (0.0, 0.056)]
-        k.add("conch" + ("R" if s > 0 else "L"), lathe(b, d, prof, seg=20), "#F4C2A8", "body", fuse=False,
-              surface="shell")
-    for i in range(7):
-        t = (i - 3) / 3.0
-        p = at(452 + 20 * abs(t), 196 + 6 * t * t, 0.058 * t) + np.array([0, -0.01, 0])
-        k.add(f"pearl{i}", ell(p, (0.017, 0.017, 0.017), sub=3), BEAD, "body", fuse=False, surface="shell")
+def beads(k, name, P, r, colour, bone, share=None):
+    """Pearls along a line of places, each a little out of the skin."""
+    for i, (p, n) in enumerate(P):
+        V, F = ell(p + n * r * 0.55, (r, r, r), sub=2); t = np.clip((V[:, 2] - p[2]) / r * 0.5 + 0.5, 0, 1); tint(k, f"{name}{i}", (V, F), ramp(t, [(0, "#C9B4BB"), (0.5, colour), (1, "#FFFBF7")]), bone, share=share, surface="shell")
 
 
-def body(k):
-    k.add("neck", tube([at(505, 270), at(505, 330), at(490, 400), at(470, 470)], [0.07, 0.078, 0.088, 0.1]),
-          PEARL, "body")
-    k.add("belly", ell(at(462, 545), (0.12, 0.112, 0.17)), PEARL, "body")
-    k.add("back", tube([at(535, 300), at(548, 420), at(556, 540), at(550, 650)], [0.05, 0.058, 0.06, 0.058]),
-          PEARL, "body")
-    k.add("lower", tube([at(468, 620), at(500, 690), at(545, 745), at(592, 780)], [0.106, 0.092, 0.078, 0.066]),
-          PEARL, "body")
-    P, R = c.coil(k, centre=at(507, 820), a0=24.0, turns=1.38, r0=0.15, r1=0.03, t0=0.058, t1=0.02,
-                  turn=c.BACK_TURN, color=PEARL)
-    k.paint(lambda Q: inside(Q[:, 1] - 0.005, 0.004) * inside(0.36 - Q[:, 2], 0.005) * inside(Q[:, 2] - 0.8, 0.005),
-            BELLY, on=["belly", "neck", "lower"])
-    rows = []
-    for py in (410, 455, 500, 545, 590, 635, 680):
-        z = at(0, py)[2]
-        w = 0.082 * (1 - 0.5 * ((z - 0.56) / 0.26) ** 2)
-        rows.append((z, max(w, 0.045)))
-    c.grooves(k, rows, -0.1, color=GROOVE)
-    # coral swirls along the sides and the back, carried round both flanks
-    def swirls(Q):
-        # long flame-like strokes slanting down and back along each flank
-        t = Q[:, 2] * 7.0 - Q[:, 1] * 5.0 + 0.35 * np.sin(Q[:, 1] * 40.0 + Q[:, 2] * 9.0)
-        f = t - np.floor(t)
-        stroke = inside(np.abs(f - 0.5) - 0.09, 0.02)
-        return (stroke * inside(0.3 - Q[:, 2], 0.01) * inside(Q[:, 2] - 0.86, 0.01)
-                * inside(0.055 - np.abs(Q[:, 0]), 0.01) * inside(-0.02 - Q[:, 1], 0.01))
-    k.paint(swirls, CORAL, on=["belly", "neck", "back", "lower", "tail"])
-    # stripes down the back's ridge, seen from behind
-    for py in (340, 430, 520, 610):
-        k.decal(at(552, py) + (0, 0.02, 0), (0, 1.0, 0), (0.042, 0.009), CORAL, eps=0.0035, rings=4, segs=36)
-    for py in (385, 475, 565, 655):
-        k.decal(at(550, py) + (0, 0.02, 0), (0, 1.0, 0), (0.05, 0.005), GROOVE, eps=0.0035, rings=4, segs=36)
-    return P, R
+def strung(W, tree, path, gap, side):
+    """Even places along a line of the picture, on the skin."""
+    L = spline([(x, z, 0) for x, z in path], per=12); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]); n = max(int(round(d[-1] / gap)), 2)
+    P = [W.cast(tree, *[float(np.interp(q, d, L[:, i])) for i in (0, 1)], side=side) for q in np.linspace(0, d[-1], n + 1)]
+    return [(p, m) for p, m in P if p is not None]
 
 
-def pearl_strings(k, P, R):
-    """Strings of pearls wrapped round the tail: rings of beads at three places of the coil, and a loop between."""
-    P = np.array(P)
-    n = len(P)
-    beads = 0
-    for f in (0.18, 0.34, 0.5, 0.66):
-        i = int(f * (n - 1))
-        p, d = P[i], P[min(i + 1, n - 1)] - P[max(i - 1, 0)]
-        d /= np.linalg.norm(d)
-        a = np.cross(d, (1.0, 0, 0)); a /= np.linalg.norm(a)
-        b = np.cross(d, a)
-        r = R[i] + 0.012
-        m = max(8, int(2 * math.pi * r / 0.036))
-        for j in range(m):
-            t = 2 * math.pi * j / m
-            q = p + r * (math.cos(t) * a + math.sin(t) * b) + d * 0.012 * math.sin(t)
-            k.add(f"bead{beads}", ell(q, (0.016, 0.016, 0.016), sub=2), BEAD, "body", fuse=False, surface="shell")
-            beads += 1
-
-
-def mane(k):
-    # the fins at the back of the head and down the neck: pink plates, mint spines, in the head's plane turned to +X
-    ex = c.turned(c.BACK_TURN)
-    rel = lambda px, py: ((px - 470) * S_, (240 - py) * S_)
-    tips = [rel(510, 78), rel(632, 98), rel(720, 185), rel(700, 270), rel(660, 330), rel(625, 400)]
-    inner = [rel(560, 430), rel(530, 330), rel(500, 250), rel(485, 180)]
-    c.fan(k, "manefin", HEAD_C, ex, tips, inner, hub=rel(510, 240), membrane=PINK, spine=MINT, thick=0.03,
-          spine_r=0.018, notch=0.82)
-    # long pink locks streaming from under the jaw down beside the chest, their tips mint, lifting clear
-    locks = [  # (x at the root, x at the tip, start px py, end px py)
-        (0.05, 0.1, (470, 300), (395, 560)), (0.07, 0.135, (488, 310), (440, 620)),
-        (0.04, 0.075, (450, 305), (360, 500)), (0.075, 0.15, (505, 300), (500, 590))]
-    for i, (x0, x1, (sx, sy), (ex_, ey)) in enumerate(locks):
-        for s in (1, -1):
-            a, b = at(sx, sy, s * x0), at(ex_, ey, s * x1)
-            m1 = a + (b - a) * 0.4 + np.array([s * 0.018, -0.045, 0.0])
-            m2 = a + (b - a) * 0.75 + np.array([s * 0.012, -0.03, 0.0])
-            # the tip runs on down and a little out, and turns mint where the pink ends (no step between)
-            end = b + (b - m2) / np.linalg.norm(b - m2) * 0.05 + np.array([s * 0.02, -0.012, 0.0])
-            k.add(f"lock{i}{'RL'[s < 0]}", outward(tube([a, m1, m2, b], [0.033, 0.031, 0.026, 0.021], seg=14, per=6)),
-                  PINK, "body", fuse=False, surface="hair")
-            k.add(f"locktip{i}{'RL'[s < 0]}", outward(tube([b, (b + end) / 2 + np.array([0, -0.01, -0.012]), end],
-                                                         [0.0205, 0.019, 0.0168], seg=14, per=4)), MINT, "body",
-                  fuse=False, surface="hair")
-
-
-def fins(k):
-    # the great fin like a wing on the back, and the smaller one under it, turned toward +X
-    o = at(550, 545)
-    rel = lambda px, py: ((px - 550) * S_, (545 - py) * S_)
-    tips = [rel(745, 322), rel(838, 315), rel(820, 405), rel(790, 470), rel(740, 545), rel(700, 610)]
-    inner = [rel(580, 590), rel(575, 520)]
-    c.fan(k, "wing", o, c.turned(38.0), tips, inner, hub=rel(560, 545), membrane=PINK, spine=MINT, thick=0.03,
-          spine_r=0.018, notch=0.86)
-    o2 = at(560, 700)
-    rel2 = lambda px, py: ((px - 560) * S_, (700 - py) * S_)
-    tips2 = [rel2(640, 665), rel2(712, 712), rel2(720, 770), rel2(690, 812)]
-    inner2 = [rel2(585, 760), rel2(575, 690)]
-    c.fan(k, "lowfin", o2, c.turned(40.0), tips2, inner2, hub=rel2(570, 715), membrane=PINK, spine=MINT,
-          thick=0.028, spine_r=0.017, notch=0.84)
-    c.pectoral(k, at(510, 520, 0.08), 0.1, color="#FBE4E0", rib=CORAL)
-
-
-def calutregal(src, out):
-    k = Kit(src, coat="scales")
-    head(k)
-    ears(k)
-    crown(k)
-    P, R = body(k)
-    pearl_strings(k, P, R)
-    mane(k)
-    fins(k)
-    k.build(voxel=0.0062, smooth=3, band=0.006)
-    eye = c.make_eye(iris=IRIS, ink=INK, top=EYE_TOP, iris_r=0.6, lash=LASH)
-    k.eye_states(c.lay_eyes(k, HEAD_C + EYE_N * HEAD_R * 1.02, EYE_N, EYE_HALF, eye, PEARL, ink=INK, top=EYE_TOP))
+def queen(src, out):
+    c = PEARL; k = Kit(src, coat="scales"); H = W.turned(470, 262, 0.0, -22)
+    cord = y.column(W, PAIRS, [(0.9, "head"), (3.0, "body"), (8.0, "body"), (11.0, "tail")])
+    on = lambda V: cord.share(cord.k[cord.near(np.asarray(V))[0]])
+    # ---- the head
+    k.add("skull", H.form([(334, 350, 352, 377, 15), (344, 330, 380, 374, 21), (366, 300, 402, 354, 22), (384, 264, 432, 338, 30), (396, 230, 468, 322, 42), (424, 206, 502, 306, 48), (468, 200, 518, 280, 43), (502, 214, 524, 252, 28)], sq=2.05, seg=26, per=6), c["skin"], "head")
+    k.add("poll", tube([W.at(500, 262), W.at(534, 292)], [0.058, 0.06], seg=20), c["skin"], "head")
+    for sd in (1, -1):
+        g = lambda P: P if sd > 0 else [H.flip(p) for p in P]
+        k.add(f"cheek{sd}", ell(g([H.at(478, 284, 0.03)])[0], (0.028, 0.036, 0.036)), c["skin"], "head")
+        k.add(f"nose{sd}", ell(g([H.at(354, 352, 0.013)])[0], (0.013, 0.016, 0.015)), c["skin"], "head")
+        k.add(f"brow{sd}", tube(g([H.at(a, b, d) for a, b, d in ((420, 252, 0.034), (444, 240, 0.043), (470, 243, 0.046))]), [0.005, 0.009, 0.006], seg=9), c["skin"], "head")
+        # the ears of a horse, rose inside
+        E = g([H.at(a, b, d) for a, b, d in ((482, 210, 0.038), (491, 176, 0.052), (507, 140, 0.064), (524, 104, 0.072))]); f = H.way((0.75, 0.62, 0.1), sd)
+        V, t, w = tress(E, [0.011, 0.0235, 0.019, 0.0015], f, 0.5, seg=14); tint(k, f"ear{sd}", V, ramp(t, [(0, c["skin"]), (1, c["skin"])]), "earR" if sd > 0 else "earL", surface="skin")
+        V, t, w = tress([p + f * 0.0085 for p in E], [0.004, 0.0135, 0.0105, 0.001], f, 0.45, seg=12); tint(k, f"earin{sd}", V, ramp(t, [(0, c["coral2"]), (0.6, c["rose"]), (1, c["rose"])]), "earR" if sd > 0 else "earL", surface="skin")
+    tree = surface_of(k, 0.0062, 4)
+    muz = H.at(338, 366); k.paint(lambda P: 0.8 * smoothstep(0.085, 0.03, np.linalg.norm(P - muz, axis=1)), c["nose"])
+    H.patch(k, tree, "blaze", [(396, 216), (414, 212), (434, 216), (422, 230), (404, 252), (398, 236)], c["coral2"], "head", rings=3, n=24, lift=0.0026)
+    H.bar(k, tree, "tear", [(406, 306, 1.5), (418, 288, 4.5), (430, 274, 4)], c["coral2"], "head", lift=0.0026)
+    H.bar(k, tree, "blush1", [(452, 292, 1.5), (470, 284, 3.6), (486, 272, 1.5)], c["coral2"], "head", lift=0.0026)
+    H.bar(k, tree, "blush2", [(462, 302, 1.2), (478, 296, 3.0), (490, 288, 1.2)], c["coral2"], "head", lift=0.0026)
+    H.bar(k, tree, "lash", [(414, 266, 1.6), (428, 252, 3.6), (446, 245, 4.6), (464, 246, 4.4), (482, 240, 1.0)], c["ink"], "head", lift=0.0055)
+    H.line(k, tree, "nostril", [(350, 354), (356, 347), (362, 352)], [2, 5, 2], "#9A5A55", "head")
+    H.line(k, tree, "mouth", [(339, 370), (352, 368), (366, 366), (374, 360)], [1.5, 2.8, 2.8, 1.0], "#A5655E", "head")
+    # ---- the body: pearl plates before, cream behind, smooth rings down the tail
+    edge = lambda q: float(np.interp(q, [0, 9.5, 11, 12.2, 13], [104, 106, 122, 155, 185]))
+    wide = lambda q: float(np.interp(q, [0, 2, 5, 9, 12, 23], [0.80, 0.76, 0.72, 0.8, 0.95, 0.95]))
+    def look(q, A, f):
+        i, _ = y.phase(q, RINGS); e = edge(q); u = np.clip((A - e) / (180 - e + 1e-6), 0, 1)
+        front = ramp(u + 0.16 * math.sin(2.4 * i) + 0.2 * f, [(0, c["rose"]), (0.22, c["belly"]), (0.5, c["lilac"]), (0.72, c["belly"]), (0.95, c["gold"]), (1.2, c["belly"])])
+        front = mix(front, c["low"], np.full(len(A), 0.55 * float(smoothstep(0.7, 1.0, f)))); back = ramp(A / 180, [(0, c["skin"]), (0.3, c["skin"]), (0.62, c["low"])]) if q < 10.5 else ramp(A / 180, [(0, c["skin"]), (0.55, c["skin"]), (1, c["low"])])
+        m = smoothstep(e - 0.5, e + 0.5, A); C = back * (1 - m[:, None]) + front * m[:, None]
+        g = float(smoothstep(0.1, 0.03, f) + smoothstep(0.94, 0.985, f)) * (q < 11.2); C = mix(C, c["groove"], m * min(g, 1) * 0.9)
+        return mix(C, c["groove"], 0.85 * np.exp(-((A - e + 5) / 3.0) ** 2) * (e < 165))
+    y.plated(k, "hide", cord, RINGS, look, wide, "body", flare=0.03, edge=edge, ridge=0.03, rib=0.03)
+    hide = k.parts[-1]; skin = BVHTree.FromPolygons(np.asarray(hide["V"]).tolist(), [list(f) for f in hide["F"]])
+    for i, path in enumerate(([(588, 296, 2), (574, 322, 6), (563, 352, 8), (564, 380, 8), (580, 392, 5), (588, 380, 2)], [(590, 430, 2), (572, 458, 8), (540, 480, 9), (510, 502, 8), (496, 534, 8), (498, 572, 9), (522, 604, 10), (552, 632, 11), (572, 662, 9), (570, 688, 6), (582, 698, 2)],
+                              [(596, 610, 2), (604, 640, 6), (616, 668, 7), (626, 700, 2)], [(584, 748, 2), (604, 762, 6), (612, 790, 7), (604, 818, 2)], [(556, 858, 2), (560, 880, 6), (548, 898, 7), (530, 900, 2)], [(478, 902, 2), (460, 892, 6), (446, 874, 6), (440, 860, 2)], [(424, 836, 2), (432, 812, 6), (428, 790, 6), (442, 768, 2)])):
+        W.bar(k, skin, f"scroll{i}", path, c["coral"], "body", share=on, lift=0.0032, per=8, surface="scales")
+    r = 0.0085
+    for i, path in enumerate(([(470, 743), (490, 756), (500, 772), (498, 790)], [(414, 868), (420, 844), (440, 830), (466, 824)], [(488, 860), (492, 884), (508, 906), (540, 918)], [(546, 838), (572, 850), (604, 852), (634, 832)], [(556, 794), (590, 790), (618, 768), (638, 724)])):
+        for sd in (1, -1): beads(k, f"pearl{i}{sd}", strung(W, skin, path, 2 * r * 905 * 0.98, sd), r, c["bead"], "tail", share=on)
+    # ---- the mane: long locks from its throat, rose to sea-green
+    tones = [(0, c["coral"]), (0.28, "#F39584"), (0.5, c["coral2"]), (0.64, c["hem"]), (0.78, c["mint"]), (1, c["mintdk"])]
+    hang = lambda V: {"head": np.full(len(V), 0.35), "body": np.full(len(V), 0.65)}
+    LOCKS = [(0.0, (15, 17, 13, 9, 6, 1), [(472, 326), (418, 388), (345, 416), (294, 432), (274, 462), (272, 494)]), (0.02, (18, 24, 20, 15, 11, 7, 1), [(474, 332), (412, 408), (334, 446), (276, 478), (250, 532), (256, 582), (282, 612)]),
+             (0.045, (20, 30, 31, 27, 24, 19, 12, 1), [(478, 340), (428, 424), (356, 482), (306, 548), (292, 622), (322, 682), (362, 724), (368, 774)]), (0.03, (18, 27, 27, 22, 17, 11, 1), [(480, 348), (446, 432), (398, 496), (366, 560), (370, 622), (404, 664), (419, 714)]),
+             (0.055, (8, 11, 12, 10, 7, 1), [(480, 342), (438, 412), (388, 462), (346, 520), (330, 584), (338, 632)]), (0.05, (8, 11, 11, 8, 5, 1), [(482, 350), (454, 424), (418, 484), (392, 540), (384, 596), (398, 636)]), (0.03, (7, 9, 9, 7, 4, 1), [(474, 332), (404, 396), (336, 428), (290, 462), (268, 512), (274, 556)]),
+             (-0.02, (18, 24, 22, 17, 11, 1), [(478, 344), (438, 424), (384, 486), (344, 552), (338, 616), (352, 664)]), (-0.05, (16, 22, 18, 13, 8, 1), [(474, 336), (414, 398), (352, 440), (318, 494), (314, 552), (330, 596)])]
+    for i, (sd, rad, path) in enumerate(LOCKS):
+        n = len(path); P = [W.at(a, b, sd * min(j / 2, 1) + 0.0) for j, (a, b) in enumerate(path)]
+        V, t, w = tress(P, [q * 1.12 / 905 for q in rad], EYE, 0.36, seg=12, per=6); C = mix(mix(ramp(t, tones), "#D96F62", 0.5 * smoothstep(-0.55, -0.95, w) * smoothstep(0.8, 0.5, t)), "#FCC9B8" if sd >= 0 else c["coral"], 0.6 * np.exp(-((w - 0.35) / 0.3) ** 2) * smoothstep(0.05, 0.3, t) * smoothstep(0.75, 0.5, t))
+        tint(k, f"lock{i}", V, C, "body", share=hang, surface="skin")
+    # ---- crest, ears, wings, tail
+    web = (c["coral"], "#F6A08E", c["hem"], c["coral"]); rib = (c["mint"], c["mintlit"]); wb = lambda *a, **q: y.webbed(k, W, *a, **{**dict(cut=0.24, thick=0.012), **q})
+    crest = [[(442, 198), (430, 146), (441, 100)], [(462, 196), (474, 118), (519, 74)], [(496, 200), (554, 116), (636, 97)], [(516, 226), (612, 168), (722, 188)], [(540, 262), (642, 244), (727, 308)], [(572, 290), (640, 318), (669, 394)], [(584, 328), (620, 372), (622, 437)], [(588, 380), (600, 420), (590, 452)]]
+    wb("crest", [[(a, b, 0) for a, b in q] for q in crest], web, rib, "head", r=[0.007, 0.0085, 0.0095, 0.0095, 0.009, 0.0085, 0.0075, 0.002], cut=(0.35, 0.22, 0.24, 0.26, 0.28, 0.3, 0.25), at=H, nq=11)
+    wb("earfin", [[(500, 246, 0.05), (540, 206, 0.07), (588, 153, 0.09)], [(506, 254, 0.05), (548, 228, 0.072), (593, 212, 0.09)], [(508, 262, 0.05), (548, 252, 0.07), (584, 250, 0.086)], [(504, 270, 0.048), (536, 276, 0.066), (564, 286, 0.08)]], web, rib, "head", pair="head", r=0.006, cut=0.2, thick=0.009, at=H)
+    wing = [[(536, 552, 0.066), (590, 482, 0.095), (690, 398, 0.13), (839, 310, 0.165)], [(540, 556, 0.066), (620, 506, 0.095), (706, 458, 0.125), (782, 424, 0.145)], [(542, 560, 0.066), (640, 546, 0.1), (750, 532, 0.135)], [(542, 566, 0.066), (630, 584, 0.095), (712, 602, 0.12)], [(540, 572, 0.066), (606, 624, 0.085), (694, 663, 0.105)]]
+    wb("wing", wing, web, rib, "finR", pair="finL", r=[0.0115, 0.006, 0.009, 0.0085, 0.008], cut=(0.12, 0.14, 0.2, 0.22), thick=0.013, nq=12)
+    low = [[(612, 664, 0), (668, 688, 0), (722, 743, 0)], [(622, 700, 0), (668, 744, 0), (692, 831, 0)], [(630, 742, 0), (646, 772, 0), (652, 804, 0)]]
+    wb("tailfin", [[(a, b, 0.0) for a, b, _ in q] for q in low], web, rib, "body", r=[0.008, 0.008, 0.004], cut=(0.26, 0.2), share=on)
+    # ---- the crown
+    F = H.way((0.55, 0.8, 0.12)); rt = unit(*np.cross(F, UPZ)); up = unit(*np.cross(rt, F))
+    def cockle(name, p, size, lean=0.0):
+        rays = []
+        for a in np.linspace(-78, 78, 7):
+            q = math.radians(a + lean); d = up * math.cos(q) - rt * math.sin(q); rays.append([p, p + d * size * 0.5 + F * size * 0.34, p + d * size * (1.0 - 0.1 * abs(a) / 78) + F * size * 0.1])
+        V, C, x = veil(rays, (c["shell2"], c["shell"], c["shell"], c["shell2"]), cut=0.025, valley=None, thick=size * 0.36, nq=8, fold=0.0); tint(k, name, V, C, "head", surface="shell")
+    cockle("cockle", H.at(418, 210, 0.012), 0.062)
+    for i, (path, sd, rr) in enumerate(((((392, 212), (380, 194), (368, 174)), 0.0, 13), (((452, 208), (462, 186), (472, 158)), 0.03, 14), (((436, 208), (440, 196), (446, 178)), 0.026, 9))):
+        V, t, _ = tress([H.at(a, b, sd) for a, b in path], [rr / 905, rr * 0.7 / 905, 0.0015], None, 1.0, seg=12, per=8); tint(k, f"cone{i}", V, mix(ramp(t, [(0, c["shell2"]), (1, c["shell2"])]), c["shell"], 0.5 + 0.5 * np.sin(t * 2 * math.pi * 3.5)), "head", surface="shell")
+    k.add("snail", outward(scroll(H.at(482, 200, 0.045), H.way((0.9, 0.42, 0.1)), UPZ, 0.002, 0.0145, 1.6, (0.0045, 0.0072), hand=-1)), c["shell"], "head", fuse=False, surface="shell")
+    for sd in (1, -1): beads(k, f"crownbead{sd}", strung(H, tree, [(392, 220), (420, 216), (452, 214), (484, 216)] if sd > 0 else [(452, 214), (484, 216)], 15, sd), 0.0078, c["bead"], "head")
+    build(k, voxel=0.0062, smooth=4, band=0.01, wband=0.02)
+    E = H.eyes(k, 444, 263, 0.045, (0.92, 0.38, 0.08), reach=0.0024)
+    k.eye_states(lambda st: lay_eyes(k, st, E, (0.0285, 0.0215), LASH, almond, c["lid"], c["ink"], rimwide=1.17, shut=1.0, line=0.2, rings=24, segs=96, cut=True))
     k.export(out)
 
 
 if __name__ == "__main__":
-    calutregal(*args())
+    queen(*args())

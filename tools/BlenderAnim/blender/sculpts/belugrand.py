@@ -1,247 +1,118 @@
-# Belugrand sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py), grown from
-# morunel.py's frame (its fish turned YAW about the vertical, both sides by hand, its eyes, plates and board check):
+# Belugrand (Carpathia No. 10116, Water / Rock) sculpted from nothing on the skeleton and clips of the game's own export of
+# it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/belugrand.py -- <the export's Belugrand.glb> <out.glb>
+# From its picture (docs/art/reference/gemini/carpathia/10116-Belugrand.jpg) and its brief (CP-dex-3, "116"): the beluga
+# sturgeon of the Danube, as old as the river: a great blunt head with a wide pale-lipped mouth and whiskers under it, a
+# body that is deepest behind the head and draws out long to a shark's tail, slate above and pale below; a crown of raw rock
+# over the brow, a row of rock down the back and two down each flank, dwindling to the tail; fins edged with the same rock;
+# a tiny old eye under a stone brow.
 #
-# From its picture (No. 10116, the great river sturgeon): a colossal deep-bodied fish, slate-grey above and pale
-# blue-grey below, a great blunt head almost half its length with thick pale lips round a wide mouth that runs back
-# under the eye, a fringe of long wavy barbels hanging from its chin, a tiny old eye under a heavy lid; a crown of big
-# rugged stone plates on its head, a row of stone plates down its back and a row of larger ones along each flank,
-# shrinking toward the tail; rough rocky fins (a big pectoral pair, a pelvic pair, a small dorsal) and a shark's tail
-# whose long upper lobe rises behind, its edges ragged like rock.
-# Joints: body (0, 0.05, 0.345), head (0, -0.24, 0.345), tail (0, 0.4, 0.365), finR/L (+-0.17, -0.12, 0.215).
+# It stands on the frame of stiucuta.py (Swim: the picture as the front camera sees it).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, tube, ell, hull, slab, srgb, inside, unit, eye_look, args, sibling
+from sculptkit import Kit, ell, tube, hull, srgb, inside, smoothstep, unit, spline, outward, sibling, args
 
-mo = sibling("morunel")
-mo.LIFT = 0.0
-W, L, turned, mirrored, add2, decal2, line_at, fish_tube = (mo.W, mo.L, mo.turned, mo.mirrored, mo.add2, mo.decal2,
-                                                            mo.line_at, mo.fish_tube)
+s = sibling("stiucuta")
+Swim, soft, UPZ, EYE, K = s.Swim, s.soft, s.UPZ, s.EYE, s.K
+veil, ramp, mix, tint, tress, build, surface_of, lay_eyes = s.veil, s.ramp, s.mix, s.tint, s.tress, s.build, s.surface_of, s.lay_eyes
 
-BACK, SLATE, PALE, ROCK, ROCKD, FIN, BARBEL, LIP, MOUTH, INK = ("#43566A", "#56697D", "#A8BAC7", "#8E8C7A",
-                                                                "#6B6A5E", "#5A5C56", "#7E887C", "#B6C5D0",
-                                                                "#4A3840", "#16181E")
-
-# The head: a great blunt ellipsoid; the body a tube behind it (y, centre height, half depth), off the picture
-HC, HR = np.array([0.0, -0.235, 0.33]), np.array([0.235, 0.24, 0.255])
-LINE = [(-0.25, 0.335, 0.255), (-0.064, 0.342, 0.272), (0.121, 0.342, 0.268), (0.292, 0.345, 0.228),
-        (0.438, 0.365, 0.155), (0.543, 0.378, 0.098), (0.6, 0.4, 0.08)]
+C = dict(body="#5A707B", deep="#3D4F5A", lite="#6E8692", pale="#A6BCC6", mid="#7F98A4", lip="#B3C6CE", rock="#77796F", rocklit="#98998B", rockdk="#50534D", barb="#8B9494", barbdk="#5E6868", mouth="#4B3C42", ink="#1B262C")
+W = Swim(470, 840, 900, -25, off=(0.0, 0.02, 0.052))
+ROWS = [(98, 516, 106, 642, 62), (124, 480, 136, 674, 94), (165, 452, 185, 694, 114), (230, 422, 250, 708, 127), (310, 384, 320, 724, 135), (390, 334, 400, 738, 138), (480, 302, 480, 738, 131), (570, 312, 570, 706, 113), (650, 348, 655, 660, 89), (725, 388, 735, 610, 61), (790, 420, 800, 560, 37), (842, 420, 850, 508, 22)]
+HOLD = W.hold([(320, "head"), (460, "body"), (640, "body"), (800, "tail")])
 
 
-def width(y):
-    return np.interp(y, [-0.3, 0.1, 0.45, 0.7], [0.9, 0.84, 0.8, 0.78])
+def crag(p, u, a, b, h, along, seed, sink=0.35):
+    """A raw stone: standing h out of p along u, half as wide as a along the body and b across it, its faces lit by the way each
+    looks, no two alike."""
+    rs = np.random.RandomState(seed); u = unit(*u); x = along - u * (along @ u); x = unit(*x); z = np.cross(u, x); P = []
+    for t, g, n in ((-sink, 0.92, 6), (0.12, 1.0, 6), (0.52, 0.78, 5), (0.86, 0.36, 4)):
+        o = rs.uniform(0, 6.28)
+        for i in range(n):
+            q = o + 2 * math.pi * (i + rs.uniform(-0.28, 0.28)) / n; j = g * rs.uniform(0.82, 1.1); P.append(p + u * h * (t + rs.uniform(-0.05, 0.05)) + x * a * j * math.cos(q) + z * b * j * math.sin(q))
+    P.append(p + u * h); V, F = hull(P, merge=9.0); col = np.zeros((len(V), 3))
+    for f in F:
+        n = np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]]); n = n / max(np.linalg.norm(n), 1e-12); g = 0.5 + 0.38 * n[2] + 0.16 * (n @ EYE) + rs.uniform(-0.13, 0.13); col[f] = ramp(np.array([g]), [(0.1, C["rockdk"]), (0.5, C["rock"]), (0.95, C["rocklit"])])[0]
+    return (V, F), col
 
 
-def on_head(th, z, out=0.0):
-    """The head's surface at an angle th round its front (0 straight ahead, + toward +X) and a height z."""
-    k = math.sqrt(max(1 - ((z - HC[2]) / HR[2]) ** 2, 0.0))
-    p = np.array([(HR[0] + out) * math.sin(th) * k, HC[1] - (HR[1] + out) * math.cos(th) * k, z])
-    n = unit(p[0] / HR[0] ** 2, (p[1] - HC[1]) / HR[1] ** 2, (p[2] - HC[2]) / HR[2] ** 2)
-    return p, n
-
-
-def rock(c, n, a, b, h, seed, lean=(0, 0.35, 0)):
-    """A rugged stone plate on a surface at c facing n: a base of half sizes a, b, h high, its top leaning back."""
-    rs = np.random.RandomState(seed)
-    n = unit(*n)
-    t1 = np.cross(n, (0, 1.0, 0))
-    if np.linalg.norm(t1) < 1e-3:
-        t1 = np.array([1.0, 0, 0])
-    t1 /= np.linalg.norm(t1); t2 = np.cross(n, t1)
-    c = np.asarray(c, float) - n * h * 0.25
-    pts = []
-    for i in range(7):
-        t = 2 * math.pi * i / 7 + rs.uniform(-0.25, 0.25)
-        k = rs.uniform(0.8, 1.1)
-        pts.append(c + (t1 * a * math.cos(t) + t2 * b * math.sin(t)) * k)
-    tip = c + n * h + np.asarray(lean, float) * h
-    for i in range(3):
-        t = 2 * math.pi * i / 3 + rs.uniform(0, 1)
-        pts.append(c + n * h * rs.uniform(0.7, 0.85) + np.asarray(lean, float) * h * 0.6
-                   + (t1 * a * math.cos(t) + t2 * b * math.sin(t)) * 0.62)
-    pts.append(tip)
-    return hull(pts)
-
-
-def body(k):
-    k.add("head", turned(ell(HC, HR)), SLATE, "head")
-    k.add("trunk", turned(fish_tube([p for p in LINE if p[0] <= 0.44], width)), SLATE, "body")
-    k.add("stalk", turned(fish_tube([p for p in LINE if p[0] >= 0.29], width)), SLATE, "tail")
-    k.add("lobe", turned(tube([(0, 0.58, 0.41), (0, 0.64, 0.5), (0, 0.7, 0.6), (0, 0.735, 0.66)],
-                              [0.06, 0.04, 0.025, 0.014], seg=14)), SLATE, "tail")
-
-
-def at_line(P):
-    """Centre height and half depth for any point, the head's included."""
-    y = P[:, 1]
-    zc, r = line_at(LINE, y)
-    return zc, r
-
-
-ZM = 0.272                      # the mouth's height at its middle
-
-
-def markings(k):
-    def dark(P):
-        P = L(P)
-        zc, r = at_line(P)
-        return inside(zc + 0.5 * r - P[:, 2], 0.004)
-    k.paint(dark, BACK)
-
-    def belly(P):
-        P = L(P)
-        zc, r = at_line(P)
-        wave = 0.07 * np.sin(P[:, 1] * 14 + 0.8)
-        line = zc - (0.28 + wave) * r
-        # the pale runs forward under the eye to the lips
-        line = np.where(P[:, 1] < -0.12, np.maximum(line, ZM + 0.02 + 0.06 * np.clip((P[:, 1] + 0.12) / 0.2, 0, 1)),
-                        line)
-        return inside(P[:, 2] - line, 0.004)
-    k.paint(belly, PALE)
-
-
-def lips(k):
-    arc = np.radians(np.linspace(-112, 112, 23))
-    def line(dz, out, taper):
-        pts, rad = [], []
-        for th in arc:
-            f = abs(th) / math.radians(112)
-            p, _ = on_head(th, ZM + dz * (1 - 0.35 * f * f) - 0.012 * f * f, out)
-            pts.append(p); rad.append(taper * (1 - 0.45 * f ** 3))
-        return tube(pts, rad, seg=14, per=4)
-    k.add("mouth", turned(line(0.0, -0.004, 0.017)), MOUTH, "head", fuse=False, surface="skin")
-    k.add("liptop", turned(line(0.03, -0.008, 0.026)), LIP, "head", fuse=False, surface="skin")
-    k.add("lipbot", turned(line(-0.032, -0.008, 0.027)), LIP, "head", fuse=False, surface="skin")
-
-
-def barbels(k):
-    # a fringe of long wavy barbels hanging from the chin, down and a little back
-    for i, th in enumerate((10, 32, 56, 80)):
-        for s in (1, -1):
-            p, n = on_head(math.radians(th) * s, ZM - 0.075, -0.012)
-            d = 0.095 + 0.025 * math.cos(i * 1.7)
-            wob = 0.012 * s
-            pts = [p, p + (wob, 0.012, -d * 0.35), p + (-wob * 0.5, 0.03, -d * 0.7), p + (wob, 0.05, -d)]
-            k.add(f"barbel{i}{'R' if s > 0 else 'L'}", turned(tube(pts, [0.012, 0.011, 0.0095, 0.008], seg=10)),
-                  BARBEL, "head", fuse=False, surface="skin")
-
-
-def plates(k):
-    m = dict(fuse=False, surface="shell")
-    # the crown: big rugged plates standing up on the head, the tallest in the middle
-    crown = [(0.0, -0.29, 0.12, 0.07), (0.085, -0.33, 0.095, 0.058), (-0.085, -0.33, 0.095, 0.058),
-             (0.065, -0.22, 0.11, 0.065), (-0.065, -0.22, 0.11, 0.065), (0.0, -0.15, 0.09, 0.06),
-             (0.14, -0.26, 0.075, 0.05), (-0.14, -0.26, 0.075, 0.05), (0.12, -0.16, 0.07, 0.048),
-             (-0.12, -0.16, 0.07, 0.048), (0.0, -0.39, 0.075, 0.05)]
-    for i, (x, y, h, a) in enumerate(crown):
-        q = 1 - (x / HR[0]) ** 2 - ((y - HC[1]) / HR[1]) ** 2
-        z = HC[2] + HR[2] * math.sqrt(max(q, 0))
-        n = unit(x / HR[0] ** 2 * 0.6, (y - HC[1]) / HR[1] ** 2 * 0.4, (z - HC[2]) / HR[2] ** 2)
-        k.add(f"crown{i}", turned(rock((x, y, z), n, a, a * 0.8, h, 10 + i)), ROCK if i % 3 else ROCKD, "head", **m)
-    # down the back
-    for i in range(8):
-        y = -0.06 + 0.075 * i
-        zc, r = line_at(LINE, y)
-        s = 1 - 0.09 * i
-        k.add(f"back{i}", turned(rock((0, y, zc + r), (0, 0.2, 1), 0.055 * s, 0.045 * s, 0.075 * s, 40 + i)),
-              ROCK if i % 2 else ROCKD, "body" if y < 0.4 else "tail", **m)
-    # along each flank, high, the largest behind the head
-    for i in range(7):
-        y = -0.02 + 0.075 * i
-        zc, r = line_at(LINE, y)
-        s = 1 - 0.1 * i
-        ang = math.radians(48)
-        x = r * width(np.array([y]))[0] * math.cos(ang)
-        z = zc + r * math.sin(ang)
-        n = unit(math.cos(ang) / width(np.array([y]))[0], 0.05, math.sin(ang))
-        add2(k, f"side{i}", rock((x, y, z), n, 0.068 * s, 0.052 * s, 0.05 * s, 60 + i), ROCK if i % 2 else ROCKD,
-             "body" if y < 0.4 else "tail", **m)
-    # a lower row, smaller, along the middle of the flank
-    for i in range(6):
-        y = 0.03 + 0.08 * i
-        zc, r = line_at(LINE, y)
-        s = 1 - 0.11 * i
-        x = r * width(np.array([y]))[0]
-        add2(k, f"low{i}", rock((x, y, zc + 0.05 * r), (1, 0.05, 0.05), 0.045 * s, 0.035 * s, 0.035 * s, 80 + i),
-             ROCKD, "body" if y < 0.4 else "tail", **m)
-
-
-def jag(points, amp, seed):
-    """An outline with a ragged edge: a small zigzag pushed out along each side."""
-    rs = np.random.RandomState(seed)
-    p = np.array(points, float)
-    out = []
-    for a, b in zip(p, np.roll(p, -1, axis=0)):
-        out.append(a)
-        e = b - a
-        nrm = np.array([e[1], -e[0]]) / (np.linalg.norm(e) + 1e-9)
-        for t in (0.33, 0.66):
-            out.append(a + e * t + nrm * amp * rs.uniform(-0.5, 1.0))
-    return out
-
-
-def fins(k):
-    m = dict(fuse=False, surface="shell")
-    pec = jag([(0.0, -0.09), (0.12, -0.12), (0.3, -0.04), (0.32, 0.03), (0.16, 0.09), (0.0, 0.09)], 0.016, 1)
-    add2(k, "pec", slab(pec, (0.17, -0.1, 0.25), unit(0.55, 0.75, -0.2), (0, -0.7, 0.7), 0.028), FIN, "fin{s}", **m)
-    pel = jag([(0.0, -0.045), (0.06, -0.06), (0.13, 0.0), (0.06, 0.04), (0.0, 0.045)], 0.01, 2)
-    add2(k, "pel", slab(pel, (0.1, 0.33, 0.2), unit(0.55, 0.65, -0.4), (0, -1, 0.15), 0.018), FIN, "tail", **m)
-    zc, r = line_at(LINE, 0.46)
-    dor = jag([(-0.04, 0.0), (0.05, 0.0), (0.07, 0.08), (0.03, 0.085)], 0.008, 3)
-    k.add("dorsal", turned(slab(dor, (0, 0.47, zc + r - 0.02), (0, 1, 0), unit(0.35, 0, 1), 0.02)), FIN, "tail", **m)
-    tail = [(0.56, 0.4), (0.6, 0.48), (0.68, 0.6), (0.74, 0.69), (0.735, 0.64), (0.745, 0.6), (0.72, 0.55),
-            (0.7, 0.47), (0.69, 0.38), (0.71, 0.3), (0.68, 0.29), (0.62, 0.34)]
-    tail = jag(tail, 0.01, 4)
-    k.add("caudal", turned(slab(tail, (0, 0, 0), (0, 1, 0), (0, 0, 1), 0.024)), FIN, "tail", **m)
-
-
-# --- the eyes: tiny and old, an amber-brown iris under a heavy lid that cuts its top third ----------------------------
-CI, CS, CIR, CLID, CG = srgb(INK), srgb("#E6E2D2"), srgb("#6A5A38"), srgb(SLATE), srgb("#FFFFFF")
-
-
-def eye_open(u, v):
-    r = np.sqrt(u * u + v * v)
-    c = np.tile(CS, (len(u), 1))
-    c[r > 0.86] = CI
-    pr = np.sqrt((u + 0.1) ** 2 + (v + 0.05) ** 2)
-    c[pr < 0.6] = CIR
-    c[pr < 0.34] = CI
-    c[((u + 0.25) ** 2 + (v - 0.08) ** 2) < 0.12 ** 2] = CG
-    lid = 0.3 - 0.12 * u                       # the heavy lid, a little lower toward the tail
-    c[v > lid] = CLID
-    c[np.abs(v - lid) < 0.12] = CI
+def old(u, v):
+    """An old, calm eye: a pale ring, a dark pupil, a small glint."""
+    c = np.tile(srgb("#D9DDD6"), (len(u), 1)); q = np.hypot((u + 0.05) / 0.62, (v + 0.1) / 0.8); c[q < 1] = srgb("#8C8462"); c[np.hypot((u + 0.05) / 0.4, (v + 0.1) / 0.52) < 1] = srgb("#15191B"); c[np.hypot((u + 0.24) / 0.17, (v - 0.12) / 0.2) < 1] = srgb("#FFFFFF")
     return c
 
 
-EYE_TH, EYE_Z, EYE_HALF = math.radians(56), 0.395, (0.034, 0.031)
+HEAVY = soft([(-1.0, -0.2), (-0.5, 0.2), (0.0, 0.36), (0.55, 0.36), (1.0, 0.1), (0.8, -0.42), (0.35, -0.75), (-0.2, -0.8), (-0.7, -0.6)], 56)
 
 
-def eyes(k, state):
-    look = eye_look(state, eye_open, CLID, CI, line=0.16)
-    p, n = on_head(EYE_TH, EYE_Z)
-    decal2(k, p, n, EYE_HALF, look, eps=0.002, rings=20, segs=56)
-
-
-def nostrils(k):
-    p, n = on_head(math.radians(22), 0.375)
-    decal2(k, p, n, (0.011, 0.008), "#26303A", eps=0.0025, rings=6, segs=24)
-
-
-def belugrand(src, out):
-    k = Kit(src, coat="scales")
-    body(k)
-    markings(k)
-    lips(k)
-    barbels(k)
-    plates(k)
-    fins(k)
-    nostrils(k)
-    k.build(voxel=0.0072, smooth=4, band=0.006, wband=0.06)
-    mo.board(k)
-    k.eye_states(lambda state: eyes(k, state))
+def sturgeon(src, out):
+    c = C; k = Kit(src, coat="skin")
+    k.add("trunk", W.form(ROWS, sq=2.25, seg=34), c["body"], "body"); bare = surface_of(k, 0.012, 4)
+    on = lambda path, d=0.0, sd=1: [W.cast(bare, x, y, side=sd, lift=d)[0] for x, y in path]
+    for sd in (1, -1):
+        k.add(f"lipup{sd}", tube(on([(96, 574), (130, 574), (180, 566), (240, 568), (296, 582), (344, 604)], -0.002, sd), [0.0145, 0.017, 0.0185, 0.0175, 0.015, 0.009], seg=12), c["lip"], "head")
+        k.add(f"liplow{sd}", tube(on([(98, 614), (132, 622), (190, 622), (250, 617), (304, 613), (340, 616)], -0.002, sd), [0.0135, 0.0165, 0.017, 0.016, 0.0125, 0.008], seg=12), c["lip"], "head")
+        k.add(f"brow{sd}", tube(on([(248, 520), (278, 500), (312, 488), (346, 478)], -0.004, sd), [0.012, 0.02, 0.021, 0.012], seg=12), c["body"], "head")
+        k.add(f"bag{sd}", tube(on([(262, 534), (286, 546), (312, 540), (326, 524)], -0.006, sd), [0.007, 0.0105, 0.0105, 0.007], seg=10), c["body"], "head")
+        k.add(f"jowl{sd}", ell(on([(392, 590)], -0.05, sd)[0], (0.07, 0.1, 0.11)), c["body"], "head")
+        r = W.at(500, 640, 0.1); k.add(f"shoulder{sd}", ell(r if sd > 0 else W.flip(r), (0.055, 0.06, 0.05)), c["body"], "body")
+    tail = [W.at(x, y) for x, y in ((770, 485), (826, 458), (876, 392), (916, 318), (956, 256), (992, 214))]; k.add("lobe", tress(tail, [0.06, 0.042, 0.0255, 0.0165, 0.0105, 0.003], W.N, 0.5, seg=16)[0], c["body"], "tail")
+    k.add("lobelow", tress([W.at(x, y) for x, y in ((770, 500), (822, 508), (872, 552), (912, 588))], [0.05, 0.031, 0.0175, 0.006], W.N, 0.5, seg=16)[0], c["body"], "tail")
+    # ---- its colours
+    k.paint(W.region([(60, 440), (150, 380), (300, 330), (470, 270), (640, 310), (800, 400), (880, 340), (1000, 180), (1000, 260), (900, 420), (820, 470), (700, 430), (560, 378), (430, 392), (330, 440), (200, 478)], edge=24), c["deep"])
+    pale = [(40, 556), (92, 556), (190, 546), (300, 566), (342, 586), (350, 552), (388, 542), (414, 556), (420, 600), (402, 640), (352, 668), (260, 688), (180, 700), (40, 720)]
+    belly = [(180, 690), (300, 684), (400, 652), (452, 640), (500, 672), (548, 636), (546, 606), (574, 572), (604, 582), (640, 560), (668, 566), (712, 548), (760, 516), (806, 486), (850, 462), (880, 480), (900, 560), (800, 640), (650, 720), (500, 790), (200, 790)]
+    hide = ["trunk", "jowl", "shoulder"]; k.paint(W.region(belly, edge=5), c["mid"], on=hide); k.paint(W.region([(x, y) for x, y in belly[6:17]] + [(640, 650), (560, 668)], edge=5), c["pale"], on=hide); k.paint(W.region(pale, edge=3), c["pale"])
+    k.paint(lambda P: 0.55 * W.region([(150, 668), (280, 660), (400, 620), (440, 660), (400, 730), (200, 740)], edge=14)(P), c["mid"])
+    tree = surface_of(k, 0.0085, 4)
+    gape = [(97, 596), (128, 592), (180, 590), (240, 590), (292, 595), (330, 605), (290, 604), (236, 604), (180, 606), (128, 606)]
+    W.bar(k, tree, "gape", [(88, 596, 5), (112, 597, 8), (150, 598, 10), (205, 597, 10.5), (258, 598, 8.5), (302, 602, 5), (338, 610, 2)], c["mouth"], "head", lift=0.004)
+    W.line(k, tree, "corner", [(330, 600), (346, 612), (356, 626), (346, 634)], [1.5, 4, 3.5, 1], c["ink"], "head", share=HOLD)
+    W.line(k, tree, "gill", [(402, 448), (440, 470), (464, 512), (474, 566), (466, 620), (444, 664)], [1.5, 5, 6.5, 6.5, 5, 1.5], c["deep"], "head", share=HOLD)
+    W.line(k, tree, "gill2", [(436, 552), (450, 590), (444, 630), (424, 660)], [1, 3.5, 3.5, 1], c["deep"], "head", share=HOLD)
+    W.line(k, tree, "nostril", [(184, 526), (192, 530), (200, 538)], [2.5, 7.5, 3], c["ink"], "head")
+    for i, (path, r) in enumerate((([(556, 520), (560, 545), (556, 566)], 2.2), ([(622, 508), (628, 528), (626, 548)], 2.2), ([(690, 505), (694, 520), (692, 536)], 2.0), ([(250, 716), (320, 706), (390, 676)], 2.4))): W.line(k, tree, f"crease{i}", path, [0.8, r, 0.8], c["deep"], "body", share=HOLD)
+    # ---- the rock: (the picture's place of its foot, half as wide, its point, near flank only or the middle line: side)
+    n = 0
+    def stone(x, y, w, tx, ty, sd=None, deep=0.75):
+        """sd None: on the skin seen there, and on the far flank too; a number: that far from the middle line, one only."""
+        nonlocal n; n += 1; a = w / 900
+        P = [W.at(x, y, sd)] if sd is not None else [W.cast(tree, x, y, side=q)[0] for q in (1, -1)]
+        for j, p in enumerate(P):
+            t = W.deep(tx, ty, (P[0] - W.o) @ K + (0.0 if sd is not None else 0.35 * a)); d = t - P[0]
+            if j: d = W.way((d @ W.N, d @ W.F, d[2]), -1) * np.linalg.norm(d)
+            S, col = crag(p, d, a, a * deep, np.linalg.norm(d), W.F, 100 + n); w_ = {b: np.full(len(S[0]), float(q[0])) for b, q in HOLD(p[None]).items()}
+            tint(k, f"rock{n}{'ab'[j]}", S, col, "body", share=lambda V, w_=w_: w_, surface="shell")
+    for q in ((294, 392, 54, 310, 276, 0.0, 0.9), (352, 352, 34, 374, 286, 0.0, 0.9), (226, 416, 32, 219, 322, 0.0, 0.9), (170, 446, 20, 165, 386, 0.0, 0.9), (130, 482, 18, 122, 446, 0.0, 0.9)): stone(*q)
+    for x, y, w, tx, ty in ((404, 332, 30, 413, 262), (456, 314, 31, 474, 252), (510, 308, 25, 521, 266), (553, 318, 21, 558, 281), (594, 332, 22, 606, 302), (636, 352, 17, 648, 334), (672, 372, 13, 681, 358), (706, 390, 9, 713, 380)): stone(x, y, w, tx, ty, 0.0, 0.8)
+    for q in ((212, 452, 40, 204, 366), (300, 426, 36, 334, 362), (374, 392, 42, 413, 336), (404, 428, 28, 436, 390), (356, 450, 30, 396, 418), (250, 462, 24, 262, 432), (262, 512, 24, 246, 500), (298, 494, 30, 318, 466), (336, 474, 20, 352, 456)): stone(*q)
+    for x, y, w in ((460, 350, 21), (514, 340, 23), (564, 347, 19), (608, 362, 15), (648, 385, 10), (500, 446, 38), (570, 440, 36), (630, 456, 33), (678, 470, 22), (710, 476, 19), (740, 482, 16), (766, 481, 13), (790, 475, 10), (810, 469, 8)):
+        w *= 1.16 if y > 400 else 1.08; stone(x + w * 0.1, y + w * 0.15, w, x + w * 0.35, y - w * 0.8)
+    # ---- fins, slate at the root and rock at the edge
+    grit = (c["deep"], c["rockdk"], c["rock"], c["rockdk"])
+    def slabfin(name, rays, bone, pair=None, arm=None, thick=0.03, cut=0.14, share=None):
+        W.fin(k, name, rays, grit, bone, pair=pair, share=share, thick=thick, cut=cut, valley=0.25, nq=10, fold=0.25)
+        if arm:
+            for bn, f in ((bone, False),) + (((pair, True),) if pair else ()):
+                P = [W.at(*q[:3]) for q in arm]; P = [W.flip(p) for p in P] if f else P; V, t, w = tress(P, [q[3] / 900 for q in arm], W.way((0.75, 0.2, 0.62), -1 if f else 1), 0.42, seg=16, per=6)
+                tint(k, f"{name}arm{f}", V, ramp(t, [(0, c["body"]), (0.5, c["body"]), (0.8, c["deep"]), (1, c["rockdk"])]), bn, share=share, surface="skin")
+    slabfin("pectoral", [[(520, 628, 0.13), (606, 668, 0.21), (648, 706, 0.245)], [(516, 640, 0.13), (616, 706, 0.215), (672, 756, 0.262)], [(508, 650, 0.13), (612, 744, 0.215), (724, 838, 0.28)], [(494, 656, 0.13), (570, 758, 0.205), (640, 822, 0.25)], [(480, 654, 0.13), (524, 746, 0.19), (560, 790, 0.22)], [(464, 648, 0.13), (476, 700, 0.165), (498, 742, 0.19)]],
+            "finR", "finL", arm=[(488, 622, 0.115, 44), (524, 668, 0.17, 40), (572, 724, 0.21, 25), (622, 772, 0.236, 4)], cut=0.07)
+    slabfin("pelvic", [[(716, 618, 0.05), (764, 632, 0.09), (786, 654, 0.105)], [(710, 630, 0.05), (770, 660, 0.09), (822, 704, 0.12)], [(696, 636, 0.05), (740, 676, 0.085), (772, 700, 0.105)], [(680, 638, 0.05), (702, 668, 0.075), (722, 688, 0.09)]], "body", "body", arm=[(690, 618, 0.04, 22), (722, 640, 0.07, 18), (756, 668, 0.09, 4)], thick=0.024, share=HOLD)
+    slabfin("anal", [[(806, 548, 0), (816, 566, 0.0), (818, 580, 0.0)], [(790, 560, 0), (808, 588, 0.0), (822, 602, 0.0)], [(764, 578, 0), (782, 596, 0.0), (796, 600, 0.0)]], "tail", thick=0.022, share=HOLD)
+    slabfin("dorsal", [[(700, 392, 0), (730, 362, 0.0), (768, 341, 0.0)], [(730, 402, 0), (756, 382, 0.0), (774, 372, 0.0)], [(758, 414, 0), (772, 406, 0.0), (780, 412, 0.0)]], "tail", thick=0.026, share=HOLD)
+    slabfin("tailrock", [[(880, 392, 0), (936, 300, 0), (994, 216, 0)], [(872, 414, 0), (930, 352, 0), (974, 296, 0)], [(862, 438, 0), (906, 402, 0), (944, 352, 0)], [(854, 462, 0), (890, 450, 0), (926, 424, 0)], [(852, 482, 0), (890, 494, 0), (930, 498, 0)], [(850, 502, 0), (894, 540, 0), (938, 562, 0)], [(842, 516, 0), (894, 576, 0), (956, 614, 0)]], "tail", thick=0.03, cut=0.1)
+    # ---- whiskers
+    for i, (far, pts) in enumerate(((0, [(106, 650), (98, 700), (88, 742), (76, 782)]), (0, [(128, 658), (120, 704), (134, 760), (128, 830)]), (0, [(152, 662), (148, 700), (160, 730), (161, 756)]), (0, [(188, 664), (202, 700), (194, 740), (202, 776)]), (0, [(228, 664), (226, 706), (242, 748), (240, 794)]), (0, [(262, 656), (282, 700), (302, 746), (334, 792)]), (1, [(200, 664), (214, 706), (206, 746), (216, 784)]), (1, [(250, 660), (262, 706), (282, 742), (292, 784)]))):
+        p, m = W.cast(tree, *pts[0], side=-1 if far else 1); e = (W.cast(tree, *pts[0])[0] - W.o) @ K; Q = [W.deep(x, y, e + 0.02 * j) for j, (x, y) in enumerate(pts)]; Q = [W.flip(q) for q in Q] if far else Q; Q[0] = p - m * 0.01
+        V, t, _ = tress(Q, [0.0115, 0.0105, 0.0085, 0.0018], None, 1.0, seg=9, per=6); tint(k, f"whisker{i}", V, ramp(t, [(0, c["mid"]), (0.2, c["barb"]), (1, c["barbdk"])]), "head", surface="skin")
+    k.weigh = W.weigh(["body", "head", "tail"], HOLD)
+    build(k, voxel=0.0085, smooth=4, band=0.01, wband=0.03)
+    E = W.eyes(k, 292, 520, 0.13, (0.9, 0.42, 0.1), reach=0.003)
+    k.eye_states(lambda st: lay_eyes(k, st, E, (0.0275, 0.0225), HEAVY, old, c["body"], c["ink"], rimwide=1.2, shut=1.0, line=0.2, rings=20, segs=64))
     k.export(out)
 
 
 if __name__ == "__main__":
-    belugrand(*args())
+    sturgeon(*args())
