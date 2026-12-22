@@ -84,7 +84,7 @@ public partial class GameEngine
                 if (paid == null) return new(0);
                 var answer = new StrollAnswer(1, paid.Pokemon.DisplayName, paid.Strides);
                 // A level of the stroll's lets it evolve, as a job's does: the scene plays, and the script goes on after it
-                if (paid.LevelsGained > 0) PlayEvolutions(FindEvolutions(new[] { paid.Pokemon }, EvolutionTrigger.LevelUp, cancellable: true), GameState.Overworld);
+                if (paid.LevelsGained > 0) PlayEvolutions(FindEvolutions(new[] { paid.Pokemon }, EvolutionTrigger.LevelUp, cancellable: true, boxed: true), GameState.Overworld);
                 return answer;
             }
             case "caught":

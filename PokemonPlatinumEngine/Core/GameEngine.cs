@@ -2748,14 +2748,15 @@ public partial class GameEngine
     };
 
     /// <summary>The evolutions a trigger sets off among these Pokémon right now.</summary>
-    private List<EvolutionRequest> FindEvolutions(IEnumerable<Pokemon> candidates, EvolutionTrigger trigger, bool cancellable, PokemonSpecies? tradedFor = null)
+    private List<EvolutionRequest> FindEvolutions(IEnumerable<Pokemon> candidates, EvolutionTrigger trigger, bool cancellable, PokemonSpecies? tradedFor = null, bool boxed = false)
     {
+        // (only the team's evolve, but for one a PC has just put in the boxes, back from a job or a stroll: boxed)
         var context = EvolutionContextNow();
         context.TradedFor = tradedFor;
         var found = new List<EvolutionRequest>();
         foreach (var p in candidates)
         {
-            if (flow.Party.Members.Contains(p) && Evolution.Find(p, trigger, context) is { } evolution)
+            if ((boxed || flow.Party.Members.Contains(p)) && Evolution.Find(p, trigger, context) is { } evolution)
                 found.Add(new EvolutionRequest(p, evolution, cancellable));
         }
         return found;

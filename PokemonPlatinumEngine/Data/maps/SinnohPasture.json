@@ -52,11 +52,6 @@
     "#........................#",
     "############...###########"
   ],
-  "heights": [
-    { "x": 1, "z": 1, "width": 3, "depth": 3, "height": 2, "slopeX": 0, "slopeZ": 0 },
-    { "x": 4, "z": 1, "width": 1, "depth": 2, "height": 2, "slopeX": 0, "slopeZ": 0 },
-    { "x": 5, "z": 1, "width": 4, "depth": 3, "height": 2, "slopeX": 0, "slopeZ": 0 }
-  ],
   "props": [
     {
       "type": "Fence",

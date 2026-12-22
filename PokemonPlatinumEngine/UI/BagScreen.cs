@@ -806,7 +806,8 @@ public class BagScreen
                 return;
             }
             inventory.RemoveItem(item, 1);
-            onNotification(Text.Of($"care.note.ate.{Treats.TasteOf(item, target.Nature)}", ("name", target.DisplayName), ("item", item.DisplayName)));
+            var taste = Treats.TasteOf(item, target.Nature);
+            onNotification(Text.Of($"care.note.ate.{taste}", ("name", target.DisplayName), ("item", item.DisplayName)));
             AudioManager.PlayCry(target, CryMode.FieldEvent);
             // (the team stays up while there is more of it, as for medicine)
             if (inventory.GetQuantity(item) > 0) return;

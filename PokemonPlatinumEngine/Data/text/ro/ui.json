@@ -7176,7 +7176,7 @@
     "hoursValue": "{n} h",
     "dueBack": "SE ÎNTOARCE",
     "hoursDone": "{done} din {of} ore",
-    "kind": { "Errand": "COMISIOANE", "Orchard": "LIVADĂ", "HotSpring": "IZVOR CALD", "Nursery": "PEPINIERĂ", "Cave": "PEȘTERĂ" },
+    "kind": { "Errand": "COMISIOANE", "Orchard": "LIVADĂ", "HotSpring": "IZVOR CALD", "Nursery": "CREȘĂ", "Cave": "PEȘTERĂ" },
     "pays": {
       "errand": "Face comisioane prin oraș: un nivel de EXP în opt ore, efort la Viteză și din când în când o bacă.",
       "orchard": "Ajută la cules: jumătate din EXP-ul comisioanelor, efort la HP și o bacă la fiecare două ore.",
@@ -8547,7 +8547,7 @@
     "movesWanted": "{pokemon} vrea să învețe o mișcare nouă. Învaț-o la Reamintitorul de mișcări sau cu REAMINTEȘTE."
   },
   "pasture": {
-    "job": { "Errand": "oraș", "Orchard": "livadă", "HotSpring": "izvor cald", "Nursery": "pepinieră", "Cave": "peșteră" },
+    "job": { "Errand": "oraș", "Orchard": "livadă", "HotSpring": "izvor cald", "Nursery": "creșă", "Cave": "peșteră" },
     "mood": {
       "Glum": "abătut",
       "Low": "puțin trist",

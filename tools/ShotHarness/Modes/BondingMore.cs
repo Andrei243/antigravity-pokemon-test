@@ -32,7 +32,7 @@ partial class Harness
             {
                 Frames(20);
                 Look(string.Join(" | ", engine.Choice.Options));
-                int pick = Math.Max(0, engine.Choice.Options.ToList().FindIndex(o => answers.Contains(o)));
+                int pick = Math.Max(0, engine.Choice.Options.ToList().FindIndex(o => answers.Contains(o, StringComparer.OrdinalIgnoreCase)));
                 for (int k = 0; k < pick; k++) engine.Choice.Move(1);
                 engine.Choice.Confirm();
             }
@@ -410,8 +410,8 @@ partial class Harness
         foreach (var app in new[] { PoketchApp.MemoPad, PoketchApp.MarkingMap, PoketchApp.LinkSearcher, PoketchApp.MoveTester }) game.Poketch.Register(app);
         var shop = MapDatabase.Get("PoketchCompany");
         var president = shop.Everyone.First(p => p.Script == "President");
-        At("PoketchCompany", president.GridX - 1, president.GridY, Direction.Right);
-        if (!shop.IsWalkable(president.GridX - 1, president.GridY)) At("PoketchCompany", president.GridX, president.GridY + 1, Direction.Up);
+        game.Story.Unset("FLAG_HIDE_POKETCH_CO_1F_POKETCH_CO_PRESIDENT");
+        At("PoketchCompany", president.GridX, president.GridY + 1, Direction.Up);
         Frames(30);
         game.Interact();
         BondingRead(null, new Dictionary<string, string> { ["newest device"] = "bn76_president", ["comes along on every step"] = "bn77_president_gift" });

@@ -387,6 +387,35 @@ public class PastureTests
         }
     }
 
+    [Fact]
+    public void AJobsLevelEvolvesThePokemonBroughtBackFromTheBoard()
+    {
+        var paths = SavePaths.Current;
+        var (engine, game, _) = NewGame();
+        try
+        {
+            var starly = new Pokemon(PokemonDatabase.Get("Starly")!, 13);
+            Assert.NotNull(game.JobBoard.Post(starly, JobKind.Errand, 8, WallClock.UtcNow.AddHours(-9)));
+            game.OpenJobs();
+            game.Jobs.Confirm(WallClock.UtcNow);
+            bool played = false;
+            for (int i = 0; i < 60 * 60 && !(played && game.State == GameState.Jobs); i++)
+            {
+                InputManager.Feed(i % 20 == 0 && game.State == GameState.Evolution ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None);
+                engine.Update(1f / 60f);
+                played |= game.State == GameState.Evolution;
+            }
+            Assert.True(played);
+            Assert.Contains(game.Boxes.All, p => p.Species.Name == "Staravia" && p.Level == 14);
+        }
+        finally
+        {
+            InputManager.Feed(null);
+            SavePaths.Current = paths;
+            Ruleset.Use(RulesPreset.Platinum);
+        }
+    }
+
     [Theory]
     [InlineData("Kanto", "ViridianCity_PokemonCenter_1F")]
     [InlineData("Hoenn", "OldaleTown_PokemonCenter_1F")]

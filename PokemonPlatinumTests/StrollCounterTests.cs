@@ -202,8 +202,8 @@ public class StrollCounterTests
         Assert.Contains(caught.Species.Name, StrollCounter.Course("kanto_meadow")!.Species);
         Assert.Equal(StrollCounter.MetPlace, caught.MetLocation);
         Assert.Single(save.Caught);
-        Assert.Equal("Kanto", save.Caught[0].ToPokemon().Region);
         Assert.Equal(before, Dice.New().Next());
+        Assert.Equal("Kanto", save.Caught[0].ToPokemon().Region);
     }
 
     // ------------------------------------------------------------------ in the game
