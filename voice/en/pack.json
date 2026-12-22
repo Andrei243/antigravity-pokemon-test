@@ -62643,6 +62643,24 @@
       "seed": 1286132484
     },
     {
+      "key": "script:BattlePalace.OnEnter#4.0",
+      "voice": "look:attendant#3",
+      "file": "look+attendant#3/script+BattlePalace.OnEnter#4.0.ogg",
+      "textHash": "02510a40",
+      "fileHash": "f2b9606e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1333930717
+    },
+    {
+      "key": "script:BattlePalace.OnEnter#9.0",
+      "voice": "look:attendant#3",
+      "file": "look+attendant#3/script+BattlePalace.OnEnter#9.0.ogg",
+      "textHash": "d8a1e0ec",
+      "fileHash": "fc5c0142",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1967227982
+    },
+    {
       "key": "script:BattleTower.ChallengeEnded#1.0",
       "voice": "look:attendant#3",
       "file": "look+attendant#3/script+BattleTower.ChallengeEnded#1.0.ogg",
@@ -65575,6 +65593,33 @@
       "fileHash": "80cf93d9",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 2068363921
+    },
+    {
+      "key": "script:common.Crossing#0.0",
+      "voice": "look:captain#2",
+      "file": "look+captain#2/script+common.Crossing#0.0.ogg",
+      "textHash": "56bec4de",
+      "fileHash": "20dcfb79",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1808845853
+    },
+    {
+      "key": "script:common.Crossing#1.0",
+      "voice": "look:captain#2",
+      "file": "look+captain#2/script+common.Crossing#1.0.ogg",
+      "textHash": "31349900",
+      "fileHash": "ccc6efdb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2083569338
+    },
+    {
+      "key": "script:common.Crossing#2.0",
+      "voice": "look:captain#2",
+      "file": "look+captain#2/script+common.Crossing#2.0.ogg",
+      "textHash": "2831708a",
+      "fileHash": "1997f22b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1674821163
     },
     {
       "key": "script:route_201.MartWorker#0.0",
@@ -73729,6 +73774,15 @@
       "fileHash": "88e20729",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 484320431
+    },
+    {
+      "key": "map:BattlePalace.attendant.dialog.0",
+      "voice": "look:gentleman#1",
+      "file": "look+gentleman#1/map+BattlePalace.attendant.dialog.0.ogg",
+      "textHash": "020095a2",
+      "fileHash": "ca8d81a0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 415665913
     },
     {
       "key": "map:EternaCityHerbShop.expert_m.dialog.0",
@@ -87213,6 +87267,60 @@
       "seed": 76150889
     },
     {
+      "key": "script:common.RecordDesk#0.0",
+      "voice": "look:grunt#2",
+      "file": "look+grunt#2/script+common.RecordDesk#0.0.ogg",
+      "textHash": "16adae30",
+      "fileHash": "6ec263cb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1499840565
+    },
+    {
+      "key": "script:common.RecordDesk#1.0",
+      "voice": "look:grunt#2",
+      "file": "look+grunt#2/script+common.RecordDesk#1.0.ogg",
+      "textHash": "6b17d29a",
+      "fileHash": "270666a5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2002310578
+    },
+    {
+      "key": "script:common.RecordDesk#3.0",
+      "voice": "look:grunt#2",
+      "file": "look+grunt#2/script+common.RecordDesk#3.0.ogg",
+      "textHash": "31c49cf7",
+      "fileHash": "6ddf391f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 608638104
+    },
+    {
+      "key": "script:common.RecordDesk#4.0",
+      "voice": "look:grunt#2",
+      "file": "look+grunt#2/script+common.RecordDesk#4.0.ogg",
+      "textHash": "f2e7c4cf",
+      "fileHash": "8c7d5024",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 554596801
+    },
+    {
+      "key": "script:common.RecordDesk#5.0",
+      "voice": "look:grunt#2",
+      "file": "look+grunt#2/script+common.RecordDesk#5.0.ogg",
+      "textHash": "00b0dbf2",
+      "fileHash": "c67fa096",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 21894718
+    },
+    {
+      "key": "script:common.RecordDesk#6.0",
+      "voice": "look:grunt#2",
+      "file": "look+grunt#2/script+common.RecordDesk#6.0.ogg",
+      "textHash": "f3607aac",
+      "fileHash": "277047e4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1500658191
+    },
+    {
       "key": "script:four_island_icefall_cave_back.Grunt#1.0",
       "voice": "look:grunt#2",
       "file": "look+grunt#2/script+four_island_icefall_cave_back.Grunt#1.0.ogg",
@@ -88363,6 +88471,60 @@
       "fileHash": "d2e877a6",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 76150889
+    },
+    {
+      "key": "script:common.RecordDesk#0.0",
+      "voice": "look:grunt#3",
+      "file": "look+grunt#3/script+common.RecordDesk#0.0.ogg",
+      "textHash": "16adae30",
+      "fileHash": "4db77024",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1499840565
+    },
+    {
+      "key": "script:common.RecordDesk#1.0",
+      "voice": "look:grunt#3",
+      "file": "look+grunt#3/script+common.RecordDesk#1.0.ogg",
+      "textHash": "6b17d29a",
+      "fileHash": "975001a5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2002310578
+    },
+    {
+      "key": "script:common.RecordDesk#3.0",
+      "voice": "look:grunt#3",
+      "file": "look+grunt#3/script+common.RecordDesk#3.0.ogg",
+      "textHash": "31c49cf7",
+      "fileHash": "9fb11f1a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 608638104
+    },
+    {
+      "key": "script:common.RecordDesk#4.0",
+      "voice": "look:grunt#3",
+      "file": "look+grunt#3/script+common.RecordDesk#4.0.ogg",
+      "textHash": "f2e7c4cf",
+      "fileHash": "57e8f88a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 554596801
+    },
+    {
+      "key": "script:common.RecordDesk#5.0",
+      "voice": "look:grunt#3",
+      "file": "look+grunt#3/script+common.RecordDesk#5.0.ogg",
+      "textHash": "00b0dbf2",
+      "fileHash": "b9de19da",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 21894718
+    },
+    {
+      "key": "script:common.RecordDesk#6.0",
+      "voice": "look:grunt#3",
+      "file": "look+grunt#3/script+common.RecordDesk#6.0.ogg",
+      "textHash": "f3607aac",
+      "fileHash": "b1ca08c5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1500658191
     },
     {
       "key": "script:driftveil_city.PlasmaOnTheBridge#1.0",
@@ -90046,6 +90208,60 @@
       "fileHash": "2c85c162",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 76150889
+    },
+    {
+      "key": "script:common.RecordDesk#0.0",
+      "voice": "look:grunt#4",
+      "file": "look+grunt#4/script+common.RecordDesk#0.0.ogg",
+      "textHash": "16adae30",
+      "fileHash": "598c1c0e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1499840565
+    },
+    {
+      "key": "script:common.RecordDesk#1.0",
+      "voice": "look:grunt#4",
+      "file": "look+grunt#4/script+common.RecordDesk#1.0.ogg",
+      "textHash": "6b17d29a",
+      "fileHash": "d9c78cd2",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2002310578
+    },
+    {
+      "key": "script:common.RecordDesk#3.0",
+      "voice": "look:grunt#4",
+      "file": "look+grunt#4/script+common.RecordDesk#3.0.ogg",
+      "textHash": "31c49cf7",
+      "fileHash": "c109816d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 608638104
+    },
+    {
+      "key": "script:common.RecordDesk#4.0",
+      "voice": "look:grunt#4",
+      "file": "look+grunt#4/script+common.RecordDesk#4.0.ogg",
+      "textHash": "f2e7c4cf",
+      "fileHash": "10d2e037",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 554596801
+    },
+    {
+      "key": "script:common.RecordDesk#5.0",
+      "voice": "look:grunt#4",
+      "file": "look+grunt#4/script+common.RecordDesk#5.0.ogg",
+      "textHash": "00b0dbf2",
+      "fileHash": "44d41518",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 21894718
+    },
+    {
+      "key": "script:common.RecordDesk#6.0",
+      "voice": "look:grunt#4",
+      "file": "look+grunt#4/script+common.RecordDesk#6.0.ogg",
+      "textHash": "f3607aac",
+      "fileHash": "b825ecda",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1500658191
     },
     {
       "key": "script:ecruteak_dance_theater.OnEnter#1.0",
@@ -122790,6 +123006,15 @@
       "seed": 1593126604
     },
     {
+      "key": "script:route_22_north_entrance.Shown#0.0",
+      "voice": "look:policeman#3",
+      "file": "look+policeman#3/script+route_22_north_entrance.Shown#0.0.ogg",
+      "textHash": "d7f907cf",
+      "fileHash": "9e4f7aeb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2063222886
+    },
+    {
       "key": "world:lavender_radio_station.t05r0701_policeman.dialog.0",
       "voice": "look:policeman#3",
       "file": "look+policeman#3/world+lavender_radio_station.t05r0701_policeman.dialog.0.ogg",
@@ -124905,6 +125130,33 @@
       "seed": 1510771618
     },
     {
+      "key": "script:common.Crossing#0.0",
+      "voice": "look:receptionist#2",
+      "file": "look+receptionist#2/script+common.Crossing#0.0.ogg",
+      "textHash": "56bec4de",
+      "fileHash": "95fa0837",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1808845853
+    },
+    {
+      "key": "script:common.Crossing#1.0",
+      "voice": "look:receptionist#2",
+      "file": "look+receptionist#2/script+common.Crossing#1.0.ogg",
+      "textHash": "31349900",
+      "fileHash": "9c991508",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2083569338
+    },
+    {
+      "key": "script:common.Crossing#2.0",
+      "voice": "look:receptionist#2",
+      "file": "look+receptionist#2/script+common.Crossing#2.0.ogg",
+      "textHash": "2831708a",
+      "fileHash": "548b4bec",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1674821163
+    },
+    {
       "key": "script:goldenrod_radio_tower_1f.Receptionist#1.0",
       "voice": "look:receptionist#2",
       "file": "look+receptionist#2/script+goldenrod_radio_tower_1f.Receptionist#1.0.ogg",
@@ -125886,6 +126138,33 @@
       "seed": 570249195
     },
     {
+      "key": "script:common.Crossing#0.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+common.Crossing#0.0.ogg",
+      "textHash": "56bec4de",
+      "fileHash": "c0089149",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1808845853
+    },
+    {
+      "key": "script:common.Crossing#1.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+common.Crossing#1.0.ogg",
+      "textHash": "31349900",
+      "fileHash": "c5fb7c48",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2083569338
+    },
+    {
+      "key": "script:common.Crossing#2.0",
+      "voice": "look:receptionist#3",
+      "file": "look+receptionist#3/script+common.Crossing#2.0.ogg",
+      "textHash": "2831708a",
+      "fileHash": "5b977f7f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1674821163
+    },
+    {
       "key": "script:goldenrod_pokecenter_1f.LinkingCord#1.0",
       "voice": "look:receptionist#3",
       "file": "look+receptionist#3/script+goldenrod_pokecenter_1f.LinkingCord#1.0.ogg",
@@ -126613,6 +126892,33 @@
       "fileHash": "d2d104e3",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 2136689735
+    },
+    {
+      "key": "script:common.Crossing#0.0",
+      "voice": "look:sailor#1",
+      "file": "look+sailor#1/script+common.Crossing#0.0.ogg",
+      "textHash": "56bec4de",
+      "fileHash": "555df32c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1808845853
+    },
+    {
+      "key": "script:common.Crossing#1.0",
+      "voice": "look:sailor#1",
+      "file": "look+sailor#1/script+common.Crossing#1.0.ogg",
+      "textHash": "31349900",
+      "fileHash": "0b1213e9",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2083569338
+    },
+    {
+      "key": "script:common.Crossing#2.0",
+      "voice": "look:sailor#1",
+      "file": "look+sailor#1/script+common.Crossing#2.0.ogg",
+      "textHash": "2831708a",
+      "fileHash": "2e77c653",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1674821163
     },
     {
       "key": "script:common.SeagallopRainbow#0.0",
@@ -127378,6 +127684,33 @@
       "fileHash": "69d3c382",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 539474189
+    },
+    {
+      "key": "script:common.Crossing#0.0",
+      "voice": "look:sailor#2",
+      "file": "look+sailor#2/script+common.Crossing#0.0.ogg",
+      "textHash": "56bec4de",
+      "fileHash": "003930a4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1808845853
+    },
+    {
+      "key": "script:common.Crossing#1.0",
+      "voice": "look:sailor#2",
+      "file": "look+sailor#2/script+common.Crossing#1.0.ogg",
+      "textHash": "31349900",
+      "fileHash": "627df1eb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2083569338
+    },
+    {
+      "key": "script:common.Crossing#2.0",
+      "voice": "look:sailor#2",
+      "file": "look+sailor#2/script+common.Crossing#2.0.ogg",
+      "textHash": "2831708a",
+      "fileHash": "193a8fcd",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1674821163
     },
     {
       "key": "script:common.SeagallopRainbow#0.0",
@@ -170479,6 +170812,15 @@
       "fileHash": "d1aee170",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 443150637
+    },
+    {
+      "key": "script:common.WeekSiblingRibbon#3.0",
+      "voice": "wesley",
+      "file": "wesley/script+common.WeekSiblingRibbon#3.0.ogg",
+      "textHash": "de3b38df",
+      "fileHash": "a5928fbf",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 116712632
     },
     {
       "key": "script:lake_of_rage.Wesley#1.0",
