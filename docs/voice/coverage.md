@@ -152,11 +152,11 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:team_magma (any)` | 44 | 0 |
 | `gardenia` | 44 | 0 |
 | `look:artist (any)` | 44 | 0 |
-| `mystery` | 44 | 4 |
 | `riley` | 44 | 1 |
 | `backers` | 43 | 0 |
 | `flint` | 43 | 1 |
 | `look:clown (any)` | 43 | 0 |
+| `mystery` | 43 | 4 |
 | `class:bird_keeper_gs (any)` | 42 | 0 |
 | `class:ruin_maniac (any)` | 42 | 0 |
 | `look:pokefan_f (any)` | 42 | 0 |

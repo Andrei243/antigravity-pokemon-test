@@ -15,7 +15,7 @@ label Welcome
   say "Somebody came in just now saying the new student had gone home crying. You don't look as if you've been crying."
   say "Now, where's that husband of mine? Musty! Your new student's here!"
   wait 0.6
-  speaker "???"
+  speaker mustard "???"
   say "Up here."
   setflag FLAG_GALAR_MUSTARD_IN_DOJO
   show mustard
@@ -52,7 +52,6 @@ label Avery
   show avery
 label Settled
   setvar VAR_GALAR_ARMOR 3
-  objective galarFree
   endscene
   heal
   end

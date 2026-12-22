@@ -41,6 +41,5 @@ label Avery
   hide avery_station
 label Gone
   setvar VAR_GALAR_ARMOR 2
-  objective galarArmorDojo
   endscene
   end

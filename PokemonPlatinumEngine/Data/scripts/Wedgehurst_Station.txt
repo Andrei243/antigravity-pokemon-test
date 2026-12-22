@@ -51,7 +51,6 @@ script ArmorLine
 label Shield
   setflag FLAG_GALAR_AVERY_AT_STATION
 label Ride
-  objective galarArmorRival
   warp "ArmorStation" 7 6 down
   end
 label Again

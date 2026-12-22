@@ -12143,7 +12143,6 @@ way 0
   * warp ArmorStation 7 6
   + FLAG_GALAR_KLARA_AT_STATION
   = VAR_GALAR_ARMOR 0 -> 1
-  = VAR_OBJECTIVE 0 -> 749
 way 1, from answer 1
   Isle Line Attendant> It runs all day, there and back. Come by whenever you fancy the sea air.
   ? Take the train to the Isle of Armor? = No

@@ -251,4 +251,25 @@ public class IsleOfArmorTests
             Assert.Equal(ends[0], ends[1]);
         }
     }
+
+    [Theory]
+    [InlineData("Wedgehurst_Station.txt")]
+    [InlineData("armor_fields_of_honor.txt")]
+    [InlineData("MasterDojo.txt")]
+    public void TheIslesScriptsHideNoObjectiveAChampionStillHas(string file)
+    {
+        // The isle's three are read from VAR_GALAR_ARMOR; one stored by a script would stand over the Weald's, Leon's and
+        // the brothers', which a Champion may ride past
+        string text = System.IO.File.ReadAllText(GameDataFiles.PathOf(System.IO.Path.Combine("scripts", file)));
+        Assert.DoesNotContain("objective galarArmor", text);
+        Assert.DoesNotContain("objective galarFree", text);
+        for (int count = 0; count <= 3; count++)
+        {
+            var story = new StoryState();
+            story.Set("GalarHallOfFame");
+            story.SetVar("VAR_GALAR_STORY", 46);
+            story.SetVar("VAR_GALAR_ARMOR", count);
+            Assert.Equal("galarWeald", Objectives.Current(story, RegionDatabase.Galar)?.Name);
+        }
+    }
 }
