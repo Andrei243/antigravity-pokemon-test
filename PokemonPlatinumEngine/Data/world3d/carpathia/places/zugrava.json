@@ -13,7 +13,7 @@
     { "name": "painted_wall", "at": [-41, 56, -589], "yaw": 0 },
     { "name": "teodor_leaves", "at": [-62, 56, -584], "yaw": 270 },
     // Before the old forest's scene on the wall, where its paint sparkles as it settles back: never a place to stand
-    { "name": "forest_scene", "at": [-37.8, 57.2, -591.6], "yaw": 0 }
+    { "name": "forest_scene", "at": [-37.8, 56.4, -591.6], "yaw": 0 }
   ],
   "triggers": [
     // I-5: into the courtyard at two badges, Teodor at the wall (the script asks for the badges; the flag keeps it to once)
