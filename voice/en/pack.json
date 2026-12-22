@@ -120,6 +120,33 @@
       "seed": 909567707
     },
     {
+      "key": "script:phone.HoennAbigail#1.0",
+      "voice": "abigail",
+      "file": "abigail/script+phone.HoennAbigail#1.0.ogg",
+      "textHash": "2294dcf7",
+      "fileHash": "06511f8c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 64331654
+    },
+    {
+      "key": "script:phone.HoennAbigail#2.0",
+      "voice": "abigail",
+      "file": "abigail/script+phone.HoennAbigail#2.0.ogg",
+      "textHash": "68d4127d",
+      "fileHash": "2d440535",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1275853431
+    },
+    {
+      "key": "script:phone.HoennAbigail#3.0",
+      "voice": "abigail",
+      "file": "abigail/script+phone.HoennAbigail#3.0.ogg",
+      "textHash": "8f2c1b7f",
+      "fileHash": "f2ade577",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1528905900
+    },
+    {
       "key": "script:route_110.Abigail#1.0",
       "voice": "abigail",
       "file": "abigail/script+route_110.Abigail#1.0.ogg",
@@ -5772,6 +5799,33 @@
       "seed": 1123933795
     },
     {
+      "key": "script:phone.Bill#1.0",
+      "voice": "bill",
+      "file": "bill/script+phone.Bill#1.0.ogg",
+      "textHash": "5fe1ba90",
+      "fileHash": "e4e74334",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1881967476
+    },
+    {
+      "key": "script:phone.BillBoxFull#1.0",
+      "voice": "bill",
+      "file": "bill/script+phone.BillBoxFull#1.0.ogg",
+      "textHash": "2deefe48",
+      "fileHash": "b2116280",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1193021442
+    },
+    {
+      "key": "script:phone.BillBoxFull#2.0",
+      "voice": "bill",
+      "file": "bill/script+phone.BillBoxFull#2.0.ogg",
+      "textHash": "470df251",
+      "fileHash": "57af5bc0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1867659411
+    },
+    {
       "key": "script:route_25_sea_cottage.Bill#1.0",
       "voice": "bill",
       "file": "bill/script+route_25_sea_cottage.Bill#1.0.ogg",
@@ -6924,6 +6978,33 @@
       "seed": 1140976967
     },
     {
+      "key": "script:phone.Blaine#1.0",
+      "voice": "blaine",
+      "file": "blaine/script+phone.Blaine#1.0.ogg",
+      "textHash": "43817688",
+      "fileHash": "b2cf00f1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1011926132
+    },
+    {
+      "key": "script:phone.Blaine#2.0",
+      "voice": "blaine",
+      "file": "blaine/script+phone.Blaine#2.0.ogg",
+      "textHash": "d1f20fb3",
+      "fileHash": "a2627ab0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 641188401
+    },
+    {
+      "key": "script:phone.Blaine#3.0",
+      "voice": "blaine",
+      "file": "blaine/script+phone.Blaine#3.0.ogg",
+      "textHash": "05e0ed38",
+      "fileHash": "5a7d7610",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 975968238
+    },
+    {
       "key": "script:saffron_fighting_dojo.Blaine#1.0",
       "voice": "blaine",
       "file": "blaine/script+saffron_fighting_dojo.Blaine#1.0.ogg",
@@ -7732,6 +7813,33 @@
       "fileHash": "8aeeff94",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1367351357
+    },
+    {
+      "key": "script:phone.Brock#1.0",
+      "voice": "brock",
+      "file": "brock/script+phone.Brock#1.0.ogg",
+      "textHash": "2c10895b",
+      "fileHash": "fb42bf8b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1058807418
+    },
+    {
+      "key": "script:phone.Brock#2.0",
+      "voice": "brock",
+      "file": "brock/script+phone.Brock#2.0.ogg",
+      "textHash": "cdd0538b",
+      "fileHash": "5d30a2de",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 650059243
+    },
+    {
+      "key": "script:phone.Brock#3.0",
+      "voice": "brock",
+      "file": "brock/script+phone.Brock#3.0.ogg",
+      "textHash": "48a52590",
+      "fileHash": "9775b4ff",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1897987264
     },
     {
       "key": "script:saffron_fighting_dojo.Brock#1.0",
@@ -9487,6 +9595,33 @@
       "fileHash": "580a644b",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1985669137
+    },
+    {
+      "key": "script:phone.HoennCatherine#1.0",
+      "voice": "catherine",
+      "file": "catherine/script+phone.HoennCatherine#1.0.ogg",
+      "textHash": "ffbe3457",
+      "fileHash": "bc8936a0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1597877966
+    },
+    {
+      "key": "script:phone.HoennCatherine#2.0",
+      "voice": "catherine",
+      "file": "catherine/script+phone.HoennCatherine#2.0.ogg",
+      "textHash": "aa22a917",
+      "fileHash": "a86bf443",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 572288799
+    },
+    {
+      "key": "script:phone.HoennCatherine#3.0",
+      "voice": "catherine",
+      "file": "catherine/script+phone.HoennCatherine#3.0.ogg",
+      "textHash": "726c9108",
+      "fileHash": "e0962885",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1495636052
     },
     {
       "key": "script:route_119.Catherine#1.0",
@@ -44886,6 +45021,15 @@
       "seed": 305279234
     },
     {
+      "key": "script:phone.CarpathiaCostel#1.0",
+      "voice": "costel",
+      "file": "costel/script+phone.CarpathiaCostel#1.0.ogg",
+      "textHash": "b0a44d50",
+      "fileHash": "11b6eabe",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2132790690
+    },
+    {
       "key": "script:plaiul_soarelui.TheCountryOpens#1.0",
       "voice": "costel",
       "file": "costel/script+plaiul_soarelui.TheCountryOpens#1.0.ogg",
@@ -48846,6 +48990,33 @@
       "seed": 144613954
     },
     {
+      "key": "script:phone.HoennDalton#1.0",
+      "voice": "dalton",
+      "file": "dalton/script+phone.HoennDalton#1.0.ogg",
+      "textHash": "a1b777f3",
+      "fileHash": "ca6c20b7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 595832703
+    },
+    {
+      "key": "script:phone.HoennDalton#2.0",
+      "voice": "dalton",
+      "file": "dalton/script+phone.HoennDalton#2.0.ogg",
+      "textHash": "7eedd64b",
+      "fileHash": "5f7db4ef",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1089364398
+    },
+    {
+      "key": "script:phone.HoennDalton#3.0",
+      "voice": "dalton",
+      "file": "dalton/script+phone.HoennDalton#3.0.ogg",
+      "textHash": "9fdc74d2",
+      "fileHash": "056429cc",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 754584561
+    },
+    {
       "key": "script:route_118.Dalton#1.0",
       "voice": "dalton",
       "file": "dalton/script+route_118.Dalton#1.0.ogg",
@@ -49764,6 +49935,33 @@
       "seed": 325998366
     },
     {
+      "key": "script:phone.Drake#1.0",
+      "voice": "drake",
+      "file": "drake/script+phone.Drake#1.0.ogg",
+      "textHash": "4ff4f607",
+      "fileHash": "2061084f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 854942696
+    },
+    {
+      "key": "script:phone.Drake#2.0",
+      "voice": "drake",
+      "file": "drake/script+phone.Drake#2.0.ogg",
+      "textHash": "5e1aa4eb",
+      "fileHash": "06aa943a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2140143749
+    },
+    {
+      "key": "script:phone.Drake#3.0",
+      "voice": "drake",
+      "file": "drake/script+phone.Drake#3.0.ogg",
+      "textHash": "74c705cb",
+      "fileHash": "0b7ae878",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 346831810
+    },
+    {
       "key": "world:stark_mountain_room_2.dragon_tamer_drake.after.0",
       "voice": "drake",
       "file": "drake/world+stark_mountain_room_2.dragon_tamer_drake.after.0.ogg",
@@ -49798,6 +49996,33 @@
       "fileHash": "8458e820",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1183767347
+    },
+    {
+      "key": "script:phone.HoennDylan#1.0",
+      "voice": "dylan",
+      "file": "dylan/script+phone.HoennDylan#1.0.ogg",
+      "textHash": "c4c6085e",
+      "fileHash": "1661bb19",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1430517959
+    },
+    {
+      "key": "script:phone.HoennDylan#2.0",
+      "voice": "dylan",
+      "file": "dylan/script+phone.HoennDylan#2.0.ogg",
+      "textHash": "1b3171c2",
+      "fileHash": "0490530c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 393940566
+    },
+    {
+      "key": "script:phone.HoennDylan#3.0",
+      "voice": "dylan",
+      "file": "dylan/script+phone.HoennDylan#3.0.ogg",
+      "textHash": "7d1f43a7",
+      "fileHash": "14d3ec8f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 999358585
     },
     {
       "key": "script:route_117.Dylan#1.0",
@@ -49888,6 +50113,33 @@
       "fileHash": "2a5a77ba",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 2026183296
+    },
+    {
+      "key": "script:phone.HoennEdwin#1.0",
+      "voice": "edwin",
+      "file": "edwin/script+phone.HoennEdwin#1.0.ogg",
+      "textHash": "b9747e6a",
+      "fileHash": "aff7d8b6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 507518224
+    },
+    {
+      "key": "script:phone.HoennEdwin#2.0",
+      "voice": "edwin",
+      "file": "edwin/script+phone.HoennEdwin#2.0.ogg",
+      "textHash": "a0c5acf2",
+      "fileHash": "4f62d830",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 240308461
+    },
+    {
+      "key": "script:phone.HoennEdwin#3.0",
+      "voice": "edwin",
+      "file": "edwin/script+phone.HoennEdwin#3.0.ogg",
+      "textHash": "79410d00",
+      "fileHash": "fb7320a4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1481837898
     },
     {
       "key": "script:route_110.Edwin#1.0",
@@ -51204,6 +51456,33 @@
       "seed": 72726543
     },
     {
+      "key": "script:phone.Erika#1.0",
+      "voice": "erika",
+      "file": "erika/script+phone.Erika#1.0.ogg",
+      "textHash": "82e665a9",
+      "fileHash": "478c5fce",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 933025907
+    },
+    {
+      "key": "script:phone.Erika#2.0",
+      "voice": "erika",
+      "file": "erika/script+phone.Erika#2.0.ogg",
+      "textHash": "196276d7",
+      "fileHash": "89e6d01e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 608328290
+    },
+    {
+      "key": "script:phone.Erika#3.0",
+      "voice": "erika",
+      "file": "erika/script+phone.Erika#3.0.ogg",
+      "textHash": "94485563",
+      "fileHash": "e51b7264",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1602625189
+    },
+    {
       "key": "script:saffron_fighting_dojo.Erika#1.0",
       "voice": "erika",
       "file": "erika/script+saffron_fighting_dojo.Erika#1.0.ogg",
@@ -51247,6 +51526,33 @@
       "fileHash": "92cf0523",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1421144513
+    },
+    {
+      "key": "script:phone.HoennErnest#1.0",
+      "voice": "ernest",
+      "file": "ernest/script+phone.HoennErnest#1.0.ogg",
+      "textHash": "2b9d7bbf",
+      "fileHash": "91c9a070",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2031665736
+    },
+    {
+      "key": "script:phone.HoennErnest#2.0",
+      "voice": "ernest",
+      "file": "ernest/script+phone.HoennErnest#2.0.ogg",
+      "textHash": "6002884f",
+      "fileHash": "c4da513b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 114273637
+    },
+    {
+      "key": "script:phone.HoennErnest#3.0",
+      "voice": "ernest",
+      "file": "ernest/script+phone.HoennErnest#3.0.ogg",
+      "textHash": "7a7f2991",
+      "fileHash": "e0bad260",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1267460386
     },
     {
       "key": "script:route_125.Ernest#1.0",
@@ -54651,6 +54957,33 @@
       "seed": 1586128564
     },
     {
+      "key": "script:phone.HoennIsaiah#1.0",
+      "voice": "isaiah",
+      "file": "isaiah/script+phone.HoennIsaiah#1.0.ogg",
+      "textHash": "7e31e408",
+      "fileHash": "5aa0820c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 825366218
+    },
+    {
+      "key": "script:phone.HoennIsaiah#2.0",
+      "voice": "isaiah",
+      "file": "isaiah/script+phone.HoennIsaiah#2.0.ogg",
+      "textHash": "c3281a2f",
+      "fileHash": "4bf9afeb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 612646459
+    },
+    {
+      "key": "script:phone.HoennIsaiah#3.0",
+      "voice": "isaiah",
+      "file": "isaiah/script+phone.HoennIsaiah#3.0.ogg",
+      "textHash": "47e09280",
+      "fileHash": "19079fe9",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1998530192
+    },
+    {
       "key": "script:route_128.Isaiah#1.0",
       "voice": "isaiah",
       "file": "isaiah/script+route_128.Isaiah#1.0.ogg",
@@ -54775,6 +55108,33 @@
       "fileHash": "17fdd661",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 360974081
+    },
+    {
+      "key": "script:phone.HoennJackson#1.0",
+      "voice": "jackson",
+      "file": "jackson/script+phone.HoennJackson#1.0.ogg",
+      "textHash": "f10f920f",
+      "fileHash": "d5c885ea",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1397038500
+    },
+    {
+      "key": "script:phone.HoennJackson#2.0",
+      "voice": "jackson",
+      "file": "jackson/script+phone.HoennJackson#2.0.ogg",
+      "textHash": "bf6e9ee3",
+      "fileHash": "6cc98555",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1506609569
+    },
+    {
+      "key": "script:phone.HoennJackson#3.0",
+      "voice": "jackson",
+      "file": "jackson/script+phone.HoennJackson#3.0.ogg",
+      "textHash": "c3bb4d96",
+      "fileHash": "3aa7377b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 229672862
     },
     {
       "key": "script:route_119.Jackson#1.0",
@@ -55083,6 +55443,33 @@
       "seed": 598362861
     },
     {
+      "key": "script:phone.Jasmine#1.0",
+      "voice": "jasmine",
+      "file": "jasmine/script+phone.Jasmine#1.0.ogg",
+      "textHash": "cc3b8ec6",
+      "fileHash": "fa0defd1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2041851740
+    },
+    {
+      "key": "script:phone.Jasmine#2.0",
+      "voice": "jasmine",
+      "file": "jasmine/script+phone.Jasmine#2.0.ogg",
+      "textHash": "8f4791f3",
+      "fileHash": "f40fcdf3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1524582297
+    },
+    {
+      "key": "script:phone.Jasmine#3.0",
+      "voice": "jasmine",
+      "file": "jasmine/script+phone.Jasmine#3.0.ogg",
+      "textHash": "24ecde65",
+      "fileHash": "4960d885",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1500269302
+    },
+    {
       "key": "script:saffron_fighting_dojo.Jasmine#1.0",
       "voice": "jasmine",
       "file": "jasmine/script+saffron_fighting_dojo.Jasmine#1.0.ogg",
@@ -55216,6 +55603,33 @@
       "fileHash": "3f3fc6c7",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 2024652787
+    },
+    {
+      "key": "script:phone.HoennJeffrey#1.0",
+      "voice": "jeffrey",
+      "file": "jeffrey/script+phone.HoennJeffrey#1.0.ogg",
+      "textHash": "60255ef2",
+      "fileHash": "c3de7c4a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 918151266
+    },
+    {
+      "key": "script:phone.HoennJeffrey#2.0",
+      "voice": "jeffrey",
+      "file": "jeffrey/script+phone.HoennJeffrey#2.0.ogg",
+      "textHash": "e56bde44",
+      "fileHash": "a8366682",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1242848883
+    },
+    {
+      "key": "script:phone.HoennJeffrey#3.0",
+      "voice": "jeffrey",
+      "file": "jeffrey/script+phone.HoennJeffrey#3.0.ogg",
+      "textHash": "0d26c8bb",
+      "fileHash": "231af406",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1682356616
     },
     {
       "key": "script:route_120.Jeffrey#1.0",
@@ -55371,6 +55785,33 @@
       "seed": 844663798
     },
     {
+      "key": "script:phone.HoennJessica#1.0",
+      "voice": "jessica",
+      "file": "jessica/script+phone.HoennJessica#1.0.ogg",
+      "textHash": "c77aa269",
+      "fileHash": "28dcc745",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 260867111
+    },
+    {
+      "key": "script:phone.HoennJessica#2.0",
+      "voice": "jessica",
+      "file": "jessica/script+phone.HoennJessica#2.0.ogg",
+      "textHash": "7c50d2c7",
+      "fileHash": "9b99993a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1371824950
+    },
+    {
+      "key": "script:phone.HoennJessica#3.0",
+      "voice": "jessica",
+      "file": "jessica/script+phone.HoennJessica#3.0.ogg",
+      "textHash": "ff4709cf",
+      "fileHash": "15d20910",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1396137945
+    },
+    {
       "key": "script:route_121.Jessica#1.0",
       "voice": "jessica",
       "file": "jessica/script+route_121.Jessica#1.0.ogg",
@@ -55450,6 +55891,42 @@
       "fileHash": "1f921fdf",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 345889891
+    },
+    {
+      "key": "script:phone.Juan#1.0",
+      "voice": "juan",
+      "file": "juan/script+phone.Juan#1.0.ogg",
+      "textHash": "4db8ee0d",
+      "fileHash": "19646127",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1287090083
+    },
+    {
+      "key": "script:phone.Juan#2.0",
+      "voice": "juan",
+      "file": "juan/script+phone.Juan#2.0.ogg",
+      "textHash": "c4f9b60f",
+      "fileHash": "4ed6c277",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 43161874
+    },
+    {
+      "key": "script:phone.Juan#3.0",
+      "voice": "juan",
+      "file": "juan/script+phone.Juan#3.0.ogg",
+      "textHash": "7f1b8f9c",
+      "fileHash": "d5188d17",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1398037397
+    },
+    {
+      "key": "script:phone.Juan#4.0",
+      "voice": "juan",
+      "file": "juan/script+phone.Juan#4.0.ogg",
+      "textHash": "ba36b6d8",
+      "fileHash": "258994d2",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1186154916
     },
     {
       "key": "script:sootopolis_city_gym_1f.Juan#1.0",
@@ -56973,6 +57450,33 @@
       "seed": 1902972295
     },
     {
+      "key": "script:phone.HoennKatelyn#1.0",
+      "voice": "katelyn",
+      "file": "katelyn/script+phone.HoennKatelyn#1.0.ogg",
+      "textHash": "157f761d",
+      "fileHash": "9ac2e53d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1853634287
+    },
+    {
+      "key": "script:phone.HoennKatelyn#2.0",
+      "voice": "katelyn",
+      "file": "katelyn/script+phone.HoennKatelyn#2.0.ogg",
+      "textHash": "a1c37544",
+      "fileHash": "154b6eb9",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1959748766
+    },
+    {
+      "key": "script:phone.HoennKatelyn#3.0",
+      "voice": "katelyn",
+      "file": "katelyn/script+phone.HoennKatelyn#3.0.ogg",
+      "textHash": "8305dbbb",
+      "fileHash": "1b936224",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1089201825
+    },
+    {
       "key": "script:route_128.Katelyn#1.0",
       "voice": "katelyn",
       "file": "katelyn/script+route_128.Katelyn#1.0.ogg",
@@ -57835,6 +58339,15 @@
       "fileHash": "2b99732e",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 93848294
+    },
+    {
+      "key": "script:phone.Kurt#1.0",
+      "voice": "kurt",
+      "file": "kurt/script+phone.Kurt#1.0.ogg",
+      "textHash": "1578d7b1",
+      "fileHash": "5a17d118",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 568390595
     },
     {
       "key": "script:slowpoke_well_b1f.Proton#5.0",
@@ -58942,6 +59455,42 @@
       "fileHash": "fd2660e5",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1579771998
+    },
+    {
+      "key": "script:phone.Liz#1.0",
+      "voice": "liz",
+      "file": "liz/script+phone.Liz#1.0.ogg",
+      "textHash": "ed589aec",
+      "fileHash": "4c84ea52",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2078254778
+    },
+    {
+      "key": "script:phone.Liz#2.0",
+      "voice": "liz",
+      "file": "liz/script+phone.Liz#2.0.ogg",
+      "textHash": "deeb3bf4",
+      "fileHash": "15d4dd9b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1669506603
+    },
+    {
+      "key": "script:phone.Liz#3.0",
+      "voice": "liz",
+      "file": "liz/script+phone.Liz#3.0.ogg",
+      "textHash": "3c53b6a7",
+      "fileHash": "bdf25794",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 769950976
+    },
+    {
+      "key": "script:phone.Liz#4.0",
+      "voice": "liz",
+      "file": "liz/script+phone.Liz#4.0.ogg",
+      "textHash": "dcaf3dfd",
+      "fileHash": "31ba98b5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 960104457
     },
     {
       "key": "script:route_32.Liz#1.0",
@@ -141366,6 +141915,33 @@
       "seed": 81084288
     },
     {
+      "key": "script:phone.LtSurge#1.0",
+      "voice": "lt_surge",
+      "file": "lt_surge/script+phone.LtSurge#1.0.ogg",
+      "textHash": "9c758bb0",
+      "fileHash": "d3aaa2b8",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 876403447
+    },
+    {
+      "key": "script:phone.LtSurge#2.0",
+      "voice": "lt_surge",
+      "file": "lt_surge/script+phone.LtSurge#2.0.ogg",
+      "textHash": "59ceaa34",
+      "fileHash": "140995a6",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1812365318
+    },
+    {
+      "key": "script:phone.LtSurge#3.0",
+      "voice": "lt_surge",
+      "file": "lt_surge/script+phone.LtSurge#3.0.ogg",
+      "textHash": "fb7ffa21",
+      "fileHash": "b860423d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1675645225
+    },
+    {
       "key": "script:route_39.MeetLtSurge#1.0",
       "voice": "lt_surge",
       "file": "lt_surge/script+route_39.MeetLtSurge#1.0.ogg",
@@ -141778,6 +142354,33 @@
       "fileHash": "cf7ca4ef",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1456885984
+    },
+    {
+      "key": "script:phone.HoennLydia#1.0",
+      "voice": "lydia",
+      "file": "lydia/script+phone.HoennLydia#1.0.ogg",
+      "textHash": "e6cd19d6",
+      "fileHash": "6c11f013",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 471642918
+    },
+    {
+      "key": "script:phone.HoennLydia#2.0",
+      "voice": "lydia",
+      "file": "lydia/script+phone.HoennLydia#2.0.ogg",
+      "textHash": "fcbaad9a",
+      "fileHash": "e1e80456",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2077458967
+    },
+    {
+      "key": "script:phone.HoennLydia#3.0",
+      "voice": "lydia",
+      "file": "lydia/script+phone.HoennLydia#3.0.ogg",
+      "textHash": "5ca08b32",
+      "fileHash": "00add830",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1235848268
     },
     {
       "key": "script:route_117.Lydia#1.0",
@@ -142653,6 +143256,15 @@
       "seed": 832854412
     },
     {
+      "key": "script:phone.CarpathiaMara#1.0",
+      "voice": "mara",
+      "file": "mara/script+phone.CarpathiaMara#1.0.ogg",
+      "textHash": "e4f516f5",
+      "fileHash": "628c8118",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1211429437
+    },
+    {
       "key": "world:unova_route_6.2.after.0",
       "voice": "mara",
       "file": "mara/world+unova_route_6.2.after.0.ogg",
@@ -142669,6 +143281,33 @@
       "fileHash": "9f63864b",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1807705356
+    },
+    {
+      "key": "script:phone.HoennMaria#1.0",
+      "voice": "maria",
+      "file": "maria/script+phone.HoennMaria#1.0.ogg",
+      "textHash": "986efbf4",
+      "fileHash": "09f67015",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2041607587
+    },
+    {
+      "key": "script:phone.HoennMaria#2.0",
+      "voice": "maria",
+      "file": "maria/script+phone.HoennMaria#2.0.ogg",
+      "textHash": "f0a7c547",
+      "fileHash": "01798524",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 797679378
+    },
+    {
+      "key": "script:phone.HoennMaria#3.0",
+      "voice": "maria",
+      "file": "maria/script+phone.HoennMaria#3.0.ogg",
+      "textHash": "b01c5f73",
+      "fileHash": "57ec493b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 5071253
     },
     {
       "key": "script:route_117.Maria#1.0",
@@ -144757,6 +145396,33 @@
       "fileHash": "1332c1ec",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 665187551
+    },
+    {
+      "key": "script:phone.Misty#1.0",
+      "voice": "misty",
+      "file": "misty/script+phone.Misty#1.0.ogg",
+      "textHash": "80152884",
+      "fileHash": "fd1f064c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 148808581
+    },
+    {
+      "key": "script:phone.Misty#2.0",
+      "voice": "misty",
+      "file": "misty/script+phone.Misty#2.0.ogg",
+      "textHash": "268d284d",
+      "fileHash": "73e04918",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1011091176
+    },
+    {
+      "key": "script:phone.Misty#3.0",
+      "voice": "misty",
+      "file": "misty/script+phone.Misty#3.0.ogg",
+      "textHash": "5222a529",
+      "fileHash": "9c7822a7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1177618259
     },
     {
       "key": "script:saffron_fighting_dojo.Misty#1.0",
@@ -147799,6 +148465,195 @@
       "fileHash": "131ed887",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 826461943
+    },
+    {
+      "key": "script:phone.AlolaMom#1.0",
+      "voice": "mom",
+      "file": "mom/script+phone.AlolaMom#1.0.ogg",
+      "textHash": "d09a9b4e",
+      "fileHash": "9f45a951",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 144086089
+    },
+    {
+      "key": "script:phone.AlolaMom#2.0",
+      "voice": "mom",
+      "file": "mom/script+phone.AlolaMom#2.0.ogg",
+      "textHash": "10dcbabc",
+      "fileHash": "51b53104",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2077043660
+    },
+    {
+      "key": "script:phone.AlolaMom#3.0",
+      "voice": "mom",
+      "file": "mom/script+phone.AlolaMom#3.0.ogg",
+      "textHash": "7832a76c",
+      "fileHash": "65f8915d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 771170711
+    },
+    {
+      "key": "script:phone.CarpathiaMom#1.0",
+      "voice": "mom",
+      "file": "mom/script+phone.CarpathiaMom#1.0.ogg",
+      "textHash": "e1fbf4a8",
+      "fileHash": "6fc73216",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 248956391
+    },
+    {
+      "key": "script:phone.CarpathiaMom#2.0",
+      "voice": "mom",
+      "file": "mom/script+phone.CarpathiaMom#2.0.ogg",
+      "textHash": "faa93835",
+      "fileHash": "d9341dfb",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1359914230
+    },
+    {
+      "key": "script:phone.GalarMom#1.0",
+      "voice": "mom",
+      "file": "mom/script+phone.GalarMom#1.0.ogg",
+      "textHash": "587789bb",
+      "fileHash": "7f3666b4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 789887403
+    },
+    {
+      "key": "script:phone.GalarMom#2.0",
+      "voice": "mom",
+      "file": "mom/script+phone.GalarMom#2.0.ogg",
+      "textHash": "a94d6034",
+      "fileHash": "c59005b4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1198635578
+    },
+    {
+      "key": "script:phone.GalarMom#3.0",
+      "voice": "mom",
+      "file": "mom/script+phone.GalarMom#3.0.ogg",
+      "textHash": "61a898ae",
+      "fileHash": "a699a630",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 923912093
+    },
+    {
+      "key": "script:phone.HoennMom#1.0",
+      "voice": "mom",
+      "file": "mom/script+phone.HoennMom#1.0.ogg",
+      "textHash": "05c98bc3",
+      "fileHash": "b3998d43",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 862967430
+    },
+    {
+      "key": "script:phone.HoennMom#2.0",
+      "voice": "mom",
+      "file": "mom/script+phone.HoennMom#2.0.ogg",
+      "textHash": "9dcc1009",
+      "fileHash": "668a01a4",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2074489207
+    },
+    {
+      "key": "script:phone.HoennMom#3.0",
+      "voice": "mom",
+      "file": "mom/script+phone.HoennMom#3.0.ogg",
+      "textHash": "fc6ac39e",
+      "fileHash": "181fa270",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 180058028
+    },
+    {
+      "key": "script:phone.KalosMom#1.0",
+      "voice": "mom",
+      "file": "mom/script+phone.KalosMom#1.0.ogg",
+      "textHash": "175a8cd9",
+      "fileHash": "5a64edef",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1963990760
+    },
+    {
+      "key": "script:phone.KalosMom#2.0",
+      "voice": "mom",
+      "file": "mom/script+phone.KalosMom#2.0.ogg",
+      "textHash": "ee121ae1",
+      "fileHash": "8db6f8c8",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1101708165
+    },
+    {
+      "key": "script:phone.Mother#1.0",
+      "voice": "mom",
+      "file": "mom/script+phone.Mother#1.0.ogg",
+      "textHash": "93b9b967",
+      "fileHash": "5b0fe620",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 951579438
+    },
+    {
+      "key": "script:phone.Mother#2.0",
+      "voice": "mom",
+      "file": "mom/script+phone.Mother#2.0.ogg",
+      "textHash": "86c71175",
+      "fileHash": "0bbef50e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 458047743
+    },
+    {
+      "key": "script:phone.Mother#3.0",
+      "voice": "mom",
+      "file": "mom/script+phone.Mother#3.0.ogg",
+      "textHash": "36f45403",
+      "fileHash": "d8967f0c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 987537332
+    },
+    {
+      "key": "script:phone.Mother#4.0",
+      "voice": "mom",
+      "file": "mom/script+phone.Mother#4.0.ogg",
+      "textHash": "b8042b69",
+      "fileHash": "918ce21e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2118598821
+    },
+    {
+      "key": "script:phone.Mother#5.0",
+      "voice": "mom",
+      "file": "mom/script+phone.Mother#5.0.ogg",
+      "textHash": "707ea0d1",
+      "fileHash": "1c369a38",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1124301922
+    },
+    {
+      "key": "script:phone.UnovaMom#1.0",
+      "voice": "mom",
+      "file": "mom/script+phone.UnovaMom#1.0.ogg",
+      "textHash": "732133a4",
+      "fileHash": "d4d7301e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 76005873
+    },
+    {
+      "key": "script:phone.UnovaMom#2.0",
+      "voice": "mom",
+      "file": "mom/script+phone.UnovaMom#2.0.ogg",
+      "textHash": "50b5f067",
+      "fileHash": "0ea80ee0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 446743604
+    },
+    {
+      "key": "script:phone.UnovaMom#3.0",
+      "voice": "mom",
+      "file": "mom/script+phone.UnovaMom#3.0.ogg",
+      "textHash": "2094c250",
+      "fileHash": "7fdeafe3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2064737663
     },
     {
       "key": "world:littleroot_town_brendans_house_2f.players_house_2f_mom.dialog.0",
@@ -152373,6 +153228,42 @@
       "seed": 360097781
     },
     {
+      "key": "script:phone.CarpathiaDoina#1.0",
+      "voice": "professor_lupescu",
+      "file": "professor_lupescu/script+phone.CarpathiaDoina#1.0.ogg",
+      "textHash": "ff3b235d",
+      "fileHash": "ddbb5f29",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1978752629
+    },
+    {
+      "key": "script:phone.CarpathiaDoina#2.0",
+      "voice": "professor_lupescu",
+      "file": "professor_lupescu/script+phone.CarpathiaDoina#2.0.ogg",
+      "textHash": "80604a7f",
+      "fileHash": "f5c7ee91",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1087550168
+    },
+    {
+      "key": "script:phone.CarpathiaHunches#1.0",
+      "voice": "professor_lupescu",
+      "file": "professor_lupescu/script+phone.CarpathiaHunches#1.0.ogg",
+      "textHash": "ab0fd317",
+      "fileHash": "4a67a392",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1452042628
+    },
+    {
+      "key": "script:phone.CarpathiaHunches#2.0",
+      "voice": "professor_lupescu",
+      "file": "professor_lupescu/script+phone.CarpathiaHunches#2.0.ogg",
+      "textHash": "23208323",
+      "fileHash": "1073ff47",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 326676097
+    },
+    {
       "key": "script:vatra_nucului.UnderTheWalnut#6.0",
       "voice": "professor_lupescu",
       "file": "professor_lupescu/script+vatra_nucului.UnderTheWalnut#6.0.ogg",
@@ -152560,6 +153451,33 @@
       "fileHash": "5d511d9a",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1522911434
+    },
+    {
+      "key": "script:phone.CarpathiaHunches#5.0",
+      "voice": "professor_sorescu",
+      "file": "professor_sorescu/script+phone.CarpathiaHunches#5.0.ogg",
+      "textHash": "88ada3e4",
+      "fileHash": "cdc4d622",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 380717400
+    },
+    {
+      "key": "script:phone.CarpathiaHunches#6.0",
+      "voice": "professor_sorescu",
+      "file": "professor_sorescu/script+phone.CarpathiaHunches#6.0.ogg",
+      "textHash": "7e490eb9",
+      "fileHash": "3e14232e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1271919861
+    },
+    {
+      "key": "script:phone.CarpathiaIlie#1.0",
+      "voice": "professor_sorescu",
+      "file": "professor_sorescu/script+phone.CarpathiaIlie#1.0.ogg",
+      "textHash": "2dabc05c",
+      "fileHash": "0a6de999",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1349499449
     },
     {
       "key": "script:plaiul_soarelui.FatFrumosTale#1.0",
@@ -153316,6 +154234,33 @@
       "fileHash": "5f9b3bec",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 1891749293
+    },
+    {
+      "key": "script:phone.HoennRicky#1.0",
+      "voice": "ricky",
+      "file": "ricky/script+phone.HoennRicky#1.0.ogg",
+      "textHash": "f4eb8695",
+      "fileHash": "344e2d53",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2032817011
+    },
+    {
+      "key": "script:phone.HoennRicky#2.0",
+      "voice": "ricky",
+      "file": "ricky/script+phone.HoennRicky#2.0.ogg",
+      "textHash": "7ba1d3f2",
+      "fileHash": "ff7bbd14",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1708119394
+    },
+    {
+      "key": "script:phone.HoennRicky#3.0",
+      "voice": "ricky",
+      "file": "ricky/script+phone.HoennRicky#3.0.ogg",
+      "textHash": "211a6bf2",
+      "fileHash": "7925f321",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 554932645
     },
     {
       "key": "script:route_109.Ricky#1.0",
@@ -157629,6 +158574,96 @@
       "seed": 1523426746
     },
     {
+      "key": "script:phone.AlolaHau#1.0",
+      "voice": "rival",
+      "file": "rival/script+phone.AlolaHau#1.0.ogg",
+      "textHash": "9ce4dd57",
+      "fileHash": "9a091edc",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1166114884
+    },
+    {
+      "key": "script:phone.AlolaHau#2.0",
+      "voice": "rival",
+      "file": "rival/script+phone.AlolaHau#2.0.ogg",
+      "textHash": "be2a8f37",
+      "fileHash": "3ff4d69a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 40748353
+    },
+    {
+      "key": "script:phone.CarpathiaRival#1.0",
+      "voice": "rival",
+      "file": "rival/script+phone.CarpathiaRival#1.0.ogg",
+      "textHash": "80c1cc1f",
+      "fileHash": "f8e48f09",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1317749820
+    },
+    {
+      "key": "script:phone.GalarHop#1.0",
+      "voice": "rival",
+      "file": "rival/script+phone.GalarHop#1.0.ogg",
+      "textHash": "a8d363e6",
+      "fileHash": "687b0256",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1888272251
+    },
+    {
+      "key": "script:phone.GalarHop#2.0",
+      "voice": "rival",
+      "file": "rival/script+phone.GalarHop#2.0.ogg",
+      "textHash": "f6b626db",
+      "fileHash": "573797ab",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2100992010
+    },
+    {
+      "key": "script:phone.HoennRival#1.0",
+      "voice": "rival",
+      "file": "rival/script+phone.HoennRival#1.0.ogg",
+      "textHash": "b9aa0b0c",
+      "fileHash": "0cfc893e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2013469573
+    },
+    {
+      "key": "script:phone.HoennRival#2.0",
+      "voice": "rival",
+      "file": "rival/script+phone.HoennRival#2.0.ogg",
+      "textHash": "bf683031",
+      "fileHash": "5b82a62c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 728268520
+    },
+    {
+      "key": "script:phone.KalosNeighbour#1.0",
+      "voice": "rival",
+      "file": "rival/script+phone.KalosNeighbour#1.0.ogg",
+      "textHash": "50cb77fe",
+      "fileHash": "eb154bee",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1456891828
+    },
+    {
+      "key": "script:phone.UnovaHugh#1.0",
+      "voice": "rival",
+      "file": "rival/script+phone.UnovaHugh#1.0.ogg",
+      "textHash": "c42e00b5",
+      "fileHash": "e301330c",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 200513480
+    },
+    {
+      "key": "script:phone.UnovaHugh#2.0",
+      "voice": "rival",
+      "file": "rival/script+phone.UnovaHugh#2.0.ogg",
+      "textHash": "3bbf9199",
+      "fileHash": "c4e03756",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 430605029
+    },
+    {
       "key": "script:piatra_steagului.RivalVerse#10.0",
       "voice": "rival",
       "file": "rival/script+piatra_steagului.RivalVerse#10.0.ogg",
@@ -160077,6 +161112,33 @@
       "seed": 1178326411
     },
     {
+      "key": "script:phone.HoennRobert#1.0",
+      "voice": "robert",
+      "file": "robert/script+phone.HoennRobert#1.0.ogg",
+      "textHash": "91155254",
+      "fileHash": "a203c0cd",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 72846665
+    },
+    {
+      "key": "script:phone.HoennRobert#2.0",
+      "voice": "robert",
+      "file": "robert/script+phone.HoennRobert#2.0.ogg",
+      "textHash": "ff814921",
+      "fileHash": "76951fd0",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 2005804236
+    },
+    {
+      "key": "script:phone.HoennRobert#3.0",
+      "voice": "robert",
+      "file": "robert/script+phone.HoennRobert#3.0.ogg",
+      "textHash": "1f53267d",
+      "fileHash": "6eb13a9b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 699931287
+    },
+    {
       "key": "script:route_120.Robert#1.0",
       "voice": "robert",
       "file": "robert/script+route_120.Robert#1.0.ogg",
@@ -162507,6 +163569,33 @@
       "seed": 2064980137
     },
     {
+      "key": "script:phone.Sabrina#1.0",
+      "voice": "sabrina",
+      "file": "sabrina/script+phone.Sabrina#1.0.ogg",
+      "textHash": "21e3de41",
+      "fileHash": "6905f1a1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 129694123
+    },
+    {
+      "key": "script:phone.Sabrina#2.0",
+      "voice": "sabrina",
+      "file": "sabrina/script+phone.Sabrina#2.0.ogg",
+      "textHash": "f9f17ed3",
+      "fileHash": "f848b03e",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 538442298
+    },
+    {
+      "key": "script:phone.Sabrina#3.0",
+      "voice": "sabrina",
+      "file": "sabrina/script+phone.Sabrina#3.0.ogg",
+      "textHash": "3631e03b",
+      "fileHash": "d26cd34a",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 263718813
+    },
+    {
       "key": "script:saffron_city_gym.Sabrina#1.0",
       "voice": "sabrina",
       "file": "sabrina/script+saffron_city_gym.Sabrina#1.0.ogg",
@@ -164332,6 +165421,15 @@
       "fileHash": "d00ed74d",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 459259762
+    },
+    {
+      "key": "script:phone.Scott#1.0",
+      "voice": "scott",
+      "file": "scott/script+phone.Scott#1.0.ogg",
+      "textHash": "6f2fe8b9",
+      "fileHash": "a482a68b",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 798974158
     },
     {
       "key": "script:route_119.ScottComes#1.0",
@@ -168033,6 +169131,33 @@
       "seed": 150663826
     },
     {
+      "key": "script:phone.Wade#1.0",
+      "voice": "wade",
+      "file": "wade/script+phone.Wade#1.0.ogg",
+      "textHash": "f1b5c941",
+      "fileHash": "62aab753",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 113998454
+    },
+    {
+      "key": "script:phone.Wade#2.0",
+      "voice": "wade",
+      "file": "wade/script+phone.Wade#2.0.ogg",
+      "textHash": "c4d57a58",
+      "fileHash": "118c2017",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1150524263
+    },
+    {
+      "key": "script:phone.Wade#3.0",
+      "voice": "wade",
+      "file": "wade/script+phone.Wade#3.0.ogg",
+      "textHash": "744e1413",
+      "fileHash": "27b6bb5f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 655580892
+    },
+    {
       "key": "script:route_31.Wade#1.0",
       "voice": "wade",
       "file": "wade/script+route_31.Wade#1.0.ogg",
@@ -169219,6 +170344,33 @@
       "fileHash": "5e546821",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 685402172
+    },
+    {
+      "key": "script:phone.HoennWalter#1.0",
+      "voice": "walter",
+      "file": "walter/script+phone.HoennWalter#1.0.ogg",
+      "textHash": "e2d613e3",
+      "fileHash": "15c6575d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 288872666
+    },
+    {
+      "key": "script:phone.HoennWalter#2.0",
+      "voice": "walter",
+      "file": "walter/script+phone.HoennWalter#2.0.ogg",
+      "textHash": "bae856c5",
+      "fileHash": "46384718",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 624359115
+    },
+    {
+      "key": "script:phone.HoennWalter#3.0",
+      "voice": "walter",
+      "file": "walter/script+phone.HoennWalter#3.0.ogg",
+      "textHash": "66f8528b",
+      "fileHash": "486448a7",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 233732000
     },
     {
       "key": "script:route_121.Walter#1.0",
