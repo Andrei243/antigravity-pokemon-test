@@ -18,7 +18,8 @@ Each region's folder holds:
 | Unova | "city of a thousand lights" | Hard techno: distorted kick, acid line, rave stabs | 145 BPM, F minor | take 1 |
 | Kalos | "la belle route" | French chanson waltz: accordion, harpsichord, manouche guitar | 100 BPM in 6/8, G major | take 1 |
 | Alola | "four islands" | Island reggae-pop: ukulele, slack-key and steel guitar | 96 BPM, D major | take 1 |
+| Carpathia | "se face ziuă" (in Romanian) | Horă, the ring dance: fiddle, accordion, taragot, nai, cimbalom, shouted strigături | 138 BPM, D major | take 3 |
 
 Two sets were made and not chosen: `sinnoh/hyperpop/` is "new game plus", the first credits song (its sheet is [`../credits-song.md`](../credits-song.md)), and `unova/funk/` is Unova's song in big-city funk before the user asked for hard techno.
 
-The takes are mastered at about −14 dBFS RMS with peaks at full scale and carry Google's SynthID watermark. Lyria gives no stems. The game plays them at `SongPlayer.RecordingGain` (0.7), which puts them in the music bus's window. Galar and Paldea get theirs when those regions are built: the same way, a prompt here and the take chosen copied into the game's `Data/music/<region>/credits.ogg`.
+The takes are mastered at about −14 dBFS RMS with peaks at full scale and carry Google's SynthID watermark. Lyria gives no stems. The game plays them at `SongPlayer.RecordingGain` (0.7), which puts them in the music bus's window. Carpathia's was made on 2026-12-22 the same way, its takes 1 and 2 (folk-rock) kept in `carpathia/folk-rock/` and takes 3 and 4 the horă the user asked for. Galar and Paldea get theirs when those regions are built: the same way, a prompt here and the take chosen copied into the game's `Data/music/<region>/credits.ogg`.
