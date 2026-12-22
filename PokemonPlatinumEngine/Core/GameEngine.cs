@@ -3240,7 +3240,7 @@ public partial class GameEngine
         // battle out there (plan 46 · CP26)
         if (flow.Open is { } open && open.Map.AreaAt(open.Player.Pos) is { } area)
         {
-            PlayOpenAreaMusic(open, area.Music);
+            PlayOpenAreaMusic(area.Music);
             return;
         }
         AudioManager.Region = RegionDatabase.RegionOfMap(flow.Map.Name)?.Id;

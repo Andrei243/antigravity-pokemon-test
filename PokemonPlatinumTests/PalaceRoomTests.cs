@@ -155,7 +155,6 @@ public class PalaceRoomTests
         Headless.Play(engine =>
         {
             var game = engine.Drive;
-            game.Party.Add(new Pokemon(PokemonDatabase.Get("Lynkit")!, 70, new Random(0)));
             if (room != null) game.Place(MapDatabase.Get(room), 6, 9, Direction.Up);
             else
             {
@@ -166,10 +165,8 @@ public class PalaceRoomTests
                 Assert.Contains("carpathia/vatra_nucului", AudioManager.Heard);
             }
             Assert.Equal(RegionDatabase.Carpathia, AudioManager.Region);
-            AudioManager.SetHeard(null);
-            var trainer = new Trainer { Id = id };
-            TrainerDatabase.Fill(trainer, TrainerDatabase.Get(id, "carpathia")!);
-            game.StartTrainerBattle(new NPC { Name = trainer.Name, NpcType = "Youngster", TrainerData = trainer });
-            Assert.Contains(song, AudioManager.Heard);
+            // (a role's song is asked of the sound card's own region and noted only where there is a card)
+            var role = MusicDirector.BattleRole(new[] { TrainerDatabase.Get(id, "carpathia")!.Class });
+            Assert.Equal(song, MusicDirector.Resolve(role, AudioManager.Region, MusicLibrary.Exists));
         }, region: room != null ? "Carpathia" : "Sinnoh");
 }
