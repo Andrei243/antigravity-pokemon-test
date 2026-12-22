@@ -36,17 +36,17 @@ def own(k):
     H = np.array((0, -0.415, 0.8))
     caps = []
     for s in (1, -1):
-        # the beam rises from the brow between eye and ear, out, up and a little back
-        root = H + (0.05 * s, -0.035, 0.12)
-        knee = root + (0.1 * s, 0.0, 0.13)
-        top = knee + (0.1 * s, 0.05, 0.17)
-        k.add(f"tbeam{s}", tube([root, root + (0.04 * s, -0.005, 0.07), knee, top], [0.03, 0.026, 0.021, 0.011]),
+        # the beam rises from the brow between the ears, up and forward of them, and spreads only over their fir tops
+        root = H + (0.036 * s, -0.045, 0.125)
+        knee = root + (0.022 * s, -0.05, 0.15)
+        top = knee + (0.075 * s, -0.005, 0.19)
+        k.add(f"tbeam{s}", tube([root, root + (0.004 * s, -0.022, 0.07), knee, top], [0.03, 0.026, 0.021, 0.011]),
               BOUGH, "head", fuse=False, surface="shell")
         # tines: one forward and up from the knee, one up from high on the beam, one back at the top
-        mid = knee + (0.05 * s, 0.025, 0.085)
+        mid = knee + (0.028 * s, -0.004, 0.09)
         tips = []
-        for j, (a, d, r) in enumerate(((knee, (0.02 * s, -0.07, 0.12), 0.016),
-                                       (mid, (0.07 * s, -0.02, 0.1), 0.013),
+        for j, (a, d, r) in enumerate(((knee, (0.035 * s, -0.085, 0.085), 0.016),
+                                       (mid, (-0.028 * s, -0.03, 0.11), 0.013),
                                        (top - (0.025 * s, 0.012, 0.042), (0.0, 0.09, 0.07), 0.011))):
             a = np.array(a); e = a + np.array(d)
             k.add(f"ttine{s}{j}", tube([a, (a + e) / 2 + (0, 0, 0.012), e], [r, r * 0.8, r * 0.45]),
