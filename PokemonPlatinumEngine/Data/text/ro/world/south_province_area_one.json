@@ -1,0 +1,61 @@
+{
+  "people": {
+    "student_lucia": {
+      "dialog": {
+        "en": [
+          "A new face! The treasure hunt hasn't even started and I've found a battle already!",
+          "Okay, okay, you win. I'll find my treasure somewhere else."
+        ],
+        "text": [
+          "O față nouă! Vânătoarea de comori nici n-a început și am găsit deja o luptă!",
+          "Bine, bine, ai câștigat. Îmi caut comoara în altă parte."
+        ]
+      },
+      "before": {
+        "en": [
+          "A new face! The treasure hunt hasn't even started and I've found a battle already!"
+        ],
+        "text": [
+          "O față nouă! Vânătoarea de comori nici n-a început și am găsit deja o luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Okay, okay, you win. I'll find my treasure somewhere else."
+        ],
+        "text": [
+          "Bine, bine, ai câștigat. Îmi caut comoara în altă parte."
+        ]
+      }
+    },
+    "student_mateo": {
+      "dialog": {
+        "en": [
+          "I train out here every afternoon before class. Want to see how far I've got?",
+          "Not far enough, clearly. Back to the fields tomorrow."
+        ],
+        "text": [
+          "Mă antrenez aici în fiecare după-amiază, înainte de curs. Vrei să vezi cât de departe am ajuns?",
+          "Nu destul de departe, evident. Mâine înapoi pe câmp."
+        ]
+      },
+      "before": {
+        "en": [
+          "I train out here every afternoon before class. Want to see how far I've got?"
+        ],
+        "text": [
+          "Mă antrenez aici în fiecare după-amiază, înainte de curs. Vrei să vezi cât de departe am ajuns?"
+        ]
+      },
+      "after": {
+        "en": [
+          "Not far enough, clearly. Back to the fields tomorrow."
+        ],
+        "text": [
+          "Nu destul de departe, evident. Mâine înapoi pe câmp."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

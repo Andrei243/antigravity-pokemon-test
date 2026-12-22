@@ -1,0 +1,95 @@
+{
+  "people": {
+    "hop_circhester": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Sorry, I'm not much company today. I'll be alright. Go and get your sixth badge."
+        ],
+        "text": [
+          "Scuze, azi nu prea sunt companie bună. Îmi trece. Du-te și câștigă-ți a șasea insignă."
+        ]
+      }
+    },
+    "sonia_circhester": {
+      "name": {
+        "en": [
+          "Sonia"
+        ],
+        "text": [
+          "Sonia"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The statue in the middle of the Bath is the hero of the tale. But look at his hands: he holds nothing at all."
+        ],
+        "text": [
+          "Statuia din mijlocul Băii e eroul poveștii. Dar uită-te la mâinile lui: nu ține nimic."
+        ]
+      }
+    },
+    "circhester_old_man": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrânul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The Bath's been warm for a thousand years. They say the hero himself rested his Pokémon in it."
+        ],
+        "text": [
+          "Baia e caldă de o mie de ani. Se zice că însuși eroul își odihnea în ea Pokémonii."
+        ]
+      }
+    },
+    "circhester_lady": {
+      "name": {
+        "en": [
+          "Lady"
+        ],
+        "text": [
+          "Doamna"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The town's snowed in half the year. Everyone comes for the hot spring and the stew."
+        ],
+        "text": [
+          "Orașul e înzăpezit jumătate din an. Toți vin pentru izvorul termal și tocană."
+        ]
+      }
+    },
+    "circhester_staffer": {
+      "name": {
+        "en": [
+          "League Staff"
+        ],
+        "text": [
+          "Personalul Ligii"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Circhester Stadium is ready for you. Mind your step on the pitch: they say it changes under your feet."
+        ],
+        "text": [
+          "Stadionul din Circhester te așteaptă. Ai grijă pe teren: se zice că se schimbă sub picioarele tale."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -1,0 +1,131 @@
+{
+  "people": {
+    "mine_2_staffer_south": {
+      "name": {
+        "en": [
+          "League Staff"
+        ],
+        "text": [
+          "Personalul Ligii"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Galar Mine No. 2 runs north under the banks to Hulbury. It's open to challengers with the Water Badge."
+        ],
+        "text": [
+          "Mina Galar nr. 2 merge spre nord pe sub maluri, până la Hulbury. E deschisă provocatorilor cu Insigna Apei."
+        ]
+      }
+    },
+    "marnie_motostoke": {
+      "name": {
+        "en": [
+          "Marnie"
+        ],
+        "text": [
+          "Marnie"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Kabu's waitin' up at the stadium. Don't keep him."
+        ],
+        "text": [
+          "Kabu te așteaptă la stadion. Nu-l lăsa să aștepte."
+        ]
+      }
+    },
+    "hop_motostoke": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The stadium's at the top of the ramp. Let's get registered!"
+        ],
+        "text": [
+          "Stadionul e în capul rampei. Hai să ne înregistrăm!"
+        ]
+      }
+    },
+    "west_gate_staffer": {
+      "name": {
+        "en": [
+          "League Staff"
+        ],
+        "text": [
+          "Personalul Ligii"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Route 3 is through this gate. The gym challenge starts with the Turffield Gym, past the Galar Mine."
+        ],
+        "text": [
+          "Traseul 3 trece prin poarta asta. Turul sălilor începe cu Sala Turffield, dincolo de Mina Galar."
+        ]
+      }
+    },
+    "motostoke_worker": {
+      "name": {
+        "en": [
+          "Worker"
+        ],
+        "text": [
+          "Muncitorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The whole city runs on steam and gears. You can hear it hum at night, if you listen."
+        ],
+        "text": [
+          "Tot orașul merge pe abur și roți dințate. Îl auzi zumzăind noaptea, dacă asculți."
+        ]
+      }
+    },
+    "motostoke_fan": {
+      "name": {
+        "en": [
+          "Fan"
+        ],
+        "text": [
+          "Admiratorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The opening ceremony! Every year I say I'll get a seat, and every year it's sold out the day the tickets go up."
+        ],
+        "text": [
+          "Ceremonia de deschidere! În fiecare an zic că voi prinde un loc, și în fiecare an se vinde totul în ziua în care apar biletele."
+        ]
+      }
+    },
+    "motostoke_gentleman": {
+      "name": {
+        "en": [
+          "Gentleman"
+        ],
+        "text": [
+          "Gentlemanul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Kabu, the Leader here, has kept his gym the hardest of the first three for years. Mind he doesn't burn you out."
+        ],
+        "text": [
+          "Kabu, Liderul de aici, își ține sala cea mai grea dintre primele trei de ani buni. Ai grijă să nu te ardă."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

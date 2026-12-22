@@ -1,0 +1,107 @@
+{
+  "people": {
+    "piers": {
+      "name": {
+        "en": [
+          "Piers"
+        ],
+        "text": [
+          "Piers"
+        ]
+      }
+    },
+    "marnie_spikemuth": {
+      "name": {
+        "en": [
+          "Marnie"
+        ],
+        "text": [
+          "Marnie"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "My brother's up on the stage. He won't go easy on you because you're my rival. Good."
+        ],
+        "text": [
+          "Fratele meu e pe scenă. Nu va fi blând cu tine doar pentru că ești rivalul meu. Bine."
+        ]
+      }
+    },
+    "spikemuth_yell_1": {
+      "dialog": {
+        "en": [
+          "Spikemuth's gym is the street itself! Get past us first!",
+          "Get past us, then. Off you go."
+        ],
+        "text": [
+          "Sala din Spikemuth e chiar strada! Trece mai întâi de noi!",
+          "Treci de noi, atunci. Hai, du-te."
+        ]
+      },
+      "before": {
+        "en": [
+          "Spikemuth's gym is the street itself! Get past us first!"
+        ],
+        "text": [
+          "Sala din Spikemuth e chiar strada! Trece mai întâi de noi!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Get past us, then. Off you go."
+        ],
+        "text": [
+          "Treci de noi, atunci. Hai, du-te."
+        ]
+      }
+    },
+    "spikemuth_yell_2": {
+      "dialog": {
+        "en": [
+          "Piers is the best Leader in Galar and nobody'll tell me different! Battle!",
+          "...Piers is still the best."
+        ],
+        "text": [
+          "Piers e cel mai bun Lider din Galar și nimeni nu-mi va spune altfel! Luptă!",
+          "...Piers e tot cel mai bun."
+        ]
+      },
+      "before": {
+        "en": [
+          "Piers is the best Leader in Galar and nobody'll tell me different! Battle!"
+        ],
+        "text": [
+          "Piers e cel mai bun Lider din Galar și nimeni nu-mi va spune altfel! Luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "...Piers is still the best."
+        ],
+        "text": [
+          "...Piers e tot cel mai bun."
+        ]
+      }
+    },
+    "spikemuth_old_lady": {
+      "name": {
+        "en": [
+          "Old Lady"
+        ],
+        "text": [
+          "Bătrâna"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The town hasn't a Power Spot, so the stadiums passed us by. The young ones stay for Piers's music."
+        ],
+        "text": [
+          "Orașul n-are Punct de Putere, așa că stadioanele ne-au ocolit. Tinerii rămân pentru muzica lui Piers."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

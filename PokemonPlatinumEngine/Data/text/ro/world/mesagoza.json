@@ -1,0 +1,213 @@
+{
+  "people": {
+    "nemona_gate": {
+      "name": {
+        "en": [
+          "Nemona"
+        ],
+        "text": [
+          "Nemona"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Welcome to Mesagoza! The academy's right at the top of those stairs."
+        ],
+        "text": [
+          "Bun venit în Mesagoza! Academia e chiar în capul scărilor acelora."
+        ]
+      }
+    },
+    "mesagoza_student": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Elevul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Three hundred steps up to the academy, every single morning. I've stopped counting them. Mostly."
+        ],
+        "text": [
+          "Trei sute de trepte până la academie, în fiecare dimineață. Am încetat să le mai număr. Mai mult sau mai puțin."
+        ]
+      }
+    },
+    "mesagoza_gentleman": {
+      "name": {
+        "en": [
+          "Gentleman"
+        ],
+        "text": [
+          "Gentlemanul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mesagoza was a city long before the academy was built on its hill. These streets are older than any of us."
+        ],
+        "text": [
+          "Mesagoza era oraș cu mult înainte să fie construită academia pe dealul ei. Străzile astea sunt mai vechi decât oricare dintre noi."
+        ]
+      }
+    },
+    "mesagoza_deli": {
+      "name": {
+        "en": [
+          "Deli Clerk"
+        ],
+        "text": [
+          "Vânzătorul de mezeluri"
+        ]
+      }
+    },
+    "mesagoza_fruit_seller": {
+      "name": {
+        "en": [
+          "Fruit Seller"
+        ],
+        "text": [
+          "Vânzătoarea de fructe"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Oranges from the coast, figs from the hills! Pick them up, give them a squeeze. Gently, please."
+        ],
+        "text": [
+          "Portocale de la coastă, smochine de la deal! Luați-le, apăsați-le. Cu blândețe, vă rog."
+        ]
+      }
+    },
+    "mesagoza_cheese_seller": {
+      "name": {
+        "en": [
+          "Cheese Seller"
+        ],
+        "text": [
+          "Vânzătoarea de brânzeturi"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "This one's aged in a cave up the mountain for a whole year. It smells like it, too, but trust me."
+        ],
+        "text": [
+          "Asta a maturat într-o peșteră din munte un an întreg. Miroase pe măsură, dar crede-mă."
+        ]
+      }
+    },
+    "mesagoza_grandmother": {
+      "name": {
+        "en": [
+          "Old Woman"
+        ],
+        "text": [
+          "Bătrâna"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I sit by this fountain every afternoon. The students run past, the pigeons stay. I prefer the pigeons."
+        ],
+        "text": [
+          "Stau lângă fântâna asta în fiecare după-amiază. Elevii aleargă, porumbeii rămân. Îi prefer pe porumbei."
+        ]
+      }
+    },
+    "mesagoza_shopper": {
+      "name": {
+        "en": [
+          "Lady"
+        ],
+        "text": [
+          "Doamna"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The arcade keeps the sun off while you shop. In summer it's the only place in the city you can think."
+        ],
+        "text": [
+          "Arcada ține soarele departe cât faci cumpărături. Vara e singurul loc din oraș unde poți gândi."
+        ]
+      }
+    },
+    "mesagoza_baker": {
+      "name": {
+        "en": [
+          "Baker"
+        ],
+        "text": [
+          "Brutarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Bread's been in the oven since before dawn. The whole avenue wakes up to the smell of it."
+        ],
+        "text": [
+          "Pâinea e în cuptor de dinainte de zori. Toată strada se trezește cu mirosul ei."
+        ]
+      }
+    },
+    "mesagoza_student_boy": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Elevul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Classes don't start for an hour, so I'm buying breakfast at the market. Second breakfast, technically."
+        ],
+        "text": [
+          "Cursurile încep peste o oră, așa că îmi cumpăr micul dejun din piață. Al doilea mic dejun, tehnic vorbind."
+        ]
+      }
+    },
+    "mesagoza_lechonk": {
+      "name": {
+        "en": [
+          "Lechonk"
+        ],
+        "text": [
+          "Lechonk"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Lechonk is sniffing hard at the fruit stall. It looks like it's waiting for something to roll off."
+        ],
+        "text": [
+          "Lechonk adulmecă apăsat tarabele cu fructe. Parcă așteaptă să se rostogolească ceva."
+        ]
+      }
+    },
+    "mesagoza_flower_seller": {
+      "name": {
+        "en": [
+          "Flower Seller"
+        ],
+        "text": [
+          "Vânzătoarea de flori"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Geraniums for your windowsill? Every balcony in Mesagoza has a pot of them by the end of spring."
+        ],
+        "text": [
+          "Mușcate pentru pervazul tău? Până la sfârșitul primăverii, fiecare balcon din Mesagoza are un ghiveci cu ele."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -1,0 +1,33 @@
+{
+  "people": {
+    "stony_wilderness_camper": {
+      "dialog": {
+        "en": [
+          "Every stone out here was a Pokémon's bed once. Or still is. Let's battle!",
+          "I'll sleep on that one."
+        ],
+        "text": [
+          "Fiecare piatră de aici a fost cândva patul unui Pokémon. Sau încă este. Hai să luptăm!",
+          "Mă mai gândesc la asta."
+        ]
+      },
+      "before": {
+        "en": [
+          "Every stone out here was a Pokémon's bed once. Or still is. Let's battle!"
+        ],
+        "text": [
+          "Fiecare piatră de aici a fost cândva patul unui Pokémon. Sau încă este. Hai să luptăm!"
+        ]
+      },
+      "after": {
+        "en": [
+          "I'll sleep on that one."
+        ],
+        "text": [
+          "Mă mai gândesc la asta."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

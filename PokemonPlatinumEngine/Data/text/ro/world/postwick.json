@@ -1,0 +1,221 @@
+{
+  "people": {
+    "hop_postwick": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Come on, the train gets in any minute!"
+        ],
+        "text": [
+          "Haide, trenul ajunge în orice clipă!"
+        ]
+      }
+    },
+    "hop_garden": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "My brother's the best Trainer in all of Galar. One day I'll beat him!"
+        ],
+        "text": [
+          "Fratele meu e cel mai bun Antrenor din tot Galarul. Într-o zi îl voi învinge!"
+        ]
+      }
+    },
+    "leon_garden": {
+      "name": {
+        "en": [
+          "Leon"
+        ],
+        "text": [
+          "Leon"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Take good care of your partner. A Champion-time battle starts with a good friendship!"
+        ],
+        "text": [
+          "Ai grijă de partenerul tău. O luptă de Campion începe cu o prietenie bună!"
+        ]
+      }
+    },
+    "hop_gate": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "My Wooloo got through the gate! Come on, we have to fetch it back!"
+        ],
+        "text": [
+          "Wooloo al meu a trecut de poartă! Hai, trebuie să-l aducem înapoi!"
+        ]
+      }
+    },
+    "farmer": {
+      "name": {
+        "en": [
+          "Farmer"
+        ],
+        "text": [
+          "Fermierul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The Wooloo wander off if you so much as look away. Half of them sleep on Route 1 most afternoons."
+        ],
+        "text": [
+          "Wooloo se rătăcesc dacă te uiți în altă parte. Jumătate dorm pe Traseul 1 aproape în fiecare după-amiază."
+        ]
+      }
+    },
+    "postwick_girl": {
+      "name": {
+        "en": [
+          "Girl"
+        ],
+        "text": [
+          "Fata"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Leon is coming home today! The whole of Postwick is going to the station to see him."
+        ],
+        "text": [
+          "Leon se întoarce azi acasă! Tot Postwick merge la gară să-l vadă."
+        ]
+      }
+    },
+    "postwick_grandad": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrânul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "This well's older than the village. They say the first Wooloo of Postwick drank from it. I believe them."
+        ],
+        "text": [
+          "Fântâna asta e mai veche decât satul. Se zice că primul Wooloo din Postwick a băut din ea. Le cred."
+        ]
+      }
+    },
+    "postwick_neighbour": {
+      "name": {
+        "en": [
+          "Neighbour"
+        ],
+        "text": [
+          "Vecina"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Your mum and I take turns hanging out the washing. Whoever's first gets the sunny end of the line."
+        ],
+        "text": [
+          "Mama ta și cu mine ne schimbăm la întins rufele. Cine ajunge prima primește capătul însorit al frânghiei."
+        ]
+      }
+    },
+    "postwick_farmhand": {
+      "name": {
+        "en": [
+          "Farmhand"
+        ],
+        "text": [
+          "Ajutorul de fermă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "We shear in the spring and the barn's full of wool till autumn. You can smell it from the lane on warm days."
+        ],
+        "text": [
+          "Tundem primăvara, iar hambarul e plin de lână până toamna. Se simte de pe alee în zilele calde."
+        ]
+      }
+    },
+    "postwick_wooloo_1": {
+      "name": {
+        "en": [
+          "Wooloo"
+        ],
+        "text": [
+          "Wooloo"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Wooloo baas and rolls over in the grass. It doesn't seem to want to get back up."
+        ],
+        "text": [
+          "Wooloo behăie și se rostogolește în iarbă. Nu pare să vrea să se mai ridice."
+        ]
+      }
+    },
+    "postwick_wooloo_2": {
+      "name": {
+        "en": [
+          "Wooloo"
+        ],
+        "text": [
+          "Wooloo"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Wooloo is munching the paddock's short grass, very slowly and very thoroughly."
+        ],
+        "text": [
+          "Wooloo paște iarba scurtă din țarc, foarte încet și foarte temeinic."
+        ]
+      }
+    },
+    "postwick_wooloo_3": {
+      "name": {
+        "en": [
+          "Wooloo"
+        ],
+        "text": [
+          "Wooloo"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Wooloo bumps against your legs, as soft as a cushion. It wants its head scratched."
+        ],
+        "text": [
+          "Wooloo se freacă de picioarele tale, moale ca o pernă. Vrea să fie scărpinat pe cap."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -1,0 +1,89 @@
+{
+  "people": {
+    "hop_route5": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Hulbury's just along the path. Nessa's gym is next!"
+        ],
+        "text": [
+          "Hulbury e chiar pe potecă. Urmează sala lui Nessa!"
+        ]
+      }
+    },
+    "nursery_keeper": {
+      "name": {
+        "en": [
+          "Nursery Keeper"
+        ],
+        "text": [
+          "Îngrijitoarea de la creșă"
+        ]
+      }
+    },
+    "camper_rhys": {
+      "dialog": {
+        "en": [
+          "Fresh off a badge, are you? Let's see if it went to your head!",
+          "Didn't go to your head, then. It went to your team."
+        ],
+        "text": [
+          "Abia ai luat o insignă, nu? Să vedem dacă ți-a urcat la cap!",
+          "N-a urcat la cap, deci. A urcat la echipă."
+        ]
+      },
+      "before": {
+        "en": [
+          "Fresh off a badge, are you? Let's see if it went to your head!"
+        ],
+        "text": [
+          "Abia ai luat o insignă, nu? Să vedem dacă ți-a urcat la cap!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Didn't go to your head, then. It went to your team."
+        ],
+        "text": [
+          "N-a urcat la cap, deci. A urcat la echipă."
+        ]
+      }
+    },
+    "lass_eden": {
+      "dialog": {
+        "en": [
+          "The sea air out here makes my Pokémon want to battle. Mine too!",
+          "You smell the salt? Hulbury's right there."
+        ],
+        "text": [
+          "Aerul mării de aici le dă Pokémonilor mei chef de luptă. Și mie!",
+          "Simți sarea? Hulbury e chiar acolo."
+        ]
+      },
+      "before": {
+        "en": [
+          "The sea air out here makes my Pokémon want to battle. Mine too!"
+        ],
+        "text": [
+          "Aerul mării de aici le dă Pokémonilor mei chef de luptă. Și mie!"
+        ]
+      },
+      "after": {
+        "en": [
+          "You smell the salt? Hulbury's right there."
+        ],
+        "text": [
+          "Simți sarea? Hulbury e chiar acolo."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

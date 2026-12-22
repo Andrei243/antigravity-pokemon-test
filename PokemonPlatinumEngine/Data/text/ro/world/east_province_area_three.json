@@ -1,0 +1,33 @@
+{
+  "people": {
+    "student_ines": {
+      "dialog": {
+        "en": [
+          "The road north goes all the way to Montenevera. Prove you can make it!",
+          "You'll make it. I'll be here, catching my breath."
+        ],
+        "text": [
+          "Drumul spre nord merge până la Montenevera. Dovedește că poți ajunge!",
+          "O să ajungi. Eu rămân aici să-mi trag sufletul."
+        ]
+      },
+      "before": {
+        "en": [
+          "The road north goes all the way to Montenevera. Prove you can make it!"
+        ],
+        "text": [
+          "Drumul spre nord merge până la Montenevera. Dovedește că poți ajunge!"
+        ]
+      },
+      "after": {
+        "en": [
+          "You'll make it. I'll be here, catching my breath."
+        ],
+        "text": [
+          "O să ajungi. Eu rămân aici să-mi trag sufletul."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

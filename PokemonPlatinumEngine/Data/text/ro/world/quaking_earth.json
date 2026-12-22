@@ -1,0 +1,81 @@
+{
+  "people": {
+    "titan_great_tusk": {
+      "name": {
+        "en": [
+          "Great Tusk"
+        ],
+        "text": [
+          "Great Tusk"
+        ]
+      }
+    },
+    "titan_iron_treads": {
+      "name": {
+        "en": [
+          "Iron Treads"
+        ],
+        "text": [
+          "Iron Treads"
+        ]
+      }
+    },
+    "titan_great_tusk_den": {
+      "name": {
+        "en": [
+          "Great Tusk"
+        ],
+        "text": [
+          "Great Tusk"
+        ]
+      }
+    },
+    "titan_iron_treads_den": {
+      "name": {
+        "en": [
+          "Iron Treads"
+        ],
+        "text": [
+          "Iron Treads"
+        ]
+      }
+    },
+    "arven_quaking_earth": {
+      "name": {
+        "en": [
+          "Arven"
+        ],
+        "text": [
+          "Arven"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Salty Herba Mystica. The last flavour's somewhere out east."
+        ],
+        "text": [
+          "Herba Mystica sărată. Ultima aromă e undeva spre est."
+        ]
+      }
+    },
+    "quaking_earth_backpacker": {
+      "name": {
+        "en": [
+          "Backpacker"
+        ],
+        "text": [
+          "Rucsăcarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The whole basin shook last night. My tent's still somewhere out there, I think."
+        ],
+        "text": [
+          "Tot bazinul s-a cutremurat azi-noapte. Cortul meu e încă undeva pe-acolo, cred."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

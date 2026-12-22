@@ -1,0 +1,41 @@
+{
+  "people": {
+    "hop_riverbank": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Shut! Can you believe it? They're getting the city ready for the opening ceremony. Still, more time to catch Pokémon!"
+        ],
+        "text": [
+          "Închis! Îți vine să crezi? Pregătesc orașul pentru ceremonia de deschidere. Totuși, mai mult timp să prindem Pokémoni!"
+        ]
+      }
+    },
+    "league_steward": {
+      "name": {
+        "en": [
+          "League Steward"
+        ],
+        "text": [
+          "Stewardul Ligii"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The steps up to Motostoke are closed while the city gets ready for the opening ceremony. Enjoy the Wild Area meanwhile!"
+        ],
+        "text": [
+          "Treptele spre Motostoke sunt închise cât se pregătește orașul pentru ceremonia de deschidere. Bucură-te între timp de Zona Sălbatică!"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

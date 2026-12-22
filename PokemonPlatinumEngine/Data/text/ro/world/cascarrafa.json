@@ -1,0 +1,59 @@
+{
+  "people": {
+    "cascarrafa_fisherman": {
+      "name": {
+        "en": [
+          "Fisherman"
+        ],
+        "text": [
+          "Pescarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The falls never stop. The water comes all the way down from the snow in the north, cold enough to wake you up."
+        ],
+        "text": [
+          "Cascadele nu se opresc niciodată. Apa coboară până aici din zăpezile de la nord, destul de rece cât să te trezească."
+        ]
+      }
+    },
+    "cascarrafa_vendor": {
+      "name": {
+        "en": [
+          "Vendor"
+        ],
+        "text": [
+          "Vânzătorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Kofu buys half the market's fish every morning. Then he sends challengers all the way to Porto Marinada for the other half!"
+        ],
+        "text": [
+          "Kofu cumpără în fiecare dimineață jumătate din peștele pieței. Pe cealaltă jumătate trimite provocatori să o caute tocmai la Porto Marinada!"
+        ]
+      }
+    },
+    "cascarrafa_kid": {
+      "name": {
+        "en": [
+          "Boy"
+        ],
+        "text": [
+          "Băiatul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The road west out of the square goes over the hills and down to the sea. Porto Marinada's market sells everything!"
+        ],
+        "text": [
+          "Drumul spre vest, din piață, trece peste dealuri și coboară la mare. Piața din Porto Marinada vinde de toate!"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

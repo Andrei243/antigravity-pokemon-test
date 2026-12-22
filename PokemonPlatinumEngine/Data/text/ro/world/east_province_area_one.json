@@ -1,0 +1,33 @@
+{
+  "people": {
+    "student_noa": {
+      "dialog": {
+        "en": [
+          "I'm on my way to be on Iono's stream! I just need one more win to get my nerve up.",
+          "Okay, maybe I'll just watch the stream instead."
+        ],
+        "text": [
+          "Mă duc să fiu la transmisiunea lui Iono! Mai am nevoie doar de o victorie ca să prind curaj.",
+          "Bine, poate mă uit doar la transmisiune."
+        ]
+      },
+      "before": {
+        "en": [
+          "I'm on my way to be on Iono's stream! I just need one more win to get my nerve up."
+        ],
+        "text": [
+          "Mă duc să fiu la transmisiunea lui Iono! Mai am nevoie doar de o victorie ca să prind curaj."
+        ]
+      },
+      "after": {
+        "en": [
+          "Okay, maybe I'll just watch the stream instead."
+        ],
+        "text": [
+          "Bine, poate mă uit doar la transmisiune."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

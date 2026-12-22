@@ -1,0 +1,69 @@
+{
+  "people": {
+    "porto_auctioneer": {
+      "name": {
+        "en": [
+          "Auctioneer"
+        ],
+        "text": [
+          "Licitatorul"
+        ]
+      }
+    },
+    "porto_chef": {
+      "name": {
+        "en": [
+          "Chef"
+        ],
+        "text": [
+          "Bucătarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I bid on every crate the old fellow calls. I never win. I think he does it on purpose."
+        ],
+        "text": [
+          "Licitez pentru fiecare ladă pe care o strigă bătrânul. Nu câștig niciodată. Cred că o face intenționat."
+        ]
+      }
+    },
+    "porto_sailor": {
+      "name": {
+        "en": [
+          "Sailor"
+        ],
+        "text": [
+          "Marinarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Boats come in at dawn, and the auction starts the moment the first crate's on the quay. Bid late, I always say."
+        ],
+        "text": [
+          "Bărcile sosesc în zori, iar licitația începe în clipa în care prima ladă ajunge pe chei. Licitează târziu, zic mereu."
+        ]
+      }
+    },
+    "porto_lass": {
+      "name": {
+        "en": [
+          "Girl"
+        ],
+        "text": [
+          "Fata"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Cascarrafa's gym leader comes down here to shop himself, some mornings. He haggles for fun!"
+        ],
+        "text": [
+          "Liderul sălii din Cascarrafa coboară și el aici la cumpărături, unele dimineți. Se târguiește de plăcere!"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

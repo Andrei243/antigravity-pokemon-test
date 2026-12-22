@@ -1,0 +1,79 @@
+{
+  "people": {
+    "hop_route6": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Stow-on-Side's up at the top of the route. Fourth badge, here we come!"
+        ],
+        "text": [
+          "Stow-on-Side e la capătul traseului. A patra insignă, venim!"
+        ]
+      }
+    },
+    "worker_brann": {
+      "dialog": {
+        "en": [
+          "We dig for fossils out here. Today I'll dig up a win instead!",
+          "Nothing but sand in that one. Back to the digging."
+        ],
+        "text": [
+          "Săpăm după fosile pe aici. Azi voi dezgropa o victorie în schimb!",
+          "Doar nisip în asta. Înapoi la săpat."
+        ]
+      },
+      "before": {
+        "en": [
+          "We dig for fossils out here. Today I'll dig up a win instead!"
+        ],
+        "text": [
+          "Săpăm după fosile pe aici. Azi voi dezgropa o victorie în schimb!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Nothing but sand in that one. Back to the digging."
+        ],
+        "text": [
+          "Doar nisip în asta. Înapoi la săpat."
+        ]
+      }
+    },
+    "picnicker_tamsin": {
+      "dialog": {
+        "en": [
+          "Stow-on-Side has the best market in Galar. I'm spending my prize money there!",
+          "Well, there goes my shopping."
+        ],
+        "text": [
+          "Stow-on-Side are cea mai bună piață din Galar. Îmi cheltuiesc acolo banii din premiu!",
+          "Hai, c-am rămas fără cumpărături."
+        ]
+      },
+      "before": {
+        "en": [
+          "Stow-on-Side has the best market in Galar. I'm spending my prize money there!"
+        ],
+        "text": [
+          "Stow-on-Side are cea mai bună piață din Galar. Îmi cheltuiesc acolo banii din premiu!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Well, there goes my shopping."
+        ],
+        "text": [
+          "Hai, c-am rămas fără cumpărături."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

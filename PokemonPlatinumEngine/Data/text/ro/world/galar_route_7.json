@@ -1,0 +1,61 @@
+{
+  "people": {
+    "route7_cyclist": {
+      "dialog": {
+        "en": [
+          "The Champion Cup's only three badges away for you? Not if I've got anything to say about it!",
+          "Three badges away. Fine. Go on."
+        ],
+        "text": [
+          "Cupa Campionilor e la doar trei insigne distanță pentru tine? Nu dacă am eu ceva de spus!",
+          "Trei insigne distanță. Bine. Treci."
+        ]
+      },
+      "before": {
+        "en": [
+          "The Champion Cup's only three badges away for you? Not if I've got anything to say about it!"
+        ],
+        "text": [
+          "Cupa Campionilor e la doar trei insigne distanță pentru tine? Nu dacă am eu ceva de spus!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Three badges away. Fine. Go on."
+        ],
+        "text": [
+          "Trei insigne distanță. Bine. Treci."
+        ]
+      }
+    },
+    "route7_beauty": {
+      "dialog": {
+        "en": [
+          "The walls block the wind, so this is the warmest walk north. Shall we battle?",
+          "Warm walk, cold loss."
+        ],
+        "text": [
+          "Zidurile opresc vântul, deci e cea mai caldă cărare spre nord. Luptăm?",
+          "Plimbare caldă, înfrângere rece."
+        ]
+      },
+      "before": {
+        "en": [
+          "The walls block the wind, so this is the warmest walk north. Shall we battle?"
+        ],
+        "text": [
+          "Zidurile opresc vântul, deci e cea mai caldă cărare spre nord. Luptăm?"
+        ]
+      },
+      "after": {
+        "en": [
+          "Warm walk, cold loss."
+        ],
+        "text": [
+          "Plimbare caldă, înfrângere rece."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

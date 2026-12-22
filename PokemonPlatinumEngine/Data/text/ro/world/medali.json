@@ -1,0 +1,53 @@
+{
+  "people": {
+    "medali_regular": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrânul"
+        ]
+      }
+    },
+    "medali_waiter": {
+      "name": {
+        "en": [
+          "Waitress"
+        ],
+        "text": [
+          "Chelnerița"
+        ]
+      }
+    },
+    "medali_office_worker": {
+      "name": {
+        "en": [
+          "Office Worker"
+        ],
+        "text": [
+          "Funcționarul"
+        ]
+      }
+    },
+    "medali_kid": {
+      "name": {
+        "en": [
+          "Girl"
+        ],
+        "text": [
+          "Fata"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Larry runs the gym, and he works for the League, and he's an Elite Four member too. No wonder he always looks tired."
+        ],
+        "text": [
+          "Larry conduce sala, lucrează pentru Ligă și e și membru al Elitei Patru. Nu-i de mirare că arată mereu obosit."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -1,0 +1,77 @@
+{
+  "people": {
+    "bede_stow": {
+      "name": {
+        "en": [
+          "Bede"
+        ],
+        "text": [
+          "Bede"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Don't interrupt. The chairman wants wishing stars, and there are wishing stars in this wall."
+        ],
+        "text": [
+          "Nu mă întrerupe. Președintele vrea stele ale dorințelor, iar în peretele ăsta sunt stele ale dorințelor."
+        ]
+      }
+    },
+    "stow_merchant": {
+      "name": {
+        "en": [
+          "Merchant"
+        ],
+        "text": [
+          "Negustorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Fine goods from all over Galar! Well, the market's shut today. Do come back."
+        ],
+        "text": [
+          "Mărfuri alese din tot Galarul! Ei bine, piața e închisă azi. Treceți pe aici altă dată."
+        ]
+      }
+    },
+    "stow_old_man": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrânul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "That mural's older than the town. Two great heroes, two great Pokémon, and a dark day long ago. That's the tale, anyway."
+        ],
+        "text": [
+          "Muralul acela e mai vechi decât orașul. Doi eroi mari, doi Pokémoni mari și o zi neagră de demult. Așa spune povestea, cel puțin."
+        ]
+      }
+    },
+    "stow_backpacker": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumețul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Glimwood Tangle's through the east bank. It glows in there, day and night. Ballonlea's on the far side."
+        ],
+        "text": [
+          "Pădurea Glimwood e prin malul de est. Strălucește înăuntru, zi și noapte. Ballonlea e de partea cealaltă."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

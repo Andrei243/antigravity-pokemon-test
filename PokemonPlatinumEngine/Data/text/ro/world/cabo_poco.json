@@ -1,0 +1,149 @@
+{
+  "people": {
+    "clavell_terrace": {
+      "name": {
+        "en": [
+          "Director Clavell"
+        ],
+        "text": [
+          "Directorul Clavell"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Take your time choosing. A partner chosen in a hurry is a partner chosen twice."
+        ],
+        "text": [
+          "Nu te grăbi cu alegerea. Un partener ales în pripă e un partener ales de două ori."
+        ]
+      }
+    },
+    "nemona_terrace": {
+      "name": {
+        "en": [
+          "Nemona"
+        ],
+        "text": [
+          "Nemona"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "You're the new student? Finally! I've been waiting all week to battle someone new!"
+        ],
+        "text": [
+          "Tu ești noul elev? În sfârșit! De o săptămână aștept să lupt cu cineva nou!"
+        ]
+      }
+    },
+    "cabo_fisherman": {
+      "name": {
+        "en": [
+          "Fisherman"
+        ],
+        "text": [
+          "Pescarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The tide brings all sorts into the cove under the cliffs. Last week I'd swear I heard something roar down there."
+        ],
+        "text": [
+          "Valul aduce tot felul de lucruri în golful de sub stânci. Săptămâna trecută aș fi jurat că am auzit ceva răcnind acolo jos."
+        ]
+      }
+    },
+    "cabo_old_woman": {
+      "name": {
+        "en": [
+          "Old Woman"
+        ],
+        "text": [
+          "Bătrâna"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A new family in the house by the lane! It's been empty since the summer. Welcome to Cabo Poco, dear."
+        ],
+        "text": [
+          "O familie nouă în casa de pe alee! A stat goală de vara trecută. Bine ai venit în Cabo Poco, dragă."
+        ]
+      }
+    },
+    "cabo_washerwoman": {
+      "name": {
+        "en": [
+          "Neighbour"
+        ],
+        "text": [
+          "Vecina"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Sheets dry in an hour on this cape. The wind off the sea does all the work, so long as it doesn't steal them."
+        ],
+        "text": [
+          "Cearșafurile se usucă într-o oră pe capul ăsta. Vântul de pe mare face tot, atâta timp cât nu mi le fură."
+        ]
+      }
+    },
+    "cabo_boy": {
+      "name": {
+        "en": [
+          "Boy"
+        ],
+        "text": [
+          "Băiatul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Everyone says the new kid's going to the academy in Mesagoza. I'm going too, in three years. Maybe four."
+        ],
+        "text": [
+          "Toți spun că puștiul nou merge la academia din Mesagoza. Merg și eu, peste trei ani. Poate patru."
+        ]
+      }
+    },
+    "cabo_old_man": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrânul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I've watched the sun go down over that sea every evening for sixty years. Hasn't done the same thing twice."
+        ],
+        "text": [
+          "De șaizeci de ani privesc soarele apunând peste marea aceea în fiecare seară. N-a făcut niciodată de două ori la fel."
+        ]
+      }
+    },
+    "cabo_lechonk": {
+      "name": {
+        "en": [
+          "Lechonk"
+        ],
+        "text": [
+          "Lechonk"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Lechonk is snuffling round the well. Someone must have dropped a crumb here once, long ago."
+        ],
+        "text": [
+          "Lechonk adulmecă în jurul fântânii. Probabil că cineva a scăpat aici o firimitură, demult."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

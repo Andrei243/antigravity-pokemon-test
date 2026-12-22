@@ -1,0 +1,23 @@
+{
+  "people": {
+    "giants_mirror_old_man": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrânul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "On a still day the Mirror holds the whole sky. My grandfather swore he once saw the giant looking back out of it."
+        ],
+        "text": [
+          "Într-o zi liniștită, Oglinda ține tot cerul. Bunicul meu jura că a văzut odată uriașul privind înapoi din ea."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

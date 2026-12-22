@@ -1,0 +1,77 @@
+{
+  "people": {
+    "mine_2_staffer": {
+      "name": {
+        "en": [
+          "League Staff"
+        ],
+        "text": [
+          "Personalul Ligii"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Galar Mine No. 2 runs south under the banks to Motostoke. It's open to challengers with the Water Badge."
+        ],
+        "text": [
+          "Mina Galar nr. 2 merge spre sud pe sub maluri, până la Motostoke. E deschisă provocatorilor cu Insigna Apei."
+        ]
+      }
+    },
+    "hulbury_fisherman": {
+      "name": {
+        "en": [
+          "Fisherman"
+        ],
+        "text": [
+          "Pescarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The catch comes in at dawn and it's on a plate in the restaurant by noon. Hulbury lives on the sea."
+        ],
+        "text": [
+          "Captura sosește în zori și până la prânz e pe farfurie în restaurantul de lângă. Hulbury trăiește din mare."
+        ]
+      }
+    },
+    "hulbury_sailor": {
+      "name": {
+        "en": [
+          "Sailor"
+        ],
+        "text": [
+          "Marinarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Nessa's a model as well as a Leader, you know. But try telling her Water types they're only for show!"
+        ],
+        "text": [
+          "Nessa e și model, și Lider, să știi. Dar încearcă să-i spui că Pokémonii ei de apă sunt doar de fațadă!"
+        ]
+      }
+    },
+    "hulbury_lady": {
+      "name": {
+        "en": [
+          "Lady"
+        ],
+        "text": [
+          "Doamna"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The lighthouse has watched over this harbour since before the stadium was built."
+        ],
+        "text": [
+          "Farul veghează portul ăsta de dinainte să fie construit stadionul."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

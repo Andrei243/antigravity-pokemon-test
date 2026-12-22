@@ -1,0 +1,61 @@
+{
+  "people": {
+    "titan_klawf": {
+      "name": {
+        "en": [
+          "Klawf"
+        ],
+        "text": [
+          "Klawf"
+        ]
+      }
+    },
+    "titan_klawf_den": {
+      "name": {
+        "en": [
+          "Klawf"
+        ],
+        "text": [
+          "Klawf"
+        ]
+      }
+    },
+    "arven_stony_cliff": {
+      "name": {
+        "en": [
+          "Arven"
+        ],
+        "text": [
+          "Arven"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Herba Mystica. It's real, and there's some left."
+        ],
+        "text": [
+          "Herba Mystica. E reală și a mai rămas."
+        ]
+      }
+    },
+    "stony_cliff_hiker": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumețul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Rocks keep falling in this gully, and not by themselves. Something big has dug in up at the top."
+        ],
+        "text": [
+          "Pietre cad mereu în râpa asta, și nu de la sine. Ceva mare s-a cuibărit sus, în vârf."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

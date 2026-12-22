@@ -1,0 +1,89 @@
+{
+  "people": {
+    "bike_mechanic": {
+      "name": {
+        "en": [
+          "Mechanic"
+        ],
+        "text": [
+          "Mecanicul"
+        ]
+      }
+    },
+    "route9_fisherman": {
+      "dialog": {
+        "en": [
+          "The bay's too cold to swim and too deep to wade. Nobody crosses it on foot. Battle me while you think!",
+          "Think harder next time, I will."
+        ],
+        "text": [
+          "Golful e prea rece pentru înot și prea adânc pentru vad. Nimeni nu-l trece pe jos. Luptă cu mine cât te gândești!",
+          "Data viitoare, mai tare m-oi gândi."
+        ]
+      },
+      "before": {
+        "en": [
+          "The bay's too cold to swim and too deep to wade. Nobody crosses it on foot. Battle me while you think!"
+        ],
+        "text": [
+          "Golful e prea rece pentru înot și prea adânc pentru vad. Nimeni nu-l trece pe jos. Luptă cu mine cât te gândești!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Think harder next time, I will."
+        ],
+        "text": [
+          "Data viitoare, mai tare m-oi gândi."
+        ]
+      }
+    },
+    "route9_yell_grunt": {
+      "dialog": {
+        "en": [
+          "Oi! Spikemuth's closed to anyone who isn't cheering for Marnie. You're not, are you?",
+          "Fine, fine. Don't tell Marnie."
+        ],
+        "text": [
+          "Hei! Spikemuth e închis oricui nu o încurajează pe Marnie. Tu nu o încurajezi, nu?",
+          "Bine, bine. Să nu-i spui lui Marnie."
+        ]
+      },
+      "before": {
+        "en": [
+          "Oi! Spikemuth's closed to anyone who isn't cheering for Marnie. You're not, are you?"
+        ],
+        "text": [
+          "Hei! Spikemuth e închis oricui nu o încurajează pe Marnie. Tu nu o încurajezi, nu?"
+        ]
+      },
+      "after": {
+        "en": [
+          "Fine, fine. Don't tell Marnie."
+        ],
+        "text": [
+          "Bine, bine. Să nu-i spui lui Marnie."
+        ]
+      }
+    },
+    "marnie_route9": {
+      "name": {
+        "en": [
+          "Marnie"
+        ],
+        "text": [
+          "Marnie"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Spikemuth's through there. My brother's the Leader."
+        ],
+        "text": [
+          "Spikemuth e pe acolo. Fratele meu e Liderul."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

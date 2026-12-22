@@ -1,0 +1,33 @@
+{
+  "people": {
+    "student_elena": {
+      "dialog": {
+        "en": [
+          "I came out here to study the gully's giant bird. It hasn't shown up, so you'll have to do!",
+          "Note to self: study harder."
+        ],
+        "text": [
+          "Am venit aici să studiez pasărea uriașă a râpei. N-a apărut, așa că va trebui să te studiez pe tine!",
+          "Notă pentru mine: studiez mai mult."
+        ]
+      },
+      "before": {
+        "en": [
+          "I came out here to study the gully's giant bird. It hasn't shown up, so you'll have to do!"
+        ],
+        "text": [
+          "Am venit aici să studiez pasărea uriașă a râpei. N-a apărut, așa că va trebui să te studiez pe tine!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Note to self: study harder."
+        ],
+        "text": [
+          "Notă pentru mine: studiez mai mult."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

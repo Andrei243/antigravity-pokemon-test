@@ -1,0 +1,33 @@
+{
+  "people": {
+    "lass_ivy": {
+      "dialog": {
+        "en": [
+          "You came out of the mine? You must be on the gym challenge. Show me how it's done!",
+          "So that's how it's done. Turffield's just ahead."
+        ],
+        "text": [
+          "Ai ieșit din mină? Probabil ești în turul sălilor. Arată-mi cum se face!",
+          "Deci așa se face. Turffield e chiar în față."
+        ]
+      },
+      "before": {
+        "en": [
+          "You came out of the mine? You must be on the gym challenge. Show me how it's done!"
+        ],
+        "text": [
+          "Ai ieșit din mină? Probabil ești în turul sălilor. Arată-mi cum se face!"
+        ]
+      },
+      "after": {
+        "en": [
+          "So that's how it's done. Turffield's just ahead."
+        ],
+        "text": [
+          "Deci așa se face. Turffield e chiar în față."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

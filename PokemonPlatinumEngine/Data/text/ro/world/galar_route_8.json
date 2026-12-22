@@ -1,0 +1,61 @@
+{
+  "people": {
+    "route8_worker": {
+      "dialog": {
+        "en": [
+          "These stones were somebody's houses, a thousand years back. Mind you don't trip!",
+          "Tripped over my own feet, I did."
+        ],
+        "text": [
+          "Pietrele astea au fost casele cuiva, acum o mie de ani. Ai grijă să nu te împiedici!",
+          "M-am împiedicat de propriile picioare, ce să zic."
+        ]
+      },
+      "before": {
+        "en": [
+          "These stones were somebody's houses, a thousand years back. Mind you don't trip!"
+        ],
+        "text": [
+          "Pietrele astea au fost casele cuiva, acum o mie de ani. Ai grijă să nu te împiedici!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Tripped over my own feet, I did."
+        ],
+        "text": [
+          "M-am împiedicat de propriile picioare, ce să zic."
+        ]
+      }
+    },
+    "route8_hiker": {
+      "dialog": {
+        "en": [
+          "It's all snow from here to Circhester. Warm your hands on a battle first!",
+          "Cold hands, colder loss."
+        ],
+        "text": [
+          "De aici până la Circhester e numai zăpadă. Încălzește-ți mai întâi mâinile cu o luptă!",
+          "Mâini reci, înfrângere și mai rece."
+        ]
+      },
+      "before": {
+        "en": [
+          "It's all snow from here to Circhester. Warm your hands on a battle first!"
+        ],
+        "text": [
+          "De aici până la Circhester e numai zăpadă. Încălzește-ți mai întâi mâinile cu o luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Cold hands, colder loss."
+        ],
+        "text": [
+          "Mâini reci, înfrângere și mai rece."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}
