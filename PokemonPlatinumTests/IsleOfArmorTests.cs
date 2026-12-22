@@ -254,6 +254,26 @@ public class IsleOfArmorTests
     }
 
     [Theory]
+    [InlineData(RegionDatabase.Galar)]
+    [InlineData(RegionDatabase.Paldea)]
+    public void NoMonumentStandsOnItsOwnSolid(string region)
+    {
+        // A solid under a metre and a half tall was taken for the ground under its own bench, hedge or low wall, which
+        // hung in the air over it (found at Armor Station; Wedgehurst's and Mesagoza's benches too)
+        int own = 0;
+        foreach (var map in OpenRegions.Load(RegionDatabase.Get(region)!))
+            foreach (var m in map.Monuments)
+                foreach (var s in map.Solids.Where(s => m.Holds(s) && s.Max.Y - m.Box.Min.Y is > 300 and <= 1500))
+                {
+                    float foot;
+                    lock (OpenRegions.Reading) foot = PokemonPlatinumEngine.Graphics.OpenWorld.OpenBuildingKit.FootOf(map, m, map.Ground);
+                    Assert.True(Math.Abs(foot * 1000 - s.Max.Y) > 50, $"{map.Name}: {m.Name} stands on its own solid at {foot} m");
+                    own++;
+                }
+        Assert.True(own > 0);
+    }
+
+    [Theory]
     [InlineData("Wedgehurst_Station.txt")]
     [InlineData("armor_fields_of_honor.txt")]
     [InlineData("MasterDojo.txt")]
