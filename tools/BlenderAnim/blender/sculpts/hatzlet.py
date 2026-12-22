@@ -14,9 +14,9 @@ from sculptkit import Kit, ell, tube, hull, slab, blade, outward, srgb, inside, 
     polygon, args
 
 # --- the line's colours (the chick's; the giant's are darker, ochre) ----------------------------------------------
-CHICK = dict(SAND="#CBA373", SHADE="#B38A5C", WING="#9B7450", STONE="#DCD3C0", BEAK="#D3C8B1",
+CHICK = dict(SAND="#CBA373", SHADE="#B38A5C", WING="#86603D", STONE="#DCD3C0", BEAK="#D3C8B1",
              IRIS="#7E6A45", CLAW="#4E4034", MOUTH="#6B5240")
-GIANT = dict(SAND="#C69855", SHADE="#A77A42", WING="#7C5434", STONE="#CEC3A6", BEAK="#CDBFA2",
+GIANT = dict(SAND="#C69855", SHADE="#A77A42", WING="#6E4A2C", STONE="#CEC3A6", BEAK="#CDBFA2",
              IRIS="#E4D9A6", CLAW="#3E3228", MOUTH="#5E432C")
 INK, GLINT = "#16110D", "#FFFFFF"
 
@@ -186,7 +186,7 @@ def pterosaur(src, out, big=False):
     # The wing-arms walked on: thick, down to clawed hands; the folded wing a blade rising behind to a point
     SH, EL, WR = P(0.105, -0.09, 0.42), P(0.19, -0.04, 0.27), P(0.205, -0.175, 0.07)
     HAND = P(0.205, -0.19, 0.028)
-    TIP = P(0.26, 0.4, 0.49) if not big else P(0.265, 0.43, 0.55)
+    TIP = P(0.3, 0.36, 0.47) if not big else P(0.31, 0.39, 0.53)
     ar = 1.12 if big else 1.0
     k.add("upperarm", tube([SH, EL], [0.056 * K * ar, 0.044 * K * ar]), SAND, "leg{s}", mirror=True)
     k.add("forearm", tube([EL, WR, HAND + P(0, 0, 0.022)], [0.044 * K * ar, 0.036 * K * ar, 0.032 * K * ar]),
@@ -197,8 +197,20 @@ def pterosaur(src, out, big=False):
     for j, dx in enumerate((-0.026, 0.0, 0.026)):
         k.add(f"hclaw{j}", claw(HAND + P(dx, -0.042, -0.006), (dx * 12, -1, -0.5), 0.032 * K, 0.0115 * K), C["CLAW"],
               "leg{s}", fuse=False, mirror=True, surface="shell")
-    k.add("wing", plate([EL + P(0.01, 0.02, 0.0), WR + P(0.012, 0.05, 0.03), TIP], 0.026 * K, hint=(1, 0, 0.2)),
-          WING, "leg{s}", fuse=False, mirror=True, surface="leather")
+    # The folded wing (redone 2026-12-19: the first was a thin triangle from elbow to tip, a stick behind the body
+    # from the game's front three-quarter): a broad membrane from the wrist up the long finger to the tip and back
+    # down to the hip, as a pterosaur's wing joins its hind leg, turned a little forward so its face shows from the
+    # front and dark against the sand. Two plates, the outer darker, so each face keeps its colour.
+    WRIST = WR + P(0.014, 0.05, 0.03)
+    HIP = P(0.15, 0.2, 0.15) if not big else P(0.155, 0.22, 0.16)
+    KNEE = P(0.16, 0.04, 0.12)
+    outer = [WRIST, TIP, HIP + P(0.01, 0.02, 0.02), KNEE, EL + P(0.012, 0.02, -0.02)]
+    k.add("wing", plate(outer, 0.03 * K, hint=(1, -0.35, 0.15)), WING, "leg{s}", fuse=False, mirror=True,
+          surface="leather")
+    inner = [WRIST + P(-0.012, 0.01, 0.0), (WRIST + TIP) / 2 + P(-0.01, 0.02, -0.03), HIP + P(-0.03, 0.0, 0.0),
+             KNEE + P(-0.025, 0.0, 0.0)]
+    k.add("wingin", plate(inner, 0.034 * K, hint=(1, -0.35, 0.15)), C["SHADE"], "leg{s}", fuse=False, mirror=True,
+          surface="leather")
     k.add("finger", outward(tube([WR + P(0.012, 0.05, 0.03), (WR + TIP) / 2 + P(0.012, 0, 0), TIP],
                                  [0.022 * K, 0.018 * K, 0.012 * K], seg=12, per=6)),
           C["SHADE"], "leg{s}", fuse=False, mirror=True, surface="leather")

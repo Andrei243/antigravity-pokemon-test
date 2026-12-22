@@ -1,0 +1,77 @@
+{
+  "people": {
+    "carver_sindrilesti": {
+      "name": {
+        "en": [
+          "Carver"
+        ],
+        "text": [
+          "Cioplitorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Every gate in this village is carved with a rope, a tree and a sun. The rope never ends, the tree never dies, the sun never sets. Well. The sun is supposed to set."
+        ],
+        "text": [
+          "Fiecare poartă din sat e sculptată cu o funie, un copac și un soare. Funia nu se termină, copacul nu moare, soarele nu apune. Mă rog. Soarele ar trebui să apună."
+        ]
+      }
+    },
+    "old_woman_sindrilesti": {
+      "name": {
+        "en": [
+          "Old Woman"
+        ],
+        "text": [
+          "Bătrâna"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The crosses in our cemetery are painted with the lives of the people under them, and a joke or two. We laugh at the dead here. They like it."
+        ],
+        "text": [
+          "Crucile din cimitirul nostru sunt pictate cu viața celor de sub ele, și cu o glumă-două. Aici râdem de morți. Lor le place."
+        ]
+      }
+    },
+    "boy_sindrilesti": {
+      "name": {
+        "en": [
+          "Boy"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Toma, the gym leader, makes the church's shingles by hand. He says a roof is a tale you tell the rain."
+        ],
+        "text": [
+          "Toma, liderul sălii, face cu mâna lui șindrila bisericii. El zice că un acoperiș e o poveste pe care i-o spui ploii."
+        ]
+      }
+    },
+    "lass_sindrilesti": {
+      "name": {
+        "en": [
+          "Girl"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Don't go into Codrul Bătrân after dark. My nan says a woman made of roots walks there, and she only lets you out if you're polite to the trees."
+        ],
+        "text": [
+          "Nu intra în Codrul Bătrân după lăsarea serii. Buni zice că acolo umblă o femeie din rădăcini și te lasă să ieși doar dacă ești politicos cu copacii."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -403,11 +403,15 @@ public sealed partial class ScriptRunner
         Op.Delve => i.Name is "go" or "board",
         // A try of the loop catch is the player's to play (plan 44 · SD10)
         Op.Loop => true,
+        Op.Calus => true,
+        Op.Choir => true,
         // The cafés' menu and the swapper's offer are questions, the card a screen; the rest is paid, said or counted (plan 43 · LF9)
         Op.Cafe => i.Name is "menu" or "card" or "orders",
         Op.Folk => i.Name == "swap",
         // The film desk is the player's to work (plan 43 · LF10)
         Op.Film => true,
+        // A professor's notes are the player's to read
+        Op.Notes => true,
         // A Noble's fight is the player's to play (plan 23 · Z19)
         Op.Noble => true,
         // The battle for a neighbour's flag is the player's to fight; the rest is said or counted (plan 43 · LF8)
@@ -580,7 +584,10 @@ public sealed partial class ScriptRunner
                 // A line written "Youngster Tristan: ..." is said under that whole title, as the text box shows who speaks;
                 // a translated line begins with the title as its language says it ("Puști Tristan: ...", plan 17 · N6)
                 string said = Text.PersonLine(whose.LinesPlace, whose.LinesKey, i.Option ? PersonField.After : PersonField.Before, 0, new[] { line });
+                // A Royale challenger stands in a slot of the zone whose person is only "Royale Challenger": the night's draw
+                // is the one who speaks, so the pill names them (plan 23 · Z24)
                 string? title = said.StartsWith(trainer.FullTitle + ": ", StringComparison.Ordinal) || line.StartsWith(trainer.FullTitle + ": ", StringComparison.Ordinal)
+                    || Models.Royale.IsChallenger(trainer.Id)
                     ? trainer.FullTitle : whose == Subject ? speakerShown : ShownNameOf(whose);
                 if (Result == 1)
                     host.Say(title, new[] { Fill(said) }, new[] { PersonVoice(whose, i.Option ? PersonField.After : PersonField.Before, 0, line) });
@@ -1026,10 +1033,13 @@ public sealed partial class ScriptRunner
             case Op.Effect:
                 if (i.Name == "stop")
                 {
-                    host.StopEffect(i.X, i.Y);
+                    if (i.Other != "") host.StopEffectAt(i.Other);
+                    else host.StopEffect(i.X, i.Y);
                     break;
                 }
-                host.Effect(i.Effect, i.X, i.Y, i.Seconds, i.Direction, i.Name == "hold");
+                // At a marker of an open map (plan 46 · CP24), or on a tile
+                if (i.Other != "") host.EffectAt(i.Effect, i.Other, i.Seconds, i.Name == "hold");
+                else host.Effect(i.Effect, i.X, i.Y, i.Seconds, i.Direction, i.Name == "hold");
                 // An effect plays on under whatever comes next, unless the script waits for it to end
                 if (i.Name == "wait") waiting = i.Seconds;
                 break;
@@ -1431,12 +1441,15 @@ public sealed partial class ScriptRunner
                 // the Manaphy Egg of plan 29 · LS11a). A bred Egg is the parents', and stays theirs
                 if (Randomizer.For(host.Rules) is { MapsSpecies: true } random) species = PokemonDatabase.Get(random.Given(species.Name)) ?? species;
                 var egg = Breeding.GiftEgg(species, host.TrainerNumber, host.Chance, Ruleset.Current);
-                egg.Met(PlayerIdentity.Fill(i.Sender.Length > 0 ? i.Sender : speaker ?? Subject?.Name ?? "a stranger"), Core.GameClock.Today);
+                egg.Met(PlayerIdentity.Fill(i.Sender.Length > 0 ? i.Sender : speaker ?? Subject?.Name ?? Models.Breeding.Stranger), Core.GameClock.Today);
                 egg.MetLevel = 0;
                 // A gift's Egg in its ball with its ribbon (plan 40 · GE7); hatched, it is the player's own
                 if (i.Ball.Length > 0) egg.Ball = i.Ball;
                 if (i.Ribbon.Length > 0) RibbonRules.Give(egg, i.Ribbon);
-                host.Party.Add(egg);
+                // A one-type run boxes an Egg of another type as it is given, where it can never hatch (the user's ruling of
+                // 2026-12-14, A1): what would hatch from it could never ride on the team
+                if (host.Rules.MayCarry(egg, host.Story.PlayerStarter)) host.Party.Add(egg);
+                else host.BoxForTheRun(egg);
                 Result = 1;
                 break;
             }
@@ -1656,6 +1669,16 @@ public sealed partial class ScriptRunner
             case Op.Loop:
                 LoopCommand(i);
                 break;
+            // Toma's căluș (plan 46 · CP23)
+            case Op.Calus:
+                host.Open(ScriptScreen.Calus, Subject, null);
+                afterBusy = () => Result = host.Answer;
+                break;
+            // Lavinia's choir (plan 46 · CP24)
+            case Op.Choir:
+                host.Open(ScriptScreen.Choir, Subject, null);
+                afterBusy = () => Result = host.Answer;
+                break;
             // The cafés and the travelling folk (plan 43 · LF9)
             case Op.Cafe:
                 CafeCommand(i);
@@ -1666,6 +1689,11 @@ public sealed partial class ScriptRunner
             // The film desk (plan 43 · LF10): waited for, RESULT the films kept
             case Op.Film:
                 host.Open(ScriptScreen.FilmDesk, Subject);
+                afterBusy = () => Result = host.Answer;
+                break;
+            // A professor's notes (plan 46 · CP27): waited for, RESULT 1 where the last page was turned to
+            case Op.Notes:
+                host.Open(ScriptScreen.Notes, Subject, i.Name);
                 afterBusy = () => Result = host.Answer;
                 break;
             // A Noble's fight begun (plan 23 · Z19): RESULT 1, or 0 where it can't be (no such Noble standing here)
@@ -2237,6 +2265,12 @@ public sealed partial class ScriptRunner
                 {
                     egg.Met(Models.Breeding.DayCareCouple, Core.GameClock.Today);
                     egg.MetLevel = 0;
+                    // An Egg of another type than a one-type run's goes to the PC as it is given (A1, as giveegg's)
+                    if (!host.Rules.MayCarry(egg, host.Story.PlayerStarter))
+                    {
+                        party.Remove(egg);
+                        host.BoxForTheRun(egg);
+                    }
                 }
                 Result = egg != null ? 1 : 0;
                 break;
@@ -2874,6 +2908,8 @@ public sealed partial class ScriptRunner
         "CROSSED_IN" => string.Equals(host.Region, host.BeganIn, StringComparison.OrdinalIgnoreCase) ? 0 : 1,
         // Where tonight's word of Buena's Password stands among her three, 0 to 2 (plan 20, Johto's leftovers)
         "PASSWORD" => BuenasPassword.RightPlace(GameClock.Today),
+        // The day as a number (plan 46 · CP27), the host's: a test sets it, the game reads its clock
+        "TODAY" => host.Day,
         _ => host.Story.Var(variable)
     };
 

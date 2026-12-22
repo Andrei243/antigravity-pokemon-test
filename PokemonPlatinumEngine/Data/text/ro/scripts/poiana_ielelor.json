@@ -56,5 +56,137 @@
         "Asta e povestea mea. Ai grijă de barcă la întoarcere. Noaptea stuful se mută din loc. Sau îl mută zânele."
       ]
     }
+  ],
+  "NightDance": [
+    {
+      "en": [
+        "The reeds are silver under the moon. Out in the meadow a ring of grass lies trampled flat, and it is glowing faintly, as if it remembered feet."
+      ],
+      "text": [
+        "Stuful e argintiu sub lună. În mijlocul poienii, un cerc de iarbă stă călcat la pământ și strălucește slab, ca și cum și-ar aminti de pași."
+      ]
+    },
+    {
+      "en": [
+        "Three white shapes come down into the ring, hand in hand, and begin to turn. They are singing the end of the rival's verse, the part nobody remembered."
+      ],
+      "text": [
+        "Trei forme albe coboară în cerc, mână în mână, și încep să se rotească. Cântă sfârșitul versului, partea pe care n-o mai ținea minte nimeni."
+      ]
+    },
+    {
+      "en": [
+        "The three let go of each other's hands and are mist on the reeds. They will dance here again another night."
+      ],
+      "text": [
+        "Cele trei își dau drumul la mâini și se fac ceață peste stuf. O să danseze iar aici, într-o altă noapte."
+      ]
+    },
+    {
+      "en": [
+        "The ring of grass goes dark. The reeds stand up again, slowly, one by one."
+      ],
+      "text": [
+        "Cercul de iarbă se întunecă. Stuful se ridică la loc, încet, fir cu fir."
+      ]
+    }
+  ],
+  "VoiceTaken": [
+    {
+      "en": [
+        "Out on the trampled reeds someone is standing very straight, chest out, facing the ring."
+      ],
+      "text": [
+        "Pe trestia călcată stă cineva foarte drept, cu pieptul înainte, cu fața spre cerc."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "{player}! You came too? Pavel says nobody can sing over the Ielele. Watch me. Tonight I'm going to."
+      ],
+      "text": [
+        "{player}! Ai venit și tu? Pavel zice că nimeni nu poate cânta peste Iele. Uită-te la mine. Eu o să cânt, chiar în noaptea asta."
+      ]
+    },
+    {
+      "en": [
+        "Three pale shapes rise out of the mist over the ring and begin to turn, hand in hand, without a sound."
+      ],
+      "text": [
+        "Trei umbre palide se ridică din ceața de deasupra cercului și încep să se rotească, mână în mână, fără niciun sunet."
+      ]
+    },
+    {
+      "en": [
+        "{rival} takes a deep breath and sings, loud and bright, straight at them. The dance stops. Three faces turn."
+      ],
+      "text": [
+        "{rival} trage aer în piept și cântă, tare și limpede, drept spre ele. Dansul se oprește. Trei chipuri se întorc."
+      ]
+    },
+    {
+      "en": [
+        "Then the dance goes on, faster than before. The song breaks off in the middle of a note, and does not start again."
+      ],
+      "text": [
+        "Apoi dansul pornește iar, mai iute ca înainte. Cântecul se frânge la jumătatea unei note și nu mai începe."
+      ]
+    },
+    {
+      "en": [
+        "The ring is empty. The reeds stand up one by one, as if nothing had ever trodden them."
+      ],
+      "text": [
+        "Cercul e gol. Trestiile se ridică una câte una, de parcă nimic nu le-ar fi călcat vreodată."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "...{player}? I can talk. Listen, I'm talking. But when I try the tune, nothing comes out. Only air."
+      ],
+      "text": [
+        "...{player}? Pot să vorbesc. Ascultă, vorbesc. Dar când încerc melodia, nu iese nimic. Doar aer."
+      ]
+    },
+    {
+      "en": [
+        "They took it. Pavel said they would, and I sang anyway, because I wanted them to hear me."
+      ],
+      "text": [
+        "Mi-au luat-o. Pavel a zis că așa o să facă, și eu tot am cântat, pentru că voiam să mă audă."
+      ]
+    },
+    {
+      "en": [
+        "Don't tell the village. Or do. They'll laugh, and I won't even be able to sing back at them."
+      ],
+      "text": [
+        "Nu spune în sat. Sau spune. O să râdă, și n-o să pot nici măcar să le cânt înapoi."
+      ]
+    },
+    {
+      "en": [
+        "{rival} walks back down to the boat without another word, and rows away into the dark between the reeds."
+      ],
+      "text": [
+        "{rival} coboară înapoi la barcă fără niciun cuvânt și vâslește departe, în întunericul dintre trestii."
+      ]
+    }
   ]
 }

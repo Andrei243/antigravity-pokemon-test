@@ -4,6 +4,7 @@
   "bgmTrack": "carpathia/pescarusa",
   "interior": "Gym",
   "trees": "Round",
+  "battleArena": "City",
   "arenaType": "Rock",
   "width": 13,
   "height": 12,
@@ -120,6 +121,16 @@
       "y": 9,
       "facing": "Up",
       "shownBy": "FLAG_CARPATHIA_RUXANDRA_ON_ROOF"
+    },
+    {
+      "id": "murgila_dusk",
+      "name": "Murgilă",
+      "npcType": "Pokemon",
+      "x": 6,
+      "y": 5,
+      "facing": "Down",
+      "shownBy": "FLAG_CARPATHIA_MURGILA_DOWN",
+      "species": "Murgila"
     }
   ],
   "wildEncounters": []

@@ -225,7 +225,7 @@ public sealed class Habitats
 
     private static readonly Dictionary<string, Habitats?> loaded = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>A region's habitats (by its folder under <c>Data/world</c>), read once; null if the file isn't there.</summary>
+    /// <summary>A region's habitats (by its folder under <c>Data/world</c>), read once; an open region's made from its places (<see cref="OpenHabitats"/>); null if neither is there.</summary>
     public static Habitats? For(string region)
     {
         lock (loaded)
@@ -239,6 +239,8 @@ public sealed class Habitats
                     DataArchive.Exists(GameDataFiles.PathOf(special)) ? GameDataFiles.Load<WorldHabitatsFile>(special) : null,
                     OursOf(Path.Combine(World.Folder, folder)),
                     folder == "sinnoh" ? HideawaysOf() : null);
+            // An open region has no importer to write the file: its places' wild zones make it (plan 46 · CP24's follow-up)
+            else habitats = OpenHabitats.For(folder);
             return loaded[region] = habitats;
         }
     }

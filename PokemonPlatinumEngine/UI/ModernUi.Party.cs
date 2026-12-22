@@ -513,10 +513,7 @@ internal static partial class ModernUi
 
         Label(p.MetDate != null ? Text.Of("summary.memo.metOn") : Text.Of("summary.memo.metOnUnknown"), x, r.Y + 166);
         if (p.MetDate is { } day) UiFonts.Draw(Words.Date(day), x, r.Y + 194, 34, Ink, UiWeight.Black);
-        string where = p.MetLocation is { Length: > 0 } place ? LocalNames.PlaceShown(null, place) : "";
-        string met = where.Length == 0 ? Text.Of("summary.memo.unknownLine")
-            : p.MetLevel == 0 ? Text.Of("summary.memo.hatchedLine", ("where", where))
-            : Text.Of("summary.memo.metLine", ("where", where), ("level", p.MetLevel));
+        string met = MetWords.Memo(p);
         float metY = p.MetDate != null ? r.Y + 250 : r.Y + 200;
         DrawWrapped(met, x, metY, wide, 30, Ink, 40, UiWeight.ExtraBold);
         DrawWrapped(Text.Of("summary.memo.nature", ("nature", Words.Nature(p.Nature))), x, metY + 80, wide, 30, Ink, 40, UiWeight.ExtraBold);
@@ -561,7 +558,7 @@ internal static partial class ModernUi
         if (egg.MetLocation != null)
         {
             Label(Text.Of("summary.receivedFrom"), x, who.Y + 692);
-            UiFonts.Draw(egg.MetLocation, x, who.Y + 716, 34, Ink, UiWeight.Black);
+            UiFonts.Draw(Breeding.GiverShown(egg.MetLocation), x, who.Y + 716, 34, Ink, UiWeight.Black);
         }
         if (egg.MetDate is { } day)
         {

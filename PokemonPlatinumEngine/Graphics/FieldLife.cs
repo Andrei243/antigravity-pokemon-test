@@ -8,7 +8,7 @@ using PokemonPlatinumEngine.Overworld;
 namespace PokemonPlatinumEngine.Graphics;
 
 /// <summary>One piece of the field's small effects to draw: a cell of the life atlas, tinted, lying on the ground or standing up.</summary>
-internal readonly record struct LifeQuad(Vector3 At, float Width, float Height, int Cell, Color Tint, int Turn = 0);
+internal readonly record struct LifeQuad(Vector3 At, float Width, float Height, int Cell, Color Tint, int Turn = 0, bool Glows = false);
 
 /// <summary>A block of weather drawn over the picture, in layout units (1920 by 1080).</summary>
 internal readonly record struct WeatherBlock(float X, float Y, float Width, float Height, Color Color);
@@ -519,7 +519,8 @@ internal sealed partial class FieldLife
     // ------------------------------------------------------------------ scene effects
 
     /// <summary>An effect a script lit on a tile (<see cref="SceneFx"/>): its round's length, and when it ends (never, while held).</summary>
-    private readonly record struct Lit(SceneEffect Kind, int X, int Y, Vector3 Foot, double Born, float Seconds, double Ends, Direction Way, int Seed);
+    /// (An effect lit at a marker of an open map, plan 46 · CP24, has the marker's name and its foot in metres; its tile is none.)
+    private readonly record struct Lit(SceneEffect Kind, int X, int Y, Vector3 Foot, double Born, float Seconds, double Ends, Direction Way, int Seed, string? Marker = null);
 
     private readonly List<Lit> effects = new();
 
@@ -535,7 +536,7 @@ internal sealed partial class FieldLife
     /// </summary>
     public void Effect(Map map, SceneEffect kind, int x, int y, float seconds, Direction way, bool hold)
     {
-        effects.RemoveAll(e => e.X == x && e.Y == y && e.Kind == kind);
+        effects.RemoveAll(e => e.Marker == null && e.X == x && e.Y == y && e.Kind == kind);
         var foot = new Vector3(x + 0.5f, Relief.At(map, x + 0.5f, y + 0.5f), y + 0.5f);
         effects.Add(new Lit(kind, x, y, foot, Now, seconds, hold ? double.PositiveInfinity : Now + seconds, way, SceneFx.SeedOf(x, y)));
     }
@@ -546,8 +547,66 @@ internal sealed partial class FieldLife
         for (int i = 0; i < effects.Count; i++)
         {
             var e = effects[i];
-            if (e.X != x || e.Y != y || !double.IsPositiveInfinity(e.Ends)) continue;
+            if (e.Marker != null || e.X != x || e.Y != y || !double.IsPositiveInfinity(e.Ends)) continue;
             effects[i] = e with { Ends = e.Born + SceneFx.StopAt(e.Kind, (float)(Now - e.Born), e.Seconds) };
+        }
+    }
+
+    /// <summary>
+    /// A story's scene lights an effect at a marker of an open map (plan 46 · CP24, its second sitting): as
+    /// <see cref="Effect"/>, its foot the marker's place in metres and its seed the marker's name. The flash, the ripple,
+    /// a skip and a place's change treat it as a tile's; only the open renderer draws it (<see cref="OpenQuads"/>).
+    /// </summary>
+    public void EffectAt(SceneEffect kind, string marker, Vector3 footMetres, float seconds, bool hold)
+    {
+        effects.RemoveAll(e => e.Marker == marker && e.Kind == kind);
+        effects.Add(new Lit(kind, int.MinValue, int.MinValue, footMetres, Now, seconds, hold ? double.PositiveInfinity : Now + seconds,
+            Direction.Right, SceneFx.SeedOf(MarkerSeed(marker), 0), marker));
+    }
+
+    /// <summary>Every effect held at a marker goes as it would at its end.</summary>
+    public void StopEffectAt(string marker)
+    {
+        for (int i = 0; i < effects.Count; i++)
+        {
+            var e = effects[i];
+            if (e.Marker != marker || !double.IsPositiveInfinity(e.Ends)) continue;
+            effects[i] = e with { Ends = e.Born + SceneFx.StopAt(e.Kind, (float)(Now - e.Born), e.Seconds) };
+        }
+    }
+
+    /// <summary>Whether an effect of a kind is lit at a marker now.</summary>
+    public bool HasEffectAt(SceneEffect kind, string marker) => effects.Exists(e => e.Kind == kind && e.Marker == marker && e.Ends > Now);
+
+    // A marker's name as a number for the seed, the same every run (never a string's own hash)
+    private static int MarkerSeed(string marker)
+    {
+        uint h = 2166136261;
+        foreach (char c in marker) h = (h ^ c) * 16777619;
+        return (int)(h & 0x7FFF);
+    }
+
+    private readonly List<SceneQuad> openScratch = new();
+
+    /// <summary>
+    /// The pieces of the effects lit at markers now, in metres (plan 46 · CP24): <see cref="SceneFx.Quads(SceneEffect, float, float, float, int, Direction, Vector3, List{SceneQuad})"/>
+    /// worked out about nought, every length scaled by <paramref name="metresPerTile"/> and set on the marker.
+    /// </summary>
+    public void OpenQuads(List<SceneQuad> into, float metresPerTile)
+    {
+        foreach (var e in effects)
+        {
+            if (e.Marker == null) continue;
+            openScratch.Clear();
+            SceneFx.Quads(e.Kind, (float)(Now - e.Born), e.Seconds, Until(e), e.Seed, e.Way, Vector3.Zero, openScratch);
+            foreach (var q in openScratch)
+                into.Add(q with
+                {
+                    At = e.Foot + q.At * metresPerTile,
+                    Width = q.Width * metresPerTile,
+                    Height = q.Height * metresPerTile,
+                    Lift = q.Lift * metresPerTile
+                });
         }
     }
 
@@ -564,7 +623,7 @@ internal sealed partial class FieldLife
     public void SceneQuads(List<SceneQuad> into)
     {
         foreach (var e in effects)
-            SceneFx.Quads(e.Kind, (float)(Now - e.Born), e.Seconds, Until(e), e.Seed, e.Way, e.Foot, into);
+            if (e.Marker == null) SceneFx.Quads(e.Kind, (float)(Now - e.Born), e.Seconds, Until(e), e.Seed, e.Way, e.Foot, into);
     }
 
     /// <summary>When an effect ends, counted from its birth: infinity while it is held.</summary>

@@ -1,0 +1,76 @@
+{
+  // Porțile de Aramă (plan 46 · CP24, its fourth sitting), the brass gates: the gorge where the great river comes into
+  // the region between sheer walls of rock, the sketch's place 18, a side area with no scene. The path from Route 15's
+  // old bridge runs west along a ledge at the foot of the south wall to a terrace at its widest, where the face of a
+  // bearded king carved in the north cliff (carve/gorge.json) looks down at the water and across at whoever stands
+  // there, and on to the ledge's end where the walls close in. Nothing is reached beyond the ledge: the north cliff's
+  // foot is the river. Scripts: Data/scripts/portile_de_arama.txt; trainers are Data/world/carpathia/trainers.json's
+  "markers": [
+    { "name": "portile_way_in", "at": [-890, 4, 776], "yaw": 270 },
+    { "name": "portile_ledge", "at": [-930, 4, 774], "yaw": 270 },
+    { "name": "portile_terrace", "at": [-978, 4, 790], "yaw": 180 },
+    { "name": "portile_west", "at": [-1020, 4, 772], "yaw": 270 }
+  ],
+  "zones": [
+    {
+      "name": "portile_ledge_grass",
+      "polygon": [[-1030, 776], [-1006, 776], [-1006, 786], [-1030, 786]],
+      "minY": 2, "maxY": 9,
+      "slots": [
+        { "species": "Caprita", "minLevel": 18, "maxLevel": 21, "weight": 25 },
+        { "species": "Cremenel", "minLevel": 18, "maxLevel": 21, "weight": 25 },
+        { "species": "Zaganul", "minLevel": 19, "maxLevel": 22, "weight": 25, "time": "Day" },
+        { "species": "Liliacel", "minLevel": 19, "maxLevel": 22, "weight": 25, "time": "Night" }
+      ],
+      "density": 3, "cap": 3
+    },
+    {
+      "name": "portile_terrace_turf",
+      "polygon": [[-1000, 764], [-958, 764], [-954, 782], [-962, 798], [-990, 800], [-1000, 788]],
+      "minY": 2, "maxY": 9,
+      "slots": [
+        { "species": "Babut", "minLevel": 18, "maxLevel": 21, "weight": 30 },
+        { "species": "Castorel", "minLevel": 18, "maxLevel": 21, "weight": 25 },
+        { "species": "Vidrut", "minLevel": 19, "maxLevel": 22, "weight": 25 },
+        { "species": "Liliacel", "minLevel": 19, "maxLevel": 22, "weight": 20, "time": "Night" }
+      ],
+      "density": 2, "cap": 3
+    }
+  ],
+  "solids": [
+    { "name": "a bench on the terrace", "min": [-981.3, 3, 795], "max": [-978.7, 4.8, 796] },
+    { "name": "the stone of the face's tale", "min": [-972, 3, 783], "max": [-968, 4.9, 784] }
+  ],
+  "monuments": [
+    { "name": "a bench on the terrace", "kind": "bench", "min": [-981.3, 3, 795], "max": [-978.7, 4.8, 796] },
+    { "name": "the stone of the face's tale", "kind": "carvedBlock", "min": [-972, 3, 783], "max": [-968, 4.9, 784] },
+    { "name": "reeds under the ledge, east", "kind": "reeds", "min": [-940, 1.8, 757], "max": [-910, 4.2, 761] },
+    { "name": "reeds under the terrace", "kind": "reeds", "min": [-996, 1.8, 757], "max": [-962, 4.2, 761] }
+  ],
+  "people": [
+    {
+      "name": "hiker_portile", "at": [-916, 4, 770], "yaw": 90, "look": "hiker", "displayName": "Hiker",
+      "trainer": "carpathia_hiker_toader", "sight": { "length": 9, "angle": 50 },
+      "lines": ["The river's been cutting this gorge since before there were people to watch it. I've only been walking it since breakfast. Battle?", "The rock wins in the end. Today it was you."]
+    },
+    {
+      "name": "ranger_portile", "at": [-1006, 4, 774], "yaw": 90, "look": "ranger_f", "displayName": "Pokémon Ranger",
+      "trainer": "carpathia_ranger_mirela", "sight": { "length": 9, "angle": 50 },
+      "lines": ["The vultures nest high on these walls and the bats sleep in their cracks. I keep an eye on them all. And on you!", "You're welcome in the gorge. Just keep your voice down near the cliffs."]
+    },
+    {
+      "name": "stonecarver_portile", "at": [-972, 4, 786], "yaw": 180, "look": "old_man", "displayName": "Stonecarver",
+      "script": "Stonecarver"
+    },
+    {
+      "name": "painter_portile", "at": [-992, 4, 792], "yaw": 180, "look": "lady", "displayName": "Painter",
+      "script": "Painter"
+    }
+  ],
+  "trees": [
+    { "at": [-960, 796], "kind": "pine", "size": 0.9, "trunk": true },
+    { "at": [-996, 798], "kind": "pine", "size": 0.8 },
+    { "at": [-1028, 784], "kind": "pine", "size": 0.7 },
+    { "at": [-900, 784], "kind": "round", "size": 0.8 }
+  ]
+}

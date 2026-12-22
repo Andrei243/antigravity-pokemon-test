@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1912 | 1849 | 63 | 1 | 0 |
-| Scripts (`script:`) | 15097 | 14500 | 597 | 18 | 36 |
-| People of the world (`world:`) | 8113 | 8074 | 39 | 4 | 0 |
-| **All** | 25454 | 24752 | 702 | 23 | 36 |
+| People of the hand-made maps (`map:`) | 1926 | 1863 | 63 | 1 | 0 |
+| Scripts (`script:`) | 15272 | 14674 | 598 | 18 | 36 |
+| People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
+| **All** | 25660 | 24957 | 703 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -21,19 +21,19 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 
 | What | Lines |
 |---|---|
-| a Pokémon's cry | 260 |
+| a Pokémon's cry | 267 |
 | a question's answers | 1344 |
 | a sign | 1818 |
 | a thing's words | 81 |
-| the game's own voice (speaker none) | 334 |
-| the game's own voice (text) | 2634 |
+| the game's own voice (speaker none) | 337 |
+| the game's own voice (text) | 2742 |
 
 ## The cast
 
-- Named characters: 1079 voices (456 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1089 voices (466 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
-- Archetypes in use: 249, with 752 voices to cast (V5).
-- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 447.
+- Archetypes in use: 256, with 773 voices to cast (V5).
+- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 451.
 
 ## Lines by voice
 
@@ -41,26 +41,26 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 
 | Voice | Lines | Shown only |
 |---|---|---|
-| `look:gentleman (any)` | 1239 | 54 |
+| `look:gentleman (any)` | 1240 | 54 |
+| `rival` | 672 | 21 |
 | `look:clerk (any)` | 650 | 17 |
-| `rival` | 650 | 21 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 599 | 10 |
-| `look:lass (any)` | 572 | 22 |
-| `look:youngster (any)` | 529 | 32 |
-| `@self` | 447 | 70 |
+| `look:lass (any)` | 574 | 22 |
+| `look:youngster (any)` | 530 | 32 |
+| `@self` | 451 | 70 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
-| `look:scientist (any)` | 330 | 13 |
+| `look:scientist (any)` | 332 | 13 |
 | `look:nurse (any)` | 297 | 2 |
-| `look:gym_guide (any)` | 294 | 1 |
+| `look:gym_guide (any)` | 289 | 1 |
 | `looker` | 248 | 1 |
-| `class:ace_trainer (any)` | 210 | 0 |
+| `class:ace_trainer (any)` | 218 | 0 |
 | `class:hiker (any)` | 202 | 0 |
 | `look:sailor (any)` | 198 | 0 |
-| `look:old_man (any)` | 180 | 4 |
+| `look:old_man (any)` | 181 | 4 |
 | `cynthia` | 179 | 1 |
-| `class:fisherman (any)` | 178 | 0 |
+| `class:fisherman (any)` | 176 | 0 |
 | `mom` | 174 | 4 |
 | `look:man (any)` | 164 | 9 |
 | `class:youngster (any)` | 162 | 0 |
@@ -87,10 +87,10 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:worker (any)` | 97 | 0 |
 | `ace_trainer` | 96 | 0 |
 | `class:swimmer (any)` | 92 | 0 |
+| `gift_runner` | 92 | 0 |
 | `steven` | 91 | 1 |
 | `class:bug_catcher (any)` | 90 | 0 |
 | `class:bird_keeper (any)` | 88 | 0 |
-| `gift_runner` | 87 | 0 |
 | `class:galactic (any)` | 84 | 0 |
 | `class:twins (any)` | 84 | 0 |
 | `look:aqua_grunt (any)` | 83 | 3 |
@@ -98,15 +98,15 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:camper (any)` | 82 | 0 |
 | `kanto_rival` | 79 | 0 |
 | `prof_laventon` | 79 | 2 |
-| `class:veteran (any)` | 76 | 0 |
 | `waitress` | 76 | 0 |
 | `look:girl (any)` | 75 | 0 |
+| `class:veteran (any)` | 74 | 0 |
 | `prof_kukui` | 73 | 1 |
+| `stall_keeper` | 73 | 12 |
 | `class:gym_trainer (any)` | 72 | 0 |
 | `class:pokémon_ranger (any)` | 70 | 0 |
 | `hop` | 70 | 0 |
 | `prof_juniper` | 69 | 0 |
-| `stall_keeper` | 69 | 12 |
 | `class:backpacker (any)` | 68 | 0 |
 | `class:biker (any)` | 68 | 0 |
 | `class:sailor (any)` | 68 | 0 |
@@ -122,13 +122,15 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `cheren` | 59 | 1 |
 | `prof_elm` | 59 | 1 |
 | `officer` | 57 | 5 |
+| `royale_judge` | 57 | 0 |
+| `elder` | 56 | 0 |
 | `crasher_wake` | 55 | 0 |
-| `elder` | 55 | 0 |
 | `maxie` | 55 | 1 |
 | `arven` | 54 | 0 |
 | `school_kid` | 54 | 0 |
 | `bill` | 53 | 0 |
 | `owner` | 53 | 5 |
+| `professor_lupescu` | 53 | 1 |
 | `class:gentleman (any)` | 50 | 0 |
 | `class:young_couple (any)` | 50 | 0 |
 | `drayden` | 50 | 0 |
@@ -137,7 +139,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:lockwork_agent_m (any)` | 49 | 0 |
 | `volkner` | 49 | 1 |
 | `wallace` | 49 | 2 |
-| `professor_lupescu` | 48 | 0 |
 | `scott` | 48 | 0 |
 | `look:pokefan_m (any)` | 47 | 0 |
 | `maid` | 47 | 4 |
@@ -150,6 +151,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:team_aqua (any)` | 44 | 0 |
 | `class:team_magma (any)` | 44 | 0 |
 | `gardenia` | 44 | 0 |
+| `look:artist (any)` | 44 | 0 |
 | `riley` | 44 | 1 |
 | `backers` | 43 | 0 |
 | `flint` | 43 | 1 |
@@ -190,14 +192,15 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:school_kid (any)` | 34 | 0 |
 | `class:super_nerd (any)` | 34 | 0 |
 | `clay` | 34 | 3 |
-| `look:artist (any)` | 34 | 0 |
 | `look:expert_m (any)` | 34 | 0 |
 | `mr_briney` | 34 | 1 |
 | `psychic` | 34 | 1 |
 | `saturn` | 34 | 0 |
 | `socialite` | 34 | 0 |
+| `zephyrine` | 34 | 0 |
 | `backer` | 33 | 0 |
 | `norman` | 33 | 0 |
+| `ruxandra` | 33 | 0 |
 | `alder` | 32 | 1 |
 | `class:ace_trainer_m (any)` | 32 | 0 |
 | `class:channeler (any)` | 32 | 0 |
@@ -208,7 +211,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:middle_aged_woman (any)` | 31 | 0 |
 | `lt_surge` | 31 | 0 |
 | `marley` | 31 | 1 |
-| `ruxandra` | 31 | 0 |
 | `brock` | 30 | 0 |
 | `class:dragon_tamer (any)` | 30 | 0 |
 | `class:school_kid_m (any)` | 30 | 0 |
@@ -287,7 +289,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `skyla` | 23 | 1 |
 | `traveller` | 23 | 0 |
 | `valet` | 23 | 5 |
-| `zephyrine` | 23 | 0 |
 | `class:parasol_lady (any)` | 22 | 0 |
 | `class:poke_maniac (any)` | 22 | 0 |
 | `class:pokemaniac (any)` | 22 | 0 |

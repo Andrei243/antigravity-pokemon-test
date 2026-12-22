@@ -16,7 +16,8 @@
 
 script OnEnter
   if var VAR_CARPATHIA_RIDGE == 3 goto Crest
-  end
+  if time twilight goto Cutter
+  goto Dawn
 
 # III-3 to III-6: the crest, the lost fight, the professors' arrival and the binding
 label Crest
@@ -96,6 +97,89 @@ label Crest
   objective carpathiaRidgeCatch
   endscene
   call SecondFight
+  end
+# After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7 and section 9): Zorilă, the youngest
+# brother, at dawn on the crest once both his brothers are caught or beaten, with Ruxandra in the tunnel's mouth. Battled
+# at 68 and catchable; beaten or run from, he comes again at another dawn.
+label Dawn
+  if not flag CarpathiaHallOfFame end
+  if flag FLAG_CARPATHIA_ZORILA_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_ZORILA_GONE end
+  if not flag FLAG_CARPATHIA_MURGILA_MET end
+  if not flag FLAG_CARPATHIA_MIEZILA_MET end
+  if not time morning end
+  scene "The youngest brother"
+  letterbox on
+  setflag FLAG_CARPATHIA_RUXANDRA_AT_DAWN
+  show ruxandra_dawn
+  camera pan 7 6 1.0
+  text "The crest is still. The east goes grey, then pale, and Ruxandra is standing in the tunnel's mouth with her horn under her arm, not playing it."
+  effect ripple 0 0 1.2
+  cry "Zorila"
+  setflag FLAG_CARPATHIA_ZORILA_DOWN
+  show zorila_dawn
+  effect burst 7 6
+  text "Something light and quick comes up the far side of the crest with the first light on its back, a morning star hung in its branches. It looks at Ruxandra, a long moment, and then at you."
+  letterbox off
+  wildbattle "Zorila" 68 canlose
+  setflag FLAG_DAILY_CARPATHIA_ZORILA_GONE
+  clearflag FLAG_CARPATHIA_ZORILA_DOWN
+  hide zorila_dawn
+  camera release 0.6
+  if result == 3 goto ZorilaCaught
+  if result == 1 setflag FLAG_CARPATHIA_ZORILA_MET
+  text "It turns into the sunrise and is gone in it. Ruxandra lets out her breath. It will come up again at another dawn."
+  clearflag FLAG_CARPATHIA_RUXANDRA_AT_DAWN
+  hide ruxandra_dawn
+  endscene
+  end
+label ZorilaCaught
+  setflag FLAG_CARPATHIA_ZORILA_MET
+  setflag FLAG_CARPATHIA_ZORILA_CAUGHT
+  text "The sun is up. Ruxandra puts the horn to her lips and plays one long note, the dawn song's first, and goes back down the tunnel without a word."
+  clearflag FLAG_CARPATHIA_RUXANDRA_AT_DAWN
+  hide ruxandra_dawn
+  endscene
+  end
+
+
+# After the Hall of Fame (plan 46 · CP27, its third sitting; the chapters' section 9, "The Fates"): Ursimora, the cutter,
+# the last of the three Fates, met alone at dusk where the binding was, in the middle of the crest and never beside the
+# lantern. Silent, as the Fates are: she holds her shears and does not cut. What she means for the one who never came back
+# down is left unsaid. Battled at 68 and catchable; beaten or run from, she comes again another evening.
+label Cutter
+  if not flag CarpathiaHallOfFame end
+  if flag FLAG_CARPATHIA_URSIMORA_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_URSIMORA_GONE end
+  scene "The cutter on the crest"
+  letterbox on
+  camera pan 7 3 1.0
+  text "The sun is going down behind the mountains. Mist comes up over the edge of the crest and lies where the chains held the storm."
+  effect ripple 0 0 1.2
+  cry "Ursimora"
+  setflag FLAG_CARPATHIA_URSIMORA_DOWN
+  show ursimora_dusk
+  effect burst 7 3
+  text "Out of the mist stands someone old and gentle in a robe of violet and grey, a pair of silver shears in one hand and the end of a golden thread in the other."
+  text "She looks at the place where the binding was for a long time. The shears stay closed."
+  letterbox off
+  wildbattle "Ursimora" 68 canlose
+  setflag FLAG_DAILY_CARPATHIA_URSIMORA_GONE
+  clearflag FLAG_CARPATHIA_URSIMORA_DOWN
+  hide ursimora_dusk
+  camera release 0.6
+  if result == 3 goto UrsimoraCaught
+  if result == 1 setflag FLAG_CARPATHIA_URSIMORA_MET
+  text "The mist goes back over the edge, and she goes with it. She will come again at another dusk."
+  endscene
+  end
+label UrsimoraCaught
+  setflag FLAG_CARPATHIA_URSIMORA_MET
+  setflag FLAG_CARPATHIA_URSIMORA_CAUGHT
+  text "The mist thins away. The crest is quiet, and the first star is out over the place where the chains were."
+  endscene
   end
 
 

@@ -1,0 +1,25 @@
+# Fierbătoarea, the field of mud volcanoes at the head of Route 12 (plan 46 · CP24, its third sitting; the sketch's
+# place 17): grey cones of clay that bubble and spit on a bare shelf over the valley. A side area with no scene yet.
+# The lines are our own.
+
+
+# The woman taking the mud cure by the great cone: soft sand, once
+script MudBather
+  speaker "Mud Bather"
+  if flag FLAG_CARPATHIA_FIERBATOAREA_SAND goto Given
+  say "Ah, don't mind me. Warm mud up to the knees, twice a year, and my back is twenty again. Mostly."
+  say "The cones push up fine grey sand at the edges. I keep a bag of it for luck. Here, have some."
+  give "Soft Sand" 1
+  setflag FLAG_CARPATHIA_FIERBATOAREA_SAND
+  end
+label Given
+  say "Listen. Every few minutes the big one gurgles. They say a dragon sleeps under the field and these are its bubbles."
+  end
+
+
+# The scientist measuring the cones
+script Scientist
+  speaker "Scientist"
+  say "The gas that comes up here is mostly methane, with a little of something nobody's named yet. The Pokémon that live in the mud seem to like it."
+  say "I've been coming here for eleven years. The great cone has grown by a hand's width in that time."
+  end

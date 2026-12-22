@@ -24,7 +24,7 @@ public sealed record MovieCheckpoint(int Frame, double Seconds, uint[] Hash);
 public sealed class InputRecording
 {
     /// <summary>The file's shape; a file of a newer one is refused.</summary>
-    public const int FormatVersion = 5; // 2: each frame keeps the mouse's too (plan 12 · Q6); 3: the packs in use and the first run (plan 16 · T14, T24); 4: the stick's tilt (plan 30 · FM7); 5: whether the regions were built together
+    public const int FormatVersion = 6; // 2: each frame keeps the mouse's too (plan 12 · Q6); 3: the packs in use and the first run (plan 16 · T14, T24); 4: the stick's tilt (plan 30 · FM7); 5: whether the regions were built together; 6: the canvas each frame of the mouse was read on (plan 30, click to walk on other shapes of screen)
 
     private const string Magic = "PPMOVIE";
 
@@ -181,6 +181,11 @@ public sealed class InputRecording
                 w.Write(f.Actions.MoveX);
                 w.Write(f.Actions.MoveY);
             }
+            if (Format >= 6)
+            {
+                w.Write(f.Pointer.CanvasWidth);
+                w.Write(f.Pointer.CanvasHeight);
+            }
         }
         w.Write(Checkpoints.Count);
         foreach (var c in Checkpoints)
@@ -250,6 +255,7 @@ public sealed class InputRecording
             if (format >= 2) frame = frame with { Pointer = new PointerFrame(r.ReadSingle(), r.ReadSingle(), (PointerButtons)r.ReadByte(), r.ReadSingle()) };
             // (an older shape has no tilt: its stick is read from the direction bits, as the keyboard's, InputManager.StickOf)
             if (format >= 4) frame = frame with { Actions = frame.Actions with { MoveX = r.ReadSByte(), MoveY = r.ReadSByte() } };
+            if (format >= 6) frame = frame with { Pointer = frame.Pointer with { CanvasWidth = r.ReadUInt16(), CanvasHeight = r.ReadUInt16() } };
             recording.Frames.Add(frame);
         }
         int checkpoints = Count(r, MostFrames, "rows of the hash");

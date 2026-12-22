@@ -252,6 +252,71 @@
       "dialog": [
         "I brought the flock down from the plateau for the winter. The faces up there watched us go. They always do."
       ]
+    },
+    {
+      "id": "gift_runner",
+      "name": "Gift Runner",
+      "npcType": "gift_runner",
+      "x": 15,
+      "y": 6,
+      "facing": "Down",
+      "dialog": [
+        "Gift Runners, at your service!"
+      ],
+      "script": "Courier"
+    },
+    {
+      "id": "chipeana.Festival_sanziene_1",
+      "name": "Lanterns",
+      "npcType": "FestivalLanterns",
+      "x": 2,
+      "y": 7,
+      "facing": "Down",
+      "shownBy": "FLAG_FESTIVAL_SANZIENE"
+    },
+    {
+      "id": "chipeana.Festival_sanziene_2",
+      "name": "Wreaths of bedstraw",
+      "npcType": "FestivalSheaves",
+      "x": 14,
+      "y": 7,
+      "facing": "Down",
+      "shownBy": "FLAG_FESTIVAL_SANZIENE"
+    },
+    {
+      "id": "chipeana.Festival_sanziene_stall",
+      "name": "Stall",
+      "npcType": "FestivalStall",
+      "x": 4,
+      "y": 8,
+      "facing": "Down",
+      "shownBy": "FLAG_FESTIVAL_SANZIENE"
+    },
+    {
+      "id": "chipeana.Festival_sanziene_keeper",
+      "name": "Stall keeper",
+      "npcType": "shepherdess",
+      "x": 5,
+      "y": 8,
+      "facing": "Down",
+      "dialog": [
+        "Stall keeper: It's the Sânziene's night! The fairies are out on the meadows. Leave them a bowl of milk and they leave you alone."
+      ],
+      "isPokeMartClerk": true,
+      "mart": "festival_sanziene",
+      "shownBy": "FLAG_FESTIVAL_SANZIENE"
+    },
+    {
+      "id": "chipeana.Festival_sanziene_guest",
+      "name": "Girl in a wreath",
+      "npcType": "lass",
+      "x": 11,
+      "y": 7,
+      "facing": "Down",
+      "dialog": [
+        "I wove my wreath of yellow bedstraw and threw it over the roof. It stayed up! So I'm going to marry this year. Who, though?"
+      ],
+      "shownBy": "FLAG_FESTIVAL_SANZIENE"
     }
   ],
   "wildEncounters": []

@@ -154,6 +154,8 @@ public partial class GameEngine
         TimeTheArrival();
         // A Remix run's wild tables lie over the place come to, a map made afresh since the game began too (plan 13 · V15)
         flow.Map.Tables = Remix.For(flow.Run);
+        // The Z-A Royale's slots laid for tonight before anyone there could look for the player (plan 23 · Z23)
+        KeepTheRoyale();
         // Coming to a place is the fifth moment of an autosave, written once the place's own script has ended (plan 12 · Q3)
         AutosaveSoon(AutosaveMoment.Arrival);
         // The Pokégear's radio is off once a door has been gone through (plan 20 · J3)
@@ -1065,6 +1067,14 @@ public partial class GameEngine
         public BugContest BugContest => game.flow.BugContest;
         public AthlonRecords Athlon => game.flow.Athlon;
         public void PutInBox(Pokemon pokemon) => game.TakeIn(pokemon, boxOnly: true);
+
+        public void BoxForTheRun(Pokemon pokemon)
+        {
+            // (with every box full it is held aside, and told so in place of this: GameEngine.Room.cs)
+            if (game.TakeIn(pokemon, boxOnly: true) == Kept.InABox)
+                game.ShowNotification(pokemon.IsEgg ? Text.Of("run.monotype.eggSentToPc")
+                    : Text.Of("run.monotype.sentToPc", ("name", pokemon.DisplayName)));
+        }
         public int LevelHere(int level) => game.LevelHere(level);
         // A run that randomises species can't see every species of Sinnoh's Pokédex (the ones met are other species), so once its Hall of Fame is entered
         // the professor counts them all, and the National Pokédex opens on the Hall of Fame alone (plan 13 · V6, rulings: "The randomiser")
@@ -1281,7 +1291,8 @@ public partial class GameEngine
             // In a hurry an effect that passes is dropped; one that is held is lit, since the scene leaves it lit
             if (Skipping && !hold) return;
             game.world.Life.Effect(game.flow.Map, kind, x, y, seconds, way ?? Direction.Right, hold);
-            AudioManager.PlaySound(SceneEffects.SoundOf(kind), game.PanAt(x));
+            // In an open map a scene's effect is its whole-picture flash and ripple alone (plan 46 · CP27), heard in the middle
+            AudioManager.PlaySound(SceneEffects.SoundOf(kind), game.flow.Open != null ? 0f : game.PanAt(x));
         }
 
         public void StopEffect(int x, int y) => game.world.Life.StopEffect(x, y);
@@ -1427,6 +1438,14 @@ public partial class GameEngine
                     // A course of trick surfing (plan 42 · PS7): the script hears the place as the field comes back
                     game.OpenRide(counter ?? "");
                     break;
+                case ScriptScreen.Calus:
+                    // Toma's căluș (plan 46 · CP23): the script hears whether the figure was danced
+                    game.OpenCalus();
+                    break;
+                case ScriptScreen.Choir:
+                    // Lavinia's choir (plan 46 · CP24): the script hears whether the chorus kept in time
+                    game.OpenChoir();
+                    break;
                 case ScriptScreen.LoopCatch:
                     // A try of the loop catch (plan 44 · SD10): the script hears whether the Pokémon was calmed
                     game.OpenLoop(counter ?? "");
@@ -1446,6 +1465,10 @@ public partial class GameEngine
                 case ScriptScreen.FilmDesk:
                     // The film desk (plan 43 · LF10): the script waits until it is left
                     game.OpenFilmDesk();
+                    break;
+                case ScriptScreen.Notes:
+                    // A professor's notes (plan 46 · CP27): the script waits until they are put down
+                    game.OpenNotes(counter ?? "");
                     break;
                 case ScriptScreen.CafeCard:
                     // A café's card (plan 43 · LF9): the script waits until it is put away
@@ -1680,9 +1703,7 @@ public partial class GameEngine
             // A run that keeps one type on the team has a gift of another go to the PC, from which it can't be withdrawn (plan 13 · V5)
             if (!game.flow.Run.MayCarry(pokemon, game.flow.Story.PlayerStarter))
             {
-                // (with every box full it is held aside, and told so in place of this: GameEngine.Room.cs)
-                if (game.TakeIn(pokemon, boxOnly: true) == Kept.InABox)
-                    game.ShowNotification(Text.Of("run.monotype.sentToPc", ("name", pokemon.DisplayName)));
+                BoxForTheRun(pokemon);
                 return false;
             }
             // Onto the team, into a box, or held aside where neither has a place: a gift is never dropped

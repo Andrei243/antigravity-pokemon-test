@@ -17,6 +17,58 @@
           "Copacii de pe bulevardele din vest sunt mai bătrâni decât orice clădire de acolo. Constructorii au ordin să-i ocolească."
         ]
       }
+    },
+    "royale_vert_1": {
+      "name": {
+        "en": [
+          "Royale Challenger"
+        ],
+        "text": [
+          "Concurent Royale"
+        ]
+      },
+      "before": {
+        "en": [
+          "The zone is lit for the Royale! Go and rank up on somebody else, not me!"
+        ],
+        "text": [
+          "Zona e luminată pentru Royale! Du-te și urcă în rang pe seama altcuiva, nu a mea!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Go on, take your points. I'll be back tomorrow night."
+        ],
+        "text": [
+          "Hai, ia-ți punctele. Mâine-seară mă întorc."
+        ]
+      }
+    },
+    "royale_vert_2": {
+      "name": {
+        "en": [
+          "Royale Challenger"
+        ],
+        "text": [
+          "Concurent Royale"
+        ]
+      },
+      "before": {
+        "en": [
+          "Royale rules: whoever meets eyes battles. And ours just met!"
+        ],
+        "text": [
+          "Regula Royale: cine se privește în ochi se luptă. Iar ochii noștri tocmai s-au întâlnit!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Nicely fought. The board will hear about this one."
+        ],
+        "text": [
+          "Frumoasă luptă. Tabela o să afle de asta."
+        ]
+      }
     }
   },
   "signs": {

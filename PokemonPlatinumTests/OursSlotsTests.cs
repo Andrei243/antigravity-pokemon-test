@@ -30,6 +30,7 @@ public class OursSlotsTests
         RegionDatabase.Unova,
         RegionDatabase.Kalos,
         RegionDatabase.Alola,
+        RegionDatabase.Hisui,
         // The open regions' rows stand in their maps' zones (plan 34 · PD9's Paldea, Galar's here)
         RegionDatabase.Galar,
         RegionDatabase.Paldea,

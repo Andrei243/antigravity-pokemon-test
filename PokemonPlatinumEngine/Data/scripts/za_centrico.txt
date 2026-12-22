@@ -1,0 +1,326 @@
+# Centrico Plaza (plan 23 · Z23; docs/mechanics/rulings.md, "The Z-A Royale"). Our own words, on Legends: Z-A's beats as
+# they are publicly described: no script of the original is read.
+#
+# The Royale's judge explains the Royale and, for a ticket, calls the rank's promotion match against a named challenger of
+# ours (our-trainers.json, za_promotion_y and on). VAR_ROYALE_RANK is the rank (0 for Z), VAR_ROYALE_POINTS the points
+# won at it and VAR_ROYALE_TICKET 1 once they reach its threshold: the game keeps the points and gives the ticket as the
+# zones' challengers are beaten (Models/Royale.cs); a promotion takes the ticket and the points and raises the rank. The
+# matches go up to rank A (plan 23 · Z24 wrote V to A); the promotion to A ends the era's story (EraEnds), which sets
+# LumioseHallOfFame.
+
+script RoyaleJudge
+  speaker "Royale Judge"
+  if var VAR_ROYALE_TICKET == 1 goto Ticket
+  say "Welcome to the Z-A Royale. When night falls on Lumiose, the districts east and west of the tower become battle zones."
+  say "Beat the challengers you find there for points. Win the way tonight's card asks and the points come faster."
+  say "Reach your rank's mark and you earn a ticket. Bring it to me, and I'll set you a promotion match."
+  if var VAR_ZA_STORY != 1 end
+  objective zaRoyale
+  end
+label Ticket
+  if var VAR_ROYALE_RANK == 0 goto ToY
+  if var VAR_ROYALE_RANK == 1 goto ToX
+  if var VAR_ROYALE_RANK == 2 goto ToW
+  if var VAR_ROYALE_RANK == 3 goto ToV
+  if var VAR_ROYALE_RANK == 4 goto ToU
+  if var VAR_ROYALE_RANK == 5 goto ToT
+  if var VAR_ROYALE_RANK == 6 goto ToS
+  if var VAR_ROYALE_RANK == 7 goto ToR
+  if var VAR_ROYALE_RANK == 8 goto ToQ
+  if var VAR_ROYALE_RANK == 9 goto ToP
+  if var VAR_ROYALE_RANK == 10 goto ToO
+  if var VAR_ROYALE_RANK == 11 goto ToN
+  if var VAR_ROYALE_RANK == 12 goto ToM
+  if var VAR_ROYALE_RANK == 13 goto ToL
+  if var VAR_ROYALE_RANK == 14 goto ToK
+  if var VAR_ROYALE_RANK == 15 goto ToJ
+  if var VAR_ROYALE_RANK == 16 goto ToI
+  if var VAR_ROYALE_RANK == 17 goto ToH
+  if var VAR_ROYALE_RANK == 18 goto ToG
+  if var VAR_ROYALE_RANK == 19 goto ToF
+  if var VAR_ROYALE_RANK == 20 goto ToE
+  if var VAR_ROYALE_RANK == 21 goto ToD
+  if var VAR_ROYALE_RANK == 22 goto ToC
+  if var VAR_ROYALE_RANK == 23 goto ToB
+  if var VAR_ROYALE_RANK == 24 goto ToA
+  say "A ticket? You stand at rank A already; there is no rank above it. Keep it as a keepsake."
+  end
+label ToY
+  say "A ticket for rank Y! Your promotion match is against Corentin. Show us you belong a rank higher!"
+  battle self as "za_promotion_y" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 1
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted! From tonight you battle at rank Y. Take this, with the Royale's compliments."
+  give "Rare Candy"
+  end
+label ToX
+  say "A ticket for rank X! Isaure is waiting for you. She doesn't hand out promotions lightly."
+  battle self as "za_promotion_x" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 2
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted! You're rank X now. The zones' challengers will be tougher from here."
+  give "PP Up"
+  end
+label ToW
+  say "A ticket for rank W! Gauthier has held the line at W for a long time. Let's see you get past him."
+  battle self as "za_promotion_w" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 3
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted! Rank W suits you. From here the ladder climbs all the way to A, one match at a time."
+  give "Lucky Egg"
+  end
+label Lost
+  say "Not this time. Your ticket still stands; come back when your team is ready."
+  end
+label ToV
+  say "A ticket for rank V! Anatole fights from the shadows of the old arcades. Don't let him wear you down."
+  battle self as "za_promotion_v" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 4
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank V! Take this; the matches from here on run longer."
+  give "Hyper Potion"
+  end
+label ToU
+  say "A ticket for rank U! Bérénice trains on the rooftops at dawn. She hits hard and early."
+  battle self as "za_promotion_u" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 5
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank U! A little something for the moves you'll lean on."
+  give "Max Ether"
+  end
+label ToT
+  say "A ticket for rank T! Clément loves a current; keep your footing and don't get tangled."
+  battle self as "za_promotion_t" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 6
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank T! Here, for whatever the zones throw at you next."
+  give "Full Heal"
+  end
+label ToS
+  say "A ticket for rank S! Delphine collects the strange ones the city hides. Expect anything."
+  battle self as "za_promotion_s" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 7
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank S! Keep this close; one fall shouldn't end a night."
+  give "Max Revive"
+  end
+label ToR
+  say "A ticket for rank R! Étienne brings four to the plaza now. The Royale is growing up, and so are you."
+  battle self as "za_promotion_r" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 8
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank R! The Royale's compliments, sweet as ever."
+  give "Rare Candy"
+  end
+label ToQ
+  say "A ticket for rank Q! Fanny's team is all charm until it isn't. Stay sharp."
+  battle self as "za_promotion_q" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 9
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank Q! A treat for your favourite move."
+  give "PP Max"
+  end
+label ToP
+  say "A ticket for rank P! Gilles has fought in every corner of this city. He knows every trick."
+  battle self as "za_promotion_p" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 10
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank P! Something to keep a long battle going."
+  give "Leftovers"
+  end
+label ToO
+  say "A ticket for rank O! Héloïse is quick and patient at once, which is rarer than it sounds."
+  battle self as "za_promotion_o" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 11
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank O! Speed wins nights; take this."
+  give "Choice Scarf"
+  end
+label ToN
+  say "A ticket for rank N! Jules digs old giants out of the museum's cellars and battles with them."
+  battle self as "za_promotion_n" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 12
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank N! Power has a price, but sometimes it's worth paying."
+  give "Life Orb"
+  end
+label ToM
+  say "A ticket for rank M! Léonie brings the cold with her. Wrap up warm."
+  battle self as "za_promotion_m" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 13
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank M! For a Trainer who can spot a weakness."
+  give "Expert Belt"
+  end
+label ToL
+  say "A ticket for rank L! Five now. Maxence's team comes out of the dusk, so don't blink."
+  battle self as "za_promotion_l" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 14
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank L! It holds on when nothing else will."
+  give "Focus Sash"
+  end
+label ToK
+  say "A ticket for rank K! Nolwenn's team is built like the city's foundations. Good luck moving it."
+  battle self as "za_promotion_k" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 15
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank K! A little healing with every blow you land."
+  give "Shell Bell"
+  end
+label ToJ
+  say "A ticket for rank J! Octave's team strikes from every angle. Watch the edges."
+  battle self as "za_promotion_j" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 16
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank J! Your aim was true; this will make it truer."
+  give "Scope Lens"
+  end
+label ToI
+  say "A ticket for rank I! Perrine tends the gardens round the tower, and her team has grown wild there."
+  battle self as "za_promotion_i" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 17
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank I! Sweets again; you've earned them."
+  give "Rare Candy"
+  end
+label ToH
+  say "A ticket for rank H! Quentin swears the river under the city talks to him. His team listens."
+  battle self as "za_promotion_h" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 18
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank H! Every move, back to full."
+  give "Max Elixir"
+  end
+label ToG
+  say "A ticket for rank G! Rosalie is why the plaza's lights flicker. Expect sparks."
+  battle self as "za_promotion_g" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 19
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank G! A clear view for strong moves."
+  give "Choice Specs"
+  end
+label ToF
+  say "A ticket for rank F! Six now, Sacha's full team. They train together every morning by the fountain."
+  battle self as "za_promotion_f" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 20
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank F! Strength, and plenty of it."
+  give "Choice Band"
+  end
+label ToE
+  say "A ticket for rank E! Timothée reads a battle three turns ahead. Surprise him if you can."
+  battle self as "za_promotion_e" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 21
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank E! A curious gift for a curious Trainer."
+  give "Ability Capsule"
+  end
+label ToD
+  say "A ticket for rank D! Ursule's team has stood up to every challenger for a season. Rock doesn't move easily."
+  battle self as "za_promotion_d" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 22
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank D! Only the best Trainers get one of these."
+  give "Bottle Cap"
+  end
+label ToC
+  say "A ticket for rank C! Valentin rides with dragons. The sky over the plaza is his tonight."
+  battle self as "za_promotion_c" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 23
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank C! Gold, for the Trainer the whole city is talking about."
+  give "Gold Bottle Cap"
+  end
+label ToB
+  say "A ticket for rank B! Yvette was at rank A once. She means to take it back through you."
+  battle self as "za_promotion_b" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 24
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank B! One match left between you and the top."
+  give "Rare Candy"
+  end
+label ToA
+  if not flag FLAG_ZA_ROGUE_DRAGONITE_CALMED goto Waiting
+  say "The ticket for rank A! The last match. Aurélien has held the top of the Royale since it began. Everyone is watching."
+  battle self as "za_promotion_a" canlose
+  if lost goto Lost
+  setvar VAR_ROYALE_RANK 25
+  setvar VAR_ROYALE_TICKET 0
+  setvar VAR_ROYALE_POINTS 0
+  say "Promoted to rank A! The top of the Z-A Royale! The board asked me to give you this. There is only one."
+  give "Master Ball"
+  call EraEnds
+  end
+label Waiting
+  say "The ticket for rank A! But the board has put the last match off while a Rogue Mega still runs loose in the city."
+  say "They say the folk at Hotel Z know more. Settle that first, and Aurélien will be waiting."
+  end
+
+# The era's end (plan 23 · Z24), after the promotion to rank A: the light under the tower answers the city's strongest and
+# settles, the tower shines again, and the era's story is over (LumioseHallOfFame). Ours, on Legends: Z-A's ending as it is
+# publicly described only in outline. A Champion of Kalos goes home by Hotel Z's bellhop, as ever
+script EraEnds
+  scene "The tower shines"
+  camera pan 107 107
+  effect sparkles 107 107 3 wait
+  text "A low hum rose from under the plaza. The scaffolding round the tower rattled... and then, all at once, the tower lit up."
+  text "{rival} came running across the plaza, with Zéphyrine close behind."
+  speaker "{rival}"
+  say "Look at it, {player}! The whole tower is shining! The Rogue Megas, the light under the city... it's all calm!"
+  speaker "Zéphyrine"
+  say "I haven't seen the tower shine like this since I was a girl. The light was waiting for someone it could trust."
+  say "The city will keep changing, it always does. But tonight Lumiose is whole again. Thank you, {player}."
+  camera release
+  setflag LumioseHallOfFame
+  objective zaFree
+  endscene
+  return

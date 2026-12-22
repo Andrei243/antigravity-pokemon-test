@@ -19,15 +19,18 @@ public partial class GameEngine
         && flow.Open == null && MovementHere.Directions != MovementDirections.Four && Steering == null && Stick == null;
 
     /// <summary>
-    /// A click on the field at a point of the picture (layout units): the walk there begun, or the cancel sound where no
-    /// way leads. True when a walk was begun.
+    /// A click on the field at a point of the picture (the safe area's layout units, which run into the bars round it
+    /// on a canvas of another shape): the walk there begun, or the cancel sound where no way leads. The tile is found
+    /// through the canvas the click was read on (<paramref name="canvas"/>, 16:9 where none is named), never the window's
+    /// shape now, so a recording finds it again anywhere. True when a walk was begun.
     /// </summary>
-    internal bool ClickOnTheField(Vector2 layout)
+    internal bool ClickOnTheField(Vector2 layout, AspectLayout? canvas = null)
     {
         if (!ClickWalkAllowed) return false;
-        var picture = new Vector2(layout.X / VirtualWidth, layout.Y / VirtualHeight);
+        var shape = canvas ?? AspectLayout.Standard;
+        var picture = PictureOfClick(layout, shape);
         var player = flow.Player;
-        var tile = world.TileUnder(flow.Map, player, picture);
+        var tile = world.TileUnder(flow.Map, player, picture, shape);
         var (x, y) = player.Heading;
         var walk = tile is { } t ? ClickWalk.To(flow.Map, x, y, WalkerNow(), t.X, t.Y) : null;
         if (walk == null)
@@ -40,6 +43,10 @@ public partial class GameEngine
         world.WalkMark = walk.Goal;
         return true;
     }
+
+    /// <summary>A point of the safe area's layout as a share (0 to 1) of the whole canvas it stands in, bars included.</summary>
+    internal static Vector2 PictureOfClick(Vector2 layout, AspectLayout canvas) =>
+        new((layout.X + canvas.PadX) / canvas.CanvasWidth, (layout.Y + canvas.PadY) / canvas.CanvasHeight);
 
     private Walker WalkerNow()
     {
@@ -112,21 +119,25 @@ public partial class GameEngine
     internal sealed partial class Driver
     {
         /// <summary>A click on the field at a point of the picture (layout units), as the pointer's click there (plan 30 · FM11).</summary>
-        public bool ClickOnTheField(Vector2 layout) => game.ClickOnTheField(layout);
+        public bool ClickOnTheField(Vector2 layout, AspectLayout? canvas = null) => game.ClickOnTheField(layout, canvas);
         public ClickWalk? ClickWalk => game.ClickWalkNow;
         public ClickWalkEnd? ClickWalkEnded => game.ClickWalkEnded;
         /// <summary>A room's frame worked out from its map and as its scene has it (the harness holds the two together).</summary>
         public (Graphics.RoomFrame Of, Graphics.RoomFrame? Scene) RoomFrames => (Graphics.RoomFrame.Of(game.flow.Map), game.world.SceneRoomFrame(game.flow.Map));
         /// <summary>The tile under a point of the picture (0 to 1), by the game's own camera.</summary>
-        public (int X, int Y)? TileUnder(Vector2 picture) => game.world.TileUnder(game.flow.Map, game.flow.Player, picture);
+        public (int X, int Y)? TileUnder(Vector2 picture, AspectLayout? canvas = null) => game.world.TileUnder(game.flow.Map, game.flow.Player, picture, canvas);
         public (Vector2 At, float HalfTile)? WalkMarkOnPicture => game.world.WalkMarkOnPicture;
-        /// <summary>Where a tile's middle stands on the picture (0 to 1), by the same camera a click is found with.</summary>
-        public Vector2? PictureOf(int x, int y)
+        /// <summary>Where a tile's middle stands on the picture (0 to 1 of the canvas named, 16:9 where none is), by the same camera a click is found with.</summary>
+        public Vector2? PictureOf(int x, int y, AspectLayout? canvas = null)
         {
             var map = game.flow.Map;
             float cx = x + 0.5f, cz = y + 0.5f;
-            return FieldPick.OnPicture(game.world.PickCameraFor(map, game.flow.Player), new Vector3(cx, Graphics.Relief.At(map, cx, cz), cz));
+            return FieldPick.OnPicture(game.world.PickCameraFor(map, game.flow.Player, canvas), new Vector3(cx, Graphics.Relief.At(map, cx, cz), cz));
         }
+
+        /// <summary>A share of the canvas (0 to 1) as a point of the safe area's layout, as the pointer reads one there.</summary>
+        public static Vector2 LayoutOf(Vector2 picture, AspectLayout canvas) =>
+            new(picture.X * canvas.CanvasWidth - canvas.PadX, picture.Y * canvas.CanvasHeight - canvas.PadY);
     }
 }
 
@@ -139,8 +150,10 @@ public partial class GameEngine
     private void DrawWalkMark()
     {
         if (clickWalk == null || flow.Open != null || world.WalkMarkOnPicture is not { } mark) return;
-        var at = new Vector2(mark.At.X * VirtualWidth, mark.At.Y * VirtualHeight);
-        float r = mark.HalfTile * VirtualWidth * (1f + 0.1f * System.MathF.Sin((float)Graphics.FrameClock.Now * System.MathF.PI * 2f));
+        // (a share of the whole canvas, which the 2D pass's safe area is set inside: bars included on another shape)
+        var canvas = Graphics.Canvas2D.Layout;
+        var at = new Vector2(mark.At.X * canvas.CanvasWidth - canvas.PadX, mark.At.Y * canvas.CanvasHeight - canvas.PadY);
+        float r = mark.HalfTile * canvas.CanvasWidth * (1f + 0.1f * System.MathF.Sin((float)Graphics.FrameClock.Now * System.MathF.PI * 2f));
         if (r < 4f) return;
         UI.Kit.UiShapes.Ring(at, r, 7f, UI.ModernUi.Ink);
         UI.Kit.UiShapes.Ring(at, r, 3f, Raylib_cs.Color.White);

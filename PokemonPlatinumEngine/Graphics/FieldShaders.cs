@@ -138,9 +138,15 @@ void main()
         // Divide x by the depth of the point on the ground beneath the vertex instead of the vertex's own depth.
         // That depth also becomes w, so textures are interpolated to match (a wall is then an undistorted
         // rectangle on screen); y and depth keep their true projection.
+        // Only in front of the camera: a vertex behind it (w under nought) whose ground lies above the ground the picture
+        // is straightened about would have its w turned positive and its y and depth flipped, and a triangle reaching
+        // from it across the camera's plane covered the whole picture (FieldShaders.FootDepth; found 2026-12-16)
         float foot = clip.w + (fragWorld.y * pitchSin + uprightBase) * upright;
-        clip.yz *= foot / clip.w;
-        clip.w = foot;
+        if (clip.w > 0.0 && foot > 0.0)
+        {
+            clip.yz *= foot / clip.w;
+            clip.w = foot;
+        }
     }
     gl_Position = clip;
 }";
@@ -232,9 +238,13 @@ vec4 Straightened(vec4 clip, vec3 world)
 {
     if (upright > 0.0)
     {
+        // In front of the camera alone, as the scenery's program (FieldShaders.FootDepth)
         float foot = clip.w + (world.y * pitchSin + uprightBase) * upright;
-        clip.yz *= foot / clip.w;
-        clip.w = foot;
+        if (clip.w > 0.0 && foot > 0.0)
+        {
+            clip.yz *= foot / clip.w;
+            clip.w = foot;
+        }
     }
     return clip;
 }";
@@ -1215,6 +1225,23 @@ void main()
     /// height with this base, so the feet stay where the room draws their tile. Nought, exactly, on a floor at nought.
     /// </summary>
     internal static float CardBase(float floor, float pitchSin) => floor == 0f ? 0f : -floor * pitchSin;
+
+    /// <summary>
+    /// The <c>w</c> the vertex programs' straightening gives a vertex of clip depth <paramref name="w"/> standing
+    /// <paramref name="lift"/> (<c>y · pitchSin + uprightBase</c>) over the ground the picture is straightened about: the
+    /// depth of the ground beneath it, but only for a vertex in front of the camera whose ground is in front too. Behind
+    /// the camera a vertex is left as projected: made positive there, its y and depth turned over, and a triangle from it
+    /// across the camera's plane covered the whole picture. Since the straightening was anchored at the ground the camera
+    /// follows (2026-12-05), any ground above that is lifted, so the chunk south of the camera, which is drawn whenever
+    /// the view nears it, did it on Melemele's beach below the lab a few seconds after arriving (found 2026-12-16). The
+    /// programs (the scenery's and <c>SkinnedUpright</c>) are this rule written in GLSL: change them together.
+    /// </summary>
+    internal static float FootDepth(float w, float lift, float upright)
+    {
+        if (upright <= 0f) return w;
+        float foot = w + lift * upright;
+        return w > 0f && foot > 0f ? foot : w;
+    }
 
     // What the mirror pass draws with (plan 09 · L10): the scenery, the sprites and the cards, and their depth
     private Shader[] MirroredPrograms => new[] { World, Prepass, Character, Sprite };

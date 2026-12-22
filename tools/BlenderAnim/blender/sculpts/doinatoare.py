@@ -24,7 +24,7 @@ SKIN, SCARF, STITCH, LIGHT = "#BCDCE2", "#3C4149", "#7D8B94", "#D6F2F5"
 INK, BROW, MOUTH, MOUTHIN, BLUSH = "#2D3F4C", d_.BROW, "#384954", "#1F2A36", "#A6CCD6"
 
 HC = np.array([0.0, -0.045, 1.355])         # the face's middle (the head's bone at 0, 0, 1.149)
-HR = np.array([0.092, 0.088, 0.112])
+HR = np.array([0.104, 0.1, 0.124])           # (2026-12-19: a little larger, the face read as a dot over the cape)
 
 
 def closed_eye(ink=INK, skin=SKIN):
@@ -54,7 +54,7 @@ def doinatoare(src, out):
     # The head: a pale face standing out of the scarf, which frames it, covers the crown and falls to the shoulders
     FACE = ell(HC, HR)
     k.add("face", FACE, SKIN, "head")
-    k.add("scarf", ell(HC + (0, 0.055, 0.04), (0.128, 0.116, 0.14)), SCARF, "head", surface="cloth")
+    k.add("scarf", ell(HC + (0, 0.058, 0.045), (0.142, 0.128, 0.152)), SCARF, "head", surface="cloth")
     # The kerchief's point falling behind the neck, and its sides draped over the shoulders
     def point(V):
         V = V.copy()
@@ -96,13 +96,13 @@ def doinatoare(src, out):
     # The cape: a thick mass from the shoulders, behind and to the sides of the robe, to a ragged hem, longer at the sides
     def cape(V):
         V = V.copy()
-        s = 1 - 0.62 * np.clip(V[:, 2], 0, 1) ** 1.1
+        s = 1 - 0.7 * np.clip(V[:, 2], 0, 1) ** 0.8
         V[:, 0] *= s; V[:, 1] *= s
         th = np.arctan2(V[:, 1], V[:, 0])
         low = np.clip(-V[:, 2], 0, 1)
-        V[:, 2] -= low * (0.12 * np.sin(3 * th + 0.5) ** 2 + 0.18 * np.abs(np.cos(th)) ** 3)
+        V[:, 2] -= low * (0.16 * np.sin(4 * th + 0.5) ** 2 + 0.34 * np.abs(np.cos(th)) ** 2)
         return V
-    k.add("cape", ell((0, 0.05, 0.97), (0.34, 0.17, 0.285), deform=cape), CAPE, "body", surface="cloth")
+    k.add("cape", ell((0, 0.085, 0.93), (0.25, 0.13, 0.34), deform=cape), CAPE, "body", surface="cloth")
     k.paint(lambda P: smoothstep(0.82, 0.7, P[:, 2]) * 0.9, HEM, on=["cape"])
 
     # Slender arms in their sleeves, the hands at the breast, the one on +X raised to the throat
@@ -111,7 +111,7 @@ def doinatoare(src, out):
         elbow = np.array([0.15 * s, -0.06, 0.98 if s > 0 else 0.95])
         k.add("arm" + nm, tube([sh, elbow, np.array(hand) * (1, 1, 1) + (0.03 * s, 0.01, -0.02)], [0.042, 0.036, 0.032]),
               VEIL, "arm" + nm)
-        k.add("hand" + nm, ell(hand, (0.034, 0.027, 0.04), rot=(15, 0, 20 * s)), SKIN, "arm" + nm)
+        k.add("hand" + nm, ell(hand, (0.04, 0.032, 0.048), rot=(15, 0, 20 * s)), SKIN, "arm" + nm)
 
     # The face: sad brows and the mouth open in song (in every state)
     for s in (1, -1):
@@ -129,8 +129,10 @@ def doinatoare(src, out):
 
     # The song: one short flat wisp of pale light from the lips, curling out toward +X at the chin's height and back,
     # never over the face and nothing above the head (the scarf's top sets the height)
-    path = np.array([(0.02, -0.125, 1.29), (0.065, -0.085, 1.24), (0.125, -0.025, 1.228), (0.175, 0.035, 1.245),
-                     (0.18, 0.07, 1.285), (0.145, 0.055, 1.3)])
+    # (2026-12-19: the first was a white hook at the chin no bigger than the hand; the picture's melody streams well
+    # out from the lips and curls, which is half of what makes it a singer.)
+    path = np.array([(0.02, -0.135, 1.29), (0.09, -0.12, 1.27), (0.18, -0.08, 1.3), (0.26, -0.03, 1.36),
+                     (0.31, 0.02, 1.43), (0.3, 0.05, 1.49), (0.25, 0.04, 1.5), (0.23, 0.02, 1.45), (0.26, 0.0, 1.42)])
     # The centre line sampled finely by the kit's own spline (the one its tubes are drawn through)
     ts = np.linspace(0, 1, 60)
     seg = len(path) - 1
@@ -144,7 +146,7 @@ def doinatoare(src, out):
     C = np.array(C)
     T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
     A = np.cross(T, (0, -1.0, 0.2)); A /= np.linalg.norm(A, axis=1, keepdims=True)
-    width = 0.006 + 0.016 * np.sin(np.pi * np.clip(ts * 1.15, 0, 1)) ** 0.7
+    width = 0.007 + 0.024 * np.sin(np.pi * np.clip(ts * 1.1, 0, 1)) ** 0.7
     def at(u, v):
         i = np.clip((u * (len(ts) - 1)).round().astype(int), 0, len(ts) - 1)
         return C[i] + A[i] * ((v - 0.5) * 2 * width[i])[..., None]

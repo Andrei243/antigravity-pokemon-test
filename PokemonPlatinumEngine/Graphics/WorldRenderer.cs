@@ -146,6 +146,8 @@ public sealed partial class WorldRenderer
 
     private readonly Dictionary<(Map Map, int X, int Y), ChunkSlot> chunks = new();
     private readonly List<MapScene> drawn = new();
+    // The chunks ready this frame with their places, put in the order they are drawn in
+    private readonly List<(int Y, int X, MapScene Scene)> drawnByPlace = new();
 
     /// <summary>What streaming has cost so far, for the harness: a chunk that isn't ready in time shows up as a wait.</summary>
     public sealed class StreamingStats
@@ -312,8 +314,15 @@ public sealed partial class WorldRenderer
         Streaming.WorstFrameMs = Math.Max(Streaming.WorstFrameMs, spent);
 
         Evict(map, focusX, focusZ);
+        // Drawn in the order of their places, row by row from the north and from the west in each row, as ChunksAround
+        // makes them: where two chunks' pieces meet at one depth the one drawn last shows, and the table's own order
+        // follows everything loaded and dropped before it, so a few texels of a seam once changed with the session's
+        // history (the user's ruling of 2026-12-14, A4)
+        drawnByPlace.Clear();
         foreach (var (key, slot) in chunks)
-            if (key.Map == map && slot.Scene != null) drawn.Add(slot.Scene);
+            if (key.Map == map && slot.Scene != null) drawnByPlace.Add((key.Y, key.X, slot.Scene));
+        drawnByPlace.Sort(static (a, b) => a.Y != b.Y ? a.Y.CompareTo(b.Y) : a.X.CompareTo(b.X));
+        foreach (var (_, _, scene) in drawnByPlace) drawn.Add(scene);
         return drawn;
     }
 
@@ -587,22 +596,25 @@ public sealed partial class WorldRenderer
     /// </summary>
     private FieldView LensOf(Map? map) => LensOf(map, Camera.Lens);
 
-    private static FieldView LensOf(Map? map, float zoom)
+    private static FieldView LensOf(Map? map, float zoom) => LensOf(map, zoom, Canvas2D.Layout);
+
+    private static FieldView LensOf(Map? map, float zoom, AspectLayout canvas)
     {
         var lens = map != null ? MapScene.ViewOf(map) : FieldView.Outdoor;
-        return lens with { FovYDeg = Canvas2D.Layout.FovYFor(CameraRig.FovAt(lens.FovYDeg, zoom)) };
+        return lens with { FovYDeg = canvas.FovYFor(CameraRig.FovAt(lens.FovYDeg, zoom)) };
     }
 
     /// <summary>How much of a room a zoom in has taken out of the picture, 0 to 1: nothing at the place's own lens or a wider one.</summary>
     private float ZoomSlack => MathF.Max(0f, 1f - 1f / Camera.Lens);
 
     /// <summary>A character's field sprite facing the camera, for the interface to show large. Call outside any texture mode.</summary>
-    public Texture2D Portrait(string characterType)
+    public Texture2D? Portrait(string characterType)
     {
         context.EnsureLoaded();
-        // A look of the grown kit (a grown region's player, plan 30) is its impostor facing the eye, never a chibi sprite
+        // A look of the grown kit (a grown region's player, plan 30) is its impostor facing the eye, never a chibi sprite;
+        // never a wait: none while its rig is being made (the Trainer Card's plate takes a bust instead, its own)
         if (CharacterStyle.For(characterType).Kit == Data.CharacterKit.Grown)
-            return liveRigs.Portrait(context, CharacterModels.Get(characterType, context.Shaders));
+            return CharacterModels.TryGet(characterType, context.Shaders) is { } rig ? liveRigs.Portrait(context, rig) : null;
         return CharacterSprites.Portrait(context, characterType);
     }
 
@@ -622,6 +634,8 @@ public sealed partial class WorldRenderer
         bool indoors = map.IsIndoors;
         float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map);
         lastWasIndoors = indoors;
+        // Where the air's life (plan 23 · Z17, life) flies: round the player, at the hour the picture is lit for
+        airAround = player != null ? (px, pz, hour) : null;
         // The weather where the player stands changes the light; the opening's fly-overs are always fair
         weather = player != null ? map.WeatherAt(player.GridX, player.GridY) : FieldWeather.Clear;
         // ... or the weather a photo borrows (plan 12 · Q16), which the place never learns of
@@ -1071,8 +1085,11 @@ public sealed partial class WorldRenderer
 
     /// <param name="room">The scene of an indoor map, whose middle the camera looks at; null outdoors.</param>
     /// <param name="groundY">The drawn height of the ground the camera follows.</param>
-    private Camera3D BuildCamera(Map map, RoomFrame? room, float px, float pz, float groundY = 0f, float? aspect = null)
+    /// <param name="layout">The canvas whose shape the lens follows: the picture's own (<see cref="Canvas2D.Layout"/>) unless
+    /// a click's pick names the canvas its pointer was read on (plan 30, click to walk on other shapes of screen).</param>
+    private Camera3D BuildCamera(Map map, RoomFrame? room, float px, float pz, float groundY = 0f, float? aspect = null, AspectLayout? layout = null)
     {
+        var canvas = layout ?? Canvas2D.Layout;
         float pitch = MapScene.PitchOf(map) * MathF.PI / 180f;
         var dir = new Vector3(0, MathF.Sin(pitch), MathF.Cos(pitch));
 
@@ -1102,13 +1119,13 @@ public sealed partial class WorldRenderer
                 roomTarget.X = SnapToTexel(Math.Clamp(px, roomTarget.X - reach, roomTarget.X + reach));
             }
             return new Camera3D(roomTarget + dir * distance, roomTarget, Vector3.UnitY,
-                Canvas2D.Layout.FovYFor(Camera.Fov(MapScene.IndoorFovYDeg)), CameraProjection.Perspective);
+                canvas.FovYFor(Camera.Fov(MapScene.IndoorFovYDeg)), CameraProjection.Perspective);
         }
 
         // Aim at the player's middle so they sit near the centre of the screen, then keep the view
         // inside the map plus a few tiles of the surrounding forest
         var t = new Vector3(px, groundY + 0.6f * MapScene.VerticalScaleOf(map), pz);
-        var lens = LensOf(map);
+        var lens = LensOf(map, Camera.Lens, canvas);
         var (farOff, nearOff, halfW) = VisibleGround(t.Y - groundY, lens, aspect);
         // A cave ends at its rock and the Distortion World at its edge: the view stays inside them. The open country
         // shows a few tiles of forest past its edge
@@ -1806,6 +1823,7 @@ public sealed partial class WorldRenderer
     // ------------------------------------------------------------------ life
 
     private readonly List<LifeQuad> lifeFlat = new(), lifeUpright = new();
+    private (float X, float Z, float Hour)? airAround;
 
     /// <summary>
     /// Footprints and rings lying on the ground, or dust, leaves and drops standing up: cells of the life atlas
@@ -1824,6 +1842,8 @@ public sealed partial class WorldRenderer
             Life.ThrowQuads(lifeUpright);
             // A frenzied Noble's fight (plan 23 · Z19)
             Life.NobleQuads((x, z) => Relief.At(map, x, z), lifeFlat, lifeUpright, MapScene.VerticalScaleOf(map));
+            // Butterflies and fireflies in a village's air (plan 23 · Z17, life)
+            if (airAround is { } air) Life.AirQuads(map, air.X, air.Z, air.Hour, weather, (x, z) => Relief.At(map, x, z), lifeUpright);
             sceneQuads.Clear();
             Life.SceneQuads(sceneQuads);
         }
@@ -1841,7 +1861,8 @@ public sealed partial class WorldRenderer
         {
             // Water thrown up catches the sky: it dims only half as far as the ground does
             bool wet = FieldLife.IsWet(q.Cell);
-            var tint = Dimmed(q.Tint, wet ? 0.5f + 0.5f * lit : lit);
+            // A firefly is light of its own (plan 23 · Z17, life): never dimmed
+            var tint = q.Glows ? q.Tint : Dimmed(q.Tint, wet ? 0.5f + 0.5f * lit : lit);
             // A mark (plan 21 · part r) is a block of two cells by two
             float span = FieldLife.IsMark(q.Cell) ? cell * 2 : cell;
             var src = new Rectangle(q.Cell % FieldLife.Columns * cell, q.Cell / FieldLife.Columns * cell, span, span);

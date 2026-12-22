@@ -53,6 +53,7 @@
     { "at": [1380, 760], "kind": "round" }
   ],
   "groves": [
-    { "name": "the pines under the eastern hills' feet", "polygon": [[1242, 620], [1262, 620], [1262, 960], [1242, 960]], "spacing": 7, "fill": 0.6, "pines": 0.7, "seed": 1901 }
+    { "name": "the pines under the eastern hills' feet", "polygon": [[1242, 662], [1262, 662], [1262, 960], [1242, 960]], "spacing": 7, "fill": 0.6, "pines": 0.7, "seed": 1901 },
+    { "name": "the pines under the eastern hills' feet, north of the pass", "polygon": [[1242, 604], [1262, 604], [1262, 618], [1242, 618]], "spacing": 7, "fill": 0.6, "pines": 0.7, "seed": 1902 }
   ]
 }

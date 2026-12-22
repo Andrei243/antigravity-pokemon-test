@@ -966,6 +966,14 @@
     "hisuiTemple": "Go to the Temple of Sinnoh at the head of the path north in the Coronet Highlands, where the rift is rooted.",
     "hisuiExplore": "Explore Hisui's wild places, fill the professor's Pokédex and raise the Survey Corps' rank.",
     "zaWelcome": "Speak to Zéphyrine at the desk in Hotel Z, on the south square.",
+    "zaRoyale": "By night, beat the Z-A Royale's challengers in the zones beside the tower, then take your ticket to the judge on Centrico Plaza.",
+    "zaMalamar": "Calm the Rogue Mega Malamar in Wild Zone 6, in the Jaune District.",
+    "zaClimb": "Keep climbing the Z-A Royale by night. Look in at Hotel Z now and then: Zéphyrine and {rival} will have news.",
+    "zaStarmie": "Calm the Rogue Mega Starmie in Wild Zone 11, in the Vert District.",
+    "zaVictreebel": "Calm the Rogue Mega Victreebel in Wild Zone 15, in the Jaune District.",
+    "zaDragonite": "Calm the Rogue Mega Dragonite in Wild Zone 19, in the Rouge District.",
+    "zaRankA": "Win your way to rank A in the Z-A Royale. The judge on Centrico Plaza sets the last match.",
+    "zaFree": "The tower shines again. The city is yours to wander; the night train home leaves from Hotel Z.",
     "zaExplore": "Walk the city round: the five districts, the tower in the middle and the fenced ground of the Wild Zones to come.",
     "galarDownstairs": "Go downstairs. Mum has news about Hop.",
     "galarHop": "Hop is waiting in front of the house.",
@@ -1382,6 +1390,10 @@
       "metLine": "Met at {where} at Lv {level}.",
       "hatchedLine": "Hatched at {where}.",
       "unknownLine": "Met somewhere, a long time ago.",
+      "came": {
+        "trade": "Received in a trade at Lv {level}.",
+        "stroll": "Met on a stroll at Lv {level}."
+      },
       "characteristic": "CHARACTERISTIC",
       "ability": "ABILITY"
     },
@@ -1407,6 +1419,10 @@
     },
     "egg": "A Pokémon Egg",
     "receivedFrom": "RECEIVED FROM",
+    "giver": {
+      "dayCare": "the Day-Care Couple",
+      "stranger": "a stranger"
+    },
     "on": "ON",
     "date": "{day} {month} {year}",
     "month": {
@@ -1726,6 +1742,25 @@
     "learned": "{player} learned the tale of {tale}!",
     "writtenDown": "It was written into the Book of Tales."
   },
+  "notes": {
+      "heading": "Notes, unfinished",
+      "title": {
+        "doina": "Professor Lupescu's Notes",
+        "ilie": "Professor Sorescu's Notes"
+      },
+      "page": {
+        "doina1": "Bunica Floarea says the Sânziene walk only where the grass has not been cut since Easter. Three villages told me the same, in nearly the same words. A tale that crosses three villages unchanged is not decoration. It is an instruction.",
+        "doina2": "Everywhere on the plateau the Zmeu's tale is told with the sun in it, except in Chipeana, where they tell it with the moon. I asked why. Nobody knew. Ask again in winter, when people sit longer and talk more.",
+        "doina3": "Pokémon listen to tales. I am sure of it now. The Pupazel in the yard sat through the whole of Făt-Frumos and left just before the end, as if it knew the ending already. Mara says it was the rain. Mara is young.",
+        "doina4": "The Stillers worry me. They do not hate the tales. They want them to stop at the good part, and stay there. A tale that stops at the good part is the saddest thing I know.",
+        "doina5": "Ilie came down from the pass again to tell me I am wrong about the dawn. He is the only man I know who argues with the sun, and loses, and is gracious about it every single time. I have never told him so. I write it here because he reads my notes.",
+        "ilie1": "Sunspots this morning: eleven, in two groups. The western group is turning toward us. Costel counted twelve, but Costel counts the dust on the lens. Sky clear to the mountains, wind from the south.",
+        "ilie2": "The midsummer sun came up in the notch of the ridge, exactly where the old shepherds said it would. I measured it with the theodolite. The shepherds measured it with their grandfathers. We got the same answer.",
+        "ilie3": "The sun does not stand still, and that is its only mercy. It goes on every morning whether we are ready or not. A man in the capital thinks that is cruel. I think it is the kindest thing there is.",
+        "ilie4": "The old horse would not eat his embers tonight. He stood with his head toward the ridge until the stove went cold. I sat with him. Neither of us said a word. It was a good evening.",
+        "ilie5": "Doina's tales are truer than my telescope. The telescope tells me where the sun is. Her tales tell me why anybody cares. I will never tell her so. She would only write it down in one of her notebooks."
+      }
+  },
   "bookOfTales": {
     "title": "Book of Tales",
     "empty": "No tale is written in the Book yet.",
@@ -1794,7 +1829,8 @@
     },
     "monotype": {
       "notThis": "This run only keeps {type}-type Pokémon on the team.",
-      "sentToPc": "{name} isn't of this run's type, so it was sent to the PC."
+      "sentToPc": "{name} isn't of this run's type, so it was sent to the PC.",
+      "eggSentToPc": "The Egg isn't of this run's type, so it was sent to the PC."
     },
     "row": {
       "Preset": "Preset",
@@ -1874,6 +1910,11 @@
     "regionCaught": "CAUGHT IN ITS POKÉDEX",
     "champion": "CHAMPION",
     "noBadges": "This region has no badges to win.",
+    "royale": "ROYALE RANK  {rank}",
+    "royalePoints": "{points} / {of} points toward the next match",
+    "royaleTicket": "Ticket in hand: see the judge",
+    "royaleTop": "The top of the Z-A Royale",
+    "royaleEra": "Lumiose",
     "debut": "HALL OF FAME DEBUT",
     "debutWhen": "{date}   {time}",
     "linkBattles": "LINK BATTLES",
@@ -1983,6 +2024,11 @@
     "met": "MET",
     "metOn": "MET  {date}",
     "metLine": "Met {where} at Lv. {level}.",
+    "hatchedLine": "Hatched {where}.",
+    "came": {
+      "trade": "Received in a trade at Lv. {level}.",
+      "stroll": "Met on a stroll at Lv. {level}."
+    },
     "holding": "HOLDING",
     "marks": "MARKS",
     "noneSet": "None set",
@@ -2075,7 +2121,14 @@
     "streak": "STREAK",
     "hooks": "HOOKS",
     "steps": "STEPS",
-    "starRaid": { "felled": "FELLED", "count": "{felled}/{goal}", "clock": "TIME" }
+    "starRaid": { "felled": "FELLED", "count": "{felled}/{goal}", "clock": "TIME" },
+    "royale": { "rank": "RANK", "points": "POINTS", "count": "{points}/{threshold}", "tonight": "TONIGHT'S CARD",
+      "card": { "onetype": "One type", "nohit": "No hit taken", "threeturns": "In three turns" } }
+  },
+  "royale": {
+    "won": "Royale: +{points} points.",
+    "wonWithCard": "Royale: +{points} points, and +{bonus} for tonight's card!",
+    "ticket": "You've earned a promotion ticket!"
   },
   "riftToast": {
     "opened": "A rift has opened on {place}! It will close within the hour.",
@@ -2406,6 +2459,12 @@
   },
   "hatching": {
     "eggWatch": "THE EGG WATCH",
+    "watch": {
+      "soon": "Sounds are coming from inside! It's going to hatch any moment now!",
+      "near": "It wobbles now and then. It can't be far from hatching.",
+      "notYet": "What could be inside? It doesn't seem ready to hatch yet.",
+      "long": "It looks as though this Egg will take a long time to hatch."
+    },
     "hatched": "{species} hatched from the Egg!"
   },
   "ceremony": {
@@ -2417,7 +2476,11 @@
     "trainer": "ORIGINAL TRAINER",
     "metAlong": "Met along the way.",
     "hatchedAt": "Hatched at {place}.",
-    "metAt": "Met at {place}, at Lv. {level}."
+    "metAt": "Met at {place}, at Lv. {level}.",
+    "came": {
+      "trade": "Received in a trade, at Lv. {level}.",
+      "stroll": "Met on a stroll, at Lv. {level}."
+    }
   },
   "creditsRoll": {
     "level": "Lv. {level}",
@@ -3472,6 +3535,10 @@
       "festivalGarland": { "sender": "Hau'oli City", "title": "Garland Days", "card": "A pearl for the lei you string next year. Dance one pose for us!" },
       "festivalWoolFair": { "sender": "Wedgehurst", "title": "The Wool Fair", "card": "From the fair's wishing well: a coin that came back with a shine on it." },
       "festivalSheafFeast": { "sender": "Jubilife Village", "title": "The Sheaf Feast", "card": "The first seed of this year's sheaves, saved for the next field." },
+      "festivalMartisor": { "sender": "Ochișoara", "title": "Mărțișor", "card": "A red and white cord for the first days of spring, and a bell to keep the luck in." },
+      "festivalDragobete": { "sender": "Voioasa", "title": "Dragobete", "card": "The day the birds choose their mates. A scale that shines like a promise." },
+      "festivalSanziene": { "sender": "Chipeana", "title": "The Sânziene", "card": "From the fairies' night on the meadows: a feather one of them let fall." },
+      "festivalMaskDances": { "sender": "Șindrilești", "title": "The Mask Dances", "card": "The dancers went round every house. One of them left this at your door." },
       "easter": { "sender": "the Gift Runners", "title": "Easter", "card": "An egg that brings luck, as eggs do this time of year." },
       "christmas": { "sender": "the Gift Runners", "title": "Christmas", "card": "A star for the top of the tree. Merry Christmas!" },
       "valentine": { "sender": "someone", "title": "A card with no name", "card": "Thinking of you." }
@@ -3591,7 +3658,7 @@
         "nightFur": "Night Fur", "umbralClaw": "Umbral Claw", "charmGlitter": "Charm Glitter", "moonRibbon": "Moon Ribbon", "hollowReed": "Hollow Reed", "echoCrystal": "Echo Crystal",
         "quarryStone": "Quarry Stone", "rawOre": "Raw Ore", "timber": "Timber", "amberResin": "Amber Resin",
         "plantFibre": "Plant Fibre", "wildHerbs": "Wild Herbs", "seaShell": "Sea Shell", "coarseSalt": "Coarse Salt",
-        "frostCrystal": "Frost Crystal", "riverClay": "River Clay",
+        "frostCrystal": "Frost Crystal", "riverClay": "River Clay", "frescoFlake": "Fresco Flake",
         "flour": "Flour", "rice": "Rice", "beans": "Beans", "potatoes": "Potatoes", "onions": "Onions",
         "cheese": "Cheese", "butter": "Butter", "oats": "Oats", "tomatoes": "Tomatoes", "spices": "Spices"
       },
@@ -3644,6 +3711,7 @@
         "coarseSalt": "Coarse salt crystals from the tideline.",
         "frostCrystal": "A crystal of frost found where the snow lies deep.",
         "riverClay": "Fine clay that holds its shape when it dries.",
+        "frescoFlake": "A flake of old painted plaster from Zugrava's wall, its blue still bright. The nuns give it in thanks.",
         "flour": "A sack of fine flour for flatbread and batter.",
         "rice": "A bag of short grain rice that cooks up sticky.",
         "beans": "Dried beans that soften slowly in the pot.",
@@ -4046,6 +4114,21 @@
     "dugUpGrown": "You dug up the {sphere}: size {size}. It had grown by {grew}!",
     "nothingAnswers": "Nothing answers nearby...",
     "feetFree": "Your feet go where you tell them again.",
+    "trapHint": {
+      "hole": "Turn this way and that to climb out!",
+      "smoke": "Wipe the smoke away with the arrows!",
+      "rock": "Break the boulder!",
+      "bubbles": "Burst the bubbles!",
+      "leaves": "Hold the button to blow the leaves away!",
+      "fire": "Hold the button to blow the flame out in one breath!",
+      "steering": "Which way is which?"
+    },
+    "alertCall": {
+      "hello": "Hello! Is anybody there?",
+      "goodbye": "Goodbye, everyone!",
+      "union": "Shall we meet at the Union Room?",
+      "over": "Over here! Come over here!"
+    },
     "gotFree": "You got free of the trap!",
     "sphereBuried": "The {sphere} of size {size} was buried.",
     "trapSet": "The {trap} was set.",
@@ -8101,6 +8184,40 @@
       "Hollow": "Hollow of the Day",
       "Peak": "Peak of the Day"
     }
+  },
+  "calus": {
+    "title": "THE CĂLUȘ",
+    "danced": "STEPS",
+    "tally": "{hits} / {needed}",
+    "how": {
+      "steps": "Left and right stamp, up leaps, down clicks the heels.",
+      "beat": "Dance each step as it reaches the gold line, on its beat.",
+      "pass": "Dance {needed} of the {beats} steps to pass."
+    },
+    "start": "Dance",
+    "giveUp": "Stop",
+    "passed": "DANCED!",
+    "failed": "OUT OF STEP",
+    "passedLine": "{hits} steps danced. Toma claps along.",
+    "failedLine": "{hits} steps danced, {needed} wanted.",
+    "goOn": "Go on"
+  },
+  "choir": {
+    "title": "THE CHOIR",
+    "inTime": "IN TIME",
+    "tally": "{hits} / {needed}",
+    "how": {
+      "voices": "Left cues the low voices, up the middle, right the high.",
+      "beat": "Cue each entry as it reaches the white line, on its beat.",
+      "pass": "Cue {needed} of the {cues} entries to keep the chorus in time."
+    },
+    "start": "Begin",
+    "giveUp": "Stop",
+    "passed": "BRAVO!",
+    "failed": "OUT OF TIME",
+    "passedLine": "{hits} entries cued. Lavinia smiles from the wings.",
+    "failedLine": "{hits} entries cued, {needed} wanted.",
+    "goOn": "Go on"
   },
   "loopCatch": {
     "title": "THE LOOP CATCH",

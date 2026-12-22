@@ -15,11 +15,14 @@ script OnEnter
   speaker "Ruxandra"
   say "This is the Hall of Fame. The old kings kept their crowns in this room. We keep our Champions, and the Pokémon who stood with them."
   say "You came all the way from the evening of the tales to here. Let's write your team down, so the tale is told properly."
+  say "And when you have rested: in the forest south-west of Brumari there's a ring of old stones round a sun laid flat. Go and stand in it at dawn."
   endscene
   wait 0.4
   fade out 0.8
   halloffame
   setflag CarpathiaHallOfFame
+  # The hundredth day after it counted from today (plan 46 · CP27: the rival's verse and the greetings at the window)
+  call carpathia_roamers.Settled
   objective carpathiaHome
   call CarpathiaLeagueAfresh
   halloffame show

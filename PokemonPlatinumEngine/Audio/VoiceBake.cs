@@ -37,6 +37,10 @@ public static class VoiceBake
     /// <summary>Words a second a line can be spoken at; outside them the take has gone wrong (a word skipped or repeated, a long gap).</summary>
     public const double SlowestWords = 0.8, FastestWords = 6.0;
 
+    /// <summary>A line of up to <see cref="ShortLine"/> words is cut so close that its pace reads a little higher than a long line's: it may be said at this many words a second.</summary>
+    public const double FastestShortWords = 7.5;
+    public const int ShortLine = 10;
+
     /// <summary>
     /// Cleans a take: <paramref name="samples"/> at <paramref name="rate"/>, mono. <paramref name="text"/> is what it says
     /// (null for no check of its length). The result is at <paramref name="outRate"/> (the DS's rate the game plays voices
@@ -51,7 +55,7 @@ public static class VoiceBake
         int clipped = samples.Count(x => MathF.Abs(x) >= WavDecoder.ClipLevel);
         if (clipped > 0) findings.Add($"it clips ({clipped} samples at full scale)");
         var levels = VoiceSamples.Levels(samples, rate);
-        double floor = levels.OrderBy(l => l).ElementAt(Math.Clamp(levels.Count / 10, 0, levels.Count - 1));
+        double floor = RoomFloor(levels);
         if (floor > VoiceSamples.TooNoisyFloor) findings.Add($"a noise floor of {floor:0} dB");
 
         var x = (float[])samples.Clone();
@@ -63,7 +67,7 @@ public static class VoiceBake
         // The silence at each end: what is quieter than the room's noise plus 12 dB, or 40 dB under the loudest window
         levels = VoiceSamples.Levels(x, rate);
         double peakWindow = levels.Max();
-        floor = levels.OrderBy(l => l).ElementAt(Math.Clamp(levels.Count / 10, 0, levels.Count - 1));
+        floor = RoomFloor(levels);
         double threshold = Math.Max(floor + 12, peakWindow - 40);
         int first = levels.FindIndex(l => l > threshold), last = levels.FindLastIndex(l => l > threshold);
         if (first < 0) return new Result(Array.Empty<float>(), outRate, findings.Append("no voice could be told from the noise").ToList());
@@ -92,6 +96,14 @@ public static class VoiceBake
         return new Result(x, outRate, findings);
     }
 
+    /// <summary>
+    /// A take's noise floor in decibels, from its windows' levels: the fiftieth quietest of them. A room's noise or a
+    /// hiss is under every window, so even the quietest carry it; a spoken line with hardly a pause has only a window or two
+    /// of quiet, and a tenth of its windows up is already the voice (which read as noise, and set the trim so high that it
+    /// could shave a word's soft end).
+    /// </summary>
+    public static double RoomFloor(List<double> levels) => levels.OrderBy(l => l).ElementAt(levels.Count / 50);
+
     /// <summary>Whether a take of <paramref name="seconds"/> can be <paramref name="text"/> spoken at a plausible pace.</summary>
     public static bool Fits(string text, double seconds, out double wordsPerSecond)
     {
@@ -99,7 +111,7 @@ public static class VoiceBake
         // A line of a word or two is said in about a second whatever it is
         wordsPerSecond = words / Math.Max(seconds - 0.25, 0.1);
         if (words <= 2) return seconds is > 0.2 and < 4;
-        return wordsPerSecond is >= SlowestWords and <= FastestWords;
+        return wordsPerSecond >= SlowestWords && wordsPerSecond <= (words <= ShortLine ? FastestShortWords : FastestWords);
     }
 
     /// <summary>A second-order Butterworth high-pass, in place.</summary>

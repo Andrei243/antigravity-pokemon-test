@@ -1,0 +1,61 @@
+{
+  "people": {
+    "rival_road": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      }
+    },
+    "breeder_meadow": {
+      "dialog": {
+        "en": [
+          "My dogs keep the flock, and the flock keeps the meadow. Let's see who keeps you!",
+          "Ha! Good. The road's steep from here: let the pony do the climbing."
+        ],
+        "text": [
+          "Câinii mei păzesc turma, iar turma păzește pajiștea. Hai să vedem cine te păzește pe tine!",
+          "Ha! Bine. De aici drumul e abrupt: lasă poneiul să urce."
+        ]
+      },
+      "before": {
+        "en": [
+          "My dogs keep the flock, and the flock keeps the meadow. Let's see who keeps you!"
+        ],
+        "text": [
+          "Câinii mei păzesc turma, iar turma păzește pajiștea. Hai să vedem cine te păzește pe tine!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Ha! Good. The road's steep from here: let the pony do the climbing."
+        ],
+        "text": [
+          "Ha! Bine. De aici drumul e abrupt: lasă poneiul să urce."
+        ]
+      }
+    },
+    "drover_road": {
+      "name": {
+        "en": [
+          "Drover"
+        ],
+        "text": [
+          "Văcarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Ponies and carts have gone up this road to the pass since before the pass had a name. The rock walls haven't moved for any of them."
+        ],
+        "text": [
+          "Ponei și căruțe urcă pe drumul ăsta spre pas de dinainte ca pasul să aibă nume. Pereții de stâncă nu s-au clintit pentru niciunul."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -1,0 +1,143 @@
+{
+  "people": {
+    "doina_walnut": {
+      "name": {
+        "en": [
+          "Professor Lupescu"
+        ],
+        "text": [
+          "Profesoara Lupescu"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Go on, the whole village is watching. That's what a first battle is for."
+        ],
+        "text": [
+          "Hai, se uită tot satul. Pentru asta e prima luptă."
+        ]
+      }
+    },
+    "rival_walnut": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Under the walnut tree, where my grandfather won his first battle. Ready?"
+        ],
+        "text": [
+          "Sub nucul unde bunicul și-a câștigat prima luptă. Gata?"
+        ]
+      }
+    },
+    "shepherd": {
+      "name": {
+        "en": [
+          "Shepherd"
+        ],
+        "text": [
+          "Cioban"
+        ]
+      }
+    },
+    "rival_farm": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Father's in the yard with the pony. Come and see!"
+        ],
+        "text": [
+          "Tata e în curte cu poneiul. Vino să vezi!"
+        ]
+      }
+    },
+    "fulger": {
+      "name": {
+        "en": [
+          "Fulger"
+        ],
+        "text": [
+          "Fulger"
+        ]
+      }
+    },
+    "fisherman": {
+      "name": {
+        "en": [
+          "Fisherman Toma"
+        ],
+        "text": [
+          "Pescarul Toma"
+        ]
+      }
+    },
+    "old_woman_square": {
+      "name": {
+        "en": [
+          "Old Woman"
+        ],
+        "text": [
+          "Bătrâna"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The walnut tree's older than any of us. They say the first storks of the plain nested in it, before anyone thought of poles."
+        ],
+        "text": [
+          "Nucul e mai bătrân decât oricare dintre noi. Se zice că primele berze ale câmpiei și-au făcut cuib în el, înainte să se gândească cineva la stâlpi."
+        ]
+      }
+    },
+    "child_well": {
+      "name": {
+        "en": [
+          "Little Ana"
+        ],
+        "text": [
+          "Micuța Ana"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I dropped a coin in the well and made a wish. I can't tell you what. It was about a pony."
+        ],
+        "text": [
+          "Am aruncat o monedă în fântână și mi-am pus o dorință. Nu-ți pot spune care. Era despre un ponei."
+        ]
+      }
+    },
+    "farmer_fields": {
+      "name": {
+        "en": [
+          "Farmer"
+        ],
+        "text": [
+          "Țăran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Keep out of the maize unless you've a Pokémon with you. Harciog dig their burrows between the rows, and they don't like visitors."
+        ],
+        "text": [
+          "Nu intra în porumb fără un Pokémon. Harciogii își sapă vizuinile printre rânduri și nu le plac musafirii."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

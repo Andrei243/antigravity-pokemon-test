@@ -1,0 +1,69 @@
+{
+  "people": {
+    "old_shepherd_square": {
+      "name": {
+        "en": [
+          "Old Shepherd"
+        ],
+        "text": [
+          "Ciobanul bătrân"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Vasile and the professor on the next hill argue about the weather every morning. Vasile is right about the wind. The professor is right about everything else."
+        ],
+        "text": [
+          "Vasile și profesorul de pe dealul vecin se ceartă pe vreme în fiecare dimineață. Vasile are dreptate cu vântul. Profesorul, cu tot restul."
+        ]
+      }
+    },
+    "girl_coltul": {
+      "name": {
+        "en": [
+          "Girl"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Up the road past the lake there's a tunnel through the crest. Nobody's gone through it since the storm sat down on top of it."
+        ],
+        "text": [
+          "Pe drum, după lac, e un tunel prin creastă. N-a mai trecut nimeni prin el de când s-a așezat furtuna deasupra."
+        ]
+      }
+    },
+    "stableman_square": {
+      "name": {
+        "en": [
+          "Stableman"
+        ],
+        "text": [
+          "Grăjdarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A Hucul pony! You don't see one carry a rider up the bends every day. They're born on these roads."
+        ],
+        "text": [
+          "Un ponei hutul! Nu vezi în fiecare zi unul urcând serpentinele cu călăreț. Ei se nasc pe drumurile astea."
+        ]
+      }
+    },
+    "rival_foot": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

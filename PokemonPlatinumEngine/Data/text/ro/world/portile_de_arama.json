@@ -1,0 +1,97 @@
+{
+  "people": {
+    "hiker_portile": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumeț"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The river's been cutting this gorge since before there were people to watch it. I've only been walking it since breakfast. Battle?",
+          "The rock wins in the end. Today it was you."
+        ],
+        "text": [
+          "Râul taie defileul ăsta de dinainte să fi fost oameni care să-l privească. Eu îl străbat abia de la micul dejun. O luptă?",
+          "Până la urmă, stânca învinge mereu. Azi ai fost tu."
+        ]
+      },
+      "before": {
+        "en": [
+          "The river's been cutting this gorge since before there were people to watch it. I've only been walking it since breakfast. Battle?"
+        ],
+        "text": [
+          "Râul taie defileul ăsta de dinainte să fi fost oameni care să-l privească. Eu îl străbat abia de la micul dejun. O luptă?"
+        ]
+      },
+      "after": {
+        "en": [
+          "The rock wins in the end. Today it was you."
+        ],
+        "text": [
+          "Până la urmă, stânca învinge mereu. Azi ai fost tu."
+        ]
+      }
+    },
+    "ranger_portile": {
+      "name": {
+        "en": [
+          "Pokémon Ranger"
+        ],
+        "text": [
+          "Ranger Pokémon"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The vultures nest high on these walls and the bats sleep in their cracks. I keep an eye on them all. And on you!",
+          "You're welcome in the gorge. Just keep your voice down near the cliffs."
+        ],
+        "text": [
+          "Vulturii își fac cuiburile sus pe pereții ăștia, iar liliecii dorm în crăpăturile lor. Eu am grijă de toți. Și de tine!",
+          "Ești binevenit în defileu. Numai vorbește mai încet lângă stânci."
+        ]
+      },
+      "before": {
+        "en": [
+          "The vultures nest high on these walls and the bats sleep in their cracks. I keep an eye on them all. And on you!"
+        ],
+        "text": [
+          "Vulturii își fac cuiburile sus pe pereții ăștia, iar liliecii dorm în crăpăturile lor. Eu am grijă de toți. Și de tine!"
+        ]
+      },
+      "after": {
+        "en": [
+          "You're welcome in the gorge. Just keep your voice down near the cliffs."
+        ],
+        "text": [
+          "Ești binevenit în defileu. Numai vorbește mai încet lângă stânci."
+        ]
+      }
+    },
+    "stonecarver_portile": {
+      "name": {
+        "en": [
+          "Stonecarver"
+        ],
+        "text": [
+          "Cioplitorul în piatră"
+        ]
+      }
+    },
+    "painter_portile": {
+      "name": {
+        "en": [
+          "Painter"
+        ],
+        "text": [
+          "Pictorița"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

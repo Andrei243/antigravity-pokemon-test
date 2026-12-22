@@ -1,7 +1,8 @@
 # Voioasa Gym (plan 46 · CP24): Lavinia Cântărescu's, the Sound gym on the stage of the capital's opera, the first
-# soprano who sang Doina's collected tunes there before she ever battled anyone, and the rival's idol. Her test, leading
-# a chorus of Pokémon in time through a song (a rhythm task with plan 12 · Q24's timing assist), is owed (the chapters'
-# section 4); her battle is here. The gyms are taken in any order (decision 8): her team is scaled to the badges the
+# soprano who sang Doina's collected tunes there before she ever battled anyone, and the rival's idol. Her test (the
+# chapters' section 4, built in CP24's second sitting) is leading a chorus of Pokémon in time through a song before she
+# battles (`choir go`, with plan 12 · Q24's timing assist): led once, it is never asked again (FLAG_CARPATHIA_CHOIR_LED),
+# and a song lost may be led again at once by speaking to her; her battle is here. The gyms are taken in any order (decision 8): her team is scaled to the badges the
 # challenger holds, the first three won at 15, 22 and 29 and the fourth to the eighth at 35 to 57
 # (Data/world/carpathia/trainers.json: carpathia_cantarescu_b0 to _b7), Tambalon her ace from the fifth. After the badge
 # the chorus goes home and she sings the Miorița's tale on the empty stage, as the chapters' table has it. The lines are
@@ -22,6 +23,7 @@ script Leader
   face cantarescu player
   speaker cantarescu "Lavinia"
   if badge sound goto Won
+  call Choir
   scene "Lavinia"
   say "You walked onto my stage in the middle of the second act. Nobody does that. I rather like it."
   say "I'm Lavinia Cântărescu. I sing here, and I battle here, and I don't really see the difference."
@@ -75,5 +77,36 @@ label Beaten
   endscene
   end
 label Won
+  # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): a rematch at 62 to 64, once a day
+  if flag CarpathiaHallOfFame goto Rematch
+label Calm
   say "Come to a performance some evening. Sit at the back. The sound is better there, whatever the tickets say."
+  end
+label Rematch
+  if flag FLAG_DAILY_CARPATHIA_CANTARESCU_REMATCH goto Calm
+  ask "There's an encore owed, Champion. The hall's empty and the acoustics are perfect. Shall we?"
+  if no goto Calm
+  battle self as "carpathia_cantarescu_rematch"
+  say "Bravo. The stage is yours again tomorrow, if you want it."
+  setflag FLAG_DAILY_CARPATHIA_CANTARESCU_REMATCH
+  end
+
+
+script Choir
+  if flag FLAG_CARPATHIA_CHOIR_LED goto Done
+  speaker cantarescu "Lavinia"
+  say "Before we battle, my chorus wants a conductor. They sing well enough. They only need someone to bring them in on time."
+  ask "Low voices left, middle up, high right, each on its beat. Will you take the baton?"
+  if no goto Refused
+  choir go
+  if result == 0 goto Lost
+  say "Every entry on the beat! The chorus is in love with you. Now then, the duet."
+  setflag FLAG_CARPATHIA_CHOIR_LED
+label Done
+  return
+label Refused
+  say "The chorus will wait. They're very patient, for singers. Come back when you're ready to lead them."
+  end
+label Lost
+  say "Ah, they ran away from you in the second verse. It happens to every conductor once. Speak to me when you'd try again."
   end

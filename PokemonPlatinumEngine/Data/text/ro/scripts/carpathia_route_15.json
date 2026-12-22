@@ -1,0 +1,106 @@
+{
+  "WestGate": [
+    {
+      "en": [
+        "River Warden"
+      ],
+      "text": [
+        "Paznicul râului"
+      ]
+    },
+    {
+      "en": [
+        "Hold on there. The river road's no place to wander on your own, not with the water this high and the gorge so close."
+      ],
+      "text": [
+        "Stai așa. Drumul râului nu-i loc de hoinărit de unul singur, nu cu apa atât de mare și cu defileul atât de aproape."
+      ]
+    },
+    {
+      "en": [
+        "Get yourself a proper send-off from the professors first. Once they say you're ready, the road west is yours."
+      ],
+      "text": [
+        "Lasă întâi profesorii să te pornească la drum cum se cuvine. După ce zic ei că ești gata, drumul spre vest e al tău."
+      ]
+    }
+  ],
+  "Warden": [
+    {
+      "en": [
+        "River Warden"
+      ],
+      "text": [
+        "Paznicul râului"
+      ]
+    },
+    {
+      "en": [
+        "I keep an eye on the river for the village. When it rises, it rises fast, and someone has to tell the children to stay off the bank."
+      ],
+      "text": [
+        "Eu păzesc râul pentru sat. Când crește, crește repede, și cineva trebuie să le spună copiilor să stea departe de mal."
+      ]
+    },
+    {
+      "en": [
+        "West along the bank to the old bridge, then over and on into the gorge. Porțile de Aramă, the brass gates. Look up at the north cliff when you get there."
+      ],
+      "text": [
+        "Spre vest, pe mal, până la podul vechi, apoi dincolo și mai departe în defileu. Porțile de Aramă. Când ajungi acolo, uită-te în sus la faleza de nord."
+      ]
+    }
+  ],
+  "Fisherwoman": [
+    {
+      "en": [
+        "Fisherwoman"
+      ],
+      "text": [
+        "Pescărița"
+      ]
+    },
+    {
+      "en": [
+        "Forty years I've fished this bank, and every spring the river brings something new down out of the gorge."
+      ],
+      "text": [
+        "De patruzeci de ani pescuiesc pe malul ăsta, și în fiecare primăvară râul aduce ceva nou din defileu."
+      ]
+    },
+    {
+      "en": [
+        "Last week it was this, tangled in my net. A ball's no use to an old woman with no Pokémon. You take it."
+      ],
+      "text": [
+        "Săptămâna trecută a adus asta, încurcată în plasa mea. La ce-i trebuie o bilă unei bătrâne fără Pokémon? Ia-o tu."
+      ]
+    },
+    {
+      "en": [
+        "If you see the king in the cliff, give him my greetings. My grandmother said he keeps the floods away. He hasn't kept away many."
+      ],
+      "text": [
+        "Dacă-l vezi pe regele din stâncă, salută-l din partea mea. Bunica zicea că el ține departe viiturile. Nu prea multe a ținut."
+      ]
+    }
+  ],
+  "Shepherd": [
+    {
+      "en": [
+        "Shepherd"
+      ],
+      "text": [
+        "Cioban"
+      ]
+    },
+    {
+      "en": [
+        "The sheep go up on the hills in the morning and come down to drink in the evening. I just stand here and count them, both ways."
+      ],
+      "text": [
+        "Oile urcă pe dealuri dimineața și coboară să bea apă seara. Eu doar stau aici și le număr, la dus și la întors."
+      ]
+    }
+  ]
+}

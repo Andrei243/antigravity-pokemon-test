@@ -1,0 +1,87 @@
+{
+  "people": {
+    "lemnaru_gate": {
+      "name": {
+        "en": [
+          "Toma"
+        ],
+        "text": [
+          "Toma"
+        ]
+      }
+    },
+    "ranger_old_forest": {
+      "name": {
+        "en": [
+          "Pokémon Ranger"
+        ],
+        "text": [
+          "Ranger Pokémon"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Keep to the path! The old forest doesn't like strangers who wander. But it doesn't mind a battle.",
+          "The trees here are older than the villages. Some say older than the tales."
+        ],
+        "text": [
+          "Ține-te de potecă! Codrul bătrân nu-i iubește pe străinii care rătăcesc. Dar o luptă nu-l deranjează.",
+          "Copacii de aici sunt mai bătrâni decât satele. Unii zic că mai bătrâni decât poveștile."
+        ]
+      },
+      "before": {
+        "en": [
+          "Keep to the path! The old forest doesn't like strangers who wander. But it doesn't mind a battle."
+        ],
+        "text": [
+          "Ține-te de potecă! Codrul bătrân nu-i iubește pe străinii care rătăcesc. Dar o luptă nu-l deranjează."
+        ]
+      },
+      "after": {
+        "en": [
+          "The trees here are older than the villages. Some say older than the tales."
+        ],
+        "text": [
+          "Copacii de aici sunt mai bătrâni decât satele. Unii zic că mai bătrâni decât poveștile."
+        ]
+      }
+    },
+    "mushroom_picker_old_forest": {
+      "name": {
+        "en": [
+          "Mushroom Picker"
+        ],
+        "text": [
+          "Culegătoarea de ciuperci"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I pick here every autumn, and every autumn I leave the biggest mushroom for the forest's mother. You don't take the last of anything in Codrul Bătrân."
+        ],
+        "text": [
+          "Culeg aici în fiecare toamnă și în fiecare toamnă las cea mai mare ciupercă pentru muma pădurii. În Codrul Bătrân nu iei ultimul din nimic."
+        ]
+      }
+    },
+    "mumapadura_gate": {
+      "name": {
+        "en": [
+          "Mumapădure"
+        ],
+        "text": [
+          "Mumapădure"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "..."
+        ],
+        "text": [
+          "..."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

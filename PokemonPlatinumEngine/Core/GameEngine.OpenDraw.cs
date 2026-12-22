@@ -7,6 +7,7 @@ using PokemonPlatinumEngine.Graphics;
 using PokemonPlatinumEngine.Graphics.OpenWorld;
 using PokemonPlatinumEngine.OpenWorld;
 using PokemonPlatinumEngine.Overworld;
+using Raylib_cs;
 
 namespace PokemonPlatinumEngine.Core;
 
@@ -70,6 +71,9 @@ public partial class GameEngine
     {
         if (flow.Open is not { } open) return;
         openFrameSeconds = dt;
+        // The grid's camera rig is moved on by the grid's renderer, which an open map never runs: its bars, lens and
+        // slow motion are moved on here instead, or a scene's letterbox never comes in (plan 46 · CP27, the sanctuary)
+        world.Camera.Advance(dt);
         bool theirs = flow.State == GameState.Overworld && !ScriptRunning && !flow.StartMenu.IsActive;
         if (theirs)
         {
@@ -182,7 +186,17 @@ public partial class GameEngine
         return new OpenScene(open.Map, V(feet), yaw, pose, OpenPlayerLook,
             V(eye), V(target), world.HeldHour ?? GameClock.Hour, OpenWeatherHere(open), (float)openUnderRock.Share, FrameClock.Now,
             body.Stance == OpenStance.Swimming, (float)openCamera.RideLens(OrbitCamera.LensFor(world.Camera.Lens)), figures, OpenWalkersOf(open, figures),
-            mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, SeasonOnOpen(open.Map), bike);
+            mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, SeasonOnOpen(open.Map), bike, OpenEffectsNow());
+    }
+
+    private readonly List<Graphics.SceneQuad> openEffects = new();
+
+    /// <summary>The scene's effects lit at markers now, in metres (plan 46 · CP24); null while none is, as most frames.</summary>
+    private IReadOnlyList<Graphics.SceneQuad>? OpenEffectsNow()
+    {
+        openEffects.Clear();
+        world.Life.OpenQuads(openEffects, Graphics.OpenWorld.OpenRenderer.EffectMetresPerTile);
+        return openEffects.Count == 0 ? null : openEffects;
     }
 
     // The distance the bike has been ridden on land, which turns its wheels and its crank
@@ -355,7 +369,20 @@ public partial class GameEngine
     private void DrawTheField(SceneRipple ripple = default)
     {
         // Over the whole canvas, where the window is another shape than 16:9 (rulings, "Other shapes of screen")
-        if (flow.Open != null && openRenderer != null) Canvas2D.Draw((w, h) => openRenderer.DrawToScreen(w, h, ripple));
+        if (flow.Open != null && openRenderer != null)
+        {
+            // (plan 46 · CP27) A scene's whole-picture effects in an open map: its ripple, and a burst's white flash over the
+            // picture, as the grid's composite draws them (the effects' pieces in the world are the grid's alone)
+            var own = world.Life.Ripple;
+            if (Accessibility.ReduceMotion) ripple = default; // as the grid's composite (plan 12 · Q9)
+            var wavers = ripple.Reach > own.Reach ? ripple : own;
+            float flash = world.Life.Flash;
+            Canvas2D.Draw((w, h) =>
+            {
+                openRenderer.DrawToScreen(w, h, wavers);
+                if (flash > 0f) Raylib.DrawRectangle(0, 0, w, h, new Color(255, 255, 255, (int)(flash * 255f)));
+            });
+        }
         else Canvas2D.Draw((w, h) => world.DrawToScreen(w, h, ripple));
     }
 

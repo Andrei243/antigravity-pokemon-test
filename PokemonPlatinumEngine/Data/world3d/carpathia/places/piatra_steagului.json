@@ -1,0 +1,117 @@
+{
+  // Piatra Steagului (plan 46 · CP27), the Dacian sanctuary: a clearing in the forest on the west mountains' plateau,
+  // down a forest path from Brumari's square (roads.json), a ring of andesite posts round the sun laid flat as a disc of
+  // rays, and three carved blocks on the ring's north side where the draco banner's tale is cut (style guide,
+  // "Monuments", "The Dacian sanctuary"; our own, no real site copied). Ruxandra names it in the Hall of Fame; the way in
+  // and the forest's wild Pokémon wait for the region's Champion (CarpathiaHallOfFame); at dawn Stindrac coils down onto
+  // the disc (the chapters' A-3). Scripts: Data/scripts/piatra_steagului.txt
+  "markers": [
+    { "name": "sanctuary_path", "at": [-972, 64, -110], "yaw": 180 },
+    { "name": "sanctuary_clearing", "at": [-975, 64, -90], "yaw": 180 },
+    { "name": "sun_disc", "at": [-975, 64.3, -70], "yaw": 180 },
+    { "name": "carved_stones", "at": [-975, 64, -77], "yaw": 0 }
+  ],
+  "triggers": [
+    // The way into the sanctuary, shut until the player is the region's Champion
+    { "name": "the_sanctuary_way", "cylinder": { "at": [-975, -70], "radius": 34, "bottom": 58, "top": 80 }, "script": "SanctuaryWay" },
+    // A-3: the draco banner's tale cut on the carved blocks, read from before them
+    { "name": "the_carved_blocks", "box": { "min": [-983, 62, -78.4], "max": [-967, 68, -76.4] }, "script": "DracoCarvings" },
+    // A-3: at dawn, Stindrac on the sun-disc
+    { "name": "the_sun_disc", "cylinder": { "at": [-975, -70], "radius": 3.5, "bottom": 62, "top": 68 }, "script": "SunDisc" },
+    // A-4: the rival's verse at dusk, a hundred days after the Hall of Fame or with both roamers caught
+    { "name": "the_clearing_at_dusk", "cylinder": { "at": [-975, -90], "radius": 6, "bottom": 58, "top": 80 }, "script": "RivalVerse" }
+  ],
+  "zones": [
+    {
+      "name": "sanctuary_forest",
+      "polygon": [[-1040, -140], [-900, -140], [-900, -10], [-1040, -10]],
+      "minY": 58, "maxY": 90,
+      "slots": [
+        { "species": "Lupodac", "minLevel": 58, "maxLevel": 62, "weight": 20 },
+        { "species": "Stejaron", "minLevel": 58, "maxLevel": 62, "weight": 20 },
+        { "species": "Hribarde", "minLevel": 58, "maxLevel": 61, "weight": 15 },
+        { "species": "Cerbanor", "minLevel": 59, "maxLevel": 62, "weight": 15, "time": "Day" },
+        { "species": "Vulpoi", "minLevel": 59, "maxLevel": 62, "weight": 15, "time": "Night" },
+        { "species": "Clopotitan", "minLevel": 60, "maxLevel": 63, "weight": 15 }
+      ],
+      "density": 3, "cap": 4, "openedBy": "CarpathiaHallOfFame"
+    }
+  ],
+  "solids": [
+    // Each solid is drawn by the monument of its box (below): the sun-disc a step to walk onto, the carved blocks, and
+    // the posts of the stone circle one by one where the monument sets them
+    { "name": "the sun-disc", "min": [-977.1, 63, -72.1], "max": [-972.9, 64.3, -67.9] },
+    { "name": "a carved block, west", "min": [-982, 63, -80], "max": [-978, 64.9, -79] },
+    { "name": "a carved block, middle", "min": [-977, 63, -80], "max": [-973, 64.9, -79] },
+    { "name": "a carved block, east", "min": [-972, 63, -80], "max": [-968, 64.9, -79] },
+    { "name": "a post of the stone circle", "min": [-975.3, 63, -56.7], "max": [-974.7, 65.2, -56.1] },
+    { "name": "a post of the stone circle", "min": [-973.12, 63, -56.88], "max": [-972.52, 65.2, -56.28] },
+    { "name": "a post of the stone circle", "min": [-970.99, 63, -57.4], "max": [-970.39, 65.2, -56.8] },
+    { "name": "a post of the stone circle", "min": [-968.98, 63, -58.26], "max": [-968.38, 65.2, -57.66] },
+    { "name": "a post of the stone circle", "min": [-967.13, 63, -59.43], "max": [-966.53, 65.2, -58.83] },
+    { "name": "a post of the stone circle", "min": [-965.49, 63, -60.88], "max": [-964.89, 65.2, -60.28] },
+    { "name": "a post of the stone circle", "min": [-964.11, 63, -62.57], "max": [-963.51, 65.2, -61.97] },
+    { "name": "a post of the stone circle", "min": [-963.01, 63, -64.47], "max": [-962.41, 65.2, -63.87] },
+    { "name": "a post of the stone circle", "min": [-962.24, 63, -66.52], "max": [-961.64, 65.2, -65.92] },
+    { "name": "a post of the stone circle", "min": [-961.8, 63, -68.66], "max": [-961.2, 65.2, -68.06] },
+    { "name": "a post of the stone circle", "min": [-961.71, 63, -70.85], "max": [-961.11, 65.2, -70.25] },
+    { "name": "a post of the stone circle", "min": [-961.97, 63, -73.02], "max": [-961.37, 65.2, -72.42] },
+    { "name": "a post of the stone circle", "min": [-962.58, 63, -75.12], "max": [-961.98, 65.2, -74.52] },
+    { "name": "a post of the stone circle", "min": [-963.52, 63, -77.1], "max": [-962.92, 65.2, -76.5] },
+    { "name": "a post of the stone circle", "min": [-964.77, 63, -78.9], "max": [-964.17, 65.2, -78.3] },
+    { "name": "a post of the stone circle", "min": [-966.28, 63, -80.48], "max": [-965.68, 65.2, -79.88] },
+    { "name": "a post of the stone circle", "min": [-968.03, 63, -81.79], "max": [-967.43, 65.2, -81.19] },
+    { "name": "a post of the stone circle", "min": [-969.97, 63, -82.81], "max": [-969.37, 65.2, -82.21] },
+    { "name": "a post of the stone circle", "min": [-972.05, 63, -83.5], "max": [-971.45, 65.2, -82.9] },
+    { "name": "a post of the stone circle", "min": [-974.21, 63, -83.86], "max": [-973.61, 65.2, -83.26] },
+    { "name": "a post of the stone circle", "min": [-976.39, 63, -83.86], "max": [-975.79, 65.2, -83.26] },
+    { "name": "a post of the stone circle", "min": [-978.55, 63, -83.5], "max": [-977.95, 65.2, -82.9] },
+    { "name": "a post of the stone circle", "min": [-980.63, 63, -82.81], "max": [-980.03, 65.2, -82.21] },
+    { "name": "a post of the stone circle", "min": [-982.57, 63, -81.79], "max": [-981.97, 65.2, -81.19] },
+    { "name": "a post of the stone circle", "min": [-984.32, 63, -80.48], "max": [-983.72, 65.2, -79.88] },
+    { "name": "a post of the stone circle", "min": [-985.83, 63, -78.9], "max": [-985.23, 65.2, -78.3] },
+    { "name": "a post of the stone circle", "min": [-987.08, 63, -77.1], "max": [-986.48, 65.2, -76.5] },
+    { "name": "a post of the stone circle", "min": [-988.02, 63, -75.12], "max": [-987.42, 65.2, -74.52] },
+    { "name": "a post of the stone circle", "min": [-988.63, 63, -73.02], "max": [-988.03, 65.2, -72.42] },
+    { "name": "a post of the stone circle", "min": [-988.89, 63, -70.85], "max": [-988.29, 65.2, -70.25] },
+    { "name": "a post of the stone circle", "min": [-988.8, 63, -68.66], "max": [-988.2, 65.2, -68.06] },
+    { "name": "a post of the stone circle", "min": [-988.36, 63, -66.52], "max": [-987.76, 65.2, -65.92] },
+    { "name": "a post of the stone circle", "min": [-987.59, 63, -64.47], "max": [-986.99, 65.2, -63.87] },
+    { "name": "a post of the stone circle", "min": [-986.49, 63, -62.57], "max": [-985.89, 65.2, -61.97] },
+    { "name": "a post of the stone circle", "min": [-985.11, 63, -60.88], "max": [-984.51, 65.2, -60.28] },
+    { "name": "a post of the stone circle", "min": [-983.47, 63, -59.43], "max": [-982.87, 65.2, -58.83] },
+    { "name": "a post of the stone circle", "min": [-981.62, 63, -58.26], "max": [-981.02, 65.2, -57.66] },
+    { "name": "a post of the stone circle", "min": [-979.61, 63, -57.4], "max": [-979.01, 65.2, -56.8] },
+    { "name": "a post of the stone circle", "min": [-977.48, 63, -56.88], "max": [-976.88, 65.2, -56.28] }
+  ],
+  "monuments": [
+    { "name": "the stone circle", "kind": "stoneCircle", "min": [-989, 63, -84], "max": [-961, 65.2, -56] },
+    { "name": "the sun-disc", "kind": "sunDisc", "min": [-978, 63, -73], "max": [-972, 64.3, -67] },
+    { "name": "a carved block, west", "kind": "carvedBlock", "min": [-982, 63, -80], "max": [-978, 64.9, -79] },
+    { "name": "a carved block, middle", "kind": "carvedBlock", "min": [-977, 63, -80], "max": [-973, 64.9, -79] },
+    { "name": "a carved block, east", "kind": "carvedBlock", "min": [-972, 63, -80], "max": [-968, 64.9, -79] }
+  ],
+  "people": [
+    // A-3: the war banner come down onto the disc at dawn, for the length of its scene
+    {
+      "name": "stindrac_disc", "at": [-975, 64.3, -70], "yaw": 0, "species": "Stindrac", "script": "SunDisc",
+      "shownBy": "FLAG_CARPATHIA_STINDRAC_DOWN"
+    },
+    // A-4: the rival on the sun-disc's edge at dusk, for the length of his verse
+    {
+      "name": "rival_sanctuary", "at": [-975, 64, -73], "yaw": 0, "look": "Rival:ilinca:radu", "displayName": "{rival}",
+      "script": "RivalVerse", "shownBy": "FLAG_CARPATHIA_RIVAL_AT_SANCTUARY"
+    },
+    // After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7): Măiastra on the carved stones for the length of her meeting
+    {
+      "name": "maiastra_stones", "at": [-975, 64, -78], "yaw": 180, "species": "Maiastra", "displayName": "Măiastra",
+      "lines": ["..."], "shownBy": "FLAG_CARPATHIA_MAIASTRA_DOWN"
+    }
+  ],
+  "groves": [
+    { "name": "the beeches west of the sanctuary", "polygon": [[-1040, -138], [-1002, -138], [-1002, -12], [-1040, -12]], "spacing": 6, "fill": 0.85, "pines": 0.3, "size": [1.1, 1.5], "seed": 2701, "trunks": true },
+    { "name": "the firs east of the sanctuary", "polygon": [[-950, -128], [-902, -128], [-902, -12], [-950, -12]], "spacing": 6, "fill": 0.8, "pines": 0.7, "size": [1.1, 1.5], "seed": 2703, "trunks": true },
+    { "name": "the beeches south of the sanctuary", "polygon": [[-1000, -42], [-952, -42], [-952, -12], [-1000, -12]], "spacing": 6, "fill": 0.85, "pines": 0.3, "size": [1.1, 1.5], "seed": 2705, "trunks": true },
+    { "name": "the beeches west of the path", "polygon": [[-1000, -136], [-984, -136], [-984, -98], [-1000, -98]], "spacing": 6, "fill": 0.8, "pines": 0.4, "size": [1.0, 1.4], "seed": 2707, "trunks": true }
+  ]
+}

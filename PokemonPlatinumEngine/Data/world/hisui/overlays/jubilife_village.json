@@ -11,6 +11,8 @@
   "bgmTrack": "hisui/jubilife_village",
   "trees": "Pine",
   "architecture": "Hisuian",
+  // Butterflies over its grass by day and fireflies after dark (plan 23 · Z17, life; style guide, "Life in a village's air")
+  "airLife": true,
   "doors": [
     { "warp": 0, "map": "JubilifeVillage_GalaxyHall", "x": 8, "y": 11, "facing": "Up" },
     { "warp": 1, "map": "JubilifeVillage_Quarters", "x": 4, "y": 7, "facing": "Up" },
@@ -18,7 +20,9 @@
     { "warp": 3, "map": "JubilifeVillage_GeneralStore", "x": 5, "y": 7, "facing": "Up" },
     { "warp": 5, "map": "JubilifeVillage_Clothier", "x": 5, "y": 7, "facing": "Up" }
   ],
-  "locked": [ 4, 6 ],
+  // The craftworks, the photography studio, and since plan 23 · Z17's life the bathhouse and the smithy (warps 7 and 8),
+  // shut until a later session builds their rooms
+  "locked": [ 4, 6, 7, 8 ],
   "triggers": [
     { "script": "Welcome", "x": 46, "z": 60, "width": 4, "depth": 1, "variable": "VAR_HISUI_STORY", "value": 3 }
   ],
@@ -49,8 +53,59 @@
       "name": "Old Woman",
       "npcType": "old_woman",
       "dialog": [ "Most of us crossed the sea to get here. Some folk still lock their doors when a Pokémon walks past." ]
-    }
+    },
+    // Plan 23 · Z17, life: the village at work, our words: the market's two stallholders, the smith and his Machop, the
+    // bathhouse keeper, a washerwoman, a child at the pond, a villager on Floaro Main Street, a farmhand and an elder by
+    // the well, and the Pokémon the villagers keep (rabbits in their pen, a Starly, a Shinx, a Pachirisu, a Wurmple)
+    "stallholder": { "name": "Stallholder", "npcType": "hisui_stallholder", "still": true,
+      "dialog": [ "Apples from the orchard, greens from the gardens! Fresh this morning, or my name isn't on the stall." ] },
+    "potter": { "name": "Potter", "npcType": "hisui_potter", "still": true,
+      "dialog": [ "Every pot in the village came off my wheel. The clay by the river is good, if a Wooper doesn't sit in it first." ] },
+    "smith": { "name": "Smith", "npcType": "hisui_smith", "still": true,
+      "dialog": [ "Nails, hinges, a plough's share... the fire never gets a day off. Neither does my Machop, the poor lad." ] },
+    "bath_keeper": { "name": "Bathhouse Keeper", "npcType": "hisui_bath_keeper", "still": true,
+      "dialog": [ "The bathhouse isn't open yet. Once the stove is mended, there's nothing like hot water after a day in the wilds." ] },
+    "washer": { "name": "Washerwoman", "npcType": "hisui_washer", "still": true,
+      "dialog": [ "The Survey Corps come back with half the Fieldlands on their trousers. Good thing the sun dries quick up here." ] },
+    "pond_child": { "name": "Girl", "npcType": "hisui_child", "still": true,
+      "dialog": [ "I'm waiting for a Magikarp to jump. Grandpa says they can't do anything else, so it has to be soon!" ] },
+    "walker": { "name": "Villager", "npcType": "hisui_villager",
+      "dialog": [ "Floaro Main Street, they call it! A grand name for a muddy lane, but give it time. Give it a hundred years." ] },
+    "farmhand": { "name": "Farmhand", "npcType": "hisui_farmhand",
+      "dialog": [ "Hay for the pastures, hay for the beds, hay in my boots. I've stopped asking where it all goes." ] },
+    "elder": { "name": "Elder", "npcType": "hisui_elder", "still": true,
+      "dialog": [ "We dug this well the first summer, before there was a single roof. Water first, the old saying goes. Then walls." ] },
+    "pen_buneary_1": { "name": "Buneary", "npcType": "Pokemon", "species": "Buneary", "script": "Pokemon", "dialog": [ "Buneary: Bun! Its ears twitch at every sound." ] },
+    "pen_buneary_2": { "name": "Buneary", "npcType": "Pokemon", "species": "Buneary", "script": "Pokemon", "dialog": [ "Buneary: Neary! It nibbles a carrot top." ] },
+    "street_starly": { "name": "Starly", "npcType": "Pokemon", "species": "Starly", "script": "Pokemon", "dialog": [ "Starly: Chirp! It pecks at grain dropped from the market." ] },
+    "yard_shinx": { "name": "Shinx", "npcType": "Pokemon", "species": "Shinx", "script": "Pokemon", "dialog": [ "Shinx: Rrrinx! Its fur crackles. It wants to play." ] },
+    "smithy_machop": { "name": "Machop", "npcType": "Pokemon", "species": "Machop", "script": "Pokemon", "still": true, "dialog": [ "Machop: Mah! It carries an armful of firewood for the forge." ] },
+    "tree_pachirisu": { "name": "Pachirisu", "npcType": "Pokemon", "species": "Pachirisu", "script": "Pokemon", "dialog": [ "Pachirisu: Chipa! It has hidden an acorn somewhere and forgotten where." ] },
+    "farm_wurmple": { "name": "Wurmple", "npcType": "Pokemon", "species": "Wurmple", "script": "Pokemon", "dialog": [ "Wurmple: Wurm... It munches on a cabbage leaf. The farmer won't be pleased." ] }
   },
+  // Plan 23 · Z17, life (style guide, "Props", "Hisui's village"): the market's stalls along Floaro Main Street, the well
+  // and the bell post by Galaxy Hall, hay by the farm and in the pasture, the dyer's rack, two lines of washing, firewood
+  // by the smithy and the bathhouse, the smith's forge and a pile of crates by the general store
+  "props": [
+    { "type": "MarketStall", "x": 62, "y": 21, "width": 2, "depth": 1 },
+    { "type": "MarketStall", "x": 66, "y": 21, "width": 2, "depth": 1 },
+    { "type": "MarketStall", "x": 70, "y": 21, "width": 2, "depth": 1 },
+    { "type": "VillageWell", "x": 40, "y": 21, "width": 1, "depth": 1 },
+    { "type": "BellPost", "x": 45, "y": 21, "width": 1, "depth": 1 },
+    { "type": "HayStack", "x": 37, "y": 13, "width": 1, "depth": 1 },
+    { "type": "HayStack", "x": 38, "y": 13, "width": 1, "depth": 1 },
+    { "type": "HayStack", "x": 36, "y": 46, "width": 1, "depth": 1 },
+    { "type": "HayStack", "x": 37, "y": 46, "width": 1, "depth": 1 },
+    { "type": "HayStack", "x": 22, "y": 56, "width": 1, "depth": 1 },
+    { "type": "DryingRack", "x": 56, "y": 40, "width": 2, "depth": 1 },
+    { "type": "LaundryLine", "x": 63, "y": 45, "width": 3, "depth": 1 },
+    { "type": "LaundryLine", "x": 20, "y": 32, "width": 3, "depth": 1 },
+    { "type": "Firewood", "x": 26, "y": 34, "width": 1, "depth": 1 },
+    { "type": "Firewood", "x": 26, "y": 35, "width": 1, "depth": 1 },
+    { "type": "Firewood", "x": 73, "y": 16, "width": 1, "depth": 1 },
+    { "type": "Forge", "x": 19, "y": 35, "width": 1, "depth": 1 },
+    { "type": "Crates", "x": 38, "y": 32, "width": 1, "depth": 1 }
+  ],
   "signs": {
     "VillageSign": "Jubilife Village\nThe Galaxy Team's home in the land of Hisui",
     "GateSign": "Front Gate\nNorth: the Obsidian Fieldlands\nOnly members of the Galaxy Team may pass."

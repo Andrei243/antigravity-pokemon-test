@@ -224,6 +224,15 @@ public sealed class OpenWildField
     public bool OursOpen { get; set; }
 
     /// <summary>
+    /// Whether a story's flag is set (plan 46 · CP27; the engine's, from the story): a zone that waits for a flag
+    /// (<see cref="OpenZone.OpenedBy"/>) brings nothing out until it is. Null, every zone is open, as a tool's field is.
+    /// </summary>
+    public Func<string, bool>? FlagSet { get; set; }
+
+    /// <summary>Whether a zone is open now: it waits for no flag, or its flag is set.</summary>
+    public bool IsOpen(OpenZone zone) => zone.OpenedBy == null || FlagSet == null || FlagSet(zone.OpenedBy);
+
+    /// <summary>
     /// The season the zones' tables are read in (plan 46 · CP16; the engine's, where the region has seasons), null where
     /// it has none, which reads them as in spring.
     /// </summary>
@@ -307,7 +316,8 @@ public sealed class OpenWildField
             }
 
         if (mayAct)
-            foreach (var zone in map.Zones) Spawn(map, zone, player);
+            foreach (var zone in map.Zones)
+                if (IsOpen(zone)) Spawn(map, zone, player);
         // The rustling grass (plan 33 · GL2): a patch stilled once its time is up or the player is far, and a zone that has
         // none shaking may start one
         for (int i = rustles.Count - 1; i >= 0; i--)
@@ -315,7 +325,7 @@ public sealed class OpenWildField
                 rustles.RemoveAt(i);
         if (mayAct)
             foreach (var zone in map.Zones)
-                if (zone.Rustle.Count > 0) Rustling(map, zone, player);
+                if (zone.Rustle.Count > 0 && IsOpen(zone)) Rustling(map, zone, player);
 
         // Whether the player runs this tick: farther than a walk's stride between their last two ticks
         long stride = (long)(OpenBody.WalkSpeed * 1.2 * OpenPos.PerMetre / OpenClock.TicksPerSecond);

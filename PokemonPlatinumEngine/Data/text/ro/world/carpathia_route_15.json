@@ -1,0 +1,143 @@
+{
+  "people": {
+    "river_warden": {
+      "name": {
+        "en": [
+          "River Warden"
+        ],
+        "text": [
+          "Paznicul râului"
+        ]
+      }
+    },
+    "fisherman_route_15": {
+      "name": {
+        "en": [
+          "Fisherman"
+        ],
+        "text": [
+          "Pescar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The great river comes in from the gorge cold and fast. The fish that live in it have to be tough. So do mine!",
+          "Tough, but not tough enough. Back to the reeds with you, lads."
+        ],
+        "text": [
+          "Râul cel mare vine din defileu rece și iute. Peștii care trăiesc în el trebuie să fie tari. Și ai mei la fel!",
+          "Tari, dar nu destul. Înapoi în stuf cu voi, băieți."
+        ]
+      },
+      "before": {
+        "en": [
+          "The great river comes in from the gorge cold and fast. The fish that live in it have to be tough. So do mine!"
+        ],
+        "text": [
+          "Râul cel mare vine din defileu rece și iute. Peștii care trăiesc în el trebuie să fie tari. Și ai mei la fel!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Tough, but not tough enough. Back to the reeds with you, lads."
+        ],
+        "text": [
+          "Tari, dar nu destul. Înapoi în stuf cu voi, băieți."
+        ]
+      }
+    },
+    "bird_keeper_route_15": {
+      "name": {
+        "en": [
+          "Bird Keeper"
+        ],
+        "text": [
+          "Crescătoare de păsări"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The storks come back to this bank every spring, to the same nests on the same poles. My birds and I have been waiting for you!",
+          "They'll fly better next time. Storks always come back."
+        ],
+        "text": [
+          "Berzele se întorc pe malul ăsta în fiecare primăvară, la aceleași cuiburi pe aceiași stâlpi. Eu și păsările mele te-am așteptat!",
+          "Data viitoare o să zboare mai bine. Berzele se întorc mereu."
+        ]
+      },
+      "before": {
+        "en": [
+          "The storks come back to this bank every spring, to the same nests on the same poles. My birds and I have been waiting for you!"
+        ],
+        "text": [
+          "Berzele se întorc pe malul ăsta în fiecare primăvară, la aceleași cuiburi pe aceiași stâlpi. Eu și păsările mele te-am așteptat!"
+        ]
+      },
+      "after": {
+        "en": [
+          "They'll fly better next time. Storks always come back."
+        ],
+        "text": [
+          "Data viitoare o să zboare mai bine. Berzele se întorc mereu."
+        ]
+      }
+    },
+    "fisherwoman_route_15": {
+      "name": {
+        "en": [
+          "Fisherwoman"
+        ],
+        "text": [
+          "Pescărița"
+        ]
+      }
+    },
+    "shepherd_route_15": {
+      "name": {
+        "en": [
+          "Shepherd"
+        ],
+        "text": [
+          "Cioban"
+        ]
+      }
+    },
+    "picnicker_route_15": {
+      "name": {
+        "en": [
+          "Picnicker"
+        ],
+        "text": [
+          "Excursionistă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I walked all the way over the old bridge for a quiet picnic. Then you came along. Well, a battle's nice too!",
+          "My sandwiches are safe, at least."
+        ],
+        "text": [
+          "Am trecut tot podul vechi pentru un picnic liniștit. Apoi ai apărut tu. Ei, și o luptă e bună!",
+          "Măcar sandvișurile mele sunt în siguranță."
+        ]
+      },
+      "before": {
+        "en": [
+          "I walked all the way over the old bridge for a quiet picnic. Then you came along. Well, a battle's nice too!"
+        ],
+        "text": [
+          "Am trecut tot podul vechi pentru un picnic liniștit. Apoi ai apărut tu. Ei, și o luptă e bună!"
+        ]
+      },
+      "after": {
+        "en": [
+          "My sandwiches are safe, at least."
+        ],
+        "text": [
+          "Măcar sandvișurile mele sunt în siguranță."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

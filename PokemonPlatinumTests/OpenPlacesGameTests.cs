@@ -39,6 +39,13 @@ public class OpenPlacesGameTests
             script OnEnter
               addvar VAR_LAB_ARRIVALS 1
               end
+            script Doorway
+              addvar VAR_LAB_DOORWAY 1
+              if var VAR_LAB_DOORWAY_BACK == 1 goto Back
+              end
+            label Back
+              walkto player house_path
+              end
             """),
         ("common", """
             script ToTheHill
@@ -132,6 +139,39 @@ public class OpenPlacesGameTests
             Assert.True(engine.InOpenField);
             // and the meadow's own arrival script ran as they came out
             Assert.Equal(1, game.Story.Var("VAR_LAB_ARRIVALS"));
+        });
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ATriggerOverADoorRunsAndTheDoorIsGoneThroughOnceItsSceneEndsWithThePlayerStillInIt(bool walkedBack)
+    {
+        // The user's ruling of 2026-12-14 (A3): a trigger and a door crossed in the same tick, the trigger's scene first
+        // and then the door, if the scene has left the player standing in it; a scene that walks them out of it ends
+        // there, and the door waits for the next crossing as before
+        Headless.Play(engine =>
+        {
+            var (game, map) = Lab(engine);
+            var door = map.Doors.Single(d => d.Name == "house_door");
+            map.Add(new OpenTrigger("doorway", "lab_meadow", door.Shape, "Doorway"));
+            if (walkedBack) game.Story.SetVar("VAR_LAB_DOORWAY_BACK", 1);
+            game.PlaceOpen(map, "house_path");
+            for (int f = 0; f < 60 * 10 && game.Story.Var("VAR_LAB_DOORWAY") == 0; f++) Run(engine, 1, Stick(0, -127));
+            Assert.Equal(1, game.Story.Var("VAR_LAB_DOORWAY"));
+            Run(engine, 60 * 6);
+            Assert.Equal(1, game.Story.Var("VAR_LAB_DOORWAY"));
+            Assert.Equal(GameState.Overworld, game.State);
+            if (walkedBack)
+            {
+                Assert.True(engine.InOpenField);
+                Assert.DoesNotContain("d:house_door", game.OpenInside);
+            }
+            else
+            {
+                Assert.False(engine.InOpenField);
+                Assert.Equal(("OpenLabHouse", 3, 6), (game.Map.Name, game.Player.GridX, game.Player.GridY));
+            }
         });
     }
 

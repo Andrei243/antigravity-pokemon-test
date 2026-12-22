@@ -173,6 +173,38 @@ public sealed class VoiceMakingTests : IDisposable
     }
 
     [Fact]
+    public void ALineSaidWithHardlyAPauseIsNotTakenForANoisyOne()
+    {
+        const int rate = 48000, window = 2400;
+        // Ten seconds of speech: three windows in a hundred are quiet, fifteen are soft syllables, the rest are loud
+        static float[] Said(double noiseDb)
+        {
+            var x = new float[200 * window];
+            var random = new Random(7);
+            float noise = Loudness.Linear(noiseDb) * 1.7f;
+            for (int i = 0; i < x.Length; i++)
+            {
+                int w = i / window;
+                double db = w % 34 == 0 ? -70 : w % 7 == 3 ? -30 : -14;
+                x[i] = Loudness.Linear(db) * 1.41f * MathF.Sin(2 * MathF.PI * 220 * i / rate) + noise * (random.NextSingle() * 2 - 1);
+            }
+            return x;
+        }
+        Assert.DoesNotContain(VoiceBake.Clean(Said(-70), rate, null).Findings, f => f.Contains("noise floor"));
+        // A hiss under every window is still named
+        Assert.Contains(VoiceBake.Clean(Said(-35), rate, null).Findings, f => f.Contains("noise floor"));
+    }
+
+    [Fact]
+    public void AShortLineMayBeSaidAHairFasterThanALongOne()
+    {
+        // Six words over 1.2 s (the trimmed take of a short line) fit; twelve words at a pace as quick do not
+        Assert.True(VoiceBake.Fits("Să nu-mi mai stai în cale.", 1.2, out _));
+        Assert.False(VoiceBake.Fits("unu doi trei patru cinci șase șapte opt nouă zece unsprezece doisprezece", 1.9, out _));
+        Assert.False(VoiceBake.Fits("Să nu-mi mai stai în cale.", 0.6, out _));
+    }
+
+    [Fact]
     public void TheBakeTakesOutTheRumbleAndSoftensAThump()
     {
         int rate = 48000;

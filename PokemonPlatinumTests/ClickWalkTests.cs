@@ -218,4 +218,109 @@ public class ClickWalkTests
             Assert.Equal(goal.Value, (game.Player.GridX, game.Player.GridY));
         });
     }
+
+    // Click to walk on other shapes of screen (plan 30): the pick follows the canvas the click was read on, kept with the
+    // frame of the mouse, never the window's shape now; a click in the bars round the safe area walks too
+    [Theory]
+    [InlineData(2560, 1080)]
+    [InlineData(1440, 1080)]
+    [InlineData(1920, 1200)]
+    public void OnACanvasOfAnotherShapeTheTileIsFoundAndWalkedToThroughThatCanvas(int width, int height)
+    {
+        Play(engine =>
+        {
+            var game = engine.Drive;
+            var kalos = Down(engine);
+            var canvas = AspectLayout.For(width, height);
+            Assert.False(canvas.IsStandard);
+            int px = game.Player.GridX, py = game.Player.GridY;
+            for (int dy = -3; dy <= 3; dy++)
+                for (int dx = -6; dx <= 6; dx++)
+                {
+                    var on = game.PictureOf(px + dx, py + dy, canvas);
+                    Assert.NotNull(on);
+                    Assert.Equal((px + dx, py + dy), game.TileUnder(on!.Value, canvas));
+                    // the layout point the pointer would read there, and back to the same share of the canvas
+                    var layout = GameEngine.Driver.LayoutOf(on.Value, canvas);
+                    var back = GameEngine.PictureOfClick(layout, canvas);
+                    Assert.True(Vector2.Distance(back, on.Value) < 1e-4f);
+                }
+
+            var goal = PlainGoal(kalos, px, py, 7, px, py)!.Value;
+            var at = GameEngine.Driver.LayoutOf(game.PictureOf(goal.X, goal.Y, canvas)!.Value, canvas);
+            // The pointer's own click, read on that canvas
+            game.Point(PointerFrame.Over(at, PointerButtons.Moved | PointerButtons.Click).On(canvas));
+            InputManager.Feed(ActionFrame.None);
+            engine.Update(Frame);
+            Assert.NotNull(game.ClickWalk);
+            Assert.Equal(goal, game.ClickWalk!.Goal);
+            for (int f = 0; f < 60 * 8 && game.ClickWalk != null; f++) Run(engine, 1);
+            Assert.Equal(ClickWalkEnd.Arrived, game.ClickWalkEnded);
+            Assert.Equal(goal, (game.Player.GridX, game.Player.GridY));
+        });
+    }
+
+    [Fact]
+    public void AClickInTheBarsOfAWideCanvasWalksAndOneOffTheCanvasDoesNot()
+    {
+        Play(engine =>
+        {
+            var game = engine.Drive;
+            var kalos = Down(engine);
+            var canvas = AspectLayout.For(2560, 1080);
+            Assert.True(canvas.PadX > 0);
+            // A tile that stands in a bar of the wide canvas: left or right of the safe area
+            int px = game.Player.GridX, py = game.Player.GridY;
+            (int X, int Y)? found = null;
+            Vector2 at = default;
+            var walker = new Walker(TravelMode.OnFoot, kalos.HeightAt(px, py));
+            for (int dy = -6; dy <= 6 && found == null; dy++)
+                for (int dx = -40; dx <= 40 && found == null; dx++)
+                {
+                    if (!kalos.IsWalkable(px + dx, py + dy)) continue;
+                    if (game.PictureOf(px + dx, py + dy, canvas) is not { } on) continue;
+                    var layout = GameEngine.Driver.LayoutOf(on, canvas);
+                    bool inABar = layout.X is < -8f and > -312f || layout.X is > GameEngine.VirtualWidth + 8f and < GameEngine.VirtualWidth + 312f;
+                    if (!inABar || layout.Y is < 40f or > GameEngine.VirtualHeight - 40f) continue;
+                    if (ClickWalk.To(kalos, px, py, walker, px + dx, py + dy) == null) continue;
+                    found = (px + dx, py + dy);
+                    at = layout;
+                }
+            Assert.True(found != null, $"no tile in the wide canvas's bars from {px},{py} (its pad {canvas.PadX})");
+            var frame = PointerFrame.Over(at, PointerButtons.Moved | PointerButtons.Click).On(canvas) with { Buttons = PointerButtons.Moved | PointerButtons.Click };
+            Assert.False(frame.Inside);
+            Assert.True(frame.OnTheCanvas);
+            game.Point(frame);
+            InputManager.Feed(ActionFrame.None);
+            engine.Update(Frame);
+            Assert.NotNull(game.ClickWalk);
+            Assert.Equal(found!.Value, game.ClickWalk!.Goal);
+
+            // Beyond the canvas (a window's own black bars): nothing
+            game.Point(new PointerFrame(-canvas.PadX - 30f, 500f, PointerButtons.Moved | PointerButtons.Click, 0f).On(canvas));
+            InputManager.Feed(ActionFrame.None);
+            engine.Update(Frame);
+            Assert.Equal(found.Value, game.ClickWalk?.Goal);
+        });
+    }
+
+    [Fact]
+    public void ARecordingKeepsTheCanvasEachFrameOfTheMouseWasReadOn()
+    {
+        var canvas = AspectLayout.For(2560, 1080);
+        var recording = new InputRecording { DataVersion = GameDataFiles.Version };
+        var wide = PointerFrame.Over(new Vector2(-120f, 400f), PointerButtons.Moved | PointerButtons.Click).On(canvas);
+        var standard = PointerFrame.Over(new Vector2(800f, 400f)).On(AspectLayout.Standard);
+        recording.Frames.Add(new InputFrame(Frame, 0, ActionFrame.None, WindowEvents.None, wide));
+        recording.Frames.Add(new InputFrame(Frame, 0, ActionFrame.None, WindowEvents.None, standard));
+        using var stream = new MemoryStream();
+        recording.Write(stream);
+        stream.Position = 0;
+        var back = InputRecording.Read(stream);
+        Assert.Equal(wide, back.Frames[0].Pointer);
+        Assert.Equal(canvas, back.Frames[0].Pointer.Canvas);
+        // A 16:9 frame keeps nothing of its canvas: it is the frame it always was
+        Assert.Equal(new PointerFrame(800f, 400f, PointerButtons.Moved | PointerButtons.Inside, 0f), back.Frames[1].Pointer);
+        Assert.Equal(AspectLayout.Standard, back.Frames[1].Pointer.Canvas);
+    }
 }

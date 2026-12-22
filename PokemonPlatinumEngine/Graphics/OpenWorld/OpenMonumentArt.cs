@@ -42,6 +42,7 @@ internal static partial class OpenMonumentArt
         float x0 = m.Box.Min.X / (float)OpenPos.PerMetre, z0 = m.Box.Min.Z / (float)OpenPos.PerMetre;
         float x1 = m.Box.Max.X / (float)OpenPos.PerMetre, z1 = m.Box.Max.Z / (float)OpenPos.PerMetre;
         float top = m.Box.Max.Y / (float)OpenPos.PerMetre;
+        if (StandsOnItsBox(m.Kind)) footY = m.Box.Min.Y / (float)OpenPos.PerMetre;
         bool sideways = m.Faces is Direction.Left or Direction.Right;
         float width = sideways ? z1 - z0 : x1 - x0, depth = sideways ? x1 - x0 : z1 - z0;
         float turn = m.Faces switch
@@ -72,6 +73,28 @@ internal static partial class OpenMonumentArt
             case OpenMonumentKind.Cart: mason.Cart(); break;
             case OpenMonumentKind.Fence: mason.Fence(); break;
             case OpenMonumentKind.Haystack: mason.Haystack(); break;
+            case OpenMonumentKind.StoneCircle: mason.StoneCircle(); break;
+            case OpenMonumentKind.SunDisc: mason.SunDisc(); break;
+            case OpenMonumentKind.CarvedBlock: mason.CarvedBlock(); break;
+            case OpenMonumentKind.Casino: mason.Casino(); break;
+            case OpenMonumentKind.QuayWall: mason.QuayWall(); break;
+            case OpenMonumentKind.Jetty: mason.Jetty(); break;
+            case OpenMonumentKind.Bollard: mason.Bollard(); break;
+            case OpenMonumentKind.Boat: mason.Boat(); break;
+            case OpenMonumentKind.Reeds: mason.Reeds(); break;
+            case OpenMonumentKind.FairyRing: mason.FairyRing(); break;
+            case OpenMonumentKind.StoneWall: mason.StoneWall(); break;
+            case OpenMonumentKind.Hedge: mason.Hedge(); break;
+            case OpenMonumentKind.MarketStall: mason.MarketStall(); break;
+            case OpenMonumentKind.Arcade: mason.Arcade(); break;
+            case OpenMonumentKind.StationClock: mason.StationClock(); break;
+            case OpenMonumentKind.Signpost: mason.Signpost(); break;
+            case OpenMonumentKind.WashingLine: mason.WashingLine(); break;
+            case OpenMonumentKind.Planter: mason.Planter(); break;
+            case OpenMonumentKind.FrescoScene: mason.FrescoScene(SceneOf(m.Name)); break;
+            case OpenMonumentKind.FrescoBlank: mason.FrescoBlank(); break;
+            case OpenMonumentKind.WallRoots: mason.WallRoots(x0 + z0); break;
+            case OpenMonumentKind.CarvedGate: mason.CarvedGate(); break;
         }
         var toWorld = Matrix4x4.CreateRotationY(turn) * Matrix4x4.CreateTranslation((x0 + x1) / 2f, footY, (z0 + z1) / 2f);
         into.Append(mason.Mesh, toWorld);
@@ -902,6 +925,8 @@ internal static partial class OpenMonumentArt
             if (arched) Pix.Disc(c, x0, wy - ww / 2, ww, door ? Glass : Glass);
             if (door)
             {
+                // The fanlight's disc ran down over the leaves: the wood goes back over its lower half
+                c.Rect(x0, wy, ww, wh, Wood);
                 Pix.Lit(c, x0, wy - ww / 2, ww, ww / 2 + 1, ArtSheet.PublicLight);
                 c.VLine(cx, wy, wh, PixelCanvas.Shadow(Wood, 0.4f));
                 c.HLine(x0, wy, ww, StoneLight);

@@ -45,6 +45,8 @@
     { "name": "Brumari's lane to the Pokémon Center", "points": [[-879, -186], [-879, -192], [-879, -196]], "width": 3, "shoulder": 1.5 },
     { "name": "Brumari's lane to the gym", "points": [[-882, -184], [-896, -184], [-907, -184]], "width": 3, "shoulder": 1.5 },
     { "name": "the path down into the doline", "points": [[-890, 64, -190], [-893, 64, -214], [-910, 63, -230], [-926, 57, -240], [-938, 45, -250], [-950, 37, -258], [-958, 34.4, -260]], "width": 3, "shoulder": 3 },
+    // (plan 46 · CP27) The forest path from Brumari's square south-west to the sanctuary at Piatra Steagului
+    { "name": "the forest path to Piatra Steagului", "points": [[-882, -180], [-905, -179], [-925, -174], [-945, -160], [-960, -138], [-970, -112], [-975, -90]], "width": 3, "shoulder": 2 },
     // The wooden north (plan 46 · CP23): Route 7 from Ochișoara's square to its north gate, up its valley through the
     // rim and down over the upland to Șindrilești's square; the village's lanes to its Pokémon Center, its gym and its
     // church; Route 8 east over the saddle to Zugrava's courtyard; and the footpath west into the old forest, which no
@@ -69,6 +71,18 @@
     { "name": "the path round the park's lake", "points": [[258, 701], [270.8, 712], [274, 724], [270.8, 736], [262, 744.8], [250, 748], [238, 744.8], [229.2, 736], [226, 724], [229.2, 712], [238, 703.2], [250, 700], [258, 701]], "width": 3, "shoulder": 1 },
     // (CP25, its second sitting) The way cut up the raven's crag's south face from the hamlet's square to the castle's
     // gate, banked up over the shelf and climbing its last stretch in a cutting
-    { "name": "the way up the raven's crag", "points": [[140, 64, 183], [137, 65.4, 176.5], [131, 67.6, 171], [128, 69.6, 168], [128, 71.2, 164], [128, 72, 161]], "width": 3.6, "shoulder": 2 }
+    { "name": "the way up the raven's crag", "points": [[140, 64, 183], [137, 65.4, 176.5], [131, 67.6, 171], [128, 69.6, 168], [128, 71.2, 164], [128, 72, 161]], "width": 3.6, "shoulder": 2 },
+    // (CP24, its third sitting) The boulevard on out of the capital's east gate, and Route 13 across the plain past the
+    // crossroads inn, through the salt brook's ford and the pass in the eastern hills' feet, down to Route 14's road north
+    // of Pescărușa; and Route 12 from the crossroads north up its valley to the mud volcanoes of Fierbătoarea
+    { "name": "Voioasa's boulevard out of the east gate", "points": [[344, 640], [370, 640], [398, 640]], "width": 8, "shoulder": 1.5, "surface": "Paving" },
+    { "name": "Route 13", "points": [[398, 640], [430, 640], [470, 641], [520, 642], [548, 642], [600, 645], [660, 648], [720, 646], [780, 644], [802, 644], [826, 645], [850, 646], [880, 646], [940, 648], [1000, 645], [1060, 642], [1120, 640], [1170, 640], [1210, 640], [1250, 640], [1290, 638], [1336, 640]], "width": 4, "shoulder": 3 },
+    { "name": "Route 12", "points": [[536, 642], [534, 620], [532, 600], [532, 580], [540, 556], [560, 530], [590, 510], [624, 494], [660, 478], [690, 462], [710, 446], [730, 430], [748, 418]], "width": 3, "shoulder": 2.5 },
+    { "name": "the path round Fierbătoarea's great mud volcano", "points": [[748, 418], [778, 412], [800, 398], [804, 376], [792, 366]], "width": 2, "shoulder": 1.5 },
+    // (CP24, its fourth sitting) Route 15 west out of the village from the lane to the fields, along the great river's
+    // north bank to the old bridge (carve/gorge.json, whose deck carries the way over the water; a road graded across the
+    // river would fill it), and on the far bank into Porțile de Aramă's gorge along its south ledge to the terrace
+    { "name": "Route 15", "points": [[-366, 672], [-370, 688], [-386, 704], [-420, 712], [-470, 714], [-520, 713], [-580, 710], [-640, 712], [-700, 711], [-760, 713], [-820, 715], [-856, 717], [-868, 719]], "width": 4, "shoulder": 2 },
+    { "name": "Route 15 on the far bank into Porțile de Aramă", "points": [[-868, 785], [-880, 779], [-900, 775], [-940, 773], [-976, 778]], "width": 3, "shoulder": 2 }
   ]
 }

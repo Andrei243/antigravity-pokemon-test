@@ -1,0 +1,282 @@
+{
+  "SanctuaryWay": [
+    {
+      "en": [
+        "Old stones stand in a ring in the clearing ahead. The forest has gone so quiet that you turn back without quite knowing why."
+      ],
+      "text": [
+        "În luminișul din față stau pietre vechi în cerc. Pădurea s-a făcut atât de tăcută încât te întorci fără să știi prea bine de ce."
+      ]
+    }
+  ],
+  "DracoCarvings": [
+    {
+      "en": [
+        "Three blocks of grey stone, worn smooth by the rain. Someone cut pictures into them a very long time ago."
+      ],
+      "text": [
+        "Trei blocuri de piatră cenușie, netezite de ploaie. Cineva a cioplit în ele chipuri, demult de tot."
+      ]
+    },
+    {
+      "en": [
+        "A wolf's head with its jaws open. Behind it, a long body like a serpent's, made of cloth, streaming out in the wind."
+      ],
+      "text": [
+        "Un cap de lup cu fălcile deschise. În spatele lui, un trup lung ca de șarpe, din pânză, fluturând în vânt."
+      ]
+    },
+    {
+      "en": [
+        "Men carry it on a pole in front of an army. As they ride, the wind fills the cloth, and the wolf howls."
+      ],
+      "text": [
+        "Oamenii îl poartă pe o prăjină în fața unei oștiri. Cum călăresc, vântul umflă pânza, și lupul urlă."
+      ]
+    },
+    {
+      "en": [
+        "Under the last picture, the howling has been cut as rings that grow wider and wider, until they run off the edge of the stone."
+      ],
+      "text": [
+        "Sub ultimul chip, urletul e cioplit ca niște cercuri tot mai largi, până ies peste marginea pietrei."
+      ]
+    },
+    {
+      "en": [
+        "The banner's howl grows louder with every stride, and so does the courage of those who follow it."
+      ],
+      "text": [
+        "Urletul steagului crește cu fiecare pas, și odată cu el curajul celor care îl urmează."
+      ]
+    }
+  ],
+  "SunDisc": [
+    {
+      "en": [
+        "The first light reaches the clearing and lies across the stone sun-disc. The wind gets up in the trees, all at once."
+      ],
+      "text": [
+        "Prima lumină ajunge în luminiș și se așază peste discul de piatră al soarelui. Vântul se pornește deodată prin copaci."
+      ]
+    },
+    {
+      "en": [
+        "Something long and red comes down out of the sky, coiling, and the howl of it fills the whole ring of stones!"
+      ],
+      "text": [
+        "Ceva lung și roșu coboară din cer, încolăcindu-se, și urletul lui umple tot cercul de pietre!"
+      ]
+    },
+    {
+      "en": [
+        "The banner streams up into the sky and away over the trees. The wind goes with it. It will be back at another dawn."
+      ],
+      "text": [
+        "Steagul se înalță în cer și dispare peste copaci. Vântul pleacă odată cu el. Se va întoarce în alți zori."
+      ]
+    },
+    {
+      "en": [
+        "The wind drops. The clearing is still again, and the sun is up."
+      ],
+      "text": [
+        "Vântul se potolește. Luminișul e iarăși liniștit, și soarele a răsărit."
+      ]
+    },
+    {
+      "en": [
+        "The stone sun-disc lies cold in the middle of the ring. Its rays all point to the east, where the sun comes up."
+      ],
+      "text": [
+        "Discul de piatră al soarelui stă rece în mijlocul cercului. Toate razele lui arată spre răsărit, de unde vine soarele."
+      ]
+    },
+    {
+      "en": [
+        "The stone sun-disc lies warm in the sun. The trees round the clearing are still."
+      ],
+      "text": [
+        "Discul de piatră al soarelui stă cald în soare. Copacii din jurul luminișului sunt nemișcați."
+      ]
+    }
+  ],
+  "RivalVerse": [
+    {
+      "en": [
+        "{rival} is sitting on the edge of the sun-disc, back to the path, watching the last light go out of the trees."
+      ],
+      "text": [
+        "{rival} stă pe marginea discului solar, cu spatele la potecă, privind cum se stinge ultima lumină printre copaci."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "Oh. It's you. Good. I wanted someone here for this, and I couldn't think who else."
+      ],
+      "text": [
+        "A. Tu erai. Bine. Voiam să fie cineva aici pentru asta, și nu mă puteam gândi la altcineva."
+      ]
+    },
+    {
+      "en": [
+        "There's an old song my grandmother sang. Nobody in the village remembers how it ends. I've been coming here at dusk to try."
+      ],
+      "text": [
+        "E un cântec vechi pe care-l cânta bunica. Nimeni din sat nu mai știe cum se termină. Vin aici la amurg să încerc."
+      ]
+    },
+    {
+      "en": [
+        "{rival} sings. It is not a very good voice, and that does not seem to matter. The verse goes up, and stops, and waits."
+      ],
+      "text": [
+        "{rival} cântă. Nu e o voce prea bună, dar parcă nu contează. Strofa urcă, se oprește și așteaptă."
+      ]
+    },
+    {
+      "en": [
+        "At the edge of the clearing, pale shapes have stopped among the trees. They turn toward the singing, all together."
+      ],
+      "text": [
+        "La marginea luminișului, niște umbre palide s-au oprit printre copaci. Se întorc spre cântec, toate deodată."
+      ]
+    },
+    {
+      "en": [
+        "Then a bird with feathers like a lamp comes down out of the dusk and settles on one of the standing stones."
+      ],
+      "text": [
+        "Apoi o pasăre cu pene ca o lampă coboară din amurg și se așază pe una dintre pietrele în picioare."
+      ]
+    },
+    {
+      "en": [
+        "It sings the end of the verse. Just the end. Then it is quiet, and the clearing is very dark."
+      ],
+      "text": [
+        "Cântă sfârșitul strofei. Doar sfârșitul. Apoi tace, și luminișul e foarte întunecat."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "...So that's how it goes."
+      ],
+      "text": [
+        "...Deci așa merge."
+      ]
+    },
+    {
+      "en": [
+        "Do you think they'd have been proud of us? The professors, I mean. Do you think they..."
+      ],
+      "text": [
+        "Crezi că ar fi fost mândri de noi? Profesorii, adică. Crezi că ei..."
+      ]
+    },
+    {
+      "en": [
+        "The question stops there, unfinished. It doesn't need finishing."
+      ],
+      "text": [
+        "Întrebarea se oprește acolo, neterminată. Nu e nevoie să fie terminată."
+      ]
+    },
+    {
+      "en": [
+        "From somewhere deep in the trees, something answers, low and slow."
+      ],
+      "text": [
+        "De undeva din adâncul pădurii, ceva răspunde, încet și grav."
+      ]
+    },
+    {
+      "en": [
+        "{speed 0.4}...yes...{pause 0.6}"
+      ],
+      "text": [
+        "{speed 0.4}...da...{pause 0.6}"
+      ]
+    },
+    {
+      "en": [
+        "{rival} looks at the trees for a long time. Neither of you says anything."
+      ],
+      "text": [
+        "{rival} se uită mult timp la copaci. Niciunul dintre voi nu spune nimic."
+      ]
+    },
+    {
+      "en": [
+        "The last light lies gold on the ring of stones. One of them has a bird on it, upright and still, polished like bronze."
+      ],
+      "text": [
+        "Ultima lumină se așază aurie pe cercul de pietre. Pe una dintre ele stă o pasăre, dreaptă și nemișcată, lustruită ca bronzul."
+      ]
+    },
+    {
+      "en": [
+        "She raises her beak and sings the verse's end, and rings of golden light go out over the clearing. Then she sees you."
+      ],
+      "text": [
+        "Își ridică ciocul și cântă sfârșitul versului, iar inele de lumină aurie se întind peste poiană. Apoi te vede."
+      ]
+    },
+    {
+      "en": [
+        "The bird goes up off the stone in a flash of gold and is over the trees. She will sing here again at another dusk."
+      ],
+      "text": [
+        "Pasărea se înalță de pe piatră într-o sclipire de aur și trece peste copaci. O să cânte iar aici, într-un alt amurg."
+      ]
+    },
+    {
+      "en": [
+        "The clearing is quiet. The stones keep the gold a little longer than the sky does."
+      ],
+      "text": [
+        "Poiana e liniștită. Pietrele mai păstrează aurul puțin după ce cerul l-a pierdut."
+      ]
+    },
+    {
+      "en": [
+        "{rival} does not sing. For a long time {rival} only listens: to the wind in the stones, to the trees, to nothing much."
+      ],
+      "text": [
+        "{rival} nu cântă. Multă vreme {rival} doar ascultă: vântul printre pietre, copacii, aproape nimic."
+      ]
+    },
+    {
+      "en": [
+        "Then three pale shapes turn once above the clearing's grass, hand in hand, and are gone."
+      ],
+      "text": [
+        "Apoi trei umbre palide se rotesc o dată deasupra ierbii din luminiș, mână în mână, și dispar."
+      ]
+    },
+    {
+      "en": [
+        "The verse comes out of {rival} as if it had only been waiting. It is not a very good voice, and that does not seem to matter."
+      ],
+      "text": [
+        "Strofa iese din {rival} de parcă doar atât ar fi așteptat. Nu e o voce prea bună, dar parcă nu contează."
+      ]
+    }
+  ]
+}

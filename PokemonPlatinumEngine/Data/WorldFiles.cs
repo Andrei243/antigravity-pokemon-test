@@ -989,10 +989,22 @@ public sealed class WorldOverlayFile
     public bool? CallsForHelp { get; set; }
 
     /// <summary>
+    /// Small life in the place's air (plan 23 · Z17, life; style guide, "Life", "Life in a village's air"): butterflies over
+    /// its grass by day and fireflies after dark, round the player. Left out, the air is empty.
+    /// </summary>
+    public bool? AirLife { get; set; }
+
+    /// <summary>
     /// The place's wild Pokémon stand in sight whatever the options' WILD POKéMON row says (plan 23 · Z18: Hisui's open
     /// areas, <see cref="Overworld.MapArea.WildVisible"/>), on any open ground of it but a way out, as a hideaway's do.
     /// </summary>
     public bool? WildVisible { get; set; }
+
+    /// <summary>
+    /// The area is a zone of the Z-A Royale (plan 23 · Z23, <see cref="Overworld.MapArea.RoyaleZone"/>): by night its
+    /// challengers stand in it and the Royale's panel shows over the field. The Lumiose era's districts.
+    /// </summary>
+    public bool? RoyaleZone { get; set; }
 
     /// <summary>
     /// A ball may be thrown from the field at a wild Pokémon in sight here, with no battle (plan 23 · Z18,

@@ -55,10 +55,37 @@ public partial class CarpathiaTests
         Play(wall, "zugrava", "BlankWall");
         Assert.True(story.Has("FLAG_CARPATHIA_TEODOR_BEATEN"));
         Assert.False(story.Has("FLAG_CARPATHIA_TEODOR_AT_WALL"));
+        // The sisters' thanks, and the wall as Teodor left it: neither lifted nor held by the roots any more
+        Assert.Equal(1, wall.Crafting!.Pouch.Count("frescoFlake"));
+        Assert.False(story.Has("FLAG_CARPATHIA_WALL_LIFTED"));
+        Assert.False(story.Has("FLAG_CARPATHIA_WALL_ROOTS"));
         // ...and once
         var again = CoastHost(story, null);
         Play(again, "zugrava", "BlankWall");
         Assert.Empty(again.Transcript);
+    }
+
+    [Fact]
+    public void TomaAsksTheCalusOnceBeforeHisBattle()
+    {
+        var story = new StoryState();
+        StoryMigration.BeginNewGame(story, ScriptLibrary.Default);
+        story.SetVar("VAR_CARPATHIA_STORY", 9);
+
+        // A dance lost ends the talk: no battle, no badge, and it is asked again
+        var lost = CoastHost(story, "Sindrilesti_Gym");
+        lost.CalusStumbles = true;
+        Play(lost, "Sindrilesti_Gym", "Leader", "lemnaru");
+        Assert.Contains(lost.Log, l => l == "open Calus 0");
+        Assert.False(story.HasBadge(RegionDatabase.Carpathia, "Grass"));
+        Assert.False(story.Has("FLAG_CARPATHIA_CALUS_DANCED"));
+
+        // Danced: the battle and the badge
+        var danced = CoastHost(story, "Sindrilesti_Gym");
+        Play(danced, "Sindrilesti_Gym", "Leader", "lemnaru");
+        Assert.Contains(danced.Log, l => l == "open Calus 1");
+        Assert.True(story.Has("FLAG_CARPATHIA_CALUS_DANCED"));
+        Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Grass"));
     }
 
     [Fact]

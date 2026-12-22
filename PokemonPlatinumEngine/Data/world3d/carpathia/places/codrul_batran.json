@@ -2,12 +2,16 @@
   // Codrul Bătrân (plan 46 · CP23), the old forest west of Șindrilești: no road goes in, only the villagers' footpath to
   // the clearing before the carved gate, among old beeches and firs on rolling ground with a pond in a hollow
   // (terrain/wooden.json, water.json). Once the Grass badge is won Toma Lemnaru waits at the gate and tells Muma
-  // Pădurii's tale. The gate is a roofed shrine of boards standing in for the carved gate, whose own model is owed (plan
-  // 46, "CP23 as built"). Scripts: Data/scripts/codrul_batran.txt
+  // Pădurii's tale. The carved gate is a monument of its own (plan 46, "CP23 as built, second sitting"), over the box
+  // that has always been its collision. Scripts: Data/scripts/codrul_batran.txt
   "markers": [
     { "name": "old_forest_path", "at": [-430, 50, -579], "yaw": 270 },
     { "name": "carved_gate", "at": [-515, 50, -604], "yaw": 180 },
     { "name": "old_forest_pond", "at": [-454, 50, -545], "yaw": 270 }
+  ],
+  "triggers": [
+    // After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7): the forest mother at the carved gate after dark
+    { "name": "the_gate_at_night", "cylinder": { "at": [-515, -600], "radius": 6, "bottom": 44, "top": 58 }, "script": "ForestMother" }
   ],
   "zones": [
     {
@@ -28,7 +32,10 @@
     }
   ],
   "solids": [
-    { "name": "the carved gate in the old forest", "min": [-519, 49, -613], "max": [-511, 55, -609], "building": { "kind": "shrine", "town": "wooden" } }
+    { "name": "the carved gate in the old forest", "min": [-519, 49, -613], "max": [-511, 55, -609] }
+  ],
+  "monuments": [
+    { "name": "the carved gate", "kind": "carvedGate", "min": [-519.2, 49, -613.2], "max": [-510.8, 56.5, -608.8] }
   ],
   "people": [
     // After the Grass badge (Sindrilesti_Gym.txt sets the flag), Toma at the gate with the tale
@@ -44,6 +51,11 @@
     {
       "name": "mushroom_picker_old_forest", "at": [-450, 50, -585], "yaw": 270, "look": "old_woman", "displayName": "Mushroom Picker",
       "lines": ["I pick here every autumn, and every autumn I leave the biggest mushroom for the forest's mother. You don't take the last of anything in Codrul Bătrân."]
+    },
+    // After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7): the forest mother in the gateway for the length of her meeting
+    {
+      "name": "mumapadura_gate", "at": [-515, 50, -606], "yaw": 0, "species": "Mumapadura", "displayName": "Mumapădure",
+      "lines": ["..."], "shownBy": "FLAG_CARPATHIA_MUMAPADURA_DOWN"
     }
   ],
   "trees": [

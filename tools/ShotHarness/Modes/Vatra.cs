@@ -34,10 +34,12 @@ partial class Harness
         ShootAt(carpathia, "cv01_square_from_the_north", "square_north");
         ShootAt(carpathia, "cv02_square_from_the_east", "square_east");
         ShootAt(carpathia, "cv03_square_from_the_west", "square_west");
-        ShootAt(carpathia, "cv04_players_door", "players_door");
-        ShootAt(carpathia, "cv05_floareas_door", "floarea_door");
-        ShootAt(carpathia, "cv06_neighbours_door", "neighbour_door");
-        ShootAt(carpathia, "cv07_fishermans_hut", "hut_door");
+        // The doors faced from ten metres out in front of them (their markers face out of the door, the way a room's
+        // way out puts the player down, so they are stood on and turned round rather than shot from)
+        ShootToward(carpathia, "cv04_players_door", "players_door", -374, 596, 10);
+        ShootToward(carpathia, "cv05_floareas_door", "floarea_door", -319, 610, 10);
+        ShootToward(carpathia, "cv06_neighbours_door", "neighbour_door", -322, 648, 10);
+        ShootToward(carpathia, "cv07_fishermans_hut", "hut_door", -288, 654.5, 10);
         ShootAt(carpathia, "cv08_hill_farm_yard", "farm_yard");
         ShootAt(carpathia, "cv09_farm_door", "farm_door");
         ShootAt(carpathia, "cv10_river_bank", "river_bank");
@@ -104,7 +106,9 @@ partial class Harness
             Frames(10);
             game.Story.SetVar("VAR_CARPATHIA_STORY", story);
             foreach (string flag in show) game.Story.Unset(flag);
-            ShootAt(carpathia, shot + "_before", marker);
+            // The pony faced from the farmhouse side of the yard (out of the scene's trigger), the shepherd beyond it
+            if (story == 4) ShootToward(carpathia, shot + "_before", "farm_door", -424, 553, 12);
+            else ShootAt(carpathia, shot + "_before", marker);
             // The scene as its trigger starts it, read on to its first line
             var m = carpathia.Marker(marker)!;
             engine.StartScript(story == 2 ? "UnderTheWalnut" : "ThePony", file: "vatra_nucului");

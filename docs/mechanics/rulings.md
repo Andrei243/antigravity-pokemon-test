@@ -6568,7 +6568,11 @@ shiny roll reads the rules' own odds), so nothing a Normal game does moved. Each
 - **Monotype** (`RunRules.MayCarry`): a Pokémon may be on the team only if it has the type; **the starter's whole line is
   exempt** (it is given before any type could be chosen for). A ball is refused in a battle against a wild Pokémon without the
   type (`battle.runMonotype`); a gift of another type goes to the PC with a line saying so (`IScriptHost.GivePokemon`, both
-  hosts) and the PC refuses to withdraw it or put it on the team (`PCScreen.WhyNotCarry`). Left: a trade, a hatched Egg, an
+  hosts) and the PC refuses to withdraw it or put it on the team (`PCScreen.WhyNotCarry`). **An Egg of another type and the
+  Bug-Catching Contest's catch of another type go the same way** (the user's ruling of 2026-12-14): an Egg is boxed as it is
+  given, by `giveegg` or by the Day Care, where it never hatches, since the PC won't hand it back; the contest's catch is
+  boxed whether or not the team has room, and the judge says nothing of a full team for it. All three go through one step of
+  the hosts (`IScriptHost.BoxForTheRun`, with `run.monotype.sentToPc` or `run.monotype.eggSentToPc`). Left: a trade and an
   evolution into another type: the rule is not enforced on those.
 - **No items in battle** (`RunTerms.NoItems`) is the player's side only (the trainers keep their items), **balls excepted**:
   a wild battle's BAG still opens for a ball, since a Nuzlocke with no ball is no Nuzlocke, and everything else is refused with
@@ -12737,6 +12741,12 @@ shown in bars, the monitor's own resolution to be found, and a choice of resolut
   NATIVE (the default, 0) is today's picture, the preset's own; a smaller size caps the scene's share of its target
   (`RenderContext.ResolutionCap`, taken as the smaller with dynamic resolution's step), and the interface stays at 4K.
   The harness never sets it.
+- **The pointer on another shape** (2026-12-14, plan 30's wave 133): a frame of the mouse is still read in the safe
+  area's units (running past 0 and 1920 or 1080 into the canvas round it), and it now carries the canvas it was read on
+  (`PointerFrame.CanvasWidth`, `CanvasHeight`, nought for 16:9; recordings of format 6 keep them, an older file reads 16:9). Whatever turns a click into the world (click to walk's tile) does it through that canvas, never through
+  `Canvas2D.Layout`, which is the window's shape now: a recording made in a 21:9 window and played back headless, or in
+  another window, finds the same tile. Click to walk takes a click anywhere on the canvas; the screens' own hit tests are
+  the safe area's, as before.
 
 ## Records mixed between one's own saves (2026-11-12, plan 40 · GE10)
 
@@ -12856,8 +12866,10 @@ the user's answer 48a names the camp's keeper and the hollows, SD9's). The numbe
   Heart Scale, a Rare Candy), handed over by the keeper (`delve reward`).
 - **Coming home** (SD9): what the bag found is put in the player's bag on a clear or a rope, nothing on a fall. A recruit
   at a clear's end comes home whole, holding nothing, met in the hollow at its level, seen and caught, as a gift the
-  Nuzlocke's gifts clause counts (`Nuzlocke.Gift` on the camp's place), onto the team or into the PC, with its id
-  (`GiveIds`); a run with no catching or a Monotype it breaks leaves it in the hollow. **A resident's species is the
+  Nuzlocke's gifts clause counts (`Nuzlocke.Gift` on the camp's place), onto the team or into the PC (or held aside
+  with both full, "No room for a Pokémon": since the bug hunt's tenth pass, where it had been left in the hollow after
+  the Pokédex had counted it), with its id (`GiveIds`); a run with no catching or a Monotype it breaks leaves it in the
+  hollow. **A resident's species is the
   randomiser's** where the run randomises species (mapped as it is made, so the recruit is the species met).
 - **Medals** (SD9): the first clear of each hollow is a medal of its own (`MedalFacts.HollowBrinecave` and its fellows,
   judged from the record's clears), in the League tab beside Lockwork's, since the Journey tab is full.
@@ -13706,7 +13718,8 @@ Paldea's rule and Kalos's, applied to the two regions that still had none. Where
   checks, so Alola's moved nothing.
 - **Not shown on the Pokédex's area page for Galar**, which has no habitats file (as Paldea's rows aren't). Alola's are
   shown, as every grid region's are.
-- **Hisui's six** are left: they are numbered in Hisui's block, and their gate would be Hisui's own Hall of Fame.
+- **Hisui's six** were left then and are placed since 2026-12-22 (plan 03 · D15), in four of Hisui's open areas, by the
+  same rule, once Hisui's own Hall of Fame is entered.
 - **No teams beyond** for Alola or Galar. The approved design T is the 26 teams of the five regions built then; Kalos's
   five came from a later word of the user's that allowed two repeats for that batch alone, and Paldea has none. The
   numbers, for when the user decides: Alola's Elite Four's four rematch teams are 24 places for its 24 species (no
@@ -13949,6 +13962,32 @@ part; ours throughout, on Legends: Arceus's beats as publicly described):
   beside the player with a team by the starter they took. It can't be reached in play until a third gym stands (CP20).
   Team Zenith's classes play Team Galactic's music until they have their own.
 
+## Carpathia's coast and delta, its second sitting (2026-12-15, plan 46 · CP19)
+
+- **Where a Champion lands** (this replaces the first sitting's word above). A Champion come over from Paldea lands in
+  Pescărușa's Pokémon Center, the same tile a return lands on: a region's `Arrival` must be a grid room's tile, since
+  `CrossTo` can't put a body down at an open map's marker. The Center's `OnEnter` sends them out onto the quay at once,
+  only while `CROSSED_IN` is 1, the story is at 0 and `FLAG_CARPATHIA_QUAY_LANDED` isn't set, so a game begun in
+  Carpathia and every later return land quietly. On the quay Doina, collecting a crate of old books off the same ship,
+  knows the Champion from the papers, asks whether they have heard tales told, and rides them up the river by pony (a
+  line over the dark) to the player's house, where the evening of the tales plays with Mom's lines for a Champion.
+- **The voice taken (I-4b).** Crossing the meadow's edge up from the boat at Poiana Ielelor (`the_meadows_edge`) after
+  dark, with two badges and the rival's battle on the pony road behind the player (`FLAG_CARPATHIA_RIVAL_ROAD_2`), plays
+  the scene once: the rival sings over the Ielele and loses the singing voice (`FLAG_CARPATHIA_RIVAL_VOICE_TAKEN`). The
+  Ielele are not battled; the Pokédex sees them. It never plays after the Hall of Fame, since the rival's verse at the
+  sanctuary (A-4) is what gives the voice back, and that must come after. **This supersedes CP27's ruling that the rival
+  always sings** ("The rival's verse", below): the keep's gate has the rival shout "voice or no voice" in place of
+  singing, and the verse, for a rival whose voice was taken, first has the rival only listen while the Ielele turn once
+  over the clearing, then sing; the flag is cleared there. The scene can be missed (it waits only for the night after
+  the road), in which case the rival sings everywhere as before.
+- **I-6 in play.** With the Flying and Psychic badges, Nicoleta's gym is the third and the casino's false dawn plays in
+  the whole game (`PlaythroughTests`): the first sitting's "can't be reached in play" no longer holds.
+- **Not built, for want of an engine piece** (each said, not worked round): wild Pokémon on an open map come out only
+  on walkable ground and never on swum water (`OpenWild.Spawn`), and a rod casts only on a grid map's tiles, so the
+  delta and the sea have no water encounters yet; scripts have no clock and the open map no bells, buoys or tower
+  figures, so neither gym's open-world trial (the buoy course against the clock, the glide between reed towers) is
+  built, and no gym's badge waits for a trial; no buoy or shoal figure exists to mark where a swimmer is turned back.
+
 ## The Lumiose era: the night train, Lumiose rebuilt and Hotel Z (2026-11-29, plan 23 · Z21)
 
 Plan 23's decisions 10 and 11 recommend Legends: Z-A's Lumiose as a side era off Kalos, its city laid from Z2's; Z21 builds its frame. Everything here is ours: Legends: Z-A has no decompilation and no dump is read, and no line, map or number of it is used.
@@ -13979,6 +14018,35 @@ Everything here is ours, as Z21's is: no line, map, table or number of Legends: 
 - **A rogue is first fought in the field**, as a Noble of Hisui is (Z19's `NobleFight`): balms thrown with the Let's Go key, its charges dodged, its stun battled at the rogue's own level (22 for the Absol), the fight put down if the player leaves its zone. Only once it is calmed there does it Mega Evolve for the rogue battle, which still settles it and still gives the stone. Driven back, it is met again from the start. Legends: Z-A's own rogue fights are real-time battles of moves; the balms are our stand-in, Hisui's being the one field fight the game has.
 - **A Mega's name in its HP box** is its species' (Absol, not Mega Absol), for a rogue as for every Mega; the line as it Mega Evolves names the Mega.
 
+## The Z-A Royale (2026-12-14, plan 23 · Z23)
+
+Everything here is ours, as Z21's and Z22's are: no line, team, name, number or rule of Legends: Z-A's is read. Its battles are the game's ordinary turn-based ones.
+
+- **The ranks are Z to A**, twenty-six (`Royale.Ranks`), the rank kept in `VAR_ROYALE_RANK` (0 is Z). A rank's mark is 100 points and 20 more a rank (`Royale.Threshold`: Z 100, Y 120, X 140, W 160 … A 600).
+- **The zones are lit by night**, from the field's night hours to 4 a.m. (`GameClock.IsNight`, kept by `FLAG_ROYALE_NIGHT`, which the game sets and clears in the era and nothing else does). A night is the date it began on (`Royale.NightOf`: four hours back). Vert and Rouge are the zones (an overlay's `royaleZone`), each with two slots where challengers stand by night and nobody by day; Centrico, with the judge, is no zone.
+- **Who stands where is drawn once a night** (`Royale.Draw`): for each slot of `Data/world/lumiose/royale.json`, one of the challengers whose band holds the rank, by a `BattleRandom` seeded by the night's date and the rank alone, never `Dice`; so the same night at the same rank meets the same four however often it is come to, and a promotion draws the night afresh at the new rank. Twenty-four challengers of ours in two bands (Z and Y; X and above), three to a slot and band, a tier each.
+- **A win is worth its challenger's tier**: 20, 30 or 40 points (`Royale.PointsFor`), and 20 more where it met the night's card (`Royale.CardBonus`). A challenger beaten stays beaten for that night only (`SaveData.Royale`: the night and its beaten, nullable, so no save version was raised); the story never hears of them, so they are in no beaten list, no area's checklist and no rematch.
+- **The night's card** goes round three by the date (`Royale.CardOf`): one type (the player's Pokémon that took the field all share a type), no hit taken (no strike, HP lost or faint on the player's side), in three turns (the battle over by its third turn). It is read from the battle's own log after the win (`Royale.Score`), so nothing of the battle changes for it.
+- **The ticket**: points reaching the rank's mark give `VAR_ROYALE_TICKET`; the judge in Centrico Plaza (a person of ours) takes it for a promotion match against a team of `our-trainers.json` (`za_promotion_y`, `_x`, `_w`). A win raises the rank, sets the points back to nought and gives a prize (a Rare Candy, a PP Up, a Lucky Egg); a loss keeps the ticket. Three promotions were written (Z to Y, Y to X, X to W); since plan 23 · Z24 all twenty-five are (below), and only at A is no ticket given.
+- **Owed** (as Z23 left it; Z24 built the promotions, the end, the card's rank and the cap, below): the promotions W to A and the era's end are Z24's; the Trainer Card's rank and a level cap by rank (the region file's `"challenge": "royale"`, read by nothing yet) are owed with them; the zones' own lighting, fences and the challengers' walk-up by sight are the field's ordinary ones.
+
+## The Lumiose era's story and its end (2026-12-15, plan 23 · Z24)
+
+What plan 23 · Z24 decided for the era's story, the Royale's climb to A and the era's end. All of it is ours: Legends: Z-A has no source this game can read, and its story is followed only by its outline (a city rebuilt, Mega Stones waking in the wild, a light under the tower, a league of the streets), in our own people and words.
+
+- **The promotions run Z to A**: twenty-five matches (`Royale.PromotionsWritten` is `Ranks - 1`), each against a team of `our-trainers.json` named after the rank it wins (`za_promotion_y` to `za_promotion_a`), Z23's three and Z24's twenty-two, people of ours with French names and teams from the era's dex. The strongest of each climbs from 15 (Y) to 70 (A); the teams grow to four at R, five at L and six at F, think harder from K (`CheckHp`) and carry Full Restores from C; the last, Aurélien's, has a Key Stone and a Garchomp holding its stone. Each win gives a prize (`give`), the last a Master Ball. No ticket is given at A.
+- **The last match waits for the story**: a ticket for A taken to the judge while the Rogue Mega Dragonite is still loose (`FLAG_ZA_ROGUE_DRAGONITE_CALMED` unset) only gets a word that the board has put it off; the ticket is kept.
+- **The chapters** are scenes of Hotel Z's lobby (`LumioseZA_HotelZ.Chapter`, run by the lobby's `OnEnter` once the welcome is done), each told the first time the player comes in at its rank with the chapter before it closed: `VAR_ZA_STORY` 2 at rank V, 3 at P with the Malamar calmed, 4 at J with the Starmie calmed, 5 at D with the Victreebel calmed. Each sets `FLAG_ZA_ROGUE_<SPECIES>_SEEN`, which shows its Rogue Mega in its Wild Zone (an overlay person, `shownBy` that flag, `hiddenBy` its `_CALMED`).
+- **The four Rogue Megas of the story** are one battle each, never a field fight (only the Absol of Z22 has one): the Pokémon's own script asks, then `wildbattle "<species>" <level> rogue` with the species' own stone (`BattleCore.RogueStoneOf`), and on a win the calmed flag, the Pokémon gone and its stone given. Malamar 30 in Wild Zone 6, Starmie 42 in Wild Zone 11, Victreebel 54 in Wild Zone 15, Dragonite 66 in Wild Zone 19, each near its rank's promotion. Declining the question leaves it standing. A loss is a white-out, as every rogue's is (`rogue` takes no `canlose`). The era's other Rogue Megas are not built: no data, no battle.
+- **The era's end** (`za_centrico.EraEnds`) is called after the promotion to A: the camera to the tower, its sparkles, the tower lit, the partner's and Zéphyrine's words, then `LumioseHallOfFame` and the objective of a city free to wander. It is a scene (`scene "The tower shines"`) and may be skipped. Nothing in it walks: the partner and Zéphyrine are told running up in a line of narration, since neither stands on the plaza. The way back to Kalos stays the bellhop's at Hotel Z, offered only to a game that crossed in (`CROSSED_IN`), as Z21 built it: a game begun in the era has no Kalos to go back to.
+- **What `LumioseHallOfFame` opens**: the era is a side region (`Region.Side`), so its flag counts for none of what walks the chain (`RegionDatabase.HubOpen`, the Champions' Circuit, the Laurel Gallery and the rematch levels ask only regions that aren't side ones), and opens what every region's flag opens for that region alone: its outbreaks, hordes, alphas, `ours` slots, rifts, gifts and the card's CHAMPION tag; and it lifts the era's level cap, as a Hall of Fame lifts a region's.
+- **The level cap goes by the rank** (`LevelCaps.StepOf`): in a region whose file says `"challenge": "royale"` (`RegionFile.Royale`) the cap table is read by `VAR_ROYALE_RANK`, not by Badges. Lumiose's table has a cap for each of the 26 ranks, each the strongest of the promotion match out of that rank (15 at Z to 70 at A, A's its last), which `RoyaleTests` holds to the teams. Having a table switches on the crossed soft ceiling for an era crossed into from Kalos (110% of the next rank's cap as met, through the era's `levels`).
+- **The Trainer Card** shows the rank where a region shows its badges (the front's row and the era's page): `CardRegion.Royale`, its letters Z to A with the one held, and the points toward the next ticket (style guide, "The Z-A Royale's rank").
+- **A challenger's name on the pill**: a Royale challenger's lines are said under their own title (`Trainer.FullTitle`), not as the slot's person, "Royale Challenger" (`ScriptRunner`'s `trainerline`, for `Royale.IsChallenger` alone).
+- **The pace is left as Z23 set it**, for the user to judge: the marks climb by twenty a rank (600 at A, about 8,000 points from W) while a night's four challengers give at most about 240, so the climb from W to A takes some thirty nights or more of play. The numbers are held by tests and the rulings above, and changing them is a decision.
+- **The One type card is left as Z23 ruled it** (a lone Pokémon meets it): the stricter rule, two or more of a type, would break `TheCardIsScoredFromTheBattlesLog` and the harness's night, which win it with one Pokémon.
+- **Not built**: the Mega Dimension (decision 8 makes it optional, and the user approved Z24 without it); side missions; the era's other Rogue Megas; the judge's, the partner's and Zéphyrine's new voice takes and the era's songs (owed to the user's ear).
+
 ## The bug hunt's fixes (2026-12-05)
 
 What the fixes to `docs/bug-hunt-2026-12-05.md`'s findings decided, where a fix had to choose. Each is the original's
@@ -13991,7 +14059,9 @@ answer where the original has one; the first is a design of the fix itself and t
     (`CoreSetup.RoomForCatches`, null where a catch goes elsewhere or nobody counts: Pal Park's show, the
     Bug-Catching Contest, a battle a tool or a test makes with no PC).
   - **What the game itself gives is held aside**, not refused: a script's gift, a revived Fossil, a raid's catch, a
-    trade's Pokémon, a heart unlocked, Pal Park's six. The original asks at each giver ("you have no room") and ends
+    trade's Pokémon, a heart unlocked, Pal Park's six, and since the bug hunt's tenth pass (2026-12-14) a recruit
+    brought home from a hollow and the starter chosen by a Champion who crosses into a region with six (a box first,
+    as for every gift). The original asks at each giver ("you have no room") and ends
     the talk, to be come back to; twenty of this game's sixty-five gift scripts set a flag, hide someone or take an
     item before they give, so ending the script there would have lost the gift for good or cost a rewrite of each.
     A Pokémon held aside (`GameFlow.HeldAside`, `SaveData.HeldAside`) is the player's own (it has its id, and a move
@@ -14113,6 +14183,14 @@ user's answers of 2026-12-01.
   first (a Navy Beret bought in Lumiose is under Sinnoh), the given and the found under one heading, "FOUND". A
   boutique's list is as it was.
 - Garment names and descriptions are English only; the new rooms' and people's lines wait for their translation.
+- **The floors made each their own** (second sitting, 2026-12-16): each floor has its own plan, size and finish
+  (`HallStyle.StoreStone`, `StoreBright`, `StoreBrass`, `StoreSea`) and clothes on show (rails, mannequins, hat
+  stands, folded shelves, shoes), in our own colours. A finish changes only the floor, the wall strip and the counters'
+  colour: the room is a Poké Mart in everything else. No world version was raised for the new plans: the clerks' and
+  dyers' places behind their counters lie where nobody could stand on the old floors, so a save from before wakes on
+  an open tile reached from the lift, or, where its tile is taken, on the tile inside the lift's door. A room that no
+  warp leads back into (these floors, which their lifts reach by script) now wakes such a save on the open tile its
+  first way out is stepped into from (`SaveData.SteppedInto`), where it had kept the save in the wall.
 
 ## Carpathia's plateau towns (2026-12-06, plan 46 · CP20, its first sitting)
 
@@ -14222,9 +14300,18 @@ user's answers of 2026-12-01.
   gate, where he tells Muma Pădurii's tale once and goes. His lines name the voice id `lemnaru`, since Brumari's gym
   has a trainer called Toma whose lines would otherwise take the Leader's voice.
 - **I-5.** At two of Carpathia's badges, whichever two, a step into Zugrava's courtyard plays the blank wall: Teodor
-  (a Stiller executive) at the wall, the battle, the one scene taken and the second settled back. Its features the open
-  map can't play yet (the wall's look by flag, the sparkles at a marker, the roots) and the Fresco item are owed; the
-  scene says what happens in its lines meanwhile.
+  (a Stiller executive) at the wall, the battle, the one scene taken and the second settled back. Since the second
+  sitting (2026-12-20) the wall shows it: monuments of an open place may be hidden or shown by a flag (`hiddenBy`,
+  `shownBy`), the ploughman's scene is blank until `FLAG_CARPATHIA_WALL_WHOLE` (CP27's), the old forest's scene is
+  lifted and the roots come out of the wall's foot while the scene plays (`FLAG_CARPATHIA_WALL_LIFTED`,
+  `FLAG_CARPATHIA_WALL_ROOTS`, both cleared before its end), and Sister Paraschiva gives the Fresco Flake, a rare field
+  material no recipe takes yet. The sparkles at a marker are still owed; the lines tell them.
+- **Toma's căluș** (the second sitting). Danced on a screen of its own before his battle, once: 24 steps of four kinds
+  on the stick at 120 beats a minute, each within 0.12 s of its beat, 18 to pass; a timing assist doubles the window and
+  Automatic dances the steps (nobody is scored against). Turned down or lost, it ends the talk and is asked again. Its
+  figure is drawn from `Dice` in the game, from a seed a test or tool gives otherwise.
+- **The carved gate** is a monument of its own over the first sitting's collision box: oak posts, a beam, carved
+  openings, shut leaves and a shingle roof.
 
 ## Carpathia's capital (2026-12-12, plan 46 · CP24, its first sitting)
 
@@ -14242,7 +14329,16 @@ user's answers of 2026-12-01.
   sun: Sabina alone, her second battle, the mirrors dark, a moment's glimpse of Miezilă (a figure of its species shown
   and hidden by flag, never named), and midnight. The light is held with `lighting`, which an open map honours since
   this sitting (`world.HeldHour`, as on the grid); it lasts until the next door. The mirrors' light and the crescent as
-  effects at a marker are owed.
+  effects at a marker are the second sitting's (below).
+- **Lavinia's choir** (the second sitting, 2026-12-20). Conducted on a screen of its own before her battle, once, as
+  Toma's căluș is danced: a song of 32 beats at 96 a minute, every eighth a rest, 28 entries of three voices drawn from a
+  seed (low on left, middle on up, high on right; never one voice four times running), each brought in within its beat's
+  window, widened by a Generous timing assist and sung for the player under Automatic, since nobody is set against the
+  player; 21 of 28 pass. A no or a loss leaves her waiting; a win sets `FLAG_CARPATHIA_CHOIR_LED` and her battle follows.
+- **The arch's light and the crescent** (the second sitting). Effects at a marker of the open map (`effect … at`): a beam
+  held in the arch's opening from the false sun's rise to "The mirrors go dark", sparkles over Miezilă's horns as it is
+  glimpsed and as it stands at midnight (two markers 2 m over the shape's), and the midnight's burst lit at the arch. A
+  shadow, which crosses tiles, is lit at no marker.
 
 ## Carpathia's ridge (2026-12-13, plan 46 · CP25b, its first sitting)
 
@@ -14273,3 +14369,45 @@ user's answers of 2026-12-01.
 - **The Hall of Fame** is one scene: `halloffame`, `CarpathiaHallOfFame` (the region's story flag: the harbour back opens with it), the League put back, the team's entry, a heal, then the observatory on Plaiul Soarelui with its light held at dawn with the professor lent to his stall's flag for the picture (`FLAG_CARPATHIA_ILIE_AT_STALL`, given back at home by `VAR_CARPATHIA_DAWN` if the scene set it; a script names only its own place's people) and Costel left by his two cups, for `credits` and the chapters' last picture told in two lines, then the player's room, the save, and `FLAG_CARPATHIA_HOME_LINE_DUE`, which the house's downstairs `OnEnter` answers once with the parent's news (L-5) and clears.
 - **The last region's harbour sails back.** The chain's last region has no way on (`LinkFrom` is null), so `HarbourLinkOf` gives it the link it was come into by turned round: the same vessel, to the region before, from its own harbour's map. Its harbour then sails, after its Hall of Fame, to every other region entered, and to the hub once open, as every other harbour does (`LinksFrom`). A region that a later session puts after Carpathia takes the harbour over as the chain's way on, and nothing else changes.
 - **Carpathia's Town Map and Fly.** Fly between regions lands on no open region yet: `Crossing.CanFly` asks for a grid overworld (`Region.OverworldMap`), which neither Paldea nor Carpathia has, and `CrossTo` lands on a grid tile; teaching it an open map's marker is owed to a later session. Fly within Carpathia and the Town Map need `townmap.json` is the bake's grid, a block of each area on every cell whose middle its polygon holds (the first area in `world.json`'s order where two overlap: the salt mine and the ice cave under their villages), and each spawn's Fly place on its area's cells and its marker (the house's door and the nine Pokémon Centers' doors). Written by a script from the descriptions and the bake; a session that bakes more land writes it again.
+
+## Carpathia after the Hall of Fame: the Dacian sanctuary (2026-12-14, plan 46 · CP27, its first sitting)
+
+- **Where and when.** Piatra Steagului is an area of the open map of our own (no real site copied) on the west plateau, down a forest path from Brumari's square (`roads.json`, "the forest path to Piatra Steagului"). It opens with the region's Champion: `CarpathiaHallOfFame`, no flag of its own, so no save needs a migration. Ruxandra names it as the Hall of Fame's scene opens (the chapters' A-3 has her tell it after her defeat; the Hall of Fame's words are where she speaks next).
+- **The way in.** A cylinder trigger round the clearing (`SanctuaryWay`) turns anyone else back to `sanctuary_path`. A trigger runs only on crossing in, so each script behind it asks the flag too, and the forest's wild Pokémon wait for it as well: a zone of an open place may name `openedBy`, a story's flag before which nothing of it comes out or rustles (`OpenZone.OpenedBy`, `OpenWildField.FlagSet`, `IsOpen`). Its levels are 58 to 63 (Lupodac, Stejaron, Hribarde, Cerbanor by day, Vulpoi by night, Clopotitan).
+- **The Draco's tale** is read off the three carved blocks on the ring's north side once (`DracoCarvings`, `tale learn "draco"`, `FLAG_CARPATHIA_DRACO_READ`); crossing the strip before them again says nothing.
+- **Stindrac** comes down only in the morning (`if time morning`, the game clock's morning) onto the sun-disc, after a staged scene (the bars, the orbit camera sent to the disc, a ripple, a cry, a burst's flash). It is met at 68, the Champion's ace's level, and may be run from; the battle is `canlose`, so a loss heals the team and the banner flies off as from any other ending. Whatever the ending it is taken off the disc in the same script (`FLAG_CARPATHIA_STINDRAC_DOWN` cleared before anything else), so it never stands there at noon; caught (`FLAG_CARPATHIA_STINDRAC_CAUGHT`), the disc stays quiet; not caught, it comes down again at the next morning's visit.
+- **A scene's effects in an open map.** `effect` takes a tile, which an open map has none of: there only what an effect does to the whole picture is seen, a burst's white flash and a ripple's waver (drawn over `OpenRenderer.DrawToScreen` as the grid's composite draws them, and held still under REDUCE MOTION as there), and its sound is heard in the middle. The pieces in the world (a beam, a rift, sparkles) are still the grid's alone; the tile a script gives in an open map is any tile.
+- **A scene's camera and its people in an open map.** The grid's camera rig (its bars, lens and slow motion) is moved on in an open map as on the grid, so `letterbox` brings the bars in there too; and the open map's people are put on it or taken off by their flags while a line is read as well as while the field is the player's, so someone a scene `show`s appears under the next line, as on the grid.
+- **A legendary's staged scene in an open map** counts the orbit camera sent to a marker (`camera look`, `Op.LookAt`) as its look, beside the grid's pans, zooms, paths and follows (`LegendaryScenesTests`).
+
+## Carpathia after the Hall of Fame: the labs, the hundredth day and the rival's verse (2026-12-14, plan 46 · CP27, its second sitting)
+
+- **The empty labs** (the chapters' A-1). After the ridge Mara keeps Doina's lab and Costel Ilie's observatory, as CP25 left them; after the Hall of Fame each says so in a line of its own, and the rival stands inside the observatory's door (`rival_observatory`, shown by `CarpathiaHallOfFame`, a line of what keeping it means). Each lab's west table (the LabDesk at 2, 6, its four tiles a map's `tileScripts`) is the professor's notes: before the Hall of Fame a line says to leave them; after it, `notes "doina"` or `notes "ilie"` opens them.
+- **The notes' screen.** `NotesScreen` (`UI/NotesScreen.cs`, GPU-free; `GameState.Notes`, `ScriptScreen.Notes`, the script command `notes`, `Op.Notes`) shows five pages of each professor's notes (`Models/ProfessorsNotes.cs`; the words are `ui.json`'s `notes.page.<who><n>`, English and Romanian), left and right turning them. The script hears `RESULT` 1 if the last page was turned to, and sets `FLAG_CARPATHIA_READ_DOINAS_NOTES` or `FLAG_CARPATHIA_READ_ILIES_NOTES`: Ilie's last page is what the chapters' A-7 has Nazdravan wait for. **Nothing new is saved**: which page was reached lasts only while the notes are open, and the flags are the story's own. Doina's last page is what she wrote of Ilie, Ilie's what he wrote of her, each in our own words on the chapters' beats.
+- **The hundredth day.** A day is a number, `TODAY`, a new built-in of the scripts (the days since 1 January 2000, `ApricornBox.DayOf` of the game's date, through `IScriptHost.Day` so a test can set it). `carpathia_roamers.Settled`, called by the Hall of Fame's scene and by every arrival in the two labs and the sanctuary's clearing, keeps `VAR_CARPATHIA_HUNDREDTH_DAY` (today plus 100) the first time it is asked after the Hall of Fame, and sets `FLAG_CARPATHIA_LONG_AFTER` once that day has come **or both roamers are in the Pokédex as caught**. A save already past the Hall of Fame has no day kept and is given one the first time it comes to a lab or the clearing, so its hundred days count from then. A clock put back keeps the day it had; the flag, once set, stays.
+- **The greetings at the window** (V6). Once `FLAG_CARPATHIA_LONG_AFTER` is set, the first time the player comes into Doina's lab at night (the game clock's night or late night) Lunacolac passes the window and says her ordinary greeting in its voice, and the first time into the observatory at night Solzmeu says Ilie's; Mara and Costel look up and say nothing. Once each (`FLAG_CARPATHIA_WINDOW_DOINA`, `_ILIE`), whether or not the roamer has been caught. Text alone: the beast voices are not heard yet.
+- **The rival's verse** (A-4). Once `FLAG_CARPATHIA_LONG_AFTER` is set, crossing into the sanctuary's clearing at dusk (the game clock's twilight) plays the rival's verse once (`RivalVerse`, `FLAG_CARPATHIA_RIVAL_VERSE_HEARD`): the rival on the sun-disc's edge, the Ielele turning at the trees' edge and Maiastra landing on a stone to sing the verse's end (both noted as seen in the Pokédex), the unfinished question, and, while Lunacolac is not caught, its answer from the trees (V5, text alone). **The rival's taken voice** (I-4b) is built since CP19's second sitting ("Carpathia's coast and delta, its second sitting"): a rival whose voice was taken only listens first, the Ielele turn once, and then the verse is sung; a rival who never lost it sings at once. The lines are written for either rival, with no he or she.
+- **The rematches** (A-6). After the Hall of Fame each of the eight Leaders asks for a rematch from the line they say once beaten (`label Won` goes on to `Rematch` behind `CarpathiaHallOfFame`; their own line stays where it was, so the translation files keep their numbering), once a day (`FLAG_DAILY_CARPATHIA_<WHO>_REMATCH`), with a team of 62 to 64 grown from their eighth-badge team (`carpathia_<who>_rematch`). The Elite Four fight with teams of 64 to 68 (`carpathia_<who>_rematch`) whenever the League is walked again after the Hall of Fame, the hall's arrival putting their doors back as before; Ruxandra's second greeting (`Again`) is fought with her team at 70 (`carpathia_ruxandra_rematch`). The rival, at the observatory's door, asks after the line of keeping it, once a day, with a team of 68 to 70 by the starter (`carpathia_rival_observatory_a` to `_c`; not named `_rematch`, since the rival's teams go by the starter and the battle is no trainer of the map's). The teams' Pokémon take their moves from their learnsets as the import gives them; their levels in a crossed region are `levels-crossed.txt`'s like any team's.
+- **The Carpathian diploma and its charm.** The diploma was already the Pokédex's own (CP1). The charm is plan 40 · GE5's: whatever regional Pokédex is seen whole next earns the next charm of `charms.json`'s list, so Carpathia's earns whichever is due, and **no new charm was made**: the list holds four regional charms, so a Carpathian Pokédex seen whole fifth or later earns none. Carpathia's designer (of ours, `Voioasa_PokemonCenter`'s `Designer`, by the window of the capital's Pokémon Center) hands it over and reads the diplomas, as the other regions' designers do.
+- **The mythicals after the Hall of Fame** (plan 46 · CP27, its second sitting; the chapters' A-7 and section 9). Seven, each met at one place and hour and only after Carpathia's Hall of Fame: Murgilă on Cetatea Corbului's keep roof at dusk (66); Miezilă under Voioasa's arch at midnight (0:00 to 3:59, 67) once Murgilă is caught or beaten; Zorilă on Creasta Furtunii at dawn (68) once both are, with Ruxandra watching from the tunnel; the Ielele on Poiana Ielelor at night (66) after the rival's verse; Mumapădure at Codrul Bătrân's carved gate at night (67) with the monastery's wall whole and the Grass Badge; Năzdrăvanul in Ilie's empty stall at noon (68) once his notes are read; Măiastra on the sanctuary's stones at dusk (68) after the verse. Each is a wild battle that may be lost or run from with nothing lost, and is met once a day: caught, it is gone for good; beaten, run from or lost to, it comes again at its hour the next day (Stindrac, which came again each time its trigger was crossed, has no such day's flag yet). Beating it counts as meeting it for the brothers' order, as catching does. The old horse leaves the stall with the professors and stands there again only for its meeting.
+
+## Carpathia after the Hall of Fame: the Stillers' remnants, the festivals and the Fates (2026-12-14, plan 46 · CP27, its third sitting)
+
+- **The Stillers' remnants** (the chapters' A-5, "Not a story"). Three people of the open map, shown by `CarpathiaHallOfFame` and nothing else: two at Ochișoara's market (`remnant_clocks`, `remnant_stall`) and one on Pescărușa's quay (`remnant_quay`), in ordinary clothes (no `stiller` look), each spoken to by a script of narration alone (`RemnantClocks`, `RemnantStall`, `RemnantQuay`): no speaker, no flag, no scene. Each wears a watch with its hands taken off, the one sign of what they were. **Their brochures** are a bin's script, `common.StillerBrochures`, read on a `TrashCan` prop's tile by the room's `tileScripts` (which come before the furniture's own `common.TrashCan`): after the Hall of Fame it tells of the gold-sunburst brochures, before it is any bin. The bins are new, in the clockmaker's house and in Ochișoara's and Voioasa's Pokémon Centers (each tile made solid).
+- **Carpathia's festivals** (plan 40's engine, unchanged). Four rows of `festivals.json` with `region` Carpathia, each in a town's Pokémon Center as Galar's Wool Fair is (Carpathia's towns are open maps, and plan 40's things are things of a grid map): **Mărțișor** in Ochișoara, 1 to 9 March (the cords of spring worn through Baba Dochia's nine days); **Dragobete** in Voioasa, 24 February; **the Sânziene** in Chipeana, 24 June, by night; **the mask dances** in Șindrilești, 30 December to 2 January, by night, beside the region-less New Year. Each has two things, a stall, a keeper selling its own stock (`marts.json`'s `festival_<id>`) and a guest with a line, all behind `FLAG_FESTIVAL_<ID>`, and a yearly gift at the Gift Runners' desk (`gifts.json`): a Soothe Bell, a Heart Scale, a Fairy Feather, and from the mask dances **CP13's owed mask**: `gifts.FestivalMaskDances` gives the first of the Bear, Goat, Horse and Stag Masks the bag lacks, in that order (the bear leads the dancers), and a Star Piece once it has all four. Gift Runners (`gift_runner`, `common.Courier`) stand at 15, 6 in the four towns' Centers and Pescărușa's.
+- **Not built** (they would need engine work, so left out): a festival's own effects beyond its things, stall and gift (no evolution, encounter or song asks a Carpathian festival's flag); a gift waiting only in its own region (`GiftTerms` has no region term, so a Carpathian festival's gift waits at any Gift Runner, as every regional festival's does); the dances as a scene in the street (the open map's people have no festival flag of plan 40's things).
+- **The three Fates** (the chapters' section 9: the *Ursitoare*, legendaries, not mythicals; met alone, silent, after the Hall of Fame), built on the mythicals' pattern: a `scene` with a camera look and a sign, `wildbattle … canlose`, a `_DOWN` flag for the meeting's length, `_MET` once caught or beaten, `_CAUGHT` for good, `FLAG_DAILY_CARPATHIA_<X>_GONE` after every battle. **Ursivia**, the spinner, in Bunica Floarea's house in Vatra Nucului, where the *șezătoare* is held, at night (the room's `OnEnter` goes on to `Spinner` whenever the prologue's evening isn't due; `ursivia_sezatoare` by the hearth; 66). **Ursifira**, the measurer, in the herb garden east of Doina's lab in Ochișoara at midday (the open trigger `the_garden_at_noon`, `ochisoara.Measurer`, marker `lab_garden`, `ursifira_garden`; 67). **Ursimora**, the cutter, on the storm's crest at dusk (`CreastaFurtunii.OnEnter` goes to `Cutter` at twilight; `ursimora_dusk` at 7, 3, the crest's middle where the binding was, eight tiles from the lantern at 13, 7; 68), her shears staying closed: what she means for the one who never came down is left unsaid.
+- **Decided here** (for the user to confirm or change): "the night of the next *șezătoare*" is any night after the Hall of Fame in Floarea's house (no calendar of *șezători* is kept); "Doina's lab garden" is a garden east of the lab, apart from the lesson's grass; the hours (night, day, twilight) and levels (66, 67, 68, the mythicals' band); none needs anything but the Hall of Fame; the festivals' towns, days and gifts, and the mask dances' year end beside the New Year.
+
+## Galar's and Paldea's first towns made fuller (2026-12-19)
+
+The user found Galar's villages sparse and Paldea's towns short of buildings and life, Wedgehurst's station square "grass and a path with the centre at the edge" and Mesagoza's plaza "a large bare paved area with a few houses at its edges". Built from our own designs, nothing of the games' towns copied (style guide, "Monuments", "Town pieces"):
+
+- **The new buildings have no doors of their own.** Every cottage, shop, inn, tea room, farmhouse, barn and town house added is a solid with a `building` whose front is drawn shut; no grid room stands behind any. Wedgehurst's inn and tea room, Mesagoza's grocer and baker carry signs only.
+- **The pieces that stand in the way are solids too** (a solid wholly inside a monument's box is its collision): the station clock's post, planters, benches, stalls, wells, carts, haystacks, walls, hedges and the paddock's fence, each with its gap or gate where a garden or the paddock is entered. Lamps and washing lines are drawn only and walked past; a flower bed or a fingerpost standing in a square is a solid there (Wedgehurst's and Mesagoza's), and anywhere else drawn only.
+- **What the story walks through is kept clear**: the square before Wedgehurst's station where the Champion steps off (the `leon_arrives` box), the top of Route 1 (`hop_waits`), Postwick's lane before the player's door (`hop_at_the_door`), the Weald's gate, Mesagoza's avenue and gate (`nemona_at_the_gate`), the stairs' foot and the deli clerk's counter, Cabo Poco's lane and the president's terrace.
+- **Wedgehurst's station square is paved** by a terrain paint from the station's front to the high street, and the high street and the way to the station by a road surface of paving.
+- **Townsfolk's lines are English only**: an open place's people's `lines` have no translation file in any language (no `Data/text/<tag>/world/` file is read for an open place), so the new lines are not in Romanian; plan 17's tools don't list them either.
+- **A Pokémon about a town** is a person of the place with a `species` (Wedgehurst's Yamper, Mesagoza's and Cabo Poco's Lechonk, Postwick's three Wooloo, which wander within the paddock's bounds), spoken to with a line of our own.
+- **Not built**: Mesagoza's banners and a covered market hall, shopfronts with doors in the arcades (they are drawn), and chimney smoke over most of Paldea's houses: only a style with a chimney smokes, which among Paldea's are the `plaster` and `parkside` houses alone.
+- **A second pass for the two framed views** (the markers `station_square` and `mesagoza_plaza`, which the user's complaint was of): the square's west end beyond the `leon_arrives` box has a newspaper stall with its seller, a flower bed and a bench; the plaza's north-west before the café has a flower stall with its seller, a plane tree with a flower bed and a bench under it and a lamp, and two narrow town houses flank the great stairs' foot.

@@ -1,0 +1,90 @@
+{
+  // The plain east of the capital (plan 46 · CP24, its third sitting): Route 13 out of Voioasa's east gate across the
+  // plain to the coast, over the salt brook by a ford, past the crossroads inn, and through the pass in the eastern
+  // hills' feet down to Route 14's road north of Pescărușa; Route 12 from the crossroads north up a winding valley to
+  // Fierbătoarea, the field of mud volcanoes (the sketch's place 17, a side area with no scene). The capital's east wall,
+  // its hills and the hilltop over them are cut down where the boulevard runs on out of the city, and the coast's west
+  // wall where the road comes down to the sea. Everything round the two routes is the province's walls, steep bands of
+  // hill over 40° (plan 32's decision 14) with gentle hills over their tops, so nothing beyond what is built is reached.
+  // Named to be read last (the files are read in the order of their names), so the gate and the pass cut the walls of
+  // terrain/voioasa.json and terrain/coast.json. Our own land
+  "brushes": [
+    // The plain's walls first: one block of hill over the whole of the plain between the capital and the coast, which the
+    // routes' valleys are cut out of below
+    { "kind": "plateau", "name": "the hills of the plain between the capital and the coast", "polygon": [[436, 300], [1190, 300], [1190, 760], [436, 760]], "height": 22, "falloff": 9 },
+
+    // Route 13's valley across the plain, at the plain's own four metres
+    { "kind": "plateau", "name": "Route 13's valley across the plain", "polygon": [[436, 606], [1186, 606], [1186, 684], [436, 684]], "height": 4, "falloff": 9 },
+    // Voioasa's east gate: the hills east of the boulevard's end taken down where the road runs on out of the city
+    { "kind": "plateau", "name": "Voioasa's east gate", "polygon": [[340, 620], [444, 620], [444, 660], [340, 660]], "height": 4, "falloff": 6 },
+    // The pass through the eastern hills' feet where Route 13 comes down to Route 14's road (well north of the wall's
+    // middle, so the coast's west wall still stands at z 700)
+    { "kind": "plateau", "name": "the pass through the eastern hills' feet", "polygon": [[1180, 622], [1250, 622], [1250, 658], [1180, 658]], "height": 4, "falloff": 6 },
+
+    // Route 12's valley, winding north from the crossroads up to the mud volcanoes' field
+    { "kind": "plateau", "name": "Route 12's valley", "polygon": [[506, 610], [560, 610], [566, 562], [592, 532], [642, 504], [700, 484], [700, 444], [650, 456], [588, 486], [544, 522], [512, 562]], "height": 4, "falloff": 8 },
+    // Fierbătoarea: a field of mud volcanoes on a shelf two metres over the valley, its cones of grey clay below
+    { "kind": "plateau", "name": "Fierbătoarea's shelf", "polygon": [[640, 334], [856, 334], [856, 446], [640, 446]], "height": 6, "falloff": 9 },
+    { "kind": "dome", "name": "Fierbătoarea's great mud volcano", "at": [770, 384], "radius": 18, "rise": 7 },
+    { "kind": "crater", "name": "the great mud volcano's crater", "at": [770, 384], "radius": 3.5, "depth": 1.4, "rim": 0.4 },
+    { "kind": "dome", "name": "a mud volcano west of the great one", "at": [728, 404], "radius": 9, "rise": 3.2 },
+    { "kind": "crater", "name": "the west mud volcano's crater", "at": [728, 404], "radius": 2, "depth": 0.8, "rim": 0.3 },
+    { "kind": "dome", "name": "a mud volcano north of the great one", "at": [798, 356], "radius": 10, "rise": 3.6 },
+    { "kind": "crater", "name": "the north mud volcano's crater", "at": [798, 356], "radius": 2.2, "depth": 0.9, "rim": 0.3 },
+    { "kind": "dome", "name": "a mud volcano by the shelf's east end", "at": [822, 412], "radius": 8, "rise": 2.6 },
+    { "kind": "crater", "name": "the east mud volcano's crater", "at": [822, 412], "radius": 1.8, "depth": 0.7, "rim": 0.3 },
+    { "kind": "dome", "name": "a small mud volcano by the way in", "at": [694, 372], "radius": 6, "rise": 1.8 },
+    { "kind": "crater", "name": "the small mud volcano's crater", "at": [694, 372], "radius": 1.4, "depth": 0.5, "rim": 0.2 },
+
+    // The salt brook (Pârâul Sărat) across Route 13 from the north wall to the south one, with a ford where the road wades it
+    // (the brook is waded anywhere, never swum: its water stands 0.6 m over its bed, 0.3 m at the ford)
+    { "kind": "channel", "name": "the salt brook's bed", "points": [[818, 596], [822, 620], [826, 645], [822, 670], [818, 694]], "width": 12, "depth": 1.8 },
+    { "kind": "plateau", "name": "the salt brook's ford", "polygon": [[814, 639], [838, 639], [838, 651], [814, 651]], "height": 2.5, "falloff": 4 },
+
+    // Low swells over the plain, none on the roads
+    { "kind": "dome", "name": "a swell by the east gate", "at": [470, 676], "radius": 18, "rise": 2 },
+    { "kind": "dome", "name": "a swell south of the inn", "at": [600, 676], "radius": 22, "rise": 2.5 },
+    { "kind": "dome", "name": "a swell north of Route 13, west of the brook", "at": [720, 614], "radius": 20, "rise": 2.5 },
+    { "kind": "dome", "name": "a swell south of Route 13, east of the brook", "at": [920, 676], "radius": 24, "rise": 3 },
+    { "kind": "dome", "name": "a swell north of Route 13, the long field", "at": [1010, 612], "radius": 22, "rise": 2.5 },
+    { "kind": "dome", "name": "a swell before the pass", "at": [1120, 678], "radius": 20, "rise": 2 },
+
+    // Over the walls' tops, so no top is flat
+    { "kind": "dome", "name": "a hilltop north of Route 13, east of Route 12", "at": [800, 560], "radius": 60, "rise": 8 },
+    { "kind": "dome", "name": "a hilltop north of Route 13, far east", "at": [1060, 540], "radius": 70, "rise": 9 },
+    { "kind": "dome", "name": "a hilltop south of Route 13, west", "at": [560, 728], "radius": 46, "rise": 7 },
+    { "kind": "dome", "name": "a hilltop south of Route 13, middle", "at": [820, 732], "radius": 50, "rise": 8 },
+    { "kind": "dome", "name": "a hilltop south of Route 13, east", "at": [1060, 730], "radius": 48, "rise": 7 },
+    { "kind": "dome", "name": "a hilltop west of Route 12", "at": [470, 520], "radius": 44, "rise": 8 },
+    { "kind": "dome", "name": "a hilltop round Fierbătoarea, west", "at": [600, 400], "radius": 48, "rise": 9 },
+    { "kind": "dome", "name": "a hilltop round Fierbătoarea, north", "at": [760, 310], "radius": 50, "rise": 8 },
+    { "kind": "dome", "name": "a hilltop round Fierbătoarea, east", "at": [900, 400], "radius": 48, "rise": 8 }
+  ],
+  "paint": [
+    // Fierbătoarea's grey clay: the cones and the flows down from their craters, then the shelf's thin, salty grass
+    { "cover": "Mud", "at": [770, 384], "radius": 20 },
+    { "cover": "Mud", "at": [728, 404], "radius": 10 },
+    { "cover": "Mud", "at": [798, 356], "radius": 11 },
+    { "cover": "Mud", "at": [822, 412], "radius": 9 },
+    { "cover": "Mud", "at": [694, 372], "radius": 7 },
+    { "cover": "Mud", "polygon": [[748, 394], [760, 398], [744, 432], [734, 430]] },
+    { "cover": "GrassLight", "polygon": [[640, 334], [856, 334], [856, 446], [640, 446]], "minY": 5.2, "maxY": 7.5 },
+    // The brook's banks muddy where the road wades it
+    { "cover": "Mud", "polygon": [[808, 632], [844, 632], [844, 658], [808, 658]], "maxY": 3.2 },
+    // Route 13's long grass in the fields either side of the road
+    { "cover": "GrassDeep", "polygon": [[620, 612], [700, 612], [700, 632], [620, 632]] },
+    { "cover": "GrassDeep", "polygon": [[700, 656], [790, 656], [790, 680], [700, 680]] },
+    { "cover": "GrassDeep", "polygon": [[860, 610], [960, 610], [960, 630], [860, 630]] },
+    { "cover": "GrassDeep", "polygon": [[980, 656], [1100, 656], [1100, 680], [980, 680]] },
+    // Route 12's long grass in the valley's bends
+    { "cover": "GrassDeep", "polygon": [[514, 560], [540, 560], [540, 590], [514, 590]] },
+    { "cover": "GrassDeep", "polygon": [[600, 492], [640, 482], [646, 500], [606, 512]] },
+    // The sunflower field north of Route 13 and the crossroads' trodden ground before the inn
+    { "cover": "GrassLight", "polygon": [[1040, 610], [1150, 610], [1150, 630], [1040, 630]] },
+    { "cover": "Path", "at": [548, 634], "radius": 12 },
+    // The capital's east gate paved where the boulevard runs on out of the city
+    { "cover": "Paving", "polygon": [[344, 632], [404, 632], [404, 648], [344, 648]] },
+    // The walls grassed over, never bare rock
+    { "cover": "Grass", "polygon": [[396, 296], [1194, 296], [1194, 764], [396, 764]], "minY": 4.6 }
+  ]
+}

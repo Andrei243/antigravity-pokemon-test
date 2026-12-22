@@ -1,0 +1,61 @@
+{
+  "people": {
+    "boatman_delta": {
+      "name": {
+        "en": [
+          "Boatman Nae"
+        ],
+        "text": [
+          "Barcagiul Nae"
+        ]
+      }
+    },
+    "bunica_veta": {
+      "name": {
+        "en": [
+          "Bunica Veta"
+        ],
+        "text": [
+          "Bunica Veta"
+        ]
+      }
+    },
+    "delta_fisher": {
+      "name": {
+        "en": [
+          "Fisherman"
+        ],
+        "text": [
+          "Pescar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The pelicans come in off the sea at dusk and the whole island goes white. Pavel counts them from the gym's roof."
+        ],
+        "text": [
+          "Pelicanii vin de pe mare la amurg și tot ostrovul se face alb. Pavel îi numără de pe acoperișul sălii."
+        ]
+      }
+    },
+    "delta_child": {
+      "name": {
+        "en": [
+          "Boy"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Don't go to the trampled meadow across the fairies' arm at night. Mum says the Ielele dance there and steal your voice."
+        ],
+        "text": [
+          "Nu merge noaptea la pajiștea călcată de dincolo de brațul ielelor. Mama zice că acolo joacă Ielele și-ți fură glasul."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

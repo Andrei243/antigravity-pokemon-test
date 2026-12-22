@@ -1,0 +1,153 @@
+{
+  "displayName": {
+    "en": [
+      "Șindrilești Pokémon Center"
+    ],
+    "text": [
+      "Centrul Pokémon din Șindrilești"
+    ]
+  },
+  "people": {
+    "nurse": {
+      "name": {
+        "en": [
+          "Nurse Joy"
+        ],
+        "text": [
+          "Asistenta Joy"
+        ]
+      }
+    },
+    "12,3": {
+      "name": {
+        "en": [
+          "PC Terminal"
+        ],
+        "text": [
+          "Terminal PC"
+        ]
+      }
+    },
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Clerk: Welcome to Șindrilești! Everything here is wood, even the shop's counter. Toma carved it. He carved half the village."
+        ],
+        "text": [
+          "Vânzător: Bun venit în Șindrilești! Totul aici e din lemn, chiar și tejgheaua. Toma a cioplit-o. A cioplit jumătate de sat."
+        ]
+      }
+    },
+    "carver_center": {
+      "name": {
+        "en": [
+          "Carver"
+        ],
+        "text": [
+          "Cioplitor"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The old forest west of the village has a carved gate with nothing behind it. Nobody remembers carving it. Toma goes and sits by it."
+        ],
+        "text": [
+          "În codrul bătrân de la apus de sat e o poartă cioplită fără nimic în spatele ei. Nimeni nu-și amintește s-o fi cioplit. Toma se duce și stă lângă ea."
+        ]
+      }
+    },
+    "gift_runner": {
+      "name": {
+        "en": [
+          "Gift Runner"
+        ],
+        "text": [
+          "Curier de Cadouri"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Gift Runners, at your service!"
+        ],
+        "text": [
+          "Curierii de Cadouri, la dispoziția ta!"
+        ]
+      }
+    },
+    "sindrilesti.Festival_mask_dances_1": {
+      "name": {
+        "en": [
+          "Bells"
+        ],
+        "text": [
+          "Clopoței"
+        ]
+      }
+    },
+    "sindrilesti.Festival_mask_dances_2": {
+      "name": {
+        "en": [
+          "Pine"
+        ],
+        "text": [
+          "Brad"
+        ]
+      }
+    },
+    "sindrilesti.Festival_mask_dances_stall": {
+      "name": {
+        "en": [
+          "Stall"
+        ],
+        "text": [
+          "Tarabă"
+        ]
+      }
+    },
+    "sindrilesti.Festival_mask_dances_keeper": {
+      "name": {
+        "en": [
+          "Stall keeper"
+        ],
+        "text": [
+          "Negustoreasă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Stall keeper: The dancers will be round every house before midnight! A cake for them, or something warm for yourself?"
+        ],
+        "text": [
+          "Negustor: Mascații trec pe la fiecare casă până la miezul nopții! O prăjitură pentru ei, sau ceva cald pentru tine?"
+        ]
+      }
+    },
+    "sindrilesti.Festival_mask_dances_guest": {
+      "name": {
+        "en": [
+          "Boy with a goat mask"
+        ],
+        "text": [
+          "Băiat cu mască de capră"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I'm the goat this year! The jaw clacks when you pull the string, like this. The bear goes first and then everyone follows."
+        ],
+        "text": [
+          "Anul ăsta eu sunt capra! Fălcile clămpănesc când tragi de sfoară, uite așa. Ursul merge primul și toți ceilalți după el."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -201,7 +201,13 @@ public enum GameState
     /// <summary>The café of orders, a script's <c>cafe orders</c> waiting on its shift (plan 42 · PS10).</summary>
     CafeOrders,
     /// <summary>The film desk, a script's <c>film</c> waiting on it (plan 43 · LF10).</summary>
-    FilmDesk
+    FilmDesk,
+    /// <summary>A professor's notes on their table, a script's <c>notes</c> waiting on them (plan 46 · CP27).</summary>
+    Notes,
+    /// <summary>Toma's căluș, a script's <c>calus go</c> waiting on it (plan 46 · CP23).</summary>
+    Calus,
+    /// <summary>Lavinia's choir, a script's <c>choir go</c> waiting on it (plan 46 · CP24).</summary>
+    Choir
 }
 
 public partial class GameEngine
@@ -578,6 +584,8 @@ public partial class GameEngine
         flow.Apricorns.Clear();
         flow.SafariObjects.Clear();
         flow.Crafting.Clear();
+        flow.Royale.Load(null);
+        royaleLaid = null;
         flow.Care.Clear();
         flow.Stroll = new StrollSave();
         flow.Gifts.Clear();
@@ -740,6 +748,8 @@ public partial class GameEngine
         renderContext.SetQuality(Settings.Quality);
         // The language every later string is given in (plan 17 · N1)
         Text.Use(Settings.Language);
+        // The language's names of rooms, which a met place is shown by, read behind the game (the bug hunt's twelfth pass)
+        if (Text.Current != Text.English && !Text.Language.Pseudo) TranslationFiles.WarmPlaceNames(Text.Current);
         // The keys and the pad as the options have them (plan 12 · Q4)
         InputManager.Use(Settings);
         GameClock.Fixed = Settings.TimeOfDay;
@@ -873,6 +883,8 @@ public partial class GameEngine
         flow.Apricorns.Load(save.Apricorns);
         flow.SafariObjects.Load(save.SafariObjects);
         flow.Crafting.Load(save.Crafting);
+        flow.Royale.Load(save.Royale);
+        royaleLaid = null;
         flow.Care.Restore(save.Care);
         // A visit to the pasture under way (plan 35 · BN5): its herd is laid as the place is come to
         flow.Pasture = save.Pasture?.Copy();
@@ -1129,6 +1141,7 @@ public partial class GameEngine
             Apricorns = flow.Apricorns.ToSave(),
             SafariObjects = flow.SafariObjects.ToSave(),
             Crafting = flow.Crafting.ToSave(),
+            Royale = flow.Royale.ToSave(),
             Care = CareToSave(),
             Pasture = flow.Pasture?.Copy(),
             Stroll = flow.Stroll.IsEmpty ? null : flow.Stroll.Copy(),
@@ -1421,6 +1434,9 @@ public partial class GameEngine
             world.RunCamera(dt);
             // An open map's orbit camera, beside it (plan 32 · OW8): nothing while the player is on the grid
             KeepTheOpenCamera(dt);
+            // and who of it is there, while a line is read as well: a scene that shows someone before its next line
+            // (Stindrac come down onto the sun-disc, plan 46 · CP27) shows them under that line, as the grid does
+            if (flow.Open is { } openField) KeepTheOpenPeopleThere(openField);
             // The set pieces playing are heard as they go, by the field's own clock (plan 09 · L12)
             RunTheSetPieces();
             // The poison's flash fades, and the Poké Radar's patches and the honey trees stir (plan 06 · R13)
@@ -1642,6 +1658,12 @@ public partial class GameEngine
                         {
                             battleTrainer.FinishBattle(beaten);
                             // Two people who battle as one trainer (a pair of twins) are beaten together, and the story remembers it
+                            // A challenger of the Z-A Royale is beaten for the night, and the Royale scores the win (plan 23 · Z23)
+                            if (beaten && Royale.IsChallenger(battleTrainer.TrainerData?.Id))
+                            {
+                                RoyaleWon(battleTrainer.TrainerData!.Id, flow.Battle);
+                                continue;
+                            }
                             if (beaten && battleTrainer.TrainerData is { Id.Length: > 0 } pair)
                             {
                                 flow.Story.Defeat(pair.Id);
@@ -1792,7 +1814,9 @@ public partial class GameEngine
                 if (chosen != null)
                 {
                     chosen.Met(PlaceName(), GameClock.Today);
-                    flow.Party.Add(chosen);
+                    // Onto the team, or into a box where a Champion who crossed in has six already: never dropped
+                    TakeIn(chosen);
+                    GiveIds();
                     flow.Pokedex.RegisterSeen(chosen);
                     flow.Pokedex.RegisterCaught(chosen);
                     // The story remembers which was taken, and with it which the rival takes
@@ -1901,6 +1925,12 @@ public partial class GameEngine
                 break;
             case GameState.Loop:
                 UpdateLoop(dt);
+                break;
+            case GameState.Calus:
+                UpdateCalus(dt);
+                break;
+            case GameState.Choir:
+                UpdateChoir(dt);
                 break;
             case GameState.PhotoTour:
                 UpdatePhotoTour(dt);
@@ -2093,6 +2123,9 @@ public partial class GameEngine
                 flow.JournalScreen.Update(flow.Journal, dt);
                 if (!flow.JournalScreen.IsActive) flow.State = GameState.Overworld;
                 break;
+            case GameState.Notes:
+                UpdateNotes(dt);
+                break;
             case GameState.BookOfTales:
                 UpdateBookOfTales(dt);
                 break;
@@ -2190,6 +2223,8 @@ public partial class GameEngine
         float fieldDt = FieldTime(dt);
         // What field moves left in force (Strength, Flash, Defog), and boulders sliding on from a push
         KeepFieldMovesInForce();
+        // The Z-A Royale's night and the zones' challengers (plan 23 · Z23)
+        KeepTheRoyale();
         // The Seaside Cycling Road's timed run (plan 21 · H12, part k)
         KeepTheCyclingRun(dt);
         if (flow.Map.Name == DewfordLights.GymMap) DewfordLights.Keep(flow.Map, flow.Story, fieldDt);
@@ -3317,7 +3352,8 @@ public partial class GameEngine
                 flow.State = GameState.TrainerCard;
             {
                 var card = TrainerCardNow();
-                flow.TrainerCardScreen.Open((IsHeadless ? null : world.Portrait(InTheKitHere(PlayerIdentity.Character))), card.RegionPages.Count, card.Run != null, card.Titles.Count, card.Counts is { IsEmpty: false }, card.Counts is { IsEmpty: false } || card.Medals is { IsEmpty: false }, ReadTheAlbum());
+                // (a grown look's plate is its bust, made in the offscreen phase: no field sprite is asked for, plan 30)
+                flow.TrainerCardScreen.Open((IsHeadless || card.Grown ? null : world.Portrait(InTheKitHere(PlayerIdentity.Character))), card.RegionPages.Count, card.Run != null, card.Titles.Count, card.Counts is { IsEmpty: false }, card.Counts is { IsEmpty: false } || card.Medals is { IsEmpty: false }, ReadTheAlbum());
             }
                 break;
             case StartMenuChoice.Options:
@@ -3395,6 +3431,11 @@ public partial class GameEngine
                 Pokedex = r.Dexes.Where(flow.Pokedex.Regional.Contains).ToList() is { Count: > 0 } own
                     ? OwnDexCounts(own) : null,
                 Stamps = r.File?.Stamps == true,
+                // The Z-A Royale's rank in the badges' place (plan 23 · Z24)
+                Royale = r.File?.Royale == true
+                    ? (Math.Clamp(flow.Story.Var(Models.Royale.RankVar), 0, Models.Royale.Ranks - 1), flow.Story.Var(Models.Royale.PointsVar),
+                        Models.Royale.Threshold(Math.Clamp(flow.Story.Var(Models.Royale.RankVar), 0, Models.Royale.Ranks - 1)), flow.Story.Var(Models.Royale.TicketVar) != 0)
+                    : null,
                 // The house of titles on Route 7 (plan 37 · FC4): its title on Kalos's page
                 HouseTitle = r.Id == RegionDatabase.Kalos ? Math.Clamp(flow.Story.Var(Models.Facilities.TitlesHouse.TitleVariable), 0, Models.Facilities.TitlesHouse.HighestTitle) : 0
             })
@@ -3437,7 +3478,9 @@ public partial class GameEngine
             TitlesOf = MasterTitles.Total,
             LatestTitle = CardTitleNow(),
             Album = AlbumNow(),
-            Design = CardFaceNow()
+            Design = CardFaceNow(),
+            Grown = CardShowsABust,
+            Bust = CardBustNow()
         };
     }
 
@@ -3700,6 +3743,8 @@ public partial class GameEngine
         {
             // The designed card's posed figure (plan 43 · LF1); nothing for a card never designed
             RenderCardFigure();
+            // A grown look's bust for the plate of a card never designed (plan 30)
+            if (scene == GameState.TrainerCard) RenderCardBust();
         }
         else if (scene == GameState.Wardrobe)
         {
@@ -3771,6 +3816,8 @@ public partial class GameEngine
                 else if (!InBugContest && StreakShown is var (streakSpecies, streak, hooks)) ModernUi.StreakCount(VirtualWidth, streakSpecies, streak, hooks);
                 // A raid on a Team Star base's gate: its count and its clock (plan 34 · PD5)
                 DrawStarRaidCorner();
+                // The Z-A Royale's rank, points and card in one of its zones by night (plan 23 · Z23)
+                DrawRoyaleCorner();
                 DrawBugContestCount();
                 // What is in hand where a ball may be thrown from the field (plan 23 · Z18, second part)
                 if (shown == GameState.Overworld) DrawFieldHand();
@@ -3849,6 +3896,12 @@ public partial class GameEngine
                 break;
             case GameState.Loop:
                 DrawLoop();
+                break;
+            case GameState.Calus:
+                DrawCalus();
+                break;
+            case GameState.Choir:
+                DrawChoir();
                 break;
             case GameState.TourReport:
                 DrawTourReport();
@@ -3947,6 +4000,9 @@ public partial class GameEngine
                 break;
             case GameState.Journal:
                 flow.JournalScreen.Draw(VirtualWidth, VirtualHeight, flow.Journal);
+                break;
+            case GameState.Notes:
+                flow.NotesScreen.Draw(VirtualWidth, VirtualHeight);
                 break;
             case GameState.BookOfTales:
                 flow.BookOfTalesScreen.Draw(VirtualWidth, VirtualHeight);

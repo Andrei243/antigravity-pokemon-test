@@ -352,6 +352,7 @@ trainers 2, 17-18: alola_backpacker_kaipo 18, alola_fisherman_kanoa 18
 Alabaster Icelands
 grass 44-49
 surf 44-50
+ours Spectrevix 238-242, Bergbreaker 239-243
 === alola_route_1
 Route 1
 grass 2-4
@@ -633,10 +634,12 @@ super rod 40
 Cobalt Coastlands
 grass 22-25
 surf 22-27
+ours Obsidhound 238-242
 === coronet_highlands
 Coronet Highlands
 grass 34-38
 surf 34-41
+ours Apricharge 238-242, Augurhawk 239-243
 === coumarine_bay
 Coumarine Bay
 grass 29-32
@@ -660,6 +663,7 @@ super rod 35
 Crimson Mirelands
 grass 12-15
 surf 10-16
+ours Fandangleaf 238-242
 === cyllage_city
 Cyllage City
 surf 25-27

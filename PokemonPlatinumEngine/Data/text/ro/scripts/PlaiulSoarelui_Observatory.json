@@ -143,6 +143,54 @@
       "text": [
         "Altceva nu mănâncă. Am încercat cu fân. S-a uitat la mine de parcă i-aș fi jignit bunica."
       ]
+    },
+    {
+      "en": [
+        "Costel"
+      ],
+      "text": [
+        "Costel"
+      ]
+    },
+    {
+      "en": [
+        "Come in, shut the door, the weather. ...Sorry. That was his. I keep saying his things. I've set out two cups."
+      ],
+      "text": [
+        "Intră, închide ușa, vremea. ...Scuze. Asta era a lui. Tot spun vorbele lui. Am pus două căni."
+      ]
+    },
+    {
+      "en": [
+        "{player} handed Costel Professor Sorescu's spectacles."
+      ],
+      "text": [
+        "{player} i-a dat lui Costel ochelarii profesorului Sorescu."
+      ]
+    },
+    {
+      "en": [
+        "On the eyepiece. There. So the telescope knows whose it is. He'll be back when the tales say so."
+      ],
+      "text": [
+        "Pe ocular. Așa. Ca să știe telescopul al cui e. O să se întoarcă atunci când spun basmele."
+      ]
+    },
+    {
+      "en": [
+        "The old horse is gone from his stall, by the way. The ember pail's cold and kicked over, and there are hoofprints burnt into the boards."
+      ],
+      "text": [
+        "Calul cel bătrân nu mai e în grajd, apropo. Găleata cu jar e rece și răsturnată, și sunt urme de copite arse în scânduri."
+      ]
+    },
+    {
+      "en": [
+        "None of them lead away. I've looked. I looked twice."
+      ],
+      "text": [
+        "Niciuna nu duce nicăieri. M-am uitat. M-am uitat de două ori."
+      ]
     }
   ],
   "Ilie": [
@@ -169,6 +217,30 @@
       "text": [
         "Tot aici? Soarele s-a mutat o palmă întreagă de când ai intrat. Du-te să vezi țara până nu se mută iar."
       ]
+    },
+    {
+      "en": [
+        "A badge already? Then the country's started listening to you. It's the old fellow's supper time, behind the dome."
+      ],
+      "text": [
+        "Deja o insignă? Atunci țara a început să te asculte. E ora de cină a bătrânului, în spatele cupolei."
+      ]
+    },
+    {
+      "en": [
+        "Come round to the stall. There's a tale that goes with him, and he likes to hear it told while he eats."
+      ],
+      "text": [
+        "Vino pe la grajd. E un basm care merge cu el, și-i place să-l audă spus cât mănâncă."
+      ]
+    },
+    {
+      "en": [
+        "Vasile Stâncu says the wind will change by Thursday. Vasile says that every week. One week he'll be right."
+      ],
+      "text": [
+        "Vasile Stâncu zice că vântul se schimbă până joi. Vasile zice asta în fiecare săptămână. Într-o săptămână o să aibă dreptate."
+      ]
     }
   ],
   "Costel": [
@@ -186,6 +258,116 @@
       ],
       "text": [
         "Scriu unde a apus soarele ieri, la minut. Profesorul verifică. Verifică mereu."
+      ]
+    },
+    {
+      "en": [
+        "Eleven spots this morning. I counted twice so he can't say I counted the dust. ...He'd say it anyway."
+      ],
+      "text": [
+        "Unsprezece pete azi-dimineață. Am numărat de două ori, ca să nu zică că am numărat praful. ...Ar zice-o oricum."
+      ]
+    },
+    {
+      "en": [
+        "His notebook's on the table. Go on, read it. He wrote in it every night. Mostly about the weather. Mostly."
+      ],
+      "text": [
+        "Caietul lui e pe masă. Hai, citește-l. Scria în el în fiecare seară. Mai ales despre vreme. Mai ales."
+      ]
+    }
+  ],
+  "Afterwards": [
+    {
+      "en": [
+        "Costel is writing at the table. Outside, under the dome, something large settles against the wall."
+      ],
+      "text": [
+        "Costel scrie la masă. Afară, sub cupolă, ceva mare se lasă greu lângă zid."
+      ]
+    },
+    {
+      "en": [
+        "{speed 0.4}...shut the door... you're letting the weather in...{pause 0.6}"
+      ],
+      "text": [
+        "{speed 0.4}...închide ușa... lași vremea să intre...{pause 0.6}"
+      ]
+    },
+    {
+      "en": [
+        "Two eyes like coals look in through the window. Then they are gone, and the glass is dark."
+      ],
+      "text": [
+        "Doi ochi ca tăciunii se uită pe fereastră. Apoi nu mai sunt, și geamul e întunecat."
+      ]
+    },
+    {
+      "en": [
+        "Costel looks up at the window for a long time. He says nothing, and goes back to his numbers."
+      ],
+      "text": [
+        "Costel se uită mult timp la fereastră. Nu spune nimic și se întoarce la cifrele lui."
+      ]
+    }
+  ],
+  "Notes": [
+    {
+      "en": [
+        "Professor Sorescu's notebook lies open on the table beside a cold cup. His spectacles' case is on top of it."
+      ],
+      "text": [
+        "Caietul profesorului Sorescu stă deschis pe masă, lângă o ceașcă rece. Tocul ochelarilor e deasupra."
+      ]
+    },
+    {
+      "en": [
+        "A notebook full of numbers, and a cold cup of tea. The professor will want it left exactly where it is."
+      ],
+      "text": [
+        "Un caiet plin de cifre și o ceașcă de ceai rece. Profesorul o să vrea să rămână exact unde e."
+      ]
+    }
+  ],
+  "Rival": [
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "I keep the door. Costel keeps the numbers. Between us we keep the place the way he'd want it."
+      ],
+      "text": [
+        "Eu păzesc ușa. Costel ține cifrele. Între noi doi, ținem locul cum l-ar fi vrut el."
+      ]
+    },
+    {
+      "en": [
+        "I don't sing at the door. I listen. You'd be surprised what you hear, up here, when you stop talking."
+      ],
+      "text": [
+        "La ușă nu cânt. Ascult. Te-ai mira ce auzi aici sus, când te oprești din vorbit."
+      ]
+    },
+    {
+      "en": [
+        "...Or we could stop listening for a bit. One battle, the way we used to. Best teams?"
+      ],
+      "text": [
+        "...Sau am putea să nu mai ascultăm puțin. O luptă, ca pe vremuri. Cele mai bune echipe?"
+      ]
+    },
+    {
+      "en": [
+        "Still you. Fine. Same time tomorrow, and I'll have listened harder."
+      ],
+      "text": [
+        "Tot tu. Bine. Mâine la aceeași oră, și o să fi ascultat mai atent."
       ]
     }
   ]

@@ -9,6 +9,16 @@
           "Paznic de Zonă"
         ]
       }
+    },
+    "rogue_starmie": {
+      "name": {
+        "en": [
+          "Starmie"
+        ],
+        "text": [
+          "Starmie"
+        ]
+      }
     }
   },
   "signs": {}

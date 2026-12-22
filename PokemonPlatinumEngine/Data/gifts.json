@@ -35,6 +35,12 @@
     { "id": "festival_garland", "when": { "festival": "garland" }, "yearly": true, "picture": { "kind": "item", "name": "Big Pearl" }, "script": "FestivalGarland" },
     { "id": "festival_wool_fair", "when": { "festival": "wool_fair" }, "yearly": true, "picture": { "kind": "item", "name": "Wishing Piece" }, "script": "FestivalWoolFair" },
     { "id": "festival_sheaf_feast", "when": { "festival": "sheaf_feast" }, "yearly": true, "picture": { "kind": "item", "name": "Miracle Seed" }, "script": "FestivalSheafFeast" },
+    // Carpathia's (plan 46 · CP27, its third sitting): the mask dances give a mask, the first of the four the bag lacks
+    // (CP13's owed gift), and a Star Piece in a year the bag has all four
+    { "id": "festival_martisor", "when": { "festival": "martisor" }, "yearly": true, "picture": { "kind": "item", "name": "Soothe Bell" }, "script": "FestivalMartisor" },
+    { "id": "festival_dragobete", "when": { "festival": "dragobete" }, "yearly": true, "picture": { "kind": "item", "name": "Heart Scale" }, "script": "FestivalDragobete" },
+    { "id": "festival_sanziene", "when": { "festival": "sanziene" }, "yearly": true, "picture": { "kind": "item", "name": "Fairy Feather" }, "script": "FestivalSanziene" },
+    { "id": "festival_mask_dances", "when": { "festival": "mask_dances" }, "yearly": true, "picture": { "kind": "item", "name": "Bear Mask" }, "script": "FestivalMaskDances" },
     // The three great days of the year in every region, and a quiet fourth (the note of part D)
     { "id": "easter", "when": { "festival": "easter" }, "yearly": true, "picture": { "kind": "item", "name": "Lucky Egg" }, "script": "Easter" },
     { "id": "christmas", "when": { "festival": "christmas" }, "yearly": true, "picture": { "kind": "item", "name": "Star Piece" }, "script": "Christmas" },

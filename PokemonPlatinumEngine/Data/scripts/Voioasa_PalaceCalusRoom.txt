@@ -10,7 +10,10 @@ script Ion
   scene "Ion of the Elite Four"
   say "Ha! You got past Costache. I'm Ion, vătaf of the căluș. I lead the dancers, and the dancers lead the battle."
   say "Seven days we dance at Whitsun, with bells on our boots and sticks in our hands, so the Ielele can't steal anyone away. Keep up!"
+  # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): the team at 64 to 68
+  if flag CarpathiaHallOfFame goto Rematch
   battle self as "carpathia_vatafu"
+label Fought
   say "Hoo! You've got the step. Not a beat missed, from the first bell to the last. On you go."
   if var VAR_CARPATHIA_RIDGE < 4 goto Beaten
   say "Lupescu taught me that tale, the night dancers. She said the dance and the tale need each other. Neither works alone."
@@ -21,3 +24,6 @@ label Beaten
 label Won
   say "Go on, through the door! The meadow's next, and it's prettier than my room."
   end
+label Rematch
+  battle self as "carpathia_vatafu_rematch"
+  goto Fought

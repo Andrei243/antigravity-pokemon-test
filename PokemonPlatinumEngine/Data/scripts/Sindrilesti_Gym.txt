@@ -1,7 +1,8 @@
 # Șindrilești Gym (plan 46 · CP23): Toma Lemnaru's, the Grass gym in the wooden village under the old forest, a
-# woodcarver who carved half the village's gates and Doina Lupescu's lab door. His trial in the open world, a căluș
-# dance with the village's dancers (a rhythm task on the stick, with plan 12 · Q24's timing assist), is owed (the
-# chapters' section 4); his battle is here. The gyms are taken in any order (decision 8): his team is scaled to the
+# woodcarver who carved half the village's gates and Doina Lupescu's lab door. His trial (the chapters' section 4,
+# built in CP23's second sitting) is the căluș danced on the stick before he battles (`calus go`, with plan 12 · Q24's
+# timing assist): danced once, it is never asked again (FLAG_CARPATHIA_CALUS_DANCED), and a dance lost may be danced
+# again at once by speaking to him; his battle is here. The gyms are taken in any order (decision 8): his team is scaled to the
 # badges the challenger holds, the first three won at 15, 22 and 29 and the fourth to the eighth at 35 to 57
 # (Data/world/carpathia/trainers.json: carpathia_lemnaru_b0 to _b7), Poartaur his ace from the fourth. After the badge
 # he walks out to the old forest's carved gate to tell Muma Pădurii's tale (codrul_batran.txt). The lines are our own.
@@ -21,6 +22,7 @@ script Leader
   face lemnaru player
   speaker lemnaru "Toma"
   if badge grass goto Won
+  call Calus
   scene "Toma"
   say "Mind the floor, I laid it myself. I'm Toma Lemnaru. I carve gates, mostly. Doors, spoons, the odd church."
   say "Wood remembers how it grew. Every ring is a year it held on. Let's see how many rings your team has!"
@@ -64,5 +66,38 @@ label Beaten
   endscene
   end
 label Won
+  # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): a rematch at 62 to 64, once a day
+  if flag CarpathiaHallOfFame goto Rematch
+label Calm
   say "I carved Doina's door when we were both young and she was already shouting at the sky. Tell her the hinge still holds."
+  end
+label Rematch
+  if flag FLAG_DAILY_CARPATHIA_LEMNARU_REMATCH goto Calm
+  ask "I've been carving all winter, and my team's been growing all winter. Battle me again?"
+  if no goto Calm
+  battle self as "carpathia_lemnaru_rematch"
+  say "Good grain in you. Tomorrow, if you like, we'll see if it splits."
+  setflag FLAG_DAILY_CARPATHIA_LEMNARU_REMATCH
+  end
+
+
+# Toma's trial: the căluș, danced before he battles. A dance lost, or one turned down, ends the talk (`end` ends the
+# Leader's script too); speaking to him again asks again
+script Calus
+  if flag FLAG_CARPATHIA_CALUS_DANCED goto Done
+  speaker lemnaru "Toma"
+  say "Nobody battles me who hasn't danced the căluș. My dancers lay the beat, I call the steps, and your feet keep up."
+  ask "Stamp, leap, click the heels, all on the beat. Will you dance?"
+  if no goto Refused
+  calus go
+  if result == 0 goto Stumbled
+  say "Ha! Your heels have rhythm in them. The dancers will remember you. Now, the battle!"
+  setflag FLAG_CARPATHIA_CALUS_DANCED
+label Done
+  return
+label Refused
+  say "Then the floor waits for you. Come back when your feet are ready."
+  end
+label Stumbled
+  say "You tripped over your own boots! No shame in it, everyone does the first time. Speak to me when you'd dance again."
   end

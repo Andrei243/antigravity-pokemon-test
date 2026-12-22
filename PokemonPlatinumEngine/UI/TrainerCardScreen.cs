@@ -23,6 +23,12 @@ public sealed record CardRegion(string Id, int Generation, IReadOnlyList<string>
     /// <summary>Its badges are an island challenge's stamps (plan 23 · Z6: Alola's grand trials), and the card says so.</summary>
     public bool Stamps { get; init; }
 
+    /// <summary>
+    /// Its steps are the Z-A Royale's ranks (plan 23 · Z24: Lumiose's era): the rank held, 0 (Z) to 25 (A), the points toward
+    /// the next ticket and what they must reach, and whether a ticket is in hand; null for a region of Badges.
+    /// </summary>
+    public (int Rank, int Points, int Threshold, bool Ticket)? Royale { get; init; }
+
     /// <summary>How many of the region's badges are won.</summary>
     public int Count => TitleScreen.CountBadges(Badges);
 
@@ -99,6 +105,16 @@ public sealed record TrainerCardInfo(string Name, int TrainerId, int Money, int 
 
     /// <summary>The card as the player designed it (plan 43 · LF1); null for a card never designed, whose front is today's.</summary>
     public TrainerCardFace? Design { get; init; }
+
+    /// <summary>
+    /// The player's bust where their look is of the grown kit (plan 30, the card's grown portrait; style guide, "Live rigs
+    /// in the field"), drawn on the plate in place of the field sprite; null in a chibi region, with no window, and while
+    /// it is made (the plate stands empty meanwhile).
+    /// </summary>
+    public Texture2D? Bust { get; init; }
+
+    /// <summary>Whether the plate shows a grown bust rather than a field sprite: the bust, made or still being made.</summary>
+    public bool Grown { get; init; }
 }
 
 /// <summary>

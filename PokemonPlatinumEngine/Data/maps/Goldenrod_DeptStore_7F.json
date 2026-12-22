@@ -4,63 +4,57 @@
   "bgmTrack": "johto/goldenrod",
   "interior": "PokeMart",
   "trees": "Round",
-  "width": 15,
-  "height": 12,
+  "hall": "StoreBrass",
+  "width": 25,
+  "height": 13,
   "ground": [
-    "###############",
-    "###############",
-    "###############",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "###############"
+    "#########################",
+    "#########################",
+    "#########################",
+    "#_______________________#",
+    "#____________##_________#",
+    "#____________##_________#",
+    "#____________##_________#",
+    "#_______________________#",
+    "#_______________________#",
+    "#_______________________#",
+    "#_______________________#",
+    "##_____________________##",
+    "#########################"
   ],
   "solid": [
-    "###############",
-    "###############",
-    "#######.#######",
-    "####.#...#.####",
-    "#...#.....#...#",
-    "#...#.....#...#",
-    "#...#.....#...#",
-    "#####.....#####",
-    "#.............#",
-    "#.##.......##.#",
-    "##...........##",
-    "###############"
+    "#########################",
+    "#########################",
+    "##################.######",
+    "#....#................###",
+    "#....#.##....##......#..#",
+    "#####........##......#..#",
+    "#............##......#..#",
+    "#..##..#...##.........###",
+    "#.......................#",
+    "#.##...#...#...##...#...#",
+    "##..##......##......#..##",
+    "##.....................##",
+    "#########################"
   ],
   "behaviours": [
-    { "x": 4, "y": 4, "width": 1, "depth": 3, "behaviour": "Counter" },
-    { "x": 10, "y": 4, "width": 1, "depth": 3, "behaviour": "Counter" },
-    { "x": 7, "y": 2, "width": 1, "depth": 1, "behaviour": "Door" },
-    { "x": 1, "y": 7, "width": 4, "depth": 1, "behaviour": "Counter" },
-    { "x": 10, "y": 7, "width": 4, "depth": 1, "behaviour": "Counter" }
+    { "x": 21, "y": 4, "width": 1, "depth": 3, "behaviour": "Counter" },
+    { "x": 1, "y": 5, "width": 4, "depth": 1, "behaviour": "Counter" },
+    { "x": 18, "y": 2, "width": 1, "depth": 1, "behaviour": "Door" }
   ],
   "props": [
     {
-      "type": "Wardrobe",
+      "type": "FoldedShelf",
       "x": 1,
-      "y": 3,
-      "width": 1,
+      "y": 2,
+      "width": 3,
       "depth": 1
     },
     {
-      "type": "Wardrobe",
-      "x": 2,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Wardrobe",
-      "x": 3,
-      "y": 3,
-      "width": 1,
+      "type": "FoldedShelf",
+      "x": 9,
+      "y": 2,
+      "width": 3,
       "depth": 1
     },
     {
@@ -71,62 +65,125 @@
       "depth": 1
     },
     {
+      "type": "Rug",
+      "x": 18,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
       "type": "Plant",
-      "x": 9,
+      "x": 22,
       "y": 3,
       "width": 1,
       "depth": 1
     },
     {
-      "type": "Wardrobe",
+      "type": "Plant",
+      "x": 23,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "HatStand",
+      "x": 5,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Mannequin",
+      "x": 7,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Mannequin",
+      "x": 8,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 21,
+      "y": 4,
+      "width": 1,
+      "depth": 3
+    },
+    {
+      "type": "Counter",
+      "x": 1,
+      "y": 5,
+      "width": 4,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 3,
+      "y": 7,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "ShoeDisplay",
+      "x": 7,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
       "x": 11,
-      "y": 3,
-      "width": 1,
+      "y": 7,
+      "width": 2,
       "depth": 1
     },
     {
-      "type": "Wardrobe",
-      "x": 12,
-      "y": 3,
-      "width": 1,
+      "type": "ShoeDisplay",
+      "x": 22,
+      "y": 7,
+      "width": 2,
       "depth": 1
     },
     {
-      "type": "Wardrobe",
-      "x": 13,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Counter",
-      "x": 4,
-      "y": 4,
-      "width": 1,
-      "depth": 3
-    },
-    {
-      "type": "Counter",
-      "x": 10,
-      "y": 4,
-      "width": 1,
-      "depth": 3
-    },
-    {
-      "type": "Table",
+      "type": "GarmentRail",
       "x": 2,
       "y": 9,
       "width": 2,
       "depth": 1
     },
     {
-      "type": "Table",
+      "type": "Mannequin",
+      "x": 7,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "HatStand",
       "x": 11,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 15,
       "y": 9,
       "width": 2,
       "depth": 1
     },
     {
+      "type": "Mannequin",
+      "x": 20,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
       "type": "Plant",
       "x": 1,
       "y": 10,
@@ -134,37 +191,37 @@
       "depth": 1
     },
     {
-      "type": "Plant",
-      "x": 13,
+      "type": "GarmentRail",
+      "x": 4,
+      "y": 10,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 12,
+      "y": 10,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "ShoeDisplay",
+      "x": 20,
       "y": 10,
       "width": 1,
       "depth": 1
     },
     {
-      "type": "Rug",
-      "x": 7,
-      "y": 3,
+      "type": "Plant",
+      "x": 23,
+      "y": 10,
       "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Counter",
-      "x": 1,
-      "y": 7,
-      "width": 4,
-      "depth": 1
-    },
-    {
-      "type": "Counter",
-      "x": 10,
-      "y": 7,
-      "width": 4,
       "depth": 1
     }
   ],
   "warps": [
     {
-      "sourceX": 7,
+      "sourceX": 18,
       "sourceY": 2,
       "targetMap": "Goldenrod_DeptStore_Elevator",
       "targetX": 3,
@@ -174,7 +231,7 @@
   ],
   "signboards": [
     {
-      "x": 8,
+      "x": 17,
       "y": 2,
       "text": "7F: Johto Wear"
     }
@@ -184,26 +241,26 @@
       "id": "clerk",
       "name": "Clerk",
       "npcType": "Clerk",
-      "x": 3,
+      "x": 22,
       "y": 5,
-      "facing": "Right",
+      "facing": "Left",
       "script": "Clerk"
     },
     {
       "id": "dyer",
       "name": "Dyer",
       "npcType": "Lady",
-      "x": 11,
-      "y": 5,
-      "facing": "Left",
+      "x": 3,
+      "y": 4,
+      "facing": "Down",
       "script": "Dyer"
     },
     {
       "id": "shopper",
       "name": "Shopper",
       "npcType": "Lass",
-      "x": 6,
-      "y": 9,
+      "x": 17,
+      "y": 8,
       "facing": "Up",
       "dialog": [
         "Everyone at the Radio Tower has a fedora. I want one too."
@@ -213,8 +270,8 @@
       "id": "shopper_2",
       "name": "Shopper",
       "npcType": "Gentleman",
-      "x": 9,
-      "y": 7,
+      "x": 6,
+      "y": 6,
       "facing": "Left",
       "dialog": [
         "Ecruteak taught me that old styles never really leave us."

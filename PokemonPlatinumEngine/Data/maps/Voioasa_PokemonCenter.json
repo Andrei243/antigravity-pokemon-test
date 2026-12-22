@@ -27,7 +27,7 @@
     "#################",
     "#################",
     "########..###..##",
-    "#....###..##....#",
+    "#....###..##...##",
     "#.##########....#",
     "#...............#",
     "#...............#",
@@ -199,6 +199,13 @@
       "y": 3,
       "width": 1,
       "depth": 1
+    },
+    {
+      "type": "TrashCan",
+      "x": 15,
+      "y": 4,
+      "width": 1,
+      "depth": 1
     }
   ],
   "warps": [
@@ -252,7 +259,87 @@
       "dialog": [
         "Everything in the capital is a little too big. The palace, the boulevard, the arch. The old prince built it for parades and never had one."
       ]
+    },
+    {
+      "id": "designer",
+      "name": "Designer",
+      "npcType": "artist",
+      "x": 3,
+      "y": 8,
+      "facing": "Right",
+      "dialog": [
+        "I draw the Pokémon of the hills for a living. Most of them won't sit still. The ones that will are usually asleep."
+      ],
+      "script": "Designer"
+    },
+    {
+      "id": "gift_runner",
+      "name": "Gift Runner",
+      "npcType": "gift_runner",
+      "x": 15,
+      "y": 6,
+      "facing": "Down",
+      "dialog": [
+        "Gift Runners, at your service!"
+      ],
+      "script": "Courier"
+    },
+    {
+      "id": "voioasa.Festival_dragobete_1",
+      "name": "Music stand",
+      "npcType": "FestivalMusicStand",
+      "x": 2,
+      "y": 7,
+      "facing": "Down",
+      "shownBy": "FLAG_FESTIVAL_DRAGOBETE"
+    },
+    {
+      "id": "voioasa.Festival_dragobete_2",
+      "name": "Spring garlands",
+      "npcType": "FestivalBunting",
+      "x": 14,
+      "y": 7,
+      "facing": "Down",
+      "shownBy": "FLAG_FESTIVAL_DRAGOBETE"
+    },
+    {
+      "id": "voioasa.Festival_dragobete_stall",
+      "name": "Stall",
+      "npcType": "FestivalStall",
+      "x": 4,
+      "y": 8,
+      "facing": "Down",
+      "shownBy": "FLAG_FESTIVAL_DRAGOBETE"
+    },
+    {
+      "id": "voioasa.Festival_dragobete_keeper",
+      "name": "Stall keeper",
+      "npcType": "middle_aged_woman",
+      "x": 5,
+      "y": 8,
+      "facing": "Down",
+      "dialog": [
+        "Stall keeper: Happy Dragobete! The birds choose their mates today, and so do the young people of the city. A sweet for someone?"
+      ],
+      "isPokeMartClerk": true,
+      "mart": "festival_dragobete",
+      "shownBy": "FLAG_FESTIVAL_DRAGOBETE"
+    },
+    {
+      "id": "voioasa.Festival_dragobete_guest",
+      "name": "Old singer",
+      "npcType": "gentleman",
+      "x": 11,
+      "y": 7,
+      "facing": "Down",
+      "dialog": [
+        "On Dragobete the boys chase the girls through the snowdrops, and a girl who's caught gives a kiss. I was quick, once."
+      ],
+      "shownBy": "FLAG_FESTIVAL_DRAGOBETE"
     }
+  ],
+  "tileScripts": [
+    { "x": 15, "y": 4, "script": "StillerBrochures" }
   ],
   "wildEncounters": []
 }

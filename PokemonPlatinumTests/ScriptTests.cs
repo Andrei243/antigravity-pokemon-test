@@ -308,6 +308,8 @@ public class ScriptTests
           delve rank
           delve reward
           loop go "fallen_trunk"
+          calus go
+          choir go
           cafe menu "cabin"
           cafe order "cabin"
           cafe sip "cabin"
@@ -327,6 +329,7 @@ public class ScriptTests
           neighbour battle
           neighbour take
           film
+          notes "doina"
           noble "Kleavor"
           train open
           train drill

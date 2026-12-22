@@ -9,6 +9,16 @@
           "Paznic de Zonă"
         ]
       }
+    },
+    "rogue_dragonite": {
+      "name": {
+        "en": [
+          "Dragonite"
+        ],
+        "text": [
+          "Dragonite"
+        ]
+      }
     }
   },
   "signs": {}

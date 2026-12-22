@@ -26,7 +26,7 @@ LEGGREEN, CLAW = "#6E9238", "#E3D3A0"
 FACE, BEAK, INK, BLUSH = "#E4BB8A", "#C98F52", n.INK, "#E39A72"
 
 WO = np.array([0.0, 0.02, 0.7])            # the wings' line starts here (the wing bones at +-0.08, 0.02, 0.68)
-WD = unit(1, 0.24, 0.1)                     # and runs out, swept back a little and raised a little
+WD = unit(1, 0.24, 0.42)                    # and runs out, swept back a little and raised (redone 2026-12-19: was level)
 PIPE_R = 0.028
 HC = np.array([0.0, -0.11, 1.12])         # the head's middle (its bone at 0, -0.04, 1.06)
 
@@ -38,13 +38,13 @@ def wing(k):
     for i in range(m):
         t = i / (m - 1)
         p = WO + WD * (s0 + (s1 - s0) * t)
-        top = 0.83 + 0.17 * t
-        bottom = 0.69 - 0.31 * t
-        reed(k, f"pipe{i}", (p[0], p[1], bottom), (p[0], p[1], top), PIPE_R, PIPES[i % 2], "wing{s}",
+        top = p[2] + 0.12 + 0.13 * t
+        bottom = p[2] - 0.02 - 0.3 * t
+        reed(k, f"pipe{i}", (p[0] - 0.035 * t, p[1], bottom), (p[0] + 0.035 * t, p[1], top), PIPE_R, PIPES[i % 2], "wing{s}",
              nodes=(0.3, 0.72) if i % 2 else (0.22, 0.6), mirror=True)
     # The band: a thick flat-faced bar along the pipes, thicker than they are, so it shows front and back
     a, b = WO + WD * (s0 - 0.05), WO + WD * (s1 + 0.04)
-    za, zb = 0.775, 0.835
+    za, zb = a[2] + 0.07, b[2] + 0.085
     across = unit(-WD[1], WD[0], 0)              # the band's depth, square to the wing line in plan
     pts = []
     for q, z in ((a, za), (b, zb)):
@@ -74,7 +74,10 @@ def nailar(src, out):
     k = Kit(src, coat="leaf")
 
     # The body: a short bundle of reeds wrapped in leaf, the reeds standing out of it above and below
-    CORE = ell((0, 0.01, 0.69), (0.125, 0.11, 0.072), deform=drum(5))
+    # (Redone 2026-12-19: the leaf wrap was as tall as the bundle and the legs thick leaf-wrapped thighs bent
+    # forward at the knee, so the whole read as a green person in a costume; now the golden reeds show, the wrap is a
+    # band, and the legs are thin reed shanks bent back at the heel like a wading bird's.)
+    CORE = ell((0, 0.01, 0.69), (0.125, 0.11, 0.048), deform=drum(5))
     k.add("pith", ell((0, 0.01, 0.6), (0.075, 0.065, 0.11), deform=drum(3)), n.CORE, "body")
     k.add("wrap", CORE, LEAF, "body")
     def edge(P):
@@ -86,8 +89,8 @@ def nailar(src, out):
         a = i * 2 * math.pi / 9 + 0.3
         x, y = math.sin(a) * 0.082, -math.cos(a) * 0.07 + 0.01
         top = 0.84 + 0.05 * ((i * 4) % 3) / 2
-        reed(k, f"breed{i}", (x, y, 0.47 + 0.01 * (i % 2)), (x * 1.1, y * 1.1, top), 0.026,
-             (n.REEDS[i % len(n.REEDS)] if i % 3 else PIPES[1]), "body", nodes=(0.4, 0.86))
+        reed(k, f"breed{i}", (x, y, 0.47 + 0.01 * (i % 2)), (x * 1.1, y * 1.1, top), 0.031,
+             PIPES[i % 2], "body", nodes=(0.4, 0.86))
 
     wing(k)
 
@@ -127,15 +130,15 @@ def nailar(src, out):
     # Long reed legs: the thigh a leaf-wrapped mass fused into the body, a knee at mid leg, the shank bent back a little
     for s, nm, dy in ((1, "R", -0.015), (-1, "L", 0.025)):
         m = np.array([s, 1, 1.0])
-        hip, knee, ankle = (0.065, dy, 0.53), (0.082, dy - 0.095, 0.3), (0.092, dy + 0.025, 0.055)
-        k.add("thigh" + nm, tube([np.array(p) * m for p in [hip, (0.075, dy - 0.055, 0.42), knee]], [0.075, 0.06, 0.04]),
+        hip, knee, ankle = (0.065, dy, 0.53), (0.082, dy + 0.07, 0.3), (0.092, dy - 0.01, 0.055)
+        k.add("thigh" + nm, tube([np.array(p) * m for p in [hip, (0.075, dy + 0.035, 0.42), knee]], [0.05, 0.036, 0.026]),
               LEAF, "leg" + nm)
-        k.add("shank" + nm, tube([np.array(p) * m for p in [knee, (0.088, dy - 0.03, 0.17), ankle]], [0.03, 0.027, 0.024]),
+        k.add("shank" + nm, tube([np.array(p) * m for p in [knee, (0.088, dy + 0.03, 0.17), ankle]], [0.022, 0.02, 0.019]),
               STEM, "leg" + nm)
         mid = (np.array(knee) + np.array(ankle)) / 2 * m
-        k.add("shanknode" + nm, ring_band(mid, (np.array(ankle) - np.array(knee)) * m, 0.03, 0.01, thick=0.006, nu=37),
+        k.add("shanknode" + nm, ring_band(mid, (np.array(ankle) - np.array(knee)) * m, 0.022, 0.01, thick=0.006, nu=37),
               n.NODE, "leg" + nm, fuse=False, surface="leaf")
-        k.add("knee" + nm, ell(np.array(knee) * m, (0.036, 0.036, 0.036)), LEGGREEN, "leg" + nm)
+        k.add("knee" + nm, ell(np.array(knee) * m, (0.027, 0.027, 0.027)), LEGGREEN, "leg" + nm)
         A = np.array(ankle) * m
         for j, (dx, fy) in enumerate(((-0.035, -0.09), (0.0, -0.11), (0.04, -0.085))):
             toe = A + (dx * s, fy, -0.04)

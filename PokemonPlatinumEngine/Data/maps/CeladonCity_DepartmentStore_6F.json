@@ -4,167 +4,202 @@
   "bgmTrack": "kanto/celadon",
   "interior": "PokeMart",
   "trees": "Round",
-  "width": 15,
-  "height": 12,
+  "hall": "StoreBright",
+  "width": 14,
+  "height": 16,
   "ground": [
-    "###############",
-    "###############",
-    "###############",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "#_____________#",
-    "###############"
+    "##############",
+    "##############",
+    "##############",
+    "##_________###",
+    "##_________###",
+    "#____________#",
+    "#____________#",
+    "#____________#",
+    "#____________#",
+    "#____________#",
+    "#____________#",
+    "#____________#",
+    "#____________#",
+    "#____________#",
+    "##__________##",
+    "##############"
   ],
   "solid": [
-    "###############",
-    "###############",
-    "#######.#######",
-    "####.#...#.####",
-    "#...#.....#...#",
-    "#...#.....#...#",
-    "#...#.....#...#",
-    "#####.....#####",
-    "#.............#",
-    "#.##.......##.#",
-    "##...........##",
-    "###############"
+    "##############",
+    "##############",
+    "######.#######",
+    "##.........###",
+    "###.......####",
+    "#.........#..#",
+    "#.........####",
+    "##..##.#.....#",
+    "#.........##.#",
+    "#....#....##.#",
+    "##..........##",
+    "#.#..##...#..#",
+    "#.#..........#",
+    "#.#...##..##.#",
+    "##..........##",
+    "##############"
   ],
   "behaviours": [
-    { "x": 4, "y": 4, "width": 1, "depth": 3, "behaviour": "Counter" },
-    { "x": 10, "y": 4, "width": 1, "depth": 3, "behaviour": "Counter" },
-    { "x": 7, "y": 2, "width": 1, "depth": 1, "behaviour": "Door" },
-    { "x": 1, "y": 7, "width": 4, "depth": 1, "behaviour": "Counter" },
-    { "x": 10, "y": 7, "width": 4, "depth": 1, "behaviour": "Counter" }
+    { "x": 10, "y": 6, "width": 3, "depth": 1, "behaviour": "Counter" },
+    { "x": 2, "y": 11, "width": 1, "depth": 3, "behaviour": "Counter" },
+    { "x": 6, "y": 2, "width": 1, "depth": 1, "behaviour": "Door" }
   ],
   "props": [
     {
-      "type": "Wardrobe",
-      "x": 1,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Wardrobe",
+      "type": "FoldedShelf",
       "x": 2,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Wardrobe",
-      "x": 3,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Plant",
-      "x": 5,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Plant",
-      "x": 9,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Wardrobe",
-      "x": 11,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Wardrobe",
-      "x": 12,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Wardrobe",
-      "x": 13,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Counter",
-      "x": 4,
-      "y": 4,
-      "width": 1,
-      "depth": 3
-    },
-    {
-      "type": "Counter",
-      "x": 10,
-      "y": 4,
-      "width": 1,
-      "depth": 3
-    },
-    {
-      "type": "Table",
-      "x": 2,
-      "y": 9,
+      "y": 2,
       "width": 2,
       "depth": 1
     },
     {
-      "type": "Table",
-      "x": 11,
-      "y": 9,
+      "type": "FoldedShelf",
+      "x": 8,
+      "y": 2,
       "width": 2,
-      "depth": 1
-    },
-    {
-      "type": "Plant",
-      "x": 1,
-      "y": 10,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Plant",
-      "x": 13,
-      "y": 10,
-      "width": 1,
       "depth": 1
     },
     {
       "type": "Rug",
-      "x": 7,
+      "x": 6,
       "y": 3,
       "width": 1,
       "depth": 1
     },
     {
-      "type": "Counter",
-      "x": 1,
-      "y": 7,
-      "width": 4,
+      "type": "Mannequin",
+      "x": 2,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "HatStand",
+      "x": 10,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 10,
+      "y": 5,
+      "width": 1,
       "depth": 1
     },
     {
       "type": "Counter",
       "x": 10,
+      "y": 6,
+      "width": 3,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
       "y": 7,
-      "width": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 4,
+      "y": 7,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Mannequin",
+      "x": 7,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 10,
+      "y": 8,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "ShoeDisplay",
+      "x": 5,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 10,
+      "y": 9,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "HatStand",
+      "x": 12,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 2,
+      "y": 11,
+      "width": 1,
+      "depth": 3
+    },
+    {
+      "type": "Mannequin",
+      "x": 5,
+      "y": 11,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Mannequin",
+      "x": 6,
+      "y": 11,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ShoeDisplay",
+      "x": 10,
+      "y": 11,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 6,
+      "y": 13,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 10,
+      "y": 13,
+      "width": 2,
       "depth": 1
     }
   ],
   "warps": [
     {
-      "sourceX": 7,
+      "sourceX": 6,
       "sourceY": 2,
       "targetMap": "CeladonCity_DepartmentStore_Elevator",
       "targetX": 2,
@@ -174,7 +209,7 @@
   ],
   "signboards": [
     {
-      "x": 8,
+      "x": 7,
       "y": 2,
       "text": "6F: Kanto Classics"
     }
@@ -184,27 +219,27 @@
       "id": "clerk",
       "name": "Clerk",
       "npcType": "Clerk",
-      "x": 3,
+      "x": 11,
       "y": 5,
-      "facing": "Right",
+      "facing": "Down",
       "script": "Clerk"
     },
     {
       "id": "dyer",
       "name": "Dyer",
       "npcType": "Lady",
-      "x": 11,
-      "y": 5,
-      "facing": "Left",
+      "x": 1,
+      "y": 12,
+      "facing": "Right",
       "script": "Dyer"
     },
     {
       "id": "shopper",
       "name": "Shopper",
       "npcType": "Lass",
-      "x": 6,
-      "y": 9,
-      "facing": "Up",
+      "x": 7,
+      "y": 11,
+      "facing": "Left",
       "dialog": [
         "My mother wore a visor just like these. Now they are back in fashion!"
       ]
@@ -214,8 +249,8 @@
       "name": "Shopper",
       "npcType": "Gentleman",
       "x": 9,
-      "y": 7,
-      "facing": "Left",
+      "y": 4,
+      "facing": "Right",
       "dialog": [
         "A wide hat and a good day in the sun. What more could anyone ask?"
       ]

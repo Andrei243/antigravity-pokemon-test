@@ -12,7 +12,7 @@
 
 # Up the last stair: the machine, Murgilă in its rings and Grigore
 script OnEnter
-  if flag FLAG_CARPATHIA_STRONGHOLD_DONE end
+  if flag FLAG_CARPATHIA_STRONGHOLD_DONE goto After
   scene "The Stilling machine"
   lighting 12
   text "The roof is open to the sky, and the sky is noon. A great brass orrery fills it, rings inside rings, every one of them hung with mirrors turned to the sun."
@@ -57,6 +57,41 @@ script OnEnter
   clearflag FLAG_CARPATHIA_RIVAL_AT_KEEP
   setflag FLAG_CARPATHIA_STRONGHOLD_DONE
   text "When you look up from the key, Ruxandra has gone down, and the stair below is quiet."
+  endscene
+  end
+# After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7 and section 9): Murgilă, the eldest
+# brother, comes back to the broken orrery at dusk, battled at 66 and catchable; beaten or run from, he comes again.
+label After
+  if not flag CarpathiaHallOfFame end
+  if flag FLAG_CARPATHIA_MURGILA_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_MURGILA_GONE end
+  if not time twilight end
+  scene "The dusk comes home"
+  letterbox on
+  camera pan 6 5 1.0
+  text "The wreck of the orrery lies under its canvas. The sun is going down over the crag, and the shadows of the broken rings stretch across the roof."
+  effect ripple 0 0 1.2
+  cry "Murgila"
+  setflag FLAG_CARPATHIA_MURGILA_DOWN
+  show murgila_dusk
+  effect burst 6 5
+  text "A dark bay horse comes up over the west wall as if the wall were a meadow, and stands in the ruin of its cage. Its back glows like a grate."
+  letterbox off
+  wildbattle "Murgila" 66 canlose
+  setflag FLAG_DAILY_CARPATHIA_MURGILA_GONE
+  clearflag FLAG_CARPATHIA_MURGILA_DOWN
+  hide murgila_dusk
+  camera release 0.6
+  if result == 3 goto MurgilaCaught
+  if result == 1 setflag FLAG_CARPATHIA_MURGILA_MET
+  text "The horse goes back over the wall, and the evening comes after it across the plateau. It will come up again at another dusk."
+  endscene
+  end
+label MurgilaCaught
+  setflag FLAG_CARPATHIA_MURGILA_MET
+  setflag FLAG_CARPATHIA_MURGILA_CAUGHT
+  text "The roof is quiet. Somewhere below, the dogs stop barking, one by one."
   endscene
   end
 

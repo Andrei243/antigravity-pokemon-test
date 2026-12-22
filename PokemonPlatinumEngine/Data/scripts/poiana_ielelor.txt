@@ -1,7 +1,7 @@
 # Poiana Ielelor, the trampled reed meadow across the fairies' arm (plan 46 · CP19), on the open world's engine: its
 # places are Data/world3d/carpathia/places/poiana_ielelor.json. After the Flying Badge, Pavel Stufaru waits here and
 # tells the Ielele's tale after dark (the night dance: Sound moves strike twice). The rival's voice taken here is the
-# chapters' I-4b, which waits for I-4 (CP21). The lines are our own.
+# chapters' I-4b (VoiceTaken, below; CP19's second sitting). The lines are our own.
 
 
 script IeleleTale
@@ -21,5 +21,97 @@ label Night
   say "That's my tale. Mind the boat on the way back. The reeds move about at night. Or the fairies move them."
   clearflag FLAG_CARPATHIA_STUFARU_AT_MEADOW
   hide stufaru_meadow
+  endscene
+  end
+
+
+# After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7 and section 9): the Ielele on the reed
+# meadow at night, once the rival's verse has been heard at the sanctuary (A-4). Battled at 66 and catchable; beaten or
+# run from, they dance there again another night.
+script NightDance
+  if not flag CarpathiaHallOfFame end
+  if flag FLAG_CARPATHIA_IELELE_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_IELELE_GONE end
+  if not flag FLAG_CARPATHIA_RIVAL_VERSE_HEARD end
+  if not time night end
+  scene "The night dance"
+  letterbox on
+  camera look ielele_meadow 1.2
+  text "The reeds are silver under the moon. Out in the meadow a ring of grass lies trampled flat, and it is glowing faintly, as if it remembered feet."
+  effect ripple 0 0 1.2
+  cry "Ielele"
+  setflag FLAG_CARPATHIA_IELELE_DOWN
+  show ielele_meadow_down
+  effect burst 0 0
+  text "Three white shapes come down into the ring, hand in hand, and begin to turn. They are singing the end of the rival's verse, the part nobody remembered."
+  letterbox off
+  wildbattle "Ielele" 66 canlose
+  setflag FLAG_DAILY_CARPATHIA_IELELE_GONE
+  clearflag FLAG_CARPATHIA_IELELE_DOWN
+  hide ielele_meadow_down
+  camera release 0.6
+  if result == 3 goto IeleleCaught
+  if result == 1 setflag FLAG_CARPATHIA_IELELE_MET
+  text "The three let go of each other's hands and are mist on the reeds. They will dance here again another night."
+  endscene
+  end
+label IeleleCaught
+  setflag FLAG_CARPATHIA_IELELE_MET
+  setflag FLAG_CARPATHIA_IELELE_CAUGHT
+  text "The ring of grass goes dark. The reeds stand up again, slowly, one by one."
+  endscene
+  end
+
+
+# The chapters' I-4b (plan 46 · CP19, its second sitting): with two badges, after the rival's battle on the pony road
+# (I-4, FLAG_CARPATHIA_RIVAL_ROAD_2), at night, the player comes up from the boat to find the rival on the trampled
+# reeds. He sings over the Ielele to prove he is the best singer in the country; the dance stops, starts again, and his
+# singing voice is gone (FLAG_CARPATHIA_RIVAL_VOICE_TAKEN, which the keep's gate and the rival's verse at the sanctuary
+# ask). The Ielele are not battled. Not after the Hall of Fame: the verse gives the voice back, and must come after this.
+script VoiceTaken
+  if flag FLAG_CARPATHIA_RIVAL_VOICE_TAKEN end
+  if flag CarpathiaHallOfFame end
+  if not flag FLAG_CARPATHIA_RIVAL_ROAD_2 end
+  if badges >= 2 goto Badges
+  end
+label Badges
+  if time night goto Dance
+  if time latenight goto Dance
+  end
+label Dance
+  scene "The voice taken"
+  letterbox on
+  setflag FLAG_CARPATHIA_RIVAL_AT_MEADOW
+  show rival_meadow
+  camera look ielele_meadow 1.2
+  text "Out on the trampled reeds someone is standing very straight, chest out, facing the ring."
+  faceto rival_meadow player
+  speaker "{rival}"
+  say "{player}! You came too? Pavel says nobody can sing over the Ielele. Watch me. Tonight I'm going to."
+  faceto rival_meadow ielele_meadow
+  effect ripple 0 0 1.2
+  cry "Ielele"
+  seen "Ielele"
+  setflag FLAG_CARPATHIA_IELELE_DOWN
+  show ielele_meadow_down
+  text "Three pale shapes rise out of the mist over the ring and begin to turn, hand in hand, without a sound."
+  text "{rival} takes a deep breath and sings, loud and bright, straight at them. The dance stops. Three faces turn."
+  effect burst 0 0
+  text "Then the dance goes on, faster than before. The song breaks off in the middle of a note, and does not start again."
+  clearflag FLAG_CARPATHIA_IELELE_DOWN
+  hide ielele_meadow_down
+  text "The ring is empty. The reeds stand up one by one, as if nothing had ever trodden them."
+  faceto rival_meadow player
+  speaker "{rival}"
+  say "...{player}? I can talk. Listen, I'm talking. But when I try the tune, nothing comes out. Only air."
+  say "They took it. Pavel said they would, and I sang anyway, because I wanted them to hear me."
+  say "Don't tell the village. Or do. They'll laugh, and I won't even be able to sing back at them."
+  setflag FLAG_CARPATHIA_RIVAL_VOICE_TAKEN
+  clearflag FLAG_CARPATHIA_RIVAL_AT_MEADOW
+  hide rival_meadow
+  text "{rival} walks back down to the boat without another word, and rows away into the dark between the reeds."
+  letterbox off
+  camera release 0.6
   endscene
   end

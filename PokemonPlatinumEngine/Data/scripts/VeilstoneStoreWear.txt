@@ -24,5 +24,5 @@ script Dyer
   say "Bring me a garment and a berry, and I'll give it a colour all your own."
   wardrobe dye "veilstone"
   speaker "Dyer"
-  say "Give it a little while to dry, and the colour will stay."
+  say "Hang it somewhere cool tonight. By morning the colour will have set."
   end

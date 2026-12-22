@@ -1,0 +1,23 @@
+{
+  "people": {
+    "hiker_hairpins": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumeț"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Take the hairpins slowly. The road goes on over the pass to the high town, but there's a dome on the first bend that's worth the climb."
+        ],
+        "text": [
+          "Ia serpentinele încet. Drumul trece pasul spre orașul de sus, dar la prima cotitură e o cupolă care merită urcușul."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

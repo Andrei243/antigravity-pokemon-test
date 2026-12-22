@@ -18,7 +18,9 @@
   ],
   "triggers": [
     // P7: out of the dome after Ilie's scene, Costel at the door with the map
-    { "name": "the_map_at_the_door", "cylinder": { "at": [-100, 49], "radius": 7, "bottom": 67, "top": 75 }, "script": "TheCountryOpens", "var": "VAR_CARPATHIA_STORY", "value": 8 }
+    { "name": "the_map_at_the_door", "cylinder": { "at": [-100, 49], "radius": 7, "bottom": 67, "top": 75 }, "script": "TheCountryOpens", "var": "VAR_CARPATHIA_STORY", "value": 8 },
+    // After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7): the old horse back in its stall at noon
+    { "name": "the_stall_at_noon", "cylinder": { "at": [-84, 36], "radius": 4, "bottom": 67, "top": 75 }, "script": "EmptyStall" }
   ],
   "solids": [
     { "name": "Professor Sorescu's observatory", "min": [-110, 69, 20], "max": [-90, 82, 40], "building": { "kind": "observatory", "town": "monastery" } },
@@ -30,7 +32,10 @@
       "lines": ["The professor's inside. Mind the telescope, he's got it pointed at the sun and he'll make you look."],
       "hiddenBy": "FLAG_CARPATHIA_HIDE_COSTEL_DOOR"
     },
-    { "name": "old_horse", "at": [-78, 70, 33], "yaw": 180, "species": "Nazdravan", "script": "OldHorse" },
+    // Gone from the stall with the professors (III-10: Costel finds it empty, the hoofprints burnt into the boards)
+    { "name": "old_horse", "at": [-78, 70, 33], "yaw": 180, "species": "Nazdravan", "script": "OldHorse", "hiddenBy": "FLAG_CARPATHIA_PROFESSORS_GONE" },
+    // After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7): the old horse in its stall for the length of its meeting
+    { "name": "nazdravan_stall", "at": [-78, 70, 33], "yaw": 180, "species": "Nazdravan", "displayName": "Năzdrăvanul", "lines": ["..."], "shownBy": "FLAG_CARPATHIA_NAZDRAVAN_DOWN" },
     // (plan 46 · CP21) I-2: Ilie by the stall at the horse's supper, with a badge, to tell Făt-Frumos' tale
     {
       "name": "ilie_stall", "at": [-82, 70, 34], "yaw": 90, "look": "ilie", "displayName": "Professor Sorescu",

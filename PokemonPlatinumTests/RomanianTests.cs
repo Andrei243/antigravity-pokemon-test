@@ -232,6 +232,110 @@ public class RomanianTests
     }
 
     [Fact]
+    public void AMetLineNamesARoomATradeAStrollAndAHatchingAsTheLanguageSaysThem()
+    {
+        // The bug hunt's twelfth pass. What a Pokémon keeps of where it was met is English: a room's Romanian name is in
+        // the room's own file, which the met line never asked ("Întâlnit: Tower of Mastery"); an in-game trade and a
+        // stroll keep words that name no place, which the summary and the card put after "at" ("Met at a trade at Lv
+        // 30."); the PC's panel said a hatched Pokémon was met at Lv. 0; and the Laurel Gallery's gift Eggs named their
+        // giver in English
+        var day = new DateTime(2026, 5, 1);
+        var riolu = new Pokemon(PokemonDatabase.Get("Riolu")!, 30);
+        riolu.Met("Tower of Mastery", day);
+        var traded = new Pokemon(PokemonDatabase.Get("Machop")!, 30);
+        traded.Met(NpcTrade.MetBy, day);
+        var strolled = new Pokemon(PokemonDatabase.Get("Starly")!, 12);
+        strolled.Met(StrollCounter.MetPlace, day);
+        var hatched = new Pokemon(PokemonDatabase.Get("Togepi")!, 1);
+        hatched.Met("Solaceon Town", day);
+        hatched.MetLevel = 0;
+        // A room named after the player is kept filled, as the game keeps it
+        string home = PlayerIdentity.Fill("{player}'s Home");
+        var scene = new HallOfFameCeremony();
+        scene.Begin(new List<Pokemon> { riolu, traded, strolled, hatched }, "Ash", 4321, 3600, "PLAYER");
+
+        Assert.Equal("Met at Tower of Mastery, at Lv. 30.", scene.CardOf(riolu).Met);
+        Assert.Equal("Received in a trade, at Lv. 30.", scene.CardOf(traded).Met);
+        Assert.Equal("Met on a stroll, at Lv. 12.", scene.CardOf(strolled).Met);
+        Assert.Equal("Met at Tower of Mastery at Lv 30.", MetWords.Memo(riolu));
+        Assert.Equal("Received in a trade at Lv 30.", MetWords.Memo(traded));
+        Assert.Equal("Met on a stroll at Lv 12.", MetWords.Memo(strolled));
+        Assert.Equal("Received in a trade at Lv. 30.", MetWords.Boxes(traded));
+        Assert.Equal("Met on a stroll at Lv. 12.", MetWords.Boxes(strolled));
+        Assert.Equal("Hatched in Solaceon Town.", MetWords.Boxes(hatched));
+        Assert.Equal(home, LocalNames.PlaceShown(null, home));
+        Assert.Equal("the Laurel Gallery", Breeding.GiverShown("the Laurel Gallery"));
+        try
+        {
+            Text.Use(Romanian);
+            // A room's name, as its own file and its sign give it; a name two files give otherwise, as most of them give it
+            Assert.Equal("Turnul Măiestriei", LocalNames.PlaceShown(null, "Tower of Mastery"));
+            Assert.Equal("Laboratorul lui Rowan", LocalNames.PlaceShown(null, "Rowan's Pokémon Lab"));
+            Assert.Equal("Sala Faimei", LocalNames.PlaceShown(null, "Hall of Fame"));
+            Assert.Equal(PlayerIdentity.Fill("Casa lui {player}"), LocalNames.PlaceShown(null, home));
+            Assert.Equal("Întâlnit: Turnul Măiestriei, la Nv. 30.", scene.CardOf(riolu).Met);
+            Assert.Equal("Întâlnit la Turnul Măiestriei, la nivelul 30.", MetWords.Memo(riolu));
+            Assert.Equal("Primit printr-un schimb, la Nv. 30.", scene.CardOf(traded).Met);
+            Assert.Equal("Întâlnit la o plimbare, la Nv. 12.", scene.CardOf(strolled).Met);
+            Assert.Equal("Primit printr-un schimb, la nivelul 30.", MetWords.Memo(traded));
+            Assert.Equal("Întâlnit la o plimbare, la nivelul 12.", MetWords.Memo(strolled));
+            Assert.Equal("Primit printr-un schimb, la Nv. 30.", MetWords.Boxes(traded));
+            Assert.Equal("Ieșit din ou în Orășelul Solaceon.", MetWords.Boxes(hatched));
+            Assert.Equal("Galeria Laurilor", Breeding.GiverShown("the Laurel Gallery"));
+        }
+        finally { Text.Use(Text.English); }
+    }
+
+    [Fact]
+    public void EveryPlacesMetLineFitsTheSummaryAndTheHallOfFameCardInBothLanguages()
+    {
+        // The bug hunt's twelfth pass: a room's name now reaches the memo (two lines of 1,072 units at 30 before the
+        // nature's) and the Hall of Fame's card (540 units at 28, whose third line would fall off the card), so every
+        // name a place is shown by is held to both, with the widest name the keyboard takes for the player's
+        const string widest = "WWWWWWW";
+        static string Filled(string name) => name.Replace("{player}", widest).Replace("{rival}", widest);
+        var english = Directory.GetDirectories(Path.Combine(Repository.Root, "PokemonPlatinumEngine", "Data", "world"))
+            .Select(region => Path.Combine(region, "areas")).Where(Directory.Exists)
+            .SelectMany(folder => Directory.GetFiles(folder, "*.json"))
+            .Select(f => JsonDocument.Parse(File.ReadAllText(f)).RootElement.GetProperty("name").GetString()!)
+            .Concat(Directory.GetFiles(Path.Combine(Repository.Root, "PokemonPlatinumEngine", "Data", "maps"), "*.json")
+                .Select(f => JsonDocument.Parse(File.ReadAllText(f)).RootElement)
+                .Where(map => map.TryGetProperty("displayName", out var shown) && shown.ValueKind == JsonValueKind.String)
+                .Select(map => map.GetProperty("displayName").GetString()!))
+            .Where(n => n.Length > 0).Distinct().ToList();
+        var wrong = new List<string>();
+        int held = 0;
+        void Hold(string language, IEnumerable<string> names)
+        {
+            foreach (string name in names.Select(Filled).Distinct())
+            {
+                held++;
+                string memo = Text.Of("summary.memo.metLine", ("where", name), ("level", 260));
+                string card = Text.Of("ceremony.metAt", ("place", name), ("level", 260));
+                // The PC's panel, 364 units at 26 for two lines: its widest way of saying where ("in the Great Marsh")
+                string where = Text.Of("placeWords.in", ("place", Text.Of("placeWords.the", ("place", name))));
+                string boxes = Text.Of("boxes.metLine", ("where", where), ("level", 260));
+                if (TextMetrics.Wrap(memo, 1072, 30, UiWeight.ExtraBold).Count > 2) wrong.Add($"{language} memo: {memo}");
+                if (TextMetrics.Wrap(card, 540, 28, UiWeight.ExtraBold).Count > 2) wrong.Add($"{language} card: {card}");
+                if (TextMetrics.Wrap(boxes, 364, 26, UiWeight.ExtraBold).Count > 2) wrong.Add($"{language} PC: {boxes}");
+            }
+        }
+        Hold("en", english);
+        Assert.True(held > 600, $"only {held} English names were read");
+        int englishHeld = held;
+        try
+        {
+            Text.Use(Romanian);
+            var romanian = TranslationFiles.PlaceNames(Romanian).Names.Values
+                .Concat(Text.KeysOf(Romanian).Where(k => k.StartsWith("places.", StringComparison.Ordinal)).Select(k => Text.Of(k)));
+            Hold("ro", romanian);
+        }
+        finally { Text.Use(Text.English); }
+        Assert.True(held - englishHeld > 200, $"only {held - englishHeld} Romanian names were read");
+        Assert.True(wrong.Count == 0, $"{wrong.Count} lines run past their screen's two:\n{string.Join("\n", wrong.Take(40))}");
+    }
+
+    [Fact]
     public void TheProfessorsNameOverTheIntroductionIsTheLanguagesOwn()
     {
         // Plan 17 · N6c: "Prof. Rowan" was English's abbreviation over every line of the introduction

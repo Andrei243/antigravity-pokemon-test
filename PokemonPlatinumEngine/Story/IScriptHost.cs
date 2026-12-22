@@ -15,7 +15,7 @@ public enum BattleOutcome { None, Won, Lost, Fled, Caught }
 public sealed record LessonCatcher(string Name, Pokemon Own);
 
 /// <summary>The screens a script can open and wait for.</summary>
-public enum ScriptScreen { Starter, Shop, Pc, Travel, ChoosePokemon, HallOfFame, Wardrobe, ChooseItem, PoffinCooking, BallCapsules, SealShop, ContestPhoto, Ceremony, Credits, AlphPuzzle, TownMap, Phrase, NameRival, Crossing, BugContestResults, Athlon, Apricorns, ContestPainting, Bracket, Tournament, Jobs, PhotoAlbum, GlobalLink, Crafting, Training, GiftBox, TradeBoard, MissionBoard, DressingRoom, StageShow, PhotoBook, PhotoStudio, PhotoTour, TourReport, Delve, DelveBoard, Ride, LoopCatch, CafeCard, CafeOrders, FilmDesk }
+public enum ScriptScreen { Starter, Shop, Pc, Travel, ChoosePokemon, HallOfFame, Wardrobe, ChooseItem, PoffinCooking, BallCapsules, SealShop, ContestPhoto, Ceremony, Credits, AlphPuzzle, TownMap, Phrase, NameRival, Crossing, BugContestResults, Athlon, Apricorns, ContestPainting, Bracket, Tournament, Jobs, PhotoAlbum, GlobalLink, Crafting, Training, GiftBox, TradeBoard, MissionBoard, DressingRoom, StageShow, PhotoBook, PhotoStudio, PhotoTour, TourReport, Delve, DelveBoard, Ride, LoopCatch, CafeCard, CafeOrders, FilmDesk, Notes, Calus, Choir }
 
 /// <summary>
 /// What a script needs of the game it runs in. The <see cref="ScriptRunner"/> decides what happens and in what
@@ -87,6 +87,13 @@ public interface IScriptHost
     void PutInBox(Pokemon pokemon);
 
     /// <summary>
+    /// A Pokémon the run's one type keeps off the team (<see cref="RunRules.MayCarry"/>) goes to the PC as it is, and the
+    /// player is told so: a gift of another type (plan 13 · V5), and since the user's ruling of 2026-12-14 an Egg given
+    /// (A1) and the Bug-Catching Contest's catch (A2). A host with no screen boxes it and says nothing.
+    /// </summary>
+    void BoxForTheRun(Pokemon pokemon) => PutInBox(pokemon);
+
+    /// <summary>
     /// A level of the game's own as the player meets it here: the region crossed into maps it (plan 18 · W4), and
     /// anywhere else it is as it is. The Bug-Catching Contest judges a catch against its table's highest so.
     /// </summary>
@@ -103,6 +110,9 @@ public interface IScriptHost
 
     /// <summary>The Survey Corps' rank in Hisui, 1 to 10, read from the Pokédex's research (plan 23 · Z19, <c>HISUI_RANK</c>: <see cref="Models.HisuiRank"/>).</summary>
     int HisuiRank => 1;
+
+    /// <summary>The day as a number, the days since 1 January 2000 (<c>TODAY</c>; plan 46 · CP27): <see cref="Models.ApricornBox.DayOf"/> of the game's date.</summary>
+    int Day => Models.ApricornBox.DayOf(GameClock.Today);
 
     /// <summary>
     /// Begins a frenzied Noble's fight with the Noble of <paramref name="species"/> standing in the place (plan 23 · Z19,
@@ -1105,6 +1115,14 @@ public interface IScriptHost
     /// long the move takes, which the runner waits unless the line says <c>nowait</c>. A host with no open map can't.
     /// </summary>
     float LookAt(string marker, float seconds) => throw new ScriptException($"camera look {marker}: the player is in no open map here; a grid map's is 'camera pan'");
+
+    /// <summary>
+    /// Lights a scene effect at a marker of an open map (<c>effect &lt;kind&gt; at &lt;marker&gt;</c>, plan 46 · CP24) as
+    /// <see cref="Effect"/> lights one on a tile; and lets every effect held at the marker go (<c>effect stop at</c>). A
+    /// host with no open map can't.
+    /// </summary>
+    void EffectAt(SceneEffect kind, string marker, float seconds, bool hold) => throw new ScriptException($"effect {kind.ToString().ToLowerInvariant()} at {marker}: the player is in no open map here; a grid map's effect is lit on a tile");
+    void StopEffectAt(string marker) => throw new ScriptException($"effect stop at {marker}: the player is in no open map here");
 
     /// <summary>
     /// The Battle Arcade challenge under way (plan 06 · R18d); null while none is. <see cref="FrontierAct"/> takes one

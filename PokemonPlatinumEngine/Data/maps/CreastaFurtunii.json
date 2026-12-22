@@ -151,6 +151,35 @@
       "y": 11,
       "facing": "Up",
       "shownBy": "FLAG_CARPATHIA_RIDGE_ON_CREST"
+    },
+    {
+      "id": "zorila_dawn",
+      "name": "Zorilă",
+      "npcType": "Pokemon",
+      "x": 7,
+      "y": 6,
+      "facing": "Down",
+      "shownBy": "FLAG_CARPATHIA_ZORILA_DOWN",
+      "species": "Zorila"
+    },
+    {
+      "id": "ruxandra_dawn",
+      "name": "Ruxandra",
+      "npcType": "ruxandra",
+      "x": 6,
+      "y": 12,
+      "facing": "Up",
+      "shownBy": "FLAG_CARPATHIA_RUXANDRA_AT_DAWN"
+    },
+    {
+      "id": "ursimora_dusk",
+      "name": "Ursimora",
+      "npcType": "Pokemon",
+      "x": 7,
+      "y": 3,
+      "facing": "Down",
+      "shownBy": "FLAG_CARPATHIA_URSIMORA_DOWN",
+      "species": "Ursimora"
     }
   ],
   "wildEncounters": []

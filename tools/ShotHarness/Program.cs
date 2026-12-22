@@ -225,6 +225,9 @@ if (mode == "leftovers") h.LeftoversMode();
 if (mode == "lumiose") h.LumioseEraMode();
 // Plan 23 · Z22: the Lumiose era's first four Wild Zones and its Rogue Mega Absol (not part of all)
 if (mode == "wildzones") h.LumioseZonesMode();
+if (mode == "royale") h.LumioseRoyaleMode();
+// Plan 23 · Z24: the Lumiose era's story, the Rogue Megas, the last promotion and the era's end (not part of all)
+if (mode == "zastory") h.LumioseStoryMode();
 if (mode == "alola") h.AlolaMode();
 if (mode == "ulaula") h.UlaulaMode();
 // Plan 23 · Z6: the rest of Akala and a totem's battle
@@ -256,7 +259,11 @@ if (mode == "open") h.OpenMode();
 if (mode == "carpathia") h.CarpathiaMode();
 // Plan 46 · CP18: Carpathia's home village, Vatra Nucului, for the user's judgement (not part of all)
 if (mode == "vatra") h.VatraMode();
+// Plan 46 · CP24, the second sitting: the arch's beam, the crescent and Lavinia's choir screen (not part of all)
+if (mode == "capital") h.CapitalMode();
 if (mode == "ochisoara") h.OchisoaraMode();
+// Plan 46 · CP24, its third sitting: the plain east of the capital, Routes 12 and 13 and Fierbătoarea (not part of all)
+if (mode == "plain") h.PlainMode();
 if (mode == "openseasons") h.OpenSeasonsMode();
 if (mode == "beats") h.LegendBeatsMode();
 if (mode == "seasons") h.SeasonsMode();

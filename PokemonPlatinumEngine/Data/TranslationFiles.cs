@@ -84,7 +84,62 @@ public static class TranslationFiles
     public static IReadOnlyList<string> Files(string tag, string kind) => Lister(Path.Combine("text", tag, kind)).ToList();
 
     /// <summary>Lets go of every file read, so the next lookup reads again.</summary>
-    public static void Forget() => Loaded.Clear();
+    public static void Forget()
+    {
+        Loaded.Clear();
+        PlaceIndexes.Clear();
+    }
+
+    private static readonly ConcurrentDictionary<string, Lazy<PlaceNameIndex>> PlaceIndexes = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// A language's names of places by their English, from every place file it has (<see cref="WorldFolder"/> and
+    /// <see cref="MapsFolder"/>), for a name kept with no place to find its file by: where a Pokémon was met is the
+    /// English name the sign showed, a room's among them, and a room's name in another language is in the room's own
+    /// file alone (the bug hunt's twelfth pass: the summary, the PC and the Hall of Fame's card said "Tower of Mastery"
+    /// in Romanian). A name two files give otherwise is the one most files give, the first file by name breaking a tie;
+    /// an entry that says only the English, or nothing, names nothing. A name saved with a player's or a rival's name other
+    /// than today's isn't found by its placeholders and stays as it was kept. Read once a language, on another thread through
+    /// <see cref="WarmPlaceNames"/> where the game can, since it opens every file of the two folders.
+    /// </summary>
+    public static PlaceNameIndex PlaceNames(string tag) =>
+        PlaceIndexes.GetOrAdd(tag, t => new Lazy<PlaceNameIndex>(() => BuildPlaceNames(t), LazyThreadSafetyMode.ExecutionAndPublication)).Value;
+
+    /// <summary>Begins reading <see cref="PlaceNames"/> on another thread, so that no frame waits for it.</summary>
+    public static void WarmPlaceNames(string tag)
+    {
+        if (!PlaceIndexes.ContainsKey(tag)) Task.Run(() => PlaceNames(tag));
+    }
+
+    private static PlaceNameIndex BuildPlaceNames(string tag)
+    {
+        var votes = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        foreach (string kind in new[] { WorldFolder, MapsFolder })
+            foreach (string file in Files(tag, kind).Order(StringComparer.Ordinal))
+            {
+                try
+                {
+                    string? text = Reader(Path.Combine("text", tag, kind, file + ".json"));
+                    if (text == null) continue;
+                    using var doc = JsonDocument.Parse(text);
+                    if (!doc.RootElement.TryGetProperty("displayName", out var name) || name.ValueKind != JsonValueKind.Object) continue;
+                    var entry = name.Deserialize<LineEntry>(GameDataFiles.Json);
+                    if (entry == null || entry.En.Count == 0 || entry.Translation(0) is not { } shown || shown == entry.En[0]) continue;
+                    if (!votes.TryGetValue(entry.En[0], out var list)) votes[entry.En[0]] = list = new List<string>();
+                    list.Add(shown);
+                }
+                catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
+                {
+                    // A malformed or unreadable file is the content check's and the translation tests' to name; it names
+                    // nothing here, and never stops the index (which a frame may be waiting for)
+                }
+            }
+        var names = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (english, shown) in votes)
+            names[english] = shown.GroupBy(s => s, StringComparer.Ordinal)
+                .OrderByDescending(g => g.Count()).ThenBy(g => shown.IndexOf(g.Key)).First().Key;
+        return new PlaceNameIndex(names, names.Where(n => n.Key.Contains('{')).ToList());
+    }
 
     /// <summary>The translations of one script file's scripts, or null where the language has none for it.</summary>
     public static Dictionary<string, List<LineEntry>>? Scripts(string tag, string file) =>
@@ -119,3 +174,6 @@ public static class TranslationFiles
     /// <summary>Whether <paramref name="relative"/> (a path under <c>Data</c>) is a file a language has.</summary>
     public static bool Exists(string relative) => Reader(relative) != null;
 }
+
+/// <summary>A language's names of places by their English (<see cref="TranslationFiles.PlaceNames"/>), and those of them that hold a placeholder (<c>{player}'s Home</c>).</summary>
+public sealed record PlaceNameIndex(IReadOnlyDictionary<string, string> Names, IReadOnlyList<KeyValuePair<string, string>> WithPlaceholders);

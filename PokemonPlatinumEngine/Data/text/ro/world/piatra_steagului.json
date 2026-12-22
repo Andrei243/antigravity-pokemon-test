@@ -1,0 +1,33 @@
+{
+  "people": {
+    "rival_sanctuary": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      }
+    },
+    "maiastra_stones": {
+      "name": {
+        "en": [
+          "Măiastra"
+        ],
+        "text": [
+          "Măiastra"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "..."
+        ],
+        "text": [
+          "..."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

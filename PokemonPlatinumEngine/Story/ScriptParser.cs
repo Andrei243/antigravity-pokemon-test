@@ -36,6 +36,8 @@ public static class ScriptParser
         "FAINTED", "LEAD_SPECIES", "SECOND_SPECIES",
         "CROSSED_IN",
         "PASSWORD",
+        // The day as a number (plan 46 · CP27: a hundred days after Carpathia's Hall of Fame), the Apricorn Box's count
+        "TODAY",
     };
 
     private static readonly Regex Identifier = new("^[A-Za-z_][A-Za-z0-9_]*$", RegexOptions.Compiled);
@@ -629,10 +631,33 @@ public static class ScriptParser
                 if (r.PeekIs("stop"))
                 {
                     r.Next();
+                    // effect stop at <marker> (plan 46 · CP24): an open map's effect held at a marker
+                    if (r.PeekIs("at"))
+                    {
+                        r.Next();
+                        return new Instruction { Op = Op.Effect, Line = line, Name = "stop", Other = r.Identifier("a marker's name") };
+                    }
                     int sx = r.Int("a tile's x"), sy = r.Int("a tile's y");
                     return new Instruction { Op = Op.Effect, Line = line, Name = "stop", X = sx, Y = sy };
                 }
                 var kind = r.Enum<SceneEffect>("a scene effect");
+                // effect <kind> at <marker> [seconds] [wait|hold] (plan 46 · CP24): lit at a marker of an open map; never sent a way
+                if (r.PeekIs("at"))
+                {
+                    r.Next();
+                    string marker = r.Identifier("a marker's name");
+                    float atSeconds = SceneEffects.Length(kind);
+                    bool atTimed = r.PeekSeconds;
+                    if (atTimed)
+                    {
+                        atSeconds = r.Seconds();
+                        if (atSeconds <= 0f) throw r.Error("an effect lasts longer than nothing");
+                    }
+                    if (SceneEffects.Moves(kind)) throw r.Error("a shadow crosses the tiles of a grid map, and is lit at none of an open map's markers");
+                    string atMode = r.More ? r.OneOf("wait", "hold") : "";
+                    if (atMode == "hold" && atTimed) throw r.Error("a held effect lasts until 'effect stop', and is given no time");
+                    return new Instruction { Op = Op.Effect, Line = line, Effect = kind, Other = marker, Seconds = atSeconds, Name = atMode };
+                }
                 int x = r.Int("a tile's x"), y = r.Int("a tile's y");
                 float seconds = SceneEffects.Length(kind);
                 bool timed = r.PeekSeconds;
@@ -1342,6 +1367,15 @@ public static class ScriptParser
             case "film":
                 return new Instruction { Op = Op.Film, Line = line };
 
+            // A professor's notes (plan 46 · CP27, the chapters' A-1): `notes "doina"` opens them and waits; RESULT 1
+            // where the reader turned to the last page
+            case "notes":
+            {
+                string who = r.Text("whose notes");
+                if (!Models.ProfessorsNotes.Has(who)) throw r.Error($"'{who}' has no notes ({string.Join(", ", Models.ProfessorsNotes.Who)})");
+                return new Instruction { Op = Op.Notes, Line = line, Name = who };
+            }
+
             // A frenzied Noble's fight (plan 23 · Z19): `noble "Kleavor"` begins it with the Noble of that species standing
             // in the place; the script ends there, and the fight's end runs the place's Calmed or DrivenBack
             case "noble":
@@ -1358,6 +1392,14 @@ public static class ScriptParser
             // The neighbours (plan 43 · LF8), said of a neighbour in their home
             case "neighbour":
                 return new Instruction { Op = Op.Neighbour, Line = line, Name = r.OneOf("greet", "beaten", "again", "taken", "battle", "take") };
+
+            // Toma's căluș (plan 46 · CP23): `calus go`
+            case "calus":
+                return new Instruction { Op = Op.Calus, Line = line, Name = r.OneOf("go") };
+
+            // Lavinia's choir (plan 46 · CP24): `choir go`
+            case "choir":
+                return new Instruction { Op = Op.Choir, Line = line, Name = r.OneOf("go") };
 
             case "loop":
             {

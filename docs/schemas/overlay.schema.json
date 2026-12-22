@@ -133,7 +133,19 @@
         "null"
       ]
     },
+    "airLife": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
     "wildVisible": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "royaleZone": {
       "type": [
         "boolean",
         "null"
@@ -217,6 +229,10 @@
         "League",
         "Champion",
         "HallOfFame",
+        "StoreStone",
+        "StoreBright",
+        "StoreBrass",
+        "StoreSea",
         null
       ]
     },
@@ -1129,7 +1145,20 @@
               "Campfire",
               "GrandTree",
               "ArenaPost",
-              "ZonePost"
+              "ZonePost",
+              "GarmentRail",
+              "Mannequin",
+              "HatStand",
+              "FoldedShelf",
+              "ShoeDisplay",
+              "MarketStall",
+              "VillageWell",
+              "HayStack",
+              "DryingRack",
+              "LaundryLine",
+              "Firewood",
+              "BellPost",
+              "Forge"
             ]
           },
           "x": {

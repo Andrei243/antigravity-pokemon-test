@@ -127,6 +127,46 @@
       "text": [
         "Eu? Acum? Bine. Da. Îmi aduc Pupazelul. Așteaptă-mă afară la ușă, {player}!"
       ]
+    },
+    {
+      "en": [
+        "Mara"
+      ],
+      "text": [
+        "Mara"
+      ]
+    },
+    {
+      "en": [
+        "Oh, it's you. I've put the kettle on. I always put the kettle on at this hour. Two cups, out of habit."
+      ],
+      "text": [
+        "A, tu erai. Am pus de ceai. Pun mereu de ceai la ora asta. Două căni, din obișnuință."
+      ]
+    },
+    {
+      "en": [
+        "{player} handed Mara Professor Lupescu's scarf."
+      ],
+      "text": [
+        "{player} i-a dat Marei eșarfa profesoarei Lupescu."
+      ]
+    },
+    {
+      "en": [
+        "...I'll hang it on the door. Where she'd see it coming in. She always forgot it, you know. Every single morning."
+      ],
+      "text": [
+        "...O s-o agăț de ușă. Unde ar vedea-o când intră. O uita mereu, să știi. În fiecare dimineață."
+      ]
+    },
+    {
+      "en": [
+        "She'll be back when the tales say so. That's what she'd say. So that's what I'm saying."
+      ],
+      "text": [
+        "O să se întoarcă atunci când spun basmele. Așa ar zice ea. Așa că asta zic și eu."
+      ]
     }
   ],
   "Doina": [
@@ -186,6 +226,74 @@
       ],
       "text": [
         "Am făcut-o bine, lecția? Am exersat pe cuierul profesoarei. Doar că el n-a fugit niciodată."
+      ]
+    },
+    {
+      "en": [
+        "I open the lab every morning at eight, the way she did. Somebody might come with a tale. Somebody usually does."
+      ],
+      "text": [
+        "Deschid laboratorul în fiecare dimineață la opt, cum făcea ea. Poate vine cineva cu un basm. De obicei vine cineva."
+      ]
+    },
+    {
+      "en": [
+        "Her notes are still on the table. I haven't moved them. You can read them, if you like. She never minded."
+      ],
+      "text": [
+        "Însemnările ei sunt tot pe masă. Nu le-am mutat. Le poți citi, dacă vrei. Ei nu i-a păsat niciodată."
+      ]
+    }
+  ],
+  "Afterwards": [
+    {
+      "en": [
+        "Mara is reading at the table by the lamp. Outside, something moves past the window, slowly."
+      ],
+      "text": [
+        "Mara citește la masă, lângă lampă. Afară, ceva trece pe lângă fereastră, încet."
+      ]
+    },
+    {
+      "en": [
+        "{speed 0.4}...come in... mind the books...{pause 0.6}"
+      ],
+      "text": [
+        "{speed 0.4}...intră... ai grijă la cărți...{pause 0.6}"
+      ]
+    },
+    {
+      "en": [
+        "Two pale eyes look in at the dark glass. Then they are gone."
+      ],
+      "text": [
+        "Doi ochi palizi se uită prin geamul întunecat. Apoi nu mai sunt."
+      ]
+    },
+    {
+      "en": [
+        "Mara looks up at the window for a long time. She says nothing, and turns the page."
+      ],
+      "text": [
+        "Mara se uită mult timp la fereastră. Nu spune nimic și întoarce pagina."
+      ]
+    }
+  ],
+  "Notes": [
+    {
+      "en": [
+        "Professor Lupescu's notebooks lie open on the table, where she left them. The pen is still beside them."
+      ],
+      "text": [
+        "Caietele profesoarei Lupescu stau deschise pe masă, unde le-a lăsat. Tocul e tot lângă ele."
+      ]
+    },
+    {
+      "en": [
+        "Notebooks, stacked as high as the lamp, every one full. Better not touch them while the professor is working."
+      ],
+      "text": [
+        "Caiete stivuite cât lampa de înalte, toate pline. Mai bine nu le atingi cât lucrează profesoara."
       ]
     }
   ]

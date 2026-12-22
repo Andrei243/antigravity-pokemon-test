@@ -1,0 +1,23 @@
+{
+  "people": {
+    "hiker_gorge": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumeț"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The rock here is red all the way down. The old people say a dragon bled on it once. I say it's iron."
+        ],
+        "text": [
+          "Stânca de aici e roșie până în adânc. Bătrânii zic că a sângerat odată un balaur pe ea. Eu zic că e fier."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -1,0 +1,166 @@
+# Piatra Steagului, the Dacian sanctuary in the forest south-west of Brumari (plan 46 · CP27), on the chapters' A-3:
+# Ruxandra names it in the Hall of Fame (Voioasa_PalaceHallOfFame.txt), and the way in is open to the region's Champion
+# (CarpathiaHallOfFame). The draco banner's tale is carved on the blocks on the ring's north side, the twelfth tale had
+# where it was found; at dawn Stindrac, the war banner, coils down onto the stone sun-disc, met once a dawn at 68 until
+# it is caught. Its wild Pokémon wait for the Champion too (the zone's openedBy). The lines are our own.
+
+
+# The way into the clearing, shut until the player is the region's Champion
+script SanctuaryWay
+  if flag CarpathiaHallOfFame end
+  text "Old stones stand in a ring in the clearing ahead. The forest has gone so quiet that you turn back without quite knowing why."
+  walkto player sanctuary_path
+  end
+
+
+# A-3: the Draco's tale, carved on the andesite blocks
+script DracoCarvings
+  if not flag CarpathiaHallOfFame end
+  # Read once: crossing the strip before the blocks again says nothing
+  if flag FLAG_CARPATHIA_DRACO_READ end
+  scene "The Draco's tale"
+  faceto player carved_stones
+  camera look carved_stones 0.8
+  text "Three blocks of grey stone, worn smooth by the rain. Someone cut pictures into them a very long time ago."
+  text "A wolf's head with its jaws open. Behind it, a long body like a serpent's, made of cloth, streaming out in the wind."
+  text "Men carry it on a pole in front of an army. As they ride, the wind fills the cloth, and the wolf howls."
+  text "Under the last picture, the howling has been cut as rings that grow wider and wider, until they run off the edge of the stone."
+  text "The banner's howl grows louder with every stride, and so does the courage of those who follow it."
+  tale learn "draco"
+  setflag FLAG_CARPATHIA_DRACO_READ
+  camera release 0.6
+  endscene
+  end
+
+
+# A-3: at dawn, the war banner on the sun-disc
+script SunDisc
+  if not flag CarpathiaHallOfFame end
+  if flag FLAG_CARPATHIA_STINDRAC_CAUGHT goto Empty
+  if not time morning goto NotYet
+  scene "The banner at dawn"
+  letterbox on
+  camera look sun_disc 1.2
+  text "The first light reaches the clearing and lies across the stone sun-disc. The wind gets up in the trees, all at once."
+  effect ripple 0 0 1.4
+  cry "Stindrac"
+  seen "Stindrac"
+  setflag FLAG_CARPATHIA_STINDRAC_DOWN
+  show stindrac_disc
+  effect burst 0 0
+  text "Something long and red comes down out of the sky, coiling, and the howl of it fills the whole ring of stones!"
+  letterbox off
+  # Lost, the team is healed and the banner goes as from a battle run (canlose), so it never stays on the disc
+  wildbattle "Stindrac" 68 canlose
+  clearflag FLAG_CARPATHIA_STINDRAC_DOWN
+  hide stindrac_disc
+  camera release 0.6
+  if result == 3 goto Caught
+  text "The banner streams up into the sky and away over the trees. The wind goes with it. It will be back at another dawn."
+  endscene
+  end
+label Caught
+  setflag FLAG_CARPATHIA_STINDRAC_CAUGHT
+  text "The wind drops. The clearing is still again, and the sun is up."
+  endscene
+  end
+label NotYet
+  text "The stone sun-disc lies cold in the middle of the ring. Its rays all point to the east, where the sun comes up."
+  end
+label Empty
+  text "The stone sun-disc lies warm in the sun. The trees round the clearing are still."
+  end
+
+
+# A-4 (plan 46 · CP27, its second sitting): the rival's verse. Once a hundred days have passed since the Hall of Fame,
+# or both roamers are caught (carpathia_roamers.Settled), the rival is in the clearing at dusk, once, and sings the
+# verse of the old song nobody remembered the end of. The reeds' maidens turn on the meadow's edge to listen, the
+# sanctuary's bird lands on the ring and sings the end back (Maiastra is met here at dusk from then on: A-7), and the
+# rival asks the question the story leaves unfinished. If the dark one still roams, it answers from the trees (V5,
+# text alone until the user has heard the beast voices). A rival whose voice the Ielele took (I-4b) is given it back here (Listens).
+script RivalVerse
+  if not flag CarpathiaHallOfFame end
+  if flag FLAG_CARPATHIA_RIVAL_VERSE_HEARD goto Wonder
+  call carpathia_roamers.Settled
+  if not flag FLAG_CARPATHIA_LONG_AFTER end
+  if not time twilight end
+  scene "The rival's verse"
+  letterbox on
+  setflag FLAG_CARPATHIA_RIVAL_AT_SANCTUARY
+  show rival_sanctuary
+  camera look sun_disc 1.0
+  text "{rival} is sitting on the edge of the sun-disc, back to the path, watching the last light go out of the trees."
+  speaker "{rival}"
+  say "Oh. It's you. Good. I wanted someone here for this, and I couldn't think who else."
+  say "There's an old song my grandmother sang. Nobody in the village remembers how it ends. I've been coming here at dusk to try."
+  if flag FLAG_CARPATHIA_RIVAL_VOICE_TAKEN goto Listens
+  text "{rival} sings. It is not a very good voice, and that does not seem to matter. The verse goes up, and stops, and waits."
+  cry "Ielele"
+  seen "Ielele"
+  text "At the edge of the clearing, pale shapes have stopped among the trees. They turn toward the singing, all together."
+label Bird
+  cry "Maiastra"
+  seen "Maiastra"
+  text "Then a bird with feathers like a lamp comes down out of the dusk and settles on one of the standing stones."
+  text "It sings the end of the verse. Just the end. Then it is quiet, and the clearing is very dark."
+  speaker "{rival}"
+  say "...So that's how it goes."
+  say "Do you think they'd have been proud of us? The professors, I mean. Do you think they..."
+  text "The question stops there, unfinished. It doesn't need finishing."
+  if caught "Lunacolac" goto Quiet
+  cry "Lunacolac"
+  text "From somewhere deep in the trees, something answers, low and slow."
+  text "{speed 0.4}...yes...{pause 0.6}"
+  text "{rival} looks at the trees for a long time. Neither of you says anything."
+label Quiet
+  setflag FLAG_CARPATHIA_RIVAL_VERSE_HEARD
+  clearflag FLAG_CARPATHIA_RIVAL_AT_SANCTUARY
+  hide rival_sanctuary
+  letterbox off
+  camera release 0.6
+  endscene
+  end
+# After the verse (the chapters' A-7 and section 9): Măiastra, the wonder bird, on the ring of stones at dusk. Battled at
+# 68 and catchable; beaten or run from, she sings there again at another dusk
+label Wonder
+  if flag FLAG_CARPATHIA_MAIASTRA_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_MAIASTRA_GONE end
+  if not time twilight end
+  scene "The wonder bird"
+  letterbox on
+  camera look carved_stones 1.2
+  text "The last light lies gold on the ring of stones. One of them has a bird on it, upright and still, polished like bronze."
+  effect ripple 0 0 1.2
+  cry "Maiastra"
+  setflag FLAG_CARPATHIA_MAIASTRA_DOWN
+  show maiastra_stones
+  effect burst 0 0
+  text "She raises her beak and sings the verse's end, and rings of golden light go out over the clearing. Then she sees you."
+  letterbox off
+  wildbattle "Maiastra" 68 canlose
+  setflag FLAG_DAILY_CARPATHIA_MAIASTRA_GONE
+  clearflag FLAG_CARPATHIA_MAIASTRA_DOWN
+  hide maiastra_stones
+  camera release 0.6
+  if result == 3 goto MaiastraCaught
+  if result == 1 setflag FLAG_CARPATHIA_MAIASTRA_MET
+  text "The bird goes up off the stone in a flash of gold and is over the trees. She will sing here again at another dusk."
+  endscene
+  end
+label MaiastraCaught
+  setflag FLAG_CARPATHIA_MAIASTRA_MET
+  setflag FLAG_CARPATHIA_MAIASTRA_CAUGHT
+  text "The clearing is quiet. The stones keep the gold a little longer than the sky does."
+  endscene
+  end
+# (plan 46 · CP19, its second sitting) the voice given back: a rival whose singing voice the Ielele took (I-4b) only
+# listens a long while, the Ielele turn once over the grass, and the verse comes
+label Listens
+  text "{rival} does not sing. For a long time {rival} only listens: to the wind in the stones, to the trees, to nothing much."
+  cry "Ielele"
+  seen "Ielele"
+  text "Then three pale shapes turn once above the clearing's grass, hand in hand, and are gone."
+  text "The verse comes out of {rival} as if it had only been waiting. It is not a very good voice, and that does not seem to matter."
+  clearflag FLAG_CARPATHIA_RIVAL_VOICE_TAKEN
+  goto Bird

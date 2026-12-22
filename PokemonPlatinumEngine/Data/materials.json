@@ -61,6 +61,7 @@
     { "id": "coarseSalt", "kind": "Field", "rare": false, "worth": 12 },
     { "id": "frostCrystal", "kind": "Field", "rare": false, "worth": 25 },
     { "id": "riverClay", "kind": "Field", "rare": false, "worth": 12 },
+    { "id": "frescoFlake", "kind": "Field", "rare": true, "worth": 120 },
     { "id": "flour", "kind": "Pantry", "rare": false, "worth": 60 },
     { "id": "rice", "kind": "Pantry", "rare": false, "worth": 80 },
     { "id": "beans", "kind": "Pantry", "rare": false, "worth": 60 },

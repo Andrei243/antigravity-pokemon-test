@@ -6,6 +6,13 @@
     { "name": "ielele_meadow", "at": [1400, 1.2, 418], "yaw": 0 },
     { "name": "ielele_shore", "at": [1400, 1.2, 444], "yaw": 0 }
   ],
+  "triggers": [
+    // After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7): the Ielele's night dance in the ring of reeds
+    { "name": "the_ring_at_night", "cylinder": { "at": [1400, 418], "radius": 6, "bottom": -2, "top": 8 }, "script": "NightDance" },
+    // (plan 46 · CP19, its second sitting) the chapters' I-4b: at the meadow's edge up from the boat, at night, two badges
+    // and the rival's battle on the pony road behind the player, the rival singing over the Ielele
+    { "name": "the_meadows_edge", "cylinder": { "at": [1400, 437], "radius": 8, "bottom": -2, "top": 8 }, "script": "VoiceTaken" }
+  ],
   "zones": [
     {
       "name": "poiana_ielelor_reeds",
@@ -24,10 +31,35 @@
     {
       "name": "stufaru_meadow", "at": [1404, 1.2, 422], "yaw": 180, "look": "stufaru", "displayName": "Pavel",
       "script": "IeleleTale", "shownBy": "FLAG_CARPATHIA_STUFARU_AT_MEADOW"
+    },
+    // After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7): the Ielele in their ring for the length of their meeting
+    {
+      "name": "ielele_meadow_down", "at": [1400, 1.2, 416], "yaw": 180, "species": "Ielele", "displayName": "Ielele",
+      "lines": ["..."], "shownBy": "FLAG_CARPATHIA_IELELE_DOWN"
+    },
+    // (plan 46 · CP19, its second sitting) I-4b: the rival on the trampled reeds for the length of the scene
+    {
+      "name": "rival_meadow", "at": [1398, 1.2, 428], "yaw": 0, "look": "Rival:ilinca:radu", "displayName": "{rival}",
+      "lines": ["..."], "shownBy": "FLAG_CARPATHIA_RIVAL_AT_MEADOW"
     }
   ],
   "groves": [
     { "name": "the woods on the hills north of the meadow", "polygon": [[1240, 338], [1490, 338], [1490, 376], [1240, 376]], "spacing": 7, "fill": 0.7, "pines": 0.6, "seed": 1905 },
     { "name": "the woods on the eastern hills west of the delta", "polygon": [[1196, 338], [1234, 338], [1234, 1006], [1196, 1006]], "spacing": 7, "fill": 0.7, "pines": 0.6, "seed": 1907 }
+  ],
+  // (plan 46, the CP fixes) the Ielele's ring trodden in the meadow where the night's trigger is (style guide, "The coast
+  // and the delta"), and the delta's reeds: along the fairies' arm's north bank (the way down to the shore kept clear at
+  // the meadow's middle) and in the reed beds west of the meadow (the zone of poiana_ielelor_reeds)
+  "monuments": [
+    { "name": "the Ielele's ring", "kind": "fairyRing", "min": [1394, 0.6, 412], "max": [1406, 1.8, 424] },
+    { "name": "reeds on the bank", "kind": "reeds", "min": [1256, 0.6, 447], "max": [1292, 3.2, 453] },
+    { "name": "reeds on the bank", "kind": "reeds", "min": [1300, 0.6, 447], "max": [1342, 3.2, 453] },
+    { "name": "reeds on the bank", "kind": "reeds", "min": [1348, 0.6, 448], "max": [1390, 3.2, 454] },
+    { "name": "reeds on the bank", "kind": "reeds", "min": [1412, 0.6, 447], "max": [1456, 3.2, 453] },
+    { "name": "reeds in the beds", "kind": "reeds", "min": [1258, 0.6, 398], "max": [1288, 3.2, 414] },
+    { "name": "reeds in the beds", "kind": "reeds", "min": [1300, 0.6, 418], "max": [1330, 3.2, 436] },
+    { "name": "reeds in the beds", "kind": "reeds", "min": [1328, 0.6, 392], "max": [1350, 3.2, 406] },
+    { "name": "reeds at the meadow's rim", "kind": "reeds", "min": [1364, 0.6, 394], "max": [1380, 3.2, 406] },
+    { "name": "reeds at the meadow's rim", "kind": "reeds", "min": [1422, 0.6, 430], "max": [1438, 3.2, 442] }
   ]
 }

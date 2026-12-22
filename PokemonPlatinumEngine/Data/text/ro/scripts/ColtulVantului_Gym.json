@@ -1,0 +1,102 @@
+{
+  "GymGuide": [
+    {
+      "en": [
+        "Gym Guide"
+      ],
+      "text": [
+        "Ghidul Arenei"
+      ]
+    },
+    {
+      "en": [
+        "Vasile's Rock types stand like the crags. Water wears them down, and grass splits them. Fighting moves too, mind."
+      ],
+      "text": [
+        "Pokémonii de tip Rocă ai lui Vasile stau ca stâncile. Apa îi roade, iarba îi despică. Și mișcările de Luptă, să știi."
+      ]
+    },
+    {
+      "en": [
+        "The Rock Badge! He's gone up Route 5 to the old woman's rock in the hollow. He tells his tale nowhere else."
+      ],
+      "text": [
+        "Insigna Rocă! A urcat pe Drumul 5 la stânca babei din căldare. Povestea lui n-o spune în altă parte."
+      ]
+    }
+  ],
+  "Leader": [
+    {
+      "en": [
+        "Vasile"
+      ],
+      "text": [
+        "Vasile"
+      ]
+    },
+    {
+      "en": [
+        "Shut the door, the wind's in a mood. I'm Vasile Stâncu. I keep sheep, I keep this gym, and I keep telling Ilie he's wrong."
+      ],
+      "text": [
+        "Închide ușa, vântul e pus pe rele. Sunt Vasile Stâncu. Țin oi, țin arena asta și tot îi spun lui Ilie că greșește."
+      ]
+    },
+    {
+      "en": [
+        "Up here a stone has to stand through every storm. Let's see if your Pokémon can stand through mine!"
+      ],
+      "text": [
+        "Aici sus o piatră trebuie să reziste la orice furtună. Să vedem dacă Pokémonii tăi rezistă la a mea!"
+      ]
+    },
+    {
+      "en": [
+        "Well. You came through it like spring through a pass. That's the Rock Badge, and you've earned it."
+      ],
+      "text": [
+        "Ei bine. Ai trecut prin ea ca primăvara printr-o trecătoare. Asta e Insigna Rocă, și ai meritat-o."
+      ]
+    },
+    {
+      "en": [
+        "{player} received the Rock Badge from Vasile!"
+      ],
+      "text": [
+        "{player} a primit Insigna Rocă de la Vasile!"
+      ]
+    },
+    {
+      "en": [
+        "Every leader keeps a tale. Mine is told at Baba Dochia's rock, up Route 5 in the hollow. I'll be there."
+      ],
+      "text": [
+        "Fiecare lider păstrează o poveste. A mea se spune la stânca Babei Dochia, pe Drumul 5, în căldare. O să fiu acolo."
+      ]
+    },
+    {
+      "en": [
+        "Ilie says the storm on the crest is a front that won't move. I've kept sheep under that crest forty years. It's no front."
+      ],
+      "text": [
+        "Ilie zice că furtuna de pe creastă e un front care nu se mișcă. Țin oi sub creasta aia de patruzeci de ani. Nu e niciun front."
+      ]
+    },
+    {
+      "en": [
+        "The flock's grown and so have the stones. One more battle on the pass, Champion?"
+      ],
+      "text": [
+        "Turma a crescut, și pietrele la fel. Încă o luptă în trecătoare, Campionule?"
+      ]
+    },
+    {
+      "en": [
+        "Steady footing, that. The pass will be here tomorrow, and so will I."
+      ],
+      "text": [
+        "Pas sigur, ăsta. Trecătoarea o să fie aici și mâine, și eu la fel."
+      ]
+    }
+  ]
+}

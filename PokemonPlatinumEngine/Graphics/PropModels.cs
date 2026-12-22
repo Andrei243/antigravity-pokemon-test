@@ -69,6 +69,12 @@ internal static class PropModels
             TrainingArt.Build(kit, p, map);
             return;
         }
+        // The clothing floors' fittings (plan 47 · WD7a, second sitting)
+        if (StoreArt.Builds(p))
+        {
+            StoreArt.Build(kit, p, map);
+            return;
+        }
         // A secret base's decorations (plan 21 · H10)
         if (DecorationArt.Builds(p))
         {
@@ -90,7 +96,7 @@ internal static class PropModels
             case PropType.KitchenCounter: Kitchen(kit, stove: false); break;
             case PropType.Stove: Kitchen(kit, stove: true); break;
             case PropType.Stairs: Stairs(kit, d); break;
-            case PropType.Counter: Counter(kit, w, d, map.Interior == InteriorStyle.PokemonCenter); break;
+            case PropType.Counter: Counter(kit, w, d, map.Interior == InteriorStyle.PokemonCenter, StoreArt.IsStore(map.Hall) ? StoreArt.Of(map.Hall) : null); break;
             case PropType.HealingMachine: HealingMachine(kit); break;
             case PropType.Bench: Bench(kit, w); break;
             case PropType.StoreShelf: StoreShelf(kit, w, againstWall: p.Y <= map.RoomCorner().Back); break;
@@ -1095,10 +1101,11 @@ internal static class PropModels
     // ------------------------------------------------------------------ shops and Centers
 
     /// <summary>A service counter: a panelled body in the building's colour under a pale top with a tray on it.</summary>
-    private static void Counter(KitBuilder kit, int w, int d, bool center)
+    private static void Counter(KitBuilder kit, int w, int d, bool center, StoreArt.Palette? store = null)
     {
-        var accent = center ? CenterRed : MartBlue;
-        string name = center ? "counter.center" : "counter.mart";
+        // A clothing floor's counter takes its finish's colour (plan 47 · WD7a, second sitting)
+        var accent = store?.Accent ?? (center ? CenterRed : MartBlue);
+        string name = store != null ? $"counter.{store.Name}" : center ? "counter.center" : "counter.mart";
         bool lengthwise = d > w;
         int x0 = lengthwise ? 5 : 1, x1 = w - x0, z0 = lengthwise ? 1 : 5, z1 = d - z0;
 

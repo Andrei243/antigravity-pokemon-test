@@ -1,0 +1,709 @@
+// The Z-A Royale's challengers (plan 23 · Z23; docs/mechanics/rulings.md, "The Z-A Royale"): our own people and teams
+// from the era's Pokédex. Each stands at its slot of a Royale zone, drawn for the ranks from fromRank to toRank (0 is Z)
+// as the night's draw picks one of a slot's; a win is worth its tier's points. Ids are royale_ and a number.
+{
+  "slots": [
+    "vert_1",
+    "vert_2",
+    "rouge_1",
+    "rouge_2"
+  ],
+  "challengers": [
+    {
+      "slot": "vert_1",
+      "fromRank": 0,
+      "toRank": 1,
+      "tier": 1,
+      "trainer": {
+        "id": "royale_01",
+        "name": "Bastien",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 60,
+        "party": [
+          {
+            "species": "Fletchling",
+            "level": 9,
+            "ivScale": 40,
+            "personality": 922184
+          }
+        ]
+      }
+    },
+    {
+      "slot": "vert_1",
+      "fromRank": 0,
+      "toRank": 1,
+      "tier": 2,
+      "trainer": {
+        "id": "royale_02",
+        "name": "Lucien",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 60,
+        "party": [
+          {
+            "species": "Pancham",
+            "level": 8,
+            "ivScale": 40,
+            "personality": 549632
+          },
+          {
+            "species": "Litleo",
+            "level": 9,
+            "ivScale": 40,
+            "personality": 557551
+          }
+        ]
+      }
+    },
+    {
+      "slot": "vert_1",
+      "fromRank": 0,
+      "toRank": 1,
+      "tier": 3,
+      "trainer": {
+        "id": "royale_03",
+        "name": "Mathis",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 60,
+        "party": [
+          {
+            "species": "Skiddo",
+            "level": 10,
+            "ivScale": 40,
+            "personality": 541504
+          },
+          {
+            "species": "Helioptile",
+            "level": 11,
+            "ivScale": 40,
+            "personality": 549423
+          }
+        ]
+      }
+    },
+    {
+      "slot": "vert_2",
+      "fromRank": 0,
+      "toRank": 1,
+      "tier": 1,
+      "trainer": {
+        "id": "royale_04",
+        "name": "Margaux",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 60,
+        "party": [
+          {
+            "species": "Spritzee",
+            "level": 9,
+            "ivScale": 40,
+            "personality": 843648
+          }
+        ]
+      }
+    },
+    {
+      "slot": "vert_2",
+      "fromRank": 0,
+      "toRank": 1,
+      "tier": 2,
+      "trainer": {
+        "id": "royale_05",
+        "name": "Celeste",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 60,
+        "party": [
+          {
+            "species": "Flabébé",
+            "level": 8,
+            "ivScale": 40,
+            "personality": 372672
+          },
+          {
+            "species": "Espurr",
+            "level": 9,
+            "ivScale": 40,
+            "personality": 380591
+          }
+        ]
+      }
+    },
+    {
+      "slot": "vert_2",
+      "fromRank": 0,
+      "toRank": 1,
+      "tier": 3,
+      "trainer": {
+        "id": "royale_06",
+        "name": "Ines",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 60,
+        "party": [
+          {
+            "species": "Swirlix",
+            "level": 10,
+            "ivScale": 40,
+            "personality": 196032
+          },
+          {
+            "species": "Dedenne",
+            "level": 11,
+            "ivScale": 40,
+            "personality": 203951
+          }
+        ]
+      }
+    },
+    {
+      "slot": "rouge_1",
+      "fromRank": 0,
+      "toRank": 1,
+      "tier": 1,
+      "trainer": {
+        "id": "royale_07",
+        "name": "Gaspard",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 60,
+        "party": [
+          {
+            "species": "Bunnelby",
+            "level": 9,
+            "ivScale": 40,
+            "personality": 192128
+          }
+        ]
+      }
+    },
+    {
+      "slot": "rouge_1",
+      "fromRank": 0,
+      "toRank": 1,
+      "tier": 2,
+      "trainer": {
+        "id": "royale_08",
+        "name": "Thibault",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 60,
+        "party": [
+          {
+            "species": "Mareep",
+            "level": 8,
+            "ivScale": 40,
+            "personality": 236544
+          },
+          {
+            "species": "Patrat",
+            "level": 9,
+            "ivScale": 40,
+            "personality": 244463
+          }
+        ]
+      }
+    },
+    {
+      "slot": "rouge_1",
+      "fromRank": 0,
+      "toRank": 1,
+      "tier": 3,
+      "trainer": {
+        "id": "royale_09",
+        "name": "Achille",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 60,
+        "party": [
+          {
+            "species": "Venipede",
+            "level": 10,
+            "ivScale": 40,
+            "personality": 319488
+          },
+          {
+            "species": "Honedge",
+            "level": 11,
+            "ivScale": 40,
+            "personality": 327407
+          }
+        ]
+      }
+    },
+    {
+      "slot": "rouge_2",
+      "fromRank": 0,
+      "toRank": 1,
+      "tier": 1,
+      "trainer": {
+        "id": "royale_10",
+        "name": "Odile",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 60,
+        "party": [
+          {
+            "species": "Budew",
+            "level": 9,
+            "ivScale": 40,
+            "personality": 946048
+          }
+        ]
+      }
+    },
+    {
+      "slot": "rouge_2",
+      "fromRank": 0,
+      "toRank": 1,
+      "tier": 2,
+      "trainer": {
+        "id": "royale_11",
+        "name": "Romane",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 60,
+        "party": [
+          {
+            "species": "Ralts",
+            "level": 8,
+            "ivScale": 40,
+            "personality": 772352
+          },
+          {
+            "species": "Pichu",
+            "level": 9,
+            "ivScale": 40,
+            "personality": 780271
+          }
+        ]
+      }
+    },
+    {
+      "slot": "rouge_2",
+      "fromRank": 0,
+      "toRank": 1,
+      "tier": 3,
+      "trainer": {
+        "id": "royale_12",
+        "name": "Agathe",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 60,
+        "party": [
+          {
+            "species": "Buneary",
+            "level": 10,
+            "ivScale": 40,
+            "personality": 836928
+          },
+          {
+            "species": "Inkay",
+            "level": 11,
+            "ivScale": 40,
+            "personality": 844847
+          }
+        ]
+      }
+    },
+    {
+      "slot": "vert_1",
+      "fromRank": 2,
+      "toRank": 25,
+      "tier": 1,
+      "trainer": {
+        "id": "royale_13",
+        "name": "Remy",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 90,
+        "party": [
+          {
+            "species": "Fletchinder",
+            "level": 17,
+            "ivScale": 80,
+            "personality": 378240
+          }
+        ]
+      }
+    },
+    {
+      "slot": "vert_1",
+      "fromRank": 2,
+      "toRank": 25,
+      "tier": 2,
+      "trainer": {
+        "id": "royale_14",
+        "name": "Fabrice",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 90,
+        "party": [
+          {
+            "species": "Pangoro",
+            "level": 16,
+            "ivScale": 80,
+            "personality": 203520
+          },
+          {
+            "species": "Pyroar",
+            "level": 17,
+            "ivScale": 80,
+            "personality": 211439
+          }
+        ]
+      }
+    },
+    {
+      "slot": "vert_1",
+      "fromRank": 2,
+      "toRank": 25,
+      "tier": 3,
+      "trainer": {
+        "id": "royale_15",
+        "name": "Eloi",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 90,
+        "party": [
+          {
+            "species": "Gogoat",
+            "level": 17,
+            "ivScale": 80,
+            "personality": 605056
+          },
+          {
+            "species": "Heliolisk",
+            "level": 18,
+            "ivScale": 80,
+            "personality": 612975
+          },
+          {
+            "species": "Diggersby",
+            "level": 18,
+            "ivScale": 80,
+            "personality": 620894
+          }
+        ]
+      }
+    },
+    {
+      "slot": "vert_2",
+      "fromRank": 2,
+      "toRank": 25,
+      "tier": 1,
+      "trainer": {
+        "id": "royale_16",
+        "name": "Maelle",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 90,
+        "party": [
+          {
+            "species": "Aromatisse",
+            "level": 17,
+            "ivScale": 80,
+            "personality": 918144
+          }
+        ]
+      }
+    },
+    {
+      "slot": "vert_2",
+      "fromRank": 2,
+      "toRank": 25,
+      "tier": 2,
+      "trainer": {
+        "id": "royale_17",
+        "name": "Lison",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 90,
+        "party": [
+          {
+            "species": "Floette",
+            "level": 16,
+            "ivScale": 80,
+            "personality": 67968
+          },
+          {
+            "species": "Meowstic",
+            "level": 17,
+            "ivScale": 80,
+            "personality": 75887
+          }
+        ]
+      }
+    },
+    {
+      "slot": "vert_2",
+      "fromRank": 2,
+      "toRank": 25,
+      "tier": 3,
+      "trainer": {
+        "id": "royale_18",
+        "name": "Capucine",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 90,
+        "party": [
+          {
+            "species": "Slurpuff",
+            "level": 17,
+            "ivScale": 80,
+            "personality": 426816
+          },
+          {
+            "species": "Dedenne",
+            "level": 18,
+            "ivScale": 80,
+            "personality": 434735
+          },
+          {
+            "species": "Vivillon",
+            "level": 18,
+            "ivScale": 80,
+            "personality": 442654
+          }
+        ]
+      }
+    },
+    {
+      "slot": "rouge_1",
+      "fromRank": 2,
+      "toRank": 25,
+      "tier": 1,
+      "trainer": {
+        "id": "royale_19",
+        "name": "Olivier",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 90,
+        "party": [
+          {
+            "species": "Watchog",
+            "level": 17,
+            "ivScale": 80,
+            "personality": 72448
+          }
+        ]
+      }
+    },
+    {
+      "slot": "rouge_1",
+      "fromRank": 2,
+      "toRank": 25,
+      "tier": 2,
+      "trainer": {
+        "id": "royale_20",
+        "name": "Hugo",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 90,
+        "party": [
+          {
+            "species": "Flaaffy",
+            "level": 16,
+            "ivScale": 80,
+            "personality": 963520
+          },
+          {
+            "species": "Kadabra",
+            "level": 17,
+            "ivScale": 80,
+            "personality": 971439
+          }
+        ]
+      }
+    },
+    {
+      "slot": "rouge_1",
+      "fromRank": 2,
+      "toRank": 25,
+      "tier": 3,
+      "trainer": {
+        "id": "royale_21",
+        "name": "Noe",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 90,
+        "party": [
+          {
+            "species": "Whirlipede",
+            "level": 17,
+            "ivScale": 80,
+            "personality": 408640
+          },
+          {
+            "species": "Doublade",
+            "level": 18,
+            "ivScale": 80,
+            "personality": 416559
+          },
+          {
+            "species": "Krokorok",
+            "level": 18,
+            "ivScale": 80,
+            "personality": 424478
+          }
+        ]
+      }
+    },
+    {
+      "slot": "rouge_2",
+      "fromRank": 2,
+      "toRank": 25,
+      "tier": 1,
+      "trainer": {
+        "id": "royale_22",
+        "name": "Faustine",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 90,
+        "party": [
+          {
+            "species": "Roselia",
+            "level": 17,
+            "ivScale": 80,
+            "personality": 365184
+          }
+        ]
+      }
+    },
+    {
+      "slot": "rouge_2",
+      "fromRank": 2,
+      "toRank": 25,
+      "tier": 2,
+      "trainer": {
+        "id": "royale_23",
+        "name": "Blanche",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 90,
+        "party": [
+          {
+            "species": "Kirlia",
+            "level": 16,
+            "ivScale": 80,
+            "personality": 528896
+          },
+          {
+            "species": "Pikachu",
+            "level": 17,
+            "ivScale": 80,
+            "personality": 536815
+          }
+        ]
+      }
+    },
+    {
+      "slot": "rouge_2",
+      "fromRank": 2,
+      "toRank": 25,
+      "tier": 3,
+      "trainer": {
+        "id": "royale_24",
+        "name": "Sylvie",
+        "class": "Ace Trainer",
+        "ai": [
+          "Basic"
+        ],
+        "items": [],
+        "prizeMoney": 90,
+        "party": [
+          {
+            "species": "Lopunny",
+            "level": 17,
+            "ivScale": 80,
+            "personality": 952128
+          },
+          {
+            "species": "Malamar",
+            "level": 18,
+            "ivScale": 80,
+            "personality": 960047
+          },
+          {
+            "species": "Eelektrik",
+            "level": 18,
+            "ivScale": 80,
+            "personality": 967966
+          }
+        ]
+      }
+    }
+  ]
+}

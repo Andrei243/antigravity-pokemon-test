@@ -478,6 +478,19 @@ script TrashCan
   say "Nothing in it but a few scraps of paper."
   end
 
+# A-5 (plan 46 · CP27, its third sitting): a bin in a Carpathian room. After the Hall of Fame the Stillers' old
+# brochures have ended up in it; before, it is any bin. Not a story.
+script StillerBrochures
+  if not flag CarpathiaHallOfFame goto Empty
+  speaker none
+  say "Under the scraps of paper lie a few glossy brochures, folded once. Each has a gold sunburst on the front."
+  say "STOP THE CLOCK. KEEP THE BEST DAY. Someone has drawn a moustache on the smiling family inside."
+  end
+label Empty
+  speaker none
+  say "Nothing in it but a few scraps of paper."
+  end
+
 # A map of the region on a wall: the Town Map's screen, looked at and put away. Where the region has no map, a line.
 script TownMap
   speaker none
@@ -1070,6 +1083,17 @@ label Stay
 
 # A trainer: the challenge and the battle. Spoken to again once beaten, they say what they have left to say.
 # A battle lost ends the script, as the player wakes up elsewhere.
+# A challenger of the Z-A Royale (plan 23 · Z23): the night's draw at a slot of a Royale zone, beaten for the night only
+# (the Royale scores the win, never the story) and never asked for a rematch
+script RoyaleChallenger
+  if defeated self goto Beaten
+  trainerline before
+  battle self
+  end
+label Beaten
+  trainerline after
+  end
+
 script Trainer
   if defeated self goto Beaten
   trainerline before

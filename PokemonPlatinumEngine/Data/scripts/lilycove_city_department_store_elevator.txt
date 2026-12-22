@@ -55,7 +55,7 @@ script Out
   warp "LilycoveCity_DepartmentStore_1F" 2 2 down
   end
 label Sixth
-  warp "LilycoveCity_DepartmentStore_6F" 7 3 down
+  warp "LilycoveCity_DepartmentStore_6F" 2 3 down
   end
 label Fifth
   warp "LilycoveCity_DepartmentStore_5F" 2 2 down

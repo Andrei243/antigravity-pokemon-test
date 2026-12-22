@@ -251,6 +251,13 @@ public enum Op
     Noble,
     // A garment given or found (plan 47 · WD7a): "wardrobe give" and "wardrobe find", into the wardrobe with no screen
     Garment,
+    // A professor's notes read page by page (plan 46 · CP27, the chapters' A-1): opened and waited for, RESULT 1 where the
+    // last page was reached
+    Notes,
+    // Toma's căluș (plan 46 · CP23): danced and waited for, RESULT 1 where the figure was danced
+    Calus,
+    // Lavinia's choir (plan 46 · CP24): led and waited for, RESULT 1 where the chorus kept in time
+    Choir,
 }
 
 /// <summary>How two numbers are compared in a condition.</summary>

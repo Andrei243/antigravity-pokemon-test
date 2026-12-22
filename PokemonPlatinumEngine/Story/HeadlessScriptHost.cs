@@ -44,12 +44,24 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     public int AthlonPlace { get; set; } = 1;
     public int AthlonScore { get; set; } = 120;
     public void PutInBox(Pokemon pokemon) => Box.Add(pokemon);
+
+    public void BoxForTheRun(Pokemon pokemon)
+    {
+        Box.Add(pokemon);
+        Log.Add($"{(pokemon.IsEgg ? "egg " : "")}{pokemon.Species.Name} boxed for the run's type");
+    }
     public int SeenInSinnoh { get; set; }
     public int Caught { get; set; }
     public int FieldCaught { get; set; }
 
     /// <summary>The Survey Corps' rank in Hisui (plan 23 · Z19, <c>HISUI_RANK</c>); a test sets it.</summary>
     public int HisuiRank { get; set; } = 1;
+
+    /// <summary>The day as a number (<c>TODAY</c>, plan 46 · CP27), as a test says: the game's date's unless set.</summary>
+    public int Day { get; set; } = Models.ApricornBox.DayOf(GameClock.Today);
+
+    /// <summary>Whether a professor's notes are read to their last page (plan 46 · CP27), as a test says: yes unless told.</summary>
+    public bool NotesReadToTheEnd { get; set; } = true;
 
     /// <summary>The Nobles' fights begun (plan 23 · Z19), by species, in order; a host with no field plays none.</summary>
     public List<string> NobleFights { get; } = new();
@@ -276,6 +288,14 @@ public sealed partial class HeadlessScriptHost : IScriptHost
     /// <see cref="LoopSlips"/> has the player give it up.
     /// </summary>
     public uint LoopSeed { get; set; } = 1;
+
+    /// <summary>Toma's căluș (plan 46 · CP23): danced at once by the autopilot on <see cref="CalusSeed"/>, unless <see cref="CalusStumbles"/>.</summary>
+    public uint CalusSeed { get; set; } = 1;
+    public bool CalusStumbles { get; set; }
+
+    /// <summary>Lavinia's choir (plan 46 · CP24): led at once by the autopilot on <see cref="ChoirSeed"/>, unless <see cref="ChoirFalters"/>.</summary>
+    public uint ChoirSeed { get; set; } = 1;
+    public bool ChoirFalters { get; set; }
     public bool LoopSlips { get; set; }
 
     /// <summary>The runs played, the last last (a test's eye on what a run did).</summary>
@@ -1078,6 +1098,7 @@ public sealed partial class HeadlessScriptHost : IScriptHost
             : screen == ScriptScreen.ChoosePokemon && counter != null ? $"open {screen} {counter}"
             : screen == ScriptScreen.Crafting && counter != null ? $"open {screen} {counter}"
             : screen == ScriptScreen.HallOfFame && counter != null ? $"open {screen} {counter}"
+            : screen == ScriptScreen.Notes && counter != null ? $"open {screen} {counter}"
             : screen == ScriptScreen.AlphPuzzle ?$"open {screen} {counter} {(PuzzleSolved ? "solved" : "left")}"
             : screen == ScriptScreen.Phrase ? $"open {screen} {counter} {(PhraseGroups.IsWhole(PhraseChoice) ? string.Join(" ", PhraseChoice!) : "none")}"
             : $"open {screen}");
@@ -1086,6 +1107,8 @@ public sealed partial class HeadlessScriptHost : IScriptHost
         if (screen == ScriptScreen.ChoosePokemon) Answer = PokemonChoice;
         // The film desk (plan 43 · LF10): as many films kept as the test says
         if (screen == ScriptScreen.FilmDesk) Answer = FilmsKept;
+        // A professor's notes (plan 46 · CP27): read to the last page unless the test says not
+        if (screen == ScriptScreen.Notes) Answer = NotesReadToTheEnd ? 1 : 0;
         // A panel of the Ruins of Alph: put together, unless the test says it was left (plan 20 · J5)
         if (screen == ScriptScreen.AlphPuzzle) Answer = PuzzleSolved ? 1 : 0;
         // A map on a wall (plan 08 · P8): it opens where the region has one, unless the test says it has none
@@ -1189,6 +1212,18 @@ public sealed partial class HeadlessScriptHost : IScriptHost
             TourAutopilot.Play(ride);
             Answer = PhotoTour.Take(ride);
             Log[^1] = $"open {screen} {course.Id} {Answer}";
+        }
+        // Toma's căluș (plan 46 · CP23)
+        if (screen == ScriptScreen.Calus)
+        {
+            Answer = !CalusStumbles && Models.CalusDance.Play(new Models.CalusDance(CalusSeed)) ? 1 : 0;
+            Log[^1] = $"open {screen} {Answer}";
+        }
+        // Lavinia's choir (plan 46 · CP24)
+        if (screen == ScriptScreen.Choir)
+        {
+            Answer = !ChoirFalters && Models.ChoirSong.Play(new Models.ChoirSong(ChoirSeed)) ? 1 : 0;
+            Log[^1] = $"open {screen} {Answer}";
         }
         // A try of the loop catch (plan 44 · SD10)
         if (screen == ScriptScreen.LoopCatch && Models.LoopTasks.Get(counter) is { } loop)

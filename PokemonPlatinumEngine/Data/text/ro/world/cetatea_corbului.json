@@ -1,0 +1,51 @@
+{
+  "people": {
+    "stiller_keep_door": {
+      "name": {
+        "en": [
+          "Stiller"
+        ],
+        "text": [
+          "Stiller"
+        ]
+      }
+    },
+    "raven_woman": {
+      "name": {
+        "en": [
+          "Old Woman"
+        ],
+        "text": [
+          "Bătrâna"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The ravens left the crag the week the Stillers came. Ravens know a stopped clock when they see one."
+        ],
+        "text": [
+          "Corbii au plecat de pe stâncă în săptămâna în care au venit Stillerii. Corbii știu un ceas oprit când îl văd."
+        ]
+      }
+    },
+    "castle_guide": {
+      "name": {
+        "en": [
+          "Guide"
+        ],
+        "text": [
+          "Ghid"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The halls below are the chapel and Ecaterina's gym. The keep above was shut for restoration. Odd: nobody restores anything at night, and its lights burn all night."
+        ],
+        "text": [
+          "Jos sunt capela și sala Ecaterinei. Donjonul de sus a fost închis pentru restaurare. Ciudat: nimeni nu restaurează noaptea, iar luminile ard toată noaptea."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

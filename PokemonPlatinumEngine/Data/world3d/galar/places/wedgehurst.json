@@ -47,7 +47,62 @@
     { "name": "the station", "min": [-48, 1, -178], "max": [-30, 7, -168], "building": { "kind": "terminal", "town": "galar", "sign": "STATION" } },
     { "name": "the Pokémon Center", "min": [6, 0.5, -140], "max": [16, 6, -132], "building": { "kind": "pokemonCenter", "town": "galar" } },
     { "name": "the research lab", "min": [20, 0.5, -178], "max": [36, 7, -168], "building": { "kind": "lab", "town": "galar", "sign": "RESEARCH LAB" } },
-    { "name": "the house by the high street", "min": [-30, 1, -140], "max": [-20, 6, -132], "building": { "kind": "house", "town": "galar", "storeys": 2 } }
+    { "name": "the house by the high street", "min": [-30, 1, -140], "max": [-20, 6, -132], "building": { "kind": "house", "town": "galar", "storeys": 2 } },
+    // The town made fuller (2026-12-19): cottages of the downs along the high street and behind it, an inn and a tea
+    // room, each with no door of its own (their fronts are drawn shut)
+    { "name": "the cottage at the top of Route 1", "min": [-26, 1, -124], "max": [-16, 6, -114], "building": { "kind": "house", "town": "galar", "storeys": 2, "faces": "right" } },
+    { "name": "the cottage behind the high street", "min": [-44, 1, -126], "max": [-34, 6, -117], "building": { "kind": "house", "town": "cottage" } },
+    { "name": "the inn", "min": [-50, 1, -142], "max": [-38, 7, -132], "building": { "kind": "shop", "town": "galar", "storeys": 2, "faces": "right", "sign": "INN" } },
+    { "name": "the cottage past the green", "min": [10, 1, -123], "max": [20, 6, -114], "building": { "kind": "house", "town": "halfTimber", "faces": "left" } },
+    { "name": "the tea room", "min": [22, 1, -133], "max": [32, 6, -125], "building": { "kind": "shop", "town": "galar", "faces": "left", "sign": "TEA ROOM" } },
+    { "name": "the farmhouse on the way east", "min": [36, 1, -134], "max": [48, 7, -124], "building": { "kind": "house", "town": "farm", "storeys": 2 } },
+    { "name": "the cottage by the lab", "min": [40, 1, -166], "max": [50, 6, -157], "building": { "kind": "house", "town": "granite" } },
+    // The square's furniture that stands in the way: the clock's post, the planters, the lamps, the benches and the
+    // fingerpost (none in the square before the station, where the Champion walks)
+    { "name": "the station clock's post", "min": [-20.3, 1.8, -154.3], "max": [-19.7, 6, -153.7] },
+    { "name": "the planter at the station's west", "min": [-52.8, 1.8, -164.8], "max": [-51.2, 3.8, -163.2] },
+    { "name": "the planter at the station's east", "min": [-14.8, 1.8, -164.8], "max": [-13.2, 3.8, -163.2] },
+    { "name": "the bench under the inn", "min": [-45.0, 1.8, -147.8], "max": [-43.0, 2.8, -147.2] },
+    { "name": "the bench by the clock", "min": [-37.0, 1.8, -147.8], "max": [-35.0, 2.8, -147.2] },
+    { "name": "the flower bed", "min": [-23.2, 1.8, -159.2], "max": [-20.8, 2.6, -156.8] },
+    { "name": "the fingerpost", "min": [-10.2, 1.8, -142.2], "max": [-9.8, 5.6, -141.8] },
+    { "name": "the cart by the tea room", "min": [33.0, 1.8, -140.0], "max": [36.0, 4.3, -138.0] },
+    { "name": "the wall before the cottages behind", "min": [-46.0, 1.8, -113.4], "max": [-30.0, 3.0, -112.8] },
+    { "name": "the farmhouse's hedge, west of its gate", "min": [35.0, 1.8, -122.6], "max": [40.5, 3.4, -121.4] },
+    { "name": "the farmhouse's hedge, east of its gate", "min": [43.5, 1.8, -122.6], "max": [49.0, 3.4, -121.4] },
+    { "name": "the wall before the cottage by the lab, west", "min": [39.0, 1.8, -155.3], "max": [43.5, 3.0, -154.7] },
+    { "name": "the wall before the cottage by the lab, east", "min": [46.5, 1.8, -155.3], "max": [51.0, 3.0, -154.7] },
+    { "name": "the wall along the inn's yard", "min": [-55.6, 1.8, -145.0], "max": [-55.0, 3.0, -128.0] },
+    { "name": "the newspaper stall", "min": [-53.8, 1.8, -155], "max": [-50.2, 4.8, -152] },
+    { "name": "the flower bed by the station", "min": [-52.5, 1.8, -162], "max": [-48.5, 2.6, -158] },
+    { "name": "the bench by the flower bed", "min": [-47.8, 1.8, -161], "max": [-47.2, 2.8, -159] }
+  ],
+  "monuments": [
+    // The station square (style guide, "Monuments", "Town pieces")
+    { "name": "the station clock", "kind": "stationClock", "min": [-20.4, 1.8, -154.4], "max": [-19.6, 6.4, -153.6] },
+    { "name": "the planter at the station's west", "kind": "planter", "min": [-52.8, 1.8, -164.8], "max": [-51.2, 3.8, -163.2] },
+    { "name": "the planter at the station's east", "kind": "planter", "min": [-14.8, 1.8, -164.8], "max": [-13.2, 3.8, -163.2] },
+    { "name": "the bench under the inn", "kind": "bench", "min": [-45, 1.8, -147.8], "max": [-43, 2.8, -147.2], "faces": "up" },
+    { "name": "the bench by the clock", "kind": "bench", "min": [-37, 1.8, -147.8], "max": [-35, 2.8, -147.2], "faces": "up" },
+    { "name": "the flower bed", "kind": "flowerBed", "min": [-23.2, 1.8, -159.2], "max": [-20.8, 2.6, -156.8] },
+    { "name": "a lamp at the square's south-west", "kind": "lamp", "min": [-50.4, 1.8, -150.4], "max": [-49.6, 6.4, -149.6] },
+    { "name": "a lamp at the square's south-east", "kind": "lamp", "min": [-27.4, 1.8, -150.4], "max": [-26.6, 6.4, -149.6], "faces": "up" },
+    { "name": "a lamp on the high street", "kind": "lamp", "min": [-0.4, 1.8, -136.4], "max": [0.4, 6.4, -135.6], "faces": "left" },
+    { "name": "a lamp on the way east", "kind": "lamp", "min": [19.6, 1.8, -139.4], "max": [20.4, 6.4, -138.6], "faces": "up" },
+    { "name": "the fingerpost", "kind": "signpost", "min": [-10.5, 1.8, -142.5], "max": [-9.5, 5.6, -141.5] },
+    // Walls and hedges round the cottages' gardens, each with its gate left open
+    { "name": "the wall before the cottages behind", "kind": "stoneWall", "min": [-46, 1.8, -113.4], "max": [-30, 3.0, -112.8], "faces": "down" },
+    { "name": "the farmhouse's hedge, west of its gate", "kind": "hedge", "min": [35, 1.8, -122.6], "max": [40.5, 3.4, -121.4] },
+    { "name": "the farmhouse's hedge, east of its gate", "kind": "hedge", "min": [43.5, 1.8, -122.6], "max": [49, 3.4, -121.4] },
+    { "name": "the wall before the cottage by the lab, west", "kind": "stoneWall", "min": [39, 1.8, -155.3], "max": [43.5, 3.0, -154.7] },
+    { "name": "the wall before the cottage by the lab, east", "kind": "stoneWall", "min": [46.5, 1.8, -155.3], "max": [51, 3.0, -154.7] },
+    { "name": "the wall along the inn's yard", "kind": "stoneWall", "min": [-55.6, 1.8, -145], "max": [-55, 3.0, -128], "faces": "right" },
+    { "name": "the washing behind the cottage", "kind": "washingLine", "min": [-30.2, 1.8, -124], "max": [-29.8, 4.0, -116], "faces": "right" },
+    { "name": "the cart by the tea room", "kind": "cart", "min": [33, 1.8, -140], "max": [36, 4.3, -138], "faces": "right" },
+    // The square's west end, beyond where the Champion walks (2026-12-19, the second pass),
+    { "name": "the newspaper stall", "kind": "marketStall", "min": [-53.8, 1.8, -155], "max": [-50.2, 4.8, -152], "faces": "right" },
+    { "name": "the flower bed by the station", "kind": "flowerBed", "min": [-52.5, 1.8, -162], "max": [-48.5, 2.6, -158] },
+    { "name": "the bench by the flower bed", "kind": "bench", "min": [-47.8, 1.8, -161], "max": [-47.2, 2.8, -159], "faces": "right" }
   ],
   "people": [
     // The Champion off the train and his brother beside him, once Hop has gone ahead (FLAG_GALAR_HIDE_LEON_STATION)
@@ -80,13 +135,52 @@
     {
       "name": "wedgehurst_boy", "at": [-12, 1.9, -122], "yaw": 0, "look": "boy", "displayName": "Boy",
       "lines": ["The road east of town goes to the professor's house by the lake. There are Pokémon in the grass all the way."]
+    },
+    // The town made fuller (2026-12-19): people about the square, the tea room and the gardens, and a Yamper
+    {
+      "name": "wedgehurst_waiting_man", "at": [-40, 2.0, -146.5], "yaw": 180, "look": "gentleman", "displayName": "Gentleman",
+      "lines": ["I come down every morning to watch the first train go. Twenty years now, and it hasn't once been late."]
+    },
+    {
+      "name": "wedgehurst_tea_lady", "at": [20, 1.9, -129], "yaw": 270, "look": "waitress", "displayName": "Tea Room Owner",
+      "lines": ["Scones are fresh out of the oven! Trainers on the gym challenge get a second one free. Don't tell my husband."]
+    },
+    {
+      "name": "wedgehurst_gardener", "at": [42, 1.9, -120], "yaw": 180, "look": "worker", "displayName": "Gardener",
+      "lines": ["A hedge wants clipping twice a summer. My Wooloo would happily do it for me, if I let it near."],
+      "moves": "wander", "radius": 3
+    },
+    {
+      "name": "wedgehurst_girl", "at": [-12, 1.9, -150], "yaw": 90, "look": "lass", "displayName": "Girl",
+      "lines": ["My Yamper runs after every train that leaves. It never catches one, but it never stops trying!"],
+      "moves": "wander", "radius": 3
+    },
+    {
+      "name": "wedgehurst_yamper", "at": [-16, 1.9, -152], "yaw": 270, "species": "Yamper", "displayName": "Yamper",
+      "lines": ["Yamper is wagging its tail so hard its whole back end wags with it."],
+      "moves": "wander", "radius": 4
+    },
+    {
+      "name": "wedgehurst_postman", "at": [28, 1.9, -144], "yaw": 90, "look": "worker", "displayName": "Postman",
+      "lines": ["Letters for the lab, letters for the farm, a parcel for the inn. Wedgehurst writes more than you'd think."],
+      "moves": "wander", "radius": 5
+    },
+    {
+      "name": "wedgehurst_paperboy", "at": [-49, 1.9, -153.5], "yaw": 270, "look": "youngster", "displayName": "Paper Seller",
+      "lines": ["Morning paper! The Champion's coming home on today's train, it says so right on the front!"]
     }
   ],
   "trees": [
     { "at": [-14, -136], "kind": "round" },
-    { "at": [22, -126], "kind": "round", "size": 1.1 },
-    { "at": [40, -160], "kind": "pine" },
+    { "at": [24, -118], "kind": "round", "size": 1.1 },
+    { "at": [53, -162], "kind": "pine" },
     { "at": [-50, -146], "kind": "round", "size": 0.95 },
-    { "at": [44, -126], "kind": "round" }
+    { "at": [50, -118], "kind": "round" },
+    // The town made fuller: a tree in each of the square's planters, an apple tree in a garden, one at the inn's yard
+    { "at": [-52, -164], "kind": "round", "size": 0.55 },
+    { "at": [-14, -164], "kind": "round", "size": 0.55 },
+    { "at": [-38, -114.5], "kind": "round", "size": 0.75 },
+    { "at": [-53, -130], "kind": "round", "size": 0.9 },
+    { "at": [32, -150], "kind": "round", "size": 0.85 }
   ]
 }

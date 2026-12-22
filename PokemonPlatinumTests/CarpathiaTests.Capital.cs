@@ -59,10 +59,39 @@ public partial class CarpathiaTests
         Assert.True(story.Has("FLAG_CARPATHIA_SECOND_SUN_DONE"));
         Assert.False(story.Has("FLAG_CARPATHIA_SABINA_AT_ARCH"));
         Assert.False(story.Has("FLAG_CARPATHIA_MIEZILA_GLIMPSED"));
+        // The mirrors' light held in the arch until they go dark, and the crescent's sparkles (CP24's second sitting)
+        Assert.Contains("effect Beam at voioasa_arch hold", arch.Log);
+        Assert.Contains("effect stop at voioasa_arch", arch.Log);
+        Assert.Contains(arch.Log, l => l.StartsWith("effect Sparkles at miezila_glimpse_crescent", StringComparison.Ordinal));
+        Assert.Empty(arch.HeldEffects);
+        Assert.Empty(arch.Problems);
         // ...and once
         var again = CoastHost(story, null);
         Play(again, "voioasa", "SecondSun");
         Assert.Empty(again.Transcript);
+    }
+
+    [Fact]
+    public void LaviniaAsksTheChoirOnceBeforeHerBattle()
+    {
+        var story = new StoryState();
+        StoryMigration.BeginNewGame(story, ScriptLibrary.Default);
+        story.SetVar("VAR_CARPATHIA_STORY", 9);
+
+        // A song lost ends the talk: no battle, no badge, and it is asked again
+        var lost = CoastHost(story, "Voioasa_Gym");
+        lost.ChoirFalters = true;
+        Play(lost, "Voioasa_Gym", "Leader", "cantarescu");
+        Assert.Contains(lost.Log, l => l == "open Choir 0");
+        Assert.False(story.HasBadge(RegionDatabase.Carpathia, "Sound"));
+        Assert.False(story.Has("FLAG_CARPATHIA_CHOIR_LED"));
+
+        // Led in time: the battle and the badge, and it is never asked again
+        var led = CoastHost(story, "Voioasa_Gym");
+        Play(led, "Voioasa_Gym", "Leader", "cantarescu");
+        Assert.Contains(led.Log, l => l == "open Choir 1");
+        Assert.True(story.Has("FLAG_CARPATHIA_CHOIR_LED"));
+        Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Sound"));
     }
 
     [Fact]

@@ -46,7 +46,7 @@ label Arrived
 label Out
   face t25r1007_gswoman6 player
   say "Here we are. Please come again!"
-  if var VAR_GOLDENROD_STORE_LIFT_FLOOR == 8 warp "Goldenrod_DeptStore_7F" 7 3 down
+  if var VAR_GOLDENROD_STORE_LIFT_FLOOR == 8 warp "Goldenrod_DeptStore_7F" 18 3 down
   if var VAR_GOLDENROD_STORE_LIFT_FLOOR == 6 warp "Goldenrod_DeptStore_6F" 19 3 down
   if var VAR_GOLDENROD_STORE_LIFT_FLOOR == 5 warp "Goldenrod_DeptStore_5F" 19 3 down
   if var VAR_GOLDENROD_STORE_LIFT_FLOOR == 4 warp "Goldenrod_DeptStore_4F" 19 3 down

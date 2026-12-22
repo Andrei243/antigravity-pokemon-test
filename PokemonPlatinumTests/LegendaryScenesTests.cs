@@ -44,8 +44,11 @@ public class LegendaryScenesTests
         return species != null && (species.Legendary || species.Mythical);
     }
 
-    /// <summary>A camera line that takes the picture somewhere: a pan, a zoom, a path or a follow (a shake is no look).</summary>
-    private static bool Looks(Instruction i) => i.Op == Op.Camera
+    /// <summary>
+    /// A camera line that takes the picture somewhere: a pan, a zoom, a path or a follow (a shake is no look), or in an open
+    /// map (plan 46 · CP27) the orbit camera sent to look at a marker.
+    /// </summary>
+    private static bool Looks(Instruction i) => i.Op == Op.LookAt || i.Op == Op.Camera
         && i.Camera is CameraMove.Pan or CameraMove.Zoom or CameraMove.Path or CameraMove.Follow;
 
     /// <summary>A sign: a scene effect or a set piece.</summary>

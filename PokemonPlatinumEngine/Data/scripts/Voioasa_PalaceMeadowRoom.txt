@@ -10,7 +10,10 @@ script Rodica
   scene "Rodica of the Elite Four"
   say "Hello. I'm Rodica. I keep the high meadows where the yellow bedstraw grows, the Sânziene's flowers."
   say "On midsummer night the girls weave them into crowns and throw them over the roofs. Whatever heals, heals twice then. Shall we see?"
+  # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): the team at 64 to 68
+  if flag CarpathiaHallOfFame goto Rematch
   battle self as "carpathia_florescu"
+label Fought
   say "Oh, that was lovely. Your team doesn't wilt, does it? Go through. Mind the mud on the other side."
   if var VAR_CARPATHIA_RIDGE < 4 goto Beaten
   say "Lupescu taught me that tale. She'd pick the bedstraw with me every June and never once let me finish a crown before her."
@@ -21,3 +24,6 @@ label Beaten
 label Won
   say "Dumitru's room is through there. Wipe your boots on the way out, not the way in."
   end
+label Rematch
+  battle self as "carpathia_florescu_rematch"
+  goto Fought

@@ -1,0 +1,41 @@
+{
+  "people": {
+    "old_woman_brumari": {
+      "name": {
+        "en": [
+          "Old Woman"
+        ],
+        "text": [
+          "Bătrâna"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The ice down in the doline never melts. My grandmother said the giants of old lie under it, and the pillars in there are their bones."
+        ],
+        "text": [
+          "Gheața din dolină nu se topește niciodată. Bunica zicea că dedesubt zac uriașii de demult, iar stâlpii de acolo sunt oasele lor."
+        ]
+      }
+    },
+    "boy_brumari": {
+      "name": {
+        "en": [
+          "Boy"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Viorica sledges right through the ice cave, hall to hall, and never touches a wall. I tried once. I touched every wall."
+        ],
+        "text": [
+          "Viorica trece cu sania prin peștera de gheață, din sală în sală, fără să atingă vreun perete. Am încercat o dată. I-am atins pe toți."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

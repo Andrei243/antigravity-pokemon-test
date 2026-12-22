@@ -1,0 +1,61 @@
+{
+  "people": {
+    "hiker_route6": {
+      "dialog": {
+        "en": [
+          "The valley's steep, but the rim's steeper. You don't climb it, you argue with it. Battle!",
+          "Fine, you win the argument. Ocna's over the top."
+        ],
+        "text": [
+          "Valea e abruptă, dar marginea e și mai abruptă. Pe ea n-o urci, te cerți cu ea. La luptă!",
+          "Bine, ai câștigat cearta. Ocna e dincolo de creastă."
+        ]
+      },
+      "before": {
+        "en": [
+          "The valley's steep, but the rim's steeper. You don't climb it, you argue with it. Battle!"
+        ],
+        "text": [
+          "Valea e abruptă, dar marginea e și mai abruptă. Pe ea n-o urci, te cerți cu ea. La luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Fine, you win the argument. Ocna's over the top."
+        ],
+        "text": [
+          "Bine, ai câștigat cearta. Ocna e dincolo de creastă."
+        ]
+      }
+    },
+    "breeder_route6": {
+      "dialog": {
+        "en": [
+          "My little ones were born in the snow on the west side. They're tougher than they look!",
+          "Tougher than they look, and softer than you. I'll get them a blanket."
+        ],
+        "text": [
+          "Micuții mei s-au născut în zăpadă, pe versantul de apus. Sunt mai duri decât par!",
+          "Mai duri decât par, și mai moi decât tine. Le aduc o pătură."
+        ]
+      },
+      "before": {
+        "en": [
+          "My little ones were born in the snow on the west side. They're tougher than they look!"
+        ],
+        "text": [
+          "Micuții mei s-au născut în zăpadă, pe versantul de apus. Sunt mai duri decât par!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Tougher than they look, and softer than you. I'll get them a blanket."
+        ],
+        "text": [
+          "Mai duri decât par, și mai moi decât tine. Le aduc o pătură."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

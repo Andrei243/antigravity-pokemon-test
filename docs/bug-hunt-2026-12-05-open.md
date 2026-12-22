@@ -22,15 +22,29 @@ called by Sleep Talk, Metronome, Assist or Copycat is drawn and stopped as it st
 section 4's two points their tests, so that section is empty. A ninth pass on 2026-12-14 mended section 2's 1.9
 lead (the receipts a save by hand dropped) after following the title's reading order end to end, and two holes that
 reading found (a move refused after it had finished another left the title a stale copy; a move ignored a battle
-suspended beside either save).
+suspended beside either save). A tenth pass the same day mended two more places of section 1.1's family, where a
+Pokémon was dropped with no room left for it (a recruit brought home from a hollow, and a starter chosen by a
+Champion who crossed in with six), and ran the fuzzers on a new seed: nothing found but the open world's walk falling
+just short of its own "went places" heuristic (17 squares of 4 m where 17.6 were asked, with the field free 98% of
+the time), which is the test's threshold, not the game. An eleventh pass the same day swept the rules for sentences that go round the
+string table and mended four that showed English in a Romanian game (a trap's hint and the Alert Trap's call, the
+Egg Watch, an Egg's giver, and Piatra Steagului's line on Carpathia's Town Map, whose missing Romanian had kept a
+test red on main); the report's 4.9. A twelfth pass the same day mended 4.9's leftovers and the wider fault behind
+them: where a Pokémon was met never showed a room's name in another language, and a trade, a stroll and a hatching
+had no lines of their own on some of the three screens (the report's 4.10), and found two test classes that left the
+modern rules in force for the tests after them (4.11).
+A thirteenth pass the same day ran the fuzzers on new seeds (the field's 29, the keys' 47, five minutes each): the
+open world's walk stopped in the gallery, which the bot went round with a Pokédex entry for ever (the report's 4.12,
+the bot's fault, not the game's), and reading the Z-A Royale's card found its "in three turns" met by a win in the
+fourth (4.13). Both are mended.
+A fourteenth pass on 2026-12-15 carried out the user's rulings of the decisions sheet of 2026-12-14 on the four
+leads that waited for them (A1 to A4): section 1 below is empty since.
 
 ## 1. Wants your ruling or your acceptance
 
 Each of these was read and is true; what the game should do is yours to say.
 
-- 2.11: giveegg and the Bug-Catching Contest's end put a Pokemon on the team without asking a one-type run. Read and true; whether an Egg of another type is boxed at once (where it can never hatch) or rides until it hatches, and whether the contest's catch goes as a battle's catch does, is the user's to decide.
-- 2.11: an open map's trigger and door crossed in one tick. Read and true (the scene runs, the door does nothing until left and re-entered); what should happen after the scene is a decision. Whether any place lays a trigger over a door was not looked up.
-- 4.8, the tie between chunks at one depth: the mend (sorting chunks by place) moves pixels in other shots and can only be judged with the harness's shots on the Windows machine; no shots were run in this pass.
+Nothing, since the fourteenth pass (2026-12-15). The three that stood here were ruled on in the decisions sheet of 2026-12-14 and mended by those rulings: a one-type run boxes an Egg of another type as it is given and the Bug-Catching Contest's catch of another type (2.11, A1 and A2), a door crossed with a trigger is gone through once the trigger's scene ends with the player still in it (2.11, A3; no place of today lays one over the other), and the chunks are drawn in the order of their places (4.8, A4; two shots of 358 moved, by a few pixels each).
 
 ## 2. Real, read, and more than the pass had time for
 
@@ -99,6 +113,7 @@ have a test now (the report's Mended lines name them).*
 
 ## 7. Housekeeping
 
+- **Places with no name in Romanian** (the report's 4.10): 228 names of the grid regions' areas have none, in `places` or in the area's own file (Unova 71, Alola 56, Hoenn 30, the Lumiose era 25, Hisui 18, Kalos 16, Johto 10, Sinnoh 3, the hub 1), so a met line with them stays English, and by reading the code their signs too. Galar, Paldea and Carpathia were not counted. A translation's work for a session of its own, not a fault.
 - CLAUDE.md was left alone (an agent's task can't authorise changing it); its 'What the bug hunt of 2026-12-05 settled' list could gain a line for the rules above. The merge, push and E:/F: sync of the relayed request are not this step: nothing was committed, pushed or touched outside this worktree.
 - **The files the new models and people replaced are kept only in the session's scratch folder**
   (`G:/Temp/claude/s/135225408274/scratchpad/sculpt`: `backup-main-built-models`, `backup-main-characters`,

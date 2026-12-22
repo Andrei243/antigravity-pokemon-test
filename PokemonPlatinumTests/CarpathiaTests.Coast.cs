@@ -58,9 +58,11 @@ public partial class CarpathiaTests
         Assert.Null(Policy.Route(map, landing, meadow));
         Assert.NotNull(Policy.Route(map, landing, gym, MovementGrants.Swim));
         Assert.NotNull(Policy.Route(map, landing, meadow, MovementGrants.Swim));
-        // ...and nothing the boat swims to lies off the baked land: out to sea past the bake, or the village a mile west
+        // ...and nothing the boat swims to lies off the baked land: out to sea past the bake
         Assert.Null(Policy.Route(map, landing, OpenPos.FromMetres(1580, 0, 600), MovementGrants.Swim));
-        Assert.Null(Policy.Route(map, landing, OpenPos.FromMetres(-350, 4, 640), MovementGrants.Swim));
+        // The village a mile west was across the eastern hills' feet until CP24's third sitting; Route 13 crosses the
+        // plain to it now, so it is walked to with nothing granted (CarpathiaTests.Plain holds the land way)
+        Assert.NotNull(Policy.Route(map, landing, OpenPos.FromMetres(-350, 4, 640)));
     }
 
     [Fact]
@@ -145,7 +147,7 @@ public partial class CarpathiaTests
         // Two badges: the card room is quiet
         Play(CoastHost(story, "Pescarusa_Casino"), "Pescarusa_Casino", "OnEnter");
         Assert.False(story.Has("FLAG_CARPATHIA_FALSE_DAWN_DONE"));
-        // (I-6 can't be reached in play until a third gym is built, CP20: the third badge is given by hand here)
+        // (the third badge given by hand here; PlaythroughTests.ACarpathiaGameWinsItsThirdBadgeAtThePortAndPlaysTheFalseDawn wins it in play)
         story.GiveBadge(RegionDatabase.Carpathia, "Rock");
         var host = CoastHost(story, "Pescarusa_Casino");
         host.Party.Add(new Pokemon(PokemonDatabase.Get("Lynkit")!, 30, new Random(0)));
@@ -174,6 +176,128 @@ public partial class CarpathiaTests
             Assert.Empty(host.Problems);
             Assert.True(host.Story.Has(TaleTable.FlagOf("ielele")));
             ends.Add(System.Text.Json.JsonSerializer.Serialize(host.Story.Snapshot()));
+        }
+        Assert.Equal(ends[0], ends[1]);
+    }
+
+    // ------------------------------------------------------------------ CP19's second sitting
+
+    private HeadlessScriptHost MeadowHost(StoryState story, TimeOfDay time) => new HeadlessScriptHost(story, new Party(), new Inventory())
+    {
+        OpenMap = Open.Value,
+        OpenMapNamed = name => name == Open.Value.Name ? Open.Value : null,
+        Region = RegionDatabase.Carpathia,
+        TimeOfDay = time
+    };
+
+    [Fact]
+    public void TheIeleleTakeTheRivalsVoiceAtNightAfterThePonyRoadAndTheVerseGivesItBack()
+    {
+        // The chapters' I-4b: the meadow's edge at two badges, after I-4's battle on the pony road, at night
+        var story = new StoryState();
+        StoryMigration.BeginNewGame(story, ScriptLibrary.Default);
+        story.SetVar("VAR_CARPATHIA_STORY", 9);
+        story.GiveBadge(RegionDatabase.Carpathia, "Water");
+        story.GiveBadge(RegionDatabase.Carpathia, "Flying");
+        Play(MeadowHost(story, TimeOfDay.Night), "poiana_ielelor", "VoiceTaken");
+        Assert.False(story.Has("FLAG_CARPATHIA_RIVAL_VOICE_TAKEN"));
+        story.Set("FLAG_CARPATHIA_RIVAL_ROAD_2");
+        Play(MeadowHost(story, TimeOfDay.Day), "poiana_ielelor", "VoiceTaken");
+        Assert.False(story.Has("FLAG_CARPATHIA_RIVAL_VOICE_TAKEN"));
+        Play(MeadowHost(story, TimeOfDay.Night), "poiana_ielelor", "VoiceTaken");
+        Assert.True(story.Has("FLAG_CARPATHIA_RIVAL_VOICE_TAKEN"));
+        Assert.False(story.Has("FLAG_CARPATHIA_RIVAL_AT_MEADOW"));
+        Assert.False(story.Has("FLAG_CARPATHIA_IELELE_DOWN"));
+        // The Ielele are not battled, and the Pokédex has seen them
+        Assert.Contains(story.Has("FLAG_CARPATHIA_IELELE_MET") ? "met" : "not met", new[] { "not met" });
+
+        // The keep's gate: the rival shouts where the other sings
+        story.GiveBadge(RegionDatabase.Carpathia, "Psychic");
+        story.GiveBadge(RegionDatabase.Carpathia, "Rock");
+        var keep = CoastHost(story, "CetateaCorbului_Keep1F");
+        keep.Party.Add(new Pokemon(PokemonDatabase.Get("Lynkit")!, 40, new Random(0)));
+        Play(keep, "CetateaCorbului_Keep1F", "OnEnter");
+        Assert.Contains(keep.Transcript, l => l.Text.Contains("voice or no voice", StringComparison.Ordinal));
+        Assert.DoesNotContain(keep.Transcript, l => l.Text.Contains("listen to me sing", StringComparison.Ordinal));
+
+        // The verse at the sanctuary gives the voice back
+        story.Set("CarpathiaHallOfFame");
+        story.Set("FLAG_CARPATHIA_LONG_AFTER");
+        var sanctuary = MeadowHost(story, TimeOfDay.Twilight);
+        Play(sanctuary, "piatra_steagului", "RivalVerse");
+        Assert.True(story.Has("FLAG_CARPATHIA_RIVAL_VERSE_HEARD"));
+        Assert.False(story.Has("FLAG_CARPATHIA_RIVAL_VOICE_TAKEN"));
+        Assert.Contains(sanctuary.Transcript, l => l.Text.Contains("only listens", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void TheVoiceTakenPlayedAndSkippedLeavesTheSame()
+    {
+        var ends = new List<string>();
+        foreach (bool hurry in new[] { false, true })
+        {
+            var story = new StoryState();
+            StoryMigration.BeginNewGame(story, ScriptLibrary.Default);
+            story.SetVar("VAR_CARPATHIA_STORY", 9);
+            story.GiveBadge(RegionDatabase.Carpathia, "Water");
+            story.GiveBadge(RegionDatabase.Carpathia, "Flying");
+            story.Set("FLAG_CARPATHIA_RIVAL_ROAD_2");
+            var host = MeadowHost(story, TimeOfDay.Night);
+            var runner = new ScriptRunner(ScriptLibrary.Default, host) { Impatient = hurry };
+            runner.Start(ScriptLibrary.Default.Find("VoiceTaken", "poiana_ielelor")!, null);
+            runner.RunToEnd();
+            Assert.Empty(host.Problems);
+            ends.Add(System.Text.Json.JsonSerializer.Serialize(story.Snapshot()));
+        }
+        Assert.Equal(ends[0], ends[1]);
+    }
+
+    [Fact]
+    public void AChampionCrossedInIsSentFromThePortsCenterToTheQuayWhereDoinaRidesThemToTheVillage()
+    {
+        var story = new StoryState();
+        StoryMigration.BeginNewGame(story, ScriptLibrary.Default);
+        // A game begun in Carpathia is never sent out: CROSSED_IN is 0
+        var home = CoastHost(story, "Pescarusa_PokemonCenter");
+        Play(home, "Pescarusa_PokemonCenter", "OnEnter");
+        Assert.False(story.Has("FLAG_CARPATHIA_DOINA_AT_QUAY"));
+        // A Champion crossed in from Paldea with the story at 0
+        var center = CoastHost(story, "Pescarusa_PokemonCenter");
+        center.BeganInRegion = RegionDatabase.Paldea;
+        Play(center, "Pescarusa_PokemonCenter", "OnEnter");
+        Assert.True(story.Has("FLAG_CARPATHIA_DOINA_AT_QUAY"));
+        Assert.True(story.Has("FLAG_CARPATHIA_QUAY_LANDED"));
+        Assert.Contains(center.Log, l => l.Contains("pescarusa_quay", StringComparison.Ordinal));
+        var quay = CoastHost(story, null);
+        quay.BeganInRegion = RegionDatabase.Paldea;
+        Play(quay, "pescarusa", "OnEnter");
+        Assert.False(story.Has("FLAG_CARPATHIA_DOINA_AT_QUAY"));
+        Assert.Contains(quay.Transcript, l => l.Speaker == "Professor Lupescu");
+        Assert.Contains(quay.Log, l => l.Contains("VatraNucului_PlayersHouse_1F", StringComparison.Ordinal));
+        // Landed once: a return to the port later plays nothing
+        var again = CoastHost(story, "Pescarusa_PokemonCenter");
+        again.BeganInRegion = RegionDatabase.Paldea;
+        Play(again, "Pescarusa_PokemonCenter", "OnEnter");
+        Assert.False(story.Has("FLAG_CARPATHIA_DOINA_AT_QUAY"));
+    }
+    [Fact]
+    public void TheChampionOnTheQuayPlayedAndSkippedLeavesTheSame()
+    {
+        var ends = new List<string>();
+        foreach (bool hurry in new[] { false, true })
+        {
+            var story = new StoryState();
+            StoryMigration.BeginNewGame(story, ScriptLibrary.Default);
+            story.Set("FLAG_CARPATHIA_QUAY_LANDED");
+            story.Set("FLAG_CARPATHIA_DOINA_AT_QUAY");
+            var host = CoastHost(story, null);
+            host.BeganInRegion = RegionDatabase.Paldea;
+            var runner = new ScriptRunner(ScriptLibrary.Default, host) { Impatient = hurry };
+            runner.Start(ScriptLibrary.Default.Find("OnEnter", "pescarusa")!, null);
+            runner.RunToEnd();
+            Assert.Empty(host.Problems);
+            Assert.Contains(host.Log, l => l.Contains("VatraNucului_PlayersHouse_1F", StringComparison.Ordinal));
+            ends.Add(System.Text.Json.JsonSerializer.Serialize(story.Snapshot()));
         }
         Assert.Equal(ends[0], ends[1]);
     }

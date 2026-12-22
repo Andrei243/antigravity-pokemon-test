@@ -58,6 +58,7 @@ public partial class GameEngine
         // What the player is put down in is no crossing (plan 32 · OW5)
         openCrossings.Settle(map, pos);
         openWalk = null;
+        doorAfterTheScene = null;
         // A raid and a Let's Go don't outlast being put down elsewhere (plan 34 · PD5)
         ForgetTheLetsGo();
         // Everyone back where they were put, and whoever travels along behind the player (OW6)
@@ -93,6 +94,8 @@ public partial class GameEngine
         field.Wild.MoreStanding = OpenWildField.MoreStandingBy(flow.Powers);
         // and with the rows of our own species once the region's slots of ours are open (plan 03 · D15, plan 34 · PD9)
         field.Wild.OursOpen = Overworld.OursSlots.Open(Here, flow.Story);
+        // and with a zone that waits for the story's flag shut until it is set (plan 46 · CP27)
+        field.Wild.FlagSet ??= flag => flow.Story.Has(flag);
         // and in the season where the region has seasons (plan 46 · CP16): its rows by season, and its land's covers
         // (the ground a battle is fought on) read as the season has them; null everywhere else
         var seasonHere = SeasonOnOpen(field.Map);
@@ -108,6 +111,8 @@ public partial class GameEngine
             UpdateScript(dt);
             return;
         }
+        // A door crossed with a trigger whose scene has just ended (A3)
+        if (GoThroughTheDoorAfterTheScene(field)) return;
         // A trainer who saw the player walks up, and nothing else happens meanwhile (OW6)
         if (openApproach != null)
         {
@@ -221,6 +226,7 @@ public partial class GameEngine
             bikeForTheWater = bikeOnTheWater = false;
             openCrossings.Settle(map, place.Pos);
             openWalk = null;
+            doorAfterTheScene = null;
             BeginTheOpenPeople(flow.Open);
             BeginTheOpenCamera(place.Yaw);
         }

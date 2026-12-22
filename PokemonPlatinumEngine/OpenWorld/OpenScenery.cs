@@ -121,7 +121,55 @@ public enum OpenMonumentKind
     /// <summary>A run of post-and-rail fence along its box's length.</summary>
     Fence,
     /// <summary>A haystack round a pole.</summary>
-    Haystack
+    Haystack,
+    // (plan 46 · CP27: the Dacian sanctuary, Piatra Steagului; style guide, "Monuments")
+    /// <summary>A ring of short andesite posts on the ellipse inside its box, a low kerb round their foot.</summary>
+    StoneCircle,
+    /// <summary>A round disc of andesite laid flat, its face cut into rays round a middle stone: the sanctuary's sun.</summary>
+    SunDisc,
+    /// <summary>A low andesite block carved with the draco banner's wolf and serpent and a spiral: a tale read from its front.</summary>
+    CarvedBlock,
+    // (plan 46, the CP fixes: Pescărușa's casino and harbour, the delta's reeds; style guide, "Monuments", "The coast and the delta")
+    /// <summary>The old casino: two storeys of limestone under a flat roof and balustrade, a projecting centre with its sign, a patina dome on a drum.</summary>
+    Casino,
+    /// <summary>A quay wall of grey stone from its box's bottom (under the water) to its top, its front (the sea's side) with rings and a ladder.</summary>
+    QuayWall,
+    /// <summary>A timber jetty: a deck of planks at its box's top on piles down to its box's bottom.</summary>
+    Jetty,
+    /// <summary>An iron bollard on a dressed stone.</summary>
+    Bollard,
+    /// <summary>A fishing boat afloat, its waterline on its box's bottom, its length along its box's width.</summary>
+    Boat,
+    /// <summary>A bed of reeds over the ellipse in its box.</summary>
+    Reeds,
+    /// <summary>A ring of reeds trodden flat on the ellipse in its box, mushrooms round its rim: the Ielele's dancing place.</summary>
+    FairyRing,
+    // (the towns made fuller, 2026-12-19: Galar's villages and Paldea's towns; style guide, "Monuments", "Town pieces")
+    /// <summary>A dry-stone wall along its box's width, its height the box's (at most 1.4 m), a row of upright coping stones on top.</summary>
+    StoneWall,
+    /// <summary>A clipped hedge along its box's width, as high as the box (at most 2 m), its top rounded off.</summary>
+    Hedge,
+    /// <summary>A market stall: a trestle of crates of produce under a striped awning on four posts, its front the shoppers' side.</summary>
+    MarketStall,
+    /// <summary>An arcade along its box's width: a row of round arches in a whitewashed front, a tiled roof back to a wall of shopfronts.</summary>
+    Arcade,
+    /// <summary>A station clock: a dark green iron post with a drum of four faces on top.</summary>
+    StationClock,
+    /// <summary>A fingerpost: a white post with three arms pointing different ways and a cap.</summary>
+    Signpost,
+    /// <summary>A washing line along its box's width between two posts, cloths of many colours pegged on it.</summary>
+    WashingLine,
+    /// <summary>A planter: a square box of terracotta and a clipped shrub in it (a tree stands in one where the file puts a tree).</summary>
+    Planter,
+    // (plan 46 · CP23, its second sitting: the wooden north; style guide, "Monuments", "The wooden north")
+    /// <summary>A painted scene of a church's wall: a panel standing a hand proud of the wall, a frame of red ochre round a tale painted on a deep blue ground.</summary>
+    FrescoScene,
+    /// <summary>The same panel with its scene gone: bare plaster in the frame, only the ghost of the figures' outlines left.</summary>
+    FrescoBlank,
+    /// <summary>Thin roots climbing out of a wall's foot over its box's front, gripping what is painted there.</summary>
+    WallRoots,
+    /// <summary>A carved gate of the wooden north: three oak posts carved with rope twist and suns, a beam over them, a row of little openings under a steep roof of shingles, the leaves shut.</summary>
+    CarvedGate
 }
 
 /// <summary>
@@ -131,6 +179,17 @@ public enum OpenMonumentKind
 /// </summary>
 public sealed record OpenMonument(string Name, OpenMonumentKind Kind, OpenBox Box, Direction Faces)
 {
+    /// <summary>The flags that take it away or put it there (plan 46 · CP23, its second sitting), as a person's.</summary>
+    public string? HiddenBy { get; init; }
+    public string? ShownBy { get; init; }
+
+    /// <summary>Whether it changes with the story at all: one that doesn't is built with the rest and always drawn.</summary>
+    public bool Flagged => HiddenBy != null || ShownBy != null;
+
+    /// <summary>Whether it stands, the story's flags being what <paramref name="flagSet"/> says: as a person's (<c>NPC.IsPresent</c>).</summary>
+    public bool IsPresent(Func<string, bool> flagSet) =>
+        (HiddenBy == null || !flagSet(HiddenBy)) && (ShownBy == null || flagSet(ShownBy));
+
     /// <summary>Whether a solid lies wholly inside the monument's box (and so is the monument's, not drawn by itself).</summary>
     public bool Holds(OpenBox solid) =>
         solid.Min.X >= Box.Min.X && solid.Min.Y >= Box.Min.Y && solid.Min.Z >= Box.Min.Z
@@ -209,4 +268,17 @@ public sealed partial class OpenMap
     public IReadOnlyList<OpenMonument> Monuments => monuments;
 
     public void Add(OpenMonument monument) => monuments.Add(monument);
+
+    private readonly HashSet<string> absentMonuments = new();
+
+    /// <summary>The names of the flagged monuments that don't stand as the story is (plan 46 · CP23): what the drawing leaves out.</summary>
+    public IReadOnlySet<string> AbsentMonuments => absentMonuments;
+
+    /// <summary>Which flagged monuments stand, the story's flags being what <paramref name="flagSet"/> says (the engine asks whenever the story moves).</summary>
+    public void PlaceMonuments(Func<string, bool> flagSet)
+    {
+        absentMonuments.Clear();
+        foreach (var m in monuments)
+            if (m.Flagged && !m.IsPresent(flagSet)) absentMonuments.Add(m.Name);
+    }
 }

@@ -21,7 +21,9 @@
     { "x": 35, "z": 29, "to": "JubilifeVillage_GeneralStore", "toWarp": 0 },
     { "x": 35, "z": 38, "to": "JubilifeVillage_Craftworks", "toWarp": 0 },
     { "x": 59, "z": 48, "to": "JubilifeVillage_Clothier", "toWarp": 0 },
-    { "x": 69, "z": 48, "to": "JubilifeVillage_PhotographyStudio", "toWarp": 0 }
+    { "x": 69, "z": 48, "to": "JubilifeVillage_PhotographyStudio", "toWarp": 0 },
+    { "x": 68, "z": 16, "to": "JubilifeVillage_Bathhouse", "toWarp": 0 },
+    { "x": 22, "z": 36, "to": "JubilifeVillage_Smithy", "toWarp": 0 }
   ],
   "objects": [
     { "id": "laventon", "looks": "laventon", "movement": "look_south", "x": 47, "z": 58, "facing": 1, "rangeX": 0, "rangeZ": 0, "hiddenBy": "FLAG_HISUI_HIDE_LAVENTON_VILLAGE", "script": "" },
@@ -33,7 +35,23 @@
     { "id": "pasture_ponyta", "looks": "ponyta", "movement": "wander_around", "x": 34, "z": 54, "facing": 2, "rangeX": 2, "rangeZ": 1, "script": "" },
     { "id": "trainee", "looks": "galaxy_member", "movement": "look_west", "x": 66, "z": 32, "facing": 2, "rangeX": 0, "rangeZ": 0, "script": "" },
     { "id": "child", "looks": "youngster", "movement": "wander_around", "x": 52, "z": 28, "facing": 1, "rangeX": 2, "rangeZ": 2, "script": "" },
-    { "id": "villager", "looks": "old_woman", "movement": "look_east", "x": 41, "z": 32, "facing": 3, "rangeX": 0, "rangeZ": 0, "script": "" }
+    { "id": "villager", "looks": "old_woman", "movement": "look_east", "x": 41, "z": 32, "facing": 3, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "stallholder", "looks": "hisui_stallholder", "movement": "look_south", "x": 64, "z": 21, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "potter", "looks": "hisui_potter", "movement": "look_south", "x": 72, "z": 21, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "smith", "looks": "hisui_smith", "movement": "look_north", "x": 19, "z": 37, "facing": 0, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "bath_keeper", "looks": "hisui_bath_keeper", "movement": "look_south", "x": 70, "z": 17, "facing": 1, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "washer", "looks": "hisui_washer", "movement": "look_north", "x": 64, "z": 47, "facing": 0, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "pond_child", "looks": "hisui_child", "movement": "look_east", "x": 65, "z": 53, "facing": 3, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "walker", "looks": "hisui_villager", "movement": "wander_around", "x": 58, "z": 23, "facing": 1, "rangeX": 3, "rangeZ": 1, "script": "" },
+    { "id": "farmhand", "looks": "hisui_farmhand", "movement": "wander_around", "x": 38, "z": 17, "facing": 1, "rangeX": 0, "rangeZ": 1, "script": "" },
+    { "id": "elder", "looks": "hisui_elder", "movement": "look_west", "x": 41, "z": 21, "facing": 2, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "pen_buneary_1", "looks": "buneary", "movement": "wander_around", "x": 57, "z": 53, "facing": 1, "rangeX": 1, "rangeZ": 1, "script": "" },
+    { "id": "pen_buneary_2", "looks": "buneary", "movement": "wander_around", "x": 59, "z": 54, "facing": 2, "rangeX": 1, "rangeZ": 1, "script": "" },
+    { "id": "street_starly", "looks": "starly", "movement": "wander_around", "x": 60, "z": 27, "facing": 1, "rangeX": 2, "rangeZ": 1, "script": "" },
+    { "id": "yard_shinx", "looks": "shinx", "movement": "wander_around", "x": 54, "z": 31, "facing": 1, "rangeX": 1, "rangeZ": 1, "script": "" },
+    { "id": "smithy_machop", "looks": "machop", "movement": "look_west", "x": 24, "z": 37, "facing": 2, "rangeX": 0, "rangeZ": 0, "script": "" },
+    { "id": "tree_pachirisu", "looks": "pachirisu", "movement": "wander_around", "x": 24, "z": 42, "facing": 1, "rangeX": 1, "rangeZ": 1, "script": "" },
+    { "id": "farm_wurmple", "looks": "wurmple", "movement": "wander_around", "x": 30, "z": 15, "facing": 1, "rangeX": 2, "rangeZ": 0, "script": "" }
   ],
   "signs": [
     { "x": 51, "z": 58, "type": 0, "script": "VillageSign" },

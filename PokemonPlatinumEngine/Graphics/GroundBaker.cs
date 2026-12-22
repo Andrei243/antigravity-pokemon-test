@@ -71,7 +71,7 @@ internal static class GroundBaker
             c = new PixelCanvas(map.Width * ArtTile, map.Height * ArtTile);
             for (int y = 0; y < c.Height; y++)
                 for (int x = 0; x < c.Width; x++)
-                    c.SetRaw(x, y, FloorTexel(map.Interior, x, y));
+                    c.SetRaw(x, y, StoreArt.IsStore(map.Hall) ? StoreArt.FloorTexel(map.Hall!.Value, x, y) : FloorTexel(map.Interior, x, y));
             // A room with ice on its floor (the Trick House's eighth puzzle, whose floor slides) shows the ice where it is,
             // the field's own, over the room's floor: planks under a slide read as a floor that is walked
             if (HasIce(map))
@@ -398,6 +398,12 @@ internal static class GroundBaker
                     else if (style == InteriorStyle.Tent)
                         // Canvas in upright stripes sixteen texels wide, the paper's cream and the motif's red
                         col = y == crown ? PixelCanvas.Shadow(x / 16 % 2 == 0 ? motif : paper, 0.14f) : x / 16 % 2 == 0 ? motif : paper;
+                    else if (hall == HallStyle.StoreBrass)
+                        // Goldenrod's brick: courses seven texels high, bricks sixteen long laid half along by turns, a mortar line between
+                        col = (y - crown) % 7 == 6 || (x + (y - crown) / 7 % 2 * 8) % 16 == 15 ? motif : y == crown ? PixelCanvas.Shadow(paper, 0.14f) : (y - crown) % 7 == 5 ? PixelCanvas.Shadow(paper, 0.1f) : paper;
+                    else if (hall == HallStyle.StoreSea)
+                        // Lilycove's waves: a crest of four texels and its fall on the wallpaper's own grid
+                        col = (my == 7 && mx >= 3 && mx <= 6) || (my == 6 && mx >= 6 && mx <= 9) || (my == 7 && mx is 10) ? motif : y == crown ? PixelCanvas.Shadow(paper, 0.14f) : paper;
                     else if (style == InteriorStyle.Aerie)
                         // Clouds: a puff six texels wide and three high, on the wallpaper's own grid
                         col = (mx >= 5 && mx <= 10 && my == 7) || (mx >= 6 && mx <= 9 && my == 6) ? motif : y == crown ? PixelCanvas.Shadow(paper, 0.14f) : paper;
@@ -457,7 +463,7 @@ internal static class GroundBaker
 
     /// <summary>A room's wall colours by its look: the paper, its motif, the wainscot, the trim (crown and chair rail) and the skirting.</summary>
     private static (Color Paper, Color Motif, Tone Wainscot, Tone Trim, Tone Skirting) WallColours(InteriorStyle style, PokemonType? theme, HallStyle? hall) =>
-        style == InteriorStyle.Gym ? GymWall(theme, hall) : style switch
+        style == InteriorStyle.Gym ? GymWall(theme, hall) : StoreArt.IsStore(hall) ? StoreArt.WallColours(hall!.Value) : style switch
         {
             InteriorStyle.PokemonCenter => (Rgb(250, 242, 240), Rgb(242, 214, 216), Tone.Of(232, 108, 116), Tone.Of(248, 248, 250), Tone.Of(150, 70, 84)),
             InteriorStyle.PokeMart => (Rgb(234, 242, 250), Rgb(214, 226, 242), Tone.Of(76, 128, 216), Tone.Of(248, 248, 250), Tone.Of(52, 84, 150)),

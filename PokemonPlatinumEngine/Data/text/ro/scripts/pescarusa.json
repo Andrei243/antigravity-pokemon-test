@@ -1,4 +1,62 @@
 {
+  "OnEnter": [
+    {
+      "en": [
+        "Professor Lupescu"
+      ],
+      "text": [
+        "Profesoara Lupescu"
+      ]
+    },
+    {
+      "en": [
+        "Mind the crate, it's older than both of us! Oh. You came in on the Paldea boat too. Wait, I know that face."
+      ],
+      "text": [
+        "Ai grijă la ladă, e mai bătrână decât amândoi! A. Ai venit și tu cu vaporul din Paldea. Stai, cunosc fața asta."
+      ]
+    },
+    {
+      "en": [
+        "You're the Champion from the papers! I'm Doina Lupescu. I keep a lab up on the plateau, and I collect tales."
+      ],
+      "text": [
+        "Tu ești Campionul din ziare! Eu sunt Doina Lupescu. Am un laborator sus, pe platou, și adun povești."
+      ]
+    },
+    {
+      "en": [
+        "These are old books of them, all the way from a library over the sea. But books are only half of it."
+      ],
+      "text": [
+        "Astea sunt cărți vechi cu povești, aduse tocmai de la o bibliotecă de peste mare. Dar cărțile sunt doar jumătate."
+      ]
+    },
+    {
+      "en": [
+        "Tell me, {player}: have you ever heard a tale told? Not read. Told, by someone old, at night, with the spindles going?"
+      ],
+      "text": [
+        "Spune-mi, {player}: ai auzit vreodată o poveste spusă? Nu citită. Spusă de cineva bătrân, noaptea, cu fusele torcând?"
+      ]
+    },
+    {
+      "en": [
+        "Then you're coming with me. Tonight there's a șezătoare in my village, up the great river. The pony can carry us both."
+      ],
+      "text": [
+        "Atunci vii cu mine. În seara asta e șezătoare în satul meu, sus pe râul cel mare. Poneiul ne poate duce pe amândoi."
+      ]
+    },
+    {
+      "en": [
+        "The pony picked its way up the river road all afternoon, the crate creaking behind, until a great walnut tree came in sight."
+      ],
+      "text": [
+        "Poneiul a urcat pe drumul de lângă râu toată după-amiaza, cu lada scârțâind în spate, până s-a zărit un nuc mare."
+      ]
+    }
+  ],
   "BoatHome": [
     {
       "en": [
@@ -38,6 +96,24 @@
       ],
       "text": [
         "Când ești gata. Barca e aici la fiecare maree."
+      ]
+    }
+  ],
+  "RemnantQuay": [
+    {
+      "en": [
+        "A man is carrying a crate of old clocks along the quay, back towards the stalls. They tick out of step with each other."
+      ],
+      "text": [
+        "Un bărbat duce de-a lungul cheiului o ladă cu ceasuri vechi, înapoi spre tarabe. Ticăie fiecare în alt ritm."
+      ]
+    },
+    {
+      "en": [
+        "A pocket watch with no hands hangs at his belt. He nods to nobody and goes on without a word."
+      ],
+      "text": [
+        "La cingătoare îi atârnă un ceas de buzunar fără limbi. Dă din cap către nimeni și merge mai departe fără un cuvânt."
       ]
     }
   ]

@@ -149,7 +149,16 @@ public static class LocalNames
         if (Current?.Places is { } places && places.TryGetValue(english, out var named)) return named;
         string name = Models.Trainer.KeyOf(english);
         string key = $"places.{name}";
-        return Text.HasOwn(key) ? Text.Of(key) : english;
+        if (Text.HasOwn(key)) return Text.Of(key);
+        // A name kept with no place to find its file by (where a Pokémon was met): a room's, which only the room's own
+        // file has (the bug hunt's twelfth pass), and one kept with the player's or the rival's name filled in. A sign
+        // is handed its place and keeps to that place's file; English has nothing to look up
+        if (place != null || Text.Current == Text.English) return english;
+        var rooms = TranslationFiles.PlaceNames(Text.Current);
+        if (rooms.Names.TryGetValue(english, out var room)) return room;
+        foreach (var (withHoles, shown) in rooms.WithPlaceholders)
+            if (PlayerIdentity.Fill(withHoles) == english) return PlayerIdentity.Fill(shown);
+        return english;
     }
 
     /// <summary>A type's name in the language's names file; null where it has none (the string table then names it).</summary>

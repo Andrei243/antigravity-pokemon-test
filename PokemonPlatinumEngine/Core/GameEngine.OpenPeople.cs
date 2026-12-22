@@ -52,6 +52,10 @@ public partial class GameEngine
             Script = p.Script,
             ScriptFile = p.Place,
             DialogLines = p.Lines.ToList(),
+            // Their name and lines in another language are their place's file and their name in it, as an overlay's
+            // people's are (Text.PersonLine: text/<tag>/world/<place>.json, TextSources.OpenPlaces)
+            LinesPlace = p.Place,
+            LinesKey = p.Key,
             HiddenBy = p.HiddenBy,
             ShownBy = p.ShownBy,
             Facing = OpenYaw.ToDirection(p.Yaw)
@@ -87,6 +91,8 @@ public partial class GameEngine
         openPresenceMap = field.Map;
         openPresenceRevision = flow.Story.Revision;
         foreach (var p in field.Map.People) p.Present = NpcOf(field.Map, p).IsPresent(flow.Story.Has);
+        // ...and its monuments that change with the story (plan 46 · CP23: Zugrava's painted wall, the roots at its foot)
+        field.Map.PlaceMonuments(flow.Story.Has);
     }
 
     /// <summary>

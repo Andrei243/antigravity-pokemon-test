@@ -14,6 +14,7 @@
     {"type": "ZonePost", "x": 134, "y": 88}
   ],
   "npcs": [
-    {"id": "keeper", "name": "Zone Keeper", "npcType": "Policeman", "x": 133, "y": 88, "facing": "Up", "script": "Keeper", "hiddenBy": "FLAG_ZA_WILD_ZONE_6_OPEN"}
+    {"id": "keeper", "name": "Zone Keeper", "npcType": "Policeman", "x": 133, "y": 88, "facing": "Up", "script": "Keeper", "hiddenBy": "FLAG_ZA_WILD_ZONE_6_OPEN"},
+    {"id": "rogue_malamar", "name": "Malamar", "npcType": "Pokemon", "species": "Malamar", "x": 137, "y": 92, "facing": "Down", "script": "RogueMalamar", "shownBy": "FLAG_ZA_ROGUE_MALAMAR_SEEN", "hiddenBy": "FLAG_ZA_ROGUE_MALAMAR_CALMED"}
   ]
 }

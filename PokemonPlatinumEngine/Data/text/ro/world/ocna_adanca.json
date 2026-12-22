@@ -1,0 +1,41 @@
+{
+  "people": {
+    "old_miner_square": {
+      "name": {
+        "en": [
+          "Old Miner"
+        ],
+        "text": [
+          "Minerul bătrân"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Forty years I cut salt under that hill. The halls go down and down, and at the bottom there's a lake so still you can see the ceiling in it."
+        ],
+        "text": [
+          "Patruzeci de ani am tăiat sare sub dealul ăla. Sălile coboară tot mai jos, iar la fund e un lac atât de liniștit că vezi tavanul în el."
+        ]
+      }
+    },
+    "woman_ocna": {
+      "name": {
+        "en": [
+          "Woman"
+        ],
+        "text": [
+          "Femeie"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Men in grey coats came last month and shut the mine. They hammer down there all night. We hear it through the floors."
+        ],
+        "text": [
+          "Luna trecută au venit niște oameni în haine gri și au închis salina. Bat cu ciocanul acolo jos toată noaptea. Îi auzim prin podele."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

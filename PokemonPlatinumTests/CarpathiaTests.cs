@@ -33,7 +33,7 @@ public partial class CarpathiaTests
         // The palace's League (plan 46 · CP26): come to from its hall, room after room
         "Voioasa_PalaceNightRoom", "Voioasa_PalaceCalusRoom", "Voioasa_PalaceMeadowRoom", "Voioasa_PalaceMudRoom", "Voioasa_PalaceThroneRoom", "Voioasa_PalaceHallOfFame" };
 
-    private static readonly string[] Areas = { "vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor", "carpathia_route_4", "coltul_vantului", "carpathia_route_5", "iezerul_fulgerului", "carpathia_route_6", "ocna_adanca", "salina_ocnei", "carpathia_route_6_west", "brumari", "pestera_ghetarului", "carpathia_route_7", "sindrilesti", "codrul_batran", "carpathia_route_8", "zugrava", "carpathia_route_11", "voioasa", "cetatea_corbului" };
+    private static readonly string[] Areas = { "vatra_nucului", "carpathia_route_1", "carpathia_route_2", "ochisoara", "carpathia_route_3", "plaiul_soarelui", "pescarusa", "carpathia_route_14", "plaureni", "poiana_ielelor", "carpathia_route_9", "chipeana", "platoul_chipurilor", "carpathia_route_4", "coltul_vantului", "carpathia_route_5", "iezerul_fulgerului", "carpathia_route_6", "ocna_adanca", "salina_ocnei", "carpathia_route_6_west", "brumari", "pestera_ghetarului", "carpathia_route_7", "sindrilesti", "codrul_batran", "carpathia_route_8", "zugrava", "carpathia_route_11", "voioasa", "cetatea_corbului", "piatra_steagului", "carpathia_route_13", "carpathia_route_12", "fierbatoarea", "carpathia_route_15", "portile_de_arama" };
 
     [Fact]
     public void CarpathiaIsBuiltOnTheOpenWorldAfterPaldeaWithItsFileAStartAndRoomsOfItsOwn()
@@ -79,7 +79,7 @@ public partial class CarpathiaTests
         var sailor = port.Everyone.Single(n => n.IsTransportAttendant);
         Assert.Equal("PaldeaHallOfFame", sailor.ShownBy);
         Assert.True(port.IsWalkable(sailor.GridX, sailor.GridY) || port.GetNpcAt(sailor.GridX, sailor.GridY) == sailor);
-        // A Champion's landing and a return are inside the player's house's door, on open floor, until Pescarusa's quay stands
+        // A Champion's landing and a return are in Pescarusa's Pokémon Center on the coast, on open floor (CP19's second sitting)
         foreach (var spot in new[] { Region.ArrivalSpot!, Region.HarbourSpot! })
             Assert.True(Rooms.Value(spot.Map).IsWalkable(spot.X, spot.Y));
     }
@@ -122,7 +122,7 @@ public partial class CarpathiaTests
     }
 
     [Fact]
-    public void ANewGameInCarpathiaBeginsInThePlayersRoomAndAChampionArrivesInsideTheDoor()
+    public void ANewGameInCarpathiaBeginsInThePlayersRoomAndAChampionArrivesAtThePort()
     {
         var start = Region.Start!;
         Assert.Equal("VatraNucului_PlayersHouse_2F", start.Map);
@@ -131,9 +131,12 @@ public partial class CarpathiaTests
         Assert.True(bedroom.IsWalkable(start.X, start.Y));
         var downstairs = Rooms.Value("VatraNucului_PlayersHouse_1F");
         Assert.Contains(downstairs.NPCs, n => n.Name == "Mom" && n.IsHealingNurse);
+        // A Champion lands in Pescarusa's Pokémon Center, inside its door onto the open map, and is sent out onto the quay
+        // (CP19's second sitting): the same tile as a return's
         var arrival = Region.ArrivalSpot!;
-        Assert.Equal("VatraNucului_PlayersHouse_1F", arrival.Map);
-        Assert.Equal("Carpathia", downstairs.GetWarpAt(arrival.X, arrival.Y + 1)?.TargetMap);
+        Assert.Equal("Pescarusa_PokemonCenter", arrival.Map);
+        Assert.Equal(Region.HarbourSpot, arrival);
+        Assert.Equal("Carpathia", Rooms.Value(arrival.Map).GetWarpAt(arrival.X, arrival.Y + 1)?.TargetMap);
         // A white-out goes home: the village has no Pokémon Center, as Cabo Poco has none
         Assert.Equal(new[] { "VatraNucului_PlayersHouse_1F", "Ochisoara_PokemonCenter", "Pescarusa_PokemonCenter", "Chipeana_PokemonCenter", "ColtulVantului_PokemonCenter", "OcnaAdanca_PokemonCenter", "Brumari_PokemonCenter", "Sindrilesti_PokemonCenter", "Voioasa_PokemonCenter", "CetateaCorbului_PokemonCenter" }, Region.File!.Spawns.Select(s => s.Room));
         Assert.Contains(Rooms.Value("Ochisoara_PokemonCenter").NPCs, n => n.IsHealingNurse);
@@ -147,7 +150,14 @@ public partial class CarpathiaTests
             Assert.True(grid.Keys.Any(m => m.Name == room), $"{room} is never reached");
         Assert.True(open.TryGetValue("Carpathia", out var walk), "the walk never came out into Carpathia");
         var map = Open.Value;
-        Assert.Empty(walk!.Unreached(map.Markers).Select(m => m.Name));
+        // A marker only an effect is lit at (`effect <kind> at <marker>`, CP24's second sitting: the crescent over Miezilă's
+        // head) is a point in the air, never a place to stand; every other marker is walked to
+        var code = ScriptLibrary.Default.All.SelectMany(s => s.Code).ToList();
+        var lit = code.Where(i => i.Op == Op.Effect && i.Other != "").Select(i => i.Other).ToHashSet();
+        var named = code.Where(i => i.Op != Op.Effect).SelectMany(i => new[] { i.Name, i.Other }).ToHashSet();
+        var effectOnly = lit.Where(m => !named.Contains(m)).ToHashSet();
+        Assert.Equal(new[] { "miezila_crescent", "miezila_glimpse_crescent" }, effectOnly.Order());
+        Assert.Empty(walk!.Unreached(map.Markers.Where(m => !effectOnly.Contains(m.Name))).Select(m => m.Name));
         foreach (var trigger in map.Triggers)
         {
             var at = trigger.Shape.Base;

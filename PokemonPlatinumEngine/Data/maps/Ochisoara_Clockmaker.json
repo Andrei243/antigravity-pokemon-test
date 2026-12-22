@@ -86,6 +86,13 @@
       "y": 8,
       "width": 1,
       "depth": 1
+    },
+    {
+      "type": "TrashCan",
+      "x": 6,
+      "y": 3,
+      "width": 1,
+      "depth": 1
     }
   ],
   "warps": [
@@ -117,6 +124,9 @@
         "Tick, tock. Every clock in Ochișoara passes through these hands sooner or later. The tower's is the only one I'm not allowed to touch."
       ]
     }
+  ],
+  "tileScripts": [
+    { "x": 6, "y": 3, "script": "StillerBrochures" }
   ],
   "wildEncounters": []
 }

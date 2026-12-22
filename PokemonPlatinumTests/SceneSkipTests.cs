@@ -1131,6 +1131,22 @@ public class SceneSkipTests
         "iezerul_fulgerului.The dawn at the lake",
         // (CP25b) the crest after Furtunaur is caught, which the walk's battles (all won) never reach: played both ways by the same test
         "CreastaFurtunii.What the storm left",
+        // (CP27) the sanctuary's Draco's tale and the banner at dawn, played both ways by
+        // CarpathiaTests.TheSanctuarysScenesPlayedAndSkippedLeaveTheSame
+        "piatra_steagului.The Draco's tale", "piatra_steagului.The banner at dawn",
+        // (CP27, its second sitting) the rival's verse at dusk, played both ways by CarpathiaTests.TheRivalsVersePlayedAndSkippedLeavesTheSame
+        "piatra_steagului.The rival's verse",
+        // (CP19, its second sitting) the rival's voice taken at the reed meadow and the Champion landed on Pescărușa's quay, both
+        // open places' scripts, played both ways by CarpathiaTests.TheVoiceTakenPlayedAndSkippedLeavesTheSame and
+        // TheChampionOnTheQuayPlayedAndSkippedLeavesTheSame
+        "poiana_ielelor.The voice taken", "pescarusa.The Champion on the quay",
+        // (CP27, its second sitting) the mythicals of the open map, each at its hour, played both ways by
+        // CarpathiaTests.TheMythicalsMeetingsPlayedAndSkippedLeaveTheSame
+        "voioasa.The brother of midnight", "poiana_ielelor.The night dance", "codrul_batran.The forest mother",
+        "plaiul_soarelui.The horse that eats embers", "piatra_steagului.The wonder bird",
+        // (CP27, its third sitting) the measurer in Doina's lab garden at midday, played both ways by
+        // CarpathiaTests.TheMythicalsMeetingsPlayedAndSkippedLeaveTheSame with the mythicals
+        "ochisoara.The measurer in the garden",
         // Plan 34 · PD4: the Path of Legends' scenes of the open map, played both ways by
         // PaldeaLegendsTests.ThePathsScenesPlayedAndSkippedLeaveTheSame
         "poco_path.Arven at the lighthouse", "stony_cliff.The Stony Cliff Titan", "stony_cliff.The Titan's Herba Mystica",

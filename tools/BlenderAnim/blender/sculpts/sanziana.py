@@ -208,10 +208,10 @@ def head(k):
         a, b = axes(n)
         k.add(f"crownstar{j}", slab(s.star_outline(0.016), p, a, b, 0.007), s.STAR, "head", fuse=False,
               surface="leaf")
-    # the antennae, from the crown's front, on the sprout
+    # the antennae, from the crown's front, on the head (the export has no sprout)
     a0 = HC + np.array([0.022, -0.04, 0.1])
     s.antenna(k, "antenna", [a0 - (0, 0, 0.015), a0 + (0.01, -0.01, 0.05), a0 + (0.026, -0.012, 0.075),
-                             a0 + (0.036, -0.006, 0.098)], 0.0125, 0.022, "sprout", colour=GREEN)
+                             a0 + (0.036, -0.006, 0.098)], 0.0125, 0.022, "head", colour=GREEN)
     # the blush and the small smile, before the build
     for sx in (1, -1):
         p, n = s.on_ell(HC, HR, (0.55 * sx, -0.8, -0.32))
@@ -262,13 +262,16 @@ def hair_locks(k):
 
 
 def legs(k):
-    for sx, bone in ((1, "legR"), (-1, "legL")):
+    # The export is the game's hand-built skeleton, which has no legs: the legs (under her skirt) go on the body bone,
+    # the parts keeping the names they had on the generated skeleton's legR and legL.
+    for sx, side in ((1, "legR"), (-1, "legL")):
+        bone = "body"
         pts = [(0.042 * sx, 0.004, 0.3), (0.046 * sx, -0.008, 0.16), (0.04 * sx, 0.004, 0.06), (0.034 * sx, -0.012, 0.012)]
-        k.add(f"leg{bone}", tube(pts, [0.026, 0.02, 0.016, 0.011]), LEG, bone)
+        k.add(f"leg{side}", tube(pts, [0.026, 0.02, 0.016, 0.011]), LEG, bone)
         for j, zz in enumerate((0.15, 0.09)):
             base = np.array([0.048 * sx, 0.004 + 0.012 * j, zz])
             d = unit(0.5 * sx, 0.3 - 0.6 * j, 0.65)
-            k.add(f"shinleaf{bone}{j}", outward(blade([base, base + d * 0.022, base + d * 0.042], [0.011, 0.012, 0.003],
+            k.add(f"shinleaf{side}{j}", outward(blade([base, base + d * 0.022, base + d * 0.042], [0.011, 0.012, 0.003],
                                                       unit(*np.cross(d, (0, 0, 1))), 0.4)), GREEN, bone, fuse=False,
                   surface="leaf")
 

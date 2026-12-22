@@ -207,6 +207,8 @@ public class RecordingTests
     {
         Sandbox(folder =>
         {
+            // A festival turns its flag on with the calendar, so the date is pinned to an ordinary day
+            GameClock.FixedDate = new DateTime(2026, 6, 1);
             Dice.Seed(5);
             var engine = new GameEngine(new GameSettings { Muted = true });
             engine.InitializeHeadless();

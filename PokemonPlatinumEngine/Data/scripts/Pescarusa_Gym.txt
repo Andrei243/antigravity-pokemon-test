@@ -63,5 +63,16 @@ label Beaten
   endscene
   end
 label Won
+  # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): a rematch at 62 to 64, once a day
+  if flag CarpathiaHallOfFame goto Rematch
+label Calm
   say "The tide tables say there's a storm in three weeks. Professor Sorescu says the sun says otherwise. We'll see."
+  end
+label Rematch
+  if flag FLAG_DAILY_CARPATHIA_VALUREANU_REMATCH goto Calm
+  ask "The tide's come round again, Champion. Shall we see if it still can't move you?"
+  if no goto Calm
+  battle self as "carpathia_valureanu_rematch"
+  say "Out with the tide again, and you're still standing. Come back on tomorrow's water."
+  setflag FLAG_DAILY_CARPATHIA_VALUREANU_REMATCH
   end

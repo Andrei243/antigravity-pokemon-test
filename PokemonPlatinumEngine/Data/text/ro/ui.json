@@ -796,7 +796,8 @@
     "difficulty": { "Easy": "Ușor", "Normal": "Normal", "Challenge": "Provocare" },
     "monotype": {
       "notThis": "Această partidă ține în echipă doar Pokémoni de tip {type}.",
-      "sentToPc": "{name} nu e de tipul acestei partide, așa că a fost trimis la PC."
+      "sentToPc": "{name} nu e de tipul acestei partide, așa că a fost trimis la PC.",
+      "eggSentToPc": "Oul nu e de tipul acestei partide, așa că a fost trimis la PC."
     },
     "hint": { "start": "Start" },
     "markSeed": "{preset} · SĂMÂNȚĂ {seed}",
@@ -1489,6 +1490,14 @@
     "hisuiTemple": "Mergi la Temple of Sinnoh, în capătul drumului spre nord din Coronet Highlands, acolo unde își are rădăcina ruptura.",
     "hisuiExplore": "Explorează locurile sălbatice din Hisui, completează Pokédex-ul profesorului și ridică rangul Survey Corps.",
     "zaWelcome": "Vorbește cu Zéphyrine la recepția hotelului Hotel Z, în piața din sud.",
+    "zaRoyale": "Noaptea, învinge concurenții Royale Z-A în zonele de lângă turn, apoi du-ți biletul la arbitrul din Centrico Plaza.",
+    "zaMalamar": "Calmează Malamar-ul Mega rebel din Zona Sălbatică 6, în cartierul Jaune.",
+    "zaClimb": "Urcă mai departe în Royale Z-A, noaptea. Mai trece din când în când pe la Hotelul Z: Zéphyrine și {rival} vor avea vești.",
+    "zaStarmie": "Calmează Starmie-ul Mega rebel din Zona Sălbatică 11, în cartierul Vert.",
+    "zaVictreebel": "Calmează Victreebel-ul Mega rebel din Zona Sălbatică 15, în cartierul Jaune.",
+    "zaDragonite": "Calmează Dragonite-ul Mega rebel din Zona Sălbatică 19, în cartierul Rouge.",
+    "zaRankA": "Ajunge până la rangul A în Royale Z-A. Arbitrul din Centrico Plaza pregătește ultimul meci.",
+    "zaFree": "Turnul strălucește din nou. Orașul e al tău; trenul de noapte spre casă pleacă de la Hotelul Z.",
     "zaExplore": "Străbate orașul de jur împrejur: cele cinci cartiere, turnul din mijloc și terenul îngrădit al viitoarelor Wild Zones.",
     "galarDownstairs": "Coboară. Mama are vești despre Hop.",
     "galarHop": "Hop te așteaptă în fața casei.",
@@ -1953,6 +1962,10 @@
       "metLine": "Întâlnit la {where}, la nivelul {level}.",
       "hatchedLine": "Ieșit din ou la {where}.",
       "unknownLine": "Întâlnit undeva, demult.",
+      "came": {
+        "trade": "Primit printr-un schimb, la nivelul {level}.",
+        "stroll": "Întâlnit la o plimbare, la nivelul {level}."
+      },
       "characteristic": "CARACTERISTICĂ",
       "ability": "ABILITATE"
     },
@@ -1978,6 +1991,10 @@
     },
     "egg":"Un Ou de Pokémon",
     "receivedFrom": "PRIMIT DE LA",
+    "giver": {
+      "dayCare": "cuplul de la Pensiune",
+      "stranger": "un străin"
+    },
     "on": "PE",
     "date": "{day} {month} {year}",
     "month": {
@@ -2299,6 +2316,25 @@
     "learned": "{player} a învățat basmul despre {tale}!",
     "writtenDown": "A fost scris în Cartea Basmelor."
   },
+  "notes": {
+      "heading": "Însemnări, neterminate",
+      "title": {
+        "doina": "Însemnările profesoarei Lupescu",
+        "ilie": "Însemnările profesorului Sorescu"
+      },
+      "page": {
+        "doina1": "Bunica Floarea spune că Sânzienele umblă doar pe unde iarba n-a fost cosită de la Paști. Trei sate mi-au spus la fel, aproape cu aceleași cuvinte. Un basm care trece prin trei sate neschimbat nu e podoabă. E o poruncă.",
+        "doina2": "Peste tot pe platou basmul Zmeului se spune cu soarele în el, numai la Chipeana se spune cu luna. Am întrebat de ce. Nu știa nimeni. Întreabă iar la iarnă, când oamenii stau mai mult și vorbesc mai mult.",
+        "doina3": "Pokémonii ascultă basmele. Acum sunt sigură. Pupazelul din curte a stat la tot basmul lui Făt-Frumos și a plecat chiar înainte de sfârșit, de parcă știa deja cum se termină. Mara zice că a fost de la ploaie. Mara e tânără.",
+        "doina4": "Stillerii mă îngrijorează. Nu urăsc basmele. Vor doar ca ele să se oprească la partea frumoasă și să rămână acolo. Un basm care se oprește la partea frumoasă e cel mai trist lucru pe care-l știu.",
+        "doina5": "Ilie a coborât iar din pas ca să-mi spună că mă înșel în privința zorilor. E singurul om pe care-l știu care se ceartă cu soarele, pierde și o face cu grație de fiecare dată. Nu i-am spus-o niciodată. O scriu aici pentru că el îmi citește însemnările.",
+        "ilie1": "Pete solare azi-dimineață: unsprezece, în două grupuri. Grupul de la apus se întoarce spre noi. Costel a numărat douăsprezece, dar Costel numără și praful de pe lentilă. Cer senin până la munți, vânt dinspre sud.",
+        "ilie2": "Soarele de la miezul verii a răsărit în scobitura crestei, exact unde ziceau bătrânii ciobani. L-am măsurat cu teodolitul. Ciobanii l-au măsurat cu bunicii lor. Ne-a ieșit același răspuns.",
+        "ilie3": "Soarele nu stă pe loc, și asta e singura lui milă. Merge mai departe în fiecare dimineață, fie că suntem gata, fie că nu. Un om din capitală crede că e o cruzime. Eu cred că e lucrul cel mai blând din lume.",
+        "ilie4": "Calul cel bătrân n-a vrut să-și mănânce jarul în seara asta. A stat cu capul spre creastă până s-a răcit soba. Am stat cu el. Niciunul n-a scos o vorbă. A fost o seară bună.",
+        "ilie5": "Basmele Doinei sunt mai adevărate decât telescopul meu. Telescopul îmi spune unde e soarele. Basmele ei îmi spun de ce-i pasă cuiva. N-o să i-o spun niciodată. Ar scrie-o doar într-unul din caietele ei."
+      }
+  },
   "bookOfTales": {
     "title": "Cartea Basmelor",
     "empty": "Încă nu e scris niciun basm în Carte.",
@@ -2367,6 +2403,11 @@
     "regionCaught": "PRINȘI ÎN POKÉDEXUL EI",
     "champion": "CAMPION",
     "noBadges": "Regiunea aceasta nu are insigne de câștigat.",
+    "royale": "RANG ROYALE  {rank}",
+    "royalePoints": "{points} / {of} puncte până la următorul meci",
+    "royaleTicket": "Bilet în mână: mergi la arbitru",
+    "royaleTop": "Vârful Royale Z-A",
+    "royaleEra": "Lumiose",
     "debut": "DEBUT ÎN SALA FAIMEI",
     "debutWhen": "{date}   {time}",
     "runEnded": "JOC TERMINAT",
@@ -2477,6 +2518,11 @@
     "met": "ÎNTÂLNIT",
     "metOn": "ÎNTÂLNIT  {date}",
     "metLine": "Întâlnit {where} la Nv. {level}.",
+    "hatchedLine": "Ieșit din ou {where}.",
+    "came": {
+      "trade": "Primit printr-un schimb, la Nv. {level}.",
+      "stroll": "Întâlnit la o plimbare, la Nv. {level}."
+    },
     "holding": "ȚINE",
     "marks": "SEMNE",
     "noneSet": "Niciunul",
@@ -2569,7 +2615,14 @@
     "streak": "ȘIR",
     "hooks": "AGĂȚATE",
     "steps": "PAȘI",
-    "starRaid": { "felled": "ÎNVINȘI", "count": "{felled}/{goal}", "clock": "TIMP" }
+    "starRaid": { "felled": "ÎNVINȘI", "count": "{felled}/{goal}", "clock": "TIMP" },
+    "royale": { "rank": "RANG", "points": "PUNCTE", "count": "{points}/{threshold}", "tonight": "CARTEA NOPȚII",
+      "card": { "onetype": "Un singur tip", "nohit": "Nicio lovitură", "threeturns": "În trei ture" } }
+  },
+  "royale": {
+    "won": "Royale: +{points} puncte.",
+    "wonWithCard": "Royale: +{points} puncte și +{bonus} pentru cartea nopții!",
+    "ticket": "Ai câștigat un bilet de promovare!"
   },
   "riftToast": {
     "opened": "S-a deschis o ruptură pe {place}! Se închide în ora asta.",
@@ -2891,6 +2944,12 @@
   },
   "hatching": {
     "eggWatch": "PAZA OULUI",
+    "watch": {
+      "soon": "Se aud sunete dinăuntru! O să eclozeze din clipă în clipă!",
+      "near": "Se clatină din când în când. Nu mai e mult până eclozează.",
+      "notYet": "Oare ce o fi înăuntru? Nu pare încă gata să eclozeze.",
+      "long": "Se pare că Oul acesta mai are mult până să eclozeze."
+    },
     "hatched": "{species} a ieșit din Ou!"
   },
   "ceremony": {
@@ -2902,7 +2961,11 @@
     "trainer": "ANTRENOR ORIGINAL",
     "metAlong": "Întâlnit pe drum.",
     "hatchedAt": "Eclozat: {place}.",
-    "metAt": "Întâlnit: {place}, la Nv. {level}."
+    "metAt": "Întâlnit: {place}, la Nv. {level}.",
+    "came": {
+      "trade": "Primit printr-un schimb, la Nv. {level}.",
+      "stroll": "Întâlnit la o plimbare, la Nv. {level}."
+    }
   },
   "creditsRoll": {
     "level": "Nv. {level}",
@@ -3777,6 +3840,10 @@
       "festivalGarland": { "sender": "Orașul Hau'oli", "title": "Zilele Ghirlandelor", "card": "O perlă pentru ghirlanda pe care o împletești la anul. Dansează o poză pentru noi!" },
       "festivalWoolFair": { "sender": "Wedgehurst", "title": "Târgul Lânii", "card": "Din fântâna dorințelor de la târg: o monedă care s-a întors strălucind." },
       "festivalSheafFeast": { "sender": "Satul Jubilife", "title": "Ospățul Snopilor", "card": "Prima sămânță din snopii de anul acesta, păstrată pentru câmpul de la anul." },
+      "festivalMartisor": { "sender": "Ochișoara", "title": "Mărțișorul", "card": "Un șnur alb și roșu pentru primele zile de primăvară și un clopoțel ca să țină norocul." },
+      "festivalDragobete": { "sender": "Voioasa", "title": "Dragobetele", "card": "Ziua în care păsările își aleg perechea. Un solz care strălucește ca o făgăduială." },
+      "festivalSanziene": { "sender": "Chipeana", "title": "Sânzienele", "card": "Din noaptea zânelor pe pajiști: o pană pe care a scăpat-o una dintre ele." },
+      "festivalMaskDances": { "sender": "Șindrilești", "title": "Jocul măștilor", "card": "Mascații au trecut pe la fiecare casă. Unul dintre ei a lăsat asta la ușa ta." },
       "easter": { "sender": "Curierii de Cadouri", "title": "Paștele", "card": "Un ou care aduce noroc, cum fac ouăle în vremea asta a anului." },
       "christmas": { "sender": "Curierii de Cadouri", "title": "Crăciunul", "card": "O stea pentru vârful bradului. Crăciun fericit!" },
       "valentine": { "sender": "cineva", "title": "O felicitare fără nume", "card": "Mă gândesc la tine." }
@@ -4121,6 +4188,21 @@
     "dugUpGrown": "Ai dezgropat {sphere}: mărimea {size}. A crescut cu {grew}!",
     "nothingAnswers": "Nu răspunde nimic prin preajmă...",
     "feetFree": "Picioarele te ascultă din nou.",
+    "trapHint": {
+      "hole": "Întoarce-te încoace și încolo ca să ieși!",
+      "smoke": "Șterge fumul cu săgețile!",
+      "rock": "Sparge bolovanul!",
+      "bubbles": "Sparge bulele!",
+      "leaves": "Ține apăsat butonul ca să sufli frunzele!",
+      "fire": "Ține apăsat butonul ca să stingi flacăra dintr-o suflare!",
+      "steering": "Care direcție e care?"
+    },
+    "alertCall": {
+      "hello": "Alo! E cineva acolo?",
+      "goodbye": "La revedere tuturor!",
+      "union": "Ne vedem în Sala Uniunii?",
+      "over": "Aici! Vino încoace!"
+    },
     "gotFree": "Ai scăpat din capcană!",
     "sphereBuried": "{sphere} de mărimea {size} a fost îngropată.",
     "trapSet": "{trap} a fost pusă.",
@@ -7865,6 +7947,7 @@
         "coarseSalt": "Sare Grunjoasă",
         "frostCrystal": "Cristal de Chiciură",
         "riverClay": "Argilă de Râu",
+        "frescoFlake": "Fulg de Frescă",
         "flour": "Făină", "rice": "Orez", "beans": "Fasole", "potatoes": "Cartofi", "onions": "Ceapă",
         "cheese": "Brânză", "butter": "Unt", "oats": "Ovăz", "tomatoes": "Roșii", "spices": "Mirodenii"
       },
@@ -7917,6 +8000,7 @@
         "coarseSalt": "Cristale de sare grunjoasă de la linia mareei.",
         "frostCrystal": "Un cristal de chiciură găsit unde zăpada stă adâncă.",
         "riverClay": "Argilă fină care își păstrează forma când se usucă.",
+        "frescoFlake": "Un fulg de tencuială pictată veche de pe zidul Zugravei, cu albastrul încă viu. Maicile îl dau în semn de mulțumire.",
         "flour": "Un sac de făină fină, pentru lipii și aluat.",
         "rice": "O pungă de orez cu bob scurt, care se lipește când fierbe.",
         "beans": "Fasole uscată, care se înmoaie încet în oală.",
@@ -8450,6 +8534,40 @@
       "Hollow": "Grota zilei",
       "Peak": "Culmea zilei"
     }
+  },
+  "calus": {
+    "title": "CĂLUȘUL",
+    "danced": "PAȘI",
+    "tally": "{hits} / {needed}",
+    "how": {
+      "steps": "Stânga și dreapta bat pasul, sus e săritura, jos e pocnetul călcâielor.",
+      "beat": "Joacă fiecare pas când ajunge la linia aurie, pe bătaia lui.",
+      "pass": "Joacă {needed} din cei {beats} de pași ca să treci."
+    },
+    "start": "Joacă",
+    "giveUp": "Oprește",
+    "passed": "JUCAT!",
+    "failed": "PE LÂNGĂ RITM",
+    "passedLine": "{hits} pași jucați. Toma bate din palme.",
+    "failedLine": "{hits} pași jucați, trebuiau {needed}.",
+    "goOn": "Mai departe"
+  },
+  "choir": {
+    "title": "CORUL",
+    "inTime": "ÎN RITM",
+    "tally": "{hits} / {needed}",
+    "how": {
+      "voices": "Stânga dă intrarea vocilor joase, sus celor mijlocii, dreapta celor înalte.",
+      "beat": "Dă fiecare intrare când ajunge la linia albă, pe bătaia ei.",
+      "pass": "Dă {needed} din cele {cues} de intrări ca să ții corul în ritm."
+    },
+    "start": "Începe",
+    "giveUp": "Oprește",
+    "passed": "BRAVO!",
+    "failed": "PE LÂNGĂ RITM",
+    "passedLine": "{hits} intrări date. Lavinia zâmbește din culise.",
+    "failedLine": "{hits} intrări date, trebuiau {needed}.",
+    "goOn": "Mai departe"
   },
   "loopCatch": {
     "title": "PRINDEREA ÎN BUCLĂ",

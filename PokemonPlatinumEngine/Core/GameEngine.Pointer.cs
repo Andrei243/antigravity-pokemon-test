@@ -58,7 +58,8 @@ public partial class GameEngine
                 clickHeld = true;
             }
             // A click on the field's ground walks there, in a region that moves in eight ways or freely (plan 30 · FM11)
-            if (frame.Click && target == null && onThePicture) ClickOnTheField(frame.At);
+            // (on a canvas of another shape the field runs on into the bars round the safe area, and is clicked there too)
+            if (frame.Click && target == null && (onThePicture || frame.OnTheCanvas)) ClickOnTheField(frame.At, frame.Canvas);
             if (frame.RightClick) pressed |= Bit(RightClickAction());
             if (frame.Wheel > 0f) pressed |= Bit(GameAction.Up);
             else if (frame.Wheel < 0f) pressed |= Bit(GameAction.Down);
@@ -128,6 +129,8 @@ public partial class GameEngine
             // The Book of Tales' two arrows turn its pages (plan 46 · CP12)
             case GameState.BookOfTales:
                 return new Pointable(flow.BookOfTalesScreen.HitTest, flow.BookOfTalesScreen.PointAt, flow.BookOfTalesScreen.Press);
+            case GameState.Notes:
+                return new Pointable(flow.NotesScreen.HitTest, flow.NotesScreen.PointAt, flow.NotesScreen.Press);
             case GameState.Evolution:
                 return new Pointable(flow.EvolutionScreen.HitTest, flow.EvolutionScreen.PointAt);
             // The body between kits: a click hurries it, as A does (plan 30)
@@ -135,6 +138,12 @@ public partial class GameEngine
                 return Pointable.ReadsOn;
             // The loop catch (plan 44 · SD10): a click reads on past its brief and its end; the try itself reads the button held
             case GameState.Loop when flow.LoopScreen.Phase != LoopPhase.Playing:
+                return Pointable.ReadsOn;
+            // Toma's căluș (plan 46 · CP23): a click reads on past its brief and its end; the dance is the stick's
+            case GameState.Calus when flow.CalusScreen.Phase != CalusPhase.Dancing:
+                return Pointable.ReadsOn;
+            // Lavinia's choir (plan 46 · CP24): a click reads on past its brief and its end; the song is the stick's
+            case GameState.Choir when flow.ChoirScreen.Phase != ChoirPhase.Singing:
                 return Pointable.ReadsOn;
             // The card-flip table (plan 42 · PS3)
             case GameState.Cabinet:

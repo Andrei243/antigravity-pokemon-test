@@ -134,6 +134,52 @@ public class RunRestrictionTests
         Assert.True(plain.GivePokemon(Mon("Starly", 4)));
     }
 
+    private static void Play(HeadlessScriptHost host, string source)
+    {
+        var library = ScriptLibrary.FromSources(("test", source), ("common", ""));
+        var runner = new ScriptRunner(library, host);
+        runner.Start(library.All.First(s => s.File == "test"));
+        runner.RunToEnd();
+    }
+
+    [Theory]
+    [InlineData("Togepi", false)]
+    [InlineData("Ponyta", true)]
+    public void AMonotypeBoxesAGiftEggOfAnotherTypeAsItIsGiven(string species, bool onTheTeam)
+    {
+        // The user's ruling of 2026-12-14 (A1): an Egg the run's type isn't on goes to the PC as it is given, where it
+        // can never hatch, as a gift of another type does; one of the type rides on the team as ever
+        var host = new HeadlessScriptHost { Rules = new RunRules { Monotype = PokemonType.Fire } };
+        host.Party.Add(Mon("Chimchar", 5));
+        Play(host, $$"""
+            script S
+              giveegg "{{species}}"
+            """);
+        var egg = onTheTeam ? host.Party.Members[1] : Assert.Single(host.Box);
+        Assert.True(egg.IsEgg);
+        Assert.Equal(species, egg.Species.Name);
+        Assert.Equal(onTheTeam ? 2 : 1, host.Party.Count);
+        Assert.Equal(onTheTeam ? 0 : 1, host.Box.Count);
+    }
+
+    [Fact]
+    public void AMonotypeBoxesTheDayCaresEggOfAnotherTypeAsItIsGiven()
+    {
+        // A Gyarados and a Ditto give a Magikarp's Egg, which a Flying run doesn't keep (A1)
+        var host = new HeadlessScriptHost { Rules = new RunRules { Monotype = PokemonType.Flying } };
+        host.Party.Add(Mon("Starly", 5));
+        host.DayCare.Restore(new (Pokemon?, int)[] { (Mon("Gyarados", 30), 0), (Mon("Ditto", 30), 0) }, 0x00070005, 0);
+        Play(host, """
+            script S
+              daycare egg
+            """);
+        Assert.Equal("Starly", Assert.Single(host.Party.Members).Species.Name);
+        var egg = Assert.Single(host.Box);
+        Assert.True(egg.IsEgg);
+        Assert.Equal("Magikarp", egg.Species.Name);
+        Assert.False(host.DayCare.HasEgg);
+    }
+
     [Fact]
     public void ThePcWithdrawsOnlyWhatTheMonotypeAllows()
     {

@@ -34,16 +34,44 @@
   "solids": [
     { "name": "Pescărușa's Pokémon Center", "min": [1300, 3, 840], "max": [1316, 11, 856], "building": { "kind": "pokemoncenter", "town": "coast" } },
     { "name": "Pescărușa Gym", "min": [1338, 3, 836], "max": [1366, 14, 860], "building": { "kind": "gym", "town": "coast" } },
-    { "name": "the old casino", "min": [1414, 3, 898], "max": [1450, 15, 924], "building": { "kind": "hall", "town": "coast" } },
+    { "name": "the old casino", "min": [1414, 3, 898], "max": [1450, 15, 922.4] },
+    { "name": "the old casino's centre", "min": [1426.2, 3, 922.4], "max": [1437.8, 15, 924] },
     { "name": "the lighthouse at the quay's end", "min": [1466, 3, 806], "max": [1474, 26, 814], "building": { "kind": "lighthouse", "town": "coast" } },
     { "name": "a block by the square, west", "min": [1380, 3, 836], "max": [1396, 17, 852], "building": { "kind": "house", "town": "coast", "storeys": 4 } },
     { "name": "a block by the square, east", "min": [1404, 3, 836], "max": [1420, 17, 852], "building": { "kind": "house", "town": "coast", "storeys": 4 } },
     { "name": "a block on the promenade, west", "min": [1300, 3, 896], "max": [1316, 17, 912], "building": { "kind": "house", "town": "coast", "storeys": 4 } },
-    { "name": "a block on the promenade", "min": [1326, 3, 896], "max": [1342, 17, 912], "building": { "kind": "house", "town": "coast", "storeys": 4 } }
+    { "name": "a block on the promenade", "min": [1326, 3, 896], "max": [1342, 17, 912], "building": { "kind": "house", "town": "coast", "storeys": 4 } },
+    // (plan 46, the CP fixes) the harbour: the quay walls' tops level with the town and their kerbs, and the jetty's deck
+    // (each inside its monument, so drawn by it)
+    { "name": "the quay wall, north", "min": [1478, -3, 832], "max": [1482, 4, 876] },
+    { "name": "the quay wall's kerb, north", "min": [1481.3, 4, 832], "max": [1482, 4.3, 876] },
+    { "name": "the quay wall, south", "min": [1478, -3, 880], "max": [1482, 4, 926] },
+    { "name": "the quay wall's kerb, south", "min": [1481.3, 4, 880], "max": [1482, 4.3, 926] },
+    { "name": "the jetty's deck", "min": [1478, 3.75, 876], "max": [1500, 4, 880] }
+  ],
+  // (plan 46, the CP fixes) the old casino in the capital's limestone (style guide, "The coast and the delta"), and the
+  // harbour: a quay wall standing in the deepened basin, a jetty out into it, bollards on the quay, fishing boats moored
+  "monuments": [
+    { "name": "the old casino", "kind": "casino", "min": [1414, 3, 898], "max": [1450, 22, 924] },
+    { "name": "the quay wall, north", "kind": "quayWall", "min": [1478, -3, 832], "max": [1482, 4.3, 876], "faces": "right" },
+    { "name": "the quay wall, south", "kind": "quayWall", "min": [1478, -3, 880], "max": [1482, 4.3, 926], "faces": "right" },
+    { "name": "the jetty", "kind": "jetty", "min": [1478, -3, 876], "max": [1500, 4, 880] },
+    { "name": "a bollard", "kind": "bollard", "min": [1480.3, 4, 840.7], "max": [1480.9, 4.8, 841.3] },
+    { "name": "a bollard", "kind": "bollard", "min": [1480.3, 4, 852.7], "max": [1480.9, 4.8, 853.3] },
+    { "name": "a bollard", "kind": "bollard", "min": [1480.3, 4, 864.7], "max": [1480.9, 4.8, 865.3] },
+    { "name": "a bollard", "kind": "bollard", "min": [1480.3, 4, 873.7], "max": [1480.9, 4.8, 874.3] },
+    { "name": "a bollard", "kind": "bollard", "min": [1480.3, 4, 882.2], "max": [1480.9, 4.8, 882.8] },
+    { "name": "a bollard", "kind": "bollard", "min": [1480.3, 4, 893.7], "max": [1480.9, 4.8, 894.3] },
+    { "name": "a bollard", "kind": "bollard", "min": [1480.3, 4, 905.7], "max": [1480.9, 4.8, 906.3] },
+    { "name": "a bollard", "kind": "bollard", "min": [1480.3, 4, 917.7], "max": [1480.9, 4.8, 918.3] },
+    { "name": "the boatman's boat", "kind": "boat", "min": [1484, 0, 881], "max": [1492, 1.6, 883.8] },
+    { "name": "a fishing boat by the jetty", "kind": "boat", "min": [1487, 0, 872.2], "max": [1494, 1.6, 874.8], "faces": "up" },
+    { "name": "a fishing boat moored off the quay", "kind": "boat", "min": [1491, 0, 896], "max": [1494, 1.6, 905], "faces": "right" },
+    { "name": "a fishing boat moored off the quay, north", "kind": "boat", "min": [1494, 0, 850], "max": [1497, 1.6, 858], "faces": "left" }
   ],
   "people": [
     {
-      "name": "boatman_quay", "at": [1468, 4, 884], "yaw": 270, "look": "fisherman", "displayName": "Fisherman Ion",
+      "name": "boatman_quay", "at": [1479.6, 4, 884], "yaw": 270, "look": "fisherman", "displayName": "Fisherman Ion",
       "script": "BoatHome"
     },
     {
@@ -63,6 +91,18 @@
       "name": "girl_promenade", "at": [1380, 4, 934], "yaw": 0, "look": "lass", "displayName": "Girl",
       "lines": ["At night something moves about in the casino's card room. Grandad says it's a house sprite and we should leave it a biscuit."],
       "moves": "wander", "radius": 4
+    },
+    // (plan 46 · CP19, its second sitting) a Champion crossing from Paldea: Doina on the quay with a crate of books off the
+    // same ship, for the length of the landing's scene (pescarusa.txt's OnEnter)
+    {
+      "name": "doina_quay", "at": [1462, 4, 880], "yaw": 90, "look": "doina", "displayName": "Professor Lupescu",
+      "lines": ["..."], "shownBy": "FLAG_CARPATHIA_DOINA_AT_QUAY"
+    },
+    // (plan 46 · CP27, its third sitting) A-5, the remnants: after the Hall of Fame a Stiller in ordinary clothes carrying
+    // back to the quay's stalls the clocks his team bought, saying nothing (pescarusa.txt narrates)
+    {
+      "name": "remnant_quay", "at": [1460, 4, 852], "yaw": 90, "look": "middle_aged_man", "displayName": "Man with a Crate",
+      "script": "RemnantQuay", "shownBy": "CarpathiaHallOfFame"
     }
   ],
   "trees": [

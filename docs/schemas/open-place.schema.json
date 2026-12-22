@@ -332,6 +332,12 @@
             "items": {
               "$ref": "#/properties/zones/items/properties/slots/items"
             }
+          },
+          "openedBy": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -788,7 +794,29 @@
               "Well",
               "Cart",
               "Fence",
-              "Haystack"
+              "Haystack",
+              "StoneCircle",
+              "SunDisc",
+              "CarvedBlock",
+              "Casino",
+              "QuayWall",
+              "Jetty",
+              "Bollard",
+              "Boat",
+              "Reeds",
+              "FairyRing",
+              "StoneWall",
+              "Hedge",
+              "MarketStall",
+              "Arcade",
+              "StationClock",
+              "Signpost",
+              "WashingLine",
+              "Planter",
+              "FrescoScene",
+              "FrescoBlank",
+              "WallRoots",
+              "CarvedGate"
             ]
           },
           "min": {
@@ -809,6 +837,18 @@
               "Up",
               "Left",
               "Right"
+            ]
+          },
+          "hiddenBy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shownBy": {
+            "type": [
+              "string",
+              "null"
             ]
           }
         },

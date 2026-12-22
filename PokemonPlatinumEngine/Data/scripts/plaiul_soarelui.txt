@@ -59,3 +59,42 @@ label After
   hide ilie_stall
   endscene
   end
+
+
+# After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7 and section 9): the old horse at noon in
+# its empty stall, once Ilie's notes have been read to their last page (A-1). It eats embers from the player's hand and
+# then battles, at 68, catchable; beaten or run from, it comes back to the stall another noon.
+script EmptyStall
+  if not flag CarpathiaHallOfFame end
+  if flag FLAG_CARPATHIA_NAZDRAVAN_CAUGHT end
+  # met once a day: back at its hour tomorrow if run from, lost to or beaten
+  if flag FLAG_DAILY_CARPATHIA_NAZDRAVAN_GONE end
+  if not flag FLAG_CARPATHIA_READ_ILIES_NOTES end
+  if not time day end
+  scene "The horse that eats embers"
+  letterbox on
+  camera look the_stall 1.2
+  text "The stall is empty, the ember pail kicked over where it fell. At noon the burnt hoofprints in the boards are smoking, as if they had just been made."
+  effect ripple 0 0 1.2
+  cry "Nazdravan"
+  setflag FLAG_CARPATHIA_NAZDRAVAN_DOWN
+  show nazdravan_stall
+  effect burst 0 0
+  text "Wings of flame fold down out of the sun, and the old horse is in its stall again. It puts its nose in your hand. You find you are holding a glowing ember, and it eats it."
+  letterbox off
+  wildbattle "Nazdravan" 68 canlose
+  setflag FLAG_DAILY_CARPATHIA_NAZDRAVAN_GONE
+  clearflag FLAG_CARPATHIA_NAZDRAVAN_DOWN
+  hide nazdravan_stall
+  camera release 0.6
+  if result == 3 goto NazdravanCaught
+  if result == 1 setflag FLAG_CARPATHIA_NAZDRAVAN_MET
+  text "The horse spreads its wings and goes up into the sun. The hoofprints smoke a while longer. It will come back to the stall another noon."
+  endscene
+  end
+label NazdravanCaught
+  setflag FLAG_CARPATHIA_NAZDRAVAN_MET
+  setflag FLAG_CARPATHIA_NAZDRAVAN_CAUGHT
+  text "The stall is quiet. A last ember in the pail glows, and goes out."
+  endscene
+  end
