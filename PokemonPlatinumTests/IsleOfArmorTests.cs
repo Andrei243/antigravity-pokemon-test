@@ -40,7 +40,7 @@ public class IsleOfArmorTests
         Assert.NotSame(maps[0].Land, maps[1].Land);
         Assert.DoesNotContain(maps[1].Land!.Chunks, c => c.X is < -6 or > 5 || c.Z is < -6 or > 5);
         // A region of one folder has that one alone, and one that isn't open none
-        Assert.Single(OpenRegions.FoldersOf(RegionDatabase.Get(RegionDatabase.Paldea)!));
+        Assert.Single(OpenRegions.FoldersOf(RegionDatabase.Get(RegionDatabase.Carpathia)!));
         Assert.Empty(OpenRegions.FoldersOf(RegionDatabase.Get(RegionDatabase.Sinnoh)!));
         // A line said on the isle is Galar's, for the voices
         Assert.Equal("galar", VoiceCatalogue.RegionOf("script:armor_fields_of_honor.TheRival#0.0"));

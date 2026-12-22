@@ -1,0 +1,96 @@
+{
+  // Mossui Town (plan 34 · PD10): the valley's one town, in the south where the bus road comes out of its tunnel. The
+  // community centre, whose caretaker lodges the academy's students and sees to their teams, the shop, and the house of
+  // Carmine and Kieran's grandparents stand round a paved square; east are the orchards, west the Barrens, north Loyalty
+  // Plaza. Carmine waits at the head of the bus road the first time. Our own town and words on the original's beats
+  // (docs/mechanics/rulings.md, "Kitakami"). Scripts: Data/scripts/kitakami_mossui_town.txt
+  "markers": [
+    { "name": "kitakami_bus_stop", "at": [0.5, 3.4, 136], "yaw": 180 },
+    { "name": "mossui_square", "at": [1, 3.4, 104], "yaw": 180 },
+    { "name": "mossui_centre_door", "at": [26, 3.4, 100], "yaw": 0 },
+    { "name": "mossui_shop_door", "at": [-26, 3.4, 99.5], "yaw": 0 },
+    { "name": "mossui_house_door", "at": [26, 3.4, 105.5], "yaw": 180 },
+    { "name": "mossui_north", "at": [0, 3.53, 76], "yaw": 180 }
+  ],
+  "doors": [
+    { "name": "mossui_centre_door", "box": {"min": [25.0, 2.9, 97], "max": [27.0, 6.4, 98]}, "room": "Kitakami_CommunityCenter", "at": [7, 9], "facing": "up", "out": "mossui_centre_door" },
+    { "name": "mossui_shop_door", "box": {"min": [-27.0, 2.9, 96], "max": [-25.0, 6.4, 97]}, "room": "Kitakami_Shop", "at": [5, 8], "facing": "up", "out": "mossui_shop_door" },
+    { "name": "mossui_house_door", "box": {"min": [25.0, 2.9, 108], "max": [27.0, 6.4, 109]}, "room": "Kitakami_GrandparentsHouse", "at": [5, 8], "facing": "up", "out": "mossui_house_door" }
+  ],
+  "triggers": [
+    { "name": "the_sister_at_the_gate", "box": {"min": [-7, 2, 121], "max": [8, 8, 125]}, "script": "TheSister", "var": "VAR_PALDEA_KITAKAMI", "value": 1 }
+  ],
+  "solids": [
+    { "name": "Mossui Town's community centre", "min": [18, 3.1, 84], "max": [34, 10.4, 97], "building": {"kind": "hall", "town": "heritage", "sign": "COMMUNITY CENTER"} },
+    { "name": "Mossui Town's shop", "min": [-32, 3.1, 87], "max": [-20, 8.4, 96], "building": {"kind": "shop", "town": "heritage", "sign": "SHOP"} },
+    { "name": "the grandparents' house", "min": [20, 3.1, 109], "max": [32, 8.4, 118], "building": {"kind": "house", "town": "heritage", "faces": "up"} },
+    { "name": "a farmer's house", "min": [-33, 3.1, 107], "max": [-22, 8.4, 116], "building": {"kind": "house", "town": "farm", "faces": "up"} },
+    { "name": "a house by the north way", "min": [-29, 3.1, 72], "max": [-19, 8.4, 80], "building": {"kind": "house", "town": "heritage"} },
+    { "name": "another house by the north way", "min": [12, 3.11, 71], "max": [22, 8.41, 79], "building": {"kind": "house", "town": "farm"} },
+    { "name": "a barn by the bus road", "min": [-31, 3.09, 121], "max": [-20, 9.39, 129], "building": {"kind": "warehouse", "town": "farm", "faces": "up"} },
+    { "name": "the bus stop", "min": [6.4, 3.21, 134.7], "max": [8.4, 5.61, 139.3] },
+    { "name": "the academy's bus", "min": [-5.85, 3.38, 132.8], "max": [-3.35, 6.38, 141.2] },
+    { "name": "the works' barrier in the tunnel", "min": [-3.2, 3.4, 151.8], "max": [3.2, 4.6, 152.2] },
+    { "name": "the town's well", "min": [-8.0, 3.4, 105.0], "max": [-6.0, 4.6, 107.0] },
+    { "name": "the apple stall", "min": [7.7, 3.4, 89.9], "max": [11.3, 4.6, 91.7] },
+    { "name": "the pickle stall", "min": [-9.8, 3.4, 89.9], "max": [-6.2, 4.6, 91.7] },
+    { "name": "a lamp at the square", "min": [-12.15, 3.4, 96.85], "max": [-11.85, 6.4, 97.15] },
+    { "name": "another lamp at the square", "min": [13.45, 3.4, 103.85], "max": [13.75, 6.4, 104.15] },
+    { "name": "a lamp at the bus stop", "min": [4.85, 3.4, 132.45], "max": [5.15, 6.4, 132.75] },
+    { "name": "a bench at the square", "min": [6.0, 3.4, 110.25], "max": [8.0, 4.0, 110.95] },
+    { "name": "another bench at the square", "min": [-12.35, 3.4, 91.0], "max": [-11.65, 4.0, 93.0] },
+    { "name": "a cart of hay", "min": [-17.8, 3.4, 120.5], "max": [-16.2, 5.0, 123.5] },
+    { "name": "a hedge by the grandparents' house", "min": [16.9, 3.4, 109.5], "max": [17.9, 4.7, 117.5] },
+    { "name": "a planter by the community centre", "min": [19.55, 3.4, 97.95], "max": [20.45, 4.4, 98.85] },
+    { "name": "another planter by the community centre", "min": [31.55, 3.4, 97.95], "max": [32.45, 4.4, 98.85] },
+    { "name": "a wall by the shop", "min": [-37.3, 3.21, 87.0], "max": [-36.7, 4.31, 97.0] }
+  ],
+  "monuments": [
+    { "name": "the bus stop", "kind": "busShelter", "min": [6.2, 3.21, 134.5], "max": [8.6, 6.21, 139.5], "faces": "left" },
+    { "name": "the academy's bus", "kind": "countryBus", "min": [-5.85, 3.38, 132.8], "max": [-3.35, 6.38, 141.2], "faces": "right" },
+    { "name": "the works' barrier in the tunnel", "kind": "fence", "min": [-3.2, 3.4, 151.8], "max": [3.2, 4.6, 152.2] },
+    { "name": "the lanterns over the head of the bus road", "kind": "lanternLine", "min": [-5.0, 3.4, 118.7], "max": [6.0, 7.4, 119.3] },
+    { "name": "the lanterns at the square's north", "kind": "lanternLine", "min": [-5.0, 3.41, 86.7], "max": [7.0, 7.41, 87.3] },
+    { "name": "the lanterns at the square's west", "kind": "lanternLine", "min": [-14.3, 3.4, 102.5], "max": [-13.7, 7.0, 111.5], "faces": "left" },
+    { "name": "the town's well", "kind": "well", "min": [-8.2, 3.4, 104.8], "max": [-5.8, 6.2, 107.2] },
+    { "name": "the apple stall", "kind": "marketStall", "min": [7.6, 3.4, 89.6], "max": [11.4, 6.1, 92.0] },
+    { "name": "the pickle stall", "kind": "marketStall", "min": [-9.9, 3.4, 89.6], "max": [-6.1, 6.1, 92.0] },
+    { "name": "a lamp at the square", "kind": "lamp", "min": [-12.4, 3.4, 96.6], "max": [-11.6, 7.0, 97.4] },
+    { "name": "another lamp at the square", "kind": "lamp", "min": [13.2, 3.4, 103.6], "max": [14.0, 7.0, 104.4] },
+    { "name": "a lamp at the bus stop", "kind": "lamp", "min": [4.6, 3.4, 132.2], "max": [5.4, 7.0, 133.0] },
+    { "name": "a bench at the square", "kind": "bench", "min": [6.0, 3.4, 110.2], "max": [8.0, 4.4, 111.0], "faces": "up" },
+    { "name": "another bench at the square", "kind": "bench", "min": [-12.4, 3.4, 91.0], "max": [-11.6, 4.4, 93.0], "faces": "right" },
+    { "name": "a washing line behind the farmer's house", "kind": "washingLine", "min": [-31.0, 3.4, 118.8], "max": [-25.0, 5.5, 119.2] },
+    { "name": "a cart of hay", "kind": "cart", "min": [-17.9, 3.4, 120.3], "max": [-16.1, 5.6, 123.7], "faces": "right" },
+    { "name": "a hedge by the grandparents' house", "kind": "hedge", "min": [16.9, 3.4, 109.5], "max": [17.9, 4.7, 117.5], "faces": "left" },
+    { "name": "a planter by the community centre", "kind": "planter", "min": [19.5, 3.4, 97.9], "max": [20.5, 4.8, 98.9] },
+    { "name": "another planter by the community centre", "kind": "planter", "min": [31.5, 3.4, 97.9], "max": [32.5, 4.8, 98.9] },
+    { "name": "a wall by the shop", "kind": "stoneWall", "min": [-37.3, 3.21, 87.0], "max": [-36.7, 4.31, 97.0], "faces": "left" }
+  ],
+  "people": [
+    { "name": "carmine_gate", "at": [0.5, 3.4, 117.5], "yaw": 0, "look": "carmine", "displayName": "Carmine", "script": "TheSister", "shownBy": "FLAG_PALDEA_CARMINE_AT_GATE" },
+    { "name": "kieran_gate", "at": [4, 3.4, 115.4], "yaw": 340, "look": "kieran", "displayName": "Kieran", "shownBy": "FLAG_PALDEA_CARMINE_AT_GATE", "lines": ["Um... my sister wants to talk to you first. Sorry. She always does."] },
+    { "name": "kieran_square", "at": [1, 3.4, 107], "yaw": 0, "look": "kieran", "displayName": "Kieran", "script": "KieranSquare", "shownBy": "FLAG_PALDEA_KIERAN_IN_SQUARE" },
+    { "name": "kitakami_driver", "at": [3.4, 3.4, 140.5], "yaw": 270, "look": "worker", "displayName": "Bus Driver", "script": "Driver" },
+    { "name": "mossui_apple_seller", "at": [9.5, 3.4, 88.8], "yaw": 0, "look": "lady", "displayName": "Stallholder", "lines": ["Three kinds of apple in this valley, and every family swears by a different one. Don't ask in the square unless you've an hour."] },
+    { "name": "mossui_old_man", "at": [-10, 3.4, 103.6], "yaw": 40, "look": "gentleman", "displayName": "Old Man", "lines": ["When I was small we wore the masks every festival night. So the ogre would take us for friends, my gran said. I never slept in mine."] },
+    { "name": "mossui_child", "at": [5, 3.4, 101], "yaw": 270, "look": "school_kid_f", "displayName": "Girl", "moves": "wander", "radius": 3, "lines": ["I saw a green face up by the mountain once! Nobody believes me. Well, one boy does."] },
+    { "name": "mossui_farmer", "at": [-16, 3.4, 113], "yaw": 120, "look": "worker", "displayName": "Farmer", "lines": ["The bus comes twice a week if the tunnel's dry. We get letters, tea, and now and then a student with too many bags."] },
+    { "name": "mossui_dog", "at": [-13, 3.4, 113.6], "yaw": 60, "species": "Poochyena", "displayName": "Poochyena", "lines": ["Poochyena wags its tail at your bag. It can smell the sandwich."] }
+  ],
+  "trees": [
+    { "at": [-38, 108], "kind": "round", "size": 1.0 },
+    { "at": [38, 104], "kind": "round", "size": 1.0 },
+    { "at": [-38, 124], "kind": "pine", "size": 1.1 },
+    { "at": [14, 124], "kind": "round", "size": 0.9 },
+    { "at": [22, 128], "kind": "pine", "size": 1.0 },
+    { "at": [36, 124], "kind": "round", "size": 1.1 },
+    { "at": [-14, 82], "kind": "round", "size": 0.8 },
+    { "at": [28, 74], "kind": "round", "size": 1.0 },
+    { "at": [-36, 76], "kind": "round", "size": 1.0 }
+  ],
+  "groves": [
+    { "name": "the wood over the tunnel", "polygon": [[-80, 166], [-10, 170], [-10, 190], [-90, 190]], "spacing": 7, "fill": 0.75, "pines": 0.6, "size": [0.9, 1.4], "seed": 1001 },
+    { "name": "the wood east of the tunnel", "polygon": [[10, 170], [90, 166], [100, 190], [10, 190]], "spacing": 7, "fill": 0.75, "pines": 0.6, "size": [0.9, 1.4], "seed": 1002 }
+  ]
+}

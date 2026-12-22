@@ -1,0 +1,63 @@
+{
+  // Chilling Waterhead (plan 34 · PD10): the cold spring in the valley's north that its one river comes out of, sand and reeds
+  // round it. Our own place
+  "markers": [
+    { "name": "chilling_waterhead", "at": [20, 6.65, -102], "yaw": 180 }
+  ],
+  "monuments": [
+    { "name": "reeds by the spring, 1", "kind": "reeds", "min": [24.5, 8.57, -117.5], "max": [29.5, 10.27, -114.5] },
+    { "name": "reeds by the spring, 2", "kind": "reeds", "min": [-5.0, 8.4, -133.5], "max": [-1.0, 10.1, -128.5] },
+    { "name": "reeds by the spring, 3", "kind": "reeds", "min": [17.0, 8.4, -140.5], "max": [23.0, 10.1, -137.5] }
+  ],
+  "zones": [
+    {
+      "name": "waterhead_east",
+      "polygon": [[32, -108], [56, -110], [56, -146], [30, -148]],
+      "minY": 3, "maxY": 14,
+      "slots": [
+        { "species": "Swinub", "minLevel": 61, "maxLevel": 63, "weight": 14 },
+        { "species": "Sneasel", "minLevel": 61, "maxLevel": 63, "weight": 10, "time": "Night" },
+        { "species": "Snorunt", "minLevel": 61, "maxLevel": 63, "weight": 12 },
+        { "species": "Wooper", "minLevel": 60, "maxLevel": 62, "weight": 16 },
+        { "species": "Quagsire", "minLevel": 63, "maxLevel": 65, "weight": 5 },
+        { "species": "Poliwag", "minLevel": 60, "maxLevel": 62, "weight": 16 },
+        { "species": "Poliwhirl", "minLevel": 62, "maxLevel": 64, "weight": 8 },
+        { "species": "Chewtle", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Goomy", "minLevel": 61, "maxLevel": 63, "weight": 8, "weather": ["Rain", "Thunderstorm", "Fog"] }
+      ],
+      "rustle": [
+        { "species": "Munchlax", "minLevel": 61, "maxLevel": 63, "weight": 6 },
+        { "species": "Surskit", "minLevel": 60, "maxLevel": 62, "weight": 14 }
+      ],
+      "density": 3, "cap": 5
+    },
+    {
+      "name": "waterhead_shore",
+      "polygon": [[-6, -112], [30, -110], [30, -138], [-6, -138]],
+      "minY": 7, "maxY": 12,
+      "slots": [
+        { "species": "Poliwag", "minLevel": 60, "maxLevel": 62, "weight": 18 },
+        { "species": "Wooper", "minLevel": 60, "maxLevel": 62, "weight": 16 },
+        { "species": "Surskit", "minLevel": 60, "maxLevel": 62, "weight": 16 },
+        { "species": "Masquerain", "minLevel": 63, "maxLevel": 65, "weight": 4 },
+        { "species": "Politoed", "minLevel": 64, "maxLevel": 66, "weight": 2 },
+        { "species": "Cramorant", "minLevel": 62, "maxLevel": 64, "weight": 6 },
+        { "species": "Lotad", "minLevel": 60, "maxLevel": 62, "weight": 12 }
+      ],
+      "density": 2, "cap": 3
+    }
+  ],
+  "people": [
+    { "name": "waterhead_fisher", "at": [24, 8.49, -111], "yaw": 160, "look": "fisherman", "displayName": "Fisherman", "lines": ["Put your hand in. Go on. ...There! Everybody pulls the same face."] }
+  ],
+  "trees": [
+    { "at": [-14, -140], "kind": "pine", "size": 1.2 },
+    { "at": [38, -100], "kind": "pine", "size": 1.1 },
+    { "at": [56, -128], "kind": "pine", "size": 1.2 },
+    { "at": [-14, -100], "kind": "pine", "size": 1.0 },
+    { "at": [2, -146], "kind": "pine", "size": 1.1 }
+  ],
+  "groves": [
+    { "name": "the wood on the northern hills", "polygon": [[-60, -190], [56, -190], [56, -172], [-56, -172]], "spacing": 7, "fill": 0.75, "pines": 0.7, "size": [0.9, 1.4], "seed": 1051 }
+  ]
+}

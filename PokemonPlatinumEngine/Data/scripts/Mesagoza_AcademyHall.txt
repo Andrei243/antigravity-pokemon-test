@@ -87,3 +87,36 @@ label Later
 label Closed
   say "The Academy Ace Tournament is for students who've finished their treasure hunt. Come back once yours is done!"
   end
+
+
+# The school trip to Kitakami (plan 34 · PD10; docs/mechanics/rulings.md, "Kitakami"), once Paldea's Hall of Fame is
+# entered: Briar, a teacher of the school across the sea, leads it. The first ride brings Carmine and Kieran to the head of
+# Mossui Town's bus road; from then on the driver runs both ways. VAR_PALDEA_KITAKAMI is kitakami_mossui_town.txt's count
+script TripTeacher
+  speaker "Briar"
+  say "Oh, good, a face I haven't asked yet! I'm Briar. I teach at a school across the sea, and I'm borrowing a few of your classmates."
+  say "There's a valley called Kitakami, a long way from here, with a tale about an ogre older than any map of it. We go to walk the place and write the tale down."
+  say "And I'm told you walked out of the Great Crater with your notes in order. I'd very much like you on my bus."
+  ask "Go on the school trip to Kitakami?"
+  if no goto Later
+  say "Wonderful! Bring a coat. And whatever you ride on, if it fits in the luggage hold."
+  text "A flight over the sea, a train up the coast, and a small teal bus with a hard seat. Then a long, dark tunnel..."
+  setflag FLAG_PALDEA_KITAKAMI_TRIP
+  setflag FLAG_PALDEA_CARMINE_AT_GATE
+  setvar VAR_PALDEA_KITAKAMI 1
+  warpto "Kitakami" kitakami_bus_stop
+  end
+label Later
+  say "The seat's yours until the bus leaves, and it doesn't leave until I say so. That's the best thing about being the teacher."
+  end
+
+
+script TripDriver
+  speaker kitakami_driver "Bus Driver"
+  ask "Kitakami again? It's a flight, a train and me. Shall we?"
+  if no goto Later
+  warpto "Kitakami" kitakami_bus_stop
+  end
+label Later
+  say "I'll be here. The bus isn't, it's round the back, but I will."
+  end

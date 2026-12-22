@@ -1,0 +1,32 @@
+{
+  // Kitakami (plan 34 · PD10), Paldea's second open map, in a folder of its own as the Isle of Armor is Galar's: its land is
+  // baked by itself, and nothing of the mainland's bake (world3d/paldea) moves for it (OpenRegions.FoldersOf finds it by the
+  // region it names). Our own valley after the original's list of places, shut in by wooded hills all round: Mossui Town in the
+  // south where the bus road comes out of its tunnel, Apple Hills east of it, Reveler's Road up to Kitakami Hall, Loyalty Plaza
+  // under Oni Mountain in the middle with the Crystal Pool at its top, the Timeless Woods north-east, Chilling Waterhead in the
+  // north, whose river runs west through Fellhorn Gorge into Wistful Fields, and Paradise Barrens in the south-west. x runs
+  // east, z south, y up, in metres
+  "region": "Paldea",
+  "mount": true,
+  "chunks": [-6, -6, 5, 5],
+  "baseHeight": 28,
+  "cover": { "shore": 0.5, "highland": 20 },
+  "areas": [
+    { "key": "kitakami_mossui_town", "name": "Mossui Town", "polygon": [[-58, 66], [59, 64], [60, 192], [-57, 192]], "music": "paldea/cortondo" },
+    { "key": "kitakami_apple_hills", "name": "Apple Hills", "polygon": [[59, 65], [192, 66], [192, 192], [60, 192]], "music": "paldea/south_province" },
+    { "key": "kitakami_hall", "name": "Kitakami Hall", "polygon": [[96, 0], [192, 0], [192, 38], [96, 38]], "music": "paldea/medali" },
+    { "key": "kitakami_revelers_road", "name": "Reveler's Road", "polygon": [[44, 20], [66, -9], [192, -9], [192, 66], [59, 65], [36, 66], [36, 36]], "music": "paldea/south_province" },
+    { "key": "kitakami_loyalty_plaza", "name": "Loyalty Plaza", "polygon": [[-58, 26], [36, 26], [36, 66], [-58, 66]], "music": "paldea/south_province" },
+    { "key": "kitakami_crystal_pool", "name": "Crystal Pool", "polygon": [[-11, -51], [27, -51], [27, -13], [-11, -13]], "minY": 30, "music": "paldea/glaseado" },
+    { "key": "kitakami_infernal_pass", "name": "Infernal Pass", "polygon": [[-70, -70], [-38, -70], [-38, -40], [-18, -40], [-18, -22], [-38, -22], [-38, 12], [-70, 12]], "maxY": 11, "music": "paldea/west_province" },
+    { "key": "kitakami_oni_mountain", "name": "Oni Mountain", "polygon": [[-66, -88], [66, -88], [66, 26], [-66, 26]], "music": "paldea/north_province" },
+    { "key": "kitakami_timeless_woods", "name": "Timeless Woods", "polygon": [[60, -192], [192, -192], [192, -9], [66, -9], [66, -88]], "music": "paldea/alfornada" },
+    { "key": "kitakami_chilling_waterhead", "name": "Chilling Waterhead", "polygon": [[-26, -192], [60, -192], [62, -88], [-26, -88]], "music": "paldea/north_province" },
+    { "key": "kitakami_fellhorn_gorge", "name": "Fellhorn Gorge", "polygon": [[-192, -192], [-26, -192], [-26, -88], [-66, -88], [-66, -70], [-192, -70]], "music": "paldea/west_province" },
+    { "key": "kitakami_wistful_fields", "name": "Wistful Fields", "polygon": [[-192, -70], [-66, -70], [-66, 26], [-58, 26], [-58, 72], [-192, 72]], "music": "paldea/south_province" },
+    { "key": "kitakami_paradise_barrens", "name": "Paradise Barrens", "polygon": [[-192, 72], [-58, 72], [-57, 192], [-192, 192]], "music": "paldea/west_province" }
+  ],
+  "maps": [
+    { "name": "Kitakami", "areas": ["kitakami_mossui_town", "kitakami_apple_hills", "kitakami_hall", "kitakami_revelers_road", "kitakami_loyalty_plaza", "kitakami_crystal_pool", "kitakami_infernal_pass", "kitakami_oni_mountain", "kitakami_timeless_woods", "kitakami_chilling_waterhead", "kitakami_fellhorn_gorge", "kitakami_wistful_fields", "kitakami_paradise_barrens"] }
+  ]
+}

@@ -1,0 +1,75 @@
+# Mossui Town's community centre (plan 34 · PD10): the caretaker who lodges the academy's students and sees to their teams,
+# and Briar's exercise, which pairs the player with Kieran. VAR_PALDEA_KITAKAMI is kitakami_mossui_town.txt's count. Our own
+# lines (docs/mechanics/rulings.md, "Kitakami").
+
+
+script OnEnter
+  if var VAR_PALDEA_KITAKAMI == 2 goto Welcome
+  end
+label Welcome
+  scene "Briar's exercise"
+  setflag FLAG_PALDEA_CARMINE_AT_CENTER
+  setflag FLAG_PALDEA_KIERAN_AT_CENTER
+  show carmine_center
+  show kieran_center
+  face caretaker player
+  speaker kitakami_caretaker "Caretaker"
+  say "Ah, that's the last of you! Come in, come in. You've met our Carmine, I hear. The whole square heard."
+  heal
+  face briar_center player
+  speaker "Briar"
+  say "There you are! Now that everybody's in, the exercise. It's very simple, and I'm very proud of it."
+  say "Three boards stand in this valley, and between them they tell the tale of the ogre and the three who drove it off."
+  say "You'll find all three, and you'll find them in pairs: one of you from outside, and one who has lived with the tale all their life."
+  speaker "Carmine"
+  say "I'm not walking anywhere with one of them."
+  speaker "Kieran"
+  say "I will! I mean. I could. If... if that's all right."
+  face kieran_center player
+  emote kieran_center note
+  speaker "Briar"
+  say "Then that's settled! {player} and Kieran. Take your time. A tale that old won't run off."
+  speaker "Kieran"
+  say "I'll wait for you in the square. By the well. I'll... I'll be by the well!"
+  hide kieran_center
+  clearflag FLAG_PALDEA_KIERAN_AT_CENTER
+  setflag FLAG_PALDEA_KIERAN_IN_SQUARE
+  setvar VAR_PALDEA_KITAKAMI 3
+  endscene
+  end
+
+
+script Caretaker
+  face caretaker player
+  speaker kitakami_caretaker "Caretaker"
+  say "Boots by the door, bags anywhere. Let me see to your Pokémon."
+  heal
+  fanfare heal
+  say "There. Fed, brushed and told they're good. Off you go."
+  end
+
+
+script Briar
+  face briar_center player
+  speaker "Briar"
+  if var VAR_PALDEA_KITAKAMI >= 4 goto Boards
+  say "Kieran's out in the square. Be kind to him. I think he has been looking for somebody to walk with for a long time."
+  end
+label Boards
+  say "Read the boards slowly. Whoever paints a tale also chooses what to leave out."
+  end
+
+
+script Carmine
+  face carmine_center player
+  speaker "Carmine"
+  say "What? I'm not waiting for a rematch. I'm resting. Standing up. On purpose."
+  say "...Look after my brother out there. He walks into things when he's happy."
+  end
+
+
+script Kieran
+  face kieran_center player
+  speaker "Kieran"
+  say "I'll be by the well!"
+  end

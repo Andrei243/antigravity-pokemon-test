@@ -1,0 +1,45 @@
+{
+  // Paradise Barrens (plan 34 · PD10): sand and standing rock in the valley's south-west, named by somebody with a sense of
+  // humour, the third of the tale's boards beside its road. Our own place. Scripts: Data/scripts/kitakami_paradise_barrens.txt
+  "markers": [
+    { "name": "paradise_barrens", "at": [-80, 3.42, 105], "yaw": 270 }
+  ],
+  "triggers": [
+    { "name": "tale_board_barrens", "cylinder": {"at": [-90, 99.2], "radius": 1.4, "bottom": 2.37, "top": 7.37}, "script": "TaleBoard" }
+  ],
+  "solids": [
+    { "name": "the Barrens' tale board 3", "min": [-91.45, 3.46, 96.85], "max": [-88.55, 5.76, 97.15] }
+  ],
+  "monuments": [
+    { "name": "the Barrens' tale board 3", "kind": "taleBoard", "min": [-91.6, 3.46, 96.4], "max": [-88.4, 6.16, 97.6] }
+  ],
+  "zones": [
+    {
+      "name": "barrens_floor",
+      "polygon": [[-140, 86], [-104, 88], [-104, 104], [-66, 110], [-66, 144], [-136, 146], [-146, 110]],
+      "minY": 1, "maxY": 14,
+      "slots": [
+        { "species": "Sandshrew", "minLevel": 60, "maxLevel": 62, "weight": 18 },
+        { "species": "Sandslash", "minLevel": 63, "maxLevel": 65, "weight": 6 },
+        { "species": "Mudbray", "minLevel": 61, "maxLevel": 63, "weight": 12 },
+        { "species": "Nosepass", "minLevel": 61, "maxLevel": 63, "weight": 12 },
+        { "species": "Salandit", "minLevel": 61, "maxLevel": 63, "weight": 10, "time": "Night" },
+        { "species": "Vullaby", "minLevel": 61, "maxLevel": 63, "weight": 12 },
+        { "species": "Mandibuzz", "minLevel": 64, "maxLevel": 66, "weight": 3 },
+        { "species": "Orthworm", "minLevel": 63, "maxLevel": 65, "weight": 5 },
+        { "species": "Gible", "minLevel": 61, "maxLevel": 63, "weight": 5 },
+        { "species": "Bombirdier", "minLevel": 64, "maxLevel": 66, "weight": 2, "time": "Day" },
+        { "species": "Gligar", "minLevel": 61, "maxLevel": 63, "weight": 10, "time": "Night" },
+        { "species": "Rockruff", "minLevel": 60, "maxLevel": 62, "weight": 12 }
+      ],
+      "density": 2, "cap": 6
+    }
+  ],
+  "people": [
+    { "name": "barrens_man", "at": [-82, 2.93, 112], "yaw": 300, "look": "worker", "displayName": "Farmer", "lines": ["My grandfather bought this land by post. \"Paradise\", it said. He laughed about it till he was ninety."] },
+    { "name": "kitakami_shun", "at": [-108, 3.9, 99], "yaw": 80, "trainer": "paldea_camper_shun", "sight": {"length": 8, "angle": 50}, "lines": ["No shade, no water, no signal. Perfect! Battle?", "Still perfect. Bit less smug about it."] }
+  ],
+  "groves": [
+    { "name": "the wood on the south-western hills", "polygon": [[-190, 74], [-168, 74], [-160, 130], [-120, 168], [-94, 170], [-94, 190], [-190, 190]], "spacing": 7, "fill": 0.75, "pines": 0.6, "size": [0.9, 1.4], "seed": 1081 }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "name": "Kitakami_CommunityCenter",
+  "displayName": "Mossui Community Center",
+  "bgmTrack": "paldea/pokecenter",
+  "interior": "House",
+  "trees": "Round",
+  "width": 15,
+  "height": 11,
+  "ground": [
+    "###############",
+    "###############",
+    "###############",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#######D#######"
+  ],
+  "solid": [
+    "###############",
+    "###############",
+    "###############",
+    "###.##......#.#",
+    "#.............#",
+    "#.............#",
+    "#.##..........#",
+    "#.##......##..#",
+    "#.............#",
+    "##...........##",
+    "#######.#######"
+  ],
+  "props": [
+    {
+      "type": "Window",
+      "x": 3,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Painting",
+      "x": 7,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Window",
+      "x": 9,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Bookshelf",
+      "x": 1,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Bookshelf",
+      "x": 2,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "KitchenCounter",
+      "x": 4,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Fridge",
+      "x": 5,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Computer",
+      "x": 12,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Table",
+      "x": 2,
+      "y": 6,
+      "width": 2,
+      "depth": 2
+    },
+    {
+      "type": "Cushion",
+      "x": 1,
+      "y": 6,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 4,
+      "y": 6,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 4,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Table",
+      "x": 10,
+      "y": 7,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 9,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 12,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 7,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 13,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 10,
+      "targetMap": "Kitakami",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [
+    {
+      "x": 2,
+      "y": 3,
+      "text": "A photo album of past school trips. In every picture somebody is blinking, and in one of them it's the Munchlax."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "caretaker",
+      "name": "Caretaker",
+      "npcType": "gentleman",
+      "x": 7,
+      "y": 4,
+      "facing": "Down",
+      "dialog": [
+        "Caretaker: Boots by the door, bags anywhere. There's always a bed made up here."
+      ],
+      "isHealingNurse": true,
+      "script": "Caretaker"
+    },
+    {
+      "name": "PC Terminal",
+      "npcType": "Trainer",
+      "x": 12,
+      "y": 3,
+      "facing": "Up",
+      "isPCTerminal": true
+    },
+    {
+      "id": "briar_center",
+      "name": "Briar",
+      "npcType": "briar",
+      "x": 9,
+      "y": 5,
+      "facing": "Down",
+      "script": "Briar",
+      "shownBy": "FLAG_PALDEA_KITAKAMI_TRIP"
+    },
+    {
+      "id": "carmine_center",
+      "name": "Carmine",
+      "npcType": "carmine",
+      "x": 4,
+      "y": 5,
+      "facing": "Right",
+      "script": "Carmine",
+      "shownBy": "FLAG_PALDEA_CARMINE_AT_CENTER"
+    },
+    {
+      "id": "kieran_center",
+      "name": "Kieran",
+      "npcType": "kieran",
+      "x": 5,
+      "y": 6,
+      "facing": "Right",
+      "script": "Kieran",
+      "shownBy": "FLAG_PALDEA_KIERAN_AT_CENTER"
+    },
+    {
+      "id": "academy_student_center",
+      "name": "Student",
+      "npcType": "school_kid_m",
+      "x": 11,
+      "y": 8,
+      "facing": "Left",
+      "dialog": [
+        "I've put my sleeping bag by the window. You can hear the frogs from there. All of them. All night."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

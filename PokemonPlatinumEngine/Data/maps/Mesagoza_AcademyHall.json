@@ -163,6 +163,27 @@
       "y": 9,
       "facing": "Left",
       "script": "AceDesk"
+    },
+    {
+      "id": "trip_teacher",
+      "name": "Briar",
+      "npcType": "briar",
+      "x": 10,
+      "y": 9,
+      "facing": "Left",
+      "script": "TripTeacher",
+      "hiddenBy": "FLAG_PALDEA_KITAKAMI_TRIP",
+      "shownBy": "PaldeaHallOfFame"
+    },
+    {
+      "id": "trip_driver",
+      "name": "Bus Driver",
+      "npcType": "worker",
+      "x": 10,
+      "y": 9,
+      "facing": "Left",
+      "script": "TripDriver",
+      "shownBy": "FLAG_PALDEA_KITAKAMI_TRIP"
     }
   ],
   "wildEncounters": []

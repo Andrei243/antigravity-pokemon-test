@@ -1,0 +1,14 @@
+# Infernal Pass (plan 34 · PD10): the second board, and the ogre's den across from it, where nobody is at home yet (PD10's
+# second session). Our own words.
+
+
+script TaleBoard
+  text "The second board: \"The ogre has four masks, and with each it is another ogre: of leaf, of spring, of hearth and of stone.\""
+  text "\"The three friends took back three of them. The ogre went up the mountain with the one it had left, and it has not come down.\""
+  end
+
+
+script TheDen
+  text "A small, dry cave. The floor has been swept, and there's a nest of straw with a dent in it, still a little warm."
+  text "An apple core stands on a flat stone, very neatly, as if on a plate. Nobody's here."
+  end

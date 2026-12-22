@@ -1,0 +1,25 @@
+{
+  // What is cut into Kitakami's hills and what stands on its land (plan 34 · PD10), our own shapes: the bus road's tunnel in the
+  // south, the ogre's den at the end of Infernal Pass in Oni Mountain's west flank, the arch of rock over Fellhorn Gorge, and
+  // the Barrens' stacks and boulders
+  "carves": [
+    { "kind": "capsules", "name": "the bus tunnel", "points": [[0, 6.2, 148], [0, 6.2, 186]], "radius": 3.6, "floor": 3.4 },
+    { "kind": "capsules", "name": "the den's mouth", "points": [[-54, 6.6, -30], [-34, 6.6, -31]], "radius": 2.3, "floor": 4.8 },
+    { "kind": "ellipsoid", "name": "the ogre's den", "centre": [-27, 6.6, -31], "radii": [7.5, 4, 6.5], "floor": 4.8 }
+  ],
+  "additions": [
+    { "kind": "capsules", "name": "the gorge's arch", "points": [[-60, 12, -122], [-58, 17.5, -114], [-57, 19, -107], [-56, 17.5, -100], [-54, 12, -90]], "radius": 2.4 },
+    { "kind": "ellipsoid", "name": "a stack of the Barrens", "centre": [-128, 5, 118], "radii": [5, 12, 4.2] },
+    { "kind": "ellipsoid", "name": "its shoulder", "centre": [-122.5, 3, 121], "radii": [4, 6, 3.6] },
+    { "kind": "ellipsoid", "name": "a leaning stack", "centre": [-110, 4, 108], "radii": [3, 9, 3.4] },
+    { "kind": "ellipsoid", "name": "the Barrens' tooth", "centre": [-84, 4, 138], "radii": [4, 10, 3.2] },
+    { "kind": "ellipsoid", "name": "a low back of rock", "centre": [-138, 2, 94], "radii": [7, 4.4, 4] },
+    { "kind": "ellipsoid", "name": "a boulder of the Barrens", "centre": [-76, 3, 92], "radii": [2, 1.7, 2.2] },
+    { "kind": "ellipsoid", "name": "a boulder in the pass", "centre": [-50.5, 5.4, -4], "radii": [1.7, 1.6, 1.9] },
+    { "kind": "ellipsoid", "name": "another boulder in the pass", "centre": [-61, 5.6, -46], "radii": [1.6, 1.7, 1.5] },
+    { "kind": "ellipsoid", "name": "a boulder by the spring", "centre": [28, 8.4, -134], "radii": [2.6, 2.4, 2.2] },
+    { "kind": "ellipsoid", "name": "a stone in the spring", "centre": [6, 7.4, -130], "radii": [1.8, 1.9, 1.5] },
+    { "kind": "ellipsoid", "name": "a crystal's rock on the summit", "centre": [17, 33.4, -43], "radii": [2, 2.6, 1.8] },
+    { "kind": "ellipsoid", "name": "a lower rock on the summit", "centre": [-3, 33.2, -42], "radii": [1.6, 1.8, 1.7] }
+  ]
+}

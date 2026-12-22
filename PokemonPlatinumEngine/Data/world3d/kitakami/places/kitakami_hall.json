@@ -1,0 +1,52 @@
+{
+  // Kitakami Hall (plan 34 · PD10): the hall on its terrace at the end of Reveler's Road, where the valley keeps its three
+  // treasured masks and holds its festival. Its doors are read and stay shut until the festival (PD10's second session). Our own
+  // building
+  "markers": [
+    { "name": "kitakami_hall_court", "at": [120, 11.0, 26], "yaw": 180 }
+  ],
+  "triggers": [
+    { "name": "kitakami_hall_doors", "cylinder": {"at": [120, 19.2], "radius": 1.9, "bottom": 10.0, "top": 15.0}, "script": "HallDoors" }
+  ],
+  "solids": [
+    { "name": "Kitakami Hall", "min": [109, 10.7, 6], "max": [131, 20.0, 17], "building": {"kind": "shrine", "town": "heritage", "storeys": 2} },
+    { "name": "a lamp by the hall", "min": [112.85, 11.0, 19.85], "max": [113.15, 14.0, 20.15] },
+    { "name": "another lamp by the hall", "min": [126.85, 11.0, 19.85], "max": [127.15, 14.0, 20.15] },
+    { "name": "the court's flower bed", "min": [110.7, 11.09, 27.7], "max": [113.3, 11.59, 30.3] },
+    { "name": "the court's other flower bed", "min": [126.7, 11.09, 27.7], "max": [129.3, 11.59, 30.3] }
+  ],
+  "monuments": [
+    { "name": "the court's lanterns, west", "kind": "lanternLine", "min": [105.7, 11.0, 21.0], "max": [106.3, 14.8, 31.0], "faces": "left" },
+    { "name": "the court's lanterns, east", "kind": "lanternLine", "min": [133.7, 11.0, 21.0], "max": [134.3, 14.8, 31.0], "faces": "left" },
+    { "name": "the lanterns at the head of the steps", "kind": "lanternLine", "min": [113.5, 10.51, 33.1], "max": [126.5, 14.71, 33.7] },
+    { "name": "a lamp by the hall", "kind": "lamp", "min": [112.6, 11.0, 19.6], "max": [113.4, 14.6, 20.4] },
+    { "name": "another lamp by the hall", "kind": "lamp", "min": [126.6, 11.0, 19.6], "max": [127.4, 14.6, 20.4] },
+    { "name": "the court's flower bed", "kind": "flowerBed", "min": [110.5, 11.09, 27.5], "max": [113.5, 11.89, 30.5] },
+    { "name": "the court's other flower bed", "kind": "flowerBed", "min": [126.5, 11.09, 27.5], "max": [129.5, 11.89, 30.5] }
+  ],
+  "zones": [
+    {
+      "name": "hall_terrace",
+      "polygon": [[100, 5], [107, 5], [107, 20], [100, 33]],
+      "minY": 9, "maxY": 14,
+      "slots": [
+        { "species": "Hatenna", "minLevel": 61, "maxLevel": 63, "weight": 10 },
+        { "species": "Chingling", "minLevel": 60, "maxLevel": 62, "weight": 20 },
+        { "species": "Pachirisu", "minLevel": 60, "maxLevel": 62, "weight": 20 },
+        { "species": "Skwovet", "minLevel": 60, "maxLevel": 62, "weight": 20 }
+      ],
+      "density": 2, "cap": 2
+    }
+  ],
+  "people": [
+    { "name": "hall_keeper", "at": [124, 11.0, 21.6], "yaw": 200, "look": "sage", "displayName": "Hall Keeper", "lines": ["Three masks sleep in this hall, each with its own stone. They come out for the festival and are counted twice going back."] },
+    { "name": "hall_visitor", "at": [115, 11.0, 24], "yaw": 150, "look": "lady", "displayName": "Woman", "lines": ["I hung the lanterns on that side. My sister hung the ones on this side. You can see whose are straight."] }
+  ],
+  "trees": [
+    { "at": [102, 8], "kind": "pine", "size": 1.1 },
+    { "at": [103, 16], "kind": "pine", "size": 1.1 },
+    { "at": [138, 8], "kind": "pine", "size": 1.1 },
+    { "at": [137, 17], "kind": "pine", "size": 1.1 },
+    { "at": [138, 32], "kind": "pine", "size": 1.1 }
+  ]
+}

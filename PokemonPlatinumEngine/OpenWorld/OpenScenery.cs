@@ -180,7 +180,26 @@ public enum OpenMonumentKind
     /// <summary>The Tower of Waters: its twin in pale stone under sea-blue tiles, an open hand over the door.</summary>
     TowerOfWaters,
     /// <summary>The Master Dojo: a long low hall of plaster between dark posts, paper doors in its middle, a deep roof of green tiles with a gabled upper part, a lacquered board over the door.</summary>
-    DojoHall
+    DojoHall,
+
+    // (plan 34 · PD10: Kitakami; style guide, "Monuments", "Kitakami")
+    /// <summary>A tale board: a wide painted panel between two posts under a little roof of thatch, a scene of the valley's old tale by its name's last digit.</summary>
+    TaleBoard,
+
+    /// <summary>One of Loyalty Plaza's three stones: a rounded mossy stone with a rope round it and a paper mask on its face, by its name's last digit.</summary>
+    GuardianStone,
+
+    /// <summary>Festival lanterns on a sagging cord along its box's width, a post at each end, lit after dark.</summary>
+    LanternLine,
+
+    /// <summary>A country bus stop: a lean-to of dark timber with a bench, open at its front, a round sign beside it.</summary>
+    BusShelter,
+
+    /// <summary>The country bus, its length along its box's width, its nose at the right of its front.</summary>
+    CountryBus,
+
+    /// <summary>The apples of a round tree the place's file stands at the same spot; the box's width is the crown's (5.25 m at size one).</summary>
+    Apples
 }
 
 /// <summary>

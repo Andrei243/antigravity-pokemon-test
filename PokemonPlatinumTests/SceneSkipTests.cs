@@ -1103,6 +1103,9 @@ public class SceneSkipTests
         // Plan 33 · GL8: the version's rival outside Armor Station, on the Isle of Armor's own open map, played both ways by
         // IsleOfArmorTests.TheRivalOutsideTheStationPlayedAndSkippedLeavesTheSame
         "armor_fields_of_honor.Outside Armor Station",
+        // Plan 34 · PD10: Carmine at the head of Mossui Town's bus road, played both ways by
+        // KitakamiTests.TheSisterPlayedAndSkippedLeavesTheSame
+        "kitakami_mossui_town.At the head of the bus road",
         // Paldea's scenes of its open map (plan 34 · PD1), started by the open places' triggers:
         // PaldeaTests.EveryOpenSceneOfTheChapterPlayedAndSkippedLeavesTheSame plays each both ways
         "cabo_poco.The three on the terrace", "poco_path.A roar on the beach", "poco_path.Nemona at the lighthouse",

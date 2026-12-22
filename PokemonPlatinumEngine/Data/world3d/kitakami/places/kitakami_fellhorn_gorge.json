@@ -1,0 +1,33 @@
+{
+  // Fellhorn Gorge (plan 34 · PD10): the river's gorge through the high ground of the north-west, a path along its south side
+  // under an arch of rock. Our own place
+  "markers": [
+    { "name": "fellhorn_gorge", "at": [-46, 7.65, -103.4], "yaw": 270 }
+  ],
+  "zones": [
+    {
+      "name": "gorge_bank",
+      "polygon": [[-34, -103], [-72, -94], [-94, -76], [-98, -80], [-74, -99], [-34, -108]],
+      "minY": 5, "maxY": 12,
+      "slots": [
+        { "species": "Dunsparce", "minLevel": 60, "maxLevel": 62, "weight": 16 },
+        { "species": "Bonsly", "minLevel": 60, "maxLevel": 61, "weight": 12 },
+        { "species": "Sudowoodo", "minLevel": 62, "maxLevel": 64, "weight": 8 },
+        { "species": "Pawniard", "minLevel": 61, "maxLevel": 63, "weight": 12 },
+        { "species": "Vullaby", "minLevel": 61, "maxLevel": 63, "weight": 12 },
+        { "species": "Noibat", "minLevel": 61, "maxLevel": 63, "weight": 14, "time": "Night" },
+        { "species": "Barboach", "minLevel": 60, "maxLevel": 62, "weight": 12 },
+        { "species": "Gible", "minLevel": 61, "maxLevel": 63, "weight": 4 },
+        { "species": "Hakamo-o", "minLevel": 64, "maxLevel": 66, "weight": 2 }
+      ],
+      "density": 3, "cap": 4
+    }
+  ],
+  "people": [
+    { "name": "kitakami_iwao", "at": [-78, 6.92, -91], "yaw": 60, "trainer": "paldea_hiker_iwao", "sight": {"length": 8, "angle": 50}, "lines": ["Shout in here and the gorge shouts back! Battle in here and it cheers!", "Hear that? It's cheering for you."] },
+    { "name": "gorge_woman", "at": [-62, 7.26, -98.6], "yaw": 30, "look": "hiker", "displayName": "Hiker", "lines": ["Fell-horn, for the rock up there. They say it was an ogre's horn once. They say that of every pointed thing in this valley."] }
+  ],
+  "groves": [
+    { "name": "the wood on the north-western hills", "polygon": [[-190, -190], [-62, -190], [-62, -168], [-120, -156], [-160, -110], [-160, -70], [-190, -70]], "spacing": 7, "fill": 0.75, "pines": 0.6, "size": [0.9, 1.4], "seed": 1061 }
+  ]
+}

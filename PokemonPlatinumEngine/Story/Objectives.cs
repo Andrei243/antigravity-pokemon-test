@@ -487,6 +487,12 @@ public static class Objectives
         (853, "paldeaAtticus", F("FLAG_PALDEA_STAR_ATTICUS_BEATEN"), false),
         (854, "paldeaOrtega", F("FLAG_PALDEA_STAR_ORTEGA_BEATEN"), false),
         (855, "paldeaEri", F("FLAG_PALDEA_STAR_ERI_BEATEN"), false),
+        // Kitakami (plan 34 · PD10) by VAR_PALDEA_KITAKAMI, kitakami_mossui_town.txt's count: Briar's trip from the academy's hall,
+        // Carmine at the head of the bus road, the community centre, Kieran in the square
+        (860, "paldeaKitakamiTrip", AtLeast("VAR_PALDEA_KITAKAMI", 1), false),
+        (861, "paldeaKitakamiCarmine", AtLeast("VAR_PALDEA_KITAKAMI", 2), false),
+        (862, "paldeaKitakamiCenter", AtLeast("VAR_PALDEA_KITAKAMI", 3), false),
+        (863, "paldeaKitakamiKieran", AtLeast("VAR_PALDEA_KITAKAMI", 4), false),
         (899, "paldeaFree", null, false));
 
     // Carpathia (plan 46 · CP18): the prologue in Vatra Nucului, the evening of the tales to the pony lent, by

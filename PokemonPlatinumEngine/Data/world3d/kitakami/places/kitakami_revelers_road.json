@@ -1,0 +1,77 @@
+{
+  // Reveler's Road (plan 34 · PD10): the way the valley walks to its festival, from Loyalty Plaza east to the steps of
+  // Kitakami Hall, lanterns along it all year round. Our own place
+  "markers": [
+    { "name": "revelers_road", "at": [60, 4.65, 48], "yaw": 90 }
+  ],
+  "solids": [
+    { "name": "the mask seller's stall", "min": [90.2, 4.8, 44.1], "max": [93.8, 6.0, 45.9] },
+    { "name": "the dumpling stall", "min": [106.2, 4.8, 43.7], "max": [109.8, 6.0, 45.5] },
+    { "name": "a fingerpost where the ways part", "min": [74.35, 4.74, 53.05], "max": [74.65, 7.74, 53.35] }
+  ],
+  "monuments": [
+    { "name": "the lanterns along the road, 1", "kind": "lanternLine", "min": [40.5, 4.55, 47.5], "max": [51.5, 7.95, 48.1] },
+    { "name": "the lanterns along the road, 2", "kind": "lanternLine", "min": [56.5, 4.59, 51.7], "max": [67.5, 7.99, 52.3] },
+    { "name": "the lanterns along the road, 3", "kind": "lanternLine", "min": [78.5, 4.87, 53.7], "max": [89.5, 8.27, 54.3] },
+    { "name": "the lanterns along the road, 4", "kind": "lanternLine", "min": [98.5, 6.2, 53.7], "max": [109.5, 9.6, 54.3] },
+    { "name": "the mask seller's stall", "kind": "marketStall", "min": [90.1, 4.8, 43.8], "max": [93.9, 7.5, 46.2] },
+    { "name": "the dumpling stall", "kind": "marketStall", "min": [106.1, 4.8, 43.4], "max": [109.9, 7.5, 45.8] },
+    { "name": "a fingerpost where the ways part", "kind": "signpost", "min": [74.0, 4.74, 52.7], "max": [75.0, 8.34, 53.7] }
+  ],
+  "zones": [
+    {
+      "name": "revelers_road_grass",
+      "polygon": [[98, 42], [148, 40], [148, 60], [112, 60], [110, 54], [126, 52], [126, 46], [98, 46]],
+      "minY": 2, "maxY": 12,
+      "slots": [
+        { "species": "Spinarak", "minLevel": 60, "maxLevel": 62, "weight": 18 },
+        { "species": "Volbeat", "minLevel": 61, "maxLevel": 63, "weight": 10, "time": "Night" },
+        { "species": "Illumise", "minLevel": 61, "maxLevel": 63, "weight": 10, "time": "Night" },
+        { "species": "Yanma", "minLevel": 61, "maxLevel": 63, "weight": 12 },
+        { "species": "Poochyena", "minLevel": 60, "maxLevel": 62, "weight": 18 },
+        { "species": "Vulpix", "minLevel": 61, "maxLevel": 63, "weight": 8 },
+        { "species": "Growlithe", "minLevel": 61, "maxLevel": 63, "weight": 8 },
+        { "species": "Starly", "minLevel": 60, "maxLevel": 62, "weight": 14, "time": "Day" },
+        { "species": "Ariados", "minLevel": 63, "maxLevel": 65, "weight": 4 }
+      ],
+      "rustle": [
+        { "species": "Kricketune", "minLevel": 61, "maxLevel": 63, "weight": 14 },
+        { "species": "Riolu", "minLevel": 61, "maxLevel": 63, "weight": 3 },
+        { "species": "Ralts", "minLevel": 60, "maxLevel": 62, "weight": 8 }
+      ],
+      "density": 3, "cap": 5
+    },
+    {
+      "name": "revelers_road_north",
+      "polygon": [[50, 24], [76, 22], [84, 0], [70, -4], [50, 8]],
+      "minY": 2, "maxY": 12,
+      "slots": [
+        { "species": "Mightyena", "minLevel": 63, "maxLevel": 65, "weight": 6 },
+        { "species": "Poochyena", "minLevel": 60, "maxLevel": 62, "weight": 16 },
+        { "species": "Kricketot", "minLevel": 60, "maxLevel": 61, "weight": 18 },
+        { "species": "Shinx", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Luxio", "minLevel": 62, "maxLevel": 64, "weight": 6 },
+        { "species": "Vulpix", "minLevel": 61, "maxLevel": 63, "weight": 8 },
+        { "species": "Hoothoot", "minLevel": 60, "maxLevel": 62, "weight": 14, "time": "Night" }
+      ],
+      "density": 2, "cap": 3
+    }
+  ],
+  "people": [
+    { "name": "mask_seller", "at": [92, 4.82, 42.8], "yaw": 0, "look": "beauty", "displayName": "Mask Seller", "lines": ["Every mask in the valley has a face from the old tale. The green one? We don't make the green one, love. It wouldn't sell."] },
+    { "name": "road_sweeper", "at": [68, 4.61, 46.4], "yaw": 160, "look": "gentleman", "displayName": "Lantern Keeper", "lines": ["I light them at dusk and put them out at dawn. In between I'm told I snore."] },
+    { "name": "kitakami_sota", "at": [54, 4.31, 38.5], "yaw": 60, "trainer": "paldea_hiker_sota", "sight": {"length": 8, "angle": 50}, "lines": ["I walk this road twice a day for my knees. Today my knees want a battle!", "My knees withdraw the request."] },
+    { "name": "kitakami_mina", "at": [88, 4.5, 20], "yaw": 200, "trainer": "paldea_lass_mina", "sight": {"length": 8, "angle": 50}, "lines": ["Are you the student everyone's staring at? Come on, give them something to stare at!", "Well, they stared."] }
+  ],
+  "trees": [
+    { "at": [56, 30], "kind": "round", "size": 1.0 },
+    { "at": [70, 34], "kind": "round", "size": 1.1 },
+    { "at": [140, 46], "kind": "round", "size": 1.0 },
+    { "at": [52, 56], "kind": "round", "size": 0.9 },
+    { "at": [80, 58], "kind": "pine", "size": 1.0 },
+    { "at": [62, 14], "kind": "pine", "size": 1.1 }
+  ],
+  "groves": [
+    { "name": "the wood on the eastern hills", "polygon": [[166, -60], [190, -60], [190, 66], [164, 66]], "spacing": 7, "fill": 0.75, "pines": 0.5, "size": [0.9, 1.4], "seed": 1021 }
+  ]
+}

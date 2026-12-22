@@ -1,0 +1,6 @@
+# The Crystal Pool (plan 34 · PD10) at the top of Oni Mountain. Our own words.
+
+
+script ThePool
+  text "The water is so clear that the pool looks empty. Far down, something glitters like a jewel, and goes out when you look straight at it."
+  end
