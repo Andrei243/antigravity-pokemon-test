@@ -2,28 +2,25 @@
 # untouched, run through variant()) as the flock's watcher in the lament:
 #   blender --background --factory-startup --python sculpts/mioritartale.py -- <the export's Mioritar-Tale.glb> <out.glb>
 #
-# The brief (CP12b): a fir arch with star candles across its back; its cords black. So: the white fleece and its locks
-# turned black with charcoal among them, and over the middle of its back, from flank to flank, an arch of fir boughs
-# bound on a dark stave, five candles standing on its crown, each burning as a star. The face and eyes are the base's
-# to the digit (its KIT: eyes.* lines). The form's export has the species' skeleton unchanged.
+# The brief (CP12b): a fir arch with star candles across its back; its cords black. So: the coat in mioritar.py's own
+# palette of blacks, its falls set well apart in tone so that the cords still part at the game's size, and over the middle
+# of its back, from flank to flank between the collar and the tail, an arch of fir sprigs bound on a dark stave, five
+# candles standing on its crown, each burning as a star. The eyes are the base's but for their lids and the mask round
+# them; the body under the coat is built of a coarser grain, which pays for the arch. The form's export has the species'
+# skeleton unchanged.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import variant, args, sibling, tube, unit
 
 t = sibling("taleform")
-cd = sibling("codrulynx")      # for its fir bough (add_bough)
+f_ = sibling("firlynx")        # for its sprig of fir
 
-RECOLOR = {
-    "#EEEAE0": "#2C282A",      # the fleece, black
-    "#C6C2BA": "#57524F",      # the grey among it, charcoal
-    "#DCD6CA": "#3E393A",      # the paws and brows
-    "#A29E98": "#4C4846",      # the ears
-}
-STAVE, FIR, FIR2 = "#3A2A1C", "#2C5A34", "#3D7040"
-WAX, STAR = "#F1E6C8", "#FFE27A"
+BLACK = dict(cream="#312C30", cream2="#443E42", shade="#5E575B", grey="#1D1A1C", under="#141113", mask="#141214", lid="#363135", ear="#4A4448", earend="#1B181A")
+STAVE, FIR, FIR2 = "#4A3524", "#2F5E38", "#47804A"
+WAX, STAR = "#EFE3C4", "#FFE27A"
 
-C, RX, RZ = np.array((0.0, 0.0, 0.44)), 0.26, 0.36    # the arch: a half oval over the back, across the body
+C, RX, RZ = np.array((0.0, 0.035, 0.47)), 0.238, 0.34    # the arch: a half oval over the back, across the body
 
 
 def on(a, r=0.0):
@@ -31,27 +28,24 @@ def on(a, r=0.0):
 
 
 def own(k):
-    pts = [on(a) for a in np.linspace(math.radians(12), math.radians(168), 15)]
-    k.add("tstave", tube(pts, [0.02] * len(pts), seg=12), STAVE, "body", fuse=False, surface="shell")
+    pts = [on(a) for a in np.linspace(math.radians(-14), math.radians(194), 13)]
+    k.add("tstave", tube(pts, [0.017] * len(pts), seg=9), STAVE, "body", fuse=False, surface="shell")
     n = 0
-    for i, a in enumerate(np.linspace(math.radians(14), math.radians(166), 13)):
-        p = on(a)
-        out = unit(math.cos(a) / RX, 0.0, math.sin(a) / RZ)
-        for j, way in enumerate(((0, -1, 0.15), (0, 1, 0.15))):
-            cd.add_bough(k, f"tfir{n}", p, out, way, 0.13, 0.05, 0.026, FIR if (i + j) % 2 else FIR2, "body")
+    for i, a in enumerate(np.linspace(math.radians(-8), math.radians(188), 11)):
+        out, along = unit(math.cos(a) / RX, 0.0, math.sin(a) / RZ), unit(-math.sin(a) * RX, 0.0, math.cos(a) * RZ)
+        up = along if a < math.pi / 2 else -along                                                   # both arms' needles point to the crown
+        for j, s in enumerate((-1, 1)):
+            under, over = f_.sprig(on(a) + out * 0.012 - up * 0.01, unit(*(np.array((0, s, 0)) + up * 0.75 + out * 0.22)), out + np.array((0, 0.35 * s, 0)), 0.125, 0.044, pairs=4, bend=0.12, fat=1.75)
+            k.add(f"tfir{n}", under, FIR, "body", fuse=False, surface="leaf"); k.add(f"tfirb{n}", over, FIR2 if (i + j) % 2 else FIR, "body", fuse=False, surface="leaf")
             n += 1
     stars = []
-    for i, a in enumerate(np.linspace(math.radians(50), math.radians(130), 5)):
-        out = unit(math.cos(a) / RX, 0.0, math.sin(a) / RZ)
-        foot = on(a) + out * 0.02
-        top = foot + out * 0.055
-        k.add(f"tcandle{i}", tube([foot, top], [0.011, 0.011], seg=10), WAX, "body", fuse=False, surface="shell")
-        star = t.joined([t.star(top + out * 0.03, (0, -1, 0), 0.034, thick=0.01, turn=math.pi / 2 - a),
-                         t.star(top + out * 0.03, (1, 0, 0), 0.026, thick=0.01, turn=0.0)])
-        stars.append(star)
+    for i, a in enumerate(np.linspace(math.radians(42), math.radians(138), 5)):
+        out = unit(math.cos(a) / RX, 0.0, math.sin(a) / RZ); foot = on(a) + out * 0.012; d = unit(*(out * 0.5 + np.array((0, 0, 1.0)))); top = foot + d * 0.075
+        k.add(f"tcandle{i}", tube([foot, top], [0.0125, 0.0115], seg=10), WAX, "body", fuse=False, surface="shell")
+        stars.append(t.joined([t.star(top + d * 0.03, (0, -1, 0), 0.036, thick=0.01, turn=math.pi / 2), t.star(top + d * 0.03, (1, 0, 0), 0.03, thick=0.01, turn=math.pi / 2)]))
     k.add("tstars", t.joined(stars), STAR, "body", fuse=False, glow=STAR, surface="shell")
 
 
 if __name__ == "__main__":
     src, out = args()
-    variant("mioritar", "mioritar", src, out, recolor=RECOLOR, own=own)
+    variant("mioritar", "mioritar", src, out, own=own, palette=BLACK, voxel=0.0175)
