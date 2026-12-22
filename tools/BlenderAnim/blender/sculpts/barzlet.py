@@ -1,202 +1,167 @@
-# Barzlet sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Barzlet, the stork chick in its nest (Carpathia No. 10025), sculpted from nothing on the skeleton and clips of the game's own
+# export of it (sculptkit.py), on the frame of the long-legged birds (starcel.py, through sibling("starcel")):
 #   blender --background --factory-startup --python sculpts/barzlet.py -- <the export's Barzlet.glb> <out.glb>
 #
-# The design, from its picture (docs/art/reference/gemini/carpathia/10025-Barzlet.jpg) and brief (CP-dex-1-plateau,
-# 25): a gangly white stork chick sitting in a round nest of twigs that it wears round its middle like a skirt, its
-# long thin pink legs hanging out under the nest (one straight, one bent at the heel with the foot swung back); a
-# white body with grey down over the back and the shoulders, folded white wings with black tips at their backs, a
-# short white tail raised behind; a thick white neck; a round head with grey down over the crown and the back, a few
-# wisps standing up; big round black eyes with a glint; a short thick orange-pink beak.
-# Reference ratios (the picture): the head 0.15 of the height (built a tenth larger); the nest 0.28 of the height
-# deep and 0.56 of it across; the legs showing 0.42 of the height, 0.03 of it thick (built 0.045, so that they read).
+# From its picture (docs/art/reference/gemini/carpathia/10025-Barzlet.jpg) and its brief (CP-dex-1, "25. Barzlet: a stork
+# chick"): a downy white chick with grey patches on its crown, its back and its breast, a round dark eye, a short orange bill,
+# little wings tipped with black; it sits in a round nest of woven twigs that it carries about with it, ends sticking out
+# all round and bits of leaf caught in it; and under the nest long thin pink legs, knobbed at the joint, one of them lifted
+# with its toes hanging, on a step it hasn't grown into.
 #
-# Written to be grown from (barzanor.py imports it with sibling("barzlet")): the colours, the nest's twigs, the legs,
-# the feet and the eye are functions here; the build is under __main__.
+# barzanor.py takes from here (sibling("barzlet")): weave (twigs woven over any round thing) and down (short falls of fluff).
 import os, sys, math
-from types import SimpleNamespace
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, hull, lathe, srgb, inside, unit, eye_look, args, outward
+from sculptkit import Kit, ell, tube, lathe, srgb, inside, smoothstep, tri, unit, spline, outward, args, sibling
 
-# --- the line's colours --------------------------------------------------------------------------------------------
-WHITE, GREY, GREY_LIGHT, BLACK = "#F5F5F4", "#A9ACB4", "#CDD0D6", "#26262C"
-CHICK_BEAK, CHICK_LEG = "#F2946E", "#EBA3A5"
-TWIG, TWIG_LIGHT, TWIG_DARK = "#927448", "#B09464", "#6A5236"
-EYE_DARK, GLINT = srgb("#1E1A1A"), srgb("#FFFFFF")
+W = sibling("starcel")
+C, av, m, gl, Fur, look, plume, mix, I, wisps, stand, hung = W.C, W.av, W.m, W.gl, W.Fur, W.look, W.plume, W.mix, W.I, W.wisps, W.stand, W.hung
+Picture, Fold, ROUND, LEAF, FINGER, WISP, UP = W.Picture, W.Fold, W.ROUND, W.LEAF, W.FINGER, W.WISP, W.UP
 
-
-def on_ell(c, r, d):
-    """The point of an ellipsoid (centre c, radii r, unturned) along the direction d from its centre, and its normal."""
-    d = unit(*d)
-    c, r = np.array(c, float), np.array(r, float)
-    p = c + d / math.sqrt(((d / r) ** 2).sum())
-    n = (p - c) / r ** 2
-    return p, n / np.linalg.norm(n)
+WHITE, SHADE, GREY, GREYDK, GREYLT, BLACK = "#E7E8E5", "#CCC9D3", "#A3A39F", "#858582", "#BDBDBA", "#2B2C2D"
+BILL, BILLLT, BILLDK, SHIN, SHINDK, CLAWC, INK = "#E8935C", "#F4AE7C", "#C2734A", "#E3A1A2", "#C27F84", "#A8727A", "#17181A"
+TWIGS = ("#A88D60", "#84704E", "#97804F", "#67543E", "#B89F70", "#76624A", "#8F8575")
+NESTDK = "#4C3C2C"
+U, X0, GROUND, YAW = 0.0009, 490, 935, 26
 
 
-def frame():
-    """Barzlet's frame (joints: body (0, 0, 0.432), wings (+-0.09, -0.04, 0.472), head (0, -0.06, 0.492), legs
-    (+-0.04, -0.01, 0.352))."""
-    F = SimpleNamespace()
-    F.BODY, F.BODY_R = np.array([0.0, 0.01, 0.49]), np.array([0.12, 0.15, 0.1])
-    F.HEAD, F.HEAD_R = np.array([0.0, -0.085, 0.69]), np.array([0.07, 0.076, 0.068])
-    F.NEST_C, F.NEST_PROFILE = np.array([0.0, 0.0, 0.3]), [(0.0, 0.0), (0.1, 0.0), (0.17, 0.04), (0.205, 0.1),
-                                                          (0.2, 0.165), (0.178, 0.186), (0.15, 0.172), (0.0, 0.152)]
-    F.EYE_D = unit(0.64, -0.62, 0.3)
-    F.EYE_HALF = (0.022, 0.023)
-    F.VOXEL = 0.0065
-    return F
-
-
-# --- the parts -------------------------------------------------------------------------------------------------------
-def nest_radius(profile, z):
-    """The nest's outer radius at a height z over its base (the profile's outer wall)."""
-    outer = [(r, h) for r, h in profile[1:5]] + [profile[5]]
-    hs = [h for _, h in outer]; rs = [r for r, _ in outer]
-    return float(np.interp(z, hs, rs))
-
-
-def nest(k, name, c, profile, bone, n=16, stick=0.011, seed=4, strays=6, up=(0, 0, 1.0)):
-    """A round nest of twigs: a woven bowl, arcs of twigs wound round its outer wall in three colours, a few
-    twigs' ends sticking out and up over the rim."""
-    c = np.array(c, float)
-    up = unit(*up)
-    a_, b_ = np.cross(up, (1.0, 0, 0)), None
-    if np.linalg.norm(a_) < 1e-3:
-        a_ = np.array([0, 1.0, 0])
-    a_ = a_ / np.linalg.norm(a_); b_ = np.cross(up, a_)
-    k.add(name, lathe(c, up, profile, seg=48), TWIG_DARK, bone, fuse=False, surface="wood")
-    rs = np.random.RandomState(seed)
-    top = profile[5][1]
-    cols = (TWIG, TWIG_LIGHT, TWIG, TWIG_DARK)
+def weave(add, at, n, seed, r, bone, v=(0.0, 1.0), sweep=(55, 130), cols=TWIGS, loose=0.35, fly=5.0, name="twig", wander=0.16, seg=6):
+    """n twigs woven over a round thing: at(theta, v, off) is the place theta round it, v (0 to 1) up its side and off
+    clear of it. Each runs some way round, wanders up and down, and passes over some and under others; the ends of a share
+    of them (loose) spring clear by fly thicknesses."""
+    rs = np.random.RandomState(seed); up = rs.permutation(n)
     for i in range(n):
-        a0 = rs.uniform(0, 2 * math.pi)
-        span = rs.uniform(1.6, 2.6)
-        h0 = profile[2][1] + (top - profile[2][1]) * ((i + 0.5) / n)
-        tilt = rs.uniform(-0.35, 0.35) * (top - profile[2][1])
-        pts = []
+        a0 = i * 2.39996 + rs.uniform(-0.2, 0.2); L = math.radians(rs.uniform(*sweep)) * (1 if i % 2 else -1); v0 = v[0] + (v[1] - v[0]) * (up[i] + 0.5) / n
+        tilt = rs.uniform(-1, 1) * wander * 1.6; ph, w = rs.uniform(0, 6.28), rs.uniform(1.2, 2.2); q = r * rs.uniform(0.75, 1.2); out = rs.uniform(0.2, 1.7); free = rs.uniform() < loose
+        P = []
         for t in np.linspace(0, 1, 9):
-            a = a0 + span * t
-            h = h0 + tilt * (t - 0.5) * 2 + 0.012 * math.sin(t * 3 * math.pi + i)
-            h = min(max(h, profile[2][1]), top - 0.004)
-            r = nest_radius(profile, h) + stick * 0.4
-            pts.append(c + up * h + r * (math.cos(a) * a_ + math.sin(a) * b_))
-        # a twig's ends lift off the wall
-        pts[0] = pts[0] + (pts[0] - (c + up * h0)) * 0.08
-        pts[-1] = pts[-1] + (pts[-1] - (c + up * h0)) * 0.1
-        k.add(f"{name}twig{i}", outward(tube(pts, [stick] * 9, seg=10, per=4)), cols[i % 4], bone, fuse=False,
-              surface="wood")
-    for j in range(strays):
-        a = 2 * math.pi * (j + rs.uniform(-0.2, 0.2)) / strays
-        r = profile[5][0]
-        p0 = c + up * (top - 0.012) + r * 0.96 * (math.cos(a) * a_ + math.sin(a) * b_)
-        out = math.cos(a) * a_ + math.sin(a) * b_
-        p1 = p0 + out * rs.uniform(0.03, 0.05) + up * rs.uniform(0.015, 0.035)
-        k.add(f"{name}stray{j}", outward(tube([p0, (p0 + p1) / 2, p1], [stick, stick * 0.95, stick * 0.85], seg=10,
-                                              per=4)), cols[j % 3], bone, fuse=False, surface="wood")
+            u = np.clip(v0 + tilt * (t - 0.5) + wander * 0.5 * math.sin(ph + w * t * 3.1), v[0], v[1])
+            P.append(at(a0 + L * t, u, r * (out + 0.7 * math.sin(ph * 2 + t * 9)) + (fly * r * max(0, (t - 0.82) / 0.18) ** 1.3 if free else 0)))
+        add(f"{name}{i}", outward(tube(P, [q * k for k in (0.55, 0.9, 1, 1, 1, 1, 1, 0.9, 0.5)], seg=seg, per=2)), cols[i % len(cols)], bone, fuse=False, surface="wood")
 
 
-def leg(k, name, pts, radii, bone, colour):
-    """A long thin leg through its joints (hip, heel, ankle), a loose round tube."""
-    k.add(name, outward(tube(pts, radii, seg=14, per=5)), colour, bone, fuse=False, surface="scales")
+def down(p, F, name, rows, **kw):
+    """Falls of short fluff round the bird: a row is (px, front, back, across, from and to in degrees, points, length, colour, bone)."""
+    for r, (px, f0, b0, rx, a0, a1, n, L, c, b) in enumerate(rows):
+        p.fall(F, f"{name}{r}", p.ring(px, f0, b0, rx, rx, a0, a1, 17), (0, 0.15, -1), n, L, 22, c, b, **{**dict(flick=0.22, wild=0.45, sway=0.12, ridge=0.14), **kw})
 
 
-def foot(k, name, ank, fwd, bone, colour, toe=0.06, r=0.011, down=0.0):
-    """Three toes forward and spread, one behind, from the ankle; down bends them toward the ground (a hanging foot)."""
-    fwd = unit(*fwd)
-    side = np.cross(fwd, (0, 0, 1.0)); side = side / np.linalg.norm(side)
-    dn = np.array([0, 0, -1.0])
-    for j, (sp, L) in enumerate(((-0.5, 0.9), (0.0, 1.0), (0.5, 0.9), (0.0, -0.45))):
-        d = unit(*(fwd * (1 if L > 0 else -1) + side * sp + dn * down))
-        tip = np.array(ank) + d * toe * abs(L)
-        k.add(f"{name}toe{j}", outward(tube([ank, (np.array(ank) + tip) / 2 + dn * 0.003, tip], [r, r * 0.92, r * 0.7],
-                                           seg=10, per=4)), colour, bone, fuse=False, surface="scales")
+# ---- the nest ------------------------------------------------------------------------------------------------------------------
+NEST = np.array([486, 0.0])                                             # its middle in the picture, and how high up its side runs
+SIDE = ((0.0, 150, 596), (0.22, 196, 570), (0.5, 222, 526), (0.76, 220, 480), (0.92, 208, 450), (1.0, 192, 438))        # up its side: (v, radius, py)
 
 
-def eye_open(u, v):
-    """A big round black eye with a glint high toward the front."""
-    col = np.tile(EYE_DARK, (len(u), 1))
-    col[np.hypot(u + 0.28, v - 0.3) < 0.24] = GLINT
-    col[np.hypot(u - 0.3, v + 0.36) < 0.1] = GLINT
-    return col
+def nest(p):
+    c = p.at(NEST[0], 0); g = p.g * p.u
+    V, R, Z = (np.array(q, float) for q in zip(*SIDE))
+    def at(a, v, off=0.0):
+        r = np.interp(v, V, R) * p.u + off; z = g - (np.interp(v, V, Z) + 6 * math.sin(a * 3 + 1) * v) * p.u
+        return np.array([math.sin(a) * r, c[1] - math.cos(a) * r, z + off * (0.5 if v > 0.9 else -0.4 if v < 0.2 else 0)])
+    z = lambda py: g - py * p.u
+    k = lambda r, py: (r * p.u, z(py))
+    prof = [(0, z(588)), k(120, 592), k(168, 580), k(200, 548), k(214, 522), k(212, 480), k(200, 452), k(184, 446), k(172, 456), k(160, 480), (0, z(486))]
+    p.d.add("nestbowl", outward(lathe((0, c[1], 0), (0, 0, 1), prof, seg=36)), NESTDK, "body", fuse=False, surface="wood")
+    weave(p.d.add, at, 76, 25, 7.4 * p.u, "body", v=(0.04, 0.98))
+    # over the rim and down inside it
+    rim = lambda a, v, off=0.0: np.array([math.sin(a) * (np.interp(v, (0, 1), (206, 166)) * p.u), c[1] - math.cos(a) * np.interp(v, (0, 1), (206, 166)) * p.u, z(444 + 6 * math.sin(a * 3 + 1) + 22 * v) + off + 10 * p.u * math.sin(math.pi * v)])
+    weave(p.d.add, rim, 22, 26, 7.4 * p.u, "body", v=(0.0, 1.0), sweep=(70, 130), loose=0.15, name="rim", wander=0.5)
+    rs = np.random.RandomState(7)
+    for i, a in enumerate(np.radians((38, 66, 101, 128, 160, 200, 236, 262, 300, 330, 352))):             # ends that stick out
+        v = (0.95, 0.5, 0.9, 0.3, 0.86, 0.62, 0.97, 0.4, 0.9, 0.24, 0.6)[i]; s = 1 if i % 2 else -1; b, e = at(a - 0.3 * s, v, 0), at(a + 0.05 * s, v, 48 * p.u) + UP * (26 if v > 0.55 else -14) * p.u
+        p.d.add(f"stick{i}", outward(tube([b, (b + e) / 2 + UP * 3 * p.u, e], [6 * p.u, 5.4 * p.u, 3.4 * p.u], seg=6, per=3)), TWIGS[(i * 3) % 7], "body", fuse=False, surface="wood")
+        if i % 3 == 0:
+            f = (b + e) / 2; p.d.add(f"fork{i}", outward(tube([f, f + unit(*(e - b)) * 20 * p.u + UP * 24 * p.u], [4.4 * p.u, 2.6 * p.u], seg=6, per=2)), TWIGS[(i * 3) % 7], "body", fuse=False, surface="wood")
+    for i, (a, v, c_) in enumerate(((22, 0.72, "#A7A294"), (62, 0.3, "#B9AF93"), (-30, 0.5, "#8D9A86"), (104, 0.7, "#A7A294"), (-84, 0.36, "#B9AF93"), (150, 0.55, "#A7A294"), (212, 0.4, "#8D9A86"))):     # leaves and bits of bark
+        a = math.radians(a); q, n = at(a, v, 15 * p.u), np.array([math.sin(a), -math.cos(a), 0.1]); w = np.array([math.cos(a), math.sin(a), 0.35 * (1 if i % 2 else -1)])
+        plume(p.d, f"bit{i}", "body", [q - w * 22 * p.u, q + n * 4 * p.u, q + w * 24 * p.u], 11 * p.u, look([(0, c_), (1, c_)]), n, LEAF, 5 * p.u, surface="leaf")
 
 
-def eyes(k, centre, radii, d, half, lid=WHITE, line=srgb("#2A2626")):
-    E, N = on_ell(centre, radii, d)
-    def lay(state):
-        k.decal(E, N, half, eye_look(state, eye_open, srgb(lid), line, line=0.16), eps=0.002, rings=20, segs=56,
-                mirror=True)
-    return lay
+# ---- the chick -----------------------------------------------------------------------------------------------------------------
+def trunk(p):
+    p.ball("body", 474, 398, (88, 146, 92), WHITE, "body", rot=(6, 0, 0))
+    p.ball("breast", 570, 402, (80, 78, 88), WHITE, "body")
+    p.ball("rump", 362, 372, (54, 56, 54), WHITE, "body", rot=(20, 0, 0))
+    N = ((584, 392, 70), (594, 330, 56), (590, 276, 50), (576, 224, 54)); p.d.add("neck", tube([p.at(a, b) for a, b, _ in N], [r * p.u for _, _, r in N]), WHITE, "head")
+    p.d.add("neckroot", tube([p.at(a, b) for a, b, _ in N[:2]], [73 * p.u, 58 * p.u]), WHITE, "body")
 
 
-def feather(k, name, root, d, side, length, width, thick, bone, colour):
-    """A flat tapering feather from root along d, its face across side: a loose hull with a kite section."""
-    root, d, side = np.array(root, float), unit(*d), unit(*side)
-    n = unit(*np.cross(side, d))
-    pts = [root + side * width * 0.5, root - side * width * 0.5, root + n * thick / 2, root - n * thick / 2,
-           root + d * length * 0.55 + side * width * 0.55, root + d * length * 0.55 - side * width * 0.55,
-           root + d * length * 0.55 + n * thick * 0.4, root + d * length * 0.55 - n * thick * 0.4,
-           root + d * length]
-    k.add(name, hull(pts), colour, bone, fuse=False, mirror=True, surface="fur")
+def head(p):
+    k = p.k; H = m.Head(p.d.out(p.at(566, 190)), 6, 30, p.u * 1.1)
+    k.add("skull", H.put(ell((0, 4, 0), (62, 68, 62))), WHITE, "head")
+    for s in (1, -1):
+        k.add(f"cheek{s}", H.put(ell((28 * s, -28, -20), (36, 40, 34))), WHITE, "head")
+    k.add("muzzle", H.put(ell((0, -52, -12), (30, 26, 24))), WHITE, "head")
+    av.beak(H, k, "beaklow", [(0, -54, -28), (0, -92, -36), (0, -128, -40), (0, -146, -38)], [21, 17, 9, 2], [(0, BILLDK), (0.5, "#D3824F"), (1, "#DB8B58")], wide=1.05)
+    av.beak(H, k, "beak", [(0, -54, -4), (0, -92, -6), (0, -132, -20), (0, -158, -38)], [27, 24, 15, 2.5], [(0, "#DD8650"), (0.3, BILLLT), (0.75, BILL), (1, "#D67E48")], wide=0.92)
+    for s in (1, -1):
+        k.add(f"gape{s}", outward(H.put(tube([(15 * s, -118, -28), (23 * s, -86, -23), (29 * s, -56, -21), (36 * s, -40, -15)], [2, 3.6, 5.4, 2], seg=10, per=4))), BILLLT, "head", fuse=False, surface="shell")
+        k.add(f"nostril{s}", H.put(ell((18 * s, -92, 8), (3, 9, 3.4), rot=(10, 0, 0), sub=2)), "#8C4E2E", "head", fuse=False, surface="shell")
+    return H
 
 
-# --- Barzlet --------------------------------------------------------------------------------------------------------
+def skin(p, H):
+    def f(P, D):
+        x, px, py = p.seen(P); q = (P - H.o) @ H.M / H.s; hd = np.linalg.norm(q, axis=1) < 82
+        edge = np.interp(np.arctan2(np.abs(q[:, 0]), -q[:, 1]), [0, 0.45, 0.9, 1.5, 2.2], [34, 22, 40, 18, -40]) + 5 * tri(np.arctan2(q[:, 0], -q[:, 1]) * 4)
+        D = mix(D, GREY, hd * smoothstep(-3, 3, q[:, 2] - edge))
+        D = mix(D, SHADE, (~hd) * smoothstep(270, 250, py) * 0.7)
+        patch = (~hd) * inside(np.hypot((px - 604) / 52, (py - 418) / 50) - 1 - 0.1 * tri(px / 23), 0.08); back = (~hd) * inside(np.hypot((px - 462) / 66, (py - 306) / 34) - 1 - 0.1 * tri(px / 19), 0.1) * (py < 345)
+        D = mix(D, GREY, np.maximum(patch, back)); return mix(D, SHADE, (~hd) * smoothstep(400, 470, py) * (1 - patch) * 0.7)
+    return f
+
+
+def feathers(p, F, H):
+    down(p, F, "breast", ((600, 432, 436, 80, -100, 100, 11, 28, GREY, "body"), (604, 400, 402, 76, -94, 94, 11, 30, "#989894", "body"), (606, 368, 372, 72, -92, 92, 10, 32, GREY, "body"), (604, 328, 332, 64, -110, 110, 10, 30, "#E4E3E2", "head"), (598, 294, 296, 58, -120, 120, 10, 28, WHITE, "head"), (590, 262, 262, 56, -120, 120, 9, 24, "#DCDAE0", "head")))
+    back = lambda px, py, r, t=0.5: [p.d.out(p.at(px, py) + np.array([x * r, 0, -abs(x) ** 2 * r * t]) * p.u) for x in np.linspace(-1, 1, 11)]
+    for r, (px, py, w, n, c) in enumerate(((372, 330, 46, 6, WHITE), (398, 318, 58, 7, "#E4E3E2"), (428, 310, 64, 7, GREYLT), (456, 304, 66, 7, GREY), (486, 304, 66, 7, GREYDK), (518, 312, 62, 7, GREY), (546, 324, 54, 6, "#D9D7DB"))):
+        p.fall(F, f"mantle{r}", back(px, py, w), (0, 1, -0.4), n, 30, 24, c, "body", flick=0.3, wild=0.5, sway=0.16)
+    for s, b in ((1, "R"), (-1, "L")):                                    # its flanks, then the ragged edge of its cap round the white face
+        for r, (px, py, dx, n, c) in enumerate(((560, 440, -40, 5, SHADE), (550, 404, -40, 5, "#DEDCE0"), (546, 368, -36, 5, WHITE))):
+            p.fall(F, f"flank{b}{r}", [p.d.out(p.at(px + dx * t, py, 70 * s)) for t in np.linspace(1, -1, 7)], (0.1 * s, 0.4, -1), n, 30, 22, c, "body", flick=0.2, wild=0.45)
+        F.tier(f"capside{b}", [H.at(s * x, y, z) for x, y, z in ((56, -10, 34), (62, 12, 16), (58, 26, -8), (50, 34, -34), (40, 40, -56))], H.way(0.3 * s, 1, -0.4), 7, 26 * H.s, 14 * H.s, GREY, "head", ridge=0.2, flick=0.4, wild=0.5)
+        F.tier(f"capnape{b}", [H.at(s * x, y, z) for x, y, z in ((48, 34, 30), (46, 44, 4), (40, 50, -22), (28, 52, -50))], H.way(0.2 * s, 1, -0.6), 6, 26 * H.s, 14 * H.s, GREYDK, "head", ridge=0.2, flick=0.5, wild=0.5)
+    h = H.s
+    av.hood(F, H, "cap", ((36, -140, 140, 10, 28 * h, 20 * h, 0.4, 0.5, GREYDK), (10, -110, 110, 10, 28 * h, 20 * h, 0.42, 0.15, GREY), (-18, -80, 80, 8, 28 * h, 20 * h, 0.42, 0.0, "#ABABA7"), (-42, -46, 46, 5, 22 * h, 16 * h, 0.4, 0.0, GREY)), (62, 68, 62), flick=0.5, wild=0.5, sharp=0.95, sway=0.18, ridge=0.18)
+    c = look([(0, GREYDK), (1, GREYDK)])
+    wisps(p, "hair", "head", [(((536, 128), (522, 116), (514, 100)), 5, (4, 6)), (((556, 120), (548, 104), (552, 90)), 5, (-8, -10)), (((580, 120), (588, 104), (604, 98)), 5, (8, 10)), (((596, 128), (610, 118), (626, 118)), 5, (-6, -8)), (((512, 150), (496, 146), (484, 134)), 5, (10, 14)), (((506, 180), (490, 180), (478, 172)), 5, (-14, -18))], [c], thick=5)
+
+
+def wing(p):
+    dk = dict(shade=0.16)
+    B = [look([(0, "#1C1D1F"), (0.6, c), (1, "#46474A")], heart=[(0, BLACK), (1, "#5A5C60")], **dk) for c in (BLACK, "#232427")]
+    S = [look([(0, SHADE), (0.5, c), (1, WHITE)], **dk) for c in (WHITE, "#E2E1E2")]
+    w = Fold(p, (522, 356), (340, 404), (74, 98, 108, 102, 84), 54, sag=(4, 26))
+    w.pad("wingmass", (456, 384), (13, 74, 46), WHITE, off=-6)
+    w.row("quill", 6, [(440, 402), (420, 362)], [(404, 446), (366, 438), (338, 418), (330, 394), (344, 370), (368, 352)], 18, B, 5, step=2.2, shape=ROUND, thick=10)
+    w.row("second", 5, [(484, 392), (450, 350)], [(454, 442), (426, 434), (406, 412), (402, 386), (412, 362)], 21, S, 18, step=1.2)
+    w.row("covert", 5, [(506, 378), (482, 340)], [(490, 426), (468, 426), (448, 410), (440, 382), (446, 356)], 20, S[::-1], 24, step=1.0)
+    w.pad("shoulder", (498, 368), (11, 34, 32), WHITE, off=22)
+
+
+def tail(p):
+    S = [look([(0, SHADE), (0.5, WHITE), (1, WHITE)]), look([(0, SHADE), (1, "#E2E1E2")])]
+    wisps(p, "tail", "body", [(((372, 372), (344, 336), (328, 300)), 16, (6, 10)), (((384, 360), (362, 328), (352, 300)), 16, (-12, -18)), (((366, 384), (336, 356), (326, 330)), 15, (24, 32)), (((392, 352), (378, 330), (376, 310)), 13, (18, 22)), (((362, 392), (338, 376), (328, 356)), 14, (-26, -34))], S, shape=ROUND, thick=12, tilt=6)
+
+
 def barzlet(src, out_path):
-    F = frame()
-    k = Kit(src, coat="fur")
-    # --- the body sitting in the nest, the grey down over its back ------------------------------------------------
-    k.add("body", ell(F.BODY, F.BODY_R, rot=(-8, 0, 0)), WHITE, "body")
-    k.add("chest", ell((0.0, -0.08, 0.53), (0.085, 0.07, 0.075)), WHITE, "body")
-    k.add("tail", ell((0.0, 0.15, 0.555), (0.05, 0.05, 0.03), rot=(-35, 0, 0)), WHITE, "body")
-    k.add("wing", ell((0.105, 0.035, 0.51), (0.042, 0.125, 0.07), rot=(-12, 0, 4)), WHITE, "wing{s}", mirror=True)
-    def back(P):
-        """The upper back and the shoulders: over 0.55, behind the neck's root."""
-        return inside(0.55 - P[:, 2], 0.01) * inside(P[:, 2] - 0.65, 0.01) * inside(-(P[:, 1] + 0.04), 0.01)
-    k.paint(back, GREY, on=["body", "wing", "tail"])
-    k.paint(lambda P: inside(np.linalg.norm((P - np.array([0.09, -0.09, 0.5])) / np.array([0.05, 0.05, 0.05]), axis=1)
-                             - 1, 0.01), GREY, on=["chest", "body"])
-    k.paint(lambda P: inside(np.linalg.norm((P - np.array([-0.09, -0.09, 0.5])) / np.array([0.05, 0.05, 0.05]),
-                                            axis=1) - 1, 0.01), GREY, on=["chest", "body"])
-    # black tips at the back of each folded wing
-    for j, (dz, L) in enumerate(((0.035, 0.12), (0.008, 0.13), (-0.02, 0.11))):
-        feather(k, f"tip{j}", (0.13 + 0.006 * j, 0.06, 0.505 + dz), (0.3, 1, -0.3 - 0.18 * j), (0.4, 0, 1), L, 0.065,
-                0.024, "wing{s}", BLACK)
-
-    # --- the thick neck and the round head, grey down over the crown and the back -------------------------------
-    k.add("neck", tube([(0, -0.06, 0.52), (0, -0.085, 0.6), (0, -0.078, 0.665)], [0.05, 0.043, 0.042]), WHITE,
-          "head")
-    k.add("head", ell(F.HEAD, F.HEAD_R), WHITE, "head")
-    def cap(P):
-        q = P - F.HEAD
-        crown = inside(-(q[:, 2] - 0.035 + 0.5 * q[:, 1]), 0.008)
-        nape = inside(-(q[:, 1] - 0.03), 0.008) * inside(-(P[:, 2] - 0.6), 0.01)
-        return np.maximum(crown, nape) * inside(P[:, 2] - 0.78, 0.01)
-    k.paint(cap, GREY, on=["head", "neck"])
-    for j, (x, y, a) in enumerate(((0.0, -0.075, 0.0), (-0.025, -0.06, -0.35), (0.025, -0.06, 0.35))):
-        root = np.array([x, y, F.HEAD[2] + F.HEAD_R[2] - 0.01])
-        d = unit(math.sin(a) * 0.6, 0.55, 1)
-        k.add(f"wisp{j}", hull([root + np.array([0.008, 0, 0]), root - np.array([0.008, 0, 0]),
-                                root + np.array([0, 0.008, 0]), root - np.array([0, 0.008, 0]),
-                                root + d * 0.04]), GREY, "head", fuse=False, surface="fur")
-
-    # --- the short thick beak ------------------------------------------------------------------------------------
-    k.add("beak", blade([(0, -0.13, 0.69), (0, -0.18, 0.682), (0, -0.225, 0.67), (0, -0.258, 0.658)],
-                        [0.03, 0.026, 0.019, 0.009], (1, 0, 0), 0.78), CHICK_BEAK, "head", fuse=False,
-          surface="shell")
-
-    # --- the nest round its middle -----------------------------------------------------------------------------
-    nest(k, "nest", F.NEST_C, F.NEST_PROFILE, "body")
-
-    # --- the long legs: the right straight down, the left bent at the heel, its foot swung back ---------------
-    leg(k, "legR", [(0.04, -0.01, 0.4), (0.042, -0.005, 0.2), (0.044, 0.0, 0.022)], [0.017, 0.019, 0.016], "legR",
-        CHICK_LEG)
-    foot(k, "footR", (0.044, 0.0, 0.012), (0.1, -1, 0), "legR", CHICK_LEG)
-    leg(k, "legL", [(-0.04, -0.01, 0.4), (-0.046, -0.03, 0.2), (-0.05, 0.07, 0.11)], [0.017, 0.019, 0.016], "legL",
-        CHICK_LEG)
-    foot(k, "footL", (-0.05, 0.07, 0.11), (-0.1, -1, 0), "legL", CHICK_LEG, toe=0.05, down=1.4)
-
-    k.build(voxel=F.VOXEL, smooth=4, band=0.006, wband=0.05)
-    k.eye_states(eyes(k, F.HEAD, F.HEAD_R, F.EYE_D, F.EYE_HALF))
+    k = Kit(src, coat="fur"); p = Picture(k, U, X0, GROUND, YAW)
+    trunk(p); H = head(p)
+    F = Fur(k, 0.0056, 4, seed=25)
+    feathers(p, F, H); wing(p); tail(p); nest(p)
+    r = (14.5, 20.5, 13, 15)
+    stand(p, "shin", "R", 46, (462, 560), (438, 696), 468, r, SHIN, CLAWC, L=88, toe=12, claw=26, plates=0, turn=4)
+    hung(p, "shin", "L", 46, (528, 566), (500, 672), (612, 784), r, [(((604, 812), (606, 850), (600, 880)), 16), (((622, 814), (634, 852), (624, 892)), -2), (((636, 806), (650, 838), (644, 876)), -20), (((594, 796), (584, 812), (586, 828)), 0)], 11.5, SHIN, CLAWC, claw=22, plates=0)
+    for s, b, px, py in ((1, "R", 455, 600), (-1, "L", 522, 600)):         # a tuft of down where each leg leaves the nest
+        o = p.at(px, py, 46 * s); Z = [look([(0, SHADE), (1, WHITE)]), look([(0, SHADE), (1, "#DDDBE0")])]
+        for i in range(9):
+            a = math.tau * i / 9; e = np.array([math.sin(a), -math.cos(a), 0]); plume(p.d, f"cuff{b}{i}", f"leg{b}", [o + e * 12 * p.u + UP * 14 * p.u, o + e * 23 * p.u - UP * 8 * p.u, o + e * (30 + 4 * (i % 2)) * p.u - UP * 26 * p.u], 11 * p.u, Z[i % 2], e, LEAF, 8 * p.u)
+    m.build(k, skin(p, H), voxel=0.0056, smooth=4, band=0.006, wband=0.03)
+    E = av.eye_places(k, H, (42, -44, 6), (0.74, -0.66, 0.06))
+    def eye(u, v):
+        D = np.tile(srgb(INK), (len(u), 1)); r_ = np.hypot(u, v)
+        D[(r_ > 0.62) & (u * 0.5 - v * 0.7 > 0.1) & (r_ < 0.9)] = srgb("#5C6068"); D[np.hypot(u + 0.24, v - 0.34) < 0.27] = 1.0; D[np.hypot(u - 0.3, v + 0.36) < 0.13] = srgb("#C9CDD2")
+        return D
+    k.eye_states(lambda s: av.lay_eyes(k, s, E, (15.5 * H.s, 18 * H.s), C.OVAL, eye, WHITE, INK, rimwide=1.08, shut=1.12, line=0.17, rings=22, segs=64))
     k.export(out_path)
 
 
