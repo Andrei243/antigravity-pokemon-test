@@ -51,6 +51,7 @@ What it looks for is, above all, what the game's readers pass over **without a w
 - a marker whose body's middle (0.8 m over its feet) would be in rock, and a trigger or a door whose middle is
 - a door into a room that is no map, onto a tile off it or blocked, back out onto a marker its map hasn't, into a room with no way back out to the open map, or waiting for a flag nothing sets; and a room's way out to an open map that no door of that map leads back into
 - a trigger's script in neither its place's file nor the common one
+- a monument hidden or shown (`hiddenBy`, `shownBy`) by a flag nothing sets, so it would never change (Zugrava's painted wall is the first that does)
 - a zone's species the data hasn't, and a zone with no ground facing up between its heights (OW4's navigation mesh is what it will be held to)
 - what `ScriptLibrary.OpenProblems` says of the scripts: a tile form (`walk`, `move`, `place`, `camera pan`, `camera path`) in an open place's file and a marker its map hasn't, an open form (`walkto`, `placeat`, `faceto`, `camera look`) in a grid place's, a `warpto` to no open map's marker and a `warp` to an open map. A script file named for an open map's area is named for a place
 

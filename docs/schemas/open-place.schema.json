@@ -861,6 +861,42 @@
         "additionalProperties": false
       }
     },
+    "air": {
+      "type": "array",
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "Steam",
+              "Vultures",
+              "MorningLight"
+            ]
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "size": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "at"
+        ],
+        "additionalProperties": false
+      }
+    },
     "evolutionSites": {
       "type": "array",
       "items": {
