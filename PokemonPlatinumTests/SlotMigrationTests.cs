@@ -56,6 +56,26 @@ public class SlotMigrationTests : IDisposable
 
     // ------------------------------------------------------------------ a move
 
+    /// <summary>
+    /// Six moved in from another save wait for their show whatever the day, as six of a file do. They are in no ledger (they
+    /// are no copies), and only the ledger was asked: the lobby's worker let the day's visitors take their place, and they
+    /// had left the save they came from (found 2026-12-22, the fifteenth pass).
+    /// </summary>
+    [Fact]
+    public void SixMovedFromAnotherSaveWaitForTheirShowWhateverTheDay()
+    {
+        var source = SaveWith("Lucas", 8);
+        Write(1, source);
+        Write(2, SaveWith("Dawn", 0));
+        var ids = IdsOf(source, 6);
+        Assert.Equal(MigrationBlock.None, SlotMoves.Move(paths, 1, 2, ids));
+
+        var game = new Pastimes();
+        game.Load(Read(2).Pastimes);
+        Assert.False(game.PalPark.Welcome(SpeciesSources.Sinnoh.PalParkVisitors, new DateTime(2026, 12, 22), new Random(1)));
+        Assert.Equal(ids.Order(), game.PalPark.Waiting.Select(p => p.Id).Order());
+    }
+
     [Fact]
     public void SixPokemonOfOneSaveWaitInTheParkOfAnotherAndAreNoLongerInTheFirst()
     {

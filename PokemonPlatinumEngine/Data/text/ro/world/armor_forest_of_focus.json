@@ -1,0 +1,69 @@
+{
+  "people": {
+    "forest_student": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Shut your eyes in here and count the sounds. When you've lost count, you're focusing. That's the lesson. I've never passed it."
+        ],
+        "text": [
+          "Închide ochii aici și numără sunetele. Când ai pierdut șirul, te concentrezi. Asta-i lecția. N-am trecut-o niciodată."
+        ]
+      }
+    },
+    "forest_lady": {
+      "name": {
+        "en": [
+          "Lady"
+        ],
+        "text": [
+          "Doamnă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Straight south there's a tunnel under the ridge, and on the other side a desert. On an isle this size! I sat down when I saw it."
+        ],
+        "text": [
+          "Drept spre sud e un tunel pe sub creastă, iar de partea cealaltă, un deșert. Pe o insulă atât de mică! M-am așezat jos când l-am văzut."
+        ]
+      }
+    },
+    "armor_elin": {
+      "dialog": {
+        "en": [
+          "There's a picnic at stake here, and I only packed for one!",
+          "Go on then, have a sandwich."
+        ],
+        "text": [
+          "E un picnic în joc, iar eu am împachetat doar pentru o persoană!",
+          "Haide, ia un sandviș."
+        ]
+      },
+      "before": {
+        "en": [
+          "There's a picnic at stake here, and I only packed for one!"
+        ],
+        "text": [
+          "E un picnic în joc, iar eu am împachetat doar pentru o persoană!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Go on then, have a sandwich."
+        ],
+        "text": [
+          "Haide, ia un sandviș."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

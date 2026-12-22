@@ -1,0 +1,19 @@
+# Armor Station (plan 33 · GL8): the Isle of Armor's end of the line from Wedgehurst. Its attendant sends the train back
+# (docs/mechanics/rulings.md, "The Isle of Armor"). Our own lines.
+
+
+script Attendant
+  speaker "Station Attendant"
+  if var VAR_GALAR_ARMOR >= 2 goto Known
+  say "Armor Station, end of the line! The Fields of Honor are straight out of the door, and the dojo's on the terrace to the west."
+  goto Back
+label Known
+  say "Back to the mainland? The train's always in. There's only the one, and it's fond of this end."
+label Back
+  ask "Take the train to Wedgehurst?"
+  if no goto Later
+  warp "Wedgehurst_Station" 8 7 up
+  end
+label Later
+  say "Mind the Slowpoke on the way out. They won't mind you."
+  end

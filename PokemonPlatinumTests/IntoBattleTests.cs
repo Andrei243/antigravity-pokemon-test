@@ -383,6 +383,34 @@ public class IntoBattleTests
     }
 
     /// <summary>
+    /// The five bands of Carpathia's League (plan 46 · CP26; the style guide's sixth table): each member of the Elite Four
+    /// and the Champion of Carpathia's data has one, a rematch opens on the same, none is the base colour of another
+    /// region's, and the region's Leaders wear the plain band still.
+    /// </summary>
+    [Fact]
+    public void CarpathiasLeagueHasItsOwnFiveBands()
+    {
+        Assert.Equal((4, 1), (SceneTransition.CarpathiaBands.Count(b => b.Class == "Elite Four"), SceneTransition.CarpathiaBands.Count(b => b.Class == "Champion")));
+        int Light(Color c) => c.R * 3 + c.G * 6 + c.B;
+        var carpathia = TrainerDatabase.OfRegion("carpathia");
+        var others = SceneTransition.Bands.Concat(SceneTransition.KantoBands).Concat(SceneTransition.HoennBands).Concat(SceneTransition.JohtoBands).Concat(SceneTransition.KalosBands).Select(b => Rgb(b.Base)).ToHashSet();
+        foreach (var band in SceneTransition.CarpathiaBands)
+        {
+            Assert.True(Light(band.Deep) < Light(band.Base) - 300 && Light(band.Light) > Light(band.Base) + 300, $"{band.Name}'s colours");
+            Assert.True(Light(band.Deep) < 1200, $"{band.Name}'s plate is too pale for a white name");
+            Assert.Contains(carpathia, t => t.Class == band.Class && t.Name == band.Name);
+            Assert.Equal(band, SceneTransition.BandOf(band.Class, band.Name));
+            Assert.DoesNotContain(Rgb(band.Base), others);
+        }
+        Assert.Equal(5, SceneTransition.CarpathiaBands.Select(b => Rgb(b.Base)).Distinct().Count());
+        foreach (var trainer in carpathia.Where(t => t.Class is "Elite Four" or "Champion"))
+            Assert.Contains(SceneTransition.CarpathiaBands, b => b.Class == trainer.Class && b.Name == trainer.Name);
+        Assert.Equal("Costache", SceneTransition.BandFor(With("carpathia_nopteanu_rematch", BattleTerrain.Special, 64, 60))!.Value.Name);
+        Assert.Equal(SceneTransition.CarpathiaBands.Last(), SceneTransition.BandFor(With("carpathia_ruxandra", BattleTerrain.Special, 68, 60))!.Value);
+        Assert.Equal(SceneTransition.PlainBand with { Class = "Leader", Name = "Toma" }, SceneTransition.BandOf("Leader", "Toma"));
+    }
+
+    /// <summary>
     /// The thirteen bands (the style guide's table): every entry names a trainer of the game's data of that class,
     /// every Gym Leader, Elite Four member and Champion of the data has one, and no two wear the same colours.
     /// </summary>

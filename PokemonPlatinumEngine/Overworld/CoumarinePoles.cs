@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Story;
 
@@ -65,6 +66,13 @@ public sealed class CoumarinePoles : GymPuzzle
     public override void Apply(Map map, StoryState story) { }
 
     public override void Arrive(Map map, StoryState story, Random rng) => Reset();
+
+    public override IReadOnlyList<int> Kept(Map map) => new[] { Down ? 1 : 0 };
+
+    public override void Recall(Map map, IReadOnlyList<int> kept)
+    {
+        if (kept.Count == 1 && kept[0] != 0) LetDown();
+    }
 
     /// <summary>A pole is a hop over its face: a climbing one north, a sliding one south, the hanging one north once it is down.</summary>
     public override bool HopsOver(int x, int y, Direction dir)

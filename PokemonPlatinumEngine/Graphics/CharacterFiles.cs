@@ -217,9 +217,30 @@ internal static class CharacterFiles
     /// <summary>Whether a hat covers the crown: the hair under it is the cut's <c>.hat</c> piece, with no locks over the top.</summary>
     public static bool CoversCrown(Headwear hat) => hat is not (Headwear.None or Headwear.Bow or Headwear.NurseCap or Headwear.Visor or Headwear.Headband);
 
-    /// <summary>The top a look wears, by its flags in the order the kits read them.</summary>
+    /// <summary>
+    /// The top a look wears: a garment chosen from the wardrobe says its own piece (<see cref="PieceOf"/>), and a
+    /// look's own clothes are told by their flags in the order the kits read them.
+    /// </summary>
     public static string TopOf(CharacterStyle s) =>
-        s.Swimsuit ? "Swimsuit" : s.Robe ? "Robe" : s.Coat ? "Coat" : s.Jacket ? "Jacket" : s.ShortSleeves ? "Tee" : "Shirt";
+        s.Swimsuit ? "Swimsuit" : s.TopPiece is { } chosen ? chosen["top.".Length..]
+            : s.Robe ? "Robe" : s.Coat ? "Coat" : s.Jacket ? "Jacket" : s.ShortSleeves ? "Tee" : "Shirt";
+
+    /// <summary>
+    /// The piece a garment of <c>clothes.json</c> is worn as (plan 47 · WD2): the shape its row names (<c>piece</c>) or
+    /// its switches say, a dyed one its plain garment's. Null for nothing worn (no hat, no bag).
+    /// </summary>
+    public static string? PieceOf(Data.Garment g)
+    {
+        if (g.IsNothing) return null;
+        return g.Slot switch
+        {
+            Core.ClothingSlot.Hat => "hat." + (g.Piece ?? g.Hat),
+            Core.ClothingSlot.Top => "top." + (g.Piece ?? (g.Coat ? "Coat" : g.ShortSleeves ? "Tee" : "Shirt")),
+            Core.ClothingSlot.Bottoms => "bottoms." + (g.Piece ?? (g.Skirt ? "Skirt" : g.Shorts ? "Shorts" : "Trousers")),
+            Core.ClothingSlot.Shoes => "shoes." + (g.Piece ?? "Shoes"),
+            _ => BagSlot + "." + (g.Piece ?? "Bag")
+        };
+    }
 
     /// <summary>What it wears below.</summary>
     public static string BottomsOf(CharacterStyle s) => s.Swimsuit ? "Swim" : s.Skirt ? "Skirt" : s.Shorts ? "Shorts" : "Trousers";
@@ -241,8 +262,9 @@ internal static class CharacterFiles
         if (s.Hat != Headwear.None) clothes.Add("hat." + s.Hat);
         string top = TopOf(s);
         clothes.Add("top." + top);
-        if (s.Coat && s.Buttoned && !s.Robe && !s.Swimsuit) clothes.Add("extra.Buttons");
-        clothes.Add("bottoms." + BottomsOf(s));
+        // A coat is worn buttoned, or open over the shirt; it and a robe fall past a skirt's hem, which is left out under them
+        if (top == "Coat") clothes.Add(s.Buttoned ? "extra.Buttons" : "extra.Front?");
+        if (!s.Skirt || top is not ("Coat" or "Robe")) clothes.Add("bottoms." + BottomsOf(s));
         clothes.Add("shoes.Shoes");
         if (!s.Swimsuit)
         {

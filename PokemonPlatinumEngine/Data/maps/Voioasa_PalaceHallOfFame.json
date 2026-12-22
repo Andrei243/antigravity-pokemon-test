@@ -1,10 +1,10 @@
 {
   "name": "Voioasa_PalaceHallOfFame",
   "displayName": "Hall of Fame",
-  "bgmTrack": "common/gym",
+  "bgmTrack": "carpathia/palat",
   "interior": "Gym",
   "trees": "Round",
-  "hall": "HallOfFame",
+  "hall": "PalaceFame",
   "width": 13,
   "height": 12,
   "ground": [
@@ -25,23 +25,132 @@
     "#############",
     "#############",
     "#############",
+    "#...#...#...#",
+    "#.#..###..#.#",
     "#...........#",
-    "#....###....#",
+    "#.#.........#",
     "#...........#",
     "#...........#",
-    "#...........#",
-    "#...........#",
-    "#...........#",
+    "#.#.......#.#",
     "#...........#",
     "######.######"
   ],
+  "behaviours": [
+    { "x": 1, "y": 3, "width": 4, "depth": 8, "behaviour": "ShinyFloor" },
+    { "x": 8, "y": 3, "width": 4, "depth": 8, "behaviour": "ShinyFloor" }
+  ],
   "props": [
     {
-      "type": "LabMachine",
+      "type": "PalaceHanging",
+      "x": 1,
+      "y": 2,
+      "width": 11,
+      "depth": 1,
+      "model": "vault"
+    },
+    {
+      "type": "PalaceHanging",
+      "x": 1,
+      "y": 2,
+      "width": 1,
+      "depth": 1,
+      "model": "portrait"
+    },
+    {
+      "type": "PalaceHanging",
+      "x": 3,
+      "y": 2,
+      "width": 1,
+      "depth": 1,
+      "model": "portrait"
+    },
+    {
+      "type": "PalaceHanging",
+      "x": 5,
+      "y": 2,
+      "width": 3,
+      "depth": 1,
+      "model": "crest"
+    },
+    {
+      "type": "PalaceHanging",
+      "x": 9,
+      "y": 2,
+      "width": 1,
+      "depth": 1,
+      "model": "portrait"
+    },
+    {
+      "type": "PalaceHanging",
+      "x": 11,
+      "y": 2,
+      "width": 1,
+      "depth": 1,
+      "model": "portrait"
+    },
+    {
+      "type": "PalacePiece",
       "x": 5,
       "y": 4,
       "width": 3,
-      "depth": 1
+      "depth": 1,
+      "model": "register"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 4,
+      "y": 3,
+      "width": 1,
+      "depth": 1,
+      "model": "standard.sun"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 8,
+      "y": 3,
+      "width": 1,
+      "depth": 1,
+      "model": "standard.moon"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 2,
+      "y": 6,
+      "width": 1,
+      "depth": 1,
+      "model": "crown"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 2,
+      "y": 9,
+      "width": 1,
+      "depth": 1,
+      "model": "column"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 10,
+      "y": 9,
+      "width": 1,
+      "depth": 1,
+      "model": "column"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 10,
+      "y": 4,
+      "width": 1,
+      "depth": 1,
+      "model": "candles"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 2,
+      "y": 4,
+      "width": 1,
+      "depth": 1,
+      "model": "candles"
     }
   ],
   "warps": [

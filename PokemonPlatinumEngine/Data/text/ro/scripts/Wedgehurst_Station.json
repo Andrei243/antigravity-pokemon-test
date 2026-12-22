@@ -80,5 +80,63 @@
         "Iei trenul spre Zona Sălbatică?"
       ]
     }
+  ],
+  "ArmorLine": [
+    {
+      "en": [
+        "Isle Line Attendant"
+      ],
+      "text": [
+        "Însoțitoarea liniei"
+      ]
+    },
+    {
+      "en": [
+        "The line on this side runs out under the sea to the Isle of Armor. There's a dojo there, a famous one."
+      ],
+      "text": [
+        "Linia de aici merge pe sub mare până pe Isle of Armor. E acolo un dojo, unul vestit."
+      ]
+    },
+    {
+      "en": [
+        "It's not for every traveller, but the Master himself left word: \"Let the new Champion ride.\" So here's your pass, and it never runs out."
+      ],
+      "text": [
+        "Nu e pentru orice călător, dar Maestrul însuși a lăsat vorbă: „Campionul cel nou să urce.” Așa că iată abonamentul. Nu expiră niciodată."
+      ]
+    },
+    {
+      "en": [
+        "Take the train to the Isle of Armor?"
+      ],
+      "text": [
+        "Iei trenul spre Isle of Armor?"
+      ]
+    },
+    {
+      "en": [
+        "{player} stepped aboard. The train dipped into the dark, and green water slid past the glass."
+      ],
+      "text": [
+        "{player} a urcat în tren. Trenul a coborât în întuneric, iar apa verde a început să alunece pe lângă geam."
+      ]
+    },
+    {
+      "en": [
+        "Take the train to the Isle of Armor?"
+      ],
+      "text": [
+        "Iei trenul spre Isle of Armor?"
+      ]
+    },
+    {
+      "en": [
+        "It runs all day, there and back. Come by whenever you fancy the sea air."
+      ],
+      "text": [
+        "Merge toată ziua, dus și întors. Treci pe aici când ți-e dor de aerul mării."
+      ]
+    }
   ]
 }

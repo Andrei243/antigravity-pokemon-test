@@ -1,0 +1,21 @@
+{
+  // The isle's ways (plan 33 · GL8): from the station to the dojo's steps and through the field's bank into the wetlands,
+  // the wetlands' ways to the forest and the beach, up Challenge Road's three tiers to the Tower of Waters, the causeway to
+  // the Tower of Darkness, and the forest's way to the tunnel and the lowlands
+  "roads": [
+    { "name": "from the station into the field", "points": [[27, 100], [18, 92], [0, 94], [-14, 100]], "width": 3.6, "shoulder": 3 },
+    { "name": "under the dojo's terrace", "points": [[-14, 100], [-32, 112], [-50, 112]], "width": 3.4, "shoulder": 3 },
+    { "name": "the dojo's steps", "points": [[-50, 2.4, 113], [-50, 6.5, 97]], "width": 5, "shoulder": 2, "surface": "Paving" },
+    { "name": "round to the beach", "points": [[-50, 112], [-72, 110], [-88, 98], [-92, 78], [-92, 48], [-90, 24], [-92, 4], [-92, -8]], "width": 3, "shoulder": 3, "surface": "Path" },
+    { "name": "through the field's bank", "points": [[0, 94], [-3, 74], [-1, 50], [2, 34]], "width": 3.4, "shoulder": 4 },
+    { "name": "across the wetlands", "points": [[2, 34], [4, 16], [2, 2], [-4, -18], [-2, -34], [8, -46]], "width": 3, "shoulder": 3 },
+    { "name": "west to the beach", "points": [[4, 16], [-10, 28], [-36, 32], [-60, 30], [-90, 30]], "width": 3, "shoulder": 3 },
+    { "name": "east to the forest", "points": [[4, 14], [22, 8], [44, 2], [62, 0], [84, 6], [98, 22], [104, 40], [104, 56]], "width": 3, "shoulder": 3 },
+    { "name": "the forest's way north", "points": [[98, 22], [112, 6], [120, -16], [120, -42], [112, -66], [96, -92], [104, -118]], "width": 3, "shoulder": 3 },
+    { "name": "up Challenge Road, the first climb", "points": [[8, 2.6, -46], [22, 4.4, -56], [38, 7.2, -68], [51, 9, -82], [53, 9.4, -98]], "width": 4.4, "shoulder": 1.6 },
+    { "name": "up Challenge Road, the second climb", "points": [[53, 9.4, -98], [53, 10.4, -112], [50, 13, -126], [39, 15.6, -138], [26, 17, -147], [4, 17.4, -146.5]], "width": 4.4, "shoulder": 1.6 },
+    { "name": "up Challenge Road, the last climb", "points": [[4, 17.4, -146.5], [-14, 18, -145], [-26, 19.4, -132], [-25, 21.6, -114], [-16, 23.8, -99], [-2, 25, -97], [2, 25, -110]], "width": 4.4, "shoulder": 1.6 },
+    { "name": "the causeway to the dark tower", "points": [[-96, 1.6, 56], [-112, 1.4, 57], [-126, 3.2, 58], [-134, 5, 58]], "width": 4, "shoulder": 2, "surface": "Rock" },
+    { "name": "the lagoon's path", "points": [[-90, -80], [-78, -92], [-70, -108], [-76, -128], [-94, -140]], "width": 2.6, "shoulder": 3, "surface": "Sand" }
+  ]
+}

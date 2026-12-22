@@ -18,7 +18,7 @@ public class GalarTests
     private static Region Region => RegionDatabase.Get(RegionDatabase.Galar)!;
 
     // The open map read afresh for this class alone, and the rooms as fresh copies
-    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single());
+    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == "Galar"));
 
     /// <summary>A door that stands against a building is drawn in that building's front, never in a wall the kit leaves blank.</summary>
     [Fact]
@@ -70,7 +70,8 @@ public class GalarTests
         Assert.True(Region.IsBuilt);
         Assert.Equal(8, Region.Generation);
         Assert.Equal(FieldKind.Open, Region.Field);
-        Assert.Equal(new[] { "Galar" }, Region.OpenMaps);
+        // (the Isle of Armor is its second open map since plan 33 · GL8: IsleOfArmorTests)
+        Assert.Equal(new[] { "Galar", "IsleOfArmor" }, Region.OpenMaps);
         Assert.Equal(new[] { "Grookey", "Scorbunny", "Sobble" }, Region.Starters);
         Assert.Equal(8, Region.BadgeNames.Count);
         Assert.Equal("Grass", Region.BadgeNames[0]);
@@ -132,7 +133,9 @@ public class GalarTests
             "Hulbury_StadiumMission", "Hulbury_StadiumPitch", "Motostoke_StadiumMission",
             "StowOnSide_StadiumMission", "StowOnSide_StadiumPitch", "Ballonlea_StadiumMission", "Ballonlea_StadiumPitch",
             "Circhester_StadiumMission", "Circhester_StadiumPitch", "Hammerlocke_StadiumMission", "Hammerlocke_StadiumPitch",
-            "Wyndon_StadiumPitch", "Wyndon_EnergyPlant" };
+            "Wyndon_StadiumPitch", "Wyndon_EnergyPlant",
+            // (and the Isle of Armor's, behind the isle's own doors: IsleOfArmorTests)
+            "ArmorStation", "MasterDojo" };
         Assert.Equal(Region.Maps.Where(m => !behind.Contains(m)).OrderBy(m => m), map.Doors.Select(d => d.Room).Distinct().OrderBy(m => m));
         foreach (var door in map.Doors)
         {
@@ -175,7 +178,7 @@ public class GalarTests
         Assert.True(downstairs.IsWalkable(arrival.X, arrival.Y));
         Assert.Equal("Galar", downstairs.GetWarpAt(arrival.X, arrival.Y + 1)?.TargetMap);
         // A white-out goes home, then to Wedgehurst's Pokémon Center
-        Assert.Equal(new[] { "Postwick_PlayersHouse_1F", "Wedgehurst_PokemonCenter" }, Region.File!.Spawns.Select(s => s.Room));
+        Assert.Equal(new[] { "Postwick_PlayersHouse_1F", "Wedgehurst_PokemonCenter", "MasterDojo" }, Region.File!.Spawns.Select(s => s.Room));
     }
 
     [Fact]
@@ -264,7 +267,7 @@ public class GalarTests
         var party = new Party();
         var bag = new Inventory();
         var library = ScriptLibrary.Default;
-        var open = OpenRegions.Load(Region).Single();
+        var open = OpenRegions.Load(Region).Single(m => m.Name == "Galar");
         HeadlessScriptHost Play(string file, string script, string? room = null, Func<PokemonPlatinumEngine.Overworld.NPC?, BattleOutcome>? fight = null)
         {
             var host = new HeadlessScriptHost(story, party, bag)
@@ -570,6 +573,9 @@ public class GalarTests
         var sordward = Play("Hammerlocke_StadiumPitch", "Sordward", "Hammerlocke_StadiumPitch");
         Assert.Contains(sordward.Log, l => l.StartsWith("raidbattle Duraludon", StringComparison.Ordinal));
         Assert.True(story.Has("FLAG_GALAR_SORDWARD_BEATEN"));
+        // Plan 33 · GL8: then the line to the Isle of Armor (IsleOfArmorTests plays its first chapter)
+        Assert.Equal("galarArmorTrain", Next());
+        story.SetVar("VAR_GALAR_ARMOR", 3);
         Assert.Equal("galarFree", Next());
         Assert.Equal(799, Objectives.Find("galarFree")!.Id);
     }

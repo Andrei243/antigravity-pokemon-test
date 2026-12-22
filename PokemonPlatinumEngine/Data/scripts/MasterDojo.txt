@@ -1,0 +1,88 @@
+# The Master Dojo (plan 33 · GL8), on the Isle of Armor: Honey, who takes the player for the new student and is right in the
+# end, Mustard's drop from the lamps and his welcome (a battle, on his feet and laughing), and the promise of three trials. Honey sees
+# to the team afterwards. VAR_GALAR_ARMOR is armor_fields_of_honor.txt's count. Our own lines, on the original's beats
+# (docs/mechanics/rulings.md, "The Isle of Armor").
+
+
+script OnEnter
+  if var VAR_GALAR_ARMOR == 2 goto Welcome
+  end
+label Welcome
+  scene "The Master Dojo"
+  face honey player
+  speaker "Honey"
+  say "Shoes off, shoes off! ...Oh, but look at you! You're the new student! We've a bowl out for you and everything."
+  say "Somebody came in just now saying the new student had gone home crying. You don't look as if you've been crying."
+  say "Now, where's that husband of mine? Musty! Your new student's here!"
+  wait 0.6
+  speaker mustard "???"
+  say "Up here."
+  setflag FLAG_GALAR_MUSTARD_IN_DOJO
+  show mustard
+  emote player exclaim
+  face player mustard
+  speaker "Mustard"
+  say "Hoho! Too slow! I've been dusting the lamps since you came in. Nobody ever looks up."
+  say "Mustard's the name. I keep this place swept. Some say I teach a little too, when the broom's resting."
+  say "And you're no new student. That's a Champion's walk. I had one of those once, till my knees asked for it back!"
+  say "So let's say hello the way this isle says it. Don't be gentle with an old man, now. I'd notice."
+  battle mustard as "galar_mustard_1" canlose
+  speaker "Mustard"
+  if lost goto Lost
+  say "Oho... ohohoho! It's a good many years since I had to breathe in like that! Honey, did you see?"
+  goto Shown
+label Lost
+  say "Hoho! Flat on your back and still looking me in the eye. That is the part I cannot teach. Honey, did you see?"
+label Shown
+  speaker "Honey"
+  say "I saw. You'll want the liniment. And you, dear, will want this. Every student gets one."
+  if item "Black Belt" goto Belt
+  give "Black Belt"
+label Belt
+  speaker "Mustard"
+  say "Then it's settled. You're a student of the Master Dojo, Champion or not. There's always one more thing to learn. I should know."
+  say "I set my students three trials, and there's something of mine that goes to whoever passes them. It bites a little."
+  say "But not today. Walk the isle first. Find out where the wind comes from. When the trials are ready, you'll hear me laughing."
+  if var VAR_GALAR_VERSION == 2 goto Avery
+  setflag FLAG_GALAR_KLARA_AT_DOJO
+  show klara
+  goto Settled
+label Avery
+  setflag FLAG_GALAR_AVERY_AT_DOJO
+  show avery
+label Settled
+  setvar VAR_GALAR_ARMOR 3
+  endscene
+  heal
+  end
+
+
+script Mustard
+  face mustard player
+  speaker "Mustard"
+  say "Hoho! Still here? Good. The trials want a little longer in the pot."
+  say "Have you been up Challenge Road yet? There's a tower at the top, and another out on the rock by the beach. One asks for your fist, the other for your open hand."
+  say "No, I shan't tell you which is better. I've been arguing it with myself for fifty years."
+  end
+
+
+script Honey
+  face honey player
+  sayown
+  heal
+  fanfare heal
+  end
+
+# The version's rival, there from Mustard's welcome on (Avery's voice is his own: Cinnabar's Gym has an Avery too)
+script Klara
+  face klara player
+  speaker "Klara"
+  say "I totally got here first, so I'm, like, the senior student. Obviously."
+  end
+
+
+script Avery
+  face avery player
+  speaker avery_armor "Avery"
+  say "You will find that I am the dojo's most promising student. I have told everyone so."
+  end

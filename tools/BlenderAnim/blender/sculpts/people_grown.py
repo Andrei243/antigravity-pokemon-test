@@ -4,7 +4,7 @@
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from peoplekit import People, E, Box, T, lathe, torus, cone, V, P, A, W, K, STRIPE, SHADE, THIRD, inside, smoothstep, unit
+from peoplekit import People, E, Box, T, lathe, rounded, opening, torus, cone, V, P, A, W, K, STRIPE, SHADE, THIRD, inside, smoothstep, unit
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 build, out = argv[0], argv[1]
@@ -323,9 +323,12 @@ def sides_and_back(hatted):
     for i, (az, el0, el1, r) in enumerate([(1.45, 0.25, -0.3, 0.065), (2.0, 0.2, -0.5, 0.07), (2.6, 0.15, -0.66, 0.075)]):
         lock(on_head(az, el0, 1.0), on_head(az, el1, 1.08), r * U, 0.03 * U, name=f"side{i}", mirror=True)
     lock(on_head(math.pi, 0.1, 1.05), on_head(math.pi, -0.74, 1.12), 0.08 * U, 0.04 * U, name="back")
+    # The mass the back's locks lie on, so they don't hang apart over the nape
+    pp.add("nape", E(HH + (0, -RH * 0.22, -RH * 0.42), (RH * 0.8, RH * 0.6, RH * 0.66), sub=4), P, "head")
     if not hatted:
+        # Locks laid over the crown from its middle: they follow its round (straight ones made it a tent)
         for i, az in enumerate((0.0, 0.9, -0.9, 2.2, -2.2)):
-            lock(HH + (0, RH * 0.98, -RH * 0.1), on_head(az, 0.75, 1.05), 0.065 * U, 0.045 * U, name=f"top{i}")
+            lock(on_head(az, 1.38, 0.93), on_head(az, 0.62, 0.99), 0.045 * U, 0.045 * U, name=f"top{i}", mid=on_head(az, 1.0, 0.96))
 
 
 # Bangs end a little over the brows: a grown face's brows show
@@ -340,6 +343,17 @@ def hair(cut, hatted):
         return
     if cut == "Bowl":
         cap(1.0, low=0.3, wide=1.5, ear=-0.05, nape=-0.6, c=HH + (0, 0.02 * R, 0), r=(RH * 1.1, RH * 1.06, RH * 1.2))
+        return
+    if cut == "Afro" and hatted:
+        # What a hat leaves of it: a wide roll round the back and the sides, pressed down under the crown
+        c = HH + (0, -RH * 0.16, -RH * 0.42)
+        rad = np.array([RH * 1.16, RH * 0.55, RH * 1.0])
+        pp.add("mass", E(c, rad, sub=4), P, "head")
+        for i, deg in enumerate((75, 105, 135, 165, 195, 225, 255, 285)):
+            a = math.radians(deg)
+            for j, y in enumerate((0.12, -0.5)):
+                pp.add(f"curl{i}{j}", E(c + unit(math.sin(a), y, math.cos(a)) * rad * 0.92, (RH * 0.24,) * 3, sub=2), P, "head")
+        cap(1.0, low=0.34, wide=1.15)
         return
     if cut == "Afro":
         c = HH + (0, RH * 0.3, -RH * 0.1)
@@ -358,7 +372,7 @@ def hair(cut, hatted):
         cap(1.0, low=0.34, wide=1.1)
         dirs = [] if hatted else [(0, 1, 0)]
         for y, count in ((0.75, 6), (0.4, 9), (0.02, 10), (-0.4, 8)):
-            if hatted and y > 0.45:
+            if hatted and y > 0.3:
                 continue
             for i in range(count):
                 a = (i + (0.5 if count % 2 == 0 else 0)) / count * 2 * math.pi
@@ -393,7 +407,7 @@ def hair(cut, hatted):
         lock(HH + (RH * 0.78, RH * 0.4, RH * 0.5), HH + (RH * 0.62, -RH * 0.3, -RH * 0.85), 0.06 * U, 0.045 * U, name="sideA", mirror=True)
         lock(HH + (RH * 0.9, RH * 0.02, RH * 0.3), HH + (RH * 0.7, -RH * 0.5, -RH * 0.6), 0.05 * U, 0.04 * U, name="sideB", mirror=True)
         if cut == "Bun":
-            back = unit(0, 0.5, -0.87)
+            back = unit(0, -0.12, -1) if hatted else unit(0, 0.5, -0.87)       # low on the nape under a hat
             pp.add("knot", E(HH + back * RH * 1.3, (RH * 0.38,) * 3), P, "head")
         return
     cap(1.0)
@@ -447,30 +461,30 @@ def hat(kind):
     Hc, Rr = HH, RH * 1.06          # over the cap and its locks
     if kind == "Beret":
         at = Hc + (0, Rr * 0.8, -0.035 * U)
-        add("crown", lathe(at, [(Rr * 0.6, -Rr * 0.3), (Rr * 1.0, -Rr * 0.22), (Rr * 1.16, -Rr * 0.02), (Rr * 1.08, Rr * 0.2), (Rr * 0.7, Rr * 0.38), (Rr * 0.25, Rr * 0.45)],
-                           pitch=-0.2, sz=1.05), P)
+        add("crown", lathe(at, rounded([(Rr * 0.6, -Rr * 0.3), (Rr * 1.0, -Rr * 0.22), (Rr * 1.16, -Rr * 0.02), (Rr * 1.08, Rr * 0.2), (Rr * 0.7, Rr * 0.38), (Rr * 0.25, Rr * 0.45)]),
+                           pitch=-0.2, sz=1.05, seg=32), P)
         add("band", torus(at + (0, -Rr * 0.26, 0.012 * U), Rr * 0.98, 0.032 * U, pitch=-0.2, sz=1.08), A)
         add("stalk", cone(at + (0, Rr * 0.38, -0.012 * U), at + (0, Rr * 0.56, -0.03 * U), 0.022 * U, 0.014 * U), SHADE)
     elif kind == "Cap":
         at = Hc + (0, Rr * 0.3, -0.015 * U)
-        add("crown", lathe(at, [(Rr * 1.07, 0), (Rr * 1.08, Rr * 0.2), (Rr * 0.98, Rr * 0.52), (Rr * 0.62, Rr * 0.78), (Rr * 0.2, Rr * 0.86)], pitch=-0.12, sz=1.12), P)
+        add("crown", lathe(at, rounded([(Rr * 1.07, 0), (Rr * 1.08, Rr * 0.2), (Rr * 0.98, Rr * 0.52), (Rr * 0.62, Rr * 0.78), (Rr * 0.2, Rr * 0.86)]), pitch=-0.12, sz=1.12, seg=32), P)
         add("peak", E(Hc + (0, Rr * 0.36, Rr * 1.3), (Rr * 0.76, 0.028 * U, Rr * 0.6), pitch=0.2), A)
-        add("button", E(at + (0, Rr * 0.87, -0.03 * U), (0.026 * U, 0.016 * U, 0.026 * U), sub=2), A)
+        add("button", E(at + (0, Rr * 0.87, -0.03 * U), (0.026 * U, 0.016 * U, 0.026 * U), sub=2), SHADE)
     elif kind == "Fedora":
         at = Hc + (0, Rr * 0.26, -0.015 * U)
-        add("crown", lathe(at, [(Rr * 1.05, 0), (Rr * 1.03, Rr * 0.5), (Rr * 0.9, Rr * 0.86), (Rr * 0.5, Rr * 0.95), (Rr * 0.2, Rr * 0.9)], pitch=-0.1, sz=1.12), P)
+        add("crown", lathe(at, rounded([(Rr * 1.05, 0), (Rr * 1.03, Rr * 0.5), (Rr * 0.9, Rr * 0.86), (Rr * 0.5, Rr * 0.95), (Rr * 0.2, Rr * 0.9)]), pitch=-0.1, sz=1.12, seg=32), P)
         add("brim", lathe(at + (0, -Rr * 0.06, 0), [(Rr * 0.9, -0.016 * U), (Rr * 1.45, -0.018 * U), (Rr * 1.5, 0.004 * U), (Rr * 0.9, 0.018 * U)], pitch=-0.1, sz=1.08), P)
         add("band", torus(at + (0, Rr * 0.12, 0), Rr * 1.05, 0.03 * U, pitch=-0.1, sz=1.12), A)
     elif kind == "Cowboy":
         at = Hc + (0, Rr * 0.32, -0.015 * U)
-        add("crown", lathe(at, [(Rr * 0.98, 0), (Rr * 0.95, Rr * 0.55), (Rr * 0.82, Rr * 0.92), (Rr * 0.4, Rr * 0.86), (Rr * 0.1, Rr * 0.74)], pitch=-0.08, sz=1.14), P)
+        add("crown", lathe(at, rounded([(Rr * 1.02, 0), (Rr * 0.98, Rr * 0.55), (Rr * 0.82, Rr * 0.92), (Rr * 0.4, Rr * 0.86), (Rr * 0.1, Rr * 0.74)]), pitch=-0.08, sz=1.14, seg=32), P)
         def curl(Vb):
             Vb = Vb.copy(); Vb[:, 2] += 0.9 * np.abs(Vb[:, 0]) ** 3; return Vb
         add("brim", E(at + (0, -Rr * 0.02, 0), (Rr * 1.62, Rr * 0.3, Rr * 1.5), deform=lambda Vb: curl(Vb * np.array([1, 1, 0.2])), sub=4), P)
-        add("band", torus(at + (0, Rr * 0.1, 0), Rr * 1.0, 0.028 * U, pitch=-0.08, sz=1.14), A)
+        add("band", torus(at + (0, Rr * 0.1, 0), Rr * 1.03, 0.028 * U, pitch=-0.08, sz=1.14), A)
     elif kind == "WideHat":
         at = Hc + (0, Rr * 0.34, -0.02 * U)
-        add("crown", lathe(at, [(Rr * 1.05, 0), (Rr * 1.06, Rr * 0.3), (Rr * 0.9, Rr * 0.66), (Rr * 0.5, Rr * 0.88), (Rr * 0.15, Rr * 0.92)], pitch=-0.14, sz=1.12), P)
+        add("crown", lathe(at, rounded([(Rr * 1.05, 0), (Rr * 1.06, Rr * 0.3), (Rr * 0.9, Rr * 0.66), (Rr * 0.5, Rr * 0.88), (Rr * 0.15, Rr * 0.92)]), pitch=-0.14, sz=1.12, seg=32), P)
         add("brim", lathe(at + (0, -Rr * 0.04, 0), [(Rr * 0.9, -0.014 * U), (Rr * 1.6, -0.016 * U), (Rr * 1.64, 0.004 * U), (Rr * 0.9, 0.018 * U)], pitch=-0.14, sz=1.06), P)
         add("band", torus(at + (0, Rr * 0.08, 0), Rr * 1.06, 0.03 * U, pitch=-0.14, sz=1.12), A)
     elif kind == "Helmet":
@@ -543,19 +557,22 @@ def neck_cut(depth=0.0):
     """Leaves a garment open round the neck's foot (and down the chest by `depth` in front)."""
     def cut(Q):
         d = np.hypot(Q[:, 0], (Q[:, 2] + 0.02 * SZ) * 1.0)
-        open_neck = (d < 0.062 * G * SZ + 0.006) & (Q[:, 1] > NECKF - 0.02 * SZ)
+        open_neck = (d < 0.062 * G * SZ + 0.006) & (Q[:, 1] > NECKF + np.where(Q[:, 2] > -0.02 * SZ, -0.02, 0.012) * SZ)      # higher behind, under the collar
         vee = (np.abs(Q[:, 0]) < (Q[:, 1] - (NECKF - depth)) * 0.5) & (Q[:, 2] > 0) & (Q[:, 1] > NECKF - depth) if depth else False
         return (open_neck | vee).astype(float)
     return cut
 
 
 def garment_body(extra=0.0, hem=None, flare=0.0):
-    """A garment's body: the torso's shapes made bigger, ending flat at its hem (the pelvis's ball would hang under it)."""
+    """
+    A garment's body: the torso's shapes made bigger, ending flat at its hem (the pelvis's ball would hang under it).
+    One that falls past the hips clears the trousers' legs, which stand out wider than the pelvis.
+    """
     g = OFF + extra
     torso_parts(g, "g")
     pp.k.parts = [p for p in pp.k.parts if p["name"] != "gpelvis"]
     hem = HEM_Y if hem is None else hem
-    wide = PW + g
+    wide = PW + g if hem >= HIP + 0.03 * SZ else max(PW + g, LT[0] + TH0 + OFF * 0.9 + 0.012 * SZ)
     low = max(hem, HIP + 0.03 * SZ)
     pp.add("gpelvis", lathe((0, 0, 0), [(wide * 0.98, low), (lerp(wide, WW + g, 0.5) - 0.002, lerp(low, WAIST, 0.5)), (WW + g - 0.004, WAIST)],
                             sz=(lerp(PD, WD, 0.5) + g) / lerp(wide, WW + g, 0.5), seg=22), P, "hips")
@@ -610,6 +627,25 @@ if want("top.Jacket"):
     pp.paint(lambda Q: inside(np.maximum(np.abs(np.abs(Q[:, 0]) - WW * 0.55) - 0.028 * SZ, np.abs(Q[:, 1] - (WAIST - 0.02 * SZ)) - 0.005 * SZ), 0.0015) * (Q[:, 2] > 0),
              SHADE, on=["gwaist", "gpelvis"])
     piece("top.Jacket", "top", "torso,arms", voxel=0.0095, cut=cuts(neck_cut(0.05 * SZ), below(HEM_Y)))
+def follow_thighs(most=0.85):
+    """
+    A long garment's front goes with the thigh under it (left and right, eased into one another at the middle), so a
+    knee that comes up carries the cloth with it instead of standing out through it.
+    """
+    def weigh(Pb, W, bi):
+        x, y, z = Pb[:, 0], Pb[:, 2], -Pb[:, 1]
+        share = most * smoothstep(-0.03 * SZ, 0.05 * SZ, z) * (1 - smoothstep(LT[1] - 0.12 * SZ, LT[1] + 0.03 * SZ, y))
+        left = smoothstep(-0.05 * SZ, 0.05 * SZ, x)
+        W = W / np.maximum(W.sum(1, keepdims=True), 1e-9)
+        # Never the sleeves, whose cuffs hang beside the thighs
+        share = share * (1 - np.clip(sum(W[:, bi[b]] for b in ("upperArm.L", "upperArm.R", "foreArm.L", "foreArm.R")) * 2, 0, 1))
+        W = W * (1 - share)[:, None]
+        W[:, bi["thigh.L"]] += share * left
+        W[:, bi["thigh.R"]] += share * (1 - left)
+        return W
+    pp.k.weigh = weigh
+
+
 if want("top.Coat"):
     hem = KN[1] - 0.05 * SZ
     garment_body(0.006 * SZ, hem=hem, flare=0.04 * SZ); arm_parts(OFF * 1.3, "g", to=0.96)
@@ -617,7 +653,13 @@ if want("top.Coat"):
     pp.add("gtail", E((0, lerp(hem, HIP, 0.55), -PD * 0.7), (PW * 0.7, (HIP - hem) * 0.4, 0.03 * SZ)), P, "coatTail")
     pp.paint(lambda Q: inside(np.abs(Q[:, 0] - 0.004 * SZ) - 0.004 * SZ, 0.0015) * (Q[:, 2] > 0) * (Q[:, 1] < NECKF - 0.05 * SZ), SHADE, on=["gribs", "gwaist", "gpelvis", "gskirts"])
     cuffs(); hem_band(hem, ["gskirts"])
+    follow_thighs()
     piece("top.Coat", "top", "torso,arms", voxel=0.011, cut=cuts(neck_cut(0.06 * SZ), below(hem)))
+    # A coat worn open: the shirt in the accent colour between its two fronts, down to the waist
+    low = WAIST - 0.03 * SZ; top = NECKF - 0.035 * SZ; tall = (top - low) / 2
+    pp.decal((0, low + tall - 0.006 * SZ, 1.0), (0, 0, 1), (0.05 * SZ, tall + 0.008 * SZ), SHADE, outline=opening, rings=8, segs=36, eps=0.003)
+    pp.decal((0, low + tall, 1.0), (0, 0, 1), (0.038 * SZ, tall), A, outline=opening, rings=8, segs=36, eps=0.005)
+    piece("extra.Front", "top", surface="top.Coat")
 if want("top.Robe"):
     hem = AN[1] + 0.03 * SZ
     torso_parts(OFF + 0.006 * SZ, "g")
@@ -700,7 +742,7 @@ if want("extra"):
     for i in range(3):
         y = lerp(CHESTM - 0.03 * SZ, HIP + 0.02 * SZ, i / 2)
         zc = lerp(bz, PD + OFF + 0.014 * SZ, i / 2) if not CURVED else lerp(CD + OFF + 0.02 * SZ, PD + OFF + 0.014 * SZ, i / 2)
-        pp.add(f"btn{i}", E((0.03 * SZ, y, zc), (0.012 * SZ, 0.012 * SZ, 0.008 * SZ), sub=2), P, "chest" if i == 0 else "spine" if i == 1 else "hips", fuse=False, mirror=True)
+        pp.add(f"btn{i}", E((0.03 * SZ, y, zc + (0.01 * SZ if i == 2 else 0)), (0.012 * SZ, 0.012 * SZ, 0.008 * SZ), sub=2), P, "chest" if i == 0 else "spine" if i == 1 else "hips", fuse=False, mirror=True)
     piece("extra.Buttons", "accent")
     zc = CD + OFF + 0.006 * SZ
     pp.add("bib", Box((0, lerp(WAIST, CHESTM, 0.55), max(zc, WD + OFF + 0.006)), (CW * 0.6, (CHESTM - WAIST) * 0.75, 0.012 * SZ), n=5), P, "chest", fuse=False)

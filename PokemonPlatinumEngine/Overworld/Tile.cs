@@ -505,7 +505,24 @@ public enum HallStyle
     /// <summary>Goldenrod's warm brick and brass: honey parquet, a wall of brick over dark wood with a brass rail.</summary>
     StoreBrass,
     /// <summary>Lilycove's sea blue and white: white and pale blue tiles in a wave border, a white wall over sea blue.</summary>
-    StoreSea
+    StoreSea,
+    /// <summary>
+    /// The rooms of Carpathia's League in Voioasa's palace (plan 46 · CP26; style guide, "The palace's rooms"), each a look
+    /// of its own that wins over the type its battle stage is themed on: the hall's red damask and carved stone.
+    /// </summary>
+    PalaceHall,
+    /// <summary>Costache's: midnight and silver, a month of moons in dark oak.</summary>
+    PalaceNight,
+    /// <summary>Ion's: a dance floor of scrubbed boards under stitched whitewash.</summary>
+    PalaceDance,
+    /// <summary>Rodica's: a meadow indoors, a ring of bedstraw in the grass.</summary>
+    PalaceMeadow,
+    /// <summary>Dumitru's: cracked mud under walls of clay in beds.</summary>
+    PalaceMud,
+    /// <summary>The throne room: the dawn in gold and rose stone, the cloth of state.</summary>
+    PalaceThrone,
+    /// <summary>The room where Carpathia keeps its Champions: dark green marble that mirrors, walnut and gold.</summary>
+    PalaceFame
 }
 
 public class Warp

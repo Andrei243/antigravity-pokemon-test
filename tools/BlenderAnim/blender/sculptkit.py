@@ -258,6 +258,10 @@ class Kit:
         W = np.zeros((n, nb))
         for j, p in enumerate(fused):
             W[:, bi[p["bone"]]] += ww[:, j]
+        # A piece's own say in its weights, for this build alone: weigh(P, W, bone index by name) gives them back changed
+        weigh, self.weigh = getattr(self, "weigh", None), None
+        if weigh is not None:
+            W = weigh(P, W, bi)
         names = [p["name"] for p in fused]
         for mask, col, on in self.paints:
             m = np.clip(mask(P), 0, 1)

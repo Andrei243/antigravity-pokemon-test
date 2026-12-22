@@ -111,6 +111,19 @@
         "Welcome to Wedgehurst Station. Trains for the Wild Area and Motostoke leave from the platform."
       ],
       "script": "Attendant"
+    },
+    {
+      "id": "armor_line_clerk",
+      "name": "Isle Line Attendant",
+      "npcType": "receptionist",
+      "x": 9,
+      "y": 6,
+      "facing": "Left",
+      "dialog": [
+        "The Isle of Armor's line leaves from the far platform."
+      ],
+      "script": "ArmorLine",
+      "shownBy": "GalarHallOfFame"
     }
   ],
   "wildEncounters": []

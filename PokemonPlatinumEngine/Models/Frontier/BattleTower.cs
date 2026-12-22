@@ -152,7 +152,8 @@ public sealed class BattleTowerChallenge
             Slots = paused.Slots.ToList(),
             Trainers = paused.Trainers.ToList(),
             Seed = paused.Seed,
-            Partner = paused.Partner
+            Partner = paused.Partner,
+            ownSpecies = paused.Species?.ToList() ?? new()
         };
         records.Tower.Paused = null;
         challenge.TakeUpStreak(records);
@@ -184,11 +185,12 @@ public sealed class BattleTowerChallenge
     public List<Pokemon> Entered(Party party) => Slots.Where(s => s >= 0 && s < party.Count).Select(s => party.Members[s]).ToList();
 
     /// <summary>
-    /// Whether the Pokémon entered can still go on after a pause: each still in its place, allowed in, and no two alike
-    /// or holding the same item. The original can't be walked away from between a pause and its end; this game can.
+    /// Whether the Pokémon entered can still go on after a pause: each still in its place and of its species (where the
+    /// pause kept them), allowed in, and no two alike or holding the same item. The original can't be walked away from between a pause and its end; this game can.
     /// </summary>
     public bool StillValid(Party party) =>
         Slots.Count == PartySize && Slots.Distinct().Count() == PartySize && Slots.All(s => s >= 0 && s < party.Count && FrontierRules.MayEnter(party.Members[s]))
+        && (ownSpecies.Count == 0 || Entered(party).Select(p => p.Species.Name).SequenceEqual(ownSpecies))
         && FrontierRules.WhyNot(Entered(party)) == FrontierRefusal.None;
 
     // ------------------------------------------------------------------ the Tower's generator
@@ -490,6 +492,7 @@ public sealed class BattleTowerChallenge
         Mode = Mode,
         NextOpponent = NextOpponent,
         Slots = Slots.ToList(),
+        Species = ownSpecies.Count > 0 ? ownSpecies.ToList() : null,
         Trainers = Trainers.ToList(),
         Seed = Seed,
         Partner = Mode == TowerMode.Multi ? Partner : null

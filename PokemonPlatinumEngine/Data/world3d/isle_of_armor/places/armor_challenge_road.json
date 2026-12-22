@@ -1,0 +1,75 @@
+{
+  // Challenge Road (plan 33 · GL8): the isle's mountain, climbed in one long turn round its shoulder from the wetlands to the bare
+  // summit, where the Tower of Waters stands shut until the Master sends a student in (GL8's second session). Our own place.
+  // Scripts: Data/scripts/armor_challenge_road.txt
+  "markers": [
+    { "name": "challenge_road_foot", "at": [9, 2.8, -47], "yaw": 180 },
+    { "name": "tower_of_waters_back", "at": [2, 25.05, -112], "yaw": 180 },
+    { "name": "challenge_road_shoulder", "at": [28, 16.85, -146], "yaw": 270 }
+  ],
+  "triggers": [
+    { "name": "tower_of_waters_shut", "box": { "min": [-1, 24, -120.4], "max": [5, 29, -118] }, "script": "TowerOfWaters" }
+  ],
+  "solids": [
+    { "name": "the Tower of Waters", "min": [-3.6, 24.8, -132.6], "max": [7.6, 50, -121.4] },
+    { "name": "Challenge Road's gate, west post", "min": [5.3, 2.8, -50.4], "max": [6.1, 6.8, -49.6] },
+    { "name": "Challenge Road's gate, east post", "min": [11.9, 2.8, -50.4], "max": [12.7, 6.8, -49.6] }
+  ],
+  "monuments": [
+    { "name": "the Tower of Waters", "kind": "towerOfWaters", "min": [-5, 24.8, -134], "max": [9, 56, -120] },
+    { "name": "Challenge Road's gate", "kind": "dojoGate", "min": [5, 2.8, -50.5], "max": [13, 7.2, -49.5] }
+  ],
+  "zones": [
+    {
+      "name": "the_mountains_foot",
+      "polygon": [[-40, -128], [-34, -60], [14, -64], [56, -104], [58, -68], [-38, -56]],
+      "minY": 8, "maxY": 12,
+      "slots": [
+        { "species": "Mienfoo", "minLevel": 59, "maxLevel": 61, "weight": 18 },
+        { "species": "Scraggy", "minLevel": 59, "maxLevel": 61, "weight": 16 },
+        { "species": "Rufflet", "minLevel": 60, "maxLevel": 62, "weight": 10 },
+        { "species": "Vullaby", "minLevel": 60, "maxLevel": 62, "weight": 10 },
+        { "species": "Kangaskhan", "minLevel": 61, "maxLevel": 63, "weight": 6 },
+        { "species": "Lilligant", "minLevel": 62, "maxLevel": 64, "weight": 4 }
+      ],
+      "density": 2, "cap": 4
+    },
+    {
+      "name": "the_mountains_shoulder",
+      "polygon": [[-30, -90], [36, -92], [38, -130], [24, -136], [20, -100], [-20, -98]],
+      "minY": 14, "maxY": 20,
+      "slots": [
+        { "species": "Jangmo-o", "minLevel": 60, "maxLevel": 62, "weight": 8 },
+        { "species": "Skarmory", "minLevel": 61, "maxLevel": 63, "weight": 8 },
+        { "species": "Druddigon", "minLevel": 61, "maxLevel": 63, "weight": 7 },
+        { "species": "Emolga", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Torkoal", "minLevel": 60, "maxLevel": 62, "weight": 10, "weather": ["Drought", "Clear"] },
+        { "species": "Mienshao", "minLevel": 63, "maxLevel": 64, "weight": 4 },
+        { "species": "Hakamo-o", "minLevel": 62, "maxLevel": 64, "weight": 3 }
+      ],
+      "density": 2, "cap": 4
+    }
+  ],
+  "people": [
+    { "name": "road_student", "at": [14, 2.56, -44], "yaw": 200, "look": "blackbelt", "displayName": "Dojo Student", "lines": ["Challenge Road's one turn, but it's a long one. Don't look down until you've something to hold on to."] },
+    { "name": "road_hiker", "at": [31, 16.51, -143.5], "yaw": 0, "look": "hiker", "displayName": "Hiker", "lines": ["Look south from up here on a clear day and you can see all the way to Postwick's downs. Look down and you can see why I'm sitting."] },
+    { "name": "armor_idris", "at": [52, 9.88, -104], "yaw": 180, "trainer": "galar_black_belt_idris", "lines": ["Halfway is where most turn back! Will you?", "Then on up with you. I'll catch my breath."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "armor_mair", "at": [-24, 19.93, -122], "yaw": 0, "trainer": "galar_battle_girl_mair", "lines": ["Nobody reaches the summit without going past me. House rule!", "House rule changed. Up you go."], "sight": { "length": 8, "angle": 50 } }
+  ],
+  "trees": [
+    { "at": [-28, -66], "kind": "pine", "size": 1.1 },
+    { "at": [-20, -70], "kind": "pine", "size": 0.9 },
+    { "at": [46, -70], "kind": "pine", "size": 1 },
+    { "at": [-38, -100], "kind": "pine", "size": 1.1 },
+    { "at": [6, -90], "kind": "pine", "size": 1 },
+    { "at": [14, -88], "kind": "pine", "size": 0.8 },
+    { "at": [-28, -94], "kind": "pine", "size": 0.9 },
+    { "at": [58, -120], "kind": "pine", "size": 1 },
+    { "at": [57, -136], "kind": "pine", "size": 0.9 }
+  ],
+  "groves": [
+    { "name": "the pines on the mountain's foot", "polygon": [[-38, -118], [-37, -66], [-8, -60], [-10, -70], [-34, -78]], "spacing": 7, "fill": 0.6, "pines": 0.95, "size": [0.8, 1.2], "seed": 841 },
+    { "name": "the pines on the shoulder's south side", "polygon": [[-26, -90], [30, -92], [32, -86], [-24, -84]], "spacing": 6, "fill": 0.6, "pines": 0.95, "size": [0.7, 1.1], "seed": 842 },
+    { "name": "the pines on the brawlers' ridge", "polygon": [[-160, -54], [-46, -56], [-46, -40], [-70, -34], [-160, -30]], "spacing": 8, "fill": 0.55, "pines": 0.8, "size": [0.8, 1.3], "seed": 843 }
+  ]
+}

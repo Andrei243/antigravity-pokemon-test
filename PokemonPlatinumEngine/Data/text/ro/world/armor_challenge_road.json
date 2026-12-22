@@ -1,0 +1,97 @@
+{
+  "people": {
+    "road_student": {
+      "name": {
+        "en": [
+          "Dojo Student"
+        ],
+        "text": [
+          "Elev al dojoului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Challenge Road's one turn, but it's a long one. Don't look down until you've something to hold on to."
+        ],
+        "text": [
+          "Challenge Road are o singură curbă, dar lungă. Nu te uita în jos până n-ai de ce să te ții."
+        ]
+      }
+    },
+    "road_hiker": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumeț"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Look south from up here on a clear day and you can see all the way to Postwick's downs. Look down and you can see why I'm sitting."
+        ],
+        "text": [
+          "De aici, spre sud, într-o zi senină, vezi până la dealurile din Postwick. Uită-te în jos și vezi de ce stau așezat."
+        ]
+      }
+    },
+    "armor_idris": {
+      "dialog": {
+        "en": [
+          "Halfway is where most turn back! Will you?",
+          "Then on up with you. I'll catch my breath."
+        ],
+        "text": [
+          "La jumătate se întorc cei mai mulți! Tu te întorci?",
+          "Atunci, sus cu tine. Eu îmi trag sufletul."
+        ]
+      },
+      "before": {
+        "en": [
+          "Halfway is where most turn back! Will you?"
+        ],
+        "text": [
+          "La jumătate se întorc cei mai mulți! Tu te întorci?"
+        ]
+      },
+      "after": {
+        "en": [
+          "Then on up with you. I'll catch my breath."
+        ],
+        "text": [
+          "Atunci, sus cu tine. Eu îmi trag sufletul."
+        ]
+      }
+    },
+    "armor_mair": {
+      "dialog": {
+        "en": [
+          "Nobody reaches the summit without going past me. House rule!",
+          "House rule changed. Up you go."
+        ],
+        "text": [
+          "Nimeni n-ajunge în vârf fără să treacă de mine. Regula casei!",
+          "S-a schimbat regula casei. Urcă."
+        ]
+      },
+      "before": {
+        "en": [
+          "Nobody reaches the summit without going past me. House rule!"
+        ],
+        "text": [
+          "Nimeni n-ajunge în vârf fără să treacă de mine. Regula casei!"
+        ]
+      },
+      "after": {
+        "en": [
+          "House rule changed. Up you go."
+        ],
+        "text": [
+          "S-a schimbat regula casei. Urcă."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

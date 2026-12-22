@@ -162,6 +162,124 @@ public class CharacterFilesTests
         Assert.Equal(new[] { "hat.Fedora", "top.Coat", "extra.Scarf" }, CharacterFiles.Missing(file, new CharacterStyle { Hat = Headwear.Fedora, Coat = true, Scarf = true }));
     }
 
+    // ------------------------------------------------------------------ the wardrobe (plan 47 · WD2)
+
+    private static readonly string[] Players = { "PLAYER", "DAWN" };
+
+    /// <summary>The pieces the two Blender scripts write, each with the body's parts it hides.</summary>
+    private static System.Collections.Generic.Dictionary<string, string[]> PiecesOf(string script)
+    {
+        string text = File.ReadAllText(Path.Combine(Repository.Root, "tools", "BlenderAnim", "blender", "sculpts", script));
+        var pieces = new System.Collections.Generic.Dictionary<string, string[]>();
+        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(text, "^ *piece\\(\"([^\"]+)\", *\"[^\"]*\"(?:, *\"([^\"]*)\")?", System.Text.RegularExpressions.RegexOptions.Multiline))
+            pieces[m.Groups[1].Value] = m.Groups[2].Value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        // The hats are written in a loop over their list
+        string hats = System.Text.RegularExpressions.Regex.Match(text, "^HATS = \\[(.*)\\]", System.Text.RegularExpressions.RegexOptions.Multiline).Groups[1].Value;
+        foreach (string hat in hats.Split(',')) pieces["hat." + hat.Trim().Trim('"')] = Array.Empty<string>();
+        return pieces;
+    }
+
+    [Fact]
+    public void EveryGarmentIsAPieceBothScriptsMake()
+    {
+        foreach (string script in new[] { "people_chibi.py", "people_grown.py" })
+        {
+            var made = PiecesOf(script);
+            foreach (var g in PokemonPlatinumEngine.Data.ClothingDatabase.All)
+                if (CharacterFiles.PieceOf(g) is { } piece) Assert.True(made.ContainsKey(piece), $"{script} makes no {piece} for {g.Id}");
+                else Assert.True(g.IsNothing, g.Id);
+            // And everything else an outfit on either player may ask for
+            foreach (string look in Players)
+                foreach (var g in PokemonPlatinumEngine.Data.ClothingDatabase.All)
+                    foreach (string piece in CharacterFiles.Wanted(Worn(look, g.Id)).Clothes)
+                        Assert.True(made.ContainsKey(piece.TrimEnd('?')), $"{script} makes no {piece} for {look} in {g.Id}");
+            foreach (var (piece, hides) in made)
+                foreach (string part in hides) Assert.True(CharacterFiles.BodyParts.Contains(part), $"{script}: {piece} hides {part}, which is no part of the body");
+        }
+    }
+
+    private static CharacterStyle Worn(string look, params string[] garments) =>
+        CharacterStyle.Dressed(CharacterStyle.For(look), garments.Aggregate(PokemonPlatinumEngine.Core.Outfit.Own,
+            (o, id) => o.With(PokemonPlatinumEngine.Data.ClothingDatabase.Get(id)!.Slot, id)));
+
+    [Fact]
+    public void AGarmentIsTheSamePieceOnBothPlayers()
+    {
+        // The boy's own top is a jacket, and that stays his; what he puts on is what its row says
+        Assert.Contains("top.Jacket", CharacterFiles.Wanted(CharacterStyle.For("PLAYER")).Clothes);
+        foreach (string look in Players)
+            foreach (var g in PokemonPlatinumEngine.Data.ClothingDatabase.All.Where(g => g.Slot == PokemonPlatinumEngine.Core.ClothingSlot.Top))
+                Assert.Contains(CharacterFiles.PieceOf(g)!, CharacterFiles.Wanted(Worn(look, g.Id)).Clothes);
+        Assert.Equal("top.Tee", CharacterFiles.PieceOf(PokemonPlatinumEngine.Data.ClothingDatabase.Get("striped_tee")!));
+        Assert.Equal("top.Shirt", CharacterFiles.PieceOf(PokemonPlatinumEngine.Data.ClothingDatabase.Get("regatta_shirt")!));
+        Assert.Equal("top.Jacket", CharacterFiles.PieceOf(PokemonPlatinumEngine.Data.ClothingDatabase.Get("red_jacket")!));
+    }
+
+    [Fact]
+    public void ADyeIsTheSamePiecesInOtherColours()
+    {
+        foreach (string id in new[] { "striped_tee", "red_jacket", "winter_coat", "red_skirt", "red_cap", "white_sneakers", "blue_backpack" })
+            foreach (var dye in PokemonPlatinumEngine.Data.ClothingDatabase.Dyes)
+            {
+                string dyed = PokemonPlatinumEngine.Data.ClothingDatabase.DyedId(id, dye.Id);
+                Assert.Equal(CharacterFiles.Wanted(Worn("DAWN", id)).Clothes, CharacterFiles.Wanted(Worn("DAWN", dyed)).Clothes);
+            }
+        Assert.NotEqual(CharacterFiles.Palette("top", Worn("DAWN", "striped_tee")).Primary, CharacterFiles.Palette("top", Worn("DAWN", "striped_tee~plum")).Primary);
+    }
+
+    [Fact]
+    public void ACoatIsButtonedOrOpenAndFallsOverASkirt()
+    {
+        var girl = CharacterFiles.Wanted(Worn("DAWN", "winter_coat", "red_skirt")).Clothes;
+        Assert.Contains("extra.Buttons", girl);
+        Assert.DoesNotContain("bottoms.Skirt", girl);
+        var boy = CharacterFiles.Wanted(Worn("PLAYER", "winter_coat", "denim_jeans")).Clothes;
+        Assert.Contains("extra.Front?", boy);
+        Assert.Contains("bottoms.Trousers", boy);
+        Assert.Contains("bottoms.Skirt", CharacterFiles.Wanted(Worn("DAWN", "sunny_tee", "red_skirt")).Clothes);
+        // Under a robe too, and nobody's buttons lie on a robe
+        Assert.DoesNotContain("extra.Buttons", CharacterFiles.Wanted(new CharacterStyle { Robe = true, Coat = true, Buttoned = true }).Clothes);
+    }
+
+    /// <summary>
+    /// Every garment and every cut of the salon on both players in both kits against built files (not part of a plain
+    /// run, as below): each is made from the file, the same every time, and what its pieces hide are parts it has.
+    /// </summary>
+    [Fact]
+    public void EveryOutfitIsMadeFromTheBuiltFiles()
+    {
+        string? folder = Environment.GetEnvironmentVariable("CHARACTER_FILES");
+        if (string.IsNullOrEmpty(folder)) return;
+        var outfits = PokemonPlatinumEngine.Data.ClothingDatabase.All.Select(g => PokemonPlatinumEngine.Core.Outfit.Own.With(g.Slot, g.Id))
+            .Concat(PokemonPlatinumEngine.Data.ClothingDatabase.Cuts.SelectMany(cut => new[] { "no_hat", "red_cap", "silk_bow" }
+                .Select(hat => PokemonPlatinumEngine.Core.Outfit.Own with { Hair = cut, Hat = hat }))).ToList();
+        foreach (string look in Players)
+            foreach (var kit in Enum.GetValues<PokemonPlatinumEngine.Data.CharacterKit>())
+            {
+                CharacterFile? file = null;
+                foreach (var outfit in outfits)
+                {
+                    string type = CharacterStyle.InKit(PokemonPlatinumEngine.Core.Outfit.Dress(look, outfit), kit);
+                    var s = CharacterStyle.For(type);
+                    if (file == null)
+                    {
+                        file = CharacterFiles.Read(Path.Combine(folder, CharacterFiles.NameOf(s.Build, kit == PokemonPlatinumEngine.Data.CharacterKit.Grown && s.CurvedFigure()) + ".glb"), CharacterModels.SkeletonOf(s));
+                        foreach (var piece in file.Pieces.Values)
+                            foreach (string part in piece.Hides) Assert.True(file.Pieces.ContainsKey("body." + part), $"{file.Path}: {piece.Name} hides {part}");
+                    }
+                    Assert.Empty(CharacterFiles.Missing(file, s));
+                    var (body, clothes, _) = CharacterFiles.Wanted(s);
+                    Assert.All(clothes, name => Assert.True(CharacterFiles.Find(file, name) != null, $"{type}: no {name}"));
+                    var hidden = CharacterFiles.HiddenBy(file, clothes);
+                    var once = CharacterFiles.Assemble(file, clothes, s)!;
+                    var again = CharacterFiles.Assemble(file, clothes, s)!;
+                    Assert.Equal(once.Colors, again.Colors);
+                    Assert.Equal(once.Positions, again.Positions);
+                    Assert.InRange(CharacterFiles.Assemble(file, body, s, hidden)!.VertexCount, 4000, ushort.MaxValue);
+                }
+            }
+    }
+
     /// <summary>
     /// Every look of the table in both kits against built files (not part of a plain run: the files are in no
     /// repository): CHARACTER_FILES names the folder that holds them, and the sweep writes <c>sweep.txt</c> there

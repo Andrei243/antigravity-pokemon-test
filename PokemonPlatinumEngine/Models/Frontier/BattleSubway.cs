@@ -63,6 +63,13 @@ public static class BattleSubway
         public const string Seed = "VAR_UNOVA_SUBWAY_SEED";
         /// <summary>The places in the team of the Pokémon entered, one variable for each (a place plus one; 0 for none).</summary>
         public static string Slot(int n) => $"VAR_UNOVA_SUBWAY_SLOT_{n}";
+        /// <summary>The species of each Pokémon entered, by its number, noted as a run is put down (0 for none, and in a run put down before they were noted).</summary>
+        public static string Species(int n) => $"VAR_UNOVA_SUBWAY_SPECIES_{n}";
+        /// <summary>1 while a run put down is set aside for a tournament fought by the Subway's rules (<see cref="SetAside"/>).</summary>
+        public const string Aside = "VAR_UNOVA_SUBWAY_ASIDE";
+        /// <summary>What a run is made of, but for its state: what is set aside with it.</summary>
+        internal static IEnumerable<string> OfARun =>
+            new[] { Train, Wins, Seed, Partner }.Concat(Enumerable.Range(0, 4).SelectMany(n => new[] { Slot(n), Species(n) }));
         /// <summary>The longest streak of each train.</summary>
         public static string Best(SubwayTrain train) => $"VAR_UNOVA_SUBWAY_BEST_{train.ToString().ToUpperInvariant()}";
         /// <summary>The streak of each train's last run, as it ended (plan 22 · U11: the records' board).</summary>
@@ -122,9 +129,44 @@ public static class BattleSubway
         return trainer;
     }
 
+    /// <summary>Notes which Pokémon rode, as a run is put down: the species in each of their places.</summary>
+    public static void KeepSpecies(Story.StoryState story, Party party)
+    {
+        var slots = SlotsOf(story, (SubwayTrain)Math.Clamp(story.Var(Vars.Train), 0, (int)SubwayTrain.SuperMulti));
+        for (int n = 0; n < 4; n++)
+            story.SetVar(Vars.Species(n), n < slots.Count && slots[n] < party.Count ? party.Members[slots[n]].Species.DexNumber : 0);
+    }
+
     /// <summary>
-    /// Whether a run put down can be taken up again: the Pokémon entered are still on the team, each one that may go in,
-    /// and together under the species and item clauses. A team changed since ends the run instead.
+    /// A run begun while another is put down (the Driftveil Tournament, fought by the Subway's own command; the desks ask
+    /// about a run waiting before they begin one): the one waiting is set aside until this one ends
+    /// (<see cref="TakeBack"/>), or its streak and its sets' Battle Points would go with it. Nothing with none waiting.
+    /// </summary>
+    public static void SetAside(Story.StoryState story)
+    {
+        if (story.Var(Vars.State) != PutDown) return;
+        foreach (string var in Vars.OfARun.ToList()) story.SetVar(var + "_ASIDE", story.Var(var));
+        story.SetVar(Vars.Aside, 1);
+    }
+
+    /// <summary>The run set aside put down again as it was, the one it made way for being over. False with none.</summary>
+    public static bool TakeBack(Story.StoryState story)
+    {
+        if (story.Var(Vars.Aside) == 0) return false;
+        foreach (string var in Vars.OfARun.ToList())
+        {
+            story.SetVar(var, story.Var(var + "_ASIDE"));
+            story.SetVar(var + "_ASIDE", 0);
+        }
+        story.SetVar(Vars.Aside, 0);
+        story.SetVar(Vars.State, PutDown);
+        return true;
+    }
+
+    /// <summary>
+    /// Whether a run put down can be taken up again: the Pokémon entered are still in their places on the team, each still
+    /// of its species (as the Battle Hall and its fellows ask) and one that may go in, and together under the species and
+    /// item clauses. A team changed since ends the run instead.
     /// </summary>
     public static bool CanResume(Story.StoryState story, Party party)
     {
@@ -132,6 +174,7 @@ public static class BattleSubway
         var slots = SlotsOf(story, train);
         if (slots.Count != PartySize(train) || slots.Any(s => s < 0 || s >= party.Count)) return false;
         var chosen = slots.Select(s => party.Members[s]).ToList();
+        if (chosen.Where((p, n) => story.Var(Vars.Species(n)) is > 0 and var rode && rode != p.Species.DexNumber).Any()) return false;
         return chosen.All(FrontierRules.MayEnter) && FrontierRules.WhyNot(chosen) == FrontierRefusal.None;
     }
 

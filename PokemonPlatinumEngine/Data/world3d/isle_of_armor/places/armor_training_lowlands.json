@@ -1,0 +1,66 @@
+{
+  // The Training Lowlands (plan 33 · GL8): open rolling grass in the isle's north-east with boulders the dojo's students lift and
+  // put back, come to from the Forest of Focus through a gap in the bank. Our own place.
+  "markers": [
+    { "name": "training_lowlands", "at": [112, 3.83, -68], "yaw": 180 },
+    { "name": "lowlands_head", "at": [103, 3.06, -116], "yaw": 180 }
+  ],
+  "zones": [
+    {
+      "name": "lowlands_south",
+      "polygon": [[72, -86], [96, -86], [110, -60], [146, -54], [150, -84], [112, -88], [74, -50]],
+      "minY": 0, "maxY": 9,
+      "slots": [
+        { "species": "Tauros", "minLevel": 61, "maxLevel": 63, "weight": 12 },
+        { "species": "Miltank", "minLevel": 61, "maxLevel": 63, "weight": 12 },
+        { "species": "Lillipup", "minLevel": 58, "maxLevel": 60, "weight": 14 },
+        { "species": "Herdier", "minLevel": 60, "maxLevel": 62, "weight": 10 },
+        { "species": "Rhyhorn", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Venipede", "minLevel": 58, "maxLevel": 60, "weight": 10 },
+        { "species": "Dunsparce", "minLevel": 58, "maxLevel": 60, "weight": 8 },
+        { "species": "Stoutland", "minLevel": 63, "maxLevel": 64, "weight": 4 }
+      ],
+      "rustle": [
+        { "species": "Chansey", "minLevel": 61, "maxLevel": 63, "weight": 3 },
+        { "species": "Whirlipede", "minLevel": 61, "maxLevel": 63, "weight": 12 },
+        { "species": "Lickitung", "minLevel": 60, "maxLevel": 62, "weight": 12 }
+      ],
+      "density": 2, "cap": 5
+    },
+    {
+      "name": "lowlands_north",
+      "polygon": [[72, -142], [136, -126], [150, -96], [108, -96], [84, -104]],
+      "minY": 0, "maxY": 9,
+      "slots": [
+        { "species": "Kangaskhan", "minLevel": 61, "maxLevel": 63, "weight": 8 },
+        { "species": "Lickilicky", "minLevel": 62, "maxLevel": 64, "weight": 4 },
+        { "species": "Skorupi", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Drapion", "minLevel": 62, "maxLevel": 64, "weight": 4 },
+        { "species": "Magnemite", "minLevel": 59, "maxLevel": 61, "weight": 10, "weather": ["Thunderstorm", "Cloudy"] },
+        { "species": "Rhydon", "minLevel": 62, "maxLevel": 64, "weight": 4 },
+        { "species": "Bouffalant", "minLevel": 61, "maxLevel": 63, "weight": 10 },
+        { "species": "Fletchinder", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Talonflame", "minLevel": 62, "maxLevel": 64, "weight": 4 }
+      ],
+      "density": 2, "cap": 5
+    }
+  ],
+  "people": [
+    { "name": "lowlands_student", "at": [88, 3.29, -118], "yaw": 60, "look": "blackbelt", "displayName": "Dojo Student", "lines": ["Lift the stone, walk ten steps, put it down. Then lift it and bring it back. The Master says one day I'll see why."] },
+    { "name": "armor_bryn", "at": [118, 3.35, -60], "yaw": 200, "trainer": "galar_hiker_bryn", "lines": ["These are the only hills on the isle I like. Low ones! Battle?", "Even my losses are gentle out here."], "sight": { "length": 8, "angle": 50 } }
+  ],
+  "trees": [
+    { "at": [80, -116], "kind": "round", "size": 1.2 },
+    { "at": [120, -108], "kind": "round", "size": 1.1 },
+    { "at": [136, -70], "kind": "round", "size": 1.2 },
+    { "at": [74, -62], "kind": "round", "size": 1 },
+    { "at": [138, -106], "kind": "pine", "size": 1 },
+    { "at": [110, -142], "kind": "pine", "size": 1.1 },
+    { "at": [86, -146], "kind": "round", "size": 1.1 },
+    { "at": [150, -60], "kind": "pine", "size": 1 }
+  ],
+  "groves": [
+    { "name": "the trees on the lowlands' bank, west", "polygon": [[68, -43], [108, -42], [108, -37], [68, -37]], "spacing": 5, "fill": 0.7, "pines": 0.4, "size": [0.9, 1.3], "seed": 861 },
+    { "name": "the trees on the lowlands' bank, east", "polygon": [[132, -43], [172, -43], [172, -37], [132, -37]], "spacing": 5, "fill": 0.7, "pines": 0.4, "size": [0.9, 1.3], "seed": 862 }
+  ]
+}

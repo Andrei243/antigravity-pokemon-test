@@ -167,25 +167,28 @@ public sealed class JobBoard
     public JobResult? Collect(Job job, DateTime now, Random random, out JobRefusal refusal) =>
         Collect(job, now, random, RegionDatabase.Sinnoh, out refusal);
 
-    /// <summary>The same, collected in a region: the cave's finds are its region's (plan 35 · BN6).</summary>
-    public JobResult? Collect(Job job, DateTime now, Random random, string region, out JobRefusal refusal)
+    /// <summary>
+    /// The same, collected in a region: the cave's finds are its region's (plan 35 · BN6), and the EXP is held to
+    /// <paramref name="levelCap"/>, the level no Pokémon grows past there now (the game's <c>CurrentLevelCap</c>; null for none).
+    /// </summary>
+    public JobResult? Collect(Job job, DateTime now, Random random, string region, out JobRefusal refusal, int? levelCap = null)
     {
         refusal = JobRefusal.None;
         if (!jobs.Contains(job)) { refusal = JobRefusal.NoHours; return null; }
         if (now < job.Started) { refusal = JobRefusal.ClockBack; return null; }
         jobs.Remove(job);
-        return Pay(job, job.HoursDone(now), random, region);
+        return Pay(job, job.HoursDone(now), random, region, levelCap);
     }
 
-    /// <summary>What a job's hours pay, on its Pokémon as it was held.</summary>
-    public static JobResult Pay(Job job, int hours, Random random, string region = RegionDatabase.Sinnoh)
+    /// <summary>What a job's hours pay, on its Pokémon as it was held; its EXP stops at the start of <paramref name="levelCap"/>'s level, as a battle's does.</summary>
+    public static JobResult Pay(Job job, int hours, Random random, string region = RegionDatabase.Sinnoh, int? levelCap = null)
     {
         var pokemon = job.Pokemon.ToPokemon();
         // The nursery keeps its Egg warm and pays nothing else: an Egg's friendship field is its cycles (plan 35 · BN6)
         if (job.Kind == JobKind.Nursery) return Warm(pokemon, hours);
         int levelBefore = pokemon.Level;
         int span = Math.Max(0, pokemon.ExpForNextLevel - pokemon.ExpForCurrentLevel);
-        int exp = pokemon.Level >= Pokemon.Cap ? 0 : ExpFor(job.Kind, hours, span);
+        int exp = pokemon.Level >= Pokemon.Cap ? 0 : LevelCaps.Allowed(pokemon, ExpFor(job.Kind, hours, span), levelCap);
         var learned = new List<string>();
         if (exp > 0)
         {

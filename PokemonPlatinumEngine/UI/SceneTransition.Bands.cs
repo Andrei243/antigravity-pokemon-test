@@ -210,6 +210,22 @@ public static partial class SceneTransition
         new BattleBand("Champion", "Diantha", Rgb(216, 96, 120), Rgb(124, 36, 60), Rgb(248, 192, 204))
     };
 
+    /// <summary>
+    /// Carpathia's League (plan 46 · CP26; the style guide's sixth table): the four of the palace and Ruxandra, each after
+    /// their room, none the base colour of a band of another region. The region's eight Leaders wear the plain band until
+    /// theirs are written.
+    /// </summary>
+    public static IReadOnlyList<BattleBand> CarpathiaBands { get; } = new[]
+    {
+        new BattleBand("Elite Four", "Costache", Rgb(64, 72, 128), Rgb(26, 30, 64), Rgb(172, 182, 226)),
+        // (Ion's linen and Rodica's blouse and pale gold hair sank into their bands' light colours: a card of the dance room's
+        // blue for him, a midsummer evening's lilac for her)
+        new BattleBand("Elite Four", "Ion", Rgb(192, 52, 56), Rgb(108, 24, 34), Rgb(240, 216, 180), Rgb(124, 160, 204)),
+        new BattleBand("Elite Four", "Rodica", Rgb(120, 168, 64), Rgb(56, 92, 32), Rgb(250, 228, 120), Rgb(180, 188, 232)),
+        new BattleBand("Elite Four", "Dumitru", Rgb(196, 112, 72), Rgb(108, 54, 36), Rgb(240, 200, 160)),
+        new BattleBand("Champion", "Ruxandra", Rgb(232, 132, 96), Rgb(118, 42, 62), Rgb(252, 218, 152))
+    };
+
     /// <summary>The name the Champion of Kanto's entry carries: the rival's, whatever the player called him.</summary>
     public const string RivalPlaceholder = "{rival}";
 
@@ -220,7 +236,7 @@ public static partial class SceneTransition
     public static bool IsBand(TransitionKind kind) => kind is TransitionKind.LeaderBand or TransitionKind.EliteBand;
 
     /// <summary>
-    /// The band of a trainer by class and name: Sinnoh's table, Hoenn's, Johto's, Kanto's, or the plain one under their own class and
+    /// The band of a trainer by class and name: Sinnoh's table, Hoenn's, Johto's, Kalos's, Carpathia's, Kanto's, or the plain one under their own class and
     /// name. The rival as Kanto's Champion (named <c>{rival}</c> in the data, or by the name the player gave him) wears
     /// the Champion's band under that name.
     /// </summary>
@@ -235,6 +251,8 @@ public static partial class SceneTransition
         foreach (var band in JohtoBands)
             if (band.Class == trainerClass && band.Name == name) return band;
         foreach (var band in KalosBands)
+            if (band.Class == trainerClass && band.Name == name) return band;
+        foreach (var band in CarpathiaBands)
             if (band.Class == trainerClass && band.Name == name) return band;
         foreach (var band in KantoBands)
             if (band.Class == trainerClass && (band.Name == name || (trainerClass == "Champion" && IsTheRival(name))))

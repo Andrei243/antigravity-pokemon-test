@@ -314,6 +314,10 @@
         "accent": "en-us"
       }
     },
+    "avery_armor": {
+      "note": "first spoken at armor_fields_of_honor.txt(37)",
+      "provisional": true
+    },
     "az": {
       "note": "first spoken at kiloude_city.txt(11)",
       "provisional": true
@@ -5449,6 +5453,10 @@
       "note": "first spoken at ever_grande_city_drakes_room.txt(8): Hoenn's Elite Four, apart from Sinnoh's Dragon Tamer Drake",
       "provisional": true
     },
+    "honey": {
+      "note": "first spoken at MasterDojo.txt(13)",
+      "provisional": true
+    },
     "honey_man": {
       "note": "first spoken at floaroma_meadow.txt(47)",
       "brief": {
@@ -5596,6 +5604,10 @@
     },
     "isidore": {
       "note": "first spoken at pwt.txt(173)",
+      "provisional": true
+    },
+    "isle_line_attendant": {
+      "note": "first spoken at Wedgehurst_Station.txt(40)",
       "provisional": true
     },
     "ismene": {
@@ -5968,6 +5980,10 @@
     },
     "kiri": {
       "note": "first spoken at sootopolis_city.txt(159)",
+      "provisional": true
+    },
+    "klara": {
+      "note": "first spoken at armor_fields_of_honor.txt(18)",
       "provisional": true
     },
     "kofu": {
@@ -9813,6 +9829,10 @@
       "note": "first spoken at team_rocket_headquarters_b2f.txt(114)",
       "provisional": true
     },
+    "mustard": {
+      "note": "first spoken at MasterDojo.txt(24)",
+      "provisional": true
+    },
     "mystery": {
       "note": "Whoever the box calls ???.",
       "brief": {
@@ -10299,12 +10319,12 @@
       "note": "first spoken at route_114.txt(36)",
       "provisional": true
     },
-    "portile_painter": {
-      "note": "first spoken at portile_de_arama.txt(22)",
-      "provisional": true
-    },
     "poppy": {
       "note": "first spoken at PaldeaLeague_Court.txt(76)",
+      "provisional": true
+    },
+    "portile_painter": {
+      "note": "first spoken at portile_de_arama.txt(22)",
       "provisional": true
     },
     "president": {
@@ -12274,6 +12294,7 @@
     "Herdier": "herdier",
     "Hiker": "look:hiker",
     "Hippolyte": "hippolyte",
+    "Honey": "honey",
     "Honey Man": "honey_man",
     "Hop": "hop",
     "Hop's Mum": "hops_mum",
@@ -12296,6 +12317,7 @@
     "Isaiah": "isaiah",
     "Isaure": "isaure",
     "Isidore": "isidore",
+    "Isle Line Attendant": "isle_line_attendant",
     "Ismene": "ismene",
     "Iwalani": "iwalani",
     "Jackson": "jackson",
@@ -12325,6 +12347,7 @@
     "Kimono Girl": "kimono_girl",
     "Kira": "kira",
     "Kiri": "kiri",
+    "Klara": "klara",
     "Kofu": "kofu",
     "Koga": "koga",
     "Koichi": "koichi",
@@ -12434,6 +12457,7 @@
     "Mud Bather": "mud_bather",
     "Mum": "mum",
     "Murkrow": "murkrow",
+    "Mustard": "mustard",
     "N": "n",
     "Nanette": "nanette",
     "Nanu": "nanu",

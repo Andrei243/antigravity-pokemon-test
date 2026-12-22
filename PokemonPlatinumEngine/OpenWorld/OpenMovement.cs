@@ -398,6 +398,13 @@ public sealed class OpenBody
             nx = x; nz = z;
             Refused = StoppedAtWater = true;
         }
+        // Afloat, the sea ends where the bake does (plan 33 · GL8): the picture runs on to the horizon, and a body that
+        // went on would find nothing under it and be caught, put back on a shore far behind
+        else if (Stance == OpenStance.Swimming && (nx != x || nz != z) && ground.PastTheLand(nx, nz))
+        {
+            nx = x; nz = z;
+            Refused = true;
+        }
 
         switch (Stance)
         {

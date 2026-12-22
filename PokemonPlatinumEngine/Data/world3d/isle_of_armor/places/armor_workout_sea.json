@@ -1,0 +1,54 @@
+{
+  // The Workout Sea (plan 33 · GL8): the water all round the isle, one sea for the original's four, ridden on the Rotom Bike with
+  // the kit Route 9's mechanic fits. It ends at the edge of the isle's land, with the sea's picture running on to the horizon. Our own.
+  "zones": [
+    {
+      "name": "workout_sea_south",
+      "polygon": [[-96, 144], [40, 144], [120, 160], [186, 158], [186, 188], [-96, 188]],
+      "minY": -12, "maxY": 1,
+      "slots": [
+        { "species": "Wailmer", "minLevel": 60, "maxLevel": 62, "weight": 16 },
+        { "species": "Tentacool", "minLevel": 59, "maxLevel": 61, "weight": 18 },
+        { "species": "Mantyke", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Horsea", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Sharpedo", "minLevel": 62, "maxLevel": 64, "weight": 6 },
+        { "species": "Wailord", "minLevel": 63, "maxLevel": 64, "weight": 3 },
+        { "species": "Arrokuda", "minLevel": 59, "maxLevel": 61, "weight": 14 },
+        { "species": "Pincurchin", "minLevel": 60, "maxLevel": 62, "weight": 8 }
+      ],
+      "density": 1, "cap": 5
+    },
+    {
+      "name": "workout_sea_west",
+      "polygon": [[-188, -10], [-158, -10], [-160, 40], [-160, 80], [-130, 104], [-188, 110]],
+      "minY": -12, "maxY": 1,
+      "slots": [
+        { "species": "Tentacruel", "minLevel": 62, "maxLevel": 64, "weight": 8 },
+        { "species": "Carvanha", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Mantine", "minLevel": 62, "maxLevel": 64, "weight": 6 },
+        { "species": "Frillish", "minLevel": 60, "maxLevel": 62, "weight": 12 },
+        { "species": "Skrelp", "minLevel": 60, "maxLevel": 62, "weight": 10 },
+        { "species": "Shellder", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Lanturn", "minLevel": 62, "maxLevel": 64, "weight": 5, "time": "Night" },
+        { "species": "Barraskewda", "minLevel": 62, "maxLevel": 64, "weight": 5 }
+      ],
+      "density": 1, "cap": 4
+    },
+    {
+      "name": "workout_sea_north",
+      "polygon": [[-150, -188], [186, -188], [186, -150], [120, -170], [40, -180], [-60, -172], [-150, -164]],
+      "minY": -12, "maxY": 1,
+      "slots": [
+        { "species": "Seadra", "minLevel": 61, "maxLevel": 63, "weight": 8 },
+        { "species": "Clauncher", "minLevel": 60, "maxLevel": 62, "weight": 12 },
+        { "species": "Chinchou", "minLevel": 60, "maxLevel": 62, "weight": 12 },
+        { "species": "Starmie", "minLevel": 62, "maxLevel": 64, "weight": 5 },
+        { "species": "Pelipper", "minLevel": 61, "maxLevel": 63, "weight": 10 },
+        { "species": "Gyarados", "minLevel": 63, "maxLevel": 64, "weight": 4 },
+        { "species": "Cloyster", "minLevel": 62, "maxLevel": 64, "weight": 5 },
+        { "species": "Wingull", "minLevel": 59, "maxLevel": 61, "weight": 14 }
+      ],
+      "density": 1, "cap": 4
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  // The Fields of Honor (plan 33 · GL8): the isle's south, where the line from Wedgehurst comes up at Armor Station over the
+  // beach. The field runs west to the Master Dojo on its terrace, its gate at the head of the steps, and north through a gap in
+  // its bank to the Soothing Wetlands. Klara (a Sword game) or Avery (a Shield game) waits on the way out of the station the first
+  // time. Our own place and words on the original's beats (docs/mechanics/rulings.md, "The Isle of Armor").
+  // Scripts: Data/scripts/armor_fields_of_honor.txt
+  "markers": [
+    { "name": "armor_station_door", "at": [27, 3.05, 103.5], "yaw": 180 },
+    { "name": "armor_station_square", "at": [26, 2.71, 90], "yaw": 0 },
+    { "name": "master_dojo_door", "at": [-51, 6.55, 85], "yaw": 0 },
+    { "name": "dojo_steps_foot", "at": [-50, 3.29, 114], "yaw": 180 },
+    { "name": "fields_north_gap", "at": [-2, 3.33, 56], "yaw": 180 }
+  ],
+  "doors": [
+    { "name": "armor_station_door", "box": { "min": [26, 2.4, 107], "max": [28, 6, 108] }, "room": "ArmorStation", "at": [4, 8], "facing": "up", "out": "armor_station_door" },
+    { "name": "master_dojo_door", "box": { "min": [-52, 5.9, 80], "max": [-50, 9.5, 81] }, "room": "MasterDojo", "at": [8, 14], "facing": "up", "out": "master_dojo_door" }
+  ],
+  "triggers": [
+    { "name": "the_rival_at_the_station", "box": { "min": [8, 1, 92], "max": [46, 7, 98] }, "script": "TheRival", "var": "VAR_GALAR_ARMOR", "value": 1 }
+  ],
+  "solids": [
+    { "name": "Armor Station", "min": [14, 2.4, 108], "max": [40, 9, 118], "building": { "kind": "terminal", "town": "seabreeze", "sign": "ARMOR STATION", "faces": "up" } },
+    { "name": "the Master Dojo", "min": [-65, 6.3, 64], "max": [-37, 12, 80] },
+    { "name": "the dojo's bath house", "min": [-76, 5.9, 62], "max": [-68, 12, 71], "building": { "kind": "house", "town": "oldTimber", "faces": "right" } },
+    { "name": "the dojo's gate, west post", "min": [-53.7, 6.24, 97.6], "max": [-52.9, 10.24, 98.4] },
+    { "name": "the dojo's gate, east post", "min": [-47.1, 6.24, 97.6], "max": [-46.3, 10.24, 98.4] },
+    { "name": "the dojo's steps' foot, a fingerpost", "min": [-44.2, 2.99, 109.8], "max": [-43.8, 6.79, 110.2] },
+    { "name": "the station clock", "min": [12.6, 3, 100.6], "max": [13.4, 7.6, 101.4] },
+    { "name": "a bench by the station", "min": [15, 3, 105.4], "max": [17, 4, 106] },
+    { "name": "another bench by the station", "min": [36, 3, 105.4], "max": [38, 4, 106] },
+    { "name": "a training post in the dojo's yard", "min": [-70.6, 6.5, 86.4], "max": [-69.4, 8.5, 87.6] },
+    { "name": "a second training post", "min": [-70.6, 6.5, 90.4], "max": [-69.4, 8.5, 91.6] },
+    { "name": "a third training post", "min": [-70.6, 6.5, 94.4], "max": [-69.4, 8.5, 95.6] },
+    { "name": "the hedge at the terrace's east side", "min": [-34, 6.5, 70], "max": [-32.8, 7.9, 90] }
+  ],
+  "monuments": [
+    { "name": "the Master Dojo", "kind": "dojoHall", "min": [-66.6, 6.3, 62.4], "max": [-35.4, 15.6, 81.6] },
+    { "name": "the dojo's gate", "kind": "dojoGate", "min": [-54, 6.24, 97.5], "max": [-46, 10.64, 98.5] },
+    { "name": "a lamp at the station's west", "kind": "lamp", "min": [10.6, 3, 96.6], "max": [11.4, 7.6, 97.4] },
+    { "name": "a lamp at the station's east", "kind": "lamp", "min": [42.6, 3, 96.6], "max": [43.4, 7.6, 97.4] },
+    { "name": "the station's jetty", "kind": "jetty", "min": [-14, -2.5, 124], "max": [-10, 0.7, 142] },
+    { "name": "a boat by the jetty", "kind": "boat", "min": [-9.4, 0, 131], "max": [-6.6, 2.4, 138], "faces": "right" },
+    { "name": "the dojo's steps' foot, a fingerpost", "kind": "signpost", "min": [-44.5, 2.99, 109.5], "max": [-43.5, 6.79, 110.5] },
+    { "name": "the station clock", "kind": "stationClock", "min": [12.6, 3, 100.6], "max": [13.4, 7.6, 101.4] },
+    { "name": "a bench by the station", "kind": "bench", "min": [15, 3, 105.4], "max": [17, 4, 106], "faces": "up" },
+    { "name": "another bench by the station", "kind": "bench", "min": [36, 3, 105.4], "max": [38, 4, 106], "faces": "up" },
+    { "name": "a training post in the dojo's yard", "kind": "trainingPost", "min": [-70.6, 6.5, 86.4], "max": [-69.4, 8.5, 87.6] },
+    { "name": "a second training post", "kind": "trainingPost", "min": [-70.6, 6.5, 90.4], "max": [-69.4, 8.5, 91.6] },
+    { "name": "a third training post", "kind": "trainingPost", "min": [-70.6, 6.5, 94.4], "max": [-69.4, 8.5, 95.6] },
+    { "name": "the hedge at the terrace's east side", "kind": "hedge", "min": [-34, 6.5, 70], "max": [-32.8, 7.9, 90], "faces": "right" }
+  ],
+  "zones": [
+    {
+      "name": "fields_west",
+      "polygon": [[-24, 62], [-6, 62], [-5, 92], [-24, 92]],
+      "minY": 0, "maxY": 12,
+      "slots": [
+        { "species": "Slowpoke-Galar", "minLevel": 58, "maxLevel": 61, "weight": 25 },
+        { "species": "Buneary", "minLevel": 58, "maxLevel": 60, "weight": 20 },
+        { "species": "Skwovet", "minLevel": 58, "maxLevel": 60, "weight": 15 },
+        { "species": "Jigglypuff", "minLevel": 58, "maxLevel": 60, "weight": 10 },
+        { "species": "Fletchinder", "minLevel": 59, "maxLevel": 61, "weight": 10, "time": "Day" },
+        { "species": "Igglybuff", "minLevel": 58, "maxLevel": 58, "weight": 5 },
+        { "species": "Lickitung", "minLevel": 60, "maxLevel": 62, "weight": 5 }
+      ],
+      "density": 3, "cap": 3
+    },
+    {
+      "name": "fields_east",
+      "polygon": [[3, 60], [50, 59], [49, 91], [5, 90]],
+      "minY": 0, "maxY": 12,
+      "slots": [
+        { "species": "Slowpoke-Galar", "minLevel": 58, "maxLevel": 61, "weight": 30 },
+        { "species": "Buneary", "minLevel": 58, "maxLevel": 60, "weight": 15 },
+        { "species": "Greedent", "minLevel": 60, "maxLevel": 62, "weight": 8 },
+        { "species": "Happiny", "minLevel": 58, "maxLevel": 60, "weight": 4 },
+        { "species": "Lillipup", "minLevel": 58, "maxLevel": 60, "weight": 12 },
+        { "species": "Dunsparce", "minLevel": 58, "maxLevel": 60, "weight": 8 },
+        { "species": "Drifloon", "minLevel": 59, "maxLevel": 61, "weight": 8, "weather": ["Fog", "Cloudy"] },
+        { "species": "Lopunny", "minLevel": 62, "maxLevel": 64, "weight": 3 }
+      ],
+      "density": 2, "cap": 4
+    },
+    {
+      "name": "south_beach",
+      "polygon": [[-66, 118], [4, 112], [8, 122], [-14, 136], [-60, 138]],
+      "minY": -0.2, "maxY": 4,
+      "slots": [
+        { "species": "Krabby", "minLevel": 58, "maxLevel": 61, "weight": 25 },
+        { "species": "Wingull", "minLevel": 58, "maxLevel": 60, "weight": 25 },
+        { "species": "Corphish", "minLevel": 58, "maxLevel": 61, "weight": 15 },
+        { "species": "Kingler", "minLevel": 61, "maxLevel": 63, "weight": 6 },
+        { "species": "Sandygast", "minLevel": 59, "maxLevel": 61, "weight": 10, "time": "Night" }
+      ],
+      "density": 1, "cap": 3
+    }
+  ],
+  "people": [
+    { "name": "klara_station", "at": [24, 3, 92], "yaw": 0, "look": "klara", "displayName": "Klara", "script": "TheRival", "shownBy": "FLAG_GALAR_KLARA_AT_STATION" },
+    { "name": "avery_station", "at": [24, 3, 92], "yaw": 0, "look": "avery", "displayName": "Avery", "script": "TheRival", "shownBy": "FLAG_GALAR_AVERY_AT_STATION" },
+    { "name": "armor_porter", "at": [37, 3.05, 98], "yaw": 180, "look": "worker", "displayName": "Porter", "lines": ["The line runs under the sea the whole way from Wedgehurst. You'd never know it but for your ears."] },
+    { "name": "armor_fisherwoman", "at": [-32, 1.04, 121], "yaw": 20, "look": "fisherman", "displayName": "Fisherman", "lines": ["Slowpoke fish off this beach all day with their tails in the water. They never catch a thing, and they never mind."] },
+    { "name": "armor_beach_slowpoke", "at": [-28, 0.85, 119], "yaw": 20, "species": "Slowpoke-Galar", "displayName": "Slowpoke", "lines": ["Slowpoke looks at you for a long time. Then it looks at the sea again."] },
+    { "name": "dojo_student_gate", "at": [-44, 2.97, 112], "yaw": 270, "look": "blackbelt", "displayName": "Dojo Student", "lines": ["Up the steps is the Master Dojo. We sweep them every morning, all of us, the Master too when he can find his broom."] },
+    { "name": "dojo_student_posts", "at": [-67.5, 6.55, 91], "yaw": 270, "look": "blackbelt", "displayName": "Dojo Student", "lines": ["Two hundred on the left arm, two hundred on the right. My Machoke counts for me. I think it skips some."] },
+    { "name": "dojo_student_yard", "at": [-38, 6.55, 88], "yaw": 300, "look": "lass", "displayName": "Dojo Student", "lines": ["Honey does the cooking, the accounts, the roof and the lessons nobody else will teach. We say the dojo's his. It's hers."], "moves": "wander", "radius": 3 },
+    { "name": "armor_gethin", "at": [-28, 2.69, 104], "yaw": 90, "trainer": "galar_black_belt_gethin", "lines": ["Fresh off the train? Then you won't mind if I see how you stand!", "You stand like a mountain. I ran into it."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "armor_tegan", "at": [16, 2.65, 72], "yaw": 180, "trainer": "galar_lass_tegan", "lines": ["I came for the beach and stayed for the battles. Let's have one!", "Worth missing a swim for!"], "sight": { "length": 8, "angle": 50 } }
+  ],
+  "trees": [
+    { "at": [-60, 57.5], "kind": "pine", "size": 1.1 },
+    { "at": [-46, 58.5], "kind": "pine", "size": 1 },
+    { "at": [-34, 62], "kind": "round", "size": 1 },
+    { "at": [-73, 76], "kind": "round", "size": 0.8 },
+    { "at": [-32, 94], "kind": "round", "size": 0.8 },
+    { "at": [12, 88], "kind": "round", "size": 0.9 },
+    { "at": [44, 90], "kind": "round", "size": 1 },
+    { "at": [40, 80], "kind": "round", "size": 1.1 },
+    { "at": [-20, 98], "kind": "round", "size": 0.9 },
+    { "at": [-64, 108], "kind": "round", "size": 1 },
+    { "at": [-84, 106], "kind": "pine", "size": 1 }
+  ],
+  "groves": [
+    { "name": "the trees on the desert's wall", "polygon": [[58, 92], [64, 92], [63, 150], [56, 150]], "spacing": 6, "fill": 0.7, "pines": 0.7, "size": [0.8, 1.2], "seed": 811 },
+    { "name": "the trees on the field's bank, west", "polygon": [[-62, 49], [-24, 49], [-24, 54], [-62, 54]], "spacing": 5, "fill": 0.7, "pines": 0.3, "size": [0.8, 1.2], "seed": 812 },
+    { "name": "the trees on the field's bank, east", "polygon": [[22, 48], [54, 49], [54, 54], [22, 53]], "spacing": 5, "fill": 0.7, "pines": 0.3, "size": [0.8, 1.2], "seed": 813 }
+  ]
+}

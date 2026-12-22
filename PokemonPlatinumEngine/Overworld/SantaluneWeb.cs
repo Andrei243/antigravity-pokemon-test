@@ -91,6 +91,13 @@ public sealed class SantaluneWeb : GymPuzzle
 
     public override void Arrive(Map map, StoryState story, Random rng) => Reset();
 
+    public override IReadOnlyList<int> Kept(Map map) => new[] { DewOnB ? 1 : 0 };
+
+    public override void Recall(Map map, IReadOnlyList<int> kept)
+    {
+        if (kept.Count == 1 && kept[0] != 0 != DewOnB) Shake();
+    }
+
     /// <summary>A strand with no dew on it gives under a step: it is the dark, as a turntable's missing arm is.</summary>
     public override bool Refuses(Map map, int x, int y, float from, bool afloat) => Web.ContainsKey((x, y)) && !Holds(x, y);
 

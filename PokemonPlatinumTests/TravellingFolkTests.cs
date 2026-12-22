@@ -101,6 +101,30 @@ public class TravellingFolkTests
         Assert.NotEqual(3, Run(host, "folk swap"));
     }
 
+    /// <summary>
+    /// A room names each piece by its place in the decoration PC, so a swap that took the piece out of the list and put the
+    /// other at its end turned every piece after it into another (found 2026-12-22, the fifteenth pass).
+    /// </summary>
+    [Fact]
+    public void ASwapLeavesEveryPieceStandingInTheHomeAsItWas()
+    {
+        var host = new HeadlessScriptHost { Today = new DateTime(2026, 11, 23) };
+        int desk = DecorationDatabase.IdOf("Small Desk"), doll = DecorationDatabase.IdOf("Pikachu Doll"), poster = DecorationDatabase.IdOf("Ball Poster");
+        foreach (int kind in new[] { desk, doll, poster }) Assert.True(SecretBases.Add(host.Decorations, kind));
+        // The desk is in the PC; the doll and the poster stand in the home
+        var home = new SecretBaseSave { Id = 1, Placed = { new PlacedDecoration { Slot = 1, X = 3, Y = 4 }, new PlacedDecoration { Slot = 2, X = 5, Y = 1 } } };
+        host.Decorations[1].Out = host.Decorations[2].Out = true;
+
+        host.Answers.Enqueue(1);
+        host.Answers.Enqueue(0);
+        Assert.Equal(1, Run(host, "folk swap"));
+
+        Assert.Equal(new[] { (doll, 3, 4), (poster, 5, 1) }, SecretBases.Standing(home, host.Decorations).Select(p => (p.Decoration.Id, p.X, p.Y)));
+        Assert.All(home.Placed, p => Assert.True(host.Decorations[p.Slot].Out));
+        // The desk is gone and the week's piece is in the PC, free to be set down
+        Assert.Equal(DecorationDatabase.IdOf(TravellingFolk.SwapOffers(TravellingFolk.Week(host.Today))[1]), Assert.Single(host.Decorations, d => !d.Out).Kind);
+    }
+
     [Fact]
     public void TheChatterersWordsAreTheLastPhraseGiven()
     {

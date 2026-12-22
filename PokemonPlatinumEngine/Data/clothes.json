@@ -13,9 +13,9 @@
 
     { "id": "striped_tee", "name": "Striped Tee", "slot": "Top", "price": 1200, "color": "#f6f6f8", "accent": "#3e6ed0", "shortSleeves": true, "stripes": true, "description": "A white tee with blue stripes. Light and easy." },
     { "id": "sunny_tee", "name": "Sunny Tee", "slot": "Top", "price": 1000, "color": "#f6c83c", "accent": "#f8f4ea", "shortSleeves": true, "description": "A sunflower-yellow tee." },
-    { "id": "red_jacket", "name": "Red Jacket", "slot": "Top", "price": 2400, "color": "#d23c40", "accent": "#f4f4f6", "description": "A red zip-up jacket with a white collar." },
-    { "id": "forest_hoodie", "name": "Forest Hoodie", "slot": "Top", "price": 1800, "color": "#4e8c5a", "accent": "#26603c", "description": "A leaf-green hoodie, warm enough for Eterna Forest." },
-    { "id": "black_jacket", "name": "Black Jacket", "slot": "Top", "price": 2400, "color": "#2e2e3a", "accent": "#c8cad6", "description": "A black jacket with a grey collar." },
+    { "id": "red_jacket", "name": "Red Jacket", "slot": "Top", "price": 2400, "color": "#d23c40", "accent": "#f4f4f6", "piece": "Jacket", "description": "A red zip-up jacket with a white collar." },
+    { "id": "forest_hoodie", "name": "Forest Hoodie", "slot": "Top", "price": 1800, "color": "#4e8c5a", "accent": "#26603c", "piece": "Jacket", "description": "A leaf-green hoodie, warm enough for Eterna Forest." },
+    { "id": "black_jacket", "name": "Black Jacket", "slot": "Top", "price": 2400, "color": "#2e2e3a", "accent": "#c8cad6", "piece": "Jacket", "description": "A black jacket with a grey collar." },
     { "id": "winter_coat", "name": "Winter Coat", "slot": "Top", "price": 3600, "color": "#2e4e88", "accent": "#f4ecd8", "coat": true, "scarf": true, "description": "A long navy coat and a cream scarf, for the snow up north." },
     { "id": "rose_coat", "name": "Rose Coat", "slot": "Top", "price": 3600, "color": "#e88aa8", "accent": "#fafafa", "coat": true, "scarf": true, "description": "A long rose-pink coat with a white scarf." },
 

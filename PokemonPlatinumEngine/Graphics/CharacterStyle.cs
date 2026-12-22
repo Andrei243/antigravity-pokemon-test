@@ -41,6 +41,13 @@ internal sealed class CharacterStyle
     public bool Skirt, Shorts, Mustache, Stripes, Coat, ShortSleeves;
     public Color? Bag;
 
+    /// <summary>
+    /// The piece a chosen top is worn as in the people's files (<c>top.Tee</c>, plan 47 · WD2); null for a look's own
+    /// top, which its flags name. The boy's own top is a jacket, and that flag stays his in whatever he puts on: the
+    /// kits sculpt it as they always have, and the files, which have a piece for each, read this first.
+    /// </summary>
+    public string? TopPiece;
+
     public BodyBuild Build = BodyBuild.Kid;
 
     /// <summary>
@@ -217,6 +224,7 @@ internal sealed class CharacterStyle
                     s.Top = ColorOf(g.Color ?? "#f0f0f0");
                     s.Accent = g.Accent != null ? ColorOf(g.Accent) : s.Top;
                     (s.Coat, s.ShortSleeves, s.Stripes, s.Scarf) = (g.Coat, g.ShortSleeves, g.Stripes, g.Scarf);
+                    s.TopPiece = CharacterFiles.PieceOf(g);
                     break;
                 case Core.ClothingSlot.Bottoms:
                     s.Bottom = ColorOf(g.Color ?? "#40404c");

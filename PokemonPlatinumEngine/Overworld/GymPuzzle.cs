@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Story;
 
@@ -35,6 +36,19 @@ public abstract class GymPuzzle
     /// player stands on (<paramref name="x"/>, <paramref name="y"/>). The rest are laid out the same from anywhere.
     /// </summary>
     public virtual void ArriveAt(Map map, StoryState story, Random rng, int x, int y) => Arrive(map, story, rng);
+
+    /// <summary>
+    /// How the puzzle stands now, in whole numbers, for a game saved in its room (the original keeps its persisted map
+    /// features in the save): what <see cref="Recall"/> puts back. Null for one the story or the player's own height
+    /// tells whole. Asked only while nothing of it moves.
+    /// </summary>
+    public virtual IReadOnlyList<int>? Kept(Map map) => null;
+
+    /// <summary>
+    /// Puts back what <see cref="Kept"/> told, on the room laid out afresh (<see cref="ArriveAt"/>): a save taken up where
+    /// it was made. Numbers it can't have told change nothing.
+    /// </summary>
+    public virtual void Recall(Map map, IReadOnlyList<int> kept) { }
 
     /// <summary>Whether a step onto a tile, going a way, is a hop over it to the tile beyond (Eterna's hour hand).</summary>
     public virtual bool HopsOver(int x, int y, Direction dir) => false;

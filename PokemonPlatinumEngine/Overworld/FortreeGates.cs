@@ -147,6 +147,15 @@ public sealed class FortreeGates : GymPuzzle
 
     public override void Arrive(Map map, StoryState story, Random rng) => Reset();
 
+    /// <summary>Each gate's quarter turns, which Emerald keeps in variables of the map.</summary>
+    public override IReadOnlyList<int> Kept(Map map) => (int[])turns.Clone();
+
+    public override void Recall(Map map, IReadOnlyList<int> kept)
+    {
+        if (kept.Count != turns.Length) return;
+        for (int i = 0; i < turns.Length; i++) turns[i] = kept[i] & 3;
+    }
+
     /// <summary>Every gate back as the room begins.</summary>
     public void Reset()
     {

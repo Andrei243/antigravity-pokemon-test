@@ -1,0 +1,62 @@
+{
+  // Loop Lagoon (plan 33 · GL8): a ring of beach and grass round still water in the isle's north-west, its mouth on the open sea.
+  // On foot it is come to through Brawlers' Cave alone. Our own place.
+  "markers": [
+    { "name": "loop_lagoon", "at": [-88, 2.76, -82], "yaw": 180 }
+  ],
+  "zones": [
+    {
+      "name": "lagoon_shore",
+      "polygon": [[-78, -74], [-54, -78], [-56, -138], [-92, -146], [-104, -140], [-72, -124], [-70, -96]],
+      "minY": 0, "maxY": 7,
+      "slots": [
+        { "species": "Slowpoke-Galar", "minLevel": 59, "maxLevel": 61, "weight": 14 },
+        { "species": "Shinx", "minLevel": 58, "maxLevel": 60, "weight": 14 },
+        { "species": "Luxio", "minLevel": 61, "maxLevel": 63, "weight": 8 },
+        { "species": "Staryu", "minLevel": 59, "maxLevel": 61, "weight": 12, "time": "Night" },
+        { "species": "Zorua", "minLevel": 60, "maxLevel": 62, "weight": 3 },
+        { "species": "Klefki", "minLevel": 60, "maxLevel": 62, "weight": 8 },
+        { "species": "Abra", "minLevel": 58, "maxLevel": 60, "weight": 10 },
+        { "species": "Cramorant", "minLevel": 60, "maxLevel": 62, "weight": 10 }
+      ],
+      "rustle": [
+        { "species": "Porygon", "minLevel": 60, "maxLevel": 62, "weight": 2 },
+        { "species": "Ditto", "minLevel": 60, "maxLevel": 62, "weight": 6 },
+        { "species": "Kadabra", "minLevel": 61, "maxLevel": 63, "weight": 6 }
+      ],
+      "density": 2, "cap": 5
+    },
+    {
+      "name": "lagoon_water",
+      "polygon": [[-124, -122], [-86, -122], [-80, -106], [-88, -90], [-120, -90], [-130, -104]],
+      "minY": -8, "maxY": 1,
+      "slots": [
+        { "species": "Goldeen", "minLevel": 58, "maxLevel": 60, "weight": 18 },
+        { "species": "Seaking", "minLevel": 61, "maxLevel": 63, "weight": 6 },
+        { "species": "Magikarp", "minLevel": 58, "maxLevel": 60, "weight": 20 },
+        { "species": "Wishiwashi", "minLevel": 59, "maxLevel": 61, "weight": 12 },
+        { "species": "Octillery", "minLevel": 62, "maxLevel": 64, "weight": 5 },
+        { "species": "Remoraid", "minLevel": 59, "maxLevel": 61, "weight": 14 }
+      ],
+      "density": 2, "cap": 4
+    }
+  ],
+  "people": [
+    { "name": "armor_huw", "at": [-76, 3.06, -100], "yaw": 270, "trainer": "galar_fisherman_huw", "lines": ["Shh! ...Too late. Whatever it was, it's gone. You owe me a battle.", "Quits, then. And quietly, please."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "lagoon_couple", "at": [-80, 2.89, -86], "yaw": 300, "look": "gentleman", "displayName": "Gentleman", "lines": ["We proposed to each other right here, forty years ago, both at once. Neither of us heard the other."] }
+  ],
+  "trees": [
+    { "at": [-62, -84], "kind": "round", "size": 1.2 },
+    { "at": [-58, -100], "kind": "round", "size": 1.1 },
+    { "at": [-62, -118], "kind": "round", "size": 1.2 },
+    { "at": [-66, -136], "kind": "round", "size": 1 },
+    { "at": [-84, -142], "kind": "pine", "size": 1 },
+    { "at": [-126, -134], "kind": "pine", "size": 1.1 },
+    { "at": [-134, -128], "kind": "pine", "size": 0.9 },
+    { "at": [-134, -82], "kind": "pine", "size": 1 },
+    { "at": [-122, -78], "kind": "pine", "size": 0.9 }
+  ],
+  "groves": [
+    { "name": "the trees under the mountain", "polygon": [[-56, -140], [-49, -132], [-52, -76], [-58, -76]], "spacing": 6, "fill": 0.7, "pines": 0.4, "size": [0.9, 1.3], "seed": 851 }
+  ]
+}
