@@ -1,138 +1,135 @@
 # Lucario sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/lucario.py -- <the export's Lucario.glb> <out.glb>
 #
-# Riolu grown (riolu.py: the same blue and black, the mask painted round the head's axis, loose hanging paddles,
-# almond eyes with a red iris). From the references: a tall slim jackal standing upright. A long black muzzle, a black
-# band across the red eyes running back to four black paddles hanging behind the head (two long, two short), a blue
-# forehead and tall pointed blue ears; a cream chest with a jagged edge at the shoulders and over a black waist, a
-# white spike on the chest; blue shorts over black shins and feet; blue upper arms with black forearms and paws, a
-# white spike on the back of each paw; a long broad blue tail.
+# Riolu grown (riolu.py, whose frame, paws and eyes these are). From the 3D picture: a fighter in a wide stance. A long
+# muzzle that runs straight down from the brow, a slate band from the nose through a red eye to the back of the skull,
+# a slate stripe over the crown; tall ears; two broad sensors a side hanging back from the skull; a cream vest that
+# breaks into spikes round the neck and into tufts over a slate belt; blue shorts that flare to an open hem wider than
+# its shoulders; round slate cuffs for shoulders, thin arms that swell to heavy fists, a white spike on the back of
+# each and one on its breast; a tail that flares to a slanting end. Knees bent, the left foot before the right.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, polygon, srgb, inside, smoothstep, tri, unit, eye_look, args
+from sculptkit import Kit, ell, tube, blade, lathe, polygon, srgb, inside, unit, axes, tri, on_ell, spline, outward, sibling, args
 
-src, out = args()
-k = Kit(src, coat="fur")
+r = sibling("riolu")
+put, ball, sweep, paw, foot = r.put, r.ball, r.sweep, r.paw, r.foot
+lick = sibling("kirinine").lick
+steady = sibling("tripluma").steady
 
-BLUE, BLACK, WHITE, CREAM, RED, REDDK, NOSE = ("#3E9BE0", "#2A2D3A", "#F2F4F6", "#EEDFA0", "#E2402C", "#9A1E1A",
-                                              "#15161C")
-H = np.array([0.0, -0.005, 0.955])        # the head's centre
-HR = np.array([0.098, 0.1, 0.098])
+BLUE, SLATE, CREAM, CREAM2, SPIKE = "#1296DA", "#4D5965", "#F3EA9A", "#E2D688", "#EDEFF1"
+INK = r.INK
 
-# --- the head: round skull, a long muzzle, tall pointed ears ------------------------------------------------------
-k.add("head", ell(H, HR), BLUE, "head")
-k.add("cheeks", ell((0, -0.035, 0.915), (0.085, 0.08, 0.07)), BLUE, "head")
-k.add("snout", ell((0, -0.13, 0.905), (0.038, 0.098, 0.038), rot=(-10, 0, 0)), BLACK, "head")
-k.add("jaw", ell((0, -0.1, 0.877), (0.04, 0.08, 0.028), rot=(-6, 0, 0)), BLACK, "head")
-k.add("ear", blade([(0.05, 0.012, 1.02), (0.075, 0.02, 1.08), (0.098, 0.03, 1.15), (0.11, 0.036, 1.235)],
-                   [0.045, 0.036, 0.022, 0.004], (0, 1, 0), 0.45), BLUE, "ear{s}", mirror=True)
-# the paddles' roots, black, at the back of the head behind the eyes
-k.add("droot", tube([(0.05, 0.06, 0.955), (0.075, 0.085, 0.94)], [0.03, 0.026]), BLACK, "head", mirror=True)
-# the paddles: two long flat ones hanging down behind, two shorter under them; loose, their faces forward
-k.add("drop", ell((0.105, 0.105, 0.82), (0.042, 0.016, 0.12), rot=(-10, -12, 0)), BLACK, "head", fuse=False,
-      mirror=True)
-k.add("drop2", ell((0.06, 0.11, 0.83), (0.03, 0.014, 0.08), rot=(-14, -6, 0)), BLACK, "head", fuse=False,
-      mirror=True)
-
-# --- the body: a slim chest, a narrow black waist, blue shorts -----------------------------------------------------
-k.add("neck", ell((0, 0.0, 0.81), (0.062, 0.062, 0.07)), CREAM, "body")
-k.add("torso", ell((0, 0.0, 0.67), (0.105, 0.085, 0.13)), CREAM, "body")
-k.add("waist", ell((0, 0.005, 0.54), (0.085, 0.075, 0.07)), BLACK, "body")
-k.add("hips", ell((0, 0.01, 0.46), (0.115, 0.095, 0.07)), BLUE, "body")
-CORE = lambda P: inside(np.hypot(P[:, 0] / 0.15, P[:, 1] / 0.13) - 1, 0.004)   # the trunk, not the arms
+H, HR = np.array([0, -0.014, 0.96]), np.array([0.114, 0.116, 0.111])
+JOINTS = {1: dict(S=(0.132, 0.002, 0.782), E=(0.23, 0.032, 0.678), W=(0.296, -0.052, 0.604), P=(0.316, -0.106, 0.586), hip=(0.075, 0.012, 0.5), hem=(0.152, -0.026, 0.33), knee=(0.172, -0.048, 0.275), ankle=(0.222, 0.036, 0.088), yaw=30),
+          -1: dict(S=(0.132, -0.002, 0.782), E=(0.214, 0.016, 0.662), W=(0.262, -0.088, 0.592), P=(0.27, -0.146, 0.58), hip=(0.075, 0.0, 0.5), hem=(0.146, -0.056, 0.336), knee=(0.162, -0.086, 0.28), ankle=(0.206, -0.03, 0.088), yaw=20)}
 
 
-def front(P):
-    return np.abs(np.arctan2(P[:, 0], -P[:, 1]))
+def cone(c, d, R, L):
+    """A blunt white spike: its foot sunk in what it stands on."""
+    return lathe(c, d, [(0, -0.2 * L), (R * 0.96, -0.2 * L), (R, 0.0), (R * 0.86, L * 0.26), (R * 0.6, L * 0.56), (R * 0.28, L * 0.86), (R * 0.1, L * 0.98), (0, L)], seg=24)
 
 
-# the back of the chest and neck blue; the cream at the front jagged at the shoulders
-def cream(P):
-    a = front(P)
-    side = 1.15 + 0.12 * tri(P[:, 2] * 22)
-    return inside(a - side, 0.02)
-k.paint(lambda P: (1 - cream(P)) * inside(0.55 - P[:, 2], 0.003) * inside(P[:, 2] - 0.86, 0.003) * CORE(P), BLUE)
-# the black waist rising into the cream in jagged points at the front
-def waist(P):
-    a = front(P)
-    top = 0.56 + 0.035 * np.clip(1 - np.abs(np.abs(a) - 0.35) / 0.2, 0, 1) * (np.abs(a) < 1.0)
-    return inside(P[:, 2] - top, 0.003) * inside(0.49 - P[:, 2], 0.003) * CORE(P)
-k.paint(waist, BLACK)
-k.paint(lambda P: inside(P[:, 2] - 0.49, 0.003) * inside(0.33 - P[:, 2], 0.003) * CORE(P), BLUE)
-# the chest's spike, white, standing forward
-k.add("spike", blade([(0, -0.06, 0.715), (0, -0.115, 0.725), (0, -0.16, 0.735)], [0.026, 0.016, 0.002],
-                     (1, 0, 0), 0.9), WHITE, "body", fuse=False, surface="shell")
+def add_body(k):
+    k.add("chest", ell((0, 0.0, 0.757), (0.1, 0.08, 0.082)), CREAM, "body")
+    k.add("vest", tube([(0, 0.0, 0.76), (0, 0.0, 0.69), (0, 0.004, 0.625)], [0.084, 0.066, 0.074]), CREAM, "body")
+    k.add("neck", tube([(0, 0.002, 0.79), (0, -0.006, 0.88)], [0.062, 0.058]), CREAM, "body")
+    k.add("belt", tube([(0, 0.004, 0.625), (0, 0.007, 0.582), (0, 0.01, 0.54)], [0.076, 0.092, 0.11], per=6), SLATE, "body")
+    k.add("hips", ell((0, 0.01, 0.51), (0.138, 0.112, 0.064)), BLUE, "body")
+    trunk = lambda P: (np.hypot(P[:, 0], P[:, 1]) < 0.17)
+    # the belt, sagging before; the vest ends over it in a clean line, torn a little behind
+    sag = lambda P: 0.22 * np.clip(-P[:, 1], 0, 0.1)
+    def seam(P):
+        a = np.arctan2(P[:, 0], -P[:, 1])
+        return 0.627 - sag(P) + 0.007 * tri(a * 9 / (2 * math.pi)) * (np.abs(a) > 1.5)
+    k.paint(lambda P: inside(0.553 - sag(P) - P[:, 2], 0.0035) * inside(P[:, 2] - seam(P), 0.0035) * trunk(P), SLATE, on=["belt", "hips", "vest"])
+    k.paint(lambda P: inside(seam(P) - P[:, 2], 0.0035) * trunk(P), CREAM, on=["belt", "vest"])
+    # the tail of the vest: one bunch of tufts that falls over the belt at the middle of its front
+    for i, (x, L, w, t) in enumerate(((-0.038, 0.062, 0.021, -0.3), (0.036, 0.066, 0.021, 0.3), (-0.017, 0.092, 0.024, -0.14), (0.019, 0.084, 0.022, 0.12))):
+        b = np.array([x, -0.064 + 5 * x * x, 0.636]); d = unit(t, -0.32, -1)
+        k.add(f"tuft{i}", lick([b, b + d * L * 0.4, b + d * L * 0.75, b + d * L], [w * 0.95, w, w * 0.6, 0.002], (0, -1, 0.1), 0.55), CREAM, "body", fuse=False)
+    # the ruff: a ring of points round the neck that stand out from under the jaw
+    for i in range(11):
+        a = 2 * math.pi * (i + 0.5) / 11; o = np.array([math.sin(a), -math.cos(a), 0])
+        b = np.array([0, 0.0, 0.822]) + o * 0.046; L = 0.066 + 0.012 * (i % 2)
+        up = 0.12 if i % 2 else -0.22
+        k.add(f"ruff{i}", lick([b, b + (o + (0, 0, up)) * L * 0.5, b + (o + (0, 0, up * 1.3)) * L], [0.026, 0.021, 0.002], (0, 0, 1), 0.62), CREAM if i % 2 else CREAM2, "body", fuse=False)
+    k.add("breastspike", cone((0.0, -0.074, 0.757), unit(0, -1, 0.08), 0.034, 0.078), "#D8DCE1", "body", fuse=False, surface="shell")
+    # the tail: thin at its root, out behind and to one side, flaring to a slanting end
+    k.add("tail", sweep([(0.0, 0.05, 0.5), (0.03, 0.15, 0.45), (0.095, 0.25, 0.43), (0.18, 0.325, 0.468), (0.262, 0.365, 0.548)], [0.04, 0.046, 0.056, 0.07, 0.09], [0.04, 0.044, 0.046, 0.042, 0.024], (0.5, -0.85, 0.35), slant=0.5), BLUE, "tail")
 
-# arms: blue shoulders and upper arms, black forearms and paws held down and a little forward
-k.add("shoulder", ell((0.15, 0.0, 0.775), (0.05, 0.048, 0.05)), BLUE, "arm{s}", mirror=True)
-k.add("arm", tube([(0.15, 0.0, 0.77), (0.2, -0.02, 0.68), (0.235, -0.04, 0.62)], [0.038, 0.034, 0.032]), BLUE,
-      "arm{s}", mirror=True)
-k.add("fore", tube([(0.235, -0.04, 0.625), (0.262, -0.065, 0.55), (0.272, -0.08, 0.5)], [0.033, 0.034, 0.036]),
-      BLACK, "arm{s}", mirror=True)
-k.add("paw", ell((0.275, -0.088, 0.47), (0.04, 0.042, 0.045)), BLACK, "arm{s}", mirror=True)
-k.add("pawspike", blade([(0.29, -0.06, 0.52), (0.325, -0.035, 0.555), (0.355, -0.015, 0.585)],
-                        [0.02, 0.013, 0.002], (0, 0, 1), 0.9), WHITE, "arm{s}", fuse=False, mirror=True,
-      surface="shell")
 
-# legs: blue thighs as shorts to the knee, black shins and feet
-k.add("thigh", ell((0.085, 0.0, 0.4), (0.075, 0.08, 0.1)), BLUE, "leg{s}", mirror=True)
-k.add("leg", tube([(0.09, 0.0, 0.36), (0.11, 0.005, 0.24), (0.115, 0.015, 0.13), (0.115, 0.01, 0.06)],
-                  [0.055, 0.045, 0.038, 0.034]), BLACK, "leg{s}", mirror=True)
-k.add("foot", ell((0.117, -0.045, 0.03), (0.045, 0.085, 0.03)), BLACK, "leg{s}", mirror=True)
-for i, x in enumerate((-0.022, 0.0, 0.022)):
-    k.add(f"toe{i}", ell((0.117 + x, -0.12, 0.022), (0.016, 0.02, 0.019)), BLACK, "leg{s}", mirror=True)
-# the shorts' hem, a crisp line over the knees
-k.paint(lambda P: inside(P[:, 2] - 0.315, 0.003) * inside(np.abs(P[:, 0]) - 0.19, 0.003)
-        * inside(P[:, 1] - 0.1, 0.003), BLACK, on=["thigh", "leg"])
-k.paint(lambda P: inside(0.315 - P[:, 2], 0.003) * inside(P[:, 2] - 0.45, 0.003), BLUE, on=["thigh", "leg"])
+def add_legs(k):
+    for s, J in JOINTS.items():
+        hip, hem, kn, an = (np.array(J[n]) for n in ("hip", "hem", "knee", "ankle"))
+        d = unit(*(hem - hip)); L = np.linalg.norm(hem - hip)
+        # one leg of the shorts: a bell, its hem open round the knee
+        put(k, s, "shorts", lathe(hip, d, [(0, -0.036), (0.05, -0.03), (0.082, 0.0), (0.098, L * 0.35), (0.103, L * 0.7), (0.104, L * 0.9), (0.102, L * 0.97), (0.095, L + 0.004), (0.082, L + 0.006), (0, L - 0.02)], seg=40), BLUE, "leg{s}")
+        put(k, s, "shin", tube([hem, kn, (kn + an) / 2 + (0.002, 0.012, 0), an, an - (0, 0.004, 0.036)], [0.052, 0.05, 0.045, 0.044, 0.046]), SLATE, "leg{s}")
+        foot(k, s, "foot", an[0], an[1], J["yaw"], 0.072, SLATE, "leg{s}")
 
-# the tail: long and broad, back and down then a little up to a point
-k.add("tail", blade([(0, 0.08, 0.5), (0, 0.16, 0.44), (0, 0.26, 0.4), (0, 0.36, 0.4), (0, 0.44, 0.43)],
-                    [0.035, 0.05, 0.055, 0.04, 0.005], (1, 0, 0), 0.45), BLUE, "tail")
 
-# --- the mask: the muzzle black, a band across the eyes back to the paddles' roots, the blue forehead dipping
-# into it between the eyes -------------------------------------------------------------------------------------------
-def mask(P):
-    q = P - H
-    a = np.arctan2(q[:, 0], -q[:, 1])
-    s = np.abs(a) * 0.1
-    top = np.interp(s, [0.0, 0.012, 0.035, 0.08, 0.15, 0.3], [0.94, 0.95, 0.985, 0.99, 0.975, 0.96])
-    bot = np.interp(s, [0.0, 0.05, 0.085, 0.13, 0.3], [0.85, 0.85, 0.865, 0.912, 0.912])
-    near = (np.linalg.norm(q, axis=1) < 0.2) & (np.abs(a) < 1.85)
-    return inside(P[:, 2] - top, 0.003) * inside(bot - P[:, 2], 0.003) * near
-k.paint(mask, BLACK)
-# the chin and throat cream under the black jaw
-k.paint(lambda P: inside(P[:, 2] - 0.86, 0.003) * inside(front(P) - 0.9, 0.01), CREAM, on=["cheeks", "neck"])
-# the back of the neck blue up into the head, no pale seam where the cream neck meets it
-k.paint(lambda P: inside(1.35 - front(P), 0.02) * inside(P[:, 2] - 0.905, 0.003) * inside(0.74 - P[:, 2], 0.003)
-        * inside(np.abs(P[:, 0]) - 0.11, 0.003), BLUE)
-k.paint(lambda P: inside(np.linalg.norm(P - np.array([0, -0.228, 0.92]), axis=1) - 0.016, 0.003), NOSE,
-        on=["snout"])
+def add_arms(k):
+    for s, J in JOINTS.items():
+        S, E, W, C = (np.array(J[n]) for n in "SEWP")
+        u = unit(*(E - S)); a = unit(0.86, 0.05, -0.5)
+        R = 0.064
+        put(k, s, "cuff", lathe(S - a * 0.034, a, [(0, 0), (R * 0.78, 0.0), (R * 0.95, 0.007), (R, 0.018), (R, 0.052), (R * 0.95, 0.063), (R * 0.78, 0.07), (0, 0.07)], seg=36), SLATE, "arm{s}", fuse=False)
+        put(k, s, "arm", tube([S, (S + E) / 2 + (0.004, 0.0, 0.002), E, (E + W) / 2 + (0.005, 0.002, -0.004), W, W + (C - W) * 0.4], [0.036, 0.0335, 0.036, 0.046, 0.052, 0.05]), BLUE, "arm{s}")
+        f = unit(*(W - E)); up = unit(0.7, -0.05, 0.7); o = unit(*(up - f * (up @ f))); m = np.array([s, 1, 1.0])
+        x = np.cross(f, o)
+        # the slate of the fist climbs the forearm in points
+        def glove(P, W=W * m, f=f * m, o=o * m, x=x * m, s=s):
+            q = P - W; a = np.arctan2(q @ o, q @ x)
+            return inside(-(q @ f) - 0.018 - 0.026 * tri(a * 4 / (2 * math.pi) + 0.25), 0.0035) * (P[:, 0] * s > 0.15) * (P[:, 2] > 0.47)
+        k.paint(glove, SLATE, on=["arm"])
+        paw(k, s, "fist", C, unit(*(C - W + (0, 0, -0.012))), up, 0.068, SLATE, "arm{s}", toes=(-0.66, 0.0, 0.66), reach=0.66, thumb=-1)
+        put(k, s, "spike", cone((W * 0.55 + C * 0.45) + o * 0.042, unit(*(o - f * 0.22)), 0.036, 0.1), SPIKE, "arm{s}", fuse=False, surface="shell")
 
-# --- the eyes: Riolu's almonds narrowed, white with a big red iris and a black slit, the top line sloping in ------
-CB, CW, CR, CD, CK = srgb(BLACK), np.array([1.0, 1.0, 1.0]), srgb(RED), srgb(REDDK), srgb(NOSE)
-def eye(u, v):
-    c = np.tile(CW, (len(u), 1))
-    r = ((u - 0.02) / 0.5) ** 2 + ((v - 0.02) / 0.66) ** 2
-    c[r < 1] = CD
-    c[r < 0.68] = CR
-    c[((u - 0.02) / 0.14) ** 2 + ((v - 0.02) / 0.5) ** 2 < 1] = CK
-    c[((u + 0.14) / 0.11) ** 2 + ((v - 0.24) / 0.13) ** 2 < 1] = CW
-    return c
-# a narrow slanted almond: its top line low at the inner corner and rising outward (Lucario's stern look)
-EYE = [(-1.0, -0.12), (-0.55, 0.16), (0.0, 0.42), (0.55, 0.62), (0.95, 0.58), (1.0, 0.4),
-       (0.6, -0.28), (0.0, -0.52), (-0.55, -0.42)]
-LINE = srgb("#8A9AB0")                    # the closed eyes' line, light on the black mask
-def eyes(state):
-    look = eye_look(state, eye, CB, LINE, line=0.16)
+
+def add_head(k):
+    k.add("head", ell(H, HR), BLUE, "head")
+    k.add("jaw", ell((0, -0.05, 0.904), (0.084, 0.092, 0.052)), BLUE, "head")
+    k.add("snout", tube([(0, -0.085, 0.948), (0, -0.14, 0.927), (0, -0.196, 0.906), (0, -0.212, 0.903)], [0.056, 0.0445, 0.031, 0.027]), SLATE, "head")
+    k.add("chin", tube([(0, -0.09, 0.892), (0, -0.165, 0.89)], [0.044, 0.024]), BLUE, "head")
+    k.add("ear", blade([(0.052, 0.01, 1.02), (0.068, 0.012, 1.09), (0.084, 0.02, 1.165), (0.098, 0.03, 1.225), (0.102, 0.032, 1.248)], [0.046, 0.044, 0.034, 0.014, 0.003], (0, 1, 0), 0.62), BLUE, "ear{s}", mirror=True)
+    def band(P):
+        a = r.round_axis(P, H)
+        top = np.interp(a, [0, 0.16, 0.3, 0.55, 0.9, 1.4, 1.9], [0.95, 0.953, 0.967, 0.989, 1.016, 1.042, 1.05])
+        low = np.interp(a, [0, 0.14, 0.3, 0.6, 1.0, 1.5, 1.9], [0.893, 0.893, 0.899, 0.908, 0.924, 0.948, 0.962])
+        return inside(P[:, 2] - top, 0.003) * inside(low - P[:, 2], 0.003) * inside(a - 1.75, 0.04)
+    k.paint(band, SLATE, on=["head", "jaw", "snout", "chin"])
+    k.paint(lambda P: inside(np.abs(P[:, 0]) - 0.0165 - 0.09 * np.clip(0.985 - P[:, 2], 0, 0.2), 0.003) * (P[:, 1] < 0.05) * (P[:, 2] > 0.94), SLATE, on=["head", "snout"])
+    k.paint(lambda P: inside(np.linalg.norm(P - (0, -0.236, 0.91), axis=1) - 0.02, 0.004), INK, on=["snout"])
+    # the slate slit in each ear
     for s in (1, -1):
-        dn = unit(0.5 * s, -0.84, 0.18)
-        e = H + np.array([0, 0, -0.005]) + dn * HR
-        pts = [(u * s, v) for u, v in EYE]
-        lk = look if s > 0 else (lambda f: (lambda u, v: f(-u, v)))(look)
-        k.decal(e, dn, (0.034, 0.03), lk, outline=polygon(pts), eps=0.004, rings=20, segs=56)
+        k.decal((0.074 * s, -0.02, 1.108), unit(0.16 * s, -1, 0.0), (0.0145, 0.04), SLATE, up=(0.19 * s, 0, 1), eps=0.0035, rings=10, segs=60, outline=polygon([(0.0, 1.0), (0.75, -0.75), (0.32, -0.42), (0.0, -0.62), (-0.35, -0.42), (-0.7, -0.8)]))
+    # the sensors: two a side from the back of the band, broad and blunt
+    for s in (1, -1):
+        for i, (L, R) in enumerate((([(0.082, 0.04, 0.996), (0.112, 0.066, 0.978), (0.14, 0.092, 0.936), (0.161, 0.113, 0.886), (0.175, 0.128, 0.84), (0.18, 0.133, 0.816)], [0.02, 0.034, 0.048, 0.055, 0.054, 0.048]),
+                                    ([(0.06, 0.066, 0.97), (0.082, 0.092, 0.94), (0.102, 0.114, 0.89), (0.116, 0.13, 0.83), (0.122, 0.138, 0.785), (0.123, 0.14, 0.765)], [0.02, 0.031, 0.044, 0.051, 0.048, 0.042]))):
+            put(k, s, f"sensor{i}", outward(blade(L, R, unit(0.45, -0.8, 0.25), 0.7)), SLATE, "head", fuse=False)
 
-k.build(voxel=0.0075)
-k.eye_states(eyes)
-k.export(out)
+
+# a hard narrow eye: the lid climbs straight from the nose to a high outer corner, flat below
+STERN = [(-1.0, -0.62), (-0.4, -0.02), (0.2, 0.52), (0.78, 1.0)] + [tuple(p[:2]) for p in spline([(0.78, 1.0, 0), (0.98, 0.5, 0), (0.92, -0.12, 0), (0.62, -0.62, 0), (0.1, -0.84, 0), (-0.45, -0.84, 0), (-1.0, -0.62, 0)], per=4)[1:-1]]
+
+
+def lucario(src, out):
+    k = Kit(src, coat="fur")
+    add_body(k)
+    add_legs(k)
+    add_arms(k)
+    add_head(k)
+    k.build(voxel=0.0072, smooth=4, band=0.006, wband=0.022)
+    E = []
+    for s in (1, -1):
+        p, n = on_ell(H, HR, (0.56 * s, -0.83, 0.0)); n = unit(0.55 * s, -0.83, 0.04)
+        E.append((steady(k, p, n, reach=0.0026), n))
+    look = lambda u, v: r.orange_eye(u, v, at=(-0.06, -0.14), r=(0.4, 0.7), pupil=(0.14, 0.42))
+    k.eye_states(lambda state: r.lay_pair(k, state, E, (0.0455, 0.0395), STERN, look, SLATE, rimwide=1.15, line=0.2))
+    k.export(out)
+
+
+if __name__ == "__main__":
+    lucario(*args())

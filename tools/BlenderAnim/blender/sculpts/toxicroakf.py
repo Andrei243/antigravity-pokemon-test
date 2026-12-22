@@ -6,12 +6,13 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from sculptkit import variant, args, ell
 
-RED = "#E0505E"                 # his sac's colour, as he writes it
+RED = "#EC3E66"                 # his sac's colour, as he writes it
 
 
 def own(k):
-    # his: ell((0, -0.1, 0.6), (0.115, 0.08, 0.098)); hers 0.9 as wide and deep, 0.87 as tall, its top kept
-    k.add("sac", ell((0, -0.1, 0.613), (0.103, 0.072, 0.085)), RED, "body", fuse=False, surface="shell")
+    # his: ell((0, -0.125, 0.575), (0.138, 0.098, 0.108)); hers 0.9 as wide and deep, 0.87 as tall, its top kept
+    k.add("sac", ell((0, -0.121, 0.589), (0.124, 0.088, 0.094)), RED, "body", fuse=False, surface="shell")
 
 
-variant("toxicroak", None, *args(), skip=("sac",), own=own)
+if __name__ == "__main__":
+    variant("toxicroak", "toxicroak", *args(), skip=("sac",), own=own)
