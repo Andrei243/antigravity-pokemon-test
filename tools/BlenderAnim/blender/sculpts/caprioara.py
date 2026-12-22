@@ -1,123 +1,140 @@
-# Caprioara sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Caprioara, the roe doe (Carpathia No. 10095), sculpted from nothing on the skeleton and clips of the game's own
+# export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/caprioara.py -- <the export's Caprioara.glb> <out.glb>
-# Capriorel grown (built by capriorel.py's own roe(): its trunk, legs, hooves, ears, eyes and spots, the doe's
-# skeleton being the fawn's at 1.5): from the picture (10095-Caprioara.jpg), the roe doe of the beech woods: the same
-# reddish coat still dotted with cream spots, a cream throat and a pale underside, a white rump patch at the back of
-# the haunches; a longer muzzle, large dark eyes with a dark upper lid and lashes; her ears and her neck wreathed in
-# wild flowers (pink-white anemones with a rose middle, hanging bluebells, small blue stars, leaves), an upright fern
-# frond laid back between her ears where the fawn's sprout was, fern fronds sweeping from her tail and a sprig on
-# each hock. The picture's lifted foreleg is the export's rest pose: every foot down.
+#
+# From its picture (docs/art/reference/gemini/carpathia/10095-Caprioara.jpg) and its brief (CP-dex-2b-mountains-more.md,
+# 95): Capriorel grown (capriorel.py, whose carriage, ears, spots and colours it keeps): a slender doe of the beech
+# woods, higher on finer legs, its neck longer and its head smaller, listening with one foreleg bent and only the tip of
+# its toe on the ground; long lashes; a buff bib, and the white patch over the back of its thighs. The wood grows on
+# it: white anemones with rosy hearts, forget-me-nots and hanging bluebells at the roots of its ears and round the foot
+# of its neck, a green spray with buds on its crown, ferns behind its tail and at its hocks and pasterns.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, slab, lathe, srgb, inside, smoothstep, unit, args, sibling
+from mathutils import Vector
+from sculptkit import Kit, ell, srgb, smoothstep, unit, sibling, args
 
-R = sibling("capriorel")
-D = sibling("deerling")          # flower: petals of flat-faced plates round a middle
+r = sibling("capriorel")
+c, m = r.c, r.m
+mix = c.mix
 
-ANEMONE, ROSE = "#F7DCDD", "#C24E68"
-BLUEBELL = "#6C8ADB"
-STAR, STARMID = "#7FA4EC", "#F3E07A"
-WHITE = "#F6F1E8"
-S = 1.5
-
-
-def frond(k, name, base, d, L, W, thick, colour, bone, across):
-    """A fern frond: a flat plate with a hard rim and a serrated outline of leaflets, tapering to its tip."""
-    d = unit(*d)
-    ex = np.array(across, float); ex = ex - d * (ex @ d); ex /= np.linalg.norm(ex)
-    right = [(0.18 * W, 0.0)]
-    n = 7
-    for j in range(n):
-        t0 = 0.06 + 0.86 * j / n
-        taper = (1 - t0) ** 0.55
-        right += [(W * taper, (t0 + 0.06) * L), (0.42 * W * taper, (t0 + 0.11) * L)]
-    out = right + [(0, L)] + [(-a, b) for a, b in right[::-1]]
-    k.add(name, slab(out, base, ex, d, thick), colour, bone, fuse=False, surface="leaf")
+COAT, BACK, SHADE, BUFF, SPOT, WHITE = "#AE5939", "#94462C", "#83402B", "#D9AE86", "#ECD0A0", "#F2ECE4"
+NOSE, INK, HOOF, PINK, TUFT = "#40302C", "#281816", "#4A3730", "#CF9688", "#F0E6DA"
+LEAF, LEAFL, LEAFD = "#5E8E42", "#86AE56", "#456F34"
+PETAL, ROSE, HEART, BELL, BELLL, FORGET = "#FBF1EC", "#EFB4B4", "#3A2A30", "#5F82DE", "#8FB0F6", "#6E9AEA"
+G, HT = 1.5, 0.64
+FRONT, BACKC = np.array([0.52, -0.85, 0.3]), np.array([-0.52, 0.85, 0.3])
 
 
-def bluebell(k, name, top, s, bone):
-    """A bell hanging from a short green stalk: a lathe open downward, closed at its lip."""
-    top = np.array(top, float)
-    k.add(name + "stalk", tube([top + np.array([0, 0, 0.012 * s]), top], [0.0075 * s, 0.007 * s]), R.LEAFDK, bone,
-          fuse=False, surface="leaf")
-    k.add(name, lathe(top, (0, 0, -1), [(0, 0), (0.008 * s, 0.002 * s), (0.011 * s, 0.012 * s), (0.014 * s, 0.022 * s),
-                                        (0.016 * s, 0.026 * s), (0.0, 0.024 * s)]),
-          BLUEBELL, bone, fuse=False, surface="leaf")
+class Doe(r.Roe):
+    head = m.Head((-0.02, -0.288, 0.862), 12, 30, 0.262)
+    eye, nrm, half = (0.268, -0.345, 0.045), (0.84, -0.5, 0.1), (0.0315, 0.031)
+    legs = {n: tuple((x * G * 0.96, y * G, z * G) for x, y, z in j) for n, j in r.Roe.legs.items()}
+    legs["foreL"] = ((-0.06, -0.185, 0.48), (-0.066, -0.318, 0.305), (-0.066, -0.262, 0.112), (-0.066, -0.276, 0.02))      # bent, up on its toe
+    neck = (((0, -0.105, 0.48), 0.07, 0.085, 0.07), ((0, -0.16, 0.55), 0.073, 0.1, 0.085), ((0, -0.208, 0.64), 0.058, 0.074, 0.066), ((-0.004, -0.238, 0.735), 0.047, 0.056, 0.053), ((-0.012, -0.272, 0.84), 0.0445, 0.05, 0.052))
+
+    def skin(self, P, C):
+        x, y, z = P.T; ax = np.abs(x)
+        C = np.tile(srgb(COAT), (len(P), 1))
+        C = mix(C, BACK, smoothstep(0.565, 0.63, z) * smoothstep(-0.18, -0.08, y) * 0.85)
+        C = mix(C, SHADE, smoothstep(0.42, 0.24, z) * 0.6)
+        # a bib under the jaw that ends in a point, a paler breast, the belly and the inner thighs
+        a = c.about(P, [(-0.16, 0.55), (-0.208, 0.64), (-0.238, 0.735), (-0.272, 0.84)])
+        C = mix(C, BUFF, smoothstep(5, -5, a - np.interp(z, [0.66, 0.70, 0.83], [0, 30, 54])) * (y < -0.15) * (z > 0.64) * smoothstep(0.84, 0.82, z))
+        C = mix(C, BUFF, smoothstep(5, -5, a - np.interp(z, [0.4, 0.44, 0.52, 0.56], [0, 34, 28, 0])) * (y < -0.15) * (z < 0.57) * 0.9)
+        C = mix(C, BUFF, smoothstep(0.437, 0.42, z + 0.25 * ax) * (y > -0.12) * (y < 0.17) * (z > 0.34) * (ax < 0.07))
+        C = mix(C, "#FBEAD2", smoothstep(0.016, 0.0, 0.232 + 0.35 * np.maximum(0.5 - z, 0) + 0.008 * np.abs(((z * 19 + 3 * ax) % 1) * 2 - 1) - y + 0.25 * np.maximum(ax - 0.05, 0)) * smoothstep(0.385, 0.42, z) * smoothstep(0.58, 0.55, z))
+        q = c.drawn(self.head, P); f = (q[:, 1] < 0.1) & (np.abs(q[:, 0]) < 0.45) & (q[:, 2] > -0.45) & (z > 0.72)
+        C = mix(C, COAT, f * smoothstep(-0.43, -0.39, q[:, 2]))
+        return mix(C, BUFF, f * smoothstep(-0.47, -0.56, q[:, 1]) * smoothstep(0.0, -0.05, q[:, 2]))
 
 
-def eye_lashes(u, v):
-    """The fawn's eye with the doe's dark upper lid and a flick of lashes at its outer corner (inside the circle)."""
-    c = R.eye_open(u, v)
-    r = np.hypot(u, v)
-    c[(r > 0.72) & (v > 0.15)] = R.INK
-    c[(u > 0.45) & (v > 0.35) & (r > 0.62) & (r < 0.98)] = R.INK
-    return c
+def lining(u, v):
+    """Rosy, with a tuft of pale down along its inner side."""
+    return TUFT if u < 0.68 and v < 0.12 - 0.45 * u + 0.17 * abs(((u * 8) % 2) - 1) and v > -0.72 else PINK
 
 
-def doe(k, s, f):
-    H, HR = f["H"], f["HR"]
-    leaf = f["leaf"]
-    # --- the cream throat (a V narrowing down the neck's front), the pale underside, the white rump --------------
-    def axis_y(z):
-        return -0.192 - (z - 0.555) * 0.053 / 0.24
-    e = 0.0045
-    def throat(P):
-        z = P[:, 2]
-        wide = 0.012 + 0.13 * np.clip(z - 0.62, 0, None)
-        return (inside(P[:, 1] - (axis_y(z) - 0.05), e) * inside(np.abs(P[:, 0]) - wide, e) * inside(0.63 - z, e) *
-                inside(z - 0.80, e))
-    k.paint(throat, R.CREAM)
-    k.paint(lambda P: inside(P[:, 2] - 0.37, e) * inside(0.29 - P[:, 1], e) * inside(P[:, 1] + 0.27, e),
-            R.CREAM, on=["barrel", "chest"])
-    # the rump patch: a rounded white patch on the midline under the tail, wider than tall, onto both haunches
-    RC, RX, RZ = (0.0, 0.55), 0.095, 0.068
-    def rump_d(x, z):
-        return np.hypot((x - RC[0]) / RX, (z - RC[1]) / RZ)
-    k.paint(lambda P: smoothstep(1.0, 0.72, rump_d(P[:, 0], P[:, 2])) * smoothstep(0.19, 0.24, P[:, 1]),
-            WHITE, on=["rump", "thigh", "barrel"])
-    # the spots (laid by roe before this hook) kept off it
-    k.decals[:] = [d for d in k.decals if not (d["c"][1] > 0.17 and rump_d(d["c"][0], d["c"][2]) < 1.3)]
-
-    # --- flowers caught at each ear's root: an anemone, two bluebells, a leaf ---------------------------------
-    for sd in (1, -1):
-        D.flower(k, (sd * 0.077, -0.277, 0.92), (sd * 0.45, -0.85, 0.3), 0.034, ANEMONE, ROSE, bone="head",
-                 turn=0.3 * sd)
-        bluebell(k, f"earbell{sd}a", (sd * 0.118, -0.252, 0.9), s / S, "head")
-        bluebell(k, f"earbell{sd}b", (sd * 0.135, -0.235, 0.875), s / S * 0.85, "head")
-        leaf(k, f"earleaf{sd}", (sd * 0.09, -0.255, 0.91), (sd * 0.9, 0.15, -0.35), 0.06, 0.02, 0.012, R.LEAF, "head")
-    # --- an upright fern frond laid back between the ears, under their tips ------------------------------------
-    top = H[2] + HR[2]
-    frond(k, "crownfrond", (0, H[1] + 0.012, top - 0.012), (0, 0.42, 1.0), 0.12, 0.028, 0.018, R.LEAF, "head",
-          (1, 0, 0))
-    D.flower(k, (0, H[1] - 0.04, top - 0.006), (0, -0.7, 0.75), 0.022, STAR, STARMID, bone="head")
-
-    # --- the garland on each side of the neck's base ----------------------------------------------------------
-    for sd in (1, -1):
-        D.flower(k, (sd * 0.082, -0.245, 0.64), (sd * 0.82, -0.52, 0.12), 0.036, ANEMONE, ROSE, bone="head",
-                 turn=0.6 * sd)
-        D.flower(k, (sd * 0.042, -0.29, 0.6), (sd * 0.35, -0.92, 0.1), 0.024, STAR, STARMID, bone="head")
-        bluebell(k, f"neckbell{sd}", (sd * 0.1, -0.205, 0.6), s / S, "head")
-        leaf(k, f"neckleaf{sd}a", (sd * 0.088, -0.22, 0.64), (sd * 0.8, 0.45, 0.4), 0.065, 0.022, 0.013, R.LEAFDK, "head")
-        leaf(k, f"neckleaf{sd}b", (sd * 0.075, -0.27, 0.615), (sd * 0.5, -0.5, -0.7), 0.055, 0.02, 0.013, R.LEAF, "head")
-
-    # --- fern fronds sweeping from the tail toward +X, a sprig on each hock -------------------------------------
-    tt = np.array([0, 0.305, 0.72])
-    for i, (d, L) in enumerate((((0.5, 0.55, 0.68), 0.15), ((0.05, 0.75, 0.66), 0.13), ((0.75, 0.45, 0.25), 0.11))):
-        d = unit(*d)
-        frond(k, f"tailfrond{i}", tt, d, L, 0.032, 0.018, R.LEAF if i != 1 else R.LEAFDK, "tail",
-              np.cross(d, (0, 0, 1.0)))
-    for sd in (1, -1):
-        d = unit(sd * 0.55, 0.5, 0.65)
-        frond(k, f"hockfrond{sd}", (sd * 0.085, 0.235, 0.2), d, 0.085, 0.022, 0.016, R.LEAF, f"hind{'R' if sd > 0 else 'L'}",
-              np.cross(d, (0, 0, 1.0)))
+def hit(tree, o, d, out=0.0):
+    """Where the hide is met from outside on the way to o against d, and the way off it."""
+    d = unit(*d); h = tree.ray_cast(Vector(np.array(o, float) + d * 0.5), Vector(-d)); n = np.array(h[1])
+    return np.array(h[0]) + n * out, n
 
 
-doe.eye = eye_lashes
+def posy(b, p, n, big=0.036, blue=(0.9, -0.55), bells=(), leaves=((1, 0.2), (0.4, 1), (-0.6, 0.9), (-1, -0.1), (-0.3, -1), (0.7, -0.8)), turn=0.0):
+    """A nosegay on the hide at p, off it along n: leaves, an anemone, a forget-me-not beside it and bells on bent stalks."""
+    n = unit(*n); u = unit(*(np.array([0, 0, 1.0]) - n * n[2])); w = np.cross(u, n)
+    for i, (x, y) in enumerate(leaves):
+        d = w * x + u * y
+        b.leaf(p + d * big * 0.35, d + n * 0.35, big * (1.5 - 0.2 * (i % 2)), big * 0.62, LEAFL, LEAF, face=n)
+    b.flower(p + n * big * 0.32, n, big, None, PETAL, ROSE, HEART, count=6, turn=turn, wide=0.84)
+    q = p + (w * blue[0] + u * blue[1]) * big * 1.05 + n * big * 0.42
+    b.flower(q, n, big * 0.55, None, FORGET, BELLL, "#F6DC78", count=5, wide=0.8)
+    for x, y, z in bells:                                             # each: how far off along w, along u, and how far off the hide
+        t = p + w * x * big + u * y * big + n * z * big
+        b.stalk([p + n * big * 0.2, p + (w * x * 0.55 + u * (y + 0.7)) * big + n * z * 0.6 * big, t + (0, 0, big * 0.18), t], big * 0.075, LEAF, seg=6, per=4)
+        b.bell(t, (0, 0, -1) + 0.25 * n, big * 0.34, big * 0.95, BELLL, BELL)
 
 
-def caprioara(src, out_path):
-    R.roe(src, out_path, S=S, head=1.0, muzzle=1.15, ears=0.95, eye=0.97, leg=1.12, coat="#B0593A", extras=doe, sprout=False)
+def spray(k, H):
+    """The green spray on its crown with buds on fine stalks beside it."""
+    b = c.Bunch(); o = H.at(0, -0.14, 0.275); X = np.array([0.853, 0.522, 0])
+    b.fern(o - (0, 0, 0.012), (0, 0, 1), 0.205, 0.068, LEAFL, LEAF, face=FRONT, pairs=4, bend=0.12, r=0.0068, stem=LEAF)
+    for x, z in ((-0.062, 0.115), (0.07, 0.092), (-0.075, 0.055), (0.05, 0.142)):
+        t = o + X * x + (0, 0, z); b.stalk([o + (0, 0, 0.012), o + X * x * 0.7 + (0, 0, z * 0.5), t], [0.0035, 0.003, 0.003], LEAF, seg=6, per=3)
+        b.add(ell(t, (0.0095, 0.0095, 0.012), sub=2), ROSE); b.leaf(t - (0, 0, 0.008), (0, 0, 1), 0.016, 0.013, LEAFL, LEAF, face=-FRONT, n=5)
+    b.put(k, "spray", "head")
+
+
+def caprioara(src, out):
+    k = Kit(src, coat="fur"); d = Doe(fine=0.92, fat=0.94); H = d.head
+    d.body(k, [tuple(v * G * (0.92 if i == 2 else 1) for i, v in enumerate(q)) for q in r.ROWS], COAT, HT)
+    g = HT / r.HT
+    for n, j in d.legs.items():
+        bone = ("leg" if n[0] == "f" else "hind") + n[-1]; bent = n == "foreL"
+        c.foot(k, "hoof" + n, (j[-1][0], j[-1][1] + (0.012 if bent else 0), 0.0145 if bent else 0), 0.0265, 0.045, HOOF, bone, pitch=38 if bent else 0)
+        k.add("claw" + n, ell(np.array(j[-2]) + np.array((0, 0.02, -0.022 if bent else -0.027)), (0.0155, 0.0085, 0.014), sub=2), HOOF, bone, fuse=False, surface="shell")
+    c.deer_head(k, H, c.FAWN, COAT, NOSE)
+    tree = m.tree_of(k._fuse(0.0088, 4))
+    c.ring(k, H, (0.27, -0.355, 0.03), d.nrm, (0.0455, 0.042), BUFF)
+    c.mouth(k, H, tree, INK)
+    d.ears(k, 0.248, 0.13, math.radians(52), lining, coat=COAT, foot=0.022)
+    spray(k, H)
+    k.add("tail", c.tress([(0, 0.25, 0.575), (0.01, 0.298, 0.598), (0.026, 0.326, 0.645), (0.034, 0.32, 0.692)], [0.02, 0.026, 0.022, 0.004], None, 1.0, seg=12)[0], COAT, "tail", fuse=False)
+    # the ferns and leaves behind the tail, on both faces
+    b = c.Bunch(); o = np.array([0.018, 0.315, 0.612])
+    for f in (FRONT, BACKC):
+        r.tuft(b, o, [(0.75, 0.5, 0.75), (0.95, 0.55, 0.2), (0.9, 0.6, -0.35), (0.5, 0.5, 1.0), (0.3, 0.9, -0.3), (-0.3, 0.8, 0.35), (0.6, 0.6, -0.8)][:: 1 if f[1] < 0 else -1], 0.098, 0.042, LEAFL, LEAF, face=f)
+        b.fern(o, (0.6, 0.42, 1.0), 0.225, 0.066, LEAFL, LEAF, face=f, pairs=6, bend=0.16 if f[1] < 0 else -0.16, r=0.0055, stem=LEAF)
+        b.fern(o, (0.95, 0.55, 0.42), 0.18, 0.052, LEAFL, LEAF, face=f, pairs=5, bend=-0.14 if f[1] < 0 else 0.14, r=0.005, stem=LEAF)
+    b.put(k, "ferns", "tail")
+    # nosegays at the roots of the ears and round the foot of the neck
+    b = c.Bunch()
+    p, n = hit(tree, H.at(0.12, 0.0, 0.16), H.way(0.7, -0.35, 1.1) + (0.15, 0, 0)); posy(b, p, unit(*n) + FRONT * 0.8, 0.036, blue=(-0.8, 0.85), bells=((1.3, -1.0, 0.7), (2.0, -0.45, 0.6)))
+    p, n = hit(tree, H.at(-0.13, -0.06, 0.12), H.way(-0.8, -0.3, 0.9)); posy(b, p, unit(*n) + (-0.25, -0.5, 0), 0.034, blue=(0.75, 0.95), bells=((-1.35, -0.9, 0.7), (-2.0, -0.5, 0.5)), turn=0.5)
+    b.put(k, "wreath", "head")
+    b = c.Bunch(); T = [((0.5, -0.8, 0), 0.6), ((-0.62, -0.75, 0), 0.605), ((0.97, 0.12, 0), 0.665), ((-0.95, 0.35, 0), 0.665)]
+    for i, (w, z) in enumerate(T):
+        p, n = hit(tree, (0, np.interp(z, [0.55, 0.64, 0.735], [-0.16, -0.208, -0.238]), z), w)
+        posy(b, p, unit(*n) + np.array(w) * 0.4, (0.04, 0.036, 0.034, 0.038)[i], blue=((1.0, -0.6), (-1.0, -0.4), (0.9, 0.7), (-0.6, 0.95))[i], bells=(((-1.5, -0.6, 0.6),), ((-1.4, 0.3, 0.7), (-1.9, -0.6, 0.6)), ((1.3, 0.2, 0.6),), ((1.4, -0.5, 0.6), (-1.5, -0.7, 0.5)))[i], turn=i * 0.4)
+    b.put(k, "garland", "head")
+    for n, z, long in (("hindR", 0.315, 0.13), ("hindR", 0.115, 0.15), ("hindL", 0.1, 0.1), ("foreR", 0.095, 0.08)):
+        b = c.Bunch(); bone = ("leg" if n[0] == "f" else "hind") + n[-1]; J = np.array(d.legs[n]); s = 1 if n[-1] == "R" else -1
+        i = int(np.argmin(np.abs(J[:, 2] - z))); p = np.array([J[i][0] + 0.006 * s, J[i][1] + 0.02, z - 0.03])
+        for f in (FRONT, BACKC):
+            r.tuft(b, p, [(0.4 * s, 0.35, 1.0), (0.7 * s + 0.2, 0.8, 0.55), (0.3 * s + 0.2, 1.0, 0.05), (0.8 * s, 0.2, 0.7)], 0.075, 0.03, LEAFL, LEAF, face=f)
+            if long > 0.12:
+                b.fern(p, (0.35 * s + 0.1, 0.45, 1.0), long, 0.05, LEAFL, LEAF, face=f, pairs=5, bend=0.12 if f[1] < 0 else -0.12, r=0.0045, stem=LEAF)
+        b.put(k, f"sprig{n}{i}", bone)
+    S = [(y * G, a, q * G * 0.92, e) for y, a, q, e in r.SPOTS]
+    c.spots(k, tree, S + [(y + 0.01, -a - 3, q, e) for y, a, q, e in S], 0.345 * G, SPOT, eps=0.003)
+    m.build(k, skin=d.skin, voxel=0.0076, smooth=4, band=0.01, wband=0.046)
+    c.eyes(k, H, d.eye, d.nrm, d.half, c.soft_eye(), COAT, INK, lash=0.0056, lift=0.0056, lashes=LASHES)
+    k.export(out)
+
+
+LASHES = dict(c.LASH)
+LASHES["Open"] = c.LASH["Open"] + (((0.55, 0.95), (0.8, 1.2), (0.95, 1.55)), ((0.95, 0.7), (1.35, 0.95), (1.6, 1.25)))
+LASHES["Shut"] = (((0.4, -0.3), (0.55, -0.6), (0.7, -0.85)), ((0.72, -0.2), (1.1, -0.4), (1.35, -0.75)))
 
 
 if __name__ == "__main__":
