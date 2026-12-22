@@ -1,0 +1,65 @@
+{
+  // The Timeless Woods (plan 34 · PD10): old trees over dark ground in the north-east, walked round and never through, the fog
+  // always in them. One path runs through from Reveler's Road to Chilling Waterhead. Our own place
+  "markers": [
+    { "name": "timeless_woods_south", "at": [88, 5.24, -14], "yaw": 180 },
+    { "name": "timeless_woods_middle", "at": [100, 5.75, -54], "yaw": 180 }
+  ],
+  "zones": [
+    {
+      "name": "timeless_woods_east",
+      "polygon": [[98, -24], [140, -24], [147, -60], [144, -108], [126, -138], [92, -144], [82, -114], [102, -88], [107, -54], [97, -32]],
+      "minY": 3, "maxY": 14,
+      "slots": [
+        { "species": "Phantump", "minLevel": 61, "maxLevel": 63, "weight": 16 },
+        { "species": "Trevenant", "minLevel": 64, "maxLevel": 66, "weight": 3 },
+        { "species": "Seedot", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Nuzleaf", "minLevel": 62, "maxLevel": 64, "weight": 8 },
+        { "species": "Toedscool", "minLevel": 61, "maxLevel": 63, "weight": 14 },
+        { "species": "Noctowl", "minLevel": 63, "maxLevel": 65, "weight": 8, "time": "Night" },
+        { "species": "Gastly", "minLevel": 61, "maxLevel": 63, "weight": 14, "time": "Night" },
+        { "species": "Haunter", "minLevel": 63, "maxLevel": 65, "weight": 6, "time": "Night" },
+        { "species": "Impidimp", "minLevel": 61, "maxLevel": 63, "weight": 10 },
+        { "species": "Mimikyu", "minLevel": 62, "maxLevel": 64, "weight": 4 },
+        { "species": "Hattrem", "minLevel": 63, "maxLevel": 65, "weight": 4 },
+        { "species": "Heracross", "minLevel": 62, "maxLevel": 64, "weight": 6 }
+      ],
+      "rustle": [
+        { "species": "Poltchageist", "minLevel": 61, "maxLevel": 63, "weight": 6 },
+        { "species": "Morpeko", "minLevel": 61, "maxLevel": 63, "weight": 12 },
+        { "species": "Spoink", "minLevel": 61, "maxLevel": 63, "weight": 14 },
+        { "species": "Indeedee", "minLevel": 62, "maxLevel": 64, "weight": 5 }
+      ],
+      "density": 2, "cap": 6
+    },
+    {
+      "name": "timeless_woods_west",
+      "polygon": [[70, -40], [82, -26], [85, -34], [94, -54], [90, -80], [76, -98], [68, -94], [70, -64]],
+      "minY": 3, "maxY": 14,
+      "slots": [
+        { "species": "Hatenna", "minLevel": 61, "maxLevel": 63, "weight": 14 },
+        { "species": "Phantump", "minLevel": 61, "maxLevel": 63, "weight": 14 },
+        { "species": "Seedot", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Volbeat", "minLevel": 61, "maxLevel": 63, "weight": 10 },
+        { "species": "Illumise", "minLevel": 61, "maxLevel": 63, "weight": 10 },
+        { "species": "Leavanny", "minLevel": 64, "maxLevel": 66, "weight": 3 },
+        { "species": "Duskull", "minLevel": 61, "maxLevel": 63, "weight": 10, "time": "Night" },
+        { "species": "Shiftry", "minLevel": 64, "maxLevel": 66, "weight": 2 }
+      ],
+      "rustle": [
+        { "species": "Poltchageist", "minLevel": 61, "maxLevel": 63, "weight": 6 },
+        { "species": "Heracross", "minLevel": 62, "maxLevel": 64, "weight": 10 }
+      ],
+      "density": 2, "cap": 3
+    }
+  ],
+  "people": [
+    { "name": "woods_woman", "at": [86, 5.32, -18], "yaw": 150, "look": "lady", "displayName": "Woman", "lines": ["Keep to the path. It isn't that the woods are wicked. It's that they all look like the same tree."] },
+    { "name": "kitakami_kaede", "at": [98.5, 6.05, -66], "yaw": 10, "trainer": "paldea_bug_catcher_kaede", "sight": {"length": 8, "angle": 50}, "lines": ["Shh! You've scared off a beetle as big as my head! Make it up to me!", "It's back! It came to watch!"] }
+  ],
+  "groves": [
+    { "name": "the Timeless Woods, east", "polygon": [[98, -24], [140, -24], [147, -60], [144, -108], [126, -138], [92, -144], [82, -114], [102, -88], [107, -54], [97, -32]], "spacing": 7, "fill": 0.85, "pines": 0.25, "size": [1.1, 1.7], "seed": 1041, "trunks": true },
+    { "name": "the Timeless Woods, west", "polygon": [[70, -40], [82, -26], [85, -34], [94, -54], [90, -80], [76, -98], [68, -94], [70, -64]], "spacing": 6.5, "fill": 0.85, "pines": 0.25, "size": [1.1, 1.7], "seed": 1042, "trunks": true },
+    { "name": "the wood on the north-eastern hills", "polygon": [[60, -170], [120, -164], [158, -130], [168, -60], [190, -60], [190, -190], [60, -190]], "spacing": 7, "fill": 0.75, "pines": 0.6, "size": [0.9, 1.4], "seed": 1043 }
+  ]
+}

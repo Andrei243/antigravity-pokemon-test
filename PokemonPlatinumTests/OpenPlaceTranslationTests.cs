@@ -42,6 +42,7 @@ public sealed class OpenPlaceTranslationTests : IDisposable
     [InlineData("carpathia")]
     [InlineData("galar")]
     [InlineData("isle_of_armor")]
+    [InlineData("kitakami")]
     [InlineData("paldea")]
     public void WhatTheTranslationFilesListOfAnOpenPlacesPeopleIsWhatTheGameMakesOfThem(string region)
     {

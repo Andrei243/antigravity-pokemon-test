@@ -1,0 +1,51 @@
+{
+  "people": {
+    "kitakami_iwao": {
+      "dialog": {
+        "en": [
+          "Shout in here and the gorge shouts back! Battle in here and it cheers!",
+          "Hear that? It's cheering for you."
+        ],
+        "text": [
+          "Dacă strigi aici, cheile îți răspund! Dacă lupți aici, te aclamă!",
+          "Auzi? Pe tine te aclamă."
+        ]
+      },
+      "before": {
+        "en": [
+          "Shout in here and the gorge shouts back! Battle in here and it cheers!"
+        ],
+        "text": [
+          "Dacă strigi aici, cheile îți răspund! Dacă lupți aici, te aclamă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Hear that? It's cheering for you."
+        ],
+        "text": [
+          "Auzi? Pe tine te aclamă."
+        ]
+      }
+    },
+    "gorge_woman": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumeț"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Fell-horn, for the rock up there. They say it was an ogre's horn once. They say that of every pointed thing in this valley."
+        ],
+        "text": [
+          "Fellhorn, după stânca de sus. Se zice că a fost cândva cornul unui căpcăun. Așa se zice despre orice lucru ascuțit din valea asta."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

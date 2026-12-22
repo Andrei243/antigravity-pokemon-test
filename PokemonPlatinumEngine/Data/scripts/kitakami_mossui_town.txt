@@ -1,0 +1,82 @@
+# Mossui Town (plan 34 · PD10), on Paldea's second open map, Kitakami: its place is
+# Data/world3d/kitakami/places/kitakami_mossui_town.json. The lines are our own, on the beats of Scarlet and Violet's Teal
+# Mask as they are publicly described (docs/mechanics/rulings.md, "Kitakami").
+#
+# VAR_PALDEA_KITAKAMI, the valley's own count beside VAR_PALDEA_STORY:
+#   0  never been (Briar in the academy's entrance hall waits for Paldea's Hall of Fame)
+#   1  off the bus: Carmine at the head of the bus road, her brother Kieran behind her
+#   2  Carmine beaten: the community centre's caretaker and Briar expect the player
+#   3  lodged, and paired with Kieran for the walk of the tale's boards: he waits in the square for a battle first
+#   4  Kieran battled. The walk of the three boards, the festival and the ogre go on from here (PD10's second session)
+
+
+script TheSister
+  scene "At the head of the bus road"
+  faceto carmine_gate player
+  faceto player carmine_gate
+  speaker "Carmine"
+  say "Stop right there. You're off that bus, aren't you? One of the ones from outside."
+  say "Every year they send a busload of you, and every year you stamp about, take pictures of the well, and go home."
+  faceto kieran_gate carmine_gate
+  speaker "Kieran"
+  say "S-sis, they only just got here..."
+  speaker "Carmine"
+  say "Hush, Kieran. In this valley you show us what you are before you put your bags down. So show me!"
+  battle carmine_gate as "paldea_carmine_1"
+  speaker "Carmine"
+  say "Wh... No. Again. No! No, not again. I saw it. I saw it perfectly well the first time."
+  say "Fine! You can battle. That doesn't mean I like you. The community center's on the east side of the square. Wipe your feet!"
+  walkto carmine_gate mossui_square fast
+  hide carmine_gate
+  faceto kieran_gate player
+  speaker "Kieran"
+  say "...Wowzers. Nobody beats my sister. Not even my sister."
+  say "Um. I'm Kieran. I'll, um. I'll see you there."
+  walkto kieran_gate mossui_square fast
+  hide kieran_gate
+  clearflag FLAG_PALDEA_CARMINE_AT_GATE
+  setvar VAR_PALDEA_KITAKAMI 2
+  endscene
+  end
+
+
+# Kieran in the square, once they are a pair: his battle, and what comes after it is the second session's
+script KieranSquare
+  faceto kieran_square player
+  speaker "Kieran"
+  if var VAR_PALDEA_KITAKAMI >= 4 goto After
+  say "You came! I, um. I walked round the well eleven times."
+  say "Before we go and look at the boards... I saw you battle my sister. I haven't stopped thinking about it. Could I...?"
+  ask "Battle Kieran?"
+  if no goto Later
+  battle kieran_square as "paldea_kieran_1" canlose
+  speaker "Kieran"
+  if lost goto Won
+  say "Ha... haha! I lost and my heart's still going! You're like somebody out of the tale!"
+  goto Told
+label Won
+  say "I... won? I won?! Don't tell my sister. No, do tell my sister! Your team's hurt, here, let me see to it."
+label Told
+  heal
+  say "There are three boards in the valley, one at Loyalty Plaza, one in Infernal Pass and one in the Barrens. They tell it in pictures."
+  say "Everybody here grew up scared of the ogre. I never was. I think it's... cool. Living up there, all by itself, not needing anybody."
+  say "Have a look round first, if you like. I'll plan our route. I've got four maps."
+  setvar VAR_PALDEA_KITAKAMI 4
+  end
+label Later
+  say "Oh. That's fine! I'll go round the well some more."
+  end
+label After
+  say "I'm still planning our route. It has to go past the boards in the right order, and past Grandma's at lunchtime."
+  end
+
+
+script Driver
+  speaker kitakami_driver "Bus Driver"
+  ask "Back to the academy in Mesagoza? It's me, then the train, then the flight."
+  if no goto Later
+  warp "Mesagoza_AcademyHall" 7 9 up
+  end
+label Later
+  say "No hurry. I've a flask, a cushion and a very long book."
+  end

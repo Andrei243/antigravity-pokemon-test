@@ -821,7 +821,15 @@
               "TrainingPost",
               "TowerOfDarkness",
               "TowerOfWaters",
-              "DojoHall"
+              "DojoHall",
+              "TaleBoard",
+              "GuardianStone",
+              "LanternLine",
+              "BusShelter",
+              "CountryBus",
+              "Apples",
+              "MaskHall",
+              "TunnelMouth"
             ]
           },
           "min": {

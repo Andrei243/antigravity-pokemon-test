@@ -1,0 +1,49 @@
+{
+  "displayName": {
+    "en": [
+      "Mossui Town's Shop"
+    ],
+    "text": [
+      "Prăvălia din Mossui Town"
+    ]
+  },
+  "people": {
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzătorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Clerk: Balls, medicine, matches and string. If it isn't here you don't need it, or I've eaten it."
+        ],
+        "text": [
+          "Vânzătorul: Mingi, leacuri, chibrituri și sfoară. Dacă nu e aici, nu-ți trebuie sau am mâncat-o eu."
+        ]
+      }
+    },
+    "shop_grandson": {
+      "name": {
+        "en": [
+          "Boy"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The mask on the wall isn't for sale. I've asked. I ask every week."
+        ],
+        "text": [
+          "Masca de pe perete nu e de vânzare. Am întrebat. Întreb în fiecare săptămână."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

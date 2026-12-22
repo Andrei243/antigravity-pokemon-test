@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1936 | 1873 | 63 | 1 | 0 |
-| Scripts (`script:`) | 15310 | 14712 | 598 | 18 | 36 |
+| People of the hand-made maps (`map:`) | 1942 | 1879 | 63 | 1 | 0 |
+| Scripts (`script:`) | 15353 | 14754 | 599 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 25708 | 25005 | 703 | 23 | 36 |
+| **All** | 25757 | 25053 | 704 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -23,14 +23,14 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 |---|---|
 | a Pokémon's cry | 267 |
 | a question's answers | 1344 |
-| a sign | 1818 |
+| a sign | 1820 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 337 |
-| the game's own voice (text) | 2747 |
+| the game's own voice (text) | 2758 |
 
 ## The cast
 
-- Named characters: 1094 voices (471 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1099 voices (476 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
 - Archetypes in use: 256, with 773 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 451.
@@ -43,11 +43,11 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 |---|---|---|
 | `look:gentleman (any)` | 1240 | 54 |
 | `rival` | 672 | 21 |
-| `look:clerk (any)` | 651 | 17 |
+| `look:clerk (any)` | 652 | 17 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 600 | 10 |
 | `look:lass (any)` | 575 | 22 |
-| `look:youngster (any)` | 530 | 32 |
+| `look:youngster (any)` | 531 | 32 |
 | `@self` | 451 | 70 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
@@ -58,7 +58,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:ace_trainer (any)` | 218 | 0 |
 | `class:hiker (any)` | 202 | 0 |
 | `look:sailor (any)` | 198 | 0 |
-| `look:old_man (any)` | 181 | 4 |
+| `look:old_man (any)` | 182 | 4 |
 | `cynthia` | 179 | 1 |
 | `class:fisherman (any)` | 176 | 0 |
 | `mom` | 174 | 4 |
@@ -76,7 +76,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:fisherman (any)` | 126 | 4 |
 | `assistant` | 122 | 3 |
 | `look:guard (any)` | 121 | 0 |
-| `look:old_woman (any)` | 118 | 5 |
+| `look:old_woman (any)` | 119 | 5 |
 | `black_belt` | 115 | 14 |
 | `class:swimmer_f (any)` | 108 | 0 |
 | `bianca` | 103 | 3 |

@@ -1,0 +1,51 @@
+{
+  "people": {
+    "barrens_man": {
+      "name": {
+        "en": [
+          "Farmer"
+        ],
+        "text": [
+          "Fermier"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "My grandfather bought this land by post. \"Paradise\", it said. He laughed about it till he was ninety."
+        ],
+        "text": [
+          "Bunicul meu a cumpărat pământul ăsta prin poștă. „Paradis”, scria. A râs de asta până la nouăzeci de ani."
+        ]
+      }
+    },
+    "kitakami_shun": {
+      "dialog": {
+        "en": [
+          "No shade, no water, no signal. Perfect! Battle?",
+          "Still perfect. Bit less smug about it."
+        ],
+        "text": [
+          "Fără umbră, fără apă, fără semnal. Perfect! Luptăm?",
+          "Tot perfect. Doar că mă laud mai puțin."
+        ]
+      },
+      "before": {
+        "en": [
+          "No shade, no water, no signal. Perfect! Battle?"
+        ],
+        "text": [
+          "Fără umbră, fără apă, fără semnal. Perfect! Luptăm?"
+        ]
+      },
+      "after": {
+        "en": [
+          "Still perfect. Bit less smug about it."
+        ],
+        "text": [
+          "Tot perfect. Doar că mă laud mai puțin."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -1,0 +1,56 @@
+{
+  // Oni Mountain (plan 34 · PD10): the mountain in the valley's middle, one road wound round it from its south-east foot to the
+  // Crystal Pool. The tale's ogre is said to live in it. Our own mountain
+  "markers": [
+    { "name": "oni_mountain_foot", "at": [31, 4.6, 14], "yaw": 180 },
+    { "name": "oni_mountain_shelf", "at": [8, 13.71, -70.5], "yaw": 270 }
+  ],
+  "zones": [
+    {
+      "name": "oni_east_foot",
+      "polygon": [[56, -70], [64, -30], [60, 6], [72, 4], [74, -40], [68, -78]],
+      "minY": 2, "maxY": 14,
+      "slots": [
+        { "species": "Timburr", "minLevel": 60, "maxLevel": 62, "weight": 16 },
+        { "species": "Geodude", "minLevel": 60, "maxLevel": 62, "weight": 18 },
+        { "species": "Graveler", "minLevel": 62, "maxLevel": 64, "weight": 8 },
+        { "species": "Mankey", "minLevel": 60, "maxLevel": 62, "weight": 16 },
+        { "species": "Primeape", "minLevel": 63, "maxLevel": 65, "weight": 6 },
+        { "species": "Stantler", "minLevel": 61, "maxLevel": 63, "weight": 12 },
+        { "species": "Nosepass", "minLevel": 61, "maxLevel": 63, "weight": 10 },
+        { "species": "Gligar", "minLevel": 61, "maxLevel": 63, "weight": 10, "time": "Night" }
+      ],
+      "density": 2, "cap": 4
+    },
+    {
+      "name": "oni_north_foot",
+      "polygon": [[-20, -92], [56, -92], [52, -78], [30, -86], [-8, -86]],
+      "minY": 2, "maxY": 14,
+      "slots": [
+        { "species": "Geodude", "minLevel": 60, "maxLevel": 62, "weight": 18 },
+        { "species": "Timburr", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Gurdurr", "minLevel": 63, "maxLevel": 65, "weight": 5 },
+        { "species": "Stantler", "minLevel": 61, "maxLevel": 63, "weight": 14 },
+        { "species": "Rockruff", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Noibat", "minLevel": 61, "maxLevel": 63, "weight": 14, "time": "Night" },
+        { "species": "Snorunt", "minLevel": 61, "maxLevel": 63, "weight": 8 }
+      ],
+      "density": 2, "cap": 4
+    }
+  ],
+  "people": [
+    { "name": "mountain_hiker", "at": [34, 4.77, 12], "yaw": 250, "look": "hiker", "displayName": "Hiker", "lines": ["Once round and a bit more and you're at the top. Keep the mountain on your left hand and the drop on your right, and you'll do."] },
+    { "name": "kitakami_goro", "at": [8, 13.7, -71.6], "yaw": 90, "trainer": "paldea_hiker_goro", "sight": {"length": 8, "angle": 50}, "lines": ["Halfway up's the best place for a battle. Neither of us can run far!", "The view's still good, mind."] },
+    { "name": "kitakami_hana", "at": [-20.5, 20.57, -20], "yaw": 20, "trainer": "paldea_battle_girl_hana", "sight": {"length": 8, "angle": 50}, "lines": ["I run up this road every morning! Show me what your legs, I mean your Pokémon, are made of!", "Down again, then. That's the easy half."] }
+  ],
+  "trees": [
+    { "at": [66, -60], "kind": "pine", "size": 1.2 },
+    { "at": [68, -20], "kind": "pine", "size": 1.1 },
+    { "at": [40, 18], "kind": "pine", "size": 1.0 },
+    { "at": [14, 22], "kind": "pine", "size": 1.1 },
+    { "at": [-14, 20], "kind": "pine", "size": 1.2 },
+    { "at": [-30, 14], "kind": "pine", "size": 1.1 },
+    { "at": [4, -92], "kind": "pine", "size": 1.1 },
+    { "at": [40, -88], "kind": "pine", "size": 1.2 }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "displayName": {
+    "en": [
+      "Mossui Community Center"
+    ],
+    "text": [
+      "Centrul comunitar din Mossui"
+    ]
+  },
+  "people": {
+    "caretaker": {
+      "name": {
+        "en": [
+          "Caretaker"
+        ],
+        "text": [
+          "Îngrijitorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Caretaker: Boots by the door, bags anywhere. There's always a bed made up here."
+        ],
+        "text": [
+          "Îngrijitorul: Încălțările la ușă, bagajele oriunde. Aici e mereu un pat făcut."
+        ]
+      }
+    },
+    "12,3": {
+      "name": {
+        "en": [
+          "PC Terminal"
+        ],
+        "text": [
+          "Terminal PC"
+        ]
+      }
+    },
+    "briar_center": {
+      "name": {
+        "en": [
+          "Briar"
+        ],
+        "text": [
+          "Briar"
+        ]
+      }
+    },
+    "carmine_center": {
+      "name": {
+        "en": [
+          "Carmine"
+        ],
+        "text": [
+          "Carmine"
+        ]
+      }
+    },
+    "kieran_center": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      }
+    },
+    "academy_student_center": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Elev"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I've put my sleeping bag by the window. You can hear the frogs from there. All of them. All night."
+        ],
+        "text": [
+          "Mi-am pus sacul de dormit lângă fereastră. De acolo se aud broaștele. Toate. Toată noaptea."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "2,3": {
+      "en": [
+        "A photo album of past school trips. In every picture somebody is blinking, and in one of them it's the Munchlax."
+      ],
+      "text": [
+        "Un album cu poze din excursii mai vechi. În fiecare clipește câte cineva, iar în una e chiar Munchlax."
+      ]
+    }
+  }
+}

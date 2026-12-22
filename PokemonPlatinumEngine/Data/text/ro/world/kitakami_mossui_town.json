@@ -1,0 +1,143 @@
+{
+  "people": {
+    "carmine_gate": {
+      "name": {
+        "en": [
+          "Carmine"
+        ],
+        "text": [
+          "Carmine"
+        ]
+      }
+    },
+    "kieran_gate": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Um... my sister wants to talk to you first. Sorry. She always does."
+        ],
+        "text": [
+          "Ăă... sora mea vrea să vorbească prima cu tine. Scuze. Mereu face așa."
+        ]
+      }
+    },
+    "kieran_square": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      }
+    },
+    "kitakami_driver": {
+      "name": {
+        "en": [
+          "Bus Driver"
+        ],
+        "text": [
+          "Șoferul"
+        ]
+      }
+    },
+    "mossui_apple_seller": {
+      "name": {
+        "en": [
+          "Stallholder"
+        ],
+        "text": [
+          "Negustoreasa"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Three kinds of apple in this valley, and every family swears by a different one. Don't ask in the square unless you've an hour."
+        ],
+        "text": [
+          "În valea asta sunt trei soiuri de mere, și fiecare familie jură pe altul. Nu întreba în piață decât dacă ai o oră liberă."
+        ]
+      }
+    },
+    "mossui_old_man": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrân"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "When I was small we wore the masks every festival night. So the ogre would take us for friends, my gran said. I never slept in mine."
+        ],
+        "text": [
+          "Când eram mic, purtam măștile în fiecare noapte de festival. Ca să ne ia căpcăunul drept prieteni, zicea bunica. Eu n-am dormit niciodată cu a mea."
+        ]
+      }
+    },
+    "mossui_child": {
+      "name": {
+        "en": [
+          "Girl"
+        ],
+        "text": [
+          "Fetiță"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I saw a green face up by the mountain once! Nobody believes me. Well, one boy does."
+        ],
+        "text": [
+          "Am văzut odată o față verde, sus, lângă munte! Nu mă crede nimeni. Ba da, un băiat."
+        ]
+      }
+    },
+    "mossui_farmer": {
+      "name": {
+        "en": [
+          "Farmer"
+        ],
+        "text": [
+          "Fermier"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The bus comes twice a week if the tunnel's dry. We get letters, tea, and now and then a student with too many bags."
+        ],
+        "text": [
+          "Autobuzul vine de două ori pe săptămână, dacă tunelul e uscat. Primim scrisori, ceai și, când și când, un elev cu prea multe bagaje."
+        ]
+      }
+    },
+    "mossui_dog": {
+      "name": {
+        "en": [
+          "Poochyena"
+        ],
+        "text": [
+          "Poochyena"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Poochyena wags its tail at your bag. It can smell the sandwich."
+        ],
+        "text": [
+          "Poochyena dă din coadă la rucsacul tău. Simte sandvișul."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

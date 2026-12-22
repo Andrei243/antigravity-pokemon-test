@@ -1,0 +1,69 @@
+{
+  "people": {
+    "fields_poet": {
+      "name": {
+        "en": [
+          "Poet"
+        ],
+        "text": [
+          "Poet"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I came to write one line about this lake. It's been eleven years. I have the comma."
+        ],
+        "text": [
+          "Am venit să scriu un vers despre lacul ăsta. Au trecut unsprezece ani. Am virgula."
+        ]
+      }
+    },
+    "fields_mudbray": {
+      "name": {
+        "en": [
+          "Mudbray"
+        ],
+        "text": [
+          "Mudbray"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mudbray stamps twice and waits, as if it were your turn."
+        ],
+        "text": [
+          "Mudbray bate din copită de două ori și așteaptă, de parcă ar fi rândul tău."
+        ]
+      }
+    },
+    "kitakami_chiyo": {
+      "dialog": {
+        "en": [
+          "I came out here to feel wistful, and now I feel like a battle. How annoying. En garde!",
+          "There. Wistful again."
+        ],
+        "text": [
+          "Am venit aici să fiu melancolică, și acum am chef de luptă. Ce enervant. En garde!",
+          "Gata. Iar melancolică."
+        ]
+      },
+      "before": {
+        "en": [
+          "I came out here to feel wistful, and now I feel like a battle. How annoying. En garde!"
+        ],
+        "text": [
+          "Am venit aici să fiu melancolică, și acum am chef de luptă. Ce enervant. En garde!"
+        ]
+      },
+      "after": {
+        "en": [
+          "There. Wistful again."
+        ],
+        "text": [
+          "Gata. Iar melancolică."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

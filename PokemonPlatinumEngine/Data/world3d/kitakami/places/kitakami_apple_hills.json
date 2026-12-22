@@ -1,0 +1,122 @@
+{
+  // Apple Hills (plan 34 · PD10): the orchards east of Mossui Town on three long swells, their trees in rows with the
+  // apples on them, a farm at their north and long grass at their south and east. Our own place
+  "markers": [
+    { "name": "apple_hills", "at": [80, 6.99, 94], "yaw": 90 }
+  ],
+  "solids": [
+    { "name": "the orchard's farmhouse", "min": [70, 3.57, 75], "max": [81, 8.87, 84], "building": {"kind": "house", "town": "farm"} },
+    { "name": "the orchard's barn", "min": [104, 2.8, 104], "max": [115, 9.1, 112], "building": {"kind": "warehouse", "town": "farm", "faces": "left"} },
+    { "name": "a cart in the orchard", "min": [91.2, 5.95, 108.5], "max": [92.8, 7.65, 111.5] },
+    { "name": "a haystack by the barn", "min": [111.0, 3.12, 116.0], "max": [113.0, 5.12, 118.0] },
+    { "name": "a fence along the lane", "min": [100.85, 8.4, 75.0], "max": [101.15, 10.1, 85.0] },
+    { "name": "the orchard's stall", "min": [86.2, 7.7, 97.5], "max": [89.8, 9.4, 99.3] }
+  ],
+  "monuments": [
+    { "name": "the apples of the tree at 68, 103", "kind": "apples", "min": [65.9, 7.9, 100.9], "max": [70.1, 12.9, 105.1] },
+    { "name": "the apples of the tree at 68, 111", "kind": "apples", "min": [65.9, 14.78, 108.9], "max": [70.1, 19.78, 113.1] },
+    { "name": "the apples of the tree at 68, 119", "kind": "apples", "min": [65.9, 14.31, 116.9], "max": [70.1, 19.31, 121.1] },
+    { "name": "the apples of the tree at 76, 103", "kind": "apples", "min": [73.9, 8.17, 100.9], "max": [78.1, 13.17, 105.1] },
+    { "name": "the apples of the tree at 76, 111", "kind": "apples", "min": [73.9, 7.93, 108.9], "max": [78.1, 12.93, 113.1] },
+    { "name": "the apples of the tree at 76, 119", "kind": "apples", "min": [73.9, 6.58, 116.9], "max": [78.1, 11.58, 121.1] },
+    { "name": "the apples of the tree at 84, 103", "kind": "apples", "min": [81.9, 8.08, 100.9], "max": [86.1, 13.08, 105.1] },
+    { "name": "the apples of the tree at 84, 111", "kind": "apples", "min": [81.9, 6.99, 108.9], "max": [86.1, 11.99, 113.1] },
+    { "name": "the apples of the tree at 84, 119", "kind": "apples", "min": [81.9, 5.2, 116.9], "max": [86.1, 10.2, 121.1] },
+    { "name": "the apples of the tree at 108, 80", "kind": "apples", "min": [105.9, 8.8, 77.9], "max": [110.1, 13.8, 82.1] },
+    { "name": "the apples of the tree at 108, 88", "kind": "apples", "min": [105.9, 8.1, 85.9], "max": [110.1, 13.1, 90.1] },
+    { "name": "the apples of the tree at 108, 96", "kind": "apples", "min": [105.9, 6.4, 93.9], "max": [110.1, 11.4, 98.1] },
+    { "name": "the apples of the tree at 116, 80", "kind": "apples", "min": [113.9, 8.71, 77.9], "max": [118.1, 13.71, 82.1] },
+    { "name": "the apples of the tree at 116, 88", "kind": "apples", "min": [113.9, 7.3, 85.9], "max": [118.1, 12.3, 90.1] },
+    { "name": "the apples of the tree at 116, 96", "kind": "apples", "min": [113.9, 5.2, 93.9], "max": [118.1, 10.2, 98.1] },
+    { "name": "the apples of the tree at 124, 80", "kind": "apples", "min": [121.9, 7.6, 77.9], "max": [126.1, 12.6, 82.1] },
+    { "name": "the apples of the tree at 124, 88", "kind": "apples", "min": [121.9, 6.0, 85.9], "max": [126.1, 11.0, 90.1] },
+    { "name": "the apples of the tree at 124, 96", "kind": "apples", "min": [121.9, 4.2, 93.9], "max": [126.1, 9.2, 98.1] },
+    { "name": "the apples of the tree at 132, 80", "kind": "apples", "min": [129.9, 6.0, 77.9], "max": [134.1, 11.0, 82.1] },
+    { "name": "the apples of the tree at 132, 88", "kind": "apples", "min": [129.9, 4.5, 85.9], "max": [134.1, 9.5, 90.1] },
+    { "name": "the apples of the tree at 132, 96", "kind": "apples", "min": [129.9, 3.7, 93.9], "max": [134.1, 8.7, 98.1] },
+    { "name": "the apples of the tree at 140, 80", "kind": "apples", "min": [137.9, 4.7, 77.9], "max": [142.1, 9.7, 82.1] },
+    { "name": "the apples of the tree at 140, 88", "kind": "apples", "min": [137.9, 3.7, 85.9], "max": [142.1, 8.7, 90.1] },
+    { "name": "the apples of the tree at 140, 96", "kind": "apples", "min": [137.9, 3.81, 93.9], "max": [142.1, 8.81, 98.1] },
+    { "name": "a cart in the orchard", "kind": "cart", "min": [91.1, 5.95, 108.3], "max": [92.9, 8.15, 111.7], "faces": "left" },
+    { "name": "a haystack by the barn", "kind": "haystack", "min": [110.7, 3.12, 115.7], "max": [113.3, 6.12, 118.3] },
+    { "name": "a fence along the lane", "kind": "fence", "min": [100.8, 8.4, 75.0], "max": [101.2, 10.1, 85.0], "faces": "left" },
+    { "name": "the orchard's stall", "kind": "marketStall", "min": [86.1, 7.7, 97.2], "max": [89.9, 10.4, 99.6], "faces": "up" }
+  ],
+  "zones": [
+    {
+      "name": "apple_hills_south",
+      "polygon": [[68, 124], [94, 130], [104, 112], [144, 102], [146, 144], [70, 148]],
+      "minY": 2, "maxY": 20,
+      "slots": [
+        { "species": "Applin", "minLevel": 60, "maxLevel": 62, "weight": 20 },
+        { "species": "Sentret", "minLevel": 60, "maxLevel": 61, "weight": 15 },
+        { "species": "Furret", "minLevel": 62, "maxLevel": 64, "weight": 8 },
+        { "species": "Bellsprout", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Weepinbell", "minLevel": 62, "maxLevel": 64, "weight": 6 },
+        { "species": "Ekans", "minLevel": 60, "maxLevel": 62, "weight": 12 },
+        { "species": "Arbok", "minLevel": 63, "maxLevel": 65, "weight": 4 },
+        { "species": "Sewaddle", "minLevel": 60, "maxLevel": 61, "weight": 12 },
+        { "species": "Hoothoot", "minLevel": 60, "maxLevel": 62, "weight": 14, "time": "Night" },
+        { "species": "Aipom", "minLevel": 61, "maxLevel": 63, "weight": 8 },
+        { "species": "Pikachu", "minLevel": 61, "maxLevel": 63, "weight": 5 }
+      ],
+      "rustle": [
+        { "species": "Pichu", "minLevel": 60, "maxLevel": 60, "weight": 6 },
+        { "species": "Munchlax", "minLevel": 61, "maxLevel": 63, "weight": 4 },
+        { "species": "Cutiefly", "minLevel": 60, "maxLevel": 62, "weight": 12 },
+        { "species": "Swadloon", "minLevel": 61, "maxLevel": 63, "weight": 10 }
+      ],
+      "density": 2, "cap": 6
+    },
+    {
+      "name": "apple_hills_rows",
+      "polygon": [[102, 74], [146, 72], [146, 99], [102, 101]],
+      "minY": 2, "maxY": 20,
+      "slots": [
+        { "species": "Applin", "minLevel": 60, "maxLevel": 62, "weight": 30 },
+        { "species": "Skwovet", "minLevel": 60, "maxLevel": 62, "weight": 20 },
+        { "species": "Greedent", "minLevel": 62, "maxLevel": 64, "weight": 8 },
+        { "species": "Starly", "minLevel": 60, "maxLevel": 62, "weight": 15 },
+        { "species": "Staravia", "minLevel": 62, "maxLevel": 64, "weight": 8 },
+        { "species": "Aipom", "minLevel": 61, "maxLevel": 63, "weight": 8 }
+      ],
+      "density": 2, "cap": 3
+    }
+  ],
+  "people": [
+    { "name": "apple_farmer", "at": [84, 7.03, 92], "yaw": 200, "look": "worker", "displayName": "Orchard Keeper", "lines": ["Look before you bite. One apple in fifty round here has eyes, and they don't care for it."] },
+    { "name": "apple_child", "at": [74, 5.74, 88], "yaw": 0, "look": "youngster", "displayName": "Boy", "moves": "wander", "radius": 3, "lines": ["We get the day off school at picking time. It's harder than school."] },
+    { "name": "apple_ambipom", "at": [90.6, 7.52, 99.6], "yaw": 300, "species": "Ambipom", "displayName": "Ambipom", "lines": ["Ambipom sorts the apples into three baskets: good, bad, and Ambipom's."] },
+    { "name": "kitakami_yui", "at": [96, 3.52, 122], "yaw": 340, "trainer": "paldea_picnicker_yui", "sight": {"length": 8, "angle": 50}, "lines": ["I packed four apples and a battle. You can have the battle!", "And now you may have an apple. Fair's fair."] },
+    { "name": "kitakami_genta", "at": [124, 3.4, 104], "yaw": 200, "trainer": "paldea_youngster_genta", "sight": {"length": 8, "angle": 50}, "lines": ["Grandpa says I can go to the festival if I win one today. Please be bad at this!", "He never said which day..."] }
+  ],
+  "trees": [
+    { "at": [68, 103], "kind": "round", "size": 0.8 },
+    { "at": [68, 111], "kind": "round", "size": 0.8 },
+    { "at": [68, 119], "kind": "round", "size": 0.8 },
+    { "at": [76, 103], "kind": "round", "size": 0.8 },
+    { "at": [76, 111], "kind": "round", "size": 0.8 },
+    { "at": [76, 119], "kind": "round", "size": 0.8 },
+    { "at": [84, 103], "kind": "round", "size": 0.8 },
+    { "at": [84, 111], "kind": "round", "size": 0.8 },
+    { "at": [84, 119], "kind": "round", "size": 0.8 },
+    { "at": [108, 80], "kind": "round", "size": 0.8 },
+    { "at": [108, 88], "kind": "round", "size": 0.8 },
+    { "at": [108, 96], "kind": "round", "size": 0.8 },
+    { "at": [116, 80], "kind": "round", "size": 0.8 },
+    { "at": [116, 88], "kind": "round", "size": 0.8 },
+    { "at": [116, 96], "kind": "round", "size": 0.8 },
+    { "at": [124, 80], "kind": "round", "size": 0.8 },
+    { "at": [124, 88], "kind": "round", "size": 0.8 },
+    { "at": [124, 96], "kind": "round", "size": 0.8 },
+    { "at": [132, 80], "kind": "round", "size": 0.8 },
+    { "at": [132, 88], "kind": "round", "size": 0.8 },
+    { "at": [132, 96], "kind": "round", "size": 0.8 },
+    { "at": [140, 80], "kind": "round", "size": 0.8 },
+    { "at": [140, 88], "kind": "round", "size": 0.8 },
+    { "at": [140, 96], "kind": "round", "size": 0.8 }
+  ],
+  "groves": [
+    { "name": "the wood on the orchards' hills", "polygon": [[160, 70], [190, 70], [190, 190], [110, 190], [112, 168], [150, 150]], "spacing": 7, "fill": 0.75, "pines": 0.45, "size": [0.9, 1.4], "seed": 1011 }
+  ]
+}

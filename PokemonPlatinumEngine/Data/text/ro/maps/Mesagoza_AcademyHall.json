@@ -53,6 +53,26 @@
           "Ghișeul turneului"
         ]
       }
+    },
+    "trip_teacher": {
+      "name": {
+        "en": [
+          "Briar"
+        ],
+        "text": [
+          "Briar"
+        ]
+      }
+    },
+    "trip_driver": {
+      "name": {
+        "en": [
+          "Bus Driver"
+        ],
+        "text": [
+          "Șoferul"
+        ]
+      }
     }
   },
   "signs": {}

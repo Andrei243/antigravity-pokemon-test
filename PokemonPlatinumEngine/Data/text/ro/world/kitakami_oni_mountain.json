@@ -1,0 +1,79 @@
+{
+  "people": {
+    "mountain_hiker": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumeț"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Once round and a bit more and you're at the top. Keep the mountain on your left hand and the drop on your right, and you'll do."
+        ],
+        "text": [
+          "O tură și ceva și ai ajuns sus. Ține muntele la stânga și prăpastia la dreapta și te descurci."
+        ]
+      }
+    },
+    "kitakami_goro": {
+      "dialog": {
+        "en": [
+          "Halfway up's the best place for a battle. Neither of us can run far!",
+          "The view's still good, mind."
+        ],
+        "text": [
+          "La jumătatea drumului e cel mai bun loc de luptă. Niciunul dintre noi nu poate fugi departe!",
+          "Priveliștea tot frumoasă e, să știi."
+        ]
+      },
+      "before": {
+        "en": [
+          "Halfway up's the best place for a battle. Neither of us can run far!"
+        ],
+        "text": [
+          "La jumătatea drumului e cel mai bun loc de luptă. Niciunul dintre noi nu poate fugi departe!"
+        ]
+      },
+      "after": {
+        "en": [
+          "The view's still good, mind."
+        ],
+        "text": [
+          "Priveliștea tot frumoasă e, să știi."
+        ]
+      }
+    },
+    "kitakami_hana": {
+      "dialog": {
+        "en": [
+          "I run up this road every morning! Show me what your legs, I mean your Pokémon, are made of!",
+          "Down again, then. That's the easy half."
+        ],
+        "text": [
+          "Alerg pe drumul ăsta în fiecare dimineață! Arată-mi ce pot picioarele, adică Pokémonii tăi!",
+          "Înapoi la vale, atunci. Asta e jumătatea ușoară."
+        ]
+      },
+      "before": {
+        "en": [
+          "I run up this road every morning! Show me what your legs, I mean your Pokémon, are made of!"
+        ],
+        "text": [
+          "Alerg pe drumul ăsta în fiecare dimineață! Arată-mi ce pot picioarele, adică Pokémonii tăi!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Down again, then. That's the easy half."
+        ],
+        "text": [
+          "Înapoi la vale, atunci. Asta e jumătatea ușoară."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

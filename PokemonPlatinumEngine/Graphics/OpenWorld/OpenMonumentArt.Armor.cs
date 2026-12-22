@@ -121,16 +121,17 @@ internal static partial class OpenMonumentArt
         /// <summary>
         /// The Master Dojo's hall: one storey of plaster panels between dark posts on a stone footing, its front a row of
         /// paper screens lit after dark with the doors in the middle, under a deep skirt of green tiles whose corners lift and
-        /// a gabled roof standing on it, a lacquered board with the fist over the door and gilded ends to the ridge.
+        /// a gabled roof standing on it, a lacquered board with the fist over the door and gilded ends to the ridge. Kitakami's hall
+        /// of masks (plan 34 · PD10) is of the same carpenters' making under wine-red tiles, three masks on its board.
         /// </summary>
-        public void DojoHall()
+        public void DojoHall(bool festival = false)
         {
             float hw = w / 2f - 1.3f, hd = d / 2f - 1.3f, high = MathF.Max(7f, h);
             float foot = 0.3f, eaves = high * 0.42f, mid = high * 0.66f, ridge = high * 0.97f;
             StoneBox(-hw - 0.25f, hw + 0.25f, -0.8f, foot, -hd - 0.25f, hd + 0.25f, PixelCanvas.Shadow(White, 0.2f));
             Box(-hw, hw, foot, eaves + 0.3f, -hd, hd, HallFace(2 * hw, eaves + 0.3f - foot, front: true), HallFace(2 * hd, eaves + 0.3f - foot, front: false), null, White, back: HallFace(2 * hw, eaves + 0.3f - foot, front: false));
-            Color green = new(58, 92, 78, 255);
-            var tiles = kit.Face("mon.a.hall.tile", 128, 24, c =>
+            Color green = festival ? new(116, 46, 50, 255) : new(58, 92, 78, 255);
+            var tiles = kit.Face(festival ? "mon.k.hall.tile" : "mon.a.hall.tile", 128, 24, c =>
             {
                 c.Rect(0, 0, 128, 24, green);
                 for (int x = 0; x < 128; x += 4) { c.VLine(x, 0, 24, PixelCanvas.Shadow(green, 0.35f)); c.VLine(x + 2, 0, 24, PixelCanvas.Light1(green, 0.22f)); }
@@ -181,15 +182,23 @@ internal static partial class OpenMonumentArt
                 Q(new(outX, foot2, gz), new(x, foot2, gz), new(x, ridge - 0.05f, 0), new(outX, ridge - 0.05f, 0), timber, PixelCanvas.Shadow(White, 0.3f), x < 0 ? -nf : -nf);
                 Q(new(x, foot2, -gz), new(outX, foot2, -gz), new(outX, ridge - 0.05f, 0), new(x, ridge - 0.05f, 0), timber, PixelCanvas.Shadow(White, 0.3f), -nb);
             }
-            var cap = kit.Face("mon.a.hall.ridge", 16, 8, c => { c.Rect(0, 0, 16, 8, PixelCanvas.Shadow(green, 0.3f)); c.HLine(0, 0, 16, PixelCanvas.Light1(green, 0.2f)); });
+            var cap = kit.Face(festival ? "mon.k.hall.ridge" : "mon.a.hall.ridge", 16, 8, c => { c.Rect(0, 0, 16, 8, PixelCanvas.Shadow(green, 0.3f)); c.HLine(0, 0, 16, PixelCanvas.Light1(green, 0.2f)); });
             Box(-gx, gx, ridge - 0.1f, ridge + 0.24f, -0.2f, 0.2f, cap, cap, cap, White);
             var gilt = kit.Face("mon.a.hall.gilt", 4, 4, c => c.Rect(0, 0, 4, 4, DojoGilt));
             foreach (float x in new[] { -gx, gx }) Lathe(x, 0, new[] { (0.24f, ridge), (0.3f, ridge + 0.3f), (0.12f, ridge + 0.6f), (0.02f, ridge + 0.85f) }, 6, gilt, White);
             // The board over the doors
-            var board = kit.Face("mon.a.hall.board", 96, 28, c =>
+            var board = kit.Face(festival ? "mon.k.hall.board" : "mon.a.hall.board", 96, 28, c =>
             {
                 c.Rect(0, 0, 96, 28, HallTimber);
                 c.Rect(2, 2, 92, 24, Lacquer);
+                if (festival)
+                {
+                    Pix.Text(c, 38, 6, "KITAKAMI", DojoGilt);
+                    Pix.Text(c, 50, 16, "HALL", DojoGilt);
+                    Color[] masks = { new(74, 110, 170, 255), new(212, 160, 62, 255), new(188, 62, 82, 255) };
+                    for (int i = 0; i < 3; i++) { c.Disc(9 + i * 9, 13.5f, 4f, BoardInk); c.Disc(9 + i * 9, 13.5f, 3f, masks[i]); c.SetRaw(8 + i * 9, 13, BoardInk); c.SetRaw(10 + i * 9, 13, BoardInk); }
+                    return;
+                }
                 Pix.Text(c, 24, 11, "MASTER DOJO", DojoGilt);
                 for (int i = 0; i < 4; i++) c.Rect(8 + i * 3, 8, 2, 4, DojoGilt);
                 c.Rect(8, 13, 11, 5, DojoGilt);

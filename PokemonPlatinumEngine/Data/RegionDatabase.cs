@@ -1295,6 +1295,9 @@ public static class RegionDatabase
                 "AreaZero_Gate", "AreaZero", "AreaZero_ZeroLab",
                 // Plan 34 · PD9: the academy's battle court, where the Academy Ace Tournament is fought after the Way Home
                 "Mesagoza_AceCourt",
+                // Plan 34 · PD10: Mossui Town's community centre, shop and the grandparents' house, on Paldea's second open map,
+                // "Kitakami" (Data/world3d/kitakami)
+                "Kitakami_CommunityCenter", "Kitakami_Shop", "Kitakami_GrandparentsHouse",
             }
         },
         new()

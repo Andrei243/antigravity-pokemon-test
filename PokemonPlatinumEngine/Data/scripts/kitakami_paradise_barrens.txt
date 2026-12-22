@@ -1,0 +1,7 @@
+# Paradise Barrens (plan 34 · PD10): the third board. Our own words.
+
+
+script TaleBoard
+  text "The third board: \"On festival nights we wear masks and light the road, so that the ogre may take us for its own and pass us by.\""
+  text "Under the paint of the last picture there's an older one. You can just make out two figures, a tall one and a small one, holding hands."
+  end

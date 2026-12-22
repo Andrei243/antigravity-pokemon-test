@@ -1,0 +1,41 @@
+{
+  "people": {
+    "hall_keeper": {
+      "name": {
+        "en": [
+          "Hall Keeper"
+        ],
+        "text": [
+          "Paznicul sălii"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Three masks sleep in this hall, each with its own stone. They come out for the festival and are counted twice going back."
+        ],
+        "text": [
+          "În sala asta dorm trei măști, fiecare cu piatra ei. Ies la festival și, la întoarcere, sunt numărate de două ori."
+        ]
+      }
+    },
+    "hall_visitor": {
+      "name": {
+        "en": [
+          "Woman"
+        ],
+        "text": [
+          "Femeie"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I hung the lanterns on that side. My sister hung the ones on this side. You can see whose are straight."
+        ],
+        "text": [
+          "Lampioanele din partea aia le-am atârnat eu. Pe cele de aici, sora mea. Se vede ale cui sunt drepte."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

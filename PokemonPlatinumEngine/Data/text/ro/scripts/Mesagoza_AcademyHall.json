@@ -156,5 +156,97 @@
         "Turneul Așilor Academiei e pentru elevii care și-au terminat vânătoarea de comori. Revino când o termini pe a ta!"
       ]
     }
+  ],
+  "TripTeacher": [
+    {
+      "en": [
+        "Briar"
+      ],
+      "text": [
+        "Briar"
+      ]
+    },
+    {
+      "en": [
+        "Oh, good, a face I haven't asked yet! I'm Briar. I teach at a school across the sea, and I'm borrowing a few of your classmates."
+      ],
+      "text": [
+        "A, bun, o figură pe care n-am întrebat-o încă! Eu sunt Briar. Predau la o școală de peste mare și îți iau cu împrumut câțiva colegi."
+      ]
+    },
+    {
+      "en": [
+        "There's a valley called Kitakami, a long way from here, with a tale about an ogre older than any map of it. We go to walk the place and write the tale down."
+      ],
+      "text": [
+        "E o vale numită Kitakami, tare departe de aici, cu o poveste despre un căpcăun mai veche decât orice hartă a ei. Mergem s-o batem cu piciorul și să scriem povestea."
+      ]
+    },
+    {
+      "en": [
+        "And I'm told you walked out of the Great Crater with your notes in order. I'd very much like you on my bus."
+      ],
+      "text": [
+        "Și mi s-a spus că ai ieșit din Marele Crater cu notițele în ordine. Tare mi-ar plăcea să te am în autobuz."
+      ]
+    },
+    {
+      "en": [
+        "Go on the school trip to Kitakami?"
+      ],
+      "text": [
+        "Mergi în excursia școlară la Kitakami?"
+      ]
+    },
+    {
+      "en": [
+        "Wonderful! Bring a coat. And whatever you ride on, if it fits in the luggage hold."
+      ],
+      "text": [
+        "Minunat! Ia-ți o haină. Și pe cine călărești, dacă încape în cala de bagaje."
+      ]
+    },
+    {
+      "en": [
+        "A flight over the sea, a train up the coast, and a small teal bus with a hard seat. Then a long, dark tunnel..."
+      ],
+      "text": [
+        "Un zbor peste mare, un tren de-a lungul coastei și un autobuz mic, verde-albăstrui, cu scaunul tare. Apoi un tunel lung și întunecat..."
+      ]
+    },
+    {
+      "en": [
+        "The seat's yours until the bus leaves, and it doesn't leave until I say so. That's the best thing about being the teacher."
+      ],
+      "text": [
+        "Locul e al tău până pleacă autobuzul, iar el nu pleacă până nu zic eu. Ăsta e cel mai bun lucru când ești profesoară."
+      ]
+    }
+  ],
+  "TripDriver": [
+    {
+      "en": [
+        "Bus Driver"
+      ],
+      "text": [
+        "Șoferul"
+      ]
+    },
+    {
+      "en": [
+        "Kitakami again? It's a flight, a train and me. Shall we?"
+      ],
+      "text": [
+        "Iar la Kitakami? Un zbor, un tren și cu mine. Mergem?"
+      ]
+    },
+    {
+      "en": [
+        "I'll be here. The bus isn't, it's round the back, but I will."
+      ],
+      "text": [
+        "Aici sunt. Autobuzul nu, e în spate, dar eu da."
+      ]
+    }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "TaleBoard": [
+    {
+      "en": [
+        "The second board: \"The ogre has four masks, and with each it is another ogre: of leaf, of spring, of hearth and of stone.\""
+      ],
+      "text": [
+        "Al doilea panou: „Căpcăunul are patru măști și cu fiecare e alt căpcăun: al frunzei, al izvorului, al vetrei și al pietrei.”"
+      ]
+    },
+    {
+      "en": [
+        "\"The three friends took back three of them. The ogre went up the mountain with the one it had left, and it has not come down.\""
+      ],
+      "text": [
+        "„Cei trei prieteni i-au luat trei dintre ele. Căpcăunul a urcat pe munte cu cea care i-a rămas și n-a mai coborât.”"
+      ]
+    }
+  ],
+  "TheDen": [
+    {
+      "en": [
+        "A small, dry cave. The floor has been swept, and there's a nest of straw with a dent in it, still a little warm."
+      ],
+      "text": [
+        "O peșteră mică și uscată. Pe jos e măturat, iar într-un culcuș de paie se vede o adâncitură, încă puțin caldă."
+      ]
+    },
+    {
+      "en": [
+        "An apple core stands on a flat stone, very neatly, as if on a plate. Nobody's here."
+      ],
+      "text": [
+        "Un cotor de măr stă pe o piatră plată, așezat cu grijă, ca pe o farfurie. Nu e nimeni aici."
+      ]
+    }
+  ]
+}
