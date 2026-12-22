@@ -97,8 +97,9 @@ internal static partial class PalaceArt
         for (int y = 14; y < h - 6; y++)
             for (int x = -7; x < 7; x++)
             {
-                int band = ((x * 2 + y * 3) % 18 + 18) % 18;
-                var col = band < 2 ? Stone.Deep : band < 5 ? Stone.Dark : x < -3 ? Stone.Light : x > 3 ? Stone.Dark : Stone.Base;
+                // (in steps of two texels, so no texel of the rope stands alone)
+                int band = ((x + 8) / 2 * 2 + y / 2 * 3) % 9;
+                var col = band < 2 ? Stone.Deep : band < 4 ? Stone.Dark : x < -3 ? Stone.Light : x > 3 ? Stone.Dark : Stone.Base;
                 c.SetRaw(mid + x, y, col);
             }
         // The capital: leaves under a slab, a line of gold
@@ -295,6 +296,7 @@ internal static partial class PalaceArt
     internal static void PaintSticks(PixelCanvas c)
     {
         int w = c.Width, h = c.Height;
+        c.Rect(2, 5, w - 4, h - 8, Walnut.Deep);
         for (int i = 0; i < 5; i++)
         {
             int x = 3 + i * 5;

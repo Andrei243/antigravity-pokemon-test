@@ -292,12 +292,12 @@ internal static partial class PalaceArt
     {
         int mid = c.Width / 2;
         Ring(c, mid, 13, 11, 6, Rgb(84, 134, 70));
-        for (int i = 0; i < 18; i++)
+        for (int i = 0; i < 12; i++)
         {
-            float a = i * MathF.Tau / 18, r = i % 2 == 0 ? 9.5f : 7f;
+            float a = i * MathF.Tau / 12, r = 8.5f;
             int x = mid + (int)MathF.Round(MathF.Cos(a) * r), y = 13 + (int)MathF.Round(MathF.Sin(a) * r);
-            if (i % 6 == 1) { c.Rect(x - 1, y - 2, 3, 5, Rgb(232, 230, 216)); c.Rect(x - 2, y - 1, 5, 3, Rgb(232, 230, 216)); c.Rect(x - 1, y - 1, 2, 2, BedstrawShade); }
-            else { c.Rect(x - 1, y - 1, 3, 3, BedstrawShade); c.Rect(x - 1, y - 1, 2, 2, Bedstraw); }
+            if (i % 4 == 1) { c.Rect(x - 1, y - 2, 3, 5, Rgb(232, 230, 216)); c.Rect(x - 2, y - 1, 5, 3, Rgb(232, 230, 216)); c.Rect(x - 1, y - 1, 2, 2, BedstrawShade); }
+            else { c.Rect(x - 2, y - 1, 4, 3, BedstrawShade); c.Rect(x - 2, y - 1, 3, 2, Bedstraw); }
         }
         c.FlatPoly(Thread, mid - 1, 22, mid - 5, 28, mid - 2, 28, mid + 1, 23);
         c.FlatPoly(Crimson.Dark, mid, 22, mid + 4, 28, mid + 1, 28, mid - 1, 23);

@@ -196,12 +196,20 @@ public partial class GameEngine
         }
         if (RegionMap.ForMap(field.Map.Name) is { } region)
             foreach (string flag in region.ArrivalFlags(area.Key)) flow.Story.Set(flag);
-        if (area.Music is { Length: > 0 } song && MusicLibrary.Exists(song))
-        {
-            // (the open map's own region, whichever grid map the player was on last: a battle's song is its region's, plan 46 · CP26)
-            AudioManager.Region = RegionDatabase.RegionOfMap(field.Map.Name)?.Id ?? Here.Id;
-            AudioManager.PlayMusic(song);
-        }
+        PlayOpenAreaMusic(field, area.Music);
+    }
+
+    /// <summary>
+    /// An open area's song, with the open map's own region for whatever a role plays from here on (a battle's theme is its
+    /// region's, plan 46 · CP26), whichever grid map the player was on last. An area with no song keeps what is playing.
+    /// </summary>
+    private void PlayOpenAreaMusic(OpenField field, string? song)
+    {
+        AudioManager.LowHp = false;
+        AudioManager.Giant = false;
+        AudioManager.Tale = null;
+        AudioManager.Region = RegionDatabase.RegionOfMap(field.Map.Name)?.Id ?? Here.Id;
+        if (song is { Length: > 0 } && MusicLibrary.Exists(song)) AudioManager.PlayMusic(song);
     }
 
     /// <summary>

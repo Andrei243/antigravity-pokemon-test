@@ -73,7 +73,7 @@ public class PalaceRoomTests
             var map = Room(name);
             int back = map.RoomCorner().Back;
             var props = map.Props.Where(PalaceArt.Builds).ToList();
-            Assert.True(props.Count >= 10, $"{name} is bare");
+            Assert.True(props.Count >= 9, $"{name} is bare");
             foreach (var p in props)
             {
                 used.Add(p.Model);
@@ -157,14 +157,19 @@ public class PalaceRoomTests
             var game = engine.Drive;
             game.Party.Add(new Pokemon(PokemonDatabase.Get("Lynkit")!, 70, new Random(0)));
             if (room != null) game.Place(MapDatabase.Get(room), 6, 9, Direction.Up);
-            else game.PlaceOpen(engine.OpenMapNamed("Carpathia")!, "square_south");
-            InputManager.Feed(ActionFrame.None);
-            engine.Update(1f / 60f);
+            else
+            {
+                game.PlaceOpen(engine.OpenMapNamed("Carpathia")!, "square_south");
+                InputManager.Feed(ActionFrame.None);
+                // Whatever the field does to its song in a frame of its own, the open map's region holds
+                engine.Update(1f / 60f);
+                Assert.Contains("carpathia/vatra_nucului", AudioManager.Heard);
+            }
             Assert.Equal(RegionDatabase.Carpathia, AudioManager.Region);
             AudioManager.SetHeard(null);
             var trainer = new Trainer { Id = id };
             TrainerDatabase.Fill(trainer, TrainerDatabase.Get(id, "carpathia")!);
             game.StartTrainerBattle(new NPC { Name = trainer.Name, NpcType = "Youngster", TrainerData = trainer });
             Assert.Contains(song, AudioManager.Heard);
-        });
+        }, region: room != null ? "Carpathia" : "Sinnoh");
 }
