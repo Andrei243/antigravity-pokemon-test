@@ -1,252 +1,169 @@
 # Fierander sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/fierander.py -- <the export's Fierander.glb> <out.glb>
 # Carpathia's Fire starter's final stage (No. 10006), from its picture (10006-Fierander.jpg) and its brief
-# (CP-dex-1-plateau.md, "6. Fierander"): the village smith (fierar) as a great upright salamander, Furnander's build at
-# 1.25 (furnander.py's hearth, its bones exactly 1.25 times Furnander's) with the smith's iron laid over it: the crown
-# of its broad flat head an anvil's face of iron, its horns standing out to both sides (across the head: in the
-# picture the horn drawn larger is on the near side, so they are left and right, not fore and aft), riveted; glowing
-# orange eyes under it, a long mouth whose seam glows orange with dark teeth along it, an iron boss at the jaw's hinge;
-# riveted iron pauldrons, bracers on the forearms, plates on the thighs and knees, a gorget at the throat, a row of
-# iron plates down the spine; the apron hung from two straps over the shoulders; the tail's end a heavy hammer-head of
-# riveted iron bands, its striking face glowing, angled forward and out to +X. The picture's sparks and smoke are left
-# out (specks and pipes at the game's size).
-import os, sys, math
+# (CP-dex-1-plateau.md, "6. Fierander"): the village smith (fierar) as a great salamander, Furnander's body at 1.25
+# (furnander.py's hearth, its bones exactly 1.25 times Furnander's) in the smith's own iron: an anvil for a helmet, its
+# flat face over the crown, its tongue coming down between the eyes and its two horns standing out to the sides, brow
+# and face pushed out under it; glowing eyes, a long mouth whose jagged seam glows, bosses at the jaw's hinge; layered
+# riveted plates that follow the shoulders, forearms, thighs and shins, a cap on each knee, a gorget at the throat, heavy
+# iron plates down the spine with the hearth's cracks alight beside them; the apron cut straight at the breast and hung
+# from two straps, belted, ragged at the hem; one hand reaching before it; and on the tail's end a hammer, a tapered peen
+# to one side and a banded block with a glowing face to the other. The picture's sparks and smoke are left out.
+#
+# All of it is written in Furnander's measures and set 1.25 times as large. fierandertale.py turns this script's exact
+# irons and fires red- and white-hot: IRON, IRON_D, RIVET here, EMBER, GOLD, CHIP and CHIP_GLOW in salamint.py.
+import os, sys, math, types
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, lathe, sheet, srgb, inside, unit, tri, args, sibling, outward
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from sculptkit import tube, hull, lathe, unit, args, sibling, outward
 
 fu = sibling("furnander")
-sm = fu.sm
-IRON = "#80848C"
-IRON_D = "#5E6168"
-RIVET = "#AEB2BA"
-GLOW = "#FF8A2A"
-EYE = srgb("#F27A22")
-EYE_HEART = srgb("#FFD060")
-MOUTH = "#F0781E"           # the mouth's glowing seam (Furnander's mouth line in the smith's colour)
+sm, F_, joined, brick = fu.sm, fu.F_, fu.joined, fu.brick
+IRON, IRON_D, RIVET = "#80848C", "#5E6168", "#AEB2BA"
 K = 1.25
-HELM_BROW, HELM_TOP = 0.83, 0.915        # the helmet's brow and its anvil face (Furnander's units)
-APRON = (0.655, 0.2, 0.11, 0.02)         # the apron shortened to the knees and narrowed to the chest's width
-EYE_DIR = (0.75, -0.62, 0.12)            # the eyes lower on the head, under the iron brow
-BROW = (0.3, 0.3)
+
+# the right arm half bent at its side, the left reaching forward with its claws spread
+ARMS = {1: ((0.29, -0.07, 0.462), (0.268, -0.205, 0.395), (0.26, -0.252, 0.352), (-0.05, -0.5, -1)), -1: ((0.288, -0.115, 0.47), (0.268, -0.262, 0.44), (0.258, -0.318, 0.428), (-0.12, -1, -0.5))}
+EYE = dict(at=(0.82, -0.74, 0.23), n=(0.7, -0.72, 0.02), half=(0.27, 0.205), iris=("#D8480F", "#FFA02E", "#2A0E06", (0.2, 0.62)), lid="#443C34", rim=fu.INK, line="#C08A5E")
 
 
-def S(*v):
-    return np.array(v, float) * K
+def tree_of(*shapes):
+    V, F = joined(shapes)
+    return BVHTree.FromPolygons(np.asarray(V, float).tolist(), [list(f) for f in F])
 
 
-def plate(c, n, along, hw, hl, t, taper=0.82):
-    """A plate of iron: a flat-faced block, its outer face a little smaller, along a direction on the body."""
-    c = np.array(c, float); n = unit(*n)
-    a = np.array(along, float); a = a - n * (a @ n); a /= np.linalg.norm(a)
-    side = np.cross(n, a)
-    pts = []
-    for sx in (-1, 1):
-        for sa in (-1, 1):
-            pts.append(c - n * t + side * sx * hw + a * sa * hl)
-            pts.append(c + n * t + side * sx * hw * taper + a * sa * hl * taper)
-    return hull(pts)
+def stud(p, n, r, h=0.55):
+    """A rivet's round head on p, its way out n."""
+    n = unit(*n); p = np.array(p, float)
+    return lathe(p - n * r * 0.25, n, [(0, 0), (r, 0), (r * 0.98, r * h * 0.7), (r * 0.62, r * h * 1.25), (0, r * h * 1.45)], seg=9)
 
 
-def rivets(k, name, places, normals, r, bone):
-    """A few large rivet heads, one loose piece."""
-    k.add(name, sm.join(*[fu.disc(np.array(p) + unit(*n) * r * 0.2, n, r, r * 0.55) for p, n in zip(places, normals)]),
-          RIVET, bone, fuse=False, surface="metal")
+class Plates:
+    """The iron, gathered bone by bone: plates, the darker under-plates they lie on, and the rivets."""
+
+    def __init__(self):
+        self.top, self.low, self.dots = {}, {}, {}
+
+    def put(self, bone, *shapes, low=False):
+        (self.low if low else self.top).setdefault(bone, []).extend(shapes)
+
+    def plate(self, bone, tree, ax, t0, t1, a0, a1, h, rivets=(), n=4, m=9, r=0.0085, trim=(0.02, 3.5)):
+        """A plate bent round a limb between two places along its axis and two round it, on a darker one a little larger;
+        rivets: (0..1 along, 0..1 round) each."""
+        self.put(bone, brick(tree, ax, t0 - trim[0], t1 + trim[0], a0 - trim[1], a1 + trim[1], h * 0.62, bevel=0.05, sink=0.01, n=n, m=m), low=True)
+        self.put(bone, brick(tree, ax, t0, t1, a0, a1, h, bevel=0.08, sink=0.0, n=n, m=m))
+        for u, v in rivets:
+            p, d = ax.on(tree, t0 + (t1 - t0) * u, a0 + (a1 - a0) * v)
+            self.dots.setdefault(bone, []).append(stud(p + d * h, d, r))
+
+    def dot(self, bone, p, n, r):
+        self.dots.setdefault(bone, []).append(stud(p, n, r))
+
+    def lay(self, S):
+        for kind, colour, D in (("iron", IRON, self.top), ("irond", IRON_D, self.low), ("rivets", RIVET, self.dots)):
+            for b, L in D.items():
+                S.add(f"{kind}{b}", joined(L), colour, b, fuse=False, surface="metal")
 
 
-def band(c, d, r, length, rim=0.012):
-    """An iron band round a limb: a short drum with a raised rim at each end (a lathe)."""
-    L = length / 2
-    return lathe(c, d, [(0, -L), (r + rim, -L), (r + rim, -L + rim * 1.4), (r, -L + rim * 1.6), (r, L - rim * 1.6),
-                        (r + rim, L - rim * 1.4), (r + rim, L), (0, L)])
+def mouth(S, F, tree, M):
+    """The mouth's seam alight from within, its fire running up and down between the teeth."""
+    on = fu.on_head; M = [(a, min(z, -0.1)) for a, z in M if abs(a) < 90]
+    S.add("mouthdark", on(tree, F, M, [0.03, 0.085, 0.09, 0.09, 0.09, 0.085, 0.03], per=6), fu.INK, "head", fuse=False)
+    rim = [on(tree, F, M, [0.015, 0.045, 0.05, 0.045, 0.05, 0.045, 0.015], lift=0.004, per=6)]
+    for s in (1, -1):
+        for a, z, d in ((7, -0.275, -0.2), (17, -0.285, 0.17), (29, -0.315, -0.24), (41, -0.355, 0.16), (53, -0.335, -0.22), (67, -0.26, 0.17)):
+            rim.append(on(tree, F, [(s * a, z), (s * (a + 1.5), z + d * 0.55), (s * (a + 0.5), z + d)], [0.062, 0.04, 0.004], lift=0.004, per=2))
+    S.add("crackmouth", joined(rim), sm.EMBER, "head", fuse=False, glow=sm.CHIP_GLOW)
+    S.add("crackmouthheart", on(tree, F, M[1:-1], [0.008, 0.028, 0.03, 0.022, 0.03, 0.028, 0.008], lift=0.0062, per=6), sm.GOLD, "head", fuse=False, glow=sm.CHIP_GLOW)
 
 
-def dome(c, d, r, h):
-    """A pauldron or a knee plate: a low dome of iron with a lip (a lathe), its axis d."""
-    return lathe(c, d, [(0, -0.01 * K), (r, -0.01 * K), (r, 0.012 * K), (r * 0.82, h * 0.6), (r * 0.45, h * 0.92),
-                        (0, h)])
+def helmet(S, F, P, head):
+    """The anvil: its face flat over the crown, a tongue down the brow, a horn out to either side."""
+    two = lambda L: [F.at((x * s, y, z)) for x, y, z in L for s in (1, -1)]
+    crown = outward(hull(two([(0.5, -0.8, 1.0), (0.9, -0.34, 1.1), (0.92, 0.55, 1.1), (0.6, 0.86, 1.06), (0.98, -0.5, 0.72), (1.13, -0.2, 0.44), (1.15, 0.42, 0.36), (0.8, 0.98, 0.42), (0.54, -0.92, 0.8)])))
+    tongue = outward(hull(two([(0.52, -0.72, 1.0), (0.56, -0.7, 0.7), (0.46, -1.16, 0.8), (0.5, -1.16, 0.62), (0.34, -1.36, 0.64), (0.37, -1.36, 0.46)])))
+    P.put("head", crown, tongue)
+    ring = [(0.55, -0.86, 0.89), (1.0, -0.42, 0.95), (1.19, -0.17, 0.42), (1.2, 0.0, 0.42), (1.04, -0.24, 1.0)]                 # a darker strap over the root of each horn
+    for s in (1, -1):
+        m = lambda x, y, z, s=s: F.at((x * s, y, z))
+        P.put("head", outward(hull([m(x, y, z) for x, y, z in ((0.9, -0.34, 1.13), (0.9, -0.2, 1.13), (1.0, -0.36, 0.98), (1.02, -0.2, 0.98), (1.2, -0.3, 0.3), (1.2, -0.1, 0.3), (1.0, -0.3, 0.3), (0.86, -0.3, 0.98), (1.0, -0.1, 0.3))])), low=True)
+        horn = outward(hull([m(x, y, z) for x, y, z in ((0.92, -0.12, 1.06), (0.92, 0.56, 1.06), (1.08, -0.16, 0.42), (1.08, 0.5, 0.38), (1.02, -0.22, 0.86), (1.75, -0.08, 1.07), (1.75, 0.38, 1.07), (1.74, -0.12, 0.88), (1.66, 0.1, 0.62), (2.5, 0.12, 1.12), (2.5, 0.2, 1.12), (2.52, 0.13, 1.02), (2.4, 0.17, 0.94))]))
+        P.put("head", horn)
+    t = tree_of(crown, tongue)
+    for x, y in [(x * s, y) for x, y in ((0.27, -1.2), (0.6, -0.52), (0.68, 0.6)) for s in (1, -1)]:
+        q, n, _, _ = t.ray_cast(Vector(F.at((x, y, 3.0))), Vector(-F.way((0, 0, 1))))
+        if q is not None:
+            P.dot("head", q, n, 0.0088)
+    # bosses at the jaw's hinge, on the cheek and under it
+    for s in (1, -1):
+        for a, z, r in ((106, -0.3, 0.0235), (99, -0.62, 0.02)):
+            c, d = F.at((0, -0.75, z)), F.way((math.sin(math.radians(a)) * s, -math.cos(math.radians(a)), 0))
+            q, n, _, _ = head.ray_cast(Vector(c), Vector(d))
+            if q is not None:
+                P.put("head", lathe(np.array(q) - np.array(d) * 0.006, unit(*(np.array(n) + d * 0.3)), [(0, 0), (r, 0), (r, 0.012), (r * 0.82, 0.0155), (0, 0.0155)], seg=14)); P.dot("head", np.array(q) + np.array(n) * 0.0085, unit(*(np.array(n) + d * 0.3)), r * 0.52)
 
 
-def tail_end(k, K_, TAIL, TR):
-    """The hammer-head of iron across the tail's tip: tapering to a peen in front, its back face glowing."""
-    c = S(0.3, 0.39, 0.625)
-    d = unit(0.5, -0.86, 0.0)                        # forward and out to +X: neither camera sees it end-on
-    up = np.array([0, 0, 1.0])
-    side = np.cross(d, up)
-    hw, hh = 0.075 * K, 0.075 * K
-    back_, front = c - d * 0.15 * K, c + d * 0.15 * K
-    pts = []
-    for sx in (-1, 1):
-        for sz in (-1, 1):
-            pts.append(back_ + side * sx * hw + up * sz * hh)
-            pts.append(front + side * sx * hw * 0.55 + up * sz * hh * 0.9)
-    k.add("hammer", hull(pts), IRON, "tail", fuse=False, surface="metal")
-    # the bands: two raised rings of darker iron round the head
-    for i, t in enumerate((-0.07, 0.04)):
-        m = c + d * t * K
-        s = 1.04 + 0.0 * i
-        w = (1 - 0.45 * (t + 0.15) / 0.3) * hw
-        q = []
-        for sx in (-1, 1):
-            for sz in (-1, 1):
-                for e in (-0.022, 0.022):
-                    q.append(m + d * e * K + side * sx * w * s * 1.035 + up * sz * hh * 1.035)
-        k.add(f"hammerband{i}", hull(q), IRON_D, "tail", fuse=False, surface="metal")
-        rivets(k, f"hammerrivet{i}", [m + side * w * 1.13, m + up * hh * 1.1], [side, up], 0.016 * K, "tail")
-    # the striking face, glowing
-    q = []
-    for sx in (-1, 1):
-        for sz in (-1, 1):
-            for e in (0.0, 0.012):
-                q.append(back_ - d * e * K + side * sx * hw * 0.7 + up * sz * hh * 0.7)
-    k.add("hammerface", hull(q), sm.CHIP, "tail", fuse=False, glow=GLOW)
+def hammer(S, P):
+    c = np.array((0.268, 0.272, 0.525)); d = unit(0.93, 0.1, 0.03); up = unit(*(np.array((0, 0, 1.0)) - d * d[2])); w = np.cross(up, d)
+    box = lambda x0, x1, a, b, cut=0.86: hull([c + d * x + w * i * a * (cut if q else 1) + up * j * b * (1 if q else cut) for x in (x0, x1) for i in (1, -1) for j in (1, -1) for q in (0, 1)])
+    sec = lambda x, a, b: [c + d * x + w * i * a + up * j * b for i in (1, -1) for j in (1, -1)]
+    P.put("tail", outward(hull(sec(-0.055, 0.066, 0.076) + sec(-0.1, 0.05, 0.058) + sec(-0.152, 0.016, 0.018) + [c - d * 0.16])), outward(box(-0.062, 0.018, 0.081, 0.09)), outward(box(0.046, 0.098, 0.083, 0.093)))
+    P.put("tail", outward(box(-0.075, 0.09, 0.068, 0.077)), low=True)
+    for x in (-0.022, 0.072):
+        for n, o, e, k in ((w, 0.081 if x < 0.03 else 0.083, up, 0.056), (-w, 0.081 if x < 0.03 else 0.083, up, 0.056), (up, 0.09 if x < 0.03 else 0.093, w, 0.048), (-up, 0.09 if x < 0.03 else 0.093, w, 0.048)):
+            for s in (1, -1):
+                P.dot("tail", c + d * x + n * (o - 0.001) + e * k * s, n, 0.0085)
+    # the striking face: broken iron round a glowing heart; and fire at the peen's end and in the joints
+    face = outward(hull(sec(0.095, 0.074, 0.083) + sec(0.118, 0.062, 0.07) + [c + d * 0.123], merge=0))
+    S.add("hammerblock", face, fu.COAL, "tail", fuse=False, surface="shell")
+    for name, colour, k, lift in (("hammerface", sm.CHIP, 1.0, 0.1215), ("hammerheart", sm.GOLD, 0.5, 0.125)):
+        L = []
+        at = lambda p: c + d * (lift - 1.6 * (p[0] ** 2 + p[1] ** 2)) + w * p[0] + up * p[1]
+        for Q, R in (([(-0.026, 0.066), (-0.004, 0.036), (-0.018, 0.006), (0.01, -0.02), (-0.004, -0.044), (0.014, -0.068)], [0.003, 0.012, 0.016, 0.017, 0.012, 0.003]), ([(-0.016, 0.006), (-0.036, -0.004), (-0.044, -0.028), (-0.06, -0.034)], [0.013, 0.011, 0.007, 0.002]),
+                     ([(-0.004, 0.034), (0.022, 0.04), (0.034, 0.022), (0.057, 0.03)], [0.011, 0.01, 0.008, 0.002]), ([(0.01, -0.02), (0.034, -0.03), (0.05, -0.05)], [0.013, 0.009, 0.002])):
+            L.append(F_.lick([at(p) for p in Q], [x * k + (0.0005 if k < 1 else 0) for x in R], np.cross(d, at(Q[-1]) - at(Q[0])) / np.linalg.norm(at(Q[-1]) - at(Q[0])), 0.42))
+        S.add(name, joined(L), colour, "tail", fuse=False, glow=sm.CHIP_GLOW)
+    S.add("hammertip", outward(hull(sec(-0.128, 0.0345, 0.0395) + sec(-0.153, 0.0185, 0.0205) + [c - d * 0.1645])), sm.CHIP, "tail", fuse=False, glow=sm.CHIP_GLOW)
+    seam = [outward(box(0.026, 0.038, 0.0715, 0.0805))]
+    S.add("hammerseam", joined(seam), sm.EMBER, "tail", fuse=False, glow=sm.CHIP_GLOW)
 
 
-def back(k, K_, rows, TAIL, TR):
-    """A row of iron plates down the spine and courses of brick scales beside it, as Furnander's."""
-    for i, (z, y, ny) in enumerate(rows):
-        c = S(0, y + 0.012, z)
-        k.add(f"spine{i}", plate(c, (0, 1, ny), (0, -ny, 1), 0.05 * K, 0.04 * K, 0.016 * K), IRON, "body",
-              fuse=False, surface="metal")
-    rivets(k, "spinerivets", [S(0, y + 0.03, z) for z, y, ny in rows[:4]], [(0, 1, ny) for z, y, ny in rows[:4]],
-           0.012 * K, "body")
-    for i, (z, y, ny) in enumerate(rows[:-1]):
-        for s in (-1, 1):
-            p = S(0.1 * s, y - 0.03 - 0.004 * i, z - 0.04)
-            k.add(f"brick{i}{'R' if s > 0 else 'L'}", fu.scale_block(p, (0.6 * s, 1, ny), S(0.04, 0.03, 0.03)),
-                  fu.BRICK, "body")
-    for i, t in enumerate((0.3, 0.5, 0.68)):
-        j = int(t * (len(TAIL) - 1)); f = t * (len(TAIL) - 1) - j
-        p = TAIL[j] * (1 - f) + TAIL[j + 1] * f
-        r = TR[j] * (1 - f) + TR[j + 1] * f
-        k.add(f"tailbrick{i}", fu.scale_block(p + np.array([0, 0, r * 0.82]), (0, 0, 1), S(0.034, 0.032, 0.026)),
-              fu.BRICK, "tail")
+def iron(S, F, T, ax):
+    P = Plates(); t = T["trunk"]
+    helmet(S, F, P, T["head"])
+    fu.add_apron(S, t, ax, bib=True)
+    # the spine: heavy plates, each lapping the one below it
+    r = [0.09, 0.215, 0.34, 0.465, 0.59, 0.71, 0.825, 0.92]
+    for i, (a, b) in enumerate(zip(r, r[1:])):
+        P.plate("body", t, ax["trunk"], a + 0.012, b - 0.004, -21, 21, 0.044 - 0.004 * (i > 4), rivets=((0.5, 0.2), (0.5, 0.8)) if i % 2 else (), n=3, m=5, trim=(0.008, 2.5))
+    # the gorget: two plates that meet under the throat
+    n = ax["neck"]
+    for s in (1, -1):
+        P.plate("body", t, n, 0.0, 0.3, *sorted((s * 116, s * 177)), 0.017, n=3, m=7, trim=(0.03, 1.5))
+    for s, d in ((1, "R"), (-1, "L")):
+        A, L = T["arm" + d], T["leg" + d]; u, f, g, h = (ax[x + d] for x in ("arm", "fore", "thigh", "shin")); arm, leg = f"arm{d}", f"leg{d}"
+        P.plate(arm, A, u, 0.13, 0.43, -98, 98, 0.034, rivets=((0.86, 0.12), (0.86, 0.5), (0.86, 0.88)), n=6, m=13, r=0.0098)
+        P.plate(arm, A, u, 0.46, 0.64, -90, 90, 0.022, rivets=((0.6, 0.08), (0.6, 0.92)), n=4, m=12, r=0.0088)
+        E, W = np.array(ARMS[s][0]) * (s, 1, 1), np.array(ARMS[s][1]) * (s, 1, 1); A = tree_of(tube([E - (W - E) * 0.2, E, E * 0.55 + W * 0.45, W, W + (W - E) * 0.2], [0.066, 0.066, 0.069, 0.05, 0.05], seg=20))
+        P.plate(arm, A, f, 0.06, 0.5, -172, 172, 0.024, rivets=((0.5, 0.3), (0.5, 0.7)), n=4, m=19, r=0.0088, trim=(0.03, 0))
+        P.plate(arm, A, f, 0.57, 0.97, -172, 172, 0.02, rivets=((0.5, 0.5),), n=4, m=19, r=0.008, trim=(0.03, 0))
+        P.plate(leg, L, g, 0.1, 0.36, -80, 84, 0.032, rivets=((0.5, 0.06), (0.5, 0.94)), n=5, m=11, r=0.0092)
+        P.plate(leg, L, g, 0.4, 0.62, -72, 76, 0.026, rivets=((0.5, 0.07), (0.5, 0.93)), n=4, m=10, r=0.0088)
+        w = unit(0.5 * s, -1, 0.12); q = fu.legs_at(s)[2] + (0, 0.02, 0.03); q = np.array(L.ray_cast(Vector(q), Vector(w))[0])
+        P.put(leg, lathe(q - w * 0.012, w, [(0, 0), (0.047, 0), (0.047, 0.018), (0.04, 0.03), (0.022, 0.039), (0, 0.042)], seg=16)); P.put(leg, lathe(q - w * 0.014, w, [(0, 0), (0.055, 0), (0.054, 0.018), (0, 0.018)], seg=16), low=True)
+        P.plate(leg, L, h, 0.4, 0.8, -78, 78, 0.019, rivets=((0.5, 0.09), (0.5, 0.91)), n=4, m=9, r=0.0085)
+    hammer(S, P)
+    P.lay(S)
 
 
-def mouth_z(y):
-    t = np.clip((y - (-0.33 * K)) / (0.27 * K), 0, 1)
-    return (0.748 + 0.03 * t * t) * K
+smith = types.SimpleNamespace(ARMS=ARMS, EYE=EYE, mouth=mouth, iron=iron)
 
 
-def armour(k, K_, F):
-    H, HR = F["H"], F["HR"]
-
-    # --- the anvil: a helmet of iron that is the upper half of the head, not a plate on it ------------------------
-    # Its lower edge a heavy brow just over the eyes, its top flat as an anvil's face, the skull filling it; a
-    # thick horn out of each side, round at the root, tapering to a blunt point and rising a little outward.
-    zb, zt = HELM_BROW * K, HELM_TOP * K
-    ring = []
-    for i in range(16):
-        a = 2 * math.pi * i / 16
-        c, s = math.cos(a), math.sin(a)
-        # the brow's ring: round the skull a little outside it, lower behind than in front
-        ring.append((0.148 * K * c, H[1] + 0.155 * K * s, zb - (0.035 * K if s > 0.3 else 0.0)))
-        # the anvil's face: a flat top a little smaller, squared off
-        sq = 1.0 / max(abs(c), abs(s)) ** 0.35
-        ring.append((0.13 * K * c * sq * 0.92, H[1] + 0.008 * K + 0.142 * K * s * sq * 0.92, zt))
-    # the brow stands forward over the eyes and snout
-    ring += [(x, H[1] - 0.168 * K, zb + 0.004 * K) for x in (-0.1 * K, 0.0, 0.1 * K)]
-    k.add("helm", hull(ring), IRON, "head", fuse=False, surface="metal")
-    # the skull filling it, so no black shows between helmet and head from any side
-    k.add("crown", ell((0, H[1] - 0.005 * K, zb + 0.012 * K), (0.125 * K, 0.13 * K, 0.05 * K)), fu.BLACK, "head")
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        root = np.array((0.11, H[1] / K + 0.005, (HELM_BROW + HELM_TOP) / 2 + 0.006)) * K
-        pts = [root, root + S(0.06, -0.004, 0.012), root + S(0.105, -0.006, 0.03), root + S(0.135, -0.006, 0.05)]
-        k.add(f"horn{side}", tube(np.array(pts) * m, [0.04 * K, 0.034 * K, 0.024 * K, 0.014 * K]), IRON, "head",
-              fuse=False, surface="metal")
-    # rivets: a row along the brow's front and one on each side
-    rivets(k, "helmrivets", [(x * K, H[1] - 0.163 * K + abs(x) * 0.25 * K, zb + 0.024 * K) for x in (-0.075, 0.0, 0.075)]
-           + [(0.132 * K * s, H[1] - 0.06 * K, zb + 0.03 * K) for s in (-1, 1)],
-           [(0, -1, 0.1)] * 3 + [(s, -0.3, 0.1) for s in (-1, 1)], 0.016 * K, "head")
-    # the face: glowing cracks round the eyes and down the snout, thick and branching
-    for d, seed in (((0.55, -0.75, -0.15), 41), ((-0.55, -0.75, -0.15), 42)):
-        fu.glow_crack(k, H, d, 0.55, seed, 0.07, 0.3 * K, 0.08 * K, n=3)
-    fu.glow_crack(k, H + S(0, -0.08, 0), (0.0, -0.85, 0.35), 0.45, 43, 0.07, 0.25 * K, 0.06 * K, n=2)
-
-    # --- the belly's iron beside the shortened apron ---------------------------------------------------------
-    for s, side in ((1, "R"), (-1, "L")):
-        c = S(0.148 * s, -0.135, 0.42)
-        k.add(f"fauld{side}", plate(c, (0.75 * s, -0.66, 0.05), (0, 0.1, 1), 0.045 * K, 0.07 * K, 0.014 * K), IRON,
-              "body", fuse=False, surface="metal")
-        rivets(k, f"fauldrivet{side}", [c + unit(0.75 * s, -0.66, 0.05) * 0.016 * K], [(0.75 * s, -0.66, 0.05)],
-               0.013 * K, "body")
-    # the boss at the jaw's hinge, each side
-    for s, side in ((1, "R"), (-1, "L")):
-        c = S(0.122 * s, -0.08, 0.745)
-        n = unit(1.0 * s, -0.25, 0.1)
-        k.add(f"boss{side}", fu.disc(c, n, 0.036 * K, 0.013 * K), IRON, "head", fuse=False, surface="metal")
-        k.add(f"bossrivet{side}", fu.disc(c + n * 0.012 * K, n, 0.014 * K, 0.008 * K), RIVET, "head", fuse=False,
-              surface="metal")
-    # the mouth: a glowing seam with dark teeth along it (Furnander's line made wide)
-    def seam(P):
-        tooth = 0.005 * K * (1 + tri(P[:, 1] / (0.028 * K)))
-        z0 = mouth_z(P[:, 1])
-        return (inside(P[:, 2] - z0 - 0.004 * K, 0.0012 * K) * inside(z0 - 0.007 * K - P[:, 2], 0.0012 * K)
-                * (P[:, 1] < -0.08 * K) * (P[:, 1] > -0.4 * K) * (P[:, 2] > 0.65 * K))
-    def teeth(P):
-        tooth = 0.0045 * K * (1 + tri(P[:, 1] / (0.03 * K)))
-        z0 = mouth_z(P[:, 1])
-        return (inside(P[:, 2] - z0 - 0.0045 * K, 0.001 * K) * inside(z0 + 0.0045 * K - tooth - P[:, 2], 0.001 * K)
-                * (P[:, 1] < -0.1 * K) * (P[:, 1] > -0.36 * K) * (P[:, 2] > 0.65 * K))
-    k.paint(seam, MOUTH)
-    k.paint(teeth, "#2A2427")
-
-    # --- the gorget at the throat, over the apron's fold, and the straps over the shoulders --------------------
-    def gorget(u, v):
-        a = (u - 0.5) * 2.3
-        r = (0.125 + 0.012 * v) * K
-        cx, cy = 0.0, -0.1 * K
-        z = (0.705 + 0.05 * v) * K
-        return np.stack([cx + r * np.sin(a), cy - r * np.cos(a) * np.ones_like(v), z * np.ones_like(u)], axis=-1)
-    k.add("gorget", outward(sheet(gorget, 24, 6, 0.016 * K)), IRON, "body", fuse=False, surface="metal")
-    for s, side in ((1, "R"), (-1, "L")):
-        k.add(f"strap{side}", tube([S(0.115 * s, -0.215, 0.64), S(0.15 * s, -0.16, 0.71), S(0.15 * s, -0.02, 0.76),
-                                    S(0.12 * s, 0.1, 0.68)], [0.017 * K] * 4), fu.LEATHER_D, "body", fuse=False,
-              surface="leather")
-
-    # --- the arms: riveted pauldrons, a bracer on each forearm -----------------------------------------------
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        d = unit(0.55 * s, 0.05, 0.85)
-        c = S(0.17, -0.05, 0.62) * m + d * 0.052 * K
-        k.add(f"pauldron{side}", dome(c, d, 0.098 * K, 0.06 * K), IRON, f"arm{side}", fuse=False, surface="metal")
-        k.add(f"lame{side}", dome(c - d * 0.035 * K + S(0.018 * s, -0.005, -0.03), unit(0.85 * s, 0.0, 0.5),
-                                  0.08 * K, 0.035 * K), IRON_D, f"arm{side}", fuse=False, surface="metal")
-        rivets(k, f"pauldronrivets{side}", [c + d * 0.05 * K + S(0.03 * s, -0.04, 0.0)],
-               [unit(0.5 * s, -0.6, 0.6)], 0.013 * K, f"arm{side}")
-        e, w = F[f"elbow{side}"], F[f"wrist{side}"]
-        ax = w - e
-        mid = e + ax * 0.5
-        k.add(f"bracer{side}", band(mid, ax, 0.053 * K, np.linalg.norm(ax) * 0.68, rim=0.01 * K), IRON,
-              f"arm{side}", fuse=False, surface="metal")
-        out_ = np.cross(unit(*ax), (0, 0, 1.0)) * s
-        rivets(k, f"bracerrivet{side}", [mid + unit(*(out_ * 0.6 + np.array([0, -0.5, 0.6]))) * 0.064 * K],
-               [out_ * 0.6 + np.array([0, -0.5, 0.6])], 0.012 * K, f"arm{side}")
-
-    # --- the legs: a plate over each thigh, a knee plate, a band round the shin ---------------------------------
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        d = unit(0.8 * s, -0.45, 0.25)
-        c = S(0.15, 0.0, 0.29) * m + d * 0.088 * K
-        k.add(f"thighplate{side}", dome(c, d, 0.085 * K, 0.035 * K), IRON, f"leg{side}", fuse=False, surface="metal")
-        rivets(k, f"thighrivet{side}", [c + d * 0.04 * K], [d], 0.015 * K, f"leg{side}")
-        kd = unit(0.25 * s, -1, 0.15)
-        kc = S(0.163, -0.115, 0.165) * m
-        k.add(f"knee{side}", dome(kc, kd, 0.058 * K, 0.03 * K), IRON_D, f"leg{side}", fuse=False, surface="metal")
-        k.add(f"greave{side}", band(S(0.168, -0.048, 0.1) * m, (0.0, 0.25, 1.0), 0.066 * K, 0.06 * K, rim=0.01 * K),
-              IRON, f"leg{side}", fuse=False, surface="metal")
-
-
-def eye(cut):
-    """The smith's eye: Salamint's make, glowing orange with a hot heart, the pupil narrowed."""
-    return sm.eye_open(EYE, cut=cut, pupil=0.27, glint=(-0.32, 0.2, 0.2), glow=EYE_HEART), srgb(fu.BLACK)
-
-
-def fierce(cut):
-    return None
+def fierander(src, out):
+    fu.hearth(src, out, K, smith)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    fu.hearth(src, out, K=K, smith=sys.modules[__name__])
+    fierander(*args())

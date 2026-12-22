@@ -1,76 +1,32 @@
 # Codrulynx sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/codrulynx.py -- <the export's Codrulynx.glb> <out.glb>
-# Carpathia No. 10003, Lynkit's final stage (docs/plans/decisions/CP-dex-1-plateau.md, "3. Codrulynx"). Grown from
-# lynkit.py and firlynx.py: the same frame, ears, fir brushes, ruff, nose, mouth, eyes and bars of bark. From its
-# picture (docs/art/reference/gemini/carpathia/10003-Codrulynx.jpg): a great heavy lynx carried low, its head forward,
-# in deep forest green barred near-black over the flanks, the haunches and the legs; a mane of dark fir boughs laid
-# back over its shoulders, its neck and its back; a beard of pale lichen hanging from the chin and the jowls and a
-# shaggy lichen ruff round the cheeks; tall ears lined grey with tall dark fir tops; gold eyes glowing under a heavy
-# dark brow, slit pupils; a grey-green muzzle and underside; cuffs of moss round the ankles over broad paws with pale
-# claws; a tail rising behind, tipped with a dark spray of fir.
-# Reference ratios (picture, to the fir tops): head height / total 0.23 (here 0.25: a tenth larger), leg showing under
-# the belly / total 0.38 (here 0.30: the trunk deepened against stilts), head width / body width 0.95 (here 0.9), the
-# mane's span over the shoulders / body length 0.45 (here 0.45), the beard / head height 0.45 (here 0.45).
+# Carpathia No. 10003, Lynkit's final stage (docs/plans/decisions/CP-dex-1-plateau.md, "3. Codrulynx"). From its picture
+# (docs/art/reference/gemini/carpathia/10003-Codrulynx.jpg): Firlynx grown old, great and heavy, the guardian of the deep
+# forest: the same stride on limbs twice as thick, the head carried low and forward out of the shoulders; a mantle of
+# dark fir boughs lying back over the neck, the shoulders and half the back, each a bough with its needles; a coat of
+# deep green barred near black; gold eyes narrow under a dark lid; a shaggy ruff and a long beard of hanging lichen;
+# tall ears topped with dark fir; broad clawed paws under shags of moss, and a tail that turns up to a spray of fir.
+# The head's frame, the legs' way of making, the cuffs, ears, sprigs, bars and eyes are firlynx.py's.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import sibling, ell, tube, slab, outward, inside, unit, lumpy, tri, args
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, slab, inside, smoothstep, unit, spline, outward, sibling, args
 
-L = sibling("lynkit")
-F = sibling("firlynx")
+F_ = sibling("firlynx")
+lock, sprig, cuff, paw, bar, Frame = F_.lock, F_.sprig, F_.cuff, F_.paw, F_.bar, F_.Frame
 
-# Skeleton: body (0, 0.05, 0.54), head (0, -0.28, 0.692), ears (+-0.082, -0.332, 0.848), forelegs (+-0.12, -0.24, 0.42),
-# hind legs (+-0.12, 0.3, 0.42), tail (0, 0.365, 0.608).
-CODRULYNX = dict(F.FIRLYNX,
-    name="Codrulynx",
-    height=1.17,
-    voxel=0.0108,
-    coat="#426446", spot="#24382A", bark="#18221C", cream="#8F9680", ruff="#94AE80", ruff2="#AEC496",
-    fir="#1F3D29", fir2="#2C5233", earin="#7A7A68", tailtip="#1C2A20", pawc="#426446", cuff="#3E5E2C",
-    claws="#D2CCB4", nose="#2A2622", ink="#141412", mane="#22422C", mane2="#2E5836", lichen="#A9C290",
-    lichen2="#8FAE78",
-    # A heavy trunk: the chest a third deeper and wider than a lean cat's, its belly some 0.3 off the ground
-    trunk=[((0, -0.2, 0.6), (0.228, 0.2, 0.3)), ((0, 0.06, 0.59), (0.205, 0.22, 0.255)),
-           ((0, 0.3, 0.6), (0.21, 0.17, 0.25))],
-    neck=((0, -0.33, 0.72), (0.16, 0.15, 0.17)),       # short and thick, lost in the mane
-    H=(0, -0.415, 0.8), HR=(0.165, 0.152, 0.156),
-    muzzle=((0, -0.112, -0.058), (0.066, 0.05, 0.048)),
-    leg_x=0.12, fore_y=-0.24, hind_y=0.3,
-    shoulder=((0.04, 0.0, 0.46), (0.135, 0.155, 0.22)),
-    thigh=((0.04, 0.02, 0.47), (0.142, 0.17, 0.23)),
-    leg=[(0.028, 0.0, 0.42), (0.03, -0.008, 0.24), (0.03, -0.014, 0.08)], leg_r=[0.104, 0.09, 0.082],
-    hind=[(0.028, 0.03, 0.42), (0.03, 0.07, 0.25), (0.03, 0.03, 0.13), (0.03, 0.02, 0.08)],
-    hind_r=[0.112, 0.092, 0.085, 0.082],
-    paw=((0.03, -0.035, 0.048), (0.1, 0.115, 0.052)),
-    paw_line=0.0, toes=True,
-    tail=[(0, 0.42, 0.66), (0, 0.5, 0.7), (0, 0.565, 0.76), (0, 0.6, 0.82)], tail_r=[0.052, 0.05, 0.05, 0.046],
-    tail_out=unit(0.5, 0.87, 0), tail_tip=0.06,
-    ear_at=(0.55, 0.16, 0.72), ear_tip=(0.04, 0.02, 0.13), ear_base=0.056, ear_depth=0.32,
-    brush=0.15, brush_w=0.02,
-    ruff_pts=[(0.4, 0.08), (0.65, 0.1), (0.9, 0.11), (1.15, 0.108), (1.4, 0.095), (1.65, 0.08), (1.9, 0.064)],
-    ruff_w=0.04, ruff_ring=(0.92, -0.02, 0.86, -0.035), puff=((0.12, -0.005, -0.07), (0.05, 0.06, 0.075)),
-    eye_x=0.07, eye_dz=0.015, eye_half=(0.043, 0.03), eye_tilt=1.25,
-    eye_outline=L.almond(top=0.8, bottom=0.72, outer=0.5),
-    iris_top="#E2B02A", iris_bottom="#F8E260", pupil="#221A0C", slit=True, rim=0.8, lid_line=True, eye_ink="#0E100E",
-    eye_lid="#2E4632", shut_ink="#C8B060",
-    nose_half=(0.017, 0.012), mouth_half=(0.028, 0.016),
-    face=((0, -0.1, -0.075), (0.075, 0.075, 0.06)),
-    bib=dict(y=-0.36, top=0.74, bottom=0.36, w0=0.07, w1=0.12),
-    belly=0.36,
-    spots=False,
-)
+# (the first six and the mane's two are read by codrulynxtale.py, which turns them to bark and moss)
+COAT, DARK, BARK, PALE = "#426446", "#24382A", "#18221C", "#8F9680"
+MANE, MANE2, SHADOW = "#22422C", "#2E5836", "#18221C"
+LID = "#A3AE88"
+FIR, FIR2 = "#1D3526", "#2A4B34"
+MOSS, MOSS2 = "#34491F", "#46602A"
+LICHEN, LICHEN2, LEAF = "#A9C290", "#84A270", "#6E9B3E"
+EARIN, NOSE, INK, CLAW = "#6E6254", "#26241F", "#0E100E", "#B8AF98"
 
 
-def stripes(k, P):
-    F.stripes(k, P, period=0.1, top=0.88, bottom=0.36, w0=0.036, slant=0.5, front=-0.3)
-    # and bars round the legs
-    def legbars(Q):
-        t = Q[:, 2] / 0.085
-        d = np.abs(t - np.floor(t) - 0.5) * 0.085
-        return inside(d - 0.013, 0.0025) * inside(Q[:, 2] - 0.4, 0.01) * inside(0.14 - Q[:, 2], 0.01) * (np.abs(Q[:, 0]) > 0.16)
-    k.paint(legbars, P["bark"], on=["foreleg", "hindleg"])
-
-
+# ---- a stiff bough of fir, as Mioritar's Tale Form lays them on its arch (mioritartale.py); the mantle's are sprigs ------------
 def bough_outline(length, width, teeth=6):
     """A fir bough's outline: a midrib with needles in points along both edges, narrowing to the tip."""
     top, bottom = [], []
@@ -91,113 +47,199 @@ def add_bough(k, name, root, n, toward, length, width, thick, color, bone):
           color, bone, fuse=False, surface="leaf")
 
 
-# The mane is the design's largest mass: it covers the neck, the shoulders and the back to the middle of the trunk,
-# stands above the head's top between the ears and hangs down the chest's sides and the flanks to the elbows; from the
-# front it is twice the head's width at the shoulders. A broad fused shaggy mass first, the boughs laid over it.
-MANE_LUMPS = [  # (name, centre, radii, mirrored)
-    ("manetop", (0, -0.24, 0.9), (0.2, 0.16, 0.12), False),
-    ("maneneck", (0, -0.3, 0.76), (0.23, 0.17, 0.21), False),
-    ("manesh", (0.14, -0.17, 0.72), (0.15, 0.23, 0.22), True),
-    ("maneback", (0, 0.0, 0.8), (0.24, 0.23, 0.12), False),
-    ("manechest", (0.14, -0.33, 0.56), (0.1, 0.11, 0.16), True),
-]
-MANE_C, MANE_R = np.array([0, -0.16, 0.74]), np.array([0.255, 0.34, 0.27])     # the envelope the boughs root on
+# Skeleton: body (0, 0.05, 0.54), head (0, -0.28, 0.692), ears (+-0.082, -0.332, 0.848), forelegs (+-0.12, -0.24, 0.42),
+# hind legs (+-0.12, 0.3, 0.42), tail (0, 0.365, 0.608).
+VOXEL = 0.0135
+ZC = 0.58
 
 
-def add_mane(k, P):
-    for name, c, r, mirror in MANE_LUMPS:
-        k.add(name, ell(c, r, deform=lumpy(5, 4, 0.1)), P["mane"], "body", mirror=mirror)
-    rng = np.random.RandomState(9)
-    i = 0
-    for y0, angs, ln in ((-0.85, (0.95, 1.3, 1.65), 0.24), (-0.6, (0.0, 0.4, 0.8, 1.15, 1.5, 1.8), 0.3),
-                         (-0.3, (0.2, 0.6, 1.0, 1.35, 1.7), 0.3), (0.0, (0.0, 0.4, 0.8, 1.2, 1.55), 0.29),
-                         (0.3, (0.2, 0.6, 1.0, 1.4, 1.75), 0.26), (0.55, (0.0, 0.45, 0.9, 1.3), 0.22)):
-        for ang in angs:
-            for s in ((1, -1) if ang > 0.02 else (1,)):
-                a = ang + 0.08 * (rng.rand() - 0.5)
-                d = (s * math.sin(a), y0, math.cos(a))
-                p, nrm = L.on_ell(MANE_C, MANE_R * 0.97, d)
-                toward = (-s * math.sin(a) * 0.3, 0.9, -math.sin(a) * 2.0 - 0.15)
-                add_bough(k, f"bough{i}", p, nrm, toward, ln * (0.88 + 0.24 * rng.rand()), 0.075, 0.034,
-                          P["mane"] if i % 2 else P["mane2"], "body")
-                i += 1
-    # three boughs at the back of the head, laid back into the mane
-    H, HR = np.array(P["H"]), np.array(P["HR"])
-    for j, (x, z) in enumerate(((0.0, 0.55), (0.06, 0.4), (-0.06, 0.4))):
-        p, nrm = L.on_ell(H, HR * 0.98, (x / 0.1, 0.75, z))
-        add_bough(k, f"headbough{j}", p, nrm, (x, 1.0, -0.2), 0.16, 0.05, 0.03, P["mane2"] if j else P["mane"], "head")
+def add_body(k):
+    k.add("chest", ell((0, -0.2, 0.555), (0.16, 0.195, 0.195), rot=(8, 0, 0)), COAT, "body")
+    k.add("middle", ell((0, 0.03, 0.56), (0.148, 0.27, 0.16)), COAT, "body")
+    k.add("rump", ell((0, 0.255, 0.585), (0.15, 0.165, 0.16), rot=(-10, 0, 0)), COAT, "body")
+    k.add("neck", tube([(0, -0.2, 0.64), (0, -0.31, 0.73), (0.004, -0.39, 0.785)], [0.165, 0.145, 0.12]), COAT, "head")
+    for s, side, dy, el in ((1, "R", 0.012, 0.0), (-1, "L", -0.1, -0.035)):
+        m = np.array([s, 1, 1.0]); x = 0.138
+        E, W = np.array([x + 0.024, -0.178 + el, 0.365]), np.array([x + 0.018, -0.232 + dy, 0.168])
+        k.add(f"shoulder{side}", ell(np.array([x - 0.004, -0.228 + el * 0.4, 0.5]) * m, (0.09, 0.122, 0.165), rot=(-12, 0, 0)), COAT, f"leg{side}")
+        k.add(f"foreleg{side}", tube([np.array([x, -0.235, 0.46]) * m, E * m, (E + W) / 2 * m + (0, 0.004, 0), W * m, (W + (0, -0.01, -0.07)) * m], [0.1, 0.092, 0.084, 0.072, 0.07]), COAT, f"leg{side}")
+        paw(k, f"f{side}", (W + (0.004, -0.045, -0.168)) * m, 0.205, 0.235, 0.1, COAT, BARK, f"leg{side}", yaw=6 * s, claws=CLAW)
+        cuff(k, f"f{side}", (W + (0, -0.008, -0.07)) * m, 0.084, f"leg{side}", (MOSS, MOSS2, MOSS), n=13, seed=13 + s, L=0.085, flare=1.15, wide=0.44)
+    for s, side, dy in ((1, "R", 0.08), (-1, "L", -0.06)):
+        m = np.array([s, 1, 1.0]); x = 0.132
+        N, Hk, A = np.array([x + 0.026, 0.205 + dy * 0.5, 0.365]), np.array([x + 0.02, 0.35 + dy, 0.25]), np.array([x + 0.018, 0.318 + dy, 0.13])
+        k.add(f"thigh{side}", ell(np.array([x - 0.008, 0.27 + dy * 0.22, 0.49]) * m, (0.092, 0.135, 0.17), rot=(-16 if s > 0 else -4, 0, 0)), COAT, f"hind{side}")
+        k.add(f"hindleg{side}", tube([np.array([x, 0.262 + dy * 0.2, 0.46]) * m, N * m + (0, 0.026, 0), (N + Hk) / 2 * m + (0, 0.006, -0.002), Hk * m, A * m, (A + (0, -0.01, -0.05)) * m], [0.112, 0.106, 0.084, 0.07, 0.062, 0.066]), COAT, f"hind{side}")
+        paw(k, f"h{side}", (A + (0.004, -0.045, -0.13)) * m, 0.19, 0.22, 0.094, COAT, BARK, f"hind{side}", yaw=5 * s, claws=CLAW)
+        cuff(k, f"h{side}", (A + (0, -0.008, -0.03)) * m, 0.08, f"hind{side}", (MOSS, MOSS2, MOSS), n=13, seed=17 + s, L=0.085, flare=1.15, wide=0.44)
+        for i, (dx, dz, L) in enumerate(((0.0, 0.03, 0.1), (0.022, -0.012, 0.085))):
+            k.add(f"hock{side}{i}", lock((Hk + (dx, 0.05, dz)) * m, (0, 0.5, -1), L, 0.03, (0, 1, 0.4), flick=0.12), COAT, f"hind{side}", fuse=False)
+    # the pale underside
+    k.paint(lambda P: inside(P[:, 2] - 0.445 - 0.014 * np.sin(P[:, 1] * 60), 0.008) * inside(np.abs(P[:, 0]) - 0.15, 0.01), PALE, on=["middle", "chest", "rump"])
+    for s, side, el in ((1, "R", 0.0), (-1, "L", -0.035)):
+        for i, (dx, dy, z, L) in enumerate(((0.0, 0.082, 0.43, 0.12), (0.03, 0.07, 0.385, 0.11), (-0.02, 0.075, 0.37, 0.1))):
+            k.add(f"elbow{side}{i}", lock(((0.162 + dx) * s, -0.178 + el + dy, z), (0.05 * s, 0.4, -1), L, 0.032, (s * 0.6, 1, 0), flick=0.1), COAT, f"leg{side}", fuse=False)
 
 
-def beard_shape(V):
-    """A wedge hanging from the chin: narrowing downward, its lower edge in ragged points."""
-    V = V.copy()
-    t = np.clip(-V[:, 2], 0, 1)
-    V[:, 0] *= 1 - 0.45 * t
-    V[:, 1] *= 1 - 0.35 * t
-    th = np.arctan2(V[:, 0], -V[:, 1])
-    V[:, 2] -= 0.55 * t ** 2 * (0.5 + 0.5 * np.abs(tri(th * 1.1)))
-    return V
+def add_mane(k):
+    # the mass of it, near black under the boughs: round the neck, over both shoulders, down the back to its middle
+    for name, c, r, bone, mirror in (("maneneck", (0, -0.28, 0.79), (0.18, 0.165, 0.15), "head", False), ("manetop", (0, -0.13, 0.775), (0.165, 0.2, 0.115), "body", False), ("manesh", (0.105, -0.2, 0.69), (0.122, 0.15, 0.15), "body", True),
+                                     ("maneback", (0, 0.03, 0.715), (0.135, 0.16, 0.085), "body", False), ("manechest", (0.105, -0.335, 0.57), (0.07, 0.065, 0.14), "body", True)):
+        k.add(name, ell(c, r), SHADOW, bone, mirror=mirror, surface="leaf")
+    tree = F_.skin_of(k, VOXEL, 4)
+    rs = np.random.RandomState(103)
+    n = 0
+    ax = 0.66                                          # the axis the boughs are rooted round
+    ROWS = [(0.12, (0, 38), 0.27, 0.086), (0.03, (21, 56), 0.31, 0.094), (-0.07, (0, 42, 72), 0.33, 0.098), (-0.17, (24, 61, 92), 0.33, 0.1),
+            (-0.26, (0, 46, 88), 0.32, 0.1), (-0.34, (27, 72, 110), 0.29, 0.09)]
+    for r, (y, angles, L, w) in enumerate(ROWS):
+        for a0 in angles:
+            for s in ((1, -1) if a0 else (1,)):
+                a = math.radians(a0 + rs.uniform(-4, 4)); yy = y + rs.uniform(-0.012, 0.012)
+                d = np.array([math.sin(a) * s, 0, math.cos(a)])
+                q = tree.ray_cast(Vector(np.array([0, yy, ax]) + d * 0.6), Vector(-d))
+                p, nr = np.array(q[0]), unit(*(np.array(q[1]) * 0.6 + d * 0.4))
+                f = abs(math.sin(a)) ** 1.5                                   # how far down the side: there they fall, on the back they lie back
+                way = np.array([0.12 * s * math.sin(a), 1.0 - 0.35 * f, -0.12 - 0.85 * f])
+                way = unit(*(way - nr * (way @ nr)))
+                size = (1 + rs.uniform(-0.1, 0.12)) * (1 - 0.18 * f)
+                k.add(f"bough{n}", F_.frond(p - way * L * 0.14 + nr * (0.006 + 0.004 * r), way + nr * (0.12 if a0 < 30 else 0.06), nr, L * size, w * size, bend=0.05 if a0 < 30 else 0.08), (MANE2, MANE)[(n + r) % 2],
+                      "head" if y < -0.28 and a0 < 95 else "body", fuse=False, surface="leaf")
+                n += 1
+    # those that hang before the shoulders, either side of the breast
+    for i, (x, y, z, dx, L) in enumerate(((0.13, -0.425, 0.71, 0.1, 0.31), (0.085, -0.44, 0.62, -0.03, 0.25), (0.175, -0.375, 0.64, 0.14, 0.28))):
+        for s in (1, -1):
+            nr = unit(x * 5 * s, -1, 0.1)
+            k.add(f"boughfront{i}{s}", F_.frond((x * s, y, z), (dx * s, 0.16, -1), nr, L, 0.085, bend=0.04), (MANE2, MANE, MANE2)[i], "body", fuse=False, surface="leaf")
+    # the breast between them, pale, in long points
+    k.add("breast", ell((0, -0.36, 0.6), (0.085, 0.075, 0.17)), PALE, "body")
+    for i, (x, z, dx, L, w, c) in enumerate(((0.0, 0.62, 0.0, 0.17, 0.045, PALE), (0.045, 0.6, 0.1, 0.16, 0.042, "#7B7965"), (-0.045, 0.6, -0.1, 0.16, 0.042, PALE), (0.022, 0.5, 0.04, 0.16, 0.044, PALE), (-0.024, 0.49, -0.05, 0.15, 0.042, "#7B7965"), (0.0, 0.42, 0.0, 0.13, 0.04, PALE))):
+        k.add(f"bib{i}", lock((x, -0.425 + 0.3 * (0.6 - z) + 4 * x * x, z), (dx, 0.2, -1), L, w, (x * 5, -1, 0.1), flick=0.1), c, "body", fuse=False)
 
 
-def add_beard(k, P):
-    """Hanging lichen at the chin and the jowls: one fused wedge, pale green-grey, its lower edge ragged."""
-    H = np.array(P["H"])
-    o, r = P["muzzle"]
-    mc = H + np.array(o)
-    c = mc + np.array([0, r[1] * 0.45, -r[2] - 0.045])
-    k.add("beard", ell(c, (0.1, 0.06, 0.085), deform=beard_shape), P["lichen"], "head", surface="leaf")
-    k.paint(lambda Q: inside(Q[:, 2] - (c[2] - 0.06), 0.01) * inside(np.abs(Q[:, 0]) - 0.13, 0.01), P["lichen2"],
-            on=["beard"])
+def bars(s):
+    w = lambda m, a=0.3, b=0.05: [m * a, m, m * 0.92, m * b]
+    t = lambda m: [0.0012, m, 0.0008]
+    L = [(BARK, [(0.37, 20), (0.345, 46), (0.355, 74), (0.34, 96)], w(0.018), ZC), (BARK, [(0.27, 5), (0.3, 32), (0.285, 62), (0.31, 90)], w(0.021, 0.5), ZC), (BARK, [(0.175, 8), (0.205, 38), (0.185, 68), (0.205, 98)], w(0.021, 0.5), ZC),
+         (DARK, [(0.23, 58), (0.232, 78), (0.215, 96)], t(0.014), ZC), (BARK, [(0.085, 40), (0.11, 62), (0.088, 84), (0.1, 112)], w(0.02, 0.6), ZC), (DARK, [(0.14, 84), (0.14, 100), (0.12, 116)], t(0.013), ZC),
+         (BARK, [(0.0, 62), (0.018, 82), (-0.002, 100), (0.01, 118)], w(0.018, 0.6), ZC),
+         # the shoulder and the haunch, down and forward
+         (BARK, [(-0.12, 92), (-0.17, 104), (-0.25, 114), (-0.29, 122)], w(0.02), ZC), (BARK, [(-0.115, 112), (-0.17, 122), (-0.25, 130)], t(0.017), ZC), (BARK, [(-0.12, 128), (-0.18, 135), (-0.25, 140)], t(0.014), ZC),
+         (BARK, [(0.395, 84), (0.34, 100), (0.27, 114), (0.225, 124)], w(0.02), ZC), (BARK, [(0.395, 104), (0.35, 116), (0.29, 127)], t(0.017), ZC), (BARK, [(0.38, 120), (0.34, 128), (0.28, 137)], t(0.014), ZC),
+         (BARK, [(0.29, 92), (0.235, 104), (0.19, 112)], t(0.017), ZC), (BARK, [(0.24, 126), (0.2, 132), (0.165, 135)], t(0.015), ZC)]
+    return [(c, [(y, a * s) for y, a in P], h, z) for c, P, h, z in L]
 
 
-def add_shag(k, P):
-    """Shaggy points of the coat hanging at the elbows and the hocks."""
-    x = P["leg_x"] + 0.03
-    for nm, bone, y, z, way in (("elbow", "leg{s}", P["fore_y"] + 0.07, 0.36, (0.15, 0.6, -1.0)),
-                                ("hock", "hind{s}", P["hind_y"] + 0.11, 0.2, (0.15, 0.7, -0.9))):
-        for j, (dx, dz, ln) in enumerate(((0.05, 0.0, 0.1), (0.0, -0.03, 0.12), (-0.05, 0.0, 0.09))):
-            root = np.array([x + dx, y, z + dz])
-            k.add(f"{nm}{j}", L.spike(root, way, ln, 0.04, 0.03, across=(1, 0, 0)), P["coat"], bone, fuse=False,
-                  mirror=True, surface="fur")
+def add_bars(k):
+    tree = F_.skin_of(k, VOXEL, 4)
+    for s, side in ((1, "R"), (-1, "L")):
+        for i, (c, P, h, z) in enumerate(bars(s)):
+            k.add(f"bar{side}{i}", bar(tree, P, h, z, thick=0.012, lift=0.002, far=0.6), c, "body", fuse=False)
+        # and across the front of each foreleg
+        el, dy = (0.0, 0.012) if s > 0 else (-0.035, -0.1)
+        axis = lambda z, s=s, el=el, dy=dy: np.array([0.155 * s, np.interp(z, [0.168, 0.365, 0.46], [-0.232 + dy, -0.178 + el, -0.235]), z])
+        for i, (P, h) in enumerate((([(0.385, 118), (0.352, 70), (0.36, 22), (0.345, -8)], [0.001, 0.015, 0.013, 0.0008]), ([(0.315, 110), (0.285, 66), (0.292, 24)], [0.001, 0.0135, 0.0008]))):
+            k.add(f"barleg{side}{i}", F_.hoop(tree, [(z, a * s) for z, a in P], h, axis, thick=0.012, lift=0.002, far=0.13), BARK, "body", fuse=False)
 
 
-def add_tail_spray(k, P):
-    """The tail's tip: a dark spray of fir, solid points out of its end."""
-    pts = L.tail_pts(P)
-    d = unit(*(pts[-1] - pts[-2]))
-    end = pts[-1] + d * P["tail_r"][-1] * 0.5
-    a, b = L.axes(d)
-    for i in range(7):
-        ang = 2 * math.pi * i / 7
-        out = unit(*(d + (a * math.cos(ang) + b * math.sin(ang)) * (0.0 if i == 0 else 0.75)))
-        k.add(f"tailfir{i}", L.spike(end - d * 0.02, out, 0.1 if i == 0 else 0.075, 0.022, 0.016),
-              P["fir"] if i % 2 else P["fir2"], "tail", fuse=False, surface="leaf")
+def add_tail(k):
+    T = [(0, 0.385, 0.655), (0.04, 0.48, 0.65), (0.1, 0.555, 0.665), (0.145, 0.6, 0.73), (0.16, 0.615, 0.8)]
+    k.add("tail", tube(T, [0.066, 0.06, 0.064, 0.062, 0.044]), COAT, "tail")
+    k.paint(lambda P: smoothstep(0.655, 0.71, P[:, 2] + 0.5 * (P[:, 1] - 0.56)) * (P[:, 1] > 0.5), FIR, on=["tail"])
+    L = spline(T, per=8); Tn = np.gradient(L, axis=0); Tn /= np.linalg.norm(Tn, axis=1, keepdims=True)
+    rs = np.random.RandomState(5)
+    # a spray of fir round its end, each sprig lying along it and leaving it at the point
+    for i in range(9):
+        j = (15, 19, 24)[i % 3]; a = 2 * math.pi * (i / 9 + 0.04)
+        q = Tn[j]; e1 = unit(*np.cross(q, (0.8, -0.6, 0))); e2 = np.cross(q, e1); o = e1 * math.cos(a) + e2 * math.sin(a)
+        if o[2] < -0.6:
+            continue                       # one under it would stand edge-on to the camera behind
+        k.add(f"tailfir{i}", F_.frond(L[j] + o * 0.05, q + o * 0.12, o, 0.19 + 0.04 * rs.rand(), 0.062, teeth=4, bend=-0.08), (FIR, FIR2)[i % 2], "tail", fuse=False, surface="leaf")
+    # pale hair hanging under it
+    for i, (j, L2) in enumerate(((7, 0.12), (12, 0.13), (16, 0.11))):
+        k.add(f"tailhair{i}", lock(L[j] - (0, 0, 0.05), (0.35, 0.75, -0.55), L2, 0.032, (0.3, 0.3, -1), flick=0.02), PALE, "tail", fuse=False)
 
 
-def brows(k, P):
-    """A heavy dark brow over each eye and the forehead's dark bars."""
-    H, HR = np.array(P["H"]), np.array(P["HR"])
-    eps = P["height"] * 0.004
-    for s in (1, -1):
-        for x, dz, ang, hs in ((0.068, 0.055, -12, (0.04, 0.009)), (0.03, 0.09, 70, (0.03, 0.008)),
-                               (0.11, 0.0, -25, (0.03, 0.008))):
-            p, n = L.on_head(x * s, H[2] + dz, H, HR)
-            a = math.radians(ang) * s
-            k.decal(p, n, hs, P["bark"], up=unit(-math.sin(a), 0, math.cos(a)), eps=eps, rings=5, segs=24)
-    for x, dz, hs in ((0.0, 0.085, (0.012, 0.024)),):
-        p, n = L.on_head(x, H[2] + dz, H, HR)
-        k.decal(p, n, hs, P["bark"], eps=eps, rings=5, segs=24)
+def head_frame(k):
+    return Frame(k, (0.01, -0.44, 0.802), 0.176, yaw=14, pitch=-3)
 
 
-def extra(k, P):
-    add_mane(k, P)
-    add_beard(k, P)
-    add_shag(k, P)
-    add_tail_spray(k, P)
+ALMOND = F_.smooth([(-1.0, -0.72), (-0.6, -0.1), (-0.05, 0.36), (0.5, 0.62), (1.2, 0.86, 1), (0.92, 0.0), (0.5, -0.6), (-0.05, -0.86), (-0.6, -0.92)])
 
 
-CODRULYNX["stripes"] = stripes
+def add_head(k, F):
+    F.add("head", ell((0, 0, 0), (1.0, 0.98, 0.9)), COAT)
+    F.add("cheek", ell((0.52, -0.3, -0.34), (0.5, 0.54, 0.44)), COAT, both=True)
+    F.add("bridge", tube([(0, -0.68, 0.34), (0, -1.0, 0.04), (0, -1.17, -0.18)], [0.31, 0.27, 0.235]), COAT)
+    F.add("browridge", tube([(0.16, -0.93, 0.2), (0.42, -0.86, 0.32), (0.74, -0.6, 0.36)], [0.1, 0.13, 0.1]), COAT, both=True)
+    F.add("muzzle", ell((0.185, -1.0, -0.4), (0.3, 0.31, 0.235)), PALE, both=True)
+    F.add("chin", ell((0, -0.9, -0.63), (0.26, 0.27, 0.17)), PALE)
+    def lips(P):
+        q = F.back(P); x = np.abs(q[:, 0])
+        top = np.interp(x, [0.0, 0.16, 0.36, 0.52, 0.62, 0.78, 0.86], [-0.3, -0.18, -0.22, -0.42, -0.38, -0.5, -0.8])
+        return inside((q[:, 2] - top) * F.g, 0.004) * inside(x - 0.8, 0.04) * (q[:, 1] < -0.1) * (q[:, 2] > -1.1)
+    k.paint(lips, PALE, on=["head", "cheek", "muzzle", "chin", "bridge"])
+    F.add("nose", outward(ell((0, -1.36, -0.165), (0.185, 0.115, 0.12), sub=3, deform=lambda V: V * np.stack([1 + 0.4 * V[:, 2], np.ones(len(V)), np.ones(len(V))], 1))), NOSE, fuse=False, surface="skin")
+    F.add("lipline", outward(tube([(0, -1.33, -0.27), (0, -1.31, -0.43)], [0.02, 0.022], seg=6, per=3)), INK, fuse=False)
+    F.add("mouth", outward(tube([(0.0, -1.307, -0.44), (0.13, -1.28, -0.515), (0.28, -1.17, -0.55), (0.4, -1.02, -0.52)], [0.024, 0.026, 0.022, 0.008], seg=6, per=4)), INK, both=True, fuse=False)
+    # the marks of its youth gone near black
+    F.patch((0, -0.62, 0.7), (0, -0.75, 0.75), (0.1, 0.27), BARK, up=(0, 0.7, 0.7), outline=[(-0.8, 1), (0.7, 1), (1, 0.4), (0.25, -1), (-0.6, 0.1)])
+    F.patch((0.24, -0.62, 0.68), (0.2, -0.75, 0.75), (0.075, 0.22), BARK, up=(-0.2, 0.7, 0.7), both=True, outline=[(-0.8, 1), (0.7, 1), (0.8, 0.2), (-0.5, -1), (-0.9, 0.1)])
+    F.patch((0.14, -0.86, 0.45), (0.15, -0.9, 0.42), (0.045, 0.11), BARK, up=(0.3, 0.3, 1), both=True)
+    F.patch((0.34, -0.86, 0.5), (0.3, -0.85, 0.55), (0.085, 0.125), BARK, up=(-0.1, 0.4, 1), both=True)
+    F.patch((0.82, -0.5, 0.12), (0.85, -0.55, 0.05), (0.22, 0.062), BARK, up=(0.1, 0.1, 1), both=True, outline=[(-1, 0.2), (0, 1), (1, 0.2), (0.9, -1), (0.1, -0.4), (-0.6, -0.4)])
+    F.patch((0.76, -0.6, -0.17), (0.8, -0.65, -0.1), (0.24, 0.062), BARK, up=(-0.15, -0.1, 1), both=True, outline=[(-1, 0.0), (0, 1), (1, -0.2), (0.9, -1.2), (0.1, -0.3), (-0.6, -0.5)])
+    # tall ears, their fir grown to a dark top
+    tip, d, ac, face = F_.ear(F, (0.56, 0.14, 0.68), (0.5, 0.12, 1), 1.35, 0.46, (COAT, FIR, EARIN, LID, PALE))
+    for i, (o, way, L, w) in enumerate((((0.0, 0, -0.08), d + ac * 0.2, 1.08, 0.24), ((-0.06, 0.04, -0.16), d - ac * 0.3, 0.66, 0.17), ((0.04, 0.0, -0.18), d + ac * 0.8, 0.52, 0.15))):
+        a, b = sprig(tip + np.array(o), way, face, L, w, pairs=7 if i == 0 else 5, bend=0.03, fat=1.75)
+        F.add(f"sprig{i}a", a, FIR, both=True, bone="ear{s}", fuse=False, surface="leaf")
+        F.add(f"sprig{i}b", b, FIR2, both=True, bone="ear{s}", fuse=False, surface="leaf")
+    # the mantle's first boughs, up between the ears
+    for i, (x, y, z, dx, dz, L) in enumerate(((0.0, 0.16, 0.86, 0.0, 0.55, 0.85), (0.24, 0.22, 0.84, 0.35, 0.42, 0.8), (-0.24, 0.22, 0.84, -0.35, 0.42, 0.8))):
+        F.add(f"boughhead{i}", F_.frond((x, y, z), (dx, 1, dz), (0, -dz, 1), L, 0.33, bend=0.1), MANE if i else MANE2, fuse=False, surface="leaf")
+
+
+# the ruff: flicks of the coat out from the cheeks, long shags of it under them, lichen among and before them
+RUFF = [((0.9, 0.0, 0.3), (1, 0.16, -0.1), 0.62, 0.15, COAT), ((0.94, -0.1, 0.08), (1, 0.12, -0.32), 0.72, 0.17, MANE2), ((0.92, -0.18, -0.14), (0.95, 0.08, -0.6), 0.74, 0.175, COAT), ((0.9, 0.12, -0.05), (0.9, 0.2, -0.7), 0.85, 0.185, COAT),
+        ((0.86, -0.08, -0.36), (0.6, 0.08, -1), 0.95, 0.18, COAT), ((0.72, 0.02, -0.55), (0.32, 0.08, -1), 1.05, 0.175, COAT), ((0.8, 0.2, -0.4), (0.62, 0.2, -1), 0.9, 0.18, MANE2),
+        ((0.74, -0.36, -0.5), (0.36, 0.0, -1), 0.78, 0.125, LICHEN2), ((0.62, -0.42, -0.6), (0.2, 0.0, -1), 1.05, 0.13, LICHEN), ((0.5, -0.46, -0.68), (0.02, 0.02, -1), 0.72, 0.115, LICHEN2)]
+BEARD = [((0.03, -0.97, -0.72), (0.05, 0.05, -1), 1.12, 0.15, LICHEN), ((0.2, -0.92, -0.68), (0.14, 0.05, -1), 0.66, 0.13, LICHEN2), ((-0.16, -0.94, -0.7), (-0.08, 0.05, -1), 0.84, 0.14, LICHEN2), ((0.34, -0.8, -0.66), (0.12, 0.04, -1), 0.95, 0.12, LICHEN),
+         ((-0.34, -0.8, -0.66), (-0.12, 0.04, -1), 0.6, 0.125, LICHEN), ((-0.46, -0.6, -0.68), (-0.05, 0.05, -1), 0.9, 0.12, LICHEN2)]
+
+
+def add_ruff(F):
+    F.add("puff", ell((0.72, 0.04, -0.36), (0.3, 0.32, 0.42)), COAT, both=True)
+    for i, (p, d, L, w, c) in enumerate(RUFF):
+        n = unit(p[0] * 0.75, -0.85 if p[1] < 0.15 else 0.4, 0.2)
+        F.add(f"ruff{i}", lock(p, d, L, w, n, flick=0.1 if d[0] > 0.7 else 0.03, f=0.45, shape=(0.6, 1.0, 0.85, 0.5)), c, both=True, fuse=False, surface="leaf" if c in (LICHEN, LICHEN2) else None)
+    for i, (p, d, L, w, c) in enumerate(BEARD):
+        P = np.array(p); v = unit(*d); s = 1 if i % 2 else -1
+        F.add(f"beard{i}", F_.lick([P - v * 0.1 + (0, 0.05, 0), P + v * L * 0.25, P + v * L * 0.5 + (0.04 * s, -0.02, 0), P + v * L * 0.78 - (0.035 * s, 0, 0), P + v * L], [w * 0.9, w, w * 0.72, w * 0.42, 0.01], (0, 1, 0), 0.65), c, fuse=False, surface="leaf")
+    # two young leaves caught in the hair of each cheek
+    for i, (p, d) in enumerate((((0.88, -0.5, -0.3), (0.5, 0.1, 0.7)), ((0.84, -0.52, -0.52), (0.7, 0.05, 0.35)))):
+        F.add(f"leaf{i}", lock(p, d, 0.36, 0.1, (0.6, -0.85, 0), flick=0.05, f=0.45), LEAF, both=True, fuse=False, surface="leaf")
+
+
+def codrulynx(src, out):
+    k = Kit(src, coat="fur")
+    add_body(k)
+    add_mane(k)
+    add_tail(k)
+    F = head_frame(k)
+    add_head(k, F)
+    add_ruff(F)
+    E = [(np.array([0.43 * s, -0.86, 0.08]), np.array([0.42 * s, -0.9, 0.06])) for s in (1, -1)]
+    half = (0.27, 0.215)
+    F.patch(E[0][0], E[0][1], (half[0] * 1.55, half[1] * 1.7), LID, both=True, outline=ALMOND, eps=0.003, rings=12, segs=64)
+    add_bars(k)
+    F_.follow(k, lambda: k.build(voxel=VOXEL, smooth=4, band=0.01, wband=0.065), ("bar",))
+    up = F.way((0, 0, 1))
+    places = [(F_.steady(k, F.at(c), F.way(n), up, reach=0.003), F.way(n)) for c, n in E]
+    look = F_.iris("#D89A24", "#FFE68A", "#1A1408", (0.13, 0.62), glint=(-0.26, 0.12, 0.17))
+    k.eye_states(lambda state: F_.lay_eyes(k, state, places, (half[0] * F.g, half[1] * F.g), ALMOND, look, LID, INK, up=up, rimwide=1.34, line=0.18, lift=0.0015))
+    k.export(out)
+
 
 if __name__ == "__main__":
-    src, out_path = args()
-    L.lynx(src, out_path, CODRULYNX, extra=extra, decals=brows)
+    codrulynx(*args())
