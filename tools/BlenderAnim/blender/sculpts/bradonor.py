@@ -168,10 +168,18 @@ def add_body(k):
         c = q + (0.02 * s, -0.115, 0.015)
         lay([ell(c, (0.05, 0.035, 0.062)), ell(c + (0.0, -0.018, 0), (0.026, 0.026, 0.036))], f"leg{nm}knot", f"leg{nm}")
     # the shaded face behind the fringe, and the root of the beard
-    k.add("facemass", ell((0, -0.17, 1.03), (0.15, 0.12, 0.13)), SHADE, "head", surface="leaf")
+    k.add("facemass", ell((0, -0.17, 1.045), (0.185, 0.125, 0.145)), SHADE, "head", surface="leaf")
     for s in (1, -1):
-        k.add(f"browridge{s}", tube([(0.135 * s, -0.235, 1.125), (0.07 * s, -0.29, 1.09), (0.012 * s, -0.295, 1.06)], [0.022, 0.03, 0.024]), "#2A3F36", "head", surface="leaf")
+        k.add(f"browridge{s}", tube([(0.15 * s, -0.2, 1.138), (0.08 * s, -0.262, 1.126), (0.012 * s, -0.286, 1.088)], [0.014, 0.02, 0.022]), "#2A3F36", "head", surface="leaf")
     k.add("nose", ell((0, -0.285, 1.02), (0.028, 0.03, 0.045)), "#2A3F36", "head", surface="leaf")
+
+
+def add_fringe(k):
+    """A short fringe of fir on the head itself, over the hollow of its face: when it nods, no bare brow comes out from under the crown."""
+    def at(th, s):
+        th, s = np.broadcast_arrays(np.asarray(th, float), np.asarray(s, float)); r = np.interp(s, [0, 0.4, 1, 1.3], [0.02, 0.13, 0.2, 0.215]); z = np.interp(s, [0, 0.4, 1, 1.3], [1.225, 1.205, 1.146, 1.106])
+        return np.stack([np.sin(th) * r, -0.16 - np.cos(th) * r * 0.76, z], -1), np.stack([np.sin(th) * 0.7, -np.cos(th) * 0.7, np.full_like(r, 0.6)], -1)
+    m.tint(k, "fringe", *fall(at, -2.1, 2.1, 15, lambda th: 1.0 + 0.3 * abs(math.sin(th)), 21, nv=6, deep=0.24, ribs=0.012, thick=0.01), "head", surface="leaf")
 
 
 # the crown: where each fall lies. Height and radius down it, with the boughs' own envelopes
@@ -204,7 +212,7 @@ def bumps(th, places):
 BOUGHS = {
     1: [(-84, 0.42, 46), (88, 0.42, 46), (28, 0.18, 30), (-32, 0.14, 26), (164, 0.32, 40)],
     2: [(-80, 0.44, 44), (78, 0.44, 46), (140, 0.3, 32), (-150, 0.34, 40), (18, 0.14, 24), (-34, 0.14, 20)],
-    3: [(-82, 0.42, 42), (80, 0.42, 44), (138, 0.3, 32), (-138, 0.3, 34), (178, 0.26, 28), (44, 0.12, 18), (-46, 0.12, 18)],
+    3: [(-82, 0.42, 42), (80, 0.42, 44), (138, 0.3, 32), (-138, 0.3, 34), (178, 0.26, 28)],
 }
 
 
@@ -216,9 +224,9 @@ def add_crown(k):
     A1 = cone([(0, 0.008, 1.745), (0.12, 0.032, 1.675), (0.5, 0.095, 1.545), (0.8, 0.165, 1.455), (1.0, 0.235, 1.405)], wave=lift)
     A2 = cone([(0, 0.07, 1.56), (0.35, 0.15, 1.42), (0.7, 0.25, 1.3), (1.0, 0.36, 1.225)], wave=lift)
     A3 = cone([(0, 0.12, 1.38), (0.35, 0.235, 1.21), (0.7, 0.36, 1.09), (1.0, 0.485, 1.025)], squash=(1.0, 0.82, 0.86), wave=lift)
-    front = lambda th: smoothstep(66, 30, np.abs(np.degrees(th)))                                     # where the third fall parts over the face
+    front = lambda th: smoothstep(62, 39, np.abs(np.degrees(th)))                                     # where the third fall parts over the face
     E1 = lambda th: 0.88 + bumps(th, BOUGHS[1]); E2 = lambda th: 0.86 + bumps(th, BOUGHS[2])
-    E3 = lambda th: (0.86 + bumps(th, BOUGHS[3])) * (1 - 0.34 * front(th))
+    E3 = lambda th: (0.86 + bumps(th, BOUGHS[3])) * (1 - 0.44 * front(th))
     pi = math.pi; n = [0]
     def lay(shape, C, bone="body", surface="leaf", tag="bough", share=None):
         m.tint(k, f"{tag}{n[0]}", shape, C, bone, surface=surface, share=share); n[0] += 1
@@ -244,14 +252,14 @@ def add_crown(k):
     C = mix(np.tile(srgb(SNOW), (44 * 11, 1)), SNOWSH, np.tile(smoothstep(0.78, 0.97, q), 44)); lay(*shell(G, P - N * 0.004, C.reshape(G.shape), np.tile(srgb(SNOWDK), (44, 11, 1)), closed=True), surface="fur", tag="snow")
     R = math.radians
     for i, (A, a, s, da, ds, h) in enumerate(((A1, -84, 0.95, 22, 0.17, 0.022), (A1, -22, 0.78, 7, 0.1, 0.016),
-                                              (A2, -78, 0.82, 34, 0.32, 0.03), (A2, 66, 0.84, 38, 0.36, 0.034), (A2, 150, 0.84, 33, 0.26, 0.032), (A2, -146, 0.8, 26, 0.22, 0.028),
-                                              (A3, -80, 0.86, 30, 0.32, 0.034), (A3, 68, 0.86, 34, 0.36, 0.038), (A3, 138, 0.86, 27, 0.28, 0.034), (A3, -146, 0.86, 33, 0.27, 0.034),
+                                              (A2, -78, 0.82, 34, 0.32, 0.03), (A2, 78, 0.86, 22, 0.25, 0.026), (A2, 150, 0.84, 33, 0.26, 0.032), (A2, -146, 0.8, 26, 0.22, 0.028),
+                                              (A3, -80, 0.86, 30, 0.32, 0.034), (A3, 82, 0.9, 21, 0.24, 0.028), (A3, 138, 0.86, 27, 0.28, 0.034), (A3, -146, 0.86, 33, 0.27, 0.034),
                                               (A4, 62, 0.7, 15, 0.09, 0.024), (A4, 76, 0.98, 14, 0.07, 0.022), (A4, -60, 0.76, 11, 0.1, 0.022), (A4, 172, 0.8, 32, 0.1, 0.028), (A4, -118, 0.86, 14, 0.08, 0.022), (A4, 120, 0.92, 15, 0.08, 0.022))):
         up = lambda th, q, A=A: (lambda g: (g[0] + g[1] * 0.02, g[1]))(A(th, q))
         lay(*pad(up, R(a), s, R(da), ds, h, 30 + i), surface="fur", tag="snow")
     # ice under the ends of the boughs
     for i, (A, E, a, L, cnt) in enumerate(((A1, E1, -88, 0.075, 2), (A1, E1, 92, 0.075, 2), (A2, E2, -84, 0.12, 3), (A2, E2, 80, 0.11, 3), (A2, E2, 30, 0.12, 3), (A2, E2, 132, 0.1, 3), (A2, E2, -136, 0.1, 3), (A3, E3, -86, 0.13, 3), (A3, E3, 82, 0.13, 3),
-                                           (A3, E3, 128, 0.12, 3), (A3, E3, -132, 0.13, 3), (A3, E3, 172, 0.12, 3), (A3, E3, 48, 0.12, 2), (A4, E4, 60, 0.12, 2), (A4, E4, 180, 0.13, 3), (A4, E4, -92, 0.12, 2), (A4, E4, 96, 0.1, 2))):
+                                           (A3, E3, 128, 0.12, 3), (A3, E3, -132, 0.13, 3), (A3, E3, 172, 0.12, 3), (A3, E3, 64, 0.12, 2), (A4, E4, 60, 0.12, 2), (A4, E4, 180, 0.13, 3), (A4, E4, -92, 0.12, 2), (A4, E4, 96, 0.1, 2))):
         P, N = A(R(a), E(np.array(R(a))) * 0.93); t = (math.cos(R(a)), math.sin(R(a)), 0)
         lay(*icicles(P - (0, 0, 0.008), L, 0.0135, 60 + i, cnt, 0.032, t), surface="shell", tag="ice")
     for i, (a, L) in enumerate(((45, 0.12), (92, 0.135), (-47, 0.115), (-88, 0.13), (150, 0.12))):
@@ -355,14 +363,14 @@ def lights(k, places, half, outline, glow, light, lid, ink, cut=(0.1, 0.62), dee
 
 def bradonor(src, out):
     k = Kit(src, coat="leaf")
-    add_body(k); add_crown(k); add_arms(k); add_beard(k)
+    add_body(k); add_crown(k); add_fringe(k); add_arms(k); add_beard(k)
     def wood(P, C):
         F = k.surfaces[k.name][1]; dark = C[:, 1] > C[:, 0] * 1.05
         S = bark(P, F, C, size=0.006)
         S[dark] = C[dark]
         return S
     m.build(k, wood, voxel=0.0122, smooth=2, band=0.008, wband=0.03)
-    lights(k, [(s, (0.078 * s, -0.27, 1.055), (0.3 * s, -1, 0.0)) for s in (1, -1)], (0.055, 0.036), [(-0.95, -0.35), (-0.5, -0.8), (0.2, -0.85), (0.85, -0.3), (1.0, 0.35), (0.6, 0.72), (-0.2, 0.42), (-0.8, 0.02)], GLOW, LIGHT, "#33463C", "#0E1816", deep=0.022)
+    lights(k, [(s, (0.09 * s, -0.27, 1.088), (0.3 * s, -1, 0.05)) for s in (1, -1)], (0.073, 0.048), [(-0.95, -0.35), (-0.5, -0.8), (0.2, -0.85), (0.85, -0.3), (1.0, 0.35), (0.6, 0.72), (-0.2, 0.42), (-0.8, 0.02)], GLOW, LIGHT, "#33463C", "#0E1816", deep=0.022)
     k.export(out)
 
 
