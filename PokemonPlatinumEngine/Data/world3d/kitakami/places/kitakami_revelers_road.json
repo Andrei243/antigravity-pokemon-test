@@ -5,8 +5,8 @@
     { "name": "revelers_road", "at": [60, 4.65, 48], "yaw": 90 }
   ],
   "solids": [
-    { "name": "the mask seller's stall", "min": [90.2, 4.8, 44.1], "max": [93.8, 6.0, 45.9] },
-    { "name": "the dumpling stall", "min": [106.2, 4.8, 43.7], "max": [109.8, 6.0, 45.5] },
+    { "name": "the mask seller's stall", "min": [90.2, 4.8, 44.1], "max": [93.8, 6.5, 45.9] },
+    { "name": "the dumpling stall", "min": [106.2, 4.8, 43.7], "max": [109.8, 6.5, 45.5] },
     { "name": "a fingerpost where the ways part", "min": [74.35, 4.74, 53.05], "max": [74.65, 7.74, 53.35] }
   ],
   "monuments": [
@@ -59,7 +59,7 @@
   ],
   "people": [
     { "name": "mask_seller", "at": [92, 4.82, 42.8], "yaw": 0, "look": "beauty", "displayName": "Mask Seller", "lines": ["Every mask in the valley has a face from the old tale. The green one? We don't make the green one, love. It wouldn't sell."] },
-    { "name": "road_sweeper", "at": [68, 4.61, 46.4], "yaw": 160, "look": "gentleman", "displayName": "Lantern Keeper", "lines": ["I light them at dusk and put them out at dawn. In between I'm told I snore."] },
+    { "name": "road_sweeper", "at": [68, 4.61, 46.4], "yaw": 160, "look": "old_man", "displayName": "Lantern Keeper", "lines": ["I light them at dusk and put them out at dawn. In between I'm told I snore."] },
     { "name": "kitakami_sota", "at": [54, 4.31, 38.5], "yaw": 60, "trainer": "paldea_hiker_sota", "sight": {"length": 8, "angle": 50}, "lines": ["I walk this road twice a day for my knees. Today my knees want a battle!", "My knees withdraw the request."] },
     { "name": "kitakami_mina", "at": [88, 4.5, 20], "yaw": 200, "trainer": "paldea_lass_mina", "sight": {"length": 8, "angle": 50}, "lines": ["Are you the student everyone's staring at? Come on, give them something to stare at!", "Well, they stared."] }
   ],

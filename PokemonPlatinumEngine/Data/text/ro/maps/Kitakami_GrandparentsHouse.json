@@ -1,0 +1,58 @@
+{
+  "displayName": {
+    "en": [
+      "Carmine and Kieran's House"
+    ],
+    "text": [
+      "Casa lui Carmine și Kieran"
+    ]
+  },
+  "people": {
+    "kitakami_grandfather": {
+      "name": {
+        "en": [
+          "Grandfather"
+        ],
+        "text": [
+          "Bunicul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Our two are off at a school over the sea most of the year. The house is very quiet. I've started talking to the kettle."
+        ],
+        "text": [
+          "Ai noștri sunt mai tot anul la o școală de peste mare. Casa e foarte tăcută. Am început să vorbesc cu ceainicul."
+        ]
+      }
+    },
+    "kitakami_grandmother": {
+      "name": {
+        "en": [
+          "Grandmother"
+        ],
+        "text": [
+          "Bunica"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Kieran's put a candle in the window again. For the ogre, he says, so it can find its way. He's done it since he was six."
+        ],
+        "text": [
+          "Kieran a pus iar o lumânare la fereastră. Pentru căpcăun, zice, ca să găsească drumul. Face asta de când avea șase ani."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "9,3": {
+      "en": [
+        "A shelf of picture books, all of them about the same ogre. The oldest is held together with tape and care."
+      ],
+      "text": [
+        "Un raft de cărți cu poze, toate despre același căpcăun. Cea mai veche se ține în bandă adezivă și grijă."
+      ]
+    }
+  }
+}

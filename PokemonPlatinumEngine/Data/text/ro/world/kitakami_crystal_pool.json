@@ -1,0 +1,23 @@
+{
+  "people": {
+    "pool_painter": {
+      "name": {
+        "en": [
+          "Artist"
+        ],
+        "text": [
+          "Artist"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "It never ripples. I've sat here in a gale and it never ripples. I've stopped painting it. I just sit."
+        ],
+        "text": [
+          "Nu face niciodată valuri. Am stat aici pe vijelie și tot n-a făcut. Nu-l mai pictez. Doar stau."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

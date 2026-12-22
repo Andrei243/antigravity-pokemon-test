@@ -1,0 +1,115 @@
+{
+  "people": {
+    "apple_farmer": {
+      "name": {
+        "en": [
+          "Orchard Keeper"
+        ],
+        "text": [
+          "Livădarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Look before you bite. One apple in fifty round here has eyes, and they don't care for it."
+        ],
+        "text": [
+          "Uită-te înainte să muști. Pe aici, unul din cincizeci de mere are ochi și nu-i place deloc."
+        ]
+      }
+    },
+    "apple_child": {
+      "name": {
+        "en": [
+          "Boy"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "We get the day off school at picking time. It's harder than school."
+        ],
+        "text": [
+          "La cules nu avem școală. E mai greu decât la școală."
+        ]
+      }
+    },
+    "apple_ambipom": {
+      "name": {
+        "en": [
+          "Ambipom"
+        ],
+        "text": [
+          "Ambipom"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Ambipom sorts the apples into three baskets: good, bad, and Ambipom's."
+        ],
+        "text": [
+          "Ambipom alege merele în trei coșuri: bune, stricate și ale lui Ambipom."
+        ]
+      }
+    },
+    "kitakami_yui": {
+      "dialog": {
+        "en": [
+          "I packed four apples and a battle. You can have the battle!",
+          "And now you may have an apple. Fair's fair."
+        ],
+        "text": [
+          "Am la mine patru mere și o luptă. Lupta ți-o dau ție!",
+          "Și acum primești și un măr. Ce-i drept e drept."
+        ]
+      },
+      "before": {
+        "en": [
+          "I packed four apples and a battle. You can have the battle!"
+        ],
+        "text": [
+          "Am la mine patru mere și o luptă. Lupta ți-o dau ție!"
+        ]
+      },
+      "after": {
+        "en": [
+          "And now you may have an apple. Fair's fair."
+        ],
+        "text": [
+          "Și acum primești și un măr. Ce-i drept e drept."
+        ]
+      }
+    },
+    "kitakami_genta": {
+      "dialog": {
+        "en": [
+          "Grandpa says I can go to the festival if I win one today. Please be bad at this!",
+          "He never said which day..."
+        ],
+        "text": [
+          "Bunicul zice că merg la festival dacă câștig o luptă azi. Te rog, să nu te pricepi!",
+          "N-a zis care azi..."
+        ]
+      },
+      "before": {
+        "en": [
+          "Grandpa says I can go to the festival if I win one today. Please be bad at this!"
+        ],
+        "text": [
+          "Bunicul zice că merg la festival dacă câștig o luptă azi. Te rog, să nu te pricepi!"
+        ]
+      },
+      "after": {
+        "en": [
+          "He never said which day..."
+        ],
+        "text": [
+          "N-a zis care azi..."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

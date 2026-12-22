@@ -1,0 +1,51 @@
+{
+  "people": {
+    "pass_scholar": {
+      "name": {
+        "en": [
+          "Folklorist"
+        ],
+        "text": [
+          "Folclorist"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A cave with a swept floor. Bears don't sweep, nor do ogres in any tale I know. Who does?"
+        ],
+        "text": [
+          "O peșteră măturată pe jos. Urșii nu mătură și nici căpcăunii din vreo poveste știută de mine. Atunci cine?"
+        ]
+      }
+    },
+    "kitakami_ren": {
+      "dialog": {
+        "en": [
+          "The ground's hot, the walls are close, and here you are! It's fate!",
+          "Fate wants a sit down."
+        ],
+        "text": [
+          "Pământul frige, pereții sunt aproape și iată-te! E soarta!",
+          "Soarta vrea să se așeze puțin."
+        ]
+      },
+      "before": {
+        "en": [
+          "The ground's hot, the walls are close, and here you are! It's fate!"
+        ],
+        "text": [
+          "Pământul frige, pereții sunt aproape și iată-te! E soarta!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Fate wants a sit down."
+        ],
+        "text": [
+          "Soarta vrea să se așeze puțin."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

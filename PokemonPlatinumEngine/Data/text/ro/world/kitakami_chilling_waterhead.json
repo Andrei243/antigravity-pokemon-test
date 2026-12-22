@@ -1,0 +1,23 @@
+{
+  "people": {
+    "waterhead_fisher": {
+      "name": {
+        "en": [
+          "Fisherman"
+        ],
+        "text": [
+          "Pescar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Put your hand in. Go on. ...There! Everybody pulls the same face."
+        ],
+        "text": [
+          "Bagă mâna. Hai. ...Așa! Toată lumea se strâmbă la fel."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

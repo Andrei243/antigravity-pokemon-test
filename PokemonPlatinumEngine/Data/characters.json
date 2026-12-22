@@ -909,7 +909,7 @@
     // Kitakami (plan 34 · PD10; our own designs): Carmine, a tall girl with long black hair and a yellow headband, the island
     // school's dark jersey over it; Kieran, her brother, a slight boy with a dark fringe held back; Briar, the visiting teacher,
     // fair hair in a bun, a long white coat over violet
-    "carmine": { "skin": "#f2d8c4", "hairColor": "#2a2430", "hair": "Long", "hat": "Headband", "hatColor": "#e8b83a", "top": "#2e3a5a", "accent": "#e8b83a", "bottom": "#2a2c3a", "shoes": "#c84a3a", "eyes": "#b8862a", "shorts": true, "jacket": true, "lashes": true, "build": "Adult", "height": 1.04 },
+    "carmine": { "skin": "#f2d8c4", "hairColor": "#2a2430", "hair": "Long", "hat": "Headband", "hatColor": "#e8b83a", "top": "#2e3a5a", "accent": "#f0ece4", "bottom": "#2a2c3a", "shoes": "#c84a3a", "eyes": "#b8862a", "shorts": true, "jacket": true, "lashes": true, "build": "Adult", "height": 1.04 },
     "kieran": { "skin": "#f2d8c4", "hairColor": "#3a2f48", "hair": "Bowl", "top": "#2e3a5a", "accent": "#8a5ab0", "bottom": "#2a2c3a", "shoes": "#5a4a7a", "eyes": "#b8862a", "jacket": true, "build": "Adult", "height": 0.92 },
     "briar": { "skin": "#ecc8b0", "hairColor": "#d8b878", "hair": "Bun", "top": "#7a5a9a", "accent": "#f2ece0", "bottom": "#3a3446", "shoes": "#4a3a3a", "eyes": "#4a7a8a", "coat": true, "skirt": true, "lashes": true, "build": "Adult", "height": 1.06 },
     // Plan 23 · Z21: the Lumiose era's first cast (our own designs): Zéphyrine, who keeps Hotel Z, silver hair in a bun, a

@@ -123,7 +123,7 @@
     {
       "id": "kitakami_grandfather",
       "name": "Grandfather",
-      "npcType": "gentleman",
+      "npcType": "old_man",
       "x": 2,
       "y": 6,
       "facing": "Right",
@@ -134,7 +134,7 @@
     {
       "id": "kitakami_grandmother",
       "name": "Grandmother",
-      "npcType": "lady",
+      "npcType": "old_woman",
       "x": 7,
       "y": 4,
       "facing": "Down",

@@ -31,13 +31,7 @@
     "#####.#####"
   ],
   "behaviours": [
-    {
-      "x": 2,
-      "y": 5,
-      "width": 3,
-      "depth": 1,
-      "behaviour": "Counter"
-    }
+    { "x": 2, "y": 5, "width": 3, "depth": 1, "behaviour": "Counter" }
   ],
   "props": [
     {

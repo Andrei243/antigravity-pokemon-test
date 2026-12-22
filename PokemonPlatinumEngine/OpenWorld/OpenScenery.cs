@@ -199,7 +199,13 @@ public enum OpenMonumentKind
     CountryBus,
 
     /// <summary>The apples of a round tree the place's file stands at the same spot; the box's width is the crown's (5.25 m at size one).</summary>
-    Apples
+    Apples,
+
+    /// <summary>Kitakami Hall: the dojo hall's long low build under wine-red tiles, three masks and its name on the board over the doors.</summary>
+    MaskHall,
+
+    /// <summary>A road tunnel's mouth: a front of dressed stone against the hill with a dark round-headed opening in it.</summary>
+    TunnelMouth
 }
 
 /// <summary>

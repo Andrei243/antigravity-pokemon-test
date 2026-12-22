@@ -7,10 +7,10 @@
   "solids": [
     { "name": "the orchard's farmhouse", "min": [70, 3.57, 75], "max": [81, 8.87, 84], "building": {"kind": "house", "town": "farm"} },
     { "name": "the orchard's barn", "min": [104, 2.8, 104], "max": [115, 9.1, 112], "building": {"kind": "warehouse", "town": "farm", "faces": "left"} },
-    { "name": "a cart in the orchard", "min": [91.2, 5.95, 108.5], "max": [92.8, 7.55, 111.5] },
+    { "name": "a cart in the orchard", "min": [91.2, 5.95, 108.5], "max": [92.8, 7.65, 111.5] },
     { "name": "a haystack by the barn", "min": [111.0, 3.12, 116.0], "max": [113.0, 5.12, 118.0] },
-    { "name": "a fence along the lane", "min": [100.85, 8.4, 75.0], "max": [101.15, 9.5, 85.0] },
-    { "name": "the orchard's stall", "min": [86.2, 7.7, 97.5], "max": [89.8, 8.9, 99.3] }
+    { "name": "a fence along the lane", "min": [100.85, 8.4, 75.0], "max": [101.15, 10.1, 85.0] },
+    { "name": "the orchard's stall", "min": [86.2, 7.7, 97.5], "max": [89.8, 9.4, 99.3] }
   ],
   "monuments": [
     { "name": "the apples of the tree at 68, 103", "kind": "apples", "min": [65.9, 7.9, 100.9], "max": [70.1, 12.9, 105.1] },
@@ -39,7 +39,7 @@
     { "name": "the apples of the tree at 140, 96", "kind": "apples", "min": [137.9, 3.81, 93.9], "max": [142.1, 8.81, 98.1] },
     { "name": "a cart in the orchard", "kind": "cart", "min": [91.1, 5.95, 108.3], "max": [92.9, 8.15, 111.7], "faces": "left" },
     { "name": "a haystack by the barn", "kind": "haystack", "min": [110.7, 3.12, 115.7], "max": [113.3, 6.12, 118.3] },
-    { "name": "a fence along the lane", "kind": "fence", "min": [100.8, 8.4, 75.0], "max": [101.2, 9.5, 85.0], "faces": "left" },
+    { "name": "a fence along the lane", "kind": "fence", "min": [100.8, 8.4, 75.0], "max": [101.2, 10.1, 85.0], "faces": "left" },
     { "name": "the orchard's stall", "kind": "marketStall", "min": [86.1, 7.7, 97.2], "max": [89.9, 10.4, 99.6], "faces": "up" }
   ],
   "zones": [

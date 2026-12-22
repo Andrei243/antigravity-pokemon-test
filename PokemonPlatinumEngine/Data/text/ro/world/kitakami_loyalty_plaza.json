@@ -1,0 +1,51 @@
+{
+  "people": {
+    "plaza_woman": {
+      "name": {
+        "en": [
+          "Woman"
+        ],
+        "text": [
+          "Femeie"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "We bring them an apple each at the new moon. By morning they're always gone. My husband says it's the Greedent. I say thank you all the same."
+        ],
+        "text": [
+          "Le aducem câte un măr la fiecare lună nouă. Până dimineața dispar mereu. Bărbatul meu zice că-i mănâncă Greedent. Eu tot spun mulțumesc."
+        ]
+      }
+    },
+    "kitakami_tatsu": {
+      "dialog": {
+        "en": [
+          "I bow to the three stones, then I battle whoever's behind me. That's you!",
+          "I shall bow lower next time."
+        ],
+        "text": [
+          "Mă înclin în fața celor trei pietre, apoi lupt cu cine e în spatele meu. Adică tu!",
+          "Data viitoare mă înclin mai jos."
+        ]
+      },
+      "before": {
+        "en": [
+          "I bow to the three stones, then I battle whoever's behind me. That's you!"
+        ],
+        "text": [
+          "Mă înclin în fața celor trei pietre, apoi lupt cu cine e în spatele meu. Adică tu!"
+        ]
+      },
+      "after": {
+        "en": [
+          "I shall bow lower next time."
+        ],
+        "text": [
+          "Data viitoare mă înclin mai jos."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

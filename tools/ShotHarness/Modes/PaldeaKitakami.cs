@@ -43,9 +43,9 @@ partial class Harness
         Stand("pk01_the_bus_stop", 1, 146, 180);
         Stand("pk02_the_bus_and_tunnel", 1, 128, 10);
         Stand("pk03_mossui_square", 0, 113, 180);
-        ShootToward(valley, "pk04_community_center", "mossui_centre_door", 26, 97, 22);
-        ShootToward(valley, "pk05_shop", "mossui_shop_door", -26, 96, 20);
-        ShootToward(valley, "pk06_grandparents_house", "mossui_house_door", 26, 109, 20);
+        ShootToward(valley, "pk04_community_center", "mossui_centre_door", 26, 97, 11);
+        ShootToward(valley, "pk05_shop", "mossui_shop_door", -26, 96, 11);
+        ShootToward(valley, "pk06_grandparents_house", "mossui_house_door", 26, 109, 11);
         Stand("pk07_square_to_the_west", 12, 100, 270);
         Stand("pk08_town_from_the_north", 0, 72, 0);
 
@@ -61,7 +61,7 @@ partial class Harness
         Stand("pk19_the_valley_from_the_hall", 104, 24, 285);
         Stand("pk20_oni_mountain", 24, 44, 195);
         Stand("pk21_oni_mountain_road", 52, -20, 170);
-        Stand("pk22_oni_mountain_shelf", -26, -10, 20);
+        Stand("pk22_oni_mountain_shelf", -24, -38, 330);
         Stand("pk23_crystal_pool", 22, -26, 300);
         Stand("pk24_the_valley_from_the_summit", 18, -20, 20);
         Stand("pk25_infernal_pass", -55, 8, 180, 12);
@@ -135,7 +135,7 @@ partial class Harness
             game.Story.Set("FLAG_PALDEA_CARMINE_AT_GATE");
             PutInLab(valley, valley.Marker("kitakami_bus_stop")!.Pos, 180, 180);
             game.LocationSign.Hide();
-            for (int f = 0; f < 400 && !engine.ScriptRunning; f++)
+            for (int f = 0; f < 1500 && !engine.ScriptRunning; f++)
             {
                 InputManager.Feed(ActionFrame.Stick(0, -127));
                 Frames(1);

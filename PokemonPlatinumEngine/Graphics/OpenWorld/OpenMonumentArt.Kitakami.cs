@@ -262,6 +262,37 @@ internal static partial class OpenMonumentArt
             Q(new(sx + 0.3f, 2.1f, sz - 0.05f), new(sx - 0.3f, 2.1f, sz - 0.05f), new(sx - 0.3f, 2.7f, sz - 0.05f), new(sx + 0.3f, 2.7f, sz - 0.05f), disc, White, -Vector3.UnitZ);
         }
 
+        /// <summary>A road tunnel's mouth: a front of old dressed stone set against the hill, a round-headed opening dark in it, a coping along its top.</summary>
+        public void TunnelMouth()
+        {
+            float hw = w / 2f, hd = d / 2f, top = h;
+            int tw = Tx(w), th = Tx(h), half = (int)(tw * 0.3f), spring = th - (int)(2.9f * T);
+            var front = kit.Face($"mon.k.tunnel.{tw}.{th}", tw, th, c =>
+            {
+                for (int y = 0; y < th; y++)
+                    for (int x = 0; x < tw; x++)
+                    {
+                        int row = y / 9, brick = (x + row % 2 * 8) / 16;
+                        bool joint = y % 9 == 0 || (x + row % 2 * 8) % 16 == 0;
+                        var tone = ((row * 7 + brick * 5) % 4) switch { 0 => OldStoneLight, 1 => PixelCanvas.Mix(OldStone, OldStoneDark, 0.3f), _ => OldStone };
+                        c.SetRaw(x, y, joint ? OldStoneDark : tone);
+                        // the opening: a half round over straight sides, a ring of voussoirs about it
+                        float dx = x + 0.5f - tw / 2f, dy = y < spring ? spring - y : 0;
+                        float r = y < spring ? MathF.Sqrt(dx * dx + dy * dy) : MathF.Abs(dx);
+                        if (r < half) c.SetRaw(x, y, PixelCanvas.Mix(new Color(20, 20, 26, 255), new Color(46, 46, 54, 255), Math.Clamp((r / half - 0.75f) * 4f, 0f, 1f)));
+                        else if (r < half + 8)
+                        {
+                            int wedge = y < spring ? (int)((MathF.Atan2(dx, dy) + 4) * 7f) : y / 9;
+                            c.SetRaw(x, y, r > half + 7 ? OldStoneDark : wedge % 2 == 0 ? OldStoneLight : PixelCanvas.Mix(OldStoneLight, OldStone, 0.6f));
+                        }
+                        else if (y > th - 14 + (x * 5) % 5 && (x * 3 + y) % 4 != 0) c.SetRaw(x, y, StoneMoss);
+                    }
+            });
+            var side = kit.Face("mon.k.tunnel.side", 16, 16, c => { c.Rect(0, 0, 16, 16, OldStone); c.HLine(0, 0, 16, OldStoneDark); c.HLine(0, 8, 16, OldStoneDark); });
+            Box(-hw, hw, 0, top, -hd, hd, front, side, side, White, back: side);
+            Box(-hw - 0.25f, hw + 0.25f, top, top + 0.35f, -hd - 0.1f, hd + 0.2f, side, side, side, PixelCanvas.Shadow(White, 0.08f), bottom: true);
+        }
+
         /// <summary>The country bus, its length along the box's width: cream over teal, a row of windows lit after dark, its nose at the right.</summary>
         public void CountryBus()
         {

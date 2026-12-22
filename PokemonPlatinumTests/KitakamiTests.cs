@@ -21,8 +21,8 @@ public class KitakamiTests
     private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == Name));
     private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
-    private static readonly string[] Areas = { "kitakami_mossui_town", "kitakami_apple_hills", "kitakami_hall", "kitakami_revelers_road",
-        "kitakami_loyalty_plaza", "kitakami_crystal_pool", "kitakami_infernal_pass", "kitakami_oni_mountain", "kitakami_timeless_woods",
+    private static readonly string[] Areas = { "kitakami_mossui_town", "kitakami_apple_hills", "kitakami_revelers_road", "kitakami_hall",
+        "kitakami_loyalty_plaza", "kitakami_oni_mountain", "kitakami_crystal_pool", "kitakami_infernal_pass", "kitakami_timeless_woods",
         "kitakami_chilling_waterhead", "kitakami_fellhorn_gorge", "kitakami_wistful_fields", "kitakami_paradise_barrens" };
 
     [Fact]

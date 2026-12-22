@@ -1,0 +1,97 @@
+{
+  "people": {
+    "mask_seller": {
+      "name": {
+        "en": [
+          "Mask Seller"
+        ],
+        "text": [
+          "Vânzătoarea de măști"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Every mask in the valley has a face from the old tale. The green one? We don't make the green one, love. It wouldn't sell."
+        ],
+        "text": [
+          "Fiecare mască din vale are un chip din vechea poveste. Cea verde? Pe cea verde n-o facem, puiule. Nu s-ar vinde."
+        ]
+      }
+    },
+    "road_sweeper": {
+      "name": {
+        "en": [
+          "Lantern Keeper"
+        ],
+        "text": [
+          "Lampagiul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I light them at dusk and put them out at dawn. In between I'm told I snore."
+        ],
+        "text": [
+          "Le aprind la asfințit și le sting în zori. Între timp, mi se spune că sforăi."
+        ]
+      }
+    },
+    "kitakami_sota": {
+      "dialog": {
+        "en": [
+          "I walk this road twice a day for my knees. Today my knees want a battle!",
+          "My knees withdraw the request."
+        ],
+        "text": [
+          "Bat drumul ăsta de două ori pe zi, pentru genunchi. Azi genunchii mei vor o luptă!",
+          "Genunchii mei își retrag cererea."
+        ]
+      },
+      "before": {
+        "en": [
+          "I walk this road twice a day for my knees. Today my knees want a battle!"
+        ],
+        "text": [
+          "Bat drumul ăsta de două ori pe zi, pentru genunchi. Azi genunchii mei vor o luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "My knees withdraw the request."
+        ],
+        "text": [
+          "Genunchii mei își retrag cererea."
+        ]
+      }
+    },
+    "kitakami_mina": {
+      "dialog": {
+        "en": [
+          "Are you the student everyone's staring at? Come on, give them something to stare at!",
+          "Well, they stared."
+        ],
+        "text": [
+          "La tine se uită toată lumea? Hai, dă-le la ce să se uite!",
+          "Ei bine, s-au uitat."
+        ]
+      },
+      "before": {
+        "en": [
+          "Are you the student everyone's staring at? Come on, give them something to stare at!"
+        ],
+        "text": [
+          "La tine se uită toată lumea? Hai, dă-le la ce să se uite!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Well, they stared."
+        ],
+        "text": [
+          "Ei bine, s-au uitat."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

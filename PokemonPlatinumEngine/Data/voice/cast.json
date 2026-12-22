@@ -608,6 +608,10 @@
         "accent": "en-us"
       }
     },
+    "briar": {
+      "note": "first spoken at Kitakami_CommunityCenter.txt(20)",
+      "provisional": true
+    },
     "brock": {
       "note": "first spoken at pewter_city_gym.txt(11)",
       "brief": {
@@ -820,6 +824,10 @@
     },
     "caretaker": {
       "note": "first spoken at AlolaRoute2_BerryFieldsHouse.txt(5)",
+      "provisional": true
+    },
+    "carmine": {
+      "note": "first spoken at Kitakami_CommunityCenter.txt(24)",
       "provisional": true
     },
     "carter": {
@@ -5968,6 +5976,10 @@
     },
     "kiawe": {
       "note": "first spoken at wela_volcano_park.txt(13)",
+      "provisional": true
+    },
+    "kieran": {
+      "note": "first spoken at Kitakami_CommunityCenter.txt(26)",
       "provisional": true
     },
     "kimono_girl": {
@@ -12080,6 +12092,7 @@
     "Brassius": "brassius",
     "Brawly": "brawly",
     "Breeder": "breeder",
+    "Briar": "briar",
     "Brock": "brock",
     "Brother Ilarion": "brother_ilarion",
     "Bruno": "bruno",
@@ -12106,6 +12119,7 @@
     "Captain Stern": "captain_stern",
     "Capucine": "capucine",
     "Caretaker": "caretaker",
+    "Carmine": "carmine",
     "Carter": "carter",
     "Cassiopeia": "cassiopeia",
     "Castellan Aubert": "castellan_aubert",
@@ -12344,6 +12358,7 @@
     "Keira": "keira",
     "Kenji": "kenji",
     "Kiawe": "kiawe",
+    "Kieran": "kieran",
     "Kimono Girl": "kimono_girl",
     "Kira": "kira",
     "Kiri": "kiri",
