@@ -5,6 +5,8 @@ What changes from one release to the next, for players. Every session's close-ou
 ## [Unreleased]
 
 - In Romanian, everyone who stands about Galar's and Paldea's open country now speaks Romanian too: names and lines of the people in every town, route and Wild Area place of both regions, and their trainers' words before and after battles.
+- Carpathia has four new songs: the plain between the capital and the coast has a fiddle's hora of its own, Porțile de Aramă a slow horn call that echoes between its cliffs, and Toma's căluș and Lavinia's choir are now danced and sung to music that keeps the beat you play to.
+- Hoenn now speaks: about 2,500 more lines said by its trainers, townsfolk, Gym guides, attendants and others are voiced in English (voices that were still waiting for a design stay silent).
 - In Hisui, once the story there is finished, six species of our own past level 100 can be found in the wild, very rarely and at level 238 or higher: in the Crimson Mirelands, the Cobalt Coastlands, the Coronet Highlands and the Alabaster Icelands.
 - The carved king at Porțile de Aramă has a real face now, with a brow over deep eyes, a moustache, a mouth and a beard in locks. Vultures circle him by day, the early sun lights him gold, and the old stonecarver turns your eyes up to him. The gorge's cliffs are broken and wooded, and so are the hills either side of Route 13
 - Fierbătoarea's mud volcanoes steam and bubble, and the paint of Zugrava's old forest sparkles as it settles back on the wall

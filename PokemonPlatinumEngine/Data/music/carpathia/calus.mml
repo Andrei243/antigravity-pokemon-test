@@ -1,0 +1,38 @@
+# The calusul danced for Toma (Models/CalusDance.cs): a bar of the leader's stick counting in, then the figure's 24
+# steps, a beat to a step, and as many again. A fiddle and a fluier race in A minor with the raised fourth, a cobza
+# strums between the beats, stamps and sticks fall on them and the bells at the dancers' knees never stop. The tempo is
+# the dance's own (120), day and night alike, or the steps would leave the music (CarpathiaSongTests). Original
+# composition for this game (plan 46 · CP23's trial), in the modern sound.
+title Calusul
+tempo 120
+meter 4/4
+night none
+reverb 0.2
+room chamber 1.0
+
+track lead fiddle vol=0.74 pan=-0.12 rev=0.2
+  r2 r4 o5 e16 f+16 g16 g+16 | L o5 a16 b16 o6 c16 o5 b16 a8 e8 a16 b16 o6 c16 d+16 e8 c8 | o6 e16 d+16 c16 o5 b16 o6 c8 o5 a8 b16 a16 g16 f+16 e4 | o5 a16 b16 o6 c16 o5 b16 a8 e8 a16 b16 o6 c16 d+16 e8 c8 | o6 d+16 e16 d+16 c16 o5 b8 f+8 a16 b16 o6 c16 o5 b16 a4 |
+  o6 e8 e16 f+16 g8 e8 d8 o5 b16 o6 c16 d8 o5 b8 | o5 e16 f+16 g16 a16 b8 g8 a8 e8 a4 | o6 a8 e8 c16 d+16 e16 d+16 c8 o5 a8 o6 c16 o5 b16 a16 e16 | o6 d+8 f+8 d+16 c16 o5 b16 o6 c16 d+8 o5 b8 f+4 |
+  o5 a8 o6 c8 e8 c8 a8 e8 c16 d+16 e8 | o6 d8 o5 b8 g16 a16 b16 o6 c16 o5 b8 g8 e4 | o6 e8 e16 f+16 g8 e8 d8 o5 b16 o6 c16 d8 o5 b8 | o5 b16 o6 c16 d+16 c16 o5 b8 f+8 a8 e8 a4 |
+
+track fluier tinwhistle double=lead vol=0.36 pan=0.3 rev=0.3
+
+track strum cobza vol=0.3 pan=0.25 rev=0.16
+  r1 | L o4 r8 (a > c e)8 r8 (a > c e)8 o4 r8 (a > c e)8 r8 (a > c e)8 | o4 r8 (a > c e)8 r8 (a > c e)8 o4 r8 (e g b)8 r8 (e g b)8 | o4 r8 (a > c e)8 r8 (a > c e)8 o4 r8 (a > c e)8 r8 (a > c e)8 | o4 r8 (d+ f+ b)8 r8 (d+ f+ b)8 o4 r8 (a > c e)8 r8 (a > c e)8 |
+  o4 r8 (c e g)8 r8 (c e g)8 o4 r8 (d g b)8 r8 (d g b)8 | o4 r8 (e g b)8 r8 (e g b)8 o4 r8 (a > c e)8 r8 (a > c e)8 | o4 r8 (a > c e)8 r8 (a > c e)8 o4 r8 (a > c e)8 r8 (a > c e)8 | o4 r8 (d+ f+ b)8 r8 (d+ f+ b)8 o4 r8 (d+ f+ b)8 r8 (d+ f+ b)8 |
+  o4 r8 (a > c e)8 r8 (a > c e)8 o4 r8 (a > c e)8 r8 (a > c e)8 | o4 r8 (d g b)8 r8 (d g b)8 o4 r8 (e g b)8 r8 (e g b)8 | o4 r8 (c e g)8 r8 (c e g)8 o4 r8 (d g b)8 r8 (d g b)8 | o4 r8 (d+ f+ b)8 r8 (d+ f+ b)8 o4 r8 (a > c e)8 r8 (a > c e)8 |
+
+track bass contrabass vol=0.62 rev=0.08
+  o2 a4 a4 a4 a4 | L o2 a4 o3 e4 o2 a4 o3 e4 | o2 a4 o3 e4 o3 e4 o2 b4 | o2 a4 o3 e4 o2 a4 o3 e4 | o2 b4 o3 f+4 o2 a4 o3 e4 |
+  o3 c4 g4 o3 g4 d4 | o3 e4 o2 b4 o2 a4 o3 e4 | o2 a4 o3 e4 o2 a4 o3 e4 | o2 b4 o3 f+4 o2 b4 o3 f+4 |
+  o2 a4 o3 e4 o2 a4 o3 e4 | o3 g4 d4 o3 e4 o2 b4 | o3 c4 g4 o3 g4 d4 | o2 b4 o3 f+4 o2 a4 o3 e4 |
+
+track stamp bodhran vol=0.5 pan=-0.05 rev=0.12
+  o3 a4 a4 a4 a4 | L o3 a8 a16 a16 a8 a8 o3 a8 a16 a16 a8 a8 | o3 a8 a16 a16 a8 a8 o3 e8 e16 e16 e8 e8 | o3 a8 a16 a16 a8 a8 o3 a8 a16 a16 a8 a8 | o3 b8 b16 b16 b8 b8 o3 a8 a16 a16 a8 a8 |
+  o3 c8 c16 c16 c8 c8 o3 g8 g16 g16 g8 g8 | o3 e8 e16 e16 e8 e8 o3 a8 a16 a16 a8 a8 | o3 a8 a16 a16 a8 a8 o3 a8 a16 a16 a8 a8 | o3 b8 b16 b16 b8 b8 o3 b8 b16 b16 b8 b8 |
+  o3 a8 a16 a16 a8 a8 o3 a8 a16 a16 a8 a8 | o3 g8 g16 g16 g8 g8 o3 e8 e16 e16 e8 e8 | o3 c8 c16 c16 c8 c8 o3 g8 g16 g16 g8 g8 | o3 b8 b16 b16 b8 b8 o3 a8 a16 a16 a8 a8 |
+
+track sticks kit vol=0.42 pan=0.05 rev=0.14
+  (b w)4 (b w)4 (b w)4 (b w)4 | L (b w k)8 k16 k16 (b x k)8 k8 (b w k)8 k16 k16 (b x k)8 w8 | (b w k)8 k16 k16 (b x k)8 k8 (b w k)8 k16 k16 (b x k)8 w8 | (b w k)8 k16 k16 (b x k)8 k8 (b w k)8 k16 k16 (b x k)8 w8 | (b w k)8 k16 k16 (b x k)8 k8 (b w k)8 k16 k16 (b x k)8 w8 |
+  (b w k)8 k16 k16 (b x k)8 k8 (b w k)8 k16 k16 (b x k)8 w8 | (b w k)8 k16 k16 (b x k)8 k8 (b w k)8 k16 k16 (b x k)8 w8 | (b w k)8 k16 k16 (b x k)8 k8 (b w k)8 k16 k16 (b x k)8 w8 | (b w k)8 k16 k16 (b x k)8 k8 (b w k)8 k16 k16 (b x k)8 w8 |
+  (b w k)8 k16 k16 (b x k)8 k8 (b w k)8 k16 k16 (b x k)8 w8 | (b w k)8 k16 k16 (b x k)8 k8 (b w k)8 k16 k16 (b x k)8 w8 | (b w k)8 k16 k16 (b x k)8 k8 (b w k)8 k16 k16 (b x k)8 w8 | (b w k)8 k16 k16 (b x k)8 k8 (b w k)8 k16 k16 (b x k)8 w8 |

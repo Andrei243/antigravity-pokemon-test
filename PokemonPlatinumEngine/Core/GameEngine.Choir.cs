@@ -25,11 +25,17 @@ public partial class GameEngine
         flow.State = GameState.Choir;
     }
 
+    /// <summary>The song the chorus sings: a bar counting in, then a chord to a beat, at the trial's tempo day and night.</summary>
+    internal const string ChoirMusic = "carpathia/corul";
+
     private void UpdateChoir(float dt)
     {
         var screen = flow.ChoirScreen;
+        var before = screen.Phase;
         if (InputManager.IsActionPressed(GameAction.Cancel)) screen.Cancel();
         else if (InputManager.IsActionPressed(GameAction.Confirm)) screen.Confirm();
+        // Its song cuts in on the frame the count-in begins, or the entries and the beat would part
+        if (before == ChoirPhase.Brief && screen.Phase == ChoirPhase.Singing) AudioManager.PlayMusic(ChoirMusic, immediate: true);
         ChoirVoice? cued =
             InputManager.IsActionPressed(GameAction.Left) ? ChoirVoice.Low
             : InputManager.IsActionPressed(GameAction.Up) ? ChoirVoice.Middle
@@ -43,6 +49,7 @@ public partial class GameEngine
         {
             flow.ScriptAnswer = screen.Passed ? 1 : 0;
             flow.State = GameState.Overworld;
+            PlayFieldMusic();
         }
     }
 
