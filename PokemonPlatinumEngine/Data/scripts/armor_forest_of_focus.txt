@@ -35,9 +35,14 @@ label Few
 
 script Zarude
   scene "Something in the deep of the forest"
+  letterbox on
+  camera zoom 1.3 0.8
+  effect ripple 0 0 1.2
   cry "Zarude"
   text "Vines moved where there was no wind. Something hung over you by one long arm and looked you up and down."
   text "It beat its chest once, softly, as if knocking at a door."
+  camera release 0.5
+  letterbox off
   wildbattle "Zarude" 70
   if result == 3 goto Caught
   setflag FLAG_DAILY_GALAR_ZARUDE

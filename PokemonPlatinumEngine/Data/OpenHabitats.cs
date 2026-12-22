@@ -52,6 +52,8 @@ public static class OpenHabitats
             var place = JsonSerializer.Deserialize<OpenPlaceFile>(File.ReadAllText(path), GameDataFiles.Json);
             if (place == null || place.Zones.Count == 0) continue;
             string cells = CellsOf(map, area.Key);
+            // Land the Town Map doesn't draw yet (a further bake, as Kitakami's is) has nothing to light, so no habitat
+            if (cells.Length == 0) continue;
             var own = new OverlayOurs { Land = new List<OursSlot>() };
             foreach (var zone in place.Zones)
             {
