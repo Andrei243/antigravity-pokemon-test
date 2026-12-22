@@ -1167,7 +1167,9 @@
               "BellPost",
               "Forge",
               "PalacePiece",
-              "PalaceHanging"
+              "PalaceHanging",
+              "NurseryBasket",
+              "CaveCart"
             ]
           },
           "x": {
