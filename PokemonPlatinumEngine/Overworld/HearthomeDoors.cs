@@ -114,6 +114,14 @@ public sealed class HearthomeDoors : GymPuzzle
         Apply(map, story);
     }
 
+    /// <summary>The door that leads on and where its sign lies: another draw would make the sign already found a lie.</summary>
+    public override IReadOnlyList<int>? Kept(Map map) => Correct is { } door ? new[] { (int)door, Clue.X, Clue.Y } : null;
+
+    public override void Recall(Map map, IReadOnlyList<int> kept)
+    {
+        if (kept.Count == 3 && Doors.Any(d => (int)d.Sign == kept[0])) Choose(map, (Sign)kept[0], (kept[1], kept[2]));
+    }
+
     /// <summary>Makes a door the way on and every other one the way back to the entrance (tests choose for themselves).</summary>
     public void Choose(Map map, Sign correct, (int X, int Y) clue)
     {

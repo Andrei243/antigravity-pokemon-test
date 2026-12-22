@@ -1513,6 +1513,53 @@ public class UnovaStoryTests
         Assert.Equal(BattleSubway.NoRun, changed.Story.Var(BattleSubway.Vars.State));
     }
 
+    /// <summary>
+    /// A run put down belongs to the Pokémon that rode in it: another in one of their places, or two of them changed
+    /// about, ends it (found 2026-12-22, the fifteenth pass; the places alone were asked, so any three rode on).
+    /// </summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ARunPutDownEndsWithAnotherPokemonInThePlaceOfOneThatRode(bool another)
+    {
+        var game = Rider();
+        game.Answers.AddRange(new[] { 0, 2, 0 });
+        game.TalkTo("single_desk");
+        Assert.True(BattleSubway.CanResume(game.Story, game.Party));
+        var first = game.Party.Members[0];
+        game.Party.RemoveAt(0);
+        game.Party.Insert(0, another ? new Pokemon(PokemonDatabase.Get("Woobat")!, 26) : game.Party.Members[0]);
+        if (!another) game.Party.Members[1] = first;
+        var refused = game.TalkTo("single_desk");
+        Assert.Contains(refused.Transcript, l => l.Text.Contains("can't go on"));
+        Assert.Equal(BattleSubway.NoRun, game.Story.Var(BattleSubway.Vars.State));
+        Assert.Equal(7, game.Story.Var(BattleSubway.Vars.Latest(SubwayTrain.Single)));
+    }
+
+    /// <summary>
+    /// The Driftveil Tournament is fought by the Subway's own command, and beginning it wiped a run waiting at the Gear
+    /// Station, its streak unkept and its sets unpaid (found 2026-12-22, the fifteenth pass).
+    /// </summary>
+    [Fact]
+    public void TheDriftveilTournamentLeavesARunPutDownWaiting()
+    {
+        var game = Rider();
+        game.Answers.AddRange(new[] { 0, 2, 0 });
+        game.TalkTo("single_desk");
+        Assert.Equal(BattleSubway.PutDown, game.Story.Var(BattleSubway.Vars.State));
+
+        game.Answers.Clear();
+        game.Arrive("PokemonWorldTournament", 11, 14);
+        Assert.True(game.Story.Has("FLAG_UNOVA_PWT_FIRST_TOURNAMENT"));
+        Assert.Equal((BattleSubway.PutDown, 7), (game.Story.Var(BattleSubway.Vars.State), game.Story.Var(BattleSubway.Vars.Wins)));
+
+        // Back at the station the run is ridden on from its 8th car
+        game.Arrive("GearStation", 11, 4);
+        var desk = game.TalkTo("single_desk");
+        Assert.Contains(desk.Asked, q => q.Question.Contains("car 8"));
+        Assert.Equal(14, game.Story.Var(BattleSubway.Vars.Best(SubwayTrain.Single)));
+    }
+
     [Fact]
     public void TheSubwaysBoardTellsEachTrainsStreaks()
     {

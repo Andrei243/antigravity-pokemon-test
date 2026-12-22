@@ -60,6 +60,16 @@ public sealed class BlackthornPlatforms : GymPuzzle
 
     public override void Arrive(Map map, StoryState story, Random rng) => Reset();
 
+    /// <summary>Each slab's middle button and its quarter turns: whoever saved on one that has moved stands over lava without it.</summary>
+    public override IReadOnlyList<int> Kept(Map map) => new[] { xs[0], zs[0], rots[0], xs[1], zs[1], rots[1], xs[2], zs[2], rots[2] };
+
+    public override void Recall(Map map, IReadOnlyList<int> kept)
+    {
+        if (kept.Count != 9) return;
+        for (int i = 0; i < 3; i++) (xs[i], zs[i], rots[i]) = (kept[3 * i], kept[3 * i + 1], kept[3 * i + 2] & 3);
+        Moving = null;
+    }
+
     /// <summary>
     /// A tile of lava refuses a step unless a slab's floor lies over it (<c>GymmickCheckCollision_Blackthorn</c>); while a
     /// slab moves nothing is walked anyway.

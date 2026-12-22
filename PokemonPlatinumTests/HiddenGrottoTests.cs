@@ -86,6 +86,32 @@ public class HiddenGrottoTests
         Assert.InRange(filled, 15, 48);
     }
 
+    /// <summary>
+    /// Each stretch of 256 steps is rolled for once: a grotto come to again and again without walking rolled for the same
+    /// steps every time, so stepping in and out of its mouth filled it (found 2026-12-22, the fifteenth pass).
+    /// </summary>
+    [Fact]
+    public void AnEmptyGrottoRollsOnceForTheSameStepsHoweverOftenItIsComeTo()
+    {
+        var grotto = HiddenGrottoes.Get(3)!;
+        int steps = 1000 + HiddenGrottoes.StepsPerRoll + 40;
+        int filled = 0;
+        for (int seed = 0; seed < 200; seed++)
+        {
+            var story = new StoryState();
+            HiddenGrottoes.Visit(story, grotto, 0, new Random(1));
+            HiddenGrottoes.Take(story, grotto, 1000);
+            var rng = new Random(seed);
+            if (HiddenGrottoes.Visit(story, grotto, steps, rng) != null) continue;
+            for (int again = 0; again < 50; again++)
+                if (HiddenGrottoes.Visit(story, grotto, steps, rng) != null) { filled++; break; }
+            // It says nothing until enough has been walked again, and the forty steps past the last roll still count
+            Assert.False(HiddenGrottoes.Rustles(story, grotto, steps));
+            Assert.True(HiddenGrottoes.Rustles(story, grotto, 1000 + 2 * HiddenGrottoes.StepsPerRoll));
+        }
+        Assert.Equal(0, filled);
+    }
+
     [Fact]
     public void EveryGrottosTableIsTheDatasAndItsPokemonHaveAHiddenAbility()
     {

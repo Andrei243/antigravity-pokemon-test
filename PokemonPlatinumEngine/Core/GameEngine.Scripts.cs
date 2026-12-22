@@ -1414,7 +1414,7 @@ public partial class GameEngine
                     game.flow.State = GameState.Shop;
                     // The counter's own stock: the clerk's specialties, or the common list by the badges (plan 06 · R11)
                     game.flow.ShopScreen.Open(game.flow.Map.ShownNameAt(game.flow.Player.GridX, game.flow.Player.GridY),
-                        MartDatabase.Stock(counter ?? subject?.Mart, game.flow.Story.BadgeCount(game.RulesHere.Id)));
+                        MartDatabase.Stock(counter ?? subject?.Mart, Models.BadgeSteps.Of(game.RulesHere.Id, game.flow.Story)));
                     // Easy takes a quarter off what a counter asks (plan 13 · V2)
                     game.flow.ShopScreen.Difficulty = game.flow.Run.Difficulty;
                     // And the Bargain Power in force as it opens (plan 36 · TR7)
@@ -1985,6 +1985,7 @@ public partial class GameEngine
         // ---- Hoenn's secret bases (plan 21 · H10)
 
         public List<StoredDecoration> Decorations => game.flow.Decorations;
+        public SecretBaseSave? SecretBase => game.flow.SecretBase;
         public int SecretBaseAct(string what) => game.SecretBaseAct(what);
 
         // A script's die is rolled on the game's chance, so the harness's runs repeat (plan 01 · M11)

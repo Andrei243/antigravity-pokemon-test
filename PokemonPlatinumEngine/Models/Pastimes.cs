@@ -182,9 +182,24 @@ public sealed class PalParkState
         return true;
     }
 
-    /// <summary>Whether a Pokémon waiting in the park came over from the player's own files (its identity is in the ledger of those that did).</summary>
-    public bool IsMigrant(Pokemon pokemon) =>
+    /// <summary>
+    /// Whether a Pokémon waiting in the park was brought over, and so is the player's and no visitor of the day: it came from
+    /// the player's own files (its identity is in the ledger of those that did), or was moved in from another of this
+    /// game's saves (<see cref="Core.SlotMoves"/>), which enters it in no ledger and moves none without an id of its own. A
+    /// visitor has no id until it is caught.
+    /// </summary>
+    public bool IsMigrant(Pokemon pokemon) => pokemon.Id != Guid.Empty ||
         pokemon.OriginalTrainer is { } trainer && Ledger.HasCome(PalParkLedger.Identity(pokemon.Personality, unchecked((uint)trainer.Id)));
+
+    /// <summary>Those of a save's waiting six that were brought over (<see cref="IsMigrant"/>): the player's own, which no visitor of the day is.</summary>
+    public static IReadOnlyList<Core.SavedPokemonData> BroughtOver(PastimesSave? save)
+    {
+        if (save?.Waiting is not { Count: > 0 } saved) return Array.Empty<Core.SavedPokemonData>();
+        var park = new PalParkState();
+        park.Load(saved);
+        park.Ledger.Load(save.Sources, save.Came);
+        return saved.Where((_, n) => park.IsMigrant(park.waiting[n])).ToList();
+    }
 
     /// <summary>The levels the six visitors come at (plan 03 · D12a): the Battle Zone's grass, 47 to 55.</summary>
     public const int VisitorLowest = 47, VisitorHighest = 55;
@@ -237,7 +252,7 @@ public sealed class PalParkState
     /// </summary>
     public bool Welcome(IReadOnlyList<string> pool, DateTime day, Random chance)
     {
-        // Six that were brought over from the player's own files (plan 08 · P21) wait for their show: no visitors take their place
+        // Six that were brought over, from the player's own files (plan 08 · P21) or another save (P22), wait for their show: no visitors take their place
         if (Show != null || waiting.Any(IsMigrant)) return false;
         var today = VisitorSpecies(pool, day);
         if (Stocked && waiting.Select(p => p.Species.Name).OrderBy(s => s, StringComparer.Ordinal)

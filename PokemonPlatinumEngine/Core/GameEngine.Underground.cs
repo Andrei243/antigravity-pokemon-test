@@ -39,6 +39,8 @@ public partial class GameEngine
     // Whether the trap's button went down this frame, and the keys a trap of smoke is wiped with
     private bool trapTap;
     private readonly HeldKey smokeX = new(), smokeY = new();
+    // The steps of the hand through the smoke not yet taken by one of the trap's frames, as trapTap keeps a tap
+    private int smokeStepX, smokeStepY;
 
     /// <summary>Whose cavern the base's room shows now: null for the player's own.</summary>
     private int? visiting { get => flow.Underground.Visiting; set => flow.Underground.Visiting = value; }
@@ -348,6 +350,7 @@ public partial class GameEngine
         flow.Trap = new TrapEffect(which, fieldRandom);
         flow.TrapFrames = 0f;
         trapTap = false;
+        smokeStepX = smokeStepY = 0;
         flow.Player.ShowBubble(EmoteBubble.Exclaim);
         AudioManager.PlaySound("exclaim");
         ShowNotification(Text.Of("tunnels.trapSprung", ("trap", UndergroundDatabase.TrapShown(which))));
@@ -525,24 +528,23 @@ public partial class GameEngine
             t.Advance(turned: true);
         }
         trapTap |= tap;
-        int dx = 0, dy = 0;
+        // The trap runs thirty frames a second and the picture sixty or more: a press on a frame the trap sits out waits for its next
         if (t.Family == TrapFamily.Smoke)
         {
             int ax = way == Direction.Left ? -1 : way == Direction.Right ? 1 : 0, ay = way == Direction.Up ? -1 : way == Direction.Down ? 1 : 0;
-            dx = keys != null ? ax : smokeX.Advance(dt, InputManager.Axis(GameAction.Left, GameAction.Right), InputManager.Axis(GameAction.Left, GameAction.Right, held: true));
-            dy = keys != null ? ay : smokeY.Advance(dt, InputManager.Axis(GameAction.Up, GameAction.Down), InputManager.Axis(GameAction.Up, GameAction.Down, held: true));
+            // (what a tool says is said of this frame alone)
+            smokeStepX = keys != null ? ax : smokeStepX + smokeX.Advance(dt, InputManager.Axis(GameAction.Left, GameAction.Right), InputManager.Axis(GameAction.Left, GameAction.Right, held: true));
+            smokeStepY = keys != null ? ay : smokeStepY + smokeY.Advance(dt, InputManager.Axis(GameAction.Up, GameAction.Down), InputManager.Axis(GameAction.Up, GameAction.Down, held: true));
         }
         flow.TrapFrames += dt * TrapEffect.FramesPerSecond;
-        bool first = true;
         while (flow.TrapFrames >= 1f && !t.Done)
         {
             flow.TrapFrames -= 1f;
             if (trapTap && t.Family is TrapFamily.Rock or TrapFamily.Bubbles) AudioManager.PlaySound(t.Family == TrapFamily.Rock ? "bump" : "cursor");
-            t.Advance(turned: false, tap: trapTap, held: held, dx: first ? dx * 2 : 0, dy: first ? dy * 2 : 0);
+            t.Advance(turned: false, tap: trapTap, held: held, dx: smokeStepX * 2, dy: smokeStepY * 2);
             trapTap = false;
-            first = false;
+            smokeStepX = smokeStepY = 0;
         }
-        if (dx != 0 || dy != 0) flow.TrapFrames = Math.Max(flow.TrapFrames, 0f);
         if (!t.Done) return;
         flow.Trap = null;
         AudioManager.PlaySound("select");

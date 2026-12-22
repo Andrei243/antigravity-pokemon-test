@@ -53,6 +53,8 @@ public sealed partial class ScriptRunner
             case "begin":
             {
                 var train = Enum.Parse<SubwayTrain>(i.Other, ignoreCase: true);
+                // A run waiting at the Gear Station makes way for this one (a tournament's) and waits again once it ends
+                BattleSubway.SetAside(story);
                 story.SetVar(BattleSubway.Vars.State, 1);
                 story.SetVar(BattleSubway.Vars.Train, (int)train);
                 story.SetVar(BattleSubway.Vars.Wins, 0);
@@ -86,6 +88,7 @@ public sealed partial class ScriptRunner
             case "pause":
                 // Plan 22 · U11: the run put down between two sets, kept as it stands (the streak, the train, the Pokémon)
                 story.SetVar(BattleSubway.Vars.State, BattleSubway.PutDown);
+                BattleSubway.KeepSpecies(story, host.Party);
                 break;
             case "paused":
                 Result = story.Var(BattleSubway.Vars.State) == BattleSubway.PutDown ? 1 : 0;
@@ -136,6 +139,8 @@ public sealed partial class ScriptRunner
                 story.SetVar(BattleSubway.Vars.State, 0);
                 story.SetVar(BattleSubway.Vars.Wins, 0);
                 BattleSubway.KeepSlots(story, Array.Empty<int>());
+                BattleSubway.KeepSpecies(story, host.Party);
+                BattleSubway.TakeBack(story);
                 towerFoes = new List<FrontierOpponent>();
                 subwayBosses = new List<Trainer>();
                 break;

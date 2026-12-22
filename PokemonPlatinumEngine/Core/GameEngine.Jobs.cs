@@ -17,7 +17,7 @@ public partial class GameEngine
 
     internal void OpenJobs()
     {
-        flow.JobsScreen.Open(flow.Jobs, flow.Boxes, flow.Bag, Dice.New(), Here.Id);
+        flow.JobsScreen.Open(flow.Jobs, flow.Boxes, flow.Bag, Dice.New(), Here.Id, CurrentLevelCap());
         flow.State = GameState.Jobs;
     }
 

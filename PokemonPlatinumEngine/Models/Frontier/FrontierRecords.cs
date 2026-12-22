@@ -100,6 +100,8 @@ public sealed class TowerPause
     public TowerMode Mode { get; set; }
     public int NextOpponent { get; set; }
     public List<int> Slots { get; set; } = new();
+    /// <summary>The species entered, in their order, which must still stand in their places; none in a challenge put down before they were kept.</summary>
+    public List<string>? Species { get; set; }
     public List<int> Trainers { get; set; } = new();
     public uint Seed { get; set; }
     public TowerPartner? Partner { get; set; }

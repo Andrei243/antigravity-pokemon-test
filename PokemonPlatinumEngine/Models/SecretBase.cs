@@ -198,6 +198,21 @@ public static class SecretBases
     }
 
     /// <summary>
+    /// The decoration at a place of the PC given for another (plan 43 · LF9's swapper): the one that comes takes the very
+    /// place of the one given, because every room (the home, a room left, a bedroom) names its pieces by their places in
+    /// the PC, and one taken out of the list would turn every piece after it into another. A room the home has left forgets
+    /// where the piece given stood. False, changing nothing, for one that stands somewhere or with no room for the other's kind.
+    /// </summary>
+    public static bool Swap(List<StoredDecoration> store, int slot, int decoration, SecretBaseSave? home = null)
+    {
+        if (slot < 0 || slot >= store.Count || store[slot].Out) return false;
+        if (!HasRoom(store.Where((_, i) => i != slot).ToList(), decoration)) return false;
+        store[slot] = new StoredDecoration { Kind = decoration };
+        foreach (var left in home?.Layouts?.Values ?? Enumerable.Empty<List<PlacedDecoration>>()) left.RemoveAll(p => p.Slot == slot);
+        return true;
+    }
+
+    /// <summary>
     /// A base made at a spot (Emerald's <c>SetPlayerSecretBase</c>, after <c>MoveOutOfSecretBaseFromOutside</c>): the one
     /// before, if any, is emptied, everything in it back in the PC, and the new one is bare.
     /// </summary>

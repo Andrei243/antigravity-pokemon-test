@@ -38,13 +38,24 @@ open world's walk stopped in the gallery, which the bot went round with a Pokéd
 the bot's fault, not the game's), and reading the Z-A Royale's card found its "in three turns" met by a win in the
 fourth (4.13). Both are mended.
 A fourteenth pass on 2026-12-15 carried out the user's rulings of the decisions sheet of 2026-12-14 on the four
-leads that waited for them (A1 to A4): section 1 below is empty since.
+leads that waited for them (A1 to A4): section 1 below was empty after it.
+A fifteenth pass on 2026-12-22 read areas the first hunt had not (the minigames' models, the Underground, the later
+Frontier venues, secret bases, the phone, Apricorns, berries, `Player.cs`, and the small features built since) and
+mended twelve, among them a save that could never be played on (a game saved on a slab of the Blackthorn Gym) and six
+Pokémon lost for good (moved between saves and thrown away by Pal Park): the report's 4.14 to 4.24. One question for the user came of it, section 1's.
 
 ## 1. Wants your ruling or your acceptance
 
 Each of these was read and is true; what the game should do is yours to say.
 
-Nothing, since the fourteenth pass (2026-12-15). The three that stood here were ruled on in the decisions sheet of 2026-12-14 and mended by those rulings: a one-type run boxes an Egg of another type as it is given and the Bug-Catching Contest's catch of another type (2.11, A1 and A2), a door crossed with a trigger is gone through once the trigger's scene ends with the player still in it (2.11, A3; no place of today lays one over the other), and the chunks are drawn in the order of their places (4.8, A4; two shots of 358 moved, by a few pixels each).
+- **Whom a traded Pokémon obeys in a region crossed into** (the fifteenth pass). Obedience is Platinum's: level 10 with
+  no Badge, 30 from two, 50 from four, 70 from six, any with eight, by the Badges of the region the player stands in
+  (plan 07's words). But a region crossed into is played at the levels it is met at (Kanto from 62, Johto from 104, Kalos
+  from 185), so any traded Pokémon of a crossed team disobeys there until the region's eighth Badge, whatever it did for
+  a Champion the day before. Either that is meant, or the steps want mapping by the region's `levels` as its caps are, or
+  a Champion of any region is obeyed everywhere.
+
+The three that stood here before the fourteenth pass (2026-12-15) were ruled on in the decisions sheet of 2026-12-14 and mended by those rulings: a one-type run boxes an Egg of another type as it is given and the Bug-Catching Contest's catch of another type (2.11, A1 and A2), a door crossed with a trigger is gone through once the trigger's scene ends with the player still in it (2.11, A3; no place of today lays one over the other), and the chunks are drawn in the order of their places (4.8, A4; two shots of 358 moved, by a few pixels each).
 
 ## 2. Real, read, and more than the pass had time for
 

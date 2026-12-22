@@ -79,6 +79,48 @@ public class NewGamePlusTests
         Assert.True(NewGamePlus.Offered(full));
     }
 
+    /// <summary>
+    /// The player's Pokémon that are in no box and on no team come along too (found 2026-12-22, the fifteenth pass): away on
+    /// a job, riding in the Stroll Counter or caught on its way, and the team a Bug-Catching Contest set aside.
+    /// </summary>
+    [Fact]
+    public void WhoeverIsAwayComesAlongToo()
+    {
+        static SavedPokemonData Of(string species) => SavedPokemonData.FromPokemon(new Pokemon(PokemonDatabase.Get(species)!, 20));
+        var save = Finished();
+        save.Jobs = new List<Job> { new() { Pokemon = Of("Bidoof"), Kind = JobKind.Errand, Hours = 8 } };
+        save.Stroll = new StrollSave { Pokemon = Of("Starly"), Caught = { Of("Shinx") } };
+        save.BugContest = new BugContestSave { Team = { null, Of("Kricketot") }, Caught = Of("Scyther") };
+        Assert.Equal(new[] { "Bidoof", "Kricketot", "Scyther", "Shinx", "Starly", "Torterra" }, NewGamePlus.ToBox(save).Select(p => p.SpeciesName).Order());
+    }
+
+    /// <summary>
+    /// Nobody the finished save holds is left behind: whoever <see cref="SlotMoves.Held"/> finds in it goes into the boxes,
+    /// is in them already, or is kept as it was for want of a place. The day's visitors of Pal Park are nobody's.
+    /// </summary>
+    [Fact]
+    public void WhoeverTheSaveHoldsIsCarried()
+    {
+        static SavedPokemonData Of(string species, bool own = true) =>
+            SavedPokemonData.FromPokemon(new Pokemon(PokemonDatabase.Get(species)!, 20) { Id = own ? Guid.NewGuid() : Guid.Empty });
+        var save = Finished();
+        save.Party = new() { Of("Torterra"), Of("Luxray") };
+        save.Boxes = new SavedBoxes { Boxes = { new SavedBox { Name = "BOX 1", Pokemon = { new SavedBoxedPokemon { Slot = 0, Pokemon = Of("Bibarel") } } } } };
+        save.DayCare = new DayCareSave { Places = { new SavedDayCarePlace { Pokemon = Of("Ditto") }, null } };
+        save.Jobs = new List<Job> { new() { Pokemon = Of("Bidoof"), Kind = JobKind.Errand, Hours = 8 } };
+        save.Stroll = new StrollSave { Pokemon = Of("Starly"), Caught = { Of("Shinx") } };
+        save.BugContest = new BugContestSave { Team = { null, Of("Kricketot") }, Caught = Of("Scyther") };
+        save.HeldAside = new() { Of("Magikarp") };
+        save.Pastimes = new PastimesSave { Waiting = new() { Of("Pikachu"), Of("Eevee"), Of("Mew"), Of("Abra"), Of("Gastly"), Of("Onix") } };
+
+        var carried = NewGamePlus.ToBox(save).Concat(SlotMoves.Boxed(save).Select(b => b.Place.Pokemon)).Concat(save.HeldAside).ToList();
+        Assert.Equal(SlotMoves.Held(save).Order(), carried.Select(p => p.Id!.Value).Order());
+
+        int without = NewGamePlus.ToBox(save).Count - 6;
+        save.Pastimes.Waiting = new() { Of("Pikachu", own: false), Of("Eevee", own: false) };
+        Assert.Equal(without, NewGamePlus.ToBox(save).Count);
+    }
+
     [Fact]
     public void TheRunStateKeepsItsClearsAndWritesNoneForAFirstJourney()
     {

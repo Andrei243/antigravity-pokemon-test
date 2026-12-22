@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using PokemonPlatinumEngine.Story;
 
 namespace PokemonPlatinumEngine.Overworld;
@@ -87,6 +88,14 @@ public sealed class PastoriaWater : GymPuzzle
 
     /// <summary>The room's own script lays it out with the green pressed, the water at two (<c>PastoriaGym_Init</c>).</summary>
     public override void Arrive(Map map, StoryState story, Random rng) => Settle(Button.Green);
+
+    /// <summary>The button pressed last, whose level the water has come to or is on its way to.</summary>
+    public override IReadOnlyList<int> Kept(Map map) => new[] { (int)Pressed };
+
+    public override void Recall(Map map, IReadOnlyList<int> kept)
+    {
+        if (kept.Count == 1 && Enum.IsDefined((Button)kept[0])) Settle((Button)kept[0]);
+    }
 
     /// <summary>The water and its floor at a button's level at once.</summary>
     public void Settle(Button button)

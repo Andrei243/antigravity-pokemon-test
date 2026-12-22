@@ -182,6 +182,13 @@ public class SaveData
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public SavedOpenPlace? OpenPlace { get; set; }
 
+    /// <summary>
+    /// What the player had moved in the room or on the map stood in: a Gym's puzzle and the boulders pushed
+    /// (<see cref="SavedRoom"/>). Null where nothing was, and in every save from before 2026-12-22, so no version was raised.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public SavedRoom? Room { get; set; }
+
     /// <summary>How the player was getting about: a save made while surfing loads out on the water.</summary>
     public PokemonPlatinumEngine.Overworld.TravelMode Travel { get; set; }
 

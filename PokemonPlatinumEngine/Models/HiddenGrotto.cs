@@ -70,7 +70,7 @@ public static class HiddenGrottoes
         public const string Current = "VAR_UNOVA_GROTTO";
         /// <summary>What a grotto holds: 0 before it was ever come to, an entry of its table plus one, or <see cref="Empty"/>.</summary>
         public static string Content(int id) => $"VAR_UNOVA_GROTTO_{id}";
-        /// <summary>The player's steps (<see cref="Pastimes.Steps"/>) when a grotto was emptied.</summary>
+        /// <summary>The player's steps (<see cref="Pastimes.Steps"/>) when a grotto was emptied, or those its refills have been rolled for since.</summary>
         public static string EmptiedAt(int id) => $"VAR_UNOVA_GROTTO_{id}_STEPS";
     }
 
@@ -112,7 +112,11 @@ public static class HiddenGrottoes
         }
         else if (content == Empty)
         {
-            int rolls = Math.Min(MostRolls, Math.Max(0, steps - story.Var(Vars.EmptiedAt(grotto.Id))) / StepsPerRoll);
+            int walked = Math.Max(0, steps - story.Var(Vars.EmptiedAt(grotto.Id)));
+            int rolls = Math.Min(MostRolls, walked / StepsPerRoll);
+            // The steps rolled for are spent, whatever came of it: come to again without walking, nothing is rolled (the
+            // steps past the last roll go on counting)
+            if (rolls > 0) story.SetVar(Vars.EmptiedAt(grotto.Id), steps - walked % StepsPerRoll);
             for (int n = 0; n < rolls; n++)
             {
                 if (rng.Next(100) >= RefillChance) continue;
