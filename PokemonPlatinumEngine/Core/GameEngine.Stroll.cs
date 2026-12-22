@@ -20,6 +20,9 @@ public partial class GameEngine
     // What the last `stroll back` delivered: the Pokémon met and the things found
     private int strollCaughtBack, strollFoundBack;
 
+    // The Pokémon of the last `stroll back` that grew a level: its evolution plays once the PC has said it is back
+    private Pokemon? strollGrown;
+
     /// <summary>Opens the counter's screen.</summary>
     private void OpenStroll(bool fromBag)
     {
@@ -62,6 +65,7 @@ public partial class GameEngine
             case "back":
             {
                 strollCaughtBack = strollFoundBack = 0;
+                strollGrown = null;
                 // Its own Pokémon first, and only with a place for it in the boxes: nothing leaves the counter that
                 // has nowhere to go (3: the boxes are full, and everything stays where it is)
                 if (save.Pokemon != null && flow.Boxes.Free <= 0) return new(3, save.Pokemon.ToPokemon().DisplayName);
@@ -82,12 +86,17 @@ public partial class GameEngine
                     if (ItemDatabase.Get(item) is { } data) { flow.Bag.AddItem(data, 1); strollFoundBack++; }
                 GiveIds();
                 if (paid == null) return new(0);
-                var answer = new StrollAnswer(1, paid.Pokemon.DisplayName, paid.Strides);
-                // A level of the stroll's lets it evolve, as a job's does: the scene plays, and the script goes on after it
-                if (paid.LevelsGained > 0) PlayEvolutions(FindEvolutions(new[] { paid.Pokemon }, EvolutionTrigger.LevelUp, cancellable: true, boxed: true), GameState.Overworld);
-                return answer;
+                strollGrown = paid.LevelsGained > 0 ? paid.Pokemon : null;
+                return new(1, paid.Pokemon.DisplayName, paid.Strides);
             }
             case "caught":
+                // Its line has been read ("came back from its stroll"): a level of the stroll's lets it evolve now, as a job's
+                // does from the board, and the script goes on after the scene
+                if (strollGrown is { } grown)
+                {
+                    strollGrown = null;
+                    PlayEvolutions(FindEvolutions(new[] { grown }, EvolutionTrigger.LevelUp, cancellable: true, boxed: true), GameState.Overworld);
+                }
                 return new(strollCaughtBack, "", strollCaughtBack);
             case "found":
                 return new(strollFoundBack, "", strollFoundBack);

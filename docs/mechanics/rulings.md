@@ -12436,8 +12436,8 @@ session's instruction although the plan's decision 6 kept it optional.
   cap in force (`GameEngine.CurrentLevelCap`), and a point of friendship every ten strides, twenty at most. **Nothing
   leaves the counter that has nowhere to go**: with the boxes full it keeps everything (the script says so), its own
   Pokémon is stored before what it met, and what finds no place waits for the next PC.
-- **A level gained on a stroll** that lets its Pokémon evolve plays the evolution at the PC, before the PC's line, as a job's
-  does from the board; and a Pokémon met on a course belongs to its course's region (`Pokemon.Region`), whichever region's
+- **A level gained on a stroll** that lets its Pokémon evolve plays the evolution at the PC, once the PC has said that it is back, as a
+  job's does from the board; and a Pokémon met on a course belongs to its course's region (`Pokemon.Region`), whichever region's
   PC it reaches the boxes at (both since 2026-12-22).
 
 ## The card-flip game (2026-11-12, plan 42 · PS3)

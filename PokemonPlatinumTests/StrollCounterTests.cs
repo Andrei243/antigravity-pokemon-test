@@ -315,6 +315,7 @@ public class StrollCounterTests
             Assert.True(StrollCounter.Put(game.Stroll, ready, "sinnoh_meadow"));
             for (int i = 0; i < 20 * StrollCounter.StridesToALevel; i++) StrollCounter.Step(game.Stroll);
             Assert.Equal(1, game.StrollAct("back").Result);
+            game.StrollAct("caught");
             for (int i = 0; i < 60 * 60 && !(game.State == GameState.Overworld && i > 60); i++)
             {
                 InputManager.Feed(i % 20 == 0 ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None);

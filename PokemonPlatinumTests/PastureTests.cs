@@ -388,6 +388,62 @@ public class PastureTests
     }
 
     [Fact]
+    public void AStrollsLevelEvolvesItsPokemonInTheMiddleOfThePCsScriptWhichGoesOnAfterTheScene()
+    {
+        var paths = SavePaths.Current;
+        var (engine, game, _) = NewGame();
+        try
+        {
+            game.Bag.AddItem(ItemDatabase.Get(StrollCounter.Item)!, 1);
+            Assert.True(StrollCounter.Put(game.Stroll, new Pokemon(PokemonDatabase.Get("Starly")!, 13), "sinnoh_meadow"));
+            for (int i = 0; i < StrollCounter.StepsPerStride * StrollCounter.StridesToALevel; i++) StrollCounter.Step(game.Stroll);
+            game.Stroll.Found.Add("Great Ball");
+            game.Interact();
+            // What is told and shown, in order: a line's first words, or the scene
+            var seen = new List<string>();
+            for (int i = 0; i < 60 * 120 && (engine.ScriptRunning || game.State != GameState.Overworld); i++)
+            {
+                if (game.State == GameState.Evolution)
+                {
+                    if (seen.LastOrDefault() != "evolution") seen.Add("evolution");
+                    InputManager.Feed(i % 20 == 0 ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None);
+                }
+                else
+                {
+                    InputManager.Feed(ActionFrame.None);
+                    if (engine.Choice.IsOpen && engine.Choice.Shown >= 0.99f)
+                    {
+                        var options = engine.Choice.Options.ToList();
+                        int pick = options.IndexOf("STROLL COUNTER");
+                        if (pick < 0) pick = options.FindIndex(o => o.Equals("NO", StringComparison.OrdinalIgnoreCase));
+                        for (int k = 0; k < pick; k++) engine.Choice.Move(1);
+                        engine.Choice.Confirm();
+                    }
+                    else if (game.Dialogue.IsActive && !game.Dialogue.IsQuestion)
+                    {
+                        game.Dialogue.FinishLine();
+                        if (game.Dialogue.CurrentLine is var line && seen.LastOrDefault() != line) seen.Add(line);
+                        game.Dialogue.Advance();
+                    }
+                }
+                engine.Update(1f / 60f);
+            }
+            Assert.False(engine.ScriptRunning);
+            int back = seen.FindIndex(s => s.StartsWith("Starly came back", StringComparison.Ordinal)), scene = seen.IndexOf("evolution"),
+                found = seen.FindIndex(s => s.Contains("things found", StringComparison.Ordinal));
+            Assert.True(back >= 0 && scene > back && found > scene, string.Join(" / ", seen));
+            Assert.Contains(game.Boxes.All, p => p.Species.Name == "Staravia" && p.Level == 14);
+            Assert.Null(game.Stroll.Pokemon);
+        }
+        finally
+        {
+            InputManager.Feed(null);
+            SavePaths.Current = paths;
+            Ruleset.Use(RulesPreset.Platinum);
+        }
+    }
+
+    [Fact]
     public void AJobsLevelEvolvesThePokemonBroughtBackFromTheBoard()
     {
         var paths = SavePaths.Current;
