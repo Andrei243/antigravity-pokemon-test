@@ -1,0 +1,89 @@
+{
+  "people": {
+    "glaseado_coach": {
+      "name": {
+        "en": [
+          "Coach"
+        ],
+        "text": [
+          "Antrenorul"
+        ]
+      }
+    },
+    "student_iker": {
+      "dialog": {
+        "en": [
+          "I came up here to train. Mostly I've been training my shivering. Battle me!",
+          "My Pokémon are fine. It's my fingers that froze."
+        ],
+        "text": [
+          "Am venit aici să mă antrenez. Mai ales mi-am antrenat tremuratul. Luptă cu mine!",
+          "Pokémonii mei sunt bine. Degetele mele au înghețat."
+        ]
+      },
+      "before": {
+        "en": [
+          "I came up here to train. Mostly I've been training my shivering. Battle me!"
+        ],
+        "text": [
+          "Am venit aici să mă antrenez. Mai ales mi-am antrenat tremuratul. Luptă cu mine!"
+        ]
+      },
+      "after": {
+        "en": [
+          "My Pokémon are fine. It's my fingers that froze."
+        ],
+        "text": [
+          "Pokémonii mei sunt bine. Degetele mele au înghețat."
+        ]
+      }
+    },
+    "student_aitana": {
+      "dialog": {
+        "en": [
+          "Montenevera's that way, and the gym's at the top. Either way, you go through me first!",
+          "Off you go, then. Mind the ice."
+        ],
+        "text": [
+          "Montenevera e într-acolo, iar sala e în vârf. Oricum, mai întâi treci prin mine!",
+          "Hai, du-te. Ai grijă la gheață."
+        ]
+      },
+      "before": {
+        "en": [
+          "Montenevera's that way, and the gym's at the top. Either way, you go through me first!"
+        ],
+        "text": [
+          "Montenevera e într-acolo, iar sala e în vârf. Oricum, mai întâi treci prin mine!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Off you go, then. Mind the ice."
+        ],
+        "text": [
+          "Hai, du-te. Ai grijă la gheață."
+        ]
+      }
+    },
+    "glaseado_skier": {
+      "name": {
+        "en": [
+          "Skier"
+        ],
+        "text": [
+          "Schiorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Grusha's test is the run down that slope. Three gates, in order, and he notices if you skip one. Trust me."
+        ],
+        "text": [
+          "Proba lui Grusha e coborârea pe pârtia aceea. Trei porți, în ordine, și el observă dacă sari una. Crede-mă."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

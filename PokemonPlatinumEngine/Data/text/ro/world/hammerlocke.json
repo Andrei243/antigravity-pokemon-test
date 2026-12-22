@@ -1,0 +1,105 @@
+{
+  "people": {
+    "leon_hammerlocke": {
+      "name": {
+        "en": [
+          "Leon"
+        ],
+        "text": [
+          "Leon"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The vault's open to anyone with an interest in Galar's history. Sonia's up there more often than not."
+        ],
+        "text": [
+          "Bolta e deschisă oricui se interesează de istoria Galarului. Sonia e acolo sus mai tot timpul."
+        ]
+      }
+    },
+    "hop_hammerlocke": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Route 6 is out of the west gate. Stow-on-Side's at the top of it!"
+        ],
+        "text": [
+          "Traseul 6 pleacă din poarta de vest. Stow-on-Side e la capătul lui!"
+        ]
+      }
+    },
+    "stadium_staffer": {
+      "name": {
+        "en": [
+          "League Staff"
+        ],
+        "text": [
+          "Personalul Ligii"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Hammerlocke Stadium is Raihan's. He takes on challengers who've won seven badges and not one fewer."
+        ],
+        "text": [
+          "Stadionul din Hammerlocke e al lui Raihan. Primește provocatori care au câștigat șapte insigne, nici una mai puțin."
+        ]
+      }
+    },
+    "hammerlocke_station_staff": {
+      "name": {
+        "en": [
+          "Station Staff"
+        ],
+        "text": [
+          "Personalul gării"
+        ]
+      }
+    },
+    "hammerlocke_gentleman": {
+      "name": {
+        "en": [
+          "Gentleman"
+        ],
+        "text": [
+          "Gentlemanul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "These walls have stood a thousand years. The vault at their heart holds the tapestries of the Darkest Day."
+        ],
+        "text": [
+          "Zidurile astea stau de o mie de ani. Bolta din inima lor păstrează tapiseriile Zilei Celei Mai Întunecate."
+        ]
+      }
+    },
+    "hammerlocke_lass": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Domnișoara"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Every train in Galar runs through Hammerlocke. You can get anywhere from here!"
+        ],
+        "text": [
+          "Fiecare tren din Galar trece prin Hammerlocke. De aici poți ajunge oriunde!"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

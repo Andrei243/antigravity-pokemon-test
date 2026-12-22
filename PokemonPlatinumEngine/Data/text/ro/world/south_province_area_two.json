@@ -1,0 +1,33 @@
+{
+  "people": {
+    "student_iris": {
+      "dialog": {
+        "en": [
+          "Cortondo's just down this road! I'm warming up before I take on Katy's gym. You'll do nicely!",
+          "Hmm. Maybe I'll warm up a bit longer."
+        ],
+        "text": [
+          "Cortondo e chiar în josul drumului ăsta! Mă încălzesc înainte să-i iau sala lui Katy. O să-mi fii bun!",
+          "Hmm. Poate mă mai încălzesc puțin."
+        ]
+      },
+      "before": {
+        "en": [
+          "Cortondo's just down this road! I'm warming up before I take on Katy's gym. You'll do nicely!"
+        ],
+        "text": [
+          "Cortondo e chiar în josul drumului ăsta! Mă încălzesc înainte să-i iau sala lui Katy. O să-mi fii bun!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Hmm. Maybe I'll warm up a bit longer."
+        ],
+        "text": [
+          "Hmm. Poate mă mai încălzesc puțin."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

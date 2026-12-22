@@ -1,0 +1,51 @@
+{
+  "people": {
+    "student_rosa": {
+      "dialog": {
+        "en": [
+          "Nobody comes through this cavern without a battle. Well, I say nobody. You're the first in a week!",
+          "The town's just ahead. Tulip will want your photo."
+        ],
+        "text": [
+          "Nimeni nu trece prin peștera asta fără o luptă. Adică, nimeni. Tu ești primul din ultima săptămână!",
+          "Orașul e chiar în față. Tulip va vrea să-ți facă o poză."
+        ]
+      },
+      "before": {
+        "en": [
+          "Nobody comes through this cavern without a battle. Well, I say nobody. You're the first in a week!"
+        ],
+        "text": [
+          "Nimeni nu trece prin peștera asta fără o luptă. Adică, nimeni. Tu ești primul din ultima săptămână!"
+        ]
+      },
+      "after": {
+        "en": [
+          "The town's just ahead. Tulip will want your photo."
+        ],
+        "text": [
+          "Orașul e chiar în față. Tulip va vrea să-ți facă o poză."
+        ]
+      }
+    },
+    "alfornada_elder": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrânul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Those pillars were a temple once, before anyone wrote down when. We keep the grass off them. It seems polite."
+        ],
+        "text": [
+          "Stâlpii aceia au fost cândva un templu, înainte să noteze cineva când. Noi ținem iarba departe de ei. Parcă e politicos."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

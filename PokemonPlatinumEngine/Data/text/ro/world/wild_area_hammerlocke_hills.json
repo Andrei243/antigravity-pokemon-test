@@ -1,0 +1,51 @@
+{
+  "people": {
+    "hills_hiker": {
+      "dialog": {
+        "en": [
+          "The hills look gentle, but the Pokémon up here are a cut above the south's. Mind yourself!",
+          "A cut above, I said. I didn't mean you."
+        ],
+        "text": [
+          "Dealurile par blânde, dar Pokémonii de aici sunt o treaptă peste cei din sud. Ai grijă!",
+          "O treaptă peste, am zis. Nu la tine mă refeream."
+        ]
+      },
+      "before": {
+        "en": [
+          "The hills look gentle, but the Pokémon up here are a cut above the south's. Mind yourself!"
+        ],
+        "text": [
+          "Dealurile par blânde, dar Pokémonii de aici sunt o treaptă peste cei din sud. Ai grijă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "A cut above, I said. I didn't mean you."
+        ],
+        "text": [
+          "O treaptă peste, am zis. Nu la tine mă refeream."
+        ]
+      }
+    },
+    "hills_watt_trader": {
+      "name": {
+        "en": [
+          "Camper"
+        ],
+        "text": [
+          "Campistul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Hammerlocke's the heart of Galar. Every train in the region runs through its station, and the Champion's office is in the vault."
+        ],
+        "text": [
+          "Hammerlocke e inima Galarului. Fiecare tren din regiune trece prin gara lui, iar biroul Campionului e în boltă."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

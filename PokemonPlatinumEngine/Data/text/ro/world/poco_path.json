@@ -1,0 +1,79 @@
+{
+  "people": {
+    "nemona_lighthouse": {
+      "name": {
+        "en": [
+          "Nemona"
+        ],
+        "text": [
+          "Nemona"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Over here! There's no better view of Paldea than from this lighthouse."
+        ],
+        "text": [
+          "Pe aici! Nu există vedere mai bună asupra Paldeei decât de la farul ăsta."
+        ]
+      }
+    },
+    "arven_lighthouse": {
+      "name": {
+        "en": [
+          "Arven"
+        ],
+        "text": [
+          "Arven"
+        ]
+      }
+    },
+    "mabosstiff_lighthouse": {
+      "name": {
+        "en": [
+          "Mabosstiff"
+        ],
+        "text": [
+          "Mabosstiff"
+        ]
+      }
+    },
+    "poco_hiker": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumețul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Follow this path north and you'll come to Los Platos. Mesagoza's a fair walk past that, up the long rise."
+        ],
+        "text": [
+          "Urmează poteca spre nord și ajungi la Los Platos. Mesagoza e la o plimbare bună dincolo de el, pe urcușul lung."
+        ]
+      }
+    },
+    "poco_beachcomber": {
+      "name": {
+        "en": [
+          "Beachcomber"
+        ],
+        "text": [
+          "Cutreierătorul de plajă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "You can only get down here by the old track to the north. Mind the cave in the cliff: something big lives in it."
+        ],
+        "text": [
+          "Aici jos se ajunge doar pe vechea potecă din nord. Ai grijă la peștera din stâncă: trăiește ceva mare în ea."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

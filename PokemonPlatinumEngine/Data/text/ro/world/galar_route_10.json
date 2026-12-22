@@ -1,0 +1,71 @@
+{
+  "people": {
+    "route10_station_staff": {
+      "name": {
+        "en": [
+          "Station Staff"
+        ],
+        "text": [
+          "Personalul gării"
+        ]
+      }
+    },
+    "route10_hiker": {
+      "dialog": {
+        "en": [
+          "The line's buried past the station every winter. Every winter I walk it, and every winter I battle!",
+          "Walked into that one, didn't I."
+        ],
+        "text": [
+          "Linia e îngropată în zăpadă după gară în fiecare iarnă. În fiecare iarnă o străbat și în fiecare iarnă lupt!",
+          "Direct în capcană, nu-i așa."
+        ]
+      },
+      "before": {
+        "en": [
+          "The line's buried past the station every winter. Every winter I walk it, and every winter I battle!"
+        ],
+        "text": [
+          "Linia e îngropată în zăpadă după gară în fiecare iarnă. În fiecare iarnă o străbat și în fiecare iarnă lupt!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Walked into that one, didn't I."
+        ],
+        "text": [
+          "Direct în capcană, nu-i așa."
+        ]
+      }
+    },
+    "route10_beauty": {
+      "dialog": {
+        "en": [
+          "Wyndon's just past the gate. Nobody walks into the capital without getting past me first!",
+          "Go on, then. The capital's yours."
+        ],
+        "text": [
+          "Wyndon e chiar după poartă. Nimeni nu intră în capitală fără să treacă de mine!",
+          "Hai, mergi. Capitala e a ta."
+        ]
+      },
+      "before": {
+        "en": [
+          "Wyndon's just past the gate. Nobody walks into the capital without getting past me first!"
+        ],
+        "text": [
+          "Wyndon e chiar după poartă. Nimeni nu intră în capitală fără să treacă de mine!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Go on, then. The capital's yours."
+        ],
+        "text": [
+          "Hai, mergi. Capitala e a ta."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

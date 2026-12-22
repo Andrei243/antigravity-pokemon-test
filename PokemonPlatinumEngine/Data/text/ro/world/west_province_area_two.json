@@ -1,0 +1,33 @@
+{
+  "people": {
+    "student_pablo": {
+      "dialog": {
+        "en": [
+          "I'm on my way to the auction in Porto Marinada. A win first, for luck!",
+          "So much for luck. I'd better not bid on anything today."
+        ],
+        "text": [
+          "Merg la licitația din Porto Marinada. Mai întâi o victorie, pentru noroc!",
+          "Cam atât cu norocul. Mai bine nu licitez nimic azi."
+        ]
+      },
+      "before": {
+        "en": [
+          "I'm on my way to the auction in Porto Marinada. A win first, for luck!"
+        ],
+        "text": [
+          "Merg la licitația din Porto Marinada. Mai întâi o victorie, pentru noroc!"
+        ]
+      },
+      "after": {
+        "en": [
+          "So much for luck. I'd better not bid on anything today."
+        ],
+        "text": [
+          "Cam atât cu norocul. Mai bine nu licitez nimic azi."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

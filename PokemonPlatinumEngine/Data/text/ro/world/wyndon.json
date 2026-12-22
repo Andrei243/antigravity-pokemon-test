@@ -1,0 +1,123 @@
+{
+  "people": {
+    "wyndon_station_staff": {
+      "name": {
+        "en": [
+          "Station Staff"
+        ],
+        "text": [
+          "Personalul gării"
+        ]
+      }
+    },
+    "leon_wyndon": {
+      "name": {
+        "en": [
+          "Leon"
+        ],
+        "text": [
+          "Leon"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The Cup's at the stadium, straight up the avenue. Rest up first, Champion-to-be."
+        ],
+        "text": [
+          "Cupa e la stadion, drept pe bulevard. Odihnește-te mai întâi, viitor Campion."
+        ]
+      }
+    },
+    "hop_wyndon": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Wyndon! The whole city's here for the Cup. I can hardly stand still!"
+        ],
+        "text": [
+          "Wyndon! Tot orașul e aici pentru Cupă. Abia pot sta locului!"
+        ]
+      }
+    },
+    "wyndon_staffer": {
+      "name": {
+        "en": [
+          "League Staff"
+        ],
+        "text": [
+          "Personalul Ligii"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The Champion Cup is fought in Wyndon Stadium. Challengers with all eight badges are let straight in."
+        ],
+        "text": [
+          "Cupa Campionilor se dispută pe Stadionul Wyndon. Provocatorii cu toate cele opt insigne intră direct."
+        ]
+      }
+    },
+    "tower_guard": {
+      "name": {
+        "en": [
+          "Macro Cosmos Staff"
+        ],
+        "text": [
+          "Personalul Macro Cosmos"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Rose Tower is Macro Cosmos's. The Energy Plant at the top keeps all of Galar's lights on."
+        ],
+        "text": [
+          "Turnul Rose e al Macro Cosmos. Uzina de energie din vârf ține aprinse toate luminile Galarului."
+        ]
+      }
+    },
+    "wyndon_gentleman": {
+      "name": {
+        "en": [
+          "Gentleman"
+        ],
+        "text": [
+          "Gentlemanul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Every year the whole of Galar comes to Wyndon for the Cup. And every year Leon wins it."
+        ],
+        "text": [
+          "În fiecare an tot Galarul vine la Wyndon pentru Cupă. Și în fiecare an o câștigă Leon."
+        ]
+      }
+    },
+    "wyndon_lass": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Domnișoara"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The sky's gone such a strange colour... is that meant to be part of the show?"
+        ],
+        "text": [
+          "Cerul a luat o culoare atât de ciudată... face parte din spectacol?"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

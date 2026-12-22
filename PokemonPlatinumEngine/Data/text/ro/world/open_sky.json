@@ -1,0 +1,61 @@
+{
+  "people": {
+    "titan_bombirdier": {
+      "name": {
+        "en": [
+          "Bombirdier"
+        ],
+        "text": [
+          "Bombirdier"
+        ]
+      }
+    },
+    "titan_bombirdier_den": {
+      "name": {
+        "en": [
+          "Bombirdier"
+        ],
+        "text": [
+          "Bombirdier"
+        ]
+      }
+    },
+    "arven_open_sky": {
+      "name": {
+        "en": [
+          "Arven"
+        ],
+        "text": [
+          "Arven"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Sour Herba Mystica. Good for the sandwich, and for your ride."
+        ],
+        "text": [
+          "Herba Mystica acră. Bună pentru sandviș și pentru călătorie."
+        ]
+      }
+    },
+    "open_sky_birdwatcher": {
+      "name": {
+        "en": [
+          "Birdwatcher"
+        ],
+        "text": [
+          "Observatorul de păsări"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Something huge keeps dropping rocks on this gully from the sky. I've never been so excited to hide."
+        ],
+        "text": [
+          "Ceva uriaș tot aruncă pietre din cer peste râpa asta. N-am fost niciodată mai încântat să mă ascund."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

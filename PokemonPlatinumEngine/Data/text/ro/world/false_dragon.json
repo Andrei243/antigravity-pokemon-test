@@ -1,0 +1,61 @@
+{
+  "people": {
+    "titan_tatsugiri": {
+      "name": {
+        "en": [
+          "Tatsugiri"
+        ],
+        "text": [
+          "Tatsugiri"
+        ]
+      }
+    },
+    "titan_dondozo": {
+      "name": {
+        "en": [
+          "Dondozo"
+        ],
+        "text": [
+          "Dondozo"
+        ]
+      }
+    },
+    "arven_false_dragon": {
+      "name": {
+        "en": [
+          "Arven"
+        ],
+        "text": [
+          "Arven"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Sweet Herba Mystica. That's all five flavours."
+        ],
+        "text": [
+          "Herba Mystica dulce. Sunt toate cele cinci arome."
+        ]
+      }
+    },
+    "false_dragon_fisherman": {
+      "name": {
+        "en": [
+          "Fisherman"
+        ],
+        "text": [
+          "Pescarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Every time I cast, a little orange thing on the far shore glares at me. Then the lake glares at me too."
+        ],
+        "text": [
+          "De fiecare dată când arunc undița, ceva portocaliu de pe malul celălalt se uită urât la mine. Apoi se uită urât și lacul."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

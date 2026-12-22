@@ -1,0 +1,33 @@
+{
+  "people": {
+    "student_bruno": {
+      "dialog": {
+        "en": [
+          "Artazon's gym leader sculpts! I want him to make one of me. A battle first, though!",
+          "I'll just have to settle for a sketch."
+        ],
+        "text": [
+          "Liderul din Artazon sculptează! Vreau să facă una și cu mine. Dar mai întâi o luptă!",
+          "Va trebui să mă mulțumesc cu o schiță."
+        ]
+      },
+      "before": {
+        "en": [
+          "Artazon's gym leader sculpts! I want him to make one of me. A battle first, though!"
+        ],
+        "text": [
+          "Liderul din Artazon sculptează! Vreau să facă una și cu mine. Dar mai întâi o luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "I'll just have to settle for a sketch."
+        ],
+        "text": [
+          "Va trebui să mă mulțumesc cu o schiță."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

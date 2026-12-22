@@ -1,0 +1,33 @@
+{
+  "people": {
+    "dusty_bowl_backpacker": {
+      "dialog": {
+        "en": [
+          "When the dust comes up you can't see your own boots. The Pokémon here love it.",
+          "Lost in the dust, that's what I was."
+        ],
+        "text": [
+          "Când se ridică praful, nu-ți mai vezi nici ghetele. Pokémonilor de aici le place.",
+          "Pierdut în praf, asta am fost."
+        ]
+      },
+      "before": {
+        "en": [
+          "When the dust comes up you can't see your own boots. The Pokémon here love it."
+        ],
+        "text": [
+          "Când se ridică praful, nu-ți mai vezi nici ghetele. Pokémonilor de aici le place."
+        ]
+      },
+      "after": {
+        "en": [
+          "Lost in the dust, that's what I was."
+        ],
+        "text": [
+          "Pierdut în praf, asta am fost."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

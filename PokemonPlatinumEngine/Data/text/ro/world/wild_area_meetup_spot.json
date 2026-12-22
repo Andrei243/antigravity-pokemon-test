@@ -1,0 +1,53 @@
+{
+  "people": {
+    "wild_area_attendant": {
+      "name": {
+        "en": [
+          "Station Attendant"
+        ],
+        "text": [
+          "Funcționarul gării"
+        ]
+      }
+    },
+    "hop_wildarea": {
+      "name": {
+        "en": [
+          "Hop"
+        ],
+        "text": [
+          "Hop"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Motostoke's straight north, past both lakes. Mind the strong ones: if a Pokémon looks too big for your Poké Balls, it is!"
+        ],
+        "text": [
+          "Motostoke e drept spre nord, după ambele lacuri. Ferește-te de cei puternici: dacă un Pokémon pare prea mare pentru Poké Ball-urile tale, așa și e!"
+        ]
+      }
+    },
+    "watt_trader": {
+      "name": {
+        "en": [
+          "Watt Trader"
+        ],
+        "text": [
+          "Negustorul de Watt"
+        ]
+      }
+    },
+    "ball_guy": {
+      "name": {
+        "en": [
+          "Ball Guy"
+        ],
+        "text": [
+          "Tipul cu Ball-uri"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

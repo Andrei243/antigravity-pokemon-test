@@ -1,0 +1,81 @@
+{
+  "people": {
+    "student_marta": {
+      "dialog": {
+        "en": [
+          "My breath's turning to clouds already. A battle will warm us both up!",
+          "Well, I'm warm now. Mostly from embarrassment."
+        ],
+        "text": [
+          "Răsuflarea mi s-a făcut deja nori! O luptă ne va încălzi pe amândoi!",
+          "Ei bine, acum mi-e cald. Mai ales de rușine."
+        ]
+      },
+      "before": {
+        "en": [
+          "My breath's turning to clouds already. A battle will warm us both up!"
+        ],
+        "text": [
+          "Răsuflarea mi s-a făcut deja nori! O luptă ne va încălzi pe amândoi!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Well, I'm warm now. Mostly from embarrassment."
+        ],
+        "text": [
+          "Ei bine, acum mi-e cald. Mai ales de rușine."
+        ]
+      }
+    },
+    "north_one_hiker": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumețul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "North is Glaseado Mountain, with the gym on its very top. East along its foot you'll come to Montenevera. And that hollow to the east holds Casseroya Lake."
+        ],
+        "text": [
+          "La nord e Muntele Glaseado, cu sala chiar în vârf. La est, de-a lungul poalelor, ajungi la Montenevera. Iar adâncitura aceea din est ține Lacul Casseroya."
+        ]
+      }
+    },
+    "arven_zero_gate": {
+      "name": {
+        "en": [
+          "Arven"
+        ],
+        "text": [
+          "Arven"
+        ]
+      }
+    },
+    "nemona_zero_gate": {
+      "name": {
+        "en": [
+          "Nemona"
+        ],
+        "text": [
+          "Nemona"
+        ]
+      }
+    },
+    "penny_zero_gate": {
+      "name": {
+        "en": [
+          "Penny"
+        ],
+        "text": [
+          "Penny"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

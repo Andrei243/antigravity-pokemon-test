@@ -1,0 +1,71 @@
+{
+  "people": {
+    "hidden_sunflora_1": {
+      "name": {
+        "en": [
+          "Sunflora"
+        ],
+        "text": [
+          "Sunflora"
+        ]
+      }
+    },
+    "hidden_sunflora_2": {
+      "name": {
+        "en": [
+          "Sunflora"
+        ],
+        "text": [
+          "Sunflora"
+        ]
+      }
+    },
+    "hidden_sunflora_3": {
+      "name": {
+        "en": [
+          "Sunflora"
+        ],
+        "text": [
+          "Sunflora"
+        ]
+      }
+    },
+    "artazon_gardener": {
+      "name": {
+        "en": [
+          "Gardener"
+        ],
+        "text": [
+          "Grădinarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Brassius planted half of these flower beds himself. He says a town should be a sculpture you can walk through."
+        ],
+        "text": [
+          "Brassius a plantat singur jumătate din straturile astea de flori. Zice că un oraș trebuie să fie o sculptură prin care poți umbla."
+        ]
+      }
+    },
+    "artazon_boy": {
+      "name": {
+        "en": [
+          "Boy"
+        ],
+        "text": [
+          "Băiatul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The road north goes all the way to Levincia! It's the brightest city in Paldea, my sister says."
+        ],
+        "text": [
+          "Drumul spre nord merge până la Levincia! E cel mai luminos oraș din Paldea, zice sora mea."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}
