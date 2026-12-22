@@ -290,31 +290,11 @@
     }
   ],
   "tileScripts": [
-    {
-      "x": 3,
-      "y": 3,
-      "script": "Shelf"
-    },
-    {
-      "x": 4,
-      "y": 3,
-      "script": "Shelf"
-    },
-    {
-      "x": 14,
-      "y": 12,
-      "script": "MushroomBed"
-    },
-    {
-      "x": 15,
-      "y": 12,
-      "script": "MushroomBed"
-    },
-    {
-      "x": 14,
-      "y": 3,
-      "script": "DeadPc"
-    }
+    { "x": 3, "y": 3, "script": "Shelf" },
+    { "x": 4, "y": 3, "script": "Shelf" },
+    { "x": 14, "y": 12, "script": "MushroomBed" },
+    { "x": 15, "y": 12, "script": "MushroomBed" },
+    { "x": 14, "y": 3, "script": "DeadPc" }
   ],
   "wildEncounters": []
 }

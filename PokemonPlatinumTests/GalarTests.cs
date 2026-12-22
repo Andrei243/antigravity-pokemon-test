@@ -578,7 +578,7 @@ public class GalarTests
         Assert.True(story.Has("FLAG_GALAR_SORDWARD_BEATEN"));
         // Plan 33 · GL8: then the line to the Isle of Armor (IsleOfArmorTests plays its first chapter)
         Assert.Equal("galarArmorTrain", Next());
-        story.SetVar("VAR_GALAR_ARMOR", 3);
+        story.SetVar("VAR_GALAR_ARMOR", 15);
         Assert.Equal("galarFree", Next());
         Assert.Equal(799, Objectives.Find("galarFree")!.Id);
     }

@@ -335,6 +335,9 @@ internal sealed class ScriptWalk
                     foreach (string species in new[] { "Starly", "Shinx", "Kricketot", "Bidoof" })
                         host.Party.Add(new Pokemon(PokemonDatabase.Get(species)!, 5, new Random(host.Party.Count)));
                 });
+            // The Pokémon a scene picks out of the team (plan 33 · GL8: Kubfu at the top of its tower)
+            if (i.Op == Op.Team && i.Name == "pick")
+                Add($"a {i.Other} in the team", host => host.Party.Add(new Pokemon(PokemonDatabase.Get(i.Other!)!, 60, new Random(host.Party.Count))));
             // The baker's berries (plan 35 · BN3): three of one flavour and one of every flavour
             if (i.Op == Op.Treat && i.Name == "can")
                 Add("berries for the baker", host =>
