@@ -68682,6 +68682,15 @@
       "seed": 1970318908
     },
     {
+      "key": "map:ArmorStation.clerk.dialog.0",
+      "voice": "look:clerk#3",
+      "file": "look+clerk#3/map+ArmorStation.clerk.dialog.0.ogg",
+      "textHash": "4c4f149d",
+      "fileHash": "894acfcd",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 823853560
+    },
+    {
       "key": "map:CanalavePokeMart.cashier_f.dialog.0",
       "voice": "look:clerk#3",
       "file": "look+clerk#3/map+CanalavePokeMart.cashier_f.dialog.0.ogg",
@@ -97419,6 +97428,15 @@
       "seed": 694443834
     },
     {
+      "key": "map:ArmorStation.station_waiting_woman.dialog.0",
+      "voice": "look:lady#2",
+      "file": "look+lady#2/map+ArmorStation.station_waiting_woman.dialog.0.ogg",
+      "textHash": "0424814f",
+      "fileHash": "c29fee4d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1742886252
+    },
+    {
       "key": "map:BattlePalace.onlooker_1.dialog.0",
       "voice": "look:lady#2",
       "file": "look+lady#2/map+BattlePalace.onlooker_1.dialog.0.ogg",
@@ -102592,6 +102610,15 @@
       "fileHash": "2b94fbe3",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 270178633
+    },
+    {
+      "key": "map:MasterDojo.dojo_student_3.dialog.0",
+      "voice": "look:lass#2",
+      "file": "look+lass#2/map+MasterDojo.dojo_student_3.dialog.0.ogg",
+      "textHash": "a97da594",
+      "fileHash": "547aabb1",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 456053938
     },
     {
       "key": "map:OreburghMiningMuseum.twin.dialog.0",
@@ -109812,6 +109839,33 @@
       "seed": 436124485
     },
     {
+      "key": "script:common.NextHint#1.0~objective=galarArmorDojo",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarArmorDojo.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "b40b21d5",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 362435468
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarArmorRival",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarArmorRival.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "f59bbda3",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 445734080
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarArmorTrain",
+      "voice": "look:nurse#1",
+      "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarArmorTrain.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "0b2b2d59",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1360655862
+    },
+    {
       "key": "script:common.NextHint#1.0~objective=galarBike",
       "voice": "look:nurse#1",
       "file": "look+nurse#1/script+common.NextHint#1.0~objective=galarBike.ogg",
@@ -114238,6 +114292,33 @@
       "fileHash": "b862fa61",
       "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
       "seed": 436124485
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarArmorDojo",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarArmorDojo.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "51433a72",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 362435468
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarArmorRival",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarArmorRival.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "b4c0e45f",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 445734080
+    },
+    {
+      "key": "script:common.NextHint#1.0~objective=galarArmorTrain",
+      "voice": "look:nurse#2",
+      "file": "look+nurse#2/script+common.NextHint#1.0~objective=galarArmorTrain.ogg",
+      "textHash": "c087d3ac",
+      "fileHash": "dab9575d",
+      "engine": "Kokoro-82M v1.0 (ONNX, fp32) with espeak-ng, onnxruntime 1.19.2",
+      "seed": 1360655862
     },
     {
       "key": "script:common.NextHint#1.0~objective=galarBike",
