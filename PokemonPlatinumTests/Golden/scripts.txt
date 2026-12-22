@@ -46373,7 +46373,7 @@ from Zone Keeper at 127,128 of LumioseZA
 way -
   Zone Keeper> Wild Zone 20 opens after Zone 19. One fence at a time, please.
 === za_wild_zone_3.Keeper
-from Zone Keeper at 84,115 of LumioseZA
+from Zone Keeper at 84,110 of LumioseZA
 way -
   Zone Keeper> Wild Zone 3 opens after Zone 2. One zone at a time; the city can only fence so much ground in a week.
 === za_wild_zone_4.Keeper

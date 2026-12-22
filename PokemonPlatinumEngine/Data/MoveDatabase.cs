@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using PokemonPlatinumEngine.Models;
 
 namespace PokemonPlatinumEngine.Data;
@@ -33,6 +34,13 @@ public static class MoveDatabase
     }
 
     public static IEnumerable<MoveData> GetAll() => Moves.Values;
+
+    /// <summary>
+    /// The games' moves the modern rules make Sound-type (plan 46 · CP2b), in the data's order, whatever the rules in
+    /// force: the help's NOTES page names them (the user's answer of 2026-12-14).
+    /// </summary>
+    public static IEnumerable<MoveData> SoundRetyped =>
+        Moves.Values.Where(m => m.Generation > 0 && m.Modern?.Type == PokemonType.Sound).OrderBy(m => m.Id);
 
     /// <summary>Whether the data has a move of that name (<see cref="Get"/> answers Tackle for one it hasn't).</summary>
     public static bool Has(string name) => Moves.ContainsKey(name);

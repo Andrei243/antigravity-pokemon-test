@@ -204,8 +204,9 @@ public partial class GameEngine
     {
         if (kind is not (BattleKind.Normal or BattleKind.Safari)) return;
         var lead = WildLead.Of(flow.Party);
+        bool spindle = Charms.Held(flow.Bag, Charms.Spindle);
         foreach (var wild in wilds)
-            if (wild.HeldItem == null) wild.HeldItem = WildEncounterRules.HeldItem(wild.Species, lead, fieldRandom);
+            if (wild.HeldItem == null) wild.HeldItem = WildEncounterRules.HeldItem(wild.Species, lead, fieldRandom, spindle);
     }
 
     /// <summary>

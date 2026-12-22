@@ -18,6 +18,15 @@
     },
     "national": {
       "type": "string"
+    },
+    "own": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
     }
   },
   "required": [

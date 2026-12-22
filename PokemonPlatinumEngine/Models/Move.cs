@@ -139,6 +139,14 @@ public class MoveData
     /// </summary>
     public MoveValues? Modern { get; set; }
 
+    /// <summary>
+    /// One of the games' own moves that the rules in force made Sound-type (plan 46 · CP2b, decision 14's alternative:
+    /// the ten sound moves): what the move card and the summary mark with <c>ModernUi.RetypedMark</c> (the user's answer
+    /// of 2026-12-14). The games' own retyping (Charm to Fairy) is not ours, and a move of our own was always Sound.
+    /// </summary>
+    [JsonIgnore]
+    public bool Retyped => Generation > 0 && Type == PokemonType.Sound && Modern?.Type == PokemonType.Sound;
+
     [JsonIgnore]
     public bool MakesContact => (Flags & MoveFlags.Contact) != 0;
     [JsonIgnore]

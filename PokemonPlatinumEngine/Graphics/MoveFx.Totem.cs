@@ -11,7 +11,8 @@ namespace PokemonPlatinumEngine.Graphics;
 // only the glow added, so it keeps its gold over a bright field. A pure function of the battle's clock and the place.
 internal static partial class MoveFx
 {
-    /// <summary>The most a totem's aura draws: six wisps, each with a glow, the glow underfoot and a glint.</summary>
+    /// <summary>The most a totem's aura draws: six wisps, each with a glow, the glow underfoot and a glint (a rogue's: four
+    /// wisps with their glows, two flames behind it, the pool underfoot and the glint, twelve).</summary>
     public const int TotemCap = 14;
 
     /// <summary>How long one wisp is on its way up the body, and how long the aura takes to come up as the line is read.</summary>
@@ -44,7 +45,22 @@ internal static partial class MoveFx
     {
         if (k <= 0.004f) return;
         Color gold = rogue ? RogueCrimson : TotemGold, ember = rogue ? RogueViolet : TotemEmber, halo = rogue ? RogueHalo : TotemHalo;
-        fx.Flat(FxShape.Glow, feet + Vector3.UnitY * h * 0.02f, Vector3.UnitY, w + h * 0.25f, Fx.Fade(ember, k * 0.5f));
+        if (rogue)
+        {
+            // A pool of violet matter under a rogue's feet, and two crimson flames burning behind it: depth-tested and
+            // set back from its middle, so its own body hides theirs and they show as fire round its outline (the
+            // user's answer B19 of 2026-12-14: the wisps alone read faint)
+            fx.Flat(FxShape.Glow, feet + Vector3.UnitY * h * 0.02f, Vector3.UnitY, w + h * 0.25f, Fx.Fade(ember, k * 0.6f), FxBlend.Alpha);
+            float radius = MathF.Max(h * 0.75f, w * 1.2f);
+            for (int i = 0; i < 2; i++)
+            {
+                float side = i == 0 ? -1f : 1f, beat = time * 3f * MathF.Tau + Fx.Rand(seed, i, 614) * MathF.Tau;
+                var at = feet + new Vector3(side * w * 0.6f, h * 0.45f, -w);
+                fx.Sprite(FxShape.Flame, at, radius * (1f + 0.06f * MathF.Sin(beat)), Fx.Fade(gold, k * 0.9f), FxBlend.Alpha,
+                    side * 0.1f * MathF.Sin(beat * 0.5f), depth: true);
+            }
+        }
+        else fx.Flat(FxShape.Glow, feet + Vector3.UnitY * h * 0.02f, Vector3.UnitY, w + h * 0.25f, Fx.Fade(ember, k * 0.5f));
         // A rogue's wisps are fewer and larger (wave 124's look at the shots: six small ones were lost at the overview)
         int wisps = rogue ? 4 : 6;
         float grow = rogue ? 1.7f : 1f;

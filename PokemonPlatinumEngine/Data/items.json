@@ -15231,6 +15231,17 @@
     "description": "A winter mask of the stag's dance, crowned with antlers of carved wood. Worn by a Pokémon once in a battle: its second type turns Grass, its ability Sap Sipper, and it leads its side's stats up turn by turn."
   },
   {
+    "id": 9935,
+    "name": "Spindle Charm",
+    "pocket": "KeyItems",
+    "effectType": "None",
+    "effectValue": 0,
+    "price": 0,
+    "canUseInBattle": false,
+    "canUseInOverworld": false,
+    "description": "A little spindle wound with red and white thread, as the old women spin. While it is in the Bag, wild Pokémon are holding items more often."
+  },
+  {
     "id": 10000,
     "name": "TM93",
     "pocket": "TMsAndHMs",

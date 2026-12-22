@@ -198,14 +198,16 @@ public static class WildEncounterRules
     /// species whose two items are one and the same always holds it; otherwise, out of a hundred, 45 hold nothing, 50
     /// its common item and 5 its rare one, or with Compound Eyes at the head of the party 20, 60 and 20. A trainer's
     /// Pokémon, a roamer and the catching lesson's are given nothing this way. The roll is drawn whatever the species.
+    /// The Spindle Charm in the bag (plan 46 · CP27, ours) gives Compound Eyes' shares with the same one draw, and the two
+    /// don't add up.
     /// </summary>
-    public static ItemData? HeldItem(PokemonSpecies species, WildLead? lead, Random rng)
+    public static ItemData? HeldItem(PokemonSpecies species, WildLead? lead, Random rng, bool spindleCharm = false)
     {
         int roll = rng.Next(100);
         var items = species.WildItems;
         string? common = items?.Common, rare = items?.Rare;
         if (common != null && common == rare) return ItemDatabase.Get(common);
-        var (none, upToCommon) = lead?.Ability == "Compound Eyes" ? (20, 80) : (45, 95);
+        var (none, upToCommon) = lead?.Ability == "Compound Eyes" || spindleCharm ? (20, 80) : (45, 95);
         if (roll < none) return null;
         string? held = roll < upToCommon ? common : rare;
         return held == null ? null : ItemDatabase.Get(held);
