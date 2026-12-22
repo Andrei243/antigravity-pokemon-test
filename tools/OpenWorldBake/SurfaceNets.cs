@@ -93,6 +93,9 @@ public sealed class RawChunk
 /// </summary>
 public static class SurfaceNets
 {
+    /// <summary>How far off a carve or an addition is left out of a chunk's corners, in metres: further than any two neighbouring corners' numbers stand apart.</summary>
+    const double Beyond = 64;
+
     public static ChunkMesh Mesh(TerrainWorld world, int cx, int cz, int lod, double cell, double skirt) =>
         Finish(world, Net(world, cx, cz, cell), lod, skirt);
 
@@ -126,10 +129,19 @@ public static class SurfaceNets
             lo = Math.Min(lo, a.Min.Y);
             hi = Math.Max(hi, a.Max.Y);
         }
-        // Every carve is asked at every corner, as the field asks them: two chunks then give the corner they share
-        // the very same number, whichever carves are near either
-        var carves = world.Carves.ToArray();
-        var additions = world.Additions.ToArray();
+        // Every carve near enough to matter is asked at every corner, as the field asks them: two chunks then give the
+        // corner they share the very same number wherever the surface is, whichever carves are near either. One whose
+        // distance is never under Beyond over the chunk could only change a number further than that from the surface,
+        // which no edge the surface crosses has at its ends, so leaving it out changes no byte
+        bool Matters(ICarve s)
+        {
+            double gap = Math.Max(Math.Max(s.Min.X - bx1, bx0 - s.Max.X), Math.Max(s.Min.Z - bz1, bz0 - s.Max.Z));
+            // (an ellipsoid's distance is a first-order one, short by as much as its least radius is of its greatest)
+            if (s is Cavern c) gap *= Math.Min(c.Radii.X, Math.Min(c.Radii.Y, c.Radii.Z)) / Math.Max(c.Radii.X, Math.Max(c.Radii.Y, c.Radii.Z));
+            return gap < Beyond;
+        }
+        var carves = world.Carves.Where(Matters).ToArray();
+        var additions = world.Additions.Where(Matters).ToArray();
         long j0 = (long)Math.Floor(lo / cell) - 2, j1 = (long)Math.Ceiling(hi / cell) + 2;
         int ny = (int)(j1 - j0);                            // cells up; corners 0..ny
         int cyn = ny + 1;
