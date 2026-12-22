@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Raylib_cs;
+using PokemonPlatinumEngine.Battle.Effects;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Models;
 
@@ -120,7 +121,8 @@ public static class PixelArtGenerator
     {
         var c = new PixelCanvas(20, 20);
         var white = new Color(244, 244, 248, 255);
-        if (item.EffectType == ItemEffectType.LevelUp)
+        if (item.Treat is { } treat) PaintTreat(c, treat.Grade, Treats.FlavourOf(item));
+        else if (item.EffectType == ItemEffectType.LevelUp)
         {
             // A sweet in its wrapper
             var wrap = new Color(96, 150, 236, 255);
@@ -260,6 +262,46 @@ public static class PixelArtGenerator
         }
         c.OutlinePass(innerSeams: false);
         return c;
+    }
+
+    /// <summary>
+    /// A treat (plan 35 · BN3; style guide, "Menu screens", "The treats' icons"): a sold bite is a small iced bun in its
+    /// flavour's colour, a baked one a slice of layered cake, and the mixed loaf a sliced loaf banded in all five.
+    /// </summary>
+    private static void PaintTreat(PixelCanvas c, int grade, Flavor? flavour)
+    {
+        var crust = new Color(214, 160, 96, 255);
+        var crumb = new Color(246, 222, 170, 255);
+        var cream = new Color(255, 248, 232, 255);
+        if (flavour is not { } f)
+        {
+            // The loaf: a rounded top, and its cut face with a band for each flavour
+            c.Ball(10, 9, 8.5f, 6f, crust);
+            c.Box(2, 8, 16, 9, crust);
+            c.Rect(4, 7, 12, 9, crumb);
+            for (int i = 0; i < 5; i++) c.Rect(5 + i * 2, 8, 2, 7, UI.ModernUi.FlavorColor((Flavor)i));
+            return;
+        }
+        var colour = UI.ModernUi.FlavorColor(f);
+        var pale = PixelCanvas.Mix(colour, Color.White, 0.55f);
+        if (grade <= 1)
+        {
+            // A bun in a paper cup, iced
+            c.Poly(crust, 4, 11, 16, 11, 14, 17, 6, 17);
+            for (int x = 7; x <= 13; x += 3) c.VLine(x, 12, 5, PixelCanvas.Mix(crust, Color.Black, 0.2f));
+            c.Ball(10, 9, 7f, 5f, colour);
+            c.Line(6, 8, 8, 6, pale);
+            c.Disc(10, 4, 1.4f, cream);
+            return;
+        }
+        // A slice: its iced top seen from over it, the cut side in two layers with cream between
+        c.Poly(colour, 2, 8, 10, 3, 18, 8, 10, 10);
+        c.Line(6, 7, 11, 4, pale);
+        c.Rect(3, 9, 15, 8, crumb);
+        c.Rect(3, 9, 15, 2, colour);
+        c.Rect(3, 13, 15, 1, cream);
+        c.HLine(3, 16, 15, crust);
+        c.Disc(10, 6, 1.8f, cream);
     }
 
     private static readonly Color[] BerryColors =

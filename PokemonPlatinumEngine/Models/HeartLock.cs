@@ -65,6 +65,8 @@ public sealed record HeartLock(string Id, int Gauge = HeartLock.Full, int HeldEx
         public const int Pat = 6;
         /// <summary>The camp's meal.</summary>
         public const int Meal = 6;
+        /// <summary>A day's play in the close-up (plan 35 · BN8).</summary>
+        public const int Play = 6;
         /// <summary>Calmed in battle after breaking loose.</summary>
         public const int Calm = 6;
         /// <summary>The spring's rite, once a day.</summary>

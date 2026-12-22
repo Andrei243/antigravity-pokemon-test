@@ -95,11 +95,17 @@ internal static partial class ModernUi
             case StrollPage.Courses:
             {
                 var courses = screen.Courses;
-                for (int i = 0; i < courses.Count; i++)
+                int first = screen.FirstCourse, last = Math.Min(courses.Count, first + StrollCounterScreen.VisibleCourses);
+                // More above or below: an ink arrow at the list's right
+                float edge = lcd.X + lcd.Width - 66;
+                if (first > 0) UiShapes.Triangle(new Vector2(edge, body + 30), new Vector2(edge + 26, body + 30), new Vector2(edge + 13, body + 12), StrollInk);
+                float foot = body + 10 + StrollCounterScreen.VisibleCourses * 56 - 30;
+                if (last < courses.Count) UiShapes.Triangle(new Vector2(edge, foot), new Vector2(edge + 13, foot + 18), new Vector2(edge + 26, foot), StrollInk);
+                for (int i = first; i < last; i++)
                 {
-                    float ry = body + 10 + i * 56;
+                    float ry = body + 10 + (i - first) * 56;
                     bool on = screen.Cursor == i;
-                    if (on) UiShapes.Fill(new Rectangle(x - 10, ry - 6, lcd.Width - 60, 48), 12, StrollInk);
+                    if (on) UiShapes.Fill(new Rectangle(x - 10, ry - 6, lcd.Width - 120, 48), 12, StrollInk);
                     string id = courses[i].Id;
                     UiFonts.Draw(Text.Of($"stroll.course.{id}"), x + 10, ry, 30, on ? StrollLight : StrollInk, UiWeight.Black);
                 }

@@ -12295,6 +12295,20 @@ The user's answers to the outline sheet (decisions/APPROVAL-plans-35-44.md, part
   of the five on a tie) against the nature's liked and disliked flavours (`Poffins.TasteOf`).
 - **Pats and grooming**: a pat lifts the mood every time and counts for friendship (`Petted`, 3/2/1) once a day; a mark
   cleaned lifts the mood and counts (`FriendshipEvent.Groomed`, ours, appended: 2/1/1) once a day.
+- **Playing with it** (plan 35 · BN8, 2026-12-22, asked for by the user; `Models/CarePlay.cs`, `UI/CareScreen.Play.cs`): PLAY in
+  the close-up's tray offers two rounds of ours. **The toss** (`TossGame`) is five throws: the ball flies out for 0.7 s, the
+  Pokémon catches it 60 times in 100 and once more for every four of its base Speed (95 at most), and bats it back in 0.9 s;
+  a press while it is within reach catches it, a window of 0.3 s round its coming to the hands through `TimingAssists`
+  (doubled under Generous, pressed by the game under Automatic: nothing is won by it, so the press is not a scored one),
+  and a press too soon drops it. **The sliding picture** (`SlidingPicture`) is the Pokémon's own sprite cut three by three
+  with the last piece out, mixed by 24 slides of its own, so it can always be put back, with no clock and no count that
+  matters. A round played to its end, however well, lifts the mood 6 every time and raises the friendship once a day
+  (`FriendshipEvent.Played`, appended: 2/1/1; `CareRecord.PlayDay`); one left early counts for nothing. A round's chance is
+  `SplitMix` of the Pokémon's id, the day, its mood and the rounds of that look, never `Dice`.
+- **A locked heart** (plan 44 · SD1) is lowered by the book wherever it is cared for (the close-up, the pasture, the camp): by
+  the day's pat (6), by every meal eaten (6, a dish of the pot's too) and by the day's play (6), and takes no friendship from
+  any of them. The camp's own pat still counts once a visit, as plan 44 has it. Until 2026-12-22 the close-up and the pasture
+  lowered nothing and a meal there raised a locked Pokémon's friendship.
 - **Cures**: a status (not fainting) is cured once for each battle the Pokémon fought since its last cure; a page begun
   counts as after a battle, as a game loaded did for F6's camp.
 - **Mood**, −100 to 100, read as five faces: glum to −60, low to −20, calm under 20, cheerful under 60, elated from 60.
@@ -12302,7 +12316,7 @@ The user's answers to the outline sheet (decisions/APPROVAL-plans-35-44.md, part
   heal by a script's `heal` +5 for the team, a pat +4, a meal +8 liked, +4 plain, −4 disliked, a grooming +5, a cure +6,
   poison's bite in the field −1 for each still poisoned, and a walk cycle (128 steps) with a mark left on −1. A walk cycle
   settles the team's moods 2 toward calm (before a soiled coat's −1); a day settles every other page 10.
-- **How fast it climbs** (the plan's risk): care alone (a pat, five berries and a grooming every day) takes a Pokémon
+- **How fast it climbs** (the plan's risk): care alone (a pat, five berries, a grooming and a round played every day) takes a Pokémon
   from 70 to 220 in no fewer than seven days (`CareTests`).
 - **Nothing is drawn**: no rule of the book draws from `Dice` or the field's generator, so no wild Pokémon, battle or
   shot moves for it.
@@ -12313,7 +12327,9 @@ The user's answers to the outline sheet (decisions/APPROVAL-plans-35-44.md, part
   of strokes make a pat (`CareRules.Pat`: the mood every time, the friendship once a day). The brush takes dust, leaves
   and snow and the cloth mud and wet, 0.9 picture widths of strokes over a mark; the wrong tool says so and wears
   nothing. The medicine, pressed over the body, is the book's cure. TREAT asks the bag's berries (BN3 adds the treats).
-  At night, or glum or low, it is sleepy. **TEAM CARE** (decision 1, `OptionRow.Care`, a `RulesDefault`): CAMP is in the
+  At night, or glum or low, it is sleepy; cheerful it lifts a little and elated it smiles. The pointer is the hand
+  (plan 12 · Q6, since 2026-12-22): it moves the hand over the picture, its button held is Z held, one move strokes 0.12 of
+  the picture at most, and a click takes a tool of the tray. **TEAM CARE** (decision 1, `OptionRow.Care`, a `RulesDefault`): CAMP is in the
   start menu while the FOLLOWER row is on, TEAM CARE is in force (on under the modern rules unless turned off) or the
   crafting kit is in the bag. The start menu's rows are 74 tall up to ten entries and shorter beyond, so eleven or twelve
   still fit the screen.
@@ -12328,7 +12344,9 @@ The user's answers to the outline sheet (decisions/APPROVAL-plans-35-44.md, part
   the one the bag has most berries of (three at least, the first of spicy, dry, sweet, bitter and sour on a tie). The
   confectioner (`common.TreatCounter`, `shop "treats"`) and the baker (`common.TreatBaker`, `treat can`, `treat bake`) stand
   in Veilstone's Department Store's basement, Goldenrod's and Celadon's Department Stores' ground floors, Lilycove's and on
-  Castelia's avenue. A treat is fed at the care close-up's TREAT, which opens the bag on a berry or a treat.
+  Castelia's avenue. A treat is fed at the care close-up's TREAT, which opens the bag on a berry or a treat, in the pasture, and (since
+  2026-12-22) by the bag's USE on a Pokémon of the team, whatever the TEAM CARE row says: a meal of its day like any other,
+  ABLE on the card of whoever would eat it, turned down by an Egg and by one too full for its grade.
 - **The follower's mood and its words** (plan 35 · BN4; `LeadFollower.LineFor`, `Core/GameEngine.Follower.cs`): spoken to,
   the lead says a line of its mood when the mood is 40 or more from calm (`followerTalk.mood.*`); otherwise, one talk in
   two by a hash of its id, its steps and its tile (`SplitMix`, never a draw, so a calm follower's talk draws exactly what
@@ -12344,11 +12362,11 @@ The user's answers to the outline sheet (decisions/APPROVAL-plans-35-44.md, part
 
 Poké Pelago's and the later games' pastures as mechanics; the meadow, its keeper, its board and every line are ours.
 
-- **One plan, a copy to each region**: `SinnohPasture` is the plan (26 by 20: a rock face with a cave's mouth, a pond, a row
+- **One plan, a copy to each region** (Sinnoh, Kanto, Johto, Hoenn, Unova): `SinnohPasture` is the plan (26 by 20: a rock face with a cave's mouth, a pond, a row
   of orchard trees, a hot spring's pool, a shed with the board before it, a fence and a gate south), and `JohtoPasture`
   and `UnovaPasture` are copies of it with their region's song (a stand-in of the region's own until a song of ours is
-  heard and approved). Kanto and Hoenn have none yet: their Pokémon Centers have no PC to use (FireRed's and Emerald's PC
-  is a tile behaviour, `Computer`, which nothing reads), so their copies wait for that. The plan is a map of Sinnoh's, not a bare `Pasture.json`, since every map
+  heard and approved), and since plan 19's last notes `KantoPasture` and `HoennPasture`, whose PCs are tiles ("The PCs of Kanto
+  and Hoenn", above, which also says why the player's own bedroom PC is one and nobody else's). The plan is a map of Sinnoh's, not a bare `Pasture.json`, since every map
   belongs to exactly one region. A region's file names its copy (`pasture`); Kalos and the regions after it have none yet,
   so their PCs offer none. The meadow has no box link (`noBoxLink`), so the boxes are reached only through its board.
 - **The way in is every PC** (decision 4): under the modern rules, where the region has a pasture, `common.PC` asks first
@@ -12372,7 +12390,10 @@ Poké Pelago's and the later games' pastures as mechanics; the meadow, its keepe
 - **Finds**: once a day one Pokémon in eight holds something, decided by `SplitMix` of the day and its id, from a table of
   its region (ours: berries, the five sold treats, now and then a Heart Scale); the day it gave one up is its care page's
   (`CareRecord.FoundDay`), so a second visit that day finds nothing on it.
-- **Not built**: the shots and the frame's time with thirty in view. The PC's box screen opened to pick a box was built
+- **The jobs done out of sight** (plan 35 · BN6): while an Egg is in the nursery a basket of Eggs stands by the shed (18, 12), and
+  while anyone digs in the cave a cart stands before its mouth (5, 4), one of each however many are away (`Pasture.ThingOf`,
+  `common.PastureNursery`, `PastureCart`); read, each tells of the one due back first. The herd is never put on either tile.
+- **Not built**: the frame's time with thirty in view, on a quiet machine. The PC's box screen opened to pick a box was built
   after (BN7's session): the board's CHOOSE A BOX opens the PC's own boxes with only the box to change (`pasture pick`,
   `PCScreen.OpenToPickBox`), A takes the box shown and B leaves the meadow as it was. A song of ours for the meadow,
   `common/pasture` (a D-major waltz, flute over a nylon guitar; ocarina and harp after dark), is written and waits for the
@@ -12392,7 +12413,10 @@ session's instruction although the plan's decision 6 kept it optional.
 - **Strides**: every step of the player's (`OnStep`) is a step of its Pokémon; twenty are a stride and a spark (at most
   999 sparks). Nothing is drawn, so recordings and the field's dice are as they were.
 - **Courses** (ours): two to each of Sinnoh, Kanto, Johto, Hoenn and Unova, the first open once the region is entered,
-  the second after 300 strides in all; the regions after them have none yet. Each names five species met in that region's
+  the second after 300 strides in all; since 2026-12-22 two to each of Kalos, Alola, Galar, Paldea and Carpathia too
+  (Galar's species are its open places' own zones', since it has no Town Map to make a habitats file by). Hisui, the
+  Lumiose era and the hub have none on purpose: Hisui is Sinnoh's past, where no PC's device was ever walked, the era is
+  Kalos's own ground over again, and the hub has no wild country. Each names five species met in that region's
   own grass (`StrollCounterTests` holds it, so no region's ways to a species move) at its own game's levels, mapped as the
   region's levels are where the game didn't begin in it, and five things to find.
 - **A seek** costs ten sparks: three bushes, one of which hides one of the course's finds, and two tries.
@@ -12410,9 +12434,9 @@ session's instruction although the plan's decision 6 kept it optional.
   cap in force (`GameEngine.CurrentLevelCap`), and a point of friendship every ten strides, twenty at most. **Nothing
   leaves the counter that has nowhere to go**: with the boxes full it keeps everything (the script says so), its own
   Pokémon is stored before what it met, and what finds no place waits for the next PC.
-- **Not done**: a level gained on a stroll never asks for an evolution (a job's does, from the board), and a Pokémon met
-  on a course belongs to the region of the PC it reaches the boxes at, not to its course's (`GiveIds` gives the region
-  stood in). Both are owed.
+- **A level gained on a stroll** that lets its Pokémon evolve plays the evolution at the PC, before the PC's line, as a job's
+  does from the board; and a Pokémon met on a course belongs to its course's region (`Pokemon.Region`), whichever region's
+  PC it reaches the boxes at (both since 2026-12-22).
 
 ## The card-flip game (2026-11-12, plan 42 · PS3)
 

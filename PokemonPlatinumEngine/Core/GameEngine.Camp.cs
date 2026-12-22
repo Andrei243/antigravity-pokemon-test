@@ -104,7 +104,7 @@ public partial class GameEngine
     internal void OpenCare()
     {
         if (flow.CampScreen.Selected is not { } p) return;
-        if (!flow.CareScreen.Open(p, flow.Care, CareDay, GameClock.IsNight)) return;
+        if (!flow.CareScreen.Open(p, flow.Care, CareDay, GameClock.IsNight, Settings.TimingAssist)) return;
         if (!IsHeadless)
         {
             PokemonModels.Request(p.LookName);
@@ -115,6 +115,9 @@ public partial class GameEngine
 
     private void UpdateCare(float dt)
     {
+        // The hand goes where the pointer does over the picture (plan 12 · Q6); its click is the A button, held while it is
+        if ((pointerNow.Moved || pointerNow.Click) && UI.Kit.UiPointer.Inside(ModernUi.CarePicture, pointerNow.At))
+            flow.CareScreen.MoveHandTo(ModernUi.CareShareOf(pointerNow.At));
         flow.CareScreen.Update(dt);
         switch (flow.CareScreen.TakeRequest())
         {

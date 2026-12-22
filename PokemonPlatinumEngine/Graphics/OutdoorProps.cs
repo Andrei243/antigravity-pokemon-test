@@ -1077,6 +1077,8 @@ public static class ThingCards
             PropType.GiantOlive => (30, 28, OutdoorProps.PaintGiantOlive),
             PropType.Seagallop => (SeviiArt.SeagallopWidth, SeviiArt.SeagallopHeight, SeviiArt.PaintSeagallop),
             PropType.NetworkMachine => (SeviiArt.MachineWidth, SeviiArt.MachineHeight, SeviiArt.PaintNetworkMachine),
+            PropType.NurseryBasket => (PastureArt.BasketWidth, PastureArt.BasketHeight, PastureArt.PaintBasket),
+            PropType.CaveCart => (PastureArt.CartWidth, PastureArt.CartHeight, PastureArt.PaintCart),
             PropType.FestivalLanterns => (FestivalArt.LanternsWidth, FestivalArt.LanternsHeight, FestivalArt.PaintLanterns),
             PropType.FestivalMoonLantern => (FestivalArt.MoonWidth, FestivalArt.MoonHeight, FestivalArt.PaintMoonLantern),
             PropType.FestivalPine => (FestivalArt.PineWidth, FestivalArt.PineHeight, c => FestivalArt.PaintPine(c, holiday: false)),

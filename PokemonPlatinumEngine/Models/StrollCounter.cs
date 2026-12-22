@@ -188,7 +188,7 @@ public static class StrollCounter
     public const int StridesPerFriendship = 10, MostFriendship = 20;
 
     /// <summary>
-    /// The courses (ours), two to each region with a Town Map of its own built by the plan: the first open once the region
+    /// The courses (ours), two to each region of the chain that is built (not Hisui's past, the Lumiose era nor the hub): the first open once the region
     /// is entered, the second after <c>OpensAt</c> strides in all. Every species is met in its region's own grass
     /// (<c>StrollCounterTests</c> holds it), so no region's list of the ways to a species moves.
     /// </summary>
@@ -204,6 +204,16 @@ public static class StrollCounter
         new("hoenn_heights", RegionDatabase.Hoenn, 300, new[] { "Sitrus Berry", "Super Potion", "Great Ball", "Stardust", "Heart Scale" }, new[] { "Electrike", "Spinda", "Swablu", "Oddish", "Gulpin" }, 16, 22),
         new("unova_meadow", RegionDatabase.Unova, 0, new[] { "Oran Berry", "Aspear Berry", "Potion", "Poké Ball", "Antidote" }, new[] { "Patrat", "Lillipup", "Purrloin", "Pidove", "Sewaddle" }, 3, 7),
         new("unova_heights", RegionDatabase.Unova, 300, new[] { "Sitrus Berry", "Super Potion", "Great Ball", "Stardust", "Pearl" }, new[] { "Deerling", "Minccino", "Herdier", "Foongus", "Cottonee" }, 16, 22),
+        new("kalos_meadow", RegionDatabase.Kalos, 0, new[] { "Oran Berry", "Cheri Berry", "Potion", "Poké Ball", "Honey" }, new[] { "Fletchling", "Bunnelby", "Scatterbug", "Pidgey", "Weedle" }, 3, 7),
+        new("kalos_heights", RegionDatabase.Kalos, 300, new[] { "Sitrus Berry", "Super Potion", "Great Ball", "Stardust", "Nugget" }, new[] { "Skiddo", "Pancham", "Espurr", "Spritzee", "Hawlucha" }, 16, 22),
+        new("alola_meadow", RegionDatabase.Alola, 0, new[] { "Oran Berry", "Pecha Berry", "Potion", "Poké Ball", "Honey" }, new[] { "Pikipek", "Yungoos", "Caterpie", "Grubbin", "Cutiefly" }, 3, 7),
+        new("alola_heights", RegionDatabase.Alola, 300, new[] { "Sitrus Berry", "Super Potion", "Great Ball", "Pearl", "Star Piece" }, new[] { "Mudbray", "Fomantis", "Oricorio", "Crabrawler", "Morelull" }, 16, 22),
+        new("galar_meadow", RegionDatabase.Galar, 0, new[] { "Oran Berry", "Chesto Berry", "Potion", "Poké Ball", "Antidote" }, new[] { "Skwovet", "Rookidee", "Wooloo", "Nickit", "Blipbug" }, 3, 7),
+        new("galar_heights", RegionDatabase.Galar, 300, new[] { "Sitrus Berry", "Super Potion", "Great Ball", "Stardust", "Nugget" }, new[] { "Yamper", "Gossifleur", "Sizzlipede", "Electrike", "Pancham" }, 14, 20),
+        new("paldea_meadow", RegionDatabase.Paldea, 0, new[] { "Oran Berry", "Rawst Berry", "Potion", "Poké Ball", "Honey" }, new[] { "Lechonk", "Hoppip", "Tarountula", "Pawmi", "Nymble" }, 3, 7),
+        new("paldea_heights", RegionDatabase.Paldea, 300, new[] { "Sitrus Berry", "Super Potion", "Great Ball", "Stardust", "Star Piece" }, new[] { "Smoliv", "Shinx", "Petilil", "Combee", "Bonsly" }, 12, 18),
+        new("carpathia_meadow", RegionDatabase.Carpathia, 0, new[] { "Oran Berry", "Aspear Berry", "Potion", "Poké Ball", "Honey" }, new[] { "Chirpet", "Iepurel", "Pupazel", "Trillet", "Harciog" }, 3, 7),
+        new("carpathia_heights", RegionDatabase.Carpathia, 300, new[] { "Sitrus Berry", "Super Potion", "Great Ball", "Stardust", "Heart Scale" }, new[] { "Caprita", "Cremenel", "Floricolt", "Acvilet", "Liliacel" }, 18, 24),
     };
 
     public static StrollCourse? Course(string id) => Courses.FirstOrDefault(c => string.Equals(c.Id, id, StringComparison.Ordinal));
@@ -317,6 +327,8 @@ public static class StrollCounter
         var random = new Random((int)(SplitMix.Mix(trainer, (uint)save.Draws, 0xC47C_4000u) & 0x7FFF_FFFF));
         var caught = new Pokemon(species, Math.Clamp(level(meet.Level), 1, Ruleset.HighestLevel), random) { Ball = "Poké Ball" };
         caught.Met(MetPlace, day);
+        // It belongs to its course's region, wherever the PC is that it reaches the boxes at (plan 18 · W4)
+        caught.Region = Course(save.Course)?.Region;
         save.Caught.Add(SavedPokemonData.FromPokemon(caught));
         return caught;
     }

@@ -81,7 +81,11 @@ public partial class GameEngine
                 foreach (string item in StrollCounter.TakeFound(save))
                     if (ItemDatabase.Get(item) is { } data) { flow.Bag.AddItem(data, 1); strollFoundBack++; }
                 GiveIds();
-                return paid == null ? new(0) : new(1, paid.Pokemon.DisplayName, paid.Strides);
+                if (paid == null) return new(0);
+                var answer = new StrollAnswer(1, paid.Pokemon.DisplayName, paid.Strides);
+                // A level of the stroll's lets it evolve, as a job's does: the scene plays, and the script goes on after it
+                if (paid.LevelsGained > 0) PlayEvolutions(FindEvolutions(new[] { paid.Pokemon }, EvolutionTrigger.LevelUp, cancellable: true), GameState.Overworld);
+                return answer;
             }
             case "caught":
                 return new(strollCaughtBack, "", strollCaughtBack);

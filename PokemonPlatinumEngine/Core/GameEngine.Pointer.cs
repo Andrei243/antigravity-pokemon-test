@@ -165,6 +165,9 @@ public partial class GameEngine
             // The photo studio (plan 43 · LF5): its rows, the case's Seals and the stage a Seal is carried over
             case GameState.Studio:
                 return new Pointable(flow.StudioScreen.HitTest, flow.StudioScreen.PointAt);
+            // The care close-up (plan 35 · BN2, BN8): its tray, the hand over the picture, the play's rows and pieces
+            case GameState.Care:
+                return new Pointable(flow.CareScreen.HitTest, flow.CareScreen.PointAt, flow.CareScreen.Press);
             default:
                 return null;
         }

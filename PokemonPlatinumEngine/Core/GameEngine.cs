@@ -318,6 +318,9 @@ public partial class GameEngine
         flow.BagScreen.RunCap = CurrentLevelCap();
         flow.BagScreen.CubeMoves = FormChanges.CubeMovesFor(flow.Story.Has);
         flow.BagScreen.NoRevives = flow.Run.Nuzlocke;
+        // A treat used from the bag is a meal of the care book's (plan 35 · BN3)
+        flow.BagScreen.Care = flow.Care;
+        flow.BagScreen.CareDay = CareDay;
         flow.PartyScreen.RunCap = flow.DayCare.LevelCap = flow.BagScreen.RunCap;
         // The summary's Tera Type, while a Tera Orb is in the bag (plan 36 · TR5)
         flow.PartyScreen.View.ShowsTera = flow.PCScreen.View.ShowsTera = HoldsTeraOrb;

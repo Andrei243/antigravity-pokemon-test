@@ -361,11 +361,19 @@ public class BagScreen
 
     /// <summary>
     /// Items used on one Pokémon: medicine and the berries that heal (by their use parameters, <see cref="ItemUse"/>),
-    /// Rare Candies, vitamins and EV berries, what evolves a Pokémon, the Gracidea, and TMs and HMs.
+    /// Rare Candies, vitamins and EV berries, what evolves a Pokémon, the Gracidea, TMs and HMs, and treats.
     /// </summary>
     public static bool CanUse(ItemData item) =>
         ItemUse.IsUsedOnPokemon(item) || Evolution.IsUsedToEvolve(item) || EffortRules.IsEffortItem(item)
-        || item.FieldUse == "Gracidea" || MoveTeaching.IsMachine(item) || LaterItemUse.Handles(item) || FormChanges.Handles(item);
+        || item.FieldUse == "Gracidea" || MoveTeaching.IsMachine(item) || LaterItemUse.Handles(item) || FormChanges.Handles(item)
+        || item.Treat != null;
+
+    /// <summary>
+    /// The care book and the day it is (plan 35 · BN3), set each frame by the engine: a treat used on a Pokémon of the team is a
+    /// meal of its day. A bag nobody gave the book writes in one of its own.
+    /// </summary>
+    public CareBook Care { get; set; } = new();
+    public int CareDay { get; set; }
 
     /// <summary>
     /// Items used in the field itself rather than on a Pokémon (plan 02 · S2), by the original's use of each: the
@@ -788,6 +796,21 @@ public class BagScreen
             inventory.RemoveItem(item, 1);
             request = new EvolutionRequest(target, evolution, Cancellable: false);
         }
+        else if (item.Treat != null)
+        {
+            // A treat (plan 35 · BN3): eaten as in the close-up, by the care book; an Egg and a full Pokémon turn it down
+            if (!Treats.Feed(Care.Of(target), target, CareDay, item))
+            {
+                onNotification(target.IsEgg ? Text.Of("bag.noEffect") : Text.Of("camp.note.full", ("name", target.DisplayName)));
+                AudioManager.PlaySound("error");
+                return;
+            }
+            inventory.RemoveItem(item, 1);
+            onNotification(Text.Of($"care.note.ate.{Treats.TasteOf(item, target.Nature)}", ("name", target.DisplayName), ("item", item.DisplayName)));
+            AudioManager.PlayCry(target, CryMode.FieldEvent);
+            // (the team stays up while there is more of it, as for medicine)
+            if (inventory.GetQuantity(item) > 0) return;
+        }
         else if (item.FieldUse == "Gracidea")
         {
             // Shaymin takes to the sky by day (Pokemon_CanShayminSkyForm); the flower stays in the bag
@@ -1052,6 +1075,7 @@ public class BagScreen
             probe.Item = item;
             return Evolution.Find(p, EvolutionTrigger.UseItem, probe) != null;
         }
+        if (item.Treat is { } treat) return CareRules.WouldEat(Care.Of(p), p, CareDay, treat.Grade);
         if (item.FieldUse == "Gracidea") return FormRules.CanTakeToTheSky(p, (int)GameClock.Hour);
         if (LaterItemUse.Handles(item)) return LaterItemUse.WouldHelp(item, p, RunCap);
         if (FormChanges.Handles(item)) return FormChanges.WouldHelp(item, p, probe.Party);

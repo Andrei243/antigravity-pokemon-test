@@ -1743,7 +1743,10 @@
     "title": "ÎNGRIJIRE",
     "hint": {
       "hold": "Ține",
-      "tool": "Unealtă"
+      "tool": "Unealtă",
+      "throw": "Aruncă",
+      "catch": "Prinde",
+      "slide": "Glisează"
     },
     "keys": {
       "tool": "Q / E"
@@ -1763,12 +1766,14 @@
       "Brush": "PERIE",
       "Cloth": "CÂRPĂ",
       "Medicine": "LEAC",
+      "Play": "JOACĂ",
       "help": {
         "Hand": "Ține Z și mângâie-l. Are un loc care îi place cel mai mult.",
         "Treat": "Apasă Z ca să-i dai o boabă sau o gustare din rucsac.",
         "Brush": "Ține Z și perie praful, frunzele și zăpada.",
         "Cloth": "Ține Z și șterge noroiul și apa.",
-        "Medicine": "Apasă Z pe el ca să-i tratezi o suferință."
+        "Medicine": "Apasă Z pe el ca să-i tratezi o suferință.",
+        "Play": "Apasă Z ca să jucați o rundă împreună."
       }
     },
     "note": {
@@ -1794,6 +1799,27 @@
         "Liked": "Lui {name} i-a plăcut mult {item}!",
         "Disliked": "{name} a mâncat {item}, dar s-a strâmbat."
       }
+    },
+    "play": {
+      "choose": "Ce jucați, tu și {name}?",
+      "toss": "MINGEA",
+      "picture": "IMAGINEA",
+      "caught": "PRINSE",
+      "moves": "MUTĂRI",
+      "tossHow": "Apasă Z ca să arunci, și încă o dată când mingea se întoarce la tine.",
+      "tossOut": "Sus cu ea!",
+      "tossBack": "{name} o trimite înapoi! Pregătește-te...",
+      "tossEnd": {
+        "Caught": "Ai prins-o!",
+        "Missed": "A trecut pe lângă tine!",
+        "TooSoon": "Prea devreme! Ți-a scăpat printre degete.",
+        "ItMissed": "{name} a sărit și a ratat-o. Îți aduce mingea cu botul."
+      },
+      "tossDone": "Ai prins {n} din {of}.",
+      "pictureHow": "Glisează piesele până când {name} e din nou întreg.",
+      "pictureDone": "Iată-l pe {name}, întreg din nou în {moves} mutări!",
+      "counted": "{name} s-a distrat de minune.",
+      "again": "{name} se joacă oricând cu plăcere."
     }
   },
 
@@ -2468,7 +2494,17 @@
       "hoenn_meadow": "Hoenn · Poteca de pe Țărm",
       "hoenn_heights": "Hoenn · Pantele de Cenușă",
       "unova_meadow": "Unova · Plimbarea prin Livadă",
-      "unova_heights": "Unova · Faleza cu Poduri"
+      "unova_heights": "Unova · Faleza cu Poduri",
+      "kalos_meadow": "Kalos · Aleea Morii de Vânt",
+      "kalos_heights": "Kalos · Coastele cu Vii",
+      "alola_meadow": "Alola · Cărarea Palmierilor",
+      "alola_heights": "Alola · Poala Vulcanului",
+      "galar_meadow": "Galar · Ulița Zidurilor de Piatră",
+      "galar_heights": "Galar · Câmpia cu Iarbă-Neagră",
+      "paldea_meadow": "Paldea · Terasele cu Măslini",
+      "paldea_heights": "Paldea · Podișul cu Floarea-Soarelui",
+      "carpathia_meadow": "Carpathia · Ulița cu Nuci",
+      "carpathia_heights": "Carpathia · Trecătoarea Brazilor"
     },
     "seek": {
       "begin": "Ceva e ascuns într-unul dintre tufișuri. Două încercări!",

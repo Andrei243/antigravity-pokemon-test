@@ -4919,6 +4919,27 @@ label Done
   end
 
 
+# The nursery's basket by the shed and the cart before the cave's mouth (plan 35 · BN6): there while an Egg or a Pokémon is
+# away on that job, and telling how long the one due back first has left.
+script PastureNursery
+  pasture job
+  if result == 0 goto Done
+  text "An Egg lies snug in the nursery's basket. It has about {number} more hours to stay warm."
+  end
+label Done
+  text "An Egg in the nursery's basket has had all its hours. Bring it back at the board by the shed."
+  end
+
+script PastureCart
+  pasture job
+  if result == 0 goto Done
+  text "Something taps away inside the cave. Whoever is digging has about {number} more hours to go."
+  end
+label Done
+  text "The cart is heaped high, and the digging has stopped. Bring the digger back at the board by the shed."
+  end
+
+
 # The Treasures of Ruin (plan 34 · PD9; docs/mechanics/rulings.md, "After Paldea's Hall of Fame"): four shrines, each sealed by
 # eight stakes of its colour scattered over Paldea's open map, every stake a trigger of its place whose script pulls it
 # once the Way Home is behind the player (FLAG_PALDEA_STAKE_<COLOUR>_<N>, counted in VAR_PALDEA_STAKES_<COLOUR>), and

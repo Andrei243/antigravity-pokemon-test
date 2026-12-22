@@ -118,7 +118,7 @@ public class CareScreenTests
         var (screen, _, _) = Open();
         Assert.Equal(CareTool.Hand, screen.Tool);
         screen.NextTool(-1);
-        Assert.Equal(CareTool.Medicine, screen.Tool);
+        Assert.Equal(CareTool.Play, screen.Tool);
         screen.NextTool(1);
         screen.NextTool(1);
         Assert.Equal(CareTool.Treat, screen.Tool);
@@ -128,6 +128,99 @@ public class CareScreenTests
         // The tray's chips stand apart in a row along the foot
         for (int i = 1; i < Enum.GetValues<CareTool>().Length; i++)
             Assert.True(ModernUi.CareToolChip(i).X > ModernUi.CareToolChip(i - 1).X + ModernUi.CareToolChip(i - 1).Width);
+        Assert.True(ModernUi.CareToolChip(0).X >= 40 && ModernUi.CareToolChip(5).X + ModernUi.CareToolChip(5).Width <= GameEngine.VirtualWidth - 40);
+    }
+
+    private static Vector2 Middle(Raylib_cs.Rectangle r) => new(r.X + r.Width / 2f, r.Y + r.Height / 2f);
+
+    [Fact]
+    public void ThePointerTakesAToolMovesTheHandAndSlidesAPiece()
+    {
+        var (screen, p, _) = Open();
+        // A chip waits for a click, which is no Confirm; the picture's click is one
+        int brush = screen.HitTest(Middle(ModernUi.CareToolChip((int)CareTool.Brush)))!.Value;
+        screen.PointAt(brush);
+        Assert.Equal(CareTool.Hand, screen.Tool);
+        Assert.True(screen.Press(brush));
+        Assert.Equal(CareTool.Brush, screen.Tool);
+        Assert.Equal(CareScreen.PictureHit, screen.HitTest(Middle(ModernUi.CarePicture)));
+        Assert.False(screen.Press(CareScreen.PictureHit));
+        Assert.Null(screen.HitTest(new Vector2(4, 4)));
+        // The hand goes where the pointer is, and a jump across the picture is no long stroke
+        screen.ChooseTool(CareTool.Hand);
+        var at = ModernUi.CareAt(screen.Layout.Liked);
+        screen.MoveHandTo(ModernUi.CareShareOf(at));
+        Assert.True(Vector2.Distance(screen.Hand, screen.Layout.Liked) < 0.002f);
+        screen.Hold();
+        screen.MoveHandTo(new Vector2(0.04f, 0.04f));
+        screen.MoveHandTo(screen.Layout.Liked);
+        Assert.InRange(screen.Stroked, 0f, 2f * CareScreen.LongestStroke + 0.001f);
+        screen.Release();
+        // The play's rows and the picture's pieces
+        screen.ChooseTool(CareTool.Play);
+        screen.Hold();
+        int second = screen.HitTest(Middle(ModernUi.CarePlayRows()[1]))!.Value;
+        screen.PointAt(second);
+        Assert.Equal(1, screen.PlayCursor);
+        Assert.False(screen.Press(second));
+        screen.ConfirmPlay();
+        Assert.Equal(CarePlay.Picture, screen.Playing);
+        int place = screen.Puzzle!.WayHome()[0];
+        int piece = screen.HitTest(Middle(ModernUi.CarePieces()[place]))!.Value;
+        Assert.True(screen.Press(piece));
+        Assert.Equal(1, screen.Puzzle.Moves);
+        Assert.Equal(place, screen.Puzzle.GapAt);
+    }
+
+    [Fact]
+    public void AClickHeldAndMovedOverThePictureStrokesThroughTheGamesOwnPointer()
+    {
+        var paths = SavePaths.Current;
+        try
+        {
+            Dice.Seed(41);
+            var engine = new GameEngine(new GameSettings { Muted = true, Follower = false });
+            engine.InitializeHeadless();
+            var game = engine.Drive;
+            engine.NewGameRegion = "Sinnoh";
+            engine.StartNewGame();
+            StoryMigration.PastTheOpening(game.Story, ScriptLibrary.Default);
+            game.Party.Clear();
+            var starly = new Pokemon(PokemonDatabase.Get("Starly")!, 12) { Friendship = 70 };
+            game.Party.Add(starly);
+            game.State = GameState.Overworld;
+            game.ChooseFromStartMenu(StartMenuChoice.Camp);
+            game.Camp.AskToCare();
+            InputManager.Feed(ActionFrame.None);
+            engine.Update(1f / 60f);
+            var care = game.CareCloseUp;
+            Assert.IsAssignableFrom<PokemonPlatinumEngine.UI.Kit.IPointable>(game.Pointable);
+
+            void Mouse(Vector2 share, PointerButtons buttons)
+            {
+                var at = ModernUi.CareAt(share);
+                game.Point(new PointerFrame(at.X, at.Y, buttons | PointerButtons.Inside, 0f));
+                InputManager.Feed(ActionFrame.None);
+                engine.Update(1f / 60f);
+            }
+            var liked = care.Layout.Liked;
+            Mouse(liked, PointerButtons.Moved);
+            Assert.False(care.Holding);
+            Mouse(liked, PointerButtons.Click | PointerButtons.Held);
+            Assert.True(care.Holding);
+            for (int i = 0; i < 80 && starly.Friendship == 70; i++)
+                Mouse(liked + new Vector2(i % 2 == 0 ? 0.03f : 0f, 0f), PointerButtons.Moved | PointerButtons.Held);
+            Assert.True(starly.Friendship > 70);
+            Mouse(liked, PointerButtons.Moved);
+            Assert.False(care.Holding);
+        }
+        finally
+        {
+            InputManager.Feed(null);
+            Dice.Seed(null);
+            Ruleset.Use(RulesPreset.Platinum);
+            SavePaths.Current = paths;
+        }
     }
 
     [Fact]

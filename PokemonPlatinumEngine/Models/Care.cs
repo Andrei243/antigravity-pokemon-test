@@ -33,6 +33,9 @@ public sealed class CareRecord
     public int PatDay { get; set; } = -1;
     public int GroomDay { get; set; } = -1;
 
+    /// <summary>The day a round played with it last counted (plan 35 · BN8); -1 for never.</summary>
+    public int PlayDay { get; set; } = -1;
+
     /// <summary>Its mood, from <see cref="CareRules.MoodLowest"/> to <see cref="CareRules.MoodHighest"/>; nought is calm.</summary>
     public int Mood { get; set; }
 
@@ -43,12 +46,12 @@ public sealed class CareRecord
     public int FoundDay { get; set; } = -1;
 
     /// <summary>Whether the page says nothing a new page wouldn't (a page like that is not kept in the save).</summary>
-    public bool IsBlank => Marks.Count == 0 && Meals == 0 && PatDay < 0 && GroomDay < 0 && Mood == 0 && CureOwed && FoundDay < 0;
+    public bool IsBlank => Marks.Count == 0 && Meals == 0 && PatDay < 0 && GroomDay < 0 && Mood == 0 && CureOwed && FoundDay < 0 && PlayDay < 0;
 
     public CareRecord Copy() => new()
     {
         Id = Id, Marks = new List<SoilMark>(Marks), MealDay = MealDay, Meals = Meals, PatDay = PatDay, GroomDay = GroomDay,
-        Mood = Mood, CureOwed = CureOwed, FoundDay = FoundDay
+        Mood = Mood, CureOwed = CureOwed, FoundDay = FoundDay, PlayDay = PlayDay
     };
 }
 
@@ -152,7 +155,7 @@ public static class CareRules
     // What lifts and lowers the mood (ours)
     public const int MoodWin = 8, MoodLoss = -10, MoodFaint = -15, MoodLevel = 6, MoodEvolved = 20, MoodHatched = 30;
     public const int MoodHealed = 5, MoodPat = 4, MoodMealLiked = 8, MoodMeal = 4, MoodMealDisliked = -4;
-    public const int MoodGroomed = 5, MoodCured = 6, MoodPoisonBite = -1, MoodSoiledWalk = -1;
+    public const int MoodGroomed = 5, MoodCured = 6, MoodPoisonBite = -1, MoodSoiledWalk = -1, MoodPlayed = 6;
 
     /// <summary>How far the mood settles toward calm in a walk cycle (the team) and in a day (the boxes).</summary>
     public const int SettleWalk = 2, SettleDay = 10;
@@ -297,7 +300,9 @@ public static class CareRules
         if (page.MealDay != day) { page.MealDay = day; page.Meals = 0; }
         page.Meals = Math.Min(Fullness, page.Meals + Math.Max(1, fills));
         Lift(page, taste switch { MealTaste.Liked => MoodMealLiked, MealTaste.Disliked => MoodMealDisliked, _ => MoodMeal });
-        FriendshipRules.Change(p, friendship);
+        // A locked heart is lowered by the meal and takes no friendship (plan 44 · SD1), wherever it is fed
+        if (p.Lock != null) HeartLock.Lower(p, HeartLock.Fall.Meal);
+        else FriendshipRules.Change(p, friendship);
         return true;
     }
 
@@ -315,7 +320,24 @@ public static class CareRules
         Lift(page, MoodPat);
         if (page.PatDay == day) return false;
         page.PatDay = day;
+        // The day's pat lowers a locked heart (plan 44 · SD1), which takes no friendship
+        HeartLock.Lower(p, HeartLock.Fall.Pat);
         FriendshipRules.Apply(p, FriendshipEvent.Petted);
+        return true;
+    }
+
+    /// <summary>
+    /// A round played to its end (plan 35 · BN8): the mood lifts every time, and once a day the friendship rises by
+    /// <see cref="FriendshipEvent.Played"/> (a locked heart is lowered instead). True if the day counted it.
+    /// </summary>
+    public static bool Played(CareRecord page, Pokemon p, int day)
+    {
+        if (p.IsEgg) return false;
+        Lift(page, MoodPlayed);
+        if (page.PlayDay == day) return false;
+        page.PlayDay = day;
+        HeartLock.Lower(p, HeartLock.Fall.Play);
+        FriendshipRules.Apply(p, FriendshipEvent.Played);
         return true;
     }
 
