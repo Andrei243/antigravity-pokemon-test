@@ -67,6 +67,9 @@ public partial class GameEngine
         foreach (var wild in field.Wild.All)
         {
             var feet = Feet(wild.Pos);
+            // One that swims floats with a share of itself over the water, however small it is (style guide, "Open world")
+            if (wild.Swims && field.Map.Ground.WaterAt(wild.Pos.MetresX, wild.Pos.MetresZ) is { } surface)
+                feet.Y = (float)surface - OpenFigures.Draught(OpenFigures.PokemonHeight(HeightOf(wild.Species)));
             if (Vector3.DistanceSquared(feet, player) > OpenFigures.DrawReach * OpenFigures.DrawReach) continue;
             // The "!" over one that has just noticed the player (plan 32, after OW10)
             openFigures.Add(new OpenFigure(OpenFigureKind.Pokemon, "wild:" + wild.Id, wild.Species, feet, (float)OpenYaw.Radians(wild.Yaw),

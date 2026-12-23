@@ -130,6 +130,8 @@ public partial class GameEngine
         long bestD = (long)LetsGoReach * LetsGoReach;
         foreach (var w in field.Wild.All)
         {
+            // The lead is sent over the ground: one that swims is met by going in after it
+            if (w.Swims) continue;
             if (Math.Abs(w.Pos.Y - field.Player.Pos.Y) > 3000) continue;
             long d = w.Pos.GroundDistanceSquared(field.Player.Pos);
             if (d > bestD) continue;

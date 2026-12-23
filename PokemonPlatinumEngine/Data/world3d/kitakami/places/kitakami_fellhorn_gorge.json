@@ -20,11 +20,25 @@
         { "species": "Pawniard", "minLevel": 61, "maxLevel": 63, "weight": 12 },
         { "species": "Vullaby", "minLevel": 61, "maxLevel": 63, "weight": 12 },
         { "species": "Noibat", "minLevel": 61, "maxLevel": 63, "weight": 14, "time": "Night" },
-        { "species": "Barboach", "minLevel": 60, "maxLevel": 62, "weight": 12 },
         { "species": "Gible", "minLevel": 61, "maxLevel": 63, "weight": 4 },
         { "species": "Hakamo-o", "minLevel": 64, "maxLevel": 66, "weight": 2 }
       ],
       "density": 3, "cap": 4
+    },
+    // (plan 32 · OW7's water zones) The river along the gorge's floor
+    {
+      "name": "gorge_river",
+      "water": true,
+      "polygon": [[-28, -120], [-42, -117], [-80, -108], [-109, -85], [-117, -70], [-109, -70], [-100, -80], [-73, -100], [-39, -107], [-28, -112]],
+      "minY": 5, "maxY": 8.5,
+      "slots": [
+        { "species": "Barboach", "minLevel": 60, "maxLevel": 62, "weight": 18 },
+        { "species": "Basculin-White-Striped", "minLevel": 61, "maxLevel": 63, "weight": 16 },
+        { "species": "Arrokuda", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Whiscash", "minLevel": 63, "maxLevel": 65, "weight": 6 },
+        { "species": "Barraskewda", "minLevel": 63, "maxLevel": 65, "weight": 4 }
+      ],
+      "density": 4, "cap": 3
     }
   ],
   "people": [

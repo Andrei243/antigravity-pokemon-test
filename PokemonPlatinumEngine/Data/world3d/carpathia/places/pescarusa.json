@@ -69,6 +69,23 @@
     { "name": "a fishing boat moored off the quay", "kind": "boat", "min": [1491, 0, 896], "max": [1494, 1.6, 905], "faces": "right" },
     { "name": "a fishing boat moored off the quay, north", "kind": "boat", "min": [1494, 0, 850], "max": [1497, 1.6, 858], "faces": "left" }
   ],
+  "zones": [
+    // (plan 32 · OW7's water zones; plan 46 · CP19) The sea off the quay and the promenade
+    {
+      "name": "pescarusa_sea",
+      "water": true,
+      "polygon": [[1478, 805], [1526, 805], [1526, 985], [1478, 985]],
+      "minY": -0.5, "maxY": 0.5,
+      "slots": [
+        { "species": "Delfinel", "minLevel": 12, "maxLevel": 15, "weight": 20 },
+        { "species": "Meduzel", "minLevel": 12, "maxLevel": 15, "weight": 25 },
+        { "species": "Calutmar", "minLevel": 12, "maxLevel": 15, "weight": 15 },
+        { "species": "Guvizel", "minLevel": 12, "maxLevel": 14, "weight": 20 },
+        { "species": "Racut", "minLevel": 12, "maxLevel": 14, "weight": 10 }
+      ],
+      "density": 1, "cap": 6
+    }
+  ],
   "people": [
     {
       "name": "boatman_quay", "at": [1479.6, 4, 884], "yaw": 270, "look": "fisherman", "displayName": "Fisherman Ion",

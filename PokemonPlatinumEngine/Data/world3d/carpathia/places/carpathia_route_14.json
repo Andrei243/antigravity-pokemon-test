@@ -26,10 +26,25 @@
       "slots": [
         { "species": "Racut", "minLevel": 11, "maxLevel": 14, "weight": 30 },
         { "species": "Porumbel", "minLevel": 11, "maxLevel": 14, "weight": 25 },
-        { "species": "Guvizel", "minLevel": 11, "maxLevel": 14, "weight": 20 },
         { "species": "Rapanel", "minLevel": 12, "maxLevel": 14, "weight": 15 }
       ],
       "density": 3, "cap": 4
+    },
+    // (plan 32 · OW7's water zones; plan 46 · CP19) The sea off the dunes
+    {
+      "name": "route_14_sea",
+      "water": true,
+      "polygon": [[1478, 610], [1526, 610], [1526, 795], [1478, 795]],
+      "minY": -0.5, "maxY": 0.5,
+      "slots": [
+        { "species": "Guvizel", "minLevel": 11, "maxLevel": 14, "weight": 30 },
+        { "species": "Meduzel", "minLevel": 11, "maxLevel": 14, "weight": 20 },
+        { "species": "Calutmar", "minLevel": 12, "maxLevel": 14, "weight": 20 },
+        { "species": "Rapanel", "minLevel": 12, "maxLevel": 14, "weight": 15 },
+        { "species": "Delfinel", "minLevel": 13, "maxLevel": 15, "weight": 10 },
+        { "species": "Cormoran", "minLevel": 13, "maxLevel": 15, "weight": 8, "time": "Day" }
+      ],
+      "density": 1, "cap": 6
     }
   ],
   "people": [

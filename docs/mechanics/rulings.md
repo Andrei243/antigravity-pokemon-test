@@ -14031,7 +14031,7 @@ part; ours throughout, on Legends: Arceus's beats as publicly described):
   the whole game (`PlaythroughTests`): the first sitting's "can't be reached in play" no longer holds.
 - **Not built, for want of an engine piece** (each said, not worked round): wild Pokémon on an open map come out only
   on walkable ground and never on swum water (`OpenWild.Spawn`), and a rod casts only on a grid map's tiles, so the
-  delta and the sea have no water encounters yet; scripts have no clock and the open map no bells, buoys or tower
+  delta and the sea had no water encounters (built since: "Wild Pokémon that swim in the open maps"; a rod still doesn't); scripts have no clock and the open map no bells, buoys or tower
   figures, so neither gym's open-world trial (the buoy course against the clock, the glide between reed towers) is
   built, and no gym's badge waits for a trial; no buoy or shoal figure exists to mark where a swimmer is turned back.
 
@@ -14831,3 +14831,30 @@ FIELD HELPERS an HM's move is needed by nobody, but the rule is the original's a
   may be won before the ridge). So both professors' notes, and Nazdravan at the empty stall, who comes of having read them,
   wait for the ridge (`FLAG_CARPATHIA_PROFESSORS_GONE`) as well as for the Hall of Fame.
 - **The sparring room's streak is rested and taken up again**, as its section said and its coach never offered.
+
+## Wild Pokémon that swim in the open maps (2026-12-23, plan 32 · OW7's water zones)
+
+OW7's zones stood on walked ground only, so the delta, the sea and the lakes of the open regions had nobody in them and
+the fish of Kitakami's paddies came out on the bank. Ours, after Scarlet and Violet, where a Pokémon of the water is seen
+swimming and met by swimming into it.
+
+- **A zone of the water** (`"water": true` in a place's file) follows every rule of a zone on land: as many as its area by
+  its density within its cap, 12 to 56 m from the player and never ahead of them, its rows by hour, weather and season, its
+  draws from its own seed and the field's ticks, never the dice. Its Pokémon come out only where the water is swum (more than
+  1.1 m deep), and its two heights are the water's surface's.
+- **None of them leaves the water.** They wander at half the swimmer's pace, and come over, flee and charge at all of it
+  (1.5 m/s, a swimming player's own; a mount and the bike are faster). A way goes over swum water alone and never more than
+  three times round, and a step into the shallows is undone.
+- **They heed only a player who swims**: whoever stands on the bank or wades is out of their world, and a chase ends as the
+  player lands. A script or a trainer's walk up holds them as it holds every other.
+- **They are met only from the water** (swimming, on a mount or the bike afloat, or wading up to one at the shallows' edge),
+  so the battle is always on the water's stage and by its terrain. Let's Go passes them by: the lead is sent over the ground.
+- **The Pokédex** counts them as met by surfing on the area page, at any hour.
+- **Where** (placed here, for the user to confirm): in Carpathia the great arm south of Plaureni and the fairies' arm (12 to
+  16), the sea off Route 14 and Pescărușa (11 to 15), the great river along Route 15 (16 to 20), Iezerul Fulgerului (21 to
+  24) and Salina Ocnei's salt lake (36 to 40, the blind Proteu's); in Kitakami the lake of Wistful Fields, the Crystal Pool,
+  Chilling Waterhead's spring and the gorge's river (60 to 66). The pike, the goby and the paddies' three fish left the land
+  rows they had stood in for want of water. Izvoras, Morunel, Somnel, Brotacel, Delfinel, Calutmar, Meduzel, Proteu, Serpel
+  and Cormoran of Carpathia live in the wild for the first time.
+- **A rod still casts on the grid's maps alone.** The waters of Galar, the Isle of Armor, the Crown Tundra and Paldea's own
+  land have no zones of the water yet: each is a zone in its place's file.

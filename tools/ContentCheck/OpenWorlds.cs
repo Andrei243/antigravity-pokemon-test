@@ -165,6 +165,13 @@ public static class OpenWorlds
             foreach (var slot in zone.Slots)
                 if (PokemonDatabase.Get(slot.Species) == null && PokemonDatabase.SpeciesOfForm(slot.Species) == null)
                     found.Add(new Finding(Kind.Data, file, zone.Name, $"has a '{slot.Species}', which is no species or form"));
+            if (zone.Water)
+            {
+                // A zone of the water brings its Pokémon out only over the mesh's swum polygons (OpenWildField.Afloat)
+                if (map.Land?.Nav is { } sea && !sea.Polygons.Any(p => p.Swim && zone.HoldsWater(p.Hub.X, p.Hub.Z, p.Surface)))
+                    found.Add(new Finding(Kind.Place, file, zone.Name, "is a zone of the water with no swum polygon of the navigation mesh inside it: nothing of its table could come out there"));
+                continue;
+            }
             if (land != null && !HasGround(land, zone))
                 found.Add(new Finding(Kind.Place, file, zone.Name, $"has no ground to stand on between {zone.MinY} mm and {zone.MaxY} mm inside it: nothing of its table could stand there"));
             // Where the map's land is baked, a zone's Pokémon come out only on its navigation mesh (plan 32 · OW7)

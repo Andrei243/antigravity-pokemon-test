@@ -58,6 +58,22 @@
         { "species": "Licurici", "minLevel": 17, "maxLevel": 20, "weight": 25, "time": "Night" }
       ],
       "density": 3, "cap": 5
+    },
+    // (plan 32 · OW7's water zones; plan 46 · CP24) The great river between its banks
+    {
+      "name": "route_15_river",
+      "water": true,
+      "polygon": [[-880, 732], [-520, 732], [-520, 774], [-880, 774]],
+      "minY": 0, "maxY": 1,
+      "slots": [
+        { "species": "Somnel", "minLevel": 16, "maxLevel": 20, "weight": 25 },
+        { "species": "Morunel", "minLevel": 17, "maxLevel": 20, "weight": 20 },
+        { "species": "Stiucuta", "minLevel": 16, "maxLevel": 20, "weight": 20 },
+        { "species": "Tritonel", "minLevel": 16, "maxLevel": 19, "weight": 15 },
+        { "species": "Vidrut", "minLevel": 17, "maxLevel": 20, "weight": 10 },
+        { "species": "Castorel", "minLevel": 16, "maxLevel": 19, "weight": 10 }
+      ],
+      "density": 1, "cap": 6
     }
   ],
   "solids": [

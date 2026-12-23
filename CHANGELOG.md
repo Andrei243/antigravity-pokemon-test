@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Wild Pokémon now swim in the open regions' water. In Carpathia, once the boatman has lent you his boat, look for them in the delta, in the sea off Route 14 and Pescărușa, in the great river, in the lake under the ridge and in the salt mine; ten kinds live in the wild there for the first time. In Kitakami they are in the lake, the Crystal Pool, the spring and the gorge's river, and the fish no longer lie about on the bank. Swim into one and the battle is fought on the water; from the shore they pay you no heed.
 - Two boutiques have opened their doors: Motostoke Outfitters in Galar, with beanies, jumpers and a supporter's tee for every stadium, and the boutique by Mesagoza's plaza in Paldea, with wide hats, painted-tile stripes and rope espadrilles. Thirty-six new garments, and a dyer in each.
 - Thirty more garments are scattered through Galar and Paldea, fifteen in each. Some are given by people you talk to, and some lie in Poké Balls out in the open, which you can now see and pick up there.
 - In Romanian, every garment's name and description is now in Romanian, in the shops, in your wardrobe and at the dye house.

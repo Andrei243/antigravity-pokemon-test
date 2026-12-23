@@ -30,7 +30,7 @@ public partial class GameEngine
     private bool MeetOpenWild(OpenField field)
     {
         if (!flow.Party.HasUsablePokemon) return false;
-        if (field.Wild.Touching(field.Player.Pos) is not { } seen) return false;
+        if (field.Wild.Touching(field.Player.Pos, OpenBattleGround.InWater(field.Map, field.Player.Pos, field.Player.Body.Stance == OpenStance.Swimming)) is not { } seen) return false;
         // A roamer of the open map is the save's own Pokémon, met in a wary battle (plan 46 · CP25b), with nothing drawn for it
         if (seen.RoamerSlot >= 0) return MeetOpenRoamer(field, seen);
         field.Wild.Met(seen);

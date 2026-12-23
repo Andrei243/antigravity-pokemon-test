@@ -37,6 +37,20 @@
         { "species": "Liliacel", "minLevel": 21, "maxLevel": 24, "weight": 20, "time": "Night" }
       ],
       "density": 3, "cap": 4
+    },
+    // (plan 32 · OW7's water zones; plan 46 · CP21) The glacial lake itself
+    {
+      "name": "iezerul_lake",
+      "water": true,
+      "polygon": [[40, 214], [64, 214], [64, 238], [40, 238]],
+      "minY": 112, "maxY": 113,
+      "slots": [
+        { "species": "Izvoras", "minLevel": 21, "maxLevel": 24, "weight": 30 },
+        { "species": "Tritonel", "minLevel": 21, "maxLevel": 24, "weight": 30 },
+        { "species": "Vidrut", "minLevel": 21, "maxLevel": 24, "weight": 15 },
+        { "species": "Brotacel", "minLevel": 21, "maxLevel": 24, "weight": 15, "time": "Night" }
+      ],
+      "density": 4, "cap": 3
     }
   ],
   "people": [

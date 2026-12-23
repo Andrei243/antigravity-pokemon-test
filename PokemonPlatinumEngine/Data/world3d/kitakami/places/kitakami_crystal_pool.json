@@ -26,6 +26,22 @@
         { "species": "Froslass", "minLevel": 64, "maxLevel": 66, "weight": 2, "time": "Night", "weather": ["Snow"] }
       ],
       "density": 2, "cap": 3
+    },
+    // (plan 32 · OW7's water zones) The pool itself
+    {
+      "name": "crystal_pool_water",
+      "water": true,
+      "polygon": [[-2, -42], [18, -42], [18, -22], [-2, -22]],
+      "minY": 32, "maxY": 33,
+      "slots": [
+        { "species": "Poliwag", "minLevel": 60, "maxLevel": 62, "weight": 18 },
+        { "species": "Barboach", "minLevel": 60, "maxLevel": 62, "weight": 14 },
+        { "species": "Lotad", "minLevel": 60, "maxLevel": 62, "weight": 12 },
+        { "species": "Feebas", "minLevel": 60, "maxLevel": 62, "weight": 6 },
+        { "species": "Whiscash", "minLevel": 63, "maxLevel": 65, "weight": 5 },
+        { "species": "Milotic", "minLevel": 65, "maxLevel": 66, "weight": 1 }
+      ],
+      "density": 5, "cap": 3
     }
   ],
   "people": [

@@ -31,7 +31,10 @@ public static class OpenBattleGround
     {
         var ground = map.Ground;
         double x = feet.MetresX, z = feet.MetresZ, y = feet.MetresY;
-        bool wet = swimming || ground.WaterAt(x, z) is { } water && water > y + 0.05;
-        return TerrainOf(ground.CoverUnder(x, z, y + 0.6, y - 1.0), wet);
+        return TerrainOf(ground.CoverUnder(x, z, y + 0.6, y - 1.0), InWater(map, feet, swimming));
     }
+
+    /// <summary>Whether a body at <paramref name="feet"/> is in the water: swimming, or standing where it is over the feet.</summary>
+    public static bool InWater(OpenMap map, OpenPos feet, bool swimming) =>
+        swimming || map.Ground.WaterAt(feet.MetresX, feet.MetresZ) is { } water && water > feet.MetresY + 0.05;
 }
