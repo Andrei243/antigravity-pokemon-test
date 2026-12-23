@@ -1681,7 +1681,8 @@ public class MenuScreenTests
 
         // The assistant stands in Sandgem Town, and is drawn as whichever character the player isn't
         var sinnoh = MapDatabase.Get("Sinnoh");
-        var assistant = Assert.Single(sinnoh.NPCs, n => n.NpcType == "Assistant" && sinnoh.AreaAt(n.GridX, n.GridY)?.Key == "sandgem_town");
+        // (of everyone: a story another test plays on the shared map may have them off it just now)
+        var assistant = Assert.Single(sinnoh.Everyone, n => n.NpcType == "Assistant" && sinnoh.AreaAt(n.GridX, n.GridY)?.Key == "sandgem_town");
         Assert.Equal("{assistant}", assistant.Name);
         Assert.Contains(assistant.DialogLines, line => line.Contains("{player}"));
 

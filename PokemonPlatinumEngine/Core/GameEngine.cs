@@ -3678,7 +3678,11 @@ public partial class GameEngine
             if (Free(healer.GridX, healer.GridY + 1)) return (healer.GridX, healer.GridY + 1, Direction.Up, false);
             if (Free(healer.GridX, healer.GridY - 1)) return (healer.GridX, healer.GridY - 1, Direction.Down, false);
         }
-        return SaveData.ArrivalIn(room, MapDatabase.TryGet) is { } inside ? (inside.X, inside.Y, inside.Facing, nurse) : (4, 5, Direction.Down, nurse);
+        if (SaveData.ArrivalIn(room, MapDatabase.TryGet) is { } inside) return (inside.X, inside.Y, inside.Facing, nurse);
+        // A room whose way out leads to an open map has no tile on the grid to be come in by: the one before its door
+        foreach (var way in room.Warps)
+            if (Free(way.SourceX, way.SourceY - 1)) return (way.SourceX, way.SourceY - 1, Direction.Up, nurse);
+        return (4, 5, Direction.Down, nurse);
     }
 
     /// <summary>
