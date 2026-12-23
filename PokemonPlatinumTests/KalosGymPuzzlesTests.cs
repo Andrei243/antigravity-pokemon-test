@@ -13,7 +13,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class KalosGymPuzzlesTests
 {
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
     /// <summary>The tile inside each hall's door, and the tile before each Leader.</summary>
     private static readonly (int X, int Y) Door = (6, 16), Leader = (6, 5);

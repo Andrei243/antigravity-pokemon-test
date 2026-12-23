@@ -22,7 +22,7 @@ public class DualSlotTests
         public override long NextInt64(long maxValue) => Next((int)Math.Min(int.MaxValue, maxValue));
     }
 
-    private static readonly Lazy<World> Sinnoh = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
+    private static readonly Held<World> Sinnoh = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
 
     private static MapArea AreaOf(string key) => MapDatabase.Get(Sinnoh.Value.MapOf(key)!.Name).FindArea(key)!;
 

@@ -13,7 +13,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class HeadbuttTests
 {
-    private static readonly Lazy<List<Map>> JohtoMaps =
+    private static readonly Held<List<Map>> JohtoMaps =
         new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Johto).BuildMaps().ToList());
 
     [Fact]

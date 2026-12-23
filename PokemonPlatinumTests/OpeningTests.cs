@@ -21,7 +21,7 @@ public class OpeningTests
 {
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
 
-    private static readonly Lazy<World> Sinnoh = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Sinnoh));
+    private static readonly Held<World> Sinnoh = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Sinnoh));
 
     /// <summary>
     /// A game of its own: maps no other test touches (scripts walk people about and take them off the map), the

@@ -67,7 +67,7 @@ public class BudgetTests
     }
 
     private static readonly object RecordGate = new();
-    private static readonly Lazy<Map> Sinnoh = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh").BuildMaps().Single(m => m.Name == "Sinnoh"));
+    private static readonly Held<Map> Sinnoh = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh").BuildMaps().Single(m => m.Name == "Sinnoh"));
 
     [Fact]
     public void AChunksGroundBakesInTime()

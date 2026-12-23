@@ -12,14 +12,14 @@ namespace PokemonPlatinumTests;
 public class OpenWorldPrototypeTests
 {
     // The hill's own chunks at the finest level, baked once for the class
-    static readonly Lazy<(TerrainWorld World, Bake Bake, CollisionMesh Mesh)> hill = new(() =>
+    static readonly Held<(TerrainWorld World, Bake Bake, CollisionMesh Mesh)> hill = new(() =>
     {
         var world = Prototype.World();
         var bake = Prototype.BakeHill(world);
         return (world, bake, CollisionMesh.Of(bake));
     });
 
-    static readonly Lazy<WalkRecord> walk = new(() => Prototype.Walk(hill.Value.Mesh));
+    static readonly Held<WalkRecord> walk = new(() => Prototype.Walk(hill.Value.Mesh));
 
     [Fact]
     public void AChunkBakedTwiceIsTheSameToTheByte()

@@ -17,18 +17,18 @@ public class OpenWorldBakeTests
 {
     public static string LabFolder => Path.Combine(Repository.Root, "tools", "OpenWorldBake", "worlds", "lab");
 
-    static readonly Lazy<(RegionDescription Description, TerrainWorld Land)> lab = new(() =>
+    static readonly Held<(RegionDescription Description, TerrainWorld Land)> lab = new(() =>
     {
         var description = RegionDescription.Read(LabFolder);
         return (description, description.Land());
     });
 
     // Every file of the lab's bake, once for the class
-    static readonly Lazy<SortedDictionary<string, byte[]>> files = new(() => RegionBake.Files(lab.Value.Description));
+    static readonly Held<SortedDictionary<string, byte[]>> files = new(() => RegionBake.Files(lab.Value.Description));
 
     // The hill's four chunks, each at its three levels
     static readonly (int X, int Z)[] Hill = { (-1, -1), (0, -1), (-1, 0), (0, 0) };
-    static readonly Lazy<Dictionary<(int, int), ChunkMesh[]>> hill = new(() =>
+    static readonly Held<Dictionary<(int, int), ChunkMesh[]>> hill = new(() =>
         Hill.ToDictionary(c => c, c => RegionBake.Meshes(lab.Value.Land, lab.Value.Description.World, c.X, c.Z)));
 
     static string Scratch()

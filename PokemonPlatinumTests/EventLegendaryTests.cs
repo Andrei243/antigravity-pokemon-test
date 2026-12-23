@@ -16,7 +16,7 @@ namespace PokemonPlatinumTests;
 public class EventLegendaryTests
 {
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
-    private static readonly Lazy<Dictionary<string, World>> Worlds = new(() => World.LoadAll().ToDictionary(w => w.Index.Region));
+    private static readonly Held<Dictionary<string, World>> Worlds = new(() => World.LoadAll().ToDictionary(w => w.Index.Region));
 
     private sealed class Game
     {

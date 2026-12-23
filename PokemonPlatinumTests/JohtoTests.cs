@@ -15,9 +15,9 @@ namespace PokemonPlatinumTests;
 public partial class JohtoTests
 {
     // Maps of this class's own, so nothing another test does to the database's maps shows here. Read only.
-    private static readonly Lazy<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Johto"));
-    private static readonly Lazy<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
-    private static readonly Lazy<Dictionary<Map, HashSet<(int X, int Y)>>> Walked =
+    private static readonly Held<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Johto"));
+    private static readonly Held<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
+    private static readonly Held<Dictionary<Map, HashSet<(int X, int Y)>>> Walked =
         new(() => WorldWalk.From(MapNamed, RegionDatabase.Get(RegionDatabase.Johto)!.Start!));
 
     private static World Johto => LoadedWorld.Value;

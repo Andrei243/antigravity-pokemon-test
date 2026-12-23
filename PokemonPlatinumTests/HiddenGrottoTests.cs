@@ -17,7 +17,7 @@ namespace PokemonPlatinumTests;
 public class HiddenGrottoTests
 {
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
-    private static readonly Lazy<Dictionary<string, Map>> Maps =
+    private static readonly Held<Dictionary<string, Map>> Maps =
         new(() => World.LoadAll().Single(w => w.Index.Region == "Unova").BuildMaps().ToDictionary(m => m.Name));
 
     private static HeadlessScriptHost Play(Map map, (int X, int Y) tile, StoryState story, Party party, Inventory bag, Script script,

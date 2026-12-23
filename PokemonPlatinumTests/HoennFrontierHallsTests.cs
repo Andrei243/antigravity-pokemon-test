@@ -18,8 +18,8 @@ namespace PokemonPlatinumTests;
 public class HoennFrontierHallsTests
 {
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
-    private static readonly Lazy<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
-    private static readonly Lazy<Map> Island = new(() => Hoenn.Value.BuildMaps().Single(m => m.Name == "HoennBattleFrontier"));
+    private static readonly Held<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
+    private static readonly Held<Map> Island = new(() => Hoenn.Value.BuildMaps().Single(m => m.Name == "HoennBattleFrontier"));
 
     /// <summary>Each hall: its door on the island, its script, the number it keeps, and the lobby and tile it crosses to.</summary>
     public static readonly TheoryData<string, int, int, string, int, string, int, int> Halls = new()

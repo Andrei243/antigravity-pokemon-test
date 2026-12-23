@@ -11,7 +11,7 @@ namespace PokemonPlatinumTests;
 /// <summary>The hideaways under the Underground (plan 38 · EX6, part a).</summary>
 public class HideawayTests
 {
-    private static readonly Lazy<Func<string, Map>> Maps = new(MapDatabase.Fresh);
+    private static readonly Held<Func<string, Map>> Maps = new(MapDatabase.Fresh);
 
     [Fact]
     public void EveryPieceIsOpenAtItsJointsOneFloorAndDryThere()

@@ -16,7 +16,7 @@ namespace PokemonPlatinumTests;
 public class HoennRayquazaAndStevenTests
 {
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
-    private static readonly Lazy<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
+    private static readonly Held<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
     private const string Cracked = "FLAG_HOENN_SKY_PILLAR_CRACKED";
     private static readonly string[] Floors = { "SkyPillar_1F", "SkyPillar_2F", "SkyPillar_3F", "SkyPillar_4F", "SkyPillar_5F", "SkyPillar_Top" };
 

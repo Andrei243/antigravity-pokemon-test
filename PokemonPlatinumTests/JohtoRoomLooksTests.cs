@@ -12,7 +12,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class JohtoRoomLooksTests
 {
-    private static readonly Lazy<Dictionary<string, Map>> Built =
+    private static readonly Held<Dictionary<string, Map>> Built =
         new(() => World.LoadAll().Single(w => w.Index.Region == "Johto").BuildMaps().ToDictionary(m => m.Name));
 
     private static Map Named(string name) => Built.Value[name];

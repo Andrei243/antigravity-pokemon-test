@@ -19,7 +19,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class StreakHouseTests
 {
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
     private static Party Team(int count, int level = 60)
     {

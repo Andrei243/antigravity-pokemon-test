@@ -21,8 +21,8 @@ public class OpenSeasonTests
 {
     static string World(string name) => Path.Combine(Repository.Root, "tools", "OpenWorldBake", "worlds", name);
 
-    static readonly Lazy<RegionDescription> seasonsLab = new(() => RegionDescription.Read(World("carpathia_seasons")));
-    static readonly Lazy<SortedDictionary<string, byte[]>> seasonsBake = new(() => RegionBake.Files(seasonsLab.Value));
+    static readonly Held<RegionDescription> seasonsLab = new(() => RegionDescription.Read(World("carpathia_seasons")));
+    static readonly Held<SortedDictionary<string, byte[]>> seasonsBake = new(() => RegionBake.Files(seasonsLab.Value));
 
     static (int, int, int) Rgb(Color c) => (c.R, c.G, c.B);
 

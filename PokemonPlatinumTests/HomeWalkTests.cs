@@ -17,19 +17,20 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class HomeWalkTests
 {
-    private static readonly Lazy<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
+    private static readonly Held<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
 
-    private static readonly Dictionary<string, Map> HandMade = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly Held<Dictionary<string, Map>> HandMade = new(() => new(StringComparer.OrdinalIgnoreCase));
 
     /// <summary>A hand-made room of the region's (Sinnoh's houses), read from its file.</summary>
     private static Map? Room(string name)
     {
-        lock (HandMade)
+        var handMade = HandMade.Value;
+        lock (handMade)
         {
-            if (HandMade.TryGetValue(name, out var known)) return known;
+            if (handMade.TryGetValue(name, out var known)) return known;
             string path = Path.Combine("maps", name + ".json");
             if (!File.Exists(GameDataFiles.PathOf(path))) return null;
-            return HandMade[name] = GameDataFiles.Load<MapFile>(path).ToMap();
+            return handMade[name] = GameDataFiles.Load<MapFile>(path).ToMap();
         }
     }
 

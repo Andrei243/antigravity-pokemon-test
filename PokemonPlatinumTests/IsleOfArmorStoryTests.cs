@@ -17,7 +17,7 @@ namespace PokemonPlatinumTests;
 public class IsleOfArmorStoryTests
 {
     private const string Name = "IsleOfArmor";
-    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(RegionDatabase.Get(RegionDatabase.Galar)!).Single(m => m.Name == Name));
+    private static readonly Held<OpenMap> Open = new(() => OpenRegions.Load(RegionDatabase.Get(RegionDatabase.Galar)!).Single(m => m.Name == Name));
 
     private sealed class Game
     {

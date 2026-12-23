@@ -14,17 +14,17 @@ namespace PokemonPlatinumTests;
 public class UnovaTests
 {
     // Maps of this class's own, so nothing another test does to the database's maps shows here. Read only.
-    private static readonly Lazy<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Unova"));
-    private static readonly Lazy<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
-    private static readonly Lazy<Dictionary<Map, HashSet<(int X, int Y)>>> Walked =
+    private static readonly Held<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Unova"));
+    private static readonly Held<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
+    private static readonly Held<Dictionary<Map, HashSet<(int X, int Y)>>> Walked =
         new(() => WorldWalk.From(MapNamed, RegionDatabase.Get(RegionDatabase.Unova)!.Start!));
 
     private static World Unova => LoadedWorld.Value;
     private static Map Overworld => BuiltMaps.Value["Unova"];
     // The hand-made maps are asked of the database once each: another test that makes it afresh while the walk runs would
     // otherwise hand the walk two instances of one map ("SkyarrowBridge" twice)
-    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Map> HandMade = new();
-    private static Map MapNamed(string name) => BuiltMaps.Value.TryGetValue(name, out var map) ? map : HandMade.GetOrAdd(name, MapDatabase.Get);
+    private static readonly Held<System.Collections.Concurrent.ConcurrentDictionary<string, Map>> HandMade = new(() => new());
+    private static Map MapNamed(string name) => BuiltMaps.Value.TryGetValue(name, out var map) ? map : HandMade.Value.GetOrAdd(name, MapDatabase.Get);
 
     private static readonly string[] FirstAreas = { "aspertia_city", "unova_route_19", "floccesy_town", "unova_route_20", "floccesy_ranch" };
 

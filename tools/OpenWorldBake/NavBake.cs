@@ -65,19 +65,139 @@ public static class NavBake
 
     // The collision mesh's keys, as OpenGround makes them (a chunk's triangle, then a box's after every chunk's)
     private const long BoxKeys = 1L << 62;
-    private static long KeyOf(int chunkX, int chunkZ, int t) =>
-        ((((long)(chunkZ + (1 << 18)) << 19) | (long)(chunkX + (1 << 18))) << 24) | (long)t;
 
-    private sealed class Tri
+    // A triangle as it is worked with, made from what Tris keeps of it
+    private readonly struct Tri(OpenVec a, OpenVec b, OpenVec c, bool walked, bool facesUp)
     {
-        public int Id, A, B, C;
-        public OpenVec Pa, Pb, Pc, Normal, Centre;
-        public bool Walked, Passed, FacesUp;
-        public double MinX, MinZ, MaxX, MaxZ;
-        public readonly List<int> Next = new();
+        public readonly bool Walked = walked, FacesUp = facesUp;
+        public OpenVec Normal => OpenVec.Cross(b - a, c - a).Normalized();
+        public OpenVec Centre => (a + b + c) * (1.0 / 3);
+        public double MinX => Math.Min(a.X, Math.Min(b.X, c.X));
+        public double MaxX => Math.Max(a.X, Math.Max(b.X, c.X));
+        public double MinZ => Math.Min(a.Z, Math.Min(b.Z, c.Z));
+        public double MaxZ => Math.Max(a.Z, Math.Max(b.Z, c.Z));
 
         /// <summary>The height of the triangle's plane over x, z.</summary>
-        public double PlaneAt(double x, double z) => Pa.Y - (Normal.X * (x - Pa.X) + Normal.Z * (z - Pa.Z)) / Normal.Y;
+        public double PlaneAt(double x, double z)
+        {
+            var normal = Normal;
+            return a.Y - (normal.X * (x - a.X) + normal.Z * (z - a.Z)) / normal.Y;
+        }
+    }
+
+    /// <summary>
+    /// The triangles of the whole region's collision: 24 million of them in Carpathia, so each is kept as its three
+    /// corners' numbers and a byte, and its neighbours in one array for all (kept as an object each, with lists and
+    /// dictionaries beside them, they came to more than ten gigabytes).
+    /// </summary>
+    private sealed class Tris
+    {
+        private const byte UpFlag = 1, WalkedFlag = 2, PassedFlag = 4;
+        private readonly List<OpenPos> points = new();
+        private readonly List<(int A, int B, int C)> corners = new();
+        private readonly List<byte> flags = new();
+        private readonly Dictionary<(int X, int Z), int> firstOfChunk = new();
+        private readonly List<int> firstOfBox = new();
+        private Dictionary<OpenPos, int>? numbered = new();
+        private int[] nextFrom = Array.Empty<int>(), next = Array.Empty<int>();
+
+        public int Count => corners.Count;
+
+        /// <summary>The triangles added from here on are a chunk's, in its own order.</summary>
+        public void BeginChunk(int x, int z) => firstOfChunk[(x, z)] = Count;
+
+        /// <summary>The two triangles added after it are the next box's top; none for one that has no top.</summary>
+        public void BeginBox(bool top) => firstOfBox.Add(top ? Count : -1);
+
+        public void Add(OpenPos a, OpenPos b, OpenPos c)
+        {
+            corners.Add((Number(a), Number(b), Number(c)));
+            flags.Add(0);
+        }
+
+        private int Number(OpenPos p)
+        {
+            if (numbered!.TryGetValue(p, out int id)) return id;
+            points.Add(p);
+            return numbered[p] = points.Count - 1;
+        }
+
+        public Tri this[int id]
+        {
+            get
+            {
+                var (a, b, c) = corners[id];
+                return new Tri(OpenVec.Of(points[a]), OpenVec.Of(points[b]), OpenVec.Of(points[c]), (flags[id] & WalkedFlag) != 0, (flags[id] & UpFlag) != 0);
+            }
+        }
+
+        public void Mark(int id, bool facesUp, bool walked, bool passed) =>
+            flags[id] = (byte)((facesUp ? UpFlag : 0) | (walked ? WalkedFlag : 0) | (passed ? PassedFlag : 0));
+
+        /// <summary>The triangle a face of the collision is, by its key; false for one that isn't here (a box's side, a trunk's).</summary>
+        public bool TryFind(long key, out int id)
+        {
+            id = -1;
+            if (key >= BoxKeys)
+            {
+                long box = (key - BoxKeys) / 12, own = (key - BoxKeys) % 12;
+                if (own > 1 || box >= firstOfBox.Count || firstOfBox[(int)box] < 0) return false;
+                id = firstOfBox[(int)box] + (int)own;
+                return true;
+            }
+            if (!firstOfChunk.TryGetValue(((int)((key >> 24) & 0x7FFFF) - (1 << 18), (int)(key >> 43) - (1 << 18)), out int first)) return false;
+            id = first + (int)(key & 0xFFFFFF);
+            return true;
+        }
+
+        /// <summary>The passed triangles a passed one shares an edge with, lowest first (one it shares two edges with, twice).</summary>
+        public ReadOnlySpan<int> Next(int id) => next.AsSpan(nextFrom[id], nextFrom[id + 1] - nextFrom[id]);
+
+        /// <summary>Finds every triangle's neighbours, once all are added and marked.</summary>
+        public void Join()
+        {
+            numbered = null;
+            // Every passed triangle's edges, those of one edge put side by side
+            int passed = flags.Count(f => (f & PassedFlag) != 0);
+            var edges = new long[passed * 3];
+            var of = new int[passed * 3];
+            int n = 0;
+            void Edge(int id, int a, int b)
+            {
+                edges[n] = (long)Math.Min(a, b) << 32 | (uint)Math.Max(a, b);
+                of[n++] = id;
+            }
+            for (int id = 0; id < Count; id++)
+            {
+                if ((flags[id] & PassedFlag) == 0) continue;
+                var (a, b, c) = corners[id];
+                Edge(id, a, b);
+                Edge(id, b, c);
+                Edge(id, c, a);
+            }
+            Array.Sort(edges, of);
+            nextFrom = new int[Count + 1];
+            for (int pass = 0; pass < 2; pass++)
+            {
+                for (int i = 0, end; i < n; i = end)
+                {
+                    for (end = i + 1; end < n && edges[end] == edges[i]; end++) { }
+                    for (int p = i; p < end; p++)
+                        for (int q = i; q < end; q++)
+                        {
+                            if (p == q) continue;
+                            // First how many each has, then each put in its place, the ends moving back to the starts
+                            if (pass == 0) nextFrom[of[p]]++;
+                            else next[--nextFrom[of[p]]] = of[q];
+                        }
+                }
+                if (pass > 0) break;
+                int total = 0;
+                for (int id = 0; id <= Count; id++) nextFrom[id] = total += nextFrom[id];
+                next = new int[total];
+            }
+            for (int id = 0; id < Count; id++) Array.Sort(next, nextFrom[id], nextFrom[id + 1] - nextFrom[id]);
+        }
     }
 
     private sealed class Span
@@ -106,72 +226,45 @@ public static class NavBake
             if (!byChunk.TryAdd((chunk.ChunkX, chunk.ChunkZ), chunk)) throw new ArgumentException($"chunk {chunk.ChunkX},{chunk.ChunkZ} given twice");
         }
         var boxList = boxes?.ToList() ?? new List<OpenBox>();
-        var ground = new OpenGround((x, z) => byChunk.GetValueOrDefault((x, z)), boxList, waters, trees);
+        // Every step below goes over the region in rows from its west side to its east: the ground of five rows of chunks is
+        // kept, what a row and the furthest look past its side ask, or each row would read its chunks again
+        int widest = chunks.Count == 0 ? 0 : chunks.Max(c => c.ChunkX) - chunks.Min(c => c.ChunkX) + 1;
+        var ground = new OpenGround((x, z) => byChunk.GetValueOrDefault((x, z)), boxList, waters, trees, Math.Max(OpenGround.MostChunks, 5 * widest));
 
         // ---------------------------------------------------------------- the triangles, and which are walked and passed
-        var vertexId = new Dictionary<OpenPos, int>();
-        int V(OpenPos p)
-        {
-            if (vertexId.TryGetValue(p, out int id)) return id;
-            vertexId[p] = vertexId.Count;
-            return vertexId.Count - 1;
-        }
-        var tris = new List<Tri>();
-        var byKey = new Dictionary<long, int>();
-        void AddTri(long key, OpenPos a, OpenPos b, OpenPos c)
-        {
-            var va = OpenVec.Of(a); var vb = OpenVec.Of(b); var vc = OpenVec.Of(c);
-            var t = new Tri
-            {
-                Id = tris.Count, A = V(a), B = V(b), C = V(c), Pa = va, Pb = vb, Pc = vc,
-                Normal = OpenVec.Cross(vb - va, vc - va).Normalized(), Centre = (va + vb + vc) * (1.0 / 3),
-                MinX = Math.Min(va.X, Math.Min(vb.X, vc.X)), MaxX = Math.Max(va.X, Math.Max(vb.X, vc.X)),
-                MinZ = Math.Min(va.Z, Math.Min(vb.Z, vc.Z)), MaxZ = Math.Max(va.Z, Math.Max(vb.Z, vc.Z))
-            };
-            byKey[key] = t.Id;
-            tris.Add(t);
-        }
+        var tris = new Tris();
         foreach (var chunk in chunks)
+        {
+            tris.BeginChunk(chunk.ChunkX, chunk.ChunkZ);
             for (int t = 0; t < chunk.GroundTriangles; t++)
-                AddTri(KeyOf(chunk.ChunkX, chunk.ChunkZ, t),
-                    chunk.Vertex(chunk.Indices[t * 3]), chunk.Vertex(chunk.Indices[t * 3 + 1]), chunk.Vertex(chunk.Indices[t * 3 + 2]));
+                tris.Add(chunk.Vertex(chunk.Indices[t * 3]), chunk.Vertex(chunk.Indices[t * 3 + 1]), chunk.Vertex(chunk.Indices[t * 3 + 2]));
+        }
         for (int i = 0; i < boxList.Count; i++)
         {
             // A pillar has no top (a trunk's post, OpenTrunks): nothing walks on it
+            tris.BeginBox(!boxList[i].Pillar);
             if (boxList[i].Pillar) continue;
             // A box's top, as OpenGround makes it: its first two triangles
             var lo = boxList[i].Min; var hi = boxList[i].Max;
             OpenPos P(int k) => new((k & 1) == 0 ? lo.X : hi.X, (k & 2) == 0 ? lo.Y : hi.Y, (k & 4) == 0 ? lo.Z : hi.Z);
-            long key = BoxKeys + 12L * i;
-            AddTri(key, P(2), P(6), P(7));
-            AddTri(key + 1, P(2), P(7), P(3));
+            tris.Add(P(2), P(6), P(7));
+            tris.Add(P(2), P(7), P(3));
         }
         report.Triangles = tris.Count;
-        foreach (var t in tris)
+        for (int id = 0; id < tris.Count; id++)
         {
-            t.FacesUp = t.Normal.Y >= OpenGround.FacesUpY;
-            if (!t.FacesUp) { report.Steep++; continue; }
-            if (t.Normal.Y >= OpenGround.WalkableY) t.Walked = true;
-            else if (StepBand(ground, t.Normal, t.Centre)) { t.Walked = true; report.Steps++; }
+            var t = tris[id];
+            var (normal, centre) = (t.Normal, t.Centre);
+            if (!(normal.Y >= OpenGround.FacesUpY)) { report.Steep++; continue; }
+            bool walked = normal.Y >= OpenGround.WalkableY;
+            if (!walked && StepBand(ground, normal, centre)) { walked = true; report.Steps++; }
+            if (walked) report.Walkable++;
             else report.Steep++;
-            if (t.Walked) report.Walkable++;
-            t.Passed = t.Walked || ground.WaterAt(t.Centre.X, t.Centre.Z) is { } surface && surface - t.Centre.Y > Body.SwimDepth;
+            tris.Mark(id, true, walked, walked || ground.WaterAt(centre.X, centre.Z) is { } surface && surface - centre.Y > Body.SwimDepth);
         }
 
         // Triangles that share an edge, both passed
-        var edges = new Dictionary<(int, int), List<int>>();
-        static (int, int) Edge(int a, int b) => a < b ? (a, b) : (b, a);
-        foreach (var t in tris)
-        {
-            if (!t.Passed) continue;
-            foreach (var e in new[] { Edge(t.A, t.B), Edge(t.B, t.C), Edge(t.C, t.A) })
-            {
-                if (!edges.TryGetValue(e, out var list)) edges[e] = list = new List<int>();
-                foreach (int other in list) { t.Next.Add(other); tris[other].Next.Add(t.Id); }
-                list.Add(t.Id);
-            }
-        }
-        foreach (var t in tris) t.Next.Sort();
+        tris.Join();
 
         // ---------------------------------------------------------------- the spans, column by column
         int i0 = chunks.Count == 0 ? 0 : chunks.Min(c => c.ChunkX) * ChunkCells, i1 = chunks.Count == 0 ? -1 : (chunks.Max(c => c.ChunkX) + 1) * ChunkCells - 1;
@@ -190,7 +283,7 @@ public static class NavBake
                 double? water = ground.WaterAt(x, z);
                 foreach (var (y, index) in column)
                 {
-                    if (!byKey.TryGetValue(ground[index].Key, out int id)) continue;
+                    if (!tris.TryFind(ground[index].Key, out int id)) continue;
                     var t = tris[id];
                     if (!t.FacesUp) continue;
                     // Swum where the water is deeper than the body wades anywhere in the column (the capsule refuses a
@@ -208,7 +301,7 @@ public static class NavBake
                     // walked ground (or water swum) under each of its corners, so a path along a polygon's edge never
                     // grazes a wall or stands on a face that slides
                     if (Walled(ground, near, spheres, x, feet, z, Body.Radius + Cell / 2)) { report.Walled++; continue; }
-                    if (!swim && !CornersWalked(ground, tris, byKey, x, z, feet)) { report.Walled++; continue; }
+                    if (!swim && !CornersWalked(ground, tris, x, z, feet)) { report.Walled++; continue; }
                     var span = new Span { Id = spans.Count, I = i, K = k, Tri = id, Y = y, Feet = feet, Swim = swim, Surface = swim ? OpenPos.Millimetres(water!.Value) : BakedChunk.NoWater };
                     spans.Add(span);
                     if (here == null) cells[(i, k)] = here = new List<int>();
@@ -235,7 +328,7 @@ public static class NavBake
                 int t = frontier.Dequeue();
                 int hops = visited[t];
                 if (hops >= MostHops) continue;
-                foreach (int n in tris[t].Next)
+                foreach (int n in tris.Next(t))
                 {
                     if (visited.ContainsKey(n)) continue;
                     var nt = tris[n];
@@ -391,7 +484,7 @@ public static class NavBake
                 foreach (double reach in Probes)
                 {
                     double px = mx + dx * reach, pz = mz + dz * reach;
-                    if (Landing(ground, tris, byKey, s.Feet, px, pz) is not { } landFeet) continue;
+                    if (Landing(ground, tris, s.Feet, px, pz) is not { } landFeet) continue;
                     // The span the landing is in: its column's, at the landing's height
                     int pi = (int)Math.Floor(px / Cell), pk = (int)Math.Floor(pz / Cell);
                     if (!cells.TryGetValue((pi, pk), out var there)) continue;
@@ -420,7 +513,7 @@ public static class NavBake
             else if ((link.Flags & OpenNavFlags.Swim) != 0) report.SwimLinks++;
             else report.StepLinks++;
         }
-        if (mount) links.AddRange(MountLinks(ground, tris, byKey, spans, cells, polygons, joinedPolygons, off, report));
+        if (mount) links.AddRange(MountLinks(ground, tris, spans, cells, polygons, joinedPolygons, off, report));
         links.Sort((x, y) => x.From != y.From ? x.From.CompareTo(y.From) : x.To != y.To ? x.To.CompareTo(y.To)
             : x.OffMesh != y.OffMesh ? x.OffMesh.CompareTo(y.OffMesh) : ((byte)x.Flags).CompareTo((byte)y.Flags));
 
@@ -458,7 +551,7 @@ public static class NavBake
     /// </list>
     /// A way down a face is a drop, which every body has. Swimming spans make none.
     /// </summary>
-    private static List<OpenNavLink> MountLinks(OpenGround ground, List<Tri> tris, Dictionary<long, int> byKey, List<Span> spans,
+    private static List<OpenNavLink> MountLinks(OpenGround ground, Tris tris, List<Span> spans,
         Dictionary<(int, int), List<int>> cells, List<OpenNavPolygon> polygons, HashSet<(int, int)> joined,
         SortedDictionary<(int, int), (double Length, OpenNavLink Link)> steps, NavReport report)
     {
@@ -524,7 +617,7 @@ public static class NavBake
                 {
                     double reach = GlideProbes[g];
                     double px = mx + dx * reach, pz = mz + dz * reach;
-                    if (Landing(ground, tris, byKey, s.Feet, px, pz) is not { } land) continue;
+                    if (Landing(ground, tris, s.Feet, px, pz) is not { } land) continue;
                     double fall = s.Feet - land;
                     if (fall < LeastGlide || reach > fall * Body.TrotSpeed / Body.GlideSink * 0.8) continue;
                     int q = PolygonOf(px, pz, land, swim: false);
@@ -683,7 +776,7 @@ public static class NavBake
     /// middle, within a step over the feet or a snap under them: a hole in the land where a carve's shell is thinner
     /// than a cell (OW2's finding) is never stood over.
     /// </summary>
-    private static bool CornersWalked(OpenGround ground, List<Tri> tris, Dictionary<long, int> byKey, double x, double z, double feet)
+    private static bool CornersWalked(OpenGround ground, Tris tris, double x, double z, double feet)
     {
         foreach (var (dx, dz) in new[] { (-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1) })
         {
@@ -694,7 +787,7 @@ public static class NavBake
             {
                 if (y > feet + Body.StepUp + 1e-6) continue;
                 if (y < feet - Body.SnapDown) break;
-                if (byKey.TryGetValue(ground[index].Key, out int id) && tris[id].Walked) { found = true; break; }
+                if (tris.TryFind(ground[index].Key, out int id) && tris[id].Walked) { found = true; break; }
                 if (ground[index].FacesUp) break;   // the highest ground there slides
             }
             if (!found) return false;
@@ -707,7 +800,7 @@ public static class NavBake
     /// more than <see cref="MostDrop"/> under them, walkable (never a steep band, whose foot slides) or under water deep
     /// enough to swim, and the feet's height on it; null where there is none, or what is highest there is neither.
     /// </summary>
-    private static double? Landing(OpenGround ground, List<Tri> tris, Dictionary<long, int> byKey, double feet, double x, double z)
+    private static double? Landing(OpenGround ground, Tris tris, double feet, double x, double z)
     {
         double? water = ground.WaterAt(x, z);
         foreach (var (y, index) in ground.Column(x, z))

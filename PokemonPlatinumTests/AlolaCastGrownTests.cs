@@ -22,9 +22,9 @@ public class AlolaCastGrownTests
 
     private static CharacterStyles Table => CharacterStyles.Default;
 
-    private static readonly Lazy<World> Alola = new(() => World.LoadAll().Single(w => w.Index.Region == "Alola"));
-    private static readonly Lazy<Dictionary<string, Map>> Built = new(() => Alola.Value.BuildMaps().ToDictionary(m => m.Name));
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<World> Alola = new(() => World.LoadAll().Single(w => w.Index.Region == "Alola"));
+    private static readonly Held<Dictionary<string, Map>> Built = new(() => Alola.Value.BuildMaps().ToDictionary(m => m.Name));
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
     /// <summary>Every look Alola's people and classes stand as, with where each was found.</summary>
     internal static SortedDictionary<string, string> AlolaLooks()

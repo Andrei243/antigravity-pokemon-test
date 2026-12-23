@@ -14,7 +14,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class SafariObjectsTests
 {
-    private static readonly Lazy<Map> Zone =
+    private static readonly Held<Map> Zone =
         new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Johto).BuildMaps().Single(m => m.Name == SafariObjects.ZoneMap));
 
     private static MapArea Peak => Zone.Value.Areas.Single(a => a.Key == "safari_zone_04");

@@ -26,7 +26,7 @@ public sealed class VoiceKantoTests : IDisposable
 
     private static string Lines => Path.Combine(Repository.Root, "PokemonPlatinumEngine", "Data", "voice", "lines.json");
 
-    private static readonly Lazy<Dictionary<string, VoiceLine>> Catalogue = new(() =>
+    private static readonly Held<Dictionary<string, VoiceLine>> Catalogue = new(() =>
         VoiceCatalogue.Parse(File.ReadAllText(Lines)).Lines.ToDictionary(l => l.Key, StringComparer.Ordinal));
 
     [Fact]
