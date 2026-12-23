@@ -1,204 +1,99 @@
-# Somnel sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Somnel (Carpathia No. 10117, Water) sculpted from nothing on the skeleton and clips of the game's own export of it
+# (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/somnel.py -- <the export's Somnel.glb> <out.glb>
+# From its picture (docs/art/reference/gemini/carpathia/10117-Somnel.jpg) and its brief (CP-dex-3, "117"): a small smooth
+# catfish that is always half asleep: a broad flat head that is a third of it, a mouth from one side of it to the other hanging
+# open over a pale lip, eyes under lids that have come half way down; a deep pale belly under an olive back; a body that
+# narrows and swings away to a tail of two soft lobes; fleshy paddles for fins, two long whiskers that fall in curves and
+# taper, two short ones on its chin, and one bubble at the corner of its mouth, its snore.
 #
-# From its picture (No. 10117, a catfish): a small, smooth, dark olive catfish, a broad flat head as wide as its plump
-# body, a huge wide mouth across the whole front, open a little (a dark brown inside, a pale lower lip and chin), two
-# very long whiskers hanging from the mouth's corners down to the ground and curling out, two short ones under the
-# chin, sleepy eyes on bulges at the top corners of the head (pale, a small pupil low, a heavy olive lid over the top
-# half), two nostrils between them; a pale yellow-green belly, a low hump of a dorsal fin, round paddles of pectoral and
-# pelvic fins and a round tail; a little bubble at its lips like a snore (kept: the brief names it as its own).
-# Somnoros grows from this script's frame (sibling("somnel")): its head, mouth, eyes and whiskers are made by the same
-# functions with other numbers.
-# Joints: body (0, 0.05, 0.208), head (0, -0.1, 0.208), tail (0, 0.24, 0.208), finR/L (+-0.13, -0.04, 0.128).
+# It stands on the frame of stiucuta.py (Swim: the picture as the front camera sees it) and keeps the eyes and lips of
+# somnoros.py, which it grows into. ball is guvizel.py's.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, tube, ell, slab, srgb, inside, unit, eye_look, args
+from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, spline, outward, sibling, args
 
-OLIVE, DARK, BELLY, MOUTH, THROAT, LIP, SCLERA, INK, WHISKER = ("#6A6744", "#4E4C32", "#B9B48A", "#7E5E54",
-                                                                "#4C3430", "#C4C99C", "#EEE8C4", "#18180E",
-                                                                "#5C5A3C")
+s = sibling("stiucuta"); ball = sibling("guvizel").ball
+Swim, soft, UPZ, EYE, K = s.Swim, s.soft, s.UPZ, s.EYE, s.K
+ramp, mix, tint, tress, build, surface_of, lay_eyes, steady = s.ramp, s.mix, s.tint, s.tress, s.build, s.surface_of, s.lay_eyes, s.steady
 
-
-def board(k):
-    V = np.array([v.co[:] for v in k.ob.data.vertices])
-    a = math.radians(31.5)
-    proj = V[:, 0] * math.cos(a) + V[:, 1] * math.sin(a)
-    h, w, l = V[:, 2].max(), np.ptp(V[:, 0]), np.ptp(V[:, 1])
-    sq = 1.3 * max(h, 0.85 * max(w, l))
-    print("KIT: board: shows %.3f (corner sum %.3f) in a square of %.3f: %.2f of it" % (
-        np.ptp(proj), 0.853 * w + 0.522 * l, sq, np.ptp(proj) / sq))
+C = dict(olive="#5C5C3C", back="#4A4A31", lit="#737350", lid="#7A7955", lip="#D2D0A2", belly="#BDBC8C", low="#938E6A", fin="#56563A", finlit="#6E6D4A", findk="#43432D", mouth="#33281D", tongue="#94705C", ink="#14150F", whisk="#7F7C54", whiskdk="#5B5A3B", nose="#2E2E1F")
+W = Swim(500, 510, 1400, -29, off=(0.0, 0.0, 0.208))
+H = W.turned(376, 470, 0.05, -4)
 
 
-def flat_head(squash=0.22):
-    """A catfish's head: flatter on top and under, broad at the front."""
-    def f(V):
-        V = V.copy()
-        V[:, 2] *= 1 - squash * np.abs(V[:, 2]) ** 3
-        front = np.clip(-V[:, 1], 0, 1)
-        V[:, 0] *= 1 + 0.12 * front
-        return V
-    return f
+def drowsy(u, v):
+    """The half of a pale eye that shows under its lid: a dark pupil up against the lid, a glint."""
+    c = np.tile(srgb("#E8E8CE"), (len(u), 1)); c[v < -0.42] = srgb("#BFC0A0"); c[np.hypot((u + 0.02) / 0.4, (v - 0.3) / 0.62) < 1] = srgb("#13150D"); c[np.hypot((u + 0.2) / 0.13, (v - 0.12) / 0.18) < 1] = srgb("#FFFFFF")
+    return c
 
 
-def head_angle(P, hc):
-    """Angle round the head's upright axis from straight ahead (+ toward +X), in degrees."""
-    return np.degrees(np.arctan2(P[:, 0] - hc[0], -(P[:, 1] - hc[1])))
+HALF = soft([(-1.0, 0.36), (-0.5, 0.44), (0.0, 0.44), (0.5, 0.4), (1.0, 0.28), (0.88, -0.3), (0.5, -0.76), (0.0, -0.95), (-0.5, -0.8), (-0.9, -0.3)], 56)
 
 
-def mouth(k, hc, zm, half, opening, lip, behind):
-    """
-    The wide mouth across the front: a lens of dark open mouth (opening tall at the middle) between the olive upper lip
-    and a pale lower lip lip tall, over half degrees each side of straight ahead; only in front of y = hc.y + behind.
-    """
-    def lens(P, up, down):
-        a = head_angle(P, hc) / half
-        f = np.clip(1 - a * a, 0, 1)
-        z = P[:, 2] - zm
-        return inside(np.abs(a) - 1, 0.03) * inside(z - up * f, 0.0025) * inside(-down * f - z, 0.0025) \
-            * inside(P[:, 1] - (hc[1] + behind), 0.004)
-    k.paint(lambda P: lens(P, opening * 0.45, opening * 0.55 + lip), LIP)
-    k.paint(lambda P: lens(P, opening * 0.45, opening * 0.55), MOUTH)
-    k.paint(lambda P: lens(P, opening * 0.45, -opening * 0.05), THROAT)
-    k.paint(lambda P: lens(P, opening * 0.45 + 0.006, -opening * 0.45 + 0.0) * (1 - lens(P, opening * 0.45, 9)),
-            INK)
+def paddle(k, name, P, r, axis, bone, tones, f=0.34, seg=16, share=None, end=0.7):
+    """A fleshy fin through places, broad and round at its end, lit down its middle."""
+    a = np.linspace(0, math.pi / 2, 9)[1:]; g = np.concatenate([np.linspace(0, end, 11), end + (1 - end) * np.sin(a)]); q = np.interp(g, np.linspace(0, 1, len(r)), r) * np.concatenate([np.ones(11), np.cos(a)])
+    L = spline(P, n=61); V, t, w = tress(np.stack([np.interp(g * 60, np.arange(61), np.asarray(L)[:, i]) for i in range(3)], -1), list(q), axis, f, seg=seg, per=1); tint(k, name, V, mix(ramp(t, [(0, tones[2]), (0.35, tones[0]), (1, tones[0])]), tones[1], 0.8 * np.exp(-((w + 0.15) / 0.4) ** 2) * smoothstep(0.15, 0.4, t) * smoothstep(1.0, 0.75, t)), bone, share=share, surface="skin")
 
 
-def whisker(k, name, pts, r0, r1, colour=WHISKER, bone="head"):
-    n = len(pts)
-    k.add(name, tube(pts, list(np.linspace(r0, r1, n)), seg=12), colour, bone, fuse=False, mirror=True, surface="skin")
-
-
-# --- the sleepy eyes: pale, a small dark pupil low, a heavy lid over the top half with its dark edge ------------------
-CI, CS, CL = srgb(INK), srgb(SCLERA), srgb(OLIVE)
-
-
-def sleepy(lid_colour, glint=False):
-    cg = srgb("#FFFFFF")
-    def look(u, v):
-        r = np.sqrt(u * u + v * v)
-        c = np.tile(CS, (len(u), 1))
-        pr = np.sqrt((u + 0.05) ** 2 + (v + 0.28) ** 2)
-        c[pr < 0.38] = CI
-        if glint:
-            c[(u + 0.18) ** 2 + (v + 0.16) ** 2 < 0.1 ** 2] = cg
-        c[r > 0.84] = CI
-        lid = 0.12 - 0.06 * u
-        c[v > lid] = lid_colour
-        c[np.abs(v - lid) < 0.13] = CI
-        c[(r > 0.84) & (v > lid + 0.13)] = lid_colour
-        return c
-    return look
-
-
-def eye_pair(k, state, at, n, half, lid_colour, glint=False):
-    look = sleepy(lid_colour, glint)
-    if state == "Fierce":
-        # the lid lower still and slanting toward the nose
-        def fierce(u, v):
-            c = look(u, v)
-            edge = -0.05 + 0.35 * u
-            c[v > edge] = lid_colour
-            c[np.abs(v - edge) < 0.13] = CI
-            return c
-        f = fierce
-    else:
-        f = eye_look(state, look, lid_colour, CI, line=0.15)
-    k.decal(at, n, half, f, eps=0.002, rings=20, segs=56, mirror=True)
-
-
-# --- Somnel ---------------------------------------------------------------------------------------------------------
-HC, HR = np.array([0.0, -0.15, 0.215]), np.array([0.19, 0.15, 0.13])
-ZM = 0.195
-BULGE = np.array([0.125, -0.2, 0.3])
-EYE_N = unit(0.5, -0.72, 0.45)
-EYE_HALF = (0.034, 0.032)
-
-
-def body(k):
-    k.add("head", ell(HC, HR, deform=flat_head()), OLIVE, "head")
-    k.add("bulge", ell(BULGE, (0.04, 0.04, 0.036)), OLIVE, "head", mirror=True)
-    # behind the wide head, a fat tadpole's body that tapers on into the tail as one fish
-    k.add("trunk", tube([(0, -0.08, 0.212), (0, 0.02, 0.212), (0, 0.12, 0.214), (0, 0.22, 0.218), (0, 0.3, 0.222),
-                         (0, 0.36, 0.224)], [0.15, 0.15, 0.125, 0.09, 0.06, 0.042], seg=28), OLIVE, "body")
-    k.add("stalk", tube([(0, 0.2, 0.218), (0, 0.29, 0.222), (0, 0.36, 0.224)], [0.092, 0.062, 0.042]), OLIVE, "tail")
-    k.add("dorsal", ell((0, 0.06, 0.345), (0.026, 0.1, 0.04), rot=(-10, 0, 0)), DARK, "body")
-    # the pectorals on the flanks behind the head, lying back along the body; small pelvics far back underneath
-    k.add("pec", pectoral((0.15, -0.045, 0.205), 0.135, 0.052), DARK, "fin{s}", fuse=False, mirror=True, surface="skin")
-    k.add("pel", ell((0.07, 0.2, 0.135), (0.012, 0.032, 0.026), rot=(15, 0, -45)), DARK, "body", mirror=True)
-    k.add("anal", ell((0, 0.27, 0.17), (0.014, 0.045, 0.03)), DARK, "tail")
-
-
-def pectoral(root, length, half, thick=0.014):
-    """A flat rounded fin from its root on the flank back along the body, its face turned out and a little forward."""
-    out = [(length * 0.5 * (1 - math.cos(t)), half * math.sin(t) * (0.6 + 0.4 * math.sin(t / 2) ** 2))
-           for t in np.linspace(0, 2 * math.pi, 28, endpoint=False)]
-    return slab(out, root, unit(0.3, 1, -0.28), (0, 0, 1), thick)
-
-
-def tail_fin(k):
-    # a round tail, its face turned 40 degrees toward +X so that both cameras see it
-    k.add("caudal", round_tail((0, 0.35, 0.224), 0.13, 0.095, 40), DARK, "tail", fuse=False, surface="skin")
-
-
-def round_tail(root, length, half, turn, thick=0.016):
-    """A round fan of a tail from its root back, two soft lobes with a shallow notch between."""
-    out = []
-    for t in np.linspace(-math.pi / 2, math.pi / 2, 25):
-        r = 1 - 0.1 * math.cos(2 * t) ** 8 * (abs(t) < 0.4)
-        out.append((length * 0.5 + length * 0.5 * math.cos(t) * r, half * math.sin(t)))
-    out += [(0.0, half * 0.35), (0.0, -half * 0.35)]
-    a = math.radians(turn)
-    return slab(out[::-1], root, (math.sin(a), math.cos(a), 0), (0, 0, 1), thick)
-
-
-def markings(k):
-    def belly(P):
-        zb = 0.165 - 0.025 * np.clip((P[:, 1] + 0.05) / 0.3, 0, 1)
-        return inside(P[:, 2] - zb, 0.004) * inside(P[:, 1] - 0.45, 0.01)
-    k.paint(belly, BELLY, on=["trunk", "stalk", "head"])
-    def chin(P):
-        return inside(P[:, 2] - (ZM - 0.02), 0.004) * inside(P[:, 1] - (HC[1] + 0.06), 0.01)
-    k.paint(chin, BELLY, on=["head"])
-    mouth(k, HC, ZM, 62.0, 0.03, 0.016, -0.02)
-
-
-def whiskers(k):
-    whisker(k, "whisker", [(0.17, -0.25, 0.2), (0.205, -0.27, 0.165), (0.235, -0.27, 0.11), (0.26, -0.235, 0.065),
-                           (0.285, -0.17, 0.05), (0.3, -0.09, 0.058)], 0.0095, 0.0065)
-    whisker(k, "chin", [(0.055, -0.255, 0.115), (0.06, -0.268, 0.097), (0.066, -0.274, 0.082)], 0.0075, 0.0065)
-
-
-def bubble(k):
-    k.add("bubble", ell((0.23, -0.27, 0.215), (0.03, 0.032, 0.032), sub=3), "#CFE8F2", "head", fuse=False,
-          surface="plastic")
-    k.add("bubbleglint", ell((0.222, -0.298, 0.23), (0.009, 0.007, 0.009), sub=2), "#FFFFFF", "head", fuse=False,
-          surface="plastic")
-
-
-def nostrils(k):
-    k.decal((0.04, -0.287, 0.262), unit(0.15, -0.8, 0.55), (0.009, 0.007), "#2E3420", eps=0.0025, rings=6, segs=24,
-            mirror=True)
-
-
-def eyes(k, state):
-    p = BULGE + EYE_N * 0.036
-    eye_pair(k, state, p, EYE_N, EYE_HALF, CL)
-
-
-def somnel(src, out):
-    k = Kit(src, coat="scales")
-    body(k)
-    tail_fin(k)
-    markings(k)
-    whiskers(k)
-    bubble(k)
-    nostrils(k)
-    k.build(voxel=0.0042, smooth=5, band=0.006, wband=0.04)
-    board(k)
-    k.eye_states(lambda state: eyes(k, state))
+def catfish(src, out):
+    c = C; k = Kit(src, coat="skin"); hold = W.hold([(380, "head"), (480, "body"), (640, "body"), (810, "tail")])
+    k.add("trunk", W.form([(410, 318, 410, 694, 150), (460, 300, 462, 716, 176), (520, 294, 526, 728, 182), (590, 322, 598, 724, 162), (660, 374, 668, 700, 132), (730, 434, 738, 652, 98), (796, 478, 800, 600, 64), (850, 492, 850, 566, 40)], sq=2.05), c["olive"], "body")
+    B = lambda *a, **q: ball(k, H, *a, **q)
+    B("skull", 0.0, 0.0, 0.022, (0.146, 0.142, 0.088), c["olive"], "head"); B("nape", -0.07, 0.0, 0.03, (0.148, 0.12, 0.098), c["olive"], "head"); B("jaw", 0.006, 0.0, -0.052, (0.139, 0.137, 0.09), c["olive"], "head"); B("gullet", -0.045, 0.0, -0.082, (0.142, 0.145, 0.108), c["olive"], "head")
+    B("orb", 0.068, 0.098, 0.064, (0.038, 0.04, 0.037), c["olive"], "head", both=True)
+    bare = surface_of(k, 0.008, 4); on = lambda path, d=0.0: [W.cast(bare, x, y, lift=d)[0] for x, y in path]
+    UP = [(228, 486), (256, 470), (300, 456), (352, 454), (406, 464), (446, 482), (472, 496)]; LO = [(232, 494), (264, 511), (308, 520), (356, 522), (404, 518), (444, 508), (470, 500)]
+    k.add("lipup", tube(on(UP), [0.007, 0.0105, 0.0125, 0.013, 0.0125, 0.0105, 0.007], seg=12), c["back"], "head"); k.add("liplow", tube(on(LO), [0.007, 0.0115, 0.0145, 0.0155, 0.0145, 0.0115, 0.007], seg=12), c["lip"], "head")
+    # ---- the hide: olive, darker down the back, a lit brow; pale from the lip back to the tail
+    def edge(P):
+        q = W.back(P); return q[:, 2] - np.interp(q[:, 1], [-0.31, -0.2, -0.13, -0.085, -0.045, 0.0, 0.05, 0.3], [-0.05, -0.066, -0.066, -0.052, 0.012, 0.024, 0.014, 0.014])
+    k.paint(lambda P: smoothstep(0.02, 0.09, edge(P) - 0.03) * smoothstep(0.02, -0.06, W.back(P)[:, 1]), c["back"])
+    k.paint(lambda P: 0.8 * inside(np.linalg.norm((H.back(P) - (0.0, 0.02, 0.1)) / (0.085, 0.075, 0.05), axis=1) - 1, 0.3), c["lit"], on=["skull", "nape"])
+    k.paint(lambda P: inside(edge(P), 0.0045), c["belly"], on=["trunk", "skull", "nape", "jaw", "gullet"]); k.paint(lambda P: smoothstep(0.008, -0.008, W.back(P)[:, 2] + np.interp(W.back(P)[:, 1], [-0.3, -0.15, 0, 0.1, 0.2], [0.075, 0.1, 0.085, 0.07, 0.06])), c["low"])
+    k.paint(lambda P: inside(np.linalg.norm((H.back(P) * (1, 1, 1) - np.stack([0.098 * np.sign(H.back(P)[:, 0]), 0 * P[:, 0] + 0.071, 0 * P[:, 0] + 0.072], 1)) / (0.043, 0.05, 0.04), axis=1) - 1, 0.12), c["lid"], on=["orb"])
+    tree = surface_of(k, 0.0062, 4)
+    W.bar(k, tree, "gape", [(236, 487, 3), (268, 487, 11), (312, 487, 19), (356, 488, 21), (402, 490, 17), (440, 494, 9), (464, 498, 2)], c["mouth"], "head", lift=0.004, sides=(1,), per=7)
+    W.bar(k, tree, "tongue", [(302, 498, 2), (330, 497, 8), (364, 498, 9.5), (400, 499, 7), (424, 500, 1.5)], c["tongue"], "head", lift=0.0068, sides=(1,), per=7)
+    W.line(k, tree, "smirk", [(470, 497), (496, 492), (516, 484), (524, 476)], [3, 4, 4, 1], c["ink"], "head", sides=(1,)); W.line(k, tree, "smirkfar", [(231, 488), (224, 482), (221, 474)], [3, 4, 1], c["ink"], "head", sides=(1,))
+    W.line(k, tree, "gill", [(588, 432), (600, 478), (596, 524), (574, 556), (548, 566)], [0.8, 4.5, 5, 4.5, 0.8], c["ink"], "head", share=hold); W.line(k, tree, "chin", [(300, 540), (340, 549), (384, 546)], [0.8, 3.6, 0.8], c["low"], "head", sides=(1,))
+    for i, x in enumerate((376, 300)): W.line(k, tree, f"nostril{i}", [(x - 6, 437), (x, 430), (x + 7, 434)], [2, 5.5, 2], c["nose"], "head", sides=(1,))
+    # ---- fins, all of them flesh
+    T = (c["fin"], c["finlit"], c["findk"])
+    paddle(k, "dorsal", [W.at(500, 318), W.at(560, 306), W.at(620, 322), W.at(662, 362), W.at(692, 408)], [0.012, 0.03, 0.037, 0.03, 0.008], W.N, "body", T, f=0.4, share=hold)
+    paddle(k, "nub", [W.at(720, 456), W.at(752, 450), W.at(782, 466), W.at(794, 482)], [0.008, 0.021, 0.02, 0.006], W.N, "body", T, f=0.45, share=hold)
+    paddle(k, "lobeup", [W.at(838, 528), W.at(868, 484), W.at(896, 446), W.at(914, 424)], [0.02, 0.029, 0.036, 0.034], W.N, "tail", T, f=0.36)
+    paddle(k, "lobelow", [W.at(838, 522), W.at(868, 548), W.at(888, 578), W.at(898, 594)], [0.02, 0.027, 0.031, 0.029], W.N, "tail", T, f=0.36)
+    for sd, bone in ((1, "finR"), (-1, "finL")):
+        g = lambda P: P if sd > 0 else [W.flip(p) for p in P]
+        paddle(k, f"pectoral{sd}", g([W.at(596, 536, 0.108), W.at(620, 576, 0.14), W.at(642, 622, 0.158), W.at(656, 652, 0.165)]), [0.022, 0.034, 0.036, 0.032], W.way((0.9, 0.3, -0.1), sd), bone, T)
+        paddle(k, f"pelvic{sd}", g([W.at(566, 706, 0.05), W.at(598, 728, 0.066), W.at(634, 746, 0.076), W.at(654, 752, 0.08)]), [0.016, 0.022, 0.024, 0.02], UPZ, "body", T, share=hold)
+    paddle(k, "anal", [W.at(700, 672), W.at(736, 670), W.at(770, 654), W.at(796, 638)], [0.014, 0.021, 0.024, 0.02], W.N, "body", T, share=hold)
+    # ---- whiskers: two long ones that fall and turn out, two short on the chin
+    e0 = lambda x, y: (W.cast(tree, x, y)[0] - W.o) @ K
+    a, b = e0(466, 484), e0(238, 482)
+    for i, p in enumerate(([(462, 482, a - 0.012), (488, 508, a + 0.016), (508, 562, a + 0.04), (526, 630, a + 0.06), (552, 698, a + 0.07), (598, 756, a + 0.06), (652, 782, a + 0.03), (712, 768, a - 0.02)],
+                           [(242, 480, b - 0.012), (218, 508, b + 0.008), (202, 560, b + 0.018), (194, 626, b + 0.02), (186, 690, b + 0.01), (174, 738, b - 0.005), (152, 760, b - 0.015), (126, 760, b - 0.03)])):
+        r = np.interp(np.linspace(0, 1, len(p)), [0, 0.12, 0.5, 0.8, 1], [0.0135, 0.012, 0.0105, 0.0078, 0.0016]); V, t, _ = tress([W.deep(*q) for q in p], list(r), None, 1.0, seg=10, per=7); root = np.array(W.deep(*p[0]))
+        def hang(P, root=root): g = 0.55 * smoothstep(0.04, 0.3, np.linalg.norm(np.asarray(P) - root, axis=1)); return {"head": 1 - g, "body": g}
+        tint(k, f"whisker{i}", V, ramp(t, [(0, c["whisk"]), (0.55, c["whisk"]), (1, c["whiskdk"])]), "head", share=hang, surface="skin")
+    for i, p in enumerate(([(284, 556), (270, 584), (266, 612)], [(406, 558), (420, 588), (424, 618)])):
+        q, m = W.cast(tree, *p[0]); d = (q - W.o) @ K; V, t, _ = tress([q - m * 0.008, W.deep(*p[1], d + 0.016), W.deep(*p[2], d + 0.014)], [0.0082, 0.0074, 0.002], None, 1.0, seg=9, per=5); tint(k, f"barb{i}", V, np.tile(srgb(c["whisk"]), (len(t), 1)), "head", surface="skin")
+    # ---- its bubble
+    o = W.deep(158, 308, b + 0.0); V, F = ell(o, (0.03, 0.03, 0.03), sub=4); n = (V - o) / 0.03; X = np.cross(UPZ, EYE); X /= np.linalg.norm(X); Y = np.cross(EYE, X); u, v = n @ X, n @ Y
+    col = np.tile(srgb("#BFE0E4"), (len(V), 1)); col = mix(col, "#C6B8E6", smoothstep(0.0, 0.7, u - 0.3 * v)); col = mix(col, "#A8DCC8", 0.8 * smoothstep(0.2, 0.8, -v)); col = mix(col, "#8FB2C6", smoothstep(0.82, 0.96, np.hypot(u, v))); col = mix(col, "#FFFFFF", smoothstep(0.05, -0.05, np.hypot((u + 0.38) / 0.27, (v - 0.42) / 0.2) - 1))
+    tint(k, "bubble", outward((V, F)), col, "head", surface="shell")
+    V, t, _ = tress([o + X * 0.014 - Y * 0.02, o + X * 0.022 - Y * 0.031, o + X * 0.024 - Y * 0.041], [0.012, 0.007, 0.0015], None, 1.0, seg=9, per=4); tint(k, "bubbletail", V, np.tile(srgb("#B4C9DE"), (len(t), 1)), "head", surface="shell")
+    k.weigh = W.weigh(["head", "body"], hold)
+    build(k, voxel=0.0062, smooth=4, band=0.01, wband=0.022)
+    E = []
+    for sd in (1, -1):
+        w = H.way((0.3, 0.95, 0.02), sd); q = H.put(np.array((0.099 * sd, 0.07, 0.059))) + w * 0.036; E.append((steady(k, q, w, reach=0.0024), w))
+    k.eye_states(lambda st: lay_eyes(k, st, E, (0.0305, 0.03), HALF, drowsy, c["lid"], c["ink"], rimwide=1.15, shut=0.98, line=0.17, rings=24, segs=80))
     k.export(out)
 
 
 if __name__ == "__main__":
-    somnel(*args())
+    catfish(*args())

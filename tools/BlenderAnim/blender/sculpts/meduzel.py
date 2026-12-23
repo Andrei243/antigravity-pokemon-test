@@ -1,187 +1,135 @@
-# Meduzel sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Meduzel (Carpathia No. 10158, Water / Poison) sculpted from nothing on the skeleton and clips of the game's own export of
+# it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/meduzel.py -- <the export's Meduzel.glb> <out.glb>
+# From its picture (docs/art/reference/gemini/carpathia/10158-Meduzel.jpg) and its brief (CP-dex-3b, "158"): a small moon
+# jellyfish: a wide clear bell, half as wide again as it is tall, with a rim of soft lobes; four pale rings round its top; its
+# own small body seen through the glass, a dome on a stalk with two dark eyes set close; a fine fringe all round, its ends
+# lilac; and five long thin arms that trail in slow curves. The game draws nothing see-through: the bell's glass is told by
+# what is painted on it, the body's outline, the inner hem with its fringe behind it, the lights.
 #
-# Carpathia's moon jellyfish (No. 10158, Water/Poison), from its picture
-# (docs/art/reference/gemini/carpathia/10158-Meduzel.jpg) and its brief (CP-dex-3b-river-and-caves-more.md, 158): a
-# round milky-white bell, pale lavender and blue in its shade, marked on its shoulders with four pale rings; a smaller
-# soft dome inside its front, where two small dark eyes sit; the bell's margin hanging in soft scallops with a short
-# fringe of lavender-tipped tentacles all round; four or five flat ribbon arms hanging below and drifting, one curling
-# out to the side. It hovers.
-# Written to be grown from: meduzaur.py imports it (sibling("meduzel")) for the bell, the inner dome, the rings, the
-# fringe, the ribbons and the eyes, with numbers of its own.
+# Glass (a bell of turning drawn as one clean mesh, and what is laid on it) is taken by meduzaur.py, which it grows into.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, outward, srgb, inside, smoothstep, unit, eye_look, args
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, srgb, inside, smoothstep, unit, spline, outward, sibling, args
+
+s = sibling("stiucuta")
+Swim, soft, disc, UPZ, EYE, K, R, C10 = s.Swim, s.soft, s.disc, s.UPZ, s.EYE, s.K, s.R, s.C10
+ramp, mix, tint, tress, build, lay_eyes, steady = s.ramp, s.mix, s.tint, s.tress, s.build, s.lay_eyes, s.steady
+
+C = dict(glass="#C3D3E8", top="#D5E3EE", teal="#A6DAE4", lilac="#B9AEE0", rim="#DCE8F1", line="#8C98C2", hem="#AEBBDC", under="#7F8CBC", ring="#C9B8D0", ringline="#9F96C0", ringin="#DDE7F2", dome="#D9E0F1", domelilac="#BDB2E2", stalk="#A9C2DE", fringe="#C4D6E8", tip="#A890D8", arm="#C4DAE8", armlilac="#BDB0E2", armedge="#93A5CC", ink="#2C2238", light="#FBFEFF")
 
 
-def board(k):
-    """The game's board check on the built body: the span it shows at the board's turn against its square."""
-    V = np.array([v.co[:] for v in k.ob.data.vertices])
-    a = math.radians(31.5)
-    proj = V[:, 0] * math.cos(a) + V[:, 1] * math.sin(a)
-    h, w, l = V[:, 2].max(), np.ptp(V[:, 0]), np.ptp(V[:, 1])
-    sq = 1.3 * max(h, 0.85 * max(w, l))
-    print("KIT: board: shows %.3f in a square of %.3f (%.2f); four corners %.3f" % (np.ptp(proj), sq, np.ptp(proj) / sq,
-                                                                                  0.853 * w + 0.522 * l))
+class Glass:
+    """
+    A bell round an upright axis, drawn as rows from its top to its rim and back under it to a floor: rows [(t, how wide, its
+    height in the picture)...]; bulge(a, t): how far out and how far up it stands more there (units), a degrees round from the
+    front camera toward its right. W: the picture's Swim, its cx the axis.
+    """
+
+    def __init__(self, W, rows, floor, bulge=None, nt=46, na=252):
+        self.W, self.T = W, [q[0] for q in rows]; self.r = [q[1] / W.px for q in rows]; self.z = [W.o[2] + (W.cy - q[2]) / W.px / C10 for q in rows]; self.bulge = bulge or (lambda a, t: (0 * t, 0 * t))
+        g = np.linspace(0, 1, 121); L = spline([(a, b, c) for a, b, c in zip(self.T, self.r, self.z)], n=121); self.g, self.gr, self.gz = L[:, 0], L[:, 1], L[:, 2]
+        t = np.linspace(0, 1, nt)[1:]; a = np.linspace(0, 360, na, endpoint=False); T, A_ = np.meshgrid(t, a, indexing="ij"); P = self.at(A_, T); m = na
+        rim = P[-1]; mid = np.array((W.o[0], W.o[1], 0)); V = [P.reshape(-1, 3)]; und = []
+        for f, y in floor: q = mid + (rim - mid) * (f, f, 0); q[:, 2] = np.minimum(rim[:, 2] * (1 if f > 0.93 else 0) + (0 if f > 0.93 else 1) * (W.o[2] + (W.cy - y) / W.px / C10), 9); und.append(q)
+        top, low = self.at(np.zeros(1), np.zeros(1))[0], mid + UPZ * und[-1][0, 2]; V = np.vstack(V + und + [[top], [low]]); n = len(t) + len(und)
+        F = [[i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j] for i in range(n - 1) for j in range(m)] + [[n * m, (j + 1) % m, j] for j in range(m)] + [[n * m + 1, (n - 1) * m + j, (n - 1) * m + (j + 1) % m] for j in range(m)]
+        self.V, self.F = outward((V, F)); self.outer = len(t) * m; self.a, self.t = A_.ravel(), T.ravel(); self.tree = BVHTree.FromPolygons(self.V.tolist(), [list(f) for f in self.F])
+
+    def at(self, a, t):
+        a, t = np.asarray(a, float), np.asarray(t, float); out_, up = self.bulge(a, t); r = np.interp(t, self.g, self.gr) + out_; w = np.radians(a)
+        return self.W.o * (1, 1, 0) + (K * np.cos(w)[..., None] + R * np.sin(w)[..., None]) * r[..., None] + UPZ * (np.interp(t, self.g, self.gz) + up)[..., None]
+
+    def lay(self, k, look, under):
+        """The bell itself, look(a, t, places) its colours."""
+        c = np.tile(srgb(under), (len(self.V), 1)); c[:self.outer] = look(self.a, self.t, self.V[:self.outer]); c[-2] = look(np.zeros(1), np.zeros(1), self.V[-2:-1])[0]
+        tint(k, "bell", (self.V, self.F), c, "body", surface="crystal")
+
+    def stamp(self, k, name, a, t, size, look, rho=(0, 1), lift=0.003, n=48, m=7, outline=None, close=True):
+        """A round mark on the bell about (a, t), size across (units, wide and high); look(rho, theta) its colours."""
+        p = self.at(np.array([a]), np.array([t]))[0]; q, w, _, _ = self.tree.find_nearest(Vector(p)); w = np.array(w); x = unit(*np.cross(UPZ, w)); y = np.cross(w, x); V, G, H = [], [], []
+        for f, up in [(f, lift) for f in np.linspace(rho[0], rho[1], m)] + [(rho[1], -0.0015)] * close:                      # its edge turned down into the bell, or its underside shows over the far side
+            for h in np.linspace(0, 2 * math.pi, n, endpoint=False):
+                o = f * (outline(h) if outline else 1.0); h0 = self.tree.ray_cast(Vector(p + (x * size[0] * math.cos(h) + y * size[1] * math.sin(h)) * o + w * 0.2), Vector(-w)); V.append(np.array(h0[0]) + np.array(h0[1]) * up); G.append(f); H.append(h)
+        F = [[i * n + j, (i + 1) * n + j, (i + 1) * n + (j + 1) % n, i * n + (j + 1) % n] for i in range(m - 1 + close) for j in range(n)]
+        V = np.array(V); c = np.cross(V[F[0][1]] - V[F[0][0]], V[F[0][2]] - V[F[0][0]])
+        if c @ w < 0: F = [f[::-1] for f in F]
+        tint(k, name, (V, F), look(np.array(G), np.array(H)), "body", surface="crystal")
 
 
-def on_ell(c, r, d):
-    d = np.array(d, float)
-    return np.array(c, float) + d / np.linalg.norm(d / np.array(r, float))
+def trail(k, W, name, path, wide, tones, bone, flat=0.5, share=0.8, seg=12, n=26, edge=0.55, surface="skin"):
+    """A long arm through places of the picture (x, y, how far toward the camera), broad side to it, its end round; wide: px."""
+    a = np.linspace(0, math.pi / 2, 7)[1:]; D = np.array([W.deep(*p) for p in path]); tip = 1 - 1.15 * wide[-1] / W.px / np.linalg.norm(np.diff(D, axis=0), axis=1).sum(); g = np.concatenate([np.linspace(0, tip, n), tip + (1 - tip) * np.sin(a)]); L = spline([W.deep(*p) for p in path], n=81); q = np.interp(g, np.linspace(0, 1, len(wide)), wide) / W.px * np.concatenate([np.ones(n), np.cos(a)])
+    V, t, w = tress(np.stack([np.interp(g * 80, np.arange(81), L[:, i]) for i in range(3)], -1), list(q), EYE, flat, seg=seg, per=1)
+    c = ramp(t, [(i / (len(tones) - 2), x) for i, x in enumerate(tones[:-1])]); c = mix(c, tones[-1], edge * smoothstep(0.55, 0.95, np.abs(w)))
+    tint(k, name, V, c, bone, share=lambda P, h=share: {bone: h + 0 * P[:, 0], "body": 1 - h + 0 * P[:, 0]}, surface=surface)
 
 
-def around(a, r=1.0, z=0.0):
-    t = math.radians(a)
-    return np.array([r * math.sin(t), -r * math.cos(t), z])
+def body_within(k, W, tree, O, look, line, grow=5.0, lift=0.003):
+    """Its own small body, seen through the glass: a filled outline of the picture with a line round it."""
+    c = np.mean(O, 0); Q = [(x + (x - c[0]) / math.hypot(x - c[0], y - c[1]) * grow, y + (y - c[1]) / math.hypot(x - c[0], y - c[1]) * grow) for x, y in O]
+    W.patch(k, tree, "withinline", Q, line, "body", rings=9, n=72, lift=lift, sides=(1,), surface="crystal"); W.patch(k, tree, "within", O, look, "body", rings=12, n=72, lift=lift + 0.0022, sides=(1,), surface="crystal")
 
 
-class Jelly:
-    """Meduzel's numbers; meduzaur.py copies and changes them."""
-    BELL, SHADE, BLUE, INNER, RING, FRINGE, UNDER, RIBBON, RIBBONEDGE = (
-        "#EEF0FA", "#D8D2F0", "#D6E6F4", "#DCD6F4", "#BDB6DA", "#C2A8E2", "#CCC2EA", "#E8EAF8", "#CDBFEA")
-    INK = "#1C1A2A"
-    C = np.array([0.0, 0.0, 0.452])            # the bell's centre
-    R = np.array([0.2, 0.192, 0.176])
-    FLAT = -0.6                                 # where the bell's underside is cut flat, in its own radii
-    LOBES = 12                                  # scallops round its margin
-    FRINGE_N, FRINGE_LEN, FRINGE_R = 26, 0.05, 0.0095
-    IC = np.array([0.0, -0.148, 0.432])         # the inner dome, standing out of the bell's front
-    IR = np.array([0.088, 0.062, 0.074])
-    RINGS = [(40, 52), (-40, 52), (140, 42), (-140, 42)]       # (azimuth, elevation) of each ring
-    RING_HALF, RING_IN, RING_OUT = 0.04, 0.58, 0.96
-    EYE_X, EYE_Z, EYE = 0.03, 0.428, (0.019, 0.021)
-    VOXEL = 0.0045
-    RIB0, RIB1 = 0.03, 0.018
-    LOW = 0.088                                  # the ribbons' ends, over the export's lowest point
+def dot(u, v):
+    """A small dark eye, a violet light low in it, a glint."""
+    c = np.tile(srgb("#2C2238"), (len(u), 1)); c[(v < -0.35) & (np.hypot(u, v) < 0.86)] = srgb("#5E4C78"); c[np.hypot((u + 0.26) / 0.34, (v - 0.36) / 0.32) < 1] = srgb("#FFFFFF")
+    return c
 
 
-def rim_z(J):
-    return J.C[2] + J.R[2] * J.FLAT
+def eyes(k, W, G, places, half, outline, look, lid, lift=0.0055):
+    """A pair of eyes on the glass, over the body drawn there."""
+    k.surfaces[k.name] = (G.V, G.F, np.tile([1.0 if b == "body" else 0.0 for b in k.bones], (len(G.V), 1))); E = []
+    for x, y in places:
+        h = G.tree.ray_cast(Vector(W.at(x, y) + EYE * 3), Vector(-EYE)); w = unit(*(np.array(h[1]) * 0.5 + EYE)); E.append((steady(k, np.array(h[0]), w, reach=0.0016), w))
+    k.eye_states(lambda st: lay_eyes(k, st, E[::-1], half, outline, look, lid, C["ink"], rimwide=1.08, shut=1.15, line=0.24, rings=16, segs=56, lift=lift))
 
 
-def bell(k, J, extra=None):
-    """The bell: a dome cut flat beneath, its margin hanging in soft scallops, its underside lavender."""
-    def flat(V):
-        V = V.copy()
-        V[:, 2] = np.maximum(V[:, 2], J.FLAT)
-        if extra is not None:
-            V = extra(V)
-        return V
-    k.add("bell", ell(J.C, J.R, deform=flat), J.BELL, "body", surface="shell")
-    rz = rim_z(J)
-    for j in range(J.LOBES):
-        a = 360 * (j + 0.5) / J.LOBES
-        p = around(a, J.R[0] * 0.84) + np.array([0, 0, rz + 0.008])
-        k.add(f"lobe{j}", ell(p, (J.R[0] * 0.26, J.R[0] * 0.2, 0.024 * J.R[0] / 0.2), rot=(0, 0, -a)), J.BELL, "body",
-              surface="shell")
-    # the inner dome standing out of the front, where the face is
-    k.add("inner", ell(J.IC, J.IR), J.INNER, "body", surface="shell")
+W = Swim(506, 400, 1230, 0, off=(0.0, 0.0, 0.438))
+LOBES, RING = 14, 0.27
+lobe = lambda a, n=LOBES: np.abs(np.cos(np.radians(a * n / 2)))
 
 
-def tints(k, J):
-    """Lavender and pale blue in the bell's shade, the underside lavender, the margin's lobes lavender beneath."""
-    c, r = J.C, J.R
-    k.paint(lambda P: smoothstep(c[2] + r[2] * 0.2, c[2] - r[2] * 0.4, P[:, 2]) * 0.85
-            * smoothstep(-0.2, 0.6, np.sin(np.arctan2(P[:, 0], -P[:, 1]) * 2 + 0.6)), J.SHADE, on=["bell", "lobe"])
-    k.paint(lambda P: smoothstep(c[2] + r[2] * 0.25, c[2] - r[2] * 0.35, P[:, 2]) * 0.8
-            * smoothstep(-0.2, 0.6, -np.sin(np.arctan2(P[:, 0], -P[:, 1]) * 2 + 0.6)), J.BLUE, on=["bell", "lobe"])
-    rz = rim_z(J)
-    k.paint(lambda P: inside(P[:, 2] - (rz + 0.004), 0.004), J.UNDER, on=["bell", "lobe"])
-
-
-def fringe(k, J):
-    """A short fringe of thick lobes hanging all round the margin, their tips lavender."""
-    rz = rim_z(J)
-    for j in range(J.FRINGE_N):
-        a = 360 * j / J.FRINGE_N + 4
-        p = around(a, J.R[0] * 0.95) + np.array([0, 0, rz + 0.012])
-        d = unit(*(around(a, 0.25) + np.array([0, 0, -1.0])))
-        k.add(f"fringe{j}", tube([p, p + d * J.FRINGE_LEN * 0.6, p + d * J.FRINGE_LEN],
-                                 [J.FRINGE_R, J.FRINGE_R * 0.95, J.FRINGE_R * 0.8]), J.BELL, "body", surface="shell")
-    k.paint(lambda P: inside(P[:, 2] - (rz - J.FRINGE_LEN * 0.45), 0.006), J.FRINGE, on=["fringe"])
-
-
-def ring_look(J, ticks=0):
-    """A ring of the bell's marks: an annulus of the ring's colour on the bell's, ticks round it for the grown one."""
-    B, Rg = srgb(J.BELL), srgb(J.RING)
-    def look(u, v):
-        r = np.sqrt(u * u + v * v)
-        c = np.tile(B, (len(u), 1))
-        on = (r > J.RING_IN) & (r < J.RING_OUT - (0.16 if ticks else 0))
-        if ticks:
-            th = np.arctan2(v, u)
-            on |= (r > J.RING_OUT - 0.2) & (np.cos(th * ticks) > 0.55)
-        c[on] = Rg
-        return c
-    return look
-
-
-def rings(k, J, ticks=0):
-    for az, el in J.RINGS:
-        e = math.radians(el)
-        d = around(az) * math.cos(e) + np.array([0, 0, math.sin(e)])
-        p = on_ell(J.C, J.R, d)
-        nrm = unit(*((p - J.C) / (J.R ** 2)))
-        k.decal(p, nrm, (J.RING_HALF, J.RING_HALF), ring_look(J, ticks), eps=0.0025, rings=18, segs=64,
-                up=tuple(around(az + 90)))
-
-
-def ribbon(k, J, name, bone, pts, r0, r1, colour, flat=0.42):
-    """A flat drifting ribbon arm from its root through pts, tapering, its face turned to the front."""
-    pts = np.array(pts, float)
-    radii = np.linspace(r0, r1, len(pts))
-    # flattened through its depth (y), so its broad face shows to the cameras in front and behind
-    V, F = blade(pts, radii, (0, 1, 0), flat)
-    k.add(name, outward((V, F)), colour, bone, fuse=False, surface="shell")
-
-
-def ribbons(k, J, bones, curl_bone=None):
-    """The hanging ribbon arms, one from each tentacle joint, drifting a little; one curling out to +X."""
-    arm = k.arm.data.bones                          # each ribbon starts on its own joint, inside the bell
-    rz = rim_z(J)
-    for j, b in enumerate(bones):
-        h = np.array(arm[b].head_local)
-        out = unit(h[0] + 1e-4, h[1] + 1e-4, 0)
-        sway = np.array([out[1], -out[0], 0]) * (0.02 if j % 2 else -0.02)
-        if b == curl_bone:
-            pts = [h, h + np.array([0.01, -0.005, -(h[2] - rz) - 0.02]), h * np.array([1, 1, 0]) + np.array([0.05, -0.01, rz - 0.1]),
-                   np.array([0.14, -0.02, rz - 0.17]), np.array([0.19, -0.015, rz - 0.15]), np.array([0.2, -0.012, rz - 0.12])]
-        else:
-            low = J.LOW + 0.012 * (j % 3)
-            length = rz - low
-            pts = [h, h * np.array([0.9, 0.9, 1]) + np.array([0, 0, -(h[2] - rz) - 0.03]),
-                   h * np.array([1.1, 1.1, 0]) + out * 0.015 + sway + np.array([0, 0, rz - length * 0.4]),
-                   h * np.array([0.9, 0.9, 0]) + out * 0.03 - sway + np.array([0, 0, rz - length * 0.72]),
-                   h * np.array([1.0, 1.0, 0]) + out * 0.05 + sway + np.array([0, 0, low])]
-        ribbon(k, J, f"ribbon{j}", b, pts, J.RIB0, J.RIB1, J.RIBBON if j % 2 else J.RIBBONEDGE)
-
-
-def eyes(k, J):
-    INKC, WHITEC, L = srgb(J.INK), np.array([1.0, 1.0, 1.0]), srgb(J.INNER)
-    def dot(u, v):
-        c = np.tile(INKC, (len(u), 1))
-        c[(u + 0.3) ** 2 + (v - 0.34) ** 2 < 0.3 ** 2] = WHITEC
-        return c
-    def lay(state):
-        d = unit(J.EYE_X / J.IR[0] * 0.9, -1.0, (J.EYE_Z - J.IC[2]) / J.IR[2] * 0.9)
-        p = on_ell(J.IC, J.IR, d)
-        k.decal(p, d, J.EYE, eye_look(state, dot, L, INKC, line=0.2), eps=0.0018, rings=20, segs=56, mirror=True)
-    return lay
-
-
-def meduzel(src, out_path, J=Jelly):
-    k = Kit(src, coat="shell")
-    bell(k, J)
-    fringe(k, J)
-    tints(k, J)
-    rings(k, J)
-    ribbons(k, J, [f"tentacle{i}" for i in range(5)], curl_bone="tentacle1")
-    k.build(voxel=J.VOXEL, band=0.006, wband=0.04)
-    board(k)
-    k.eye_states(eyes(k, J))
-    k.export(out_path)
+def small(src, out):
+    c = C; k = Kit(src, coat="crystal")
+    G = Glass(W, [(0, 0.5, 160), (0.12, 72, 169), (0.26, 137, 198), (0.42, 193, 246), (0.58, 230, 304), (0.74, 250, 362), (0.88, 252, 414), (1.0, 238, 454)], [(0.95, 0), (0.84, 446), (0.5, 420), (0.2, 412)],
+              bulge=lambda a, t: (0.006 * lobe(a) ** 0.7 * smoothstep(0.72, 1, t) * smoothstep(12, 24, np.abs((a + 180) % 360 - 180)), -0.02 * lobe(a) ** 0.7 * smoothstep(0.8, 1, t)))
+    hem = lambda a: 0.775 + 0.06 * lobe(a + 180 / LOBES) ** 0.9                                                            # the inner hem, seen through: arcs that hang between the lobes
+    def look(a, t, P):
+        w = np.radians(a); q = ramp(t, [(0, c["top"]), (0.3, c["glass"]), (0.6, c["glass"]), (1, c["glass"])])
+        q = mix(q, c["teal"], 0.85 * smoothstep(0.35, 0.95, 0.5 + 0.5 * np.cos(2 * w - 1.9)) * smoothstep(0.2, 0.42, t) * smoothstep(0.78, 0.55, t)); q = mix(q, c["lilac"], 0.95 * smoothstep(0.4, 0.95, 0.5 + 0.5 * np.cos(2 * w + 2.4)) * smoothstep(0.4, 0.62, t) * smoothstep(0.86, 0.72, t))
+        d = t - hem(a); q = mix(q, c["rim"], smoothstep(-0.004, 0.004, d)); q = mix(q, c["hem"], smoothstep(-0.2, 0.2, np.cos(np.radians(a * 42)) + 0.05) * smoothstep(0.0, 0.01, d) * smoothstep(0.085, 0.07, d)); q = mix(q, c["line"], np.exp(-(d / 0.012) ** 2))
+        return mix(q, c["lilac"], 0.45 * smoothstep(0.96, 1.0, t))
+    G.lay(k, look, c["under"])
+    # ---- the four rings round its top
+    def ring(f, h): q = np.tile(srgb(c["ring"]), (len(f), 1)); return mix(mix(q, c["ringline"], (f > 0.97) * 1.0), c["ringline"], (f < 0.62) * 1.0)
+    for i, a in enumerate((-42, 38, 128, 218)):
+        G.stamp(k, f"ringin{i}", a, RING, (0.034, 0.034), lambda f, h: np.tile(srgb(c["ringin"]), (len(f), 1)), rho=(0.02, 0.9), lift=0.0024, m=4, n=32); G.stamp(k, f"ring{i}", a, RING, (0.0455, 0.0455), ring, rho=(0.56, 1.0), lift=0.0036, m=9)
+    # ---- the lights on the glass
+    W.patch(k, G.tree, "glint", [(296, 330), (298, 300), (314, 268), (336, 250), (344, 262), (332, 290), (316, 322), (304, 338)], c["light"], "body", rings=4, n=36, lift=0.003, sides=(1,), surface="crystal"); W.patch(k, G.tree, "glintdot", [(296 + 12 * math.cos(q), 370 + 15 * math.sin(q)) for q in np.linspace(0, 6.28, 9)[:-1]], c["light"], "body", rings=3, n=24, lift=0.003, sides=(1,), surface="crystal")
+    G.stamp(k, "glintback", 150, 0.5, (0.02, 0.034), lambda f, h: np.tile(srgb(c["light"]), (len(f), 1)), rho=(0.02, 1), m=4, n=28)
+    # ---- itself, within
+    O = [(406, 392), (408, 358), (430, 324), (466, 304), (508, 298), (552, 306), (588, 330), (608, 364), (611, 396), (598, 420), (576, 436), (564, 460), (570, 488), (540, 499), (504, 494), (466, 498), (448, 486), (454, 460), (440, 432), (418, 420)]
+    def within(V):
+        p = W.shown(V); y = p[:, 1]; q = ramp(y, [(300, c["domelilac"]), (345, c["dome"]), (400, c["dome"]), (432, c["domelilac"]), (450, c["stalk"]), (505, c["stalk"])]); q = mix(q, "#8FA9CF", 0.8 * smoothstep(0.35, 0.7, np.cos((p[:, 0] - 508) / 60 * math.pi * 2)) * smoothstep(436, 452, y)); return mix(q, c["light"], inside(np.hypot((p[:, 0] - 455) / 20, (y - 332) / 11) - 1, 0.2))
+    body_within(k, W, G.tree, O, within, c["line"], grow=3.6)
+    # ---- the fringe
+    rs = np.random.RandomState(158); n = 54
+    for i in range(n):
+        a = 360 * i / n + rs.uniform(-1, 1); w = math.radians(a); d = K * math.cos(w) + R * math.sin(w); p = G.at(np.array([a]), np.array([0.985]))[0] - d * 0.008; l = rs.uniform(0.05, 0.068); o = rs.uniform(-0.1, 0.35); x = np.cross(UPZ, d) * rs.uniform(-0.25, 0.25)
+        g = np.array([0, 0.3, 0.6, 0.8, 0.92, 1.0]); L = [p + UPZ * 0.008 + (-UPZ * f + d * o * f * f + x * f * f) * l for f in g]; V, t, _ = tress(L, [0.0062, 0.0062, 0.006, 0.0062, 0.005, 0.0015], None, 1.0, seg=7, per=1); tint(k, f"fringe{i}", V, ramp(t, [(0, c["fringe"]), (0.55, c["fringe"]), (0.78, c["tip"]), (1, c["tip"])]), "body", surface="skin")
+    # ---- its arms
+    T = (c["arm"], c["arm"], c["armlilac"], c["armedge"])
+    for nm, bone, path, wd in (("arm1", "tentacle4", [(424, 430, 0.01), (428, 540, 0.014), (424, 616, 0.02), (444, 682, 0.03), (488, 734, 0.042), (512, 796, 0.05)], (13, 16, 16, 15, 13, 14)), ("arm2", "tentacle3", [(468, 430, -0.05), (468, 540, -0.055), (470, 612, -0.06), (492, 676, -0.065), (538, 716, -0.07), (560, 774, -0.075)], (13, 15, 15, 14, 13, 14)),
+                               ("arm3", "tentacle0", [(500, 430, 0.055), (494, 540, 0.062), (506, 606, 0.07), (556, 662, 0.08), (602, 718, 0.088), (600, 778, 0.09), (568, 850, 0.086)], (13, 17, 18, 17, 16, 16, 16)), ("arm4", "tentacle1", [(574, 430, 0.03), (530, 552, 0.035), (572, 624, 0.04), (640, 658, 0.045), (706, 642, 0.05), (762, 638, 0.055), (796, 680, 0.055)], (13, 16, 16, 15, 14, 14, 15)),
+                               ("arm5", "tentacle2", [(560, 430, -0.045), (556, 552, -0.05), (612, 604, -0.055), (662, 650, -0.06), (664, 716, -0.065), (672, 786, -0.07)], (13, 15, 15, 14, 13, 14))): trail(k, W, nm, path, wd, T, bone)
+    build(k)
+    eyes(k, W, G, ((511, 387), (581, 380)), (0.0125, 0.0165), disc(), dot, c["dome"])
+    k.export(out)
 
 
 if __name__ == "__main__":
-    meduzel(*args())
+    small(*args())
