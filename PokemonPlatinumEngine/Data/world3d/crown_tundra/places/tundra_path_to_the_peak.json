@@ -2,7 +2,7 @@
   // The Path to the Peak (plan 33 · GL9): a shelf on the mountain's south face from the tunnel's far mouth up to the shrine, the whole
   // tundra under it. Our own road.
   "markers": [
-    { "name": "peak_path_foot", "at": [-55, 29.93, -113], "yaw": 90 },
+    { "name": "peak_path_foot", "at": [-55, 30, -113], "yaw": 90 },
     { "name": "peak_path_middle", "at": [-14, 36.8, -111.4], "yaw": 90 }
   ],
   "zones": [

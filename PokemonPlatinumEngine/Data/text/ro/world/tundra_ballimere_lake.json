@@ -1,0 +1,51 @@
+{
+  "people": {
+    "tundra_nesta": {
+      "dialog": {
+        "en": [
+          "Nobody comes here! That's why I come here! ...Oh well, since you're here!",
+          "Don't tell anybody about the lake. Please?"
+        ],
+        "text": [
+          "Aici nu vine nimeni! De asta vin eu! ...Ei bine, dacă tot ești aici!",
+          "Nu spune nimănui de lac. Te rog?"
+        ]
+      },
+      "before": {
+        "en": [
+          "Nobody comes here! That's why I come here! ...Oh well, since you're here!"
+        ],
+        "text": [
+          "Aici nu vine nimeni! De asta vin eu! ...Ei bine, dacă tot ești aici!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Don't tell anybody about the lake. Please?"
+        ],
+        "text": [
+          "Nu spune nimănui de lac. Te rog?"
+        ]
+      }
+    },
+    "ballimere_old_man": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrân"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "They say something that lived long ago still swims in there. I've fished it for sixty years and I've been looked at twice."
+        ],
+        "text": [
+          "Se zice că acolo mai înoată ceva ce a trăit demult. Pescuiesc aici de șaizeci de ani și am fost privit de două ori."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

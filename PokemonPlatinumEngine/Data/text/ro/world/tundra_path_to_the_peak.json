@@ -1,0 +1,33 @@
+{
+  "people": {
+    "tundra_cadoc": {
+      "dialog": {
+        "en": [
+          "One path up. One path down. One of us standing on it. Let us see which!",
+          "Pass. The mountain has chosen."
+        ],
+        "text": [
+          "Un drum în sus. Un drum în jos. Unul singur rămâne în picioare. Să vedem care!",
+          "Treci. Muntele a ales."
+        ]
+      },
+      "before": {
+        "en": [
+          "One path up. One path down. One of us standing on it. Let us see which!"
+        ],
+        "text": [
+          "Un drum în sus. Un drum în jos. Unul singur rămâne în picioare. Să vedem care!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Pass. The mountain has chosen."
+        ],
+        "text": [
+          "Treci. Muntele a ales."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -17,7 +17,7 @@
         { "species": "Cubchoo", "minLevel": 62, "maxLevel": 64, "weight": 12 },
         { "species": "Weavile", "minLevel": 66, "maxLevel": 68, "weight": 2, "time": "Night" },
         { "species": "Sneasel", "minLevel": 63, "maxLevel": 65, "weight": 8, "time": "Night" },
-        { "species": "Darmanitan-Galar", "minLevel": 66, "maxLevel": 68, "weight": 3, "weather": ["Snow", "HeavySnow", "Blizzard"] },
+        { "species": "Darmanitan-Galar-Standard", "minLevel": 66, "maxLevel": 68, "weight": 3, "weather": ["Snow", "HeavySnow", "Blizzard"] },
         { "species": "Frosmoth", "minLevel": 66, "maxLevel": 68, "weight": 2, "time": "Night" },
         { "species": "Avalugg", "minLevel": 66, "maxLevel": 68, "weight": 2 },
         { "species": "Jynx", "minLevel": 64, "maxLevel": 66, "weight": 6 },

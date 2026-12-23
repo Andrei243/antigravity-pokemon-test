@@ -1,0 +1,51 @@
+{
+  "people": {
+    "tundra_ifan": {
+      "dialog": {
+        "en": [
+          "I pitched my tent on the giant's little toe. Think it'll wake up if we battle?",
+          "It slept through that. I didn't!"
+        ],
+        "text": [
+          "Mi-am pus cortul pe degetul mic al uriașului. Crezi că se trezește dacă luptăm?",
+          "El a dormit mai departe. Eu, nu!"
+        ]
+      },
+      "before": {
+        "en": [
+          "I pitched my tent on the giant's little toe. Think it'll wake up if we battle?"
+        ],
+        "text": [
+          "Mi-am pus cortul pe degetul mic al uriașului. Crezi că se trezește dacă luptăm?"
+        ]
+      },
+      "after": {
+        "en": [
+          "It slept through that. I didn't!"
+        ],
+        "text": [
+          "El a dormit mai departe. Eu, nu!"
+        ]
+      }
+    },
+    "foot_photographer": {
+      "name": {
+        "en": [
+          "Artist"
+        ],
+        "text": [
+          "Artist"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Three great birds went over at dawn, fighting all the way, and came down by the red tree. I dropped my brushes. I've been drawing them ever since."
+        ],
+        "text": [
+          "Trei păsări mari au trecut în zori, bătându-se tot drumul, și au coborât lângă copacul roșu. Am scăpat pensulele. De atunci le tot desenez."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

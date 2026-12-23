@@ -1,0 +1,23 @@
+{
+  "people": {
+    "sea_caves_woman": {
+      "name": {
+        "en": [
+          "Woman"
+        ],
+        "text": [
+          "Femeie"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Put your ear to that wall. That's the sea. Now put your ear to the other one. That's the sea as well. I do find that unsettling."
+        ],
+        "text": [
+          "Lipește urechea de peretele ăla. Aia e marea. Acum lipește-o de celălalt. Tot marea. Pe mine mă cam neliniștește."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

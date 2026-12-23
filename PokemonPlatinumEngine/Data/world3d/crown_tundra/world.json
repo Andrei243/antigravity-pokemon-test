@@ -26,7 +26,7 @@
     { "key": "tundra_frigid_sea", "name": "Frigid Sea", "polygon": [[28,80], [192,80], [192,192], [28,192]], "music": "galar/wild_area" },
     // A hill over the lake, and the three caves under the land over them, listed last so that they are their own
     { "key": "tundra_dyna_tree_hill", "name": "Dyna Tree Hill", "polygon": [[112,-82], [153,-82], [153,-42], [112,-42]], "minY": 10, "music": "galar/wild_area" },
-    { "key": "tundra_tunnel_to_the_top", "name": "Tunnel to the Top", "polygon": [[-100,-129], [-65,-129], [-65,-108], [-90,-107], [-100,-107]], "minY": 27, "maxY": 37, "music": "galar/route1" },
+    { "key": "tundra_tunnel_to_the_top", "name": "Tunnel to the Top", "polygon": [[-108,-129], [-65,-129], [-65,-108], [-90,-107], [-98,-109], [-108,-109]], "minY": 27, "maxY": 37, "music": "galar/route1" },
     { "key": "tundra_lakeside_cave", "name": "Lakeside Cave", "polygon": [[84,-37], [112,-37], [112,-16], [84,-16]], "minY": 6, "maxY": 14.6, "music": "galar/route1" },
     { "key": "tundra_roaring_sea_caves", "name": "Roaring-Sea Caves", "polygon": [[104,68], [134,68], [134,92], [104,92]], "minY": 4, "maxY": 14, "music": "galar/route1" }
   ],

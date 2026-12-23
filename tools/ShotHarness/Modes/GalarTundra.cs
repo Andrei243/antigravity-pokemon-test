@@ -4,6 +4,7 @@ using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Models;
 using PokemonPlatinumEngine.OpenWorld;
 using PokemonPlatinumEngine.Overworld;
+using PokemonPlatinumEngine.UI;
 
 partial class Harness
 {
@@ -103,6 +104,18 @@ partial class Harness
         game.OpenWeather = FieldWeather.Clear;
 
         TundraStory(tundra);
+        if (Wanted("gt70_town_map"))
+        {
+            foreach (var town in SpawnLocations.In(RegionDatabase.Galar)) game.Story.Set(town.ArrivalFlag);
+            PutInLab(tundra, tundra.Marker("freezington_square")!.Pos, 180, 180);
+            Frames(10);
+            game.OpenTownMap(TownMapMode.Item);
+            Frames(30);
+            Shot("gt70_town_map");
+            Console.WriteLine($"  gt70: the player's cell {game.TownMapScreen.State?.Here}");
+            game.TownMapScreen.Cancel(); Frames(4);
+            game.State = GameState.Overworld;
+        }
         game.OpenWeather = null;
     }
 

@@ -1,0 +1,51 @@
+{
+  "people": {
+    "tundra_lowri": {
+      "dialog": {
+        "en": [
+          "Lunch froze. The flask froze. My Pokémon didn't! Come on, let's keep warm!",
+          "Now that was hot. Have a frozen sandwich."
+        ],
+        "text": [
+          "Prânzul a înghețat. Termosul a înghețat. Pokémonii mei, nu! Hai să ne încălzim!",
+          "Asta da căldură. Ia un sandviș înghețat."
+        ]
+      },
+      "before": {
+        "en": [
+          "Lunch froze. The flask froze. My Pokémon didn't! Come on, let's keep warm!"
+        ],
+        "text": [
+          "Prânzul a înghețat. Termosul a înghețat. Pokémonii mei, nu! Hai să ne încălzim!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Now that was hot. Have a frozen sandwich."
+        ],
+        "text": [
+          "Asta da căldură. Ia un sandviș înghețat."
+        ]
+      }
+    },
+    "frostpoint_researcher": {
+      "name": {
+        "en": [
+          "Researcher"
+        ],
+        "text": [
+          "Cercetător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The hollows over the door are a pattern, not a decoration. Somebody wanted the right visitor to know what to do. I am not the right visitor."
+        ],
+        "text": [
+          "Scobiturile de deasupra ușii sunt un semn, nu o podoabă. Cineva a vrut ca vizitatorul potrivit să știe ce are de făcut. Eu nu sunt vizitatorul potrivit."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

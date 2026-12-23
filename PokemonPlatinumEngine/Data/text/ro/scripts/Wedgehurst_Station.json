@@ -138,5 +138,63 @@
         "Merge toată ziua, dus și întors. Treci pe aici când ți-e dor de aerul mării."
       ]
     }
+  ],
+  "TundraLine": [
+    {
+      "en": [
+        "Tundra Line Attendant"
+      ],
+      "text": [
+        "Însoțitoarea liniei spre Crown Tundra"
+      ]
+    },
+    {
+      "en": [
+        "This platform's for the Crown Tundra, a long way off and a good deal colder. There's one village, a lot of snow, and some very old stories."
+      ],
+      "text": [
+        "Peronul ăsta e pentru Crown Tundra, departe de aici și mult mai frig. E un sat, multă zăpadă și câteva povești foarte vechi."
+      ]
+    },
+    {
+      "en": [
+        "We don't let just anybody up there. But a Champion's pass is good on every line in Galar, so it's good on mine."
+      ],
+      "text": [
+        "Nu lăsăm chiar pe oricine acolo. Dar permisul unui Campion e bun pe orice linie din Galar, deci și pe a mea."
+      ]
+    },
+    {
+      "en": [
+        "Take the train to the Crown Tundra?"
+      ],
+      "text": [
+        "Iei trenul spre Crown Tundra?"
+      ]
+    },
+    {
+      "en": [
+        "{player} stepped aboard. The fields outside went brown, then grey, and then, all at once, white."
+      ],
+      "text": [
+        "{player} urcă în tren. Câmpurile de afară se făcură maro, apoi cenușii și apoi, dintr-odată, albe."
+      ]
+    },
+    {
+      "en": [
+        "Take the train to the Crown Tundra?"
+      ],
+      "text": [
+        "Iei trenul spre Crown Tundra?"
+      ]
+    },
+    {
+      "en": [
+        "It goes when it's full or when I'm cold, whichever comes first. Come back with a scarf."
+      ],
+      "text": [
+        "Pleacă atunci când se umple sau când mi se face frig, ce vine mai întâi. Întoarce-te cu un fular."
+      ]
+    }
   ]
 }

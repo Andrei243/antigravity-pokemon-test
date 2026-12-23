@@ -74,7 +74,11 @@ public class CrownTundraTests
         foreach (var person in trainers) Assert.NotNull(TrainerDatabase.Get(person.TrainerId!, "galar"));
         Assert.NotNull(TrainerDatabase.Get("galar_peony_1", "galar"));
         // Every marker stands in the place whose file names it, the caves' and the hill's among them
-        foreach (var marker in map.Markers) Assert.Equal(marker.Place, map.AreaAt(marker.Pos)?.Key);
+        foreach (var key in Areas)
+        {
+            var place = OpenPlaceFiles.Read(File.ReadAllText(Path.Combine(Folder, OpenPlaceFiles.Folder, key + ".json")), key);
+            foreach (var marker in place.Markers) Assert.True(map.AreaAt(map.Marker(marker.Name)!.Pos)?.Key == key, $"{marker.Name} of {key} is in {map.AreaAt(map.Marker(marker.Name)!.Pos)?.Key}");
+        }
         Assert.Equal(4, map.Monuments.Count(m => m.Kind == OpenMonumentKind.TitanTemple));
         Assert.Equal(4, map.Monuments.Where(m => m.Kind == OpenMonumentKind.TitanTemple).Select(m => m.Name[^1]).Distinct().Count());
     }

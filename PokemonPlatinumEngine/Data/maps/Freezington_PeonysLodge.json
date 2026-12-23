@@ -144,15 +144,15 @@
     },
     {
       "id": "lodge_cufant",
-      "name": "Copperajah",
+      "name": "Cufant",
       "npcType": "Pokemon",
       "x": 2,
       "y": 8,
       "facing": "Right",
-      "species": "Cufant",
       "dialog": [
         "Cufant has found the warm end of the rug. It isn't moving."
-      ]
+      ],
+      "species": "Cufant"
     }
   ],
   "wildEncounters": []
