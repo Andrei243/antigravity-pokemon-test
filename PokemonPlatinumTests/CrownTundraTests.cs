@@ -18,8 +18,8 @@ public class CrownTundraTests
     private const string Name = "CrownTundra";
     private static Region Region => RegionDatabase.Get(RegionDatabase.Galar)!;
     private static string Folder => Path.Combine(Repository.Root, "PokemonPlatinumEngine", "Data", "world3d", "crown_tundra");
-    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == Name));
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == Name));
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
     private static readonly string[] Areas = { "tundra_slippery_slope", "tundra_freezington", "tundra_frostpoint_field", "tundra_giants_bed",
         "tundra_old_cemetery", "tundra_snowslide_slope", "tundra_path_to_the_peak", "tundra_crown_shrine", "tundra_ballimere_lake",
