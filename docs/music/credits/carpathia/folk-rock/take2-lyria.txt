@@ -1,0 +1,34 @@
+[[A0]]
+[0.0:] (Hei)
+[[B1]]
+[8.0:] Seara-n sat se-aprinde focul sub un nuc bătrân
+[14.0:] Și bunica toarce basme din caierul de in
+[20.0:] Cu iele în poiană și uriași sub munți
+[26.0:] Și drumul care urcă peste ape și punți
+[[C2]]
+[32.0:] Și sună buciumul
+[37.0:] Și sună de pe deal
+[[D3]]
+[42.0:] Hai, că se face ziuă peste creste
+[46.0:] Și nu sunt singur pe cărare
+[50.0:] Soarele și luna stau de veghe
+[54.0:] Și inima îmi cântă tare
+[58.0:] Hai, hai, până-n zori de zi
+[62.0:] Povestea nu se va opri
+[[B4]]
+[66.0:] Am trecut prin codru, prin mlaștină și vânt
+[70.0:] Am jucat în noapte cu tălpile-n pământ
+[74.0:] O mască de cerb și un corn care cheamă
+[78.0:] Când umbra e mare, nu-mi mai este teamă
+[[E5]]
+[82.0:] Două căni pe masă când se crapă de zi
+[87.0:] Cine pleacă departe se întoarce într-o zi
+[[D6]]
+[92.0:] Hai, că se face ziuă peste creste
+[96.0:] Și nu sunt singur pe cărare
+[100.0:] Soarele și luna stau de veghe
+[104.0:] Și inima îmi cântă tare
+[108.0:] Hai, hai, până-n zori de zi
+[112.0:] Povestea nu se va opri
+[[F7]]
+[114.0:] Diseară, iar la șezătoare

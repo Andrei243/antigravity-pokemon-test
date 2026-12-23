@@ -369,7 +369,7 @@ def sperietoare(src, dest):
                 Q = {"Shut": [[(-17, 0), (-7, 6), (7, 6), (17, 0)]], "Smile": [[(-17, 6), (-7, -5), (7, -5), (17, 6)]], "Squeeze": [[(16, -9), (-14, 0)], [(-14, 0), (16, 9)]]}[state]
                 for i, a in enumerate(Q):
                     F.line(f"{s}{i}", [(FACEA + (EYEA + x * 1.15) * s, EYEY + y) for x, y in a], 3.6 * U, AMBER if state != "Smile" else "#FFD27A", per=5, lift=0.0016, surface="cloth", ends=0.35)
-    eye_states(k, lay_); k.export(dest)
+    eye_states(k, lay_); fr.steady_head(k, 0.15); k.export(dest)
 
 
 if __name__ == "__main__":

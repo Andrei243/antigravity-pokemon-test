@@ -37,6 +37,35 @@ def flat(s):
     V, F = s; V = np.array(V, float); V[:, 2] = np.maximum(V[:, 2], 0.0); return V, F
 
 
+def block(k, name, bone, c, r, A, seed, cut=0.4, low=1.0, base=1.0, tip=1.0, cuts=0, patches=(), rough=0.07, long=(0.0, 0.0)):
+    """A block hewn square, a piece of its own so that its faces stay flat and its edges hard: r its half sizes along the three
+    ways A it is laid (rows: across, away from its front, along), its edges struck off by about cut of its least. low: how
+    high its front is at the far end; base, tip: the breadth of its two ends; long: how much it runs on past them. What was
+    struck off is pale, its flanks and the edge at its foot dark, so that each stands clear of the next."""
+    rs = np.random.RandomState(seed); r = np.array(r, float); e = cut * r.min(); A = np.array(A, float); P = []
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            for sz in (-1, 1):
+                q = r * (1 + rs.uniform(-rough, rough, 3)); g = e * rs.uniform(0.55, 1.45, 3)
+                for i in range(3):
+                    p = q - g; p[i] = q[i]; p = p * (sx, sy, sz); p[:2] *= tip if sz > 0 else base
+                    if sz > 0 and sy < 0: p[2] = -r[2] + (p[2] + r[2]) * low
+                    p[2] += sz * long[int(sz > 0)]; P.append(p)
+    V, F = hull(np.array(P) @ A + np.array(c, float), merge=9); N = np.zeros_like(V)
+    for f in F: N[f] = unit(*np.sum([np.cross(V[f[i]] - V[f[0]], V[f[i + 1]] - V[f[0]]) for i in range(1, len(f) - 1)], 0))
+    if cuts:                                                                    # finer, for what is painted on it: each face in rounds about its middle
+        V2, F2, N2 = [], [], []
+        for f in F:
+            R = np.vstack([V[f[i]] + (V[f[(i + 1) % len(f)]] - V[f[i]]) * t for i in range(len(f)) for t in np.linspace(0, 1, cuts, endpoint=False)]); o, z, M = V[f].mean(0), len(V2), len(R)
+            V2 += [o] + [o + (p - o) * g for g in np.linspace(0, 1, cuts + 1)[1:] for p in R]; F2 += [[z, z + 1 + i, z + 1 + (i + 1) % M] for i in range(M)]
+            F2 += [[z + 1 + a * M + i, z + 1 + (a + 1) * M + i, z + 1 + (a + 1) * M + (i + 1) % M, z + 1 + a * M + (i + 1) % M] for a in range(cuts - 1) for i in range(M)]; N2 += [N[f[0]]] * (1 + cuts * M)
+        V, F, N = np.array(V2), F2, np.array(N2)
+    D = N @ A.T; flank, foot, struck = np.abs(D[:, 0]), -D[:, 2], smoothstep(0.94, 0.82, np.abs(D).max(1))
+    C = mix(np.tile(srgb(SAND), (len(V), 1)), SANDLT, 0.25 + struck * 0.65); C = mix(C, SANDLT, smoothstep(0.4, 0.9, N[:, 2]) * 0.4); C = mix(C, SANDDK, smoothstep(0.0, -0.6, N[:, 2]) * 0.7)
+    C = mix(C, CREASE, np.maximum(smoothstep(0.82, 0.97, flank) * 0.8, smoothstep(0.35, 0.65, foot) * 0.9))
+    m.tint(k, name, (V, F), l.lichen(V, C * (1 + rs.uniform(-0.07, 0.05)), patches, 1.6), bone, surface="shell")
+
+
 def add_body(k):
     n = [0]
     def lay(S, tag, bone="body"):
@@ -56,10 +85,10 @@ def add_body(k):
     for s, nm in ((1, "R"), (-1, "L")):
         h, q, t = (np.array(x[s]) for x in (HIP, KNEE, FOOT)); o = unit(0.28 * s, -1, 0); bn = f"leg{nm}"
         lay([stone((h + q) / 2 + (0, 0.01, 0.01), (0.155, 0.16, 0.145), 50 + s, laid(h - q, o), taper=0.95), stone((q * 0.5 + t * 0.5) + (0, 0.02, -0.01), (0.175, 0.17, 0.17), 53 + s, laid(q - t, o), taper=0.86)], f"leg{nm}", bn)
-        lay([stone(q + o * 0.135 + (0, 0, -0.005), (0.095, 0.055, 0.07), 56 + s, laid((0, 0.1, 1), o), square=6), flat(stone(t + o * 0.075 + (0, 0, -0.005), (0.2, 0.225, 0.085), 59 + s, laid((0, 0.12, 1), o), taper=0.72))], f"foot{nm}", bn)
+        lay([stone(q + o * 0.135 + (0, 0, -0.005), (0.095, 0.055, 0.07), 56 + s, laid((0, 0.1, 1), o), square=6), flat(stone(t + o * 0.03 + (0, 0, -0.005), (0.2, 0.18, 0.085), 59 + s, laid((0, 0.12, 1), o), taper=0.72))], f"foot{nm}", bn)
         x = unit(-o[1], o[0], 0)
-        for i in (-1, 0, 1):
-            lay([flat(stone(t + o * (0.262 - 0.03 * abs(i)) + x * i * 0.128 + (0, 0, -0.012), (0.068, 0.075, 0.062), 62 + i + 4 * s, laid((0, 0.3, 1), o + 0.25 * i * x), n=30, rough=0.03, square=8))], f"toe{nm}", bn)
+        for i in (-1, 0, 1):                                    # three toes, blocks of their own, standing apart
+            y = unit(*(o + 0.22 * i * x)); block(k, f"toe{nm}{i}", bn, t * (1, 1, 0) + o * (0.2 - 0.035 * abs(i)) + x * i * 0.134 + (0, 0, 0.061), (0.063, 0.098, 0.056), laid((0, 0, 1), y), 162 + i + 4 * s, cut=0.4, low=0.68, tip=0.96)
 
 
 def add_arms(k):
@@ -68,13 +97,20 @@ def add_arms(k):
         a, e, r, h = np.array((0.52 * s, 0.0, 1.14)), np.array((0.575 * s, 0.03, 0.93)), np.array((0.615 * s, 0.01 + fwd * 0.5, 0.71)), np.array((0.625 * s, -0.04 + fwd, 0.475)); o = unit(-0.25 * s, -1, 0); S = []
         S += [stone(a * 0.45 + e * 0.55, (0.135, 0.14, 0.15), 70 + s, laid(a - e, o)), stone(e + (0, 0.0, -0.015), (0.115, 0.12, 0.06), 73 + s, laid(a - e, o))]
         S += [stone(r + (0, 0, 0.03), (0.172, 0.175, 0.175), 76 + s, laid(e - h, o), rough=0.06, square=5), stone(r + (0.004 * s, 0, -0.15), (0.165, 0.165, 0.055), 79 + s, laid(e - h, o), rough=0.05)]
-        bk = unit(0.72 * s, -0.7, 0); sp = np.array((0.7 * s, 0.72, 0)); up = np.array((0, 0, 1.0))      # the back of the hand looks out and forward, its fingers side by side along sp
-        S += [stone(h + (0, 0, -0.03), (0.142, 0.092, 0.1), 82 + s, laid((0, 0, 1), bk), rough=0.05, square=6)]
-        for i, y in enumerate((-0.112, -0.037, 0.038, 0.111)):                                    # four square fingers, hanging, half closed on the palm
-            p = h + sp * y + bk * 0.012 - up * (0.15 - 0.012 * (i == 3) - 0.006 * (i == 0)); g = 0.031
-            S += [stone(p, (g, 0.04, 0.066), 90 + i + 5 * s, laid(up, bk), n=30, rough=0.02, square=8), stone(p - up * 0.1 - bk * 0.032, (g * 0.97, 0.037, 0.048), 100 + i + 5 * s, laid(up + bk * 0.65, bk), n=30, rough=0.02, square=8), stone(p - up * 0.135 - bk * 0.088, (g * 0.92, 0.034, 0.038), 110 + i + 5 * s, laid(up + bk * 0.9, bk - up * 0.6), n=26, rough=0.02, square=8)]
-        t = h - sp * 0.148 - bk * 0.02 - up * 0.045
-        S += [stone(t, (0.042, 0.046, 0.068), 120 + s, laid(up + sp * 0.45, bk), n=30, rough=0.02, square=8), stone(t - up * 0.102 - sp * 0.03 - bk * 0.02, (0.038, 0.041, 0.052), 123 + s, laid(up + sp * 0.05, bk), n=30, rough=0.02, square=8)]
+        # the hand in hewn blocks, its back to the front and the camera: the fingers side by side along sp, each fallen a little
+        # apart from the next, broad at the knuckle and half closed on the palm; the thumb apart from them, on the inner side
+        bk = unit(0.6, -0.8, 0) if s > 0 else unit(-0.2, -1, 0); sp = np.array((-bk[1] * s, bk[0] * s, 0)); up = np.array((0, 0, 1.0)); bn = f"arm{nm}"; seed = 290 + 40 * s
+        block(k, f"palm{nm}", bn, h - up * 0.02, (0.148, 0.078, 0.092), laid(-up, bk), seed, cut=0.45, base=0.86, tip=1.04, cuts=6, patches=[(h + bk * 0.08 + sp * 0.06 + up * 0.01, 0.04), (h + bk * 0.08 - sp * 0.08 - up * 0.06, 0.024)])
+        def digit(tag, p, d, turns, L, r, i):
+            """Blocks end to end from p along d, each turned (degrees) in toward the palm, run into one another at the joints."""
+            T_ = np.radians(turns)
+            for j, (a, l_) in enumerate(zip(T_, L)):
+                w_, f_, g = d * math.cos(a) - bk * math.sin(a), bk * math.cos(a) + d * math.sin(a), 1 - 0.07 * j; e0 = r[1] * math.tan((a - T_[j - 1]) / 2) * 0.8 if j else 0.02; e1 = r[1] * math.tan((T_[j + 1] - a) / 2) * 0.5 if j < len(L) - 1 else 0.0
+                block(k, f"{tag}{j}", bn, p + w_ * l_ * 0.5, (r[0] * g, r[1] * g, l_ * 0.5), laid(w_, f_), seed + 5 * i + j + 1, cut=0.4, tip=0.96 if j < len(L) - 1 else 0.84, long=(e0, e1), rough=0.05); p = p + w_ * l_
+        for i, y in enumerate((-0.122, -0.041, 0.041, 0.12)):
+            a = math.radians((i - 1.4) * 8); digit(f"finger{nm}{i}", h + sp * y + bk * (0.024, -0.008, 0.024, -0.014)[i] - up * (0.1, 0.108, 0.106, 0.09)[i], unit(*(sp * math.sin(a) - up * math.cos(a))), ((4, 34, 66), (14, 48, 80), (2, 30, 60), (16, 46, 78))[i], np.array((0.082, 0.07, 0.056)) * (0.96, 1.06, 1.04, 0.9)[i], (0.0415, 0.047), i)
+        t = h - sp * 0.128 + bk * 0.03 + up * 0.005; d0 = unit(*(-sp * 0.72 - up * 0.68 + bk * 0.15))
+        digit(f"thumb{nm}a", t, d0, (0,), (0.108,), (0.045, 0.047), 5); digit(f"thumb{nm}b", t + d0 * 0.1, unit(*(-sp * 0.1 - up + bk * 0.12)), (0,), (0.088,), (0.041, 0.043), 6)
         P, F = w.whole(m.melt(k, S, 0.0132, 1)); P = BEDS.weather(P, F, amp=0.008, soft=0.013, groove=1.1, keep=lambda q: smoothstep(0.42, 0.37, q[:, 2]))
         T = BVHTree.FromPolygons(P.tolist(), F); L = l.patches_on(T, [(r, (0.5 * s, -1, 0.35), 0.062), (r, (1 * s, -0.35, -0.3), 0.055), (r, (0.15 * s, -1, -0.4), 0.04), (r, (0.7 * s, 1, 0.3), 0.07), (r, (-0.2 * s, 1, -0.3), 0.045), (h, (0.6 * s, -1, 0.1), 0.045), (h, (1 * s, 0.4, -0.1), 0.05), (e, (0.3 * s, -1, 0.4), 0.032), (r, (1 * s, 0.3, 0.5), 0.05)], far=0.5)
         m.tint(k, f"armskin{nm}", (P, F), l.rock(P, F, np.tile(srgb(SAND), (len(P), 1)), size=0.006, strata=BEDS, patches=L, k=1.6), f"arm{nm}", surface="shell")

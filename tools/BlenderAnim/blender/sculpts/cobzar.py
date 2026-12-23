@@ -125,7 +125,7 @@ def add_hat(k):
     hold = "head"; T = np.linspace(0, 2 * math.pi, 84, endpoint=False); c, s = np.cos(T), np.sin(T)                     # T runs from its left hand (+x) by its back (+y)
     wave = 5 * np.sin(2 * T + 0.6) + 4.5 * np.sin(3 * T + 2.1) + 2 * np.sin(5 * T); R0 = 131 + 6 * np.sin(2 * T + 1.2) + 4 * np.sin(3 * T); cut = np.exp(-((T - math.radians(214)) / 0.035) ** 2) * 26 + np.exp(-((T - math.radians(222)) / 0.09) ** 2) * 9
     def ring(r, y, g=1.0):
-        q = (r - 44) / 88; R = r + (R0 - 131) * q - cut * smoothstep(0.7, 1.0, q); return w(R * c, R * s * 0.96, y + (wave - (c * 0.35 + s) * 9) * q * g)
+        q = (r - 44) / 88; ahead = np.maximum(-s, 0) ** 1.5; R = r + (R0 - 131) * q - cut * smoothstep(0.7, 1.0, q) - 9 * ahead * q; return w(R * c, R * s * 0.96, y + (wave - (c * 0.35 + s) * 9 - 9 * ahead) * q * g)               # ahead: a little shorter and higher before the eyes, which show under it when he bows
     top = [ring(r, y) for r, y in ((30, 200), (42, 201), (54, 206), (70, 213), (90, 219), (112, 224), (126, 228), (131, 231))]; low = [ring(r, y) for r, y in ((131, 235), (124, 237), (104, 233), (80, 228), (56, 224), (40, 222))]; P = np.stack(top + low, 0); n, q = P.shape[:2]; V = P.reshape(-1, 3); F = [[i * q + j, i * q + (j + 1) % q, ((i + 1) % n) * q + (j + 1) % q, ((i + 1) % n) * q + j] for i in range(n) for j in range(q)]
     r = np.hypot(V[:, 0], V[:, 1]) / U; a = np.arctan2(V[:, 1], V[:, 0]); g = G1(a * 34, r * 0.09); C = mix(mix(flat(HATC, len(V)), HATLT, smoothstep(0, 0.9, g) * 0.5 + smoothstep(105, 128, r) * 0.35), HATDK, smoothstep(0.1, 0.9, -g) * 0.45 + smoothstep(75, 42, r) * 0.4); C[len(top) * q:] = mix(flat(HATDK, (n - len(top)) * q), GROOVE, smoothstep(110, 60, r[len(top) * q:]) * 0.6); m.tint(k, "brim", outward((V, F)), C, hold, surface="shell")
     # the pegbox, bent back over it and curled
@@ -209,7 +209,7 @@ def cobzar(src, dest):
                 Q = {"Shut": [[(-18, -3), (-8, 4), (4, 5), (18, -2)]], "Smile": [[(-18, 7), (-8, -4), (4, -5), (18, 5)]], "Squeeze": [[(17, -8), (-15, 1)], [(-15, 1), (17, 9)]]}[state]
                 for i, a in enumerate(Q):
                     F.line(f"{s}{i}", [((EYEA + x * 1.05) * s, EYEY + y) for x, y in a], 3.0 * U, EYE, per=5, lift=0.0024, surface="shell", ends=0.35)
-    eye_states(k, lay_); k.export(dest)
+    eye_states(k, lay_); fr.steady_head(k, 0.12); k.export(dest)
 
 
 if __name__ == "__main__":

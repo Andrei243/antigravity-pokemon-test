@@ -11,6 +11,7 @@
 # Air, swirls and leaves are vantulet.py's, the lit eyes bradonor.py's. The pale rings of its howl are left out.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -33,9 +34,32 @@ AXIS = unit(*(NEAR * 0.42 + RIGHT * 0.12 + UP * 0.9))                           
 ALMOND = [(math.cos(0.33) * x - math.sin(0.33) * y * 0.517, (math.sin(0.33) * x / 0.517 + math.cos(0.33) * y)) for x, y in ((-1, 0), (-0.55, -0.62), (0.05, -0.9), (0.62, -0.62), (1, 0.08), (0.5, 0.48), (0, 0.56), (-0.55, 0.38))]
 
 
+NOD = {"head": 0.2, "body": 0.25, "root": 0.55}
+
+
 def held(P):
-    """The rim and the face go with the head, the middle with the body, the point with the tail."""
-    h, t = smoothstep(0.76, 0.9, P[:, 2]), smoothstep(0.56, 0.36, P[:, 2]); return {"head": h, "tail": t, "body": 1 - h - t}
+    """The rim and the face go with the head, but only about half as far, or the rim comes down over the eyes; the middle goes
+    with the body and the point with the tail. From the eyes up all of it has one share, which the eyes and brows have too."""
+    h, t = smoothstep(0.6, 0.735, P[:, 2]), smoothstep(0.56, 0.36, P[:, 2]); return {"head": h * NOD["head"], "root": h * NOD["root"], "tail": t, "body": 1 - t - h * (1 - NOD["body"])}
+
+
+def smooth(ob, parts, at):
+    """The shares of the pieces laid on the skin as they were reckoned: the kit's tint rounds them to twentieths, which shows
+    as steps along a streamer that swings."""
+    for p in parts:
+        if p.get("share"):
+            for bone, q in p["share"](p["V"]).items():
+                for i, x in enumerate(np.asarray(q, float).tolist()):
+                    if x > 0.004: ob.vertex_groups[bone].add([at + i], x, "REPLACE")
+                    else: ob.vertex_groups[bone].remove([at + i])
+        at += len(p["V"])
+
+
+def lean():
+    """The eyes in every state on the shares of the face under them."""
+    for o in bpy.data.objects:
+        if o.name.startswith("eyes."):
+            for bone, share in NOD.items(): o.vertex_groups[bone].add(list(range(len(o.data.vertices))), share, "REPLACE")
 
 
 def funnel():
@@ -77,7 +101,7 @@ def add_streamers(k):
                         ("armR", [(600, 455, 0.17), (680, 420, 0.17), (760, 390, 0.12), (838, 345, 0.08), (892, 270, 0.06), (912, 190, 0.05), (888, 122, 0.05), (836, 116, 0.05), (818, 155, 0.05), (842, 172, 0.05), (850, 152, 0.05)], [0.007, 0.02, 0.029, 0.041, 0.037, 0.033, 0.029, 0.025, 0.02, 0.013, 0.006]),
                         ("armR", [(672, 440, 0.1), (725, 482, 0.12), (800, 500, 0.12), (872, 520, 0.12), (892, 565, 0.12), (862, 598, 0.12), (828, 588, 0.12), (832, 568, 0.12)], [0.009, 0.017, 0.022, 0.033, 0.036, 0.028, 0.016, 0.006])):
         S, u, c, s = v.swirl(at, line, r, n=74, seg=12); up = -1.0 if nm == "armL" else 1.0; C = ramp((c * up + 1) / 2, [(0, SHADE), (0.35, AIR), (0.72, LIGHT), (1, LIGHT)]); C = mix(C, SHADE, smoothstep(0.3, 0.12, np.abs(np.sin(3 * c + 4 * u))) * smoothstep(0.06, 0.2, u) * smoothstep(0.95, 0.75, u) * 0.6)
-        m.tint(k, f"stream{len(k.parts)}", S, C, nm, surface="leaf", share=lambda P, nm=nm: (lambda g: {nm: g, "body": 1 - g})(smoothstep(0.17, 0.27, np.abs((P - at(530, 440)) @ RIGHT))))
+        m.tint(k, f"stream{len(k.parts)}", S, C, nm, surface="leaf", share=lambda P, nm=nm, g=smoothstep(0.02, 0.5, np.asarray(u, float)): {nm: g, **{b_: q * (1 - g) for b_, q in held(P).items()}})       # rooted in the funnel, the arm's swing coming on slowly along it
 
 
 def add_leaves(k):
@@ -93,17 +117,17 @@ def vantoroi(src, out):
         W = np.zeros_like(W)
         for n, g in held(P).items(): W[:, bi[n]] = g
         return W
-    k.weigh = weigh; m.build(k, v.look(S[0], C), voxel=0.0118, smooth=1)
+    loose = [p for p in k.parts if not p["fuse"]]; k.weigh = weigh; ob = m.build(k, v.look(S[0], C), voxel=0.0118, smooth=1); smooth(ob, loose, len(k.surfaces[k.name][0]))
     # the eyes, lit, under two brows of wind that run off outward
     c = np.array([np.interp(1.75, range(len(LINE)), CEN[:, j]) for j in range(3)]); place = lambda x, y: (at(x, y, 0.22), unit(*((at(x, y, 0.22) - c) * (1, 1, 0.3))))
     q = {1: place(540, 392), -1: place(406, 400)}
     P_, F_, _ = k.surfaces[k.name]; T = BVHTree.FromPolygons(P_.tolist(), F_)
     def on(x, y, up): h = T.find_nearest(Vector(at(x, y, 0.3))); return np.array(h[0]) + NEAR * up
     for s, line in ((1, [(480, 386), (506, 369), (546, 354), (597, 347), (650, 351)]), (-1, [(462, 392), (440, 377), (404, 364), (362, 356), (324, 349)])):
-        n = len(line); S, u, c_, s_ = v.sweep([on(x, y, 0.012 + 0.012 * i / n) for i, (x, y) in enumerate(line)], [NEAR + UP * 0.35] * n, [0.012, 0.017, 0.018, 0.013, 0.002], [0.013, 0.02, 0.02, 0.013, 0.002], n=34, seg=10); m.tint(k, f"brow{s}", S, ramp((outward(S)[0] @ UP - S[0] @ UP + c_ * (1 if s < 0 else -1) + 1) / 2, [(0, AIR), (0.6, LIGHT), (1, LIGHT)]), "head", surface="leaf")
+        n = len(line); S, u, c_, s_ = v.sweep([on(x, y, 0.012 + 0.012 * i / n) for i, (x, y) in enumerate(line)], [NEAR + UP * 0.35] * n, [0.012, 0.017, 0.018, 0.013, 0.002], [0.013, 0.02, 0.02, 0.013, 0.002], n=34, seg=10); m.tint(k, f"brow{s}", S, ramp((outward(S)[0] @ UP - S[0] @ UP + c_ * (1 if s < 0 else -1) + 1) / 2, [(0, AIR), (0.6, LIGHT), (1, LIGHT)]), "head", share=held, surface="leaf")
     m.build(k, name="brows")
     b.lights(k, [(s, p, n) for s, (p, n) in q.items()], (0.058, 0.03), ALMOND, "#9DEFFA", "#38C4DC", "#5B7484", "#33454F", cut=(0.16, 0.66), deep=0.012, up=UP + RIGHT * 0.1, rim="#1E2D38")
-    k.export(out)
+    lean(); k.export(out)
 
 
 if __name__ == "__main__":
