@@ -1,0 +1,49 @@
+# The Coastal Biome (plan 34 · PD11): Lacey of the BB League on her island, whose trial is five questions, right or wrong, all of
+# them put right in one go; then her battle, two against two. VAR_PALDEA_BB_LACEY: 0 not asked, 2 passed, 99 beaten. Our own
+# lines and questions on the original's idea (docs/mechanics/rulings.md, "The Terarium").
+
+
+script Lacey
+  faceto lacey_court player
+  speaker "Lacey"
+  if var VAR_PALDEA_BB_LACEY >= 99 goto Beaten
+  if var VAR_PALDEA_BB_LACEY == 2 goto Battle
+  say "You came over the sand and not through the sea. Sensible. My trial is a quiz: five statements, and each is right or it's wrong."
+  ask "One mistake and we begin again. Are you ready?"
+  if no goto Later
+  say "Number one."
+  ask "A Fairy-type Pokémon takes no damage at all from a Dragon-type move. Right?"
+  if no goto Wrong
+  say "Right! Number two."
+  ask "In the BB League, a battle is fought one against one if both sides are polite about it. Right?"
+  if yes goto Wrong
+  say "Wrong, and you said so! Number three."
+  ask "Every Slowpoke that evolves becomes a Slowbro. Right?"
+  if yes goto Wrong
+  say "Wrong! Some of them end up with a crown. Number four."
+  ask "A move that strikes both of the Pokémon opposite does less to each of them than it would to one alone. Right?"
+  if no goto Wrong
+  say "Right! And the last."
+  ask "The Terarium has five biomes. Right?"
+  if yes goto Wrong
+  say "Four! Five out of five! I do love it when somebody was listening."
+  setvar VAR_PALDEA_BB_LACEY 2
+label Battle
+  ask "Battle Lacey of the Elite Four?"
+  if no goto Later
+  say "I went easy on you in the hall. That was manners. This is the League."
+  battle lacey_court as "paldea_lacey_2"
+  speaker "Lacey"
+  say "Correct again. Bother. No, I mean it nicely. That's one of the four for you!"
+  setvar VAR_PALDEA_BB_LACEY 99
+  call BlueberryFour
+  end
+label Wrong
+  say "Oh no. Oh dear. No. Have a walk along the beach, think about what you said, and we'll begin again from number one."
+  end
+label Later
+  say "Take as long as you like. I've brought a book."
+  end
+label Beaten
+  say "I'm writing harder questions. There's one about Alomomola that made me cry."
+  end

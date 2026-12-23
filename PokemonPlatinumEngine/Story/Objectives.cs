@@ -518,6 +518,14 @@ public static class Objectives
         (871, "paldeaKitakamiThree", AtLeast("VAR_PALDEA_KITAKAMI", 14), false),
         (872, "paldeaKitakamiDen", AtLeast("VAR_PALDEA_KITAKAMI", 15), false),
         (873, "paldeaKitakamiOgerpon", AtLeast("VAR_PALDEA_KITAKAMI", 16), false),
+        // Blueberry Academy (plan 34 · PD11) by VAR_PALDEA_BLUEBERRY, terarium_central_plaza.txt's count: the invitation in the academy's
+        // hall, the welcome under the sea, the Terarium shown, the League's club room, its four, and the Champion told
+        (880, "paldeaBlueberryInvite", AtLeast("VAR_PALDEA_BLUEBERRY", 1), false),
+        (881, "paldeaBlueberryWelcome", AtLeast("VAR_PALDEA_BLUEBERRY", 2), false),
+        (882, "paldeaBlueberryTour", AtLeast("VAR_PALDEA_BLUEBERRY", 3), false),
+        (883, "paldeaBlueberryClub", AtLeast("VAR_PALDEA_BLUEBERRY", 4), false),
+        (884, "paldeaBlueberryFour", AtLeast("VAR_PALDEA_BLUEBERRY", 5), false),
+        (885, "paldeaBlueberryKieran", AtLeast("VAR_PALDEA_BLUEBERRY", 6), false),
         (899, "paldeaFree", null, false));
 
     // Carpathia (plan 46 · CP18): the prologue in Vatra Nucului, the evening of the tales to the pony lent, by

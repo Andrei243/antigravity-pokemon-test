@@ -1,0 +1,131 @@
+{
+  // The Savanna Biome (plan 34 · PD11): dry grass and flat-topped trees round a waterhole, one low hill, and Crispin's court of the BB League.
+  // Its east gap leads to the snow and the Torchlit Labyrinth, under the ridge at its west, to the coast. Our own place.
+  // Scripts: Data/scripts/terarium_savanna_biome.txt
+  "markers": [
+    { "name": "savanna_way_in", "at": [44, 12.52, 40], "yaw": 45 },
+    { "name": "savanna_court", "at": [105, 12.4, 45], "yaw": 180 },
+    { "name": "savanna_waterhole", "at": [76, 11.86, 66], "yaw": 60 },
+    { "name": "savanna_hill", "at": [62, 18.5, 128], "yaw": 0 },
+    { "name": "savanna_gap", "at": [118, 12.57, 8], "yaw": 180 },
+    { "name": "savanna_labyrinth_mouth", "at": [26, 12.2, 80], "yaw": 90 }
+  ],
+  "triggers": [
+    { "name": "a_red_pepper_bush", "cylinder": { "at": [52, 95], "radius": 2, "bottom": 10.2, "top": 15.7 }, "script": "SpiceOne", "var": "VAR_PALDEA_BB_CRISPIN", "value": 1 },
+    { "name": "a_sour_berry_bush", "cylinder": { "at": [122, 52], "radius": 2, "bottom": 10.75, "top": 16.25 }, "script": "SpiceTwo", "var": "VAR_PALDEA_BB_CRISPIN", "value": 1 },
+    { "name": "a_smoky_herb", "cylinder": { "at": [62, 128], "radius": 2.2, "bottom": 17, "top": 22.5 }, "script": "SpiceThree", "var": "VAR_PALDEA_BB_CRISPIN", "value": 1 }
+  ],
+  "solids": [
+    { "name": "the first lamp of the court", "min": [97.35, 12.27, 50.35], "max": [97.65, 15.27, 50.65] },
+    { "name": "the second lamp of the court", "min": [112.35, 12.3, 50.35], "max": [112.65, 15.3, 50.65] },
+    { "name": "Crispin's cooking table", "min": [98, 12.4, 35.55], "max": [100, 14.1, 36.45] },
+    { "name": "a flat-topped tree 1's trunk", "min": [47.7, 12.86, 25.7], "max": [48.3, 15.06, 26.3] },
+    { "name": "a flat-topped tree 2's trunk", "min": [71.7, 12.6, 27.7], "max": [72.3, 14.8, 28.3] },
+    { "name": "a flat-topped tree 3's trunk", "min": [87.7, 11.96, 57.7], "max": [88.3, 14.16, 58.3] },
+    { "name": "a flat-topped tree 4's trunk", "min": [115.7, 12.6, 71.7], "max": [116.3, 14.8, 72.3] },
+    { "name": "a flat-topped tree 5's trunk", "min": [71.7, 12.4, 111.7], "max": [72.3, 14.6, 112.3] },
+    { "name": "a flat-topped tree 6's trunk", "min": [43.7, 12.53, 117.7], "max": [44.3, 14.73, 118.3] },
+    { "name": "a flat-topped tree 7's trunk", "min": [87.7, 12.6, 19.7], "max": [88.3, 14.8, 20.3] },
+    { "name": "a flat-topped tree 8's trunk", "min": [39.7, 11.5, 99.7], "max": [40.3, 13.7, 100.3] },
+    { "name": "a flat-topped tree 9's trunk", "min": [129.7, 12.19, 61.7], "max": [130.3, 14.39, 62.3] }
+  ],
+  "monuments": [
+    { "name": "the savanna's court", "kind": "battleCourt", "min": [95, 12.4, 34], "max": [115, 13.6, 48] },
+    { "name": "the first lamp of the court", "kind": "lamp", "min": [97.1, 12.27, 50.1], "max": [97.9, 16.07, 50.9] },
+    { "name": "the second lamp of the court", "kind": "lamp", "min": [112.1, 12.3, 50.1], "max": [112.9, 16.1, 50.9] },
+    { "name": "Crispin's cooking table", "kind": "marketStall", "min": [97.5, 12.4, 35], "max": [100.5, 15, 37] },
+    { "name": "a red pepper bush", "kind": "flowerBed", "min": [50.8, 11.7, 96], "max": [53.2, 12.5, 97.2] },
+    { "name": "a sour berry bush", "kind": "flowerBed", "min": [120.8, 12.28, 53], "max": [123.2, 13.08, 54.2] },
+    { "name": "a smoky herb", "kind": "flowerBed", "min": [60.8, 18.36, 129.2], "max": [63.2, 19.16, 130.4] },
+    { "name": "a flat-topped tree 1", "kind": "flatTopTree", "min": [44, 12.86, 22], "max": [52, 18.26, 30], "faces": "down" },
+    { "name": "a flat-topped tree 2", "kind": "flatTopTree", "min": [67.5, 12.6, 23.5], "max": [76.5, 18.6, 32.5], "faces": "right" },
+    { "name": "a flat-topped tree 3", "kind": "flatTopTree", "min": [84, 11.96, 54], "max": [92, 17.56, 62], "faces": "up" },
+    { "name": "a flat-topped tree 4", "kind": "flatTopTree", "min": [111.5, 12.6, 67.5], "max": [120.5, 18.8, 76.5], "faces": "left" },
+    { "name": "a flat-topped tree 5", "kind": "flatTopTree", "min": [67.5, 12.4, 107.5], "max": [76.5, 18.4, 116.5], "faces": "down" },
+    { "name": "a flat-topped tree 6", "kind": "flatTopTree", "min": [40, 12.53, 114], "max": [48, 17.93, 122], "faces": "right" },
+    { "name": "a flat-topped tree 7", "kind": "flatTopTree", "min": [84.5, 12.6, 16.5], "max": [91.5, 17.4, 23.5], "faces": "up" },
+    { "name": "a flat-topped tree 8", "kind": "flatTopTree", "min": [36, 11.5, 96], "max": [44, 17.1, 104], "faces": "left" },
+    { "name": "a flat-topped tree 9", "kind": "flatTopTree", "min": [126.5, 12.19, 58.5], "max": [133.5, 17.19, 65.5], "faces": "down" }
+  ],
+  "zones": [
+    {
+      "name": "savanna_north",
+      "polygon": [[52, 14], [104, 14], [96, 32], [68, 40], [46, 28]],
+      "minY": 10,
+      "maxY": 18,
+      "slots": [
+        { "species": "Doduo", "minLevel": 66, "maxLevel": 68, "weight": 16 },
+        { "species": "Dodrio", "minLevel": 69, "maxLevel": 71, "weight": 5 },
+        { "species": "Blitzle", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Zebstrika", "minLevel": 69, "maxLevel": 71, "weight": 6 },
+        { "species": "Girafarig", "minLevel": 67, "maxLevel": 69, "weight": 12 },
+        { "species": "Litleo", "minLevel": 66, "maxLevel": 68, "weight": 12, "time": "Day" },
+        { "species": "Pyroar", "minLevel": 69, "maxLevel": 71, "weight": 4, "time": "Day" },
+        { "species": "Tauros", "minLevel": 68, "maxLevel": 70, "weight": 8 },
+        { "species": "Rufflet", "minLevel": 67, "maxLevel": 69, "weight": 5, "time": "Day" },
+        { "species": "Vullaby", "minLevel": 67, "maxLevel": 69, "weight": 5, "time": "Night" },
+        { "species": "Smeargle", "minLevel": 67, "maxLevel": 69, "weight": 3 }
+      ],
+      "rustle": [
+        { "species": "Rellor", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Venonat", "minLevel": 66, "maxLevel": 68, "weight": 12 },
+        { "species": "Happiny", "minLevel": 66, "maxLevel": 66, "weight": 3 }
+      ],
+      "density": 2,
+      "cap": 6
+    },
+    {
+      "name": "savanna_waterhole",
+      "polygon": [[112, 58], [134, 54], [126, 78], [114, 92]],
+      "minY": 10,
+      "maxY": 18,
+      "slots": [
+        { "species": "Rhyhorn", "minLevel": 66, "maxLevel": 68, "weight": 16 },
+        { "species": "Rhydon", "minLevel": 69, "maxLevel": 71, "weight": 5 },
+        { "species": "Sandile", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Krokorok", "minLevel": 68, "maxLevel": 70, "weight": 7 },
+        { "species": "Trapinch", "minLevel": 66, "maxLevel": 68, "weight": 12 },
+        { "species": "Vibrava", "minLevel": 69, "maxLevel": 71, "weight": 4 },
+        { "species": "Elekid", "minLevel": 67, "maxLevel": 69, "weight": 6 },
+        { "species": "Magby", "minLevel": 67, "maxLevel": 69, "weight": 6 },
+        { "species": "Tauros", "minLevel": 68, "maxLevel": 70, "weight": 8 }
+      ],
+      "density": 2,
+      "cap": 5
+    },
+    {
+      "name": "savanna_south",
+      "polygon": [[34, 84], [54, 80], [76, 116], [60, 138], [28, 142]],
+      "minY": 10,
+      "maxY": 21,
+      "slots": [
+        { "species": "Exeggcute", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Pikipek", "minLevel": 66, "maxLevel": 68, "weight": 12, "time": "Day" },
+        { "species": "Trumbeak", "minLevel": 68, "maxLevel": 70, "weight": 7, "time": "Day" },
+        { "species": "Deerling", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Sawsbuck", "minLevel": 69, "maxLevel": 71, "weight": 5 },
+        { "species": "Venonat", "minLevel": 66, "maxLevel": 68, "weight": 12, "time": "Night" },
+        { "species": "Venomoth", "minLevel": 69, "maxLevel": 71, "weight": 5, "time": "Night" },
+        { "species": "Scyther", "minLevel": 68, "maxLevel": 70, "weight": 6 },
+        { "species": "Milcery", "minLevel": 66, "maxLevel": 68, "weight": 5 },
+        { "species": "Rotom", "minLevel": 68, "maxLevel": 70, "weight": 2, "time": "Night" },
+        { "species": "Chansey", "minLevel": 68, "maxLevel": 70, "weight": 2 }
+      ],
+      "rustle": [
+        { "species": "Rellor", "minLevel": 66, "maxLevel": 68, "weight": 12 },
+        { "species": "Rabsca", "minLevel": 69, "maxLevel": 71, "weight": 3 },
+        { "species": "Pikipek", "minLevel": 66, "maxLevel": 68, "weight": 10 }
+      ],
+      "density": 2,
+      "cap": 6
+    }
+  ],
+  "people": [
+    { "name": "crispin_court", "at": [105, 12.4, 37], "yaw": 0, "look": "crispin", "displayName": "Crispin", "script": "Crispin" },
+    { "name": "terarium_oriol", "at": [62, 12.16, 45], "yaw": 250, "trainer": "paldea_bb_student_oriol", "lines": ["Rule one of the League: two at a time! Rule two: whoever's nearest goes first!", "Rule three: be gracious. I'm getting better at rule three."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "terarium_nadia", "at": [57, 11.93, 72], "yaw": 200, "trainer": "paldea_bb_student_nadia", "lines": ["I came out here to study how herds move. They move away from me. You didn't!", "You move like a herd of one. I'm writing that down."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "terarium_idris", "at": [114, 12.18, 20], "yaw": 180, "trainer": "paldea_bb_student_idris", "lines": ["The snow's through that gap. Warm up here first!", "Warm enough! Go and see the snow."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "savanna_researcher", "at": [74, 11.91, 60], "yaw": 60, "look": "scientist", "displayName": "Researcher", "lines": ["Every evening they all come to the same waterhole, hunters and hunted, and nobody bites anybody. I've no idea who told them."] },
+    { "name": "savanna_tauros", "at": [84, 12.01, 54], "yaw": 120, "species": "Tauros", "displayName": "Tauros", "moves": "wander", "radius": 5, "lines": ["Tauros paws the ground at you, thinks better of it, and goes back to the grass."] }
+  ]
+}

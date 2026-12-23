@@ -1,0 +1,106 @@
+{
+  // The Polar Biome (plan 34 · PD11): a snowfield, a tarn with ice on it, a white hill, and Drayton's court of the BB League with the three
+  // students one goes through to get to him. Chargestone Cavern comes out at its north-west, and the gap at its south leads to the
+  // savanna. Our own place. Scripts: Data/scripts/terarium_polar_biome.txt
+  "markers": [
+    { "name": "polar_way_in", "at": [42, 13.31, -41], "yaw": 135 },
+    { "name": "polar_court", "at": [106, 16.6, -42], "yaw": 180 },
+    { "name": "polar_tarn", "at": [60, 15.1, -74], "yaw": 60 },
+    { "name": "polar_hill", "at": [112, 38.19, -98], "yaw": 0 },
+    { "name": "polar_cavern_mouth", "at": [29, 12.58, -114], "yaw": 270 },
+    { "name": "polar_gap", "at": [118, 14.18, -10], "yaw": 0 }
+  ],
+  "solids": [
+    { "name": "a lamp of the snowfield 1", "min": [97.35, 16.28, -35.65], "max": [97.65, 19.28, -35.35] },
+    { "name": "a lamp of the snowfield 2", "min": [114.35, 16.6, -35.65], "max": [114.65, 19.6, -35.35] },
+    { "name": "a snowman by the court 1", "min": [117.8, 16.85, -46.7], "max": [119.2, 18.55, -45.3] }
+  ],
+  "monuments": [
+    { "name": "the snowfield's court", "kind": "battleCourt", "min": [96, 16.6, -52], "max": [116, 17.8, -38] },
+    { "name": "a lamp of the snowfield 1", "kind": "lamp", "min": [97.1, 16.28, -35.9], "max": [97.9, 20.08, -35.1] },
+    { "name": "a lamp of the snowfield 2", "kind": "lamp", "min": [114.1, 16.6, -35.9], "max": [114.9, 20.4, -35.1] },
+    { "name": "a snowman by the court 1", "kind": "snowman", "min": [117.7, 16.85, -46.8], "max": [119.3, 18.65, -45.2] },
+    { "name": "a charged stone 3", "kind": "chargedStone", "min": [33.1, 13.96, -119.9], "max": [34.9, 15.76, -118.1] }
+  ],
+  "zones": [
+    {
+      "name": "snowfield",
+      "polygon": [[44, -18], [96, -16], [94, -34], [62, -42], [40, -32]],
+      "minY": 11,
+      "maxY": 22,
+      "slots": [
+        { "species": "Vulpix-Alola", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Sandshrew-Alola", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Snover", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Cubchoo", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Snubbull", "minLevel": 66, "maxLevel": 68, "weight": 8 },
+        { "species": "Granbull", "minLevel": 69, "maxLevel": 71, "weight": 3 },
+        { "species": "Beartic", "minLevel": 69, "maxLevel": 71, "weight": 4 }
+      ],
+      "rustle": [
+        { "species": "Vulpix-Alola", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Sandshrew-Alola", "minLevel": 66, "maxLevel": 68, "weight": 10 }
+      ],
+      "density": 2,
+      "cap": 6
+    },
+    {
+      "name": "tarn_side",
+      "polygon": [[34, -104], [54, -112], [62, -124], [88, -120], [64, -136], [36, -132]],
+      "minY": 11,
+      "maxY": 24,
+      "slots": [
+        { "species": "Seel", "minLevel": 66, "maxLevel": 68, "weight": 16 },
+        { "species": "Dewgong", "minLevel": 69, "maxLevel": 71, "weight": 6 },
+        { "species": "Qwilfish", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Qwilfish-Hisui", "minLevel": 67, "maxLevel": 69, "weight": 6 },
+        { "species": "Lapras", "minLevel": 69, "maxLevel": 71, "weight": 4 },
+        { "species": "Solosis", "minLevel": 66, "maxLevel": 68, "weight": 10, "time": "Night" },
+        { "species": "Duosion", "minLevel": 68, "maxLevel": 70, "weight": 5, "time": "Night" },
+        { "species": "Cubchoo", "minLevel": 66, "maxLevel": 68, "weight": 10 }
+      ],
+      "density": 2,
+      "cap": 5
+    },
+    {
+      "name": "snow_hill",
+      "polygon": [[94, -70], [122, -72], [126, -84], [104, -114], [92, -100]],
+      "minY": 17,
+      "maxY": 42,
+      "slots": [
+        { "species": "Abomasnow", "minLevel": 69, "maxLevel": 71, "weight": 8 },
+        { "species": "Beartic", "minLevel": 69, "maxLevel": 71, "weight": 8 },
+        { "species": "Sandslash-Alola", "minLevel": 69, "maxLevel": 71, "weight": 6 },
+        { "species": "Ninetales-Alola", "minLevel": 69, "maxLevel": 71, "weight": 3 },
+        { "species": "Snover", "minLevel": 67, "maxLevel": 69, "weight": 14 },
+        { "species": "Duosion", "minLevel": 68, "maxLevel": 70, "weight": 6, "time": "Night" },
+        { "species": "Duraludon", "minLevel": 69, "maxLevel": 71, "weight": 2 }
+      ],
+      "density": 2,
+      "cap": 5
+    }
+  ],
+  "people": [
+    { "name": "drayton_court", "at": [106, 16.58, -49], "yaw": 0, "look": "drayton", "displayName": "Drayton", "script": "Drayton", "shownBy": "FLAG_PALDEA_BB_DRAYTON_AT_COURT" },
+    { "name": "gauntlet_anton", "at": [99.5, 16.6, -41], "yaw": 180, "look": "bb_student_m", "displayName": "Anton", "lines": ["I'm first. It's not that I'm the weakest. It's alphabetical."] },
+    { "name": "gauntlet_beatriz", "at": [106, 16.6, -39.6], "yaw": 180, "look": "bb_student_f", "displayName": "Beatriz", "lines": ["Nobody's got past me with a full team since the spring."] },
+    { "name": "gauntlet_cosmo", "at": [112.5, 16.6, -41], "yaw": 180, "look": "bb_student_m", "displayName": "Cosmo", "lines": ["I go last. Drayton says it's because I'm dramatic."] },
+    { "name": "terarium_freya", "at": [72, 14.54, -53], "yaw": 250, "trainer": "paldea_bb_student_freya", "lines": ["I packed for a beach. Nobody told me which way the beach was! Battle me, I'm freezing!", "Oh, that helped. I can feel my hands."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "terarium_osk", "at": [51, 13.97, -79], "yaw": 20, "trainer": "paldea_bb_student_osk", "lines": ["Quiet. They're asleep under the ice. ...All right. Loudly, then!", "Well, they're awake now."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "terarium_ines", "at": [116, 15.72, -24], "yaw": 350, "trainer": "paldea_bb_student_ines", "lines": ["Last stop before the court. Show me you're not wasting Drayton's time!", "You're not. He'll be so annoyed. He'll have to stand up."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "polar_researcher", "at": [60, 14.58, -70], "yaw": 150, "look": "scientist_f", "displayName": "Researcher", "lines": ["It's minus four in here and twenty-six behind that ridge. The heating bill goes straight to the director. He sighs, and he pays it."] }
+  ],
+  "trees": [
+    { "at": [36, -24], "kind": "pine", "size": 1 },
+    { "at": [56, -30], "kind": "pine", "size": 1.1 },
+    { "at": [84, -24], "kind": "pine", "size": 1 },
+    { "at": [128, -44], "kind": "pine", "size": 1.2 },
+    { "at": [92, -78], "kind": "pine", "size": 1.1 },
+    { "at": [40, -124], "kind": "pine", "size": 1.2 },
+    { "at": [122, -60], "kind": "pine", "size": 1 }
+  ],
+  "groves": [
+    { "name": "the pines under the wall", "polygon": [[30, -126], [62, -132], [58, -142], [28, -144]], "spacing": 6, "fill": 0.6, "pines": 1, "size": [0.9, 1.3], "seed": 3411 },
+    { "name": "the pines on the hill", "polygon": [[122, -88], [132, -70], [136, -60], [128, -92]], "spacing": 6, "fill": 0.6, "pines": 1, "size": [0.8, 1.2], "seed": 3412 }
+  ]
+}

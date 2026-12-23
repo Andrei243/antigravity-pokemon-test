@@ -45,8 +45,8 @@ public class PaldeaTests
         Assert.True(Region.IsBuilt);
         Assert.Equal(9, Region.Generation);
         Assert.Equal(FieldKind.Open, Region.Field);
-        // (Kitakami is its second open map since plan 34 · PD10: KitakamiTests)
-        Assert.Equal(new[] { "Paldea", "Kitakami" }, Region.OpenMaps);
+        // (Kitakami and the Terarium are open maps of its own since plan 34 · PD10 and PD11: KitakamiTests, TerariumTests)
+        Assert.Equal(new[] { "Paldea", "Kitakami", "Terarium" }, Region.OpenMaps);
         Assert.Equal(new[] { "Sprigatito", "Fuecoco", "Quaxly" }, Region.Starters);
         Assert.Equal(new[] { "Bug", "Grass", "Electric", "Water", "Normal", "Ghost", "Psychic", "Ice" }, Region.BadgeNames);
         Assert.Equal("Director Clavell", Region.Professor!.Name);
@@ -104,7 +104,9 @@ public class PaldeaTests
             // (the Ace Tournament's court, walked onto from the entrance hall's desk by its script: plan 34 · PD9)
             "Mesagoza_AceCourt",
             // (and Kitakami's, behind the valley's own doors: KitakamiTests)
-            "Kitakami_CommunityCenter", "Kitakami_Shop", "Kitakami_GrandparentsHouse" };
+            "Kitakami_CommunityCenter", "Kitakami_Shop", "Kitakami_GrandparentsHouse",
+            // (and Blueberry Academy's, under the Terarium's lift: TerariumTests)
+            "Blueberry_EntranceHall", "Blueberry_Classroom", "Blueberry_LeagueClub" };
         Assert.Equal(Region.Maps.Where(m => !behind.Contains(m)).OrderBy(m => m), map.Doors.Select(d => d.Room).Distinct().OrderBy(m => m));
         foreach (var door in map.Doors)
         {
@@ -152,7 +154,7 @@ public class PaldeaTests
         Assert.Equal(new[] { "CaboPoco_PlayersHouse_1F", "LosPlatos_PokemonCenter", "Cortondo_PokemonCenter", "Artazon_PokemonCenter", "Levincia_PokemonCenter",
             "Cascarrafa_PokemonCenter", "PortoMarinada_PokemonCenter", "Medali_PokemonCenter",
             "Montenevera_PokemonCenter", "Alfornada_PokemonCenter", "Glaseado_PokemonCenter",
-            "Kitakami_CommunityCenter" },
+            "Kitakami_CommunityCenter", "Blueberry_EntranceHall" },
             Region.File!.Spawns.Select(s => s.Room));
     }
 

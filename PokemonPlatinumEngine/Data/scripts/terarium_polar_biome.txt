@@ -1,0 +1,46 @@
+# The Polar Biome (plan 34 · PD11): Drayton of the BB League, whose trial is three of his students one after another with no rest
+# between; then his battle, two against two. VAR_PALDEA_BB_DRAYTON: 0 not asked, 2 passed, 99 beaten. Our own lines
+# (docs/mechanics/rulings.md, "The Terarium").
+
+
+script Drayton
+  faceto drayton_court player
+  speaker "Drayton"
+  if var VAR_PALDEA_BB_DRAYTON >= 99 goto Beaten
+  if var VAR_PALDEA_BB_DRAYTON == 2 goto Battle
+  say "Heya. You found me. I was going to hide, but you have to stand up for that."
+  say "My trial's a line of people who aren't me. Anton, Beatriz, Cosmo. One after another, no breaks. I don't make the rules. I mean, I do."
+  ask "Take on all three of Drayton's students in a row?"
+  if no goto Later
+  faceto gauntlet_anton player
+  speaker "Anton"
+  say "A first, then. Try to remember me!"
+  battle gauntlet_anton as "paldea_bb_anton"
+  faceto gauntlet_beatriz player
+  speaker "Beatriz"
+  say "No, don't sit down. Straight on!"
+  battle gauntlet_beatriz as "paldea_bb_beatriz"
+  faceto gauntlet_cosmo player
+  speaker "Cosmo"
+  say "And now, out of the snow, with the light behind him..."
+  battle gauntlet_cosmo as "paldea_bb_cosmo"
+  speaker "Drayton"
+  say "Huh. All three. I had a whole afternoon planned round you losing to Beatriz."
+  heal
+  setvar VAR_PALDEA_BB_DRAYTON 2
+label Battle
+  ask "Battle Drayton of the Elite Four?"
+  if no goto Later
+  say "Okay. Up I get. You should know I only do this for people I like, or people I'm using. You're both!"
+  battle drayton_court as "paldea_drayton"
+  speaker "Drayton"
+  say "There it is. That's what I wanted him to see. One of the four for you."
+  setvar VAR_PALDEA_BB_DRAYTON 99
+  call BlueberryFour
+  end
+label Later
+  say "Good call. Sit. The snow's softer than it looks."
+  end
+label Beaten
+  say "Tell you a secret? I did try. Don't let it get about."
+  end

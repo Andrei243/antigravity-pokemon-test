@@ -231,7 +231,26 @@ public enum OpenMonumentKind
     /// <summary>The Max Lair's front: an arch of dark rock with steel shutters shut across it, lit red after dark.</summary>
     LairFront,
     /// <summary>A snowman in a scarf, its colour by its name's last digit.</summary>
-    Snowman
+    Snowman,
+    // (plan 34 · PD11: the Terarium; style guide, "Monuments", "The Terarium")
+    /// <summary>The dome over the Terarium: ribs of pale steel from the wall's top to a ring at the crown, lamps where its hoops meet them.</summary>
+    TerariumDome,
+    /// <summary>The mast that makes the dome's weather: a tapering column with three hoops of lit panels.</summary>
+    ClimateMast,
+    /// <summary>A pillar at a biome's way in, its globe in the biome's colour by its name's last digit (1 savanna, 2 coast, 3 canyon, 4 snow).</summary>
+    BiomePillar,
+    /// <summary>A battle court's floor: blue with white lines and a ring, a low lamp at each corner.</summary>
+    BattleCourt,
+    /// <summary>A ring to fly through on a post, lit after dark.</summary>
+    RingBeacon,
+    /// <summary>A palm, its height the box's.</summary>
+    Palm,
+    /// <summary>A flat-topped tree of the savanna, its crown the box's width.</summary>
+    FlatTopTree,
+    /// <summary>A torch on an iron post.</summary>
+    Torch,
+    /// <summary>Blue crystals full of electricity, lit from inside.</summary>
+    ChargedStone
 }
 
 /// <summary>

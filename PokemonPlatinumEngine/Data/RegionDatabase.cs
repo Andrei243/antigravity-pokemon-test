@@ -1311,6 +1311,8 @@ public static class RegionDatabase
                 // Plan 34 · PD10: Mossui Town's community centre, shop and the grandparents' house, on Paldea's second open map,
                 // "Kitakami" (Data/world3d/kitakami)
                 "Kitakami_CommunityCenter", "Kitakami_Shop", "Kitakami_GrandparentsHouse",
+                // Plan 34 · PD11: Blueberry Academy under the sea, whose lift comes up on Paldea's third open map, "Terarium" (Data/world3d/terarium)
+                "Blueberry_EntranceHall", "Blueberry_Classroom", "Blueberry_LeagueClub",
                 // Plan 47 · WD7c: Mesagoza's boutique by the plaza, a room of ours (the clothing floor of Paldea)
                 "Mesagoza_Boutique",
             }

@@ -119,6 +119,15 @@ internal static partial class OpenMonumentArt
             case OpenMonumentKind.PeakShrine: mason.PeakShrine(); break;
             case OpenMonumentKind.LairFront: mason.LairFront(); break;
             case OpenMonumentKind.Snowman: mason.Snowman(DigitOf(m.Name)); break;
+            case OpenMonumentKind.TerariumDome: mason.Dome(); break;
+            case OpenMonumentKind.ClimateMast: mason.ClimateMast(); break;
+            case OpenMonumentKind.BiomePillar: mason.BiomePillar(DigitOf(m.Name)); break;
+            case OpenMonumentKind.BattleCourt: mason.BattleCourt(); break;
+            case OpenMonumentKind.RingBeacon: mason.RingBeacon(); break;
+            case OpenMonumentKind.Palm: mason.Palm(); break;
+            case OpenMonumentKind.FlatTopTree: mason.FlatTopTree(); break;
+            case OpenMonumentKind.Torch: mason.Torch(); break;
+            case OpenMonumentKind.ChargedStone: mason.ChargedStone(); break;
         }
         var toWorld = Matrix4x4.CreateRotationY(turn) * Matrix4x4.CreateTranslation((x0 + x1) / 2f, footY, (z0 + z1) / 2f);
         into.Append(mason.Mesh, toWorld);

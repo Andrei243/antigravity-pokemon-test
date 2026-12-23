@@ -4417,5 +4417,812 @@
         "personality": 2964127937
       }
     ]
+  },
+  // Plan 34 · PD11 (ours): Blueberry Academy's, every one of them two against two: Lacey's first battle in the hall, fourteen students about
+  // the Terarium, Drayton's three, and the BB League's Elite Four
+  {
+    "id": "paldea_lacey_1",
+    "name": "Lacey",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 6000,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Whimsicott",
+        "level": 70,
+        "ivScale": 26,
+        "personality": 2773757436
+      },
+      {
+        "species": "Granbull",
+        "level": 70,
+        "ivScale": 26,
+        "personality": 2546109573
+      },
+      {
+        "species": "Slowbro",
+        "level": 70,
+        "ivScale": 26,
+        "personality": 1485081306
+      },
+      {
+        "species": "Excadrill",
+        "level": 71,
+        "ivScale": 26,
+        "personality": 3512318731
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_student_oriol",
+    "name": "Oriol",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Rhydon",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 4021562856
+      },
+      {
+        "species": "Krookodile",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 1596222465
+      },
+      {
+        "species": "Tauros",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 1697675942
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_student_nadia",
+    "name": "Nadia",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Zebstrika",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 3714514151
+      },
+      {
+        "species": "Pyroar",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 3885121684
+      },
+      {
+        "species": "Sawsbuck",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 2943010621
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_student_idris",
+    "name": "Idris",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Toucannon",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 3478756146
+      },
+      {
+        "species": "Farigiraf",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 1360822403
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_student_marisol",
+    "name": "Marisol",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Bruxish",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 3768373760
+      },
+      {
+        "species": "Lanturn",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 3603012153
+      },
+      {
+        "species": "Araquanid",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 780286078
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_student_kai",
+    "name": "Kai",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Tentacruel",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 706519519
+      },
+      {
+        "species": "Crabominable",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 2029850156
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_student_elin",
+    "name": "Elin",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Vileplume",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 3222839541
+      },
+      {
+        "species": "Slaking",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 4261764746
+      },
+      {
+        "species": "Comfey",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 4090723579
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_student_rudo",
+    "name": "Rudo",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Excadrill",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 2789400856
+      },
+      {
+        "species": "Golurk",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 1537169265
+      },
+      {
+        "species": "Golem-Alola",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 3789740374
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_student_petra",
+    "name": "Petra",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Bastiodon",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 978513367
+      },
+      {
+        "species": "Rampardos",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 2769352388
+      },
+      {
+        "species": "Minior",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 318831021
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_student_sami",
+    "name": "Sami",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Skarmory",
+        "level": 72,
+        "ivScale": 20,
+        "personality": 1816868066
+      },
+      {
+        "species": "Altaria",
+        "level": 72,
+        "ivScale": 20,
+        "personality": 1324257395
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_student_freya",
+    "name": "Freya",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Bellossom",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 931707696
+      },
+      {
+        "species": "Torkoal",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 1163953065
+      },
+      {
+        "species": "Beartic",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 2951462190
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_student_osk",
+    "name": "Osk",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Dewgong",
+        "level": 72,
+        "ivScale": 20,
+        "personality": 3130507471
+      },
+      {
+        "species": "Lapras",
+        "level": 72,
+        "ivScale": 20,
+        "personality": 1584814684
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_student_ines",
+    "name": "Ines",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Sandslash-Alola",
+        "level": 72,
+        "ivScale": 20,
+        "personality": 2266280293
+      },
+      {
+        "species": "Ninetales-Alola",
+        "level": 72,
+        "ivScale": 20,
+        "personality": 2868543034
+      },
+      {
+        "species": "Abomasnow",
+        "level": 72,
+        "ivScale": 20,
+        "personality": 2046401259
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_student_dario",
+    "name": "Dario",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Galvantula",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 2034024520
+      },
+      {
+        "species": "Eelektross",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 556007137
+      },
+      {
+        "species": "Magnezone",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 1459766278
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_student_wren",
+    "name": "Wren",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Polteageist",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 3746888391
+      },
+      {
+        "species": "Gothitelle",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 2021759220
+      },
+      {
+        "species": "Muk-Alola",
+        "level": 71,
+        "ivScale": 20,
+        "personality": 209758237
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_anton",
+    "name": "Anton",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Flygon",
+        "level": 73,
+        "ivScale": 20,
+        "personality": 3916339858
+      },
+      {
+        "species": "Altaria",
+        "level": 73,
+        "ivScale": 20,
+        "personality": 3055320163
+      },
+      {
+        "species": "Dodrio",
+        "level": 73,
+        "ivScale": 20,
+        "personality": 2409189472
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_beatriz",
+    "name": "Beatriz",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Kingdra",
+        "level": 74,
+        "ivScale": 20,
+        "personality": 1694804249
+      },
+      {
+        "species": "Overqwil",
+        "level": 74,
+        "ivScale": 20,
+        "personality": 2430062046
+      },
+      {
+        "species": "Pyroar",
+        "level": 74,
+        "ivScale": 20,
+        "personality": 72383423
+      }
+    ]
+  },
+  {
+    "id": "paldea_bb_cosmo",
+    "name": "Cosmo",
+    "class": "Student",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 4200,
+    "doubleBattle": true,
+    "party": [
+      {
+        "species": "Haxorus",
+        "level": 75,
+        "ivScale": 20,
+        "personality": 2427654796
+      },
+      {
+        "species": "Reuniclus",
+        "level": 75,
+        "ivScale": 20,
+        "personality": 271433173
+      },
+      {
+        "species": "Electivire",
+        "level": 75,
+        "ivScale": 20,
+        "personality": 3138316778
+      }
+    ]
+  },
+  {
+    "id": "paldea_crispin",
+    "name": "Crispin",
+    "class": "Elite Four",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 12000,
+    "doubleBattle": true,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Talonflame",
+        "level": 77,
+        "ivScale": 30,
+        "personality": 2241533147
+      },
+      {
+        "species": "Exeggutor",
+        "level": 77,
+        "ivScale": 30,
+        "personality": 3754216312
+      },
+      {
+        "species": "Camerupt",
+        "level": 77,
+        "ivScale": 30,
+        "personality": 328819281
+      },
+      {
+        "species": "Rotom-Heat",
+        "level": 78,
+        "ivScale": 30,
+        "personality": 2951330486
+      },
+      {
+        "species": "Magmortar",
+        "level": 78,
+        "ivScale": 30,
+        "personality": 3157009335
+      },
+      {
+        "species": "Blaziken",
+        "level": 79,
+        "ivScale": 30,
+        "personality": 2822186788,
+        "teraType": "Fire"
+      }
+    ]
+  },
+  {
+    "id": "paldea_lacey_2",
+    "name": "Lacey",
+    "class": "Elite Four",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 12000,
+    "doubleBattle": true,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Whimsicott",
+        "level": 77,
+        "ivScale": 30,
+        "personality": 3611349645
+      },
+      {
+        "species": "Granbull",
+        "level": 77,
+        "ivScale": 30,
+        "personality": 214879298
+      },
+      {
+        "species": "Slowbro",
+        "level": 77,
+        "ivScale": 30,
+        "personality": 861226067
+      },
+      {
+        "species": "Excadrill",
+        "level": 78,
+        "ivScale": 30,
+        "personality": 3243348368
+      },
+      {
+        "species": "Alcremie",
+        "level": 78,
+        "ivScale": 30,
+        "personality": 1333070473
+      },
+      {
+        "species": "Primarina",
+        "level": 79,
+        "ivScale": 30,
+        "personality": 1828809358,
+        "teraType": "Fairy"
+      }
+    ]
+  },
+  {
+    "id": "paldea_amarys",
+    "name": "Amarys",
+    "class": "Elite Four",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 12000,
+    "doubleBattle": true,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Skarmory",
+        "level": 77,
+        "ivScale": 30,
+        "personality": 1340461743
+      },
+      {
+        "species": "Reuniclus",
+        "level": 77,
+        "ivScale": 30,
+        "personality": 1835415228
+      },
+      {
+        "species": "Magnezone",
+        "level": 77,
+        "ivScale": 30,
+        "personality": 3399140933
+      },
+      {
+        "species": "Scizor",
+        "level": 78,
+        "ivScale": 30,
+        "personality": 1252893082
+      },
+      {
+        "species": "Empoleon",
+        "level": 78,
+        "ivScale": 30,
+        "personality": 3393645259
+      },
+      {
+        "species": "Metagross",
+        "level": 79,
+        "ivScale": 30,
+        "personality": 3753771688,
+        "teraType": "Steel"
+      }
+    ]
+  },
+  {
+    "id": "paldea_drayton",
+    "name": "Drayton",
+    "class": "Elite Four",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 12000,
+    "doubleBattle": true,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Altaria",
+        "level": 78,
+        "ivScale": 30,
+        "personality": 3735454145
+      },
+      {
+        "species": "Flygon",
+        "level": 78,
+        "ivScale": 30,
+        "personality": 3837017446
+      },
+      {
+        "species": "Kingdra",
+        "level": 78,
+        "ivScale": 30,
+        "personality": 2924964007
+      },
+      {
+        "species": "Sceptile",
+        "level": 79,
+        "ivScale": 30,
+        "personality": 893690196
+      },
+      {
+        "species": "Haxorus",
+        "level": 79,
+        "ivScale": 30,
+        "personality": 2992142589
+      },
+      {
+        "species": "Archaludon",
+        "level": 80,
+        "ivScale": 30,
+        "personality": 3040266738,
+        "teraType": "Dragon"
+      }
+    ]
   }
 ]

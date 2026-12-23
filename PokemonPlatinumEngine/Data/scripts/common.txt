@@ -5517,3 +5517,17 @@ script CarpathiaLeagueAfresh
   clearflag FLAG_CARPATHIA_DEFEATED_GLODEANU
   clearflag FLAG_CARPATHIA_DEFEATED_RUXANDRA
   return
+
+
+# Plan 34 · PD11: one of the BB League's Elite Four beaten (each biome's script calls this after its own): once all four are,
+# Kieran is in the club room again to hear of it (VAR_PALDEA_BLUEBERRY, terarium_central_plaza.txt's count)
+script BlueberryFour
+  if var VAR_PALDEA_BLUEBERRY != 4 return
+  if var VAR_PALDEA_BB_CRISPIN < 99 return
+  if var VAR_PALDEA_BB_LACEY < 99 return
+  if var VAR_PALDEA_BB_AMARYS < 99 return
+  if var VAR_PALDEA_BB_DRAYTON < 99 return
+  setflag FLAG_PALDEA_BB_KIERAN_IN_CLUB
+  setvar VAR_PALDEA_BLUEBERRY 5
+  text "That was the last of the Elite Four. Somebody in the League's club room will want to hear about it."
+  return

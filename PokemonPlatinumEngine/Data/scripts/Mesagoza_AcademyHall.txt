@@ -120,3 +120,37 @@ script TripDriver
 label Later
   say "I'll be here. The bus isn't, it's round the back, but I will."
   end
+
+
+# The Indigo Disk (plan 34 · PD11; docs/mechanics/rulings.md, "The Terarium"): once Ogerpon's tale is told, the director of
+# Blueberry Academy, the school under the sea that Briar teaches at, comes looking for an exchange student.
+# VAR_PALDEA_BLUEBERRY is terarium_central_plaza.txt's count; from the first flight on an attendant stands in his place
+script BlueberryDirector
+  speaker "Cyrano"
+  say "Now, let me see. Walks in as though the building belonged to nobody in particular. A bag full of sand. You'll be {player}!"
+  say "I'm Cyrano, the director of Blueberry Academy. We're Briar's school, and we're at the bottom of the sea. On purpose, I should add."
+  say "She sent me your account of the Kitakami tale. I read it twice. The second time I missed my flight."
+  say "I've come to ask you to be our exchange student. We battle two against two, we've a country under a glass roof, and the canteen is improving."
+  ask "Go to Blueberry Academy as an exchange student?"
+  if no goto Later
+  say "Splendid! Clavell will be sorry. I shall tell him over my shoulder."
+  text "A flight over the sea, a landing on it, and a lift that goes down for longer than a lift should..."
+  setflag FLAG_PALDEA_BLUEBERRY_INVITED
+  setflag FLAG_PALDEA_BB_LACEY_IN_HALL
+  setvar VAR_PALDEA_BLUEBERRY 1
+  warp "Blueberry_EntranceHall" 8 11 up
+  end
+label Later
+  say "Take your time. I shall be admiring your staircase. We've only the one lift, and nobody has ever admired it."
+  end
+
+
+script BlueberryFlight
+  speaker blueberry_attendant "Attendant"
+  ask "The next flight to Blueberry Academy is whenever you say so. Shall we?"
+  if no goto Later
+  warp "Blueberry_EntranceHall" 8 11 up
+  end
+label Later
+  say "Then the sea will wait. It's good at it."
+  end

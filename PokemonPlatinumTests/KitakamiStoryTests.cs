@@ -308,7 +308,7 @@ public class KitakamiStoryTests
     {
         var map = RegionMap.Of("paldea")!;
         Assert.Same(map, RegionMap.ForMap(Name));
-        Assert.Equal(new[] { Name, "Paldea" }, map.Overworlds.Keys.OrderBy(k => k, StringComparer.Ordinal));
+        Assert.Equal(new[] { Name, "Paldea", "Terarium" }, map.Overworlds.Keys.OrderBy(k => k, StringComparer.Ordinal));
         var taken = new HashSet<(int, int)>();
         foreach (var (name, at) in map.Overworlds)
         {

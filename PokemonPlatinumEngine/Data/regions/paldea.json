@@ -74,7 +74,9 @@
     { "id": 10, "area": "alfornada", "x": 0, "y": 0, "room": "Alfornada_PokemonCenter", "map": "Paldea" },
     { "id": 11, "area": "glaseado_mountain", "x": 0, "y": 0, "room": "Glaseado_PokemonCenter", "map": "Paldea" },
     // Plan 34 · PD10: Mossui Town's community centre in Kitakami, whose caretaker sees to a team (Fly lands at the bus stop's square: PD10's second session)
-    { "id": 12, "area": "kitakami_mossui_town", "x": 0, "y": 0, "room": "Kitakami_CommunityCenter", "map": "Kitakami" }
+    { "id": 12, "area": "kitakami_mossui_town", "x": 0, "y": 0, "room": "Kitakami_CommunityCenter", "map": "Kitakami" },
+    // Plan 34 · PD11: Blueberry Academy's infirmary counter, under the lift from the Terarium's plaza, where Fly lands
+    { "id": 13, "area": "terarium_central_plaza", "x": 0, "y": 0, "room": "Blueberry_EntranceHall", "map": "Terarium" }
   ],
   // Plan 18 · W4 with plan 03 · D14's Paldea proposals (their question 1) and the level curve study: Scarlet and
   // Violet's levels for a team that crossed from Galar, from Galar's Champion at 242 the first route stands at 242 to

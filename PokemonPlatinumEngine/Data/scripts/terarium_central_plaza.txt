@@ -1,0 +1,54 @@
+# The Central Plaza (plan 34 · PD11), on Paldea's third open map, the Terarium: its place is
+# Data/world3d/terarium/places/terarium_central_plaza.json. The lines are our own, on the beats of Scarlet and Violet's Indigo
+# Disk as they are publicly described (docs/mechanics/rulings.md, "The Terarium").
+#
+# VAR_PALDEA_BLUEBERRY, the academy's own count:
+#   0  never been (Cyrano waits in Mesagoza's hall once Ogerpon is caught, FLAG_PALDEA_OGERPON_CAUGHT)
+#   1  down the lift: the welcome in the entrance hall and Lacey's first battle
+#   2  Lacey on the plaza, to show the four biomes
+#   3  shown round: the League's club room, where Kieran is Champion
+#   4  entered in the BB League: its four in any order, each a count of their own, VAR_PALDEA_BB_CRISPIN, _LACEY, _AMARYS and
+#      _DRAYTON, 0 not asked yet to their trial passed and themselves beaten (99)
+#   5  all four beaten (common.BlueberryFour): Kieran in the club room again
+#   6  the Champion's match agreed, for the director to arrange (PD11's second session goes on from here)
+
+
+script TheTour
+  scene "Four biomes and a mast"
+  faceto lacey_plaza player
+  faceto player lacey_plaza
+  speaker "Lacey"
+  say "There you are. This is the Terarium: four countries under one roof. Please hold your questions until the end."
+  letterbox on
+  camera look savanna_court 1.4
+  say "Savanna! Grass, heat, and Crispin, who cooks. If you smell burning it's probably lunch."
+  camera look coast_court 1.4
+  say "Coast! The island at the end of the sand is my court. It has the nicest view, and that isn't an opinion."
+  camera look canyon_court 1.4
+  say "Canyon! Amarys keeps the top of the mesa. She says exactly what she means. It takes some getting used to."
+  camera look polar_court 1.4
+  say "And the snow. Drayton's in there somewhere. If you find him awake, write down the time."
+  letterbox off
+  camera release 0.8
+  say "The two caves join the biomes up behind, so you can walk all the way round. The warden by the lift sees to tired teams."
+  say "That's the end. No questions? Good. Now come and see the League's club room, back in the hall and on the right."
+  say "I'll warn you: the Champion's not in a good mood. He hasn't been in one since he won."
+  walkto lacey_plaza terarium_lift_door
+  hide lacey_plaza
+  clearflag FLAG_PALDEA_BB_LACEY_IN_PLAZA
+  setflag FLAG_PALDEA_BB_KIERAN_IN_CLUB
+  setflag FLAG_PALDEA_BB_CARMINE_IN_CLUB
+  setflag FLAG_PALDEA_BB_DRAYTON_IN_CLUB
+  setvar VAR_PALDEA_BLUEBERRY 3
+  endscene
+  end
+
+
+script Warden
+  faceto terarium_warden player
+  speaker terarium_warden "Warden"
+  say "Sand in the paws, snow in the ears. Let's have a look at them."
+  heal
+  fanfare heal
+  say "Good as new. Try to bring them back the same colour."
+  end

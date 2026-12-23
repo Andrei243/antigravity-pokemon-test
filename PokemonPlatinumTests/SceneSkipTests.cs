@@ -1117,6 +1117,8 @@ public class SceneSkipTests
         "kitakami_fellhorn_gorge.Fezandipiti in the gorge", "kitakami_fellhorn_gorge.Fezandipiti again",
         "kitakami_crystal_pool.The shard in the pool", "kitakami_hall.The Festival of Masks", "kitakami_hall.Three empty stands",
         "kitakami_timeless_woods.The red moon",
+        // Plan 34 · PD11: Lacey's tour of the Terarium, by TerariumTests.TheTourPlayedAndSkippedLeavesTheSame
+        "terarium_central_plaza.Four biomes and a mast",
         // (GL8's second session: Kubfu's three sights and Zarude, by IsleOfArmorStoryTests.KubfusSightsPlayedAndSkippedLeaveTheSame)
         "armor_soothing_wetlands.Kubfu's sight 1", "armor_loop_lagoon.Kubfu's sight 2", "armor_training_lowlands.Kubfu's sight 3",
         "armor_forest_of_focus.Something in the deep of the forest",

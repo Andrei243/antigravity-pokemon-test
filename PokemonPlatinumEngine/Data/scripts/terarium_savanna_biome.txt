@@ -1,0 +1,74 @@
+# The Savanna Biome (plan 34 · PD11): Crispin of the BB League, whose trial is lunch: three things to find in the grass, a
+# sandwich to eat, and then his battle, two against two. VAR_PALDEA_BB_CRISPIN: 0 not asked, 1 looking (each find a flag),
+# 2 eaten, 99 beaten. Our own lines and our own trial on the original's idea (docs/mechanics/rulings.md, "The Terarium").
+
+
+script Crispin
+  faceto crispin_court player
+  speaker "Crispin"
+  if var VAR_PALDEA_BLUEBERRY < 4 goto Early
+  if var VAR_PALDEA_BB_CRISPIN >= 99 goto Beaten
+  if var VAR_PALDEA_BB_CRISPIN == 2 goto Battle
+  if var VAR_PALDEA_BB_CRISPIN == 1 goto Looking
+  say "A challenger! Hungry? You've got to be hungry! Nobody ever won anything on an empty stomach!"
+  say "My trial's lunch. I'm three things short of the hottest sandwich in the sea: red peppers, sour berries and a smoky herb."
+  say "The peppers grow in the long grass to the west. The berries like the rocks in the east. The herb's on top of the hill, for the smoke."
+  setvar VAR_PALDEA_BB_CRISPIN 1
+  end
+label Early
+  say "Whoa, watch the pan! You're new? Go and see the League's club room first. Rules are rules. Then come back hungry!"
+  end
+label Looking
+  if not flag FLAG_PALDEA_BB_SPICE_1 goto Short
+  if not flag FLAG_PALDEA_BB_SPICE_2 goto Short
+  if not flag FLAG_PALDEA_BB_SPICE_3 goto Short
+  say "That's the lot! Stand back! No, further! No, behind the table!"
+  sound "status_burn"
+  text "Crispin chops, fries, shouts, and puts half of a very red sandwich in {player}'s hands. It's humming slightly."
+  text "{player} took a bite. For a moment there was no savanna, no dome and no sea. Then there was a great deal of water."
+  say "You FINISHED it! Nobody finishes it! I don't finish it!"
+  setvar VAR_PALDEA_BB_CRISPIN 2
+  goto Battle
+label Short
+  say "Still short! Peppers in the long grass to the west, berries by the rocks in the east, the herb up on the hill!"
+  end
+label Battle
+  say "Trial passed! Now the main course!"
+  ask "Battle Crispin of the Elite Four?"
+  if no goto Later
+  battle crispin_court as "paldea_crispin"
+  speaker "Crispin"
+  say "Hot, hot, HOT! That was seasoned to perfection. That's one of the four for you!"
+  setvar VAR_PALDEA_BB_CRISPIN 99
+  call BlueberryFour
+  end
+label Later
+  say "Let it settle. Good idea. Twenty minutes, then a battle, or you'll get cramp."
+  end
+label Beaten
+  say "I'm working on a milder one. It only needs one bucket."
+  end
+
+
+script SpiceOne
+  if flag FLAG_PALDEA_BB_SPICE_1 end
+  setflag FLAG_PALDEA_BB_SPICE_1
+  sound "grotto_rustle"
+  text "Red peppers, warm from the sun. {player} picked a handful, and won't rub {player}'s eyes for a while."
+  end
+
+
+script SpiceTwo
+  if flag FLAG_PALDEA_BB_SPICE_2 end
+  setflag FLAG_PALDEA_BB_SPICE_2
+  sound "grotto_rustle"
+  text "Sour berries in the shade of the rocks. Just looking at them makes your mouth go small. {player} picked a handful."
+  end
+
+
+script SpiceThree
+  if flag FLAG_PALDEA_BB_SPICE_3 end
+  setflag FLAG_PALDEA_BB_SPICE_3
+  sound "grotto_rustle"
+  text "A grey herb that smells of last night's campfire. {player} picked a sprig. You can see the whole Terarium from up here."
+  end

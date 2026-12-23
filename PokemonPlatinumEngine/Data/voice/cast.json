@@ -536,6 +536,10 @@
       "note": "first spoken at johto_cinnabar_island.txt(11)",
       "provisional": true
     },
+    "blueberry_attendant": {
+      "note": "first spoken at Mesagoza_AcademyHall.txt: the attendant of the flight to Blueberry Academy, in Mesagoza's hall and the school's own",
+      "provisional": true
+    },
     "boatman_nae": {
       "note": "first spoken at plaureni.txt(9)",
       "brief": {
@@ -4204,6 +4208,10 @@
         "pitch": 1.048,
         "accent": "en-us"
       }
+    },
+    "club_student": {
+      "note": "first spoken at Blueberry_LeagueClub.txt: a student of the League's club, told off by its Champion",
+      "provisional": true
     },
     "clyde": {
       "note": "first spoken at castelia_city_3.txt(18)",
@@ -11486,6 +11494,10 @@
     },
     "teodor": {
       "note": "first spoken at zugrava.txt(20)",
+      "provisional": true
+    },
+    "terarium_warden": {
+      "note": "first spoken at terarium_central_plaza.txt: the warden by the lift, brisk and fond of Pokémon",
       "provisional": true
     },
     "thalia": {

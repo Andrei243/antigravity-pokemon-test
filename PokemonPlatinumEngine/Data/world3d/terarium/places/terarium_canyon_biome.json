@@ -1,0 +1,118 @@
+{
+  // The Canyon Biome (plan 34 · PD11): a floor of sand that winds between red walls, a road up the mesa to Amarys's court of the BB League, a
+  // bridge of rock over the canyon to the far table, and Chargestone Cavern's mouth at its north end. Four rings on posts are her
+  // flying lesson, gone through in order. Our own place. Scripts: Data/scripts/terarium_canyon_biome.txt
+  "markers": [
+    { "name": "canyon_way_in", "at": [-42, 12.1, -42], "yaw": 225 },
+    { "name": "canyon_fork", "at": [-70, 12.2, -58], "yaw": 225 },
+    { "name": "canyon_court", "at": [-102, 30, -80], "yaw": 180 },
+    { "name": "canyon_far_table", "at": [-46, 30.59, -90], "yaw": 270 },
+    { "name": "canyon_cavern_mouth", "at": [-29, 12.38, -117], "yaw": 90 },
+    { "name": "canyon_gap", "at": [-101, 12.27, -6], "yaw": 0 }
+  ],
+  "triggers": [
+    { "name": "ring_one", "cylinder": { "at": [-78, -87], "radius": 2.6, "bottom": 10.81, "top": 16.31 }, "script": "RingOne", "var": "VAR_PALDEA_BB_AMARYS", "value": 1 },
+    { "name": "ring_two", "cylinder": { "at": [-58, -128.8], "radius": 2.6, "bottom": 10.71, "top": 16.21 }, "script": "RingTwo", "var": "VAR_PALDEA_BB_AMARYS", "value": 2 },
+    { "name": "ring_three", "cylinder": { "at": [-103, -45], "radius": 2.8, "bottom": 10.69, "top": 16.19 }, "script": "RingThree", "var": "VAR_PALDEA_BB_AMARYS", "value": 3 },
+    { "name": "ring_four", "cylinder": { "at": [-46, -88], "radius": 2.8, "bottom": 29.11, "top": 34.61 }, "script": "RingFour", "var": "VAR_PALDEA_BB_AMARYS", "value": 4 }
+  ],
+  "solids": [
+    { "name": "a lamp of the mesa 1", "min": [-111.15, 30, -76.15], "max": [-110.85, 33, -75.85] },
+    { "name": "a lamp of the mesa 2", "min": [-93.15, 30, -92.15], "max": [-92.85, 33, -91.85] }
+  ],
+  "monuments": [
+    { "name": "the mesa's court", "kind": "battleCourt", "min": [-110, 30, -91], "max": [-94, 31.2, -77] },
+    { "name": "a lamp of the mesa 1", "kind": "lamp", "min": [-111.4, 30, -76.4], "max": [-110.6, 33.8, -75.6] },
+    { "name": "a lamp of the mesa 2", "kind": "lamp", "min": [-93.4, 30, -92.4], "max": [-92.6, 33.8, -91.6] },
+    { "name": "the first ring", "kind": "ringBeacon", "min": [-79.5, 12.31, -87.4], "max": [-76.5, 16.71, -86.6] },
+    { "name": "the second ring", "kind": "ringBeacon", "min": [-58.4, 12.21, -130.3], "max": [-57.6, 16.61, -127.3], "faces": "right" },
+    { "name": "the third ring", "kind": "ringBeacon", "min": [-103.4, 12.19, -46.5], "max": [-102.6, 16.59, -43.5], "faces": "right" },
+    { "name": "the fourth ring", "kind": "ringBeacon", "min": [-46.4, 30.61, -89.5], "max": [-45.6, 35.01, -86.5], "faces": "left" },
+    { "name": "a charged stone 1", "kind": "chargedStone", "min": [-35, 11.58, -127], "max": [-33, 13.58, -125] },
+    { "name": "a charged stone 2", "kind": "chargedStone", "min": [-32.3, 12.28, -112.3], "max": [-30.7, 13.78, -110.7] }
+  ],
+  "zones": [
+    {
+      "name": "canyon_floor",
+      "polygon": [[-60, -46], [-108, -38], [-108, -60], [-72, -66], [-60, -60]],
+      "minY": 10,
+      "maxY": 15,
+      "slots": [
+        { "species": "Geodude-Alola", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Drilbur", "minLevel": 66, "maxLevel": 68, "weight": 12 },
+        { "species": "Scraggy", "minLevel": 66, "maxLevel": 68, "weight": 12 },
+        { "species": "Diglett", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Numel", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Tyrogue", "minLevel": 66, "maxLevel": 68, "weight": 8 },
+        { "species": "Cranidos", "minLevel": 67, "maxLevel": 69, "weight": 5 },
+        { "species": "Shieldon", "minLevel": 67, "maxLevel": 69, "weight": 5 },
+        { "species": "Minccino", "minLevel": 66, "maxLevel": 68, "weight": 8 },
+        { "species": "Espurr", "minLevel": 66, "maxLevel": 68, "weight": 8, "time": "Night" }
+      ],
+      "density": 2,
+      "cap": 5
+    },
+    {
+      "name": "canyon_north",
+      "polygon": [[-66, -68], [-76, -66], [-94, -98], [-86, -126], [-50, -138], [-36, -128], [-40, -116], [-66, -114]],
+      "minY": 10,
+      "maxY": 15,
+      "slots": [
+        { "species": "Magnemite", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Magneton", "minLevel": 69, "maxLevel": 71, "weight": 5 },
+        { "species": "Beldum", "minLevel": 67, "maxLevel": 69, "weight": 6 },
+        { "species": "Golett", "minLevel": 66, "maxLevel": 68, "weight": 12 },
+        { "species": "Hitmonlee", "minLevel": 69, "maxLevel": 71, "weight": 3 },
+        { "species": "Hitmonchan", "minLevel": 69, "maxLevel": 71, "weight": 3 },
+        { "species": "Hitmontop", "minLevel": 69, "maxLevel": 71, "weight": 3 },
+        { "species": "Plusle", "minLevel": 67, "maxLevel": 69, "weight": 8 },
+        { "species": "Minun", "minLevel": 67, "maxLevel": 69, "weight": 8 },
+        { "species": "Porygon", "minLevel": 67, "maxLevel": 69, "weight": 3 },
+        { "species": "Axew", "minLevel": 67, "maxLevel": 69, "weight": 6 },
+        { "species": "Gothita", "minLevel": 66, "maxLevel": 68, "weight": 8, "time": "Night" }
+      ],
+      "density": 2,
+      "cap": 6
+    },
+    {
+      "name": "canyon_mesa",
+      "polygon": [[-124, -72], [-96, -68], [-92, -100], [-108, -104], [-114, -88]],
+      "minY": 26,
+      "maxY": 36,
+      "slots": [
+        { "species": "Skarmory", "minLevel": 68, "maxLevel": 70, "weight": 10, "time": "Day" },
+        { "species": "Swablu", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Altaria", "minLevel": 69, "maxLevel": 71, "weight": 5 },
+        { "species": "Minior", "minLevel": 67, "maxLevel": 69, "weight": 10, "time": "Night" },
+        { "species": "Camerupt", "minLevel": 69, "maxLevel": 71, "weight": 5 },
+        { "species": "Graveler-Alola", "minLevel": 68, "maxLevel": 70, "weight": 8 }
+      ],
+      "density": 2,
+      "cap": 4
+    },
+    {
+      "name": "canyon_far_table",
+      "polygon": [[-54, -74], [-28, -60], [-26, -104], [-56, -106]],
+      "minY": 26,
+      "maxY": 36,
+      "slots": [
+        { "species": "Swablu", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Skarmory", "minLevel": 68, "maxLevel": 70, "weight": 8, "time": "Day" },
+        { "species": "Minior", "minLevel": 67, "maxLevel": 69, "weight": 10, "time": "Night" },
+        { "species": "Fraxure", "minLevel": 69, "maxLevel": 71, "weight": 5 },
+        { "species": "Metang", "minLevel": 69, "maxLevel": 71, "weight": 4 },
+        { "species": "Golurk", "minLevel": 69, "maxLevel": 71, "weight": 4 },
+        { "species": "Duraludon", "minLevel": 69, "maxLevel": 71, "weight": 3 }
+      ],
+      "density": 2,
+      "cap": 4
+    }
+  ],
+  "people": [
+    { "name": "amarys_court", "at": [-102, 30, -88], "yaw": 0, "look": "amarys", "displayName": "Amarys", "script": "Amarys" },
+    { "name": "terarium_rudo", "at": [-60, 12.17, -52], "yaw": 45, "trainer": "paldea_bb_student_rudo", "lines": ["These walls echo. When I win, I win four times!", "Lost... lost... lost... I hate this canyon."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "terarium_petra", "at": [-85, 12.2, -112], "yaw": 100, "trainer": "paldea_bb_student_petra", "lines": ["I'm cataloguing every stone on this floor. You're standing on forty-one!", "Forty-one was a good stone."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "terarium_sami", "at": [-117, 27.2, -90], "yaw": 30, "trainer": "paldea_bb_student_sami", "lines": ["Everyone's out of breath by the time they get to me. It's a strategy!", "You didn't even breathe hard! Who are you?"], "sight": { "length": 8, "angle": 50 } },
+    { "name": "canyon_hiker", "at": [-66, 12.2, -60], "yaw": 300, "look": "hiker", "displayName": "Hiker", "lines": ["The top's that way, up the ramp. The other top's over the arch. Don't look down on it. I mean, do, but not while you're walking."] }
+  ]
+}
