@@ -173,6 +173,8 @@ public class TerariumTests
         public string[] In(string room)
         {
             var map = Rooms(room);
+            // (come to afresh: a scene's own hide and show hold no longer)
+            foreach (var person in map.Everyone) person.Forced = null;
             map.ApplyPresence(Story.Has);
             return map.NPCs.Select(n => n.Id ?? "").ToArray();
         }
