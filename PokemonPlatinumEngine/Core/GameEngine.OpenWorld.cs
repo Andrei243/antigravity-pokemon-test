@@ -182,6 +182,7 @@ public partial class GameEngine
                 || starRaid == null && WalkedInTheOpen(from, walkedFrom);
         });
         // The bike takes a walker over the water at its edge, and off again on the far shore
+        BackOnTheMountAfloat(field);
         TakeTheBikeOverTheWater(field);
         // The area the player stands in now (plan 34 · PD3's second session): its song and its first arrival
         ComeToTheOpenArea(field);

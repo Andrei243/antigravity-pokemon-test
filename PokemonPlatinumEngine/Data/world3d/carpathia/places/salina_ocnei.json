@@ -35,6 +35,18 @@
         { "species": "Liliacon", "minLevel": 37, "maxLevel": 39, "weight": 20 }
       ],
       "density": 3, "cap": 5
+    },
+    // (plan 32 · OW7's water zones; plan 46 · CP22) The salt lake at the great hall's bottom: the blind salamander's water
+    {
+      "name": "salina_salt_lake",
+      "water": true,
+      "polygon": [[-726, -294], [-690, -294], [-690, -270], [-726, -270]],
+      "minY": 62, "maxY": 63,
+      "slots": [
+        { "species": "Proteu", "minLevel": 36, "maxLevel": 39, "weight": 50 },
+        { "species": "Tritanor", "minLevel": 37, "maxLevel": 40, "weight": 20 }
+      ],
+      "density": 3, "cap": 3
     }
   ],
   "people": [

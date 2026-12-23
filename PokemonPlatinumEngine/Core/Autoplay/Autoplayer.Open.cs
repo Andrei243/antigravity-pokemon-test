@@ -192,7 +192,8 @@ internal sealed partial class Autoplayer
     /// caught up with at a walk), or null: the bot then waits in the zone's middle for one to come out.
     /// </summary>
     private static OpenPos? NearestWild(OpenField field, string zone, OpenPos feet) =>
-        field.Wild.All.Where(w => w.Zone.Name == zone && w.Kind.Temperament != OpenTemperament.Shy && w.Mood != OpenWildMood.Fleeing)
+        field.Wild.All.Where(w => w.Zone.Name == zone && w.Kind.Temperament != OpenTemperament.Shy
+                && (!w.Swims || (field.Grants & MovementGrants.Swim) != 0) && w.Mood != OpenWildMood.Fleeing)
             .OrderBy(w => w.Pos.GroundDistanceSquared(feet)).ThenBy(w => w.Id)
             .Select(w => (OpenPos?)w.Pos).FirstOrDefault();
 
