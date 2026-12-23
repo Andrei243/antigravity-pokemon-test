@@ -1,152 +1,88 @@
-# Onix sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Onix (No. 95) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/onix.py -- <the export's Onix.glb> <out.glb>
+# From its two pictures: a serpent of boulders. The tail's pebbles lie before it on the ground and grow into stones that
+# run round to its left, climb, and arch over in boulders as wide as a third of its height; from the arch hangs a head as
+# large as any of them, cut from planes: a dome, a ridge from the horn down to the point of the snout, brows that cut two
+# hard white eyes, cheek plates, a jaw dropped open on the dark; and the horn, a tall blade of stone.
+# The line is written as both cameras see it: u to the right of the front one's picture, v away from it, z up.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import bmesh
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, unit, boxy, facets, eye_look, args
+from sculptkit import Kit, ell, unit, srgb, hull, args, sibling
 
-src, out = args()
-k = Kit(src, coat="shell")
+g = sibling("glacirune"); ramp = g.ramp
+eyes5 = sibling("pharaurum").eyes5
+boulder = sibling("ironwyrm").boulder
 
-GREY, CRACK, DARKMOUTH = "#ABABB4", "#6E6E78", "#1E1B20"
+ROCK = ("#6B6B77", "#9C9DA8", "#C3C5CE")
+DARK, INK = "#17151B", "#1C1B22"
+W = lambda u, v, z: np.array([0.853 * u - 0.522 * v, 0.522 * u + 0.853 * v, z])
 
+# (u, v, z), its half width, half its length along the line, the bone it goes on
+LINE = [((-0.475, -0.075, 0.026), 0.026, 0.03, "tail"), ((-0.42, -0.125, 0.03), 0.033, 0.045, "tail"), ((-0.345, -0.155, 0.036), 0.04, 0.05, "tail"), ((-0.262, -0.17, 0.052), 0.056, 0.056, "tail"), ((-0.165, -0.172, 0.072), 0.077, 0.074, "tail"),
+        ((-0.045, -0.165, 0.09), 0.096, 0.09, "body"), ((0.095, -0.14, 0.104), 0.111, 0.1, "seg1"), ((0.24, -0.085, 0.118), 0.125, 0.112, "seg2"), ((0.37, 0.02, 0.145), 0.137, 0.12, "seg3"), ((0.425, 0.12, 0.29), 0.146, 0.124, "seg4"),
+        ((0.415, 0.165, 0.475), 0.156, 0.13, "seg5"), ((0.335, 0.165, 0.66), 0.168, 0.136, "seg6"), ((0.175, 0.13, 0.8), 0.178, 0.142, "seg7"), ((-0.01, 0.075, 0.825), 0.17, 0.136, "seg8")]
 
-def shade(h, f):
-    """A grey a little lighter or darker (f above or below 1), still written as on screen."""
-    c = np.clip(np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) * f, 0, 255).astype(int)
-    return "#%02X%02X%02X" % tuple(c)
-
-
-def stone(n, seed, depth, jitter=0.2):
-    """
-    Cut rock: n planes spread evenly round the sphere (a Fibonacci spiral turned and jittered by the seed), each at a
-    depth of its own, and every point pulled in onto the nearest plane. facets' planes fall at random and leave gaps
-    that it rounds off; spread planes close all round, so the stone is all flat faces and hard corners.
-    """
-    rs = np.random.RandomState(seed)
-    i = np.arange(n) + 0.5
-    ph = np.arccos(1 - 2 * i / n); th = math.pi * (1 + 5 ** 0.5) * i
-    N = np.stack([np.cos(th) * np.sin(ph), np.sin(th) * np.sin(ph), np.cos(ph)], 1) + rs.normal(size=(n, 3)) * jitter
-    N /= np.linalg.norm(N, axis=1, keepdims=True)
-    q, _ = np.linalg.qr(rs.normal(size=(3, 3)))
-    N = N @ q
-    d = depth[0] + (depth[1] - depth[0]) * rs.rand(n)
-    def f(V):
-        return V / np.maximum((V @ N.T / d[None]).max(1), 0.3)[:, None]
-    return f
+HC, R = W(-0.19, -0.09, 0.645), 0.182
+PITCH = math.radians(9)
 
 
-def rock(shape):
-    """
-    A stone's points made into the stone itself: their convex hull with the faces that lie in one plane merged, so
-    each face is one flat polygon with straight edges (an icosphere pulled onto the planes zigzags along every edge).
-    """
-    V, _ = shape
-    bm = bmesh.new()
-    for v in V.tolist():
-        bm.verts.new(v)
-    hull = bmesh.ops.convex_hull(bm, input=bm.verts[:])
-    bmesh.ops.delete(bm, geom=list({g for g in hull["geom_interior"] + hull["geom_unused"] if isinstance(g, bmesh.types.BMVert)}), context="VERTS")
-    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(3), verts=bm.verts[:], edges=bm.edges[:])
-    bm.verts.index_update()
-    out = (np.array([v.co[:] for v in bm.verts]), [[v.index for v in f.verts] for f in bm.faces])
-    bm.free()
-    out[0][:, 2] += max(0.0, -out[0][:, 2].min())      # a stone of the tail rests on the ground, never under it
-    return out
+def hp(x, y, z):
+    y, z = y * math.cos(PITCH) - z * math.sin(PITCH), z * math.cos(PITCH) + y * math.sin(PITCH)
+    return HC + np.array([x, y, z]) * R
 
 
-# The chain of boulders, each a stone of its own on its bone's joint, growing from the tail to the great stones of
-# the neck. Loose, so each keeps its bone rigidly and its planes flat; they overlap one another a little.
-JOINTS = [("body", (0.3, -0.08, 0.05), 0.058), ("seg1", (0.33, -0.01, 0.06), 0.07),
-          ("seg2", (0.355, 0.125, 0.085), 0.08), ("seg3", (0.325, 0.235, 0.14), 0.087),
-          ("seg4", (0.275, 0.295, 0.25), 0.097), ("seg5", (0.225, 0.29, 0.4), 0.115),
-          ("seg6", (0.175, 0.235, 0.56), 0.13), ("seg7", (0.12, 0.155, 0.705), 0.135),
-          ("seg8", (0.06, 0.065, 0.81), 0.125)]
-ROCKS = []              # the loose pieces drawn flat-faced, in the order they are added
-for i, (bone, at, r) in enumerate(JOINTS):
-    tone = shade(GREY, 0.9 + 0.012 * i + (0.03 if i % 2 else 0.0))
-    r = r * 1.18
-    k.add(f"boulder{i}", rock(ell(at, (r * 1.04, r * 0.96, r), rot=((i * 37) % 50 - 25, (i * 53) % 70 - 35, (i * 29) % 40 - 20),
-                                  deform=stone(10, 11 + 7 * i, (0.68, 0.8)), sub=4)),
-          tone, bone, fuse=False, surface="shell")
-    ROCKS.append(f"boulder{i}")
+def rock(b, name, P, bone, seed, merge=6.0, tone=1.0):
+    """Flat faces, each in a tone of its own by how it looks at the sky."""
+    V, F = hull(P, merge=merge); r = np.random.RandomState(seed); C = np.zeros((len(V), 3)); up = unit(0.2, -0.45, 0.87)
+    for f in F:
+        n = np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]]); n = n / max(np.linalg.norm(n), 1e-12)
+        C[f] = ramp([n @ up + r.uniform(-0.14, 0.14)], [(-0.8, ROCK[0]), (-0.1, ROCK[1]), (0.45, ROCK[1]), (0.95, ROCK[2])])[0] * r.uniform(0.95, 1.05)
+    b.add(name, (V, F), None, bone, tint=np.clip(C * tone, 0, 1), fuse=False, surface="shell")
 
-# The tail: pebbles curling away from the smallest boulder, smaller and smaller
-for i, (at, r) in enumerate([((0.265, -0.135, 0.04), 0.038), ((0.225, -0.175, 0.03), 0.028),
-                             ((0.185, -0.19, 0.022), 0.02), ((0.152, -0.183, 0.016), 0.014)]):
-    r = r * 1.15
-    k.add(f"pebble{i}", rock(ell(at, (r, r * 0.9, r * 0.85), rot=(20 * i, 30 * i, 10 * i),
-                                 deform=stone(8, 40 + 9 * i, (0.68, 0.8)), sub=3)),
-          shade(GREY, 0.86), "tail", fuse=False, surface="shell")
-    ROCKS.append(f"pebble{i}")
 
-# The head, fused so that its eyes and mouth lie on it: a long block cut flat on top and on the sides, a squared
-# snout jutting forward and down, a heavy lower jaw under an open mouth, a brow ridge over each eye
-HC = np.array([0.0, -0.17, 0.875])
-# Planes of the head's block in the unit sphere's points, each (its normal, how far in): a flat top, flat sides
-# leaning in, a brow sloping down to the snout, cheeks cut off at the front corners, a flat chin and a back
-HEAD_PLANES = [((0, 0, 1), 0.82), ((1, 0, 0.2), 0.86), ((-1, 0, 0.2), 0.86), ((0, -0.8, 1), 0.86),
-               ((0.8, -0.8, 0.2), 0.92), ((-0.8, -0.8, 0.2), 0.92), ((0.7, 0.6, 0.6), 0.86), ((-0.7, 0.6, 0.6), 0.86),
-               ((0, 0, -1), 0.84), ((0, 1, 0), 0.9), ((0.6, 0, -1), 0.86), ((-0.6, 0, -1), 0.86), ((0, -1, 0), 0.92)]
-HN = np.array([unit(*n) for n, _ in HEAD_PLANES]); HD = np.array([d for _, d in HEAD_PLANES])
-def block(V):
-    V = boxy(3.0)(V)
-    return V / np.maximum((V @ HN.T / HD[None]).max(1), 0.3)[:, None]
-k.add("skull", ell(HC, (0.13, 0.17, 0.11), rot=(-6, 0, 0), deform=block), GREY, "head")
-def wedge(V):
-    """Narrower toward the front (the unit sphere's -Y): the snout comes to a blunt wedge."""
-    V = boxy(4.0)(V)
-    V[:, 0] *= 1 + 0.2 * V[:, 1]
-    return V
-k.add("snout", ell((0, -0.315, 0.84), (0.09, 0.09, 0.062), rot=(-12, 0, 0), deform=wedge), GREY, "head")
-k.add("jaw", ell((0, -0.285, 0.768), (0.08, 0.1, 0.04), rot=(6, 0, 0), deform=boxy(4.0)), GREY, "head")
-k.add("brow", ell((0.058, -0.27, 0.932), (0.054, 0.05, 0.024), rot=(-18, -14, 10), deform=boxy(4.0)), GREY, "head",
-      mirror=True)
-# The ridge running down the middle of the face, from the horn's foot to the nose
-k.add("ridge", tube([(0, -0.14, 0.97), (0, -0.25, 0.945), (0, -0.36, 0.87)], [0.03, 0.026, 0.022]), GREY, "head")
-# The horn on top: a tall thin blade rising and leaning a little back, flat side on
-k.add("horn", blade([(0, -0.14, 0.94), (0, -0.115, 1.04), (0, -0.07, 1.16)], [0.034, 0.022, 0.004], (1, 0, 0), 0.6),
-      GREY, "head", fuse=False, surface="shell")
+def add_line(b):
+    P = [W(*p) for p, *_ in LINE] + [HC + (0, 0.05, 0.05)]
+    for i, (p, r, L, bone) in enumerate(LINE):
+        d = P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]
+        rock(b, f"stone{i}", boulder(P[i], d, r, L * 1.08, 300 + 7 * i, n=13 if r > 0.09 else 11), bone, 40 + i, merge=2.5, tone=0.86 + 0.012 * i)
 
-# The mouth, cut into the head between the snout and the jaw: a wide slot across the front, its corners turned up
-# and running back along the sides, dark inside
-def grin(V):
-    V = V.copy()
-    V[:, 2] += 1.2 * V[:, 0] ** 2           # in the unit sphere's points: the corners rise
-    return V
-k.add("mouth", ell((0, -0.36, 0.796), (0.088, 0.075, 0.02), rot=(4, 0, 0), deform=grin), DARKMOUTH, "head", carve=True)
 
-# The crease of the brow and the shadow under it, darker
-k.paint(lambda P: inside(np.abs(P[:, 2] - 0.9) - 0.01, 0.006) * smoothstep(-0.24, -0.28, P[:, 1]) *
-        inside(np.abs(P[:, 0]) - 0.11) * smoothstep(0.02, 0.04, np.abs(P[:, 0])), CRACK, on=["skull", "brow", "snout"])
+def add_head(b):
+    def H(n, P, m=False, seed=0, t=1.0, merge=6.0):
+        for s in ((1, -1) if m else (1,)):                                      # the head hangs off the midline: its pairs are made here
+            rock(b, n + ("L" if s < 0 else ""), [hp(x * s, y, z) for x, y, z in P], "head", 900 + seed, merge, t)
+    pair = lambda P: P + [(-x, y, z) for x, y, z in P if x]
+    b.add("core", ell(hp(0, -0.5, -0.1), np.array([0.86, 0.58, 0.44]) * R), "#8C8D98", "head")
+    H("skull", pair([(0.5, -0.72, 0.84), (0.34, -0.2, 1.2), (0.9, -0.42, 0.62), (1.0, 0.2, 0.55), (1.02, 0.5, 0.05), (0.7, 0.75, 0.75), (0.45, 1.0, 0.1), (0.62, 0.8, -0.5), (0.95, 0.15, -0.5), (0.3, 0.5, 1.12), (0.86, -0.7, 0.25), (0.3, -0.98, 0.3), (0, -0.86, 0.82)]), seed=1)
+    H("brow", [(0.05, -1.16, 0.0), (0.1, -1.0, 0.46), (0.5, -1.13, 0.22), (0.98, -0.78, 0.44), (1.04, -0.52, 0.38), (0.62, -0.86, 0.62), (0.16, -0.82, 0.07), (0.92, -0.5, 0.26), (0.94, -0.42, 0.6)], True, 2, 1.04)
+    H("ridge", pair([(0.1, -0.98, 0.62), (0.14, -1.2, 0.12), (0.17, -1.34, -0.4), (0.2, -1.46, -0.84), (0.12, -1.4, -1.0), (0.24, -0.95, 0.1), (0.3, -1.1, -0.9), (0, -1.12, 0.5), (0, -1.5, -0.8), (0, -1.33, 0.0)]), seed=3, t=1.08)
+    H("muzzle", [(0.12, -1.18, -0.3), (0.55, -1.05, -0.33), (0.9, -0.72, -0.26), (0.98, -0.5, -0.36), (0.84, -0.74, -0.66), (0.42, -1.22, -0.88), (0.16, -1.4, -0.92), (0.16, -1.36, -0.6), (0.3, -0.5, -0.8), (0.8, -0.35, -0.55), (0.3, -0.9, -0.2)], True, 4)
+    H("jowl", [(0.88, -0.44, 0.22), (1.1, -0.2, 0.3), (1.2, 0.25, 0.06), (1.08, 0.36, -0.55), (0.9, 0.0, -0.76), (0.92, -0.42, -0.3), (0.7, 0.1, 0.1), (0.7, 0.2, -0.5)], True, 5)
+    H("jaw", pair([(0.2, -1.36, -1.17), (0.42, -1.2, -1.1), (0.74, -0.66, -0.94), (0.92, -0.2, -0.66), (0.86, 0.1, -0.76), (0.6, -0.1, -1.18), (0.26, -0.98, -1.42), (0.62, -0.62, -1.24), (0, -1.38, -1.24), (0.4, 0.3, -0.9)]), seed=6, t=0.95)
+    H("hinge", pair([(0.9, 0.0, -0.3), (0.94, 0.4, -0.35), (0.6, 0.82, -0.4), (0.62, 0.62, -0.8), (0.86, 0.12, -0.86), (0.6, 0.1, -1.05), (0.4, 0.4, -1.0)]), seed=9, t=0.96)
+    b.add("mouth", hull([hp(*p) for p in pair([(0.16, -1.3, -0.86), (0.36, -1.14, -0.8), (0.78, -0.64, -0.6), (0.9, -0.3, -0.5), (0.9, -0.25, -0.74), (0.7, -0.62, -1.02), (0.38, -1.13, -1.2), (0.18, -1.27, -1.25), (0.3, -0.05, -0.7)])]), DARK, "head", fuse=False, surface="shell")
+    # the horn: a blade cut square at its tip, with the spur behind its root
+    H("horn", pair([(0.2, -0.93, 0.52), (0.2, -0.42, 0.95), (0.125, -0.66, 2.72), (0.125, -0.38, 2.66), (0.06, -1.0, 0.6), (0.05, -0.74, 2.6), (0.06, -0.34, 2.5)]), seed=7, t=1.06, merge=3)
+    H("spur", pair([(0.13, -0.5, 0.9), (0.15, 0.1, 1.0), (0.06, -0.38, 1.78), (0.07, -0.12, 1.5)]), seed=8, t=0.98, merge=3)
 
-# Small fierce eyes under the brow: white, a black pupil to the inside, the lid slanting down toward the middle
-SCLERA, PUPIL, LID, INK = srgb("#F4F2EE"), srgb("#141216"), srgb(GREY), srgb("#2A2A30")
-def eye(u, v):
-    c = np.tile(SCLERA, (len(u), 1))
-    c[((u + 0.3) / 0.3) ** 2 + ((v + 0.1) / 0.6) ** 2 < 1] = PUPIL
-    c[u * u + v * v > 0.8] = INK
-    edge = 0.3 + 0.4 * u
-    c[v > edge + 0.12] = LID
-    c[np.abs(v - edge) <= 0.12] = INK
+
+EYE = [(-1.02, -0.42), (-0.4, 0.05), (0.2, 0.42), (0.75, 0.72), (1.0, 0.8), (0.98, 0.1), (0.7, -0.62), (0.0, -0.78), (-0.6, -0.72)]
+
+
+def look(u, v):
+    c = np.tile(srgb("#F1F1F3"), (len(u), 1)); c[np.abs(u + 0.02) < 0.085] = srgb("#1A181E")
     return c
-de = unit(0.5, -0.85, 0.05)
-def eyes(state):
-    k.decal((0.06, -0.272, 0.888), de, (0.037, 0.023), eye_look(state, eye, LID, INK), eps=0.006, rings=20, segs=56,
-            mirror=True)
 
-# The rocks' faces are drawn flat, so each plane reads as cut stone with a hard edge: the loose pieces come after
-# the fused head in the body's faces, in the order they were added, and this build lays no patch
-loose = [(p["name"], len(p["F"])) for p in k.parts if not p["fuse"] and not p["carve"]]
-body = k.build(voxel=0.006, smooth=1)
-me = body.data
-smooth = np.ones(len(me.polygons), bool)
-end = len(me.polygons)
-for name, count in reversed(loose):
-    if name in ROCKS:
-        smooth[end - count:end] = False
-    end -= count
-me.polygons.foreach_set("use_smooth", smooth.tolist())
-k.eye_states(eyes)
-k.export(out)
+
+def onix(src, out):
+    k = Kit(src, coat="shell"); b = g.Bird(k)
+    add_line(b); add_head(b)
+    b.build(voxel=0.0075, smooth=2, band=0.006, wband=0.03)
+    p, n = hp(0.5, -0.97, -0.075), unit(0.5, -1, 0.02)
+    eyes5(b, k.name, [(p * (1, 1, 1), n), (hp(-0.5, -0.97, -0.075), n * (-1, 1, 1))], (0.063, 0.045), EYE, look, "#8C8D98", INK, rim=INK, rimwide=1.14, cut=(0.1, 0.45), shut=0.95, lw=0.2)
+    k.export(out)
+
+
+if __name__ == "__main__":
+    onix(*args())

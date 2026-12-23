@@ -1,265 +1,189 @@
-# Rhydon sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Rhydon (No. 112) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/rhydon.py -- <the export's Rhydon.glb> <out.glb>
-# Grown from rhyhorn.py (its colours, its plates of rock, its horn, fangs, claws and red scowling eyes): Rhyhorn
-# stood up. From the references: a heavy grey biped with a big round belly of cream crossed by dark ribs, short thick
-# legs with the thighs one with the body, three white claws a foot; a rhino's head carried forward on a short neck,
-# the mouth wide open and pink with a white fang down at each front corner of the upper jaw; on the nose a long tan
-# drill of a horn ringed by a spiral groove; two pointed ears up and back on the head, and behind them a jagged frill
-# of rock; small red eyes under a scowling lid; thick arms a little forward and down, three white claws a hand; small
-# plates of rock down the back; a thick tail lying on the ground behind, ringed by dark grooves.
+# From its two pictures: a rhinoceros of stone stood up. Hips as wide as seven tenths of its height, great round thighs on
+# short feet with three claws; a barrel of a belly in five pale scutes under a mantle of hide whose edge hangs over them;
+# a broad skull with its jaw thrown open, the mouth's corner under the eye; two tall ears, a crest that points forward,
+# a torn frill of rock at each side of the nape; a drill for a horn; thick arms held up and out, three claws a hand; and
+# a tail as thick as the thigh, ringed like armour, that sweeps out to its left and lifts.
+# rhydon(src, out, horn=(length, thickness)): the female's horn is smaller (rhydonf.py).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import bmesh
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, unit, boxy, eye_look, args
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, hull, sheet, slab, blade, boxy, inside, smoothstep, unit, srgb, spline, frames, torus, outward, args, sibling
 
-src, out = args()
-k = Kit(src, coat="shell")
+g = sibling("glacirune"); ramp = g.ramp
+eyes5 = sibling("pharaurum").eyes5
+cast_on = sibling("pharaurum").cast_on
+only = sibling("abyssaurus").only
 
-# --- the line's colours (rhyhorn.py's), and Rhydon's own --------------------------------------------------------
-GREY, GREYDARK, HORN, CLAW, HOLE, MOUTHLINE = "#9AA6B6", "#727E90", "#C2CAD6", "#EEF0F2", "#262830", "#30343E"
-IRIS, PUPIL, SCLERA, INK = "#D8302C", "#2A0A0A", "#F4F0EC", "#22262E"
-CREAM, RIB, DRILL, GROOVE, MOUTH = "#DCCDB0", "#9A8C78", "#CDBFA6", "#5E5446", "#D46E7C"
+GREY, GREYLT, GREYDK, SEAM = "#8893A2", "#9CA7B5", "#6B7686", "#3E4654"
+PLATE = [(0, "#A89A82"), (0.25, "#C2B59C"), (1, "#D2C7B0")]
+CLAW = [(0, "#B9C2BE"), (0.5, "#DCE3DF"), (1, "#EEF1EE")]
+DRILL, GROOVE = "#BCAE97", "#5F5444"
+MOUTH, TONGUE, INK = "#A94550", "#D9808A", "#1C1E26"
 
-
-def shade(h, f):
-    """A colour a little lighter or darker (f above or below 1), still written as on screen."""
-    c = np.clip(np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) * f, 0, 255).astype(int)
-    return "#%02X%02X%02X" % tuple(c)
-
-
-def hull(V):
-    """Points made into a solid: their convex hull, its coplanar faces merged (golem.py's plates)."""
-    bm = bmesh.new()
-    for v in np.asarray(V).tolist():
-        bm.verts.new(v)
-    h = bmesh.ops.convex_hull(bm, input=bm.verts[:])
-    bmesh.ops.delete(bm, geom=list({g for g in h["geom_interior"] + h["geom_unused"] if isinstance(g, bmesh.types.BMVert)}), context="VERTS")
-    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(3), verts=bm.verts[:], edges=bm.edges[:])
-    bm.verts.index_update()
-    o = (np.array([v.co[:] for v in bm.verts]), [[v.index for v in f.verts] for f in bm.faces])
-    bm.free()
-    return o
+HC = np.array([0, -0.125, 0.63])
 
 
-ROCKS = []              # the loose pieces drawn flat-faced
+def add_body(b):
+    A = lambda n, s, c=GREY, bone="body", **kw: b.add(n, s, c, bone, **kw)
+    A("belly", ell((0, -0.02, 0.285), (0.19, 0.185, 0.19)))
+    A("hips", ell((0, 0.04, 0.215), (0.205, 0.17, 0.14)))
+    A("back", ell((0, 0.06, 0.4), (0.17, 0.14, 0.16)))
+    A("mantle", ell((0, -0.035, 0.445), (0.205, 0.175, 0.098), rot=(-6, 0, 0)))
+    A("nape", ell((0, 0.0, 0.53), (0.135, 0.13, 0.11)))
+    A("thigh", ell((0.19, -0.015, 0.18), (0.112, 0.14, 0.15), rot=(0, -8, 0)), bone="leg{s}", mirror=True)
+    A("shin", tube([(0.195, -0.02, 0.13), (0.205, -0.045, 0.088)], [0.095, 0.08]), bone="leg{s}", mirror=True)
+    A("foot", ell((0.212, -0.085, 0.043), (0.086, 0.118, 0.052), deform=boxy(2.5)), bone="leg{s}", mirror=True)
+    A("shoulder", ell((0.205, -0.035, 0.462), (0.088, 0.088, 0.09)), bone="arm{s}", mirror=True)
+    A("fore", tube([(0.235, -0.05, 0.448), (0.3, -0.085, 0.462), (0.345, -0.13, 0.525), (0.362, -0.16, 0.578)], [0.068, 0.07, 0.074, 0.066], seg=20), bone="arm{s}", mirror=True)
+    A("elbow", torus((0.272, -0.068, 0.454), (0.9, -0.38, 0.12), 0.0675, 0.0042, seg=40, rseg=8), SEAM, bone="arm{s}", mirror=True, fuse=False)
+    b.paint(lambda P: 0.55 * inside(P[:, 2] - 0.012, 0.01), GREYDK)
 
 
-def rock_plate(name, c, n, d, length, width, lift, thick, bone, color=GREY, tone=1.0, sink=0.03):
-    """
-    A plate of rock lying on the body: its middle c on the surface, n the surface's outward normal, d the way its
-    point runs (back, out). A pointed pentagon in the surface's plane, its trailing edge and point lifted off the body
-    by lift, thick at the root, sunk into the body by sink: an angular shingle with hard edges.
-    """
-    c, n, d = np.array(c, float), unit(*n), np.array(d, float)
-    d = d - n * (d @ n); d /= np.linalg.norm(d)
-    s = np.cross(n, d)
-    outline = [(-0.5, -0.42), (-0.5, 0.42), (0.12, 0.5), (0.5, 0.0), (0.12, -0.5)]
-    pts = []
-    for a, b in outline:
-        t = a + 0.5                                     # 0 at the leading edge, 1 at the point
-        p = c + d * a * length + s * b * width
-        pts.append(p + n * (thick + lift * t))
-        pts.append(p - n * sink)
-    k.add(name, hull(np.array(pts)), shade(color, tone), bone, fuse=False, surface="shell")
-    ROCKS.append(name)
+def hem(x):
+    """The mantle's lower edge: it hangs lowest at the middle and in a lap over each side."""
+    x = np.abs(x); return 0.372 + 0.022 * np.cos(x / 0.17 * 2 * math.pi) * (x < 0.17) - 0.02 * (x >= 0.17) - 0.02 * smoothstep(0.1, 0.2, x) + 0.02
 
 
-def fang(name, base, up, length, width, bone):
-    """A small white fang, a cone from base along up."""
-    base, up = np.array(base, float), unit(*up)
-    k.add(name, tube([base - up * 0.006, base + up * length * 0.5, base + up * length],
-                     [width, width * 0.6, 0.002], seg=10, per=4), CLAW, bone, fuse=False, surface="shell")
+def plate(b, name, at, low, high, x0, x1, lift, thick, stops, rim=0.0, nu=33, nv=7):
+    """A lapped plate cast on the trunk from the front: low(x) and high(x) its two edges, x0 and x1 its half width at each."""
+    def mid(u, v):
+        q = 2 * u - 1; X = q * (x0 + (x1 - x0) * v) * (1 - rim * (2 * v - 1) ** 4); Z = low(X) + (high(X) - low(X)) * v
+        l = lift * (1 - 0.75 * smoothstep(0.45, 1, v)) * (1 - 0.6 * np.abs(q) ** 9) - thick / 2
+        return at(X.ravel(), Z.ravel(), l.ravel()).reshape(X.shape + (3,))
+    V, F = outward(sheet(mid, nu, nv, thick)); t = np.tile(np.tile(np.linspace(0, 1, nv), nu), 2); q = np.tile(np.repeat(np.linspace(-1, 1, nu), nv), 2)
+    b.add(name, (V, F), None, "body", tint=ramp(t, stops) * (1 - 0.16 * np.abs(q) ** 3)[:, None], fuse=False, surface="shell")
 
 
-def claws(tag, foot, toward, bone, n=3, spread=0.034, size=0.022, down=-0.35):
-    """Three white claws along a foot's front edge, short stout cones turned forward and down."""
-    foot = np.array(foot, float)
-    for j in range(n):
-        dx = (j - (n - 1) / 2) * spread
-        b = foot + np.array([dx, 0, 0])
-        d = unit(dx * 1.2, toward, down)
-        k.add(f"claw{tag}{j}", tube([b - d * 0.01, b + d * size * 0.8, b + d * size * 1.5],
-                                    [size * 0.62, size * 0.4, 0.002], seg=10, per=4), CLAW, bone, fuse=False,
-              surface="shell")
+def add_scutes(b):
+    """Five pale plates across the belly, each lapping the one under it, and the mantle's edge lying over the first."""
+    at = cast_on(only(b, ("belly", "hips")), (0, -1, 0.05))
+    half = lambda z: 0.16 * float(np.sqrt(np.clip(1 - ((z - 0.265) / 0.19) ** 2, 0.05, 1)))
+    Z = [0.42, 0.33, 0.272, 0.214, 0.156, 0.094]; sag = lambda x: 0.7 * x * x
+    for i, (z1, z0) in enumerate(zip(Z, Z[1:])):
+        plate(b, f"scute{i}", at, lambda x, z=z0: z + 0.0025 + sag(x), lambda x, z=z1: z + sag(x), half(z0 + 0.01), half(z1), 0.013, 0.014, PLATE, rim=0.04)
+    at = cast_on(only(b, ("belly", "hips", "mantle", "back")), (0, -1, 0))
+    plate(b, "lap", at, hem, lambda x: 0.452 + 0 * x, 0.182, 0.182, 0.02, 0.018, [(0, GREYDK), (0.12, GREYLT), (0.4, GREY), (1, GREY)], nu=61, nv=8)
 
 
-def drill(base, tip, r0, bone, grooves=4):
-    """
-    The horn as a drill: a tan cone, and round it thin dark bands slanting across its axis, spaced up its length,
-    which read as a spiral groove (each a short loose band standing a hair off the cone).
-    """
-    base, tip = np.array(base, float), np.array(tip, float)
-    ax = tip - base; L = np.linalg.norm(ax); a = ax / L
-    k.add("horn", tube([base - a * L * 0.12, base + a * L * 0.45, tip], [r0, r0 * 0.6, 0.004], seg=24, per=8), DRILL,
-          bone, fuse=False, surface="shell")
-    side = unit(*np.cross(a, (1.0, 0, 0)))
-    for g in range(grooves):
-        t = 0.08 + 0.7 * g / grooves
-        r = np.interp(t, [-0.12, 0.45, 1.0], [r0, r0 * 0.6, 0.004]) + 0.002
-        c = base + a * L * t
-        tilt = unit(*(a + side * 0.45))                 # slanting across the axis: a spiral's turn
-        k.add(f"groove{g}", band(c, tilt, r, 0.0035, 0.004), GROOVE, bone, fuse=False, surface="shell")
+def claw(b, tag, bone, p, d, L, r, droop=(0, 0, -1)):
+    p, d, q = np.array(p, float), unit(*d), np.array(droop, float)
+    V, F = outward(tube([p - d * L * 0.3, p + d * L * 0.25 - q * L * 0.04, p + d * L * 0.68 + q * L * 0.02, p + d * L + q * L * 0.2], [r, r, r * 0.66, 0.0015], seg=10, per=4)); t = np.clip((V - p) @ d / L, 0, 1)
+    b.add(tag, (V, F), None, bone, tint=ramp(t, CLAW), fuse=False, mirror=True, surface="shell")
 
 
-def band(c, a, r, half, wall, seg=32):
-    """A thin open ring about c, its axis a: a short tube with no ends, its wall thick, its faces wound outward."""
-    a = unit(*a)
-    e1 = unit(*np.cross(a, (0, 0, 1.0) if abs(a[2]) < 0.9 else (1.0, 0, 0)))
-    e2 = np.cross(a, e1)
-    ang = np.linspace(0, 2 * math.pi, seg, endpoint=False)
-    rad = np.cos(ang)[:, None] * e1 + np.sin(ang)[:, None] * e2
-    rings = [c - a * half + rad * r, c + a * half + rad * r, c + a * half + rad * (r - wall), c - a * half + rad * (r - wall)]
-    V = np.vstack(rings)
-    F = []
-    for i in range(4):
-        j = (i + 1) % 4
-        for s in range(seg):
-            t = (s + 1) % seg
-            F.append([i * seg + s, i * seg + t, j * seg + t, j * seg + s])
-    # wind outward: the first face's normal must point away from the axis
-    p = V[F[0]]
-    nrm = np.cross(p[1] - p[0], p[2] - p[0])
-    if nrm @ (p.mean(0) - c - a * (a @ (p.mean(0) - c))) < 0:
-        F = [f[::-1] for f in F]
-    return V, F
+def add_claws(b):
+    for i, q in enumerate((-0.055, 0.0, 0.055)):
+        claw(b, f"toe{i}", "leg{s}", (0.214 + q * 1.05, -0.183 + abs(q) * 0.35, 0.036), (q * 5, -1, -0.1), 0.06, 0.0225)
+    H, up = np.array([0.366, -0.168, 0.592]), unit(0.3, -0.45, 0.84)
+    for i, (q, w) in enumerate(((-0.044, 0.0), (0.0, 0.012), (0.044, 0.0))):
+        s = unit(0.86, 0.5, 0.0); claw(b, f"finger{i}", "arm{s}", H + s * q + up * (0.038 + w), up + s * q * 9, 0.056, 0.0205, droop=(-0.2, -1, 0))
 
 
-# --- the frame: the skeleton's joints and the masses on them -----------------------------------------------------
-HEAD = np.array([0.0, -0.05, 0.62])                     # the head bone
-ARM = np.array([0.15, -0.03, 0.52])
-LEG = np.array([0.11, 0.0, 0.24])
-
-# The body: a big round belly over wide hips, the thighs one with it
-def pear(V):
-    V = V.copy()
-    low = np.clip(-V[:, 2], 0, 1)
-    V[:, :2] *= (1 + 0.14 * low)[:, None]
-    return V
-TORSO_C, TORSO_R = np.array([0.0, 0.0, 0.43]), np.array([0.2, 0.18, 0.21])
-k.add("torso", ell(TORSO_C, TORSO_R, deform=pear), GREY, "body")
-k.add("chest", ell((0, -0.01, 0.56), (0.17, 0.14, 0.1)), GREY, "body")
-k.add("hips", ell((0, 0.03, 0.29), (0.2, 0.16, 0.12)), GREY, "body")
-
-# The legs: thighs fused into the hips, short thick shins, broad feet with three white claws
-for s, side in ((1, "R"), (-1, "L")):
-    m = np.array([s, 1, 1.0])
-    k.add(f"thigh{side}", ell(np.array((0.135, -0.005, 0.24)) * m, (0.105, 0.12, 0.12)), GREY, f"leg{side}")
-    k.add(f"shin{side}", tube(np.array([(0.145, -0.01, 0.17), (0.15, -0.02, 0.1), (0.15, -0.025, 0.055)]) * m,
-                              [0.08, 0.072, 0.07]), GREY, f"leg{side}")
-    k.add(f"foot{side}", ell(np.array((0.152, -0.05, 0.035)) * m, (0.082, 0.105, 0.04)), GREY, f"leg{side}")
-    claws("foot" + side, np.array((0.152, -0.14, 0.03)) * m, -1, f"leg{side}", spread=0.036, size=0.024)
-
-# The tail: thick at the hips and lying on the ground behind, tapering, its tip a little raised
-TAIL = [(0, 0.12, 0.32), (0, 0.27, 0.2), (0, 0.42, 0.11), (0, 0.55, 0.1), (0, 0.63, 0.14)]
-k.add("tail", tube(TAIL, [0.115, 0.09, 0.065, 0.042, 0.016]), GREY, "tail")
-# dark grooves ringing it, a little apart
-k.paint(lambda P: sum(inside(np.abs(P[:, 1] - y) - 0.005, 0.0025) for y in (0.24, 0.32, 0.4, 0.48))
-        * (P[:, 1] > 0.18), GREYDARK, on=["tail"])
-
-# The neck, short and thick, carrying the head forward
-k.add("neck", tube([(0, 0.0, 0.56), (0, -0.04, 0.63), (0, -0.07, 0.67)], [0.11, 0.095, 0.085]), GREY, "head")
-
-# The head: a rhino's, a broad crown over a long upper jaw, the lower jaw dropped open under it
-k.add("cranium", ell((0, -0.07, 0.72), (0.122, 0.122, 0.102), deform=boxy(2.6)), GREY, "head")
-def wedge(V):
-    V = boxy(2.6)(V)
-    V[:, 0] *= 1 + 0.18 * V[:, 1]                        # narrower toward the front
-    return V
-k.add("snout", ell((0, -0.205, 0.69), (0.098, 0.125, 0.064), rot=(-8, 0, 0), deform=wedge), GREY, "head")
-k.add("lowjaw", ell((0, -0.165, 0.588), (0.092, 0.11, 0.042), rot=(14, 0, 0), deform=wedge), GREY, "head")
-k.add("cheek", ell((0, -0.1, 0.63), (0.1, 0.07, 0.07)), GREY, "head")
-# the mouth: wide open between the jaws, pink within
-def gape(V):
-    V = V.copy()
-    V[:, 2] += 0.3 * V[:, 1] ** 2
-    return V
-k.add("mouth", ell((0, -0.225, 0.64), (0.07, 0.11, 0.035), rot=(-6, 0, 0), deform=gape), MOUTH, "head", carve=True)
-fang("fangR", (0.045, -0.27, 0.665), (0, -0.1, -1), 0.032, 0.012, "head")
-fang("fangL", (-0.045, -0.27, 0.665), (0, -0.1, -1), 0.032, 0.012, "head")
-
-# the brow over each eye, slanting down toward the snout (Rhyhorn's)
-k.add("brow", ell((0.072, -0.16, 0.765), (0.036, 0.07, 0.018), rot=(-20, 0, -8), deform=boxy(3)), GREY, "head",
-      mirror=True)
-# two pointed ears, up, out and back: flat points as Rhyhorn's head's corners are
-EAR0, EAR1 = np.array([0.075, -0.03, 0.78]), np.array([0.13, 0.03, 0.89])
-k.add("ear", blade([EAR0, (EAR0 + EAR1) / 2 + (0.008, 0, 0), EAR1], [0.05, 0.035, 0.008], (0, 1, 0), 0.5), GREY,
-      "head", mirror=True)
-# the jagged frill of rock behind them: points out and back from the back of the head
-FRILL = [((0.09, 0.02, 0.72), (0.75, 0.6, 0.15), 0.08), ((0.08, 0.05, 0.66), (0.7, 0.7, -0.25), 0.065),
-         ((0.04, 0.05, 0.78), (0.35, 0.8, 0.5), 0.07)]
-for j, (b, d, l) in enumerate(FRILL):
-    b = np.array(b); d = unit(*d)
-    k.add(f"frill{j}", blade([b - d * 0.02, b + d * l * 0.5, b + d * l], [0.03, 0.02, 0.004], (0, 0, 1), 0.5), GREY,
-          "head", mirror=True)
-
-# the drill on the nose
-drill((0, -0.29, 0.72), (0, -0.46, 0.83), 0.056, "head")
-
-# The arms: thick, out from the shoulders, a little forward and down; a hand of three white claws
-for s, side in ((1, "R"), (-1, "L")):
-    m = np.array([s, 1, 1.0])
-    SH, EL, WR = ARM + (0.0, 0, 0.01), np.array((0.25, -0.07, 0.47)), np.array((0.3, -0.15, 0.46))
-    k.add(f"arm{side}", tube(np.array([SH, EL, WR]) * m, [0.085, 0.072, 0.064]), GREY, f"arm{side}")
-    HC = np.array((0.31, -0.19, 0.46))
-    k.add(f"hand{side}", ell(HC * m, (0.06, 0.06, 0.06)), GREY, f"arm{side}")
-    claws("hand" + side, np.array((0.315, -0.235, 0.47)) * m, -1, f"arm{side}", spread=0.032, size=0.022, down=0.1)
-
-# Small plates of rock down the back (Rhyhorn's), their points running back
-def torso_normal(p):
-    q = (np.array(p) - TORSO_C) / TORSO_R ** 2
-    return unit(*q)
-for j, (c, d, l, w) in enumerate([((0, 0.15, 0.58), (0, 0.7, 0.7), 0.1, 0.08), ((0, 0.19, 0.46), (0, 0.6, 0.2), 0.1, 0.08),
-                                  ((0, 0.18, 0.34), (0, 0.8, -0.3), 0.09, 0.07)]):
-    rock_plate(f"back{j}", c, torso_normal(c), d, l, w, 0.035, 0.02, "body", tone=0.95 + 0.04 * (j % 2))
-
-# The cream belly and its dark ribs across it, painted round the body's front
-def belly(P):
-    a = np.abs(np.arctan2(P[:, 0], -(P[:, 1] - 0.02)))
-    top = 0.58 - 0.06 * (a / 1.0) ** 2
-    return inside(a - 1.05, 0.01) * inside(P[:, 2] - top, 0.004) * inside(0.24 - P[:, 2], 0.004) * (P[:, 1] < 0.08)
-def ribs(P):
-    return belly(P) * sum(inside(np.abs(P[:, 2] - z) - 0.0045, 0.0025) for z in (0.31, 0.38, 0.45, 0.52))
-k.paint(belly, CREAM, on=["torso", "chest", "hips"])
-k.paint(ribs, RIB, on=["torso", "chest", "hips"])
+GAPE = ell(HC + (0, -0.168, -0.095), (0.19, 0.135, 0.043), rot=(17, 0, 0))
 
 
-# --- the eyes: Rhyhorn's, red with a dark pupil, under the lid sloping down to the snout (scowling) ---------------
-CI, CP, CS, CK, LID = srgb(IRIS), srgb(PUPIL), srgb(SCLERA), srgb(INK), srgb(GREY)
-def eye(u, v):
-    c = np.tile(CI, (len(u), 1))
-    c[(u > 0.42) & (u * u + v * v > 0.5 ** 2)] = CS                 # a sliver of white at the back corner alone
-    c[((u + 0.15) / 0.3) ** 2 + ((v + 0.08) / 0.4) ** 2 < 1] = CP
-    c[((u + 0.02) / 0.14) ** 2 + ((v - 0.12) / 0.14) ** 2 < 1] = (1, 1, 1)
-    c[u * u + v * v > 0.8 ** 2] = CK
-    edge = 0.35 + 0.35 * u                               # the lid slopes down toward the snout (u inward is -)
-    c[v > edge + 0.13] = LID
-    c[np.abs(v - edge) <= 0.13] = CK
+def clean_lips(b, ob):
+    """The kit colours a voxel round a carved hollow: outside the mouth itself the hide takes its own colour back."""
+    c, r, a = HC + (0, -0.168, -0.095), np.array([0.19, 0.135, 0.043]), math.radians(17); n = len(b.k.surfaces[b.k.name][0]); me = ob.data
+    V = np.array([v.co[:] for v in me.vertices[:n]]) - c; V = np.stack([V[:, 0], V[:, 1] * math.cos(a) + V[:, 2] * math.sin(a), V[:, 2] * math.cos(a) - V[:, 1] * math.sin(a)], 1)
+    q = np.linalg.norm(V / r, axis=1); d = q * (q - 1) / (np.linalg.norm(V / r ** 2, axis=1) + 1e-9); m = inside(d - 0.0035, 0.002)[:, None]
+    C = srgb(GREY) * (1 - m) + srgb(MOUTH) * m; data = me.color_attributes["Color"].data; near = np.abs(d) < 0.03
+    for l in me.loops:
+        if l.vertex_index < n and near[l.vertex_index]:
+            o = data[l.index].color
+            if o[0] > o[1] * 1.12 or m[l.vertex_index] > 0.5:
+                data[l.index].color = (*C[l.vertex_index], 1)
+
+
+# ---- the head -------------------------------------------------------------------------------------------------------------
+def add_head(b):
+    A = lambda n, s, c=GREY, **kw: b.add(n, s, c, "head", **kw)
+    A("skull", ell(HC + (0, 0.01, 0.015), (0.138, 0.14, 0.12), deform=boxy(2.3)))
+    A("snout", tube([HC + (0, -0.06, 0.0), HC + (0, -0.13, -0.022), HC + (0, -0.195, -0.044)], [0.108, 0.092, 0.07], seg=22))
+    A("lip", ell(HC + (0.052, -0.135, -0.045), (0.052, 0.085, 0.036), rot=(12, 0, 0)), mirror=True)
+    A("cheek", ell(HC + (0.092, -0.01, -0.075), (0.056, 0.095, 0.09)), mirror=True)
+    A("jaw", ell(HC + (0, -0.088, -0.15), (0.106, 0.128, 0.043), rot=(12, 0, 0), deform=boxy(2.5)))
+    A("chin", ell(HC + (0, -0.163, -0.164), (0.07, 0.056, 0.036)))
+    A("brow", tube([HC + (0.028, -0.15, 0.036), HC + (0.075, -0.13, 0.052), HC + (0.118, -0.07, 0.078)], [0.014, 0.022, 0.018]), mirror=True)
+    A("gape", GAPE, MOUTH, carve=True)
+    A("tongue", ell(HC + (0, -0.105, -0.122), (0.064, 0.092, 0.02), rot=(12, 0, 0), sub=3), TONGUE, fuse=False, surface="skin")
+    A("ear", blade([HC + (0.075, 0.005, 0.075), HC + (0.094, 0.018, 0.145), HC + (0.118, 0.052, 0.215), HC + (0.138, 0.09, 0.262)], [0.05, 0.043, 0.026, 0.004], (0.35, -0.85, 0.3), 0.5), mirror=True)
+    A("crest", blade([HC + (0, 0.02, 0.095), HC + (0, -0.085, 0.142), HC + (0, -0.185, 0.182)], [0.066, 0.046, 0.006], (0, 0.3, 1), 0.55))
+    b.paint(lambda P: 0.75 * inside(np.linalg.norm((np.abs(P) * (1, 0, 1) + P * (0, 1, 0) - (HC + (0.098, -0.03, 0.135))) * (1, 0.35, 0.5), axis=1) - 0.022, 0.012) * (P[:, 1] < HC[1] + 0.055), GREYDK, on=["ear"])
+    # nostrils, a fang at each corner of the lip and a small one beside the snout's tip
+    for s in (1, -1):
+        A(f"nostril{s}", ell(HC + (0.024 * s, -0.252, -0.052), (0.0095, 0.007, 0.0065), rot=(0, 25 * s, 0), sub=2), INK, fuse=False)
+        for j, (p, L) in enumerate((((0.084, -0.142, -0.056), 0.036),)):
+            o = HC + np.array(p) * (s, 1, 1); A(f"fang{s}{j}", outward(tube([o + (0, 0, 0.012), o - (0, 0, L * 0.5), o - (-0.002 * s, -0.004, L)], [0.0125, 0.0095, 0.0015], seg=9, per=3)), "#ECEFEC", fuse=False, surface="shell")
+
+
+FRILL = [(-0.03, -0.075), (-0.03, 0.065), (0.022, 0.078), (0.052, 0.118), (0.066, 0.078), (0.112, 0.098), (0.1, 0.052), (0.142, 0.032), (0.1, 0.004), (0.122, -0.04), (0.072, -0.038), (0.052, -0.085), (0.02, -0.06)]
+
+
+def add_rocks(b):
+    """The torn frill at each side of the nape and the plates down the spine: stone, flat of face."""
+    V, F = slab(FRILL, HC + (0.112, 0.06, -0.012), (0.84, 0.54, 0.06), (0, 0.1, 1), 0.022)
+    r = np.linalg.norm(V - (HC + (0.112, 0.06, -0.012)), axis=1); b.add("frill", (V, F), None, "head", tint=ramp(np.clip(r / 0.13, 0, 1), [(0, GREYDK), (0.5, GREY), (1, GREYLT)]), fuse=False, mirror=True, surface="shell")
+    for i, (y, z, d, L, w) in enumerate(((0.13, 0.555, (0, 0.75, 0.66), 0.085, 0.055), (0.185, 0.455, (0, 0.88, 0.48), 0.095, 0.062), (0.2, 0.345, (0, 0.93, 0.36), 0.08, 0.055))):
+        p, d = np.array([0, y, z]), unit(*d); u = unit(*np.cross((1, 0, 0), d))
+        P = [p - d * 0.03 + (x, 0, 0) + u * v for x, v in ((-w * 0.6, 0), (w * 0.6, 0), (0, w), (0, -w), (-w * 0.45, w * 0.6), (w * 0.45, w * 0.6), (-w * 0.45, -w * 0.6), (w * 0.45, -w * 0.6))] + [p + d * L + u * w * 0.55, p + d * L * 0.55 + (w * 0.22, 0, 0), p + d * L * 0.55 - (w * 0.22, 0, 0)]
+        V, F = hull(P, merge=4); C = np.zeros((len(V), 3))
+        for f in F:
+            n = unit(*np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]])); C[f] = ramp([n @ unit(0.3, -0.2, 0.9)], [(-0.8, GREYDK), (0.2, GREY), (1, GREYLT)])[0]
+        b.add(f"spine{i}", (V, F), None, "body", tint=C, fuse=False, surface="shell")
+
+
+def turned(L, R, C, seg):
+    """A round body along the line L, a radius and a colour a station; its ends drawn to points."""
+    T_, X, Y = frames(L); a = np.linspace(0, 2 * math.pi, seg, endpoint=False); V = np.concatenate([(L[:, None] + R[:, None, None] * (np.cos(a)[None, :, None] * X[:, None] + np.sin(a)[None, :, None] * Y[:, None])).reshape(-1, 3), L[:1], L[-1:]]); n = len(L)
+    F = [[i * seg + j, i * seg + (j + 1) % seg, i * seg + seg + (j + 1) % seg, i * seg + seg + j] for i in range(n - 1) for j in range(seg)] + [[n * seg, (j + 1) % seg, j] for j in range(seg)] + [[n * seg + 1, (n - 1) * seg + j, (n - 1) * seg + (j + 1) % seg] for j in range(seg)]
+    return outward((V, F)), a
+
+
+def add_horn(b, long=1.0, wide=1.0):
+    """The drill: a cone with one dark thread cut round it from root to point."""
+    p, d = HC + (0, -0.192, 0.0), unit(0, -0.82, 0.57); L, r = 0.175 * long, 0.053 * wide; n, seg = 74, 30
+    t = np.linspace(0, 1, n); P = p + d * ((t * 1.18 - 0.18) * L)[:, None]; R = r * np.clip(1 - t, 0.012, 1) ** 0.82
+    (V, F), a = turned(P, R, None, seg); th = np.tile(a / (2 * math.pi), n); s = np.repeat(t, seg); q = np.abs(((s * 4.6 * long + th) % 1.0) - 0.5) * 2; cut = 1 - smoothstep(0.1, 0.26, q); cut[s > 0.93] = 0
+    ax = np.repeat(P, seg, 0); V[:-2] = ax + (V[:-2] - ax) * (1 - 0.09 * cut)[:, None]
+    C = srgb(DRILL)[None] * (1 - cut[:, None]) * np.interp(s, [0, 0.3, 1], [0.86, 1.0, 1.1])[:, None] + srgb(GROOVE)[None] * cut[:, None]
+    b.add("horn", (V, F), None, "head", tint=np.concatenate([C, C[:1], C[-1:]]), fuse=False, surface="shell")
+
+
+def add_tail(b):
+    """A cone of rings, each a little wider at its hind edge than the next one's root, dark where they meet."""
+    K = [(0, 0.05, 0.215), (0.015, 0.2, 0.2), (0.055, 0.31, 0.165), (0.13, 0.38, 0.165), (0.21, 0.4, 0.22), (0.28, 0.392, 0.305), (0.335, 0.375, 0.375)]
+    L = spline(K, n=97); t = np.linspace(0, 1, 97); R = np.interp(t, np.linspace(0, 1, 7), [0.145, 0.142, 0.116, 0.092, 0.07, 0.044, 0.008]); C = np.tile(srgb(GREY), (97, 1))
+    for i in range(1, 8):
+        c = 0.17 + 0.108 * i; j = int(round(c * 96))
+        if j > 93:
+            break
+        R[j] *= 0.95; C[j] = srgb(SEAM); R[j - 1] *= 1.02; R[j - 2] *= 1.018; C[j - 1] = srgb(GREYLT) * 0.94; C[j + 1] = srgb(GREYDK); C[j + 2] = srgb(GREYDK) * 0.5 + srgb(GREY) * 0.5
+        R[j - 1:j] = R[j - 1:j]
+    (V, F), a = turned(L, R, C, 28); C = np.repeat(C, 28, 0); C = np.concatenate([C, C[:1], C[-1:]])
+    b.add("tail", (V, F), None, "tail", tint=C, fuse=False, surface="shell")
+
+
+EYE = [(-1.0, -0.5), (-0.8, 0.02), (-0.2, 0.36), (0.45, 0.72), (0.95, 1.0), (1.0, 0.2), (0.72, -0.5), (0.1, -0.86), (-0.6, -0.84)]
+
+
+def look(u, v):
+    c = np.tile(srgb("#EFEDEA"), (len(u), 1)); d = np.hypot((u + 0.18) / 0.46, (v + 0.06) / 0.66)
+    c[d < 1] = srgb("#C3242C"); c[d < 0.52] = srgb("#2A0A10"); c[np.hypot((u - 0.02) / 0.15, (v - 0.22) / 0.17) < 1] = 1.0
     return c
-EYE_C, EYE_N, EYE_H = np.array([0.08, -0.19, 0.735]), unit(0.5, -0.82, 0.22), (0.034, 0.028)
-def eyes(state):
-    k.decal(EYE_C, EYE_N, EYE_H, eye_look(state, eye, LID, CK, line=0.16), up=(0, 0.2, 1), eps=0.005, rings=20,
-            segs=56, mirror=True)
 
 
-def finish(voxel=0.007, smooth=3):
-    """
-    Builds the body with the plates drawn flat-faced. The mesh's faces are the fused surface's, then the loose pieces'
-    in the order they were added, then the patches'.
-    """
-    loose = [(p["name"], len(p["F"])) for p in k.parts if not p["fuse"] and not p["carve"]]
-    body = k.build(voxel=voxel, smooth=smooth)
-    me = body.data
-    flags = np.ones(len(me.polygons), bool)
-    at = len(k.surfaces[k.name][1])
-    for name, count in loose:
-        if name in ROCKS:
-            flags[at:at + count] = False
-        at += count
-    me.polygons.foreach_set("use_smooth", flags.tolist())
-    return body
+def rhydon(src, out, horn=(1.0, 1.0)):
+    k = Kit(src, coat="shell"); b = g.Bird(k)
+    add_body(b); add_scutes(b); add_claws(b); add_head(b); add_rocks(b); add_horn(b, *horn); add_tail(b)
+    clean_lips(b, b.build(voxel=0.0088, smooth=4, band=0.006, wband=0.035))
+    p, n = HC + (0.083, -0.12, 0.006), unit(0.62, -1, 0.1)
+    eyes5(b, k.name, [(p * (s, 1, 1), n * (s, 1, 1)) for s in (1, -1)], (0.034, 0.028), EYE, look, GREY, INK, rim=INK, rimwide=1.17, cut=(0.12, 0.5), shut=1.0, lw=0.22)
+    k.export(out)
 
 
-finish(voxel=0.0075)
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    rhydon(*args())
