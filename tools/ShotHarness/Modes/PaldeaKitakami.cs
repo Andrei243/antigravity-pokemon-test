@@ -204,7 +204,13 @@ partial class Harness
                 Frames(20);
             }
             if (!battle) return;
-            for (int f = 0; f < 1500 && game.State != GameState.Battle; f++) Frames(1);
+            for (int f = 0; f < 1500 && game.State != GameState.Battle; f++)
+            {
+                // (a line still up is read on)
+                if (f % 40 == 39 && game.State == GameState.Dialogue) InputManager.Feed(ActionFrame.Press(GameAction.Confirm));
+                Frames(1);
+                InputManager.Feed(null);
+            }
             if (game.State != GameState.Battle) { Console.WriteLine($"  !! {shot}: no battle, {game.State}"); return; }
             ToMainMenu(game.Battle!);
             Shot(shot + "_battle");

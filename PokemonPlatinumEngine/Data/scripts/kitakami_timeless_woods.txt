@@ -60,6 +60,8 @@ script TheBear
   if flag FLAG_DAILY_PALDEA_BLOODMOON end
   scene "The red moon"
   letterbox on
+  setflag FLAG_PALDEA_BLOODMOON_OUT
+  show moon_bear
   camera look bloodmoon_spot 1.2
   text "The fog in the clearing is red at its middle. Then it opens an eye."
   effect mist at bloodmoon_spot 1.5
@@ -68,6 +70,8 @@ script TheBear
   camera release 0.5
   setflag FLAG_DAILY_PALDEA_BLOODMOON
   wildbattle "Ursaluna-Bloodmoon" 70
+  hide moon_bear
+  clearflag FLAG_PALDEA_BLOODMOON_OUT
   if result == 3 goto Caught
   text "The red went out of the fog. It will be back another night."
   endscene

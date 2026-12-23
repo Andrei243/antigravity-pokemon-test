@@ -29,7 +29,7 @@
   ],
   "people": [
     { "name": "kitakami_iwao", "at": [-78, 6.92, -91], "yaw": 60, "trainer": "paldea_hiker_iwao", "sight": {"length": 8, "angle": 50}, "lines": ["Shout in here and the gorge shouts back! Battle in here and it cheers!", "Hear that? It's cheering for you."] },
-    { "name": "gorge_woman", "at": [-62, 7.26, -98.6], "yaw": 30, "look": "hiker", "displayName": "Hiker", "lines": ["Fell-horn, for the rock up there. They say it was an ogre's horn once. They say that of every pointed thing in this valley."] },
+    { "name": "gorge_woman", "at": [-47, 7.65, -104.4], "yaw": 30, "look": "hiker", "displayName": "Hiker", "lines": ["Fell-horn, for the rock up there. They say it was an ogre's horn once. They say that of every pointed thing in this valley."] },
     { "name": "fezandipiti_gorge", "at": [-66, 7.14, -97.5], "yaw": 60, "species": "Fezandipiti", "displayName": "Fezandipiti", "size": 1.6, "shownBy": "FLAG_PALDEA_LOYAL_THREE_LOOSE", "hiddenBy": "FLAG_PALDEA_FEZANDIPITI_BEATEN", "script": "Fezandipiti" },
     { "name": "fezandipiti_back", "at": [-66, 7.14, -97.5], "yaw": 60, "species": "Fezandipiti", "displayName": "Fezandipiti", "shownBy": "FLAG_PALDEA_LOYAL_THREE_BACK", "hiddenBy": "FLAG_PALDEA_FEZANDIPITI_CAUGHT", "script": "FezandipitiAgain" }
   ],

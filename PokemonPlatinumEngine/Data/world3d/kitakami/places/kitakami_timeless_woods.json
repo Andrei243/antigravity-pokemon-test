@@ -4,7 +4,7 @@
   "markers": [
     { "name": "timeless_woods_south", "at": [88, 5.24, -14], "yaw": 180 },
     { "name": "timeless_woods_middle", "at": [100, 5.75, -54], "yaw": 180 },
-    { "name": "bloodmoon_spot", "at": [100, 6.4, -88], "yaw": 0 }
+    { "name": "bloodmoon_spot", "at": [101.5, 6.2, -75], "yaw": 0 }
   ],
   "triggers": [
     { "name": "bear_sign_1", "cylinder": {"at": [98, -46], "radius": 3, "bottom": 3.6, "top": 10.6}, "script": "SignOne", "var": "VAR_PALDEA_BLOODMOON", "value": 1 },
@@ -64,7 +64,8 @@
   "people": [
     { "name": "woods_woman", "at": [86, 5.32, -18], "yaw": 150, "look": "lady", "displayName": "Woman", "lines": ["Keep to the path. It isn't that the woods are wicked. It's that they all look like the same tree."] },
     { "name": "kitakami_kaede", "at": [98.5, 6.05, -66], "yaw": 10, "trainer": "paldea_bug_catcher_kaede", "sight": {"length": 8, "angle": 50}, "lines": ["Shh! You've scared off a beetle as big as my head! Make it up to me!", "It's back! It came to watch!"] },
-    { "name": "perrin", "at": [90.5, 5.3, -20], "yaw": 300, "look": "perrin", "displayName": "Perrin", "script": "Perrin" }
+    { "name": "perrin", "at": [90.5, 5.3, -20], "yaw": 300, "look": "perrin", "displayName": "Perrin", "script": "Perrin" },
+    { "name": "moon_bear", "at": [101.5, 6.2, -75], "yaw": 0, "species": "Ursaluna-Bloodmoon", "displayName": "Ursaluna", "size": 1.3, "shownBy": "FLAG_PALDEA_BLOODMOON_OUT", "lines": ["It looks at you with one red eye, and waits."] }
   ],
   "groves": [
     { "name": "the Timeless Woods, east", "polygon": [[98, -24], [140, -24], [147, -60], [144, -108], [126, -138], [92, -144], [82, -114], [102, -88], [107, -54], [97, -32]], "spacing": 7, "fill": 0.85, "pines": 0.25, "size": [1.1, 1.7], "seed": 1041, "trunks": true },

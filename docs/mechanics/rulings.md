@@ -14506,6 +14506,46 @@ The Teal Mask's valley, Paldea's second open map. Plan 34's decisions stay at th
 - **Weather** is the valley's own `calendar.json`, a table of ours: the low places share one sky with its rains in June, the Timeless Woods keep fog, the heights have snow in winter.
 - **The songs** are Paldea's own by what a place is (Cortondo's in the town, the provinces' in the wilds) until the second session writes the valley's.
 - **`Objectives`** 860 to 863 are read from `VAR_PALDEA_KITAKAMI` and stored by no script, so a Champion who rides past Area Zero's or Starfall Street's still has those first.
+## Kitakami's tale (2026-12-23, plan 34 · PD10, its second session)
+
+On the beats of Scarlet and Violet's Teal Mask as they are publicly described, in our own words, with our own places, teams and
+numbers. Every choice here is **decided here, for the user to confirm**:
+
+- **One count.** `VAR_PALDEA_KITAKAMI` goes on from 4 to 16 (`kitakami_mossui_town.txt`'s header); a save of the first session
+  stands at 4 or under and goes on by itself, with no story version: Kieran by the well has his route the next time he is
+  spoken to. The objectives (864 to 873) are read from the count and none is stored.
+- **Kieran waits at each board**, shown by a flag at a time, where the original walks him beside the player: an open map has no
+  companion yet. His second battle, at the Barrens' board, may be lost; the third (with the mask, at the stones) and the
+  fourth (at the den) are lost as anywhere and asked again.
+- **The festival** is played whenever Carmine has lent something to wear and the hall's court is come to: the light is held at
+  half past seven in the evening for the scene (`lighting`), and the clock's comes back after it. From then on the
+  festival's people and its stall stay. **Mask, jacket**: a Mask Festival Jacket and Headband of ours go into the
+  wardrobe; a mask to wear waits for the character kits to have a face piece (there is none).
+- **The stall's game** is plan 42 · PS9's berry race with the valley's own three players (`LinkGames`' room `kitakami`), lent
+  Dodrio and all, where the original pops balloons from a ride. Its berries are the stall's own.
+- **The mask's shard** is a flag of the count and no item. A Milotic of level 66 keeps the pool, may be caught, and lets the
+  shard go when beaten; run from, it is met again.
+- **Okidogi, Munkidori and Fezandipiti** are fought first as Titans are (`titan`: level 68, one aura each, not to be caught) in
+  Paradise Barrens, Wistful Fields and Fellhorn Gorge, in any order, alone: the original's Ogerpon fights beside the
+  player, ours claps from the rocks. After Ogerpon they are back at the same spots, level 70, once a day each until caught.
+- **Ogerpon's trial** is four battles in a row without a rest: the Wellspring, Hearthflame and Cornerstone Masks as Titans, each
+  raising its own mask's stat, then the Teal Mask at level 70, to be caught and not run from. Beaten there, she waits and only
+  that last battle is asked again. Caught, her three masks go into the bag. No battle of hers opens Terastallized: a wild Pokémon
+  can't outside a crystal's raid.
+- **Kieran leaves the valley** angry, for a school with stronger people in it (PD11's), and Carmine battles once a day in the square.
+- **The bear with the red moon.** Perrin asks for three signs of it along the Timeless Woods' path; then the Bloodmoon Ursaluna, level
+  70, comes out onto the path after dark, once a night until caught. The original asks for 150 of the valley's Pokédex caught first
+  and a hunt with a camera; ours asks for the walk with Kieran to have begun.
+- **The valley's Pokédex** (200 species) is handed over with Briar's exercise (`laterDexes`, `FLAG_PALDEA_KITAKAMI_POKEDEX`), or by Kieran's
+  route to a save already past it, and never by the crossing; its diploma is its own and Paldea's doesn't wait for it.
+- **Its Town Map** is Paldea's: the valley's twelve by twelve cells stand past the mainland's east edge with open sea between, though it is a
+  valley, since the bus, the train and the flight come from far away. Fly lands in Mossui Town's square, once the town has been come to.
+- **What the evolutions ask**: a Syrupy Apple from the apple stall, once for nothing and then sold beside the Sweet and Tart ones, and the
+  two Teacups from a potter in the shop. A curio seller beside her has the evolution stones, the Linking Cord, the Razor Claw and Fang and
+  the Reaper Cloth, so that every species of the valley's Pokédex can be had in Paldea.
+- **The songs**: the town's, the wilds' and the festival's are the valley's own; Infernal Pass, the Timeless Woods and the Crystal Pool keep
+  Paldea's. Ogerpon and the three have had battle themes of their own since plan 05.
+
 ## The Isle of Armor's story (2026-12-22, plan 33 · GL8, its second session)
 
 On the beats of Sword and Shield's expansion as they are publicly described, in our own words, with our own rooms, teams and

@@ -13,7 +13,7 @@ label Walk
   faceto kieran_barrens player
   speaker "Kieran"
   say "I won! Well, I had a head start. And a shortcut. This is the last one."
-  text "The third board: a road full of lanterns, a village in masks, and an ogre that passes by. Under the paint, two older figures are holding hands."
+  text "The third board: the ogre's green mask between two apple boughs, for the festival. Under the paint, two older figures are holding hands."
   say "See the old picture under there? Grandpa says it's a crack. It's got fingers."
   say "That's all three! Nobody's ever done the walk with me before. Sis always gets bored at the first one."
   say "I've been training since the square. Would you... again? I want to see how close I've got."
@@ -46,7 +46,7 @@ script Okidogi
   camera look okidogi_spot 1
   cry "Okidogi"
   effect ripple at okidogi_spot 1
-  text "Okidogi stands in the sand with the red mask pushed up on its brow, digging a hole as deep as a well for no reason at all."
+  text "Okidogi has been digging in the sand for no reason at all, and stops to see who's looking. The red mask must be in there somewhere."
   text "It sees {player}. The muscles on its back stand up one after another, and its chain begins to glow."
   letterbox off
   camera release 0.5

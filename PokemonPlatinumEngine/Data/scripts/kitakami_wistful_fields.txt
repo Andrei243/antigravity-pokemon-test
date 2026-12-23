@@ -9,12 +9,12 @@ script Munkidori
   camera look munkidori_spot 1
   cry "Munkidori"
   effect ripple at munkidori_spot 1
-  text "Munkidori sits on nothing, a hand's breadth over the flowers, admiring the blue mask in a puddle."
+  text "Munkidori stands among the flowers with a hand to its chin, thinking how clever it is. The blue mask is lying in a puddle, forgotten."
   text "It doesn't turn round. It only smiles at {player}'s reflection, and every flower in the field bends the same way."
   letterbox off
   camera release 0.5
   wildbattle "Munkidori" 68 titan spattack
-  text "Munkidori fell the hand's breadth, and it hurt its pride most. The mask of the spring floated up out of the puddle by itself."
+  text "Munkidori sat down among the flowers, and it hurt its pride most. The mask of the spring floated up out of the puddle by itself."
   text "Something small splashed through the reeds, laughing."
   setflag FLAG_PALDEA_MUNKIDORI_BEATEN
   hide munkidori_fields

@@ -13,7 +13,7 @@ label Walk
   faceto kieran_pass player
   speaker "Kieran"
   say "It's hot in here, isn't it? The second one. Go on, go on!"
-  text "The second board: an ogre with four masks, of leaf, of spring, of hearth and of stone, and three friends carrying three of them home."
+  text "The second board: one small ogre at the foot of the mountain. It had four masks, it says, of leaf, of spring, of hearth and of stone, and the three friends carried three of them home."
   say "The three they carried back are in Kitakami Hall. Nobody ever says what the ogre did after that. Whether it was cold."
   faceto kieran_pass ogres_den
   say "That cave over there's its den, they say. I leave it apples. Well, I leave the cave apples."

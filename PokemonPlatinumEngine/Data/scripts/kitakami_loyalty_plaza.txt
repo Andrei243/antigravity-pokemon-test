@@ -18,7 +18,7 @@ label Walk
   faceto kieran_plaza player
   speaker "Kieran"
   say "You're here! This is the first one. I know it by heart, but... you read. I like hearing people read it."
-  text "The first board: an ogre in a green mask, a village with its doors shut, and three friends who fell where they stood."
+  text "The first board: three friends, painted blue, gold and red, over a village with its doors shut. They stood against the ogre, it says, and fell where they stood."
   say "Okidogi, Munkidori and Fezandipiti. The Loyal Three. Everybody bows to the stones when they go by."
   say "I bow too. But I always think... it was one against three. And it was only wearing a mask."
   emote kieran_plaza dots
