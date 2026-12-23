@@ -102,6 +102,16 @@ internal sealed class CharacterStyle
     /// </summary>
     public bool Jacket, Buttoned;
 
+    /// <summary>
+    /// The new shapes (plan 47 · WD4; style guide, "The new shapes"): a hood lying down on the back, in the collar's place,
+    /// on a hoodie (alone) or a parka (with the next); a coat that ends at the top of the thighs, zipped unless it is
+    /// <see cref="Buttoned"/>; and boots to just under the knee, over the trousers' legs.
+    /// </summary>
+    public bool Hood, ShortCoat, Boots;
+
+    /// <summary>A pullover with a hood: a ribbed hem and cuffs, a pocket across the front and two cords.</summary>
+    public bool Hoodie => Hood && !ShortCoat && !Coat && !Robe;
+
     /// <summary>What the person holds (plan 11 · C3), in its own colour or the thing's.</summary>
     public HeldProp Holds;
     public Color? PropColor;
@@ -234,7 +244,13 @@ internal sealed class CharacterStyle
                     s.Accent = g.Accent != null ? ColorOf(g.Accent) : s.Top;
                     (s.Coat, s.ShortSleeves, s.Stripes, s.Scarf, s.Tie) = (g.Coat, g.ShortSleeves, g.Stripes, g.Scarf, g.Tie);
                     // A tie hangs on a shirt: the boy's own jacket, which stays his under every other top, would zip through it
-                    if (g.Tie) s.Jacket = false;
+                    // (and any of WD4's shapes puts it off too, or it would band their cuffs and flap their pockets)
+                    if (g.PutsOffAJacket) s.Jacket = g.Jacket;
+                    (s.Robe, s.Hood, s.ShortCoat) = (g.Robe, g.Hood, g.ShortCoat);
+                    if (g.Buttoned || g.ShortCoat) s.Buttoned = g.Buttoned;
+                    // A vest is the garment's colour, and the shirt under it the accent's
+                    s.Vest = g.Vest ? s.Top : null;
+                    if (g.Vest) s.Top = s.Accent;
                     s.TopPiece = CharacterFiles.PieceOf(g);
                     break;
                 case Core.ClothingSlot.Bottoms:
@@ -244,6 +260,7 @@ internal sealed class CharacterStyle
                 case Core.ClothingSlot.Shoes:
                     s.Shoes = ColorOf(g.Color ?? "#404040");
                     s.Sole = g.Accent != null ? ColorOf(g.Accent) : null;
+                    s.Boots = g.Boots;
                     break;
                 case Core.ClothingSlot.Bag:
                     s.Bag = g.IsNothing ? null : ColorOf(g.Color!);

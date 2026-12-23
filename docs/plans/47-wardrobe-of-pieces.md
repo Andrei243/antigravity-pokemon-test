@@ -565,13 +565,58 @@ an olive (`#767c46`). The twelve rows are on `motostoke` and `mesagoza` (24 rows
 which the game draws where they are built, end cleanly.
 Carpathia's two regional shapes, the embroidered blouse and the fur hat, are plan 46 · CP24's and not touched.
 
+## WD4, first session: tops and boots, for the user to look at (2026-12-24)
+
+**The split.** The proposal counted a floor's owed rows and never wrote them, so what each of the 97 is was settled here,
+from each floor's theme and what it lacks. **WD4 is split by slot**: this session is every top and the boots, **73 rows**;
+the second is the two bags and the long skirt, **24 rows**.
+
+| Counter | Owed | First session | Second session |
+|---|---|---|---|
+| Veilstone | 16 | 13: 3 hoodies, 3 parkas, 3 boots, 2 buttoned coats, 2 vests | 3 shoulder bags |
+| Celadon | 10 | 7: 3 hoodies, 2 boots, 2 jackets | 2 waist bags, 1 shoulder bag |
+| Goldenrod | 11 | 10: 3 hoodies, 2 boots, 3 robes, 2 vests | 1 shoulder bag |
+| Lilycove | 8 | 5: 2 hoodies, 1 parka, 2 vests | 2 long skirts, 1 shoulder bag |
+| Mall Nine | 12 | 12: 4 hoodies, 4 buttoned coats, 4 boots | |
+| Couture | 11 | 6 short coats | 5 long skirts |
+| Island Wear | 6 | | 6 totes and waist bags |
+| The clothier | 5 | 5 robes | |
+| Motostoke | 9 | 9: 2 hoodies, 2 parkas, 2 boots, 3 buttoned coats | |
+| Mesagoza | 9 | 6: 3 boots, 3 vests | 3 shoulder bags |
+| **All** | **97** | **73** | **24** |
+
+- **The four fields** of shapes the kits had (`jacket`, `buttoned`, `vest`, `robe`: 28 rows) and **three modelled shapes**
+  (`hood`, `shortCoat`, `boots`: 45 rows), in both sculpting kits and both Blender scripts; a hood on a short coat is the
+  parka, a short coat with buttons the tailored coat. Style guide, "The new shapes"; `docs/data-files.md`, "Clothes".
+- **The files' new pieces**: `top.Hoodie`, `top.ShortCoat`, `extra.Hood`, `extra.Cords`, `extra.Zip`, `extra.ShortButtons`,
+  `shoes.Boots`. Files built before this day lack them, so a look in one of these is sculpted by the kits until
+  `tools/dev/people.sh --here` is run again; every other look is made from them as before.
+- **Nothing sells one.** The 73 rows are `clothes.json`'s `proposed`, under the counter that would sell each, known by id
+  and in no counter, script, set or wardrobe (`ClothingFloorTests.TheNewShapesWaitForTheUsersWord`). Their Romanian names
+  come with the yes, as `RomanianLastNamesTests` asks of a garment that is sold.
+- **Rows sold today are what they were**: the Forest Hoodie is still a zipped jacket and the Black Boots still shoes.
+- **The boards**: the harness's `wardrobe` mode, `wd16` to `wd21` on the chibi players and `wdg16` to `wdg21` on the grown
+  (`WARDROBE_KIT=grown`), the row above as the kit sculpts it and the row under it as the files make it: each shape from
+  four sides (`_16_shape_*`), a hood under long hair and a backpack (`_17_hoods_behind`), boots with shorts, trousers, a
+  skirt and a coat (`_18_boots_under`), all 73 rows in their colours by counter (`_19_rows_*`), in motion (`_20_*`) and as
+  the field's sprites (`_21_field_*`).
+
+**The questions for the user** (looking at those boards):
+
+1. **Each shape, yes or what to change**: the hoodie, the parka, the short tailored coat, the boots, the buttoned coat, the
+   vest, the robe, the jacket.
+2. **The hood is always down** and **boots are always over the trouser leg**: right?
+3. **The 73 rows' names, colours and prices**: yes, or which to change?
+4. **The Forest Hoodie** (sold since the first boutique, and in the introduction's Trail Set) and the **Black Boots**: do they
+   take the new shapes on the same yes, or stay as they are?
+
 ## Status
 
 - [~] Decisions 3 and 4 answered 2026-12-01 at their defaults (the plain look unchanged until WD3's gate; the chibi player first). Decisions 1 and 2 answered and the face decided (2026-11-13: route b, everyone, a modelled face); 5 answered 2026-11-22 (all six new garments, no new slots, a lot more clothing); 3 and 4 open
 - [~] WD1 · The reader, the format and both kits' files built behind "no file, no change" (2026-11-13); the boards approved 2026-12-14; the files are built at release
 - [x] WD2 · Every garment of today as a piece (2026-12-22; "WD2 as built"; the boards wait for the user's eye with WD3's gate)
 - [ ] WD3 · The switch thrown
-- [ ] WD4 · New shapes
+- [~] WD4 · New shapes: the first session built (every top's shape and the boots, 73 of the 97 owed rows, 2026-12-24), **waiting for the user's look at its boards; nothing sells one**. The second session: the shoulder bag, the waist bag and tote, the long skirt (24 rows)
 - [ ] WD5 · The grown player
 - [ ] WD6 · Optional
 - [~] WD7 · The clothing floors: **WD7a built** (the grid stores, 2026-12-06; the floors made each their own in a second sitting, 2026-12-16; its 60 placements wait for the user), **WD7b built** (the drawn stores and the mall, 2026-12-06; its 60 placements wait for the user), **WD7c's first sitting built** (Motostoke's and Mesagoza's boutiques, the thirty garments over Galar and Paldea, the garments' names in Romanian, 2026-12-23; its 30 placements wait for the user), **WD7c's second sitting built** (the flat cap and the uniform shirt with its tie, sold in Motostoke and Mesagoza since the user's yes of 2026-12-23) (**answered 2026-12-01**: the eleven questions at their defaults, and about 15 more garments to every region scattered in its land as gifts and finds, [ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md); proposal written 2026-11-22, [WD-clothing-floors.md](decisions/WD-clothing-floors.md); its questions answered)
