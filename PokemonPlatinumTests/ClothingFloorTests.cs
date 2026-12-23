@@ -40,10 +40,10 @@ public class ClothingFloorTests
         ("Motostoke_Boutique", "motostoke", "galar", "motostoke"), ("Mesagoza_Boutique", "mesagoza", "paldea", "mesagoza")
     };
 
-    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Lazy<OpenMap>> OpenMaps = new();
+    private static readonly Held<System.Collections.Concurrent.ConcurrentDictionary<string, Lazy<OpenMap>>> OpenMaps = new(() => new());
 
     /// <summary>An open land's own map (its first folder's), read once.</summary>
-    private static OpenMap OpenOf(string region) => OpenMaps.GetOrAdd(region, id => new Lazy<OpenMap>(() =>
+    private static OpenMap OpenOf(string region) => OpenMaps.Value.GetOrAdd(region, id => new Lazy<OpenMap>(() =>
         OpenRegions.Load(RegionDatabase.All.Single(r => r.Id.Equals(id, StringComparison.OrdinalIgnoreCase))).Single(m => m.Name.Equals(id, StringComparison.OrdinalIgnoreCase)))).Value;
 
     /// <summary>The drawn stores' floors of WD7b: the room, its stock and the way the player comes up or in.</summary>

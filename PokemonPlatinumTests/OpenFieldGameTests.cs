@@ -42,6 +42,8 @@ public class OpenFieldGameTests
         {
             Headless.PastTheOpening(engine);
             var game = engine.Drive;
+            // One frame first: what a day sets by itself (a festival's flag in its season) is set before the count begins
+            Run(engine, 1);
             var gridRow = StateHash.Of(game.Flow);
             Assert.Null(game.OpenField);
             Assert.False(engine.InOpenField);
