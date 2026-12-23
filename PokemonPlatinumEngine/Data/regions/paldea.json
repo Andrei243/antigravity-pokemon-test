@@ -7,9 +7,10 @@
   // described in Data/world3d/paldea and baked by tools/OpenWorldBake, its rooms grid maps behind their doors. It has no
   // grid overworld, so it names no "map"
   "field": "open",
-  // Scarlet and Violet's own Paldea Pokédex; the Kitakami and Blueberry Pokédexes are further ones their sessions add
-  // (plan 34 · PD10, PD11)
+  // Scarlet and Violet's own Paldea Pokédex; the Kitakami one is a further Pokédex the community centre's exercise hands
+  // over (plan 34 · PD10), as the Blueberry one will be (PD11)
   "dex": "paldea",
+  "laterDexes": [ { "dex": "kitakami", "flag": "FLAG_PALDEA_KITAKAMI_POKEDEX" } ],
   "nationalUnlock": "HallOfFame",
   // A new game begun here (--region Paldea) wakes in the player's room in Cabo Poco with nothing, and the academy's
   // director hands over the first Pokémon on the neighbours' terrace (plan 34 · PD1)
@@ -72,7 +73,7 @@
     { "id": 9, "area": "montenevera", "x": 0, "y": 0, "room": "Montenevera_PokemonCenter", "map": "Paldea" },
     { "id": 10, "area": "alfornada", "x": 0, "y": 0, "room": "Alfornada_PokemonCenter", "map": "Paldea" },
     { "id": 11, "area": "glaseado_mountain", "x": 0, "y": 0, "room": "Glaseado_PokemonCenter", "map": "Paldea" },
-    // Plan 34 · PD10: Mossui Town's community centre in Kitakami, whose caretaker sees to a team (no place of Fly's yet)
+    // Plan 34 · PD10: Mossui Town's community centre in Kitakami, whose caretaker sees to a team (Fly lands at the bus stop's square: PD10's second session)
     { "id": 12, "area": "kitakami_mossui_town", "x": 0, "y": 0, "room": "Kitakami_CommunityCenter", "map": "Kitakami" }
   ],
   // Plan 18 · W4 with plan 03 · D14's Paldea proposals (their question 1) and the level curve study: Scarlet and

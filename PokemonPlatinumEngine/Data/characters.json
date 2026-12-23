@@ -913,6 +913,8 @@
     "carmine": { "skin": "#f2d8c4", "hairColor": "#2a2430", "hair": "Long", "hat": "Headband", "hatColor": "#e8b83a", "top": "#2e3a5a", "accent": "#f0ece4", "bottom": "#2a2c3a", "shoes": "#c84a3a", "eyes": "#b8862a", "shorts": true, "jacket": true, "lashes": true, "build": "Adult", "height": 1.04 },
     "kieran": { "skin": "#f2d8c4", "hairColor": "#3a2f48", "hair": "Bowl", "top": "#2e3a5a", "accent": "#8a5ab0", "bottom": "#2a2c3a", "shoes": "#5a4a7a", "eyes": "#b8862a", "jacket": true, "build": "Adult", "height": 0.92 },
     "briar": { "skin": "#ecc8b0", "hairColor": "#d8b878", "hair": "Bun", "top": "#7a5a9a", "accent": "#f2ece0", "bottom": "#3a3446", "shoes": "#4a3a3a", "eyes": "#4a7a8a", "coat": true, "skirt": true, "lashes": true, "build": "Adult", "height": 1.06 },
+    // (PD10's second session) Perrin, the photographer in the Timeless Woods: a brown field coat and a plait the colour of moss
+    "perrin": { "skin": "#f0d4bc", "hairColor": "#6a7a4e", "hair": "Braids", "hat": "Beret", "hatColor": "#4a3a34", "top": "#8a6a48", "accent": "#e8dcc4", "bottom": "#3e4438", "shoes": "#4a3a30", "eyes": "#5a7a5a", "jacket": true, "build": "Adult", "height": 1.0 },
     // Plan 23 · Z21: the Lumiose era's first cast (our own designs): Zéphyrine, who keeps Hotel Z, silver hair in a bun, a
     // long plum coat with gold buttons over black; Taunie and Urbain, the era's young heroes (the one the player isn't is
     // the player's partner), she in a mint jacket and a white cap, he in a mustard hoodie with a green scarf; and the

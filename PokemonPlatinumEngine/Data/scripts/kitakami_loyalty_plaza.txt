@@ -1,9 +1,79 @@
-# Loyalty Plaza (plan 34 · PD10): the first of the three boards the valley's tale is painted on, read as it is come up to. The
-# tale in our own words, on the original's beats (docs/mechanics/rulings.md, "Kitakami"); the walk of the boards with Kieran
-# is PD10's second session's.
+# Loyalty Plaza (plan 34 · PD10): the first of the three boards the valley's tale is painted on, read as it is come up to,
+# with Kieran beside it on the walk of the boards; and the evening he brings the ogre's mask here and wakes the three the
+# stones were put up for. The tale in our own words, on the original's beats (docs/mechanics/rulings.md, "Kitakami's
+# tale"). VAR_PALDEA_KITAKAMI is kitakami_mossui_town.txt's count.
 
 
 script TaleBoard
+  if flag FLAG_PALDEA_KIERAN_AT_PLAZA goto Walk
   text "The first board: \"Long ago an ogre came down the mountain in a mask, and the village shut its doors.\""
   text "\"Three friends stood in its way. They fell where they stood, and the ogre fled. We gave them these stones, so that nobody would forget them.\""
+  if var VAR_PALDEA_KITAKAMI >= 16 goto Mended
+  end
+label Mended
+  text "A strip of fresh paper is pasted underneath, in a boy's careful hand: \"This isn't how it went. Ask at the house by the square.\""
+  end
+label Walk
+  scene "The first board"
+  faceto kieran_plaza player
+  speaker "Kieran"
+  say "You're here! This is the first one. I know it by heart, but... you read. I like hearing people read it."
+  text "The first board: three friends, painted blue, gold and red, over a village with its doors shut. They stood against the ogre, it says, and fell where they stood."
+  say "Okidogi, Munkidori and Fezandipiti. The Loyal Three. Everybody bows to the stones when they go by."
+  say "I bow too. But I always think... it was one against three. And it was only wearing a mask."
+  emote kieran_plaza dots
+  say "The next one's in Infernal Pass, round the west side of the mountain. Come on!"
+  walkto kieran_plaza plaza_west fast
+  hide kieran_plaza
+  clearflag FLAG_PALDEA_KIERAN_AT_PLAZA
+  setflag FLAG_PALDEA_KIERAN_AT_PASS
+  setvar VAR_PALDEA_KITAKAMI 5
+  endscene
+  end
+
+
+# Kieran, who heard through the door that he'd been lied to, with the mask he took: his third battle, and the stones
+script TheStones
+  scene "The three stones"
+  letterbox on
+  faceto kieran_stones player
+  faceto player kieran_stones
+  speaker "Kieran"
+  say "You met it. You met the ogre, and you all went quiet when I came in, and you told me it was nothing."
+  say "I put a candle out for it every night! Every night since I was six! And it dropped its mask for you."
+  say "If you're so strong, then come and take it off me."
+  letterbox off
+  battle kieran_stones as "paldea_kieran_3"
+  letterbox on
+  speaker "Kieran"
+  say "...Of course. Of course you win. You always win."
+  say "Take it, then! Take the mask! What did these three ever do for anybody? They just stood here and got bowed to!"
+  text "Kieran beat his fist on the middle stone. Something under the plaza beat back."
+  camera look plaza_stones 1
+  camera shake 0.6
+  effect ripple at plaza_stones 1.2
+  setflag FLAG_PALDEA_LOYAL_THREE_AT_PLAZA
+  effect burst at plaza_stones 1
+  show okidogi_plaza
+  show munkidori_plaza
+  show fezandipiti_plaza
+  cry "Okidogi"
+  text "Three shapes stand up out of the light, stretch as if after a long sleep, and look about them for something to take."
+  cry "Fezandipiti"
+  speaker "Kieran"
+  say "It's them. It's really them... W-wait! Where are you going?"
+  walkto okidogi_plaza plaza_east fast
+  hide okidogi_plaza
+  hide munkidori_plaza
+  hide fezandipiti_plaza
+  camera release 0.6
+  text "They were gone up Reveler's Road before the dust was down, straight for the lanterns of Kitakami Hall."
+  walkto kieran_stones plaza_west fast
+  hide kieran_stones
+  letterbox off
+  text "Kieran ran. The mended mask lay on the flags where he'd stood, not a scratch on it."
+  clearflag FLAG_PALDEA_LOYAL_THREE_AT_PLAZA
+  clearflag FLAG_PALDEA_KIERAN_AT_STONES
+  setvar VAR_PALDEA_KITAKAMI 12
+  endscene
   end

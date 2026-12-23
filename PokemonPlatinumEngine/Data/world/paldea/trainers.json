@@ -4223,5 +4223,199 @@
         "personality": 3371964242
       }
     ]
+  },
+  {
+    "id": "paldea_kieran_2",
+    "name": "Kieran",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 6700,
+    "party": [
+      {
+        "species": "Furret",
+        "level": 65,
+        "ivScale": 30,
+        "personality": 1793389247
+      },
+      {
+        "species": "Yanmega",
+        "level": 65,
+        "ivScale": 30,
+        "personality": 2217459084
+      },
+      {
+        "species": "Gliscor",
+        "level": 65,
+        "ivScale": 30,
+        "personality": 3232271573
+      },
+      {
+        "species": "Poliwrath",
+        "level": 66,
+        "ivScale": 30,
+        "personality": 1684737258
+      },
+      {
+        "species": "Dipplin",
+        "level": 67,
+        "ivScale": 30,
+        "personality": 3330276315
+      }
+    ]
+  },
+  {
+    "id": "paldea_kieran_3",
+    "name": "Kieran",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 6800,
+    "party": [
+      {
+        "species": "Shiftry",
+        "level": 66,
+        "ivScale": 30,
+        "personality": 3919390328
+      },
+      {
+        "species": "Yanmega",
+        "level": 66,
+        "ivScale": 30,
+        "personality": 2456953169
+      },
+      {
+        "species": "Gliscor",
+        "level": 66,
+        "ivScale": 30,
+        "personality": 1986334134
+      },
+      {
+        "species": "Probopass",
+        "level": 66,
+        "ivScale": 30,
+        "personality": 66615991
+      },
+      {
+        "species": "Poliwrath",
+        "level": 67,
+        "ivScale": 30,
+        "personality": 3334091300
+      },
+      {
+        "species": "Dipplin",
+        "level": 68,
+        "ivScale": 30,
+        "personality": 1147568525
+      }
+    ]
+  },
+  {
+    "id": "paldea_kieran_4",
+    "name": "Kieran",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 7000,
+    "party": [
+      {
+        "species": "Shiftry",
+        "level": 68,
+        "ivScale": 30,
+        "personality": 1529630530
+      },
+      {
+        "species": "Yanmega",
+        "level": 68,
+        "ivScale": 30,
+        "personality": 1628441427
+      },
+      {
+        "species": "Probopass",
+        "level": 68,
+        "ivScale": 30,
+        "personality": 209341584
+      },
+      {
+        "species": "Gliscor",
+        "level": 68,
+        "ivScale": 30,
+        "personality": 1522968969
+      },
+      {
+        "species": "Poliwrath",
+        "level": 69,
+        "ivScale": 30,
+        "personality": 389291406
+      },
+      {
+        "species": "Dipplin",
+        "level": 70,
+        "ivScale": 30,
+        "personality": 2886076847
+      }
+    ]
+  },
+  {
+    "id": "paldea_carmine_2",
+    "name": "Carmine",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 7000,
+    "party": [
+      {
+        "species": "Mightyena",
+        "level": 68,
+        "ivScale": 30,
+        "personality": 31433148
+      },
+      {
+        "species": "Leavanny",
+        "level": 68,
+        "ivScale": 30,
+        "personality": 3269940549
+      },
+      {
+        "species": "Morpeko",
+        "level": 68,
+        "ivScale": 30,
+        "personality": 4040721562
+      },
+      {
+        "species": "Mienshao",
+        "level": 68,
+        "ivScale": 30,
+        "personality": 766742987
+      },
+      {
+        "species": "Ninetales",
+        "level": 69,
+        "ivScale": 30,
+        "personality": 2044927400
+      },
+      {
+        "species": "Sinistcha",
+        "level": 70,
+        "ivScale": 30,
+        "personality": 2964127937
+      }
+    ]
   }
 ]

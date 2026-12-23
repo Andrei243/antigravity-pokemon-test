@@ -17,6 +17,24 @@
           "Nu face niciodată valuri. Am stat aici pe vijelie și tot n-a făcut. Nu-l mai pictez. Doar stau."
         ]
       }
+    },
+    "carmine_pool": {
+      "name": {
+        "en": [
+          "Carmine"
+        ],
+        "text": [
+          "Carmine"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Don't look at the drop. I'm not looking at the drop. Look at the water."
+        ],
+        "text": [
+          "Nu te uita în prăpastie. Eu nu mă uit în prăpastie. Uită-te la apă."
+        ]
+      }
     }
   },
   "signs": {}

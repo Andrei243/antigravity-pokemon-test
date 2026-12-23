@@ -42,6 +42,9 @@
     { "name": "a fence along the lane", "kind": "fence", "min": [100.8, 8.4, 75.0], "max": [101.2, 10.1, 85.0], "faces": "left" },
     { "name": "the orchard's stall", "kind": "marketStall", "min": [86.1, 7.7, 97.2], "max": [89.9, 10.4, 99.6], "faces": "up" }
   ],
+  "triggers": [
+    { "name": "crystal_kitakami_apple_1", "cylinder": {"at": [100, 92], "radius": 1.5, "bottom": 1, "top": 20}, "script": "CrystalKitakamiApple1" }
+  ],
   "zones": [
     {
       "name": "apple_hills_south",

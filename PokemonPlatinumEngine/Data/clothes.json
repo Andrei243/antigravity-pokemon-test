@@ -405,7 +405,10 @@
     { "id": "mirage_sneakers", "name": "Mirage Sneakers", "slot": "Shoes", "price": 1000, "color": "#e4c088", "accent": "#a86840", "found": "paldea", "description": "Sand-coloured sneakers, hard to see until you step on them." },
     { "id": "ore_dust_trousers", "name": "Ore Dust Trousers", "slot": "Bottoms", "price": 1000, "color": "#6c5c54", "found": "paldea", "description": "Heavy brown trousers with a glitter of ore in the seams." },
     { "id": "bamboo_grove_skirt", "name": "Bamboo Grove Skirt", "slot": "Bottoms", "price": 1000, "color": "#5c9468", "skirt": true, "found": "paldea", "description": "A green skirt that rustles as you walk." },
-    { "id": "glacier_backpack", "name": "Glacier Backpack", "slot": "Bag", "price": 1000, "color": "#a8d0e4", "accent": "#4c6c8c", "found": "paldea", "description": "An ice-blue backpack, stiff with frost at the straps." }
+    { "id": "glacier_backpack", "name": "Glacier Backpack", "slot": "Bag", "price": 1000, "color": "#a8d0e4", "accent": "#4c6c8c", "found": "paldea", "description": "An ice-blue backpack, stiff with frost at the straps." },
+    // Kitakami's Festival of Masks (plan 34 · PD10), lent by Carmine: our own cut and colours
+    { "id": "masks_jacket", "name": "Mask Festival Jacket", "slot": "Top", "price": 1000, "color": "#2f5a4a", "accent": "#e8dcc0", "piece": "Jacket", "found": "paldea", "description": "A leaf-green festival coat with a pale collar. It was somebody's dad's." },
+    { "id": "masks_headband", "name": "Mask Festival Headband", "slot": "Hat", "price": 1000, "hat": "Headband", "color": "#c8443a", "found": "paldea", "description": "A red cloth tied at the back, as Kitakami ties it for the Festival of Masks." }
   ],
   "boutiques": {
     // The clothing floors of the big stores (plan 47 · WD7a): Veilstone, Celadon, Goldenrod and Lilycove

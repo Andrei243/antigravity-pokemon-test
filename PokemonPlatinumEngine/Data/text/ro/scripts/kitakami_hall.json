@@ -7,6 +7,292 @@
       "text": [
         "Ușile de la Kitakami Hall sunt legate cu o funie de paie noi. De ea atârnă un anunț: „Măștile sunt la șters de praf. Ne vedem la festival.”"
       ]
+    },
+    {
+      "en": [
+        "The straw rope is in two pieces and the doors hang open. Inside there are three stands, and nothing on them."
+      ],
+      "text": [
+        "Funia de paie e ruptă în două, iar ușile atârnă deschise. Înăuntru sunt trei suporturi, goale."
+      ]
+    },
+    {
+      "en": [
+        "The doors are propped open with a crate of apples. On the wall somebody is painting a fourth stand, and beside it a tall man and a small ogre."
+      ],
+      "text": [
+        "Ușile stau deschise, proptite cu o ladă de mere. Pe perete cineva pictează un al patrulea suport și, lângă el, un om înalt și un căpcăun mic."
+      ]
+    }
+  ],
+  "Festival": [
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "You're wearing it! Wowzers. You look like you've always lived here."
+      ],
+      "text": [
+        "L-ai îmbrăcat! Măiculiță. Parcă ai locui aici de când lumea."
+      ]
+    },
+    {
+      "en": [
+        "Carmine"
+      ],
+      "text": [
+        "Carmine"
+      ]
+    },
+    {
+      "en": [
+        "It does the job. Kieran, candied apples. Three. Here's the money, and don't let him give you the small ones."
+      ],
+      "text": [
+        "Merge. Kieran, mere glasate. Trei. Uite banii, și nu-l lăsa să ți le dea pe alea mici."
+      ]
+    },
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "Three! Don't start anything without me!"
+      ],
+      "text": [
+        "Trei! Să nu începeți nimic fără mine!"
+      ]
+    },
+    {
+      "en": [
+        "By the lanterns stands somebody small in a green mask, all by themselves, watching the crowd as if through a window."
+      ],
+      "text": [
+        "Lângă lampioane stă cineva mic, cu o mască verde, singur, și privește mulțimea ca printr-un geam."
+      ]
+    },
+    {
+      "en": [
+        "Carmine"
+      ],
+      "text": [
+        "Carmine"
+      ]
+    },
+    {
+      "en": [
+        "Hey, that's a good mask. Really good. Nobody makes the green one. Whose are you? Where are your mum and dad?"
+      ],
+      "text": [
+        "Hei, ce mască frumoasă! Chiar frumoasă. Pe cea verde n-o face nimeni. Al cui ești? Unde-ți sunt părinții?"
+      ]
+    },
+    {
+      "en": [
+        "The little one jumped. There were no strings on the mask. There were no strings on the horns either."
+      ],
+      "text": [
+        "Micuțul tresări. Masca nu avea șnur. Nici coarnele nu aveau șnur."
+      ]
+    },
+    {
+      "en": [
+        "It ran. At the edge of the terrace the mask fell, and struck a stone, and stayed behind."
+      ],
+      "text": [
+        "O luă la fugă. La marginea terasei masca îi căzu, se izbi de o piatră și rămase în urmă."
+      ]
+    },
+    {
+      "en": [
+        "Carmine"
+      ],
+      "text": [
+        "Carmine"
+      ]
+    },
+    {
+      "en": [
+        "That was... We scared it. It was at the festival, on its own, and we scared it. And look, it's cracked right across."
+      ],
+      "text": [
+        "Ăla era... L-am speriat. Venise la festival, singur, și l-am speriat. Și uite, are o crăpătură dintr-o parte în alta."
+      ]
+    },
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "I got big ones! What? What did I miss? Why is everybody looking like that?"
+      ],
+      "text": [
+        "Am luat dintre cele mari! Ce e? Ce-am ratat? De ce aveți toți fețele astea?"
+      ]
+    },
+    {
+      "en": [
+        "Carmine"
+      ],
+      "text": [
+        "Carmine"
+      ]
+    },
+    {
+      "en": [
+        "Nothing. You missed nothing. Eat your apple."
+      ],
+      "text": [
+        "Nimic. N-ai ratat nimic. Mănâncă-ți mărul."
+      ]
+    },
+    {
+      "en": [
+        "She leaned over and whispered to {player}: Grandpa's house. In the morning. Don't tell him."
+      ],
+      "text": [
+        "Se aplecă spre {player} și-i șopti: la casa bunicului. Dimineață. Lui să nu-i spui."
+      ]
+    }
+  ],
+  "TheRobbery": [
+    {
+      "en": [
+        "Hall Keeper"
+      ],
+      "text": [
+        "Paznicul sălii"
+      ]
+    },
+    {
+      "en": [
+        "The Loyal Three! With my own eyes! They came up those steps, broke my rope, and walked out with the three masks!"
+      ],
+      "text": [
+        "Cei Trei Credincioși! Cu ochii mei i-am văzut! Au urcat treptele, mi-au rupt funia și au ieșit cu cele trei măști!"
+      ]
+    },
+    {
+      "en": [
+        "And everybody clapped! Well, the masks are theirs, aren't they? They won them. It says so on the boards. I clapped too."
+      ],
+      "text": [
+        "Și toată lumea a aplaudat! Păi, măștile sunt ale lor, nu? Ei le-au câștigat. Așa scrie pe panouri. Am aplaudat și eu."
+      ]
+    },
+    {
+      "en": [
+        "Carmine"
+      ],
+      "text": [
+        "Carmine"
+      ]
+    },
+    {
+      "en": [
+        "It's NOT theirs! It never was! Ask our grandfather what's under the paint on those boards!"
+      ],
+      "text": [
+        "NU sunt ale lor! N-au fost niciodată! Întrebați-l pe bunicul nostru ce e sub vopseaua de pe panourile alea!"
+      ]
+    },
+    {
+      "en": [
+        "I'll tell them. All of them, the whole village, tonight. They'll shout. I'm good at shouting."
+      ],
+      "text": [
+        "Le spun eu. Tuturor, tot satul, în seara asta. O să țipe la mine. La țipat mă pricep."
+      ]
+    },
+    {
+      "en": [
+        "You get the masks back. The dog went to the Barrens, the monkey to Wistful Fields, and the bird up Fellhorn Gorge."
+      ],
+      "text": [
+        "Tu adu măștile înapoi. Câinele s-a dus în Barrens, maimuța în Wistful Fields, iar pasărea sus, în Fellhorn Gorge."
+      ]
+    },
+    {
+      "en": [
+        "And if you see my brother... no. I'll find him."
+      ],
+      "text": [
+        "Și dacă-l vezi pe fratele meu... nu. Îl găsesc eu."
+      ]
+    }
+  ],
+  "BerryStall": [
+    {
+      "en": [
+        "Stallkeeper"
+      ],
+      "text": [
+        "Tarabagiu"
+      ]
+    },
+    {
+      "en": [
+        "Falling berries! Three heads, one basket, no rotten ones! Want to play?"
+      ],
+      "text": [
+        "Fructe căzătoare! Trei capete, un coș, fără stricate! Joci?"
+      ]
+    },
+    {
+      "en": [
+        "Look at that basket! I'll have to go up a tree tonight. The best I've got, with my compliments!"
+      ],
+      "text": [
+        "Ia uite ce coș! La noapte trebuie să mă urc în copac. Tot ce am mai bun, cu respectele mele!"
+      ]
+    },
+    {
+      "en": [
+        "Now that's a festival basket! Here you are."
+      ],
+      "text": [
+        "Ăsta zic și eu coș de festival! Poftim."
+      ]
+    },
+    {
+      "en": [
+        "Enough for a jam. A small jam. Your share!"
+      ],
+      "text": [
+        "Ajunge de-o dulceață. Mică. Partea ta!"
+      ]
+    },
+    {
+      "en": [
+        "The Dodrio enjoyed it, and that's what counts. Again?"
+      ],
+      "text": [
+        "Dodrio s-a distrat, asta contează. Mai încerci?"
+      ]
+    },
+    {
+      "en": [
+        "The berries will go on falling. It's what they do."
+      ],
+      "text": [
+        "Fructele cad și fără noi. Asta știu ele să facă."
+      ]
     }
   ]
 }

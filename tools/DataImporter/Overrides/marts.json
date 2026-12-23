@@ -109,6 +109,10 @@
     "festival_mask_dances": [ "Old Gateau", "Moomoo Milk", "Lava Cookie" ],
     "festival_sheaf_feast": [ "Honey", "Old Gateau", "Moomoo Milk" ],
     // The workshop garden's keeper (plan 39 · CR8): the four mulches, for the garden's soils and any other
-    "workshop_garden": [ "Growth Mulch", "Damp Mulch", "Stable Mulch", "Gooey Mulch" ]
+    "workshop_garden": [ "Growth Mulch", "Damp Mulch", "Stable Mulch", "Gooey Mulch" ],
+    // Mossui Town in Kitakami (plan 34 · PD10): the apple stall in the square and the potter in the shop
+    "mossui_apples": [ "Syrupy Apple", "Sweet Apple", "Tart Apple" ],
+    "mossui_teacups": [ "Unremarkable Teacup", "Masterpiece Teacup" ],
+    "mossui_curios": [ "Fire Stone", "Water Stone", "Leaf Stone", "Thunder Stone", "Moon Stone", "Sun Stone", "Shiny Stone", "Dusk Stone", "Dawn Stone", "Ice Stone", "Linking Cord", "Razor Claw", "Razor Fang", "Reaper Cloth" ]
   }
 }

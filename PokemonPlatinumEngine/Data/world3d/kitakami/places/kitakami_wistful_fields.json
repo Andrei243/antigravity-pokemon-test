@@ -3,13 +3,18 @@
   // Our own place
   "markers": [
     { "name": "wistful_fields", "at": [-86, 4.94, 2], "yaw": 180 },
-    { "name": "wistful_lake", "at": [-85, 4.59, 30], "yaw": 270 }
+    { "name": "wistful_lake", "at": [-85, 4.59, 30], "yaw": 270 },
+    { "name": "munkidori_spot", "at": [-128, 5, -20], "yaw": 90 }
   ],
   "monuments": [
     { "name": "reeds by the lake, 1", "kind": "reeds", "min": [-116.0, 4.55, 41.5], "max": [-108.0, 6.25, 44.5] },
     { "name": "reeds by the lake, 2", "kind": "reeds", "min": [-135.5, 4.54, 24.0], "max": [-132.5, 6.24, 32.0] },
     { "name": "reeds by the lake, 3", "kind": "reeds", "min": [-100.5, 4.04, 4.0], "max": [-95.5, 5.74, 8.0] },
     { "name": "the lake's jetty", "kind": "jetty", "min": [-92.5, 3.0, 23.0], "max": [-85.5, 3.6, 25.0], "faces": "right" }
+  ],
+  "triggers": [
+    { "name": "munkidori_flowers", "cylinder": {"at": [-128, -20], "radius": 9, "bottom": 3.0, "top": 10.0}, "script": "Munkidori", "var": "VAR_PALDEA_KITAKAMI", "value": 13 },
+    { "name": "crystal_kitakami_fields_1", "cylinder": {"at": [-120, 52], "radius": 1.5, "bottom": 1, "top": 20}, "script": "CrystalKitakamiFields1" }
   ],
   "zones": [
     {
@@ -62,7 +67,10 @@
         { "species": "Ducklett", "minLevel": 60, "maxLevel": 62, "weight": 14 },
         { "species": "Wooper", "minLevel": 60, "maxLevel": 62, "weight": 14 },
         { "species": "Yanma", "minLevel": 61, "maxLevel": 63, "weight": 8 },
-        { "species": "Yanmega", "minLevel": 64, "maxLevel": 66, "weight": 2 }
+        { "species": "Yanmega", "minLevel": 64, "maxLevel": 66, "weight": 2 },
+        { "species": "Magikarp", "minLevel": 60, "maxLevel": 62, "weight": 12 },
+        { "species": "Arrokuda", "minLevel": 60, "maxLevel": 62, "weight": 10 },
+        { "species": "Basculin-White-Striped", "minLevel": 61, "maxLevel": 63, "weight": 8 }
       ],
       "density": 3, "cap": 4
     }
@@ -70,7 +78,9 @@
   "people": [
     { "name": "fields_poet", "at": [-88, 3.82, 18], "yaw": 270, "look": "gentleman", "displayName": "Poet", "lines": ["I came to write one line about this lake. It's been eleven years. I have the comma."] },
     { "name": "fields_mudbray", "at": [-90, 5.21, -24], "yaw": 200, "species": "Mudbray", "displayName": "Mudbray", "lines": ["Mudbray stamps twice and waits, as if it were your turn."] },
-    { "name": "kitakami_chiyo", "at": [-85, 5.39, -40], "yaw": 340, "trainer": "paldea_beauty_chiyo", "sight": {"length": 8, "angle": 50}, "lines": ["I came out here to feel wistful, and now I feel like a battle. How annoying. En garde!", "There. Wistful again."] }
+    { "name": "kitakami_chiyo", "at": [-85, 5.39, -40], "yaw": 340, "trainer": "paldea_beauty_chiyo", "sight": {"length": 8, "angle": 50}, "lines": ["I came out here to feel wistful, and now I feel like a battle. How annoying. En garde!", "There. Wistful again."] },
+    { "name": "munkidori_fields", "at": [-128, 5, -20], "yaw": 90, "species": "Munkidori", "displayName": "Munkidori", "size": 1.8, "shownBy": "FLAG_PALDEA_LOYAL_THREE_LOOSE", "hiddenBy": "FLAG_PALDEA_MUNKIDORI_BEATEN", "script": "Munkidori" },
+    { "name": "munkidori_back", "at": [-128, 5, -20], "yaw": 90, "species": "Munkidori", "displayName": "Munkidori", "shownBy": "FLAG_PALDEA_LOYAL_THREE_BACK", "hiddenBy": "FLAG_PALDEA_MUNKIDORI_CAUGHT", "script": "MunkidoriAgain" }
   ],
   "trees": [
     { "at": [-74, -20], "kind": "round", "size": 1.0 },

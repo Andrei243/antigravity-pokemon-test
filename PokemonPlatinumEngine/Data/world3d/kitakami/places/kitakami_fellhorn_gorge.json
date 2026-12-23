@@ -2,7 +2,11 @@
   // Fellhorn Gorge (plan 34 · PD10): the river's gorge through the high ground of the north-west, a path along its south side
   // under an arch of rock. Our own place
   "markers": [
-    { "name": "fellhorn_gorge", "at": [-46, 7.65, -103.4], "yaw": 270 }
+    { "name": "fellhorn_gorge", "at": [-46, 7.65, -103.4], "yaw": 270 },
+    { "name": "fezandipiti_spot", "at": [-66, 7.14, -97.5], "yaw": 60 }
+  ],
+  "triggers": [
+    { "name": "fezandipiti_arch", "cylinder": {"at": [-66, -97.5], "radius": 6, "bottom": 5.1, "top": 12.1}, "script": "Fezandipiti", "var": "VAR_PALDEA_KITAKAMI", "value": 13 }
   ],
   "zones": [
     {
@@ -25,7 +29,9 @@
   ],
   "people": [
     { "name": "kitakami_iwao", "at": [-78, 6.92, -91], "yaw": 60, "trainer": "paldea_hiker_iwao", "sight": {"length": 8, "angle": 50}, "lines": ["Shout in here and the gorge shouts back! Battle in here and it cheers!", "Hear that? It's cheering for you."] },
-    { "name": "gorge_woman", "at": [-62, 7.26, -98.6], "yaw": 30, "look": "hiker", "displayName": "Hiker", "lines": ["Fell-horn, for the rock up there. They say it was an ogre's horn once. They say that of every pointed thing in this valley."] }
+    { "name": "gorge_woman", "at": [-47, 7.65, -104.4], "yaw": 30, "look": "hiker", "displayName": "Hiker", "lines": ["Fell-horn, for the rock up there. They say it was an ogre's horn once. They say that of every pointed thing in this valley."] },
+    { "name": "fezandipiti_gorge", "at": [-66, 7.14, -97.5], "yaw": 60, "species": "Fezandipiti", "displayName": "Fezandipiti", "size": 1.6, "shownBy": "FLAG_PALDEA_LOYAL_THREE_LOOSE", "hiddenBy": "FLAG_PALDEA_FEZANDIPITI_BEATEN", "script": "Fezandipiti" },
+    { "name": "fezandipiti_back", "at": [-66, 7.14, -97.5], "yaw": 60, "species": "Fezandipiti", "displayName": "Fezandipiti", "shownBy": "FLAG_PALDEA_LOYAL_THREE_BACK", "hiddenBy": "FLAG_PALDEA_FEZANDIPITI_CAUGHT", "script": "FezandipitiAgain" }
   ],
   "groves": [
     { "name": "the wood on the north-western hills", "polygon": [[-190, -190], [-62, -190], [-62, -168], [-120, -156], [-160, -110], [-160, -70], [-190, -70]], "spacing": 7, "fill": 0.75, "pines": 0.6, "size": [0.9, 1.4], "seed": 1061 }

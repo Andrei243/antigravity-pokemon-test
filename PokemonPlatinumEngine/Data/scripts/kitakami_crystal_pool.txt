@@ -1,6 +1,30 @@
-# The Crystal Pool (plan 34 · PD10) at the top of Oni Mountain. Our own words.
+# The Crystal Pool (plan 34 · PD10) at the top of Oni Mountain: read from its edge, and the shard of its bottom that mends
+# the ogre's mask (count 9), with the Milotic that keeps it. Our own words.
 
 
 script ThePool
+  if var VAR_PALDEA_KITAKAMI == 9 goto Shard
   text "The water is so clear that the pool looks empty. Far down, something glitters like a jewel, and goes out when you look straight at it."
+  end
+label Shard
+  scene "The shard in the pool"
+  speaker "Carmine"
+  say "There, look! It's washed up on the edge. Grandpa was right, a piece the size of a thumb. Just take it and..."
+  cry "Milotic"
+  camera look pool_middle 1
+  effect ripple at pool_middle 1.2
+  text "The pool that never ripples rippled. A Milotic rose out of the middle of it, very slowly, looking at the shard."
+  camera release 0.5
+  wildbattle "Milotic" 66
+  if result == 2 goto Later
+  speaker "Carmine"
+  say "It let us have it. I think it only wanted to know we'd ask."
+  text "{player} picked up a shard of the pool's crystal, cold and clear as the water."
+  say "Right! Back to the house before Kieran asks where we've been. I hate this. I hate lying to him."
+  hide carmine_pool
+  clearflag FLAG_PALDEA_CARMINE_AT_POOL
+  setflag FLAG_PALDEA_CARMINE_AT_HOUSE
+  setvar VAR_PALDEA_KITAKAMI 10
+label Later
+  endscene
   end

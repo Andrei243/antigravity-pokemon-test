@@ -196,10 +196,21 @@
     },
     {
       "en": [
-        "I'm still planning our route. It has to go past the boards in the right order, and past Grandma's at lunchtime."
+        "I've got it! Loyalty Plaza first, then Infernal Pass, then the Barrens. In order, like the tale."
       ],
       "text": [
+        "Gata, am făcut traseul! Întâi Loyalty Plaza, apoi Infernal Pass, apoi Barrens. În ordine, ca în poveste."
+      ],
+      "was": [
         "Încă lucrez la traseu. Trebuie să treacă pe la panouri în ordinea bună și pe la bunica la ora prânzului."
+      ]
+    },
+    {
+      "en": [
+        "It's just north of here. I'll run ahead and wait by the first board. Take your time! Don't take too long, though."
+      ],
+      "text": [
+        "E chiar aici, la nord. Alerg înainte și aștept lângă primul panou. Nu te grăbi! Dar nici nu sta prea mult."
       ]
     }
   ],
@@ -226,6 +237,98 @@
       ],
       "text": [
         "Nicio grabă. Am un termos, o pernă și o carte foarte lungă."
+      ]
+    }
+  ],
+  "CarmineSquare": [
+    {
+      "en": [
+        "Carmine"
+      ],
+      "text": [
+        "Carmine"
+      ]
+    },
+    {
+      "en": [
+        "There you are. You can't go to the Festival of Masks looking like a bus stop. Arms up."
+      ],
+      "text": [
+        "Aici erai. Nu te poți duce la Festivalul Măștilor îmbrăcat ca o stație de autobuz. Mâinile sus."
+      ]
+    },
+    {
+      "en": [
+        "It was Dad's. It's only a loan. No. Keep it. Just don't get sauce on it."
+      ],
+      "text": [
+        "A fost a tatei. E doar împrumut. Nu. Păstreaz-o. Numai să n-o pătezi cu sos."
+      ]
+    },
+    {
+      "en": [
+        "Kieran's up at Kitakami Hall already, counting lanterns. Along Reveler's Road and up the steps. Don't be late!"
+      ],
+      "text": [
+        "Kieran e deja sus, la Kitakami Hall, numără lampioanele. Pe Reveler's Road, apoi pe trepte. Să nu întârzii!"
+      ]
+    },
+    {
+      "en": [
+        "He got on the bus. He didn't wave. He says he's going to a school with stronger people in it."
+      ],
+      "text": [
+        "S-a urcat în autobuz. Nici n-a făcut cu mâna. Zice că se duce la o școală cu oameni mai puternici."
+      ]
+    },
+    {
+      "en": [
+        "He'll be back. Meanwhile I've nobody to practise shouting at. Battle?"
+      ],
+      "text": [
+        "Se întoarce el. Până atunci n-am la cine să țip, să-mi țin vocea în formă. Ne luptăm?"
+      ]
+    },
+    {
+      "en": [
+        "Hmph! Tomorrow, then. Same place. Wipe your feet."
+      ],
+      "text": [
+        "Hmpf! Pe mâine, atunci. Tot aici. Șterge-te pe picioare."
+      ]
+    },
+    {
+      "en": [
+        "Tomorrow, I said! I'm thinking about what went wrong. It's taking a while."
+      ],
+      "text": [
+        "Mâine, am zis! Mă gândesc ce n-a mers. Durează."
+      ]
+    }
+  ],
+  "AppleSeller": [
+    {
+      "en": [
+        "Stallholder"
+      ],
+      "text": [
+        "Tarabagiu"
+      ]
+    },
+    {
+      "en": [
+        "Here, try a Syrupy one, it's too soft to sell to a customer. An Applin would go to pieces over it. In a good way."
+      ],
+      "text": [
+        "Ia unul din ăsta, siropos, e prea moale pentru clienți. Un Applin s-ar topi după el. În sensul bun."
+      ]
+    },
+    {
+      "en": [
+        "Apples? Three kinds, and I won't say which is best."
+      ],
+      "text": [
+        "Mere? Trei soiuri, și nu-ți spun care e cel mai bun."
       ]
     }
   ]

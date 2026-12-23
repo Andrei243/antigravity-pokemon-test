@@ -43,6 +43,42 @@
           "Masca de pe perete nu e de vânzare. Am întrebat. Întreb în fiecare săptămână."
         ]
       }
+    },
+    "potter": {
+      "name": {
+        "en": [
+          "Potter"
+        ],
+        "text": [
+          "Olăreasă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Potter: Teacups. That one's nothing much. That one's the best thing I ever made. Hardly anybody can tell which is which."
+        ],
+        "text": [
+          "Olăreasă: Cești de ceai. Aia nu-i mare lucru. Aia e cel mai bun lucru pe care l-am făcut vreodată. Aproape nimeni nu le deosebește."
+        ]
+      }
+    },
+    "curio_seller": {
+      "name": {
+        "en": [
+          "Curio Seller"
+        ],
+        "text": [
+          "Negustorul de ciudățenii"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Curio Seller: Stones off the mountain, a claw, a fang, a good length of cord. Some Pokémon take one look and are never the same."
+        ],
+        "text": [
+          "Negustorul de ciudățenii: Pietre de pe munte, o gheară, un colț, o sfoară zdravănă. Unii Pokémon se uită o dată și nu mai sunt aceiași."
+        ]
+      }
     }
   },
   "signs": {}

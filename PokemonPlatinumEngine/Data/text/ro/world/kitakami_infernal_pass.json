@@ -45,6 +45,70 @@
           "Soarta vrea să se așeze puțin."
         ]
       }
+    },
+    "kieran_pass": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "This one's my favourite. It's got all four masks on it."
+        ],
+        "text": [
+          "Ăsta e preferatul meu. Sunt pe el toate cele patru măști."
+        ]
+      }
+    },
+    "ogre_den": {
+      "name": {
+        "en": [
+          "Ogerpon"
+        ],
+        "text": [
+          "Ogerpon"
+        ]
+      }
+    },
+    "kieran_den": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "It lives here. It really lives here."
+        ],
+        "text": [
+          "Aici trăiește. Chiar aici trăiește."
+        ]
+      }
+    },
+    "carmine_den": {
+      "name": {
+        "en": [
+          "Carmine"
+        ],
+        "text": [
+          "Carmine"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Go on. Give them back. Gently!"
+        ],
+        "text": [
+          "Hai. Dă-i-le înapoi. Încet!"
+        ]
+      }
     }
   },
   "signs": {}

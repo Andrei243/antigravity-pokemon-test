@@ -4,7 +4,8 @@
   // Data/scripts/kitakami_infernal_pass.txt
   "markers": [
     { "name": "infernal_pass", "at": [-55, 4.9, 4], "yaw": 180 },
-    { "name": "ogres_den", "at": [-46, 4.8, -30.6], "yaw": 90 }
+    { "name": "ogres_den", "at": [-46, 4.8, -30.6], "yaw": 90 },
+    { "name": "den_back", "at": [-25, 4.8, -31], "yaw": 270 }
   ],
   "triggers": [
     { "name": "tale_board_pass", "cylinder": {"at": [-52.7, -40], "radius": 1.4, "bottom": 4.2, "top": 9.2}, "script": "TaleBoard" },
@@ -38,6 +39,10 @@
   ],
   "people": [
     { "name": "pass_scholar", "at": [-53, 4.92, -26], "yaw": 250, "look": "scientist", "displayName": "Folklorist", "lines": ["A cave with a swept floor. Bears don't sweep, nor do ogres in any tale I know. Who does?"] },
-    { "name": "kitakami_ren", "at": [-56.5, 5.85, -58], "yaw": 20, "trainer": "paldea_black_belt_ren", "sight": {"length": 8, "angle": 50}, "lines": ["The ground's hot, the walls are close, and here you are! It's fate!", "Fate wants a sit down."] }
+    { "name": "kitakami_ren", "at": [-56.5, 5.85, -58], "yaw": 20, "trainer": "paldea_black_belt_ren", "sight": {"length": 8, "angle": 50}, "lines": ["The ground's hot, the walls are close, and here you are! It's fate!", "Fate wants a sit down."] },
+    { "name": "kieran_pass", "at": [-54.6, 5.11, -37.5], "yaw": 30, "look": "kieran", "displayName": "Kieran", "shownBy": "FLAG_PALDEA_KIERAN_AT_PASS", "lines": ["This one's my favourite. It's got all four masks on it."] },
+    { "name": "ogre_den", "at": [-25, 4.8, -31], "yaw": 270, "species": "Ogerpon", "displayName": "Ogerpon", "script": "Ogerpon", "shownBy": "FLAG_PALDEA_OGRE_HOME", "hiddenBy": "FLAG_PALDEA_OGERPON_CAUGHT" },
+    { "name": "kieran_den", "at": [-30, 4.8, -32.6], "yaw": 90, "look": "kieran", "displayName": "Kieran", "shownBy": "FLAG_PALDEA_FRIENDS_AT_DEN", "lines": ["It lives here. It really lives here."] },
+    { "name": "carmine_den", "at": [-30, 4.8, -29.4], "yaw": 90, "look": "carmine", "displayName": "Carmine", "shownBy": "FLAG_PALDEA_FRIENDS_AT_DEN", "lines": ["Go on. Give them back. Gently!"] }
   ]
 }
