@@ -1,287 +1,141 @@
-# Felinarel (No. 10217, Carpathia, Fire), sculpted from nothing on the skeleton and clips of the game's own export:
+# Felinarel, the street lamp (Carpathia No. 10217), sculpted from nothing on the skeleton and clips of the game's own export
+# of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/felinarel.py -- <the export's Felinarel.glb> <out.glb>
-# From the picture (docs/art/reference/gemini/carpathia/10217-Felinarel.jpg) and the brief (CP-dex-4b-towns-more.md,
-# 217): a small old gas street lamp on one thin iron leg. A square glass lantern a little wider at the top than at the
-# foot, its black iron corner posts and rims; inside it a dancing orange flame with a yellow heart on a small burner,
-# seen through every pane, and on the front pane the flame's heart is its one glowing eye (the brief: "a tiny dancing
-# flame that works as a glowing eye"; the picture draws no eye). Over the glass a flared black eave and a curved square
-# dome with a finial; at the dome's two top corners cat ears of scrollwork (a dark plate framed in iron with a rusty
-# spiral on it); a small iron curl on each side of the glass; under the lantern a tray and a bracket with two curls,
-# then the leg, one thin iron post, ending in a small curled foot with three knobs; for a tail an iron curl that runs
-# from the lantern's foot back and out to +X into a spiral.
 #
-# Written to be grown from (felinaroi.py imports it with sibling("felinarel")): the lantern, the ear, the spiral, the
-# flame and the eye are functions of a frame (a centre, half-widths, a scale, bones).
+# From its picture (docs/art/reference/gemini/carpathia/10217-Felinarel.jpg) and its brief (CP-dex-4b-towns-more, "217. Felinarel: a
+# street lamp"): a little old gas lamp that is a kitten. A four-sided lantern of clear glass, narrower at its foot, with a
+# live flame standing on its burner: that flame is its one eye and all its face. A black domed cap with a finial between two
+# cat's ears of open ironwork, each with its two curls; scrolls like whiskers on its corner posts; a long iron tail wound
+# into a spiral; and one thin leg set down aslant on a lion's paw, with a ruff of curls at the ankle.
 #
-# Reference ratios (picture, 790 px tall): the glass 0.34 of the height tall (built 0.34), the lantern box 0.27 of the
-# height wide at its top (built 0.27); cap and finial 0.26 of the height (built 0.26); the leg showing 0.30 (0.30); an
-# ear 0.20 of the height tall (built 0.20).
+# Felinaroi is what it becomes, and its lantern frame, flame and curls come from there (sibling("felinaroi")). The glass is
+# clear: what shows through it is a warm sheet that stands across the lantern from corner to corner behind the flame,
+# whichever side it is seen from, so that posts, flame and far side stand one behind another. The five eye states are the
+# flame's: it burns tall, sinks to an ember, is pinched, flares up red, or sits round and content.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, hull, lathe, slab, outward, srgb, inside, smoothstep, unit, polygon,
-                       eye_look, boxy, args)
+from sculptkit import Kit, ell, tube, hull, lathe, srgb, smoothstep, unit, spline, outward, sibling, args
 
-# --- the line's palette (sampled from the picture) -------------------------------------------------------------------
-IRON, CAPC, RUST, FILL = "#2A2625", "#232021", "#66462F", "#4E3A2C"
-GLASS, GLASSWARM, STREAK = "#ECD6B6", "#F3C487", "#FFF8EC"
-FLAME, FLAMEMID, FLAMECORE, BURNER = "#EE7E2A", "#FBB43C", "#FFE7A2", "#4C3020"
-EYEWHITE, EYERIM, PUPIL, INK = "#FFF7DC", "#C2521E", "#5E1C08", "#7A2C0E"
+c_ = sibling("clopotel"); fe = sibling("felinaroi")
+fr, u_, m, mix, flat, noise = c_.fr, c_.u_, c_.m, c_.mix, c_.flat, c_.noise
+TOWARD, RIGHT, UP, Place = c_.TOWARD, c_.RIGHT, c_.UP, c_.Place
 
-
-def spiral(c, e1, e2, r0, r1, a0, turns, n=24, tight=False):
-    """
-    Points of a spiral in the plane of e1 and e2 about c, its radius from r0 to r1, from angle a0 (radians). A small
-    curl is opened (inner radius at least 0.45 of the outer, a fifth of a turn less), or a thick rod wound close fills
-    it in and it reads as a snail; tight keeps it as asked (the tails).
-    """
-    c, e1, e2 = (np.array(x, float) for x in (c, e1, e2))
-    if not tight:
-        r1 = max(r1, 0.45 * r0)
-        turns *= 0.8
-    t = np.linspace(0, 1, n)
-    a = a0 + t * turns * 2 * math.pi
-    r = r0 + (r1 - r0) * t
-    return [c + rr * (math.cos(aa) * e1 + math.sin(aa) * e2) for rr, aa in zip(r, a)]
+IRON, IRONLT, IRONDK, BRONZE, CAP, CAPLT = "#4B4744", "#7D766E", "#2C2927", "#80593C", "#232222", "#4A4846"
+GLASS, AMBER, PALEGLASS, SHINE = "#D8C6B0", "#F2BD7C", "#E9DFD2", "#FBF6EC"
+AT = Place(514, 915, 0.0008); U = AT.U
+YAW = math.radians(21); F0 = TOWARD * math.cos(YAW) - RIGHT * math.sin(YAW); R0 = RIGHT * math.cos(YAW) + TOWARD * math.sin(YAW)
+fe.U = U; fe.SIDES = [(F0, R0), (R0, -F0), (-F0, -R0), (-R0, F0)]                                    # the lantern's frame in this picture's measures
+W1, W2 = noise(2, 0.04, 0.015), noise(5, 0.05, 0.02)
 
 
-def wire(k, name, pts, r0, r1, col, bone):
-    """An iron rod along points (loose, so it keeps its edge), r0 at its start to r1 at its end."""
-    rr = np.linspace(r0, r1, len(pts))
-    k.add(name, outward(tube(pts, rr, seg=12, per=5)), col, bone, fuse=False, surface="metal")
+def worn(P):
+    """Old iron, rubbed pale where hands have been, brown where it rusts."""
+    a, b = W1(P[:, 0] * 1.3 + P[:, 2], P[:, 1] + P[:, 2] * 0.7), W2(P[:, 2], P[:, 0] - P[:, 1]); C = mix(flat(IRON, len(P)), IRONLT, smoothstep(0.05, 0.7, a) * 0.7); C = mix(C, IRONDK, smoothstep(0.15, 0.8, -a) * 0.6); return mix(C, BRONZE, smoothstep(0.2, 0.7, b) * 0.6)
 
 
-def _ring(hw, z, n=28, p=7.0, at=(0.0, 0.0)):
-    """A square ring with rounded corners (a superellipse) at height z, half-width hw."""
-    th = np.linspace(0, 2 * math.pi, n, endpoint=False)
-    c, s = np.cos(th), np.sin(th)
-    return np.stack([at[0] + hw * np.sign(c) * np.abs(c) ** (2 / p), at[1] + hw * np.sign(s) * np.abs(s) ** (2 / p),
-                     np.full(n, z)], axis=1)
+fe.worn = worn
 
 
-def box(c, hx, hy, z0, z1):
-    c = np.array(c, float)
-    return hull([c + (sx * hx, sy * hy, z) for sx in (-1, 1) for sy in (-1, 1) for z in (z0, z1)])
+def iron(k, name, P, R, bone, seg=10, tone=worn):
+    fe.iron(k, name, P, np.asarray(R, float) * U, bone, seg=seg, tone=tone)
 
 
-class Lantern:
-    """A square lantern's frame: centre c, glass half-widths top and bot, half-height hh."""
-    def __init__(self, c, top, bot, hh):
-        self.c = np.array(c, float); self.top, self.bot, self.hh = top, bot, hh
-        self.mid = (top + bot) / 2; self.t = (top - bot) / (top + bot)
-
-    def w(self, z):
-        """The glass's half-width at height z."""
-        return self.mid * (1 + self.t * (z - self.c[2]) / self.hh)
-
-    def face(self, side, z, x=0.0):
-        """A point on a pane at height z (side: 'front', 'back', '+x', '-x') and its normal."""
-        w = self.w(z); tz = self.mid * self.t / self.hh
-        cx, cy = self.c[0], self.c[1]
-        if side == "front":
-            return np.array([cx + x, cy - w, z]), unit(0, -1, -tz)
-        if side == "back":
-            return np.array([cx - x, cy + w, z]), unit(0, 1, -tz)
-        if side == "+x":
-            return np.array([cx + w, cy + x, z]), unit(1, 0, -tz)
-        return np.array([cx - w, cy - x, z]), unit(-1, 0, -tz)
+def curl(k, at, name, c, r, bone, t=0.0, turn=420.0, power=2.0, knob=1.3):
+    """A curl of iron on the picture: c is (x, y, heading, length, hand)."""
+    x, y, h, L, hand = c; Q = fe.crozier(x, y, h, L * 1.72, hand, turn, power); P = at(Q[:, 0], Q[:, 1], np.full(len(Q), t)); q = np.linspace(0, 1, len(Q)); iron(k, name, P, r * (1.1 - 0.3 * q), bone, seg=9); V, F = ell(P[-1], np.full(3, r * U * knob), sub=2); m.tint(k, name + "k", (V, F), worn(V), bone, surface="metal")
 
 
-def glass_shape(L):
-    def f(V):
-        V = boxy(9)(V).copy()
-        V[:, 0] *= 1 + L.t * V[:, 2]; V[:, 1] *= 1 + L.t * V[:, 2]
-        return V
-    return ell(L.c, (L.mid, L.mid, L.hh), deform=f, sub=5)
+def loc(r, f, h):
+    r, f, h = (np.asarray(v, float)[..., None] for v in (r, f, h)); return (R0 * r + F0 * f + UP * h) * U
 
 
-FLAME_OUT = polygon([(0.0, -1.0), (0.5, -0.9), (0.84, -0.56), (0.95, -0.1), (0.82, 0.3), (0.56, 0.58), (0.25, 1.0),
-                     (0.1, 0.56), (-0.08, 0.44), (-0.3, 0.74), (-0.42, 0.34), (-0.76, 0.14), (-0.93, -0.25),
-                     (-0.8, -0.64), (-0.45, -0.92)])
+def box(k, name, rows, tone=worn):
+    """A square moulding round the lantern: rows of (half its breadth, height over the ground)."""
+    for j, ((w0, z0), (w1, z1)) in enumerate(zip(rows, rows[1:])):
+        V, F = hull([loc(x * w, y * w, z) for w, z in ((w0, z0), (w1, z1)) for x in (-1, 1) for y in (-1, 1)], merge=0); m.tint(k, f"{name}{j}", (V, F), tone(V), "body", surface="metal")
 
 
-def flame_look(u, v):
-    th = np.arctan2(v, u)
-    edge = np.array([FLAME_OUT(t) for t in th])
-    f = np.hypot(u, v) / np.maximum(edge, 1e-6)
-    c = np.tile(srgb(FLAME), (len(u), 1))
-    c[f < 0.66 - 0.1 * v] = srgb(FLAMEMID)
-    c[(np.hypot(u * 1.1, v + 0.35) < 0.42)] = srgb(FLAMECORE)
-    return c
+FOOT, HIGH, TOP, LOW = 318, 258, 124, 88                                                              # the panes: their foot over the ground, their height, half their breadth above and below
 
 
-def lantern(k, L, bone, s, ears=None, crown=False, flames=("front", "back", "+x", "-x"), wirer=0.0095,
-            eave=1.3, dome=1.0, tray=True, side_curls=True):
-    """
-    The whole lamp head on its frame L: the glass (fused, for the flames and the eye), its corner posts and rims, the
-    tray under it, the eave, the dome, the finial; ears: a bone name with "{s}" for the scrollwork ears; crown: a row
-    of iron points round the eave (Felinaroi's).
-    """
-    c, top, bot, hh = L.c, L.top, L.bot, L.hh
-    def ring(hw, z, p=7.0):
-        return _ring(hw, z, p=p, at=(c[0], c[1]))
-    zt, zb = c[2] + hh, c[2] - hh
-    k.add("glass", glass_shape(L), GLASS, bone, surface="plastic")
-    # a warm glow low in the glass, round the flame
-    def warm(P):
-        inbox = inside(np.maximum(np.abs(P[:, 0] - c[0]), np.abs(P[:, 1] - c[1])) - top * 1.15, 0.003) \
-            * inside(P[:, 2] - zt, 0.003) * inside(zb - P[:, 2], 0.003)
-        return inbox * smoothstep(c[2] + 0.7 * hh, c[2] - 0.5 * hh, P[:, 2])
-    k.paint(warm, GLASSWARM)
-    # the iron frame: four corner posts, a rim over and under the glass
-    p = 0.0068 * s
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            pts = []
-            for z, w in ((zb - 0.004 * s, L.w(zb)), (zt + 0.004 * s, L.w(zt))):
-                for dx in (-p, p):
-                    for dy in (-p, p):
-                        pts.append(c + (sx * w + dx, sy * w + dy, z - c[2]))
-            k.add(f"post{sx}{sy}", hull(pts), IRON, bone, fuse=False, surface="metal")
-    k.add("rimtop", hull(np.vstack([ring(top + 0.008 * s, zt - 0.006 * s, p=12), ring(top + 0.008 * s, zt + 0.007 * s, p=12)])),
-          IRON, bone, fuse=False, surface="metal")
-    k.add("rimbot", hull(np.vstack([ring(bot + 0.008 * s, zb + 0.006 * s, p=12), ring(bot + 0.008 * s, zb - 0.01 * s, p=12)])),
-          IRON, bone, fuse=False, surface="metal")
-    if tray:
-        k.add("tray", hull(np.vstack([ring(bot + 0.004 * s, zb - 0.01 * s, p=10), ring(0.4 * bot, zb - 0.032 * s, p=10)])),
-              IRON, bone, fuse=False, surface="metal")
-    # the eave, flared, and the curved square dome over it
-    ez = zt + 0.007 * s
-    k.add("eave", hull(np.vstack([ring(top + 0.006 * s, ez, p=12), ring(top * eave, ez + 0.004 * s, p=12),
-                                  ring(top * eave, ez + 0.011 * s, p=12), ring(top * 1.06, ez + 0.02 * s, p=12)])),
-          RUST if crown else IRON, bone, fuse=False, surface="metal")
-    d0, dh = ez + 0.018 * s, 0.085 * s * dome
-    rings = []
-    for q in np.linspace(0, 0.97, 8):
-        rings.append(ring(top * 1.08 * math.cos(q * math.pi / 2) ** 0.75, d0 + dh * q, p=6))
-    rings.append(np.array([c + (0, 0, d0 + dh - c[2])]))
-    k.add("dome", hull(np.vstack(rings)), CAPC, bone, fuse=False, surface="metal")
-    fz = d0 + dh - 0.004 * s
-    k.add("finial", lathe(c + (0, 0, fz - c[2]), (0, 0, 1),
-                          [(0, 0), (0.016 * s, 0.002 * s), (0.011 * s, 0.01 * s), (0.015 * s, 0.022 * s),
-                           (0.013 * s, 0.032 * s), (0.006 * s, 0.045 * s), (0, 0.056 * s)], seg=24),
-          IRON, bone, fuse=False, surface="metal")
-    top_of = fz + 0.056 * s
-    if crown:
-        # iron points standing up round the eave, three to a side and one at each corner
-        for i in range(16):
-            a = 2 * math.pi * i / 16
-            cc, ss = math.cos(a), math.sin(a)
-            hw = top * eave * 0.98
-            px = hw * np.sign(cc) * abs(cc) ** (2 / 12); py = hw * np.sign(ss) * abs(ss) ** (2 / 12)
-            o = c + (px, py, ez + 0.011 * s - c[2])
-            out = unit(px, py, 0); tg = unit(-py, px, 0)
-            ht = (0.04 if i % 4 == 2 else 0.028) * s
-            k.add(f"point{i}", hull([o + tg * 0.013 * s, o - tg * 0.013 * s, o + tg * 0.013 * s - out * 0.009 * s,
-                                     o - tg * 0.013 * s - out * 0.009 * s, o + (0, 0, ht) - out * 0.004 * s]),
-                  IRON, bone, fuse=False, surface="metal")
-    if ears:
-        for sx in (1, -1):
-            ear(k, L, sx, ears.format(s="R" if sx > 0 else "L"), s, d0, wirer)
-    if side_curls:
-        for sx in (1, -1):
-            # a C-curl out of each side at the front corner, in the plane facing the front
-            w = L.w(c[2] - 0.01 * s)
-            base = c + (sx * (w + 0.004 * s), -w * 0.75, -0.01 * s)
-            pts = [base] + spiral(base + (sx * 0.026 * s, 0, 0.0), (-sx, 0, 0), (0, 0, 1), 0.024 * s, 0.006 * s,
-                                  -math.pi * 0.05 if sx > 0 else math.pi * 1.05, 1.15 * sx, n=16)[1:]
-            wire(k, f"curl{sx}", pts, wirer, 0.8 * wirer, RUST, bone)
-    # the flame seen through each pane, on its burner
-    for side in flames:
-        fc, fn = L.face(side, c[2] - 0.14 * hh)
-        k.decal(fc, fn, (0.47 * L.mid, 0.68 * hh), flame_look, up=(0, 0, 1), eps=0.0018 * s, outline=FLAME_OUT,
-                rings=22, segs=72, surface="plastic")
-        bc, bn = L.face(side, c[2] - 0.8 * hh)
-        k.decal(bc, bn, (0.2 * L.mid, 0.1 * hh), BURNER, eps=0.0026 * s,
-                outline=polygon([(-1, -1), (1, -1), (1, 0.7), (0.8, 1), (-0.8, 1), (-1, 0.7)]), rings=8, segs=48,
-                surface="plastic")
-    return top_of
+def add_glass(k, at, L):
+    """What is seen through the glass: a sheet from the near left corner along the left pane, across behind the flame and along
+    the right pane to the far corner, with the light of the flame on it; streaks of light on the panes themselves."""
+    q = math.tan(YAW); S = [(-1, 1.0), (-1, 0.7), (-1, q), (-0.72, q * 0.72), (-0.45, q * 0.45), (-0.2, q * 0.2), (0, 0), (0.2, -q * 0.2), (0.45, -q * 0.45), (0.72, -q * 0.72), (1, -q), (1, -0.7), (1, -1.0)]; v = np.linspace(-0.02, 1.02, 15); a = np.array(S); e = np.gradient(a, axis=0); e = np.stack([-e[:, 1], e[:, 0]], 1); e /= np.linalg.norm(e, axis=1, keepdims=True); e *= np.sign(e[6, 1])
+    for g in (1, -1):
+        w = (LOW + (TOP - LOW) * v) - 5; P = loc(a[:, :1] * w[None] + g * 2.0 * e[:, :1], a[:, 1:] * w[None] + g * 2.0 * e[:, 1:], np.tile(FOOT + HIGH * v, (len(S), 1))); px, py, _ = at.back(P); d = np.hypot((px - 510) * 1.0, (py - 480) * 0.72); C = mix(flat(GLASS, d.size), AMBER, smoothstep(135, 45, d).ravel()); C = mix(C, PALEGLASS, (smoothstep(0.5, 1.0, np.tile(v, (len(S), 1))) * 0.7 * smoothstep(70, 130, d)).ravel())
+        C = mix(C, "#A48B74", (smoothstep(9, 5, np.abs(px - 462 + (py - 350) * -0.07)) * smoothstep(585, 560, py) * 0.5).ravel())                                             # the far post, through the glass
+        n, h = px.shape; ix = np.arange(n * h).reshape(n, h); F = np.stack([ix[:-1, :-1], ix[1:, :-1], ix[1:, 1:], ix[:-1, 1:]], -1).reshape(-1, 4); V = P.reshape(-1, 3)
+        if np.cross(V[F[60, 1]] - V[F[60, 0]], V[F[60, 2]] - V[F[60, 0]]) @ TOWARD * g < 0:
+            F = F[:, ::-1]
+        m.tint(k, f"glass{g}", (V, F.tolist()), C, "body", glow="#FFC27A")
+    for i in (0, 2):                                                                                      # one-sided, so that no ink runs round them
+        for j, (x, y, w) in enumerate(((-0.92, 0.52, 0.17), (-0.92, 0.27, 0.1))):
+            c = [(x, y), (x + (1 - y) * 1.5, 0.985), (x + (1 - y - w) * 1.5, 0.985), (x, y + w)]; t = np.linspace(0, 1, 9)[:, None]; E0, E1 = np.array(c[0]) * (1 - t) + np.array(c[1]) * t, np.array(c[3]) * (1 - t) + np.array(c[2]) * t; Q = np.stack([E0, E1], 1); P = L.at(i, Q[..., 0], Q[..., 1], -3); V = P.reshape(-1, 3); F = [[2 * h, 2 * h + 2, 2 * h + 3, 2 * h + 1] for h in range(8)]
+            if np.cross(V[2] - V[0], V[3] - V[0]) @ fe.SIDES[i][0] < 0:
+                F = [f[::-1] for f in F]
+            m.tint(k, f"shine{i}{j}", (V, F), flat(SHINE, len(V)), "body", glow="#FFF0DC")
 
 
-def ear(k, L, sx, bone, s, z0, wirer):
-    """A cat ear of scrollwork at a top corner of the dome: a dark plate in an iron frame, a rusty spiral on it."""
-    O = L.c + (sx * L.top * 0.74, 0.0, z0 - L.c[2] + 0.012 * s)
-    tilt = math.radians(12)
-    ex2 = np.array([sx, 0.0, 0.0])                                # +a runs outward on both sides
-    ez = unit(sx * math.sin(tilt), 0, math.cos(tilt))             # the ear leans a little outward
-    pl = [(a * s, b * s) for a, b in [(-0.036, 0.0), (0.04, 0.0), (0.042, 0.03), (0.035, 0.07), (0.016, 0.112),
-                                       (0.004, 0.126), (-0.008, 0.108), (-0.022, 0.07), (-0.033, 0.032)]]
-    def at(a, b):
-        return O + a * ex2 + b * ez
-    k.add(f"earplate{sx}", slab(pl, O, ex2, ez, 0.007 * s), FILL, bone, fuse=False, surface="metal")
-    edge = [at(pl[1][0], pl[1][1] + 0.004 * s)] + [at(a, b) for a, b in pl[2:]] + [at(pl[0][0], pl[0][1] + 0.01 * s)]
-    wire(k, f"earedge{sx}", edge, wirer, 0.85 * wirer, IRON, bone)
-    sp = spiral(at(0.004 * s * sx, 0.05 * s), ex2, ez, 0.026 * s, 0.006 * s, -math.pi / 2, -1.2 if sx > 0 else 1.2,
-                n=18)
-    wire(k, f"earcurl{sx}", sp, 0.8 * wirer, 0.65 * wirer, RUST, bone)
+def add_lantern(k, at):
+    L = fe.Lantern(k, "pane", loc(0, 0, FOOT), HIGH, TOP, LOW, "body"); L.frame(16, 15); add_glass(k, at, L)
+    box(k, "cornice", [(120, 568), (128, 582), (148, 594), (152, 612), (140, 620)]); box(k, "sill", [(94, 316), (97, 302), (88, 294), (62, 280), (40, 276)]); box(k, "floor", [(80, 322), (81, 326)], lambda P: flat("#5E4A3A", len(P))); box(k, "ceiling", [(118, 562), (118, 570)], lambda P: flat("#2A2420", len(P)))
+    V, F = lathe(loc(0, 0, FOOT + 6), UP, [(0, 0), (34 * U, 0), (34 * U, 8 * U), (27 * U, 12 * U), (27 * U, 30 * U), (31 * U, 33 * U), (31 * U, 38 * U), (0, 38 * U)], seg=24); m.tint(k, "burner", (V, F), mix(flat("#4A3C32", len(V)), "#B98A58", smoothstep(30, 40, (V[:, 2] / U - FOOT)) * 0.7), "body", surface="metal")
+    z = np.linspace(0, 108, 26); w = c_.around([(0, 141), (8, 126), (24, 113), (46, 103), (70, 86), (90, 60), (103, 28), (108, 2)])(z); X, Y = c_.ring_of(lambda a: tuple(np.sign(g) * np.abs(g) ** (2 / 3.6) for g in (np.cos(a), np.sin(a))), 72); P = loc(X[:, None] * w[None], Y[:, None] * w[None], np.tile(614 + z, (72, 1)))       # the cap
+    e = np.minimum(np.abs(X), np.abs(Y))[:, None] * np.ones_like(z)[None]; C = mix(flat(CAP, e.size), CAPLT, (smoothstep(0.74, 0.84, e) * 0.7 + smoothstep(12, 0, z)[None] * 0.8).ravel()); fr.grid(k, "cap", P, C, "body", surface="metal", out=loc(0, 0, 600), closed=True)
+    V, F = lathe(loc(0, 0, 716), UP, [(a * U, b * U) for a, b in ((0, -4), (26, -4), (27, 5), (16, 12), (14, 24), (23, 30), (24, 38), (16, 43), (19, 56), (16, 70), (7, 84), (0, 90))], seg=20); m.tint(k, "finial", (V, F), worn(V), "body", surface="metal")
+    V, F = lathe(loc(0, 0, 282), -UP, [(a * U, b * U) for a, b in ((0, 0), (46, 0), (42, 10), (33, 28), (27, 46), (25, 60), (15, 64), (0, 64))], seg=22); m.tint(k, "neck", (V, F), worn(V), "body", surface="metal")
+    for tag, P in (("a", ((384, 494, 168, 68, -1), (386, 506, 196, 74, 1))), ("b", ((580, 494, 12, 62, 1), (578, 506, -16, 68, -1)))):                             # scrolls on two posts, for a cat's whiskers
+        for j, c in enumerate(P):
+            curl(k, at, f"scroll{tag}{j}", c, 7.5, "body", t=-10 if tag == "a" else 124, turn=330)
+    for j, c in enumerate(((448, 494, 168, 62, -1), (450, 506, 196, 68, 1))):                                                                                  # and one for those behind
+        curl(k, at, f"scrollc{j}", c, 7.5, "body", t=-124, turn=330)
+    curl(k, at, "neckcurl", (528, 636, -62, 50, 1), 7, "body", t=22, turn=400)
 
 
-def eye(k, L, state, s):
-    """The flame's heart on the front pane as one glowing eye with a cat's slit, in the game's five states."""
-    ec, en = L.face("front", L.c[2] - 0.2 * L.hh - 0.012 * s)
-    half = (0.026 * s, 0.028 * s)
-    def opened(u, v):
-        r = np.hypot(u, v)
-        c = np.tile(srgb(EYEWHITE), (len(u), 1))
-        c[r > 0.8] = srgb(EYERIM)
-        return c
-    look = eye_look(state, opened, srgb(FLAMEMID), srgb(INK), line=0.17)
-    k.decal(ec, en, half, look, up=(0, 0, 1), eps=0.0034 * s, rings=20, segs=56, surface="plastic")
+def add_ears(k, at):
+    """Two ears of open ironwork: a bar up to a point and down again, two curls within, a curled foot outside."""
+    for bone, s, x0, t in (("earL", -1, 420, -8), ("earR", 1, 610, 10)):
+        e = lambda L: [(x0 + s * a, b, t) for a, b in L]; outer = spline(at.line(e([(34, 292), (54, 246), (54, 188), (34, 118)])), per=6); inner = spline(at.line(e([(34, 118), (-6, 142), (-34, 172), (-52, 212)])), per=6)
+        iron(k, "out" + bone, outer, [10, 12.5, 12, 10], bone, seg=12); iron(k, "in" + bone, inner, [10, 12, 12.5, 11], bone, seg=12); V, F = ell(outer[-1], np.full(3, 11.5 * U), sub=2); m.tint(k, "tip" + bone, (V, F), worn(V), bone, surface="metal")
+        a, r = np.linspace(-0.5, 7.6, 26), np.linspace(1, 0, 26) ** 0.8 * 29 + 5; Q = [(x0 + s * 46, 262, t + 4)] + [(x0 + s * (21 + b * math.cos(g)), 190 - b * math.sin(g) * 1.1, t + 4) for g, b in zip(a, r)]; P = spline(at.line(Q), per=3); iron(k, "curla" + bone, P, [9, 8.5, 8, 7], bone, seg=9); V, F = ell(P[-1], np.full(3, 10 * U), sub=2); m.tint(k, "curlk" + bone, (V, F), worn(V), bone, surface="metal")
+        curl(k, at, "foot" + bone, (x0 + s * 38, 272, -70 if s > 0 else 250, 40, s), 7.5, bone, t=t, turn=400)
+
+
+TAIL = [(548, 622, -20), (560, 655, -34), (592, 690, -44), (645, 710, -48), (705, 704, -48), (754, 672, -48), (780, 622, -48), (770, 572, -48), (728, 546, -48), (684, 560, -48), (664, 600, -48), (680, 640, -48), (715, 648, -48), (738, 624, -48), (728, 598, -48), (710, 602, -48)]
+
+
+def add_tail(k, at):
+    P = spline(at.line(TAIL), per=6); iron(k, "tail", P, [17, 17, 17, 16.5, 16, 15.5, 15, 14.5, 14, 13.5, 13, 12, 11, 10, 9.5, 9], "tail", seg=12); V, F = ell(P[-1], np.full(3, 12.5 * U), sub=2); m.tint(k, "tailk", (V, F), worn(V), "tail", surface="metal"); curl(k, at, "tailleaf", (596, 692, 22, 52, 1), 7, "tail", t=-46, turn=400)
+
+
+def add_leg(k, at):
+    """One thin leg set down aslant: a collar, a shaft, and a lion's paw with curls at its ankle."""
+    b = "legR"; iron(k, "shaft", spline(at.line([(514, 672, 0), (522, 730, 2), (533, 795, 4), (543, 860, 6)]), per=5), [15, 14.5, 14.5, 17], b, seg=14)
+    f = unit(*(TOWARD * 0.94 - RIGHT * 0.34)); s = np.cross(f, UP); o = at(545, 915, 4); p = lambda a, c, h: o + (f * a + s * c + UP * h) * U
+    S = [tube([p(0, 0, 62), p(4, 0, 44), p(14, 0, 26)], np.array([17, 21, 23]) * U, seg=14, per=4)] + [tube([p(8, c * 0.6, 24), p(34, c, 15)], np.array([17, 14.5]) * U, seg=12, per=3) for c in (-24, 0, 24)]; P, F = m.melt(k, S, 0.0028, 2); m.tint(k, "paw", (P, F), worn(P), b, surface="metal")
+    for i, c in enumerate((-24, 0, 24)):
+        V, F = ell(p(47 - abs(c) * 0.2, c * 1.08, 12.5), np.array([13, 13, 12.5]) * U, sub=2); m.tint(k, f"toe{i}", (V, F), mix(worn(V), IRONLT, np.full(len(V), 0.35)), b, surface="metal")
+    for i, a in enumerate((0.35, 1.35, -0.75)):
+        w = f * math.cos(math.pi * a) * 0.6 + RIGHT * (1 if i == 0 else -1) * (i < 2) - TOWARD * (i == 2); w = unit(*(w * (1, 1, 0))); q = fe.crozier(0, 0, 72, 92, -1, 410, 1.8, n=22); V = at(544, 862, 4) + w * ((q[:, :1] + 10) * U) + UP * ((-q[:, 1:] - 14) * U); iron(k, f"ruff{i}", V, [9, 8, 7], b, seg=9); V, F = ell(V[-1], np.full(3, 9 * U), sub=2); m.tint(k, f"ruffk{i}", (V, F), worn(V), b, surface="metal")
+
+
+# ==== its flame ====================================================================================================================
+STATES = {"Open": (62, 168, "#F4862A", "#FFC23E", 0.0), "Shut": (44, 48, "#D9621C", "#F79A2E", 0.0), "Squeeze": (38, 150, "#F4862A", "#FFC23E", 0.8), "Fierce": (82, 196, "#E4431C", "#FF9A2C", 0.0), "Smile": (70, 118, "#F4862A", "#FFC23E", 0.0)}
+
+
+def add_flame(k, at, state):
+    """The flame, full on both its sides: orange, a yellow heart, a white core, and a wisp come loose from its point."""
+    w, h, col, core, lean = STATES[state]; put = lambda L, a, b, up: np.array([at(512 + (p + lean * q * q) * a, 556 - up - q * b, 0) for p, q in L])
+    for n, L, a, b, up, c, d, g in (("fire", fe.TONGUES[state], w, h, 0, col, 13, "#FF9A40"), ("heart", fe.HEART, w * 0.64, h * 0.6, 3, core, 21, "#FFD060"), ("white", fe.HEART, w * 0.36, h * 0.34, 5, "#FFF6C8", 27, "#FFF0A0")):
+        o = spline([(x, y, 0) for x, y in L], per=3, closed=True)[:, :2]; Q = put(o, a, b, up); z = at(512 + lean * 0.09 * a, 556 - up - 0.3 * b, 0); V, F = c_.pillow(Q, z, TOWARD * d * U, rings=4); m.tint(k, n, (V, F), flat(c, len(V)), "body", glow=g)
     if state in ("Open", "Fierce"):
-        dz = -0.006 * s if state == "Fierce" else 0.0
-        hv = 0.012 * s if state == "Fierce" else 0.0175 * s
-        pc, pn = L.face("front", ec[2] + dz)
-        k.decal(pc, pn, (0.0062 * s, hv), PUPIL, up=(0, 0, 1), eps=0.0048 * s, rings=8, segs=40, surface="plastic")
-
-
-LAMP = Lantern((0, 0, 0.356), 0.085, 0.066, 0.106)
-
-
-def body(k):
-    L = LAMP
-    lantern(k, L, "body", 1.0, ears="ear{s}")
-    # the bracket under the tray: a short post with a curl either side
-    for sx in (1, -1):
-        pts = spiral((sx * 0.026, -0.004, 0.205), (sx, 0, 0), (0, 0, 1), 0.018, 0.005, math.pi * 0.95 if sx > 0 else
-                     math.pi * 0.05, -1.1 * sx, n=16)
-        pts = [np.array((sx * 0.006, -0.004, 0.222))] + pts[1:]
-        wire(k, f"bracket{sx}", pts, 0.0085, 0.007, RUST, "body")
-    # the leg: one thin iron post, tapering, a little forward at its foot
-    k.add("leg", tube([(0, 0, 0.3), (0, -0.002, 0.225), (0.002, -0.008, 0.17), (0.006, -0.014, 0.1),
-                       (0.008, -0.018, 0.045)], [0.024, 0.017, 0.0135, 0.0115, 0.0125]), IRON, "legR",
-          surface="metal")
-    # the foot: a small curled foot with three knobs
-    k.add("foot", ell((0.008, -0.024, 0.017), (0.027, 0.035, 0.017)), IRON, "legR", surface="metal")
-    for i, dx in enumerate((-0.016, 0.0, 0.016)):
-        k.add(f"toe{i}", ell((0.008 + dx, -0.05 + 0.006 * abs(dx) / 0.016, 0.011), (0.011, 0.012, 0.011)), IRON,
-              "legR", surface="metal")
-    for sx in (1, -1):
-        pts = spiral((0.008 + sx * 0.03, -0.022, 0.034), (sx, 0, 0), (0, 0, 1), 0.016, 0.004,
-                     math.pi if sx > 0 else 0.0, -1.0 * sx, n=14)
-        pts = [np.array((0.008 + sx * 0.012, -0.022, 0.04))] + pts
-        wire(k, f"footcurl{sx}", pts, 0.0085, 0.006, RUST, "legR")
-    # the tail: from the lantern's foot back and out to +X, into a spiral facing the cameras
-    d = unit(math.sin(math.radians(35)), math.cos(math.radians(35)), 0)
-    C = np.array((0, 0.05, 0.262)) + d * 0.105
-    sp = spiral(C, d, (0, 0, 1), 0.056, 0.012, -math.pi / 2, 1.35, n=34, tight=True)
-    stem = [np.array((0, 0.035, 0.24)), np.array((0, 0.05, 0.226)) + d * 0.04]
-    wire(k, "tail", stem + sp, 0.012, 0.0085, IRON, "tail")
-    # a curl leaf where the tail leaves the lantern
-    wire(k, "tailcurl", spiral(np.array((0, 0.05, 0.238)) + d * 0.03 + (0, 0, 0.02), d, (0, 0, 1), 0.016, 0.004,
-                              math.pi * 1.4, -1.0, n=14), 0.0085, 0.006, RUST, "tail")
-    # streaks of light on the glass, high on the front pane's -X side and on the +X pane
-    streak = polygon([(-1, -0.55), (-0.45, -1), (1, 0.55), (0.45, 1)])
-    for side, x in (("front", -0.04), ("+x", 0.035)):
-        pc, pn = L.face(side, L.c[2] + 0.055, x)
-        k.decal(pc, pn, (0.016, 0.032), STREAK, eps=0.0022, outline=streak, rings=8, segs=48, surface="plastic")
+        Q = np.array([at(x, y, 0) for x, y in spline([(541, 366, 0), (557, 380, 0), (556, 400, 0), (541, 414, 0), (536, 398, 0), (545, 384, 0)], per=4, closed=True)[:, :2]]); V, F = c_.pillow(Q, at(547, 394, 0), TOWARD * 8 * U, rings=2); m.tint(k, "wisp", (V, F), flat(col, len(V)), "body", glow="#FF9A40")
 
 
 def felinarel(src, out):
-    k = Kit(src, coat="metal")
-    body(k)
-    k.build(voxel=0.0045, smooth=3, band=0.005, wband=0.03)
-    k.eye_states(lambda st: eye(k, LAMP, st, 1.0))
-    k.export(out)
+    k = Kit(src, coat="metal"); at = AT; add_lantern(k, at); add_ears(k, at); add_tail(k, at); add_leg(k, at); u_.build(k, None); c_.eye_states(k, lambda s: add_flame(k, at, s)); k.export(out)
 
 
 if __name__ == "__main__":
