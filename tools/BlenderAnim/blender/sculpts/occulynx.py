@@ -5,7 +5,8 @@
 # grown into a hood it holds shut with both paws; one ear hangs open at its -X side like a long blade, its dark lining set
 # with four glowing eyes, the ears' navy ends hang under its paws; a third lit eye on its brow over two slanted ones; a navy
 # saddle with three lit flames on each flank; four long thin tails that rise behind it to +X, each with a navy brush and a
-# lit mark. Measures are shares of its height (Bird's scale is the export's height).
+# lit mark. The drawing's white cat marked navy is the FEMALE (occulynxf.py); the male, whom this script builds, is the same
+# cat in navy marked white, as Meowstic's male is: COATS has the two. Measures are shares of its height (Bird's scale is the export's height).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
@@ -25,6 +26,13 @@ WHITE, SHADE, CLOTH, CLOTHSH = "#D3DAEB", "#A6AECC", "#DADFEE", "#98A1C4"
 NAVY, NAVYLT, LINE = "#2E3C66", "#42558A", "#1C2546"
 LINING, LINING2, LINING3 = "#1F2A58", "#3A4690", "#56509E"
 CYAN, BLUE, PALE, GREY = "#62F2F6", "#2E80BC", "#C4FFFF", "#7D8CB2"
+PAWS, PALM, LIPS, LIDS, FLAME = WHITE, SHADE, LINE, LINE, CYAN          # hands and feet, the nose and mouth, a shut eye's line, the lit flames
+ENDS = (CLOTHSH, NAVYLT, NAVY, LINE)                                    # down the ears' ends
+# What each look calls by those names: the coat is WHITE and CLOTH, its marks NAVY, whatever colour they are
+NAMES = ("WHITE", "SHADE", "CLOTH", "CLOTHSH", "NAVY", "NAVYLT", "LINE", "LINING", "LINING2", "LINING3", "GREY", "PAWS", "PALM", "LIPS", "LIDS", "FLAME", "ENDS")
+COATS = {"female": tuple(globals()[n] for n in NAMES),
+         "male": ("#2B3B7A", "#1B2756", "#2E4184", "#1A2552", "#D3DAEB", "#AEB9D6", "#0E1430", "#121938", "#1C2558", "#2C2C6A", "#1D2A5C", "#D3DAEB", "#A6AECC", "#C2CCE4", "#C2CCE4", "#1FA6D6",
+                  ("#1A2552", "#AEB9D6", "#D3DAEB", "#C2CCE4"))}
 
 HC, HR = np.array([0, -0.058, 0.862]), np.array([0.09, 0.082, 0.086])
 
@@ -38,9 +46,9 @@ def add_body(b):
     # a cat's hind legs: a full thigh, the hock behind, a slim shank, a round paw
     b.add("thigh", tube([(0.062, 0.03, 0.41), (0.083, 0.008, 0.33), (0.092, 0.012, 0.25)], [0.08, 0.072, 0.047]), WHITE, "leg{s}", mirror=True)
     b.add("shin", tube([(0.09, 0.012, 0.26), (0.095, 0.045, 0.185), (0.097, 0.034, 0.11), (0.098, 0.022, 0.042)], [0.046, 0.034, 0.031, 0.032]), WHITE, "leg{s}", mirror=True)
-    b.add("paw", ell((0.099, 0.0, 0.025), (0.036, 0.047, 0.025)), WHITE, "leg{s}", mirror=True)
+    b.add("paw", ell((0.099, 0.0, 0.025), (0.036, 0.047, 0.025)), PAWS, "leg{s}", mirror=True)
     for i, dx in enumerate((-0.021, 0.0, 0.021)):
-        b.add(f"toe{i}", ell((0.099 + dx, -0.036 + 12 * dx * dx, 0.019), (0.0135, 0.019, 0.018), sub=3), WHITE, "leg{s}", mirror=True)
+        b.add(f"toe{i}", ell((0.099 + dx, -0.036 + 12 * dx * dx, 0.019), (0.0135, 0.019, 0.018), sub=3), PAWS, "leg{s}", mirror=True)
     # the navy saddle: from under the hood down the back to the tails, its edge running out in flames down the flank
     def saddle(P):
         x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]
@@ -57,9 +65,9 @@ def add_body(b):
 def add_arms(b):
     """Its elbows out under the hood's hem, both paws before the breast on the hood's edges."""
     b.add("arm", tube([(0.07, -0.01, 0.645), (0.128, -0.022, 0.57), (0.105, -0.092, 0.556), (0.06, -0.142, 0.583)], [0.036, 0.035, 0.032, 0.028]), WHITE, "arm{s}", mirror=True)
-    b.add("fist", ell((0.05, -0.154, 0.592), (0.033, 0.026, 0.033)), SHADE, "arm{s}", mirror=True)
+    b.add("fist", ell((0.05, -0.154, 0.592), (0.033, 0.026, 0.033)), PALM, "arm{s}", mirror=True)
     for i in range(3):
-        b.add(f"finger{i}", outward(tube([(0.074, -0.166, 0.618 - 0.0215 * i), (0.05, -0.184, 0.615 - 0.0215 * i), (0.028, -0.176, 0.61 - 0.0215 * i)], [0.012, 0.013, 0.0115], seg=10, per=3)), WHITE, "arm{s}", fuse=False, mirror=True)
+        b.add(f"finger{i}", outward(tube([(0.074, -0.166, 0.618 - 0.0215 * i), (0.05, -0.184, 0.615 - 0.0215 * i), (0.028, -0.176, 0.61 - 0.0215 * i)], [0.012, 0.013, 0.0115], seg=10, per=3)), PAWS, "arm{s}", fuse=False, mirror=True)
 
 
 def add_head(b):
@@ -77,8 +85,8 @@ def add_face(b, tree):
     def lay(name, pts, colour, lift=0.0025, both=False, **kw):
         for s in ((1, -1) if both else (1,)):
             b.add(f"{name}{s}", cutout(F, [(s * u, v) for u, v in pts], lift, 0.005, 0.014), colour, "head", fuse=False, **kw)
-    lay("nose", [(-0.013, 0.847), (0.013, 0.847), (0.007, 0.835), (0, 0.829), (-0.007, 0.835)], LINE)
-    lay("lip", stroke([(0, 0.83), (0.004, 0.816), (0.018, 0.81), (0.034, 0.815)], 0.0052), LINE, both=True)
+    lay("nose", [(-0.013, 0.847), (0.013, 0.847), (0.007, 0.835), (0, 0.829), (-0.007, 0.835)], LIPS)
+    lay("lip", stroke([(0, 0.83), (0.004, 0.816), (0.018, 0.81), (0.034, 0.815)], 0.0052), LIPS, both=True)
     lay("brow", stroke([(0.019, 0.94), (0.02, 0.918), (0.034, 0.906), (0.05, 0.914), (0.062, 0.93)], 0.0105), NAVY, both=True)
     lay("cheek", stroke([(0.052, 0.838), (0.066, 0.84), (0.08, 0.854)], 0.009), NAVY, both=True)
     glyph(b, F, "third", (0, 0.919), 0.0165, 0.034, 0.0, "head", 0.0025, 0.012)
@@ -154,7 +162,7 @@ def add_ends(b):
     for i, (P, R) in enumerate((([(0.05, -0.152, 0.57), (0.056, -0.152, 0.52), (0.074, -0.148, 0.46), (0.112, -0.14, 0.405)], [0.024, 0.031, 0.026, 0.002]),
                                 ([(0.052, -0.146, 0.56), (0.08, -0.142, 0.51), (0.104, -0.134, 0.47), (0.128, -0.126, 0.446)], [0.018, 0.02, 0.014, 0.002]),
                                 ([(0.045, -0.156, 0.56), (0.034, -0.158, 0.51), (0.036, -0.154, 0.465), (0.05, -0.15, 0.43)], [0.018, 0.021, 0.016, 0.002]))):
-        V, F = lick(P, R, (0, 1, 0.1), 0.6); b.add(f"end{i}", (V, F), None, "arm{s}", tint=ramp((0.57 - V[:, 2]) / 0.15, [(0, CLOTHSH), (0.12, NAVYLT), (0.4, NAVY), (1, LINE)]), fuse=False, mirror=True, surface="cloth")
+        V, F = lick(P, R, (0, 1, 0.1), 0.6); b.add(f"end{i}", (V, F), None, "arm{s}", tint=ramp((0.57 - V[:, 2]) / 0.15, list(zip((0, 0.12, 0.4, 1), ENDS))), fuse=False, mirror=True, surface="cloth")
 
 
 # ==== the tails =================================================================================================================
@@ -183,7 +191,7 @@ def add_tails(b):
         m = int((d + 0.17) * 94); o, g = L[m], unit(*(L[m + 1] - L[m - 1]))
         for s, c in ((1, (0.52, -0.85, 0.1)), (-1, (-0.52, 0.85, 0.1))):
             c = np.array(c); c = unit(*(c - g * (c @ g))); x = np.cross(g, c); M = np.stack([x, c, g], 1); V, F = ell((0, 0, 0), (0.0115, 0.006, 0.036), sub=2)
-            V[:, 0] *= 1 - 0.45 * np.clip(V[:, 2] / 0.036, 0, 1); b.add(f"spark{i}{s}", outward((V @ M.T + o + c * 0.0245, F)), CYAN, "tail", fuse=False, glow=CYAN)
+            V[:, 0] *= 1 - 0.45 * np.clip(V[:, 2] / 0.036, 0, 1); b.add(f"spark{i}{s}", outward((V @ M.T + o + c * 0.0245, F)), FLAME, "tail", fuse=False, glow=FLAME)
 
 
 def tail(b, i, P, tone):
@@ -207,7 +215,7 @@ def add_flames(b, tree):
         for i, (u, v, k) in enumerate(((0.026, 0.54, 0.62), (0.037, 0.487, 0.72), (0.052, 0.43, 0.78))):
 
             u = u * s; O = [(0.006, 0.034), (0.014, 0.012), (0.012, -0.012), (0.018, -0.032), (-0.004, -0.02), (-0.013, 0.0), (-0.008, 0.02)]
-            b.add(f"flame{i}{s}", cutout(at, [(u + s * a * k, v + c * k) for a, c in O], 0.003, 0.005, 0.014), CYAN, "body", fuse=False, glow=CYAN)
+            b.add(f"flame{i}{s}", cutout(at, [(u + s * a * k, v + c * k) for a, c in O], 0.003, 0.005, 0.014), FLAME, "body", fuse=False, glow=FLAME)
 
 
 # ==== the whole =================================================================================================================
@@ -220,7 +228,12 @@ def look(u, v):
     return np.where((((u + 0.05) / 0.13) ** 2 + (v / 0.62) ** 2 < 1)[:, None], srgb("#157A9C"), C)
 
 
-def occulynx(src, out):
+lit = look
+
+
+def occulynx(src, out, look="male"):
+    """look: "male", navy marked white, or "female", white marked navy as the drawing has it (occulynxf.py)."""
+    globals().update(zip(NAMES, COATS[look]))
     k = Kit(src, coat="fur"); b = Bird(k, SIZE)
     add_body(b); add_head(b)
     tree = b.skin(0.0085)
@@ -241,7 +254,7 @@ def occulynx(src, out):
     t = BVHTree.FromPolygons(P.tolist(), F); places = []
     for s in (1, -1):
         h = t.ray_cast(Vector(b.out((s * 0.043, -0.6, 0.866))), Vector((0, 1, 0))); places.append((np.array(h[0]), unit(s * 0.42, -0.9, 0.05)))
-    eyes5(Bird(k), k.name, places, (0.0335 * SIZE, 0.0225 * SIZE), ALMOND, look, GREY, LINE, rim=LINE, rimwide=1.3, glass=look, glow=CYAN, cut=(0.18, 0.5), lift=-0.001, gfine=0.13, lw=0.18)
+    eyes5(Bird(k), k.name, places, (0.0335 * SIZE, 0.0225 * SIZE), ALMOND, lit, GREY, LIDS, rim=LINE, rimwide=1.3, glass=lit, glow=CYAN, cut=(0.18, 0.5), lift=-0.001, gfine=0.13, lw=0.18)
     k.export(out)
 
 
