@@ -1,0 +1,7 @@
+# The Frigid Sea (plan 33 · GL9, its second session): its den. Our own lines.
+
+
+script DenFrigid
+  raid den "tundra_frigid_1"
+  call GalarDen
+  end

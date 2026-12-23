@@ -1115,12 +1115,14 @@ public static class ScriptParser
             // What a room's people ask of the team (plan 01 · M11, part b)
             case "team":
             {
-                string what = r.OneOf("befriend", "level", "combee", "condition", "massage", "first", "nature", "size", "record", "holds", "deoxys", "ends", "rotom", "fliers", "trim", "pick", "evolve", "soup");
+                string what = r.OneOf("befriend", "level", "combee", "condition", "massage", "first", "nature", "size", "record", "holds", "deoxys", "ends", "rotom", "fliers", "trim", "pick", "evolve", "soup", "lead");
                 return what switch
                 {
                     // Plan 33 · GL8: the first able one of a species chosen with no screen (`team pick "Kubfu"`), the chosen one evolved
                     // by an item of the bag (`team evolve "Scroll of Darkness"`), and a bowl of Max Soup (`team soup check`, `team soup`)
                     "pick" or "evolve" => new Instruction { Op = Op.Team, Line = line, Name = what, Other = r.Text(what == "pick" ? "a species' name" : "an item's name") },
+                    // Plan 33 · GL9: whether the first of the team, no Egg, is of a type (`team lead ice`)
+                    "lead" => new Instruction { Op = Op.Team, Line = line, Name = what, Other = r.OneOf(Enum.GetNames<PokemonType>().Select(t => t.ToLowerInvariant()).ToArray()) },
                     "soup" => new Instruction { Op = Op.Team, Line = line, Name = what, Option = r.More && r.OneOf("check") == "check" },
                     // Plan 23, "Finishing Kalos": Lumiose's groomer, a trim by its word for the Furfrou a variable names
                     // (`team trim heart VAR_KALOS_GROOM_SLOT`)
@@ -1488,6 +1490,15 @@ public static class ScriptParser
                     return new Instruction { Op = Op.Raid, Line = line, Name = what, Other = ball };
                 }
                 return new Instruction { Op = Op.Raid, Line = line, Name = what };
+            }
+
+            // The Max Lair's Dynamax Adventures (plan 33 · GL9): `adventure begin [peonia]`, `adventure take 2`, `adventure next`, …
+            case "adventure":
+            {
+                string what = r.OneOf("legend", "begin", "take", "next", "enter", "fight", "swap", "rest", "ore", "haul", "keep", "end");
+                int which = what is "take" or "enter" ? r.Int(what == "take" ? "which of the three offered" : "which den") : 0;
+                if (what == "take" && which is < 1 or > 3 || what == "enter" && which is < 1 or > 2) throw r.Error(what == "take" ? "three are offered, 1 to 3" : "a choice is of two dens, 1 or 2");
+                return new Instruction { Op = Op.Adventure, Line = line, Name = what, Number = which, Option = what == "begin" && r.More && r.OneOf("peonia") == "peonia" };
             }
 
             case "craft":

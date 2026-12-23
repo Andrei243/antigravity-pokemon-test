@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1969 | 1905 | 64 | 1 | 0 |
-| Scripts (`script:`) | 15802 | 15189 | 613 | 18 | 36 |
+| People of the hand-made maps (`map:`) | 1971 | 1907 | 64 | 1 | 0 |
+| Scripts (`script:`) | 15872 | 15256 | 616 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 26233 | 25514 | 719 | 23 | 36 |
+| **All** | 26305 | 25583 | 722 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -22,18 +22,18 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | What | Lines |
 |---|---|
 | a Pokémon's cry | 271 |
-| a question's answers | 1368 |
+| a question's answers | 1403 |
 | a sign | 1827 |
 | a thing's words | 81 |
-| the game's own voice (speaker none) | 337 |
-| the game's own voice (text) | 2918 |
+| the game's own voice (speaker none) | 340 |
+| the game's own voice (text) | 3068 |
 
 ## The cast
 
-- Named characters: 1120 voices (497 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1123 voices (500 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
 - Archetypes in use: 258, with 779 voices to cast (V5).
-- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 498.
+- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 506.
 
 ## Lines by voice
 
@@ -41,17 +41,17 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 
 | Voice | Lines | Shown only |
 |---|---|---|
-| `look:gentleman (any)` | 1244 | 54 |
+| `look:gentleman (any)` | 1245 | 54 |
 | `rival` | 672 | 21 |
 | `look:clerk (any)` | 658 | 17 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 601 | 10 |
-| `look:lass (any)` | 586 | 22 |
+| `look:lass (any)` | 587 | 22 |
 | `look:youngster (any)` | 531 | 32 |
-| `@self` | 498 | 71 |
+| `@self` | 506 | 71 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
-| `look:scientist (any)` | 332 | 13 |
+| `look:scientist (any)` | 342 | 14 |
 | `look:nurse (any)` | 297 | 2 |
 | `look:gym_guide (any)` | 289 | 1 |
 | `looker` | 248 | 1 |
@@ -78,11 +78,11 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:guard (any)` | 121 | 0 |
 | `look:old_woman (any)` | 121 | 5 |
 | `black_belt` | 115 | 14 |
+| `look:hiker (any)` | 109 | 2 |
 | `class:swimmer_f (any)` | 108 | 0 |
 | `bianca` | 103 | 3 |
 | `prof_oak` | 103 | 2 |
 | `class:cooltrainer (any)` | 102 | 0 |
-| `look:hiker (any)` | 102 | 0 |
 | `cyrus` | 99 | 7 |
 | `look:worker (any)` | 97 | 0 |
 | `ace_trainer` | 96 | 0 |
@@ -225,6 +225,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `florist` | 30 | 0 |
 | `head_coach` | 30 | 1 |
 | `lillie` | 30 | 0 |
+| `peony` | 30 | 0 |
 | `referee` | 30 | 8 |
 | `roxie` | 30 | 1 |
 | `sabrina` | 30 | 0 |

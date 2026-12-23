@@ -1,0 +1,23 @@
+{
+  "displayName": {
+    "en": [
+      "Rock Peak Ruins"
+    ],
+    "text": [
+      "Rock Peak Ruins"
+    ]
+  },
+  "people": {
+    "regirock_hall": {
+      "name": {
+        "en": [
+          "Regirock"
+        ],
+        "text": [
+          "Regirock"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -39,5 +39,8 @@
   "people": [
     { "name": "tundra_morgan", "at": [60, 2.18, 107], "yaw": 20, "trainer": "galar_fisherman_morgan", "lines": ["Nothing's bitten all day but the cold. You'll do!", "You've got more bite than the whole fjord."], "sight": {"length": 8, "angle": 50} },
     { "name": "frigid_woman", "at": [88, 2.6, 108], "yaw": 330, "look": "lady", "displayName": "Woman", "lines": ["There's a Lapras out by the big ice. It comes in when somebody sings. I only know one song, and it's heard it."] }
+  ],
+  "triggers": [
+    { "name": "den_tundra_frigid_1", "cylinder": {"at": [84, 104], "radius": 1.5, "bottom": 1.4, "top": 6.6}, "script": "DenFrigid" }
   ]
 }

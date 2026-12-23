@@ -1,0 +1,125 @@
+{
+  "name": "SplitDecisionRuins",
+  "displayName": "Split-Decision Ruins",
+  "bgmTrack": "galar/darkest_day",
+  "interior": "Gym",
+  "trees": "Round",
+  "battleArena": "Cave",
+  "arenaType": "Dragon",
+  "width": 13,
+  "height": 13,
+  "ground": [
+    "#############",
+    "#############",
+    "#############",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "#___________#",
+    "######D######"
+  ],
+  "solid": [
+    "#############",
+    "#############",
+    "#############",
+    "###.......###",
+    "#...........#",
+    "#.#.......#.#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#.#.......#.#",
+    "#...........#",
+    "#...........#",
+    "######.######"
+  ],
+  "props": [
+    {
+      "type": "Column",
+      "x": 2,
+      "y": 5,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Column",
+      "x": 10,
+      "y": 5,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Column",
+      "x": 2,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Column",
+      "x": 10,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 6,
+      "y": 11,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 6,
+      "sourceY": 12,
+      "targetMap": "CrownTundra",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "regieleki_hall",
+      "name": "Regieleki",
+      "npcType": "Pokemon",
+      "x": 4,
+      "y": 5,
+      "facing": "Down",
+      "script": "Regieleki",
+      "hiddenBy": "FLAG_DAILY_GALAR_TUNDRA_SPLIT",
+      "shownBy": "FLAG_GALAR_REGIELEKI_ANSWERS",
+      "species": "Regieleki"
+    },
+    {
+      "id": "regidrago_hall",
+      "name": "Regidrago",
+      "npcType": "Pokemon",
+      "x": 8,
+      "y": 5,
+      "facing": "Down",
+      "script": "Regidrago",
+      "hiddenBy": "FLAG_DAILY_GALAR_TUNDRA_SPLIT",
+      "shownBy": "FLAG_GALAR_REGIDRAGO_ANSWERS",
+      "species": "Regidrago"
+    }
+  ],
+  "triggers": [
+    {
+      "x": 5,
+      "y": 7,
+      "width": 3,
+      "depth": 1,
+      "script": "Lights"
+    }
+  ],
+  "wildEncounters": []
+}

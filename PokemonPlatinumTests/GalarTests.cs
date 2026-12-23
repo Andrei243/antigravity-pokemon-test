@@ -129,7 +129,8 @@ public class GalarTests
             // (and the Isle of Armor's, behind the isle's own doors: IsleOfArmorTests)
             "ArmorStation", "MasterDojo", "TowerOfDarkness", "TowerOfWaters",
             // (and the Crown Tundra's: CrownTundraTests)
-            "CrownTundraStation", "Freezington_PeonysLodge", "Freezington_MayorsHouse" };
+            "CrownTundraStation", "Freezington_PeonysLodge", "Freezington_MayorsHouse",
+            "RockPeakRuins", "IcebergRuins", "IronRuins", "SplitDecisionRuins", "MaxLair" };
         Assert.Equal(Region.Maps.Where(m => !behind.Contains(m)).OrderBy(m => m), map.Doors.Select(d => d.Room).Distinct().OrderBy(m => m));
         foreach (var door in map.Doors)
         {
@@ -576,6 +577,11 @@ public class GalarTests
         // and the line to the Crown Tundra (plan 33 · GL9, CrownTundraTests)
         Assert.Equal("galarTundraTrain", Next());
         story.SetVar("VAR_GALAR_TUNDRA", 3);
+        // whose three legends are the last (CrownTundraStoryTests)
+        Assert.Equal("galarTundraCrown", Next());
+        story.SetVar("VAR_GALAR_CALYREX", 7);
+        foreach (string done in new[] { "BIRDS_PARTED", "ARTICUNO_DONE", "ZAPDOS_DONE", "MOLTRES_DONE", "TUNDRA_REGIROCK", "TUNDRA_REGICE", "TUNDRA_REGISTEEL", "TUNDRA_REGIELEKI" })
+            story.Set("FLAG_GALAR_" + done);
         Assert.Equal("galarFree", Next());
         Assert.Equal(799, Objectives.Find("galarFree")!.Id);
     }

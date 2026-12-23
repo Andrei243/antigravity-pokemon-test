@@ -5530,4 +5530,48 @@ script BlueberryFour
   setflag FLAG_PALDEA_BB_KIERAN_IN_CLUB
   setvar VAR_PALDEA_BLUEBERRY 5
   text "That was the last of the Elite Four. Somebody in the League's club room will want to hear about it."
+
+# ---------------------------------------------------------------- the Crown Tundra's prints (plan 33 · GL9)
+#
+# The nine sets of prints of the three swords, each read once by its own place's script, which counts it (VAR_GALAR_TRACKS_COBALION,
+# _TERRAKION, _VIRIZION) and calls one of these; the third of a kind says where that one is met, and stands it there
+# (FLAG_GALAR_COBALION_FOUND and its fellows, cleared once it's caught). All three gone, Keldeo comes to Ballimere Lake.
+script CobalionTracked
+  if var VAR_GALAR_TRACKS_COBALION >= 3 goto All
+  text "That's {var:VAR_GALAR_TRACKS_COBALION} of three sets like these. The rest must be in the snow too, between the station and the mountain."
+  return
+label All
+  text "That makes three sets, and they all point the same way: to the east side of Frostpoint Field."
+  setflag FLAG_GALAR_COBALION_FOUND
+  return
+
+
+script TerrakionTracked
+  if var VAR_GALAR_TRACKS_TERRAKION >= 3 goto All
+  text "That's {var:VAR_GALAR_TRACKS_TERRAKION} of three sets like these. The rest must be east of here or near it, where there's stone to walk on."
+  return
+label All
+  text "That makes three sets, and they all point the same way: into the hall of Lakeside Cave."
+  setflag FLAG_GALAR_TERRAKION_FOUND
+  return
+
+
+script VirizionTracked
+  if var VAR_GALAR_TRACKS_VIRIZION >= 3 goto All
+  text "That's {var:VAR_GALAR_TRACKS_VIRIZION} of three sets like these. The rest must be in the green middle of the valley, or by the graves."
+  return
+label All
+  text "That makes three sets, and they all point the same way: to the trees at the giant's feet, in the south-east of the Giant's Bed."
+  setflag FLAG_GALAR_VIRIZION_FOUND
+  return
+
+
+script SwordsParted
+  if not flag FLAG_GALAR_COBALION_DONE return
+  if not flag FLAG_GALAR_TERRAKION_DONE return
+  if not flag FLAG_GALAR_VIRIZION_DONE return
+  if flag FLAG_GALAR_KELDEO_FOUND return
+  if flag FLAG_GALAR_KELDEO_DONE return
+  setflag FLAG_GALAR_KELDEO_FOUND
+  text "Somewhere to the north-east, over the water, something young and out of breath called after the three of them."
   return

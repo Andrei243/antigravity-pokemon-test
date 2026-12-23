@@ -42,6 +42,7 @@
   ],
   "people": [
     { "name": "armor_dylan", "at": [96, 3.03, 108], "yaw": 30, "trainer": "galar_hiker_dylan", "lines": ["I came looking for ruins. I found sand. Under it, more sand. Battle me before I dig again!", "Back to the sand, then."], "sight": { "length": 8, "angle": 50 } },
-    { "name": "desert_student", "at": [118, 4.05, 100], "yaw": 300, "look": "blackbelt", "displayName": "Dojo Student", "lines": ["The sand holds the sun long after dark. We sleep out here before a trial. It's the best night's sleep on the isle."] }
+    { "name": "desert_student", "at": [118, 4.05, 100], "yaw": 300, "look": "blackbelt", "displayName": "Dojo Student", "lines": ["The sand holds the sun long after dark. We sleep out here before a trial. It's the best night's sleep on the isle."] },
+    { "name": "moltres_desert", "at": [100, 3.27, 114], "yaw": 300, "species": "Moltres-Galar", "displayName": "Moltres", "script": "Moltres", "shownBy": "FLAG_GALAR_MOLTRES_FOUND", "hiddenBy": "FLAG_DAILY_GALAR_MOLTRES" }
   ]
 }

@@ -45,6 +45,46 @@
           "Scobiturile de deasupra ușii sunt un semn, nu o podoabă. Cineva a vrut ca vizitatorul potrivit să știe ce are de făcut. Eu nu sunt vizitatorul potrivit."
         ]
       }
+    },
+    "articuno_west": {
+      "name": {
+        "en": [
+          "Articuno"
+        ],
+        "text": [
+          "Articuno"
+        ]
+      }
+    },
+    "articuno_middle": {
+      "name": {
+        "en": [
+          "Articuno"
+        ],
+        "text": [
+          "Articuno"
+        ]
+      }
+    },
+    "articuno_east": {
+      "name": {
+        "en": [
+          "Articuno"
+        ],
+        "text": [
+          "Articuno"
+        ]
+      }
+    },
+    "cobalion_field": {
+      "name": {
+        "en": [
+          "Cobalion"
+        ],
+        "text": [
+          "Cobalion"
+        ]
+      }
     }
   },
   "signs": {}

@@ -1,0 +1,16 @@
+# The Giant's Foot (plan 33 · GL9, its second session): a print of Terrakion's, and a den. Our own lines.
+
+
+script TracksBrown1
+  if flag FLAG_GALAR_TRACKS_TERRAKION_1 end
+  setflag FLAG_GALAR_TRACKS_TERRAKION_1
+  addvar VAR_GALAR_TRACKS_TERRAKION 1
+  text "Three round prints, as deep as buckets, set right through the turf into the stone. Something heavy was not going round."
+  call TerrakionTracked
+  end
+
+
+script DenFoot
+  raid den "tundra_foot_1"
+  call GalarDen
+  end

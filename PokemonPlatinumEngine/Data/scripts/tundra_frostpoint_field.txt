@@ -1,7 +1,143 @@
-# Frostpoint Field (plan 33 · GL9): the sealed temple of ice, shut until GL9's second session opens it. Our own lines.
+# Frostpoint Field (plan 33 · GL9): the sealed temple of ice, opened since the second session by a Pokémon of ice at the head of
+# the team; the bird that is three birds until it's looked at; a print of Cobalion's, and where it's met; a den. Our own lines.
 
 
 script TheTemple
+  if flag FLAG_GALAR_ICE_TEMPLE_OPEN end
   text "The door is one block of stone, and the frost on it has never been broken. Over it are six hollows, blue as deep ice."
   text "Under the hollows, in worn letters: \"Let the one who comes first be cold as I am.\" It won't open."
+  team lead ice
+  if result == 0 end
+  text "{lead}'s Poké Ball had frost on it. The frost grew a point, and the point reached for the door."
+  shake player 4
+  cry "Regice"
+  text "The six hollows lit, blue and then white. The door slid aside like a floe going out."
+  setflag FLAG_GALAR_ICE_TEMPLE_OPEN
+  setflag FLAG_GALAR_REGICE_WAITS
+  end
+
+
+# Articuno of Galar, after the quarrel at the red tree: three of it, and two are only looked at. VAR_GALAR_ARTICUNO_TRUE says
+# which is the bird (0 to 2), drawn each time it draws itself apart
+script ThreeOfIt
+  if not flag FLAG_GALAR_ARTICUNO_FOUND end
+  if flag FLAG_DAILY_GALAR_ARTICUNO end
+  random 3
+  setvar VAR_GALAR_ARTICUNO_TRUE RESULT
+  cry "Articuno-Galar"
+  text "Three violet birds hang over the snow in a row, with their wings folded like cloaks. All three are looking at you. All three look bored."
+  if var VAR_GALAR_ARTICUNO_TRUE == 0 goto West
+  if var VAR_GALAR_ARTICUNO_TRUE == 1 goto Middle
+  text "The one on the right has a shadow under it."
+  end
+label West
+  text "The one on the left has a shadow under it."
+  end
+label Middle
+  text "The one in the middle has a shadow under it."
+  end
+
+
+script ArticunoWest
+  if var VAR_GALAR_ARTICUNO_TRUE == 0 goto True
+  goto False
+label True
+  call ArticunoMet
+  end
+label False
+  call ArticunoFalse
+  end
+
+
+script ArticunoMiddle
+  if var VAR_GALAR_ARTICUNO_TRUE == 1 goto True
+  goto False
+label True
+  call ArticunoMet
+  end
+label False
+  call ArticunoFalse
+  end
+
+
+script ArticunoEast
+  if var VAR_GALAR_ARTICUNO_TRUE == 2 goto True
+  goto False
+label True
+  call ArticunoMet
+  end
+label False
+  call ArticunoFalse
+  end
+
+
+script ArticunoFalse
+  text "Your hand went through it. It was only a thought the bird was having about itself."
+  fade out
+  random 3
+  setvar VAR_GALAR_ARTICUNO_TRUE RESULT
+  wait 0.4
+  fade in
+  cry "Articuno-Galar"
+  if var VAR_GALAR_ARTICUNO_TRUE == 0 goto West
+  if var VAR_GALAR_ARTICUNO_TRUE == 1 goto Middle
+  text "The three changed places. Now the shadow is under the one on the right."
+  return
+label West
+  text "The three changed places. Now the shadow is under the one on the left."
+  return
+label Middle
+  text "The three changed places. Now the shadow is under the one in the middle."
+  return
+
+
+script ArticunoMet
+  text "This one is there. It sighs through its beak, and the other two go out like candles."
+  wildbattle "Articuno-Galar" 70
+  if result == 3 goto Caught
+  if rule nocatching "Articuno" goto Caught
+  setflag FLAG_DAILY_GALAR_ARTICUNO
+  text "It drew its cloak about it and left, in no hurry at all. It will be back over this snow tomorrow."
+  goto Gone
+label Caught
+  clearflag FLAG_GALAR_ARTICUNO_FOUND
+  setflag FLAG_GALAR_ARTICUNO_DONE
+label Gone
+  hide articuno_west
+  hide articuno_middle
+  hide articuno_east
+  return
+
+
+script TracksBlue1
+  if flag FLAG_GALAR_TRACKS_COBALION_1 end
+  setflag FLAG_GALAR_TRACKS_COBALION_1
+  addvar VAR_GALAR_TRACKS_COBALION 1
+  text "Three deep prints in the snow, square as if they'd been stamped out of iron. The snow in them has turned to glass."
+  call CobalionTracked
+  end
+
+
+script Cobalion
+  faceto cobalion_field player
+  cry "Cobalion"
+  text "Cobalion stands as still as a statue of itself. Only its eyes come down to you."
+  wildbattle "Cobalion" 70
+  if result == 3 goto Caught
+  if rule nocatching "Cobalion" goto Caught
+  setflag FLAG_DAILY_GALAR_COBALION
+  hide cobalion_field
+  text "It walked away. It didn't look back, and it didn't hurry, and you couldn't have caught it up."
+  end
+label Caught
+  clearflag FLAG_GALAR_COBALION_FOUND
+  setflag FLAG_GALAR_COBALION_DONE
+  hide cobalion_field
+  call SwordsParted
+  end
+
+
+script DenFrostpoint
+  raid den "tundra_frostpoint_1"
+  call GalarDen
   end

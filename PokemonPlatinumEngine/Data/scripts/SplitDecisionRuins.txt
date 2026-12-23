@@ -1,0 +1,78 @@
+# The Split-Decision Ruins (plan 33 · GL9, its second session): one hall in the Crown Tundra, with two lights in its floor; the
+# one that's stepped on answers, and the other goes dark until the first has gone along with somebody. In the original only
+# one of the two ever answers in a save (docs/mechanics/rulings.md, "The Crown Tundra's legends"). Our own lines.
+
+
+script Lights
+  if flag FLAG_GALAR_SPLIT_CHOSEN goto Lit
+  if flag FLAG_GALAR_TUNDRA_REGIELEKI goto Dragon
+  if flag FLAG_GALAR_TUNDRA_REGIDRAGO goto Spark
+  text "Two patterns of dots lie side by side in the floor. The left one flickers yellow, as if it can't keep still. The right one glows red, as if it can't be bothered."
+  choose "Which do you step on?" "The yellow lights" "The red lights" "Neither, yet"
+  if result == 0 goto Spark
+  if result == 1 goto Dragon
+  end
+label Spark
+  if flag FLAG_GALAR_TUNDRA_REGIELEKI goto Dark
+  text "The yellow lights ran up your legs like laughter, and leapt off."
+  setflag FLAG_GALAR_SPLIT_CHOSEN
+  setflag FLAG_GALAR_REGIELEKI_ANSWERS
+  show regieleki_hall
+  cry "Regieleki"
+  end
+label Dragon
+  if flag FLAG_GALAR_TUNDRA_REGIDRAGO goto Dark
+  text "The red lights went out under your feet, one at a time. Something behind you lit up instead."
+  setflag FLAG_GALAR_SPLIT_CHOSEN
+  setflag FLAG_GALAR_REGIDRAGO_ANSWERS
+  show regidrago_hall
+  cry "Regidrago"
+  end
+label Lit
+  text "Both patterns are dark. One answer at a time."
+  end
+label Dark
+  text "Both patterns are dark, and the floor is only a floor. It has said all it had to say."
+  end
+
+
+script Regieleki
+  shake self 8
+  cry "Regieleki"
+  text "Regieleki is all round you, a little after each place it was. The rings on its arms hum. It would love to be let go."
+  wildbattle "Regieleki" 70
+  if result == 3 goto Caught
+  if rule nocatching "Regieleki" goto Caught
+  setflag FLAG_DAILY_GALAR_TUNDRA_SPLIT
+  hide self
+  text "There was a flash, and a smell of matches. It'll be here again tomorrow. It'll probably be early."
+  end
+label Caught
+  setflag FLAG_GALAR_TUNDRA_REGIELEKI
+  clearflag FLAG_GALAR_REGIELEKI_ANSWERS
+  clearflag FLAG_GALAR_SPLIT_CHOSEN
+  hide self
+  if flag FLAG_GALAR_TUNDRA_REGIDRAGO end
+  text "On the floor, the red lights came slowly back."
+  end
+
+
+script Regidrago
+  shake self 4
+  cry "Regidrago"
+  text "Two arms like the halves of a jaw close over Regidrago, and it becomes a dragon's head. Whoever made it ran out of clay for the rest."
+  wildbattle "Regidrago" 70
+  if result == 3 goto Caught
+  if rule nocatching "Regidrago" goto Caught
+  setflag FLAG_DAILY_GALAR_TUNDRA_SPLIT
+  hide self
+  text "The jaws opened, and there was nothing between them. It'll have put itself together again by tomorrow."
+  end
+label Caught
+  setflag FLAG_GALAR_TUNDRA_REGIDRAGO
+  clearflag FLAG_GALAR_REGIDRAGO_ANSWERS
+  clearflag FLAG_GALAR_SPLIT_CHOSEN
+  hide self
+  if flag FLAG_GALAR_TUNDRA_REGIELEKI end
+  text "On the floor, the yellow lights came flickering back."
+  end

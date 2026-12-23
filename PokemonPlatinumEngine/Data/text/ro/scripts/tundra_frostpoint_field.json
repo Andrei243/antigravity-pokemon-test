@@ -15,6 +15,136 @@
       "text": [
         "Sub scobituri, cu litere roase: „Cel ce vine primul să fie rece ca mine.” Nu se deschide."
       ]
+    },
+    {
+      "en": [
+        "{lead}'s Poké Ball had frost on it. The frost grew a point, and the point reached for the door."
+      ],
+      "text": [
+        "Poké Ballul lui {lead} era plin de promoroacă. Promoroaca a făcut un vârf, și vârful s-a întins spre ușă."
+      ]
+    },
+    {
+      "en": [
+        "The six hollows lit, blue and then white. The door slid aside like a floe going out."
+      ],
+      "text": [
+        "Cele șase scobituri s-au aprins, albastre, apoi albe. Ușa a alunecat într-o parte ca un sloi dus de apă."
+      ]
+    }
+  ],
+  "ThreeOfIt": [
+    {
+      "en": [
+        "Three violet birds hang over the snow in a row, with their wings folded like cloaks. All three are looking at you. All three look bored."
+      ],
+      "text": [
+        "Trei păsări violet plutesc în rând peste zăpadă, cu aripile strânse ca niște pelerine. Toate trei se uită la tine. Toate trei par plictisite."
+      ]
+    },
+    {
+      "en": [
+        "The one on the right has a shadow under it."
+      ],
+      "text": [
+        "Cea din dreapta are o umbră sub ea."
+      ]
+    },
+    {
+      "en": [
+        "The one on the left has a shadow under it."
+      ],
+      "text": [
+        "Cea din stânga are o umbră sub ea."
+      ]
+    },
+    {
+      "en": [
+        "The one in the middle has a shadow under it."
+      ],
+      "text": [
+        "Cea din mijloc are o umbră sub ea."
+      ]
+    }
+  ],
+  "ArticunoFalse": [
+    {
+      "en": [
+        "Your hand went through it. It was only a thought the bird was having about itself."
+      ],
+      "text": [
+        "Mâna ta a trecut prin ea. Era doar un gând pe care pasărea îl avea despre sine."
+      ]
+    },
+    {
+      "en": [
+        "The three changed places. Now the shadow is under the one on the right."
+      ],
+      "text": [
+        "Cele trei și-au schimbat locurile. Acum umbra e sub cea din dreapta."
+      ]
+    },
+    {
+      "en": [
+        "The three changed places. Now the shadow is under the one on the left."
+      ],
+      "text": [
+        "Cele trei și-au schimbat locurile. Acum umbra e sub cea din stânga."
+      ]
+    },
+    {
+      "en": [
+        "The three changed places. Now the shadow is under the one in the middle."
+      ],
+      "text": [
+        "Cele trei și-au schimbat locurile. Acum umbra e sub cea din mijloc."
+      ]
+    }
+  ],
+  "ArticunoMet": [
+    {
+      "en": [
+        "This one is there. It sighs through its beak, and the other two go out like candles."
+      ],
+      "text": [
+        "Asta chiar e acolo. Oftează pe cioc, iar celelalte două se sting ca niște lumânări."
+      ]
+    },
+    {
+      "en": [
+        "It drew its cloak about it and left, in no hurry at all. It will be back over this snow tomorrow."
+      ],
+      "text": [
+        "Și-a strâns pelerina în jurul ei și a plecat, fără nicio grabă. Mâine va fi iar peste zăpada asta."
+      ]
+    }
+  ],
+  "TracksBlue1": [
+    {
+      "en": [
+        "Three deep prints in the snow, square as if they'd been stamped out of iron. The snow in them has turned to glass."
+      ],
+      "text": [
+        "Trei urme adânci în zăpadă, pătrate, parcă bătute din fier. Zăpada din ele s-a făcut sticlă."
+      ]
+    }
+  ],
+  "Cobalion": [
+    {
+      "en": [
+        "Cobalion stands as still as a statue of itself. Only its eyes come down to you."
+      ],
+      "text": [
+        "Cobalion stă nemișcat ca propria lui statuie. Doar ochii îi coboară spre tine."
+      ]
+    },
+    {
+      "en": [
+        "It walked away. It didn't look back, and it didn't hurry, and you couldn't have caught it up."
+      ],
+      "text": [
+        "A plecat la pas. Nu s-a uitat înapoi și nu s-a grăbit, și tot nu l-ai fi putut ajunge."
+      ]
     }
   ]
 }

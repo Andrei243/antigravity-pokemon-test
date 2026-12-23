@@ -756,6 +756,10 @@
       "note": "first spoken at viridian_trainer_house_b1f.txt(24)",
       "provisional": true
     },
+    "calyrex": {
+      "note": "first spoken at tundra_freezington.txt: the old king of the Crown Tundra, small, courtly, unhurried, dry; through Peony's mouth at first",
+      "provisional": true
+    },
     "cameraman": {
       "note": "first spoken at Route212GateToHearthomeCity.txt(13)",
       "brief": {
@@ -5186,6 +5190,14 @@
     },
     "fossil_seller": {
       "note": "first spoken at AkalaRoute8_FossilCenter.txt(44)",
+      "provisional": true
+    },
+    "freezington_mayor": {
+      "note": "first spoken at Freezington_MayorsHouse.txt",
+      "provisional": true
+    },
+    "freezington_mayors_wife": {
+      "note": "first spoken at Freezington_MayorsHouse.txt",
       "provisional": true
     },
     "frieda": {
@@ -12203,6 +12215,7 @@
     "Byron": "byron",
     "Caitlin": "caitlin",
     "Cal": "cal",
+    "Calyrex": "calyrex",
     "Cameraman": "cameraman",
     "Camerawoman": "camerawoman",
     "Cameron": "cameron",

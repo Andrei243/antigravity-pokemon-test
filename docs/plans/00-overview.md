@@ -50,7 +50,7 @@ Counted again on 2026-11-29 from the status lists of the plans named below and `
 | 27 · Moving to Unity | — | 7 | last, after everything |
 | 30 · Free movement | FM0–FM3, FM6–FM10, FM12, FM13; the Kalos gate opened 2026-11-12; FM14 with 34 · PD8 (2026-11-23); FM11 and the crossing's scene, chibi to grown and back (2026-11-28) | FM4, FM5 (built, the user's word) | FM14 was Paldea's story (PD1 to PD8) |
 | 32 · Open-world engine | OW0 to OW10 (2026-11-09; "After OW10" 2026-11-12) | — | the floors and decision 17 are the user's (item 1); to move to finished/ |
-| 33 · Galar | GL1–GL7 (2026-11-09 to 2026-11-14; the bot catches the Weald's legend); the Rotom Bike and the owed Wild Area shots (2026-11-28); Route 10 and the Wild Area's last parts (wave 119), looked at in wave 120's shots pass; GL8, the Isle of Armor (2026-12-22); GL9's first session, the Crown Tundra's land and arrival (2026-12-23) | owed only; GL9 (the Crown Tundra) wanted by the user since 2026-12-01 | owed: GL1's, GL2's rustle and GL3's raid shots, and what else plan 33's last "Owed still" line lists; GL8's owed line; GL9 optional |
+| 33 · Galar | GL1–GL7 (2026-11-09 to 2026-11-14; the bot catches the Weald's legend); the Rotom Bike and the owed Wild Area shots (2026-11-28); Route 10 and the Wild Area's last parts (wave 119), looked at in wave 120's shots pass; GL8, the Isle of Armor (2026-12-22); GL9, the Crown Tundra, both sessions (2026-12-23) | owed only | owed: GL1's, GL2's rustle and GL3's raid shots, and what else plan 33's last "Owed still" line lists; GL8's and GL9's owed lines |
 | 34 · Paldea | PD1–PD9 (PD7 and PD8 on 2026-11-23, PD9, after the Hall of Fame, on 2026-11-28), PD10 (the Teal Mask, 2026-12-22 and 2026-12-23), PD11's first session (Blueberry Academy, the Terarium and the BB League's four, 2026-12-23) | PD11's second session, PD12 | PD11 and PD12 (the extra regions) **wanted by the user since 2026-12-01**; PD9's questions wait for the user |
 | 35 · Bonding | BN1–BN8 (whole, 2026-12-22) | — | two timings and the meadow's song (its Status) |
 | 36 · Training | TR1–TR9 | — | to move to finished/ |
@@ -144,7 +144,7 @@ Each column is in its order; a row goes into the first wave that has room under 
 
 ### Optional, on the user's word
 
-37 · FC9, FC10; 23 · Z8b's leftovers (the Ultra Warp Ride, Lunala, the link to Galar; to check against Z8's status), Z24; 33 · GL9 (its second session); 34 · PD11, PD12; 47 · WD6; 48 · BL-A; 13 · V25; 07 · O8. Each goes into the first wave after the word that has room, by its plan's own gates. *No longer here since 2026-11-22*: 23 · Z18 to Z20, 38 · EX9, 43 · LF2, and plans 42 to 44's PS9, PS10, LF8, LF10 and SD10, all wanted; and those built on the user's word between 2026-11-12 and 2026-11-14 (35 · BN7, 39 · CR8, 40 · GE10, 42 · PS7, PS8, 23 · Z17, Z8).
+37 · FC9, FC10; 23 · Z8b's leftovers (the Ultra Warp Ride, Lunala, the link to Galar; to check against Z8's status), Z24; 34 · PD11, PD12; 47 · WD6; 48 · BL-A; 13 · V25; 07 · O8. Each goes into the first wave after the word that has room, by its plan's own gates. *No longer here since 2026-11-22*: 23 · Z18 to Z20, 38 · EX9, 43 · LF2, and plans 42 to 44's PS9, PS10, LF8, LF10 and SD10, all wanted; and those built on the user's word between 2026-11-12 and 2026-11-14 (35 · BN7, 39 · CR8, 40 · GE10, 42 · PS7, PS8, 23 · Z17, Z8).
 
 ### The freeze
 

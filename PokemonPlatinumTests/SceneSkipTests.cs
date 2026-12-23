@@ -1106,6 +1106,9 @@ public class SceneSkipTests
         // Plan 33 · GL9: Peony and Peonia before Crown Tundra Station, played both ways by
         // CrownTundraTests.TheQuarrelPlayedAndSkippedLeavesTheSame
         "tundra_slippery_slope.Before Crown Tundra Station",
+        // (its second session's legends, by CrownTundraStoryTests.EveryOpenSceneOfTheLegendsPlayedAndSkippedLeavesTheSame)
+        "tundra_freezington.The king in the square", "tundra_freezington.The steed", "tundra_crown_shrine.The king's ride",
+        "tundra_dyna_tree_hill.The birds of the red tree", "armor_potbottom_desert.The black bird comes down",
         // Plan 34 · PD10: Carmine at the head of Mossui Town's bus road, played both ways by
         // KitakamiTests.TheSisterPlayedAndSkippedLeavesTheSame
         "kitakami_mossui_town.At the head of the bus road",

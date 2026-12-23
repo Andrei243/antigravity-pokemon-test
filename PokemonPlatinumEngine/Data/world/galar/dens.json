@@ -124,7 +124,52 @@
       { "species": "Krokorok", "stars": 4, "weight": 15 },
       { "species": "Krookodile", "stars": 5, "weight": 8 },
       { "species": "Lycanroc", "stars": 4, "weight": 12 },
-      { "species": "Magnezone", "stars": 5, "weight": 8 } ] }
+      { "species": "Magnezone", "stars": 5, "weight": 8 } ] },
+    { "id": "tundra_frostpoint_1", "area": "tundra_frostpoint_field", "opens": "GalarHallOfFame", "levels": [62, 68], "rows": [
+      { "species": "Snover", "stars": 3, "weight": 25 },
+      { "species": "Snorunt", "stars": 3, "weight": 25 },
+      { "species": "Abomasnow", "stars": 4, "weight": 15 },
+      { "species": "Glalie", "stars": 4, "weight": 15 },
+      { "species": "Mr. Rime", "stars": 5, "weight": 8 },
+      { "species": "Froslass", "stars": 5, "weight": 8 } ] },
+    { "id": "tundra_snowslide_1", "area": "tundra_snowslide_slope", "opens": "GalarHallOfFame", "levels": [62, 68], "rows": [
+      { "species": "Bergmite", "stars": 3, "weight": 25 },
+      { "species": "Cubchoo", "stars": 3, "weight": 25 },
+      { "species": "Beartic", "stars": 4, "weight": 15 },
+      { "species": "Avalugg", "stars": 4, "weight": 15 },
+      { "species": "Mamoswine", "stars": 5, "weight": 8 },
+      { "species": "Weavile", "stars": 5, "weight": 8 } ] },
+    { "id": "tundra_bed_1", "area": "tundra_giants_bed", "opens": "GalarHallOfFame", "levels": [62, 68], "rows": [
+      { "species": "Gossifleur", "stars": 3, "weight": 25 },
+      { "species": "Cottonee", "stars": 3, "weight": 25 },
+      { "species": "Nidoqueen", "stars": 4, "weight": 12 },
+      { "species": "Nidoking", "stars": 4, "weight": 12 },
+      { "species": "Snorlax", "stars": 5, "weight": 6 },
+      { "species": "Electivire", "stars": 5, "weight": 8 },
+      { "species": "Magmortar", "stars": 5, "weight": 8 } ] },
+    { "id": "tundra_foot_1", "area": "tundra_giants_foot", "opens": "GalarHallOfFame", "levels": [62, 68], "rows": [
+      { "species": "Gible", "stars": 3, "weight": 25 },
+      { "species": "Bagon", "stars": 3, "weight": 25 },
+      { "species": "Gabite", "stars": 4, "weight": 15 },
+      { "species": "Shelgon", "stars": 4, "weight": 15 },
+      { "species": "Garchomp", "stars": 5, "weight": 6 },
+      { "species": "Salamence", "stars": 5, "weight": 6 },
+      { "species": "Tyrantrum", "stars": 5, "weight": 8 } ] },
+    { "id": "tundra_ballimere_1", "area": "tundra_ballimere_lake", "opens": "GalarHallOfFame", "levels": [62, 68], "rows": [
+      { "species": "Dreepy", "stars": 3, "weight": 20 },
+      { "species": "Dratini", "stars": 3, "weight": 25 },
+      { "species": "Drakloak", "stars": 4, "weight": 12 },
+      { "species": "Dragonair", "stars": 4, "weight": 15 },
+      { "species": "Dragapult", "stars": 5, "weight": 5 },
+      { "species": "Dragonite", "stars": 5, "weight": 6 },
+      { "species": "Milotic", "stars": 5, "weight": 8 } ] },
+    { "id": "tundra_frigid_1", "area": "tundra_frigid_sea", "opens": "GalarHallOfFame", "levels": [62, 68], "rows": [
+      { "species": "Spheal", "stars": 3, "weight": 25 },
+      { "species": "Sealeo", "stars": 4, "weight": 18 },
+      { "species": "Lapras", "stars": 4, "weight": 12 },
+      { "species": "Walrein", "stars": 5, "weight": 8 },
+      { "species": "Relicanth", "stars": 4, "weight": 12 },
+      { "species": "Dhelmise", "stars": 5, "weight": 6 } ] }
   ],
   "raiders": [
     { "name": "Ada", "look": "lass", "species": ["Eldegoss", "Dubwool", "Toxtricity"] },

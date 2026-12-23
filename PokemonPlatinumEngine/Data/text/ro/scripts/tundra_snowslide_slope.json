@@ -1,0 +1,112 @@
+{
+  "TheIcyField": [
+    {
+      "en": [
+        "A strip of turned earth with stones set round it. The snow lies deep on every side and never on this."
+      ],
+      "text": [
+        "O fâșie de pământ săpat, cu pietre în jur. Zăpada e adâncă peste tot, numai aici niciodată."
+      ]
+    },
+    {
+      "en": [
+        "The earth is full of hoofprints, and every one has a carrot top in it."
+      ],
+      "text": [
+        "Pământul e plin de urme de copite, și în fiecare e un moț de morcov."
+      ]
+    },
+    {
+      "en": [
+        "The earth is as hard as iron, and white all through. A carrot grown here would be a cold one."
+      ],
+      "text": [
+        "Pământul e tare ca fierul și alb până în adânc. Un morcov crescut aici ar fi unul rece."
+      ]
+    },
+    {
+      "en": [
+        "Sow the packet of seeds here, for the white steed? There is only the one."
+      ],
+      "text": [
+        "Semeni aici plicul cu semințe, pentru calul alb? E doar unul."
+      ]
+    },
+    {
+      "en": [
+        "{player} pushed the seeds down with a thumb, and waited, and felt foolish. Then something small leaned in and breathed on the ground."
+      ],
+      "text": [
+        "{player} a împins semințele cu degetul mare, a așteptat, și s-a simțit caraghios. Apoi ceva mic s-a aplecat și a suflat peste pământ."
+      ]
+    },
+    {
+      "en": [
+        "A shoot, a leaf, a great plume of leaves! {player} pulled, and up came a carrot like an icicle."
+      ],
+      "text": [
+        "Un lăstar, o frunză, un smoc uriaș de frunze! {player} a tras, și a ieșit un morcov ca un țurțure."
+      ]
+    },
+    {
+      "en": [
+        "The small green shape on the bank pointed at the village, and was gone."
+      ],
+      "text": [
+        "Silueta mică și verde de pe mal a arătat spre sat, și n-a mai fost."
+      ]
+    },
+    {
+      "en": [
+        "Sow the second packet of seeds in the ice, for the white steed?"
+      ],
+      "text": [
+        "Semeni al doilea plic cu semințe în gheață, pentru calul alb?"
+      ]
+    },
+    {
+      "en": [
+        "This time the carrot was up before {player} could stand. So was something else."
+      ],
+      "text": [
+        "De data asta morcovul a ieșit înainte ca {player} să se ridice. La fel și altceva."
+      ]
+    },
+    {
+      "en": [
+        "The white horse trotted down off the hill and stood there with frost smoking off its back, eating."
+      ],
+      "text": [
+        "Calul alb a coborât la trap de pe deal și s-a oprit acolo, cu promoroaca fumegându-i pe spinare, mâncând."
+      ]
+    }
+  ],
+  "Glastrier": [
+    {
+      "en": [
+        "Glastrier lowers its mask of ice at you, and paws the snow."
+      ],
+      "text": [
+        "Glastrier își lasă masca de gheață spre tine și scurmă zăpada."
+      ]
+    },
+    {
+      "en": [
+        "It went off up the hill at a canter. It knows where the carrots are now."
+      ],
+      "text": [
+        "A urcat dealul la galop mic. Știe acum unde sunt morcovii."
+      ]
+    }
+  ],
+  "TracksBlue2": [
+    {
+      "en": [
+        "Square prints straight up the hill, as if the slope weren't there. Cobalt-blue hairs are frozen into one of them."
+      ],
+      "text": [
+        "Urme pătrate drept în susul dealului, ca și cum panta n-ar fi acolo. În una au înghețat fire de păr albastru-cobalt."
+      ]
+    }
+  ]
+}

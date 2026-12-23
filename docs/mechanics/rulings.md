@@ -14699,6 +14699,70 @@ Galar's third open map. Plan 33's decisions stay at their recommendations. What 
 - **The songs** are Galar's own (Postwick's in Freezington, the Wild Area's and Route 1's outside) until the second session.
 - **Objectives** 759 to 761 are read from `VAR_GALAR_TUNDRA` and stored by no script; the isle's, where still to do, come first.
 
+## The Crown Tundra's legends (2026-12-23, plan 33 · GL9, its second session)
+
+On the beats of Sword and Shield's expansion as they are publicly described, in our own words, rooms and numbers. Every choice here is
+**decided here, for the user to confirm**:
+
+- **Three legends, each by itself.** `VAR_GALAR_TUNDRA` stays at 3; the king has a count of his own (`VAR_GALAR_CALYREX`, 0 to 7:
+  `tundra_freezington.txt`'s header), and the temples, the birds and the swords go by flags, so they are done in any order. The
+  objectives (762 to 771) are derived and none is stored; the swords, Keldeo, Spiritomb and the lair have none.
+- **No new items.** The crown, the carrot seeds, the carrot and the ore are the story's, told and counted (`VAR_GALAR_DYNITE` as Watts
+  are). The Reins of Unity are the one item given, before the last battle, and are lent to the king for it.
+- **The crown** has been Peony's bread board. The original has it as his pillow.
+- **Calyrex's trial** and **the steed in the square** are staged battles (level 80 for four turns, 75 for five): neither can be caught,
+  lost or won, and the story goes on. The original's are battles proper with a Pokémon that can't be caught.
+- **The choice of steed** is made by where the one packet of seeds is sown: Snowslide Slope for Glastrier, the Old Cemetery for
+  Spectrier. **Both in one game**: the king caught, the mayor finds a second packet, and the other steed comes to the other field
+  (level 75), to be caught there. The original gives one steed to a save; ours needs no second save or player for anything.
+- **The king is met riding** (`Calyrex-Ice`, `Calyrex-Shadow`, level 80, no running). A Pokémon met wild in a fused form has its partner in it,
+  five levels under it, and the move the two learn (`FormChanges.MeetFused`), so the Reins of Unity part them once caught. Beaten
+  and not caught he waits at his seat; in a run that catches nothing the battle is enough.
+- **The temples.** Each opens by the words over its door: an Everstone in the bag or held by one of the team (Regirock), a
+  Pokémon of the Ice type at the head of the team (Regice; the original asks for a Cryogonal), a whistle in the pattern of the six
+  hollows, asked as a question of four answers (Registeel), and the three titans on the team together (the split temple). Behind each
+  is one hall and no floor puzzle. The titans are level 70, back the next day until caught.
+- **Regieleki and Regidrago, one and then the other.** The lights stepped on answer; once that one is caught the other lights come
+  back. The original gives one to a save.
+- **The three birds** quarrel under the red tree and part for three lands of Galar as the original's do: **Articuno** in Frostpoint Field, three of it and
+  one with a shadow (which one is said, and changes when a wrong one is touched); **Zapdos** in the Wild Area's Rolling Fields, off twice
+  and then standing; **Moltres** in the Isle of Armor's Potbottom Desert, down only to somebody who stands still. Level 70, back the next
+  day until caught. None of them roams from place to place as the original's do.
+- **The swords' prints** are nine, three to each of Cobalion, Terrakion and Virizion, read once each by walking to them; the third says
+  where that one is (level 70). All three gone, **Keldeo** (level 65) comes to Ballimere Lake; the original brings it to a camp with the
+  three on the team. It has its Resolute Form's own rule from before.
+- **Spiritomb** talks out of a small grave in the Old Cemetery after dark, once a night until caught (level 72). The original asks for thirty-two
+  words with other players.
+- **The tundra's Pokédex** (`crown-tundra`, 210 species) is a second further one of Galar's (`laterDexes`), handed over by Peony with
+  the three legends, or by the next word with him in a save that had heard them. Its diploma is its own, and every species of it can
+  be had in Galar.
+- **Six dens**, of the tundra's own Pokédex, at 62 to 68 whatever their stars.
+
+## The Max Lair (2026-12-23, plan 33 · GL9, its second session)
+
+The lair's Dynamax Adventures (`Models/DynamaxAdventures.cs`; the script's `adventure`, `docs/scripts.md`, "Dynamax Adventures"), ours on
+Sword and Shield's shape and **decided here, for the user to confirm**:
+
+- **It opens** once Peony's legends are heard and Peonia is spoken to at its doors. The first way down is hers, with her beside the
+  player and Suicune at the bottom.
+- **A way down** is a Pokémon lent out of three, three dens with a choice of two each time (told apart by the colour of the light: the
+  first type of what waits), and a legend. Each is a Max Raid (`BattleFormat.Raid`) of two, three, three and four stars beside three
+  others with Pokémon of the lair's; everything is level 65 and the legend 70. The original's map of ways, its berries, scientists and
+  hikers are not here.
+- **The rules are the Frontier's**: nothing out of the Bag, nothing earned, the player's own team untouched, no Nuzlocke burial, and the
+  Dynamax Band is the player's own. The rules of a raid did not change.
+- **What a raid does to the one lent stays.** Between two dens it has half its HP back and its PP whole.
+- **Falls are counted raid by raid** (the raiders' fourth loses it), where the original counts four over the whole way down.
+- **What is felled is always caught**, may take the place of the one in hand, and one of the haul is kept, whether the way down was
+  finished or not.
+- **The legend** is told at the desk before the way down: by the day's number and the adventures begun, never the dice, out of
+  forty-seven, those not kept yet first. Each is kept once until all have been.
+- **Dynite Ore**: two pieces for each raid won and four more for the legend, twelve a way down, spent at the trader inside on the
+  stones the tundra's evolutions ask for, Max Mushrooms, a Bottle Cap, an Ability Capsule and the **Ability Patch** (sixty). The prices are ours.
+- **A randomised run changes nothing here**, as it changes no den's raid: what the lair lends and holds is the lair's, and the one kept is
+  the one that was caught. A crossed game meets the lair at its own levels, and maps the level of the one kept as a gift's is.
+- **Nothing of a way down is saved.** The game can't be saved on it, and closed on it the player wakes before the desk with nothing changed.
+
 ## Galar's and Paldea's first towns made fuller (2026-12-19)
 
 The user found Galar's villages sparse and Paldea's towns short of buildings and life, Wedgehurst's station square "grass and a path with the centre at the edge" and Mesagoza's plaza "a large bare paved area with a few houses at its edges". Built from our own designs, nothing of the games' towns copied (style guide, "Monuments", "Town pieces"):

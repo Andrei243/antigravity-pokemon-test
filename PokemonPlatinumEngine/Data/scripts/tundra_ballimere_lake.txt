@@ -1,0 +1,26 @@
+# Ballimere Lake (plan 33 · GL9, its second session): Keldeo on the shore once the three swords have gone along with somebody, and
+# a den. Our own lines.
+
+
+script Keldeo
+  faceto keldeo_shore player
+  cry "Keldeo"
+  text "Keldeo skids to a stop on the water, right in front of you. It looks behind you for the other three. Then it looks at you, and squares up."
+  wildbattle "Keldeo" 65
+  if result == 3 goto Caught
+  if rule nocatching "Keldeo" goto Caught
+  setflag FLAG_DAILY_GALAR_KELDEO
+  hide keldeo_shore
+  text "It ran off across the lake without sinking, to practise. It will be here again tomorrow."
+  end
+label Caught
+  clearflag FLAG_GALAR_KELDEO_FOUND
+  setflag FLAG_GALAR_KELDEO_DONE
+  hide keldeo_shore
+  end
+
+
+script DenBallimere
+  raid den "tundra_ballimere_1"
+  call GalarDen
+  end

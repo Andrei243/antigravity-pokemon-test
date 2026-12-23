@@ -310,6 +310,18 @@ public class ScriptTests
           loop go "fallen_trunk"
           calus go
           choir go
+          adventure legend
+          adventure begin peonia
+          adventure take 1
+          adventure next
+          adventure enter 1
+          adventure fight
+          adventure swap
+          adventure rest
+          adventure ore
+          adventure haul
+          adventure keep
+          adventure end
           cafe menu "cabin"
           cafe order "cabin"
           cafe sip "cabin"

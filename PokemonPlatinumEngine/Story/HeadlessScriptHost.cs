@@ -1905,7 +1905,10 @@ public sealed partial class HeadlessScriptHost : IScriptHost
         FrontierBattles.Add((team, foes, partner, doubles));
         FrontierFields.Add(conditions);
         Outcome = Fight?.Invoke(null) ?? BattleOutcome.Won;
-        Log.Add($"frontierbattle {string.Join(" and ", foes.Select(f => f.Id))}{(partner != null ? $" with {partner.Id}" : "")} {Outcome}");
+        // (a raid of the Max Lair's, plan 33 · GL9)
+        if (conditions is { Raid: { } raid, Wild: { } boss })
+            Log.Add($"adventurebattle {team.Members[0].Species.Name} {boss.Species.Name} {boss.Level} {raid.Stars} stars with {string.Join(",", raid.Allies.Select(a => a.Name + ":" + a.Party.Members[0].Species.Name))} {Outcome}");
+        else Log.Add($"frontierbattle {string.Join(" and ", foes.Select(f => f.Id))}{(partner != null ? $" with {partner.Id}" : "")} {Outcome}");
     }
 
     // ------------------------------------------------------------------ the neighbours (plan 43 · LF8)

@@ -1,6 +1,95 @@
-# The Old Cemetery (plan 33 · GL9): its largest grave, read as it is come up to. Our own lines.
+# The Old Cemetery (plan 33 · GL9): its largest grave, read as it is come up to; since the second session the strip of earth where
+# a black carrot grows and Spectrier, the small grave that talks after dark, and a print of Virizion's. VAR_GALAR_CALYREX is
+# tundra_freezington.txt's count. Our own lines.
 
 
 script TheLargestGrave
   text "The name has worn away. What is left says: \"...who carried flowers to the black horse every night, and was not afraid.\""
+  end
+
+
+script TheDarkField
+  if var VAR_GALAR_CALYREX == 3 goto Sow
+  if flag FLAG_GALAR_SECOND_STEED_CALLED goto Sown
+  if not flag FLAG_GALAR_SECOND_SEEDS goto Bare
+  if var VAR_GALAR_CALYREX_STEED == 1 goto SowAgain
+label Bare
+  text "A strip of turned earth lies along the wall. Somebody has kept the stones out of it for a very long time."
+  end
+label Sown
+  text "The earth is full of hollows the shape of hooves. There is a carrot top in every one."
+  end
+label Sow
+  text "The earth is black and soft, and colder than it looks. A carrot grown here would keep company with the dead."
+  ask "Sow the packet of seeds here, for the black steed? There is only the one."
+  if no end
+  text "{player} pushed the seeds down with a thumb, and waited, and felt watched. Then something small leaned in and breathed on the ground."
+  cry "Calyrex"
+  text "A shoot, a leaf, a great plume of leaves! {player} pulled, and up came a carrot as black as a boot."
+  setvar VAR_GALAR_CALYREX_STEED 2
+  setvar VAR_GALAR_CALYREX 4
+  text "The small green shape on the wall pointed at the village, and was gone."
+  end
+label SowAgain
+  ask "Sow the second packet of seeds by the wall, for the black steed?"
+  if no end
+  text "This time the carrot was up before {player} could stand. So was something else."
+  cry "Spectrier"
+  setflag FLAG_GALAR_SECOND_STEED_CALLED
+  setflag FLAG_GALAR_SPECTRIER_IN_FIELD
+  show spectrier_field
+  text "The black horse stepped out from behind the wall. Nobody had walked in behind it. It put its head down and ate."
+  end
+
+
+script Spectrier
+  faceto spectrier_field player
+  cry "Spectrier"
+  text "Spectrier lifts its head. You can't see its eyes, and you know that it sees yours."
+  wildbattle "Spectrier" 75
+  if result == 3 goto Caught
+  if rule nocatching "Spectrier" goto Caught
+  setflag FLAG_DAILY_GALAR_SECOND_STEED
+  hide spectrier_field
+  text "It went in behind the wall and didn't come out at the other end. It knows where the carrots are now."
+  end
+label Caught
+  clearflag FLAG_GALAR_SPECTRIER_IN_FIELD
+  hide spectrier_field
+  end
+
+
+# A Spiritomb in a grave with no name on it: after dark, once a night until it's caught
+script TheSmallGrave
+  if flag FLAG_GALAR_TUNDRA_SPIRITOMB goto Quiet
+  if flag FLAG_DAILY_GALAR_SPIRITOMB goto Quiet
+  if time night goto Speaks
+  if time latenight goto Speaks
+  text "A small grave with a crack in it. If you hold your breath, you can hear a great many people holding theirs."
+  end
+label Quiet
+  text "A small grave with a crack in it. There's nobody at home."
+  end
+label Speaks
+  text "\"One hundred and eight,\" says the crack in the stone. \"We've counted twice. There's room for one more.\""
+  ask "Put your hand on the stone?"
+  if no end
+  cry "Spiritomb"
+  wildbattle "Spiritomb" 72
+  setflag FLAG_DAILY_GALAR_SPIRITOMB
+  if result == 3 goto Caught
+  if rule nocatching "Spiritomb" goto Caught
+  text "It poured itself back into the crack, still counting."
+  end
+label Caught
+  setflag FLAG_GALAR_TUNDRA_SPIRITOMB
+  end
+
+
+script TracksGreen3
+  if flag FLAG_GALAR_TRACKS_VIRIZION_3 end
+  setflag FLAG_GALAR_TRACKS_VIRIZION_3
+  addvar VAR_GALAR_TRACKS_VIRIZION 1
+  text "Slim prints go in and out between the graves, and there's a fresh flower on every one that had none."
+  call VirizionTracked
   end

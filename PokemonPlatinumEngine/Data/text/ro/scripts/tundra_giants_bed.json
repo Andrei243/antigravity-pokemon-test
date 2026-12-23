@@ -15,6 +15,22 @@
       "text": [
         "Sub ele, cu litere roase: „Cel ce vine să poarte o piatră care nu se schimbă niciodată.” Nu se deschide."
       ]
+    },
+    {
+      "en": [
+        "Something in your things grew heavy. It was the Everstone, and it was leaning toward the door."
+      ],
+      "text": [
+        "Ceva din lucrurile tale s-a făcut greu. Era Piatra Veșniciei, și se apleca spre ușă."
+      ]
+    },
+    {
+      "en": [
+        "The five hollows lit, one after another. The door sank into the ground without a sound."
+      ],
+      "text": [
+        "Cele cinci scobituri s-au aprins, una după alta. Ușa s-a scufundat în pământ fără un sunet."
+      ]
     }
   ],
   "TheSplitTemple": [
@@ -32,6 +48,60 @@
       ],
       "text": [
         "Sub ele, cu litere roase: „Când stau trei laolaltă, doi se vor oferi și unul va răspunde.” Nu se deschide."
+      ]
+    },
+    {
+      "en": [
+        "Three Poké Balls rattled at your belt, all together: rock, and ice, and steel."
+      ],
+      "text": [
+        "Trei Poké Balluri au zornăit la centura ta, toate deodată: rocă, gheață și oțel."
+      ]
+    },
+    {
+      "en": [
+        "The hollows lit, the yellow and the red. The door split down the line between them, and stood open."
+      ],
+      "text": [
+        "Scobiturile s-au aprins, cele galbene și cele roșii. Ușa s-a despicat pe linia dintre ele și a rămas deschisă."
+      ]
+    }
+  ],
+  "TracksGreen1": [
+    {
+      "en": [
+        "Three prints in the moss, slim as leaves, and flowers standing up again in each of them."
+      ],
+      "text": [
+        "Trei urme în mușchi, subțiri ca niște frunze, și flori care se ridică la loc în fiecare."
+      ]
+    }
+  ],
+  "TracksGreen2": [
+    {
+      "en": [
+        "A slim green hoof has passed here. The grass has been cut in one stroke, all at the same height, and nothing is trampled."
+      ],
+      "text": [
+        "Pe aici a trecut o copită verde și subțire. Iarba e tăiată dintr-o lovitură, toată la aceeași înălțime, și nimic nu e călcat."
+      ]
+    }
+  ],
+  "Virizion": [
+    {
+      "en": [
+        "Virizion looks you over from its horns down, as if you were a hedge that might do with trimming."
+      ],
+      "text": [
+        "Virizion te măsoară de la coarne în jos, ca pe un gard viu care n-ar strica să fie tuns."
+      ]
+    },
+    {
+      "en": [
+        "It turned on one hoof and was gone between two trees that hadn't room for it."
+      ],
+      "text": [
+        "S-a întors pe o copită și s-a pierdut între doi copaci care n-aveau loc pentru el."
       ]
     }
   ]

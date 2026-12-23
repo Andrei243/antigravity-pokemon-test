@@ -1,7 +1,27 @@
-# Three-Point Pass (plan 33 · GL9): the sealed temple of iron, shut until GL9's second session opens it. Our own lines.
+# Three-Point Pass (plan 33 · GL9): the sealed temple of iron, opened since the second session by a whistle in the pattern over its
+# door. Our own lines.
 
 
 script TheTemple
+  if flag FLAG_GALAR_IRON_TEMPLE_OPEN end
   text "Six grey hollows in two rows look down from over the door. Knock, and the whole wall rings."
   text "Under them, in worn letters: \"Let the one who comes be heard. Whistle, and I may remember.\" It won't open."
+  choose "How do you whistle?" "Once, loud and long" "Six times in a row" "Three, a breath, and three" "Not at all"
+  if result == 0 goto Long
+  if result == 1 goto Six
+  if result == 2 goto Three
+  end
+label Long
+  text "The whole wall rang with it, and went on ringing after you'd stopped. But it only rang."
+  end
+label Six
+  text "Six notes. Six hollows flickered, and went out in a muddle, as if they'd lost their places."
+  end
+label Three
+  text "Three notes, and the upper row lit. A breath. Three notes, and the lower row lit under it."
+  shake player 4
+  cry "Registeel"
+  text "The door rose into the wall. Behind it something was whistling the same six notes back, very low."
+  setflag FLAG_GALAR_IRON_TEMPLE_OPEN
+  setflag FLAG_GALAR_REGISTEEL_WAITS
   end

@@ -1,0 +1,68 @@
+# Snowslide Slope (plan 33 · GL9, its second session): the strip of turned earth where a white carrot grows, and Glastrier.
+# VAR_GALAR_CALYREX is tundra_freezington.txt's count. Our own lines.
+
+
+script TheIcyField
+  if var VAR_GALAR_CALYREX == 3 goto Sow
+  if flag FLAG_GALAR_SECOND_STEED_CALLED goto Sown
+  if not flag FLAG_GALAR_SECOND_SEEDS goto Bare
+  if var VAR_GALAR_CALYREX_STEED == 2 goto SowAgain
+label Bare
+  text "A strip of turned earth with stones set round it. The snow lies deep on every side and never on this."
+  end
+label Sown
+  text "The earth is full of hoofprints, and every one has a carrot top in it."
+  end
+label Sow
+  text "The earth is as hard as iron, and white all through. A carrot grown here would be a cold one."
+  ask "Sow the packet of seeds here, for the white steed? There is only the one."
+  if no end
+  text "{player} pushed the seeds down with a thumb, and waited, and felt foolish. Then something small leaned in and breathed on the ground."
+  cry "Calyrex"
+  text "A shoot, a leaf, a great plume of leaves! {player} pulled, and up came a carrot like an icicle."
+  setvar VAR_GALAR_CALYREX_STEED 1
+  setvar VAR_GALAR_CALYREX 4
+  text "The small green shape on the bank pointed at the village, and was gone."
+  end
+label SowAgain
+  ask "Sow the second packet of seeds in the ice, for the white steed?"
+  if no end
+  text "This time the carrot was up before {player} could stand. So was something else."
+  cry "Glastrier"
+  setflag FLAG_GALAR_SECOND_STEED_CALLED
+  setflag FLAG_GALAR_GLASTRIER_IN_FIELD
+  show glastrier_field
+  text "The white horse trotted down off the hill and stood there with frost smoking off its back, eating."
+  end
+
+
+script Glastrier
+  faceto glastrier_field player
+  cry "Glastrier"
+  text "Glastrier lowers its mask of ice at you, and paws the snow."
+  wildbattle "Glastrier" 75
+  if result == 3 goto Caught
+  if rule nocatching "Glastrier" goto Caught
+  setflag FLAG_DAILY_GALAR_SECOND_STEED
+  hide glastrier_field
+  text "It went off up the hill at a canter. It knows where the carrots are now."
+  end
+label Caught
+  clearflag FLAG_GALAR_GLASTRIER_IN_FIELD
+  hide glastrier_field
+  end
+
+
+script DenSnowslide
+  raid den "tundra_snowslide_1"
+  call GalarDen
+  end
+
+
+script TracksBlue2
+  if flag FLAG_GALAR_TRACKS_COBALION_2 end
+  setflag FLAG_GALAR_TRACKS_COBALION_2
+  addvar VAR_GALAR_TRACKS_COBALION 1
+  text "Square prints straight up the hill, as if the slope weren't there. Cobalt-blue hairs are frozen into one of them."
+  call CobalionTracked
+  end

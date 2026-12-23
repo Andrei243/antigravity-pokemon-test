@@ -44,9 +44,16 @@
     {
       "name": "digger_drill_brother", "at": [-60, 4.8, -356], "yaw": 90, "look": "worker", "displayName": "Digging Brother",
       "lines": ["My brother does the digging. I do the cheering. It's a fair split, I'd say."]
-    }
+    },
+    { "name": "zapdos_fields_1", "at": [-84, 3.39, -340], "yaw": 90, "species": "Zapdos-Galar", "displayName": "Zapdos", "script": "ZapdosFirst", "shownBy": "FLAG_GALAR_ZAPDOS_RUN_1", "hiddenBy": "FLAG_DAILY_GALAR_ZAPDOS" },
+    { "name": "zapdos_fields_2", "at": [-110, 3.32, -350], "yaw": 90, "species": "Zapdos-Galar", "displayName": "Zapdos", "script": "ZapdosSecond", "shownBy": "FLAG_GALAR_ZAPDOS_RUN_2", "hiddenBy": "FLAG_DAILY_GALAR_ZAPDOS" },
+    { "name": "zapdos_fields_3", "at": [-124, 3.63, -324], "yaw": 90, "species": "Zapdos-Galar", "displayName": "Zapdos", "script": "ZapdosThird", "shownBy": "FLAG_GALAR_ZAPDOS_RUN_3", "hiddenBy": "FLAG_DAILY_GALAR_ZAPDOS" }
   ],
   "groves": [
     { "name": "the Rolling Fields' west copse", "polygon": [[-146, -372], [-128, -372], [-128, -330], [-146, -330]], "spacing": 6, "fill": 0.6, "pines": 0.3, "seed": 501 }
+  ],
+  "markers": [
+    { "name": "zapdos_second", "at": [-110, 3.32, -350], "yaw": 90 },
+    { "name": "zapdos_third", "at": [-124, 3.63, -324], "yaw": 90 }
   ]
 }

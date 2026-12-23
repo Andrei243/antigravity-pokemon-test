@@ -5610,5 +5610,69 @@
         "A fost ultimul din Elita celor Patru. Cineva din sala clubului Ligii o să vrea să afle."
       ]
     }
+  ],
+  "CobalionTracked": [
+    {
+      "en": [
+        "That's {var:VAR_GALAR_TRACKS_COBALION} of three sets like these. The rest must be in the snow too, between the station and the mountain."
+      ],
+      "text": [
+        "Sunt {var:VAR_GALAR_TRACKS_COBALION} din trei rânduri de urme ca astea. Celelalte trebuie să fie tot în zăpadă, între gară și munte."
+      ]
+    },
+    {
+      "en": [
+        "That makes three sets, and they all point the same way: to the east side of Frostpoint Field."
+      ],
+      "text": [
+        "Sunt trei rânduri de urme, și toate arată în aceeași parte: spre estul lui Frostpoint Field."
+      ]
+    }
+  ],
+  "TerrakionTracked": [
+    {
+      "en": [
+        "That's {var:VAR_GALAR_TRACKS_TERRAKION} of three sets like these. The rest must be east of here or near it, where there's stone to walk on."
+      ],
+      "text": [
+        "Sunt {var:VAR_GALAR_TRACKS_TERRAKION} din trei rânduri de urme ca astea. Celelalte trebuie să fie la est de aici sau pe aproape, unde e piatră de călcat."
+      ]
+    },
+    {
+      "en": [
+        "That makes three sets, and they all point the same way: into the hall of Lakeside Cave."
+      ],
+      "text": [
+        "Sunt trei rânduri de urme, și toate arată în aceeași parte: spre sala din Lakeside Cave."
+      ]
+    }
+  ],
+  "VirizionTracked": [
+    {
+      "en": [
+        "That's {var:VAR_GALAR_TRACKS_VIRIZION} of three sets like these. The rest must be in the green middle of the valley, or by the graves."
+      ],
+      "text": [
+        "Sunt {var:VAR_GALAR_TRACKS_VIRIZION} din trei rânduri de urme ca astea. Celelalte trebuie să fie în mijlocul verde al văii sau lângă morminte."
+      ]
+    },
+    {
+      "en": [
+        "That makes three sets, and they all point the same way: to the trees at the giant's feet, in the south-east of the Giant's Bed."
+      ],
+      "text": [
+        "Sunt trei rânduri de urme, și toate arată în aceeași parte: spre copacii de la picioarele uriașului, în sud-estul lui Giant's Bed."
+      ]
+    }
+  ],
+  "SwordsParted": [
+    {
+      "en": [
+        "Somewhere to the north-east, over the water, something young and out of breath called after the three of them."
+      ],
+      "text": [
+        "Undeva la nord-est, peste apă, ceva tânăr și cu sufletul la gură a strigat după cei trei."
+      ]
+    }
   ]
 }

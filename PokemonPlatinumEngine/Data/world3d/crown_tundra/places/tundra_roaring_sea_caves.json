@@ -28,5 +28,8 @@
   ],
   "people": [
     { "name": "sea_caves_woman", "at": [124, 5.25, 78], "yaw": 240, "look": "lady", "displayName": "Woman", "lines": ["Put your ear to that wall. That's the sea. Now put your ear to the other one. That's the sea as well. I do find that unsettling."] }
+  ],
+  "triggers": [
+    { "name": "tracks_brown_2", "cylinder": {"at": [122, 78], "radius": 1.4, "bottom": 4.0, "top": 9.2}, "script": "TracksBrown2" }
   ]
 }
