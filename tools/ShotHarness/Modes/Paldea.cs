@@ -41,6 +41,8 @@ partial class Harness
         if (Environment.GetEnvironmentVariable("PALDEA_ONLY") == "postgame") { PaldeaPostgame(paldea); return; }
         // PALDEA_ONLY=terarium: Blueberry Academy and its dome (plan 34 · PD11) alone
         if (Environment.GetEnvironmentVariable("PALDEA_ONLY") == "terarium") { PaldeaTerarium(); return; }
+        // PALDEA_ONLY=disk: the Indigo Disk's end (plan 34 · PD11, its second session) alone
+        if (Environment.GetEnvironmentVariable("PALDEA_ONLY") == "disk") { PaldeaIndigoDisk(paldea); return; }
         // PALDEA_ONLY=kitakami: the Teal Mask's valley (plan 34 · PD10) alone
         if (Environment.GetEnvironmentVariable("PALDEA_ONLY") == "kitakami") { PaldeaKitakami(); return; }
 

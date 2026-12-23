@@ -53,6 +53,8 @@
     }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_terrakion", "at": [-348, 12, -559], "yaw": 180, "species": "Terrakion", "displayName": "Terrakion", "script": "PaldeaSnackTerrakion", "shownBy": "FLAG_PALDEA_SNACK_TERRAKION" },
     {
       "name": "student_elena", "at": [-236, 12.0, -560], "yaw": 180, "trainer": "paldea_student_elena",
       "lines": ["I came out here to study the gully's giant bird. It hasn't shown up, so you'll have to do!", "Note to self: study harder."],

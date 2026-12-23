@@ -1,0 +1,44 @@
+# The Terarium: four countries under one glass roof. A flute's open tune over a nylon guitar and a harp that never stops, the
+# way light comes down through water; at night a clarinet has it.
+# Original composition for this game (plan 34 · PD11's second session), in the modern sound.
+title The Terarium
+tempo 104
+meter 4/4
+reverb 0.28
+nighttempo 0.9
+room hall 2.0
+
+track lead flute night=clarinet vol=0.8 pan=0.05 rev=0.3
+  r1 | L o5 d4 g8 a8 b4 a4 | o5 g4 e8 g8 b2 | o6 c4 o5 b8 a8 g4 e4 |
+  o5 f+4 a8 b8 a2 | o5 b4. g8 d4 g4 | o5 f+4 b8 o6 c+8 d2 | o6 e4 d8 c8 o5 g4 o6 c4 |
+  o5 a2. r4 | o5 e4 a8 b8 o6 c4 e4 | o6 d8 o5 b8 g4 e4 g4 | o5 g4 o6 c8 d8 e4 d4 |
+  o5 a4. b8 a4 f+4 | o5 e4 g8 a8 o6 c4 o5 a4 | o5 b4 d4 g2 | o5 a4 b8 o6 c8 o5 a4 f+4 |
+  o5 g2. r4 |
+
+track guitar nylonguitar vol=0.4 pan=-0.3 rev=0.2
+  o4 g8 o5 d8 o4 b8 o5 d8 o5 g8 o5 d8 o4 b8 o5 d8 | L o4 g8 o5 d8 o4 b8 o5 d8 o5 g8 o5 d8 o4 b8 o5 d8 | o4 e8 o4 b8 o4 g8 o4 b8 o5 e8 o4 b8 o4 g8 o4 b8 | o4 c8 o4 g8 o4 e8 o4 g8 o5 c8 o4 g8 o4 e8 o4 g8 |
+  o4 d8 o4 a8 o4 f+8 o4 a8 o5 d8 o4 a8 o4 f+8 o4 a8 | o4 g8 o5 d8 o4 b8 o5 d8 o5 g8 o5 d8 o4 b8 o5 d8 | o4 b8 o5 f+8 o5 d8 o5 f+8 o5 b8 o5 f+8 o5 d8 o5 f+8 | o4 c8 o4 g8 o4 e8 o4 g8 o5 c8 o4 g8 o4 e8 o4 g8 |
+  o4 d8 o4 a8 o4 f+8 o4 a8 o5 d8 o4 a8 o4 f+8 o4 a8 | o4 a8 o5 e8 o5 c8 o5 e8 o5 a8 o5 e8 o5 c8 o5 e8 | o4 e8 o4 b8 o4 g8 o4 b8 o5 e8 o4 b8 o4 g8 o4 b8 | o4 c8 o4 g8 o4 e8 o4 g8 o5 c8 o4 g8 o4 e8 o4 g8 |
+  o4 d8 o4 a8 o4 f+8 o4 a8 o5 d8 o4 a8 o4 f+8 o4 a8 | o4 c8 o4 g8 o4 e8 o4 g8 o5 c8 o4 g8 o4 e8 o4 g8 | o4 g8 o5 d8 o4 b8 o5 d8 o5 g8 o5 d8 o4 b8 o5 d8 | o4 d8 o4 a8 o4 f+8 o4 a8 o5 d8 o4 a8 o4 f+8 o4 a8 |
+  o4 g8 o5 d8 o4 b8 o5 d8 o5 g8 o5 d8 o4 b8 o5 d8 |
+
+track harp harp vol=0.26 pan=0.4 rev=0.4
+  r8 o5 b8 r8 o6 d8 r8 o6 g8 r8 o6 d8 | L r8 o5 b8 r8 o6 d8 r8 o6 g8 r8 o6 d8 | r8 o5 g8 r8 o5 b8 r8 o6 e8 r8 o5 b8 | r8 o5 e8 r8 o5 g8 r8 o6 c8 r8 o5 g8 |
+  r8 o5 f+8 r8 o5 a8 r8 o6 d8 r8 o5 a8 | r8 o5 b8 r8 o6 d8 r8 o6 g8 r8 o6 d8 | r8 o6 d8 r8 o6 f+8 r8 o6 b8 r8 o6 f+8 | r8 o5 e8 r8 o5 g8 r8 o6 c8 r8 o5 g8 |
+  r8 o5 f+8 r8 o5 a8 r8 o6 d8 r8 o5 a8 | r8 o6 c8 r8 o6 e8 r8 o6 a8 r8 o6 e8 | r8 o5 g8 r8 o5 b8 r8 o6 e8 r8 o5 b8 | r8 o5 e8 r8 o5 g8 r8 o6 c8 r8 o5 g8 |
+  r8 o5 f+8 r8 o5 a8 r8 o6 d8 r8 o5 a8 | r8 o5 e8 r8 o5 g8 r8 o6 c8 r8 o5 g8 | r8 o5 b8 r8 o6 d8 r8 o6 g8 r8 o6 d8 | r8 o5 f+8 r8 o5 a8 r8 o6 d8 r8 o5 a8 |
+  r8 o5 b8 r8 o6 d8 r8 o6 g8 r8 o6 d8 |
+
+track low strings vol=0.22 pan=0.2 rev=0.32
+  o4 (g b > d)1 | L o4 (g b > d)1 | o4 (e g b)1 | o4 (c e g)1 |
+  o4 (d f+ a)1 | o4 (g b > d)1 | o4 (b > d f+)1 | o4 (c e g)1 |
+  o4 (d f+ a)1 | o4 (a > c e)1 | o4 (e g b)1 | o4 (c e g)1 |
+  o4 (d f+ a)1 | o4 (c e g)1 | o4 (g b > d)1 | o4 (d f+ a)1 |
+  o4 (g b > d)1 |
+
+track bass contrabass vol=0.5 rev=0.1
+  o3 g4. o3 g8 o4 d4 o3 g4 | L o3 g4. o3 g8 o4 d4 o3 g4 | o3 e4. o3 e8 o3 b4 o3 e4 | o3 c4. o3 c8 o3 g4 o3 c4 |
+  o3 d4. o3 d8 o3 a4 o3 d4 | o3 g4. o3 g8 o4 d4 o3 g4 | o3 b4. o3 b8 o4 f+4 o3 b4 | o3 c4. o3 c8 o3 g4 o3 c4 |
+  o3 d4. o3 d8 o3 a4 o3 d4 | o3 a4. o3 a8 o4 e4 o3 a4 | o3 e4. o3 e8 o3 b4 o3 e4 | o3 c4. o3 c8 o3 g4 o3 c4 |
+  o3 d4. o3 d8 o3 a4 o3 d4 | o3 c4. o3 c8 o3 g4 o3 c4 | o3 g4. o3 g8 o4 d4 o3 g4 | o3 d4. o3 d8 o3 a4 o3 d4 |
+  o3 g4. o3 g8 o4 d4 o3 g4 |

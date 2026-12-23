@@ -1627,6 +1627,10 @@
     "paldeaBlueberryClub": "Vezi sala clubului Ligii: ușa din dreapta, în holul Academiei Blueberry.",
     "paldeaBlueberryFour": "Învinge-i pe cei patru din Liga BB, în orice ordine: Crispin în savană, Lacey pe insula coastei, Amarys pe mesa, Drayton în zăpadă.",
     "paldeaBlueberryKieran": "Întoarce-te în sala clubului Ligii și spune-i Campionului.",
+    "paldeaBlueberryMatch": "Directorul are o sală de umplut. Vorbește cu Cyrano în holul de la intrarea Academiei Blueberry.",
+    "paldeaBlueberryBriar": "Briar te așteaptă în holul Academiei Blueberry cu un disc pe care nu l-a pus nimeni vreodată.",
+    "paldeaBlueberryUnderdepths": "Area Zero coboară mai departe. Găsește un drum prin cristal împreună cu Briar, Carmine și Kieran.",
+    "paldeaBlueberryTerapagos": "Ceva doarme în ultima sală din Underdepths.",
     "paldeaFree": "Începe semestrul. Vânătoarea de comori e a ta: arenele, Titanii și multe altele te așteaptă dincolo de Mesagoza.",
     "carpathiaDownstairs": "Coboară. Mama are să-ți spună ceva despre seara asta.",
     "carpathiaChest": "Traversează piața până la casa Bunicii Floarea, cea cu prispă, la șezătoare.",
@@ -2181,8 +2185,8 @@
       "left": "Stânga {n}", "right": "Dreapta {n}", "ready": "Apasă să auzi", "sounding": "Se aude",
       "hint": "Apasă tasta de confirmare ca să schimbi acest strigăt."
     },
-    "mode": { "sinnoh": "SINNOH", "kanto": "KANTO", "updatedjohto": "JOHTO", "hoenn": "HOENN", "updatedunova": "UNOVA", "national": "NAȚIONAL", "kaloscentral": "CENTRAL", "isleofarmor": "INSULA", "crowntundra": "TUNDRA", "kitakami": "KITAKAMI", "kaloscoastal": "COSTIER", "kalosmountain": "MUNTE", "originalalola": "ALOLA", "originalmelemele": "MELEMELE", "originalakala": "AKALA", "originalulaula": "ULA'ULA", "originalponi": "PONI", "ours": "ALE NOASTRE", "carpathia": "CARPATIA", "lumiosecity": "LUMIOSE" },
-    "modeName": { "sinnoh": "Sinnoh", "kanto": "Kanto", "updatedjohto": "Johto", "hoenn": "Hoenn", "updatedunova": "Unova", "national": "Național", "kaloscentral": "Kalos Central", "isleofarmor": "Isle of Armor", "crowntundra": "Crown Tundra", "kitakami": "Kitakami", "kaloscoastal": "Kalos Costier", "kalosmountain": "Kalos Munte", "originalalola": "Alola", "originalmelemele": "Melemele", "originalakala": "Akala", "originalulaula": "Ula'ula", "originalponi": "Poni", "ours": "Ale noastre", "carpathia": "Carpatia", "lumiosecity": "Orașul Lumiose" },
+    "mode": { "sinnoh": "SINNOH", "kanto": "KANTO", "updatedjohto": "JOHTO", "hoenn": "HOENN", "updatedunova": "UNOVA", "national": "NAȚIONAL", "kaloscentral": "CENTRAL", "isleofarmor": "INSULA", "crowntundra": "TUNDRA", "kitakami": "KITAKAMI", "blueberry": "BLUEBERRY", "kaloscoastal": "COSTIER", "kalosmountain": "MUNTE", "originalalola": "ALOLA", "originalmelemele": "MELEMELE", "originalakala": "AKALA", "originalulaula": "ULA'ULA", "originalponi": "PONI", "ours": "ALE NOASTRE", "carpathia": "CARPATIA", "lumiosecity": "LUMIOSE" },
+    "modeName": { "sinnoh": "Sinnoh", "kanto": "Kanto", "updatedjohto": "Johto", "hoenn": "Hoenn", "updatedunova": "Unova", "national": "Național", "kaloscentral": "Kalos Central", "isleofarmor": "Isle of Armor", "crowntundra": "Crown Tundra", "kitakami": "Kitakami", "blueberry": "Blueberry", "kaloscoastal": "Kalos Costier", "kalosmountain": "Kalos Munte", "originalalola": "Alola", "originalmelemele": "Melemele", "originalakala": "Akala", "originalulaula": "Ula'ula", "originalponi": "Poni", "ours": "Ale noastre", "carpathia": "Carpatia", "lumiosecity": "Orașul Lumiose" },
     "oursMark": "ALE NOASTRE",
     "found": "GĂSIȚI",
     "order": "ORDINE",
@@ -2271,6 +2275,7 @@
         "kaloscentral": "a văzut fiecare dintre cei {count} Pokémoni ai Pokédexului Kalos Central: grădinile, pădurile și străzile din Lumiose, toate înregistrate.",
         "isleofarmor": "a văzut fiecare dintre cei {count} Pokémoni din Isle of Armor, de la Fields of Honor până în vârful Challenge Road.", "crowntundra": "a văzut fiecare dintre cei {count} Pokémoni din Crown Tundra, de la Slippery Slope până la tronul regelui.",
         "kitakami": "a văzut fiecare dintre cei {count} Pokémoni din Pokédexul Kitakami, de la livezi până la Crystal Pool, cu tot cu căpcăun.",
+        "blueberry": "a văzut fiecare dintre cei {count} Pokémoni din Pokédexul Blueberry, din savană până în zăpadă, și pe unul de sub toate.",
         "kaloscoastal": "a văzut fiecare dintre cei {count} Pokémoni ai Pokédexului Kalos Costier, de la bălțile de maree până în larg.",
         "kalosmountain": "a văzut fiecare dintre cei {count} Pokémoni ai Pokédexului Kalos Munte, de la zăpezile înalte până la piatra veche.",
         "originalalola": "a văzut fiecare dintre cei {count} Pokémoni ai Pokédexului Alola, pe toate cele patru insule, de la plaje până la culmi.",
@@ -2282,6 +2287,7 @@
       "kaloscentral": "POKÉDEX KALOS CENTRAL",
       "isleofarmor": "POKÉDEX ISLE OF ARMOR", "crowntundra": "POKÉDEX CROWN TUNDRA",
       "kitakami": "POKÉDEX KITAKAMI",
+      "blueberry": "POKÉDEX BLUEBERRY",
       "kaloscoastal": "POKÉDEX KALOS COSTIER",
       "kalosmountain": "POKÉDEX KALOS MUNTE",
       "originalalola": "POKÉDEX ALOLA",
@@ -7911,6 +7917,10 @@
       }
     }
   },
+  "blueberry": {
+    "points": "+{n} Puncte Blueberry ({all} cu totul)"
+  },
+
   "crafting": {
     "cross": {
       "unknown": "?????",

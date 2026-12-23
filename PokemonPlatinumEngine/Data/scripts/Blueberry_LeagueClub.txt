@@ -80,11 +80,93 @@ label Challenger
 script Carmine
   face carmine_club player
   speaker "Carmine"
+  if var VAR_PALDEA_BLUEBERRY >= 11 goto Mended
+  if var VAR_PALDEA_BLUEBERRY >= 7 goto Packed
   if var VAR_PALDEA_BLUEBERRY >= 6 goto Wait
   say "The savanna, the island, the mesa, the snow. Go on! I'll stay here and glare at his chair."
   end
 label Wait
   say "The director's gone to look for a tie. This could take days. Go and train, and don't you dare go easy on him."
+  end
+label Packed
+  say "Forty plasters, a torch, a second torch, and socks. Go and tell Briar we're ready. I'm ready. Why wouldn't I be ready?"
+  end
+label Mended
+  say "He slept for eleven hours! He had seconds at lunch! He apologized to a door this morning, and I had to go and stand in the corridor."
+  end
+
+
+# Kieran, once Terapagos's tale is told: a battle a day, two against two, for nothing but the fun of it
+script Kieran
+  face kieran_club player
+  speaker "Kieran"
+  if var VAR_PALDEA_BLUEBERRY < 11 goto What
+  if flag FLAG_DAILY_PALDEA_BB_KIERAN goto Tomorrow
+  say "{player}! I've got a new notebook. There's only one thing in it so far. It says \"ask {player} for a battle\"."
+  ask "Battle Kieran?"
+  if no goto Later
+  say "Wowzers! I mean, right! Let's go!"
+  battle kieran_club as "paldea_kieran_rematch"
+  setflag FLAG_DAILY_PALDEA_BB_KIERAN
+  addvar VAR_PALDEA_BLUEBERRY_POINTS 60
+  speaker "Kieran"
+  say "Ha! That was brilliant! I lost and it was brilliant! Is it always like that? Drayton's put sixty points down for you."
+  end
+label What
+  say "...What?"
+  end
+label Later
+  say "Oh! Sure. I'll be here. I've got a film to watch. It's terrible. Drayton chose it."
+  end
+label Tomorrow
+  say "Again tomorrow? I want to think about that thing you did. For fun, though. Not for page forty."
+  end
+
+
+# The club's book on its screen (plan 34 · PD11): the points held (Models/BlueberryPoints.cs) and the biomes' dues, a hundred
+# points each, that bring the regions' first partners to them (each a zone of its place's file, openedBy its flag)
+script TheBook
+  if var VAR_PALDEA_BLUEBERRY >= 7 goto Dues
+  text "The League's table on the screen: one name at the top, and a long gap under it."
+  end
+label Dues
+  text "The League's table on the screen, with {player} at the top of it. Blueberry Points: {var:VAR_PALDEA_BLUEBERRY_POINTS}."
+  text "\"DUES. One hundred points, and we ask the regions' laboratories to send partners for a biome of your choice. Drayton\""
+  choose "Which biome shall the points go to?" "Savanna" "Coast" "Canyon" "Snow" "None"
+  if result == 0 goto Savanna
+  if result == 1 goto Coast
+  if result == 2 goto Canyon
+  if result == 3 goto Snow
+  end
+label Savanna
+  if flag FLAG_PALDEA_BB_DUES_SAVANNA goto Paid
+  if var VAR_PALDEA_BLUEBERRY_POINTS < 100 goto Short
+  setflag FLAG_PALDEA_BB_DUES_SAVANNA
+  goto Pay
+label Coast
+  if flag FLAG_PALDEA_BB_DUES_COAST goto Paid
+  if var VAR_PALDEA_BLUEBERRY_POINTS < 100 goto Short
+  setflag FLAG_PALDEA_BB_DUES_COAST
+  goto Pay
+label Canyon
+  if flag FLAG_PALDEA_BB_DUES_CANYON goto Paid
+  if var VAR_PALDEA_BLUEBERRY_POINTS < 100 goto Short
+  setflag FLAG_PALDEA_BB_DUES_CANYON
+  goto Pay
+label Snow
+  if flag FLAG_PALDEA_BB_DUES_SNOW goto Paid
+  if var VAR_PALDEA_BLUEBERRY_POINTS < 100 goto Short
+  setflag FLAG_PALDEA_BB_DUES_SNOW
+label Pay
+  addvar VAR_PALDEA_BLUEBERRY_POINTS -100
+  sound "purchase"
+  text "One hundred points went across. Somewhere over the club room a lift started to move, full of small, excited Pokémon."
+  end
+label Paid
+  text "That biome's dues are paid. Its new partners are out in the grass."
+  end
+label Short
+  text "There aren't enough points for that. Catching, battling and Tera crystals in the Terarium all count, and the League's rematches most of all."
   end
 
 

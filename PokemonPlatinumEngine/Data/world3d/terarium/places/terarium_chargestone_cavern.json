@@ -1,6 +1,8 @@
 {
   // Chargestone Cavern (plan 34 · PD11): the way under the north ridge from the canyon to the snow, its blue stones full of electricity. Our own
   // place under the original's name.
+  // (a Magneton of the academy's Pokédex evolves among the charged stones)
+  "evolutionSites": ["Magnetic Field"],
   "markers": [
     { "name": "chargestone_hall", "at": [0, 12.4, -114], "yaw": 90 }
   ],

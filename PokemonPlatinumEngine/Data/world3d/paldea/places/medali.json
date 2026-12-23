@@ -42,6 +42,8 @@
     { "name": "the house behind the square", "min": [-142, 11, -704], "max": [-128, 17, -690], "building": { "kind": "house", "town": "paldea", "storeys": 2 } }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_kubfu", "at": [-189, 12, -604], "yaw": 270, "species": "Kubfu", "displayName": "Kubfu", "script": "PaldeaSnackKubfu", "shownBy": "FLAG_PALDEA_SNACK_KUBFU" },
     // Larry's test (plan 34 · PD6): three townsfolk who each let part of the eatery's secret order slip
     {
       "name": "medali_regular", "at": [-204, 12.0, -644], "yaw": 90, "look": "old_man", "displayName": "Old Man",

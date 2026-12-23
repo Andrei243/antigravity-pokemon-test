@@ -56,6 +56,9 @@
     }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_moltres", "at": [-436, 12, -589], "yaw": 180, "species": "Moltres", "displayName": "Moltres", "script": "PaldeaSnackMoltres", "shownBy": "FLAG_PALDEA_SNACK_MOLTRES" },
+    { "name": "snack_solgaleo", "at": [-423.5, 12, -465.3], "yaw": 247, "species": "Solgaleo", "displayName": "Solgaleo", "script": "PaldeaSnackSolgaleo", "shownBy": "FLAG_PALDEA_SNACK_SOLGALEO" },
     // A garment lying there in its ball (plan 47 · WD7c)
     {
       "name": "parcel_mirage_sneakers", "at": [-452, 12, -520], "look": "ItemBall", "displayName": "Parcel",

@@ -60,6 +60,7 @@
   "people": [
     { "name": "lacey_plaza", "at": [2.5, 12, -7], "yaw": 200, "look": "lacey", "displayName": "Lacey", "shownBy": "FLAG_PALDEA_BB_LACEY_IN_PLAZA", "lines": ["Right this way! And do stay on the paving until I've finished explaining."] },
     { "name": "terarium_warden", "at": [-7, 12, -17.6], "yaw": 20, "look": "worker", "displayName": "Warden", "script": "Warden" },
+    { "name": "snacksworth", "at": [-14, 12, 2], "yaw": 80, "look": "snacksworth", "displayName": "Snacksworth", "script": "Snacksworth", "shownBy": "FLAG_PALDEA_BB_SNACKSWORTH" },
     { "name": "plaza_student_a", "at": [9, 12, 14], "yaw": 250, "look": "bb_student_f", "displayName": "Student", "lines": ["Lunch in the savanna, a nap on the beach, homework in the snow. It keeps you awake."] },
     { "name": "plaza_student_b", "at": [-9.5, 12, 12], "yaw": 70, "look": "bb_student_m", "displayName": "Student", "moves": "wander", "radius": 3, "lines": ["There's a whole sea on top of that dome. You stop thinking about it after a week. Then a Wailord goes over."] },
     { "name": "plaza_engineer", "at": [3.4, 12, 11.6], "yaw": 215, "look": "scientist_f", "displayName": "Engineer", "lines": ["This mast is the weather. Rain for the coast, snow for the hill, and a button I am not allowed to press."] },

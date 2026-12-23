@@ -1,0 +1,427 @@
+{
+  "name": "AreaZero_Underdepths",
+  "displayName": "Area Zero Underdepths",
+  "bgmTrack": "paldea/underdepths",
+  "interior": "None",
+  "trees": "Round",
+  "battleArena": "Cave",
+  "encounterRate": 8,
+  "setting": "Cave",
+  "width": 23,
+  "height": 32,
+  "ground": [
+    "XXXXXXXXXXXXXXXXXXXXXXX",
+    "XXXXXXXXXXXMXXXXXXXXXXX",
+    "XXXXXXXXcccccccXXXXXXXX",
+    "XXXXXXcccccccccccXXXXXX",
+    "XXXXXcccc~~~~~ccccXXXXX",
+    "XXXXccccc~~~~~cccccXXXX",
+    "XXXXcccccccccccccccXXXX",
+    "XXXXXcccccccccccccXXXXX",
+    "XXXXXXXXcccccccXXXXXXXX",
+    "XXXXXXXXXXXcXXXXXXXXXXX",
+    "XXXXXXXXXcccccXXXXXXXXX",
+    "XXXXXcccccccccccccXXXXX",
+    "XXXcccccccccccccccccXXX",
+    "XXXcc~~~cccccccXccccXXX",
+    "XXXcc~~~ccccccXXXcccXXX",
+    "XXXcc~~~cccccccXccccXXX",
+    "XXXcccccccccccccccccXXX",
+    "XXXXcccccccccccccccXXXX",
+    "XXXXXXcccccccccccXXXXXX",
+    "XXXXXXXXXXXcXXXXXXXXXXX",
+    "XXXXXXXcccccccccXXXXXXX",
+    "XXXXcccccccccccccccXXXX",
+    "XXXccccXcccccc~~~cccXXX",
+    "XXXcccXXXccccc~~~cccXXX",
+    "XXXccccXcccccc~~~cccXXX",
+    "XXXcccccccccccccccccXXX",
+    "XXXXcccccccccccccccXXXX",
+    "XXXXXcccccccccccccXXXXX",
+    "XXXXXXXXcccccccXXXXXXXX",
+    "XXXXXXXXXXcccXXXXXXXXXX",
+    "XXXXXXXXXXXcXXXXXXXXXXX",
+    "XXXXXXXXXXXXXXXXXXXXXXX"
+  ],
+  "solid": [
+    "#######################",
+    "###########.###########",
+    "########.......########",
+    "######...........######",
+    "#####....#####....#####",
+    "####.....#####.....####",
+    "####...............####",
+    "#####.............#####",
+    "########.......########",
+    "###########.###########",
+    "#########.....#########",
+    "#####.............#####",
+    "###.................###",
+    "###..###.......#....###",
+    "###..###......###...###",
+    "###..###.......#....###",
+    "###.................###",
+    "####...............####",
+    "######...........######",
+    "###########.###########",
+    "#######.........#######",
+    "####...............####",
+    "###....#......###...###",
+    "###...###.....###...###",
+    "###....#......###...###",
+    "###.................###",
+    "####...............####",
+    "#####.............#####",
+    "########.......########",
+    "##########...##########",
+    "###########.###########",
+    "#######################"
+  ],
+  "props": [
+    {
+      "type": "ChargeStone",
+      "x": 7,
+      "y": 1,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 15,
+      "y": 1,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 4,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 18,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 9,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 13,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 3,
+      "y": 11,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 19,
+      "y": 11,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 2,
+      "y": 14,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 20,
+      "y": 14,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 8,
+      "y": 19,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 14,
+      "y": 19,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 3,
+      "y": 21,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 19,
+      "y": 21,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 2,
+      "y": 24,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 20,
+      "y": 24,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 7,
+      "y": 28,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 15,
+      "y": 28,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 11,
+      "sourceY": 1,
+      "targetMap": "AreaZero_CrystalHall",
+      "targetX": 7,
+      "targetY": 12,
+      "targetFacing": "Up"
+    },
+    {
+      "sourceX": 11,
+      "sourceY": 30,
+      "targetMap": "AreaZero_ZeroLab",
+      "targetX": 7,
+      "targetY": 4,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "glimmora_wall",
+      "name": "Glimmora",
+      "npcType": "Pokemon",
+      "x": 11,
+      "y": 19,
+      "facing": "Down",
+      "script": "FirstWall",
+      "hiddenBy": "FLAG_PALDEA_UD_FIRST_WALL_OPEN",
+      "species": "Glimmora"
+    },
+    {
+      "id": "garganacl_wall",
+      "name": "Garganacl",
+      "npcType": "Pokemon",
+      "x": 11,
+      "y": 9,
+      "facing": "Down",
+      "script": "SecondWall",
+      "hiddenBy": "FLAG_PALDEA_UD_SECOND_WALL_OPEN",
+      "species": "Garganacl"
+    },
+    {
+      "id": "kieran_ud1",
+      "name": "Kieran",
+      "npcType": "kieran_champion",
+      "x": 9,
+      "y": 25,
+      "facing": "Up",
+      "script": "KieranUnder",
+      "shownBy": "FLAG_PALDEA_UD_FRIENDS_1"
+    },
+    {
+      "id": "carmine_ud1",
+      "name": "Carmine",
+      "npcType": "carmine",
+      "x": 13,
+      "y": 26,
+      "facing": "Left",
+      "script": "CarmineUnder",
+      "shownBy": "FLAG_PALDEA_UD_FRIENDS_1"
+    },
+    {
+      "id": "briar_ud1",
+      "name": "Briar",
+      "npcType": "briar",
+      "x": 9,
+      "y": 27,
+      "facing": "Right",
+      "script": "BriarUnder",
+      "shownBy": "FLAG_PALDEA_UD_FRIENDS_1"
+    },
+    {
+      "id": "kieran_ud2",
+      "name": "Kieran",
+      "npcType": "kieran_champion",
+      "x": 9,
+      "y": 16,
+      "facing": "Up",
+      "script": "KieranUnder",
+      "shownBy": "FLAG_PALDEA_UD_FRIENDS_2"
+    },
+    {
+      "id": "carmine_ud2",
+      "name": "Carmine",
+      "npcType": "carmine",
+      "x": 13,
+      "y": 17,
+      "facing": "Left",
+      "script": "CarmineUnder",
+      "shownBy": "FLAG_PALDEA_UD_FRIENDS_2"
+    },
+    {
+      "id": "briar_ud2",
+      "name": "Briar",
+      "npcType": "briar",
+      "x": 8,
+      "y": 17,
+      "facing": "Right",
+      "script": "BriarUnder",
+      "shownBy": "FLAG_PALDEA_UD_FRIENDS_2"
+    },
+    {
+      "id": "gouging_fire",
+      "name": "Gouging Fire",
+      "npcType": "Pokemon",
+      "x": 4,
+      "y": 16,
+      "facing": "Right",
+      "script": "ParadoxGougingFire",
+      "shownBy": "FLAG_PALDEA_UD_GOUGING_FIRE",
+      "species": "Gouging Fire"
+    },
+    {
+      "id": "raging_bolt",
+      "name": "Raging Bolt",
+      "npcType": "Pokemon",
+      "x": 18,
+      "y": 12,
+      "facing": "Left",
+      "script": "ParadoxRagingBolt",
+      "shownBy": "FLAG_PALDEA_UD_RAGING_BOLT",
+      "species": "Raging Bolt"
+    },
+    {
+      "id": "walking_wake",
+      "name": "Walking Wake",
+      "npcType": "Pokemon",
+      "x": 6,
+      "y": 6,
+      "facing": "Right",
+      "script": "ParadoxWalkingWake",
+      "shownBy": "FLAG_PALDEA_UD_WALKING_WAKE",
+      "species": "Walking Wake"
+    },
+    {
+      "id": "iron_crown",
+      "name": "Iron Crown",
+      "npcType": "Pokemon",
+      "x": 5,
+      "y": 21,
+      "facing": "Right",
+      "script": "ParadoxIronCrown",
+      "shownBy": "FLAG_PALDEA_UD_IRON_CROWN",
+      "species": "Iron Crown"
+    },
+    {
+      "id": "iron_boulder",
+      "name": "Iron Boulder",
+      "npcType": "Pokemon",
+      "x": 17,
+      "y": 26,
+      "facing": "Left",
+      "script": "ParadoxIronBoulder",
+      "shownBy": "FLAG_PALDEA_UD_IRON_BOULDER",
+      "species": "Iron Boulder"
+    },
+    {
+      "id": "iron_leaves",
+      "name": "Iron Leaves",
+      "npcType": "Pokemon",
+      "x": 16,
+      "y": 6,
+      "facing": "Left",
+      "script": "ParadoxIronLeaves",
+      "shownBy": "FLAG_PALDEA_UD_IRON_LEAVES",
+      "species": "Iron Leaves"
+    }
+  ],
+  "wildEncounters": [
+    {
+      "speciesName": "Glimmet",
+      "minLevel": 70,
+      "maxLevel": 72,
+      "weight": 25
+    },
+    {
+      "speciesName": "Glimmora",
+      "minLevel": 73,
+      "maxLevel": 75,
+      "weight": 10
+    },
+    {
+      "speciesName": "Garganacl",
+      "minLevel": 72,
+      "maxLevel": 74,
+      "weight": 12
+    },
+    {
+      "speciesName": "Sableye",
+      "minLevel": 71,
+      "maxLevel": 73,
+      "weight": 14
+    },
+    {
+      "speciesName": "Noibat",
+      "minLevel": 70,
+      "maxLevel": 72,
+      "weight": 12
+    },
+    {
+      "speciesName": "Noivern",
+      "minLevel": 73,
+      "maxLevel": 75,
+      "weight": 6
+    },
+    {
+      "speciesName": "Drifblim",
+      "minLevel": 72,
+      "maxLevel": 74,
+      "weight": 9
+    },
+    {
+      "speciesName": "Dusclops",
+      "minLevel": 71,
+      "maxLevel": 73,
+      "weight": 12
+    }
+  ]
+}

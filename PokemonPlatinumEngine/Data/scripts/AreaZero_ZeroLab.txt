@@ -162,3 +162,15 @@ script Penny
   speaker "Penny"
   say "I'll stay right here. Near the door. In case we need to run. That's a plan, right?"
   end
+
+
+# The machine at the lab's back wall: quiet until Briar's indigo disk is in it (plan 34 · PD11), then the lift to the Underdepths
+script TheMachine
+  if var VAR_PALDEA_BLUEBERRY >= 8 goto Lift
+  text "The machine hums. Its panel shows one word over and over: OPEN."
+  end
+label Lift
+  ask "The indigo disk turns slowly in the machine. Take the floor down to the Underdepths?"
+  if no end
+  warp "AreaZero_Underdepths" 11 28 up
+  end

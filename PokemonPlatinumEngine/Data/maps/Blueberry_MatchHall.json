@@ -1,0 +1,221 @@
+{
+  "name": "Blueberry_MatchHall",
+  "displayName": "Match Hall",
+  "bgmTrack": "paldea/academy",
+  "interior": "Gym",
+  "trees": "Round",
+  "battleArena": "League",
+  "width": 17,
+  "height": 17,
+  "ground": [
+    "#################",
+    "#################",
+    "#################",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "########D########"
+  ],
+  "solid": [
+    "#################",
+    "#################",
+    "#################",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "########.########"
+  ],
+  "props": [
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 15,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 15,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 15,
+      "y": 15,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "WallEmblem",
+      "x": 8,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Window",
+      "x": 3,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Window",
+      "x": 12,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 8,
+      "sourceY": 16,
+      "targetMap": "Blueberry_EntranceHall",
+      "targetX": 8,
+      "targetY": 7,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "kieran_match",
+      "name": "Kieran",
+      "npcType": "kieran_champion",
+      "x": 8,
+      "y": 5,
+      "facing": "Down",
+      "dialog": [
+        "..."
+      ],
+      "shownBy": "FLAG_PALDEA_BB_MATCH_DAY"
+    },
+    {
+      "id": "cyrano_match",
+      "name": "Cyrano",
+      "npcType": "cyrano",
+      "x": 13,
+      "y": 8,
+      "facing": "Left",
+      "dialog": [
+        "Both of you, a clean match! And do mind the floor. It's new."
+      ],
+      "shownBy": "FLAG_PALDEA_BB_MATCH_DAY"
+    },
+    {
+      "id": "carmine_match",
+      "name": "Carmine",
+      "npcType": "carmine",
+      "x": 3,
+      "y": 9,
+      "facing": "Right",
+      "dialog": [
+        "I've bitten all my nails. I've started on Drayton's."
+      ],
+      "shownBy": "FLAG_PALDEA_BB_MATCH_DAY"
+    },
+    {
+      "id": "briar_match",
+      "name": "Briar",
+      "npcType": "briar",
+      "x": 3,
+      "y": 11,
+      "facing": "Right",
+      "dialog": [
+        "I'm only here to watch. ...Mostly."
+      ],
+      "shownBy": "FLAG_PALDEA_BB_MATCH_DAY"
+    },
+    {
+      "id": "crispin_match",
+      "name": "Crispin",
+      "npcType": "crispin",
+      "x": 2,
+      "y": 5,
+      "facing": "Right",
+      "dialog": [
+        "I brought snacks! They're all on fire!"
+      ],
+      "shownBy": "FLAG_PALDEA_BB_MATCH_DAY"
+    },
+    {
+      "id": "lacey_match",
+      "name": "Lacey",
+      "npcType": "lacey",
+      "x": 2,
+      "y": 7,
+      "facing": "Right",
+      "dialog": [
+        "I've prepared a score sheet. With colors."
+      ],
+      "shownBy": "FLAG_PALDEA_BB_MATCH_DAY"
+    },
+    {
+      "id": "amarys_match",
+      "name": "Amarys",
+      "npcType": "amarys",
+      "x": 14,
+      "y": 5,
+      "facing": "Left",
+      "dialog": [
+        "I have not calculated the result. I wanted to see it."
+      ],
+      "shownBy": "FLAG_PALDEA_BB_MATCH_DAY"
+    },
+    {
+      "id": "drayton_match",
+      "name": "Drayton",
+      "npcType": "drayton",
+      "x": 14,
+      "y": 10,
+      "facing": "Left",
+      "dialog": [
+        "I'm standing up for this one. Tell people."
+      ],
+      "shownBy": "FLAG_PALDEA_BB_MATCH_DAY"
+    },
+    {
+      "id": "match_student",
+      "name": "Student",
+      "npcType": "bb_student_f",
+      "x": 14,
+      "y": 12,
+      "facing": "Left",
+      "dialog": [
+        "The whole school's out in the corridor. They couldn't all fit in."
+      ],
+      "shownBy": "FLAG_PALDEA_BB_MATCH_DAY"
+    }
+  ],
+  "wildEncounters": []
+}

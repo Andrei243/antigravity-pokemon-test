@@ -18,6 +18,8 @@
     { "name": "quaking_den", "cylinder": { "at": [-490, -428], "radius": 6, "bottom": 15, "top": 22 }, "script": "QuakingDen", "var": "VAR_PALDEA_LEGENDS", "value": 8 }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_groudon", "at": [-435.1, 12, -387.1], "yaw": 225, "species": "Groudon", "displayName": "Groudon", "script": "PaldeaSnackGroudon", "shownBy": "FLAG_PALDEA_SNACK_GROUDON" },
     // The version's Titan in the basin, from the third Titan's herbs until it flees up onto the rise
     {
       "name": "titan_great_tusk", "at": [-450, 12.0, -432], "yaw": 180, "species": "Great Tusk", "size": 2, "displayName": "Great Tusk",

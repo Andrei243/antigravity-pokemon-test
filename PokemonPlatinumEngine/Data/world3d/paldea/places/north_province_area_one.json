@@ -56,6 +56,8 @@
     }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_zapdos", "at": [-100, 12, -885], "yaw": 180, "species": "Zapdos", "displayName": "Zapdos", "script": "PaldeaSnackZapdos", "shownBy": "FLAG_PALDEA_SNACK_ZAPDOS" },
     // A garment lying there in its ball (plan 47 · WD7c)
     {
       "name": "parcel_bamboo_grove_skirt", "at": [-106, 12, -780], "look": "ItemBall", "displayName": "Parcel",

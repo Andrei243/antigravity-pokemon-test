@@ -9,6 +9,9 @@
     { "name": "coast_gap", "at": [-100, 11.31, 14], "yaw": 180 },
     { "name": "coast_labyrinth_mouth", "at": [-27, 11.89, 78], "yaw": 270 }
   ],
+  "triggers": [
+    { "name": "crystal_terarium_coast_1", "cylinder": { "at": [-70,22], "radius": 1.5, "bottom": 1, "top": 40 }, "script": "CrystalTerariumCoast1" }
+  ],
   "solids": [
     { "name": "a lamp of the island 1", "min": [-102.65, 4.21, 87.35], "max": [-102.35, 7.21, 87.65] },
     { "name": "a lamp of the island 2", "min": [-85.65, 4.21, 100.35], "max": [-85.35, 7.21, 100.65] },
@@ -37,6 +40,24 @@
     { "name": "a palm 8", "kind": "palm", "min": [-93, 4.3, 100], "max": [-87, 11.3, 106], "faces": "left" }
   ],
   "zones": [
+    // The regions' first partners, once the League club's dues for this biome are paid (plan 34 · PD11; Blueberry_LeagueClub.txt, TheBook)
+    {
+      "name": "coast_partners",
+      "polygon": [[-84, 12], [-50, 12], [-40, 26], [-54, 40], [-84, 28]],
+      "minY": 7,
+      "maxY": 16,
+      "openedBy": "FLAG_PALDEA_BB_DUES_COAST",
+      "slots": [
+        { "species": "Squirtle", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Totodile", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Mudkip", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Oshawott", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Popplio", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Sobble", "minLevel": 66, "maxLevel": 68, "weight": 10 }
+      ],
+      "density": 2,
+      "cap": 3
+    },
     {
       "name": "coast_meadow",
       "polygon": [[-84, 12], [-50, 12], [-40, 26], [-54, 40], [-84, 28]],

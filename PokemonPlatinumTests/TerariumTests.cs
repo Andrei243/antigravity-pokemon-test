@@ -36,8 +36,9 @@ public class TerariumTests
         Assert.DoesNotContain(Open.Value.Land!.Chunks, c => c.X is < -6 or > 5 || c.Z is < -6 or > 5);
         Assert.Equal("paldea", VoiceCatalogue.RegionOf("script:terarium_central_plaza.TheTour#0.0"));
         Assert.Equal("paldea", VoiceCatalogue.RegionOf("script:Blueberry_LeagueClub.OnEnter#0.0"));
-        // Its Pokédex is the second session's
-        Assert.DoesNotContain("blueberry", Region.AllDexes);
+        // Its Pokédex is handed over in the academy's hall, never by the crossing (its second session: IndigoDiskTests)
+        Assert.DoesNotContain("blueberry", Region.Dexes);
+        Assert.Contains("blueberry", Region.AllDexes);
     }
 
     [Fact]
@@ -53,10 +54,11 @@ public class TerariumTests
         // Nothing wild walks the plaza
         foreach (string key in Areas.Where(k => k != "terarium_central_plaza")) Assert.Contains(map.Zones, z => z.Place == key);
         Assert.DoesNotContain(map.Zones, z => z.Place == "terarium_central_plaza");
-        // What the second session brings is met nowhere yet: the regions' first partners, the paradox Pokémon, Terapagos, Pecharunt
+        // What the story or a purse brings walks about nowhere by itself: the paradox Pokémon, Terapagos, Pecharunt; and the
+        // regions' first partners stand only in the four zones the League club's dues open (IndigoDiskTests)
         string[] later = RegionDatabase.All.SelectMany(r => r.Starters).Concat(new[] { "Gouging Fire", "Raging Bolt", "Iron Crown", "Iron Boulder", "Walking Wake",
             "Iron Leaves", "Terapagos", "Pecharunt", "Hydrapple", "Archaludon" }).ToArray();
-        foreach (var slot in map.Zones.SelectMany(z => z.Slots.Concat(z.Rustle)))
+        foreach (var slot in map.Zones.Where(z => z.OpenedBy == null).SelectMany(z => z.Slots.Concat(z.Rustle)))
         {
             var species = PokemonDatabase.Get(slot.Species) ?? PokemonDatabase.SpeciesOfForm(slot.Species);
             Assert.True(species != null, slot.Species);
@@ -86,10 +88,11 @@ public class TerariumTests
     public void EveryBattleOfTheAcademysIsADouble()
     {
         var own = TrainerDatabase.OfRegion("paldea").Where(t => t.Id.StartsWith("paldea_bb_", StringComparison.Ordinal)
-            || t.Id is "paldea_crispin" or "paldea_lacey_1" or "paldea_lacey_2" or "paldea_amarys" or "paldea_drayton").ToList();
-        Assert.Equal(22, own.Count);
+            || t.Id is "paldea_crispin" or "paldea_lacey_1" or "paldea_lacey_2" or "paldea_amarys" or "paldea_drayton"
+                or "paldea_kieran_champion" or "paldea_kieran_rematch").ToList();
+        Assert.Equal(24, own.Count);
         Assert.All(own, t => Assert.True(t.DoubleBattle && t.Party.Count >= 2, t.Id));
-        foreach (string id in new[] { "paldea_crispin", "paldea_lacey_2", "paldea_amarys", "paldea_drayton" })
+        foreach (string id in new[] { "paldea_crispin", "paldea_lacey_2", "paldea_amarys", "paldea_drayton", "paldea_kieran_champion", "paldea_kieran_rematch" })
         {
             var four = own.Single(t => t.Id == id);
             Assert.Equal(6, four.Party.Count);
@@ -340,14 +343,16 @@ public class TerariumTests
         Assert.Equal((7, 10), Where(g));
         // Sent out by the door the first time, he is back before his desk for the second
         Assert.Equal(6, g.Count);
-        Assert.Null(g.Next());
+        Assert.Equal("paldeaBlueberryMatch", g.Next());
         Assert.DoesNotContain("kieran_club", g.In("Blueberry_LeagueClub"));
+        // (the academy's Pokédex hangs on the hall's door: the second session's, IndigoDiskTests)
+        g.Play("Blueberry_EntranceHall", "OnEnter", inRoom: true);
         // From here on nothing asks for a battle again, and nobody's words change anything
         int before = g.Story.Revision;
         foreach (var (file, script, room) in new[] { ("terarium_savanna_biome", "Crispin", false), ("terarium_coastal_biome", "Lacey", false), ("terarium_canyon_biome", "Amarys", false),
             ("terarium_polar_biome", "Drayton", false), ("terarium_central_plaza", "Warden", false), ("terarium_torchlit_labyrinth", "TheBlindEnd", false),
             ("Blueberry_LeagueClub", "OnEnter", true), ("Blueberry_LeagueClub", "Carmine", true), ("Blueberry_LeagueClub", "TheChair", true),
-            ("Blueberry_EntranceHall", "OnEnter", true), ("Blueberry_EntranceHall", "Cyrano", true) })
+            ("Blueberry_EntranceHall", "OnEnter", true) })
             Assert.Empty(g.Fights(g.Play(file, script, inRoom: room)));
         Assert.Equal(before, g.Story.Revision);
     }
@@ -371,9 +376,9 @@ public class TerariumTests
     [Fact]
     public void TheAcademysScriptsStoreNoObjectiveOverTheOnesAChampionStillHas()
     {
-        foreach (string file in new[] { "Blueberry_EntranceHall", "Blueberry_LeagueClub", "terarium_central_plaza" })
+        foreach (string file in new[] { "Blueberry_EntranceHall", "Blueberry_LeagueClub", "terarium_central_plaza", "Blueberry_MatchHall", "AreaZero_Underdepths", "AreaZero_CrystalHall" })
             Assert.DoesNotContain("objective ", File.ReadAllText(GameDataFiles.PathOf(Path.Combine("scripts", file + ".txt"))));
-        for (int count = 0; count <= 6; count++)
+        for (int count = 0; count <= 11; count++)
         {
             var story = new StoryState();
             story.Set("PaldeaHallOfFame");

@@ -149,8 +149,11 @@ public sealed partial class ScriptRunner
                 }
                 raidDen = null;
                 raidCrystal = false;
-                raidToday = new RaidToday(boss.Species.Name, i.Numbers[0], i.Number, true);
-                host.RaidBattle(boss, new RaidTerms(i.Numbers[0], allies, CannotFail: !i.CanLose));
+                // With a Tera Type it is a Tera Raid (plan 34 · PD11, Terapagos), and its catch never fails, as a crystal's
+                var bossTera = TeraType.Parse(i.Move);
+                if (bossTera is { } light) boss.TeraType = light;
+                raidToday = new RaidToday(boss.Species.Name, i.Numbers[0], i.Number, true, Tera: bossTera);
+                host.RaidBattle(boss, new RaidTerms(i.Numbers[0], allies, CannotFail: !i.CanLose, Tera: bossTera));
                 afterBusy = () => AfterBattle(mayLose: true);
                 break;
             }

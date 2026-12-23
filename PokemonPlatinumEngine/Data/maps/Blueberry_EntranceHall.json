@@ -286,6 +286,29 @@
       "dialog": [
         "You can hear the sea if you put your ear to the wall. Or it's the plumbing. We've a bet on it."
       ]
+    },
+    {
+      "id": "briar_hall",
+      "name": "Briar",
+      "npcType": "briar",
+      "x": 6,
+      "y": 8,
+      "facing": "Down",
+      "script": "Briar",
+      "shownBy": "FLAG_PALDEA_BB_BRIAR_IN_HALL"
+    },
+    {
+      "id": "blueberry_curios",
+      "name": "Clerk",
+      "npcType": "Clerk",
+      "x": 2,
+      "y": 9,
+      "facing": "Right",
+      "dialog": [
+        "Clerk: Oddments! Things that hum, things that shine, and one drawer nobody's opened."
+      ],
+      "isPokeMartClerk": true,
+      "mart": "blueberry_curios"
     }
   ],
   "wildEncounters": []

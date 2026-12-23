@@ -10,7 +10,14 @@
 #   4  entered in the BB League: its four in any order, each a count of their own, VAR_PALDEA_BB_CRISPIN, _LACEY, _AMARYS and
 #      _DRAYTON, 0 not asked yet to their trial passed and themselves beaten (99)
 #   5  all four beaten (common.BlueberryFour): Kieran in the club room again
-#   6  the Champion's match agreed, for the director to arrange (PD11's second session goes on from here)
+#   6  the Champion's match agreed, and arranged by the director (Blueberry_EntranceHall.txt, FLAG_PALDEA_BB_MATCH_DAY)
+#   7  Kieran beaten in the match hall (Blueberry_MatchHall.txt); Briar waits in the entrance hall with her disk
+#   8  down in the Underdepths (AreaZero_Underdepths.txt)
+#   9  both its walls of crystal open
+#   10 Kieran beaten with Terapagos in his ball (AreaZero_CrystalHall.txt), and it breaks loose
+#   11 Terapagos caught, and everybody home
+# VAR_PALDEA_BLUEBERRY_POINTS is what the League club has written down for the player (Models/BlueberryPoints.cs), and
+# VAR_PALDEA_SNACKS how many of Snacksworth's twenty-five treats have been had
 
 
 script TheTour
@@ -51,4 +58,183 @@ script Warden
   heal
   fanfare heal
   say "Good as new. Try to bring them back the same color."
+  end
+
+
+# Snacksworth (plan 34 · PD11, its second session), who bakes for the rarest Pokémon there are: a treat costs fifty points, and the
+# next of twenty-five comes to stand at its place in Paldea (common.txt, PaldeaSnack…). VAR_PALDEA_SNACKS counts the treats
+script Snacksworth
+  faceto snacksworth player
+  speaker "Snacksworth"
+  if var VAR_PALDEA_SNACKS >= 25 goto Finished
+  if var VAR_PALDEA_SNACKS >= 1 goto Again
+  say "Hush. Smell that? Butter, honey, and the inside of a thundercloud. I am Snacksworth. I bake for those who do not come when they're called."
+  say "There are Pokémon that nobody meets. They're not rare. They're particular. For fifty of those points of yours I'll bake one of them something."
+label Again
+  text "Blueberry Points: {var:VAR_PALDEA_BLUEBERRY_POINTS}. Treats so far: {var:VAR_PALDEA_SNACKS} of twenty-five."
+  ask "Fifty points for the next treat. Shall I light the oven?"
+  if no goto Later
+  if var VAR_PALDEA_BLUEBERRY_POINTS < 50 goto Short
+  addvar VAR_PALDEA_BLUEBERRY_POINTS -50
+  sound "status_burn"
+  text "He folded, whisked, whispered, and slid a tiny tray into an oven that hadn't been there a moment ago."
+  if var VAR_PALDEA_SNACKS == 0 goto Articuno
+  if var VAR_PALDEA_SNACKS == 1 goto Zapdos
+  if var VAR_PALDEA_SNACKS == 2 goto Moltres
+  if var VAR_PALDEA_SNACKS == 3 goto Raikou
+  if var VAR_PALDEA_SNACKS == 4 goto Entei
+  if var VAR_PALDEA_SNACKS == 5 goto Suicune
+  if var VAR_PALDEA_SNACKS == 6 goto Lugia
+  if var VAR_PALDEA_SNACKS == 7 goto HoOh
+  if var VAR_PALDEA_SNACKS == 8 goto Latias
+  if var VAR_PALDEA_SNACKS == 9 goto Latios
+  if var VAR_PALDEA_SNACKS == 10 goto Kyogre
+  if var VAR_PALDEA_SNACKS == 11 goto Groudon
+  if var VAR_PALDEA_SNACKS == 12 goto Rayquaza
+  if var VAR_PALDEA_SNACKS == 13 goto Cobalion
+  if var VAR_PALDEA_SNACKS == 14 goto Terrakion
+  if var VAR_PALDEA_SNACKS == 15 goto Virizion
+  if var VAR_PALDEA_SNACKS == 16 goto Reshiram
+  if var VAR_PALDEA_SNACKS == 17 goto Zekrom
+  if var VAR_PALDEA_SNACKS == 18 goto Kyurem
+  if var VAR_PALDEA_SNACKS == 19 goto Solgaleo
+  if var VAR_PALDEA_SNACKS == 20 goto Lunala
+  if var VAR_PALDEA_SNACKS == 21 goto Necrozma
+  if var VAR_PALDEA_SNACKS == 22 goto Kubfu
+  if var VAR_PALDEA_SNACKS == 23 goto Glastrier
+  if var VAR_PALDEA_SNACKS == 24 goto Spectrier
+  end
+label Articuno
+  setflag FLAG_PALDEA_SNACK_ARTICUNO
+  setvar VAR_PALDEA_SNACKS 1
+  say "Done. This one is for Articuno. It'll be waiting in the snow at Glaseado Mountain's west foot."
+  end
+label Zapdos
+  setflag FLAG_PALDEA_SNACK_ZAPDOS
+  setvar VAR_PALDEA_SNACKS 2
+  say "Done. This one is for Zapdos. It'll be waiting at the north end of the North Province's first area, where the grass stands on end."
+  end
+label Moltres
+  setflag FLAG_PALDEA_SNACK_MOLTRES
+  setvar VAR_PALDEA_SNACKS 3
+  say "Done. This one is for Moltres. It'll be waiting at the north edge of the Asado Desert, over the hot stones."
+  end
+label Raikou
+  setflag FLAG_PALDEA_SNACK_RAIKOU
+  setvar VAR_PALDEA_SNACKS 4
+  say "Done. This one is for Raikou. It'll be waiting on Levincia's sea wall, where the lights are."
+  end
+label Entei
+  setflag FLAG_PALDEA_SNACK_ENTEI
+  setvar VAR_PALDEA_SNACKS 5
+  say "Done. This one is for Entei. It'll be waiting where the road comes into the East Province's third area."
+  end
+label Suicune
+  setflag FLAG_PALDEA_SNACK_SUICUNE
+  setvar VAR_PALDEA_SNACKS 6
+  say "Done. This one is for Suicune. It'll be waiting on the beach under Poco Path, at the water's edge."
+  end
+label Lugia
+  setflag FLAG_PALDEA_SNACK_LUGIA
+  setvar VAR_PALDEA_SNACKS 7
+  say "Done. This one is for Lugia. It'll be waiting at the south end of Poco Path's beach, facing the sea."
+  end
+label HoOh
+  setflag FLAG_PALDEA_SNACK_HO_OH
+  setvar VAR_PALDEA_SNACKS 8
+  say "Done. This one is for Ho-Oh. It'll be waiting up on the Open Sky Titan's ledge."
+  end
+label Latias
+  setflag FLAG_PALDEA_SNACK_LATIAS
+  setvar VAR_PALDEA_SNACKS 9
+  say "Done. This one is for Latias. It'll be waiting at the west end of the South Province's second area."
+  end
+label Latios
+  setflag FLAG_PALDEA_SNACK_LATIOS
+  setvar VAR_PALDEA_SNACKS 10
+  say "Done. This one is for Latios. It'll be waiting at the east end of the South Province's third area."
+  end
+label Kyogre
+  setflag FLAG_PALDEA_SNACK_KYOGRE
+  setvar VAR_PALDEA_SNACKS 11
+  say "Done. This one is for Kyogre. It'll be waiting on Porto Marinada's quay, and nobody can get to their boats."
+  end
+label Groudon
+  setflag FLAG_PALDEA_SNACK_GROUDON
+  setvar VAR_PALDEA_SNACKS 12
+  say "Done. This one is for Groudon. It'll be waiting before the Quaking Earth Titan's hollow."
+  end
+label Rayquaza
+  setflag FLAG_PALDEA_SNACK_RAYQUAZA
+  setvar VAR_PALDEA_SNACKS 13
+  say "Done. This one is for Rayquaza. It'll be waiting at the top of the Stony Cliff."
+  end
+label Cobalion
+  setflag FLAG_PALDEA_SNACK_COBALION
+  setvar VAR_PALDEA_SNACKS 14
+  say "Done. This one is for Cobalion. It'll be waiting below the Stony Cliff."
+  end
+label Terrakion
+  setflag FLAG_PALDEA_SNACK_TERRAKION
+  setvar VAR_PALDEA_SNACKS 15
+  say "Done. This one is for Terrakion. It'll be waiting at the west end of the West Province's first area."
+  end
+label Virizion
+  setflag FLAG_PALDEA_SNACK_VIRIZION
+  setvar VAR_PALDEA_SNACKS 16
+  say "Done. This one is for Virizion. It'll be waiting in the grass north of Los Platos."
+  end
+label Reshiram
+  setflag FLAG_PALDEA_SNACK_RESHIRAM
+  setvar VAR_PALDEA_SNACKS 17
+  say "Done. This one is for Reshiram. It'll be waiting on the road south of Levincia."
+  end
+label Zekrom
+  setflag FLAG_PALDEA_SNACK_ZEKROM
+  setvar VAR_PALDEA_SNACKS 18
+  say "Done. This one is for Zekrom. It'll be waiting at the north end of the East Province's third area."
+  end
+label Kyurem
+  setflag FLAG_PALDEA_SNACK_KYUREM
+  setvar VAR_PALDEA_SNACKS 19
+  say "Done. This one is for Kyurem. It'll be waiting in the snow at Glaseado Mountain's east foot."
+  end
+label Solgaleo
+  setflag FLAG_PALDEA_SNACK_SOLGALEO
+  setvar VAR_PALDEA_SNACKS 20
+  say "Done. This one is for Solgaleo. It'll be waiting at the south edge of the Asado Desert."
+  end
+label Lunala
+  setflag FLAG_PALDEA_SNACK_LUNALA
+  setvar VAR_PALDEA_SNACKS 21
+  say "Done. This one is for Lunala. It'll be waiting on the north shore of the False Dragon's lake."
+  end
+label Necrozma
+  setflag FLAG_PALDEA_SNACK_NECROZMA
+  setvar VAR_PALDEA_SNACKS 22
+  say "Done. This one is for Necrozma. It'll be waiting where Alfornada's cavern comes out, and the light goes missing."
+  end
+label Kubfu
+  setflag FLAG_PALDEA_SNACK_KUBFU
+  setvar VAR_PALDEA_SNACKS 23
+  say "Done. This one is for Kubfu. It'll be waiting by Medali's south gate, practicing."
+  end
+label Glastrier
+  setflag FLAG_PALDEA_SNACK_GLASTRIER
+  setvar VAR_PALDEA_SNACKS 24
+  say "Done. This one is for Glastrier. It'll be waiting on the road west of Montenevera."
+  end
+label Spectrier
+  setflag FLAG_PALDEA_SNACK_SPECTRIER
+  setvar VAR_PALDEA_SNACKS 25
+  say "Done. This one is for Spectrier. It'll be waiting by the ruins at Alfornada."
+  end
+label Short
+  say "Not enough points, and I don't bake on credit. I did once. It was a Snorlax."
+  end
+label Later
+  say "As you wish. Dough is patient. It's the only thing I know that is."
+  end
+label Finished
+  say "Twenty-five trays. Not one crumb left. I may retire. I may start on puddings."
   end
