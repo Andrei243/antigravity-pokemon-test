@@ -1,188 +1,157 @@
-# Turcanica sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Turcanica (Carpathia No. 10024) sculpted from nothing on the skeleton and clips of the game's own export of it:
 #   blender --background --factory-startup --python sculpts/turcanica.py -- <the export's Turcanica.glb> <out.glb>
-#
-# Grown from Lanita's script (sibling("lanita")): the same cream wool and hanging locks, the same black face, nose and
-# eye, the same legs and hooves, the same bronze bell. From its picture (10024-Turcanica.jpg) and brief (CP-dex-1-
-# plateau, 24): a tall mountain ewe of the turcana breed; its wool hangs in long wavy ringlets from the spine to the
-# ground, flaring out over the ground at the foot like a shawl, the black legs showing in front; a thick ruff of wool
-# round the neck and chest and a woolly topknot on the crown; the face long and black, the muzzle carried forward and
-# down, a grey nose and a quiet smile; calm half-lidded eyes with a brown iris; black ears straight out sideways;
-# great dark spiralled horns from the crown curling back, down and forward round the ears, their tips flicked out;
-# three red embroidered ribbons laid across the back and hanging down both flanks to tassels; a red embroidered
-# collar at the throat with the bigger bronze bell (a red band round its waist) and two tassels beside it.
-# Reference ratios (the picture): the face 0.18 of the height long; the horns' span 0.7 of the height (built 0.58, the
-# tips curled in so the model is not drawn small); the ringlets' flare at the foot 0.65 of the height across; the
-# legs showing in front 0.2 of the height; the bell 0.1 of the height.
+# From its picture (docs/art/reference/gemini/carpathia/10024-Turcanica.jpg) and its brief (CP-dex-1-plateau.md, 24): the tall
+# mountain ewe of the turcana breed. Its wool parts along the spine and falls in long waved strands, to the belly on its
+# flanks, to the ground from neck and rump, where the ends curl away; curls on its crown over a long, proud, dark face with
+# calm eyes; ears held out level, and over them long screw horns that rise, sink and flick out. Three woven bands of red
+# and black lie over its back and end in tassels; a woven collar carries the bronze bell between two hanging ends.
+# Lanita grown: the fleece, the legs, the bell and the horns' grooves are lanita.py's.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, sheet, ring_band, srgb, inside, unit, args, outward, sibling
+from sculptkit import Kit, ell, tube, srgb, smoothstep, tri, unit, spline, outward, sibling, args
 
 la = sibling("lanita")
-WOOL, WOOL_SHADE, FACE, LEG, HOOF = la.WOOL, la.WOOL_SHADE, la.FACE, la.LEG, la.HOOF
-TIP = "#FBF4DE"                     # the ringlets' ends, warmer and lighter: the fleece's soft glow at its edges
-HORN, HORN_DARK = "#4C4748", "#3A3637"
-RED, RED_DARK, STRIPE = "#A8323A", "#7A222A", "#2A1E22"
+ie, lu, Fleece, Lock, fall, tint, mix, tress, loft = la.ie, la.lu, la.Fleece, la.Lock, la.fall, la.tint, la.mix, la.tress, la.loft
+
+RED, REDD, BLACK, CREAM = "#A8323A", "#7C2029", "#241A1D", "#EFE3CC"
+VOXEL, SMOOTH, YAW = 0.0084, 3, -6
 
 
-def frame():
-    """Turcanica's frame (joints: body (0, 0.02, 0.5), head (0, -0.27, 0.6), ears (+-0.06, -0.35, 0.75), legs
-    (+-0.11, -0.18 / 0.2, 0.32))."""
-    F = la.frame()
-    F.BODY, F.BODY_R = np.array([0.0, 0.04, 0.52]), np.array([0.185, 0.28, 0.165])
-    F.RUFF, F.RUFF_R = np.array([0.0, -0.215, 0.6]), np.array([0.14, 0.12, 0.155])
-    F.CAP, F.CAP_R = np.array([0.0, -0.305, 0.8]), np.array([0.082, 0.075, 0.055])
-    F.FACE, F.FACE_R = np.array([0.0, -0.345, 0.742]), np.array([0.07, 0.078, 0.078])
-    F.SNOUT, F.SNOUT_R = np.array([0.0, -0.405, 0.672]), np.array([0.05, 0.058, 0.05])
-    F.LEG_X, F.LEG_Y, F.HIP, F.LEG_R = 0.105, (-0.18, 0.2), 0.36, 0.036
-    F.EYE_D = unit(0.6, -0.62, 0.36)
-    F.EYE_HALF = (0.026, 0.024)
-    F.EYE_LID = 0.44
-    F.BELL_H = 0.09
-    F.VOXEL = 0.0088
-    return F
+# ==== weaving ====================================================================================================================
+def woven(u, s, w, period):
+    """The turcana's own weave: a red ground between two dark selvedges, black lozenges with a pale heart, a pale fleck between
+    them. u across (-1 to 1), s how far along in metres, w half the band's width."""
+    x, c = np.abs(u), np.tile(srgb(RED), (len(u), 1)); y = np.abs(((s / period) % 1.0) - 0.5) * 2                       # y 0 at a lozenge's middle, 1 between two
+    d = x / 0.74 + y / 0.72; c = mix(c, BLACK, smoothstep(0.04, -0.04, d - 1)); c = mix(c, RED, smoothstep(0.04, -0.04, d - 0.62)); c = mix(c, CREAM, smoothstep(0.05, -0.05, d - 0.34))
+    e = x / 0.3 + (1 - y) / 0.17; c = mix(c, CREAM, smoothstep(0.08, -0.08, e - 1)); return mix(c, BLACK, smoothstep(0.82, 0.88, x))
 
 
-def front_clear(a):
-    """The locks leave the chest and the front legs open."""
-    return math.sin(a) < -0.9
+def band(k, name, P, N, w, bone="body", period=0.074, thick=0.007, across=13, share=None, look=woven, step=0.0085, s0=0.0):
+    """A woven band along places P with its face turned to N, w half its width, its pattern worked into its points."""
+    L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); n = max(int(L[-1] / step), 6); s = np.linspace(0, L[-1], n)
+    P = np.stack([np.interp(s, L, P[:, i]) for i in range(3)], 1); N = np.stack([np.interp(s, L, N[:, i]) for i in range(3)], 1); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
+    A = np.cross(T, N); A /= np.linalg.norm(A, axis=1, keepdims=True); N = np.cross(A, T); u = np.linspace(-1, 1, across); G = P[:, None] + A[:, None] * (u * w)[None, :, None] + N[:, None] * (thick * (1 - 0.35 * u ** 4))[None, :, None]
+    B = P[:, None] + A[:, None] * (np.array([-1.0, 0, 1]) * w)[None, :, None] - N[:, None] * thick * 0.3; V = np.concatenate([G.reshape(-1, 3), B.reshape(-1, 3)]); o = n * across; F = []
+    for i in range(n - 1):
+        F += [[i * across + j, i * across + j + 1, (i + 1) * across + j + 1, (i + 1) * across + j] for j in range(across - 1)] + [[o + i * 3 + j, o + (i + 1) * 3 + j, o + (i + 1) * 3 + j + 1, o + i * 3 + j + 1] for j in range(2)]
+        F += [[i * across, (i + 1) * across, o + (i + 1) * 3, o + i * 3], [i * across + across - 1, o + i * 3 + 2, o + (i + 1) * 3 + 2, (i + 1) * across + across - 1]]
+    for i, t in ((0, 1), (n - 1, -1)):
+        r = [i * across + j for j in range(across)]; b = [o + i * 3 + j for j in range(3)]; F.extend([f[::t] for f in ([r[j + 1], r[j], b[0 if j < across // 2 else 2]] for j in range(across - 1))] + [[r[across // 2], b[0], b[1]][::t], [r[across // 2], b[1], b[2]][::t]])
+    C = np.concatenate([look(np.tile(u, n), np.repeat(s + s0, across), w, period), np.tile(srgb(REDD), (n * 3, 1))]); tint(k, name, outward((V, F)), C, bone, share=share, surface="cloth"); return P, T, A, N
 
 
-def horn(k, F):
-    """A great ram's horn from the crown: up and back, round down behind the ear and forward under it, the tip flicked
-    out. Authored on +X, mirrored."""
-    centre = np.array([0.0, -0.24, 0.76])
-    pts, n = [], 18
+def tassel(k, name, p, d, a, w, L, bone="body", share=None, n=4):
+    """A band's fringe: n thick red strands from its end p along d, spread across a, each under a dark knot."""
+    d, a = unit(*d), unit(*a); f = np.cross(d, a); S, C = [], []
     for i in range(n):
-        t = i / (n - 1)
-        a = -1.15 + t * 0.86 * 2 * math.pi
-        rr = 0.088 - 0.036 * t
-        x = 0.05 + 0.16 * t + 0.07 * t ** 3
-        pts.append(centre + np.array([x, rr * math.sin(a), rr * math.cos(a)]))
-    radii = list(np.linspace(0.036, 0.011, n))
-    k.add("horn", outward(tube(pts, radii, seg=18, per=4)), HORN, "head", fuse=False, mirror=True, surface="shell")
-    # ridges across it, a few darker bands
-    P = np.array(pts)
-    for j, i in enumerate(()):          # ridges read as a pipe's joints at the game's size: none
-        d = P[i + 1] - P[i - 1]
-        k.add(f"hornridge{j}", ring_band(P[i], d, radii[i] + 0.0015, 0.012, thick=0.004), HORN_DARK, "head",
-              fuse=False, mirror=True, surface="shell")
+        x = (i / (n - 1) * 2 - 1); q = np.array(p, float) + a * x * w * 0.72; g = w * 0.95 / n
+        for shp, c in ((ell(q, (g * 1.25,) * 3, sub=2), BLACK), (tress([q, q + d * L * 0.4 + a * x * w * 0.1, q + d * L * (0.94 + 0.06 * (i % 2)) + a * x * w * 0.26], [g * 0.9, g * 1.25, g * 1.05], f, 0.8, seg=8, per=3)[0], RED if i % 2 else "#96293A")):
+            S.append(outward(shp)); C.append(np.tile(srgb(c), (len(shp[0]), 1)))
+    tint(k, name, lu.mu.join(S), np.concatenate(C), bone, share=share, surface="cloth")
 
 
-def tassel(k, name, top, bone="body", length=0.075, colour=RED, knot=STRIPE):
-    """A tassel hanging from top: a knot and a fringe widening down."""
-    top = np.array(top, float)
-    k.add(name + "knot", outward(ell(top, (0.017, 0.017, 0.015), sub=3)), knot, bone, fuse=False, surface="cloth")
-    ring = []
-    for j in range(8):
-        a = 2 * math.pi * j / 8
-        ring.append(top + np.array([0.012 * math.cos(a), 0.012 * math.sin(a), -0.008]))
-        ring.append(top + np.array([0.024 * math.cos(a), 0.024 * math.sin(a), -length]))
-    k.add(name, hull(ring), colour, bone, fuse=False, surface="cloth")
+# ==== the ewe ====================================================================================================================
+# Skeleton: body (0, 0.02, 0.5), head (0, -0.27, 0.6), ears (+-0.06, -0.35, 0.75), legs (+-0.11, -0.18 and 0.2, 0.32).
+T = ie.Turn(YAW)
+low = lambda P: smoothstep(0.3, 0.02, P[:, 2])
+SHARE = lambda P: {"body": 1 - 0.8 * low(P), "root": 0.8 * low(P)}
 
 
-def ribbon(k, F, name, y, tilt, ends_at, width=0.062):
-    """A red embroidered ribbon over the back from flank to flank, hanging down each side to a tassel, a dark stripe
-    of its pattern along its middle. y: where it crosses the spine; tilt: how far back each hanging end runs."""
-    c, R = F.BODY, F.BODY_R
-    k_ = math.sqrt(max(0.1, 1 - ((y - c[1]) / R[1]) ** 2))
-    rx, rz = R[0] * k_ + 0.03, R[2] * k_ + 0.03
-    side_z = c[2]
-    # the path: a half ellipse over the back, then straight down each flank
-    P, N = [], []
-    for s in np.linspace(-1, 1, 41):
-        ph = s * math.pi / 2
-        P.append([math.sin(ph) * rx, y, side_z + math.cos(ph) * rz]); N.append([math.sin(ph), 0, math.cos(ph)])
-    for side in (-1, 1):
-        drop = []
-        for t in np.linspace(0.05, 1, 14):
-            z = side_z - (side_z - ends_at) * t
-            drop.append(([side * (rx + 0.022 * t), y + tilt * t, z], [side, 0, 0]))
-        if side < 0:
-            P = [p for p, _ in drop[::-1]] + P; N = [n for _, n in drop[::-1]] + N
-        else:
-            P += [p for p, _ in drop]; N += [n for _, n in drop]
-    P, N = np.array(P), np.array(N, float)
-    L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); L /= L[-1]
-    def along(u, lift, w):
-        def at(uu, vv):
-            p = np.stack([np.interp(uu, L, P[:, j]) for j in range(3)], -1)
-            nrm = np.stack([np.interp(uu, L, N[:, j]) for j in range(3)], -1)
-            nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
-            across = np.cross(nrm, np.array([1.0, 0, 0]))
-            bad = np.linalg.norm(across, axis=-1) < 0.3
-            across[bad] = np.array([0, 1.0, 0])
-            across /= np.linalg.norm(across, axis=-1, keepdims=True)
-            across *= np.sign(across[..., 1:2] + 1e-9)
-            return p + nrm * lift + across * ((vv - 0.5) * w)[..., None]
-        return at
-    k.add(name, outward(sheet(along(None, 0.0, width), 90, 3, 0.008)), RED, "body", fuse=False, surface="cloth")
-    k.add(name + "stripe", outward(sheet(along(None, 0.006, width * 0.42), 90, 3, 0.006)), STRIPE, "body", fuse=False,
-          surface="cloth")
-    for side, end in ((-1, P[0]), (1, P[-1])):
-        tassel(k, f"{name}tassel{'L' if side < 0 else 'R'}", end + np.array([0, 0, -0.004]))
+def head_frame(k):
+    return lu.Frame(k, T(0.0, -0.335, 0.775), 0.077, yaw=-17, pitch=-6)
 
 
-def turcanica(src, out_path):
-    F = frame()
-    k = Kit(src, coat="fur")
-    # --- the body of wool, ringlets from the spine to the ground, flaring out at the foot ------------------------
-    la.wool(k, "wool", F.BODY, F.BODY_R, "body", col=WOOL, n=30, puff=0.06, sink=0.036, seed=5,
-            skip=lambda d: d[2] < -0.1)
-    tips = []
-    la.hanging_locks(k, F, n=34, top=0.5, bottom=0.03, r=0.036, seed=3, flare=0.075, skip=front_clear, segs=9,
-                     wave=0.016, ends=tips)
-    la.hanging_locks(k, F, name="upper", n=26, top=0.63, bottom=0.22, r=0.032, seed=8, flare=0.03, skip=front_clear,
-                     segs=7, wave=0.014)
-    k.add("tail", ell((0.0, 0.33, 0.5), (0.06, 0.05, 0.07)), WOOL, "body")
-    k.paint(lambda P: inside(P[:, 2] - 0.075, 0.025), TIP, on=["lock"])
-    k.paint(lambda P: inside(P[:, 2] - 0.34, 0.05) * inside(0.08 - P[:, 2], 0.03) * 0.4, WOOL_SHADE, on=["lock", "wool"])
+CAP = (0, 0.1, 0.72)                                 # the topknot's middle in the head's own measures (the Tale Form's crown stands on it)
 
-    # --- the ruff round neck and chest, the topknot on the crown ---------------------------------------------------
-    la.wool(k, "ruff", F.RUFF, F.RUFF_R, "head", col=WOOL, n=26, puff=0.05, sink=0.026, seed=13,
-            skip=lambda d: d[1] < -0.5 and d[2] > 0.2)
-    for i, x in enumerate((-0.09, -0.045, 0.0, 0.045, 0.09)):
-        k.add(f"chestlock{i}", tube([(x, -0.3, 0.6), (x * 1.1, -0.33, 0.48), (x * 1.15, -0.31, 0.3)],
-                                    [0.04, 0.034, 0.024]), WOOL if i % 2 else WOOL_SHADE, "head")
-    k.add("chest", ell((0.0, -0.24, 0.38), (0.12, 0.09, 0.13)), WOOL, "body")
-    la.wool(k, "cap", F.CAP, F.CAP_R, "head", col=WOOL, n=14, puff=0.034, sink=0.016, seed=17,
-            skip=lambda d: d[1] < -0.55 and d[2] < 0.3)
 
-    # --- the long black face, the muzzle forward and down -------------------------------------------------------
-    k.add("face", ell(F.FACE, F.FACE_R), FACE, "head")
-    k.add("snout", ell(F.SNOUT, F.SNOUT_R), FACE, "head")
-    k.add("bridge", tube([F.FACE + np.array([0, -0.03, 0.01]), F.SNOUT + np.array([0, -0.01, 0.01])], [0.058, 0.046]),
-          FACE, "head")
-    k.paint(lambda P: inside(np.linalg.norm((P - F.FACE) / (F.FACE_R * 1.03), axis=1) - 1, 0.002)
-            * inside(P[:, 1] + 0.33, 0.004), FACE)
-    la.nose(k, F, half=(0.028, 0.03))
+def add_wool(k, tones):
+    put = lambda V: T.put((V, 0))[0]
+    rows = [(0, 0.06, 0.655, 0.012, 0.21, 0.22), (0, 0.06, 0.648, 0.07, 0.255, 0.26), (0, 0.06, 0.6, 0.135, 0.29, 0.29), (0, 0.055, 0.52, 0.176, 0.305, 0.31), (0, 0.05, 0.4, 0.196, 0.31, 0.325), (0, 0.05, 0.26, 0.207, 0.31, 0.342),
+            (0, 0.05, 0.14, 0.222, 0.31, 0.378), (0, 0.05, 0.05, 0.255, 0.32, 0.45), (0, 0.05, 0.022, 0.31, 0.33, 0.54)]
+    def hem(a):
+        c = math.cos(math.radians(a)); return 0.985 if c < -0.55 else 0.86 if c < -0.3 else 0.76
+    j = np.random.RandomState(4)
+    L = fall(30, 0.0, lambda a: min(hem(a) + j.uniform(-0.06, 0.04), 1.0), 0.05, 0.025, 3, wave=(0.009, 0.015), long=(0.15, 0.2), tip=0.12, end=0.8, curl=(-0.05, 0.05))
+    L += fall(18, 0.0, lambda a: hem(a) * j.uniform(0.6, 0.82), 0.045, 0.022, 5, a0=6, a1=366, over=0.013, wave=(0.011, 0.018), long=(0.14, 0.19), tip=0.12, end=0.85, lean=(-0.03, 0.03), curl=(-0.05, 0.05))
+    L += fall(11, 0.0, (0.34, 0.5), 0.045, 0.021, 8, a0=15, a1=375, over=0.025, wave=(0.01, 0.017), long=(0.14, 0.19), tip=0.12, end=0.85, lean=(-0.04, 0.04))
+    coat = Fleece(rows, L, nu=204, nv=64, qmin=0.62, put=put, tones=tones, occ=0.026, low=0.3).lay(k, "fleece", "body", share=SHARE)
+    # from the neck: long strands down over the shoulders to the ground, shorter before the breast, shortest on the back
+    rows = [(0, -0.265, 0.8, 0.03, 0.03, 0.03, 0), (0, -0.268, 0.775, 0.09, 0.07, 0.085, 10), (0, -0.272, 0.7, 0.13, 0.108, 0.13, 14), (0, -0.265, 0.6, 0.164, 0.128, 0.15, 12), (0, -0.25, 0.46, 0.196, 0.142, 0.165, 8), (0, -0.235, 0.3, 0.216, 0.15, 0.17, 4),
+            (0, -0.23, 0.15, 0.235, 0.155, 0.175, 0), (0, -0.23, 0.05, 0.28, 0.17, 0.18, 0), (0, -0.23, 0.024, 0.35, 0.2, 0.19, 0)]
+    def end(a):
+        c = math.cos(math.radians(a)); return 0.7 if c > 0.72 else 0.8 if c > 0.5 else 0.985 if c > -0.12 else 0.74 if c > -0.5 else 0.42
+    L = fall(22, 0.0, lambda a: end(a) + j.uniform(-0.04, 0.012), 0.051, 0.026, 11, wave=(0.011, 0.018), long=(0.15, 0.2), tip=0.13, end=0.85, curl=lambda a: 0.07 * (1 if math.sin(math.radians(a)) > 0 else -1) * (1 if math.cos(math.radians(a)) > 0.2 else -1))
+    L += fall(13, 0.0, lambda a: end(a) * j.uniform(0.56, 0.8), 0.045, 0.022, 13, a0=10, a1=370, over=0.014, wave=(0.012, 0.019), long=(0.15, 0.19), tip=0.12, end=0.85, lean=(-0.03, 0.03), curl=(-0.05, 0.05))
+    # the curls at the throat, short and round
+    L += [Lock(a, 0.0, q, 0.036, 0.024, over=0.03, wave=0.004, long=0.1, tip=0.035, end=0.5, tone=t) for a, q, t in ((-62, 0.24, 0.3), (-40, 0.27, -0.4), (-20, 0.31, 0.5), (0, 0.33, 0.0), (20, 0.31, -0.5), (40, 0.27, 0.4), (62, 0.24, -0.2))]
+    nod = lambda P: 0.6 * smoothstep(0.5, 0.74, P[:, 2])
+    neck = Fleece(rows, L, nu=154, nv=68, qmin=0.36, put=put, tones=tones, occ=0.026, low=0.25)
+    neck.lay(k, "mane", "body", share=lambda P: {"head": nod(P), "body": (1 - nod(P)) * (1 - 0.8 * low(P)), "root": 0.8 * low(P)})
+    return coat, neck
 
-    # --- ears straight out sideways, the great horns over them ------------------------------------------------
-    la.ears(k, F, (0.118, -0.34, 0.75), (0.06, 0.018, 0.026), (0, 10, -12))
-    horn(k, F)
 
-    # --- the embroidered ribbons over the back --------------------------------------------------------------------
-    ribbon(k, F, "ribbon0", -0.12, 0.07, 0.24)
-    ribbon(k, F, "ribbon1", 0.04, 0.08, 0.2)
-    ribbon(k, F, "ribbon2", 0.2, 0.07, 0.24)
-
-    # --- the red collar at the throat, the bell and its two tassels -----------------------------------------------
-    axis = unit(0, -0.45, 0.89)
-    cc = np.array([0, -0.27, 0.6])
-    k.add("collar", ring_band(cc, axis, 0.128, 0.032, thick=0.012), RED, "head", fuse=False, surface="cloth")
-    k.add("collarstripe", ring_band(cc, axis, 0.135, 0.012, thick=0.006), STRIPE, "head", fuse=False, surface="cloth")
-    front = cc + unit(0, -0.89, -0.45) * 0.13
-    la.bell(k, front + np.array([0, -0.01, -0.006]), (0, -0.2, -1), F.BELL_H, bone="head", band=RED)
+def add_bands(k, coat, neck):
+    for i, (a, q, w) in enumerate(((66, 0.66, 0.03), (96, 0.62, 0.031), (128, 0.68, 0.029))):
+        for_ = lambda s, z, l: coat.at(a if s > 0 else 360 - a, z, l, soft=6)
+        z = np.linspace(q, 0.02, 40); P = np.concatenate([for_(1, z, 0.006), for_(-1, z[::-1], 0.006)])
+        for _ in range(6):
+            P[1:-1] = (P[:-2] + P[1:-1] * 2 + P[2:]) / 4
+        M = T(0, 0.05, 0.42); N = P - M; N[:, :2] -= np.outer((N[:, :2] @ T.way(0, 1, 0)[:2]), T.way(0, 1, 0)[:2]) * 0.8; N /= np.linalg.norm(N, axis=1, keepdims=True)
+        P = P + N * 0.004; p, t, A, n = band(k, f"band{i}", P, N, w, share=SHARE)
+        for e, s in ((0, -1), (-1, 1)):
+            tassel(k, f"band{i}tassel{s}", p[e] + t[e] * s * 0.008 + n[e] * 0.004, t[e] * s + (0, 0, -0.6), A[e], w, 0.07, share=SHARE)
+    # the collar, its two hanging ends, the bell between them
+    a = np.linspace(-66, 66, 34); P = neck.at(a, 0.335 - 0.1 * np.abs(a / 66) ** 1.7, 0.004, soft=5) ; N = P - T(0, -0.24, 0.58); N /= np.linalg.norm(N, axis=1, keepdims=True)
+    P -= N * (0.03 * np.abs(a / 66) ** 4)[:, None]; hang = lambda V: {"head": np.full(len(V), 0.35), "body": np.full(len(V), 0.65)}
+    band(k, "collar", P, N, 0.021, period=0.052, share=hang); m = P[17]; f = T.way(0, -1, 0.0); x = T.way(1, 0, 0)
     for s in (1, -1):
-        tassel(k, "neck" + ("R" if s > 0 else "L"), front + np.array([0.062 * s, 0.01, -0.01]), bone="head",
-               length=0.085)
+        q = m + x * s * 0.044 + f * 0.012; Q = np.array([q + (0, 0, 0.004), q + x * s * 0.012 + f * 0.012 - (0, 0, 0.05), q + x * s * 0.02 + f * 0.008 - (0, 0, 0.115)]); Q = spline(Q, per=8)
+        p, t, A, n = band(k, f"end{s}", Q, np.tile(unit(*(f + x * s * 0.15)), (len(Q), 1)), 0.023, period=0.056, share=hang); tassel(k, f"end{s}tassel", p[-1] + t[-1] * 0.006, t[-1], A[-1], 0.023, 0.05, share=hang)
+    c = m + f * 0.034 + (0, 0, -0.012); la.bell(k, "bell", c, unit(*(f * 0.1 + (0, 0, -1))), 0.1, 0.043, "body", share=hang)
+    R = [c + unit(*(f * 0.1 + (0, 0, -1))) * 0.052 + (x * math.sin(t) + f * math.cos(t)) * 0.0335 for t in np.linspace(0, 2 * math.pi, 40)]
+    band(k, "bellband", np.array(R), np.array([p - c + (0, 0, 0.052) for p in R]), 0.013, period=0.034, thick=0.004, across=11, share=hang)
 
-    # --- the legs ----------------------------------------------------------------------------------------------
-    la.legs(k, F)
 
-    k.build(voxel=F.VOXEL, smooth=4, band=0.005, wband=0.05)
-    k.eye_states(la.eyes(k, F, F.FACE, F.FACE_R, F.EYE_D, F.EYE_HALF, F.EYE_LID))
-    k.export(out_path)
+def add_head(k, F, tones):
+    F.add("skull", ell((0, 0.05, 0.05), (0.9, 1.0, 1.0)), la.FACE)
+    F.add("neck", tube([(0, 0.4, -0.3), (0, 1.0, -1.4)], [0.8, 1.0]), la.FACE)
+    F.add("face", loft([((0, -0.3, 0.12), 0.82, 0.95, 0.55), ((0, -0.72, -0.18), 0.66, 0.78, 0.46), ((0, -1.12, -0.55), 0.53, 0.58, 0.4), ((0, -1.42, -0.88), 0.49, 0.46, 0.36), ((0, -1.58, -1.08), 0.42, 0.36, 0.28)], (0, -0.55, 0.8)), la.FACE)
+    F.add("jaw", ell((0.36, -0.36, -0.55), (0.38, 0.5, 0.5), rot=(35, 0, 0)), la.FACE, both=True)
+    F.add("brow", ell((0.52, -0.62, 0.36), (0.3, 0.26, 0.14), rot=(0, 14, 0)), la.FACE, both=True)
+    F.add("lip", ell((0.19, -1.52, -1.24), (0.26, 0.25, 0.19)), la.FACE2, both=True)
+    F.add("chin", ell((0, -1.36, -1.38), (0.25, 0.24, 0.15)), la.FACE2)
+    fur = lu.Fur(k, VOXEL, SMOOTH, 1)
+    F.add("nose", outward(ell((0, -1.8, -1.02), (0.24, 0.1, 0.13), sub=3, deform=lambda V: V * np.stack([1 + 0.5 * V[:, 2], np.ones(len(V)), np.ones(len(V))], 1))), la.NOSE, fuse=False, surface="skin")
+    la.lips(k, F, fur.tree, split=(-1.18, -1.27, -1.36), line=((0.0, -1.36), (0.14, -1.42), (0.3, -1.4), (0.44, -1.28)))
+    for s in (1, -1):
+        b = "earR" if s > 0 else "earL"; n = F.way((s * 0.05, -0.85, 0.45))
+        A = [(s * x, y, z) for x, y, z in ((0.8, 0.12, 0.2), (1.25, 0.02, 0.16), (1.75, -0.08, -0.02), (2.2, -0.12, -0.3))]
+        k.add(f"ear{s}", tress([F.at(p) for p in A], [q * F.g for q in (0.2, 0.36, 0.38, 0.03)], n, 0.4, seg=14)[0], la.FACE, b, fuse=False)
+        k.add(f"earin{s}", tress([F.at(p) + n * 0.075 * F.g for p in A], [q * F.g for q in (0.1, 0.22, 0.23, 0.01)], n, 0.42, seg=12)[0], la.EARIN, b, fuse=False)
+        P = [(s * x, y, z) for x, y, z in ((0.45, 0.1, 0.9), (0.9, 0.22, 1.46), (1.65, 0.34, 1.78), (2.42, 0.32, 1.5), (2.88, 0.08, 0.86), (3.28, -0.18, 0.36), (3.95, -0.3, 0.24), (4.6, -0.26, 0.42), (5.0, -0.2, 0.62))]
+        la.ram(k, f"horn{s}", [F.at(p) for p in P], [q * F.g for q in (0.44, 0.48, 0.47, 0.43, 0.37, 0.3, 0.21, 0.12, 0.03)], "head", rings=17, upto=0.82)
+    # curls on the crown, three falls of them, the lowest over the brow
+    x, y, z = CAP; rows = [(0, y, 1.5, 0.08, 0.08, 0.08), (0, y, 1.46, 0.4, 0.42, 0.42), (0, y, 1.26, 0.76, 0.82, 0.8), (0, y, 0.92, 0.92, 1.0, 0.98), (0, y, 0.52, 0.94, 1.02, 1.05), (0, y, 0.1, 0.9, 0.95, 1.05)]
+    L = [Lock(a + d, q0, q, 0.31, 0.3, over=o, tip=0.3, end=0.5, tone=t, wave=0.05, long=0.9) for n, q0, q, o, d in ((9, 0, 0.78, 0.0, 0), (8, 0, 0.53, 0.14, 22), (5, 0, 0.27, 0.26, 10)) for a, t in ((360 * i / n, (i * 0.7) % 1.6 - 0.8) for i in range(n))]
+    Fleece(rows, L, nu=108, nv=40, qmin=0.6, put=lambda V: V * F.g @ F.M.T + F.c, tones=tones, occ=0.2, low=0.1, line=0.8).lay(k, "curls", "head")
+
+
+def turcanica(src, out, tones=la.WOOL, own=None):
+    """The ewe, her fleece in tones; own(k, F) adds a form's own things (F the head's frame)."""
+    k = Kit(src, coat="fur")
+    for s, b, fy, hy in ((1, "R", 0.03, -0.02), (-1, "L", -0.035, 0.03)):
+        for tag, y, d in (("leg", -0.235, fy), ("hind", 0.19, hy)):
+            la.leg(k, T, f"{tag}{b}", s, [(0.105, y, 0.36, 0.05, 0.06, 0.06), (0.106, y + d * 0.4, 0.26, 0.042, 0.047, 0.05), (0.107, y + d * 0.7, 0.19, 0.036, 0.041, 0.04), (0.108, y + d * 0.9, 0.12, 0.031, 0.034, 0.035), (0.108, y + d, 0.068, 0.034, 0.036, 0.037)], 0.044, (0.108, y + d), f"{tag}{b}", h=0.056, tufts=False)
+    F = head_frame(k)
+    add_head(k, F, tones)
+    coat, neck = add_wool(k, tones)
+    add_bands(k, coat, neck)
+    if own:
+        own(k, F)
+    la.build(k, None, voxel=VOXEL, smooth=SMOOTH, band=0.004, wband=0.03)
+    lu.eyes(k, F, (0.56, -0.76, 0.06), (0.72, -0.68, 0.16), (0.33, 0.29), ie.ALMOND, la.black_eye("#C6988A", "#8A6052"), la.FACE, la.LINE, up=(0, 0, 1), line=0.18, lift=0.0042)
+    k.export(out)
 
 
 if __name__ == "__main__":

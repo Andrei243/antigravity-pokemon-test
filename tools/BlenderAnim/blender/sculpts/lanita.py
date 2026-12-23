@@ -1,235 +1,271 @@
-# Lanita sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Lanita (Carpathia No. 10023) sculpted from nothing on the skeleton and clips of the game's own export of it:
 #   blender --background --factory-startup --python sculpts/lanita.py -- <the export's Lanita.glb> <out.glb>
+# From its picture (docs/art/reference/gemini/carpathia/10023-Lanita.jpg) and its brief (CP-dex-1-plateau.md, 23): a small
+# mountain lamb under a fleece too long for it. The wool parts along its back and hangs down flank, rump and breast in
+# broad waved locks that end in round tongues, a second fall of it from neck to shoulders, a mop whose fringe hangs to
+# the eyes; a round black face with a soft muzzle, eyes half under the fringe; black ears that hang out sideways and a
+# small ringed horn curled over each; a bronze sheep bell at the throat; four short black legs, shaggy at the hoof.
 #
-# The design, from its picture (docs/art/reference/gemini/carpathia/10023-Lanita.jpg) and brief (CP-dex-1-plateau,
-# 23): a small mountain lamb that is mostly a barrel of long, hanging, wavy cream wool, its belly low; a mop of the
-# same wool over its crown with a fringe hanging over the brow, cutting the top of its eyes; the face black, a short
-# round muzzle, a small grey nose and a little smile; black ears hanging out sideways under the mop, a tiny dark
-# curled horn above and behind each; a dark collar under the chin with a bronze bell hanging from it; four short
-# thick black legs with dark hooves under the wool.
-# Reference ratios (the picture): the wool 0.83 of the height tall, its length about the height; the head with its
-# mop 0.42 of the height tall and 0.75 of the body's width; the black face 0.19 of the height; the legs showing 0.17
-# of the height and 0.09 of it thick; the bell 0.12 of the height.
-#
-# Written to be grown from (turcanica.py imports it with sibling("lanita")): the frame is a namespace, the legs, the
-# hanging locks, the bell, the ears, the nose and the eyes are functions of it; the build is under __main__.
+# The lot's fleece is here, for Turcanica, Dochita, Babadochia and Mascaron through sibling("lanita"): Fleece, one closed
+# skin over rows of rings on which locks are raised as a relief and coloured by their depth, so that wool reads by a few
+# long creases and by its hem and never by loose sheets. Also leg, bell, ram (a ringed horn) and black_eye.
 import os, sys, math
-from types import SimpleNamespace
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, lathe, ring_band, srgb, inside, unit, eye_look, args, outward, polygon, \
-    sibling
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, lathe, srgb, smoothstep, unit, spline, outward, sibling, args
 
-mp = sibling("mareep")
-wool = mp.wool
-curve = mp.curve
+ie = sibling("iepurel")
+lu, mu = ie.lu, ie.lu.mu
+Frame, loft, mix, tint, build, tress = lu.Frame, lu.loft, lu.mix, lu.mu.tint, lu.build, lu.mu.tress
 
-# --- the line's colours --------------------------------------------------------------------------------------------
-WOOL, WOOL_SHADE = "#EEE5CD", "#D9CAA6"
-FACE = "#2C2A2D"
-LEG, HOOF = "#2E2B2E", "#5A524C"
-HORN = "#4A4547"
-NOSE, MOUTH = "#55504F", "#77706C"
-COLLAR = "#4A382E"
-BRONZE, BRONZE_DARK, BELL_MOUTH = "#B07E4C", "#7A5634", "#2E2218"
-WHITE, IRIS, PUPIL = srgb("#F4EFE6"), srgb("#6E4C34"), srgb("#161214")
-GLINT = srgb("#FFFFFF")
-SHUT_LINE = srgb("#A49C96")           # a light line on the black face for the closed states
+# the wool: its light, its half tone low on the flanks, its shade beside a crease, the crease itself
+WOOL = ("#F0E8D3", "#E3D6BA", "#CDBB99", "#9C8765")
+FACE, FACE2, LEG, HOOF = "#2F2D31", "#3D3A3E", "#2C2A2D", "#5C524C"
+HORN, HORND, EARIN, NOSE, LINE = "#575053", "#2B282A", "#4A4246", "#625A5C", "#7C7470"
+BRONZE, BRONZE2, BELLIN, STRAP = "#A9774A", "#C99761", "#33241A", "#4A3A30"
 
 
-def on_ell(c, r, d):
-    """The point of an ellipsoid (centre c, radii r, unturned) along the direction d from its centre, and its normal."""
-    d = unit(*d)
-    c, r = np.array(c, float), np.array(r, float)
-    p = c + d / math.sqrt(((d / r) ** 2).sum())
-    n = (p - c) / r ** 2
-    return p, n / np.linalg.norm(n)
-
-
-def frame():
-    """Lanita's frame (joints: body (0, 0.01, 0.28), head (0, -0.15, 0.32), ears (+-0.07, -0.2, 0.34), legs
-    (+-0.075, -0.1 / 0.1, 0.17))."""
-    F = SimpleNamespace()
-    F.BODY, F.BODY_R = np.array([0.0, 0.025, 0.27]), np.array([0.158, 0.205, 0.15])
-    F.MOP, F.MOP_R = np.array([0.0, -0.165, 0.39]), np.array([0.118, 0.11, 0.1])
-    F.FACE, F.FACE_R = np.array([0.0, -0.232, 0.345]), np.array([0.07, 0.066, 0.068])
-    F.SNOUT, F.SNOUT_R = np.array([0.0, -0.282, 0.318]), np.array([0.05, 0.042, 0.042])
-    F.LEG_X, F.LEG_Y, F.HIP, F.LEG_R = 0.075, (-0.1, 0.1), 0.17, 0.026
-    F.EYE_D = unit(0.52, -0.78, 0.3)
-    F.EYE_HALF = (0.022, 0.02)
-    F.EYE_LID = 0.36                   # the fringe's cut over the eye, in v
-    F.LOCKS, F.LOCK_TOP, F.LOCK_BOTTOM, F.LOCK_R = 26, 0.25, 0.1, 0.03
-    F.BELL_H = 0.052
-    F.VOXEL = 0.0055
-    return F
-
-
-# --- the parts -------------------------------------------------------------------------------------------------------
-def hanging_locks(k, F, name="lock", bone="body", n=None, top=None, bottom=None, r=None, seed=3, flare=0.0,
-                  skip=None, colours=(WOOL, WOOL, WOOL_SHADE), segs=5, wave=0.012, ends=None):
-    """Long wavy locks hanging from round the body's middle to near the ground, fused into a skirt of wool. flare
-    swings their ends out; skip(angle) leaves a place clear (the chest under a face)."""
-    n = n or F.LOCKS; top = F.LOCK_TOP if top is None else top
-    bottom = F.LOCK_BOTTOM if bottom is None else bottom; r = r or F.LOCK_R
-    rs = np.random.RandomState(seed)
-    c, R = F.BODY, F.BODY_R
-    for i in range(n):
-        a = 2 * math.pi * (i + rs.uniform(-0.2, 0.2)) / n
-        if skip is not None and skip(a):
+# ==== the fleece =================================================================================================================
+def smooth2(A, ru, rv, closed=True):
+    """A grid averaged over a window ru by rv cells, round the ring and down it."""
+    for r, ax in ((ru, 0), (rv, 1)):
+        r = int(round(r))
+        if r < 1:
             continue
-        dx, dy = math.cos(a), math.sin(a)
-        k_ = math.sqrt(max(0.05, 1 - ((top - c[2]) / R[2]) ** 2))
-        root = c + np.array([dx * R[0] * k_ * 0.96, dy * R[1] * k_ * 0.96, top - c[2]])
-        out = np.array([dx, dy, 0.0])
-        end_z = bottom + rs.uniform(-0.006, 0.01)
-        pts = []
-        for t in np.linspace(0, 1, segs):
-            z = root[2] + (end_z - root[2]) * t
-            wave_ = wave * math.sin(t * 2.6 * math.pi + i) + flare * t ** 1.6
-            pts.append(root + out * (0.012 * t + wave_) + np.array([0, 0, z - root[2]]))
-        rr = r * rs.uniform(0.9, 1.1)
-        prof = np.interp(np.linspace(0, 1, segs), np.linspace(0, 1, 5), [1, 1.02, 0.96, 0.86, 0.7]) * rr
-        k.add(f"{name}{i}", tube(pts, list(prof)), colours[i % len(colours)], bone)
-        if ends is not None:
-            ends.append((pts[-1], out))
+        B = np.concatenate([A[-r:], A, A[:r]]) if ax == 0 and closed else np.concatenate([A[:, :1]] * r + [A] + [A[:, -1:]] * r, 1)
+        c = np.cumsum(np.insert(B, 0, 0, axis=ax), axis=ax); n = 2 * r + 1
+        A = (c[n:] - c[:-n]) / n if ax == 0 else (c[:, n:] - c[:, :-n]) / n
+    return A
 
 
-def legs(k, F, color=LEG, hoof=HOOF):
-    """Four short thick black legs under the wool, a darker cloven hoof at each foot."""
-    r = F.LEG_R
-    for y, bone in ((F.LEG_Y[0], "leg{s}"), (F.LEG_Y[1], "hind{s}")):
-        x = F.LEG_X
-        k.add("leg" + bone[:4], tube([(x, y, F.HIP), (x + 0.002, y - 0.003, r * 1.2)], [r * 1.05, r]), color, bone,
-              mirror=True)
-        hh = r * 0.75
-        k.add("hoof" + bone[:4], ell((x + 0.002, y - 0.006, hh * 0.55), (r * 1.08, r * 1.18, hh * 0.62)), hoof, bone,
-              mirror=True)
-        def band(P, x=x, y=y):
-            return inside(P[:, 2] - hh, 0.0015) * inside(np.abs(np.abs(P[:, 0]) - x) - r * 1.5, 0.002) \
-                * inside(np.abs(P[:, 1] - y) - r * 1.6, 0.002)
-        k.paint(band, hoof)
+class Lock:
+    """One lock of wool: where round the ring it hangs (degrees: 0 the front, 90 the +X side, 180 behind), from q0 to q1 of
+    the way down, w half its width, h how thick, waved by wave over a length of long, drifting by lean on its way; round
+    (0.5) or drawn out (1) at its end, over the last tip of its length. over: how high it lies on the locks below."""
+
+    def __init__(self, a, q0, q1, w, h, over=0.0, wave=0.0, long=0.2, phase=0.0, lean=0.0, tip=0.09, end=0.55, tone=0.0, curl=0.0):
+        self.__dict__.update(locals())
 
 
-def ears(k, F, c, r, rot, bone="ear{s}"):
-    """Black ears hanging out to the sides (authored on +X)."""
-    k.add("ear", ell(c, r, rot=rot), FACE, bone, mirror=True)
-
-
-def curl_horn(k, F, centre, r0, r1, turns, thick0, thick1, start, out, name="horn", bone="head", colour=HORN):
-    """A small curled horn: a spiral round centre in the plane square to x, its radius r0 to r1, moving out along x
-    by out; start is the angle it leaves the head at (0 up, pi/2 back). Authored on +X, mirrored."""
-    pts = []
-    n = 14
+def fall(n, q0, q1, w, h, seed, a0=0.0, a1=360.0, jit=0.22, **kw):
+    """n locks set round the ring from a0 to a1 with a little chance in each. q0, q1, w, h: numbers, (low, high) or functions of
+    the angle."""
+    rs = np.random.RandomState(seed); L = []; step = (a1 - a0) / n
+    pick = lambda v, a: v(a) if callable(v) else rs.uniform(*v) if isinstance(v, tuple) else v
     for i in range(n):
-        t = i / (n - 1)
-        a = start + t * turns * 2 * math.pi
-        rr = r0 + (r1 - r0) * t
-        pts.append(np.array(centre) + np.array([out * t, rr * math.sin(a), rr * math.cos(a)]))
-    radii = list(np.linspace(thick0, thick1, n))
-    k.add(name, outward(tube(pts, radii, seg=14, per=4)), colour, bone, fuse=False, mirror=True, surface="shell")
+        a = a0 + (i + 0.5 + rs.uniform(-jit, jit)) * step
+        k = {x: pick(y, a) for x, y in kw.items()}
+        k.setdefault("phase", rs.uniform(0, 2 * math.pi)); k.setdefault("tone", rs.uniform(-1, 1))
+        L.append(Lock(a % 360, pick(q0, a), pick(q1, a), pick(w, a), pick(h, a), **k))
+    return L
 
 
-def bell(k, top, d, h, bone="body", name="bell", band=None):
-    """A bronze sheep bell hanging from top along d, h tall: a lip, a dark mouth under it and a clapper. band: a
-    colour for an embroidered band round its waist."""
-    d = unit(*d)
-    prof = [(0.0, 0.0), (0.3 * h, 0.0), (0.4 * h, 0.1 * h), (0.43 * h, 0.4 * h), (0.52 * h, 0.72 * h),
-            (0.66 * h, 0.93 * h), (0.7 * h, 1.0 * h), (0.6 * h, 1.0 * h), (0.5 * h, 0.88 * h), (0.0, 0.84 * h)]
-    k.add(name, lathe(top, d, prof, seg=36), BRONZE, bone, fuse=False, surface="metal")
-    k.add(name + "mouth", lathe(np.array(top) + d * 0.86 * h, d,
-                                [(0.0, 0.0), (0.5 * h, 0.0), (0.5 * h, 0.03 * h), (0.0, 0.03 * h)], seg=36),
-          BELL_MOUTH, bone, fuse=False, surface="metal")
-    k.add(name + "clapper", outward(ell(np.array(top) + d * 0.98 * h, (0.16 * h, 0.16 * h, 0.16 * h), sub=3)),
-          BRONZE_DARK, bone, fuse=False, surface="metal")
-    k.add(name + "loop", outward(ell(np.array(top) - d * 0.02 * h, (0.2 * h, 0.12 * h, 0.2 * h), sub=3)), BRONZE_DARK,
-          bone, fuse=False, surface="metal")
-    if band is not None:
-        k.add(name + "band", ring_band(np.array(top) + d * 0.6 * h, d, lambda v: 0.47 * h + 0.06 * h * v + 0.004 * h,
-                                       0.18 * h, thick=0.05 * h), band, bone, fuse=False, surface="cloth")
+class Fleece:
+    """A closed skin of wool over rows of rings, from the parting at its top to its hem: rows of (x, y, z, half width, reach to
+    the front, reach to the back, how many degrees the ring's front hangs), smooth from row to row. The locks are raised on it
+    as one relief, and the hem is cut to the ends of those that hang lowest. put: how its own measures come to the model's."""
+
+    def __init__(self, rows, locks, nu=220, nv=80, sq=2.15, qmin=0.7, put=None, warp=None, tones=WOOL, occ=0.02, low=0.35, floor=0.72, crisp=1.0, ref=None, line=1.0):
+        R = np.array([list(r) + [0] * (7 - len(r)) for r in rows], float); m = 97
+        t = np.linspace(0, 1, len(R)); tt = np.linspace(0, 1, m); S = spline(np.concatenate([R], 1)[:, :3], n=None, per=16)
+        S = np.stack([np.interp(tt, np.linspace(0, 1, len(S)), S[:, i]) for i in range(3)], 1)
+        G = []
+        for i in (3, 5):
+            q = spline(np.stack([R[:, i], R[:, 4 if i == 3 else 6], t], 1), per=16); G.append(np.stack([np.interp(tt, np.linspace(0, 1, len(q)), q[:, j]) for j in range(2)], 1))
+        hx, fr, bk, tl = G[0][:, 0], G[0][:, 1], G[1][:, 0], np.radians(G[1][:, 1])
+        def ring(a, i):
+            """Places at angles a (radians) on the fine row i, both arrays of one shape."""
+            s, c = np.sin(a), np.cos(a); s, c = np.sign(s) * np.abs(s) ** (2 / sq), np.sign(c) * np.abs(c) ** (2 / sq)
+            f = np.interp(i, np.arange(m), fr); b = np.interp(i, np.arange(m), bk); T = np.interp(i, np.arange(m), tl); d = np.where(c > 0, f, b) * c
+            P = np.stack([np.interp(i, np.arange(m), S[:, j]) for j in range(3)], -1)
+            P = P + np.stack([np.interp(i, np.arange(m), hx) * s, -d * np.cos(T), -d * np.sin(T)], -1)
+            return warp(P) if warp else P
+        # the ring's own measure: lengths round its widest row, the columns evenly on it
+        w = int(np.argmax(hx + (fr + bk) / 2)) if ref is None else ref; a = np.linspace(0, 2 * math.pi, 1441); L = ring(a, np.full(a.shape, float(w)))
+        s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]); self.per = s[-1]
+        self._a, self._s = a, s
+        sj = (np.arange(nu) + 0.5) / nu * self.per; aj = np.interp(sj, s, a)
+        # each column's length down it
+        fine = np.arange(m, dtype=float); C = ring(np.repeat(aj[:, None], m, 1), np.repeat(fine[None], nu, 0))
+        D = np.concatenate([np.zeros((nu, 1)), np.cumsum(np.linalg.norm(np.diff(C, axis=1), axis=2), 1)], 1); self.len = D[:, -1]
+        lj = smooth2(self.len[:, None], 6, 0)[:, 0]
+        def field(q, sj=sj, lj=lj):
+            """At shares q (nu x any) down the columns: height, how far over the next lock (a crease is where two are level), tone,
+            and whether any lock is there."""
+            H = np.zeros(q.shape); H2 = np.zeros(q.shape); X = np.zeros(q.shape); K = np.zeros(q.shape); on = np.zeros(q.shape, bool)
+            for k in locks:
+                d0 = k.q1 - k.q0; t = (q - k.q0) / d0; c = np.interp(math.radians(k.a), a, s); y = q * lj[:, None]
+                x = sj[:, None] - (c + k.lean * t + k.wave * np.sin(y / k.long * 2 * math.pi + k.phase) + k.curl * np.clip(1 - (k.q1 - q) * lj[:, None] / max(k.tip * 1.4, 1e-6), 0, 1) ** 2); x = (x + self.per / 2) % self.per - self.per / 2
+                e = np.clip((k.q1 - q) * lj[:, None] / k.tip, 0, 1); W = k.w * np.where(e < 1, np.sin(e * math.pi / 2) ** (k.end * 2 if k.end > 0.5 else 1) if k.end > 0.5 else np.sqrt(np.clip(1 - (1 - e) ** 2, 0, 1)), 1.0)
+                z = np.abs(x) / np.maximum(W, 1e-9); ok = (t >= 0) & (e > 0) & (z < 1); p = np.where(ok, 1 - z ** 2, 0) ** 0.55
+                h = np.where(ok, k.over + k.h * p * (0.45 + 0.55 * np.clip(t, 0, 1)), 0); new = ok & (h > H)
+                H2 = np.where(new, H, np.maximum(H2, h)); H = np.where(new, h, H); X = np.where(new, k.h, X); K = np.where(new, k.tone, K); on |= ok
+            return H, np.where(on, np.clip((H - H2) / np.maximum(X, 1e-9) + 1.2 * line * smoothstep(0.16, 0.05, q), 0, 1), 0), K, on
+        qs = np.linspace(0, 1, 260); on = field(np.repeat(qs[None], nu, 0))[3]
+        qe = np.where(on.any(1), qs[259 - on[:, ::-1].argmax(1)], qmin); qe = np.maximum(qe, qmin); qe = smooth2(qe[:, None], 1, 0)[:, 0]
+        v = np.linspace(0, 1, nv); q = qe[:, None] * v[None]
+        I = np.stack([np.interp(q[j] * D[j, -1], D[j], fine) for j in range(nu)]); P = ring(np.repeat(aj[:, None], nv, 1), I)
+        # which way the skin faces, smoothed so that the relief stands straight
+        Q = np.concatenate([P[-2:], P, P[:2]]); N = np.cross(np.gradient(Q, axis=0), np.gradient(Q, axis=1))[2:-2]
+        N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-12); mid = P.mean((0, 1)); N *= 1 if (((P - mid) * N).sum(2)).mean() > 0 else -1
+        N = np.stack([smooth2(N[..., i], 4, 2) for i in range(3)], -1); N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-12)
+        # the relief asked three times as finely each way and brought down, so that no crease breaks into steps
+        g = 3; sf = (np.arange(nu * g) + 0.5) / (nu * g) * self.per; z = lambda y: np.interp(sf, np.concatenate([[sj[-1] - self.per], sj, [sj[0] + self.per]]), np.concatenate([[y[-1]], y, [y[0]]]))
+        vf = np.clip((np.arange(nv * g) - (g - 1) / 2) / g / (nv - 1), 0, 1); Hf, Xf, Kf, _ = field(z(qe)[:, None] * vf[None], sf, z(lj)); down = lambda A: A.reshape(nu, g, nv, g).mean((1, 3))
+        H, X, K = down(Hf), down(np.minimum(Xf, 1)), down(Kf); cu, cv = self.per / nu, lj.mean() * qe.mean() / nv
+        H = smooth2(H, 0.6 / crisp, 0.6 / crisp); hem = np.clip((1 - v) * nv / 2.5, 0, 1)[None]; H = H * (0.35 + 0.65 * hem)
+        deep = np.clip((smooth2(H, occ / cu, occ / cv) - H) / max(k.h for k in locks) * 2.2, 0, 1)
+        self.P, self.N, self.H, self.q, self.sj, self.aj, self.qe = P, N, H, q, sj, aj, qe
+        O = P + N * H[..., None]
+        T = [srgb(c) for c in tones]; big = v[None] * np.ones(q.shape)
+        c = np.tile(T[0], (nu * nv, 1)); f = lambda z: z.ravel()
+        c = mix(c, T[1], f(np.clip(0.28 + 0.34 * K, 0, 1) * 0.6 + 0.75 * smoothstep(1 - low, 1.0, big)))
+        c = mix(c, T[2], f(np.maximum(smoothstep(0.62 * line, 0.3 * line, X), smoothstep(0.18, 0.5, deep)) * floor)); c = mix(c, T[3], f(np.maximum(smoothstep(0.32 * line, 0.14 * line, X), smoothstep(0.5, 0.95, deep)) * 0.95))
+        # closed below: turned in at the hem, up inside it, and across; closed above across the parting
+        ax = P.mean(0)[None]; inn = P[:, -1] - N[:, -1] * 0.5 * max(k.h for k in locks) + (0, 0, 0.0); j = int(nv * 0.8); up = ax[:, -1] + (P[:, j] - ax[:, j]) * 0.86; up[:, 2] = P[:, j, 2]; mid_ = ax[:, j] + (up - ax[:, j]) * 0.05
+        X_ = np.concatenate([O, inn[:, None], up[:, None], mid_[:, None]], 1); nn = nv + 3; idx = np.arange(nu * nn).reshape(nu, nn); c = np.concatenate([c.reshape(nu, nv, 3), np.tile(T[2], (nu, 1, 1)) * 0.9, np.tile(T[3] * 0.6, (nu, 2, 1))], 1).reshape(-1, 3)
+        A = np.roll(idx, -1, 0); F = np.stack([idx[:, :-1], idx[:, 1:], A[:, 1:], A[:, :-1]], -1).reshape(-1, 4).tolist(); h = nu // 2
+        for z, turn in ((0, 1), (nn - 1, -1)):
+            F += [[idx[i, z], idx[i + 1, z], idx[nu - 2 - i, z], idx[nu - 1 - i, z]][::turn] for i in range(h - 1)]
+        V = X_.reshape(-1, 3); self.put = put or (lambda V: V)
+        self.shape, self.C = outward((self.put(V), F)), c
+
+    def at(self, a, q, lift=0.0, soft=2):
+        """The place on the wool at angle a (degrees) and share q of the way down, lift over the ridges round it."""
+        a, q = np.broadcast_arrays(np.radians(np.asarray(a, float)) % (2 * math.pi), np.asarray(q, float)); nu, nv = self.q.shape; H = self.H
+        for _ in range(soft):
+            H = np.maximum.reduce([H, np.roll(H, 1, 0), np.roll(H, -1, 0)])
+        if soft:
+            H = smooth2(H, soft + 1, soft + 1)
+        o = []
+        for x, y in zip(a.ravel(), q.ravel()):
+            i = np.interp(x, self.aj, np.arange(nu)); i0 = int(i) % nu; i1 = (i0 + 1) % nu; g = i - int(i); w = []
+            for j in (i0, i1):
+                z = np.clip(np.interp(y, self.q[j], np.arange(nv)), 0, nv - 1.001); k = int(z); e = z - k; O = self.P[j] + self.N[j] * (H[j] + lift)[:, None]; w.append(O[k] * (1 - e) + O[k + 1] * e)
+            o.append(w[0] * (1 - g) + w[1] * g)
+        return self.put(np.array(o)).reshape(a.shape + (3,))
+
+    def lay(self, k, name, bone, share=None, surface="fur"):
+        tint(k, name, self.shape, self.C, bone, share=share, surface=surface); return self
 
 
-def nose(k, F, nose_c=NOSE, mouth_c=MOUTH, face=FACE, half=(0.024, 0.026), lift=(0, 0, -0.004)):
-    """The grey nose and the little smile under it, one patch on the muzzle's front."""
-    NP, NN = on_ell(F.SNOUT, F.SNOUT_R, (0, -1, 0.2))
-    N_, M_, F_ = srgb(nose_c), srgb(mouth_c), srgb(face)
+# ==== the sheep's own parts =====================================================================================================
+def leg(k, T, name, s, rows, r, foot, bone, colour=LEG, hoof=HOOF, tufts=True, h=0.05):
+    """A leg: rows of (x, y, z, half width, ahead, behind) down to the fetlock, the fur hanging over a cloven hoof at foot."""
+    k.add(name, T.put(loft([((x * s, y, z), w, a, b) for x, y, z, w, a, b in rows], (0, 1, 0))), colour, bone)
+    x, y = foot; g = r / 0.043
+    for i in (1, -1):
+        R = [((x * s + i * r * a, y - r * l, z * h), r * w, r * f, r * b) for a, l, z, w, f, b in ((0.56, 0.24, 0.0, 0.53, 1.14, 0.9), (0.54, 0.15, 0.4, 0.5, 1.0, 0.86), (0.48, 0.02, 0.8, 0.43, 0.82, 0.8), (0.46, -0.02, 1.0, 0.4, 0.76, 0.76))]
+        V, F = loft(R, (0, 1, 0), per=3, seg=18, sq=2.5); V[:, 2] = np.clip(V[:, 2], 0, h); k.add(f"{name}hoof{i}", T.put((V, F)), hoof, bone, fuse=False, surface="shell")
+    if tufts:
+        for i, a in enumerate((-70, -25, 20, 65, 120, 180, 240)):
+            d = np.array([math.sin(math.radians(a)), -math.cos(math.radians(a)), 0]); p = np.array([x * s, y + r * 0.1, h * 1.25]) + d * r * 0.55
+            k.add(f"{name}tuft{i}", T.put(tress([p + (0, 0, h * 0.4), p + d * r * 0.25, p + d * r * 0.5 - (0, 0, h * (0.62 + 0.14 * (i % 2)))], [r * 0.34, r * 0.42, r * 0.1], d, 0.6, seg=8, per=3)[0]), colour, bone)
+
+
+def bell(k, name, top, down, h, r, bone, colours=(BRONZE, BRONZE2, BELLIN), share=None, band=None):
+    """A sheep bell hanging from top along down: a shouldered body flared to a rolled lip, a loop above it, its tongue below."""
+    d = unit(*down); c = np.array(top, float); seg = 22
+    V, F = lathe(c, d, [(0, 0), (r * 0.42, 0.0), (r * 0.62, h * 0.07), (r * 0.7, h * 0.22), (r * 0.76, h * 0.55), (r * 0.9, h * 0.82), (r * 1.04, h * 0.95), (r * 1.02, h), (r * 0.84, h), (r * 0.74, h * 0.8), (0, h * 0.74)], seg=seg)
+    z = (V - c) @ d; rad = np.linalg.norm((V - c) - z[:, None] * d, axis=1); C = np.tile(srgb(colours[0]), (len(V), 1)); C = mix(C, colours[1], ((z > h * 0.93) | (z < h * 0.1)) * 1.0); C[(z > h * 0.72) & (rad < r * 0.86) & ((z < h * 0.815) | (rad < r * 0.845) & (z > h * 0.99))] = srgb(colours[2])
+    tint(k, name, (V, F), C, bone, share=share, surface="metal"); a = unit(*np.cross(d, (0.8, 0.5, 0.1)))
+    for tag, shp, col in ((("loop"), tube([c + a * r * 0.24 + d * h * 0.03, c + a * r * 0.24 - d * h * 0.12, c - d * h * 0.2, c - a * r * 0.24 - d * h * 0.12, c - a * r * 0.24 + d * h * 0.03], [r * 0.12] * 5, seg=7, per=3), colours[0]), ("tongue", ell(c + d * h * 1.04, (r * 0.26,) * 3, sub=2), colours[0])):
+        V, F = outward(shp); tint(k, name + tag, (V, F), np.tile(srgb(col), (len(V), 1)), bone, share=share, surface="metal")
+
+
+def ram(k, name, P, R, bone, rings=9, flat=0.82, colours=(HORN, HORND), upto=0.8, axis=None, share=None):
+    """A ram's horn along P: heavy at its root, ringed across by painted grooves, drawn to a point."""
+    V, t, u = tress(P, np.interp(np.linspace(0, 1, 61), np.linspace(0, 1, len(R)), R), axis, flat, seg=16, per=8)
+    w = np.abs(((t / upto * rings) % 1.0) - 0.5) * 2; g = smoothstep(0.66, 0.86, w) * (t < upto) * (t > 0.02); C = mix(np.tile(srgb(colours[0]), (len(t), 1)), colours[1], np.maximum(g, smoothstep(0.86, 1.0, t) * 0.6))
+    tint(k, name, V, C, bone, surface="shell", share=share)
+
+
+def black_eye(iris, irisd, pupil="#151214", white=None):
+    """An eye on a black face, u outward: a warm iris, a round pupil, one glint high toward the nose."""
+    I, D, B = srgb(iris), srgb(irisd), srgb(pupil)
     def look(u, v):
-        col = np.tile(F_, (len(u), 1))
-        col[((u / 0.6) ** 2 + ((v - 0.38) / 0.36) ** 2 < 1) & (v > 0.38 - 0.62 + 0.6 * np.abs(u))] = N_
-        col[(np.abs(v + 0.05) < 0.1) & (np.abs(u) < 0.06)] = M_
-        smile = np.abs(v - (-0.45 + 0.55 * u * u)) < 0.11
-        col[smile & (np.abs(u) < 0.62)] = M_
-        return col
-    k.decal(NP + np.array(lift), NN, half, look, eps=0.0018, rings=18, segs=56)
+        c = mix(np.tile(I, (len(u), 1)), D, smoothstep(-0.75, 0.1, v)); c = mix(c, B, np.maximum(smoothstep(0.86, 0.95, np.hypot(u, v)), smoothstep(0.05, 0.6, v)))
+        if white:
+            c = mix(c, white, smoothstep(0.02, -0.02, v + 0.62 - 0.5 * np.abs(u)) * (np.hypot(u, v) < 0.94))
+        c[np.hypot((u + 0.04) / 0.56, (v - 0.08) / 0.62) < 1] = B
+        c[np.hypot((u + 0.28) / 0.23, (v - 0.34) / 0.25) < 1] = (0.97, 0.96, 0.93)
+        return c
+    return look
 
 
-def eye_open(u, v, white=WHITE, iris=IRIS, pupil=PUPIL):
-    """A cream eye with a large brown iris, a black pupil and a glint, its top cut by the patch's own outline."""
-    col = np.tile(white, (len(u), 1))
-    col[np.hypot(u + 0.1, (v + 0.08) / 1.05) < 0.62] = iris
-    col[np.hypot(u + 0.1, v + 0.08) < 0.36] = pupil
-    col[np.hypot(u + 0.28, v - 0.05) < 0.14] = GLINT
-    return col
+ROUND = [(math.cos(t) * (1.0 if math.cos(t) > 0 else 1.1), math.sin(t) * (0.92 if math.sin(t) > 0 else 0.96)) for t in np.linspace(0, 2 * math.pi, 28, endpoint=False)]
 
 
-def eyes(k, F, centre, radii, d, half, lid, lid_colour=FACE, line_colour=SHUT_LINE, look=eye_open):
-    """The eyes on the black face, their tops cut flat by the fringe (or a brow) at v = lid."""
-    E, N = on_ell(centre, radii, d)
-    # a gentle arch, high in the middle (a flat cut sloping to the nose scowls)
-    cut = polygon([(-1.3, lid - 0.12), (-0.4, lid + 0.04), (0.4, lid + 0.04), (1.3, lid - 0.12), (1.3, -1.3),
-                   (-1.3, -1.3)])
-    def lay(state):
-        k.decal(E, N, half, eye_look(state, look, srgb(lid_colour), line_colour, line=0.16), eps=0.0018, rings=20,
-                segs=56, mirror=True, outline=lambda th: min(1.0, cut(th)))
-    return lay
-
-
-# --- Lanita -----------------------------------------------------------------------------------------------------------
-def lanita(src, out_path):
-    F = frame()
-    k = Kit(src, coat="fur")
-    # --- the barrel of wool, its top puffed, long locks hanging round it nearly to the ground ---------------------
-    wool(k, "wool", F.BODY, F.BODY_R, "body", col=WOOL, n=30, puff=0.05, sink=0.03, seed=7,
-         skip=lambda d: d[2] < -0.2)
-    hanging_locks(k, F)
-    k.add("tail", ell((0.0, 0.235, 0.29), (0.045, 0.04, 0.05)), WOOL, "body")
-    k.paint(lambda P: inside(P[:, 2] - 0.15, 0.03) * 0.55, WOOL_SHADE, on=["wool", "lock"])
-
-    # --- the mop of wool on the crown, joined to the body; the fringe over the brow -------------------------------
-    wool(k, "mop", F.MOP, F.MOP_R, "head", col=WOOL, n=18, puff=0.04, sink=0.022, seed=11,
-         skip=lambda d: d[1] < -0.45 and d[2] < 0.45)
-    for i, x in enumerate((-0.072, -0.044, -0.015, 0.015, 0.044, 0.072)):
-        z0 = 0.455 - 3.0 * x * x
-        end = (x * 1.05, -0.282 + 0.06 * abs(x), 0.392 + 0.15 * abs(x))
-        k.add(f"fringe{i}", tube([(x * 0.9, -0.2, z0), (x, -0.255, z0 - 0.02), end],
-                                 [0.024, 0.022, 0.014]), WOOL if i % 3 else WOOL_SHADE, "head")
-    # the wool round the cheeks and under the chin, framing the face
+def lips(k, F, tree, r=0.03, split=(-0.6, -0.68, -0.76), line=((0.0, -0.76), (0.12, -0.84), (0.27, -0.86), (0.4, -0.78)), ink="#5A5455"):
+    """The split under the nose and the mouth's two quiet curves."""
+    k.add("split", tube([ie.cast(tree, F, 0, z) for z in split], [r * F.g] * 3, seg=6, per=3), ink, "head", fuse=False)
+    L = spline([(x, 0, z) for x, z in line], n=11)[:, [0, 2]]
     for s in (1, -1):
-        k.add("cheek", ell((0.072 * s, -0.215, 0.305), (0.04, 0.05, 0.055)), WOOL, "head")
+        k.add(f"mouth{s}", tube([ie.cast(tree, F, s * x, z) for x, z in L], [r * F.g] * (len(L) - 1) + [r * F.g * 0.5], seg=6, per=1), ink, "head", fuse=False)
 
-    # --- the black face, the short muzzle -----------------------------------------------------------------------
-    k.add("face", ell(F.FACE, F.FACE_R), FACE, "head")
-    k.add("snout", ell(F.SNOUT, F.SNOUT_R), FACE, "head")
-    k.paint(lambda P: inside(np.linalg.norm((P - F.FACE) / (F.FACE_R * 1.02), axis=1) - 1, 0.002)
-            * inside(P[:, 1] + 0.21, 0.004), FACE)
-    nose(k, F)
 
-    # --- the ears hanging out to the sides, the tiny curled horns above and behind them -------------------------
-    ears(k, F, (0.112, -0.215, 0.338), (0.046, 0.016, 0.022), (0, 12, -28))
-    curl_horn(k, F, (0.104, -0.18, 0.384), 0.027, 0.012, 1.15, 0.0145, 0.009, -0.6, 0.03)
+# ==== Lanita =====================================================================================================================
+# Skeleton: body (0, 0.01, 0.28), head (0, -0.15, 0.32), ears (+-0.07, -0.2, 0.34), legs (+-0.075, -0.1 and 0.1, 0.17).
+VOXEL, SMOOTH, YAW = 0.0058, 3, -6
 
-    # --- the collar under the chin and the bronze bell ----------------------------------------------------------
-    axis = unit(0, -0.55, 0.84)
-    k.add("collar", ring_band((0, -0.17, 0.29), axis, 0.088, 0.018, thick=0.01), COLLAR, "body", fuse=False,
-          surface="leather")
-    front = np.array([0, -0.17, 0.29]) + unit(0, -0.84, -0.55) * 0.088
-    bell(k, front + np.array([0, -0.006, -0.004]), (0, -0.22, -1), F.BELL_H)
 
-    # --- the legs ----------------------------------------------------------------------------------------------
-    legs(k, F)
+def fleece(k, T, tones=WOOL):
+    rows = [(0, 0.03, 0.372, 0.01, 0.12, 0.13), (0, 0.03, 0.366, 0.055, 0.16, 0.165), (0, 0.03, 0.335, 0.108, 0.195, 0.198), (0, 0.03, 0.28, 0.142, 0.215, 0.216), (0, 0.03, 0.2, 0.156, 0.222, 0.222), (0, 0.03, 0.12, 0.154, 0.218, 0.218), (0, 0.03, 0.05, 0.148, 0.21, 0.21)]
+    L = fall(17, 0.0, (0.86, 0.97), 0.052, 0.021, 3, wave=(0.008, 0.014), long=(0.17, 0.24), tip=0.05, end=0.62)
+    L += fall(12, 0.0, (0.55, 0.76), 0.05, 0.02, 5, a0=8, a1=368, over=0.014, wave=(0.01, 0.017), long=(0.14, 0.2), tip=0.05, end=0.62, lean=(-0.03, 0.03))
+    L += fall(8, 0.0, (0.34, 0.5), 0.05, 0.019, 8, a0=20, a1=380, over=0.026, wave=(0.01, 0.016), long=(0.14, 0.2), tip=0.06, end=0.62, lean=(-0.04, 0.04))
+    Fleece(rows, L, nu=224, nv=76, qmin=0.8, put=lambda V: T.put((V, 0))[0], tones=tones).lay(k, "fleece", "body")
+    # the neck's own fall, over shoulders and breast
+    rows = [(0, -0.13, 0.43, 0.03, 0.03, 0.03, 0), (0, -0.135, 0.415, 0.085, 0.08, 0.085, 8), (0, -0.142, 0.365, 0.122, 0.112, 0.125, 14), (0, -0.142, 0.3, 0.142, 0.132, 0.14, 14), (0, -0.135, 0.225, 0.157, 0.142, 0.15, 10), (0, -0.125, 0.14, 0.166, 0.142, 0.15, 5)]
+    L = fall(12, 0.0, lambda a: 0.93 - 0.1 * abs(math.sin(math.radians(a))) - 0.14 * (math.cos(math.radians(a)) < -0.2), 0.05, 0.019, 11, wave=(0.007, 0.012), long=(0.17, 0.22), tip=0.05, end=0.5)
+    L += fall(9, 0.0, lambda a: 0.62 - 0.08 * (math.cos(math.radians(a)) < 0), 0.047, 0.018, 13, a0=20, a1=380, over=0.012, wave=(0.007, 0.012), long=(0.16, 0.2), tip=0.05, end=0.62)
+    neck = Fleece(rows, L, nu=170, nv=66, qmin=0.6, put=lambda V: T.put((V, 0))[0], tones=tones, low=0.25)
+    neck.lay(k, "ruff", "body", share=lambda P: (lambda w: {"head": 0.55 * w, "body": 1 - 0.55 * w})(smoothstep(0.28, 0.42, P[:, 2])))
+    return neck
 
-    k.build(voxel=F.VOXEL, smooth=4, band=0.004, wband=0.035)
-    k.eye_states(eyes(k, F, F.FACE, F.FACE_R, F.EYE_D, F.EYE_HALF, F.EYE_LID))
-    k.export(out_path)
+
+def lanita(src, out, tones=WOOL):
+    k = Kit(src, coat="fur"); T = ie.Turn(YAW)
+    # the legs, one of each pair ahead
+    for s, b, fy, hy in ((1, "R", 0.012, -0.012), (-1, "L", -0.022, 0.024)):
+        for tag, y, d in (("leg", -0.115, fy), ("hind", 0.13, hy)):
+            x = 0.074
+            leg(k, T, f"{tag}{b}", s, [(x, y, 0.19, 0.04, 0.045, 0.045), (x, y + d * 0.4, 0.13, 0.034, 0.036, 0.038), (x + 0.002, y + d * 0.8, 0.085, 0.029, 0.031, 0.032), (x + 0.003, y + d, 0.055, 0.028, 0.029, 0.029)], 0.032, (x + 0.003, y + d), f"{tag}{b}", h=0.036)
+    F = Frame(k, T(0.0, -0.21, 0.366), 0.074, yaw=-15, pitch=-2)
+    F.add("skull", ell((0, 0.1, 0.05), (0.98, 1.0, 1.0)), FACE)
+    F.add("neck", tube([(0, 0.3, -0.2), (0, 1.0, -0.9)], [0.8, 0.9]), FACE)
+    F.add("bridge", loft([((0, -0.55, 0.05), 0.62, 0.6, 0.42), ((0, -0.95, -0.12), 0.52, 0.5, 0.34), ((0, -1.3, -0.3), 0.47, 0.42, 0.3), ((0, -1.5, -0.42), 0.4, 0.34, 0.24)], (0, 0, 1)), FACE)
+    F.add("cheek", ell((0.42, -0.42, -0.34), (0.46, 0.5, 0.42)), FACE, both=True)
+    F.add("lip", ell((0.17, -1.5, -0.62), (0.25, 0.24, 0.19)), FACE2, both=True)
+    F.add("chin", ell((0, -1.36, -0.78), (0.26, 0.26, 0.16)), FACE2)
+    fur = lu.Fur(k, VOXEL, SMOOTH, 1)
+    F.add("nose", outward(ell((0, -1.75, -0.36), (0.23, 0.1, 0.13), sub=3, deform=lambda V: V * np.stack([1 + 0.5 * V[:, 2], np.ones(len(V)), np.ones(len(V))], 1))), NOSE, fuse=False, surface="skin")
+    lips(k, F, fur.tree)
+    # ears that hang out sideways, a ringed horn curled over each
+    for s in (1, -1):
+        A = [(s * x, y, z) for x, y, z in ((1.0, 0.0, 0.12), (1.5, -0.1, 0.1), (2.0, -0.18, -0.1), (2.36, -0.22, -0.34))]; n = F.way((s * 0.1, -0.9, 0.35)); b = "earR" if s > 0 else "earL"
+        k.add(f"ear{s}", tress([F.at(p) for p in A], [q * F.g for q in (0.2, 0.36, 0.34, 0.03)], n, 0.42, seg=14)[0], FACE, b, fuse=False)
+        k.add(f"earin{s}", tress([F.at(p) + n * 0.075 * F.g for p in A], [q * F.g for q in (0.1, 0.23, 0.2, 0.01)], n, 0.42, seg=12)[0], EARIN, b, fuse=False)
+        P = [(s * (1.12 + 0.5 * u + 0.08 * math.sin(3 * u)), 0.12 - 0.62 * (1 - 0.35 * u) * math.sin(th), 0.62 + 0.62 * (1 - 0.35 * u) * math.cos(th)) for u, th in ((u, math.radians(35 - 330 * u)) for u in np.linspace(0, 1, 12))]
+        ram(k, f"horn{s}", [F.at(p) for p in P], [q * F.g for q in (0.3, 0.31, 0.28, 0.22, 0.13, 0.03)], "head", rings=9)
+    # the mop: short over the brow, long over the cheeks
+    def end(a):
+        c = math.cos(math.radians(a)); return 0.46 + 0.0 * c if c > 0.86 else 0.5 if c > 0.62 else 0.86 if c > -0.3 else 0.9
+    rows = [(0, 0.1, 1.62, 0.12, 0.1, 0.1), (0, 0.08, 1.56, 0.55, 0.5, 0.55), (0, 0.08, 1.3, 1.04, 0.98, 1.06), (0, 0.1, 0.86, 1.32, 1.28, 1.3), (0, 0.14, 0.3, 1.38, 1.3, 1.32), (0, 0.2, -0.35, 1.3, 1.12, 1.2), (0, 0.24, -0.9, 1.16, 0.98, 1.05)]
+    L = [Lock(a, 0.0, q, w, 0.2, wave=0.05, long=1.4, phase=p, tip=0.5, end=0.7, tone=t, lean=l) for a, q, w, p, t, l in
+         ((-57, 0.8, 0.5, 0, 0.1, 0.0), (-41, 0.62, 0.36, 0, 0.4, 0.0), (-23, 0.535, 0.36, 1, -0.6, 0.0), (-6, 0.55, 0.34, 2, 0.3, 0.04), (10, 0.5, 0.33, 3, -0.4, 0.0), (26, 0.56, 0.38, 4, 0.5, -0.0), (43, 0.6, 0.38, 5, -0.2, 0.0), (58, 0.76, 0.4, 0, 0.1, 0.0))]
+    L += [Lock(a, 0.0, q, 0.5, 0.2, wave=0.07, long=1.5, phase=a, tip=0.6, end=0.6, tone=t) for a, q, t in ((72, 0.88, 0.2), (92, 0.93, -0.5), (118, 0.86, 0.4), (143, 0.92, -0.2), (168, 0.88, 0.5), (192, 0.92, -0.6), (217, 0.88, 0.1), (242, 0.92, 0.6), (268, 0.87, -0.3), (294, 0.88, 0.3))]
+    L += [Lock(a, 0.0, q, 0.42, 0.17, over=0.13, wave=0.06, long=1.3, phase=a, tip=0.5, end=0.7, tone=t, lean=l) for a, q, t, l in ((-16, 0.36, 0.7, -0.1), (18, 0.38, 0.0, 0.12), (75, 0.42, -0.4, 0.1), (130, 0.5, 0.4, 0), (182, 0.46, 0.0, 0), (232, 0.5, 0.6, 0), (288, 0.42, -0.2, -0.1))]
+    Fleece(rows, L, nu=150, nv=52, qmin=0.5, put=lambda V: V * F.g @ F.M.T + F.c, tones=tones, occ=0.25, low=0.1, line=0.55).lay(k, "mop", "head")
+    neck = fleece(k, T, tones)
+    # the strap under the chin and the bell on it
+    P = [neck.at(a, 0.56 - 0.06 * abs(a / 48) ** 2, 0.003 - 0.034 * abs(a / 48) ** 3) for a in range(-48, 49, 6)]; SV, SF = outward(tube(P, [0.0085] * len(P), seg=8, per=2)); m = P[len(P) // 2]
+    sway = lambda Q: (lambda w: {"head": w, "body": 1 - w})(0.45 * np.exp(-((Q[:, 0] - m[0]) / 0.075) ** 2)); tint(k, "strap", (SV, SF), np.tile(srgb(STRAP), (len(SV), 1)), "body", share=sway, surface="skin")     # its front gives way to the bowed head
+    c = neck.at(2, 0.57, 0.014); bell(k, "bell", c, unit(*T.way(0, -0.12, -1)), 0.066, 0.029, "body", share=lambda Q: {"head": np.full(len(Q), 0.45), "body": np.full(len(Q), 0.55)})
+    build(k, None, voxel=VOXEL, smooth=SMOOTH, band=0.004, wband=0.03)
+    lu.eyes(k, F, (0.5, -0.82, 0.02), (0.55, -0.83, 0.1), (0.29, 0.27), ROUND, black_eye("#A87C66", "#5E4034"), FACE, LINE, up=(0, 0, 1), line=0.17, lift=0.003)
+    k.export(out)
 
 
 if __name__ == "__main__":
