@@ -832,7 +832,14 @@
               "TunnelMouth",
               "MaxMushroom",
               "GalaricaTwigs",
-              "HoneyNest"
+              "HoneyNest",
+              "KingStatue",
+              "TitanTemple",
+              "GreatTree",
+              "Gravestone",
+              "PeakShrine",
+              "LairFront",
+              "Snowman"
             ]
           },
           "min": {
