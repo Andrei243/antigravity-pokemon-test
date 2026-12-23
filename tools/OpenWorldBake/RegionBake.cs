@@ -222,7 +222,11 @@ public static class RegionBake
         var files = new SortedDictionary<string, byte[]>(StringComparer.Ordinal);
         for (int i = 0; i < chunks.Count; i++)
             if (baked[i] != null)
+            {
                 foreach (var chunk in baked[i]) files[BakedChunk.FileName(chunk.ChunkX, chunk.ChunkZ, chunk.Level)] = chunk.Bytes();
+                // Level 0 is all the navigation asks for below: the rest has become its bytes
+                baked[i] = new[] { baked[i][0] };
+            }
         // A season's covers beside the chunks it changes, and the index's list of them
         SortedDictionary<string, List<int[]>>? seasonIndex = seasons.Count > 0 ? new(StringComparer.Ordinal) : null;
         for (int s = 0; s < seasons.Count; s++)
@@ -239,6 +243,7 @@ public static class RegionBake
                         files[BakedSeasonCovers.FileName(season, chunks[i].X, chunks[i].Z, l)] = BakedSeasonCovers.Bytes(chunks[i].X, chunks[i].Z, l, covers);
                         any = true;
                     }
+                seasonal[i][s] = null!;
                 if (any) listed.Add(new[] { chunks[i].X, chunks[i].Z });
             }
             seasonIndex![seasons[s].Name] = listed;

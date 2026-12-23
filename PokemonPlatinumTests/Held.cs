@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
+using PokemonPlatinumEngine.Graphics;
 using Xunit;
 using Xunit.Sdk;
 using Xunit.v3;
@@ -77,7 +78,10 @@ internal static class HeldValues
     }
 }
 
-/// <summary>xUnit's own framework, which also tells <see cref="HeldValues"/> of every test class that has finished.</summary>
+/// <summary>
+/// xUnit's own framework, which also tells <see cref="HeldValues"/> of every test class that has finished, and lets go of
+/// the Pokémon's models once many are built.
+/// </summary>
 public sealed class ReleasingTestFramework : XunitTestFramework
 {
     /// <summary>Whether the tests running now were started by it.</summary>
@@ -100,7 +104,20 @@ public sealed class ReleasingTestFramework : XunitTestFramework
         public bool OnMessage(IMessageSinkMessage message)
         {
             if (message is ITestClassFinished { TestClassUniqueID: { } finished }) HeldValues.Finished(finished);
+            if (message is ITestFinished) LetModelsGo();
             return inner.OnMessage(message);
+        }
+
+        // The game lets go of the models it has done with between scenes (PokemonModels.Trim); the suite has no scenes, and
+        // the tests that go through every species kept some two and a half thousand of them, about seven gigabytes. A
+        // model asked for again is built again, from the mesh cache
+        private const int MostModels = 200;
+        private readonly object letting = new();
+
+        private void LetModelsGo()
+        {
+            lock (letting)
+                if (PokemonModels.BuiltCount > MostModels) PokemonModels.Trim(Array.Empty<string>());
         }
     }
 }
