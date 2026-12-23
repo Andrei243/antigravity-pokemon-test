@@ -47,12 +47,7 @@ public class IsleOfArmorTests
     }
 
     [Fact]
-    public void TheBakeIsWhatTheDescriptionsGive()
-    {
-        var files = OpenWorldBake.RegionBake.Files(OpenWorldBake.RegionDescription.Read(Folder));
-        var differences = OpenWorldBake.RegionBake.Differences(Path.Combine(Folder, "baked"), files);
-        Assert.True(differences.Count == 0, "run `dotnet run --project tools/OpenWorldBake -- isle_of_armor`:\n" + string.Join("\n", differences.Take(10)));
-    }
+    public void TheBakeIsWhatTheDescriptionsGive() => WholeBake.IsWhatTheDescriptionsGive("isle_of_armor");
 
     [Fact]
     public void EveryPlaceHasItsSongItsWeatherAndWildPokemonOfTheIslesOwnPokedex()

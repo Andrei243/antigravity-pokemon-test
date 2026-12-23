@@ -105,15 +105,7 @@ public class GalarTests
     }
 
     [Fact]
-    public void TheBakeIsWhatTheDescriptionsGive()
-    {
-        // tools/OpenWorldBake's --check, held here: a description changed without baking it again fails
-        string folder = Path.Combine(Repository.Root, "PokemonPlatinumEngine", "Data", "world3d", "galar");
-        var description = OpenWorldBake.RegionDescription.Read(folder);
-        var files = OpenWorldBake.RegionBake.Files(description);
-        var differences = OpenWorldBake.RegionBake.Differences(Path.Combine(folder, "baked"), files);
-        Assert.True(differences.Count == 0, "run `dotnet run --project tools/OpenWorldBake -- galar`:\n" + string.Join("\n", differences.Take(10)));
-    }
+    public void TheBakeIsWhatTheDescriptionsGive() => WholeBake.IsWhatTheDescriptionsGive("galar");
 
     [Fact]
     public void TheOpenMapHasItsAreasTheirSongsAndTheirPlaces()

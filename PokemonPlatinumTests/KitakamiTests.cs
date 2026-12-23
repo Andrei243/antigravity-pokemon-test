@@ -40,12 +40,7 @@ public class KitakamiTests
     }
 
     [Fact]
-    public void TheBakeIsWhatTheDescriptionsGive()
-    {
-        var files = OpenWorldBake.RegionBake.Files(OpenWorldBake.RegionDescription.Read(Folder));
-        var differences = OpenWorldBake.RegionBake.Differences(Path.Combine(Folder, "baked"), files);
-        Assert.True(differences.Count == 0, "run `dotnet run --project tools/OpenWorldBake -- kitakami`:\n" + string.Join("\n", differences.Take(10)));
-    }
+    public void TheBakeIsWhatTheDescriptionsGive() => WholeBake.IsWhatTheDescriptionsGive("kitakami");
 
     [Fact]
     public void EveryPlaceHasItsSongItsWeatherAndWildPokemonOfTheValleysOwnPokedex()

@@ -60,7 +60,7 @@ public sealed record OpenWaterBox(string Name, int MinX, int MinZ, int MaxX, int
 /// (two floors at one height, two walls as deep) the first in that order wins.
 /// </para>
 /// <para>
-/// <b>At most <see cref="MostChunks"/> chunks are kept</b>: past that the one furthest from what is asked is let go
+/// <b>At most <see cref="MostChunks"/> chunks are kept</b> (unless whoever makes it asks for more): past that the one furthest from what is asked is let go
 /// as another is read, and read again if it is come back to. Whole, Carpathia's ground is 24 million triangles and more
 /// than five gigabytes, which a long walk through the region came to. By the paragraph above no answer changes; a
 /// triangle's index is good until a query somewhere else.
@@ -98,6 +98,9 @@ public sealed class OpenGround
     /// anything the field asks about round the player.
     /// </summary>
     public const int MostChunks = 128;
+
+    /// <summary>How many this ground keeps: <see cref="MostChunks"/>, or more for a tool that goes over a wide region row by row.</summary>
+    private readonly int most;
 
     // The triangles in lots, a chunk's to a lot and the boxes' in lots of their own, so a chunk is let go whole. A
     // triangle's index is its lot's number and its own in the lot.
@@ -155,8 +158,9 @@ public sealed class OpenGround
     /// are pillars after every box, their feet found on the ground and the boxes before them.
     /// </summary>
     public OpenGround(Func<int, int, BakedChunk?>? level0, IEnumerable<OpenBox>? boxes = null, IEnumerable<OpenWaterBox>? waters = null,
-        IEnumerable<OpenTree>? trees = null)
+        IEnumerable<OpenTree>? trees = null, int most = MostChunks)
     {
+        this.most = Math.Max(1, most);
         chunks = level0;
         long key = BoxKeys;
         foreach (var box in boxes ?? Enumerable.Empty<OpenBox>())
@@ -273,7 +277,7 @@ public sealed class OpenGround
 
     /// <summary>
     /// Lets go of the chunk furthest from the chunks a query is about to look at, never one of those; false when only
-    /// those are kept (a query wider than <see cref="MostChunks"/> reads all it needs).
+    /// those are kept (a query wider than the most kept reads all it needs).
     /// </summary>
     private bool LetTheFurthestGo(int cx0, int cz0, int cx1, int cz1)
     {
@@ -321,7 +325,7 @@ public sealed class OpenGround
             {
                 if (!read.Add((cx, cz))) continue;
                 if (chunks(cx, cz) is not { } chunk) continue;
-                while (lotOfChunk.Count >= MostChunks && LetTheFurthestGo(cx0, cz0, cx1, cz1)) { }
+                while (lotOfChunk.Count >= most && LetTheFurthestGo(cx0, cz0, cx1, cz1)) { }
                 if (chunk.Level != 0) throw new InvalidOperationException($"the ground of chunk {cx},{cz} must be level 0, not {chunk.Level}");
                 if (chunk.GroundTriangles > LotSize) throw new InvalidOperationException($"chunk {cx},{cz} has {chunk.GroundTriangles} triangles, more than the {LotSize} a lot numbers");
                 int lot = lotOfChunk[(cx, cz)] = NewLot(chunk.GroundTriangles);
