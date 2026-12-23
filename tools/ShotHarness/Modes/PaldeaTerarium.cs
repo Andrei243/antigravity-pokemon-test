@@ -164,7 +164,7 @@ partial class Harness
         {
             Begin(4, "FLAG_PALDEA_BLUEBERRY_INVITED");
             game.Story.SetVar("VAR_PALDEA_BB_CRISPIN", 2);
-            PutInLab(dome, OpenPos.FromMetres(105, 12.4, 39), 180, 180);
+            PutInLab(dome, OpenPos.FromMetres(105, 12.4, 38.2), 180, 180);
             game.LocationSign.Hide();
             Frames(30);
             for (int n = 0; n < 40 && game.State != GameState.Battle; n++)

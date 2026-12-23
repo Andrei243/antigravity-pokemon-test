@@ -320,13 +320,13 @@ public class PaldeaTests
         Assert.Equal("Paldea", map.Map);
         Assert.Same(map, RegionMap.ForMap("Paldea"));
         var (_, _, columns, rows) = PokemonPlatinumEngine.Graphics.RegionMapArt.OpenBoundsOf(open.Land!);
-        // (the mainland stands at the grid's first cell; Kitakami past its east edge, with a town of its own to fly to, is KitakamiStoryTests': plan 34 · PD10)
+        // (the mainland stands at the grid's first cell; Kitakami and the Terarium past its east edge, each with a place of its own to fly to, are KitakamiStoryTests' and TerariumTests': plan 34 · PD10, PD11)
         Assert.Equal((0, 0), map.Overworlds["Paldea"]);
         Assert.True(columns < map.Columns && rows == map.Rows);
         var spawns = SpawnLocations.In(RegionDatabase.Paldea).Where(s => s.Map == "Paldea").ToList();
         var mainland = map.FlySpots.Where(f => spawns.Any(t => t.Id == f.Spawn)).ToList();
         Assert.Equal(spawns.Count, mainland.Count);
-        Assert.Equal(spawns.Count + 1, map.FlySpots.Count);
+        Assert.Equal(spawns.Count + 2, map.FlySpots.Count);
         foreach (var spot in mainland)
         {
             var town = spawns.Single(s => s.Id == spot.Spawn);
@@ -342,7 +342,7 @@ public class PaldeaTests
         Assert.All(new TownMapState(map, story).Spots, s => Assert.False(s.Open));
         story.Set("FLAG_FIRST_ARRIVAL_ARTAZON");
         var spots = new TownMapState(map, story).Spots;
-        Assert.Equal(spawns.Count + 1, spots.Count);
+        Assert.Equal(spawns.Count + 2, spots.Count);
         Assert.Equal(new[] { "artazon" }, spots.Where(s => s.Open).Select(s => s.Town.Area));
     }
 
