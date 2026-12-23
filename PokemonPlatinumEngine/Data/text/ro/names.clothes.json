@@ -377,7 +377,9 @@
     "Mirage Sneakers": "Adidași miraj",
     "Ore Dust Trousers": "Pantaloni de minereu",
     "Bamboo Grove Skirt": "Fustă de bambus",
-    "Glacier Backpack": "Rucsac de ghețar"
+    "Glacier Backpack": "Rucsac de ghețar",
+    "Mask Festival Jacket": "Jachetă de festivalul măștilor",
+    "Mask Festival Headband": "Bentiță de festivalul măștilor"
   },
   "descriptions": {
     "clothes": {
@@ -758,7 +760,9 @@
       "Mirage Sneakers": "Adidași nisipii, greu de văzut până nu calci pe ei.",
       "Ore Dust Trousers": "Pantaloni maro, groși, cu sclipiri de minereu în cusături.",
       "Bamboo Grove Skirt": "O fustă verde care foșnește la mers.",
-      "Glacier Backpack": "Un rucsac bleu ca gheața, cu baretele țepene de ger."
+      "Glacier Backpack": "Un rucsac bleu ca gheața, cu baretele țepene de ger.",
+      "Mask Festival Jacket": "O haină de festival verde ca frunza, cu guler deschis. A fost a tatălui cuiva.",
+      "Mask Festival Headband": "O pânză roșie legată la spate, cum o leagă Kitakami la Festivalul Măștilor."
     }
   }
 }
