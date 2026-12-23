@@ -5,6 +5,7 @@ using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Graphics;
 using PokemonPlatinumEngine.Graphics.OpenWorld;
 using PokemonPlatinumEngine.OpenWorld;
+using PokemonPlatinumEngine.Overworld;
 
 namespace PokemonPlatinumEngine.Core;
 
@@ -36,7 +37,8 @@ public partial class GameEngine
         var map = field.Map;
         foreach (var p in map.PeopleNear(field.Player.Pos, (int)(OpenFigures.DrawReach * OpenPos.PerMetre), openFigurePeople))
         {
-            if (!p.Present) continue;
+            // (an item's ball is no figure: it is one of the map's monuments, plan 47 · WD7c)
+            if (!p.Present || p.Look == NPC.ItemBallType) continue;
             bool exclaiming = openApproach is { } a && a.Trainer == p && a.Exclaiming || openPairApproach is { } b && b.Trainer == p && b.Exclaiming;
             // A Pokémon standing in a place in place of a person (plan 34 · PD3's second session), at its species' height times its size (a Titan's is several)
             if (p.Species is { } species)
@@ -140,7 +142,7 @@ public partial class GameEngine
         foreach (var p in field.Map.People)
         {
             if (p.Species is { } species) PokemonModels.Request(species);
-            else looks.Add(OpenLookOf(field.Map, p));
+            else if (p.Look != NPC.ItemBallType) looks.Add(OpenLookOf(field.Map, p));
         }
         CharacterModels.Preload(looks);
         if (field.Follower is { TrainerId: null } f) PokemonModels.Request(f.Who);

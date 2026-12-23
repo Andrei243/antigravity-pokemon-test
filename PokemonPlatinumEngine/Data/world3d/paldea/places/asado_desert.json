@@ -56,6 +56,11 @@
     }
   ],
   "people": [
+    // A garment lying there in its ball (plan 47 · WD7c)
+    {
+      "name": "parcel_mirage_sneakers", "at": [-452, 12, -520], "look": "ItemBall", "displayName": "Parcel",
+      "script": "WardrobeFindMirageSneakers", "hiddenBy": "FLAG_WD_FOUND_MIRAGE_SNEAKERS"
+    },
     {
       "name": "student_dario", "at": [-418, 12.0, -530], "yaw": 270, "trainer": "paldea_student_dario",
       "lines": ["Sand in my boots, sand in my lunch, sand in my Poké Balls. A battle will take my mind off it!", "At least the sand broke my fall."],

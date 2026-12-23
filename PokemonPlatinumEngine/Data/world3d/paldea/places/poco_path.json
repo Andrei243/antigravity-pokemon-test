@@ -73,6 +73,11 @@
     { "name": "the lighthouse", "min": [56, 9, -96], "max": [64, 26, -88], "building": { "kind": "lighthouse", "town": "paldea" } }
   ],
   "people": [
+    // A garment lying there in its ball (plan 47 · WD7c)
+    {
+      "name": "parcel_beachcomber_shorts", "at": [-68, 1.18, -20], "look": "ItemBall", "displayName": "Parcel",
+      "script": "WardrobeFindBeachcomberShorts", "hiddenBy": "FLAG_WD_FOUND_BEACHCOMBER_SHORTS"
+    },
     // Nemona at the lighthouse's foot, gone ahead after the battle to wait there (hidden once the lesson is given)
     {
       "name": "nemona_lighthouse", "at": [53, 10.0, -78], "yaw": 90, "look": "nemona", "displayName": "Nemona",

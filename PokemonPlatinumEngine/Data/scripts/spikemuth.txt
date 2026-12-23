@@ -31,3 +31,16 @@ script Piers
 label Won
   say "Look after Marnie on the road, eh? She won't ask you to."
   end
+
+
+# A gift of clothes (plan 47 · WD7c), once; their own lines afterwards
+script WardrobeGiftBackAlleyTee
+  if flag FLAG_WD_GIFT_BACK_ALLEY_TEE goto OwnBackAlleyTee
+  say "The young ones print these for Piers's shows, and they always leave me one. I'm eighty-one, love. You have it."
+  wardrobe give "back_alley_tee"
+  setflag FLAG_WD_GIFT_BACK_ALLEY_TEE
+  say "There. Now you'll fit right in at the front."
+  end
+label OwnBackAlleyTee
+  sayown
+  end

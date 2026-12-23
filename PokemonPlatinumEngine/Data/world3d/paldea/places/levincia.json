@@ -45,7 +45,7 @@
       "lines": ["Iono's stream starts any minute! If you're taking on her gym, you'll be on it. Everyone will see!"]
     },
     {
-      "name": "levincia_worker", "at": [560, 12.0, -700], "yaw": 270, "look": "middle_aged_man", "displayName": "Worker",
+      "name": "levincia_worker", "at": [560, 12.0, -700], "yaw": 270, "look": "middle_aged_man", "displayName": "Worker", "script": "WardrobeGiftNightShiftTrousers",
       "lines": ["The power plant keeps every light in this city burning all night. Some of us would like to sleep."],
       "moves": "wander", "radius": 3
     }

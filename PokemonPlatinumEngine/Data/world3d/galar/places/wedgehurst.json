@@ -146,7 +146,7 @@
       "lines": ["Scones are fresh out of the oven! Trainers on the gym challenge get a second one free. Don't tell my husband."]
     },
     {
-      "name": "wedgehurst_gardener", "at": [42, 1.9, -120], "yaw": 180, "look": "worker", "displayName": "Gardener",
+      "name": "wedgehurst_gardener", "at": [42, 1.9, -120], "yaw": 180, "look": "worker", "displayName": "Gardener", "script": "WardrobeGiftHedgerowTrousers",
       "lines": ["A hedge wants clipping twice a summer. My Wooloo would happily do it for me, if I let it near."],
       "moves": "wander", "radius": 3
     },
@@ -161,7 +161,7 @@
       "moves": "wander", "radius": 4
     },
     {
-      "name": "wedgehurst_postman", "at": [28, 1.9, -144], "yaw": 90, "look": "worker", "displayName": "Postman",
+      "name": "wedgehurst_postman", "at": [28, 1.9, -144], "yaw": 90, "look": "worker", "displayName": "Postman", "script": "WardrobeGiftLetterBag",
       "lines": ["Letters for the lab, letters for the farm, a parcel for the inn. Wedgehurst writes more than you'd think."],
       "moves": "wander", "radius": 5
     },

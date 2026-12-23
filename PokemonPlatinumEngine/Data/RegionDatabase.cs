@@ -1261,6 +1261,8 @@ public static class RegionDatabase
                 "ArmorStation", "MasterDojo",
                 // (GL8's second session: the insides of the Towers of Two Fists)
                 "TowerOfDarkness", "TowerOfWaters",
+                // Plan 47 · WD7c: Motostoke's boutique, a room of ours (the clothing floor of Galar)
+                "Motostoke_Boutique",
             }
         },
         new()
@@ -1306,6 +1308,8 @@ public static class RegionDatabase
                 // Plan 34 · PD10: Mossui Town's community centre, shop and the grandparents' house, on Paldea's second open map,
                 // "Kitakami" (Data/world3d/kitakami)
                 "Kitakami_CommunityCenter", "Kitakami_Shop", "Kitakami_GrandparentsHouse",
+                // Plan 47 · WD7c: Mesagoza's boutique by the plaza, a room of ours (the clothing floor of Paldea)
+                "Mesagoza_Boutique",
             }
         },
         new()

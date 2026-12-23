@@ -30,8 +30,16 @@ internal static class StoreArt
         new[] { Rgb(40, 70, 130), Rgb(70, 140, 210), Rgb(244, 246, 250), Rgb(238, 120, 104), Rgb(240, 206, 120), Rgb(140, 140, 150), Rgb(200, 60, 64), Rgb(110, 196, 206) },
         Tone.Of(60, 120, 190));
 
+    private static readonly Palette Wool = new("wool", Tone.Of(112, 66, 44), Tone.Of(200, 160, 84),
+        new[] { Rgb(52, 92, 72), Rgb(132, 44, 56), Rgb(226, 214, 190), Rgb(176, 104, 56), Rgb(70, 84, 128), Rgb(126, 120, 112), Rgb(212, 172, 72), Rgb(104, 72, 110) },
+        Tone.Of(62, 98, 78));
+    private static readonly Palette Clay = new("clay", Tone.Of(190, 142, 92), Tone.Of(74, 76, 88),
+        new[] { Rgb(206, 100, 64), Rgb(48, 96, 168), Rgb(246, 240, 226), Rgb(232, 180, 70), Rgb(122, 140, 74), Rgb(190, 54, 66), Rgb(112, 86, 140), Rgb(226, 160, 128) },
+        Tone.Of(196, 104, 66));
+
     /// <summary>Whether a hall is one of the clothing floors' finishes.</summary>
-    public static bool IsStore(HallStyle? hall) => hall is HallStyle.StoreStone or HallStyle.StoreBright or HallStyle.StoreBrass or HallStyle.StoreSea;
+    public static bool IsStore(HallStyle? hall) => hall is HallStyle.StoreStone or HallStyle.StoreBright or HallStyle.StoreBrass or HallStyle.StoreSea
+        or HallStyle.StoreWool or HallStyle.StoreClay;
 
     /// <summary>The materials of a room's finish; a room with none (a boutique, a test's) takes Veilstone's.</summary>
     public static Palette Of(HallStyle? hall) => hall switch
@@ -39,6 +47,8 @@ internal static class StoreArt
         HallStyle.StoreBright => Bright,
         HallStyle.StoreBrass => Brass,
         HallStyle.StoreSea => Sea,
+        HallStyle.StoreWool => Wool,
+        HallStyle.StoreClay => Clay,
         _ => Stone,
     };
 
@@ -337,6 +347,24 @@ internal static class StoreArt
                 uint pick = Hash(sx * 2 + lane, sy, 702) % 3;
                 return pick == 0 ? Rgb(214, 160, 98) : pick == 1 ? Rgb(194, 138, 80) : Rgb(206, 150, 90);
             }
+            case HallStyle.StoreWool:
+            {
+                // Oak boards eight texels deep running east and west, 48 long, their ends staggered row by row, in three browns
+                int row = y / 8, along = x + row * 20 % 48, board = along / 48;
+                if (y % 8 == 7 || along % 48 == 47) return Rgb(104, 72, 48);
+                uint pick = Hash(board, row, 703) % 3;
+                return pick == 0 ? Rgb(160, 116, 76) : pick == 1 ? Rgb(146, 104, 68) : Rgb(154, 110, 74);
+            }
+            case HallStyle.StoreClay:
+            {
+                // Clay tiles 16 square in two warm tones, a small blue tile set where four meet, every other corner
+                int cx = (x + 16) % 32 - 16, cy = (y + 16) % 32 - 16, away = Math.Max(Math.Abs(cx), Math.Abs(cy));
+                if (x % 64 < 32 == (y % 64 < 32) && away <= 3) return away == 3 ? Rgb(236, 228, 210) : Rgb(56, 104, 172);
+                int lx = x % 16, ly = y % 16;
+                if (lx == 15 || ly == 15) return Rgb(150, 92, 66);
+                var tile = Hash(x / 16, y / 16, 704) % 2 == 0 ? Rgb(206, 132, 96) : Rgb(196, 122, 86);
+                return lx == 0 || ly == 0 ? PixelCanvas.Light1(tile, 0.25f) : tile;
+            }
             default:
             {
                 bool sea = hall == HallStyle.StoreSea;
@@ -363,6 +391,10 @@ internal static class StoreArt
         HallStyle.StoreBrass => (Rgb(178, 92, 66), Rgb(214, 172, 140), Tone.Of(110, 70, 44), Tone.Of(220, 176, 84), Tone.Of(70, 46, 30)),
         // Lilycove: white with sea-blue waves over a wainscot of sea blue
         HallStyle.StoreSea => (Rgb(246, 250, 252), Rgb(110, 166, 214), Tone.Of(60, 120, 190), Tone.Of(250, 252, 254), Tone.Of(36, 74, 130)),
+        // Motostoke: bottle green in a windowpane check over mahogany, a brass rail
+        HallStyle.StoreWool => (Rgb(74, 108, 90), Rgb(104, 138, 116), Tone.Of(112, 62, 44), Tone.Of(212, 172, 92), Tone.Of(66, 38, 30)),
+        // Mesagoza: whitewash with clay dots over painted tiles of blue
+        HallStyle.StoreClay => (Rgb(250, 246, 236), Rgb(222, 164, 130), Tone.Of(62, 112, 176), Tone.Of(240, 228, 204), Tone.Of(158, 86, 58)),
         // Veilstone: blue-grey stone over a wainscot of wood
         _ => (Rgb(192, 204, 220), Rgb(168, 182, 204), Tone.Of(150, 104, 66), Tone.Of(236, 238, 242), Tone.Of(96, 66, 44)),
     };

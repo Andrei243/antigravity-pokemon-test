@@ -16,5 +16,23 @@
         "Mina Galar nr. 2 duce înapoi la Motostoke și la arena lui Kabu. Câștigă întâi Insigna Apă a lui Nessa, apoi e toată a ta!"
       ]
     }
+  ],
+  "WardrobeGiftQuaysideStripes": [
+    {
+      "en": [
+        "We're sent a new top every season, and I've a locker full of them. Here, one for the crew's newest hand!"
+      ],
+      "text": [
+        "Primim câte o bluză nouă în fiecare sezon și am dulapul plin. Poftim, una pentru cel mai nou membru al echipajului!"
+      ]
+    },
+    {
+      "en": [
+        "Stripes suit you. Shame about the sea legs."
+      ],
+      "text": [
+        "Îți stau bine dungile. Păcat că te clatini pe punte."
+      ]
+    }
   ]
 }

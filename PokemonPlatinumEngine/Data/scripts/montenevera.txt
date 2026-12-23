@@ -1,0 +1,11 @@
+# A gift of clothes (plan 47 · WD7c), once; their own lines afterwards
+script WardrobeGiftSpiritBeanie
+  if flag FLAG_WD_GIFT_SPIRIT_BEANIE goto OwnSpiritBeanie
+  say "I knit for the ghosts, you know. They never come to fetch anything. You look cold, so this one is for you."
+  wardrobe give "spirit_beanie"
+  setflag FLAG_WD_GIFT_SPIRIT_BEANIE
+  say "If it feels lighter some nights, that's only one of them trying it on."
+  end
+label OwnSpiritBeanie
+  sayown
+  end

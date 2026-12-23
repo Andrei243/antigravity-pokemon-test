@@ -52,5 +52,23 @@
         "A decolat într-o ploaie de scântei. Toți Wattrel au fost găsiți!"
       ]
     }
+  ],
+  "WardrobeGiftNightShiftTrousers": [
+    {
+      "en": [
+        "They've put me on days at last! I won't need my night things any more. Good thick cloth, these."
+      ],
+      "text": [
+        "În sfârșit m-au trecut pe tura de zi! Nu mai am nevoie de hainele de noapte. Sunt din pânză bună, groasă."
+      ]
+    },
+    {
+      "en": [
+        "If you're ever up at three in the morning, think of me asleep."
+      ],
+      "text": [
+        "Dacă ești vreodată în picioare la trei dimineața, gândește-te că eu dorm."
+      ]
+    }
   ]
 }

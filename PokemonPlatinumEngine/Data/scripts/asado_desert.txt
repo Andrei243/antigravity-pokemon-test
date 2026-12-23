@@ -5,3 +5,10 @@ script CrystalDesert1
   raid crystal "desert_1"
   call TeraCrystal
   end
+
+
+# A garment found (plan 47 · WD7c), in its ball: gone for good once picked up
+script WardrobeFindMirageSneakers
+  setflag FLAG_WD_FOUND_MIRAGE_SNEAKERS
+  wardrobe find "mirage_sneakers"
+  end

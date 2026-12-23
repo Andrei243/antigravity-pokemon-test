@@ -14239,6 +14239,23 @@ user's answers of 2026-12-01.
   warp leads back into (these floors, which their lifts reach by script) now wakes such a save on the open tile its
   first way out is stepped into from (`SaveData.SteppedInto`), where it had kept the save in the wall.
 
+## The open lands' boutiques (plan 47 · WD7c)
+
+Our own; no game of the series sells or hides any of these garments.
+
+- **Two shops behind doors that stood shut**: Motostoke's building with BOUTIQUE over it (`Motostoke_Boutique`,
+  "Motostoke Outfitters") and Mesagoza's by the plaza (`Mesagoza_Boutique`; its building gains the same sign). Both
+  open from the first arrival, with no flag, and have a clerk, a dyer and two shoppers. Wyndon's boutique stays shut
+  (the user's answer of 2026-12-01, question 5).
+- **Today's shapes only**, 18 rows each, as the other floors: Galar's flat caps, Paldea's uniform shirts with a tie
+  and whatever needs WD4 are owed. The tees in stadium colours carry no number, badge or crest.
+- **Fifteen garments scattered over each land**, given or found as the grid lands' are, by the same two commands and
+  flags; the Isle of Armor's dojo uniform, the story's own, is not among Galar's fifteen. A garment is found in a
+  ball lying on the open map, picked up with the confirm button from in front as a person is spoken to, and gone
+  for good. Every one is reached on foot from its place's own marker, with no bike, climb or swim.
+- **A garment's name in another language** is only shown: scripts, saves and `clothes.json` keep the ids and the
+  English. A dyed garment's name is its plain one's and the dye's in the language chosen.
+
 ## Carpathia's plateau towns (2026-12-06, plan 46 · CP20, its first sitting)
 
 - **How the plateau is reached.** Route 9 leaves Ochișoara eastward up a valley cut through the mountains (the

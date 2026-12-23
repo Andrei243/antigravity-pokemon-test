@@ -832,7 +832,8 @@
               "TunnelMouth",
               "MaxMushroom",
               "GalaricaTwigs",
-              "HoneyNest"
+              "HoneyNest",
+              "ItemBall"
             ]
           },
           "min": {

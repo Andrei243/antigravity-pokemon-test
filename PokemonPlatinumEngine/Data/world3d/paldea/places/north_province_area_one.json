@@ -56,6 +56,11 @@
     }
   ],
   "people": [
+    // A garment lying there in its ball (plan 47 · WD7c)
+    {
+      "name": "parcel_bamboo_grove_skirt", "at": [-106, 12, -780], "look": "ItemBall", "displayName": "Parcel",
+      "script": "WardrobeFindBambooGroveSkirt", "hiddenBy": "FLAG_WD_FOUND_BAMBOO_GROVE_SKIRT"
+    },
     {
       "name": "student_marta", "at": [-118, 12.0, -840], "yaw": 90, "trainer": "paldea_student_marta",
       "lines": ["My breath's turning to clouds already. A battle will warm us both up!", "Well, I'm warm now. Mostly from embarrassment."],

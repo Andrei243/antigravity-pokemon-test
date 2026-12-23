@@ -37,3 +37,16 @@ script AllFound
   setflag FLAG_PALDEA_ARTAZON_TEST_DONE
 label Return
   return
+
+
+# A gift of clothes (plan 47 · WD7c), once; their own lines afterwards
+script WardrobeGiftSunflowerBow
+  if flag FLAG_WD_GIFT_SUNFLOWER_BOW goto OwnSunflowerBow
+  say "A visitor with nothing yellow on, in Artazon? We can't have that. I made this one for the flower fair."
+  wardrobe give "sunflower_bow"
+  setflag FLAG_WD_GIFT_SUNFLOWER_BOW
+  say "Now you're part of the garden!"
+  end
+label OwnSunflowerBow
+  sayown
+  end

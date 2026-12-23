@@ -2513,7 +2513,7 @@
     "foundOne": "{player} found the {garment}!",
     "hint": { "region": "Region" },
     "keptAtHome": "It can be put on from the wardrobe at home.",
-    "group": { "sinnoh": "SINNOH", "kanto": "KANTO", "johto": "JOHTO", "hoenn": "HOENN", "unova": "UNOVA", "kalos": "KALOS", "alola": "ALOLA", "hisui": "HISUI", "found": "FOUND" }
+    "group": { "sinnoh": "SINNOH", "kanto": "KANTO", "johto": "JOHTO", "hoenn": "HOENN", "unova": "UNOVA", "kalos": "KALOS", "alola": "ALOLA", "hisui": "HISUI", "galar": "GALAR", "paldea": "PALDEA", "found": "FOUND" }
   },
   "hatching": {
     "eggWatch": "THE EGG WATCH",
