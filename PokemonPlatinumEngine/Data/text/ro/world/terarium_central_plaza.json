@@ -1,0 +1,105 @@
+{
+  "people": {
+    "lacey_plaza": {
+      "name": {
+        "en": [
+          "Lacey"
+        ],
+        "text": [
+          "Lacey"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Right this way! And do stay on the paving until I've finished explaining."
+        ],
+        "text": [
+          "Pe aici! Și rămâi pe pavaj până termin de explicat."
+        ]
+      }
+    },
+    "terarium_warden": {
+      "name": {
+        "en": [
+          "Warden"
+        ],
+        "text": [
+          "Îngrijitorul"
+        ]
+      }
+    },
+    "plaza_student_a": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Student"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Lunch in the savanna, a nap on the beach, homework in the snow. It keeps you awake."
+        ],
+        "text": [
+          "Prânzul în savană, un pui de somn pe plajă, temele în zăpadă. Te ține treaz."
+        ]
+      }
+    },
+    "plaza_student_b": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Student"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "There's a whole sea on top of that dome. You stop thinking about it after a week. Then a Wailord goes over."
+        ],
+        "text": [
+          "Deasupra cupolei e o mare întreagă. După o săptămână nu te mai gândești la ea. Apoi trece un Wailord."
+        ]
+      }
+    },
+    "plaza_engineer": {
+      "name": {
+        "en": [
+          "Engineer"
+        ],
+        "text": [
+          "Inginera"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "This mast is the weather. Rain for the coast, snow for the hill, and a button I am not allowed to press."
+        ],
+        "text": [
+          "Catargul ăsta e vremea. Ploaie pentru coastă, zăpadă pentru deal și un buton pe care n-am voie să-l apăs."
+        ]
+      }
+    },
+    "plaza_girafarig": {
+      "name": {
+        "en": [
+          "Girafarig"
+        ],
+        "text": [
+          "Girafarig"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Girafarig's tail watches you while Girafarig looks at the mast."
+        ],
+        "text": [
+          "Coada lui Girafarig te urmărește în timp ce Girafarig se uită la catarg."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

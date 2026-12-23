@@ -1,9 +1,131 @@
-# Freezington (plan 33 · GL9): the wooden king in its square, read as it is come up to. The king himself is GL9's second
-# session's (docs/mechanics/rulings.md, "The Crown Tundra"). Our own lines.
+# Freezington (plan 33 · GL9): the wooden king in its square, read as it is come up to; and since the second session the first
+# of the three legends, the king himself (docs/mechanics/rulings.md, "The Crown Tundra's legends"). Our own lines, on the
+# beats of Sword and Shield's Crown Tundra as they are publicly described.
+#
+# VAR_GALAR_CALYREX, the king's own count, begun once the three notes are heard (VAR_GALAR_TUNDRA 3):
+#   0  not begun: the king in the square has no crown (FLAG_GALAR_TUNDRA_KING_READ, seen by the player), and Peony has been
+#      cutting bread on something wooden with a splinter gone (Freezington_PeonysLodge.txt)
+#   1  the crown in hand
+#   2  the crown on the statue: Calyrex met, a trial of a few turns, and heard through Peony; the village to be asked
+#   3  the mayor's book read and the one packet of carrot seeds in hand (Freezington_MayorsHouse.txt)
+#   4  the seeds sown and the carrot in hand; VAR_GALAR_CALYREX_STEED: 1 in Snowslide Slope's ice (Glastrier), 2 in the Old
+#      Cemetery's ground (Spectrier)
+#   5  the steed come to the square, battled and bolted to the mountain with the carrot, its hair left behind
+#   6  the reins braided by the mayor's wife: on to the Crown Shrine (tundra_crown_shrine.txt)
+#   7  the king ridden, battled and caught (or battled, in a run that catches nothing). A second packet of seeds turns up
+#      (FLAG_GALAR_SECOND_SEEDS), and the other steed comes to the other field
 
 
 script TheKing
+  if var VAR_GALAR_CALYREX >= 2 goto Whole
+  if var VAR_GALAR_CALYREX == 1 goto Crowned
   text "A small wooden king holds out an empty hand. On his head is a ring of splinters, where something broad was broken off long ago."
   if var VAR_GALAR_TUNDRA < 3 end
   text "Peony's note has it right: no crown. The break is old, but one of the splinters is quite new."
+  setflag FLAG_GALAR_TUNDRA_KING_READ
+  end
+label Whole
+  text "The wooden king has his crown again. Somebody has left a turnip in his hand."
+  end
+label Crowned
+  scene "The king in the square"
+  text "{player} set the wooden crown on the wooden head. Splinter went into splinter, and it held."
+  letterbox on
+  camera look the_kings_spot 0.8
+  effect ripple 0 0 1.2
+  cry "Calyrex"
+  setflag FLAG_GALAR_CALYREX_IN_SQUARE
+  show calyrex_square
+  faceto calyrex_square player
+  text "Somebody small stood beside the statue, holding out the same empty hand. Then the hand closed, and it was a challenge."
+  camera release 0.5
+  wildbattle "Calyrex" 80 hidelevel endafter 4 canlose
+  heal
+  text "It lowered its hand and swayed. The light about its head was no brighter than a candle's."
+  setflag FLAG_GALAR_PEONY_IN_SQUARE
+  placeat peony_square freezington_lodge_corner
+  show peony_square
+  walkto peony_square peony_in_the_square fast
+  faceto peony_square calyrex_square
+  speaker "Peony"
+  say "I heard a thump! Was that the thump of a legend? ...Oh. Oh, but he's little!"
+  effect ripple 0 0 1.2
+  text "The small king raised a finger. Peony stopped with his mouth open, and hung a hand's breadth off the snow."
+  faceto peony_square player
+  speaker "Calyrex"
+  say "This one has a loud head and a good heart. He will do to speak through."
+  say "I am Calyrex. I was king of this land when its snow was younger. You gave me back my crown, and so you can see me again. A little."
+  say "The fields grew because people thanked me for them. When they stopped, so did I. Look at me. I could not push over a snowman."
+  say "And my steed has gone its own way. It is proud. It will not carry a king whom nobody remembers."
+  say "Will you ask in this village what they still know of me? Someone wrote it down once. I saw him lick the pencil."
+  text "Peony dropped back into the snow and blinked."
+  speaker "Peony"
+  say "...and nineteen! Ha! What did I miss? Did he say anything? What d'you mean, I did?"
+  say "Right! I'm writing this down before I forget what I can't remember! Nobody move!"
+  walkto peony_square freezington_lodge_corner fast
+  hide peony_square
+  clearflag FLAG_GALAR_PEONY_IN_SQUARE
+  setvar VAR_GALAR_CALYREX 2
+  endscene
+  end
+
+
+# The king in the square, while the village is asked and the seeds are sown (VAR_GALAR_CALYREX 2 to 4)
+script Calyrex
+  faceto calyrex_square player
+  if var VAR_GALAR_CALYREX == 4 goto TheCarrot
+  cry "Calyrex"
+  if var VAR_GALAR_CALYREX == 3 goto Seeds
+  text "Calyrex looks from house to house, as if one of them ought to remember something. Its eyes stop at the mayor's."
+  end
+label Seeds
+  text "Calyrex sees the seeds in your hand. It points north to the white hill, and then to the mist under the mountain, and waits to see which you'll choose."
+  end
+label TheCarrot
+  scene "The steed"
+  text "Calyrex held the carrot up by its leaves. It was nearly as tall as the king."
+  letterbox on
+  shake calyrex_square 2
+  text "Then the ground began to drum."
+  if var VAR_GALAR_CALYREX_STEED == 2 goto TheBlackOne
+  setflag FLAG_GALAR_GLASTRIER_IN_SQUARE
+  placeat glastrier_square freezington_east
+  show glastrier_square
+  cry "Glastrier"
+  walkto glastrier_square steed_in_the_square fast
+  faceto glastrier_square player
+  letterbox off
+  text "A white horse with a mask of ice came down on the square. It wanted the carrot, and it wasn't going to ask."
+  wildbattle "Glastrier" 75 hidelevel endafter 5 canlose
+  heal
+  cry "Glastrier"
+  walkto glastrier_square freezington_east fast
+  hide glastrier_square
+  clearflag FLAG_GALAR_GLASTRIER_IN_SQUARE
+  text "It had the carrot out of Calyrex's hand and was gone up the mountain. A hank of white hair was caught on the statue."
+  goto Gone
+label TheBlackOne
+  setflag FLAG_GALAR_SPECTRIER_IN_SQUARE
+  placeat spectrier_square freezington_east
+  show spectrier_square
+  cry "Spectrier"
+  walkto spectrier_square steed_in_the_square fast
+  faceto spectrier_square player
+  letterbox off
+  text "A black horse stood in the square with its hair over its eyes, and its hooves made no mark. It wanted the carrot, and it wasn't going to ask."
+  wildbattle "Spectrier" 75 hidelevel endafter 5 canlose
+  heal
+  cry "Spectrier"
+  walkto spectrier_square freezington_east fast
+  hide spectrier_square
+  clearflag FLAG_GALAR_SPECTRIER_IN_SQUARE
+  text "It had the carrot out of Calyrex's hand and was gone up the mountain. A hank of black hair was caught on the statue."
+label Gone
+  text "Calyrex wound the hair round its finger, pulled a petal from the light of its own crown, and laid both in your hand."
+  text "It made a loop in the air, and another through it, and looked at the mayor's house. Then it pointed at the top of the mountain."
+  hide calyrex_square
+  clearflag FLAG_GALAR_CALYREX_IN_SQUARE
+  setflag FLAG_GALAR_CALYREX_AT_SHRINE
+  setvar VAR_GALAR_CALYREX 5
+  endscene
   end

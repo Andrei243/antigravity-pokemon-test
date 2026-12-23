@@ -1,0 +1,104 @@
+{
+  "displayName": {
+    "en": [
+      "League Club Room"
+    ],
+    "text": [
+      "Sala clubului Ligii"
+    ]
+  },
+  "people": {
+    "kieran_club": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "...What?"
+        ],
+        "text": [
+          "...Ce?"
+        ]
+      }
+    },
+    "carmine_club": {
+      "name": {
+        "en": [
+          "Carmine"
+        ],
+        "text": [
+          "Carmine"
+        ]
+      }
+    },
+    "drayton_club": {
+      "name": {
+        "en": [
+          "Drayton"
+        ],
+        "text": [
+          "Drayton"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Heya. Don't mind me. I'm furniture."
+        ],
+        "text": [
+          "Salutare. Nu mă băga în seamă. Sunt mobilă."
+        ]
+      }
+    },
+    "club_student": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Student"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "He's right about turn four. That's the worst part."
+        ],
+        "text": [
+          "Are dreptate cu tura a patra. Asta-i partea cea mai rea."
+        ]
+      }
+    },
+    "club_student_b": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Student"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "We used to have a film night. Drayton chose the films. They were all terrible and I miss them so much."
+        ],
+        "text": [
+          "Aveam o seară de film. Filmele le alegea Drayton. Erau toate groaznice și mi-e atât de dor de ele."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "12,3": {
+      "en": [
+        "The League's table on the screen: one name at the top, and a long gap under it."
+      ],
+      "text": [
+        "Clasamentul Ligii pe ecran: un nume sus de tot și un gol lung sub el."
+      ]
+    }
+  }
+}

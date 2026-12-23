@@ -45,6 +45,22 @@
         { "species": "Lotad", "minLevel": 60, "maxLevel": 62, "weight": 12 }
       ],
       "density": 2, "cap": 3
+    },
+    // (plan 32 · OW7's water zones) The spring's own water
+    {
+      "name": "waterhead_spring",
+      "water": true,
+      "polygon": [[-5, -138], [29, -138], [29, -110], [-5, -110]],
+      "minY": 7.5, "maxY": 8.5,
+      "slots": [
+        { "species": "Poliwag", "minLevel": 60, "maxLevel": 62, "weight": 18 },
+        { "species": "Chewtle", "minLevel": 60, "maxLevel": 62, "weight": 16 },
+        { "species": "Basculin-White-Striped", "minLevel": 61, "maxLevel": 63, "weight": 12 },
+        { "species": "Poliwhirl", "minLevel": 62, "maxLevel": 64, "weight": 8 },
+        { "species": "Quagsire", "minLevel": 63, "maxLevel": 65, "weight": 5 },
+        { "species": "Drednaw", "minLevel": 64, "maxLevel": 66, "weight": 3 }
+      ],
+      "density": 3, "cap": 3
     }
   ],
   "people": [

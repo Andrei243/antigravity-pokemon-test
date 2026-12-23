@@ -1,6 +1,7 @@
 # Peony's lodge in Freezington (plan 33 · GL9): the three legends of his tour, told in one go, and the lodge's keeper, who sees to
 # a team. VAR_GALAR_TUNDRA is tundra_slippery_slope.txt's count. Our own lines (docs/mechanics/rulings.md, "The Crown
-# Tundra").
+# Tundra"). Since the second session: the tundra's own Pokédex, handed over with the legends, the wooden crown Peony has
+# been cutting bread on (VAR_GALAR_CALYREX, tundra_freezington.txt's count), and what he makes of each legend as it's found.
 
 
 script OnEnter
@@ -19,6 +20,9 @@ label Welcome
   say "And legend the third! Three great birds that come to the red tree over Ballimere Lake when it's in fruit, and can't stand the sight of each other!"
   say "That's it. That's the lot. Nobody's ever got to the end of one of them, never mind three."
   say "I'd go myself, only... somebody ought to be in when Nia gets back. You go! See what there is to see, then come and tell me!"
+  setflag FLAG_GALAR_TUNDRA_POKEDEX
+  fanfare item
+  text "The Crown Tundra's own pages were added to the Pokédex!"
   setvar VAR_GALAR_TUNDRA 3
   endscene
   heal
@@ -28,8 +32,43 @@ label Welcome
 script Peony
   face peony_lodge player
   speaker "Peony"
+  if not flag FLAG_GALAR_TUNDRA_POKEDEX goto Pages
+  if var VAR_GALAR_CALYREX >= 7 goto KingFound
+  if var VAR_GALAR_CALYREX >= 2 goto KingMet
+  if var VAR_GALAR_CALYREX == 1 goto GoOn
+  if flag FLAG_GALAR_TUNDRA_KING_READ goto TheBoard
   say "The king with no crown, the four stone houses, the birds in the red tree. Have a walk round the lot of them first. That's what day one's for!"
   say "And if you run into Nia, you never saw me ask. But is she eating?"
+  end
+label Pages
+  say "Hang on, before you go! I've got pages for that Pokédex of yours. Everything that walks about up here! Nia did the drawings. Don't tell her I've got them."
+  setflag FLAG_GALAR_TUNDRA_POKEDEX
+  fanfare item
+  text "The Crown Tundra's own pages were added to the Pokédex!"
+  end
+label TheBoard
+  scene "Peony's bread board"
+  say "Broken off, you say? All round? Like a big wooden ring with the bottom gone? Huh. Never seen anything of the kind."
+  say "Here, have a sandwich while you think. I'll just cut you a..."
+  text "Peony looked at the bread. He looked at what was under the bread. It was round, and wooden, and had points."
+  say "...I found it in the woodpile. It's the best bread board I've ever had. Oh, no. Oh, I've been buttering a legend!"
+  say "One splinter came off when I washed it, so I put it back on his head to be tidy. Take it! Quick! Put it back before he notices!"
+  fanfare item
+  text "{player} was given the wooden crown. It smells of cheese."
+  setvar VAR_GALAR_CALYREX 1
+  endscene
+  end
+label GoOn
+  say "Go on! Out in the square! Put it on his head, and tell him I'm sorry about the crumbs!"
+  end
+label KingMet
+  say "I've got it all written down! \"Small. Green. Big head.\" And then it says \"loud head, good heart\", and that's not even my handwriting."
+  if var VAR_GALAR_CALYREX >= 4 end
+  say "You go round the village, like he said. Like I said? Try the mayor. He's the one with the books."
+  end
+label KingFound
+  say "You rode down the mountain with a king! An actual one! That's legend the first, ticked off, and I was in it! I was the mouth!"
+  say "Two more to go, if you've not done them already. And if they need a mouth, you know where I live."
   end
 
 

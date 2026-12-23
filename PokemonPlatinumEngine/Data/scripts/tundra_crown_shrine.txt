@@ -1,7 +1,112 @@
-# The Crown Shrine (plan 33 · GL9): the empty seat on the peak, GL9's second session's. Our own lines.
+# The Crown Shrine (plan 33 · GL9): the seat on the peak, and since the second session the end of the first legend, the king
+# and his steed (docs/mechanics/rulings.md, "The Crown Tundra's legends"). VAR_GALAR_CALYREX is tundra_freezington.txt's
+# count, and VAR_GALAR_CALYREX_STEED says which horse came: 1 Glastrier, 2 Spectrier. Our own lines.
 
 
 script TheEmptySeat
+  if var VAR_GALAR_CALYREX == 5 goto Waiting
+  if var VAR_GALAR_CALYREX == 6 goto Reins
+  if var VAR_GALAR_CALYREX >= 7 goto Kept
   text "A stone seat stands between two columns. It's too small for a grown person, and there is no dust on it, and no snow."
   text "A leaf is carved on its back. For a moment it seems to be a different green from the one it was."
   end
+label Waiting
+  text "Calyrex sits in the stone seat, and it fits. It holds up one hand, closes it, and pulls, twice, on something that isn't there."
+  text "It wants the reins. Somebody in Freezington must know how to braid."
+  end
+label Kept
+  text "The seat is warm. Moss has come up between the stones, and one white flower."
+  end
+label Reins
+  if flag FLAG_GALAR_CALYREX_RIDDEN goto Again
+  scene "The king's ride"
+  letterbox on
+  camera look crown_shrine_steed 1
+  text "Calyrex stood up from its seat and called, and it made no sound at all."
+  if var VAR_GALAR_CALYREX_STEED == 2 goto BlackCall
+  setflag FLAG_GALAR_GLASTRIER_AT_SHRINE
+  placeat glastrier_shrine crown_shrine_road
+  show glastrier_shrine
+  cry "Glastrier"
+  walkto glastrier_shrine crown_shrine_steed fast
+  faceto glastrier_shrine calyrex_shrine
+  goto Came
+label BlackCall
+  setflag FLAG_GALAR_SPECTRIER_AT_SHRINE
+  placeat spectrier_shrine crown_shrine_road
+  show spectrier_shrine
+  cry "Spectrier"
+  walkto spectrier_shrine crown_shrine_steed fast
+  faceto spectrier_shrine calyrex_shrine
+label Came
+  text "The steed tossed its head and stamped. It still had carrot on its lip."
+  text "{player} held out the reins. Calyrex took them, walked under that enormous head, and put them on it as gently as a scarf."
+  effect ripple 0 0 1.4
+  fade out
+  hide calyrex_shrine
+  hide glastrier_shrine
+  hide spectrier_shrine
+  clearflag FLAG_GALAR_CALYREX_AT_SHRINE
+  clearflag FLAG_GALAR_GLASTRIER_AT_SHRINE
+  clearflag FLAG_GALAR_SPECTRIER_AT_SHRINE
+  if var VAR_GALAR_CALYREX_STEED == 2 goto BlackRide
+  setflag FLAG_GALAR_ICE_RIDER_AT_SHRINE
+  show ice_rider_shrine
+  goto Ridden
+label BlackRide
+  setflag FLAG_GALAR_SHADOW_RIDER_AT_SHRINE
+  show shadow_rider_shrine
+label Ridden
+  wait 0.4
+  fade in
+  cry "Calyrex"
+  speaker "Calyrex"
+  say "There. I can speak for myself again, and spare your friend the headache."
+  say "The whole land is under us, and I remember all of it. Every field. Every thank-you. The boy who would not give his snowman a nose until there were carrots."
+  say "I owe you a crown, a steed and a harvest. I will pay as a king pays: with the best battle I have, and then whatever you ask of me."
+  camera release 0.6
+  setflag FLAG_GALAR_CALYREX_RIDDEN
+  call TheKingsBattle
+  endscene
+  end
+label Again
+  speaker "Calyrex"
+  say "The mountain has patience, and so have I. Again?"
+  if var VAR_GALAR_CALYREX_STEED == 2 goto AskShadow
+  ask "Battle Calyrex on Glastrier?"
+  if no end
+  call TheKingsBattle
+  end
+label AskShadow
+  ask "Battle Calyrex on Spectrier?"
+  if no end
+  call TheKingsBattle
+  end
+
+
+# The battle itself: caught, the king goes along with its steed under it (the Reins of Unity part them); otherwise it waits
+script TheKingsBattle
+  if var VAR_GALAR_CALYREX_STEED == 2 goto Shadow
+  wildbattle "Calyrex-Ice" 80 nofleeing
+  goto Fought
+label Shadow
+  wildbattle "Calyrex-Shadow" 80 nofleeing
+label Fought
+  if result == 3 goto Caught
+  if rule nocatching "Calyrex" goto Leaves
+  speaker "Calyrex"
+  say "You were gentle with an old king. Come again, and don't be."
+  return
+label Leaves
+  speaker "Calyrex"
+  say "You don't take kings along, I see. That is a kind of manners too. Then I'll go and look at the turnips. Farewell, and thank you."
+  goto Gone
+label Caught
+  text "Far below, one after another, the lamps of Freezington came on."
+label Gone
+  hide ice_rider_shrine
+  hide shadow_rider_shrine
+  clearflag FLAG_GALAR_ICE_RIDER_AT_SHRINE
+  clearflag FLAG_GALAR_SHADOW_RIDER_AT_SHRINE
+  setvar VAR_GALAR_CALYREX 7
+  return

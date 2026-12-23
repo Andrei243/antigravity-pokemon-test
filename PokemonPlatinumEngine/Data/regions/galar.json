@@ -10,9 +10,9 @@
   // overworld, so it names no "map"
   "field": "open",
   // Sword and Shield's own Galar Pokédex; the Isle of Armor's is a further one Mustard hands over with
-  // the first trial (plan 33 · GL8), as the Crown Tundra's will be (GL9)
+  // the first trial (plan 33 · GL8), and the Crown Tundra's another Peony hands over with his three legends (GL9)
   "dex": "galar",
-  "laterDexes": [ { "dex": "isle-of-armor", "flag": "FLAG_GALAR_ISLE_POKEDEX" } ],
+  "laterDexes": [ { "dex": "isle-of-armor", "flag": "FLAG_GALAR_ISLE_POKEDEX" }, { "dex": "crown-tundra", "flag": "FLAG_GALAR_TUNDRA_POKEDEX" } ],
   "nationalUnlock": "HallOfFame",
   // A new game begun here (--region Galar) wakes in the player's room in Postwick with nothing, and the Champion hands
   // over the first Pokémon in his brother's garden (plan 33 · GL1)

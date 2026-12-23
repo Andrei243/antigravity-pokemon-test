@@ -1,0 +1,292 @@
+{
+  "name": "Blueberry_EntranceHall",
+  "displayName": "Blueberry Academy",
+  "bgmTrack": "paldea/academy",
+  "interior": "Lab",
+  "trees": "Round",
+  "width": 17,
+  "height": 13,
+  "ground": [
+    "#################",
+    "#################",
+    "#################",
+    "#___________P___#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "########D########"
+  ],
+  "solid": [
+    "#################",
+    "#################",
+    "###.#########.###",
+    "##...###..###..##",
+    "#....###..##....#",
+    "#....#######....#",
+    "#...............#",
+    "##.#............#",
+    "##.#............#",
+    "##.#............#",
+    "#...............#",
+    "##.............##",
+    "########.########"
+  ],
+  "props": [
+    {
+      "type": "WallEmblem",
+      "x": 8,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Window",
+      "x": 5,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Window",
+      "x": 10,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 5,
+      "y": 3,
+      "width": 1,
+      "depth": 2
+    },
+    {
+      "type": "Counter",
+      "x": 11,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Computer",
+      "x": 10,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 10,
+      "y": 4,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 5,
+      "y": 5,
+      "width": 7,
+      "depth": 1
+    },
+    {
+      "type": "HealingMachine",
+      "x": 7,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 15,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "StoreShelf",
+      "x": 1,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "StoreShelf",
+      "x": 1,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "StoreShelf",
+      "x": 1,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 3,
+      "y": 7,
+      "width": 1,
+      "depth": 3
+    },
+    {
+      "type": "Rug",
+      "x": 8,
+      "y": 11,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 11,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 15,
+      "y": 11,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 15,
+      "y": 6,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 15,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 8,
+      "sourceY": 12,
+      "targetMap": "Terarium",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    },
+    {
+      "sourceX": 3,
+      "sourceY": 2,
+      "targetMap": "Blueberry_Classroom",
+      "targetX": 7,
+      "targetY": 9,
+      "targetFacing": "Up"
+    },
+    {
+      "sourceX": 13,
+      "sourceY": 2,
+      "targetMap": "Blueberry_LeagueClub",
+      "targetX": 7,
+      "targetY": 9,
+      "targetFacing": "Up"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "nurse_blueberry",
+      "name": "Nurse",
+      "npcType": "Nurse",
+      "x": 8,
+      "y": 4,
+      "facing": "Down",
+      "isHealingNurse": true
+    },
+    {
+      "name": "PC Terminal",
+      "npcType": "Trainer",
+      "x": 12,
+      "y": 3,
+      "facing": "Up",
+      "isPCTerminal": true
+    },
+    {
+      "id": "blueberry_clerk",
+      "name": "Clerk",
+      "npcType": "Clerk",
+      "x": 2,
+      "y": 8,
+      "facing": "Right",
+      "dialog": [
+        "Clerk: School shop! Pens, Potions, Poké Balls. We sell a great many more of the last two."
+      ],
+      "isPokeMartClerk": true
+    },
+    {
+      "id": "cyrano_hall",
+      "name": "Cyrano",
+      "npcType": "cyrano",
+      "x": 11,
+      "y": 8,
+      "facing": "Left",
+      "script": "Cyrano"
+    },
+    {
+      "id": "lacey_hall",
+      "name": "Lacey",
+      "npcType": "lacey",
+      "x": 7,
+      "y": 8,
+      "facing": "Down",
+      "dialog": [
+        "One moment. I'm finding my place in the speech."
+      ],
+      "shownBy": "FLAG_PALDEA_BB_LACEY_IN_HALL"
+    },
+    {
+      "id": "blueberry_pilot",
+      "name": "Attendant",
+      "npcType": "receptionist",
+      "x": 13,
+      "y": 10,
+      "facing": "Left",
+      "script": "FlightHome"
+    },
+    {
+      "id": "hall_student_a",
+      "name": "Student",
+      "npcType": "bb_student_f",
+      "x": 13,
+      "y": 5,
+      "facing": "Down",
+      "dialog": [
+        "The door behind me's the League's club room. Knock, wait, and don't say \"wowzers\". He hates it now."
+      ]
+    },
+    {
+      "id": "hall_student_b",
+      "name": "Student",
+      "npcType": "bb_student_m",
+      "x": 4,
+      "y": 5,
+      "facing": "Down",
+      "dialog": [
+        "You can hear the sea if you put your ear to the wall. Or it's the plumbing. We've a bet on it."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

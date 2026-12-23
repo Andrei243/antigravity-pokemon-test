@@ -446,6 +446,10 @@ public sealed class SpeciesSources
                     case Op.WildBattle when i.Staged is not { Staged: true }: f.Species(i.Name, $"{where}: met"); break;
                     // A boss the story brings to a raid, caught at its end (plan 33 · GL6: Eternatus)
                     case Op.Raid when i.Name == "boss": f.Species(PokemonDatabase.Get(i.Other)?.Name ?? PokemonDatabase.SpeciesOfForm(i.Other)?.Name, $"{where}: a raid's boss"); break;
+                    // What the Max Lair lends and holds, each caught in a raid and one of them kept (plan 33 · GL9)
+                    case Op.Adventure when i.Name == "keep":
+                        foreach (string s in Models.DynamaxAdventure.Lair.Rentals.Concat(Models.DynamaxAdventure.Lair.Legends)) f.Species(s, $"{where}: a Dynamax Adventure");
+                        break;
                     case Op.Roamer: f.Species(i.Name, $"{where}: roaming"); break;
                     case Op.Trade: f.Species(NpcTrades.Get(i.Name)?.Gives, $"{where}: a trade"); break;
                     case Op.Give or Op.AddItem or Op.Find: f.Item(i.Name, $"{where}: given"); break;

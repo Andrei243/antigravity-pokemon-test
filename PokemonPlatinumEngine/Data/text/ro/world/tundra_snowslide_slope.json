@@ -55,6 +55,16 @@
           "Deci iar mă rostogolesc."
         ]
       }
+    },
+    "glastrier_field": {
+      "name": {
+        "en": [
+          "Glastrier"
+        ],
+        "text": [
+          "Glastrier"
+        ]
+      }
     }
   },
   "signs": {}

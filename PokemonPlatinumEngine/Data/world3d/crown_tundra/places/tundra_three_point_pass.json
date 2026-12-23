@@ -3,7 +3,8 @@
   // over the water. Our own place. Scripts: Data/scripts/tundra_three_point_pass.txt
   "markers": [
     { "name": "three_point_pass", "at": [9, 5.39, 98], "yaw": 180 },
-    { "name": "iron_temple", "at": [2, 3.87, 146], "yaw": 180 }
+    { "name": "iron_temple", "at": [2, 3.87, 146], "yaw": 180 },
+    { "name": "iron_ruins_out", "at": [2, 3.8, 138.4], "yaw": 0 }
   ],
   "triggers": [
     { "name": "the_iron_temple", "cylinder": {"at": [2, 141.6], "radius": 1.6, "bottom": 2.8, "top": 7.8}, "script": "TheTemple" }
@@ -41,5 +42,8 @@
     { "at": [22, 86], "kind": "pine", "size": 1.1 },
     { "at": [-8, 146], "kind": "pine", "size": 1.1 },
     { "at": [18, 118], "kind": "pine", "size": 0.9 }
+  ],
+  "doors": [
+    { "name": "iron_ruins_door", "box": {"min": [0.8, 3, 136.4], "max": [3.2, 7.199999999999999, 137.5]}, "room": "IronRuins", "at": [6, 11], "facing": "up", "out": "iron_ruins_out", "openedBy": "FLAG_GALAR_IRON_TEMPLE_OPEN" }
   ]
 }

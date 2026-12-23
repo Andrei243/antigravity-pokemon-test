@@ -91,6 +91,53 @@ public class MountGameTests
         });
     }
 
+    /// <summary>
+    /// A wild Pokémon met riding over the water (plan 32 · OW7's water zones): the battle is the water's, its fade takes the
+    /// player off, and they are back on the mount as the field comes back, where they could not have got on by themselves.
+    /// </summary>
+    [Fact]
+    public void ABattleMetOnTheWaterLeavesThePlayerOnTheMountAfterIt()
+    {
+        Headless.Play(engine =>
+        {
+            Headless.PastTheOpening(engine);
+            var game = engine.Drive;
+            engine.RegionMovementOverride = Paldea;
+            game.Story.SetVar(MountRules.MountVariable, MountRules.Koraidon);
+            game.Story.Set("FLAG_PALDEA_MOUNT_SWIM");
+            var map = new OpenMap("MountTestSea", "OpenTest", new[] { new OpenMarker("start", new OpenPos(0, -1100, 0), OpenYaw.East) });
+            map.Add(OpenBox.Metres("bed", -100, -5, -100, 100, -4, 100));
+            map.Add(OpenWaterBox.Metres("sea", -100, -100, 100, 100, 0));
+            var zone = new OpenZone("sea", "sea", new (int, int)[] { (90_000, 90_000), (91_000, 90_000), (91_000, 91_000) }, -500, 500,
+                new[] { new OpenSlot("Magikarp", 5, 5, 1) }, 1, 1) { Water = true };
+            game.PlaceOpen(map, "start");
+            Frames(engine, 2);
+            Assert.Equal(OpenStance.Swimming, game.OpenPlayer!.Body.Stance);
+            Assert.False(game.ToggleMount());
+            game.OpenPlayer.Body.Mount();
+            game.OpenWild!.Put(map, zone, zone.Slots[0], 5, new OpenPos(4_000, -1100, 0), OpenYaw.West);
+            for (int f = 0; f < 60 * 5 && game.State != GameState.Battle; f++) Frames(engine, 1, ActionFrame.Stick(127, 0));
+            Assert.Equal(GameState.Battle, game.State);
+            Assert.Equal(PokemonPlatinumEngine.Battle.Sim.BattleTerrain.Water, game.Battle!.Core.Conditions.Terrain);
+            Assert.False(game.OpenMounted);
+            int hit = game.Party.Members[0].Moves.FindIndex(m => m.Data.Category != MoveCategory.Status);
+            for (int f = 0; f < 60 * 120 && (game.State != GameState.Overworld || engine.ScriptRunning); f++)
+            {
+                if (game.Battle is { IsBattleOver: false } battle && battle.HUD.MenuState == PokemonPlatinumEngine.Battle.BattleMenuState.Main)
+                {
+                    foreach (var p in game.Party.Members) p.CurrentHP = p.MaxHP;
+                    battle.SelectMove(hit);
+                }
+                Frames(engine, 1, f % 8 == 0 ? ActionFrame.Press(GameAction.Confirm) : ActionFrame.None);
+            }
+            Assert.Equal(GameState.Overworld, game.State);
+            Frames(engine, 90);
+            Assert.True(engine.InOpenField);
+            Assert.Equal(OpenStance.Swimming, game.OpenPlayer!.Body.Stance);
+            Assert.True(game.OpenMounted);
+        });
+    }
+
     [Fact]
     public void AFadeOrAScriptTakesThePlayerOffAndASaveWakesRidingOnlyWhereTheMountMayBeRidden()
     {

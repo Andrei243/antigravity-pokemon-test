@@ -55,10 +55,30 @@ script Peonia
 label Heard
   say "He told you about the legends? All three? With the voices?"
   say "...He's not a bad dad. He's just a lot of dad. When this lift works, come with me instead. I'll need somebody who can battle."
+  sound "door_open"
+  text "Behind the steel shutters, something went ping."
+  emote peonia_lair exclaim
+  say "...Was that the lift? That was the lift! That was the lift going PING! Come on!"
+  walkto peonia_lair max_lair_door fast
+  hide peonia_lair
+  clearflag FLAG_GALAR_PEONIA_AT_LAIR
+  setflag FLAG_GALAR_PEONIA_IN_LAIR
+  setflag FLAG_GALAR_MAX_LAIR_OPEN
   end
 
 
 script LairDoor
+  if flag FLAG_GALAR_MAX_LAIR_OPEN end
   text "Steel shutters, higher than a house. Something behind them hums, and the hum has a heartbeat."
   text "A card is taped to the frame: \"MAX LAIR. Lift under test. Please do not lean on the mountain.\""
+  end
+
+
+# A print of Cobalion's (common.CobalionTracked counts it)
+script TracksBlue3
+  if flag FLAG_GALAR_TRACKS_COBALION_3 end
+  setflag FLAG_GALAR_TRACKS_COBALION_3
+  addvar VAR_GALAR_TRACKS_COBALION 1
+  text "Three square prints beside the road. Whatever it was stood here and watched the train come in."
+  call CobalionTracked
   end

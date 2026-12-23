@@ -1,0 +1,20 @@
+{
+  // The Terarium's ways (plan 34 · PD11): one out of the plaza into each biome, on to its court, and between the biomes by the
+  // two gaps and the two caves, so that the whole dome is walked round
+  "roads": [
+    { "name": "to the savanna", "points": [[16, 16], [34, 34], [58, 48], [82, 46], [105, 41]], "width": 3.4, "shoulder": 3 },
+    { "name": "through the east gap to the snow", "points": [[112, 32], [118, 18], [118, 0], [116, -20], [108, -36]], "width": 3, "shoulder": 3 },
+    { "name": "across the savanna to the labyrinth", "points": [[56, 48], [54, 66], [42, 78], [30, 12.2, 80], [22, 12.2, 80]], "width": 3, "shoulder": 3 },
+    { "name": "to the coast", "points": [[-16, 16], [-34, 34], [-50, 48], [-62, 62]], "width": 3.4, "shoulder": 3 },
+    { "name": "over the sand bar to the island", "points": [[-62, 62], [-74, 74], [-94, 94]], "width": 3, "shoulder": 2.5, "surface": "Sand" },
+    { "name": "from the coast to the labyrinth", "points": [[-46, 46], [-40, 62], [-32, 74], [-26, 12.2, 78], [-20, 12.2, 78]], "width": 3, "shoulder": 3 },
+    { "name": "along the coast to the canyon", "points": [[-52, 48], [-72, 34], [-90, 24], [-100, 12], [-100, 0], [-107, -24], [-104, -44]], "width": 3, "shoulder": 3 },
+    { "name": "to the canyon", "points": [[-16, -16], [-32, -32], [-46, -46], [-64, -56], [-70, -58], [-74, -78], [-83, -98]], "width": 3.2, "shoulder": 3 },
+    { "name": "the canyon's west arm", "points": [[-68, -57], [-88, -56], [-104, -44]], "width": 3, "shoulder": 3 },
+    { "name": "up the mesa", "points": [[-83, 12.3, -99], [-91, 15.5, -112], [-105, 19.5, -114], [-115, 23.5, -103], [-117, 27, -91], [-109, 30, -80]], "width": 3.2, "shoulder": 1.2 },
+    { "name": "from the canyon to the cavern", "points": [[-83, -98], [-77, -118], [-56, -130], [-40, -122], [-28, 12.4, -117], [-20, 12.4, -116]], "width": 3, "shoulder": 3 },
+    { "name": "to the snow", "points": [[16, -16], [32, -32], [50, -48], [70, -56], [88, -50], [106, -45]], "width": 3.4, "shoulder": 3 },
+    { "name": "out of the cavern into the snow", "points": [[20, 12.4, -115], [30, 12.6, -114], [42, -104], [48, -86], [54, -66], [58, -51]], "width": 3, "shoulder": 3 },
+    { "name": "up the snow hill", "points": [[100, -54], [94, -72], [98, -92], [112, -98]], "width": 2.8, "shoulder": 3 }
+  ]
+}

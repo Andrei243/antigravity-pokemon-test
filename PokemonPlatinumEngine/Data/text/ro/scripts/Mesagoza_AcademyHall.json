@@ -248,5 +248,105 @@
         "Aici sunt. Autobuzul nu, e în spate, dar eu da."
       ]
     }
+  ],
+  "BlueberryDirector": [
+    {
+      "en": [
+        "Cyrano"
+      ],
+      "text": [
+        "Cyrano"
+      ]
+    },
+    {
+      "en": [
+        "Now, let me see. Walks in as though the building belonged to nobody in particular. A bag full of sand. You'll be {player}!"
+      ],
+      "text": [
+        "Ia să vedem. Intră de parcă clădirea n-ar fi a nimănui anume. Are geanta plină de nisip. Trebuie să fii {player}!"
+      ]
+    },
+    {
+      "en": [
+        "I'm Cyrano, the director of Blueberry Academy. We're Briar's school, and we're at the bottom of the sea. On purpose, I should add."
+      ],
+      "text": [
+        "Sunt Cyrano, directorul Academiei Blueberry. Suntem școala lui Briar și stăm pe fundul mării. Dinadins, trebuie să adaug."
+      ]
+    },
+    {
+      "en": [
+        "She sent me your account of the Kitakami tale. I read it twice. The second time I missed my flight."
+      ],
+      "text": [
+        "Mi-a trimis relatarea ta despre povestea din Kitakami. Am citit-o de două ori. A doua oară am pierdut avionul."
+      ]
+    },
+    {
+      "en": [
+        "I've come to ask you to be our exchange student. We battle two against two, we've a country under a glass roof, and the canteen is improving."
+      ],
+      "text": [
+        "Am venit să te invit la un schimb de experiență. Luptăm doi contra doi, avem o țară sub un acoperiș de sticlă, iar cantina e tot mai bună."
+      ]
+    },
+    {
+      "en": [
+        "Go to Blueberry Academy as an exchange student?"
+      ],
+      "text": [
+        "Mergi la Academia Blueberry pentru un schimb de experiență?"
+      ]
+    },
+    {
+      "en": [
+        "Splendid! Clavell will be sorry. I shall tell him over my shoulder."
+      ],
+      "text": [
+        "Splendid! Lui Clavell o să-i pară rău. O să-i spun din mers, peste umăr."
+      ]
+    },
+    {
+      "en": [
+        "A flight over the sea, a landing on it, and a lift that goes down for longer than a lift should..."
+      ],
+      "text": [
+        "Un zbor peste mare, o aterizare pe ea și un lift care coboară mai mult decât ar trebui să coboare un lift..."
+      ]
+    },
+    {
+      "en": [
+        "Take your time. I shall be admiring your staircase. We've only the one lift, and nobody has ever admired it."
+      ],
+      "text": [
+        "Gândește-te în voie. Eu o să vă admir scara. Noi avem doar un lift și nu l-a admirat nimeni niciodată."
+      ]
+    }
+  ],
+  "BlueberryFlight": [
+    {
+      "en": [
+        "Attendant"
+      ],
+      "text": [
+        "Însoțitoarea"
+      ]
+    },
+    {
+      "en": [
+        "The next flight to Blueberry Academy is whenever you say so. Shall we?"
+      ],
+      "text": [
+        "Următorul zbor spre Academia Blueberry e când spui tu. Plecăm?"
+      ]
+    },
+    {
+      "en": [
+        "Then the sea will wait. It's good at it."
+      ],
+      "text": [
+        "Atunci marea o să aștepte. Se pricepe la asta."
+      ]
+    }
   ]
 }

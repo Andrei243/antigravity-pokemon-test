@@ -2431,6 +2431,28 @@ way 1, from answer 1
   Crasher Wake> "He'll douse every fire and wash you away! Crash! Crash! ...But lightning, he'd rather not say!" Thank you, thank you.
   ? What is there for a Trainer to do in a place like this? As far as I can see, nothing but battle! Well? = No
   + FLAG_MAP_LOCAL_BATTLEGROUND_DECLINED_WAKE
+=== Blueberry_EntranceHall.Cyrano
+from Cyrano at 11,8 of Blueberry_EntranceHall
+way -
+  Cyrano> Lacey has gone on ahead to the Terarium. Take the lift at the end of the hall. I'd hurry. She has a pointer.
+=== Blueberry_EntranceHall.FlightHome
+from Attendant at 13,10 of Blueberry_EntranceHall
+way 0
+  Attendant> Up the lift and home to Mesagoza?
+  ? Up the lift and home to Mesagoza? = Yes
+  * warp Mesagoza_AcademyHall 7 10
+way 1, from answer 1
+  Attendant> Very sensible. It's raining up there.
+  ? Up the lift and home to Mesagoza? = No
+=== Blueberry_LeagueClub.Carmine
+from Carmine at 9,6 of Blueberry_LeagueClub
+way -
+  Carmine> The savanna, the island, the mesa, the snow. Go on! I'll stay here and glare at his chair.
+=== Blueberry_LeagueClub.TheChair
+from the tile read at 11,7 of Blueberry_LeagueClub
+from the tile read at 11,8 of Blueberry_LeagueClub
+way -
+  > A big swivel chair with a cushion the shape of nobody. A notebook lies open on it: battles, in small, careful, tired handwriting.
 === BlushMountain_PowerPlant.Chief
 from Plant Chief at 8,4 of BlushMountain_PowerPlant
 way -
@@ -4632,6 +4654,15 @@ way -
   * fade out
   * fade in
   + FLAG_TALKED_TO_DR_FOOTSTEP
+=== Freezington_MayorsHouse.Mayor
+from Mayor at 2,6 of Freezington_MayorsHouse
+way -
+  Mayor> Welcome to Freezington! Forty people, five houses and one king, and the king's made of wood.
+  Mayor> My grandfather's grandfather said he was real, and rode a great horse up to the mountain. We'd all like to believe it. It's a long winter.
+=== Freezington_MayorsHouse.MayorsWife
+from Mayor's Wife at 7,4 of Freezington_MayorsHouse
+way -
+  Mayor's Wife> The soup's turnip. It's always turnip. Ask me what's for pudding. Go on.
 === Freezington_PeonysLodge.Keeper
 from Lodge Keeper at 8,5 of Freezington_PeonysLodge
 way -
@@ -4641,8 +4672,10 @@ way -
 === Freezington_PeonysLodge.Peony
 from Peony at 5,4 of Freezington_PeonysLodge
 way -
-  Peony> The king with no crown, the four stone houses, the birds in the red tree. Have a walk round the lot of them first. That's what day one's for!
-  Peony> And if you run into Nia, you never saw me ask. But is she eating?
+  Peony> Hang on, before you go! I've got pages for that Pokédex of yours. Everything that walks about up here! Nia did the drawings. Don't tell her I've got them.
+  > The Crown Tundra's own pages were added to the Pokédex!
+  * fanfare FanfareItem
+  + FLAG_GALAR_TUNDRA_POKEDEX
 === GalacticHQ1F.Door
 from Door at 22,18 of GalacticHQ1F
 from Door at 23,18 of GalacticHQ1F
@@ -6190,6 +6223,18 @@ way 0
 way 1, from answer 1
   * battle galar_nessa_1 Lost
   * scene over, unseen
+=== IcebergRuins.Titan
+from Regice at 6,5 of IcebergRuins
+way 0
+  > A block of ice stands in the middle of the hall. The floor round it is dry. It has never once dripped.
+  > Seven dots came up through the ice from a long way inside.
+  > It went out through the wall like a sunbeam through a window. The cold will be back tomorrow, and so will it.
+  * shake Regice 6
+  * cry Regice
+  * wildbattle Regice 70 Won
+  + FLAG_DAILY_GALAR_TUNDRA_REGICE
+way 1, from answer 1
+  * wildbattle Regice 70 Lost
 === InletGrotto.Legends
 from Koraidon at 3,3 of InletGrotto
 from Miraidon at 5,3 of InletGrotto
@@ -6243,6 +6288,18 @@ way -
   + FLAG_HIDE_IRON_ISLAND_HOUSE_BYRON
   + FLAG_RECEIVED_IRON_ISLAND_HOUSE_METAL_COAT
   + seen IronIslandHouse.Byron on Iron Island
+=== IronRuins.Titan
+from Registeel at 6,5 of IronRuins
+way 0
+  > A great dark bell with arms. It's still humming your six notes.
+  > It stopped humming. That was when you noticed the dots.
+  > It rang once, and the ringing went down through the floor and took it along. Until tomorrow.
+  * shake Registeel 6
+  * cry Registeel
+  * wildbattle Registeel 70 Won
+  + FLAG_DAILY_GALAR_TUNDRA_REGISTEEL
+way 1, from answer 1
+  * wildbattle Registeel 70 Lost
 === JubilifeBoutique.Clerk
 from Clerk at 5,2 of JubilifeBoutique
 way -
@@ -8084,6 +8141,2960 @@ way 1.0.0, from answer 1
 way 1.0.1, from answer 3
   Master> Not this time. Raise Turtwig a little more, and the two of you come back to me.
   * battle master_turtwig alone Turtwig noitems Lost
+=== MaxLair.Desk
+from Scientist at 7,3 of MaxLair
+way 0.0.0.0.0.0.0.0.0.0.0.0.0
+  Peonia> You came! Right, listen. There's a Suicune at the bottom. An actual Suicune! It walks on the water down there, and nobody's seen it but the needles.
+  Peonia> I'm going, and I've got two people, and they need four. So it's you. Dad doesn't need to know. Dad will know. But he doesn't need to.
+  Scientist> You'll go down with one of ours, not your own. Three dens on the way, and then the bottom. Beat it and it's caught. At the end, each of you keeps one.
+  Scientist> Are you ready to go down?
+  Scientist> These three are rested. Take your pick.
+  Scientist> Which will you borrow?
+  > The lift went down for a long time. The light through its floor was red, and it had a heartbeat.
+  > The way divides. A light burns down each side of it: on the left the colour of the Electric type, on the right the colour of the Bug type.
+  > Which way?
+  > The den opened out. Heliolisk raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Heliolisk was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Bug type, on the right the colour of the Ground type.
+  > Which way?
+  > The den opened out. Scizor raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Scizor was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Psychic type, on the right the colour of the Fire type.
+  > Which way?
+  > The den opened out. Alakazam raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Alakazam was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > There were no more ways. There was one hall, with a lake of red light in it, and somebody standing in the middle who had been asleep since before there were names.
+  > It was Suicune, and it was awake now!
+  > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
+  > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Suicune?
+  > The Suicune is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Are you ready to go down? = Yes
+  ? Which will you borrow? = Tyrantrum
+  ? Which way? = Left: Electric
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Bug
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Psychic
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Will you keep the Suicune? = Yes
+  * fade out
+  * sound door_open
+  * fade in
+  * adventurebattle Tyrantrum Heliolisk 65 2 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Heliolisk Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * fanfare FanfareItem
+  + FLAG_GALAR_LAIR_SUICUNE
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 245
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.0.0.0.0.0.0.0.0.1.0, from answer 13
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Suicune? = No
+  ? Will you keep the Alakazam? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.0.0.0.0.0.0.0.0.1.1.0, from answer 14
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.0.0.0.0.0.0.0.0.1.1.1.0, from answer 15
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 16
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.0.0.0.0.0.0.0.1.0, from answer 12
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = Yes
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.0.0.0.0.0.0.0.1.1.0, from answer 13
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.0.0.0.0.0.0.0.1.1.1.0, from answer 14
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 15
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.0.0.0.0.0.1.0, from answer 10
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = Yes
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.0.0.0.0.0.1.1.0, from answer 11
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.0.0.0.0.0.1.1.1, from answer 12
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.0.0.1.0, from answer 7
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = Yes
+  * adventurebattle Heliolisk Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.0.0.1.1, from answer 8
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.1.0.0.0.0.0.0.0.0, from answer 5
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Bug type, on the right the colour of the Ground type.
+  > Which way?
+  > The den opened out. Scizor raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Scizor was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Psychic type, on the right the colour of the Fire type.
+  > Which way?
+  > The den opened out. Alakazam raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Alakazam was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > There were no more ways. There was one hall, with a lake of red light in it, and somebody standing in the middle who had been asleep since before there were names.
+  > It was Suicune, and it was awake now!
+  > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
+  > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Suicune?
+  > The Suicune is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Go on with the one just caught, in place of the one in hand? = No
+  ? Which way? = Left: Bug
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Psychic
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Will you keep the Suicune? = Yes
+  * adventurebattle Tyrantrum Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * fanfare FanfareItem
+  + FLAG_GALAR_LAIR_SUICUNE
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 245
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.1.0.0.0.0.0.0.0.1.0, from answer 13
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Suicune? = No
+  ? Will you keep the Alakazam? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.1.0.0.0.0.0.0.0.1.1.0, from answer 14
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.1.0.0.0.0.0.0.0.1.1.1.0, from answer 15
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.1.0.0.0.0.0.0.0.1.1.1.1, from answer 16
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.1.0.0.0.0.0.0.1.0, from answer 12
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = Yes
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.1.0.0.0.0.0.0.1.1.0, from answer 13
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.1.0.0.0.0.0.0.1.1.1.0, from answer 14
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.1.0.0.0.0.0.0.1.1.1.1, from answer 15
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.1.0.0.0.0.1.0, from answer 10
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = Yes
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.1.0.0.0.0.1.1.0, from answer 11
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.1.0.0.0.0.1.1.1, from answer 12
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.1.0.1.0, from answer 7
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = Yes
+  * adventurebattle Tyrantrum Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.0.1.0.1.1, from answer 8
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.0.1, from answer 4
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There was nothing in it but everyone who had gone down.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  * adventurebattle Tyrantrum Heliolisk 65 2 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.0.0.0.0.0.0.0.0.0, from answer 3
+  > The den opened out. Galvantula raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Galvantula was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Bug type, on the right the colour of the Ground type.
+  > Which way?
+  > The den opened out. Scizor raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Scizor was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Psychic type, on the right the colour of the Fire type.
+  > Which way?
+  > The den opened out. Alakazam raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Alakazam was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > There were no more ways. There was one hall, with a lake of red light in it, and somebody standing in the middle who had been asleep since before there were names.
+  > It was Suicune, and it was awake now!
+  > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
+  > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Suicune?
+  > The Suicune is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Which way? = Right: Bug
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Bug
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Psychic
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Will you keep the Suicune? = Yes
+  * adventurebattle Tyrantrum Galvantula 65 2 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Galvantula Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * fanfare FanfareItem
+  + FLAG_GALAR_LAIR_SUICUNE
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 245
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.0.0.0.0.0.0.0.0.1.0, from answer 13
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Suicune? = No
+  ? Will you keep the Alakazam? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.0.0.0.0.0.0.0.0.1.1.0, from answer 14
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.0.0.0.0.0.0.0.0.1.1.1.0, from answer 15
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 16
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.0.0.0.0.0.0.0.1.0, from answer 12
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = Yes
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.0.0.0.0.0.0.0.1.1.0, from answer 13
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.0.0.0.0.0.0.0.1.1.1.0, from answer 14
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.0.0.0.0.0.0.0.1.1.1.1, from answer 15
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.0.0.0.0.0.1.0, from answer 10
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = Yes
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.0.0.0.0.0.1.1.0, from answer 11
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.0.0.0.0.0.1.1.1, from answer 12
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.0.0.1.0, from answer 7
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = Yes
+  * adventurebattle Galvantula Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.0.0.1.1, from answer 8
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.1.0.0.0.0.0.0.0.0, from answer 5
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Bug type, on the right the colour of the Ground type.
+  > Which way?
+  > The den opened out. Scizor raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Scizor was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Psychic type, on the right the colour of the Fire type.
+  > Which way?
+  > The den opened out. Alakazam raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Alakazam was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > There were no more ways. There was one hall, with a lake of red light in it, and somebody standing in the middle who had been asleep since before there were names.
+  > It was Suicune, and it was awake now!
+  > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
+  > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Suicune?
+  > The Suicune is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Go on with the one just caught, in place of the one in hand? = No
+  ? Which way? = Left: Bug
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Psychic
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Will you keep the Suicune? = Yes
+  * adventurebattle Tyrantrum Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * fanfare FanfareItem
+  + FLAG_GALAR_LAIR_SUICUNE
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 245
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.1.0.0.0.0.0.0.0.1.0, from answer 13
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Suicune? = No
+  ? Will you keep the Alakazam? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.1.0.0.0.0.0.0.0.1.1.0, from answer 14
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.1.0.0.0.0.0.0.0.1.1.1.0, from answer 15
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.1.0.0.0.0.0.0.0.1.1.1.1, from answer 16
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.1.0.0.0.0.0.0.1.0, from answer 12
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = Yes
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.1.0.0.0.0.0.0.1.1.0, from answer 13
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.1.0.0.0.0.0.0.1.1.1.0, from answer 14
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.1.0.0.0.0.0.0.1.1.1.1, from answer 15
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.1.0.0.0.0.1.0, from answer 10
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = Yes
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.1.0.0.0.0.1.1.0, from answer 11
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.1.0.0.0.0.1.1.1, from answer 12
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.1.0.1.0, from answer 7
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = Yes
+  * adventurebattle Tyrantrum Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.0.1.0.1.1, from answer 8
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.0.1.1, from answer 4
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There was nothing in it but everyone who had gone down.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  * adventurebattle Tyrantrum Galvantula 65 2 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.0.0.0.0.0.0.0.0.0, from answer 2
+  > The lift went down for a long time. The light through its floor was red, and it had a heartbeat.
+  > The way divides. A light burns down each side of it: on the left the colour of the Electric type, on the right the colour of the Bug type.
+  > Which way?
+  > The den opened out. Heliolisk raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Heliolisk was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Bug type, on the right the colour of the Ground type.
+  > Which way?
+  > The den opened out. Scizor raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Scizor was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Psychic type, on the right the colour of the Fire type.
+  > Which way?
+  > The den opened out. Alakazam raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Alakazam was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > There were no more ways. There was one hall, with a lake of red light in it, and somebody standing in the middle who had been asleep since before there were names.
+  > It was Suicune, and it was awake now!
+  > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
+  > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Suicune?
+  > The Suicune is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Which will you borrow? = Noivern
+  ? Which way? = Left: Electric
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Bug
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Psychic
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Will you keep the Suicune? = Yes
+  * fade out
+  * sound door_open
+  * fade in
+  * adventurebattle Noivern Heliolisk 65 2 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Heliolisk Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * fanfare FanfareItem
+  + FLAG_GALAR_LAIR_SUICUNE
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 245
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.0.0.0.0.0.0.0.0.1.0, from answer 13
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Suicune? = No
+  ? Will you keep the Alakazam? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.0.0.0.0.0.0.0.0.1.1.0, from answer 14
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.0.0.0.0.0.0.0.0.1.1.1.0, from answer 15
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 16
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.0.0.0.0.0.0.0.1.0, from answer 12
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = Yes
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.0.0.0.0.0.0.0.1.1.0, from answer 13
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.0.0.0.0.0.0.0.1.1.1.0, from answer 14
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 15
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.0.0.0.0.0.1.0, from answer 10
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = Yes
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.0.0.0.0.0.1.1.0, from answer 11
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.0.0.0.0.0.1.1.1, from answer 12
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.0.0.1.0, from answer 7
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = Yes
+  * adventurebattle Heliolisk Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.0.0.1.1, from answer 8
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.1.0.0.0.0.0.0.0.0, from answer 5
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Bug type, on the right the colour of the Ground type.
+  > Which way?
+  > The den opened out. Scizor raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Scizor was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Psychic type, on the right the colour of the Fire type.
+  > Which way?
+  > The den opened out. Alakazam raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Alakazam was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > There were no more ways. There was one hall, with a lake of red light in it, and somebody standing in the middle who had been asleep since before there were names.
+  > It was Suicune, and it was awake now!
+  > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
+  > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Suicune?
+  > The Suicune is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Go on with the one just caught, in place of the one in hand? = No
+  ? Which way? = Left: Bug
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Psychic
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Will you keep the Suicune? = Yes
+  * adventurebattle Noivern Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * fanfare FanfareItem
+  + FLAG_GALAR_LAIR_SUICUNE
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 245
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.1.0.0.0.0.0.0.0.1.0, from answer 13
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Suicune? = No
+  ? Will you keep the Alakazam? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.1.0.0.0.0.0.0.0.1.1.0, from answer 14
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.1.0.0.0.0.0.0.0.1.1.1.0, from answer 15
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.1.0.0.0.0.0.0.0.1.1.1.1, from answer 16
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.1.0.0.0.0.0.0.1.0, from answer 12
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = Yes
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.1.0.0.0.0.0.0.1.1.0, from answer 13
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.1.0.0.0.0.0.0.1.1.1.0, from answer 14
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.1.0.0.0.0.0.0.1.1.1.1, from answer 15
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.1.0.0.0.0.1.0, from answer 10
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = Yes
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.1.0.0.0.0.1.1.0, from answer 11
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.1.0.0.0.0.1.1.1, from answer 12
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.1.0.1.0, from answer 7
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = Yes
+  * adventurebattle Noivern Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.0.1.0.1.1, from answer 8
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.0.1, from answer 4
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There was nothing in it but everyone who had gone down.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  * adventurebattle Noivern Heliolisk 65 2 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.0.0.0.0.0.0.0.0.0, from answer 3
+  > The den opened out. Galvantula raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Galvantula was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Bug type, on the right the colour of the Ground type.
+  > Which way?
+  > The den opened out. Scizor raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Scizor was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Psychic type, on the right the colour of the Fire type.
+  > Which way?
+  > The den opened out. Alakazam raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Alakazam was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > There were no more ways. There was one hall, with a lake of red light in it, and somebody standing in the middle who had been asleep since before there were names.
+  > It was Suicune, and it was awake now!
+  > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
+  > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Suicune?
+  > The Suicune is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Which way? = Right: Bug
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Bug
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Psychic
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Will you keep the Suicune? = Yes
+  * adventurebattle Noivern Galvantula 65 2 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Galvantula Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * fanfare FanfareItem
+  + FLAG_GALAR_LAIR_SUICUNE
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 245
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.0.0.0.0.0.0.0.0.1.0, from answer 13
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Suicune? = No
+  ? Will you keep the Alakazam? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.0.0.0.0.0.0.0.0.1.1.0, from answer 14
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.0.0.0.0.0.0.0.0.1.1.1.0, from answer 15
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 16
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.0.0.0.0.0.0.0.1.0, from answer 12
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = Yes
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.0.0.0.0.0.0.0.1.1.0, from answer 13
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.0.0.0.0.0.0.0.1.1.1.0, from answer 14
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.0.0.0.0.0.0.0.1.1.1.1, from answer 15
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.0.0.0.0.0.1.0, from answer 10
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = Yes
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.0.0.0.0.0.1.1.0, from answer 11
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.0.0.0.0.0.1.1.1, from answer 12
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.0.0.1.0, from answer 7
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = Yes
+  * adventurebattle Galvantula Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.0.0.1.1, from answer 8
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.1.0.0.0.0.0.0.0.0, from answer 5
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Bug type, on the right the colour of the Ground type.
+  > Which way?
+  > The den opened out. Scizor raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Scizor was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Psychic type, on the right the colour of the Fire type.
+  > Which way?
+  > The den opened out. Alakazam raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Alakazam was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > There were no more ways. There was one hall, with a lake of red light in it, and somebody standing in the middle who had been asleep since before there were names.
+  > It was Suicune, and it was awake now!
+  > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
+  > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Suicune?
+  > The Suicune is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Go on with the one just caught, in place of the one in hand? = No
+  ? Which way? = Left: Bug
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Psychic
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Will you keep the Suicune? = Yes
+  * adventurebattle Noivern Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * fanfare FanfareItem
+  + FLAG_GALAR_LAIR_SUICUNE
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 245
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.1.0.0.0.0.0.0.0.1.0, from answer 13
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Suicune? = No
+  ? Will you keep the Alakazam? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.1.0.0.0.0.0.0.0.1.1.0, from answer 14
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.1.0.0.0.0.0.0.0.1.1.1.0, from answer 15
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.1.0.0.0.0.0.0.0.1.1.1.1, from answer 16
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.1.0.0.0.0.0.0.1.0, from answer 12
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = Yes
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.1.0.0.0.0.0.0.1.1.0, from answer 13
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.1.0.0.0.0.0.0.1.1.1.0, from answer 14
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.1.0.0.0.0.0.0.1.1.1.1, from answer 15
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.1.0.0.0.0.1.0, from answer 10
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = Yes
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.1.0.0.0.0.1.1.0, from answer 11
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.1.0.0.0.0.1.1.1, from answer 12
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.1.0.1.0, from answer 7
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = Yes
+  * adventurebattle Noivern Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.0.1.0.1.1, from answer 8
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.2.1.1, from answer 4
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There was nothing in it but everyone who had gone down.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  * adventurebattle Noivern Galvantula 65 2 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.0.0.0.0.0.0.0.0.0, from answer 2
+  > The lift went down for a long time. The light through its floor was red, and it had a heartbeat.
+  > The way divides. A light burns down each side of it: on the left the colour of the Electric type, on the right the colour of the Bug type.
+  > Which way?
+  > The den opened out. Heliolisk raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Heliolisk was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Bug type, on the right the colour of the Ground type.
+  > Which way?
+  > The den opened out. Scizor raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Scizor was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Psychic type, on the right the colour of the Fire type.
+  > Which way?
+  > The den opened out. Alakazam raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Alakazam was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > There were no more ways. There was one hall, with a lake of red light in it, and somebody standing in the middle who had been asleep since before there were names.
+  > It was Suicune, and it was awake now!
+  > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
+  > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Suicune?
+  > The Suicune is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Which will you borrow? = Corviknight
+  ? Which way? = Left: Electric
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Bug
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Psychic
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Will you keep the Suicune? = Yes
+  * fade out
+  * sound door_open
+  * fade in
+  * adventurebattle Corviknight Heliolisk 65 2 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Heliolisk Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * fanfare FanfareItem
+  + FLAG_GALAR_LAIR_SUICUNE
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 245
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.0.0.0.0.0.0.0.0.1.0, from answer 13
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Suicune? = No
+  ? Will you keep the Alakazam? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.0.0.0.0.0.0.0.0.1.1.0, from answer 14
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.0.0.0.0.0.0.0.0.1.1.1.0, from answer 15
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 16
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.0.0.0.0.0.0.0.1.0, from answer 12
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = Yes
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.0.0.0.0.0.0.0.1.1.0, from answer 13
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.0.0.0.0.0.0.0.1.1.1.0, from answer 14
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 15
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.0.0.0.0.0.1.0, from answer 10
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = Yes
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.0.0.0.0.0.1.1.0, from answer 11
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.0.0.0.0.0.1.1.1, from answer 12
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.0.0.1.0, from answer 7
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = Yes
+  * adventurebattle Heliolisk Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.0.0.1.1, from answer 8
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.1.0.0.0.0.0.0.0.0, from answer 5
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Bug type, on the right the colour of the Ground type.
+  > Which way?
+  > The den opened out. Scizor raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Scizor was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Psychic type, on the right the colour of the Fire type.
+  > Which way?
+  > The den opened out. Alakazam raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Alakazam was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > There were no more ways. There was one hall, with a lake of red light in it, and somebody standing in the middle who had been asleep since before there were names.
+  > It was Suicune, and it was awake now!
+  > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
+  > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Suicune?
+  > The Suicune is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Go on with the one just caught, in place of the one in hand? = No
+  ? Which way? = Left: Bug
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Psychic
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Will you keep the Suicune? = Yes
+  * adventurebattle Corviknight Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * fanfare FanfareItem
+  + FLAG_GALAR_LAIR_SUICUNE
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 245
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.1.0.0.0.0.0.0.0.1.0, from answer 13
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Suicune? = No
+  ? Will you keep the Alakazam? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.1.0.0.0.0.0.0.0.1.1.0, from answer 14
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.1.0.0.0.0.0.0.0.1.1.1.0, from answer 15
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.1.0.0.0.0.0.0.0.1.1.1.1, from answer 16
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.1.0.0.0.0.0.0.1.0, from answer 12
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = Yes
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.1.0.0.0.0.0.0.1.1.0, from answer 13
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.1.0.0.0.0.0.0.1.1.1.0, from answer 14
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.1.0.0.0.0.0.0.1.1.1.1, from answer 15
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.1.0.0.0.0.1.0, from answer 10
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = Yes
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.1.0.0.0.0.1.1.0, from answer 11
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Heliolisk? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.1.0.0.0.0.1.1.1, from answer 12
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.1.0.1.0, from answer 7
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Heliolisk?
+  > The Heliolisk is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = Yes
+  * adventurebattle Corviknight Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.0.1.0.1.1, from answer 8
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Heliolisk? = No
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.0.1, from answer 4
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There was nothing in it but everyone who had gone down.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  * adventurebattle Corviknight Heliolisk 65 2 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 695
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.0.0.0.0.0.0.0.0.0, from answer 3
+  > The den opened out. Galvantula raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Galvantula was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Bug type, on the right the colour of the Ground type.
+  > Which way?
+  > The den opened out. Scizor raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Scizor was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Psychic type, on the right the colour of the Fire type.
+  > Which way?
+  > The den opened out. Alakazam raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Alakazam was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > There were no more ways. There was one hall, with a lake of red light in it, and somebody standing in the middle who had been asleep since before there were names.
+  > It was Suicune, and it was awake now!
+  > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
+  > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Suicune?
+  > The Suicune is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Which way? = Right: Bug
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Bug
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Psychic
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Will you keep the Suicune? = Yes
+  * adventurebattle Corviknight Galvantula 65 2 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Galvantula Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * fanfare FanfareItem
+  + FLAG_GALAR_LAIR_SUICUNE
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 245
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.0.0.0.0.0.0.0.0.1.0, from answer 13
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Suicune? = No
+  ? Will you keep the Alakazam? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.0.0.0.0.0.0.0.0.1.1.0, from answer 14
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.0.0.0.0.0.0.0.0.1.1.1.0, from answer 15
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 16
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.0.0.0.0.0.0.0.1.0, from answer 12
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = Yes
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.0.0.0.0.0.0.0.1.1.0, from answer 13
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.0.0.0.0.0.0.0.1.1.1.0, from answer 14
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.0.0.0.0.0.0.0.1.1.1.1, from answer 15
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.0.0.0.0.0.1.0, from answer 10
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = Yes
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.0.0.0.0.0.1.1.0, from answer 11
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.0.0.0.0.0.1.1.1, from answer 12
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.0.0.1.0, from answer 7
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = Yes
+  * adventurebattle Galvantula Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.0.0.1.1, from answer 8
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.1.0.0.0.0.0.0.0.0, from answer 5
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Bug type, on the right the colour of the Ground type.
+  > Which way?
+  > The den opened out. Scizor raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Scizor was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > The way divides. A light burns down each side of it: on the left the colour of the Psychic type, on the right the colour of the Fire type.
+  > Which way?
+  > The den opened out. Alakazam raised its head, and its head touched the roof!
+  > It shrank back to its own size and lay blinking. A ball was thrown, and the Alakazam was caught.
+  > Go on with the one just caught, in place of the one in hand?
+  > Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it.
+  > There were no more ways. There was one hall, with a lake of red light in it, and somebody standing in the middle who had been asleep since before there were names.
+  > It was Suicune, and it was awake now!
+  > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
+  > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Suicune?
+  > The Suicune is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Go on with the one just caught, in place of the one in hand? = No
+  ? Which way? = Left: Bug
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Which way? = Left: Psychic
+  ? Go on with the one just caught, in place of the one in hand? = Yes
+  ? Will you keep the Suicune? = Yes
+  * adventurebattle Corviknight Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Won
+  * fanfare FanfareItem
+  + FLAG_GALAR_LAIR_SUICUNE
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 245
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.1.0.0.0.0.0.0.0.1.0, from answer 13
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Suicune? = No
+  ? Will you keep the Alakazam? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.1.0.0.0.0.0.0.0.1.1.0, from answer 14
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.1.0.0.0.0.0.0.0.1.1.1.0, from answer 15
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.1.0.0.0.0.0.0.0.1.1.1.1, from answer 16
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 12
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.1.0.0.0.0.0.0.1.0, from answer 12
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Alakazam?
+  > The Alakazam is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = Yes
+  * adventurebattle Alakazam Suicune 70 4 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 65
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.1.0.0.0.0.0.0.1.1.0, from answer 13
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Alakazam? = No
+  ? Will you keep the Scizor? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.1.0.0.0.0.0.0.1.1.1.0, from answer 14
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.1.0.0.0.0.0.0.1.1.1.1, from answer 15
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 6
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 245
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.1.0.0.0.0.1.0, from answer 10
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Scizor?
+  > The Scizor is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = Yes
+  * adventurebattle Scizor Alakazam 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 212
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.1.0.0.0.0.1.1.0, from answer 11
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Scizor? = No
+  ? Will you keep the Galvantula? = Yes
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.1.0.0.0.0.1.1.1, from answer 12
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 4
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 65
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.1.0.1.0, from answer 7
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > Will you keep the Galvantula?
+  > The Galvantula is yours! The others went back down in the lift, together.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = Yes
+  * adventurebattle Corviknight Scizor 65 3 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  * fanfare FanfareItem
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.0.1.0.1.1, from answer 8
+  > Everyone who had been caught went back down in the lift, and seemed glad to.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  ? Will you keep the Galvantula? = No
+  = VAR_GALAR_DYNITE 0 -> 2
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 212
+  = VAR_GALAR_LAIR_HAUL 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 0.1.1.1, from answer 4
+  > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
+  > The lift was waiting at the top. There was nothing in it but everyone who had gone down.
+  Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
+  * adventurebattle Corviknight Galvantula 65 2 stars with Peonia:Ferrothorn,Bram:Leafeon,Ada:Dragapult Lost
+  = VAR_GALAR_LAIR_BEGUN 0 -> 1
+  = VAR_GALAR_LAIR_BOSS 0 -> 596
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+  = VAR_GALAR_LAIR_OFFER_1 0 -> 697
+  = VAR_GALAR_LAIR_OFFER_2 0 -> 823
+  = VAR_GALAR_LAIR_OFFER_3 0 -> 715
+way 1, from answer 1
+  Peonia> Fine. I'll just stand here. Quietly. Next to the biggest adventure of my life.
+  ? Are you ready to go down? = No
+  = VAR_GALAR_LAIR_LEGEND 0 -> 245
+=== MaxLair.Peonia
+from Peonia at 9,5 of MaxLair
+way -
+  Peonia> Go and talk to the desk! They said they need four! We're four! Well, we're three and a half, if you keep standing there.
+=== MaxLair.Trader
+from Ore Trader at 3,5 of MaxLair
+way 0
+  Ore Trader> That humming in your pocket is Dynite Ore. Don't put it near your phone. Put it near me. I give very good things for it.
+  Ore Trader> You have 0 pieces of Dynite Ore. What would you like?
+  Ore Trader> You're a few pieces short of that one. There's plenty more down the lift.
+  ? You have 0 pieces of Dynite Ore. What would you like? = Water Stone: 4
+  + FLAG_GALAR_MET_DYNITE_TRADER
+way 5.0, from answer 1
+  Ore Trader> Then there are these.
+  Ore Trader> You're a few pieces short of that one. There's plenty more down the lift.
+  ? You have 0 pieces of Dynite Ore. What would you like? = What else is there?
+  ? Then there are these. = Shiny Stone: 4
+  + FLAG_GALAR_MET_DYNITE_TRADER
+way 5.5.0, from answer 2
+  Ore Trader> And these are the dear ones.
+  Ore Trader> You're a few pieces short of that one. There's plenty more down the lift.
+  ? Then there are these. = What else is there?
+  ? And these are the dear ones. = Max Mushrooms: 8
+  + FLAG_GALAR_MET_DYNITE_TRADER
+way 5.5.5, from answer 3
+  Ore Trader> Then keep humming. I'll hear you coming.
+  ? And these are the dear ones. = Nothing, thanks
+  + FLAG_GALAR_MET_DYNITE_TRADER
+way 5.5.4, from answer 3
+  Ore Trader> You're a few pieces short of that one. There's plenty more down the lift.
+  ? And these are the dear ones. = Ability Patch: 60
+  + FLAG_GALAR_MET_DYNITE_TRADER
+way 5.5.3, from answer 3
+  Ore Trader> You're a few pieces short of that one. There's plenty more down the lift.
+  ? And these are the dear ones. = Ability Capsule: 15
+  + FLAG_GALAR_MET_DYNITE_TRADER
+way 5.5.2, from answer 3
+  Ore Trader> You're a few pieces short of that one. There's plenty more down the lift.
+  ? And these are the dear ones. = Exp. Candy XL: 8
+  + FLAG_GALAR_MET_DYNITE_TRADER
+way 5.5.1, from answer 3
+  Ore Trader> You're a few pieces short of that one. There's plenty more down the lift.
+  ? And these are the dear ones. = Bottle Cap: 8
+  + FLAG_GALAR_MET_DYNITE_TRADER
+way 5.4, from answer 2
+  Ore Trader> You're a few pieces short of that one. There's plenty more down the lift.
+  ? Then there are these. = Reaper Cloth: 5
+  + FLAG_GALAR_MET_DYNITE_TRADER
+way 5.3, from answer 2
+  Ore Trader> You're a few pieces short of that one. There's plenty more down the lift.
+  ? Then there are these. = Razor Claw: 5
+  + FLAG_GALAR_MET_DYNITE_TRADER
+way 5.2, from answer 2
+  Ore Trader> You're a few pieces short of that one. There's plenty more down the lift.
+  ? Then there are these. = Dawn Stone: 4
+  + FLAG_GALAR_MET_DYNITE_TRADER
+way 5.1, from answer 2
+  Ore Trader> You're a few pieces short of that one. There's plenty more down the lift.
+  ? Then there are these. = Sun Stone: 4
+  + FLAG_GALAR_MET_DYNITE_TRADER
+way 4, from answer 1
+  Ore Trader> You're a few pieces short of that one. There's plenty more down the lift.
+  ? You have 0 pieces of Dynite Ore. What would you like? = Cracked Pot: 5
+  + FLAG_GALAR_MET_DYNITE_TRADER
+way 3, from answer 1
+  Ore Trader> You're a few pieces short of that one. There's plenty more down the lift.
+  ? You have 0 pieces of Dynite Ore. What would you like? = Ice Stone: 4
+  + FLAG_GALAR_MET_DYNITE_TRADER
+way 2, from answer 1
+  Ore Trader> You're a few pieces short of that one. There's plenty more down the lift.
+  ? You have 0 pieces of Dynite Ore. What would you like? = Dusk Stone: 4
+  + FLAG_GALAR_MET_DYNITE_TRADER
+way 1, from answer 1
+  Ore Trader> You're a few pieces short of that one. There's plenty more down the lift.
+  ? You have 0 pieces of Dynite Ore. What would you like? = Leaf Stone: 4
+  + FLAG_GALAR_MET_DYNITE_TRADER
 === Medali_Gym.GymGuide
 from Gym Guide at 2,7 of Medali_Gym
 way -
@@ -8173,6 +11184,33 @@ way -
 from Tournament Desk at 13,9 of Mesagoza_AcademyHall
 way -
   Receptionist> The Academy Ace Tournament is for students who've finished their treasure hunt. Come back once yours is done!
+=== Mesagoza_AcademyHall.BlueberryDirector
+from Cyrano at 5,10 of Mesagoza_AcademyHall
+way 0
+  Cyrano> Now, let me see. Walks in as though the building belonged to nobody in particular. A bag full of sand. You'll be Lucas!
+  Cyrano> I'm Cyrano, the director of Blueberry Academy. We're Briar's school, and we're at the bottom of the sea. On purpose, I should add.
+  Cyrano> She sent me your account of the Kitakami tale. I read it twice. The second time I missed my flight.
+  Cyrano> I've come to ask you to be our exchange student. We battle two against two, we've a country under a glass roof, and the canteen is improving.
+  Cyrano> Go to Blueberry Academy as an exchange student?
+  Cyrano> Splendid! Clavell will be sorry. I shall tell him over my shoulder.
+  > A flight over the sea, a landing on it, and a lift that goes down for longer than a lift should...
+  ? Go to Blueberry Academy as an exchange student? = Yes
+  * warp Blueberry_EntranceHall 8 11
+  + FLAG_PALDEA_BB_LACEY_IN_HALL
+  + FLAG_PALDEA_BLUEBERRY_INVITED
+  = VAR_PALDEA_BLUEBERRY 0 -> 1
+way 1, from answer 1
+  Cyrano> Take your time. I shall be admiring your staircase. We've only the one lift, and nobody has ever admired it.
+  ? Go to Blueberry Academy as an exchange student? = No
+=== Mesagoza_AcademyHall.BlueberryFlight
+from Attendant at 5,10 of Mesagoza_AcademyHall
+way 0
+  Attendant> The next flight to Blueberry Academy is whenever you say so. Shall we?
+  ? The next flight to Blueberry Academy is whenever you say so. Shall we? = Yes
+  * warp Blueberry_EntranceHall 8 11
+way 1, from answer 1
+  Attendant> Then the sea will wait. It's good at it.
+  ? The next flight to Blueberry Academy is whenever you say so. Shall we? = No
 === Mesagoza_AcademyHall.Clavell
 from Director Clavell at 7,4 of Mesagoza_AcademyHall
 way -
@@ -9775,6 +12813,18 @@ way -
 from {rival}'s Mom at 4,6 of RivalHouse
 way -
   Barry's Mom> Oh, Lucas! Barry came tearing in a moment ago. He's up in his room.
+=== RockPeakRuins.Titan
+from Regirock at 6,5 of RockPeakRuins
+way 0
+  > A heap of rock with an order to it. Seven dots are set in the front, like the five over the door and two that got away.
+  > The dots lit. The heap stood up, and it turned out to have been sitting down.
+  > It sat down again, somewhere behind the walls. The hall is quiet until tomorrow.
+  * shake Regirock 6
+  * cry Regirock
+  * wildbattle Regirock 70 Won
+  + FLAG_DAILY_GALAR_TUNDRA_REGIROCK
+way 1, from answer 1
+  * wildbattle Regirock 70 Lost
 === Route205House.Rest
 from Pokéfan at 6,5 of Route205House
 way 0
@@ -10714,6 +13764,46 @@ way -
   Editor> Is that a Pokédex? Then you know Professor Rowan! You're exactly the Pokémon finder this paper has been looking for!
   Editor> ... Only the presses have jammed again, and there's no telling what our lead story needs until they run. Look in another day, will you?
   + FLAG_TALKED_TO_POKEMON_NEWS_PRESS_GYM_GUIDE
+=== SplitDecisionRuins.Lights
+from the trigger at 5,7 of SplitDecisionRuins
+way 0
+  > Two patterns of dots lie side by side in the floor. The left one flickers yellow, as if it can't keep still. The right one glows red, as if it can't be bothered.
+  > Which do you step on?
+  > The yellow lights ran up your legs like laughter, and leapt off.
+  ? Which do you step on? = The yellow lights
+  * cry Regieleki
+  + FLAG_GALAR_REGIELEKI_ANSWERS
+  + FLAG_GALAR_SPLIT_CHOSEN
+way 2, from answer 1
+  ? Which do you step on? = Neither, yet
+way 1, from answer 1
+  > The red lights went out under your feet, one at a time. Something behind you lit up instead.
+  ? Which do you step on? = The red lights
+  * cry Regidrago
+  + FLAG_GALAR_REGIDRAGO_ANSWERS
+  + FLAG_GALAR_SPLIT_CHOSEN
+=== SplitDecisionRuins.Regidrago
+from Regidrago at 8,5 of SplitDecisionRuins
+way 0
+  > Two arms like the halves of a jaw close over Regidrago, and it becomes a dragon's head. Whoever made it ran out of clay for the rest.
+  > The jaws opened, and there was nothing between them. It'll have put itself together again by tomorrow.
+  * shake Regidrago 4
+  * cry Regidrago
+  * wildbattle Regidrago 70 Won
+  + FLAG_DAILY_GALAR_TUNDRA_SPLIT
+way 1, from answer 1
+  * wildbattle Regidrago 70 Lost
+=== SplitDecisionRuins.Regieleki
+from Regieleki at 4,5 of SplitDecisionRuins
+way 0
+  > Regieleki is all round you, a little after each place it was. The rings on its arms hum. It would love to be let go.
+  > There was a flash, and a smell of matches. It'll be here again tomorrow. It'll probably be early.
+  * shake Regieleki 8
+  * cry Regieleki
+  * wildbattle Regieleki 70 Won
+  + FLAG_DAILY_GALAR_TUNDRA_SPLIT
+way 1, from answer 1
+  * wildbattle Regieleki 70 Lost
 === StowOnSide_Stadium.GymGuide
 from Gym Guide at 2,7 of StowOnSide_Stadium
 way -
@@ -17519,6 +20609,9 @@ way -
   * fade out
   * fanfare FanfareHeal
   * fade in
+=== common.BlueberryFour
+from a trainer with lines of their own
+way -
 === common.Bookshelf
 from a trainer with lines of their own
 way -
@@ -18272,6 +21365,10 @@ way -
   Anyone> A line of its own.
   Anyone> Thank you! Do come again.
   * open Shop
+=== common.CobalionTracked
+from a trainer with lines of their own
+way -
+  > That's 0 of three sets like these. The rest must be in the snow too, between the station and the mountain.
 === common.Courier
 from a trainer with lines of their own
 way -
@@ -19917,6 +23014,9 @@ way -
   Anyone> Did you hear? Lately, whole crowds of one kind of Pokémon keep turning up in one place or another!
   Anyone> Every day it's somewhere new. Come and ask me, and I'll tell you where it is today, Lucas!
   + FLAG_TALKED_TO_COUNTERPART_SISTER_WITH_NATIONAL_DEX
+=== common.SwordsParted
+from a trainer with lines of their own
+way -
 === common.Talk
 from a trainer with lines of their own
 way -
@@ -19938,6 +23038,10 @@ from a trainer with lines of their own
 way -
   Anyone> I'm the club's Tera keeper. With a Tera Orb, fifty Tera Shards of a type can change the type a Pokémon takes when it Terastallizes.
   Anyone> You don't seem to have a Tera Orb. Come and see me if you ever get one.
+=== common.TerrakionTracked
+from a trainer with lines of their own
+way -
+  > That's 0 of three sets like these. The rest must be east of here or near it, where there's stone to walk on.
 === common.TimedPeople
 from a trainer with lines of their own
 way -
@@ -22126,6 +25230,10 @@ from a trainer with lines of their own
 way -
   > Click! The boulder pressed a switch into the floor, and somewhere the rocks rumbled away.
   * sound rock_smash
+=== common.VirizionTracked
+from a trainer with lines of their own
+way -
+  > That's 0 of three sets like these. The rest must be in the green middle of the valley, or by the graves.
 === common.Water
 from an obstacle, with every field move and every badge
 way 0

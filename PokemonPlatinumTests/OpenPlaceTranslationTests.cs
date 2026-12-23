@@ -44,6 +44,7 @@ public sealed class OpenPlaceTranslationTests : IDisposable
     [InlineData("galar")]
     [InlineData("isle_of_armor")]
     [InlineData("kitakami")]
+    [InlineData("terarium")]
     [InlineData("paldea")]
     public void WhatTheTranslationFilesListOfAnOpenPlacesPeopleIsWhatTheGameMakesOfThem(string region)
     {

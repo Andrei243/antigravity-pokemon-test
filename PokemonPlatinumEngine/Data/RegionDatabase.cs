@@ -1266,6 +1266,8 @@ public static class RegionDatabase
                 // Plan 33 · GL9: the Crown Tundra's station, Peony's lodge and the mayor's house, on Galar's third open map,
                 // "CrownTundra" (Data/world3d/crown_tundra)
                 "CrownTundraStation", "Freezington_PeonysLodge", "Freezington_MayorsHouse",
+                // (GL9's second session: the halls of the four temples and the Max Lair's upper station)
+                "RockPeakRuins", "IcebergRuins", "IronRuins", "SplitDecisionRuins", "MaxLair",
             }
         },
         new()
@@ -1311,6 +1313,8 @@ public static class RegionDatabase
                 // Plan 34 · PD10: Mossui Town's community centre, shop and the grandparents' house, on Paldea's second open map,
                 // "Kitakami" (Data/world3d/kitakami)
                 "Kitakami_CommunityCenter", "Kitakami_Shop", "Kitakami_GrandparentsHouse",
+                // Plan 34 · PD11: Blueberry Academy under the sea, whose lift comes up on Paldea's third open map, "Terarium" (Data/world3d/terarium)
+                "Blueberry_EntranceHall", "Blueberry_Classroom", "Blueberry_LeagueClub",
                 // Plan 47 · WD7c: Mesagoza's boutique by the plaza, a room of ours (the clothing floor of Paldea)
                 "Mesagoza_Boutique",
             }

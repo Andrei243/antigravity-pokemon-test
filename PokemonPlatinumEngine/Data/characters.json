@@ -919,6 +919,18 @@
     "briar": { "skin": "#ecc8b0", "hairColor": "#d8b878", "hair": "Bun", "top": "#7a5a9a", "accent": "#f2ece0", "bottom": "#3a3446", "shoes": "#4a3a3a", "eyes": "#4a7a8a", "coat": true, "skirt": true, "lashes": true, "build": "Adult", "height": 1.06 },
     // (PD10's second session) Perrin, the photographer in the Timeless Woods: a brown field coat and a plait the colour of moss
     "perrin": { "skin": "#f0d4bc", "hairColor": "#6a7a4e", "hair": "Braids", "hat": "Beret", "hatColor": "#4a3a34", "top": "#8a6a48", "accent": "#e8dcc4", "bottom": "#3e4438", "shoes": "#4a3a30", "eyes": "#5a7a5a", "jacket": true, "build": "Adult", "height": 1.0 },
+    // Blueberry Academy (plan 34 · PD11; our own designs): Cyrano, its director, a long man with a white beard in a sea-blue coat; its
+    // Elite Four, Crispin with a cook's band and flame-red hair, Lacey in rose with a great pale braid, Amarys straight and pale in
+    // the school's jacket and glasses, Drayton with a mane of straw hair and a coat he hasn't done up; Kieran as its Champion, his
+    // hair swept off his face and the school's jacket over his shoulders; and its students in blue and white
+    "cyrano": { "skin": "#e8c8b0", "hairColor": "#e6e8ee", "hair": "Swept", "top": "#3a5a9c", "accent": "#f2ece0", "bottom": "#2a3450", "shoes": "#3a2e2a", "eyes": "#3a6a9a", "beard": true, "coat": true, "build": "Adult", "height": 1.12 },
+    "crispin": { "skin": "#d8a078", "hairColor": "#d8482a", "hair": "Spiky", "hat": "Headband", "hatColor": "#f4f0e6", "top": "#f4f0e6", "accent": "#d8482a", "bottom": "#2a3a6a", "shoes": "#c8402a", "eyes": "#b8622a", "vest": "#3a5a9c", "build": "Adult", "height": 1.02 },
+    "lacey": { "skin": "#f6dccc", "hairColor": "#f0d6e0", "hair": "Braids", "top": "#f4f4f8", "accent": "#e884a8", "bottom": "#e884a8", "shoes": "#8a4a68", "eyes": "#c85a88", "vest": "#3a5a9c", "skirt": true, "lashes": true, "blush": true, "build": "Adult", "height": 0.98 },
+    "amarys": { "skin": "#ecd4c8", "hairColor": "#c8ccd8", "hair": "Bowl", "top": "#f4f4f8", "accent": "#5a6478", "bottom": "#2a3450", "shoes": "#3a4250", "eyes": "#6a7a92", "glasses": "#5a6478", "jacket": true, "lashes": true, "build": "Adult", "height": 1.08 },
+    "drayton": { "skin": "#e4bc9c", "hairColor": "#e2c878", "hair": "Long", "top": "#f4f4f8", "accent": "#4a3a8a", "bottom": "#2a2c3a", "shoes": "#4a3a8a", "eyes": "#5a4ab0", "coat": true, "build": "Adult", "height": 1.12 },
+    "kieran_champion": { "skin": "#f2d8c4", "hairColor": "#3a2f48", "hair": "Swept", "top": "#24263a", "accent": "#8a5ab0", "bottom": "#2a2c3a", "shoes": "#5a4a7a", "eyes": "#b8862a", "jacket": true, "coat": true, "build": "Adult", "height": 0.94 },
+    "bb_student_m": { "skin": "#ecc8a8", "hairColor": "#4a3a30", "hair": "Short", "top": "#f4f4f8", "accent": "#3a5a9c", "bottom": "#2a3450", "shoes": "#f0f0f4", "eyes": "#4a6a8a", "vest": "#3a5a9c", "build": "Adult", "height": 1.0 },
+    "bb_student_f": { "skin": "#f0d0b8", "hairColor": "#7a4a34", "hair": "Ponytail", "hatBand": "#3a5a9c", "top": "#f4f4f8", "accent": "#3a5a9c", "bottom": "#2a3450", "shoes": "#f0f0f4", "eyes": "#5a7a5a", "vest": "#3a5a9c", "skirt": true, "lashes": true, "build": "Adult", "height": 0.98 },
     // Plan 23 · Z21: the Lumiose era's first cast (our own designs): Zéphyrine, who keeps Hotel Z, silver hair in a bun, a
     // long plum coat with gold buttons over black; Taunie and Urbain, the era's young heroes (the one the player isn't is
     // the player's partner), she in a mint jacket and a white cap, he in a mustard hoodie with a green scarf; and the

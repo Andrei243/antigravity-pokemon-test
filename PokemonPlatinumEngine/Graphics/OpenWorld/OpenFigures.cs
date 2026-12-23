@@ -65,6 +65,12 @@ internal static class OpenFigures
         far.Sort();
     }
 
+    /// <summary>
+    /// How deep a swimming Pokémon of a height floats, in metres: two fifths of it under the water, and never more than
+    /// the player's own feet are, so a goby shows as surely as a sturgeon does.
+    /// </summary>
+    public static float Draught(float height) => Math.Min(height * 0.4f, 1.1f);
+
     /// <summary>The height a Pokémon of the field is drawn at, in metres: its own, kept between a hand's breadth and a house's storey so neither vanishes nor fills the view.</summary>
     public static float PokemonHeight(float metres) => Math.Clamp(metres, 0.35f, 3.5f);
 }

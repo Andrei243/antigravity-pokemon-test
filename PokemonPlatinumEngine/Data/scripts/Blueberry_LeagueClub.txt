@@ -1,0 +1,93 @@
+# The BB League's club room (plan 34 · PD11): Kieran, who left Kitakami for a school with stronger people in it and is its
+# League's Champion now; Carmine, come after him; Drayton of the Elite Four, who has a use for both. Then the League opens
+# to the player, and once its four are beaten the Champion says when (the match itself is PD11's second session).
+# VAR_PALDEA_BLUEBERRY is terarium_central_plaza.txt's count. Our own lines (docs/mechanics/rulings.md, "The Terarium").
+
+
+script OnEnter
+  if var VAR_PALDEA_BLUEBERRY == 3 goto Champion
+  if var VAR_PALDEA_BLUEBERRY == 5 goto Challenger
+  end
+label Champion
+  scene "The League's Champion"
+  place kieran_club 7 4 down
+  show kieran_club
+  show carmine_club
+  show drayton_club
+  walk player up 2 left
+  face player up
+  speaker "Kieran"
+  say "...and you switched out on turn four. Turn FOUR. What were you waiting for? Somebody to tell you it's all right?"
+  face club_student kieran_club
+  speaker club_student "Student"
+  say "I thought it might..."
+  speaker "Kieran"
+  say "Come back when you've stopped thinking it might. Next."
+  face kieran_club player
+  emote kieran_club exclaim
+  wait 0.6
+  say "...{player}."
+  say "I don't walk round wells any more. I sleep four hours, I study six, and I haven't lost since I got here."
+  say "You want a battle? Everybody wants a battle. Go through the four, like anyone else. Then I'll look up."
+  walk kieran_club down 6
+  hide kieran_club
+  clearflag FLAG_PALDEA_BB_KIERAN_IN_CLUB
+  face carmine_club player
+  speaker "Carmine"
+  say "Did you see that? Did you SEE that? He used to say sorry to doors!"
+  say "I transferred here to bring him home, and he looked at me as if I were a timetable."
+  face drayton_club player
+  speaker "Drayton"
+  say "So you're the one he won't talk about. Heya. Drayton. Elite Four, on paper. Repeating the year, also on paper."
+  say "Thing is, this club used to be fun. Then he took my chair, the big one, and nobody's laughed in here since."
+  say "I could've beaten him. Probably. But I'm lazy, and you're a much better story."
+  say "So I put your name down for the BB League. Crispin's in the savanna, Lacey's on the island, Amarys is up the mesa. I'm in the snow, sitting down."
+  speaker "Carmine"
+  say "Beat all four. Then beat HIM. Gently. No. Not gently."
+  setflag FLAG_PALDEA_BB_DRAYTON_AT_COURT
+  setflag FLAG_PALDEA_BB_LACEY_AT_COURT
+  hide drayton_club
+  clearflag FLAG_PALDEA_BB_DRAYTON_IN_CLUB
+  setvar VAR_PALDEA_BLUEBERRY 4
+  endscene
+  end
+label Challenger
+  scene "Four out of four"
+  place kieran_club 7 4 down
+  show kieran_club
+  show carmine_club
+  walk player up 2 left
+  face player up
+  face carmine_club player
+  speaker "Carmine"
+  say "All FOUR? In that order? Don't tell me the order. I'm proud of you and I hate it."
+  face kieran_club player
+  speaker "Kieran"
+  say "So you came. I wrote down how you beat each of them. I've read it so often that I could tell you what you had for breakfast."
+  say "In Kitakami I kept thinking you were special, and that I'd never be. I've stopped thinking that."
+  say "Tell the director. A real match, in front of everyone. I'll have an answer for every one of your Pokémon."
+  walk kieran_club down 6
+  hide kieran_club
+  clearflag FLAG_PALDEA_BB_KIERAN_IN_CLUB
+  face carmine_club player
+  speaker "Carmine"
+  say "...He didn't say \"wowzers\". Not even once."
+  setvar VAR_PALDEA_BLUEBERRY 6
+  endscene
+  end
+
+
+script Carmine
+  face carmine_club player
+  speaker "Carmine"
+  if var VAR_PALDEA_BLUEBERRY >= 6 goto Wait
+  say "The savanna, the island, the mesa, the snow. Go on! I'll stay here and glare at his chair."
+  end
+label Wait
+  say "The director's gone to look for a tie. This could take days. Go and train, and don't you dare go easy on him."
+  end
+
+
+script TheChair
+  text "A big swivel chair with a cushion the shape of nobody. A notebook lies open on it: battles, in small, careful, tired handwriting."
+  end

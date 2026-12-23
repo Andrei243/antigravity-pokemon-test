@@ -45,6 +45,16 @@
           "Se zice că acolo mai înoată ceva ce a trăit demult. Pescuiesc aici de șaizeci de ani și am fost privit de două ori."
         ]
       }
+    },
+    "keldeo_shore": {
+      "name": {
+        "en": [
+          "Keldeo"
+        ],
+        "text": [
+          "Keldeo"
+        ]
+      }
     }
   },
   "signs": {}

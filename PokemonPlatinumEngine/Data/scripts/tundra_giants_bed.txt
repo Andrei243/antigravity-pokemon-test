@@ -1,14 +1,81 @@
-# The Giant's Bed (plan 33 · GL9): its two sealed temples, of rock and of two colours, shut until GL9's second session opens
-# them. Our own lines.
+# The Giant's Bed (plan 33 · GL9): its two sealed temples, of rock and of two colours, each opened since the second session by
+# what the words over its door ask for (docs/mechanics/rulings.md, "The Crown Tundra's legends"); the prints of Virizion and
+# where it's met; a den. Our own lines.
 
 
 script TheRockTemple
+  if flag FLAG_GALAR_ROCK_TEMPLE_OPEN end
   text "Five hollows, the brown of old iron and dry earth, are set over the door like the points of a cross."
   text "Under them, in worn letters: \"Let the one who comes carry a stone that never changes.\" It won't open."
+  if item "Everstone" goto Carried
+  team holds "Everstone"
+  if result == 1 goto Carried
+  end
+label Carried
+  text "Something in your things grew heavy. It was the Everstone, and it was leaning toward the door."
+  shake player 4
+  cry "Regirock"
+  text "The five hollows lit, one after another. The door sank into the ground without a sound."
+  setflag FLAG_GALAR_ROCK_TEMPLE_OPEN
+  setflag FLAG_GALAR_REGIROCK_WAITS
   end
 
 
 script TheSplitTemple
+  if flag FLAG_GALAR_SPLIT_TEMPLE_OPEN end
   text "The hollows over this door point at one another across a line: yellow on the left, red on the right."
   text "Under them, in worn letters: \"When three stand together, two shall be offered, and one shall answer.\" It won't open."
+  if not has "Regirock" end
+  if not has "Regice" end
+  if not has "Registeel" end
+  text "Three Poké Balls rattled at your belt, all together: rock, and ice, and steel."
+  shake player 6
+  cry "Regirock"
+  cry "Regice"
+  cry "Registeel"
+  text "The hollows lit, the yellow and the red. The door split down the line between them, and stood open."
+  setflag FLAG_GALAR_SPLIT_TEMPLE_OPEN
+  end
+
+
+script TracksGreen1
+  if flag FLAG_GALAR_TRACKS_VIRIZION_1 end
+  setflag FLAG_GALAR_TRACKS_VIRIZION_1
+  addvar VAR_GALAR_TRACKS_VIRIZION 1
+  text "Three prints in the moss, slim as leaves, and flowers standing up again in each of them."
+  call VirizionTracked
+  end
+
+
+script TracksGreen2
+  if flag FLAG_GALAR_TRACKS_VIRIZION_2 end
+  setflag FLAG_GALAR_TRACKS_VIRIZION_2
+  addvar VAR_GALAR_TRACKS_VIRIZION 1
+  text "A slim green hoof has passed here. The grass has been cut in one stroke, all at the same height, and nothing is trampled."
+  call VirizionTracked
+  end
+
+
+script Virizion
+  faceto virizion_bed player
+  cry "Virizion"
+  text "Virizion looks you over from its horns down, as if you were a hedge that might do with trimming."
+  wildbattle "Virizion" 70
+  if result == 3 goto Caught
+  if rule nocatching "Virizion" goto Caught
+  setflag FLAG_DAILY_GALAR_VIRIZION
+  hide virizion_bed
+  text "It turned on one hoof and was gone between two trees that hadn't room for it."
+  end
+label Caught
+  clearflag FLAG_GALAR_VIRIZION_FOUND
+  setflag FLAG_GALAR_VIRIZION_DONE
+  hide virizion_bed
+  call SwordsParted
+  end
+
+
+script DenBed
+  raid den "tundra_bed_1"
+  call GalarDen
   end

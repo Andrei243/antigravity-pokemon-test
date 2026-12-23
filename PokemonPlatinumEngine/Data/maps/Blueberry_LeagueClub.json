@@ -1,0 +1,222 @@
+{
+  "name": "Blueberry_LeagueClub",
+  "displayName": "League Club Room",
+  "bgmTrack": "paldea/academy",
+  "interior": "Lab",
+  "trees": "Round",
+  "width": 15,
+  "height": 11,
+  "ground": [
+    "###############",
+    "###############",
+    "###############",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#######D#######"
+  ],
+  "solid": [
+    "###############",
+    "###############",
+    "###############",
+    "##.##.....###.#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#..........#..#",
+    "#..........#..#",
+    "##...........##",
+    "#######.#######"
+  ],
+  "props": [
+    {
+      "type": "WallEmblem",
+      "x": 7,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Window",
+      "x": 2,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Window",
+      "x": 11,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Bookshelf",
+      "x": 3,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Bookshelf",
+      "x": 4,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Television",
+      "x": 10,
+      "y": 3,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Computer",
+      "x": 12,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 10,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Table",
+      "x": 11,
+      "y": 7,
+      "width": 1,
+      "depth": 2
+    },
+    {
+      "type": "Cushion",
+      "x": 12,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 12,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 13,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 7,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 10,
+      "targetMap": "Blueberry_EntranceHall",
+      "targetX": 13,
+      "targetY": 3,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [
+    {
+      "x": 12,
+      "y": 3,
+      "text": "The League's table on the screen: one name at the top, and a long gap under it."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "kieran_club",
+      "name": "Kieran",
+      "npcType": "kieran_champion",
+      "x": 7,
+      "y": 4,
+      "facing": "Down",
+      "dialog": [
+        "...What?"
+      ],
+      "shownBy": "FLAG_PALDEA_BB_KIERAN_IN_CLUB"
+    },
+    {
+      "id": "carmine_club",
+      "name": "Carmine",
+      "npcType": "carmine",
+      "x": 9,
+      "y": 6,
+      "facing": "Left",
+      "script": "Carmine",
+      "shownBy": "FLAG_PALDEA_BB_CARMINE_IN_CLUB"
+    },
+    {
+      "id": "drayton_club",
+      "name": "Drayton",
+      "npcType": "drayton",
+      "x": 10,
+      "y": 5,
+      "facing": "Left",
+      "dialog": [
+        "Heya. Don't mind me. I'm furniture."
+      ],
+      "shownBy": "FLAG_PALDEA_BB_DRAYTON_IN_CLUB"
+    },
+    {
+      "id": "club_student",
+      "name": "Student",
+      "npcType": "bb_student_m",
+      "x": 5,
+      "y": 4,
+      "facing": "Right",
+      "dialog": [
+        "He's right about turn four. That's the worst part."
+      ]
+    },
+    {
+      "id": "club_student_b",
+      "name": "Student",
+      "npcType": "bb_student_f",
+      "x": 3,
+      "y": 7,
+      "facing": "Right",
+      "dialog": [
+        "We used to have a film night. Drayton chose the films. They were all terrible and I miss them so much."
+      ]
+    }
+  ],
+  "tileScripts": [
+    { "x": 11, "y": 7, "script": "TheChair" },
+    { "x": 11, "y": 8, "script": "TheChair" }
+  ],
+  "wildEncounters": []
+}

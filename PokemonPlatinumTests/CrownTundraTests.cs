@@ -36,8 +36,9 @@ public class CrownTundraTests
         Assert.All(Areas, a => Assert.Equal(Name, OpenRegions.MapOfArea(a)));
         Assert.DoesNotContain(Open.Value.Land!.Chunks, c => c.X is < -6 or > 5 || c.Z is < -6 or > 5);
         Assert.Equal("galar", VoiceCatalogue.RegionOf("script:tundra_slippery_slope.TheQuarrel#0.0"));
-        // Its Pokédex is the second session's
-        Assert.DoesNotContain("crown-tundra", Region.AllDexes);
+        // Its Pokédex is a further one of Galar's, which Peony hands over (CrownTundraStoryTests)
+        Assert.Contains("crown-tundra", Region.AllDexes);
+        Assert.DoesNotContain("crown-tundra", Region.Dexes);
     }
 
     [Fact]
@@ -94,7 +95,18 @@ public class CrownTundraTests
             Assert.True(room.IsWalkable(d.RoomX, d.RoomY));
             Assert.Contains(room.Warps.Where(w => w.TargetMap == Name), way => Equals(d, map.DoorBackFrom(room.Name, way.SourceX, way.SourceY)));
         }
-        Assert.Equal(3, map.Doors.Count);
+        // The four temples' and the Max Lair's doors (GL9's second session) wait for the story, each with a hall of its own behind it
+        var shut = map.Doors.Where(d => d.OpenedBy != null).ToList();
+        Assert.Equal(new[] { "IcebergRuins", "IronRuins", "MaxLair", "RockPeakRuins", "SplitDecisionRuins" }, shut.Select(d => d.Room).OrderBy(r => r));
+        foreach (var d in shut)
+        {
+            Assert.Contains(d.OpenedBy!, ScriptLibrary.Default.FlagsWritten);
+            Assert.NotNull(map.Marker(d.Out));
+            var hall = Rooms.Value(d.Room);
+            Assert.True(hall.IsWalkable(d.RoomX, d.RoomY), d.Room);
+            Assert.Contains(hall.Warps.Where(w => w.TargetMap == Name), way => Equals(d, map.DoorBackFrom(hall.Name, way.SourceX, way.SourceY)));
+        }
+        Assert.Equal(8, map.Doors.Count);
     }
 
     [Fact]
@@ -201,14 +213,15 @@ public class CrownTundraTests
         Play(story, party, bag, "Freezington_PeonysLodge", "OnEnter", "Freezington_PeonysLodge");
         Assert.Equal(3, story.Var("VAR_GALAR_TUNDRA"));
         Assert.Null(Next());
-        // Come in again it plays nothing; what is read about the country changes nothing yet; and the train runs both ways
+        // (told of, the first legend is the next thing to do: CrownTundraStoryTests goes on from here)
+        Assert.True(story.Has("FLAG_GALAR_TUNDRA_POKEDEX"));
+        // Come in again it plays nothing; and the train runs both ways
         before = story.Revision;
         foreach (var (file, script, room) in new (string, string, string?)[] { ("Freezington_PeonysLodge", "OnEnter", "Freezington_PeonysLodge"),
             ("Freezington_PeonysLodge", "Peony", "Freezington_PeonysLodge"), ("Freezington_PeonysLodge", "Keeper", "Freezington_PeonysLodge"),
-            ("tundra_slippery_slope", "Peonia", null), ("tundra_slippery_slope", "LairDoor", null), ("tundra_freezington", "TheKing", null),
+            ("tundra_slippery_slope", "LairDoor", null),
             ("tundra_frostpoint_field", "TheTemple", null), ("tundra_three_point_pass", "TheTemple", null), ("tundra_giants_bed", "TheRockTemple", null),
-            ("tundra_giants_bed", "TheSplitTemple", null), ("tundra_old_cemetery", "TheLargestGrave", null), ("tundra_crown_shrine", "TheEmptySeat", null),
-            ("tundra_dyna_tree_hill", "TheRedTree", null) })
+            ("tundra_giants_bed", "TheSplitTemple", null), ("tundra_old_cemetery", "TheLargestGrave", null), ("tundra_crown_shrine", "TheEmptySeat", null) })
             Play(story, party, bag, file, script, room);
         Assert.Equal(before, story.Revision);
         Assert.Contains(Play(story, party, bag, "CrownTundraStation", "Attendant", "CrownTundraStation").Log, l => l.Contains("Wedgehurst_Station", StringComparison.Ordinal));

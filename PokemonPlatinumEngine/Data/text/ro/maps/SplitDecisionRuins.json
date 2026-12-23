@@ -1,0 +1,33 @@
+{
+  "displayName": {
+    "en": [
+      "Split-Decision Ruins"
+    ],
+    "text": [
+      "Split-Decision Ruins"
+    ]
+  },
+  "people": {
+    "regieleki_hall": {
+      "name": {
+        "en": [
+          "Regieleki"
+        ],
+        "text": [
+          "Regieleki"
+        ]
+      }
+    },
+    "regidrago_hall": {
+      "name": {
+        "en": [
+          "Regidrago"
+        ],
+        "text": [
+          "Regidrago"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

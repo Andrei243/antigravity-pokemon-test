@@ -1,0 +1,30 @@
+# Lakeside Cave (plan 33 · GL9, its second session): a print of Terrakion's by the mouth, and Terrakion in the hall once its three
+# prints are read. Our own lines.
+
+
+script TracksBrown3
+  if flag FLAG_GALAR_TRACKS_TERRAKION_3 end
+  setflag FLAG_GALAR_TRACKS_TERRAKION_3
+  addvar VAR_GALAR_TRACKS_TERRAKION 1
+  text "The rock by the wall is scored to the height of your shoulder. Something has been sharpening its horns on the hill."
+  call TerrakionTracked
+  end
+
+
+script Terrakion
+  faceto terrakion_hall player
+  cry "Terrakion"
+  text "Terrakion fills the hall from wall to wall. It lowers its head, and small stones roll toward it."
+  wildbattle "Terrakion" 70
+  if result == 3 goto Caught
+  if rule nocatching "Terrakion" goto Caught
+  setflag FLAG_DAILY_GALAR_TERRAKION
+  hide terrakion_hall
+  text "It put its shoulder to the dark and the dark gave way. The hall is only a hall again."
+  end
+label Caught
+  clearflag FLAG_GALAR_TERRAKION_FOUND
+  setflag FLAG_GALAR_TERRAKION_DONE
+  hide terrakion_hall
+  call SwordsParted
+  end

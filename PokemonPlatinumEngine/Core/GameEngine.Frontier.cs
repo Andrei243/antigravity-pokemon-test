@@ -221,7 +221,8 @@ public partial class GameEngine
         eyeThemePlaying = false;
         if (wild.Count > 0) AudioManager.PlayWildBattleMusic(wild[0].Species);
         else AudioManager.PlayMusic(conditions?.Tournament == true ? MusicRole.BattleTournament : MusicDirector.BattleRole(trainers.Select(t => t.TrainerClass)), immediate: true);
-        var shown = PrepareModels(trainers.SelectMany(t => t.Party.Members).Concat(wild).Concat(beside?.Party.Members ?? Enumerable.Empty<Pokemon>()).Concat(team.Members));
+        var shown = PrepareModels(trainers.SelectMany(t => t.Party.Members).Concat(wild).Concat(beside?.Party.Members ?? Enumerable.Empty<Pokemon>()).Concat(team.Members)
+            .Concat(conditions?.Raid?.Allies.SelectMany(a => a.Party.Members) ?? Enumerable.Empty<Pokemon>()));
         // BATTLE_TYPE_FRONTIER: the Frontier's own way in, a Brain's even in a double, and the double's for anyone else's (plan 09 · L13)
         var meeting = new BattleMeeting
         {
@@ -242,7 +243,8 @@ public partial class GameEngine
                 Inventory = flow.Bag,
                 Pokedex = flow.Pokedex,
                 Place = PlaceName(),
-                Format = conditions?.Format ?? (doubles ? BattleFormat.Double : BattleFormat.Single),
+                Raid = conditions?.Raid,
+                Format = conditions?.Raid != null ? BattleFormat.Raid : conditions?.Format ?? (doubles ? BattleFormat.Double : BattleFormat.Single),
                 Trainers = trainers,
                 WildPokemon = wild,
                 Partner = beside,

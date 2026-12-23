@@ -7,11 +7,16 @@
     { "name": "giants_bed_middle", "at": [4, 8.22, 28], "yaw": 180 },
     { "name": "rock_temple", "at": [-26, 8.83, -23], "yaw": 180 },
     { "name": "split_temple", "at": [56, 8.04, 7], "yaw": 180 },
-    { "name": "giants_bed_east", "at": [70, 7.98, 19], "yaw": 90 }
+    { "name": "giants_bed_east", "at": [70, 7.98, 19], "yaw": 90 },
+    { "name": "rock_peak_ruins_out", "at": [-26, 8.6, -29.6], "yaw": 0 },
+    { "name": "split_decision_ruins_out", "at": [56, 8, 0.4], "yaw": 0 }
   ],
   "triggers": [
     { "name": "the_rock_temple", "cylinder": {"at": [-26, -26.4], "radius": 1.6, "bottom": 7.59, "top": 12.59}, "script": "TheRockTemple" },
-    { "name": "the_split_temple", "cylinder": {"at": [56, 3.6], "radius": 1.6, "bottom": 7, "top": 12}, "script": "TheSplitTemple" }
+    { "name": "the_split_temple", "cylinder": {"at": [56, 3.6], "radius": 1.6, "bottom": 7, "top": 12}, "script": "TheSplitTemple" },
+    { "name": "tracks_green_1", "cylinder": {"at": [18, 46], "radius": 1.4, "bottom": 6.5, "top": 11.7}, "script": "TracksGreen1" },
+    { "name": "tracks_green_2", "cylinder": {"at": [2, -36], "radius": 1.4, "bottom": 6.9, "top": 12.1}, "script": "TracksGreen2" },
+    { "name": "den_tundra_bed_1", "cylinder": {"at": [26, -8], "radius": 1.5, "bottom": 7.0, "top": 12.2}, "script": "DenBed" }
   ],
   "solids": [
     { "name": "the Rock Peak Ruins 1", "min": [-31.4, 8.6, -42.4], "max": [-20.6, 15, -31.6] },
@@ -49,6 +54,7 @@
       "polygon": [[-14, -44], [44, -44], [46, -18], [40, 2], [12, 4], [8, -24], [-16, -22]],
       "minY": 5, "maxY": 14,
       "slots": [
+        { "species": "Nidoran♀", "minLevel": 62, "maxLevel": 63, "weight": 6 },
         { "species": "Nidorina", "minLevel": 63, "maxLevel": 65, "weight": 10 },
         { "species": "Nidorino", "minLevel": 63, "maxLevel": 65, "weight": 10 },
         { "species": "Nidoqueen", "minLevel": 66, "maxLevel": 68, "weight": 2 },
@@ -85,7 +91,8 @@
     { "name": "tundra_deri", "at": [21, 7.93, 29], "yaw": 200, "trainer": "galar_worker_deri", "lines": ["They sent me to measure the giant. I've done one finger. Take my mind off it!", "Right. Back to the other nine."], "sight": {"length": 8, "angle": 50} },
     { "name": "tundra_heledd", "at": [-8, 8.73, 59], "yaw": 120, "trainer": "galar_beauty_heledd", "lines": ["All this green after all that snow! Doesn't it make you want to battle?", "It made you want to more, I see."], "sight": {"length": 8, "angle": 50} },
     { "name": "bed_hiker", "at": [8, 7.92, 24], "yaw": 320, "look": "hiker", "displayName": "Hiker", "lines": ["Lie down where the grass is flat and look at the hills. You'll see it: knees there, shoulder there. Then try to get up. It's a very good bed."] },
-    { "name": "bed_twins", "at": [40, 9.53, 62], "yaw": 200, "look": "lass", "displayName": "Girl", "lines": ["Something with six legs ran past me in the dark, all hooves and no rider. Mum says four legs. I counted."] }
+    { "name": "bed_twins", "at": [40, 9.53, 62], "yaw": 200, "look": "lass", "displayName": "Girl", "lines": ["Something with six legs ran past me in the dark, all hooves and no rider. Mum says four legs. I counted."] },
+    { "name": "virizion_bed", "at": [56, 8.02, 58], "yaw": 300, "species": "Virizion", "displayName": "Virizion", "script": "Virizion", "shownBy": "FLAG_GALAR_VIRIZION_FOUND", "hiddenBy": "FLAG_DAILY_GALAR_VIRIZION" }
   ],
   "trees": [
     { "at": [-36, 34], "kind": "round", "size": 1.1 },
@@ -102,5 +109,9 @@
   ],
   "groves": [
     { "name": "the trees at the giant's feet", "polygon": [[50, 52], [72, 50], [72, 72], [52, 74]], "spacing": 6, "fill": 0.55, "pines": 0.3, "size": [0.9, 1.3], "seed": 1231 }
+  ],
+  "doors": [
+    { "name": "rock_peak_ruins_door", "box": {"min": [-27.2, 7.8, -31.6], "max": [-24.8, 12, -30.5]}, "room": "RockPeakRuins", "at": [6, 11], "facing": "up", "out": "rock_peak_ruins_out", "openedBy": "FLAG_GALAR_ROCK_TEMPLE_OPEN" },
+    { "name": "split_decision_ruins_door", "box": {"min": [54.8, 7.2, -1.6], "max": [57.2, 11.4, -0.5]}, "room": "SplitDecisionRuins", "at": [6, 11], "facing": "up", "out": "split_decision_ruins_out", "openedBy": "FLAG_GALAR_SPLIT_TEMPLE_OPEN" }
   ]
 }

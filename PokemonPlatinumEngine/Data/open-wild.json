@@ -27,7 +27,15 @@
     "Pikachu": "Curious",
     "Eevee": "Curious",
     "Tauros": "Aggressive",
-    "Gyarados": "Aggressive"
+    "Gyarados": "Aggressive",
+    // The water's own (OW7's water zones): the biters charge a swimmer, the friendly come over, the small slip away
+    "Basculin-White-Striped": "Aggressive",
+    "Barraskewda": "Aggressive",
+    "Stiucuta": "Aggressive",
+    "Delfinel": "Curious",
+    "Vidrut": "Curious",
+    "Calutmar": "Shy",
+    "Guvizel": "Shy"
   },
   "types": {
     "Dragon": "Aggressive",

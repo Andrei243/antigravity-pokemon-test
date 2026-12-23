@@ -1,0 +1,73 @@
+# The Canyon Biome (plan 34 · PD11): Amarys of the BB League on the mesa, whose trial is four rings gone through in her order,
+# round the canyon's floor and over the arch to the far table; then her battle, two against two. VAR_PALDEA_BB_AMARYS: 0 not
+# asked, 1 to 4 the ring that is next, 5 all four, 6 passed, 99 beaten. Ours is not flown against a clock, as the original's
+# is (docs/mechanics/rulings.md, "The Terarium"). Our own lines.
+
+
+script Amarys
+  faceto amarys_court player
+  speaker "Amarys"
+  if var VAR_PALDEA_BLUEBERRY < 4 goto Early
+  if var VAR_PALDEA_BB_AMARYS >= 99 goto Beaten
+  if var VAR_PALDEA_BB_AMARYS == 6 goto Battle
+  if var VAR_PALDEA_BB_AMARYS == 5 goto Done
+  if var VAR_PALDEA_BB_AMARYS >= 1 goto Round
+  say "You climbed at an average of four kilometers an hour. That is the correct speed. I am Amarys."
+  say "My trial has four rings. The first is under the arch, the second at the north bend, the third at the west end of the floor."
+  say "The fourth is on the far table. It is reached over the arch. Ride or walk: I measure the order, not the time."
+  setvar VAR_PALDEA_BB_AMARYS 1
+  end
+label Early
+  say "You are not entered in the League. The club room is in the academy's hall. The door is on the right. I will be here."
+  end
+label Round
+  say "Under the arch. The north bend. The west end. The far table, over the arch. You have not finished. I would have seen you."
+  end
+label Done
+  say "Four rings, in order. I watched all of it from here. You waved at the third one. That was not required."
+  say "I have decided that I liked it."
+  setvar VAR_PALDEA_BB_AMARYS 6
+label Battle
+  ask "Battle Amarys of the Elite Four?"
+  if no goto Later
+  say "Good. I will not hold back. I do not know how it is done."
+  battle amarys_court as "paldea_amarys"
+  speaker "Amarys"
+  say "I calculated that I would win. I will check the calculation. That is one of the four for you. Congratulations. I mean it."
+  setvar VAR_PALDEA_BB_AMARYS 99
+  call BlueberryFour
+  end
+label Later
+  say "Understood. I will stand here."
+  end
+label Beaten
+  say "I have checked the calculation. There was no error in it. You were the error. This is a compliment."
+  end
+
+
+script RingOne
+  sound "lift_ding"
+  setvar VAR_PALDEA_BB_AMARYS 2
+  text "The first ring rang as {player} went through. Next, the north bend."
+  end
+
+
+script RingTwo
+  sound "lift_ding"
+  setvar VAR_PALDEA_BB_AMARYS 3
+  text "The second ring rang. Next, the west end of the canyon's floor."
+  end
+
+
+script RingThree
+  sound "lift_ding"
+  setvar VAR_PALDEA_BB_AMARYS 4
+  text "The third ring rang. The last is on the far table, over the arch."
+  end
+
+
+script RingFour
+  sound "lift_ding"
+  setvar VAR_PALDEA_BB_AMARYS 5
+  text "The fourth ring rang, and somebody on the mesa across the canyon nodded, once."
+  end

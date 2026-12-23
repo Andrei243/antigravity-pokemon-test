@@ -28,8 +28,8 @@ public class KitakamiTests
     [Fact]
     public void TheValleyIsPaldeasSecondOpenMapInAFolderOfItsOwn()
     {
-        Assert.Equal(new[] { "Paldea", Name }, Region.OpenMaps);
-        Assert.Equal(new[] { "paldea", "kitakami" }, OpenRegions.FoldersOf(Region).Select(f => Path.GetFileName(f)));
+        Assert.Equal(new[] { "Paldea", Name, "Terarium" }, Region.OpenMaps);
+        Assert.Equal(new[] { "paldea", "kitakami", "terarium" }, OpenRegions.FoldersOf(Region).Select(f => Path.GetFileName(f)));
         Assert.Equal("Paldea", OpenRegions.RegionOfFolder("kitakami"));
         Assert.All(Areas, a => Assert.Equal(Name, OpenRegions.MapOfArea(a)));
         Assert.DoesNotContain(Open.Value.Land!.Chunks, c => c.X is < -6 or > 5 || c.Z is < -6 or > 5);

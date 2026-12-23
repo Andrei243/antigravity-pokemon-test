@@ -67,12 +67,26 @@
         { "species": "Ducklett", "minLevel": 60, "maxLevel": 62, "weight": 14 },
         { "species": "Wooper", "minLevel": 60, "maxLevel": 62, "weight": 14 },
         { "species": "Yanma", "minLevel": 61, "maxLevel": 63, "weight": 8 },
-        { "species": "Yanmega", "minLevel": 64, "maxLevel": 66, "weight": 2 },
-        { "species": "Magikarp", "minLevel": 60, "maxLevel": 62, "weight": 12 },
-        { "species": "Arrokuda", "minLevel": 60, "maxLevel": 62, "weight": 10 },
-        { "species": "Basculin-White-Striped", "minLevel": 61, "maxLevel": 63, "weight": 8 }
+        { "species": "Yanmega", "minLevel": 64, "maxLevel": 66, "weight": 2 }
       ],
       "density": 3, "cap": 4
+    },
+    // (plan 32 · OW7's water zones) The lake the river ends in, where the paddies' fish swim
+    {
+      "name": "wistful_lake",
+      "water": true,
+      "polygon": [[-134, 3], [-86, 3], [-86, 41], [-134, 41]],
+      "minY": 3.5, "maxY": 4.5,
+      "slots": [
+        { "species": "Magikarp", "minLevel": 60, "maxLevel": 62, "weight": 24 },
+        { "species": "Arrokuda", "minLevel": 60, "maxLevel": 62, "weight": 18 },
+        { "species": "Basculin-White-Striped", "minLevel": 61, "maxLevel": 63, "weight": 14 },
+        { "species": "Lotad", "minLevel": 60, "maxLevel": 62, "weight": 10 },
+        { "species": "Ducklett", "minLevel": 60, "maxLevel": 62, "weight": 10, "time": "Day" },
+        { "species": "Barraskewda", "minLevel": 63, "maxLevel": 65, "weight": 6 },
+        { "species": "Gyarados", "minLevel": 64, "maxLevel": 66, "weight": 3 }
+      ],
+      "density": 3, "cap": 5
     }
   ],
   "people": [

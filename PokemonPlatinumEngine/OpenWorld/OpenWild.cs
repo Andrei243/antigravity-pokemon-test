@@ -70,9 +70,15 @@ public sealed class OpenWildPokemon
     /// </summary>
     public long NoticedAt { get; internal set; } = -1;
 
-    public OpenBody Body { get; }
+    public OpenBody Body { get; private set; }
     public OpenPos Pos => Body.Pos;
     public int Yaw => Body.Yaw;
+
+    /// <summary>Whether it swims: one of a zone of the water (<see cref="OpenZone.Water"/>), which never leaves it.</summary>
+    public bool Swims => Zone.Water;
+
+    /// <summary>The body begun afresh at a place, facing the way it did (a swimmer's tick into the shallows undone).</summary>
+    internal void PutBack(OpenPos at) => Body = new OpenBody(at, Body.Yaw);
 
     /// <summary>Where it came out.</summary>
     public OpenPos Home { get; }
@@ -128,7 +134,7 @@ public sealed record OpenRustle(OpenZone Zone, OpenPos At, long Began, uint Seed
 /// field's own count of ticks (never <c>Dice</c>), so two runs of the same ticks place the same Pokémon in the same
 /// places and no other draw of the game moves for them. GPU-free; ticks only.
 /// </summary>
-public sealed class OpenWildField
+public sealed partial class OpenWildField
 {
     /// <summary>Ticks between a zone's tries at bringing one out (a quarter of a second).</summary>
     public const int SpawnEvery = OpenClock.TicksPerSecond / 4;
@@ -330,23 +336,28 @@ public sealed class OpenWildField
         // Whether the player runs this tick: farther than a walk's stride between their last two ticks
         long stride = (long)(OpenBody.WalkSpeed * 1.2 * OpenPos.PerMetre / OpenClock.TicksPerSecond);
         bool running = player.Before.GroundDistanceSquared(at) > stride * stride;
+        // A swimmer pays heed only to a body afloat
+        bool afloat = player.Body.Stance == OpenStance.Swimming;
         foreach (var w in all)
         {
-            if (w.Walk is { } walk)
+            if (w.Swims) Swim(map, w);
+            else if (w.Walk is { } walk)
             {
                 w.Body.Step(map.Ground, walk.InputFor(w.Body));
                 if (walk.After(w.Body) && ReferenceEquals(w.Walk, walk)) w.Walk = null;
             }
             else w.Body.Step(map.Ground, OpenInput.None);
-            if (mayAct) Think(map, w, at, running);
+            if (mayAct) Think(map, w, at, running, afloat);
         }
     }
 
     /// <summary>
     /// The wild Pokémon the player touches now (the first in the order they came out), or null: within
     /// <see cref="TouchReach"/> on the ground and <see cref="TouchHeight"/> in height, out of the grace after a battle.
+    /// One that swims is met only by a player in the water (<paramref name="inWater"/>: swimming, or wading over the feet),
+    /// so its battle is the water's.
     /// </summary>
-    public OpenWildPokemon? Touching(OpenPos player)
+    public OpenWildPokemon? Touching(OpenPos player, bool inWater = false)
     {
         if (grace > 0) return null;
         // A patch of rustling grass under the player's feet meets one of its zone's other table (plan 33 · GL2)
@@ -359,7 +370,7 @@ public sealed class OpenWildField
             break;
         }
         foreach (var w in all)
-            if (w.Pos.GroundDistanceSquared(player) <= (long)TouchReach * TouchReach && Math.Abs(w.Pos.Y - player.Y) <= TouchHeight)
+            if ((inWater || !w.Swims) && w.Pos.GroundDistanceSquared(player) <= (long)TouchReach * TouchReach && Math.Abs(w.Pos.Y - player.Y) <= TouchHeight)
                 return w;
         return null;
     }
@@ -491,12 +502,8 @@ public sealed class OpenWildField
             long dx = x - (long)at.X, dz = z - (long)at.Z, d2 = dx * dx + dz * dz;
             if (d2 < (long)SpawnNear * SpawnNear || d2 > (long)SpawnFar * SpawnFar) continue;
             if (Math.Abs(OpenYaw.Between(player.Yaw, OpenTriangles.YawOf(dx, dz))) <= AheadHalfAngle) continue;
-            // Walkable ground between the zone's heights, on the navigation mesh where the map has one (never swum water)
-            if (map.Ground.Footing(x / 1000.0, z / 1000.0, zone.MaxY / 1000.0, zone.MinY / 1000.0, walkableOnly: true) is not { } ground) continue;
-            var pos = new OpenPos(x, OpenPos.Millimetres(ground.Y), z);
-            if (!zone.Contains(pos)) continue;
-            if (map.Land?.Nav is { } mesh && (mesh.PolygonAt(pos) is not { } polygon || mesh.Polygons[polygon].Swim)) continue;
-            if (map.Ground.WaterAt(pos.MetresX, pos.MetresZ) is { } water && water > ground.Y + 0.1) continue;
+            // Swum water for a zone of the water; for any other, dry ground
+            if ((zone.Water ? Afloat(map, zone, x, z) : OnDryGround(map, zone, x, z)) is not { } pos) continue;
             // The row, by weight among those met now, and the level within its range
             int pick = draws.Int(total);
             OpenSlot? row = null;
@@ -516,6 +523,17 @@ public sealed class OpenWildField
             all.Add(w);
             return;
         }
+    }
+
+    /// <summary>Walkable ground of a zone at x, z between its heights, on the navigation mesh where the map has one, never in water; null where there is none.</summary>
+    private static OpenPos? OnDryGround(OpenMap map, OpenZone zone, int x, int z)
+    {
+        if (map.Ground.Footing(x / 1000.0, z / 1000.0, zone.MaxY / 1000.0, zone.MinY / 1000.0, walkableOnly: true) is not { } ground) return null;
+        var pos = new OpenPos(x, OpenPos.Millimetres(ground.Y), z);
+        if (!zone.Contains(pos)) return null;
+        if (map.Land?.Nav is { } mesh && (mesh.PolygonAt(pos) is not { } polygon || mesh.Polygons[polygon].Swim)) return null;
+        if (map.Ground.WaterAt(pos.MetresX, pos.MetresZ) is { } water && water > ground.Y + 0.1) return null;
+        return pos;
     }
 
     // ------------------------------------------------------------------ rustling grass
@@ -547,11 +565,7 @@ public sealed class OpenWildField
             if (!OpenPolygons.Holds(zone.Polygon, x, z)) continue;
             long dx = x - (long)at.X, dz = z - (long)at.Z, d2 = dx * dx + dz * dz;
             if (d2 < (long)RustleNear * RustleNear || d2 > (long)RustleFar * RustleFar) continue;
-            if (map.Ground.Footing(x / 1000.0, z / 1000.0, zone.MaxY / 1000.0, zone.MinY / 1000.0, walkableOnly: true) is not { } ground) continue;
-            var pos = new OpenPos(x, OpenPos.Millimetres(ground.Y), z);
-            if (!zone.Contains(pos)) continue;
-            if (map.Land?.Nav is { } mesh && (mesh.PolygonAt(pos) is not { } polygon || mesh.Polygons[polygon].Swim)) continue;
-            if (map.Ground.WaterAt(pos.MetresX, pos.MetresZ) is { } water && water > ground.Y + 0.1) continue;
+            if (OnDryGround(map, zone, x, z) is not { } pos) continue;
             rustles.Add(new OpenRustle(zone, pos, Tick, SplitMix.Mix(seed, (uint)Tick, 0x2B5u)));
             return;
         }
@@ -586,20 +600,32 @@ public sealed class OpenWildField
 
     // ------------------------------------------------------------------ what each does
 
-    private void Think(OpenMap map, OpenWildPokemon w, OpenPos player, bool running)
+    private void Think(OpenMap map, OpenWildPokemon w, OpenPos player, bool running, bool afloat)
     {
         var kind = w.Kind;
+        // The player out of the water: a swimmer lets go of its chase
+        if (w.Swims && !afloat && w.Mood is OpenWildMood.Coming or OpenWildMood.Watching or OpenWildMood.Charging)
+        {
+            w.Mood = OpenWildMood.Roaming;
+            w.Walk = null;
+        }
         // The senses, every tenth of a second, out of the grace
         if (grace == 0 && kind.Notices && --w.SenseIn <= 0)
         {
             w.SenseIn = SenseEvery;
             long d2 = w.Pos.GroundDistanceSquared(player);
-            bool sensed = Senses(map, w, player, running, d2);
+            bool sensed = (afloat || !w.Swims) && Senses(map, w, player, running, d2);
             int give = Math.Max(kind.Sight, kind.Scent) * GiveUpFactor;
             switch (w.Mood)
             {
                 case OpenWildMood.Roaming when sensed:
                     Notice(map, w, player);
+                    // A swimmer with no way to them over the water (another water, a spit between) hasn't noticed them
+                    if (w.Swims && w.Mood == OpenWildMood.Roaming)
+                    {
+                        w.SenseIn = NoWayWait;
+                        break;
+                    }
                     // The "!" and the cry are the picture's and the sound's (plan 32, after OW10): no draw, no rule
                     w.NoticedAt = Tick;
                     noticed.Add(w);
@@ -690,6 +716,13 @@ public sealed class OpenWildField
     private static void Chase(OpenMap map, OpenWildPokemon w, OpenPos player, bool run, int stopShort)
     {
         w.Relay = RelayEvery;
+        if (w.Swims)
+        {
+            // No way over the water: it lets go, rather than ask again every tick
+            w.Walk = WayAfloat(map, w.Pos, player, run, stopShort);
+            if (w.Walk == null) w.Mood = OpenWildMood.Roaming;
+            return;
+        }
         w.Walk = OpenPathWalk.Over(map, w.Pos, player, OpenWalkKind.Wander, run, stopShort: stopShort, allowed: OpenNavFlags.Walk | OpenNavFlags.Drop,
             straight: map.Land?.Nav == null);
     }
@@ -725,6 +758,16 @@ public sealed class OpenWildField
         foreach (var (wx, wz) in ways)
         {
             int x = w.Pos.X + (int)Math.Round(wx * FleeReach, MidpointRounding.AwayFromZero), z = w.Pos.Z + (int)Math.Round(wz * FleeReach, MidpointRounding.AwayFromZero);
+            if (w.Swims)
+            {
+                // Over the water, and half as far where a pond's shore is nearer than a flight's end
+                int nearX = (x + w.Pos.X) / 2, nearZ = (z + w.Pos.Z) / 2;
+                var way = Afloat(map, null, x, z) is { } far ? WayAfloat(map, w.Pos, far, run: true) : null;
+                way ??= Afloat(map, null, nearX, nearZ) is { } near ? WayAfloat(map, w.Pos, near, run: true) : null;
+                if (way == null) continue;
+                w.Walk = way;
+                return;
+            }
             if (map.Ground.Footing(x / 1000.0, z / 1000.0, w.Pos.MetresY + 4, w.Pos.MetresY - 4, walkableOnly: true) is not { } ground) continue;
             var to = new OpenPos(x, OpenPos.Millimetres(ground.Y), z);
             if (OpenPathWalk.Over(map, w.Pos, to, OpenWalkKind.Wander, run: true, allowed: OpenNavFlags.Walk | OpenNavFlags.Drop, straight: map.Land?.Nav == null) is { } walk)
@@ -744,6 +787,12 @@ public sealed class OpenWildField
         {
             int x = at.X - LegReach + w.Draws.Int(LegReach * 2 + 1), z = at.Z - LegReach + w.Draws.Int(LegReach * 2 + 1);
             if (!OpenPolygons.Holds(zone.Polygon, x, z) || at.GroundDistanceSquared(new OpenPos(x, at.Y, z)) < (long)OpenWandering.ShortestLeg * OpenWandering.ShortestLeg) continue;
+            if (w.Swims)
+            {
+                if (Afloat(map, zone, x, z) is not { } there || WayAfloat(map, at, there, run: false) is not { } swim) continue;
+                w.Walk = swim;
+                return;
+            }
             if (map.Ground.Footing(x / 1000.0, z / 1000.0, at.MetresY + 3, at.MetresY - 3, walkableOnly: true) is not { } ground) continue;
             var to = new OpenPos(x, OpenPos.Millimetres(ground.Y), z);
             if (!zone.Contains(to)) continue;

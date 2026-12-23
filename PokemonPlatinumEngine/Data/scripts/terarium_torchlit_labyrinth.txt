@@ -1,0 +1,6 @@
+# The Torchlit Labyrinth (plan 34 · PD11): what stands at its blind end. Our own words.
+
+
+script TheBlindEnd
+  text "The way stops here. Somebody has scratched on the wall, neatly, in a row: \"Left. Left. Left. LEFT. I should have asked Amarys.\""
+  end

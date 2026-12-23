@@ -1,0 +1,58 @@
+# The mayor's house in Freezington (plan 33 · GL9, its second session): the old book that remembers the king, the packets of
+# seeds, and the mayor's wife, who braids the reins. VAR_GALAR_CALYREX is tundra_freezington.txt's count. Our own lines.
+
+
+script Mayor
+  face freezington_mayor player
+  if var VAR_GALAR_CALYREX == 2 goto TheBook
+  if var VAR_GALAR_CALYREX == 3 goto Sow
+  if var VAR_GALAR_CALYREX < 7 goto Plain
+  if not flag FLAG_GALAR_SECOND_SEEDS goto TheSecondPacket
+label Plain
+  sayown
+  end
+label TheBook
+  scene "The book of the king"
+  speaker freezington_mayor "Mayor"
+  say "Calyrex? Say that again. ...That's the name in my grandfather's book. Nobody's said it out loud in this house since he did."
+  text "The mayor took down a book with a cracked green cover, and turned to a page with a carrot pressed in it."
+  say "\"Would you call the king's steed, grow it a carrot. Sow in ground that is all ice, and the carrot is white, and so is what comes for it.\""
+  say "\"Sow in ground where people lie, and the carrot is black, and so is what comes.\" Two horses, d'you see? And it never says which of them was his!"
+  say "There's a strip of turned earth on Snowslide Slope that never drifts over, and another by the wall of the Old Cemetery. My gran weeded both, and never said why."
+  say "And there's this. One packet, a hundred years old if it's a day. So you'd best be sure which horse you want to meet."
+  fanfare item
+  text "{player} was given a packet of carrot seeds."
+  setvar VAR_GALAR_CALYREX 3
+  endscene
+  end
+label Sow
+  speaker freezington_mayor "Mayor"
+  say "White carrot, up on Snowslide Slope. Black carrot, by the cemetery wall. One packet. I'd not sleep for choosing, myself."
+  end
+label TheSecondPacket
+  speaker freezington_mayor "Mayor"
+  say "The turnips! Have you seen the turnips? They've come up the size of footstools! Forty people, and every one of them said thank you to the statue this morning."
+  say "And look what was behind the book, once I'd dusted. A second packet. Stuck to the first one's jam, I shouldn't wonder."
+  say "There's one strip of ground you never sowed. It'd be a pity to leave the other horse wondering."
+  fanfare item
+  text "{player} was given a second packet of carrot seeds."
+  setflag FLAG_GALAR_SECOND_SEEDS
+  end
+
+
+script MayorsWife
+  face mayors_wife player
+  if var VAR_GALAR_CALYREX != 5 goto Plain
+  scene "The reins"
+  speaker freezington_mayors_wife "Mayor's Wife"
+  say "Horsehair? Let's see. Oh, that's never off a Mudsdale. It's warm. No, it's cold. Well, it's something."
+  say "And you want it braided, with the petal worked in. He pointed at my door, did he? I'm the only one here who can do a six-strand. Sit down."
+  text "She braided the hair and the petal without looking at her hands, and stirred the soup with her elbow."
+  say "Reins, those are. For something with a mind of its own. You hold them loosely, and it stays because it wants to. That's all there is to reins."
+  give "Reins of Unity"
+  setvar VAR_GALAR_CALYREX 6
+  endscene
+  end
+label Plain
+  sayown
+  end

@@ -389,6 +389,8 @@ public sealed partial class ScriptRunner
         Op.Craft => i.Name is "open" or "tm" or "pantry",
         // A raid fought waits for the player (plan 33 · GL3); a den looked into, its Watts and a catch's die don't
         Op.Raid => i.Name is "fight" or "boss",
+        // A raid of the Max Lair's (plan 33 · GL9); the rest of a way down is over at once
+        Op.Adventure => i.Name == "fight",
         Op.Treat => false,
         // The pasture's close-up is a screen the player looks into; its ways in and out are warps, ended at once (plan 35 · BN5)
         Op.Pasture => i.Name is "care" or "pick",
@@ -953,6 +955,8 @@ public sealed partial class ScriptRunner
                 var wild = i.Shiny ? new Pokemon(species, i.Number, Personality.Shiny(host.TrainerNumber, host.Chance), host.Chance) { IsShiny = true }
                     : new Pokemon(species, i.Number);
                 if (!swapped && !string.Equals(species.Name, i.Name, StringComparison.OrdinalIgnoreCase)) wild.ChangeForm(i.Name);
+                // One met fused has its partner in it (plan 33 · GL9: Calyrex on its steed, whom the Reins of Unity part once caught)
+                if (i.Op == Op.WildBattle && wild.Form != null) FormChanges.MeetFused(wild, Math.Max(1, i.Number - 5), host.Chance);
                 // One that holds something (the eon Pokémon's Soul Dew, plan 21 · H12)
                 if (i.Op == Op.WildBattle && i.Other.Length > 0) wild.HeldItem = ItemDatabase.Get(i.Other);
                 // One met already worn down (plan 46 · CP25b: `hp 33`, Furtunaur after the binding), its share of HP in hundredths
@@ -1666,6 +1670,10 @@ public sealed partial class ScriptRunner
             // Galar's Max Raid dens (plan 33 · GL3)
             case Op.Raid:
                 RaidCommand(i);
+                break;
+            // The Max Lair's way down (plan 33 · GL9)
+            case Op.Adventure:
+                AdventureCommand(i);
                 break;
             // Treats (plan 35 · BN3)
             case Op.Treat:
@@ -2734,6 +2742,10 @@ public sealed partial class ScriptRunner
                 Result = slot < 0 ? 255 : slot;
                 break;
             }
+            // Plan 33 · GL9: whether the first of the team, no Egg, is of a type (the Crown Tundra's temple of ice)
+            case "lead":
+                Result = team.FirstOrDefault(p => !p.IsEgg)?.HasType(Enum.Parse<PokemonType>(i.Other, ignoreCase: true)) == true ? 1 : 0;
+                break;
             // ScrCmd_FindPartySlotWithNature: the first of the team, no Egg, of a nature, or 255
             case "nature":
             {
@@ -3147,6 +3159,8 @@ public sealed partial class ScriptRunner
             // part b: the observatory's binoculars); the Sinnoh list's, as nothing a script can ask says the National one
             "marsh" when int.TryParse(argument, out int marshArea) && marshArea >= 1 && marshArea <= GreatMarsh.Areas.Length =>
                 NameOfSpecies(GreatMarsh.DailySpecies(SpecialEncounterTables.Sinnoh.GreatMarsh, host.Encounters.MarshDaily, GreatMarsh.Areas[marshArea - 1], nationalDex: false)),
+            // The type of a den of the Max Lair's choice, {lair:1} and {lair:2} (plan 33 · GL9)
+            "lair" when int.TryParse(argument, out int lairWay) => LairType(lairWay),
             // The type of one of the player's three grounds of Kalos's Friend Safari, {friendsafari:1} to {friendsafari:3}
             // (plan 23, Kalos finished; drawn from the trainer number alone)
             "friendsafari" when int.TryParse(argument, out int grounds) && grounds >= 1 && grounds <= FriendSafari.GroundsCount =>

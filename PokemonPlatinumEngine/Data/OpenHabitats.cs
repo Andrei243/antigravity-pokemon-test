@@ -63,7 +63,13 @@ public static class OpenHabitats
                     var time = zone.Rustle?.Contains(slot) == true ? OpenSlotTime.Any : slot.Time;
                     if (PokemonDatabase.Get(slot.Species)?.IsPastHundred == true)
                     {
-                        own.Land.Add(new OursSlot(slot.Species, slot.MinLevel, slot.MaxLevel));
+                        (zone.Water ? own.Surf ??= new() : own.Land).Add(new OursSlot(slot.Species, slot.MinLevel, slot.MaxLevel));
+                        continue;
+                    }
+                    // A zone of the water is met swimming, at whatever hour (the area page's Surfing has none)
+                    if (zone.Water)
+                    {
+                        Add(habitat.Surf ??= new(), slot.Species);
                         continue;
                     }
                     if (time is OpenSlotTime.Any or OpenSlotTime.Morning) Add(habitat.Morning ??= new(), slot.Species);
@@ -72,7 +78,7 @@ public static class OpenHabitats
                 }
                 file.Areas.Add(habitat);
             }
-            if (own.Land.Count > 0) ours.Add((area.Key, own));
+            if (own.Land.Count > 0 || own.Surf is { Count: > 0 }) ours.Add((area.Key, own));
         }
         return (file, ours);
     }

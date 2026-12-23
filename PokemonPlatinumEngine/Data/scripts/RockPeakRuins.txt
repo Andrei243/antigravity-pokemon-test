@@ -1,0 +1,21 @@
+# The Rock Peak Ruins (plan 33 · GL9, its second session): one hall in the Crown Tundra, its door opened by what's written over it
+# (docs/mechanics/rulings.md, "The Crown Tundra's legends"). Our own lines.
+
+
+script Titan
+  text "A heap of rock with an order to it. Seven dots are set in the front, like the five over the door and two that got away."
+  shake self 6
+  cry "Regirock"
+  text "The dots lit. The heap stood up, and it turned out to have been sitting down."
+  wildbattle "Regirock" 70
+  if result == 3 goto Caught
+  if rule nocatching "Regirock" goto Caught
+  setflag FLAG_DAILY_GALAR_TUNDRA_REGIROCK
+  hide self
+  text "It sat down again, somewhere behind the walls. The hall is quiet until tomorrow."
+  end
+label Caught
+  clearflag FLAG_GALAR_REGIROCK_WAITS
+  setflag FLAG_GALAR_TUNDRA_REGIROCK
+  hide self
+  end

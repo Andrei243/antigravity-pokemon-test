@@ -57,3 +57,50 @@ script DenRolling2
   raid den "rolling_2"
   call GalarDen
   end
+
+
+# Zapdos of Galar (plan 33 · GL9), parted from the other two at the Crown Tundra's red tree: it never flies where it can run. Come
+# up to, it's off twice, and the third time it stands. FLAG_GALAR_ZAPDOS_RUN_1 to _3 say where it stands now
+script ZapdosFirst
+  cry "Zapdos-Galar"
+  text "A bird as tall as a bus stop is running on the spot. It sees you. It would like to be chased."
+  faceto zapdos_fields_1 zapdos_second
+  walkto zapdos_fields_1 zapdos_second fast
+  hide zapdos_fields_1
+  clearflag FLAG_GALAR_ZAPDOS_RUN_1
+  setflag FLAG_GALAR_ZAPDOS_RUN_2
+  show zapdos_fields_2
+  end
+
+
+script ZapdosSecond
+  cry "Zapdos-Galar"
+  text "It waited for you. It wasn't even breathing hard. Sparks are coming off the grass where it stood."
+  faceto zapdos_fields_2 zapdos_third
+  walkto zapdos_fields_2 zapdos_third fast
+  hide zapdos_fields_2
+  clearflag FLAG_GALAR_ZAPDOS_RUN_2
+  setflag FLAG_GALAR_ZAPDOS_RUN_3
+  show zapdos_fields_3
+  end
+
+
+script ZapdosThird
+  faceto zapdos_fields_3 player
+  cry "Zapdos-Galar"
+  text "It has stopped. It kicks the ground once, and a crack runs up to the toe of your shoe. You've kept up. Now for the other thing."
+  wildbattle "Zapdos-Galar" 70
+  if result == 3 goto Caught
+  if rule nocatching "Zapdos" goto Caught
+  setflag FLAG_DAILY_GALAR_ZAPDOS
+  hide zapdos_fields_3
+  clearflag FLAG_GALAR_ZAPDOS_RUN_3
+  setflag FLAG_GALAR_ZAPDOS_RUN_1
+  text "It was over the rise before the dust came down. It will be running these fields again tomorrow."
+  end
+label Caught
+  clearflag FLAG_GALAR_ZAPDOS_FOUND
+  clearflag FLAG_GALAR_ZAPDOS_RUN_3
+  setflag FLAG_GALAR_ZAPDOS_DONE
+  hide zapdos_fields_3
+  end

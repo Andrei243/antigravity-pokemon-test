@@ -1,0 +1,42 @@
+{
+  // The Torchlit Labyrinth (plan 34 · PD11): the way under the south ridge from the coast to the savanna, a ring and one blind end, torches at
+  // its turnings. Our own place under the original's name. Scripts: Data/scripts/terarium_torchlit_labyrinth.txt
+  "markers": [
+    { "name": "labyrinth_turning", "at": [-3, 12.2, 85.4], "yaw": 0 },
+    { "name": "labyrinth_end", "at": [4, 12.2, 101.4], "yaw": 90 }
+  ],
+  "triggers": [
+    { "name": "the_blind_end", "cylinder": { "at": [4.6, 101.8], "radius": 1.8, "bottom": 11, "top": 15.5 }, "script": "TheBlindEnd" }
+  ],
+  "monuments": [
+    { "name": "a torch 1", "kind": "torch", "min": [-9.3, 12.2, 78.9], "max": [-8.7, 14.6, 79.5] },
+    { "name": "a torch 2", "kind": "torch", "min": [-8.7, 12.2, 61.9], "max": [-8.1, 14.6, 62.5] },
+    { "name": "a torch 3", "kind": "torch", "min": [7.7, 12.2, 64.3], "max": [8.3, 14.6, 64.9] },
+    { "name": "a torch 4", "kind": "torch", "min": [-4.1, 12.2, 87.1], "max": [-3.5, 14.6, 87.7] },
+    { "name": "a torch 5", "kind": "torch", "min": [6.1, 12.2, 102.3], "max": [6.7, 14.6, 102.9] }
+  ],
+  "zones": [
+    {
+      "name": "torchlit_labyrinth",
+      "polygon": [[-13, 75], [-10, 62], [8, 61], [12, 66], [11, 82], [-1, 88], [0, 97], [-6, 97]],
+      "minY": 10,
+      "maxY": 16,
+      "slots": [
+        { "species": "Sinistea", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Polteageist", "minLevel": 69, "maxLevel": 71, "weight": 4 },
+        { "species": "Gothita", "minLevel": 66, "maxLevel": 68, "weight": 12 },
+        { "species": "Gothorita", "minLevel": 68, "maxLevel": 70, "weight": 6 },
+        { "species": "Espurr", "minLevel": 66, "maxLevel": 68, "weight": 12 },
+        { "species": "Meowstic", "minLevel": 69, "maxLevel": 71, "weight": 4 },
+        { "species": "Inkay", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Golett", "minLevel": 67, "maxLevel": 69, "weight": 8 },
+        { "species": "Grimer-Alola", "minLevel": 67, "maxLevel": 69, "weight": 8 }
+      ],
+      "density": 7,
+      "cap": 4
+    }
+  ],
+  "people": [
+    { "name": "terarium_wren", "at": [7.4, 12.2, 63.4], "yaw": 300, "trainer": "paldea_bb_student_wren", "lines": ["I've been going round this ring since lunch. You'll do for a landmark!", "If I go left at you, then... no. That's the ring again."], "sight": { "length": 8, "angle": 50 } }
+  ]
+}

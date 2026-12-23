@@ -26,21 +26,22 @@ public class GalarSpeciesTests
     /// zones, which count as ways as Paldea's do: Basculin, Milcery, Stunfisk, Cufant and Copperajah, Qwilfish, Cramorant,
     /// Ponyta and Rapidash, Indeedee, Morpeko, Pincurchin and Eiscue. Since plan 33 · GL8's second session the Isle of Armor's
     /// Watt trader sells the Linking Cord, the Metal Coat, two stones and the two apples. Since plan 33 · GL9 thirty-one
-    /// more are met in the Crown Tundra, or evolve from one met there, from Obstagoon to Dreepy's and Deino's lines.)
+    /// more are met in the Crown Tundra, or evolve from one met there, from Obstagoon to Dreepy's and Deino's lines; since its second session
+    /// thirteen more by the Max Lair's Dynamax Adventures and the stones its Dynite Ore buys.)
     /// </summary>
     public static readonly Dictionary<string, string> Owed = Owe(Places,
-        "Shiftry", "Cinccino", "Vileplume", "Bellossom", "Alcremie", "Cutiefly", "Ribombee", "Vaporeon", "Leafeon", "Glaceon", "Espurr",
-        "Meowstic", "Swirlix", "Slurpuff", "Aromatisse", "Wynaut", "Wobbuffet", "Bonsly", "Sudowoodo", "Togepi", "Togetic", "Togekiss",
-        "Chandelure", "Maractus", "Sigilyph", "Heliolisk", "Hawlucha", "Honedge", "Doublade", "Aegislash", "Polteageist", "Drampa",
+        "Alcremie", "Cutiefly", "Ribombee", "Espurr",
+        "Meowstic", "Swirlix", "Slurpuff", "Aromatisse", "Wynaut", "Wobbuffet", "Bonsly", "Sudowoodo", 
+        "Maractus", "Sigilyph", "Hawlucha", "Honedge", "Doublade", "Aegislash", "Drampa",
         "Turtonator", "Lunatone", "Solrock", "Rotom", "Dracozolt", "Arctozolt", "Dracovish", "Arctovish", "Charmander", "Charmeleon",
         "Charizard", "Type: Null", "Silvally");
 
     /// <summary>The items and places Galar's evolutions ask for that nothing in Galar gives, and who owes each.</summary>
     public static readonly Dictionary<string, string> OwedNeeds = Owe(Places,
-        "Water Stone", "Leaf Stone", "Shiny Stone", "Sun Stone", "Dawn Stone", 
-        "Dusk Stone", "Reaper Cloth", "Protector", "Razor Claw", "Whipped Dream", "Sachet",
+        
+        "Protector", "Whipped Dream", "Sachet",
         "Strawberry Sweet", "Berry Sweet", "Love Sweet", "Star Sweet", "Clover Sweet", "Flower Sweet", "Ribbon Sweet",
-        "Cracked Pot", "Moss Rock", "Ice Rock");
+        "Moss Rock", "Ice Rock");
 
     [Fact]
     public void EverySpeciesOfTheGalarPokedexCanBeHadInGalarButWhatIsOwed()

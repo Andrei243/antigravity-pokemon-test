@@ -161,6 +161,22 @@
       "text": [
         "...Nu e un tată rău. E doar foarte mult tată. Când merge liftul, vino cu mine. O să am nevoie de cineva care știe să lupte."
       ]
+    },
+    {
+      "en": [
+        "Behind the steel shutters, something went ping."
+      ],
+      "text": [
+        "În spatele obloanelor de oțel, ceva a făcut ding."
+      ]
+    },
+    {
+      "en": [
+        "...Was that the lift? That was the lift! That was the lift going PING! Come on!"
+      ],
+      "text": [
+        "...Ăsta era liftul? Ăsta era liftul! Ăsta era liftul făcând DING! Hai!"
+      ]
     }
   ],
   "LairDoor": [
@@ -178,6 +194,16 @@
       ],
       "text": [
         "Pe ramă e lipit un bilet: „MAX LAIR. Lift în probe. Vă rugăm nu vă sprijiniți de munte.”"
+      ]
+    }
+  ],
+  "TracksBlue3": [
+    {
+      "en": [
+        "Three square prints beside the road. Whatever it was stood here and watched the train come in."
+      ],
+      "text": [
+        "Trei urme pătrate lângă drum. Orice ar fi fost, a stat aici și s-a uitat la tren cum sosește."
       ]
     }
   ]

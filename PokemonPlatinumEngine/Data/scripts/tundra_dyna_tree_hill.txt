@@ -1,7 +1,48 @@
-# Dyna Tree Hill (plan 33 · GL9): the great red tree, whose three birds are GL9's second session's. Our own lines.
+# Dyna Tree Hill (plan 33 · GL9): the great red tree, and since the second session the quarrel of the three birds under it: once
+# the three legends are told they are found there, and part for three lands of Galar (Frostpoint Field here, the Rolling
+# Fields of the Wild Area, Potbottom Desert on the Isle of Armor; tundra_frostpoint_field.txt, wild_area_rolling_fields.txt,
+# armor_potbottom_desert.txt). Our own lines, on the beats of Sword and Shield's Crown Tundra as they are publicly
+# described (docs/mechanics/rulings.md, "The Crown Tundra's legends").
 
 
 script TheRedTree
+  if flag FLAG_GALAR_BIRDS_PARTED goto After
+  if var VAR_GALAR_TUNDRA >= 3 goto Birds
+label After
   text "The tree is wider than the village square, and its leaves are the red of a Dynamax cloud. The fruit hums if you stand under it."
   text "Three deep sets of claw marks run up the trunk, one scorched, one splintered, one as neat as if it had been measured."
+  end
+label Birds
+  scene "The birds of the red tree"
+  letterbox on
+  camera look tree_birds 1
+  setflag FLAG_GALAR_BIRDS_AT_TREE
+  show articuno_tree
+  show zapdos_tree
+  show moltres_tree
+  text "One fruit lies on the grass. Three birds stand round it, and none of them is looking at the fruit."
+  cry "Zapdos-Galar"
+  shake zapdos_tree 4
+  text "The orange one kicked the ground, and the whole hill felt it."
+  cry "Moltres-Galar"
+  text "The black one opened its wings, and the light went a dull red as far as the lake."
+  cry "Articuno-Galar"
+  text "The violet one yawned."
+  shake zapdos_tree 6
+  effect ripple 0 0 1.2
+  text "Then all three went for it at once, and there was no fruit any more, and no reason to stay."
+  walkto zapdos_tree tree_zapdos_off fast
+  hide zapdos_tree
+  hide moltres_tree
+  hide articuno_tree
+  clearflag FLAG_GALAR_BIRDS_AT_TREE
+  setflag FLAG_GALAR_BIRDS_PARTED
+  setflag FLAG_GALAR_ARTICUNO_FOUND
+  setflag FLAG_GALAR_ZAPDOS_FOUND
+  setflag FLAG_GALAR_ZAPDOS_RUN_1
+  setflag FLAG_GALAR_MOLTRES_FOUND
+  camera release 0.6
+  text "The violet one drifted west, toward the snowfields. The orange one ran, on foot, faster than the train, back to where Galar is flat. The black one turned out to sea."
+  text "Peony would want to know: a snowfield, a wide field, and somewhere hot on an island."
+  endscene
   end

@@ -64,7 +64,8 @@
   ],
   "people": [
     { "name": "tundra_nesta", "at": [89, 7.65, -57], "yaw": 60, "trainer": "galar_lass_nesta", "lines": ["Nobody comes here! That's why I come here! ...Oh well, since you're here!", "Don't tell anybody about the lake. Please?"], "sight": {"length": 8, "angle": 50} },
-    { "name": "ballimere_old_man", "at": [77, 7.52, -93], "yaw": 90, "look": "old_man", "displayName": "Old Man", "lines": ["They say something that lived long ago still swims in there. I've fished it for sixty years and I've been looked at twice."] }
+    { "name": "ballimere_old_man", "at": [77, 7.52, -93], "yaw": 90, "look": "old_man", "displayName": "Old Man", "lines": ["They say something that lived long ago still swims in there. I've fished it for sixty years and I've been looked at twice."] },
+    { "name": "keldeo_shore", "at": [80, 7.26, -104], "yaw": 90, "species": "Keldeo", "displayName": "Keldeo", "script": "Keldeo", "shownBy": "FLAG_GALAR_KELDEO_FOUND", "hiddenBy": "FLAG_DAILY_GALAR_KELDEO" }
   ],
   "trees": [
     { "at": [74, -112], "kind": "round", "size": 1.1 },
@@ -78,5 +79,8 @@
   ],
   "groves": [
     { "name": "the trees by the lake's head", "polygon": [[84, -150], [142, -150], [142, -142], [84, -142]], "spacing": 6, "fill": 0.55, "pines": 0.3, "size": [0.9, 1.3], "seed": 1251 }
+  ],
+  "triggers": [
+    { "name": "den_tundra_ballimere_1", "cylinder": {"at": [84, -80], "radius": 1.5, "bottom": 6.6, "top": 11.8}, "script": "DenBallimere" }
   ]
 }

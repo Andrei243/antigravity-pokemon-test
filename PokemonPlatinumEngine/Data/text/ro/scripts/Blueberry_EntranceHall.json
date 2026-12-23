@@ -1,0 +1,192 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "Cyrano"
+      ],
+      "text": [
+        "Cyrano"
+      ]
+    },
+    {
+      "en": [
+        "Here we are! Do swallow, it helps the ears. Welcome to Blueberry Academy."
+      ],
+      "text": [
+        "Am ajuns! Înghite în sec, ajută la urechi. Bun venit la Academia Blueberry."
+      ]
+    },
+    {
+      "en": [
+        "There's a mile of sea over your head and not a drop of it in here. I'm told that's the important part."
+      ],
+      "text": [
+        "Ai deasupra capului o milă de mare și înăuntru nu e nicio picătură. Mi s-a spus că asta e partea importantă."
+      ]
+    },
+    {
+      "en": [
+        "Lacey"
+      ],
+      "text": [
+        "Lacey"
+      ]
+    },
+    {
+      "en": [
+        "Director! You said four o'clock. It's six minutes past. I've had the welcome speech ready since lunch."
+      ],
+      "text": [
+        "Domnule director! Ați spus la patru. E patru și șase minute. Discursul de bun venit e gata de la prânz."
+      ]
+    },
+    {
+      "en": [
+        "Cyrano"
+      ],
+      "text": [
+        "Cyrano"
+      ]
+    },
+    {
+      "en": [
+        "This is Lacey, one of our Elite Four. She'll show you round. She's extremely thorough."
+      ],
+      "text": [
+        "Ea e Lacey, din Elita celor Patru de la noi. O să-ți arate școala. Este extrem de temeinică."
+      ]
+    },
+    {
+      "en": [
+        "Lacey"
+      ],
+      "text": [
+        "Lacey"
+      ]
+    },
+    {
+      "en": [
+        "Rule number one: here, a battle is two against two. Always. One Pokémon by itself is only half a thought."
+      ],
+      "text": [
+        "Regula numărul unu: aici lupta se dă doi contra doi. Mereu. Un singur Pokémon e doar o jumătate de gând."
+      ]
+    },
+    {
+      "en": [
+        "The best way to learn it is to do it. Two of yours, two of mine. Ready? Of course you are."
+      ],
+      "text": [
+        "Cel mai bine înveți făcând. Doi ai tăi, doi ai mei. Gata? Sigur că da."
+      ]
+    },
+    {
+      "en": [
+        "Lacey"
+      ],
+      "text": [
+        "Lacey"
+      ]
+    },
+    {
+      "en": [
+        "Oh! Correct. Completely correct. That doesn't happen to me on a first day."
+      ],
+      "text": [
+        "O! Corect. Absolut corect. Așa ceva nu mi se întâmplă într-o primă zi."
+      ]
+    },
+    {
+      "en": [
+        "Not bad! You were still thinking about them one at a time. It'll come. It came to me on a Tuesday."
+      ],
+      "text": [
+        "Nu-i rău! Încă te gândeai la ei pe rând. O să vină. Mie mi-a venit într-o marți."
+      ]
+    },
+    {
+      "en": [
+        "Now, the part everybody's here for. Up the lift, straight ahead, and don't touch the mast. I'll go first!"
+      ],
+      "text": [
+        "Și acum, partea pentru care vin toți. Sus cu liftul, drept înainte, și nu atinge catargul. O iau eu înainte!"
+      ]
+    }
+  ],
+  "Cyrano": [
+    {
+      "en": [
+        "Cyrano"
+      ],
+      "text": [
+        "Cyrano"
+      ]
+    },
+    {
+      "en": [
+        "Lacey has gone on ahead to the Terarium. Take the lift at the end of the hall. I'd hurry. She has a pointer."
+      ],
+      "text": [
+        "Lacey a plecat înainte, la Terarium. Ia liftul din capătul holului. Eu m-aș grăbi. Are și un indicator."
+      ]
+    },
+    {
+      "en": [
+        "Everyone who battles here ends up in the League's club room sooner or later. It's the door on the right. Mind the cushions."
+      ],
+      "text": [
+        "Oricine luptă aici ajunge mai devreme sau mai târziu în sala clubului Ligii. E ușa din dreapta. Atenție la perne."
+      ]
+    },
+    {
+      "en": [
+        "The BB League! In my day we had a tennis court. Four of the Elite Four, in any order you like, each with a trial of their own making."
+      ],
+      "text": [
+        "Liga BB! Pe vremea mea aveam un teren de tenis. Patru din Elită, în ce ordine vrei, fiecare cu o probă născocită de el."
+      ]
+    },
+    {
+      "en": [
+        "A challenger for the Champion, and it's my exchange student! I have to book the hall, warn the canteen and find my good tie."
+      ],
+      "text": [
+        "Cineva care îl provoacă pe Campion, și vine din schimbul meu de experiență! Trebuie să rezerv sala, să anunț cantina și să-mi găsesc cravata bună."
+      ]
+    },
+    {
+      "en": [
+        "I'll send for you when it's all arranged. Do go on enjoying the savanna meanwhile."
+      ],
+      "text": [
+        "Te chem când e totul aranjat. Până atunci, bucură-te mai departe de savană."
+      ]
+    }
+  ],
+  "FlightHome": [
+    {
+      "en": [
+        "Attendant"
+      ],
+      "text": [
+        "Însoțitoarea"
+      ]
+    },
+    {
+      "en": [
+        "Up the lift and home to Mesagoza?"
+      ],
+      "text": [
+        "Sus cu liftul și acasă, la Mesagoza?"
+      ]
+    },
+    {
+      "en": [
+        "Very sensible. It's raining up there."
+      ],
+      "text": [
+        "Foarte înțelept. Sus plouă."
+      ]
+    }
+  ]
+}

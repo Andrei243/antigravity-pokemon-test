@@ -1,0 +1,102 @@
+{
+  "displayName": {
+    "en": [
+      "Classroom"
+    ],
+    "text": [
+      "Sala de clasă"
+    ]
+  },
+  "people": {
+    "blueberry_teacher": {
+      "name": {
+        "en": [
+          "Teacher"
+        ],
+        "text": [
+          "Profesoara"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Two against two isn't twice the battle, it's a different one. Who stands beside whom? Start there, and you'll pass my class."
+        ],
+        "text": [
+          "Doi contra doi nu e o luptă de două ori mai mare, ci alta. Cine stă lângă cine? Începe cu asta și treci clasa la mine."
+        ]
+      }
+    },
+    "class_student_a": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Student"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "If my Pokémon uses Earthquake, my other Pokémon gives me such a look."
+        ],
+        "text": [
+          "Când Pokémonul meu folosește Earthquake, celălalt Pokémon al meu se uită la mine într-un fel..."
+        ]
+      }
+    },
+    "class_student_b": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Student"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Protect on one side, Earthquake on the other. That's lesson one. It took me until lesson nine."
+        ],
+        "text": [
+          "Protect de o parte, Earthquake de cealaltă. Asta-i lecția întâi. Eu am înțeles-o pe la lecția a noua."
+        ]
+      }
+    },
+    "class_student_c": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Student"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Kieran used to sit there. He never looked out of the window once. There IS a window."
+        ],
+        "text": [
+          "Kieran stătea acolo. Nu s-a uitat niciodată pe fereastră. Și AVEM fereastră."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "6,2": {
+      "en": [
+        "\"The BB League. Every battle is two against two. Four Elites, any order, each with a trial. Then the Champion. Please bring your own snacks.\""
+      ],
+      "text": [
+        "„Liga BB. Toate luptele se dau doi contra doi. Patru Elite, în orice ordine, fiecare cu proba ei. Apoi Campionul. Vă rugăm să veniți cu gustări de acasă.”"
+      ]
+    },
+    "7,2": {
+      "en": [
+        "\"Homework: a move that strikes both of your opponents may strike your own partner too. Name six. Apologize to your partner.\""
+      ],
+      "text": [
+        "„Temă: o mișcare care-i lovește pe ambii adversari îl poate lovi și pe partenerul vostru. Numiți șase. Cereți-i scuze partenerului.”"
+      ]
+    }
+  }
+}

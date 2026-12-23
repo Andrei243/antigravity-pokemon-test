@@ -56,5 +56,9 @@
     { "at": [88, -14], "kind": "pine", "size": 1.1 },
     { "at": [124, -14], "kind": "pine", "size": 1 },
     { "at": [138, 58], "kind": "round", "size": 1 }
+  ],
+  "triggers": [
+    { "name": "tracks_brown_1", "cylinder": {"at": [116, 18], "radius": 1.4, "bottom": 6.1, "top": 11.3}, "script": "TracksBrown1" },
+    { "name": "den_tundra_foot_1", "cylinder": {"at": [128, 30], "radius": 1.5, "bottom": 6.4, "top": 11.6}, "script": "DenFoot" }
   ]
 }

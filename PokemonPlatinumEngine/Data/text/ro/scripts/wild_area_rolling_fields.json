@@ -56,5 +56,43 @@
         "Cum vrei! Pământul nu pleacă nicăieri."
       ]
     }
+  ],
+  "ZapdosFirst": [
+    {
+      "en": [
+        "A bird as tall as a bus stop is running on the spot. It sees you. It would like to be chased."
+      ],
+      "text": [
+        "O pasăre înaltă cât o stație de autobuz aleargă pe loc. Te vede. I-ar plăcea să fie fugărită."
+      ]
+    }
+  ],
+  "ZapdosSecond": [
+    {
+      "en": [
+        "It waited for you. It wasn't even breathing hard. Sparks are coming off the grass where it stood."
+      ],
+      "text": [
+        "Te-a așteptat. Nici măcar nu gâfâie. Din iarba unde stătuse sar scântei."
+      ]
+    }
+  ],
+  "ZapdosThird": [
+    {
+      "en": [
+        "It has stopped. It kicks the ground once, and a crack runs up to the toe of your shoe. You've kept up. Now for the other thing."
+      ],
+      "text": [
+        "S-a oprit. Lovește o dată pământul, și o crăpătură fuge până la vârful pantofului tău. Ai ținut pasul. Acum urmează cealaltă parte."
+      ]
+    },
+    {
+      "en": [
+        "It was over the rise before the dust came down. It will be running these fields again tomorrow."
+      ],
+      "text": [
+        "A trecut dealul înainte să se așeze praful. Mâine va alerga iar pe câmpurile astea."
+      ]
+    }
   ]
 }

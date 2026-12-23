@@ -159,6 +159,34 @@ public class OpenWildGameTests
     }
 
     [Fact]
+    public void ASwimmerIsMetSwimmingAndItsBattleIsFoughtOnTheWater()
+    {
+        Headless.Play(engine =>
+        {
+            var (game, map) = Lab(engine);
+            var pond = OpenWorldWaterTests.Pond();
+            map.Add(pond);
+            var middle = OpenWorldWaterTests.In(map, 40, -38);
+            game.PlaceOpen(map, middle, OpenYaw.East);
+            Run(engine, 2);
+            Assert.Equal(OpenStance.Swimming, game.OpenPlayer!.Body.Stance);
+            Quiet(game, map);
+            var karp = game.OpenWild!.Put(map, pond, pond.Slots[0], 7, OpenWorldWaterTests.In(map, 41.5, -38), OpenYaw.East);
+            // Drawn with most of itself over the water, not on its feet a metre under
+            var figure = engine.GatherOpenFigures(game.OpenField!).Single(x => x.Key == "wild:" + karp.Id);
+            float surface = (float)map.Ground.WaterAt(41.5, -38)!.Value;
+            Assert.InRange(surface - figure.Feet.Y, 0.05f, 0.5f);
+            for (int f = 0; f < 60 * 8 && game.State != GameState.Battle; f++) Run(engine, 1, ActionFrame.Stick(
+                (sbyte)Math.Clamp((karp.Pos.X - game.OpenPlayer!.Pos.X) / 5, -127, 127), (sbyte)Math.Clamp((karp.Pos.Z - game.OpenPlayer.Pos.Z) / 5, -127, 127)));
+            Assert.Equal(GameState.Battle, game.State);
+            Assert.Equal(("Magikarp", 7), (game.Battle!.EnemyPokemon!.Species.Name, game.Battle.EnemyPokemon.Level));
+            Assert.Equal(BattleTerrain.Water, game.Battle.Core.Conditions.Terrain);
+            Assert.Equal(BattleArena.Water, game.BattleRenderer.Arena.Kind);
+            Assert.Same(pond, game.OpenWildMet);
+        });
+    }
+
+    [Fact]
     public void NothingIsMetWhileAScriptHasTheField()
     {
         Headless.Play(engine =>

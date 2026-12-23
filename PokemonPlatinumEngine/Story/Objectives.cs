@@ -450,6 +450,18 @@ public static class Objectives
         (759, "galarTundraTrain", AtLeast("VAR_GALAR_TUNDRA", 1), false),
         (760, "galarTundraPeony", AtLeast("VAR_GALAR_TUNDRA", 2), false),
         (761, "galarTundraLodge", AtLeast("VAR_GALAR_TUNDRA", 3), false),
+        // (GL9's second session: the king by VAR_GALAR_CALYREX (tundra_freezington.txt's header), the four temples' titans, the
+        // three birds and the three swords, each done by what never clears once it's done)
+        (762, "galarTundraCrown", AtLeast("VAR_GALAR_CALYREX", 2), false),
+        (763, "galarTundraKing", AtLeast("VAR_GALAR_CALYREX", 3), false),
+        (764, "galarTundraSeeds", AtLeast("VAR_GALAR_CALYREX", 4), false),
+        (765, "galarTundraSteed", AtLeast("VAR_GALAR_CALYREX", 5), false),
+        (766, "galarTundraReins", AtLeast("VAR_GALAR_CALYREX", 6), false),
+        (767, "galarTundraShrine", AtLeast("VAR_GALAR_CALYREX", 7), false),
+        (768, "galarTundraTree", s => s.Has("FLAG_GALAR_BIRDS_PARTED"), false),
+        (769, "galarTundraBirds", s => s.Has("FLAG_GALAR_ARTICUNO_DONE") && s.Has("FLAG_GALAR_ZAPDOS_DONE") && s.Has("FLAG_GALAR_MOLTRES_DONE"), false),
+        (770, "galarTundraTitans", s => s.Has("FLAG_GALAR_TUNDRA_REGIROCK") && s.Has("FLAG_GALAR_TUNDRA_REGICE") && s.Has("FLAG_GALAR_TUNDRA_REGISTEEL"), false),
+        (771, "galarTundraSplit", s => s.Has("FLAG_GALAR_TUNDRA_REGIELEKI") || s.Has("FLAG_GALAR_TUNDRA_REGIDRAGO"), false),
         (799, "galarFree", null, false));
 
     // Paldea (plan 34 · PD1): the first chapter, Cabo Poco to the academy's door in Mesagoza, by VAR_PALDEA_STORY
@@ -518,6 +530,14 @@ public static class Objectives
         (871, "paldeaKitakamiThree", AtLeast("VAR_PALDEA_KITAKAMI", 14), false),
         (872, "paldeaKitakamiDen", AtLeast("VAR_PALDEA_KITAKAMI", 15), false),
         (873, "paldeaKitakamiOgerpon", AtLeast("VAR_PALDEA_KITAKAMI", 16), false),
+        // Blueberry Academy (plan 34 · PD11) by VAR_PALDEA_BLUEBERRY, terarium_central_plaza.txt's count: the invitation in the academy's
+        // hall, the welcome under the sea, the Terarium shown, the League's club room, its four, and the Champion told
+        (880, "paldeaBlueberryInvite", AtLeast("VAR_PALDEA_BLUEBERRY", 1), false),
+        (881, "paldeaBlueberryWelcome", AtLeast("VAR_PALDEA_BLUEBERRY", 2), false),
+        (882, "paldeaBlueberryTour", AtLeast("VAR_PALDEA_BLUEBERRY", 3), false),
+        (883, "paldeaBlueberryClub", AtLeast("VAR_PALDEA_BLUEBERRY", 4), false),
+        (884, "paldeaBlueberryFour", AtLeast("VAR_PALDEA_BLUEBERRY", 5), false),
+        (885, "paldeaBlueberryKieran", AtLeast("VAR_PALDEA_BLUEBERRY", 6), false),
         (899, "paldeaFree", null, false));
 
     // Carpathia (plan 46 · CP18): the prologue in Vatra Nucului, the evening of the tales to the pony lent, by

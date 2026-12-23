@@ -1,0 +1,176 @@
+{
+  "name": "Blueberry_Classroom",
+  "displayName": "Classroom",
+  "bgmTrack": "paldea/academy",
+  "interior": "Lab",
+  "trees": "Round",
+  "width": 15,
+  "height": 11,
+  "ground": [
+    "###############",
+    "###############",
+    "###############",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#######D#######"
+  ],
+  "solid": [
+    "###############",
+    "###############",
+    "###############",
+    "#.............#",
+    "#.............#",
+    "#.##.......##.#",
+    "#.............#",
+    "#.##.......##.#",
+    "#.............#",
+    "##...........##",
+    "#######.#######"
+  ],
+  "props": [
+    {
+      "type": "Blackboard",
+      "x": 6,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Window",
+      "x": 3,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Window",
+      "x": 10,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "LabDesk",
+      "x": 2,
+      "y": 5,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "LabDesk",
+      "x": 11,
+      "y": 5,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "LabDesk",
+      "x": 2,
+      "y": 7,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "LabDesk",
+      "x": 11,
+      "y": 7,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 13,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 7,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 10,
+      "targetMap": "Blueberry_EntranceHall",
+      "targetX": 3,
+      "targetY": 3,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [
+    {
+      "x": 6,
+      "y": 2,
+      "text": "\"The BB League. Every battle is two against two. Four Elites, any order, each with a trial. Then the Champion. Please bring your own snacks.\""
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "text": "\"Homework: a move that strikes both of your opponents may strike your own partner too. Name six. Apologize to your partner.\""
+    }
+  ],
+  "npcs": [
+    {
+      "id": "blueberry_teacher",
+      "name": "Teacher",
+      "npcType": "scientist_f",
+      "x": 7,
+      "y": 4,
+      "facing": "Down",
+      "dialog": [
+        "Two against two isn't twice the battle, it's a different one. Who stands beside whom? Start there, and you'll pass my class."
+      ]
+    },
+    {
+      "id": "class_student_a",
+      "name": "Student",
+      "npcType": "bb_student_f",
+      "x": 3,
+      "y": 8,
+      "facing": "Up",
+      "dialog": [
+        "If my Pokémon uses Earthquake, my other Pokémon gives me such a look."
+      ]
+    },
+    {
+      "id": "class_student_b",
+      "name": "Student",
+      "npcType": "bb_student_m",
+      "x": 11,
+      "y": 8,
+      "facing": "Up",
+      "dialog": [
+        "Protect on one side, Earthquake on the other. That's lesson one. It took me until lesson nine."
+      ]
+    },
+    {
+      "id": "class_student_c",
+      "name": "Student",
+      "npcType": "bb_student_f",
+      "x": 12,
+      "y": 6,
+      "facing": "Up",
+      "dialog": [
+        "Kieran used to sit there. He never looked out of the window once. There IS a window."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

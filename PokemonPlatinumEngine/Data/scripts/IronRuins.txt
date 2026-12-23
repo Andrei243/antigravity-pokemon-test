@@ -1,0 +1,21 @@
+# The Iron Ruins (plan 33 · GL9, its second session): one hall in the Crown Tundra, its door opened by what's written over it
+# (docs/mechanics/rulings.md, "The Crown Tundra's legends"). Our own lines.
+
+
+script Titan
+  text "A great dark bell with arms. It's still humming your six notes."
+  shake self 6
+  cry "Registeel"
+  text "It stopped humming. That was when you noticed the dots."
+  wildbattle "Registeel" 70
+  if result == 3 goto Caught
+  if rule nocatching "Registeel" goto Caught
+  setflag FLAG_DAILY_GALAR_TUNDRA_REGISTEEL
+  hide self
+  text "It rang once, and the ringing went down through the floor and took it along. Until tomorrow."
+  end
+label Caught
+  clearflag FLAG_GALAR_REGISTEEL_WAITS
+  setflag FLAG_GALAR_TUNDRA_REGISTEEL
+  hide self
+  end

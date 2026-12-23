@@ -14031,7 +14031,7 @@ part; ours throughout, on Legends: Arceus's beats as publicly described):
   the whole game (`PlaythroughTests`): the first sitting's "can't be reached in play" no longer holds.
 - **Not built, for want of an engine piece** (each said, not worked round): wild Pokémon on an open map come out only
   on walkable ground and never on swum water (`OpenWild.Spawn`), and a rod casts only on a grid map's tiles, so the
-  delta and the sea have no water encounters yet; scripts have no clock and the open map no bells, buoys or tower
+  delta and the sea had no water encounters (built since: "Wild Pokémon that swim in the open maps"; a rod still doesn't); scripts have no clock and the open map no bells, buoys or tower
   figures, so neither gym's open-world trial (the buoy course against the clock, the glide between reed towers) is
   built, and no gym's badge waits for a trial; no buoy or shoal figure exists to mark where a swimmer is turned back.
 
@@ -14569,6 +14569,46 @@ numbers. Every choice here is **decided here, for the user to confirm**:
 - **The songs**: the town's, the wilds' and the festival's are the valley's own; Infernal Pass, the Timeless Woods and the Crystal Pool keep
   Paldea's. Ogerpon and the three have had battle themes of their own since plan 05.
 
+## The Terarium (2026-12-23, plan 34 · PD11, its first session)
+
+Blueberry Academy and its dome, on the beats of Scarlet and Violet's Indigo Disk as they are publicly described, in our own words, with our
+own places, teams and numbers. Plan 34's decisions stay at their recommendations. What PD11 left open is **decided here, for the user to confirm**:
+
+- **The split.** The first session is the land, the academy and the BB League's four; the second Kieran's match, Area Zero's Underdepths,
+  Terapagos, Snacksworth's legendaries and the Blueberry Pokédex (plan 34, "PD11", has the list).
+- **Its own folder, its own bake**: `Data/world3d/terarium`, whose `world.json` names the region Paldea, as Kitakami's does. The mainland's and
+  the valley's chunks are untouched to the byte. `mount` is true: the player's Koraidon or Miraidon is ridden here.
+- **One dome, about 310 m across**, inside a white wall 40 m high that nobody climbs, with the ribs of the roof over it: a paved plaza in the middle, the
+  savanna south-east, the coast south-west, the canyon north-west and the snow north-east. The four are the original's by name and by what
+  they are, laid out our own way. A ridge parts each from the next; Chargestone Cavern and the Torchlit Labyrinth run under two of them and the other two
+  have a gap, so the whole is walked round on foot. The sky through the ribs is the sky of the hour and not the sea.
+- **When it opens.** Once Kitakami's tale is told (Ogerpon caught), as in the original, where Cyrano comes to Mesagoza's hall and asks. A game that
+  already has Ogerpon finds him there, with no story version. The flight lands in the academy's hall, with no scene between, and runs both ways from then on.
+- **Everything is two against two.** Every trainer of the academy is a double battle (`doubleBattle`), the fourteen students about the dome
+  too, by the rules of double battles as they stand; a player with one Pokémon able to fight meets what any double trainer gives them.
+- **One count**, `VAR_PALDEA_BLUEBERRY` (0 to 6, `terarium_central_plaza.txt`'s header), and one for each of the four (`VAR_PALDEA_BB_CRISPIN`,
+  `_LACEY`, `_AMARYS`, `_DRAYTON`, 99 once beaten), so they are fought in any order. The objectives (880 to 885) are read from them and none
+  is stored, since a Champion may come here with the mainland's or the valley's still to do.
+- **Lacey's first battle** may be lost; the League's are lost as anywhere and asked again, their trials kept.
+- **The trials** are ours on the original's ideas. Crispin's is three things to find in the savanna and a sandwich to eat (the original's is a
+  sandwich ordered right). Lacey's is five statements, right or wrong, all put right in one go. Amarys's is four rings gone through in her order, walked
+  or ridden, **with no clock** (the original's is flown against one). Drayton's is three of his students one after another without a rest (the
+  original also limits the team to the Terarium's Pokémon; ours doesn't). **Entering costs nothing**: the original's Blueberry Points aren't in the game yet.
+- **Kieran** is the League's Champion, and Carmine has come after him. He agrees to a match once the four are beaten, and Cyrano goes to
+  arrange it: that is where this session ends.
+- **Levels.** Wild Pokémon stand at 66 to 72, the students at 70 to 72, Drayton's three at 73 to 75, the four at 77 to 80, a step over Kitakami's. A crossed
+  game meets them at Paldea's mapped levels. The four Terastallize their last Pokémon.
+- **Wild Pokémon** are of the Blueberry Pokédex alone (a test holds every row to it), in places that suit them, with our weights and levels. **The partners of
+  every region, the paradox Pokémon, Terapagos, Pecharunt, Hydrapple and Archaludon are met nowhere yet.** The Pokédex itself is the second session's.
+- **Weather** is the academy's own doing (`calendar.json`): clear over the plaza and in the caves, mostly dry over the savanna, showers on the coast,
+  sandstorms in the canyon, snow on most days in the snow. The mast on the plaza is said to make it; nothing changes it.
+- **The academy** is three rooms: the hall (a nurse, the school's shop, a PC), a classroom and the League's club room. The hall is where a
+  white-out comes back to, Paldea's thirteenth place, and Fly lands on the plaza. The original's hall has more doors and floors.
+- **Paldea's Town Map** has the dome under Kitakami with a row of sea between them; the original draws it off another region's coast. By it the
+  Pokédex's AREA page has its Pokémon.
+- **The songs** are Paldea's own by what a place is (the academy's on the plaza, the provinces', Porto Marinada's and Glaseado's in the biomes) until
+  the second session.
+
 ## The Isle of Armor's story (2026-12-22, plan 33 · GL8, its second session)
 
 On the beats of Sword and Shield's expansion as they are publicly described, in our own words, with our own rooms, teams and
@@ -14658,6 +14698,70 @@ Galar's third open map. Plan 33's decisions stay at their recommendations. What 
   places in their seasons, mist in the Old Cemetery all year.
 - **The songs** are Galar's own (Postwick's in Freezington, the Wild Area's and Route 1's outside) until the second session.
 - **Objectives** 759 to 761 are read from `VAR_GALAR_TUNDRA` and stored by no script; the isle's, where still to do, come first.
+
+## The Crown Tundra's legends (2026-12-23, plan 33 · GL9, its second session)
+
+On the beats of Sword and Shield's expansion as they are publicly described, in our own words, rooms and numbers. Every choice here is
+**decided here, for the user to confirm**:
+
+- **Three legends, each by itself.** `VAR_GALAR_TUNDRA` stays at 3; the king has a count of his own (`VAR_GALAR_CALYREX`, 0 to 7:
+  `tundra_freezington.txt`'s header), and the temples, the birds and the swords go by flags, so they are done in any order. The
+  objectives (762 to 771) are derived and none is stored; the swords, Keldeo, Spiritomb and the lair have none.
+- **No new items.** The crown, the carrot seeds, the carrot and the ore are the story's, told and counted (`VAR_GALAR_DYNITE` as Watts
+  are). The Reins of Unity are the one item given, before the last battle, and are lent to the king for it.
+- **The crown** has been Peony's bread board. The original has it as his pillow.
+- **Calyrex's trial** and **the steed in the square** are staged battles (level 80 for four turns, 75 for five): neither can be caught,
+  lost or won, and the story goes on. The original's are battles proper with a Pokémon that can't be caught.
+- **The choice of steed** is made by where the one packet of seeds is sown: Snowslide Slope for Glastrier, the Old Cemetery for
+  Spectrier. **Both in one game**: the king caught, the mayor finds a second packet, and the other steed comes to the other field
+  (level 75), to be caught there. The original gives one steed to a save; ours needs no second save or player for anything.
+- **The king is met riding** (`Calyrex-Ice`, `Calyrex-Shadow`, level 80, no running). A Pokémon met wild in a fused form has its partner in it,
+  five levels under it, and the move the two learn (`FormChanges.MeetFused`), so the Reins of Unity part them once caught. Beaten
+  and not caught he waits at his seat; in a run that catches nothing the battle is enough.
+- **The temples.** Each opens by the words over its door: an Everstone in the bag or held by one of the team (Regirock), a
+  Pokémon of the Ice type at the head of the team (Regice; the original asks for a Cryogonal), a whistle in the pattern of the six
+  hollows, asked as a question of four answers (Registeel), and the three titans on the team together (the split temple). Behind each
+  is one hall and no floor puzzle. The titans are level 70, back the next day until caught.
+- **Regieleki and Regidrago, one and then the other.** The lights stepped on answer; once that one is caught the other lights come
+  back. The original gives one to a save.
+- **The three birds** quarrel under the red tree and part for three lands of Galar as the original's do: **Articuno** in Frostpoint Field, three of it and
+  one with a shadow (which one is said, and changes when a wrong one is touched); **Zapdos** in the Wild Area's Rolling Fields, off twice
+  and then standing; **Moltres** in the Isle of Armor's Potbottom Desert, down only to somebody who stands still. Level 70, back the next
+  day until caught. None of them roams from place to place as the original's do.
+- **The swords' prints** are nine, three to each of Cobalion, Terrakion and Virizion, read once each by walking to them; the third says
+  where that one is (level 70). All three gone, **Keldeo** (level 65) comes to Ballimere Lake; the original brings it to a camp with the
+  three on the team. It has its Resolute Form's own rule from before.
+- **Spiritomb** talks out of a small grave in the Old Cemetery after dark, once a night until caught (level 72). The original asks for thirty-two
+  words with other players.
+- **The tundra's Pokédex** (`crown-tundra`, 210 species) is a second further one of Galar's (`laterDexes`), handed over by Peony with
+  the three legends, or by the next word with him in a save that had heard them. Its diploma is its own, and every species of it can
+  be had in Galar.
+- **Six dens**, of the tundra's own Pokédex, at 62 to 68 whatever their stars.
+
+## The Max Lair (2026-12-23, plan 33 · GL9, its second session)
+
+The lair's Dynamax Adventures (`Models/DynamaxAdventures.cs`; the script's `adventure`, `docs/scripts.md`, "Dynamax Adventures"), ours on
+Sword and Shield's shape and **decided here, for the user to confirm**:
+
+- **It opens** once Peony's legends are heard and Peonia is spoken to at its doors. The first way down is hers, with her beside the
+  player and Suicune at the bottom.
+- **A way down** is a Pokémon lent out of three, three dens with a choice of two each time (told apart by the colour of the light: the
+  first type of what waits), and a legend. Each is a Max Raid (`BattleFormat.Raid`) of two, three, three and four stars beside three
+  others with Pokémon of the lair's; everything is level 65 and the legend 70. The original's map of ways, its berries, scientists and
+  hikers are not here.
+- **The rules are the Frontier's**: nothing out of the Bag, nothing earned, the player's own team untouched, no Nuzlocke burial, and the
+  Dynamax Band is the player's own. The rules of a raid did not change.
+- **What a raid does to the one lent stays.** Between two dens it has half its HP back and its PP whole.
+- **Falls are counted raid by raid** (the raiders' fourth loses it), where the original counts four over the whole way down.
+- **What is felled is always caught**, may take the place of the one in hand, and one of the haul is kept, whether the way down was
+  finished or not.
+- **The legend** is told at the desk before the way down: by the day's number and the adventures begun, never the dice, out of
+  forty-seven, those not kept yet first. Each is kept once until all have been.
+- **Dynite Ore**: two pieces for each raid won and four more for the legend, twelve a way down, spent at the trader inside on the
+  stones the tundra's evolutions ask for, Max Mushrooms, a Bottle Cap, an Ability Capsule and the **Ability Patch** (sixty). The prices are ours.
+- **A randomised run changes nothing here**, as it changes no den's raid: what the lair lends and holds is the lair's, and the one kept is
+  the one that was caught. A crossed game meets the lair at its own levels, and maps the level of the one kept as a gift's is.
+- **Nothing of a way down is saved.** The game can't be saved on it, and closed on it the player wakes before the desk with nothing changed.
 
 ## Galar's and Paldea's first towns made fuller (2026-12-19)
 
@@ -14831,3 +14935,32 @@ FIELD HELPERS an HM's move is needed by nobody, but the rule is the original's a
   may be won before the ridge). So both professors' notes, and Nazdravan at the empty stall, who comes of having read them,
   wait for the ridge (`FLAG_CARPATHIA_PROFESSORS_GONE`) as well as for the Hall of Fame.
 - **The sparring room's streak is rested and taken up again**, as its section said and its coach never offered.
+
+## Wild Pokémon that swim in the open maps (2026-12-23, plan 32 · OW7's water zones)
+
+OW7's zones stood on walked ground only, so the delta, the sea and the lakes of the open regions had nobody in them and
+the fish of Kitakami's paddies came out on the bank. Ours, after Scarlet and Violet, where a Pokémon of the water is seen
+swimming and met by swimming into it.
+
+- **A zone of the water** (`"water": true` in a place's file) follows every rule of a zone on land: as many as its area by
+  its density within its cap, 12 to 56 m from the player and never ahead of them, its rows by hour, weather and season, its
+  draws from its own seed and the field's ticks, never the dice. Its Pokémon come out only where the water is swum (more than
+  1.1 m deep), and its two heights are the water's surface's.
+- **None of them leaves the water.** They wander at half the swimmer's pace, and come over, flee and charge at all of it
+  (1.5 m/s, a swimming player's own; a mount and the bike are faster). A way goes over swum water alone and never more than
+  three times round, and a step into the shallows is undone.
+- **They heed only a player who swims**: whoever stands on the bank or wades is out of their world, and a chase ends as the
+  player lands. A script or a trainer's walk up holds them as it holds every other.
+- **The mount is got back on after a battle on the water**: a battle's fade takes the rider off, and on foot in deep water
+  nobody can mount. The bike already did so.
+- **They are met only from the water** (swimming, on a mount or the bike afloat, or wading up to one at the shallows' edge),
+  so the battle is always on the water's stage and by its terrain. Let's Go passes them by: the lead is sent over the ground.
+- **The Pokédex** counts them as met by surfing on the area page, at any hour.
+- **Where** (placed here, for the user to confirm): in Carpathia the great arm south of Plaureni and the fairies' arm (12 to
+  16), the sea off Route 14 and Pescărușa (11 to 15), the great river along Route 15 (16 to 20), Iezerul Fulgerului (21 to
+  24) and Salina Ocnei's salt lake (36 to 40, the blind Proteu's); in Kitakami the lake of Wistful Fields, the Crystal Pool,
+  Chilling Waterhead's spring and the gorge's river (60 to 66). The pike, the goby and the paddies' three fish left the land
+  rows they had stood in for want of water. Izvoras, Morunel, Somnel, Brotacel, Delfinel, Calutmar, Meduzel, Proteu, Serpel
+  and Cormoran of Carpathia live in the wild for the first time.
+- **A rod still casts on the grid's maps alone.** The waters of Galar, the Isle of Armor, the Crown Tundra and Paldea's own
+  land have no zones of the water yet: each is a zone in its place's file.

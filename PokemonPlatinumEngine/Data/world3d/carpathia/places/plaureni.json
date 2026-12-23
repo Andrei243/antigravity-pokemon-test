@@ -44,11 +44,28 @@
       "minY": 0, "maxY": 3,
       "slots": [
         { "species": "Castorel", "minLevel": 12, "maxLevel": 15, "weight": 30 },
-        { "species": "Stiucuta", "minLevel": 12, "maxLevel": 15, "weight": 25 },
         { "species": "Acvilet", "minLevel": 12, "maxLevel": 15, "weight": 20, "time": "Day" },
         { "species": "Nufarel", "minLevel": 12, "maxLevel": 15, "weight": 20 }
       ],
       "density": 3, "cap": 4
+    },
+    // (plan 32 · OW7's water zones; plan 46 · CP19) The great arm south of the village, swum from the lent boat's landing
+    {
+      "name": "plaureni_great_arm",
+      "water": true,
+      "polygon": [[1240, 562], [1470, 562], [1470, 592], [1240, 592]],
+      "minY": 0, "maxY": 1,
+      "slots": [
+        { "species": "Morunel", "minLevel": 12, "maxLevel": 15, "weight": 25 },
+        { "species": "Somnel", "minLevel": 12, "maxLevel": 15, "weight": 20 },
+        { "species": "Stiucuta", "minLevel": 12, "maxLevel": 15, "weight": 20 },
+        { "species": "Vidrut", "minLevel": 12, "maxLevel": 15, "weight": 15 },
+        { "species": "Castorel", "minLevel": 12, "maxLevel": 15, "weight": 10 },
+        { "species": "Serpel", "minLevel": 12, "maxLevel": 15, "weight": 10 },
+        { "species": "Cormoran", "minLevel": 14, "maxLevel": 16, "weight": 5, "time": "Day" },
+        { "species": "Brotacel", "minLevel": 12, "maxLevel": 15, "weight": 15, "time": "Night" }
+      ],
+      "density": 2, "cap": 6
     }
   ],
   "people": [

@@ -970,6 +970,14 @@ public interface IScriptHost
     void FrontierBattle(Party team, IReadOnlyList<Trainer> foes, Trainer? partner, bool doubles, Models.Frontier.FrontierConditions? conditions = null);
 
     /// <summary>
+    /// A raid of the Max Lair's (plan 33 · GL9): the Pokémon lent to the player and the three beside it against a den's boss, by the
+    /// Frontier's rules (nothing from the Bag, nothing earned), at the lair's own levels, and what it leaves of the one in
+    /// hand stays. A host that has no such battle of its own fights the Frontier's.
+    /// </summary>
+    void AdventureBattle(Party team, Pokemon boss, Battle.Sim.RaidTerms raid) =>
+        FrontierBattle(team, Array.Empty<Trainer>(), null, false, new Models.Frontier.FrontierConditions(Wild: boss, Raid: raid));
+
+    /// <summary>
     /// The friend's trainer a person of the friends' hall stands for (plan 13 · V23), read from their file; null for
     /// anyone else. A host with no hall has none.
     /// </summary>

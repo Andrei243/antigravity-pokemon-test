@@ -127,6 +127,15 @@ public sealed record OpenZone(string Name, string Place, IReadOnlyList<(int X, i
     /// </summary>
     public IReadOnlyList<OpenSlot> Rustle { get; init; } = Array.Empty<OpenSlot>();
 
+    /// <summary>
+    /// Whether the zone is of the water (plan 32 · OW7's water zones): its Pokémon come out and swim in the swum water
+    /// inside its polygon and never leave it, and its heights are the water's surface's, not the feet's.
+    /// </summary>
+    public bool Water { get; init; }
+
+    /// <summary>Whether a zone of the water holds a column whose surface stands at a height, in millimetres.</summary>
+    public bool HoldsWater(int x, int z, int surface) => surface >= MinY && surface < MaxY && OpenPolygons.Holds(Polygon, x, z);
+
     /// <summary>The story's flag the zone waits for (plan 46 · CP27), null for none: shut, nothing of it comes out or rustles.</summary>
     public string? OpenedBy { get; init; }
 }

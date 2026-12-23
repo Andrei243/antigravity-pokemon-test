@@ -1106,6 +1106,9 @@ public class SceneSkipTests
         // Plan 33 · GL9: Peony and Peonia before Crown Tundra Station, played both ways by
         // CrownTundraTests.TheQuarrelPlayedAndSkippedLeavesTheSame
         "tundra_slippery_slope.Before Crown Tundra Station",
+        // (its second session's legends, by CrownTundraStoryTests.EveryOpenSceneOfTheLegendsPlayedAndSkippedLeavesTheSame)
+        "tundra_freezington.The king in the square", "tundra_freezington.The steed", "tundra_crown_shrine.The king's ride",
+        "tundra_dyna_tree_hill.The birds of the red tree", "armor_potbottom_desert.The black bird comes down",
         // Plan 34 · PD10: Carmine at the head of Mossui Town's bus road, played both ways by
         // KitakamiTests.TheSisterPlayedAndSkippedLeavesTheSame
         "kitakami_mossui_town.At the head of the bus road",
@@ -1117,6 +1120,8 @@ public class SceneSkipTests
         "kitakami_fellhorn_gorge.Fezandipiti in the gorge", "kitakami_fellhorn_gorge.Fezandipiti again",
         "kitakami_crystal_pool.The shard in the pool", "kitakami_hall.The Festival of Masks", "kitakami_hall.Three empty stands",
         "kitakami_timeless_woods.The red moon",
+        // Plan 34 · PD11: Lacey's tour of the Terarium, by TerariumTests.TheTourPlayedAndSkippedLeavesTheSame
+        "terarium_central_plaza.Four biomes and a mast",
         // (GL8's second session: Kubfu's three sights and Zarude, by IsleOfArmorStoryTests.KubfusSightsPlayedAndSkippedLeaveTheSame)
         "armor_soothing_wetlands.Kubfu's sight 1", "armor_loop_lagoon.Kubfu's sight 2", "armor_training_lowlands.Kubfu's sight 3",
         "armor_forest_of_focus.Something in the deep of the forest",

@@ -1395,7 +1395,12 @@ public partial class GameEngine
             game.flow.ScriptOutcome = BattleOutcome.None;
             game.flow.BattleMayBeLost = mayLose;
             // A script writes its game's own level; a region crossed into meets it at the mapped one (plan 18 · W4)
-            if (kind != BattleKind.CatchingLesson) wild.Relevel(game.LevelHere(wild.Level));
+            if (kind != BattleKind.CatchingLesson)
+            {
+                wild.Relevel(game.LevelHere(wild.Level));
+                // (and whoever is fused into it, whom its item gives back: plan 33 · GL9, Calyrex's steed)
+                wild.FusedWith?.Relevel(game.LevelHere(wild.FusedWith.Level));
+            }
             // A static encounter is the place's one chance under the Nuzlocke's gifts clause (plan 13 · V4)
             // (a staged battle's foe is no catch at all, and spends no place's chance: docs/mechanics/rulings.md, "Staged battles")
             game.MeetWildPokemon(wild, kind, cannotFlee, catcher: catcher,

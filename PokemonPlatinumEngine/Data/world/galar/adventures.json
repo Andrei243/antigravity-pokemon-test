@@ -1,0 +1,20 @@
+// The Max Lair's Dynamax Adventures (plan 33 · GL9; docs/data-files.md, "The Max Lair"): the species lent at its desk and met in
+// its dens on the way down, and the legends asleep at the bottom, each taken home once a game, the first of them the one Peonia
+// is looking for. Our own choice, out of what Sword and Shield's lair holds and what walks the Crown Tundra.
+{
+  "rentals": [
+    "Arcanine", "Alakazam", "Machamp", "Slowbro", "Magneton", "Cloyster", "Gengar", "Electabuzz", "Magmar", "Gyarados", "Lapras",
+    "Azumarill", "Scizor", "Heracross", "Porygon2", "Ludicolo", "Gardevoir", "Aggron", "Flygon", "Claydol", "Milotic", "Whiscash",
+    "Garchomp", "Lucario", "Abomasnow", "Electivire", "Magmortar", "Togekiss", "Excadrill", "Gurdurr", "Krookodile", "Gothitelle",
+    "Reuniclus", "Vanilluxe", "Galvantula", "Ferrothorn", "Chandelure", "Haxorus", "Beartic", "Mienshao", "Braviary", "Mandibuzz",
+    "Hydreigon", "Volcarona", "Talonflame", "Clawitzer", "Heliolisk", "Tyrantrum", "Aurorus", "Trevenant", "Noivern", "Araquanid",
+    "Tsareena", "Mimikyu", "Corviknight", "Drednaw", "Coalossal", "Barraskewda", "Centiskorch", "Hatterene", "Grimmsnarl", "Frosmoth",
+    "Copperajah", "Dragapult", "Leafeon", "Glaceon"
+  ],
+  "legends": [
+    "Suicune", "Mewtwo", "Articuno", "Zapdos", "Moltres", "Raikou", "Entei", "Lugia", "Ho-Oh", "Latias", "Latios", "Kyogre", "Groudon",
+    "Rayquaza", "Uxie", "Mesprit", "Azelf", "Dialga", "Palkia", "Heatran", "Giratina", "Cresselia", "Tornadus", "Thundurus", "Landorus",
+    "Reshiram", "Zekrom", "Kyurem", "Xerneas", "Yveltal", "Zygarde", "Tapu Koko", "Tapu Lele", "Tapu Bulu", "Tapu Fini", "Solgaleo",
+    "Lunala", "Nihilego", "Buzzwole", "Pheromosa", "Xurkitree", "Celesteela", "Kartana", "Guzzlord", "Necrozma", "Stakataka", "Blacephalon"
+  ]
+}

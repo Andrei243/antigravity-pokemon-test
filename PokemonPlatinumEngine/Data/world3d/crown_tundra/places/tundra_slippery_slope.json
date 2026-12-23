@@ -11,11 +11,13 @@
     { "name": "slope_nia_runs", "at": [-96, 12.2, 125.5], "yaw": 90 }
   ],
   "doors": [
-    { "name": "tundra_station_door", "box": {"min": [-119, 10.9, 140], "max": [-117, 14.5, 141]}, "room": "CrownTundraStation", "at": [4, 8], "facing": "up", "out": "tundra_station_door" }
+    { "name": "tundra_station_door", "box": {"min": [-119, 10.9, 140], "max": [-117, 14.5, 141]}, "room": "CrownTundraStation", "at": [4, 8], "facing": "up", "out": "tundra_station_door" },
+    { "name": "max_lair_door", "box": {"min": [-31.4, 13.5, 119.8], "max": [-28.6, 18, 120.9]}, "room": "MaxLair", "at": [7, 9], "facing": "up", "out": "max_lair_door", "openedBy": "FLAG_GALAR_MAX_LAIR_OPEN" }
   ],
   "triggers": [
     { "name": "the_quarrel_at_the_station", "box": {"min": [-128, 9.81, 130.5], "max": [-104, 16.81, 133]}, "script": "TheQuarrel", "var": "VAR_GALAR_TUNDRA", "value": 1 },
-    { "name": "the_shut_lair", "cylinder": {"at": [-30, 121.4], "radius": 1.6, "bottom": 13.21, "top": 18.2}, "script": "LairDoor" }
+    { "name": "the_shut_lair", "cylinder": {"at": [-30, 121.4], "radius": 1.6, "bottom": 13.21, "top": 18.2}, "script": "LairDoor" },
+    { "name": "tracks_blue_3", "cylinder": {"at": [-100, 118], "radius": 1.4, "bottom": 11.0, "top": 16.2}, "script": "TracksBlue3" }
   ],
   "solids": [
     { "name": "Crown Tundra Station", "min": [-130, 11.2, 141], "max": [-106, 17.6, 151], "building": {"kind": "terminal", "town": "snow", "sign": "CROWN TUNDRA", "faces": "up"} },

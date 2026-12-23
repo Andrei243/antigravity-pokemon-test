@@ -1,0 +1,171 @@
+{
+  "people": {
+    "drayton_court": {
+      "name": {
+        "en": [
+          "Drayton"
+        ],
+        "text": [
+          "Drayton"
+        ]
+      }
+    },
+    "gauntlet_alaric": {
+      "name": {
+        "en": [
+          "Alaric"
+        ],
+        "text": [
+          "Alaric"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I'm first. It's not that I'm the weakest. It's alphabetical."
+        ],
+        "text": [
+          "Eu sunt primul. Nu fiindcă-s cel mai slab. E în ordine alfabetică."
+        ]
+      }
+    },
+    "gauntlet_beatriz": {
+      "name": {
+        "en": [
+          "Beatriz"
+        ],
+        "text": [
+          "Beatriz"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Nobody's got past me with a full team since the spring."
+        ],
+        "text": [
+          "De la primăvară n-a mai trecut nimeni de mine cu echipa întreagă."
+        ]
+      }
+    },
+    "gauntlet_cosmo": {
+      "name": {
+        "en": [
+          "Cosmo"
+        ],
+        "text": [
+          "Cosmo"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I go last. Drayton says it's because I'm dramatic."
+        ],
+        "text": [
+          "Eu sunt ultimul. Drayton zice că e fiindcă sunt teatral."
+        ]
+      }
+    },
+    "terarium_freya": {
+      "dialog": {
+        "en": [
+          "I packed for a beach. Nobody told me which way the beach was! Battle me, I'm freezing!",
+          "Oh, that helped. I can feel my hands."
+        ],
+        "text": [
+          "Mi-am făcut bagajul pentru plajă. Nu mi-a spus nimeni încotro e plaja! Hai la luptă, îngheț!",
+          "O, mi-a prins bine. Îmi simt mâinile."
+        ]
+      },
+      "before": {
+        "en": [
+          "I packed for a beach. Nobody told me which way the beach was! Battle me, I'm freezing!"
+        ],
+        "text": [
+          "Mi-am făcut bagajul pentru plajă. Nu mi-a spus nimeni încotro e plaja! Hai la luptă, îngheț!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Oh, that helped. I can feel my hands."
+        ],
+        "text": [
+          "O, mi-a prins bine. Îmi simt mâinile."
+        ]
+      }
+    },
+    "terarium_osk": {
+      "dialog": {
+        "en": [
+          "Quiet. They're asleep under the ice. ...All right. Loudly, then!",
+          "Well, they're awake now."
+        ],
+        "text": [
+          "Liniște. Dorm sub gheață. ...Bine. Atunci cu zgomot!",
+          "Ei bine, acum s-au trezit."
+        ]
+      },
+      "before": {
+        "en": [
+          "Quiet. They're asleep under the ice. ...All right. Loudly, then!"
+        ],
+        "text": [
+          "Liniște. Dorm sub gheață. ...Bine. Atunci cu zgomot!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Well, they're awake now."
+        ],
+        "text": [
+          "Ei bine, acum s-au trezit."
+        ]
+      }
+    },
+    "terarium_ines": {
+      "dialog": {
+        "en": [
+          "Last stop before the court. Show me you're not wasting Drayton's time!",
+          "You're not. He'll be so annoyed. He'll have to stand up."
+        ],
+        "text": [
+          "Ultima oprire înainte de teren. Arată-mi că nu-l faci pe Drayton să-și piardă vremea!",
+          "Nu-l faci. O să fie atât de supărat. O să trebuiască să se ridice."
+        ]
+      },
+      "before": {
+        "en": [
+          "Last stop before the court. Show me you're not wasting Drayton's time!"
+        ],
+        "text": [
+          "Ultima oprire înainte de teren. Arată-mi că nu-l faci pe Drayton să-și piardă vremea!"
+        ]
+      },
+      "after": {
+        "en": [
+          "You're not. He'll be so annoyed. He'll have to stand up."
+        ],
+        "text": [
+          "Nu-l faci. O să fie atât de supărat. O să trebuiască să se ridice."
+        ]
+      }
+    },
+    "polar_researcher": {
+      "name": {
+        "en": [
+          "Researcher"
+        ],
+        "text": [
+          "Cercetătoarea"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "It's minus four in here and twenty-six behind that ridge. The heating bill goes straight to the director. He sighs, and he pays it."
+        ],
+        "text": [
+          "Aici sunt minus patru grade, iar dincolo de creastă douăzeci și șase. Factura la căldură merge direct la director. Oftează și plătește."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

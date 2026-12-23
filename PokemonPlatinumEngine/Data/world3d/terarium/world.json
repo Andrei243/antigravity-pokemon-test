@@ -1,0 +1,26 @@
+{
+  // The Terarium (plan 34 · PD11), Paldea's third open map, in a folder of its own as Kitakami is: its land is baked by itself,
+  // and nothing of the mainland's bake (world3d/paldea) nor of the valley's moves for it (OpenRegions.FoldersOf finds it by
+  // the region it names). Blueberry Academy keeps it under one dome: a paved plaza where the lift comes down, and four biomes
+  // round it, our own country after the original's four: the savanna south-east, the coast south-west, the canyon north-west
+  // and the snow north-east. A ridge parts each from the next; the west and the east ones have a gap, a cave runs under the
+  // north one (Chargestone Cavern) and the south one (the Torchlit Labyrinth), so a walk goes all the way round. x runs east,
+  // z south, y up, in metres; the lagoon is at 2 and the origin is the plaza's middle
+  "region": "Paldea",
+  "chunks": [-6, -6, 5, 5],
+  "baseHeight": 50,
+  "mount": true,
+  "cover": { "shore": 0.7 },
+  "areas": [
+    { "key": "terarium_central_plaza", "name": "Central Plaza", "polygon": [[44, 0], [40.6, 16.8], [31.1, 31.1], [16.8, 40.6], [0, 44], [-16.8, 40.6], [-31.1, 31.1], [-40.6, 16.8], [-44, 0], [-40.6, -16.8], [-31.1, -31.1], [-16.8, -40.6], [0, -44], [16.8, -40.6], [31.1, -31.1], [40.6, -16.8]], "music": "paldea/academy" },
+    { "key": "terarium_savanna_biome", "name": "Savanna Biome", "polygon": [[44, 0], [192, 0], [192, 192], [0, 192], [0, 44], [16.8, 40.6], [31.1, 31.1], [40.6, 16.8]], "music": "paldea/south_province" },
+    { "key": "terarium_coastal_biome", "name": "Coastal Biome", "polygon": [[-44, 0], [-192, 0], [-192, 192], [0, 192], [0, 44], [-16.8, 40.6], [-31.1, 31.1], [-40.6, 16.8]], "music": "paldea/porto_marinada" },
+    { "key": "terarium_canyon_biome", "name": "Canyon Biome", "polygon": [[-44, 0], [-192, 0], [-192, -192], [0, -192], [0, -44], [-16.8, -40.6], [-31.1, -31.1], [-40.6, -16.8]], "music": "paldea/west_province" },
+    { "key": "terarium_polar_biome", "name": "Polar Biome", "polygon": [[44, 0], [192, 0], [192, -192], [0, -192], [0, -44], [16.8, -40.6], [31.1, -31.1], [40.6, -16.8]], "music": "paldea/glaseado" },
+    { "key": "terarium_chargestone_cavern", "name": "Chargestone Cavern", "polygon": [[-19, -128], [19, -128], [19, -102], [-19, -102]], "minY": 9, "maxY": 23.5, "music": "paldea/north_province" },
+    { "key": "terarium_torchlit_labyrinth", "name": "Torchlit Labyrinth", "polygon": [[-19, 54], [19, 54], [19, 110], [-19, 110]], "minY": 9, "maxY": 20.5, "music": "paldea/north_province" }
+  ],
+  "maps": [
+    { "name": "Terarium", "areas": ["terarium_central_plaza", "terarium_savanna_biome", "terarium_coastal_biome", "terarium_canyon_biome", "terarium_polar_biome", "terarium_chargestone_cavern", "terarium_torchlit_labyrinth"] }
+  ]
+}

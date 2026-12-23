@@ -1,0 +1,110 @@
+{
+  "Lights": [
+    {
+      "en": [
+        "Two patterns of dots lie side by side in the floor. The left one flickers yellow, as if it can't keep still. The right one glows red, as if it can't be bothered."
+      ],
+      "text": [
+        "Două modele de puncte stau alături în podea. Cel din stânga pâlpâie galben, ca și cum n-ar avea astâmpăr. Cel din dreapta e roșu, ca și cum i-ar fi lene."
+      ]
+    },
+    {
+      "en": [
+        "Which do you step on?",
+        "The yellow lights",
+        "The red lights",
+        "Neither, yet"
+      ],
+      "text": [
+        "Pe care calci?",
+        "Luminile galbene",
+        "Luminile roșii",
+        "Pe niciuna, încă"
+      ]
+    },
+    {
+      "en": [
+        "The yellow lights ran up your legs like laughter, and leapt off."
+      ],
+      "text": [
+        "Luminile galbene ți-au urcat pe picioare ca un râset și au sărit."
+      ]
+    },
+    {
+      "en": [
+        "The red lights went out under your feet, one at a time. Something behind you lit up instead."
+      ],
+      "text": [
+        "Luminile roșii s-au stins sub tălpile tale, una câte una. În schimb, ceva s-a aprins în spatele tău."
+      ]
+    },
+    {
+      "en": [
+        "Both patterns are dark. One answer at a time."
+      ],
+      "text": [
+        "Ambele modele sunt stinse. Câte un răspuns, pe rând."
+      ]
+    },
+    {
+      "en": [
+        "Both patterns are dark, and the floor is only a floor. It has said all it had to say."
+      ],
+      "text": [
+        "Ambele modele sunt stinse, iar podeaua e doar o podea. A spus tot ce avea de spus."
+      ]
+    }
+  ],
+  "Regieleki": [
+    {
+      "en": [
+        "Regieleki is all round you, a little after each place it was. The rings on its arms hum. It would love to be let go."
+      ],
+      "text": [
+        "Regieleki e peste tot în jurul tău, puțin după fiecare loc în care a fost. Inelele de pe brațe îi zumzăie. Tare i-ar plăcea să fie lăsat liber."
+      ]
+    },
+    {
+      "en": [
+        "There was a flash, and a smell of matches. It'll be here again tomorrow. It'll probably be early."
+      ],
+      "text": [
+        "A fost un fulger, și un miros de chibrituri. Mâine e iar aici. Probabil mai devreme."
+      ]
+    },
+    {
+      "en": [
+        "On the floor, the red lights came slowly back."
+      ],
+      "text": [
+        "Pe podea, luminile roșii au revenit încet."
+      ]
+    }
+  ],
+  "Regidrago": [
+    {
+      "en": [
+        "Two arms like the halves of a jaw close over Regidrago, and it becomes a dragon's head. Whoever made it ran out of clay for the rest."
+      ],
+      "text": [
+        "Două brațe ca jumătățile unei fălci se închid peste Regidrago, și se face un cap de dragon. Cine l-a făcut n-a mai avut lut pentru rest."
+      ]
+    },
+    {
+      "en": [
+        "The jaws opened, and there was nothing between them. It'll have put itself together again by tomorrow."
+      ],
+      "text": [
+        "Fălcile s-au deschis, și între ele nu era nimic. Până mâine se pune singur la loc."
+      ]
+    },
+    {
+      "en": [
+        "On the floor, the yellow lights came flickering back."
+      ],
+      "text": [
+        "Pe podea, luminile galbene au revenit pâlpâind."
+      ]
+    }
+  ]
+}

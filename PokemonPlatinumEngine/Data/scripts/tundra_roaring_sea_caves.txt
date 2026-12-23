@@ -1,0 +1,10 @@
+# Roaring-Sea Caves (plan 33 · GL9, its second session): a print of Terrakion's in the hall. Our own lines.
+
+
+script TracksBrown2
+  if flag FLAG_GALAR_TRACKS_TERRAKION_2 end
+  setflag FLAG_GALAR_TRACKS_TERRAKION_2
+  addvar VAR_GALAR_TRACKS_TERRAKION 1
+  text "Round prints in the cave's own floor, and a pillar pushed a little to one side to let somebody past."
+  call TerrakionTracked
+  end
