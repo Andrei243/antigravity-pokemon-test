@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, sibling, slab, srgb, unit, args
 
-o = sibling("pidgeotto")
+o = sibling("pidgeotto_first")
 p = o.p
 GOLD, RED, REDTAIL = "#F4CF5A", "#E2475E", "#DE3A44"
 S = 1.2                                              # Pidgeot's joints are Pidgeotto's a fifth larger

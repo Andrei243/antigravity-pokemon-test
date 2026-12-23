@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, slab, srgb, smoothstep, unit, outward, sibling, args
 
-a = sibling("articuno")
+a = sibling("articuno_first")
 sp = a.sp
 
 GOLD, GOLD2 = "#F6C33C", "#EFB12E"

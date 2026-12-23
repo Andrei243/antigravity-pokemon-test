@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, slab, hull, srgb, inside, smoothstep, unit, eye_look, sibling, args
 
-a = sibling("articuno")
+a = sibling("articuno_first")
 sp = a.sp
 
 LILAC, LILAC2, WHITE = "#BBA6E0", "#AC96D8", "#F4F0FA"

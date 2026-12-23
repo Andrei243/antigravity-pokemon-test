@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, srgb, inside, unit, eye_look, args, sibling
 
-p = sibling("pidgey")
+p = sibling("pidgey_first")
 d_ = sibling("ducklett")
 
 NAVY, CREAM, RED, WHITE, YELLOW, BLACK, GREY = ("#62629C", "#F2E8BE", "#E2392E", "#F6F6F8", "#F1CB5E", "#1C1A20",

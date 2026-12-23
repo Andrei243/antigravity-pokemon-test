@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, slab, sheet, outward, axes, srgb, inside, unit, eye_look, args, sibling
 
-g = sibling("pidgey")           # its helpers: spike, hooked, legs
+g = sibling("pidgey_first")           # its helpers: spike, hooked, legs
 
 RED, TIPS, CURL, BILL, LEGC, CLAW = "#DC3238", "#2A2630", "#F6F2F2", "#F2C6CC", "#F2A6B0", "#C47A86"
 

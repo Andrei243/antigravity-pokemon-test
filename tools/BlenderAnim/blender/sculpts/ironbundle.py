@@ -17,7 +17,7 @@ import numpy as np
 from sculptkit import (Kit, ell, tube, blade, hull, lathe, ring_band, srgb, inside, unit, boxy, eye_look, polygon,
                        outward, args, sibling)
 
-p = sibling("pidgey")
+p = sibling("pidgey_first")
 
 RED, WHITE, BLACK, YELLOW = "#DC3438", "#F2F3F6", "#26282E", "#F2C83A"
 ICE, ICE_D, FAN_BLUE, GLOW = "#6AB8EC", "#3C86C8", "#3A7CC8", "#62C4FF"

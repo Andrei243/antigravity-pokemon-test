@@ -13,7 +13,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, slab, srgb, inside, tri, unit, eye_look, polygon, args, sibling
 
 d_ = sibling("ducklett")
-p_ = sibling("pidgey")
+p_ = sibling("pidgey_first")
 spike = p_.spike
 
 WHITE, BLUE, BEAK, BAND, LEG, EYE_DARK, EYE_LID = "#F3F5F9", "#93C1EE", "#F3C92F", "#26272D", "#585B63", "#34343C", "#A7A9B4"

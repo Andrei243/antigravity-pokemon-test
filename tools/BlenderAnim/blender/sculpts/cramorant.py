@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, slab, srgb, inside, tri, unit, eye_look, args, hull, sibling
 
-p_ = sibling("pidgey")
+p_ = sibling("pidgey_first")
 d_ = sibling("ducklett")
 spike = p_.spike
 

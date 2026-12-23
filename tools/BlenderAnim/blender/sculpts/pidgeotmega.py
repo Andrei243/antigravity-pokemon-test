@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, sibling, slab, srgb, unit, tube, args
 
-pg = sibling("pidgeot")
+pg = sibling("pidgeot_first")
 o, p = pg.o, pg.p
 ORANGE, CREAM, GOLD = "#E8893C", "#F6E6B2", "#F6D650"
 PINK, PINKTIP, BLUE = "#E2466A", "#C9304E", "#1E98D8"

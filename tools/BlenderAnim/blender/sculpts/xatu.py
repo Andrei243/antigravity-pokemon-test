@@ -13,7 +13,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, slab, sheet, outward, srgb, inside, tri, unit, eye_look, polygon, args, sibling
 
 n = sibling("natu")
-p = sibling("pidgey")
+p = sibling("pidgey_first")
 GREEN, YELLOW, RED, BLACK, WHITE = n.GREEN, n.YELLOW, n.RED, n.BLACK, "#EEF1F4"
 ORANGE = "#F2A72C"
 INK, PUP = n.INK, n.PUP

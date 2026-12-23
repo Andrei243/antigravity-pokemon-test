@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, srgb, inside, unit, hull, lathe, ring_band, sibling, args
 
-bl = sibling("blastoise")
+bl = sibling("blastoise_first")
 sq, wt = bl.sq, bl.wt
 
 BLUE, CREAM, SHELL, RIM_COL = bl.BLUE, bl.CREAM, "#8E5C38", bl.RIM_COL

@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, slab, lathe, srgb, inside, tri, unit, sibling, args
 
-z = sibling("zapdos")
+z = sibling("zapdos_first")
 a = z.a
 sp = a.sp
 

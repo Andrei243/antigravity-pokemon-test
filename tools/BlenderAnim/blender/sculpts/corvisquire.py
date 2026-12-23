@@ -93,7 +93,7 @@ def ruff(k, F, colour=DARK):
 
 
 def beak(k, F):
-    pg = sibling("pidgey")
+    pg = sibling("pidgey_first")
     H = F.H
     k.add("beak", ell(H + (0, -0.09, -0.006), (0.024, 0.052, 0.022), rot=(10, 0, 0), deform=pg.hooked), BEAKC,
           "head", fuse=False, surface="shell")

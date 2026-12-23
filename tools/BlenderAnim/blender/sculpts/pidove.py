@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, blade, hull, slab, srgb, inside, unit, eye_look, polygon, args, sibling
 
-g = sibling("pidgey")           # its helpers: spike, poly_mask, mirrored, pointed, hooked
+g = sibling("pidgey_first")           # its helpers: spike, poly_mask, mirrored, pointed, hooked
 
 # --- the line's colours -------------------------------------------------------------------------------------------
 HEAD, BODY, CHEST, WINGC, BAR = "#9A9BA4", "#C6C7CD", "#E8E6E2", "#B9BAC1", "#34353C"

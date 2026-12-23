@@ -80,7 +80,7 @@ def helmet(k, F):
 
 
 def beak(k, F):
-    pg = sibling("pidgey")
+    pg = sibling("pidgey_first")
     H = F.H
     k.add("beak", ell(H + (0, -0.135, -0.012), (0.042, 0.082, 0.04), rot=(10, 0, 0), deform=pg.hooked), BEAKC,
           "head", fuse=False, surface="shell")

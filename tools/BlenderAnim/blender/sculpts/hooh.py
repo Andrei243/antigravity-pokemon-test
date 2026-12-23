@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, slab, ring_band, outward, srgb, inside, unit, eye_look, sibling, args
 
-a = sibling("articuno")          # the wing's axes and the round-ended feather outline
+a = sibling("articuno_first")          # the wing's axes and the round-ended feather outline
 
 RED, RED2, WHITE, GREEN = "#E8452E", "#D63A28", "#F7F4EC", "#8CCB2E"
 GOLD, GOLD2, PALEGOLD = "#F7C22E", "#EDA62A", "#FBE58A"

@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, slab, srgb, inside, unit, eye_look, sibling, args
 
-a = sibling("articuno")          # the wing's axes and the round-ended feather outline
+a = sibling("articuno_first")          # the wing's axes and the round-ended feather outline
 sp = a.sp                        # the solid kite of a spike
 
 WHITE, SHADE, BELLY, NAVY = "#F2F3FA", "#DDE2F0", "#6A9CE0", "#24398E"

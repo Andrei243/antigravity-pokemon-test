@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, slab, srgb, unit, lumpy, sibling, args
 
-a = sibling("articuno")
+a = sibling("articuno_first")
 sp = a.sp
 
 YELLOW, YELLOW2, BLACK = "#F6D03A", "#EFC22C", "#26222A"

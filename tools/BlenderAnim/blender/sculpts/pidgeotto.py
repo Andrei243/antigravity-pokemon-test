@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, sibling, srgb, unit, args
 
-p = sibling("pidgey")
+p = sibling("pidgey_first")
 RED, REDTIP, YELLOW = "#E2475E", "#C8283E", "#F3C651"
 
 

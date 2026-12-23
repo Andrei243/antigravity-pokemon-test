@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, blade, lumpy, srgb, inside, unit, eye_look, args, sibling
 
-p = sibling("pidgey")
+p = sibling("pidgey_first")
 RED, WHITE, SACK, MOUTH, YELLOW = "#E2363A", "#F2F3F6", "#CFD2DA", "#EEEFF3", "#F2C53A"
 INK = srgb("#121214")
 

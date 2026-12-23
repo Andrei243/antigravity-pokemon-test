@@ -118,14 +118,14 @@ def crest(k, F):
 
 def tail(k, F):
     """A little fan of red feathers out behind and under the wings."""
-    p = sibling("pidgey")
+    p = sibling("pidgey_first")
     T = SimpleNamespace(TAILBASE=F.TAILBASE)
     p.tail(k, T, [(0, 0.12, 0.06, RED, None), (24, 0.11, 0.055, RED, None), (-24, 0.11, 0.055, RED, None)],
            pitch=-22, thick=0.022, roll=1.2)
 
 
 def legs(k, F, foot=RED, claw=WHITE):
-    sibling("pidgey").legs(k, F, foot=foot, claw=claw)
+    sibling("pidgey_first").legs(k, F, foot=foot, claw=claw)
 
 
 # --- the eyes -----------------------------------------------------------------------------------------------------

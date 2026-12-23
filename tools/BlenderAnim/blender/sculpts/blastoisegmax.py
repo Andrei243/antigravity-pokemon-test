@@ -16,7 +16,7 @@ import numpy as np
 from sculptkit import (Kit, ell, tube, srgb, inside, unit, hull, lathe, loop, polygon, sibling, args, max_cloud,
                        MAX_RED)
 
-bl = sibling("blastoise")
+bl = sibling("blastoise_first")
 sq, wt = bl.sq, bl.wt
 
 BLUE, CREAM, CLAW = bl.BLUE, bl.CREAM, bl.CLAW

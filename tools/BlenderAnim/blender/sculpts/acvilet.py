@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, tri, unit, spline, outward, args, sibling
 
-g = sibling("pidgey")                        # its helpers, for the scripts that ask for them here
+g = sibling("pidgey_first")                        # its helpers, for the scripts that ask for them here
 m = sibling("murgila")                       # tint, build, Head, tress, steady
 gl = sibling("glacirune")                    # vane, cast
 Fur = sibling("lupling").Fur                 # feathers that lie on the skin
