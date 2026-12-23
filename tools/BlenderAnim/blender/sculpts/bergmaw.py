@@ -1,157 +1,149 @@
-# Bergmaw (No. 2362, Ice, from Glalie at level 150) sculpted on the skeleton and clips of the game's own export of
-# it (sculptkit.py):
+# Bergmaw (No. 2362 of our own, Ice) sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/bergmaw.py -- <the export's Bergmaw.glb> <out.glb>
 #
-# The design (plan 03 · D14, Hoenn's batch: "Glalie's face of ice grown into a jagged iceberg on four stout legs,
-# crags of ice heaped round its face and over its back, four horns, its dark rock showing beneath and its cyan eyes
-# glaring from the black"), grown from glalie.py (its black rock face, its pale blue eyes with black pupils under a
-# sloping brow, its grin of flat white teeth with grey lines between them, its faceted black horns): a heavy berg of
-# pale ice cut into flat facets, low and broad, carried on four short legs of dark rock that end in feet cuffed in
-# ice; at its front the old face of black rock, wider, its jaw broader and its grin wider, under a heavy brow crag of
-# ice; jagged crags of ice heaped in a ridge round the face and over the back, flat-faced so they read as cut ice;
-# the old two horns at the upper sides and a second, lower pair standing forward from the cheeks; the berg's
-# underside and its legs dark rock. Its skeleton: body (0, 0, 0.298), four legs at x ±0.15, y ±0.1, z 0.178.
+# From its own drawing: a hulking ape of night-blue hide that goes on its knuckles, overgrown with ice: great gauntlets over its
+# fists, plates hanging from its shoulders, snow and a ridge of peaks down its back; and a head that is a jagged berg (its own
+# feature), a hollow of dark with two cold lit eyes between a brow of shards and a jaw of broken teeth, four horns round it.
+# Places are the side view's pixels. The ice is loose solids of flat faces, a tone a face: few and broad, since each is outlined.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, srgb, unit, eye_look, args, facets, inside, on_ell, smoothstep
+from sculptkit import Kit, ell, tube, hull, srgb, inside, unit, spline, smoothstep, outward, sibling, args
+Bird, ramp = sibling("glacirune").Bird, sibling("glacirune").ramp
+poly = sibling("voltcourser").poly
+lit_eyes = sibling("lelenui").lit_eyes
 
-ICE, DEEP, DARK, ROCK, HORN, WHITE, LINE, BLUE = ("#C4DCF0", "#96BEE2", "#222C42", "#2C2E36", "#34363F", "#F6F6F2",
-                                                  "#8E939C", "#4CB8EC")
-
-BC = np.array([0.0, 0.035, 0.30])             # the berg's middle
-BR = np.array([0.215, 0.235, 0.175])
-FC = np.array([0.0, -0.17, 0.28])           # the face of black rock
-FR = np.array([0.165, 0.11, 0.135])
-JC = np.array([0.0, -0.175, 0.2])            # its jaw, broader
-JR = np.array([0.18, 0.105, 0.075])
+HIDE, HIDE2, HOLLOW = "#252C48", "#1C2238", "#10131F"
+ICE = ("#4F86AC", "#83B2CE", "#B4D1E0"); DEEP = ("#40759C", "#6C9FC0", "#A2C6DA"); SNOW, PAW, LIT = "#A9C6D8", "#6FA3C4", "#8FE6F6"
+S = 0.00134
 
 
-def crag(base, d, length, width, seed, sides=5):
-    """A jagged crag of ice: a flat-faced spire from base along d, leaning, its sides uneven."""
-    rs = np.random.RandomState(seed)
-    d = unit(*d)
-    a = np.cross(d, (0, 0, 1.0))
-    if np.linalg.norm(a) < 1e-3:
-        a = np.array([1.0, 0, 0])
-    a /= np.linalg.norm(a); b = np.cross(d, a)
-    pts = []
-    for j in range(sides):
-        t = 2 * math.pi * (j + rs.rand() * 0.4) / sides
-        rr = width * (0.75 + 0.5 * rs.rand())
-        pts.append(base - d * width * 0.6 + rr * (math.cos(t) * a + math.sin(t) * b))
-    for j in range(3):
-        t = 2 * math.pi * (j + 0.5) / 3
-        pts.append(base + d * length * 0.55 + width * 0.45 * (math.cos(t) * a + math.sin(t) * b))
-    pts.append(base + d * length + a * width * 0.15 * (rs.rand() - 0.5))
-    return hull(np.array(pts))
+def px(X, Y):
+    return np.array([(X - 722) * S, (593 - Y) * S])
 
 
-def horn(root, tip, r, sides=6):
-    d = unit(*(tip - root)); a = np.cross(d, (0, 0, 1.0)); a /= np.linalg.norm(a); b = np.cross(d, a)
-    pts = []
-    for ring, rr in ((0.0, r), (0.45, r * 0.7)):
-        base = root + (tip - root) * ring
-        for j in range(sides):
-            t = 2 * math.pi * (j + ring * 2) / sides
-            pts.append(base + rr * (math.cos(t) * a + 0.8 * math.sin(t) * b))
-    pts.append(tip)
-    return hull(np.array(pts))
+def p3(x, X, Y):
+    return np.array([x, *px(X, Y)])
+
+
+def toned(V, F, tones, seed=0):
+    """A shape cut into flat faces with points of their own, each toned by how it looks at the sky, no two quite alike."""
+    r = np.random.RandomState(seed); P, G, C = [], [], []
+    for f in F:
+        q = np.asarray(V)[f]; n = sum(np.cross(q[i] - q[0], q[i + 1] - q[0]) for i in range(1, len(q) - 1)); n = n / max(np.linalg.norm(n), 1e-12)
+        c = ramp(n @ unit(0.25, -0.42, 0.87) + r.uniform(-0.16, 0.16), [(-0.7, tones[0]), (0.0, tones[1]), (0.4, tones[1]), (0.9, tones[2])])
+        G.append(list(range(len(P), len(P) + len(f)))); P.extend(q); C.extend([c[0]] * len(f))
+    return (np.array(P), G), np.array(C)
+
+
+class Ice(Bird):
+    n = 0
+
+    def solid(self, name, points, bone, tones=ICE, merge=9.0, both=False):
+        for s in ((1, -1) if both else (1,)):
+            Ice.n += 1; V, F = hull(np.asarray(points) * (s, 1, 1), merge=merge); sh, C = toned(V, F, tones, Ice.n)
+            self.add(f"{name}{Ice.n}", sh, None, bone.format(s="R" if s > 0 else "L"), tint=C, fuse=False, surface="shell")
+
+    def shard(self, name, p, d, L, w, t, face, bone, tones=ICE, both=False, belly=0.3, root=1.02):
+        """A splinter from p along d: w its half width, t its half depth toward face, fullest at belly."""
+        d = unit(*d); f = np.array(face, float); f = unit(*(f - d * (f @ d))); a = np.cross(d, f); p = np.array(p, float); r = np.random.RandomState(int(abs(p @ (311, 173, 97)) * 1000) % 9999); P = []
+        for u, k in ((0.0, root), (belly, 0.96), (0.66, 0.56)):
+            for q in range(6):
+                g = q * math.pi / 3 + 0.3; P.append(p + d * L * (u + r.uniform(-0.05, 0.05)) + (a * math.cos(g) * w + f * math.sin(g) * t) * k * r.uniform(0.88, 1.08))
+        self.solid(name, P + [p + d * L], bone, tones, 7.0, both)
+
+    def boulder(self, name, c, r, bone, tones=ICE, seed=0, n=26, both=False, rot=0.0):
+        q = np.random.RandomState(seed); V = q.normal(size=(n, 3)); V /= np.linalg.norm(V, axis=1, keepdims=True); V = np.sign(V) * np.abs(V) ** 0.8 * q.uniform(0.9, 1.06, (n, 1)) * np.array(r)
+        a = math.radians(rot); V = np.stack([V[:, 0], V[:, 1] * math.cos(a) - V[:, 2] * math.sin(a), V[:, 1] * math.sin(a) + V[:, 2] * math.cos(a)], 1); self.solid(name, V + np.array(c), bone, tones, 14.0, both)
+
+    def horn(self, name, pts, radii, bone, tones=ICE):
+        """A curved horn cut in six long sides."""
+        L = spline(pts, n=9); R = np.interp(np.linspace(0, 1, 9), np.linspace(0, 1, len(radii)), radii)
+        for s in (1, -1):
+            Ice.n += 1; V, F = tube(L * (s, 1, 1), R, seg=6, per=1); V, F = outward((V, F)); sh, C = toned(V, F, tones, Ice.n)
+            self.add(f"{name}{Ice.n}", sh, None, bone, tint=C, fuse=False, surface="shell")
+
+
+def add_body(b):
+    A = lambda n, c, r, bone="body", rot=(0, 0, 0), m=False: b.add(n, ell(c, r, rot=rot), HIDE, bone, mirror=m)
+    A("chest", p3(0, 668, 315), (0.152, 0.13, 0.15), rot=(20, 0, 0)); A("gut", p3(0, 735, 370), (0.142, 0.14, 0.135)); A("rump", p3(0, 805, 400), (0.128, 0.105, 0.125)); A("hump", p3(0, 700, 262), (0.13, 0.13, 0.095))
+    A("shoulder", p3(0.145, 682, 300), (0.075, 0.082, 0.088), m=True)
+    b.add("arm", tube([p3(0.165, 690, 310), p3(0.192, 700, 385), p3(0.192, 668, 455), p3(0.184, 636, 515)], [0.066, 0.06, 0.056, 0.058], seg=20), HIDE, "leg{s}", mirror=True)
+    A("thigh", p3(0.1, 812, 440), (0.07, 0.085, 0.095), "hind{s}", m=True)
+    b.add("shin", tube([p3(0.118, 815, 470), p3(0.124, 838, 520), p3(0.124, 828, 556)], [0.062, 0.049, 0.05], seg=18), HIDE, "hind{s}", mirror=True)
+    b.add("foot", ell(p3(0.127, 806, 572), (0.057, 0.07, 0.03)), PAW, "hind{s}", mirror=True)
+    for i, q in enumerate((-0.036, 0.0, 0.036)):
+        b.add(f"toe{i}", ell(p3(0.127 + q, 766 + abs(q) * 260, 578), (0.022, 0.026, 0.02), sub=3), PAW, "hind{s}", mirror=True)
+    b.add("face", ell(p3(0, 566, 262), (0.108, 0.088, 0.098)), HOLLOW, "body"); b.add("neck", ell(p3(0, 615, 290), (0.105, 0.1, 0.1)), HIDE2, "body")
+    # Snow over the hump and down the back, its edge broken; ice up the hind legs in teeth
+    b.paint(poly([(560, 170), (640, 232), (700, 262), (735, 285), (752, 320), (775, 330), (790, 356), (812, 350), (832, 378), (850, 372), (872, 410), (960, 400), (960, 150), (560, 150)], px, 0.004), SNOW, on=["hump", "gut", "rump", "chest"])
+    b.paint(poly([(760, 515), (782, 528), (800, 505), (820, 524), (842, 494), (858, 512), (900, 496), (900, 640), (740, 640)], px, 0.004), PAW, on=["shin", "thigh"])
+
+
+def add_limbs(b):
+    """The gauntlets: a tall block of ice up each forearm, two broken peaks behind it, a fist of four square knuckles."""
+    n = np.array([0.0, -0.62, 0.35])
+    b.boulder("gaunt", p3(0.188, 645, 482), (0.084, 0.082, 0.118), "leg{s}", seed=4, n=44, both=True, rot=-24)
+    for x, X, Y, d, L, w in ((0.212, 675, 435, (0.16, 0.42, 1), 0.155, 0.047), (0.165, 690, 455, (-0.1, 0.72, 0.8), 0.13, 0.042), (0.25, 662, 470, (0.62, 0.35, 0.75), 0.1, 0.034)):
+        b.shard("gpeak", p3(x, X, Y), d, L, w, w * 0.8, (0.3, -1, 0.3), "leg{s}", both=True)
+    for i, q in enumerate((-0.053, -0.018, 0.018, 0.053)):
+        c = p3(0.186 + q, 602 + abs(q) * 180, 552); P = [c + np.array([a * 0.0178, e * 0.036, g * 0.053]) * (1 - 0.18 * (abs(a) + abs(e) + abs(g) - 2)) for a in (-1, 0, 1) for e in (-1, 0, 1) for g in (-1, 0, 1) if abs(a) + abs(e) + abs(g) > 1]; b.solid("knuckle", np.maximum(P, (-9, -9, 0.001)), "leg{s}", DEEP, 12.0, True)
+    b.boulder("fist", p3(0.186, 638, 540), (0.076, 0.07, 0.068), "leg{s}", DEEP, seed=9, both=True); b.boulder("thumb", p3(0.112, 622, 545), (0.022, 0.032, 0.036), "leg{s}", DEEP, seed=11, n=18, both=True)
+    # Plates over the shoulders, hanging in points
+    b.boulder("plate", p3(0.152, 678, 262), (0.088, 0.1, 0.06), "body", seed=17, n=30, both=True)
+    for X, Y, x, L, w, dy in ((622, 272, 0.165, 0.1, 0.036, -0.25), (656, 282, 0.21, 0.115, 0.04, -0.1), (696, 282, 0.216, 0.12, 0.042, 0.06), (734, 270, 0.185, 0.1, 0.038, 0.25)):
+        b.shard("pend", p3(x, X, Y - 12), (0.1, dy, -1), L, w, 0.024, (1, -0.2, 0.2), "body", both=True, belly=0.35)
+
+
+def add_ridge(b):
+    """The peaks down its back, the greatest behind the head, each lower than the last; smaller ones leaning out either side."""
+    for x, X, Y, U, V, w, t in ((0.012, 690, 250, 752, 78, 0.082, 0.062), (0.0, 768, 285, 822, 146, 0.066, 0.055), (0.0, 812, 325, 868, 230, 0.054, 0.045), (0.0, 842, 372, 900, 318, 0.042, 0.036)):
+        p, q = p3(x, X, Y), p3(x, U, V); b.shard("peak", p, q - p, np.linalg.norm(q - p), w, t, (1, 0, 0) if False else (0.5, -0.8, 0.2), "body", DEEP, belly=0.28, root=0.95)
+    for x, X, Y, d, L, w in ((0.07, 720, 262, (0.42, 0.3, 1), 0.13, 0.044), (0.078, 782, 306, (0.5, 0.42, 1), 0.112, 0.04), (0.07, 832, 350, (0.5, 0.6, 0.8), 0.085, 0.034)):
+        b.shard("side", p3(x, X, Y), d, L, w, w * 0.8, (0.5, -0.8, 0.2), "body", DEEP, both=True, root=0.95)
+    b.boulder("tail", p3(0, 886, 420), (0.036, 0.034, 0.03), "body", seed=23, n=20); b.shard("tailp", p3(0, 886, 418), (0, 0.8, 0.6), 0.062, 0.022, 0.02, (1, 0, 0), "body")
+
+
+def add_head(b):
+    H = p3(0, 566, 262)
+    def ring(a, z, k=1.0):
+        """A place round the head at a from straight ahead (degrees), z over its middle, k out."""
+        a = math.radians(a); return H + np.array([math.sin(a) * 0.116 * k, -math.cos(a) * 0.1 * k, z])
+    b.boulder("crown", H + (0, 0.034, 0.078), (0.118, 0.108, 0.078), "body", seed=33, n=60)
+    # The brow: broad shards lapped from the crown forward, their points a frown over the eyes
+    for a, z, L, w in ((-88, 0.085, 0.105, 0.036), (-56, 0.09, 0.1, 0.037), (-27, 0.094, 0.1, 0.034), (0, 0.098, 0.128, 0.034), (27, 0.094, 0.1, 0.034), (56, 0.09, 0.1, 0.037), (88, 0.085, 0.105, 0.036)):
+        o = np.array([math.sin(math.radians(a)), -math.cos(math.radians(a)), 0]); b.shard("brow", ring(a, z, 0.9), o * 0.42 + (0, 0, -1), L, w, 0.02, o + (0, 0, 0.35), "body", belly=0.4)
+    for a, z, L, w in ((-62, 0.122, 0.075, 0.034), (-22, 0.128, 0.085, 0.036), (20, 0.13, 0.082, 0.036), (60, 0.122, 0.075, 0.034)):
+        o = np.array([math.sin(math.radians(a)), -math.cos(math.radians(a)), 0]); b.shard("tuft", ring(a, z - 0.04, 0.74), o * 0.62 + (0, 0.25, 1), L * 1.25, w * 1.15, 0.026, o * -0.5 + (0, 0, 1), "body", belly=0.35)
+    # The jaw: a broad broken bowl, teeth up along its rim, icicles hanging from it, the longest in the middle
+    b.boulder("jaw", H + (0, -0.012, -0.108), (0.128, 0.112, 0.062), "body", seed=41, n=36)
+    for a, L, w in ((-92, 0.082, 0.03), (-62, 0.072, 0.03), (-36, 0.08, 0.029), (-12, 0.066, 0.027), (12, 0.074, 0.027), (36, 0.08, 0.029), (62, 0.072, 0.03), (92, 0.082, 0.03)):
+        o = np.array([math.sin(math.radians(a)), -math.cos(math.radians(a)), 0]); b.shard("tooth", ring(a, -0.118, 1.0), o * 0.12 + (0, 0, 1), L * 1.12, w * 1.12, 0.026, o, "body", belly=0.35)
+    for a, L, w in ((-74, 0.085, 0.034), (-38, 0.105, 0.036), (0, 0.145, 0.042), (38, 0.105, 0.036), (74, 0.085, 0.034)):
+        o = np.array([math.sin(math.radians(a)), -math.cos(math.radians(a)), 0]); b.shard("beard", ring(a, -0.1, 0.99), o * 0.04 + (0, 0.05, -1), L * 1.1, w * 1.22, 0.034, o, "body", belly=0.3)
+    b.horn("horn", [H + q for q in ((0.075, 0.02, 0.075), (0.125, 0.012, 0.1), (0.162, 0.006, 0.15), (0.168, 0.0, 0.205), (0.148, -0.008, 0.262))], [0.041, 0.037, 0.029, 0.018, 0.001], "body")
+    b.horn("low", [H + q for q in ((0.095, 0.01, 0.012), (0.145, 0.0, 0.02), (0.186, -0.008, 0.052), (0.198, -0.012, 0.106))], [0.03, 0.027, 0.018, 0.001], "body")
+
+
+EYE = [(-1.05, -0.62), (-0.55, 0.02), (0.1, 0.5), (0.7, 0.8), (1.08, 0.84), (1.0, 0.1), (0.6, -0.6), (0.0, -0.86), (-0.6, -0.86)]
+
+
+def look(u, v):
+    """A cold light: pale at its heart, blue at its rim."""
+    return ramp(np.clip(np.hypot(np.asarray(u, float) - 0.05, np.asarray(v, float)), 0, 1.2), [(0, "#EAFCFF"), (0.4, LIT), (0.85, "#4FBFE0"), (1.2, "#2C86B4")])
 
 
 def bergmaw(src, out):
-    k = Kit(src, coat="shell")
-
-    # --- the berg: pale ice cut into facets, the face of black rock and its broad jaw at its front -------------------
-    k.add("berg", ell(BC, BR, deform=facets(20, 1.0, 2362, keep_front=0.6, depth=(0.72, 0.9))), ICE, "body")
-    k.add("face", ell(FC, FR), ROCK, "body")
-    k.add("jaw", ell(JC, JR), ROCK, "body")
-    k.add("belly", ell(BC + np.array([0, 0.0, -0.08]), BR * np.array([0.92, 0.9, 0.6])), DARK, "body")
-
-    # --- four short legs of dark rock, feet cuffed in ice -----------------------------------------------------------
-    for (y, bone) in ((-0.1, "leg{s}"), (0.12, "hind{s}")):
-        top = np.array([0.15, y, 0.2]); foot = np.array([0.17, y - 0.01, 0.045])
-        k.add("haunch" + ("F" if y < 0 else "H"), ell(top, (0.1, 0.115, 0.11)), DARK, bone, mirror=True)
-        k.add("leg" + ("F" if y < 0 else "H"), tube([top, foot], [0.085, 0.074]), DARK, bone, mirror=True)
-        k.add("foot" + ("F" if y < 0 else "H"), ell(foot + np.array([0, -0.018, -0.012]), (0.075, 0.085, 0.045)), DEEP,
-              bone, mirror=True)
-
-    # dark beneath: the berg's underside rock below its waist
-    def under(P):
-        return inside(P[:, 2] - (0.2 + 0.04 * np.clip((P[:, 1] + 0.1) / 0.3, 0, 1)), 0.006)
-    k.paint(under, DARK, on=["berg", "belly"])
-
-    # --- crags of ice: a heavy brow over the face, a ridge round it, and a heap over the back ------------------------
-    flat = []
-
-    def add_crag(name, base, d, length, width, seed, color=ICE):
-        V, F = crag(base, d, length, width, seed)
-        k.add(name, (V, F), color, "body", fuse=False, surface="shell")
-
-    # the brow: three crags leaning forward over the eyes
-    for i, (x, l, w) in enumerate(((0.0, 0.1, 0.05), (0.085, 0.085, 0.045), (-0.085, 0.085, 0.045))):
-        add_crag(f"brow{i}", np.array([x, -0.2, 0.385]), (x * 2.0, -0.85, 0.75), l, w, 10 + i)
-    # the ridge round the face: crags standing outward from the berg's front rim
-    for i, a in enumerate(np.linspace(-115, 115, 9)):
-        if abs(a) < 20:
-            continue
-        ra = math.radians(a)
-        d = unit(math.sin(ra), -0.55 * math.cos(ra) - 0.1, 0.55 * math.cos(ra * 0.6))
-        p, n = on_ell(BC, BR, d)
-        add_crag(f"rim{i}", p - n * 0.02, n * 0.7 + np.array([0, -0.15, 0.35]), 0.075 + 0.03 * (i % 2), 0.04, 30 + i,
-                 DEEP if i % 3 == 0 else ICE)
-    # the heap over the back: tall crags leaning back and out
-    for i, (x, y, l) in enumerate(((0.0, 0.08, 0.17), (0.1, 0.0, 0.13), (-0.11, 0.03, 0.14), (0.06, 0.18, 0.12),
-                                   (-0.07, 0.17, 0.12), (0.16, 0.14, 0.09), (-0.16, 0.12, 0.09))):
-        p, n = on_ell(BC, BR, (x * 3, y * 3 + 0.2, 1.0))
-        add_crag(f"back{i}", p - n * 0.025, n + np.array([0, 0.35, 0.2]), l, 0.05, 60 + i, DEEP if i in (3, 6) else ICE)
-
-    # --- the four horns: the old pair at the upper sides, a lower pair standing forward from the cheeks --------------
-    for s, side in ((1, "R"), (-1, "L")):
-        root = np.array([0.15 * s, -0.08, 0.39])
-        k.add("horn" + side, horn(root, root + np.array([0.11 * s, 0.03, 0.16]), 0.048), HORN, "body", fuse=False,
-              surface="shell")
-        root2 = np.array([0.16 * s, -0.175, 0.26])
-        k.add("tusk" + side, horn(root2, root2 + np.array([0.06 * s, -0.1, 0.06]), 0.038), HORN, "body", fuse=False,
-              surface="shell")
-
-    # --- the grin: a wide band of flat white teeth with grey lines between them, the mouth dark under it -------------
-    DK, W, L = srgb(ROCK), srgb(WHITE), srgb(LINE)
-
-    def grin(u, v):
-        c = np.tile(DK, (len(u), 1))
-        top = 0.55 - 0.35 * u * u
-        teeth = (v < top) & (v > top - 0.75)
-        c[teeth] = W
-        g = np.abs(((u + 1) * 4.5) % 1 - 0.5) < 0.07
-        c[teeth & g] = L
-        return c
-
-    p, n = on_ell(JC, JR, (0, -1, 0.25))
-    k.decal(p, n, (0.13, 0.05), grin, outline=lambda t: 1.0 / (1 + 0.15 * abs(math.sin(t))), eps=0.003, rings=20,
-            segs=72)
-
-    k.build(voxel=0.0055, smooth=5, band=0.004)
-
-    # --- the eyes: Glalie's, pale blue with a black pupil in the black, the brow cutting their top toward the middle --
-    BL, PUP, PALE = srgb(BLUE), srgb("#141820"), srgb("#BCE6F8")
-
-    def eye(u, v):
-        c = np.tile(DK, (len(u), 1))
-        blue = ((u / 0.85) ** 2 + ((v + 0.05) / 0.72) ** 2 < 1) & (v < 0.18 + 0.45 * u)
-        c[blue] = BL
-        c[blue & (((u + 0.12) / 0.28) ** 2 + ((v + 0.1) / 0.38) ** 2 < 1)] = PUP
-        c[blue & (((u - 0.3) / 0.14) ** 2 + ((v - 0.0) / 0.15) ** 2 < 1)] = (1, 1, 1)
-        return c
-
-    def eyes(state):
-        for s in (1, -1):
-            inner = eye_look(state, eye, DK, PALE, line=0.18)
-            f = inner if s > 0 else (lambda u, v, g=inner: g(-u, v))
-            p, n = on_ell(FC, FR, (0.42 * s, -1, 0.12))
-            k.decal(p, n, (0.05, 0.043), f, eps=0.005, rings=20, segs=56)
-
-    k.eye_states(eyes)
+    k = Kit(src, coat="shell"); b = Ice(k); Ice.n = 0
+    add_body(b); add_limbs(b); add_ridge(b); add_head(b)
+    def weigh(P, W, bi):
+        w = smoothstep(px(0, 330)[1], px(0, 420)[1], P[:, 2])                        # shoulders and hips stay with the trunk
+        for g in ("legL", "legR", "hindL", "hindR"):
+            W[:, bi["body"]] += W[:, bi[g]] * (1 - w); W[:, bi[g]] *= w
+        return W
+    k.weigh = weigh
+    b.build(voxel=0.0076, smooth=5, band=0.006, wband=0.05)
+    lit_eyes(b, p3(0.046, 505, 262), (0.4, -0.91, 0.06), (0.029, 0.0205), EYE, look, "#5CA9C8", rim="#06080F", rimwide=1.3, glow="#8FE6F6", cut=(0.2, 0.42), bone="body")
     k.export(out)
 
 
