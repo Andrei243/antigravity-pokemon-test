@@ -1,0 +1,82 @@
+{
+  // The Old Cemetery (plan 33 · GL9): a hollow of mist at the foot of the mountain, north of the Giant's Bed, with rows of worn graves whose
+  // names nobody can read. Our own place. Scripts: Data/scripts/tundra_old_cemetery.txt
+  "markers": [
+    { "name": "old_cemetery", "at": [-4, 9.56, -68], "yaw": 180 }
+  ],
+  "triggers": [
+    { "name": "the_largest_grave", "cylinder": {"at": [-3, -88], "radius": 1.5, "bottom": 8.5, "top": 13.5}, "script": "TheLargestGrave" }
+  ],
+  "solids": [
+    { "name": "an old grave, the first 1", "min": [-22.55, 9.5, -72.25], "max": [-21.45, 10.6, -71.75] },
+    { "name": "an old grave, the second 2", "min": [-16.55, 9.5, -72.85], "max": [-15.45, 10.84, -72.35] },
+    { "name": "an old grave, the third 3", "min": [-10.55, 9.5, -72.25], "max": [-9.45, 11.08, -71.75] },
+    { "name": "an old grave, the fourth 1", "min": [3.45, 9.5, -72.65], "max": [4.55, 10.6, -72.15] },
+    { "name": "an old grave, the fifth 2", "min": [9.45, 9.5, -72.25], "max": [10.55, 10.84, -71.75] },
+    { "name": "an old grave, the sixth 3", "min": [15.45, 9.5, -72.85], "max": [16.55, 11.08, -72.35] },
+    { "name": "an old grave, the seventh 1", "min": [-21.55, 9.5, -79.25], "max": [-20.45, 10.6, -78.75] },
+    { "name": "an old grave, the eighth 2", "min": [-15.55, 9.5, -79.75], "max": [-14.45, 10.84, -79.25] },
+    { "name": "an old grave, the ninth 3", "min": [3.45, 9.5, -79.65], "max": [4.55, 11.08, -79.15] },
+    { "name": "an old grave, the tenth 1", "min": [9.45, 9.5, -79.25], "max": [10.55, 10.6, -78.75] },
+    { "name": "an old grave, the eleventh 2", "min": [16.45, 9.5, -79.85], "max": [17.55, 10.84, -79.35] },
+    { "name": "an old grave, the twelfth 3", "min": [-20.55, 9.5, -86.25], "max": [-19.45, 11.08, -85.75] },
+    { "name": "an old grave, the thirteenth 1", "min": [-13.55, 9.5, -86.65], "max": [-12.45, 10.6, -86.15] },
+    { "name": "an old grave, the fourteenth 2", "min": [7.45, 9.5, -86.25], "max": [8.55, 10.84, -85.75] },
+    { "name": "an old grave, the fifteenth 3", "min": [14.45, 9.5, -86.85], "max": [15.55, 11.08, -86.35] },
+    { "name": "the largest grave 1", "min": [-3.75, 9.51, -90.35], "max": [-2.25, 11.21, -89.85] },
+    { "name": "a wall by the graves", "min": [-27, 9.4, -66.3], "max": [-9, 11.1, -65.7] },
+    { "name": "another wall by the graves", "min": [3, 9.3, -66.3], "max": [21, 11, -65.7] }
+  ],
+  "monuments": [
+    { "name": "an old grave, the first 1", "kind": "gravestone", "min": [-22.7, 9.5, -72.4], "max": [-21.3, 10.6, -71.6] },
+    { "name": "an old grave, the second 2", "kind": "gravestone", "min": [-16.7, 9.5, -73], "max": [-15.3, 10.84, -72.19999999999999] },
+    { "name": "an old grave, the third 3", "kind": "gravestone", "min": [-10.7, 9.5, -72.4], "max": [-9.3, 11.08, -71.6] },
+    { "name": "an old grave, the fourth 1", "kind": "gravestone", "min": [3.3, 9.5, -72.80000000000001], "max": [4.7, 10.6, -72] },
+    { "name": "an old grave, the fifth 2", "kind": "gravestone", "min": [9.3, 9.5, -72.4], "max": [10.7, 10.84, -71.6] },
+    { "name": "an old grave, the sixth 3", "kind": "gravestone", "min": [15.3, 9.5, -73], "max": [16.7, 11.08, -72.19999999999999] },
+    { "name": "an old grave, the seventh 1", "kind": "gravestone", "min": [-21.7, 9.5, -79.4], "max": [-20.3, 10.6, -78.6] },
+    { "name": "an old grave, the eighth 2", "kind": "gravestone", "min": [-15.7, 9.5, -79.9], "max": [-14.3, 10.84, -79.1] },
+    { "name": "an old grave, the ninth 3", "kind": "gravestone", "min": [3.3, 9.5, -79.80000000000001], "max": [4.7, 11.08, -79] },
+    { "name": "an old grave, the tenth 1", "kind": "gravestone", "min": [9.3, 9.5, -79.4], "max": [10.7, 10.6, -78.6] },
+    { "name": "an old grave, the eleventh 2", "kind": "gravestone", "min": [16.3, 9.5, -80], "max": [17.7, 10.84, -79.19999999999999] },
+    { "name": "an old grave, the twelfth 3", "kind": "gravestone", "min": [-20.7, 9.5, -86.4], "max": [-19.3, 11.08, -85.6] },
+    { "name": "an old grave, the thirteenth 1", "kind": "gravestone", "min": [-13.7, 9.5, -86.80000000000001], "max": [-12.3, 10.6, -86] },
+    { "name": "an old grave, the fourteenth 2", "kind": "gravestone", "min": [7.3, 9.5, -86.4], "max": [8.7, 10.84, -85.6] },
+    { "name": "an old grave, the fifteenth 3", "kind": "gravestone", "min": [14.3, 9.5, -87], "max": [15.7, 11.08, -86.19999999999999] },
+    { "name": "the largest grave 1", "kind": "gravestone", "min": [-3.9, 9.51, -90.5], "max": [-2.1, 11.21, -89.7] },
+    { "name": "a wall by the graves", "kind": "stoneWall", "min": [-27, 9.4, -66.3], "max": [-9, 11.1, -65.7] },
+    { "name": "another wall by the graves", "kind": "stoneWall", "min": [3, 9.3, -66.3], "max": [21, 11, -65.7] }
+  ],
+  "zones": [
+    {
+      "name": "cemetery",
+      "polygon": [[-40, -98], [36, -98], [38, -62], [24, -60], [23, -92], [-28, -92], [-28, -62], [-42, -62]],
+      "minY": 6, "maxY": 15,
+      "slots": [
+        { "species": "Litwick", "minLevel": 62, "maxLevel": 64, "weight": 16 },
+        { "species": "Lampent", "minLevel": 64, "maxLevel": 66, "weight": 7 },
+        { "species": "Phantump", "minLevel": 62, "maxLevel": 64, "weight": 14 },
+        { "species": "Trevenant", "minLevel": 65, "maxLevel": 67, "weight": 4 },
+        { "species": "Sableye", "minLevel": 63, "maxLevel": 65, "weight": 9 },
+        { "species": "Mimikyu", "minLevel": 64, "maxLevel": 66, "weight": 5 },
+        { "species": "Golett", "minLevel": 62, "maxLevel": 64, "weight": 10 },
+        { "species": "Spiritomb", "minLevel": 66, "maxLevel": 68, "weight": 1, "time": "Night" },
+        { "species": "Hatenna", "minLevel": 62, "maxLevel": 64, "weight": 10 },
+        { "species": "Impidimp", "minLevel": 62, "maxLevel": 64, "weight": 10, "time": "Night" },
+        { "species": "Sinistea", "minLevel": 63, "maxLevel": 65, "weight": 4 },
+        { "species": "Dreepy", "minLevel": 63, "maxLevel": 65, "weight": 3, "weather": ["Fog"] }
+      ],
+      "density": 2, "cap": 5
+    }
+  ],
+  "people": [
+    { "name": "cemetery_keeper", "at": [1, 9.55, -76], "yaw": 300, "look": "old_man", "displayName": "Old Man", "lines": ["I sweep the leaves off them. There isn't a tree for half a mile, but there are always leaves. I don't ask any more."] }
+  ],
+  "trees": [
+    { "at": [-36, -70], "kind": "pine", "size": 1.1 },
+    { "at": [32, -70], "kind": "pine", "size": 1.2 },
+    { "at": [-34, -94], "kind": "pine", "size": 1 },
+    { "at": [30, -92], "kind": "pine", "size": 1.1 },
+    { "at": [24, -60], "kind": "pine", "size": 0.9 }
+  ]
+}

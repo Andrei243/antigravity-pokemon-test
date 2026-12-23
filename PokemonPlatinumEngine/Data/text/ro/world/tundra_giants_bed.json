@@ -1,0 +1,97 @@
+{
+  "people": {
+    "tundra_deri": {
+      "dialog": {
+        "en": [
+          "They sent me to measure the giant. I've done one finger. Take my mind off it!",
+          "Right. Back to the other nine."
+        ],
+        "text": [
+          "M-au trimis să măsor uriașul. Am terminat un deget. Ia-mi gândul de la asta!",
+          "Bun. Înapoi la celelalte nouă."
+        ]
+      },
+      "before": {
+        "en": [
+          "They sent me to measure the giant. I've done one finger. Take my mind off it!"
+        ],
+        "text": [
+          "M-au trimis să măsor uriașul. Am terminat un deget. Ia-mi gândul de la asta!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Right. Back to the other nine."
+        ],
+        "text": [
+          "Bun. Înapoi la celelalte nouă."
+        ]
+      }
+    },
+    "tundra_heledd": {
+      "dialog": {
+        "en": [
+          "All this green after all that snow! Doesn't it make you want to battle?",
+          "It made you want to more, I see."
+        ],
+        "text": [
+          "Atâta verde după atâta zăpadă! Nu-ți vine să lupți?",
+          "Văd că ție îți venea mai tare."
+        ]
+      },
+      "before": {
+        "en": [
+          "All this green after all that snow! Doesn't it make you want to battle?"
+        ],
+        "text": [
+          "Atâta verde după atâta zăpadă! Nu-ți vine să lupți?"
+        ]
+      },
+      "after": {
+        "en": [
+          "It made you want to more, I see."
+        ],
+        "text": [
+          "Văd că ție îți venea mai tare."
+        ]
+      }
+    },
+    "bed_hiker": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumeț"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Lie down where the grass is flat and look at the hills. You'll see it: knees there, shoulder there. Then try to get up. It's a very good bed."
+        ],
+        "text": [
+          "Întinde-te unde e iarba culcată și uită-te la dealuri. O să-l vezi: genunchii acolo, umărul dincolo. Apoi încearcă să te ridici. E un pat foarte bun."
+        ]
+      }
+    },
+    "bed_twins": {
+      "name": {
+        "en": [
+          "Girl"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Something with six legs ran past me in the dark, all hooves and no rider. Mum says four legs. I counted."
+        ],
+        "text": [
+          "Ceva cu șase picioare a trecut în fugă pe lângă mine pe întuneric, numai copite și niciun călăreț. Mama zice patru picioare. Eu le-am numărat."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

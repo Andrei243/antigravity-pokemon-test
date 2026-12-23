@@ -1,0 +1,7 @@
+# Three-Point Pass (plan 33 · GL9): the sealed temple of iron, shut until GL9's second session opens it. Our own lines.
+
+
+script TheTemple
+  text "Six grey hollows in two rows look down from over the door. Knock, and the whole wall rings."
+  text "Under them, in worn letters: \"Let the one who comes be heard. Whistle, and I may remember.\" It won't open."
+  end

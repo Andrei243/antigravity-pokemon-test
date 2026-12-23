@@ -1,0 +1,38 @@
+{
+  // What is cut through the Crown Tundra's ridges and what stands on its land (plan 33 · GL9), our own shapes: the Tunnel to the Top
+  // from Snowslide Slope out onto the mountain's south face, Lakeside Cave under the ridge to Ballimere Lake, Roaring-Sea Caves
+  // down to the fjord; the stones of the Giant's Bed and Foot, rocks in the snow, and the ice of the Frigid Sea
+  "carves": [
+    { "kind": "capsules", "name": "the Tunnel to the Top", "points": [[-104, 30.2, -102], [-103, 30.2, -114], [-94, 30.2, -119], [-80, 30.2, -120], [-72, 30.2, -114.6], [-68, 30.2, -114]], "radius": 2.8, "floor": 28.4 },
+    { "kind": "ellipsoid", "name": "the tunnel's hall", "centre": [-80, 30.6, -120], "radii": [9, 5, 6.5], "floor": 28.4 },
+    { "kind": "capsules", "name": "Lakeside Cave", "points": [[104, 9.5, -10], [101, 9.5, -26], [104, 9.5, -42]], "radius": 2.8, "floor": 7.7 },
+    { "kind": "ellipsoid", "name": "the cave's hall", "centre": [97, 9.8, -26], "radii": [10, 5, 6], "floor": 7.7 },
+    { "kind": "capsules", "name": "Roaring-Sea Caves", "points": [[112, 7, 60], [112, 7, 72], [118, 7, 80], [110, 7, 88], [105, 7, 98]], "radius": 2.9, "floor": 5.2 },
+    { "kind": "ellipsoid", "name": "the roaring hall", "centre": [120, 8, 80], "radii": [12, 6, 6.5], "floor": 5.2 }
+  ],
+  "additions": [
+    { "kind": "ellipsoid", "name": "the giant's thumb", "centre": [-14, 8, -4], "radii": [4.6, 7, 4] },
+    { "kind": "ellipsoid", "name": "the giant's fingers, 1", "centre": [-7, 8, -7], "radii": [3, 9, 2.8] },
+    { "kind": "ellipsoid", "name": "the giant's fingers, 2", "centre": [20, 7, 60], "radii": [3.6, 4, 3] },
+    { "kind": "ellipsoid", "name": "the giant's heel", "centre": [132, 7, 8], "radii": [7, 6.5, 5] },
+    { "kind": "ellipsoid", "name": "the giant's toe, 1", "centre": [118, 7.4, 30], "radii": [2.6, 3.2, 2.4] },
+    { "kind": "ellipsoid", "name": "the giant's toe, 2", "centre": [124, 7.4, 27], "radii": [2.2, 2.6, 2] },
+    { "kind": "ellipsoid", "name": "the giant's toe, 3", "centre": [129, 7.4, 25], "radii": [1.8, 2.2, 1.7] },
+    { "kind": "ellipsoid", "name": "a drift-cut rock on the slope", "centre": [-100, 12, 142], "radii": [3.4, 3, 2.6] },
+    { "kind": "ellipsoid", "name": "a rock by the lair", "centre": [-46, 14.4, 119], "radii": [2.4, 2.8, 2] },
+    { "kind": "ellipsoid", "name": "a rock in the snowfield", "centre": [-122, 14, 30], "radii": [3.6, 3.4, 3] },
+    { "kind": "ellipsoid", "name": "another rock in the snowfield", "centre": [-76, 13, -14], "radii": [3, 3.6, 2.6] },
+    { "kind": "ellipsoid", "name": "a low rock in the snowfield", "centre": [-84, 13.4, 24], "radii": [2.2, 1.8, 2.4] },
+    { "kind": "ellipsoid", "name": "a rock on Snowslide Slope", "centre": [-124, 20, -66], "radii": [3.4, 3.6, 3] },
+    { "kind": "ellipsoid", "name": "another rock on Snowslide Slope", "centre": [-94, 22, -78], "radii": [2.6, 2.8, 2.4] },
+    { "kind": "ellipsoid", "name": "a rock in Ballimere Lake", "centre": [122, 5, -114], "radii": [2.6, 3.4, 2.2] },
+    { "kind": "ellipsoid", "name": "a rock by the pass", "centre": [18, 4, 92], "radii": [2.2, 2.4, 2] },
+    { "kind": "ellipsoid", "name": "a stack in the Frigid Sea", "centre": [128, -2, 134], "radii": [4, 12, 3.6] },
+    { "kind": "ellipsoid", "name": "its shoulder", "centre": [124.6, -2, 136], "radii": [3, 5.4, 3] },
+    { "kind": "ellipsoid", "name": "an ice floe, 1", "centre": [62, -0.4, 132], "radii": [7, 0.9, 5] },
+    { "kind": "ellipsoid", "name": "an ice floe, 2", "centre": [76, -0.45, 140], "radii": [5, 0.9, 4] },
+    { "kind": "ellipsoid", "name": "an ice floe, 3", "centre": [88, -0.4, 126], "radii": [6, 0.95, 3.6] },
+    { "kind": "ellipsoid", "name": "an ice floe, 4", "centre": [104, -0.45, 138], "radii": [7.4, 0.9, 4.4] },
+    { "kind": "ellipsoid", "name": "a berg", "centre": [98, -1, 133], "radii": [3.4, 5, 2.8] }
+  ]
+}

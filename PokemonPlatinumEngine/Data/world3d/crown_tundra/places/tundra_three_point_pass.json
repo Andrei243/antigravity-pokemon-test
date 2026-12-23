@@ -1,0 +1,45 @@
+{
+  // Three-Point Pass (plan 33 · GL9): where the ways from the Giant's Bed, the fjord and the sealed temple of iron meet, on a cold slope
+  // over the water. Our own place. Scripts: Data/scripts/tundra_three_point_pass.txt
+  "markers": [
+    { "name": "three_point_pass", "at": [9, 5.39, 98], "yaw": 180 },
+    { "name": "iron_temple", "at": [2, 3.87, 146], "yaw": 180 }
+  ],
+  "triggers": [
+    { "name": "the_iron_temple", "cylinder": {"at": [2, 141.6], "radius": 1.6, "bottom": 2.8, "top": 7.8}, "script": "TheTemple" }
+  ],
+  "solids": [
+    { "name": "the Iron Ruins 3", "min": [-3.4, 3.84, 125.6], "max": [7.4, 10.24, 136.4] }
+  ],
+  "monuments": [
+    { "name": "the Iron Ruins 3", "kind": "titanTemple", "min": [-4, 3.84, 125], "max": [8, 11.84, 137] }
+  ],
+  "zones": [
+    {
+      "name": "the_pass",
+      "polygon": [[-10, 104], [2, 104], [4, 116], [-8, 122]],
+      "minY": 1, "maxY": 12,
+      "slots": [
+        { "species": "Aron", "minLevel": 62, "maxLevel": 64, "weight": 12 },
+        { "species": "Lairon", "minLevel": 64, "maxLevel": 66, "weight": 6 },
+        { "species": "Aggron", "minLevel": 67, "maxLevel": 68, "weight": 1 },
+        { "species": "Escavalier", "minLevel": 65, "maxLevel": 67, "weight": 3 },
+        { "species": "Accelgor", "minLevel": 65, "maxLevel": 67, "weight": 3 },
+        { "species": "Metang", "minLevel": 65, "maxLevel": 67, "weight": 3 },
+        { "species": "Riolu", "minLevel": 62, "maxLevel": 64, "weight": 8 },
+        { "species": "Pupitar", "minLevel": 65, "maxLevel": 67, "weight": 3 },
+        { "species": "Mawile", "minLevel": 63, "maxLevel": 65, "weight": 8 }
+      ],
+      "density": 4, "cap": 3
+    }
+  ],
+  "people": [
+    { "name": "tundra_elwyn", "at": [10.5, 6.47, 87], "yaw": 200, "trainer": "galar_worker_elwyn", "lines": ["I'm surveying the pass. Three points, and you're standing on two of them!", "Four points, counting the one you've just made."], "sight": {"length": 8, "angle": 50} }
+  ],
+  "trees": [
+    { "at": [-8, 94], "kind": "pine", "size": 1 },
+    { "at": [22, 86], "kind": "pine", "size": 1.1 },
+    { "at": [-8, 146], "kind": "pine", "size": 1.1 },
+    { "at": [18, 118], "kind": "pine", "size": 0.9 }
+  ]
+}

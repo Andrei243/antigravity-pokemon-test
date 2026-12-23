@@ -1,0 +1,7 @@
+# The Crown Shrine (plan 33 · GL9): the empty seat on the peak, GL9's second session's. Our own lines.
+
+
+script TheEmptySeat
+  text "A stone seat stands between two columns. It's too small for a grown person, and there is no dust on it, and no snow."
+  text "A leaf is carved on its back. For a moment it seems to be a different green from the one it was."
+  end

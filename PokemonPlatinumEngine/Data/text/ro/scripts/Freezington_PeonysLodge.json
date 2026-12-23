@@ -1,0 +1,128 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "Peony"
+      ],
+      "text": [
+        "Peony"
+      ]
+    },
+    {
+      "en": [
+        "There you are! Come in, sit down, have a lunch. Have two! Now, no Nia, so you're the whole tour. Listen!"
+      ],
+      "text": [
+        "Iată-te! Intră, stai jos, ia un pachet cu mâncare. Ia două! Nia nu e, așa că tu ești tot turul. Ascultă!"
+      ]
+    },
+    {
+      "en": [
+        "Legend the first! The King of Bountiful Harvests! He rode this land on a great horse, and the fields grew behind him."
+      ],
+      "text": [
+        "Legenda întâi! Regele Recoltelor Bogate! Călărea prin ținutul ăsta pe un cal măreț, iar câmpurile creșteau în urma lui."
+      ]
+    },
+    {
+      "en": [
+        "You've seen him. He's in the square, in wood, with his head all broken on top. So where's his crown, eh? And where's his horse?"
+      ],
+      "text": [
+        "L-ai văzut. E în piață, din lemn, cu capul rupt sus de tot. Deci unde-i e coroana, ai? Și unde-i e calul?"
+      ]
+    },
+    {
+      "en": [
+        "Legend the second! The titans! Four stone houses out there with never a way in, and dots over every door."
+      ],
+      "text": [
+        "Legenda a doua! Titanii! Patru case de piatră pe acolo, fără nicio intrare, și puncte deasupra fiecărei uși."
+      ]
+    },
+    {
+      "en": [
+        "I've pushed, I've pulled, I've asked nicely. I reckon they each want something different. I've written down what's carved on them."
+      ],
+      "text": [
+        "Am împins, am tras, am rugat frumos. Eu zic că fiecare vrea altceva. Am notat ce scrie pe ele."
+      ]
+    },
+    {
+      "en": [
+        "And legend the third! Three great birds that come to the red tree over Ballimere Lake when it's in fruit, and can't stand the sight of each other!"
+      ],
+      "text": [
+        "Și legenda a treia! Trei păsări mari care vin la copacul roșu de deasupra Ballimere Lake când face fructe, și nu se pot suferi!"
+      ]
+    },
+    {
+      "en": [
+        "That's it. That's the lot. Nobody's ever got to the end of one of them, never mind three."
+      ],
+      "text": [
+        "Gata. Astea-s toate. Nimeni n-a ajuns la capătul uneia, darămite al tuturor trei."
+      ]
+    },
+    {
+      "en": [
+        "I'd go myself, only... somebody ought to be in when Nia gets back. You go! See what there is to see, then come and tell me!"
+      ],
+      "text": [
+        "M-aș duce eu, numai că... cineva trebuie să fie acasă când se întoarce Nia. Du-te tu! Vezi ce e de văzut și vino să-mi spui!"
+      ]
+    }
+  ],
+  "Peony": [
+    {
+      "en": [
+        "Peony"
+      ],
+      "text": [
+        "Peony"
+      ]
+    },
+    {
+      "en": [
+        "The king with no crown, the four stone houses, the birds in the red tree. Have a walk round the lot of them first. That's what day one's for!"
+      ],
+      "text": [
+        "Regele fără coroană, cele patru case de piatră, păsările din copacul roșu. Întâi dă o tură pe la toate. De asta e ziua întâi!"
+      ]
+    },
+    {
+      "en": [
+        "And if you run into Nia, you never saw me ask. But is she eating?"
+      ],
+      "text": [
+        "Și dacă dai de Nia, eu n-am întrebat nimic. Dar mănâncă?"
+      ]
+    }
+  ],
+  "Keeper": [
+    {
+      "en": [
+        "Lodge Keeper"
+      ],
+      "text": [
+        "Cabaniera"
+      ]
+    },
+    {
+      "en": [
+        "Boots off, please. Let me have your Pokémon by the stove a minute."
+      ],
+      "text": [
+        "Fără ghete, te rog. Lasă-mi Pokémonii un minut lângă sobă."
+      ]
+    },
+    {
+      "en": [
+        "There. Warm through. He's a dear man, but I've had to move the good plates."
+      ],
+      "text": [
+        "Gata. Încălziți până la oase. E un om bun, dar a trebuit să mut farfuriile cele frumoase."
+      ]
+    }
+  ]
+}

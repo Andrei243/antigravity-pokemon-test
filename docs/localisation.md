@@ -8,10 +8,10 @@ A line is one string a language may translate. A line is **translated** when its
 
 | Kind | Files | Lines |
 |---|---|---|
-| Scripts (`scripts/<file>.json`) | 1440 | 24709 |
-| Overlays and open places (`world/<key>.json`: an open region's places' people too) | 1881 | 19685 |
-| Hand-made maps (`maps/<Name>.json`) | 705 | 5738 |
-| Data files' lines (`data.json`: the professors, the trainers in battle, the radio, the Town Map's words about each place, the credits' roll) | 1 | 951 |
+| Scripts (`scripts/<file>.json`) | 1450 | 24773 |
+| Overlays and open places (`world/<key>.json`: an open region's places' people too) | 1893 | 19766 |
+| Hand-made maps (`maps/<Name>.json`) | 708 | 5761 |
+| Data files' lines (`data.json`: the professors, the trainers in battle, the radio, the Town Map's words about each place, the credits' roll) | 1 | 967 |
 
 ## Languages
 
@@ -19,14 +19,14 @@ Each cell of a kind of file is translated / lines; a language with no file for a
 
 | Language | `ui.json` | Names | Scripts | Overlays | Maps | Data | Stale | Unknown |
 |---|---|---|---|---|---|---|---|---|
-| Română (`ro`) | 8150 | yes | 24479 / 24709 | 19685 / 19685 | 5625 / 5738 | 951 / 951 | 0 | 0 |
-| Français (`fr`) | 0 | yes | 0 / 24709 | 0 / 19685 | 0 / 5738 | 0 / 951 | 0 | 0 |
-| Deutsch (`de`) | 0 | yes | 0 / 24709 | 0 / 19685 | 0 / 5738 | 0 / 951 | 0 | 0 |
-| Español (`es`) | 0 | yes | 0 / 24709 | 0 / 19685 | 0 / 5738 | 0 / 951 | 0 | 0 |
-| Italiano (`it`) | 0 | yes | 0 / 24709 | 0 / 19685 | 0 / 5738 | 0 / 951 | 0 | 0 |
-| 日本語 (`ja`) | 0 | yes | 0 / 24709 | 0 / 19685 | 0 / 5738 | 0 / 951 | 0 | 0 |
-| 한국어 (`ko`) | 0 | yes | 0 / 24709 | 0 / 19685 | 0 / 5738 | 0 / 951 | 0 | 0 |
-| 繁體中文 (`zh-Hant`) | 0 | yes | 0 / 24709 | 0 / 19685 | 0 / 5738 | 0 / 951 | 0 | 0 |
-| 简体中文 (`zh-Hans`) | 0 | yes | 0 / 24709 | 0 / 19685 | 0 / 5738 | 0 / 951 | 0 | 0 |
+| Română (`ro`) | 8153 | yes | 24543 / 24773 | 19766 / 19766 | 5648 / 5761 | 967 / 967 | 0 | 0 |
+| Français (`fr`) | 0 | yes | 0 / 24773 | 0 / 19766 | 0 / 5761 | 0 / 967 | 0 | 0 |
+| Deutsch (`de`) | 0 | yes | 0 / 24773 | 0 / 19766 | 0 / 5761 | 0 / 967 | 0 | 0 |
+| Español (`es`) | 0 | yes | 0 / 24773 | 0 / 19766 | 0 / 5761 | 0 / 967 | 0 | 0 |
+| Italiano (`it`) | 0 | yes | 0 / 24773 | 0 / 19766 | 0 / 5761 | 0 / 967 | 0 | 0 |
+| 日本語 (`ja`) | 0 | yes | 0 / 24773 | 0 / 19766 | 0 / 5761 | 0 / 967 | 0 | 0 |
+| 한국어 (`ko`) | 0 | yes | 0 / 24773 | 0 / 19766 | 0 / 5761 | 0 / 967 | 0 | 0 |
+| 繁體中文 (`zh-Hant`) | 0 | yes | 0 / 24773 | 0 / 19766 | 0 / 5761 | 0 / 967 | 0 | 0 |
+| 简体中文 (`zh-Hans`) | 0 | yes | 0 / 24773 | 0 / 19766 | 0 / 5761 | 0 / 967 | 0 | 0 |
 
 The overlays and maps are found by the key or name of the file; a place both an overlay and a map name is looked for as an overlay first.

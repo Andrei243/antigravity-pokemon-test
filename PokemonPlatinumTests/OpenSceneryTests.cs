@@ -267,6 +267,26 @@ public class OpenSceneryTests
     }
 
     [Fact]
+    public void TheLandBeyondARegionShutInBySnowIsSnowCountry()
+    {
+        Func<float, float, float?> height = (x, z) => x / 32f;
+        var plain = OpenHorizon.Of((-2, -2, 1, 1), height, 1234u);
+        // Snow along less than half of the border changes nothing
+        var some = OpenHorizon.Of((-2, -2, 1, 1), height, 1234u, snowAt: (x, z) => x < -50);
+        Assert.Equal(plain.Mesh.Uvs.Take(plain.Mesh.Count), some.Mesh.Uvs.Take(some.Mesh.Count));
+        Assert.Equal(plain.Trees, some.Trees);
+        // Along all of it: the same land, no grass left on it and pines alone
+        var snow = OpenHorizon.Of((-2, -2, 1, 1), height, 1234u, snowAt: (_, _) => true);
+        Assert.Equal(plain.Mesh.Positions.Take(plain.Mesh.Count), snow.Mesh.Positions.Take(snow.Mesh.Count));
+        Assert.NotEqual(plain.Mesh.Uvs.Take(plain.Mesh.Count), snow.Mesh.Uvs.Take(snow.Mesh.Count));
+        foreach (float slope in new[] { 1f, 0.95f, 0.87f })
+            foreach (float over in new[] { 0f, 40f }) Assert.Equal(OpenCover.Snow, OpenHorizon.CoverOf(slope, over, snow: true));
+        Assert.Equal(OpenCover.Rock, OpenHorizon.CoverOf(0.6f, 0, snow: true));
+        Assert.Equal(plain.Trees.Select(t => t.Foot), snow.Trees.Select(t => t.Foot));
+        Assert.All(snow.Trees, t => Assert.InRange(t.Row, 0, OpenTree.Variants - 1));
+    }
+
+    [Fact]
     public void WhereTheBorderIsSeaTheLandBeyondIsTheSeasAndElsewhereAsItWas()
     {
         // The same region as above; the sea a metre deep over its west half (x under 0), whose border runs 128 m north

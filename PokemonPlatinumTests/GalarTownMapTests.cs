@@ -9,7 +9,7 @@ namespace PokemonPlatinumTests;
 
 /// <summary>
 /// Galar's Town Map, Fly's places, the area page's habitats and the Isle of Armor's Pokédex (plan 33 · GL8, its second
-/// session): two open maps, each a bake of its own, on one grid.
+/// session): two open maps, each a bake of its own, on one grid, and the Crown Tundra the third since GL9.
 /// </summary>
 public class GalarTownMapTests
 {
@@ -17,12 +17,13 @@ public class GalarTownMapTests
     private static readonly Held<Dictionary<string, OpenMap>> Maps = new(() => OpenRegions.Load(Region).ToDictionary(m => m.Name));
 
     [Fact]
-    public void BothOpenMapsLieOnOneGridAndFlyLandsOnEachTownsMarker()
+    public void EveryOpenMapLiesOnOneGridAndFlyLandsOnEachTownsMarker()
     {
         var map = RegionMap.Of("galar")!;
         Assert.Same(map, RegionMap.ForMap("Galar"));
         Assert.Same(map, RegionMap.ForMap("IsleOfArmor"));
-        Assert.Equal(new[] { "Galar", "IsleOfArmor" }, map.Overworlds.Keys.OrderBy(k => k));
+        Assert.Same(map, RegionMap.ForMap("CrownTundra"));
+        Assert.Equal(new[] { "CrownTundra", "Galar", "IsleOfArmor" }, map.Overworlds.Keys.OrderBy(k => k));
         // Each lies inside the grid, and neither on the other
         var taken = new HashSet<(int, int)>();
         foreach (var (name, at) in map.Overworlds)
@@ -62,6 +63,7 @@ public class GalarTownMapTests
         Assert.Contains(file.Areas, a => a.Key == "galar_route_1");
         Assert.Contains(file.Areas, a => a.Key == "armor_challenge_road" && a.Day!.Contains("Mienfoo"));
         Assert.Contains(file.Areas, a => a.Key == "armor_warm_up_tunnel" && a.Cells.Length > 0);
+        Assert.Contains(file.Areas, a => a.Key == "tundra_lakeside_cave" && a.Cells.Length > 0);
         Assert.All(file.Areas, a => Assert.False(string.IsNullOrEmpty(a.Cells), a.Key));
         Assert.NotNull(OpenHabitats.For("galar"));
         // A region of one folder is read as it was

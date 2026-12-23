@@ -1,0 +1,60 @@
+{
+  // The Giant's Foot (plan 33 · GL9): the east end of the valley, with five round stones in a row that everybody counts. The ways into
+  // Lakeside Cave in the north and Roaring-Sea Caves in the south. Our own place.
+  "markers": [
+    { "name": "giants_foot", "at": [100, 7.76, 16], "yaw": 90 },
+    { "name": "lakeside_cave_south", "at": [104.6, 7.75, -10], "yaw": 180 },
+    { "name": "sea_caves_north", "at": [111, 6.42, 54], "yaw": 0 }
+  ],
+  "zones": [
+    {
+      "name": "foot_east",
+      "polygon": [[134, -14], [152, -14], [152, 56], [126, 62], [120, 44], [134, 22]],
+      "minY": 4, "maxY": 14,
+      "slots": [
+        { "species": "Joltik", "minLevel": 62, "maxLevel": 64, "weight": 14 },
+        { "species": "Karrablast", "minLevel": 62, "maxLevel": 64, "weight": 10 },
+        { "species": "Shelmet", "minLevel": 62, "maxLevel": 64, "weight": 10 },
+        { "species": "Sizzlipede", "minLevel": 62, "maxLevel": 64, "weight": 12 },
+        { "species": "Centiskorch", "minLevel": 65, "maxLevel": 67, "weight": 4 },
+        { "species": "Cufant", "minLevel": 62, "maxLevel": 64, "weight": 12 },
+        { "species": "Copperajah", "minLevel": 66, "maxLevel": 68, "weight": 3 },
+        { "species": "Timburr", "minLevel": 62, "maxLevel": 64, "weight": 12 },
+        { "species": "Gurdurr", "minLevel": 64, "maxLevel": 66, "weight": 5 },
+        { "species": "Stonjourner", "minLevel": 64, "maxLevel": 66, "weight": 5 },
+        { "species": "Shuckle", "minLevel": 62, "maxLevel": 64, "weight": 5 }
+      ],
+      "density": 2, "cap": 5
+    },
+    {
+      "name": "foot_west",
+      "polygon": [[82, 24], [98, 28], [100, 66], [82, 70]],
+      "minY": 4, "maxY": 14,
+      "slots": [
+        { "species": "Solosis", "minLevel": 62, "maxLevel": 64, "weight": 12 },
+        { "species": "Duosion", "minLevel": 64, "maxLevel": 66, "weight": 5 },
+        { "species": "Gothita", "minLevel": 62, "maxLevel": 64, "weight": 12 },
+        { "species": "Gothorita", "minLevel": 64, "maxLevel": 66, "weight": 5 },
+        { "species": "Indeedee", "minLevel": 63, "maxLevel": 65, "weight": 6 },
+        { "species": "Impidimp", "minLevel": 62, "maxLevel": 64, "weight": 10 },
+        { "species": "Morgrem", "minLevel": 64, "maxLevel": 66, "weight": 5 },
+        { "species": "Galvantula", "minLevel": 65, "maxLevel": 67, "weight": 4 },
+        { "species": "Hattrem", "minLevel": 64, "maxLevel": 66, "weight": 5 }
+      ],
+      "density": 2, "cap": 4
+    }
+  ],
+  "people": [
+    { "name": "tundra_ifan", "at": [101, 7.83, 20], "yaw": 250, "trainer": "galar_camper_ifan", "lines": ["I pitched my tent on the giant's little toe. Think it'll wake up if we battle?", "It slept through that. I didn't!"], "sight": {"length": 8, "angle": 50} },
+    { "name": "foot_photographer", "at": [124, 7.52, 34], "yaw": 200, "look": "artist", "displayName": "Artist", "lines": ["Three great birds went over at dawn, fighting all the way, and came down by the red tree. I dropped my brushes. I've been drawing them ever since."] }
+  ],
+  "trees": [
+    { "at": [84, 64], "kind": "round", "size": 1.1 },
+    { "at": [92, 38], "kind": "round", "size": 1 },
+    { "at": [146, 0], "kind": "pine", "size": 1.2 },
+    { "at": [148, 40], "kind": "round", "size": 1.1 },
+    { "at": [88, -14], "kind": "pine", "size": 1.1 },
+    { "at": [124, -14], "kind": "pine", "size": 1 },
+    { "at": [138, 58], "kind": "round", "size": 1 }
+  ]
+}

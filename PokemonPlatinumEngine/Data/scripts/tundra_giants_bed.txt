@@ -1,0 +1,14 @@
+# The Giant's Bed (plan 33 · GL9): its two sealed temples, of rock and of two colours, shut until GL9's second session opens
+# them. Our own lines.
+
+
+script TheRockTemple
+  text "Five hollows, the brown of old iron and dry earth, are set over the door like the points of a cross."
+  text "Under them, in worn letters: \"Let the one who comes carry a stone that never changes.\" It won't open."
+  end
+
+
+script TheSplitTemple
+  text "The hollows over this door point at one another across a line: yellow on the left, red on the right."
+  text "Under them, in worn letters: \"When three stand together, two shall be offered, and one shall answer.\" It won't open."
+  end

@@ -4106,6 +4106,16 @@ way -
 from Furtunaur at 7,5 of CreastaFurtunii
 way -
   > Furtunaur lies on the crest with its three heads on the rock. Its breath is a warm wind. It watches the sky.
+=== CrownTundraStation.Attendant
+from Station Attendant at 7,4 of CrownTundraStation
+way 0
+  Station Attendant> Crown Tundra Station, end of the line! Wrap up. There's a father and daughter having words outside, so mind your ears as well.
+  Station Attendant> Take the train to Wedgehurst?
+  ? Take the train to Wedgehurst? = Yes
+  * warp Wedgehurst_Station 8 7
+way 1, from answer 1
+  Station Attendant> Freezington's up the slope and round the bend. Small steps, flat feet.
+  ? Take the train to Wedgehurst? = No
 === CyllageCity_BikeShop.Owner
 from Shop Owner at 7,6 of CyllageCity_BikeShop
 way -
@@ -4622,6 +4632,17 @@ way -
   * fade out
   * fade in
   + FLAG_TALKED_TO_DR_FOOTSTEP
+=== Freezington_PeonysLodge.Keeper
+from Lodge Keeper at 8,5 of Freezington_PeonysLodge
+way -
+  Lodge Keeper> Boots off, please. Let me have your Pokémon by the stove a minute.
+  Lodge Keeper> There. Warm through. He's a dear man, but I've had to move the good plates.
+  * fanfare FanfareHeal
+=== Freezington_PeonysLodge.Peony
+from Peony at 5,4 of Freezington_PeonysLodge
+way -
+  Peony> The king with no crown, the four stone houses, the birds in the red tree. Have a walk round the lot of them first. That's what day one's for!
+  Peony> And if you run into Nia, you never saw me ask. But is she eating?
 === GalacticHQ1F.Door
 from Door at 22,18 of GalacticHQ1F
 from Door at 23,18 of GalacticHQ1F
@@ -12314,6 +12335,20 @@ way 1, from answer 1
 from Station Attendant at 7,5 of Wedgehurst_Station
 way -
   Station Attendant> Trains north to the Wild Area and Motostoke. Gym challengers travel free, with an endorsement.
+=== Wedgehurst_Station.TundraLine
+from Tundra Line Attendant at 9,7 of Wedgehurst_Station
+way 0
+  Tundra Line Attendant> This platform's for the Crown Tundra, a long way off and a good deal colder. There's one village, a lot of snow, and some very old stories.
+  Tundra Line Attendant> We don't let just anybody up there. But a Champion's pass is good on every line in Galar, so it's good on mine.
+  Tundra Line Attendant> Take the train to the Crown Tundra?
+  > Lucas stepped aboard. The fields outside went brown, then grey, and then, all at once, white.
+  ? Take the train to the Crown Tundra? = Yes
+  * warp CrownTundraStation 7 6
+  + FLAG_GALAR_PEONY_AT_STATION
+  = VAR_GALAR_TUNDRA 0 -> 1
+way 1, from answer 1
+  Tundra Line Attendant> It goes when it's full or when I'm cold, whichever comes first. Come back with a scarf.
+  ? Take the train to the Crown Tundra? = No
 === Wyndon_EnergyPlant.Rose
 from Rose at 7,4 of Wyndon_EnergyPlant
 way -

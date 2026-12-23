@@ -1,0 +1,36 @@
+{
+  // The Crown Tundra (plan 33 · GL9), Galar's third open map, in a folder of its own as the Isle of Armor is: its land is baked by
+  // itself, and nothing of the mainland's bake (world3d/galar) nor of the isle's moves for it (OpenRegions.FoldersOf finds it by
+  // the region it names). Our own country after the original's list of places, shut in by mountains all round: the station at
+  // the foot of Slippery Slope in the south-west, Freezington over it, Frostpoint Field and Snowslide Slope north of that, the
+  // Tunnel to the Top and the Path to the Peak up to the Crown Shrine, the Giant's Bed in the middle with the Old Cemetery at
+  // its north, the Giant's Foot east, Lakeside Cave to Ballimere Lake and the hill of the great tree, Roaring-Sea Caves down to
+  // the Frigid Sea, a fjord with no way out, and Three-Point Pass back up from it. x runs east, z south, y up, in metres; the
+  // fjord is at nought and the origin is the middle of the Giant's Bed
+  "region": "Galar",
+  "chunks": [-6, -6, 5, 5],
+  "baseHeight": 40,
+  "cover": { "shore": 0.5, "highland": 9.9, "snow": 10.4 },
+  "areas": [
+    { "key": "tundra_slippery_slope", "name": "Slippery Slope", "polygon": [[-192,103], [-16,103], [-16,192], [-192,192]], "music": "galar/route1" },
+    { "key": "tundra_freezington", "name": "Freezington", "polygon": [[-192,46], [-46,46], [-46,103], [-192,103]], "music": "galar/postwick" },
+    { "key": "tundra_frostpoint_field", "name": "Frostpoint Field", "polygon": [[-192,-34], [-46,-34], [-46,46], [-192,46]], "music": "galar/wild_area" },
+    { "key": "tundra_giants_bed", "name": "Giant's Bed", "polygon": [[-46,-55], [50,-55], [50,-26], [76,-26], [76,80], [-16,80], [-16,103], [-46,103]], "music": "galar/wild_area" },
+    { "key": "tundra_old_cemetery", "name": "Old Cemetery", "polygon": [[-54,-104], [52,-104], [52,-55], [-54,-55]], "music": "galar/route1" },
+    { "key": "tundra_snowslide_slope", "name": "Snowslide Slope", "polygon": [[-192,-192], [-88,-192], [-88,-104], [-54,-104], [-54,-55], [-46,-55], [-46,-34], [-192,-34]], "music": "galar/wild_area" },
+    { "key": "tundra_path_to_the_peak", "name": "Path to the Peak", "polygon": [[-88,-192], [14,-192], [14,-104], [-88,-104]], "music": "galar/route1" },
+    { "key": "tundra_crown_shrine", "name": "Crown Shrine", "polygon": [[14,-192], [62,-192], [62,-104], [14,-104]], "music": "galar/route1" },
+    { "key": "tundra_ballimere_lake", "name": "Ballimere Lake", "polygon": [[62,-192], [192,-192], [192,-26], [50,-26], [50,-55], [52,-104], [62,-104]], "music": "galar/wild_area" },
+    { "key": "tundra_giants_foot", "name": "Giant's Foot", "polygon": [[76,-26], [192,-26], [192,80], [76,80]], "music": "galar/wild_area" },
+    { "key": "tundra_three_point_pass", "name": "Three-Point Pass", "polygon": [[-16,80], [28,80], [28,192], [-16,192]], "music": "galar/route1" },
+    { "key": "tundra_frigid_sea", "name": "Frigid Sea", "polygon": [[28,80], [192,80], [192,192], [28,192]], "music": "galar/wild_area" },
+    // A hill over the lake, and the three caves under the land over them, listed last so that they are their own
+    { "key": "tundra_dyna_tree_hill", "name": "Dyna Tree Hill", "polygon": [[112,-82], [153,-82], [153,-42], [112,-42]], "minY": 10, "music": "galar/wild_area" },
+    { "key": "tundra_tunnel_to_the_top", "name": "Tunnel to the Top", "polygon": [[-108,-129], [-65,-129], [-65,-108], [-90,-107], [-98,-109], [-108,-109]], "minY": 27, "maxY": 37, "music": "galar/route1" },
+    { "key": "tundra_lakeside_cave", "name": "Lakeside Cave", "polygon": [[84,-37], [112,-37], [112,-16], [84,-16]], "minY": 6, "maxY": 14.6, "music": "galar/route1" },
+    { "key": "tundra_roaring_sea_caves", "name": "Roaring-Sea Caves", "polygon": [[104,68], [134,68], [134,92], [104,92]], "minY": 4, "maxY": 14, "music": "galar/route1" }
+  ],
+  "maps": [
+    { "name": "CrownTundra", "areas": ["tundra_slippery_slope", "tundra_freezington", "tundra_frostpoint_field", "tundra_giants_bed", "tundra_old_cemetery", "tundra_snowslide_slope", "tundra_path_to_the_peak", "tundra_crown_shrine", "tundra_ballimere_lake", "tundra_giants_foot", "tundra_three_point_pass", "tundra_frigid_sea", "tundra_dyna_tree_hill", "tundra_tunnel_to_the_top", "tundra_lakeside_cave", "tundra_roaring_sea_caves"] }
+  ]
+}

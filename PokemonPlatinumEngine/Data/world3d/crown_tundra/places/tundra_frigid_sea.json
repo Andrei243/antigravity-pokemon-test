@@ -1,0 +1,43 @@
+{
+  // The Frigid Sea (plan 33 · GL9): a fjord with ice on it and no way out, its grey shore walked from the caves in the east to Three-Point Pass
+  // in the west. The water is the Rotom Bike's. Our own place.
+  "markers": [
+    { "name": "frigid_shore", "at": [72, 2.31, 106], "yaw": 0 }
+  ],
+  "zones": [
+    {
+      "name": "frigid_shore",
+      "polygon": [[36, 100], [98, 100], [96, 108], [60, 111], [36, 112]],
+      "minY": 0.2, "maxY": 6,
+      "slots": [
+        { "species": "Spheal", "minLevel": 62, "maxLevel": 64, "weight": 16 },
+        { "species": "Sealeo", "minLevel": 64, "maxLevel": 66, "weight": 8 },
+        { "species": "Walrein", "minLevel": 67, "maxLevel": 68, "weight": 2 },
+        { "species": "Pincurchin", "minLevel": 62, "maxLevel": 64, "weight": 12 },
+        { "species": "Eiscue", "minLevel": 63, "maxLevel": 65, "weight": 8 },
+        { "species": "Shuckle", "minLevel": 62, "maxLevel": 64, "weight": 6 },
+        { "species": "Delibird", "minLevel": 62, "maxLevel": 64, "weight": 8 }
+      ],
+      "density": 2, "cap": 4
+    },
+    {
+      "name": "frigid_water",
+      "polygon": [[50, 124], [138, 122], [140, 142], [50, 144]],
+      "minY": -6, "maxY": 1,
+      "slots": [
+        { "species": "Magikarp", "minLevel": 62, "maxLevel": 63, "weight": 14 },
+        { "species": "Gyarados", "minLevel": 65, "maxLevel": 67, "weight": 4 },
+        { "species": "Lapras", "minLevel": 65, "maxLevel": 67, "weight": 4 },
+        { "species": "Basculin", "minLevel": 62, "maxLevel": 64, "weight": 14 },
+        { "species": "Dhelmise", "minLevel": 65, "maxLevel": 67, "weight": 2, "weather": ["Fog"] },
+        { "species": "Relicanth", "minLevel": 64, "maxLevel": 66, "weight": 4 },
+        { "species": "Dratini", "minLevel": 63, "maxLevel": 65, "weight": 3 }
+      ],
+      "density": 1, "cap": 4
+    }
+  ],
+  "people": [
+    { "name": "tundra_morgan", "at": [60, 2.18, 107], "yaw": 20, "trainer": "galar_fisherman_morgan", "lines": ["Nothing's bitten all day but the cold. You'll do!", "You've got more bite than the whole fjord."], "sight": {"length": 8, "angle": 50} },
+    { "name": "frigid_woman", "at": [88, 2.6, 108], "yaw": 330, "look": "lady", "displayName": "Woman", "lines": ["There's a Lapras out by the big ice. It comes in when somebody sings. I only know one song, and it's heard it."] }
+  ]
+}

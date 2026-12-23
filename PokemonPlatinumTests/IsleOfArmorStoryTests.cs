@@ -158,7 +158,8 @@ public class IsleOfArmorStoryTests
         Assert.Equal(14, g.Count);
         g.Mustard();
         Assert.Equal(15, g.Count);
-        Assert.Equal("galarFree", Next());
+        // (and then the line to the Crown Tundra, plan 33 · GL9)
+        Assert.Equal("galarTundraTrain", Next());
 
         // The second cub and the other tower: both styles in one game
         Assert.NotNull(g.Holds("Kubfu"));

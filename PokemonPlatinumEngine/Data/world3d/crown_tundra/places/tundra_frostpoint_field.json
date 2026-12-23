@@ -1,0 +1,77 @@
+{
+  // Frostpoint Field (plan 33 · GL9): the open snowfield north of Freezington. A sealed temple of ice stands at its west, a way at the
+  // east goes down into the Giant's Bed, and the slope to the mountain begins at its north. Our own place.
+  // Scripts: Data/scripts/tundra_frostpoint_field.txt
+  "markers": [
+    { "name": "frostpoint_south", "at": [-100, 16.08, 38], "yaw": 180 },
+    { "name": "frostpoint_middle", "at": [-100, 14.21, 6], "yaw": 180 },
+    { "name": "frostpoint_temple", "at": [-138, 14.54, 6], "yaw": 180 }
+  ],
+  "triggers": [
+    { "name": "the_ice_temple", "cylinder": {"at": [-138, 1.6], "radius": 1.6, "bottom": 13.5, "top": 18.5}, "script": "TheTemple" }
+  ],
+  "solids": [
+    { "name": "the Iceberg Ruins 2", "min": [-143.4, 14.51, -14.4], "max": [-132.6, 20.91, -3.6] }
+  ],
+  "monuments": [
+    { "name": "the Iceberg Ruins 2", "kind": "titanTemple", "min": [-144, 14.51, -15], "max": [-132, 22.51, -3] }
+  ],
+  "zones": [
+    {
+      "name": "snowfield_west",
+      "polygon": [[-150, -26], [-116, -28], [-112, -2], [-126, 8], [-124, 24], [-114, 40], [-152, 42]],
+      "minY": 11, "maxY": 20,
+      "slots": [
+        { "species": "Snover", "minLevel": 62, "maxLevel": 64, "weight": 16 },
+        { "species": "Abomasnow", "minLevel": 65, "maxLevel": 67, "weight": 5 },
+        { "species": "Snorunt", "minLevel": 62, "maxLevel": 64, "weight": 14 },
+        { "species": "Glalie", "minLevel": 65, "maxLevel": 67, "weight": 5 },
+        { "species": "Bergmite", "minLevel": 62, "maxLevel": 64, "weight": 12 },
+        { "species": "Spheal", "minLevel": 62, "maxLevel": 64, "weight": 12 },
+        { "species": "Vanillite", "minLevel": 62, "maxLevel": 64, "weight": 10 },
+        { "species": "Cryogonal", "minLevel": 64, "maxLevel": 66, "weight": 4, "weather": ["Snow", "HeavySnow", "Blizzard"] },
+        { "species": "Froslass", "minLevel": 65, "maxLevel": 67, "weight": 3, "time": "Night" }
+      ],
+      "density": 2, "cap": 6
+    },
+    {
+      "name": "snowfield_east",
+      "polygon": [[-92, -28], [-52, -28], [-52, -6], [-92, -4], [-94, 14], [-54, 14], [-54, 40], [-92, 40]],
+      "minY": 10, "maxY": 20,
+      "slots": [
+        { "species": "Darumaka-Galar", "minLevel": 62, "maxLevel": 64, "weight": 14 },
+        { "species": "Snom", "minLevel": 62, "maxLevel": 64, "weight": 12, "time": "Night" },
+        { "species": "Sneasel", "minLevel": 63, "maxLevel": 65, "weight": 10, "time": "Night" },
+        { "species": "Cubchoo", "minLevel": 62, "maxLevel": 64, "weight": 14 },
+        { "species": "Absol", "minLevel": 64, "maxLevel": 66, "weight": 4 },
+        { "species": "Eevee", "minLevel": 62, "maxLevel": 64, "weight": 4 },
+        { "species": "Riolu", "minLevel": 62, "maxLevel": 64, "weight": 6 },
+        { "species": "Mr. Mime-Galar", "minLevel": 64, "maxLevel": 66, "weight": 5 },
+        { "species": "Piloswine", "minLevel": 64, "maxLevel": 66, "weight": 6 }
+      ],
+      "rustle": [
+        { "species": "Mime Jr.", "minLevel": 62, "maxLevel": 62, "weight": 8 },
+        { "species": "Cleffa", "minLevel": 62, "maxLevel": 62, "weight": 6 },
+        { "species": "Snom", "minLevel": 62, "maxLevel": 64, "weight": 10 }
+      ],
+      "density": 2, "cap": 6
+    }
+  ],
+  "people": [
+    { "name": "tundra_lowri", "at": [-103, 15.22, 24], "yaw": 20, "trainer": "galar_picnicker_lowri", "lines": ["Lunch froze. The flask froze. My Pokémon didn't! Come on, let's keep warm!", "Now that was hot. Have a frozen sandwich."], "sight": {"length": 8, "angle": 50} },
+    { "name": "frostpoint_researcher", "at": [-128, 14.39, 6], "yaw": 250, "look": "scientist", "displayName": "Researcher", "lines": ["The hollows over the door are a pattern, not a decoration. Somebody wanted the right visitor to know what to do. I am not the right visitor."] }
+  ],
+  "trees": [
+    { "at": [-146, 30], "kind": "pine", "size": 1.2 },
+    { "at": [-118, 38], "kind": "pine", "size": 1 },
+    { "at": [-80, 34], "kind": "pine", "size": 1.1 },
+    { "at": [-60, 28], "kind": "pine", "size": 1 },
+    { "at": [-86, -24], "kind": "pine", "size": 1.2 },
+    { "at": [-62, -20], "kind": "pine", "size": 1.1 },
+    { "at": [-148, -24], "kind": "pine", "size": 1.2 },
+    { "at": [-112, -22], "kind": "pine", "size": 1 }
+  ],
+  "groves": [
+    { "name": "a stand of pines in the snowfield", "polygon": [[-80, -26], [-60, -26], [-58, -10], [-78, -8]], "spacing": 6, "fill": 0.5, "pines": 1, "size": [0.8, 1.2], "seed": 1221 }
+  ]
+}

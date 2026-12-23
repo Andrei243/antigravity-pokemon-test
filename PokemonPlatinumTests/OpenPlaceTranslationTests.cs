@@ -40,6 +40,7 @@ public sealed class OpenPlaceTranslationTests : IDisposable
 
     [Theory]
     [InlineData("carpathia")]
+    [InlineData("crown_tundra")]
     [InlineData("galar")]
     [InlineData("isle_of_armor")]
     [InlineData("kitakami")]
