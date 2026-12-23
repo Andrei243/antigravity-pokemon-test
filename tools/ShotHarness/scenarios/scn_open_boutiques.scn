@@ -16,8 +16,8 @@ wait 4
 shot wd7c_2_motostoke_counter
 newgame
 time day 2026-06-15
-at3 Paldea -27 12 -319 225
-look 215 16 9
+at3 Paldea -29 12 -321 225
+look 222 12 5
 wait 3
 shot wd7c_3_mesagoza_front
 at Mesagoza_Boutique 6 11 up
