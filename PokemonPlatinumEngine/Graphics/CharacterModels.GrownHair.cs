@@ -542,8 +542,8 @@ internal static partial class CharacterModels
                 // onto a short stiff peak in the band's colour, whose edge shows under it; a button in the same colour on top
                 var tilt = Pitch(0.1f);
                 m.Ellipsoid(C + new Vector3(0, 0.56f, -0.04f) * R, new Vector3(1.1f, 0.46f, 1.2f) * R, s.HatColor, HumanBones.Head, 0f, Cloth, tilt);
-                m.Ellipsoid(C + new Vector3(0, 0.44f, 0.66f) * R, new Vector3(0.86f, 0.26f, 0.6f) * R, s.HatColor, HumanBones.Head, 0.22f * R, Cloth, Pitch(0.3f));
-                Brim(m, f, H + new Vector3(0, 0.44f, 0.9f) * R, 0.72f, 0.46f, s.HatBand, Pitch(0.3f), Cloth, 0.03f);
+                m.Ellipsoid(C + new Vector3(0, 0.5f, 0.66f) * R, new Vector3(0.86f, 0.24f, 0.6f) * R, s.HatColor, HumanBones.Head, 0.22f * R, Cloth, Pitch(0.3f));
+                Brim(m, f, H + new Vector3(0, 0.53f, 0.92f) * R, 0.72f, 0.46f, s.HatBand, Pitch(0.3f), Cloth, 0.03f);
                 m.Ellipsoid(C + new Vector3(0, 1.01f, -0.06f) * R, new Vector3(0.12f, Math.Max(0.08f, thin / R), 0.12f) * R, s.HatBand, HumanBones.Head, 0f, Cloth, tilt);
                 break;
             }
