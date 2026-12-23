@@ -1,0 +1,79 @@
+{
+  "displayName": {
+    "en": [
+      "Max Lair"
+    ],
+    "text": [
+      "Max Lair"
+    ]
+  },
+  "people": {
+    "lair_desk": {
+      "name": {
+        "en": [
+          "Scientist"
+        ],
+        "text": [
+          "Cercetător"
+        ]
+      }
+    },
+    "peonia_in_lair": {
+      "name": {
+        "en": [
+          "Peonia"
+        ],
+        "text": [
+          "Peonia"
+        ]
+      }
+    },
+    "dynite_trader": {
+      "name": {
+        "en": [
+          "Ore Trader"
+        ],
+        "text": [
+          "Negustor de minereu"
+        ]
+      }
+    },
+    "lair_raider_ada": {
+      "name": {
+        "en": [
+          "Ada"
+        ],
+        "text": [
+          "Ada"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Never pick the den nobody else wants. I did once. It was a Copperajah. It sat down."
+        ],
+        "text": [
+          "Să nu alegi niciodată vizuina pe care n-o vrea nimeni. Eu am ales-o o dată. Era un Copperajah. S-a așezat."
+        ]
+      }
+    },
+    "lair_raider_ellis": {
+      "name": {
+        "en": [
+          "Ellis"
+        ],
+        "text": [
+          "Ellis"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "One goes down with a stranger and comes up with a friend. It is not always the same stranger."
+        ],
+        "text": [
+          "Cobori cu un străin și urci cu un prieten. Nu e mereu același străin."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

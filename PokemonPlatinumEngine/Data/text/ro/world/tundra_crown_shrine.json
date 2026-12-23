@@ -1,0 +1,55 @@
+{
+  "people": {
+    "calyrex_shrine": {
+      "name": {
+        "en": [
+          "Calyrex"
+        ],
+        "text": [
+          "Calyrex"
+        ]
+      }
+    },
+    "glastrier_shrine": {
+      "name": {
+        "en": [
+          "Glastrier"
+        ],
+        "text": [
+          "Glastrier"
+        ]
+      }
+    },
+    "spectrier_shrine": {
+      "name": {
+        "en": [
+          "Spectrier"
+        ],
+        "text": [
+          "Spectrier"
+        ]
+      }
+    },
+    "ice_rider_shrine": {
+      "name": {
+        "en": [
+          "Calyrex"
+        ],
+        "text": [
+          "Calyrex"
+        ]
+      }
+    },
+    "shadow_rider_shrine": {
+      "name": {
+        "en": [
+          "Calyrex"
+        ],
+        "text": [
+          "Calyrex"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

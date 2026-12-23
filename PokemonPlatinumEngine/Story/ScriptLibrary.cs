@@ -208,7 +208,10 @@ public sealed class ScriptLibrary
     public IReadOnlySet<string> VariablesWritten => All.SelectMany(s => s.Everything())
         .Where(i => i.Op is Op.SetVar or Op.AddVar or Op.Request)
         // (a request's step is kept in a variable of its own, plan 12 · Q21)
-        .Select(i => i.Op == Op.Request ? Requests.Variable(i.Name) : i.Name).ToHashSet(StringComparer.Ordinal);
+        .Select(i => i.Op == Op.Request ? Requests.Variable(i.Name) : i.Name)
+        // (and an adventure of the Max Lair's counts itself and its ore, plan 33 · GL9)
+        .Concat(All.SelectMany(s => s.Everything()).Where(i => i.Op == Op.Adventure && i.Name is ("take" or "ore"))
+            .Select(i => i.Name == "take" ? ScriptRunner.LairBegunVariable : ScriptRunner.DyniteVariable)).ToHashSet(StringComparer.Ordinal);
 
     /// <summary>The variables any script asks about, the game's own left out.</summary>
     public IReadOnlySet<string> VariablesRead => All.SelectMany(s => s.Everything())

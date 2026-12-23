@@ -89,6 +89,46 @@
           "Yamper își scutură zăpada de pe spinare pe a ta."
         ]
       }
+    },
+    "calyrex_square": {
+      "name": {
+        "en": [
+          "Calyrex"
+        ],
+        "text": [
+          "Calyrex"
+        ]
+      }
+    },
+    "peony_square": {
+      "name": {
+        "en": [
+          "Peony"
+        ],
+        "text": [
+          "Peony"
+        ]
+      }
+    },
+    "glastrier_square": {
+      "name": {
+        "en": [
+          "Glastrier"
+        ],
+        "text": [
+          "Glastrier"
+        ]
+      }
+    },
+    "spectrier_square": {
+      "name": {
+        "en": [
+          "Spectrier"
+        ],
+        "text": [
+          "Spectrier"
+        ]
+      }
     }
   },
   "signs": {}

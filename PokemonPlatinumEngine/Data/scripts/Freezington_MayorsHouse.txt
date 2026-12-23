@@ -13,7 +13,7 @@ label Plain
   end
 label TheBook
   scene "The book of the king"
-  speaker "Mayor"
+  speaker freezington_mayor "Mayor"
   say "Calyrex? Say that again. ...That's the name in my grandfather's book. Nobody's said it out loud in this house since he did."
   text "The mayor took down a book with a cracked green cover, and turned to a page with a carrot pressed in it."
   say "\"Would you call the king's steed, grow it a carrot. Sow in ground that is all ice, and the carrot is white, and so is what comes for it.\""
@@ -26,11 +26,11 @@ label TheBook
   endscene
   end
 label Sow
-  speaker "Mayor"
+  speaker freezington_mayor "Mayor"
   say "White carrot, up on Snowslide Slope. Black carrot, by the cemetery wall. One packet. I'd not sleep for choosing, myself."
   end
 label TheSecondPacket
-  speaker "Mayor"
+  speaker freezington_mayor "Mayor"
   say "The turnips! Have you seen the turnips? They've come up the size of footstools! Forty people, and every one of them said thank you to the statue this morning."
   say "And look what was behind the book, once I'd dusted. A second packet. Stuck to the first one's jam, I shouldn't wonder."
   say "There's one strip of ground you never sowed. It'd be a pity to leave the other horse wondering."
@@ -44,7 +44,7 @@ script MayorsWife
   face mayors_wife player
   if var VAR_GALAR_CALYREX != 5 goto Plain
   scene "The reins"
-  speaker "Mayor's Wife"
+  speaker freezington_mayors_wife "Mayor's Wife"
   say "Horsehair? Let's see. Oh, that's never off a Mudsdale. It's warm. No, it's cold. Well, it's something."
   say "And you want it braided, with the petal worked in. He pointed at my door, did he? I'm the only one here who can do a six-strand. Sit down."
   text "She braided the hair and the petal without looking at her hands, and stirred the soup with her elbow."

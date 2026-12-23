@@ -65,7 +65,7 @@
     { "key": "armor_honeycalm_island", "about": "One great tree on an islet to the south-west, humming." },
     { "key": "armor_brawlers_cave", "about": "The way under the ridge from Challenge Beach to Loop Lagoon." },
     { "key": "armor_warm_up_tunnel", "about": "A warm tunnel from the forest to the desert, where the big mushrooms grow." },
-    { "key": "tundra_slippery_slope", "about": "The foot of the Crown Tundra, with its station and the shut doors of the Max Lair." },
+    { "key": "tundra_slippery_slope", "about": "The foot of the Crown Tundra, with its station and the doors of the Max Lair." },
     { "key": "tundra_freezington", "flag": "FLAG_FIRST_ARRIVAL_TUNDRA_FREEZINGTON", "about": "A village of log houses round an old wooden king, on a shelf over the slope." },
     { "key": "tundra_frostpoint_field", "about": "A wide field of snow, with a temple of ice nobody has ever opened." },
     { "key": "tundra_giants_bed", "about": "A green valley with stones like a hand. Two sealed temples stand in it." },

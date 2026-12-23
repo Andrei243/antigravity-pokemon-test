@@ -1,0 +1,23 @@
+{
+  "displayName": {
+    "en": [
+      "Iron Ruins"
+    ],
+    "text": [
+      "Iron Ruins"
+    ]
+  },
+  "people": {
+    "registeel_hall": {
+      "name": {
+        "en": [
+          "Registeel"
+        ],
+        "text": [
+          "Registeel"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

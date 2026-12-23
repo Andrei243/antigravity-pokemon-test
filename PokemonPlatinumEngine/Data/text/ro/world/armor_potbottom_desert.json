@@ -45,6 +45,16 @@
           "Nisipul ține căldura soarelui mult după ce se întunecă. Dormim aici înaintea unei încercări. E cel mai bun somn de pe insulă."
         ]
       }
+    },
+    "moltres_desert": {
+      "name": {
+        "en": [
+          "Moltres"
+        ],
+        "text": [
+          "Moltres"
+        ]
+      }
     }
   },
   "signs": {}

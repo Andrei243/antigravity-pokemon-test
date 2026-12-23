@@ -91,6 +91,16 @@
           "Ceva cu șase picioare a trecut în fugă pe lângă mine pe întuneric, numai copite și niciun călăreț. Mama zice patru picioare. Eu le-am numărat."
         ]
       }
+    },
+    "virizion_bed": {
+      "name": {
+        "en": [
+          "Virizion"
+        ],
+        "text": [
+          "Virizion"
+        ]
+      }
     }
   },
   "signs": {}

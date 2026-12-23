@@ -17,6 +17,16 @@
           "Le mătur de frunze. Nu e niciun copac cale de un kilometru, dar mereu sunt frunze. Eu nu mai întreb."
         ]
       }
+    },
+    "spectrier_field": {
+      "name": {
+        "en": [
+          "Spectrier"
+        ],
+        "text": [
+          "Spectrier"
+        ]
+      }
     }
   },
   "signs": {}

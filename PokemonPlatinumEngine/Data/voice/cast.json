@@ -740,6 +740,10 @@
       "note": "first spoken at viridian_trainer_house_b1f.txt(24)",
       "provisional": true
     },
+    "calyrex": {
+      "note": "first spoken at tundra_freezington.txt: the old king of the Crown Tundra, small, courtly, unhurried, dry; through Peony's mouth at first",
+      "provisional": true
+    },
     "cameraman": {
       "note": "first spoken at Route212GateToHearthomeCity.txt(13)",
       "brief": {
@@ -5150,6 +5154,14 @@
     },
     "fossil_seller": {
       "note": "first spoken at AkalaRoute8_FossilCenter.txt(44)",
+      "provisional": true
+    },
+    "freezington_mayor": {
+      "note": "first spoken at Freezington_MayorsHouse.txt",
+      "provisional": true
+    },
+    "freezington_mayors_wife": {
+      "note": "first spoken at Freezington_MayorsHouse.txt",
       "provisional": true
     },
     "frieda": {
@@ -10273,16 +10285,16 @@
       "note": "first spoken at AreaZero.txt(68)",
       "provisional": true
     },
-    "perrin": {
-      "note": "first spoken at kitakami_timeless_woods.txt(7)",
-      "provisional": true
-    },
     "peonia": {
       "note": "first spoken at tundra_slippery_slope.txt(17): Peony's daughter, sixteen, dry, tired of being toured",
       "provisional": true
     },
     "peony": {
       "note": "first spoken at Freezington_PeonysLodge.txt(13): the tour's father, loud, warm, a shout to every sentence",
+      "provisional": true
+    },
+    "perrin": {
+      "note": "first spoken at kitakami_timeless_woods.txt(7)",
       "provisional": true
     },
     "petrel": {
@@ -12156,6 +12168,7 @@
     "Byron": "byron",
     "Caitlin": "caitlin",
     "Cal": "cal",
+    "Calyrex": "calyrex",
     "Cameraman": "cameraman",
     "Camerawoman": "camerawoman",
     "Cameron": "cameron",
@@ -12570,9 +12583,9 @@
     "Pavel": "pavel",
     "Paxton": "paxton",
     "Penny": "penny",
-    "Perrin": "perrin",
     "Peonia": "peonia",
     "Peony": "peony",
+    "Perrin": "perrin",
     "Petrel": "petrel",
     "Pharmacist": "pharmacist",
     "Philibert": "philibert",

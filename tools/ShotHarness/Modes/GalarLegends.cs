@@ -87,7 +87,7 @@ partial class Harness
             game.LocationSign.Hide();
             for (int f = 0; f < 300 && !engine.ScriptRunning; f++)
             {
-                InputManager.Feed(ActionFrame.Stick((int)(Math.Sin(yaw) * 120), (int)(Math.Cos(yaw) * 120)));
+                InputManager.Feed(ActionFrame.Stick((sbyte)(Math.Sin(yaw) * 120), (sbyte)(Math.Cos(yaw) * 120)));
                 Frames(1);
             }
             InputManager.Feed(null);

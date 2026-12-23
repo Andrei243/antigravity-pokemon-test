@@ -11,7 +11,7 @@ script Desk
   speaker "Scientist"
   adventure legend
   if var VAR_GALAR_LAIR_BEGUN == 0 goto First
-  say "Welcome back. The needles have been jumping all morning. Whatever's at the bottom today, it's the size and shape of a {species:VAR_GALAR_LAIR_LEGEND}."
+  say "Welcome back. The needles have been jumping all morning. Whatever's at the bottom today, it has the size and shape of {species:VAR_GALAR_LAIR_LEGEND}."
   choose "What shall it be?" "A Dynamax Adventure" "How does it work?" "Not today"
   if result == 0 goto Start
   if result == 1 goto How
@@ -67,6 +67,7 @@ label Down
 
 # The way down, from the lift to the haul: three choices of two dens, the legend, and what is kept
 script WayDown
+  speaker none
 label Next
   adventure next
   if result == 0 goto Up
@@ -79,7 +80,7 @@ label Next
 label Right
   adventure enter 2
 label Den
-  text "The den opened out, and a {species:VAR_GALAR_LAIR_BOSS} raised its head until it touched the roof!"
+  text "The den opened out. {species:VAR_GALAR_LAIR_BOSS} raised its head, and its head touched the roof!"
   adventure fight
   if lost goto Thrown
   text "It shrank back to its own size and lay blinking. A ball was thrown, and the {species:VAR_GALAR_LAIR_BOSS} was caught."
@@ -91,7 +92,7 @@ label Den
 label Bottom
   adventure enter 1
   text "There were no more ways. There was one hall, with a lake of red light in it, and somebody standing in the middle who had been asleep since before there were names."
-  text "It was a {species:VAR_GALAR_LAIR_BOSS}, and it was awake now!"
+  text "It was {species:VAR_GALAR_LAIR_BOSS}, and it was awake now!"
   adventure fight
   if lost goto Thrown
   text "The red light went out. In the quiet, a ball rocked three times, and the {species:VAR_GALAR_LAIR_BOSS} was caught!"
