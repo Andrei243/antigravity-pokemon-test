@@ -1,238 +1,170 @@
 # Cresselia sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/cresselia.py -- <the export's Cresselia.glb> <out.glb>
 #
-# From the references: a swan of the moon floating with no legs. A smooth teardrop of a body, pale blue above and pale
-# gold beneath, drawn out behind into a long flat pointed tail (blue on top, gold under); a slender neck rising in an S
-# from the body's front, gold down its front, to a small head whose face is gold and runs forward into a long sharp
-# beak. Behind the head stands the great gold crescent, its back curving round behind the skull, its upper horn rising
-# over the head and bending forward, its lower horn coming down under the chin; a magenta cap fills the crescent's
-# hollow over the back of the head, and the small eye, pink with a dark upper lid, sits under it. On the chest two
-# small arms folded forward: a magenta bud at each shoulder with a gold petal under it. The wings are rings of pink
-# light: a great loop on each side sweeping up and back, a smaller loop dipping forward under the right arm and one
-# dipping back under the left (so the side view shows the pictures' three); each a broad band, open in the middle,
-# its rim a deeper pink and its middle pale. The bands' planes are tilted so their faces show from the game's front
-# three-quarter and from behind.
-# Bones: root 0; body (0, 0, 0.262); head (0, -0.163, 0.604); wingL (-0.07, 0.02, 0.272), wingR (0.07, 0.02, 0.272).
+# From the 3D picture: the moon as a swan. A full breast and a body that runs out behind into one long flat point, blue
+# above and gold beneath; a slender neck in one curve, gold down its front; a small golden face with a sharp beak under a
+# magenta cap, set in the hollow of a great golden moon: a shell behind the head with three horns, one high over the crown
+# and one forward and down past either cheek. Two magenta petals fold over the breast. Three veils of light: one great
+# loop from flank to flank that rises behind the back, and a pointed one out and down from either side, each a broad band
+# of white, rose and deep rose round an open heart.
+# (Measured on the picture: were the high veil one of a pair its fellow would show over the neck; and the two lower horns
+# of the moon stand at one height, a hand's breadth out to either side.)
+#
+# Place is dialga.py's. The export's joints: body (0, 0, 0.262), head (0, -0.163, 0.604), wings (+-0.07, 0.02, 0.272).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, blade, sheet, srgb, inside, smoothstep, unit, eye_look, polygon, args,
-                       outward, hull)
+from sculptkit import Kit, ell, tube, blade, sheet, srgb, inside, smoothstep, unit, spline, polygon, eye_look, outward, sibling, args
 
-src, out = args()
-k = Kit(src, coat="fur")
+Place = sibling("dialga").Place
 
-BLUE, GOLD, MAGENTA = "#96BEEA", "#F4D58E", "#C25F96"
-DEEP, PALE = "#F09AC0", "#FBD3E6"
-INKH = "#3A1630"
+BLUE, GOLD, GOLD2, MAGENTA, MAGENTA2 = "#86B9EE", "#F3D980", "#D4B765", "#C76DA6", "#A9558C"
+LIGHT = ("#FFF4FB", "#FBCFE8", "#F09ACD", "#FCE0F2")                                    # a veil's bands, from its rim to its heart
+INK, IRIS = "#6B2A3C", "#D660A8"
 
-# --- the frame ---------------------------------------------------------------------------------------------------------
-BODY_C = np.array([0.0, 0.0, 0.245])
-BODY_R = np.array([0.112, 0.175, 0.112])
-HEAD_C = np.array([0.0, -0.19, 0.63])
-HEAD_R = np.array([0.062, 0.074, 0.074])
-NECK = [(0.0, -0.06, 0.29), (0.0, -0.105, 0.37), (0.0, -0.098, 0.45), (0.0, -0.125, 0.53), (0.0, -0.17, 0.6)]
-NECK_R = [0.092, 0.054, 0.036, 0.033, 0.04]
-# the crescent's middle line in y, z (from the lower horn jutting forward under the chin, round behind the head, to
-# the upper horn hooked forward over the face)
-CRESCENT = [(-0.235, 0.46), (-0.185, 0.52), (-0.125, 0.6), (-0.096, 0.71), (-0.12, 0.82), (-0.195, 0.9),
-            (-0.29, 0.925)]
-CRES_RAD = [0.006, 0.02, 0.038, 0.048, 0.04, 0.024, 0.005]        # across the band, in its own plane
-CRES_X = [0.012, 0.024, 0.038, 0.044, 0.038, 0.024, 0.01]        # its half thickness from side to side
-# The head and everything on it grown together about the skull's middle; the crescent a little less
-HEAD_GROW, CRES_GROW = 1.2, 1.12
-HEAD_R = HEAD_R * HEAD_GROW
-_hc = np.array([HEAD_C[1], HEAD_C[2]])
-CRESCENT = [tuple(_hc + (np.array(p) - _hc) * CRES_GROW) for p in CRESCENT]
-CRES_RAD = [r * 1.1 for r in CRES_RAD]
-CRES_X = [r * 1.1 for r in CRES_X]
+BODY = (np.array([0, 0.01, 0.335]), np.array([0.13, 0.165, 0.118]))
+NECK = [(0, -0.055, 0.39), (0, -0.112, 0.475), (-0.003, -0.133, 0.56), (-0.01, -0.158, 0.645), (-0.014, -0.18, 0.7)]
+NECK_R = [0.096, 0.058, 0.041, 0.036, 0.036]
+TAIL = [(0.0, 0.09, 0.355), (0.01, 0.22, 0.35), (0.04, 0.36, 0.338), (0.075, 0.49, 0.33)]
+HEAD = dict(c=(-0.014, -0.185, 0.725), g=1.24, yaw=-20.0, pitch=0.0)
 
 
-def on_head(*p):
-    """A point given as it was on the smaller head, moved out with the grown head."""
-    return tuple(HEAD_C + (np.array(p, float) - HEAD_C) * HEAD_GROW)
+def add_body(k):
+    def swan(V):
+        """Full before, drawn out behind."""
+        V = V.copy(); t = np.clip(V[:, 1], 0, 1); s = 1 - 0.34 * t ** 1.5
+        V[:, 0] *= s; V[:, 2] = V[:, 2] * s + 0.12 * t
+        return V
+    k.add("body", ell(*BODY, deform=swan, sub=5), BLUE, "body")
+    k.add("tail", blade(TAIL, [0.092, 0.066, 0.036, 0.004], (0, 0, 1), 0.58), BLUE, "body")
+    k.add("root", tube(NECK[:3], NECK_R[:3], seg=22), BLUE, "body")
+    k.add("neck", tube(NECK[2:], NECK_R[2:], seg=22), BLUE, "head")
+    # the gold: the breast's and belly's front, the tail's underside, the neck's front
+    c, r = BODY
+    k.paint(lambda P: inside(0.5 - ((P - c) / r / np.linalg.norm((P - c) / r, axis=1)[:, None]) @ unit(0, -0.72, -0.7), 0.02) * inside(P[:, 2] - 0.42, 0.01), GOLD, on=["body", "root"])
+    L = spline(TAIL, n=60)
+    k.paint(lambda P: inside(P[:, 2] - np.interp(P[:, 1], L[:, 1], L[:, 2]) + 0.012, 0.003) * inside(0.155 - P[:, 1], 0.003), GOLD, on=["tail", "body"])
+    N = spline(NECK, n=120)
+    def front(P):
+        j = np.concatenate([((P[a:a + 4000, None] - N[None]) ** 2).sum(2).argmin(1) for a in range(0, len(P), 4000)]); d = P - N[j]
+        return inside(0.66 + d[:, 1] / (np.linalg.norm(d, axis=1) + 1e-9), 0.03) * inside(0.31 - P[:, 2], 0.004) * inside(np.linalg.norm(d, axis=1) - 0.12, 0.004)
+    k.paint(front, GOLD, on=["root", "neck", "body"])
+    # the two petals folded over the breast
+    sh = dict(fuse=False, mirror=True, surface="skin")
+    q = np.linspace(0, 1, 15)
+    k.add("petal", blade(spline([(0.006, -0.142, 0.446), (0.05, -0.15, 0.404), (0.092, -0.112, 0.348), (0.116, -0.05, 0.305), (0.122, -0.005, 0.285)], n=15), 0.049 * np.sin(math.pi * np.clip(q * 0.94 + 0.05, 0, 1)) ** 0.62, unit(0.72, -0.68, 0.12), 0.5), MAGENTA, "body", **sh)
 
 
-def spline(pts, per=10):
-    pts = np.array(pts, float)
-    ext = np.vstack([2 * pts[0] - pts[1], pts, 2 * pts[-1] - pts[-2]])
-    C, S = [], []
-    for i in range(len(pts) - 1):
-        p0, p1, p2, p3 = ext[i], ext[i + 1], ext[i + 2], ext[i + 3]
-        for j in range(per):
-            t = j / per
-            C.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
-                            + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
-            S.append(i + t)
-    C.append(pts[-1]); S.append(len(pts) - 1)
-    return np.array(C), np.array(S)
+# ---- the head and its moon ---------------------------------------------------------------------------------------------------
+SKULL = (np.array([0, -0.004, 0.0]), np.array([0.05, 0.06, 0.056]))
+HORNS = [np.array(p) for p in ((0.0, -0.055, 0.225), (0.142, -0.112, -0.098), (-0.142, -0.112, -0.098))]
+SIDES = [np.array(p) for p in ((0.063, -0.008, 0.045), (0.0, 0.03, -0.085), (-0.063, -0.008, 0.045))]           # where the rim runs between two horns
+BACK = np.array([0, 0.112, 0.045])
 
 
-def on_ell(c, r, d):
-    d = unit(*d)
-    s = 1 / math.sqrt(((d / r) ** 2).sum())
-    p = np.array(c) + d * s
-    n = (p - c) / np.array(r) ** 2
-    return p, n / np.linalg.norm(n)
+def add_head(k):
+    h = Place(k, **HEAD)
+    h.add("skull", ell(*SKULL), GOLD)
+    h.add("beak", tube([(0, -0.03, -0.012), (0, -0.075, -0.028), (0, -0.115, -0.05), (0, -0.15, -0.073)], [0.043, 0.03, 0.017, 0.003]), GOLD)
+    h.add("cap", outward(ell((0, -0.02, 0.036), (0.045, 0.062, 0.046), rot=(38, 0, 0))), MAGENTA, fuse=False, surface="skin")
+    # the moon: a shell whose rim runs from horn to horn, each side a hollow curve, thick at the back, thin at the rim
+    E = []
+    for i in range(3):
+        a, b, m = HORNS[i], HORNS[(i + 1) % 3], SIDES[i]
+        t = np.linspace(0, 1, 16, endpoint=False)[:, None]; q = (m - 0.25 * (a + b)) * 2
+        E.append((1 - t) ** 2 * a + 2 * t * (1 - t) * q + t ** 2 * b)
+    E = np.concatenate(E); n = len(E); rows = 13
+    def shell(depth):
+        R = []
+        for t in np.linspace(0.06, 1, rows):
+            P = BACK + (E - BACK) * np.array([math.sin(t * math.pi / 2), 1 - math.cos(t * math.pi / 2), math.sin(t * math.pi / 2)])       # round as a bowl
+            o = P - np.array([0, -0.05, 0.0]); o /= np.linalg.norm(o, axis=1, keepdims=True)
+            R.append(P - o * (depth * (1 - t ** 2.2) + 0.004 * (depth > 0)))
+        return np.concatenate(R)
+    A, B = shell(0.0), shell(0.03); V = np.concatenate([A, B]); m = len(A); F = []
+    for i in range(rows - 1):
+        for j in range(n):
+            p = [i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j]
+            F += [p, [m + q for q in p[::-1]]]
+    F += [[(rows - 1) * n + j, (rows - 1) * n + (j + 1) % n, m + (rows - 1) * n + (j + 1) % n, m + (rows - 1) * n + j] for j in range(n)]
+    F += [list(range(n))[::-1], [m + j for j in range(n)]]
+    h.add("moon", outward((V, F)), GOLD, fuse=False, surface="skin")
+    return h
 
 
-def teardrop(V):
-    """The body: full and round in front, drawn out and narrowing behind (+y)."""
-    V = V.copy()
-    t = np.clip(V[:, 1], 0, 1)
-    s = 1 - 0.32 * t ** 1.4
-    V[:, 0] *= s; V[:, 2] *= s
-    V[:, 2] -= 0.12 * (1 - V[:, 1] ** 2) * (V[:, 2] < 0)   # a fuller belly
-    return V
+# ---- the veils ------------------------------------------------------------------------------------------------------------------
+def veil(k, name, o, along, across, L, W, hole, bone, full=0.55, cup=0.0, thick=0.017, mirror=False, cuts=(0.0, 0.24, 0.52, 0.78, 1.0), n=72, sharp=0.0):
+    """
+    A veil of light: a drop-shaped band about an open heart, in the plane of along and across from its root o: L long, W
+    half its width, full how much of that width it keeps toward its root; hole: (where the heart begins and ends along
+    it, and its half width); cup bows it. sharp draws its far end to a point. Four bands of light, a piece to each.
+    """
+    d = unit(*along); b = np.array(across, float); b = unit(*(b - d * (b @ d))); c = np.cross(d, b); o = np.array(o, float)
+    f = np.linspace(0, 2 * math.pi, n, endpoint=False)
+    def drop(a0, a1, w):
+        s = (1 - np.cos(f)) / 2; keep = full + (1 - full) * s
+        if sharp:                                                                           # a point at its far end
+            s = 1 - np.abs(1 - f / math.pi)
+            return a0 + (a1 - a0) * s, w * np.where(f < math.pi, 1, -1) * s ** 1.3 * (1 - s) ** 0.85 / 0.2355
+        return a0 + (a1 - a0) * s, w * np.sin(f) * keep
+    (A0, B0), (A1, B1) = drop(0.0, L, W), drop(*hole)
+    def at(v, lift):
+        a, y = A0 + (A1 - A0) * v, B0 + (B1 - B0) * v
+        return o + a[:, None] * d + y[:, None] * b + (cup * (y / W) ** 2 * W + lift)[:, None] * c
+    for i in range(4):
+        v0, v1 = cuts[i], cuts[i + 1]; g = [(0.25, 0.9), (0.9, 1.0), (1.0, 0.9), (0.9, 0.25)][i]
+        P = [at(v0, np.full(n, thick / 2 * g[0])), at(v1, np.full(n, thick / 2 * g[1])), at(v1, np.full(n, -thick / 2 * g[1])), at(v0, np.full(n, -thick / 2 * g[0]))]
+        V = np.concatenate(P); F = [[q * n + j, q * n + (j + 1) % n, ((q + 1) % 4) * n + (j + 1) % n, ((q + 1) % 4) * n + j] for q in range(4) for j in range(n)]
+        k.add(f"{name}{i}", outward((V, F)), LIGHT[i], bone, fuse=False, mirror=mirror, surface="glow")
 
 
-# --- the body, the tail and the neck ---------------------------------------------------------------------------------
-k.add("body", ell(BODY_C, BODY_R, deform=teardrop, sub=5), BLUE, "body")
-TAIL = [(0.0, 0.05, 0.245), (0.0, 0.18, 0.24), (0.0, 0.32, 0.225), (0.0, 0.47, 0.205)]
-k.add("tail", blade(TAIL, [0.1, 0.066, 0.032, 0.004], (0, 0, 1), 0.55), BLUE, "body")
-NC, NS = spline(NECK, per=8)
-NR = np.interp(NS, np.arange(len(NECK)), NECK_R)
-k.add("neck", tube(NC, NR, seg=20, per=3), BLUE, "head")
-
-# The underside gold: under a line running from high on the chest down under the body and back along the tail
-# (the lower third of the body's sides, low along the flank from the chest's front to the tail's underside)
-ZB_Y = [-0.3, -0.16, -0.06, 0.05, 0.16, 0.3, 0.5]
-ZB_Z = [0.19, 0.165, 0.148, 0.148, 0.195, 0.212, 0.205]
-k.paint(lambda Q: inside(Q[:, 2] - np.interp(Q[:, 1], ZB_Y, ZB_Z), 0.003), GOLD)
-# the chest between the arms
-k.paint(lambda Q: inside(Q[:, 1] + 0.095, 0.003) * inside(np.abs(Q[:, 0]) - 0.05, 0.003) * inside(Q[:, 2] - 0.33, 0.003),
-        GOLD)
-# the gold down the neck's front edge: a quarter of its girth, joining the chest's
-FN, FS = spline(NECK, per=40)
+def add_veils(k):
+    veil(k, "train", (0, 0.075, 0.375), (0.09, 0.62, 0.72), (1, -0.1, 0), 0.6, 0.255, (0.13, 0.42, 0.105), "body", full=0.42, cup=-0.22)
+    veil(k, "wing", (0.075, -0.01, 0.35), (0.86, 0.14, -0.41), (0.45, 0.35, 0.82), 0.5, 0.112, (0.13, 0.355, 0.041), "wing{s}", full=0.8, cup=0.1, mirror=True, sharp=1.0)
 
 
-def neck_front(Q):
-    j = np.concatenate([((Q[a:a + 4000, None, :] - FN[None]) ** 2).sum(2).argmin(1) for a in range(0, len(Q), 4000)])
-    r = Q - FN[j]
-    c = -r[:, 1] / (np.linalg.norm(r, axis=1) + 1e-9)          # 1 straight forward from the neck's line
-    near = inside(np.linalg.norm(r, axis=1) - 0.11, 0.003)
-    return (inside(0.83 - c, 0.025) * near * inside(Q[:, 2] - 0.6, 0.003) * inside(0.3 - Q[:, 2], 0.003))
+def soften(k, ob, loose):
+    """The great veil hangs on both wings' bones and the body's, each side more on its own, so it beats like a sheet and is
+    never torn down its middle."""
+    at = len(k.surfaces[k.name][0]); g = {q.name: q for q in ob.vertex_groups}
+    for name, n in loose:
+        if name.startswith("train"):
+            for i in range(at, at + n):
+                x = ob.data.vertices[i].co[0]; r = float(smoothstep(-0.2, 0.2, x))
+                g["body"].add([i], 0.6, "REPLACE"); g["wingR"].add([i], 0.4 * r, "REPLACE"); g["wingL"].add([i], 0.4 * (1 - r), "REPLACE")
+        at += n
 
 
-k.paint(neck_front, GOLD)
-
-# --- the head: a small gold skull, a long beak, the magenta cap in the crescent's hollow -----------------------------
-k.add("head", ell(HEAD_C, HEAD_R), GOLD, "head")
-k.add("beak", tube([on_head(0, -0.215, 0.628), on_head(0, -0.27, 0.612), on_head(0, -0.33, 0.59),
-                    on_head(0, -0.375, 0.574)], [0.036, 0.023, 0.012, 0.0035]), GOLD, "head")
-# The cap: the top and back of the skull inside the crescent, sunk so only a low dome of magenta stands out
-k.add("cap", outward(ell(HEAD_C + np.array([0, 0.042, 0.028]), HEAD_R * np.array([0.95, 0.84, 0.88]))), MAGENTA,
-      "head", fuse=False)
-
-# The crescent: a chain of ellipsoids laid along its line, each turned with it, fused into the back of the head
-CC, CS = spline(CRESCENT, per=14)
-CR = np.interp(CS, np.arange(len(CRESCENT)), CRES_RAD)
-CX = np.interp(CS, np.arange(len(CRESCENT)), CRES_X)
-T = np.gradient(CC, axis=0)
-for i in range(0, len(CC)):
-    ang = math.degrees(math.atan2(T[i, 1], T[i, 0]))          # the line's turn in the y, z plane
-    step = np.linalg.norm(T[i]) * 1.6
-    k.add(f"cres{i:02d}", ell((0, CC[i, 0], CC[i, 1]), (CX[i], max(step, CR[i] * 0.6), CR[i]), rot=(ang, 0, 0), sub=3),
-          GOLD, "head")
-
-# --- the arms: a magenta bud at each shoulder with a gold petal folded under it ---------------------------------------
-k.add("petal", outward(ell((0.092, -0.128, 0.238), (0.03, 0.046, 0.036), rot=(-25, 0, 8))), GOLD, "body",
-      fuse=False, mirror=True)
-k.add("bud", outward(ell((0.098, -0.112, 0.27), (0.034, 0.034, 0.032), rot=(-20, 0, 0))), MAGENTA, "body",
-      fuse=False, mirror=True)
-
-
-# --- the wings: loops of pink light ------------------------------------------------------------------------------------
-def loop(root, d, across, L, W, h0, h1, thick, share=1.0, cup=0.0, n=110):
-    """A ring of a wing: a teardrop loop from root out along d and back, in the plane of d and across, its band
-    h0 wide at the root and h0 + h1 at the far end; share narrows it (the pale middle); cup bows it out of its plane."""
-    d = unit(*d)
-    b = np.array(across, float); b = b - d * (b @ d); b /= np.linalg.norm(b)
-    nrm = np.cross(d, b)
-    root = np.array(root, float)
-    eps = 0.04
-
-    def C2(phi):
-        a = L * (1 - np.cos(phi)) / 2
-        bb = W * np.sin(phi) * (0.55 + 0.45 * (1 - np.cos(phi)) / 2)
-        return a, bb
-
-    def at(u, v):
-        phi = eps + (2 * math.pi - 2 * eps) * u
-        a, bb = C2(phi)
-        a2, b2 = C2(phi + 1e-4)
-        ta, tb = (a2 - a), (b2 - bb)
-        tl = np.hypot(ta, tb) + 1e-12
-        na, nb = tb / tl, -ta / tl
-        flip = np.sign(na * (a - L / 2) + nb * bb)
-        flip[flip == 0] = 1
-        na, nb = na * flip, nb * flip
-        far = ((1 - np.cos(phi)) / 2) ** 1.3
-        h = (h0 + h1 * far * (1 + 0.35 * np.sin(phi))) * share
-        A = a + (2 * v - 1) * h * na
-        B = bb + (2 * v - 1) * h * nb
-        bow = cup * (A / L) ** 2 * L
-        return (root[None, None, :] + A[..., None] * d[None, None, :] + B[..., None] * b[None, None, :]
-                + bow[..., None] * nrm[None, None, :])
-
-    return outward(sheet(at, n, 3, thick))
-
-
-def join(*shapes):
-    V, F, off = [], [], 0
-    for sV, sF in shapes:
-        V.append(sV); F.extend([[i + off for i in f] for f in sF]); off += len(sV)
-    return np.vstack(V), F
-
-
-def wing_pair(s, root, d, across, L, W, h0, h1, cup):
-    m = np.array([s, 1, 1.0])
-    r, dd, aa = np.array(root) * m, np.array(d) * m, np.array(across) * m
-    rim = loop(r, dd, aa, L, W, h0, h1, 0.014, cup=cup * s)
-    mid = loop(r + np.array([0, 0, 0.0005]), dd, aa, L, W, h0, h1, 0.024, share=0.5, cup=cup * s)
-    return rim, mid
-
-
-# The great loops, up and back from the shoulders, and the smaller ones dipping out and down from the flanks: in the
-# pictures' three-quarter views the lower pair splays to either side of the body (one before it, one behind)
-UP = dict(root=(0.045, 0.05, 0.3), d=(0.33, 0.66, 0.68), across=(1, -0.2, 0), L=0.46, W=0.15, h0=0.008, h1=0.05,
-          cup=0.06)
-DOWN = dict(root=(0.05, 0.03, 0.21), d=(0.68, 0.22, -0.6), across=(1, 0, 1), L=0.24, W=0.095, h0=0.007,
-            h1=0.034, cup=0.05)
-for s, bone in ((1, "wingR"), (-1, "wingL")):
-    a = wing_pair(s, **UP)
-    b = wing_pair(s, **DOWN)
-    k.add(f"wingrim{bone}", outward(join(a[0], b[0])), DEEP, bone, fuse=False, surface="skin")
-    k.add(f"wingmid{bone}", outward(join(a[1], b[1])), PALE, bone, fuse=False, surface="skin")
-
-# --- the mouth's corner: a small blue mark under the eye at the beak's root -------------------------------------------
-mp, mn = on_ell(HEAD_C, HEAD_R, (0.62, -0.62, -0.42))
-k.decal(mp, mn, (0.013, 0.008), BLUE, eps=0.003, up=(0, 0.3, 1), mirror=True,
-        outline=polygon([(-1, 0.6), (1, 0.9), (0.2, -1)]), rings=10, segs=48)
-
-k.build(voxel=0.0068, smooth=4, band=0.006)
-
-# --- the eyes: small pink almonds with a dark upper lid ----------------------------------------------------------------
-LID, INK = srgb(GOLD), srgb(INKH)
-IRIS, DEEPI, WHITE = srgb("#E0559A"), srgb("#8E2060"), srgb("#FFFFFF")
-ALMOND = polygon([(-1, 0.1), (-0.55, 0.62), (0.25, 0.85), (1, 0.45), (0.8, -0.25), (0.1, -0.7), (-0.6, -0.45)])
+ALMOND = [(-1.0, -0.55), (-0.62, 0.1), (0.0, 0.6), (0.6, 0.82), (1.0, 0.72), (0.86, 0.05), (0.42, -0.52), (-0.15, -0.8), (-0.68, -0.8)]
 
 
 def eye(u, v):
-    c = np.tile(IRIS, (len(u), 1))
-    c[((u + 0.05) / 0.36) ** 2 + ((v - 0.0) / 0.5) ** 2 < 1] = DEEPI
-    c[((u + 0.18) / 0.2) ** 2 + ((v - 0.25) / 0.22) ** 2 < 1] = WHITE
-    c[v > 0.5 - 0.15 * u] = INK
+    c = np.tile(srgb(IRIS), (len(u), 1))
+    c[np.hypot((u - 0.12) / 0.42, (v - 0.1) / 0.5) < 1] = srgb("#8E2A6C")
+    c[np.hypot((u - 0.2) / 0.22, (v - 0.26) / 0.24) < 1] = (1, 1, 1)
     return c
 
 
-EP, EN = on_ell(HEAD_C, HEAD_R, (0.6, -0.72, 0.2))
+def cresselia(src, out):
+    k = Kit(src, coat="skin")
+    add_body(k)
+    h = add_head(k)
+    add_veils(k)
+    for s in (1, -1):                                                                      # the blue mark under each eye
+        k.decal(h.at((0.044 * s, -0.012, -0.028)), h.way((s, -0.25, -0.1)), (0.02, 0.016), BLUE, up=h.way((0, 0, 1)), eps=0.003, rings=8, segs=48,
+                outline=polygon([(-1, 0.05), (0.9, 0.95), (0.9, -0.95)] if s > 0 else [(1, 0.05), (-0.9, 0.95), (-0.9, -0.95)]))
+    loose = [(p["name"], len(p["V"])) for p in k.parts if not p["fuse"]]
+    ob = k.build(voxel=0.0052, smooth=4, band=0.005, wband=0.05)
+    soften(k, ob, loose)
+    steady, lay_eyes = sibling("tripluma").steady, sibling("pincerex").lay_eyes
+    E = []
+    for s in (1, -1):
+        n = h.way((0.8 * s, -0.6, 0.02)); p = h.at((0.04 * s, -0.036, -0.004))
+        E.append((steady(k, p, n, reach=0.002), n))
+    lid = [tuple(p[:2]) for p in spline([(*p, 0) for p in ALMOND], per=4, closed=True)]
+    k.eye_states(lambda st: lay_eyes(k, st, E, (0.036, 0.029), lid, eye, GOLD, INK, rimwide=1.2, shut=1.0, line=0.19, rings=24, segs=80))
+    k.export(out)
 
 
-def eyes(state):
-    k.decal(EP, EN, (0.036, 0.03), eye_look(state, eye, LID, INK, line=0.2), eps=0.005, up=(0, 0.25, 1),
-            outline=ALMOND, rings=20, segs=56, mirror=True)
-
-
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    cresselia(*args())

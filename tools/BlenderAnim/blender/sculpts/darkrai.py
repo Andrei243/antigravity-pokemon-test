@@ -1,185 +1,206 @@
 # Darkrai sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/darkrai.py -- <the export's Darkrai.glb> <out.glb>
-# A black wraith that floats. From the references: a small black head with one bright cyan eye showing (the other
-# under the hair), under a great plume of white hair like a billow of smoke that rises from the crown, sweeps up and
-# back to the model's +X side to a ragged point and falls over the face's other side; a red collar standing round the
-# neck like a jagged bowl, its teeth pointing up round the head and its front dipping to points over the chest; broad
-# black shoulders with ragged tatters streaming up and back from them like torn smoke; long arms with clawed hands
-# carried forward and down; a chest that narrows to a wasp waist and flares into a black bell of a skirt with a ragged
-# hem of long points. The art stands it on thin legs; the skeleton has none, so the body ends in the hem.
-# The skeleton: body (0, 0, 0.555), head (0, -0.01, 0.725), arms (+-0.07, 0, 0.665).
+#
+# From the 3D picture: a shadow adrift. Its chest is a great dark ball pinched to nothing at the waist, under which a
+# skirt of night spreads and tears into long points, one side of it streaming out behind like a flag in smoke; a scarf
+# of crimson lies over the shoulders, its upper edge all teeth, its front falling to a barb on the chest; the head is
+# lost in the scarf but for one great blue eye under a plume of white smoke that stands up from the brow, swells,
+# narrows, swells again and trails off to the side; ragged streamers of shadow rise kinked from both shoulders; the arms
+# are thin above and heavy below, with long hooked claws.
+#
+# The export's joints: body (0, 0, 0.555), head (0, -0.01, 0.725), arms (+-0.07, 0, 0.665).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, blade, sheet, hull, outward, srgb, unit, tri, eye_look, polygon, args)
+from mathutils import Vector
+import bmesh
+from sculptkit import Kit, ell, tube, blade, sheet, hull, earclip, torus, srgb, inside, smoothstep, unit, tri, spline, polygon, eye_look, outward, sibling, args
 
-src, out = args()
-k = Kit(src, coat="fur")
+put, ball = sibling("riolu").put, sibling("riolu").ball
+_d = sibling("dialga")
+skin_of, blade3 = _d.skin_of, _d.blade3
 
-BLACK, SMOKE, RED, WHITE = "#30323C", "#282A33", "#D8343C", "#ECEDF1"
-CYAN, PALE, PUPIL, GLINT = "#2CCDE8", "#BDF1FA", "#0C1E34", "#F2FDFF"
+DARK, SMOKE, NIGHT, CLAW = "#4B4F54", "#43474C", "#33363A", "#5C6167"
+RED, RED2, WHITE = "#EC0B3E", "#A80529", "#DDE2E8"
+BLUE, INK, GLINT = "#149CD6", "#0B0C10", "#FFFFFF"
 
-
-def ribbon(name, pts, widths, thicks, tdir, color, bone, mirror=False, surface=None):
-    """A solid jagged strip: a flat-faced hull for each stretch between points, its width across the strip, thick
-    along tdir at its root and thinner on to a point (a tatter, a spike of a hem, a claw)."""
-    pts = [np.array(p, float) for p in pts]
-    tdir = unit(*tdir)
-    for i in range(len(pts) - 1):
-        a, b = pts[i], pts[i + 1]
-        d = b - a
-        w = np.cross(d, tdir); w /= np.linalg.norm(w)
-        t = np.cross(w, d); t /= np.linalg.norm(t)
-        P = []
-        for p, wi, ti in ((a, widths[i], thicks[i]), (b, widths[i + 1], thicks[i + 1])):
-            if wi < 1e-4:
-                P.append(p)
-                continue
-            for sw in (-0.5, 0.5):
-                for st in (-0.5, 0.5):
-                    P.append(p + w * wi * sw + t * ti * st)
-        k.add(f"{name}{i}", hull(P), color, bone, fuse=False, mirror=mirror, surface=surface)
+U = 0.0007                                                                                  # the enlarged picture's step in the model's measures
 
 
-# --- the body: broad chest narrowing to a wasp waist, a bell of a skirt below ------------------------------------
-def taper(V):
-    V = V.copy()
-    t = (V[:, 2] + 1) / 2
-    s = 0.58 + 0.42 * t
-    V[:, 0] *= s; V[:, 1] *= s
-    return V
+def cloth(outline, at, thick, soft=0.035, split=3):
+    """A torn piece of shadow: an outline (it may be concave) made a pillow of thick at its middle that thins to nothing
+    at its edge over soft, set in space by at(points, height off its face)."""
+    P = np.array(outline, float)
+    if (P[:, 0] * np.roll(P[:, 1], -1) - np.roll(P[:, 0], -1) * P[:, 1]).sum() < 0:
+        P = P[::-1]
+    bm = bmesh.new(); vs = [bm.verts.new((*p, 0)) for p in P]                              # its triangles as even as the outline lets them be
+    for t in earclip(P):
+        bm.faces.new([vs[i] for i in t])
+    bmesh.ops.beautify_fill(bm, faces=bm.faces[:], edges=bm.edges[:]); bm.verts.index_update()
+    T = [[v.index for v in f.verts] for f in bm.faces]; bm.free(); Q = P.tolist()
+    if sum((Q[b][0] - Q[a][0]) * (Q[c][1] - Q[a][1]) - (Q[b][1] - Q[a][1]) * (Q[c][0] - Q[a][0]) for a, b, c in T) < 0:
+        T = [t[::-1] for t in T]
+    for _ in range(split):
+        seen = {}; N = []
+        def half(i, j):
+            key = (min(i, j), max(i, j))
+            if key not in seen:
+                seen[key] = len(Q); Q.append([(Q[i][0] + Q[j][0]) / 2, (Q[i][1] + Q[j][1]) / 2])
+            return seen[key]
+        for a, b, c in T:
+            x, y, z = half(a, b), half(b, c), half(c, a); N += [[a, x, z], [x, b, y], [z, y, c], [x, y, z]]
+        T = N
+    Q = np.array(Q); d = np.full(len(Q), 9.0)
+    for a, b in zip(P, np.roll(P, -1, axis=0)):
+        e = b - a; t = np.clip(((Q - a) @ e) / (e @ e), 0, 1); d = np.minimum(d, np.linalg.norm(Q - a - t[:, None] * e, axis=1))
+    h = thick / 2 * np.sqrt(np.clip(d / soft, 0, 1)) * 0.86 + thick * 0.07
+    m = len(Q); edges = {(t[i], t[(i + 1) % 3]) for t in T for i in range(3)}; rim = [(i, j) for i, j in edges if (j, i) not in edges]
+    return outward((np.concatenate([at(Q, h), at(Q, -h)]), T + [[m + i for i in t[::-1]] for t in T] + [[i, i + m, j + m, j] for i, j in sorted(rim)]))
 
-def bell(V):
-    V = V.copy()
-    t = np.clip((1 - V[:, 2]) / 2, 0, 1)
-    s = 0.4 + 0.8 * t ** 0.9
-    V[:, 0] *= s; V[:, 1] *= s
-    V[:, 2] = np.where(V[:, 2] < 0, V[:, 2] * 0.55, V[:, 2])
-    return V
 
-k.add("chest", ell((0, 0.01, 0.585), (0.14, 0.095, 0.11), deform=taper), BLACK, "body")
-k.add("waist", ell((0, 0.012, 0.462), (0.056, 0.05, 0.07)), BLACK, "body")
-BELL_C, BELL_R = np.array([0.0, 0.015, 0.305]), np.array([0.19, 0.16, 0.15])
-k.add("skirt", ell(BELL_C, BELL_R, deform=bell), BLACK, "body")
-k.add("neck", tube([(0, 0.0, 0.62), (0, -0.012, 0.73)], [0.044, 0.04]), BLACK, "head")
+# the picture's three rags, in its own steps from the middle of the body
+FLAG = [(-10, 20), (60, 190), (110, 260), (160, 300), (200, 305), (340, 292), (420, 430), (470, 470), (690, 590), (630, 512), (636, 498), (570, 440), (560, 402), (490, 320), (470, 285), (500, 305), (485, 268), (560, 305), (468, 182), (452, 142), (440, 118), (340, 112), (250, 92), (100, 30)]
+RAG = [(-20, 0), (30, 60), (52, 130), (70, 185), (115, 230), (160, 252), (205, 242), (255, 236), (355, 320), (445, 372), (420, 338), (385, 322), (330, 246), (296, 186), (258, 146), (230, 137), (180, 140), (190, 66), (184, 22), (155, 5), (118, 4), (92, -32), (30, -60)]
+WISP = [(-20, -40), (0, 40), (45, 50), (72, 30), (102, 12), (130, 100), (145, 134), (195, 125), (215, 105), (243, 98), (250, 200), (222, 250), (232, 242), (206, 318), (226, 300), (198, 362), (264, 268), (312, 170), (334, 108), (342, 46), (330, 36), (244, 46), (230, -52), (214, -132), (196, -156), (158, -152), (94, -132), (30, -140)]
 
-# The shoulders: broad round masses under the collar's sides
-k.add("shoulder", ell((0.165, 0.015, 0.588), (0.11, 0.1, 0.088)), BLACK, "arm{s}", mirror=True)
-# one broad chest across the shoulders' roots, so they meet as one mass and not as two lumps
-k.add("breast", ell((0, 0.012, 0.615), (0.17, 0.1, 0.075)), BLACK, "body")
 
-# --- the arms: long, carried forward and down, clawed hands -------------------------------------------------------
-SH, EL, WR = np.array([0.17, 0.0, 0.6]), np.array([0.245, -0.03, 0.51]), np.array([0.24, -0.11, 0.425])
-k.add("arm", tube([(0.13, 0.01, 0.62), SH, EL, WR], [0.074, 0.064, 0.044, 0.03]), BLACK, "arm{s}", mirror=True)
-HC = np.array([0.236, -0.14, 0.395])
-k.add("hand", ell(HC, (0.032, 0.03, 0.036)), BLACK, "arm{s}", mirror=True)
-for j, dx in enumerate((-0.017, 0.0, 0.017)):
-    b0 = HC + (dx, -0.015, -0.02)
-    ribbon(f"claw{j}_", [b0, b0 + (dx * 0.6, -0.03, -0.035), b0 + (dx * 0.9, -0.045, -0.07)],
-           [0.02, 0.014, 0.0], [0.016, 0.012, 0.0], (1, 0, 0), SMOKE, "arm{s}", mirror=True)
-# a ragged point at the back of the elbow
-ribbon("elbow", [EL + (-0.005, 0.02, 0.005), EL + (0.03, 0.06, 0.0), EL + (0.055, 0.1, -0.01)],
-       [0.05, 0.03, 0.0], [0.03, 0.02, 0.0], (0, 0, 1), BLACK, "arm{s}", mirror=True)
+def add_body(k):
+    k.add("chest", ell((0, 0.0, 0.54), (0.136, 0.124, 0.132)), DARK, "body")
+    k.add("waist", tube([(0, 0.0, 0.43), (0, 0.004, 0.36)], [0.05, 0.05]), DARK, "body")
+    k.add("collarbone", ell((0, 0.004, 0.625), (0.105, 0.088, 0.045)), NIGHT, "body")
+    # the skirt: spreads from the waist, more behind and to one side, and tears into points
+    rs = np.random.RandomState(7); teeth = 13
+    L = 0.05 + 0.08 * rs.rand(teeth); L[::3] += 0.05; lean = 0.5 * (rs.rand(teeth) - 0.3)
+    n = teeth * 8
+    def skirt(u, v):
+        a = 2 * math.pi * u + math.pi; q = (u * teeth) % teeth; i = np.minimum(np.floor(q).astype(int), teeth - 1); f = q - i
+        notch = np.where(f < 0.625, f / 0.625, (1 - f) / 0.375)                      # each point leans, long on one side
+        w = 0.68 * v + 0.32 * v * np.clip(notch, 0, 1) * (L[i] / 0.14) * 1.25
+        a = a + lean[i] * np.clip(v - 0.72, 0, 1) * 1.1
+        r = 0.045 + 0.2 * w ** 0.9 + 0.02 * w * np.sin(3 * a + 1)
+        z = 0.385 - 0.25 * w ** 1.05
+        return np.stack([np.sin(a) * r * 1.05 + 0.045 * w, -np.cos(a) * r * 0.95 + 0.04 * w, z], -1)
+    V, F = sheet(lambda u, v: skirt(u * (1 - 1e-6), v), n + 1, 12, 0.014)
+    k.add("skirt", outward((V, F)), DARK, "body", fuse=False, surface="cloth")
+    k.add("dusk", outward(ell((0.03, 0.03, 0.262), (0.145, 0.13, 0.03), sub=3)), NIGHT, "body", fuse=False, surface="cloth")
+    k.add("belt", torus((0, 0.003, 0.392), (0.05, 0, 1), 0.05, 0.0155, seg=30, rseg=10), SMOKE, "body", fuse=False, surface="cloth")
 
-# --- the tatters: ragged smoke streaming up, out and back from each shoulder, kinked like lightning ----------------
-TATTER = [(0.13, 0.05, 0.64), (0.26, 0.11, 0.69), (0.24, 0.15, 0.77), (0.33, 0.19, 0.81), (0.35, 0.23, 0.91)]
-ribbon("tatter", TATTER, [0.14, 0.115, 0.1, 0.075, 0.0], [0.05, 0.042, 0.036, 0.03, 0.0], (0.15, 1, -0.35),
-       SMOKE, "body", mirror=True)
-# barbs off the tatter's kinks
-for i, (at, to) in enumerate([((0.26, 0.11, 0.69), (0.33, 0.13, 0.64)), ((0.24, 0.15, 0.77), (0.19, 0.17, 0.85)),
-                              ((0.33, 0.19, 0.81), (0.4, 0.21, 0.78))]):
-    a, b = np.array(at), np.array(to)
-    ribbon(f"barb{i}_", [a - (b - a) * 0.3, b], [0.05, 0.0], [0.03, 0.0], (0.15, 1, -0.35), SMOKE, "body",
-           mirror=True)
 
-# --- the hem: long points round the skirt's foot, out and down ----------------------------------------------------
-N_HEM = 14
-for i in range(N_HEM):
-    th = 2 * math.pi * (i + 0.5) / N_HEM
-    rad = np.array([math.sin(th), -math.cos(th), 0.0])
-    root = BELL_C + np.array([0.84 * 0.172 * rad[0], 0.84 * 0.145 * rad[1], -0.055])
-    long_ = i % 2 == 0
-    length = 0.17 if long_ else 0.12
-    jitter = 0.025 * math.sin(3.7 * i)
-    tip = root + rad * (0.075 + jitter) + np.array([0, 0, -length])
-    mid = root * 0.5 + tip * 0.5 + rad * 0.012
-    tang = np.array([-rad[1], rad[0], 0.0])
-    ribbon(f"hem{i}_", [root, mid, tip], [0.08 if long_ else 0.065, 0.045, 0.0], [0.045, 0.03, 0.0],
-           tuple(rad), SMOKE if long_ else BLACK, "body")
+def add_rags(k):
+    Z = np.array([0, 0, 1.0]); kw = dict(fuse=False, surface="cloth")
+    def plane(o, d, scale, bend, turn=0.0):
+        d = unit(*d); n = np.cross(d, Z); q = math.radians(turn)
+        def at(Q, h):
+            x, y = Q[:, 0] * U * scale, Q[:, 1] * U * scale; x, y = x * math.cos(q) - y * math.sin(q), x * math.sin(q) + y * math.cos(q)
+            return np.array(o) + x[:, None] * d + y[:, None] * Z + (h + bend(x, y))[:, None] * n
+        return at
+    k.add("flag", cloth(FLAG, plane((0.055, 0.045, 0.235), (0.86, 0.52, 0), 0.9, lambda x, y: 0.035 * np.sin(x * 9) + 0.02 * np.sin(y * 14)), 0.04, 42), SMOKE, "body", **kw)
+    k.add("rag", cloth(RAG, plane((0.105, 0.055, 0.6), (0.82, 0.57, 0), 0.92, lambda x, y: 0.03 * np.sin(x * 11 + 0.6)), 0.05, 34), SMOKE, "body", **kw)
+    k.add("wisp", cloth(WISP, plane((-0.105, 0.045, 0.6), (-1.0, 0.02, 0), 0.95, lambda x, y: -0.03 * np.sin(x * 10 + 0.4)), 0.05, 34), SMOKE, "body", **kw)
 
-# --- the collar: a red bowl standing round the neck, its rim of teeth pointing up, its front dipping to points -----
-def collar_at(u, v):
-    th = -math.pi + 0.01 + (2 * math.pi - 0.02) * u
-    front = np.clip(np.cos(th), 0, None) ** 2
-    zb = 0.645 - 0.02 * front - 0.016 * front * (tri(4 * th / (2 * math.pi) + 0.5) + 1) / 2
-    zt = 0.69 + 0.064 * (tri(7 * th / (2 * math.pi)) + 1) / 2 + 0.01 * (1 - front)
-    rx = 0.125 + 0.05 * v + 0.012 * (1 - front)
-    ry = 0.088 + 0.04 * v
-    z = zb + v * (zt - zb)
-    return np.stack([np.sin(th) * rx, 0.005 - np.cos(th) * ry, z], axis=-1)
-k.add("collar", outward(sheet(collar_at, 181, 7, 0.036)), RED, "body", fuse=False, surface="cloth")
-# a dark red floor inside the bowl just under the rim's lowest notches, so its opening is red and not see-through
-k.add("collarfloor", outward(ell((0, 0.005, 0.688), (0.15, 0.11, 0.008))), "#8E1E26", "body", fuse=False,
-      surface="cloth")
 
-# --- the head: small and black, a pointed chin into the collar, a flat face for the eye ----------------------------
-def chin(V):
-    V = V.copy()
-    lo = V[:, 2] < 0
-    s = np.where(lo, 1 + 0.45 * V[:, 2], 1.0)
-    V[:, 0] *= s; V[:, 1] *= np.where(lo, 1 + 0.2 * V[:, 2], 1.0)
-    return V
-HZ = 0.03                                             # the head carried this far over its bone, out of the collar
-HD = np.array([0.0, -0.02, 0.735 + HZ])
-k.add("head", ell(HD, (0.068, 0.062, 0.08), deform=chin), BLACK, "head")
-k.add("face", ell((0.014, -0.058, 0.728 + HZ), (0.056, 0.03, 0.058), deform=chin), BLACK, "head")
+ARMS = {1: dict(S=(0.125, 0.0, 0.59), M=(0.2, -0.002, 0.53), E=(0.238, -0.02, 0.455), W=(0.268, -0.14, 0.405), up=(0.3, 0.1, 1.0)),
+        -1: dict(S=(0.125, 0.0, 0.59), M=(0.19, 0.0, 0.52), E=(0.228, -0.005, 0.43), W=(0.262, -0.085, 0.335), up=(0.5, -0.35, 0.7))}
 
-# --- the plume: white hair billowing up and back to the +X side, a few deep lobes, falling over the face's -X side --
-UP = np.array([0, 0, HZ])
-PLUME = [np.array(p) + UP for p in
-         [(0.0, 0.015, 0.775), (0.0, 0.035, 0.845), (0.025, 0.08, 0.915), (0.075, 0.13, 0.96), (0.14, 0.18, 0.98),
-          (0.205, 0.225, 0.97), (0.265, 0.26, 0.94)]]
-k.add("plume", blade(PLUME, [0.115, 0.135, 0.125, 0.1, 0.072, 0.042, 0.006], unit(0.8, -0.5, 0), 0.55), WHITE,
-      "head", surface="hair")
-# the billow's cap over the whole top and back of the head, and two soft lumps along it
-k.add("plumecap", ell(np.array((0.0, 0.03, 0.8)) + UP, (0.085, 0.08, 0.055)), WHITE, "head", surface="hair")
-for i, (c, r) in enumerate([((0.045, 0.085, 0.935), (0.07, 0.06, 0.06)), ((0.135, 0.19, 0.975), (0.06, 0.05, 0.05))]):
-    k.add(f"plumelump{i}", ell(np.array(c) + UP, r), WHITE, "head", surface="hair")
-# the brow over the eye, and the lock that falls over the face's other side
-k.add("plumebrow", ell(np.array((0.004, -0.045, 0.79)) + UP, (0.068, 0.042, 0.036)), WHITE, "head", surface="hair")
-k.add("plumelock", tube([np.array(p) + UP for p in [(-0.01, -0.03, 0.8), (-0.04, -0.06, 0.765), (-0.052, -0.068, 0.715),
-                                                     (-0.048, -0.07, 0.68)]],
-                        [0.048, 0.042, 0.03, 0.01]), WHITE, "head", surface="hair")
-# lobes torn from the plume's trailing edge and its tip
-for i, (a, b, r) in enumerate([((0.07, 0.12, 0.97), (0.07, 0.2, 0.9), 0.04), ((0.15, 0.185, 0.99), (0.17, 0.26, 0.93), 0.034),
-                               ((0.215, 0.23, 0.99), (0.29, 0.24, 1.02), 0.026), ((0.22, 0.235, 0.975), (0.26, 0.3, 0.9), 0.024)]):
-    a, b = np.array(a) + UP, np.array(b) + UP
-    k.add(f"lobe{i}", blade([a, a * 0.5 + b * 0.5, b], [r, r * 0.65, 0.005], unit(0.8, -0.5, 0), 0.62), WHITE,
-          "head", surface="hair")
 
-k.build(voxel=0.007, smooth=3, band=0.004)
+def add_arms(k):
+    for s, J in ARMS.items():
+        S, M, E, W = (np.array(J[n]) for n in "SMEW")
+        put(k, s, "shoulder", ell((0.135, 0.002, 0.575), (0.082, 0.074, 0.07)), DARK, "arm{s}")
+        put(k, s, "upper", tube([S, M, E], [0.062, 0.042, 0.032]), DARK, "arm{s}")
+        put(k, s, "lower", tube([E, E * 0.6 + W * 0.4, W], [0.032, 0.045, 0.04]), DARK, "arm{s}")
+        d = unit(*(W - E)); up = np.array(J["up"], float); up = unit(*(up - d * (up @ d))); r = np.cross(d, up); C = W + d * 0.034
+        put(k, s, "palm", ball(C, (0.046, 0.05, 0.032), r, up), DARK, "arm{s}")
+        # the claws: three fingers and a thumb, spread and hooked down
+        for i, (a, L, t) in enumerate(((-0.85, 0.105, -0.5), (-0.1, 0.122, -0.05), (0.7, 0.112, 0.42), (1.25, 0.085, 1.15))):
+            e = unit(*(d + r * t)); b = C + r * a * 0.036 + d * (0.03 if i < 3 else -0.005)
+            P = [b - e * 0.015, b + e * L * 0.35 + up * 0.012, b + e * L * 0.7 + up * 0.002, b + e * L - up * L * 0.36]
+            put(k, s, f"claw{i}", outward(tube(P, [0.019, 0.0185, 0.0135, 0.0015], seg=9, per=4)), CLAW, "arm{s}", fuse=False, surface="shell")
+        # the torn edge behind each forearm
+        b = -up
+        for i, (t, L) in enumerate(((0.12, 0.05), (0.38, 0.062), (0.66, 0.05))):
+            p = E + (W - E) * t + b * 0.026
+            put(k, s, f"thorn{i}", blade3(p, unit(*(b * 0.9 - d * 0.75 + r * 0.25)), d, L, 0.034, 0.02, wide=0.1, root=0.95), SMOKE, "arm{s}", fuse=False, surface="cloth")
 
-# --- the eye: one cyan almond on the face's +X side, a pale rim, a dark pupil and a glint; the plume over its top ---
-EC = np.array([0.03, -0.075, 0.742 + HZ])
-EN = unit(0.24, -0.97, 0.04)
-TILT = math.radians(14)
-EUP = (-math.sin(TILT), 0.0, math.cos(TILT))          # the outer corner (+u) raised
-ALMOND = polygon([(1.0, 0.12), (0.62, 0.62), (0.05, 0.86), (-0.55, 0.66), (-1.0, 0.05), (-0.6, -0.58),
-                  (0.0, -0.82), (0.6, -0.6)])
-C_, P_, D_, G_ = srgb(CYAN), srgb(PALE), srgb(PUPIL), srgb(GLINT)
-LID, INK = srgb(BLACK), srgb("#7CC4D2")
 
-def open_eye(u, v):
-    r = np.sqrt(u * u + v * v)
-    c = np.tile(C_, (len(u), 1))
-    c[r > 0.82] = P_
-    c[(u - 0.05) ** 2 + (v * 1.2) ** 2 < 0.4 ** 2] = D_
-    c[(u + 0.1) ** 2 + (v - 0.22) ** 2 < 0.15 ** 2] = G_
+def add_scarf(k, tree):
+    n = 145; teeth = 15
+    def on(a, z):
+        o = Vector((0.4 * math.sin(a), -0.4 * math.cos(a), z)); q = tree.ray_cast(o, Vector((0, 0.0, z)) - o)
+        return math.hypot(q[0][0], q[0][1]) if q[0] is not None else 0.09
+    A = np.linspace(-math.pi, math.pi, n); G = np.zeros((n, 9, 3))
+    for i, a in enumerate(A):
+        x = abs(math.degrees(a)); wob = (tri(np.array([a * teeth / (2 * math.pi)]))[0] + 1) / 2
+        low = np.interp(x, [0, 9, 17, 26, 60, 95, 180], [0.468, 0.5, 0.462, 0.5, 0.56, 0.592, 0.6]) if a > -0.0 else np.interp(x, [0, 10, 26, 60, 95, 180], [0.468, 0.505, 0.51, 0.56, 0.592, 0.6])
+        rim = np.interp(x, [0, 40, 90, 140, 180], [0.582, 0.602, 0.648, 0.688, 0.7]); top = rim + 0.036 * wob
+        r0 = on(a, low) + 0.012; r1 = float(np.interp(x, [0, 60, 120, 180], [0.118, 0.124, 0.122, 0.112]))
+        for j, v in enumerate(np.linspace(0, 1, 9)):
+            z = low + (top - low) * v; r = r0 + (r1 - r0) * v
+            if v < 0.75:
+                r = max(r, on(a, z) + 0.012)
+            G[i, j] = (math.sin(a) * r, -math.cos(a) * r, z)
+    for _ in range(2):
+        G[1:-1, 1:8] = (G[:-2, 1:8] + 2 * G[1:-1, 1:8] + G[2:, 1:8]) / 4
+    k.add("scarf", outward(sheet(lambda u, v: G, n, 9, 0.016)), RED, "body", fuse=False, surface="cloth")
+    k.add("scarfin", outward(ell((0, 0.0, 0.602), (0.1, 0.092, 0.012), sub=3)), RED2, "body", fuse=False, surface="cloth")
+
+
+HC, HR = np.array([0.0, -0.022, 0.692]), np.array([0.07, 0.068, 0.082])
+H = unit(0.86, 0.51, 0)                                                                     # the way the plume trails
+
+
+def add_head(k):
+    k.add("head", ell(HC, HR), NIGHT, "head")
+    k.add("face", ell(HC + (0.012, -0.03, -0.01), (0.058, 0.044, 0.058)), NIGHT, "head")
+
+
+def add_hair(k):
+    # the plume: in the plane that both cameras see broad
+    P = [np.array([0, y, 0]) + H * a + (0, 0, z) for a, y, z in ((-0.004, -0.02, 0.742), (-0.012, -0.012, 0.81), (0.008, 0, 0.885), (0.055, 0, 0.945), (0.13, 0, 0.962), (0.2, 0, 0.965), (0.265, 0, 1.012), (0.345, 0, 1.034), (0.44, 0, 1.032))]
+    R = [0.08, 0.081, 0.068, 0.05, 0.036, 0.054, 0.043, 0.02, 0.002]
+    k.add("plume", blade(spline(P, n=33), np.interp(np.linspace(0, 8, 33), np.arange(9), R), np.cross(H, (0, 0, 1.0)), 0.82), WHITE, "head", surface="hair")
+    k.add("brow", ell(HC + (-0.006, -0.012, 0.054), (0.08, 0.077, 0.044)), WHITE, "head", surface="hair")
+    k.add("back", ell(HC + (-0.004, 0.034, 0.0), (0.077, 0.052, 0.085)), WHITE, "head", surface="hair")
+    # the locks that fall before the face: one great one over the far eye to a point, a short one behind the near eye
+    k.add("lock", blade([(-0.026, -0.062, 0.75), (-0.045, -0.08, 0.7), (-0.043, -0.09, 0.65), (-0.026, -0.094, 0.602)], [0.058, 0.047, 0.031, 0.004], (0.35, -1, 0), 0.6), WHITE, "head", surface="hair")
+    k.add("side", blade([(0.07, -0.02, 0.75), (0.079, -0.036, 0.7), (0.072, -0.054, 0.645)], [0.036, 0.026, 0.004], (1, -0.3, 0), 0.6), WHITE, "head", surface="hair")
+    # its torn end
+    for i, (a, b, r) in enumerate((((0.3, 1.026), (0.39, 1.0), 0.018), ((0.33, 1.03), (0.425, 1.05), 0.016), ((0.2, 0.95), (0.262, 0.912), 0.026))):
+        p, q = (H * t[0] + (0, 0, t[1]) for t in (a, b))
+        k.add(f"wispy{i}", blade([p, (p + q) / 2, q], [r, r * 0.7, 0.002], np.cross(H, (0, 0, 1.0)), 0.6), WHITE, "head", surface="hair")
+
+
+# ---- the eye: a blue half moon under the slant of the hair, a dark rim below it, a white slit ------------------------------------
+LID = [(-1.0, -0.28), (-0.4, 0.22), (0.15, 0.66), (0.62, 0.98), (0.86, 0.72), (0.98, 0.25), (0.96, -0.2), (0.75, -0.62), (0.35, -0.9), (-0.1, -0.98), (-0.55, -0.82), (-0.88, -0.55)]
+
+
+def look(u, v):
+    c = np.tile(srgb(BLUE), (len(u), 1))
+    c[np.hypot((u - 0.02) / 0.82, (v - 0.12) / 0.84) > 1] = srgb(INK)
+    c[np.hypot((u + 0.08) / 0.24, (v + 0.12) / 0.46) < 1] = srgb("#0A5A86")
+    c[np.hypot((u + 0.08) / 0.12, (v + 0.12) / 0.34) < 1] = srgb(GLINT)
     return c
 
-def eyes(state):
-    k.decal(EC, EN, (0.034, 0.024), eye_look(state, open_eye, LID, INK, line=0.16), up=EUP, eps=0.006,
-            outline=ALMOND, rings=20, segs=56)
 
-k.eye_states(eyes)
-k.export(out)
+def darkrai(src, out):
+    k = Kit(src, coat="fur")
+    add_body(k)
+    vs = dict(voxel=0.0068, smooth=4)
+    add_scarf(k, skin_of(k, **vs))
+    add_arms(k)
+    add_head(k)
+    add_rags(k)
+    k.build(band=0.004, wband=0.025, **vs)
+    add_hair(k)
+    k.build(name="hair", voxel=0.0062, smooth=5)                                              # apart, so that its edge on the dark head is a clean one
+    n = unit(0.42, -0.9, 0.02); p = sibling("tripluma").steady(k, HC + np.array([0.03, -0.064, -0.012]), n, reach=0.0024)
+    o = polygon([tuple(q[:2]) for q in spline([(*q, 0) for q in LID], per=3, closed=True)])
+    def eyes(state):
+        shown = state in ("Open", "Fierce")
+        k.decal(p, n, (0.042, 0.036), eye_look(state, look, srgb(NIGHT), srgb(INK if shown else BLUE), line=0.17), eps=0.005, rings=28, segs=96, outline=o)
+    k.eye_states(eyes)
+    k.export(out)
+
+
+if __name__ == "__main__":
+    darkrai(*args())
