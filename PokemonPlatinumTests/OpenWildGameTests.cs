@@ -166,17 +166,18 @@ public class OpenWildGameTests
             var (game, map) = Lab(engine);
             var pond = OpenWorldWaterTests.Pond();
             map.Add(pond);
-            var middle = OpenWildField.Afloat(map, pond, 40_000, -38_000)!.Value;
+            var middle = OpenWorldWaterTests.In(map, 40, -38);
             game.PlaceOpen(map, middle, OpenYaw.East);
             Run(engine, 2);
             Assert.Equal(OpenStance.Swimming, game.OpenPlayer!.Body.Stance);
             Quiet(game, map);
-            var karp = game.OpenWild!.Put(map, pond, pond.Slots[0], 7, OpenWildField.Afloat(map, pond, 43_000, -38_000)!.Value, OpenYaw.East);
+            var karp = game.OpenWild!.Put(map, pond, pond.Slots[0], 7, OpenWorldWaterTests.In(map, 41.5, -38), OpenYaw.East);
             // Drawn with most of itself over the water, not on its feet a metre under
             var figure = engine.GatherOpenFigures(game.OpenField!).Single(x => x.Key == "wild:" + karp.Id);
-            float surface = (float)map.Ground.WaterAt(43, -38)!.Value;
+            float surface = (float)map.Ground.WaterAt(41.5, -38)!.Value;
             Assert.InRange(surface - figure.Feet.Y, 0.05f, 0.5f);
-            for (int f = 0; f < 60 * 8 && game.State != GameState.Battle; f++) Run(engine, 1, ActionFrame.Stick(127, 0));
+            for (int f = 0; f < 60 * 8 && game.State != GameState.Battle; f++) Run(engine, 1, ActionFrame.Stick(
+                (sbyte)Math.Clamp((karp.Pos.X - game.OpenPlayer!.Pos.X) / 5, -127, 127), (sbyte)Math.Clamp((karp.Pos.Z - game.OpenPlayer.Pos.Z) / 5, -127, 127)));
             Assert.Equal(GameState.Battle, game.State);
             Assert.Equal(("Magikarp", 7), (game.Battle!.EnemyPokemon!.Species.Name, game.Battle.EnemyPokemon.Level));
             Assert.Equal(BattleTerrain.Water, game.Battle.Core.Conditions.Terrain);

@@ -338,6 +338,9 @@
               "string",
               "null"
             ]
+          },
+          "water": {
+            "type": "boolean"
           }
         },
         "required": [

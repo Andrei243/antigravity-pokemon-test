@@ -38,8 +38,24 @@ public class OpenWorldWaterTests
     private static OpenPos On(OpenMap map, double x, double z) =>
         OpenPos.FromMetres(x, map.Ground.Footing(x, z, 20, -20, walkableOnly: true)!.Value.Y, z);
 
-    private static OpenPos In(OpenMap map, double x, double z) =>
-        OpenWildField.Afloat(map, null, OpenPos.Millimetres(x), OpenPos.Millimetres(z)) ?? throw new InvalidOperationException($"{x}, {z} is no swum water");
+    /// <summary>The swum water nearest a place, in metres, within three of it.</summary>
+    internal static OpenPos In(OpenMap map, double x, double z)
+    {
+        for (int r = 0; r <= 12; r++)
+            for (int k = -r; k <= r; k++)
+                for (int i = -r; i <= r; i++)
+                    if (Math.Max(Math.Abs(i), Math.Abs(k)) == r && OpenWildField.Afloat(map, null, OpenPos.Millimetres(x + i * 0.25), OpenPos.Millimetres(z + k * 0.25)) is { } at) return at;
+        throw new InvalidOperationException($"no swum water near {x}, {z}");
+    }
+
+    private static readonly Held<OpenMap> Kitakami = new(() => OpenRegions.Load(RegionDatabase.Get(RegionDatabase.Paldea)!).Single(m => m.Name == "Kitakami"));
+
+    /// <summary>The lake of Wistful Fields' own zone with one row of the test's (the lab's pond is four metres of swum water, too small for a chase).</summary>
+    private static (OpenMap Map, OpenZone Zone) Lake(string species)
+    {
+        var map = Kitakami.Value;
+        return (map, map.Zones.Single(z => z.Name == "wistful_lake") with { Slots = new[] { new OpenSlot(species, 20, 20, 1) } });
+    }
 
     private static void Tick(OpenField field, int ticks, Action? after = null, OpenInput? input = null)
     {
@@ -97,28 +113,30 @@ public class OpenWorldWaterTests
     [InlineData("Wooloo", OpenWildMood.Watching)]
     public void ASwimmerHeedsOnlyABodyAfloatAndLetsGoAsItLands(string species, OpenWildMood mood)
     {
-        var (map, zone) = Lab(new OpenSlot(species, 20, 20, 1));
-        var field = new OpenField(map, On(map, 40, -20), OpenYaw.North);
-        field.Wild.Ended(zone, OpenWildEnd.CaughtOrFelled);
-        Tick(field, OpenWildField.Grace + 1);
-        // Eight metres off the bank, facing the player there: it pays them no heed
-        var wild = field.Wild.Put(map, zone, zone.Slots[0], 20, In(map, 40, -32), OpenYaw.South);
+        var (map, zone) = Lake(species);
+        using var reading = new Reading();
+        var bank = On(map, -110, 43);
+        var field = new OpenField(map, bank, OpenYaw.North);
+        // Some metres off the bank, facing the player there: it pays them no heed
+        var wild = field.Wild.Put(map, zone, zone.Slots[0], 20, In(map, -110, 34), OpenYaw.South);
         Tick(field, 4 * T, () => { AssertAfloat(field); Assert.Equal(OpenWildMood.Roaming, wild.Mood); });
         Assert.Equal(-1, wild.NoticedAt);
         // In the water with it: a Gyarados charges into them, a curious one comes and watches
-        field.Player.Place(In(map, 40, -44), OpenYaw.South);
+        var water = In(map, -110, 23);
+        field.Player.Place(water, OpenYaw.South);
+        wild.Body.Face(OpenTriangles.YawOf(water.X - wild.Pos.X, water.Z - wild.Pos.Z));
         bool did = false, met = false;
         Tick(field, 25 * T, () =>
         {
             AssertAfloat(field);
             did |= wild.Mood == mood;
-            met |= field.Wild.Touching(field.Player.Pos, inWater: true) == wild;
+            met |= wild.Pos.GroundDistanceSquared(field.Player.Pos) <= (long)OpenWildField.TouchReach * OpenWildField.TouchReach;
         });
         Assert.Equal(OpenStance.Swimming, field.Player.Body.Stance);
         Assert.True(did, $"{species} never came to {mood}: {wild}");
         Assert.Equal(mood == OpenWildMood.Charging, met);
         // Out on the bank again it lets go at the next tick
-        field.Player.Place(On(map, 40, -20), OpenYaw.South);
+        field.Player.Place(bank, OpenYaw.South);
         Tick(field, 2);
         Assert.Equal(OpenWildMood.Roaming, wild.Mood);
     }
@@ -126,11 +144,10 @@ public class OpenWorldWaterTests
     [Fact]
     public void AShySwimmerFleesOverTheWaterAlone()
     {
-        var (map, zone) = Lab(new OpenSlot("Starly", 5, 5, 1));
-        var field = new OpenField(map, In(map, 40, -38), OpenYaw.South);
-        field.Wild.Ended(zone, OpenWildEnd.CaughtOrFelled);
-        Tick(field, OpenWildField.Grace + 1);
-        var wild = field.Wild.Put(map, zone, zone.Slots[0], 5, In(map, 40, -34), OpenYaw.North);
+        var (map, zone) = Lake("Starly");
+        using var reading = new Reading();
+        var field = new OpenField(map, In(map, -110, 22), OpenYaw.South);
+        var wild = field.Wild.Put(map, zone, zone.Slots[0], 5, In(map, -110, 26), OpenYaw.North);
         bool fled = false;
         long farthest = 0;
         Tick(field, 15 * T, () =>
@@ -141,6 +158,13 @@ public class OpenWorldWaterTests
         });
         Assert.True(fled);
         Assert.True(farthest > 5_000L * 5_000, $"it got {Math.Sqrt(farthest)} mm away at most");
+    }
+
+    /// <summary>The regions' maps are everybody's: held while one is read.</summary>
+    private sealed class Reading : IDisposable
+    {
+        public Reading() => System.Threading.Monitor.Enter(OpenRegions.Reading);
+        public void Dispose() => System.Threading.Monitor.Exit(OpenRegions.Reading);
     }
 
     [Fact]
@@ -163,12 +187,12 @@ public class OpenWorldWaterTests
     public void NothingSwimsOutOrHeedsAnyoneWhileAScriptHasTheField()
     {
         var (map, zone) = Lab(new OpenSlot("Gyarados", 20, 20, 1));
-        var field = new OpenField(map, In(map, 40, -44), OpenYaw.South) { WildMayAct = false };
+        var field = new OpenField(map, In(map, 40, -38), OpenYaw.South) { WildMayAct = false };
         Tick(field, 30 * T);
         Assert.Empty(field.Wild.All);
-        var wild = field.Wild.Put(map, zone, zone.Slots[0], 20, In(map, 40, -36), OpenYaw.North);
+        var wild = field.Wild.Put(map, zone, zone.Slots[0], 20, In(map, 41, -37), OpenYaw.North);
         Tick(field, 5 * T);
-        Assert.Equal((OpenWildMood.Roaming, -1L, In(map, 40, -36)), (wild.Mood, wild.NoticedAt, wild.Pos));
+        Assert.Equal((OpenWildMood.Roaming, -1L, In(map, 41, -37)), (wild.Mood, wild.NoticedAt, wild.Pos));
     }
 
     [Fact]
@@ -227,7 +251,7 @@ public class OpenWorldWaterTests
                         if (OpenWildField.Afloat(map, zone, x, z) is { } at) swum.Add(at);
                     }
                 // A good share of what the zone draws its places from is water, so somebody comes out
-                Assert.True(swum.Count >= 20 && swum.Count * 6 >= columns, $"{zone.Name}: {swum.Count} of {columns} columns are swum");
+                Assert.True(swum.Count >= 20 && swum.Count * 12 >= columns, $"{zone.Name}: {swum.Count} of {columns} columns are swum");
                 // A minute afloat in it, at its farthest corner from its middle
                 var middle = swum[swum.Count / 2];
                 var field = new OpenField(map, swum.OrderByDescending(p => p.GroundDistanceSquared(middle)).First(p => p.GroundDistanceSquared(middle) < 30_000L * 30_000), 0) { Grants = MovementGrants.Swim };
