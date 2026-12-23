@@ -2,7 +2,9 @@
   // Dyna Tree Hill (plan 33 · GL9): a round hill over Ballimere Lake with one enormous red tree on it. Our own tree.
   // Scripts: Data/scripts/tundra_dyna_tree_hill.txt
   "markers": [
-    { "name": "dyna_tree_hill", "at": [124, 13.13, -55], "yaw": 120 }
+    { "name": "dyna_tree_hill", "at": [124, 13.13, -55], "yaw": 120 },
+    { "name": "tree_birds", "at": [129.5, 15.41, -56.5], "yaw": 90 },
+    { "name": "tree_zapdos_off", "at": [118, 11.07, -60], "yaw": 270 }
   ],
   "triggers": [
     { "name": "the_red_tree", "cylinder": {"at": [127.4, -59.2], "radius": 1.8, "bottom": 14.08, "top": 19.08}, "script": "TheRedTree" }
@@ -27,5 +29,10 @@
       ],
       "density": 3, "cap": 2
     }
+  ],
+  "people": [
+    { "name": "articuno_tree", "at": [129.5, 15.41, -56.5], "yaw": 200, "species": "Articuno-Galar", "displayName": "Articuno", "script": "TheRedTree", "shownBy": "FLAG_GALAR_BIRDS_AT_TREE" },
+    { "name": "zapdos_tree", "at": [126, 15.39, -62.5], "yaw": 90, "species": "Zapdos-Galar", "displayName": "Zapdos", "script": "TheRedTree", "shownBy": "FLAG_GALAR_BIRDS_AT_TREE" },
+    { "name": "moltres_tree", "at": [122.5, 13.16, -59], "yaw": 60, "species": "Moltres-Galar", "displayName": "Moltres", "script": "TheRedTree", "shownBy": "FLAG_GALAR_BIRDS_AT_TREE" }
   ]
 }

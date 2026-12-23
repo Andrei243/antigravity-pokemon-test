@@ -800,6 +800,8 @@ A file that can't be read is `Damaged`; `BattleRecordFile.Read` says which of th
 
 `recipes.json`'s `sandwiches` (plan 34 · PD7, decision 4 at its recommendation) is a second section in `kitchen`'s shape, the dishes of a Paldean picnic: `most`, `plain` (`picnicSandwich`), four `grades` (every power half an hour of play, 1,800 seconds) and the `dishes`, each a sandwich of ours with its `needs` and `power` (`campPot.dish.name.<id>` and `.desc.<id>` in `ui.json`, as the camp's dishes); the content check and `KitchenTests`' rules hold it as they hold `kitchen`.
 
+`Data/world/galar/adventures.json` (plan 33 · GL9; `Models/DynamaxAdventures.cs`; ours, read strictly) is the Max Lair's: `rentals`, the species lent at its desk and met in its dens, and `legends`, those asleep at the bottom, the first of them the first adventure's. Species of the games by their English names, no forms; a legend is in one list only.
+
 `Data/world/paldea/crystals.json` (plan 34 · PD7; `Models/Raids.cs`, `Raids.Paldea`; ours, read strictly) is Paldea's Tera crystals in the shape of Galar's `dens.json` (`RaidDensFile`): `dens`, each crystal's `id` (its open place's trigger is `crystal_<id>`, whose script says `raid crystal "<id>"`), the `area` it stands in and its `rows` (`species` or form, `stars` one to five, `weight`, `version` 0 both, 1 Scarlet, 2 Violet, and `tera` where its Tera Type is fixed, else drawn by the day); and `raiders`, the academy's students who answer a crystal's call (`name`, `look`, `species`). A crystal named here and no trigger of the open map, or the other way round, fails `PaldeaTeraRaidTests`.
 ## Training
 

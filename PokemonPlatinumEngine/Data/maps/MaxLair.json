@@ -1,0 +1,189 @@
+{
+  "name": "MaxLair",
+  "displayName": "Max Lair",
+  "bgmTrack": "galar/wild_area",
+  "interior": "Lab",
+  "trees": "Round",
+  "battleArena": "Cave",
+  "width": 15,
+  "height": 11,
+  "ground": [
+    "###############",
+    "###############",
+    "###############",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#_____________#",
+    "#######D#######"
+  ],
+  "solid": [
+    "###############",
+    "###############",
+    "###############",
+    "###.......#.###",
+    "#.....###.....#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.##.........##",
+    "#.............#",
+    "#######.#######"
+  ],
+  "behaviours": [
+    { "x": 6, "y": 4, "width": 3, "depth": 1, "behaviour": "Counter" }
+  ],
+  "props": [
+    {
+      "type": "LabDesk",
+      "x": 7,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "LabDesk",
+      "x": 8,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "LabDesk",
+      "x": 6,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "LabMachine",
+      "x": 1,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "LabMachine",
+      "x": 2,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Computer",
+      "x": 12,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Bookshelf",
+      "x": 13,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Tank",
+      "x": 10,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Crates",
+      "x": 13,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Bench",
+      "x": 2,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Bench",
+      "x": 3,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 7,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 10,
+      "targetMap": "CrownTundra",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "lair_desk",
+      "name": "Scientist",
+      "npcType": "scientist",
+      "x": 7,
+      "y": 3,
+      "facing": "Down",
+      "script": "Desk"
+    },
+    {
+      "id": "peonia_in_lair",
+      "name": "Peonia",
+      "npcType": "peonia",
+      "x": 9,
+      "y": 5,
+      "facing": "Left",
+      "script": "Peonia",
+      "shownBy": "FLAG_GALAR_PEONIA_IN_LAIR"
+    },
+    {
+      "id": "dynite_trader",
+      "name": "Ore Trader",
+      "npcType": "hiker",
+      "x": 3,
+      "y": 5,
+      "facing": "Right",
+      "script": "Trader"
+    },
+    {
+      "id": "lair_raider_ada",
+      "name": "Ada",
+      "npcType": "lass",
+      "x": 3,
+      "y": 7,
+      "facing": "Up",
+      "dialog": [
+        "Never pick the den nobody else wants. I did once. It was a Copperajah. It sat down."
+      ]
+    },
+    {
+      "id": "lair_raider_ellis",
+      "name": "Ellis",
+      "npcType": "gentleman",
+      "x": 12,
+      "y": 6,
+      "facing": "Left",
+      "dialog": [
+        "One goes down with a stranger and comes up with a friend. It is not always the same stranger."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

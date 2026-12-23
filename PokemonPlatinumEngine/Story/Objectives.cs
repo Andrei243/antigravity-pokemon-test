@@ -450,6 +450,18 @@ public static class Objectives
         (759, "galarTundraTrain", AtLeast("VAR_GALAR_TUNDRA", 1), false),
         (760, "galarTundraPeony", AtLeast("VAR_GALAR_TUNDRA", 2), false),
         (761, "galarTundraLodge", AtLeast("VAR_GALAR_TUNDRA", 3), false),
+        // (GL9's second session: the king by VAR_GALAR_CALYREX (tundra_freezington.txt's header), the four temples' titans, the
+        // three birds and the three swords, each done by what never clears once it's done)
+        (762, "galarTundraCrown", AtLeast("VAR_GALAR_CALYREX", 2), false),
+        (763, "galarTundraKing", AtLeast("VAR_GALAR_CALYREX", 3), false),
+        (764, "galarTundraSeeds", AtLeast("VAR_GALAR_CALYREX", 4), false),
+        (765, "galarTundraSteed", AtLeast("VAR_GALAR_CALYREX", 5), false),
+        (766, "galarTundraReins", AtLeast("VAR_GALAR_CALYREX", 6), false),
+        (767, "galarTundraShrine", AtLeast("VAR_GALAR_CALYREX", 7), false),
+        (768, "galarTundraTree", s => s.Has("FLAG_GALAR_BIRDS_PARTED"), false),
+        (769, "galarTundraBirds", s => s.Has("FLAG_GALAR_ARTICUNO_DONE") && s.Has("FLAG_GALAR_ZAPDOS_DONE") && s.Has("FLAG_GALAR_MOLTRES_DONE"), false),
+        (770, "galarTundraTitans", s => s.Has("FLAG_GALAR_TUNDRA_REGIROCK") && s.Has("FLAG_GALAR_TUNDRA_REGICE") && s.Has("FLAG_GALAR_TUNDRA_REGISTEEL"), false),
+        (771, "galarTundraSplit", s => s.Has("FLAG_GALAR_TUNDRA_REGIELEKI") || s.Has("FLAG_GALAR_TUNDRA_REGIDRAGO"), false),
         (799, "galarFree", null, false));
 
     // Paldea (plan 34 · PD1): the first chapter, Cabo Poco to the academy's door in Mesagoza, by VAR_PALDEA_STORY

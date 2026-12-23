@@ -5,7 +5,10 @@
     { "name": "old_cemetery", "at": [-4, 9.56, -68], "yaw": 180 }
   ],
   "triggers": [
-    { "name": "the_largest_grave", "cylinder": {"at": [-3, -88], "radius": 1.5, "bottom": 8.5, "top": 13.5}, "script": "TheLargestGrave" }
+    { "name": "the_largest_grave", "cylinder": {"at": [-3, -88], "radius": 1.5, "bottom": 8.5, "top": 13.5}, "script": "TheLargestGrave" },
+    { "name": "the_dark_field", "cylinder": {"at": [-14, -61], "radius": 1.6, "bottom": 8.5, "top": 13.7}, "script": "TheDarkField" },
+    { "name": "the_small_grave", "cylinder": {"at": [4, -77.4], "radius": 1.2, "bottom": 8.3, "top": 13.5}, "script": "TheSmallGrave" },
+    { "name": "tracks_green_3", "cylinder": {"at": [26, -76], "radius": 1.4, "bottom": 8.1, "top": 13.3}, "script": "TracksGreen3" }
   ],
   "solids": [
     { "name": "an old grave, the first 1", "min": [-22.55, 9.5, -72.25], "max": [-21.45, 10.6, -71.75] },
@@ -70,7 +73,8 @@
     }
   ],
   "people": [
-    { "name": "cemetery_keeper", "at": [1, 9.55, -76], "yaw": 300, "look": "old_man", "displayName": "Old Man", "lines": ["I sweep the leaves off them. There isn't a tree for half a mile, but there are always leaves. I don't ask any more."] }
+    { "name": "cemetery_keeper", "at": [1, 9.55, -76], "yaw": 300, "look": "old_man", "displayName": "Old Man", "lines": ["I sweep the leaves off them. There isn't a tree for half a mile, but there are always leaves. I don't ask any more."] },
+    { "name": "spectrier_field", "at": [-18, 9.95, -62], "yaw": 90, "species": "Spectrier", "displayName": "Spectrier", "script": "Spectrier", "shownBy": "FLAG_GALAR_SPECTRIER_IN_FIELD", "hiddenBy": "FLAG_DAILY_GALAR_SECOND_STEED" }
   ],
   "trees": [
     { "at": [-36, -70], "kind": "pine", "size": 1.1 },

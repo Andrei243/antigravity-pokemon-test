@@ -130,7 +130,8 @@
       "dialog": [
         "Welcome to Freezington! Forty people, five houses and one king, and the king's made of wood.",
         "My grandfather's grandfather said he was real, and rode a great horse up to the mountain. We'd all like to believe it. It's a long winter."
-      ]
+      ],
+      "script": "Mayor"
     },
     {
       "id": "mayors_wife",
@@ -141,7 +142,8 @@
       "facing": "Down",
       "dialog": [
         "The soup's turnip. It's always turnip. Ask me what's for pudding. Go on."
-      ]
+      ],
+      "script": "MayorsWife"
     }
   ],
   "wildEncounters": []

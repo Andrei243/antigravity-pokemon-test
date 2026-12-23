@@ -274,6 +274,19 @@ public static class FormChanges
         return new ItemUseResult(true, Text.Of("bag.fused", ("name", p.DisplayName), ("partner", partner.DisplayName))) { Wanted = wanted };
     }
 
+    /// <summary>
+    /// A Pokémon met in the wild in a fused form (plan 33 · GL9: the king of the Crown Tundra on its steed) has its partner in
+    /// it, at <paramref name="partnerLevel"/> and of its own making, and the move the two of them learn in the place of its
+    /// first, so that once caught the fusion's item parts them as it parts any other. Anyone in no fused form is left alone.
+    /// </summary>
+    public static void MeetFused(Pokemon p, int partnerLevel, Random rng)
+    {
+        if (p.FusedWith != null || Fusions.FirstOrDefault(f => f.Holder == p.Species.Name && f.Form == p.Form) is not { } fusion) return;
+        p.FusedWith = new Pokemon(PokemonDatabase.Get(fusion.Partner)!, partnerLevel, rng);
+        if (fusion.Learns is not { } move || p.Knows(move) || p.TryLearn(move)) return;
+        p.ReplaceMove(0, move);
+    }
+
     private static ItemUseResult Split(Fusion f, Pokemon p, Party party)
     {
         var partner = p.FusedWith!;

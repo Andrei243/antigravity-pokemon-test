@@ -1,0 +1,21 @@
+# The Iceberg Ruins (plan 33 · GL9, its second session): one hall in the Crown Tundra, its door opened by what's written over it
+# (docs/mechanics/rulings.md, "The Crown Tundra's legends"). Our own lines.
+
+
+script Titan
+  text "A block of ice stands in the middle of the hall. The floor round it is dry. It has never once dripped."
+  shake self 6
+  cry "Regice"
+  text "Seven dots came up through the ice from a long way inside."
+  wildbattle "Regice" 70
+  if result == 3 goto Caught
+  if rule nocatching "Regice" goto Caught
+  setflag FLAG_DAILY_GALAR_TUNDRA_REGICE
+  hide self
+  text "It went out through the wall like a sunbeam through a window. The cold will be back tomorrow, and so will it."
+  end
+label Caught
+  clearflag FLAG_GALAR_REGICE_WAITS
+  setflag FLAG_GALAR_TUNDRA_REGICE
+  hide self
+  end

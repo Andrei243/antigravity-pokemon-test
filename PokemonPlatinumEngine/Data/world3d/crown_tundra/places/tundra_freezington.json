@@ -7,7 +7,11 @@
     { "name": "peonys_lodge_door", "at": [-117, 18.05, 68.5], "yaw": 0 },
     { "name": "mayors_house_door", "at": [-73, 18.05, 67], "yaw": 0 },
     { "name": "freezington_east", "at": [-51, 18.22, 75], "yaw": 90 },
-    { "name": "freezington_north", "at": [-99, 17.56, 54], "yaw": 180 }
+    { "name": "freezington_north", "at": [-99, 17.56, 54], "yaw": 180 },
+    { "name": "the_kings_spot", "at": [-86.5, 18, 78.5], "yaw": 315 },
+    { "name": "peony_in_the_square", "at": [-88, 18, 82], "yaw": 320 },
+    { "name": "freezington_lodge_corner", "at": [-106, 18, 70], "yaw": 90 },
+    { "name": "steed_in_the_square", "at": [-98, 18, 82], "yaw": 60 }
   ],
   "doors": [
     { "name": "peonys_lodge_door", "box": {"min": [-118, 17.4, 64], "max": [-116, 21, 65]}, "room": "Freezington_PeonysLodge", "at": [5, 8], "facing": "up", "out": "peonys_lodge_door" },
@@ -50,7 +54,11 @@
     { "name": "freezington_man", "at": [-85, 18.05, 71.5], "yaw": 240, "look": "worker", "displayName": "Farmer", "lines": ["The ground up here gives us turnips the size of a thumb. In the old songs it gave us turnips the size of a Snorlax."] },
     { "name": "freezington_child", "at": [-104, 18.05, 75], "yaw": 60, "look": "youngster", "displayName": "Boy", "lines": ["The big one's Dad. The little one's me. I'm not doing Mum's nose till somebody finds a carrot."], "moves": "wander", "radius": 3 },
     { "name": "freezington_smith", "at": [-87, 18.05, 90], "yaw": 200, "look": "hiker", "displayName": "Hiker", "lines": ["Four stone houses stand out there with no way in: one in the snowfield, two in the Giant's Bed, one down the pass. I've knocked on all four."] },
-    { "name": "freezington_yamper", "at": [-97, 18.05, 78], "yaw": 120, "species": "Yamper", "displayName": "Yamper", "lines": ["Yamper shakes the snow off its back and onto yours."], "moves": "wander", "radius": 4 }
+    { "name": "freezington_yamper", "at": [-97, 18.05, 78], "yaw": 120, "species": "Yamper", "displayName": "Yamper", "lines": ["Yamper shakes the snow off its back and onto yours."], "moves": "wander", "radius": 4 },
+    { "name": "calyrex_square", "at": [-86.5, 18, 78.5], "yaw": 315, "species": "Calyrex", "displayName": "Calyrex", "script": "Calyrex", "shownBy": "FLAG_GALAR_CALYREX_IN_SQUARE" },
+    { "name": "peony_square", "at": [-88, 18, 82], "yaw": 320, "look": "peony", "displayName": "Peony", "script": "Calyrex", "shownBy": "FLAG_GALAR_PEONY_IN_SQUARE" },
+    { "name": "glastrier_square", "at": [-98, 18, 82], "yaw": 60, "species": "Glastrier", "displayName": "Glastrier", "script": "Calyrex", "shownBy": "FLAG_GALAR_GLASTRIER_IN_SQUARE" },
+    { "name": "spectrier_square", "at": [-98, 18, 82], "yaw": 60, "species": "Spectrier", "displayName": "Spectrier", "script": "Calyrex", "shownBy": "FLAG_GALAR_SPECTRIER_IN_SQUARE" }
   ],
   "trees": [
     { "at": [-104, 56], "kind": "pine", "size": 1 },

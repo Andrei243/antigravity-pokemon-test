@@ -1,0 +1,244 @@
+# The Max Lair's upper station (plan 33 · GL9, its second session), under the cliff at Slippery Slope's turn: the desk that lends
+# Pokémon for a Dynamax Adventure, the way down told as it's walked (Models/DynamaxAdventures.cs, docs/scripts.md, "Dynamax
+# Adventures"), Peonia, whose first one it is, and a trader in Dynite Ore. The rules are docs/mechanics/rulings.md's, "The Max
+# Lair". Our own lines.
+#
+# VAR_GALAR_LAIR_BEGUN counts the adventures begun, VAR_GALAR_DYNITE the ore held; FLAG_GALAR_LAIR_<LEGEND> a legend taken home.
+
+
+script Desk
+  face lair_desk player
+  speaker "Scientist"
+  adventure legend
+  if var VAR_GALAR_LAIR_BEGUN == 0 goto First
+  say "Welcome back. The needles have been jumping all morning. Whatever's at the bottom today, it's the size and shape of a {species:VAR_GALAR_LAIR_LEGEND}."
+  choose "What shall it be?" "A Dynamax Adventure" "How does it work?" "Not today"
+  if result == 0 goto Start
+  if result == 1 goto How
+  say "The mountain isn't going anywhere. It snores, but it stays put."
+  end
+label How
+  say "Your own team waits up here in the warm. The dens don't take kindly to strangers, so we lend you one that was born down there."
+  say "Three other Trainers go with you. There are three dens on the way, and something old at the bottom. Whatever you beat is caught, and you may swap to it."
+  say "If a den throws you out, up you all come. And either way you may keep one of the ones you caught. One! We have a form for it."
+  end
+label First
+  face peonia_in_lair player
+  speaker "Peonia"
+  say "You came! Right, listen. There's a Suicune at the bottom. An actual Suicune! It walks on the water down there, and nobody's seen it but the needles."
+  say "I'm going, and I've got two people, and they need four. So it's you. Dad doesn't need to know. Dad will know. But he doesn't need to."
+  speaker "Scientist"
+  say "You'll go down with one of ours, not your own. Three dens on the way, and then the bottom. Beat it and it's caught. At the end, each of you keeps one."
+  ask "Are you ready to go down?"
+  if no goto NotYet
+  adventure begin peonia
+  goto Lend
+label NotYet
+  speaker "Peonia"
+  say "Fine. I'll just stand here. Quietly. Next to the biggest adventure of my life."
+  end
+label Start
+  adventure begin
+label Lend
+  speaker "Scientist"
+  say "These three are rested. Take your pick."
+  choose "Which will you borrow?" "{species:VAR_GALAR_LAIR_OFFER_1}" "{species:VAR_GALAR_LAIR_OFFER_2}" "{species:VAR_GALAR_LAIR_OFFER_3}"
+  if result == 1 goto Second
+  if result == 2 goto Third
+  adventure take 1
+  goto Down
+label Second
+  adventure take 2
+  goto Down
+label Third
+  adventure take 3
+label Down
+  fade out
+  sound "door_open"
+  text "The lift went down for a long time. The light through its floor was red, and it had a heartbeat."
+  fade in
+  call WayDown
+  if var VAR_GALAR_LAIR_BEGUN != 1 end
+  face peonia_in_lair player
+  speaker "Peonia"
+  say "That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches."
+  end
+
+
+# The way down, from the lift to the haul: three choices of two dens, the legend, and what is kept
+script WayDown
+label Next
+  adventure next
+  if result == 0 goto Up
+  if result == 1 goto Bottom
+  text "The way divides. A light burns down each side of it: on the left the colour of the {lair:1} type, on the right the colour of the {lair:2} type."
+  choose "Which way?" "Left: {lair:1}" "Right: {lair:2}"
+  if result == 1 goto Right
+  adventure enter 1
+  goto Den
+label Right
+  adventure enter 2
+label Den
+  text "The den opened out, and a {species:VAR_GALAR_LAIR_BOSS} raised its head until it touched the roof!"
+  adventure fight
+  if lost goto Thrown
+  text "It shrank back to its own size and lay blinking. A ball was thrown, and the {species:VAR_GALAR_LAIR_BOSS} was caught."
+  ask "Go on with the one just caught, in place of the one in hand?"
+  if yes adventure swap
+  adventure rest
+  text "Somebody passed a flask round. Everybody's Pokémon got its breath back, or half of it."
+  goto Next
+label Bottom
+  adventure enter 1
+  text "There were no more ways. There was one hall, with a lake of red light in it, and somebody standing in the middle who had been asleep since before there were names."
+  text "It was a {species:VAR_GALAR_LAIR_BOSS}, and it was awake now!"
+  adventure fight
+  if lost goto Thrown
+  text "The red light went out. In the quiet, a ball rocked three times, and the {species:VAR_GALAR_LAIR_BOSS} was caught!"
+  goto Next
+label Thrown
+  text "The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout."
+label Up
+  heal
+  adventure ore
+  if result == 0 goto Empty
+  text "The lift was waiting at the top. There were {result} pieces of Dynite Ore in {player}'s pockets, and they were humming."
+  if rule nocatching goto Let
+label Haul
+  adventure haul
+  if result == 0 goto Let
+  ask "Will you keep the {species:VAR_GALAR_LAIR_HAUL}?"
+  if no goto Haul
+  adventure keep
+  fanfare item
+  text "The {species:VAR_GALAR_LAIR_HAUL} is yours! The others went back down in the lift, together."
+  goto Over
+label Let
+  text "Everyone who had been caught went back down in the lift, and seemed glad to."
+  goto Over
+label Empty
+  text "The lift was waiting at the top. There was nothing in it but everyone who had gone down."
+label Over
+  adventure end
+  return
+
+
+script Peonia
+  face peonia_in_lair player
+  speaker "Peonia"
+  if var VAR_GALAR_LAIR_BEGUN == 0 goto Waiting
+  say "I've been down eleven times. I've got a system. It's mostly shouting. I think I get it from somebody."
+  end
+label Waiting
+  say "Go and talk to the desk! They said they need four! We're four! Well, we're three and a half, if you keep standing there."
+  end
+
+
+# What Dynite Ore buys: the stones the tundra's own evolutions ask for, and what a team of any age can use
+script Trader
+  speaker self
+  if flag FLAG_GALAR_MET_DYNITE_TRADER goto Known
+  setflag FLAG_GALAR_MET_DYNITE_TRADER
+  say "That humming in your pocket is Dynite Ore. Don't put it near your phone. Put it near me. I give very good things for it."
+label Known
+  choose "You have {var:VAR_GALAR_DYNITE} pieces of Dynite Ore. What would you like?" "Water Stone: 4" "Leaf Stone: 4" "Dusk Stone: 4" "Ice Stone: 4" "Cracked Pot: 5" "What else is there?"
+  if result == 0 goto Good1
+  if result == 1 goto Good2
+  if result == 2 goto Good3
+  if result == 3 goto Good4
+  if result == 4 goto Good5
+  choose "Then there are these." "Shiny Stone: 4" "Sun Stone: 4" "Dawn Stone: 4" "Razor Claw: 5" "Reaper Cloth: 5" "What else is there?"
+  if result == 0 goto Good6
+  if result == 1 goto Good7
+  if result == 2 goto Good8
+  if result == 3 goto Good9
+  if result == 4 goto Good10
+  choose "And these are the dear ones." "Max Mushrooms: 8" "Bottle Cap: 8" "Exp. Candy XL: 8" "Ability Capsule: 15" "Ability Patch: 60" "Nothing, thanks"
+  if result == 0 goto Good11
+  if result == 1 goto Good12
+  if result == 2 goto Good13
+  if result == 3 goto Good14
+  if result == 4 goto Good15
+  say "Then keep humming. I'll hear you coming."
+  end
+label Good1
+  if var VAR_GALAR_DYNITE < 4 goto Short
+  addvar VAR_GALAR_DYNITE -4
+  give "Water Stone"
+  goto Sold
+label Good2
+  if var VAR_GALAR_DYNITE < 4 goto Short
+  addvar VAR_GALAR_DYNITE -4
+  give "Leaf Stone"
+  goto Sold
+label Good3
+  if var VAR_GALAR_DYNITE < 4 goto Short
+  addvar VAR_GALAR_DYNITE -4
+  give "Dusk Stone"
+  goto Sold
+label Good4
+  if var VAR_GALAR_DYNITE < 4 goto Short
+  addvar VAR_GALAR_DYNITE -4
+  give "Ice Stone"
+  goto Sold
+label Good5
+  if var VAR_GALAR_DYNITE < 5 goto Short
+  addvar VAR_GALAR_DYNITE -5
+  give "Cracked Pot"
+  goto Sold
+label Good6
+  if var VAR_GALAR_DYNITE < 4 goto Short
+  addvar VAR_GALAR_DYNITE -4
+  give "Shiny Stone"
+  goto Sold
+label Good7
+  if var VAR_GALAR_DYNITE < 4 goto Short
+  addvar VAR_GALAR_DYNITE -4
+  give "Sun Stone"
+  goto Sold
+label Good8
+  if var VAR_GALAR_DYNITE < 4 goto Short
+  addvar VAR_GALAR_DYNITE -4
+  give "Dawn Stone"
+  goto Sold
+label Good9
+  if var VAR_GALAR_DYNITE < 5 goto Short
+  addvar VAR_GALAR_DYNITE -5
+  give "Razor Claw"
+  goto Sold
+label Good10
+  if var VAR_GALAR_DYNITE < 5 goto Short
+  addvar VAR_GALAR_DYNITE -5
+  give "Reaper Cloth"
+  goto Sold
+label Good11
+  if var VAR_GALAR_DYNITE < 8 goto Short
+  addvar VAR_GALAR_DYNITE -8
+  give "Max Mushrooms"
+  goto Sold
+label Good12
+  if var VAR_GALAR_DYNITE < 8 goto Short
+  addvar VAR_GALAR_DYNITE -8
+  give "Bottle Cap"
+  goto Sold
+label Good13
+  if var VAR_GALAR_DYNITE < 8 goto Short
+  addvar VAR_GALAR_DYNITE -8
+  give "Exp. Candy XL"
+  goto Sold
+label Good14
+  if var VAR_GALAR_DYNITE < 15 goto Short
+  addvar VAR_GALAR_DYNITE -15
+  give "Ability Capsule"
+  goto Sold
+label Good15
+  if var VAR_GALAR_DYNITE < 60 goto Short
+  addvar VAR_GALAR_DYNITE -60
+  give "Ability Patch"
+  goto Sold
+label Sold
+  say "A pleasure. That leaves you {var:VAR_GALAR_DYNITE}."
+  end
+label Short
+  say "You're a few pieces short of that one. There's plenty more down the lift."
+  end

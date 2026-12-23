@@ -258,6 +258,8 @@ public enum Op
     Calus,
     // Lavinia's choir (plan 46 · CP24): led and waited for, RESULT 1 where the chorus kept in time
     Choir,
+    // The Max Lair's Dynamax Adventures (plan 33 · GL9): a way down of rentals, dens and a legend
+    Adventure,
 }
 
 /// <summary>How two numbers are compared in a condition.</summary>

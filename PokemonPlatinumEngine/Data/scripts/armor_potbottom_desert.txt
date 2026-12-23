@@ -5,3 +5,43 @@ script DenDesert
   raid den "armor_desert_1"
   call GalarDen
   end
+
+
+# Moltres of Galar (plan 33 · GL9), parted from the other two at the Crown Tundra's red tree: it's on a high stone, and comes down
+# only to somebody it hasn't frightened
+script Moltres
+  cry "Moltres-Galar"
+  text "Black feathers drift down over the sand, and burn where they land. High on the stone, Moltres is looking at you as if you were a bad smell."
+  choose "It opens its wings. What do you do?" "Run at it" "Look at your shoes" "Stand where you are" "Leave it be"
+  if result == 0 goto Run
+  if result == 1 goto Shoes
+  if result == 2 goto Stand
+  end
+label Run
+  text "It went up without a beat of its wings, and hung there until you'd stopped being ridiculous. Then it came down again."
+  end
+label Shoes
+  text "A great contempt settled on you like soot. When you looked up it had turned its back."
+  end
+label Stand
+  scene "The black bird comes down"
+  letterbox on
+  effect ripple 0 0 1.2
+  text "The dull red light went right through you. You had the thought that you ought to lie down and give up everything. You had it, and you let it go by."
+  cry "Moltres-Galar"
+  text "Moltres came down off the stone, slowly, and folded its wings. It isn't used to being looked at for this long."
+  letterbox off
+  wildbattle "Moltres-Galar" 70
+  if result == 3 goto Caught
+  if rule nocatching "Moltres" goto Caught
+  setflag FLAG_DAILY_GALAR_MOLTRES
+  hide moltres_desert
+  text "It left a scorched feather and no other sign. The stone is still warm. It'll be back for it tomorrow."
+  endscene
+  end
+label Caught
+  clearflag FLAG_GALAR_MOLTRES_FOUND
+  setflag FLAG_GALAR_MOLTRES_DONE
+  hide moltres_desert
+  endscene
+  end
