@@ -198,6 +198,55 @@ public class CharacterFilesTests
         }
     }
 
+    [Fact]
+    public void ATieHangsFromAShirtAndNeverUnderAScarfOrThroughAJacket()
+    {
+        foreach (string script in new[] { "people_chibi.py", "people_grown.py" })
+            Assert.All(new[] { "hat.FlatCap", "extra.Tie" }, piece => Assert.True(PiecesOf(script).ContainsKey(piece), $"{script} makes no {piece}"));
+        foreach (string look in Players)
+        {
+            // In place of the collar, on the shirt or the short-sleeved one; the boy's jacket is put off for it
+            var shirt = Worn(look, "spring_term_shirt");
+            Assert.False(shirt.Jacket);
+            var pieces = CharacterFiles.Wanted(shirt).Clothes;
+            Assert.Contains("top.Shirt", pieces);
+            Assert.Contains("extra.Tie", pieces);
+            Assert.DoesNotContain("extra.Collar?", pieces);
+            Assert.Contains("top.Tee", CharacterFiles.Wanted(Worn(look, "summer_term_shirt")).Clothes);
+            // Another top puts it away again, and the look's own is as it was
+            Assert.DoesNotContain("extra.Tie", CharacterFiles.Wanted(Worn(look, "regatta_shirt")).Clothes);
+            Assert.False(CharacterStyle.For(look).Tie);
+            // Every cut has its own piece under a flat cap: it covers the crown
+            Assert.Contains("hat.FlatCap", CharacterFiles.Wanted(Worn(look, "peat_cap")).Clothes);
+            Assert.True(CharacterFiles.CoversCrown(Headwear.FlatCap));
+        }
+        Assert.DoesNotContain("extra.Tie", CharacterFiles.Wanted(new CharacterStyle { Tie = true, Scarf = true }).Clothes);
+    }
+
+    [Theory]
+    [InlineData("PLAYER", CharacterKitOf.Chibi)]
+    [InlineData("DAWN", CharacterKitOf.Chibi)]
+    [InlineData("PLAYER", CharacterKitOf.Grown)]
+    [InlineData("DAWN", CharacterKitOf.Grown)]
+    public void TheKitsHangATieDownTheMiddleOfTheShirtsFront(string look, CharacterKitOf kit)
+    {
+        string type = CharacterStyle.InKit(PokemonPlatinumEngine.Core.Outfit.Dress(look, PokemonPlatinumEngine.Core.Outfit.Own with { Top = "spring_term_shirt", Bag = "no_bag" }),
+            kit == CharacterKitOf.Grown ? PokemonPlatinumEngine.Data.CharacterKit.Grown : PokemonPlatinumEngine.Data.CharacterKit.Chibi);
+        var rig = CharacterModels.Build(type);
+        var mesh = rig.Clothes!;
+        static bool Near(Color a, Color b) => Math.Abs(a.R - b.R) + Math.Abs(a.G - b.G) + Math.Abs(a.B - b.B) < 40;
+        var tie = Enumerable.Range(0, mesh.VertexCount).Where(v => Near(mesh.Colors[v], rig.Style.Accent)).Select(v => mesh.Positions[v]).ToList();
+        Assert.True(tie.Count > 60, $"{type}: only {tie.Count} vertices of the tie show");
+        Assert.All(tie, p => Assert.True(MathF.Abs(p.X) < 0.04f && p.Z > 0.05f, $"{type}: a point of the tie at {p}"));
+        // One length from the collar to near the hem, seen all the way: no stretch of it sinks into the shirt
+        float high = tie.Max(p => p.Y), low = tie.Min(p => p.Y);
+        Assert.True(high - low > 0.1f, $"{type}: a tie {high - low:0.000} long");
+        for (float y = low + 0.01f; y < high - 0.01f; y += 0.012f)
+            Assert.True(tie.Any(p => MathF.Abs(p.Y - y) < 0.009f), $"{type}: the tie is lost in the shirt at {y:0.000}");
+    }
+
+    public enum CharacterKitOf { Chibi, Grown }
+
     private static CharacterStyle Worn(string look, params string[] garments) =>
         CharacterStyle.Dressed(CharacterStyle.For(look), garments.Aggregate(PokemonPlatinumEngine.Core.Outfit.Own,
             (o, id) => o.With(PokemonPlatinumEngine.Data.ClothingDatabase.Get(id)!.Slot, id)));
@@ -250,7 +299,7 @@ public class CharacterFilesTests
     {
         string? folder = Environment.GetEnvironmentVariable("CHARACTER_FILES");
         if (string.IsNullOrEmpty(folder)) return;
-        var outfits = PokemonPlatinumEngine.Data.ClothingDatabase.All.Select(g => PokemonPlatinumEngine.Core.Outfit.Own.With(g.Slot, g.Id))
+        var outfits = PokemonPlatinumEngine.Data.ClothingDatabase.All.Concat(PokemonPlatinumEngine.Data.ClothingDatabase.Proposed).Select(g => PokemonPlatinumEngine.Core.Outfit.Own.With(g.Slot, g.Id))
             .Concat(PokemonPlatinumEngine.Data.ClothingDatabase.Cuts.SelectMany(cut => new[] { "no_hat", "red_cap", "silk_bow" }
                 .Select(hat => PokemonPlatinumEngine.Core.Outfit.Own with { Hair = cut, Hat = hat }))).ToList();
         foreach (string look in Players)

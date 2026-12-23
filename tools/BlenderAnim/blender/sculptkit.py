@@ -310,7 +310,12 @@ class Kit:
             if p["glow"]:
                 glowing.append((sum(len(fs) for fs in Fs[:-1]), len(p["F"]), p["glow"]))
             Cs.append(np.tile(p["color"], (k, 1)))
-            w = np.zeros((k, nb)); w[:, bi[p["bone"]]] = 1; Ws.append(w)
+            if p["bone"] == "under":
+                # It lies on the piece named as the surface and goes as that does: the nearest point's own weights
+                w = np.array([under[2][np.argmin(((under[0] - v) ** 2).sum(1))] for v in p["V"]])
+            else:
+                w = np.zeros((k, nb)); w[:, bi[p["bone"]]] = 1
+            Ws.append(w)
             off += k
         # Patches over the fused surface
         uP, uF, uW = under if under is not None else (P, F, W)
