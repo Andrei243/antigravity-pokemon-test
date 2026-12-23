@@ -19,7 +19,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class SeventeenthPassStoryTests
 {
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
     private static HeadlessScriptHost Host(StoryState story, string? room = null, params string[] team)
     {
