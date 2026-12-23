@@ -49,14 +49,14 @@ internal static partial class CharacterModels
         var (body, clothes, held) = CharacterFiles.Wanted(s);
         var hidden = CharacterFiles.HiddenBy(file, clothes);
         // What grows on the face is drawn with the body but has no rim of its own
-        var rimmed = body.Where(n => !n.StartsWith("face.", StringComparison.OrdinalIgnoreCase)).ToList();
+        var rimmed = body.Where(CharacterFiles.HasRim).ToList();
         SdfMesh? mesh, shell, wear, wearShell, holds, holdsShell;
         try
         {
             mesh = CharacterFiles.Assemble(file, body, s, hidden);
             shell = CharacterFiles.Assemble(file, rimmed, s, hidden, outline);
             wear = CharacterFiles.Assemble(file, clothes, s);
-            wearShell = CharacterFiles.Assemble(file, clothes.Where(n => !n.StartsWith("face.", StringComparison.OrdinalIgnoreCase)), s, lift: outline);
+            wearShell = CharacterFiles.Assemble(file, clothes.Where(CharacterFiles.HasRim), s, lift: outline);
             holds = CharacterFiles.Assemble(file, held, s);
             holdsShell = CharacterFiles.Assemble(file, held, s, lift: outline);
         }

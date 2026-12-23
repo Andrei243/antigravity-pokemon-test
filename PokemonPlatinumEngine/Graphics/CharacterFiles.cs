@@ -268,7 +268,7 @@ internal static class CharacterFiles
         clothes.Add("shoes.Shoes");
         if (!s.Swimsuit)
         {
-            clothes.Add(s.Scarf ? "extra.Scarf" : "extra.Collar?");
+            clothes.Add(s.Scarf ? "extra.Scarf" : s.Tie ? "extra.Tie" : "extra.Collar?");
             if (s.Overalls) clothes.Add("extra.Overalls");
             if (s.Apron != null) clothes.Add("extra.Apron");
             if (s.Vest != null) clothes.Add("extra.Vest");
@@ -303,6 +303,12 @@ internal static class CharacterFiles
             .Where(name => !name.EndsWith('?') && Find(file, name) == null).ToList();
     }
 
+    /// <summary>
+    /// Whether a piece has an outline of its own: not what lies on the face, nor a tie, which lies so close on its shirt
+    /// that the shirt hides all of the shell but a line round it, a gap away.
+    /// </summary>
+    public static bool HasRim(string name) => !name.StartsWith("face.", StringComparison.OrdinalIgnoreCase) && !name.StartsWith("extra.Tie", StringComparison.OrdinalIgnoreCase);
+
     // ------------------------------------------------------------------ colours
 
     /// <summary>
@@ -325,7 +331,8 @@ internal static class CharacterFiles
             "eyes" => (s.Eyes, PixelCanvas.Light1(s.Eyes, 0.45f), PixelCanvas.Mix(s.Eyes, Ink, 0.8f)),
             "brows" => (PixelCanvas.Mix(s.HairColor, Ink, 0.45f), s.HairColor, Ink),
             "hat" => (s.HatColor, s.HatBand, Shade(s.HatColor, 0.72f)),
-            "top" => (top, accent, Shade(top, 0.72f)),
+            // (under a uniform's collar a short-sleeved shirt's neckband is the collar's white, not the tie's colour)
+            "top" => (top, s.Tie && !s.Scarf ? CharacterStyle.UniformWhite : accent, Shade(top, 0.72f)),
             "lining" => (Shade(top, 0.62f), accent, top),
             "accent" => (accent, Shade(accent, 0.8f), top),
             "bottom" => (s.Bottom, Shade(s.Bottom, 0.78f), accent),

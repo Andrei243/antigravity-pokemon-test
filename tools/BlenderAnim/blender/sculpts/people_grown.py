@@ -4,7 +4,7 @@
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from peoplekit import People, E, Box, T, lathe, rounded, opening, torus, cone, V, P, A, W, K, STRIPE, SHADE, THIRD, inside, smoothstep, unit
+from peoplekit import People, E, Box, T, lathe, rounded, opening, strip, torus, cone, V, P, A, W, K, STRIPE, SHADE, THIRD, inside, smoothstep, unit
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 build, out = argv[0], argv[1]
@@ -487,6 +487,19 @@ def hat(kind):
         add("crown", lathe(at, rounded([(Rr * 1.05, 0), (Rr * 1.06, Rr * 0.3), (Rr * 0.9, Rr * 0.66), (Rr * 0.5, Rr * 0.88), (Rr * 0.15, Rr * 0.92)]), pitch=-0.14, sz=1.12, seg=32), P)
         add("brim", lathe(at + (0, -Rr * 0.04, 0), [(Rr * 0.9, -0.014 * U), (Rr * 1.6, -0.016 * U), (Rr * 1.64, 0.004 * U), (Rr * 0.9, 0.018 * U)], pitch=-0.14, sz=1.06), P)
         add("band", torus(at + (0, Rr * 0.08, 0), Rr * 1.06, 0.03 * U, pitch=-0.14, sz=1.12), A)
+    elif kind == "FlatCap":
+        # Low and wide, higher behind, drawn down over the front onto a short stiff peak in the band's colour
+        at = Hc + (0, Rr * 0.6, -Rr * 0.02)
+        def flat(Vb):
+            Vb = Vb.copy()
+            front, up = np.clip(-Vb[:, 1], 0, 1), np.clip(Vb[:, 2], 0, 1)
+            Vb[:, 2] -= 0.16 * up ** 2 + 0.34 * front ** 2 * up
+            Vb[:, 2] = np.maximum(Vb[:, 2], -0.5)
+            return Vb
+        add("crown", E(at, (Rr * 1.15, Rr * 0.66, Rr * 1.36), pitch=0.08, deform=flat, sub=4), P)
+        add("edge", torus(Hc + (0, Rr * 0.3, -Rr * 0.01), Rr * 1.0, 0.024 * U, pitch=0.1, sz=1.14), SHADE)
+        add("peak", E(Hc + (0, Rr * 0.3, Rr * 1.24), (Rr * 0.76, 0.03 * U, Rr * 0.42), pitch=0.34), A)
+        add("button", E(Hc + (0, Rr * 1.16, -Rr * 0.06), (0.03 * U, 0.016 * U, 0.03 * U), pitch=0.08, sub=2), A)
     elif kind == "Helmet":
         at = Hc + (0, Rr * 0.4, -Rr * 0.02)
         add("shell", E(at, (Rr * 1.16, Rr * 0.8, Rr * 1.36), pitch=-0.12, deform=half_dome(-0.35), sub=4), P)
@@ -542,7 +555,7 @@ def hat(kind):
             pp.add(f"crest{i}", T([p0, p1], [0.04 * U, 0.04 * U], seg=8, per=1), A, "head", fuse=False)
 
 
-HATS = ["Beret", "Cap", "NurseCap", "Bow", "Mask", "Fedora", "Helmet", "HardHat", "Beanie", "Bandana", "Headband", "Cowboy", "Visor", "WideHat"]
+HATS = ["Beret", "Cap", "NurseCap", "Bow", "Mask", "Fedora", "Helmet", "HardHat", "Beanie", "Bandana", "Headband", "Cowboy", "Visor", "WideHat", "FlatCap"]
 for kind in HATS:
     if want("hat." + kind):
         hat(kind)
@@ -738,6 +751,18 @@ if want("extra"):
     piece("extra.Scarf", "accent")
     pp.add("collar", torus(NK + (0, -0.014 * SZ, 0), 0.06 * G * SZ, 0.016 * SZ, sx=1.12, seg=20, ring=6), P, "chest", fuse=False)
     piece("extra.Collar", "accent")
+    if "top.Shirt" in pp.k.surfaces:
+        # A uniform's collar, white, turned down to two points, and its tie (plan 47 · WD7c)
+        fz = lambda y, half: pp.front("top.Shirt", y, half * SZ)
+        pp.add("collar", torus(NK + (0, -0.014 * SZ, 0), 0.062 * G * SZ, 0.018 * SZ, sx=1.12, seg=20, ring=6), W, "chest", fuse=False)
+        points = [(0.018 * SZ, NECKF - 0.004 * SZ, fz(NECKF - 0.02 * SZ, 0.03) + 0.004 * SZ), (0.031 * SZ, NECKF - 0.028 * SZ, fz(NECKF - 0.028 * SZ, 0.04) + 0.005 * SZ),
+                               (0.043 * SZ, NECKF - 0.058 * SZ, fz(NECKF - 0.058 * SZ, 0.045) + 0.004 * SZ)]
+        halves = [0.021 * SZ, 0.017 * SZ, 0.003 * SZ]
+        # A tie has no outline of its own, so each point lies on a pale grey edge that shows on a white shirt
+        pp.add("edge", strip([(x, y - 0.002 * SZ, z - 0.004 * SZ) for x, y, z in points], [h + 0.0035 * SZ for h in halves], 0.007 * SZ), W * 0.72, "under", fuse=False, mirror=True)
+        pp.add("point", strip(points, halves, 0.007 * SZ), W, "under", fuse=False, mirror=True)
+        pp.tie("top.Shirt", NECKF - 0.03 * SZ, HEM_Y + 0.012 * SZ, 0.016 * SZ, 0.011 * SZ, 0.024 * SZ, 0.007 * SZ)
+        piece("extra.Tie", "accent", surface="top.Shirt")
     bz = CD + OFF + 0.012 * SZ + (0.03 * SZ if CURVED else 0)
     for i in range(3):
         y = lerp(CHESTM - 0.03 * SZ, HIP + 0.02 * SZ, i / 2)

@@ -410,6 +410,24 @@
     { "id": "masks_jacket", "name": "Mask Festival Jacket", "slot": "Top", "price": 1000, "color": "#2f5a4a", "accent": "#e8dcc0", "piece": "Jacket", "found": "paldea", "description": "A leaf-green festival coat with a pale collar. It was somebody's dad's." },
     { "id": "masks_headband", "name": "Mask Festival Headband", "slot": "Hat", "price": 1000, "hat": "Headband", "color": "#c8443a", "found": "paldea", "description": "A red cloth tied at the back, as Kitakami ties it for the Festival of Masks." }
   ],
+  // Garments of the two regional shapes (plan 47 · WD7c, second sitting), which no counter sells and nothing gives until
+  // the user has seen them on a board: Galar's flat caps (for "motostoke") and Paldea's uniform shirts (for "mesagoza").
+  // Approved, a row moves up into "garments" with its Romanian, and its id into its boutique
+  "proposed": [
+    { "id": "herringbone_cap", "name": "Herringbone Cap", "slot": "Hat", "price": 2400, "hat": "FlatCap", "color": "#868a94", "accent": "#50545f", "description": "A flat cap in grey wool. Every chimney in Motostoke has seen one go by." },
+    { "id": "peat_cap", "name": "Peat Cap", "slot": "Hat", "price": 2400, "hat": "FlatCap", "color": "#7a5438", "accent": "#4a3224", "description": "A brown flat cap, for a day on the moor and an evening by the fire." },
+    { "id": "moorland_cap", "name": "Moorland Cap", "slot": "Hat", "price": 2400, "hat": "FlatCap", "color": "#66784a", "accent": "#3f4c30", "description": "A flat cap in moss green. Wooloo follow it about." },
+    { "id": "oxblood_cap", "name": "Oxblood Cap", "slot": "Hat", "price": 2600, "hat": "FlatCap", "color": "#8a3040", "accent": "#541c28", "description": "A deep red flat cap, worn on match days since before the stadium had a roof." },
+    { "id": "harbour_cap", "name": "Harbour Cap", "slot": "Hat", "price": 2600, "hat": "FlatCap", "color": "#465a7c", "accent": "#2a364e", "description": "A navy flat cap from Hulbury's fish market. The wind has never had it off." },
+    { "id": "oatmeal_cap", "name": "Oatmeal Cap", "slot": "Hat", "price": 2800, "hat": "FlatCap", "color": "#dcc9a4", "accent": "#96734e", "description": "A pale flat cap with a tan peak. The smartest hat at the tea table." },
+
+    { "id": "spring_term_shirt", "name": "Spring Term Shirt", "slot": "Top", "price": 2800, "tie": true, "color": "#f4f4f6", "accent": "#4c9a62", "description": "A white uniform shirt with a leaf-green tie, crisp for the first day of term." },
+    { "id": "summer_term_shirt", "name": "Summer Term Shirt", "slot": "Top", "price": 2800, "tie": true, "shortSleeves": true, "color": "#f6ecc8", "accent": "#e07a34", "description": "Short sleeves and an orange tie, for lessons with every window open." },
+    { "id": "autumn_term_shirt", "name": "Autumn Term Shirt", "slot": "Top", "price": 2800, "tie": true, "color": "#e8cfae", "accent": "#a8402c", "description": "A warm shirt with a russet tie. There is a dry leaf in the pocket." },
+    { "id": "winter_term_shirt", "name": "Winter Term Shirt", "slot": "Top", "price": 2800, "tie": true, "color": "#bcd0ea", "accent": "#2c3e74", "description": "An ice-blue shirt with a navy tie, thick enough for a cold classroom." },
+    { "id": "night_class_shirt", "name": "Night Class Shirt", "slot": "Top", "price": 3400, "tie": true, "color": "#444656", "accent": "#e0b448", "description": "A charcoal shirt with a golden tie, for whoever studies by lamplight." },
+    { "id": "exam_day_shirt", "name": "Exam Day Shirt", "slot": "Top", "price": 3400, "tie": true, "color": "#d2c2e8", "accent": "#66347c", "description": "A lilac shirt with a plum tie. Said to be worth two marks." }
+  ],
   "boutiques": {
     // The clothing floors of the big stores (plan 47 · WD7a): Veilstone, Celadon, Goldenrod and Lilycove
     "veilstone": [ "snowpoint_beanie", "coronet_beanie", "cobalt_beanie", "marsh_visor", "teal_cap", "white_cap", "orange_cap", "meteorite_tee", "floaroma_tee", "coronet_trousers", "mist_trousers", "chestnut_trousers", "pine_skirt", "wine_skirt", "navy_shorts", "olive_shorts", "sky_sneakers", "charcoal_sneakers", "plum_sneakers", "brown_backpack" ],

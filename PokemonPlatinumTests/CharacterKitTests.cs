@@ -124,6 +124,9 @@ public class CharacterKitTests
     // Plan 11 · C4's visor and wide hat
     [InlineData("JOGGER")]
     [InlineData("SOCIALITE")]
+    // Plan 47 · WD7c's flat cap, on both players
+    [InlineData("PLAYER@herringbone_cap.-.-.-.-")]
+    [InlineData("DAWN@oatmeal_cap.-.-.-.-")]
     public void EveryHatShowsOverTheHair(string type)
     {
         // The hair is built before the hat, so a hat set too close to the head disappears into it without a trace

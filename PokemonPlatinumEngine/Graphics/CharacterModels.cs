@@ -835,13 +835,52 @@ internal static partial class CharacterModels
         }
 
         // A collar (the accent colour's; the garment's own under a scarf), and a scarf wrapped over it with its tail hanging in front
-        w.Torus(new Vector3(0, f.ChestY + 0.058f, 0.004f), 0.074f, 0.024f, s.Scarf ? top : s.Accent, HumanBones.Spine, 0.01f, Cloth);
+        w.Torus(new Vector3(0, f.ChestY + 0.058f, 0.004f), 0.074f, 0.024f, s.Scarf ? top : s.Tie ? CharacterStyle.UniformWhite : s.Accent, HumanBones.Spine, 0.01f, Cloth);
         if (s.Scarf)
         {
             w.Torus(new Vector3(0, f.ChestY + 0.066f, 0.006f), 0.078f, 0.03f, s.Accent, HumanBones.Spine, 0f, Cloth);
             var knot = Front(0.04f, f.ChestY + 0.03f);
             w.Capsule(knot + new Vector3(0, 0, 0.012f), Front(0.052f, f.ChestY - 0.075f) + new Vector3(0, 0, 0.016f), 0.026f, 0.021f, s.Accent, HumanBones.Spine, 0.004f, Cloth);
         }
+        else if (s.Tie)
+        {
+            // A uniform's collar turned down to two white points, and the tie between them to just over the hem (over a
+            // skirt, whose top stands higher, to that)
+            foreach (float side in new[] { 1f, -1f })
+                w.Capsule(Front(side * 0.026f, f.ChestY + 0.045f) + new Vector3(0, 0, 0.002f), Front(side * 0.056f, f.ChestY + 0.012f) + new Vector3(0, 0, 0.002f),
+                    0.02f, 0.01f, CharacterStyle.UniformWhite, HumanBones.Spine, 0.004f, Cloth);
+            BuildTie(w, Front, s.Accent, f.ChestY + 0.03f, hemY + (s.Skirt ? 0.042f : 0.024f), 0.02f, 0.012f, 0.025f, 0.007f, _ => HumanBones.Spine);
+        }
+    }
+
+    /// <summary>
+    /// A tie (plan 47 · WD7c; style guide, "The regional shapes"): a knot a shade darker at <paramref name="knotY"/> and a
+    /// blade that widens from <paramref name="narrow"/> to <paramref name="wide"/> and comes to a point at
+    /// <paramref name="tipY"/>. It lies on the front of what is under it, found at every stretch across its width, and hangs
+    /// from whatever stands out most above, so it never sinks into a curved chest nor follows it back in.
+    /// </summary>
+    private static void BuildTie(SdfModel w, Func<float, float, Vector3> front, Color colour, float knotY, float tipY, float knot, float narrow, float wide,
+        float least, Func<float, int> boneAt)
+    {
+        const SurfaceMaterial Cloth = SurfaceMaterial.Cloth;
+        const int Pieces = 6;
+        const float Flat = 0.55f;
+        float top = knotY - knot * 0.5f, point = Math.Max(least * 1.1f, narrow * 0.6f), shoulder = tipY + wide * 1.9f;
+        var at = new (Vector3 Place, float Half)[Pieces + 1];
+        float hang = 0f;
+        for (int i = 0; i <= Pieces; i++)
+        {
+            float t = i / (float)Pieces, y = top + (shoulder - top) * t, half = narrow + (wide - narrow) * t;
+            float z = Math.Max(front(0f, y).Z, Math.Max(front(half, y).Z, front(-half, y).Z));
+            // It falls back toward the body under what it hangs from by a quarter of what it falls
+            if (i > 0) z = Math.Max(z, hang - 0.25f * (at[i - 1].Place.Y - y));
+            hang = z;
+            at[i] = (new Vector3(0, y, z + 0.002f), half);
+        }
+        for (int i = 0; i < Pieces; i++)
+            w.Capsule(at[i].Place, at[i + 1].Place, at[i].Half, at[i + 1].Half, colour, boneAt(at[i + 1].Place.Y), 0f, Cloth).Stretch = new Vector3(1f, 1f, Flat);
+        w.Capsule(at[Pieces].Place, new Vector3(0, tipY + point, at[Pieces].Place.Z), wide, point, colour, boneAt(tipY), 0f, Cloth).Stretch = new Vector3(1f, 1f, Flat);
+        w.Box(front(0f, knotY) + new Vector3(0, 0, 0.003f), new Vector3(knot, knot * 0.85f, Math.Max(least, knot * 0.55f)), knot * 0.45f, Shade(colour, 0.86f), boneAt(knotY), 0f, Cloth);
     }
 
     /// <summary>
@@ -963,7 +1002,7 @@ internal static partial class CharacterModels
 
         // Under a beret, a cap or a fedora only the hair below its edge shows, so locks grow from there instead of the crown
         // (and under a helmet, a hard hat, a beanie or a bandana, plan 11 · C2)
-        bool hatted = s.Hat is Headwear.Beret or Headwear.Cap or Headwear.Fedora or Headwear.Helmet or Headwear.HardHat or Headwear.Beanie or Headwear.Bandana or Headwear.Cowboy or Headwear.WideHat;
+        bool hatted = s.Hat is Headwear.Beret or Headwear.Cap or Headwear.Fedora or Headwear.Helmet or Headwear.HardHat or Headwear.Beanie or Headwear.Bandana or Headwear.Cowboy or Headwear.WideHat or Headwear.FlatCap;
         Vector3 Root(Vector3 to) => hatted ? Vector3.Normalize(new Vector3(to.X * 0.9f, 0.42f, to.Z == 0f ? -0.9f : MathF.Sign(to.Z) * 0.86f)) : crown;
 
         void Lock(Vector3 from, Vector3 to, float r0, float r1, float lift = 0.012f, int bone = HumanBones.Head)
@@ -1318,6 +1357,18 @@ internal static partial class CharacterModels
                 var foot = H + new Vector3(0, R * 0.4f, -0.03f);
                 m.Torus(foot + new Vector3(0, R * 0.06f, 0), R * 1.04f, 0.026f, s.HatBand, HumanBones.Head, 0f, SurfaceMaterial.Cloth, tilt);
                 m.Ellipsoid(foot, new Vector3(R * 1.62f, R * 0.05f, R * 1.55f), s.HatColor, HumanBones.Head, 0.01f, SurfaceMaterial.Cloth, tilt);
+                break;
+            }
+            case Headwear.FlatCap:
+            {
+                // A flat cap (plan 47 · WD7c): a low crown wider than the head, higher behind and drawn down over the front
+                // onto a short stiff peak in the band's colour, whose edge shows under it; a button in the same colour on top
+                var tilt = Pitch(0.15f);
+                m.Ellipsoid(H + new Vector3(0, R * 0.76f, -R * 0.03f), new Vector3(R * 1.17f, R * 0.5f, R * 1.2f), s.HatColor, HumanBones.Head, 0f, SurfaceMaterial.Cloth, tilt);
+                m.Ellipsoid(H + new Vector3(0, R * 0.64f, R * 0.68f), new Vector3(R * 0.9f, R * 0.22f, R * 0.64f), s.HatColor, HumanBones.Head, R * 0.2f, SurfaceMaterial.Cloth, Pitch(0.36f));
+                m.Cylinder(H + new Vector3(0, R * 0.44f, R * 1.0f), R * 0.8f, 0.02f, 0.02f, s.HatBand, HumanBones.Head, 0f, SurfaceMaterial.Cloth, Pitch(0.36f))
+                    .Stretch = new Vector3(1f, 1f, 0.6f / 0.8f);
+                m.Ellipsoid(H + new Vector3(0, R * 1.24f, -R * 0.04f), new Vector3(0.026f, 0.014f, 0.026f), s.HatBand, HumanBones.Head, 0f, SurfaceMaterial.Cloth, tilt);
                 break;
             }
             case Headwear.Cowboy:

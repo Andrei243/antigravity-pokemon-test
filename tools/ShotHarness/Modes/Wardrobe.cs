@@ -65,7 +65,7 @@ partial class Harness
 
         // One garment of each shape, a slot to a board
         var shapes = ClothingDatabase.All.Where(g => !g.IsNothing)
-            .GroupBy(g => (g.Slot, CharacterFiles.PieceOf(g), g.Stripes, g.Scarf)).Select(s => s.First()).ToList();
+            .GroupBy(g => (g.Slot, CharacterFiles.PieceOf(g), g.Stripes, g.Scarf, g.Tie)).Select(s => s.First()).ToList();
         (float View, float At) whole = grown ? (2.0f, 0.9f) : (1.5f, 0.68f), head = grown ? (0.62f, 1.55f) : (0.95f, 1.0f);
         // With nothing else of the outfit in the way: no hat over the cuts, no bag over the backs
         var bare = Outfit.Own with { Hat = "no_hat", Bag = "no_bag" };
@@ -125,5 +125,47 @@ partial class Harness
                 }
             Save(board, mark + "08_faces");
         }
+
+        // The regional shapes that wait for the user's word (plan 47 · WD7c, second sitting): each close up in both
+        // makings on both players, then every row in its colours, a uniform in motion, and both as the field shows them
+        var caps = ClothingDatabase.Proposed.Where(g => g.Slot == ClothingSlot.Hat).ToList();
+        var shirts = ClothingDatabase.Proposed.Where(g => g.Slot == ClothingSlot.Top).ToList();
+        if (caps.Count + shirts.Count == 0) return;
+        string With(string look, string? hat, string? top) => Named(look, bare with { Hat = hat ?? "no_hat", Top = top ?? "cable_jumper", Bottoms = look == "PLAYER" ? "denim_jeans" : "navy_skirt" });
+        var both = new[] { ("PLAYER", "boy"), ("DAWN", "girl") };
+        (float View, float At) hatted = grown ? (0.46f, 1.35f) : head;
+        Board("09_shape_flat_cap", both.Select((p, i) => (With(p.Item1, caps[i * 2].Id, null), $"{caps[i * 2].Name}, the {p.Item2}")).ToList(),
+            new[] { 0f, 0.7f, MathF.PI / 2f, 2.6f }, 300, 300, hatted.View, hatted.At, 1);
+        Board("10_shape_uniform", both.SelectMany((p, i) => new[] { shirts[i], shirts[3 + i] }.Select(g => (With(p.Item1, null, g.Id), $"{g.Name}, the {p.Item2}"))).ToList(),
+            new[] { 0f, 0.7f, MathF.PI / 2f, MathF.PI }, 230, 380, whole.View, whole.At, 2);
+        (float View, float At) chest = grown ? (0.75f, 1.18f) : (0.62f, 0.62f);
+        Board("11_shape_uniform_close", both.Select((p, i) => (With(p.Item1, null, shirts[i * 2].Id), $"{shirts[i * 2].Name}, the {p.Item2}")).ToList(),
+            new[] { 0f, 0.7f, 1.3f }, 340, 340, chest.View, chest.At, 1);
+        Board("12_rows_flat_caps", caps.SelectMany(g => both.Select(p => (With(p.Item1, g.Id, null), g.Name))).ToList(), new[] { 0.5f }, 250, 250, hatted.View, hatted.At, 6);
+        Board("13_rows_uniforms", shirts.SelectMany(g => both.Select(p => (With(p.Item1, null, g.Id), g.Name))).ToList(), new[] { 0.25f }, 200, 330, whole.View, whole.At, 6);
+        foreach (var (name, pose) in poses)
+            Board("14_uniform_" + name, both.Select((p, i) => (With(p.Item1, caps[i].Id, shirts[i * 5].Id), shirts[i * 5].Name)).ToList(), new[] { 0f, 0.9f, 2.5f }, 230, 380, whole.View, whole.At, 2, pose);
+
+        // The field's sprites: the four facings of each player bare, in a flat cap, in a uniform and in both, at 4x
+        if (Wanted(mark + "15_field"))
+            foreach (bool files in new[] { false, true })
+            {
+                CharacterFiles.Enabled = files;
+                var worn = both.SelectMany(p => new[] { With(p.Item1, null, null), With(p.Item1, caps[0].Id, null), With(p.Item1, null, shirts[0].Id), With(p.Item1, caps[3].Id, shirts[4].Id) }).ToList();
+                var sheet = Raylib.GenImageColor(worn.Count * 160, 4 * 232, new Color(206, 218, 232, 255));
+                for (int i = 0; i < worn.Count; i++)
+                {
+                    CharacterModels.Forget(worn[i]);
+                    for (int facing = 0; facing < 4; facing++)
+                    {
+                        var cell = CharacterSprites.Sheet(context, worn[i], facing, SpriteAnim.Idle, 1, 4);
+                        Raylib.ImageDraw(ref sheet, cell, new Rectangle(0, 0, cell.Width, cell.Height), new Rectangle(i * 160, facing * 232, cell.Width, cell.Height), Color.White);
+                        Raylib.UnloadImage(cell);
+                    }
+                    CharacterModels.Forget(worn[i]);
+                }
+                CharacterFiles.Enabled = true;
+                Save(sheet, mark + "15_field_" + (files ? "files" : "kits"));
+            }
     }
 }

@@ -407,12 +407,22 @@ internal static partial class CharacterModels
             neckline[i] = on + d * (0.35f * tube) + new Vector3(0, (s.Scarf ? 0.7f : 0.4f) * tube, 0);
         }
         for (int i = 0; i < Around; i++)
-            w.Capsule(neckline[i], neckline[(i + 1) % Around], tube, tube, s.Accent, HumanBones.Chest, 0.006f * sz, Cloth);
+            w.Capsule(neckline[i], neckline[(i + 1) % Around], tube, tube, s.Tie && !s.Scarf ? CharacterStyle.UniformWhite : s.Accent, HumanBones.Chest, 0.006f * sz, Cloth);
         if (s.Scarf)
         {
             var knot = Front(f.ChestW * 0.3f, f.NeckFootY - 0.03f * sz);
             w.Capsule(knot + new Vector3(0, 0, 0.008f * sz), Front(f.ChestW * 0.38f, f.ChestMidY - 0.02f * sz) + new Vector3(0, 0, 0.012f * sz), 0.016f * sz, 0.013f * sz,
                 s.Accent, HumanBones.Chest, 0.003f * sz, Cloth);
+        }
+        else if (s.Tie)
+        {
+            // A uniform's collar turned down to two white points, and the tie between them to just over the hem (over a
+            // skirt, whose top stands higher, to that)
+            foreach (float side in new[] { 1f, -1f })
+                w.Capsule(Front(side * 0.02f * sz, f.NeckFootY - 0.012f * sz) + new Vector3(0, 0, 0.002f * sz), Front(side * 0.044f * sz, f.NeckFootY - 0.05f * sz) + new Vector3(0, 0, 0.002f * sz),
+                    Math.Max(GrownLeastRadius, 0.016f * sz), GrownLeastRadius, CharacterStyle.UniformWhite, HumanBones.Chest, 0.003f * sz, Cloth);
+            BuildTie(w, Front, s.Accent, f.NeckFootY - 0.028f * sz, s.Skirt ? f.WaistY + 0.004f * sz : hemY + 0.016f * sz, 0.016f * sz, Math.Max(GrownLeastRadius, 0.0115f * sz), 0.024f * sz, GrownLeastRadius,
+                y => y > f.ChestJointY ? HumanBones.Chest : HumanBones.Spine);
         }
     }
 

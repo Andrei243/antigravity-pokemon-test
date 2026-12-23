@@ -30,7 +30,7 @@ public sealed class Garment
     /// <summary>Its second colour: the hat's band, the top's collar or scarf, the shoes' soles.</summary>
     public string? Accent { get; set; }
 
-    /// <summary>A hat's kind: <c>Beret</c> or <c>Cap</c>.</summary>
+    /// <summary>A hat's kind, a <c>Headwear</c> by name (<c>Beret</c>, <c>Cap</c>, <c>FlatCap</c>...).</summary>
     public string? Hat { get; set; }
 
     // A top's shape
@@ -38,6 +38,9 @@ public sealed class Garment
     public bool ShortSleeves { get; set; }
     public bool Stripes { get; set; }
     public bool Scarf { get; set; }
+
+    /// <summary>A uniform's shirt (plan 47 · WD7c): a tie in the accent colour under a white collar.</summary>
+    public bool Tie { get; set; }
 
     /// <summary>
     /// The shape it is worn as in the people's files, where the switches don't say it (plan 47 · WD2): a jacket is
@@ -114,6 +117,12 @@ public sealed class ClothingHome
 public sealed class ClothingData
 {
     public List<Garment> Garments { get; set; } = new();
+
+    /// <summary>
+    /// Garments of a shape the user hasn't approved yet (plan 47 · WD7c, "board first"): known by id, so the harness can
+    /// dress a player in one, but in no list a counter, a script, the introduction or a wardrobe is made from.
+    /// </summary>
+    public List<Garment> Proposed { get; set; } = new();
     public Dictionary<string, List<string>> Boutiques { get; set; } = new();
     public List<OutfitSet> Sets { get; set; } = new();
 
@@ -169,9 +178,12 @@ public static class ClothingDatabase
     public const string FileName = "clothes.json";
 
     private static readonly ClothingData Data = GameDataFiles.Load<ClothingData>(FileName);
-    private static readonly Dictionary<string, Garment> ById = Data.Garments.ToDictionary(g => g.Id, StringComparer.OrdinalIgnoreCase);
+    private static readonly Dictionary<string, Garment> ById = Data.Garments.Concat(Data.Proposed).ToDictionary(g => g.Id, StringComparer.OrdinalIgnoreCase);
 
     public static IReadOnlyList<Garment> All => Data.Garments;
+
+    /// <summary>The garments that wait for the user's word on their shape (<see cref="ClothingData.Proposed"/>): never among <see cref="All"/>.</summary>
+    public static IReadOnlyList<Garment> Proposed => Data.Proposed;
 
     public static IReadOnlyDictionary<string, List<string>> Boutiques => Data.Boutiques;
 
@@ -190,7 +202,7 @@ public static class ClothingDatabase
             Id = plain.Id + DyeMark + dye.Id, Name = Text.Of("salon.dyedName", ("garment", plain.Name), ("dye", Text.Of($"salon.dye.{dye.Id}"))),
             Slot = plain.Slot, Price = plain.Price, Description = plain.Description, Found = plain.Found,
             Color = dye.Color, Accent = dye.Accent, Hat = plain.Hat, Coat = plain.Coat, ShortSleeves = plain.ShortSleeves,
-            Stripes = plain.Stripes, Scarf = plain.Scarf, Skirt = plain.Skirt, Shorts = plain.Shorts,
+            Stripes = plain.Stripes, Scarf = plain.Scarf, Tie = plain.Tie, Skirt = plain.Skirt, Shorts = plain.Shorts,
             Piece = plain.Piece, Plain = plain
         };
     }

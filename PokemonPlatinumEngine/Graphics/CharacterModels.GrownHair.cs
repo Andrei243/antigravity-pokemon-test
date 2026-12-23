@@ -117,7 +117,7 @@ internal static partial class CharacterModels
     /// edge, and none grows over the top.
     /// </summary>
     private static bool CoversTheCrown(Headwear hat) => hat is Headwear.Beret or Headwear.Cap or Headwear.Fedora or Headwear.Helmet or Headwear.HardHat
-        or Headwear.Beanie or Headwear.Bandana or Headwear.Cowboy or Headwear.WideHat or Headwear.Mask;
+        or Headwear.Beanie or Headwear.Bandana or Headwear.Cowboy or Headwear.WideHat or Headwear.Mask or Headwear.FlatCap;
 
     /// <summary>The crown's whorl on the cap, where unhatted locks grow from (the cap's own space).</summary>
     private static readonly Vector3 Whorl = Vector3.Normalize(new Vector3(0f, 0.86f, -0.5f));
@@ -421,7 +421,7 @@ internal static partial class CharacterModels
 
     /// <summary>
     /// What is worn on a grown head (style guide, "Grown characters", "Hats"), each on the hair's surface, never in it:
-    /// the chibi kit's fourteen at a grown head's size, their brims no further forward than the face, so the eyes show
+    /// the chibi kit's fifteen at a grown head's size, their brims no further forward than the face, so the eyes show
     /// from the field's camera. A mask's hood is the cap's (<see cref="GrownHairCap"/>), with its crest here.
     /// </summary>
     private static void GrownHat(SdfModel m, CharacterStyle s, GrownFrame f)
@@ -534,6 +534,17 @@ internal static partial class CharacterModels
                 var foot = C + new Vector3(0, 0.14f, -0.06f) * R;
                 Band(m, f, foot + Vector3.Transform(new Vector3(0, 0.08f, 0) * R, tilt), 0.99f, 1.09f, 0.14f, s.HatBand, tilt, Cloth);
                 Brim(m, f, foot, 1.72f, 1.68f, s.HatColor, tilt, Cloth);
+                break;
+            }
+            case Headwear.FlatCap:
+            {
+                // A flat cap (plan 47 · WD7c): a low crown wider than the head, higher behind and drawn down over the front
+                // onto a short stiff peak in the band's colour, whose edge shows under it; a button in the same colour on top
+                var tilt = Pitch(0.1f);
+                m.Ellipsoid(C + new Vector3(0, 0.56f, -0.04f) * R, new Vector3(1.1f, 0.46f, 1.2f) * R, s.HatColor, HumanBones.Head, 0f, Cloth, tilt);
+                m.Ellipsoid(C + new Vector3(0, 0.5f, 0.66f) * R, new Vector3(0.86f, 0.24f, 0.6f) * R, s.HatColor, HumanBones.Head, 0.22f * R, Cloth, Pitch(0.3f));
+                Brim(m, f, H + new Vector3(0, 0.53f, 0.92f) * R, 0.72f, 0.46f, s.HatBand, Pitch(0.3f), Cloth, 0.03f);
+                m.Ellipsoid(C + new Vector3(0, 1.01f, -0.06f) * R, new Vector3(0.12f, Math.Max(0.08f, thin / R), 0.12f) * R, s.HatBand, HumanBones.Head, 0f, Cloth, tilt);
                 break;
             }
             case Headwear.Cowboy:
