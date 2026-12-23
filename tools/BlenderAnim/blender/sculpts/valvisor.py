@@ -1,205 +1,147 @@
-# Valvisor (No. 10135, Carpathia) sculpted from nothing on the skeleton and clips of the game's own export of it:
+# Valvisor, a mine spirit (Carpathia No. 10135), sculpted from nothing on the skeleton and clips of the game's own export of
+# it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/valvisor.py -- <the export's Valvisor.glb> <out.glb>
 #
-# From its picture (docs/art/reference/gemini/carpathia/10135-Valvisor.jpg) and its brief (CP-dex-3-river-and-caves.md,
-# 135): a small pale mine spirit. Largest first: a big round head drawn up into a candle's flame, with licks of flame
-# peeling off its sides and a curling tip; an old rusty miner's oil lamp held out on one side by its bail, its glass
-# glowing gold behind two crossed guard bars; a little body under the head that thins into a wispy tail trailing back
-# and down; one arm out to the lamp, the other curled on the belly. Big dark eyes with a pale glow in each, grey
-# cheeks, a small round open mouth. A few grains of gold dust at the tail's end (painted, the falling grains dropped).
-# The game's export has no sculptor (a candle by rule): its bones are root, body (0.188) and flame (0.461); the head
-# goes on flame, the body, the arms, the tail and the lamp on body (there are no arm bones).
+# From its picture (docs/art/reference/gemini/carpathia/10135-Valvisor.jpg) and its brief (CP-dex-3, "135. Valvisor: a mine
+# spirit"): a will-o'-the-wisp of the galleries, the child of the spirit it becomes. A round head as large as the rest of it,
+# drawn up into one tall flame that leans and turns back at its tip, smaller licks peeling off its sides; two great dark
+# eyes, a pale light standing deep in each, a small mouth a little open. A slip of a body that is blown away to one side in
+# streaming ends. One arm is held out before it with an old rusted miner's lantern hanging from the hand by its bail, alight;
+# the other is folded on its breast. A few grains of gold dust follow it.
 #
-# Written to be grown from (valvoara.py imports it with sibling("valvisor")): the palette, on_ell, lick, lamp, link
-# and the eyes' looks are functions here; the calls under __main__.
+# Laid out on the plane of the game's front camera from the picture (ursivia's Place, through valvoara's frame of spirits).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, lathe, hull, outward, srgb, inside, smoothstep, unit, eye_look, args
+from sculptkit import Kit, ell, tube, lathe, torus, srgb, smoothstep, unit, spline, outward, sibling, args
 
-# --- the line's colours --------------------------------------------------------------------------------------------
-GHOST, GHOSTB, FLAMEB = "#E6EDF4", "#C7D4E2", "#D2E1EE"
-EYE, EYEGLOW, GLINT = "#1D2336", "#D8EAAE", "#FFFFFF"
-CHEEK, MOUTH = "#B9C6D6", "#33303F"
-RUST, RUSTD, RUSTL = "#5C4A3C", "#3D3129", "#7E5E42"
-GLASS = "#FFC85A"
-GOLD = "#E2B040"
+v_ = sibling("valvoara")
+u_, m, ramp, mix, flat = v_.u_, v_.m, v_.ramp, v_.mix, v_.flat
+TOWARD, RIGHT, UP, Place = v_.TOWARD, v_.RIGHT, v_.UP, v_.Place
 
-# --- Valvisor's frame (the skeleton: body 0.188, flame 0.461; the export stands 0.776 tall) -------------------------
-HC = np.array([0.0, -0.005, 0.43])
-HR = np.array([0.148, 0.13, 0.135])
-VOXEL = 0.0055
-
-
-def on_ell(a, z, c=HC, r=HR):
-    """The point of an ellipsoid at azimuth a (radians from the front, + toward +X) and height z, and its normal."""
-    e = math.asin(np.clip((z - c[2]) / r[2], -1, 1))
-    q = np.array([math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)])
-    p = np.array(c, float) + q * np.array(r, float)
-    n = q / np.array(r, float)
-    return p, n / np.linalg.norm(n)
+PALE, PALELT, PALEDK, SHADE = v_.PALE, "#EDF6F8", "#A3BACA", "#8397AC"
+EYE, EYEBLUE, HALO, LIGHT = "#1B1C2E", "#3A4459", "#8FA3A8", "#E4EFCF"
+MOUTH = "#2C2E40"
+IRON, IRONDK, IRONLT, RUST = "#625A55", "#3B3431", "#8C847B", "#94593A"
+GOLD, GLASS, FLAME, HEART = "#E3AE3E", "#FFB650", "#FFE07A", "#FFF8D2"
+AT = Place(506, 808, 0.00076, 0.062); U = AT.U
+VOXEL, SMOOTH = 0.0056, 3
 
 
-def lick(k, name, pts, radii, colour, bone, squash=(0, 1, 0), f=0.6):
-    """A lick of flame peeling off a body: a tapering blade, fused."""
-    k.add(name, blade(pts, radii, squash, f), colour, bone)
+# The ends it is blown away in: places (px, py, depth) and half their breadth
+STREAMS = [([(530, 630, 0), (572, 690, -8), (640, 716, -20), (696, 744, -28), (708, 784, -28), (738, 808, -24), (790, 806, -20)], (50, 41, 32, 24, 16, 11, 1)),
+           ([(552, 606, -14), (612, 640, -30), (678, 650, -40), (728, 676, -44), (748, 716, -44), (796, 738, -40)], (42, 32, 22, 16, 11, 1)),
+           ([(508, 640, 22), (526, 700, 26), (570, 738, 22), (622, 740, 16), (668, 776, 14)], (42, 31, 20, 12, 1)),
+           ([(556, 584, -8), (592, 612, -14), (616, 640, -16)], (30, 17, 1)),
+           ([(520, 620, -36), (560, 670, -58), (606, 688, -72), (650, 690, -76)], (40, 26, 14, 1))]
+ELBOW = [([(566, 530, 0), (600, 566, -14), (650, 580, -24), (702, 564, -28), (756, 578, -26)], (32, 25, 17, 11, 1)), ([(580, 524, -12), (622, 552, -26), (678, 540, -36)], (24, 14, 1))]
+LICKS = [([(436, 352, 14), (444, 304, 14), (456, 258, 12), (440, 206, 10)], (36, 28, 18, 1)), ([(588, 392, -4), (614, 338, -8), (604, 288, -10), (626, 226, -10)], (42, 32, 20, 1)),
+         ([(586, 450, -14), (626, 412, -20), (632, 374, -22), (668, 326, -22)], (38, 29, 18, 1)),
+         ([(510, 400, -70), (490, 320, -104), (516, 264, -100), (500, 204, -92)], (46, 38, 22, 1)), ([(556, 440, -70), (590, 384, -100), (574, 330, -106), (600, 272, -98)], (42, 34, 20, 1)), ([(446, 440, -60), (424, 388, -88), (438, 344, -96), (414, 296, -86)], (38, 31, 18, 1))]
 
 
-def link(c, d, R, r, seg=20, nr=10):
-    """One ring of a chain about centre c, its axis d: a torus as a lathe of a closed circle."""
-    prof = [(R + r * math.cos(t), r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, nr + 1)]
-    return outward(lathe(c, d, prof, seg=seg))
+def ghost(at, P, shade=0.0):
+    """Its colours: pale, darker down the side that turns from the light, in the long tongues a flame is drawn with."""
+    px, py, t = at.back(P); C = flat(PALE, len(P)); q = px - np.interp(py, [120, 200, 270, 400, 500, 620, 700, 800], [566, 552, 530, 505, 505, 520, 600, 690]); w = np.interp(py, [120, 200, 270, 400, 500, 520, 620, 700, 800], [12, 28, 74, 111, 80, 60, 68, 60, 60])
+    tongue = 0.2 * np.sin(py * 0.058 + q * 0.012) + 0.1 * np.sin(py * 0.13 + 1.0); s = q / w + tongue
+    C = mix(C, PALEDK, smoothstep(0.38, 0.52, s) * 0.8); C = mix(C, SHADE, smoothstep(0.8, 0.94, s) * 0.55); g = q / w
+    back = smoothstep(-20, -50, t); r = np.sin(q * 0.085 + 1.5 * np.sin(py * 0.022)); C = mix(C, PALEDK, back * smoothstep(0.2, 0.42, r) * 0.75)                      # the tongues behind
+    front = smoothstep(0, 20, t); C = mix(C, PALELT, front * smoothstep(0.1, 0.04, np.abs(g + 0.3 + 0.0035 * (py - 330))) * smoothstep(226, 262, py) * smoothstep(370, 335, py)); C = mix(C, PALELT, front * smoothstep(0.12, 0.05, np.abs(g + 0.55)) * smoothstep(560, 585, py) * smoothstep(668, 640, py))
+    C = mix(C, SHADE, smoothstep(486, 506, py) * smoothstep(538, 516, py) * (np.abs(q) < 90) * 0.7)                                                                       # under the chin
+    return mix(C, PALEDK, shade)
 
 
-def lamp(k, base, H, bone, glass=GLASS, prefix="lamp", tilt=0.0, w=0.04):
-    """
-    An old miner's oil lamp standing on base (its foot's middle), H tall to the top of its bail: a wide foot and fount,
-    a glowing glass globe with two guard wires a side and two crossed bars over its front and back, a cap with a
-    chimney, the bail arcing over the top in the X-Z plane. Every piece loose. Returns the bail's top.
-    """
-    b = np.array(base, float)
-    up = np.array([math.sin(tilt), 0, math.cos(tilt)])
-    across = np.array([math.cos(tilt), 0, -math.sin(tilt)])
-    fwd = np.array([0, -1.0, 0])
-
-    def at(x, y, z):
-        return b + across * x * H + fwd * (-y) * H + up * z * H
-
-    def L(prof):
-        return [(r_ * H, z * H) for r_, z in prof]
-    k.add(prefix + "foot", lathe(b, up, L([(0, 0), (0.25, 0.0), (0.275, 0.025), (0.27, 0.06), (0.22, 0.085),
-                                          (0.17, 0.11), (0.16, 0.135), (0, 0.135)]), seg=40),
-          RUSTD, bone, fuse=False, surface="metal")
-    k.add(prefix + "fount", lathe(b, up, L([(0, 0.06), (0.21, 0.07), (0.235, 0.095), (0.2, 0.125), (0, 0.13)]),
-                                  seg=40), RUSTL, bone, fuse=False, surface="metal")
-    k.add(prefix + "glass", lathe(b, up, L([(0, 0.12), (0.12, 0.125), (0.165, 0.18), (0.185, 0.27), (0.17, 0.37),
-                                           (0.12, 0.45), (0, 0.46)]), seg=40),
-          glass, bone, fuse=False, glow=glass, surface="plastic")
-    k.add(prefix + "cap", lathe(b, up, L([(0, 0.44), (0.16, 0.44), (0.2, 0.47), (0.19, 0.5), (0.13, 0.55),
-                                          (0.075, 0.57), (0.075, 0.64), (0.1, 0.655), (0.1, 0.7), (0.06, 0.72),
-                                          (0, 0.72)]), seg=40),
-          RUST, bone, fuse=False, surface="metal")
-    # w: a wire's radius in the lamp's height (0.013 of a lamp 0.32 tall)
-    for s, side in ((1, "R"), (-1, "L")):
-        for dy, tag in ((-0.07, "f"), (0.07, "b")):
-            g = [at(0.22 * s, dy, 0.085), at(0.27 * s, dy, 0.18), at(0.275 * s, dy, 0.3), at(0.22 * s, dy, 0.42),
-                 at(0.17 * s, dy, 0.47)]
-            k.add(prefix + "guard" + tag + side, tube(g, [w * H] * 5, seg=10, per=4), RUSTD, bone, fuse=False,
-                  surface="metal")
-    # the crossed bars over the glass, front and back: each runs over the globe's surface from a low corner to a
-    # high one
-    def globe_r(z):
-        return float(np.interp(z, [0.12, 0.18, 0.27, 0.37, 0.45], [0.12, 0.165, 0.185, 0.17, 0.12]))
-    for fb, tag in ((1, "f"), (-1, "b")):
-        for s in (1, -1):
-            pts = []
-            for t in np.linspace(0, 1, 6):
-                z = 0.17 + 0.24 * t
-                ang = (t - 0.5) * 1.3 * s
-                r_ = globe_r(z) + w * 0.6
-                pts.append(at(r_ * math.sin(ang), fb * r_ * math.cos(ang), z))
-            k.add(prefix + "bar" + tag + ("p" if s > 0 else "m"), tube(pts, [w * H * 0.85] * 6, seg=10, per=4),
-                  RUSTD, bone, fuse=False, surface="metal")
-    bail = [at(0.19, 0, 0.47), at(0.235, 0, 0.62), at(0.2, 0, 0.8), at(0.11, 0, 0.94), at(0.0, 0, 0.985),
-            at(-0.11, 0, 0.94), at(-0.2, 0, 0.8), at(-0.235, 0, 0.62), at(-0.19, 0, 0.47)]
-    k.add(prefix + "bail", tube(bail, [w * H] * 9, seg=10, per=5), RUSTD, bone, fuse=False, surface="metal")
-    k.add(prefix + "knob", ell(at(0, 0, 0.72), (0.06 * H, 0.06 * H, 0.03 * H), sub=2), RUSTD, bone, fuse=False,
-          surface="metal")
-    return at(0, 0, 0.985)
+def add_body(k, at):
+    v_.body(k, at, "head", ((484, 503, 4, 56, 54, 46), (490, 488, 4, 90, 82, 76), (498, 462, 2, 108, 100, 94), (502, 430, 0, 112, 102, 100), (506, 392, -2, 112, 102, 102), (511, 356, -4, 108, 97, 100), (519, 322, -6, 96, 85, 90), (530, 290, -8, 78, 68, 74), (542, 260, -10, 56, 50, 54), (553, 232, -10, 38, 35, 36), (556, 204, -10, 28, 26, 26)), PALE, "head", surface="skin")
+    v_.body(k, at, "tip", ((556, 212, -10, 30, 27, 27), (548, 182, -10, 24, 21, 21), (544, 160, -8, 18, 15, 15)), PALE, "head", surface="skin", seg=20)
+    v_.body(k, at, "trunk", ((500, 494, 0, 40, 34, 34), (508, 520, 0, 56, 44, 44), (510, 556, 0, 66, 52, 50), (512, 596, 0, 69, 55, 52), (520, 632, 0, 62, 50, 48), (532, 660, -2, 50, 42, 42)), PALE)
+    def lay(L, r, name, bone, off=0):
+        P, r = at.line(L), np.array(r, float) * U; V, s, b = m.tress(P, r, TOWARD, 0.78, seg=16, per=6); k.add(name, V, PALE, bone, surface="skin"); q = 0.36
+        V, s, b = m.tress(spline(P, n=40)[int(40 * q):], np.interp(np.linspace(q, 1, 9), np.linspace(0, 1, len(r)), r) * 0.98, TOWARD, 0.78, seg=12, per=2); m.tint(k, name + "end", V, mix(ghost(at, V[0], 0.0), PALEDK, smoothstep(0.35, 1.0, s) * 0.55 * off), bone, surface="skin")
+    for i, (L, r) in enumerate(STREAMS):
+        lay(L, r, f"stream{i}", "body", 1)
+    for i, (L, r) in enumerate(LICKS):
+        lay(L, r, f"lick{i}", "head")
+    V, s, b = m.tress(at.line([(549, 184, -10), (543, 162, -8), (549, 144, -6), (570, 120, -4)]), np.array([24, 18.5, 12.5, 1]) * U, TOWARD, 0.85, seg=14, per=7); m.tint(k, "tipend", V, ghost(at, V[0]), "head", surface="skin")
 
 
-def dark_eye(u, v):
-    """Valvisor's eye: dark all over, a pale glow standing in it toward the nose, a white glint up and out."""
-    c = np.tile(srgb(EYE), (len(u), 1))
-    c[((u + 0.12) / 0.27) ** 2 + ((v + 0.08) / 0.38) ** 2 < 1] = srgb(EYEGLOW)
-    c[((u - 0.38) / 0.17) ** 2 + ((v - 0.5) / 0.17) ** 2 < 1] = srgb(GLINT)
-    return c
+NOD = 0.56
+HOLD, FOLD = v_.part("armL", 0.34), v_.part("armR", 0.34)
+HAND = np.array((366, 520, 74.0))
 
 
-def board(ob):
-    me = ob.data
-    V = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", V); V = V.reshape(-1, 3)
-    a = math.radians(31.5)
-    proj = V[:, 0] * math.cos(a) + V[:, 1] * math.sin(a)
-    h, w, l = V[:, 2].max(), np.ptp(V[:, 0]), np.ptp(V[:, 1])
-    print("KIT: board: shows %.3f in a square of %.3f (four-corner sum %.3f)"
-          % (np.ptp(proj), 1.3 * max(h, 0.85 * max(w, l)), 0.853 * w + 0.522 * l))
+def add_arms(k, at):
+    x, y, t = HAND; fist = [ell(at(x, y - 2, t), np.array((23, 21, 21)) * U, sub=3)] + [tube([at(x - 14 + 11 * i, y - 16, t + 12), at(x - 15 + 11 * i, y - 2, t + 23), at(x - 14 + 11 * i, y + 13, t + 12)], np.array([8, 8.5, 7.5]) * U, seg=10, per=3) for i in range(3)]
+    A = at.line([(486, 542, 4), (446, 558, 26), (408, 546, 52), (x + 16, y + 6, t - 2)]); u_.skin_piece(k, "armL", [tube(A, np.array([32, 32, 26, 20]) * U, seg=16, per=6)] + fist, lambda P: arm_tone(at, P, 556), "armL", 0.0046, share=HOLD)
+    B = at.line([(548, 528, 6), (574, 562, 24), (548, 584, 58), (506, 580, 74)]); u_.skin_piece(k, "armR", [tube(B, np.array([30, 33, 26, 20]) * U, seg=16, per=6), ell(at(494, 582, 77), np.array((21, 17, 17)) * U, sub=3), tube(at.line([(500, 566, 84), (494, 552, 88)]), np.array([9, 7.5]) * U, seg=10, per=3)], lambda P: arm_tone(at, P, 582), "armR", 0.0046, share=FOLD)
+    for i, (L, r) in enumerate(ELBOW):                                                                                  # what the wind takes from its elbow
+        V, s, b = m.tress(at.line(L), np.array(r, float) * U, TOWARD, 0.75, seg=14, per=6); m.tint(k, f"elbow{i}", V, mix(flat(PALE, len(V[0])), PALEDK, smoothstep(-0.1, 0.3, b + 0.3 * np.sin(s * 7)) * 0.8), "body", surface="skin")
 
 
-EYE_A, EYE_Z, EYE_HALF = 0.45, 0.448, (0.039, 0.046)
+def arm_tone(at, P, y0):
+    px, py, t = at.back(P); C = flat(PALE, len(P)); C = mix(C, PALEDK, smoothstep(6, 14, py - y0 + 4 * np.sin(px * 0.07)) * 0.85); return mix(C, PALELT, smoothstep(-14, -20, py - y0) * 0.6)
 
 
-def valvisor(src, out_path):
-    k = Kit(src, coat="skin")
+def add_lantern(k, at):
+    """An old storm lantern, hung by its bail: foot and fount, a glass between its two pipes with crossed wires, a chimney
+    under its hat. In the lantern's own measures, the picture's pixels under the hand, S times their size."""
+    S = 0.92; o = np.array(at(HAND[0] + 1, HAND[1] - 4, HAND[2] + 8)); p = lambda x, y, t=0.0: o + (RIGHT * x - UP * y + TOWARD * t) * U * S
+    noise = lambda V: np.sin(V[:, 0] * 230 + 2 * np.sin(V[:, 2] * 170)) * np.sin(V[:, 2] * 240 + V[:, 1] * 190)
+    rust = lambda V: mix(mix(flat(IRON, len(V)), RUST, smoothstep(0.15, 0.5, noise(V)) * 0.9), IRONLT, smoothstep(0.3, 0.7, -noise(V * 0.8 + 1)) * 0.5)
+    def turn(name, prof, colour, seg=26, **kw):
+        V, F = outward(lathe(o, UP, [(r * U * S, -y * U * S) for r, y in prof][::-1], seg=seg)); m.tint(k, name, (V, F), flat(colour, len(V)) if isinstance(colour, str) else colour(V), "armL", share=HOLD, **kw)
+    turn("foot", [(0, 224), (21, 224), (25, 230), (42, 240), (45, 252), (53, 258), (54, 286), (50, 292), (0, 292)], rust, surface="metal"); turn("footline", [(0, 255), (55.5, 256), (55.5, 263), (0, 264)], IRONDK, surface="metal")
+    turn("chimney", [(0, 54), (22, 54), (36, 64), (37, 70), (21, 72), (21, 80), (29, 83), (30, 108), (36, 113), (36, 119), (23, 122), (23, 134), (31, 139), (31, 146), (0, 147)], rust, surface="metal"); turn("vent", [(0, 73), (22.5, 73), (22.5, 80), (0, 80)], IRONDK, surface="metal"); turn("band", [(0, 121), (24.5, 122), (24.5, 133), (0, 134)], IRONDK, surface="metal")
+    turn("glass", [(0, 140), (28, 141), (36, 156), (40, 178), (37, 204), (27, 224), (0, 226)], GLASS, glow=GLASS, surface="plastic")
+    for i, (r, h, c, t) in enumerate(((17, 56, FLAME, 27), (9.5, 34, HEART, 37))):                                      # its flame, seen from both sides
+        for g in (1, -1):
+            V, s, b = m.tress([p(0, 214, t * g), p(-3, 200, (t + 3) * g), p(3, 214 - h * 0.62, (t + 1) * g), p(-1, 214 - h, (t - 4) * g)], np.array([r * 0.8, r, r * 0.55, 0.5]) * U * S, TOWARD, 0.5, seg=10, per=4); m.tint(k, f"flame{i}{g}", V, flat(c, len(V[0])), "armL", share=HOLD, glow=c)
+    cord = lambda n, L, r, c=IRON: u_.cord_of(k, n, spline(L, per=5), r * U * S, c, "armL", share=HOLD, surface="metal", seg=8, ends=0.8)
+    for g in (1, -1):
+        cord(f"pipe{g}", [p(g * 28, 100), p(g * 46, 97), p(g * 57, 112), p(g * 61, 170), p(g * 62, 222), p(g * 54, 240), p(g * 34, 244)], 7.6)
+        for d in (1, -1):
+            cord(f"wire{g}{d}", [p(g * 36, 160, 20 * d), p(g * 18, 178, 38 * d), p(0, 190, 43 * d), p(-g * 18, 203, 37 * d), p(-g * 33, 216, 20 * d)], 3.6, IRONDK)
+    cord("bail", [p(-57, 108), p(-57, 78), p(-46, 38), p(-26, 10), p(0, 1), p(26, 10), p(46, 38), p(57, 78), p(57, 108)], 5.4, IRONDK)
+    k.add("ring", outward(torus(p(0, 42), TOWARD, 10 * U * S, 4 * U * S, seg=18, rseg=7)), IRONDK, "armL", fuse=False, surface="metal"); k.parts[-1]["share"] = HOLD; k.parts[-1]["tint"] = flat(IRONDK, len(k.parts[-1]["V"]))
+    for i, (x, y, r) in enumerate(((594, 772, 8), (560, 762, 6), (640, 782, 9.5), (664, 640, 7), (706, 626, 6), (536, 786, 7))):                    # grains of gold that follow it
+        k.add(f"dust{i}", outward(ell(at(x, y, -10), np.array([r, r * 0.8, r * 0.9]) * U, rot=(20 * i, 30, 0), sub=1)), GOLD, "body", fuse=False, glow=GOLD)
 
-    # --- the head, drawn up into a flame -------------------------------------------------------------------------
-    k.add("head", ell(HC, HR), GHOST, "flame")
-    k.add("flame", tube([(0, 0.0, 0.46), (0, 0.008, 0.55), (-0.008, 0.018, 0.63), (0.004, 0.028, 0.695),
-                         (0.022, 0.036, 0.738), (0.03, 0.04, 0.752)],
-                        [0.122, 0.1, 0.068, 0.04, 0.019, 0.011], seg=24), GHOST, "flame")
-    # licks peeling off the sides (the one standing out like an ear on +X) and two behind for the back camera: few,
-    # fat and curling back up at their tips
-    lick(k, "lickear", [(0.095, 0.0, 0.475), (0.142, 0.008, 0.505), (0.172, 0.012, 0.54), (0.176, 0.014, 0.568)],
-         [0.05, 0.032, 0.017, 0.008], GHOST, "flame")
-    lick(k, "lickR", [(0.055, 0.02, 0.58), (0.093, 0.028, 0.625), (0.112, 0.032, 0.67), (0.104, 0.034, 0.705)],
-         [0.048, 0.032, 0.017, 0.008], GHOST, "flame")
-    lick(k, "lickL", [(-0.05, 0.02, 0.595), (-0.087, 0.03, 0.638), (-0.1, 0.034, 0.68), (-0.09, 0.036, 0.71)],
-         [0.046, 0.03, 0.016, 0.008], GHOST, "flame")
-    for s in (1, -1):
-        lick(k, "lickback" + ("R" if s > 0 else "L"),
-             [(0.045 * s, 0.07, 0.5), (0.078 * s, 0.115, 0.55), (0.092 * s, 0.14, 0.6), (0.085 * s, 0.15, 0.635)],
-             [0.05, 0.032, 0.017, 0.008], GHOST, "flame", squash=(1, 0, 0))
 
-    # --- the body, its arms and its wispy tail (trailing out to -X and back, clear of the lamp on +X) -------------
-    k.add("torso", ell((0, 0.004, 0.29), (0.08, 0.07, 0.088)), GHOST, "body")
-    k.add("tail", tube([(0, 0.012, 0.27), (-0.025, 0.04, 0.21), (-0.07, 0.07, 0.15), (-0.12, 0.1, 0.105),
-                        (-0.165, 0.12, 0.075), (-0.195, 0.13, 0.06)], [0.072, 0.056, 0.041, 0.028, 0.017, 0.011],
-                       seg=20), GHOST, "body")
-    k.add("wispL", tube([(-0.05, 0.03, 0.29), (-0.1, 0.06, 0.27), (-0.15, 0.09, 0.24), (-0.18, 0.11, 0.22)],
-                        [0.032, 0.024, 0.016, 0.011], seg=16), GHOST, "body")
-    k.add("wispB", tube([(0.0, 0.05, 0.22), (-0.02, 0.1, 0.17), (-0.05, 0.15, 0.12), (-0.07, 0.18, 0.09)],
-                        [0.034, 0.025, 0.016, 0.011], seg=16), GHOST, "body")
-    # +X arm out to the lamp's bail, the -X one curled on the belly
-    k.add("armR", tube([(0.055, -0.01, 0.31), (0.12, -0.035, 0.305), (0.192, -0.06, 0.318)], [0.032, 0.027, 0.025],
-                       seg=16), GHOST, "body")
-    k.add("handR", ell((0.203, -0.066, 0.32), (0.031, 0.028, 0.03)), GHOST, "body")
-    k.add("armL", tube([(-0.055, -0.01, 0.31), (-0.085, -0.05, 0.27), (-0.045, -0.078, 0.25)], [0.03, 0.027, 0.025],
-                       seg=16), GHOST, "body")
-    k.add("handL", ell((-0.03, -0.083, 0.252), (0.028, 0.024, 0.026)), GHOST, "body")
+def eye(u, v):
+    """Dark all through, blue toward its foot, and a pale light standing in it with a soft glow round."""
+    C = mix(flat(EYE, len(u)), EYEBLUE, smoothstep(0.2, -0.9, v) * 0.7); e = np.hypot((u + 0.12) / 0.42, (v + 0.1) / 0.56); C = mix(C, HALO, smoothstep(1.25, 0.75, e) * 0.75); return mix(C, LIGHT, smoothstep(0.72, 0.62, e))
 
-    # --- the lamp, held by its bail on +X -------------------------------------------------------------------------
-    lamp(k, (0.208, -0.07, 0.0), 0.322, "body")
 
-    # --- colours on the fused body -------------------------------------------------------------------------------
-    k.paint(lambda P: smoothstep(0.55, 0.7, P[:, 2]), FLAMEB)                   # the flame's top a little bluer
-    k.paint(lambda P: smoothstep(0.22, 0.06, P[:, 2]) * 0.8, GHOSTB)             # the tail fading
-    rs = np.random.RandomState(135)
-    dust = []
-    for t in np.linspace(0.55, 1.0, 9):
-        q = np.array([-0.04, 0.05, 0.19]) * (1 - t) + np.array([-0.195, 0.13, 0.06]) * t
-        dust.append(q + rs.uniform(-0.012, 0.012, 3))
-    dust = np.array(dust)
-    k.paint(lambda P: np.clip(sum(inside(np.linalg.norm(P - d, axis=1) - 0.011, 0.003) for d in dust), 0, 1)
-            * inside(P[:, 2] - 0.2), GOLD)
+def valvisor(src, out):
+    k = Kit(src, coat="skin"); at = AT
+    H = m.Head(at(504, 400, 0), 0, -5, 111 * U)
+    add_body(k, at)
+    k.add("nose", H.put(ell((0, -0.915, -0.4), (0.07, 0.07, 0.055), sub=3)), PALE, "head", surface="skin")
+    P, F = k._fuse(VOXEL, SMOOTH); tree = m.tree_of((P, F))
 
-    # cheeks and the little round open mouth: in every state
-    for s in (1, -1):
-        p, n = on_ell(0.78 * s, 0.39)
-        k.decal(p, n, (0.022, 0.014), CHEEK, eps=0.0022, rings=8, segs=36)
-    p, n = on_ell(0.0, 0.372)
-    k.decal(p, n, (0.016, 0.012), MOUTH, eps=0.0022, rings=8, segs=36)
+    u_.stroke(k, "mouth", H, tree, [(-0.105, -0.575), (0.0, -0.56), (0.105, -0.575)], 0.052 * H.s, MOUTH, seg=10)
 
-    body = k.build(voxel=VOXEL, smooth=4, band=0.006, wband=0.04)
-    board(body)
+    add_arms(k, at); add_lantern(k, at)
 
-    def lay(state):
-        for s in (1, -1):
-            p, n = on_ell(EYE_A * s, EYE_Z)
-            look = eye_look(state, dark_eye, srgb(GHOST), srgb(EYE), line=0.16)
-            lk = look if s > 0 else (lambda u, v, f=look: f(-u, v))
-            k.decal(p, n, EYE_HALF, lk, eps=0.0025, rings=20, segs=56)
-    k.eye_states(lay)
-    k.export(out_path)
+    def skin(P, C):
+        C = ghost(at, P); q = (P - H.o) @ H.M / H.s
+        for s in (1, -1):                                                                                                # the hollows its eyes stand in
+            d = np.linalg.norm((q - (0.445 * s, -0.88, -0.125)) / (0.345, 0.5, 0.36), axis=1); C = mix(C, PALEDK, smoothstep(1.0, 0.88, d) * (py_head(at, P))); C = mix(C, SHADE, smoothstep(1.1, 0.8, np.linalg.norm((q - (0.7 * s, -0.66, -0.47)) / (0.13, 0.4, 0.055), axis=1)) * 0.8)
+        return C
+    # The head and all that stands on it take the same share of its nods, a little over half: the face stays to be seen
+    def nod(P, W, bi):
+        W = W.copy(); h, b = bi["head"], bi["body"]; W[:, b] += W[:, h] * (1 - NOD); W[:, h] *= NOD; return W
+    k.weigh = nod
+    for p in k.parts:
+        if p["bone"] == "head" and not p["fuse"]:
+            p["share"] = v_.part("head", NOD); p.setdefault("tint", None); p["tint"] = np.tile(p["color"], (len(p["V"]), 1)) if p["tint"] is None else p["tint"]
+    u_.build(k, skin, voxel=VOXEL, smooth=SMOOTH, band=0.006, wband=0.022)
+    H.eyes(k, (0.445, -0.88, -0.125), (0.45, -0.9, -0.04), np.array((0.255, 0.275)) * H.s, eye, srgb(PALEDK), srgb(MOUTH), line=0.16, lift=0.003, rings=22, segs=60)
+    k.export(out)
+
+
+def py_head(at, P):
+    return (at.back(P)[1] < 500) * 1.0
 
 
 if __name__ == "__main__":
