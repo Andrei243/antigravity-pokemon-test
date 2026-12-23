@@ -1,173 +1,117 @@
-# Melcobor sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Melcobor, the limestone snail (Carpathia No. 10044, Bug / Rock), sculpted from nothing on the skeleton and clips of the
+# game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/melcobor.py -- <the export's Melcobor.glb> <out.glb>
-# Carpathia No. 10044 (plan 46), the limestone snail, Bug/Rock. Grown from melcut.py (sibling("melcut")): its foot,
-# its stalks, its eyes and its coil kept. From its picture: a heavy snail whose shell is the design, some four fifths
-# of its height and of its length, a spiral of grey limestone with raised whorls ribbed across at its middle, growth
-# lines and cracks over the outer whorl, and ammonite fossils pressed into it (a large one high at the front, smaller
-# ones about the rest); a thick grey-brown body, wrinkled, its front a tan throat folded in horizontal rolls; a tan rim
-# round the foot; two short thick eye stalks with small dark eyes; three thick feelers hanging over its mouth.
-# The skeleton: body (0, 0, 0.18), head (0, -0.25, 0.3), eye stalks earL/earR (-+0.035, -0.28, 0.41),
-# shell (0, 0.1, 0.4).
+#
+# From its picture (docs/art/reference/gemini/carpathia/10044-Melcobor.jpg) and its brief (CP-dex-1b-plateau-more, "44.
+# Melcobor: the limestone snail"): Melcut grown ancient. Its shell is a great coil of grey limestone, broken across into
+# heavy joints, cracked, with ammonites set in it; under it a heavy grey-brown body on a wide wrinkled foot with a pale hem,
+# a pale wrinkled throat between two folds of skin, and an old face: a lip that droops over the mouth, two feelers that hang
+# from it, and small dark eyes on their stalks, their lids half down.
+#
+# The shell, the foot, the folds and the eyes on stalks are melcut.py's.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, eye_look, args, axes, sibling
+from sculptkit import Kit, ell, tube, srgb, smoothstep, unit, spline, outward, sibling, args
 
-mc = sibling("melcut")
+s_ = sibling("melcut")
+u_, m, mix, flat, noise = s_.u_, s_.m, s_.mix, s_.flat, s_.noise
+TOWARD, RIGHT, UP, Place, brush, Whorls, near_face = s_.TOWARD, s_.RIGHT, s_.UP, s_.Place, s_.brush, s_.Whorls, s_.near_face
 
-BODY, BODY_D = "#8C857A", "#77706A"
-TAN, TAN_D = "#C2A07C", "#A88A68"
-STONE, RIDGE, DARK = "#A6A59E", "#84837C", "#5E5C57"
-MOUTHC = "#4E3E34"
-
-SHELL_C, SHELL_R = np.array([0.0, 0.095, 0.40]), np.array([0.2, 0.285, 0.268])
-COIL_C = SHELL_C + np.array([0.0, 0.04, -0.03])
-COIL_R = 0.27
-HEAD_C, HEAD_R = np.array([0.0, -0.238, 0.345]), np.array([0.105, 0.088, 0.08])
+STONE, STONELT, STONEDK, SEAM, FOSSIL, FOSSILDK = "#A8A498", "#C6C2B5", "#878175", "#5E584E", "#9A9282", "#5A5145"
+BODY, BODYLT, BODYDK, TAN, TANLT, TANDK, INK = "#92887A", "#AAA08E", "#6C6256", "#BFA680", "#D2BC98", "#8F7552", "#231812"
+AT = Place(500, 905, 0.000843)
+U = AT.U
+ROUGH, HUE = noise(3, 0.42, 0.17), noise(7, 0.6, 0.25)
 
 
-def shell_x(y, z):
-    """The shell's surface x at (y, z) on its +X side."""
-    q = 1 - ((y - SHELL_C[1]) / SHELL_R[1]) ** 2 - ((z - SHELL_C[2]) / SHELL_R[2]) ** 2
-    return SHELL_R[0] * math.sqrt(max(q, 0.0))
+def jointed(joints, depth=0.18):
+    """Heavy joints across a shell: how far in from the mouth each groove lies; the tube swells between them."""
+    J = np.array(joints)
+    def f(s, a):
+        d = np.abs(np.asarray(s)[..., None] - J); i = d.min(-1); gap = np.interp(np.asarray(s), J, np.gradient(J)); return depth * (np.clip(i / gap * 2, 0, 1) ** 0.55 - 0.8) + 0.035 * ROUGH(np.asarray(s) * 2.2, np.asarray(a) * 0.35)
+    return f, J
 
 
-def whorl_ridge(k, turn=0.56, r0=0.08, r1=0.66, radius=0.022):
-    """The suture of the coil raised as a fused ridge on each side, from the middle out to r1 of the coil."""
-    pts, rr = [], []
-    th = 0.0
-    while True:
-        r = turn ** (-th / (2 * math.pi)) * r0
-        if r > r1:
-            break
-        y = COIL_C[1] + COIL_R * r * math.cos(th)
-        z = COIL_C[2] + COIL_R * r * math.sin(th)
-        x = shell_x(y, z) - radius * 0.2
-        pts.append((x, y, z)); rr.append(radius * (0.7 + 0.5 * r))
-        th += 0.35
-    k.add("whorl", tube(pts, rr, per=4), STONE, "shell", mirror=True, surface="shell")
+def fossil(k, W, tree, px, py, r, name, back=False, turn=60.0, hand=1, ribs=14):
+    """An ammonite in the rock: a small flat coil, ribbed, laid on the shell as it curves and standing a little out of it."""
+    d = TOWARD if back else -TOWARD; o = AT(px, py, 0) - d * 900 * U; h = tree.ray_cast(u_.Vector(o), u_.Vector(d))
+    if h[0] is None:
+        print("LOT: a fossil missed", name); return
+    c, n = np.array(h[0]), unit(*np.array(h[1])); n = unit(*(n - d * 0.35)); w = Whorls((0, 0, 0), n, r * U, 2.45, turn, q=0.53, near=lambda s: 0.3 * 0.86 ** s * smoothstep(-0.03, 0.16, s), hand=hand, lap=0.94, relief=lambda s, a: 0.1 * np.cos(s * 2 * math.pi * ribs))
+    big = r > 80; rows = np.linspace(0, 2.2, 176 if big else 110)
+    def tone(S, A):
+        a = np.abs((A + math.pi) % (2 * math.pi) - math.pi).ravel(); C = mix(flat(FOSSIL, S.size), "#C9C2B0", smoothstep(-0.1, 0.9, np.cos(S * 2 * math.pi * ribs)).ravel()); C = mix(C, FOSSILDK, smoothstep(0.0, -0.9, np.cos(S * 2 * math.pi * ribs)).ravel() * 0.8); return mix(C, FOSSILDK, smoothstep(1.9, 2.5, a) + smoothstep(0.55, 0.2, a)).reshape(*S.shape, 3)
+    (V, F), C = w.shape(rows, tone, ring=16 if big else 12, throat=FOSSILDK); z = V @ n; Q = V - z[:, None] * n; P = []
+    for q, e in zip(Q, z):
+        g = tree.ray_cast(u_.Vector(c + q + n * 0.5 * W.R), u_.Vector(-n)); b = np.array(g[0]) if g[0] is not None and np.linalg.norm(np.array(g[0]) - c - q) < r * U * 1.1 else c + q; P.append(b + n * e)
+    m.tint(k, name, outward((np.array(P), F)), C, "shell", surface="shell"); a = np.linspace(0, 2 * math.pi, 40, endpoint=False)
 
 
-def fossil_at(k, name, c, n, radius):
-    a, b = axes(n)
-    V, F = ell((0, 0, 0), (radius, radius, radius * 0.28))
-    V = V @ np.stack([a, b, n], axis=1).T + (c - n * radius * 0.12)
-    k.add(name, (V, F), STONE, "shell", surface="shell")
-    def frame(P):
-        d = P - c
-        h = d @ n
-        q1, q2 = d @ a, d @ b
-        r = np.sqrt(q1 * q1 + q2 * q2) / radius + 1e-4
-        th = np.arctan2(q2, q1)
-        near = inside(np.abs(h) - radius * 0.6, 0.004)
-        return r, th, near
-    def ribs(P):
-        r, th, near = frame(P)
-        rib = inside(np.abs(mc.frac(th * 16 / (2 * math.pi)) - 0.5) - 0.17, 0.05)
-        return rib * (r > 0.55) * inside(r - 0.98, 0.03) * near
-    def coilline(P):
-        r, th, near = frame(P)
-        ph = np.log(r) / math.log(0.5) + th / (2 * math.pi)
-        line = inside(np.abs(mc.frac(ph + 0.5) - 0.5) - 0.12, 0.03) * inside(r - 0.6, 0.03)
-        ring = inside(np.abs(r - 1.0) - 0.08, 0.03)
-        return (line + ring) * near
-    k.paint(ribs, DARK, on=[name])
-    k.paint(coilline, DARK, on=[name, "shell"])
+def add_shell(k):
+    J = [-0.06, 0.055, 0.17, 0.285, 0.40, 0.515, 0.63, 0.745, 0.86, 0.96, 1.05, 1.14, 1.23, 1.32, 1.41, 1.5, 1.6, 1.7, 1.8, 1.92, 2.05, 2.2, 2.4, 2.6]; swell, J = jointed(J)
+    W = Whorls(AT(606, 474, -60), near_face(30), 462 * U, 2.45, 208, q=0.5, near=lambda s: 0.43 * 0.99 ** s, squash=0.87, skew=0.1, relief=swell, square=2.5)
+    rows = np.unique(np.concatenate([np.linspace(0, 2.4, 170), *[[j - 0.007, j - 0.003, j, j + 0.003, j + 0.007] for j in J if 0.01 < j < 2.39]]))
+    def tone(S, A):
+        t = S.ravel(); a = np.abs((A + math.pi) % (2 * math.pi) - math.pi).ravel(); d = np.abs(t[:, None] - J).min(1); b = HUE(t * 2.4, np.cos(a) * 0.5); C = mix(flat(STONE, t.size), STONELT, smoothstep(0.0, 0.8, b) * 0.7); C = mix(C, STONEDK, smoothstep(0.1, 0.9, -b) * 0.6)
+        C = mix(C, STONELT, smoothstep(0.035, 0.015, d) * smoothstep(0.008, 0.013, d) * 0.6); C = mix(C, SEAM, smoothstep(0.0085, 0.004, d) * 0.9); return mix(C, SEAM, smoothstep(1.75, 2.4, a) * 0.85).reshape(*S.shape, 3)
+    S, C = W.shape(rows, tone, ring=44, lip=STONEDK, throat="#3B332B"); m.tint(k, "shell", S, C, "shell", surface="shell"); W.heart(k, STONELT, "shell"); tree = m.tree_of(S)
+    for i, (x, y, r, b, t) in enumerate(((432, 318, 98, 0, 20), (806, 268, 60, 0, 70), (618, 622, 54, 0, 100), (826, 608, 50, 0, 150), (775, 340, 88, 1, 10), (690, 610, 58, 1, 80), (560, 190, 56, 1, 200))):
+        fossil(k, W, tree, x, y, r, f"fossil{i}", back=bool(b), turn=t)
+    for i, (L, b) in enumerate((([(560, 180), (592, 214), (588, 246), (622, 270)], 0), ([(372, 262), (398, 250), (420, 262)], 0), ([(520, 500), (546, 520), (540, 552), (560, 580)], 0), ([(720, 170), (742, 200), (736, 236)], 0), ([(560, 420), (590, 450), (584, 486)], 1), ([(780, 330), (760, 360), (774, 396)], 1))):
+        brush(k, tree, AT, f"crack{i}", L, [0.8, 3.6, 3.2, 0.8], SEAM, "shell", surface="shell", lift=0.0012, back=bool(b))
+    return W
 
 
-def build(src, out):
+def old_eye(u, v):
+    """Small and dark, the lid half down over it."""
+    C = s_.dot_eye(pupil=(0.44, 0.5), off=(0, -0.12), white="#E4D8BE", iris="#7A4A2C", glint=0.15, ink="#120C0A")(u, v); C[v > 0.34 + 0.1 * u] = srgb(BODYDK); C[np.abs(v - 0.34 - 0.1 * u) < 0.09] = srgb(INK); return C
+
+
+def melcobor(src, out):
     k = Kit(src, coat="skin")
-    # the foot, the column into the head, the hump under the shell
-    mc.foot(k, "foot", -0.33, 0.39, 0.075, 0.15, 0.075, BODY)
-    k.add("column", tube([(0, -0.2, 0.11), (0, -0.218, 0.22), (0, -0.232, 0.31)], [0.112, 0.108, 0.098]), BODY, "head")
-    k.add("hump", ell((0, 0.06, 0.16), (0.15, 0.24, 0.09)), BODY, "body")
-    k.add("head", ell(HEAD_C, HEAD_R), BODY, "head")
-    k.add("snout", ell((0, -0.29, 0.325), (0.078, 0.05, 0.058)), BODY, "head")
-    # three thick feelers hanging over the mouth
-    k.add("feeler", tube([(0.058, -0.318, 0.33), (0.072, -0.34, 0.3), (0.074, -0.342, 0.255)], [0.02, 0.018, 0.016]),
-          BODY, "head", mirror=True)
-    k.add("lobe", tube([(0.0, -0.33, 0.33), (0.0, -0.345, 0.298), (0.0, -0.343, 0.272)], [0.02, 0.019, 0.017]), BODY, "head")
-    # the eye stalks: short and thick
-    ball = mc.stalks(k, (0.04, -0.25, 0.41), (0.055, -0.268, 0.455), (0.07, -0.282, 0.48), 0.02, 0.016, 0.03, BODY)
+    k.add("foot", s_.foot(AT, [(262, 330), (330, 215), (440, 100), (580, -20), (740, -150), (925, -300)], [168, 200, 206, 200, 172, 104, 14], [150, 270, 290, 240, 160, 76, 16], hem=34, wave=0.07, waves=6, lift=20, flare=1.35), BODY, "body")
+    face = unit(*(TOWARD * 0.86 - RIGHT * 0.5)); side = np.cross(UP, face)
+    rows = [((330, 800, 200), 122, 140, 190), ((306, 730, 222), 118, 122, 160), ((284, 640, 240), 108, 108, 132), ((266, 555, 246), 98, 98, 112), ((256, 492, 246), 92, 86, 96)]
+    k.add("neck", s_.grounded(m.loft([(AT(*p), w * U, f * U, b * U) for p, w, f, b in rows], -face, side=side, seg=30), 8 * U), BODY, "head")
+    k.add("head", ell(AT(250, 486, 250), (102 * U, 104 * U, 86 * U)), BODY, "head"); k.add("brow", ell(AT(232, 500, 305), (86 * U, 58 * U, 52 * U)), BODY, "head")
+    # the lip that hangs over the mouth, in three soft lobes, and the feelers at its corners
+    for i, (x, y, t, r) in enumerate(((178, 528, 322, 26), (212, 540, 352, 30), (256, 536, 362, 30), (298, 522, 340, 27))):
+        k.add(f"lip{i}", ell(AT(x, y, t), (r * U * 1.2, r * U, r * U * 0.95)), BODY, "head")
+    FEEL = [(170, 520, 306), (148, 548, 318), (129, 578, 322)], [(286, 528, 360), (292, 566, 376), (290, 600, 378)]
+    for n, L in zip("LR", FEEL):
+        k.add("feeler" + n, tube(AT.line(L), np.array([22, 14, 17]) * U), BODY, "head")
+    s_.stalk(k, AT, "stalkL", [(206, 440, 262), (182, 398, 268), (164, 362, 270), (152, 338, 272)], [38, 21, 16, 18], BODY, "earL"); s_.stalk(k, AT, "stalkR", [(296, 438, 244), (296, 392, 246), (292, 350, 246), (290, 330, 246)], [38, 21, 16, 18], BODY, "earR")
+    balls = [(AT(148, 326, 273), 37 * U, TOWARD * 0.95 - RIGHT * 0.25, "earL", -1), (AT(290, 312, 247), 38 * U, TOWARD * 0.97 - RIGHT * 0.2, "earR", 1)]
+    for c, r, d, b, s in balls:
+        k.add("ball" + b, ell(c, (r, r, r)), BODYDK, b)
+    # two folds of skin down the throat, from the corners of the lip to the hem, and the wrinkles of a heavy body
+    tree = s_.skin_tree(k, 0.008)
+    RIMS = ([(312, 556), (330, 640), (352, 720), (392, 800), (436, 862)], [(164, 566), (166, 650), (170, 740), (176, 820)])
+    s_.folds(k, tree, AT, RIMS, 19, TAN, "body", sink=0.3)
+    for i, (L, r) in enumerate((([(430, 640), (478, 720), (548, 790), (640, 812)], 15), ([(400, 560), (420, 640), (440, 720), (500, 800)], 14), ([(600, 770), (680, 800), (770, 790)], 12))):
+        s_.folds(k, tree, AT, [L], r, BODY, "body")
+    W = add_shell(k); axis = AT(300, 700, 225)
 
-    # the great shell of limestone
-    k.add("shell", ell(SHELL_C, SHELL_R), STONE, "shell", surface="shell")
-    whorl_ridge(k)
-    phases = mc.coil(COIL_C, COIL_R, bands=18, curve=0.0)
-    def suture(P):
-        r, ph, band = phases(P)
-        return inside(np.abs(mc.frac(ph + 0.5) - 0.5) - 0.05, 0.02) * (r < 0.7) * (r > 0.07)
-    def ribs(P):
-        r, ph, band = phases(P)
-        return inside(np.abs(mc.frac(band) - 0.5) - 0.08, 0.05) * inside(r - 0.6, 0.02) * (r > 0.14)
-    def growth(P):
-        r, ph, band = phases(P)
-        g = inside(np.abs(mc.frac(band * 0.5 + 0.13 * np.sin(r * 9)) - 0.5) - 0.035, 0.05)
-        return g * smoothstep(0.7, 0.76, r) * 0.8
-    k.paint(ribs, RIDGE, on=["shell", "whorl"])
-    k.paint(growth, RIDGE, on=["shell"])
-    k.paint(suture, DARK, on=["shell", "whorl"])
-    # a few cracks over the outer whorl, plain lines in the stone
-    def cracks(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        m = np.zeros(len(P))
-        for (y0, z0, ang, ln) in ((-0.05, 0.56, 0.3, 0.09), (0.25, 0.52, -0.6, 0.08), (0.0, 0.3, 0.1, 0.07)):
-            dy, dz = y - y0, z - z0
-            along = dy * math.cos(ang) + dz * math.sin(ang)
-            across = -dy * math.sin(ang) + dz * math.cos(ang) - 0.012 * np.sin(along * 70)
-            m = np.maximum(m, inside(np.abs(across) - 0.0035, 0.002) * inside(np.abs(along) - ln, 0.004))
-        return m
-    k.paint(cracks, DARK, on=["shell"])
-    # the fossils pressed in: unlike on the two sides
-    places = [(+1, (-0.07, 0.56), 0.075), (+1, (0.27, 0.53), 0.035), (+1, (0.06, 0.24), 0.04), (+1, (0.3, 0.3), 0.034),
-              (-1, (-0.02, 0.6), 0.055), (-1, (0.26, 0.42), 0.045), (-1, (-0.06, 0.26), 0.036)]
-    for i, (side, (y, z), r) in enumerate(places):
-        x = shell_x(y, z) * side
-        c = np.array([x, y, z])
-        n = np.array([x / SHELL_R[0] ** 2, (y - SHELL_C[1]) / SHELL_R[1] ** 2, (z - SHELL_C[2]) / SHELL_R[2] ** 2])
-        n /= np.linalg.norm(n)
-        fossil_at(k, f"fossil{i}", c, n, r)
-    # one more on the shell's back, for the camera behind
-    d = unit(0.25, 0.75, 0.55)
-    p = SHELL_C + d / math.sqrt(((d / SHELL_R) ** 2).sum())
-    n = (p - SHELL_C) / SHELL_R ** 2; n /= np.linalg.norm(n)
-    fossil_at(k, "fossilback", p, n, 0.045)
-
-    # the tan throat folded in rolls, the tan rim of the foot
-    def throat(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        front = inside(y + 0.285 - 0.3 * (x / 0.085) ** 2, 0.006)
-        return front * inside(z - 0.3, 0.008) * inside(np.abs(x) - 0.08, 0.01) * (z > 0.035)
-    k.paint(throat, TAN, on=["column", "foot", "snout"])
-    def rolls(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        front = inside(y + 0.285 - 0.3 * (x / 0.085) ** 2, 0.006)
-        roll = inside(np.abs(mc.frac(z / 0.042 + 0.08 * np.sin(x * 40)) - 0.5) - 0.07, 0.04)
-        return front * roll * inside(z - 0.29, 0.01) * (z > 0.05) * inside(np.abs(x) - 0.075, 0.01)
-    k.paint(rolls, TAN_D, on=["column"])
-    k.paint(lambda P: inside(P[:, 2] - 0.03, 0.006), TAN, on=["foot", "column"])
-    k.paint(lambda P: inside(P[:, 2] - 0.012, 0.004), TAN_D, on=["foot", "column"])
-    # wrinkles over the grey body
-    def wrinkles(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        w = inside(np.abs(mc.frac(y / 0.06 + 0.4 * np.sin(z * 30) + 0.3 * x / 0.15) - 0.5) - 0.06, 0.03)
-        return w * (z > 0.06) * 0.85
-    k.paint(wrinkles, BODY_D, on=["foot", "hump"])
-
-    # the mouth: a short wavy line between the feelers
-    M, B = srgb(MOUTHC), srgb(TAN)
-    def mouth(u, v):
-        c = np.tile(B, (len(u), 1))
-        c[(np.abs(v - 0.18 * np.sin(u * 5.5)) < 0.3) & (np.abs(u) < 0.88)] = M
-        return c
-    k.decal((0, -0.335, 0.286), unit(0, -1, -0.2), (0.05, 0.014), mouth, eps=0.0025, rings=8, segs=48)
-
-    k.build(voxel=0.006, smooth=4, band=0.008)
-
-    n = unit(0.3, -0.92, 0.25)
-    k.eye_states(lambda st: mc.lay_eyes(k, st, ball, 0.03, n, (0.022, 0.022), lid=BODY, pupil=0.55))
+    def skin(P, C):
+        px, py, t = AT.back(P); C = flat(BODY, len(P)); b = HUE(px * U * 1.4 + t * U, py * U * 1.4); C = mix(C, BODYLT, smoothstep(0.1, 0.8, b) * 0.55 + smoothstep(470, 400, py) * 0.5); C = mix(C, BODYDK, smoothstep(0.1, 0.9, -b) * 0.6)
+        mid = np.interp(py, [480, 555, 640, 730, 905], [256, 266, 284, 306, 360]); tm = np.interp(py, [480, 640, 905], [246, 240, 190]); x, f = px - mid, t - tm; ang = np.degrees(np.arctan2(x * 0.86 + f * 0.5, f * 0.86 - x * 0.5))      # round the neck from the way it faces
+        hang = np.min([np.linalg.norm(P[:, None] - spline(AT.line(L), per=6)[None], axis=2).min(1) for L in FEEL], 0) / U
+        throat = smoothstep(26, 34, hang) * smoothstep(190, 170, np.hypot(x, f) - np.maximum(py - 700, 0)) * smoothstep(74, 66, np.abs(ang + 4)) * smoothstep(545, 556, py) * smoothstep(-20, 10, f * 0.86 - x * 0.5); C = mix(C, TAN, throat); C = mix(C, TANLT, throat * smoothstep(700, 600, py) * 0.5)
+        hem = smoothstep(34, 28, AT.floor - py); C = mix(C, TAN, hem); C = mix(C, TANDK, smoothstep(10, 2, AT.floor - py) * 0.7)
+        d = np.linalg.norm(P - W.c, axis=1) / U; return mix(C, BODYDK, smoothstep(480, 380, d) * 0.6 * (1 - throat) * smoothstep(400, 460, px))
+    m.build(k, skin, voxel=0.0068, smooth=3, band=0.008, wband=0.05)
+    tree = m.tree_of(k.surfaces[k.name][:2])
+    for i, L in enumerate(([(186, 634), (222, 648), (262, 644), (302, 628)], [(184, 700), (226, 716), (276, 712), (318, 696)], [(186, 768), (236, 786), (292, 782), (338, 762)], [(196, 832), (252, 850), (316, 846), (372, 826)])):
+        brush(k, tree, AT, f"wrinkle{i}", L, [0.8, 4.2, 4.2, 0.8], TANDK, "head" if i < 2 else "body", surface="skin", lift=0.0012)
+    for i, L in enumerate(([(452, 634), (500, 712), (566, 772), (650, 792)], [(418, 560), (438, 640), (460, 716), (516, 786)], [(616, 760), (690, 784), (770, 772)])):
+        brush(k, tree, AT, f"crease{i}", L, [0.8, 4.6, 4.6, 0.8], BODYDK, "body", surface="skin", lift=0.0012)
+    for i, L in enumerate(([(322, 566), (344, 650), (366, 728), (406, 806), (452, 868)], [(156, 570), (156, 650), (160, 740), (164, 820)])):
+        brush(k, tree, AT, f"rim{i}", L, [0.8, 5, 5, 0.8], BODYDK, "head", surface="skin", lift=0.0012)
+    brush(k, tree, AT, "mouth", [(180, 588), (208, 572), (246, 572), (284, 592)], [3, 8, 8, 3], INK, "head", surface="skin", lift=0.0014); m.build(k, None, name="marks")
+    s_.globes(k, balls, old_eye, BODYDK, INK)
     k.export(out)
 
 
 if __name__ == "__main__":
-    build(*args())
+    melcobor(*args())
