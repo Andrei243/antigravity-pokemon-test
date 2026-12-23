@@ -70,6 +70,13 @@ public sealed class SpeciesSources
                     if (region == null || string.Equals(region.Id, "Sinnoh", StringComparison.OrdinalIgnoreCase)) rooms.Add(room);
                     else elsewhere.Add(room.Name);
                 }
+                // ... nor an open land's places, which are in no grid world (Kitakami's Bloodmoon Beast isn't Sinnoh's Teddiursa)
+                foreach (var other in RegionDatabase.All.Where(r => r.Field == FieldKind.Open))
+                    foreach (var map in OpenWorld.OpenRegions.Load(other, withLand: false))
+                    {
+                        elsewhere.Add(map.Name);
+                        elsewhere.UnionWith(map.Areas.Select(area => area.Key));
+                    }
                 sinnoh = Of(home, ScriptLibrary.Default, rooms, HighestInSinnoh, file => !elsewhere.Contains(file));
                 // Pal Park's visitors are what nothing but Pal Park would give were there no hideaways (plan 38 · EX6, the
                 // decision of 2026-11-12): read the same way with the hideaways left out, once, when the park first asks

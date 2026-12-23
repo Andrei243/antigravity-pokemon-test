@@ -5,65 +5,65 @@ time day 2026-06-15
 at3 Galar motostoke_boutique_door
 look 180 16 16
 wait 3
-shot wd7c_0_motostoke_front
+shot scn_wd7c_0_motostoke_front
 at Motostoke_Boutique 8 9 up
 wait 2
-shot wd7c_1_motostoke_room
+shot scn_wd7c_1_motostoke_room
 at Motostoke_Boutique 3 6 up
 talk
 read
 wait 4
-shot wd7c_2_motostoke_counter
+shot scn_wd7c_2_motostoke_counter
 newgame
 time day 2026-06-15
 at3 Paldea -29 12 -321 225
 look 222 12 5
 wait 3
-shot wd7c_3_mesagoza_front
+shot scn_wd7c_3_mesagoza_front
 at Mesagoza_Boutique 6 11 up
 wait 2
-shot wd7c_4_mesagoza_room
+shot scn_wd7c_4_mesagoza_room
 at Mesagoza_Boutique 4 6 left
 talk
 read
 wait 4
-shot wd7c_5_mesagoza_dyer
+shot scn_wd7c_5_mesagoza_dyer
 newgame
 time day 2026-06-15
 at3 Galar 51.1 2.3 -212.9 225
 look 180 24 5
 wait 3
-shot wd7c_6_ball_route_2
+shot scn_wd7c_6_ball_route_2
 press confirm
 wait 2
-shot wd7c_7_ball_found
+shot scn_wd7c_7_ball_found
 read
 wait 1
-shot wd7c_8_ball_gone
+shot scn_wd7c_8_ball_gone
 flag FLAG_WD_FOUND_LAKESIDE_BOW
 at3 Galar -92.9 6 -446.9 225
 look 180 22 6
 wait 3
-shot wd7c_9_ball_watchtower
+shot scn_wd7c_9_ball_watchtower
 at3 Galar -38.9 4.3 -532.9 225
 look 180 22 6
 wait 3
-shot wd7c_10_ball_stone_arch
+shot scn_wd7c_10_ball_stone_arch
 at3 Paldea -646.9 12 -302.9 225
 look 180 22 6
 wait 3
-shot wd7c_11_ball_alfornada
+shot scn_wd7c_11_ball_alfornada
 at3 Paldea -450.9 12 -518.9 225
 look 180 22 6
 wait 3
-shot wd7c_12_ball_desert
+shot scn_wd7c_12_ball_desert
 at3 Galar 11.1 25.4 -921 225
 look 180 18 6
 wait 2
 press confirm
 wait 3
-shot wd7c_13_turffield_gift
+shot scn_wd7c_13_turffield_gift
 read
 wait 1
-shot wd7c_14_turffield_given
+shot scn_wd7c_14_turffield_given
 flag FLAG_WD_GIFT_HARVEST_HAT

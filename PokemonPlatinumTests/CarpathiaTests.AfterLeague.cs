@@ -176,7 +176,8 @@ public partial class CarpathiaTests
     {
         var before = new StoryState();
         StoryMigration.BeginNewGame(before, ScriptLibrary.Default);
-        var map = Rooms.Value("PlaiulSoarelui_Observatory");
+        // A room of this test's own: a scene another test plays there hides the rival until the room is come to again
+        var map = MapDatabase.Fresh()("PlaiulSoarelui_Observatory");
         map.ApplyPresence(before.Has);
         Assert.DoesNotContain(map.NPCs, n => n.Id == "rival_observatory");
         map.ApplyPresence(AfterTheLeague().Has);
