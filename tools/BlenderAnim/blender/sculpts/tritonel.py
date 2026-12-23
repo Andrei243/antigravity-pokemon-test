@@ -1,245 +1,212 @@
-# Tritonel sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Tritonel (Carpathia No. 10068, Water) sculpted from nothing on the skeleton and clips of the game's own export of it
+# (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/tritonel.py -- <the export's Tritonel.glb> <out.glb>
-# Carpathia No. 10068, the pond newt (CP-dex-2-mountains.md, 68). From its picture: a small olive newt standing with its
-# front raised, so that the round head sits high over a deep chest; a bright orange throat, chest and belly with dark
-# brown spots, the orange reaching the lower jaw under a smiling mouth line; a low wavy tan crest from the back of the
-# head down the back into the tail; a long flat tail, leaf-shaped, with a wavy fin above and below edged tan-orange;
-# short legs, the front pair under the chest, four small fingers and five toes; round brown eyes with a large dark
-# pupil and a white glint, two small nostrils; pale droplets on the skin.
+# From its picture (docs/art/reference/gemini/carpathia/10068-Tritonel.jpg) and its brief (CP-dex-2-mountains, "68"): a young
+# mountain newt sitting up out of the pond on its two hind feet, plump as a pear: a round head held up with round dark eyes
+# and a small smile, olive brown over and flame orange from its lip down its throat and belly to the root of the tail, with
+# dark spots; little hands hung before it; a low wavy crest from the brow down the back, and a long tail, finned above and
+# below, that runs out behind and lifts at its end; beads of water on its skin.
 #
-# Written to be grown from (tritanor.py imports it with sibling("tritonel")): the palette, the eye, the spots, the
-# crest and fin sheets and the ellipsoid helpers are functions below; the calls that build Tritonel are under __main__.
-# The export's joints: body (0, 0.02, 0.14), head (0, -0.14, 0.18), tail (0, 0.15, 0.14), legs (+-0.1, -0.1, 0.1),
-# hinds (+-0.1, 0.1, 0.1).
+# The export's skeleton goes on four legs: here its front legs are the arms (body from the shoulder, leg{R,L} from the elbow)
+# and its hind legs carry it. The picture is mirrored (it faces right) and laid on the plane the game's front camera sees.
+# The body is one line from the tip of the tail to the nape (stimara.py's Cord) run into one skin with the head and limbs.
+# tritanor.py takes from here: Newt (the picture's places, the painted belly, the binding), hand, spots, frill, bead, gold.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, sheet, outward, srgb, inside, smoothstep, unit, eye_look, polygon, args
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, spline, outward, sibling, args
 
-# --- the line's palette ---------------------------------------------------------------------------------------------
-OLIVE = "#7A7440"          # the coat
-BELLY = "#F28628"          # the orange underside
-SPOT = "#3E3020"           # its spots
-CREST = "#C2884E"          # the crest's and the fin's tan
-EDGE = "#E2914A"           # the fin's orange edge
-FIN = "#8C8248"            # the fin's olive, lighter than the coat
-DROP = "#DCEEF4"           # droplets
-IRIS, PUPIL, RIM = srgb("#6E4630"), srgb("#1A120C"), srgb("#241A10")
-WHITE = np.array([1.0, 1.0, 1.0])
+v = sibling("viperin")
+b, Snout, off = v.b, v.Snout, v.off
+SEEN, UPZ, Cord = b.SEEN, b.UPZ, b.Cord
+ramp, mix, tint, build, surface_of, steady, lay_eyes = b.ramp, b.mix, b.tint, b.build, b.surface_of, b.steady, b.lay_eyes
+
+PAL = dict(skin="#7C7043", deep="#5A5030", orange="#FB7B1D", shade="#D45C16", spot="#4A4225", fin="#A98652", finhem="#C98A4C", fintail="#8F8050", vein="#6E5C38", ink="#1D1810", bead="#A3A88C", ring="#655A34")
 
 
-def on_ell(c, r, d):
-    """The point of an ellipsoid (centre c, radii r, unturned) along the direction d from its centre."""
-    d = unit(*d)
-    return np.array(c, float) + d / math.sqrt(((d / np.array(r, float)) ** 2).sum())
+# ==== the newts' frame =========================================================================================================
+class Newt:
+    """
+    A newt laid on its mirrored picture: scale px to the unit, mid the px that stands over the skeleton's middle, ground the
+    px its feet stand on; turned `turn` degrees from the front camera. line: the body from the tip of the tail to the nape
+    (px across, px down, half as thick, depth).
+    """
+
+    def __init__(self, k, c, scale, mid, ground, turn, line, back, belly):
+        self.k, self.c, self.s, self.mid, self.g = k, c, scale, mid, ground; a = math.radians(turn)
+        self.f, self.side = SEEN(-math.sin(a), 0, math.cos(a)), SEEN(math.cos(a), 0, math.sin(a))                  # the way it faces, and its near side
+        self.cord = Cord([self.at(x, y, e) for x, y, _, e in line], [r / scale for _, _, r, _ in line], {q: SEEN(*w) for q, w in back.items()}, [], n=301)
+        self.belly, self.capsules, self.yaw = belly, [], math.degrees(math.atan2(self.f[0], -self.f[1]))
+
+    def at(self, px, py, e=0.0):
+        return SEEN((px - self.mid) / self.s, (self.g - py) / self.s, e / self.s)
+
+    def face(self, px, py, e, yaw, pitch):
+        return Snout(self.at(px, py, e), 0, 0, 1, yaw, pitch, ground=self.g, scale=self.s, mid=self.mid, off=(0, 0))
+
+    def limb(self, name, P, R, bone, guard=1.12, colour=None, seg=18):
+        """An arm or a leg through places of the picture; the orange keeps off it."""
+        P = [self.at(*p) if len(p) == 3 and not isinstance(p, np.ndarray) else p for p in P]; R = [r / self.s for r in R]
+        self.k.add(name, tube(P, R, seg=seg), colour or self.c["skin"], bone); n = 8 * (len(P) - 1) + 1
+        self.capsules.append((spline(P, per=8), np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(R)), R) * guard)); return P
+
+    def hand(self, name, p, d, up, r, L, spread, bone, fingers=4, thick=0.3, palm=(1.0, 1.1, 0.62), curl=0.25, claw=None, first=0.0, hold=1.0):
+        """A palm at p and its fingers along d, laid flat to up; claw: (colour, length) for clawed ones;
+        hold: what a claw has of its bone, the rest the body's (as much as k.weigh leaves the skin under it, or the claws come off)."""
+        d = unit(*d); up = np.array(up, float); up = unit(*(up - d * (up @ d))); x = np.cross(d, up); M = np.stack([x, d, up], 1); r, L = r / self.s, L / self.s; tips = []
+        V, F = ell((0, 0, 0), (r * palm[0], r * palm[1], r * palm[2])); self.k.add(f"{name}palm", outward((V @ M.T + p, F)), self.c["skin"], bone)
+        for i, a in enumerate(np.linspace(-spread, spread, fingers)):
+            q = math.radians(a + first); w = d * math.cos(q) + x * math.sin(q); o = p + w * r * 0.55 + x * math.sin(q) * r * 0.25; l = L * (1 - 0.18 * abs(a) / max(spread, 1))
+            P = [o, o + w * l * 0.55 + up * l * 0.05, o + w * l - up * l * curl]; self.k.add(f"{name}f{i}", tube(P, [r * thick * 1.1, r * thick, r * thick * 0.92], seg=10, per=4), self.c["skin"], bone)
+            if claw:
+                e = unit(*(P[2] - P[1])); C = b.claw(P[2] + e * r * thick * 0.35, e - up * 0.15, claw[1] / self.s, r * thick * 0.78, 0.4)
+                tint(self.k, f"{name}c{i}", C, np.tile(srgb(claw[0]), (len(C[0]), 1)), bone, share=lambda P: {bone: np.full(len(P), hold), "body": np.full(len(P), 1 - hold)}, surface="shell")
+            tips.append(P[2])
+        self.capsules.append((np.array([p]), np.array([r * 1.35]))); [self.capsules.append((np.linspace(p, t, 5), np.full(5, r * thick * 2.4))) for t in tips]
+
+    def skin(self, face):
+        """The body's colours: olive over, orange under, the line between them by how far round the body's own line it runs."""
+        c, cord = self.c, self.cord
+        def f(P, C):
+            j, a, d = cord.near(P); a = np.abs(a); kk = cord.k[j]; C = np.tile(srgb(c["skin"]), (len(P), 1)); K = list(self.belly)
+            edge = np.interp(kk, K, [w[0] for w in self.belly.values()]); wave = 3.0 * np.sin(kk * 9)
+            low = inside(np.radians(edge + wave - a) * cord.R[j], 0.006) * inside(d - 1.3, 0.06)
+            for Q, R in self.capsules:
+                D = np.linalg.norm(P[:, None] - Q[None], axis=2) - R[None]; low = low * smoothstep(0, 0.008, D.min(1))
+            C = mix(C, c["deep"], 0.5 * smoothstep(55, 120, a)); C = mix(C, c["orange"], low); C = mix(C, c["shade"], low * 0.55 * smoothstep(40, 0, 180 - a) * (P[:, 2] < 0.16))
+            return face(P, C, low)
+        return f
+
+    def bind(self, stops, own, still=0.45):
+        """The line's bones along it; the tail gives the body as much of its own share as still says, so it sways the less."""
+        c = self.cord; c.stops = stops; raw = c.share
+        def share(k):
+            w = raw(k); t = w["tail"]; return {**w, "tail": t * (1 - still), "body": w["body"] + t * still}
+        c.share = share; self.k.weigh = c.weigh(own)
+
+    def share(self, K):
+        w = self.cord.share(np.asarray(K, float)); return lambda P, w=w: w
 
 
-def normal_on(c, r, d):
-    p = on_ell(c, r, d) - np.array(c, float)
-    n = p / np.array(r, float) ** 2
-    return n / np.linalg.norm(n)
+def spots(n, tree, name, spec, colour, bone, lift=0.0028, share=None):
+    """Dark spots laid on the skin: (px, py, half as wide, half as high) of the picture, met from the way it faces."""
+    V, F = [], []
+    for i, (px, py, rx, ry) in enumerate(spec):
+        t0 = n.at(px, py, 0); near = SEEN(0, 0, 1); hit = tree.ray_cast(Vector(t0 + near * 1.5), Vector(-near))
+        if hit[0] is None: continue
+        if any((np.linalg.norm(Q - np.array(hit[0]), axis=1) < G + 0.012).any() for Q, G in n.capsules): continue            # an arm or a leg is before it
+        p, m = np.array(hit[0]), unit(*np.array(hit[1])); a = unit(*np.cross((0, 0, 1.0), m)); u = np.cross(m, a); o = len(V); ph = 1.7 * i
+        for f, h in ((0, 1), (0.5, 1), (0.85, 0.9), (1.0, -0.9)):
+            for t in ([0] if f == 0 else np.linspace(0, 2 * math.pi, 14, endpoint=False)):
+                g = f * (1 + 0.09 * math.sin(2 * t + ph) + 0.06 * math.sin(3 * t + 2 * ph)); q = p + (a * math.cos(t) * rx + u * math.sin(t) * ry) / n.s * g
+                e = tree.ray_cast(Vector(q + m * 0.06), Vector(-m)); s = np.array(e[0]) if e[0] is not None and np.linalg.norm(np.array(e[0]) - q) < 0.05 else q; V.append(s + m * lift * h)
+        F += [[o, o + 1 + j, o + 1 + (j + 1) % 14] for j in range(14)]
+        F += [[o + 1 + 14 * g + j, o + 15 + 14 * g + j, o + 15 + 14 * g + (j + 1) % 14, o + 1 + 14 * g + (j + 1) % 14] for g in range(2) for j in range(14)]
+    tint(n.k, name, (np.array(V), F), np.tile(srgb(colour), (len(V), 1)), bone, share=share(np.array(V)) if share else None, surface="skin")
 
 
-# --- the eye: round, a dark rim, the iris, a large pupil and a glint -------------------------------------------------
-def round_eye(iris, pupil=PUPIL, rim=RIM, rim_at=0.84, pupil_r=0.5, slit=None, glint=True):
-    """u outward, v up. slit: a vertical slit pupil (its half width as a share) in place of the round one."""
-    def look(u, v):
-        c = np.tile(iris, (len(u), 1))
-        rr = u * u + v * v
-        if slit:
-            c[(u / slit) ** 2 + (v / 0.78) ** 2 < 1] = pupil
-        else:
-            c[((u + 0.06) ** 2 + (v + 0.02) ** 2) < pupil_r * pupil_r] = pupil
-        c[rr > rim_at * rim_at] = rim
-        if glint:
-            c[((u + 0.3) / 0.17) ** 2 + ((v - 0.3) / 0.19) ** 2 < 1] = WHITE
-        return c
+def frill(k, name, base, up, high, tones, bone, waves=6.0, thick=0.017, dip=0.2, sway=0.12, share=None, nq=6, sink=0.02, phase=0.0, lean=0.0):
+    """
+    A low wavy fin along base (places on the skin, up the way out of it at each): high its height along it, its hem in soft
+    scallops, its skin in folds that go with them. tones: (root, middle, hem, fold).
+    """
+    m = len(base); t = np.linspace(0, 1, m); T = np.gradient(base, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); N = np.cross(T, up); N /= np.linalg.norm(N, axis=1, keepdims=True)
+    h = np.interp(t, np.linspace(0, 1, len(high)), high); w = np.sin(t * waves * 2 * math.pi + phase); H = h * (1 - dip * (0.5 - 0.5 * w)); q = np.linspace(0, 1, nq)
+    P = base[:, None] - up[:, None] * sink + (up[:, None] * (H + sink)[:, None, None] - T[:, None] * (H * lean)[:, None, None]) * q[None, :, None] + N[:, None] * (np.cos(t * waves * 2 * math.pi + phase) * h * sway)[:, None, None] * (q ** 1.3)[None, :, None]
+    g = thick / 2 * (1 - 0.8 * q[None] ** 1.2) * np.clip(np.minimum(t, 1 - t) * 14 + 0.15, 0, 1)[:, None]
+    du, dv = np.gradient(P, axis=0), np.gradient(P, axis=1); W = np.cross(du, dv); W /= np.maximum(np.linalg.norm(W, axis=2, keepdims=True), 1e-9)
+    A, B = P + W * g[..., None], P - W * g[..., None]; o = m * nq; at = lambda a, c: a * nq + c; F = []
+    for a in range(m - 1):
+        for c in range(nq - 1):
+            s = [at(a, c), at(a + 1, c), at(a + 1, c + 1), at(a, c + 1)]; F += [s, [o + z for z in s[::-1]]]
+        F += [[at(a, 0), o + at(a, 0), o + at(a + 1, 0), at(a + 1, 0)], [at(a, nq - 1), at(a + 1, nq - 1), o + at(a + 1, nq - 1), o + at(a, nq - 1)]]
+    for c in range(nq - 1):
+        F += [[at(0, c), at(0, c + 1), o + at(0, c + 1), o + at(0, c)], [at(m - 1, c), o + at(m - 1, c), o + at(m - 1, c + 1), at(m - 1, c + 1)]]
+    C = ramp(np.tile(q, m), [(0, tones[0]), (0.45, tones[1]), (0.95, tones[2])]); C = mix(C, tones[3], (np.clip(-w - 0.72, 0, 1)[:, None] * 2.6 * (1 - 0.5 * q[None]) * (q[None] > 0.1)).ravel())
+    tint(k, name, outward((np.vstack([A.reshape(-1, 3), B.reshape(-1, 3)]), F)), np.vstack([C, C]), bone, share=share, surface="skin")
+
+
+def bead(k, name, p, d, r, colour, bone, share=None, down=0.5):
+    """A drop of water that hangs on the skin."""
+    r *= 0.72; d = unit(*d); V, F = ell((0, 0, 0), (r, r, r * 1.25), sub=2); V = V * np.stack([1 - 0.42 * np.clip(V[:, 2] / r, 0, 1.3), 1 - 0.42 * np.clip(V[:, 2] / r, 0, 1.3), np.ones(len(V))], 1)
+    tint(k, name, outward((V + np.array(p) + d * r * 0.25, F)), ramp(V[:, 2] / r - V[:, 0] / r * 0.4, [(-1.0, colour), (0.55, colour), (1.15, "#DDE2D2")]), bone, share=share, surface="shell")
+
+
+# ==== the young one ============================================================================================================
+LINE = [(782, 632, 7, 6), (772, 660, 17, -18), (736, 678, 30, -48), (682, 675, 43, -76), (612, 662, 60, -86), (524, 656, 92, -60), (440, 636, 124, -22), (392, 584, 141, 0), (352, 508, 139, 12), (314, 436, 130, 14), (276, 372, 112, 14)]
+BACK = {0: (-0.8, 0.6, 0.1), 2: (-0.4, 1, 0.1), 4.5: (0, 1, 0), 5.5: (0.3, 1, -0.1), 6.5: (0.62, 0.75, -0.42), 7.5: (0.72, 0.42, -0.55), 10: (0.74, 0.3, -0.6)}
+BELLY = {0: (150,), 3: (150,), 5: (128,), 6.2: (112,), 7.5: (106,), 10: (104,)}
+SCALE, MID, GROUND, SIZE = 630.0, 462.0, 830.0, 0.36
+LIP = [(312, 386), (290, 402), (262, 408), (224, 402), (176, 386), (152, 384), (98, 390), (20, 400), (20, 620), (345, 620), (338, 470), (330, 420)]
+
+
+def round_eye(iris):
+    def look(u, w):
+        c = np.tile(srgb(iris), (len(u), 1)); r = np.hypot(u, w); c[(r < 0.9) & (w < -0.3)] = srgb("#8A6A50"); c[np.hypot(u / 0.64, (w - 0.02) / 0.7) < 1] = srgb("#120E0C")
+        c[np.hypot((u + 0.26) / 0.27, (w - 0.36) / 0.27) < 1] = 1.0; return c
     return look
 
 
-def lay_eyes(k, E, de, half, look, lid, ink, line=0.17):
-    """The eyes' layer for each state, mirrored: lay(state) as eye_states wants it."""
-    def lay(state):
-        fn = look if state == "Open" else eye_look(state, look, srgb(lid), ink, line=line)
-        k.decal(E, de, half, fn, eps=0.0025 * half[0] / 0.026, rings=20, segs=56, mirror=True)
-    return lay
-
-
-# --- a wavy fin or crest: a thick sheet along a line, standing up from it ---------------------------------------------
-def curve(pts, n=200):
-    """A smooth line through points (the kit's tube's Catmull-Rom), sampled evenly by arc length: n x 3."""
-    p = np.array(pts, float)
-    ext = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]])
-    C = []
-    for i in range(len(p) - 1):
-        p0, p1, p2, p3 = ext[i], ext[i + 1], ext[i + 2], ext[i + 3]
-        for t in np.linspace(0, 1, 40, endpoint=False):
-            C.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
-                            + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
-    C.append(p[-1])
-    C = np.array(C)
-    cum = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))])
-    tt = np.linspace(0, cum[-1], n)
-    return np.stack([np.interp(tt, cum, C[:, i]) for i in range(3)], 1)
-
-
-def _along(C, u):
-    t = u * (len(C) - 1)
-    return np.stack([np.interp(t, np.arange(len(C)), C[:, i]) for i in range(3)], -1)
-
-
-def frill(line, height, waves, amp, thick, n=120, lean=0.0, nv=6, way=None):
-    """A sheet whose foot follows line (points) and whose edge stands height(t) over it, straight up (t 0..1 along the
-    line), scalloped by waves of amp: a crest along a back. lean: how far back (+Y) the edge stands for its height.
-    way: a function of the sampled line giving, for each sample, the way the edge stands from its foot instead."""
-    C = curve(line)
-    D = way(C) if way is not None else None
-    def at(u, v):
-        hgt = height(u) * (1 + amp * np.sin(u * waves * math.pi) ** 2)
-        off = v * hgt
-        if D is not None:
-            return _along(C, u) + _along(D, u) * off[..., None]
-        return _along(C, u) + np.stack([np.zeros_like(off), off * lean, off], -1)
-    return outward(sheet(at, n, nv, thick))
-
-
-def stand_out(C, up=0.6, tilt=30.0):
-    """For a crest's foot sampled along a line: the way out of the back, square to the line in the midline plane,
-    turned toward the sky by up and leaned toward +X by tilt degrees, so that the front camera sees its face."""
-    T = np.gradient(C, axis=0)
-    N = np.stack([np.zeros(len(C)), -T[:, 2], T[:, 1]], 1)
-    N = N * np.where((N @ np.array([0, 1.0, 1.0])) < 0, -1, 1)[:, None]
-    N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9
-    N = N + np.array([0, 0, up])
-    N /= np.linalg.norm(N, axis=1, keepdims=True)
-    t = math.radians(tilt)
-    N = N * math.cos(t) + np.array([1.0, 0, 0]) * math.sin(t)
-    return N / np.linalg.norm(N, axis=1, keepdims=True)
-
-
-def fin_sheet(line, top, bottom, waves, amp, thick, n=120):
-    """A fin through a tail's line, in the vertical plane along it: top(t) over the line and bottom(t) under it."""
-    C = curve(line)
-    def at(u, v):
-        wav = 1 + amp * np.abs(np.sin(u * waves * math.pi))
-        z = np.where(v > 0.5, (v - 0.5) * 2 * top(u) * wav, (v - 0.5) * 2 * bottom(u) * wav)
-        return _along(C, u) + np.stack([np.zeros_like(z), np.zeros_like(z), z], -1)
-    return outward(sheet(at, n, 9, thick))
-def spots(k, places, colour, eps):
-    """Round spots on ellipsoids: (centre, radii, direction, half size) each."""
-    for c, r, d, h in places:
-        k.decal(on_ell(c, r, d), normal_on(c, r, d), (h, h), colour, eps=eps, rings=6, segs=28)
-
-
-# --- Tritonel ---------------------------------------------------------------------------------------------------------
-HEAD_C, HEAD_R = np.array([0.0, -0.175, 0.252]), np.array([0.1, 0.09, 0.063])
-SNOUT_C, SNOUT_R = np.array([0.0, -0.215, 0.24]), np.array([0.078, 0.052, 0.048])
-CHEST_C, CHEST_R = np.array([0.0, -0.118, 0.158]), np.array([0.096, 0.088, 0.108])
-TRUNK_C, TRUNK_R = np.array([0.0, -0.01, 0.13]), np.array([0.096, 0.125, 0.088])
-HIPS_C, HIPS_R = np.array([0.0, 0.085, 0.1]), np.array([0.084, 0.075, 0.068])
-TAIL = [(0.0, 0.12, 0.098), (0.012, 0.21, 0.086), (0.048, 0.3, 0.068), (0.105, 0.37, 0.05), (0.185, 0.415, 0.036)]
-TAIL_R = [0.058, 0.044, 0.032, 0.02, 0.008]
-MOUTH_C, MOUTH = np.array([0.0, -0.262, 0.222]), "#2E2A18"
-BACK = [(0.0, -0.135, 0.29), (0.0, -0.11, 0.268), (0.0, -0.07, 0.24), (0.0, -0.01, 0.207), (0.0, 0.06, 0.168),
-        (0.0, 0.12, 0.145)]
+DISC = [(math.cos(t), math.sin(t)) for t in np.linspace(0, 2 * math.pi, 40, endpoint=False)]
 
 
 def tritonel(src, out):
-    k = Kit(src, coat="scales")
+    k = Kit(src, coat="skin"); c = PAL
+    n = Newt(k, c, SCALE, MID, GROUND, 49, LINE, BACK, BELLY); at, cord = n.at, n.cord
+    k.add("trunk", cord.tube(0, 10, seg=28, step=4), c["skin"], "body"); k.add("loins", ell(cord.on(5.9, 14, -0.125)[0], (0.15, 0.15, 0.135)), c["skin"], "body")          # the hollow of its back, filled where the line bends
+    n.bind([(3.4, "tail"), (5.4, "body"), (8.0, "body"), (9.6, "head")], ["body"], still=0.76)
+    # it stands on its hind feet, the far one a step ahead
+    for s, o, P, R, foot in ((1, "R", [(466, 676, 52), (502, 714, 98), (508, 766, 110), (506, 802, 104)], (72, 56, 41, 35), (508, 812, 116)), (-1, "L", [(352, 700, -50), (302, 726, -66), (276, 764, -62), (274, 790, -50)], (72, 58, 42, 35), (268, 802, -40))):
+        n.limb(f"leg{o}", P, R, f"hind{o}")
+        p = at(*foot); p[2] = 0.034; n.hand(f"foot{o}", p + n.f * 0.03, n.f + n.side * 0.18 * s, UPZ, 38, 58, 50, f"hind{o}", fingers=4, thick=0.27, palm=(0.95, 1.25, 0.62), curl=0.16)
+    for s, o, P, R, d in ((1, "R", [(386, 506, 70), (420, 560, 124), (396, 616, 160)], (50, 39, 30), (-0.6, -0.65, 0.35)), (-1, "L", [(236, 508, -64), (184, 562, -58), (176, 614, -30)], (47, 37, 29), (-0.1, -1, 0.4))):
+        Q = n.limb(f"arm{o}", P, R, "body"); e = SEEN(*d); p = Q[-1] + unit(*e) * 0.03
+        n.capsules[-1] = (n.capsules[-1][0], n.capsules[-1][1] * 1.06); k.add(f"wrist{o}", ell(Q[-1], (0.043,) * 3), c["skin"], f"leg{o}")
+        n.hand(f"hand{o}", p, e, SEEN(-0.5, 0.2, 0.8), 27, 44, 40, f"leg{o}", fingers=4, thick=0.3, curl=0.3)
+    # the head
+    f = n.face(238, 340, 26, -9, 4); h = f.h; px = 1 / SCALE
+    k.add("skull", h.put(ell((0, 0.02, 0.02), (150 * px, 142 * px, 114 * px))), c["skin"], "head")
+    k.add("muzzle", h.put(ell((0, -0.12, -0.045), (134 * px, 98 * px, 80 * px))), c["skin"], "head")
+    k.add("chin", h.put(ell((0, -0.05, -0.13), (130 * px, 124 * px, 78 * px))), c["skin"], "head")
+    for s in (1, -1): k.add(f"orbit{s}", h.put(ell((0.13 * s, -0.093, 0.033), (0.082, 0.08, 0.074))), c["skin"], "head")
 
-    # The body: the hips low, the trunk rising to a deep chest under the head
-    k.add("hips", ell(HIPS_C, HIPS_R), OLIVE, "body")
-    k.add("trunk", ell(TRUNK_C, TRUNK_R, rot=(-22, 0, 0)), OLIVE, "body")
-    k.add("chest", ell(CHEST_C, CHEST_R), OLIVE, "body")
-    # one smooth back over the three, so that the body is no row of balls from behind
-    k.add("spine", tube([(0, 0.11, 0.1), (0, 0.02, 0.125), (0, -0.07, 0.16), (0, -0.14, 0.2)],
-                        [0.072, 0.086, 0.094, 0.085]), OLIVE, "body")
-    k.add("throat", ell((0, -0.19, 0.205), (0.084, 0.066, 0.05)), OLIVE, "head")
-
-    # The head: round and broad, a blunt rounded snout
-    k.add("head", ell(HEAD_C, HEAD_R), OLIVE, "head")
-    k.add("snout", ell(SNOUT_C, SNOUT_R), OLIVE, "head")
-
-    # The front legs under the chest, short and a little apart; four small fingers
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        k.add(f"shoulder{side}", ell(np.array((0.07, -0.105, 0.125)) * m, (0.038, 0.04, 0.045)), OLIVE, f"leg{side}")
-        k.add(f"arm{side}", tube(np.array([(0.075, -0.105, 0.12), (0.098, -0.122, 0.065), (0.104, -0.135, 0.018)]) * m,
-                                 [0.027, 0.022, 0.019]), OLIVE, f"leg{side}")
-        k.add(f"hand{side}", ell(np.array((0.106, -0.142, 0.011)) * m, (0.024, 0.024, 0.01)), OLIVE, f"leg{side}")
-        for j, d in enumerate(((0.75, -0.65), (0.2, -1.0), (-0.3, -0.95), (-0.85, -0.5))):
-            b = np.array((0.106, -0.142, 0.011))
-            tip = b + np.array((d[0], d[1], 0)) * 0.032 + np.array((0, 0, -0.004))
-            k.add(f"finger{side}{j}", tube(np.array([b, (b + tip) / 2 + (0, 0, 0.003), tip]) * m,
-                                           [0.0075, 0.0068, 0.006], seg=12), OLIVE, f"leg{side}")
-        # the hind legs: haunches fused into the hips, short shins, flat feet with five toes
-        k.add(f"haunch{side}", ell(np.array((0.078, 0.095, 0.09)) * m, (0.045, 0.052, 0.05)), OLIVE, f"hind{side}")
-        k.add(f"shin{side}", tube(np.array([(0.09, 0.098, 0.075), (0.112, 0.092, 0.035), (0.118, 0.085, 0.016)]) * m,
-                                  [0.03, 0.025, 0.021]), OLIVE, f"hind{side}")
-        k.add(f"foot{side}", ell(np.array((0.122, 0.075, 0.011)) * m, (0.028, 0.03, 0.011)), OLIVE, f"hind{side}")
-        for j, d in enumerate(((0.95, -0.3), (0.6, -0.8), (0.05, -1.0), (-0.5, -0.85), (1.0, 0.35))):
-            b = np.array((0.122, 0.075, 0.011))
-            tip = b + np.array((d[0], d[1], 0)) * 0.036 + np.array((0, 0, -0.004))
-            k.add(f"toe{side}{j}", tube(np.array([b, (b + tip) / 2 + (0, 0, 0.003), tip]) * m,
-                                        [0.008, 0.007, 0.0062], seg=12), OLIVE, f"hind{side}")
-
-    # The tail: a tube curving back and out to +X, its flat fin above and below, edged orange
-    k.add("tail", tube(TAIL, TAIL_R), OLIVE, "tail")
-    top = lambda t: 0.022 + 0.064 * np.sin(np.clip(t, 0, 1) * math.pi) ** 0.8 * (1 - 0.55 * t)
-    bot = lambda t: 0.018 + 0.042 * np.sin(np.clip(t, 0, 1) * math.pi) ** 0.8 * (1 - 0.6 * t)
-    k.add("finedge", fin_sheet(TAIL, lambda t: top(t) + 0.009, lambda t: bot(t) + 0.009, 7, 0.08, 0.009),
-          CREST, "tail", fuse=False)
-    k.add("fin", fin_sheet(TAIL, top, bot, 7, 0.08, 0.013), FIN, "tail", fuse=False)
-    # the crest along the back: low and wavy
-    k.add("crest", frill(BACK, lambda t: 0.032 + 0.016 * np.sin(t * math.pi), 5, 0.25, 0.014),
-          CREST, "body", fuse=False)
-
-    # The orange underside: throat, chest and belly, and the lower jaw under the mouth line
-    def under(P):
-        y, z, x = P[:, 1], P[:, 2], P[:, 0]
-        # under a line slanting from the jaw (y -0.24, z 0.215) back to the hips (y 0.12, z 0.07)
-        zl = 0.215 + (y + 0.24) * (0.07 - 0.215) / 0.36
-        ventral = inside(z - zl, 0.004) * (y < 0.14)
-        sides = inside(np.abs(x) - (0.072 + 0.5 * np.clip(zl - z, 0, 0.12)), 0.004)
-        return ventral * sides
-    k.paint(under, BELLY, on=["chest", "trunk", "throat", "hips", "head", "snout"])
-    # the mouth line: a dark smile where the orange meets the olive on the snout's front, a crisp patch
-    smile = [(u, 0.1 + 0.55 * u * u) for u in np.linspace(1, -1, 13)] + \
-            [(u, -0.16 + 0.55 * u * u) for u in np.linspace(-1, 1, 13)]
-    k.decal(MOUTH_C, unit(0, -1, -0.12), (0.066, 0.03), MOUTH, eps=0.0018, outline=polygon(smile), rings=8,
-            segs=72)
-
-    # Spots on the orange
-    places = []
-    for d, h in (((0.0, -1, -0.15), 0.013), ((0.45, -0.85, -0.25), 0.012), ((-0.4, -0.85, -0.05), 0.012),
-                 ((0.25, -0.9, 0.25), 0.011), ((-0.2, -0.95, -0.45), 0.013), ((0.55, -0.7, -0.55), 0.011),
-                 ((-0.6, -0.65, -0.4), 0.011), ((0.15, -0.8, -0.65), 0.012), ((-0.05, -0.7, -0.8), 0.012)):
-        places.append((CHEST_C, CHEST_R, d, h))
-    for d, h in (((0.3, -0.3, -0.9), 0.012), ((-0.35, -0.1, -0.9), 0.012), ((0.1, 0.25, -0.95), 0.011),
-                 ((0.55, 0.0, -0.75), 0.01), ((-0.5, 0.35, -0.75), 0.01)):
-        places.append((TRUNK_C + (0, 0, 0), TRUNK_R, d, h))
-    for d, h in (((0.35, -0.75, -0.55), 0.009), ((-0.4, -0.75, -0.5), 0.009), ((0.0, -0.65, -0.75), 0.009)):
-        places.append((np.array((0, -0.19, 0.205)), np.array((0.084, 0.066, 0.05)), d, h))
-    spots(k, places, SPOT, 0.0018)
-    # Droplets on the back, the head and the tail's root
-    for c, r, d, h in ((HEAD_C, HEAD_R, (0.15, 0.1, 1), 0.008), (HEAD_C, HEAD_R, (0.6, 0.35, 0.75), 0.007),
-                       (TRUNK_C, TRUNK_R, (0.55, 0.1, 0.8), 0.009), (TRUNK_C, TRUNK_R, (-0.6, 0.3, 0.7), 0.008),
-                       (HIPS_C, HIPS_R, (0.5, 0.4, 0.75), 0.008), (CHEST_C, CHEST_R, (0.75, -0.1, 0.55), 0.008)):
-        k.decal(on_ell(c, r, d), normal_on(c, r, d), (h * 0.8, h), DROP, eps=0.0018, rings=5, segs=24)
-    # Nostrils
+    def face(P, C, low):
+        q = (P - h.c) @ h.M; x, y, z = q.T; hd = (np.linalg.norm(q * (1, 1, 1.1), axis=1) < 0.37) & (P[:, 2] > at(0, 500)[2])
+        edge = np.interp(np.abs(x), [0, 0.05, 0.1, 0.15, 0.19, 0.215, 0.25], [-0.07, -0.072, -0.083, -0.093, -0.088, -0.074, -0.12]); lip = inside(z - edge, 0.004) * inside(y - 0.055 + 0.0 * z, 0.006) * hd
+        C = mix(C, c["skin"], hd * (1 - lip) * (z > -0.1)); C = mix(C, c["orange"], lip); C = mix(C, c["shade"], lip * smoothstep(-0.15, -0.185, z) * 0.6)
+        for s in (1, -1): C = mix(C, c["ring"], 0.75 * inside(np.linalg.norm(q - (0.162 * s, -0.135, 0.036), axis=1) - 0.077, 0.006))
+        return C
+    tree = surface_of(k, 0.0072, 5)
+    def on(x, z, s=1, lift=0.0):
+        d = unit(x * 3.0 * s, -1, 0); p = h(np.array((x * s, -0.08, z)) + d * 0.4); return np.array(tree.ray_cast(Vector(p), Vector(-h.way(d)))[0]) + h.way(d) * lift
     for s in (1, -1):
-        d = (0.28 * s, -0.85, 0.42)
-        k.decal(on_ell(SNOUT_C, SNOUT_R, d), normal_on(SNOUT_C, SNOUT_R, d), (0.0065, 0.0055), "#2A2416",
-                eps=0.0018, rings=4, segs=20)
-
-    # The eyes: round, on the upper sides of the head, looking forward and out
-    de = unit(0.62, -0.62, 0.46)
-    E = on_ell(HEAD_C, HEAD_R, de)
-    lay = lay_eyes(k, E, normal_on(HEAD_C, HEAD_R, de), (0.027, 0.027), round_eye(IRIS), OLIVE, RIM)
-
-    k.build(voxel=0.0035, smooth=4, band=0.004, wband=0.03)
-    k.eye_states(lay)
-    k.export(out)
+        L = spline([(0, -0.072, 0), (0.05, -0.074, 0), (0.1, -0.085, 0), (0.15, -0.095, 0), (0.19, -0.09, 0), (0.214, -0.074, 0)], n=26)
+        k.add(f"lip{s}", outward(tube([on(p[0], p[1], s) for p in L], np.interp(np.linspace(0, 1, 26), [0, 0.12, 0.2, 0.9, 1], [0.0095, 0.008, 0.0048, 0.0048, 0.0012]), seg=8, per=1)), c["ink"], "head", fuse=False)
+        k.add(f"nostril{s}", outward(tube([on(0.032, -0.03, s), on(0.037, -0.023, s), on(0.045, -0.021, s)], [0.004, 0.0085, 0.0035], seg=8, per=3)), c["ink"], "head", fuse=False)
+    spots(n, tree, "throat", [(286, 445, 8, 7), (242, 438, 11, 9), (200, 420, 6, 6), (164, 427, 9, 9), (224, 462, 7, 6), (186, 456, 8, 7), (130, 415, 6, 7)], c["spot"], "head")
+    spots(n, tree, "spots", [(306, 505, 9, 11), (283, 534, 12, 17), (243, 530, 9, 8), (212, 512, 11, 13), (322, 562, 11, 11), (237, 572, 12, 15), (275, 576, 7, 7), (316, 602, 10, 12), (268, 616, 12, 17), (228, 602, 6, 7), (290, 656, 11, 9), (245, 640, 11, 12), (415, 684, 14, 14), (358, 702, 9, 8), (310, 698, 15, 12), (410, 724, 10, 8), (420, 642, 8, 8), (206, 546, 7, 7)], c["spot"], "body", share=lambda V: n.share(cord.k[cord.near(V)[0]]))
+    # the crest: from the brow over the crown, down the back to the tail's root; the tail's fins over and under it
+    A0 = np.radians([14, 34, 56, 78, 100]); H = [h((0, 0.02 + 142 * px * math.sin(a - 0.6), 0.02 + 114 * px * math.cos(a - 0.6))) for a in A0]; Hu = [h.way((0, math.sin(a - 0.6), math.cos(a - 0.6) * 1.2)) for a in A0]
+    Kb = np.linspace(8.7, 4.9, 34); base = spline(H + [cord.on(q, 0)[0] for q in Kb[::3]] + [cord.on(4.9, 0)[0]], n=80); D = np.array([u for u in Hu] + [cord.on(q, 0)[1] for q in Kb[::3]] + [cord.on(4.9, 0)[1]])
+    tone = (c["skin"], c["fin"], c["finhem"], c["vein"])
+    ku = np.interp(np.linspace(0, 1, 80), np.linspace(0, 1, len(D)), [10, 10, 10, 10, 9.8, *Kb[::3], 4.9]); U = np.stack([np.interp(np.linspace(0, 1, 80), np.linspace(0, 1, len(D)), D[:, i]) for i in range(3)], 1); U /= np.linalg.norm(U, axis=1, keepdims=True)
+    hw = n.share(np.minimum(np.repeat(ku, 6), 10)); two = lambda w: (lambda P: {q: np.tile(g, 2) for q, g in w(P).items()})
+    frill(k, "crest", base, U, np.array((26, 50, 52, 52, 48, 46, 42, 34, 14)) * px, tone, "body", waves=8.5, share=two(hw), sway=0.16, dip=0.3)
+    tone = (c["skin"], c["fintail"], c["fin"], c["vein"])
+    for nm, a, hi, K, w in (("over", 0, (16, 50, 58, 56, 50, 34, 10), np.linspace(5.1, 0.1, 60), 5.5), ("under", 180, (12, 40, 50, 48, 44, 30, 10), np.linspace(4.7, 0.1, 56), 4.5)):
+        P = np.array([cord.on(q, a) for q in K]); frill(k, nm, P[:, 0], P[:, 1], np.array(hi) * px, tone, "tail", waves=w, share=two(n.share(np.repeat(K, 6))), sway=0.12, dip=0.24, lean=0.25)
+    for i, (x, y, r) in enumerate(((276, 262, 14), (388, 380, 17), (462, 482, 21), (606, 622, 16))):
+        near = SEEN(0, 0, 1); q = tree.ray_cast(Vector(at(x, y, 0) + near * 1.5), Vector(-near))
+        if q[0] is None: continue
+        p = np.array(q[0]); w = n.share([cord.k[cord.near(p[None])[0][0]]]) if i else None
+        bead(k, f"bead{i}", p, q[1], r * px, c["bead"], "head" if not i else "body", share=(lambda P, w=w: {q: np.full(len(P), float(g[0])) for q, g in w(P).items()}) if w else None)
+    build(k, skin=n.skin(face), voxel=0.0077, smooth=5, band=0.006, wband=0.034)
+    E = []
+    for s in (1, -1):
+        w = h.way((0.62 * s, -0.78, 0.1)); E.append((steady(k, h((0.162 * s, -0.135, 0.032)), w, reach=0.0025), w))
+    k.eye_states(lambda state: lay_eyes(k, state, E, (0.047, 0.049), DISC, round_eye("#5E3F2C"), c["ring"], c["ink"], up=h.way((0, 0, 1)), rimwide=1.1, shut=1.05, line=0.17, rings=30, segs=80))
+    v.at_size(k, SIZE); k.export(out)
 
 
 if __name__ == "__main__":
