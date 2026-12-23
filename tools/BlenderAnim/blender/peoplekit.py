@@ -129,6 +129,31 @@ def cone(a, b, ra, rb, seg=10):
     return T([a, b], [ra, rb], seg=seg, per=2)
 
 
+def strip(pts, halves, thick, seg=12):
+    """
+    A flat band down through points of the game's axes, facing the front: half as wide as halves says at each point and
+    half thick through, its edges squared a little (a tie, a collar's point).
+    """
+    ang = np.linspace(0, 2 * math.pi, seg, endpoint=False)
+    Vs, F = [], []
+    for p, h in zip(pts, halves):
+        for a in ang:
+            c, s = math.cos(a), math.sin(a)
+            x, z = np.sign(c) * abs(c) ** 0.7, np.sign(s) * abs(s) ** 0.8
+            Vs.append(B((p[0] + x * h, p[1], p[2] + z * min(thick, h))))
+    k = len(pts)
+    for i in range(k - 1):
+        for s in range(seg):
+            a, b = i * seg + s, i * seg + (s + 1) % seg
+            F.append([a, b, b + seg, a + seg])
+    lo, hi = len(Vs), len(Vs) + 1
+    Vs.append(B(pts[0])); Vs.append(B(pts[-1]))
+    for s in range(seg):
+        F.append([lo, (s + 1) % seg, s])
+        F.append([hi, (k - 1) * seg + s, (k - 1) * seg + (s + 1) % seg])
+    return np.array(Vs, float), F
+
+
 class People:
     """A build's file being made: the kit on the build's skeleton, and the pieces' names and extras."""
 
@@ -146,6 +171,31 @@ class People:
     def paint(self, mask, zone, on=None):
         """mask takes points in the game's axes."""
         self.k.paint(lambda Pb: mask(np.stack([Pb[:, 0], Pb[:, 2], -Pb[:, 1]], axis=1)), zone, on=on)
+
+    def front(self, piece, y, half, band=0.012):
+        """How far forward a piece already made stands at a height, over a width either side of the middle (a tie lies on it)."""
+        Pb = self.k.surfaces[piece][0]
+        on = Pb[(np.abs(Pb[:, 0]) < half + 0.004) & (np.abs(Pb[:, 2] - y) < band)]
+        return float((-on[:, 1]).max()) if len(on) else 0.0
+
+    def tie(self, on, knot_y, tip_y, knot, narrow, wide, thick):
+        """
+        A tie on a shirt already made: a knot a shade darker, and a blade that widens and comes to a point, lying on
+        the shirt's front, hanging from whatever stands out most above, and moving as the shirt does (the piece is built with
+        the shirt as its surface).
+        """
+        ys = list(np.linspace(knot_y, tip_y + wide * 1.1, 9)) + [tip_y]
+        halves = list(np.linspace(narrow, wide, 9)) + [0.002]
+        pts, last = [], None
+        for y, h in zip(ys, halves):
+            z = self.front(on, y, h)
+            if last is not None:
+                z = max(z, last[1] - 0.25 * (last[0] - y))
+            last = (y, z)
+            pts.append((0, y, z + thick * 0.55))
+        self.k.add("tie", strip(pts, halves, thick), P, "under", fuse=False)
+        self.k.add("knot", E((0, knot_y, self.front(on, knot_y, knot) + thick), (knot, knot * 0.95, knot * 0.62), deform=boxy(3), sub=3), SHADE,
+                   "under", fuse=False)
 
     def decal(self, c, n, half, zone, up=(0, 1, 0), **kw):
         self.k.decal(B(c), B(n), half, zone, up=B(up), **kw)

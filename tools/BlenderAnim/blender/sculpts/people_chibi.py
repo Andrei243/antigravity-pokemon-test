@@ -4,7 +4,7 @@
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from peoplekit import People, E, Box, T, lathe, rounded, opening, torus, cone, V, P, A, W, K, STRIPE, SHADE, THIRD, inside, smoothstep, unit
+from peoplekit import People, E, Box, T, lathe, rounded, opening, strip, torus, cone, V, P, A, W, K, STRIPE, SHADE, THIRD, inside, smoothstep, unit
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 build, out = argv[0], argv[1]
@@ -419,6 +419,19 @@ def hat(kind):
         add("crown", lathe(at, rounded([(R * 1.08, 0), (R * 1.09, R * 0.3), (R * 0.92, R * 0.66), (R * 0.5, R * 0.88), (R * 0.15, R * 0.92)]), pitch=-0.14, seg=32), P)
         add("brim", lathe(at + (0, -R * 0.04, 0), [(R * 0.9, -0.01), (R * 1.6, -0.012), (R * 1.64, 0.004), (R * 0.9, 0.014)], pitch=-0.14, sz=0.96), P)
         add("band", torus(at + (0, R * 0.08, 0), R * 1.09, 0.028, pitch=-0.14), A)
+    elif kind == "FlatCap":
+        # Low and wide, higher behind, drawn down over the front onto a short stiff peak in the band's colour
+        at = H + (0, R * 0.7, -R * 0.02)
+        def flat(Vb):
+            Vb = Vb.copy()
+            front, up = np.clip(-Vb[:, 1], 0, 1), np.clip(Vb[:, 2], 0, 1)
+            Vb[:, 2] -= 0.16 * up ** 2 + 0.34 * front ** 2 * up
+            Vb[:, 2] = np.maximum(Vb[:, 2], -0.5)
+            return Vb
+        add("crown", E(at, (R * 1.2, R * 0.66, R * 1.26), pitch=0.08, deform=flat, sub=4), P)
+        add("edge", torus(H + (0, R * 0.4, -R * 0.01), R * 1.06, 0.022, pitch=0.1, sz=1.03), SHADE)
+        add("peak", E(H + (0, R * 0.4, R * 1.1), (R * 0.8, 0.026, R * 0.42), pitch=0.34), A)
+        add("button", E(H + (0, R * 1.26, -R * 0.06), (0.028, 0.014, 0.028), pitch=0.08, sub=2), A)
     elif kind == "Helmet":
         at = H + (0, R * 0.5, -R * 0.06)
         def half(Vb):
@@ -482,7 +495,7 @@ def hat(kind):
     return None
 
 
-HATS = ["Beret", "Cap", "NurseCap", "Bow", "Mask", "Fedora", "Helmet", "HardHat", "Beanie", "Bandana", "Headband", "Cowboy", "Visor", "WideHat"]
+HATS = ["Beret", "Cap", "NurseCap", "Bow", "Mask", "Fedora", "Helmet", "HardHat", "Beanie", "Bandana", "Headband", "Cowboy", "Visor", "WideHat", "FlatCap"]
 for kind in HATS:
     if want("hat." + kind):
         piece("hat." + kind, "hat", cut=hat(kind))
@@ -620,6 +633,17 @@ if want("extra"):
     piece("extra.Scarf", "accent")
     pp.add("collar", torus((0, NECK - 0.012, 0.002), 0.062, 0.022, sx=1.15, seg=20, ring=6), P, "spine", fuse=False)
     piece("extra.Collar", "accent")
+    if "top.Shirt" in pp.k.surfaces:
+        # A uniform's collar, white, turned down to two points, and its tie (plan 47 · WD7c)
+        pp.add("collar", torus((0, NECK - 0.012, 0.002), 0.064, 0.024, sx=1.15, seg=20, ring=6), W, "spine", fuse=False)
+        points = [(0.022, NECK - 0.012, pp.front("top.Shirt", NECK - 0.02, 0.03) + 0.004), (0.036, NECK - 0.034, pp.front("top.Shirt", NECK - 0.034, 0.05) + 0.006),
+                               (0.05, NECK - 0.064, pp.front("top.Shirt", NECK - 0.064, 0.05) + 0.004)]
+        halves = [0.026, 0.021, 0.004]
+        # A tie has no outline of its own, so each point lies on a pale grey edge that shows on a white shirt
+        pp.add("edge", strip([(x, y - 0.002, z - 0.004) for x, y, z in points], [h + 0.0035 for h in halves], 0.009), W * 0.72, "under", fuse=False, mirror=True)
+        pp.add("point", strip(points, halves, 0.009), W, "under", fuse=False, mirror=True)
+        pp.tie("top.Shirt", NECK - 0.034, HIP + 0.05, 0.02, 0.013, 0.027, 0.009)
+        piece("extra.Tie", "accent", surface="top.Shirt")
     hem = lerp(KN[1], HIP, 0.45)
     for i in range(3):
         y = lerp(CHEST + 0.02, HIP + 0.02, i / 2)

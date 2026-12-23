@@ -527,6 +527,43 @@ scripts, shown to the user from a board before a counter sells one.
 | Bamboo Grove Skirt | a ball at -106, -780 of `north_province_area_one`, on grass |
 | Glacier Backpack | a ball at 200, -914 of `glaseado_mountain`, on snow |
 
+## WD7c as built, second sitting: the two regional shapes, for the user to look at (2026-12-23)
+
+The user's answer of 2026-12-01 (question 9 at its default) is "build them, each from a board first", so **the shapes
+are built and nothing sells one**. Neither WD3 nor WD4 stands before them: they are drawn by the sculpting kits as
+every garment is today, and made by both Blender scripts for the files; and since both kits have them, "the floors from
+Kalos on sell the new shapes only once WD5 covers them" is met for these two.
+
+- **The flat cap** (Galar; `Headwear.FlatCap`): a low soft crown drawn down over the front onto a short stiff peak;
+  the crown in the garment's colour, the peak and the button on top in its accent. `hat.FlatCap` in the files.
+- **The uniform's shirt** (Paldea; `Garment.Tie`, `CharacterStyle.Tie`): a shirt, long or short in the sleeve, with a
+  white collar turned down to two points and a tie in the accent. `extra.Tie` in the files, on `top.Shirt` or
+  `top.Tee` in the collar's place. The boy's own jacket, which the kits leave on him under every other top, is put off
+  for it, or its zip would run through the tie. Style guide, "The regional shapes".
+- **The twelve rows are written and wait**: `clothes.json`'s `proposed`, a list known by id and in nothing a counter, a
+  script, the introduction or a wardrobe is made from (`ClothingDatabase.Proposed`;
+  `ClothingFloorTests.TheRegionalShapesWaitForTheUsersWord`). Herringbone, Peat, Moorland, Oxblood, Harbour and Oatmeal
+  Cap (2,400 to 2,800); Spring, Summer (short sleeves), Autumn and Winter Term Shirt, Night Class Shirt and Exam Day
+  Shirt (2,800 to 3,400).
+- **The boards**: the harness's `wardrobe` mode, `wd09` to `wd15` on the chibi players and, with
+  `WARDROBE_KIT=grown`, `wdg09` to `wdg15` on the grown ones, who are the ones Galar and Paldea draw: each shape close
+  up from four sides, the row above as the kit sculpts it and the row under it as the Blender files make it
+  (`_09_shape_flat_cap`, `_10_shape_uniform`, `_11_shape_uniform_close`), all twelve rows in their colours
+  (`_12_rows_flat_caps`, `_13_rows_uniforms`), in motion (`_14_uniform_*`) and as the field's sprites (`_15_field_*`).
+  The files' rows want `tools/dev/people.sh <out dir> Kid Teen Teen-curved` first.
+
+**The question for the user** (looking at those boards):
+
+1. **The flat cap**: yes as it is, or what to change (its height, how far the peak shows, the peak in a darker shade)?
+2. **The uniform's shirt with its tie**: yes as it is, or what to change (the white collar on every colour, the tie's
+   length or width)?
+3. **The twelve rows' names, colours and prices**: yes, or which to change?
+
+*What a yes does* (a short sitting, data alone): the rows move from `proposed` into `garments`, the caps' ids into
+`motostoke` and the shirts' into `mesagoza`, their Romanian into `names.clothes.json`, the counts of
+`ClothingFloorTests` from 18 to 24 each, and a line in the changelog. A no to a shape leaves its six rows where they are.
+Carpathia's two regional shapes, the embroidered blouse and the fur hat, are plan 46 · CP24's and not touched.
+
 ## Status
 
 - [~] Decisions 3 and 4 answered 2026-12-01 at their defaults (the plain look unchanged until WD3's gate; the chibi player first). Decisions 1 and 2 answered and the face decided (2026-11-13: route b, everyone, a modelled face); 5 answered 2026-11-22 (all six new garments, no new slots, a lot more clothing); 3 and 4 open
@@ -536,6 +573,6 @@ scripts, shown to the user from a board before a counter sells one.
 - [ ] WD4 · New shapes
 - [ ] WD5 · The grown player
 - [ ] WD6 · Optional
-- [~] WD7 · The clothing floors: **WD7a built** (the grid stores, 2026-12-06; the floors made each their own in a second sitting, 2026-12-16; its 60 placements wait for the user), **WD7b built** (the drawn stores and the mall, 2026-12-06; its 60 placements wait for the user), **WD7c's first sitting built** (Motostoke's and Mesagoza's boutiques, the thirty garments over Galar and Paldea, the garments' names in Romanian, 2026-12-23; its 30 placements wait for the user), WD7c's second sitting open: the flat cap and the uniform shirt with its tie, from a board first (**answered 2026-12-01**: the eleven questions at their defaults, and about 15 more garments to every region scattered in its land as gifts and finds, [ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md); proposal written 2026-11-22, [WD-clothing-floors.md](decisions/WD-clothing-floors.md); its questions answered)
+- [~] WD7 · The clothing floors: **WD7a built** (the grid stores, 2026-12-06; the floors made each their own in a second sitting, 2026-12-16; its 60 placements wait for the user), **WD7b built** (the drawn stores and the mall, 2026-12-06; its 60 placements wait for the user), **WD7c's first sitting built** (Motostoke's and Mesagoza's boutiques, the thirty garments over Galar and Paldea, the garments' names in Romanian, 2026-12-23; its 30 placements wait for the user), WD7c's second sitting built to its question (2026-12-23): the flat cap and the uniform shirt with its tie are drawn and their boards wait for the user, nothing sells one ("WD7c as built, second sitting") (**answered 2026-12-01**: the eleven questions at their defaults, and about 15 more garments to every region scattered in its land as gifts and finds, [ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md); proposal written 2026-11-22, [WD-clothing-floors.md](decisions/WD-clothing-floors.md); its questions answered)
 
 Built before the plan, as drafts (2026-11-12, uncommitted when this was written): `tools/BlenderAnim/blender/sculptkit.py` (a model built a piece at a time, zones, `cut`, decals on another piece), `sculpts/hero.py` (the 18 pieces and the file's format in its header) and `sculpts/hero_outfits.py` (the board).

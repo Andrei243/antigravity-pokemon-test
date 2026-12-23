@@ -103,7 +103,7 @@ public class WardrobeTests
     }
 
     public static IEnumerable<object[]> EveryGarment =>
-        ClothingDatabase.All.SelectMany(g => new[] { new object[] { "PLAYER", g.Id }, new object[] { "DAWN", g.Id } });
+        ClothingDatabase.All.Concat(ClothingDatabase.Proposed).SelectMany(g => new[] { new object[] { "PLAYER", g.Id }, new object[] { "DAWN", g.Id } });
 
     [Theory]
     [MemberData(nameof(EveryGarment))]
@@ -115,7 +115,8 @@ public class WardrobeTests
         string[] mine = g.Slot switch
         {
             ClothingSlot.Hat => new[] { "Hat", "HatColor", "HatBand" },
-            ClothingSlot.Top => new[] { "Top", "Accent", "Coat", "ShortSleeves", "Stripes", "Scarf", "TopPiece" },
+            ClothingSlot.Top => g.Tie ? new[] { "Top", "Accent", "Coat", "ShortSleeves", "Stripes", "Scarf", "TopPiece", "Tie", "Jacket" }
+                : new[] { "Top", "Accent", "Coat", "ShortSleeves", "Stripes", "Scarf", "TopPiece" },
             ClothingSlot.Bottoms => new[] { "Bottom", "Skirt", "Shorts" },
             ClothingSlot.Shoes => new[] { "Shoes", "Sole" },
             _ => new[] { "Bag" }
@@ -137,8 +138,8 @@ public class WardrobeTests
     /// One garment of every shape: colourways share their shape's mesh (plan 47 · WD7a), so a body is sculpted for each
     /// shape rather than for each row.
     /// </summary>
-    private static IEnumerable<Garment> EveryShape => ClothingDatabase.All
-        .GroupBy(g => (g.Slot, g.IsNothing, g.Hat, g.Coat, g.ShortSleeves, g.Stripes, g.Scarf, g.Skirt, g.Shorts)).Select(shape => shape.First());
+    private static IEnumerable<Garment> EveryShape => ClothingDatabase.All.Concat(ClothingDatabase.Proposed)
+        .GroupBy(g => (g.Slot, g.IsNothing, g.Hat, g.Coat, g.ShortSleeves, g.Stripes, g.Scarf, g.Tie, g.Skirt, g.Shorts)).Select(shape => shape.First());
 
     /// <summary>Outfits that between them wear every shape of garment, on both looks: each must still make a sound body.</summary>
     public static IEnumerable<object[]> OutfitsOfEveryGarment()

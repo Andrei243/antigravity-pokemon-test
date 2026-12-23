@@ -3,8 +3,8 @@ using Raylib_cs;
 
 namespace PokemonPlatinumEngine.Graphics;
 
-/// <summary>What is worn on the head (style guide, "Characters"; Helmet to Headband came with plan 11 · C2).</summary>
-internal enum Headwear { None, Beret, Cap, NurseCap, Bow, Mask, Fedora, Helmet, HardHat, Beanie, Bandana, Headband, Cowboy, Visor, WideHat }
+/// <summary>What is worn on the head (style guide, "Characters"; Helmet to Headband came with plan 11 · C2, FlatCap with plan 47 · WD7c).</summary>
+internal enum Headwear { None, Beret, Cap, NurseCap, Bow, Mask, Fedora, Helmet, HardHat, Beanie, Bandana, Headband, Cowboy, Visor, WideHat, FlatCap }
 
 /// <summary>How the hair is cut (style guide, "Characters"; Bowl to Bald came with plan 11 · C2).</summary>
 internal enum HairCut { Short, Spiky, Long, Swept, Afro, Bun, Braids, Bunches, Bowl, Ponytail, Curls, Bald }
@@ -71,6 +71,15 @@ internal sealed class CharacterStyle
 
     /// <summary>The accent colour is a scarf that hangs down in front, not a collar.</summary>
     public bool Scarf;
+
+    /// <summary>
+    /// A uniform's shirt (plan 47 · WD7c; style guide, "The regional shapes"): the accent colour is a tie that hangs down
+    /// the front from a white collar with two points. Under a scarf it isn't seen and isn't made.
+    /// </summary>
+    public bool Tie;
+
+    /// <summary>The white of a uniform's collar in the kits: the files' white zone.</summary>
+    internal static readonly Color UniformWhite = new(250, 250, 252, 255);
 
     /// <summary>A full beard round the chin and jaw in the hair's colour, below the mouth (plan 11 · C6).</summary>
     public bool Beard;
@@ -223,7 +232,9 @@ internal sealed class CharacterStyle
                 case Core.ClothingSlot.Top:
                     s.Top = ColorOf(g.Color ?? "#f0f0f0");
                     s.Accent = g.Accent != null ? ColorOf(g.Accent) : s.Top;
-                    (s.Coat, s.ShortSleeves, s.Stripes, s.Scarf) = (g.Coat, g.ShortSleeves, g.Stripes, g.Scarf);
+                    (s.Coat, s.ShortSleeves, s.Stripes, s.Scarf, s.Tie) = (g.Coat, g.ShortSleeves, g.Stripes, g.Scarf, g.Tie);
+                    // A tie hangs on a shirt: the boy's own jacket, which stays his under every other top, would zip through it
+                    if (g.Tie) s.Jacket = false;
                     s.TopPiece = CharacterFiles.PieceOf(g);
                     break;
                 case Core.ClothingSlot.Bottoms:

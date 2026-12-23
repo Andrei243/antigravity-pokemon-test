@@ -489,7 +489,9 @@ public class GrownKitTests
     public static IEnumerable<object[]> Hats => new[]
     {
         "PLAYER~Teen", "YOUNGSTER~Child", "NURSE~Grown", "MIRA~Child", "CRASHER_WAKE~GrownBroad", "RILEY~Grown", "CYCLIST_M~Teen", "WORKER~Grown", "CAMPER~Teen",
-        "NINJA_BOY~Teen", "BLACKBELT~GrownBroad", "RANCHER~Grown", "JOGGER~Grown", "SOCIALITE~Grown"
+        "NINJA_BOY~Teen", "BLACKBELT~GrownBroad", "RANCHER~Grown", "JOGGER~Grown", "SOCIALITE~Grown",
+        // The flat cap is nobody's of the table yet (plan 47 · WD7c, shown on a board first): the player in a proposed one
+        "PLAYER@herringbone_cap.-.-.-.-~Teen"
     }.Select(t => new object[] { t });
 
     [Fact]
