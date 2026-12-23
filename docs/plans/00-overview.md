@@ -51,7 +51,7 @@ Counted again on 2026-11-29 from the status lists of the plans named below and `
 | 30 · Free movement | FM0–FM3, FM6–FM10, FM12, FM13; the Kalos gate opened 2026-11-12; FM14 with 34 · PD8 (2026-11-23); FM11 and the crossing's scene, chibi to grown and back (2026-11-28) | FM4, FM5 (built, the user's word) | FM14 was Paldea's story (PD1 to PD8) |
 | 32 · Open-world engine | OW0 to OW10 (2026-11-09; "After OW10" 2026-11-12) | — | the floors and decision 17 are the user's (item 1); to move to finished/ |
 | 33 · Galar | GL1–GL7 (2026-11-09 to 2026-11-14; the bot catches the Weald's legend); the Rotom Bike and the owed Wild Area shots (2026-11-28); Route 10 and the Wild Area's last parts (wave 119), looked at in wave 120's shots pass; GL8, the Isle of Armor (2026-12-22) | owed only; GL9 (the Crown Tundra) wanted by the user since 2026-12-01 | owed: GL1's, GL2's rustle and GL3's raid shots, and what else plan 33's last "Owed still" line lists; GL8's owed line; GL9 optional |
-| 34 · Paldea | PD1–PD9 (PD7 and PD8 on 2026-11-23, PD9, after the Hall of Fame, on 2026-11-28) | optional only | PD10–PD12 (the extra regions) **wanted by the user since 2026-12-01**; PD9's questions wait for the user |
+| 34 · Paldea | PD1–PD9 (PD7 and PD8 on 2026-11-23, PD9, after the Hall of Fame, on 2026-11-28), PD10 (the Teal Mask, 2026-12-22 and 2026-12-23) | optional only | PD11 and PD12 (the extra regions) **wanted by the user since 2026-12-01**; PD9's questions wait for the user |
 | 35 · Bonding | BN1–BN8 (whole, 2026-12-22) | — | two timings and the meadow's song (its Status) |
 | 36 · Training | TR1–TR9 | — | to move to finished/ |
 | 37 · Battle facilities | FC1–FC8 | — | FC9, FC10 optional |
@@ -129,7 +129,7 @@ CP19 waits for the user; if the word is not there, its place goes to 47 · WD7a 
 
 Each column is in its order; a row goes into the first wave that has room under the rules above.
 
-- **Paldea (lane 7, plan 34)**: PD1 to PD9 are built. Owed from them, for the shots pass or a later session: what each "as built" section lists (the bot playing a raid and riding the mount's links, the academy's halls past the entrance hall, Cascarrafa's falls drawn falling, the new cast's voices by ear, the post-game's stakes and shrines drawn on the map and the tournament's bracket). Optional, last and only if its story is played through: PD10 to PD12.
+- **Paldea (lane 7, plan 34)**: PD1 to PD10 are built. Owed from them, for the shots pass or a later session: what each "as built" section lists (the bot playing a raid and riding the mount's links, the academy's halls past the entrance hall, Cascarrafa's falls drawn falling, the new cast's voices by ear, the post-game's stakes and shrines drawn on the map and the tournament's bracket). Optional, last and only if its story is played through: PD11 and PD12.
 - **Carpathia (plan 46)**:
   - *Species and gimmicks*: CP1 to CP11 and CP13 to CP17 are built; CP12 keeps the user's ear and look and Carpathia's own themes. Each species board is still the user's to look at (items 8 and 14).
   - *The region* (lane 7 and lane 1): CP18 (being built; decision 16 approved on 2026-11-28; the user judges the first town as built before the rest) → CP19 to CP24 (the provinces, one a wave) → CP25 → CP25b (the ridge, and the roamers whole: catchable from the ridge on) → CP26 (the League and the crossing) → CP27 (after the Hall of Fame). Each Opus max, L, H.
@@ -144,7 +144,7 @@ Each column is in its order; a row goes into the first wave that has room under 
 
 ### Optional, on the user's word
 
-37 · FC9, FC10; 23 · Z8b's leftovers (the Ultra Warp Ride, Lunala, the link to Galar; to check against Z8's status), Z24; 33 · GL9; 34 · PD10 to PD12; 47 · WD6; 48 · BL-A; 13 · V25; 07 · O8. Each goes into the first wave after the word that has room, by its plan's own gates. *No longer here since 2026-11-22*: 23 · Z18 to Z20, 38 · EX9, 43 · LF2, and plans 42 to 44's PS9, PS10, LF8, LF10 and SD10, all wanted; and those built on the user's word between 2026-11-12 and 2026-11-14 (35 · BN7, 39 · CR8, 40 · GE10, 42 · PS7, PS8, 23 · Z17, Z8).
+37 · FC9, FC10; 23 · Z8b's leftovers (the Ultra Warp Ride, Lunala, the link to Galar; to check against Z8's status), Z24; 33 · GL9; 34 · PD11, PD12; 47 · WD6; 48 · BL-A; 13 · V25; 07 · O8. Each goes into the first wave after the word that has room, by its plan's own gates. *No longer here since 2026-11-22*: 23 · Z18 to Z20, 38 · EX9, 43 · LF2, and plans 42 to 44's PS9, PS10, LF8, LF10 and SD10, all wanted; and those built on the user's word between 2026-11-12 and 2026-11-14 (35 · BN7, 39 · CR8, 40 · GE10, 42 · PS7, PS8, 23 · Z17, Z8).
 
 ### The freeze
 

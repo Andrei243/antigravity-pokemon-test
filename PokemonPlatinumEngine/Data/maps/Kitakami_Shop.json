@@ -146,6 +146,32 @@
       "dialog": [
         "The mask on the wall isn't for sale. I've asked. I ask every week."
       ]
+    },
+    {
+      "id": "potter",
+      "name": "Potter",
+      "npcType": "old_woman",
+      "x": 8,
+      "y": 5,
+      "facing": "Down",
+      "dialog": [
+        "Potter: Teacups. That one's nothing much. That one's the best thing I ever made. Hardly anybody can tell which is which."
+      ],
+      "isPokeMartClerk": true,
+      "mart": "mossui_teacups"
+    },
+    {
+      "id": "curio_seller",
+      "name": "Curio Seller",
+      "npcType": "old_man",
+      "x": 2,
+      "y": 7,
+      "facing": "Right",
+      "dialog": [
+        "Curio Seller: Stones off the mountain, a claw, a fang, a good length of cord. Some Pokémon take one look and are never the same."
+      ],
+      "isPokeMartClerk": true,
+      "mart": "mossui_curios"
     }
   ],
   "wildEncounters": []

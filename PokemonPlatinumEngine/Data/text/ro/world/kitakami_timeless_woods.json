@@ -45,6 +45,34 @@
           "S-a întors! A venit să se uite!"
         ]
       }
+    },
+    "perrin": {
+      "name": {
+        "en": [
+          "Perrin"
+        ],
+        "text": [
+          "Perrin"
+        ]
+      }
+    },
+    "moon_bear": {
+      "name": {
+        "en": [
+          "Ursaluna"
+        ],
+        "text": [
+          "Ursaluna"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "It looks at you with one red eye, and waits."
+        ],
+        "text": [
+          "Se uită la tine cu un singur ochi roșu și așteaptă."
+        ]
+      }
     }
   },
   "signs": {}

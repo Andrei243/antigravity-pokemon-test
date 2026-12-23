@@ -45,6 +45,96 @@
           "Data viitoare mă înclin mai jos."
         ]
       }
+    },
+    "kieran_plaza": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "It's this board here. Go on, read it out!"
+        ],
+        "text": [
+          "E panoul ăsta de aici. Hai, citește-l cu voce tare!"
+        ]
+      }
+    },
+    "kieran_stones": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "...Go away."
+        ],
+        "text": [
+          "...Pleacă."
+        ]
+      }
+    },
+    "okidogi_plaza": {
+      "name": {
+        "en": [
+          "Okidogi"
+        ],
+        "text": [
+          "Okidogi"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "It looks straight through you."
+        ],
+        "text": [
+          "Se uită drept prin tine."
+        ]
+      }
+    },
+    "munkidori_plaza": {
+      "name": {
+        "en": [
+          "Munkidori"
+        ],
+        "text": [
+          "Munkidori"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "It looks straight through you."
+        ],
+        "text": [
+          "Se uită drept prin tine."
+        ]
+      }
+    },
+    "fezandipiti_plaza": {
+      "name": {
+        "en": [
+          "Fezandipiti"
+        ],
+        "text": [
+          "Fezandipiti"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "It looks straight through you."
+        ],
+        "text": [
+          "Se uită drept prin tine."
+        ]
+      }
     }
   },
   "signs": {}

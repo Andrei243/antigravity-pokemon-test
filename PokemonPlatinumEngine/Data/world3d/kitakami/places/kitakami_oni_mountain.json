@@ -17,6 +17,7 @@
         { "species": "Mankey", "minLevel": 60, "maxLevel": 62, "weight": 16 },
         { "species": "Primeape", "minLevel": 63, "maxLevel": 65, "weight": 6 },
         { "species": "Stantler", "minLevel": 61, "maxLevel": 63, "weight": 12 },
+        { "species": "Probopass", "minLevel": 64, "maxLevel": 66, "weight": 3 },
         { "species": "Nosepass", "minLevel": 61, "maxLevel": 63, "weight": 10 },
         { "species": "Gligar", "minLevel": 61, "maxLevel": 63, "weight": 10, "time": "Night" }
       ],

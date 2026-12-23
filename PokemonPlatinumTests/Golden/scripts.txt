@@ -7024,6 +7024,14 @@ way -
 from Kieran at 5,6 of Kitakami_CommunityCenter
 way -
   Kieran> I'll be by the well!
+=== Kitakami_GrandparentsHouse.Carmine
+from Carmine at 2,4 of Kitakami_GrandparentsHouse
+way -
+  Carmine> Go on, hurry! He'll be at the stones by now.
+=== Kitakami_GrandparentsHouse.Grandfather
+from Grandfather at 2,6 of Kitakami_GrandparentsHouse
+way -
+  Grandfather> Our two are off at a school over the sea most of the year. The house is very quiet. I've started talking to the kettle.
 === KonikoniCity_Restaurant.Chef
 from Chef at 8,4 of KonikoniCity_Restaurant
 way 0

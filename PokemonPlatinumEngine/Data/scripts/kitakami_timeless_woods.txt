@@ -1,0 +1,91 @@
+# The Timeless Woods (plan 34 · PD10): the photographer after the bear with the red moon on its brow, the three signs of it
+# along the path, and its night. VAR_PALDEA_BLOODMOON: 0 not asked, 1 to 3 the signs photographed plus one, 4 all three
+# (it comes to the clearing after dark), 5 caught. Our own words (docs/mechanics/rulings.md, "Kitakami's tale").
+
+
+script Perrin
+  speaker "Perrin"
+  if var VAR_PALDEA_BLOODMOON >= 5 goto Done
+  if var VAR_PALDEA_BLOODMOON == 4 goto Night
+  if var VAR_PALDEA_BLOODMOON >= 1 goto Looking
+  if var VAR_PALDEA_KITAKAMI < 4 goto Busy
+  say "Quiet feet. Good. I take pictures, and there's one I have never got: a bear, very old, with a red moon on its brow."
+  ask "It leaves its marks along this path. Will you help me find three of them?"
+  if no goto Later
+  setvar VAR_PALDEA_BLOODMOON 1
+  say "Keep to the path, and look at whatever looks wrong. I'll set up the good lens."
+  end
+label Busy
+  say "Shh. Later. I'm being a tree."
+  end
+label Later
+  say "It's waited a few hundred years. So can the picture."
+  end
+label Looking
+  say "Three signs, all of them along the path between here and the far side of the woods. Follow what's fresh."
+  end
+label Night
+  say "All three! Then I know where it sleeps: the clearing half way along. Go after dark. I'll be behind you. Quite far behind you."
+  end
+label Done
+  say "Here's a print for you. It's only fair. Look at its eyes. It let me take it, you know. It looked straight at me and let me."
+  end
+
+
+script SignOne
+  if var VAR_PALDEA_BLOODMOON != 1 end
+  text "Five lines are cut into the bark, higher than a tall man can reach. Resin still runs from them. {player} took a picture."
+  setvar VAR_PALDEA_BLOODMOON 2
+  end
+
+
+script SignTwo
+  if var VAR_PALDEA_BLOODMOON != 2 end
+  text "A footprint in the moss, as wide as a door, and in the footprint a puddle, and in the puddle nothing dares to swim. {player} took a picture."
+  setvar VAR_PALDEA_BLOODMOON 3
+  end
+
+
+script SignThree
+  if var VAR_PALDEA_BLOODMOON != 3 end
+  text "A bed of flattened fern, warm in the middle. Something reddish has rubbed off on the stones round it. {player} took a picture."
+  setvar VAR_PALDEA_BLOODMOON 4
+  text "That's three. Perrin will want to see them."
+  end
+
+
+script TheBear
+  if var VAR_PALDEA_BLOODMOON != 4 end
+  if not time night end
+  if flag FLAG_DAILY_PALDEA_BLOODMOON end
+  scene "The red moon"
+  letterbox on
+  setflag FLAG_PALDEA_BLOODMOON_OUT
+  show moon_bear
+  camera look bloodmoon_spot 1.2
+  text "The fog in the clearing is red at its middle. Then it opens an eye."
+  effect mist at bloodmoon_spot 1.5
+  cry "Ursaluna"
+  letterbox off
+  camera release 0.5
+  setflag FLAG_DAILY_PALDEA_BLOODMOON
+  # (off the path before the battle, since a battle lost ends the script)
+  hide moon_bear
+  clearflag FLAG_PALDEA_BLOODMOON_OUT
+  wildbattle "Ursaluna-Bloodmoon" 70
+  if result == 3 goto Caught
+  text "The red went out of the fog. It will be back another night."
+  endscene
+  end
+label Caught
+  text "Somewhere behind you, quite far behind you, a shutter clicks once."
+  setvar VAR_PALDEA_BLOODMOON 5
+  endscene
+  end
+
+
+# The Tera crystal (plan 34 · PD10; crystals.json)
+script CrystalKitakamiWoods1
+  raid crystal "kitakami_woods_1"
+  call TeraCrystal
+  end

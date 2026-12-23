@@ -1,0 +1,8 @@
+# Apple Hills (plan 34 · PD10): its Tera crystal.
+
+
+# The Tera crystal (plan 34 · PD10; crystals.json)
+script CrystalKitakamiApple1
+  raid crystal "kitakami_apple_1"
+  call TeraCrystal
+  end

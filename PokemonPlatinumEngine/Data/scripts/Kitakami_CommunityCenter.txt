@@ -34,6 +34,7 @@ label Welcome
   hide kieran_center
   clearflag FLAG_PALDEA_KIERAN_AT_CENTER
   setflag FLAG_PALDEA_KIERAN_IN_SQUARE
+  setflag FLAG_PALDEA_KITAKAMI_POKEDEX
   setvar VAR_PALDEA_KITAKAMI 3
   endscene
   end
@@ -52,11 +53,19 @@ script Caretaker
 script Briar
   face briar_center player
   speaker "Briar"
+  if var VAR_PALDEA_KITAKAMI >= 16 goto Rewritten
+  if var VAR_PALDEA_KITAKAMI >= 7 goto Read
   if var VAR_PALDEA_KITAKAMI >= 4 goto Boards
   say "Kieran's out in the square. Be kind to him. I think he has been looking for somebody to walk with for a long time."
   end
 label Boards
   say "Read the boards slowly. Whoever paints a tale also chooses what to leave out."
+  end
+label Read
+  say "All three, and it wasn't even a race. Now tell me: in that tale, who is it that never gets to say a word?"
+  end
+label Rewritten
+  say "Full marks. I've never had to give them for making a village repaint its own history. Do write it up. Leave nothing out."
   end
 
 

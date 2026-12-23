@@ -1057,6 +1057,31 @@
       "TM302",
       "TM303",
       "TM304"
+    ],
+    "mossui_apples": [
+      "Syrupy Apple",
+      "Sweet Apple",
+      "Tart Apple"
+    ],
+    "mossui_teacups": [
+      "Unremarkable Teacup",
+      "Masterpiece Teacup"
+    ],
+    "mossui_curios": [
+      "Fire Stone",
+      "Water Stone",
+      "Leaf Stone",
+      "Thunder Stone",
+      "Moon Stone",
+      "Sun Stone",
+      "Shiny Stone",
+      "Dusk Stone",
+      "Dawn Stone",
+      "Ice Stone",
+      "Linking Cord",
+      "Razor Claw",
+      "Razor Fang",
+      "Reaper Cloth"
     ]
   }
 }

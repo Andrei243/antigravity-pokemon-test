@@ -1,6 +1,122 @@
-# Kitakami Hall (plan 34 · PD10): its doors, shut until the Festival of Masks (PD10's second session). Our own words.
+# Kitakami Hall (plan 34 · PD10): its doors, the Festival of Masks on its terrace, where the ogre is met in the crowd, the
+# morning the three woken friends rob it, and the festival's stall of falling berries (plan 42 · PS9's race with the
+# valley's own players). Our own words (docs/mechanics/rulings.md, "Kitakami's tale").
 
 
 script HallDoors
+  if var VAR_PALDEA_KITAKAMI >= 16 goto Open
+  if var VAR_PALDEA_KITAKAMI >= 12 goto Robbed
   text "The doors of Kitakami Hall are barred with a rope of new straw. A notice hangs from it: \"The masks are being dusted. They will see you at the festival.\""
+  end
+label Robbed
+  text "The straw rope is in two pieces and the doors hang open. Inside there are three stands, and nothing on them."
+  end
+label Open
+  text "The doors are propped open with a crate of apples. On the wall somebody is painting a fourth stand, and beside it a tall man and a small ogre."
+  end
+
+
+script Festival
+  if not flag FLAG_PALDEA_FESTIVAL_ON end
+  scene "The Festival of Masks"
+  fade out
+  lighting 19.5
+  music "paldea/kitakami_festival"
+  fade in
+  faceto kieran_hall player
+  speaker "Kieran"
+  say "You're wearing it! Wowzers. You look like you've always lived here."
+  speaker "Carmine"
+  say "It does the job. Kieran, candied apples. Three. Here's the money, and don't let him give you the small ones."
+  speaker "Kieran"
+  say "Three! Don't start anything without me!"
+  walkto kieran_hall hall_steps fast
+  hide kieran_hall
+  camera look hall_ogre 1
+  text "By the lanterns stands somebody small in a green mask, all by themselves, watching the crowd as if through a window."
+  faceto carmine_hall hall_ogre
+  speaker "Carmine"
+  say "Hey, that's a good mask. Really good. Nobody makes the green one. Whose are you? Where are your mum and dad?"
+  emote ogre_hall exclaim
+  cry "Ogerpon"
+  effect sparkles at hall_ogre 1
+  text "The little one jumped. There were no strings on the mask. There were no strings on the horns either."
+  walkto ogre_hall hall_ogre_away fast
+  hide ogre_hall
+  camera release 0.6
+  text "It ran. At the edge of the terrace the mask fell, and struck a stone, and stayed behind."
+  faceto carmine_hall player
+  speaker "Carmine"
+  say "That was... We scared it. It was at the festival, on its own, and we scared it. And look, it's cracked right across."
+  placeat kieran_hall hall_steps
+  show kieran_hall
+  walkto kieran_hall hall_court_mid fast
+  faceto kieran_hall player
+  speaker "Kieran"
+  say "I got big ones! What? What did I miss? Why is everybody looking like that?"
+  speaker "Carmine"
+  say "Nothing. You missed nothing. Eat your apple."
+  text "She leaned over and whispered to {player}: Grandpa's house. In the morning. Don't tell him."
+  fade out
+  hide kieran_hall
+  hide carmine_hall
+  setflag FLAG_PALDEA_FESTIVAL_MET
+  setflag FLAG_PALDEA_CARMINE_AT_HOUSE
+  setvar VAR_PALDEA_KITAKAMI 8
+  lighting clock
+  music area
+  fade in
+  endscene
+  end
+
+
+script TheRobbery
+  scene "Three empty stands"
+  faceto hall_keeper player
+  speaker kitakami_hall_keeper "Hall Keeper"
+  say "The Loyal Three! With my own eyes! They came up those steps, broke my rope, and walked out with the three masks!"
+  say "And everybody clapped! Well, the masks are theirs, aren't they? They won them. It says so on the boards. I clapped too."
+  placeat carmine_hall hall_steps
+  show carmine_hall
+  walkto carmine_hall hall_court_mid fast
+  faceto carmine_hall player
+  speaker "Carmine"
+  say "It's NOT theirs! It never was! Ask our grandfather what's under the paint on those boards!"
+  say "I'll tell them. All of them, the whole village, tonight. They'll shout. I'm good at shouting."
+  say "You get the masks back. The dog went to the Barrens, the monkey to Wistful Fields, and the bird up Fellhorn Gorge."
+  say "And if you see my brother... no. I'll find him."
+  walkto carmine_hall hall_steps fast
+  hide carmine_hall
+  setflag FLAG_PALDEA_LOYAL_THREE_LOOSE
+  setvar VAR_PALDEA_KITAKAMI 13
+  endscene
+  end
+
+
+# The stall of falling berries (plan 42 · PS9's berry race, the room "kitakami"), while the festival's lanterns are up
+script BerryStall
+  speaker kitakami_stallkeeper "Stallkeeper"
+  ask "Falling berries! Three heads, one basket, no rotten ones! Want to play?"
+  if no goto Later
+  ride berries "kitakami"
+  if result == 0 goto Later
+  if result == 1 goto Nothing
+  if result == 2 goto Few
+  if result == 3 goto More
+  say "Look at that basket! I'll have to go up a tree tonight. The best I've got, with my compliments!"
+  give "Lum Berry" 3
+  end
+label More
+  say "Now that's a festival basket! Here you are."
+  give "Sitrus Berry" 3
+  end
+label Few
+  say "Enough for a jam. A small jam. Your share!"
+  give "Oran Berry" 3
+  end
+label Nothing
+  say "The Dodrio enjoyed it, and that's what counts. Again?"
+  end
+label Later
+  say "The berries will go on falling. It's what they do."
   end

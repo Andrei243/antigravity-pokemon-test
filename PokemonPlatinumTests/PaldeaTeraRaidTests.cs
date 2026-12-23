@@ -279,8 +279,8 @@ public class PaldeaTeraRaidTests
     [Fact]
     public void EveryCrystalTriggerNamesACrystalAndItsGlowStandsWhereItsScriptSaysItIsLit()
     {
-        var map = OpenRegions.Load(RegionDatabase.Get(RegionDatabase.Paldea)!, withLand: false).Single(m => m.Name == "Paldea");
-        var crystals = map.Triggers.Where(t => t.Name.StartsWith("crystal_")).ToList();
+        // (Kitakami's four stand on its own open map: plan 34 · PD10; its Crystal Pool is no crystal)
+        var crystals = OpenRegions.Load(RegionDatabase.Get(RegionDatabase.Paldea)!, withLand: false).SelectMany(m => m.Triggers).Where(t => t.Name.StartsWith("crystal_") && t.Name != "crystal_pool_edge").ToList();
         Assert.Equal(Raids.Paldea.Dens.Count, crystals.Count);
         Assert.All(crystals, t => Assert.NotNull(Raids.CrystalOfTrigger(t.Name)));
         Assert.All(Raids.Paldea.Dens, c => Assert.Contains(crystals, t => t.Name == "crystal_" + c.Id));

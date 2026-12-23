@@ -502,6 +502,17 @@ public static class Objectives
         (861, "paldeaKitakamiCarmine", AtLeast("VAR_PALDEA_KITAKAMI", 2), false),
         (862, "paldeaKitakamiCenter", AtLeast("VAR_PALDEA_KITAKAMI", 3), false),
         (863, "paldeaKitakamiKieran", AtLeast("VAR_PALDEA_KITAKAMI", 4), false),
+        // (PD10's second session: the boards, the festival, the masks and the ogre)
+        (864, "paldeaKitakamiBoards", AtLeast("VAR_PALDEA_KITAKAMI", 7), false),
+        (865, "paldeaKitakamiFestival", AtLeast("VAR_PALDEA_KITAKAMI", 8), false),
+        (866, "paldeaKitakamiHouse", AtLeast("VAR_PALDEA_KITAKAMI", 9), false),
+        (867, "paldeaKitakamiPool", AtLeast("VAR_PALDEA_KITAKAMI", 10), false),
+        (868, "paldeaKitakamiMask", AtLeast("VAR_PALDEA_KITAKAMI", 11), false),
+        (869, "paldeaKitakamiStones", AtLeast("VAR_PALDEA_KITAKAMI", 12), false),
+        (870, "paldeaKitakamiRobbery", AtLeast("VAR_PALDEA_KITAKAMI", 13), false),
+        (871, "paldeaKitakamiThree", AtLeast("VAR_PALDEA_KITAKAMI", 14), false),
+        (872, "paldeaKitakamiDen", AtLeast("VAR_PALDEA_KITAKAMI", 15), false),
+        (873, "paldeaKitakamiOgerpon", AtLeast("VAR_PALDEA_KITAKAMI", 16), false),
         (899, "paldeaFree", null, false));
 
     // Carpathia (plan 46 · CP18): the prologue in Vatra Nucului, the evening of the tales to the pony lent, by

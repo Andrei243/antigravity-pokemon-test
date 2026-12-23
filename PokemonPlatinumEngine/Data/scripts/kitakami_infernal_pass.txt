@@ -1,14 +1,127 @@
-# Infernal Pass (plan 34 · PD10): the second board, and the ogre's den across from it, where nobody is at home yet (PD10's
-# second session). Our own words.
+# Infernal Pass (plan 34 · PD10): the second board, read with Kieran on the walk of the boards, and the ogre's den across
+# from it: nobody at home until its masks are brought back, then Kieran's last battle, Ogerpon's trial and its catch. Our
+# own words on the original's beats (docs/mechanics/rulings.md, "Kitakami's tale").
 
 
 script TaleBoard
+  if flag FLAG_PALDEA_KIERAN_AT_PASS goto Walk
   text "The second board: \"The ogre has four masks, and with each it is another ogre: of leaf, of spring, of hearth and of stone.\""
   text "\"The three friends took back three of them. The ogre went up the mountain with the one it had left, and it has not come down.\""
+  end
+label Walk
+  scene "The second board"
+  faceto kieran_pass player
+  speaker "Kieran"
+  say "It's hot in here, isn't it? The second one. Go on, go on!"
+  text "The second board: one small ogre at the foot of the mountain. It had four masks, it says, of leaf, of spring, of hearth and of stone, and the three friends carried three of them home."
+  say "The three they carried back are in Kitakami Hall. Nobody ever says what the ogre did after that. Whether it was cold."
+  faceto kieran_pass ogres_den
+  say "That cave over there's its den, they say. I leave it apples. Well, I leave the cave apples."
+  faceto kieran_pass player
+  say "...The cores are always gone round to the flat stone when I come back. That's normal for a cave, isn't it?"
+  say "One more! It's in Paradise Barrens, west of the village. I'll race you!"
+  walkto kieran_pass infernal_pass fast
+  hide kieran_pass
+  clearflag FLAG_PALDEA_KIERAN_AT_PASS
+  setflag FLAG_PALDEA_KIERAN_AT_BARRENS
+  setvar VAR_PALDEA_KITAKAMI 6
+  endscene
   end
 
 
 script TheDen
+  if var VAR_PALDEA_KITAKAMI == 14 goto Masks
+  if var VAR_PALDEA_KITAKAMI == 15 end
   text "A small, dry cave. The floor has been swept, and there's a nest of straw with a dent in it, still a little warm."
+  if var VAR_PALDEA_KITAKAMI >= 16 goto Empty
   text "An apple core stands on a flat stone, very neatly, as if on a plate. Nobody's here."
+  end
+label Empty
+  text "On the flat stone somebody has left a fresh apple and a candle. It's lit."
+  end
+label Masks
+  scene "Four masks"
+  letterbox on
+  faceto player ogre_den
+  camera look den_back 1
+  text "At the back of the cave the little ogre sits with its knees drawn up, its bare face behind its hands."
+  text "{player} laid the four masks down on the flat stone, one beside the other: the spring, the hearth, the cornerstone, and the leaf, mended."
+  cry "Ogerpon"
+  effect sparkles at den_back 1.2
+  text "Ogerpon touched each one twice, as if to count them. Then it put on the green one, and danced."
+  camera release 0.6
+  speaker "Carmine"
+  say "I'm not crying. It's the straw. The whole village is up at the hall painting over those boards, you know. I made them."
+  text "Ogerpon tugged at {player}'s sleeve, and pointed out at the valley, and then at {player}'s Poké Balls."
+  faceto kieran_den player
+  speaker "Kieran"
+  say "It wants to go with you."
+  say "No! No. I've waited my whole life. You've been here a week! Battle me. All of it, everything, for who it goes with!"
+  letterbox off
+  heal
+  battle kieran_den as "paldea_kieran_4"
+  speaker "Kieran"
+  say "I couldn't. Even with everything. Even for this."
+  say "...Go on, then. It's looking at you, not at me. It always was."
+  say "I'm going to get stronger. So strong that nobody ever leaves me out of anything again."
+  walkto kieran_den ogres_den fast
+  hide kieran_den
+  speaker "Carmine"
+  say "Kieran! ...I'll go after him. You see to it. When you're both ready, ask it. It'll want to know what you're made of."
+  hide carmine_den
+  clearflag FLAG_PALDEA_FRIENDS_AT_DEN
+  setvar VAR_PALDEA_KITAKAMI 15
+  endscene
+  end
+
+
+# Ogerpon's trial: the three masks one after another, each a battle under the mask's own aura, then the green one, in which
+# it may be caught. Beaten or run from in the green mask it waits, and only that battle is asked again
+script Ogerpon
+  if var VAR_PALDEA_KITAKAMI < 15 end
+  if flag FLAG_PALDEA_OGERPON_TRIAL goto Again
+  ask "Ogerpon holds up its club and all four masks. Is your team ready for its trial?"
+  if no goto Later
+  goto Trial
+label Again
+  ask "Ogerpon taps the green mask with one finger. Again?"
+  if no goto Later
+label Trial
+  scene "Ogerpon's trial"
+  letterbox on
+  faceto player ogre_den
+  camera look den_back 0.8
+  effect beam at den_back 1
+  cry "Ogerpon"
+  letterbox off
+  camera release 0.4
+  if flag FLAG_PALDEA_OGERPON_TRIAL goto Leaf
+  text "The mask of the spring comes down over its face, and the air in the cave smells of rain."
+  wildbattle "Ogerpon-Wellspring-Mask" 70 titan spdefense
+  text "It laughs behind its hands, and changes. The mask of the hearth: every shadow in the cave leans away from it."
+  wildbattle "Ogerpon-Hearthflame-Mask" 70 titan attack
+  text "Again! The mask of the cornerstone. It sets its feet, and the floor sets itself with it."
+  wildbattle "Ogerpon-Cornerstone-Mask" 70 titan defense
+  setflag FLAG_PALDEA_OGERPON_TRIAL
+  text "It lays the three aside, breathes out, and puts on the green one. This is the one it was given first."
+label Leaf
+  wildbattle "Ogerpon" 70 nofleeing
+  if result == 3 goto Caught
+  text "Ogerpon sits down, laughing, and pats the straw beside it. It will wait as long as you like."
+  endscene
+  end
+label Caught
+  text "Ogerpon was in the ball before it had stopped rocking, as if it had been holding the door open from inside."
+  text "It had left its three other masks on the flat stone for {player}, in a neat row."
+  give "Wellspring Mask"
+  give "Hearthflame Mask"
+  give "Cornerstone Mask"
+  setflag FLAG_PALDEA_OGERPON_CAUGHT
+  setflag FLAG_PALDEA_LOYAL_THREE_BACK
+  setflag FLAG_PALDEA_CARMINE_IN_SQUARE
+  setvar VAR_PALDEA_KITAKAMI 16
+  endscene
+  end
+label Later
+  text "Ogerpon nods, sits down, and starts to tidy the straw."
   end

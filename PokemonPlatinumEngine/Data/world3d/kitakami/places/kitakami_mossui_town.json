@@ -74,11 +74,12 @@
     { "name": "kieran_gate", "at": [4, 3.4, 115.4], "yaw": 340, "look": "kieran", "displayName": "Kieran", "shownBy": "FLAG_PALDEA_CARMINE_AT_GATE", "lines": ["Um... my sister wants to talk to you first. Sorry. She always does."] },
     { "name": "kieran_square", "at": [1, 3.4, 107], "yaw": 0, "look": "kieran", "displayName": "Kieran", "script": "KieranSquare", "shownBy": "FLAG_PALDEA_KIERAN_IN_SQUARE" },
     { "name": "kitakami_driver", "at": [3.4, 3.4, 140.5], "yaw": 270, "look": "worker", "displayName": "Bus Driver", "script": "Driver" },
-    { "name": "mossui_apple_seller", "at": [9.5, 3.4, 88.8], "yaw": 0, "look": "lady", "displayName": "Stallholder", "lines": ["Three kinds of apple in this valley, and every family swears by a different one. Don't ask in the square unless you've an hour."] },
+    { "name": "mossui_apple_seller", "at": [9.5, 3.4, 88.8], "yaw": 0, "look": "lady", "displayName": "Stallholder", "script": "AppleSeller", "lines": ["Three kinds of apple in this valley, and every family swears by a different one. Don't ask in the square unless you've an hour."] },
     { "name": "mossui_old_man", "at": [-10, 3.4, 103.6], "yaw": 40, "look": "old_man", "displayName": "Old Man", "lines": ["When I was small we wore the masks every festival night. So the ogre would take us for friends, my gran said. I never slept in mine."] },
     { "name": "mossui_child", "at": [5, 3.4, 101], "yaw": 270, "look": "school_kid_f", "displayName": "Girl", "moves": "wander", "radius": 3, "lines": ["I saw a green face up by the mountain once! Nobody believes me. Well, one boy does."] },
     { "name": "mossui_farmer", "at": [-16, 3.4, 113], "yaw": 120, "look": "worker", "displayName": "Farmer", "lines": ["The bus comes twice a week if the tunnel's dry. We get letters, tea, and now and then a student with too many bags."] },
-    { "name": "mossui_dog", "at": [-13, 3.4, 113.6], "yaw": 60, "species": "Poochyena", "displayName": "Poochyena", "lines": ["Poochyena wags its tail at your bag. It can smell the sandwich."] }
+    { "name": "mossui_dog", "at": [-13, 3.4, 113.6], "yaw": 60, "species": "Poochyena", "displayName": "Poochyena", "lines": ["Poochyena wags its tail at your bag. It can smell the sandwich."] },
+    { "name": "carmine_square", "at": [1, 3.4, 107], "yaw": 0, "look": "carmine", "displayName": "Carmine", "script": "CarmineSquare", "shownBy": "FLAG_PALDEA_CARMINE_IN_SQUARE" }
   ],
   "trees": [
     { "at": [-38, 108], "kind": "round", "size": 1.0 },

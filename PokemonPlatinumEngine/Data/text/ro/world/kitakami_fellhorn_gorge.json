@@ -45,6 +45,26 @@
           "Fellhorn, după stânca de sus. Se zice că a fost cândva cornul unui căpcăun. Așa se zice despre orice lucru ascuțit din valea asta."
         ]
       }
+    },
+    "fezandipiti_gorge": {
+      "name": {
+        "en": [
+          "Fezandipiti"
+        ],
+        "text": [
+          "Fezandipiti"
+        ]
+      }
+    },
+    "fezandipiti_back": {
+      "name": {
+        "en": [
+          "Fezandipiti"
+        ],
+        "text": [
+          "Fezandipiti"
+        ]
+      }
     }
   },
   "signs": {}

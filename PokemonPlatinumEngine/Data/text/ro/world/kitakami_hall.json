@@ -35,6 +35,124 @@
           "Lampioanele din partea aia le-am atârnat eu. Pe cele de aici, sora mea. Se vede ale cui sunt drepte."
         ]
       }
+    },
+    "kieran_hall": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Forty-one, forty-two... Don't talk to me, I'm counting lanterns!"
+        ],
+        "text": [
+          "Patruzeci și unu, patruzeci și doi... Nu vorbi cu mine, număr lampioane!"
+        ]
+      }
+    },
+    "carmine_hall": {
+      "name": {
+        "en": [
+          "Carmine"
+        ],
+        "text": [
+          "Carmine"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Stand up straight. You look festive. Nearly."
+        ],
+        "text": [
+          "Stai drept. Arăți a sărbătoare. Aproape."
+        ]
+      }
+    },
+    "ogre_hall": {
+      "name": {
+        "en": [
+          "Someone in a green mask"
+        ],
+        "text": [
+          "Cineva cu o mască verde"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Whoever it is, they only look at the lanterns."
+        ],
+        "text": [
+          "Oricine ar fi, nu se uită decât la lampioane."
+        ]
+      }
+    },
+    "festival_berries": {
+      "name": {
+        "en": [
+          "Stallkeeper"
+        ],
+        "text": [
+          "Tarabagiu"
+        ]
+      }
+    },
+    "festival_dancer": {
+      "name": {
+        "en": [
+          "Dancer"
+        ],
+        "text": [
+          "Dansatoare"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "You go left, you go right, you stamp like an ogre. Everybody's good at the third part."
+        ],
+        "text": [
+          "Mergi la stânga, mergi la dreapta, bați din picior ca un căpcăun. La partea a treia se pricepe toată lumea."
+        ]
+      }
+    },
+    "festival_father": {
+      "name": {
+        "en": [
+          "Father"
+        ],
+        "text": [
+          "Tată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I've bought three masks, two apples and a fan, and I have one child."
+        ],
+        "text": [
+          "Am cumpărat trei măști, două mere și un evantai, și am un singur copil."
+        ]
+      }
+    },
+    "festival_boy": {
+      "name": {
+        "en": [
+          "Boy"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Boo! ...You're supposed to run."
+        ],
+        "text": [
+          "Bau! ...Trebuia să fugi."
+        ]
+      }
     }
   },
   "signs": {}

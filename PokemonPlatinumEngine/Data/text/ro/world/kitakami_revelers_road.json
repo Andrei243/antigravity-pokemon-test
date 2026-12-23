@@ -91,6 +91,42 @@
           "Ei bine, s-au uitat."
         ]
       }
+    },
+    "festival_couple": {
+      "name": {
+        "en": [
+          "Woman in a Mask"
+        ],
+        "text": [
+          "Femeie cu mască"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "We met on this road, both in the same mask. I've never told him I'd meant to dance with somebody else."
+        ],
+        "text": [
+          "Ne-am cunoscut pe drumul ăsta, amândoi cu aceeași mască. Nu i-am spus niciodată că voiam să dansez cu altcineva."
+        ]
+      }
+    },
+    "festival_grandad": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrân"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Every year the steps get steeper. The lanterns are the same. I check."
+        ],
+        "text": [
+          "În fiecare an treptele sunt mai abrupte. Lampioanele sunt la fel. Verific."
+        ]
+      }
     }
   },
   "signs": {}

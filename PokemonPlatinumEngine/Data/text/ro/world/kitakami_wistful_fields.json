@@ -63,6 +63,26 @@
           "Gata. Iar melancolică."
         ]
       }
+    },
+    "munkidori_fields": {
+      "name": {
+        "en": [
+          "Munkidori"
+        ],
+        "text": [
+          "Munkidori"
+        ]
+      }
+    },
+    "munkidori_back": {
+      "name": {
+        "en": [
+          "Munkidori"
+        ],
+        "text": [
+          "Munkidori"
+        ]
+      }
     }
   },
   "signs": {}

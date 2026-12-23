@@ -75,7 +75,6 @@ public class ItemSourcesTests
     private const string GalarStones = "plan 33 · GL7: Galar's Hall of Fame, its professor's gift once the bag holds a Key Stone (decisions/R20b-mega-proposals.md)";
     private const string CrownTundra = "plan 33 · GL9 (optional): the Crown Tundra";
     private const string Provinces = "plan 34 · PD3: the provinces' chests and roaming Gimmighoul (and PD6's)";
-    private const string TealMask = "plan 34 · PD10 (optional): the Teal Mask";
     private const string IndigoDisk = "plan 34 · PD11 (optional): the Indigo Disk";
     private const string Carpathia = "plan 46 · CP18: Carpathia's file and first town, where the Sound type's items are first had (CP2 made them)";
 
@@ -119,7 +118,7 @@ public class ItemSourcesTests
         (Provinces, new[] { "Gimmighoul Coin" }),
         // (the Armors and the Punching Glove are the Porto Marinada auctioneer's after the Hall of Fame, and the three partners' stones
         // Director Clavell's once the bag holds a Key Stone, since plan 34 · PD9)
-        (TealMask, new[] { "Syrupy Apple", "Unremarkable Teacup", "Masterpiece Teacup" }),
+        // (the Teal Mask owes nothing since plan 34 · PD10's second session: Mossui Town's apple stall and its potter)
         (IndigoDisk, new[] { "Metal Alloy" }),
         // Carpathia, the region of our own (plan 46): the Sound type's Gem and Z-Crystal
         (Carpathia, new[] { "Sound Gem", "Sonorium Z" }));

@@ -45,6 +45,44 @@
           "Tot perfect. Doar că mă laud mai puțin."
         ]
       }
+    },
+    "kieran_barrens": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Last one! Read it, read it!"
+        ],
+        "text": [
+          "Ultimul! Citește, citește!"
+        ]
+      }
+    },
+    "okidogi_barrens": {
+      "name": {
+        "en": [
+          "Okidogi"
+        ],
+        "text": [
+          "Okidogi"
+        ]
+      }
+    },
+    "okidogi_back": {
+      "name": {
+        "en": [
+          "Okidogi"
+        ],
+        "text": [
+          "Okidogi"
+        ]
+      }
     }
   },
   "signs": {}

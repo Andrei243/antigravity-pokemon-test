@@ -1,0 +1,62 @@
+{
+  "Munkidori": [
+    {
+      "en": [
+        "Munkidori stands among the flowers with a hand to its chin, thinking how clever it is. The blue mask is lying in a puddle, forgotten."
+      ],
+      "text": [
+        "Munkidori stă printre flori cu mâna la bărbie și se gândește ce deștept e. Masca albastră zace uitată într-o băltoacă."
+      ]
+    },
+    {
+      "en": [
+        "It doesn't turn round. It only smiles at {player}'s reflection, and every flower in the field bends the same way."
+      ],
+      "text": [
+        "Nu se întoarce. Îi zâmbește doar imaginii lui {player} din apă, și toate florile câmpului se apleacă în aceeași parte."
+      ]
+    },
+    {
+      "en": [
+        "Munkidori sat down among the flowers, and it hurt its pride most. The mask of the spring floated up out of the puddle by itself."
+      ],
+      "text": [
+        "Munkidori se prăbuși printre flori și cel mai tare îl duru mândria. Masca izvorului se ridică singură din băltoacă."
+      ]
+    },
+    {
+      "en": [
+        "Something small splashed through the reeds, laughing."
+      ],
+      "text": [
+        "Ceva mic trecu râzând prin stufăriș și împroșcă apa."
+      ]
+    },
+    {
+      "en": [
+        "That's all three masks. There's one place they belong: the den in Infernal Pass."
+      ],
+      "text": [
+        "Asta e a treia mască. Locul lor e unul singur: vizuina din Infernal Pass."
+      ]
+    }
+  ],
+  "MunkidoriAgain": [
+    {
+      "en": [
+        "Munkidori yawns at you with great care. Battle it?"
+      ],
+      "text": [
+        "Munkidori îți cască în față cu multă grijă. Te lupți cu el?"
+      ]
+    },
+    {
+      "en": [
+        "Munkidori has closed its eyes and is pretending you're not there."
+      ],
+      "text": [
+        "Munkidori a închis ochii și se preface că nu ești acolo."
+      ]
+    }
+  ]
+}
