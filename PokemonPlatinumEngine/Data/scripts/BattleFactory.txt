@@ -102,7 +102,7 @@ script GoIn
   if no goto NoSave
   call Prepare
   frontier save
-  text "{player} saved the game."
+  if result == 1 text "{player} saved the game."
   factory enter
   say "Thank you. This way, please."
   return
@@ -139,8 +139,8 @@ script RoundWon
   if result == 1 call SilverPrint
   if result == 2 call GoldPrint
   factory end
-  text "The result is being recorded. {player} saved the game."
   frontier save
+  if result == 1 text "The result is being recorded. {player} saved the game."
   say "We hope to see you again."
   end
 
@@ -165,8 +165,8 @@ script ChallengeEnded
   factory end
   speaker "Attendant"
   say "Thank you for taking the challenge."
-  text "The result is being recorded. {player} saved the game."
   frontier save
+  if result == 1 text "The result is being recorded. {player} saved the game."
   say "We hope to see you again."
   end
 
@@ -177,13 +177,15 @@ script Paused
   speaker "Attendant"
   factory paused
   if result == 0 goto Nothing
-  text "{player} saved the game."
   frontier save
+  if result == 1 text "{player} saved the game."
   ask "Your challenge is waiting where you put it down, and so are your three rental Pokémon. Would you like to go on with it now?"
   if no goto Later
   factory resume
   if result == 0 goto Nothing
   call Prepare
+  # Saved as under way (the original saves here too): a game closed in the middle of it finds its streak ended
+  frontier save
   factory enter
   say "Then this way, please."
   warp "BattleFactoryCorridor" 8 11 up

@@ -185,6 +185,25 @@ public class CupTests
     }
 
     [Fact]
+    public void TheSparringRoomsStreakIsRestedAndTakenUpAgain()
+    {
+        var party = new Party();
+        foreach (string species in new[] { "Charizard", "Arcanine", "Infernape" }) party.Add(Mon(species, 60));
+        var host = Host(party);
+        host.Decide = (asked, answers) => asked.Contains("Which type") ? 1 : asked.Contains("Keep going") ? Math.Max(0, answers.ToList().IndexOf(host.FrontierBattles.Count == 1 ? "Rest" : "Retire")) : 0;
+        Run(host, "Sparring", "sparring_coach");
+        Assert.Single(host.FrontierBattles);
+        Assert.Contains("frontier save 0", host.Log);
+        Assert.True(StreakChallenge.IsPaused(host.Frontier, SparringRoom.Room("fire")));
+        Assert.Null(host.Facility);
+        // Back at the coach it goes on from the second match, and is put down once
+        Run(host, "Sparring", "sparring_coach");
+        Assert.Equal(2, host.FrontierBattles.Count);
+        Assert.False(StreakChallenge.IsPaused(host.Frontier, SparringRoom.Room("fire")));
+        Assert.Equal(2, host.Frontier.Facility(SparringRoom.Place, "fire", false).Best);
+    }
+
+    [Fact]
     public void TheSparringRoomsTrainersAreOfItsTypeAndEachTypeKeepsItsOwnRecord()
     {
         Assert.Equal(18, SparringRoom.Ways.Length);

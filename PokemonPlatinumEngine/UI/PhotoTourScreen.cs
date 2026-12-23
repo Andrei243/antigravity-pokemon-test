@@ -85,6 +85,8 @@ public sealed class PhotoTourScreen
         Total = 0;
         Cursor = FirstShown = 0;
         Kept = Taking = keepWanted = false;
+        // (nor does a press of the last ride's end wait for this one)
+        shoot = throwFruit = whistle = false;
         ticksSinceShot = 999;
     }
 

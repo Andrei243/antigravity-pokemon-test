@@ -1159,8 +1159,13 @@ public class BattleCastleTests
         host.Decide = (asked, _) => asked.Contains("Are you ready?") ? (++menus == 2 ? 2 : 0) : 0;
         host.Transcript.Clear();
         host.PlayerTile = (6, 9);
+        int saves = host.Log.Count(l => l == "frontier save 0");
         Play(host, runner, "BattleCastle", "SingleAttendant", "single_attendant");
         Assert.Equal((true, 3, 40, points), (host.Castle!.Resumed, host.Castle.Battle, host.Castle.Team.Members[2].CurrentHP, Points(host)));
+        // Saved as she takes it up, with nothing left to take up: a game closed in the middle of it finds its streak ended
+        // (found 2026-12-22: the save still held the challenge as it was put down, and a loss could be undone for ever)
+        Assert.Null(host.Frontier.Castle.Paused);
+        Assert.Equal((saves + 2, 255), (host.Log.Count(l => l == "frontier save 0"), host.Story.Var("VAR_BATTLE_CASTLE_LOBBY_LOAD_ACTION")));
         Assert.Equal("BattleCastleCorridor", LastWarp(host));
         PlayOn(host, runner);
         Assert.Equal(4, host.FrontierBattles.Count);

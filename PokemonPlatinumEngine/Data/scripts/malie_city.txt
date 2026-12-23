@@ -22,13 +22,13 @@ script Arrival
   say "Hey, before we go anywhere, let's battle! I've got a new Pokémon since the last time, and I want you to see it!"
   if starter "Rowlet" goto AgainstRowlet
   if starter "Litten" goto AgainstLitten
-  battle hau as "alola_hau_malie_2"
-  goto AfterBattle
-label AgainstRowlet
   battle hau as "alola_hau_malie_3"
   goto AfterBattle
-label AgainstLitten
+label AgainstRowlet
   battle hau as "alola_hau_malie_1"
+  goto AfterBattle
+label AgainstLitten
+  battle hau as "alola_hau_malie_2"
 label AfterBattle
   speaker "Hau"
   say "Whoa! Even with a Z-Move, you were faster than me. I'll catch up. Just you wait!"

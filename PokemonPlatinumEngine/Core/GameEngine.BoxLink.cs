@@ -15,7 +15,9 @@ public partial class GameEngine
     /// </summary>
     internal bool CanReachBoxes => !flow.Map.NoBoxLink && !flow.Safari.Active && !InBugContest
         // ... nor during Pal Park's Catching Show: its counter asked for six free places, which must still be there at its end
-        && flow.Pastimes.PalPark.Show == null;
+        && flow.Pastimes.PalPark.Show == null
+        // ... nor in the Battle Salon, with the team entered
+        && !TeamIsEntered;
 
     /// <summary>The start menu's BOXES: the PC's box screen over the field, as a script's PC opens it, or a refusal with the menu left up.</summary>
     private void OpenBoxesFromMenu()

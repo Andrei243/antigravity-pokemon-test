@@ -293,7 +293,10 @@ label Stay
   end
 # CanalaveCity_AskGoingToFullmoonIsland
 label ForMyBoy
+  # (one found elsewhere, as Unova's, wakes nobody before Cresselia has been met: found 2026-12-22)
+  if not flag FLAG_MET_CRESSELIA goto Across
   if item "Lunar Wing" goto TakeIt
+label Across
   ask "...You. You'd go to Fullmoon Island, for my boy?"
   if no goto Waiting
   say "His mother and I are counting on you! You're the only one who can bring him out of that nightmare."

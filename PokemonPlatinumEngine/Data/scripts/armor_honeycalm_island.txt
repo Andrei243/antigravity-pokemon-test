@@ -24,6 +24,7 @@ label Fought
   end
 label Felled
   text "The Vespiquen shrank back to its own size, straightened its skirts, and sat down."
+  if rule nocatching goto Honey
   choose "Throw a ball?" "Great Ball" "Ultra Ball" "Leave it its tree"
   if result == 0 goto Great
   if result == 1 goto Ultra

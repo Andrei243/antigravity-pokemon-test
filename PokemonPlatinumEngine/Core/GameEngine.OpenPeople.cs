@@ -107,6 +107,9 @@ public partial class GameEngine
         {
             p.SendHome();
             p.Held = false;
+            // Whoever a script hid or brought on is where the story has them again, as on the grid (Map.ForgetForced; found
+            // 2026-12-22: the forest's Zarude, back the next day, stayed away until the game was started again)
+            if (openNpcs.TryGetValue(p, out var forced)) forced.Forced = null;
             field.Map.Moved(p);
         }
         KeepTheOpenPeopleThere(field);

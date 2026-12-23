@@ -153,6 +153,28 @@ public class BattleHallTests
     }
 
     [Fact]
+    public void AStreakBelongsToItsSpeciesWhateverItsNumber()
+    {
+        // Carpathia's begin at 10,001, past what a count may be (found 2026-12-22: the Hall forgot whose streak it was)
+        var species = PokemonDatabase.Everyone().First(s => s.DexNumber > FrontierRecords.Most);
+        var records = new FrontierRecords();
+        var challenge = BattleHallChallenge.Begin(records, FrontierChallenge.Single, new[] { 0 });
+        challenge.EndRound(records, PartyOf(Mon(species.Name, 50)));
+        Assert.Equal(species.Name, BattleHallChallenge.StreakSpecies(records, FrontierChallenge.Single));
+    }
+
+    [Fact]
+    public void NobodyIsMetPastTheLevelTheEnteredBattlesAt()
+    {
+        // A copy goes in at 100 at most, so the Hall Matron's Pokémon, brought at the challenger's level, is 100 too
+        var challenge = BattleHallChallenge.Begin(new FrontierRecords(), FrontierChallenge.Single, new[] { 0 });
+        var party = PartyOf(Mon("Garchomp", 150));
+        Assert.Equal(100, challenge.TeamForBattle(party).Members[0].Level);
+        Assert.Equal(100, challenge.EnteredLevel(party));
+        Assert.Equal(64, challenge.EnteredLevel(PartyOf(Mon("Garchomp", 64))));
+    }
+
+    [Fact]
     public void WhenEveryTypeIsBeatenTenTimesTheyAllGoBackToTheirTenthRank()
     {
         // BattleHall_CapTypeRanks
@@ -998,8 +1020,13 @@ public class BattleHallTests
         // Spoken to again, she takes it up: the menu comes first; this time RETIRE
         host.Decide = (asked, _) => asked.Contains("Are you ready?") ? 2 : 0;
         host.Transcript.Clear();
+        int saves = host.Log.Count(l => l == "frontier save 0");
         Play(host, runner, "BattleHall", "SingleAttendant", "single_attendant");
         Assert.Equal((true, 3, 3), (host.Hall!.Resumed, host.Hall.Battle, host.Hall.Ranks[0]));
+        // Saved as she takes it up, with nothing left to take up: a game closed in the middle of it finds its streak ended
+        // (found 2026-12-22: the save still held the challenge as it was put down, and a loss could be undone for ever)
+        Assert.Null(host.Frontier.Hall.Paused);
+        Assert.Equal((saves + 2, 255), (host.Log.Count(l => l == "frontier save 0"), host.Story.Var("VAR_BATTLE_HALL_LOBBY_LOAD_ACTION")));
         Assert.Equal("BattleHallCorridor", LastWarp(host));
         PlayOn(host, runner);
         Assert.Equal(3, host.FrontierBattles.Count);

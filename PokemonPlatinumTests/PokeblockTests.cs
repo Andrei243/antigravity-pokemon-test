@@ -90,10 +90,13 @@ public class PokeblockTests
         var block = new Pokeblock(PokeblockColor.Red, 10, 0, 0, 0, 0, 30);
         Assert.True(Pokeblocks.WouldEat(p));
         Pokeblocks.Feed(block, p);
-        // The flavour's 10 and the nature's liking of it (10) on Cool; the others get the gain alone (10, held to 0 and up)
-        Assert.Equal(20, p.Cool);
-        Assert.Equal(10, p.Beauty);
+        // CalculatePokeblockEffectiveness: the flavour's 10 and a tenth more for a nature that likes it, on its own quality alone
+        Assert.Equal((11, 0, 0, 0, 0), (p.Cool, p.Beauty, p.Cute, p.Smart, p.Tough));
         Assert.Equal(30, p.Sheen);
+        // One it dislikes gives a tenth less (Lonely has no taste for sour), and one it doesn't care for all of it
+        Pokeblocks.Feed(new Pokeblock(PokeblockColor.Yellow, 0, 0, 0, 0, 25, 0), p);
+        Pokeblocks.Feed(new Pokeblock(PokeblockColor.Blue, 0, 12, 0, 0, 0, 0), p);
+        Assert.Equal((11, 12, 0, 0, 22), (p.Cool, p.Beauty, p.Cute, p.Smart, p.Tough));
         p.Sheen = Poffins.MaxCondition;
         Assert.False(Pokeblocks.WouldEat(p));
         p.Sheen = 0;

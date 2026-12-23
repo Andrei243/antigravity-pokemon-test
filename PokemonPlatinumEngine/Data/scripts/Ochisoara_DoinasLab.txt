@@ -94,7 +94,9 @@ label Country
 script Mara
   face mara_lab player
   speaker "Mara"
+  if not flag FLAG_CARPATHIA_PROFESSORS_GONE goto Lesson
   if flag CarpathiaHallOfFame goto Keeper
+label Lesson
   say "Did I do it right, the lesson? I practised on the professor's hat stand. It never ran away, though."
   end
 # After the Hall of Fame (plan 46 · CP27, the chapters' A-1): Mara keeps the lab
@@ -130,6 +132,7 @@ label Window
 # The professor's notes on the table (the chapters' A-1), read a page at a time once the Hall of Fame is behind the
 # player. The last page is what she wrote about Professor Sorescu
 script Notes
+  if not flag FLAG_CARPATHIA_PROFESSORS_GONE goto Working
   if not flag CarpathiaHallOfFame goto Working
   text "Professor Lupescu's notebooks lie open on the table, where she left them. The pen is still beside them."
   notes "doina"

@@ -1442,7 +1442,7 @@ The houses the areas of M5 and M6 still kept shut, on the original's plans: its 
 
 - **The team is entered on the team's own screen** (`PartyScreen.OpenToEnter`): each Pokémon chosen is numbered in its order, one that may not go in says so, and the button confirms once enough are in. The original's is a mode of its party menu with an ENTER and NO ENTRY menu on each Pokémon.
 - **RETIRE and REST are asked once**: answered no, the challenge goes on to the next battle, where the original goes back to its menu.
-- **A challenge put down** is saved in the lobby, which asks at once whether to go on with it; left for later, either counter's attendant takes it up again. The original closes the game there. A challenge whose Pokémon are no longer where and what they were (each in its place and of its species, `TowerPause.Species`) ends, since here one can walk away in between. A game closed in the middle of a challenge finds its streak ended, as the original's does.
+- **A challenge put down** is saved in the lobby, which asks at once whether to go on with it; left for later, either counter's attendant takes it up again. The original closes the game there. A challenge whose Pokémon are no longer where and what they were (each in its place and of its species, `TowerPause.Species`) ends, since here one can walk away in between. A game closed in the middle of a challenge finds its streak ended, as the original's does: a challenge taken up again is saved as under way before the player is shown in, at all five facilities, the streak house, the Battle Tree and the sparring room (since 2026-12-23; the save used to hold it as it was put down, so a loss could be undone).
 - **A trainer of a battle room says nothing**: the original's lines are its own text, and we have 300 trainers. The room says who steps up; the Tycoon has lines of ours.
 - **The Exchange Service Corner asks once**: a prize is chosen from a list and the talk ends (as the Game Corner's exchange does here); the original's counter stays open.
 - **The lifts' doors are doorways in the lobby's back wall** behind each booth, the attendant walking in ahead; the corridor's door is one of four, drawn on the game's own chance.
@@ -3522,7 +3522,8 @@ for the order alone) on variables of ours. What differs from Black 2, and why:
 - **Route 23** opens from the chasm's cave once the chapter there is over (its two guards gone), with Black 2's trainers, trees,
   boulders and balls and its two houses; Azelf, which waits there after the League, and the Shards' three things are plan 22 · U10's.
 - **N at the foot of Victory Road** steps out to meet the player at the head of the way up from Route 23 (Black 2's own trigger,
-  `VAR_UNOVA_N_VICTORY_ROAD`), says the League lies past Victory Road, gives HM05 (Black 2's item 424) and goes.
+  `VAR_UNOVA_N_VICTORY_ROAD`), says the League lies past Victory Road, gives Waterfall, which is HM07 by this game's machines (Black 2's item 424 is its HM05; ours was
+  Defog until 2026-12-23), and goes.
 - **The Badge Check Gates** are eight triggers of ours on Black 2's gate lines west along the road, taken in order by
   `VAR_UNOVA_BADGE_GATES` (0 to 8, the eight Badges in Unova's order; 9 once the last gate before the cave has said all eight are
   confirmed). Black 2 checks with its own variables, one to a gate, set by the area's arrival for each Badge held; a gate whose
@@ -5027,7 +5028,8 @@ a save that never ran it. What differs, and why:
   basement's ten trainers beaten, gives TM03 and registers him in Match Call, and calms the city for good (state 6).
 - **Sootopolis's spawn** names its own map (`RegionSpawn.Map`, written by the importer for a heal location off the
   overworld; Littleroot's two houses, the Southern Island and the Battle Frontier gain theirs the same way), and the town map
-  puts the city on the middle of Route 126's cells with a Fly spot. A white-out in Hoenn still wakes at home (plan 18 · W9).
+  puts the city on the middle of Route 126's cells with a Fly spot. A white-out in Hoenn wakes in the last Pokémon Center gone into
+  ("The seventeenth pass's rulings").
 - **Pacifidlog** is built as Raft (logs under straw-gold gable roofs; the style guide's row), its log walkways a deck of
   logs (`GbaCover.HoennRanges`). Its people talk; the Fan Club's younger brother's daily Return or Frustration (a reading of
   the lead's friendship by a script), the trader's trade, the Explosion tutor and Mirage Island wait for their sessions.
@@ -6184,7 +6186,8 @@ well above 100 ([the study](../plans/studies/W4-level-curve-study.md), option B)
   harness's `kanto`, `johto`, `hoenn` and `unova` modes stay as they were.
 - **Not yet**: the post-games of the later regions climb on past their Champions on the same line (Johto's Red, 88 in
   HeartGold, comes to 161), which a region's plan may bend with a third pair. The Battle Hall takes a Pokémon at its own
-  level and draws its foes to 100 at most: a Pokémon past 100 entered there is plan 06's to rule on.
+  level, 100 at most: one past it goes in at 100 and is met as one of 100 is, the Hall Matron's own among them (since
+  2026-12-23).
 - **The post-game and the caps** (plan 18 · W4b-1, design C of `docs/plans/decisions/W4b-levelling-the-world.md`, approved
   2026-10-26): each region's third pair puts its post-game's strongest trainer at `min(1.15 × its Champion, the next
   Champion − 2, 260)`: Kanto `[75, 120]`, Johto `[88, 156]` (Red), Hoenn `[78, 183]` (Steven), Unova `[80, 203]` (Kalos's
@@ -6315,9 +6318,10 @@ nothing back by harbour (W8 left out), and Fly back to any region already entere
   levels by themselves. It is seen as Fly's own flight and fade: no vessel, no dark screen, no line.
 - **Each region's place to come back to** (`SpawnLocations.VariableOf`): Sinnoh's is the original's `VAR_SPAWN_LOCATION`;
   every other region keeps its own (`VAR_SPAWN_LOCATION_KANTO`), set on going into one of its Pokémon Centers, so a
-  flight away and back leaves each region's as it was. Teleport goes to the region's own (its first spawn before any);
-  a white-out outside Sinnoh still wakes at the region's home, as plan 19 · K1 ruled. Nothing new is saved: the
-  regions entered, the towns' flags and the variables were already in the save, so no save version was raised.
+  flight away and back leaves each region's as it was. Teleport goes to the region's own (its first spawn before any),
+  and so does a white-out since 2026-12-23 ("The seventeenth pass's rulings"; until then it woke at the region's home, a
+  stand-in of plan 19 · K1's from before a region had a variable). Nothing new is saved: the regions entered, the towns'
+  flags and the variables were already in the save, so no save version was raised.
 
 ## The Bug-Catching Contest (2026-10-24, plan 15 · E5)
 
@@ -6869,9 +6873,11 @@ Emerald's `src/contest.c`, `contest_effect.c`, `contest_ai.c`, `contest_util.c`,
   spicy), every negative is counted and taken from the rest, the whole is scaled by the speed the arm reached
   (`maxRpm / 333 + 100`, in tenths), and the colour and feel are read from what is left. Two of one berry, or nothing
   left, or four negatives, make a **black** Pokéblock whose flavours are three of the five at 2. Feeding adds each
-  flavour's level to the quality it names and the feel to the sheen; the nature's likes and dislikes
-  (`gPokeblockFlavorCompatibilityTable`) add or take the same gain from every quality. A Pokémon whose sheen is full
-  eats no more; an Egg none. The case holds forty and is a key item.
+  flavour's level to the quality it names, and to no other, and the feel to the sheen
+  (`CalculatePokeblockEffectiveness`): of a block the nature likes on the whole (`gPokeblockFlavorCompatibilityTable`) the
+  flavour it likes gives a tenth more, rounded to the nearest, and of one it doesn't the flavour it dislikes a tenth less.
+  (Until 2026-12-23 the whole score was added to all five qualities, a guess from what the menus show.) A Pokémon whose
+  sheen is full eats no more; an Egg none. The case holds forty and is a key item.
 - **The blender** (`Models/BlenderGame.cs`): the arm turns at a speed that the player's presses raise and a miss
   lowers, 24 seconds at thirty frames a second; the others at the drum press by the generator they are handed, so a
   blend is the same given its berries and seed. Their berries are drawn from Cheri to Pomeg. Blending with friends
@@ -13141,8 +13147,8 @@ An idea from the tales of Kalos's Rhyhorn racing, which X and Y never let anyone
   places' files (the player's door, each town's Pokémon Center's door) once the town's first arrival's flag is set.
   Paldea's spawns now name their open map (`"map": "Paldea"`), `RegionMap.ForMap` finds an open map's region, the cell
   of a player in an open map is the chunk they stand in, and a town of an open map is reachable when its area is one of
-  the map's. **The open field has no start menu yet, so Fly can't be asked for in Paldea**: the map and its landings
-  wait for a way to open them (a question for the user: the original's flying taxi, or the start menu in the open field).
+  the map's. Fly and Teleport are used out in the open field from the start menu's party, wherever there is no rock
+  overhead ("The seventeenth pass's rulings").
 
 ## The Path of Legends, its first Titan (2026-11-14, plan 34 · PD4, its first session)
 
@@ -14709,3 +14715,43 @@ FIELD HELPERS an HM's move is needed by nobody, but the rule is the original's a
 - **A ride only a ride crosses**: a game saved on the Mamoswine in the middle of Route 17's drifts, or on Mudsdale on rough
   ground, wakes on its back; anywhere else a save made riding wakes on foot, as ruled.
 - **A battle suspended** keeps that it was met in the field, so a roamer caught in one taken up is caught, and one that ran is gone.
+
+## The seventeenth pass's rulings (2026-12-23)
+
+- **A loss in any region wakes in its last Pokémon Center** (`GameEngine.WhiteOutRoom`): the place kept by the region's own
+  variable (`SpawnLocations.VariableOf`), as every region's own game has it and as Teleport already did, and the region's first
+  place, home, before any. A door of an open region's Pokémon Center sets it as a grid's does (`NoteThePlaceToComeBackTo`). Where
+  the player stands is told by who is there and not by which place it is (`WakingSpot`): before a nurse, across her counter
+  where she has one; beside anyone else who heals (Mom, the Master Dojo's Honey), east of them as in Platinum or on whichever
+  side is free (New Bark Town's Mom has the table there). The Lumiose era and the hub, whose one place is a Pokémon Center,
+  woke the player beside the nurse, shut in behind her counter with no way out.
+- **Fly and Teleport out in an open region** ask the open map (`GameEngine.OpenSpot`): the sky, which rock within thirty metres
+  overhead takes away, and whether the area is one of the region's towns, where Teleport isn't used. Teleport lands where Fly
+  does, on the marker before the last Pokémon Center's door; where the map gives a place none (Kitakami's community center) on
+  the marker one comes out of its door by. Flying into an open region from another still waits (`Crossing.CanFly`).
+- **A save that couldn't be written is never told as one**: the panel closes on the game's notice, SAVE AND QUIT stays, and a
+  script's `frontier save` answers 0, after which no attendant says the game was saved.
+- **The Battle Salon leaves the team as it was entered** (`GameEngine.TeamIsEntered`): the start menu there has no Pokédex, Bag
+  or SAVE (`StartMenu_GetBattleTowerSalonHiddenOptions`) nor our own BOXES and CAMP, a Pokémon's menu its summary alone
+  (`GetContextMenuEntriesForPartyMon`), and nothing is saved there, by the menu, the window's button or the autosave.
+- **A run without the later mechanics is without them at the Frontier** and every place of its rules, for both sides.
+- **A move no Platinum contest knows** is shown in a Super Contest as a basic act in the quality of its type
+  (`ContestRules.Act`), as Hoenn's contests already had it: the modern rules teach such moves, and a Pokémon with two of them
+  had nothing to show and no way off the stage.
+- **A Rogue Mega is left by no way but its end**: no Poké Doll, no Teleport, Roar, Whirlwind, Dragon Tail or Circle Throw, of
+  either side's. A legendary that can't be run from (`nofleeing`) keeps Platinum's own rule, which refuses RUN alone.
+- **A Badge won out of its order sets no story back** (Kalos's Grant, Galar's Milo, Nessa, Kabu, Bea or Allister, Opal and
+  Circhester's Leader): each writes its step only below it. A save set back before finds its way again at the Tower of Mastery
+  (its Badges say how far it was) and on Galar's Route 9.
+- **What another region gave doesn't stand in for this one's**: the Battle Zone's roads open on coming ashore for whoever has
+  won the battle there and has the National Pokédex, wherever it was given; Professor Rowan hands over the Poké Radar once all
+  210 of Sinnoh are seen, where Professor Oak's visit can no longer be; and the sailor of Canalave City asks whether Cresselia
+  has been met, not only for a Lunar Wing in the bag (Unova's Strange House has one).
+- **Furtunaur lies down for a run that can never catch it** (`if rule nocatching "Furtunaur"`, `RunRules.NeverCatches`): no
+  catching at all, a Monotype whose type it hasn't, or a Nuzlocke under the gifts clause, where the meeting just had was its one
+  chance. It rose again for ever.
+- **Costel tells Făt-Frumos' tale** to whoever reached the ridge's end without hearing it at the stall, from the professor's
+  notes, as the chapters have it; and nobody at the two labs speaks of the professors as gone while they are there (the League
+  may be won before the ridge). So both professors' notes, and Nazdravan at the empty stall, who comes of having read them,
+  wait for the ridge (`FLAG_CARPATHIA_PROFESSORS_GONE`) as well as for the Hall of Fame.
+- **The sparring room's streak is rested and taken up again**, as its section said and its coach never offered.

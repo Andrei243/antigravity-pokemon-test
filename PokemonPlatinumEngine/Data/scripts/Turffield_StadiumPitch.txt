@@ -18,8 +18,9 @@ script Milo
   setflag FLAG_GALAR_DEFEATED_TURFFIELD_GYM
   defeat "galar_gym_trainer_wren"
   defeat "galar_gym_trainer_cole"
-  setvar VAR_GALAR_STORY 19
-  setflag FLAG_GALAR_HOP_ROUTE_5
+  # (won late, a Badge sets nothing back: found 2026-12-22, it shut Spikemuth's gate for good)
+  if var VAR_GALAR_STORY < 19 setvar VAR_GALAR_STORY 19
+  if var VAR_GALAR_STORY == 19 setflag FLAG_GALAR_HOP_ROUTE_5
   objective galarRoute5
   say "Hulbury's gym is next, down Route 5 by the sea. Nessa's Water types will put your team to the test!"
   endscene

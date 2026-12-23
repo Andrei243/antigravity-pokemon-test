@@ -153,6 +153,14 @@ public sealed record RunRules
     };
 
     /// <summary>
+    /// Whether the run leaves no way to catch a species a scene has just been fought for (<c>if rule nocatching "Furtunaur"</c>;
+    /// found 2026-12-22: the ridge's second fight started over for ever): no catching at all, a Monotype whose type isn't on it,
+    /// or a Nuzlocke under the gifts clause, where the meeting just had was the place's one chance.
+    /// </summary>
+    public bool NeverCatches(PokemonSpecies species) =>
+        NoCatching || Monotype is { } type && species.PrimaryType != type && species.SecondaryType != type || Nuzlocke && GiftsCount;
+
+    /// <summary>
     /// Whether a Pokémon may be carried in the team under the run's Monotype (plan 13 · V5): one of the type, or of the
     /// line of the player's starter, which is exempt (it is given before any type could be chosen for). Anything under
     /// no Monotype.

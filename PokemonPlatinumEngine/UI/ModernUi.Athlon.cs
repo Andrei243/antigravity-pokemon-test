@@ -181,8 +181,8 @@ internal static partial class ModernUi
             var p = screen.Members[i];
             var row = RowRect(list, i);
             bool on = i == screen.Cursor;
-            var ink = ListRow(row, on, p.DisplayName, enabled: !p.IsEgg);
-            RowIcon(row, PixelArtGenerator.IconOf(p), 1f, on, faded: p.IsEgg);
+            var ink = ListRow(row, on, p.DisplayName, enabled: AthlonScreen.MayRun(p));
+            RowIcon(row, PixelArtGenerator.IconOf(p), 1f, on, faded: !AthlonScreen.MayRun(p));
             int place = screen.Chosen.ToList().IndexOf(i);
             if (place >= 0)
             {

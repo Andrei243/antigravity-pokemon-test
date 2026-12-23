@@ -199,6 +199,9 @@ public class NPC
     // Special Interactions
     public bool IsStarterBriefcase { get; set; } = false;
     public bool IsHealingNurse { get; set; } = false;
+
+    /// <summary>Whether they have a nurse's look: of those who heal, the ones spoken to from before them (Mom and the like are sat beside).</summary>
+    public bool IsNurse => string.Equals(NpcType, "Nurse", System.StringComparison.OrdinalIgnoreCase);
     public bool IsPokeMartClerk { get; set; } = false;
     public bool IsPCTerminal { get; set; } = false;
 

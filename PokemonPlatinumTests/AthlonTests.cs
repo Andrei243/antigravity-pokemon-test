@@ -355,6 +355,11 @@ public class AthlonTests
         screen.Move(0, 1);
         screen.Confirm();
         Assert.Empty(screen.Chosen);
+        // Nor can a locked heart, which the clerk counts out as he does an Egg (found 2026-12-22: the choice let it in)
+        team.Members[2].Lock = HeartLock.Locked("lock_test");
+        screen.Move(0, 1);
+        screen.Confirm();
+        Assert.Empty(screen.Chosen);
         screen.Cancel();
         Assert.Equal(AthlonPhase.Courses, screen.Phase);
         screen.Cancel();

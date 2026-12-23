@@ -314,7 +314,8 @@ public sealed partial class BattleCore
         {
             Does = (b, use) =>
             {
-                if (b.IsTrainerBattle || !b.IsSingle || b.TrapOn(use.User, forRunning: true) != null)
+                // (a Rogue Mega neither flees nor is fled from, whoever's move it is)
+                if (b.IsTrainerBattle || b.IsRogue || !b.IsSingle || b.TrapOn(use.User, forRunning: true) != null)
                 {
                     b.Fails();
                     return;
@@ -1043,7 +1044,7 @@ public sealed partial class BattleCore
                 Say(Text.Of("battle.anchoredItselfWithIts", ("target", t.Name)));
                 return false;
             }
-            if (!IsTrainerBattle && !IsSingle) return Fails();
+            if (!IsTrainerBattle && (!IsSingle || IsRogue)) return Fails();
 
             int mine = user.Pokemon!.Level, theirs = t.Pokemon!.Level;
             bool moves = mine >= theirs || (rng.Roll(RollKind.Whirlwind, 256) * (mine + theirs) >> 8) + 1 > theirs / 4;

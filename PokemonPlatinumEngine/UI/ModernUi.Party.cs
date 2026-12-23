@@ -393,10 +393,10 @@ internal static partial class ModernUi
             }
             if (contest)
             {
-                var quality = move.Data.Contest;
+                var quality = Models.SuperContests.ContestRules.Act(move.Data);
                 UiFonts.DrawCentered(Words.Category(move.Category), row.X + 190, cy + 22, 18, Muted, UiWeight.Black);
-                UiFonts.DrawCentered(quality != null ? Text.Of($"condition.quality.{quality.Type}") : "—", moves.X + 664, cy, 30, Ink, UiWeight.Black);
-                int hearts = quality?.Hearts ?? 0;
+                UiFonts.DrawCentered(Text.Of($"condition.quality.{quality.Type}"), moves.X + 664, cy, 30, Ink, UiWeight.Black);
+                int hearts = quality.Hearts;
                 for (int h = 0; h < 3; h++)
                     MarkShape(new Vector2(moves.X + moves.Width - 44 - 26 - (2 - h) * 52, cy), 40, 3, h < hearts ? Red : Rule);
                 continue;
@@ -418,8 +418,8 @@ internal static partial class ModernUi
         UiFonts.Draw(move.DisplayName, r.X + 44, r.Y + 34, 44, Ink, UiWeight.Black);
         if (contest)
         {
-            var quality = move.Data.Contest;
-            string line = quality == null ? Text.Of("summary.contest.noContest") : Text.Of($"summary.contest.effect.{quality.Effect}");
+            var quality = Models.SuperContests.ContestRules.Act(move.Data);
+            string line = Text.Of($"summary.contest.effect.{quality.Effect}");
             DrawWrapped(line, r.X + 44, r.Y + 112, r.Width - 88, 32, Ink, 44, UiWeight.ExtraBold);
             return;
         }

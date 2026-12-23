@@ -30385,17 +30385,17 @@ way 0
   Hau> Whoa! Even with a Z-Move, you were faster than me. I'll catch up. Just you wait!
   Prof. Kukui> Woo! That's what I like to see. Off you go, then. I'll be in my lab, taking Z-Moves on the chin.
   * scene malie_city.Malie City
-  * battle alola_hau_malie_2 Won
+  * battle alola_hau_malie_3 Won
   * endscene
   + FLAG_ALOLA_AT_MALIE
   + FLAG_ALOLA_MALIE_HAU_DONE
   + FLAG_ALOLA_MALIE_KUKUI_DONE
   = VAR_ALOLA_STORY 0 -> 42
   = VAR_OBJECTIVE 0 -> 652
-  + beaten alola_hau_malie_2
+  + beaten alola_hau_malie_3
   + seen malie_city.Malie City
 way 1, from answer 1
-  * battle alola_hau_malie_2 Lost
+  * battle alola_hau_malie_3 Lost
   * scene over, unseen
   + FLAG_ALOLA_AT_MALIE
 === malie_city.Ferry
@@ -44844,8 +44844,8 @@ way -
   N> You came. I knew you would.
   N> The Pokémon League lies past Victory Road. The road is long, and the Pokémon on it are strong.
   N> Take this. Parts of the new road can only be climbed with Waterfall.
-  > Lucas received the HM05!
-  > HM05 holds the move Defog.
+  > Lucas received the HM07!
+  > HM07 holds the move Waterfall.
   > Lucas put it away in the TMs & HMs pocket.
   N> You and your Pokémon... I believe you will reach the League, and find there the truth of what you are to one another.
   N> That is what I see ahead for you. Farewell.

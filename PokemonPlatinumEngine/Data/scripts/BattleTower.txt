@@ -140,7 +140,7 @@ script GoUp
   if no goto NoSave
   call Prepare
   frontier save
-  text "{player} saved the game."
+  if result == 1 text "{player} saved the game."
   tower enter
   say "Thank you. Let me show you the way."
   return
@@ -275,8 +275,8 @@ script GoldPrint
   return
 
 script Record
-  text "The result is being recorded. {player} saved the game."
   frontier save
+  if result == 1 text "The result is being recorded. {player} saved the game."
   return
 
 
@@ -308,8 +308,8 @@ script Paused
   speaker "Attendant"
   tower paused
   if result == 0 goto Nothing
-  text "{player} saved the game."
   frontier save
+  if result == 1 text "{player} saved the game."
   ask "Your challenge is waiting where you put it down. Would you like to go on with it now?"
   if no goto Later
   tower resume
@@ -319,6 +319,8 @@ script Paused
   setvar VAR_BATTLE_TOWER_ELEVATOR_LOAD_ACTION 1
   tower mode
   if result == 2 setvar VAR_BATTLE_TOWER_ELEVATOR_LOAD_ACTION 2
+  # Saved as under way (the original saves here too): a game closed in the middle of it finds its streak ended
+  frontier save
   say "Then let me show you the way."
   warp "BattleTowerElevator" 3 6 up
   end

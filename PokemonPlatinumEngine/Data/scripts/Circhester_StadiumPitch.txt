@@ -60,7 +60,7 @@ script AfterTheBadge
   defeat "galar_gym_trainer_tomos"
   clearflag FLAG_GALAR_HOP_CIRCHESTER
   clearflag FLAG_GALAR_SONIA_CIRCHESTER
-  setvar VAR_GALAR_STORY 32
+  if var VAR_GALAR_STORY < 32 setvar VAR_GALAR_STORY 32
   objective galarBike
   text "Six badges. Route 9 runs west of the town, along the shore of Circhester Bay."
   return

@@ -45,8 +45,11 @@ public class StartMenu
     /// <summary>Whether the menu has REQUESTS (plan 12 · Q21): the options' row is on and an errand is known (or the area's checklist is on, whose THIS AREA tab is on the page); after the player's card.</summary>
     public bool HasRequests { get; set; }
 
+    /// <summary>Whether the team stands entered in the Battle Salon: no Pokédex, no Bag, no SAVE (the original's), nor BOXES or CAMP, which are ours.</summary>
+    public bool TeamEntered { get; set; }
+
     /// <summary>The entries the menu shows now, in order.</summary>
-    private Entry[] Shown => Entries.Where(e => (e != Entry.Pokedex || HasPokedex) && (e != Entry.Pokemon || HasPokemon) && (e != Entry.Boxes || HasBoxes && HasPokemon) && (e != Entry.Camp || HasCamp && HasPokemon) && (e != Entry.Pokegear || HasPokegear) && (e != Entry.PokeNav || HasPokeNav) && (e != Entry.Phone || HasPhone) && (e != Entry.Requests || HasRequests)).ToArray();
+    private Entry[] Shown => Entries.Where(e => (!TeamEntered || e is not (Entry.Pokedex or Entry.Bag or Entry.Save or Entry.Boxes or Entry.Camp)) && (e != Entry.Pokedex || HasPokedex) && (e != Entry.Pokemon || HasPokemon) && (e != Entry.Boxes || HasBoxes && HasPokemon) && (e != Entry.Camp || HasCamp && HasPokemon) && (e != Entry.Pokegear || HasPokegear) && (e != Entry.PokeNav || HasPokeNav) && (e != Entry.Phone || HasPhone) && (e != Entry.Requests || HasRequests)).ToArray();
 
     /// <summary>The answers to "Quit the game?", in button order; the first (staying) is highlighted when it opens.</summary>
     public static string[] QuitAnswers => new[] { Text.Of("start.quit.keepPlaying"), Text.Of("start.quit.saveAndQuit"), Text.Of("start.quit.quit") };

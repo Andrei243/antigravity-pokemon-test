@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1946 | 1883 | 63 | 1 | 0 |
-| Scripts (`script:`) | 15552 | 14942 | 610 | 18 | 36 |
+| Scripts (`script:`) | 15561 | 14950 | 611 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 25960 | 25245 | 715 | 23 | 36 |
+| **All** | 25969 | 25253 | 716 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -22,7 +22,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | What | Lines |
 |---|---|
 | a Pokémon's cry | 270 |
-| a question's answers | 1367 |
+| a question's answers | 1368 |
 | a sign | 1822 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 337 |
@@ -64,7 +64,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `mom` | 175 | 4 |
 | `look:man (any)` | 164 | 9 |
 | `class:youngster (any)` | 162 | 0 |
-| `rowan` | 156 | 6 |
+| `rowan` | 158 | 6 |
 | `class:lass (any)` | 154 | 0 |
 | `class:picnicker (any)` | 140 | 0 |
 | `look:woman (any)` | 138 | 14 |

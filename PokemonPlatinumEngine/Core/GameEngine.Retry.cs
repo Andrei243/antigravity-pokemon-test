@@ -153,6 +153,8 @@ public partial class GameEngine
             if (ItemDatabase.Get(item.ItemName) is { } data) flow.Bag.AddItem(data, item.Quantity);
         foreach (var (pocketName, orderName) in snapshot.BagOrder)
             if (Enum.TryParse<ItemPocket>(pocketName, out var pocket) && Enum.TryParse<BagOrder>(orderName, out var order)) flow.Bag.SetOrder(pocket, order);
+        // The machines had before and used up since, which the TM maker lists (plan 39 · CR4): the bag forgot them as it was emptied
+        flow.Bag.NoteMachinesHad(snapshot.MachinesHad);
         flow.Money = snapshot.Money;
     }
 
@@ -184,6 +186,7 @@ public partial class GameEngine
             TrainerPeople = flow.BattleTrainers.Select(n => n.Key).OfType<string>().ToList(),
             Hooked = battleHooked,
             Field = flow.FieldEncounter,
+            InSight = metInSight,
             OpenRoamer = openRoamerMet >= 0 ? openRoamerMet : null,
             Restrictions = setup.Restrictions,
             Foe = ShownFoe(file)
@@ -300,6 +303,8 @@ public partial class GameEngine
         };
         AwaitModels(PrepareModels(setup.WildPokemon.Concat(setup.Trainers.SelectMany(t => t.Party.Members))
             .Concat(setup.Partner?.Party.Members ?? Enumerable.Empty<Pokemon>())));
+        // The professors' Pokémon's words not said yet (plan 46 · CP25b)
+        setup.BeastWords = BeastWordsFor(setup);
         battleSetup = setup;
         battleSnapshot = suspension.Save;
         battleHooked = suspension.Hooked;
@@ -315,6 +320,7 @@ public partial class GameEngine
         flow.Battle = keptFor = battle;
         // Met in the field still, so whoever waits to hear how it ends does (found 2026-12-22)
         flow.FieldEncounter = suspension.Field;
+        metInSight = suspension.InSight;
         openRoamerMet = suspension.OpenRoamer ?? -1;
         flow.BattleTrainers.Clear();
         foreach (var key in suspension.TrainerPeople)
@@ -323,6 +329,8 @@ public partial class GameEngine
         if (setup.Trainers.Count > 0) AudioManager.PlayMusic(MusicDirector.BattleRole(setup.Trainers.Select(t => t.TrainerClass)), immediate: true);
         else if (setup.WildPokemon.Count > 0) AudioManager.PlayWildBattleMusic(setup.WildPokemon[0].Species);
         if (suspension.Hooked) battleRenderer.SetArena(BattleArena.Water, trees: flow.Map.TreesAt(flow.Player.GridX, flow.Player.GridY));
+        // (in an open map the stage of the ground under the player, as the battle began on: plan 32 · OW7)
+        else if (flow.Open is { } open) battleRenderer.SetArena(ArenaOf(OpenTerrainHere(open)));
         else battleRenderer.SetArena(flow.Map, flow.Player.GridX, flow.Player.GridY);
         flow.OpenOn(GameState.Battle);
         Log.Info($"The battle against {file.Foe} was taken up from slot {slot}, {file.Answers.Count} answers played back.");

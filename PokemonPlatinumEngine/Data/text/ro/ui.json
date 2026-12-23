@@ -733,6 +733,7 @@
     "boxes": "CUTII",
     "camp": "TABĂRĂ",
     "noBoxLink": "Cutiile nu pot fi deschise de aici.",
+    "notWhileEntered": "Nu se poate cât timp o provocare este în curs.",
     "bag": "RUCSAC",
     "pokegear": "POKéGEAR",
     "pokenav": "POKéNAV",
@@ -1966,7 +1967,6 @@
     "contest": {
       "appeal": "FARMEC",
       "stat": "CALITATE",
-      "noContest": "Această mișcare nu are rând pe scena concursului.",
       "effect": {
         "None": "Nimic aparte: își aduce inimile și atât.",
         "FirstNextTurn": "Îl lasă pe interpret să intre primul în runda următoare.",

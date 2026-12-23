@@ -324,7 +324,9 @@ public partial class GameEngine
     {
         var user = index >= 0 ? flow.Party.Members[index] : FieldHelp.HelperFor(move, flow.Story, Here.Id); // index -1: a wild helper (plan 12 · Q18), or a ride (plan 23 · Z5)
         var walker = new Walker(flow.Player.Mode, flow.Player.HeightOn(flow.Map), Moves: flow.Player.Moves);
-        var spot = FieldMoveRules.SpotOf(flow.Map, flow.Player.GridX, flow.Player.GridY, flow.Player.Facing, walker) with { Partner = partner != null };
+        // (out in an open map the open map's own spot: the grid's tile is the last room's, from which nobody flies)
+        var spot = flow.Open is { } open ? OpenSpot(open)
+            : FieldMoveRules.SpotOf(flow.Map, flow.Player.GridX, flow.Player.GridY, flow.Player.Facing, walker) with { Partner = partner != null };
         var error = FieldMoveRules.Check(move, spot, flow.Story);
         // Dig needs a way out to lead to, and Fly a place on the region's map that is open to fly to
         // (in any region Fly can reach from here, plan 18 · W9)
@@ -351,6 +353,12 @@ public partial class GameEngine
             return;
         }
         flow.State = GameState.Overworld;
+        // (nothing of the last room's stands in front of someone out in an open map)
+        if (flow.Open != null)
+        {
+            StartScript(FieldScripts.FromMenu(move)!, pokemon: user);
+            return;
+        }
         // A puzzle of the place that this move works where the player stands (plan 21 · H12, part a) is the place's own script
         if (spot.Braille == move && flow.Map.BrailleSpots.TryGetValue((flow.Player.GridX, flow.Player.GridY), out var puzzle))
         {
@@ -374,9 +382,17 @@ public partial class GameEngine
     {
         if (IsRegionsOutdoors(flow.Map.Name) && !IsRegionsOutdoors(warp.TargetMap))
             flow.ExitSpot = new MapSpot(flow.Map.Name, flow.Player.GridX, flow.Player.GridY + (flow.Player.Facing == Direction.Up ? 1 : 0), flow.Player.Facing);
-        // (in its own region: a Pokémon Center of Kanto is Kanto's place to come back to, plan 18 · W9)
-        if (SpawnLocations.OfRoomAnywhere(warp.TargetMap) is { } center)
-            flow.Story.SetVar(SpawnLocations.VariableOf(RegionDatabase.RegionOfMap(warp.TargetMap)?.Id), center.Id);
+        NoteThePlaceToComeBackTo(warp.TargetMap);
+    }
+
+    /// <summary>
+    /// A room gone into by its door is its region's place to come back to, where it is one of the region's (a Pokémon Center
+    /// of Kanto is Kanto's, plan 18 · W9): what Teleport and a loss go by.
+    /// </summary>
+    internal void NoteThePlaceToComeBackTo(string room)
+    {
+        if (SpawnLocations.OfRoomAnywhere(room) is { } center)
+            flow.Story.SetVar(SpawnLocations.VariableOf(RegionDatabase.RegionOfMap(room)?.Id), center.Id);
     }
 
     /// <summary>
@@ -1183,6 +1199,8 @@ public partial class GameEngine
         {
             who.Forced = visible;
             game.flow.Map.ApplyPresence(game.flow.Story.Has);
+            // (an open map's people are told at the next frame, as when the story moves)
+            game.openPresenceMap = null;
         }
 
         public void Walk(NPC? who, IReadOnlyList<ScriptStep> steps, bool fast)
@@ -1822,6 +1840,13 @@ public partial class GameEngine
             game.flow.Player.SetMode(TravelMode.OnFoot);
             // So does Teleport (FieldSystem_SetTeleportFlags)
             Roamers.Scatter(game.flow.Encounters, game.fieldRandom);
+            // ...before the door of an open map's Pokémon Center (or whatever room heals there), which no tile names
+            if (game.OpenMapNamed(town.Map) is { } outside)
+            {
+                if (game.OpenLandingBefore(outside, town) is not { } marker) return false;
+                game.StartTransition(GameState.Overworld, () => game.ArriveInTheOpen(outside, marker));
+                return true;
+            }
             game.WarpTo(town.Map, town.X, town.Y, Direction.Down);
             return true;
         }

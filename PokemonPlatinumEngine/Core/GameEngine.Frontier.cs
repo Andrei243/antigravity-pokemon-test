@@ -135,7 +135,7 @@ public partial class GameEngine
                 showBattlePoints = number != 0;
                 return flow.Frontier.BattlePoints;
             case "save":
-                SaveCurrentGame(quiet: true);
+                if (!SaveCurrentGame(quiet: true)) return 0;
                 AudioManager.PlaySound("save");
                 return 1;
             case "journal":
@@ -209,7 +209,7 @@ public partial class GameEngine
     /// A battle of the Battle Frontier (<c>FieldBattleDTO_NewBattleTower</c>): the team is the battle's own, the foes
     /// are the trainers made for it, the ground is the Frontier's own, and nothing is won, lost or learnt by it.
     /// </summary>
-    private void StartFrontierBattle(Party team, IReadOnlyList<Trainer> foes, Trainer? beside, bool doubles, FrontierConditions? conditions = null)
+    internal void StartFrontierBattle(Party team, IReadOnlyList<Trainer> foes, Trainer? beside, bool doubles, FrontierConditions? conditions = null)
     {
         EndRadarChain();
         flow.ScriptOutcome = BattleOutcome.None;
@@ -246,6 +246,9 @@ public partial class GameEngine
                 Trainers = trainers,
                 WildPokemon = wild,
                 Partner = beside,
+                // A run without the later mechanics is without them here too, for both sides (plan 06 · R30; found 2026-12-22).
+                // Its other terms have nothing to refuse: no bag, no ball, and RUN is the question that gives the match up
+                Restrictions = flow.Run.NoLaterMechanics ? new RunTerms(NoLaterMechanics: true) : null,
                 // FRIEND AS PARTNER (plan 13 · V20) plays a Frontier partner where it is on (plan 37 · FC3: the partners' tree's Multi room)
                 FriendPartner = Settings.Coop && beside != null,
                 Frontier = true,
@@ -275,6 +278,17 @@ public partial class GameEngine
             flow.BattleTrainers.Clear();
         }, SceneTransition.ForBattle(meeting));
     }
+
+    internal const string BattleSalon = "BattleTowerBattleSalon";
+
+    /// <summary>
+    /// Whether the player walks about with a team already entered: in the Battle Tower's salon, where a partner is looked for
+    /// between the counter's check and the lift. What goes in is the places of the team, so the menus there leave the team as
+    /// it stands and nothing is saved, as the original's do (<c>StartMenu_GetBattleTowerSalonHiddenOptions</c>: no Pokédex,
+    /// Bag or SAVE; <c>GetContextMenuEntriesForPartyMon</c>: a Pokémon's summary alone). Found 2026-12-22: a Mewtwo moved
+    /// into an entered place was let into battle, and a team put in another order went in with the wrong Pokémon.
+    /// </summary>
+    internal bool TeamIsEntered => flow.Tower != null && flow.Open == null && flow.Map.Name == BattleSalon;
 
     /// <summary>
     /// A Frontier battle is over: the script that started it hears how it went, and the field comes back. No money,

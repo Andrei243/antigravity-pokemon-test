@@ -290,8 +290,16 @@ public sealed class BattleHallChallenge
 
     // ------------------------------------------------------------------ the level
 
-    /// <summary><c>BattleHall_GetHighestLevelInParty</c>: the level of the Pokémon entered, the higher of the two in a Double challenge.</summary>
-    public int EnteredLevel(Party party) => Slots.Where(s => s >= 0 && s < party.Count).Select(s => party.Members[s].Level).DefaultIfEmpty(MinLevel).Max();
+    /// <summary>The most a Pokémon battles at here, whatever its own level: the Hall's own game knows no level past it.</summary>
+    public const int HighestLevel = 100;
+
+    /// <summary>
+    /// <c>BattleHall_GetHighestLevelInParty</c>: the level of the Pokémon entered, the higher of the two in a Double challenge,
+    /// as it goes into battle: one past 100 battles at 100, so its opponents are drawn for 100 too (found 2026-12-22: the Hall
+    /// Matron's came at the full level, 150 against 100).
+    /// </summary>
+    public int EnteredLevel(Party party) =>
+        Math.Min(HighestLevel, Slots.Where(s => s >= 0 && s < party.Count).Select(s => party.Members[s].Level).DefaultIfEmpty(MinLevel).Max());
 
     /// <summary>
     /// The square root of a whole number in the console's fixed point, twelve bits after the point
@@ -607,7 +615,7 @@ public sealed class BattleHallChallenge
             records.SetRunning(FrontierFacility.Hall, (int)Way, RoundWon);
         }
         for (int cell = 0; cell < RankSlots; cell++) SaveRank(records, Way, cell, Ranks[cell]);
-        records.Set(LatestSpeciesStat(Way), SpeciesOf(party)?.DexNumber ?? 0);
+        records.SetSpecies(LatestSpeciesStat(Way), SpeciesOf(party)?.DexNumber ?? 0);
     }
 
     private PokemonSpecies? SpeciesOf(Party party) => Slots.Count > 0 && Slots[0] >= 0 && Slots[0] < party.Count ? party.Members[Slots[0]].Species : null;

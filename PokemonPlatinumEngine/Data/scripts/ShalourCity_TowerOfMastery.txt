@@ -15,6 +15,7 @@ script Guru
   speaker "Gurkinn"
   if var VAR_KALOS_STORY >= 22 goto After
   if var VAR_KALOS_STORY == 21 goto Mastery
+  if badge rumble goto Back
   if var VAR_KALOS_STORY == 20 goto Waiting
   if var VAR_KALOS_STORY == 19 goto First
   say "Welcome to the Tower of Mastery. Look around as long as you like, young Trainer. The statue has stood here a very long time."
@@ -85,6 +86,26 @@ label After
 label Owed
   call Surf
   end
+# A save whose count Grant set back with Korrina's Badge already won (until 2026-12-22): up to where its Badges have it
+label Back
+  if flag FLAG_KALOS_RECEIVED_HM03 goto Further
+  setvar VAR_KALOS_STORY 21
+  clearflag FLAG_KALOS_HIDE_KORRINA_TOWER
+  show korrina
+  goto Mastery
+label Further
+  setvar VAR_KALOS_STORY 22
+  if badge plant setvar VAR_KALOS_STORY 23
+  if flag FLAG_KALOS_HIDE_ALIANA_PLANT setvar VAR_KALOS_STORY 24
+  if badge voltage setvar VAR_KALOS_STORY 25
+  if badge fairy setvar VAR_KALOS_STORY 26
+  if not badge psychic goto After
+  setvar VAR_KALOS_STORY 27
+  if not flag FLAG_KALOS_HIDE_LYSANDRE_LABS goto After
+  setvar VAR_KALOS_STORY 28
+  if flag FLAG_KALOS_XERNEAS_MET setvar VAR_KALOS_STORY 29
+  if badge iceberg setvar VAR_KALOS_STORY 30
+  goto After
 
 # Plan 23, Kalos's water: HM03 Surf, which X and Y hand over in Shalour City once the Rumble Badge and the Key Stone are
 # the player's (the neighbour gives it there; here the guru does, the neighbour being on the road ahead: rulings,

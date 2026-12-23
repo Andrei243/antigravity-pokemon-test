@@ -18,7 +18,9 @@ script OnEnter
 script Ferry
   face self player
   # FullmoonIsland_ThatsTheLunarWing: he sails back at once for whoever carries it
+  if not flag FLAG_MET_CRESSELIA goto Quiet
   if item "Lunar Wing" goto Wing
+label Quiet
   ask "Seen all you came to see? Shall we sail back to Canalave City?"
   if no goto Stay
   say "Aye, aye! Anchors aweigh!"

@@ -46,10 +46,23 @@ Pokémon lost for good (moved between saves and thrown away by Pal Park): the re
 A sixteenth pass the same day, with three agents reading, mended some thirty more, most of them out in the open regions,
 whose frame had left out what the grid's does (a scene skipped there froze the game), and one that no roamer could be caught by: it fled before a ball was thrown: the report's 4.25 to 4.35. Four
 questions came of it, section 1's.
+A seventeenth pass on 2026-12-23, with four agents reading, mended some thirty-five more, seven of which could lock a save or a
+region's story for good (a loss in the Lumiose era, Grant and Milo beaten late, the Battle Zone's roads, the Lunar Wing, Furtunaur's
+second fight, a contest with nothing to show): the report's 4.36 to 4.44. Three questions and section 2's list came of it.
 
 ## 1. Wants your ruling or your acceptance
 
 Each of these was read and is true; what the game should do is yours to say.
+
+Three from the seventeenth pass (2026-12-23):
+
+- **One starter for the whole journey.** A game keeps the last starter chosen (rulings, "One choice of starter, the last made"),
+  so a Champion of Sinnoh who then chose Bulbasaur is given all three of Rowan's, meets the rival's Turtwig team at the Survival
+  Area, and can be left with no partner against Ingo and Emmet. A starter kept for each region would mend it. Yes?
+- **The Trainer Hill and the Trainer Tower under a Nuzlocke.** They are climbed with your own Pokémon and nobody who falls there is
+  buried; the lobby heals them. Buried, or safe?
+- **Two of a species at the Leaders' round and Nimbasa's Battle Institute.** Every other desk refuses two of a species or two
+  holding the same item; these two never check. Meant?
 
 Four from the sixteenth pass (2026-12-22):
 
@@ -69,6 +82,17 @@ on that day: a Champion of any region is obeyed everywhere, and the side regions
 
 - section 5 (all four: GivePokemon, fly/teleport/escape, defeat, a trade in HeadlessScriptHost). Only `defeat` was read (it is as the lead says; the headless host has only the one map a test hands it). The mend moves rules out of the game's host into something both hosts call and rewrites scripts.txt: a session of its own.
 
+
+- **Flags with one name in two regions** (the seventeenth pass, each read and true). `FLAG_GOT_TOGEPI_EGG` is Kanto's Five Island's
+  and Johto's Violet City's: the first Egg taken loses the other for good. `FLAG_HIDE_ROUTE_12_SNORLAX` is FireRed's Route 12's and
+  HeartGold's: walking onto the second brings the first's Snorlax back across its road. `FLAG_GOT_HM01` to `03` make three people of
+  Johto thank a Champion of Kanto for what they haven't done. Johto's need names of their own and a step of `StoryMigration`.
+- **Clay's TM78 and Drayden's TM82** are Captivate and Sleep Talk by this game's machines, and their words describe Bulldoze and
+  Dragon Tail.
+- **A record begun by a species that evolves while its challenge rests** is never offered the battles already won.
+- **Smaller leads of the seventeenth pass, not traced to their end**: a fourth stage show takes back a fan's gift not yet collected;
+  Kubfu gone between two of the Isle of Armor's steps might stop its story; Doina and Ilie still answer the phone after the ridge;
+  `begin` at the streak house and the Battle Tree saves nothing, as the five facilities' desks do.
 
 ## 3. Not reached, or could not be read
 

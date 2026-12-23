@@ -112,6 +112,9 @@ public partial class GameEngine
     private void GoThroughADoor(OpenField field, OpenDoor door)
     {
         var room = RoomNamed(door.Room);
+        // A Pokémon Center gone into is the place to come back to, as a grid's door makes it (found 2026-12-22: no open
+        // region ever had one but home)
+        NoteThePlaceToComeBackTo(room.Name);
         AudioManager.PlaySound("door_open");
         PlayAreaMusic(room, door.RoomX, door.RoomY);
         StartTransition(GameState.Overworld, () =>
@@ -170,6 +173,33 @@ public partial class GameEngine
     /// <summary>The marker Fly lands on in an open map for a spawn location, as its region's map names it; null where it names none or the map lacks it.</summary>
     internal static (OpenMap Map, OpenMarker Marker)? FlyLandingIn(OpenMap open, RegionMap? region, int spawn) =>
         region?.FlyMarkerOf(spawn) is { } name && open.Marker(name) is { } marker ? (open, marker) : null;
+
+    /// <summary>
+    /// Where a town of an open map is come back to: Fly's marker for it, or where the map gives it none (Kitakami's community
+    /// center) the marker one comes out of its room by; null where neither is there.
+    /// </summary>
+    internal OpenMarker? OpenLandingBefore(OpenMap open, SpawnLocation town) =>
+        OpenFlyLanding(town)?.Marker
+        ?? (open.Doors.FirstOrDefault(d => string.Equals(d.Room, town.Room, StringComparison.OrdinalIgnoreCase)) is { } door ? open.Marker(door.Out) : null);
+
+    /// <summary>
+    /// What a field move chosen in the party menu finds in an open map (found 2026-12-22: the grid's tile was asked, which is
+    /// the last room's, so Fly was refused everywhere in Galar, Paldea and Carpathia): the open sky, which Fly and Teleport
+    /// ask for and rock overhead takes away; a town, where Teleport isn't used; and none of the grid's trees, boulders and
+    /// waters, whose moves have nothing to do here.
+    /// </summary>
+    internal FieldSpot OpenSpot(OpenField field)
+    {
+        string? area = field.Map.AreaAt(field.Player.Pos)?.Key;
+        string region = FieldRegion.Id;
+        return new FieldSpot
+        {
+            FlyAllowed = !OpenUnderRock.Overhead(field.Map.Ground, OpenVec.Of(OpenCrossings.CentreOf(field.Player.Pos))),
+            Town = area != null && SpawnLocations.In(region).Any(s => s.Area == area),
+            Region = region,
+            Partner = partner != null
+        };
+    }
 
     // ------------------------------------------------------------------ under a script
 

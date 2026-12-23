@@ -19,6 +19,8 @@ public partial class CarpathiaTests
         var story = new StoryState();
         StoryMigration.BeginNewGame(story, ScriptLibrary.Default);
         story.Set("CarpathiaHallOfFame");
+        // (by the usual road, the ridge first; the League won before it is SeventeenthPassStoryTests')
+        story.Set("FLAG_CARPATHIA_PROFESSORS_GONE");
         return story;
     }
 

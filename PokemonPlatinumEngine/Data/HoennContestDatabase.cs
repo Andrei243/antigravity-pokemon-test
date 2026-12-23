@@ -106,14 +106,7 @@ public static class HoennContestDatabase
     private static ContestStat Fallback(MoveData move)
     {
         if (move.Contest is { } platinum) return platinum.Type;
-        return move.Type switch
-        {
-            PokemonType.Fighting or PokemonType.Rock or PokemonType.Ground or PokemonType.Steel => ContestStat.Tough,
-            PokemonType.Fire or PokemonType.Electric or PokemonType.Dragon or PokemonType.Flying => ContestStat.Cool,
-            PokemonType.Water or PokemonType.Ice or PokemonType.Ghost or PokemonType.Fairy or PokemonType.Sound => ContestStat.Beauty,
-            PokemonType.Normal or PokemonType.Grass or PokemonType.Bug => ContestStat.Cute,
-            _ => ContestStat.Smart
-        };
+        return Models.SuperContests.ContestRules.QualityOf(move.Type);
     }
 
     /// <summary>Whether two moves make a combo, the second after the first (<c>AreMovesContestCombo</c>).</summary>

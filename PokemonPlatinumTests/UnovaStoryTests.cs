@@ -2887,13 +2887,13 @@ public class UnovaStoryTests
         game.Arrive("Unova", 664, 137);
         Assert.Equal("unova/route23", game.Map.BgmTrackAt(664, 137));
         Assert.Contains(game.Map.Warps, w => w.TargetMap == "UnovaVictoryRoad" && !w.Shut);
-        // N meets the player at the head of the way up and gives HM05
+        // N meets the player at the head of the way up and gives Waterfall, HM07 by this game's machines (Black 2's is HM05)
         game.Arrive("UnovaVictoryRoad", 80, 57);
         Assert.Equal("unova/victory_road", game.Map.BgmTrackAt(80, 57));
         Assert.NotNull(game.Present("0", "unova_victory_road"));
         var n = game.Step("N");
         Assert.Contains(n.Transcript, l => l.Speaker == "N" && l.Text.Contains("Pokémon League"));
-        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("HM05")!));
+        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("HM07")!));
         Assert.Equal(1, game.Story.Var("VAR_UNOVA_N_VICTORY_ROAD"));
         Assert.Null(game.Present("0", "unova_victory_road"));
         Assert.False(game.Fires("N"));

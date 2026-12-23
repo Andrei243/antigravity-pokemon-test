@@ -22,6 +22,8 @@ script Grant
   setflag FLAG_KALOS_DEFEATED_CYLLAGE_GYM
   defeat "kalos_hiker_bruno"
   defeat "kalos_hiker_armand"
+  # (beaten after Korrina, he sets nothing back: found 2026-12-22, the tower waited for her Badge for ever)
+  if var VAR_KALOS_STORY >= 18 goto Tm
   setvar VAR_KALOS_STORY 18
   objective kalosRoute10
 label Tm

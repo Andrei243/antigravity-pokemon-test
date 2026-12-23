@@ -206,6 +206,9 @@ public class PartyScreen
     /// </summary>
     public IReadOnlyList<FieldMove> Helpers { get; set; } = Array.Empty<FieldMove>();
 
+    /// <summary>Whether the team is only looked at (the Battle Salon, the team already entered): a Pokémon's menu has its summary alone, and nobody is moved.</summary>
+    public bool OnlyLooking { get; set; }
+
     /// <summary>Whether the cursor is on the strip of helpers, and which of them.</summary>
     public bool OnStrip { get; private set; }
     public int StripIndex { get; private set; }
@@ -431,7 +434,8 @@ public class PartyScreen
         }
         if (Actions == null)
         {
-            Actions = ActionsFor(party.Members[SelectedIndex], Region, PartyTools);
+            Actions = OnlyLooking ? new List<PartyAction> { new(PartyActionKind.Summary), new(PartyActionKind.Cancel) }
+                : ActionsFor(party.Members[SelectedIndex], Region, PartyTools);
             ActionIndex = 0;
             AudioManager.PlaySound("select");
             return;
@@ -639,7 +643,7 @@ public class PartyScreen
         {
             Confirm(party);
         }
-        else if (InputManager.IsActionPressed(GameAction.Run) && !SwapSourceIndex.HasValue && Actions == null && Sharing == null && !Entering && !Choosing)
+        else if (InputManager.IsActionPressed(GameAction.Run) && !OnlyLooking && !SwapSourceIndex.HasValue && Actions == null && Sharing == null && !Entering && !Choosing)
         {
             SwapSourceIndex = SelectedIndex;
             AudioManager.PlaySound("select");

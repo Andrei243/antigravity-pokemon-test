@@ -71,6 +71,8 @@ label Resume
   facility house resume
   if result == 0 goto Changed
   say "Your streak of {number} still stands. This way, please!"
+  # Saved as under way: a game closed in the middle of it finds its streak ended
+  frontier save
   fade out 0.6
   warp "KiloudeCity_BattleMaisonHall" 8 10 up
   fade in

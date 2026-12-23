@@ -296,20 +296,25 @@ public static class Pokeblocks
     public static bool WouldEat(Pokemon p) => !p.IsEgg && p.Sheen < Poffins.MaxCondition;
 
     /// <summary>
-    /// What eating a Pokéblock does: each flavour's level is added to its quality and the feel to the sheen, and the
-    /// whole Pokémon takes the block's gain for its nature (the flavours it likes and dislikes) on every quality, each
-    /// held to 0 and 255. As the original's feeding does, from what its menus show; the caller asks
-    /// <see cref="WouldEat"/> first.
+    /// What eating a Pokéblock does (<c>AddPokeblockToConditions</c>, <c>CalculatePokeblockEffectiveness</c>): each flavour's
+    /// level is added to its own quality and the feel to the sheen, each held to 0 and 255. A block the nature likes on the
+    /// whole gives a tenth more, rounded to the nearest, of the flavour it likes, and one it doesn't a tenth less of the
+    /// flavour it dislikes; no flavour touches another's quality. The caller asks <see cref="WouldEat"/> first.
     /// </summary>
     public static void Feed(Pokeblock block, Pokemon p)
     {
-        int gain = Gain(p.Nature, block);
-        int Next(int stat, int level) => Math.Clamp(stat + level + gain, 0, Poffins.MaxCondition);
-        p.Cool = Next(p.Cool, block.Spicy);
-        p.Beauty = Next(p.Beauty, block.Dry);
-        p.Cute = Next(p.Cute, block.Sweet);
-        p.Smart = Next(p.Smart, block.Bitter);
-        p.Tough = Next(p.Tough, block.Sour);
+        int taste = Math.Sign(Gain(p.Nature, block));
+        int Next(int stat, Flavor flavor)
+        {
+            int amount = block[flavor];
+            if (taste != 0 && Compatibility[(int)p.Nature, (int)flavor] == taste) amount += (amount + 5) / 10 * taste;
+            return Math.Clamp(stat + amount, 0, Poffins.MaxCondition);
+        }
+        p.Cool = Next(p.Cool, Flavor.Spicy);
+        p.Beauty = Next(p.Beauty, Flavor.Dry);
+        p.Cute = Next(p.Cute, Flavor.Sweet);
+        p.Smart = Next(p.Smart, Flavor.Bitter);
+        p.Tough = Next(p.Tough, Flavor.Sour);
         p.Sheen = Math.Clamp(p.Sheen + block.ShownFeel, 0, Poffins.MaxCondition);
     }
 }

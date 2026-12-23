@@ -402,10 +402,14 @@ public class StreakHouseTests
         Assert.True(StreakChallenge.IsPaused(host.Frontier, StreakHouse.Room("rotation", false)));
         Assert.Null(host.Facility);
 
-        // At the desk again it is taken up at once, with its streak of one
+        // At the desk again it is taken up at once, with its streak of one, and saved as under way (found 2026-12-22: the
+        // game closed in the middle of it found the challenge put down again)
         host.Map = lobby;
+        host.Log.Clear();
         Run(host, "KiloudeCity_BattleMaison", "Desk", desk);
         Assert.NotNull(host.Facility);
+        Assert.Contains("frontier save 0", host.Log);
+        Assert.False(StreakChallenge.IsPaused(host.Frontier, StreakHouse.Room("rotation", false)));
         Assert.Contains(host.Transcript, l => l.Text.Contains("streak of 1 still stands", StringComparison.Ordinal));
 
         // Then a loss: the streak ends

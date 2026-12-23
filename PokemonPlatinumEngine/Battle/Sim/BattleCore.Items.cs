@@ -420,7 +420,8 @@ public sealed partial class BattleCore
             return null;
         }
         if (!CanUseInBattle(item)) return Text.Of("battle.thereATimeAnd");
-        if (item.BattleUse == "Escaping") return IsTrainerBattle ? Text.Of("battle.itCantBeUsed") : null;
+        // (nor from a Rogue Mega, which nobody runs from: found 2026-12-22, a Poké Doll left it calmed and its stone given)
+        if (item.BattleUse == "Escaping") return IsTrainerBattle ? Text.Of("battle.itCantBeUsed") : IsRogue ? Text.Of("battle.rogueNoRunning") : null;
 
         var (target, where) = TargetOfItem(b, choice);
         if (target == null) return Text.Of("battle.thereIsNoPokemonTo");

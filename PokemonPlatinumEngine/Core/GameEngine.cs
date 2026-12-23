@@ -310,7 +310,8 @@ public partial class GameEngine
     private void KeepTheHelpersInView()
     {
         KeepTheRunInView();
-        flow.PartyScreen.Helpers = GrantedMoves.Where(m => FieldMoveRules.Knower(flow.Party, m) == null).ToList();
+        flow.PartyScreen.OnlyLooking = TeamIsEntered;
+        flow.PartyScreen.Helpers = TeamIsEntered ? Array.Empty<FieldMove>() : GrantedMoves.Where(m => FieldMoveRules.Knower(flow.Party, m) == null).ToList();
         flow.PartyScreen.PartyTools = PartyToolsOn;
         flow.BagScreen.Sorting = BoxLinkOn;
         // The MASKS pocket shows while a winter mask is held (plan 46 · CP13)
@@ -1242,17 +1243,24 @@ public partial class GameEngine
         return written;
     }
 
-    /// <param name="quiet">True when a panel says the game was saved, so no notice is needed.</param>
-    private void SaveCurrentGame(bool quiet = false)
+    /// <summary>
+    /// The game saved at the player's word, and what came of it told: saved, a run that has ended and is saved no more, or
+    /// a file that couldn't be written (found 2026-12-22: a full disk or a file held by another program was told as saved,
+    /// and SAVE AND QUIT left with the game lost). True when the game is on the disk.
+    /// </summary>
+    /// <param name="quiet">True when a panel says the game was saved, so no notice of that is needed.</param>
+    private bool SaveCurrentGame(bool quiet = false)
     {
-        if (!WriteSave() && flow.RunState.Ended)
+        if (!WriteSave())
         {
-            ShowNotification(Text.Of("run.ended.noSave"));
-            return;
+            ShowNotification(Text.Of(flow.RunState.Ended ? "run.ended.noSave" : "engine.notSaved"));
+            AudioManager.PlaySound("error");
+            return false;
         }
-        if (quiet) return;
+        if (quiet) return true;
         ShowNotification(Text.Of("engine.saved"));
         AudioManager.PlaySound("save");
+        return true;
     }
 
     /// <summary>
@@ -1310,7 +1318,7 @@ public partial class GameEngine
     /// </summary>
     private bool CanSaveNow => gameStarted && flow.State == GameState.Overworld && !flow.Runner.IsRunning && !flow.Arrived
         && flow.TrainerApproach == null && flow.Fishing == null && flow.Trap == null && panelRide == null && !PuzzleHoldsField && noble == null
-        && fieldThrow == null;
+        && fieldThrow == null && !TeamIsEntered;
 
     /// <summary>Whether a warp panel has the player now, spinning before or after its carry (the playthrough bot waits it out).</summary>
     internal bool RidingAPanel => panelRide != null;
@@ -1812,8 +1820,9 @@ public partial class GameEngine
                 flow.SaveScreen.Update(dt);
                 if (flow.SaveScreen.TakeRequest())
                 {
-                    SaveCurrentGame(quiet: true);
-                    flow.SaveScreen.MarkSaved();
+                    // (one that couldn't be written closes the panel, and the notice says so)
+                    if (SaveCurrentGame(quiet: true)) flow.SaveScreen.MarkSaved();
+                    else flow.SaveScreen.Dismiss();
                 }
                 // Back to the field once the panel has slid away
                 if (!flow.SaveScreen.Visible) flow.State = GameState.Overworld;
@@ -2406,7 +2415,8 @@ public partial class GameEngine
         // The key item kept on the item button (the original's Y button)
         if (InputManager.IsActionPressed(GameAction.Item) && !flow.Player.IsMoving)
         {
-            if (flow.RegisteredItem != null && ItemDatabase.Get(flow.RegisteredItem) is { } kept && flow.Bag.GetQuantity(kept) > 0) UseFieldItem(kept);
+            if (TeamIsEntered) ShowNotification(Text.Of("start.notWhileEntered"));
+            else if (flow.RegisteredItem != null && ItemDatabase.Get(flow.RegisteredItem) is { } kept && flow.Bag.GetQuantity(kept) > 0) UseFieldItem(kept);
             else ShowNotification(Text.Of("engine.registerOne"));
             return;
         }
@@ -2662,29 +2672,32 @@ public partial class GameEngine
         // onto it, dust where they came down from a hop
         StepLeavesItsMark();
 
+        // Whatever of the step itself begins a script goes first, and the place's own, whose place it has taken, runs once the
+        // field is free again (AfterTheStep)
+        var own = entered ? flow.Runner.Current : null;
         // A step onto one of the Canalave Gym's platforms is a ride, and nothing more (plan 01 · M9)
-        if (TryRideLift()) return true;
+        if (TryRideLift()) return AfterTheStep(own);
         // A cracked floor gives way under whoever walks onto it (plan 21 · H8, part c: Sky Pillar's; Emerald's cracked
         // floor step callback): down to the floor below, onto the same tile, unless ridden over on the Bicycle
         if (FallThroughCrackedFloor()) return true;
         // Poison bites every fourth step, the Poké Radar charges and its patches out of sight go still (plan 06 · R13)
-        if (EncountersStep()) return true;
+        if (EncountersStep()) return AfterTheStep(own);
         // Unova's dust clouds and bridges' shadows are met by the step onto them (plan 38 · EX11)
-        if (UnovaSpecialStep()) return true;
+        if (UnovaSpecialStep()) return AfterTheStep(own);
         // The Safari Game counts its steps, and its last one ends it (plan 01 · M7)
-        if (flow.Safari.Step() && StartScript(FieldScripts.SafariTimeUp)) return true;
+        if (flow.Safari.Step() && StartScript(FieldScripts.SafariTimeUp)) return AfterTheStep(own);
         // The Power Watch's charge fills a point every 200 steps (plan 36 · TR7), while the watch is in the bag
         if (HoldsPowerWatch) flow.Powers.Walk();
         // The Stroll Counter's Pokémon walks the step too: a stride every twenty, nothing drawn (plan 35 · BN7)
         StrollCounter.Step(flow.Stroll);
         // The Day Care's couple walk the step too, and an Egg of the team may hatch (Field_UpdateDaycare, plan 06 · R15)
-        if (DayCareStep()) return true;
+        if (DayCareStep()) return AfterTheStep(own);
         // The DexNav's find in the grass stays, flees or is met, or one is found (plan 10 · F12)
-        if (DexNavStep()) return true;
+        if (DexNavStep()) return AfterTheStep(own);
         // A Repel's last step says it has worn off (Repel_UpdateSteps, plan 06 · R11)
-        if (flow.EncounterAids.Step() && StartScript(FieldScripts.RepelWoreOff)) return true;
+        if (flow.EncounterAids.Step() && StartScript(FieldScripts.RepelWoreOff)) return AfterTheStep(own);
         // The S.S. Tidal comes in by itself after enough steps aboard (plan 21 · H12, part k; Emerald's CountSSTidalStep)
-        if (CruiseStep()) return true;
+        if (CruiseStep()) return AfterTheStep(own);
 
         // The story comes first: the script of the place walked into, then of the tiles stepped on; only then do trainers
         // look. A step into a place onto a trigger does both, the place's first (as the original runs a map's own
@@ -2698,6 +2711,22 @@ public partial class GameEngine
         if (CheckTrainerSight()) return true;
         // Last, a contact may ring the Pokégear (plan 20 · J3)
         return StoryCallOnAStep() || KurtRingsOnAStep() || PhoneRingsOnAStep() || TravelPhoneRingsOnAStep();
+    }
+
+    /// <summary>
+    /// A step that began something of its own (an Egg hatching, a Repel worn off, a Pokémon fallen to poison) as it crossed
+    /// into a place with a script of its own: one script runs at a time, so the place's, which the step's has taken the
+    /// place of before its first line, is owed and runs as an arrival's does once the field is free (found 2026-12-22: it
+    /// never ran, and whoever it brings on or takes off the map stood wrong until the next time). Always true.
+    /// </summary>
+    private bool AfterTheStep(Script? own)
+    {
+        // (one still running goes on by itself: a battle the step began takes the field, not the script's place)
+        if (own == null || flow.Runner.IsRunning && flow.Runner.Current == own) return true;
+        flow.Arrived = true;
+        // (and the tiles stepped onto are tried after it, as after a door)
+        flow.SteppedOutOfWarp = true;
+        return true;
     }
 
     /// <summary>
@@ -3247,6 +3276,9 @@ public partial class GameEngine
     {
         StartTransition(GameState.Overworld, () =>
         {
+            // Out of an open map, if the crossing was made from one (found 2026-12-22: Fly out of Galar)
+            flow.Open = null;
+            openWalk = null;
             flow.Map = MapDatabase.Get(spot.Map);
             flow.Player.SetPosition(spot.X, spot.Y, spot.Facing);
             flow.TrainersLookOnArrival = true;
@@ -3325,6 +3357,7 @@ public partial class GameEngine
         flow.StartMenu.HasPokedex = flow.Story.Has(StoryState.PokedexFlag);
         flow.StartMenu.HasPokemon = flow.Party.Count > 0;
         flow.StartMenu.HasBoxes = BoxLinkOn;
+        flow.StartMenu.TeamEntered = TeamIsEntered;
         flow.StartMenu.HasCamp = HasCamp;
         flow.StartMenu.HasPokegear = HasPokegear;
         flow.StartMenu.HasPokeNav = HasPokeNav;
@@ -3414,9 +3447,15 @@ public partial class GameEngine
                 flow.SaveScreen.Open(BuildSave(), flow.SaveSlot);
                 flow.SaveScreen.Objective = NextObjectiveLine;
                 break;
+            case StartMenuChoice.SaveAndQuit when TeamIsEntered:
+                // (the original's menu has no SAVE there, nor may the way out be one)
+                ShowNotification(Text.Of("start.notWhileEntered"));
+                AudioManager.PlaySound("error");
+                return;
             case StartMenuChoice.SaveAndQuit:
-                SaveCurrentGame();
-                QuitRequested = true;
+                // A save that couldn't be written keeps the game open, as the close button's does; a run that has ended has
+                // nothing left to save
+                if (SaveCurrentGame() || flow.RunState.Ended) QuitRequested = true;
                 return;
             case StartMenuChoice.Quit:
                 QuitRequested = true;
@@ -3576,21 +3615,17 @@ public partial class GameEngine
     /// the form its item gives it, the Bicycle and the water are left behind, and Dig and an Escape Rope lead out to
     /// the town. The money was taken by the battle (<see cref="BattleEngine.MoneyLost"/>).
     /// </summary>
-    private void WhiteOut()
+    internal void WhiteOut()
     {
         // Whoever travelled with the player stays behind (FieldSystem_ClearPartnerTrainer)
         SetPartner(null, null);
         foreach (var p in flow.Party.Members) FormRules.ByHeldItem(p);
-        var (room, home) = WhiteOutRoom();
+        string room = WhiteOutRoom();
         // A battle lost in an open map wakes on the grid like any other (plan 32 · OW5)
         flow.Open = null;
         flow.Map = MapDatabase.Get(room);
         var healer = flow.Map.Everyone.FirstOrDefault(n => n.IsHealingNurse);
-        // In front of the nurse, the counter between them; at home, beside Mom
-        // With nobody there who heals, inside the room's door (a Kanto house's own room, plan 19 · K1)
-        var (x, y, facing) = healer == null
-            ? SaveData.ArrivalIn(flow.Map, MapDatabase.TryGet) is { } inside ? (inside.X, inside.Y, inside.Facing) : (4, 5, Direction.Down)
-            : home ? HomeSpot(healer) : (healer.GridX, healer.GridY + 2, Direction.Up);
+        var (x, y, facing, nurse) = WakingSpot(flow.Map, healer);
         flow.Player.SetMode(TravelMode.OnFoot);
         flow.Player.SetPosition(x, y, facing);
         if (SpawnLocations.Get(Here.Id, flow.Story.Var(SpawnLocations.VariableOf(Here.Id))) is { } town) flow.ExitSpot = TownsTile(town);
@@ -3600,7 +3635,7 @@ public partial class GameEngine
         flow.CameraSent = false;
         ArriveOnMap();
         AnnounceLocation();
-        if (healer == null || !StartScript(home ? FieldScripts.BlackOutHome : FieldScripts.BlackOutCenter, healer)) flow.Party.HealAll();
+        if (healer == null || !StartScript(nurse ? FieldScripts.BlackOutCenter : FieldScripts.BlackOutHome, healer)) flow.Party.HealAll();
     }
 
     /// <summary>
@@ -3618,21 +3653,48 @@ public partial class GameEngine
     /// </summary>
     internal static (int X, int Y, Direction Facing) HomeSpot(NPC healer) => (healer.GridX + 1, healer.GridY, Direction.Left);
 
-    /// <summary>The room the player comes round in: in Sinnoh the last Pokémon Center's (<see cref="SpawnLocations.Respawn"/>), elsewhere the region's home.</summary>
-    private (string Room, bool Home) WhiteOutRoom()
+    /// <summary>
+    /// Where the player comes round in a room, and whether a nurse sees to them there: before her, across her counter where she
+    /// has one (Unova's stands in a doorway with none); beside anyone else who heals (Mom, the Master Dojo's Honey), east of them
+    /// where that tile is free and on another side where it isn't (Johto's Mom sits with the table there); and with nobody, or no
+    /// tile free, inside the room's door. Told by who is there and not by which of a region's places it is: the Lumiose era's and
+    /// the hub's one place is a Pokémon Center, where the tile beside the nurse is shut in behind her counter, and a loss there
+    /// could not be walked out of (found 2026-12-22).
+    /// </summary>
+    internal static (int X, int Y, Direction Facing, bool Nurse) WakingSpot(Map room, NPC? healer)
     {
-        var region = RegionDatabase.RegionOfMap(flow.Map.Name);
-        if (region?.Id == RegionDatabase.Sinnoh)
+        bool Free(int x, int y) => room.InBounds(x, y) && !room.IsSolid(x, y) && room.GetWarpAt(x, y) == null;
+        bool nurse = healer?.IsNurse == true;
+        if (healer != null && nurse)
         {
-            var spawn = SpawnLocations.Respawn(flow.Story);
-            if (MapDatabase.MapNames.Contains(spawn.Room)) return (spawn.Room, spawn.Room == "PlayerHouse");
-            return ("PlayerHouse", true);
+            foreach (int before in room.IsSolid(healer.GridX, healer.GridY + 1) ? new[] { 2, 3 } : new[] { 1 })
+                if (Free(healer.GridX, healer.GridY + before)) return (healer.GridX, healer.GridY + before, Direction.Up, true);
         }
-        // Elsewhere the region's first spawn, its home (Kanto's: the player's house in Pallet Town, plan 19 · K1)
-        if (region != null && SpawnLocations.Of(region) is { Count: > 0 } spawns && MapDatabase.MapNames.Contains(spawns[0].Room))
-            return (spawns[0].Room, true);
-        string house = region?.Maps.FirstOrDefault(m => m.EndsWith("PlayerHouse", StringComparison.Ordinal)) ?? "PlayerHouse";
-        return (house, true);
+        else if (healer != null)
+        {
+            var (hx, hy, facing) = HomeSpot(healer);
+            if (Free(hx, hy)) return (hx, hy, facing, false);
+            if (Free(healer.GridX - 1, healer.GridY)) return (healer.GridX - 1, healer.GridY, Direction.Right, false);
+            if (Free(healer.GridX, healer.GridY + 1)) return (healer.GridX, healer.GridY + 1, Direction.Up, false);
+            if (Free(healer.GridX, healer.GridY - 1)) return (healer.GridX, healer.GridY - 1, Direction.Down, false);
+        }
+        return SaveData.ArrivalIn(room, MapDatabase.TryGet) is { } inside ? (inside.X, inside.Y, inside.Facing, nurse) : (4, 5, Direction.Down, nurse);
+    }
+
+    /// <summary>
+    /// The room the player comes round in: the Pokémon Center of the region they last went into, by the region's own
+    /// variable (<see cref="SpawnLocations.VariableOf"/>, which Teleport reads), and its first place, home, before any.
+    /// Outside Sinnoh it was home however far the player had come (plan 19 · K1's stand-in, from before a region had a
+    /// variable of its own), where every region's own game goes to the last Pokémon Center (found 2026-12-22).
+    /// </summary>
+    internal string WhiteOutRoom()
+    {
+        var region = Here;
+        if (SpawnLocations.Get(region.Id, flow.Story.Var(SpawnLocations.VariableOf(region.Id))) is { Room.Length: > 0 } last && MapDatabase.MapNames.Contains(last.Room))
+            return last.Room;
+        // (its own file's first: the list a world folder's heal locations fill out is numbered by the game's own numbers)
+        if (SpawnLocations.Of(region).FirstOrDefault(s => MapDatabase.MapNames.Contains(s.Room)) is { } home) return home.Room;
+        return region.Maps.FirstOrDefault(m => m.EndsWith("PlayerHouse", StringComparison.Ordinal)) ?? "PlayerHouse";
     }
 
     private void StartTransition(GameState nextState, Action? onMidpoint = null, TransitionKind kind = TransitionKind.Fade)

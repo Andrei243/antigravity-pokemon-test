@@ -26,7 +26,7 @@ public partial class CarpathiaTests
         new("CreastaFurtunii", "OnEnter", "Zorila", 68, TimeOfDay.Morning, new[] { "FLAG_CARPATHIA_MURGILA_MET", "FLAG_CARPATHIA_MIEZILA_MET" }, true),
         new("poiana_ielelor", "NightDance", "Ielele", 66, TimeOfDay.Night, new[] { "FLAG_CARPATHIA_RIVAL_VERSE_HEARD" }, false),
         new("codrul_batran", "ForestMother", "Mumapadura", 67, TimeOfDay.Night, new[] { "FLAG_CARPATHIA_WALL_WHOLE", "badge:grass" }, false),
-        new("plaiul_soarelui", "EmptyStall", "Nazdravan", 68, TimeOfDay.Day, new[] { "FLAG_CARPATHIA_READ_ILIES_NOTES" }, false),
+        new("plaiul_soarelui", "EmptyStall", "Nazdravan", 68, TimeOfDay.Day, new[] { "FLAG_CARPATHIA_PROFESSORS_GONE", "FLAG_CARPATHIA_READ_ILIES_NOTES" }, false),
         new("piatra_steagului", "RivalVerse", "Maiastra", 68, TimeOfDay.Twilight, new[] { "FLAG_CARPATHIA_RIVAL_VERSE_HEARD" }, false),
         // The three Fates (CP27, its third sitting), each met alone and needing nothing but the Hall of Fame: the spinner at
         // the sezatoare in Floarea's house at night, the measurer in Doina's garden at midday, the cutter on the storm's

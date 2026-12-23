@@ -266,6 +266,24 @@ public class PhotoTourTests
     }
 
     [Fact]
+    public void APressAtTheEndOfARideDoesntReachTheNext()
+    {
+        var screen = new PhotoTourScreen();
+        screen.Open(Reed, 5, 12, TourWeather.Clear);
+        screen.Advance(1f, 0, 0, 0, ready: true);
+        Assert.Equal(TourPhase.Riding, screen.Phase);
+        screen.Shoot();
+        screen.Throw();
+        screen.Leave();
+        // The next ride's first ticks take no photograph and throw no fruit (found 2026-12-22)
+        screen.Open(Reed, 6, 12, TourWeather.Clear);
+        screen.Advance(1f, 0, 0, 0, ready: true);
+        screen.Advance(0.1f, 0, 0, 0, ready: true);
+        Assert.Empty(screen.Ride!.Photos);
+        Assert.Equal(TourRide.FruitBag, screen.Ride.FruitLeft);
+    }
+
+    [Fact]
     public void TheScreenOpensRidesAndJudges()
     {
         var screen = new PhotoTourScreen { Autopilot = true };

@@ -23,7 +23,7 @@ public enum ContestEffect
 /// <summary>
 /// A move on the contest stage (plan 06 · R17a; <c>moves.json</c>'s <c>contest</c>, from the decompilation's move
 /// data): the quality it shows and its effect in a Super Contest's Acting Competition. Platinum's 467 moves have one;
-/// later moves have none. Plan 21 · H11 adds Hoenn's own appeal and jam beside these.
+/// later moves have none, and are shown as <see cref="ContestRules.Act"/> has them. Plan 21 · H11 adds Hoenn's own appeal and jam beside these.
 /// </summary>
 public sealed class MoveContest
 {
@@ -65,6 +65,26 @@ public static class ContestRules
 
     /// <summary>The points an effect starts from, ten to a heart (<c>sub_02095734</c>).</summary>
     public static int Appeal(ContestEffect effect) => Appeals[(int)effect];
+
+    // The acts of the moves Platinum never knew, one to a quality
+    private static readonly MoveContest[] Plain = Array.ConvertAll(Enum.GetValues<ContestStat>(), q => new MoveContest { Type = q, Effect = ContestEffect.Basic });
+
+    /// <summary>
+    /// A move on the stage: Platinum's own act where it has one (its 467 moves), else a basic one in the quality of its type,
+    /// as Hoenn's contests have it. No move is left out of a contest, since the modern rules teach Pokémon moves Platinum
+    /// never knew, and one with two of those had no move to show and no way off the stage (found 2026-12-22).
+    /// </summary>
+    public static MoveContest Act(MoveData move) => move.Contest ?? Plain[(int)QualityOf(move.Type)];
+
+    /// <summary>The quality a move with no contest data of its own is shown in, by its type (ours, for both regions' contests).</summary>
+    public static ContestStat QualityOf(PokemonType type) => type switch
+    {
+        PokemonType.Fighting or PokemonType.Rock or PokemonType.Ground or PokemonType.Steel => ContestStat.Tough,
+        PokemonType.Fire or PokemonType.Electric or PokemonType.Dragon or PokemonType.Flying => ContestStat.Cool,
+        PokemonType.Water or PokemonType.Ice or PokemonType.Ghost or PokemonType.Fairy or PokemonType.Sound => ContestStat.Beauty,
+        PokemonType.Normal or PokemonType.Grass or PokemonType.Bug => ContestStat.Cute,
+        _ => ContestStat.Smart
+    };
 
     // Unk_ov17_022539C8: the contest's quality down, the move's across
     private static readonly int[,] VoltageTable =

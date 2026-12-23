@@ -1247,8 +1247,13 @@ public class BattleArcadeTests
         };
         host.Transcript.Clear();
         host.PlayerTile = (14, 6);
+        int saves = host.Log.Count(l => l == "frontier save 0");
         Play(host, runner, "BattleArcade", "SingleAttendant", "single_attendant");
         Assert.Equal((true, 3, 4), (host.Arcade!.Resumed, host.Arcade.Battle, host.Arcade.Speed));
+        // Saved as she takes it up, with nothing left to take up: a game closed in the middle of it finds its streak ended
+        // (found 2026-12-22: the save still held the challenge as it was put down, and a loss could be undone for ever)
+        Assert.Null(host.Frontier.Arcade.Paused);
+        Assert.Equal((saves + 2, 255), (host.Log.Count(l => l == "frontier save 0"), host.Story.Var("VAR_BATTLE_ARCADE_LOBBY_LOAD_ACTION")));
         Assert.Equal(new[] { berry, berry, berry }, host.Arcade.Team.Members.Select(p => p.HeldItem?.Name));
         Assert.Equal("BattleArcadeCorridor", LastWarp(host));
         PlayOn(host, runner);
