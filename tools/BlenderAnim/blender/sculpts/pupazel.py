@@ -1,248 +1,125 @@
-# Pupazel sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Pupazel, the hoopoe chick (Carpathia No. 10047), sculpted from nothing on the skeleton and clips of the game's own export
+# of it (sculptkit.py), on the frame of the standing birds (porumbel.py and cocosel.py, through sibling):
 #   blender --background --factory-startup --python sculpts/pupazel.py -- <the export's Pupazel.glb> <out.glb>
-# From its picture (docs/art/reference/gemini/carpathia/10047-Pupazel.jpg) and its brief (CP-dex-1b, No. 47): a
-# round hoopoe chick in cinnamon brown, head and body one plump mass with no neck; a pale cream throat and breast
-# under the beak ending in a soft scalloped edge on the chest; a fan of six short crest feathers raked back over the
-# crown, each cinnamon with a white band and a black tip; a short dark grey beak, slightly curved, held open with the
-# pink of the mouth showing; big round dark brown eyes with a white glint in a pale tan ring; folded wings along the
-# sides barred black and white behind a cinnamon shoulder; a short black tail with a white band; short grey legs,
-# three toes forward and one back.
-# Written to be grown from: Pupazoi imports it (sibling("pupazel")) and keeps its palette, its eye, its crest feather,
-# its barred feathers, its beak and its feet.
+#
+# From its picture (docs/art/reference/gemini/carpathia/10047-Pupazel.jpg) and its brief (CP-dex-1b, "47. Pupazel: a hoopoe
+# chick"): a plump cinnamon chick with a big round head; a short fan of a crest swept back over its crown, each feather
+# white and then black at its end; round bright eyes in a pale ring, a slim dark bill curved down and open to beg; a pale
+# torn bib; folded wings, cinnamon at the shoulder and then barred black and white in scallops to their point; a short
+# black tail with a white band; stout grey feet. It grows into Pupazoi (pupazoi.py), whose colours and crest it has.
+#
+# The picture faces right; its px are turned round here (1024 less each) for the frame, whose Left takes one facing left.
 import os, sys, math
-from types import SimpleNamespace
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, slab, sheet, outward, srgb, inside, tri, unit, eye_look, polygon, args,
-                       sibling)
+from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, tri, unit, spline, outward, args, sibling
 
-pg = sibling("pidgey")              # its feet
-
-# --- the line's colours -------------------------------------------------------------------------------------------
-CINNAMON, CREAM, BLACK, WHITE = "#C9804A", "#F0C99A", "#2A2628", "#F4F0E8"
-BEAK, MOUTH, LEG, CLAW, TAN = "#4A4246", "#D9737A", "#6E676C", "#2E2A2C", "#EBCB9E"
-
-
-# --- the frame ----------------------------------------------------------------------------------------------------
-def frame():
-    F = SimpleNamespace()
-    F.BODY = ((0, 0.014, 0.183), (0.142, 0.146, 0.136))
-    F.H = np.array([0, -0.046, 0.33])              # the head's middle, over its joint (0, -0.05, 0.29)
-    F.HR = np.array([0.094, 0.09, 0.09])
-    F.EYEDIR = unit(0.6, -0.72, 0.26)
-    F.EYE = (0.027, 0.027)
-    # the beak: root inside the face, along -Y, curving a little down
-    F.BEAK_UP = ([(0, -0.112, 0.338), (0, -0.152, 0.338), (0, -0.186, 0.330), (0, -0.207, 0.317)],
-                 [0.019, 0.014, 0.0085, 0.0052])
-    F.BEAK_LO = ([(0, -0.112, 0.314), (0, -0.142, 0.303), (0, -0.168, 0.29)], [0.016, 0.011, 0.0058])
-    F.MOUTH = ((0, -0.12, 0.326), (0.013, 0.024, 0.011))
-    # the crest: roots along the crown from the brow round to the back of the head (angles in the y-z plane from
-    # straight up, forward negative), and each feather's length
-    F.CREST = [(-42, 0.066), (-28, 0.08), (-14, 0.092), (0, 0.1), (14, 0.102), (28, 0.098), (42, 0.09), (56, 0.078)]
-    F.CREST_RAKE = 40                              # degrees each feather leans further back than its root
-    F.CREST_W, F.CREST_T = 0.05, 0.013
-    # the folded wing laid over the body's side: azimuth from the front round to the back, the upper and lower
-    # edge's elevation at the shoulder and at the tip
-    F.WING_A = (68, 166)
-    F.WING_TOP = (36, -4)
-    F.WING_BOT = (-34, -15)
-    F.WING_OFF, F.WING_T = 0.001, 0.012
-    # cinnamon shoulder, then white bars across the black (shares of the wing's length)
-    F.WING_BANDS = [(0.41, 0.49, WHITE), (0.59, 0.67, WHITE), (0.77, 0.84, WHITE)]
-    F.TAILBASE = np.array([0, 0.135, 0.15])
-    F.TAIL = [(0, 0.11, 0.046), (22, 0.098, 0.042), (-22, 0.098, 0.042)]     # yaw, length, width
-    F.LEGX, F.LEGTOP, F.ANKLE, F.LEGY = 0.045, 0.1, 0.014, 0.004
-    F.LEGR = (0.0098, 0.0088)
-    F.TOE, F.HEEL, F.TOER = 0.04, 0.022, 0.0066
-    F.CHEST = 0.175                                # the cream breast's lower edge at the front
-    F.VOXEL = 0.0042
-    return F
+b = sibling("porumbel")
+C, av, m, Fur, look, plume, mix, I = b.C, b.av, b.m, b.Fur, b.look, b.plume, b.mix, b.I
+ROUND, LEAF, FINGER, UP, OVAL = b.ROUND, b.LEAF, b.FINGER, b.UP, b.OVAL
+BODY, BODYLT, BODYDK, CREAM, RING = "#C67A47", "#D58C58", "#985632", "#E9BE97", "#E6B98F"
+BLACK, BLACKLT, WHITE = "#262320", "#3C3834", "#F1EDE4"
+BEAK, BEAKLT, BEAKDK, MOUTH, TONGUE = "#524744", "#756865", "#352C2B", "#451A17", "#DB8478"
+LEG, CLAW, INK = "#7C706D", "#403634", "#15100D"
+U, X0, GROUND, YAW = 0.00069, 468, 850, 10
 
 
-def on_head(F, d):
-    return F.H + d / np.linalg.norm(d / F.HR)
+def trunk(p):
+    p.ball("body", 482, 606, (206, 214, 184), BODY, "body", rot=(-12, 0, 0))
+    p.ball("breast", 432, 548, (184, 168, 176), BODY, "body", rot=(-8, 0, 0))
+    p.ball("rump", 590, 652, (124, 160, 82), BODY, "tail", rot=(-4, 0, 0))
+    p.d.add("neckroot", tube([p.at(450, 500), p.at(440, 420)], [168 * p.u, 148 * p.u]), BODY, "body")
+    p.d.add("neck", tube([p.at(446, 476), p.at(432, 400)], [157 * p.u, 141 * p.u]), BODY, "head")
+    for s, n, px in ((1, "R", 486), (-1, "L", 462)):
+        o = np.array([80 * s, 0, 0]) * p.u
+        p.d.add(f"thigh{n}", tube([p.at(px, 700) + o * 0.9, p.at(px, 752) + o, p.at(px, 790) + o], [r * p.u for r in (80, 58, 28)]), BODYDK, f"leg{n}")
 
 
-# --- feathers -----------------------------------------------------------------------------------------------------
-FEATHER = [(0.0, 0.34), (0.25, 0.82), (0.6, 1.0), (0.85, 0.82), (0.96, 0.45), (1.0, 0.0)]     # (along, half width)
+def head(p):
+    k = p.k; H = m.Head(p.d.out(p.at(426, 358)), 0, 9, p.u)
+    k.add("skull", H.put(ell((0, 6, 2), (145, 142, 122))), BODY, "head")
+    k.add("muzzle", H.put(ell((0, -98, -24), (62, 56, 48))), BODY, "head")
+    for s, n in ((1, "R"), (-1, "L")):
+        k.add(f"cheek{n}", H.put(ell((58 * s, -30, -56), (84, 86, 62))), BODY, "head")
+    av.beak(H, k, "beaklow", [(0, -108, -46), (0, -166, -64), (0, -218, -94), (0, -250, -124)], [32, 24, 14, 1.8], [(0, BEAKLT), (0.4, BEAK), (1, BEAKDK)], wide=0.98)
+    av.beak(H, k, "beak", [(0, -104, -8), (0, -166, 6), (0, -232, 0), (0, -300, -36)], [36, 28, 17, 1.8], [(0, BEAKLT), (0.4, BEAK), (1, BEAKDK)], wide=0.92)
+    k.add("mouth", outward(H.put(tube([(0, -96, -28), (0, -150, -29), (0, -186, -36)], [34, 25, 4], seg=16))), MOUTH, "head", fuse=False, surface="skin")
+    k.add("tongue", outward(H.put(tube([(0, -120, -42), (0, -168, -50), (0, -206, -70)], [16, 14, 4], seg=12))), TONGUE, "head", fuse=False, surface="skin")
+    for s in (1, -1):
+        k.add(f"nostril{s}", H.put(ell((22 * s, -152, 17), (4, 11, 4.5), sub=2)), BEAKDK, "head", fuse=False, surface="shell")
+    return H
 
 
-def half_at(ln, w, s):
-    xs = [a * ln for a, _ in FEATHER]; hs = [h * w / 2 for _, h in FEATHER]
-    return float(np.interp(s, xs, hs))
+def crest(p, H):
+    """Short feathers over the crown, swept back, one over the next, white and then black at their ends; the fan runs back
+    and out to +X, so that both of the game's cameras see it broad."""
+    e = unit(0.42, 0.9, 0); f = np.array([0.9, -0.42, 0]); q = lambda a, z, o=0.0: H.at(*(e * a + UP * z + f * o))
+    def col(c, L, white, black):
+        w0, w1 = 1 - (white + black) / L, 1 - black / L
+        return look([(0, BODY), (0.3, c), (w0, c), (1, BLACK)], bars=[(w0, w1, WHITE), (w1, 1.01, BLACK)], shade=0.12)
+    # each: its root and its tip (back, up from the head's middle), half its breadth, how it bends
+    F = (((-70, 96), (-62, 176), 25, -8), ((-46, 100), (-8, 210), 28, -14), ((-20, 104), (54, 222), 30, -18), ((8, 102), (112, 212), 31, -20), ((34, 96), (154, 184), 30, -20), ((56, 84), (178, 144), 28, -18), ((74, 66), (178, 100), 25, -14))
+    T = ((0, 0.6), (0.3, 0.9), (0.62, 1), (0.8, 0.95), (0.92, 0.66), (1, 0.14))
+    for i, (r, t, h, bow) in enumerate(F):
+        r, t = np.array(r, float) * 0.94, np.array(t, float); L = np.linalg.norm(t - r); s = np.array([-(t - r)[1], (t - r)[0]]) / L; o = (i - 3) * -3.4
+        P = [q(*(r + (t - r) * v - s * bow * 4 * v * (1 - v)), o) for v in (0, 0.33, 0.66, 1)]
+        plume(p.w, f"crest{i}", "head", P, h * p.u, col((BODYLT, "#CC8250")[i % 2], L, 15, 30), H.way(*f), T, 16 * p.u, tilt=7, n=8)
+    S = [look([(0, BODY), (0.6, c), (1, BODYLT)]) for c in (BODY, "#BC7040")]
+    for sg in (1, -1):                                                  # the small ones at its root, on both sides
+        for i, (r, t) in enumerate((((-74, 84), (-56, 134)), ((-40, 92), (-6, 148)), ((0, 92), (48, 144)), ((36, 82), (94, 120)))):
+            plume(p.w, f"root{'ab'[sg < 0]}{i}", "head", [q(*r, 14 * sg), q((r[0] + t[0]) / 2, (r[1] + t[1]) / 2, 25 * sg), q(*t, 17 * sg)], 27 * p.u, S[i % 2], H.way(*(f * sg)), ROUND, 16 * p.u)
 
 
-def outline_between(ln, w, a0, a1, n=8, grow=1.0):
-    """The feather's outline cut to the stretch a0..a1 of its length (shares), a little wider by grow."""
-    s = np.linspace(a0 * ln, a1 * ln, n)
-    h = np.array([half_at(ln, w, x) for x in s]) * grow
-    h = np.maximum(h, 0.0015)
-    return [(x, y) for x, y in zip(s, h)] + [(x, -y) for x, y in zip(s[::-1], h[::-1])]
+def skin(p, H):
+    def f(P, D):
+        x, px, py = p.seen(P); q = (P - H.o) @ H.M / H.s; a = p.d.back(P) / p.u; th = np.degrees(np.arctan2(a[:, 0], -a[:, 1] - 10)); D = np.array(D)
+        hd = np.linalg.norm((q - (0, 0, -6)) / (162, 160, 140), axis=1) < 1.0
+        D = mix(D, BODYDK, (~hd) * smoothstep(700, 780, py) * 0.85)
+        e = np.abs(th); low = np.interp(e, [0, 14, 30, 44, 56], [640, 622, 590, 540, 470]) + 15 * tri(th / 10.0)
+        front = inside(py - low, 5) * inside(e - 56 - 4 * tri(py / 26.0), 2.5) * (a[:, 1] < 20)
+        hq = np.degrees(np.arctan2(np.abs(q[:, 0]), -q[:, 1])); top = np.interp(hq, [0, 24, 44, 80], [-44, -52, -76, -118]) + 5 * tri(hq / 11.0)
+        D = mix(D, CREAM, front * inside(q[:, 2] - top, 4))
+        return mix(D, BODYDK, hd * smoothstep(-70, -112, q[:, 2]) * smoothstep(30, 80, hq) * smoothstep(175, 110, hq) * 0.5)
+    return f
 
 
-def feather(k, name, root, d, across, ln, w, thick, colour, bone, bands=(), mirror=False, surface=None):
-    """
-    A flat feather from root along d, its width along across (its face square to both): one slab of its colour, and
-    each band (share from, share to, colour) a thicker slab over that stretch, so it shows on both faces.
-    """
-    k.add(name, slab(outline_between(ln, w, 0.0, 1.0, 14), root, d, across, thick), colour, bone, fuse=False,
-          mirror=mirror, surface=surface)
-    for j, (a0, a1, col) in enumerate(bands):
-        k.add(f"{name}_b{j}", slab(outline_between(ln, w, a0, a1, 8, 1.04), root, d, across, thick * 1.3), col, bone,
-              fuse=False, mirror=mirror, surface=surface)
+def wing(p):
+    w = C.Fold(p.right, I((540, 490))[0], I((760, 690))[0], (170, 206, 204, 176, 140, 100), 100, sag=(14, 50))
+    Q = [look([(0, BLACK), (1, BLACKLT)], bars=[(0.7, 0.84, WHITE)], shade=0.12), look([(0, BLACKLT), (1, BLACK)], bars=[(0.66, 0.8, WHITE)], shade=0.12)]
+    w.row("quill", 4, I((596, 650), (690, 560)), I((690, 712), (738, 716), (768, 696), (768, 660)), 36, Q, 18, step=4, shape=FINGER, thick=14, share=b.calm(0.45))
+    v = b.Shield(p, (510, 500), 38.6, [(-10, 6), (0, 32), (20, 72), (54, 98), (128, 100), (203, 74), (262, 38), (296, 10)], [(-12, -8), (8, -56), (58, -82), (128, -90), (206, -78), (262, -44), (296, -8)], (174, 212, 232, 236, 230, 218), tuck=(10, 52))
+    bars = [(74, 112, BLACK), (112, 146, WHITE), (146, 186, BLACK), (186, 214, WHITE), (214, 244, BLACK), (244, 262, WHITE), (262, 310, BLACK)]
+    v.add("wing", lambda u: m.ramp(np.clip(u / 80, 0, 1), [(0, BODYLT), (0.6, BODY), (1, "#BC7040")]), bars, lobes=5, deep=17, skew=-16, n=54, thick=26, share=b.calm(0.45))
 
 
-def crest(k, F, bone="head", tip_white=(0.62, 0.78), tip_black=(0.78, 1.0), spread=0.008, turn=0, splay=6, yaw=-38):
-    """
-    The fan on the crown: roots round the top of the head in its middle plane, each feather leaning back, its roots
-    spread a little apart and the feathers leaning `splay` degrees out to either side by turns; the whole fan then
-    turned `yaw` degrees about the head's upright axis, its plane opened toward the front three-quarter camera (+X)
-    as a flat tail is, so that camera sees the fan's face and not its edge, and the back camera still sees it.
-    """
-    t = math.radians(turn)
-    y = math.radians(yaw)
-    R = np.array([[math.cos(y), -math.sin(y), 0], [math.sin(y), math.cos(y), 0], [0, 0, 1.0]])
-    for i, (ang, ln) in enumerate(F.CREST):
-        a = math.radians(ang)
-        side = (i % 2) * 2 - 1
-        r = unit(0, math.sin(a), math.cos(a))
-        root = on_head(F, r) - r * 0.012 + np.array([spread * side * 0.5, 0, 0])
-        b = math.radians(ang + F.CREST_RAKE)
-        sp = math.radians(splay) * side
-        d = unit(math.sin(sp), math.sin(b) * math.cos(sp), math.cos(b) * math.cos(sp))
-        across = np.cross(np.array([1.0, 0, 0]), d)                 # in the middle plane, square to d
-        across = across * math.cos(t) + np.array([1.0, 0, 0]) * math.sin(t)
-        root = F.H + R @ (root - F.H); d = R @ d; across = R @ across
-        feather(k, f"crest{i}", root, d, across, ln, F.CREST_W, F.CREST_T, CINNAMON, bone,
-                bands=[(tip_white[0], tip_white[1], WHITE), (tip_black[0], tip_black[1], BLACK)])
-
-
-def tail(k, F, bone="tail", pitch=-14, lean=34, roll=1.2, band=(0.42, 0.6), thick=0.012):
-    """A short fan from the rump pointing back and a little down, its face leaned toward +X (both cameras see it)."""
-    p = math.radians(pitch)
-    for i, (yaw, ln, w) in enumerate(F.TAIL):
-        y = math.radians(yaw)
-        d = np.array([math.sin(y) * math.cos(p), math.cos(y) * math.cos(p), math.sin(p)])
-        side = np.array([math.cos(y), -math.sin(y), 0.0])
-        up = np.cross(side, d)
-        r = math.radians(roll * yaw + lean)
-        side = side * math.cos(r) + up * math.sin(r)
-        b = F.TAILBASE + np.array([math.sin(y) * 0.012, 0, -0.003 * abs(yaw) / 20])
-        feather(k, f"tail{i}", b, d, side, ln, w, thick, BLACK, bone, bands=[(band[0], band[1], WHITE)])
-
-
-# --- the folded wing ----------------------------------------------------------------------------------------------
-def body_dir(a, el):
-    return np.stack([np.sin(a) * np.cos(el), -np.cos(a) * np.cos(el), np.sin(el)], axis=-1)
-
-
-def wing_sheet(F, u0, u1, off, thick, wave=0.0):
-    c, r = F.BODY
-    c, r = np.array(c, float), np.array(r, float)
-    A0, A1 = [math.radians(x) for x in F.WING_A]
-    T0, T1 = [math.radians(x) for x in F.WING_TOP]
-    B0, B1 = [math.radians(x) for x in F.WING_BOT]
-
-    def at(u, v):
-        s = u0 + (u1 - u0) * u + wave * np.sin(3 * math.pi * v)
-        a = A0 + (A1 - A0) * s
-        top = T0 + (T1 - T0) * s
-        bot = B0 + (B1 - B0) * s
-        el = bot + (top - bot) * (0.015 + 0.97 * v)
-        return c + body_dir(a, el) * (r + off)
-    return outward(sheet(at, 22, 12, thick))
-
-
-def wings_folded(k, F):
-    k.add("wing", wing_sheet(F, 0.3, 1.0, F.WING_OFF + F.WING_T / 2, F.WING_T), BLACK, "wing{s}", fuse=False,
-          mirror=True)
-    for j, (u0, u1, col) in enumerate(F.WING_BANDS):
-        k.add(f"wingband{j}", wing_sheet(F, u0, u1, F.WING_OFF + F.WING_T + 0.002, 0.008, wave=0.025), col,
-              "wing{s}", fuse=False, mirror=True)
-
-
-# --- the body -----------------------------------------------------------------------------------------------------
-def body(k, F):
-    c, r = F.BODY
-    k.add("body", ell(c, r), CINNAMON, "body")
-    k.add("head", ell(F.H, F.HR), CINNAMON, "head")
-    # the cheeks filling the hollow between head and breast
-    k.add("cheek", ell((0, -0.07, 0.27), (0.09, 0.07, 0.06)), CINNAMON, "head")
-    k.add("nape", ell((0, -0.01, 0.27), (0.118, 0.11, 0.08)), CINNAMON, "body")
-
-
-def breast(k, F):
-    """Cream from under the beak down the front to a scalloped edge on the chest."""
-    def mask(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        az = np.arctan2(np.abs(x), -(y - 0.0))
-        edge = F.CHEST + 0.012 * tri(x / 0.034 + 0.5)
-        side = 0.62 + 0.18 * np.clip((z - 0.2) / 0.1, 0, 1)
-        return inside(edge - z, 0.003) * inside(az - side, 0.04) * inside(z - 0.318 + 6 * x * x, 0.004) * inside(y + 0.02, 0.01)
-    k.paint(mask, CREAM)
-
-
-def beak(k, F, up=None, lo=None, mouth=None):
-    up = up or F.BEAK_UP; lo = lo or F.BEAK_LO; mouth = mouth or F.MOUTH
-    k.add("beakup", outward(tube(*up, seg=20)), BEAK, "head", fuse=False, surface="shell")
-    k.add("beaklo", outward(tube(*lo, seg=20)), BEAK, "head", fuse=False, surface="shell")
-    k.add("mouth", ell(*mouth, sub=3), MOUTH, "head", fuse=False)
-
-
-def legs(k, F):
-    pg.legs(k, F, foot=LEG, claw=CLAW)
-
-
-# --- the eyes -----------------------------------------------------------------------------------------------------
-INK, IRIS, PUPIL, GLINT = srgb("#1E1612"), srgb("#5C3622"), srgb("#140E0C"), np.array([1.0, 1.0, 1.0])
-
-
-def eye_open(u, v):
-    """A big round dark brown eye, a black middle, a white glint high toward the front (u toward the back)."""
-    c = np.tile(IRIS, (len(u), 1))
-    c[np.hypot(u + 0.04, v + 0.02) < 0.44] = PUPIL
-    c[np.hypot(u + 0.26, v - 0.28) < 0.24] = GLINT
-    c[np.hypot(u - 0.3, v + 0.36) < 0.1] = GLINT
-    return c
-
-
-def eyes(k, F, lid=CINNAMON, ring=TAN, outline=None, centre=None, look_of=None):
-    """Two patches laid by hand, u toward the back on both; a pale ring round each that stays in every state."""
-    LID, RING = srgb(lid), srgb(ring)
-    E = on_head(F, F.EYEDIR) if centre is None else centre
-    m = np.array([-1, 1, 1.0])
-    rim = 0.8
-
-    def lay(state):
-        base = eye_look(state, eye_open if look_of is None else look_of, LID, INK, line=0.17)
-
-        def look(u, v):
-            c = base(u, v)
-            c[np.hypot(u, v) > rim] = RING
-            return c
-        kw = dict(eps=0.004, rings=20, segs=56)
-        if outline is not None:
-            k.decal(E, F.EYEDIR, F.EYE, look, outline=polygon(outline), **kw)
-            k.decal(E * m, F.EYEDIR * m, F.EYE, lambda u, v: look(-u, v),
-                    outline=polygon([(-a, b) for a, b in outline]), **kw)
-        else:
-            k.decal(E, F.EYEDIR, F.EYE, look, **kw)
-            k.decal(E * m, F.EYEDIR * m, F.EYE, lambda u, v: look(-u, v), **kw)
-    return lay
+def tail(p):
+    T = [look([(0, BLACKLT), (1, BLACK)], bars=[(0.52, 0.72, WHITE)], shade=0.12)]
+    for i, (dx, dy, dz, L) in enumerate(((-0.06, 1, -0.16, 208), (0.66, 0.86, 0.06, 196), (0.14, 1, -0.14, 226), (0.48, 0.92, -0.02, 220), (0.31, 0.98, -0.08, 234))):
+        e = unit(dx, dy, dz); o = p.at(620, 668) + np.array([dx * 70, 0, 0]) * p.u
+        plume(p.d, f"tail{i}", "tail", [o, o + e * L * 0.5 * p.u + UP * 6 * p.u, o + e * L * p.u], 33 * p.u, T[0], (0.55, -0.45, 0.78), FINGER, 14 * p.u, tilt=5, n=6)
 
 
 def pupazel(src, out_path):
-    F = frame()
-    k = Kit(src, coat="fur")
-    body(k, F)
-    breast(k, F)
-    crest(k, F)
-    wings_folded(k, F)
-    tail(k, F)
-    beak(k, F)
-    legs(k, F)
-    k.build(voxel=F.VOXEL, band=0.006, wband=0.04)
-    k.eye_states(eyes(k, F))
+    k = Kit(src, coat="fur"); p = b.Left(k, U, X0, GROUND, YAW)
+    trunk(p); H = head(p); F = Fur(k, 0.0055, 4, seed=47)
+    crest(p, H); wing(p); tail(p)
+
+    # the back, barred between the wings as they are: each band the end of a fall that the next one covers
+    for i, (py, r, n, L, c0, c1) in enumerate(((560, 186, 7, 62, BLACK, BLACK), (526, 180, 7, 60, WHITE, WHITE), (492, 172, 7, 60, BLACK, BLACK), (460, 162, 7, 58, BODY, "#BC7040"), (424, 150, 6, 58, BODY, BODYLT))):
+        b.graded(p, F, f"mantle{i}", p.ring(478, py, py, r, r, 108, 252, 17), (0, 0.55, -1), n, L, 26, [(0, c0), (1, c1)], "body", 60 + i, flick=0.05, ridge=0.08, wild=0.12, sharp=0.4, thick=6 * p.u, lift=5 * p.u)
+    for n, x, px in (("R", 80, 486), ("L", -80, 462)):
+        b.cuff(p, F, f"cuff{n}", f"leg{n}", px, x, ((772, 40, 6, 28),), (BODYDK,))
+    for side, s, px, turn in (("R", 1, 490, 4), ("L", -1, 456, -8)):
+        o = lambda py, x, y=0.0: p.at(px, py) + np.array([x * s, y, 0]) * p.u
+        av.leg(p.d, "shin", side, o(782, 80, 8), o(806, 82, 16), o(p.g - 14, 84), [q * p.u for q in (17, 16.5, 15.5, 17)], LEG, CLAW, L=72 * p.u, r=14 * p.u, claw=28 * p.u, turn=turn)
+    m.build(k, skin(p, H), voxel=0.0055, smooth=4, band=0.006, wband=0.024)
+    E = av.eye_places(k, H, (94, -104, 6), (0.66, -0.74, 0.05))
+    eye = av.round_eye([(0, "#7A4E30"), (0.4, "#4C2E1E"), (1, INK)], INK, INK, at=(-0.06, 0.04), size=0.6, glint=((-0.26, 0.4, 0.26), (0.34, -0.42, 0.13)))
+    def lay(s):
+        for q, n in E if s in ("Open", "Fierce") else ():                # the pale ring round it
+            k.decal(q, n, (50 * p.u, 50 * p.u), RING, eps=0.0024, rings=8, segs=72)
+        av.lay_eyes(k, s, E, (37 * p.u, 37.5 * p.u), OVAL, eye, BODY, INK, rimwide=1.08, shut=1.0, line=0.18, rings=26, segs=78)
+    k.eye_states(lay)
     k.export(out_path)
 
 
