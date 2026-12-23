@@ -58,8 +58,9 @@ public class ClothingFloorTests
     /// <summary>A hand-made room, read afresh from its file.</summary>
     private static Map Room(string name) => GameDataFiles.Load<MapFile>(Path.Combine(MapDatabase.Folder, name + ".json")).ToMap();
 
-    // (the Isle of Armor's dojo uniform, plan 33 · GL8, is two garments of the story's own and none of Galar's fifteen)
-    private static bool IsScattered(Garment? g) => g?.Found != null && Lands.Contains(g.Found) && !g.Id.StartsWith("isle_dojo_", StringComparison.Ordinal);
+    // (the Isle of Armor's dojo uniform, plan 33 · GL8, and the Festival of Masks' lent jacket and headband, plan 34 · PD10,
+    // are garments of a story's own and none of their land's fifteen)
+    private static bool IsScattered(Garment? g) => g?.Found != null && Lands.Contains(g.Found) && !g.Id.StartsWith("isle_dojo_", StringComparison.Ordinal) && !g.Id.StartsWith("masks_", StringComparison.Ordinal);
 
     private static IEnumerable<Garment> Scattered => ClothingDatabase.All.Where(IsScattered);
 
