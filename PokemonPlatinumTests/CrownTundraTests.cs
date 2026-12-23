@@ -41,12 +41,7 @@ public class CrownTundraTests
     }
 
     [Fact]
-    public void TheBakeIsWhatTheDescriptionsGive()
-    {
-        var files = OpenWorldBake.RegionBake.Files(OpenWorldBake.RegionDescription.Read(Folder));
-        var differences = OpenWorldBake.RegionBake.Differences(Path.Combine(Folder, "baked"), files);
-        Assert.True(differences.Count == 0, "run `dotnet run --project tools/OpenWorldBake -- crown_tundra`:\n" + string.Join("\n", differences.Take(10)));
-    }
+    public void TheBakeIsWhatTheDescriptionsGive() => WholeBake.IsWhatTheDescriptionsGive("crown_tundra");
 
     [Fact]
     public void EveryPlaceHasItsSongItsWeatherAndWildPokemonOfTheTundrasOwnPokedex()
