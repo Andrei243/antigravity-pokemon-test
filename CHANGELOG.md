@@ -10,6 +10,8 @@ What changes from one release to the next, for players. Every session's close-ou
 - Thirty more garments are scattered through Galar and Paldea, fifteen in each. Some are given by people you talk to, and some lie in Poké Balls out in the open, which you can now see and pick up there.
 - In Romanian, every garment's name and description is now in Romanian, in the shops, in your wardrobe and at the dye house.
 - Carpathia's credits have a song of their own, a horă sung in Romanian.
+- All 400 of the game's own evolutions past level 100 have new models, sculpted from their designs, and the thirty-nine whose females look different have hers too.
+- Sinnoh's Pokémon are being sculpted a second time, to look their best: Lucario, Riolu, Monferno, Infernape and Toxicroak, and the legends Dialga, Palkia, Giratina, Cresselia and Darkrai so far.
 - Most of Carpathia's creatures, about two hundred of the 249, have new models, sculpted again to match their designs: first the dragons and the fates, the firebirds, eagles and cockerels, the bears, wolves and goats, the giants of fir, oak, stone and snow, the bats and pterosaurs, the ponies, the seahorses and the spirits of craft and song; then the foxes and otters, the snails and crayfish, the butterflies, beetles, bees and spiders, the jellyfish and fish, the sunflower and the snowdrops, the dancing bears, the carol stars and the walking castle; and more than thirty Tale Forms with them.
 - Losing a battle outside Sinnoh now takes you back to the last Pokémon Center you used in that region, as at home. It used to send you all the way back to the region's first house.
 - A loss in the Lumiose era or at the hub no longer leaves you locked in behind the nurse's counter, where a save could never be played on.
