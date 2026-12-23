@@ -226,6 +226,16 @@ public sealed class FrontierRecords
         return Stats[(int)stat] = Math.Clamp(value, 0, Most);
     }
 
+    /// <summary>
+    /// A stat that names a species by its number and counts nothing, so it isn't held to 9,999: Carpathia's species begin at
+    /// 10,001, and the Hall forgot whose streak it was (found 2026-12-22).
+    /// </summary>
+    public void SetSpecies(FrontierStat stat, int number)
+    {
+        while (Stats.Count <= (int)stat) Stats.Add(0);
+        Stats[(int)stat] = Math.Max(0, number);
+    }
+
     /// <summary><c>BattleFrontierSave_SetIfBetter</c>: the number if it beats what is kept; what is kept is returned.</summary>
     public int SetIfBetter(FrontierStat stat, int value)
     {

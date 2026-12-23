@@ -20,6 +20,12 @@ script OnEnter
   if var VAR_FIGHT_AREA_STATE == 1 place rival 655 426 up
   # FightArea_HideRival: with Charon caught at Stark Mountain he trains in the Survival Area (plan 02 · S15, part b)
   if var VAR_STARK_MOUNTAIN_ROOM_3_STATE >= 1 setflag FLAG_HIDE_FIGHT_AREA_RIVAL
+  # The ways on are open to whoever has won the battle here and has the National Pokédex, wherever it was given (found
+  # 2026-12-22: had in Kanto, Hoenn or Unova after the battle, neither scene that opens them could play again)
+  if var VAR_FIGHT_AREA_STATE < 2 goto Ashore
+  if nationaldex setflag FLAG_HIDE_FIGHT_AREA_BLOCKADE
+  end
+label Ashore
   if var VAR_FIGHT_AREA_STATE != 0 end
   # FightArea_OnFrame_Rival: as the player steps ashore
   if var PLAYER_X != 623 end

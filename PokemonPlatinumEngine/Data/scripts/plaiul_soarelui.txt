@@ -66,6 +66,7 @@ label After
 # then battles, at 68, catchable; beaten or run from, it comes back to the stall another noon.
 script EmptyStall
   if not flag CarpathiaHallOfFame end
+  if not flag FLAG_CARPATHIA_PROFESSORS_GONE end
   if flag FLAG_CARPATHIA_NAZDRAVAN_CAUGHT end
   # met once a day: back at its hour tomorrow if run from, lost to or beaten
   if flag FLAG_DAILY_CARPATHIA_NAZDRAVAN_GONE end

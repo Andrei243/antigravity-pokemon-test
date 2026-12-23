@@ -3023,7 +3023,7 @@ public sealed partial class ScriptRunner
             Query.NationalDex => host.NationalDex,
             Query.Objective => host.ShowsObjectives && Objectives.Current(host.Story, host.Region) != null,
             // The ways to play (plan 13 · V5)
-            Query.Rule => host.Rules.Has(c.Name),
+            Query.Rule => c.Other is { Length: > 0 } of && Data.PokemonDatabase.Get(of) is { } asked ? host.Rules.NeverCatches(asked) : host.Rules.Has(c.Name),
             // The Masters' Hall (plan 14 · B15): the chosen one's master beaten already
             Query.Titled => chosenMember is { IsEgg: false } titled && MasterTitles.Holds(story, titled.Species.Name),
             // IsMirageIslandPresent (plan 21 · H12, part h)

@@ -475,6 +475,22 @@ public class SuperContestTests
     }
 
     [Fact]
+    public void AMoveNoPlatinumContestKnowsIsAPlainActInItsTypesQuality()
+    {
+        // Two moves of the later games: with neither to show, the stage could not be left (found 2026-12-22)
+        var (contest, _) = Stage(mine: Mon("Clefable", "Moonblast", "Draining Kiss"));
+        var acting = new SuperContestActing(contest, new[] { 0, 1, 2, 3 });
+        Assert.True(acting.CanUse(0, M("Moonblast")));
+        var log = acting.Perform(Acts(("Moonblast", 0), ("Cut", 1), ("Cut", 1), ("Cut", 2)));
+        // A plain act's thirty, and the judge to itself
+        Assert.Equal(60, acting.Total[0]);
+        Assert.Contains(log, e => e.Step == ActingStep.Perform && e.Contestant == 0);
+        // Not twice running, as any move
+        Assert.False(acting.CanUse(0, M("Moonblast")));
+        Assert.True(acting.CanUse(0, M("Draining Kiss")));
+    }
+
+    [Fact]
     public void AMoveMayNotBeShownTwiceRunningUnlessItsEffectLetsIt()
     {
         var (contest, _) = Stage(mine: Mon("Turtwig", "Cut", "Double Kick", "Pound"));

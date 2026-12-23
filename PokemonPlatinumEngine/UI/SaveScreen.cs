@@ -104,6 +104,9 @@ public class SaveScreen
         AudioManager.PlaySound("save");
     }
 
+    /// <summary>The game couldn't be saved: the panel goes, and the game's notice says why.</summary>
+    public void Dismiss() => Close();
+
     /// <summary>Runs the panel's slide and the moment it stays up after saving.</summary>
     public void Advance(float dt)
     {

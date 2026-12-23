@@ -710,6 +710,7 @@
     "boxes": "BOXES",
     "camp": "CAMP",
     "noBoxLink": "The boxes can't be reached from here.",
+    "notWhileEntered": "That can't be done while a challenge is under way.",
     "bag": "BAG",
     "pokegear": "POKéGEAR",
     "pokenav": "POKéNAV",
@@ -1394,7 +1395,6 @@
     "contest": {
       "appeal": "APPEAL",
       "stat": "QUALITY",
-      "noContest": "This move has no turn on the contest stage.",
       "effect": {
         "None": "Nothing special: it earns its hearts and no more.",
         "FirstNextTurn": "Lets the performer go first next turn.",

@@ -137,6 +137,20 @@ public class StageShowTests
     }
 
     [Fact]
+    public void APressBetweenTwoFramesGoesWithTheNext()
+    {
+        // At sixty pictures a second every other one steps no frame: a press made there was lost (found 2026-12-22)
+        int Tricks(int pressed)
+        {
+            var run = new ShowRun(Show("hour_of_lanterns"), Player("pointed_hat"), 5);
+            while (!ShowRun.Autopilot(run)) run.Advance(1f / 30f, false);
+            for (int picture = 0; picture < 6; picture++) run.Advance(1f / 60f, picture == pressed);
+            return run.Tricks.Count(t => t.Performer == 0);
+        }
+        Assert.Equal((1, 1), (Tricks(0), Tricks(1)));
+    }
+
+    [Fact]
     public void TheEyesAlwaysSumToAHundred()
     {
         var run = new ShowRun(Show("hour_of_lanterns"), Player("pointed_hat"), 5);

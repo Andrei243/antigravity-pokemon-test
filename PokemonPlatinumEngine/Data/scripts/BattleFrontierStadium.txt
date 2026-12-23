@@ -168,6 +168,9 @@ script Sparring
   face self player
   speaker "Sparring Coach"
   say "The sparring room! Choose a type, enter three of it, and spar against Trainers who use it too, as long as you can."
+  facility sparring paused
+  if result == 1 goto SparResume
+label SparAsk
   choose "Which type will you spar with?" "Normal" "Fire" "Water" "Grass" "Electric" "More"
   if result == 0 goto Normal
   if result == 1 goto Fire
@@ -278,8 +281,9 @@ label SparNext
   facility sparring points
   text "{player} received {number} BP!"
   speaker "Sparring Coach"
-  choose "Your Pokémon are whole again. Keep going?" "Next match" "Retire"
+  choose "Your Pokémon are whole again. Keep going?" "Next match" "Retire" "Rest"
   if result == 0 goto SparNext
+  if result == 2 goto SparRest
   facility sparring finish won
   say "A fine streak. It's on the room's record."
   facility sparring end
@@ -299,3 +303,19 @@ label SparRefused
 label SparLater
   say "Come back when you feel like a workout."
   end
+label SparRest
+  facility sparring pause
+  say "Then rest well. Your streak is kept just as it stands, and your progress is saved."
+  frontier save
+  facility sparring end
+  end
+label SparResume
+  facility sparring resume
+  if result == 0 goto SparChanged
+  say "The streak you put down is waiting, just as you left it. Back to it!"
+  # Saved as under way: a game closed in the middle of it finds its streak ended
+  frontier save
+  goto SparNext
+label SparChanged
+  say "The three you entered aren't with you as they were, so the streak you put down is over."
+  goto SparAsk

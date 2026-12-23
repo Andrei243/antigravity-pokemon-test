@@ -67,6 +67,9 @@ public sealed class AthlonScreen
     /// <summary>Whether a team has three that may go in (no Eggs): what the clerk asks first.</summary>
     public static bool CanEnter(Party team) => AthlonRun.CanEnter(team);
 
+    /// <summary>Whether a Pokémon may be chosen for it: no Egg and no locked heart, as <see cref="AthlonRun.CanEnter"/> counts them.</summary>
+    public static bool MayRun(Pokemon p) => !p.IsEgg && !HeartLock.Refuses(p, LockedUse.Athlon);
+
     public void Open(Party team, AthlonRecords records, Random random)
     {
         party = team;
@@ -127,7 +130,8 @@ public sealed class AthlonScreen
                     AudioManager.PlaySound("cancel");
                     return;
                 }
-                if (Members[Cursor].IsEgg)
+                // (a locked heart is turned away as an Egg is, plan 44 · SD1: the clerk counted it out, and the choice let it in)
+                if (!MayRun(Members[Cursor]))
                 {
                     AudioManager.PlaySound("error");
                     return;

@@ -4,6 +4,29 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Losing a battle outside Sinnoh now takes you back to the last Pokémon Center you used in that region, as at home. It used to send you all the way back to the region's first house.
+- A loss in the Lumiose era or at the hub no longer leaves you locked in behind the nurse's counter, where a save could never be played on.
+- Fly and Teleport work out in the open in Galar, Paldea and Carpathia, and Teleport from a mine there no longer drops you in an empty corner of Sinnoh.
+- Beating a Gym Leader late no longer sets the story back. Winning Grant's Badge after Korrina's could stop Kalos's story for good, and Milo's after the others could shut Spikemuth's gate; games already stuck there go on again at the Tower of Mastery and on Route 9.
+- The Battle Zone's roads open, and Professor Rowan gives you the Poké Radar, even if your National Pokédex came from another region.
+- A Lunar Wing found in Unova no longer stops Canalave City's sailor from taking you to Fullmoon Island.
+- Furtunaur lies down at the end of its second battle if your run's rules can never let you catch it. It used to rise again for ever.
+- Costel now tells you Făt-Frumos' tale if you never heard it at the old horse's stall before the ridge. If you win Carpathia's League first, the two labs no longer speak of the professors as gone while they are still there; their notes can be read after the ridge.
+- The game never says it was saved when the save couldn't be written, and SAVE AND QUIT stays open if it wasn't.
+- In a Super Contest, moves from the later games can be shown on stage. A Pokémon that knew only such moves left you with nothing to choose and no way out.
+- The Battle Salon keeps the team you entered: its Pokémon can no longer be swapped, or given items, before the battles.
+- A challenge taken up again at the Battle Frontier, the streak house or the Battle Tree is saved as it begins, so closing the game after a loss no longer brings the challenge back.
+- The Battle Hall remembers the streak of a Pokémon from Carpathia, and a Pokémon above level 100 no longer meets the Hall Matron's at full strength while it battles at 100 itself.
+- The sparring room lets you rest and take your streak up again another day.
+- Under a run without the later mechanics, nobody uses them at the Battle Frontier either.
+- Pokéblocks raise only the qualities of their own flavours, a little more for a flavour the Pokémon likes. Every Pokéblock used to raise all five.
+- Trying a lost battle again keeps a friend in the partner's place, and the machines you had used up stay on the TM maker's list.
+- A place's own scene is no longer skipped when a Repel runs out or an Egg hatches on the very step into it.
+- A Rogue Mega can no longer be left with a Poké Doll or Roar and still count as calmed.
+- In Alola, Hau brings the Pokémon that is strong against yours to Malie City, and Lusamine and Lillie no longer stand on Aether Paradise's square during the rescue.
+- N gives you Waterfall at Unova's Victory Road, as he says, and not Defog.
+- Someone who left in an open region is back when they should be: the forest's Zarude returns the next day without starting the game again.
+- Quick presses in the stage show always count, and a press at the end of a photo tour no longer takes a picture in the next one.
 - More than a hundred of Carpathia's creatures have new models, sculpted again to match their designs: the dragons and the fates, the firebirds, eagles and cockerels, the bears, wolves and goats, the giants of fir, oak, stone and snow, the bats and pterosaurs, the ponies, the seahorses, the spirits of craft and song, and two dozen Tale Forms with them.
 - Once you are the Champion of any region, every Pokémon obeys you in all of them, traded ones too, with no Badge of the new region needed.
 - Hisui and the Lumiose era now rise with your journey: come to them after more regions and their Pokémon, trainers and Nobles are stronger to match. Hisui used to stay at levels 62 to 104 however far you had been.

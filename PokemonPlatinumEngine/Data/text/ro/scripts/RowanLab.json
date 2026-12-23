@@ -403,6 +403,22 @@
       "text": [
         "Excelent, {player}! Nu puteam cere mai mult. În șaizeci de ani n-am..."
       ]
+    },
+    {
+      "en": [
+        "Hm! Every last Pokémon of Sinnoh is in that Pokédex of yours, {player}. I had something put aside for that day."
+      ],
+      "text": [
+        "Hm! Fiecare Pokémon din Sinnoh e în Pokédexul tău, {player}. Pusesem ceva deoparte pentru ziua asta."
+      ]
+    },
+    {
+      "en": [
+        "That is the Poké Radar. Use it in tall grass, and it finds Pokémon that would never show themselves otherwise."
+      ],
+      "text": [
+        "Acesta e Poké Radar. Folosește-l în iarba înaltă și găsește Pokémoni care altfel nu s-ar arăta niciodată."
+      ]
     }
   ],
   "Rating": [

@@ -1153,9 +1153,12 @@ public class FrontierTests
         Assert.Null(host.Tower);
         Assert.NotNull(host.Frontier.Tower.Paused);
         Assert.Equal(2, host.Story.Var("VAR_BATTLE_TOWER_LOBBY_LOAD_ACTION"));
-        // Now, at the counter
+        // Now, at the counter: saved as she takes it up, with nothing left to take up twice (found 2026-12-22)
         host.Answers.Enqueue(0);
+        int saves = host.Log.Count(l => l == "frontier save 0");
         Play(host, runner, "BattleTower", "SingleAttendant", "single_attendant");
+        Assert.Null(host.Frontier.Tower.Paused);
+        Assert.Equal((saves + 2, 255), (host.Log.Count(l => l == "frontier save 0"), host.Story.Var("VAR_BATTLE_TOWER_LOBBY_LOAD_ACTION")));
         Assert.Equal((3, 2), (host.Tower!.NextOpponent, host.Story.Var("VAR_BATTLE_TOWER_BATTLE_ROOM_LOAD_ACTION")));
         Assert.Equal(trainers, host.Tower.Trainers);
         Play(host, runner, "BattleTowerBattleRoom", "OnEnter");

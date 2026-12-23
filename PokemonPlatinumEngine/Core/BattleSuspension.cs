@@ -41,6 +41,9 @@ public sealed class BattleSuspension
     /// </summary>
     public bool Field { get; set; }
 
+    /// <summary>Met in sight (plan 38 · EX3): the catch streak hears how it ends. False in a file from before 2026-12-22.</summary>
+    public bool InSight { get; set; }
+
     /// <summary>The slot of a roamer of an open map met in it (plan 46 · CP25b), which is gone for the day if it runs; null for any other battle.</summary>
     public int? OpenRoamer { get; set; }
 

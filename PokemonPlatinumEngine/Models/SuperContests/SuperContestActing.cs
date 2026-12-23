@@ -92,7 +92,7 @@ public sealed class SuperContestActing
     /// that turn its effect was <see cref="ContestEffect.ConsecutiveUse"/> (which lets it be shown twice, not thrice).
     /// </summary>
     public bool CanUse(int contestant, MoveData move) =>
-        move.Contest != null && !(move == LastMove[contestant] && repeatable[contestant] != move);
+        !(move == LastMove[contestant] && repeatable[contestant] != move);
 
     // ------------------------------------------------------------------ how the opponents choose
 
@@ -123,7 +123,7 @@ public sealed class SuperContestActing
         {
             var move = m < who.Pokemon.Moves.Count ? who.Pokemon.Moves[m].Data : null;
             slots[m] = move != null && CanUse(contestant, move)
-                ? new Slot(move, move.Contest!.Effect, move.Contest.Type)
+                ? new Slot(move, ContestRules.Act(move).Effect, ContestRules.Act(move).Type)
                 : new Slot(null, ContestEffect.None, ContestStat.Cool);
         }
         int[] moveWeight = new int[4];
@@ -288,7 +288,7 @@ public sealed class SuperContestActing
         acts = choices.Select((choice, c) => new Act
         {
             Move = choice.Move,
-            Effect = choice.Move.Contest!.Effect,
+            Effect = ContestRules.Act(choice.Move).Effect,
             Judge = choice.Judge,
             Others = choices.Count(o => o.Judge == choice.Judge) - 1
         }).ToArray();
@@ -327,7 +327,7 @@ public sealed class SuperContestActing
 
             // ov17_022463C4: the judge's voltage
             Look(c);
-            int change = ContestRules.Voltage(contest.Category, act.Move.Contest!.Type);
+            int change = ContestRules.Voltage(contest.Category, ContestRules.Act(act.Move).Type);
             int j = act.Judge;
             if (change > 0 && !act.NoVoltageUp)
                 voltageNow[j] = Math.Min(ContestRules.FullVoltage, voltageNow[j] + change);
@@ -483,7 +483,7 @@ public sealed class SuperContestActing
                 Say(c, step, Math.Min(act.Others, 3));
                 break;
             case ContestEffect.TwoHeartsWhenVoltageUp:
-                if (ContestRules.Voltage(contest.Category, act.Move.Contest!.Type) > 0 && !act.NoVoltageUp)
+                if (ContestRules.Voltage(contest.Category, ContestRules.Act(act.Move).Type) > 0 && !act.NoVoltageUp)
                 {
                     act.Bonus += 20;
                     Say(c, step);
@@ -583,7 +583,7 @@ public sealed class SuperContestActing
                 break;
             case ContestEffect.TwoVoltageInARowAdvantage:
                 if (before == null || act.NoVoltageUp || before.NoVoltageUp) break;
-                if (ContestRules.Voltage(contest.Category, act.Move.Contest!.Type) > 0 && ContestRules.Voltage(contest.Category, before.Move.Contest!.Type) > 0)
+                if (ContestRules.Voltage(contest.Category, ContestRules.Act(act.Move).Type) > 0 && ContestRules.Voltage(contest.Category, ContestRules.Act(before.Move).Type) > 0)
                 {
                     act.Bonus += 30;
                     Say(c, step, 0, Order[place - 1]);

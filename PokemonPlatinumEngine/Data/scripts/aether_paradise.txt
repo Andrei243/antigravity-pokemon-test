@@ -41,12 +41,19 @@ script Tour
   end
 
 
+# Whoever the rescue is about is in the head office from then on (a save from before 2026-12-22 had the two on the square)
+script OnEnter
+  if not flag FLAG_ALOLA_AETHER_RESCUE end
+  setflag FLAG_ALOLA_AETHER_LUSAMINE_DONE
+  setflag FLAG_ALOLA_AETHER_LILLIE_DONE
+  end
+
+
 # The pier's trigger when Lusamine has taken Lillie: Wicke opens the head office
 script Rescue
+  if flag FLAG_ALOLA_AETHER_RESCUE end
   scene "The rescue at Aether Paradise"
   clearflag FLAG_ALOLA_AETHER_WICKE_DONE
-  clearflag FLAG_ALOLA_AETHER_LUSAMINE_DONE
-  clearflag FLAG_ALOLA_AETHER_LILLIE_DONE
   setflag FLAG_ALOLA_AT_AETHER
   hide lusamine
   hide lillie

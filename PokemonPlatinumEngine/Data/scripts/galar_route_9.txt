@@ -11,7 +11,10 @@ script BikeKit
   face bike_mechanic player
   speaker "Mechanic"
   if flag FLAG_GALAR_BIKE_WATER goto Fitted
+  # (Circhester's gym itself, whatever a Badge won late set the count back to before 2026-12-22)
+  if flag FLAG_GALAR_DEFEATED_CIRCHESTER_GYM goto Six
   if var VAR_GALAR_STORY < 32 goto NotYet
+label Six
   scene "The bike's water kit"
   say "A challenger with six badges, and no way over the bay? Every League bike can take to the water. It only wants the kit."
   say "Hand it here a minute... a float under each wheel, a turbine on the back... There! Off you go across."
@@ -40,6 +43,10 @@ label Fitted
 script SpikemuthGate
   if var VAR_GALAR_STORY >= 34 end
   if var VAR_GALAR_STORY == 33 goto Marnie
+  # (a count a Badge won late set back before 2026-12-22: through it already, or the kit fitted and Marnie still to come)
+  if flag FLAG_GALAR_DEFEATED_SPIKEMUTH_GYM end
+  if flag FLAG_GALAR_MARNIE_SPIKEMUTH end
+  if flag FLAG_GALAR_BIKE_WATER goto Marnie
   text "The shutter over Spikemuth's gate is down and locked. Team Yell have painted it all over."
   walkto player route9_gate_back
   end

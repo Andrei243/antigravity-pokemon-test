@@ -21,7 +21,7 @@ script N
   walk n down 5
   say "The Pokémon League lies past Victory Road. The road is long, and the Pokémon on it are strong."
   say "Take this. Parts of the new road can only be climbed with Waterfall."
-  give "HM05"
+  give "HM07"
   say "You and your Pokémon... I believe you will reach the League, and find there the truth of what you are to one another."
   say "That is what I see ahead for you. Farewell."
   walk n up 5

@@ -163,6 +163,78 @@ public class RetryAndSuspendTests
     }
 
     [Fact]
+    public void TheSameBattleAgainIsTheSameInEverySetting()
+    {
+        // Every property of a setup but the foes, the chance and a film's two (found 2026-12-22: how the Pokémon was met, a
+        // friend in the partner's place and three more were left out of the second try)
+        var given = new[] { "WildPokemon", "Trainers", "Partner", "Random", "FirstTrainerPokemon", "StudioFilm", "StudioTakeNumber" };
+        var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+        var kept = typeof(BattleSetup).GetProperties(flags).Where(p => p.CanWrite && !given.Contains(p.Name)).ToList();
+        var blank = (BattleSetup)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(BattleSetup));
+        object Sample(Type type, string name)
+        {
+            type = Nullable.GetUnderlyingType(type) ?? type;
+            if (type == typeof(bool)) return true;
+            if (type == typeof(int)) return 7;
+            if (type == typeof(string)) return name;
+            if (type.IsEnum) return Enum.GetValues(type).GetValue(Enum.GetValues(type).Length - 1)!;
+            if (type.IsGenericType && type.IsInterface) return Array.CreateInstance(type.GetGenericArguments()[0], 0);
+            if (type.IsInterface || type.IsAbstract) type = typeof(BattleSetup).Assembly.GetTypes().First(t => !t.IsAbstract && !t.IsInterface && type.IsAssignableFrom(t));
+            return System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(type);
+        }
+        foreach (var p in kept) p.SetValue(blank, Sample(p.PropertyType, p.Name));
+        var again = blank.Again(new List<Pokemon>(), new List<Trainer>(), null, null, new Random(1));
+        var lost = kept.Where(p => !Equals(p.GetValue(blank), p.GetValue(again))).Select(p => p.Name).ToList();
+        Assert.True(lost.Count == 0, "Left out of the second try: " + string.Join(", ", lost));
+    }
+
+    [Fact]
+    public void TheMachinesHadAreRememberedThroughATryAgain()
+    {
+        Play(folder =>
+        {
+            var (engine, game) = Begun(retry: true);
+            game.Bag.NoteMachinesHad(new[] { "TM01" });
+            Assert.Contains("TM01", game.Bag.MachinesHad);
+            game.StartWildBattle(new WildEncounterEntry { SpeciesName = "Rattata", MinLevel = 60, MaxLevel = 60, Weight = 100 });
+            Until(engine, () => game.State == GameState.Battle, "the battle");
+            var first = game.Battle!;
+            Lose(engine, first, usePotion: false);
+            game.AnswerRetry(RetryChoice.TryAgain);
+            Until(engine, () => game.State == GameState.Battle && game.Battle != first, "the battle again");
+            Assert.Contains("TM01", game.Bag.MachinesHad);
+        });
+    }
+
+    [Fact]
+    public void ABattleMetInSightGoesOnTheStreakThoughItWasSuspended()
+    {
+        Play(folder =>
+        {
+            var (engine, game) = Begun(retry: false, level: 60);
+            game.Bag.AddItem(ItemDatabase.Get("Master Ball")!, 1);
+            Assert.True(game.Save());
+            Assert.True(game.MeetSeen(game.StandWild("Bidoof", 3, game.Player.GridX, game.Player.GridY + 1, Direction.Up)));
+            Until(engine, () => game.State == GameState.Battle, "the battle");
+            Until(engine, () => game.Battle!.HUD.MenuState == BattleMenuState.Main, "the battle's menu", press: true);
+            game.RequestClose();
+            game.AnswerClose(CloseChoice.SuspendAndQuit);
+            Assert.True(BattleSuspension.Exists(SavePaths.Current, game.SaveSlot));
+
+            var later = Headless();
+            later.ContinueGame(game.SaveSlot);
+            Until(later, () => later.Drive.State == GameState.Battle, "the battle taken up");
+            var taken = later.Drive.Battle!;
+            Until(later, () => taken.HUD.MenuState == BattleMenuState.Main, "its menu", press: true);
+            taken.UseBagItem("Master Ball");
+            Until(later, () => taken.IsBattleOver, "the catch", press: true);
+            Assert.Equal(BattleResult.EnemyCaught, taken.Result);
+            Until(later, () => later.Drive.State == GameState.Overworld, "the field after the catch", press: true);
+            Assert.Equal(1, later.Drive.Flow.CatchStreak.StreakFor("Bidoof"));
+        });
+    }
+
+    [Fact]
     public void WithTheRowOffALossWhitesOutAsItAlwaysHas()
     {
         Play(folder =>

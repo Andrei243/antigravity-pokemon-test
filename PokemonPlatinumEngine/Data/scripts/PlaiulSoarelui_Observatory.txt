@@ -6,6 +6,8 @@
 
 # In at the door for the first time
 script OnEnter
+  # (the rival keeps the door with Costel only once the professor is gone)
+  if not flag FLAG_CARPATHIA_PROFESSORS_GONE hide rival_observatory
   if var VAR_CARPATHIA_RIDGE >= 5 goto Ridge
   if var VAR_CARPATHIA_STORY != 7 end
   scene "Ilie's observatory"
@@ -97,13 +99,25 @@ label Told
 script Costel
   face costel_observatory player
   speaker "Costel"
+  if not flag FLAG_CARPATHIA_PROFESSORS_GONE goto Counting
+  # Făt-Frumos' tale from the professor's notes, for whoever never heard it at the stall (I-2, the chapters' "after the ridge")
+  tale has "fatfrumos"
+  if result == 0 goto Tale
   if flag CarpathiaHallOfFame goto Keeper
+label Counting
   say "I'm writing down where the sun set yesterday, to the minute. The professor checks. He always checks."
   end
 # After the Hall of Fame (plan 46 · CP27, the chapters' A-1): Costel keeps the observatory, the rival with him
 label Keeper
   say "Eleven spots this morning. I counted twice so he can't say I counted the dust. ...He'd say it anyway."
   say "His notebook's on the table. Go on, read it. He wrote in it every night. Mostly about the weather. Mostly."
+  end
+label Tale
+  say "He left a page on top of the pile. It says: for {player}, if I'm late to the old fellow's supper."
+  say "It's Făt-Frumos, the prince who was promised youth without age, and his starved old horse that ate embers and grew young."
+  say "And underneath: tell it in a battle and nothing can wear your side down. No stat of yours can fall while it holds."
+  tale learn "fatfrumos"
+  say "I read it out the way he does. I even put the grumbling in."
   end
 
 
@@ -133,6 +147,7 @@ label Window
 # The professor's notebook on the table (the chapters' A-1), read a page at a time once the Hall of Fame is behind the
 # player. The last page is what he wrote about Professor Lupescu; reading it is what Nazdravan waits for (A-7)
 script Notes
+  if not flag FLAG_CARPATHIA_PROFESSORS_GONE goto Working
   if not flag CarpathiaHallOfFame goto Working
   text "Professor Sorescu's notebook lies open on the table beside a cold cup. His spectacles' case is on top of it."
   notes "ilie"

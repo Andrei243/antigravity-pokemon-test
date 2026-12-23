@@ -179,16 +179,23 @@ public sealed class ShowRun
         Frame++;
     }
 
-    /// <summary>Real time at thirty frames a second; the press goes with the first frame stepped.</summary>
+    // A press made while no frame was due, waiting for the next
+    private bool pressOwed;
+
+    /// <summary>
+    /// Real time at thirty frames a second; the press goes with the first frame stepped, in this call or, where no frame is
+    /// due yet, in the next that steps one (found 2026-12-22: at sixty pictures a second half the presses fell between two
+    /// frames and did nothing).
+    /// </summary>
     public void Advance(float dt, bool press)
     {
+        pressOwed |= press;
         carried += dt * FramesPerSecond;
-        bool first = true;
         while (carried >= 1f && !Over)
         {
             carried -= 1f;
-            Step(press && first);
-            first = false;
+            Step(pressOwed);
+            pressOwed = false;
         }
     }
 

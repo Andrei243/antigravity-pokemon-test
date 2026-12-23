@@ -18,10 +18,10 @@ script Opal
   setflag FLAG_GALAR_DEFEATED_BALLONLEA_GYM
   defeat "galar_gym_trainer_posy"
   defeat "galar_gym_trainer_luned"
-  setvar VAR_GALAR_STORY 30
+  if var VAR_GALAR_STORY < 30 setvar VAR_GALAR_STORY 30
   say "Five badges. The road on runs back through Hammerlocke and out of its east gate, north to Circhester. Off you go, dear."
-  setflag FLAG_GALAR_HOP_CIRCHESTER
-  setflag FLAG_GALAR_SONIA_CIRCHESTER
+  if var VAR_GALAR_STORY == 30 setflag FLAG_GALAR_HOP_CIRCHESTER
+  if var VAR_GALAR_STORY == 30 setflag FLAG_GALAR_SONIA_CIRCHESTER
   objective galarCirchester
   endscene
   end

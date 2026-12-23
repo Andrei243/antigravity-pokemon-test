@@ -422,6 +422,8 @@ public sealed class BattleSetup
         Pokedex = Pokedex,
         PcStorage = PcStorage,
         Place = Place,
+        // (how it was met, for the mark of a catch still to come, plan 10 · F9)
+        Encounter = Encounter,
         Format = Format,
         WildPokemon = wild,
         Trainers = trainers,
@@ -440,7 +442,9 @@ public sealed class BattleSetup
         MoveHints = MoveHints,
         Tales = Tales,
         TrainerLines = TrainerLines,
+        BeastWords = BeastWords,
         Frontier = Frontier,
+        NoRewards = NoRewards,
         NoBattleItems = NoBattleItems,
         OffersSwitch = OffersSwitch,
         Reclaimer = Reclaimer,
@@ -453,6 +457,9 @@ public sealed class BattleSetup
         Restrictions = Restrictions,
         Scene = Scene,
         PlayerController = PlayerController,
+        EnemyController = EnemyController,
+        // (a friend chooses for the partner in the second try as in the first, plan 13 · V20)
+        FriendPartner = FriendPartner,
         Palace = Palace,
         TurnLimit = TurnLimit,
         VictoryMusic = VictoryMusic,

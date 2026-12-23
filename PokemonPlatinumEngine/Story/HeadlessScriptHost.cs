@@ -1859,6 +1859,8 @@ public sealed partial class HeadlessScriptHost : IScriptHost
             case "score":
                 FrontierScore += number;
                 return 1;
+            case "save":
+                return SaveFails ? 0 : 1;
             case "records":
             case "subwayrecords":
             case "facilityboard":

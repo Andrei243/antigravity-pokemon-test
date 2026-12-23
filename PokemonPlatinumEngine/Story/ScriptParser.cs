@@ -2045,7 +2045,9 @@ public static class ScriptParser
             {
                 string rule = r.Text("a rule of the run").ToLowerInvariant();
                 if (!Models.RunRules.RuleNames.Contains(rule)) throw r.Error($"'{rule}' is no rule of a run ({string.Join(", ", Models.RunRules.RuleNames)})");
-                return new Condition { Query = Query.Rule, Negated = negated, Name = rule };
+                // nocatching of one species: whether the run leaves any way to catch it (RunRules.NeverCatches)
+                string of = rule == "nocatching" && r.PeekQuoted ? r.Text("a species' name") : "";
+                return new Condition { Query = Query.Rule, Negated = negated, Name = rule, Other = of };
             }
             default:
                 throw r.Error($"'{word}' is nothing an 'if' can ask");

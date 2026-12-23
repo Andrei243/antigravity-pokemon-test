@@ -38,6 +38,15 @@ public class OpenFieldGameTests
     [Fact]
     public void ThePlayerInAnOpenMapStandsWhileTheClockRunsAndIsSavedToTheMillimetre()
     {
+        // (a day with no festival on it: from 18 December to 2 January the first frame's clock sets midwinter's flag, plan 40 · GE9)
+        var date = GameClock.FixedDate;
+        GameClock.FixedDate = Start.Date;
+        try { StandInAnOpenMap(); }
+        finally { GameClock.FixedDate = date; }
+    }
+
+    private static void StandInAnOpenMap()
+    {
         Headless.Play(engine =>
         {
             Headless.PastTheOpening(engine);

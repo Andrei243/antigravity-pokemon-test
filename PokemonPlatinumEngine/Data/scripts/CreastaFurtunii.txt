@@ -207,7 +207,8 @@ label Balls
   wildbattle "Furtunaur" 56 nofleeing hp 33 canlose
   if result == 3 goto Caught
   if lost goto Spent
-  if rule nocatching goto LiesDown
+  # (no ball at all, or none this run may throw at it: it can only ever lie down)
+  if rule nocatching "Furtunaur" goto LiesDown
   text "Furtunaur sags in its chains, and the chains hold it up. It will not be let fall. It rises again, slowly."
   end
 label Spent

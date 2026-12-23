@@ -18,8 +18,8 @@ script Nessa
   setflag FLAG_GALAR_DEFEATED_HULBURY_GYM
   defeat "galar_gym_trainer_marina"
   defeat "galar_gym_trainer_finn"
-  setflag FLAG_GALAR_BEDE_IN_MINE_2
-  setvar VAR_GALAR_STORY 21
+  if var VAR_GALAR_STORY < 21 setflag FLAG_GALAR_BEDE_IN_MINE_2
+  if var VAR_GALAR_STORY < 21 setvar VAR_GALAR_STORY 21
   objective galarMineTwo
   say "Kabu's gym in Motostoke is next. Galar Mine No. 2 will take you there, just south of town."
   endscene

@@ -58,8 +58,8 @@ script AfterTheBadge
   setflag FLAG_GALAR_DEFEATED_STOW_ON_SIDE_GYM
   defeat "galar_gym_trainer_cerys"
   defeat "galar_gym_trainer_dai"
-  setflag FLAG_GALAR_BEDE_AT_MURAL
-  setvar VAR_GALAR_STORY 28
+  if var VAR_GALAR_STORY < 28 setflag FLAG_GALAR_BEDE_AT_MURAL
+  if var VAR_GALAR_STORY < 28 setvar VAR_GALAR_STORY 28
   objective galarMural
   text "As {player} left the pitch, a deep rumble came down from the hill above the town."
   return

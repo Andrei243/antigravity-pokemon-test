@@ -909,8 +909,13 @@ public class BattleFactoryTests
         menus = 10;
         host.Decide = (asked, answers) => asked.Contains("Are you ready?") ? 2 : 0;
         host.Transcript.Clear();
+        int saves = host.Log.Count(l => l == "frontier save 0");
         Play(host, runner, "BattleFactory", "SingleAttendant", "single_attendant");
         Assert.Equal((true, 2), (host.Factory!.Resumed, host.Factory.Battle));
+        // Saved as she takes it up, with nothing left to take up: a game closed in the middle of it finds its streak ended
+        // (found 2026-12-22: the save still held the challenge as it was put down, and a loss could be undone for ever)
+        Assert.Null(host.Frontier.Factory.Paused);
+        Assert.Equal((saves + 2, 255), (host.Log.Count(l => l == "frontier save 0"), host.Story.Var("VAR_BATTLE_FACTORY_LOBBY_LOAD_ACTION")));
         Assert.Equal(team, host.Factory.Team.Select(r => r.Set));
         Assert.Equal("BattleFactoryCorridor", LastWarp(host));
         PlayOn(host, runner);

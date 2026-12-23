@@ -552,9 +552,16 @@
       "en": [
         "Your Pokémon are whole again. Keep going?",
         "Next match",
-        "Retire"
+        "Retire",
+        "Rest"
       ],
       "text": [
+        "Pokémonii tăi sunt din nou întregi. Continui?",
+        "Următorul meci",
+        "Mă retrag",
+        "Mă odihnesc"
+      ],
+      "was": [
         "Pokémonii tăi sunt din nou întregi. Continui?",
         "Următorul meci",
         "Mă retrag"
@@ -606,6 +613,30 @@
       ],
       "text": [
         "Revino când ai chef de un antrenament."
+      ]
+    },
+    {
+      "en": [
+        "Then rest well. Your streak is kept just as it stands, and your progress is saved."
+      ],
+      "text": [
+        "Atunci odihnește-te. Seria ta rămâne exact unde e, iar progresul e salvat."
+      ]
+    },
+    {
+      "en": [
+        "The streak you put down is waiting, just as you left it. Back to it!"
+      ],
+      "text": [
+        "Seria pe care ai lăsat-o te așteaptă, exact cum era. Înapoi la treabă!"
+      ]
+    },
+    {
+      "en": [
+        "The three you entered aren't with you as they were, so the streak you put down is over."
+      ],
+      "text": [
+        "Cei trei pe care i-ai înscris nu mai sunt cu tine așa cum erau, deci seria pe care ai lăsat-o s-a încheiat."
       ]
     }
   ]

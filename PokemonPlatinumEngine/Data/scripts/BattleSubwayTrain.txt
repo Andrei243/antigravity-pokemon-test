@@ -161,8 +161,8 @@ label PutDown
   sound "crossing_engine"
   warp "GearStation" 11 4 down
   fade in
-  text "{player} saved the game."
   frontier save
+  if result == 1 text "{player} saved the game."
   end
 
 label Lost
