@@ -1,0 +1,29 @@
+{
+  // The Tunnel to the Top (plan 33 · GL9): from Snowslide Slope through the mountain to its south face, with a hall half way. The land's own
+  // rock, cut by carve/caves.json. Our own place.
+  "markers": [
+    { "name": "tunnel_hall", "at": [-80, 28.45, -120], "yaw": 90 }
+  ],
+  "zones": [
+    {
+      "name": "the_tunnel",
+      "polygon": [[-87, -124], [-73, -124], [-72, -117], [-88, -117]],
+      "minY": 27, "maxY": 34,
+      "slots": [
+        { "species": "Zubat", "minLevel": 62, "maxLevel": 63, "weight": 14 },
+        { "species": "Golbat", "minLevel": 64, "maxLevel": 66, "weight": 8 },
+        { "species": "Crobat", "minLevel": 66, "maxLevel": 68, "weight": 2 },
+        { "species": "Carbink", "minLevel": 63, "maxLevel": 65, "weight": 8 },
+        { "species": "Durant", "minLevel": 63, "maxLevel": 65, "weight": 8 },
+        { "species": "Heatmor", "minLevel": 63, "maxLevel": 65, "weight": 6 },
+        { "species": "Rolycoly", "minLevel": 62, "maxLevel": 64, "weight": 12 },
+        { "species": "Carkol", "minLevel": 64, "maxLevel": 66, "weight": 6 },
+        { "species": "Coalossal", "minLevel": 67, "maxLevel": 68, "weight": 1 },
+        { "species": "Bronzor", "minLevel": 62, "maxLevel": 64, "weight": 10 },
+        { "species": "Baltoy", "minLevel": 62, "maxLevel": 64, "weight": 8 },
+        { "species": "Claydol", "minLevel": 65, "maxLevel": 67, "weight": 3 }
+      ],
+      "density": 8, "cap": 4
+    }
+  ]
+}

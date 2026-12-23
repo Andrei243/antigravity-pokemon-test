@@ -34,6 +34,8 @@ partial class Harness
         if (Environment.GetEnvironmentVariable("GALAR_FROM") == "isle") { GalarIsle(); return; }
         // ...and its story's pieces, the towers and Galar's maps (plan 33 · GL8, its second session)
         if (Environment.GetEnvironmentVariable("GALAR_FROM") == "armor") { GalarArmor(); return; }
+        // Plan 33 · GL9: the Crown Tundra, the third
+        if (Environment.GetEnvironmentVariable("GALAR_FROM") == "tundra") { GalarTundra(); return; }
         foreach (var (shot, marker) in new[]
         {
             ("ga70_hammerlocke", "hammerlocke_south_gate"),

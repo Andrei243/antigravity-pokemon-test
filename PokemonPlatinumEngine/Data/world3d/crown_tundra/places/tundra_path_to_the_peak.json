@@ -1,0 +1,28 @@
+{
+  // The Path to the Peak (plan 33 · GL9): a shelf on the mountain's south face from the tunnel's far mouth up to the shrine, the whole
+  // tundra under it. Our own road.
+  "markers": [
+    { "name": "peak_path_foot", "at": [-55, 29.93, -113], "yaw": 90 },
+    { "name": "peak_path_middle", "at": [-14, 36.8, -111.4], "yaw": 90 }
+  ],
+  "zones": [
+    {
+      "name": "the_peaks_shelf",
+      "polygon": [[-48, -109.4], [-30, -108.6], [0, -109.6], [8, -111.4], [6, -114.6], [-4, -114.6], [-30, -113.6], [-46, -115]],
+      "minY": 28, "maxY": 46,
+      "slots": [
+        { "species": "Noibat", "minLevel": 63, "maxLevel": 65, "weight": 14, "time": "Night" },
+        { "species": "Swablu", "minLevel": 62, "maxLevel": 64, "weight": 14, "time": "Day" },
+        { "species": "Corviknight", "minLevel": 66, "maxLevel": 68, "weight": 3 },
+        { "species": "Druddigon", "minLevel": 64, "maxLevel": 66, "weight": 8 },
+        { "species": "Absol", "minLevel": 64, "maxLevel": 66, "weight": 5 },
+        { "species": "Bronzor", "minLevel": 62, "maxLevel": 64, "weight": 12 },
+        { "species": "Bronzong", "minLevel": 65, "maxLevel": 67, "weight": 4 }
+      ],
+      "density": 6, "cap": 3
+    }
+  ],
+  "people": [
+    { "name": "tundra_cadoc", "at": [-22, 35.4, -111], "yaw": 270, "trainer": "galar_black_belt_cadoc", "lines": ["One path up. One path down. One of us standing on it. Let us see which!", "Pass. The mountain has chosen."], "sight": {"length": 8, "angle": 50} }
+  ]
+}

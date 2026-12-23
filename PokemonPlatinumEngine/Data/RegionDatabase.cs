@@ -1261,6 +1261,9 @@ public static class RegionDatabase
                 "ArmorStation", "MasterDojo",
                 // (GL8's second session: the insides of the Towers of Two Fists)
                 "TowerOfDarkness", "TowerOfWaters",
+                // Plan 33 · GL9: the Crown Tundra's station, Peony's lodge and the mayor's house, on Galar's third open map,
+                // "CrownTundra" (Data/world3d/crown_tundra)
+                "CrownTundraStation", "Freezington_PeonysLodge", "Freezington_MayorsHouse",
             }
         },
         new()

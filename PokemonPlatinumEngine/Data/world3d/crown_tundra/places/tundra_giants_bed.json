@@ -1,0 +1,106 @@
+{
+  // The Giant's Bed (plan 33 · GL9): the wide green valley in the tundra's middle, where a giant is said to have slept: the stones are its hand,
+  // the round tarn the dent of its elbow. Two sealed temples stand in it, of rock in the north-west and of two colours in the
+  // east. Our own place. Scripts: Data/scripts/tundra_giants_bed.txt
+  "markers": [
+    { "name": "giants_bed_west", "at": [-34, 13.25, 71], "yaw": 90 },
+    { "name": "giants_bed_middle", "at": [4, 8.22, 28], "yaw": 180 },
+    { "name": "rock_temple", "at": [-26, 8.83, -23], "yaw": 180 },
+    { "name": "split_temple", "at": [56, 8.04, 7], "yaw": 180 },
+    { "name": "giants_bed_east", "at": [70, 7.98, 19], "yaw": 90 }
+  ],
+  "triggers": [
+    { "name": "the_rock_temple", "cylinder": {"at": [-26, -26.4], "radius": 1.6, "bottom": 7.59, "top": 12.59}, "script": "TheRockTemple" },
+    { "name": "the_split_temple", "cylinder": {"at": [56, 3.6], "radius": 1.6, "bottom": 7, "top": 12}, "script": "TheSplitTemple" }
+  ],
+  "solids": [
+    { "name": "the Rock Peak Ruins 1", "min": [-31.4, 8.6, -42.4], "max": [-20.6, 15, -31.6] },
+    { "name": "the Split-Decision Ruins 4", "min": [50.6, 8, -12.4], "max": [61.4, 14.4, -1.6] }
+  ],
+  "monuments": [
+    { "name": "the Rock Peak Ruins 1", "kind": "titanTemple", "min": [-32, 8.6, -43], "max": [-20, 16.6, -31] },
+    { "name": "the Split-Decision Ruins 4", "kind": "titanTemple", "min": [50, 8, -13], "max": [62, 16, -1] }
+  ],
+  "zones": [
+    {
+      "name": "bed_west",
+      "polygon": [[-38, 12], [-8, 8], [0, 22], [-6, 52], [-28, 62], [-38, 60]],
+      "minY": 5, "maxY": 14,
+      "slots": [
+        { "species": "Gossifleur", "minLevel": 62, "maxLevel": 64, "weight": 16 },
+        { "species": "Eldegoss", "minLevel": 64, "maxLevel": 66, "weight": 6 },
+        { "species": "Cottonee", "minLevel": 62, "maxLevel": 64, "weight": 14 },
+        { "species": "Skwovet", "minLevel": 62, "maxLevel": 63, "weight": 16 },
+        { "species": "Greedent", "minLevel": 64, "maxLevel": 66, "weight": 8 },
+        { "species": "Wooloo", "minLevel": 62, "maxLevel": 63, "weight": 14 },
+        { "species": "Dubwool", "minLevel": 64, "maxLevel": 66, "weight": 8 },
+        { "species": "Audino", "minLevel": 63, "maxLevel": 65, "weight": 5 },
+        { "species": "Rookidee", "minLevel": 62, "maxLevel": 63, "weight": 12, "time": "Day" }
+      ],
+      "rustle": [
+        { "species": "Munchlax", "minLevel": 62, "maxLevel": 63, "weight": 6 },
+        { "species": "Cleffa", "minLevel": 62, "maxLevel": 62, "weight": 8 },
+        { "species": "Riolu", "minLevel": 62, "maxLevel": 64, "weight": 8 }
+      ],
+      "density": 2, "cap": 5
+    },
+    {
+      "name": "bed_north",
+      "polygon": [[-14, -44], [44, -44], [46, -18], [40, 2], [12, 4], [8, -24], [-16, -22]],
+      "minY": 5, "maxY": 14,
+      "slots": [
+        { "species": "Nidorina", "minLevel": 63, "maxLevel": 65, "weight": 10 },
+        { "species": "Nidorino", "minLevel": 63, "maxLevel": 65, "weight": 10 },
+        { "species": "Nidoqueen", "minLevel": 66, "maxLevel": 68, "weight": 2 },
+        { "species": "Nidoking", "minLevel": 66, "maxLevel": 68, "weight": 2 },
+        { "species": "Ponyta-Galar", "minLevel": 63, "maxLevel": 65, "weight": 10 },
+        { "species": "Rapidash-Galar", "minLevel": 65, "maxLevel": 67, "weight": 4 },
+        { "species": "Elekid", "minLevel": 62, "maxLevel": 63, "weight": 7, "weather": ["Thunderstorm", "Rain"] },
+        { "species": "Magby", "minLevel": 62, "maxLevel": 63, "weight": 7, "weather": ["Clear", "Drought"] },
+        { "species": "Swablu", "minLevel": 62, "maxLevel": 64, "weight": 14 },
+        { "species": "Altaria", "minLevel": 65, "maxLevel": 67, "weight": 5 },
+        { "species": "Clefairy", "minLevel": 63, "maxLevel": 65, "weight": 6, "time": "Night" }
+      ],
+      "density": 2, "cap": 6
+    },
+    {
+      "name": "bed_east",
+      "polygon": [[42, 26], [70, 26], [70, 68], [44, 70], [40, 56]],
+      "minY": 5, "maxY": 14,
+      "slots": [
+        { "species": "Tyrunt", "minLevel": 63, "maxLevel": 65, "weight": 8 },
+        { "species": "Amaura", "minLevel": 63, "maxLevel": 65, "weight": 8 },
+        { "species": "Druddigon", "minLevel": 64, "maxLevel": 66, "weight": 8 },
+        { "species": "Bagon", "minLevel": 63, "maxLevel": 65, "weight": 10 },
+        { "species": "Gible", "minLevel": 63, "maxLevel": 65, "weight": 10 },
+        { "species": "Larvitar", "minLevel": 63, "maxLevel": 65, "weight": 10 },
+        { "species": "Snorlax", "minLevel": 66, "maxLevel": 68, "weight": 2 },
+        { "species": "Corvisquire", "minLevel": 63, "maxLevel": 65, "weight": 14 },
+        { "species": "Boltund", "minLevel": 64, "maxLevel": 66, "weight": 8 }
+      ],
+      "density": 2, "cap": 5
+    }
+  ],
+  "people": [
+    { "name": "tundra_deri", "at": [21, 7.93, 29], "yaw": 200, "trainer": "galar_worker_deri", "lines": ["They sent me to measure the giant. I've done one finger. Take my mind off it!", "Right. Back to the other nine."], "sight": {"length": 8, "angle": 50} },
+    { "name": "tundra_heledd", "at": [-8, 8.73, 59], "yaw": 120, "trainer": "galar_beauty_heledd", "lines": ["All this green after all that snow! Doesn't it make you want to battle?", "It made you want to more, I see."], "sight": {"length": 8, "angle": 50} },
+    { "name": "bed_hiker", "at": [8, 7.92, 24], "yaw": 320, "look": "hiker", "displayName": "Hiker", "lines": ["Lie down where the grass is flat and look at the hills. You'll see it: knees there, shoulder there. Then try to get up. It's a very good bed."] },
+    { "name": "bed_twins", "at": [40, 9.53, 62], "yaw": 200, "look": "lass", "displayName": "Girl", "lines": ["Something with six legs ran past me in the dark, all hooves and no rider. Mum says four legs. I counted."] }
+  ],
+  "trees": [
+    { "at": [-36, 34], "kind": "round", "size": 1.1 },
+    { "at": [-20, 66], "kind": "round", "size": 1 },
+    { "at": [14, 66], "kind": "round", "size": 1.1 },
+    { "at": [34, -30], "kind": "round", "size": 1.2 },
+    { "at": [-8, -34], "kind": "pine", "size": 1.1 },
+    { "at": [62, 46], "kind": "round", "size": 1.1 },
+    { "at": [42, 14], "kind": "round", "size": 1 },
+    { "at": [-36, -12], "kind": "pine", "size": 1.2 },
+    { "at": [16, -12], "kind": "round", "size": 0.9 },
+    { "at": [66, -16], "kind": "pine", "size": 1.1 },
+    { "at": [-2, 72], "kind": "pine", "size": 1 }
+  ],
+  "groves": [
+    { "name": "the trees at the giant's feet", "polygon": [[50, 52], [72, 50], [72, 72], [52, 74]], "spacing": 6, "fill": 0.55, "pines": 0.3, "size": [0.9, 1.3], "seed": 1231 }
+  ]
+}

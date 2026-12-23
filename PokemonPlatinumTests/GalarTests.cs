@@ -70,8 +70,8 @@ public class GalarTests
         Assert.True(Region.IsBuilt);
         Assert.Equal(8, Region.Generation);
         Assert.Equal(FieldKind.Open, Region.Field);
-        // (the Isle of Armor is its second open map since plan 33 · GL8: IsleOfArmorTests)
-        Assert.Equal(new[] { "Galar", "IsleOfArmor" }, Region.OpenMaps);
+        // (the Isle of Armor and the Crown Tundra are open maps of its own since plan 33 · GL8 and GL9: IsleOfArmorTests, CrownTundraTests)
+        Assert.Equal(new[] { "Galar", "CrownTundra", "IsleOfArmor" }, Region.OpenMaps);
         Assert.Equal(new[] { "Grookey", "Scorbunny", "Sobble" }, Region.Starters);
         Assert.Equal(8, Region.BadgeNames.Count);
         Assert.Equal("Grass", Region.BadgeNames[0]);
@@ -135,7 +135,9 @@ public class GalarTests
             "Circhester_StadiumMission", "Circhester_StadiumPitch", "Hammerlocke_StadiumMission", "Hammerlocke_StadiumPitch",
             "Wyndon_StadiumPitch", "Wyndon_EnergyPlant",
             // (and the Isle of Armor's, behind the isle's own doors: IsleOfArmorTests)
-            "ArmorStation", "MasterDojo", "TowerOfDarkness", "TowerOfWaters" };
+            "ArmorStation", "MasterDojo", "TowerOfDarkness", "TowerOfWaters",
+            // (and the Crown Tundra's: CrownTundraTests)
+            "CrownTundraStation", "Freezington_PeonysLodge", "Freezington_MayorsHouse" };
         Assert.Equal(Region.Maps.Where(m => !behind.Contains(m)).OrderBy(m => m), map.Doors.Select(d => d.Room).Distinct().OrderBy(m => m));
         foreach (var door in map.Doors)
         {
@@ -181,7 +183,7 @@ public class GalarTests
         // (one to a town since plan 33 · GL8's second session, with the Town Map; the first three keep their numbers)
         Assert.Equal(new[] { "Postwick_PlayersHouse_1F", "Wedgehurst_PokemonCenter", "MasterDojo", "Motostoke_PokemonCenter", "Turffield_PokemonCenter",
             "Hulbury_PokemonCenter", "Hammerlocke_PokemonCenter", "StowOnSide_PokemonCenter", "Ballonlea_PokemonCenter", "Circhester_PokemonCenter",
-            "Spikemuth_PokemonCenter", "Wyndon_PokemonCenter" }, Region.File!.Spawns.Select(s => s.Room));
+            "Spikemuth_PokemonCenter", "Wyndon_PokemonCenter", "Freezington_PeonysLodge" }, Region.File!.Spawns.Select(s => s.Room));
     }
 
     [Fact]
@@ -579,6 +581,9 @@ public class GalarTests
         // Plan 33 · GL8: then the line to the Isle of Armor (IsleOfArmorTests plays its first chapter)
         Assert.Equal("galarArmorTrain", Next());
         story.SetVar("VAR_GALAR_ARMOR", 15);
+        // and the line to the Crown Tundra (plan 33 · GL9, CrownTundraTests)
+        Assert.Equal("galarTundraTrain", Next());
+        story.SetVar("VAR_GALAR_TUNDRA", 3);
         Assert.Equal("galarFree", Next());
         Assert.Equal(799, Objectives.Find("galarFree")!.Id);
     }

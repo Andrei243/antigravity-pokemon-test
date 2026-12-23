@@ -61,3 +61,27 @@ label Again
 label Later
   say "It runs all day, there and back. Come by whenever you fancy the sea air."
   end
+
+
+# The line to the Crown Tundra (plan 33 · GL9), from the end platform once Galar's Hall of Fame is entered: a third attendant, so
+# nothing of the others' lines moves. VAR_GALAR_TUNDRA is tundra_slippery_slope.txt's count
+script TundraLine
+  speaker "Tundra Line Attendant"
+  if var VAR_GALAR_TUNDRA >= 1 goto Again
+  say "This platform's for the Crown Tundra, a long way off and a good deal colder. There's one village, a lot of snow, and some very old stories."
+  say "We don't let just anybody up there. But a Champion's pass is good on every line in Galar, so it's good on mine."
+  ask "Take the train to the Crown Tundra?"
+  if no goto Later
+  text "{player} stepped aboard. The fields outside went brown, then grey, and then, all at once, white."
+  setvar VAR_GALAR_TUNDRA 1
+  setflag FLAG_GALAR_PEONY_AT_STATION
+  warp "CrownTundraStation" 7 6 down
+  end
+label Again
+  ask "Take the train to the Crown Tundra?"
+  if no goto Later
+  warp "CrownTundraStation" 7 6 down
+  end
+label Later
+  say "It goes when it's full or when I'm cold, whichever comes first. Come back with a scarf."
+  end

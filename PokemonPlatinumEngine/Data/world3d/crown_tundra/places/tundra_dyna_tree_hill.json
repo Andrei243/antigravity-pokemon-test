@@ -1,0 +1,31 @@
+{
+  // Dyna Tree Hill (plan 33 · GL9): a round hill over Ballimere Lake with one enormous red tree on it. Our own tree.
+  // Scripts: Data/scripts/tundra_dyna_tree_hill.txt
+  "markers": [
+    { "name": "dyna_tree_hill", "at": [124, 13.13, -55], "yaw": 120 }
+  ],
+  "triggers": [
+    { "name": "the_red_tree", "cylinder": {"at": [127.4, -59.2], "radius": 1.8, "bottom": 14.08, "top": 19.08}, "script": "TheRedTree" }
+  ],
+  "solids": [
+    { "name": "the great tree's trunk", "min": [130.4, 15.01, -63.6], "max": [133.6, 23.41, -60.4] }
+  ],
+  "monuments": [
+    { "name": "the great red tree", "kind": "greatTree", "min": [121, 15.41, -73], "max": [143, 32.41, -51] }
+  ],
+  "zones": [
+    {
+      "name": "the_hill",
+      "polygon": [[122, -66], [128, -72], [138, -72], [142, -62], [138, -52], [132, -55], [138, -60], [136, -68], [126, -66]],
+      "minY": 9.6, "maxY": 18,
+      "slots": [
+        { "species": "Audino", "minLevel": 63, "maxLevel": 65, "weight": 8 },
+        { "species": "Rookidee", "minLevel": 62, "maxLevel": 63, "weight": 14 },
+        { "species": "Corvisquire", "minLevel": 63, "maxLevel": 65, "weight": 8 },
+        { "species": "Noibat", "minLevel": 63, "maxLevel": 65, "weight": 8, "time": "Night" },
+        { "species": "Swablu", "minLevel": 62, "maxLevel": 64, "weight": 12 }
+      ],
+      "density": 3, "cap": 2
+    }
+  ]
+}

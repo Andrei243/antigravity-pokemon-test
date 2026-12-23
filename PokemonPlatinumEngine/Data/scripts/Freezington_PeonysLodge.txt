@@ -1,0 +1,43 @@
+# Peony's lodge in Freezington (plan 33 · GL9): the three legends of his tour, told in one go, and the lodge's keeper, who sees to
+# a team. VAR_GALAR_TUNDRA is tundra_slippery_slope.txt's count. Our own lines (docs/mechanics/rulings.md, "The Crown
+# Tundra").
+
+
+script OnEnter
+  if var VAR_GALAR_TUNDRA == 2 goto Welcome
+  end
+label Welcome
+  scene "Peony's three legends"
+  face peony_lodge player
+  emote peony_lodge exclaim
+  speaker "Peony"
+  say "There you are! Come in, sit down, have a lunch. Have two! Now, no Nia, so you're the whole tour. Listen!"
+  say "Legend the first! The King of Bountiful Harvests! He rode this land on a great horse, and the fields grew behind him."
+  say "You've seen him. He's in the square, in wood, with his head all broken on top. So where's his crown, eh? And where's his horse?"
+  say "Legend the second! The titans! Four stone houses out there with never a way in, and dots over every door."
+  say "I've pushed, I've pulled, I've asked nicely. I reckon they each want something different. I've written down what's carved on them."
+  say "And legend the third! Three great birds that come to the red tree over Ballimere Lake when it's in fruit, and can't stand the sight of each other!"
+  say "That's it. That's the lot. Nobody's ever got to the end of one of them, never mind three."
+  say "I'd go myself, only... somebody ought to be in when Nia gets back. You go! See what there is to see, then come and tell me!"
+  setvar VAR_GALAR_TUNDRA 3
+  endscene
+  heal
+  end
+
+
+script Peony
+  face peony_lodge player
+  speaker "Peony"
+  say "The king with no crown, the four stone houses, the birds in the red tree. Have a walk round the lot of them first. That's what day one's for!"
+  say "And if you run into Nia, you never saw me ask. But is she eating?"
+  end
+
+
+script Keeper
+  face lodge_keeper player
+  speaker lodge_keeper "Lodge Keeper"
+  say "Boots off, please. Let me have your Pokémon by the stove a minute."
+  heal
+  fanfare heal
+  say "There. Warm through. He's a dear man, but I've had to move the good plates."
+  end

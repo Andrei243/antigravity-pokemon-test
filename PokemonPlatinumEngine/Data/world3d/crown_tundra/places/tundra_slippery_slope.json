@@ -1,0 +1,97 @@
+{
+  // Slippery Slope (plan 33 · GL9): the foot of the tundra, where the line from Wedgehurst comes up at Crown Tundra Station. The way
+  // climbs east and turns back west into Freezington through the gap in its bank; at the turn, set into the cliff, are the shut
+  // doors of the Max Lair. Peony and his daughter stand before the station the first time. Our own place and words on the
+  // original's beats (docs/mechanics/rulings.md, "The Crown Tundra"). Scripts: Data/scripts/tundra_slippery_slope.txt
+  "markers": [
+    { "name": "tundra_station_door", "at": [-118, 11.55, 136.5], "yaw": 180 },
+    { "name": "tundra_station_yard", "at": [-114, 11.71, 130], "yaw": 90 },
+    { "name": "slope_bend", "at": [-61, 13.99, 121], "yaw": 180 },
+    { "name": "max_lair_door", "at": [-30, 14.09, 122.5], "yaw": 180 },
+    { "name": "slope_nia_runs", "at": [-96, 12.2, 125.5], "yaw": 90 }
+  ],
+  "doors": [
+    { "name": "tundra_station_door", "box": {"min": [-119, 10.9, 140], "max": [-117, 14.5, 141]}, "room": "CrownTundraStation", "at": [4, 8], "facing": "up", "out": "tundra_station_door" }
+  ],
+  "triggers": [
+    { "name": "the_quarrel_at_the_station", "box": {"min": [-128, 9.81, 130.5], "max": [-104, 16.81, 133]}, "script": "TheQuarrel", "var": "VAR_GALAR_TUNDRA", "value": 1 },
+    { "name": "the_shut_lair", "cylinder": {"at": [-30, 121.4], "radius": 1.6, "bottom": 13.06, "top": 18.06}, "script": "LairDoor" }
+  ],
+  "solids": [
+    { "name": "Crown Tundra Station", "min": [-130, 11.2, 141], "max": [-106, 17.6, 151], "building": {"kind": "terminal", "town": "snow", "sign": "CROWN TUNDRA", "faces": "up"} },
+    { "name": "the Max Lair", "min": [-37.8, 14.07, 112.2], "max": [-22.2, 22.67, 119.8] },
+    { "name": "a lamp at the station", "min": [-124.15, 11.5, 138.45], "max": [-123.85, 14.5, 138.75] },
+    { "name": "another lamp at the station", "min": [-112.15, 11.5, 138.45], "max": [-111.85, 14.5, 138.75] },
+    { "name": "a bench by the station", "min": [-110, 11.5, 138.6], "max": [-108, 13.2, 139.4] },
+    { "name": "the slope's fingerpost", "min": [-104.2, 11.95, 126.3], "max": [-103.8, 15.75, 126.7] },
+    { "name": "a snowman by the station 1", "min": [-125.4, 11.5, 134.6], "max": [-124.4, 13.2, 135.6] }
+  ],
+  "monuments": [
+    { "name": "the Max Lair", "kind": "lairFront", "min": [-38, 14.07, 112], "max": [-22, 24.07, 120] },
+    { "name": "a lamp at the station", "kind": "lamp", "min": [-124.4, 11.5, 138.2], "max": [-123.6, 15.5, 139] },
+    { "name": "another lamp at the station", "kind": "lamp", "min": [-112.4, 11.5, 138.2], "max": [-111.6, 15.5, 139] },
+    { "name": "a bench by the station", "kind": "bench", "min": [-110, 11.5, 138.6], "max": [-108, 13.2, 139.4], "faces": "up" },
+    { "name": "the slope's fingerpost", "kind": "signpost", "min": [-104.5, 11.95, 126], "max": [-103.5, 15.75, 127] },
+    { "name": "a snowman by the station 1", "kind": "snowman", "min": [-125.6, 11.5, 134.4], "max": [-124.2, 13.25, 135.8], "faces": "right" }
+  ],
+  "zones": [
+    {
+      "name": "slope_west",
+      "polygon": [[-150, 112], [-90, 112], [-88, 121], [-104, 123], [-122, 129], [-134, 132], [-150, 150]],
+      "minY": 9, "maxY": 17,
+      "slots": [
+        { "species": "Snover", "minLevel": 62, "maxLevel": 64, "weight": 20 },
+        { "species": "Swinub", "minLevel": 62, "maxLevel": 64, "weight": 18 },
+        { "species": "Snorunt", "minLevel": 62, "maxLevel": 64, "weight": 16 },
+        { "species": "Snom", "minLevel": 62, "maxLevel": 64, "weight": 14, "time": "Night" },
+        { "species": "Delibird", "minLevel": 62, "maxLevel": 64, "weight": 8 },
+        { "species": "Cubchoo", "minLevel": 62, "maxLevel": 64, "weight": 12 },
+        { "species": "Eiscue", "minLevel": 63, "maxLevel": 65, "weight": 8, "weather": ["Snow", "HeavySnow", "Blizzard"] },
+        { "species": "Vanillite", "minLevel": 62, "maxLevel": 64, "weight": 8, "time": "Day" }
+      ],
+      "density": 2, "cap": 4
+    },
+    {
+      "name": "slope_east",
+      "polygon": [[-90, 132], [-52, 130], [-24, 126], [-24, 150], [-90, 152]],
+      "minY": 9, "maxY": 18,
+      "slots": [
+        { "species": "Zigzagoon-Galar", "minLevel": 62, "maxLevel": 64, "weight": 14 },
+        { "species": "Linoone-Galar", "minLevel": 63, "maxLevel": 65, "weight": 8 },
+        { "species": "Swinub", "minLevel": 62, "maxLevel": 64, "weight": 14 },
+        { "species": "Bergmite", "minLevel": 62, "maxLevel": 64, "weight": 14 },
+        { "species": "Obstagoon", "minLevel": 65, "maxLevel": 67, "weight": 3, "time": "Night" },
+        { "species": "Darumaka-Galar", "minLevel": 62, "maxLevel": 64, "weight": 14 },
+        { "species": "Audino", "minLevel": 63, "maxLevel": 65, "weight": 5 }
+      ],
+      "rustle": [
+        { "species": "Smoochum", "minLevel": 62, "maxLevel": 62, "weight": 6 },
+        { "species": "Snom", "minLevel": 62, "maxLevel": 64, "weight": 14 }
+      ],
+      "density": 2, "cap": 4
+    }
+  ],
+  "people": [
+    { "name": "peony_station", "at": [-114, 11.79, 127], "yaw": 0, "look": "peony", "displayName": "Peony", "script": "TheQuarrel", "shownBy": "FLAG_GALAR_PEONY_AT_STATION" },
+    { "name": "peonia_station", "at": [-111, 11.83, 127.6], "yaw": 300, "look": "peonia", "displayName": "Peonia", "script": "TheQuarrel", "shownBy": "FLAG_GALAR_PEONY_AT_STATION" },
+    { "name": "peonia_lair", "at": [-26, 15.14, 123.5], "yaw": 250, "look": "peonia", "displayName": "Peonia", "script": "Peonia", "shownBy": "FLAG_GALAR_PEONIA_AT_LAIR" },
+    { "name": "tundra_porter", "at": [-122, 11.55, 136.4], "yaw": 160, "look": "worker", "displayName": "Porter", "lines": ["Mind the slope. It's in the name. I've swept it twice today and it has laughed at me both times."] },
+    { "name": "lair_scientist", "at": [-35, 14.12, 123], "yaw": 150, "look": "scientist", "displayName": "Scientist", "lines": ["The caves behind these doors run for miles, and something giant is asleep in every one. We go down when the lift is safe. The lift is not safe."] },
+    { "name": "tundra_tudur", "at": [-84, 12.61, 127], "yaw": 90, "trainer": "galar_hiker_tudur", "lines": ["Halfway up and still on your feet! Let's see if your Pokémon can say the same!", "Down I go. On the slope, I mean. All the way."], "sight": {"length": 8, "angle": 50} },
+    { "name": "tundra_betsan", "at": [-66, 13.52, 123], "yaw": 250, "trainer": "galar_lass_betsan", "lines": ["I came up here to see snow. I've seen it now. Battle me, please, before I freeze!", "Warmer already, thank you!"], "sight": {"length": 8, "angle": 50} }
+  ],
+  "trees": [
+    { "at": [-138, 136], "kind": "pine", "size": 1.2 },
+    { "at": [-100, 136], "kind": "pine", "size": 1 },
+    { "at": [-74, 116], "kind": "pine", "size": 1.1 },
+    { "at": [-46, 130], "kind": "pine", "size": 1 },
+    { "at": [-140, 118], "kind": "pine", "size": 1.3 },
+    { "at": [-78, 140], "kind": "pine", "size": 1.2 },
+    { "at": [-56, 142], "kind": "pine", "size": 1.1 },
+    { "at": [-34, 140], "kind": "pine", "size": 1.2 }
+  ],
+  "groves": [
+    { "name": "the pines over the station", "polygon": [[-150, 156], [-30, 156], [-30, 186], [-150, 186]], "spacing": 7, "fill": 0.75, "pines": 1, "size": [0.9, 1.4], "seed": 1201 },
+    { "name": "the pines on the slope's bank", "polygon": [[-154, 104], [-76, 104], [-76, 109], [-154, 109]], "spacing": 6, "fill": 0.6, "pines": 1, "size": [0.8, 1.2], "seed": 1202 }
+  ]
+}

@@ -1,0 +1,19 @@
+# Crown Tundra Station (plan 33 · GL9): the tundra's end of the line from Wedgehurst. Its attendant sends the train back
+# (docs/mechanics/rulings.md, "The Crown Tundra"). Our own lines.
+
+
+script Attendant
+  speaker "Station Attendant"
+  if var VAR_GALAR_TUNDRA >= 2 goto Known
+  say "Crown Tundra Station, end of the line! Wrap up. There's a father and daughter having words outside, so mind your ears as well."
+  goto Back
+label Known
+  say "Back to Wedgehurst? The train's in. We keep the engine running, or it freezes to the rails."
+label Back
+  ask "Take the train to Wedgehurst?"
+  if no goto Later
+  warp "Wedgehurst_Station" 8 7 right
+  end
+label Later
+  say "Freezington's up the slope and round the bend. Small steps, flat feet."
+  end

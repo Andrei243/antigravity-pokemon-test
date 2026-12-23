@@ -212,7 +212,23 @@ public enum OpenMonumentKind
     /// <summary>A handful of fallen Galarica twigs, green and forked, a red berry or two on them.</summary>
     GalaricaTwigs,
     /// <summary>A Vespiquen's nest hung on a great trunk: combs of wax in three swelling tiers, honey running down under it.</summary>
-    HoneyNest
+    HoneyNest,
+
+    // (plan 33 · GL9: the Crown Tundra; style guide, "Monuments", "The Crown Tundra")
+    /// <summary>The wooden king of Freezington's square: a small robed figure carved from one trunk, a splintered stub on its head, on two steps.</summary>
+    KingStatue,
+    /// <summary>A sealed temple of frost-grey blocks, a shut door in its front, the hollows over it by its name's last digit (1 rock, 2 ice, 3 iron, 4 split).</summary>
+    TitanTemple,
+    /// <summary>The great red-leaved tree over Ballimere Lake; the box's width is its crown's.</summary>
+    GreatTree,
+    /// <summary>An old grave, one of three shapes by its name's last digit.</summary>
+    Gravestone,
+    /// <summary>The Crown Shrine: steps, six columns of which two are broken, an empty seat facing its front.</summary>
+    PeakShrine,
+    /// <summary>The Max Lair's front: an arch of dark rock with steel shutters shut across it, lit red after dark.</summary>
+    LairFront,
+    /// <summary>A snowman in a scarf, its colour by its name's last digit.</summary>
+    Snowman
 }
 
 /// <summary>

@@ -14560,6 +14560,42 @@ numbers. Every choice here is **decided here, for the user to confirm**:
   With it came heal places for the nine towns that had none: a white-out goes back to the last Pokémon Center used.
 - **The jetty** reaches back to the dry sand now, so that it is stepped onto, and its deck is a solid.
 
+## The Crown Tundra (2026-12-23, plan 33 · GL9, its first session)
+
+Galar's third open map. Plan 33's decisions stay at their recommendations. What GL9 left open is **decided here, for the user to confirm**:
+
+- **The split.** The first session is the land and the arrival; the second the legends: Calyrex and its steeds, the four temples and
+  their five titans, the three birds, the Max Lair's Dynamax Adventures and the tundra's Pokédex (plan 33, "GL9", has the list).
+- **Its own folder, its own bake**: `Data/world3d/crown_tundra`, whose `world.json` names the region Galar (`OpenRegions.FoldersOf`).
+  The mainland's and the isle's chunks are untouched to the byte. The folders after a region's own come in the order of their
+  names, so Galar's open maps are the mainland, the tundra and the isle: whoever wants one asks for it by its name.
+- **A country and not an island**, shut in by mountains on every side as Kitakami is by its hills. The original's stands in a sea; ours has the
+  Frigid Sea as a fjord with ice on it and no way out, so no horizon of sea is drawn and nobody rides off the edge. About
+  310 m across; sixteen places, the original's by name and by what they are, laid out our own way. Snow lies over 10 m: the
+  west and the heights are white the year round, the Giant's Bed, its Foot and Ballimere Lake green.
+- **The way up** is one: the shrine on the peak through the Tunnel to the Top, Ballimere Lake through Lakeside Cave alone. The fjord is
+  come to by Roaring-Sea Caves or down Three-Point Pass, so the south is a ring. The Rotom Bike is ridden everywhere, the water
+  with Route 9's kit.
+- **When it opens.** Once Galar's Hall of Fame is entered, beside the isle and in any order with it, where Sword and Shield let a
+  player go early. Wild Pokémon stand at 62 to 68, trainers at 64 to 67, a step over the isle's; Peony at 68 to 70.
+- **The train** leaves from Wedgehurst's end platform: a third attendant with a script of her own, so none of the others' lines moved.
+  It runs both ways from then on and costs nothing.
+- **Peony and Peonia.** The father wants his tour of legends, the daughter the Max Lair; he takes the player for the one who put her up to
+  running off, and battles. A loss to him is a loss as anywhere, and they wait. His team is ours. The two versions meet the same people here.
+- **The three legends** are told in Peony's lodge as three clues in one scene. No items are given for them: what a clue asks for is read
+  on the temples' doors, on the wooden king and under the red tree, and in this session changes nothing.
+- **The lodge heals** (its keeper) and is a place a white-out comes back to and Fly lands before (the square), Galar's thirteenth.
+- **The Town Map** has the tundra on free cells over the isle, out at sea east of the mainland, where the original's lies to its
+  south-west: the grid keeps its size and no cell of the others moved.
+- **Wild Pokémon** are of Sword and Shield's Crown Tundra Pokédex alone (a test holds every row to it), in places that suit them, with our
+  weights and levels. Final stages stand rarely in the open. **Calyrex, its steeds, the five titans, the three birds and the
+  Swords of Justice are met nowhere yet**; the fossils' own species (Omanyte to Archen, Tyrunt and Amaura) walk the sea caves
+  and the Giant's Bed. The Pokédex itself is the second session's, as the isle's was.
+- **Weather** is the tundra's own `calendar.json`: snow and blizzards in the west and on the heights, rain and thunder over the green
+  places in their seasons, mist in the Old Cemetery all year.
+- **The songs** are Galar's own (Postwick's in Freezington, the Wild Area's and Route 1's outside) until the second session.
+- **Objectives** 759 to 761 are read from `VAR_GALAR_TUNDRA` and stored by no script; the isle's, where still to do, come first.
+
 ## Galar's and Paldea's first towns made fuller (2026-12-19)
 
 The user found Galar's villages sparse and Paldea's towns short of buildings and life, Wedgehurst's station square "grass and a path with the centre at the edge" and Mesagoza's plaza "a large bare paved area with a few houses at its edges". Built from our own designs, nothing of the games' towns copied (style guide, "Monuments", "Town pieces"):

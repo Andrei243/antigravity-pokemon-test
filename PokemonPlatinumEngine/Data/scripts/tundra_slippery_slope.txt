@@ -1,0 +1,64 @@
+# Slippery Slope (plan 33 · GL9), on Galar's third open map, the Crown Tundra: its place is
+# Data/world3d/crown_tundra/places/tundra_slippery_slope.json. The lines are our own, on the beats of Sword and Shield's
+# Crown Tundra as they are publicly described (docs/mechanics/rulings.md, "The Crown Tundra").
+#
+# VAR_GALAR_TUNDRA, the tundra's own count beside VAR_GALAR_STORY and VAR_GALAR_ARMOR:
+#   0  never been (Wedgehurst Station's end platform waits for Galar's Hall of Fame)
+#   1  off the train: Peony and his daughter Peonia quarrelling before the station
+#   2  Peony battled: Peonia off to the Max Lair, Peony up to his lodge in Freezington, the player asked along
+#   3  the three notes heard in the lodge: the king with no crown, the four sealed temples, the three birds of the red
+#      tree. The legends themselves and the Max Lair go on from here (GL9's second session)
+
+
+script TheQuarrel
+  scene "Before Crown Tundra Station"
+  faceto peonia_station peony_station
+  faceto peony_station peonia_station
+  speaker "Peonia"
+  say "No, Dad. I said I'd come to the snow. I did not say I'd come on Peony's Perfect Tour of Legends, days one to nineteen."
+  speaker "Peony"
+  say "But Nia, love! I've drawn maps! I've packed nineteen lunches!"
+  speaker "Peonia"
+  say "There's a cave down there full of giant Pokémon, and I'm going to see that. By myself. Like a person."
+  faceto peonia_station player
+  say "Oh, look, somebody with a team. Take them on your tour. Bye, Dad!"
+  walkto peonia_station slope_nia_runs fast
+  hide peonia_station
+  faceto peony_station player
+  faceto player peony_station
+  speaker "Peony"
+  say "Nia! ...She's gone. She's got my legs. And who's this, then, stepping off a train just as my little girl runs off?"
+  say "You put her up to it, didn't you? Right! Nobody comes between Peony and his tour! Steel yourself!"
+  battle peony_station as "galar_peony_1"
+  speaker "Peony"
+  say "Ha! Hahaha! Solid! Solid right through! Nobody battles like that and tells a lie. You never set eyes on her before, did you?"
+  say "Sorry about that. When it's Nia, my head goes on fire and the rest of me follows it."
+  say "Tell you what. I've got a lodge in Freezington, top of the slope, and nineteen lunches, and three legends nobody's ever got to the bottom of."
+  say "Come up and hear about them! The long one past the square, with my bags outside. I'll be the one shouting!"
+  walkto peony_station slope_bend fast
+  hide peony_station
+  clearflag FLAG_GALAR_PEONY_AT_STATION
+  setflag FLAG_GALAR_PEONIA_AT_LAIR
+  setflag FLAG_GALAR_PEONY_AT_LODGE
+  setvar VAR_GALAR_TUNDRA 2
+  endscene
+  end
+
+
+script Peonia
+  faceto peonia_lair player
+  speaker "Peonia"
+  if var VAR_GALAR_TUNDRA >= 3 goto Heard
+  say "Shut! The one thing I came for, and it's shut. They're testing the lift. With sandbags. For days."
+  say "Don't tell Dad where I am. He'd come down here with sandwiches."
+  end
+label Heard
+  say "He told you about the legends? All three? With the voices?"
+  say "...He's not a bad dad. He's just a lot of dad. When this lift works, come with me instead. I'll need somebody who can battle."
+  end
+
+
+script LairDoor
+  text "Steel shutters, higher than a house. Something behind them hums, and the hum has a heartbeat."
+  text "A card is taped to the frame: \"MAX LAIR. Lift under test. Please do not lean on the mountain.\""
+  end

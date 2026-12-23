@@ -1,0 +1,32 @@
+{
+  // Roaring-Sea Caves (plan 33 · GL9): from the Giant's Foot down to the fjord, with a hall the sea is heard in. The land's own rock, cut by
+  // carve/caves.json. Our own place.
+  "markers": [
+    { "name": "roaring_hall", "at": [119, 5.25, 80], "yaw": 0 }
+  ],
+  "zones": [
+    {
+      "name": "the_sea_caves",
+      "polygon": [[112, 76], [128, 76], [128, 84], [113, 84]],
+      "minY": 4, "maxY": 12,
+      "slots": [
+        { "species": "Zubat", "minLevel": 62, "maxLevel": 63, "weight": 12 },
+        { "species": "Golbat", "minLevel": 64, "maxLevel": 66, "weight": 8 },
+        { "species": "Omanyte", "minLevel": 62, "maxLevel": 64, "weight": 5 },
+        { "species": "Kabuto", "minLevel": 62, "maxLevel": 64, "weight": 5 },
+        { "species": "Tirtouga", "minLevel": 62, "maxLevel": 64, "weight": 5 },
+        { "species": "Archen", "minLevel": 62, "maxLevel": 64, "weight": 4 },
+        { "species": "Lileep", "minLevel": 62, "maxLevel": 64, "weight": 4 },
+        { "species": "Anorith", "minLevel": 62, "maxLevel": 64, "weight": 4 },
+        { "species": "Relicanth", "minLevel": 64, "maxLevel": 66, "weight": 3 },
+        { "species": "Barboach", "minLevel": 62, "maxLevel": 64, "weight": 14 },
+        { "species": "Deino", "minLevel": 63, "maxLevel": 65, "weight": 3 },
+        { "species": "Aerodactyl", "minLevel": 66, "maxLevel": 68, "weight": 1 }
+      ],
+      "density": 8, "cap": 4
+    }
+  ],
+  "people": [
+    { "name": "sea_caves_woman", "at": [124, 5.25, 78], "yaw": 240, "look": "lady", "displayName": "Woman", "lines": ["Put your ear to that wall. That's the sea. Now put your ear to the other one. That's the sea as well. I do find that unsettling."] }
+  ]
+}

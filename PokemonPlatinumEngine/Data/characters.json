@@ -790,6 +790,10 @@
     "honey": { "skin": "#e8c0a0", "hairColor": "#e0b050", "hair": "Bun", "top": "#e8944a", "accent": "#f6efe0", "bottom": "#c86a3a", "shoes": "#6a4634", "eyes": "#4a6a4a", "apron": "#f6efe0", "skirt": true, "lashes": true, "blush": true, "build": "Adult", "height": 1.02 },
     "mustard": { "skin": "#e4b890", "hairColor": "#ecebe6", "hair": "Short", "hat": "Cap", "hatColor": "#4a7a4a", "hatBand": "#e8c040", "top": "#e8c040", "accent": "#4a7a4a", "bottom": "#3a4a3e", "shoes": "#2e2a28", "eyes": "#3a3430", "mustache": true, "beard": true, "jacket": true, "build": "Adult", "height": 0.92 },
     "hyde": { "skin": "#e4b890", "hairColor": "#6a4a34", "hair": "Swept", "top": "#f0ece0", "accent": "#e8c040", "bottom": "#4a7a4a", "shoes": "#3a342e", "eyes": "#4a6a4a", "coat": true, "build": "Adult", "height": 1.04 },
+    // The Crown Tundra (plan 33 · GL9; our own designs): Peony, a big broad man with a short steel-grey beard, a fur-collared
+    // orange coat over a dark jersey; Peonia, his daughter, dark pink hair in bunches, a plum jacket and a white scarf
+    "peony": { "skin": "#d8a888", "hairColor": "#6a6e78", "hair": "Spiky", "top": "#d8703a", "accent": "#efe6d4", "bottom": "#3a4048", "shoes": "#5a4030", "eyes": "#4a5a6a", "beard": true, "coat": true, "build": "Adult", "height": 1.16 },
+    "peonia": { "skin": "#ecc4a8", "hairColor": "#a84a6a", "hair": "Bunches", "top": "#6a4a7a", "accent": "#f4f0ec", "bottom": "#2e2c38", "shoes": "#8a5a40", "eyes": "#6a4a3a", "jacket": true, "scarf": true, "shorts": true, "lashes": true, "build": "Adult", "height": 0.96 },
     // Paldea's first chapter (plan 34 · PD1; our own designs, on the Adult build as Galar's cast is, drawn in the grown kit
     // in Paldea): Nemona, the student council president and the player's rival, dark hair in a short side tail, the
     // academy's white shirt and tie under a brown sleeveless jumper, dark shorts; Director Clavell, greying hair swept

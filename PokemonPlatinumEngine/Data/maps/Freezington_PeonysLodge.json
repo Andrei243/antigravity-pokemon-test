@@ -1,0 +1,159 @@
+{
+  "name": "Freezington_PeonysLodge",
+  "displayName": "Peony's Lodge",
+  "bgmTrack": "galar/postwick",
+  "interior": "House",
+  "trees": "Round",
+  "width": 11,
+  "height": 10,
+  "ground": [
+    "###########",
+    "###########",
+    "###########",
+    "#_________#",
+    "#_________#",
+    "#_________#",
+    "#_________#",
+    "#_________#",
+    "#_________#",
+    "#####D#####"
+  ],
+  "solid": [
+    "###########",
+    "###########",
+    "###########",
+    "##.....####",
+    "#.........#",
+    "#..##.....#",
+    "#..##.....#",
+    "#.........#",
+    "#.........#",
+    "#####.#####"
+  ],
+  "props": [
+    {
+      "type": "Window",
+      "x": 4,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "KitchenCounter",
+      "x": 7,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Fridge",
+      "x": 8,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Bookshelf",
+      "x": 9,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Table",
+      "x": 3,
+      "y": 5,
+      "width": 2,
+      "depth": 2
+    },
+    {
+      "type": "Cushion",
+      "x": 2,
+      "y": 5,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 5,
+      "y": 5,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Cushion",
+      "x": 5,
+      "y": 6,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Rug",
+      "x": 5,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 5,
+      "sourceY": 9,
+      "targetMap": "CrownTundra",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [
+    {
+      "x": 9,
+      "y": 3,
+      "text": "A guest book. Every page of this month says the same: \"PEONY WAS HERE! (and Nia!)\" The second name is in much smaller writing."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "peony_lodge",
+      "name": "Peony",
+      "npcType": "peony",
+      "x": 5,
+      "y": 4,
+      "facing": "Down",
+      "script": "Peony",
+      "shownBy": "FLAG_GALAR_PEONY_AT_LODGE"
+    },
+    {
+      "id": "lodge_keeper",
+      "name": "Lodge Keeper",
+      "npcType": "lady",
+      "x": 8,
+      "y": 5,
+      "facing": "Left",
+      "dialog": [
+        "Boots off, please."
+      ],
+      "script": "Keeper"
+    },
+    {
+      "id": "lodge_cufant",
+      "name": "Copperajah",
+      "npcType": "Pokemon",
+      "x": 2,
+      "y": 8,
+      "facing": "Right",
+      "species": "Cufant",
+      "dialog": [
+        "Cufant has found the warm end of the rug. It isn't moving."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

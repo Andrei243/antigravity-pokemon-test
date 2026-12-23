@@ -29,16 +29,18 @@ public class IsleOfArmorTests
     [Fact]
     public void TheIsleIsGalarsSecondOpenMapInAFolderOfItsOwn()
     {
-        Assert.Equal(new[] { "Galar", Name }, Region.OpenMaps);
+        // (the Crown Tundra is its third since plan 33 · GL9, its folder read before the isle's: CrownTundraTests)
+        Assert.Equal(new[] { "Galar", "CrownTundra", Name }, Region.OpenMaps);
         var folders = OpenRegions.FoldersOf(Region).Select(f => Path.GetFileName(f)).ToList();
-        Assert.Equal(new[] { "galar", "isle_of_armor" }, folders);
+        Assert.Equal(new[] { "galar", "crown_tundra", "isle_of_armor" }, folders);
         Assert.Equal("Galar", OpenRegions.RegionOfFolder("isle_of_armor"));
         Assert.True(OpenRegions.IsOpenMap(Name));
         Assert.All(Areas, a => Assert.Equal(Name, OpenRegions.MapOfArea(a)));
         // Each map has its own land: the mainland's chunks and the isle's never share a bake, a horizon or a mesh
         var maps = OpenRegions.Load(Region);
-        Assert.NotSame(maps[0].Land, maps[1].Land);
-        Assert.DoesNotContain(maps[1].Land!.Chunks, c => c.X is < -6 or > 5 || c.Z is < -6 or > 5);
+        var isle = maps.Single(m => m.Name == Name);
+        Assert.NotSame(maps[0].Land, isle.Land);
+        Assert.DoesNotContain(isle.Land!.Chunks, c => c.X is < -6 or > 5 || c.Z is < -6 or > 5);
         // A region of one folder has that one alone, and one that isn't open none
         Assert.Single(OpenRegions.FoldersOf(RegionDatabase.Get(RegionDatabase.Carpathia)!));
         Assert.Empty(OpenRegions.FoldersOf(RegionDatabase.Get(RegionDatabase.Sinnoh)!));

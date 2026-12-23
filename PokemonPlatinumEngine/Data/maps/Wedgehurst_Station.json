@@ -124,6 +124,19 @@
       ],
       "script": "ArmorLine",
       "shownBy": "GalarHallOfFame"
+    },
+    {
+      "id": "tundra_line_clerk",
+      "name": "Tundra Line Attendant",
+      "npcType": "receptionist",
+      "x": 9,
+      "y": 7,
+      "facing": "Left",
+      "dialog": [
+        "The Crown Tundra's line leaves from the end platform."
+      ],
+      "script": "TundraLine",
+      "shownBy": "GalarHallOfFame"
     }
   ],
   "wildEncounters": []

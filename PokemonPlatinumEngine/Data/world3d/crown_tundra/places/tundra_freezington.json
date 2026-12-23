@@ -1,0 +1,66 @@
+{
+  // Freezington (plan 33 · GL9): the tundra's one village, on a shelf over Slippery Slope: a paved square round an old wooden king whose
+  // crown is gone, Peony's rented lodge, the mayor's house, and three more log houses under snow. Its keeper sees to a team in the
+  // lodge. Our own village (docs/mechanics/rulings.md, "The Crown Tundra"). Scripts: Data/scripts/tundra_freezington.txt
+  "markers": [
+    { "name": "freezington_square", "at": [-88, 18.05, 81], "yaw": 180 },
+    { "name": "peonys_lodge_door", "at": [-117, 18.05, 68.5], "yaw": 0 },
+    { "name": "mayors_house_door", "at": [-73, 18.05, 67], "yaw": 0 },
+    { "name": "freezington_east", "at": [-51, 18.22, 75], "yaw": 90 },
+    { "name": "freezington_north", "at": [-99, 17.56, 54], "yaw": 180 }
+  ],
+  "doors": [
+    { "name": "peonys_lodge_door", "box": {"min": [-118, 17.4, 64], "max": [-116, 21, 65]}, "room": "Freezington_PeonysLodge", "at": [5, 8], "facing": "up", "out": "peonys_lodge_door" },
+    { "name": "mayors_house_door", "box": {"min": [-74, 17.4, 62.5], "max": [-72, 21, 63.5]}, "room": "Freezington_MayorsHouse", "at": [5, 8], "facing": "up", "out": "mayors_house_door" }
+  ],
+  "triggers": [
+    { "name": "the_king_in_the_square", "cylinder": {"at": [-90, 77.8], "radius": 1.5, "bottom": 17, "top": 22}, "script": "TheKing" }
+  ],
+  "solids": [
+    { "name": "Peony's lodge", "min": [-124, 17.66, 54], "max": [-110, 24.26, 64], "building": {"kind": "house", "town": "snow"} },
+    { "name": "the mayor's house", "min": [-80, 17.35, 53], "max": [-66, 23.95, 62.5], "building": {"kind": "house", "town": "snow"} },
+    { "name": "a log house by the west bank", "min": [-124, 17.8, 84], "max": [-113, 23.4, 93], "building": {"kind": "house", "town": "snow", "faces": "right"} },
+    { "name": "a log house by the south bank", "min": [-107, 17.6, 89], "max": [-96, 23.2, 97], "building": {"kind": "house", "town": "snow", "faces": "up"} },
+    { "name": "a store of roots and firewood", "min": [-84, 17.41, 92], "max": [-74, 22.61, 98], "building": {"kind": "house", "town": "snow", "faces": "up"} },
+    { "name": "the wooden king", "min": [-91.2, 18, 73.8], "max": [-88.8, 21.2, 76.2] },
+    { "name": "a lamp at the square", "min": [-100.35, 18, 68.85], "max": [-100.05, 21, 69.15] },
+    { "name": "another lamp at the square", "min": [-80.15, 18, 85.45], "max": [-79.85, 21, 85.75] },
+    { "name": "a lamp by the lodge", "min": [-108.75, 18, 65.85], "max": [-108.45, 21, 66.15] },
+    { "name": "a bench at the square", "min": [-96, 18, 84.6], "max": [-94, 19.7, 85.4] },
+    { "name": "a cart by the store", "min": [-73.2, 18, 88.2], "max": [-71.8, 19.7, 91.2] },
+    { "name": "the village's well", "min": [-83, 18, 69.4], "max": [-81, 19.7, 71.4] },
+    { "name": "a snowman by the lodge 2", "min": [-108, 18, 71.2], "max": [-107, 19.7, 72.2] },
+    { "name": "a small snowman 3", "min": [-106.3, 18, 72.1], "max": [-105.3, 19.7, 73.1] },
+    { "name": "the lodge's fence", "min": [-109.4, 17.87, 54], "max": [-109, 19.57, 63.6] }
+  ],
+  "monuments": [
+    { "name": "the wooden king", "kind": "kingStatue", "min": [-91.4, 18, 73.6], "max": [-88.6, 21.6, 76.4] },
+    { "name": "a lamp at the square", "kind": "lamp", "min": [-100.6, 18, 68.6], "max": [-99.8, 22, 69.4] },
+    { "name": "another lamp at the square", "kind": "lamp", "min": [-80.4, 18, 85.2], "max": [-79.6, 22, 86] },
+    { "name": "a lamp by the lodge", "kind": "lamp", "min": [-109, 18, 65.6], "max": [-108.2, 22, 66.4] },
+    { "name": "a bench at the square", "kind": "bench", "min": [-96, 18, 84.6], "max": [-94, 19.7, 85.4], "faces": "up" },
+    { "name": "a cart by the store", "kind": "cart", "min": [-73.4, 18, 88], "max": [-71.6, 20.2, 91.4], "faces": "left" },
+    { "name": "the village's well", "kind": "well", "min": [-83.2, 18, 69.2], "max": [-80.8, 20.8, 71.6] },
+    { "name": "a snowman by the lodge 2", "kind": "snowman", "min": [-108.2, 18, 71], "max": [-106.8, 19.75, 72.4] },
+    { "name": "a small snowman 3", "kind": "snowman", "min": [-106.4, 18, 72], "max": [-105.2, 19.2, 73.2] },
+    { "name": "the lodge's fence", "kind": "fence", "min": [-109.4, 17.87, 54], "max": [-109, 19.57, 63.6], "faces": "right" }
+  ],
+  "people": [
+    { "name": "freezington_woman", "at": [-94, 18.05, 81], "yaw": 300, "look": "old_woman", "displayName": "Old Woman", "lines": ["That's the King of Bountiful Harvests. My gran left him a carrot every autumn. We've lost the habit, and the fields have lost theirs."] },
+    { "name": "freezington_man", "at": [-85, 18.05, 71.5], "yaw": 240, "look": "worker", "displayName": "Farmer", "lines": ["The ground up here gives us turnips the size of a thumb. In the old songs it gave us turnips the size of a Snorlax."] },
+    { "name": "freezington_child", "at": [-104, 18.05, 75], "yaw": 60, "look": "youngster", "displayName": "Boy", "lines": ["The big one's Dad. The little one's me. I'm not doing Mum's nose till somebody finds a carrot."], "moves": "wander", "radius": 3 },
+    { "name": "freezington_smith", "at": [-87, 18.05, 90], "yaw": 200, "look": "hiker", "displayName": "Hiker", "lines": ["Four stone houses stand out there with no way in: one in the snowfield, two in the Giant's Bed, one down the pass. I've knocked on all four."] },
+    { "name": "freezington_yamper", "at": [-97, 18.05, 78], "yaw": 120, "species": "Yamper", "displayName": "Yamper", "lines": ["Yamper shakes the snow off its back and onto yours."], "moves": "wander", "radius": 4 }
+  ],
+  "trees": [
+    { "at": [-104, 56], "kind": "pine", "size": 1 },
+    { "at": [-62, 58], "kind": "pine", "size": 1.1 },
+    { "at": [-126, 74], "kind": "pine", "size": 1.2 },
+    { "at": [-64, 84], "kind": "pine", "size": 1 },
+    { "at": [-90, 58], "kind": "pine", "size": 0.9 },
+    { "at": [-128, 98], "kind": "pine", "size": 1.1 }
+  ],
+  "groves": [
+    { "name": "the pines on the village's west", "polygon": [[-156, 50], [-130, 50], [-129, 98], [-156, 98]], "spacing": 6, "fill": 0.7, "pines": 1, "size": [0.9, 1.3], "seed": 1211 }
+  ]
+}

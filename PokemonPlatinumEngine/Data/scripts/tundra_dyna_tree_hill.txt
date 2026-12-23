@@ -1,0 +1,7 @@
+# Dyna Tree Hill (plan 33 · GL9): the great red tree, whose three birds are GL9's second session's. Our own lines.
+
+
+script TheRedTree
+  text "The tree is wider than the village square, and its leaves are the red of a Dynamax cloud. The fruit hums if you stand under it."
+  text "Three deep sets of claw marks run up the trunk, one scorched, one splintered, one as neat as if it had been measured."
+  end
