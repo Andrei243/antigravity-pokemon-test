@@ -40,7 +40,7 @@ public class OursSlotsTests
     /// The rows of species of ours in the open maps' zones (plan 03 · D15 on an open map), by region folder and place;
     /// only a zone's own table has them, never its rustling grass.
     /// </summary>
-    private static readonly Lazy<List<(string Region, string Key, OpenZone Zone, OpenSlot Slot)>> OpenRows = new(() =>
+    private static readonly Held<List<(string Region, string Key, OpenZone Zone, OpenSlot Slot)>> OpenRows = new(() =>
         RegionDatabase.All.Where(r => r.Field == FieldKind.Open)
             .SelectMany(r => OpenRegions.Load(r, withLand: false).SelectMany(m => m.Zones.SelectMany(z =>
                 z.Slots.Concat(z.Rustle).Where(s => s.Ours).Select(s => (r.Folder, z.Place, z, s))))).ToList());

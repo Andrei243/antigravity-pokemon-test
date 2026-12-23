@@ -16,7 +16,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class CupTests
 {
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
     private static Pokemon Mon(string species, int level) => new(PokemonDatabase.Get(species)!, level, new Random(level));
 

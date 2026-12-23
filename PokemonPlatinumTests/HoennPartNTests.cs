@@ -18,7 +18,7 @@ namespace PokemonPlatinumTests;
 [Collection("Shared clocks and dice")]
 public class HoennPartNTests
 {
-    private static readonly Lazy<List<Map>> Maps = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn).BuildMaps().ToList());
+    private static readonly Held<List<Map>> Maps = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn).BuildMaps().ToList());
 
     private static Map Room(string name) => Maps.Value.Single(m => m.Name == name);
 

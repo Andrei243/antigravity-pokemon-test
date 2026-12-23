@@ -14,7 +14,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class StarfallStreetTests
 {
-    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(RegionDatabase.Get(RegionDatabase.Paldea)!).Single(m => m.Name == "Paldea"));
+    private static readonly Held<OpenMap> Open = new(() => OpenRegions.Load(RegionDatabase.Get(RegionDatabase.Paldea)!).Single(m => m.Name == "Paldea"));
 
     private sealed class Game
     {

@@ -197,25 +197,17 @@ public class PokemonTests
     // One set of maps for every region's walk below, loaded once (plan 24 · guards): reloading the whole world for each of
     // 1,200 maps took ten minutes. It is this class's own, so another test reloading MapDatabase cannot swap it, and
     // the walks only read it.
-    private static readonly object WalkLock = new();
-    private static Dictionary<string, Map>? walkMaps;
-    private static ILookup<string, (int X, int Y)>? walkArrivals;
-    private static ILookup<string, (int X, int Y)>? walkScriptArrivals;
-
-    private static void LoadWalkMaps()
+    private static readonly Held<Dictionary<string, Map>> WalkMaps = new(() =>
     {
-        lock (WalkLock)
-        {
-            if (walkMaps != null) return;
-            var fresh = MapDatabase.Fresh();
-            var own = MapDatabase.MapNames.ToDictionary(n => n, n => fresh(n), StringComparer.OrdinalIgnoreCase);
-            walkArrivals = own.Values.SelectMany(m => m.Warps).ToLookup(w => w.TargetMap, w => (w.TargetX, w.TargetY), StringComparer.OrdinalIgnoreCase);
-            walkScriptArrivals = PokemonPlatinumEngine.Story.ScriptLibrary.Default.All.SelectMany(s => s.Everything())
-                .Where(i => i.Op == PokemonPlatinumEngine.Story.Op.Warp && i.Name != null)
-                .ToLookup(i => i.Name!, i => (i.X, i.Y), StringComparer.OrdinalIgnoreCase);
-            walkMaps = own;
-        }
-    }
+        var fresh = MapDatabase.Fresh();
+        return MapDatabase.MapNames.ToDictionary(n => n, n => fresh(n), StringComparer.OrdinalIgnoreCase);
+    });
+    private static readonly Held<ILookup<string, (int X, int Y)>> WalkArrivals = new(() =>
+        WalkMaps.Value.Values.SelectMany(m => m.Warps).ToLookup(w => w.TargetMap, w => (w.TargetX, w.TargetY), StringComparer.OrdinalIgnoreCase));
+    private static readonly Held<ILookup<string, (int X, int Y)>> WalkScriptArrivals = new(() =>
+        PokemonPlatinumEngine.Story.ScriptLibrary.Default.All.SelectMany(s => s.Everything())
+            .Where(i => i.Op == PokemonPlatinumEngine.Story.Op.Warp && i.Name != null)
+            .ToLookup(i => i.Name!, i => (i.X, i.Y), StringComparer.OrdinalIgnoreCase));
 
     /// <summary>The regions the arrival walk is split by, and the rooms and maps no region lists as their own.</summary>
     public static IEnumerable<object[]> WalkRegions => RegionDatabase.All.Select(r => new object[] { r.Id }).Append(new object[] { "other" }).ToList();
@@ -224,8 +216,8 @@ public class PokemonTests
     [MemberData(nameof(WalkRegions))]
     public void TestEveryWarpIsReachableFromEveryArrivalPoint(string regionId)
     {
-        LoadWalkMaps();
-        foreach (string mapName in walkMaps!.Keys.OrderBy(n => n, StringComparer.Ordinal))
+        var walkMaps = WalkMaps.Value;
+        foreach (string mapName in walkMaps.Keys.OrderBy(n => n, StringComparer.Ordinal))
         {
             var owner = RegionDatabase.RegionOfMap(mapName);
             if ((owner?.Id ?? "other") != regionId) continue;
@@ -281,11 +273,11 @@ public class PokemonTests
         if (mapName == PokemonPlatinumEngine.Models.Delve.DelveFloor.MapName) return;
 
         // Every tile another map warps the player onto in this map
-        var arrivals = walkArrivals![mapName].ToList();
+        var arrivals = WalkArrivals.Value[mapName].ToList();
         // A room no warp leads into is come to by a script's own warp (plan 02 · S13: the gallery of the Vista
         // Lighthouse, where the lift's car puts its rider down)
         if (arrivals.Count == 0)
-            arrivals.AddRange(walkScriptArrivals![mapName]);
+            arrivals.AddRange(WalkScriptArrivals.Value[mapName]);
         // Galar's and Paldea's rooms are entered by the open world's doors (plan 32 · OW5), which are no warps of the
         // grid: any region with open maps (plan 34 · PD1 laid Paldea's)
         if (arrivals.Count == 0 && RegionDatabase.RegionOfMap(mapName) is { } openRegion && openRegion.OpenMaps.Count > 0) return;
@@ -351,7 +343,7 @@ public class PokemonTests
     public static IEnumerable<object[]> AllMaps => MapDatabase.MapNames.Select(n => new object[] { n }).ToList();
 
     // The walk of the whole game from every start, made once (both tides of Shoal Cave) and checked per region below
-    private static readonly Lazy<(Func<string, Map> Maps, Dictionary<Map, HashSet<(int X, int Y)>> Reached)> WholeWalk = new(() =>
+    private static readonly Held<(Func<string, Map> Maps, Dictionary<Map, HashSet<(int X, int Y)>> Reached)> WholeWalk = new(() =>
     {
         // A set of maps of this test's own: other classes reload the shared set while this walk goes on, and a map
         // asked for by name afterwards would then be another object than the one walked
@@ -377,7 +369,7 @@ public class PokemonTests
             if (reached.TryGetValue(maps(map.Name), out var had)) had.UnionWith(tiles);
             else reached[maps(map.Name)] = tiles;
         return (maps, reached);
-    }, true);
+    });
 
     [Theory]
     [MemberData(nameof(WalkRegions))]

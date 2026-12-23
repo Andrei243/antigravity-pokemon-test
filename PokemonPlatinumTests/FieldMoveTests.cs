@@ -14,8 +14,8 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class FieldMoveTests
 {
-    private static readonly Lazy<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
-    private static readonly Lazy<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
+    private static readonly Held<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
+    private static readonly Held<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
     private static Map Overworld => BuiltMaps.Value["Sinnoh"];
 
     private static Pokemon Knowing(params string[] moves)

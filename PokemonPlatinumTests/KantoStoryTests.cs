@@ -20,7 +20,7 @@ namespace PokemonPlatinumTests;
 public class KantoStoryTests
 {
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
-    private static readonly Lazy<World> Kanto = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Kanto));
+    private static readonly Held<World> Kanto = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Kanto));
 
     /// <summary>A game of Kanto of its own: its maps, story, team and bag, and the tile the player stands on.</summary>
     private sealed class Game

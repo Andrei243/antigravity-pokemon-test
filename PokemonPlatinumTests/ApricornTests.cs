@@ -26,7 +26,7 @@ public class ApricornTests : IDisposable
 {
     private static readonly DateTime Monday = new(2026, 10, 19);
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
-    private static readonly Lazy<World> Johto = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Johto));
+    private static readonly Held<World> Johto = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Johto));
 
     public ApricornTests() => GameClock.FixedDate = Monday;
 

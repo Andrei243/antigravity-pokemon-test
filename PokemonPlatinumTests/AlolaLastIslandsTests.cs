@@ -20,11 +20,11 @@ namespace PokemonPlatinumTests;
 [Collection("Shared clocks and dice")]
 public class AlolaLastIslandsTests
 {
-    private static readonly Lazy<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Alola"));
-    private static readonly Lazy<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Alola"));
+    private static readonly Held<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
     private static Map MapNamed(string name) => BuiltMaps.Value.TryGetValue(name, out var map) ? map : Rooms.Value(name);
-    private static readonly Lazy<Dictionary<Map, HashSet<(int X, int Y)>>> Walked =
+    private static readonly Held<Dictionary<Map, HashSet<(int X, int Y)>>> Walked =
         new(() => WorldWalk.From(MapNamed, RegionDatabase.Get(RegionDatabase.Alola)!.Start!));
 
     [Fact]

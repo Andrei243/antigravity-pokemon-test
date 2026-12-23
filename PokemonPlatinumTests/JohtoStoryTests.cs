@@ -22,7 +22,7 @@ namespace PokemonPlatinumTests;
 public partial class JohtoStoryTests
 {
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
-    private static readonly Lazy<World> Johto = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Johto));
+    private static readonly Held<World> Johto = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Johto));
 
     /// <summary>A game of Johto of its own: its maps, story, team and bag, and the tile the player stands on.</summary>
     private sealed class Game

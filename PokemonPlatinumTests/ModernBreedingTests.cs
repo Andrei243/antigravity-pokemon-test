@@ -302,10 +302,10 @@ public class ModernBreedingTests
 
     // ---------------------------------------------------------------- Unova's Day Care
 
-    private static readonly Lazy<World> UnovaWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Unova"));
-    private static readonly Lazy<Dictionary<string, Map>> UnovaMaps = new(() => UnovaWorld.Value.BuildMaps().ToDictionary(m => m.Name));
-    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Map> HandMade = new();
-    private static Map MapNamed(string name) => UnovaMaps.Value.TryGetValue(name, out var map) ? map : HandMade.GetOrAdd(name, MapDatabase.Get);
+    private static readonly Held<World> UnovaWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Unova"));
+    private static readonly Held<Dictionary<string, Map>> UnovaMaps = new(() => UnovaWorld.Value.BuildMaps().ToDictionary(m => m.Name));
+    private static readonly Held<System.Collections.Concurrent.ConcurrentDictionary<string, Map>> HandMade = new(() => new());
+    private static Map MapNamed(string name) => UnovaMaps.Value.TryGetValue(name, out var map) ? map : HandMade.Value.GetOrAdd(name, MapDatabase.Get);
 
     [Fact]
     public void RouteThreesDayCarePeopleRunTheCommonScriptsAsEveryFinishedRegionsDo()

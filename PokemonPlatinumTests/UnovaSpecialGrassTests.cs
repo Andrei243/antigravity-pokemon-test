@@ -11,7 +11,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class UnovaSpecialGrassTests
 {
-    private static readonly Lazy<List<Map>> Maps = new(() => World.LoadAll().Single(w => w.Index.Region == "Unova").BuildMaps().ToList());
+    private static readonly Held<List<Map>> Maps = new(() => World.LoadAll().Single(w => w.Index.Region == "Unova").BuildMaps().ToList());
 
     /// <summary>Every tile of every Unova map that is a patch of the kind on the day, with its area.</summary>
     private static List<(Map Map, MapArea Area, int X, int Y)> PatchesOf(SpecialKind kind, uint day, int most = 40)

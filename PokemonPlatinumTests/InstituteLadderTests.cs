@@ -16,7 +16,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class InstituteLadderTests
 {
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
     [Fact]
     public void TheScoreIsTheFormulaWorkedByHand()

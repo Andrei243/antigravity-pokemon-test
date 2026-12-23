@@ -14,8 +14,8 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class AlolaFreeRidesTests
 {
-    private static readonly Lazy<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Alola"));
-    private static readonly Lazy<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
+    private static readonly Held<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Alola"));
+    private static readonly Held<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
     private static Map MapNamed(string name) => BuiltMaps.Value[name];
 
     private static Player Free(int x, int y) => new(x, y) { Directions = MovementDirections.Free };

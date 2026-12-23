@@ -131,7 +131,7 @@ public class FestivalTests
     }
 
     // Every festival thing and stall keeper the overlays stand, by the map they stand on (plan 40 · GE9's things)
-    private static readonly Lazy<List<(Map Map, NPC Npc)>> Placed = new(() =>
+    private static readonly Held<List<(Map Map, NPC Npc)>> Placed = new(() =>
         MapDatabase.MapNames.Select(MapDatabase.Get).Distinct()
             .SelectMany(m => m.Everyone.Where(n => n.ShownBy?.StartsWith("FLAG_FESTIVAL_", StringComparison.Ordinal) == true).Select(n => (m, n)))
             .ToList());

@@ -14,10 +14,10 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class KalosPortAndHmsTests
 {
-    private static readonly Lazy<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Kalos"));
-    private static readonly Lazy<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
-    private static readonly Lazy<Dictionary<Map, HashSet<(int X, int Y)>>> Walked =
+    private static readonly Held<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Kalos"));
+    private static readonly Held<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<Dictionary<Map, HashSet<(int X, int Y)>>> Walked =
         new(() => WorldWalk.From(MapNamed, RegionDatabase.Get(RegionDatabase.Kalos)!.Start!));
 
     private static World Kalos => LoadedWorld.Value;

@@ -17,7 +17,7 @@ public class HoennLilycoveLadyTests
 {
     private const string Area = "lilycove_city_pokemon_center_1f";
 
-    private static readonly Lazy<Map> Center = new(() =>
+    private static readonly Held<Map> Center = new(() =>
         World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn).BuildMaps().Single(m => m.Name == "LilycoveCity_PokemonCenter_1F"));
 
     private static HeadlessScriptHost Talk(HeadlessScriptHost host, params int[] answers)

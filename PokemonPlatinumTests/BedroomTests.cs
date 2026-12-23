@@ -17,7 +17,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class BedroomTests
 {
-    private static readonly Lazy<List<World>> Worlds = new(World.LoadAll);
+    private static readonly Held<List<World>> Worlds = new(World.LoadAll);
 
     /// <summary>A bedroom's map as the game makes it: a room of a region's world, or a hand-made room's file.</summary>
     private static Map BedroomMap(string region, string name)

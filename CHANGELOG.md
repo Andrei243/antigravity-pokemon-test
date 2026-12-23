@@ -8,7 +8,7 @@ What changes from one release to the next, for players. Every session's close-ou
 - Thirty more garments are scattered through Galar and Paldea, fifteen in each. Some are given by people you talk to, and some lie in Poké Balls out in the open, which you can now see and pick up there.
 - In Romanian, every garment's name and description is now in Romanian, in the shops, in your wardrobe and at the dye house.
 - Carpathia's credits have a song of their own, a horă sung in Romanian.
-- More than a hundred of Carpathia's creatures have new models, sculpted again to match their designs: the dragons and the fates, the firebirds, eagles and cockerels, the bears, wolves and goats, the giants of fir, oak, stone and snow, the bats and pterosaurs, the ponies, the seahorses, the spirits of craft and song, and two dozen Tale Forms with them.
+- Most of Carpathia's creatures, about two hundred of the 249, have new models, sculpted again to match their designs: first the dragons and the fates, the firebirds, eagles and cockerels, the bears, wolves and goats, the giants of fir, oak, stone and snow, the bats and pterosaurs, the ponies, the seahorses and the spirits of craft and song; then the foxes and otters, the snails and crayfish, the butterflies, beetles, bees and spiders, the jellyfish and fish, the sunflower and the snowdrops, the dancing bears, the carol stars and the walking castle; and more than thirty Tale Forms with them.
 - Once you are the Champion of any region, every Pokémon obeys you in all of them, traded ones too, with no Badge of the new region needed.
 - Hisui and the Lumiose era now rise with your journey: come to them after more regions and their Pokémon, trainers and Nobles are stronger to match. Hisui used to stay at levels 62 to 104 however far you had been.
 - A Pokémon above level 100 traded at a Pokémon Center's trade board now brings back one of the same level; it used to bring back one of level 100.
@@ -29,6 +29,7 @@ What changes from one release to the next, for players. Every session's close-ou
 - Losing a battle the story lets you lose no longer counts as blacking out on your statistics page.
 - In Johto, Mom now keeps the part of your savings your purse has no room for; it used to be lost.
 - The dye house no longer charges you, or takes a berry, for a dyed garment you already own.
+- A long walk through one of the open regions no longer takes more and more memory (Carpathia walked whole came to over five gigabytes).
 - Photographs from the studio and the photo tour are no longer squashed on wide or square screens.
 - Keldeo changes form as soon as it learns or forgets Secret Sword outside a battle.
 - A game saved on the Mamoswine in the middle of Route 17's snow no longer wakes you stuck on foot.

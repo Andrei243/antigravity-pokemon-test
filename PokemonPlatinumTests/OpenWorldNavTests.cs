@@ -20,20 +20,20 @@ public class OpenWorldNavTests
     private readonly ITestOutputHelper output;
     public OpenWorldNavTests(ITestOutputHelper output) => this.output = output;
 
-    static readonly Lazy<(RegionDescription Description, TerrainWorld Land)> lab = new(() =>
+    static readonly Held<(RegionDescription Description, TerrainWorld Land)> lab = new(() =>
     {
         var description = RegionDescription.Read(OpenWorldBakeTests.LabFolder);
         return (description, description.Land());
     });
 
     /// <summary>The lab's level 0, every chunk, baked once for the class.</summary>
-    static readonly Lazy<List<BakedChunk>> level0 = new(() =>
+    static readonly Held<List<BakedChunk>> level0 = new(() =>
     {
         var (description, land) = lab.Value;
         return RegionBake.ChunksOf(description.World).Select(c => RegionBake.Finest(land, description.World, c.X, c.Z)).ToList();
     });
 
-    static readonly Lazy<(OpenNavMesh Mesh, NavReport Report)> nav = new(() =>
+    static readonly Held<(OpenNavMesh Mesh, NavReport Report)> nav = new(() =>
     {
         var report = new NavReport();
         return (NavBake.Build(level0.Value, report: report), report);
@@ -48,7 +48,7 @@ public class OpenWorldNavTests
         return new OpenGround((x, z) => chunks.GetValueOrDefault((x, z)));
     }
 
-    static readonly Lazy<OpenGround> ground = new(Ground);
+    static readonly Held<OpenGround> ground = new(Ground);
 
     /// <summary>The highest ground at x, z under <paramref name="from"/> metres.</summary>
     static OpenPos On(double x, double z, double from = 60) =>

@@ -896,7 +896,7 @@ public class IronIslandAndTheLakesTests
 
     // ------------------------------------------------------------------ the way through
 
-    private static readonly Lazy<Dictionary<Map, HashSet<(int X, int Y)>>> Walked = new(() =>
+    private static readonly Held<Dictionary<Map, HashSet<(int X, int Y)>>> Walked = new(() =>
     {
         var game = new OpeningTests.Game();
         return WorldWalk.From(name => game.Maps.TryGetValue(name, out var map) ? map : MapDatabase.Get(name), RegionDatabase.Get(RegionDatabase.Sinnoh)!.Start!);

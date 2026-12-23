@@ -112,7 +112,7 @@ public class SinnohSpeciesTests
     /// <summary>An area on the map that holds it (Eterna Forest is a map of its own, the routes the map of Sinnoh).</summary>
     private static MapArea AreaOf(string key) => MapDatabase.Get(SinnohWorld.Value.MapOf(key)!.Name).FindArea(key)!;
 
-    private static readonly Lazy<World> SinnohWorld = new(() => World.LoadAll().First(w => w.Index.Region == "Sinnoh"));
+    private static readonly Held<World> SinnohWorld = new(() => World.LoadAll().First(w => w.Index.Region == "Sinnoh"));
 
     [Fact]
     public void TheNationalSlotsComeOnlyWithTheNationalPokedexAtTheSlotsOwnLevels()

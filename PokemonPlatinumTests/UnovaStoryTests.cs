@@ -23,7 +23,7 @@ namespace PokemonPlatinumTests;
 public class UnovaStoryTests
 {
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
-    private static readonly Lazy<World> Unova = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Unova));
+    private static readonly Held<World> Unova = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Unova));
 
     /// <summary>A game of Unova of its own: its maps, story, team and bag, and the tile the player stands on.</summary>
     private sealed class Game

@@ -18,8 +18,8 @@ public class KitakamiTests
     private const string Name = "Kitakami";
     private static Region Region => RegionDatabase.Get(RegionDatabase.Paldea)!;
     private static string Folder => Path.Combine(Repository.Root, "PokemonPlatinumEngine", "Data", "world3d", "kitakami");
-    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == Name));
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == Name));
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
     private static readonly string[] Areas = { "kitakami_mossui_town", "kitakami_apple_hills", "kitakami_revelers_road", "kitakami_hall",
         "kitakami_loyalty_plaza", "kitakami_oni_mountain", "kitakami_crystal_pool", "kitakami_infernal_pass", "kitakami_timeless_woods",
@@ -40,12 +40,7 @@ public class KitakamiTests
     }
 
     [Fact]
-    public void TheBakeIsWhatTheDescriptionsGive()
-    {
-        var files = OpenWorldBake.RegionBake.Files(OpenWorldBake.RegionDescription.Read(Folder));
-        var differences = OpenWorldBake.RegionBake.Differences(Path.Combine(Folder, "baked"), files);
-        Assert.True(differences.Count == 0, "run `dotnet run --project tools/OpenWorldBake -- kitakami`:\n" + string.Join("\n", differences.Take(10)));
-    }
+    public void TheBakeIsWhatTheDescriptionsGive() => WholeBake.IsWhatTheDescriptionsGive("kitakami");
 
     [Fact]
     public void EveryPlaceHasItsSongItsWeatherAndWildPokemonOfTheValleysOwnPokedex()
