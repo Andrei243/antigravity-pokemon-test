@@ -1,116 +1,58 @@
 # Pidgeot sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/pidgeot.py -- <the export's Pidgeot.glb> <out.glb>
-# Pidgeotto grown (built by pidgey.py's and pidgeotto.py's own functions, on Pidgeotto's frame a fifth larger, as the
-# skeleton is): the same brown crown and back over a broad cream breast, the same almond eye under a slanting brow and
-# the black wedge behind it; the crest now a long sheaf of yellow feathers laid back over the nape and down the back,
-# red streamers under and beside it, the longest trailing past it; great wings spread, raised in a V and swept back,
-# cream with a brown band along the leading edge and the shoulder; a broad fan of red tail feathers; pink legs.
+# Pidgeotto grown (pidgeotto.py's body, wing and tail a fifth larger, as the export's joints are): a fuller breast, the great
+# crest, gold above and red beneath, that streams from the beak back past the shoulders in one long wave, broad wings thrown
+# up with every feather apart, a black chevron behind a narrow stern eye, a heavier hooked beak and a broad red tail.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, sibling, slab, srgb, unit, args
+from sculptkit import Kit, ell, inside, unit, on_ell, sibling, args
 
-o = sibling("pidgeotto_first")
-p = o.p
-GOLD, RED, REDTAIL = "#F4CF5A", "#E2475E", "#DE3A44"
-S = 1.2                                              # Pidgeot's joints are Pidgeotto's a fifth larger
-
-
-def frame():
-    F = o.frame()
-    for name in ("H", "TAILBASE"):
-        setattr(F, name, getattr(F, name) * S)
-    F.HR = F.HR * S
-    c, r, rot = F.BODY
-    F.BODY = (tuple(np.array(c) * S), tuple(np.array(r) * S * np.array([1.0, 1.0, 1.0])), rot)
-    F.BREAST = tuple(tuple(np.array(v) * S) for v in F.BREAST)
-    F.NECK = tuple(tuple(np.array(v) * S) for v in F.NECK)
-    F.LEGX, F.LEGTOP, F.ANKLE, F.LEGY = F.LEGX * S, F.LEGTOP * S, F.ANKLE * S, F.LEGY * S
-    F.LEGR = (F.LEGR[0] * S, F.LEGR[1] * S)
-    F.TOE, F.HEEL, F.TOER = F.TOE * S, F.HEEL * S, F.TOER * S
-    F.BEAK = tuple(tuple(np.array(v) * S) for v in F.BEAK)
-    F.BEAKLOW = tuple(tuple(np.array(v) * S) for v in F.BEAKLOW)
-    F.EYE = (F.EYE[0] * S, F.EYE[1] * S)
-    F.R = F.R * S
-    F.VOXEL = 0.0068
-    F.CREAMLOW = [(1.55, 0.44), (1.55, 0.34), (1.8, 0.18), (3.2, 0.07), (3.2, -0.2)]
-    F.SHOULDER = np.array([0.15, -0.025, 0.47])      # the wing's joint (0.156, -0.024, 0.468)
-    return F
+po = sibling("pidgeotto"); pg = po.pg
+RED, REDDK, REDLT, GOLD, GOLDDK, GOLDLT = "#CC3A40", "#9E2834", "#DE5A4C", "#E3AE3C", "#BE8630", "#EFCB6A"
+H, HR, DE = po.H, po.HR, unit(0.74, -0.66, 0.04)
 
 
-def crest(k, F):
-    """
-    A long sheaf of yellow feathers from the forehead laid back over the crown and the nape and on down the back, red
-    streamers under and beside it, the longest trailing out past its end.
-    """
-    H = F.H
-    k.paint(lambda P: p.inside(H[2] + 0.05 + 0.25 * (P[:, 1] - H[1]) - P[:, 2], 0.003) * (P[:, 1] < H[1] + 0.08)
-            * (P[:, 2] > H[2]), GOLD, on=["head", "neck"])
-    # red under the gold: two streamers along the sides of the crown, the longest out past the gold
-    for s in (1, -1):
-        k.add("plume", p.spike(H + (0.05 * s, -0.04, 0.045), H + (0.085 * s, 0.4, 0.035), 0.05, 0.028,
-                               side=(1, 0, 0), at=0.3), RED, "plume", fuse=False)
-    k.add("plume", p.spike(H + (0.02, 0.05, 0.05), H + (0.05, 0.55, 0.02), 0.04, 0.024, side=(1, 0, 0), at=0.25),
-          RED, "plume", fuse=False)
-    # the gold sheaf over them
-    for x, z0, t, w in [(0.0, 0.07, (0.0, 0.42, 0.075), 0.09), (0.04, 0.058, (0.07, 0.36, 0.05), 0.075),
-                        (-0.04, 0.058, (-0.07, 0.36, 0.05), 0.075)]:
-        k.add("plume", p.spike(H + (x * 0.6, -0.075, z0), H + t, w, 0.03, side=(1, 0, 0), at=0.35), GOLD, "plume",
-              fuse=False)
+class Wing(po.Wing):
+    EX = unit(0.96, 0.28, 0)
+    ARM = [(-0.05, -0.08), (0.045, -0.01), (0.1, 0.09), (0.125, 0.22), (0.15, 0.35), (0.2, 0.42)]
 
 
-# The spread wing: its span raised 56 degrees and swept 16 back from the shoulder, its feathers hanging back and down,
-# so the front three-quarter sees its cream underside and the camera behind its upper face
-ELEV, SWEEP = 56, 16
-SPAN = [(0.0, -0.02), (0.12, -0.035), (0.26, -0.03), (0.38, -0.01), (0.46, 0.03)]
-TIPS = [(0.44, 0.11), (0.37, 0.18), (0.3, 0.22), (0.23, 0.23), (0.15, 0.22), (0.07, 0.19)]
+CHEVRON = [(13, -8), (24, -10), (47, 14), (37, 33), (22, 50), (30, 28), (32, 17), (18, 7), (8, 5)]
+EYE = [(-1.0, 0.2), (-0.45, 0.42), (0.2, 0.66), (0.98, 0.86), (0.96, 0.2), (0.6, -0.6), (0.1, -0.88), (-0.5, -0.72), (-0.9, -0.3)]
 
 
-def wing_axes():
-    e, s = math.radians(ELEV), math.radians(SWEEP)
-    d = np.array([math.cos(e) * math.cos(s), math.cos(e) * math.sin(s), math.sin(e)])
-    c0 = np.array([0.35, 0.3, -0.9])
-    c = c0 - d * (d @ c0); c /= np.linalg.norm(c)
-    return d, c
-
-
-def wing_outline():
-    out_ = list(SPAN)
-    for i, (a, b) in enumerate(TIPS):
-        out_.append((a, b))
-        nxt = TIPS[i + 1] if i + 1 < len(TIPS) else (0.0, 0.16)
-        out_.append(((a + nxt[0]) / 2 + 0.01, (b + nxt[1]) / 2 - 0.045))     # the notch between two feathers
-    out_.append((0.0, 0.16))
-    return out_
-
-
-def wings_spread(k, F, cream=p.CREAM, brown=p.BROWN):
-    d, c = wing_axes()
-    root = F.SHOULDER - d * 0.04
-    k.add("wing", slab(wing_outline(), root, d, c, 0.022), cream, "wing{s}", fuse=False, mirror=True)
-    # the brown band along the leading edge and over the shoulder, thicker so it shows on both faces
-    band = [(0.0, -0.025), (0.12, -0.04), (0.26, -0.035), (0.38, -0.015), (0.43, 0.01), (0.34, 0.035),
-            (0.2, 0.06), (0.08, 0.09), (0.0, 0.1)]
-    k.add("wingband", slab(band, root, d, c, 0.03), brown, "wing{s}", fuse=False, mirror=True)
-    # the shoulder fused into the body
-    k.add("shoulder", p.ell(F.SHOULDER + np.array([-0.02, 0.0, -0.01]), (0.06, 0.07, 0.06)), brown, "wing{s}",
-          mirror=True)
+def add_head(b, tree):
+    p = on_ell(H, HR, DE)[0]; q = 0.0019
+    pg.on_face(b, tree, p, unit(0.93, -0.36, 0.0), [(X * q, -Y * q) for X, Y in CHEVRON], "chevron", po.BLACK)
+    pg.beak(b, H + (0, -0.09, -0.012), size=1.12, gape=0)
+    gold, red = [(0, GOLDDK), (0.12, GOLD), (0.45, GOLDLT), (0.8, GOLD), (1, "#D98A3A")], [(0, REDDK), (0.15, RED), (0.5, REDLT), (0.8, RED), (1, REDDK)]
+    for i, (P, w, st, th) in enumerate((
+            # gold over the crown, two broad and one between
+            ([(0.012, -0.108, 0.02), (0.032, -0.09, 0.066), (0.036, -0.01, 0.112), (0.044, 0.1, 0.098), (0.095, 0.22, 0.094), (0.175, 0.33, 0.112), (0.25, 0.42, 0.095)], [0.007, 0.026, 0.04, 0.042, 0.036, 0.024, 0.0006], gold, 0.036),
+            ([(-0.012, -0.108, 0.02), (-0.032, -0.09, 0.066), (-0.036, -0.01, 0.112), (-0.03, 0.1, 0.096), (0.012, 0.22, 0.085), (0.075, 0.34, 0.098), (0.14, 0.45, 0.075)], [0.007, 0.026, 0.04, 0.042, 0.036, 0.024, 0.0006], gold, 0.036),
+            ([(0.0, -0.106, 0.03), (0.0, -0.085, 0.08), (0.0, -0.01, 0.122), (0.008, 0.1, 0.108), (0.055, 0.23, 0.1), (0.125, 0.34, 0.118)], [0.006, 0.02, 0.03, 0.032, 0.026, 0.0006], gold, 0.034),
+            # red beneath, from the beak over each eye and back, the +X one ending in a long thin point
+            ([(0.02, -0.104, 0.006), (0.07, -0.078, 0.032), (0.099, -0.01, 0.06), (0.104, 0.09, 0.052), (0.148, 0.21, 0.04), (0.225, 0.31, 0.046), (0.3, 0.4, 0.03), (0.37, 0.46, -0.015)], [0.005, 0.018, 0.028, 0.032, 0.03, 0.022, 0.012, 0.0006], red, 0.034),
+            ([(-0.02, -0.104, 0.006), (-0.07, -0.078, 0.032), (-0.099, -0.01, 0.06), (-0.094, 0.09, 0.05), (-0.055, 0.21, 0.03), (0.01, 0.33, 0.035), (0.07, 0.43, 0.01)], [0.005, 0.018, 0.028, 0.032, 0.03, 0.018, 0.0006], red, 0.034))):
+        m = P[2][0] / 0.09
+        pg.plume(b, f"crest{i}", [H + np.array(a) for a in P], w, st, "head", unit(m * 1.1 + 0.15, -0.22, 0.75), thick=th, n=30, dark=0.1)
 
 
 def pidgeot(src, out):
-    F = frame()
-    k = Kit(src, coat="fur")
-    p.body(k, F)
-    p.face(k, F)
-    p.beak(k, F)
-    crest(k, F)
-    wings_spread(k, F)
-    p.tail(k, F, [(0, 0.25, 0.085, REDTAIL, None), (10, 0.235, 0.08, RED, None), (-10, 0.235, 0.08, RED, None),
-                  (20, 0.22, 0.078, REDTAIL, None), (-20, 0.22, 0.078, REDTAIL, None)], thick=0.022)
-    o.thighs(k, F, size=(0.058, 0.066, 0.072))
-    p.legs(k, F)
-    k.build(voxel=F.VOXEL)
-    k.eye_states(o.eyes(k, F))
+    k = Kit(src, coat="fur"); b = po.Bird(k, 1.2)
+    b.add("keel", ell((0, -0.082, 0.36), (0.134, 0.13, 0.155), rot=(-12, 0, 0)), po.CREAM, "body")
+    po.add_body(b)
+    tree = b.skin(0.0082, 4)
+    pg.foot(b, (0.082, -0.05), (0.075, -0.022, 0.13), r=0.019, long=0.112, turn=9)
+    po.cuffs(b, (0.075, -0.022, 0.118), 0.042)
+    add_head(b, tree)
+    po.dress(Wing(b, (0.105, -0.01, 0.415), 0.78), long=0.4, width=0.088, near=16.0, far=146.0, primaries=9, secondaries=7, high=0.2)
+    st = [(0, REDDK), (0.35, RED), (1, REDLT)]
+    po.fan(b, (0, 0.14, 0.265), (0.42, 0.8, -0.3), (0.62, -0.2, 0.7), [(-0.5, 0.27, 0.041, st), (0.5, 0.27, 0.041, st), (-0.17, 0.29, 0.042, st), (0.17, 0.29, 0.042, st)])
+    b.build(voxel=0.0082, smooth=4, band=0.005, wband=0.04)
+    pg.ease_wings(k, 0.45)
+    pg.lay_eyes(b, on_ell(H, HR, DE)[0], DE, (0.036, 0.026), outline=EYE, pupil=(0.33, 0.56, (-0.12, -0.14)), brow=(0.02, 0.45))
     k.export(out)
 
 
