@@ -197,9 +197,9 @@ public class ItemSourcesTests
 
     // ------------------------------------------------------------------ playing the givers
 
-    private static readonly Dictionary<string, Lazy<Dictionary<string, Map>>> Built = RegionDatabase.All
+    private static readonly Dictionary<string, Held<Dictionary<string, Map>>> Built = RegionDatabase.All
         .Where(r => r.File != null)
-        .ToDictionary(r => r.Id, r => new Lazy<Dictionary<string, Map>>(() =>
+        .ToDictionary(r => r.Id, r => new Held<Dictionary<string, Map>>(() =>
             (World.LoadAll().FirstOrDefault(w => string.Equals(w.Index.Region, r.Id, StringComparison.OrdinalIgnoreCase))?.BuildMaps() ?? new List<Map>())
                 .ToDictionary(m => m.Name, StringComparer.OrdinalIgnoreCase)), StringComparer.OrdinalIgnoreCase);
 

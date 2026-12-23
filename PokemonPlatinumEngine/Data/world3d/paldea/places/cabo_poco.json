@@ -78,7 +78,7 @@
     },
     // The village's own
     {
-      "name": "cabo_fisherman", "at": [50, 8.0, -2], "yaw": 270, "look": "fisherman", "displayName": "Fisherman",
+      "name": "cabo_fisherman", "at": [50, 8.0, -2], "yaw": 270, "look": "fisherman", "displayName": "Fisherman", "script": "WardrobeGiftTidepoolBandana",
       "lines": ["The tide brings all sorts into the cove under the cliffs. Last week I'd swear I heard something roar down there."]
     },
     {
@@ -88,7 +88,7 @@
     },
     // The village made fuller (2026-12-19): neighbours at their washing and on the lane, and a Fletchling
     {
-      "name": "cabo_washerwoman", "at": [-10, 8.0, 23.5], "yaw": 0, "look": "woman", "displayName": "Neighbour",
+      "name": "cabo_washerwoman", "at": [-10, 8.0, 23.5], "yaw": 0, "look": "woman", "displayName": "Neighbour", "script": "WardrobeGiftLineDriedShirt",
       "lines": ["Sheets dry in an hour on this cape. The wind off the sea does all the work, so long as it doesn't steal them."]
     },
     {

@@ -5,6 +5,8 @@
   // upper terrace's far end lets onto Route 3 once the ceremony is over. Our own city at about half the original's
   // distances, its sense of height kept in the terraces and its walls. Scripts: Data/scripts/motostoke.txt
   "markers": [
+    // Plan 47 · WD7c: before the boutique's door
+    { "name": "motostoke_boutique_door", "at": [82, 16.3, -686], "yaw": 0 },
     { "name": "motostoke_top_of_steps", "at": [0, 16.3, -654], "yaw": 180 },
     { "name": "motostoke_center_door", "at": [37, 16.3, -686], "yaw": 0 },
     { "name": "motostoke_hotel_door", "at": [-48, 16.3, -686], "yaw": 0 },
@@ -17,6 +19,12 @@
     { "name": "galar_mine_2_back_south", "at": [96, 16.3, -690], "yaw": 270 }
   ],
   "doors": [
+    {
+      "name": "motostoke_boutique_door",
+      "box": { "min": [81, 15.4, -690], "max": [83, 19, -689] },
+      "room": "Motostoke_Boutique", "at": [8, 10], "facing": "up",
+      "out": "motostoke_boutique_door"
+    },
     {
       "name": "motostoke_center_door",
       "box": { "min": [36, 15.4, -690], "max": [38, 19, -689] },

@@ -58,3 +58,16 @@ label Champion
 label Regular
   say "Bids on every crate, all morning long! The Champion's welcome to bid like anyone else."
   end
+
+
+# A gift of clothes (plan 47 · WD7c), once; their own lines afterwards
+script WardrobeGiftAuctionStripes
+  if flag FLAG_WD_GIFT_AUCTION_STRIPES goto OwnAuctionStripes
+  say "Bid by mistake once, scratching my nose. Won a crate of striped tops. Do me a kindness and take one!"
+  wardrobe give "auction_stripes"
+  setflag FLAG_WD_GIFT_AUCTION_STRIPES
+  say "One down, thirty-nine to go."
+  end
+label OwnAuctionStripes
+  sayown
+  end

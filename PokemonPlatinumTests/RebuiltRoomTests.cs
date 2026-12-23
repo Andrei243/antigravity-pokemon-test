@@ -21,7 +21,7 @@ namespace PokemonPlatinumTests;
 public class RebuiltRoomTests
 {
     // Maps of this class's own, so nothing another test does to the database's maps shows here
-    private static readonly Lazy<Map> BuiltSinnoh = new(() =>
+    private static readonly Held<Map> BuiltSinnoh = new(() =>
         World.LoadAll().Single(w => w.Index.Region == "Sinnoh").BuildMaps().Single(m => m.Name == "Sinnoh"));
 
     private static Map Room(string name) => GameDataFiles.Load<MapFile>(Path.Combine(MapDatabase.Folder, name + ".json")).ToMap();

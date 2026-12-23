@@ -17,7 +17,7 @@ namespace PokemonPlatinumTests;
 public class RegionMapTests
 {
     // Maps of this class's own, so nothing another test does to the database's maps shows here. Read only.
-    private static readonly Lazy<Func<string, Map>> Maps = new(MapDatabase.Fresh);
+    private static readonly Held<Func<string, Map>> Maps = new(MapDatabase.Fresh);
 
     private static RegionMap Sinnoh => RegionMap.Sinnoh ?? throw new InvalidOperationException("Sinnoh has no map");
     private static Map Overworld => Maps.Value("Sinnoh");
@@ -420,7 +420,7 @@ public class RegionMapTests
     private static PixelCanvas Painted(params string[] revealed) =>
         RegionMapArt.Paint(Overworld, Sinnoh, (x, y) => Habitats.Sinnoh!.LookAt(x, y) != ' ', revealed.ToHashSet());
 
-    private static readonly Lazy<PixelCanvas> Picture = new(() => Painted());
+    private static readonly Held<PixelCanvas> Picture = new(() => Painted());
 
     private static IEnumerable<Color> CellOf(PixelCanvas picture, int cx, int cy)
     {

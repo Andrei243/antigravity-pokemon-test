@@ -64,13 +64,13 @@ public static class WalkPictures
         }
         // The heights shown: every surface the columns meet, and the feet
         double low = double.MaxValue, high = double.MinValue;
-        var columns = new List<(double Along, List<(double Y, int Triangle)> Surfaces)>();
+        var columns = new List<(double Along, List<(double Y, bool FacesUp)> Surfaces)>();
         int step = Math.Max(1, OpenClock.TicksPerSecond / 20);
         for (int i = 0; i < points.Count; i += step)
         {
             var (a, s) = points[i];
             var c = ground.Column(s.Pos.MetresX, s.Pos.MetresZ);
-            columns.Add((a, c));
+            columns.Add((a, c.Select(hit => (hit.Y, ground[hit.Triangle].FacesUp)).ToList()));
             foreach (var (y, _) in c) { low = Math.Min(low, y); high = Math.Max(high, y); }
             low = Math.Min(low, s.Pos.MetresY); high = Math.Max(high, s.Pos.MetresY + PokemonPlatinumEngine.OpenWorld.OpenBody.Height);
         }
@@ -86,7 +86,7 @@ public static class WalkPictures
         foreach (var (a, surfaces) in columns)
             for (int k = 0; k < surfaces.Count; k++)
             {
-                var face = ground[surfaces[k].Triangle];
+                var face = surfaces[k];
                 var c = k == 0 ? new Color(70, 80, 70, 255) : face.FacesUp ? new Color(120, 110, 100, 255) : new Color(160, 150, 150, 255);
                 canvas.SetRaw(Col(a), Row(surfaces[k].Y), c);
                 canvas.SetRaw(Math.Min(w - 1, Col(a) + 1), Row(surfaces[k].Y), c);

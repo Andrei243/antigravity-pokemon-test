@@ -5,6 +5,8 @@ using System.Linq;
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Graphics;
+using PokemonPlatinumEngine.Graphics.OpenWorld;
+using PokemonPlatinumEngine.OpenWorld;
 using PokemonPlatinumEngine.Overworld;
 using PokemonPlatinumEngine.Story;
 using PokemonPlatinumEngine.UI;
@@ -16,7 +18,9 @@ namespace PokemonPlatinumTests;
 /// The clothing floors of the grid stores and the garments scattered through their lands (plan 47 · WD7a): what each
 /// floor sells, who gives what, what lies where, the lifts that reach the floors and the home wardrobe's headings; and
 /// the drawn stores of the later lands (plan 47 · WD7b): Shopping Mall Nine's third floor, Lumiose's Couture upstairs,
-/// the Megamart's Island Wear and Jubilife Village's clothier, with fifteen garments scattered through each of those lands.
+/// the Megamart's Island Wear and Jubilife Village's clothier, with fifteen garments scattered through each of those lands;
+/// and the open lands' (plan 47 · WD7c): Motostoke's and Mesagoza's boutiques behind their standing buildings' doors, with
+/// fifteen garments scattered over each open map, the found ones in balls drawn as monuments of the map.
 /// </summary>
 public class ClothingFloorTests
 {
@@ -25,26 +29,44 @@ public class ClothingFloorTests
 
     private static readonly string[] Regions = { "sinnoh", "kanto", "johto", "hoenn", "unova", "kalos", "alola", "hisui" };
 
+    /// <summary>The lands on the open world's engine (WD7c), whose people and balls stand on their open maps.</summary>
+    private static readonly string[] OpenLands = { "galar", "paldea" };
+
+    private static readonly string[] Lands = Regions.Concat(OpenLands).ToArray();
+
+    /// <summary>The open lands' boutiques: the room, its stock, the region and the area its door is in.</summary>
+    private static readonly (string Room, string Floor, string Region, string Place)[] OpenShops =
+    {
+        ("Motostoke_Boutique", "motostoke", "galar", "motostoke"), ("Mesagoza_Boutique", "mesagoza", "paldea", "mesagoza")
+    };
+
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Lazy<OpenMap>> OpenMaps = new();
+
+    /// <summary>An open land's own map (its first folder's), read once.</summary>
+    private static OpenMap OpenOf(string region) => OpenMaps.GetOrAdd(region, id => new Lazy<OpenMap>(() =>
+        OpenRegions.Load(RegionDatabase.All.Single(r => r.Id.Equals(id, StringComparison.OrdinalIgnoreCase))).Single(m => m.Name.Equals(id, StringComparison.OrdinalIgnoreCase)))).Value;
+
     /// <summary>The drawn stores' floors of WD7b: the room, its stock and the way the player comes up or in.</summary>
     public static readonly string[] LaterRooms = { "ShoppingMallNine_3F", "LumioseCity_Boutique_2F", "RoyalAvenue_Megamart_2F", "JubilifeVillage_Clothier" };
 
     // Maps of this class's own, so a script that turns a lift's attendant, or another test's doings, show nowhere else
-    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Lazy<Dictionary<string, Map>>> Worlds = new();
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Held<Dictionary<string, Map>>> Worlds = new();
 
-    private static Dictionary<string, Map> BuiltOf(string region) => Worlds.GetOrAdd(region, id => new Lazy<Dictionary<string, Map>>(() =>
+    private static Dictionary<string, Map> BuiltOf(string region) => Worlds.GetOrAdd(region, id => new Held<Dictionary<string, Map>>(() =>
         World.LoadAll().Single(w => w.Index.Region.Equals(id, StringComparison.OrdinalIgnoreCase)).BuildMaps().ToDictionary(m => m.Name))).Value;
 
     /// <summary>A hand-made room, read afresh from its file.</summary>
     private static Map Room(string name) => GameDataFiles.Load<MapFile>(Path.Combine(MapDatabase.Folder, name + ".json")).ToMap();
 
-    private static IEnumerable<Garment> Scattered => ClothingDatabase.All.Where(g => g.Found != null && Regions.Contains(g.Found));
+    // (the Isle of Armor's dojo uniform, plan 33 · GL8, is two garments of the story's own and none of Galar's fifteen)
+    private static bool IsScattered(Garment? g) => g?.Found != null && Lands.Contains(g.Found) && !g.Id.StartsWith("isle_dojo_", StringComparison.Ordinal);
 
-    // (the Isle of Armor's dojo uniform, plan 33 · GL8, is two garments of the story's own and no fifth land's fifteen)
+    private static IEnumerable<Garment> Scattered => ClothingDatabase.All.Where(IsScattered);
 
     /// <summary>Every <c>wardrobe give</c> and <c>wardrobe find</c> of the scripts: how, the garment and the script.</summary>
     private static List<(string How, string Garment, Script Script)> Handed() =>
         ScriptLibrary.Default.All.SelectMany(s => s.Code.Where(i => i.Op == Op.Garment).Select(i => (i.Name, i.Other, s)))
-            .Where(h => Regions.Contains(ClothingDatabase.Get(h.Other)?.Found)).ToList();
+            .Where(h => IsScattered(ClothingDatabase.Get(h.Other))).ToList();
 
     private static (HeadlessScriptHost Host, ScriptRunner Runner) Run(Script script, NPC? subject = null, HeadlessScriptHost? host = null)
     {
@@ -66,6 +88,8 @@ public class ClothingFloorTests
     [InlineData("lumiose_couture", 19)]
     [InlineData("megamart_wear", 18)]
     [InlineData("clothier", 14)]
+    [InlineData("motostoke", 18)]
+    [InlineData("mesagoza", 18)]
     public void AFloorSellsItsOwnRowsOfTodaysShapes(string floor, int rows)
     {
         var stock = ClothingDatabase.Stock(floor);
@@ -81,8 +105,8 @@ public class ClothingFloorTests
     [Fact]
     public void EachLandHasFifteenGarmentsThatNoCounterSells()
     {
-        Assert.Equal(Regions, Scattered.Select(g => g.Found!).Distinct());
-        Assert.All(Regions, region => Assert.Equal(15, Scattered.Count(g => g.Found == region)));
+        Assert.Equal(Lands, Scattered.Select(g => g.Found!).Distinct());
+        Assert.All(Lands, region => Assert.Equal(15, Scattered.Count(g => g.Found == region)));
         var sold = ClothingDatabase.Boutiques.Values.SelectMany(ids => ids).ToHashSet(StringComparer.OrdinalIgnoreCase);
         Assert.All(Scattered, g =>
         {
@@ -98,9 +122,9 @@ public class ClothingFloorTests
     {
         var handed = Handed();
         Assert.Equal(Scattered.Select(g => g.Id).OrderBy(id => id), handed.Select(h => h.Garment).OrderBy(id => id));
-        Assert.Equal(60, handed.Count(h => h.How == "give"));
-        Assert.Equal(60, handed.Count(h => h.How == "find"));
-        foreach (string region in Regions)
+        Assert.Equal(75, handed.Count(h => h.How == "give"));
+        Assert.Equal(75, handed.Count(h => h.How == "find"));
+        foreach (string region in Lands)
             Assert.InRange(handed.Count(h => h.How == "give" && ClothingDatabase.Get(h.Garment)!.Found == region), 7, 8);
     }
 
@@ -279,15 +303,16 @@ public class ClothingFloorTests
     [Fact]
     public void EachFloorHasItsOwnPlanFinishAndClothesOnShow()
     {
-        var maps = Rooms.Select(Room).ToList();
+        var rooms = Rooms.Concat(OpenShops.Select(s => s.Room)).ToArray();
+        var maps = rooms.Select(Room).ToList();
         var shapes = maps.Select(m => string.Join("/", Enumerable.Range(0, m.Height).Select(y =>
             new string(Enumerable.Range(0, m.Width).Select(x => m.IsSolid(x, y) ? '#' : '.').ToArray())))).ToList();
-        Assert.Equal(Rooms.Length, shapes.Distinct().Count());
-        Assert.Equal(Rooms.Length, maps.Select(m => (m.Width, m.Height)).Distinct().Count());
-        Assert.Equal(Rooms.Length, maps.Select(m => m.Hall).Distinct().Count());
+        Assert.Equal(rooms.Length, shapes.Distinct().Count());
+        Assert.Equal(rooms.Length, maps.Select(m => (m.Width, m.Height)).Distinct().Count());
+        Assert.Equal(rooms.Length, maps.Select(m => m.Hall).Distinct().Count());
         Assert.All(maps, m => Assert.True(StoreArt.IsStore(m.Hall), $"{m.Name} has no store finish"));
         foreach (string id in new[] { "clerk", "dyer", "shopper", "shopper_2" })
-            Assert.Equal(Rooms.Length, maps.Select(m => m.Everyone.Single(n => n.Id == id)).Select(n => (n.GridX, n.GridY)).Distinct().Count());
+            Assert.Equal(rooms.Length, maps.Select(m => m.Everyone.Single(n => n.Id == id)).Select(n => (n.GridX, n.GridY)).Distinct().Count());
         var clothes = new[] { PropType.GarmentRail, PropType.Mannequin, PropType.HatStand, PropType.FoldedShelf, PropType.ShoeDisplay };
         foreach (var m in maps)
         {
@@ -311,7 +336,7 @@ public class ClothingFloorTests
     [Fact]
     public void TheFittingsWallsAndFloorsAreEachFinishsOwn()
     {
-        var finishes = new[] { HallStyle.StoreStone, HallStyle.StoreBright, HallStyle.StoreBrass, HallStyle.StoreSea };
+        var finishes = new[] { HallStyle.StoreStone, HallStyle.StoreBright, HallStyle.StoreBrass, HallStyle.StoreSea, HallStyle.StoreWool, HallStyle.StoreClay };
         var walls = new List<string>();
         var floors = new List<string>();
         var rails = new List<string>();
@@ -341,7 +366,7 @@ public class ClothingFloorTests
         Assert.Equal(finishes.Length, floors.Distinct().Count());
         Assert.Equal(finishes.Length, rails.Distinct().Count());
 
-        foreach (string name in Rooms)
+        foreach (string name in Rooms.Concat(OpenShops.Select(s => s.Room)))
         {
             var map = Room(name);
             foreach (var prop in map.Props.Where(p => StoreArt.Builds(p)))
@@ -595,5 +620,115 @@ public class ClothingFloorTests
         var back = Room("JubilifeVillage_Clothier").GetWarpAt(5, 8)!;
         Assert.Equal(("JubilifeVillage", 59, 49), (back.TargetMap, back.TargetX, back.TargetY));
         Assert.False(village.IsSolid(59, 49));
+    }
+
+    // ------------------------------------------------------------------ the open lands (WD7c)
+
+    /// <summary>
+    /// Each boutique stands behind the door of the building that stood shut: the door's box is in the building's front, its
+    /// marker is walkable ground a path leads to, the room is the region's, and inside it both counters are spoken to
+    /// across and every open tile is reached from the door.
+    /// </summary>
+    [Fact]
+    public void TheOpenLandsBoutiquesAreBehindTheirStandingBuildingsDoors()
+    {
+        foreach (var (room, floor, region, place) in OpenShops)
+        {
+            var open = OpenOf(region);
+            Assert.Contains(room, RegionDatabase.All.Single(r => r.Id.Equals(region, StringComparison.OrdinalIgnoreCase)).Maps);
+            var door = Assert.Single(open.Doors, d => d.Room == room);
+            Assert.Equal(place, door.Place);
+            Assert.Null(door.OpenedBy);
+            var building = Assert.Single(open.Buildings, b => b.Sign == "BOUTIQUE" && b.Box.Min.X <= door.Shape.Min.X && b.Box.Max.X >= door.Shape.Max.X && b.Box.Max.Z == door.Shape.Min.Z);
+            Assert.Equal(BuildingKind.Shop, building.Kind);
+            // ...and the building is drawn with its door where the way in is
+            Assert.True(OpenBuildingKit.PlanOf(building, open.Doors).DoorBay >= 0, room);
+            Assert.True(Reached(open, open.Marker(door.Out)!.Pos, place), $"{room}: its door is never come to");
+
+            var map = Room(room);
+            var way = Assert.Single(map.Warps);
+            Assert.Equal((way.SourceX, way.SourceY - 1), (door.RoomX, door.RoomY));
+            Assert.Equal(open.Name, way.TargetMap);
+            Assert.Contains($"open Wardrobe {floor}", Run(ScriptLibrary.Default.In(room, "Clerk")!).Host.Log);
+            Assert.Contains($"open Wardrobe dye:{floor}", Run(ScriptLibrary.Default.In(room, "Dyer")!).Host.Log);
+            var walked = WorldWalk.From(name => name == room ? map : MapDatabase.Get(name), new MapSpot(room, door.RoomX, door.RoomY, Direction.Up))[map];
+            foreach (var who in map.Everyone)
+            {
+                Assert.False(map.IsSolid(who.GridX, who.GridY), $"{room}: {who.Name} stands in something");
+                if (who.Script is not ("Clerk" or "Dyer")) continue;
+                var (dx, dy) = who.Facing switch { Direction.Up => (0, -1), Direction.Down => (0, 1), Direction.Left => (-1, 0), _ => (1, 0) };
+                Assert.Equal(TileBehavior.Counter, map.BehaviourAt(who.GridX + dx, who.GridY + dy));
+                Assert.Contains((who.GridX + 2 * dx, who.GridY + 2 * dy), walked);
+                Assert.DoesNotContain((who.GridX, who.GridY), walked);
+            }
+            foreach (var sign in map.Signboards.Keys) Assert.Contains((sign.X, sign.Y + 1), walked);
+        }
+    }
+
+    /// <summary>Whether a spot of an open map is walked to, with no power, from one of the markers of its place (or of any place, where it has none).</summary>
+    private static bool Reached(OpenMap map, OpenPos at, string place)
+    {
+        var mesh = map.Land!.Nav!;
+        var own = map.Markers.Where(m => map.AreaAt(m.Pos)?.Key == place && m.Pos.GroundDistanceSquared(at) > 0).ToList();
+        lock (OpenRegions.Reading)
+            return (own.Count > 0 ? own : map.Markers.ToList()).Any(m => NavPath.Find(mesh, m.Pos, at, OpenNavMesh.Allowed(MovementGrants.None)) != null);
+    }
+
+    /// <summary>
+    /// Every garment of the open lands is given by someone standing on the land's map or lies there in a ball: on ground
+    /// that is walked to, in the area whose script file holds its script, and a ball by its own flag, drawn as a monument
+    /// that goes with the flag and never as a figure.
+    /// </summary>
+    [Theory]
+    [InlineData("galar")]
+    [InlineData("paldea")]
+    public void EveryGarmentOfAnOpenLandIsComeToOnItsMap(string region)
+    {
+        var map = OpenOf(region);
+        foreach (var (how, garment, script) in Handed().Where(h => ClothingDatabase.Get(h.Garment)!.Found == region))
+        {
+            var who = Assert.Single(map.People, p => p.Script == script.Name && p.Place == script.File);
+            Assert.Equal(how == "find", who.Look == NPC.ItemBallType);
+            Assert.Equal(script.File, map.AreaAt(who.Home)?.Key);
+            // (a person written a little off the ground comes down onto it; a ball is drawn and picked up where it is written)
+            (double Y, int Triangle)? foot;
+            lock (OpenRegions.Reading) foot = map.Ground.Footing(who.Home.MetresX, who.Home.MetresZ, who.Home.MetresY + 1.5, who.Home.MetresY - 1.5, walkableOnly: true);
+            Assert.True(foot is { } f && Math.Abs(f.Y - who.Home.MetresY) < (how == "find" ? 0.2 : 1), $"{garment}: {who.Key} is at {who.Home.MetresY}, the ground at {foot?.Y}");
+            Assert.True(Reached(map, who.Home, who.Place), $"{garment}: {who.Key} of {who.Place} is never come to");
+            if (how != "find")
+            {
+                Assert.NotEmpty(who.Lines);
+                Assert.Null(who.HiddenBy);
+                Assert.Null(who.ShownBy);
+                continue;
+            }
+            string flag = $"FLAG_WD_FOUND_{garment.ToUpperInvariant()}";
+            Assert.Equal(flag, who.HiddenBy);
+            var ball = Assert.Single(map.Monuments, m => m.Kind == OpenMonumentKind.ItemBall && m.Name == "ball:" + who.Key);
+            Assert.True(ball.IsPresent(_ => false));
+            Assert.False(ball.IsPresent(f => f == flag));
+            // Clear of the walls: no solid of the map over it
+            Assert.DoesNotContain(map.Solids, s => who.Home.X >= s.Min.X && who.Home.X <= s.Max.X && who.Home.Z >= s.Min.Z && who.Home.Z <= s.Max.Z && who.Home.Y >= s.Min.Y - 500 && who.Home.Y <= s.Max.Y);
+        }
+    }
+
+    [Fact]
+    public void ABallOfAnOpenMapNamesItsScriptAndItsFlag()
+    {
+        static OpenPlaceFile Read(string more) => OpenPlaceFiles.Read($$"""{ "people": [ { "name": "parcel", "at": [1, 2, 3], "look": "ItemBall"{{more}} } ] }""", "places/test.json");
+        var map = new OpenMap("Test", "Galar");
+        OpenPlaceFiles.Lay(map, "test", Read(""", "script": "Find", "hiddenBy": "FLAG_X" """));
+        Assert.Equal("ball:parcel", Assert.Single(map.Monuments).Name);
+        Assert.Contains("script", Assert.Throws<InvalidDataException>(() => Read(""", "hiddenBy": "FLAG_X" """)).Message);
+        Assert.Contains("hiddenBy", Assert.Throws<InvalidDataException>(() => Read(""", "script": "Find" """)).Message);
+        Assert.Contains("nobody", Assert.Throws<InvalidDataException>(() => Read(""", "script": "Find", "hiddenBy": "FLAG_X", "moves": "wander" """)).Message);
+
+        // Built without the graphics card: a ball resting on the ground, about half a metre across
+        var into = new MeshBuilder();
+        OpenMonumentArt.Build(map.Monuments[0], new KitBuilder(new ArtSheet(), 1f), into, 2f);
+        Assert.InRange(into.VertexCount, 100, 2500);
+        var ys = into.Vertices.Select(p => p.Y).ToList();
+        Assert.InRange(ys.Min(), 1.98f, 2.03f);
+        Assert.InRange(ys.Max(), 2.4f, 2.55f);
     }
 }

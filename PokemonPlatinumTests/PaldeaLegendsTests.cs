@@ -16,7 +16,7 @@ public class PaldeaLegendsTests
     const int T = OpenClock.TicksPerSecond;
 
     private static Region Region => RegionDatabase.Get(RegionDatabase.Paldea)!;
-    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == "Paldea"));
+    private static readonly Held<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == "Paldea"));
 
     // A game past the academy's welcome, with Koraidon and a team, its scripts played headless on the open map
     private sealed class Game

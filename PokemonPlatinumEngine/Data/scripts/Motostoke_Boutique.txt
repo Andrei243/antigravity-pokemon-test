@@ -1,0 +1,22 @@
+# Motostoke Outfitters, the boutique on the lower terrace (plan 47 · WD7c): a shop of ours, in no original. Its clerk
+# sells clothes.json's "motostoke" stock, its dyer dyes; the lines are our own.
+
+
+# The clerk: the shop's stock, tried on and bought on the wardrobe screen
+script Clerk
+  speaker "Clerk"
+  say "Welcome to Motostoke Outfitters! Wool from Postwick, tweed from the hills, and a tee for every stadium."
+  wardrobe "motostoke"
+  speaker "Clerk"
+  say "Wrap up warm out there. The steam keeps the city cosy, but the wind doesn't care."
+  end
+
+
+# The dyer (plan 43 · LF3's counter): a garment owned, a dye, the fee and the dye's berry
+script Dyer
+  speaker "Dyer"
+  say "Fancy a change of colours? Bring me something of yours and the right berry, and it's in the vat."
+  wardrobe dye "motostoke"
+  speaker "Dyer"
+  say "Fast colours, those. Rain, mud or cheering, they won't budge."
+  end

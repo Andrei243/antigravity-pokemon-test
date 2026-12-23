@@ -179,6 +179,7 @@ internal sealed class OpenRenderer
         // uniforms: a bake sets its own light)
         buildings.Grain = atlas;
         buildings.Use(scene.Map, context, shaders);
+        buildings.Eye = scene.Eye;
         foliage.Prepare(scene.Eye, scene.Feet, stream.Ready);
         var figures = scene.Figures ?? Array.Empty<OpenFigure>();
         figureDraw.SetEye(scene.Eye);

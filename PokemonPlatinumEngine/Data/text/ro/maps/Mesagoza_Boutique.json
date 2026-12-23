@@ -1,0 +1,78 @@
+{
+  "displayName": {
+    "en": [
+      "Mesagoza Boutique"
+    ],
+    "text": [
+      "Buticul Mesagoza"
+    ]
+  },
+  "people": {
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzătorul"
+        ]
+      }
+    },
+    "dyer": {
+      "name": {
+        "en": [
+          "Dyer"
+        ],
+        "text": [
+          "Vopsitoarea"
+        ]
+      }
+    },
+    "shopper": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Eleva"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I've one free afternoon and three essays. So, naturally, I'm here."
+        ],
+        "text": [
+          "Am o după-amiază liberă și trei eseuri de scris. Așa că, firește, sunt aici."
+        ]
+      }
+    },
+    "shopper_2": {
+      "name": {
+        "en": [
+          "Gentleman"
+        ],
+        "text": [
+          "Domnul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The plaza at sundown is the best show in Paldea. One must dress for it."
+        ],
+        "text": [
+          "Piața la apus e cel mai frumos spectacol din Paldea. Trebuie să te îmbraci pentru el."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "4,2": {
+      "en": [
+        "Mesagoza Boutique: something for class, something for the plaza."
+      ],
+      "text": [
+        "Buticul Mesagoza: ceva pentru ore, ceva pentru piață."
+      ]
+    }
+  }
+}

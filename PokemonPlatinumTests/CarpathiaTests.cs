@@ -18,10 +18,10 @@ public partial class CarpathiaTests
 {
     private static Region Region => RegionDatabase.Get(RegionDatabase.Carpathia)!;
 
-    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single());
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<OpenMap> Open = new(() => OpenRegions.Load(Region).Single());
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
-    private static readonly Lazy<(Dictionary<Map, HashSet<(int X, int Y)>> Grid, Dictionary<string, OpenWalk> Open)> Walked = new(() =>
+    private static readonly Held<(Dictionary<Map, HashSet<(int X, int Y)>> Grid, Dictionary<string, OpenWalk> Open)> Walked = new(() =>
     {
         var open = new Dictionary<string, OpenWalk>(StringComparer.OrdinalIgnoreCase);
         var grid = WorldWalk.From(Rooms.Value, open, Region.Start!);
@@ -85,14 +85,7 @@ public partial class CarpathiaTests
     }
 
     [Fact]
-    public void TheBakeIsWhatTheDescriptionsGive()
-    {
-        string folder = Path.Combine(Repository.Root, "PokemonPlatinumEngine", "Data", "world3d", "carpathia");
-        var description = OpenWorldBake.RegionDescription.Read(folder);
-        var files = OpenWorldBake.RegionBake.Files(description);
-        var differences = OpenWorldBake.RegionBake.Differences(Path.Combine(folder, "baked"), files);
-        Assert.True(differences.Count == 0, "run `dotnet run --project tools/OpenWorldBake -- carpathia`:\n" + string.Join("\n", differences.Take(10)));
-    }
+    public void TheBakeIsWhatTheDescriptionsGive() => WholeBake.IsWhatTheDescriptionsGive("carpathia");
 
     [Fact]
     public void TheOpenMapHasItsAreasTheirSongsAndTheirPlaces()

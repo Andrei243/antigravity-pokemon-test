@@ -59,6 +59,12 @@ public sealed record OpenWaterBox(string Name, int MinX, int MinZ, int MaxX, int
 /// save, which reads its chunks in another order, is answered as the game it was saved from. Where two answers tie
 /// (two floors at one height, two walls as deep) the first in that order wins.
 /// </para>
+/// <para>
+/// <b>At most <see cref="MostChunks"/> chunks are kept</b> (unless whoever makes it asks for more): past that the one furthest from what is asked is let go
+/// as another is read, and read again if it is come back to. Whole, Carpathia's ground is 24 million triangles and more
+/// than five gigabytes, which a long walk through the region came to. By the paragraph above no answer changes; a
+/// triangle's index is good until a query somewhere else.
+/// </para>
 /// GPU-free.
 /// </summary>
 public sealed class OpenGround
@@ -85,10 +91,63 @@ public sealed class OpenGround
 
     private readonly Func<int, int, BakedChunk?>? chunks;
     private readonly HashSet<(int, int)> read = new();
-    private readonly List<Triangle> triangles = new();
-    private readonly List<int> marks = new();
-    private readonly List<bool> climbables = new();
     private int stamp;
+
+    /// <summary>
+    /// The most chunks whose triangles are kept at once: a block of eleven by eleven, some 350 m a side, wider than
+    /// anything the field asks about round the player.
+    /// </summary>
+    public const int MostChunks = 128;
+
+    /// <summary>How many this ground keeps: <see cref="MostChunks"/>, or more for a tool that goes over a wide region row by row.</summary>
+    private readonly int most;
+
+    // The triangles in lots, a chunk's to a lot and the boxes' in lots of their own, so a chunk is let go whole. A
+    // triangle's index is its lot's number and its own in the lot.
+    private sealed class Lot(int capacity)
+    {
+        public readonly List<Triangle> Triangles = new(capacity);
+        public readonly List<int> Marks = new(capacity);
+        public readonly List<bool> Climbables = new(capacity);
+    }
+
+    private const int LotBits = 18, LotSize = 1 << LotBits;
+    private readonly List<Lot?> lots = new();
+    private readonly Stack<int> freeLots = new();
+    private readonly Dictionary<(int X, int Z), int> lotOfChunk = new();
+    private int boxLot = -1;
+
+    private int NewLot(int capacity)
+    {
+        var lot = new Lot(capacity);
+        if (freeLots.TryPop(out int free))
+        {
+            lots[free] = lot;
+            return free;
+        }
+        if (lots.Count >= 1 << (31 - LotBits)) throw new InvalidOperationException("the ground has more lots of triangles than its indices can number");
+        lots.Add(lot);
+        return lots.Count - 1;
+    }
+
+    private void ClearMarks()
+    {
+        foreach (var lot in lots)
+            if (lot != null)
+                for (int i = 0; i < lot.Marks.Count; i++) lot.Marks[i] = 0;
+    }
+
+    /// <summary>Whether this query has met a triangle already, noting that it has now.</summary>
+    private bool Marked(int index)
+    {
+        var marks = lots[index >> LotBits]!.Marks;
+        int own = index & (LotSize - 1);
+        if (marks[own] == stamp) return true;
+        marks[own] = stamp;
+        return false;
+    }
+
+    private Triangle At(int index) => lots[index >> LotBits]!.Triangles[index & (LotSize - 1)];
     private readonly Dictionary<(int, int), List<int>> squares = new();
     private readonly Dictionary<(int, int), int[]> water = new();
     private readonly List<OpenWaterBox> waterBoxes = new();
@@ -99,8 +158,9 @@ public sealed class OpenGround
     /// are pillars after every box, their feet found on the ground and the boxes before them.
     /// </summary>
     public OpenGround(Func<int, int, BakedChunk?>? level0, IEnumerable<OpenBox>? boxes = null, IEnumerable<OpenWaterBox>? waters = null,
-        IEnumerable<OpenTree>? trees = null)
+        IEnumerable<OpenTree>? trees = null, int most = MostChunks)
     {
+        this.most = Math.Max(1, most);
         chunks = level0;
         long key = BoxKeys;
         foreach (var box in boxes ?? Enumerable.Empty<OpenBox>())
@@ -118,7 +178,7 @@ public sealed class OpenGround
                 key += 12;
             }
         }
-        HasAnything = chunks != null || triangles.Count > 0 || waterBoxes.Count > 0;
+        HasAnything = chunks != null || TrianglesRead > 0 || waterBoxes.Count > 0;
     }
 
     /// <summary>The trees' trunks made pillars of the collision (<see cref="OpenTrunks"/>), after the boxes; none where no tree has one.</summary>
@@ -142,8 +202,11 @@ public sealed class OpenGround
     /// <summary>Whether there is any ground at all: a map with none (OW1's empty maps) is a place to stand, not to fall through.</summary>
     public bool HasAnything { get; }
 
-    /// <summary>The triangles read so far (boxes' and chunks').</summary>
-    public int TrianglesRead => triangles.Count;
+    /// <summary>The triangles kept now (boxes' and chunks').</summary>
+    public int TrianglesRead { get; private set; }
+
+    /// <summary>The chunks whose triangles are kept now.</summary>
+    public int ChunksKept => lotOfChunk.Count;
 
     // A box's triangles come after every chunk's
     private const long BoxKeys = 1L << 62;
@@ -175,21 +238,24 @@ public sealed class OpenGround
                 key += 2;
                 continue;
             }
-            Add(P(f[0]), P(f[1]), P(f[2]), key++, climbable);
-            Add(P(f[0]), P(f[2]), P(f[3]), key++, climbable);
+            if (boxLot < 0 || lots[boxLot]!.Triangles.Count + 2 > LotSize) boxLot = NewLot(12);
+            Add(boxLot, P(f[0]), P(f[1]), P(f[2]), key++, climbable);
+            Add(boxLot, P(f[0]), P(f[2]), P(f[3]), key++, climbable);
         }
     }
 
-    private void Add(OpenVec a, OpenVec b, OpenVec c, long key, bool climbable = false)
+    private void Add(int lotNumber, OpenVec a, OpenVec b, OpenVec c, long key, bool climbable)
     {
         var normal = OpenVec.Cross(b - a, c - a).Normalized();
         var t = new Triangle(a, b, c, normal, key,
             Math.Min(a.X, Math.Min(b.X, c.X)), Math.Min(a.Y, Math.Min(b.Y, c.Y)), Math.Min(a.Z, Math.Min(b.Z, c.Z)),
             Math.Max(a.X, Math.Max(b.X, c.X)), Math.Max(a.Y, Math.Max(b.Y, c.Y)), Math.Max(a.Z, Math.Max(b.Z, c.Z)));
-        int index = triangles.Count;
-        triangles.Add(t);
-        marks.Add(0);
-        climbables.Add(climbable);
+        var lot = lots[lotNumber]!;
+        int index = lotNumber << LotBits | lot.Triangles.Count;
+        lot.Triangles.Add(t);
+        lot.Marks.Add(0);
+        lot.Climbables.Add(climbable);
+        TrianglesRead++;
         for (int z = Cell(t.MinZ); z <= Cell(t.MaxZ); z++)
             for (int x = Cell(t.MinX); x <= Cell(t.MaxX); x++)
             {
@@ -205,8 +271,45 @@ public sealed class OpenGround
     private void SortIfNeeded()
     {
         if (unsorted.Count == 0) return;
-        foreach (var square in unsorted) squares[square].Sort((p, q) => triangles[p].Key.CompareTo(triangles[q].Key));
+        foreach (var square in unsorted) squares[square].Sort((p, q) => At(p).Key.CompareTo(At(q).Key));
         unsorted.Clear();
+    }
+
+    /// <summary>
+    /// Lets go of the chunk furthest from the chunks a query is about to look at, never one of those; false when only
+    /// those are kept (a query wider than the most kept reads all it needs).
+    /// </summary>
+    private bool LetTheFurthestGo(int cx0, int cz0, int cx1, int cz1)
+    {
+        (int X, int Z)? furthest = null;
+        long far = 0;
+        foreach (var (x, z) in lotOfChunk.Keys)
+        {
+            long dx = Math.Max(0, Math.Max(cx0 - x, x - cx1)), dz = Math.Max(0, Math.Max(cz0 - z, z - cz1));
+            if (dx * dx + dz * dz is var d && d > far) (furthest, far) = ((x, z), d);
+        }
+        if (furthest is not { } chunk) return false;
+        int number = lotOfChunk[chunk];
+        var lot = lots[number]!;
+        var touched = new HashSet<(int, int)>();
+        foreach (var t in lot.Triangles)
+            for (int z = Cell(t.MinZ); z <= Cell(t.MaxZ); z++)
+                for (int x = Cell(t.MinX); x <= Cell(t.MaxX); x++) touched.Add((x, z));
+        foreach (var square in touched)
+        {
+            var list = squares[square];
+            list.RemoveAll(i => i >> LotBits == number);
+            if (list.Count > 0) continue;
+            squares.Remove(square);
+            unsorted.Remove(square);
+        }
+        TrianglesRead -= lot.Triangles.Count;
+        lots[number] = null;
+        freeLots.Push(number);
+        lotOfChunk.Remove(chunk);
+        read.Remove(chunk);
+        water.Remove(chunk);
+        return true;
     }
 
     private static int Cell(double v) => (int)Math.Floor(v / Square);
@@ -222,28 +325,31 @@ public sealed class OpenGround
             {
                 if (!read.Add((cx, cz))) continue;
                 if (chunks(cx, cz) is not { } chunk) continue;
+                while (lotOfChunk.Count >= most && LetTheFurthestGo(cx0, cz0, cx1, cz1)) { }
                 if (chunk.Level != 0) throw new InvalidOperationException($"the ground of chunk {cx},{cz} must be level 0, not {chunk.Level}");
+                if (chunk.GroundTriangles > LotSize) throw new InvalidOperationException($"chunk {cx},{cz} has {chunk.GroundTriangles} triangles, more than the {LotSize} a lot numbers");
+                int lot = lotOfChunk[(cx, cz)] = NewLot(chunk.GroundTriangles);
                 for (int t = 0; t < chunk.GroundTriangles; t++)
                 {
                     int ia = chunk.Indices[t * 3], ib = chunk.Indices[t * 3 + 1], ic = chunk.Indices[t * 3 + 2];
                     // Climbable where two corners of three are painted so (plan 30 · FM12)
                     int painted = (chunk.Covers[ia] == OpenCover.ClimbableRock ? 1 : 0) + (chunk.Covers[ib] == OpenCover.ClimbableRock ? 1 : 0)
                         + (chunk.Covers[ic] == OpenCover.ClimbableRock ? 1 : 0);
-                    Add(OpenVec.Of(chunk.Vertex(ia)), OpenVec.Of(chunk.Vertex(ib)), OpenVec.Of(chunk.Vertex(ic)), KeyOf(cx, cz, t), painted >= 2);
+                    Add(lot, OpenVec.Of(chunk.Vertex(ia)), OpenVec.Of(chunk.Vertex(ib)), OpenVec.Of(chunk.Vertex(ic)), KeyOf(cx, cz, t), painted >= 2);
                 }
                 if (chunk.HasWater) water[(cx, cz)] = chunk.Water;
             }
     }
 
     /// <summary>A triangle by its index in what was read (the index a query gives back).</summary>
-    public Triangle this[int index] => triangles[index];
+    public Triangle this[int index] => At(index);
 
     /// <summary>
     /// Whether the mount climbs a triangle once granted (plan 30 · FM12): a chunk's where two of its corners are painted
     /// <see cref="OpenCover.ClimbableRock"/>, a box's where the box is <see cref="OpenBox.Climbable"/>. Only its steep
     /// faces are climbed; this says nothing of whether it is steep.
     /// </summary>
-    public bool Climbable(int index) => climbables[index];
+    public bool Climbable(int index) => lots[index >> LotBits]!.Climbables[index & (LotSize - 1)];
 
     /// <summary>
     /// The lowest face turned down over a column between two heights, in metres, or null (plan 30 · FM12: what stops a
@@ -257,7 +363,7 @@ public sealed class OpenGround
         double? best = null;
         foreach (int i in list)
         {
-            var t = triangles[i];
+            var t = At(i);
             if (t.Normal.Y > -FacesUpY) continue;
             if (x < t.MinX - 1e-9 || x > t.MaxX + 1e-9 || z < t.MinZ - 1e-9 || z > t.MaxZ + 1e-9) continue;
             if (OpenTriangles.HeightIn(x, z, t.A, t.B, t.C) is not { } y) continue;
@@ -278,14 +384,13 @@ public sealed class OpenGround
         ReadAround(x - reach, z - reach, x + reach, z + reach);
         SortIfNeeded();
         int x0 = Cell(x - reach), x1 = Cell(x + reach), z0 = Cell(z - reach), z1 = Cell(z + reach);
-        if (++stamp == int.MaxValue) { stamp = 1; for (int i = 0; i < marks.Count; i++) marks[i] = 0; }
+        if (++stamp == int.MaxValue) { stamp = 1; ClearMarks(); }
         for (int cz = z0; cz <= z1; cz++)
             for (int cx = x0; cx <= x1; cx++)
                 if (squares.TryGetValue((cx, cz), out var list))
                     foreach (int t in list)
                     {
-                        if (marks[t] == stamp) continue;
-                        marks[t] = stamp;
+                        if (Marked(t)) continue;
                         into.Add(t);
                     }
     }
@@ -303,7 +408,7 @@ public sealed class OpenGround
         (double Y, int Triangle)? best = null;
         foreach (int i in list)
         {
-            var t = triangles[i];
+            var t = At(i);
             if (walkableOnly ? !t.Walkable : !t.FacesUp) continue;
             if (!boxes && t.Key >= BoxKeys) continue;
             if (x < t.MinX - 1e-9 || x > t.MaxX + 1e-9 || z < t.MinZ - 1e-9 || z > t.MaxZ + 1e-9) continue;
@@ -323,7 +428,7 @@ public sealed class OpenGround
     public OpenCover? CoverUnder(double x, double z, double top, double bottom)
     {
         if (Footing(x, z, top, bottom) is not { } footing) return null;
-        var t = triangles[footing.Triangle];
+        var t = At(footing.Triangle);
         if (t.Key >= BoxKeys || chunks == null) return null;
         int index = (int)(t.Key & 0xFFFFFF);
         int cx = (int)((t.Key >> 24) & 0x7FFFF) - (1 << 18), cz = (int)(t.Key >> 43) - (1 << 18);
@@ -349,10 +454,10 @@ public sealed class OpenGround
         if (!squares.TryGetValue((Cell(x), Cell(z)), out var list)) return hits;
         foreach (int i in list)
         {
-            var t = triangles[i];
+            var t = At(i);
             if (OpenTriangles.HeightIn(x, z, t.A, t.B, t.C) is { } y) hits.Add((y, i));
         }
-        hits.Sort((p, q) => q.Y.CompareTo(p.Y) != 0 ? q.Y.CompareTo(p.Y) : triangles[p.Triangle].Key.CompareTo(triangles[q.Triangle].Key));
+        hits.Sort((p, q) => q.Y.CompareTo(p.Y) != 0 ? q.Y.CompareTo(p.Y) : At(p.Triangle).Key.CompareTo(At(q.Triangle).Key));
         for (int i = hits.Count - 1; i > 0; i--)
             if (hits[i - 1].Y - hits[i].Y < 1e-6) hits.RemoveAt(i);
         return hits;
@@ -386,16 +491,15 @@ public sealed class OpenGround
         ReadAround(minX, minZ, maxX, maxZ);
         SortIfNeeded();
         double? best = null;
-        if (++stamp == int.MaxValue) { stamp = 1; for (int i = 0; i < marks.Count; i++) marks[i] = 0; }
+        if (++stamp == int.MaxValue) { stamp = 1; ClearMarks(); }
         for (int cz = Cell(minZ - 0.01); cz <= Cell(maxZ + 0.01); cz++)
             for (int cx = Cell(minX - 0.01); cx <= Cell(maxX + 0.01); cx++)
             {
                 if (!squares.TryGetValue((cx, cz), out var list)) continue;
                 foreach (int i in list)
                 {
-                    if (marks[i] == stamp) continue;
-                    marks[i] = stamp;
-                    var t = triangles[i];
+                    if (Marked(i)) continue;
+                    var t = At(i);
                     if (OpenTriangles.Ray(origin, dir, t.A, t.B, t.C) is { } hit && hit <= max && (best == null || hit < best)) best = hit;
                 }
             }

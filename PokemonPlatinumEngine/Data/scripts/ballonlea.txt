@@ -1,0 +1,11 @@
+# A gift of clothes (plan 47 · WD7c), once; their own lines afterwards
+script WardrobeGiftToadstoolSkirt
+  if flag FLAG_WD_GIFT_TOADSTOOL_SKIRT goto OwnToadstoolSkirt
+  say "I dye cloth with the toadstools that fall by themselves. This one came out just the colour of the glade."
+  wardrobe give "toadstool_skirt"
+  setflag FLAG_WD_GIFT_TOADSTOOL_SKIRT
+  say "Wear it after dark, if you can. It almost glows."
+  end
+label OwnToadstoolSkirt
+  sayown
+  end

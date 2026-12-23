@@ -42,6 +42,11 @@
     }
   ],
   "people": [
+    // A garment lying there in its ball (plan 47 · WD7c)
+    {
+      "name": "parcel_ruins_shirt", "at": [120, 26, -1350], "look": "ItemBall", "displayName": "Parcel",
+      "script": "WardrobeFindRuinsShirt", "hiddenBy": "FLAG_WD_FOUND_RUINS_SHIRT"
+    },
     {
       "name": "route8_worker", "at": [146, 26.3, -1300], "yaw": 270, "trainer": "galar_worker_idris",
       "lines": ["These stones were somebody's houses, a thousand years back. Mind you don't trip!", "Tripped over my own feet, I did."],

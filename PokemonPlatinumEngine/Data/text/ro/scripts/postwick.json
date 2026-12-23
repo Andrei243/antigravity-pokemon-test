@@ -66,5 +66,23 @@
         "Toată lumea zice să stăm departe de acolo. Dar e Wooloo al meu, nu-l pot lăsa așa. Haide, îl găsim împreună!"
       ]
     }
+  ],
+  "WardrobeGiftShearersBeanie": [
+    {
+      "en": [
+        "We've more wool than we know what to do with! I knitted this over the winter. Go on, have it."
+      ],
+      "text": [
+        "Avem mai multă lână decât știm ce să facem cu ea! Pe ăsta l-am tricotat peste iarnă. Hai, ia-l."
+      ]
+    },
+    {
+      "en": [
+        "It'll keep your ears warm all the way to Wyndon."
+      ],
+      "text": [
+        "O să-ți țină urechile calde până la Wyndon."
+      ]
+    }
   ]
 }

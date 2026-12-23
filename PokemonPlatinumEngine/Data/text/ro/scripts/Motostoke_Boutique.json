@@ -1,0 +1,70 @@
+{
+  "Clerk": [
+    {
+      "en": [
+        "Clerk"
+      ],
+      "text": [
+        "Vânzătoarea"
+      ]
+    },
+    {
+      "en": [
+        "Welcome to Motostoke Outfitters! Wool from Postwick, tweed from the hills, and a tee for every stadium."
+      ],
+      "text": [
+        "Bun venit la Croitoria Motostoke! Lână din Postwick, tweed de pe dealuri și câte un tricou pentru fiecare stadion."
+      ]
+    },
+    {
+      "en": [
+        "Clerk"
+      ],
+      "text": [
+        "Vânzătoarea"
+      ]
+    },
+    {
+      "en": [
+        "Wrap up warm out there. The steam keeps the city cosy, but the wind doesn't care."
+      ],
+      "text": [
+        "Îmbracă-te gros afară. Aburul ține orașul la căldură, dar vântului nu-i pasă."
+      ]
+    }
+  ],
+  "Dyer": [
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitoarea"
+      ]
+    },
+    {
+      "en": [
+        "Fancy a change of colours? Bring me something of yours and the right berry, and it's in the vat."
+      ],
+      "text": [
+        "Vrei alte culori? Adu-mi ceva de-al tău și Boaba potrivită, și intră în cazan."
+      ]
+    },
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitoarea"
+      ]
+    },
+    {
+      "en": [
+        "Fast colours, those. Rain, mud or cheering, they won't budge."
+      ],
+      "text": [
+        "Culori care țin. Ploaie, noroi sau urale, nu se clintesc."
+      ]
+    }
+  ]
+}

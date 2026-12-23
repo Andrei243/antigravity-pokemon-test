@@ -16,7 +16,7 @@ namespace PokemonPlatinumTests;
 [Collection("Shared clocks and dice")]
 public class SeasonTests
 {
-    private static readonly Lazy<Map> Unova = new(() =>
+    private static readonly Held<Map> Unova = new(() =>
         World.LoadAll().Single(w => w.Index.Region == "Unova").BuildMaps().Single(m => m.Name == "Unova"));
 
     [Theory]

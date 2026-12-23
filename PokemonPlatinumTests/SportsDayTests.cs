@@ -18,10 +18,10 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class SportsDayTests
 {
-    private static readonly Lazy<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Unova"));
-    private static readonly Lazy<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
-    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Map> HandMade = new();
-    private static Map MapNamed(string name) => BuiltMaps.Value.TryGetValue(name, out var map) ? map : HandMade.GetOrAdd(name, MapDatabase.Get);
+    private static readonly Held<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Unova"));
+    private static readonly Held<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
+    private static readonly Held<System.Collections.Concurrent.ConcurrentDictionary<string, Map>> HandMade = new(() => new());
+    private static Map MapNamed(string name) => BuiltMaps.Value.TryGetValue(name, out var map) ? map : HandMade.Value.GetOrAdd(name, MapDatabase.Get);
 
     private static readonly Sport[] Sports = Enum.GetValues<Sport>();
     private static readonly DayOfWeek[] Days = Enum.GetValues<DayOfWeek>();

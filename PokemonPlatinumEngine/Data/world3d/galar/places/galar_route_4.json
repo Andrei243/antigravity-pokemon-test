@@ -29,6 +29,11 @@
     }
   ],
   "people": [
+    // A garment lying there in its ball (plan 47 · WD7c)
+    {
+      "name": "parcel_barley_shorts", "at": [-58, 24, -918], "look": "ItemBall", "displayName": "Parcel",
+      "script": "WardrobeFindBarleyShorts", "hiddenBy": "FLAG_WD_FOUND_BARLEY_SHORTS"
+    },
     {
       "name": "lass_ivy", "at": [-60, 24.6, -900], "yaw": 270, "trainer": "galar_lass_ivy",
       "lines": ["You came out of the mine? You must be on the gym challenge. Show me how it's done!", "So that's how it's done. Turffield's just ahead."],

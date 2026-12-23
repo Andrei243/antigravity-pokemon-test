@@ -37,6 +37,11 @@
     }
   ],
   "people": [
+    // A garment lying there in its ball (plan 47 · WD7c)
+    {
+      "name": "parcel_dust_storm_cap", "at": [-112, 24.11, -1112], "look": "ItemBall", "displayName": "Parcel",
+      "script": "WardrobeFindDustStormCap", "hiddenBy": "FLAG_WD_FOUND_DUST_STORM_CAP"
+    },
     {
       "name": "dusty_bowl_backpacker", "at": [-112, 26.3, -1080], "yaw": 180, "trainer": "galar_hiker_rhodri",
       "lines": ["When the dust comes up you can't see your own boots. The Pokémon here love it.", "Lost in the dust, that's what I was."],

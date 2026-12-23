@@ -33,6 +33,8 @@ public class RomanianLastNamesTests
         // The Sinnoh and Hoenn contests share some of the ribbons' names
         yield return ("ribbons", RibbonDatabase.All.Select(r => r.Name).Distinct());
         yield return ("decorations", DecorationDatabase.All.Select(d => d.Name));
+        // The player's clothes (plan 47 · WD7c)
+        yield return ("clothes", ClothingDatabase.All.Select(g => g.Name));
     }
 
     [Fact]
@@ -126,6 +128,29 @@ public class RomanianLastNamesTests
             var floor = new BaseFloor { Floor = new HashSet<(int, int)> { (0, 0) }, Wall = new HashSet<(int, int)>(), KeptClear = new List<(int X, int Y)>(), Start = (0, 0) };
             var room = SecretBases.Room(new SecretBaseSave { Placed = new List<PlacedDecoration> { new() { Slot = 0 } } }, store, floor);
             Assert.Equal("Cort", Assert.Single(room.Pieces).Word);
+        }
+        finally { Text.Use(Text.English); }
+    }
+
+    [Fact]
+    public void AGarmentIsShownInRomanianWithItsDyeAndItsLine()
+    {
+        var cap = ClothingDatabase.Get("red_cap")!;
+        Assert.Equal((cap.Name, cap.Description), (cap.DisplayName, cap.DisplayDescription));
+        Assert.Equal("Striped Tee (Mint)", ClothingDatabase.Get("striped_tee~mint")!.DisplayName);
+        var lines = LocalNames.Section(Romanian, "descriptions.clothes");
+        Assert.All(ClothingDatabase.All, g => Assert.False(string.IsNullOrWhiteSpace(lines.GetValueOrDefault(g.Name)), g.Name));
+        Assert.Equal(ClothingDatabase.All.Count, lines.Count);
+        Assert.All(lines.Values, l => Assert.True(!TextMetrics.Undrawable(l, UiWeight.Bold).Any() && !l.Contains('ş') && !l.Contains('ţ'), l));
+        try
+        {
+            Text.Use(Romanian);
+            Assert.Equal("Red Cap", cap.Name);
+            Assert.Equal("Șapcă roșie", cap.DisplayName);
+            Assert.Equal("Șapca roșie clasică. Orice antrenor are nevoie de una.", cap.DisplayDescription);
+            var dyed = ClothingDatabase.Get("striped_tee~mint")!;
+            Assert.Equal("Tricou în dungi (Mentă)", dyed.DisplayName);
+            Assert.Equal(ClothingDatabase.Get("striped_tee")!.DisplayDescription, dyed.DisplayDescription);
         }
         finally { Text.Use(Text.English); }
     }

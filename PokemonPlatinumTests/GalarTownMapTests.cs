@@ -14,7 +14,7 @@ namespace PokemonPlatinumTests;
 public class GalarTownMapTests
 {
     private static Region Region => RegionDatabase.Get(RegionDatabase.Galar)!;
-    private static readonly Lazy<Dictionary<string, OpenMap>> Maps = new(() => OpenRegions.Load(Region).ToDictionary(m => m.Name));
+    private static readonly Held<Dictionary<string, OpenMap>> Maps = new(() => OpenRegions.Load(Region).ToDictionary(m => m.Name));
 
     [Fact]
     public void BothOpenMapsLieOnOneGridAndFlyLandsOnEachTownsMarker()

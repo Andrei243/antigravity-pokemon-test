@@ -29,7 +29,7 @@
   ],
   "people": [
     {
-      "name": "turffield_farmer", "at": [10, 25.4, -922], "yaw": 180, "look": "man", "displayName": "Farmer",
+      "name": "turffield_farmer", "at": [10, 25.4, -922], "yaw": 180, "look": "man", "displayName": "Farmer", "script": "WardrobeGiftHarvestHat",
       "lines": ["Milo grows the best vegetables in Galar, and his Pokémon help with every harvest."]
     },
     {

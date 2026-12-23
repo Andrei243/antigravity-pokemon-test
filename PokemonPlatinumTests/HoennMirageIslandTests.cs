@@ -14,8 +14,8 @@ namespace PokemonPlatinumTests;
 public class HoennMirageIslandTests
 {
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
-    private static readonly Lazy<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
-    private static readonly Lazy<Map> Overworld = new(() => Hoenn.Value.BuildMaps().Single(m => m.Name == "Hoenn"));
+    private static readonly Held<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
+    private static readonly Held<Map> Overworld = new(() => Hoenn.Value.BuildMaps().Single(m => m.Name == "Hoenn"));
 
     // The island's four chunks of Route 130, and its berry tree's tile (Emerald's 52, 9 of Route 130)
     private static readonly (int X, int Y)[] Cells = { (18, 8), (19, 8), (18, 9), (19, 9) };

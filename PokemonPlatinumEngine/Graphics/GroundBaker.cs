@@ -406,6 +406,9 @@ internal static class GroundBaker
                     else if (hall == HallStyle.StoreBrass)
                         // Goldenrod's brick: courses seven texels high, bricks sixteen long laid half along by turns, a mortar line between
                         col = (y - crown) % 7 == 6 || (x + (y - crown) / 7 % 2 * 8) % 16 == 15 ? motif : y == crown ? PixelCanvas.Shadow(paper, 0.14f) : (y - crown) % 7 == 5 ? PixelCanvas.Shadow(paper, 0.1f) : paper;
+                    else if (hall == HallStyle.StoreWool)
+                        // Motostoke's cloth: a windowpane check, a line every sixteen across and fourteen down
+                        col = x % 16 is 0 or 1 || my == 0 && y > crown ? motif : y == crown ? PixelCanvas.Shadow(paper, 0.14f) : paper;
                     else if (hall == HallStyle.StoreSea)
                         // Lilycove's waves: a crest of four texels and its fall on the wallpaper's own grid
                         col = (my == 7 && mx >= 3 && mx <= 6) || (my == 6 && mx >= 6 && mx <= 9) || (my == 7 && mx is 10) ? motif : y == crown ? PixelCanvas.Shadow(paper, 0.14f) : paper;

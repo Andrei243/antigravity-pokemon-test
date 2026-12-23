@@ -24,16 +24,16 @@ public class OpenWorldCapsuleTests
 {
     const int T = OpenClock.TicksPerSecond;
 
-    static readonly Lazy<(RegionDescription Description, TerrainWorld Land)> lab = new(() =>
+    static readonly Held<(RegionDescription Description, TerrainWorld Land)> lab = new(() =>
     {
         var description = RegionDescription.Read(OpenWorldBakeTests.LabFolder);
         return (description, description.Land());
     });
 
-    static readonly ConcurrentDictionary<(int, int), BakedChunk?> chunks = new();
+    static readonly Held<ConcurrentDictionary<(int, int), BakedChunk?>> chunks = new(() => new());
 
     /// <summary>The lab's ground as the game collides with it, made afresh (its chunks baked once for the class).</summary>
-    static OpenGround Ground() => CapsuleRoute.GroundOf(lab.Value.Description, lab.Value.Land, chunks);
+    static OpenGround Ground() => CapsuleRoute.GroundOf(lab.Value.Description, lab.Value.Land, chunks.Value);
 
     static OpenPos On(OpenGround ground, double x, double z, double from = 60) =>
         OpenPos.FromMetres(x, ground.Footing(x, z, from, -60)!.Value.Y, z);
@@ -188,6 +188,56 @@ public class OpenWorldCapsuleTests
         Assert.Equal(finest.GroundTriangles, ground.TrianglesRead);
     }
 
+    /// <summary>
+    /// A ground of a whole region is never kept whole: past <see cref="OpenGround.MostChunks"/> chunks the furthest go,
+    /// and what is asked of any of them, the first time or come back to, is what a ground that kept them all would say.
+    /// </summary>
+    [Fact]
+    public void AGroundKeepsNoMoreChunksThanItNeedsAndAnswersTheSame()
+    {
+        // Chunks of our own, two triangles a square of 8 m on a slope that differs by chunk, every third with water
+        const int side = OpenMap.ChunkSide, row = 20;
+        static BakedChunk Made(int cx, int cz)
+        {
+            int[] at = { 0, side / 4, side / 2, side * 3 / 4, side };
+            var positions = at.SelectMany(z => at.SelectMany(x => new[] { cx * side + x, (cx * 7 + cz * 13) % 5 * 300 + x / 40, cz * side + z })).ToArray();
+            var indices = (from z in Enumerable.Range(0, 4) from x in Enumerable.Range(0, 4) let v = z * 5 + x from i in new[] { v, v + 5, v + 1, v + 1, v + 5, v + 6 } select i).ToArray();
+            return new BakedChunk
+            {
+                ChunkX = cx, ChunkZ = cz, Level = 0, ErrorMm = 0, Positions = positions, Normals = new sbyte[positions.Length],
+                Covers = Enumerable.Repeat((cx + cz) % 4 == 0 ? OpenCover.ClimbableRock : OpenCover.Grass, 25).ToArray(), Indices = indices,
+                GroundTriangles = 32, ApronTriangles = 0,
+                Water = Enumerable.Repeat((cx + cz) % 3 == 0 ? 2500 : BakedChunk.NoWater, BakedChunk.WaterCells * BakedChunk.WaterCells).ToArray()
+            };
+        }
+        var boxes = new[] { OpenBox.Metres("first", 5, 0, 5, 7, 4, 7), OpenBox.Metres("last", 600, 0, 600, 604, 9, 604) };
+        int reads = 0;
+        var ground = new OpenGround((x, z) => { reads++; return x is >= 0 and < row && z is >= 0 and < row ? Made(x, z) : null; }, boxes);
+        string Asked(OpenGround g, double x, double z)
+        {
+            var column = g.Column(x, z).Select(c => (c.Y, g[c.Triangle].Key, g.Climbable(c.Triangle))).ToList();
+            var near = new List<int>();
+            g.Near(x, z, 3, near);
+            return string.Join(" ", column) + "|" + string.Join(" ", near.Select(i => g[i].Key)) + "|" + g.WaterAt(x, z) + "|" + g.Footing(x, z, 50, -50)?.Y
+                + "|" + g.Raycast(new OpenVec(x, 30, z), new OpenVec(0, -1, 0), 60);
+        }
+        // Every chunk of 400 from its middle, its corner and the boxes, there and back
+        var places = (from z in Enumerable.Range(0, row) from x in Enumerable.Range(0, row) select (X: x * 32.0 + 13.3, Z: z * 32.0 + 17.1))
+            .Append((6.0, 6.0)).Append((602.0, 602.0)).Append((320.0, 320.0)).ToList();
+        foreach (var (x, z) in places.Concat(Enumerable.Reverse(places)))
+        {
+            // One that has read nothing else is the ground as it always was
+            var alone = new OpenGround((cx, cz) => cx is >= 0 and < row && cz is >= 0 and < row ? Made(cx, cz) : null, boxes);
+            Assert.Equal(Asked(alone, x, z), Asked(ground, x, z));
+            Assert.InRange(ground.ChunksKept, 1, OpenGround.MostChunks);
+        }
+        Assert.True(ground.TrianglesRead <= OpenGround.MostChunks * 32 + 24, $"{ground.TrianglesRead} triangles kept");
+        Assert.True(reads > row * row, "nothing was ever let go and read again");
+        // A query wider than that still sees the whole of its way
+        Assert.NotNull(ground.Raycast(new OpenVec(0.5, 40, 0.5), new OpenVec(1, -0.0625, 1).Normalized(), 900));
+        Assert.Null(ground.Raycast(new OpenVec(0.5, 40, 0.5), new OpenVec(1, 0, 1).Normalized(), 900));
+    }
+
     // ------------------------------------------------------------- the lab as the game loads it
 
     /// <summary>
@@ -208,7 +258,7 @@ public class OpenWorldCapsuleTests
         foreach (var (x, z) in RegionBake.ChunksOf(description.World))
         {
             index.Chunks.Add(new[] { x, z });
-            File.WriteAllBytes(Path.Combine(dir, BakedChunk.FileName(x, z, 0)), chunks.GetOrAdd((x, z), _ => RegionBake.Finest(land, description.World, x, z))!.Bytes());
+            File.WriteAllBytes(Path.Combine(dir, BakedChunk.FileName(x, z, 0)), chunks.Value.GetOrAdd((x, z), _ => RegionBake.Finest(land, description.World, x, z))!.Bytes());
         }
         File.WriteAllText(Path.Combine(dir, "index.json"), JsonSerializer.Serialize(index, GameDataFiles.Json));
         return dir;

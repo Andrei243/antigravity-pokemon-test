@@ -14,16 +14,16 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class AlolaTests
 {
-    private static readonly Lazy<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Alola"));
-    private static readonly Lazy<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
-    private static readonly Lazy<Dictionary<Map, HashSet<(int X, int Y)>>> Walked =
+    private static readonly Held<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Alola"));
+    private static readonly Held<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
+    private static readonly Held<Dictionary<Map, HashSet<(int X, int Y)>>> Walked =
         new(() => WorldWalk.From(MapNamed, RegionDatabase.Get(RegionDatabase.Alola)!.Start!));
 
     private static World Alola => LoadedWorld.Value;
     private static Region Region => RegionDatabase.Get(RegionDatabase.Alola)!;
     private static Map Overworld => BuiltMaps.Value["Melemele"];
 
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
     private static Map MapNamed(string name) => BuiltMaps.Value.TryGetValue(name, out var map) ? map : Rooms.Value(name);
 
     private static readonly string[] Areas = { "alola_route_1", "iki_town", "mahalo_trail", "hauoli_city" };

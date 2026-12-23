@@ -72,5 +72,23 @@
         "Ai grijă de Marnie pe drum, da? Ea n-o să-ți ceară."
       ]
     }
+  ],
+  "WardrobeGiftBackAlleyTee": [
+    {
+      "en": [
+        "The young ones print these for Piers's shows, and they always leave me one. I'm eighty-one, love. You have it."
+      ],
+      "text": [
+        "Tinerii le fac pentru concertele lui Piers și îmi lasă mereu și mie unul. Am optzeci și unu de ani, puiule. Ia-l tu."
+      ]
+    },
+    {
+      "en": [
+        "There. Now you'll fit right in at the front."
+      ],
+      "text": [
+        "Așa. Acum ai locul tău în primul rând."
+      ]
+    }
   ]
 }

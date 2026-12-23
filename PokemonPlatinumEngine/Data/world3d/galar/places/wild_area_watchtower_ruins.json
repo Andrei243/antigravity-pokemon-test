@@ -28,5 +28,12 @@
   ],
   "solids": [
     { "name": "the watchtower", "min": [-106, 5, -452], "max": [-96, 16, -442], "building": { "kind": "tower", "town": "galar", "storeys": 3 } }
+  ],
+  "people": [
+    // A garment lying there in its ball (plan 47 · WD7c)
+    {
+      "name": "parcel_watchtower_backpack", "at": [-94, 6.09, -448], "look": "ItemBall", "displayName": "Parcel",
+      "script": "WardrobeFindWatchtowerBackpack", "hiddenBy": "FLAG_WD_FOUND_WATCHTOWER_BACKPACK"
+    }
   ]
 }

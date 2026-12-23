@@ -34,7 +34,8 @@ public static class LocalNames
     {
         public Dictionary<string, string> Species = new(), Categories = new(), Forms = new(), Moves = new(), Abilities = new(),
             Items = new(), Types = new(), Natures = new(), Places = new(), MoveText = new(), AbilityText = new(), ItemText = new(),
-            Accessories = new(), Backdrops = new(), Themes = new(), Seals = new(), Traps = new(), Spheres = new(), Goods = new(), Ribbons = new(), Decorations = new();
+            Accessories = new(), Backdrops = new(), Themes = new(), Seals = new(), Traps = new(), Spheres = new(), Goods = new(), Ribbons = new(), Decorations = new(),
+            Clothes = new(), ClothesText = new();
     }
 
     private static readonly ConcurrentDictionary<string, Names?> Loaded = new(StringComparer.OrdinalIgnoreCase);
@@ -62,10 +63,11 @@ public static class LocalNames
 
     /// <summary>
     /// The sections only a language's own files write (plan 17 · N6): the contests' accessories, backdrops and themes,
-    /// the Seals, the Underground's traps, Spheres and goods, the ribbons and the secret bases' decorations. PokeAPI's names
+    /// the Seals, the Underground's traps, Spheres and goods, the ribbons, the secret bases' decorations and the player's
+    /// clothes (plan 47 · WD7c, with <c>descriptions.clothes</c>). PokeAPI's names
     /// tables have none of them, so the importer writes none. A treasure of the Underground that becomes a bag item is named by <c>items</c>.
     /// </summary>
-    public static readonly IReadOnlyList<string> OwnOnlySections = new[] { "accessories", "backdrops", "themes", "seals", "traps", "spheres", "goods", "ribbons", "decorations" };
+    public static readonly IReadOnlyList<string> OwnOnlySections = new[] { "accessories", "backdrops", "themes", "seals", "traps", "spheres", "goods", "ribbons", "decorations", "clothes" };
 
     /// <summary>The descriptions blocks of a names file.</summary>
     public static readonly IReadOnlyList<string> DescriptionSections = new[] { "moves", "abilities", "items" };
@@ -76,6 +78,7 @@ public static class LocalNames
         "items" => n.Items, "types" => n.Types, "natures" => n.Natures, "places" => n.Places,
         "accessories" => n.Accessories, "backdrops" => n.Backdrops, "themes" => n.Themes, "seals" => n.Seals,
         "traps" => n.Traps, "spheres" => n.Spheres, "goods" => n.Goods, "ribbons" => n.Ribbons, "decorations" => n.Decorations,
+        "clothes" => n.Clothes, "descriptions.clothes" => n.ClothesText,
         "descriptions.moves" => n.MoveText, "descriptions.abilities" => n.AbilityText, "descriptions.items" => n.ItemText,
         _ => throw new ArgumentException($"No section {section} in a names file")
     };
@@ -123,6 +126,7 @@ public static class LocalNames
     public static string Good(string english) => Show(Current?.Goods, english);
     public static string Ribbon(string english) => Show(Current?.Ribbons, english);
     public static string Decoration(string english) => Show(Current?.Decorations, english);
+    public static string Garment(string english) => Show(Current?.Clothes, english);
 
     /// <summary>
     /// The one word of a shown name the decorating screen letters a piece with: the English name's last
@@ -170,6 +174,7 @@ public static class LocalNames
     /// <summary>A move's description: PokeAPI's own short prose where the language has it, else the English one.</summary>
     public static string MoveDescription(string move, string english) => Show(Current?.MoveText, move, english);
     public static string AbilityDescription(string ability, string english) => Show(Current?.AbilityText, ability, english);
+    public static string GarmentDescription(string garment, string english) => Show(Current?.ClothesText, garment, english);
     public static string ItemDescription(string item, string english) => Show(Current?.ItemText, item, english);
 
     private static string Show(Dictionary<string, string>? table, string english) => Show(table, english, english);

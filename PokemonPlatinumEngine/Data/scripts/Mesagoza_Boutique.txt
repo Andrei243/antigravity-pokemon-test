@@ -1,0 +1,22 @@
+# Mesagoza's boutique by the plaza (plan 47 · WD7c): a shop of ours, in no original. Its clerk sells clothes.json's
+# "mesagoza" stock, its dyer dyes; the lines are our own.
+
+
+# The clerk: the shop's stock, tried on and bought on the wardrobe screen
+script Clerk
+  speaker "Clerk"
+  say "Welcome! Something light for the plaza, or something smart for class? We have both. Have a look."
+  wardrobe "mesagoza"
+  speaker "Clerk"
+  say "Lovely. Now go and be seen in it. That's what the plaza is for."
+  end
+
+
+# The dyer (plan 43 · LF3's counter): a garment owned, a dye, the fee and the dye's berry
+script Dyer
+  speaker "Dyer"
+  say "Clay red, tile blue, any colour under the sun. A garment and its berry, and I'll do the rest."
+  wardrobe dye "mesagoza"
+  speaker "Dyer"
+  say "There. Hang it on a balcony for an hour and it's yours for good."
+  end

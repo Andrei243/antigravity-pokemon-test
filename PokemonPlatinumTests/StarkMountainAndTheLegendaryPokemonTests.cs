@@ -204,7 +204,7 @@ public class StarkMountainAndTheLegendaryPokemonTests
         Assert.True(game.Story.Has(father.HiddenBy!));
     }
 
-    private static readonly Lazy<World> SinnohWorld = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Sinnoh));
+    private static readonly Held<World> SinnohWorld = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Sinnoh));
     private static World Sinnoh => SinnohWorld.Value;
 
     // ------------------------------------------------------------------ Stark Mountain

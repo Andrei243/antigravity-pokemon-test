@@ -1,5 +1,15 @@
 {
   "people": {
+    "parcel_glacier_backpack": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
+    },
     "glaseado_coach": {
       "name": {
         "en": [

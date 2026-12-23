@@ -1,5 +1,15 @@
 {
   "people": {
+    "parcel_windmill_tee": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
+    },
     "student_lucia": {
       "dialog": {
         "en": [

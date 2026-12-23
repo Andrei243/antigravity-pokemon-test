@@ -240,7 +240,7 @@ public class WardrobeScreen
             Bought++;
             Spent += cost;
             AudioManager.PlaySound("select");
-            onNotification(Text.Of("outfits.bought", ("garment", buying.Name)));
+            onNotification(Text.Of("outfits.bought", ("garment", buying.DisplayName)));
             return -cost;
         }
 

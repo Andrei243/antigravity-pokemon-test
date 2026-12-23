@@ -22,7 +22,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class NeighbourTests
 {
-    private static readonly Lazy<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
+    private static readonly Held<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
 
     private static List<HomeSpot> Spots() => Enumerable.Range(0, 12)
         .Select(i => new HomeSpot("Sinnoh", 100 + i * 7, 800, i * 20 + 9)).ToList();

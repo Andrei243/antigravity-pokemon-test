@@ -2998,7 +2998,7 @@
     "foundOne": "{player} a găsit {garment}!",
     "hint": { "region": "Regiune" },
     "keptAtHome": "Poate fi purtat din dulapul de acasă.",
-    "group": { "sinnoh": "SINNOH", "kanto": "KANTO", "johto": "JOHTO", "hoenn": "HOENN", "unova": "UNOVA", "kalos": "KALOS", "alola": "ALOLA", "hisui": "HISUI", "found": "GĂSITE" }
+    "group": { "sinnoh": "SINNOH", "kanto": "KANTO", "johto": "JOHTO", "hoenn": "HOENN", "unova": "UNOVA", "kalos": "KALOS", "alola": "ALOLA", "hisui": "HISUI", "galar": "GALAR", "paldea": "PALDEA", "found": "GĂSITE" }
   },
   "hatching": {
     "eggWatch": "PAZA OULUI",

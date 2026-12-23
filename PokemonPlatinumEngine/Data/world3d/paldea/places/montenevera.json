@@ -41,7 +41,7 @@
       "lines": ["Ryme's show tonight is sold out. Every night is sold out. If you want in, you'll have to battle your way in."]
     },
     {
-      "name": "montenevera_old_woman", "at": [360, 12.0, -960], "yaw": 270, "look": "old_woman", "displayName": "Old Woman",
+      "name": "montenevera_old_woman", "at": [360, 12.0, -960], "yaw": 270, "look": "old_woman", "displayName": "Old Woman", "script": "WardrobeGiftSpiritBeanie",
       "lines": ["The snow never quite leaves Montenevera. Neither do the ghosts, they say. They come for the music."]
     }
   ],

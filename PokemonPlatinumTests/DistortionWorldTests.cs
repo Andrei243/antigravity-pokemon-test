@@ -13,8 +13,8 @@ namespace PokemonPlatinumTests;
 public class DistortionWorldTests
 {
     // Maps of this class's own, so nothing another test does to the database's maps shows here. Read only.
-    private static readonly Lazy<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
-    private static readonly Lazy<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
+    private static readonly Held<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
+    private static readonly Held<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
 
     private static Map MapNamed(string name) => BuiltMaps.Value.TryGetValue(name, out var map) ? map : MapDatabase.Get(name);
 
@@ -47,7 +47,7 @@ public class DistortionWorldTests
     };
 
     /// <summary>The walk from the rift at Spear Pillar (and the portal in Turnback Cave), as the whole game's walk takes it.</summary>
-    private static readonly Lazy<Dictionary<Map, HashSet<(int X, int Y)>>> Walked = new(() => WorldWalk.From(MapNamed, Arrivals));
+    private static readonly Held<Dictionary<Map, HashSet<(int X, int Y)>>> Walked = new(() => WorldWalk.From(MapNamed, Arrivals));
 
     [Theory]
     [MemberData(nameof(EveryFloor))]

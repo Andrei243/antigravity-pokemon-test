@@ -56,6 +56,17 @@ public sealed class Garment
     /// </summary>
     public string? Found { get; set; }
 
+    /// <summary>For a dyed garment (<see cref="ClothingDatabase.Get"/>): the one it was before the dye, whose name and words its own are made of.</summary>
+    internal Garment? Plain { get; init; }
+
+    /// <summary>Its name as it is shown (plan 47 · WD7c): the language's own where its <c>names.clothes.json</c> has one. <see cref="Name"/> is the data's.</summary>
+    public string DisplayName => Plain is { } plain
+        ? Text.Of("salon.dyedName", ("garment", plain.DisplayName), ("dye", Text.Of($"salon.dye.{ClothingDatabase.DyeIn(Id)!.Id}")))
+        : LocalNames.Garment(Name);
+
+    /// <summary>Its line on the wardrobe's card as it is shown.</summary>
+    public string DisplayDescription => Description.Length == 0 ? "" : LocalNames.GarmentDescription(Plain?.Name ?? Name, Description);
+
     public bool IsFree => Price <= 0;
 
     /// <summary>True for "no hat" and "no bag": the slot left empty.</summary>
@@ -174,14 +185,13 @@ public static class ClothingDatabase
         if (ById.TryGetValue(id, out var g)) return g;
         int at = id.IndexOf(DyeMark);
         if (at <= 0 || !ById.TryGetValue(id[..at], out var plain) || plain.IsNothing || DyeOf(id[(at + 1)..]) is not { } dye) return null;
-        // Made afresh each time, so its name follows the language chosen
         return new Garment
         {
             Id = plain.Id + DyeMark + dye.Id, Name = Text.Of("salon.dyedName", ("garment", plain.Name), ("dye", Text.Of($"salon.dye.{dye.Id}"))),
             Slot = plain.Slot, Price = plain.Price, Description = plain.Description, Found = plain.Found,
             Color = dye.Color, Accent = dye.Accent, Hat = plain.Hat, Coat = plain.Coat, ShortSleeves = plain.ShortSleeves,
             Stripes = plain.Stripes, Scarf = plain.Scarf, Skirt = plain.Skirt, Shorts = plain.Shorts,
-            Piece = plain.Piece
+            Piece = plain.Piece, Plain = plain
         };
     }
 

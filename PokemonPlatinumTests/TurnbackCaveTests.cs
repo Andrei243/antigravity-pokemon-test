@@ -12,7 +12,7 @@ namespace PokemonPlatinumTests;
 public class TurnbackCaveTests
 {
     // Maps of this class's own: the tests aim doors and hide places
-    private static readonly Lazy<Dictionary<string, Map>> Maps = new(() =>
+    private static readonly Held<Dictionary<string, Map>> Maps = new(() =>
         World.LoadAll().Single(w => w.Index.Region == "Sinnoh").BuildMaps().ToDictionary(m => m.Name));
 
     /// <summary>A generator whose draws are the numbers given, in order.</summary>

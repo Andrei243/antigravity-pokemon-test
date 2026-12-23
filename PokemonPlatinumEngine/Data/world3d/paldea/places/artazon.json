@@ -42,7 +42,7 @@
     { "name": "hidden_sunflora_2", "at": [462, 12.0, -302], "yaw": 270, "species": "Sunflora", "displayName": "Sunflora", "script": "HiddenSunflora2", "hiddenBy": "FLAG_PALDEA_ARTAZON_TEST_2" },
     { "name": "hidden_sunflora_3", "at": [438, 12.0, -372], "yaw": 180, "species": "Sunflora", "displayName": "Sunflora", "script": "HiddenSunflora3", "hiddenBy": "FLAG_PALDEA_ARTAZON_TEST_3" },
     {
-      "name": "artazon_gardener", "at": [368, 12.0, -330], "yaw": 90, "look": "gentleman", "displayName": "Gardener",
+      "name": "artazon_gardener", "at": [368, 12.0, -330], "yaw": 90, "look": "gentleman", "displayName": "Gardener", "script": "WardrobeGiftSunflowerBow",
       "lines": ["Brassius planted half of these flower beds himself. He says a town should be a sculpture you can walk through."],
       "moves": "wander", "radius": 3
     },

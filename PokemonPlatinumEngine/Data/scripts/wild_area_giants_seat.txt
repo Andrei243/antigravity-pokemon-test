@@ -6,3 +6,10 @@ script DenSeat1
   raid den "seat_1"
   call GalarDen
   end
+
+
+# A garment found (plan 47 · WD7c), in its ball: gone for good once picked up
+script WardrobeFindStoneArchSneakers
+  setflag FLAG_WD_FOUND_STONE_ARCH_SNEAKERS
+  wardrobe find "stone_arch_sneakers"
+  end

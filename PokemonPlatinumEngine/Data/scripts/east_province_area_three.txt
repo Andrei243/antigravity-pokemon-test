@@ -5,3 +5,10 @@ script CrystalEastThree1
   raid crystal "east_three_1"
   call TeraCrystal
   end
+
+
+# A garment found (plan 47 · WD7c), in its ball: gone for good once picked up
+script WardrobeFindOreDustTrousers
+  setflag FLAG_WD_FOUND_ORE_DUST_TROUSERS
+  wardrobe find "ore_dust_trousers"
+  end

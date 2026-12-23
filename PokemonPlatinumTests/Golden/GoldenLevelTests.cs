@@ -49,7 +49,7 @@ public class GoldenLevelTests
     private sealed record Place(string Name, string? Region, List<(string How, IReadOnlyCollection<WildEncounterEntry> Table)> Tables, List<NPC> Trainers, MapArea? Area = null);
 
     /// <summary>Every place of every map, gathered once for both files (building every map is the costly part).</summary>
-    private static readonly Lazy<SortedDictionary<string, Place>> Places = new(() =>
+    private static readonly Held<SortedDictionary<string, Place>> Places = new(() =>
     {
         var maps = MapDatabase.Fresh();
         var places = new SortedDictionary<string, Place>(StringComparer.Ordinal);

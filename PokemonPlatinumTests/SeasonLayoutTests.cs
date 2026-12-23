@@ -15,7 +15,7 @@ namespace PokemonPlatinumTests;
 public class SeasonLayoutTests
 {
     // Unova's maps of this class's own: the tests lay seasons on them
-    private static readonly Lazy<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Unova"));
+    private static readonly Held<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Unova"));
     private static Map Built() => LoadedWorld.Value.BuildMaps().Single(m => m.Name == "Unova");
 
     private static IEnumerable<(int X, int Y)> TilesOf(Map.SwappedPlace place) =>

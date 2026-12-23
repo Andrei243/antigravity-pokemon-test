@@ -14,8 +14,8 @@ namespace PokemonPlatinumTests;
 public class JohtoWeekSiblingsTests
 {
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
-    private static readonly Lazy<World> Johto = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Johto));
-    private static readonly Lazy<List<Map>> Maps = new(() => Johto.Value.BuildMaps().ToList());
+    private static readonly Held<World> Johto = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Johto));
+    private static readonly Held<List<Map>> Maps = new(() => Johto.Value.BuildMaps().ToList());
 
     // Who, where, the day, the gift, the flag, and the story that has to be there before they come
     public static readonly TheoryData<string, string, string, DayOfWeek, string, string> Siblings = new()
