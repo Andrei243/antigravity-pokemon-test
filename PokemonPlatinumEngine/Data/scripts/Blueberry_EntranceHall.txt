@@ -9,6 +9,7 @@ script OnEnter
   end
 label Welcome
   scene "Welcome under the sea"
+  show lacey_hall
   face cyrano_hall player
   speaker "Cyrano"
   say "Here we are! Do swallow, it helps the ears. Welcome to Blueberry Academy."

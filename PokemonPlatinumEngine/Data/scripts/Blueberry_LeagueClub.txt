@@ -10,6 +10,10 @@ script OnEnter
   end
 label Champion
   scene "The League's Champion"
+  place kieran_club 7 4 down
+  show kieran_club
+  show carmine_club
+  show drayton_club
   walk player up 2 left
   face player up
   speaker "Kieran"
@@ -25,7 +29,7 @@ label Champion
   say "...{player}."
   say "I don't walk round wells any more. I sleep four hours, I study six, and I haven't lost since I got here."
   say "You want a battle? Everybody wants a battle. Go through the four, like anyone else. Then I'll look up."
-  move kieran_club down 5
+  walk kieran_club down 6
   hide kieran_club
   clearflag FLAG_PALDEA_BB_KIERAN_IN_CLUB
   face carmine_club player
@@ -49,6 +53,9 @@ label Champion
   end
 label Challenger
   scene "Four out of four"
+  place kieran_club 7 4 down
+  show kieran_club
+  show carmine_club
   walk player up 2 left
   face player up
   face carmine_club player
@@ -59,7 +66,7 @@ label Challenger
   say "So you came. I wrote down how you beat each of them. I've read it so often that I could tell you what you had for breakfast."
   say "In Kitakami I kept thinking you were special, and that I'd never be. I've stopped thinking that."
   say "Tell the director. A real match, in front of everyone. I'll have an answer for every one of your Pokémon."
-  move kieran_club down 5
+  walk kieran_club down 6
   hide kieran_club
   clearflag FLAG_PALDEA_BB_KIERAN_IN_CLUB
   face carmine_club player

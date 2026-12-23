@@ -856,7 +856,7 @@ One session, in its own worktree beside three others (nothing timed). The ruling
 - **The chapter**: `VAR_PALDEA_BLUEBERRY` 0 to 6 and a count for each of the four, objectives 880 to 885 in English and Romanian; scripts `Mesagoza_AcademyHall.BlueberryDirector` and `BlueberryFlight`, `Blueberry_EntranceHall`, `Blueberry_LeagueClub`, the biomes' and `common.BlueberryFour`; twenty-two trainers of ours, every one a double battle; looks `cyrano`, `crispin`, `lacey`, `amarys`, `drayton`, `kieran_champion`, `bb_student_m`, `bb_student_f`.
 - **The maps**: the dome on Paldea's Town Map (`islands`), Fly's thirteenth place, and by it the Pokédex's AREA page.
 - **Tests**: `TerariumTests` (the folder, the bake to the byte, the places and their Pokémon held to the academy's own Pokédex, every battle a double, the doors, the walk of the whole dome on foot with its wall never come to, the invitation, the four beaten in three orders with battles lost on the way, the tour played and skipped, no objective stored, the Town Map, Fly and the area page).
-- **Shots**: the `paldea` mode's `PALDEA_ONLY=terarium` (`Modes/PaldeaTerarium.cs`, `pt00` to `pt90`).
+- **Shots**: the `paldea` mode's `PALDEA_ONLY=terarium` (`Modes/PaldeaTerarium.cs`, `pt00` to `pt95`).
 
 **Findings, unchanged**: the canyon's rock is the grey every hill of the open world is, not red; a battle on bare stone or in a cave is fought in a cave's stage, as everywhere; the lagoon's Tentacool, Chinchou and Horsea and the tarn's Seel and Lapras come out on the shore (wild Pokémon that swim are another session's); the land beyond the wall is the horizon's hills and not the sea.
 

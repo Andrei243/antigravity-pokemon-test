@@ -5,6 +5,7 @@ using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Models;
 using PokemonPlatinumEngine.OpenWorld;
 using PokemonPlatinumEngine.Overworld;
+using PokemonPlatinumEngine.UI;
 
 partial class Harness
 {
@@ -159,7 +160,9 @@ partial class Harness
             if (!engine.ScriptRunning) Console.WriteLine("  !! pt81_tour: the scene never began");
             else ReadOn("pt81_tour", 6);
         }
-        if (Wanted("pt82_champion")) { Begin(3, "FLAG_PALDEA_BLUEBERRY_INVITED", "FLAG_PALDEA_BB_KIERAN_IN_CLUB", "FLAG_PALDEA_BB_CARMINE_IN_CLUB", "FLAG_PALDEA_BB_DRAYTON_IN_CLUB"); InRoom("pt82_champion", "Blueberry_LeagueClub", 7, 9, 9); }
+        if (Wanted("pt82_champion")) { Begin(3, "FLAG_PALDEA_BLUEBERRY_INVITED", "FLAG_PALDEA_BB_KIERAN_IN_CLUB", "FLAG_PALDEA_BB_CARMINE_IN_CLUB", "FLAG_PALDEA_BB_DRAYTON_IN_CLUB"); InRoom("pt82_champion", "Blueberry_LeagueClub", 7, 9, 7); }
+        // (come to again in the same game's room: Kieran is back in his place whatever the first scene left)
+        if (Wanted("pt83_challenger")) { Begin(5, "FLAG_PALDEA_BLUEBERRY_INVITED", "FLAG_PALDEA_BB_KIERAN_IN_CLUB", "FLAG_PALDEA_BB_CARMINE_IN_CLUB"); InRoom("pt83_challenger", "Blueberry_LeagueClub", 7, 9, 5); }
         if (Wanted("pt90_crispin"))
         {
             Begin(4, "FLAG_PALDEA_BLUEBERRY_INVITED");
@@ -176,6 +179,21 @@ partial class Harness
             }
             if (game.Battle == null) Console.WriteLine("  !! pt90_crispin: no battle began");
             else { ToMainMenu(game.Battle); Frames(30); Shot("pt90_crispin"); Console.WriteLine($"  pt90_crispin: single {game.Battle.Core.IsSingle}"); }
+        }
+        if (Wanted("pt95_town_map"))
+        {
+            Begin(4, "FLAG_PALDEA_BLUEBERRY_INVITED");
+            foreach (var town in SpawnLocations.In(RegionDatabase.Paldea)) game.Story.Set(town.ArrivalFlag);
+            PutInLab(dome, dome.Marker("terarium_plaza")!.Pos, 0, 0);
+            Frames(10);
+            game.OpenTownMap(TownMapMode.Item);
+            Frames(30);
+            Shot("pt95_town_map");
+            game.TownMapScreen.ToggleZoom();
+            Frames(20);
+            Shot("pt95_town_map_zoomed");
+            game.TownMapScreen.Cancel();
+            Frames(4);
         }
     }
 }

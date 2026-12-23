@@ -155,6 +155,9 @@ public class TerariumTests
         public readonly Party Party = new();
         public readonly Inventory Bag = new();
 
+        /// <summary>One set of rooms for the whole game, so whoever a scene walked about is where it left them the next time.</summary>
+        public readonly Func<string, Map> Rooms = MapDatabase.Fresh();
+
         public Game()
         {
             Story.Set("PaldeaHallOfFame");
@@ -169,7 +172,7 @@ public class TerariumTests
 
         public string[] In(string room)
         {
-            var map = Rooms.Value(room);
+            var map = Rooms(room);
             map.ApplyPresence(Story.Has);
             return map.NPCs.Select(n => n.Id ?? "").ToArray();
         }
@@ -182,7 +185,8 @@ public class TerariumTests
             };
             if (inRoom)
             {
-                var room = MapDatabase.Fresh()(file);
+                var room = Rooms(file);
+                foreach (var person in room.Everyone) person.Forced = null;
                 room.ApplyPresence(Story.Has);
                 host.Map = room;
                 host.PlayerTile = (room.Warps[0].SourceX, room.Warps[0].SourceY - 1);
@@ -259,6 +263,12 @@ public class TerariumTests
         return g;
     }
 
+    private static (int X, int Y) Where(Game g)
+    {
+        var kieran = g.Rooms("Blueberry_LeagueClub").Everyone.Single(n => n.Id == "kieran_club");
+        return (kieran.GridX, kieran.GridY);
+    }
+
     private static void BeatCrispin(Game g)
     {
         g.Play("terarium_savanna_biome", "Crispin");
@@ -322,7 +332,11 @@ public class TerariumTests
         Assert.Equal(5, g.Count);
         Assert.Equal("paldeaBlueberryKieran", g.Next());
         Assert.Contains("kieran_club", g.In("Blueberry_LeagueClub"));
+        // Sent out by the door the first time, he is back in his place for the second, and goes the same way
+        Assert.Equal((7, 10), Where(g));
         g.Play("Blueberry_LeagueClub", "OnEnter", inRoom: true);
+        Assert.Equal((7, 10), Where(g));
+        // Sent out by the door the first time, he is back before his desk for the second
         Assert.Equal(6, g.Count);
         Assert.Null(g.Next());
         Assert.DoesNotContain("kieran_club", g.In("Blueberry_LeagueClub"));

@@ -86,7 +86,8 @@ internal static partial class OpenMonumentArt
             const float Crown = 0.9f;
             for (int i = 0; i < Ribs; i++)
             {
-                float a = MathF.Tau * i / Ribs;
+                // (half a step off the diagonals, or a rib's shadow lies the length of a road out of the plaza)
+                float a = MathF.Tau * (i + 0.5f) / Ribs;
                 for (int s = 0; s < Steps; s++) Beam(At(a, Crown * s / Steps), At(a, Crown * (s + 1) / Steps), 0.6f, steel, White);
                 foreach (int hoop in new[] { 2, 4, 6, 8 })
                 {
