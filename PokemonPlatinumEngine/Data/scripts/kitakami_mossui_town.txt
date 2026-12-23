@@ -7,7 +7,15 @@
 #   1  off the bus: Carmine at the head of the bus road, her brother Kieran behind her
 #   2  Carmine beaten: the community centre's caretaker and Briar expect the player
 #   3  lodged, and paired with Kieran for the walk of the tale's boards: he waits in the square for a battle first
-#   4  Kieran battled. The walk of the three boards, the festival and the ogre go on from here (PD10's second session)
+#   4  Kieran battled: once he has planned the route, the walk of the three boards (PD10's second session on)
+#   5  Loyalty Plaza's board read with him, 6 Infernal Pass's, 7 the Barrens', his second battle had there: Carmine waits
+#      in the square with something to wear, and the Festival of Masks is up at Kitakami Hall (FLAG_PALDEA_FESTIVAL_ON)
+#   8  the ogre met in the crowd, its mask cracked: the grandparents' house in the morning
+#   9  the true tale told: a shard of the Crystal Pool mends the mask, 10 the shard had
+#   11 the mask mended and Kieran gone with it to Loyalty Plaza's stones, 12 his third battle, the three woken
+#   13 Kitakami Hall robbed: Okidogi, Munkidori and Fezandipiti (FLAG_PALDEA_<WHO>_BEATEN) in any order
+#   14 the three masks taken back: the ogre's den, 15 Kieran's last battle, and Ogerpon's trial
+#   16 Ogerpon caught; the three may be met again, and Carmine battles once a day
 
 
 script TheSister
@@ -40,7 +48,7 @@ script TheSister
   end
 
 
-# Kieran in the square, once they are a pair: his battle, and what comes after it is the second session's
+# Kieran in the square, once they are a pair: his battle, and then the walk of the boards
 script KieranSquare
   faceto kieran_square player
   speaker "Kieran"
@@ -67,7 +75,13 @@ label Later
   say "Oh. That's fine! I'll go round the well some more."
   end
 label After
-  say "I'm still planning our route. It has to go past the boards in the right order, and past Grandma's at lunchtime."
+  setflag FLAG_PALDEA_KITAKAMI_POKEDEX
+  say "I've got it! Loyalty Plaza first, then Infernal Pass, then the Barrens. In order, like the tale."
+  say "It's just north of here. I'll run ahead and wait by the first board. Take your time! Don't take too long, though."
+  walkto kieran_square mossui_north fast
+  hide kieran_square
+  clearflag FLAG_PALDEA_KIERAN_IN_SQUARE
+  setflag FLAG_PALDEA_KIERAN_AT_PLAZA
   end
 
 
@@ -79,4 +93,49 @@ script Driver
   end
 label Later
   say "No hurry. I've a flask, a cushion and a very long book."
+  end
+
+
+# Carmine in the square: what to wear to the festival, and once the tale is told her rematch, once a day
+script CarmineSquare
+  faceto carmine_square player
+  speaker "Carmine"
+  if var VAR_PALDEA_KITAKAMI >= 16 goto Rematch
+  say "There you are. You can't go to the Festival of Masks looking like a bus stop. Arms up."
+  wardrobe give "masks_jacket"
+  wardrobe give "masks_headband"
+  say "It was Dad's. It's only a loan. No. Keep it. Just don't get sauce on it."
+  say "Kieran's up at Kitakami Hall already, counting lanterns. Along Reveler's Road and up the steps. Don't be late!"
+  walkto carmine_square mossui_north fast
+  hide carmine_square
+  clearflag FLAG_PALDEA_CARMINE_IN_SQUARE
+  setflag FLAG_PALDEA_FESTIVAL_ON
+  end
+label Rematch
+  if flag FLAG_DAILY_PALDEA_CARMINE goto Tomorrow
+  say "He got on the bus. He didn't wave. He says he's going to a school with stronger people in it."
+  ask "He'll be back. Meanwhile I've nobody to practise shouting at. Battle?"
+  if no end
+  battle carmine_square as "paldea_carmine_2"
+  setflag FLAG_DAILY_PALDEA_CARMINE
+  say "Hmph! Tomorrow, then. Same place. Wipe your feet."
+  end
+label Tomorrow
+  say "Tomorrow, I said! I'm thinking about what went wrong. It's taking a while."
+  end
+
+
+# The apple stall: a jar of the valley's own the first time, and the apples Pokémon turn to
+script AppleSeller
+  speaker kitakami_apple_seller "Stallholder"
+  if flag FLAG_PALDEA_SYRUPY_APPLE goto Shop
+  sayown
+  say "Here, try a Syrupy one, it's too soft to sell to a customer. An Applin would go to pieces over it. In a good way."
+  give "Syrupy Apple"
+  setflag FLAG_PALDEA_SYRUPY_APPLE
+  end
+label Shop
+  ask "Apples? Three kinds, and I won't say which is best."
+  if no end
+  shop "mossui_apples"
   end

@@ -1,0 +1,88 @@
+# Carmine and Kieran's grandparents' house in Mossui Town (plan 34 · PD10): what is under the paint of the tale's boards,
+# told the morning after the festival (VAR_PALDEA_KITAKAMI 8), and the mask mended while somebody listens at the door (10).
+# Our own words on the original's beats (docs/mechanics/rulings.md, "Kitakami's tale").
+
+
+script OnEnter
+  if var VAR_PALDEA_KITAKAMI == 8 goto Morning
+  if var VAR_PALDEA_KITAKAMI == 10 goto Mending
+  end
+label Morning
+  scene "What is under the paint"
+  walk player up 2
+  face player left
+  speaker "Carmine"
+  say "Grandpa. Tell it again. The way you told me, not the way it's painted."
+  speaker kitakami_grandfather "Grandfather"
+  say "Sit, sit. Long ago a man came over the mountains with an ogre by the hand. That was all. A man, and his friend."
+  say "The village was afraid of its face. So a mask maker, our forefather, made it four masks, set with stones from the pool."
+  say "In a mask nobody minded it. It danced at the festivals. They were happy, and word of the shining masks went round."
+  say "Three thieves came for them, one night when the ogre was out. The man wouldn't give them up. He kept one. He was never seen again."
+  say "The ogre came home, found the one mask, and went after the three. That's what the village saw: an ogre, and three brave friends."
+  say "So the thieves got stones and bows. And our family, who knew, got told to hush. We've hushed for a very long time."
+  speaker "Carmine"
+  say "It came to the festival, Grandpa. On its own. And we've broken the only mask it had."
+  speaker kitakami_grandfather "Grandfather"
+  say "Let me see. ...Hm. A crack can be mended, but the stone's gone out of it. I'd need a shard from the Crystal Pool, up on the mountain."
+  speaker "Carmine"
+  say "Then we're going up the mountain. And Kieran isn't to know. He'd... he'd never forgive us for meeting it without him."
+  walk carmine_house down 2
+  hide carmine_house
+  clearflag FLAG_PALDEA_CARMINE_AT_HOUSE
+  setflag FLAG_PALDEA_CARMINE_AT_POOL
+  setvar VAR_PALDEA_KITAKAMI 9
+  endscene
+  end
+label Mending
+  scene "The mask mended"
+  walk player up 2
+  face player left
+  speaker kitakami_grandfather "Grandfather"
+  say "Ah, that's the one. Hold the lamp. My hands remember this better than I do."
+  text "He worked until the kettle had boiled twice. When he put down the brush there was no telling where the crack had been."
+  say "There. As good as the day it was given. Now it only wants taking home."
+  speaker "Carmine"
+  say "It's in the den, it must be. We'll go now, just us, before Kieran finds out that we met the ogre and..."
+  setflag FLAG_PALDEA_KIERAN_AT_DOOR
+  show kieran_house
+  face player down
+  emote carmine_house exclaim
+  speaker "Kieran"
+  say "...You met it?"
+  speaker "Carmine"
+  say "Kieran! How long have you... It isn't what it sounds like."
+  speaker "Kieran"
+  say "I asked you. I asked you what I'd missed. You said nothing, and you gave me an apple."
+  text "He crossed the room in three steps, took the mask off the table, and was out of the door again."
+  hide kieran_house
+  clearflag FLAG_PALDEA_KIERAN_AT_DOOR
+  speaker "Carmine"
+  say "Kieran! He'll go to the stones. He always goes to the stones. {player}, you're faster than me. Please!"
+  clearflag FLAG_PALDEA_CARMINE_AT_HOUSE
+  setflag FLAG_PALDEA_KIERAN_AT_STONES
+  setvar VAR_PALDEA_KITAKAMI 11
+  endscene
+  end
+
+
+script Grandfather
+  face kitakami_grandfather player
+  if var VAR_PALDEA_KITAKAMI >= 16 goto Told
+  if var VAR_PALDEA_KITAKAMI >= 9 goto Known
+  sayown
+  end
+label Known
+  speaker kitakami_grandfather "Grandfather"
+  say "Our forefather made four masks for it, and signed the insides. Only family ever knew to look."
+  end
+label Told
+  speaker kitakami_grandfather "Grandfather"
+  say "They came to the door, half the village, and asked me to tell it. I told it four times. I could tell it all night."
+  end
+
+
+script Carmine
+  face carmine_house player
+  speaker "Carmine"
+  say "Go on, hurry! He'll be at the stones by now."
+  end

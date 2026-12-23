@@ -1106,6 +1106,14 @@ public class SceneSkipTests
         // Plan 34 · PD10: Carmine at the head of Mossui Town's bus road, played both ways by
         // KitakamiTests.TheSisterPlayedAndSkippedLeavesTheSame
         "kitakami_mossui_town.At the head of the bus road",
+        // (its second session's tale, by KitakamiStoryTests.EveryOpenSceneOfTheTalePlayedAndSkippedLeavesTheSame)
+        "kitakami_loyalty_plaza.The first board", "kitakami_loyalty_plaza.The three stones",
+        "kitakami_infernal_pass.The second board", "kitakami_infernal_pass.Four masks", "kitakami_infernal_pass.Ogerpon's trial",
+        "kitakami_paradise_barrens.The third board", "kitakami_paradise_barrens.Okidogi in the Barrens", "kitakami_paradise_barrens.Okidogi again",
+        "kitakami_wistful_fields.Munkidori in the fields", "kitakami_wistful_fields.Munkidori again",
+        "kitakami_fellhorn_gorge.Fezandipiti in the gorge", "kitakami_fellhorn_gorge.Fezandipiti again",
+        "kitakami_crystal_pool.The shard in the pool", "kitakami_hall.The Festival of Masks", "kitakami_hall.Three empty stands",
+        "kitakami_timeless_woods.The red moon",
         // (GL8's second session: Kubfu's three sights and Zarude, by IsleOfArmorStoryTests.KubfusSightsPlayedAndSkippedLeaveTheSame)
         "armor_soothing_wetlands.Kubfu's sight 1", "armor_loop_lagoon.Kubfu's sight 2", "armor_training_lowlands.Kubfu's sight 3",
         "armor_forest_of_focus.Something in the deep of the forest",

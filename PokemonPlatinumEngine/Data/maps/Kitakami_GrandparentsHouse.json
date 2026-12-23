@@ -129,7 +129,8 @@
       "facing": "Right",
       "dialog": [
         "Our two are off at a school over the sea most of the year. The house is very quiet. I've started talking to the kettle."
-      ]
+      ],
+      "script": "Grandfather"
     },
     {
       "id": "kitakami_grandmother",
@@ -141,6 +142,28 @@
       "dialog": [
         "Kieran's put a candle in the window again. For the ogre, he says, so it can find its way. He's done it since he was six."
       ]
+    },
+    {
+      "id": "carmine_house",
+      "name": "Carmine",
+      "npcType": "carmine",
+      "x": 2,
+      "y": 4,
+      "facing": "Right",
+      "script": "Carmine",
+      "shownBy": "FLAG_PALDEA_CARMINE_AT_HOUSE"
+    },
+    {
+      "id": "kieran_house",
+      "name": "Kieran",
+      "npcType": "kieran",
+      "x": 5,
+      "y": 9,
+      "facing": "Up",
+      "dialog": [
+        "..."
+      ],
+      "shownBy": "FLAG_PALDEA_KIERAN_AT_DOOR"
     }
   ],
   "wildEncounters": []

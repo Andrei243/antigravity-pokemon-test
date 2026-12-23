@@ -333,7 +333,10 @@
     { "id": "pilgrim_shirt", "name": "Pilgrim Shirt", "slot": "Top", "price": 1000, "color": "#d8d0c0", "accent": "#8c7c5c", "found": "hisui", "description": "A pale shirt worn on the climb to the temple." },
     // The Master Dojo's uniform (plan 33 · GL8), given by Mustard and by Honey on the Isle of Armor: our own cut and colours
     { "id": "isle_dojo_top", "name": "Isle Dojo Jacket", "slot": "Top", "price": 1000, "color": "#e8c040", "accent": "#4a7a4a", "piece": "Jacket", "found": "galar", "description": "A mustard-yellow jacket with a green collar, the Master Dojo's own." },
-    { "id": "isle_dojo_trousers", "name": "Isle Dojo Trousers", "slot": "Bottoms", "price": 1000, "color": "#3a4a3e", "found": "galar", "description": "Dark green trousers, roomy at the knee for high kicks." }
+    { "id": "isle_dojo_trousers", "name": "Isle Dojo Trousers", "slot": "Bottoms", "price": 1000, "color": "#3a4a3e", "found": "galar", "description": "Dark green trousers, roomy at the knee for high kicks." },
+    // Kitakami's Festival of Masks (plan 34 · PD10), lent by Carmine: our own cut and colours
+    { "id": "masks_jacket", "name": "Mask Festival Jacket", "slot": "Top", "price": 1000, "color": "#2f5a4a", "accent": "#e8dcc0", "piece": "Jacket", "found": "paldea", "description": "A leaf-green festival coat with a pale collar. It was somebody's dad's." },
+    { "id": "masks_headband", "name": "Mask Festival Headband", "slot": "Hat", "price": 1000, "hat": "Headband", "color": "#c8443a", "found": "paldea", "description": "A red cloth tied at the back, as Kitakami ties it for the Festival of Masks." }
   ],
   "boutiques": {
     // The clothing floors of the big stores (plan 47 · WD7a): Veilstone, Celadon, Goldenrod and Lilycove

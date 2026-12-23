@@ -1057,6 +1057,15 @@
       "TM302",
       "TM303",
       "TM304"
+    ],
+    "mossui_apples": [
+      "Syrupy Apple",
+      "Sweet Apple",
+      "Tart Apple"
+    ],
+    "mossui_teacups": [
+      "Unremarkable Teacup",
+      "Masterpiece Teacup"
     ]
   }
 }

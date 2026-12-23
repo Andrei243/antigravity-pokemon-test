@@ -43,6 +43,34 @@
           "Kieran a pus iar o lumânare la fereastră. Pentru căpcăun, zice, ca să găsească drumul. Face asta de când avea șase ani."
         ]
       }
+    },
+    "carmine_house": {
+      "name": {
+        "en": [
+          "Carmine"
+        ],
+        "text": [
+          "Carmine"
+        ]
+      }
+    },
+    "kieran_house": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "..."
+        ],
+        "text": [
+          "..."
+        ]
+      }
     }
   },
   "signs": {

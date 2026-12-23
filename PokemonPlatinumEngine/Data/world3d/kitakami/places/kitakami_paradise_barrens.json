@@ -2,10 +2,13 @@
   // Paradise Barrens (plan 34 · PD10): sand and standing rock in the valley's south-west, named by somebody with a sense of
   // humour, the third of the tale's boards beside its road. Our own place. Scripts: Data/scripts/kitakami_paradise_barrens.txt
   "markers": [
-    { "name": "paradise_barrens", "at": [-80, 3.42, 105], "yaw": 270 }
+    { "name": "paradise_barrens", "at": [-80, 3.42, 105], "yaw": 270 },
+    { "name": "okidogi_spot", "at": [-120, 3.6, 118], "yaw": 90 }
   ],
   "triggers": [
-    { "name": "tale_board_barrens", "cylinder": {"at": [-90, 99.2], "radius": 1.4, "bottom": 2.37, "top": 7.37}, "script": "TaleBoard" }
+    { "name": "tale_board_barrens", "cylinder": {"at": [-90, 99.2], "radius": 1.4, "bottom": 2.37, "top": 7.37}, "script": "TaleBoard" },
+    { "name": "okidogi_sand", "cylinder": {"at": [-120, 118], "radius": 9, "bottom": 1.6, "top": 8.6}, "script": "Okidogi", "var": "VAR_PALDEA_KITAKAMI", "value": 13 },
+    { "name": "crystal_kitakami_barrens_1", "cylinder": {"at": [-126, 130], "radius": 1.5, "bottom": 1, "top": 20}, "script": "CrystalKitakamiBarrens1" }
   ],
   "solids": [
     { "name": "the Barrens' tale board 3", "min": [-91.45, 3.46, 96.85], "max": [-88.55, 5.76, 97.15] }
@@ -37,7 +40,10 @@
   ],
   "people": [
     { "name": "barrens_man", "at": [-82, 2.93, 112], "yaw": 300, "look": "worker", "displayName": "Farmer", "lines": ["My grandfather bought this land by post. \"Paradise\", it said. He laughed about it till he was ninety."] },
-    { "name": "kitakami_shun", "at": [-108, 3.9, 99], "yaw": 80, "trainer": "paldea_camper_shun", "sight": {"length": 8, "angle": 50}, "lines": ["No shade, no water, no signal. Perfect! Battle?", "Still perfect. Bit less smug about it."] }
+    { "name": "kitakami_shun", "at": [-108, 3.9, 99], "yaw": 80, "trainer": "paldea_camper_shun", "sight": {"length": 8, "angle": 50}, "lines": ["No shade, no water, no signal. Perfect! Battle?", "Still perfect. Bit less smug about it."] },
+    { "name": "kieran_barrens", "at": [-86.6, 3.45, 101.6], "yaw": 210, "look": "kieran", "displayName": "Kieran", "shownBy": "FLAG_PALDEA_KIERAN_AT_BARRENS", "lines": ["Last one! Read it, read it!"] },
+    { "name": "okidogi_barrens", "at": [-120, 3.6, 118], "yaw": 90, "species": "Okidogi", "displayName": "Okidogi", "size": 1.6, "shownBy": "FLAG_PALDEA_LOYAL_THREE_LOOSE", "hiddenBy": "FLAG_PALDEA_OKIDOGI_BEATEN", "script": "Okidogi" },
+    { "name": "okidogi_back", "at": [-120, 3.6, 118], "yaw": 90, "species": "Okidogi", "displayName": "Okidogi", "shownBy": "FLAG_PALDEA_LOYAL_THREE_BACK", "hiddenBy": "FLAG_PALDEA_OKIDOGI_CAUGHT", "script": "OkidogiAgain" }
   ],
   "groves": [
     { "name": "the wood on the south-western hills", "polygon": [[-190, 74], [-168, 74], [-160, 130], [-120, 168], [-94, 170], [-94, 190], [-190, 190]], "spacing": 7, "fill": 0.75, "pines": 0.6, "size": [0.9, 1.4], "seed": 1081 }

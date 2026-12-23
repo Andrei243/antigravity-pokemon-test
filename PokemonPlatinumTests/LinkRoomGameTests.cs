@@ -45,7 +45,7 @@ public class LinkRoomGameTests
     [Fact]
     public void EachRoomHasThreePlayersWhosePokemonTheDataHas()
     {
-        Assert.Equal(new[] { "joyful", "mossdeep" }, LinkGames.Rooms.Select(r => r.Id));
+        Assert.Equal(new[] { "joyful", "mossdeep", "kitakami" }, LinkGames.Rooms.Select(r => r.Id));
         Assert.All(LinkGames.Rooms, room =>
         {
             Assert.Equal(AthlonRun.TeamCount - 1, room.Players.Count);

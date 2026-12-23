@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1942 | 1879 | 63 | 1 | 0 |
-| Scripts (`script:`) | 15514 | 14904 | 610 | 18 | 36 |
+| People of the hand-made maps (`map:`) | 1944 | 1880 | 64 | 1 | 0 |
+| Scripts (`script:`) | 15610 | 15000 | 610 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 25918 | 25203 | 715 | 23 | 36 |
+| **All** | 26016 | 25300 | 716 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -26,14 +26,14 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a sign | 1820 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 337 |
-| the game's own voice (text) | 2831 |
+| the game's own voice (text) | 2887 |
 
 ## The cast
 
-- Named characters: 1100 voices (477 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1105 voices (482 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
 - Archetypes in use: 256, with 773 voices to cast (V5).
-- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 463.
+- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 468.
 
 ## Lines by voice
 
@@ -48,7 +48,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:lady (any)` | 600 | 10 |
 | `look:lass (any)` | 585 | 22 |
 | `look:youngster (any)` | 531 | 32 |
-| `@self` | 463 | 71 |
+| `@self` | 468 | 71 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
 | `look:scientist (any)` | 332 | 13 |
@@ -76,7 +76,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:fisherman (any)` | 126 | 4 |
 | `assistant` | 122 | 3 |
 | `look:guard (any)` | 121 | 0 |
-| `look:old_woman (any)` | 119 | 5 |
+| `look:old_woman (any)` | 120 | 5 |
 | `black_belt` | 115 | 14 |
 | `class:swimmer_f (any)` | 108 | 0 |
 | `bianca` | 103 | 3 |
@@ -135,6 +135,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:gentleman (any)` | 50 | 0 |
 | `class:young_couple (any)` | 50 | 0 |
 | `drayden` | 50 | 0 |
+| `kieran` | 50 | 1 |
 | `clair` | 49 | 4 |
 | `depot_agent` | 49 | 3 |
 | `look:lockwork_agent_m (any)` | 49 | 0 |
@@ -189,6 +190,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:trainer (any)` | 36 | 0 |
 | `mars` | 36 | 0 |
 | `president` | 36 | 0 |
+| `carmine` | 35 | 0 |
 | `kurt` | 35 | 6 |
 | `move_deleter` | 35 | 5 |
 | `class:school_kid (any)` | 34 | 0 |

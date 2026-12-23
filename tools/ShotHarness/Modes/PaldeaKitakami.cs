@@ -1,9 +1,12 @@
 using System;
+using System.Linq;
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.Data;
+using PokemonPlatinumEngine.Graphics;
 using PokemonPlatinumEngine.Models;
 using PokemonPlatinumEngine.OpenWorld;
 using PokemonPlatinumEngine.Overworld;
+using PokemonPlatinumEngine.UI;
 
 partial class Harness
 {
@@ -11,7 +14,9 @@ partial class Harness
     /// Kitakami (plan 34 · PD10; the <c>paldea</c> mode with <c>PALDEA_ONLY=kitakami</c>, not part of <c>all</c>): Briar in the
     /// academy's hall (<c>pk00</c>), Mossui Town from the bus and its three buildings faced (<c>pk01</c> to <c>pk08</c>), every
     /// place of the valley by day (<c>pk10</c> to <c>pk34</c>), four places at dusk and after dark (<c>pk4*</c>), the rooms
-    /// (<c>pk50</c> to <c>pk52</c>), and the first chapter's scenes at their lines (<c>pk60</c> on).
+    /// (<c>pk50</c> to <c>pk52</c>), the first chapter's scenes at their lines (<c>pk60</c>, <c>pk61</c>), and the tale's (plan 34 · PD10,
+    /// its second session: <c>pk70</c> to <c>pk79</c>, each walked into from beside its trigger, the wild battles at their menus), what
+    /// Carmine lends to wear (<c>pk80</c>), the festival's berries (<c>pk81</c>) and the maps and the Pokédex (<c>pk90</c> on).
     /// </summary>
     void PaldeaKitakami()
     {
@@ -97,6 +102,8 @@ partial class Harness
             if (Wanted(shot)) { At(room, x, y, Direction.Up); Frames(40); game.LocationSign.Hide(); Frames(10); Shot(shot); }
 
         KitakamiStory(valley);
+        KitakamiTale(valley);
+        KitakamiMaps(valley);
         game.OpenWeather = null;
     }
 
@@ -152,5 +159,145 @@ partial class Harness
             game.LocationSign.Hide();
             ReadOn("pk61_exercise", 9);
         }
+    }
+
+    /// <summary>The tale's scenes, each in a game of its own at its count: the player put down beside the trigger, walked into it by the stick, and every line shot.</summary>
+    void KitakamiTale(OpenMap valley)
+    {
+        void Scene(string shot, int count, string[] flags, double x, double z, double yaw, int lines, bool battle = false, double top = 200, TimeOfDay hour = TimeOfDay.Day)
+        {
+            if (!Wanted(shot)) return;
+            engine.StartNewGame();
+            game.State = GameState.Overworld;
+            game.Dialogue.Close();
+            game.Party.Clear();
+            game.Party.Add(new Pokemon(PokemonDatabase.Get("Skeledirge")!, 78));
+            Frames(10);
+            engine.Settings.TimeOfDay = hour;
+            engine.ApplySettings(window: false);
+            game.OpenWeather = FieldWeather.Clear;
+            foreach (string flag in flags.Concat(new[] { "PaldeaHallOfFame", "FLAG_PALDEA_KITAKAMI_TRIP" })) game.Story.Set(flag);
+            game.Story.SetVar("VAR_PALDEA_KITAKAMI", count);
+            game.Story.SetVar("VAR_PALDEA_BLOODMOON", 4);
+            if (DryGroundNear(valley, x, z, top, -20) is not { } at) { Console.WriteLine($"!! {shot}: no dry ground near ({x}, {z})"); return; }
+            PutInLab(valley, at, yaw, yaw);
+            game.LocationSign.Hide();
+            Frames(20);
+            double rad = yaw * Math.PI / 180;
+            for (int f = 0; f < 900 && !engine.ScriptRunning; f++)
+            {
+                InputManager.Feed(ActionFrame.Stick((sbyte)Math.Round(127 * Math.Sin(rad)), (sbyte)Math.Round(127 * Math.Cos(rad))));
+                Frames(1);
+            }
+            InputManager.Feed(null);
+            if (!engine.ScriptRunning) { Console.WriteLine($"  !! {shot}: the scene never began"); return; }
+            for (int n = 0; n < lines; n++)
+            {
+                for (int f = 0; f < 900 && game.State != GameState.Dialogue; f++) Frames(1);
+                if (game.State != GameState.Dialogue) { Console.WriteLine($"  !! {shot}_{n + 1}: no line, {game.State}"); break; }
+                Frames(150);
+                Shot($"{shot}_{n + 1:00}");
+                Console.WriteLine($"  {shot}_{n + 1:00}: {game.Dialogue.CurrentLine}");
+                InputManager.Feed(ActionFrame.Press(GameAction.Confirm));
+                Frames(1);
+                InputManager.Feed(null);
+                Frames(20);
+            }
+            if (!battle) return;
+            for (int f = 0; f < 1500 && game.State != GameState.Battle; f++) Frames(1);
+            if (game.State != GameState.Battle) { Console.WriteLine($"  !! {shot}: no battle, {game.State}"); return; }
+            ToMainMenu(game.Battle!);
+            Shot(shot + "_battle");
+        }
+
+        string[] on = { "FLAG_PALDEA_FESTIVAL_ON" }, met = { "FLAG_PALDEA_FESTIVAL_ON", "FLAG_PALDEA_FESTIVAL_MET" };
+        Scene("pk70_first_board", 4, new[] { "FLAG_PALDEA_KIERAN_AT_PLAZA" }, -5, 51.4, 270, 5);
+        Scene("pk71_festival", 7, on, 120, 34, 180, 9);
+        Scene("pk72_the_pool", 9, new[] { "FLAG_PALDEA_CARMINE_AT_POOL" }, 23.6, -38, 330, 2, battle: true);
+        Scene("pk73_the_stones", 11, new[] { "FLAG_PALDEA_KIERAN_AT_STONES" }, -4, 62, 180, 3);
+        Scene("pk74_the_robbery", 12, met, 120, 34, 180, 4);
+        Scene("pk75_okidogi", 13, new[] { "FLAG_PALDEA_LOYAL_THREE_LOOSE" }, -106, 117, 270, 2, battle: true);
+        Scene("pk76_munkidori", 13, new[] { "FLAG_PALDEA_LOYAL_THREE_LOOSE" }, -115, -18, 270, 2, battle: true);
+        Scene("pk77_fezandipiti", 13, new[] { "FLAG_PALDEA_LOYAL_THREE_LOOSE" }, -55, -101, 290, 2, battle: true, top: 12);
+        Scene("pk78_the_den", 14, new[] { "FLAG_PALDEA_OGRE_HOME", "FLAG_PALDEA_FRIENDS_AT_DEN" }, -37, -31, 90, 6, top: 9);
+        Scene("pk79_the_bear", 13, Array.Empty<string>(), 100, -52, 180, 1, battle: true, hour: TimeOfDay.Night);
+
+        // Ogerpon herself, once only the trial is left, and the stones after Kieran's battle
+        engine.Settings.TimeOfDay = TimeOfDay.Day;
+        engine.ApplySettings(window: false);
+        if (Wanted("pk78b_ogerpon"))
+        {
+            game.Story.Set("FLAG_PALDEA_OGRE_HOME");
+            game.Story.Unset("FLAG_PALDEA_FRIENDS_AT_DEN");
+            game.Story.SetVar("VAR_PALDEA_KITAKAMI", 15);
+            if (DryGroundNear(valley, -31, -31, 9, 2) is { } at) PutInLab(valley, at, 90, 90);
+            game.LocationSign.Hide();
+            Frames(40);
+            Shot("pk78b_ogerpon");
+        }
+        if (Wanted("pk80_festival_clothes"))
+        {
+            foreach (string flag in met) game.Story.Set(flag);
+            foreach (string id in new[] { "masks_jacket", "masks_headband" }) game.Wardrobe.Give(id);
+            var before = PlayerIdentity.Outfit;
+            PlayerIdentity.SetOutfit(before with { Top = "masks_jacket", Hat = "masks_headband" });
+            engine.Settings.TimeOfDay = TimeOfDay.Twilight;
+            engine.ApplySettings(window: false);
+            if (DryGroundNear(valley, 120, 30, 200, -20) is { } at) PutInLab(valley, at, 0, 180);
+            game.LocationSign.Hide();
+            Frames(60);
+            Shot("pk80_festival_clothes");
+            PlayerIdentity.SetOutfit(before);
+            engine.Settings.TimeOfDay = TimeOfDay.Day;
+            engine.ApplySettings(window: false);
+        }
+    }
+
+    /// <summary>The valley beside the mainland on the Town Map, Fly's place in it, its Pokédex and the area page.</summary>
+    void KitakamiMaps(OpenMap valley)
+    {
+        var paldea = RegionDatabase.Get(RegionDatabase.Paldea)!;
+        foreach (var town in SpawnLocations.In(RegionDatabase.Paldea)) game.Story.Set(town.ArrivalFlag);
+        game.Story.Set("FLAG_PALDEA_KITAKAMI_POKEDEX");
+        if (Wanted("pk90_town_map") || Wanted("pk91_fly"))
+        {
+            PutInLab(valley, valley.Marker("mossui_square")!.Pos, 180, 180);
+            Frames(10);
+            game.OpenTownMap(TownMapMode.Item);
+            Frames(30);
+            Shot("pk90_town_map");
+            Console.WriteLine($"  pk90: the player's cell {game.TownMapScreen.State?.Here}, {game.TownMapScreen.State?.Region.Region}");
+            game.TownMapScreen.ToggleZoom();
+            Frames(20);
+            Shot("pk90b_town_map_zoomed");
+            game.TownMapScreen.Cancel(); Frames(4);
+            game.State = GameState.Overworld;
+            game.OpenTownMap(TownMapMode.Fly);
+            Frames(30);
+            Shot("pk91_fly");
+            game.TownMapScreen.Cancel(); Frames(4);
+            game.State = GameState.Overworld;
+        }
+        if (!Wanted("pk92_pokedex")) return;
+        var dex = game.Pokedex;
+        dex.Enter(paldea);
+        dex.EnterLater(paldea, game.Story.Has);
+        foreach (string caught in new[] { "Yanma", "Applin", "Houndour", "Ogerpon" }) dex.RegisterCaught(PokemonDatabase.Get(caught)!.DexNumber);
+        foreach (int seen in dex.SeenSpecies) PokemonSprites.Request(PokemonDatabase.GetByDex(seen)!.Name);
+        PokemonSprites.Flush(game.RenderContext);
+        game.State = GameState.PokedexMenu;
+        var screen = game.PokedexScreen;
+        screen.Open(dex, game.World.Portrait(PlayerIdentity.Character), paldea);
+        for (int i = 0; i < 12 && screen.Mode != "kitakami"; i++) { screen.OpenSearch(); screen.Sideways(1); screen.Search(); }
+        Frames(20);
+        Shot("pk92_pokedex");
+        Console.WriteLine($"  pk92: the Pokédex lists {screen.Mode}, {screen.Rows.Count} rows, its area page draws {screen.AreaRegion.Id}");
+        screen.SelectedIndex = screen.Rows.ToList().FindIndex(r => r.Species.Name == "Houndour");
+        screen.Confirm();
+        while (screen.Page != PokedexPage.Area) screen.Sideways(1);
+        Frames(20);
+        Shot("pk92_pokedex_area");
+        screen.Cancel();
+        game.State = GameState.Overworld;
     }
 }

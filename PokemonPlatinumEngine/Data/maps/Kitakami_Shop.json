@@ -146,6 +146,19 @@
       "dialog": [
         "The mask on the wall isn't for sale. I've asked. I ask every week."
       ]
+    },
+    {
+      "id": "potter",
+      "name": "Potter",
+      "npcType": "old_woman",
+      "x": 8,
+      "y": 5,
+      "facing": "Down",
+      "dialog": [
+        "Potter: Teacups. That one's nothing much. That one's the best thing I ever made. Hardly anybody can tell which is which."
+      ],
+      "isPokeMartClerk": true,
+      "mart": "mossui_teacups"
     }
   ],
   "wildEncounters": []

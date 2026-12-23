@@ -137,6 +137,16 @@
           "Poochyena dă din coadă la rucsacul tău. Simte sandvișul."
         ]
       }
+    },
+    "carmine_square": {
+      "name": {
+        "en": [
+          "Carmine"
+        ],
+        "text": [
+          "Carmine"
+        ]
+      }
     }
   },
   "signs": {}

@@ -30,7 +30,9 @@ public static class LinkGames
     public static readonly IReadOnlyList<LinkRoom> Rooms = new[]
     {
         new LinkRoom("joyful", new[] { new LinkPlayer("dot", "Marill", 0.82f), new LinkPlayer("finn", "Pikachu", 0.88f), new LinkPlayer("bea", "Snubbull", 0.93f) }),
-        new LinkRoom("mossdeep", new[] { new LinkPlayer("practiser", "Spoink", 0.82f), new LinkPlayer("marlo", "Plusle", 0.88f), new LinkPlayer("tess", "Skitty", 0.93f) })
+        new LinkRoom("mossdeep", new[] { new LinkPlayer("practiser", "Spoink", 0.82f), new LinkPlayer("marlo", "Plusle", 0.88f), new LinkPlayer("tess", "Skitty", 0.93f) }),
+        // The stall of falling berries at Kitakami's Festival of Masks (plan 34 · PD10): the berry race alone is asked there
+        new LinkRoom("kitakami", new[] { new LinkPlayer("emi", "Pachirisu", 0.80f), new LinkPlayer("jun", "Poochyena", 0.86f), new LinkPlayer("rokuro", "Shiftry", 0.92f) })
     };
 
     public static LinkRoom? Room(string id) => Rooms.FirstOrDefault(r => r.Id == id);

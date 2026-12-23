@@ -2,7 +2,8 @@
   // The Crystal Pool (plan 34 · PD10): the still water in the hollow of Oni Mountain's top, bare stone round it. Something
   // shines at its bottom (PD10's second session). Our own place. Scripts: Data/scripts/kitakami_crystal_pool.txt
   "markers": [
-    { "name": "crystal_pool", "at": [22, 33.12, -37], "yaw": 270 }
+    { "name": "crystal_pool", "at": [22, 33.12, -37], "yaw": 270 },
+    { "name": "pool_middle", "at": [8, 32.6, -32], "yaw": 90 }
   ],
   "triggers": [
     { "name": "crystal_pool_edge", "cylinder": {"at": [20.6, -32], "radius": 1.6, "bottom": 32.31, "top": 37.31}, "script": "ThePool" }
@@ -27,6 +28,7 @@
     }
   ],
   "people": [
-    { "name": "pool_painter", "at": [5, 33.17, -47], "yaw": 20, "look": "artist", "displayName": "Artist", "lines": ["It never ripples. I've sat here in a gale and it never ripples. I've stopped painting it. I just sit."] }
+    { "name": "pool_painter", "at": [5, 33.17, -47], "yaw": 20, "look": "artist", "displayName": "Artist", "lines": ["It never ripples. I've sat here in a gale and it never ripples. I've stopped painting it. I just sit."] },
+    { "name": "carmine_pool", "at": [22.6, 33.38, -34.6], "yaw": 250, "look": "carmine", "displayName": "Carmine", "shownBy": "FLAG_PALDEA_CARMINE_AT_POOL", "lines": ["Don't look at the drop. I'm not looking at the drop. Look at the water."] }
   ]
 }

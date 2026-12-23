@@ -3,10 +3,14 @@
   // three friends as its tale has them, and the first of the tale's boards. Four ways meet here. Our own place. Scripts:
   // Data/scripts/kitakami_loyalty_plaza.txt
   "markers": [
-    { "name": "loyalty_plaza", "at": [-4, 4.61, 50.5], "yaw": 180 }
+    { "name": "loyalty_plaza", "at": [-4, 4.61, 50.5], "yaw": 180 },
+    { "name": "plaza_stones", "at": [-5, 4.6, 45], "yaw": 0 },
+    { "name": "plaza_west", "at": [-24, 4.5, 50], "yaw": 270 },
+    { "name": "plaza_east", "at": [22, 4.24, 48], "yaw": 90 }
   ],
   "triggers": [
-    { "name": "tale_board_plaza", "cylinder": {"at": [-10.9, 51.4], "radius": 1.5, "bottom": 3.6, "top": 8.6}, "script": "TaleBoard" }
+    { "name": "tale_board_plaza", "cylinder": {"at": [-10.9, 51.4], "radius": 1.5, "bottom": 3.6, "top": 8.6}, "script": "TaleBoard" },
+    { "name": "the_three_stones", "cylinder": {"at": [-4, 49], "radius": 10, "bottom": 2.6, "top": 9.6}, "script": "TheStones", "var": "VAR_PALDEA_KITAKAMI", "value": 11 }
   ],
   "solids": [
     { "name": "the friends' stone 1", "min": [-9.65, 4.6, 41.35], "max": [-8.35, 6.4, 42.65] },
@@ -49,7 +53,12 @@
   ],
   "people": [
     { "name": "plaza_woman", "at": [0, 4.6, 56], "yaw": 150, "look": "old_woman", "displayName": "Woman", "lines": ["We bring them an apple each at the new moon. By morning they're always gone. My husband says it's the Greedent. I say thank you all the same."] },
-    { "name": "kitakami_tatsu", "at": [-22, 4.57, 50.4], "yaw": 90, "trainer": "paldea_black_belt_tatsu", "sight": {"length": 8, "angle": 50}, "lines": ["I bow to the three stones, then I battle whoever's behind me. That's you!", "I shall bow lower next time."] }
+    { "name": "kitakami_tatsu", "at": [-22, 4.57, 50.4], "yaw": 90, "trainer": "paldea_black_belt_tatsu", "sight": {"length": 8, "angle": 50}, "lines": ["I bow to the three stones, then I battle whoever's behind me. That's you!", "I shall bow lower next time."] },
+    { "name": "kieran_plaza", "at": [-8.6, 4.62, 53.6], "yaw": 220, "look": "kieran", "displayName": "Kieran", "shownBy": "FLAG_PALDEA_KIERAN_AT_PLAZA", "lines": ["It's this board here. Go on, read it out!"] },
+    { "name": "kieran_stones", "at": [-5, 4.6, 47], "yaw": 0, "look": "kieran", "displayName": "Kieran", "shownBy": "FLAG_PALDEA_KIERAN_AT_STONES", "lines": ["...Go away."] },
+    { "name": "okidogi_plaza", "at": [-11, 4.6, 45], "yaw": 30, "species": "Okidogi", "displayName": "Okidogi", "shownBy": "FLAG_PALDEA_LOYAL_THREE_AT_PLAZA", "lines": ["It looks straight through you."] },
+    { "name": "munkidori_plaza", "at": [-5, 4.6, 43], "yaw": 0, "species": "Munkidori", "displayName": "Munkidori", "shownBy": "FLAG_PALDEA_LOYAL_THREE_AT_PLAZA", "lines": ["It looks straight through you."] },
+    { "name": "fezandipiti_plaza", "at": [1, 4.6, 45], "yaw": 330, "species": "Fezandipiti", "displayName": "Fezandipiti", "shownBy": "FLAG_PALDEA_LOYAL_THREE_AT_PLAZA", "lines": ["It looks straight through you."] }
   ],
   "trees": [
     { "at": [-20, 34], "kind": "round", "size": 1.1 },

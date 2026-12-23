@@ -3,10 +3,16 @@
   // treasured masks and holds its festival. Its doors are read and stay shut until the festival (PD10's second session). Our own
   // building
   "markers": [
-    { "name": "kitakami_hall_court", "at": [120, 11.0, 26], "yaw": 180 }
+    { "name": "kitakami_hall_court", "at": [120, 11.0, 26], "yaw": 180 },
+    { "name": "hall_steps", "at": [120, 9.94, 35], "yaw": 180 },
+    { "name": "hall_court_mid", "at": [119, 11, 28], "yaw": 180 },
+    { "name": "hall_ogre", "at": [129, 11, 22.6], "yaw": 270 },
+    { "name": "hall_ogre_away", "at": [137, 11.13, 24], "yaw": 90 }
   ],
   "triggers": [
-    { "name": "kitakami_hall_doors", "cylinder": {"at": [120, 20], "radius": 1.9, "bottom": 10.0, "top": 15.0}, "script": "HallDoors" }
+    { "name": "kitakami_hall_doors", "cylinder": {"at": [120, 20], "radius": 1.9, "bottom": 10.0, "top": 15.0}, "script": "HallDoors" },
+    { "name": "festival_of_masks", "box": {"min": [106, 9.5, 24], "max": [134, 16, 31]}, "script": "Festival", "var": "VAR_PALDEA_KITAKAMI", "value": 7 },
+    { "name": "the_robbed_hall", "box": {"min": [106, 9.5, 24], "max": [134, 16, 31]}, "script": "TheRobbery", "var": "VAR_PALDEA_KITAKAMI", "value": 12 }
   ],
   "solids": [
     { "name": "Kitakami Hall", "min": [108.9, 11.0, 5.05], "max": [131.1, 17.0, 16.95] },
@@ -41,7 +47,14 @@
   ],
   "people": [
     { "name": "hall_keeper", "at": [124, 11.0, 22.4], "yaw": 200, "look": "sage", "displayName": "Hall Keeper", "lines": ["Three masks sleep in this hall, each with its own stone. They come out for the festival and are counted twice going back."] },
-    { "name": "hall_visitor", "at": [115, 11.0, 24], "yaw": 150, "look": "lady", "displayName": "Woman", "lines": ["I hung the lanterns on that side. My sister hung the ones on this side. You can see whose are straight."] }
+    { "name": "hall_visitor", "at": [115, 11.0, 24], "yaw": 150, "look": "lady", "displayName": "Woman", "lines": ["I hung the lanterns on that side. My sister hung the ones on this side. You can see whose are straight."] },
+    { "name": "kieran_hall", "at": [117, 11, 25], "yaw": 30, "look": "kieran", "displayName": "Kieran", "shownBy": "FLAG_PALDEA_FESTIVAL_ON", "hiddenBy": "FLAG_PALDEA_FESTIVAL_MET", "lines": ["Forty-one, forty-two... Don't talk to me, I'm counting lanterns!"] },
+    { "name": "carmine_hall", "at": [122, 11, 26], "yaw": 0, "look": "carmine", "displayName": "Carmine", "shownBy": "FLAG_PALDEA_FESTIVAL_ON", "hiddenBy": "FLAG_PALDEA_FESTIVAL_MET", "lines": ["Stand up straight. You look festive. Nearly."] },
+    { "name": "ogre_hall", "at": [129, 11, 22.6], "yaw": 300, "species": "Ogerpon", "displayName": "Someone in a green mask", "shownBy": "FLAG_PALDEA_FESTIVAL_ON", "hiddenBy": "FLAG_PALDEA_FESTIVAL_MET", "lines": ["Whoever it is, they only look at the lanterns."] },
+    { "name": "festival_berries", "at": [116.5, 11.07, 29], "yaw": 10, "look": "worker", "displayName": "Stallkeeper", "script": "BerryStall", "shownBy": "FLAG_PALDEA_FESTIVAL_ON" },
+    { "name": "festival_dancer", "at": [124, 11.03, 28.5], "yaw": 330, "look": "lass", "displayName": "Dancer", "shownBy": "FLAG_PALDEA_FESTIVAL_ON", "lines": ["You go left, you go right, you stamp like an ogre. Everybody's good at the third part."] },
+    { "name": "festival_father", "at": [112, 11, 24], "yaw": 60, "look": "gentleman", "displayName": "Father", "shownBy": "FLAG_PALDEA_FESTIVAL_ON", "lines": ["I've bought three masks, two apples and a fan, and I have one child."] },
+    { "name": "festival_boy", "at": [131, 11, 26], "yaw": 250, "look": "school_kid_m", "displayName": "Boy", "shownBy": "FLAG_PALDEA_FESTIVAL_ON", "moves": "wander", "radius": 2, "lines": ["Boo! ...You're supposed to run."] }
   ],
   "trees": [
     { "at": [102, 8], "kind": "pine", "size": 1.1 },

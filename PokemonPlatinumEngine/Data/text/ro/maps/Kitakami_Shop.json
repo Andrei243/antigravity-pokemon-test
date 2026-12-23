@@ -43,6 +43,24 @@
           "Masca de pe perete nu e de vânzare. Am întrebat. Întreb în fiecare săptămână."
         ]
       }
+    },
+    "potter": {
+      "name": {
+        "en": [
+          "Potter"
+        ],
+        "text": [
+          "Olăreasă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Potter: Teacups. That one's nothing much. That one's the best thing I ever made. Hardly anybody can tell which is which."
+        ],
+        "text": [
+          "Olăreasă: Cești de ceai. Aia nu-i mare lucru. Aia e cel mai bun lucru pe care l-am făcut vreodată. Aproape nimeni nu le deosebește."
+        ]
+      }
     }
   },
   "signs": {}

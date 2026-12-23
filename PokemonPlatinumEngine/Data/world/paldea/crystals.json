@@ -81,7 +81,40 @@
       { "species": "Arctibax", "stars": 3, "weight": 10 }, { "species": "Beartic", "stars": 4, "weight": 6 },
       { "species": "Glalie", "stars": 4, "weight": 6, "version": 1 }, { "species": "Froslass", "stars": 4, "weight": 6, "version": 2 },
       { "species": "Baxcalibur", "stars": 5, "weight": 4, "tera": "Dragon" }, { "species": "Abomasnow", "stars": 5, "weight": 4 }, 
-      { "species": "Baxcalibur", "stars": 6, "weight": 6 }, { "species": "Cetitan", "stars": 6, "weight": 6 }, { "species": "Quaquaval", "stars": 7, "weight": 2, "tera": "Water" } ] }
+      { "species": "Baxcalibur", "stars": 6, "weight": 6 }, { "species": "Cetitan", "stars": 6, "weight": 6 }, { "species": "Quaquaval", "stars": 7, "weight": 2, "tera": "Water" } ] },
+    // Kitakami's four (plan 34 · PD10): a Champion's crystals from the start, none under three stars
+    { "id": "kitakami_apple_1", "area": "kitakami_apple_hills", "rows": [
+      { "species": "Applin", "stars": 3, "weight": 10 },
+      { "species": "Swadloon", "stars": 3, "weight": 10 },
+      { "species": "Heracross", "stars": 4, "weight": 6 },
+      { "species": "Leavanny", "stars": 4, "weight": 6 },
+      { "species": "Dipplin", "stars": 5, "weight": 4, "tera": "Dragon" },
+      { "species": "Lurantis", "stars": 6, "weight": 6 },
+      { "species": "Dipplin", "stars": 6, "weight": 6, "tera": "Grass" }, { "species": "Snorlax", "stars": 7, "weight": 2, "tera": "Normal" } ] },
+    { "id": "kitakami_fields_1", "area": "kitakami_wistful_fields", "rows": [
+      { "species": "Shinx", "stars": 3, "weight": 10 },
+      { "species": "Ducklett", "stars": 3, "weight": 10 },
+      { "species": "Swanna", "stars": 4, "weight": 6 },
+      { "species": "Quagsire", "stars": 4, "weight": 6 },
+      { "species": "Luxray", "stars": 5, "weight": 4 },
+      { "species": "Ludicolo", "stars": 6, "weight": 6 },
+      { "species": "Luxray", "stars": 6, "weight": 6, "tera": "Electric" }, { "species": "Milotic", "stars": 7, "weight": 2, "tera": "Water" } ] },
+    { "id": "kitakami_barrens_1", "area": "kitakami_paradise_barrens", "rows": [
+      { "species": "Gligar", "stars": 3, "weight": 10 },
+      { "species": "Jangmo-o", "stars": 3, "weight": 10 },
+      { "species": "Hakamo-o", "stars": 4, "weight": 6 },
+      { "species": "Mandibuzz", "stars": 4, "weight": 6 },
+      { "species": "Kommo-o", "stars": 5, "weight": 4 },
+      { "species": "Garchomp", "stars": 6, "weight": 6 },
+      { "species": "Mudsdale", "stars": 6, "weight": 6, "tera": "Ground" }, { "species": "Arcanine", "stars": 7, "weight": 2, "tera": "Fire" } ] },
+    { "id": "kitakami_woods_1", "area": "kitakami_timeless_woods", "rows": [
+      { "species": "Phantump", "stars": 3, "weight": 10 },
+      { "species": "Poltchageist", "stars": 3, "weight": 10 },
+      { "species": "Trevenant", "stars": 4, "weight": 6 },
+      { "species": "Hattrem", "stars": 4, "weight": 6 },
+      { "species": "Sinistcha", "stars": 5, "weight": 4 },
+      { "species": "Grimmsnarl", "stars": 6, "weight": 6 },
+      { "species": "Hatterene", "stars": 6, "weight": 6, "tera": "Fairy" }, { "species": "Gengar", "stars": 7, "weight": 2, "tera": "Ghost" } ] }
   ],
   "raiders": [
     { "name": "Marisol", "look": "school_kid_f", "species": ["Pawmot", "Arboliva", "Kilowattrel"] },

@@ -45,6 +45,16 @@
           "S-a întors! A venit să se uite!"
         ]
       }
+    },
+    "perrin": {
+      "name": {
+        "en": [
+          "Perrin"
+        ],
+        "text": [
+          "Perrin"
+        ]
+      }
     }
   },
   "signs": {}

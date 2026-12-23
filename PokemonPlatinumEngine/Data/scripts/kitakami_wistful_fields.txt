@@ -1,0 +1,56 @@
+# Wistful Fields (plan 34 · PD10): Munkidori with the spring's mask, beaten as a Titan is and met again to be caught once
+# the tale is told. Our own words (docs/mechanics/rulings.md, "Kitakami's tale").
+
+
+script Munkidori
+  if flag FLAG_PALDEA_MUNKIDORI_BEATEN end
+  scene "Munkidori in the fields"
+  letterbox on
+  camera look munkidori_spot 1
+  cry "Munkidori"
+  effect ripple at munkidori_spot 1
+  text "Munkidori sits on nothing, a hand's breadth over the flowers, admiring the blue mask in a puddle."
+  text "It doesn't turn round. It only smiles at {player}'s reflection, and every flower in the field bends the same way."
+  letterbox off
+  camera release 0.5
+  wildbattle "Munkidori" 68 titan spattack
+  text "Munkidori fell the hand's breadth, and it hurt its pride most. The mask of the spring floated up out of the puddle by itself."
+  text "Something small splashed through the reeds, laughing."
+  setflag FLAG_PALDEA_MUNKIDORI_BEATEN
+  hide munkidori_fields
+  if not flag FLAG_PALDEA_OKIDOGI_BEATEN goto More
+  if not flag FLAG_PALDEA_FEZANDIPITI_BEATEN goto More
+  setvar VAR_PALDEA_KITAKAMI 14
+  setflag FLAG_PALDEA_OGRE_HOME
+  setflag FLAG_PALDEA_FRIENDS_AT_DEN
+  text "That's all three masks. There's one place they belong: the den in Infernal Pass."
+label More
+  endscene
+  end
+
+
+script MunkidoriAgain
+  if flag FLAG_DAILY_PALDEA_MUNKIDORI goto Tired
+  ask "Munkidori yawns at you with great care. Battle it?"
+  if no end
+  scene "Munkidori again"
+  camera look munkidori_spot 0.8
+  cry "Munkidori"
+  effect ripple at munkidori_spot 1
+  camera release 0.4
+  setflag FLAG_DAILY_PALDEA_MUNKIDORI
+  wildbattle "Munkidori" 70
+  if result == 3 setflag FLAG_PALDEA_MUNKIDORI_CAUGHT
+  if result == 3 hide munkidori_back
+  endscene
+  end
+label Tired
+  text "Munkidori has closed its eyes and is pretending you're not there."
+  end
+
+
+# The Tera crystal (plan 34 · PD10; crystals.json)
+script CrystalKitakamiFields1
+  raid crystal "kitakami_fields_1"
+  call TeraCrystal
+  end

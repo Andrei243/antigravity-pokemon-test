@@ -5998,12 +5998,28 @@
       "note": "first spoken at sootopolis_city.txt(159)",
       "provisional": true
     },
+    "kitakami_apple_seller": {
+      "note": "first spoken at kitakami_mossui_town.txt: the apple stall in Mossui Town's square",
+      "provisional": true
+    },
     "kitakami_caretaker": {
       "note": "first spoken at Kitakami_CommunityCenter.txt(16): Mossui Town's caretaker, apart from the other caretakers",
       "provisional": true
     },
     "kitakami_driver": {
       "note": "first spoken at kitakami_mossui_town.txt(75): the bus's driver, in the valley and in the academy's hall",
+      "provisional": true
+    },
+    "kitakami_grandfather": {
+      "note": "first spoken at Kitakami_GrandparentsHouse.txt: Carmine and Kieran's grandfather, a mask maker's descendant, old and unhurried",
+      "provisional": true
+    },
+    "kitakami_hall_keeper": {
+      "note": "first spoken at kitakami_hall.txt: the keeper of Kitakami Hall, breathless",
+      "provisional": true
+    },
+    "kitakami_stallkeeper": {
+      "note": "first spoken at kitakami_hall.txt: the berry stall at the Festival of Masks, a fairground voice",
       "provisional": true
     },
     "klara": {
@@ -10253,6 +10269,10 @@
       "note": "first spoken at AreaZero.txt(68)",
       "provisional": true
     },
+    "perrin": {
+      "note": "first spoken at kitakami_timeless_woods.txt(7)",
+      "provisional": true
+    },
     "petrel": {
       "note": "first spoken at goldenrod_radio_tower_5f.txt(51)",
       "provisional": true
@@ -12534,6 +12554,7 @@
     "Pavel": "pavel",
     "Paxton": "paxton",
     "Penny": "penny",
+    "Perrin": "perrin",
     "Petrel": "petrel",
     "Pharmacist": "pharmacist",
     "Philibert": "philibert",

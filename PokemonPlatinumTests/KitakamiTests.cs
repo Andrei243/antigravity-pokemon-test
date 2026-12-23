@@ -35,7 +35,7 @@ public class KitakamiTests
         Assert.DoesNotContain(Open.Value.Land!.Chunks, c => c.X is < -6 or > 5 || c.Z is < -6 or > 5);
         // A line said in the valley is Paldea's, for the voices
         Assert.Equal("paldea", VoiceCatalogue.RegionOf("script:kitakami_mossui_town.TheSister#0.0"));
-        // Its Pokédex is the second session's: naming it now would hand it over at the crossing
+        // Its Pokédex is a further one the story hands over, never the crossing (KitakamiStoryTests)
         Assert.Equal(new[] { "paldea" }, Region.Dexes);
     }
 
@@ -108,7 +108,7 @@ public class KitakamiTests
         Assert.Contains(grid.Keys, m => m.Name == "Mesagoza_AcademyHall");
         var walk = open[Name];
         var map = Open.Value;
-        Assert.Empty(walk.Unreached(map.Markers).Select(m => m.Name));
+        Assert.Empty(walk.Unreached(map.Markers.Where(Walked)).Select(m => m.Name));
         foreach (var person in map.People) Assert.True(walk.Reaches(person.Home), $"{person.Key} stands where nobody can come");
         foreach (var trigger in map.Triggers)
         {
@@ -119,7 +119,7 @@ public class KitakamiTests
         }
         // Every place is come to on foot with no swim, the summit among them
         lock (OpenRegions.Reading)
-            foreach (var marker in map.Markers)
+            foreach (var marker in map.Markers.Where(Walked))
                 Assert.True(NavPath.Find(map.Land!.Nav!, map.Marker("kitakami_bus_stop")!.Pos, marker.Pos) != null, $"{marker.Name} is not reached on foot");
         // The hills that shut the valley in are never climbed: not from any side
         double Top(double x, double z) { lock (OpenRegions.Reading) return map.Ground.Footing(x, z, 100, -10, walkableOnly: true)!.Value.Y; }
@@ -127,6 +127,9 @@ public class KitakamiTests
             foreach (var (x, z) in new[] { (i * 34, -184), (i * 34, 184), (-184, i * 34), (184, i * 34) })
                 Assert.False(walk.Reaches(OpenPos.FromMetres(x, Top(x, z), z)), $"the hill at {x}, {z} is walked");
     }
+
+    // The middle of the Crystal Pool is a sight the camera is sent to, in deep water nobody stands in
+    private static bool Walked(OpenMarker marker) => marker.Name != "pool_middle";
 
     private static HeadlessScriptHost Play(StoryState story, Party party, Inventory bag, string file, string script, string? room, Func<NPC?, BattleOutcome>? fight = null, params int[] answers)
     {
@@ -177,7 +180,7 @@ public class KitakamiTests
         var party = Team();
         var bag = new Inventory();
         string? Next() => new[] { "paldeaKitakamiTrip", "paldeaKitakamiCarmine", "paldeaKitakamiCenter", "paldeaKitakamiKieran" }
-            .FirstOrDefault(o => !Objectives.Find(o)!.Done(story));
+            .FirstOrDefault(o => !Objectives.Find(o)!.Done(story)); // (the tale's own go on in KitakamiStoryTests)
 
         Assert.Equal("paldeaKitakamiTrip", Next());
         var trip = Play(story, party, bag, "Mesagoza_AcademyHall", "TripTeacher", "Mesagoza_AcademyHall");
@@ -206,7 +209,10 @@ public class KitakamiTests
         Assert.Equal(4, story.Var("VAR_PALDEA_KITAKAMI"));
         Assert.Null(Next());
         Assert.DoesNotContain(Play(story, party, bag, "kitakami_mossui_town", "KieranSquare", null).Log, l => l.StartsWith("battle", StringComparison.Ordinal));
-        // What is read about the valley changes nothing yet, and the bus runs both ways
+        // (Asked again he has his route, and goes ahead to the first board)
+        Assert.True(story.Has("FLAG_PALDEA_KIERAN_AT_PLAZA"));
+        story.Unset("FLAG_PALDEA_KIERAN_AT_PLAZA");
+        // What is read about the valley with nobody beside the boards changes nothing, and the bus runs both ways
         before = story.Revision;
         foreach (var (file, script) in new[] { ("kitakami_loyalty_plaza", "TaleBoard"), ("kitakami_infernal_pass", "TaleBoard"), ("kitakami_paradise_barrens", "TaleBoard"),
             ("kitakami_infernal_pass", "TheDen"), ("kitakami_hall", "HallDoors"), ("kitakami_crystal_pool", "ThePool") })
@@ -239,10 +245,10 @@ public class KitakamiTests
     [Fact]
     public void TheValleysScriptsStoreNoObjectiveOverTheOnesAChampionStillHas()
     {
-        foreach (string file in new[] { "Mesagoza_AcademyHall", "kitakami_mossui_town", "Kitakami_CommunityCenter" })
+        foreach (string file in Directory.GetFiles(GameDataFiles.PathOf("scripts"), "?itakami_*.txt").Select(f => Path.GetFileNameWithoutExtension(f)!).Append("Mesagoza_AcademyHall"))
             Assert.DoesNotContain("objective paldeaKitakami", File.ReadAllText(GameDataFiles.PathOf(Path.Combine("scripts", file + ".txt"))));
         // Area Zero's still comes first, whatever the valley's count
-        for (int count = 0; count <= 4; count++)
+        for (int count = 0; count <= 16; count++)
         {
             var story = new StoryState();
             story.Set("PaldeaHallOfFame");
