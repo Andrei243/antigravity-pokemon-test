@@ -18,11 +18,11 @@ public class PaldeaTests
     private static Region Region => RegionDatabase.Get(RegionDatabase.Paldea)!;
 
     // The open map read afresh for this class alone, and the rooms as fresh copies
-    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == "Paldea"));
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == "Paldea"));
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
     // The walk of the region from its start, through the rooms' ways out into the open map and its doors back in
-    private static readonly Lazy<(Dictionary<Map, HashSet<(int X, int Y)>> Grid, Dictionary<string, OpenWalk> Open)> Walked = new(() =>
+    private static readonly Held<(Dictionary<Map, HashSet<(int X, int Y)>> Grid, Dictionary<string, OpenWalk> Open)> Walked = new(() =>
     {
         var open = new Dictionary<string, OpenWalk>(StringComparer.OrdinalIgnoreCase);
         var grid = WorldWalk.From(Rooms.Value, open, Region.Start!);

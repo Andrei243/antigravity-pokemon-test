@@ -26,7 +26,7 @@ namespace PokemonPlatinumTests;
 public class GalarWildAreaTests
 {
     private static Region Region => RegionDatabase.Get(RegionDatabase.Galar)!;
-    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == "Galar"));
+    private static readonly Held<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == "Galar"));
     private static string Folder => Path.Combine(Repository.Root, "PokemonPlatinumEngine", "Data", "world3d", "galar");
 
     private static readonly string[] WildArea =

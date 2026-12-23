@@ -17,7 +17,7 @@ public class HoennPartCTests
     private const string Harbor = "lilycove_city_harbor";
     private static readonly DateTime Monday = new(2026, 10, 19);
 
-    private static readonly Lazy<Dictionary<string, Map>> Maps = new(() =>
+    private static readonly Held<Dictionary<string, Map>> Maps = new(() =>
         World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn).BuildMaps().ToDictionary(m => m.Name, StringComparer.OrdinalIgnoreCase));
 
     private static void Run(string name, string place, HeadlessScriptHost host, string? map = null)

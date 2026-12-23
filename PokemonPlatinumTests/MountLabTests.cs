@@ -20,21 +20,21 @@ public class MountLabTests
     const int T = OpenClock.TicksPerSecond;
     const MovementGrants Every = MovementGrants.Dash | MovementGrants.Swim | MovementGrants.HighJump | MovementGrants.Glide | MovementGrants.Climb;
 
-    static readonly Lazy<RegionDescription> description = new(() => RegionDescription.Read(OpenWorldBakeTests.LabFolder));
+    static readonly Held<RegionDescription> description = new(() => RegionDescription.Read(OpenWorldBakeTests.LabFolder));
 
-    static readonly Lazy<List<BakedChunk>> level0 = new(() =>
+    static readonly Held<List<BakedChunk>> level0 = new(() =>
     {
         var land = description.Value.Land();
         return RegionBake.ChunksOf(description.Value.World).Select(c => RegionBake.Finest(land, description.Value.World, c.X, c.Z)).ToList();
     });
 
-    static readonly Lazy<(OpenNavMesh Mesh, NavReport Report)> nav = new(() =>
+    static readonly Held<(OpenNavMesh Mesh, NavReport Report)> nav = new(() =>
     {
         var report = new NavReport();
         return (NavBake.Build(level0.Value, report: report, mount: true), report);
     });
 
-    static readonly Lazy<OpenGround> ground = new(() =>
+    static readonly Held<OpenGround> ground = new(() =>
     {
         var chunks = level0.Value.ToDictionary(c => (c.ChunkX, c.ChunkZ));
         return new OpenGround((x, z) => chunks.GetValueOrDefault((x, z)));

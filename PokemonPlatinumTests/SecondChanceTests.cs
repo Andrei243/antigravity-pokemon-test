@@ -110,7 +110,7 @@ public class SecondChanceTests
         Assert.True(stale.Count == 0, "Listed with no legendary meeting:\n" + string.Join("\n", stale));
     }
 
-    private static readonly Lazy<Dictionary<string, World>> Worlds = new(() => World.LoadAll().ToDictionary(w => w.Index.Region));
+    private static readonly Held<Dictionary<string, World>> Worlds = new(() => World.LoadAll().ToDictionary(w => w.Index.Region));
 
     /// <summary>A game of one region's maps with no screen, a Champion's team, where a place's arrival is played.</summary>
     private sealed class Game

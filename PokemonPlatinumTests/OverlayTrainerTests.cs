@@ -9,7 +9,7 @@ namespace PokemonPlatinumTests;
 /// <summary>The imported world's trainers are the table's (plan 08 · P7): an overlay gives their lines and nothing else.</summary>
 public class OverlayTrainerTests
 {
-    private static readonly Lazy<World> Sinnoh = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
+    private static readonly Held<World> Sinnoh = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
 
     /// <summary>The table is the only copy of who a trainer is: no overlay writes a team, a class, a name or an id beside it.</summary>
     [Fact]

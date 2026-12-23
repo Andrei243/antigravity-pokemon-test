@@ -17,7 +17,7 @@ namespace PokemonPlatinumTests;
 public class HoennFrontierIslandTests
 {
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
-    private static readonly Lazy<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
+    private static readonly Held<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
 
     private static readonly string[] Rooms =
     {

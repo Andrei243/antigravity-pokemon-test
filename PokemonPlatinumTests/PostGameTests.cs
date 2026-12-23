@@ -18,14 +18,14 @@ public class PostGameTests
 {
     // Maps of this class's own, so nothing another test does to the database's maps shows here. One test lays the
     // Seabreak Path's chunks down and takes them up again; the tests of a class run one after another.
-    private static readonly Lazy<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
-    private static readonly Lazy<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
+    private static readonly Held<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
+    private static readonly Held<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
 
     private static World Sinnoh => LoadedWorld.Value;
     private static Map Overworld => BuiltMaps.Value["Sinnoh"];
 
     // The rooms a walk goes through are a set of this class's own too: other classes reload the shared set meanwhile
-    private static readonly Lazy<Func<string, Map>> Rooms = new(() => MapDatabase.Fresh());
+    private static readonly Held<Func<string, Map>> Rooms = new(() => MapDatabase.Fresh());
 
     private static Map MapNamed(string name) => BuiltMaps.Value.TryGetValue(name, out var map) ? map : Rooms.Value(name);
 
@@ -52,7 +52,7 @@ public class PostGameTests
     private static readonly (int X, int Y)[] Steps = { (0, -1), (1, 0), (-1, 0), (0, 1) };
 
     /// <summary>The whole game walked from its start and from where only the story takes the player (the ships' landings among them).</summary>
-    private static readonly Lazy<Dictionary<Map, HashSet<(int X, int Y)>>> Walked = new(() =>
+    private static readonly Held<Dictionary<Map, HashSet<(int X, int Y)>>> Walked = new(() =>
         WorldWalk.From(MapNamed, WorldWalk.StoryArrivals.Prepend(RegionDatabase.Get(RegionDatabase.Sinnoh)!.Start!).ToArray()));
 
     private static HeadlessScriptHost Run(string script, string place, HeadlessScriptHost host, NPC? who = null)

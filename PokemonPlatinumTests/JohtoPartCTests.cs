@@ -8,8 +8,8 @@ namespace PokemonPlatinumTests;
 /// <summary>Plan 20 ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· J13, part c: Johto's swarms, the Move Relearner and the Dragon's Den after the League.</summary>
 public class JohtoPartCTests
 {
-    private static readonly Lazy<World> Johto = new(() => World.LoadAll().Single(w => w.Index.Region == "Johto"));
-    private static readonly Lazy<List<Map>> Maps = new(() => Johto.Value.BuildMaps().ToList());
+    private static readonly Held<World> Johto = new(() => World.LoadAll().Single(w => w.Index.Region == "Johto"));
+    private static readonly Held<List<Map>> Maps = new(() => Johto.Value.BuildMaps().ToList());
 
     private static MapArea AreaOf(string key) => Maps.Value.SelectMany(m => m.Areas).First(a => a.Key == key);
 

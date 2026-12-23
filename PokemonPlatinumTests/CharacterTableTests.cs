@@ -16,7 +16,7 @@ namespace PokemonPlatinumTests;
 /// <summary>The table of looks (plan 11 · C1): one name for a person in the field, in battle and in the files.</summary>
 public class CharacterTableTests
 {
-    private static readonly Lazy<World> Sinnoh = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
+    private static readonly Held<World> Sinnoh = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
 
     private static CharacterStyles Table => CharacterStyles.Default;
 

@@ -14,7 +14,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class UnovaCastTests
 {
-    private static readonly Lazy<World> Unova = new(() => World.LoadAll().Single(w => w.Index.Region == "Unova"));
+    private static readonly Held<World> Unova = new(() => World.LoadAll().Single(w => w.Index.Region == "Unova"));
 
     private static CharacterStyles Table => CharacterStyles.Default;
 

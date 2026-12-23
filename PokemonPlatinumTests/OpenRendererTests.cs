@@ -24,20 +24,20 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class OpenRendererTests
 {
-    static readonly Lazy<(RegionDescription Description, TerrainWorld Land)> lab = new(() =>
+    static readonly Held<(RegionDescription Description, TerrainWorld Land)> lab = new(() =>
     {
         var description = RegionDescription.Read(OpenWorldBakeTests.LabFolder);
         return (description, description.Land());
     });
 
-    static readonly ConcurrentDictionary<(int, int), BakedChunk?> chunks = new();
+    static readonly Held<ConcurrentDictionary<(int, int), BakedChunk?>> chunks = new(() => new());
 
     /// <summary>The lab's ground as the game collides with it, its chunks' level 0 baked once for the class.</summary>
-    static OpenGround LabGround() => CapsuleRoute.GroundOf(lab.Value.Description, lab.Value.Land, chunks);
+    static OpenGround LabGround() => CapsuleRoute.GroundOf(lab.Value.Description, lab.Value.Land, chunks.Value);
 
     /// <summary>A chunk's level 0 as the game loads it.</summary>
     static BakedChunk Finest(int x, int z) =>
-        chunks.GetOrAdd((x, z), _ => RegionBake.Finest(lab.Value.Land, lab.Value.Description.World, x, z))!;
+        chunks.Value.GetOrAdd((x, z), _ => RegionBake.Finest(lab.Value.Land, lab.Value.Description.World, x, z))!;
 
     const double Degree = Math.PI / 180;
 

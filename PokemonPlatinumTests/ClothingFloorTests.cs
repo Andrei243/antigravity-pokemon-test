@@ -29,9 +29,9 @@ public class ClothingFloorTests
     public static readonly string[] LaterRooms = { "ShoppingMallNine_3F", "LumioseCity_Boutique_2F", "RoyalAvenue_Megamart_2F", "JubilifeVillage_Clothier" };
 
     // Maps of this class's own, so a script that turns a lift's attendant, or another test's doings, show nowhere else
-    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Lazy<Dictionary<string, Map>>> Worlds = new();
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Held<Dictionary<string, Map>>> Worlds = new();
 
-    private static Dictionary<string, Map> BuiltOf(string region) => Worlds.GetOrAdd(region, id => new Lazy<Dictionary<string, Map>>(() =>
+    private static Dictionary<string, Map> BuiltOf(string region) => Worlds.GetOrAdd(region, id => new Held<Dictionary<string, Map>>(() =>
         World.LoadAll().Single(w => w.Index.Region.Equals(id, StringComparison.OrdinalIgnoreCase)).BuildMaps().ToDictionary(m => m.Name))).Value;
 
     /// <summary>A hand-made room, read afresh from its file.</summary>

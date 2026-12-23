@@ -16,7 +16,7 @@ namespace PokemonPlatinumTests;
 public class PokegearTests
 {
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
-    private static readonly Lazy<World> Johto = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Johto));
+    private static readonly Held<World> Johto = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Johto));
 
     // Each test's own maps: a script beats trainers and moves people about
     private readonly Lazy<Dictionary<string, Map>> Maps = new(() => Johto.Value.BuildMaps().ToDictionary(m => m.Name, StringComparer.OrdinalIgnoreCase));
@@ -280,7 +280,7 @@ public class PokegearTests
 public class RouteThirtyTwoWeekTests
 {
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
-    private static readonly Lazy<World> Johto = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Johto));
+    private static readonly Held<World> Johto = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Johto));
     private readonly Lazy<Map> map = new(() => Johto.Value.BuildMaps().First(m => m.Name == "Johto"));
 
     private HeadlessScriptHost Play(Script script, StoryState story, DayOfWeek day, NPC? subject = null)

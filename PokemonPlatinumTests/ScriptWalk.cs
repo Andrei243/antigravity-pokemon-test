@@ -28,8 +28,8 @@ internal sealed class ScriptWalk
 {
     public static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
 
-    private readonly Lazy<World> world = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
-    private readonly Lazy<Dictionary<string, Map>> maps;
+    private readonly Held<World> world = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
+    private readonly Held<Dictionary<string, Map>> maps;
 
     public ScriptWalk()
     {
@@ -66,7 +66,7 @@ internal sealed class ScriptWalk
     /// <summary>Every region's imported world, Sinnoh's first (plan 19 · K1: Kanto's areas have scripts of their own too).</summary>
     private IEnumerable<World> Worlds => new[] { World }.Concat(others.Value);
 
-    private readonly Lazy<List<World>> others = new(() =>
+    private readonly Held<List<World>> others = new(() =>
         World.LoadAll().Where(w => w.Index.Region != "Sinnoh").OrderBy(w => w.Index.Region, StringComparer.Ordinal).ToList());
 
     /// <summary>Everyone, every signboard and every trigger of the game, with the script each starts and the file it is looked for in.</summary>

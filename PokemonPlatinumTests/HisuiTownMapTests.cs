@@ -11,8 +11,8 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class HisuiTownMapTests
 {
-    private static readonly Lazy<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Hisui"));
-    private static readonly Lazy<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
+    private static readonly Held<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Hisui"));
+    private static readonly Held<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
     private static RegionMap Town => RegionMap.Of(RegionDatabase.Hisui)!;
 
     private static bool AreaInChunk(Map map, int lx, int ly, string key)

@@ -23,9 +23,9 @@ public class KalosCastGrownTests
 
     private static CharacterStyles Table => CharacterStyles.Default;
 
-    private static readonly Lazy<World> Kalos = new(() => World.LoadAll().Single(w => w.Index.Region == "Kalos"));
-    private static readonly Lazy<Dictionary<string, Map>> Built = new(() => Kalos.Value.BuildMaps().ToDictionary(m => m.Name));
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<World> Kalos = new(() => World.LoadAll().Single(w => w.Index.Region == "Kalos"));
+    private static readonly Held<Dictionary<string, Map>> Built = new(() => Kalos.Value.BuildMaps().ToDictionary(m => m.Name));
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
     /// <summary>Every look Kalos's people and classes stand as, with where each was found.</summary>
     internal static SortedDictionary<string, string> KalosLooks()

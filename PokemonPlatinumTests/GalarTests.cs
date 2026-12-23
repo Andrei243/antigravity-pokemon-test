@@ -18,7 +18,7 @@ public class GalarTests
     private static Region Region => RegionDatabase.Get(RegionDatabase.Galar)!;
 
     // The open map read afresh for this class alone, and the rooms as fresh copies
-    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == "Galar"));
+    private static readonly Held<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == "Galar"));
 
     /// <summary>A door that stands against a building is drawn in that building's front, never in a wall the kit leaves blank.</summary>
     [Fact]
@@ -36,10 +36,10 @@ public class GalarTests
         }
         Assert.True(blind.Count == 0, "doors in blank walls: " + string.Join("; ", blind));
     }
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
     // The walk of the region from its start, through the rooms' ways out into the open map and its doors back in
-    private static readonly Lazy<(Dictionary<Map, HashSet<(int X, int Y)>> Grid, Dictionary<string, OpenWalk> Open)> Walked = new(() =>
+    private static readonly Held<(Dictionary<Map, HashSet<(int X, int Y)>> Grid, Dictionary<string, OpenWalk> Open)> Walked = new(() =>
     {
         var open = new Dictionary<string, OpenWalk>(StringComparer.OrdinalIgnoreCase);
         var grid = WorldWalk.From(Rooms.Value, open, Region.Start!);

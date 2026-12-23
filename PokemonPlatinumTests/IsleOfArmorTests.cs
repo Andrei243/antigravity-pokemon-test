@@ -19,8 +19,8 @@ public class IsleOfArmorTests
     private const string Name = "IsleOfArmor";
     private static Region Region => RegionDatabase.Get(RegionDatabase.Galar)!;
     private static string Folder => Path.Combine(Repository.Root, "PokemonPlatinumEngine", "Data", "world3d", "isle_of_armor");
-    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == Name));
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<OpenMap> Open = new(() => OpenRegions.Load(Region).Single(m => m.Name == Name));
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
     private static readonly string[] Areas = { "armor_workout_sea", "armor_fields_of_honor", "armor_soothing_wetlands", "armor_forest_of_focus",
         "armor_challenge_beach", "armor_challenge_road", "armor_loop_lagoon", "armor_training_lowlands", "armor_potbottom_desert",

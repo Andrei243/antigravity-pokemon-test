@@ -236,7 +236,7 @@ public class HoennPartOTests
         Assert.Equal(7, ContestHallStage.Spots.Count(s => s.Place == StagePlace.Audience));
     }
 
-    private static readonly Lazy<Dictionary<string, Map>> HoennMaps = new(() =>
+    private static readonly Held<Dictionary<string, Map>> HoennMaps = new(() =>
         World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn).BuildMaps().ToDictionary(m => m.Name, StringComparer.OrdinalIgnoreCase));
 
     [Fact]

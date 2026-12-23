@@ -12,8 +12,8 @@ namespace PokemonPlatinumTests;
 public class BattleZoneTests
 {
     // Maps of this class's own, so nothing another test does to the database's maps shows here. Read only.
-    private static readonly Lazy<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
-    private static readonly Lazy<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
+    private static readonly Held<World> LoadedWorld = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh"));
+    private static readonly Held<Dictionary<string, Map>> BuiltMaps = new(() => LoadedWorld.Value.BuildMaps().ToDictionary(m => m.Name));
 
     private static World Sinnoh => LoadedWorld.Value;
     private static Map Overworld => BuiltMaps.Value["Sinnoh"];
@@ -35,7 +35,7 @@ public class BattleZoneTests
     private static IEnumerable<NPC> PeopleOf(Map map, string area) => map.Everyone.Where(n => AreaKey(map, n.GridX, n.GridY) == area);
 
     /// <summary>The whole game walked from its start and from where only the story takes the player (the ship's landing among them).</summary>
-    private static readonly Lazy<Dictionary<Map, HashSet<(int X, int Y)>>> Walked = new(() =>
+    private static readonly Held<Dictionary<Map, HashSet<(int X, int Y)>>> Walked = new(() =>
         WorldWalk.From(MapNamed, WorldWalk.StoryArrivals.Prepend(RegionDatabase.Get(RegionDatabase.Sinnoh)!.Start!).ToArray()));
 
     // ------------------------------------------------------------------ open, and come to

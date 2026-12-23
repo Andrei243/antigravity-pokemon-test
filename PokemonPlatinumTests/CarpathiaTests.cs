@@ -18,10 +18,10 @@ public partial class CarpathiaTests
 {
     private static Region Region => RegionDatabase.Get(RegionDatabase.Carpathia)!;
 
-    private static readonly Lazy<OpenMap> Open = new(() => OpenRegions.Load(Region).Single());
-    private static readonly Lazy<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
+    private static readonly Held<OpenMap> Open = new(() => OpenRegions.Load(Region).Single());
+    private static readonly Held<Func<string, Map>> Rooms = new(MapDatabase.Fresh);
 
-    private static readonly Lazy<(Dictionary<Map, HashSet<(int X, int Y)>> Grid, Dictionary<string, OpenWalk> Open)> Walked = new(() =>
+    private static readonly Held<(Dictionary<Map, HashSet<(int X, int Y)>> Grid, Dictionary<string, OpenWalk> Open)> Walked = new(() =>
     {
         var open = new Dictionary<string, OpenWalk>(StringComparer.OrdinalIgnoreCase);
         var grid = WorldWalk.From(Rooms.Value, open, Region.Start!);

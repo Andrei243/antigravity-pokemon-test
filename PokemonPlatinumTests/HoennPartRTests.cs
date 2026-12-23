@@ -15,7 +15,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class HoennPartRTests
 {
-    private static readonly Lazy<List<Map>> Maps = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn).BuildMaps().ToList());
+    private static readonly Held<List<Map>> Maps = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn).BuildMaps().ToList());
 
     private static Map MapNamed(string name) => Maps.Value.Single(m => m.Name == name);
 

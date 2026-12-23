@@ -19,7 +19,7 @@ public sealed class VoiceTests
 {
     private static string Path_(string relative) => Path.Combine(Repository.Root, relative.Replace('/', Path.DirectorySeparatorChar));
 
-    private static readonly Lazy<(VoiceCatalogue.Catalogue Built, VoiceFile Previous)> Game = new(() =>
+    private static readonly Held<(VoiceCatalogue.Catalogue Built, VoiceFile Previous)> Game = new(() =>
     {
         var previous = VoiceCatalogue.Parse(File.ReadAllText(Path_("PokemonPlatinumEngine/Data/voice/lines.json")));
         return (VoiceCatalogue.Build(VoiceCast.Default.File, previous), previous);

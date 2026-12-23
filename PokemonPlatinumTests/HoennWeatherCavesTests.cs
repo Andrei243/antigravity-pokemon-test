@@ -15,7 +15,7 @@ namespace PokemonPlatinumTests;
 public class HoennWeatherCavesTests
 {
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
-    private static readonly Lazy<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
+    private static readonly Held<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
 
     /// <summary>
     /// Emerald's sixteen places (VAR_ABNORMAL_WEATHER_LOCATION 1 to 16): the flag of ours that opens it, the map and tile of

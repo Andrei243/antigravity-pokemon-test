@@ -20,7 +20,7 @@ namespace PokemonPlatinumTests;
 public class HoennStoryTests
 {
     private static readonly ScriptLibrary Scripts = ScriptLibrary.Default;
-    private static readonly Lazy<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
+    private static readonly Held<World> Hoenn = new(() => World.LoadAll().Single(w => w.Index.Region == RegionDatabase.Hoenn));
 
     /// <summary>A game of Hoenn of its own: its maps, story, team and bag, and the tile the player stands on.</summary>
     private sealed class Game

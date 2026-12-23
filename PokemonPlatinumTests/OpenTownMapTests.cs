@@ -13,7 +13,7 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public class OpenTownMapTests
 {
-    static readonly Lazy<(BakedRegion Land, PixelCanvas Picture)> lab = new(() =>
+    static readonly Held<(BakedRegion Land, PixelCanvas Picture)> lab = new(() =>
     {
         var land = OpenWorldPeopleTests.LabWithPeople().Land!;
         return (land, RegionMapArt.PaintOpen(land));

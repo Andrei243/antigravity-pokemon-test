@@ -25,16 +25,16 @@ public class OpenSceneryTests
 {
     static string LabFolder => OpenWorldBakeTests.LabFolder;
 
-    static readonly Lazy<(RegionDescription Description, TerrainWorld Land)> lab = new(() =>
+    static readonly Held<(RegionDescription Description, TerrainWorld Land)> lab = new(() =>
     {
         var description = RegionDescription.Read(LabFolder);
         return (description, description.Land());
     });
 
-    static readonly ConcurrentDictionary<(int, int), BakedChunk?> chunks = new();
+    static readonly Held<ConcurrentDictionary<(int, int), BakedChunk?>> chunks = new(() => new());
 
     static BakedChunk Finest(int x, int z) =>
-        chunks.GetOrAdd((x, z), _ => RegionBake.Finest(lab.Value.Land, lab.Value.Description.World, x, z))!;
+        chunks.Value.GetOrAdd((x, z), _ => RegionBake.Finest(lab.Value.Land, lab.Value.Description.World, x, z))!;
 
     // ------------------------------------------------------------------ trees and groves
 
