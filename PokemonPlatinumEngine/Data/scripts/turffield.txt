@@ -1,0 +1,11 @@
+# A gift of clothes (plan 47 · WD7c), once; their own lines afterwards
+script WardrobeGiftHarvestHat
+  if flag FLAG_WD_GIFT_HARVEST_HAT goto OwnHarvestHat
+  say "You'll be up and down these fields all day with that gym. Take my old hat. The sun's no friend up here."
+  wardrobe give "harvest_hat"
+  setflag FLAG_WD_GIFT_HARVEST_HAT
+  say "That's it. Now you look like you know a turnip when you see one."
+  end
+label OwnHarvestHat
+  sayown
+  end

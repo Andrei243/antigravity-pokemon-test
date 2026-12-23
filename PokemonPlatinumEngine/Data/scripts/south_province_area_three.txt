@@ -5,3 +5,10 @@ script CrystalAreaThree1
   raid crystal "area_three_1"
   call TeraCrystal
   end
+
+
+# A garment found (plan 47 · WD7c), in its ball: gone for good once picked up
+script WardrobeFindOrchardBackpack
+  setflag FLAG_WD_FOUND_ORCHARD_BACKPACK
+  wardrobe find "orchard_backpack"
+  end

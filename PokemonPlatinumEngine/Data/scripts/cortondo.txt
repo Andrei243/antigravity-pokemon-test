@@ -1,0 +1,11 @@
+# A gift of clothes (plan 47 · WD7c), once; their own lines afterwards
+script WardrobeGiftOlivePickerHat
+  if flag FLAG_WD_GIFT_OLIVE_PICKER_HAT goto OwnOlivePickerHat
+  say "Picking's done for the year, and there are more hats than hands. Take one. The road has no shade at all."
+  wardrobe give "olive_picker_hat"
+  setflag FLAG_WD_GIFT_OLIVE_PICKER_HAT
+  say "If you find an olive in it, that's lunch."
+  end
+label OwnOlivePickerHat
+  sayown
+  end

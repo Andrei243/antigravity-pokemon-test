@@ -180,5 +180,23 @@
         "Licitații pentru fiecare ladă, toată dimineața! Campionul e binevenit să liciteze ca oricine."
       ]
     }
+  ],
+  "WardrobeGiftAuctionStripes": [
+    {
+      "en": [
+        "Bid by mistake once, scratching my nose. Won a crate of striped tops. Do me a kindness and take one!"
+      ],
+      "text": [
+        "Odată am licitat din greșeală, scărpinându-mă la nas. Am câștigat o ladă de bluze în dungi. Fă-mi un bine și ia una!"
+      ]
+    },
+    {
+      "en": [
+        "One down, thirty-nine to go."
+      ],
+      "text": [
+        "S-a dus una, mai am treizeci și nouă."
+      ]
+    }
   ]
 }

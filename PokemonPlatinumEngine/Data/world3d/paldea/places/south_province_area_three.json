@@ -41,6 +41,11 @@
     }
   ],
   "people": [
+    // A garment lying there in its ball (plan 47 · WD7c)
+    {
+      "name": "parcel_orchard_backpack", "at": [220, 12, -310], "look": "ItemBall", "displayName": "Parcel",
+      "script": "WardrobeFindOrchardBackpack", "hiddenBy": "FLAG_WD_FOUND_ORCHARD_BACKPACK"
+    },
     {
       "name": "student_bruno", "at": [244, 12.0, -322], "yaw": 0, "trainer": "paldea_student_bruno",
       "lines": ["Artazon's gym leader sculpts! I want him to make one of me. A battle first, though!", "I'll just have to settle for a sketch."],

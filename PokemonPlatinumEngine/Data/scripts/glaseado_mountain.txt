@@ -79,3 +79,10 @@ script CrystalGlaseado1
   raid crystal "glaseado_1"
   call TeraCrystal
   end
+
+
+# A garment found (plan 47 · WD7c), in its ball: gone for good once picked up
+script WardrobeFindGlacierBackpack
+  setflag FLAG_WD_FOUND_GLACIER_BACKPACK
+  wardrobe find "glacier_backpack"
+  end

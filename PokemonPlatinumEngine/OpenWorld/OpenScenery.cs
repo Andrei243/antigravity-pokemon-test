@@ -212,7 +212,11 @@ public enum OpenMonumentKind
     /// <summary>A handful of fallen Galarica twigs, green and forked, a red berry or two on them.</summary>
     GalaricaTwigs,
     /// <summary>A Vespiquen's nest hung on a great trunk: combs of wax in three swelling tiers, honey running down under it.</summary>
-    HoneyNest
+    HoneyNest,
+
+    // (plan 47 · WD7c: what lies in a field to be picked up; style guide, "Monuments", "Finds")
+    /// <summary>A Poké Ball on the ground with something in it, at its box's middle: laid by a place's person whose look is <c>ItemBall</c>, never by hand.</summary>
+    ItemBall
 }
 
 /// <summary>

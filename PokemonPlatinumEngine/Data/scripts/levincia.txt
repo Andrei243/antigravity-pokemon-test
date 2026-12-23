@@ -37,3 +37,16 @@ script AllFound
   setflag FLAG_PALDEA_LEVINCIA_TEST_DONE
 label Return
   return
+
+
+# A gift of clothes (plan 47 · WD7c), once; their own lines afterwards
+script WardrobeGiftNightShiftTrousers
+  if flag FLAG_WD_GIFT_NIGHT_SHIFT_TROUSERS goto OwnNightShiftTrousers
+  say "They've put me on days at last! I won't need my night things any more. Good thick cloth, these."
+  wardrobe give "night_shift_trousers"
+  setflag FLAG_WD_GIFT_NIGHT_SHIFT_TROUSERS
+  say "If you're ever up at three in the morning, think of me asleep."
+  end
+label OwnNightShiftTrousers
+  sayown
+  end

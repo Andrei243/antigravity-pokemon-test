@@ -35,7 +35,7 @@
   ],
   "people": [
     {
-      "name": "ballonlea_lady", "at": [30, 26.3, -1340], "yaw": 180, "look": "lady", "displayName": "Lady",
+      "name": "ballonlea_lady", "at": [30, 26.3, -1340], "yaw": 180, "look": "lady", "displayName": "Lady", "script": "WardrobeGiftToadstoolSkirt",
       "lines": ["The glow in the woods comes from the mushrooms. On a dark night the whole glade shines pink and blue."]
     },
     {

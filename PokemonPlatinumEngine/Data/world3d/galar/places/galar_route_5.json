@@ -58,6 +58,11 @@
     { "name": "the Pokémon Nursery", "min": [-30, 25.4, -976], "max": [-16, 32, -964], "building": { "kind": "house", "town": "galar", "storeys": 2, "faces": "up" } }
   ],
   "people": [
+    // A garment lying there in its ball (plan 47 · WD7c)
+    {
+      "name": "parcel_nursery_headband", "at": [-34, 26, -984], "look": "ItemBall", "displayName": "Parcel",
+      "script": "WardrobeFindNurseryHeadband", "hiddenBy": "FLAG_WD_FOUND_NURSERY_HEADBAND"
+    },
     {
       "name": "hop_route5", "at": [40, 26.4, -968], "yaw": 0, "look": "hop", "displayName": "Hop",
       "lines": ["Hulbury's just along the path. Nessa's gym is next!"],

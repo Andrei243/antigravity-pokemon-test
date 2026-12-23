@@ -37,7 +37,7 @@
       "lines": ["I bid on every crate the old fellow calls. I never win. I think he does it on purpose."]
     },
     {
-      "name": "porto_sailor", "at": [-724, 4.0, -668], "yaw": 90, "look": "sailor", "displayName": "Sailor",
+      "name": "porto_sailor", "at": [-724, 4.0, -668], "yaw": 90, "look": "sailor", "displayName": "Sailor", "script": "WardrobeGiftAuctionStripes",
       "lines": ["Boats come in at dawn, and the auction starts the moment the first crate's on the quay. Bid late, I always say."]
     },
     {

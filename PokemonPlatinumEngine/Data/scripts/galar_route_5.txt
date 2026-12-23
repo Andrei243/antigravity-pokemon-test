@@ -44,3 +44,10 @@ script NorthShut
   text "A League staffer's sign stands in the gap: the Wild Area's north is for challengers with three badges."
   walkto player route5_north_back
   end
+
+
+# A garment found (plan 47 · WD7c), in its ball: gone for good once picked up
+script WardrobeFindNurseryHeadband
+  setflag FLAG_WD_FOUND_NURSERY_HEADBAND
+  wardrobe find "nursery_headband"
+  end

@@ -71,3 +71,10 @@ label Leon
   objective galarTrain
   endscene
   end
+
+
+# A garment found (plan 47 · WD7c), in its ball: gone for good once picked up
+script WardrobeFindLakesideBow
+  setflag FLAG_WD_FOUND_LAKESIDE_BOW
+  wardrobe find "lakeside_bow"
+  end

@@ -90,6 +90,11 @@
     }
   ],
   "people": [
+    // A garment lying there in its ball (plan 47 · WD7c)
+    {
+      "name": "parcel_glacier_backpack", "at": [200, 12, -914], "look": "ItemBall", "displayName": "Parcel",
+      "script": "WardrobeFindGlacierBackpack", "hiddenBy": "FLAG_WD_FOUND_GLACIER_BACKPACK"
+    },
     // The coach at the top of the snowslope, who starts Grusha's run
     {
       "name": "glaseado_coach", "at": [52, 52.0, -1064], "yaw": 270, "look": "skier_m", "displayName": "Coach",

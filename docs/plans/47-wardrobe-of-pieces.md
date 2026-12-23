@@ -432,6 +432,101 @@ escalators, with no clothes on show: "they should differ, I leave it to you to d
 | Frost Pack | a ball at 47, 83 of `alabaster_base_camp` |
 | Pilgrim Shirt | a ball at 19, 7 of `coronet_plaza` |
 
+## WD7c as built, first sitting: the open lands' boutiques (2026-12-23)
+
+**WD7c is two sessions' worth and is split**: this one is the two boutiques of today's shapes, the thirty scattered
+garments and the garments' names in other languages; **the second sitting** is the two regional shapes, the **flat cap**
+(Galar) and the **uniform shirt with its tie** (Paldea), each a new piece in both sculpting kits and both Blender
+scripts, shown to the user from a board before a counter sells one.
+
+- **Two boutiques** in the buildings that stood shut, each with a clerk (`wardrobe "motostoke"`, `"mesagoza"`), a dyer,
+  two shoppers, a sign and clothes on show, open from the first arrival (no flag):
+  - `Motostoke_Boutique`, **"Motostoke Outfitters"**: the door of `motostoke`'s "the boutique" (the marker and the door
+    `motostoke_boutique_door`).
+  - `Mesagoza_Boutique`, **"Mesagoza Boutique"**: the door of `mesagoza`'s "the boutique by the plaza"
+    (`mesagoza_boutique_door`), whose building has BOUTIQUE over it now.
+  Each has a plan and a finish of its own, as WD7a's floors do (`HallStyle.StoreWool`, `StoreClay`; style guide, "The
+  clothing floors"). The lands were not baked again: a door, a marker, a person and a sign are no part of a bake.
+- **36 floor rows** of today's shapes, 18 a shop. Of the proposal's 60, **owed to WD4, 18 rows**: Motostoke 9 (6 of
+  decision 5's shapes: hoodies with hoods, parkas, tall boots; 3 buttoned coats), Mesagoza 9 (6 of decision 5's: tall
+  boots, shoulder bags; 3 knit vests). **Owed to the second sitting, 12 rows**: 6 flat caps, 6 uniform shirts. (So 6 of
+  the 36 are ours beyond the proposal, so that a shop with a third of its stock waiting is not a bare one.)
+- **30 scattered garments** (`found` `galar`, `paldea`), 15 given and 15 found, none sold and none waiting for a shape:
+  **the placements below wait for the user's confirmation**. Every giver was there already and keeps their own lines
+  afterwards.
+- **A ball on an open map is new** (`look` `ItemBall` on a person of a place's file, with a `script` and a `hiddenBy`):
+  to the scripts it is the grid's item ball, and it is drawn as a monument of the map that goes with its flag
+  (`OpenMonumentKind.ItemBall`; style guide, "Monuments", "Finds"), only within 70 m of the eye. Any later find of the
+  open world's (an item's too: a script that says `find "<item>"`) is laid the same way.
+- **The garments' names in other languages have a home** (question 10): `names.clothes.json` beside a language's other
+  names, read by `LocalNames` and shown through `Garment.DisplayName` and `DisplayDescription` everywhere a garment is
+  named (the counter, the wardrobe at home, the buy question, the dye house, the lines of a gift and a find).
+  **Romanian has all 378 names and descriptions**, WD7a's and WD7b's among them; `RomanianLastNamesTests` holds it, so a
+  new row of `clothes.json` needs its Romanian in the same session.
+- **Tests**: `ClothingFloorTests` ("the open lands"), `RomanianLastNamesTests`. The harness: the scenario
+  `tools/ShotHarness/scenarios/scn_open_boutiques.scn`.
+- **Carpathia's store** (question 1's eleventh floor, 36 rows with the embroidered blouse and the fur hat) and its
+  fifteen scattered garments are plan 46 · CP24's part, and no sitting of CP24 has built them: still owed.
+
+### Every row that waits for a shape
+
+| Where | WD4's new shapes | WD4's kit tops (`jacket`, `buttoned`, `vest`, `robe`) | Regional shapes |
+|---|---|---|---|
+| Veilstone | 12: hoodies, parkas, tall boots, shoulder bags | 4: buttoned coats, vests | |
+| Celadon | 8, the waist bag among them | 2 jackets | |
+| Goldenrod | 6 | 5: robes, vests | |
+| Lilycove | 6, the long skirt among them | 2 vests | |
+| Mall Nine | 12 with its buttoned coats: hoodies, boots | (counted beside) | |
+| Couture | 11: long skirts, short tailored coats | | |
+| Island Wear | 6: totes, waist bags | | |
+| The clothier | | 5 robes | |
+| Motostoke | 6: hoodies, parkas, tall boots | 3 buttoned coats | 6 flat caps (WD7c, second sitting) |
+| Mesagoza | 6: tall boots, shoulder bags | 3 knit vests | 6 uniform shirts with a tie (WD7c, second sitting) |
+
+**97 rows wait for WD4** (45 of WD7a's, 34 of WD7b's, 18 of WD7c's) and 12 for WD7c's second sitting.
+
+### The placements, for the user to confirm
+
+**Galar**
+
+| Garment | Where |
+|---|---|
+| Shearer's Beanie | given by Farmhand (`postwick_farmhand`) of `postwick` |
+| Letter Bag | given by Postman (`wedgehurst_postman`) of `wedgehurst` |
+| Hedgerow Trousers | given by Gardener (`wedgehurst_gardener`) of `wedgehurst` |
+| Harvest Hat | given by Farmer (`turffield_farmer`) of `turffield` |
+| Quayside Stripes | given by Sailor (`hulbury_sailor`) of `hulbury` |
+| Stow-on-Side Shoes | given by Hiker (`stow_backpacker`) of `stow_on_side` |
+| Toadstool Skirt | given by Lady (`ballonlea_lady`) of `ballonlea` |
+| Back Alley Tee | given by Old Lady (`spikemuth_old_lady`) of `spikemuth` |
+| Lakeside Bow | a ball at 50, -214 of `galar_route_2`, by the lake |
+| Barley Shorts | a ball at -58, -918 of `galar_route_4`, by the fields |
+| Nursery Headband | a ball at -34, -984 of `galar_route_5`, behind the Nursery |
+| Dust Storm Cap | a ball at -112, -1112 of `wild_area_dusty_bowl`, on sand |
+| Watchtower Backpack | a ball at -94, -448 of `wild_area_watchtower_ruins`, at the tower's foot |
+| Ruins Shirt | a ball at 120, -1350 of `galar_route_8`, on snow |
+| Stone Arch Sneakers | a ball at -40, -534 of `wild_area_giants_seat`, by the arch |
+
+**Paldea**
+
+| Garment | Where |
+|---|---|
+| Line-Dried Shirt | given by Neighbour (`cabo_washerwoman`) of `cabo_poco` |
+| Tide Pool Bandana | given by Fisherman (`cabo_fisherman`) of `cabo_poco` |
+| Olive Picker's Hat | given by Farmer (`cortondo_farmer`) of `cortondo` |
+| Sunflower Bow | given by Gardener (`artazon_gardener`) of `artazon` |
+| Night Shift Trousers | given by Worker (`levincia_worker`) of `levincia` |
+| Auction Stripes | given by Sailor (`porto_sailor`) of `porto_marinada` |
+| Spirit Beanie | given by Old Woman (`montenevera_old_woman`) of `montenevera` |
+| Pillar Sandals | a ball at -648, -304 of `alfornada`, among the pillars |
+| Beachcomber Shorts | a ball at -68, -20 of `poco_path`, on the beach under the cliffs |
+| Windmill Tee | a ball at 18, -250 of `south_province_area_one`, on grass |
+| Orchard Backpack | a ball at 220, -310 of `south_province_area_three`, on grass |
+| Mirage Sneakers | a ball at -452, -520 of `asado_desert`, on sand |
+| Ore Dust Trousers | a ball at 448, -880 of `east_province_area_three`, on grass |
+| Bamboo Grove Skirt | a ball at -106, -780 of `north_province_area_one`, on grass |
+| Glacier Backpack | a ball at 200, -914 of `glaseado_mountain`, on snow |
+
 ## Status
 
 - [~] Decisions 3 and 4 answered 2026-12-01 at their defaults (the plain look unchanged until WD3's gate; the chibi player first). Decisions 1 and 2 answered and the face decided (2026-11-13: route b, everyone, a modelled face); 5 answered 2026-11-22 (all six new garments, no new slots, a lot more clothing); 3 and 4 open
@@ -441,6 +536,6 @@ escalators, with no clothes on show: "they should differ, I leave it to you to d
 - [ ] WD4 · New shapes
 - [ ] WD5 · The grown player
 - [ ] WD6 · Optional
-- [~] WD7 · The clothing floors: **WD7a built** (the grid stores, 2026-12-06; the floors made each their own in a second sitting, 2026-12-16; its 60 placements wait for the user), **WD7b built** (the drawn stores and the mall, 2026-12-06; its 60 placements wait for the user), WD7c open (**answered 2026-12-01**: the eleven questions at their defaults, and about 15 more garments to every region scattered in its land as gifts and finds, [ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md); proposal written 2026-11-22, [WD-clothing-floors.md](decisions/WD-clothing-floors.md); its questions answered)
+- [~] WD7 · The clothing floors: **WD7a built** (the grid stores, 2026-12-06; the floors made each their own in a second sitting, 2026-12-16; its 60 placements wait for the user), **WD7b built** (the drawn stores and the mall, 2026-12-06; its 60 placements wait for the user), **WD7c's first sitting built** (Motostoke's and Mesagoza's boutiques, the thirty garments over Galar and Paldea, the garments' names in Romanian, 2026-12-23; its 30 placements wait for the user), WD7c's second sitting open: the flat cap and the uniform shirt with its tie, from a board first (**answered 2026-12-01**: the eleven questions at their defaults, and about 15 more garments to every region scattered in its land as gifts and finds, [ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md); proposal written 2026-11-22, [WD-clothing-floors.md](decisions/WD-clothing-floors.md); its questions answered)
 
 Built before the plan, as drafts (2026-11-12, uncommitted when this was written): `tools/BlenderAnim/blender/sculptkit.py` (a model built a piece at a time, zones, `cut`, decals on another piece), `sculpts/hero.py` (the 18 pieces and the file's format in its header) and `sculpts/hero_outfits.py` (the board).

@@ -333,7 +333,79 @@
     { "id": "pilgrim_shirt", "name": "Pilgrim Shirt", "slot": "Top", "price": 1000, "color": "#d8d0c0", "accent": "#8c7c5c", "found": "hisui", "description": "A pale shirt worn on the climb to the temple." },
     // The Master Dojo's uniform (plan 33 · GL8), given by Mustard and by Honey on the Isle of Armor: our own cut and colours
     { "id": "isle_dojo_top", "name": "Isle Dojo Jacket", "slot": "Top", "price": 1000, "color": "#e8c040", "accent": "#4a7a4a", "piece": "Jacket", "found": "galar", "description": "A mustard-yellow jacket with a green collar, the Master Dojo's own." },
-    { "id": "isle_dojo_trousers", "name": "Isle Dojo Trousers", "slot": "Bottoms", "price": 1000, "color": "#3a4a3e", "found": "galar", "description": "Dark green trousers, roomy at the knee for high kicks." }
+    { "id": "isle_dojo_trousers", "name": "Isle Dojo Trousers", "slot": "Bottoms", "price": 1000, "color": "#3a4a3e", "found": "galar", "description": "Dark green trousers, roomy at the knee for high kicks." },
+
+    // The clothing floors of the open lands (plan 47 · WD7c): Motostoke Outfitters
+    { "id": "fell_beanie", "name": "Fell Beanie", "slot": "Hat", "price": 1800, "hat": "Beanie", "color": "#4c6c4c", "accent": "#e8dcc0", "description": "A moss-green beanie for walking the high fells." },
+    { "id": "boiler_beanie", "name": "Boiler Beanie", "slot": "Hat", "price": 1800, "hat": "Beanie", "color": "#b8602c", "accent": "#38343c", "description": "A rust-orange beanie, the pride of Motostoke's boiler rooms." },
+    { "id": "fog_beanie", "name": "Fog Beanie", "slot": "Hat", "price": 1800, "hat": "Beanie", "color": "#9ca4ac", "accent": "#f0f0f2", "description": "A soft grey beanie, the colour of a Galar morning." },
+    { "id": "derby_cap", "name": "Derby Cap", "slot": "Hat", "price": 1500, "hat": "Cap", "color": "#7c2434", "accent": "#e0b848", "description": "A claret cap for the day of the big match." },
+    { "id": "turf_kit_tee", "name": "Turf Kit Tee", "slot": "Top", "price": 2200, "color": "#4c9c4c", "accent": "#f4f4ec", "shortSleeves": true, "stripes": true, "description": "A striped supporter's tee in the green of the Turffield pitch." },
+    { "id": "tide_kit_tee", "name": "Tide Kit Tee", "slot": "Top", "price": 2200, "color": "#2c74b8", "accent": "#f4f4f8", "shortSleeves": true, "stripes": true, "description": "A striped supporter's tee in Hulbury's harbour blue." },
+    { "id": "furnace_kit_tee", "name": "Furnace Kit Tee", "slot": "Top", "price": 2200, "color": "#c83428", "accent": "#f0c040", "shortSleeves": true, "stripes": true, "description": "A striped supporter's tee as red as Motostoke's furnaces." },
+    { "id": "toadstool_kit_tee", "name": "Toadstool Kit Tee", "slot": "Top", "price": 2200, "color": "#d878a8", "accent": "#f8f0f4", "shortSleeves": true, "stripes": true, "description": "A striped supporter's tee in Ballonlea's pink." },
+    { "id": "away_kit_tee", "name": "Away Kit Tee", "slot": "Top", "price": 2200, "color": "#f4f4f4", "accent": "#2c2c34", "shortSleeves": true, "stripes": true, "description": "White with black stripes, for whichever side you like." },
+    { "id": "cable_jumper", "name": "Cable Jumper", "slot": "Top", "price": 4200, "color": "#ece0c4", "accent": "#b89c70", "description": "A thick cream jumper knitted from Postwick wool." },
+    { "id": "heather_jumper", "name": "Heather Jumper", "slot": "Top", "price": 4200, "color": "#7c5c8c", "accent": "#d8c8dc", "description": "A purple jumper, like the moors at the end of summer." },
+    { "id": "tweed_trousers", "name": "Tweed Trousers", "slot": "Bottoms", "price": 3000, "color": "#6c5844", "description": "Brown tweed that shrugs off a drizzle." },
+    { "id": "works_trousers", "name": "Works Trousers", "slot": "Bottoms", "price": 2600, "color": "#3c4048", "description": "Charcoal trousers cut for a day among the gears." },
+    { "id": "claret_skirt", "name": "Claret Skirt", "slot": "Bottoms", "price": 2800, "color": "#8c2c3c", "skirt": true, "description": "A pleated skirt in deep claret." },
+    { "id": "pitch_shorts", "name": "Pitch Shorts", "slot": "Bottoms", "price": 1800, "color": "#f0f0ec", "shorts": true, "description": "White shorts. They will not stay white on a real pitch." },
+    { "id": "terrace_trainers", "name": "Terrace Trainers", "slot": "Shoes", "price": 2800, "color": "#f0f0f2", "accent": "#2c5ca8", "description": "White trainers with a blue sole, seen on every stand in Galar." },
+    { "id": "cobble_brogues", "name": "Cobble Brogues", "slot": "Shoes", "price": 3600, "color": "#6c4028", "accent": "#2c2018", "description": "Brown brogues that know every cobble in Motostoke." },
+    { "id": "challenge_backpack", "name": "Challenge Backpack", "slot": "Bag", "price": 4600, "color": "#7c3040", "accent": "#e8d8b8", "description": "A maroon backpack big enough for eight badges and a sandwich." },
+    // ...and Mesagoza's boutique by the plaza
+    { "id": "campo_hat", "name": "Campo Hat", "slot": "Hat", "price": 2600, "hat": "WideHat", "color": "#e4cc94", "accent": "#c0583c", "description": "A straw hat with a clay-red band, for an afternoon in the fields." },
+    { "id": "plaza_hat", "name": "Plaza Hat", "slot": "Hat", "price": 2800, "hat": "WideHat", "color": "#f4f0e4", "accent": "#6c7c3c", "description": "A white hat with an olive band, for a slow turn round the fountain." },
+    { "id": "vineyard_hat", "name": "Vineyard Hat", "slot": "Hat", "price": 2800, "hat": "WideHat", "color": "#b89c6c", "accent": "#6c3c6c", "description": "A wide hat with a band as dark as ripe grapes." },
+    { "id": "orange_grove_cap", "name": "Orange Grove Cap", "slot": "Hat", "price": 2000, "hat": "Cap", "color": "#ec8c30", "accent": "#f8f4e8", "description": "A cap as bright as the oranges on the market stalls." },
+    { "id": "azulejo_tee", "name": "Painted Tile Tee", "slot": "Top", "price": 2400, "color": "#f4f6fa", "accent": "#2c64b0", "shortSleeves": true, "stripes": true, "description": "White with blue stripes, after the painted tiles on Mesagoza's walls." },
+    { "id": "terracotta_tee", "name": "Terracotta Tee", "slot": "Top", "price": 2200, "color": "#cc6c48", "accent": "#f4e4d0", "shortSleeves": true, "description": "A tee the colour of the city's roofs." },
+    { "id": "olive_tee", "name": "Olive Tee", "slot": "Top", "price": 2200, "color": "#7c8840", "accent": "#f0ecd8", "shortSleeves": true, "description": "A tee in the dusty green of an olive leaf." },
+    { "id": "siesta_tee", "name": "Siesta Tee", "slot": "Top", "price": 2200, "color": "#f4dc8c", "accent": "#d88c3c", "shortSleeves": true, "description": "A pale yellow tee, soft enough to nap in." },
+    { "id": "saffron_shirt", "name": "Paella Shirt", "slot": "Top", "price": 3200, "color": "#e8a828", "accent": "#a03828", "description": "A golden shirt that dares you to eat something messy." },
+    { "id": "courtyard_shirt", "name": "Courtyard Shirt", "slot": "Top", "price": 3200, "color": "#f6f4ee", "accent": "#88a0b8", "description": "A cool white shirt for a hot courtyard." },
+    { "id": "plaza_trousers", "name": "Plaza Trousers", "slot": "Bottoms", "price": 2800, "color": "#c0a47c", "description": "Light tan trousers with a neat crease." },
+    { "id": "study_trousers", "name": "Study Trousers", "slot": "Bottoms", "price": 2800, "color": "#30385c", "description": "Navy trousers, smart enough for any classroom." },
+    { "id": "geranium_skirt", "name": "Geranium Skirt", "slot": "Bottoms", "price": 2800, "color": "#d03848", "skirt": true, "description": "A skirt as red as the pots on every balcony." },
+    { "id": "picnic_shorts", "name": "Picnic Shorts", "slot": "Bottoms", "price": 2000, "color": "#7c9cb8", "shorts": true, "description": "Faded blue shorts that don't mind grass stains." },
+    { "id": "rope_espadrilles", "name": "Rope Espadrilles", "slot": "Shoes", "price": 2600, "color": "#2c4c88", "accent": "#d8c090", "description": "Navy canvas on a sole of twisted rope." },
+    { "id": "arcade_loafers", "name": "Arcade Loafers", "slot": "Shoes", "price": 3400, "color": "#7c4c30", "accent": "#3c2820", "description": "Brown loafers that click nicely under the arcades." },
+    { "id": "stairway_sneakers", "name": "Stairway Sneakers", "slot": "Shoes", "price": 3000, "color": "#f0ece4", "accent": "#d86c3c", "description": "Springy sneakers for three hundred steps, twice a day." },
+    { "id": "student_backpack", "name": "Student Backpack", "slot": "Bag", "price": 4200, "color": "#c86030", "accent": "#3c3448", "description": "An orange backpack with room for every book and a snack." },
+
+    // Given or found in Galar (plan 47 · WD7c), on no counter
+    { "id": "shearers_beanie", "name": "Shearer's Beanie", "slot": "Hat", "price": 1000, "hat": "Beanie", "color": "#f0e8d8", "accent": "#a08060", "found": "galar", "description": "A cream beanie, knitted from the first wool of spring." },
+    { "id": "letter_bag", "name": "Letter Bag", "slot": "Bag", "price": 1000, "color": "#34507c", "accent": "#e0c060", "found": "galar", "description": "A postman's old bag. It still smells of paper." },
+    { "id": "hedgerow_trousers", "name": "Hedgerow Trousers", "slot": "Bottoms", "price": 1000, "color": "#587048", "found": "galar", "description": "Green trousers with a few snags from the hedge." },
+    { "id": "harvest_hat", "name": "Harvest Hat", "slot": "Hat", "price": 1000, "hat": "WideHat", "color": "#d8b868", "accent": "#8c3c2c", "found": "galar", "description": "A straw hat that has seen a good many harvests." },
+    { "id": "quayside_stripes", "name": "Quayside Stripes", "slot": "Top", "price": 1000, "color": "#f0f2f4", "accent": "#28406c", "stripes": true, "found": "galar", "description": "A sailor's long-sleeved top in navy and white." },
+    { "id": "hillside_boots", "name": "Stow-on-Side Shoes", "slot": "Shoes", "price": 1000, "color": "#8c6844", "accent": "#e0d0b0", "found": "galar", "description": "Dusty shoes broken in on the town's steep steps." },
+    { "id": "toadstool_skirt", "name": "Toadstool Skirt", "slot": "Bottoms", "price": 1000, "color": "#b85c9c", "skirt": true, "found": "galar", "description": "A skirt in the pink of a glowing toadstool." },
+    { "id": "back_alley_tee", "name": "Back Alley Tee", "slot": "Top", "price": 1000, "color": "#2c2834", "accent": "#e04c8c", "shortSleeves": true, "found": "galar", "description": "A black tee with a flash of pink, worn loud." },
+    { "id": "barley_shorts", "name": "Barley Shorts", "slot": "Bottoms", "price": 1000, "color": "#d0b070", "shorts": true, "found": "galar", "description": "Shorts as golden as the fields along Route 4." },
+    { "id": "lakeside_bow", "name": "Lakeside Bow", "slot": "Hat", "price": 1000, "hat": "Bow", "color": "#58a0d0", "accent": "#f0f8fc", "found": "galar", "description": "A pale blue bow, found by the water's edge." },
+    { "id": "nursery_headband", "name": "Nursery Headband", "slot": "Hat", "price": 1000, "hat": "Headband", "color": "#f0d060", "accent": "#6c9c5c", "found": "galar", "description": "A yellow headband that kept someone's hair out of an Egg's way." },
+    { "id": "dust_storm_cap", "name": "Dust Storm Cap", "slot": "Hat", "price": 1000, "hat": "Cap", "color": "#b08050", "accent": "#4c3828", "found": "galar", "description": "A sandy cap that the wind took from somebody else." },
+    { "id": "watchtower_backpack", "name": "Watchtower Backpack", "slot": "Bag", "price": 1000, "color": "#5c5c64", "accent": "#a8a8b0", "found": "galar", "description": "A stone-grey backpack left at the foot of the old tower." },
+    { "id": "ruins_shirt", "name": "Ruins Shirt", "slot": "Top", "price": 1000, "color": "#8c7458", "accent": "#d8c8a8", "found": "galar", "description": "A sturdy brown shirt for climbing over fallen stones." },
+    { "id": "stone_arch_sneakers", "name": "Stone Arch Sneakers", "slot": "Shoes", "price": 1000, "color": "#707888", "accent": "#d8dce4", "found": "galar", "description": "Grey sneakers, dry and sound under the arch." },
+    // ...and in Paldea
+    { "id": "line_dried_shirt", "name": "Line-Dried Shirt", "slot": "Top", "price": 1000, "color": "#e0ecf4", "accent": "#8cb0cc", "found": "paldea", "description": "A pale blue shirt that smells of sun and sea." },
+    { "id": "tidepool_bandana", "name": "Tide Pool Bandana", "slot": "Hat", "price": 1000, "hat": "Bandana", "color": "#2c8c94", "accent": "#f0f0e0", "found": "paldea", "description": "A sea-green bandana, tied the way fishermen tie it." },
+    { "id": "olive_picker_hat", "name": "Olive Picker's Hat", "slot": "Hat", "price": 1000, "hat": "WideHat", "color": "#c8b880", "accent": "#5c6c34", "found": "paldea", "description": "A wide hat that has shaded many olive harvests." },
+    { "id": "sunflower_bow", "name": "Sunflower Bow", "slot": "Hat", "price": 1000, "hat": "Bow", "color": "#f8c830", "accent": "#7c4c24", "found": "paldea", "description": "A big yellow bow, bright as Artazon's flower beds." },
+    { "id": "night_shift_trousers", "name": "Night Shift Trousers", "slot": "Bottoms", "price": 1000, "color": "#28304c", "found": "paldea", "description": "Dark blue trousers for working while the city glows." },
+    { "id": "auction_stripes", "name": "Auction Stripes", "slot": "Top", "price": 1000, "color": "#f4efe4", "accent": "#b83c34", "stripes": true, "found": "paldea", "description": "A red-striped top. Easy for an auctioneer to spot." },
+    { "id": "spirit_beanie", "name": "Spirit Beanie", "slot": "Hat", "price": 1000, "hat": "Beanie", "color": "#e8e8f4", "accent": "#7468a0", "found": "paldea", "description": "A ghost-white beanie. It's warm, if a little chilling." },
+    { "id": "pillar_sandals", "name": "Pillar Sandals", "slot": "Shoes", "price": 1000, "color": "#c8a878", "accent": "#6c5438", "found": "paldea", "description": "Plain leather sandals, a very old pattern." },
+    { "id": "beachcomber_shorts", "name": "Beachcomber Shorts", "slot": "Bottoms", "price": 1000, "color": "#58a8b0", "shorts": true, "found": "paldea", "description": "Sea-washed shorts, only a little sandy." },
+    { "id": "windmill_tee", "name": "Windmill Tee", "slot": "Top", "price": 1000, "color": "#f4f4ec", "accent": "#c84c3c", "shortSleeves": true, "found": "paldea", "description": "A white tee that billows like a mill's sails." },
+    { "id": "orchard_backpack", "name": "Orchard Backpack", "slot": "Bag", "price": 1000, "color": "#6c8c44", "accent": "#e8dcb0", "found": "paldea", "description": "A green backpack with a leaf still stuck to it." },
+    { "id": "mirage_sneakers", "name": "Mirage Sneakers", "slot": "Shoes", "price": 1000, "color": "#e4c088", "accent": "#a86840", "found": "paldea", "description": "Sand-coloured sneakers, hard to see until you step on them." },
+    { "id": "ore_dust_trousers", "name": "Ore Dust Trousers", "slot": "Bottoms", "price": 1000, "color": "#6c5c54", "found": "paldea", "description": "Heavy brown trousers with a glitter of ore in the seams." },
+    { "id": "bamboo_grove_skirt", "name": "Bamboo Grove Skirt", "slot": "Bottoms", "price": 1000, "color": "#5c9468", "skirt": true, "found": "paldea", "description": "A green skirt that rustles as you walk." },
+    { "id": "glacier_backpack", "name": "Glacier Backpack", "slot": "Bag", "price": 1000, "color": "#a8d0e4", "accent": "#4c6c8c", "found": "paldea", "description": "An ice-blue backpack, stiff with frost at the straps." }
   ],
   "boutiques": {
     // The clothing floors of the big stores (plan 47 · WD7a): Veilstone, Celadon, Goldenrod and Lilycove
@@ -368,7 +440,10 @@
     "mall_nine": [ "castelia_fedora", "spotlight_fedora", "nimbasa_visor", "skyline_visor", "ferris_cap", "subway_cap", "avenue_tee", "volt_tee", "runway_tee", "office_shirt", "harbour_stripes", "slate_trousers", "indigo_trousers", "stage_skirt", "sand_skirt", "street_shorts", "neon_sneakers", "commuter_sneakers", "castelia_satchel" ],
     "lumiose_couture": [ "boulevard_fedora", "noir_fedora", "garden_wide_hat", "navy_wide_hat", "noir_wide_hat", "prism_beret", "rouge_tee", "sailor_stripes", "cream_blouse", "noir_blouse", "parterre_tee", "noir_skirt", "cream_skirt", "rouge_skirt", "tailored_trousers", "linen_trousers", "patent_shoes", "rouge_shoes", "cream_backpack" ],
     "megamart_wear": [ "lagoon_sun_hat", "hibiscus_sun_hat", "reef_visor", "sunset_visor", "ring_bandana", "palm_bandana", "surfline_tee", "mango_tee", "plumeria_tee", "royal_tee", "lagoon_shorts", "sand_shorts", "coral_shorts", "hibiscus_skirt", "lagoon_skirt", "palm_sandals", "reef_sneakers", "beach_backpack" ],
-    "clothier": [ "camp_headband", "survey_headband", "crimson_headband", "reed_wide_hat", "sedge_wide_hat", "indigo_kerchief", "ochre_kerchief", "field_shirt", "indigo_shirt", "field_trousers", "indigo_trousers_hisui", "madder_skirt", "straw_sandals", "bundle_wrap" ]
+    "clothier": [ "camp_headband", "survey_headband", "crimson_headband", "reed_wide_hat", "sedge_wide_hat", "indigo_kerchief", "ochre_kerchief", "field_shirt", "indigo_shirt", "field_trousers", "indigo_trousers_hisui", "madder_skirt", "straw_sandals", "bundle_wrap" ],
+    // The open lands' (plan 47 · WD7c): Motostoke Outfitters and Mesagoza's boutique by the plaza
+    "motostoke": [ "fell_beanie", "boiler_beanie", "fog_beanie", "derby_cap", "turf_kit_tee", "tide_kit_tee", "furnace_kit_tee", "toadstool_kit_tee", "away_kit_tee", "cable_jumper", "heather_jumper", "tweed_trousers", "works_trousers", "claret_skirt", "pitch_shorts", "terrace_trainers", "cobble_brogues", "challenge_backpack" ],
+    "mesagoza": [ "campo_hat", "plaza_hat", "vineyard_hat", "orange_grove_cap", "azulejo_tee", "terracotta_tee", "olive_tee", "siesta_tee", "saffron_shirt", "courtyard_shirt", "plaza_trousers", "study_trousers", "geranium_skirt", "picnic_shorts", "rope_espadrilles", "arcade_loafers", "stairway_sneakers", "student_backpack" ]
   },
   // Where each boutique's garments are said to come from at home (plan 47 · WD7a): the home wardrobe's headings, in
   // this order. A garment in several is under the first; a dyed one follows its plain one; a found one is "found"
@@ -380,7 +455,9 @@
     { "id": "unova", "boutiques": [ "mall_nine" ] },
     { "id": "kalos", "boutiques": [ "lumiose", "lumiose_hats", "lumiose_couture" ] },
     { "id": "alola", "boutiques": [ "hauoli", "royal_avenue", "megamart_wear" ] },
-    { "id": "hisui", "boutiques": [ "clothier" ] }
+    { "id": "hisui", "boutiques": [ "clothier" ] },
+    { "id": "galar", "boutiques": [ "motostoke" ] },
+    { "id": "paldea", "boutiques": [ "mesagoza" ] }
   ],
   // The sets offered in the introduction (plan 11 · C10; style guide, "The new-game introduction"), after the look's
   // own clothes, which come first so that a press goes on as before. A set is garments of the list above, a slot left

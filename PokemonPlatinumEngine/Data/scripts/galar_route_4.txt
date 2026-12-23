@@ -1,0 +1,5 @@
+# A garment found (plan 47 · WD7c), in its ball: gone for good once picked up
+script WardrobeFindBarleyShorts
+  setflag FLAG_WD_FOUND_BARLEY_SHORTS
+  wardrobe find "barley_shorts"
+  end

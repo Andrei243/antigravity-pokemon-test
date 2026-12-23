@@ -58,3 +58,29 @@ label Roar
   objective paldeaBeach
   endscene
   end
+
+
+# A gift of clothes (plan 47 · WD7c), once; their own lines afterwards
+script WardrobeGiftLineDriedShirt
+  if flag FLAG_WD_GIFT_LINE_DRIED_SHIRT goto OwnLineDriedShirt
+  say "The wind brought me a shirt that's nobody's. I've asked at every door on the cape. It's yours, if it fits."
+  wardrobe give "line_dried_shirt"
+  setflag FLAG_WD_GIFT_LINE_DRIED_SHIRT
+  say "There. Dry, clean and not a crease in it."
+  end
+label OwnLineDriedShirt
+  sayown
+  end
+
+
+# A gift of clothes (plan 47 · WD7c), once; their own lines afterwards
+script WardrobeGiftTidepoolBandana
+  if flag FLAG_WD_GIFT_TIDEPOOL_BANDANA goto OwnTidepoolBandana
+  say "Going down to the cove? Cover your head, then. The spray gets into everything. I've a spare."
+  wardrobe give "tidepool_bandana"
+  setflag FLAG_WD_GIFT_TIDEPOOL_BANDANA
+  say "Knot at the back. No, further back. That's it."
+  end
+label OwnTidepoolBandana
+  sayown
+  end

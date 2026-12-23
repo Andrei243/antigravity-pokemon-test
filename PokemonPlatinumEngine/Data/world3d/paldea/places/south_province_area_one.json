@@ -61,6 +61,11 @@
     }
   ],
   "people": [
+    // A garment lying there in its ball (plan 47 · WD7c)
+    {
+      "name": "parcel_windmill_tee", "at": [18, 8, -250], "look": "ItemBall", "displayName": "Parcel",
+      "script": "WardrobeFindWindmillTee", "hiddenBy": "FLAG_WD_FOUND_WINDMILL_TEE"
+    },
     {
       "name": "student_lucia", "at": [-14, 8.0, -236], "yaw": 90, "trainer": "paldea_student_lucia",
       "lines": ["A new face! The treasure hunt hasn't even started and I've found a battle already!", "Okay, okay, you win. I'll find my treasure somewhere else."],

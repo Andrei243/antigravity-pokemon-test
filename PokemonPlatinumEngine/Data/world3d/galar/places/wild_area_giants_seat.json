@@ -36,5 +36,12 @@
       ],
       "density": 3, "cap": 6
     }
+  ],
+  "people": [
+    // A garment lying there in its ball (plan 47 · WD7c)
+    {
+      "name": "parcel_stone_arch_sneakers", "at": [-40, 4.25, -534], "look": "ItemBall", "displayName": "Parcel",
+      "script": "WardrobeFindStoneArchSneakers", "hiddenBy": "FLAG_WD_FOUND_STONE_ARCH_SNEAKERS"
+    }
   ]
 }

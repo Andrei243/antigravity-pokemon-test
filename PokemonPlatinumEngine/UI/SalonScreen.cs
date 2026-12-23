@@ -269,7 +269,7 @@ public sealed class SalonScreen
             if (Garment == null || Selected == null || ClothingDatabase.DyeOf(Selected) is not { } dye || !hasItem(dye.Berry)) return 0;
             if (wardrobe.Dye(Garment, Selected) is not { } dyed) return 0;
             BerryTaken = dye.Berry;
-            onNotification(Text.Of("salon.dyed", ("garment", ClothingDatabase.Get(dyed)!.Name)));
+            onNotification(Text.Of("salon.dyed", ("garment", ClothingDatabase.Get(dyed)!.DisplayName)));
             // Back to the garments, the cursor on the new one
             Step = DyeStep.Garment;
             Garment = null;
@@ -346,7 +346,7 @@ public sealed class SalonScreen
     public string NameOf(string? row)
     {
         if (row == null) return Text.Of("salon.own");
-        if (Dyeing) return Step == DyeStep.Garment ? ClothingDatabase.Get(row)?.Name ?? row : Text.Of($"salon.dye.{row}");
+        if (Dyeing) return Step == DyeStep.Garment ? ClothingDatabase.Get(row)?.DisplayName ?? row : Text.Of($"salon.dye.{row}");
         return Tab switch
         {
             SalonTab.Cut => Text.Of($"salon.cut.{row}"),

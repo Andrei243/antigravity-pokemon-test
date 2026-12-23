@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1942 | 1879 | 63 | 1 | 0 |
-| Scripts (`script:`) | 15514 | 14904 | 610 | 18 | 36 |
+| People of the hand-made maps (`map:`) | 1946 | 1883 | 63 | 1 | 0 |
+| Scripts (`script:`) | 15552 | 14942 | 610 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 25918 | 25203 | 715 | 23 | 36 |
+| **All** | 25960 | 25245 | 715 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -23,7 +23,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 |---|---|
 | a Pokémon's cry | 270 |
 | a question's answers | 1367 |
-| a sign | 1820 |
+| a sign | 1822 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 337 |
 | the game's own voice (text) | 2831 |
@@ -33,7 +33,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 - Named characters: 1100 voices (477 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
 - Archetypes in use: 256, with 773 voices to cast (V5).
-- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 463.
+- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 493.
 
 ## Lines by voice
 
@@ -41,14 +41,14 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 
 | Voice | Lines | Shown only |
 |---|---|---|
-| `look:gentleman (any)` | 1240 | 54 |
+| `look:gentleman (any)` | 1242 | 54 |
 | `rival` | 672 | 21 |
-| `look:clerk (any)` | 652 | 17 |
+| `look:clerk (any)` | 656 | 17 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 600 | 10 |
-| `look:lass (any)` | 585 | 22 |
+| `look:lass (any)` | 586 | 22 |
 | `look:youngster (any)` | 531 | 32 |
-| `@self` | 463 | 71 |
+| `@self` | 493 | 71 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
 | `look:scientist (any)` | 332 | 13 |
@@ -255,6 +255,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `shadow_triad` | 26 | 7 |
 | `captain_stern` | 25 | 0 |
 | `day_care_lady` | 25 | 3 |
+| `dyer` | 25 | 0 |
 | `emma` | 25 | 0 |
 | `gate_guard` | 25 | 0 |
 | `ghetsis` | 25 | 0 |
@@ -309,9 +310,9 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `tourist` | 22 | 0 |
 | `veyra` | 22 | 0 |
 | `cooltrainer` | 21 | 6 |
-| `dyer` | 21 | 0 |
 | `juan` | 21 | 0 |
 | `look:announcer (any)` | 21 | 12 |
+| `look:school_kid_f (any)` | 21 | 0 |
 | `manager` | 21 | 0 |
 | `zone_keeper` | 21 | 0 |
 | `bugsy` | 20 | 0 |
@@ -322,7 +323,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:pkmn_ranger (any)` | 20 | 0 |
 | `class:tuber (any)` | 20 | 0 |
 | `gladion` | 20 | 4 |
-| `look:school_kid_f (any)` | 20 | 0 |
 | `morty` | 20 | 0 |
 
 ## Casting problems

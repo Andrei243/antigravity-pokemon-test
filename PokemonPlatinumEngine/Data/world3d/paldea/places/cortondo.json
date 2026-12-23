@@ -36,7 +36,7 @@
   ],
   "people": [
     {
-      "name": "cortondo_farmer", "at": [-440, 12.0, -296], "yaw": 180, "look": "middle_aged_man", "displayName": "Farmer",
+      "name": "cortondo_farmer", "at": [-440, 12.0, -296], "yaw": 180, "look": "middle_aged_man", "displayName": "Farmer", "script": "WardrobeGiftOlivePickerHat",
       "lines": ["These groves have grown olives since before Mesagoza had walls. Katy bakes with the best of them."],
       "moves": "wander", "radius": 3
     },

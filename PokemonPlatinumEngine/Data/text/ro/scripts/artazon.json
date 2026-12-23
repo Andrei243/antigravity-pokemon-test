@@ -52,5 +52,23 @@
         "S-a rotit și a sărit înăuntru. Toți Sunflora au fost găsiți!"
       ]
     }
+  ],
+  "WardrobeGiftSunflowerBow": [
+    {
+      "en": [
+        "A visitor with nothing yellow on, in Artazon? We can't have that. I made this one for the flower fair."
+      ],
+      "text": [
+        "Un oaspete fără nimic galben, în Artazon? Nu se poate. Pe asta am făcut-o pentru târgul de flori."
+      ]
+    },
+    {
+      "en": [
+        "Now you're part of the garden!"
+      ],
+      "text": [
+        "Acum faci parte din grădină!"
+      ]
+    }
   ]
 }
