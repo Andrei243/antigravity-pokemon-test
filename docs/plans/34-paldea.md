@@ -125,7 +125,9 @@ Each session: the places built as plan 32's data and baked, their rooms as grid 
 - **Session 2, the tale** (built, "PD10, second session", below): the walk of the three boards with Kieran, the Festival of Masks at Kitakami Hall, the ogre and its den, the Loyal Three woken and beaten, the three masks taken back, Ogerpon's trial and catch, Kieran's last battle, the Kitakami Pokédex, and the rest of the list under "Left for session two" there.
 - Kitakami as a second open map, the school trip, Carmine and Kieran, the Loyal Three, Ogerpon and its masks, its Pokédex.
 
-### PD11 · The Indigo Disk (optional; 2 sessions)
+### PD11 · The Indigo Disk (optional; 2 sessions; the split decided 2026-12-23)
+- **Session 1, the land, the academy and the four**: Cyrano's invitation in Mesagoza's hall, Blueberry Academy's hall, classroom and League club room, the Terarium as Paldea's third open map with a folder and a bake of its own (the plaza, four biomes, two caves), its wild Pokémon, weather and trainers, Lacey's first battle and her tour, Kieran as Champion, and the BB League's four trials and battles, all two against two, up to the match agreed with Kieran.
+- **Session 2, the disk**: Kieran's championship match, Briar's way into Area Zero's Underdepths, Terapagos and its catch, the paradox Pokémon met there, Snacksworth and his legendaries, the Blueberry Pokédex (`laterDexes`, its words, its species check), the partners of every region and the club room's dues (the biomes' second stock), Tera crystals and species of ours in the Terarium's zones, its songs, the new cast's voices by ear, the playthrough bot's way and `profile`.
 - Blueberry Academy and the Terarium's four biomes, the BB League with its double battles, Kieran, Terapagos, Area Zero's Underdepths, Snacksworth's legendaries.
 
 ### PD12 · Mochi Mayhem (optional; 1 session)
