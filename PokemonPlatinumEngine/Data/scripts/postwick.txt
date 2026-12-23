@@ -57,3 +57,16 @@ label Wooloo
   objective galarWooloo
   endscene
   end
+
+
+# A gift of clothes (plan 47 · WD7c), once; their own lines afterwards
+script WardrobeGiftShearersBeanie
+  if flag FLAG_WD_GIFT_SHEARERS_BEANIE goto OwnShearersBeanie
+  say "We've more wool than we know what to do with! I knitted this over the winter. Go on, have it."
+  wardrobe give "shearers_beanie"
+  setflag FLAG_WD_GIFT_SHEARERS_BEANIE
+  say "It'll keep your ears warm all the way to Wyndon."
+  end
+label OwnShearersBeanie
+  sayown
+  end

@@ -24,7 +24,7 @@ internal static partial class ModernUi
 
     /// <summary>What a row of the wardrobe is called: the garment's name, or the look's own.</summary>
     public static string GarmentName(ClothingSlot slot, string? garment) =>
-        ClothingDatabase.Get(garment)?.Name ?? OwnName(slot);
+        ClothingDatabase.Get(garment)?.DisplayName ?? OwnName(slot);
 
     /// <summary>
     /// The wardrobe: the slots as tabs, the player's figure on the left in what the cursor is on, the slot's clothes
@@ -176,7 +176,7 @@ internal static partial class ModernUi
         float y = card.Y + 266;
         UiShapes.Fill(new Rectangle(x, y, room, 3), 1.5f, Rule);
         y += 28;
-        string text = garment?.Description is { Length: > 0 } d ? d
+        string text = garment?.DisplayDescription is { Length: > 0 } d ? d
             : Text.Of("outfits.ownDescription");
         foreach (var line in Wrap(text, room, 28))
         {
@@ -191,7 +191,7 @@ internal static partial class ModernUi
         Dim(sw, sh, (int)(150 * appear));
         var r = new Rectangle(sw / 2f - 520, sh / 2f - 180 + (1f - appear) * 60f, 1040, 360);
         Panel(r, 36);
-        UiFonts.Draw(Text.Of("outfits.buyQuestion", ("garment", garment.Name)), r.X + 56, r.Y + 44, 48, Ink, UiWeight.Black);
+        UiFonts.Draw(Text.Of("outfits.buyQuestion", ("garment", garment.DisplayName)), r.X + 56, r.Y + 44, 48, Ink, UiWeight.Black);
         float w = Money(r.X + 56, r.Y + 142, garment.Price, 40, Ink);
         UiFonts.DrawCentered(Text.Of("outfits.buyNote"), r.X + 56 + w + 16, r.Y + 142, 28, Muted, UiWeight.ExtraBold);
         const float gap = 32;

@@ -148,6 +148,7 @@ public sealed class OpenPersonFile
     [DataRequired] public string Name { get; set; } = "";
     [DataRequired] public double[] At { get; set; } = Array.Empty<double>();
     public double Yaw { get; set; }
+    /// <summary>A look of <c>characters.json</c>; or <c>ItemBall</c>, a ball lying there with something in it (plan 47 · WD7c), whose script and flag are its own.</summary>
     public string? Look { get; set; }
 
     public string? DisplayName { get; set; }
@@ -365,6 +366,12 @@ public static class OpenPlaceFiles
             if (s.Building is { } b) map.Add(new OpenBuilding(box, b.Kind, b.Town, b.Storeys, b.Faces, b.Sign));
         }
         foreach (var p in place.People) map.Add(PersonOf(key, p));
+        // What lies in a ball (plan 47 · WD7c): a person of the map to the scripts, as the grid's is, drawn as a monument
+        // that goes with their flag
+        foreach (var p in place.People.Where(p => p.Look == NPC.ItemBallType))
+            map.Add(new OpenMonument("ball:" + p.Name, OpenMonumentKind.ItemBall,
+                OpenBox.Metres("ball:" + p.Name, p.At[0] - 0.3, p.At[1], p.At[2] - 0.3, p.At[0] + 0.3, p.At[1] + 0.6, p.At[2] + 0.3), Direction.Down)
+                { HiddenBy = p.HiddenBy, ShownBy = p.ShownBy, Place = key });
         // Scenery (plan 32 · OW9): the trees standing one by one, then the groves'
         foreach (var t in place.Trees) map.Add(TreeOf(t));
         foreach (var g in place.Groves) map.Add(GroveOf(g));
@@ -587,6 +594,12 @@ public static class OpenPlaceFiles
             Name(p.Name, file, at + ".name");
             if (p.Name == "player") Fail(file, at + ".name", "'player' is the player in a script; someone else has a name of their own");
             Point(p.At, 3, file, at + ".at");
+            if (p.Look == NPC.ItemBallType)
+            {
+                if (p.Script is not { Length: > 0 }) Fail(file, at + ".script", "an item's ball starts the script that gives what is in it");
+                if (p.HiddenBy is not { Length: > 0 }) Fail(file, at + ".hiddenBy", "an item's ball is gone for good once picked up: it names the flag its script sets");
+                if (p.Trainer != null || p.Species != null || p.Moves != OpenPersonMoves.Still) Fail(file, at, "an item's ball is nobody: no trainer, no species, and it stays where it lies");
+            }
             if (p.Trainer is { Length: 0 }) Fail(file, at + ".trainer", "names a trainer of the data, or is left out");
             if (p.Sight is { } sight)
             {

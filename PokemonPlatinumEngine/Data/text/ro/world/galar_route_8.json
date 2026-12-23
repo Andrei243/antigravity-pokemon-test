@@ -1,5 +1,15 @@
 {
   "people": {
+    "parcel_ruins_shirt": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
+    },
     "route8_worker": {
       "dialog": {
         "en": [

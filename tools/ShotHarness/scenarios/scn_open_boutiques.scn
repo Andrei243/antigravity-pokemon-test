@@ -1,0 +1,64 @@
+# Plan 47 · WD7c: the open lands' boutiques and what is scattered over them: each shop's front, its door used, the room,
+# its counter open; a garment's ball on Galar's and Paldea's open maps, picked up and gone; a gift from someone met there
+newgame
+time day 2026-06-15
+at3 Galar motostoke_boutique_door
+look 180 16 16
+wait 3
+shot wd7c_0_motostoke_front
+at Motostoke_Boutique 8 9 up
+wait 2
+shot wd7c_1_motostoke_room
+at Motostoke_Boutique 3 6 up
+talk
+read
+wait 4
+shot wd7c_2_motostoke_counter
+newgame
+time day 2026-06-15
+at3 Paldea mesagoza_boutique_door
+look 180 16 16
+wait 3
+shot wd7c_3_mesagoza_front
+at Mesagoza_Boutique 6 11 up
+wait 2
+shot wd7c_4_mesagoza_room
+at Mesagoza_Boutique 4 6 left
+talk
+read
+wait 4
+shot wd7c_5_mesagoza_dyer
+newgame
+time day 2026-06-15
+at3 Galar 50 2.4 -212.6 180
+look 180 24 6
+wait 3
+shot wd7c_6_ball_route_2
+talk
+shot wd7c_7_ball_found
+read
+wait 1
+shot wd7c_8_ball_gone
+flag FLAG_WD_FOUND_LAKESIDE_BOW
+at3 Galar -94 6.1 -445 180
+look 180 20 7
+wait 3
+shot wd7c_9_ball_watchtower
+at3 Galar -40 4.3 -531 180
+look 180 20 7
+wait 3
+shot wd7c_10_ball_stone_arch
+at3 Paldea -648 12 -301 180
+look 180 20 8
+wait 3
+shot wd7c_11_ball_alfornada
+at3 Paldea -452 12 -517 180
+look 180 20 7
+wait 3
+shot wd7c_12_ball_desert
+at3 Galar 10 25.4 -920.6 180
+look 180 18 8
+wait 2
+talk
+wait 2
+shot wd7c_13_turffield_gift

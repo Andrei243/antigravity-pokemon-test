@@ -130,5 +130,23 @@
         "Doi eroi, doi Pokémoni, o sabie și un scut. Trebuie să mă gândesc. Mergi la Ballonlea, prin Glimwood Tangle. Îți scriu eu!"
       ]
     }
+  ],
+  "WardrobeGiftHillsideBoots": [
+    {
+      "en": [
+        "I bought these for the steps and they pinch. They've done one climb and no more. Do they fit you?"
+      ],
+      "text": [
+        "I-am luat pentru trepte și mă strâng. Au făcut un singur urcuș. Ție îți vin?"
+      ]
+    },
+    {
+      "en": [
+        "Perfect. Up you go, then, and down again, and up."
+      ],
+      "text": [
+        "Perfect. Atunci hai sus, și iar jos, și iar sus."
+      ]
+    }
   ]
 }

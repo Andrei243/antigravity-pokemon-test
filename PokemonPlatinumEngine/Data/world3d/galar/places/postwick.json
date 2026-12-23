@@ -115,7 +115,7 @@
       "lines": ["Your mum and I take turns hanging out the washing. Whoever's first gets the sunny end of the line."]
     },
     {
-      "name": "postwick_farmhand", "at": [46, 0.6, -6], "yaw": 270, "look": "shepherdess", "displayName": "Farmhand",
+      "name": "postwick_farmhand", "at": [46, 0.6, -6], "yaw": 270, "look": "shepherdess", "displayName": "Farmhand", "script": "WardrobeGiftShearersBeanie",
       "lines": ["We shear in the spring and the barn's full of wool till autumn. You can smell it from the lane on warm days."],
       "moves": "wander", "radius": 4
     },

@@ -1192,7 +1192,7 @@ public sealed partial class ScriptRunner
                 host.Fanfare(MusicRole.FanfareKeyItem);
                 host.Say(null, new List<string>
                 {
-                    Text.Of(i.Name == "find" ? "outfits.foundOne" : "outfits.receivedOne", ("garment", garment.Name)),
+                    Text.Of(i.Name == "find" ? "outfits.foundOne" : "outfits.receivedOne", ("garment", garment.DisplayName)),
                     Text.Of("outfits.keptAtHome")
                 });
                 break;

@@ -144,5 +144,41 @@
         "Iar eu vă aștept pe amândoi la academie. Mesagoza e la nord, după Los Platos. Drum bun."
       ]
     }
+  ],
+  "WardrobeGiftLineDriedShirt": [
+    {
+      "en": [
+        "The wind brought me a shirt that's nobody's. I've asked at every door on the cape. It's yours, if it fits."
+      ],
+      "text": [
+        "Vântul mi-a adus o bluză care nu e a nimănui. Am întrebat la fiecare ușă de pe cap. E a ta, dacă îți vine."
+      ]
+    },
+    {
+      "en": [
+        "There. Dry, clean and not a crease in it."
+      ],
+      "text": [
+        "Gata. Uscată, curată și fără nicio cută."
+      ]
+    }
+  ],
+  "WardrobeGiftTidepoolBandana": [
+    {
+      "en": [
+        "Going down to the cove? Cover your head, then. The spray gets into everything. I've a spare."
+      ],
+      "text": [
+        "Cobori în golfuleț? Atunci acoperă-ți capul. Stropii intră peste tot. Am una în plus."
+      ]
+    },
+    {
+      "en": [
+        "Knot at the back. No, further back. That's it."
+      ],
+      "text": [
+        "Nodul la spate. Nu, mai la spate. Așa."
+      ]
+    }
   ]
 }

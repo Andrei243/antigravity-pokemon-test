@@ -506,6 +506,10 @@ public enum HallStyle
     StoreBrass,
     /// <summary>Lilycove's sea blue and white: white and pale blue tiles in a wave border, a white wall over sea blue.</summary>
     StoreSea,
+    /// <summary>Motostoke's wool and iron (plan 47 · WD7c): broad oak boards, a wall of bottle green in a windowpane check over mahogany, brass.</summary>
+    StoreWool,
+    /// <summary>Mesagoza's whitewash and clay (plan 47 · WD7c): terracotta tiles with a blue one where four meet, a white wall over blue painted tiles.</summary>
+    StoreClay,
     /// <summary>
     /// The rooms of Carpathia's League in Voioasa's palace (plan 46 · CP26; style guide, "The palace's rooms"), each a look
     /// of its own that wins over the type its battle stage is themed on: the hall's red damask and carved stone.

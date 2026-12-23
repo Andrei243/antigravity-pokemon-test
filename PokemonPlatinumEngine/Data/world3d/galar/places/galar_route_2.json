@@ -57,6 +57,11 @@
     { "name": "the professor's house", "min": [64, 2, -274], "max": [80, 8, -264], "building": { "kind": "house", "town": "galar", "storeys": 2 } }
   ],
   "people": [
+    // A garment lying there in its ball (plan 47 · WD7c)
+    {
+      "name": "parcel_lakeside_bow", "at": [50, 2.39, -214], "look": "ItemBall", "displayName": "Parcel",
+      "script": "WardrobeFindLakesideBow", "hiddenBy": "FLAG_WD_FOUND_LAKESIDE_BOW"
+    },
     {
       "name": "youngster_alfie", "at": [74, 2.3, -180], "yaw": 270, "trainer": "galar_youngster_alfie",
       "lines": ["You've got a Pokémon! So have I. That means we battle, that's the rule!", "Fair enough. You and your Pokémon are better friends than we are, for now."],

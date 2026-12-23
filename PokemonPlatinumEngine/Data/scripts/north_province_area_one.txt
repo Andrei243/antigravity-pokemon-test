@@ -56,3 +56,10 @@ script Voice
 label Turo
   speaker "Professor Turo"
   return
+
+
+# A garment found (plan 47 · WD7c), in its ball: gone for good once picked up
+script WardrobeFindBambooGroveSkirt
+  setflag FLAG_WD_FOUND_BAMBOO_GROVE_SKIRT
+  wardrobe find "bamboo_grove_skirt"
+  end

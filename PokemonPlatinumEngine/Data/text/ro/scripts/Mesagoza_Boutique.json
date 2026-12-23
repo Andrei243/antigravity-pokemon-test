@@ -1,0 +1,70 @@
+{
+  "Clerk": [
+    {
+      "en": [
+        "Clerk"
+      ],
+      "text": [
+        "Vânzătoarea"
+      ]
+    },
+    {
+      "en": [
+        "Welcome! Something light for the plaza, or something smart for class? We have both. Have a look."
+      ],
+      "text": [
+        "Bun venit! Ceva lejer pentru piață sau ceva elegant pentru ore? Avem de toate. Uită-te în voie."
+      ]
+    },
+    {
+      "en": [
+        "Clerk"
+      ],
+      "text": [
+        "Vânzătoarea"
+      ]
+    },
+    {
+      "en": [
+        "Lovely. Now go and be seen in it. That's what the plaza is for."
+      ],
+      "text": [
+        "Minunat. Acum du-te să te vadă lumea. De asta există piața."
+      ]
+    }
+  ],
+  "Dyer": [
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitoarea"
+      ]
+    },
+    {
+      "en": [
+        "Clay red, tile blue, any colour under the sun. A garment and its berry, and I'll do the rest."
+      ],
+      "text": [
+        "Roșu ca lutul, albastru ca faianța, orice culoare de sub soare. O haină și Boaba ei, iar restul îl fac eu."
+      ]
+    },
+    {
+      "en": [
+        "Dyer"
+      ],
+      "text": [
+        "Vopsitoarea"
+      ]
+    },
+    {
+      "en": [
+        "There. Hang it on a balcony for an hour and it's yours for good."
+      ],
+      "text": [
+        "Gata. Las-o o oră pe un balcon și rămâne așa pentru totdeauna."
+      ]
+    }
+  ]
+}

@@ -218,5 +218,41 @@
         "Casa ei e la capătul Drumului 2, la est de oraș, lângă lacul cel mare. Hai să ne întrecem până acolo!"
       ]
     }
+  ],
+  "WardrobeGiftLetterBag": [
+    {
+      "en": [
+        "New round, new bag! My old one's still sound, mind. You look like you've places to carry things to."
+      ],
+      "text": [
+        "Traseu nou, geantă nouă! Dar cea veche e încă bună. Pari să ai de dus lucruri prin multe locuri."
+      ]
+    },
+    {
+      "en": [
+        "Twenty years of letters, and never a one lost."
+      ],
+      "text": [
+        "Douăzeci de ani de scrisori și n-am pierdut niciuna."
+      ]
+    }
+  ],
+  "WardrobeGiftHedgerowTrousers": [
+    {
+      "en": [
+        "The hedge had another go at my trousers. I keep a spare pair, and they're too long for me. Want them?"
+      ],
+      "text": [
+        "Gardul viu mi-a prins iar pantalonii. Am o pereche de rezervă, dar îmi e prea lungă. O vrei?"
+      ]
+    },
+    {
+      "en": [
+        "Mind the thorns. They've got a taste for that cloth."
+      ],
+      "text": [
+        "Atenție la spini. Au prins gust de pânza aia."
+      ]
+    }
   ]
 }

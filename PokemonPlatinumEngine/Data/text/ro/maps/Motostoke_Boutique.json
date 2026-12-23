@@ -1,0 +1,78 @@
+{
+  "displayName": {
+    "en": [
+      "Motostoke Outfitters"
+    ],
+    "text": [
+      "Croitoria Motostoke"
+    ]
+  },
+  "people": {
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzătoarea"
+        ]
+      }
+    },
+    "dyer": {
+      "name": {
+        "en": [
+          "Dyer"
+        ],
+        "text": [
+          "Vopsitoarea"
+        ]
+      }
+    },
+    "shopper": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Cumpărătoarea"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I've bought a tee for every stadium. I'm not fickle, I'm thorough!"
+        ],
+        "text": [
+          "Am cumpărat câte un tricou pentru fiecare stadion. Nu sunt nestatornică, sunt temeinică!"
+        ]
+      }
+    },
+    "shopper_2": {
+      "name": {
+        "en": [
+          "Gentleman"
+        ],
+        "text": [
+          "Domnul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A good jumper lasts thirty years. I'm only here to have the elbows matched."
+        ],
+        "text": [
+          "Un pulover bun ține treizeci de ani. Am venit doar să-i potrivesc coatele."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "10,2": {
+      "en": [
+        "Motostoke Outfitters: Galar's wool, Galar's colours."
+      ],
+      "text": [
+        "Croitoria Motostoke: lâna Galarului, culorile Galarului."
+      ]
+    }
+  }
+}

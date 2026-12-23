@@ -38,3 +38,16 @@ script Mural
   objective galarOpal
   endscene
   end
+
+
+# A gift of clothes (plan 47 · WD7c), once; their own lines afterwards
+script WardrobeGiftHillsideBoots
+  if flag FLAG_WD_GIFT_HILLSIDE_BOOTS goto OwnHillsideBoots
+  say "I bought these for the steps and they pinch. They've done one climb and no more. Do they fit you?"
+  wardrobe give "hillside_boots"
+  setflag FLAG_WD_GIFT_HILLSIDE_BOOTS
+  say "Perfect. Up you go, then, and down again, and up."
+  end
+label OwnHillsideBoots
+  sayown
+  end

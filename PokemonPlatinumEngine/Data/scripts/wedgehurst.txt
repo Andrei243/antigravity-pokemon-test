@@ -90,3 +90,29 @@ label Way
   objective galarMagnolia
   endscene
   end
+
+
+# A gift of clothes (plan 47 · WD7c), once; their own lines afterwards
+script WardrobeGiftLetterBag
+  if flag FLAG_WD_GIFT_LETTER_BAG goto OwnLetterBag
+  say "New round, new bag! My old one's still sound, mind. You look like you've places to carry things to."
+  wardrobe give "letter_bag"
+  setflag FLAG_WD_GIFT_LETTER_BAG
+  say "Twenty years of letters, and never a one lost."
+  end
+label OwnLetterBag
+  sayown
+  end
+
+
+# A gift of clothes (plan 47 · WD7c), once; their own lines afterwards
+script WardrobeGiftHedgerowTrousers
+  if flag FLAG_WD_GIFT_HEDGEROW_TROUSERS goto OwnHedgerowTrousers
+  say "The hedge had another go at my trousers. I keep a spare pair, and they're too long for me. Want them?"
+  wardrobe give "hedgerow_trousers"
+  setflag FLAG_WD_GIFT_HEDGEROW_TROUSERS
+  say "Mind the thorns. They've got a taste for that cloth."
+  end
+label OwnHedgerowTrousers
+  sayown
+  end

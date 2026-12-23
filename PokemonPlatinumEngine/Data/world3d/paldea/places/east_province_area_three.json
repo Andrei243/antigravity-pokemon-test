@@ -35,6 +35,11 @@
     }
   ],
   "people": [
+    // A garment lying there in its ball (plan 47 · WD7c)
+    {
+      "name": "parcel_ore_dust_trousers", "at": [448, 12, -880], "look": "ItemBall", "displayName": "Parcel",
+      "script": "WardrobeFindOreDustTrousers", "hiddenBy": "FLAG_WD_FOUND_ORE_DUST_TROUSERS"
+    },
     {
       "name": "student_ines", "at": [486, 12.0, -872], "yaw": 270, "trainer": "paldea_student_ines",
       "lines": ["The road north goes all the way to Montenevera. Prove you can make it!", "You'll make it. I'll be here, catching my breath."],

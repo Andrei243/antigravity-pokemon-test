@@ -1,0 +1,237 @@
+{
+  "name": "Motostoke_Boutique",
+  "displayName": "Motostoke Outfitters",
+  "bgmTrack": "galar/wedgehurst",
+  "interior": "PokeMart",
+  "trees": "Round",
+  "hall": "StoreWool",
+  "width": 17,
+  "height": 12,
+  "ground": [
+    "#################",
+    "#################",
+    "#################",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "########D########"
+  ],
+  "solid": [
+    "#################",
+    "#################",
+    "#################",
+    "#....#......#...#",
+    "#....#........###",
+    "#####........#..#",
+    "#.....#...#..#..#",
+    "#.##.........#..#",
+    "#....##...##..###",
+    "#.#.............#",
+    "##.............##",
+    "########.########"
+  ],
+  "behaviours": [
+    { "x": 1, "y": 5, "width": 4, "depth": 1, "behaviour": "Counter" },
+    { "x": 13, "y": 5, "width": 1, "depth": 3, "behaviour": "Counter" }
+  ],
+  "props": [
+    {
+      "type": "FoldedShelf",
+      "x": 1,
+      "y": 2,
+      "width": 3,
+      "depth": 1
+    },
+    {
+      "type": "FoldedShelf",
+      "x": 6,
+      "y": 2,
+      "width": 3,
+      "depth": 1
+    },
+    {
+      "type": "FoldedShelf",
+      "x": 12,
+      "y": 2,
+      "width": 3,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 5,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "HatStand",
+      "x": 5,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "HatStand",
+      "x": 12,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Mannequin",
+      "x": 6,
+      "y": 6,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Mannequin",
+      "x": 10,
+      "y": 6,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 14,
+      "y": 4,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 2,
+      "y": 7,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 5,
+      "y": 8,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 10,
+      "y": 8,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "ShoeDisplay",
+      "x": 14,
+      "y": 8,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "ShoeDisplay",
+      "x": 2,
+      "y": 9,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 15,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 1,
+      "y": 5,
+      "width": 4,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 13,
+      "y": 5,
+      "width": 1,
+      "depth": 3
+    },
+    {
+      "type": "Rug",
+      "x": 8,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 8,
+      "sourceY": 11,
+      "targetMap": "Galar",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [
+    {
+      "x": 10,
+      "y": 2,
+      "text": "Motostoke Outfitters: Galar's wool, Galar's colours."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "clerk",
+      "name": "Clerk",
+      "npcType": "Clerk",
+      "x": 3,
+      "y": 4,
+      "facing": "Down",
+      "script": "Clerk"
+    },
+    {
+      "id": "dyer",
+      "name": "Dyer",
+      "npcType": "Lady",
+      "x": 14,
+      "y": 6,
+      "facing": "Left",
+      "script": "Dyer"
+    },
+    {
+      "id": "shopper",
+      "name": "Shopper",
+      "npcType": "Lass",
+      "x": 8,
+      "y": 5,
+      "facing": "Up",
+      "dialog": [
+        "I've bought a tee for every stadium. I'm not fickle, I'm thorough!"
+      ]
+    },
+    {
+      "id": "shopper_2",
+      "name": "Gentleman",
+      "npcType": "Gentleman",
+      "x": 4,
+      "y": 9,
+      "facing": "Right",
+      "dialog": [
+        "A good jumper lasts thirty years. I'm only here to have the elbows matched."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

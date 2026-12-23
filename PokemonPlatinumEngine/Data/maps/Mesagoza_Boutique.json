@@ -1,0 +1,248 @@
+{
+  "name": "Mesagoza_Boutique",
+  "displayName": "Mesagoza Boutique",
+  "bgmTrack": "paldea/mesagoza",
+  "interior": "PokeMart",
+  "trees": "Round",
+  "hall": "StoreClay",
+  "width": 14,
+  "height": 14,
+  "ground": [
+    "##############",
+    "##############",
+    "##############",
+    "#____________#",
+    "#____________#",
+    "#____________#",
+    "#____________#",
+    "#____________#",
+    "#____________#",
+    "#____________#",
+    "#____________#",
+    "#____________#",
+    "#____________#",
+    "######D#######"
+  ],
+  "solid": [
+    "##############",
+    "##############",
+    "##############",
+    "#.......#....#",
+    "###.....#....#",
+    "#..#.#...#####",
+    "#..#.........#",
+    "#..#........##",
+    "###..#..##...#",
+    "#............#",
+    "#...#....##.##",
+    "#.##.........#",
+    "##..........##",
+    "######.#######"
+  ],
+  "behaviours": [
+    { "x": 9, "y": 5, "width": 4, "depth": 1, "behaviour": "Counter" },
+    { "x": 3, "y": 5, "width": 1, "depth": 3, "behaviour": "Counter" }
+  ],
+  "props": [
+    {
+      "type": "FoldedShelf",
+      "x": 1,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "FoldedShelf",
+      "x": 5,
+      "y": 2,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "FoldedShelf",
+      "x": 9,
+      "y": 2,
+      "width": 3,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 8,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Mannequin",
+      "x": 8,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 1,
+      "y": 4,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "ShoeDisplay",
+      "x": 1,
+      "y": 8,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "HatStand",
+      "x": 5,
+      "y": 5,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 8,
+      "y": 8,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Mannequin",
+      "x": 4,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 9,
+      "y": 10,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "HatStand",
+      "x": 12,
+      "y": 10,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ShoeDisplay",
+      "x": 12,
+      "y": 7,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "GarmentRail",
+      "x": 2,
+      "y": 11,
+      "width": 2,
+      "depth": 1
+    },
+    {
+      "type": "Mannequin",
+      "x": 5,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 1,
+      "y": 12,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Plant",
+      "x": 12,
+      "y": 12,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 9,
+      "y": 5,
+      "width": 4,
+      "depth": 1
+    },
+    {
+      "type": "Counter",
+      "x": 3,
+      "y": 5,
+      "width": 1,
+      "depth": 3
+    },
+    {
+      "type": "Rug",
+      "x": 6,
+      "y": 12,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 6,
+      "sourceY": 13,
+      "targetMap": "Paldea",
+      "targetX": 0,
+      "targetY": 0,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [
+    {
+      "x": 4,
+      "y": 2,
+      "text": "Mesagoza Boutique: something for class, something for the plaza."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "clerk",
+      "name": "Clerk",
+      "npcType": "Clerk",
+      "x": 10,
+      "y": 4,
+      "facing": "Down",
+      "script": "Clerk"
+    },
+    {
+      "id": "dyer",
+      "name": "Dyer",
+      "npcType": "Lady",
+      "x": 2,
+      "y": 6,
+      "facing": "Right",
+      "script": "Dyer"
+    },
+    {
+      "id": "shopper",
+      "name": "Student",
+      "npcType": "school_kid_f",
+      "x": 7,
+      "y": 9,
+      "facing": "Right",
+      "dialog": [
+        "I've one free afternoon and three essays. So, naturally, I'm here."
+      ]
+    },
+    {
+      "id": "shopper_2",
+      "name": "Shopper",
+      "npcType": "Lady",
+      "x": 7,
+      "y": 6,
+      "facing": "Down",
+      "dialog": [
+        "The plaza at sundown is the best show in Paldea. One must dress for it."
+      ]
+    }
+  ],
+  "wildEncounters": []
+}

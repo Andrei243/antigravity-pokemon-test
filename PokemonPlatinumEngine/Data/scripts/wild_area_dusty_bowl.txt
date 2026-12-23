@@ -7,3 +7,10 @@ script DenDusty1
   raid den "dusty_1"
   call GalarDen
   end
+
+
+# A garment found (plan 47 · WD7c), in its ball: gone for good once picked up
+script WardrobeFindDustStormCap
+  setflag FLAG_WD_FOUND_DUST_STORM_CAP
+  wardrobe find "dust_storm_cap"
+  end

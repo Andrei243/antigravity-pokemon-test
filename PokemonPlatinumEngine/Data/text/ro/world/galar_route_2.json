@@ -1,5 +1,15 @@
 {
   "people": {
+    "parcel_lakeside_bow": {
+      "name": {
+        "en": [
+          "Parcel"
+        ],
+        "text": [
+          "Colet"
+        ]
+      }
+    },
     "youngster_alfie": {
       "dialog": {
         "en": [

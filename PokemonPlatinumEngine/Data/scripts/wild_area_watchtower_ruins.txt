@@ -6,3 +6,10 @@ script DenRuins1
   raid den "ruins_1"
   call GalarDen
   end
+
+
+# A garment found (plan 47 · WD7c), in its ball: gone for good once picked up
+script WardrobeFindWatchtowerBackpack
+  setflag FLAG_WD_FOUND_WATCHTOWER_BACKPACK
+  wardrobe find "watchtower_backpack"
+  end

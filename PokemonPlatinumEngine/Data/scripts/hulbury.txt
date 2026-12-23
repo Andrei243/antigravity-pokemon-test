@@ -10,3 +10,16 @@ script MineTwoShut
   say "Galar Mine No. 2 leads back to Motostoke and Kabu's gym. Win Nessa's Water Badge first, then it's all yours!"
   walkto player galar_mine_2_back
   end
+
+
+# A gift of clothes (plan 47 · WD7c), once; their own lines afterwards
+script WardrobeGiftQuaysideStripes
+  if flag FLAG_WD_GIFT_QUAYSIDE_STRIPES goto OwnQuaysideStripes
+  say "We're sent a new top every season, and I've a locker full of them. Here, one for the crew's newest hand!"
+  wardrobe give "quayside_stripes"
+  setflag FLAG_WD_GIFT_QUAYSIDE_STRIPES
+  say "Stripes suit you. Shame about the sea legs."
+  end
+label OwnQuaysideStripes
+  sayown
+  end
