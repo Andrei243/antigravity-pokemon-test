@@ -1,219 +1,177 @@
-# Ciobipup sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Ciobipup (Carpathia No. 10021) sculpted from nothing on the skeleton and clips of the game's own export of it:
 #   blender --background --factory-startup --python sculpts/ciobipup.py -- <the export's Ciobipup.glb> <out.glb>
-# Carpathia No. 10021 (plan 46), the project's own design: docs/art/reference/gemini/carpathia/10021-Ciobipup.jpg and
-# CP-dex-1-plateau.md, "21. Ciobipup: a shepherd's puppy". From the picture: a fluffy white puppy in a play bow, its
-# forelegs stretched out low in front with big round cream paws, its rump and hind legs up; a big round head (some two
-# fifths of its height) with a fluffy crown and cheeks, a short muzzle, a round black nose and an open smile with a pink
-# tongue; dark grey patches round both eyes, the eyes large and dark with glints; floppy cream ears hanging beside the
-# face; a twisted red and white woollen cord round its neck with a red tassel bound in white at the throat; a great
-# fluffy tail curled up over its back like a snail's shell, as large as the head, a cream swirl at its middle.
-# Written to be grown from: mioritar.py takes its cord, tassel, eyes, tufts and tail from here.
+# From its picture (docs/art/reference/gemini/carpathia/10021-Ciobipup.jpg) and its brief (CP-dex-1-plateau.md, 21): a
+# shepherd's puppy in a play bow, its elbows and great soft paws flat on the ground and its rump in the air; a round white
+# head held up, dark uneven patches about bright black eyes, a black nose and an open laughing mouth; ears that hang,
+# cream going to buff; shaggy thighs over cream legs; a cord of red and white wool with its tassel; and over its back a
+# plume of a tail as big as its head, curled round on itself like a wave.
+#
+# The coat is smooth on purpose: on a white body the game's outline draws every lock laid on it, so the fur is points on
+# the outline that are one with the skin (lynkit.py's tuft). The cord is motanor.py's.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, lathe, srgb, inside, unit, eye_look, polygon, args, outward, sibling
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, lathe, srgb, inside, smoothstep, tri, unit, spline, outward, sibling, args
 
-WHITE, CREAM, SHADE = "#F4F0E6", "#E6D7B8", "#D9CDB6"
-PATCH, NOSE, MOUTH, TONGUE = "#3C3C42", "#1C1A1E", "#7A2A30", "#E8868E"
-IRIS, PUPIL, GLINT, INK = "#5A3A26", "#141012", "#FFFFFF", "#EDE6D6"
-RED, CORDW = "#C8303A", "#F6F4F0"
+ly, mo, sp = sibling("lynkit"), sibling("motanor"), sibling("speleurs")
+lu, f_, mu, ie = ly.lu, ly.f_, ly.mu, ly.ie
+Fur, Frame, loft, lick, mix, tint = ly.Fur, ly.Frame, ly.loft, ly.lick, ly.mix, ly.tint
 
+COAT, SHADE, DEEP, CREAM = "#EDE8DC", "#CDC1B4", "#AD9C90", "#EAD8BA"
+EAR, EARD, PATCH, NOSE, INK = "#E6D2AE", "#C6AE8E", "#4B4843", "#23211F", "#1C1818"
+MOUTH, TONGUE, RED, WOOL, LINE = "#6A2E2C", "#DE8C80", "#C8423C", "#F0EADD", "#A08C78"
 
-# --- shared by the line -----------------------------------------------------------------------------------------------
-def tuft(k, name, base, d, length, r, col, bone, flat=(0, 1, 0), f=0.5, fuse=True, tip=0.12):
-    """A pointed tuft of fur: a blade from base along d, r thick at its root, flattened across `flat`."""
-    base = np.array(base, float)
-    d = unit(*d)
-    fl = np.array(flat, float); fl = fl - d * (fl @ d)
-    if np.linalg.norm(fl) < 1e-3:
-        fl = np.cross(d, (1.0, 0, 0))
-    k.add(name, blade([base, base + d * length * 0.5, base + d * length], [r, r * 0.62 + r * tip * 0.3, r * tip], fl, f), col,
-          bone, fuse=fuse)
-
-
-def ring_frame(axis):
-    a = unit(*axis)
-    e1 = np.array([1.0, 0, 0]) - a * a[0]; e1 /= np.linalg.norm(e1)
-    e2 = np.cross(a, e1)
-    return a, e1, e2
+# Skeleton: body (0, 0.03, 0.25), tail (0, 0.19, 0.33), head (0, -0.14, 0.24), ears (+-0.09, -0.18, 0.36), forelegs
+# (+-0.07, -0.1, 0.17), hind legs (+-0.08, 0.14, 0.26).
+VOXEL, SMOOTH, YAW = 0.0056, 4, -10
+U, SIDE = 0.0008, unit(0.68, 0.73, 0)
+# the tail on the picture, the way it is wound: px, py, half its width
+TAIL = [(706, 440, 48), (784, 406, 62), (806, 316, 74), (764, 232, 84), (672, 204, 88), (594, 248, 86), (584, 326, 74), (636, 368, 56), (696, 348, 40), (716, 306, 25), (690, 286, 8)]
 
 
-def cord(k, c, axis, R, r, n, bone, prefix="cord", cols=(RED, CORDW)):
-    """A twisted woollen cord round a neck: n short beads round a ring, each turned across it, red and white in turn."""
-    a, e1, e2 = ring_frame(axis)
-    c = np.array(c, float)
-    for i in range(n):
-        th = 2 * math.pi * i / n
-        p = c + R * (math.cos(th) * e1 + math.sin(th) * e2)
-        tan = -math.sin(th) * e1 + math.cos(th) * e2
-        d = unit(*(tan * 0.75 + a * 0.66))           # the twist
-        side = np.cross(d, p - c); side /= np.linalg.norm(side)
-        V, F = ell((0, 0, 0), (r, r, r * 2.1), sub=2)
-        M = np.stack([side, np.cross(d, side), d], axis=1)
-        k.add(f"{prefix}{i}", outward((V @ M.T + p, F)), cols[i % 2], bone, fuse=False, surface="cloth")
-    return a, e1, e2
+def add_body(k, T):
+    T.add("trunk", loft([(p, w, a, b) for p, w, a, b in (((0, -0.185, 0.142), 0.075, 0.066, 0.07), ((0, -0.13, 0.152), 0.098, 0.088, 0.1), ((0, -0.05, 0.182), 0.106, 0.1, 0.112), ((0, 0.04, 0.214), 0.102, 0.098, 0.11),
+                                                          ((0, 0.12, 0.236), 0.102, 0.1, 0.104), ((0, 0.17, 0.246), 0.098, 0.096, 0.094), ((0, 0.205, 0.246), 0.082, 0.078, 0.078))], (0, 0, 1), seg=28), COAT, "body")
+    T.add("neck", tube([(0, -0.13, 0.2), (0, -0.185, 0.235)], [0.088, 0.08]), COAT, "head")
+    for s, side, dy in ((1, "R", -0.012), (-1, "L", 0.014)):
+        # the forelegs lie along the ground from the elbow
+        T.add(f"shoulder{side}", ell((0.082 * s, -0.095, 0.125), (0.052, 0.085, 0.082), rot=(24, 0, 0)), COAT, f"leg{side}")
+        T.add(f"fore{side}", loft([((0.102 * s, -0.07, 0.066), 0.045, 0.05, 0.05), ((0.108 * s, -0.13, 0.052), 0.045, 0.046, 0.044), ((0.11 * s, -0.2 + dy * 0.6, 0.044), 0.041, 0.04, 0.036), ((0.11 * s, -0.245 + dy, 0.042), 0.042, 0.039, 0.034)], (0, 0, 1)), COAT, f"leg{side}")
+        T.paw(f"f{side}", (0.111 * s, -0.272 + dy, 0), 0.104, 0.112, 0.07, CREAM, LINE, f"leg{side}", yaw=7 * s)
+    for s, side, dy in ((1, "R", 0.0), (-1, "L", -0.035)):
+        T.limb(f"hind{side}", s, [((0.055, 0.13, 0.26), 0.058, 0.08, 0.075), ((0.076, 0.13 + dy * 0.3, 0.205), 0.06, 0.08, 0.076), ((0.084, 0.13 + dy * 0.6, 0.152), 0.055, 0.064, 0.066), ((0.086, 0.146 + dy * 0.9, 0.108), 0.044, 0.046, 0.05),
+                                  ((0.086, 0.162 + dy, 0.075), 0.041, 0.041, 0.043), ((0.086, 0.162 + dy, 0.042), 0.042, 0.041, 0.04)], COAT, f"hind{side}")
+        T.paw(f"h{side}", (0.088 * s, 0.142 + dy, 0), 0.1, 0.106, 0.066, CREAM, LINE, f"hind{side}", yaw=5 * s)
+        # the shaggy hem of the thigh, before and behind, and the elbow's
+        for i, (x, y, z, d, L, w) in enumerate(((0.098, 0.082, 0.146, (0.05, -0.1, -1), 0.036, 0.03), (0.112, 0.128, 0.138, (0.1, 0.1, -1), 0.034, 0.03), (0.09, 0.19, 0.17, (0.05, 0.45, -1), 0.046, 0.032), (0.075, 0.21, 0.212, (0.05, 0.6, -1), 0.044, 0.032), (0.085, 0.208, 0.262, (0.1, 0.8, -0.8), 0.042, 0.032))):
+            T.tuft(f"thigh{side}{i}", (x * s, y + dy * 0.6, z), (d[0] * s, d[1], d[2]), L, w, COAT, f"hind{side}", n=(0.6 * s, 0.6, 0.1), f=0.55)
+        T.tuft(f"elbow{side}", (0.112 * s, -0.045, 0.085), (0.25 * s, 0.75, -0.6), 0.045, 0.034, COAT, f"leg{side}", n=(s, 0.3, 0.3), f=0.6)
+    # points on the outline of the back, the belly and the breast
+    for i, (p, d, L, w) in enumerate((((0, -0.045, 0.292), (0, 0.9, 0.35), 0.05, 0.036), ((0.0, -0.225, 0.13), (0, -0.2, -1), 0.05, 0.03), ((0.04, -0.215, 0.135), (0.25, -0.1, -1), 0.045, 0.03), ((-0.04, -0.215, 0.135), (-0.25, -0.1, -1), 0.045, 0.03))):
+        T.tuft(f"point{i}", p, d, L, w, COAT, "body", n=(0, -0.3 if i > 0 else 0.4, 0.4), f=0.55)
 
 
-def tassel(k, top, size, bone, prefix="tassel"):
-    """A red tassel bound in white hanging from a white knot."""
-    top = np.array(top, float)
-    k.add(prefix + "knot", ell(top, (size * 0.34, size * 0.3, size * 0.32), sub=3), CORDW, bone, fuse=False,
-          surface="cloth")
-    k.add(prefix, lathe(top - (0, 0, size * 0.18), (0, 0, -1),
-                        [(0, 0), (size * 0.22, 0.0), (size * 0.3, size * 0.25), (size * 0.42, size * 1.05),
-                         (size * 0.3, size * 1.12), (0, size * 1.12)], seg=24), RED, bone, fuse=False,
-          surface="cloth")
-    k.add(prefix + "band", lathe(top - (0, 0, size * 0.18), (0, 0, -1),
-                                 [(0, size * 0.12), (size * 0.29, size * 0.12), (size * 0.31, size * 0.3),
-                                  (0, size * 0.3)], seg=24), CORDW, bone, fuse=False, surface="cloth")
+def curl(px, py):
+    """The place in the tail's plane, which stands along SIDE over the rump, that the picture shows at px, py."""
+    o = np.array([0.03, 0.165, 0.0]); t = (px - 706) * U / (SIDE[0] * 0.853 + SIDE[1] * 0.522); q = o + SIDE * t
+    return np.array([q[0], q[1], (432 - py) * U / 0.986 + 0.0877 * SIDE[0] * t - 0.1433 * SIDE[1] * t + 0.302])
 
 
-def dog_eye(iris=IRIS, pupil=PUPIL, glint=GLINT):
-    """A big dark eye: a brown iris round a black pupil, a big glint up and out and a small one low."""
-    I, P, G = srgb(iris), srgb(pupil), srgb(glint)
-    def look(u, v):
-        c = np.tile(I, (len(u), 1))
-        r = np.sqrt(u * u + (v + 0.04) ** 2)
-        c[r < 0.62] = P
-        c[((u - 0.26) / 0.28) ** 2 + ((v - 0.32) / 0.28) ** 2 < 1] = G
-        c[((u + 0.3) / 0.13) ** 2 + ((v + 0.34) / 0.13) ** 2 < 1] = G
-        return c
-    return look
+def add_tail(k):
+    """The plume: one long swelling lock wound once round, its inner side in shade, its outer broken by a few broad points."""
+    P, R = [curl(x, y) for x, y, _ in TAIL], [r * U for _, _, r in TAIL]; ax = unit(*np.cross(SIDE, (0, 0, 1.0)))
+    P = [p + ax * d for p, d in zip(P, np.interp(np.arange(len(P)), [0, 5, 8, 10], [0, 0, 0.004, 0.01]))]
+    V, t, _ = mu.tress(P, R, ax, 0.86, seg=44, per=12); X = np.asarray(V[0]); S = spline(P, n=121); TT = np.gradient(S, axis=0); TT /= np.linalg.norm(TT, axis=1, keepdims=True)
+    OUT = np.cross(TT, ax); OUT *= -1 if OUT[50] @ (0, 0, 1.0) < 0 else 1
+    j = np.argmin(np.linalg.norm(X[:, None] - S[None], axis=2) + 0.5 * np.abs(t[:, None] - np.linspace(0, 1, 121)[None]), axis=1); d = X - S[j]; b = np.abs(np.arctan2(d @ ax, (d * OUT[j]).sum(1))) / math.pi
+    C = mix(np.tile(srgb(COAT), (len(X), 1)), SHADE, 0.85 * smoothstep(-0.03, 0.03, b - 0.66 + 0.07 * np.sin(t * 30) + 0.3 * smoothstep(0.7, 0.95, t)))
+    tint(k, "tail", V, C, "tail")
+    for i, (q, L, w) in enumerate(((0.1, 0.08, 0.038), (0.19, 0.092, 0.042), (0.28, 0.1, 0.046), (0.37, 0.1, 0.048), (0.46, 0.1, 0.048), (0.55, 0.095, 0.046), (0.64, 0.08, 0.04))):
+        m = int(q * 120); e = min(m + int(L / 0.0085), 120); r0, r1 = (np.interp(g / 120 * (len(R) - 1), range(len(R)), R) for g in (m, e)); s0 = S[m] + OUT[m] * r0 * 0.5; e_ = S[e] + OUT[e] * (r1 + 0.014); mid = (s0 + e_) / 2 + OUT[(m + e) // 2] * L * 0.14
+        k.add(f"tailpoint{i}", lick([s0 - OUT[m] * w * 0.4, s0, mid, e_ - (e_ - mid) * 0.32 + OUT[e] * 0.004, e_], [w * 0.7, w, w * 0.95, w * 0.5, 0.001], OUT[m], 0.75), COAT, "tail", fuse=False)
 
 
-def plume(k, base, h, pts, radii, col, bone, swirl, centre, n_tufts=8, prefix="tail", lift=0.0):
-    """A great curled tail in the plane of h (back and out) and up: pts are (along h, up) from base; its fluff in
-    tufts round its outer edge; a cream swirl painted round the curl's middle on both faces."""
-    base = np.array(base, float); h = unit(*h)
-    P3 = [base + h * s + np.array((0, 0, z)) for s, z in pts]
-    k.add(prefix, tube(P3, radii), col, bone)
-    # Fluff round the outer edge of the curl
-    cen = base + h * centre[0] + np.array((0, 0, centre[1]))
-    for i in range(n_tufts):
-        t = (i + 0.5) / n_tufts * (len(P3) - 1.5)
-        a = int(t); f = t - a
-        p = P3[a] * (1 - f) + P3[a + 1] * f
-        rr = radii[a] * (1 - f) + radii[a + 1] * f
-        out = p - cen; out = out - np.cross(h, (0, 0, 1)) * 0; out /= np.linalg.norm(out)
-        k.add(f"{prefix}puff{i}", ell(p + out * rr * 0.62 + np.array((0, 0, lift * rr)), (rr * 0.58,) * 3, sub=3),
-              col, bone)
-    nrm = np.cross(h, (0, 0, 1.0)); nrm /= np.linalg.norm(nrm)
-    def mask(Q):
-        q = Q - cen
-        across = q @ nrm
-        inplane = q - np.outer(across, nrm)
-        x, z = inplane @ h, inplane[:, 2]
-        r = np.sqrt(x * x + z * z)
-        th = (np.arctan2(z, -x) + math.pi) / (2 * math.pi)
-        target = swirl[0] + swirl[1] * th
-        return inside(np.abs(r - target) - swirl[2], 0.003) * (np.abs(across) < 0.2) * (r < swirl[0] + swirl[1])
-    k.paint(mask, swirl[3], on=[prefix])
+def add_hollow(k):
+    """The shaded hair within the curl, thinner than the lock that winds about it, so the winding reads and nothing shows through."""
+    M = np.stack([SIDE, unit(*np.cross(SIDE, (0, 0, 1.0))), (0, 0, 1.0)], 1); V, Q = ell((0, 0, 0), (0.056, 0.016, 0.05), sub=3)
+    k.add("tailhollow", outward((V @ M.T + curl(712, 296), Q)), DEEP, "tail", fuse=False)
 
 
-def on_ell(c, r, x, z, front=True):
-    c, r = np.array(c, float), np.array(r, float)
-    s = 1 - ((x - c[0]) / r[0]) ** 2 - ((z - c[2]) / r[2]) ** 2
-    return np.array((x, c[1] + (-1 if front else 1) * r[1] * math.sqrt(max(s, 0.0)), z))
+def head_frame(k, T):
+    return Frame(k, T(0, -0.208, 0.268), 0.11, yaw=10, pitch=4)
 
 
-# --- Ciobipup -----------------------------------------------------------------------------------------------------
-# The frame (joints: body (0, 0.03, 0.25), head (0, -0.14, 0.24), ears (+-0.09, -0.18, 0.36), legs (+-0.07, -0.1,
-# 0.17), hinds (+-0.08, 0.14, 0.26), tail (0, 0.19, 0.33)): the play bow, the chest low and the rump up.
-HC = np.array([0.0, -0.205, 0.292])
-HR = np.array([0.13, 0.118, 0.118])
-MC = np.array([0.0, -0.305, 0.255])
-MR = np.array([0.062, 0.05, 0.046])
+def add_head(k, F):
+    F.add("skull", ell((0, 0.04, 0.08), (0.98, 0.94, 0.92)), COAT)
+    F.add("cheek", ell((0.42, -0.22, -0.4), (0.56, 0.6, 0.5)), COAT, both=True)
+    F.add("muzzle", loft([((0, -0.5, -0.2), 0.52, 0.32, 0.38), ((0, -0.85, -0.28), 0.44, 0.26, 0.3), ((0, -1.12, -0.33), 0.36, 0.2, 0.23)], (0, 0, 1), sq=2.2), COAT)
+    F.add("lip", ell((0.17, -1.0, -0.44), (0.23, 0.26, 0.17)), COAT, both=True)
+    F.add("jaw", loft([((0, -0.4, -0.78), 0.46, 0.22, 0.26), ((0, -0.72, -0.84), 0.33, 0.16, 0.14), ((0, -0.93, -0.84), 0.23, 0.12, 0.1)], (0, 0, 1)), COAT)
+    F.add("gape", ell((0, -0.72, -0.64), (0.34, 0.3, 0.2)), MOUTH)
+    F.add("tongue", ell((0, -0.88, -0.72), (0.19, 0.24, 0.07), rot=(10, 0, 0), sub=3), TONGUE, fuse=False, surface="skin")
+    F.add("nose", outward(ell((0, -1.33, -0.2), (0.18, 0.12, 0.13), sub=3, deform=lambda V: V * np.stack([1 + 0.3 * V[:, 2], np.ones(len(V)), np.ones(len(V))], 1))), NOSE, fuse=False, surface="skin")
+    F.add("noselit", outward(ell((0.02, -1.42, -0.1), (0.09, 0.05, 0.03), sub=2)), "#8B8782", fuse=False, surface="skin")
+    # curls on the crown, points at the cheeks and the chin
+    for i, ((x, y, z), d, L, w) in enumerate((((0.0, -0.1, 0.92), (0.1, -0.5, 1), 0.3, 0.2), ((-0.26, 0.0, 0.88), (-0.5, -0.2, 1), 0.28, 0.19), ((0.28, 0.0, 0.88), (0.6, -0.2, 0.9), 0.28, 0.19), ((-0.12, 0.3, 0.86), (-0.3, 0.6, 0.9), 0.3, 0.2), ((0.16, 0.32, 0.86), (0.4, 0.7, 0.8), 0.3, 0.2))):
+        ly.tuft(k, f"crown{i}", F.at((x, y, z)), F.way(d), L * F.g, w * F.g, COAT, "head", F.way((0, 1, 0.3)), f=0.75, flick=0.3)
+    for s in (1, -1):
+        for i, ((x, y, z), d, L, w) in enumerate((((0.86, -0.3, -0.42), (0.8, 0.2, -0.75), 0.3, 0.22), ((0.68, -0.3, -0.72), (0.5, 0.2, -1), 0.3, 0.22), ((0.36, -0.3, -0.88), (0.2, 0.2, -1), 0.24, 0.2))):
+            ly.tuft(k, f"cheek{s}{i}", F.at((x * s, y, z)), F.way((d[0] * s, d[1], d[2])), L * F.g, w * F.g, COAT, "head", F.way((0.4 * s, -0.8, 0.2)), f=0.7)
+    add_ears(k, F)
+
+
+def add_ears(k, F):
+    """Ears that fold over at the crown and hang beside the cheeks, one broad soft lock each with two points at its end."""
+    for s, side in ((1, "R"), (-1, "L")):
+        m = np.array([s, 1, 1.0]); n = F.way(np.array((1, -0.5, 0.1)) * m)
+        for i, (dy, L, w, off) in enumerate(((0.0, 1.0, 0.42, 0.06), (0.2, 0.92, 0.3, 0.02), (-0.18, 0.86, 0.26, 0.03))):
+            P = [F.at(np.array(p) * m) for p in ((0.6, 0.1 + dy * 0.4, 0.72), (0.96 + off, 0.04 + dy * 0.8, 0.66), (1.16 + off, 0.0 + dy, 0.66 - 0.5 * L), (1.18 + off, -0.04 + dy, 0.66 - 1.0 * L), (1.06 + off, -0.08 + dy * 0.9, 0.66 - 1.42 * L))]
+            V, Q = lick(P, [w * g * F.g for g in (0.55, 0.9, 1.08, 1.0)] + [0.012], n, 0.34); V = np.asarray(V, float); q = F.back(V)[:, 2]
+            C = mix(np.tile(srgb(EAR), (len(V), 1)), COAT, smoothstep(0.42, 0.66, q) * 0.7); C = mix(C, EARD, smoothstep(-0.2, -0.75, q))
+            tint(k, f"ear{side}{i}", outward((V, Q)), C, f"ear{side}")
+
+
+def skin(F, T):
+    def colour(P, C):
+        p = T.back(P); x, y, z = np.abs(p[:, 0]), p[:, 1], p[:, 2]; q = F.back(P); a = np.abs(q[:, 0])
+        hd = inside(np.linalg.norm(q * (0.95, 0.8, 0.95), axis=1) - 1.16, 0.05); body = 1 - hd
+        # shade under the belly and the breast; the legs cream below the shaggy hem
+        C = mix(C, SHADE, 0.75 * smoothstep(0.02, -0.02, z - (0.115 + 0.2 * np.clip(y + 0.05, 0, 0.2))) * smoothstep(0.075, 0.055, x) * (z > 0.02) * body)
+        C = mix(C, CREAM, smoothstep(0.012, -0.012, z - 0.108 - 0.01 * tri(np.arctan2(x - 0.086, y - 0.13) * 1.6)) * (y > 0.06) * (x > 0.036) * body)
+        C = mix(C, CREAM, smoothstep(0.02, -0.02, y + 0.215 + 0.012 * tri(z * 30)) * (x > 0.05) * (z < 0.1) * body)
+        # the dark patches: uneven, running out and down
+        u, v = a - 0.58, q[:, 2] - 0.06; an = np.arctan2(v, u); r = np.hypot((u + 0.18 * v) / 0.3, (v + 0.06) / 0.46) / (1 + 0.07 * np.sin(an * 7 + 0.8) + 0.04 * np.sin(an * 11))
+        C = mix(C, PATCH, smoothstep(1.05, 0.95, r) * (q[:, 1] < -0.2) * hd)
+        inn = smoothstep(0.02, -0.02, np.linalg.norm((q - (0, -0.74, -0.65)) / (0.36, 0.36, 0.17), axis=1) - 1) * (q[:, 1] < -0.4)
+        return mix(C, MOUTH, inn * hd)
+    return colour
+
+
+ROUND = [(math.cos(t) * 1.0, math.sin(t) * 1.0) for t in np.linspace(0, 2 * math.pi, 28, endpoint=False)]
+
+
+def bright(u, v):
+    """A puppy's eye: near black, a rim of brown low in it, a wide glint high toward the nose and a small one low."""
+    c = np.tile(srgb("#17120F"), (len(u), 1)); e = np.hypot(u, v); g = smoothstep(0.0, -0.5, v) * smoothstep(0.95, 0.8, e) * smoothstep(0.45, 0.6, e)
+    c = mix(c, "#7A5A44", g); c[e > 0.9] = srgb("#D8D2C6")
+    c[np.hypot((u + 0.24) / 0.3, (v - 0.34) / 0.32) < 1] = (0.96, 0.96, 0.95)
+    c[np.hypot((u - 0.32) / 0.13, (v + 0.36) / 0.13) < 1] = (0.75, 0.74, 0.72)
+    return c
+
+
+def add_collar(k, T, tree):
+    L = mo.rope(k, T, tree, (0, -0.172, 0.196), (0, -0.86, 0.5), 0.0098, (RED, WOOL), turns=12, off=0.002, far=0.09, reach=0.3)
+    m = int(np.argmin([p[2] for p in L])); c = L[m] + (0.0, -0.012, 0.0); g = 0.066
+    dn = unit(0, 0.12, -1)
+    k.add("tasselknot", outward(T.put(ell(c, (g * 0.24, g * 0.22, g * 0.22), sub=3))), RED, "body", fuse=False, surface="cloth")
+    k.add("tassel", T.put(lathe(c + dn * g * 0.12, dn, [(0, 0), (g * 0.17, 0.0), (g * 0.22, g * 0.2), (g * 0.34, g * 0.78), (g * 0.26, g * 0.84), (0, g * 0.82)], seg=18)), RED, "body", fuse=False, surface="cloth")
+    k.add("tasselband", T.put(lathe(c + dn * g * 0.12, dn, [(0, g * 0.1), (g * 0.24, g * 0.1), (g * 0.26, g * 0.24), (0, g * 0.24)], seg=18)), WOOL, "body", fuse=False, surface="cloth")
+    for i in range(8):
+        th = 2 * math.pi * i / 8; o = np.array([math.cos(th), math.sin(th), 0]); p = c + dn * g * 0.8 + o * g * 0.24
+        k.add(f"thread{i}", T.put(lick([p - dn * g * 0.3, p, p + dn * g * (0.24 + 0.06 * (i % 3)) + o * g * 0.06], [g * 0.09, g * 0.12, 0.0015], tuple(o), 0.6)), (RED, WOOL)[i % 2], "body", fuse=False, surface="cloth")
 
 
 def ciobipup(src, out):
-    k = Kit(src, coat="fur")
-
-    # The trunk in the bow: the chest low, the rump high, the haunches fused into it
-    k.add("chest", ell((0, -0.085, 0.175), (0.088, 0.09, 0.08)), WHITE, "body")
-    k.add("middle", ell((0, 0.03, 0.225), (0.086, 0.115, 0.085), rot=(16, 0, 0)), WHITE, "body")
-    k.add("rump", ell((0, 0.13, 0.275), (0.1, 0.08, 0.09)), WHITE, "body")
-    k.add("neck", tube([(0, -0.08, 0.2), (0, -0.15, 0.255)], [0.075, 0.072]), WHITE, "head")
-
-    # The forelegs stretched out low in front, big round cream paws
-    for s, nm in ((1, "R"), (-1, "L")):
-        k.add(f"leg{nm}", tube([(0.072 * s, -0.09, 0.15), (0.078 * s, -0.15, 0.07), (0.08 * s, -0.212, 0.04)],
-                                [0.058, 0.052, 0.046]), WHITE, f"leg{nm}")
-        k.add(f"legpaw{nm}", ell((0.082 * s, -0.236, 0.03), (0.053, 0.063, 0.032)), CREAM, f"leg{nm}")
-        for j, dx in enumerate((-0.026, 0.0, 0.026)):
-            k.add(f"legtoe{nm}{j}", ell((0.082 * s + dx * 1.15, -0.292, 0.024), (0.019, 0.018, 0.022)), CREAM, f"leg{nm}")
-        # The hind legs standing, thick fluffy thighs fused into the rump
-        k.add(f"hindtop{nm}", ell((0.08 * s, 0.15, 0.22), (0.062, 0.072, 0.085)), WHITE, f"hind{nm}")
-        k.add(f"hind{nm}", tube([(0.083 * s, 0.155, 0.17), (0.087 * s, 0.145, 0.09), (0.088 * s, 0.135, 0.04)],
-                                 [0.062, 0.055, 0.048]), WHITE, f"hind{nm}")
-        k.add(f"hindpaw{nm}", ell((0.088 * s, 0.12, 0.028), (0.05, 0.058, 0.03)), CREAM, f"hind{nm}")
-    # The legs' cream below the fur, crisp
-    k.paint(lambda Q: inside(Q[:, 2] - 0.045, 0.004) * (np.abs(Q[:, 0]) > 0.03), CREAM, on=["leg", "hind"])
-
-    # Fluffy tufts: the chest's ruff, the back, the thighs' feathering
-    for i, x in enumerate((-0.05, -0.018, 0.018, 0.05)):
-        tuft(k, f"ruff{i}", (x, -0.14, 0.17), (x * 2.5, -0.5, -1), 0.05, 0.032, WHITE, "body", flat=(0, 1, 0), f=0.7, tip=0.45)
-    for i, (y, z) in enumerate(((-0.04, 0.27), (0.04, 0.3), (0.11, 0.34))):
-        k.add(f"back{i}", ell((0, y, z), (0.06, 0.045, 0.03)), WHITE, "body")
-    for s, nm in ((1, "R"), (-1, "L")):
-        tuft(k, f"thightuft{nm}", (0.1 * s, 0.19, 0.2), (s * 0.4, 0.8, -0.6), 0.055, 0.03, WHITE, f"hind{nm}",
-             flat=(1, 0, 0))
-        tuft(k, f"elbowtuft{nm}", (0.098 * s, -0.12, 0.1), (s * 0.5, 0.6, -0.5), 0.045, 0.026, WHITE, f"leg{nm}",
-             flat=(1, 0, 0))
-
-    # The big round head, a fluffy crown and cheeks, a short muzzle
-    k.add("head", ell(HC, HR), WHITE, "head")
-    k.add("muzzle", ell(MC, MR), WHITE, "head")
-    k.add("chin", ell(MC + (0, 0.01, -0.035), (0.045, 0.035, 0.028)), WHITE, "head")
-    for i, (x, d) in enumerate(((-0.06, (-0.5, 0.2, 1)), (-0.02, (-0.1, -0.2, 1)), (0.025, (0.15, 0.25, 1)),
-                                (0.065, (0.5, 0.0, 1)), (0.0, (0.0, 0.8, 0.8)))):
-        tuft(k, f"crown{i}", HC + (x, -0.02 + 0.03 * (i == 4), 0.095), d, 0.034, 0.034, WHITE, "head",
-             flat=(0, 1, 0), f=0.85, tip=0.65)
-    for s, nm in ((1, "R"), (-1, "L")):
-        for j, (dz, ln) in enumerate(((-0.02, 0.05), (-0.065, 0.045))):
-            tuft(k, f"cheek{nm}{j}", HC + (s * 0.1, -0.03, dz), (s, -0.1, -0.45), ln * 0.8, 0.03, WHITE, "head",
-                 flat=(0, 0, 1), f=0.85, tip=0.55)
-        # Floppy cream ears hanging beside the face
-        k.add(f"ear{nm}", blade([(0.1 * s, -0.19, 0.375), (0.142 * s, -0.2, 0.31), (0.15 * s, -0.205, 0.225)],
-                                 [0.042, 0.048, 0.03], (1, 0, 0.2 * s), 0.42), CREAM, f"ear{nm}")
-    k.add("nose", ell(MC + (0, -0.045, 0.014), (0.025, 0.017, 0.018), rot=(10, 0, 0)), NOSE, "head", fuse=False,
-          surface="shell")
-
-    # The great curled tail over the back, its plane turned 35 degrees out to +X, a cream swirl
-    plume(k, (0, 0.2, 0.0), (0.57, 0.82, 0), [(0.0, 0.33), (0.04, 0.42), (0.025, 0.5), (-0.045, 0.545),
-                                              (-0.115, 0.515), (-0.135, 0.445), (-0.095, 0.405), (-0.06, 0.44)],
-          [0.058, 0.08, 0.09, 0.09, 0.082, 0.07, 0.055, 0.042], WHITE, "tail",
-          (0.014, 0.05, 0.008, SHADE), (-0.055, 0.46), n_tufts=8, lift=0.1)
-
-    # The twisted cord and its tassel at the throat
-    a, e1, e2 = cord(k, (0, -0.135, 0.22), (0, -0.62, 0.78), 0.079, 0.0105, 26, "head")
-    front = np.array((0, -0.135, 0.22)) - e2 * 0.082
-    tassel(k, front + (0, -0.006, -0.004), 0.034, "head")
-
-    # The dark patches round the eyes, and the open smile with its tongue
-    E = on_ell(HC, HR, 0.058, 0.318) + (0, -0.001, 0)
-    EN = unit(0.5, -1, 0.12)
-    def blob(th):
-        return 1.0 + 0.07 * math.cos(2 * th - 0.5) + 0.06 * math.sin(th) - 0.04 * math.cos(3 * th)
-    k.decal(E + (0.004, 0, 0.002), EN, (0.043, 0.04), PATCH, eps=0.003, outline=blob, rings=12, segs=72,
-            mirror=True)
-    CM, CT = srgb(MOUTH), srgb(TONGUE)
-    def mouth(u, v):
-        c = np.tile(CM, (len(u), 1))
-        c[(u / 0.62) ** 2 + ((v + 0.55) / 0.55) ** 2 < 1] = CT
-        return c
-    def d_shape(th):
-        s = math.sin(th)
-        return min(1.0, 0.38 / s) if s > 0 else 1.0
-    k.decal(MC + (0, -0.03, -0.03), unit(0, -1, -0.3), (0.034, 0.026), mouth, eps=0.003, outline=d_shape,
-            rings=12, segs=48)
-
-    k.build(voxel=0.0055, smooth=3, band=0.005)
-
-    look = dog_eye()
-    lid, ink = srgb(PATCH), srgb(INK)
-    def lay(state):
-        k.decal(E, EN, (0.025, 0.027), eye_look(state, look, lid, ink), eps=0.005, rings=20, segs=56, mirror=True)
-    k.eye_states(lay)
+    k = Kit(src, coat="fur"); T = ly.Side(k, YAW)
+    add_body(k, T)
+    F = head_frame(k, T)
+    add_head(k, F)
+    fur = Fur(k, VOXEL, SMOOTH, 3)
+    every = k.parts; k.parts = [p for p in every if p["bone"] in ("body",) or p["name"].startswith(("neck", "shoulder"))]; bare = Fur(k, VOXEL, SMOOTH, 3); k.parts = every
+    add_tail(k); add_hollow(k)
+    add_collar(k, T, bare.tree)
+    line = lambda name, pts, r: sp.crease_line(fur, name, [F.at(p) for p in pts], r, INK, way=F.way((0, -1, -0.1)))
+    line("philtrum", ((0, -1.3, -0.3), (0, -1.3, -0.46)), [0.0022, 0.0022])
+    for s in (1, -1):                                                                                # the laugh: up into the cheeks
+        line(f"mouth{s}", [(x * s, -1.2, z) for x, z in ((0.0, -0.5), (0.16, -0.58), (0.32, -0.54), (0.46, -0.42), (0.52, -0.33))], [0.002, 0.0027, 0.0028, 0.0026, 0.001])
+    def held(P, W, bi):                                                                              # the forelegs keep to the ground when the body leans, or its paws hide its face
+        for b in ("legR", "legL"):
+            w = W[:, bi[b]] * 0.62; W[:, bi[b]] -= w; W[:, bi["body"]] += w
+        return W
+    k.weigh = held
+    f_.follow(k, lambda: ly.build(k, skin(F, T), voxel=VOXEL, smooth=SMOOTH, band=0.005, wband=0.034), ("creasef",))
+    lu.eyes(k, F, (0.5, -0.84, 0.08), (0.48, -0.88, 0.1), (0.2, 0.23), ROUND, bright, PATCH, "#D9D2C4", up=(0, 0, 1), line=0.15, lift=0.0042)
     k.export(out)
 
 

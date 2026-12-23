@@ -1,408 +1,282 @@
-# Vulpita sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Vulpita (Carpathia No. 10089) sculpted from nothing on the skeleton and clips of the game's own export of it:
 #   blender --background --factory-startup --python sculpts/vulpita.py -- <the export's Vulpita.glb> <out.glb>
-# Carpathia No. 10089, the Dark fox cub (docs/plans/decisions/CP-dex-2b-mountains-more.md, "89. Vulpita"). From its
-# picture (docs/art/reference/gemini/carpathia/10089-Vulpita.jpg): a sitting fox cub in deep crimson red; huge tall
-# pointed ears splayed out, dark maroon inside with black tufts, their top third black; narrow cunning amber eyes, their
-# top lid a heavy straight line rising to the outer corner, a dark maroon mask line drawn out behind each and dark brows
-# over them; a red stripe down the bridge of a short pointed snout, a small dark nose, a smirk; white lower face and
-# cheeks spiking out in a ruff; a white bib from the throat down the chest; black stockings on all four legs; big round
-# haunches; a great bushy tail curled up beside it, red with dark maroon flames, a black band and a big white tip.
-# The picture raises one forepaw to the chest; the rest pose puts every foot down (carpathia's rule for an action).
-# Reference ratios (picture, ears' tips to the feet): head height (crown to chin) / total 0.29 (here 0.31), head width
-# with the ruff / body width 1.3 (here 1.3), ear length / total 0.27 (here 0.27), tail's bulk / total height 0.52 (here 0.53).
+# From its picture (docs/art/reference/gemini/carpathia/10089-Vulpita.jpg) and its brief (CP-dex-2b-mountains-more.md, 89): a
+# red fox cub that sits as if caught at something, one black paw held up before its breast: a slender neck and an S of
+# a back down to round haunches, one hind foot ahead of the other; a broad face that tapers to a small dark nose, narrow
+# amber eyes in a dark mask, a smirk; white cheeks in a few long points; ears as long as the head is high, black at
+# their ends and lined dark; stockings of black with a torn edge; a brush of a tail as big as the rest of it, red over
+# maroon, then black, then white, each running into the next in long points.
 #
-# Written to be grown from: vulpoi.py keeps this frame (a stage is a dict of sizes and colours, every part a function of
-# the kit and the stage). fox(src, out, P, extra) builds a stage; extra(k, P) adds what a later stage grows.
+# fox() draws both foxes from one body: vulpoi.py takes it through sibling("vulpita") with the elder's own paw, bib, eye,
+# claws and the ember in its tail, and makes it as large as its skeleton at the end.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, hull, outward, srgb, inside, smoothstep, unit, eye_look, polygon, axes, tri,
-                       args)
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, tri, unit, spline, eye_look, polygon, outward, sibling, args
+
+ly = sibling("lynkit")
+lu, f_, mu, ie, sp = ly.lu, ly.f_, ly.mu, ly.ie, sibling("speleurs")
+Fur, Frame, loft, lick, mix, tint, lock = ly.Fur, ly.Frame, ly.loft, ly.lick, ly.mix, ly.tint, ly.lock
+
+CUB = dict(red="#8C2529", maroon="#631B20", deep="#3F1219", black="#26222A", black2="#3A343D", white="#F1EFF1", white2="#C9BABD", lining="#6A373A", hair="#372C32", mask="#3C1318", nose="#2A1A1E", claw=None, sole="#26222A")
+AMBER, AMBER2, PUPIL, INK = "#F0A63C", "#B0601C", "#1A0E08", "#170F12"
+
+# Skeleton: body (0, 0, 0.2), head (0, -0.02, 0.32), ears (+-0.045, -0.02, 0.45), forelegs (+-0.05, -0.05, 0.22), hind legs
+# (+-0.08, 0.06, 0.1), tail (0, 0.07, 0.12).
+VOXEL, SMOOTH, YAW = 0.0047, 3, -15
+U, MID, FLOOR = 0.000717, 465, 936                                                  # a pixel's size, the pixel over the middle, the one on the ground
 
 
-# Skeleton: body (0, 0, 0.2), head (0, -0.02, 0.32), ears (+-0.045, -0.02, 0.45), forelegs (+-0.05, -0.05, 0.22),
-# hind legs (+-0.08, 0.06, 0.1), tail (0, 0.07, 0.12). The export stands 0.62 tall.
-VULPITA = dict(
-    name="Vulpita",
-    height=0.62,
-    voxel=0.0052,
-    s=1.0,                       # every length below is multiplied by this (a stage grown from the cub)
-    coat="#8A2228", deep="#5A161C", dark="#1C1416", white="#F4F0F0", shade="#D8D0D4", earin="#4E2428",
-    nose="#2A1A1C", ink="#160E10", iris_top="#B8741E", iris_bottom="#F0B648", pupil="#1A0E08", glint="#FFFFFF",
-    # the head
-    H=(0, -0.05, 0.4), HR=(0.107, 0.095, 0.093),
-    muzzle=((0, -0.074, -0.036), (0.042, 0.052, 0.033)),
-    cheek=((0.062, -0.03, -0.042), (0.05, 0.05, 0.046)),
-    # the trunk sitting up
-    neck=((0, -0.045, 0.31), (0.074, 0.07, 0.08)),
-    chest=((0, -0.052, 0.24), (0.086, 0.074, 0.1)),
-    torso=((0, 0.02, 0.18), (0.094, 0.1, 0.115)),
-    rump=((0, 0.07, 0.098), (0.1, 0.09, 0.09)),
-    haunch=((0.074, 0.06, 0.098), (0.062, 0.088, 0.088)),
-    # legs: the forelegs straight down before the chest, the hind feet forward beside them
-    fore=[(0.048, -0.062, 0.215), (0.05, -0.086, 0.12), (0.05, -0.094, 0.04)], fore_r=[0.033, 0.029, 0.027],
-    shoulder=((0.05, -0.055, 0.2), (0.042, 0.046, 0.062)),
-    fpaw=((0.05, -0.114, 0.021), (0.033, 0.044, 0.022)),
-    hind=[(0.086, 0.06, 0.07), (0.09, 0.01, 0.04), (0.092, -0.02, 0.024)], hind_r=[0.036, 0.03, 0.027],
-    hpaw=((0.092, -0.044, 0.021), (0.033, 0.058, 0.022)),
-    stock_fore=0.185, stock_hind=0.075, claws=None,
-    # the tail: up from the rump, over and down round the +X side, its tip by the ground
-    tail=[(0.0, 0.1, 0.09), (0.07, 0.19, 0.15), (0.16, 0.215, 0.245), (0.245, 0.155, 0.27), (0.275, 0.065, 0.195),
-          (0.255, 0.0, 0.1), (0.215, -0.03, 0.055)],
-    tail_r=[0.04, 0.064, 0.084, 0.09, 0.085, 0.07, 0.042],
-    tail_white=0.115, tail_band=0.155, tip="white",
-    # the ears
-    ear_at=(0.55, 0.15, 0.72), ear_tip=(0.1, 0.012, 0.168), ear_w=0.05, ear_d=0.017, ear_black=0.62,
-    # the face
-    eye_x=0.05, eye_dz=0.012, eye_half=(0.031, 0.025), eye_tilt=1.25,
-    wink=False,
-    bib_top=0.33, bib_bottom=0.17, bib_w=(0.03, 0.055),
-)
-EYE = [(-1.0, -0.22), (-0.62, 0.12), (0.0, 0.42), (0.6, 0.66), (1.0, 0.6), (0.9, 0.16), (0.5, -0.4),
-       (-0.15, -0.62), (-0.68, -0.5)]
+def at(px, py, x=0.0):
+    """The place on the fox, facing front, that the picture shows at px, py and that lies x out from its middle."""
+    y = ((px - MID) * U - 0.689 * x) / 0.725
+    return np.array([x, y, ((FLOOR - py) * U - 0.1 * y + 0.12 * x) / 0.986])
 
 
-def V3(a):
-    return np.array(a, float)
-
-
-def sc(P, a):
-    return V3(a) * P["s"]
-
-
-def on_head(x, z, h, hr, lift=0.0):
-    zn = (z - h[2]) / hr[2]
-    q = max(0.0, 1 - zn * zn - (x / hr[0]) ** 2)
-    p = np.array([x, h[1] - hr[1] * math.sqrt(q), z])
-    n = (p - h) / np.array(hr) ** 2; n /= np.linalg.norm(n)
-    return p + n * lift, n
-
-
-def on_ell(c, r, d):
-    c, r, d = V3(c), V3(r), unit(*d)
-    t = 1 / math.sqrt(((d / r) ** 2).sum())
-    p = c + d * t
-    n = (p - c) / r ** 2
-    return p, n / np.linalg.norm(n)
-
-
-def spike(base, d, length, width, depth=None, across=None):
-    """A solid point of fur, flat-faced, from a diamond of a root along d; across turns the diamond."""
-    d = unit(*d)
-    depth = depth or width * 0.6
-    if across is None:
-        a, b = axes(d)
+def add_body(k, T, c, elder):
+    R = c["maroon"]
+    T.add("trunk", loft([(p, w, a, b) for p, w, a, b in (((0, -0.03, 0.325), 0.039, 0.038, 0.04), ((0, -0.038, 0.292), 0.041, 0.04, 0.042), ((0, -0.044, 0.25), 0.054, 0.05, 0.052), ((0, -0.03, 0.2), 0.061, 0.062, 0.062),
+                                                          ((0, 0.004, 0.148), 0.063, 0.066, 0.07), ((0, 0.036, 0.098), 0.07, 0.068, 0.076), ((0, 0.05, 0.06), 0.07, 0.066, 0.072), ((0, 0.054, 0.036), 0.055, 0.05, 0.056))], (0, 1, 0), seg=26), R, "body")
+    T.add("neck", tube([(0, -0.032, 0.31), (0, -0.036, 0.36)], [0.04, 0.05]), c["red"], "head")
+    # the foreleg it stands on
+    T.limb("foreR", 1, [((0.034, -0.045, 0.245), 0.03, 0.036, 0.04), ((0.042, -0.05, 0.2), 0.031, 0.034, 0.037), ((0.044, -0.056, 0.152), 0.0255, 0.027, 0.029), ((0.044, -0.068, 0.1), 0.0215, 0.022, 0.024),
+                        ((0.044, -0.078, 0.055), 0.021, 0.0215, 0.022), ((0.044, -0.084, 0.03), 0.0225, 0.022, 0.021)], R, "legR")
+    T.paw("fR", (0.045, -0.098, 0), 0.064, 0.078, 0.042, c["black"], c["black2"], "legR", yaw=2, claws=c["claw"])
+    # the other held up: the cub's bent back before its breast, the elder's reaching out with the paw let fall
+    if elder:
+        A = [(-0.034, -0.046, 0.236), (-0.052, -0.07, 0.196), at(338, 700, -0.054), at(283, 722, -0.052), at(262, 760, -0.052), at(262, 798, -0.052)]
+        k.add("foreL", tube(T.pts(A), [0.031, 0.031, 0.0265, 0.022, 0.021, 0.024], seg=18), R, "legL")
+        fist(k, T, "fL", at(266, 806, -0.052), (0.05, -0.12, -1), (0, -1, 0.1), 0.025, c, "legL")
     else:
-        a = V3(across) - d * (V3(across) @ d); a /= np.linalg.norm(a)
-        b = np.cross(d, a)
-    base = V3(base)
-    return hull([base + a * width, base - a * width, base + b * depth, base - b * depth, base - d * width * 0.5,
-                 base + d * length])
+        A = ARM[False][:-1]
+        k.add("foreL", tube(T.pts(A), [0.031, 0.031, 0.0285, 0.026, 0.0235, 0.024], seg=18), R, "legL")
+        fist(k, T, "fL", at(343, 584, -0.004), (1, -0.3, 0.05), (0.1, -0.3, -1), 0.03, c, "legL")
+    # the haunches: great ovals, the shank folded under, long feet flat, the far one ahead
+    for s, side, dy, dx in ((1, "R", 0.0, 0.0), (-1, "L", -0.072, 0.012)):
+        X = lambda x: x + dx
+        T.add(f"haunch{side}", ell((X(0.062) * s, 0.052 + dy * 0.45, 0.095), (0.041, 0.064, 0.064), rot=(18, 0, 5 * s)), R, f"hind{side}")
+        T.limb(f"hind{side}", s, [((X(0.066), 0.012 + dy * 0.7, 0.085), 0.03, 0.03, 0.045), ((X(0.07), 0.03 + dy * 0.8, 0.055), 0.028, 0.03, 0.05), ((X(0.072), 0.052 + dy, 0.034), 0.024, 0.03, 0.034)], R, f"hind{side}")
+        T.limb(f"heel{side}", s, [((X(0.072), 0.078 + dy, 0.03), 0.021, 0.024, 0.02), ((X(0.072), 0.074 + dy, 0.02), 0.021, 0.024, 0.018)], c["black"], f"hind{side}")
+        T.add(f"instep{side}", loft([((X(0.072) * s, 0.082 + dy, 0.02), 0.019, 0.02, 0.018), ((X(0.074) * s, 0.04 + dy, 0.021), 0.022, 0.021, 0.02), ((X(0.076) * s, 0.0 + dy, 0.02), 0.026, 0.02, 0.019)], (0, 0, 1)), c["black"], f"hind{side}")
+        T.paw(f"h{side}", (X(0.077) * s, -0.006 + dy, 0), 0.062, 0.076, 0.04, c["black"], c["black2"], f"hind{side}", yaw=(6 if s > 0 else -10), claws=c["claw"])
+    # points on the outline: the breast's side, the elbow, the haunches, the rump
+    for i, (p, d, L, w, b) in enumerate((((0.05, -0.012, 0.15), (0.1, 0.5, -1), 0.034, 0.022, "legR"), ((0.066, 0.1, 0.09), (0, 0.6, -1), 0.036, 0.03, "hindR"))):
+        T.tuft(f"point{i}", p, d, L, w, R, b, n=(0, 1, 0.3), f=0.6)
+    if not elder:
+        T.tuft("elbowL", at(300, 700, -0.074), (-0.2, 0.1, -1), 0.034, 0.02, R, "legL", n=(-1, 0, 0), f=0.7)
 
 
-# --- the body ---------------------------------------------------------------------------------------------------------
-def add_body(k, P):
-    for nm in ("neck", "chest", "torso", "rump"):
-        c, r = P[nm]
-        k.add(nm, ell(sc(P, c), sc(P, r)), P["coat"], "head" if nm == "neck" else "body")
-    c, r = P["haunch"]
-    k.add("haunch", ell(sc(P, c), sc(P, r)), P["coat"], "hind{s}", mirror=True)
-    c, r = P["shoulder"]
-    k.add("fshoulder", ell(sc(P, c), sc(P, r)), P["coat"], "leg{s}", mirror=True)
+def fist(k, T, tag, c, f, p, r, pal, bone):
+    """A fox's paw off the ground about c: f the way it runs on from the wrist, p the way its four toes bend."""
+    c, f = np.array(c, float), unit(*f); p = np.array(p, float); p = unit(*(p - f * (p @ f))); w = np.cross(f, p)
+    k.add(f"palm{tag}", T.put(ell(c, (r * 0.95,) * 3)), pal["black"], bone)
+    for i, x in enumerate((-0.62, -0.21, 0.21, 0.62)):
+        q = 1 - 0.12 * abs(x)
+        P = [c + w * r * x + f * r * 0.35, c + w * r * x * 1.02 + f * r * 0.95 * q + p * r * 0.1, c + w * r * x + f * r * 1.15 * q + p * r * 0.62]
+        k.add(f"toe{tag}{i}", tube(T.pts(P), [r * 0.36, r * 0.37, r * 0.33], seg=12, per=5), pal["black"], bone)
+        if pal["claw"]:
+            e = P[-1] + p * r * 0.25; k.add(f"claw{tag}{i}", T.put(lick([e - p * r * 0.2, e + p * r * 0.22, e + p * r * 0.62 - f * r * 0.12], [r * 0.16, r * 0.15, 0.0008], w, 0.85)), pal["claw"], bone, fuse=False, surface="shell")
+    for i, x in enumerate((-0.42, 0.0, 0.42)):
+        P = [c + w * r * x + f * r * 0.9 - p * r * 0.24, c + w * r * x + f * r * 1.36 + p * r * 0.1, c + w * r * x + f * r * 1.36 + p * r * 0.6]
+        k.add(f"line{tag}{i}", tube(T.pts(P), [r * 0.04, r * 0.07, r * 0.05], seg=6, per=4), pal["black2"], bone, fuse=False)
 
 
-def add_legs(k, P):
-    k.add("fleg", tube([sc(P, p) for p in P["fore"]], np.array(P["fore_r"]) * P["s"]), P["coat"], "leg{s}", mirror=True)
-    c, r = P["fpaw"]
-    k.add("fpaw", ell(sc(P, c), sc(P, r)), P["dark"], "leg{s}", mirror=True)
-    k.add("hleg", tube([sc(P, p) for p in P["hind"]], np.array(P["hind_r"]) * P["s"]), P["coat"], "hind{s}", mirror=True)
-    c, r = P["hpaw"]
-    k.add("hpaw", ell(sc(P, c), sc(P, r)), P["dark"], "hind{s}", mirror=True)
-    s = P["s"]
-    # black stockings up the legs, their top edge in points of fur (as the picture's)
-    def stock(line):
-        def m(Q):
-            ang = np.arctan2(Q[:, 1] + 0.05 * s, np.abs(Q[:, 0]) - 0.05 * s)
-            return inside(Q[:, 2] - line * s - 0.012 * s * tri(ang * 1.3), 0.003)
-        return m
-    k.paint(stock(P["stock_fore"]), P["dark"], on=["fleg", "fpaw"])
-    k.paint(stock(P["stock_hind"]), P["dark"], on=["hleg", "hpaw"])
-    if P["claws"]:
-        for bone, (c, r) in (("leg{s}", P["fpaw"]), ("hind{s}", P["hpaw"])):
-            c, r = sc(P, c), sc(P, r)
-            for i, t in enumerate((-0.5, 0.0, 0.5)):
-                root = c + np.array([t * r[0], -r[1] * 0.85, -r[2] * 0.2])
-                k.add(f"claw{bone[:3]}{i}", spike(root, (0, -0.75, -0.65), r[1] * 0.4, r[0] * 0.15, r[0] * 0.12,
-                                                  across=(1, 0, 0)), P["claws"], bone, fuse=False, mirror=True,
-                      surface="shell")
+# ==== the tail ===================================================================================================================
+TAIL = [(600, 838, 46), (636, 770, 74), (656, 690, 100), (706, 608, 124), (786, 572, 126), (856, 632, 134), (872, 726, 130), (828, 808, 108), (762, 852, 64), (680, 884, 5)]
+SIDE = unit(0.66, 0.75, 0)                                                                   # the way it is spread, broad to both cameras
 
 
-# --- the head: the skull, a short pointed snout, white cheeks --------------------------------------------------------------
-def add_head(k, P):
-    H, HR = sc(P, P["H"]), sc(P, P["HR"])
-    k.add("head", ell(H, HR), P["coat"], "head")
-    o, r = P["muzzle"]
-    def taper(V):
-        V = V.copy()
-        f = 1 - 0.32 * np.clip(-V[:, 1], 0, 1)          # narrower toward the nose
-        V[:, 0] *= f; V[:, 2] *= f
-        return V
-    k.add("muzzle", ell(H + sc(P, o), sc(P, r), deform=taper), P["white"], "head")
-    o, r = P["cheek"]
-    k.add("cheek", ell(H + sc(P, o), sc(P, r)), P["white"], "head", mirror=True)
+def spread(px, py):
+    """The place in the brush's own plane, which stands along SIDE, that the picture shows at px, py."""
+    o = np.array([0.018, 0.092, 0]); t = ((px - MID) * U - o[0] * 0.853 - o[1] * 0.522) / (SIDE[0] * 0.853 + SIDE[1] * 0.522); q = o + SIDE * t
+    return np.array([q[0], q[1], ((FLOOR - py) * U + 0.0877 * q[0] - 0.1433 * q[1]) / 0.986 + 0.02 * smoothstep(700, 860, py)])
 
 
-def face_paint(k, P):
-    """White below the eyes; the red stripe down the snout's bridge; the white bib down the chest."""
-    s = P["s"]
-    H = sc(P, P["H"])
-    ez = H[2] + P["eye_dz"] * s
-    def lower(Q):
-        # below a line that dips under each eye and rises to the cheeks' sides
-        line = ez - 0.03 * s + 0.02 * s * np.clip(np.abs(Q[:, 0]) / (0.09 * s), 0, 1)
-        return inside(Q[:, 2] - line, 0.004) * inside(Q[:, 1] - H[1] + 0.01 * s, 0.01)
-    k.paint(lower, P["white"], on=["head", "muzzle", "cheek", "neck"])
-    o, r = P["muzzle"]
-    mc = H + sc(P, o)
-    def bridge(Q):
-        w = 0.022 * s * (1 - 0.45 * np.clip((mc[1] - Q[:, 1]) / (0.05 * s), 0, 1))
-        return (inside(np.abs(Q[:, 0]) - w, 0.003) * inside(mc[2] + 0.004 * s - Q[:, 2], 0.004)
-                * inside(Q[:, 2] - ez + 0.004 * s, 0.004))
-    k.paint(bridge, P["coat"], on=["head", "muzzle"])
-    top, bot = P["bib_top"] * s, P["bib_bottom"] * s
-    w0, w1 = P["bib_w"]
-    def bib(Q):
-        t = np.clip((top - Q[:, 2]) / (top - bot), 0, 1)
-        w = (w1 + (w0 - w1) * t ** 1.5) * s
-        w = w * (1 - 0.25 * np.abs(tri(Q[:, 2] / (0.03 * s))))
-        return (inside(np.abs(Q[:, 0]) - w, 0.003) * inside(Q[:, 1] + 0.035 * s, 0.01)
-                * inside(Q[:, 2] - top, 0.01) * inside(bot - Q[:, 2], 0.004))
-    k.paint(bib, P["white"], on=["neck", "chest", "torso"])
+def seen(P):
+    """Which px, py of the picture show each place, laid flat onto the brush's plane: spread() turned round."""
+    o = np.array([0.018, 0.092, 0]); t = (P - o) @ SIDE; Q = o + SIDE * t[:, None]; px = (Q[:, 0] * 0.853 + Q[:, 1] * 0.522) / U + MID; py = np.full(len(P), 800.0)
+    for _ in range(4):
+        py = FLOOR - (0.986 * (P[:, 2] - 0.02 * smoothstep(700, 860, py)) - 0.0877 * Q[:, 0] + 0.1433 * Q[:, 1]) / U
+    return px, py
 
 
-def add_ruff(k, P):
-    """White fur spiking out from each cheek and down the jaw, red tufts on the crown, white points under the bib."""
-    s = P["s"]
-    H, HR = sc(P, P["H"]), sc(P, P["HR"])
-    rng = np.random.RandomState(5)
-    lens = (0.05, 0.062, 0.07, 0.064, 0.05, 0.038)
-    for side in (1, -1):
-        for i, ln in enumerate(lens):
-            a = 0.75 + 0.3 * i                             # from the cheek's side round down under the jaw
-            root = H + np.array([side * math.sin(a) * HR[0] * 0.92, -0.035 * s, -0.035 * s - math.cos(a) * HR[2] * 0.75])
-            way = np.array([side * math.sin(a), -0.15, -math.cos(a) * 0.7 - 0.25]) + rng.normal(0, 0.08, 3)
-            k.add(f"ruff{i}{'R' if side > 0 else 'L'}",
-                  spike(root, way, ln * s * (0.92 + 0.2 * rng.rand()), 0.024 * s, 0.017 * s, across=(0, 1, 0)),
-                  P["white"] if i % 2 == 0 else P["shade"], "head", fuse=False, surface="fur")
-    for i, (x, d) in enumerate(((0.0, (0.05, 0.3, 1.0)), (0.025, (0.4, 0.2, 1.0)), (-0.025, (-0.35, 0.25, 1.0)))):
-        root = H + np.array([x * s, 0.01 * s, HR[2] * 0.82])
-        k.add(f"crown{i}", spike(root, d, (0.04 - 0.008 * abs(x) / 0.025) * s, 0.016 * s, 0.012 * s), P["coat"],
-              "head", fuse=False, surface="fur")
+def brush(k, c, name="tail", ember=None, end=()):
+    """
+    The brush in one crisp piece. Round it a runs from its outer side (0) to its inner (pi); along it t. Red outside, maroon
+    within, then black, then white, each edge a row of long points; its own points stand off the outline as loose locks.
+    """
+    row = TAIL[:6] + list(end) if end else TAIL; P, R = [spread(x, y) for x, y, _ in row], [r * U for _, _, r in row]; ax = unit(*np.cross(SIDE, (0, 0, 1.0))); V, t, _ = mu.tress(P, R, ax, 0.74, seg=150, per=11)
+    X = np.asarray(V[0]); S = spline(P, n=141); TT = np.gradient(S, axis=0); TT /= np.linalg.norm(TT, axis=1, keepdims=True); OUT = np.cross(TT, ax); OUT *= np.where((OUT @ (0, 0, 1.0))[60] < 0, -1, 1)
+    j = np.argmin(np.linalg.norm(X[:, None] - S[None], axis=2), axis=1); d = X - S[j]; a = np.arctan2(d @ ax, (d * OUT[j]).sum(1)); b = np.abs(a) / math.pi     # b: 0 outside, 1 within
+    # a row of points: long and uneven, steeper on one flank
+    def points(n, ph, deep):
+        q = a / (2 * math.pi) * n + ph; f = q - np.floor(q); h = np.where(f < 0.62, f / 0.62, (1 - f) / 0.38); return deep * h * (0.75 + 0.25 * np.sin(np.floor(q) * 2.4 + ph))
+    C = np.tile(srgb(c["red"]), (len(X), 1))
+    C = mix(C, c["maroon"], smoothstep(0.02, -0.02, 0.5 + 0.1 * np.sin(t * 17) - b)); C = mix(C, c["deep"], smoothstep(0.02, -0.02, 0.76 + 0.05 * np.sin(t * 23) - b) * (t < 0.66)); C = mix(C, c["deep"], smoothstep(0.14, 0.08, t))
+    soft = 0.012
+    if ember is None:
+        C = mix(C, c["black2"], smoothstep(-soft, soft, t - 0.6 + points(7, 0.3, 0.14))); C = mix(C, c["white"], smoothstep(-soft, soft, t - 0.755 + points(8, 0.1, 0.15)))
+        C = mix(C, c["white2"], smoothstep(0.02, -0.02, 0.72 + 0.06 * np.sin(t * 40) - b) * (t > 0.8))
+    else:
+        C = ember(C, t, b, points, soft, mix)
+    tint(k, name, V, C, "tail")
+    tones = lambda q, w: (c["red"] if w > -0.2 else c["deep"]) if q < 0.6 else c["black2"] if q < 0.74 else c["white"]
+    for i, (q, w, L, r) in enumerate(((0.2, 1, 0.12, 0.045), (0.36, 1, 0.13, 0.05), (0.5, 1, 0.13, 0.05), (0.63, 1, 0.12, 0.045))):
+        m = int(q * 140); rr = np.interp(q * (len(R) - 1), range(len(R)), R); n = OUT[m] * w
+        if ember is not None and q > 0.74:
+            continue
+        e = S[min(m + int(L / 0.0062), 140)] + OUT[min(m + int(L / 0.0062), 140)] * w * (np.interp(min(q + L / 0.87, 1) * (len(R) - 1), range(len(R)), R) + 0.012)       # its end stands just off the outline further on
+        s0 = S[m] + n * rr * 0.62; mid = (s0 + e) / 2 + n * L * 0.1                                   # only its last half comes out of the skin
+        k.add(f"{name}point{i}", lick([s0 - n * r * 0.6, s0, mid, e - (e - mid) * 0.32 + n * 0.003, e], [r * 0.7, r * 1.15, r * 1.05, r * 0.52, 0.001], n, 0.4), tones(q, w), "tail", fuse=False)
+    return V
 
 
-# --- the ears: tall red points, a dark lining with black tufts, their top black -------------------------------------
-def add_ears(k, P):
-    s = P["s"]
-    H, HR = sc(P, P["H"]), sc(P, P["HR"])
-    w, dp = P["ear_w"] * s, P["ear_d"] * s
-    for side in (1, -1):
-        nm = "R" if side > 0 else "L"
-        m = np.array([side, 1, 1.0])
-        root = (H + HR * V3(P["ear_at"])) * m
-        tp = root + sc(P, P["ear_tip"]) * m
-        d = tp - root; L = np.linalg.norm(d); d = d / L
-        face = unit(side * 0.2, -1, 0.05); face = unit(*(face - d * (face @ d)))
-        across = unit(*np.cross(d, face))
-
-        def ring(t, ww, ff, off=0.0):
-            c = root + d * L * t + face * off
-            return [c + across * ww + face * ff, c - across * ww + face * ff, c + across * ww - face * ff,
-                    c - across * ww - face * ff]
-        def wid(t):
-            return w * (1 - t) ** 0.85 + 0.002
-        cut = P["ear_black"]
-        k.add("ear" + nm, hull(ring(0.0, w, dp) + ring(0.35, wid(0.35), dp * 0.85) + ring(cut + 0.04, wid(cut + 0.04), dp * 0.6)),
-              P["coat"], "ear" + nm, fuse=False, surface="fur")
-        k.add("eartip" + nm, hull(ring(cut, wid(cut) * 1.06, dp * 0.66) + [tp + d * 0.004 * s]), P["dark"], "ear" + nm,
-              fuse=False, surface="fur")
-        # the lining, a little in front of the ear's face
-        lp = []
-        for t, f in ((0.1, 0.66), (0.45, 0.6), (0.78, 0.5)):
-            lp += [root + d * L * t + across * wid(t) * f + face * (dp * 1.05),
-                   root + d * L * t - across * wid(t) * f + face * (dp * 1.05),
-                   root + d * L * t + across * wid(t) * f * 0.8 + face * (dp * 0.3),
-                   root + d * L * t - across * wid(t) * f * 0.8 + face * (dp * 0.3)]
-        lp.append(root + d * L * 0.9 + face * dp * 0.9)
-        k.add("earin" + nm, hull(lp), P["earin"], "ear" + nm, fuse=False, surface="fur")
-        # black fur in the lining: low flat points laid along it from its base, pointing up
-        for i, (t, off) in enumerate(((0.06, 0.3), (0.06, -0.3), (0.2, 0.0))):
-            base = root + d * L * t + across * wid(t) * off + face * dp * 1.05
-            way = unit(*(d + across * off * 0.4))
-            k.add(f"eartuft{i}{nm}", spike(base, way, L * 0.3, w * 0.26, dp * 0.35, across=across), P["dark"],
-                  "ear" + nm, fuse=False, surface="fur")
+# ==== the head ===================================================================================================================
+def head_frame(k, T, elder):
+    return Frame(k, T(0, -0.05, 0.398), 0.103, yaw=9, pitch=-2, roll=-5 if elder else 0)
 
 
-# --- the tail: a great curled brush, dark flames along it, a black band and a white tip ---------------------------------
-def tail_end(P):
-    pts = [sc(P, p) for p in P["tail"]]
-    return pts, pts[-1] + unit(*(pts[-1] - pts[-2])) * P["tail_r"][-1] * P["s"] * 0.6
+def add_head(k, F, c):
+    F.add("skull", ell((0, 0.02, 0.1), (1.02, 0.92, 0.8)), c["red"])
+    F.add("cheek", ell((0.5, -0.06, -0.32), (0.47, 0.52, 0.38)), c["white"], both=True)
+    F.add("muzzle", loft([((0, -0.4, -0.22), 0.66, 0.44, 0.44), ((0, -0.8, -0.4), 0.42, 0.3, 0.31), ((0, -1.1, -0.52), 0.27, 0.2, 0.2), ((0, -1.28, -0.56), 0.19, 0.15, 0.15)], (0, 0, 1), sq=2.1), c["red"])
+    F.add("chin", ell((0, -0.78, -0.72), (0.27, 0.32, 0.15)), c["white"])
+    F.add("nose", outward(ell((0, -1.4, -0.48), (0.15, 0.115, 0.115), sub=3, deform=lambda V: V * np.stack([1 + 0.3 * V[:, 2], np.ones(len(V)), np.ones(len(V))], 1))), c["nose"], fuse=False, surface="skin")
+    F.add("noselit", outward(ell((0.03, -1.49, -0.41), (0.05, 0.03, 0.025), sub=2)), "#8A6A6A", fuse=False, surface="skin")
+    for s, side in ((1, "R"), (-1, "L")):
+        # an ear in one crisp piece: red behind, its end and edges black, lined dark, its end torn into three points
+        m = np.array([s, 1, 1.0]); E = [np.array(p) * m for p in ((0.5, 0.14, 0.42), (0.86, 0.16, 1.02), (1.24, 0.2, 1.68), (1.56, 0.24, 2.42))]
+        on = ie.ear(k, f"ear{side}", [F.at(p) for p in E], 1.32 * F.g, F.way((0.2 * s, -1, 0.05)), f"ear{side}", (c["red"], c["lining"], c["mask"], c["black"]), tip=0.66, down=0.3, line=0.74, cup=0.34, thick=0.12, prof=EARW, ragged=0.09, lined=(0.04, 0.8), nu=60, nv=33)
+        up = lambda u: unit(*(on(min(u + 0.05, 1), 0) - on(u - 0.05, 0))); fw = F.way((0.2 * s, -1, 0.05)); sd = F.way((s, 0, 0))
+        for i, (u, v, d, L) in enumerate(((0.7, 0.36, 0.36, 0.5), (0.76, -0.36, -0.16, 0.4))):
+            q = on(u, v); q2 = on(u, -v); q = q if ((q - q2) @ sd) * v > 0 else q2
+            k.add(f"eartip{side}{i}", lock(q, up(u) + sd * d, L * F.g, 0.125 * F.g, fw, flick=0.0, f=0.36, sink=0.6, shape=(0.9, 1.0, 0.8, 0.42)), c["black"], f"ear{side}", fuse=False)
+        for i, (u, v, d, L) in enumerate(((0.16, 0.5, 0.75, 0.62), (0.28, 0.5, 0.5, 0.66), (0.4, 0.48, 0.25, 0.6))):                         # dark hair from the inner edge
+            q = on(u, -v, 0.03 * F.g); q2 = on(u, v, 0.03 * F.g); q = q if abs((q - F.at((0, 0, 0))) @ sd) < abs((q2 - F.at((0, 0, 0))) @ sd) else q2
+            k.add(f"earhair{side}{i}", lock(q, up(u) + sd * d * 0.6, L * F.g, 0.15 * F.g, fw, flick=0.02, f=0.45, sink=0.3), (c["hair"], c["black2"])[i % 2], f"ear{side}", fuse=False)
+    for i, (p, d, L, w) in enumerate((((0.82, 0.16, 0.34), (1, 0.25, 0.16), 0.5, 0.17), ((0.86, 0.14, 0.14), (1, 0.3, -0.25), 0.48, 0.17))):
+        F.add(f"earroot{i}", lock(p, d, L, w, (0.2, -1, 0.3), flick=0.1, f=0.5), c["maroon"], both=True, fuse=False)
+    # the crown's points, blown back
+    for i, (x, z, d, L) in enumerate(((-0.06, 0.84, (-0.12, 0.2, 1), 0.5), (0.12, 0.82, (0.35, 0.3, 0.9), 0.42), (-0.22, 0.8, (-0.6, 0.2, 0.75), 0.36))):
+        F.add(f"crown{i}", lock((x, -0.02, z), d, L, 0.14, (0, -1, 0.2), flick=0.1, f=0.55), c["red"], fuse=False)
+    # the cheeks: few long points, white, a shade behind them
+    for i, (p, d, L, w, t) in enumerate((((0.62, 0.0, -0.04), (1, 0.25, 0.22), 0.96, 0.27, "white"), ((0.74, -0.03, -0.24), (1, 0.22, -0.2), 0.72, 0.25, "white"), ((0.62, -0.06, -0.42), (1, 0.2, -0.42), 1.12, 0.31, "white"), ((0.56, -0.14, -0.66), (0.72, 0.18, -0.95), 0.66, 0.25, "white"),
+                                         ((0.7, 0.16, -0.12), (1, 0.4, 0.04), 0.94, 0.25, "white2"), ((0.62, 0.1, -0.55), (0.9, 0.35, -0.75), 0.98, 0.27, "white2"))):
+        m = np.array(d) / np.linalg.norm(d); p = np.array(p); up = np.array([0, 0, 1.0]) * (0.12 if i < 2 or i == 4 else 0.07) * L              # broad at the root, each bending up to its point
+        F.add(f"cheeklock{i}", lick([p - m * L * 0.3, p + m * L * 0.12 - up * 0.3, p + m * L * 0.42 - up * 0.5, p + m * L * 0.74 - up * 0.1, p + m * L + up], [w * 0.8, w, w * 0.84, w * 0.45, 0.008], (0.35, -1, 0.15), 0.42), c[t], both=True, fuse=False)
 
 
-def add_tail(k, P):
-    s = P["s"]
-    pts, end = tail_end(P)
-    k.add("tail", tube(pts, np.array(P["tail_r"]) * s), P["coat"], "tail")
-    # dark maroon flames over its top and outer side
-    # broad flames of dark maroon over the upper curl, their points running down the tail
-    # chevrons along the tail's length (arc length t, the angle round from its outer side), pointing to the tip
-    line = np.vstack([pts[i] + (pts[i + 1] - pts[i]) * f for i in range(len(pts) - 1) for f in np.linspace(0, 1, 30, endpoint=False)])
-    arc = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
-    mid = line.mean(axis=0)
-    def flames(Q):
-        idx = np.argmin(((Q[:, None, :] - line[None, ::2]) ** 2).sum(2), axis=1) * 2
-        idx = np.clip(idx, 0, len(line) - 2)
-        c = line[idx]
-        d = line[idx + 1] - line[idx]; d /= np.linalg.norm(d, axis=1, keepdims=True)
-        outv = c - mid; outv -= d * (outv * d).sum(1, keepdims=True); outv /= np.linalg.norm(outv, axis=1, keepdims=True) + 1e-9
-        r = Q - c; r -= d * (r * d).sum(1, keepdims=True); r /= np.linalg.norm(r, axis=1, keepdims=True) + 1e-9
-        cosang = (r * outv).sum(1)
-        ang = np.arccos(np.clip(cosang, -1, 1))
-        t = arc[idx]
-        band = np.abs(tri(t / (0.13 * s) + ang * 0.3))
-        return (inside(band - 0.42, 0.06) * inside(ang - 1.7, 0.2) * inside(0.08 * s - t, 0.02)
-                * inside(t - (arc[-1] - P["tail_band"] * s * 0.9), 0.02))
-    k.paint(flames, P["deep"], on=["tail"])
-    k.paint(lambda Q: inside(np.linalg.norm(Q - end, axis=1) - P["tail_band"] * s, 0.004), P["dark"], on=["tail"])
-    if P["tip"] == "white":
-        def tipmask(Q):
-            dd = np.linalg.norm(Q - end, axis=1)
-            return inside(dd - P["tail_white"] * s - 0.008 * s * tri(np.arctan2(Q[:, 2] - end[2], Q[:, 0] - end[0]) * 1.8), 0.003)
-        k.paint(tipmask, P["white"], on=["tail"])
-        # the white brush's points beyond the tip
-        d = unit(*(pts[-1] - pts[-2]))
-        a, b = axes(d)
-        for i in range(7):
-            th = 2 * math.pi * i / 7
-            way = unit(*(d + 0.55 * (math.cos(th) * a + math.sin(th) * b)))
-            root = end - d * 0.03 * s + (math.cos(th) * a + math.sin(th) * b) * 0.02 * s
-            k.add(f"tailtip{i}", spike(root, way, (0.05 + 0.012 * (i % 2)) * s, 0.022 * s, 0.016 * s),
-                  P["white"] if i % 2 else P["shade"], "tail", fuse=False, surface="fur")
-    # tufts along the tail's outer edge so its outline reads as fur
-    rng = np.random.RandomState(9)
-    for i, t in enumerate((1.4, 2.0, 2.6, 3.2, 3.8)):
-        j = int(t); f = t - j
-        c = pts[j] * (1 - f) + pts[j + 1] * f
-        rr = (P["tail_r"][j] * (1 - f) + P["tail_r"][j + 1] * f) * s
-        d = unit(*(pts[j + 1] - pts[j]))
-        out = c - V3((0.14, 0.12, 0.2)) * s
-        out = -(out - d * (out @ d)); out = unit(*out) if np.linalg.norm(out) > 1e-6 else unit(1, 0, 0)
-        root = c + out * rr * 0.8
-        k.add(f"tailfur{i}", spike(root, unit(*(out + d * 0.6 + rng.normal(0, 0.1, 3))), 0.042 * s, 0.024 * s, 0.017 * s),
-              P["coat"] if i % 2 else P["deep"], "tail", fuse=False, surface="fur")
+EARW = ((0, 0.6), (0.1, 0.8), (0.26, 1.0), (0.42, 0.96), (0.58, 0.76), (0.72, 0.53), (0.84, 0.32), (0.94, 0.13), (1.0, 0.02))
 
 
-# --- the face's marks: the dark mask line behind each eye, the brows, the nose, the smirk ---------------------------------
-def add_marks(k, P):
-    s = P["s"]
-    H, HR = sc(P, P["H"]), sc(P, P["HR"])
-    eps = P["height"] * 0.004
-    ez = H[2] + P["eye_dz"] * s
-    for side in (1, -1):
-        # the mask line drawn out and up from each eye's outer corner
-        p, n = on_head(side * 0.082 * s, ez + 0.014 * s, H, HR)
-        k.decal(p, n, (0.02 * s, 0.009 * s), P["deep"], up=unit(-side * 0.45, 0, 1), eps=eps, rings=8, segs=32)
-        # the brows: dark strokes over the eyes, low toward the nose
-        p, n = on_head(side * 0.052 * s, ez + 0.04 * s, H, HR)
-        k.decal(p, n, (0.025 * s, 0.006 * s), P["deep"], up=unit(-side * 0.42, 0, 1), eps=eps, rings=8, segs=32,
-                outline=polygon([(-1, -0.4), (0, 1), (1, 0.6), (0.2, -0.6)]))
-    # a darker saddle down the back
-    def saddle(Q):
-        return (inside(np.abs(Q[:, 0]) - 0.045 * s - 0.03 * s * np.clip((0.3 * s - Q[:, 2]) / (0.2 * s), 0, 1), 0.02)
-                * inside(-Q[:, 1] + 0.02 * s, 0.02) * inside(Q[:, 2] - 0.33 * s, 0.02) * inside(0.08 * s - Q[:, 2], 0.02))
-    k.paint(saddle, P["deep"], on=["torso", "rump", "neck", "chest"])
-    o, r = P["muzzle"]
-    mc, mr = H + sc(P, o), sc(P, r)
-    tipp = mc + np.array([0, -mr[1] * 0.7, mr[2] * 0.48])
-    k.decal(tipp, unit(0, -1, 0.5), (0.016 * s, 0.012 * s), P["nose"], eps=eps * 1.2,
-            outline=polygon([(-1, 0.7), (1, 0.7), (0.0, -1)]), rings=6, segs=28)
-    CW, CI = srgb(P["white"]), srgb(P["ink"])
-    def smirk(u, v):
-        c = np.tile(CW, (len(u), 1))
-        line = -0.25 + 0.75 * u * u + 0.28 * u
-        c[(np.abs(v - line) < 0.2) & (np.abs(u) < 0.92)] = CI
-        c[(np.abs(u) < 0.1) & (v > -0.25) & (v < 0.6)] = CI
+def skin(F, T, c, elder):
+    def colour(P, C):
+        p = T.back(P); x, y, z = np.abs(p[:, 0]), p[:, 1], p[:, 2]; q = F.back(P); a = np.abs(q[:, 0])
+        hd = inside(np.linalg.norm(q * (0.9, 0.72, 0.95), axis=1) - 1.12, 0.05); body = 1 - hd
+        # red over the back and shoulders, maroon below, deep under the breast and between the legs
+        C = mix(C, c["red"], smoothstep(-0.01, 0.01, z - 0.215 + 0.9 * (0.02 - y) * (y < 0.02) - 0.012 * tri(x * 30)) * smoothstep(-0.05, -0.03, y) * body * 0.0 + 0.0)
+        C = mix(C, c["red"], 0.8 * smoothstep(0.0, 0.03, y - 0.02 + 0.3 * (0.2 - z)) * smoothstep(0.03, 0.06, z) * body)
+        # the bib
+        w = np.interp(z, [0.14, 0.17, 0.2, 0.25, 0.3, 0.34], [-0.01, 0.012, 0.024, 0.036, 0.034, 0.045]) * (1.12 if elder else 1.0) + 0.006 * tri(z * 30)
+        C = mix(C, c["white"] if elder else mix(srgb(c["white"])[None], c["white2"], np.array([0.35]))[0], smoothstep(0.003, -0.003, x - w) * smoothstep(-0.035, -0.045, y + 0.25 * (0.2 - z).clip(0)) * smoothstep(-0.106, -0.1, y) * (z > 0.13) * body)
+        # stockings with torn edges
+        ang = np.arctan2(p[:, 0], y); j = 0.016 * tri(ang * 2.3 + 0.3)
+        C = mix(C, c["black"], smoothstep(0.003, -0.003, z - 0.142 - j) * (y < -0.045 + 0.1 * z) * (p[:, 0] > 0.012) * (p[:, 0] < 0.09) * smoothstep(0.02, 0.026, z + 0.0) * (y < -0.02))
+        fr = (p[:, 0] < -0.034) | (y < -0.099)                                            # the lifted one
+        d = np.stack([np.linalg.norm(p - e, axis=1) for e in spline(ARM[elder], n=25)], 1); m = d.argmin(1) / 24; near = (d.min(1) < 0.044) | (y < -0.099) * (z > 0.2)
+        C = mix(C, c["black"], near * fr * smoothstep(-0.02, 0.02, m - (0.42 if elder else 0.52) - 0.09 * tri(np.arctan2(p[:, 0] + 0.06, y + 0.09) * 2.4)) * (z > 0.06) * body)
+        h = 0.066 + 0.02 * tri(y * 26 + 0.2)
+        C = mix(C, c["black"], smoothstep(0.003, -0.003, z - h) * (x > 0.036) * (y > -0.09) * body * (p[:, 0] < 0.2) * ((p[:, 0] < 0) | (y > -0.045)))
+        # the head: a dark mask through the eyes that runs out to a point, white lips and cheeks under it, two spots over the eyes
+        u = a; band = np.interp(u, [0, 0.2, 0.5, 0.85, 1.1], [-0.3, -0.12, 0.02, 0.0, 0.1]); half = np.interp(u, [0, 0.12, 0.3, 0.6, 0.9, 1.06, 1.12], [0.0, 0.1, 0.23, 0.26, 0.16, 0.05, 0.0])
+        C = mix(C, c["mask"], smoothstep(0.03, -0.03, np.abs(q[:, 2] - band) - half) * (q[:, 1] < 0.1) * hd)
+        top = np.interp(u, [0, 0.1, 0.22, 0.42, 0.6, 0.8, 1.0], [-0.62, -0.5, -0.42, -0.3, -0.26, -0.2, -0.08])
+        C = mix(C, c["white"], smoothstep(0.025, -0.025, q[:, 2] - top) * smoothstep(0.24, 0.16, q[:, 1]) * hd)
+        spot = np.hypot(((u - 0.3) + 0.5 * (q[:, 2] - 0.48)) / 0.11, (q[:, 2] - 0.48) / 0.17)
+        return mix(C, c["deep"], smoothstep(1.12, 0.92, spot) * (q[:, 1] < -0.2) * hd)
+    return colour
+
+
+ARM = {False: [(-0.034, -0.046, 0.236), (-0.058, -0.06, 0.196), at(326, 704, -0.07), at(300, 676, -0.068), at(300, 626, -0.052), at(314, 594, -0.028), at(350, 582, -0.002)],
+       True: [(-0.034, -0.046, 0.236), (-0.052, -0.07, 0.196), at(338, 700, -0.054), at(283, 722, -0.052), at(262, 760, -0.052), at(262, 830, -0.052)]}
+
+
+def add_bib(k, T, c, elder, fur):
+    front = lambda z, y, w: T.pts([(-w, y + 0.026, z + 0.008), (-w * 0.6, y + 0.007, z), (0, y, z - 0.004), (w * 0.6, y + 0.007, z), (w, y + 0.026, z + 0.008)])
+    fan = [T.way(-0.4, 0.1, -1), T.way(0, 0.05, -1), T.way(0.4, 0.1, -1)]; kw = dict(flick=0.14, thick=0.003, wild=0.3, ridge=0.24, sway=0.16, lift=0.004)
+    g = 1.25 if elder else 1.0
+    fur.tier("bibb", front(0.226, -0.094, 0.03 * g), fan, 3, 0.062 * g, 0.018, c["white2"], "body", **kw)
+    fur.tier("bib", front(0.272, -0.086, 0.036 * g), fan, 4, 0.062 * g, 0.018, c["white"], "body", **kw)
+
+
+EYE = [(p[0], p[1]) for p in spline([(-1.12, -0.62, 0), (-0.5, 0.02, 0), (0.2, 0.42, 0), (1.12, 0.62, 0), (0.92, 0.0, 0), (0.45, -0.58, 0), (-0.1, -0.8, 0), (-0.7, -0.82, 0)], per=4, closed=True)]
+
+
+def sly(lid=0.3, slope=0.34, shut=None):
+    """A narrow eye, u outward: amber, bright below, a slit of a pupil, the lid's dark line running up and out."""
+    def look(u, v):
+        e = lid + slope * u
+        c = mix(np.tile(srgb(AMBER), (len(u), 1)), AMBER2, smoothstep(-0.25, 0.3, v - slope * u))
+        c[np.hypot((u + 0.02) / 0.19, (v + 0.2) / 0.62) < 1] = srgb(PUPIL)
+        c[np.hypot((u + 0.26) / 0.13, (v + 0.14) / 0.15) < 1] = (0.97, 0.95, 0.88)
+        c[v > e] = srgb(INK)
+        if shut:
+            c[v > e + 0.24] = srgb(shut)
         return c
-    k.decal(mc + np.array([0, -mr[1] * 0.68, -mr[2] * 0.42]), unit(0, -1, -0.25), (0.03 * s, 0.014 * s), smirk,
-            eps=eps, rings=12, segs=48)
+    return look
 
 
-# --- the eyes ---------------------------------------------------------------------------------------------------------
-def eye_colour(P, half_shut=False):
-    CT, CB, CP, CG, CI, CL = (srgb(P[c]) for c in ("iris_top", "iris_bottom", "pupil", "glint", "ink", "coat"))
-    rim = polygon(EYE)
-    def eye(u, v):
-        t = np.clip((0.6 - v) / 1.2, 0, 1)[:, None]
-        c = CT[None] * (1 - t) + CB[None] * t
-        c[np.hypot((u - 0.05) / 0.22, (v + 0.02) / 0.46) < 1] = CP
-        c[np.hypot((u - 0.3) / 0.15, (v - 0.22) / 0.15) < 1] = CG
-        rr = np.hypot(u, v) / np.array([rim(t_) for t_ in np.arctan2(v, u)])
-        c[rr > 0.86] = CI
-        top = 0.1 + 0.3 * (u + 1)                          # the heavy line of the top lid, rising outward
-        c[(v > top - 0.08) & (rr > 0.5)] = CI
-        if half_shut:
-            lid = 0.02 + 0.08 * u
-            c[v > lid] = CL
-            c[np.abs(v - lid) < 0.14] = CI
-        return c
-    return eye
+def fox(src, out, c, elder=False, size=1.0, ember=None):
+    k = Kit(src, coat="fur"); T = ly.Side(k, YAW)
+    add_body(k, T, c, elder)
+    F = head_frame(k, T, elder)
+    add_head(k, F, c)
+    every = k.parts; k.parts = [p for p in every if not p["name"].endswith("L") and "fL" not in p["name"]]; bare = Fur(k, VOXEL, SMOOTH, 7); k.parts = every
+    fur = Fur(k, VOXEL, SMOOTH, 7)
+    add_bib(k, T, c, elder, bare)
+    V = brush(k, c, ember=ember[0] if ember else None, end=ember[2] if ember else ())
+    if ember:
+        ember[1](k, V)
+    # the smirk: level under the nose, then up into the near cheek
+    sp.crease_line(fur, "smirk", [F.at((x, -1.2, z)) for x, z in ((-0.26, -0.7), (-0.12, -0.76), (0.0, -0.72), (0.14, -0.77), (0.32, -0.71), (0.5, -0.58), (0.56, -0.5))], [0.001, 0.0026, 0.0029, 0.0032, 0.0032, 0.003, 0.0014], INK, way=F.way((0.25, -1, -0.1)))
+    # the lifted paw keeps to the breast when the body leans
+    build(k, skin(F, T, c, elder), VOXEL * (1.07 if elder else 1))
+    lid = c["mask"]; pale = "#8E5A58"
+    P, N, H = (0.5, -0.72, -0.03), (0.42, -0.9, 0.06), (0.36, 0.25)
+    eyes(k, F, P, N, H, lid, pale, elder)
+    if size != 1.0:
+        sp.at_size(k, size)
+    k.export(out)
 
 
-def lay_eyes(k, P, state):
-    s = P["s"]
-    H, HR = sc(P, P["H"]), sc(P, P["HR"])
-    p, n = on_head(P["eye_x"] * s, H[2] + P["eye_dz"] * s, H, HR)
-    n = unit(n[0] * P["eye_tilt"], n[1], n[2])
-    lid, ink = srgb(P["coat"]), srgb(P["ink"])
-    half = (P["eye_half"][0] * s, P["eye_half"][1] * s)
-    eps = P["height"] * 0.0035
-    for side in (1, -1):
-        wink = P["wink"] and side < 0 and state == "Open"
-        look = eye_look(state, eye_colour(P, wink), lid, ink, line=0.17)
-        q = np.array([side, 1, 1.0])
-        out = EYE if side > 0 else [(-a, b) for a, b in EYE]
-        k.decal(p * q + np.array([0.0007 * side, 0, 0]), n * q, half,
-                look if side > 0 else (lambda u, v, f=look: f(-u, v)), eps=eps, outline=polygon(out), rings=20,
-                segs=56)
+def build(k, colour, grain=VOXEL):
+    def held(P, W, bi):
+        m = smoothstep(-0.02, -0.06, P[:, 0]) * smoothstep(0.16, 0.2, P[:, 2] + 0.0) * 0.45; w = W[:, bi["legL"]] * m; W[:, bi["legL"]] -= w; W[:, bi["body"]] += w
+        return W
+    k.weigh = held
+    ly.build(k, colour, voxel=grain, smooth=SMOOTH, band=0.0035, wband=0.026)
 
 
-# --- the board check --------------------------------------------------------------------------------------------------
-def board(ob):
-    me = ob.data
-    co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
-    h = co[:, 2].max(); w = co[:, 0].max() - co[:, 0].min(); l = co[:, 1].max() - co[:, 1].min()
-    square = 1.3 * max(h, 0.85 * max(w, l))
-    corners = 0.853 * w + 0.522 * l
-    print(f"KIT: board: height {h:.3f} width {w:.3f} length {l:.3f}; four-corner sum {corners:.3f} of a square "
-          f"{square:.3f} ({corners / square:.2f})")
+def eyes(k, F, place, normal, half, lid, pale, wink):
+    """The five states: slits in the mask, their shut lines pale enough to read on it. wink: the near one half closed."""
+    S = []
+    for s in (1, -1):
+        m = np.array([s, 1, 1.0]); n, u = F.way(np.array(normal) * m), F.way(np.array((-0.1, 0, 1)) * m); S.append((s, ly.steady(k, F.at(np.array(place) * m), n, u, 0.0024), n, u))
+    def lay(state):
+        shown = state in ("Open", "Fierce")
+        for s, p, n, u in S:
+            low = wink and s > 0; look = sly(-0.3, 0.3, lid) if low else sly(); f = eye_look(state, look, srgb(lid), srgb(INK if shown else pale), line=0.17)
+            o = polygon([(s * a, b) for a, b in EYE][::s]); H = (half[0] * F.g, half[1] * F.g)
+            if shown:
+                k.decal(p, n, (H[0] * 1.16, H[1] * 1.22), INK, up=u, eps=0.0024, rings=8, segs=56, outline=o)
+            k.decal(p, n, H if shown else (H[0] * 1.08, H[1] * 1.15), lambda a, b, s=s, f=f: f(a * s, b), up=u, eps=0.0042, rings=20, segs=56, outline=o if shown else None)
+    k.eye_states(lay)
 
 
-def fox(src, out_path, P, extra=None):
-    k = Kit(src, coat="fur")
-    add_body(k, P)
-    add_legs(k, P)
-    add_head(k, P)
-    add_ears(k, P)
-    add_ruff(k, P)
-    add_tail(k, P)
-    if extra:
-        extra(k, P)
-    face_paint(k, P)
-    add_marks(k, P)
-    ob = k.build(voxel=P["voxel"], smooth=4, band=P["voxel"] * 0.8, wband=P["height"] * 0.06)
-    board(ob)
-    k.eye_states(lambda st: lay_eyes(k, P, st))
-    k.export(out_path)
+def vulpita(src, out):
+    fox(src, out, CUB)
 
 
 if __name__ == "__main__":
-    fox(*args(), VULPITA)
+    vulpita(*args())
